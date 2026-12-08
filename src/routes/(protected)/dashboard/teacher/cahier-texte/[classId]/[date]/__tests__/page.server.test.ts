@@ -45,7 +45,7 @@ vi.mock('#lib/server/class-sessions.ts', () => ({
 	getUpcomingSessionDates: async () => ({ dates: [], hasSchedule: false })
 }));
 vi.mock('#lib/server/curriculum-coverage.ts', () => ({
-	reconcileAutoCoverage: async () => ({ introuvables: [] })
+	reconcileCoverage: async () => ({ introuvables: [] })
 }));
 vi.mock('#lib/server/journal.ts', () => ({
 	createJournalEntry: async () => ({ data: { id: '22222222-2222-4222-8222-222222222222' } }),

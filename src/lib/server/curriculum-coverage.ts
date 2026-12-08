@@ -1,30 +1,26 @@
 /**
- * Coverage reconciliation — materializes the AUTO curriculum coverage of a
- * cahier de texte entry from everything it designates.
+ * Couverture du programme d'une séance du cahier de texte, et son origine.
  *
- * Two sources, unioned: the entry's tagged **activities**, and the resources
- * **cited in its content** (`[[exercise:…]]`, `[[worksheet_exercise:…]]`, …).
- * Asking the teacher for the same information twice — once in the text, once in
- * a card — is exactly the friction that leaves the tracking empty.
+ * Le TEXTE fait foi (chantier `cahier-de-texte`, décision 3) : plus aucune case
+ * à cocher. Un point est travaillé dans une séance quand
+ * - une **pastille** `[[point:…]]` le cite (pastille « manuelle », `source='manual'`) ;
+ * - une **ressource citée** l'apporte (`[[exercise:…]]`, fiche avec sélection,
+ *   série, contrôle…) ou une ancienne **activité** taguée (`source='auto'`).
+ * Séance ET travaux à faire : un travail donné compte pour la séance qui le donne.
  *
- * Idempotent set-reconcile: the desired auto set = union of the curriculum
- * points tagged on everything the entry references — exercises, questions, and
- * the questions a series designates (a series worked in class, or the series of
- * an evaluation). We delete stale `source='auto'` rows
- * and insert missing ones, never touching `source='manual'` rows (the teacher's
- * explicit choices).
+ * Volontairement recalculé, jamais figé : le tag arrive après coup, et une
+ * séance de septembre doit s'allumer quand son contenu est tagué en juin.
  *
- * Deliberately recomputed rather than frozen: tagging happens after the fact,
- * so a session recorded in September must light up when its content is tagged
- * in June. Fidelity to what was actually done is the manual layer's job, and
- * the manual layer is never overwritten here.
- *
- * Called on EVERY save of an entry, and whenever an activity is added to /
- * removed from it. Gating it on activities alone would leave a text-only session
- * without its coverage, and would never drop a point whose citation was deleted.
+ * `computeEntryCoverage` lit (bilan « Programme travaillé », avec l'origine de
+ * chaque point) ; `reconcileCoverage` écrit `journal_entry_points` d'après ce
+ * calcul, à chaque enregistrement et à chaque activité ajoutée / retirée.
  */
 
-import { extractResourceReferences, referenceIdsOfKind } from '#lib/resources/references.ts';
+import {
+	extractPointIds,
+	extractResourceReferences,
+	referenceIdsOfKind
+} from '#lib/resources/references.ts';
 import { parseExerciseSelection } from '#lib/resources/exercise-selection.ts';
 import { resolveExercisesAtDisplayNumbers } from '#lib/server/worksheets/display-number.ts';
 import { keepLinksOfGrade } from '#lib/server/curriculum-grade.ts';
@@ -51,18 +47,6 @@ interface ActivityRef {
 	question_template_id: string | null;
 	evaluation_id: string | null;
 	series_id: string | null;
-}
-
-/** Distinct non-null references of one kind. */
-function refsOf(rows: ActivityRef[], kind: string, column: keyof ActivityRef): string[] {
-	return [
-		...new Set(
-			rows
-				.filter((r) => r.kind === kind)
-				.map((r) => r[column])
-				.filter((id): id is string => id !== null)
-		)
-	];
 }
 
 interface TemplatePointRow {
@@ -117,7 +101,7 @@ async function templatePointIds(
 				.order('template_id', { ascending: true })
 				.order('point_id', { ascending: true })
 				.range(from, from + PAGE_SIZE - 1);
-			if (error) throw new Error(`reconcileAutoCoverage ${context}: ${error.message}`);
+			if (error) throw new Error(`reconcileCoverage ${context}: ${error.message}`);
 			const rows = (page ?? []) as unknown as TemplatePointRow[];
 			data.push(...rows);
 			if (rows.length < PAGE_SIZE) break;
@@ -146,9 +130,9 @@ async function automatismePointIds(supabase: Sb, grade: string | null): Promise<
 		.from('curriculum_point_automatismes')
 		.select('point_id')
 		.eq('grade', grade);
-	if (error) throw new Error(`reconcileAutoCoverage automatismes: ${error.message}`);
+	if (error) throw new Error(`reconcileCoverage automatismes: ${error.message}`);
 	if ((data ?? []).length >= PAGE_SIZE) {
-		throw new Error('reconcileAutoCoverage automatismes : plafond de PostgREST atteint');
+		throw new Error('reconcileCoverage automatismes : plafond de PostgREST atteint');
 	}
 	return new Set((data ?? []).map((r) => r.point_id));
 }
@@ -178,7 +162,7 @@ export async function evaluationCurriculumPoints(
 		.from('evaluations')
 		.select('id, series:series(items)')
 		.or(`id.in.(${list}),legacy_assessment_id.in.(${list})`);
-	if (evalErr) throw new Error(`reconcileAutoCoverage evaluations: ${evalErr.message}`);
+	if (evalErr) throw new Error(`reconcileCoverage evaluations: ${evalErr.message}`);
 
 	return compositionPoints(
 		supabase,
@@ -200,7 +184,7 @@ async function seriesCurriculumPoints(
 	automatismes: ReadonlySet<string>
 ): Promise<string[]> {
 	const { data, error } = await supabase.from('series').select('id, items').in('id', ids);
-	if (error) throw new Error(`reconcileAutoCoverage series: ${error.message}`);
+	if (error) throw new Error(`reconcileCoverage series: ${error.message}`);
 	return compositionPoints(supabase, data ?? [], grade, 'series', automatismes);
 }
 
@@ -232,7 +216,7 @@ async function compositionPoints(
 				.in('id', batch)
 				.order('id', { ascending: true })
 				.range(from, from + PAGE_SIZE - 1);
-			if (tplErr) throw new Error(`reconcileAutoCoverage ${context} templates: ${tplErr.message}`);
+			if (tplErr) throw new Error(`reconcileCoverage ${context} templates: ${tplErr.message}`);
 			matching.push(...(page ?? []));
 			if (!page || page.length < PAGE_SIZE) break;
 		}
@@ -248,7 +232,13 @@ async function compositionPoints(
 	);
 }
 
-export interface ReconcileReport {
+/** D'où vient un point du bilan. */
+export type CoverageOrigin =
+	{ kind: 'pastille' } | { kind: 'reference'; label: string } | { kind: 'activity'; label: string };
+
+export interface EntryCoverage {
+	/** Point → ses origines (pastille d'abord), points cochables seulement. */
+	origins: Map<string, CoverageOrigin[]>;
 	/**
 	 * Numéros d'exercices cités mais absents de leur fiche.
 	 *
@@ -259,189 +249,278 @@ export interface ReconcileReport {
 	numerosIntrouvables: { worksheetId: string; numeros: number[] }[];
 }
 
-export async function reconcileAutoCoverage(
-	supabase: Sb,
-	entryId: string
-): Promise<ReconcileReport> {
-	// 1. what this entry's tagged activities point at
+export type ReconcileReport = Pick<EntryCoverage, 'numerosIntrouvables'>;
+
+/** Ce qu'une origine désigne, avant résolution vers les points. */
+interface CoverageSource {
+	origin: CoverageOrigin;
+	exerciseIds: string[];
+	templateIds: string[];
+	evaluationIds: string[];
+	seriesIds: string[];
+}
+
+/** Libellé d'une ancienne activité (menus « Activités », retirés en PR 6). */
+const ACTIVITY_LABELS: Record<string, string> = {
+	exercise: 'activité Exercice',
+	question: 'activité Question',
+	assessment: 'activité Contrôle',
+	series: 'activité Série'
+};
+
+function source(
+	origin: CoverageOrigin,
+	ids: Partial<Omit<CoverageSource, 'origin'>>
+): CoverageSource {
+	return {
+		origin,
+		exerciseIds: ids.exerciseIds ?? [],
+		templateIds: ids.templateIds ?? [],
+		evaluationIds: ids.evaluationIds ?? [],
+		seriesIds: ids.seriesIds ?? []
+	};
+}
+
+/**
+ * Points travaillés dans une séance, chacun avec ses origines. Lecture seule.
+ */
+export async function computeEntryCoverage(supabase: Sb, entryId: string): Promise<EntryCoverage> {
+	// 1. Les anciennes activités taguées de la séance
 	const { data: acts, error: actErr } = await supabase
 		.from('journal_entry_activities')
 		.select('kind, exercise_id, question_template_id, evaluation_id, series_id')
 		.eq('entry_id', entryId)
 		.in('kind', TAGGED_ACTIVITY_KINDS);
-	if (actErr) throw new Error(`reconcileAutoCoverage activities: ${actErr.message}`);
+	if (actErr) throw new Error(`reconcileCoverage activities: ${actErr.message}`);
 
-	const activities = (acts ?? []) as ActivityRef[];
-	const exerciseIds = new Set(refsOf(activities, 'exercise', 'exercise_id'));
-	const templateIds = new Set(refsOf(activities, 'question', 'question_template_id'));
-	// Q29 : une activité « évaluation » pointe vers l'ÉVALUATION
-	const evaluationIds = new Set(refsOf(activities, 'assessment', 'evaluation_id'));
-	// Outil 108 : la série travaillée en classe
-	const seriesIds = refsOf(activities, 'series', 'series_id');
+	const sources: CoverageSource[] = [];
+	for (const a of (acts ?? []) as ActivityRef[]) {
+		const origin: CoverageOrigin = {
+			kind: 'activity',
+			label: ACTIVITY_LABELS[a.kind] ?? 'activité'
+		};
+		if (a.kind === 'exercise' && a.exercise_id)
+			sources.push(source(origin, { exerciseIds: [a.exercise_id] }));
+		if (a.kind === 'question' && a.question_template_id) {
+			sources.push(source(origin, { templateIds: [a.question_template_id] }));
+		}
+		// Q29 : une activité « évaluation » pointe vers l'ÉVALUATION
+		if (a.kind === 'assessment' && a.evaluation_id) {
+			sources.push(source(origin, { evaluationIds: [a.evaluation_id] }));
+		}
+		// Outil 108 : la série travaillée en classe
+		if (a.kind === 'series' && a.series_id)
+			sources.push(source(origin, { seriesIds: [a.series_id] }));
+	}
 
-	// 1bis. ce que le PROF A ÉCRIT dans la séance.
-	//
-	// Citer `[[exercise:…]]` dans le contenu vaut désigner l'activité : demander
-	// la même information deux fois — une fois dans le texte, une fois dans une
-	// carte — est la friction qui fait que le suivi n'est pas rempli.
-	//
-	// Une référence `[[…]]` n'est pas de la prose : c'est un jeton structuré
-	// porteur d'un uuid. La retirer du texte est un geste aussi explicite que
-	// décocher une case, et la réconciliation ci-dessous retire alors son point.
+	// 2. Ce que le PROF A ÉCRIT : texte de la séance et travaux à faire.
 	const { data: entry, error: entryErr } = await supabase
 		.from('class_journal_entries')
 		.select('lesson_content, classes(grade)')
 		.eq('id', entryId)
 		.maybeSingle();
-	if (entryErr) throw new Error(`reconcileAutoCoverage entry: ${entryErr.message}`);
+	if (entryErr) throw new Error(`reconcileCoverage entry: ${entryErr.message}`);
 	// Niveau de la classe de la séance : écarte les points de l'autre programme
 	// des cartes partagées. Classe sans niveau → tous les points, comme avant.
 	const classGrade = entry?.classes?.grade ?? null;
 
-	// Les travaux à faire vivent dans leur propre table depuis qu'une séance peut
-	// en porter plusieurs. Les oublier ici ferait disparaître de la couverture
-	// tout exercice cité UNIQUEMENT dans un devoir — sans rien signaler, puisque
-	// la réconciliation retire ce qu'elle ne voit plus.
+	// Les travaux à faire vivent dans leur propre table : les oublier ferait
+	// disparaître tout ce qui n'est cité QUE dans un travail, sans rien signaler.
 	const { data: travaux, error: travauxErr } = await supabase
 		.from('journal_entry_homework')
 		.select('content')
 		.eq('entry_id', entryId);
-	if (travauxErr) throw new Error(`reconcileAutoCoverage homework: ${travauxErr.message}`);
+	if (travauxErr) throw new Error(`reconcileCoverage homework: ${travauxErr.message}`);
+	const contents = [entry?.lesson_content, ...(travaux ?? []).map((t) => t.content)];
 
-	const references = extractResourceReferences(
-		entry?.lesson_content,
-		...(travaux ?? []).map((t) => t.content)
-	);
-	for (const id of referenceIdsOfKind(references, 'exercise')) exerciseIds.add(id);
-	for (const id of referenceIdsOfKind(references, 'question')) templateIds.add(id);
-	for (const id of referenceIdsOfKind(references, 'assessment')) evaluationIds.add(id);
+	const references = extractResourceReferences(...contents);
+	const numerosIntrouvables: EntryCoverage['numerosIntrouvables'] = [];
 
-	// Un exercice DE FICHE est cité par l'identifiant de la jonction : c'est ce
-	// qui permet à l'élève de savoir quelle fiche ouvrir. Pour la couverture,
-	// seul compte l'exercice qu'il désigne.
-	// Une FICHE citée avec une sélection : `[[worksheet:<uuid>#3,5-7]]`.
-	//
-	// Sans sélection, elle n'apporte RIEN — et c'est voulu : rien ne dit lesquels
-	// de ses exercices ont été faits. Avec une sélection, on résout les numéros
-	// AFFICHÉS vers les exercices, puis leurs points.
-	//
-	// Les numéros introuvables sont remontés à l'appelant, qui les signale au
-	// professeur : citer un exercice qui n'existe pas est une faute de frappe,
-	// pas une intention.
-	const numerosIntrouvables: { worksheetId: string; numeros: number[] }[] = [];
+	// Un exercice DE FICHE est cité par l'identifiant de la jonction : seul
+	// compte, pour la couverture, l'exercice qu'il désigne.
+	const jonctions = referenceIdsOfKind(references, 'worksheet_exercise');
+	const exerciseOfJonction = new Map<string, string>();
+	if (jonctions.length > 0) {
+		const { data: linked, error: linkErr } = await supabase
+			.from('worksheet_exercises')
+			.select('id, exercise_id')
+			.in('id', jonctions);
+		if (linkErr) throw new Error(`reconcileCoverage worksheet exercises: ${linkErr.message}`);
+		for (const row of linked ?? []) exerciseOfJonction.set(row.id, row.exercise_id);
+	}
+
 	for (const reference of references) {
-		if (reference.kind !== 'worksheet') continue;
-
-		const numeros = parseExerciseSelection(reference.selection);
-		if (numeros.length === 0) continue;
-
-		const resolue = await resolveExercisesAtDisplayNumbers(supabase, reference.id, numeros);
-		for (const id of resolue.exerciseIds) exerciseIds.add(id);
-		if (resolue.introuvables.length > 0) {
-			numerosIntrouvables.push({ worksheetId: reference.id, numeros: resolue.introuvables });
+		const origin: CoverageOrigin = { kind: 'reference', label: reference.label };
+		switch (reference.kind) {
+			case 'exercise':
+				sources.push(source(origin, { exerciseIds: [reference.id] }));
+				break;
+			case 'question':
+				sources.push(source(origin, { templateIds: [reference.id] }));
+				break;
+			case 'assessment':
+				sources.push(source(origin, { evaluationIds: [reference.id] }));
+				break;
+			case 'series':
+				sources.push(source(origin, { seriesIds: [reference.id] }));
+				break;
+			case 'worksheet_exercise': {
+				const exerciseId = exerciseOfJonction.get(reference.id);
+				if (exerciseId) sources.push(source(origin, { exerciseIds: [exerciseId] }));
+				break;
+			}
+			case 'worksheet': {
+				// Une fiche SANS sélection n'apporte rien : rien ne dit lesquels de
+				// ses exercices ont été faits. Avec une sélection, les numéros
+				// AFFICHÉS sont résolus vers les exercices.
+				const numeros = parseExerciseSelection(reference.selection);
+				if (numeros.length === 0) break;
+				const resolue = await resolveExercisesAtDisplayNumbers(supabase, reference.id, numeros);
+				if (resolue.introuvables.length > 0) {
+					numerosIntrouvables.push({ worksheetId: reference.id, numeros: resolue.introuvables });
+				}
+				sources.push(source(origin, { exerciseIds: resolue.exerciseIds }));
+				break;
+			}
+			default:
+				break;
 		}
 	}
 
-	const worksheetExerciseIds = referenceIdsOfKind(references, 'worksheet_exercise');
-	if (worksheetExerciseIds.length > 0) {
-		const { data: linked, error: linkErr } = await supabase
-			.from('worksheet_exercises')
-			.select('exercise_id')
-			.in('id', worksheetExerciseIds);
-		if (linkErr) throw new Error(`reconcileAutoCoverage worksheet exercises: ${linkErr.message}`);
-		for (const row of linked ?? []) exerciseIds.add(row.exercise_id);
-	}
+	// 3. Résolution vers les points, source par source (l'origine est le but).
+	const origins = new Map<string, CoverageOrigin[]>();
+	const add = (pointId: string, origin: CoverageOrigin) => {
+		const list = origins.get(pointId) ?? [];
+		list.push(origin);
+		origins.set(pointId, list);
+	};
 
-	// 2. desired auto points = union of the three sources' curriculum tags
-	const desiredSet = new Set<string>();
+	// Pastilles d'abord : elles ouvrent la liste des origines de leur point.
+	for (const pointId of extractPointIds(...contents)) add(pointId, { kind: 'pastille' });
 
-	if (exerciseIds.size > 0) {
+	const allExerciseIds = [...new Set(sources.flatMap((s) => s.exerciseIds))];
+	const pointsOfExercise = new Map<string, string[]>();
+	if (allExerciseIds.length > 0) {
 		const { data, error } = await supabase
 			.from('exercise_curriculum_points')
-			.select('point_id')
-			.in('exercise_id', [...exerciseIds]);
-		if (error) throw new Error(`reconcileAutoCoverage exercise tags: ${error.message}`);
-		for (const t of (data ?? []) as { point_id: string }[]) desiredSet.add(t.point_id);
+			.select('exercise_id, point_id')
+			.in('exercise_id', allExerciseIds);
+		if (error) throw new Error(`reconcileCoverage exercise tags: ${error.message}`);
+		for (const t of data ?? []) {
+			pointsOfExercise.set(t.exercise_id, [
+				...(pointsOfExercise.get(t.exercise_id) ?? []),
+				t.point_id
+			]);
+		}
 	}
 
 	// Points de la liste d'automatismes de la classe : gardés même d'un autre
 	// niveau (outil 108). Lus seulement s'il y a des modèles à trier.
-	const automatismes =
-		templateIds.size > 0 || evaluationIds.size > 0 || seriesIds.length > 0
-			? await automatismePointIds(supabase, classGrade)
-			: new Set<string>();
+	const needsAutomatismes = sources.some(
+		(s) => s.templateIds.length > 0 || s.evaluationIds.length > 0 || s.seriesIds.length > 0
+	);
+	const automatismes = needsAutomatismes
+		? await automatismePointIds(supabase, classGrade)
+		: new Set<string>();
 
-	if (templateIds.size > 0) {
-		for (const pointId of await templatePointIds(
-			supabase,
-			[...templateIds],
-			classGrade,
-			'question tags',
-			automatismes
-		)) {
-			desiredSet.add(pointId);
+	for (const s of sources) {
+		const points = new Set<string>();
+		for (const id of s.exerciseIds) for (const p of pointsOfExercise.get(id) ?? []) points.add(p);
+		if (s.templateIds.length > 0) {
+			for (const p of await templatePointIds(
+				supabase,
+				s.templateIds,
+				classGrade,
+				'question tags',
+				automatismes
+			)) {
+				points.add(p);
+			}
 		}
+		if (s.evaluationIds.length > 0) {
+			for (const p of await evaluationCurriculumPoints(
+				supabase,
+				s.evaluationIds,
+				classGrade,
+				automatismes
+			)) {
+				points.add(p);
+			}
+		}
+		if (s.seriesIds.length > 0) {
+			for (const p of await seriesCurriculumPoints(
+				supabase,
+				s.seriesIds,
+				classGrade,
+				automatismes
+			)) {
+				points.add(p);
+			}
+		}
+		for (const p of points) add(p, s.origin);
 	}
 
-	if (evaluationIds.size > 0) {
-		for (const pointId of await evaluationCurriculumPoints(
-			supabase,
-			[...evaluationIds],
-			classGrade,
-			automatismes
-		)) {
-			desiredSet.add(pointId);
-		}
-	}
+	// B3 : seul un point lisible et non archivé compte. Une pastille d'un point
+	// archivé ou disparu reste dans le texte, mais ne compte plus (L2, E1).
+	const checkable = new Set(await keepCheckablePointIds(supabase, [...origins.keys()]));
+	for (const pointId of origins.keys()) if (!checkable.has(pointId)) origins.delete(pointId);
 
-	if (seriesIds.length > 0) {
-		for (const pointId of await seriesCurriculumPoints(
-			supabase,
-			seriesIds,
-			classGrade,
-			automatismes
-		)) {
-			desiredSet.add(pointId);
-		}
-	}
+	return { origins, numerosIntrouvables };
+}
 
-	// B3 : même règle que le coché manuel (non archivé). Une ligne auto déjà posée sur un
-	// point devenu archivé sort donc ici ; un coché manuel reste.
-	const desired = await keepCheckablePointIds(supabase, [...desiredSet]);
+/** Une pastille → `manual` ; sinon le point vient d'une ressource → `auto`. */
+function sourceOf(origins: CoverageOrigin[]): 'manual' | 'auto' {
+	return origins.some((o) => o.kind === 'pastille') ? 'manual' : 'auto';
+}
 
-	// 3. existing coverage rows for the entry
+/**
+ * Écrit la couverture d'une séance d'après `computeEntryCoverage` : une ligne
+ * par point, `manual` s'il a une pastille, `auto` sinon. Tout le reste part,
+ * anciennes cases cochées comprises (décision 3 : le texte seul fait foi).
+ *
+ * Idempotent. Appelé à chaque enregistrement et à chaque activité ajoutée /
+ * retirée : sans cela, une citation effacée laisserait son point.
+ */
+export async function reconcileCoverage(supabase: Sb, entryId: string): Promise<ReconcileReport> {
+	const { origins, numerosIntrouvables } = await computeEntryCoverage(supabase, entryId);
+
 	const { data: existing, error: exErr } = await supabase
 		.from('journal_entry_points')
 		.select('point_id, source')
 		.eq('entry_id', entryId);
-	if (exErr) throw new Error(`reconcileAutoCoverage existing: ${exErr.message}`);
-
+	if (exErr) throw new Error(`reconcileCoverage existing: ${exErr.message}`);
 	const rows = (existing ?? []) as { point_id: string; source: string }[];
-	const existingPoints = new Set(rows.map((r) => r.point_id));
 
-	// 4. delete stale auto rows (source='auto' and no longer desired)
-	const staleAuto = rows
-		.filter((r) => r.source === 'auto' && !desired.includes(r.point_id))
-		.map((r) => r.point_id);
-	if (staleAuto.length > 0) {
-		const { error } = await supabase
+	// 1. Ce qui n'est plus dans la séance
+	const stale = rows.filter((r) => !origins.has(r.point_id)).map((r) => r.point_id);
+	for (const lot of batches(stale)) {
+		const { data: deleted, error } = await supabase
 			.from('journal_entry_points')
 			.delete()
 			.eq('entry_id', entryId)
-			.eq('source', 'auto')
-			.in('point_id', staleAuto);
-		if (error) throw new Error(`reconcileAutoCoverage delete: ${error.message}`);
+			.in('point_id', lot)
+			.select('point_id');
+		if (error) throw new Error(`reconcileCoverage delete: ${error.message}`);
+		// Un refus RLS rend zéro ligne, sans erreur.
+		if ((deleted ?? []).length !== lot.length) {
+			throw new Error('reconcileCoverage delete : lignes non supprimées (droits ?)');
+		}
 	}
 
-	// 5. insert missing desired auto rows (no row at all yet — manual rows win)
-	const toInsert = desired
-		.filter((pid) => !existingPoints.has(pid))
-		.map((pid) => ({ entry_id: entryId, point_id: pid, source: 'auto' }));
-	if (toInsert.length > 0) {
-		const { error } = await supabase
+	// 2. Ce qui manque, ou dont l'origine a changé (pastille ajoutée ou retirée)
+	const current = new Map(rows.map((r) => [r.point_id, r.source]));
+	const toWrite = [...origins.entries()]
+		.map(([pointId, list]) => ({ entry_id: entryId, point_id: pointId, source: sourceOf(list) }))
+		.filter((row) => current.get(row.point_id) !== row.source);
+	if (toWrite.length > 0) {
+		const { data: written, error } = await supabase
 			.from('journal_entry_points')
-			.upsert(toInsert, { onConflict: 'entry_id,point_id', ignoreDuplicates: true });
-		if (error) throw new Error(`reconcileAutoCoverage insert: ${error.message}`);
+			.upsert(toWrite, { onConflict: 'entry_id,point_id' })
+			.select('point_id');
+		if (error) throw new Error(`reconcileCoverage upsert: ${error.message}`);
+		if ((written ?? []).length !== toWrite.length) {
+			throw new Error('reconcileCoverage upsert : lignes non écrites (droits ?)');
+		}
 	}
 
 	return { numerosIntrouvables };

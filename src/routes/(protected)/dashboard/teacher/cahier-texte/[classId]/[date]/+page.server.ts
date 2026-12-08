@@ -20,7 +20,7 @@ import {
 import { getAutomatismesTreeKeeping, getProgrammeTreeKeeping } from '#lib/server/programme-tree.ts';
 import type { ProgrammeBranch } from '#lib/utils/programme-tree.ts';
 import { keepCheckablePointIds } from '#lib/server/curriculum-point-status.ts';
-import { reconcileAutoCoverage, type ReconcileReport } from '#lib/server/curriculum-coverage.ts';
+import { reconcileCoverage, type ReconcileReport } from '#lib/server/curriculum-coverage.ts';
 import { parsePendingActivities } from '#lib/server/journal-activities.ts';
 import {
 	getHomeworkForEntry,
@@ -507,7 +507,7 @@ export const actions: Actions = {
 		let avertissement: string | undefined;
 		if (entry?.id) {
 			try {
-				const rapport = await reconcileAutoCoverage(locals.supabase, entry.id);
+				const rapport = await reconcileCoverage(locals.supabase, entry.id);
 				avertissement = decrireNumerosIntrouvables(rapport);
 			} catch (e) {
 				logger.error('[Create Journal Entry] reconcile failed:', e);
@@ -613,7 +613,7 @@ export const actions: Actions = {
 		// retire son point, ce que seule une réconciliation complète peut faire.
 		let avertissement: string | undefined;
 		try {
-			const rapport = await reconcileAutoCoverage(locals.supabase, entryId);
+			const rapport = await reconcileCoverage(locals.supabase, entryId);
 			avertissement = decrireNumerosIntrouvables(rapport);
 		} catch (e) {
 			logger.error('[Update Journal Entry] reconcile failed:', e);
