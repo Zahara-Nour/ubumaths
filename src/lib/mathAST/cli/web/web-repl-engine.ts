@@ -66,6 +66,7 @@ import {
 	type Summary
 } from '../../../statistics/describe';
 import { exactSummary, type ExactSummary } from '../../../statistics/exact-summary';
+import { halvesQuartiles, modeOf, variationCoefficient } from '../../../statistics/more-indicators';
 import { formatApproxValue, formatStatNumber, formatSummary } from '../../../statistics/format';
 import {
 	bivariateFit,
@@ -2131,9 +2132,13 @@ export class WebReplEngine {
 			);
 		}
 
-		const lines = withSampleDeviation(
-			formatSummary(summarized.value, 'internal'),
-			summarized.value
+		const table = summarizeTable(values, counts ?? values.map(() => 1));
+		const rows = table !== null && table.ok ? table.value.rows : null;
+		const lines = withMoreIndicators(
+			withSampleDeviation(formatSummary(summarized.value, 'internal'), summarized.value),
+			summarized.value,
+			rows,
+			counts !== undefined
 		);
 		// Les valeurs pleines (PR C8a bis) : pas de fraction pour une valeur calculée
 		// seulement approchée (`sqrt(2)`) ; un effectif approché, ou un nombre trop
@@ -2158,7 +2163,6 @@ export class WebReplEngine {
 							count: exactCounts[index]
 						}))
 					);
-		const table = summarizeTable(values, counts ?? values.map(() => 1));
 		return {
 			success: true,
 			output: lines.join('\n'),
@@ -2760,6 +2764,8 @@ export class WebReplEngine {
 				text.correlation(exactCorrelationText(fit.correlation, LINREG_PLACES, 'internal'))
 			);
 		}
+		// Après r, `.ajustement` seulement (lois-post-bac, L3a ; D8, Q-L3-3)
+		lines.push(`Covariance cov(x ; y) ${related(round(fit.covariance))} (division par n)`);
 		const forecast = exactPredictionLines(fit, predictions, LINREG_PLACES, 'internal');
 		lines.push(...forecast.lines);
 		const exact = (id: string, label: string, value: Fraction): AnswerQuantity => ({
@@ -2974,6 +2980,80 @@ function withSampleDeviation(lines: string[], summary: Summary): string[] {
 		sigma,
 		`Écart type d’échantillon s ${formatApproxValue(s, 'internal')} (division par n − 1)`
 	];
+}
+
+/** Au plus, les valeurs ex aequo nommées une à une dans la ligne du mode */
+const MAX_NAMED_MODES = 5;
+
+/** « 9 », « 9 et 15 », « 9 ; 12 et 15 » : le point-virgule, la virgule étant décimale */
+function frenchList(items: readonly string[]): string {
+	if (items.length === 1) return items[0];
+	return `${items.slice(0, -1).join(' ; ')} et ${items[items.length - 1]}`;
+}
+
+/**
+ * La ligne du mode (lois-post-bac, L3a ; phase 0 du lot 3 § 1) : « Mode : 15 (3 fois) »,
+ * « Modes : 9 et 15 (2 fois chacune) », au-delà de 5 ex aequo leur nombre seul ;
+ * toutes différentes, « aucune valeur ne revient ». Écrite avec des effectifs, la
+ * série dit « effectif 8 » plutôt que « 8 fois ».
+ */
+function modeLine(rows: readonly FrequencyRow[], withCounts: boolean): string {
+	const { values, count } = modeOf(rows);
+	if (count === 1 && !withCounts) return 'Mode : aucune valeur ne revient';
+	const times = withCounts
+		? `effectif ${formatStatNumber(count, 'internal')}`
+		: `${formatStatNumber(count, 'internal')} fois`;
+	if (values.length === 1) return `Mode : ${formatStatNumber(values[0], 'internal')} (${times})`;
+	if (values.length > MAX_NAMED_MODES) {
+		return withCounts
+			? `Modes : ${values.length} valeurs ont l’effectif ${formatStatNumber(count, 'internal')}`
+			: `Modes : ${values.length} valeurs reviennent ${times}`;
+	}
+	const named = frenchList(values.map((value) => formatStatNumber(value, 'internal')));
+	return `Modes : ${named} (${times} chacune)`;
+}
+
+/** Deux quartiles égaux, à l'arrondi des flottants près */
+function sameQuartile(a: number, b: number): boolean {
+	return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+}
+
+/**
+ * Le mode après la médiane, les quartiles des deux moitiés après Q3 quand ils
+ * diffèrent de ceux du programme, le coefficient de variation après les écarts
+ * types (lois-post-bac, L3a ; D8 ; phase 0 du lot 3 § 1, Q-L3-2). Dans `.stats`
+ * seulement, comme s : la vue Données et les blocs gardent `formatSummary`.
+ */
+function withMoreIndicators(
+	lines: string[],
+	summary: Summary,
+	rows: readonly FrequencyRow[] | null,
+	withCounts: boolean
+): string[] {
+	const result: string[] = [];
+	const halves = rows === null ? null : halvesQuartiles(rows);
+	for (const line of lines) {
+		result.push(line);
+		if (line.startsWith('Médiane ') && rows !== null) result.push(modeLine(rows, withCounts));
+		if (
+			line.startsWith('Q3 ') &&
+			halves !== null &&
+			!(sameQuartile(halves.q1, summary.q1) && sameQuartile(halves.q3, summary.q3))
+		) {
+			const v = (value: number) => formatApproxValue(value, 'internal');
+			result.push(
+				`(méthode des deux moitiés, celle de certaines calculatrices : Q1 ${v(halves.q1)} ; Q3 ${v(halves.q3)})`
+			);
+		}
+	}
+	const coefficient = variationCoefficient(summary.deviation, summary.mean);
+	if (coefficient !== null) {
+		result.push(
+			// L'espace insécable garde « % » avec son nombre (vu sur la capture du téléphone)
+			`Coefficient de variation ${formatApproxValue(coefficient, 'internal')}\u00a0% (σ / moyenne)`
+		);
+	}
+	return result;
 }
 
 /** Les indicateurs de `.stats`, rangés : la valeur, son écriture, sa fraction. */

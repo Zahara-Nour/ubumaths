@@ -777,3 +777,33 @@ test('cent intervalles de confiance : ceux qui ratent en rouge, « Retirer »', 
 	await first.line.scrollIntoViewIfNeeded();
 	await first.line.screenshot({ path: info.outputPath('cent-intervalles-telephone.png') });
 });
+
+/**
+ * Indicateurs de D8 (PR L3a, phase 0 du lot 3 § 1 et § 2) : le mode après la
+ * médiane, les quartiles des deux moitiés après Q3 quand ils diffèrent, le
+ * coefficient de variation en dernier ; la covariance après r dans `.ajustement`.
+ */
+test('.stats et .ajustement : mode, deux moitiés, coefficient de variation, covariance', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	const stats = await calc(page, '.stats 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 8');
+	expect(stats.refused).toBe(false);
+	expect(stats.text).toContain('Mode : 8 (2 fois)');
+	expect(stats.text).toContain(
+		'(méthode des deux moitiés, celle de certaines calculatrices : Q1 = 2,5 ; Q3 = 7,5)'
+	);
+	// Le texte lu rend l'espace insécable en espace ordinaire
+	expect(stats.text).toMatch(/Coefficient de variation ≈ 49,59\s% \(σ \/ moyenne\)/);
+	await stats.line.screenshot({ path: info.outputPath('stats-indicateurs.png') });
+
+	const fit = await calc(page, '.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 : 12 ; 15 ; 19 ; 22 ; 27 ; 30');
+	expect(fit.text).toContain('Covariance cov(x ; y) = 10,75 (division par n)');
+	await fit.line.screenshot({ path: info.outputPath('ajustement-covariance.png') });
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await stats.line.scrollIntoViewIfNeeded();
+	await stats.line.screenshot({ path: info.outputPath('stats-telephone.png') });
+});

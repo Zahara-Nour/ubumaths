@@ -541,8 +541,9 @@ describe('erreurs : le message dit quoi taper', () => {
 describe('.stats écrit σ puis s', () => {
 	it('σ (division par n) puis s (division par n − 1)', () => {
 		const lines = answer('.stats 1 ; 2 ; 3 ; 4 ; 5 ; 6').split('\n');
-		expect(lines.at(-2)).toBe('Écart type σ ≈ 1,71 (division par n)');
-		expect(lines.at(-1)).toBe('Écart type d’échantillon s ≈ 1,87 (division par n − 1)');
+		// Le coefficient de variation vient après (lois-post-bac, L3a)
+		expect(lines.at(-3)).toBe('Écart type σ ≈ 1,71 (division par n)');
+		expect(lines.at(-2)).toBe('Écart type d’échantillon s ≈ 1,87 (division par n − 1)');
 	});
 
 	it('une seule valeur : pas de s', () => {

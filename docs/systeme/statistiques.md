@@ -40,11 +40,12 @@ le module voulu.
 | Fichier                                       | Rôle                                                                                                                                                                                       |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/lib/statistics/describe.ts`              | Série brute / à effectifs : `Summary`, tableau d'effectifs, fréquences de catégories                                                                                                       |
+| `src/lib/statistics/more-indicators.ts`       | Mode, quartiles des deux moitiés (comparaison avec certaines calculatrices), coefficient de variation : `.stats` seulement                                                                 |
 | `src/lib/statistics/classes.ts`               | Série en classes `[a ; b[` : moyenne aux centres, médiane et quantiles interpolés                                                                                                          |
 | `src/lib/statistics/cumulative.ts`            | `reaches` / `isExactly` : comparer un cumul à un seuil (tolérance relative 1e-12)                                                                                                          |
 | `src/lib/statistics/cross-table.ts`           | Tableau croisé : totaux, fréquences, fréquences conditionnelles                                                                                                                            |
 | `src/lib/statistics/fit.ts`                   | `fitAffine` : moindres carrés en flottants, paires complètes (atelier)                                                                                                                     |
-| `src/lib/statistics/bivariate.ts`             | Deux variables en fractions EXACTES : point moyen, droite, r, prévisions                                                                                                                   |
+| `src/lib/statistics/bivariate.ts`             | Deux variables en fractions EXACTES : point moyen, droite, r, covariance, prévisions                                                                                                       |
 | `src/lib/statistics/variable-change.ts`       | `z = ln(y)`, `t = x²`… : lecture, domaine, ajustement décimal, relation retrouvée                                                                                                          |
 | `src/lib/statistics/fraction.ts`              | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `div`, `sqrt` exacte                                                                                            |
 | `src/lib/statistics/exact-summary.ts`         | Les indicateurs et le tableau d'une série, en fractions (`exactSummary`), pour les valeurs pleines de `.stats`                                                                             |
@@ -100,6 +101,13 @@ _Vérifié le 2026-12-08._
   (effectif / amplitude = hauteur d'histogramme), fréquences cumulées ; moyenne aux centres,
   indice de la classe médiane, médiane estimée par interpolation linéaire.
   `estimateClassQuantile(classes, percent)` : même interpolation pour un quantile quelconque.
+- `more-indicators.ts` (lois-post-bac, L3a ; D8), sur les lignes fusionnées de `summarizeTable`
+  (une série à effectifs n'est jamais dépliée) : `modeOf` (toutes les valeurs ex aequo),
+  `halvesQuartiles` (Q1 et Q3 par la méthode des deux moitiés, la médiane exclue si n est impair :
+  celle de TI « 1-Var Stats » et de Casio réglé sur « Std » ; null pour un effectif total de 1),
+  `variationCoefficient` (σ / moyenne en %, null si la moyenne n'est pas strictement positive,
+  Q-L3-2). **Les quartiles de l'Atelier restent ceux du programme** : `.stats` n'écrit les deux
+  moitiés qu'à côté, et seulement quand ils diffèrent. Ni la vue Données ni les blocs ne les écrivent.
 - `crossTable(counts, mode)` : modes `effectifs`, `fréquences`, `fréquences par ligne`,
   `fréquences par colonne` (`CrossTableMode`) ; `null` dans une case quand le total de sa ligne
   ou colonne est nul.
@@ -110,11 +118,11 @@ _Vérifié le 2026-12-08._
 
 Trois ajustements affines coexistent, chacun pour un usage :
 
-| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                           |
-| -------------- | ------------------- | ------------------------------------------------ | ----------------------------------------------------- |
-| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`)                            |
-| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement` / `.linreg` |
-| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels)      |
+| Fonction       | Arithmétique        | Rend                                                                                                                      | Utilisé par                                           |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées                                                                                 | atelier (`desk.svelte.ts`)                            |
+| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), covariance (division par n, écrite par `.ajustement` seulement, Q-L3-3), min/max x | bloc ` ```nuage `, atelier, `.ajustement` / `.linreg` |
+| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                                                                                            | changement de variable (ln, log, √ irrationnels)      |
 
 - Prévisions exactes : `predictY`, `predictX` (null si pente nulle), `isInterpolation`
   (x dans l'étendue observée, bornes comprises). Leurs lignes (`exactPredictionLines`,
@@ -396,7 +404,14 @@ _Vérifié le 2026-12-08._
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
     (`formatSummary` inchangé) ; ce s est recalculé là de la variance (√(V × n/(n − 1))), pas
-    par `sample.ts`.
+    par `sample.ts`. **Indicateurs de D8** (PR L3a, phase 0 du lot 3 § 1 et § 2 ;
+    `withMoreIndicators`, `web-repl-engine.ts`) : dans `.stats`, « Mode : 15 (3 fois) » après la
+    médiane (ex aequo nommés jusqu'à 5, « (effectif 8) » pour une série à effectifs, « aucune
+    valeur ne revient »), « (méthode des deux moitiés, celle de certaines calculatrices : Q1 = … ;
+    Q3 = …) » après Q3 quand ils diffèrent du programme, « Coefficient de variation ≈ 26,67 %
+    (σ / moyenne) » en dernier (espace insécable avant %) ; dans `.ajustement` / `.linreg`, sans
+    changement de variable, « Covariance cov(x ; y) = … (division par n) » après r. Le bloc
+    ` ```nuage `, la vue Données et l'action « Ajustement affine » ne changent pas (Q-L3-3).
 
 _Vérifié le 2026-12-08._
 
