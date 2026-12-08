@@ -3418,6 +3418,10 @@ _Vérifié le 2026-12-08._
     la calculatrice) : droite de référence facultative (`StatChart` et `stat-chart-typst.ts` la
     sautent si absente) ; la graduation du bord droit (`1000`, `10 000`) est alignée à droite
     à l'écran, sinon elle sortait du cadre.
+    `withNormalCurve` (`simulation-scene.ts`, lois-post-bac L3g) : l'histogramme des moyennes
+    ramené à une aire de 1 et la courbe N(μ ; σ²/n) par-dessus (`densityCurve`), pour le curseur
+    du théorème central limite de l'Atelier ; `HistogramScene.samples` (de quoi retirer les
+    échantillons) n'est posé que par l'Atelier, jamais par un bloc de document.
 11. **`builders/` ne calcule rien** : le tableau affiché vient de la grille de `mathAST` qui écrit
     aussi la conclusion ; recalculer les ferait diverger.
 12. **Valeur masquée `?` d'un bloc à geste** (chantier [fuite-enonce](../archive/wip/fuite-enonce-progress.md)) :

@@ -33,6 +33,7 @@
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
 	import ScatterDragView from './ScatterDragView.svelte';
+	import SampleMeansView from './SampleMeansView.svelte';
 	import { provideLawWriter } from '#lib/components/markdown/law-writer.ts';
 	import { forgetLineStates } from '#lib/components/markdown/law-handle-state.svelte.ts';
 	import { forgetLineCursors } from '#lib/components/markdown/nodes/LawCdfPair.svelte';
@@ -1032,6 +1033,16 @@
 								     `.ajustement` avec les valeurs du dessin, la ligne reste -->
 								{#key chart.drag}
 									<ScatterDragView scene={chart} write={(line) => desk.write(line)} />
+								{/key}
+							{:else if chart.kind === 'histogramme' && chart.samples}
+								<!-- Théorème central limite (L3g, Q-L3-7) : courbe N(μ ; σ²/n) et curseur n,
+								     « Écrire » ajoute `.échantillons` au n du curseur, la ligne reste -->
+								{#key chart.samples}
+									<SampleMeansView
+										scene={chart}
+										samples={chart.samples}
+										write={(line) => desk.write(line)}
+									/>
 								{/key}
 							{:else}
 								<StatChart scene={shownChart(chart, entry)} />

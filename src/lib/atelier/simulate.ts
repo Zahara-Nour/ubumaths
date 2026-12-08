@@ -26,7 +26,8 @@ import {
 } from '#lib/statistics/simulation.ts';
 import { createRandomSource } from '#lib/utils/random.ts';
 import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
-import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import type { SampleMeansData, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { sampleMeansAt, withinSentence } from './sample-means';
 import {
 	buildRunningMeanScene,
 	buildSampleMeansScene
@@ -54,7 +55,7 @@ const USAGE =
 const FREQUENCY_USAGE =
 	'Écris la commande ainsi : .fréquence L M 1000 (valeurs, probabilités, nombre de tirages).';
 const SAMPLES_USAGE =
-	'Écris la commande ainsi : .échantillons L M 50 100 (valeurs, probabilités, nombre d’échantillons, taille).';
+	'Écris la commande ainsi : .échantillons L M 50 100 (valeurs, probabilités, nombre d’échantillons, taille), ou .échantillons X 1000 30 pour la loi retenue de X.';
 
 // =============================================================================
 // Fonctions
@@ -245,13 +246,20 @@ export function frequencyCommand(
 	};
 }
 
-/** `.échantillons L M N n` : N échantillons de taille n, et leur histogramme (Q75, Q82) */
+/**
+ * `.échantillons L M N n` : N échantillons de taille n, et leur histogramme (Q75, Q82) ;
+ * `.échantillons X N n` : ceux de la loi retenue de X (lois-post-bac, L3g). Le
+ * dessin porte de quoi retirer les échantillons à un autre n (`sample-means.ts`).
+ */
 export function samplesCommand(
 	atelier: CalcHolder,
 	argument: string,
 	seed: number
 ): SimulateResult {
 	const parts = argument.trim().split(/\s+/);
+	if (parts.length === 3 && listNamed(atelier, parts[0]) === null) {
+		return lawSamples(atelier, parts[0], parts[1], parts[2], seed);
+	}
 	// Deux nombres : pas d'espace de milliers ici (« 1 000 » serait ambigu)
 	if (parts.length !== 4) return { ok: false, message: SAMPLES_USAGE };
 	const [valuesName, probabilitiesName, countText, sizeText] = parts;
@@ -265,18 +273,85 @@ export function samplesCommand(
 	if (!outcome.ok) return outcome;
 
 	const { means, expectation, deviation, margin, within } = outcome.value;
-	// 100 % seulement si TOUS y sont (999 sur 1 000 ne s'arrondit pas à 100)
-	const percent =
-		within === sampleCount ? 100 : Math.min(99, Math.round((100 * within) / sampleCount));
-	// 0 et 1 au singulier, en français
-	const plural = within > 1;
+	const data: SampleMeansData = {
+		source: {
+			kind: 'listes',
+			values: [...found.values.values],
+			probabilities: [...found.probabilities.values]
+		},
+		sampleCount,
+		sampleSize,
+		seed,
+		prefix: `.échantillons ${valuesName} ${probabilitiesName} ${sampleCount}`,
+		curve: deviation > 0
+	};
 	return {
 		ok: true,
 		text: [
-			`${grouped(sampleCount)} ${sampleCount === 1 ? 'échantillon' : 'échantillons'} de ${grouped(sampleSize)} ${sampleSize === 1 ? 'tirage' : 'tirages'} de ${valuesName} avec probabilités ${probabilitiesName} (graine ${seed})`,
+			`${samplesTitle(sampleCount, sampleSize, seed, `${valuesName} avec probabilités ${probabilitiesName}`)}`,
 			`μ = ${formatFraction(expectation)} ; σ ≈ ${thousandth(deviation)} ; 2σ/√n ≈ ${thousandth(margin)}`,
-			`${grouped(within)} ${plural ? 'échantillons' : 'échantillon'} sur ${grouped(sampleCount)} (${percent} %) ${plural ? 'ont' : 'a'} une moyenne à moins de ${thousandth(margin)} de μ`
+			withinSentence(within, sampleCount, margin)
 		].join('\n'),
-		chart: buildSampleMeansScene(means, expectation.toNumber(), margin, 'fr')
+		chart: { ...buildSampleMeansScene(means, expectation.toNumber(), margin, 'fr'), samples: data }
+	};
+}
+
+/** « 1000 échantillons de 30 tirages de X (graine 42) » */
+function samplesTitle(sampleCount: number, sampleSize: number, seed: number, of: string): string {
+	return `${grouped(sampleCount)} ${sampleCount === 1 ? 'échantillon' : 'échantillons'} de ${grouped(sampleSize)} ${sampleSize === 1 ? 'tirage' : 'tirages'} de ${of} (graine ${seed})`;
+}
+
+/** μ écrit pour la phrase : `μ = E(X) = 2`, `μ = E(X) ≈ 1,667` */
+function meanText(variable: string, mu: number): string {
+	const shown = roundNumber(mu, 3);
+	const exact = Math.abs(shown - mu) <= 1e-9 * Math.max(1, Math.abs(mu));
+	return `μ = E(${variable}) ${exact ? '=' : '≈'} ${formatStatNumber(shown, 'fr')}`;
+}
+
+/** `.échantillons X N n` : la loi retenue de X, tirée comme `.confiance X` (L2h) */
+function lawSamples(
+	atelier: CalcHolder,
+	variable: string,
+	countText: string,
+	sizeText: string,
+	seed: number
+): SimulateResult {
+	const head = atelier.lawOf(variable);
+	if (head === undefined) {
+		return {
+			ok: false,
+			message: `${variable} n’a pas de loi : écris d’abord sa loi (par exemple .exponentielle ${variable} 0,5), puis .échantillons ${variable} 1000 30.`
+		};
+	}
+	const sampleCount = readCount(countText);
+	const sampleSize = readCount(sizeText);
+	const data: SampleMeansData = {
+		source: { kind: 'loi', variable, head },
+		sampleCount,
+		sampleSize,
+		seed,
+		prefix: `.échantillons ${variable} ${sampleCount}`,
+		curve: true
+	};
+	const outcome = sampleMeansAt(data, sampleSize);
+	if (!outcome.ok) return outcome;
+	const { means, mu, deviation, margin, within } = outcome.value;
+	if (![mu, deviation].every(Number.isFinite)) {
+		return {
+			ok: false,
+			message: `La loi de ${variable} a des valeurs trop grandes pour être tirée ici.`
+		};
+	}
+	return {
+		ok: true,
+		text: [
+			samplesTitle(sampleCount, sampleSize, seed, variable),
+			`${meanText(variable, mu)} ; σ ≈ ${thousandth(deviation)} ; 2σ/√n ≈ ${thousandth(margin)}`,
+			withinSentence(within, sampleCount, margin)
+		].join('\n'),
+		chart: {
+			...buildSampleMeansScene(means, mu, margin, 'fr'),
+			samples: { ...data, curve: deviation > 0 }
+		}
 	};
 }
