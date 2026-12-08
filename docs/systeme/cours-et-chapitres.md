@@ -556,7 +556,9 @@ réduites à leur libellé.
 avec leurs fiches, exercices et séries rattachés (ni masqués ni retirés), et références des 10 dernières
 séances de la classe (hors la séance ouverte), la plus récente d'abord. Lecture en échec → liste
 vide et trace, jamais une page fermée. Les documents d'un chapitre ne sont pas proposés (pas un
-type de ressource). Ce que l'éditeur en montre : [ubumark](ubumark.md).
+type de ressource). Les éditeurs des travaux à faire lisent aussi le texte de la séance
+(`resourceContext`) : le chapitre qui y est cité vaut pour eux. Ce que l'éditeur en montre :
+[ubumark](ubumark.md).
 
 Plus de lecture HTML : les 4 lignes écrites avant le chantier en HTML (TipTap) ont été
 converties le 2026-11-08 (migration `20261106164230_cahier_texte_conversion_ubumark.sql`), puis

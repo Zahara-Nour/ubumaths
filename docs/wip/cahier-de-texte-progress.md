@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, PR 1 en cours (pas encore ouverte)._
+_Mis à jour le 2026-12-08, PR 1 prête (ouverture en cours)._
 
-- **État** : sur la branche, commités et vérifiés à l'écran (Chrome, serveur 5177, compte prof local) : (a) liste cliquable des types après `[[` (`typeChoiceItems`, `TYPE_CHOICES` dans `prefixes.ts`) ; un clic écrit `[[fiche:` et la popup reste ouverte ; (b) suggestions avant frappe : chapitres de la classe tant qu'aucun n'est cité, puis contenu (fiches, exercices) des chapitres cités, puis « Cités récemment » (10 dernières séances), chargées par la page de séance (`loadJournalResourceSuggestions`, aucune nouvelle API) ; (d) `controle:` et libellé « Contrôle ». `check:incremental` 0 erreur.
-- **Prochaine action** : après la réponse de David, (c) séries au catalogue : nouveau type `series` (`kinds.ts`, registre, `KIND_LABELS`, Zod), `serie:` → séries, branche de la vue `resources` (migration, rollback en commentaire, intégration rouge sans elle, `security-auditor`), séries de chapitre (`chapter_series`) dans les suggestions, type « Série » dans `TYPE_CHOICES`. Puis revue (`code-reviewer` + `security-auditor`), doc `cours-et-chapitres.md`, PR.
-- **En attente de David** : (1) confirmer « aucun accès nouveau » pour les séries dans la recherche (prof : les siennes, admin : toutes, élève : celles qu'il lit déjà ; recherche réservée prof/admin) ; doublon contrôle/série laissé, chacun étiqueté ; (2) lien d'une série citée pour l'élève : **(a)** titre seul sans lien (recommandé) ou **(b)** lien vers la page du chapitre qui la contient.
-- **Pièges en cours** : les documents d'un chapitre (`chapter_documents`) ne sont pas un type de ressource, donc pas suggérés ; base locale : fiche + exercice ajoutés au chapitre « Le modèle quadratique » de la classe 1SPE 2 et une référence dans sa séance du 2026-11-20 (données d'essai locales) ; `pnpm prevenir question` ne prend pas de texte.
+- **État** : PR 1 sur la branche : liste des types après `[[` (`[[co` → Contrôle, Construction puis résultats), suggestions avant frappe (chapitres de la classe, contenu des chapitres cités — fiches, exercices, séries —, cités récemment ; les travaux à faire lisent le texte de la séance), `controle:`, séries au catalogue (type `series`, `serie:`, migration `20261208180909_resources_series.sql`, intégration rouge sans elle puis verte). Revues faites : `code-reviewer` (2 points corrigés), `security-auditor` (aucun bloquant ; test renforcé : vue = table pour chaque compte, anon `42501`). Vérifié dans Chrome (5177).
+- **Prochaine action** : PR 1 ouverte → `pnpm pr:merger <n>` ; au merge, `db:migrate` de `20261208180909` (4 conditions réunies ; `migration list --linked` d'abord). Puis **PR 1b** : lien « Lancer » d'une série citée (page `/automaths/serie/<id>`, Saisie, accès élève/lien public pour une série citée dans une séance publiée de la classe ; phase 0 des comportements à écrire, puis tests, `security-auditor`).
+- **En attente de David** : rien pour la PR 1. PR 5 : repli pour une classe sans emploi du temps.
+- **Pièges en cours** : `chapter_documents` n'est pas un type de ressource (non suggéré) ; mono-professeur : un test d'intégration ne crée qu'un seul compte prof ; base locale : fiche, exercice et série ajoutés au chapitre « Le modèle quadratique » (1SPE 2) + références dans la séance du 2026-11-20 (essais) ; `pnpm prevenir question` ne prend pas de texte.
 - **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-cahier-de-texte`, `feat/cahier-de-texte`.
 
 ## Constat (2026-12-08)
