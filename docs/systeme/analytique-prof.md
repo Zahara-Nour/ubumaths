@@ -8,11 +8,12 @@ couvre:
   - 'src/routes/api/teacher/classes/*/analytics/**'
   - 'src/routes/(protected)/dashboard/teacher/students/*/+page.*'
   - 'src/routes/(protected)/dashboard/teacher/students/*/__tests__/**'
+verifie: 2026-12-08
 ---
 
 # Analytique prof — la page « analytics » d'une classe
 
-> Corrigée le 2026-12-08 (chemins, symboles, bornes et accès confrontés au code ; comportements non tous relus). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Historique du chantier (V2.0, juin 2026) :
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Historique du chantier (V2.0, juin 2026) :
 > [teacher-analytics-progress.md](../archive/wip/teacher-analytics-progress.md) (archivé, ne décrit
 > pas le code actuel).
 
@@ -25,7 +26,7 @@ classes du prof. Elle montre l'état de la classe sous trois onglets :
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | 📘 Connaissances | Mémorisation (FSRS) des **points du programme** travaillés, activité, notes de révision                                                                      | `skill_attempts`, `question_template_points` → `curriculum_points`, `srs_card_stats`      |
 | 🎯 Compétences   | Niveaux des six **compétences mathématiques** et observables à consolider                                                                                    | `math_competences`, `student_competence_level`, `student_observable_state`, `observables` |
-| Surveillance     | Drapeaux anti-triche non résolus (badge = leur nombre ; « ? » si le compteur est illisible, au chargement comme au rafraîchissement : `unresolved-count.ts`) | `srs_anti_fraud_flags` — voir [srs.md](srs.md) (anti-triche éteint en prod)               |
+| 🚨 Surveillance  | Drapeaux anti-triche non résolus (badge = leur nombre ; « ? » si le compteur est illisible, au chargement comme au rafraîchissement : `unresolved-count.ts`) | `srs_anti_fraud_flags` — voir [srs.md](srs.md) (anti-triche éteint en prod)               |
 
 Termes ([CONTEXT.md](../../CONTEXT.md)) : Point du programme, branche, notion, compétences
 mathématiques. L'interface et le code disent « point du programme » (`CurriculumPoint` dans les noms :
@@ -44,6 +45,8 @@ partout, page comme endpoints (analytique et anti-triche ; décision du 2026-10-
 s'élève quand il a besoin de l'admin ; l'élévation laisse le rôle de session à `teacher`
 ([auth.md](auth.md)). Mono-prof : aucun
 `teacher_id` de classe n'entre en jeu ([ADR 0002](../adr/0002-mono-professeur-ecole-frontiere-sociale.md)).
+
+_Vérifié le 2026-12-08._
 
 ## Les widgets
 
@@ -130,9 +133,9 @@ contrôle (`QuestionErrorsPanel.svelte`, partagé avec [evaluations.md](evaluati
 - Aucune réponse écrite → « Pas encore de réponse écrite sur ce point (les flash-cards ne gardent pas de
   réponse). » ; lecture en échec → message dans l'onglet, les élèves restent.
 
-Le widget B apparaît dans « Détail par élève », après choix d'un élève et d'une branche. Le sélecteur ne propose que les branches du niveau de la classe, dans l'ordre de l'arbre
+Le widget B apparaît dans « Détail par élève », pour l'élève et la branche choisis (le premier élève et la première branche le sont d'office). Le sélecteur ne propose que les branches du niveau de la classe, dans l'ordre de l'arbre
 (`getProgrammeTree`). Classe sans niveau : pas de sélecteur, B est remplacé par « Le niveau de votre
-… n'est pas renseigné. » (et l'API rend une courbe vide).
+Bataillon n'est pas renseigné. » (et l'API rend une courbe vide).
 
 Onglet 🎯 Compétences :
 
@@ -142,9 +145,11 @@ Onglet 🎯 Compétences :
 - **G — Observables à consolider** (`TopObservablesToConsolidate.svelte`) : observables vus au moins
   une fois dans la classe, triés par part d'élèves dont `count_minus > count_plus`.
 
-En-tête : bouton **Export compétences** (→ [export-competences.md](export-competences.md)),
-**Mode projection** (noms anonymisés « Élève 1… »), **Actualiser** (incrémente `refreshNonce`, que
+En-tête : bouton **Exporter les compétences** (→ [export-competences.md](export-competences.md)),
+**Mode projection** (noms anonymisés « Galopin 1… », `lore.entities.student`), **Actualiser** (incrémente `refreshNonce`, que
 chaque widget suit dans son `$effect` de chargement).
+
+_Vérifié le 2026-12-08._
 
 ## Suivi d'un élève (page à part)
 
@@ -189,6 +194,8 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
 - Les quatre blocs sont lus en parallèle (`Promise.allSettled`) : un bloc en échec le dit (journalisé), les
   autres restent.
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
 - Page : `src/routes/(protected)/dashboard/teacher/classes/[classId]/analytics/+page.svelte` et
@@ -219,6 +226,8 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
 - Composants : `src/lib/components/teacher/analytics/` (`curriculum-point-badge-meta.ts` : icône, couleur et libellé d'un badge, partagés avec la page de suivi ; `RegularityTable.svelte` : tableau de régularité, partagé par la grille C, le suivi et le carnet de liaison (une rangée, sans colonne de nom, en « jours de travail ») ; 7 widgets, `AnalyticsModal` du widget G, `PointDetailsModal` du widget E) ; onglet
   Surveillance : `src/lib/components/teacher/anti-fraud/`.
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 - Lecture seule : la page n'écrit rien. Les niveaux de compétence viennent des caches tenus par le
@@ -226,6 +235,8 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
   compétences »).
 - Un élève hors classe ne passe pas par les routes par élève (contrôle `class_members`).
 - Carte partagée entre deux programmes : une seule colonne, celle du niveau de la classe.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -236,6 +247,8 @@ admin et élève refusés). Loader : `classes/[classId]/analytics/__tests__/page
 (compteur de signalements illisible → `null`, pas 0). Suivi d'un élève : `students/[studentId]/__tests__/` (`suivi-load.test.ts` : loader, 400, 403, admin refusé, chaque bloc en échec seul ; `suivi-page.svelte.test.ts` : rendu de la page, quatre blocs, retour selon l'origine) ; retours dans `src/lib/navigation/__tests__/return-links.test.ts`. Intégration base : `tests/integration/regularite-comptee-en-base.test.ts` et
 `taux-par-point-compte-en-base.test.ts` (fonctions de comptage).
 
+_Vérifié le 2026-12-08._
+
 ## Décisions
 
 - Revue du 2026-06-10 : pas d'export CSV des grilles, pas de comparatif inter-classes, pas de cache
@@ -243,6 +256,8 @@ admin et élève refusés). Loader : `classes/[classId]/analytics/__tests__/page
   justifie. Seul candidat retenu « si friction confirmée » : ouvrir B + D depuis une cellule de la
   grille A (non fait).
 - [ADR 0008](../adr/0008-referentiel-famille-a-abandonne.md) — famille A abandonnée.
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
@@ -253,4 +268,6 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - **Deux « acquis » différents** : la grille A calcule un badge **FSRS** depuis `srs_card_stats` ;
   elle ne lit pas `student_point_state` (régime d'acquisition `fluence` / `diversite`). Un point
   peut être « acquis » pour l'un et pas pour l'autre ; la page ne montre pas le second. Tranché le
-  2026-10-12 : on ne change rien tant que `student_point_state` est vide en prod.
+  2026-10-12 : on ne change rien tant que `student_point_state` est vide en prod (non vérifié le 2026-12-08 : état de la prod).
+
+_Vérifié le 2026-12-08._

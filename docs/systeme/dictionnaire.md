@@ -13,11 +13,12 @@ couvre:
   - 'src/routes/(public)/games/mathemo/dictionary-words.ts'
   - 'src/routes/(protected)/dev/mots-cliquables/**'
   - 'supabase/migrations/*_dictionnaire_*.sql'
+verifie: 2026-12-08
 ---
 
 # Dictionnaire, glossaire et mots cliquables
 
-> Corrigée le 2026-12-08 (carte du code, constantes, migrations, tests confrontés au code ; comportements des mots cliquables non relus phrase par phrase). L'état des lots de données et l'histoire de la reprise en
+> Revérifiée en entier le 2026-12-08 (`verifie:`). L'état des lots de données et l'histoire de la reprise en
 > base sont dans [lexique-progress.md](../wip/lexique-progress.md),
 > [lexique/](../wip/lexique/) et [dictionnaire-en-base-progress.md](../wip/dictionnaire-en-base-progress.md)
 > — cette doc ne les recopie pas.
@@ -32,6 +33,8 @@ Termes ([CONTEXT.md](../../CONTEXT.md), § « Le dictionnaire ») : Dictionnaire
 cliquable. ⚠️ « lexique » désigne le **lore** (`src/lib/config/lore.ts`, voir
 [univers-chiphre.md](univers-chiphre.md)), pas les mots mathématiques — même si le module des mots
 cliquables s'appelle `src/lib/dictionary/` (nom historique du chantier « lexique »).
+
+_Vérifié le 2026-12-08._
 
 ## Carte du code
 
@@ -74,6 +77,8 @@ cliquables s'appelle `src/lib/dictionary/` (nom historique du chantier « lexiqu
 
 Page de test (admin seul) : `/dev/mots-cliquables` (`src/routes/(protected)/dev/mots-cliquables/+page.svelte`, ex-`/demo/mots-cliquables`).
 
+_Vérifié le 2026-12-08._
+
 ## Modèle
 
 ### Une entrée (`MathTerm`, table `dictionary_entries`)
@@ -91,15 +96,15 @@ principal), `seeAlso` (lien vers une page du Cabinet Noir, liste blanche `SEE_AL
 
 `slug` est l'adresse de la page du terme (`/glossaire/<slug>`, chantier seo) : terme (+ sens), en
 minuscules, sans accents, tirets (`base-puissance`, `ecart-interquartile`). Le trigger
-`dictionary_entries_slug` (droits de l'appelant) la pose à la création, avec un suffixe `-2`, `-3`…
+`dictionary_entries_slug` la pose à la création, avec un suffixe `-2`, `-3`…
 en cas de collision, puis la **fige** : renommer le terme ne la change pas (lien indexé par Google
 jamais cassé, choix de David du 2026-10-29). Personne ne l'écrit, pas même le prof.
 
 `dictionary_entry_versions` garde, à chaque modification, l'entrée **telle qu'elle était avant**
-(trigger `dictionary_entries_keep_version`, droits de l'appelant ; auteur et dates posés par le
-trigger, jamais par l'appelant). Le trigger est `SECURITY DEFINER`, gardé par `is_teacher()` (`is_admin()` avant l'écart D43,
-migration `20261205155549_dictionnaire_au_prof`) :
-personne n'écrit directement dans l'historique.
+(trigger `dictionary_entries_keep_version` ; auteur et dates posés par le trigger, jamais par
+l'appelant). Le trigger est `SECURITY DEFINER`, gardé par `is_teacher()` (`is_admin()` avant l'écart
+D43, migration `20261205155549_dictionnaire_au_prof`) : personne n'écrit directement dans
+l'historique. Le trigger `dictionary_entries_slug` (adresse), lui, tourne avec les droits de l'appelant.
 
 ### Lecture par niveau (`model.ts`)
 
@@ -131,8 +136,7 @@ personne n'écrit directement dans l'historique.
 - `/glossaire/<slug>` : titre d'onglet « terme (sens) : définition (maths) », description = première définition
   en texte brut (≤ 155 caractères), toutes les définitions et tous les exemples **chacun avec son
   niveau** (la page ne suit pas le filtre de niveau de la liste), histoire, synonymes, « Voir
-  aussi », `BackLink` vers `/glossaire`. Un renvoi qui a sa propre définition (« Thalès », 6 en
-  prod) garde sa page, avec « Voir : » le terme cité.
+  aussi », `BackLink` vers `/glossaire`. Un renvoi qui a sa propre définition (« Thalès » ; leur nombre en prod : non vérifié le 2026-12-08) garde sa page, avec « Voir : » le terme cité.
 - Adresse inconnue ou hors format, entrée masquée → 404. Renvoi nu → **308** vers le terme
   cité, en un seul saut (`redirectTargetOf`) : jamais vers un autre renvoi nu ni vers lui-même
   (sinon le renvoi a sa page, avec « Voir : ») ; 404 si le terme cité manque.
@@ -142,7 +146,8 @@ personne n'écrit directement dans l'historique.
 
 - `MarkdownRenderer` lit le niveau posé par `provideLexicon` ; au premier énoncé qui en demande,
   `loadLexiconRuntime` charge ensemble le dictionnaire (`fetchDictionary`) et le module `runtime`
-  (`createLexicon` → `createLinker`). Le texte s'affiche d'abord sans soulignement.
+  (`createLexicon` → `createLinker`). Le texte s'affiche d'abord sans soulignement ; le dictionnaire chargé est relu s'il a plus de 5 minutes
+  (`REFRESH_AFTER_MS`).
 - `createLinker` repère, **première occurrence seulement**, les mots visibles au niveau de lecture
   (mot entier, formes, homonymes) et pose leurs positions dans `TextNode.terms` (`TermRange` :
   `start`, `end`, `ids`). Le nœud texte **n'est pas découpé** et l'AST reçu n'est jamais modifié
@@ -153,7 +158,7 @@ personne n'écrit directement dans l'historique.
   fiche montre les deux sens.
 - Lecture posée par `provideLexicon` (`LexiconReading`) : `grade` (définitions de la fiche),
   `linkGrade` (choix des mots soulignés), `link` (options de `linkDocument`). Un niveau seul vaut
-  pour les deux, sans option (démo, structure, programmes).
+  pour les deux, sans option (démo, structure).
 - Sur une carte (`provideQuestionLexicon`, chantier `mots-cliquables`, 2026-11-17) :
   - **Élève** : son niveau (`readReaderGrade`, posé par le layout racine) pour les deux.
     **Professeur ou visiteur** (`questionReadingGrades`) : soulignement au **plus haut** niveau de
@@ -183,8 +188,10 @@ personne n'écrit directement dans l'historique.
   (`visibility.svelte.ts`) : choix valable pour toutes les cartes, mémorisé sur l'appareil
   (`chiphre:mots-du-dictionnaire`), masqué si le stockage est illisible. Masqué : à la souris, le
   mot reste cliquable et se souligne au survol ; au doigt (`canHover`, `(hover: hover)`), il reste
-  du texte ; au clavier, `tabindex=-1`. Hors d'une carte (démo, structure, programmes), les mots
+  du texte ; au clavier, `tabindex=-1`. Hors d'une carte (démo, structure), les mots
   restent soulignés.
+
+_Vérifié le 2026-12-08._
 
 ## Invariants
 
@@ -205,6 +212,8 @@ personne n'écrit directement dans l'historique.
   liste blanche (`SEE_ALSO_PATHS`, contrainte `^/chiffrement`).
 - Aucune trace côté serveur des mots consultés (décision du 2026-10-08).
 
+_Vérifié le 2026-12-08._
+
 ## Comment étendre
 
 - **Corriger / ajouter une entrée** : l'onglet « Dictionnaire » de « Mes contenus »,
@@ -223,6 +232,8 @@ personne n'écrit directement dans l'historique.
   composant en composant.
 - **Nouvelle colonne** : migration additive, puis `pnpm db:types` (même PR),
   `DICTIONARY_COLUMNS` et `dictionaryRowSchema` dans `entry-schema.ts`, `MathTerm` dans `model.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -247,6 +258,8 @@ personne n'écrit directement dans l'historique.
 
 Copies figées des lots validés par David : `tests/fixtures/lexique/` (aucun test ne lit `docs/`).
 
+_Vérifié le 2026-12-08._
+
 ## Décisions
 
 - [ADR 0022](../adr/0022-dictionnaire-en-base-admin.md) — le dictionnaire vit en base, le prof le
@@ -254,6 +267,8 @@ Copies figées des lots validés par David : `tests/fixtures/lexique/` (aucun te
 - Décisions du chantier (repérage mixte, niveau de lecture, contextes, traces) : début de
   [lexique-progress.md](../wip/lexique-progress.md). Spécification des mots cliquables :
   [lot2-mots-cliquables-spec.md](../wip/lexique/lot2-mots-cliquables-spec.md).
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
@@ -266,3 +281,5 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
   (`db:reset`) contient la reprise (la référence), puis les entrées ajoutées par migration, chacune
   avec sa copie figée sous `tests/fixtures/lexique/` (2026-10-11 : `mots-lecture-2026-10-11.ts`) ;
   `dictionnaire-lecture.test.ts` et `dictionnaire-en-base.test.ts` comparent la base à cette suite.
+
+_Vérifié le 2026-12-08._
