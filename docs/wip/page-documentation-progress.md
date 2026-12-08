@@ -2,23 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08 au soir, lots de revérification finis (L01–L113)._
+_Mis à jour le 2026-12-08, après #3777 (PR 2, tri en prod : mergée, pas encore en prod)._
 
-- **État** : PR 1 (#3770) mergée, pas en prod. Lots finis : toutes les docs de `systeme/` et
-  `pratiques/` ont `verifie: 2026-12-08`, sauf `systeme/programmes/*` (L21) et
-  `base-de-donnees-tables.md` (générée par `scripts/generate-db-doc.ts`). Bilan dans
-  [le fichier des lots](page-documentation-lots.md#suivi).
-  · **Prochaine action** : PR 2 (tri en prod), dans un worktree NEUF et une session neuve : seuls
-  `systeme/`, `pratiques/`, `adr/` et la carte embarqués ; une doc sans `verifie:` n'est pas listée ;
-  date sous le titre ; titres lus au build ; revoir les exceptions des gardes « bouton signaler » et
-  « comptes fictifs » (#3766). Spec : § « Découpage » et « Décisions du 2026-12-08 (suite) ».
+- **État** : PR 1 (#3770) et PR 2 (#3777) mergées, pas en prod. En prod au prochain `deploy:prod` :
+  seules la carte, `systeme/` et `pratiques/` revérifiées (`verifie:`) et `adr/` ; date sous le titre ;
+  `virtual:docs-index` (titres au build). Hors liste : `systeme/programmes/*`, `base-de-donnees-tables.md`.
+  · **Prochaine action** : PR 3 — navigation : recherche dans le texte côté serveur (titre + phrase
+  trouvée, Q3) ; au téléphone, texte d'abord + bouton « Sommaire » par-dessus (Q4). Worktree neuf.
   · **En attente de David** : programmes (L21) : méthode, ou hors prod ? `base-de-donnees-tables`
   affichée d'office ? `couvre:` pour les pratiques qui n'ont que `verifie:` ? Spec des Palotins (L09) ?
-  `db:neuf` ? D47 ? D49 (services qui reçoivent l'IP des élèves, absents du registre) ? V264 (page
-  publique de confidentialité : cookies dits httpOnly, âge 11-18 ans) ? V265 (carnet assigné en lecture
-  seule) ? L174 (tout prof lit tout `audit_logs`) ? Retrait des worktrees `…-lots` à `…-lots4` (liste `ask`).
-  · **Pièges** : `stash@{0}` « lint-staged automatic backup » laissé tel quel (pas à moi) ; écarts
-  relevés : V252–V276, L153–L182, M61–M80, C45–C68, D47–D51, T39–T40.
+  `db:neuf` ? D47 ? D49 (IP des élèves, services absents du registre) ? V264 (confidentialité : cookies
+  httpOnly, âge 11-18 ans) ? V265 (carnet assigné en lecture seule) ? L174 (tout prof lit tout
+  `audit_logs`) ? Retrait des worktrees `…-lots` à `…-lots4` (liste `ask`).
+  · **Pièges** : `stash@{0}` « lint-staged automatic backup » pas à moi, laissé tel quel.
 
 ## Demande de David (2026-12-08)
 
