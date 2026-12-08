@@ -3243,9 +3243,9 @@ inéquation au rang n d'une suite la garde (`0,8ⁿ < 0,1` → `n > ln(0,1)/ln(0
 2026-11-03) ; en x, l'ensemble (`eˣ > 5` → `S = ]ln 5 ; +∞[`, K9a du chantier calculatrice,
 2026-12-06). Le
 bouton ≈ suit la forme de la réponse (`S ≈ {…}`). Garde : `__tests__/resoudre-registre.test.ts`
-(dernière étape = ligne affichée = réponse du registre ; écarts de lecture de la PR 2c — degrés,
-décimaux tapés, paramètre — figés dans `READ_DIFFERENTLY`). L'Atelier affiche encore la fin de
-ses étapes, pas `result.answer`, jusqu'à la PR 2c.
+(dernière étape = ligne affichée = réponse du registre, aux espaces près ; plus aucun écart de
+lecture toléré depuis la PR 2c). L'Atelier affiche la fin de ses étapes (`solved.answer`,
+`conduite/line.ts`), que ce test tient égale à `result.answer`.
 
 **Étapes écrites comme la réponse** (lot 5f-4 de `simplify-carte`, Q46, 2026-10-25). Les étapes
 d'une équation ou d'une inéquation passent par `stepsAsShown` avant le rendu ; le garde-fou et
@@ -3267,7 +3267,7 @@ l'atelier affiche la réponse du moteur sans « Comment ? ».
 amelioration, 2026-11-11). Le composant des étapes tire le rendu markdown (DOMPurify compris) ;
 il n'est téléchargé qu'au premier « Comment ? » de la session : ~160 Ko gzip de moins à
 l'ouverture de l'atelier (1 467 → 1 308 Ko, avec l'élagage des modules de `src/lib`, voir
-[environnement-de-dev.md](../pratiques/environnement-de-dev.md)). Pendant le chargement, la ligne
+[environnement-de-dev.md](../pratiques/environnement-de-dev.md) ; mesure non vérifiée le 2026-12-08). Pendant le chargement, la ligne
 dépliée dit « Chargement des étapes… » ; une fois chargé, le composant s'affiche aussitôt sur
 toutes les lignes, y compris celles qui avaient échoué (`lazyLoader` : un seul téléchargement, `loaded` réactif, lu sans promesse). Un échec
 (réseau, nouvelle version déployée) affiche « Les étapes n'ont pas pu se charger. » et
@@ -3275,7 +3275,7 @@ toutes les lignes, y compris celles qui avaient échoué (`lazyLoader` : un seul
 appellent `stepsCorrection.load()` dans un `beforeAll`.
 
 **« Résumé / Détaillé »** (`steps-summary.ts`, 2026-10-13). Les commandes qui rédigent
-(simplifier, factoriser, dériver, résoudre, intégrer, domaine — tapées, ou Résoudre / Dériver sur une carte ; `.évaluer` construit le sien, voir plus bas) rendent le même
+(simplifier, factoriser, développer, dériver, résoudre, intégrer, domaine, limite — tapées, ou Résoudre / Dériver sur une carte ; `.évaluer` construit le sien, voir plus bas) rendent le même
 calcul DEUX fois : `steps` en `verbosity: 'detailed'`, `summary` en `'summarized'`. Le moteur
 tourne une fois ; seul `renderAll` est rappelé, et la réponse de la ligne vient du calcul, jamais
 de la rédaction. `summaryOf` compare les deux rendus et rend `undefined` s'ils sont identiques :
@@ -3326,16 +3326,16 @@ puissance d'exposant non entier d'un négatif (`x^{1/2}`, `x^{0.5}`, `x^{1/3}` e
 lycée, $x^a$ défini pour $x > 0$ ; `\sqrt[3]{x}` en −8 = −2 reste accepté) ; sans lettre, « Ce
 calcul n'a pas de valeur : … ». La valeur citée s'écrit comme dans la ligne (`typedValueLatex` :
 `\dfrac{\pi}{2}`, `-\dfrac{1}{2}`). Avant : un dénominateur nul finissait en « Je n'ai pas su
-lire », `\sqrt{-1}`, `\ln 0`, `\tan(\pi/2)`, `\arcsin(2)` passaient pour des résultats. La console
-(`repl.ts`) garde son texte. **Plusieurs lettres** (E6, décision de David du 2026-10-14) :
+lire », `\sqrt{-1}`, `\ln 0`, `\tan(\pi/2)`, `\arcsin(2)` passaient pour des résultats. La sortie
+texte du registre (`output` de `eval.command.ts`, « Result: … Mode: … ») garde son texte. **Plusieurs lettres** (E6, décision de David du 2026-10-14) :
 séparées par « ; », `.évaluer 2a+3b en a=1,5 ; b=2` → `9` (la valeur seule, même pour une
 fonction de l'atelier) ; `CommandArguments.assignments`, dans l'ordre tapé
 (`variable-argument.ts`). La virgule entre deux valeurs (`en a=1,5, b=2`, `en a=1, b=2`, ou
 `en … pour …`) est refusée, même sans ambiguïté : « Sépare les valeurs avec « ; » : .évaluer
-2a+3b en a=1,5 ; b=2, par exemple. » Refus (`eval.command.ts`) : lettre donnée deux fois (« La
-valeur de a est donnée deux fois. »), lettre absente de l'expression (« « c » n'apparaît pas dans
-… »), valeur déjà posée dans l'atelier, redonnée, à une ou plusieurs lettres (`conduite/line.ts`, avant
-le moteur : « a vaut déjà 5 : retire « a=1 », ou efface a avant. »), lettre sans valeur (« Il manque la valeur de b : .évaluer 2a+3b en a=1 ; b=3, par
+2a+3b en a=1,5 ; b=2, par exemple. » Refus : lettre donnée deux fois (`variable-argument.ts` : « La
+valeur de a est donnée deux fois. »), lettre absente de l'expression (`eval.command.ts` : « « c » n'apparaît pas dans
+… »), valeur déjà posée dans l'atelier, redonnée, à une ou plusieurs lettres (`withContextArgument`,
+`context-arguments.ts`, avant le moteur : « a vaut déjà 5 : retire « a=1 », ou efface a avant. »), lettre sans valeur (« Il manque la valeur de b : .évaluer 2a+3b en a=1 ; b=3, par
 exemple. », aussi à une seule valeur donnée), valeur interdite (« Pour $a = 1$ et $b = 0$, ce
 calcul n'a pas de valeur : … »). Un « ; » final sans valeur (`en a=1 ; b`) : « Il manque la
 valeur de b : … » (« x a déjà sa valeur : retire « ; x ». » si la lettre en a une). Une
@@ -3381,7 +3381,7 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
   `f(x) = a x²` répond `4x` (avant : `2 a x`), `g = f'` puis `g'(x)` la dérivée seconde
   (avant : 0). Refus en français : `|x|` (« La dérivée de « f » ne se calcule pas. », avant une
   exception), une suite (`u'(2)` : « « u » est une suite : elle n'a pas de dérivée. », avant 0).
-  Seule la réciproque est encore traduite par l'Atelier avant l'appel (`expandReciprocals`).
+  La réciproque aussi est lue par le registre depuis la PR C6b (`context-reciprocals.ts`).
 - **Substitution** (`withContextCalls` sur une ligne, `withContextArgument` dans une commande) : de l'intérieur vers l'extérieur (`f(f(x))` → a²x), puis
   une seule passe (`maxIterations: 1`) : `f(2x)` itéré donnait `a·2¹⁰x`.
 - **Fonction qui en cite une à paramètre** (`g(x) = f(x)+1`) : `substitutedAstOf(…,
@@ -3568,6 +3568,8 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
   qui touche 0 ou a une borne à paramètre (`x^a de 0 à 1` diverge pour a ⩽ −1). Aussi, bornes en nombres, quand un dénominateur en x contient un paramètre et peut s'annuler sur le segment (`1/(x-a) de 0 à 1`, `1/(x^2-a) de 0 à 1`, `1/(x^2+a^2) de -1 à 1`). Gardés (V61, `nonZeroOnSegment`) : un dénominateur toujours positif (`1/(x^2+a^2+1)`), et, facteurs faits de paramètres seuls mis à part (leur condition « a ≠ 0 » est affichée), chaque facteur en x sans paramètre non nul sur le segment (`1/(a x) de 1 à 2`) ou somme P(x) + Q, P sans paramètre > 0 sur le segment et Q ⩾ 0 (`1/(x^2+a^2) de 1 à 2` → arctan, « (a ≠ 0) »). Même logique hors des divisions (`domainParameters`, revue de V61) : une puissance d'une base en x à paramètre — exposant entier négatif, base non nulle sur le segment (`(x-a)^(-1) de 0 à 1`, qui rendait ln|1 − a| − ln|a|, refusé) ; exposant non entier ou à paramètre, base positive (`(x-a)^{1/2}`, `(x-1)^a de 0 à 2` refusés) — et une fonction d'un argument en x à paramètre : ln, log, √ exigent un argument positif sur le segment (`\ln(x+a^2) de 1 à 2` gardé, `\ln(x-a)`, `\ln(a x)`, `\sqrt{x-a}` refusés) ; sin, cos, exp, arctan, sinh, cosh, tanh, |·| n'exigent rien ; toute autre (tan, arcsin…) refuse. Gardé aussi :
   `x^2 de 0 à a` → a³/3. Une condition toujours vraie ne s'affiche pas (`a^2 + 1 ≠ 0`,
   `isPositive`) ; l'exposant d'une puissance de x est réduit (`x^{a-1+1}` → `x^a`).
+
+_Vérifié le 2026-12-08._
 
 **« Comment ? » d'une ligne de Calcul** (`calculationSteps` dans `evaluate-steps.ts`, branché par
 `typedCalculationSteps` dans `conduite/line.ts` ; phase 0 du retrait de `/calc`, validée par David le
