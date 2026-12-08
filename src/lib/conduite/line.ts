@@ -101,6 +101,7 @@ import { compareCommand } from '#lib/atelier/compare.ts';
 import { testCommand } from '#lib/atelier/test-command.ts';
 import { confidenceCommand } from '#lib/atelier/confidence-command.ts';
 import { classesCommand } from '#lib/atelier/classes-command.ts';
+import { centerCommand, drawCommand } from '#lib/atelier/center-draw.ts';
 import {
 	LAW_COMMAND_NAMES,
 	lawHeadSentence,
@@ -1304,6 +1305,10 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	// Regrouper en classes (lois-post-bac, L3b) : lit un NOM de liste ; le tableau en
 	// texte, servi aussi sans écran (`pnpm math`), l'histogramme dessous
 	classes: (atelier, argument) => classesCommand(atelier, argument),
+	// Centrer-réduire, tirer dans une liste (lois-post-bac, L3h) : lisent un NOM de
+	// liste et en créent une ; servies aussi sans écran (`pnpm math`), la liste écrite
+	center: (atelier, argument) => centerCommand(atelier, argument),
+	draw: (atelier, argument, seed) => drawCommand(atelier, argument, seed),
 	// Loi binomiale (Q142) : la scène du bloc ```loi, sans liste créée
 	binomial: lawLine('binomial'),
 	// Lois de maths complémentaires (manche 13, PR c) : même chemin que `.binomiale`

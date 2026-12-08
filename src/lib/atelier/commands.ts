@@ -321,6 +321,30 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Servie par l'atelier (`center-draw.ts`, chantier lois-post-bac, L3h)
+		'center',
+		{
+			french: 'centrer',
+			section: 'statistiques',
+			description:
+				'Centrer et réduire une liste de nombres : z = (x − x̄) / σ dans une nouvelle liste (avec s pour diviser par n − 1)',
+			example: '.centrer L',
+			exampleSetup: { L: '2 ; 4 ; 4 ; 4 ; 5 ; 5 ; 7 ; 9' }
+		}
+	],
+	[
+		// Servie par l'atelier (`center-draw.ts`, chantier lois-post-bac, L3h)
+		'draw',
+		{
+			french: 'tirer',
+			section: 'statistiques',
+			description:
+				'Tirer au hasard des individus d’une liste, sans remise (ou avec remise) : un échantillon dans une nouvelle liste',
+			example: '.tirer L 3',
+			exampleSetup: { L: '12 ; 15 ; 9 ; 14 ; 11 ; 17' }
+		}
+	],
+	[
 		// Servie par l'atelier (`confidence-command.ts`, chantier lois-post-bac, L2g)
 		'confidence',
 		{
@@ -619,6 +643,9 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'confidence',
 	// `.classes` (lois-post-bac, L3b) : lit un nom de liste, un pas ou des bornes
 	'classes',
+	// `.centrer`, `.tirer` (lois-post-bac, L3h) : lisent un nom de liste, en créent une
+	'center',
+	'draw',
 	'binomial',
 	'geometric',
 	'uniform',

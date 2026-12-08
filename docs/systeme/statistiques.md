@@ -2,7 +2,7 @@
 couvre:
   - 'src/lib/statistics/**'
   - src/lib/utils/random.ts
-  - 'src/lib/atelier/{chart,classes-command,compare,desk.svelte,dot-plot,filter,simulate}.ts'
+  - 'src/lib/atelier/{center-draw,chart,classes-command,compare,desk.svelte,dot-plot,filter,simulate}.ts'
   - 'src/lib/mathAST/cli/core/{law-commands,law-lines,law-calls}.ts'
   - src/lib/components/atelier/DataView.svelte
   - src/lib/ubumark/parser/stat-chart-parser.ts
@@ -477,6 +477,11 @@ n`, gardée. Sous l'histogramme des deux écritures (`atelier/sample-means.ts`,
     s'il est plus grand) retire les N échantillons à la même graine, classes de μ ± k·σ/√n comme la
     ligne, la phrase « n = 7 : … » dessous ; « Revenir » remet le n tapé, « Écrire » ajoute la même
     commande au n du curseur. Au n tapé, le dessin est celui de la ligne (même tirage).
+    **Centrer-réduire et tirer** (PR L3h, phase 0 du lot 3 § 8, Q-L3-8 (c), Q-L3-9 (a)) :
+    `.centrer L` et `.tirer L 5` (`atelier/center-draw.ts`, syntaxe dans
+    [atelier-syntaxe.md](atelier-syntaxe.md)) créent une liste. z = (x − x̄) / σ au millième, σ
+    tiré de `sampleSummary` (s × √((n − 1)/n)), s avec `avec s` ; le tirage passe par
+    `createRandomSource(graine)` : `shuffled` sans remise, `randomIndex` avec remise.
 
 _Vérifié le 2026-12-08._
 

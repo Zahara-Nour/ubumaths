@@ -1134,3 +1134,30 @@ test('.échantillons X : courbe N(μ ; σ²/n), curseur n, Revenir, Écrire', as
 	await line.line.scrollIntoViewIfNeeded();
 	await line.line.screenshot({ path: info.outputPath('tcl-telephone.png') });
 });
+
+/**
+ * Centrer-réduire et tirer (PR L3h, phase 0 du lot 3 § 8) : `.centrer T` crée la
+ * carte Z et dit la moyenne et l'écart type ; `.tirer T 3` crée une liste de trois
+ * individus, la graine dans le texte ; trop d'individus sans remise : le refus.
+ */
+test('.centrer et .tirer : deux listes créées, leurs cartes', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	await calc(page, 'T = 2 ; 4 ; 4 ; 4 ; 5 ; 5 ; 7 ; 9');
+	const centered = await calc(page, '.centrer T');
+	expect(centered.refused).toBe(false);
+	expect(centered.text).toContain('T centrée réduite → Z : z = (x − x̄) / σ, au millième');
+	expect(centered.text).toContain('moyenne x̄ = 5 ; écart type σ = 2 (division par n)');
+	await expect(cardLocator(page, 'Z')).toHaveCount(1);
+	await centered.line.screenshot({ path: info.outputPath('centrer.png') });
+
+	const drawn = await calc(page, '.tirer T 3');
+	expect(drawn.refused).toBe(false);
+	expect(drawn.text).toMatch(/3 individus tirés au hasard sans remise dans T \(graine \d+\) → L/);
+	await expect(cardLocator(page, 'L')).toHaveCount(1);
+
+	const refused = await calc(page, '.tirer T 9');
+	expect(refused.refused).toBe(true);
+	await cardLocator(page, 'Z').screenshot({ path: info.outputPath('carte-z.png') });
+});

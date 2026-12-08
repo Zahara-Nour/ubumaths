@@ -64,8 +64,9 @@ montrée par la carte d'une mesure).
   (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
   ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. Elle
   sert aussi `.test` (lois post-bac, PR L2b, `atelier/test-command.ts`), `.confiance` (PR L2g,
-  `atelier/confidence-command.ts`) et `.classes` (PR L3b, `atelier/classes-command.ts`, un
-  histogramme sous le texte) : du texte seul, hors de
+  `atelier/confidence-command.ts`), `.classes` (PR L3b, `atelier/classes-command.ts`, un
+  histogramme sous le texte), `.centrer` et `.tirer` (PR L3h, `atelier/center-draw.ts`, une liste
+  créée, écrite sous le texte sans écran) : du texte seul, hors de
   `SCREEN_COMMANDS`, donc la même réponse dans `pnpm math` ; `.confiance` reçoit la graine (cent
   intervalles tirés, PR L2h) et ajoute un dessin que seul l'Atelier montre. Une loi
   déclarée par l'écriture du cours (`X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)`, outil 117,
