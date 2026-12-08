@@ -80,9 +80,10 @@ export class DomainCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
-					message: 'Aucune expression fournie. Usage : .domain <expression>[ ; <variable>]'
+					code: 'INPUT_REFUSED',
+					message: 'Il manque l’expression : écris-la après « domaine », comme domaine 1/x.'
 				}
 			};
 		}

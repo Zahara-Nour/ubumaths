@@ -9,7 +9,7 @@
 > ([comment](../pratiques/tests.md#vérifier-à-lécran-soi-même-avant-de-demander-à-david)). Une ligne
 > n'arrive ici que pour ce qu'elle ne peut pas voir (vrai iPhone, vidéoprojecteur, prod connectée,
 > courriel vers une vraie adresse), et dit ce qui a déjà été vu. Les lignes plus anciennes se
-> vident par le chantier `verifs-auto`.
+> vident par le tri du chantier `verifs-auto` (clos le 2026-12-08).
 >
 > **Où** : « dev » = une branche à jour sur un serveur local ; « prod » = chiph.re, après un
 > `pnpm deploy:prod`. Une ligne « prod » reste en attente tant que la PR n'est pas déployée.

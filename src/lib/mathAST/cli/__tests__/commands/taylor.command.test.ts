@@ -384,7 +384,7 @@ describe('TaylorCommand', () => {
 
 			const result = command.execute(ctx);
 			expect(result.success).toBe(false);
-			expect(result.error?.code).toBe('PARSE_ERROR');
+			expect(result.error?.code).toBe('INPUT_REFUSED');
 		});
 
 		it('returns error for missing order', () => {

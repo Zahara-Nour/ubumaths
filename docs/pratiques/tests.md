@@ -135,6 +135,36 @@ l'œil » au format iPhone : `pnpm test:verifs:captures --project iphone`.
 - **Un seul professeur par base** : le second compte capable d'assigner est l'admin. Le prof de la
   base locale n'a pas d'école : ce qui dépend de l'école (périodes) ne s'y vérifie pas.
 
+Relevés ensuite par le chantier `verifs-auto` (clos le 2026-12-08) et le tri des nuits :
+
+- **Attendre `networkidle`** après un `goto`, et après une connexion, avant le premier clic ; un
+  lien redessiné se suit par son `href` (ou `locator('visible=true')`), pas par un clic sur une
+  référence périmée.
+- **Après un changement de thème**, lire les éléments en un seul coup (`evaluateAll`), sinon on
+  mélange deux rendus.
+- **Gestes à deux doigts** (pincer, glisser) : `Fingers` par CDP, Android seulement.
+- **Décor partagé** entre tests d'un fichier : `serial` ; élèves partagés entre fichiers : sous
+  verrou. **Brouillons créés par un fichier parallèle** : titre préfixé du projet et du
+  `parallelIndex`, sinon l'`afterAll` d'un worker efface ceux des autres.
+- **Décor daté de la base locale** (essais, Mathoux qui dorment…) : le test se saute avec sa raison
+  et la date du remplissage quand la base dit que le décor a passé
+  (`e2e/verifs/helpers/decor-date.ts`) ; la garde ignore ce que les tests voisins ont posé depuis
+  le début du lancement. `pnpm db:neuf` (David) le remet au jour.
+- **`test.fail()` juste avant l'assertion de l'écart**, pas en tête du test : le reste du parcours
+  doit rester vérifié.
+- **`--output` efface les captures du dossier** : un dossier par lancement ET par projet.
+- **Ne pas lire le résultat dès que le bouton change** : une boucle `requestAnimationFrame` note son
+  image suivante un peu après ; attendre l'état final (course de #1649). De même, attendre que la
+  liste soit rechargée avant de naviguer après une action qui la rafraîchit (WebKit voit la
+  navigation interrompue).
+- **Noms de fichiers téléchargés sous WebKit** : en NFD, comparer après `.normalize('NFC')`.
+- ⛔ **Jamais les projets WebKit (`iphone`, `ipad`, `ordi-safari`) dans un `test:verifs` de jour** :
+  Playwright #43066, WindowServer garde chaque image capturée tant que l'écran dort, jusqu'à
+  planter la session graphique. WebKit tourne la nuit seulement, sous garde
+  ([tache-de-nuit.md](tache-de-nuit.md)).
+- **Un rouge de la nuit qui disparaît seul** n'est classé « charge » qu'après mesure : deux rouges
+  dits de charge (#1649, #2347) étaient des courses du test.
+
 **Intégration : PR ou nightly ? Les deux.** Le workflow `nightly-integration.yml` se déclenche
 (1) chaque nuit, (2) sur toute PR qui touche un fichier de son filtre `paths` (`supabase/**`,
 `tests/integration/**`, `tests/helpers/**`, configs vitest, `package.json`, et la fermeture des

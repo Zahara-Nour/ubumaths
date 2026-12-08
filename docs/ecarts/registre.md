@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V246 · L151 · M60 · C44 · D46 · T38 · E101
+Derniers numéros : V249 · L152 · M60 · C44 · D46 · T38 · E101
 
 ## Écarts
 
@@ -493,3 +493,7 @@ Derniers numéros : V246 · L151 · M60 · C44 · D46 · T38 · E101
 - ~~V244 · bug visible · calculatrice (Calculs) · au lycée en mode DEG, « arccos(0,5) » répond « 60 » sans le signe ° (de même arcsin, arctan) ; décision de David : ajouter « ° » au lycée en mode DEG, rien au collège où tout est en degrés (vu aux essais poussés dans Chrome par le lien du tailnet, 2026-12-06) · preuve : à la main · à faire~~ · clos le 2026-12-07 (#3744, corrigé, vu à l'écran)
 - ~~V245 · bug visible · calculatrice (Calculs) · « 0^0 » tapé dans Calculs répond « 1 » ; décision de David : refuser dans le calcul tapé par l'élève (« 0⁰ n'est pas défini. »), garder 1 dans les calculs internes (loi binomiale avec p = 0…) (vu aux essais poussés dans Chrome par le lien du tailnet, 2026-12-06) · preuve : à la main · à faire~~ · clos le 2026-12-07 (#3744, corrigé, vu à l'écran)
 - ~~V246 · bug visible · mathAST · dans un calcul avec i, i·ln(sqrt(-4)) est refusé avec la phrase « pas un nombre réel » alors que sqrt(-4) y vaut 2i : la phrase du logarithme serait plus juste (relevé à la revue Opus de ecarts-mathast-refus-valeurs-2, 2026-12-07 ; avant, pas refusé du tout) · preuve : à la main · à faire~~ · clos le 2026-12-07 (#3756, corrigé, vu par `pnpm math`)
+- ~~V247 · bug visible · mathAST · Atelier et pnpm math : .simplifier, .évaluer, .équivalent, .résoudre, .variations, .domaine, .tangente, .asymptotes, .intégrer, .taylor tapées seules répondent « Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes. » alors qu’il n’y a rien à lire ; même famille que V217 (demandé par David le 2026-12-08, après #3758) · preuve : à la main · à faire~~ · clos le 2026-12-08 (#3761)
+- L152 · bug latent · sécurité · plafonds par IP (rateLimiter.ts : connexion, inscription, lien d'inscription d'une classe, élévation…) comptés par adresse exacte : en IPv6, un même abonné change d'adresse à volonté dans son /64 et contourne le plafond ; regrouper l'IPv6 par /64 (audit du chantier lien-inscription-classe, M1 ; décision de David du 2026-12-08 : chantier à part) · preuve : à la main · à faire
+- V248 · bug visible · mathAST · Atelier et pnpm math : après « x^2 », « .évaluer » tapé seul répond « Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes. » ; « .évaluer x^2 » dit bien « Il manque la valeur : .évaluer x^2 en x=3, par exemple. » (revue de #3761, demandé par David le 2026-12-08) · preuve : à la main · à faire
+- V249 · bug visible · mathAST · Atelier et pnpm math : après « x+1 », « .évaluer en x=2 » répond « Pour remplacer x par 2, écris : .évaluer en en x=2 » (« en » doublé : le mot-clé est pris pour l’expression, variable-argument.ts, cas eval) (revue de #3761, demandé par David le 2026-12-08) · preuve : à la main · à faire

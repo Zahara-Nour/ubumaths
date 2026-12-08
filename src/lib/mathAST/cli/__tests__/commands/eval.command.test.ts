@@ -213,7 +213,7 @@ describe('EvalCommand', () => {
 			};
 
 			const result = command.execute(ctx);
-			expect(result.error?.code).toBe('NO_AST');
+			expect(result.error?.code).toBe('INPUT_REFUSED');
 		});
 
 		it('returns error when no evalState', () => {

@@ -100,7 +100,12 @@ export class TangentCommand extends BaseCommand {
 	execute(ctx: CommandContext): CommandResult {
 		const input = ctx.input.trim();
 		const label = keywordCommandLabel('tangent');
-		if (!input) return refused('PARSE_ERROR', `Écris la fonction et le point : ${label} f en 1`);
+		// Tapée seule : un refus écrit pour l'élève (V247)
+		if (!input)
+			return refused(
+				'INPUT_REFUSED',
+				'Il manque la fonction : écris-la après « tangente », avec le point, comme tangente x^2-4x+1 en 1.'
+			);
 
 		// `sin x` sans parenthèses : refusé, jamais lu s·i·n·x (décision de David)
 		const bare = bareFunctionName(input);

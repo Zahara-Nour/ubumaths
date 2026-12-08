@@ -188,7 +188,9 @@ test('#2545 — chargement allégé : polices de maths, étapes à la demande, s
 	const stats = await calc(page, '.stats 12 ; 15 ; 9');
 	expect(stats.refused).toBe(false);
 	await expect(stats.line.locator('.reponse')).toContainText('Moyenne = 12');
-	await expect(stats.line.locator('.reponse')).toContainText('Écart type ≈ 2,45');
+	await expect(stats.line.locator('.reponse')).toContainText(
+		'Écart type σ ≈ 2,45 (division par n)'
+	);
 	const law = await calc(page, '.binomiale X 10 0,3');
 	expect(law.refused).toBe(false);
 	await expect(law.line.locator('.reponse')).toContainText('X suit B(10 ; 0,3)');

@@ -7,12 +7,43 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
 David du 2026-12-06), ou par une session lancée à la main. Les nuits du 2026-11-26 au 2026-12-06
-sont triées dans le journal du chantier `verifs-auto` (`docs/wip/verifs-auto-progress.md`, puis
-son archive).
+sont triées dans le journal du chantier `verifs-auto` (`docs/archive/wip/verifs-auto/verifs-auto-progress.md`, archivé
+le 2026-12-08).
 
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-08
+
+_Main joué : c41f795ff5. 10 rouges nouveaux (4 tests), 0 preuve cassée. Session
+`trier-nuit-2026-12-08`, PR `test/verifs-nuit-2026-12-08`._
+
+- **atelier-barre › #1530 Repartir de zéro…** (Chrome, Firefox, Safari ; second essai compris) :
+  **défaut du test, périmé par un changement voulu**. 102a113143 (outil 117, 2026-12-07) :
+  `X suit B(10;0,5)` tapé pose désormais la loi au lieu d'être refusé avec la commande à taper.
+  Le test pose la loi par cette ligne (non refusée, réponse `X suit B(10 ; 0,5)`) et ne tape
+  plus `.binomiale X 10 0,5` ; la suite (Charger, Ctrl+Z, `P(X=3)`) inchangée. Rejoué vert
+  sur Chrome et Firefox.
+- **atelier-paquet6 › #2545 chargement allégé** (Chrome, Firefox, Android, Safari, iPhone) :
+  **défaut du test, périmé par un changement voulu**. 1e6087e689 (L2b, 2026-12-07) : `.stats`
+  écrit `Écart type σ ≈ 2,45 (division par n)` puis l'écart type d'échantillon `s`. Attendu
+  remis sur `Écart type σ ≈ 2,45 (division par n)`. Rejoué vert sur Chrome, Firefox, Android.
+- **constructions › #1649 lecture continue** (Firefox, rouge aux deux essais ; Chrome et
+  Android instables) : **défaut du test, course**. Reproduit seul (1 sur 12, Chrome, machine
+  au repos), message « à la fin, plus d'instrument » (`compass`) ; la capture montre la figure
+  nue. Mesure (10 lectures, horodatage de chaque image et état du bouton) : le compas
+  disparaît dans la même image où le bouton redevient « Lecture », jamais après. Le test
+  lisait ses images dès le bouton vu, avant que sa boucle `requestAnimationFrame` ait noté
+  l'image suivante. Il attend maintenant (2 s au plus) que la dernière image notée soit nue ;
+  attendus inchangés. Rejoué vert 16 fois sur 16 (Chrome, Firefox) et sur Android. Ce test,
+  classé « charge » le 2026-12-05, avait cette même cause.
+- **fiches › #1441 #1443 dupliquer une fiche** (Safari seul, deux essais ; première nuit où
+  Safari le joue) : **défaut du test, course**. Trace : `page.goto` vers la fiche part 56 ms
+  après l'annonce « Feuille dupliquee », pendant le `refreshAll()` de la liste ; WebKit le
+  voit interrompu par une navigation vers la liste. Le test attend la ligne de la copie
+  (« … (copie) ») dans la liste rechargée avant de partir ; attendus inchangés. Rejoué vert
+  sur Chrome, Firefox, Android ; WebKit non rejoué (interdit), la nuit suivante dira.
 
 ## Nuit du 2026-12-07
 
