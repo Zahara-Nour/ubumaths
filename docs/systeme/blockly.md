@@ -9,8 +9,10 @@ couvre:
 
 # Blockly — programmation par blocs
 
-> Écrite à partir du code le 2026-11-14 (chantier `blockly`, journal
-> `docs/archive/wip/blockly-progress.md`). Vérifié contre le code le 2026-11-14 (écran du geste, PR 4b, le même jour) ; programme de calcul (logique, PR 5a) et `départ:` le 2026-11-14 ; écran du programme de calcul (PR 5b) le 2026-11-14 ; nombre maximal de blocs (`blocs:`) le 2026-11-15 ; bac à sable « Programmes de calcul » le 2026-11-15 ; blocs de 4e / 3e et `niveau:` (logique, sans écran) le 2026-11-16 ; leur écran (blocs Blockly, boîtes à outils par niveau, sélecteur du bac à sable) le 2026-11-16 ; module partagé (`types.ts`, `config.ts`, `generators/index.ts`) après le ménage, le 2026-11-16 ; tortue de 4e / 3e (logique, sans écran : moteur commun, `tortue/niveaux.ts`) le 2026-11-16 ; son écran (boîtes à outils par niveau, carte, corrigé, sélecteur de `/tortue`), `départ:` sans contrôle des variables et messages de la notation au vocabulaire tortue le 2026-11-17.
+> Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`, journaux
+> archivés dans `docs/archive/wip/`). Confrontée au code le 2026-12-08 : fichiers, symboles, constantes,
+> blocs admis par niveau, boîtes à outils, pages et tests ; les règles fines de lecture, de jugement
+> et de notation n'ont pas été reconfrontées phrase par phrase.
 
 ## À quoi ça sert
 
@@ -34,9 +36,8 @@ Trois pages, rien n'est enregistré :
   calcul n'ont pas de générateur). Sélecteur « Blocs : 5e · 4e · 3e » (boutons `aria-pressed`, 5e
   par défaut) : changer de niveau change la boîte à outils, les blocs posés restent ; un bloc
   au-dessus du niveau choisi est refusé au lancer (« Ce bloc n'est pas pris en charge… »). Chaque bac à sable renvoie vers l'autre (« Essaie aussi … »).
-- **Plus de page admin** : le prototype `/dev/blockly` (mode Programme exécuté dans un worker
-  JavaScript ou Pyodide) a été retiré le 2026-11-16 avec son sandbox, qui s'évadait
-  ([ADR 0039](../adr/0039-blocs-interpretes-par-chiphre.md)). Pour essayer des blocs : `/tortue`,
+- **Plus de page admin** : le prototype `/dev/blockly` (programme exécuté dans un worker) est
+  retiré avec son sandbox, qui s'évadait ([ADR 0039](../adr/0039-blocs-interpretes-par-chiphre.md)). Pour essayer des blocs : `/tortue`,
   `/programmes-de-calcul`.
 
 Dans une question (bloc ubumark ```tortue, cf. [ubumark](ubumark.md) et
