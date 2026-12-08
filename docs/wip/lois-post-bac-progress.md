@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, phase 0 du lot 3 validée._
+_Mis à jour le 2026-12-08, L3a revue, PR ouverte._
 
 - **État** : lot 1 complet (#3748). **Lot 2 complet** : L2a à L2h mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772, #3773, #3774). Choix de L2g et L2h validés par David (« je suis tes recos »).
-- **Prochaine action** : L3a (mode, coefficient de variation, quartiles des deux moitiés dans `.stats`, covariance dans `.ajustement`) dans le worktree `ubumaths-wt-lois-post-bac-l3a` ; phase 0 validée : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **Prochaine action** : PR L3a ouverte (`gh pr list --search head:feat/lois-post-bac-l3a`) : CI puis `pnpm pr:merger`, « Reprendre ici » mis à jour sur `main`. Ensuite L3b (`.classes` et histogramme réglable). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM).
-- **Worktree / branche** : aucun (retiré après merge).
+- **Worktree / branche** : `../ubumaths-wt-lois-post-bac-l3a`, `feat/lois-post-bac-l3a`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -495,6 +495,17 @@ Worktree `ubumaths-wt-lois-post-bac-l2h`, branche `feat/lois-post-bac-l2h` (phas
 - Dessin : scène `intervalles` (union `StatChartScene`), `ConfidenceIntervalsChart.svelte` (pas `StatChart`). Ratés rouges, plus épais, dessinés par-dessus (≥ 1,5 px : à 1000 traits, ils disparaissaient — vu sur la capture) ; tracé à la largeur de la console, échelle 1 (au téléphone, le dessin de 600 px réduit rendait les graduations illisibles — vu sur la capture), étiquettes espacées de 44 px. Typst : la phrase seule.
 - Revue (Sonnet) : aucun bloquant ; coûts mesurés au pire (1000 × n 1000, B(10⁶ ; 0,001), P(10⁶) : < 60 ms). Corrigés : nombres longs d'une loi calculée lus (`parseComputed` en repli) ; refus d'une somme de lois qui la nomme. Laissé : lecture de `readDrawSettings` un peu lourde.
 - Vérifié : 31 tests (`cent-intervalles.test.ts`), suites atelier / conduite / statistiques / stat-chart vertes, `test:verifs` ordi-chrome (« cent intervalles »), captures regardées : 100 intervalles, 1000, téléphone 390 px.
+
+## PR L3a — indicateurs de D8 dans `.stats` et `.ajustement` (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l3a`, branche `feat/lois-post-bac-l3a` (phase 0 du lot 3 § 1, § 2, Q-L3-2, Q-L3-3).
+
+- `statistics/more-indicators.ts` : `modeOf`, `halvesQuartiles` (rangs comptés sur les lignes fusionnées, jamais de série dépliée), `variationCoefficient` (null si moyenne ⩽ 0). `bivariate.ts` : `covariance` (division par n).
+- `.stats` (`withMoreIndicators`, `web-repl-engine.ts`) : mode après la médiane, deux moitiés après Q3 si elles diffèrent, coefficient de variation en dernier ; `.ajustement` : covariance après r (sans changement de variable). Golden de `.stats` / `.linreg` recapturé (changement voulu, seules les lignes neuves diffèrent).
+- Séparateurs « ; » dans les listes du mode et des deux moitiés : la virgule est décimale (« 9, 12 et 15 » se lisait mal). « % » orphelin sur téléphone (vu sur la capture) : ligne réécrite « Coefficient de variation ≈ 26,67 % (σ / moyenne) », espace insécable avant %.
+- Doc : `docs/systeme/statistiques.md` mise à jour (texte de `.stats` et `.ajustement`) ; `atelier.md` et `mathast/README.md` ne décrivent pas ces lignes.
+- Revue (Sonnet) : un finding corrigé — moyenne nulle à l'arrondi flottant près (`.stats 0,1 ; 0,2 ; −0,3` : « Moyenne = 0 » et un coefficient de 10¹⁸ %) : `variationCoefficient` compare la moyenne à la plus grande valeur absolue (10⁻⁹ près). Laissé : « Modes : 1 ; 2 et 3 (effectif 1 chacune) » pour des effectifs tous à 1 (cohérent).
+- Vérifié : 15 tests (`indicateurs-l3a.test.ts`), 12 (`web-repl-engine-indicateurs.test.ts`), suites mathAST/cli, atelier, conduite, math-terminal, statistiques vertes ; `test:verifs` ordi-chrome (« mode, deux moitiés… »), captures regardées : ordinateur, téléphone 390 px, `.ajustement`.
 
 ## Références
 
