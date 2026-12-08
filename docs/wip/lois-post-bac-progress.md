@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, phase 0 du lot 4 validée._
+_Mis à jour le 2026-12-08, L4a revue, PR ouverte._
 
 - **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3h mergées (#3775 à #3786) : **lot 3 complet**.
-- **Prochaine action** : phase 0 du lot 4 validée ([lois-post-bac-phase0-lot4.md](lois-post-bac-phase0-lot4.md)) ; coder L4a (calcul des quatre lois, tests seuls, références SciPy), puis L4b, L4c, puis clôture.
+- **Prochaine action** : L4a (calcul, revue opus faite) : PR ouverte, `pnpm pr:merger` ; ensuite L4b (les quatre lois dans l'Atelier : registre, bloc ```loi, `X ~ …`, catalogue, aide ; vérifié à l'écran), L4c (H avec les lois finies, approximation par B), puis clôture.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le texte d'une ligne lu par `calc` commence par « --> » (pas d'ancre `^`) ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
-- **Worktree / branche** : aucun (L3h retiré après merge).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l4a` / `feat/lois-post-bac-l4a`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -585,6 +585,15 @@ Worktree `ubumaths-wt-lois-post-bac-l3h`, branche `feat/lois-post-bac-l3h` (phas
 - Vérifié : `centrer-tirer.test.ts` (27), rouge avant le code (« n'est pas une commande ») ; commands, aide, natural-input, registre-corpus, conduite, math-terminal, classes, simuler (749) ; `test:verifs` ordi-chrome (« .centrer et .tirer : deux listes créées, leurs cartes »), captures regardées (texte de `.centrer`, carte Z).
 - Doc : `atelier-syntaxe.md`, `statistiques.md`, `conduite.md`, `atelier.md`.
 - Revue Sonnet : aucun bloquant ; mineur corrigé : sans écran, `.tirer` écrivait `M = 0,333` au lieu de l'entrée tapée `1/3` (`listedLine` reçoit les entrées à écrire ; test rouge d'abord).
+
+## PR L4a — calcul des quatre lois du lot 4 (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l4a`, branche `feat/lois-post-bac-l4a` (phase 0 du lot 4 § 1, § 2.1).
+
+- `statistics/fisher.ts`, `gamma.ts`, `beta.ts` (densité, queues, encadrement, quantile), `hypergeometric.ts` (exacte, BigInt sur C(N, n) ; tableau, E, V, refus des paramètres avec la phrase de la phase 0). Fisher = la cote d'une bêta mise à l'échelle (`betaOdds*`) : pas de débordement pour x immense ; le quantile bêta se cherche sur la cote, dans [0 ; +∞[ (recherche en logarithme de `continuousQuantile`).
+- Références : `scripts/lois/valeurs-de-reference.py` reçoit des noms de lois (`fisher gamma beta hypergeometric`) et reprend les autres du fichier ; anciennes lois vérifiées identiques. ⚠️ Deux exécutions en parallèle s'écrasent (vécu). ⚠️ `mp.betainc(a, b, x, 1)` est une DIFFÉRENCE : fausse sur une petite queue près de 1 → I₁₋ₓ(b, a) ; pour Fisher, 1 − u = d₂/(d₁x + d₂) passé à part (sinon u arrondi à 1 : quantiles 10⁻³⁰⁰ de référence faux à 3 × 10⁵⁰ au lieu de 10³⁰⁰).
+- Revue opus : **bloquant corrigé** — un quantile hors des flottants sortait du mauvais côté quand la médiane elle-même en sort (`betaQuantile(5e5, 5e-4, 'lower', 0.5)` → 0 au lieu de 1, `fisherQuantile(1e6, 1e-3, 'lower', 0.5)` → 0 au lieu de +∞) : `continuousQuantile` (`tails.ts`) borne la recherche sur ln x aux flottants et décide du côté par le signe de h au point d'arrêt quand la queue y est > 0 (sinon la règle d'avant : χ²(1) à 10⁻²⁰⁰ → 0). Mineurs corrigés : cote de Fisher qui débordait (F(10⁶ ; 10⁻³) en 10³⁰⁰), densité gamma NaN pour λx infini. **Laissé** (M3) : densités sous ~10⁻¹⁹⁸ près de 0 rendues 0 (xᵃ sous les flottants avant la division) ; sans effet sur un dessin.
+- Vérifié : `lois-lot4.test.ts` (83, cas de la revue rouges d'abord), suites `statistics`, `stat-chart`, `lois-post-bac` (1719).
 
 ## Références
 

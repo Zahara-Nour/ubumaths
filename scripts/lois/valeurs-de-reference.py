@@ -5,7 +5,10 @@ Nos tests comparent `src/lib/statistics/` à ces valeurs, écart relatif tolér�
 un venv à part, hors du dépôt, et ne servent qu'à produire le fichier.
 
     python3 -m venv ~/.venvs/scipy && ~/.venvs/scipy/bin/pip install scipy mpmath
-    ~/.venvs/scipy/bin/python -I scripts/lois/valeurs-de-reference.py
+    ~/.venvs/scipy/bin/python -I scripts/lois/valeurs-de-reference.py [lois…]
+
+Sans argument, toutes les lois ; avec des noms (`fisher gamma beta`), celles-là
+seules : les autres sont reprises telles quelles du fichier.
 
 Toutes les valeurs sont calculées par **mpmath à 50 chiffres** :
 - densités et probabilités ponctuelles : formule fermée ;
@@ -31,6 +34,7 @@ que P(X > k) ⩽ p (`upper`).
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import mpmath as mp
@@ -441,16 +445,194 @@ def exponentielle():
     return cas
 
 
+# --- Lot 4 : Fisher, gamma, bêta, hypergéométrique (PR L4a) -------------------
+#
+# Grands paramètres ENTIERS seulement (mpmath trop lent sur les fonctions
+# incomplètes au-delà de PETITS_PARAMETRES) : sommes directes, par
+#   Γ(k ; λ), k entier : P(G ⩽ x) = P(Y ⩾ k), Y ~ P(λx) ;
+#   Bêta(a ; b), a et b entiers : I_x(a, b) = P(Y ⩾ a), Y ~ B(a + b − 1 ; x) ;
+#   F(d₁ ; d₂), d₁ et d₂ pairs : la bêta de la cote d₁x/d₂.
+
+
+def beta_queues_mp(x, a, b, petit, y=None):
+    """
+    P(Y ⩽ x) et P(Y > x) pour Y ~ Bêta(a ; b), x mpf ; y = 1 − x donné à part
+    quand x est trop proche de 1 pour l'écrire (Fisher, x immense).
+    """
+    if y is None:
+        y = 1 - x
+    if x <= 0:
+        return (mp.mpf(0), mp.mpf(1))
+    if y <= 0:
+        return (mp.mpf(1), mp.mpf(0))
+    if petit:
+        # La queue du côté de x directement, toujours depuis 0 : betainc(x, 1)
+        # est une DIFFÉRENCE chez mpmath, fausse (voire négative) quand elle est
+        # petite ; P(Y > x) = I_(1 − x)(b, a), 1 − x exact en mpf. L'autre queue
+        # en complément : 50 chiffres, rien de perdu à 1e-10
+        if x < a / (a + b):
+            bas = mp.betainc(a, b, 0, x, regularized=True)
+            return (bas, 1 - bas)
+        haut = mp.betainc(b, a, 0, y, regularized=True)
+        return (1 - haut, haut)
+    assert a == int(a) and b == int(b)
+    # Y ⩽ x ⟺ au moins a succès sur a + b − 1 ⟺ au plus b − 1 échecs, de probabilité y
+    bas_y, haut_y = binomiale_queues_mp(int(b) - 1, int(a + b) - 1, y)
+    return (bas_y, haut_y)
+
+
+def log_beta(a, b):
+    return mp.loggamma(a) + mp.loggamma(b) - mp.loggamma(a + b)
+
+
+def fisher():
+    cas = []
+    for d1, d2 in [(1, 1), (1, 10), (2, 10), (3, 20), (5, 2), (0.5, 3), (12.4, 7.5), (100, 1000), (20_000, 20_000), (2_000_000, 2_000_000)]:
+        m1, m2 = mp.mpf(d1), mp.mpf(d2)
+        a, b = m1 / 2, m2 / 2
+        petit = max(d1, d2) / 2 <= PETITS_PARAMETRES
+
+        def densite(x, m1=m1, m2=m2, a=a, b=b):
+            return mp.exp(
+                a * mp.log(m1) + b * mp.log(m2) + (a - 1) * mp.log(x) - (a + b) * mp.log(m1 * x + m2) - log_beta(a, b)
+            )
+
+        def queues_mp(x, m1=m1, m2=m2, a=a, b=b, petit=petit):
+            if x <= 0:
+                return (mp.mpf(0), mp.mpf(1))
+            return beta_queues_mp(m1 * x / (m1 * x + m2), a, b, petit, y=m2 / (m1 * x + m2))
+
+        ecart = math.sqrt(2 / d1 + 2 / d2)
+        xs = sorted({x for x in [1e-10, 0.01, 0.5, 1, 2, 3.1, 10, 100, 1e10, 1 - 5 * ecart, 1 - ecart, 1 + ecart, 1 + 5 * ecart] if x > 0})
+        points, quantiles = continue_(f"F({d1} ; {d2})", stats.f(d1, d2), densite, queues_mp, xs, True, petit)
+        cas.append({"d1": d1, "d2": d2, "points": points, "quantiles": quantiles})
+    return cas
+
+
+def gamma():
+    cas = []
+    for k, lam in [(0.5, 1), (1, 3), (2, 3), (4.5, 0.01), (10, 1000), (100, 2), (10_000, 1), (1_000_000, 0.5)]:
+        m_k, m_lam = mp.mpf(k), mp.mpf(lam)
+        petit = k <= PETITS_PARAMETRES
+
+        def densite(x, m_k=m_k, m_lam=m_lam):
+            return mp.exp(m_k * mp.log(m_lam) + (m_k - 1) * mp.log(x) - m_lam * x - mp.loggamma(m_k))
+
+        def queues_mp(x, m_k=m_k, m_lam=m_lam, k=k, petit=petit):
+            if x <= 0:
+                return (mp.mpf(0), mp.mpf(1))
+            if petit:
+                return (
+                    mp.gammainc(m_k, 0, m_lam * x, regularized=True),
+                    mp.gammainc(m_k, m_lam * x, mp.inf, regularized=True),
+                )
+            assert k == int(k)
+            bas_y, haut_y = poisson_queues_mp(int(k) - 1, m_lam * x)
+            return (haut_y, bas_y)
+
+        moyenne = k / lam
+        ecart = math.sqrt(k) / lam
+        xs = sorted(
+            {
+                x
+                for x in [moyenne * 1e-10, moyenne * 0.01, moyenne * 0.5, moyenne, moyenne - 5 * ecart, moyenne - ecart, moyenne + ecart, moyenne + 5 * ecart, moyenne + 20 * ecart, 10 * moyenne]
+                if x > 0
+            }
+        )
+        points, quantiles = continue_(f"Γ({k} ; {lam})", stats.gamma(k, scale=1 / lam), densite, queues_mp, xs, True, petit)
+        cas.append({"k": k, "lambda": lam, "points": points, "quantiles": quantiles})
+    return cas
+
+
+def beta():
+    cas = []
+    for a, b in [(0.5, 0.5), (1, 1), (2, 5), (0.3, 4), (5, 0.2), (30, 70), (10_000, 20_000), (1_000_000, 1_000_000)]:
+        m_a, m_b = mp.mpf(a), mp.mpf(b)
+        petit = max(a, b) <= PETITS_PARAMETRES
+
+        def densite(x, m_a=m_a, m_b=m_b):
+            return mp.exp((m_a - 1) * mp.log(x) + (m_b - 1) * mp.log(1 - x) - log_beta(m_a, m_b))
+
+        def queues_mp(x, m_a=m_a, m_b=m_b, petit=petit):
+            return beta_queues_mp(x, m_a, m_b, petit)
+
+        moyenne = a / (a + b)
+        ecart = math.sqrt(a * b / ((a + b) ** 2 * (a + b + 1)))
+        xs = sorted(
+            {
+                x
+                for x in [1e-10, 0.01, 0.1, 0.5, 0.9, 0.99, 1 - 1e-10, moyenne - 5 * ecart, moyenne - ecart, moyenne, moyenne + ecart, moyenne + 5 * ecart]
+                if 0 < x < 1
+            }
+        )
+        points, quantiles = continue_(f"Bêta({a} ; {b})", stats.beta(a, b), densite, queues_mp, xs, True, petit)
+        cas.append({"a": a, "b": b, "points": points, "quantiles": quantiles})
+    return cas
+
+
+def hypergeometrique():
+    """Valeurs EXACTES (fractions de Python), numérateur et dénominateur réduits en chaînes."""
+    from fractions import Fraction
+
+    def chaine(f):
+        return {"num": str(f.numerator), "den": str(f.denominator)}
+
+    cas = []
+    for n_pop, k_succes, n_tirages in [(32, 4, 5), (10, 8, 5), (52, 13, 5), (1, 1, 1), (20, 7, 0), (50, 50, 7), (1000, 0, 10), (1000, 300, 200), (1000, 500, 1000)]:
+        bas = max(0, n_tirages - (n_pop - k_succes))
+        haut = min(n_tirages, k_succes)
+        total = math.comb(n_pop, n_tirages)
+        masses = {k: Fraction(math.comb(k_succes, k) * math.comb(n_pop - k_succes, n_tirages - k), total) for k in range(bas, haut + 1)}
+        assert sum(masses.values()) == 1
+        esperance = sum(k * m for k, m in masses.items())
+        variance = sum(k * k * m for k, m in masses.items()) - esperance**2
+        loi = stats.hypergeom(n_pop, k_succes, n_tirages)
+        ks = sorted({bas, haut, (bas + haut) // 2, bas + 1, haut - 1} & set(masses))
+        for k in ks:
+            compare(mp.mpf(masses[k].numerator) / masses[k].denominator, loi.pmf(k), f"H({n_pop} ; {k_succes} ; {n_tirages}) masse en {k}")
+        cas.append(
+            {
+                "N": n_pop,
+                "K": k_succes,
+                "n": n_tirages,
+                "lowest": bas,
+                "highest": haut,
+                "masses": [{"k": k, **chaine(masses[k])} for k in ks],
+                "expectation": chaine(esperance),
+                "variance": chaine(variance),
+            }
+        )
+    return cas
+
+
+LOIS = {
+    "poisson": poisson,
+    "binomial": binomiale,
+    "student": student,
+    "chiSquared": khi_deux,
+    "normal": normale,
+    "exponential": exponentielle,
+    "fisher": fisher,
+    "gamma": gamma,
+    "beta": beta,
+    "hypergeometric": hypergeometrique,
+}
+
+
 def main():
-    donnees = {
-        "source": f"mpmath {mp.__version__} (50 chiffres) et SciPy {scipy.__version__}",
-        "poisson": poisson(),
-        "binomial": binomiale(),
-        "student": student(),
-        "chiSquared": khi_deux(),
-        "normal": normale(),
-        "exponential": exponentielle(),
-    }
+    """Sans argument : toutes les lois. Avec des noms (`fisher gamma`) : celles-là
+    seules, les autres reprises du fichier existant."""
+    choisies = sys.argv[1:] or list(LOIS)
+    inconnues = [nom for nom in choisies if nom not in LOIS]
+    if inconnues:
+        sys.exit(f"Lois inconnues : {inconnues} ; connues : {list(LOIS)}")
+    anciennes = json.loads(SORTIE.read_text()) if SORTIE.exists() else {}
+    donnees = {"source": f"mpmath {mp.__version__} (50 chiffres) et SciPy {scipy.__version__}"}
+    for nom, calcul in LOIS.items():
+        if nom in choisies:
+            donnees[nom] = calcul()
+        elif nom in anciennes:
+            donnees[nom] = anciennes[nom]
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n")
     print(f"{SORTIE} écrit ({donnees['source']})")
