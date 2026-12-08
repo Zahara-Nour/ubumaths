@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L2d en cours (PR à ouvrir)._
+_Mis à jour le 2026-12-08, après #3762 (dessin d'un test mergé)._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757) mergées ; **L2d (dessin d'un test) codée, vérifiée à l'écran, en revue**.
-- **Prochaine action** : PR L2d (revue, CI, merge) ; puis L2e — khi-deux (adéquation, indépendance, tableau observé / attendu / contributions, bouton sous `.croiser`, phase 0 § 4).
-- **En attente de David** : Q-L2d-1 (ci-dessous, section L2d) — dessin d'une proportion aux conditions non remplies.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` (localhost injoignable) ; premier chargement à froid = erreur 500, recharger ; `test:verifs` en `--project=ordi-chrome` ; `\u202f` littéral → oxlint au pre-push.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2d` · `feat/lois-post-bac-l2d`.
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), **L2d (#3762 : dessin d'un test, « Ouvrir la loi »)** mergées.
+- **Prochaine action** : L2e — khi-deux (adéquation, indépendance, tableau observé / attendu / contributions, bouton sous `.croiser`, phase 0 § 4) ; le dessin de L2d sait déjà χ²(ν) (`nullLawText` et `letters` à compléter : K, χ²). Worktree `ubumaths-wt-lois-post-bac-l2e` à créer.
+- **En attente de David** : Q-L2d-1 (section L2d) — proportion aux conditions non remplies : pas de dessin (fait) ou bâtons de B(n ; p₀) ?
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte`.
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -468,3 +468,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-07 : L2a mergée (#3752) ; p-valeur exacte bilatérale gardée telle quelle (David, « je te suis »).
 - 2026-12-07 : L2b mergée (#3753) : `.test` (proportions, moyenne z), s dans `.stats`.
 - 2026-12-07 : **tranché (David, « je te suis », reco (b))** : proportion aux conditions non remplies → la p-valeur EXACTE lit et décide seule ; celle de z reste écrite, « (approximation peu fiable ici) », sans région de rejet en z. #3755 mergée.
+- 2026-12-08 : L2d mergée (#3762) : dessin d'un test sous `.test`, « Ouvrir la loi ».
