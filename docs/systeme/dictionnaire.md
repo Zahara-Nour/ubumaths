@@ -1,7 +1,6 @@
 ---
 couvre:
   - 'src/lib/dictionary/**'
-  - 'src/lib/dictionary/**'
   - 'src/lib/server/dictionary/**'
   - src/lib/components/markdown/lexicon-context.ts
   - src/lib/components/markdown/nodes/LexiconTerm.svelte
@@ -18,7 +17,7 @@ couvre:
 
 # Dictionnaire, glossaire et mots cliquables
 
-> Vérifié contre le code le 2026-10-10. L'état des lots de données et l'histoire de la reprise en
+> Corrigée le 2026-12-08 (carte du code, constantes, migrations, tests confrontés au code ; comportements des mots cliquables non relus phrase par phrase). L'état des lots de données et l'histoire de la reprise en
 > base sont dans [lexique-progress.md](../wip/lexique-progress.md),
 > [lexique/](../wip/lexique/) et [dictionnaire-en-base-progress.md](../wip/dictionnaire-en-base-progress.md)
 > — cette doc ne les recopie pas.
@@ -36,38 +35,42 @@ cliquables s'appelle `src/lib/dictionary/` (nom historique du chantier « lexiqu
 
 ## Carte du code
 
-| Fichier                                                               | Rôle                                                                                      |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `src/lib/dictionary/model.ts`                                         | Types (`MathTerm`, `GradedField`, `GradedContent`) et lecture par niveau                  |
-| `src/lib/dictionary/entry-schema.ts`                                  | Zod d'une ligne de `dictionary_entries` → `MathTerm` (`rowToTerm`, `DICTIONARY_COLUMNS`)  |
-| `src/lib/server/dictionary/load.ts`                                   | `loadDictionary` : lecture en base, mémoire, repli ; `isDictionaryEditor`                 |
-| `src/routes/api/dictionnaire/+server.ts`                              | `GET /api/dictionnaire` : les entrées visibles, en JSON, avec cache public                |
-| `src/lib/dictionary/fetch-dictionary.ts`                              | Côté navigateur : `fetchDictionary`, `dictionaryUrl`, `markDictionaryEdited`              |
-| `src/routes/(public)/glossaire/`                                      | Page du glossaire (`+page.server.ts` lit la base, sélecteur de niveau, recherche)         |
-| `src/routes/(public)/glossaire/[slug]/`                               | Page d'un terme : toutes ses définitions avec leur niveau ; renvoi nu → redirection 308   |
-| `src/lib/dictionary/glossary-page.ts`                                 | `termKey`, `pageSlugFor`, `isBareRedirect`, `glossaryDescription` (pages du glossaire)    |
-| `src/lib/server/sitemap-glossary.ts`                                  | `fetchGlossaryPages` : les pages du glossaire du plan du site, lues en anonyme            |
-| `src/routes/(public)/games/mathemo/dictionary-words.ts`               | `playableTerms` : mots jouables réduits à nom / niveau / filières                         |
-| `src/lib/dictionary/linker.ts`                                        | `createLinker` : repérage des mots dans l'AST d'ubumark (`TextNode.terms`)                |
-| `src/lib/dictionary/card.ts`                                          | `lexiconCard`, `findPrincipal` : contenu de la fiche d'un mot                             |
-| `src/lib/dictionary/runtime.ts`, `runtime-store.svelte.ts`            | Chargement à la demande (dictionnaire + repérage) au premier énoncé qui en a besoin       |
-| `src/lib/dictionary/grade.ts`, `reader-grade.ts`                      | Niveau de lecture (`lexiconGrade`, `questionReadingGrades`, `provideReaderGrade`)         |
-| `src/lib/components/markdown/lexicon-context.ts`                      | `provideLexicon`, `provideQuestionLexicon` : qui active les mots cliquables               |
-| `src/lib/components/markdown/LexiconOff.svelte`                       | Coupe les mots dans ce qu'il contient (correction, résultat attendu)                      |
-| `src/lib/components/markdown/nodes/LexiconTerm.svelte`                | Le mot souligné et sa fiche (dialogue accessible)                                         |
-| `src/lib/dictionary/visibility.svelte.ts`, `card-terms.svelte.ts`     | Mots affichés ou masqués sur les cartes (appareil), mots repérés d'une carte              |
-| `src/lib/components/questions/LexiconToggle.svelte`                   | Bouton « Mots du dictionnaire » d'une carte de question                                   |
-| `src/lib/dictionary/consistency.ts`                                   | `checkDictionary`, `newProblems` : règles de cohérence (enregistrement du prof et tests)  |
-| `src/lib/dictionary/admin-draft.ts`                                   | Brouillon d'une entrée sur la page du prof ↔ saisie envoyée au serveur                    |
-| `src/lib/server/dictionary/editor.ts`                                 | `loadEditorDictionary`, `createEntry`, `updateEntry`, `loadVersions`                      |
-| `src/routes/api/teacher/dictionnaire/`                                | `GET`/`POST` (liste, création), `PATCH [id]` (modifier, masquer), `GET [id]/versions`     |
-| `src/routes/(protected)/dashboard/teacher/contenu/dictionnaire/`      | Onglet de « Mes contenus » : recherche, fiche (`EntryEditor.svelte`), masquer, historique |
-| `tests/fixtures/lexique/dictionnaire-reference.ts`                    | `REFERENCE_DICTIONARY` : jeu de référence figé, **tests seulement** (voir Invariants)     |
-| `supabase/migrations/20261012153000_dictionnaire_en_base.sql`         | Tables, trigger d'historique, droits, RLS                                                 |
-| `supabase/migrations/20261013090000_dictionnaire_image_meme_site.sql` | Contrainte : image du site seulement (`//hôte` refusé)                                    |
-| `supabase/migrations/20261015090000_dictionnaire_historique_*.sql`    | Historique écrit par le trigger seul (SECURITY DEFINER gardé, `is_teacher()` depuis D43)  |
-| `supabase/migrations/20261016090300_dictionnaire_mots_lecture.sql`    | Données : les 4 mots de la lecture (copie figée `mots-lecture-2026-10-11.ts`)             |
-| `supabase/migrations/20261030001000_dictionnaire_slug.sql`            | Adresse fixe `slug` de chaque entrée (`/glossaire/<slug>`), posée et figée par trigger    |
+| Fichier                                                                 | Rôle                                                                                        |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `src/lib/dictionary/model.ts`                                           | Types (`MathTerm`, `GradedField`, `GradedContent`) et lecture par niveau                    |
+| `src/lib/dictionary/entry-schema.ts`                                    | Zod d'une ligne de `dictionary_entries` → `MathTerm` (`rowToTerm`, `DICTIONARY_COLUMNS`)    |
+| `src/lib/server/dictionary/load.ts`                                     | `loadDictionary` : lecture en base, mémoire, repli ; `isDictionaryEditor`                   |
+| `src/routes/api/dictionnaire/+server.ts`                                | `GET /api/dictionnaire` : les entrées visibles, en JSON, avec cache public                  |
+| `src/lib/dictionary/fetch-dictionary.ts`                                | Côté navigateur : `fetchDictionary`, `dictionaryUrl`, `markDictionaryEdited`                |
+| `src/routes/(public)/glossaire/`                                        | Page du glossaire (`+page.server.ts` lit la base, sélecteur de niveau, recherche)           |
+| `src/routes/(public)/glossaire/[slug]/`                                 | Page d'un terme : toutes ses définitions avec leur niveau ; renvoi nu → redirection 308     |
+| `src/lib/dictionary/glossary-page.ts`                                   | `termKey`, `pageSlugFor`, `isBareRedirect`, `glossaryDescription` (pages du glossaire)      |
+| `src/lib/server/sitemap-glossary.ts`                                    | `fetchGlossaryPages` : les pages du glossaire du plan du site, lues en anonyme              |
+| `src/routes/(public)/games/mathemo/dictionary-words.ts`                 | `playableTerms` : mots jouables réduits à nom / niveau / filières                           |
+| `src/lib/dictionary/linker.ts`                                          | `createLinker` : repérage des mots dans l'AST d'ubumark (`TextNode.terms`)                  |
+| `src/lib/dictionary/card.ts`                                            | `lexiconCard`, `findPrincipal` : contenu de la fiche d'un mot                               |
+| `src/lib/dictionary/runtime.ts`, `runtime-store.svelte.ts`              | Chargement à la demande (dictionnaire + repérage) au premier énoncé qui en a besoin         |
+| `src/lib/dictionary/grade.ts`, `reader-grade.ts`                        | Niveau de lecture (`lexiconGrade`, `questionReadingGrades`, `provideReaderGrade`)           |
+| `src/lib/components/markdown/lexicon-context.ts`                        | `provideLexicon`, `provideQuestionLexicon` : qui active les mots cliquables                 |
+| `src/lib/components/markdown/LexiconOff.svelte`                         | Coupe les mots dans ce qu'il contient (correction, résultat attendu)                        |
+| `src/lib/components/markdown/nodes/LexiconTerm.svelte`                  | Le mot souligné et sa fiche (dialogue accessible)                                           |
+| `src/lib/dictionary/visibility.svelte.ts`, `card-terms.svelte.ts`       | Mots affichés ou masqués sur les cartes (appareil), mots repérés d'une carte                |
+| `src/lib/dictionary/can-hover.svelte.ts`                                | `canHover` : la souris survole-t-elle (`(hover: hover)`) ?                                  |
+| `src/lib/dictionary/parentheses-advice-grade.ts`                        | `needsParenthesesAdvice` : niveaux qui reçoivent le message sur les parenthèses (structure) |
+| `src/lib/components/questions/LexiconToggle.svelte`                     | Bouton « Mots du dictionnaire » d'une carte de question                                     |
+| `src/lib/dictionary/consistency.ts`                                     | `checkDictionary`, `newProblems` : règles de cohérence (enregistrement du prof et tests)    |
+| `src/lib/dictionary/admin-draft.ts`                                     | Brouillon d'une entrée sur la page du prof ↔ saisie envoyée au serveur                      |
+| `src/lib/server/dictionary/editor.ts`                                   | `loadEditorDictionary`, `createEntry`, `updateEntry`, `loadVersions`                        |
+| `src/routes/api/teacher/dictionnaire/`                                  | `GET`/`POST` (liste, création), `PATCH [id]` (modifier, masquer), `GET [id]/versions`       |
+| `src/routes/(protected)/dashboard/teacher/contenu/dictionnaire/`        | Onglet de « Mes contenus » : recherche, fiche (`EntryEditor.svelte`), masquer, historique   |
+| `tests/fixtures/lexique/dictionnaire-reference.ts`                      | `REFERENCE_DICTIONARY` : jeu de référence figé, **tests seulement** (voir Invariants)       |
+| `supabase/migrations/20261012153000_dictionnaire_en_base.sql`           | Tables, trigger d'historique, droits, RLS                                                   |
+| `supabase/migrations/20261013090000_dictionnaire_image_meme_site.sql`   | Contrainte : image du site seulement (`//hôte` refusé)                                      |
+| `supabase/migrations/20261015090000_dictionnaire_historique_*.sql`      | Historique écrit par le trigger seul (SECURITY DEFINER gardé, `is_teacher()` depuis D43)    |
+| `supabase/migrations/20261016090300_dictionnaire_mots_lecture.sql`      | Données : les 4 mots de la lecture (copie figée `mots-lecture-2026-10-11.ts`)               |
+| `supabase/migrations/20261030001000_dictionnaire_slug.sql`              | Adresse fixe `slug` de chaque entrée (`/glossaire/<slug>`), posée et figée par trigger      |
+| `supabase/migrations/20261116205041_dictionnaire_verbes_consigne_*.sql` | Données : 10 verbes de consigne passent à `auto_link = false` (jamais soulignés)            |
+| `supabase/migrations/20261205155549_dictionnaire_au_prof.sql`           | Écart D43 : droits et gardes de l'admin au prof (`is_teacher()`)                            |
 
 Page de test (admin seul) : `/dev/mots-cliquables` (`src/routes/(protected)/dev/mots-cliquables/+page.svelte`, ex-`/demo/mots-cliquables`).
 
