@@ -133,6 +133,15 @@ function rotatedExtentOf(scene: BarScene): number {
 }
 
 /** Marge gauche qui contient les graduations, quel que soit le cadre */
+/**
+ * Milieu de la première colonne, en colonnes depuis l'axe : 0,5 pour des bandes
+ * égales ; moins dans une mosaïque (L2f), dont la première colonne peut être
+ * étroite — son nom incliné part alors de plus près du bord
+ */
+function firstCenter(scene: BarScene): number {
+	return Math.min(0.5, scene.labels[0]?.center ?? 0.5);
+}
+
 function barBasePad(scene: BarScene): number {
 	const ticks = 12 + Math.max(...scene.ticks.map((t) => t.label.length)) * BAR_TICK_CHAR_PX;
 	// Marges entières : un dessin de largeur entière n'est jamais rétréci d'un cheveu
@@ -145,23 +154,25 @@ function barBasePad(scene: BarScene): number {
  * qui part vers la gauche depuis le milieu de la première colonne
  */
 function barPadLeft(scene: BarScene, plotWidth: number): number {
-	const halfBand = plotWidth / scene.labels.length / 2;
+	const halfBand = (plotWidth / scene.labels.length) * firstCenter(scene);
 	return Math.ceil(Math.max(barBasePad(scene), rotatedExtentOf(scene) - halfBand + 6));
 }
 
 /**
  * Marge gauche d'un DESSIN de largeur connue (`viewWidth`) : le cadre est ce
  * qui reste, et la marge d'un nom incliné dépend du cadre. On résout
- * p = e − (V − p − R) / (2c) + 6, c colonnes.
+ * p = e − (V − p − R) · m / c + 6, c colonnes, m le milieu de la première
+ * (`firstCenter`, 1/2 pour des bandes égales).
  */
 function barPadLeftInView(scene: BarScene, viewWidth: number): number {
 	const base = barBasePad(scene);
 	const count = scene.labels.length;
 	const extent = rotatedExtentOf(scene);
-	const halfBand = (viewWidth - base - BAR_PAD_RIGHT) / count / 2;
+	const middle = firstCenter(scene);
+	const halfBand = ((viewWidth - base - BAR_PAD_RIGHT) / count) * middle;
 	if (extent - halfBand + 6 <= base) return base;
 	const solved = Math.ceil(
-		(extent + 6 - (viewWidth - BAR_PAD_RIGHT) / (2 * count)) / (1 - 1 / (2 * count))
+		(extent + 6 - ((viewWidth - BAR_PAD_RIGHT) * middle) / count) / (1 - middle / count)
 	);
 	// Nom démesuré : le cadre garde de quoi dessiner ses colonnes (le nom déborde)
 	return Math.max(base, Math.min(solved, viewWidth - BAR_PAD_RIGHT - count * BAR_MIN_BAND_PX));

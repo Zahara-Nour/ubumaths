@@ -53,6 +53,12 @@ const GAP = 0.06;
 const MARGIN = 0.04;
 /** Hauteur d'écran sous laquelle un morceau n'écrit pas sa fréquence (texte de 12 px) */
 const VALUE_MIN_PX = 12;
+/**
+ * Largeur du cadre sur laquelle se décident les fréquences écrites et les noms
+ * inclinés : celle d'un téléphone. La scène n'a pas de spec à recalculer
+ * (`fitBarScene` la réduit sans la refaire) : ce qui tient ici tient partout.
+ */
+const DECISION_WIDTH = 300;
 /** Au-delà, les noms des colonnes sont inclinés (comme les barres) */
 const FLAT_LABELS_MAX = 6;
 const TICKS = [0, 25, 50, 75, 100];
@@ -79,7 +85,8 @@ function individuals(count: number): string {
 	return `${count} individu${count > 1 ? 's' : ''}`;
 }
 
-export function buildMosaicScene(input: MosaicInput): MosaicScene {
+/** La mosaïque du tableau ; null s'il ne compte aucun individu (rien à dessiner) */
+export function buildMosaicScene(input: MosaicInput): MosaicScene | null {
 	const width = COURBE_PIXEL_WIDTH.moyenne;
 	const height = width * STAT_CHART_ASPECT_RATIO;
 	const totals = input.columnLabels.map((_, j) =>
@@ -89,6 +96,7 @@ export function buildMosaicScene(input: MosaicInput): MosaicScene {
 	const absentLabels = input.columnLabels.filter((_, j) => totals[j] === 0);
 	const grand = kept.reduce((sum, j) => sum + totals[j], 0);
 	const count = kept.length;
+	if (count === 0) return null;
 
 	// L'axe va de 0 à `count` (une unité par colonne, comme les barres) : les
 	// marges et les écarts retirés, le reste partagé selon les effectifs
@@ -102,7 +110,7 @@ export function buildMosaicScene(input: MosaicInput): MosaicScene {
 		const columnWidth = available * (totals[j] / grand);
 		const right = left + columnWidth;
 		const label = `${input.columnLabels[j]} (${totals[j]})`;
-		const columnPx = (columnWidth / count) * width;
+		const columnPx = (columnWidth / count) * DECISION_WIDTH;
 		narrowest = Math.min(narrowest, columnPx / label.length);
 		let base = 0;
 		const parts: string[] = [];
@@ -113,7 +121,8 @@ export function buildMosaicScene(input: MosaicInput): MosaicScene {
 			if (value === 0) return;
 			// Morceau trop bas ou trop étroit pour sa fréquence : elle déborderait
 			const fits =
-				(value / 100) * height >= VALUE_MIN_PX && columnPx >= text.length * STAT_CHART_CHAR_PX + 4;
+				(value / 100) * DECISION_WIDTH * STAT_CHART_ASPECT_RATIO >= VALUE_MIN_PX &&
+				columnPx >= text.length * STAT_CHART_CHAR_PX + 4;
 			bars.push({
 				label,
 				layer: i,

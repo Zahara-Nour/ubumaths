@@ -5,7 +5,12 @@
  * conditionnelles de L.
  */
 import { describe, expect, it } from 'vitest';
-import { buildMosaicScene, type MosaicInput } from '../../utils/mosaic-scene';
+import {
+	buildMosaicScene as build,
+	type MosaicInput,
+	type MosaicScene
+} from '../../utils/mosaic-scene';
+import { fitBarScene } from '../../utils/stat-chart-fit';
 
 // =============================================================================
 // Constantes
@@ -26,6 +31,13 @@ const TWO_BY_TWO: MosaicInput = {
 // =============================================================================
 // Fonctions
 // =============================================================================
+
+/** La mosaïque d'un tableau qui compte des individus */
+function buildMosaicScene(input: MosaicInput): MosaicScene {
+	const scene = build(input);
+	if (scene === null) throw new Error('pas de mosaïque');
+	return scene;
+}
 
 function widthOf(bar: { left: number; right: number }): number {
 	return bar.right - bar.left;
@@ -161,5 +173,39 @@ describe('buildMosaicScene', () => {
 		});
 		expect(chart.rotateLabels).toBe(true);
 		expect(buildMosaicScene(TWO_BY_TWO).chart.rotateLabels).toBe(false);
+	});
+
+	it('aucun individu : pas de mosaïque', () => {
+		expect(
+			build({
+				...TWO_BY_TWO,
+				cells: [
+					[0, 0],
+					[0, 0]
+				]
+			})
+		).toBeNull();
+	});
+
+	it('une première colonne étroite : son nom incliné reste dans le dessin', () => {
+		const columnLabels = [
+			'modalité très rare',
+			...Array.from({ length: 7 }, (_, i) => `modalité ${i + 1}`)
+		];
+		const { chart } = buildMosaicScene({
+			rowsName: 'L',
+			columnsName: 'M',
+			rowLabels: ['x', 'y'],
+			columnLabels,
+			cells: [
+				columnLabels.map((_, j) => (j === 0 ? 1 : 10)),
+				columnLabels.map((_, j) => (j === 0 ? 1 : 10))
+			]
+		});
+		expect(chart.rotateLabels).toBe(true);
+		const fit = fitBarScene(chart, undefined);
+		const center = fit.padLeft + (chart.labels[0].center / chart.labels.length) * fit.plotWidth;
+		// Le nom part du milieu de la colonne vers la gauche, à 45° (7,1 px par caractère au plus)
+		expect(center - chart.labels[0].text.length * 7.1 * Math.SQRT1_2).toBeGreaterThanOrEqual(0);
 	});
 });

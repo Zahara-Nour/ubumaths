@@ -216,7 +216,8 @@ export function crossCommand(atelier: CalcHolder, argument: string): CrossResult
 			// « Tester l'indépendance » (L2e, phase 0 § 4) : la ligne écrite et jouée
 			independenceLine: `.test indépendance ; ${rowsName} ; ${columnsName}`,
 			// « Mosaïque » (L2f, Q-L2-7) : la mosaïque du tableau, sous le bouton
-			mosaic: buildMosaicScene({ rowsName, columnsName, rowLabels, columnLabels, cells })
+			mosaic:
+				buildMosaicScene({ rowsName, columnsName, rowLabels, columnLabels, cells }) ?? undefined
 		}
 	};
 }

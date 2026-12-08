@@ -59,7 +59,7 @@ export interface ChiSquaredWritten {
 	readonly result: ChiSquaredTestResult;
 	readonly table: ChiSquaredTableScene;
 	/** Indépendance (L2f) : la mosaïque du tableau croisé ; absente en adéquation */
-	readonly mosaic?: MosaicScene;
+	readonly mosaic?: MosaicScene | null;
 }
 
 /** Une loi discrète prête pour l'adéquation : ses classes et leurs probabilités */

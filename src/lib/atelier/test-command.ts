@@ -1027,7 +1027,7 @@ function runChiSquared(
 			extra: [],
 			exactPValue: null,
 			chiTable: read.table,
-			...(read.mosaic !== undefined && { mosaic: read.mosaic })
+			...(read.mosaic && { mosaic: read.mosaic })
 		};
 		return { ok: true, ...answerOf(test, alpha) };
 	} catch (thrown) {
