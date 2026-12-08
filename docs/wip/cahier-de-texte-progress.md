@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3779._
+_Mis à jour le 2026-12-08, après #3782._
 
-- **État** : PR 1 mergée (#3779) : liste des types après `[[`, suggestions avant frappe (chapitres, contenu des chapitres cités, cités récemment ; travaux à faire compris), `controle:`, séries au catalogue (type `series`, `serie:`). Migration `20261208180909_resources_series` **appliquée en prod** (vue = 138 séries = table, `security_invoker`, anon sans droit). Code pas encore en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : **PR 1b**, lien « Lancer » d'une série citée (décisions 14-15) : écrire d'abord les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-lancer`, tests d'abord, `security-auditor` (accès nouveau : série citée dans une séance publiée de la classe, élève et lien public). Ensuite PR 2 (encadrés d'activité).
-- **En attente de David** : validation des comportements de la PR 1b (à écrire) ; PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : `chapter_documents` n'est pas un type de ressource (non suggéré) ; mono-professeur : un test d'intégration ne crée qu'un seul compte prof ; base locale : fiche, exercice et série ajoutés au chapitre « Le modèle quadratique » (1SPE 2) + références dans la séance du 2026-11-20 (essais) ; registre : route élève de `series` = `null` jusqu'à la PR 1b.
-- **Worktree / branche** : aucun (PR 1 mergée, worktree retiré).
+- **État** : PR 1 (#3779) et **PR 1b (#3782) mergées**. Une série citée est un lien `/automaths/serie/<id>` (élève + lien public, sans jeton, décision 17) qui relit la série et lance la Saisie. Migrations `20261208180909_resources_series` et `20261208194742_series_lancement_par_lien` **appliquées en prod** (fonction vérifiée : DEFINER, anon + authenticated, pas `public`). **Code pas en prod** : aucun `deploy:prod` demandé (le lien n'existe en prod qu'après).
+- **Prochaine action** : **PR 2** (encadrés d'activité dans le texte de la séance, décisions 1-2, 9) : écrire d'abord les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-encadres`.
+- **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
+- **Pièges en cours** : une série ne peut pas être vide en base (`series_items_non_empty`) : la page « plus de questions » ne sert qu'aux compositions illisibles ; la RPC projette les clés de ligne (une clé posée à la main ne sort pas) ; nouvelle page publique = entrée dans `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` (`src/lib/seo/sitemap-pages.ts`) ; base locale : séances du 2026-11-20 de 1SPE 1 et 1SPE 2 citent la série « Épreuves successives » (essais).
+- **Worktree / branche** : aucun (PR 1b mergée, worktree retiré).
 
 ## Constat (2026-12-08)
 
@@ -75,3 +75,10 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 
 - **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
+
+## PR 1b — lien d'une série citée (2026-12-08)
+
+- Comportements validés par David (1-10, après la décision 17) : élève et visiteur du lien public cliquent la série citée → relue en base → Saisie ; prof → page d'édition ; composition illisible → « Cette série n'a plus de questions » ; identifiant inconnu ou mal formé → même 404.
+- Progression de l'élève : rien à coder, `/automaths/test` envoie déjà une trace par question pour un compte connecté (`/api/skill-attempts`), comme depuis Mon cours.
+- Fichiers : `supabase/migrations/20261208194742_series_lancement_par_lien.sql`, `src/lib/server/series-launch.ts`, `src/routes/(public)/automaths/serie/[id]/`, registre (`student` et `public` de `series`), garde DEFINER (`non-personnel`), docs `ubumark.md`, `questions.md`, `base-de-donnees.md`.
+- Mergée (#3782) ; CI rouge une fois : nouvelle page publique absente de `SITEMAP_EXCLUSIONS` (garde `sitemap-pages.test.ts`). `db:migrate` fait le 2026-12-08 après `migration list --linked` (seule en attente).

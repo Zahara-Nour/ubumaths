@@ -21,6 +21,7 @@ couvre:
   - src/lib/server/exercise-search-indexed.ts
   - src/lib/server/validation/questions.ts
   - src/lib/server/seen-in-class.ts
+  - src/lib/server/series-launch.ts
   - 'src/lib/components/questions/**'
   - 'src/lib/components/question-inputs/**'
   - src/lib/components/markdown/nodes/BlankInput.svelte
@@ -139,6 +140,10 @@ Seul `series.ts` concerne les questions : composition d'une série (`seriesItemS
 `MAX_SERIES_QUESTIONS`, `MAX_QUESTION_DELAY_SECONDS`), relue aussi pour un lien de série
 `?modeles=…` (`buildSeriesLink` : `/automaths/panier` sans forme ; `/automaths/test` avec la forme
 et, pour « Mêmes nombres pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catégories) n'est plus relue
+Le **lien d'une série enregistrée**, `/automaths/serie/<id>` (`src/lib/server/series-launch.ts`), relit
+sa composition en base (`get_series_items_for_launch`) puis redirige vers `/automaths/test` en
+Saisie (`mode=typing`) ; composition illisible → page « Cette série n'a plus de questions » ;
+identifiant mal formé ou série inconnue → même 404, `noindex`.
 ([evaluations.md § Les formes d'une série](evaluations.md#les-formes-dune-série)).
 `series-type.ts` (type de série) relève d'[evaluations.md](evaluations.md) ; `shop.ts` et
 `marketplace.ts` de [jeux-et-economie](jeux-et-economie.md).
