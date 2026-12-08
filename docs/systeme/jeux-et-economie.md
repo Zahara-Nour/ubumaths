@@ -234,7 +234,7 @@ Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_
      ordinaire, 3 par grosse Bête, 0 pour le tutoriel, **4 au plus sur 24 heures glissantes**,
      coupé au plafond ; la victoire compte toujours comme travail au-delà. Libellés « Descente :
      victoire contre … », par `record_beast_victory` (`service_role` seul ; voir
-     [base-de-donnees.md](base-de-donnees.md)). Pas encore appelée par le code (chantier `navadra`).
+     [base-de-donnees.md](base-de-donnees.md)). Appelée par `payVictory` (`src/lib/server/descente/combat.ts`) ; voir [descente.md](descente.md).
 8. **Toute écriture de gidouilles passe par `gidouilles_activity`**, d'où le journal
    (`reward_events`) — sauf Navadra (voir plus haut) et les fonctions citées dans Doutes.
 
