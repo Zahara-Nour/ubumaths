@@ -57,7 +57,11 @@ vi.mock('#lib/server/curriculum-coverage.ts', () => ({
 	reconcileCoverage: async () => ({ numerosIntrouvables: [] }),
 	computeEntryCoverage: async () => {
 		if (coverageMock.failing) throw new Error('panne');
-		return { origins: coverageMock.origins, numerosIntrouvables: [] };
+		return {
+			origins: coverageMock.origins,
+			pointsByReference: new Map<string, string[]>(),
+			numerosIntrouvables: []
+		};
 	},
 	chapterCurriculumPoints: async () => ({})
 }));

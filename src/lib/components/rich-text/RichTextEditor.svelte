@@ -117,6 +117,10 @@
 	import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 	import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
 	import type { PointCatalog } from '#lib/curriculum/point-catalog.ts';
+	import {
+		refreshReferencePoints,
+		type PointsByReference
+	} from '#lib/extensions/reference-points-extension.ts';
 
 	// Component Props
 	interface Props {
@@ -175,6 +179,11 @@
 		 * chaque pastille affiche l'intitulé actuel de son point. `null` ailleurs.
 		 */
 		pointCatalog?: PointCatalog | null;
+		/**
+		 * Points apportés par chaque référence citée (dernier calcul du serveur) :
+		 * montrés en pastilles pointillées derrière la référence. `null` ailleurs.
+		 */
+		referencePoints?: PointsByReference | null;
 	}
 
 	let {
@@ -199,7 +208,8 @@
 		resourceSuggestions = null,
 		resourceContext = null,
 		activityCallouts = false,
-		pointCatalog = null
+		pointCatalog = null,
+		referencePoints = null
 	}: Props = $props();
 
 	// Pastilles `[[point:…]]` lues seulement là où le catalogue est fourni (cahier) :
@@ -253,6 +263,13 @@
 		if (pointStorage) {
 			pointStorage.catalog = pointCatalog;
 			pointStorage.refresh();
+		}
+		// Pastilles automatiques : points de chaque référence, intitulés du catalogue.
+		const referenceStorage = editor?.storage.referencePoints;
+		if (editor && referenceStorage) {
+			referenceStorage.pointsByReference = referencePoints;
+			referenceStorage.catalog = pointCatalog;
+			refreshReferencePoints(editor);
 		}
 		// Même raison : extensions partagées, réglage par éditeur dans le stockage
 		const activityStorage = editor?.storage.activityCallout;
