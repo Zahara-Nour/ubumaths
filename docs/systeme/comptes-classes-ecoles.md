@@ -104,7 +104,10 @@ de 2nde de répondre une fois à la question d'âge.
 
 - Page `src/routes/(protected)/dashboard/admin/classes/+page.server.ts` : actions `create`,
   `update`, `deactivate`, `activate`. Le code d'inscription est saisi ou tiré par la fonction SQL
-  `generate_join_code`. À la création, la classe prend l'**année active de son école**
+  `generate_join_code`. Un code saisi à la main a **8 à 10 caractères** (`JOIN_CODE_MIN_LENGTH`,
+  `src/lib/server/validation/admin.ts`, décision du 2026-12-08) : la page du lien d'inscription
+  montre la classe d'un code ouvert, un code court se devinerait. `update` n'applique la longueur
+  minimale qu'à un code qui change : les codes existants plus courts restent valables. À la création, la classe prend l'**année active de son école**
   (`school_year_id`) ; une école sans année active donne une classe sans année et un avertissement
   à l'admin, une classe sans école reste sans année. `update` ne touche pas à l'année.
 - **Composer une classe** pour une nouvelle année : page
