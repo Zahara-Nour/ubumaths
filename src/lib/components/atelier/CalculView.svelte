@@ -961,6 +961,16 @@
 									>
 								</div>
 							{/if}
+							{#if chart.kind === 'densite' && chart.test}
+								<!-- « Ouvrir la loi » (L2d, Q-L2-6) : le dessin du test n'a pas de curseur ;
+								     la loi sous H₀ et la p-valeur, définies dans l'Atelier, en ont -->
+								{@const line = chart.test.openLine}
+								<div class="redaction">
+									<button type="button" class="choix" title={line} onclick={() => desk.write(line)}
+										>Ouvrir la loi</button
+									>
+								</div>
+							{/if}
 							<StatChart scene={shownChart(chart, entry)} />
 						</div>
 					{/if}

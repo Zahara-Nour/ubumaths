@@ -112,6 +112,8 @@
 	const uid = $props.id();
 	/** Motif des hachures de la seconde série (Q117) */
 	const hatchId = `${uid}-hachures`;
+	/** Motif de la région de rejet d'un test (L2d) */
+	const rejectionId = `${uid}-rejet`;
 	/** Motif de la couche k d'un diagramme en barres empilées (outil 114) */
 	const layerPatternId = (k: number) => `${uid}-couche-${k}`;
 	const titleId = `${uid}-titre`;
@@ -1224,6 +1226,42 @@
 							style:stroke={COLOR_VAR[density.color]}
 						/>
 					{/if}
+					{#if density.test}
+						<!-- Le dessin d'un test (L2d) : la p-valeur coloriée, la région de rejet
+						     hachurée légèrement par-dessus, sous la courbe -->
+						{@const test = density.test}
+						{#if test.pArea}
+							<polygon
+								class="stat-test-p"
+								points={test.pArea
+									.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+									.join(' ')}
+							/>
+						{/if}
+						{#if test.rejection}
+							<!-- Toujours défini avec un seuil : la légende s'en sert, même sans zone dans le cadre -->
+							<defs>
+								<pattern
+									id={rejectionId}
+									width="6"
+									height="6"
+									patternUnits="userSpaceOnUse"
+									patternTransform="rotate(-45)"
+								>
+									<line class="stat-test-hachure" x1="3" y1="0" x2="3" y2="6" />
+								</pattern>
+							</defs>
+						{/if}
+						{#if test.rejection?.area}
+							<polygon
+								points={test.rejection.area
+									.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+									.join(' ')}
+								style:fill="url(#{rejectionId})"
+								style:stroke="none"
+							/>
+						{/if}
+					{/if}
 					<polyline
 						class="stat-polygone stat-densite"
 						points={density.points
@@ -1260,6 +1298,63 @@
 							<text x={from.x} y={from.y} text-anchor="middle" dominant-baseline="middle"
 								>{q.probability.text}</text
 							>
+						</g>
+					{/if}
+					{#if density.test}
+						<!-- Les bornes de rejet en pointillé, la valeur observée en trait plein ;
+						     hors du cadre, une flèche au bord (phase 0 du lot 2 § 3) -->
+						{@const test = density.test}
+						{@const middle = cy(density.yMax * 0.55)}
+						<g class="stat-test" aria-hidden="true">
+							{#each test.rejection?.bounds ?? [] as bound, i (i)}
+								{#if bound.beyond === null}
+									<line
+										class="stat-test-borne"
+										x1={cx(bound.x)}
+										y1={cy(0)}
+										x2={cx(bound.x)}
+										y2={PAD_TOP}
+									/>
+									<!-- Du côté intérieur de la borne : la valeur observée, rejetée, est au-delà -->
+									<text
+										x={cx(bound.x) + (bound.x >= 0 ? -4 : 4)}
+										y={middle}
+										text-anchor={bound.x >= 0 ? 'end' : 'start'}>{bound.text}</text
+									>
+								{:else}
+									<text
+										x={cx(bound.beyond === 'right' ? density.xMax : density.xMin)}
+										y={middle}
+										text-anchor={bound.beyond === 'right' ? 'end' : 'start'}
+										>{bound.beyond === 'right' ? `${bound.text} →` : `← ${bound.text}`}</text
+									>
+								{/if}
+							{/each}
+							{#if test.observed.beyond === null}
+								<line
+									class="stat-test-observee"
+									x1={cx(test.observed.x)}
+									y1={cy(0)}
+									x2={cx(test.observed.x)}
+									y2={PAD_TOP}
+								/>
+								<text
+									class="stat-test-valeur"
+									x={cx(test.observed.x)}
+									y={PAD_TOP - 8}
+									text-anchor="middle">{test.observed.text}</text
+								>
+							{:else}
+								<text
+									class="stat-test-valeur"
+									x={cx(test.observed.beyond === 'right' ? density.xMax : density.xMin)}
+									y={PAD_TOP - 8}
+									text-anchor={test.observed.beyond === 'right' ? 'end' : 'start'}
+									>{test.observed.beyond === 'right'
+										? `${test.observed.text} →`
+										: `← ${test.observed.text}`}</text
+								>
+							{/if}
 						</g>
 					{/if}
 					{#if handles}
@@ -1463,6 +1558,32 @@
 							{name}
 						</li>
 					{/each}
+				</ul>
+			{/if}
+			{#if density?.test}
+				<!-- Légende du test (L2d) : la p-valeur coloriée, la région de rejet hachurée -->
+				<ul class="stat-legende-series">
+					<li>
+						<svg width="18" height="12" aria-hidden="true">
+							<rect class="stat-test-p" x="0" y="0" width="18" height="12" />
+						</svg>
+						{density.test.pText}
+					</li>
+					{#if density.test.rejection}
+						<li>
+							<svg width="18" height="12" aria-hidden="true">
+								<rect
+									x="0.5"
+									y="0.5"
+									width="17"
+									height="11"
+									class="stat-test-cadre"
+									style:fill="url(#{rejectionId})"
+								/>
+							</svg>
+							{density.test.rejection.text}
+						</li>
+					{/if}
 				</ul>
 			{/if}
 			{#if cumulative?.legend && cumulative.second}
@@ -1949,6 +2070,49 @@
 
 	.stat-aire {
 		stroke-width: 0.75;
+	}
+
+	/* Le dessin d'un test (L2d) : la p-valeur dans la couleur d'accent, la région de
+	   rejet hachurée légèrement dans la couleur du texte (pas une seconde couleur) */
+	.stat-test-p {
+		fill: var(--color-primary);
+		fill-opacity: 0.35;
+		stroke: none;
+	}
+
+	.stat-test-hachure {
+		stroke: var(--color-foreground);
+		stroke-opacity: 0.45;
+		stroke-width: 1;
+	}
+
+	.stat-test-cadre {
+		stroke: var(--color-foreground);
+		stroke-opacity: 0.45;
+		stroke-width: 1;
+	}
+
+	.stat-test-borne {
+		stroke: var(--color-foreground);
+		stroke-width: 1.25;
+		stroke-dasharray: 4 3;
+	}
+
+	.stat-test-observee {
+		stroke: var(--color-primary);
+		stroke-width: 2;
+	}
+
+	.stat-svg .stat-test text {
+		font-size: 11px;
+		fill: var(--color-foreground);
+		paint-order: stroke;
+		stroke: var(--color-background);
+		stroke-width: 3px;
+	}
+
+	.stat-svg .stat-test .stat-test-valeur {
+		font-weight: 700;
 	}
 
 	/* Curseur (L1f-b) : glisser à l'horizontale sur le dessin ; la page défile encore à la verticale */

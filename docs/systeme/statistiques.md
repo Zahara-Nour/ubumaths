@@ -334,7 +334,14 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     H₀ », « on ne rejette pas H₀ », jamais « on accepte ») ou, sans seuil, une lecture de la
     p-valeur ; une proportion aux conditions non remplies : avertissement en tête, p-valeur de z
     dite « approximation peu fiable ici », et **la p-valeur exacte décide seule** (lecture ou
-    « p exacte ≈ … : on (ne) rejette (pas) H₀ », sans région de rejet en z ; David, 2026-12-07). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
+    « p exacte ≈ … : on (ne) rejette (pas) H₀ », sans région de rejet en z ; David, 2026-12-07). **Le dessin du test** (PR L2d,
+    `ubumark/utils/test-scene.ts`, scène `densite` avec `test`) : la loi sous H₀ (N(0 ; 1), T(ν),
+    χ²(ν)), la valeur observée en trait plein, l'aire de la p-valeur coloriée (couleur d'accent), avec
+    un seuil la région de rejet hachurée légèrement et ses bornes en pointillé ; le cadre de la loi du
+    lot 1, étiré jusqu'à 1,5 fois pour montrer une valeur, au-delà une flèche au bord (« t = 40 → »).
+    Pas de curseur (Q-L2-6) : « Ouvrir la loi » écrit `.student T 29 P(|T| ⩾ 2,2)` (ν de Welch à deux
+    décimales), avec ses poignées. Pas de dessin quand la p-valeur exacte décide (proportion aux
+    conditions non remplies). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
     (`formatSummary` inchangé).

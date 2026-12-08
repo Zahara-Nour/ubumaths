@@ -481,3 +481,53 @@ test('paramètres au curseur : le dessin suit, le cadre tient, le refus, la loi 
 	const typed = await calc(page, 'P(Y ⩽ 1)');
 	expect(typed.text).toContain('P(Y ⩽ 1) ≈ 0,691');
 });
+
+/**
+ * Le dessin d'un test (PR L2d, phase 0 du lot 2 § 3) : sous la réponse de
+ * `.test`, la loi sous H₀, t observée en trait plein, la p-valeur coloriée, la
+ * région de rejet hachurée avec ses bornes ; t = 40 montrée au bord ; « Ouvrir la
+ * loi » écrit la ligne de la loi, avec ses poignées (Q-L2-6).
+ */
+test('le dessin d’un test : t observée, p-valeur, région de rejet, Ouvrir la loi', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const student = await calc(page, '.test μ ≠ 12 ; moyenne 12,43 ; s 1,07 ; n 30 au seuil 5 %');
+	expect(student.refused).toBe(false);
+	const figure = student.line.locator('figure.stat-figure').first();
+	await expect(figure.locator('.stat-test text')).toContainText(['−2,045', '2,045', 't ≈ 2,2']);
+	await expect(figure.locator('polygon.stat-test-p')).toBeVisible();
+	await expect(figure.locator('.stat-test-borne')).toHaveCount(2);
+	await expect(figure).toContainText('p-valeur ≈ 0,036');
+	await expect(figure).toContainText('Région de rejet au seuil 5 % : |t| > 2,045');
+	await student.line.screenshot({ path: info.outputPath('test-student.png') });
+
+	const proportion = await calc(page, '.test p > 0,5 ; 58 sur 100');
+	const proportionFigure = proportion.line.locator('figure.stat-figure').first();
+	await expect(proportionFigure.locator('.stat-test-borne')).toHaveCount(0);
+	await expect(proportionFigure.locator('.stat-test text')).toHaveText(['z = 1,6']);
+	await proportion.line.screenshot({ path: info.outputPath('test-proportion.png') });
+
+	const far = await calc(page, '.test μ > 12 ; moyenne 20 ; s 1 ; n 25 au seuil 1 %');
+	const farFigure = far.line.locator('figure.stat-figure').first();
+	await expect(farFigure.locator('.stat-test text')).toContainText(['t = 40 →']);
+	await far.line.screenshot({ path: info.outputPath('test-hors-cadre.png') });
+
+	// « Ouvrir la loi » : la loi sous H₀ et l'aire de la p-valeur, avec ses poignées
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await student.line.getByRole('button', { name: 'Ouvrir la loi' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	const opened = lines.nth(before);
+	await expect(opened).toContainText('T suit T(29)');
+	await expect(opened).toContainText('P(|T| ⩾ 2,2) ≈ 0,036');
+	await opened.screenshot({ path: info.outputPath('test-ouvrir-la-loi.png') });
+
+	// Téléphone : le dessin et sa légende tiennent dans la largeur
+	await page.setViewportSize({ width: 390, height: 2400 });
+	await student.line.scrollIntoViewIfNeeded();
+	await student.line.screenshot({ path: info.outputPath('test-telephone.png') });
+});

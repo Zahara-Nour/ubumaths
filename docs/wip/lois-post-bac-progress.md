@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3757 (Student dans `.test` mergée)._
+_Mis à jour le 2026-12-08, L2d en cours (PR à ouvrir)._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, **L2c (#3757 : Student à un échantillon, Welch / variances égales, apparié)** mergées.
-- **Prochaine action** : L2d — dessin d'un test (phase 0 § 3 : loi sous H₀, statistique observée, région de rejet coloriée, pas de curseur sur le dessin, Q-L2-6). Worktree `ubumaths-wt-lois-post-bac-l2d` à créer.
-- **En attente de David** : rien.
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757) mergées ; **L2d (dessin d'un test) codée, vérifiée à l'écran, en revue**.
+- **Prochaine action** : PR L2d (revue, CI, merge) ; puis L2e — khi-deux (adéquation, indépendance, tableau observé / attendu / contributions, bouton sous `.croiser`, phase 0 § 4).
+- **En attente de David** : Q-L2d-1 (ci-dessous, section L2d) — dessin d'une proportion aux conditions non remplies.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` (localhost injoignable) ; premier chargement à froid = erreur 500, recharger ; `test:verifs` en `--project=ordi-chrome` ; `\u202f` littéral → oxlint au pre-push.
-- **Worktree / branche** : aucun (retiré après merge).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2d` · `feat/lois-post-bac-l2d`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -433,6 +433,15 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 - `test-command.ts` : Student à un échantillon (liste ; résumé `moyenne ; s ; n`, s et σ ensemble refusés, σ écrit → test z), deux échantillons (Welch par défaut, « ν ≈ 14,6 (Welch) » à une décimale ; `variances égales` → T(n₁ + n₂ − 2), écart type commun écrit), apparié (`apparié`, d = L − M arrondies aux décimales des valeurs, 20 au plus écrites, `droppedNote`). Loi de la ligne « sous H₀ », lettres z/Z ou t/T et région de rejet suivent la loi. Refus `STUDENT_LATER` / `TWO_MEANS_LATER` retirés.
 - Références des tests : `tests/fixtures/lois/tests-reference.json` (mpmath, L2a), mêmes jeux de données.
 - Revue (Sonnet) : aucun bloquant. Corrigés : s minuscule affiché « s = 0 » et t écrit « 2,7e+22 » → écriture scientifique (`scientificNumberText`, `probability-text.ts`) ; `appariées`, `variance égale` acceptés. Laissés : ν de Welch exactement entier écrit T(ν) sans « (Welch) » (le titre le dit) ; seuil minuscule affiché « 0 % » et n de résumé jusqu'à 10¹² (préexistants).
+
+## PR L2d — le dessin d'un test (2026-12-08)
+
+- `ubumark/utils/test-scene.ts` (`buildTestScene`) : une scène `densite` avec `test` (`TestOverlay`, `stat-chart-scene.ts`) : loi sous H₀, valeur observée (trait plein, couleur d'accent), aire de la p-valeur (accent, 35 %), avec un seuil la région de rejet hachurée légèrement (couleur du texte) et ses bornes en pointillé ; légende sous le dessin (« p-valeur ≈ … », « Région de rejet au seuil … »).
+- Cadre : celui de la loi au lot 1, étiré jusqu'à 1,5 fois pour montrer la valeur observée ou une borne ; au-delà, rien n'étire et la valeur s'écrit au bord avec une flèche (« t = 40 → »). χ²(ν), ν < 2 : courbe coupée en haut comme au lot 1 (pour L2e).
+- `test-command.ts` : `answerOf` rend le texte (inchangé) et le dessin ; seul l'Atelier le montre (`pnpm math` : texte seul, vérifié). « Ouvrir la loi » (`CalculView`, `desk.write`) écrit `.student T 29 P(|T| ⩾ 2,2)` ; ν de Welch à deux décimales ; statistique en écriture scientifique : la loi seule.
+- Vérifié : 12 tests de la scène (aire dessinée = p-valeur par la formule du lacet), 6 de `.test`, `test:verifs` (`lois-post-bac.spec.ts`, « le dessin d'un test »), captures regardées : ordinateur, téléphone 390 px, t = 40, « Ouvrir la loi » avec ses poignées.
+- Revue (Sonnet) : aucun bloquant. Corrigés : hachure du motif décalée (trait coupé au bord de la tuile), description « p-valeur …, hors du dessin » quand l'aire est hors du cadre. Laissés : ν à une décimale pour le lecteur d'écran, deux dans « Ouvrir la loi » (voulu) ; `shown.slice(2)` comme dans `answerText`.
+- **Q-L2d-1 (choix par défaut, à confirmer par David)** : une proportion aux conditions non remplies, où la p-valeur exacte décide seule (#3755), n'a **pas de dessin** : celui de z montrerait la p-valeur dite peu fiable. (a) pas de dessin (fait) ; (b) les bâtons de B(n ; p₀) avec ceux de la p-valeur exacte en couleur (plus tard).
 
 ## Références
 

@@ -648,6 +648,37 @@ export interface DensityScene extends SceneCommon {
 	second?: { points: ScenePoint[]; color: CourbeColor };
 	/** Avec `second` : la loi de la courbe pleine, puis celle des pointillés */
 	legend?: [string, string];
+	/** Le dessin d'un test (L2d) : la valeur observée, la p-valeur, la région de rejet */
+	test?: TestOverlay;
+}
+
+/** Une valeur marquée sur l'axe d'un test (L2d) */
+export interface TestMark {
+	x: number;
+	/** « t ≈ 2,2 », « 2,045 » */
+	text: string;
+	/** Hors du cadre : le bord où une flèche la montre ; null dans le cadre */
+	beyond: 'left' | 'right' | null;
+}
+
+/**
+ * Le dessin d'un test sur la loi de sa statistique sous H₀ (lois-post-bac L2d,
+ * phase 0 du lot 2 § 3) ; pas de curseur (Q-L2-6)
+ */
+export interface TestOverlay {
+	/** La valeur observée : un trait vertical plein */
+	observed: TestMark;
+	/**
+	 * L'aire de la p-valeur, coloriée (les deux queues reliées par l'axe si le
+	 * test est bilatéral) ; null quand elle est hors du cadre
+	 */
+	pArea: ScenePoint[] | null;
+	/** « p-valeur ≈ 0,036 », en légende */
+	pText: string;
+	/** Avec un seuil : les bornes en pointillé, la zone hachurée légèrement ; null sans seuil */
+	rejection: { area: ScenePoint[] | null; bounds: TestMark[]; text: string } | null;
+	/** La ligne qui définit la loi dans l'Atelier (« Ouvrir la loi ») */
+	openLine: string;
 }
 
 /**

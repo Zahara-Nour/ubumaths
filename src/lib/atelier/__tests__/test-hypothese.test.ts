@@ -562,3 +562,63 @@ describe('.stats écrit σ puis s', () => {
 		);
 	});
 });
+
+// =============================================================================
+// Le dessin du test (L2d, phase 0 du lot 2 § 3)
+// =============================================================================
+
+/** Le dessin sous la réponse d'une ligne réussie ; null sans dessin */
+function drawing(input: string, s: CalcSession = session()) {
+	const result = runInput(s, input);
+	if (result.kind !== 'commande') throw new Error(`refus : ${JSON.stringify(result)}`);
+	if (result.chart === undefined) return null;
+	if (result.chart.kind !== 'densite' || result.chart.test === undefined) {
+		throw new Error(`pas un dessin de test : ${result.chart.kind}`);
+	}
+	return result.chart;
+}
+
+describe('le dessin du test (L2d)', () => {
+	it('Student, au seuil 5 % : t observée, p-valeur, bornes ±2,045, « Ouvrir la loi »', () => {
+		const scene = drawing('.test μ ≠ 12 ; moyenne 12,43 ; s 1,07 ; n 30 au seuil 5 %')!;
+		const test = scene.test!;
+		expect(test.observed.text).toBe('t ≈ 2,2');
+		expect(test.observed.x).toBeCloseTo(2.2011, 3);
+		expect(test.pText).toBe('p-valeur ≈ 0,036');
+		expect(test.rejection!.bounds.map((b) => b.text)).toEqual(['−2,045', '2,045']);
+		expect(test.rejection!.text).toBe('Région de rejet au seuil 5 % : |t| > 2,045');
+		expect(test.openLine).toBe('.student T 29 P(|T| ⩾ 2,2)');
+		expect(scene.description).toContain('T(29)');
+	});
+
+	it('sans seuil : pas de région de rejet', () => {
+		const scene = drawing('.test p > 0,5 ; 58 sur 100')!;
+		expect(scene.test!.rejection).toBeNull();
+		expect(scene.test!.observed.text).toBe('z = 1,6');
+		expect(scene.test!.pText).toBe('p-valeur ≈ 0,055');
+		expect(scene.test!.openLine).toBe('.normale Z 0 1 P(Z ⩾ 1,6)');
+	});
+
+	it('unilatéral à gauche : une borne, négative', () => {
+		const scene = drawing('.test μ < 12 ; moyenne 11,6 ; s 1,1 ; n 30 au seuil 5 %')!;
+		expect(scene.test!.rejection!.bounds).toHaveLength(1);
+		expect(scene.test!.rejection!.bounds[0].x).toBeLessThan(0);
+		expect(scene.test!.openLine).toMatch(/^\.student T 29 P\(T ⩽ −1,99\)$/);
+	});
+
+	it('Welch : la loi T(ν) à ν non entier, ν à deux décimales dans « Ouvrir la loi »', () => {
+		const scene = drawing('.test μ1 ≠ μ2 ; A ; B', session(DEUX_GROUPES))!;
+		expect(scene.test!.openLine).toBe('.student T 14,56 P(|T| ⩾ 4,4)');
+		expect(scene.description).toContain('T(14,6)');
+	});
+
+	it('statistique en écriture scientifique : « Ouvrir la loi » sans probabilité', () => {
+		const scene = drawing('.test μ > 0 ; moyenne 5 ; s 0,0000001 ; n 30')!;
+		expect(scene.test!.observed.beyond).toBe('right');
+		expect(scene.test!.openLine).toBe('.student T 29');
+	});
+
+	it('proportion aux conditions non remplies : pas de dessin (la p-valeur exacte décide)', () => {
+		expect(drawing('.test p > 0,1 ; 3 sur 20')).toBeNull();
+	});
+});
