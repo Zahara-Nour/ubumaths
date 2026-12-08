@@ -22,12 +22,18 @@
 		content: string | null | undefined;
 		/** Qui lit : détermine où mènent les références. */
 		links: InternalLinkReader;
+		/**
+		 * Encadrés d'activité `> [!cours]`… : vrai pour le texte de la séance,
+		 * faux pour un travail à faire (décision de David du 2026-12-08).
+		 */
+		activityCallouts?: boolean;
 	}
 
-	// Encadrés d'activité (`> [!cours]`…) : lus dans le cahier seulement
-	const JOURNAL_PARSE_OPTIONS = { activityCallouts: true };
+	// Encadrés d'activité (`> [!cours]`…) : texte de la séance seulement
+	const LESSON_PARSE_OPTIONS = { activityCallouts: true };
+	const OTHER_PARSE_OPTIONS = { activityCallouts: false };
 
-	let { content, links }: Props = $props();
+	let { content, links, activityCallouts = false }: Props = $props();
 </script>
 
 {#if content?.trim()}
@@ -35,6 +41,6 @@
 		{content}
 		internalLinks={links}
 		projectMediaOnly
-		parseOptions={JOURNAL_PARSE_OPTIONS}
+		parseOptions={activityCallouts ? LESSON_PARSE_OPTIONS : OTHER_PARSE_OPTIONS}
 	/>
 {/if}

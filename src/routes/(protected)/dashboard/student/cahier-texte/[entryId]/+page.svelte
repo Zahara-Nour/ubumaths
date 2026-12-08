@@ -152,7 +152,11 @@
 					</Card.Title>
 				</Card.Header>
 				<Card.Content>
-					<JournalContent content={data.entry.lessonContent} links={{ role: 'student' }} />
+					<JournalContent
+						activityCallouts
+						content={data.entry.lessonContent}
+						links={{ role: 'student' }}
+					/>
 				</Card.Content>
 			</Card.Root>
 		{/if}

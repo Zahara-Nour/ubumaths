@@ -123,6 +123,8 @@ function createBlockquoteView(
 		activity ? ACTIVITY_LABEL_CLASSES : CALLOUT_LABEL_CLASSES[callout!]
 	}`;
 
+	// Lu une fois : la vue est reconstruite si l'éditeur change de mode (`update`)
+	const editable = editor.isEditable;
 	const header = document.createElement('div');
 	header.contentEditable = 'false';
 	header.className = 'relative mb-1 select-none';
@@ -203,7 +205,7 @@ function createBlockquoteView(
 		document.addEventListener('mousedown', onOutside, true);
 	}
 
-	if (activity && editor.isEditable) {
+	if (activity && editable) {
 		const label = document.createElement('button');
 		label.type = 'button';
 		label.className = `${labelClasses} cursor-pointer rounded px-1 -mx-1 hover:bg-primary/10`;
@@ -233,6 +235,7 @@ function createBlockquoteView(
 		contentDOM: content,
 		// Changement de type : vue reconstruite
 		update: (next) =>
+			editor.isEditable === editable &&
 			next.type === node.type &&
 			next.attrs.activity === node.attrs.activity &&
 			next.attrs.callout === node.attrs.callout,
@@ -294,9 +297,10 @@ export const ActivityCallout = Extension.create<Record<string, never>, ActivityC
 							return true;
 						}
 					}
-					// Curseur dans une ligne écrite : encadré vide inséré après le bloc
+					// Curseur dans une ligne écrite : encadré vide inséré juste après elle
+					// (dans un élément de liste : après l'élément, pas après la liste)
 					if (empty && $from.parent.content.size > 0) {
-						const after = $from.after(1);
+						const after = $from.after($from.depth);
 						return chain()
 							.insertContentAt(after, {
 								type: 'blockquote',

@@ -94,6 +94,14 @@ describe('commande setActivityCallout (bouton « Activité ▾ »)', () => {
 		expect(markdown(editor)).toBe('Ligne écrite\n\n> [!exercices]\n> Manuel p. 12');
 	});
 
+	it('dans un élément de liste écrit : encadré inséré après l’élément, pas après la liste', () => {
+		const editor = createEditor('- un\n- deux');
+		// Curseur à la fin de « un »
+		editor.commands.setTextSelection(5);
+		editor.chain().setActivityCallout('lesson').insertContent('x').run();
+		expect(markdown(editor)).toMatch(/^- un\n\n\s+> \[!cours\]\n\s+> x\n- deux$/);
+	});
+
 	it('texte sélectionné : ses paragraphes passent dans l’encadré', () => {
 		const editor = createEditor('Un\n\nDeux');
 		editor.commands.selectAll();

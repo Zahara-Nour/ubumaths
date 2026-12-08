@@ -73,6 +73,61 @@ describe('encadrés d’activité (cahier)', () => {
 		expect(tipTapToMarkdown(json)).toBe('Avant\n\nAprès');
 	});
 
+	it('encadré d’activité vide dans un élément de liste : non enregistré', () => {
+		const json = {
+			type: 'doc',
+			content: [
+				{
+					type: 'bulletList',
+					content: [
+						{
+							type: 'listItem',
+							content: [
+								{ type: 'paragraph', content: [{ type: 'text', text: 'a' }] },
+								{
+									type: 'blockquote',
+									attrs: { activity: 'lesson' },
+									content: [{ type: 'paragraph' }]
+								}
+							]
+						}
+					]
+				}
+			]
+		};
+		expect(tipTapToMarkdown(json)).not.toContain('[!cours]');
+	});
+
+	it('encadré d’activité vide dans une citation : non enregistré', () => {
+		const json = {
+			type: 'doc',
+			content: [
+				{
+					type: 'blockquote',
+					attrs: { activity: 'lesson' },
+					content: [
+						{ type: 'paragraph', content: [{ type: 'text', text: 'x' }] },
+						{
+							type: 'blockquote',
+							attrs: { activity: 'exercises' },
+							content: [{ type: 'paragraph' }]
+						}
+					]
+				}
+			]
+		};
+		expect(tipTapToMarkdown(json)).toBe('> [!cours]\n> x');
+	});
+
+	it.each(['> [!cours]', '> [!rappel]'])(
+		'marqueur seul (%s, écrit à la main) : citation avec un paragraphe vide, jamais sans contenu',
+		(md) => {
+			const quote = markdownToTipTap(`a\n\n${md}\n\nb`, { activityCallouts: true }).content?.[1];
+			expect(quote?.type).toBe('blockquote');
+			expect(quote?.content).toEqual([{ type: 'paragraph' }]);
+		}
+	);
+
 	it('hors du cahier : > [!cours] reste une citation, texte intact', () => {
 		const md = '> [!cours] Les suites';
 		expect(allerRetour(md)).toBe(md);

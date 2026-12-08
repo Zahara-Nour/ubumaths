@@ -40,11 +40,25 @@ function lessonEditor(page: Page) {
 /** Nouvelle ligne vide à la fin du texte de la séance. */
 async function newLineAtEnd(page: Page): Promise<void> {
 	const editor = lessonEditor(page);
-	await editor.click();
-	// Fin du document : Cmd/Ctrl + flèche bas (Ctrl+Fin ne bouge pas sous macOS)
-	await page.keyboard.press('ControlOrMeta+ArrowDown');
-	await page.keyboard.press('End');
-	await page.keyboard.press('Enter');
+	// Tout sélectionner puis flèche droite : curseur à la fin du document (les
+	// raccourcis « fin du document » et le clic ne la donnent pas sûrement). Le
+	// texte chargé peut être remis en place juste après l'ouverture : recommencer
+	// tant que la dernière ligne n'est pas une ligne vide.
+	await expect(async () => {
+		await editor.click();
+		await page.keyboard.press('ControlOrMeta+a');
+		await page.keyboard.press('ArrowRight');
+		const lastIsEmpty = await editor.evaluate(
+			(el) => el.lastElementChild?.tagName === 'P' && el.lastElementChild.textContent === ''
+		);
+		if (!lastIsEmpty) await page.keyboard.press('Enter');
+		await page.waitForTimeout(300);
+		expect(
+			await editor.evaluate(
+				(el) => el.lastElementChild?.tagName === 'P' && el.lastElementChild.textContent === ''
+			)
+		).toBe(true);
+	}).toPass({ timeout: 10_000 });
 }
 
 // Tests
@@ -85,6 +99,9 @@ test.describe('encadrés d’activité', () => {
 		await newLineAtEnd(page);
 		await page.getByRole('button', { name: 'Activité ▾' }).click();
 		await page.getByRole('menuitem', { name: 'Correction' }).click();
+		// Menu fermé et focus rendu à l'éditeur (pas au bouton) avant de taper
+		await expect(page.getByRole('menuitem')).toHaveCount(0);
+		await expect(lessonEditor(page)).toBeFocused();
 		await page.keyboard.type('Devoir 3');
 		const box = lessonEditor(page).locator('[data-activity="correction"]').last();
 		await expect(box.locator('p')).toHaveText(['Devoir 3']);

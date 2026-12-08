@@ -597,7 +597,8 @@ function convertBlockquote(quote: BlockquoteNode): JSONContent {
 	return {
 		type: 'blockquote',
 		...(Object.keys(attrs).length > 0 && { attrs }),
-		content
+		// Marqueur seul (`> [!cours]` sans texte) : la citation TipTap exige un bloc
+		content: content.length > 0 ? content : [{ type: 'paragraph' }]
 	};
 }
 

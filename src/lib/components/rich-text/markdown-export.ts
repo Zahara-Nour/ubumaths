@@ -61,7 +61,7 @@ function convertBlockToMarkdown(block: JSONContent, indentLevel = 0): string | n
 
 		case 'blockquote':
 			// Encadré d'activité vide : pas enregistré (décision de David, 2026-12-08)
-			if (isActivityKind(block.attrs?.activity) && isEmptyBlock(block)) return null;
+			if (isEmptyActivityQuote(block)) return null;
 			return convertBlockquoteToMarkdown(block);
 
 		case 'codeBlock':
@@ -345,6 +345,8 @@ function convertListItemToMarkdown(
 			parts.push(codeOutput);
 		} else if (child.type === 'blockquote') {
 			// Blockquote inside list item - needs proper indentation for each line
+			// Encadré d'activité vide : pas enregistré, ici non plus
+			if (isEmptyActivityQuote(child)) continue;
 			const quoteMarkdown = convertBlockquoteToMarkdown(child);
 
 			// Blockquotes are multi-line, need to indent each line
@@ -447,6 +449,11 @@ function isEmptyBlock(block: JSONContent): boolean {
 	return block.content.every(isEmptyBlock);
 }
 
+/** Encadré d'activité sans contenu : jamais enregistré (décision de David du 2026-12-08). */
+function isEmptyActivityQuote(block: JSONContent): boolean {
+	return isActivityKind(block.attrs?.activity) && isEmptyBlock(block);
+}
+
 /**
  * Convert blockquote to Markdown
  */
@@ -468,6 +475,7 @@ function convertBlockquoteToMarkdown(quote: JSONContent, level = 1): string {
 			lines.push(...paraLines.map((line) => prefix + line));
 		} else if (child.type === 'blockquote') {
 			// Nested blockquote
+			if (isEmptyActivityQuote(child)) continue;
 			lines.push(convertBlockquoteToMarkdown(child, level + 1));
 		} else {
 			// Other block types in blockquotes

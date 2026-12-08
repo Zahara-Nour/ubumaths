@@ -555,7 +555,9 @@ réduites à leur libellé, chevrons de citation retirés et marqueur d'encadré
 **Encadrés d'activité** (chantier cahier-de-texte, PR 2) : le texte de la séance s'écrit avec des
 encadrés Cours, Exercices, Évaluation, Automatismes, Correction (`> [!cours]`…, voir
 [ubumark § Marques de bloc](ubumark.md) et [éditeur riche § Encadrés](editeur-riche.md)) ;
-l'éditeur de la séance les active (`activityCallouts`), pas ceux des travaux à faire. Ils ne
+l'éditeur de la séance les active (`activityCallouts`), pas ceux des travaux à faire ; à la
+lecture, `JournalContent` ne les lit que pour le texte de la séance (prop `activityCallouts`) : dans un
+travail à faire, `> [!cours]` reste une citation ordinaire. Ils ne
 portent encore rien d'autre que leur texte : ni point du programme, ni activité en base (les trois
 menus « Activités » restent jusqu'à la fin du chantier).
 

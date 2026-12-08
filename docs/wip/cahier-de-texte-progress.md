@@ -95,6 +95,8 @@ Constats : l'éditeur du cahier (TipTap) **perd** le marqueur d'un encadré `> [
 - Réparé au passage : l'éditeur perdait `> [!méthode|rappel|attention]` (tous les éditeurs).
 - Aperçu : `journalContentPreview` → « Cours : … ».
 - Défaut trouvé par le test à l'écran : après le menu « Activité ▾ », la 1re lettre tapée se perdait (focus rendu au bouton) → `onCloseAutoFocus`.
+- Revue (`code-reviewer`) : corrigés — encadré d'activité vide aussi sauté dans une liste et une citation imbriquée ; marqueur seul (`> [!cours]`) importé avec un paragraphe vide (la citation TipTap exige un bloc) ; `JournalContent` ne lit les encadrés que pour le texte de la séance (prop `activityCallouts`, décision 5 : pas dans les travaux) ; encadré inséré après l'élément de liste, pas après la liste ; vue reconstruite si l'éditeur change de mode. Laissés (mineurs) : attribut `activity` qui survivrait à un collage interne vers un autre éditeur ; aperçu qui retire les `>` d'un bloc de code ; `[!cours]` tapé en tête d'une citation ordinaire hors du cahier.
+- Test à l'écran : le texte chargé peut être remis en place juste après l'ouverture de la page (ligne vide perdue) ; le test recommence son geste. Non creusé (antérieur à la PR ?).
 - Tests : `activity-callouts.test.ts`, `callouts-roundtrip.test.ts`, `activity-callout-extension.svelte.test.ts`, `content.test.ts`, `JournalContent.svelte.test.ts`, `e2e/verifs/cahier-encadres.spec.ts` (`VERIFS_PORT=5177 … --project=ordi-chrome`).
 
 ## PR 1b — lien d'une série citée (2026-12-08)
