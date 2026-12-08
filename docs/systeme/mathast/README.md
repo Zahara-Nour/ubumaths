@@ -1786,7 +1786,8 @@ d'écriture et d'aller-retour.
 `pattern/rule-sets/` de sa famille, avec un `name` unique ; l'ajouter au jeu exporté.
 Décider qui la verra : `simplify` (`buildSimplifyRules`) et/ou une intention de
 `pedagogical-simplify` (`selectRulesForIntent`), et donner sa catégorie
-(`categorizeRule`, `RULE_CATEGORY_MAP`) et sa phrase française. La tester sur une entrée
+(`categorizeRule`, `RULE_CATEGORY_MAP`) et sa phrase française
+(`pedagogical-simplify/descriptions-fr.ts`). La tester sur une entrée
 **parsée** (invariant 6), avec un coefficient ≠ 1.
 
 **Un nouveau motif d'analyse.** Utiliser `P.sum`/`P.prod` + `tryMatch` plutôt qu'un
@@ -1800,6 +1801,8 @@ là. Référence : [pattern-matching.md](pattern-matching.md).
 français, attendre la validation, tests rouges, puis code ; une entrée de table
 `STRATEGIES*` par niveau.
 
+_Vérifié le 2026-12-08._
+
 ## Tests
 
 - À côté du code : `src/lib/mathAST/<dossier>/__tests__/` ; transverses dans
@@ -1809,11 +1812,14 @@ français, attendre la validation, tests rouges, puis code ; une entrée de tabl
 - **Panels pinnés** (un écart rougit, le document se met à jour dans le même commit) :
   `__tests__/panel-simplifications.test.ts` ↔ [panel-simplifications.md](panel-simplifications.md).
 - Garde-fous : `__tests__/no-negative-number-node.test.ts` (invariant 1),
-  `__tests__/cosmetic-transforms.test.ts` (ordre de `checkForm`), `tidy/__tests__/`
+  `__tests__/cosmetic-transforms.test.ts` (transformations de `checkForm` et `checkForm`
+  lui-même), `tidy/__tests__/`
   (contrat de `tidy`).
 - Cas de démonstration de `pedagogical-simplify` par catégorie :
   `pedagogical-simplify/demo-cases/`.
 - Méthode générale (TDD, intégration) : [docs/pratiques/tests.md](../../pratiques/tests.md).
+
+_Vérifié le 2026-12-08._
 
 ### Les appelants migrés (lot 3a)
 
@@ -1833,7 +1839,7 @@ Le noyau fournit les nombres, l'appelant garde son écriture et ses étapes :
   `/1`, de `(x - 2)·1` ni de `1·(√x + 2)`. La substitution directe, les limites à un côté et les
   gendarmes acceptent aussi un point négatif ou fractionnaire. La **substitution directe rend la
   valeur exacte** de `limits/exact-evaluation.ts` (`tryEvaluateLimitExact`, réduite par
-  `normalize`) quand elle retombe sur la valeur flottante : `\dfrac{3}{2}`, `3\sqrt{2}`, plus
+  `canonicalForm`) quand elle retombe sur la valeur flottante : `\dfrac{3}{2}`, `3\sqrt{2}`, plus
   `1.5` (K21, V21) ; titres en LaTeX entre `$…$` (« La limite vaut $\dfrac{3}{2}$ », « $3 \sqrt{2}$ »).
   Un numérateur ou un dénominateur qui EST déjà le facteur (`x - 1` en 1) n'a pas de sous-étape
   (plus de « x − 1 = x − 1 ») ; une fraction simplifiée en constante (`\dfrac{x+1}{x+1}` → 1)
@@ -1847,9 +1853,9 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   décimal — un nombre ou un coefficient à écriture décimale finie en décimal (`x²(0,5 + 1/x²)`,
   « La limite vaut 0,5 », `0,5(x − 1)(x + 1)`), sinon en fraction (`1/3` reste) ; ni exposant,
   ni argument de fonction (la racine d'un nombre, seulement avec le réglage `roots` du solveur,
-  lot 5f-4), ni constante ni racine (`π/4`, `√2/2` restent)
-  (`π/4`), et l'expression tapée reste telle quelle. La
-  valeur rendue (`value`) ne change pas. Tests : `atelier/__tests__/limite-etapes-5f3.test.ts`.
+  lot 5f-4), ni constante ni racine (`π/4`, `√2/2` restent), et l'expression tapée reste telle
+  quelle. La valeur rendue (`value`) ne change pas. Tests :
+  `src/lib/atelier/__tests__/limite-etapes-5f3.test.ts`.
   **Limites de référence** (`tryKnownLimit`) : `e^u` est lu comme `\exp(u)` pour la table
   `KNOWN_LIMITS`, et la parenthèse autour de la base d'une puissance ôtée
   (`toKnownLimitShape`) — `\dfrac{e^x}{x}`, `x e^{-x}`, `\dfrac{x^3}{e^x}` en +∞ (croissances
@@ -1904,7 +1910,8 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   d'annonce, dont le membre de droite égale le gauche (identification, forme indéterminée,
   encadrement, comparaison des côtés), s'écrit `\lim_{x\to a} f(x)` seul, sans « = ».
 - **Valeur rendue par `limits/`** (`writeLimitValue`, `limits/exact-evaluation.ts`, 2026-10-12) :
-  la valeur de `evaluateLimit` et le quotient dominant pédagogique passent par `tidy` — signe
+  la valeur de `evaluateLimit` et le quotient dominant pédagogique passent par la valeur exacte à
+  afficher (`exactValueToShow`, `eval/exact-value.ts`, mise au propre par `tidy`) — signe
   devant la fraction (`-\dfrac{\sqrt{2}}{2}`, plus `\dfrac{-\sqrt{2}}{2}` de `denormalize`),
   radical au numérateur (`\dfrac{\sqrt{3}}{2}`, plus `\dfrac{1}{2}\sqrt{3}`), ordre canonique
   (somme sans variable : le rationnel en tête, `1 + \sqrt{2}`, depuis le 2026-10-12). `exp(1)` s'écrit
@@ -1932,9 +1939,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   u → ±∞ donne ±∞ (n > 0, signe selon la parité) ou 0 (n < 0). u → 0 avec n < 0 n'y est PAS
   traité : `classifyWithSign` suppose un signe constant près du point et rendait −∞ pour
   `(\frac{\sin x}{x})^{-1}` en +∞ (revue de #1839) ; les pôles `(x-3)^{-n}` passent par
-  d'autres stratégies. Avant elle, `(x-3)^2` en +∞ sortait « non supportée » (la
-  composition ne connaît que xⁿ, variable nue) et `.variations (x-3)^2` n'avait pas de
-  tableau. **En −∞** (V67, V69, 2026-10-26) : `powExtended` (`normal/normalize-extended.ts`)
+  d'autres stratégies (la composition ne connaît que xⁿ, variable nue). **En −∞** (V67, V69, 2026-10-26) : `powExtended` (`normal/normalize-extended.ts`)
   calcule (−∞)ⁿ, n entier non nul, signe selon la parité — sans lui l'évaluation exacte levait
   dès `x^2`, et `\frac{(x-3)^2}{x^2}` en −∞ n'était pas vu ∞/∞ (non supportée ; 1 en +∞). Un
   exposant non entier y reste refusé : `undefinedTowardInfinity` sonde aussi la base de u^a, a
@@ -1958,8 +1963,9 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   xⁿe^{−x} concluait). Enfin `detectIndeterminateForm` (`limits/indeterminate.ts`) tranche une
   somme exacte +∞ − ∞ en ±∞ par le terme dominant (`limitByGeneralizedDegree`, cas infini
   seulement) : le repli numérique classait `x^2-6x+9` « fini » (10²⁰), et
-  `\frac{x^2-6x+9}{e^x}` n'était pas vu ∞/∞. Reste refusé (pas faux) : `x^3e^{-x^2+x}` et
-  `x^2e^{-\sqrt{x}}` en +∞.
+  `\frac{x^2-6x+9}{e^x}` n'était pas vu ∞/∞. `x^3e^{-x^2+x}` et `x^2e^{-\sqrt{x}}` en +∞
+  valent 0 par la **stratégie 7.7** (croissance comparée R·e^u, u → −∞ comme une puissance
+  de x, `limitByExponentialDecay`).
   Les étapes « limite à gauche /
   à droite » d'une limite bilatérale s'écrivent en `a^-` / `a^+` (côté étudié, pas celui de la
   limite).
@@ -1979,8 +1985,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   `floor(sin x)` en 0 : −1 et 0), égaux → leur valeur (`floor(x^2)` en 0 = 0). **Refus**
   (`unsupported`) : appels imbriqués, argument sans limite ou côté illisible, `floor(x)/x` ou
   `x − floor(x)` en ±∞, `mod`/`gcd` appliqués à la variable (fonctions des entiers). Les étapes
-  du résultat sont vidées (elles parleraient du reste). Remplace l'ancienne évaluation en
-  a ± 10⁻⁸. Tests : `limits/__tests__/step-functions.test.ts`.
+  du résultat sont vidées (elles parleraient du reste). Tests : `limits/__tests__/step-functions.test.ts`.
 - **Domaine d'un côté, raison du « pas de limite », oscillation** (`limits/evaluate.ts`,
   2026-10-14). Deux champs optionnels de `LimitResult` (`limits/types.ts`) :
   `definedSide: 'left' | 'right'` — limite bilatérale en un point fini où f n'est définie que
@@ -1994,7 +1999,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   en un **point exclu** du domaine (`isOnDomainBoundary`, `limits/one-sided.ts` : `2 + 1/x` en 0),
   et ne conclut « pas de limite » que si les DEUX côtés ont une limite exacte ou infinie
   différente — un côté non conclu laisse la main aux stratégies suivantes. **Oscillation** (`oscillatesWithoutLimit`, stratégie
-  6.5, en dernier recours) : `a\sin(u) + b`, `a\cos(u) + b` (a ≠ 0 et b constants ; somme à un
+  6.5, après l'analyse côté par côté ; les stratégies 7 à 7.7 la suivent) : `a\sin(u) + b`, `a\cos(u) + b` (a ≠ 0 et b constants ; somme à un
   seul terme variable, facteur ou diviseur constant, opposé) avec u → ±∞ du côté demandé — en
   bilatéral en un point fini, des deux côtés (`\sin\frac{1}{x}` en 0). Les limites trouvées
   avant restent (`\frac{\sin x}{x}` en +∞ = 0, `x\sin\frac{1}{x}` en 0 = 0) ; `x\sin x`,
@@ -2021,7 +2026,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   annonçait `(x − r₁)(x − r₂)` sans le coefficient dominant). Depuis le 2026-10-12, la
   décomposition elle-même porte sur ces facteurs entiers (`integratePartialFractions`,
   `pipeline.ts`) : `\frac{1}{2(2x - 1)} - \frac{1}{2(2x + 1)}` (A′ = A·q), primitive
-  `\frac{\ln|2x - 1|}{4} - \frac{\ln|2x + 1|}{4}` ; les facteurs annoncés (`factor1`,
+  `\dfrac{1}{4}\ln|2x - 1| - \dfrac{1}{4}\ln|2x + 1|` (coefficient devant, comme le moteur) ; les facteurs annoncés (`factor1`,
   `factor2`) sont ceux du dénominateur factorisé. Un facteur `px + q`, p ≠ 1, ajoute la liaison
   `p`, qui fait écrire les formules en `$\int \dfrac{A}{px+q}\,dx = \dfrac{A}{p}\ln|px+q|$`. Un coefficient nul
   (P et Q ont un facteur commun, `(3x + 1)/(6x² − x − 1)`) laisse un seul terme
@@ -2034,6 +2039,8 @@ Tests : `limits/__tests__/factorisation-noyau.test.ts`,
 `{integration,pedagogical-integration}/__tests__/elements-simples-entiers.test.ts` ; K21 :
 `pedagogical-limits/__tests__/{valeur-exacte,point-fractionnaire,terme-preponderant}.test.ts`,
 `pedagogical-integration/__tests__/explications-exactes.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Le ménage (lot 3b)
 
@@ -2049,7 +2056,9 @@ somme → produit `trigFactorizationRules`, `hypFactorizationRules` et les agré
 Doublons qui restent, chacun pour un autre besoin :
 
 - **Carré parfait** : `isPerfectSquareTrinomial` (`analysis/structures.ts`) lit des termes
-  **symboliques** (`sin²x + 2 sin x cos x + cos²x`, plusieurs lettres) pour `simplify` et `auto` ;
+  **symboliques** (`sin²x + 2 sin x cos x + cos²x`, plusieurs lettres) pour l'intention
+  `factoriser` de `pedagogical-simplify` (règle `perfect-square-trinomial`, hors du domaine des
+  coefficients) ;
   `polynomialIdentity` (stratégies) des coefficients entiers d'un polynôme d'une lettre ;
   `tryFactorPerfectSquareTrinomial` (`normal/normalize.ts`) une `NormalForm`, sur le chemin du
   décideur (ADR 0006).
@@ -2066,8 +2075,10 @@ Doublons qui restent, chacun pour un autre besoin :
   `extract{Quadratic,Cubic,Quartic}Coefficients` (`solve/`, coefficients `MathNode`).
 - **Δ** : un seul calcul exact sur ℚ, `discriminant` (`factor/quadratic.ts`). Les autres
   calculent en `MathNode` pour l'afficher (`pedagogical-solve/quadratic.ts`, `solve/`) ou en
-  flottants sur des coefficients décimaux (`domain/preimage.ts`, solveurs de degré 3-4 de
-  `solve/`).
+  flottants sur des coefficients décimaux (`domain/preimage.ts`, `common/quartic-roots.ts`,
+  solveurs de degré 3-4 de `solve/`).
+
+_Vérifié le 2026-12-08._
 
 ## Points ouverts connus (mesurés le 2026-10-10, mis à jour le 2026-10-27)
 
