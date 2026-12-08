@@ -473,7 +473,7 @@ _Vérifié le 2026-12-08._
 
 ### Fiches
 
-- `worksheets` (`status` = rédaction terminée ou non) → `worksheet_versions` → `worksheet_sections`,
+- `worksheets` (`status` : `draft`, `published`, `archived`) → `worksheet_versions` → `worksheet_sections`,
   `worksheet_exercises`.
 - **Versions d'une fiche** ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md),
   `20261203192014`) : `worksheet_versions` (numéro, note du prof, `status` `preparing` / `ready`).
@@ -496,7 +496,8 @@ _Vérifié le 2026-12-08._
   entière ; une version prête utilisée par une affectation ne redevient pas « en préparation »
   (`VF004`), ni si une autre version est déjà en préparation (`VF001`) ; numéro et fiche fixes (`VF005`). **Total fixé à la main** porté par la version
   (`worksheet_versions.total_points`, Q6) ; `worksheets.total_points`, plus lu, est recopié dans la
-  dernière version par un déclencheur tant que du code d'avant l'écrit ; l'élève lit le total de la
+  v1 à la création (`worksheet_first_version` ; `POST /api/worksheets` l'écrit encore) et dans la
+  dernière version par un déclencheur s'il change ; l'élève lit le total de la
   version de SON affectation par `student_worksheet_version_total_points` (SECURITY DEFINER, garde
   `student_has_worksheet_version_access`). Gardes en SECURITY DEFINER : elles voient toutes les
   affectations et tous les signalements, y compris ceux que la RLS cache au prof. Réordonner
@@ -590,9 +591,10 @@ _Vérifié le 2026-12-08._
   **dernier départ** (`left_at`) ; départ inconnu : les premières. Les prédicats élève (`student_has_worksheet_version_access`, `_line_access`,
   `_section_access`, `student_can_report_worksheet_line`, `student_worksheet_line_labels`) passent par
   elle ; les routes élève lisent la version par `student_assignment_views(affectations[])` (500 au
-  plus) ; seule la boîte « Mon travail » (`src/lib/server/student-inbox.ts`) lit
-  `worksheet_assignments.worksheet_version_id`, pour les affectations de ses classes ou nominatives
-  (version actuelle, la même). Une version ou une déclinaison
+  plus) ; seules la boîte « Mon travail » (`src/lib/server/student-inbox.ts`, pour les
+  affectations de ses classes ou nominatives : version actuelle, la même) et la création d'une
+  conversation du tuteur (`POST /api/tutor/conversations`, ancien membre compris) lisent
+  `worksheet_assignments.worksheet_version_id`. Une version ou une déclinaison
   supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
   Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
@@ -635,7 +637,7 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   vers `exercise_versions (exercise_id, id)`, en NO ACTION : une ligne ne pointe pas la version d'un
   autre exercice, une version utilisée par une fiche ne se supprime pas, supprimer l'exercice emporte
   ses versions et ses lignes. Une ligne neuve prend la dernière version ; dupliquer la fiche garde
-  les versions. L'auteur de la fiche change la version d'une ligne (brouillon ou publiée, jamais
+  les versions. L'auteur de la fiche (ou l'admin) change la version d'une ligne (brouillon ou publiée, jamais
   archivée) par `PUT /api/worksheets/[id]/exercises/[exerciseId]/version` (id de la ligne) (`setLineVersion`) : aucune
   migration, la policy « Teachers can manage own worksheet exercises » le permettait déjà ; test
   `tests/integration/versions-exercices-fiche.test.ts`. Les liens de partage d'une fiche (`get_worksheet_by_share_token`,
@@ -651,7 +653,7 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   fiche par lien de partage (`get_worksheet_by_share_token`, `get_course_worksheet_by_share_token`)
   la rendent pour chaque exercice, pour que le PDF du visiteur ait les cadres du prof (tests
   `tests/integration/cadres-lignes-par-question.test.ts`, `cadres-lignes-partage.test.ts`).
-- `worksheet_instances` : vide, plus lue ni écrite par aucun code (la copie est recalculée,
+- `worksheet_instances` : vide (non vérifié le 2026-12-08), plus lue ni écrite par aucun code (la copie est recalculée,
   ADR 0023) ; suppression prévue.
 - `worksheet_styles` (ADR 0028, `20261016103200`) : style de mise en page d'une fiche, propriétaire
   vide = fourni par Chiphre (Typst dans le code ; 13 styles, le 13ᵉ « 2 colonnes - paysage » ajouté par
