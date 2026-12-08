@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, découpage validé, PR 1 et vague 1 des lots lancées._
+_Mis à jour le 2026-12-08, PR 1 ouverte (#3770), lots L01 à L07 commités._
 
-- **État** : décisions prises (sections « Réponses de David » et « Décisions du 2026-12-08 (suite) ») ;
-  revérification par lots : [page-documentation-lots.md](page-documentation-lots.md) (suivi en bas).
-  · **Prochaine action** : PR 1 (lecture) dans le worktree ; vagues de lots suivantes
-  · **En attente de David** : rien · **Pièges** : PR 2 (tri) en prod seulement quand les lots de
-  `systeme/` sont finis · **Worktree / branche** : `ubumaths-wt-page-documentation` / `fix/page-documentation-lecture`.
+- **État** : PR 1 (lecture) #3770 en CI, `pr:merger` lancé ; lots L01–L07 sur `main`
+  ([suivi](page-documentation-lots.md#suivi)). · **Prochaine action** : merge de #3770 ; vague 2 restante
+  (L08–L11) dans le worktree des lots ; découper les grosses docs sans `verifie:`.
+  · **En attente de David** : faille `get_message_context_for_moderation` (L05), droit large du prof sur
+  `profiles` (L03), policies lues par `anon` (L04) : registre des écarts ? ; `verifie:` trop généreux de
+  L01–L03 : retirer ou 2e passe. · **Pièges** : agents JAMAIS dans le dépôt principal.
+  · **Worktrees** : `ubumaths-wt-page-documentation` (PR 1), `ubumaths-wt-page-documentation-lots` (détaché).
 
 ## Demande de David (2026-12-08)
 

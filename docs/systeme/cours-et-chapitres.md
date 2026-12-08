@@ -681,7 +681,7 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
   policy élève), et décider s'il entre dans les modèles (`LINKED_TABLES_SECTIONS_LAST`,
   déclencheurs du lien).
 - **Nouvelle sorte d'activité** : migration (`journal_entry_activities_valid_kind` et
-  `_kind_shape`), `validation/curriculum.ts` (union discriminée), `journal-activities.ts`, puis
+  `journal_entry_activities_kind_shape`), `validation/curriculum.ts` (union discriminée), `journal-activities.ts`, puis
   `TAGGED_ACTIVITY_KINDS` dans `curriculum-coverage.ts` si elle porte des tags (lu aussi par les
   deux routes `api/teacher/curriculum/activities`) et `TAGGED_KINDS` de la page de séance.
 - **Toute nouvelle surface de progression élève** passe par `student-progression.ts`.
@@ -737,7 +737,7 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
 - [ADR 0002](../adr/0002-mono-professeur-ecole-frontiere-sociale.md) — mono-professeur : la policy
   prof est un rôle, pas un propriétaire (`_teacherId` inutilisé dans `journal.ts`).
 - [ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md) — l'arbre des notions devient
-  central ; les points du programme le pointent (chantier C5 en cours, d'où `isLegacyPoint`).
+  central ; les points du programme le pointent.
 - Le détail des décisions du 2026-09-13 qui ont produit l'ADR 0005 :
   [publication progressive](../wip/publication-progressive-progress.md).
 

@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3767 (L2d-bis mergée)._
+_Mis à jour le 2026-12-08, après #3769 (L2e mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), **L2d-bis (#3767 : bâtons de B(n ; p₀) du test exact)** mergées.
-- **Prochaine action** : **L2e — khi-deux** (phase 0 § 4) : adéquation, indépendance, tableau observé / attendu / contributions, bouton « Tester l'indépendance » sous `.croiser` ; le dessin de L2d sait déjà χ²(ν) (`nullLawText`, `letters` à compléter : K, χ²). Worktree `ubumaths-wt-lois-post-bac-l2e`.
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), L2d-bis (#3767) mergées ; **L2e (#3769 : khi-deux d'adéquation et d'indépendance)** mergées.
+- **Prochaine action** : **L2f — mosaïque** (phase 0 § 5, Q-L2-7 (a) : bouton « Mosaïque » sous chaque tableau croisé, dessin d'office sous un test d'indépendance). Worktree `ubumaths-wt-lois-post-bac-l2f`.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; la loi ouverte par « Ouvrir la loi » ne colorie que le premier événement (limite du lot 1).
 - **Worktree / branche** : aucun (retiré après merge).
@@ -454,6 +454,17 @@ Worktree `ubumaths-wt-lois-post-bac-l2d-bis`, branche `feat/lois-l2d-bis` (Q-L2d
 - Revue (Sonnet) : aucun bloquant. Corrigés : commentaires de `highlighted` / `mark` (servent aussi au test exact). Laissé : `barsSpec` écrite à la main (aucune spec par défaut exportée, comme `simulation-scene.ts`).
 - Vérifié : tests (région, scène, `.test`), `test:verifs` ordi-chrome (« le test exact d'une proportion »), captures regardées : ordinateur, téléphone 390 px, « Ouvrir la loi ».
 
+## PR L2e — le khi-deux dans `.test` (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l2e`, branche `feat/lois-post-bac-l2e` (phase 0 § 1 et § 4, Q-L2-4).
+
+- `atelier/chi-squared-test.ts` : `.test adéquation ; O ; 1/4 ; 1/2 ; 1/4` (effectifs observés, probabilités en fraction, décimal ou `25 %`, somme 1 à 10⁻⁹), `.test adéquation ; L ; X` (valeurs de L rangées dans la loi retenue de X, lue par `parseStatChartContent('loi', lawOf(X))` : tableau, uniforme, binomiale, géométrique, Poisson ; dernière classe « k et plus » pour une loi qui continue ; loi à densité et somme refusées), `.test indépendance ; L ; M` (`crossCounts`, extrait de `cross.ts`). Le premier `;` oublié (`adéquation O ; …`) se lit pareil.
+- Réponse D8 sans côté dans le titre (le khi-deux est à droite) ; lettres χ² / K ; « Plus grande contribution : … » dans le texte (même texte dans `pnpm math`, sans tableau).
+- Tableau observé / attendu / contributions : `TestOverlay.chiTable`, rendu par `components/atelier/ChiSquaredTable.svelte` avant le dessin ; deux chiffres après la virgule **sans zéros ajoutés** (`25`, `0,08`, comme partout ailleurs) ; astérisque (lu « inférieur à 5 ») ; plus grande contribution en gras.
+- « Tester l'indépendance » sous `.croiser` : `CrossTableScene.independenceLine`, `desk.write`.
+- Vérifié : 21 tests (`test-khi-deux.test.ts`, références mpmath de L2a), `test:verifs` ordi-chrome (13 du chantier), captures regardées : indépendance 2 × 2, adéquation au seuil 5 %, téléphone 390 px. Titre du tableau 2 × 2 coupé en deux : `nowrap`.
+- Revue (Sonnet) : aucun bloquant. Corrigés : uniforme bornée à 100 classes avant de lister ses valeurs ; classe de probabilité nulle non observée retirée **et dite** ; indépendance avec une seule liste de nombres : plus de piste « deux moyennes » ; plus grande contribution annoncée au lecteur d'écran. Laissés : `RangeError` → message « hors de portée » (comme L2b) ; bouton « Tester l'indépendance » même pour une liste d'une modalité (le refus le dit). Vérifié : le bloc `.loi` refuse une somme ≠ 1, la loi n'est pas retenue.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -482,3 +493,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2d mergée (#3762) : dessin d'un test sous `.test`, « Ouvrir la loi ».
 - 2026-12-08 : Q-L2d-1 tranchée (David, « je valide ») : bâtons de B(n ; p₀) pour une proportion aux conditions non remplies (L2d-bis, avant L2e).
 - 2026-12-08 : L2d-bis mergée (#3767) : bâtons de B(n ; p₀) sous le test exact, « Ouvrir la loi » binomiale.
+- 2026-12-08 : L2e mergée (#3769) (khi-deux d'adéquation et d'indépendance, tableau observé / attendu / contributions, « Tester l'indépendance »).

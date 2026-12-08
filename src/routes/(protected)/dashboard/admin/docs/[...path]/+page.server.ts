@@ -1,52 +1,29 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
-import { scanDocumentation, getDocumentContent } from '#lib/server/docs-scanner.ts';
+import { DOC_KEYS, readDocFile, resolveDocPath } from '#lib/server/docs-scanner.ts';
 import { parseMarkdown } from '#lib/server/markdown-parser.ts';
-import { createServerLogger } from '#lib/utils/logger.ts';
 
-const logger = createServerLogger('(protected)/dashboard/admin/docs/[...path]/+page.server');
-
+/**
+ * Une adresse sous la page : une doc (`systeme/auth`), le README d'un dossier
+ * (`systeme/python`) ou la liste d'un dossier qui n'en a pas (`systeme/programmes`).
+ * Seules les docs embarquées se lisent (finding M7).
+ */
 export const load: PageServerLoad = async ({ locals, params }) => {
-	// Admin gate (admin login OR step-up elevation)
 	await requireAdmin(locals);
 
-	// Parse path: /features/questions/README -> category: features, docPath: questions/README.md
-	// Filter out empty segments (from trailing slashes)
-	const pathSegments = params.path.split('/').filter((s) => s.length > 0);
+	const resolved = resolveDocPath(params.path, DOC_KEYS);
+	if (resolved === null) error(404, `Doc introuvable : ${params.path}`);
 
-	if (pathSegments.length < 1) {
-		throw error(400, 'Chemin de document invalide');
+	if (resolved.kind === 'dossier') {
+		return { kind: 'dossier' as const, currentPath: resolved.dir, dir: resolved.dir };
 	}
 
-	const category = pathSegments[0];
-	let docPath = pathSegments.slice(1).join('/');
-
-	// If no docPath, default to README.md
-	if (!docPath) {
-		docPath = 'README.md';
-	}
-	// Add .md extension if not already present
-	else if (!docPath.endsWith('.md')) {
-		docPath += '.md';
-	}
-
-	// Get document content
-	try {
-		const content = await getDocumentContent(category, docPath);
-		const parsedDoc = await parseMarkdown(content, `${category}/${docPath}`);
-
-		// Scan categories for sidebar
-		const categories = await scanDocumentation();
-
-		return {
-			doc: parsedDoc,
-			categories,
-			currentPath: `${category}/${docPath}`,
-			searchQuery: null
-		};
-	} catch (err) {
-		logger.error('Document load error:', err);
-		throw error(404, `Document introuvable : ${category}/${docPath}`);
-	}
+	const content = await readDocFile(resolved.file);
+	if (content === null) error(404, `Doc introuvable : ${params.path}`);
+	return {
+		kind: 'doc' as const,
+		currentPath: resolved.file,
+		doc: await parseMarkdown(content, resolved.file)
+	};
 };

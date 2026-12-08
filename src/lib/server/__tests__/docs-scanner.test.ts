@@ -6,9 +6,9 @@ import { describe, expect, it } from 'vitest';
 import {
 	docCategoryName,
 	filterDocCategories,
-	getDocumentContent,
 	readDocFile,
 	orderDocCategories,
+	resolveDocPath,
 	type DocCategory
 } from '#lib/server/docs-scanner.ts';
 
@@ -19,7 +19,7 @@ function category(path: string, docs: { path: string; title: string }[]): DocCat
 		name: path,
 		icon: '📄',
 		path,
-		docs: docs.map((d) => ({ ...d, category: path }))
+		docs
 	};
 }
 
@@ -88,9 +88,55 @@ describe('lecture des docs embarquées (finding M7)', () => {
 	it('un chemin qui sort de docs/ ne lit rien', async () => {
 		expect(await readDocFile('../package.json')).toBeNull();
 		expect(await readDocFile('systeme/../../.env')).toBeNull();
-		await expect(getDocumentContent('..', '.env.md')).rejects.toThrow('Document not found');
 	});
 	it('un fichier qui n’est pas un .md ne lit rien', async () => {
 		expect(await readDocFile('ref/inexistant.json')).toBeNull();
+	});
+});
+
+describe('resolveDocPath : une adresse de la page → une doc ou un dossier', () => {
+	const keys = [
+		'README.md',
+		'systeme/auth.md',
+		'systeme/python/README.md',
+		'systeme/python/worker.md',
+		'systeme/programmes/2de.md',
+		'systeme/programmes/bornes/cycle3.md',
+		'adr/README.md'
+	];
+
+	it('une doc, avec ou sans .md', () => {
+		expect(resolveDocPath('systeme/auth', keys)).toEqual({ kind: 'doc', file: 'systeme/auth.md' });
+		expect(resolveDocPath('systeme/auth.md', keys)).toEqual({
+			kind: 'doc',
+			file: 'systeme/auth.md'
+		});
+	});
+
+	it('un dossier qui a un README : le README', () => {
+		expect(resolveDocPath('adr', keys)).toEqual({ kind: 'doc', file: 'adr/README.md' });
+		expect(resolveDocPath('systeme/python/', keys)).toEqual({
+			kind: 'doc',
+			file: 'systeme/python/README.md'
+		});
+		expect(resolveDocPath('systeme/python/README', keys)).toEqual({
+			kind: 'doc',
+			file: 'systeme/python/README.md'
+		});
+	});
+
+	it('un dossier sans README : la liste de ce qu’il contient, sous-dossiers compris', () => {
+		expect(resolveDocPath('systeme/programmes', keys)).toEqual({
+			kind: 'dossier',
+			dir: 'systeme/programmes',
+			files: ['systeme/programmes/2de.md', 'systeme/programmes/bornes/cycle3.md']
+		});
+	});
+
+	it('rien : null ; un chemin qui sort de docs/ : null', () => {
+		expect(resolveDocPath('systeme/inconnu', keys)).toBeNull();
+		expect(resolveDocPath('', keys)).toBeNull();
+		expect(resolveDocPath('../package', keys)).toBeNull();
+		expect(resolveDocPath('systeme/../../.env', keys)).toBeNull();
 	});
 });

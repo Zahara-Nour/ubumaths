@@ -17,7 +17,7 @@ couvre:
 
 # Coquille de l'application et caches des tableaux de bord
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Corrigée contre le code le 2026-12-08, mais non revérifiée en entier (pas de `verifie:`). Une section mise à jour porte sa date (« _Vérifié le AAAA-MM-JJ._ »).
 
 ## À quoi ça sert
 
@@ -51,7 +51,7 @@ Déjà documenté ailleurs, et seulement cité ici :
   `/dashboard`) ou bouton « Connexion », et sur ordinateur taille du texte, « Lecture facilitée »,
   thème, plein écran ;
 - sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`) : Accueil, Automaths, Jeux,
-  Python (élève, prof), La Tortue, Programmes de calcul, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), puis, sous un
+  Python (élève, prof), La Tortue, Programmes de calcul, Calculatrice, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), puis, sous un
   trait, Zygomatics ; sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
   si elle débordait, le cadre `overflow-hidden` qui la porte défilerait tout seul au focus d'un
   champ et la page resterait décalée (V228) ;
@@ -101,7 +101,7 @@ facteur 7/6. Un petit script inline de `app.html` pose la classe avant le premie
 | `src/routes/+layout.svelte`                      | CSS globales, analytics Vercel (import dynamique, échec silencieux sous Brave ; `beforeSend` masque le jeton des adresses `/carnet/…`, `src/lib/utils/analytics-redact.ts`), `ModeWatcher`, `Toaster`, `ModalStackRenderer`, `MathKeyboardClose` (bouton « Fermer le clavier » au-dessus du clavier MathLive, voir [questions.md](questions.md)), catalogue des cartes VIP (`initializeTemplates`), niveau du lecteur pour les mots cliquables (`provideReaderGrade`, voir [dictionnaire.md](dictionnaire.md)), Palotin de l'élève connecté (`PalotinPresence`, import dynamique, voir [buddy-palotins.md](buddy-palotins.md#maison-et-passages-2026-11-11)), route de la page affichée notée pour les mesures de performance (`afterNavigate` → `noteWebVitalsRoute`, identifiant de route et jamais l'adresse, voir [surveillance-des-erreurs.md](surveillance-des-erreurs.md)). |
 | `src/routes/(protected)/+layout.svelte`          | Aucun habillage. Monte `PomodoroEffects` (sonnerie et annonce des changements de phase du pomodoro) pour tout utilisateur connecté. Remplit le magasin `consent` (boutons grisés sans consentement parental) à partir de `data.consentStatus`, pour toutes les pages protégées.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `dashboard/+layout.svelte`                       | Habillage du tableau de bord : [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `dashboard/student/+layout.server.ts`            | Refuse tout autre rôle que `student` (403). Lit les classes actives, les récompenses (`gidouilles`, `bonus`, `vip_cards`), le Palotin (pour le cache). La Constance perdue et le retour à fêter sont lus après l'affichage par `GET /api/student/buddy/presence`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `dashboard/student/+layout.server.ts`            | Refuse tout autre rôle que `student` (403). Lit les récompenses (`gidouilles`, `bonus`, `vip_cards`) et le Palotin (pour le cache). La Constance perdue et le retour à fêter sont lus après l'affichage par `GET /api/student/buddy/presence`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `dashboard/student/+layout.svelte`               | Remplit le cache élève au montage ; consentement, question d'âge.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `dashboard/teacher/+layout.server.ts`            | Refuse tout autre rôle que `teacher`, **admin compris** (403). Lit les classes (`getTeacherClassesWithCounts`) et les périodes de l'année active.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `dashboard/teacher/+layout.svelte`               | Remplit le cache prof au montage, choisit une classe et une période par défaut, précharge élèves, récompenses et avertissements de la classe choisie.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
@@ -109,13 +109,13 @@ facteur 7/6. Un petit script inline de `app.html` pose la classe avant le premie
 | `dashboard/admin/+layout.svelte`, `+page.svelte` | Bandeau d'élévation et index de la section.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 Un échec de lecture dans les deux `load` élève et prof n'interrompt pas la page : il est journalisé
-et remplacé par une valeur vide (classes `[]`, récompenses à 0, Palotin `null`). Côté prof, le
+et remplacé par une valeur vide (classes `[]` côté prof ; côté élève, récompenses `null` et Palotin `undefined`, qui ne sont pas versés au cache). Côté prof, le
 `load` rend en plus `classesLoaded` (vrai seulement si la lecture des classes a réussi) : des
 classes `[]` après un échec ne purgent pas le cache et ne vident pas la classe retenue.
 
 ### Un en-tête et une barre latérale publics, pas ceux du tableau de bord
 
-Le layout racine teste `page.url.pathname.startsWith('/dashboard')` (`+layout.svelte:66`). Hors
+Le layout racine teste `page.url.pathname.startsWith('/dashboard')` (`isDashboardRoute`). Hors
 tableau de bord, il rend `Header` et `Sidebar`, son `<main>` défile et porte l'ancre
 `contenu-principal`. Sous `/dashboard`, il ne rend ni l'un ni l'autre, cède l'ancre au `<main>` du
 layout du tableau de bord et ne masque plus la page pendant une navigation : c'est ce layout-là qui
@@ -140,7 +140,7 @@ là, jamais dans un des deux composants. Le lien surligné suit la même règle 
 (`roles`) et l'adresse propre à un rôle (`hrefByRole` : « Automaths » mène le prof et l'admin au
 catalogue, l'élève et le visiteur au travail libre) passent par `navItemsForRole`. « Calculatrice » (`/calculatrice`) est ouverte à tous, comme l'Atelier.
 
-Le lien « Aller au contenu » (`+layout.svelte:109-113`, WCAG 2.4.1) est le premier élément
+Le lien « Aller au contenu » (`+layout.svelte`, WCAG 2.4.1) est le premier élément
 focusable. Il est caché par une translation (`-translate-y-[200%]`, `focus:translate-y-0`), pas
 par `sr-only focus:not-sr-only` : choix fait quand `app.css` redéfinissait `.sr-only` hors couche,
 ce qui annulait les variantes Tailwind. Ce doublon est retiré (écart V29) : `sr-only sm:not-sr-only`
@@ -180,7 +180,7 @@ les lit dans un `$derived` se met à jour quand le cache change.
    `getStudentRewards(classId)`, `getStudentWarnings(classId, periodId)` rendent l'entrée si elle a
    moins que son TTL, sinon appellent l'API (`/api/student/*`, `/api/classes/[id]/{students,gidouilles,warnings}`)
    et la stockent. Le layout prof les déclenche dans deux `$effect`, à chaque changement de classe
-   ou de période choisie (`teacher/+layout.svelte:47-66`).
+   ou de période choisie (`teacher/+layout.svelte`).
 
    **Un échec de lecture n'est jamais stocké** (réseau coupé, réponse HTTP en erreur). Les
    `fetch*` privés rendent alors `null` ; le getter rend la dernière valeur en cache si elle existe,
@@ -240,7 +240,7 @@ l'élève ou pour le prof sur un élève. Il reçoit un `CacheContext`
 `src/lib/utils/cache-sync.ts` aiguille vers le bon cache : `syncVipCards`, `syncGidouilles`,
 `rollbackGidouilles` (le même delta, de signe opposé). Utilisateurs : `VipCardActivationButton`,
 `StudentVipCardsModal`, `VipCardShopSection`, `VipCardDrawModal`, `VipCardExchangeModal`,
-`VipCardChooseModal`, `student/riddles/[id]`, `student/inventory`. Test : `src/lib/utils/__tests__/cache-sync.test.ts`.
+`VipCardChooseModal`, `AvatarShopSection`, `ChatterieDecorer`, `student/riddles/[id]`, `student/inventory`. Test : `src/lib/utils/__tests__/cache-sync.test.ts`.
 
 ### Classe et période choisies (prof)
 
@@ -285,8 +285,8 @@ aussi par le Démineur (`minesweeper.svelte.ts`), `RewardsBlock` et la page
 ### Écran et périphériques d'entrée
 
 - `mobileStore` (`mobile.svelte.ts`) : largeur de fenêtre suivie par un écouteur `resize`,
-  `isMobile` (< 768), `isTablet`, `isDesktop` (≥ 1024). Côté serveur, largeur supposée 1024. Seul
-  utilisateur : `MinesweeperBoard`.
+  `isMobile` (< 768), `isTablet`, `isDesktop` (≥ 1024). Côté serveur, largeur supposée 1024. Utilisateurs :
+  `MinesweeperBoard` et `AppToaster` (un toast au téléphone, cinq ailleurs).
 
 La navigation elle-même choisit entre barre et tiroir par CSS (`md:hidden`, `hidden md:block`), pas
 par ces stores.
@@ -309,7 +309,7 @@ notifications, le temps réel relance ensuite la lecture ([realtime.md](realtime
   #fractions. », V74). Tests : `src/lib/components/__tests__/recherche-prof.svelte.test.ts`.
 - **`/dashboard/teacher/documents`** : documents du tuteur IA (`DocumentManager`, RAG).
 
-`Wheel.svelte` sert aussi à l'accueil prof, à `VipCardUseDialog` et à `/dev/roue`. Les
+`Wheel.svelte` sert aussi à l'accueil prof, à `VipCardUseDialog`, à l'accueil public, à Automaths, à la visite du royaume (`AudienceView`) et à `/dev/roue`. Les
 prénoms en double sont départagés par le plus court préfixe du nom (« Léa M. », « Léa P. »). Avec
 `addJokerIfOdd`, une case « Joker » complète un nombre impair : si elle sort, aucun gagnant n'est
 annoncé. Le gagnant se calcule à la fin de la transition CSS (`transitionend`). L'angle d'arrêt
@@ -320,7 +320,7 @@ annoncée.
 ### Petits composants
 
 - `FlipCard` : carte à deux faces de même hauteur (grille CSS), face cachée `inert`. Utilisée par
-  `FlashCard` et `/demo`.
+  `FlashCard`, `CustomFlashCard`, `CorrectionCard` et `/dev/bancs-essai`.
 - `skeleton/` : `SkeletonPage`, `SkeletonDashboard`, `SkeletonList`, `SkeletonForm` (layouts,
   marché).
 

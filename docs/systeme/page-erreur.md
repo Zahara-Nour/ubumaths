@@ -5,11 +5,12 @@ couvre:
   - 'src/lib/components/error-page/**'
   - 'src/routes/(protected)/dev/erreurs/page/**'
   - src/lib/server/maintenance.ts
+verifie: 2026-12-08
 ---
 
 # Page d'erreur (404, 403, 500…)
 
-> Vérifié contre le code le 2026-10-11.
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Les poids mesurés au build (chunk, page de maintenance) n'ont pas été remesurés.
 
 ## À quoi ça sert
 
@@ -74,20 +75,20 @@ Chiphre »…), `noindex`. SvelteKit renvoie le bon code HTTP.
 
 ## Carte du code
 
-| Fichier                                         | Rôle                                                                                                       |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `src/routes/+error.svelte`                      | La page                                                                                                    |
-| `src/lib/error-page/error-copy.ts`              | Titre, phrase sur π (`piVerb`, `piTwist`), actions, détail technique                                       |
-| `src/lib/error-page/pi-status.ts`               | Table code → première apparition dans π (rang, chiffres voisins)                                           |
-| `src/lib/error-page/pi-decimals.ts`             | 1 800 premières décimales, pour la spirale                                                                 |
-| `src/lib/error-page/pi-spiral.ts`               | Géométrie de la spirale (pure, testée)                                                                     |
-| `src/lib/error-page/suggestions.ts`             | « Tu cherchais peut-être… »                                                                                |
-| `src/lib/components/error-page/PiSpiral.svelte` | Rendu SVG de la spirale                                                                                    |
-| `src/lib/error-page/pi-spiral-svg.ts`           | La même spirale en texte SVG, pour la page de maintenance                                                  |
-| `src/lib/server/maintenance.ts`                 | Page de maintenance (HTML autonome, même famille)                                                          |
-| `src/routes/(protected)/dev/erreurs/page/`      | Démo : tous les cas, vraie erreur par code                                                                 |
-| `src/hooks.client.ts` (`handleError`)           | Selon `kind` : exception → `detail` + erreur journalisée ; 404 → avertissement ; `error(...)` voulu → rien |
-| `src/lib/seo/sitemap-pages.ts`                  | Pages candidates aux suggestions (leur `title` est le texte du lien)                                       |
+| Fichier                                         | Rôle                                                                                                                                                     |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes/+error.svelte`                      | La page                                                                                                                                                  |
+| `src/lib/error-page/error-copy.ts`              | Titre, phrase sur π (`piVerb`, `piTwist`), actions, détail technique                                                                                     |
+| `src/lib/error-page/pi-status.ts`               | Table code → première apparition dans π (rang, chiffres voisins)                                                                                         |
+| `src/lib/error-page/pi-decimals.ts`             | 1 800 premières décimales, pour la spirale                                                                                                               |
+| `src/lib/error-page/pi-spiral.ts`               | Géométrie de la spirale (pure, testée)                                                                                                                   |
+| `src/lib/error-page/suggestions.ts`             | « Tu cherchais peut-être… »                                                                                                                              |
+| `src/lib/components/error-page/PiSpiral.svelte` | Rendu SVG de la spirale                                                                                                                                  |
+| `src/lib/error-page/pi-spiral-svg.ts`           | La même spirale en texte SVG, pour la page de maintenance                                                                                                |
+| `src/lib/server/maintenance.ts`                 | Page de maintenance (HTML autonome, même famille)                                                                                                        |
+| `src/routes/(protected)/dev/erreurs/page/`      | Démo : tous les cas, vraie erreur par code                                                                                                               |
+| `src/hooks.client.ts` (`handleError`)           | Selon `kind` : `unknown` (exception) → `detail` + erreur journalisée ; `framework` 404 → journalisé en avertissement ; `app` (`error(...)` voulu) → rien |
+| `src/lib/seo/sitemap-pages.ts`                  | Pages candidates aux suggestions (leur `title` est le texte du lien)                                                                                     |
 
 ## Invariants
 

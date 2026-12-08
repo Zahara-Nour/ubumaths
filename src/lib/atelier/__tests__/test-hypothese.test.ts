@@ -532,11 +532,6 @@ describe('erreurs : le message dit quoi taper', () => {
 	it('deux proportions : deux données attendues', () => {
 		expect(refusal('.test p1 ≠ p2 ; 58 sur 100')).toContain('58 sur 100 ; 45 sur 110');
 	});
-
-	it('le khi-deux n’est pas encore là : le refus le dit', () => {
-		expect(refusal('.test adéquation ; L', session(MESURES))).toContain('pas encore');
-		expect(refusal('.test independance ; L ; M', session(MESURES))).toContain('pas encore');
-	});
 });
 
 // =============================================================================

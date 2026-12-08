@@ -19,6 +19,7 @@ couvre:
   - src/lib/navigation/goto-notification.ts
   - 'src/routes/(protected)/dashboard/{teacher,admin}/{moderation,notifications,friendships}/**'
   - 'src/routes/(protected)/dashboard/notifications/**'
+verifie: 2026-12-08
 ---
 
 # Messagerie, modération, notifications, avertissements, amitiés
@@ -33,7 +34,7 @@ couvre:
 > Nettoyage HTML partagé : [editeur-riche.md](editeur-riche.md). Caches du tableau de bord
 > (avertissements compris) : [coquille-et-caches.md](coquille-et-caches.md). Vocabulaire :
 > [CONTEXT.md](../../CONTEXT.md).
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -62,7 +63,8 @@ Cette zone couvre cinq choses :
 
 - Pages : `src/routes/(protected)/messages/` — `inbox/`, `sent/`, `drafts/`, `compose/`,
   `archived/`, `[id]/`, `thread/[id]/`. `+page.ts` redirige vers `/messages/inbox`. Le menu
-  vit dans `+layout.svelte` (deux listes de liens, élève et prof). Il charge le compteur
+  vit dans `+layout.svelte` (deux listes de liens : `mobileNavItems` pour le téléphone,
+  `navItems` pour l'ordinateur, où « Archivés » est un lien à part). Il charge le compteur
   « Messages non lus » à son arrivée (`loadUnreadCount`) : la messagerie n'est pas sous
   `/dashboard`, dont le layout le charge aussi (`activityStore`) ; la pastille du menu sur
   téléphone suit ce compteur (V215).
@@ -98,8 +100,8 @@ Cette zone couvre cinq choses :
   est le document de l'éditeur riche (`{ type: 'doc', content: [...] }`, le jsonb de
   `send_private_message`), jamais une chaîne : `messageDocumentProblem` le refuse s'il n'a pas
   cette forme (« Message illisible », 20 niveaux d'emboîtement au plus), s'il dépasse 10 000
-  caractères de texte (« Message trop long »), 100 000 caractères une fois écrit en JSON
-  (« Message trop lourd »), ou
+  caractères de texte (« Message trop long (10 000 caractères au plus) »), 100 000 caractères une
+  fois écrit en JSON (« Message trop lourd : allégez la mise en forme ou retirez une image »), ou
   s'il ne montre rien (« Le message est vide » ; une formule seule compte). Tests :
   `src/routes/api/messages/send/__tests__/send.test.ts` (le corps exact de la page) et le
   parcours `e2e/verifs/messagerie.spec.ts` (l'élève écrit, le prof répond, l'élève lit ; un
@@ -143,13 +145,15 @@ Tests : `tests/integration/messagerie-pieces-jointes.test.ts` (bucket, policies)
 
 #### Index de recherche et nom de l'expéditeur
 
-Chaque message inséré ou modifié passe par le trigger `update_message_search_index`, qui écrit
+Chaque message inséré ou modifié passe par le trigger `trigger_update_message_search_index` (fonction
+`update_message_search_index`), qui écrit
 une ligne de `message_search_index` (sujet, texte, nom et rôle de l'expéditeur). La colonne
 `sender_name` est obligatoire, alors que `profiles.full_name` ne l'est pas : **en prod, presque
 tous les élèves ont un nom complet vide** (prénom et nom remplis). Depuis la migration
 `20261126094959`, le trigger prend le nom complet, sinon « prénom nom », sinon `Sans nom` ;
 avant, l'envoi d'un message par un de ces élèves rendait 500 (V131). Le nom est figé à l'envoi.
-Seul ce trigger (SECURITY DEFINER) écrit dans la table : `anon` n'y a aucun droit, `authenticated`
+Seules deux fonctions de trigger SECURITY DEFINER y écrivent : celle-ci et
+`update_search_index_on_attachment` (`has_attachments`, à l'ajout d'une pièce jointe) ; `anon` n'y a aucun droit, `authenticated`
 seulement SELECT (`20261128161241`, T37).
 
 Tests : `tests/integration/database/messaging-triggers.test.ts`, bloc « expéditeur sans nom
@@ -215,7 +219,7 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
     option de suppression du message) ;
   - `restrict-user/` (POST) → insert `user_restrictions` (`mute` / `timeout` / `ban`, portée
     `global` ou `conversation`) puis `log_moderation_action` ;
-  - `unrestrict-user/` (POST) → delete `user_restrictions` ; un prof ne lève que ses propres
+  - `unrestrict-user/` (DELETE, corps `{ restrictionId }`) → delete `user_restrictions` ; un prof ne lève que ses propres
     restrictions, l'admin toutes ;
   - `messages/[id]/` (DELETE) → `messages.deleted_at` posé par le client service, après
     contrôle ; `messages/[id]/context/` → `get_message_context_for_moderation`, plus
@@ -235,7 +239,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Avertissements
 
 - Page prof : `src/routes/(protected)/dashboard/teacher/moderation/avertissements/+page.svelte`
-  (l'ancienne adresse `/dashboard/teacher/warnings` est redirigée par `src/hooks.server.ts`).
+  (l'ancienne adresse `/dashboard/teacher/warnings` est redirigée en 308 par `redirectHandle`,
+  `src/lib/server/redirectHandle.ts`, branché dans `src/hooks.server.ts`).
 - Serveur : `src/lib/server/warnings.ts` — `getCurrentAcademicPeriod`, `getActiveSchoolYear`,
   `getSchoolYearPeriods` (lus aussi par `dashboard/teacher/+layout.server.ts`),
   `getClassWarnings`, `addWarningsBulk`, `removeWarningsBulk`. Un échec de la base y lève
@@ -303,7 +308,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Amitiés
 
 - Composants : `src/lib/components/AddFriend.svelte`, `FriendRequests.svelte`,
-  `FriendsList.svelte`, `OnlineStatus.svelte`. Ils passent tous par `friendsManager`
+  `FriendsList.svelte`, `OnlineStatus.svelte`. Les trois premiers passent par `friendsManager`
+  (`OnlineStatus` n'affiche que l'état qu'on lui donne)
   (`src/lib/stores/friends.svelte.ts`, décrit par [realtime.md](realtime.md)) ; la page est
   `src/routes/(protected)/dashboard/friends/`.
 - Outil de modération : `src/routes/(protected)/dashboard/admin/friendships/` (liste et
@@ -330,7 +336,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Qui peut écrire à qui (messages privés)
 
 1. **Élève → prof seulement ; prof → élèves seulement ; admin → tout le monde.** Tenu par
-   `validate_message_recipients` (migration `20260618093000_option_b_unification_remove_inter_teacher_sharing.sql`),
+   `validate_message_recipients` (migration `20260618093000_option_b_unification_remove_inter_teacher_sharing.sql`,
+   dernière définition `20261128161241`),
    appelée dans `send_private_message`. Le prof n'écrit pas à un élève de test, que sa liste ne
    propose pas non plus (`20261128161241`, L84). Un destinataire en double ne compte qu'une fois
    (même migration et `sendMessageSchema`, L134). Hors envoi à une classe, le message ne porte ni
@@ -474,7 +481,12 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
     Elle rend les messages `is_flagged`, **et eux seuls**, de ses conversations, des chats de
     groupe et des **conversations à deux entre deux élèves** (en classe ou hors-classe) : texte,
     date, raison, nom de l'auteur ; jamais les messages non marqués de la conversation ni le nom
-    de l'autre élève. Elle rend aussi les messages marqués **supprimés**, texte compris, avec
+    de l'autre élève. ⚠️ Mais elle rend l'`id` de chaque message, et `GET
+/api/moderation/messages/[id]/context` (`get_message_context_for_moderation`, baseline : garde
+    `is_teacher_or_admin()` seule, aucun signalement exigé, `p_before_count` borné à 50 par la
+    route seulement, pas en base) rend les messages qui le précèdent, avec le prénom et le nom de
+    chaque auteur : une conversation à deux entre élèves se lit donc au-delà de ses messages
+    marqués (constaté le 2026-12-08, à trancher par David). Elle rend aussi les messages marqués **supprimés**, texte compris, avec
     `deleted_by_moderation` (une suppression tracée dans `moderation_logs`) : l'onglet écrit
     « supprimé par la modération » quand elle est tracée, « supprimé » seul sinon. Faux ne veut
     pas dire « par l'élève » : `review_report` (suppression depuis un signalement) et
@@ -497,9 +509,13 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   their conversations » de `messages` refuse l'INSERT si une restriction `global` ou de la
   conversation n'a pas expiré. Les trois types (`mute`, `timeout`, `ban`) ont le même effet
   en base. `ChatWindow` lit la restriction pour afficher `RestrictedUserBanner`.
-- Suppression d'un message du chat : admin partout ; prof si participant, ou dans une
-  conversation à deux **élèves** ; et seulement un message écrit par un élève. Chaque geste
-  est tracé par `log_moderation_action` (`moderation_logs`).
+- Suppression d'un message du chat par `DELETE /api/moderation/messages/[id]` : admin partout ;
+  prof si participant, ou dans une conversation à deux **élèves** (branche que la RLS de lecture
+  rend sans doute inatteignable : le message est lu d'abord par le client du prof, 404 sinon ;
+  déduit, non exécuté) ; le prof ne supprime qu'un message d'élève, le sien, ou un message sans
+  auteur. Chaque suppression par la route est tracée par `log_moderation_action`
+  (`moderation_logs` ; une trace en échec est journalisée, la suppression reste). `review_report`
+  avec suppression (baseline) supprime tout message signalé, sans contrôle du rôle de son auteur.
 - Messages privés : la policy « Teachers can view messages for moderation » laisse le prof lire
   tout message impliquant un élève (`can_moderate_message`) ; l'admin lit tout.
 - Avertissements : seuls prof et admin écrivent (RPC SECURITY DEFINER gardées par
@@ -554,8 +570,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Zod
 
 Toutes les entrées passent par un schéma : `sendMessageSchema`, `updateMessageSchema`,
-`restrictUserSchema`, `deleteMessageSchema`, `addWarningsBulkSchema`,
-`removeWarningsBulkSchema`, `createNotificationSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) ;
+`restrictUserSchema`, `unrestrictUserSchema`, `deleteMessageSchema`, `addWarningsBulkSchema`,
+`removeWarningsBulkSchema`, `createNotificationSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) et valide l'identifiant par une
+expression régulière ;
 `messages/[id]/context/` borne `count` à la main (1 à 50) ;
 `messages/[id]/attachments/[attachmentId]/` valide ses deux UUID par `validateUuidParam`.
 
@@ -604,9 +621,11 @@ Toutes les entrées passent par un schéma : `sendMessageSchema`, `updateMessage
   `securite-points-mineurs.test.ts`, `archived-member-class-notifications.test.ts`,
   `notification-target-vocabulary.test.ts`, `lecture-seule-garde-base.test.ts`,
   `database/messaging-triggers.test.ts` (tous sous `tests/integration/`).
-- **Aucun test d'intégration** ne vise `message_reports`, ni le comportement de
-  `student_warnings` ou `user_restrictions` (seulement nommées dans
-  `tests/integration/anon-option-b.test.ts`).
+- **Aucun test d'intégration** ne vise `review_report`, `get_reports_for_moderation`,
+  `get_message_context_for_moderation`, ni le comportement de `user_restrictions` (seulement
+  nommée dans `tests/integration/anon-option-b.test.ts`). `student_warnings` est couverte pour
+  l'ajout (L82, `tests/integration/ecarts-messagerie.test.ts`) ; `message_reports` n'y paraît que
+  comme décor (`signalement-pieces-jointes-chat.test.ts`, `messages-chat-non-reecrits.test.ts`).
 
 ## Décisions
 
@@ -628,8 +647,6 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - L'en-tête de `student-inbox.ts` parle de « quatre systèmes d'affectation » (évaluations,
   exercices à l'unité, fiches, Python) : la liste est exacte au niveau des systèmes. Python en
   regroupe trois tables, donc la fonction interroge six sources.
-
-### Points non vérifiés
-
 - Aucune page ne pointe vers `dashboard/teacher/notifications`, `dashboard/admin/notifications` ni
-  `dashboard/admin/friendships` (grep sur `src/` du 2026-10-13, jamais revérifié depuis).
+  `dashboard/admin/friendships` (grep sur `src/` du 2026-12-08 : seule mention,
+  `TEACHER_ALLOWED_PREFIXES` du layout admin, qui n'est pas un lien).

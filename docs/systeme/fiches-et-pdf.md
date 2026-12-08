@@ -284,7 +284,7 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   s'il n'est pas à la dernière, « une version plus récente existe (v3) » + « Passer à la v3 ».
   Données : `loadWorksheetVersionChoices` (`exercise-versions.ts`), chargé par le `+page.server.ts`
   de la page d'édition, pas par l'API partagée ; libellés et confirmation :
-  `src/lib/worksheets/line-version.ts`. Écriture : `PUT /api/worksheets/[id]/exercises/[ligne]/version`
+  `src/lib/worksheets/line-version.ts`. Écriture : `PUT /api/worksheets/[id]/exercises/[exerciseId]/version`
   (`setLineVersion`) — brouillon **et** fiche publiée, pas archivée (400) ; version d'un autre
   exercice ou supprimée → 400. Fiche avec une affectation **en cours** (et non « publiée » : une
   fiche dépubliée peut en garder) → confirmation « N affectations en cours : les élèves verront la

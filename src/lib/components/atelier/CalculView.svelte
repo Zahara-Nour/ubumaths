@@ -38,6 +38,7 @@
 	import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import FormulaText from './FormulaText.svelte';
 	import StepsOnDemand from './StepsOnDemand.svelte';
+	import ChiSquaredTable from './ChiSquaredTable.svelte';
 	import { definedName } from '#lib/atelier/desk.svelte.ts';
 	import {
 		readStepsVerbosity,
@@ -958,6 +959,20 @@
 										aria-pressed={cdfShownOf(entry)}
 										onclick={() => toggleCdf(entry)}
 										><span class="coche" aria-hidden="true">✓</span>Répartition</button
+									>
+								</div>
+							{/if}
+							{#if chart.kind === 'densite' && chart.test?.chiTable}
+								<!-- Khi-deux (L2e) : observé, attendu, contributions, avant le dessin -->
+								<ChiSquaredTable table={chart.test.chiTable} />
+							{/if}
+							{#if chart.kind === 'tableau-croise' && chart.independenceLine}
+								<!-- « Tester l'indépendance » (L2e, phase 0 § 4) : la ligne écrite dans
+								     l'historique et jouée, rejouable comme toute ligne -->
+								{@const line = chart.independenceLine}
+								<div class="redaction">
+									<button type="button" class="choix" title={line} onclick={() => desk.write(line)}
+										>Tester l’indépendance</button
 									>
 								</div>
 							{/if}
