@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V255 · L160 · M65 · C47 · D47 · T40 · E101
+Derniers numéros : V255 · L162 · M66 · C47 · D47 · T40 · E101
 
 ## Écarts
 
@@ -522,3 +522,6 @@ Derniers numéros : V255 · L160 · M65 · C47 · D47 · T40 · E101
 - D47 · décision produit · serveur · supabase/migrations/20260827120000_python_submission_server_verification.sql:168 programme flag_stale_python_rechecks dans pg_cron, mais ce job n'existe pas en prod (cron.job lu le 2026-12-08) : voulu ou oubli ? Relevé par le lot L44 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M64 · code mort · tuteur · GROQ_MODEL (src/lib/server/env.ts:75) validé et affiché au démarrage, mais src/routes/api/chat/+server.ts:177 code le modèle en dur ('llama-3.3-70b-versatile') : le réglage est mort. Relevé par le lot L45 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M65 · code mort · questions · Champ pool des cases : promis comme autocomplétion (src/lib/questions/types.ts:343, :1016), accepté par template-schema.ts et recopié par instance-generator.ts:1821, mais aucun .svelte ne le lit (BlankInput.svelte:130 pose autocomplete=off). Relevé par le lot L24 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L161 · bug latent · cours · Refus RLS invisibles (règle RLS n° 1) : src/lib/server/curriculum-coverage.ts, étapes 4 (.delete des lignes auto périmées) et 5 (.upsert) sans .select() ; src/lib/server/journal-share-tokens.ts, revokeShareToken : .update() sans .select(), la rotation continue vers un insert (revokeCourseShareToken, lui, vérifie). Relevé par le lot L33 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M66 · code mort · cours · src/lib/server/journal-homework.ts (isContentEmpty, TEXTLESS_CONTENT) détecte le texte vide en HTML (<p></p>, <img, data-math-*) alors que le cahier est en ubumark ; et le commentaire « TRANSITOIRE : contenu encore en HTML » de dashboard/teacher/cahier-texte/[classId]/[date]/+page.svelte (~l. 70) décrit une branche retirée. Relevé par le lot L33 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L162 · bug latent · cours · dashboard/teacher/cahier-texte/[classId]/[date]/+page.server.ts (~l. 205) : menu des séries limité à 500 (.limit(500)) sans signalement ; au-delà, une série n'est plus proposée. Relevé par le lot L33 de page-documentation, 2026-12-08 · preuve : à la main · à faire

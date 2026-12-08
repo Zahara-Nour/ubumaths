@@ -22,6 +22,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/student/{cours,cahier-texte,progression,notions}/**'
   - 'src/routes/(public)/cahier/*/+page.{server.ts,svelte}'
   - 'src/routes/(public)/cours/**'
+verifie: 2026-12-08
 ---
 
 # Le cours : chapitres, cahier de texte, programme
@@ -34,7 +35,7 @@ couvre:
 > [suivi du programme](../archive/wip/suivi-programme-progress.md),
 > [progression élève](../archive/wip/progression-eleve-progress.md)) et du chantier clos
 > [publication progressive](../wip/publication-progressive-progress.md).
-> Vérifié contre le code le 2026-10-10. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -564,12 +565,17 @@ page n'offre plus d'ajouter une question seule. Une question déjà notée reste
 titre et son niveau (`Titre (niv. 2)`, ADR 0035), et se retire. Une série supprimée emporte sa
 ligne (`series_id` en `ON DELETE CASCADE`, migration `20261130225701`).
 
+_Vérifié le 2026-12-08._
+
 ### Couverture du programme
 
 `journal_entry_points` relie une séance à des points, avec `source` `manual` ou `auto`.
 `reconcileAutoCoverage` recalcule l'ensemble `auto` depuis **deux sources unies** : les activités
-taguées (exercice, question, série ou évaluation → les modèles **publiés** de la série) et les ressources **citées
-dans le texte** (`[[exercise:…]]`, `[[worksheet_exercise:…]]`…). Il supprime les `auto` périmés,
+taguées (exercice → les points de l'exercice ; question → ceux du modèle ; série ou évaluation → ceux des
+modèles **publiés** de la série) et les ressources **citées dans le texte ou les travaux** (`[[exercise:…]]`,
+`[[question:…]]`, `[[assessment:…]]`, `[[worksheet_exercise:…]]`, une fiche citée avec sa sélection
+`[[worksheet:…#3,5-7]]`…). Une fiche citée sans sélection n'apporte rien ; un numéro absent de la fiche est
+rendu à l'appelant, qui le signale au professeur. Il supprime les `auto` périmés,
 insère les manquants, ne touche jamais aux `manual`. Quelle que soit la source, seuls les points
 **non archivés** comptent (`keepCheckablePointIds`, la règle du coché manuel) : une ligne `auto`
 sur un point devenu archivé sort à la réconciliation suivante. Un modèle rattaché à plusieurs
@@ -579,15 +585,16 @@ leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafon
 Une série ne se note que si le prof peut la lire : `POST api/teacher/curriculum/activities` la
 relit sous RLS avant d'écrire (la clé étrangère ignore la RLS), et refuse sinon (400).
 Appelé à **chaque** enregistrement de séance
-et à chaque ajout ou retrait d'activité. Recalculé plutôt que figé : une séance de septembre
+et à chaque ajout ou retrait d'une activité à tags (`TAGGED_ACTIVITY_KINDS`) ; un échec de
+la réconciliation est journalisé, il n'annule pas l'enregistrement. Recalculé plutôt que figé : une séance de septembre
 s'allume quand son contenu est tagué en juin.
 
 Le bloc « Programme travaillé » de l'éditeur de séance coche les points du niveau de la
 classe, rangés branche > notion (la sous-notion nommée à côté du point) ; un compteur par branche, un
 « cochés / total » par notion.
 
-Dessous, fermée au départ, la **liste d'automatismes du niveau** (« Automatismes de 1ère Spé
-(172) », outil 108) : les points de `curriculum_point_automatismes` pour le niveau de la classe,
+Dessous, fermée au départ, la **liste d'automatismes du niveau** (« Automatismes de {niveau}
+({nombre}) », outil 108) : les points de `curriculum_point_automatismes` pour le niveau de la classe,
 rangés de même (`getAutomatismesTreeKeeping`), chacun marqué de son niveau d'origine (« 2nde »,
 « 3e ») — un automatisme vit dans l'arbre du niveau où il est introduit. Un point présent aux deux
 endroits est la même case. C'est là que se voient les points de 2de cochés par une série
@@ -604,14 +611,18 @@ s'il est déjà coché, travaillé ou tagué — marqué « archivé » (`Progra
 puisse le décocher. L'API refuse de cocher ou de taguer
 un archivé (400 « Point archivé ») ; décocher et retirer un tag restent permis.
 
+_Vérifié le 2026-12-08._
+
 ### Lien de partage du cahier
 
 `class_journal_share_tokens` : un jeton **actif** par classe (`rotateShareToken` révoque l'ancien),
-expirant à la fin de l'année scolaire de l'école de la classe (`classSchoolYearExpiry` de `school-year.ts` : ses dates saisies, sinon le 31 août ; jamais plus de 18 mois après l'émission ; lue avant la révocation, une lecture en panne laisse l'ancien lien ; un lien émis avant cette règle, le 2026-11-28, garde son 31 août). La page publique passe par
+expirant à la fin de l'année scolaire de l'école de la classe (`classSchoolYearExpiry` de `school-year.ts` : ses dates saisies, sinon le 31 août ; jamais plus de 18 mois après l'émission ; lue avant la révocation, une lecture en panne laisse l'ancien lien ; un lien émis avant cette règle, le 2026-11-28, garde son 31 août : non vérifié le 2026-12-08, c'est une donnée de la base). La page publique passe par
 les RPC `get_class_journal_by_share_token` et `get_worksheet_by_share_token` ; elle ne donne
 que les séances publiées, et seulement les fiches **citées** dans une séance visible (imprimées
 dans le style de la fiche, lot 4b). Jeton
-invalide, expiré ou révoqué → **même 404**.
+invalide, expiré, révoqué ou d'une classe archivée → **même 404**.
+
+_Vérifié le 2026-12-08._
 
 ### Lien du cours
 
@@ -620,7 +631,7 @@ distinct** de la table du cahier : le jeton du cahier n'ouvre pas le cours, et i
 règles de vie : un jeton actif par classe (`rotateCourseShareToken` révoque l'ancien), expiration
 à la fin de l'année scolaire de l'école, révoquer = désactiver. Le professeur le gère sur la page Cours d'une classe
 (`CourseShareLinkCard` : copier, renouveler, révoquer ; consultations et expiration affichées).
-Révoquer relit ses lignes : zéro ligne désactivée → 404 « Aucun lien actif », pas un faux succès.
+Révoquer relit ses lignes : zéro ligne désactivée → 404 « Aucun lien actif à révoquer », pas un faux succès.
 
 Ce que lit un visiteur sans compte, par trois portes seulement :
 
@@ -644,16 +655,18 @@ Ce que lit un visiteur sans compte, par trois portes seulement :
   (`resolveWorksheetByShareToken`).
 - `/cours/[token]/document/[id]` — RPC `get_course_document_by_share_token`, **réservée au service
   role** (le chemin de stockage ne sort jamais vers le navigateur) ; fichier → URL signée de
-  **60 s** (téléchargement forcé hors PDF et images), Drive → l'URL Drive si elle est en `https:`.
-  Redirection 303, `noindex`, `no-store`. La table `chapter_documents` n'est jamais lue.
+  **60 s** (téléchargement forcé hors PDF et images, ou avec `?download`), Drive → l'URL Drive si elle est en `https:`.
+  Redirection 303, `noindex`, `no-store`. La route ne lit jamais `chapter_documents` : seule la fonction SQL la lit.
 
 Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null` de la base → le
 **même** 404. Toutes les pages sont en `noindex` et exclues du plan du site.
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 1. **La garde d'accès élève est dans la policy**, pas dans le code : `chapters-publication.ts` ne
-   fait qu'écrire une date. Les policies testent `published_at <= now()`, jamais `is not null`
+   fait qu'écrire une date (et, pour une fiche, la distribuer d'abord). Les policies testent `published_at <= now()`, jamais `is not null`
    ([base-de-donnees.md](base-de-donnees.md)).
 2. **Le type de contenu venu du client ne choisit jamais une table** : il est cherché dans une
    table de correspondance fermée (`TABLES`, `CONTENT_TABLES`) ; un type inconnu ne produit aucune
@@ -683,13 +696,16 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
 12. **Lecture d'un programme à un niveau** : tags dont le point est lisible (jointure non nulle), puis
     `keepLinksOfGrade` sur les liens carte → point, avec le niveau lu sur le point (`grade`).
 
+_Vérifié le 2026-12-08._
+
 ## Comment étendre
 
 - **Nouvelle garde côté élève** (policy d'un contenu de chapitre) : la reporter dans les trois
   fonctions du lien du cours, qui la refont à la main (ADR 0025).
 - **Nouveau type de contenu de chapitre** : l'ajouter à `ChapterContentType`, à `TABLES`
   (`chapters-publication.ts`, le `satisfies` casse sinon), à `CONTENT_TABLES`
-  (`chapter-sections.ts`, rien ne casse sinon : le type ne serait jamais rangeable), à
+  (`chapter-sections.ts`, indexée par `SectionContentKind` de `validation/chapter-sections.ts` :
+  rien ne casse sinon, le type ne serait jamais rangeable), à
   `buildChapterPlan`, au lien du cours s'il doit y être lisible (fonction SQL, schéma Zod et
   `buildPublicCourseView` — sinon il n'y apparaît pas), à la migration (colonnes `published_at`, `section_id`, `section_order` et
   policy élève), et décider s'il entre dans les modèles (`LINKED_TABLES_SECTIONS_LAST`,
@@ -701,6 +717,8 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
 - **Toute nouvelle surface de progression élève** passe par `student-progression.ts`.
 - Une route qui écrit dans ces tables valide son entrée avec les schémas de
   `src/lib/server/validation/` et lit `.select()` après écriture.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -739,6 +757,8 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
   lignes de lien : `tests/helpers/database/purge-modeles.ts` supprime les liens, puis les
   modèles).
 
+_Vérifié le 2026-12-08._
+
 ## Décisions
 
 - [ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md) — publication par
@@ -754,6 +774,8 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
   central ; les points du programme le pointent.
 - Le détail des décisions du 2026-09-13 qui ont produit l'ADR 0005 :
   [publication progressive](../wip/publication-progressive-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
@@ -779,4 +801,8 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - **Tableau du prof du bloc « Je vérifie que j'ai compris »** (facultatifs de la revue, 2026-12-01,
   non faits) : aucun test d'intégration du contrat « le prof lit les réponses de sa classe » ;
   `readClassMastery` filtre `.in('student_id', …)` sans lots (adresse trop longue au-delà de ~150
-  élèves) ; la maîtrise se lit réponse par réponse, sans agrégat SQL ni borne de date.
+  élèves) ; la maîtrise se lit réponse par réponse, sans agrégat SQL ni borne de date. Le filtre
+  sans lots et l'absence d'agrégat sont revérifiés le 2026-12-08 (`series-mastery.ts`) ; l'absence de
+  test d'intégration est non vérifiée le 2026-12-08.
+
+_Vérifié le 2026-12-08._
