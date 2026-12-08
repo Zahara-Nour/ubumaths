@@ -76,6 +76,18 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
 
+## PR 2 — encadrés d'activité : comportements proposés (2026-12-08, en attente de David)
+
+Constats : l'éditeur du cahier (TipTap) **perd** le marqueur d'un encadré `> [!méthode]` (essai : `> [!méthode] Titre` revient `> Titre`) ; l'aperçu (`journalContentPreview`) garde `> [!méthode]` tel quel ; TipTap réserve déjà Mod+Alt+1 à 6 aux titres (Mod = Ctrl sous Windows).
+
+- **N1** `/` en début de ligne → menu des 5 types (Cours, Exercices, Évaluation, Automatismes, Correction), filtré par la frappe (`/ex` → Exercices), Entrée insère l'encadré, curseur dedans. **N2** bouton « Activité ▾ » : même menu. **N3** Ctrl+Alt+1 à 5 dans cet ordre ; texte sélectionné → les paragraphes passent dans l'encadré.
+- **N4** Dans l'éditeur : étiquette seule en haut (une couleur d'accent, pas d'icône), dedans texte, listes, formules, références `[[…]]` (recherche `[[` comprise). **N5** Clic sur l'étiquette → changer de type ou « Retirer l'encadré » (le contenu reste, en texte normal).
+- **N6** Enregistré en ubumark `> [!cours]` … ; rouvert à l'identique. **N7** Page élève et lien public : même encadré. Aperçus (grille, cartes) : « Cours : » suivi du texte, jamais `> [!cours]`. **N8** Plusieurs encadrés par séance, même type répété permis, texte libre entre eux.
+- **L1** `/` au milieu d'une phrase ou dans un encadré reste un `/` (pas d'encadré dans un encadré). **L2** Entrée deux fois en fin d'encadré → on en sort ; Retour arrière au début d'un encadré vide → il disparaît. **L3** Séances existantes inchangées. **L4** Les trois menus « Activités » restent jusqu'à la PR 6 ; les encadrés n'apportent encore aucun point (PR 3-5). **L5** Encadrés proposés dans l'éditeur du cahier seulement (séance et travail à faire ?), pas dans les autres éditeurs.
+- **E1** `> [!devoir]` tapé à la main (mot inconnu) → citation ordinaire, rien de perdu. **E2** Texte collé contenant `> [!exercices]` → encadré.
+
+Questions posées à David : (1) les 5 mots reconnus partout (Mon cours, questions) ou seulement dans le cahier ; (2) conflit Ctrl+Alt+1-5 avec les titres sous Windows ; (3) réparer au passage la perte des encadrés Rappel / Méthode / Attention dans l'éditeur ; (4) encadré vide à l'enregistrement.
+
 ## PR 1b — lien d'une série citée (2026-12-08)
 
 - Comportements validés par David (1-10, après la décision 17) : élève et visiteur du lien public cliquent la série citée → relue en base → Saisie ; prof → page d'édition ; composition illisible → « Cette série n'a plus de questions » ; identifiant inconnu ou mal formé → même 404.
