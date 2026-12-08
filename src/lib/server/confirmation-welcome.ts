@@ -14,8 +14,7 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('lib/server/confirmation-welcome.ts');
 
-/** Paramètre d'adresse posé par la page de confirmation. */
-export const WELCOME_PARAM = 'bienvenue';
+export { WELCOME_PARAM } from '#lib/utils/welcome-param.ts';
 
 /** Le message, selon les classes de l'élève. */
 export function welcomeMessage(classNames: readonly string[]): string {

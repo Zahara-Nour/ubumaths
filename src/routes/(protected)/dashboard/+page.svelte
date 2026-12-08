@@ -74,9 +74,7 @@
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
-
-	// Même nom que `WELCOME_PARAM` de `#lib/server/confirmation-welcome.ts` (module serveur)
-	const WELCOME_PARAM = 'bienvenue';
+	import { WELCOME_PARAM } from '#lib/utils/welcome-param.ts';
 
 	// Receive data from +page.server.ts
 	// data.profile contains: { id, email, full_name, role, created_at, updated_at }

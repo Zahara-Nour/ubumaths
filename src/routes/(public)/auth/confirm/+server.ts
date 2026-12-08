@@ -57,6 +57,7 @@ import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { validateRedirectUrl } from '#lib/server/validateRedirectUrl.ts';
+import { WELCOME_PARAM } from '#lib/utils/welcome-param.ts';
 
 const logger = createServerLogger('auth/confirm/+server.ts');
 
@@ -75,7 +76,7 @@ type OtpType = (typeof VALID_OTP_TYPES)[number];
 const SIGNUP_TYPES: readonly string[] = ['signup', 'email'];
 
 /** Arrivée après la confirmation d'un compte neuf : le tableau de bord lit `bienvenue`. */
-const WELCOME_PATH = '/dashboard?bienvenue=1';
+const WELCOME_PATH = `/dashboard?${WELCOME_PARAM}=1`;
 
 const EXPIRED_LINK_MESSAGE =
 	'Ce lien a déjà servi ou a expiré. Si tu as déjà confirmé ton adresse, connecte-toi.';
