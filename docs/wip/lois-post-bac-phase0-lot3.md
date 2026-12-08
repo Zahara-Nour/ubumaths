@@ -1,7 +1,7 @@
 # Phase 0 — lot 3 du chantier `lois-post-bac` : données, simulation, indicateurs
 
-_Rédigée le 2026-12-08, après #3774. **En attente de la validation de David** (questions Q-L3-1 à
-Q-L3-9 en fin de page). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
+_Rédigée le 2026-12-08, après #3774. **Validée par David le 2026-12-08** (« je suis tes recos » :
+recommandations de Q-L3-1 à Q-L3-9). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
 
 Le lot 3 (D7) reprend les représentations « données et simulation » gardées par D6, et les ressources
 de D8 qui ne sont pas encore faites :
@@ -173,7 +173,7 @@ Dans l'Atelier ; dans `pnpm math` pour les textes (`.stats`, `.ajustement`, `.cl
   aplatissement, corrélation de rang, jeux de données d'exemple.
 - Ensuite (D3) : hypergéométrique, Fisher, gamma, bêta.
 
-## Questions à David
+## Questions à David — tranchées le 2026-12-08 (toutes selon la reco)
 
 En mots simples, avec ma recommandation. « Je suis tes recos » valide tout.
 

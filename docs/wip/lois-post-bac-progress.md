@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, phase 0 du lot 3 écrite._
+_Mis à jour le 2026-12-08, phase 0 du lot 3 validée._
 
 - **État** : lot 1 complet (#3748). **Lot 2 complet** : L2a à L2h mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772, #3773, #3774). Choix de L2g et L2h validés par David (« je suis tes recos »).
-- **Prochaine action** : phase 0 du lot 3 écrite ([lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md)) ; une fois validée, L3a (indicateurs) dans un worktree `ubumaths-wt-lois-post-bac-l3a`.
-- **En attente de David** : réponses à Q-L3-1 à Q-L3-9 (« je suis tes recos » valide tout).
+- **Prochaine action** : L3a (mode, coefficient de variation, quartiles des deux moitiés dans `.stats`, covariance dans `.ajustement`) dans le worktree `ubumaths-wt-lois-post-bac-l3a` ; phase 0 validée : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM).
 - **Worktree / branche** : aucun (retiré après merge).
 
@@ -529,3 +529,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2g mergée (#3773) (`.confiance`, intervalles de confiance d'une proportion et d'une moyenne).
 - 2026-12-08 : L2h mergée (#3774) (cent intervalles, « Retirer ») ; lot 2 complet. **Tranché (David, « je suis tes recos »)** : choix de L2g (bornes vers l'extérieur, f = 0 ou 1 refusés) et de L2h (conditions sur la vraie valeur, n ⩾ 30 hors loi normale, n ⩽ 1000, « Retirer » = nouvelle ligne).
 - 2026-12-08 : phase 0 du lot 3 écrite (indicateurs de D8, `.classes` et histogramme réglable, diagramme en points, boîtes côte à côte, nuage aux points qu'on déplace, carrés des écarts, TCL, `.centrer`, `.tirer`) ; questions Q-L3-1 à Q-L3-9 posées à David.
+- 2026-12-08 : phase 0 du lot 3 validée par David (« je suis tes recos ») : Q-L3-1 à Q-L3-9 selon la reco ; lot 3 découpé en 8 PR (L3a à L3h).
