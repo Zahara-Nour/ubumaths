@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V255 · L163 · M67 · C47 · D47 · T40 · E101
+Derniers numéros : V255 · L163 · M67 · C48 · D47 · T40 · E101
 
 ## Écarts
 
@@ -527,3 +527,4 @@ Derniers numéros : V255 · L163 · M67 · C47 · D47 · T40 · E101
 - L162 · bug latent · cours · dashboard/teacher/cahier-texte/[classId]/[date]/+page.server.ts (~l. 205) : menu des séries limité à 500 (.limit(500)) sans signalement ; au-delà, une série n'est plus proposée. Relevé par le lot L33 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M67 · code mort · cours · src/lib/server/journal-activities.ts (l. 22, 79) : le schéma Zod accepte et écrit encore kind: 'question', que la page du cahier ne propose plus (exercise, series, assessment seulement). Relevé par le lot L39 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L163 · bug latent · exercices · student_has_exercise_access(uuid, uuid) (dernière définition : 20261003230000_rpc_lot5_gardes_restantes.sql:355), garde d'insert/update de exercise_completions, compte encore les assignations public et n'exige pas qu'elles soient posées par l'auteur de l'exercice, contrairement à la version à un argument ; sans effet tant qu'il n'y a aucune assignation (commentaire de 20261126091954). Relevé par le lot L39 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C48 · commentaire périmé · fiches · Commentaires périmés : worksheet-generator.ts (doc de textSize, ~l. 113-116) dit que le gabarit passe sur une colonne au-delà de la taille normale (seule la bascule en paysage existe) ; tests/integration/fiche-choix-du-style.test.ts:215 annonce « 8 styles » (BUILT_IN_STYLE_OPTIONS en compte 9) ; student-worksheet-typst.ts : exemple d'en-tête avec getTypstService().compile au lieu de generateAndDownloadPdf. Relevé par le lot L36 de page-documentation, 2026-12-08 · preuve : à la main · à faire

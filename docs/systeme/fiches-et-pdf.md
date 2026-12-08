@@ -496,13 +496,14 @@ exercise_versions.variations, version de la ligne de fiche (ubumark, FR + transl
   → typst.ts 0.6.1-rc5 (WASM, navigateur) → Uint8Array → Blob / ZIP (JSZip)
 ```
 
-Trois chemins d'appel, qui n'empruntent pas le même compilateur :
+Quatre chemins d'appel, qui n'empruntent pas le même compilateur :
 
-| Écran                                                            | Générateur                      | Compilation                                                                                                      |
-| ---------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Élève (`WorksheetHeader.svelte`), aperçu « vue élève » du prof   | `generateStudentWorksheetTypst` | `generateAndDownloadPdf` → `TypstService` (priorité `URGENT`) ; avec corrigé : `compileTypstDocument`            |
-| Prof, fiche (`PdfPreview.svelte`, aussi page publique du cahier) | `generateWorksheetTypst`        | `compileTypstDocument` ; lot : une compilation par élève + réponses ou corrigé général + `00_SOMMAIRE.txt` (ZIP) |
-| Prof, corrections (`CorrectionManager.svelte`)                   | — (Typst rendu par l'API)       | `compileTypstDocument` (compilateur du Corrigé, repli)                                                           |
+| Écran                                                                          | Générateur                                                                  | Compilation                                                                                                                |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Élève (`WorksheetHeader.svelte`), aperçu « vue élève » du prof                 | `generateStudentWorksheetTypst`                                             | `generateAndDownloadPdf` → `TypstService` (priorité `URGENT`) ; avec corrigé ou lecture facilitée : `compileTypstDocument` |
+| Prof, fiche (`PdfPreview.svelte`, aussi pages publiques du cahier et du cours) | `generateWorksheetTypst`                                                    | `compileTypstDocument` ; lot : une compilation par élève + réponses ou corrigé général + `00_SOMMAIRE.txt` (ZIP)           |
+| Prof, corrections (`CorrectionManager.svelte`)                                 | — (Typst rendu par l'API)                                                   | `compileTypstDocument` (compilateur du Corrigé, repli)                                                                     |
+| Prof, copies nominatives (page `copies/`)                                      | `studentCopyTypst` (`student-copies.ts`, → `generateStudentWorksheetTypst`) | `compileTypstDocument` ; les copies d'une sélection dans un seul document (`assembleStudentCopies`)                        |
 
 **Styles et gabarits** (ADR 0028, lot 2 ; `src/lib/typst/templates/styles.ts`) : une **forme** = un
 gabarit. Chaque gabarit intégré est un **style** (`BUILT_IN_STYLES`) ; le style par défaut,
@@ -547,7 +548,7 @@ remplis pour les gabarits des profs ; un gabarit sans `{{title_sub}}`, style d'u
 grand au lieu de la branche, `PrintedTitle.flat` et `notions`). Ces données arrivent au PDF par chaque chemin : éditeur du
 prof (`GET /api/worksheets/[id]`, `classifications`), vue de l'élève et aperçu d'affectation
 (`grades`, `category`, `custom_title`, `classifications` de `StudentWorksheetView`), corrigé de
-classe, liens de partage (fonctions SQL). Les onze autres n'ont que leur fiche et prennent les autres formes du
+classe, liens de partage (fonctions SQL). Les onze autres styles de Chiphre n'ont que leur fiche et prennent les autres formes du
 style par défaut. Le style ne décide plus des **points** : le type de la fiche s'en charge,
 quel que soit le style (ADR 0030, qui remplace D8 : « Fiche élève » imprime les points d'une
 évaluation écrite qui les demande). `resolveTemplate(style, forme, gabarit lu en base)` : le style
@@ -623,7 +624,7 @@ par exercice), `show_total` (total : `total_points` de la fiche, sinon somme des
 exercices), `show_calculator` (`{{calculator}}` : « La calculatrice est autorisée / interdite. »),
 `show_duration` (examen blanc avec durée), `show_header_notes` (ligne durée / calculatrice / total,
 `HEADER_NOTES`). Nom, classe et date inconnus deviennent des lignes à remplir (`fillLine`). Les
-douze styles de Chiphre lisent ces conditions ; un gabarit du prof qui ne connaît que les anciennes
+treize styles de Chiphre lisent ces conditions ; un gabarit du prof qui ne connaît que les anciennes
 (`show_date`, `show_points`…) reste juste. Les formes Réponses et Corrigé n'impriment que le titre (`TITLE_ONLY_HEADER`, décision de David
 du 2026-10-15) ; la fiche + corrections garde l'en-tête du sujet.
 Tests : `typst/generators/__tests__/en-tete-par-type.test.ts` (chaque type, FR et EN, « Fiche
@@ -644,10 +645,10 @@ n'y accède (`tests/integration/styles-de-fiche.test.ts`).
 un type ; retirés du menu, toujours résolus pour une fiche qui en désigne un — ADR 0030, lot 2)
 dans l'ordre du code, puis ceux du prof (`listWorksheetStyles`, client du prof). Fiche sans style
 → « Fiche élève (par défaut) » ; style illisible → idem. Choisir écrit `style_id` (Zod uuid), et
-lui seul : `POST`/`PUT /api/worksheets` refusent une clé `template_id` (400) ; un style d'un autre auteur est refusé par le trigger (`42501` → 403). Dupliquer recopie
-le style (sauf l'admin qui duplique la fiche du prof avec un style du prof : vide). `GET /api/worksheets/[id]` rend dans `template`
+lui seul : `POST /api/worksheets` et `PUT /api/worksheets/[id]` refusent une clé `template_id` (400) ; un style d'un autre auteur est refusé par le trigger (`42501` → 403). Dupliquer recopie
+le style (l'admin qui duplique la fiche d'un prof garde aussi le style du prof : le trigger le laisse passer). `GET /api/worksheets/[id]` rend dans `template`
 la fiche d'un style du prof (`loadStyleTemplate`, avec son Typst) pour le PDF ; changer de style
-recharge la page. Le panneau « Options d'affichage » n'existe plus (ADR 0030) : la carte
+relit la fiche après l'enregistrement (`refreshAll`). Le panneau « Options d'affichage » n'existe plus (ADR 0030) : la carte
 « Options » (`WorksheetTypeOptions`) ne montre que les options du type choisi, plus « Mélanger
 les exercices » ; à la création, seules les options du type choisi partent (`configForType`). **Gabarit et style liés** (D10) : la page « Gabarits » ne change pas à l'écran,
 mais créer un gabarit (nouveau, depuis un gabarit de Chiphre, duplication, API) crée son style au
@@ -693,6 +694,8 @@ corrigé bornée au bloc `#[ … ]`, « Correction non écrite. » si absente), 
 Toutes les corrections (copie du prof) ; ZIP par élève : la version de chaque élève, sans corrigé
 général. Aperçu markdown : `renderMarkdownPreview(doc, 'worksheet', { inlineCorrections })`. Test :
 `typst/generators/__tests__/fiche-et-corrige.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 **Un document, un rendu d'exercice** (ADR 0028, lot 1) : les deux générateurs construisent un
 `WorksheetDocument` puis appellent `renderExercises(doc, forme, habillage)`. Les habillages
