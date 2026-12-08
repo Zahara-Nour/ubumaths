@@ -6,10 +6,12 @@
  *   - /api/teacher/curriculum/exercise-tags             (GET, POST, DELETE)
  *   - /api/teacher/curriculum/activities                (GET, POST)
  *   - /api/teacher/curriculum/activities/[activityId]   (DELETE)
- *   - /api/teacher/curriculum/coverage                  (GET, POST, DELETE)
+ *   - /api/teacher/curriculum/coverage                  (GET : bilan, lecture seule)
  *
  * Core behaviour: AUTO coverage is materialized from tagged exercise activities
- * (reconcileAutoCoverage) and coexists with the teacher's MANUAL checks.
+ * and cited resources (reconcileCoverage). Depuis la PR 3 du chantier
+ * `cahier-de-texte` (2026-12-08), la couche MANUELLE vient des pastilles
+ * `[[point:…]]` du texte : plus de case cochée.
  *
  * Requires local Supabase (`pnpm db:start` + `pnpm db:reset`).
  *
@@ -31,13 +33,9 @@ import {
 	POST as actPOST
 } from '../../src/routes/api/teacher/curriculum/activities/+server';
 import { DELETE as actDELETE } from '../../src/routes/api/teacher/curriculum/activities/[activityId]/+server';
-import {
-	GET as covGET,
-	POST as covPOST,
-	DELETE as covDELETE
-} from '../../src/routes/api/teacher/curriculum/coverage/+server';
+import { GET as covGET } from '../../src/routes/api/teacher/curriculum/coverage/+server';
 
-import { reconcileAutoCoverage } from '#lib/server/curriculum-coverage.ts';
+import { reconcileCoverage } from '#lib/server/curriculum-coverage.ts';
 import { fetchWorksheetCitations } from '#lib/server/worksheets/citations.ts';
 import { latestTestVersionId } from '../helpers/database/trigger-test-helpers';
 import {
@@ -326,16 +324,34 @@ function urlWith(query: Record<string, string>): URL {
 	return u;
 }
 
-/** Read the coverage of an entry as Map<point_id, source>. */
+/** Lignes de couverture écrites pour la séance, en Map<point_id, source>. */
 async function coverageMap(ctx: Ctx): Promise<Map<string, string>> {
-	const res = await covGET({
-		url: urlWith({ entry_id: ctx.entryId }),
-		locals: buildLocals(ctx.teacherUser)
-	} as never);
-	const data = await res.json();
-	return new Map(
-		(data.coverage as { point_id: string; source: string }[]).map((c) => [c.point_id, c.source])
-	);
+	const { data, error } = await service
+		.from('journal_entry_points')
+		.select('point_id, source')
+		.eq('entry_id', ctx.entryId);
+	if (error) throw new Error(`lecture de la couverture : ${error.message}`);
+	return new Map((data ?? []).map((c) => [c.point_id, c.source]));
+}
+
+/**
+ * Ajoute une pastille `[[point:…]]` au texte de la séance, puis réconcilie comme
+ * l'enregistrement (la couche manuelle depuis la PR 3 du chantier cahier-de-texte).
+ */
+async function addPastille(ctx: Ctx, pointId: string): Promise<void> {
+	const { data, error } = await service
+		.from('class_journal_entries')
+		.select('lesson_content')
+		.eq('id', ctx.entryId)
+		.single();
+	if (error) throw new Error(`lecture du contenu : ${error.message}`);
+	const content = `${data.lesson_content ?? ''} [[point:${pointId}|Point]]`;
+	const { error: upErr } = await service
+		.from('class_journal_entries')
+		.update({ lesson_content: content })
+		.eq('id', ctx.entryId);
+	if (upErr) throw new Error(`écriture du contenu : ${upErr.message}`);
+	await reconcileCoverage(service, ctx.entryId);
 }
 
 async function addExerciseActivity(ctx: Ctx, exerciseId: string): Promise<string> {
@@ -572,10 +588,7 @@ describe('Auto coverage reconciliation', () => {
 		expect(cov.size).toBe(2);
 
 		// Manual P4 + remove E2 → only P4 (manual) remains
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: p4 }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
+		await addPastille(ctx, p4);
 		const acts = await actGET({
 			url: urlWith({ entry_id: ctx.entryId }),
 			locals: buildLocals(ctx.teacherUser)
@@ -612,7 +625,7 @@ describe('Références dans le contenu de la séance', () => {
 			.update({ lesson_content: html } as never)
 			.eq('id', ctx.entryId);
 		if (error) throw new Error(`écriture du contenu : ${error.message}`);
-		await reconcileAutoCoverage(service, ctx.entryId);
+		await reconcileCoverage(service, ctx.entryId);
 	}
 
 	/** Une fiche vide, prête à recevoir des exercices. */
@@ -708,7 +721,7 @@ describe('Références dans le contenu de la séance', () => {
 		} as never);
 		expect(error).toBeNull();
 
-		await reconcileAutoCoverage(service, ctx.entryId);
+		await reconcileCoverage(service, ctx.entryId);
 
 		const cov = await coverageMap(ctx);
 		expect(cov.has(point)).toBe(true);
@@ -734,14 +747,14 @@ describe('Références dans le contenu de la séance', () => {
 			} as never)
 			.select('id')
 			.single();
-		await reconcileAutoCoverage(service, ctx.entryId);
+		await reconcileCoverage(service, ctx.entryId);
 		expect((await coverageMap(ctx)).get(point)).toBe('auto');
 
 		await service
 			.from('journal_entry_homework' as never)
 			.delete()
 			.eq('id', present(travail, 'devoir inséré').id);
-		await reconcileAutoCoverage(service, ctx.entryId);
+		await reconcileCoverage(service, ctx.entryId);
 
 		expect((await coverageMap(ctx)).has(point)).toBe(false);
 	});
@@ -831,7 +844,7 @@ describe('Références dans le contenu de la séance', () => {
 			.from('class_journal_entries' as never)
 			.update({ lesson_content: `<p>[[worksheet:${fiche}#1,7|Fiche]]</p>` } as never)
 			.eq('id', ctx.entryId);
-		const rapport = await reconcileAutoCoverage(service, ctx.entryId);
+		const rapport = await reconcileCoverage(service, ctx.entryId);
 
 		// Le numéro valide compte quand même : une coquille ne doit pas tout perdre.
 		expect((await coverageMap(ctx)).has(point)).toBe(true);
@@ -855,21 +868,16 @@ describe('Références dans le contenu de la séance', () => {
 		expect((await coverageMap(ctx)).has(point)).toBe(false);
 	});
 
-	it('ne touche jamais un point coché à la main', async () => {
+	it('le texte fait foi : une pastille effacée du texte retire son point', async () => {
 		expect.assertions(2);
 		const ctx = await setup();
-		const manual = await svcNewPoint(await makeNotion(), 'P-manuel');
+		const point = await svcNewPoint(await makeNotion(), 'P-pastille');
 
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: manual }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
+		await addPastille(ctx, point);
+		expect((await coverageMap(ctx)).get(point)).toBe('manual');
 
 		await writeLesson(ctx, '<p>Aucune citation ici.</p>');
-
-		const cov = await coverageMap(ctx);
-		expect(cov.get(manual)).toBe('manual');
-		expect(cov.size).toBe(1);
+		expect((await coverageMap(ctx)).size).toBe(0);
 	});
 
 	it('dédoublonne un exercice cité deux fois, et cité en plus comme activité', async () => {
@@ -895,74 +903,80 @@ describe('Références dans le contenu de la séance', () => {
 // 4. Manual coverage
 // ============================================================================
 
-describe('Manual coverage', () => {
-	it('checks a point manually (201, source manual) and is idempotent', async () => {
-		expect.assertions(3);
+describe('Pastilles de points (chantier cahier-de-texte, PR 3)', () => {
+	it('une pastille écrit son point en manual, une fois même citée deux fois', async () => {
+		expect.assertions(2);
 		const ctx = await setup();
 		const point = await svcNewPoint(await makeNotion(), 'P');
 
-		const r1 = await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(r1.status).toBe(201);
-		expect((await r1.json()).coverage.source).toBe('manual');
-
-		const r2 = await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(r2.status).toBe(200); // already covered
-	});
-
-	it('unchecks a point', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const point = await svcNewPoint(await makeNotion(), 'P');
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		await covDELETE({
-			url: urlWith({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
+		await addPastille(ctx, point);
+		await addPastille(ctx, point);
 		const cov = await coverageMap(ctx);
-		expect(cov.size).toBe(0);
+		expect(cov.get(point)).toBe('manual');
+		expect(cov.size).toBe(1);
 	});
 
-	it('décocher un point non coché : 404, pas un faux succès', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const point = await svcNewPoint(await makeNotion(), 'P');
-		const res = await covDELETE({
-			url: urlWith({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(res.status).toBe(404);
-	});
-
-	it('promotes an auto point to manual when checked, so it survives reconcile', async () => {
-		expect.assertions(3);
+	it('pastille sur un point auto : manual, et survit au retrait de la ressource', async () => {
+		expect.assertions(2);
 		const ctx = await setup();
 		const p1 = await svcNewPoint(await makeNotion(), 'P1');
 		const e1 = await makeTaggedExercise(ctx.teacher.id, [p1]);
 
 		const a1 = await addExerciseActivity(ctx, e1);
-		let cov = await coverageMap(ctx);
-		expect(cov.get(p1)).toBe('auto');
+		expect((await coverageMap(ctx)).get(p1)).toBe('auto');
 
-		// Teacher manually checks the same point → promoted to manual.
-		const res = await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: p1 }),
+		await addPastille(ctx, p1);
+		await actDELETE({ locals: buildLocals(ctx.teacherUser), params: { activityId: a1 } } as never);
+		expect((await coverageMap(ctx)).get(p1)).toBe('manual');
+	});
+
+	it('une pastille de point archivé ne compte pas', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const point = await svcNewPoint(await makeNotion(), 'P-archive');
+		const { error } = await service
+			.from('curriculum_points')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', point);
+		if (error) throw new Error(`archivage : ${error.message}`);
+
+		await addPastille(ctx, point);
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	it('une ancienne case cochée sans pastille part à la réconciliation', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const point = await svcNewPoint(await makeNotion(), 'P-coche');
+		const { error } = await service
+			.from('journal_entry_points')
+			.insert({ entry_id: ctx.entryId, point_id: point, source: 'manual' });
+		if (error) throw new Error(`case cochée : ${error.message}`);
+
+		await reconcileCoverage(service, ctx.entryId);
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	it('GET rend le bilan : chaque point avec ses origines', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const point = await svcNewPoint(await makeNotion(), 'P-origine');
+		const exercise = await makeTaggedExercise(ctx.teacher.id, [point]);
+		await addExerciseActivity(ctx, exercise);
+		await addPastille(ctx, point);
+
+		const res = await covGET({
+			url: urlWith({ entry_id: ctx.entryId }),
 			locals: buildLocals(ctx.teacherUser)
 		} as never);
-		expect((await res.json()).coverage.source).toBe('manual');
-
-		// Removing the backing exercise must NOT drop the now-manual point.
-		await actDELETE({ locals: buildLocals(ctx.teacherUser), params: { activityId: a1 } } as never);
-		cov = await coverageMap(ctx);
-		expect(cov.get(p1)).toBe('manual');
+		expect(await res.json()).toEqual({
+			coverage: [
+				{
+					pointId: point,
+					origins: [{ kind: 'pastille' }, { kind: 'activity', label: 'activité Exercice' }]
+				}
+			]
+		});
 	});
 });
 
@@ -1266,7 +1280,7 @@ describe('Series activities', () => {
 			.eq('entry_id', ctx.entryId);
 		expect(data ?? []).toHaveLength(0);
 		// La couverture se recalcule au prochain enregistrement de la séance
-		await reconcileAutoCoverage(service as unknown as App.Locals['supabase'], ctx.entryId);
+		await reconcileCoverage(service as unknown as App.Locals['supabase'], ctx.entryId);
 		expect((await coverageMap(ctx)).size).toBe(0);
 	});
 
@@ -1416,10 +1430,7 @@ describe('Mixed sources', () => {
 			question_template_id: question.id
 		});
 		await addActivityId(ctx, { kind: 'assessment', evaluation_id: assessment });
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: pm }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
+		await addPastille(ctx, pm);
 
 		let cov = await coverageMap(ctx);
 		expect(cov.size).toBe(4);

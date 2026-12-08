@@ -36,15 +36,12 @@
 		EyeOff,
 		Calendar,
 		ListTodo,
-		ChevronRight,
-		ChevronDown,
 		Plus
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
 	import { extractPointIds } from '#lib/resources/references.ts';
 	import type { CatalogPoint, PointCatalog } from '#lib/curriculum/point-catalog.ts';
-	import { formatGradeShort, isValidGradeCode } from '#lib/utils/grades.ts';
 
 	interface Props {
 		data: PageData;
