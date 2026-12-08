@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L2h en PR._
+_Mis à jour le 2026-12-08, après #3774 (L2h mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 : L2a à L2g mergées (… #3772, #3773). **L2h (cent intervalles) en PR**, revue faite et corrigée (§ PR L2h).
-- **Prochaine action** : CI de la PR L2h → `pnpm pr:merger <n>` ; puis lot 2 clos : faire le point avec David (lot 3, D7).
-- **En attente de David** : rien de bloquant ; choix à lui signaler : ceux de L2g (§ PR L2g) et de L2h (§ PR L2h : conditions sur la vraie valeur, n ⩾ 30 hors loi normale, « Retirer » = nouvelle ligne).
-- **Pièges en cours** : serveur de dev sur 5176 (`env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`), `VERIFS_PORT=5176 pnpm test:verifs e2e/verifs/lois-post-bac.spec.ts --project=ordi-chrome -g "cent intervalles"` ; `grouped(1000)` = « 1000 » (BIPM) ; `n 30` est aussi une partie du résumé d'une moyenne (seul `… fois` y déclenche le refus).
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2h`, `feat/lois-post-bac-l2h`.
+- **État** : lot 1 complet (#3748). **Lot 2 complet** : L2a à L2h mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772, #3773, #3774). Choix de L2g et L2h validés par David (« je suis tes recos »).
+- **Prochaine action** : faire le point avec David sur la suite : lot 3 (D7 : histogramme à classes réglables, boîtes côte à côte, diagramme en points, nuage, carrés des écarts, TCL ; indicateurs de D8), phase 0 à écrire.
+- **En attente de David** : le go pour la phase 0 du lot 3.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM).
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -527,3 +527,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2e mergée (#3769) (khi-deux d'adéquation et d'indépendance, tableau observé / attendu / contributions, « Tester l'indépendance »).
 - 2026-12-08 : L2f mergée (#3772) (mosaïque sous `.croiser` et sous le test d'indépendance).
 - 2026-12-08 : L2g mergée (#3773) (`.confiance`, intervalles de confiance d'une proportion et d'une moyenne).
+- 2026-12-08 : L2h mergée (#3774) (cent intervalles, « Retirer ») ; lot 2 complet. **Tranché (David, « je suis tes recos »)** : choix de L2g (bornes vers l'extérieur, f = 0 ou 1 refusés) et de L2h (conditions sur la vraie valeur, n ⩾ 30 hors loi normale, n ⩽ 1000, « Retirer » = nouvelle ligne).
