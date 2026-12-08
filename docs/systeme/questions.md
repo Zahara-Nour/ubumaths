@@ -1295,7 +1295,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    des sommets à 10⁻³ près ; illisible, sommet inconnu, lettre posée deux fois, côté ou coin codé deux fois (un coin porte le carré OU des arcs), ou geste hors de la palette
    (`FigureShapes.tools`) : réponse forgée. Outil `noms` : toutes les lettres posées (« Place toutes les
    lettres sur les sommets. »), les côtés de l'élève sont ceux de la figure et chaque polygone se lit dans l'ordre, tourné ou retourné (`codesContours` : des diagonales tracées ne suffisent pas à relier tout le monde ; « Nomme les sommets dans l'ordre,
-   en tournant autour de la figure. »)), puis chaque fait vrai sur le dessin avec SES noms (« Sur la figure,
+   en tournant autour de la figure. »), puis chaque fait vrai sur le dessin avec SES noms (« Sur la figure,
    [AB] et [AC] n'ont pas la même longueur. », « Sur la figure, l'angle en A n'est pas droit. ») : B et C
    échangés d'un triangle isocèle en A restent justes. Outil `codes` : d'abord aucun code faux (« L'angle en
    B n'est pas droit : retire son code. », « [AB] et [BC] n'ont pas la même longueur : ne les code pas de la
@@ -1357,7 +1357,7 @@ disque(O, rayon=3 cm)` (rayon comme un cercle de centre donné : `rayon=… cm`,
    la même façon), `… dans polygone(A, B, C, D)` (partie commune avec un polygone de la figure, la chèvre dans
    son enclos). L'élève trace le cercle (jugé par `judgeCircles`, sous le nom interne `__disque`, `__trou`
    pour le petit), puis colorie au pot de peinture : réponse `colorier(x;y)`, un toucher sans aimantation.
-   Les zones se calculent sur les traits de la FIN (`regionGrid`) : la fenêtre en cases d'un demi-millimètre,
+   Les zones se calculent sur les traits de la FIN (`regionGrid`) : la fenêtre en cases d'un demi-millimètre (plus grandes au-delà de 250 000 cases),
    une case à moins de 1,2 case d'un trait (figure ou élève, `traitOf`) est un mur, les zones sont les
    morceaux d'un seul tenant des autres cases ; chaque toucher change la couleur de sa zone (retoucher
    décolore), sur un mur il ne fait rien. Juste : la zone coloriée est la région, une bande de 1,5 mm autour
@@ -1424,10 +1424,10 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    `assertStraightIntersection` refuse `intersection(…, demidroite(C, D))` hors de la demi-droite (aussi
    par son nom, `x = demidroite(C, D)` dans la figure). Gardes de l'auteur (`assertComposite`) : sur
    quadrillage, les points d'un trait droit à tracer sont dans la fenêtre et sur un nœud
-   (`assertReachable`) ; le point F d'un `point F sur …` n'existe pas déjà. Hors d'une figure composée,
-   une demi-droite dans la réponse est une réponse forgée (`judgeConstruction`). Une
+   (`assertReachable`) ; le point F d'un `point F sur …` n'existe pas déjà. Hors d'une figure composée et d'un
+   symétrique (image d'une demi-droite), une demi-droite dans la réponse est une réponse forgée (`judgeConstruction`). Une
    figure composée faite seulement de `droite_par`, `segment [AC]`, `demidroite`, `point` et `point … sur`
-   se prend sur quadrillage (`isGridComposite`, touchers aux nœuds) ; les autres restent sur papier uni.
+   se prend aussi sur quadrillage (`isGridComposite`, touchers aux nœuds) ; les autres restent sur papier uni.
    Tests : `construction-demi-droite.test.ts`.
    **Droites à construire et leur point d'intersection** (outil n° 99, chantier
    `outil-figure-composee-plus`) : `droite m = mediatrice(A, B)` (et toute `droite` acceptée seule) est une
@@ -1457,7 +1457,7 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    triangle part de [AB] tracé), et le triangle suivi de ses mesures mêlé à d'autres étapes. Tests : `construction-triangle-cercle-circonscrit.test.ts`,
    `figure-a-completer-triangle-cercle.svelte.test.ts`.
    Seules (sans autre famille), plusieurs `droite` restent jugées ensemble ; une
-   `droite` ne se mêle à aucune vérification hors d'une figure composée (mesure, triangle…),
+   `droite` ne se mêle à aucune vérification hors d'une figure composée (mesure, symétrique…),
    et sa palette ne prend que règle, équerre, compas, report (parseur : un point ou un segment
    tracé ferait une réponse forgée). Palette : règle, équerre, compas, avec ou sans quadrillage, et le report sur papier uni (lot 9 : il garde l'écartement des deux cercles égaux ; `LINE_GRID_TOOLS` sur quadrillage, où `outils: report` est refusé)
    (`PLAIN_PAPER_TOOLS.droite`) ; sur quadrillage, tous ses touchers vont aux nœuds (l'équerre choisit
@@ -1496,8 +1496,8 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    sommet invisible, moins de deux médiatrices constructibles dans la fenêtre (`circumcenterSupportError`,
    même règle que `mediatriceSupportError` côté par côté ; aussi pour le centre seul), deux vérifications
    pour le même cercle, centre déjà dans la figure (point nommé ou bout d'un trait : rien à construire).
-   Mêmes règles de mélange et de palette que `droite`. Correction : le cercle et son
-   centre en pointillés, les médiatrices de deux côtés constructibles en traits fins (`solutionCircles`).
+   Mêmes règles de mélange et de palette que `droite`. Correction : le cercle en
+   pointillés et son centre, les médiatrices de deux côtés constructibles en traits fins (`solutionCircles`).
    Cercle de centre donné (chantier `cercle-triangle-rectangle`, n° 19, 2026-11-08) : `cercle c =
 cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A sur des nœuds) et `cercle c
 = cercle(O, rayon=distance(D, E))` (palette : compas, report ; papier uni seulement, refusé sur
@@ -1511,6 +1511,9 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    point nommé invisible, cercle qui sort de la fenêtre, centre ou point de passage hors des nœuds sur
    quadrillage. Correction : le cercle et son centre, sans médiatrice. Le cercle attendu de `rayon=` : la
    distance intérieure porte aussi le nom interne, `expectedPoints` prend l'élément qui est un cercle.
+
+   _Vérifié le 2026-12-08._
+
    **Rayon donné en cm** (chantier `regle-graduee`, PR 3, décision Q12) : `cercle c = cercle(O, rayon=4 cm)`
    (aussi `3,5 cm`, `3 cm 5 mm`, `35 mm`, au mm près ; `CenteredCircle.kind = 'longueur'`, lu par
    `readLengthText`, partagée avec le segment de longueur donnée). Palette Règle graduée · Compas
