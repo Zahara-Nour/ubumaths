@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, pendant L4b (PR pas encore ouverte)._
+_Mis à jour le 2026-12-08, pendant L4b (revue faite, PR pas encore ouverte)._
 
 - **État** : lots 1 à 3 complets ; L4a mergée (#3787). **L4b** (Fisher, gamma, bêta dans l'Atelier et le bloc) codée, testée, vue à l'écran, doc et journal commités sur la branche, **non poussée**. Hypergéométrique sortie de L4b → PR **L4b-H** avant L4c (voir § PR L4b).
-- **Prochaine action** : relancer la revue `code-reviewer` (opus) sur `git diff origin/main...HEAD` (celle lancée avant le /clear est perdue), traiter ses findings, push, ouvrir la PR, `pnpm pr:merger <n>`. Puis L4b-H, L4c, clôture.
+- **Prochaine action** : corriger les 2 findings de la revue opus (faite, verdict « à corriger ») : (1) Fisher d₁ petit : cadre coupé à 20 × médiane presque vide (F(0,1 ; 20) dessiné sur [0 ; 0,00023]) alors que `checkTwoParameter` garde sur le quantile 99,9 % → garder sur la même borne que le cadre (refus si 20 × médiane < 0,5) ou ne pas couper sous la médiane ; (2) `chooseNormal` (`statistics/approximation.ts` ~l. 152) dit « V(F) n’existe pas pour ν ⩽ 2 » pour Fisher → « pour d₂ ⩽ 4 ». Tests rouges d'abord, puis push, PR, `pnpm pr:merger <n>`. Puis L4b-H, L4c, clôture.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l4b`, `feat/lois-post-bac-l4b` ; serveur de dev sur 5177 arrêté avant /clear.
