@@ -1408,6 +1408,9 @@ _Vérifié le 2026-12-08._
   `SchoolLevel` (`'primaire' | 'college' | 'lycee' | 'superieur'`). Référence :
   `pedagogical-solve/linear-renderer.ts` (titres par niveau, repli sur `lycee` puis sur la
   description du pas).
+
+_Vérifié le 2026-12-08 (puces « `rewrite` » et « Un enregistreur, deux rendus »)._
+
 - **Les maths de la prose entre `$…$`** (V25, 2026-10-12). `GeneratedStepsCorrection.svelte`
   rend le titre et l'explication d'une étape par `InlineMarkdown` (ubumark) : une formule entre
   `$…$` s'affiche en maths, le reste en texte. L'intégration, la dérivation et le premier degré
@@ -1431,6 +1434,9 @@ _Vérifié le 2026-12-08._
   (`\int \left( -3 \right) f(x)\,dx = -3 \int f(x)\,dx`).
   Côté atelier, `decimalCommaProse` écrit `{,}` dans les `$…$` et `historyToUbumark` garde ces
   formules (`$…$`, pas `\$`).
+
+_Vérifié le 2026-12-08 (puce « Les maths de la prose entre `$…$` »)._
+
 - **Étapes d'ensemble de définition** (`pedagogical-domain/`, 2026-10-13). Chaque étape de
   contrainte montre l'ensemble de **sa** contrainte (`intermediateDomain` posé par
   `domain/compute.ts`) : `\frac{\ln x}{x-2}` → « $x - 2 \neq 0$ » : ℝ ∖ {2} ;
@@ -1453,6 +1459,9 @@ _Vérifié le 2026-12-08._
   répond `D = …` écrit par ce même `domainToLatex`, et branche ces étapes derrière sa propre garde
   (`src/lib/atelier/domain-steps.ts`, voir [atelier.md](../atelier.md)) ; l'oracle du domaine
   (`domain/__tests__/oracle/oracle.test.ts`) lit cette réponse texte, `D = ℝ \ {1/2}`.
+
+_Vérifié le 2026-12-08 (puce « Étapes d'ensemble de définition »)._
+
 - **Calcul numérique : une opération par étape au collège** (`pedagogical-arithmetic/`,
   décisions de David du 2026-10-14). Plus aucun sous-calcul avalé sous « On calcule »
   (`evaluate-final`) quand une règle existe : `(-3)^2 = (-3) \times (-3) = 9`
@@ -1470,6 +1479,9 @@ _Vérifié le 2026-12-08._
   `generateCorrection` l'attrape comme toute erreur et laisse la question sans étapes. Le lycée
   garde son niveau de détail (règles nouvelles au collège seulement, sauf le produit
   fraction × entier). Tests : `pedagogical-arithmetic/__tests__/college-une-operation-par-etape.test.ts`.
+
+_Vérifié le 2026-12-08 (puce « Calcul numérique : une opération par étape au collège »)._
+
 - La résolution d'équation pédagogique ne rejoue **pas** le solveur algorithmique : elle
   suit ce que l'élève fait sur papier (`pedagogical-solve/`). Paliers : 1 (équation du
   1er degré), 2a (inéquation du 1er degré), 2b (inéquation du 2nd degré), 3 (inéquation
@@ -1516,9 +1528,8 @@ _Vérifié le 2026-12-08._
   l'inverse d'une fraction : `\frac{1}{2}(x+1)` → × 2), `−(…)` multiplié par −1, `(…)/d`
   multiplié par d, sens retourné pour un facteur négatif (`-2(x+1) ≤ 4` → `x + 1 ≥ −2`) ; on
   recommence jusqu'à ce que les termes en x soient `a·x` (`2(3(x−1)+1) = 8`). Le membre obtenu
-  reprend les nœuds tapés, sans `canonicalForm` (qui le développerait). Avant : aucune étape
-  (`UndevelopedLinearForm`, posé le 2026-10-08 pour ne plus montrer d'étapes fausses), qui
-  reste levée pour une forme qu'on ne sait pas défaire. Opérations `expand` et
+  reprend les nœuds tapés, sans `canonicalForm` (qui le développerait). Une forme qu'on ne sait
+  pas défaire lève `UndevelopedLinearForm` (aucune étape plutôt que des étapes fausses). Opérations `expand` et
   `remove-parentheses` (`types.ts`). Tests : `atelier/__tests__/resoudre-q51-q52.test.ts`,
   `pedagogical-solve/__tests__/membres-non-developpes.test.ts`.
   **Une inéquation du 2nd degré garde son opérateur à chaque ligne** (2026-10-13) : la forme
@@ -1541,6 +1552,9 @@ _Vérifié le 2026-12-08._
   (`constantSign`) : `5x+1=(1+\sqrt{2})x+7` → « On soustrait $(1+\sqrt2)x$ ». `movedTerm` écrit
   le terme déplacé factorisé et rangé par `tidy` (`\left(4 - \pi\right)x`, `\left(\sqrt{2} - 1\right)x`),
   et l'omet s'il est nul (`5x-0=x+1` : plus d'« On ajoute 0 »). Tests : `terme-negatif-deplace.test.ts`.
+
+_Vérifié le 2026-12-08 (puce « La résolution d'équation pédagogique », jusqu'à « Un terme déplacé s'écrit sans signe moins » compris)._
+
 - **Dérivées et primitives finissent par « On simplifie ».** Les règles laissent le
   résultat brut (la méthode, qu'on garde visible) ; une dernière étape l'écrit au propre.
   Primitives : `tidyTerms` (`tidy/terms.ts`, l'ordre de la règle gardé : `tidy({ order: 'kept' })`).
@@ -1621,7 +1635,8 @@ _Vérifié le 2026-12-08._
   facteur, par `factoriser`, la `e^{u}` que portent au moins deux termes (exposants comparés par
   `areEquivalent`, écrits partout comme dans la primitive brute) : ∫x²eˣ → `(x^2-2x+2)e^x`,
   ∫xe^{-x} → `-(x+1)e^{-x}`, ∫xe^{2x} → `\left(\dfrac{x}{2}-\dfrac{1}{4}\right)e^{2x}` (accepté
-  pour l'instant), ∫eˣ sin x → `\left(\dfrac{\sin x}{2}-\dfrac{\cos x}{2}\right)e^x`, ∫x²e^{2x}+x →
+  pour l'instant), ∫eˣ sin x → `\dfrac{1}{2}\left(\sin x-\cos x\right)e^x` (V17, forme du registre,
+  `trigFactorForm`), ∫x²e^{2x}+x →
   `(…)e^{2x}+\dfrac{x^2}{2}`. Le rendu montre brute = développée = factorisée, la ligne
   développée omise (et le texte réduit à « On met eᵘ en facteur ») si elle égale la brute.
   Des termes qui portaient la même `e^{u}` s'annulent au développement : la forme développée
@@ -1634,8 +1649,11 @@ _Vérifié le 2026-12-08._
   laisse la primitive telle quelle. La VALEUR d'une intégrale bornée suit le même registre quand
   elle est calculée exactement (Q49, `withValueInRegister` : ∫₀¹ 0,5x → `0,25`, ∫₀¹ 0,5x² →
   `1/6`) ; une valeur irrationnelle n'a pas d'écriture décimale finie : `exactValueToShow` l'écrit
-  (∫₀^π 0,5x → `π²/4`, ∫₀¹ 0,5eˣ → `(e − 1)/2`, jamais `0,25π²`, Q22) ; une valeur à paramètre
-  suit la primitive (`0,25a`). Même règle pour `.intégrer` de l'atelier, primitive et valeur.
+  (∫₀^π 0,5x → `π²/4`, ∫₀¹ 0,5eˣ → `(e − 1)/2`, jamais `0,25π²`, Q22). Même règle pour
+  `.intégrer` de l'atelier, primitive et valeur ; une valeur à paramètre y est réduite par `tidy`
+  puis suit la primitive (`.intégrer 0,5a x de 0 à 1` → `0,25a`, R1). Le pipeline pédagogique,
+  lui, ne calcule pas une valeur à paramètre : elle reste `F(b) − F(a)`
+  (`0.25 a \times 1^2 - 0.25 a \times 0^2`, mesuré le 2026-12-08).
   Sans exponentielle partagée, une parenthèse de `- ∫ v du` est développée puis rangée par `tidy`
   (∫x² sin x) ; sinon `tidy` seul (∫x cos x, ∫ln x, la parenthèse de u dans ∫(2x+1) sin x). Seul
   `PedagogicalSimplifyNotImplemented` fait revenir à `tidy` ; les autres erreurs remontent. L'IPP accepte `e^{ax+b}`
@@ -1643,6 +1661,9 @@ _Vérifié le 2026-12-08._
   l'intégrale restante en toutes lettres, avant sa valeur (pas de « = » faux). Le facteur 1/u′ des formes composées est un rationnel exact
   (`findProportionalityRatio`), et l'exponentielle s'écrit `e^{u}`
   (`superscript(euler(), u)`), jamais `\exp(u)` (décisions de David du 2026-10-11).
+
+_Vérifié le 2026-12-08 (puce « Dérivées et primitives finissent par « On simplifie » »)._
+
 - **Composées : le coefficient s'explique** (décisions de David du 2026-10-13). Quand
   l'intégrande n'est pas exactement u′·g(u), `integrateComposite` émet d'abord
   `reveal-derivative` (« On fait apparaître $u'$ ») : `e^{2x} = \dfrac12 \times 2e^{2x}`, ∫ = ½∫2e^{2x}
@@ -1663,6 +1684,9 @@ _Vérifié le 2026-12-08._
   Les étapes s'enchaînent (`after` de la réécriture =
   `before` de la forme). Dans une IPP, v = ∫dv avec réécriture vient en sous-étapes de
   `choose-u-dv`. u′ s'écrit propre (`cleanDerivative` : constante exacte, sinon `tidyTerms`).
+
+_Vérifié le 2026-12-08 (puce « Composées : le coefficient s'explique »)._
+
 - **IPP : notation selon le niveau** (décision de David du 2026-10-13). Au **lycée**, notation de
   terminale (`descriptions-fr.ts`) : « On pose $u(x) = …$ et $v'(x) = …$, donc $u'(x) = …$ et
   $v(x) = …$ », formule $\int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx$ ; dans une intégrale
@@ -1672,6 +1696,9 @@ _Vérifié le 2026-12-08._
   primitive avant le théorème fondamental). Les intégrales imbriquées d'une IPP (v, ∫u′v) se
   calculent sans bornes (`primitiveInsideParts`). Au **supérieur**, inchangé : u, dv, du
   (`SUPERIEUR_EXPLANATIONS`). L'IPP cyclique suit la même notation.
+
+_Vérifié le 2026-12-08 (puce « IPP : notation selon le niveau »)._
+
 - **ln|u| ou ln u.** Les étapes écrivent `\ln\left| u \right|` (`latex.ts`, `collapseLnAbs` ;
   la réponse du moteur garde `\ln\left( \left| u \right| \right)`), et `\ln u` sans valeur absolue
   quand u > 0 est **certain** (`positivity.ts`, `isCertainlyPositive` par `analyzeSign` : domaine
@@ -1679,6 +1706,9 @@ _Vérifié le 2026-12-08._
   des nombres et sans valeur interdite (`ctx.interval` ; `\frac1x` de 1 à e). Couvert : forme
   u′/u et 1/x ; les éléments simples gardent |…|. L'évaluation aux bornes dit
   « $F(b) - F(a)$ » (juste quand a > b), ou les bornes elles-mêmes si l'une s'appelle a ou b.
+
+_Vérifié le 2026-12-08 (puce « ln|u| ou ln u »)._
+
 - **Intégrale définie : aucune valeur à travers une valeur interdite.** Version pédagogique
   (V28, 2026-10-12) : avant tout calcul, **primitive comprise**, `forbiddenValueOnInterval`
   (`integration/forbidden-value.ts`) lit le domaine exact de f (`computeDomain` : points exclus,
@@ -1693,8 +1723,8 @@ _Vérifié le 2026-12-08._
   pipeline ne sait pas écrire (∫₀¹ 4/(3x − 2)²). Bornes littérales : pas de contrôle, valeur
   symbolique comme avant. **Domaine non résolu** (`unresolved`, par exemple un dénominateur
   `x^5+x+1`) avec des bornes numériques : `PedagogicalIntegrationNotImplemented`, aucun nombre
-  publié, et `correction-generator` se replie sur le mode A. Depuis le 2026-10-15, `e^x - 2`
-  n'en est plus un : ln 2 est exclu exactement, et ∫₀¹ eˣ/(eˣ − 2) reçoit le refus
+  publié, et `correction-generator` se replie sur le mode A. `e^x - 2`
+  n'en est pas un : ln 2 est exclu exactement, et ∫₀¹ eˣ/(eˣ − 2) reçoit le refus
   `integrand-undefined-on-interval` en ln 2 ∈ [0 ; 1]. Sous ∫, une somme ou un opposé s'écrit entre
   parenthèses dans toutes les étapes (`integralLatex`, `renderer.ts`). Moteur
   (`integrateDefinite`) : contrôle **numérique** de la continuité de F sur [a ; b]
@@ -1714,6 +1744,9 @@ _Vérifié le 2026-12-08._
   Les messages de refus nomment le point dans la variable de l'intégrale (`t ≈ 0` pour
   `\int \frac1t\,dt`, plus `x ≈ 0`) et écrivent les bornes lisibles (`boundText` : `1/2`, plus
   la division en ligne `1:/2` de `toCustom`), mesurés le 2026-10-14.
+
+_Vérifié le 2026-12-08 (puce « Intégrale définie : aucune valeur à travers une valeur interdite »)._
+
 - **Intégrales à paramètre** (V61, 2026-10-14) : la règle arctan (`isArctanPattern`,
   `integrators/basic.ts`) déballe les parenthèses du dénominateur — `1/(x^2+a^2)` tapé en
   notation maison arrive en `delimiter` et n'était pas reconnu (« Unable to factor
@@ -1729,8 +1762,13 @@ _Vérifié le 2026-12-08._
   `integrateDefinite` les recopie dans `error`, que l'atelier montre à l'élève ;
   `integrate.command.ts` dit « Je ne sais pas calculer cette intégrale » et nomme la technique
   tentée en français (`TECHNIQUE_LABELS`).
+
+_Vérifié le 2026-12-08 (puce « Intégrales à paramètre »)._
+
 - ⚠️ Les étapes de `normalize` sont du calcul interne, pas une leçon : `auto` et `reduire`
   ne les montrent plus (2026-10-23), `developper` n'y passe plus (2026-10-25, `expand.ts`).
+
+_Vérifié le 2026-12-08 (dernière puce, et la section « Le moteur de réécriture et les étapes » en entier)._
 
 ## Comment étendre
 
