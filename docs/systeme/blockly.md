@@ -5,14 +5,13 @@ couvre:
   - 'src/routes/(public)/tortue/**'
   - 'src/routes/(public)/programmes-de-calcul/**'
   - 'static/blockly/**'
+verifie: 2026-12-08
 ---
 
 # Blockly — programmation par blocs
 
 > Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`, journaux
-> archivés dans `docs/archive/wip/`). Confrontée au code le 2026-12-08 : fichiers, symboles, constantes,
-> blocs admis par niveau, boîtes à outils, pages et tests ; les règles fines de lecture, de jugement
-> et de notation n'ont pas été reconfrontées phrase par phrase.
+> archivés dans `docs/archive/wip/`). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -45,6 +44,8 @@ Dans une question (bloc ubumark ```tortue, cf. [ubumark](ubumark.md) et
 et jugé sur son tracé (§ Programme tortue en réponse), avec les blocs dans la carte, un corrigé
 dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue).
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
 | Fichier                                                 | Rôle                                                                                                                                                                                                                                                                                                                   |
@@ -76,6 +77,8 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
 | `src/lib/components/blockly/TortueEditeur.svelte`       | Éditeur d'une question tortue (blocs du niveau, Lancer, quadrillage, onglets sous `lg`) ; rend le programme en texte au niveau à chaque modification ; chargé à la demande                                                                                                                                             |
 | `static/blockly/media/`                                 | Médias de Blockly (corbeille, sprites, icônes), servis par Chiphre                                                                                                                                                                                                                                                     |
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 - **Aucune requête vers un tiers depuis le navigateur des élèves** : `DEFAULT_WORKSPACE_OPTIONS.media`
@@ -90,6 +93,8 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   au chargement du module) : `text_print` s'écrit `console.log` dans l'aperçu (Blockly génère
   `window.alert`).
 - Renderer `thrasos` explicite (défaut depuis Blockly 13).
+
+_Vérifié le 2026-12-08._
 
 ## Tortue
 
@@ -116,11 +121,10 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
 - **Boîte à outils** : `controls_repeat` (champ entier ≥ 0 : ni virgule ni négatif ne se
   saisissent) ; l'interpréteur lit encore `controls_repeat_ext`, qui revient avec les variables
   (§ Tortue de 4e et 3e).
-- **Moteur commun** : depuis le chantier `tortue-variables`, `executerTortue` passe par le moteur
-  des programmes de calcul (`creerMoteur`) ; les blocs tortue lui sont confiés comme instructions
-  propres au domaine. Sans niveau, mêmes pas qu'avant ; le nombre de tours calculé suit la règle
-  de tous les niveaux (entier ≥ 0, sinon arrêt `tours-non-entier` — correctif `tortue-nombres`,
-  2026-11-17 ; avant : entier inférieur, négatif → 0).
+- **Moteur commun** : `executerTortue` passe par le moteur des programmes de calcul
+  (`creerMoteur`) ; les blocs tortue lui sont confiés comme instructions propres au domaine. Le
+  nombre de tours calculé suit la règle de tous les niveaux (entier ≥ 0, sinon arrêt
+  `tours-non-entier`).
 - Quadrillage fixe 20 × 20 (`DEMI_COTE_CADRE`). Sur `/tortue`, **animé** : pause de 600 ms au départ (`PAUSE_DEPART_MS`, tortue au départ, rien de
   tracé), puis 300 ms par étape jusqu'à 40 étapes, au-delà l'animation entière dure
   12 s (plusieurs étapes par tic sous 16 ms) ; « Tout de suite » saute à la fin, toute
@@ -131,6 +135,8 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   (le programme reste) ; Blockly se redimensionne au retour (`ResizeObserver`). Au-dessus de `lg`,
   les deux panneaux côte à côte, sans onglets ; les boutons sont au-dessus des deux.
 
+_Vérifié le 2026-12-08._
+
 ## Programme tortue en réponse
 
 - **Notation texte** (`notation.ts`) : `avancer n`, `reculer n`, `tourner à droite n`,
@@ -139,7 +145,7 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   décimal) ; écriture canonique (accents, virgule, `;`, `[ … ]` espacés). C'est ce que l'auteur
   écrit dans `attendu:` et ce qui est **enregistré** comme réponse de l'élève : une réponse fait au
   plus 2 000 caractères (`MAX_ANSWER_LENGTH`) et l'état Blockly sérialisé est trop bavard (un
-  carré ≈ 700 caractères). `LONGUEUR_MAX_PROGRAMME` = `MAX_ANSWER_LENGTH - 1` : l'envoi tronque
+  carré ≈ 700 caractères, non vérifié le 2026-12-08). `LONGUEUR_MAX_PROGRAMME` = `MAX_ANSWER_LENGTH - 1` : l'envoi tronque
   une réponse trop longue à `MAX_ANSWER_LENGTH`, un programme de cette longueur exacte peut avoir
   été coupé (et rejoué comme un autre programme) : il est refusé (« Programme trop long »).
 - `etatVersTexte` suit l'exécution : piles de haut en bas, blocs désactivés et nombres posés
@@ -166,12 +172,13 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   lecture. Programmes de calcul : pas de limite (« un bloc » y est flou).
 - `normaliserSegments` range chaque droite dans une case de taille 1e-6 (direction, décalage) et
   cherche sa pareille dans les cases voisines : deux morceaux d'une même droite à cheval sur une
-  frontière d'arrondi sont fusionnés (avant la PR 4, une clé arrondie pouvait les séparer).
+  frontière d'arrondi sont fusionnés (une clé arrondie les séparerait).
+
+_Vérifié le 2026-12-08._
 
 ### Tortue de 4e et 3e
 
-Chantier `tortue-variables`, phase 0 validée par David le 2026-11-16 (journal
-`docs/archive/wip/tortue-variables-progress.md`). Même bloc ```tortue, clé `niveau: 4e | 3e` ; absente →
+Chantier `tortue-variables` (journal `docs/archive/wip/tortue-variables-progress.md`). Même bloc ```tortue, clé `niveau: 4e | 3e` ; absente →
 `base`, rien ne change (modèles publiés compris). Écran : boîtes à outils par niveau, carte et
 corrigé au niveau, sélecteur de `/tortue` (§ L'écran d'une question tortue, § Trois pages).
 
@@ -215,13 +222,14 @@ tourner à gauche 360 ÷ n ]`. Écriture canonique du calcul (`−`, `×`, `÷`,
   notation de 4e / 3e même sans niveau (« « mettre … à » est un bloc de 4e (ajouter niveau: 4e) »
   plutôt qu'« instruction inconnue ») ; nom du bloc par `messageBlocAuDessus`, commun au calcul.
   Variable lue jamais mise : refusée dans `attendu:` (faute de frappe), admise dans `départ:`
-  (« complète le programme » : `départ: répéter n [ … ]`, l'élève met `n` ; David, 2026-11-17).
+  (« complète le programme » : `départ: répéter n [ … ]`, l'élève met `n`).
+
+_Vérifié le 2026-12-08._
 
 ## Programme de calcul en réponse
 
 Programmes de calcul de 5e (« choisir un nombre, ajouter 2, multiplier par 4 »), bloc `calcul
-d'une question ([ubumark](ubumark.md)). Logique en PR 5a, écran en PR 5b (cf. « L'écran d'une
-question de calcul »).
+d'une question ([ubumark](ubumark.md)) ; écran : cf. « L'écran d'une question de calcul ».
 
 - **Blocs interprétés** (`calcul/interpreteur.ts`, ADR 0039) : `calcul_nombre_choisi` (le nombre
   de départ, lu seulement : la variable de 5e « en lecture d'une donnée saisie »), `math_number`,
@@ -260,11 +268,13 @@ question de calcul »).
   (`PROGRAMME_CONSTANT`). Mesuré par `dependDuNombre` sur les nombres témoins
   (`ESSAIS_PAR_DEFAUT`), un témoin en erreur ignoré, moins de deux témoins utilisables → on ne
   sait pas, rien refusé. Une réponse déjà fausse sur les essais garde son verdict sans message ;
-  un attendu constant ne déclenche rien (David, 2026-11-15).
+  un attendu constant ne déclenche rien.
+
+_Vérifié le 2026-12-08._
 
 ### Niveaux 4e et 3e
 
-Phase 0 validée par David le 2026-11-16 (journal `blockly`). Même bloc ```calcul, même
+Même bloc ```calcul, même
 interpréteur, même jugement ; la clé `niveau:` (5e par défaut) choisit les blocs **admis**
 (`NIVEAU_DES_BLOCS` de `calcul/interpreteur.ts`) : un bloc au-dessus du niveau est un bloc inconnu
 (`executerCalcul(etat, nombre, niveau)`, 5e par défaut : les appelants d'avant ne changent pas).
@@ -324,13 +334,15 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   de Blockly 13, restylé dans `src/app.css` (la remise à zéro de Tailwind l'envoyait en haut à
   gauche, sans marges).
 
+_Vérifié le 2026-12-08._
+
 ## L'écran d'une question tortue
 
 - **Carte** : `TortueProgramme.svelte` (nœud ubumark, `components/markdown/nodes/`), monté par
   `FillBlanksInput` à la place du bloc (case `data-construire-case`). Il montre d'abord le
   quadrillage seul (rendu serveur, figure `montrer: oui` en gris), puis charge
   `TortueEditeur.svelte` par `import()` au montage : Blockly n'est téléchargé que par une carte
-  tortue. Chaque modification des blocs donne `etatVersTexte` ; la réponse de la case est ce texte,
+  tortue. Chaque modification des blocs donne `etatVersTexteTortue` ; la réponse de la case est ce texte,
   ou `''` quand le programme est vide, trop long (> `LONGUEUR_MAX_PROGRAMME`, message « Programme
   trop long », gardé après la validation) ou illisible. Une réponse déjà donnée revient en blocs
   (`texteVersEtat`) sans être renvoyée, même écrite autrement que `etatVersTexte` (point décimal).
@@ -356,6 +368,8 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   en pointillés et le corrigé se lisent au niveau de la réponse attendue (`4e | …`), sinon à celui
   du bloc (gardé dans l'énoncé masqué).
 - **PDF** (`ubumark/generators/tortue-typst.ts`) : cf. [ubumark](ubumark.md).
+
+_Vérifié le 2026-12-08._
 
 ## L'écran d'une question de calcul
 
@@ -386,6 +400,8 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   Référence inconnue (`attendu: ?`) : la colonne de l'élève seule.
 - **PDF** (`ubumark/generators/calcul-typst.ts`) : le cadre « À faire sur Chiphre » seul.
 
+_Vérifié le 2026-12-08._
+
 ## Comment étendre
 
 - Nouveau bloc de calcul : définition dans `calcul/blocs.ts`, entrée dans `toolboxCalcul` au bon niveau
@@ -402,6 +418,8 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   (modèle de test d'aperçu : `generators/__tests__/print.test.ts`).
 - Générateur Blockly inadapté à l'aperçu : le remplacer dans `installerGenerateursChiphre`.
 
+_Vérifié le 2026-12-08._
+
 ## Tests
 
 - `src/lib/shared/blockly/__tests__/` : configuration, médias, `aucun-javascript-execute.test.ts` (ADR 0039).
@@ -410,8 +428,10 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   blocs passés par un vrai `Blockly.Workspace` sérialisé (dont le champ de `controls_repeat`),
   étapes et `imageAnimation` ; `niveaux.test.ts` (4e / 3e : spirale, polygone, calculs dans les
   entrées, « si », « jusqu'à », blocs admis, ÷ 0, trop loin, trop long, noms, notation, compte des
-  blocs, jugement). `src/lib/ubumark/__tests__/tortue/tortue-niveau.test.ts` : `niveau:` du
-  parseur, réponse attendue avec niveau.
+  blocs, jugement) ; `niveaux-blockly.test.ts` : chaque bloc de la boîte à outils d'un niveau est
+  admis à ce niveau, blocs passés par un vrai `Blockly.Workspace`.
+  `src/lib/ubumark/__tests__/tortue/tortue-niveau.test.ts` : `niveau:` du parseur, réponse
+  attendue avec niveau.
 - `src/lib/shared/blockly/calcul/__tests__/` : interpréteur (opérations, variable, répétition,
   erreurs), `niveaux.test.ts` (4e / 3e : variables, conditions, reste, boucles, niveaux, état mal
   formé, aller-retours, branches, jugement), notation (priorités, lecture souple, refus expliqués, aller-retour), jugement (calcul
@@ -433,10 +453,16 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   figure montrée ou non, blocs → réponse en texte, programme vidé, trop long refusé, verrouillé
   (tracé rouge, attendu en pointillés), évaluation notée sans attendu, téléphone, question
   générée dans `FillBlanksInput` ; corrigé (`TortueCorrige`).
+- `src/routes/(public)/tortue/__tests__/page.svelte.test.ts` (navigateur) : sélecteur de niveau
+  (base avec aperçu Python, 4e, 3e), nominal 4e, bloc au-dessus du niveau, nom réservé.
+- `src/lib/components/markdown/nodes/__tests__/TortueProgramme-niveau.svelte.test.ts` (navigateur) :
+  carte tortue de 4e (boîte à outils, réponse en notation de 4e, `départ:` à compléter, compte des blocs).
 - `src/lib/components/__tests__/Sidebar.svelte.test.ts` : « La Tortue » visible sans connexion.
-- `src/lib/shared/python/execution/__tests__/import-direct.test.ts` : exécuteur Python importé par
-  son fichier.
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
+
+_Vérifié le 2026-12-08._
