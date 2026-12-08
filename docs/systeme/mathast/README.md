@@ -702,7 +702,7 @@ _Vérifié le 2026-12-08._
   avec des parenthèses écrites : `\ln(5)^2` et `\ln\left(5\right)^2` restent (ln 5)² ; `\ln 2x^2`
   reste ln(2)·x² (l'Atelier le refuse avant) ; `\sqrt 5^2`
   reste (√5)². Mesuré avant le changement : aucun modèle de question de la prod ni aucune réponse
-  d'élève enregistrée n'avait cette forme. Tests : `parser/latex/__tests__/puissance-sous-fonction.test.ts`,
+  d'élève enregistrée n'avait cette forme (non vérifié le 2026-12-08). Tests : `parser/latex/__tests__/puissance-sous-fonction.test.ts`,
   `ubumark/__tests__/parameterization/resolver/variable-resolver.test.ts`.
 - **V51** : le transfert du lycée (`transpose-terms`) n'écrit plus `0` devant le terme déplacé :
   `5=2x+1` donne `\textcolor{blue}{-2x} = 1 \textcolor{blue}{- 5}` (`transposedMember`,
@@ -740,8 +740,10 @@ devient irrationnelle, `ln u ⊳ c` donne u ⊳ e^c et `e^u ⊳ c` (c > 0) donne
 `solveAffineAgainstConstant` reporte cette borne EXACTE sur x quand u = ax + b (coefficients
 rationnels) : ln 2, e, e^{-2}, e², (ln 3 − 1)/2, −ln 3, 2e. Même mécanisme pour les inéquations de
 domaine (`\sqrt{\ln x - 1}` → [e ; +∞[, `\ln(e^x-2)` → ]ln 2 ; +∞[). Sans solution réelle
-(eˣ + 2) : rien d'exclu. Non couvert : u non affine (`\ln(x^2)-1` reste `unresolved`),
-`log`, `log10`, `log2` avec c ≠ 0 (refus, comme avant), écriture non simplifiée de ln(1/2). Tests :
+(eˣ + 2) : rien d'exclu. Non couvert : u non affine (`\ln(x^3)-1`, `\ln(x^2+x)-1` restent
+`unresolved` ; `\ln(x^2)-1` exclut ±√e), `log`, `log10`, `log2` quand la borne n'est pas rationnelle
+(`\log x - \frac{1}{2}` reste `unresolved` ; `\log x - 1` exclut 10), écriture non simplifiée de
+ln(1/2). Tests :
 `domain/__tests__/denominateurs-transcendants.test.ts`,
 `analysis/__tests__/continuity-denominateurs-transcendants.test.ts` (discontinuité `infinite` à
 la valeur exacte) ; oracle : `comp-16` (1/(1 − ln x)) n'est plus un refus connu.
@@ -770,8 +772,11 @@ branches sans famille, réunies à la famille par la brique : `(x − 1) cos x =
 S = {1 ; π/2 + kπ}, `x sin x = 0` reste kπ (0 est un kπ). Réunion impossible : la famille seule,
 comme avant. Un quotient dont la famille du numérateur touche les pôles en est privé par la
 différence de la brique (`familyWithoutPoles`, `solve/rational.ts` ; `differencePeriodicFamily`,
-`solve/periodic.ts`) : `sin 2x / sin x = 0` rend π/2 + kπ, `sin 2x / cos x = 0` rend kπ. Différence
-impossible (`sin x / x` : kπ privé de 0 ne s'écrit pas) : `droppedPeriodicSolutions`, comme avant.
+`solve/periodic.ts`) : `sin 2x / sin x = 0` rend π/2 + kπ, `sin 2x / cos x = 0` rend kπ. Famille
+privée d'un membre de bord : rangs restreints (`quotientFamilyOnDomain`, `solve/rational.ts` ;
+`familyOnCuts`, `solve/family-domain.ts`) — `sin x / x = 0` rend kπ, k ∈ ℤ*, `cos x / √x = 0`
+rend π/2 + kπ, k ∈ ℕ. Différence impossible (`sin x / (x(x − π))`) : `droppedPeriodicSolutions`,
+et la console refuse.
 L'affichage (`periodicMembers`, `cli/commands/solve-latex.ts`) écrit les solutions isolées d'abord,
 en ordre croissant, puis les familles ; `displayFamilies` reste prioritaire. Même règle d'écriture
 que le domaine : `sin(x + 2) = 0` rend −2 + kπ, `sin(x + 3) cos(2x + 6) = 0` rend
@@ -802,7 +807,10 @@ après `normalizeExcludedPoints`. Statut `all-real` lu sur le découpage (chaque
 `difference` ne voyant pas « tout ℝ \ {0} ». Contrainte non résolue (`x^5 − x + 1 ≠ 0`) →
 `InequalityNotSolvable` ; exclusion périodique (`\frac{\sin x}{\sin x}`), que le découpage du
 signe lit comme ℝ → statut `partial`, sauf si aucun pôle ne tombe dans le domaine imposé
-(`\tan x \geq 0` sur [-1 ; 1] reste `complete`). La console (avec ou sans `dans`) en hérite. Le pipeline
+(`\tan x \geq 0` sur [-1 ; 1] reste `complete`). La console (avec ou sans `dans`) en hérite ; elle
+résout sur ℝ puis intersecte avec `dans` (`solveInequalityInInterval`, `cli/commands/solve.command.ts`) :
+un statut `partial` sur ℝ y est refusé même sur un intervalle borné (`.résoudre \tan x \geq 0 dans
+[-1;1]` → « Je ne sais pas encore résoudre cette inéquation. »). Le pipeline
 pédagogique du premier degré, dont la conclusion est une forme résolue (`x ≥ 0`), refuse une
 inéquation à valeur interdite (`rejectForbiddenValues`, `pedagogical-solve/_helpers.ts`) ; le
 second degré refuse aussi depuis V48 (`\frac{2x^3}{x}<2` se rédigeait 2x² − 2 < 0 sans exclure 0) :
@@ -919,7 +927,7 @@ cause :
    non résolus, rien ne se conclut. Un contrôle numérique (« finie au membre et de part et
    d'autre ») a été essayé puis retiré : il gardait des membres où f n'est pas définie (0/0 de
    `sin 2x/(sin x·√(2 + sin x))` en π et 2π, `cos x/ln(sin x + 1)` en 3π/2). `2√(sin x)` sur
-   ]0 ; π[ reste donc inconnu ;
+   [0 ; π] a pourtant un signe aujourd'hui (zéros 0 et π, positif entre) ;
 2. **le premier membre de la famille au-delà d'une borne finie compte** (`familyBetweenKnownZeros`,
    `sign/helpers/zeros.ts`) : `ln(2 + sin x)` sur [0 ; +∞[ était « positif » sans aucun zéro (le
    solveur rend −π/2, hors du domaine), au lieu de 0 en 3π/2 ; `cos x/eˣ` sur [0 ; +∞[ se lit
@@ -950,10 +958,12 @@ Reste connu : `ln(2 + sin x)`, `1/(2 + cos x)`, `√(2 + cos x)` sur ℝ sont re
 2 + sin x > 0 non déterminé) ; `1/sin x` sur ℝ a un signe « inconnu » partout (pôles périodiques non
 découpés) ; sur un domaine fourni BRUT qui déborde l'ensemble de définition, le tableau de signes
 ne coupe pas aux valeurs interdites non périodiques (`cos x/ln x` sur [−π ; π] : pas de coupure
-en 1) ni ne retire ce qui sort du domaine (`ln(sin x)` « négatif » sur ]π ; 2π[) — déjà le cas
-sur main, les appelants passent l'ensemble d'étude restreint ; `cos x/(x² + 1)` a des variations non résolues (tan x = −2x/(x² + 1), honnête). Tests :
+en 1) ni ne retire ce qui sort du domaine (`ln(sin x)` « négatif » sur ]π ; 2π[) — les appelants
+passent l'ensemble d'étude restreint ; `cos x/(x² + 1)` a des variations non résolues (tan x = −2x/(x² + 1), honnête). Tests :
 `solve/__tests__/rational.test.ts`, `solve/__tests__/quartic.test.ts`,
 `domain/__tests__/preimage-quartic.test.ts`, `variations/__tests__/periodique-non-borne.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Carte du code
 
@@ -970,13 +980,15 @@ sur main, les appelants passent l'ensemble d'étude restreint ; `cos x/(x² + 1)
 
 `factor.ts` exporte aussi `compareFactors` (l'ordre des facteurs, réutilisé par les stratégies) et
 `primitivePart` (contenu et partie primitive entière). `common-root.ts` exporte aussi
-`integerLinearFactorNode`, le facteur entier `q·x − p` en nœud (`2x - 1`), lu par les éléments
-simples de l'intégration.
+`integerLinearFactorNode`, le facteur entier `q·x − p` en nœud (`2x - 1`), lu par l'intégration
+(éléments simples, dénominateur du second degré, `pedagogical-integration/`) et par
+`pedagogical-limits/`. `MAX_DIVISOR_SEARCH` est exportée de `rational-roots.ts`, les autres bornes
+de `factor.ts` (`MAX_FACTOR_DEGREE` vaut `MAX_POLYNOMIAL_DEGREE` de `polynomial.ts`).
 
-`domain/exact-roots.ts` et `normal/rules/trig-multiple-arcs.ts` importent désormais ces pièces de
-`factor/` : aucune copie n'a été ajoutée. Comportement inchangé (877 tests de `domain/` et de
-`trig-normal-form` verts avant et après ; ancien / nouveau `exactRealRoots` comparés sur 4 000
-polynômes : 0 différence).
+`domain/exact-roots.ts` et `normal/rules/trig-multiple-arcs.ts` importent ces pièces de
+`factor/` : aucune copie.
+
+_Vérifié le 2026-12-08._
 
 ### Le noyau
 
@@ -1017,7 +1029,9 @@ polynomial, plusieurs lettres).
 | `MAX_RADICAND`                 | 10¹⁰   | ℝ seulement : le facteur de degré 2 n'est pas scindé, `complete = false`                             |
 
 Un reste de degré 2 est toujours tranché exactement par Δ (racine carrée entière de Newton),
-même au-delà de ces bornes : `10^{12}x^2-1` → `(10^6x-1)(10^6x+1)`.
+même au-delà de ces bornes : `1000000000000x^2-1` → `(1000000x-1)(1000000x+1)`. (Écrit
+`10^{12}x^2-1`, le coefficient n'est pas lu : un exposant au-delà de `MAX_POLYNOMIAL_DEGREE` rend
+`null`, même sur une base constante.)
 
 **Limites assumées du lot 1** : pas de recherche de facteur de degré 2 dans un reste de degré ≥ 3
 (`x^8-1` → `(x-1)(x+1)(x^6+x^4+x^2+1)`, `x^4+4` reste) ; pas de décomposition sans carré
@@ -1026,6 +1040,8 @@ bicarré `x^4-5x^2+6`, que `domain` sait pourtant résoudre).
 
 Tests : `factor/__tests__/factor-core.test.ts` (panel de l'ADR, ℝ, hors champ, bornes ; chaque
 rendu comparé à l'entrée par `areEquivalent`).
+
+_Vérifié le 2026-12-08._
 
 ### Les stratégies de `factoriser` (lot 2)
 
@@ -1076,13 +1092,16 @@ lettres (`x^2-y^2`, `ax+ay`) : la seule passe de motifs, comme avant. « Factori
 étape de factorisation **et** un résultat qui n'est plus une somme. Aucune stratégie ne conclut
 « ne se factorise pas » : rien ne bouge, sans phrase.
 
-**Limites** : la stratégie 6 ne s'applique qu'à l'expression entière (`2x(x+1)-12` → `2(x(x+1)-6)`,
-pas développé dans la parenthèse) ; un facteur à coefficients non entiers (`x/2 - 1/4`) n'est pas
+**Limites** : la stratégie 6 ne s'applique qu'à l'expression entière (`runFactoriserStrategies`,
+et seulement sur une somme ; `2x(x+1)-12` n'en a pas besoin : le facteur commun rend déjà
+`2(x^2+x-6)`, que Δ finit au lycée en `2(x-2)(x+3)`) ; un facteur à coefficients non entiers (`x/2 - 1/4`) n'est pas
 repris par les stratégies ; une identité ne se lit que sur une partie primitive (`4x^2-16` passe
 d'abord par `4(x^2-4)`).
 
 Tests : `pedagogical-simplify/__tests__/factoriser-strategies.test.ts` (rendu, `areEquivalent` de
 chaque étape avec l'entrée, suite des règles, titres, collège et lycée, atelier).
+
+_Vérifié le 2026-12-08._
 
 ### Les étapes de « développer » (`expand-steps.ts`)
 
@@ -1090,8 +1109,9 @@ chaque étape avec l'entrée, suite des règles, titres, collège et lycée, ate
 montre à un élève les étapes de l'intention `developper` passe par `explainExpansion`
 (`expand-explained.ts`) — le « Comment ? » de `.développer` (atelier), les corrections d'exercices
 générées (`generatedSteps: { kind: 'simplify', intent: 'developper' }`, `correction-generator.ts`)
-et la démo du module (`demo-helpers.ts`, script `pedagogical-simplify-demo`). Son chemin : résultat
-du pipeline (`-(x+1)` écrit `-1(x+1)`, parenthèses de tête retirées) → `orderExpanded` → décimaux
+et la démo du module (`demo-helpers.ts`, script `pedagogical-simplify-demo`). Son chemin : valeurs
+remarquables d'abord, avec leur étape (`generateRemarkableValueSteps` : `(x + cos(π/3))²` se
+développe comme `(x + 1/2)²`) → résultat du pipeline (`-(x+1)` écrit `-1(x+1)`, parenthèses de tête retirées) → `orderExpanded` → décimaux
 (un décimal écrit dans l'expression, ou `decimal: true` pour le mode décimal de l'atelier ; sinon
 des fractions) → `writeExpandSteps` → rendu détaillé et résumé au niveau demandé. Trois issues :
 `expanded` (réponse, étapes ou `null`), `unchanged` (rien à développer), `unfinished` (réponse que
@@ -1118,7 +1138,7 @@ regroupent, « On ordonne les termes » si seul l'ordre change dans une somme de
 module fondu dans la ligne précédente, « On écrit chaque terme avec son coefficient » ou « On
 calcule chaque terme » si un terme change d'écriture. Exposant ≥ 4 : une seule ligne. Une division
 par un nombre se lit comme un facteur `1/n` (« On distribue ½ »). Chaque terme
-est calculé par `expandedForm` (`expand.ts`, le moteur de la réponse) ; chaque image est vérifiée par `areEquivalent` ; jamais deux images
+est calculé par `expandedForm` (`expand.ts`, le moteur de la réponse) ; chaque image est vérifiée par `areEquivalent`, sauf la réponse reçue ; jamais deux images
 identiques de suite ; `format` (les décimaux de l'atelier) s'applique à chaque image, la dernière
 comprise. La version résumée fond chaque ligne à × dans le calcul qui la suit. Ce qui ne se lit pas
 (somme sous une fonction, une racine, dans un exposant ou une fraction à dénominateur littéral ; plus de `MAX_PRODUCTS`
@@ -1135,6 +1155,8 @@ Tests : `pedagogical-simplify/__tests__/expand-steps.test.ts` (équivalence de c
 même rédaction que l'atelier ; repli au mode A), `__tests__/prose-maths-delimitees.test.ts` (titres
 à maths entre `$…$`), `developper-sans-normalize.test.ts` (Q1-Q3 de normalize-usages : fractions,
 division par un nombre, identités).
+
+_Vérifié le 2026-12-08._
 
 ## Les nœuds
 

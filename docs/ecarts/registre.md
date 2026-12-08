@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V269 · L180 · M79 · C65 · D51 · T40 · E101
+Derniers numéros : V269 · L181 · M79 · C66 · D51 · T40 · E101
 
 ## Écarts
 
@@ -592,3 +592,5 @@ Derniers numéros : V269 · L180 · M79 · C65 · D51 · T40 · E101
 - L180 · bug latent · jeux · src/lib/server/riddle-auto-select.ts : la requête de repli sur toute difficulté lit fallbackRiddles sans tester son erreur (la requête principale la teste). Relevé par le lot L97 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C65 · commentaire périmé · mathoux · Commentaires périmés (catégories retirées par l'ADR 0035, fonction renommée) : src/lib/mathoux/collection-logic.ts:302 (recalc_point_state → update_student_point_state) et :614 (« Pas de catégories ») ; src/lib/server/mathoux/collection.ts:11 (« catégorie de chaque modèle ») et :7 (srs_card_stats lue aussi par le prof depuis 20261021173000) ; ChatterieRaces.svelte:6. Relevé par le lot L98 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M79 · code mort · utilitaires · Code mort et restes : validateSearchQuery (src/lib/utils/search.ts:89) et sanitizeSearchQuery (l. 43) jamais importées ; trois fichiers *.woff2.backup dans static/fonts/katex-original/ ; commentaire de dev/cadres/+page.svelte:2 sur MathLive 0.111.1 (dépôt en ^0.111.4). Relevé par le lot L99 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L181 · bug latent · mathAST · La console résout une inéquation sur ℝ puis intersecte avec dans (solveInequalityInInterval, src/lib/mathAST/cli/commands/solve.command.ts:1548-1550) : elle refuse des inéquations que solveInequality résout complete sur un domaine borné (\tan x \geq 0 dans [-1;1] → [0;1]). Aussi : garde de degré de factor/polynomial.ts:224-228 appliquée même sur base constante (10^{12}x^2-1, 2^{20}x^2-1 non lus comme polynômes, factorPolynomial rend null). Relevé par le lot L73 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C66 · commentaire périmé · mathAST · src/lib/mathAST/cli/web/**tests**/messages-francais.test.ts:66 : le commentaire dit « Expected delimiter after \left » absent de la table, alors que cli/web/french-errors.ts:49 le traduit. Relevé par le lot L73 de page-documentation, 2026-12-08 · preuve : à la main · à faire
