@@ -1066,3 +1066,71 @@ test('.ajustement : carrés des écarts, droite à la main, clavier du nuage', a
 	await figure.scrollIntoViewIfNeeded();
 	await fit.line.screenshot({ path: info.outputPath('carres-telephone.png') });
 });
+
+/**
+ * Théorème central limite (PR L3g, phase 0 du lot 3 § 7, Q-L3-7) :
+ * `.échantillons X 1000 30` tire la loi retenue de X ; la courbe N(μ ; σ²/n)
+ * par-dessus l'histogramme (axe « Densité ») ; le curseur n retire les
+ * échantillons (n = 1 : l'exponentielle, très dissymétrique) ; « Revenir »,
+ * « Écrire ».
+ */
+test('.échantillons X : courbe N(μ ; σ²/n), curseur n, Revenir, Écrire', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, '.exponentielle X 0,5');
+	const line = await calc(page, '.échantillons X 1000 30');
+	expect(line.refused).toBe(false);
+	expect(line.text).toContain('μ = E(X) = 2 ; σ ≈ 2 ; 2σ/√n ≈ 0,73');
+	const rects = line.line.locator('rect.stat-rectangle');
+	expect(await rects.count()).toBeGreaterThan(3);
+	await expect(line.line.locator('polyline.stat-densite')).toHaveCount(0);
+
+	// La courbe : l'axe passe en densité
+	const curve = line.line.getByRole('button', { name: 'Courbe N(μ ; σ²/n)' });
+	await curve.click();
+	await expect(curve).toHaveAttribute('aria-pressed', 'true');
+	await expect(line.line.locator('polyline.stat-densite')).toHaveCount(1);
+	await expect(line.line.getByText('Densité', { exact: true })).toBeVisible();
+	await line.line.scrollIntoViewIfNeeded();
+	await line.line.screenshot({ path: info.outputPath('tcl-n30-courbe.png') });
+
+	// Le curseur à n = 1 : l'exponentielle, la phrase suit
+	const thumb = line.line.getByRole('slider', { name: 'Taille n des échantillons' });
+	await thumb.focus();
+	await page.keyboard.press('Home');
+	await expect(thumb).toHaveAttribute('aria-valuetext', 'n = 1');
+	await expect(line.line.locator('[data-moyennes-echantillons] p')).toContainText(
+		/^n = 1 : \d+ échantillons sur 1000/
+	);
+	await line.line.screenshot({ path: info.outputPath('tcl-n1-courbe.png') });
+
+	// n = 100
+	await page.keyboard.press('End');
+	await expect(thumb).toHaveAttribute('aria-valuetext', 'n = 100');
+	await line.line.screenshot({ path: info.outputPath('tcl-n100-courbe.png') });
+
+	// « Écrire » : une nouvelle ligne au n du curseur ; la ligne tapée reste
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await line.line.getByRole('button', { name: 'Écrire' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	await expect(lines.last()).toContainText('.échantillons X 1000 100');
+	expect(line.text).toContain('1000 échantillons de 30 tirages de X');
+
+	// « Revenir » : le n tapé
+	await line.line.getByRole('button', { name: 'Revenir' }).click();
+	await expect(thumb).toHaveAttribute('aria-valuetext', 'n = 30');
+	await expect(line.line.getByRole('button', { name: 'Revenir' })).toHaveCount(0);
+
+	// Les deux listes ont le même curseur
+	await calc(page, 'L = 1 ; 2 ; 3 ; 4 ; 5 ; 6');
+	await calc(page, 'M = 1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6');
+	const die = await calc(page, '.échantillons L M 50 100');
+	await expect(die.line.getByRole('slider', { name: 'Taille n des échantillons' })).toHaveCount(1);
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await line.line.scrollIntoViewIfNeeded();
+	await line.line.screenshot({ path: info.outputPath('tcl-telephone.png') });
+});

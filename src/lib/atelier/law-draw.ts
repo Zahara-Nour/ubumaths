@@ -34,6 +34,8 @@ export interface LawDraw {
 	readonly draw: (random: RandomSource) => number;
 	/** μ = E(X) */
 	readonly mean: number;
+	/** V(X) : la courbe N(μ ; σ²/n) du théorème central limite (L3g) */
+	readonly variance: number;
 	/** Une loi normale : x̄ suit une loi de Student quel que soit n */
 	readonly normal: boolean;
 }
@@ -122,12 +124,12 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 		const draw = windowDraw(mean, Math.sqrt(mean * (1 - p)), 0, n, (k) =>
 			binomialMassFloat(n, p, k)
 		);
-		return draw === null ? tooWide : { draw, mean, normal: false };
+		return draw === null ? tooWide : { draw, mean, variance: mean * (1 - p), normal: false };
 	}
 	if (law.poisson != null) {
 		const lambda = lawNumber(law.poisson.lambda);
 		const draw = windowDraw(lambda, Math.sqrt(lambda), 0, Infinity, (k) => poissonMass(lambda, k));
-		return draw === null ? tooWide : { draw, mean: lambda, normal: false };
+		return draw === null ? tooWide : { draw, mean: lambda, variance: lambda, normal: false };
 	}
 	if (law.geometric !== null) {
 		const p = lawNumber(law.geometric.p);
@@ -139,6 +141,7 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 				return p >= 1 ? 1 : Math.max(1, Math.ceil(Math.log(v) / logQ));
 			},
 			mean: 1 / p,
+			variance: (1 - p) / (p * p),
 			normal: false
 		};
 	}
@@ -147,6 +150,8 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 		return {
 			draw: (random) => Math.min(b, a + Math.floor((b - a + 1) * random())),
 			mean: (a + b) / 2,
+			// Uniforme sur les entiers de a à b : ((b − a + 1)² − 1)/12
+			variance: ((b - a + 1) ** 2 - 1) / 12,
 			normal: false
 		};
 	}
@@ -156,7 +161,12 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 			case 'uniform': {
 				const a = lawNumber(density.a);
 				const b = lawNumber(density.b);
-				return { draw: (random) => a + (b - a) * random(), mean: (a + b) / 2, normal: false };
+				return {
+					draw: (random) => a + (b - a) * random(),
+					mean: (a + b) / 2,
+					variance: (b - a) ** 2 / 12,
+					normal: false
+				};
 			}
 			case 'exponential': {
 				const lambda = lawNumber(density.lambda);
@@ -164,6 +174,7 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 				return {
 					draw: (random) => -Math.log1p(-random()) / lambda + 0,
 					mean: 1 / lambda,
+					variance: 1 / (lambda * lambda),
 					normal: false
 				};
 			}
@@ -177,6 +188,7 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 						return mu + sigma * normalQuantile(u === 0 ? Number.MIN_VALUE : u);
 					},
 					mean: mu,
+					variance: sigma * sigma,
 					normal: true
 				};
 			}
@@ -194,7 +206,9 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 		return `La loi de ${variable} ne se lit pas comme une loi de nombres : on ne peut pas en faire la moyenne.`;
 	}
 	const mean = values.reduce((sum, x, i) => sum + x * masses[i], 0);
-	return { draw: cumulativeDraw(values, masses), mean, normal: false };
+	// Σ p (x − μ)² plutôt que E(X²) − μ² : pas de différence de deux grands nombres
+	const variance = values.reduce((sum, x, i) => sum + masses[i] * (x - mean) ** 2, 0);
+	return { draw: cumulativeDraw(values, masses), mean, variance, normal: false };
 }
 
 /**

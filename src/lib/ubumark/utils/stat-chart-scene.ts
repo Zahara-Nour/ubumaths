@@ -409,6 +409,29 @@ export interface HistogramScene extends SceneCommon {
 	 * densité, et la courbe de la loi superposée — celle du bloc ```loi
 	 */
 	densityCurve?: { points: ScenePoint[]; color: CourbeColor };
+	/**
+	 * Les échantillons de `.échantillons`, à retirer pour un autre n (théorème
+	 * central limite, lois-post-bac L3g), posés par l'Atelier seul
+	 * (`atelier/sample-means.ts`) : jamais par un bloc de document
+	 */
+	samples?: SampleMeansData;
+}
+
+/** Ce qu'il faut pour retirer les échantillons de `.échantillons` à un autre n (L3g) */
+export interface SampleMeansData {
+	/** La loi : deux listes (valeurs telles que lues) ou la loi retenue d'une variable */
+	source:
+		| { kind: 'listes'; values: number[]; probabilities: number[] }
+		| { kind: 'loi'; variable: string; head: string };
+	/** N */
+	sampleCount: number;
+	/** Le n tapé */
+	sampleSize: number;
+	seed: number;
+	/** La ligne sans n (`.échantillons X 1000`) : « Écrire » y ajoute celui du curseur */
+	prefix: string;
+	/** σ > 0 : la courbe N(μ ; σ²/n) a un sens */
+	curve: boolean;
 }
 
 export interface SceneReading {

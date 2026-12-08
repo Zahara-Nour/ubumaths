@@ -356,7 +356,8 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		{
 			french: 'échantillons',
 			section: 'probabilites',
-			description: 'N échantillons de taille n, et l’écart de leur moyenne à μ',
+			description:
+				'N échantillons de taille n (de L avec probabilités M, ou .échantillons X 1000 30 pour la loi retenue de X), et l’écart de leur moyenne à μ',
 			example: '.échantillons L M 50 100',
 			exampleSetup: { L: '1 ; 2 ; 3 ; 4 ; 5 ; 6', M: '1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6' }
 		}
