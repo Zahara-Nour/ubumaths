@@ -1,10 +1,12 @@
 ---
 couvre:
   - 'src/lib/conduite/**'
+verifie: 2026-12-08
 ---
 
 # La conduite d'une ligne (`src/lib/conduite/`)
 
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Chantier `conduite-commune` (2026-12-05). Décision : ADR
 > [0048](../adr/0048-calcul-memoire-outils-trois-etages.md) (calcul, mémoire, outils), dont la
 > conduite est le passage commun du troisième étage. Avant ce chantier, elle vivait dans
@@ -26,8 +28,9 @@ définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur
   restés à leur place : aucun ne dépend de Svelte.
 - `holder.ts` — `CalcHolder`, un type seul : ce que la conduite demande à l'outil (sa mémoire des
   objets, ranger, le réglage du domaine) et ce qu'il peut faire de plus (`screen`, `setPlotted`,
-  `createDerivative`). Sans `screen`, `.tabuler`, `.relever`, `.réciproque` et les commandes de
-  `SCREEN_COMMANDS` répondent « seulement dans l'Atelier ».
+  `createDerivative`). Sans `screen`, `.relever`, `.réciproque` et les commandes de
+  `SCREEN_COMMANDS` répondent « seulement dans l'Atelier » ; `.tabuler` rend le tableau du registre
+  en texte (`tabulationText`).
 - `bare-holder.ts` — `bareHolderOf(memory)` : l'outil sans écran, sur la mémoire nue. `pnpm math`
   et la calculatrice s'en servent.
 

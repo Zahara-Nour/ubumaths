@@ -3,10 +3,12 @@ couvre:
   - 'src/lib/mathAST/cli/core/calculation-context.ts'
   - 'src/lib/mathAST/cli/core/assignment-refusal.ts'
   - 'src/lib/mathAST/cli/web/__tests__/console-session.ts'
+verifie: 2026-12-08
 ---
 
 # Le contexte de calcul : le registre ne retient rien
 
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Chantier `registre-reference`, étape C (PR C1 à C10, close le 2026-12-05 avec la PR C9b).
 > Décisions : ADR [0048](../adr/0048-calcul-memoire-outils-trois-etages.md) (calcul, mémoire,
 > outils), [0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md) (six genres, trois

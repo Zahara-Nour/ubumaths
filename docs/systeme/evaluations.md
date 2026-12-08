@@ -13,6 +13,7 @@ couvre:
   - 'src/lib/types/{evaluation,evaluation-attempt,evaluation-breakdown,duration-signals,test,skills}.ts'
   - src/lib/validation/series-type.ts
   - 'src/lib/utils/{test-launch,test-score,duration-signals}.ts'
+verifie: 2026-12-08
 ---
 
 # Séries, contrôles, observations
@@ -23,6 +24,7 @@ couvre:
 > (Q124-Q129), [skills-referentiel-design.md](../archive/wip/skills-referentiel-design.md) (observations,
 > alors « tâches d'évaluation », observables), [progression-eleve-progress.md](../archive/wip/progression-eleve-progress.md).
 > Ils décrivent l'histoire, pas le code actuel.
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -63,7 +65,7 @@ par les séances dans [srs.md](srs.md).
 | `src/lib/server/evaluation-attempts.ts`           | `startEvaluationAttempt`, `readEvaluationOverview` (page d'attente), `submitEvaluationAttempt`, `readSubmittedCopy` (ADR 0015).                                                                                                                                                                                                                                                                                                                      |
 | `src/lib/server/grading-budget.ts`                | Budget de temps de la correction d'un envoi → [questions.md](questions.md).                                                                                                                                                                                                                                                                                                                                                                          |
 | `src/lib/server/chapter-series.ts`                | Série rattachée à un chapitre de « Mon cours » (forme Flash-cards, Saisie ou Contrôle blanc, sans note), avec son type et le nom de sa notion.                                                                                                                                                                                                                                                                                                       |
-| `src/lib/server/validation/evaluations.ts`        | Zod : `createSeriesSchema`, `evaluationSettingsSchema`, `submitAttemptSchema`, `classIdsFieldSchema`…                                                                                                                                                                                                                                                                                                                                                |
+| `src/lib/server/validation/evaluations.ts`        | Zod : `createSeriesSchema`, `evaluationSettingsSchema`, `submitAttemptSchema`, `assignEvaluationSchema`, `assignTargetsFieldSchema`…                                                                                                                                                                                                                                                                                                                 |
 | `src/lib/server/validation/tests.ts`              | `validateSaveTest` : corps de `POST /api/tests/save` (fin de série, gain du Palotin).                                                                                                                                                                                                                                                                                                                                                                |
 | `src/lib/types/skills.ts`                         | Types famille B : `MathCompetenceCode`, `SubdimensionLetter`, `SkillAttemptCode` (`plus`/`minus`), `isCompetenceObserved` ; aussi `notionLevel` (niveau d'une notion, progression élève).                                                                                                                                                                                                                                                            |
 | `src/lib/server/test-mode.ts`                     | Mode test du prof : `getTeacherTestMode` / `setTeacherTestMode`. Enregistré sur le compte (`user_preferences`) ; l'interrupteur de l'en-tête (`TestModeToggle`) reçoit cette valeur du layout du tableau de bord, jamais du navigateur.                                                                                                                                                                                                              |
@@ -528,7 +530,7 @@ est abandonnée : [ADR 0008](../adr/0008-referentiel-famille-a-abandonne.md).
 PDF parodiques : le prof dépose (PDF seul, 10 Mo, titre, niveaux, thèmes via `resource_tags`) dans le
 bucket public `parody-evaluations` et la table `parody_evaluations`. La page publique
 `/presques-evaluations` est lisible **sans compte** ; elle ne joint pas `profiles` (fermée à `anon` :
-la jointure faisait échouer toute la requête, page vide du 2026-09-05 au 2026-09-15) et **échoue en
+la jointure faisait échouer toute la requête) et **échoue en
 500** plutôt que d'afficher une liste vide. Édition et suppression : propriétaire seulement (RLS +
 vérification explicite).
 
@@ -537,7 +539,7 @@ vérification explicite).
 Un prof `is_test` est toujours en mode test ; un autre bascule `user_preferences.test_mode_enabled`
 par `TestModeToggle` (tableau de bord) → `POST /api/test-mode` → rechargement complet de la page.
 `getTeacherTestMode` filtre ensuite élèves de classe, résultats de contrôle, énigmes, paquets SRS
-assignés (`src/lib/server/students.ts` et cinq pages prof).
+assignés (`src/lib/server/students.ts` et les pages et routes prof qui appellent `getTeacherTestMode`).
 
 ## Invariants
 
@@ -590,7 +592,10 @@ assignés (`src/lib/server/students.ts` et cinq pages prof).
   `acces-evaluation-eleve-archive.test.ts`, `evaluation-archivee-eleve.test.ts`, `series-de-chapitre.test.ts`,
   `presques-evaluations-visiteur.test.ts`, `test-sessions-mode-flash.test.ts`,
   `competence-referentiel.test.ts`, `bilan-controle.test.ts`.
-- **Sans test** : la saisie des observations, le dépôt de presques évaluations, le mode test.
+- La saisie des observations (`save_evaluation_task_grid`) a son test d'intégration
+  (`saisie-observations-reecriture.test.ts`). **Sans test dédié** : le dépôt de presques évaluations
+  (seule la lecture publique est testée) et le basculement du mode test (les tests des pages prof
+  s'en servent comme décor).
 
 ## Décisions (ADR)
 
@@ -619,7 +624,3 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - **Fenêtre de choix du panier** (`TestModeDialog`) : un clic sur une carte lance la série ; seule la
   Course aux nombres affiche d'abord le temps imparti, puis « Commencer le test ». La fenêtre défile
   (`max-h-[90vh]`) : avec quatre cartes, elle dépasse un écran bas.
-
----
-
-Vérifié contre le code le 2026-10-11 ; `GET /api/student/reports` le 2026-10-14 ; `notionLevel` le 2026-10-21 ; séries sans ancienne forme (lot 4a) le 2026-11-04 ; réactions du Palotin dans l'Entraînement le 2026-11-11 ; traces par question et fin de série réduite au gain (PR 4 `formes-de-serie`) le 2026-11-11 ; erreurs d'une question du bilan (`erreurs-frequentes`) le 2026-11-14 ; panneau partagé (PR 2) le 2026-11-14 ; durée sans doute trop courte (`durees-trop-courtes`, PR 1) le 2026-11-14, dans le panier et l'éditeur de série (PR 2) le 2026-11-14 ; durée observée (`durees-ajustees`) le 2026-11-15 ; « Mêmes nombres pour tous » (`memes-nombres`) le 2026-11-19 ; Recommencer de la Course aux nombres le 2026-11-20.
