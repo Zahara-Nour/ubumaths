@@ -19,8 +19,10 @@
  * jamais de phrase sur le monde réel.
  *
  * Le calcul vient de `statistics/hypothesis-tests.ts` (L2a) ; ce module lit la
- * ligne et écrit la réponse. Il ne dessine rien (le dessin du test : L2d) : la
- * réponse est la même dans l'Atelier et dans `pnpm math`.
+ * ligne et écrit la réponse, la même dans l'Atelier et dans `pnpm math`. Le
+ * dessin du test (L2d, `ubumark/utils/test-scene.ts`) l'accompagne : la loi sous
+ * H₀, la valeur observée, la p-valeur et la région de rejet ; seul l'Atelier le
+ * montre.
  *
  * @module atelier/test-command
  */
@@ -45,13 +47,16 @@ import { pairedDifferences, sampleSummary, type SampleSummary } from '#lib/stati
 import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
 import { scientificNumberText, smallProbabilityText } from '#lib/statistics/probability-text.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
+import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { buildTestScene } from '#lib/ubumark/utils/test-scene.ts';
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export type TestCommandResult =
-	{ readonly ok: true; readonly text: string } | { readonly ok: false; readonly message: string };
+	| { readonly ok: true; readonly text: string; readonly chart?: StatChartScene }
+	| { readonly ok: false; readonly message: string };
 
 type Refusal = { readonly ok: false; readonly message: string };
 
@@ -389,14 +394,95 @@ function eventText(alternative: Alternative, variable: string, statistic: string
 	}
 }
 
+/** « N(0 ; 1) », « T(29) », « T(14,6) » : la loi sous H₀, pour le lecteur d'écran */
+function lawName(law: NullLaw): string {
+	if (law.kind === 'normal') return 'N(0 ; 1)';
+	if (law.kind === 'student') return `T(${written(roundNumber(law.df, 1))})`;
+	return `χ²(${written(law.df)})`;
+}
+
+/**
+ * La ligne de « Ouvrir la loi » (Q-L2-6) : la loi sous H₀ et l'événement de la
+ * p-valeur, pour poursuivre avec les poignées du lot 1. ν de Welch à deux
+ * décimales ; une statistique en écriture scientifique : la loi seule.
+ */
+function openLine(law: NullLaw, alternative: Alternative, statistic: string | null): string {
+	const letter = letters(law).variable;
+	const command =
+		law.kind === 'normal'
+			? `.normale ${letter} 0 1`
+			: law.kind === 'student'
+				? `.student ${letter} ${written(roundNumber(law.df, 2))}`
+				: `.khideux ${letter} ${written(law.df)}`;
+	return statistic === null ? command : `${command} ${eventText(alternative, letter, statistic)}`;
+}
+
+/** La réponse entière, bâtie pareil pour tous les tests (D8), et son dessin (L2d) */
+function answerOf(
+	test: WrittenTest,
+	alpha: number | null
+): { readonly text: string; readonly chart?: StatChartScene } {
+	const text = answerText(test, alpha);
+	// Conditions non remplies (proportion) : la p-valeur EXACTE décide ; le dessin
+	// de z montrerait une p-valeur dite peu fiable, il n'est pas fait
+	if (test.exactPValue !== null) return { text };
+	const { result } = test;
+	const letter = letters(result.law);
+	const large = Math.abs(result.statistic) >= LARGE_STATISTIC;
+	const shown = statisticText(result.statistic);
+	let rejection: Parameters<typeof buildTestScene>[0]['rejection'] = null;
+	if (alpha !== null) {
+		const c = criticalValue(result.law, result.alternative, alpha);
+		const bounds =
+			result.alternative === 'two-sided'
+				? [
+						{ x: -c, text: critical(-c) },
+						{ x: c, text: critical(c) }
+					]
+				: [{ x: c, text: critical(c) }];
+		rejection = {
+			bounds,
+			text: `Région de rejet au seuil ${percentText(alpha)} : ${regionText(result, letter.statistic, c)}`
+		};
+	}
+	const chart = buildTestScene({
+		law: result.law,
+		alternative: result.alternative,
+		statistic: result.statistic,
+		observedText: `${letter.statistic} ${shown}`,
+		pText: `p-valeur ${pValueText(result.pValue)}`,
+		rejection,
+		lawName: lawName(result.law),
+		variable: letter.variable,
+		openLine: openLine(result.law, result.alternative, large ? null : shown.slice(2))
+	});
+	return { text, chart };
+}
+
+/** La statistique écrite : `≈ 2,2`, `= 1,6` ; au-delà de 10⁶, en écriture scientifique */
+function statisticText(statistic: number): string {
+	// Au-delà de 10⁶ (s minuscule, revue), en écriture scientifique : jamais « 2,7e+22 »
+	return Math.abs(statistic) >= LARGE_STATISTIC
+		? `≈ ${scientificNumberText(statistic, 'fr')}`
+		: formatApproxValue(statistic, 'fr');
+}
+
+/** `5 %`, `1 %`, `0,5 %` */
+function percentText(alpha: number): string {
+	return `${written(roundNumber(alpha * 100, 6))} %`;
+}
+
+/** `|t| > 2,045`, `z > 1,645`, `t < −1,699` */
+function regionText(result: TestResult, statistic: string, c: number): string {
+	return result.alternative === 'two-sided'
+		? `|${statistic}| > ${critical(c)}`
+		: `${statistic} ${result.alternative === 'greater' ? '>' : '<'} ${critical(c)}`;
+}
+
 /** La réponse entière, bâtie pareil pour tous les tests (D8) */
 function answerText(test: WrittenTest, alpha: number | null): string {
 	const { result } = test;
-	// Au-delà de 10⁶ (s minuscule, revue), en écriture scientifique : jamais « 2,7e+22 »
-	const shownStatistic =
-		Math.abs(result.statistic) >= LARGE_STATISTIC
-			? `≈ ${scientificNumberText(result.statistic, 'fr')}`
-			: formatApproxValue(result.statistic, 'fr');
+	const shownStatistic = statisticText(result.statistic);
 	// Conditions non remplies (Q-L2-3) : la p-valeur EXACTE lit et décide, seule ; celle
 	// de z reste écrite, dite peu fiable (David, 2026-12-07, (b) : une seule décision)
 	const exact = test.exactPValue;
@@ -418,7 +504,7 @@ function answerText(test: WrittenTest, alpha: number | null): string {
 		);
 		return lines.join('\n');
 	}
-	const percent = `${written(roundNumber(alpha * 100, 6))} %`;
+	const percent = percentText(alpha);
 	const rejected = p < alpha;
 	const decision = `on ${rejected ? 'rejette' : 'ne rejette pas'} H₀.`;
 	const comparison = `${comparedPValueText(p, alpha)} ${rejected ? '<' : '⩾'} ${written(alpha)} : au seuil de ${percent}, ${decision}`;
@@ -428,10 +514,7 @@ function answerText(test: WrittenTest, alpha: number | null): string {
 		return lines.join('\n');
 	}
 	const c = criticalValue(result.law, result.alternative, alpha);
-	const region =
-		result.alternative === 'two-sided'
-			? `|${letter.statistic}| > ${critical(c)}`
-			: `${letter.statistic} ${result.alternative === 'greater' ? '>' : '<'} ${critical(c)}`;
+	const region = regionText(result, letter.statistic, c);
 	lines.push(`Région de rejet au seuil ${percent} : ${region}.`, `p ${comparison}`);
 	return lines.join('\n');
 }
@@ -902,5 +985,5 @@ function runTest(
 			break;
 	}
 	if ('ok' in test) return test;
-	return { ok: true, text: answerText(test, alpha) };
+	return { ok: true, ...answerOf(test, alpha) };
 }
