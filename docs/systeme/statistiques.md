@@ -348,7 +348,16 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     X ⩾ `above`, dont `exactBinomialPValue` fait la somme). Fenêtre comme au lot 1 (L1d-bis) :
     E ± 4σ, étendue jusqu'à la valeur observée si le tout tient en 60 bâtons, côtés coupés dits
     sous le dessin ; « Ouvrir la loi » écrit `.binomiale X 20 0,1 P(X ⩾ 3) ; P(X ⩽ 0)`, le morceau
-    de la valeur observée d'abord (la loi ouverte ne colorie que le premier événement). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
+    de la valeur observée d'abord (la loi ouverte ne colorie que le premier événement). **Khi-deux**
+    (PR L2e, `atelier/chi-squared-test.ts`) : `.test adéquation ; O ; 1/4 ; 1/2 ; 1/4` (effectifs
+    observés, une probabilité par classe), `.test adéquation ; L ; X` (les valeurs de L rangées dans
+    celles de la loi retenue de X : tableau, uniforme, binomiale, géométrique, Poisson ; la dernière
+    classe réunit les valeurs d'au-delà de la plus grande observée, « 4 et plus » ; classes de
+    probabilité nulle et non observées retirées), `.test indépendance ; L ; M` (le tableau croisé de
+    `.croiser`, `crossCounts`) ; calcul `goodnessOfFitTest` / `independenceTest` (L2a). Effectif
+    attendu < 5 : le test se fait, l'avertissement en tête nomme les effectifs (Q-L2-4). Sous la
+    réponse, le tableau observé / attendu / contributions, puis le dessin de χ²(ν) ; « Ouvrir la
+    loi » écrit `.khideux K 2 P(K ⩾ 3,04)`. **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
     (`formatSummary` inchangé).

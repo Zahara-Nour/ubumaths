@@ -454,6 +454,16 @@ Worktree `ubumaths-wt-lois-post-bac-l2d-bis`, branche `feat/lois-l2d-bis` (Q-L2d
 - Revue (Sonnet) : aucun bloquant. Corrigés : commentaires de `highlighted` / `mark` (servent aussi au test exact). Laissé : `barsSpec` écrite à la main (aucune spec par défaut exportée, comme `simulation-scene.ts`).
 - Vérifié : tests (région, scène, `.test`), `test:verifs` ordi-chrome (« le test exact d'une proportion »), captures regardées : ordinateur, téléphone 390 px, « Ouvrir la loi ».
 
+## PR L2e — le khi-deux dans `.test` (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l2e`, branche `feat/lois-post-bac-l2e` (phase 0 § 1 et § 4, Q-L2-4).
+
+- `atelier/chi-squared-test.ts` : `.test adéquation ; O ; 1/4 ; 1/2 ; 1/4` (effectifs observés, probabilités en fraction, décimal ou `25 %`, somme 1 à 10⁻⁹), `.test adéquation ; L ; X` (valeurs de L rangées dans la loi retenue de X, lue par `parseStatChartContent('loi', lawOf(X))` : tableau, uniforme, binomiale, géométrique, Poisson ; dernière classe « k et plus » pour une loi qui continue ; loi à densité et somme refusées), `.test indépendance ; L ; M` (`crossCounts`, extrait de `cross.ts`). Le premier `;` oublié (`adéquation O ; …`) se lit pareil.
+- Réponse D8 sans côté dans le titre (le khi-deux est à droite) ; lettres χ² / K ; « Plus grande contribution : … » dans le texte (même texte dans `pnpm math`, sans tableau).
+- Tableau observé / attendu / contributions : `TestOverlay.chiTable`, rendu par `components/atelier/ChiSquaredTable.svelte` avant le dessin ; deux chiffres après la virgule **sans zéros ajoutés** (`25`, `0,08`, comme partout ailleurs) ; astérisque (lu « inférieur à 5 ») ; plus grande contribution en gras.
+- « Tester l'indépendance » sous `.croiser` : `CrossTableScene.independenceLine`, `desk.write`.
+- Vérifié : 21 tests (`test-khi-deux.test.ts`, références mpmath de L2a), `test:verifs` ordi-chrome (13 du chantier), captures regardées : indépendance 2 × 2, adéquation au seuil 5 %, téléphone 390 px. Titre du tableau 2 × 2 coupé en deux : `nowrap`.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -482,3 +492,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2d mergée (#3762) : dessin d'un test sous `.test`, « Ouvrir la loi ».
 - 2026-12-08 : Q-L2d-1 tranchée (David, « je valide ») : bâtons de B(n ; p₀) pour une proportion aux conditions non remplies (L2d-bis, avant L2e).
 - 2026-12-08 : L2d-bis mergée (#3767) : bâtons de B(n ; p₀) sous le test exact, « Ouvrir la loi » binomiale.
+- 2026-12-08 : L2e écrite (khi-deux d'adéquation et d'indépendance, tableau observé / attendu / contributions, « Tester l'indépendance »).

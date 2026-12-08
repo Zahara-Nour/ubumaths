@@ -461,6 +461,11 @@ export interface CrossTableScene extends SceneCommon {
 	columnHeaders: string[];
 	/** Lignes, `Total` comprise : en-tête et cases */
 	rows: { header: string; cells: SceneCell[] }[];
+	/**
+	 * Sous `.croiser L M` dans l'Atelier (lois-post-bac L2e) : la ligne du bouton
+	 * « Tester l'indépendance », `.test indépendance ; L ; M` ; absente ailleurs
+	 */
+	independenceLine?: string;
 }
 
 export interface LawScene extends SceneCommon {
@@ -694,6 +699,39 @@ export interface TestOverlay {
 	rejection: { area: ScenePoint[] | null; bounds: TestMark[]; text: string } | null;
 	/** La ligne qui définit la loi dans l'Atelier (« Ouvrir la loi ») */
 	openLine: string;
+	/** Un test du khi-deux (L2e) : son tableau observé / attendu / contributions ; absent sinon */
+	chiTable?: ChiSquaredTableScene;
+}
+
+/** Une case du tableau d'un khi-deux : observé, attendu sous H₀, contribution (O − E)²/E */
+export interface ChiSquaredCell {
+	observed: string;
+	expected: string;
+	contribution: string;
+	/** La plus grande contribution du tableau (une seule case), en gras */
+	largest: boolean;
+	/** Effectif attendu sous `MIN_EXPECTED_COUNT` : un astérisque */
+	small: boolean;
+}
+
+/**
+ * Le tableau d'un test du khi-deux (lois-post-bac L2e, phase 0 du lot 2 § 4).
+ * Adéquation (`classes`) : une colonne par classe, trois lignes (observé,
+ * attendu, contribution). Indépendance (`croise`) : le tableau croisé, les trois
+ * nombres dans chaque case.
+ */
+export interface ChiSquaredTableScene {
+	layout: 'classes' | 'croise';
+	/** `L \\ M` pour un tableau croisé ; null pour l'adéquation */
+	corner: string | null;
+	columnHeaders: string[];
+	/** Les modalités de la première liste (indépendance) ; vide pour l'adéquation */
+	rowHeaders: string[];
+	/** Une ligne par modalité (indépendance) ; une seule ligne (adéquation) */
+	cells: ChiSquaredCell[][];
+	/** Ce que disent les cases (indépendance) ; la note de l'astérisque ; null sans elle */
+	legend: string | null;
+	note: string | null;
 }
 
 /**

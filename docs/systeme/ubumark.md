@@ -1354,8 +1354,15 @@ Danse = 7            ```                                     ```
   (PR L2d-bis) : `buildExactBinomialTestScene` rend une scène `barres` (`probabilityBars`) avec
   `test` (`BarTestOverlay` : `pText`, `note`, `openLine`) ; les bâtons de la p-valeur exacte
   `highlighted`, les autres gris, `mark` sur la valeur observée ; `StatChart` ajoute la légende et
-  la mention des valeurs coupées —
-  `src/lib/ubumark/utils/__tests__/test-scene.test.ts`, `e2e/verifs/lois-post-bac.spec.ts`.
+  la mention des valeurs coupées. Khi-deux (PR L2e) : `TestOverlay.chiTable`
+  (`ChiSquaredTableScene`, `ChiSquaredCell`) porte le tableau observé / attendu / contributions,
+  `layout` `classes` (adéquation : une colonne par classe) ou `croise` (indépendance : les trois
+  nombres empilés dans chaque case), `largest` en gras, `small` (attendu < 5) d'un astérisque ;
+  `CalculView` le rend (`components/atelier/ChiSquaredTable.svelte`) avant le dessin de χ²(ν).
+  `CrossTableScene.independenceLine` (posée par `.croiser` dans l'Atelier, jamais par un bloc) :
+  `CalculView` ajoute « Tester l'indépendance » (`desk.write`) —
+  `src/lib/ubumark/utils/__tests__/test-scene.test.ts`, `src/lib/atelier/__tests__/test-khi-deux.test.ts`,
+  `e2e/verifs/lois-post-bac.spec.ts`.
 - ` ```loi ` dans l'Atelier : une loi qui **suit le curseur** de ses paramètres (PR L1h,
   2026-12-07, phase 0 § 6h). Deux champs posés par le code, jamais par l'écriture du bloc :
   `LawData.frame` (le cadre imposé : la densité refaite sur lui, `densityChart` ; le haut des
