@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V263 · L171 · M71 · C59 · D47 · T40 · E101
+Derniers numéros : V263 · L171 · M72 · C59 · D47 · T40 · E101
 
 ## Écarts
 
@@ -559,3 +559,4 @@ Derniers numéros : V263 · L171 · M71 · C59 · D47 · T40 · E101
 - L169 · bug latent · ubumark · src/lib/ubumark/parser/python-a-ecrire-parser.ts:161 (callsFunction) accepte un essai à argument nommé (seuil(A=100)), que argumentsTuple (questions/python/judge-python-case.ts:97) transforme en (A=100,), du Python invalide : la faute de l'auteur n'apparaît qu'à l'exécution chez l'élève. Relevé par le lot L63 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L170 · bug latent · mathAST · src/lib/mathAST/eval/exact-value.ts : le filtre Q22 (l. 117-118) écarte toute candidate avec un décimal, donc la garde « un décimal écrit reste, ln(0,1) » (l. 349) ne sert jamais : ln(0,1) s'affiche −ln 2 − ln 5. Aucun test ne fixe ce cas. Relevé par le lot L71 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L171 · bug latent · mathAST · isNumberOrNumberFractionLatex (src/lib/mathAST/cosmetic-transforms.ts:1360) accepte 6\div2 et 6/2 (pas de contrôle displayStyle === 'fraction'), contre son commentaire et contrairement à isQuantityValueLatex ; il sert aux cases « la règle suffit » (un calcul non effectué pourrait passer). Aussi : parseLatex('\cos(60°)') ne lit pas l'angle en degrés, reduire/auto ne calculent pas la valeur remarquable (le registre convertit avant ; peut-être voulu). Relevé par le lot L71 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M72 · code mort · python · Tests en double : src/lib/typst/generators/notebook-generator.test.ts et generators/**tests**/notebook-generator.test.ts ; src/lib/typst/notebook-pdf.test.ts et **tests**/notebook-pdf.test.ts. LoopIndicator.svelte rendu par DebugPanel.svelte:132 alors que loops reste toujours vide (pyodide.worker.ts ~l. 1057, 1101). src/lib/server/notebook-template-gallery.ts non appliqué par GET /api/python-notebook-templates (seule la page de galerie filtre par rôle). Relevé par le lot L76 de page-documentation, 2026-12-08 · preuve : à la main · à faire
