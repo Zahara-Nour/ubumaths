@@ -1648,8 +1648,8 @@ un point ; sans point en écriture mathématique, voir « Réglages et écriture
 `definition`, `calcul`, `commande` ou `refus`.
 
 **La ligne d'une définition dit ce que dit la carte** (`definitionText`, `desk.svelte.ts`,
-décision de David du 2026-10-13) : « « f » est dans tes objets. » seulement si la carte n'a pas
-de message ; en erreur, « « h » est dans tes objets, mais elle est en erreur : » + le message de la
+décision de David du 2026-10-13) : « f est correctement défini. » (le nom coloré par la console)
+seulement si la carte n'a pas de message ; en erreur, « « h » est dans tes objets, mais elle est en erreur : » + le message de la
 carte, et la ligne est en échec (`failed`) ; en attente, « « p » est dans tes objets, en attente
 de « q », qui n'est pas encore défini. », sans échec. Au rejeu, une définition en échec n'arrête
 pas (un export d'avant la disait réussie).
@@ -1662,7 +1662,7 @@ Une seule garde pour **toute commande** (sauf les simulations, qui lisent des no
 (2026-12-02), la mémoire range la phrase du refus dans le contexte de calcul (`refused`, fabriqué
 par `refusedOf`, `engine.ts`) et c'est le REGISTRE qui refuse (`refusedObjectIn`,
 `mathAST/cli/core/context-arguments.ts` ; `withContextCalls` sur une ligne) — `pnpm math` dit
-donc la même phrase (avant : `brokenObjectRefusal`, dans `calcul.ts`). Deux refus :
+donc la même phrase. Deux refus :
 
 - la **ligne de l'objet** est fautive (illisible, circulaire, fonction citée comme un nombre :
   `Atelier.isMiswritten`) → _« f » est mal définie (sa ligne est en erreur) : corrige sa
@@ -1688,10 +1688,11 @@ une ligne de calcul rendait `l n x`, `.évaluer ln x en x=1` réclamait « les v
 `bareFunctionRefusal` (`variable-argument.ts`, même motif `BARE_FUNCTION` que
 `bareFunctionName`) rend un refus qui CITE le fragment tapé et propose la forme parenthésée :
 « « ln 2x » : écris ln(2x) avec des parenthèses. » ; l'argument est cité tel quel (`sin π` → `sin(π)`, `ln |x|` → `ln(|x|)`, `ln -x` → `ln(-x)`) et, sans argument lisible (`ln + 1`), la forme est `ln(…)`.
-Trois appels : `computeInput` (ligne de calcul ET définition `f(x) = ln x`, refusée avant
-qu'aucun objet ne soit créé), `runCommand` sur l'argument de toute commande sauf les simulations
+Cinq appels : `computeInput` (ligne de calcul ET définition `f(x) = ln x`, refusée avant
+qu'aucun objet ne soit créé), `runEngineCommand` sur l'argument de toute commande sauf les simulations
 (qui lisent des noms de listes) — il devance donc les refus `bareFunctionName` des commandes du CLI
-et de `.limite` —, et `parseDefinition` (la carte : un `ln x` sans antislash venu de MathLive).
+et de `.limite` —, `parseDefinition` et `parseCurve` (`parse.ts`, la carte : un `ln x` sans antislash
+venu de MathLive) et `surveyCommand` (`.relever`, sur chacune de ses expressions).
 Une liste `L = sin; cos; ln` n'est pas concernée, ni sur la ligne ni sur la carte (`isSemicolonList`). `ln\left(x\right)`, ce qu'écrit MathLive pour `ln` tapé lettre à lettre puis une parenthèse, se lit ln(x) : `withLatexFunctionNames` (`parse.ts`) ajoute l'antislash devant `sin`, `cos`, `tan`, `ln`, `log`, `exp`, `sqrt` suivis de `\left(`, sur la ligne et sur la carte. Refusé même si les lettres sont posées (`l = 2` puis `ln x`) : c'est presque toujours une erreur.
 **Fonction usuelle COLLÉE à son argument : refusée aussi** (décision de David, 2026-10-14).
 `lnx`, `sinx` (s·i·n·x, i pris pour l'imaginaire), `cosx`, `expx`, `sqrtx`, `logx`, `ln2`,
@@ -1751,7 +1752,7 @@ l'habille, il ne la remplace pas : `.dériver` et « Dériver » affichent la r�
 `src/lib/atelier/__tests__/deriver-registre.test.ts`, PR 1, 2026-11-03). Le contrat est le corpus
 `tests/fixtures/mathast/registre-corpus.ts`, joué contre le registre et contre la ligne affichée
 par l'Atelier (`src/lib/mathAST/cli/__tests__/registre-corpus/`, `src/lib/atelier/__tests__/registre-corpus.test.ts`) ;
-les écarts d'aujourd'hui sont listés dans `connues-fausses.ts` et se retirent au fil du chantier.
+les écarts connus qui restent sont listés dans `connues-fausses.ts` (la CI échoue si l'un d'eux change de réponse).
 
 Chemin d'une commande dans `runCommand` (`conduite/line.ts`), dans cet ordre :
 
@@ -1889,7 +1890,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > — la relation (noms déjà remplacés), le premier rang et le premier terme de chaque
 > récurrence, ou la phrase de sa carte quand elle attend une valeur (`waiting` : « En attente de
 > « b »… ») — et `firstRanks`, le premier rang des suites explicites qui ne commencent pas à 0.
-> `recurrenceTermsIn` (une lecture par motif dans le texte) a quitté `calcul.ts` : un terme dans
+> Un terme dans
 > un terme se calcule (`u(u(1))`), les refus de rang sont ceux du registre (« Le rang de u doit
 > être un entier positif… », « u(3) n'existe pas : la suite commence au rang 5. », « limité aux
 > 1000 premiers termes »), montrés en refus (`INPUT_REFUSED` est dans `STUDENT_FACING_ERRORS`).
@@ -1902,7 +1903,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > `evaluatedTermLine`). Tests : `suites-dans-le-contexte.test.ts`.
 >
 > **Lot d'écarts `atelier-suites` (2026-12-04)**. Une suite explicite part du premier rang où
-> son terme existe (`s(n) = 1/n` → rang 1, `firstRankOf` dans `build` d'`object-memory.ts`) ;
+> son terme existe (`s(n) = 1/n` → rang 1, `firstRankOf` par `#firstExistingRank`, `object-memory.ts`) ;
 > sa formule changée : un rang trouvé tout seul suit la nouvelle formule (`1/n` retapé en `2n+1`
 > repart de 0), un rang réglé sur la carte ne descend pas mais remonte s'il le faut (V167,
 > `#keptFirstIndex`). La carte refuse un rang sous ce premier terme (`setSequence`), et une suite
@@ -2076,8 +2077,8 @@ fractions », 2026-10-12) :
   s'ajoutent, sans compensation : le moteur calcule chaque puissance avant de simplifier ; base
   irrationnelle — racines et nombres — par sa « hauteur », à un facteur 2
   près) ne sert qu'à ne pas figer la page : au-delà de **20 000 caractères prévus**, rien n'est
-  calculé (`\sqrt{2}^{40000000}` et `2^{2^{100}}` répondent « Valeur hors d'échelle » au lieu de
-  bloquer 2,5 s). Exception : un **produit ou quotient de puissances** de bases rationnelles
+  calculé (`\sqrt{2}^{40000000}` et `2^{2^{100}}` gardent leur écriture, avec la note « Valeur exacte
+  trop longue (environ N chiffres)… » dont N est la taille prévue, au lieu de bloquer 2,5 s). Exception : un **produit ou quotient de puissances** de bases rationnelles
   courtes se calcule sur ses facteurs premiers compensés (`productValue`), sans les puissances
   intermédiaires — `10^{60000}/10^{59990}` répond 10¹⁰, et
   `(1+1/100000)^{100000}×(1+1/100000)^{-100000}` répond 1 au lieu de bloquer 305 s ; Avant, `(1+1/10000)^10000` prenait 13 s pour afficher 80 003 caractères, et
@@ -2150,7 +2151,7 @@ s'affiche `\text{vrai}` / `\text{faux}` comme toute comparaison (`booleanResult`
 Une comparaison que le calcul ne tranche pas (`2 \approx 2`) est un **refus** de l'atelier (code
 `RELATION_UNDECIDABLE`, dans `STUDENT_FACING_ERRORS`) : « Relation « ≈ » non évaluable : seules
 = ≠ < > ≤ ≥ se tranchent » (décision C du lot 2 du registre ; avant, une ligne « Erreur de calcul »).
-Limite connue : `2 ≈ 2` avec le caractère `≈` se lit mal (« Nombre « 2 » écrit après un facteur »).
+Limite connue : `2 ≈ 2` avec le caractère `≈` se lit mal (« Nombre « 2 » écrit après un facteur ») (non vérifié le 2026-12-08).
 
 **Complétion des fonctions et des lettres grecques** (PR 3, `src/lib/atelier/completion.ts`) :
 règle unique — la liste s'ouvre quand le mot qui finit au CURSEUR (lettres seulement, curseur relu
@@ -2169,6 +2170,8 @@ liste : Statistiques, diagrammes, nuage, ajustement, loi — par liste partenair
 un sens pour le type mais pas pour cet objet reste **visible, désactivée, avec sa raison**
 (`disabledReason`). Le clic passe par `CalcDesk.runFromPanel` : il **écrit une ligne dans la
 console sans l'ouvrir ni changer de vue** et crée **une carte par objet créé** (G7).
+
+_Vérifié le 2026-12-08._
 
 ### La console déroulante
 
