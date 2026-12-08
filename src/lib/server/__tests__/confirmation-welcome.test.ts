@@ -2,7 +2,8 @@
  * Message de bienvenue après la confirmation de l'adresse (chantier `confirmation-arrivee`).
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
+import { createWriteVerdictSupabase } from '#tests/helpers/write-verdict-supabase.ts';
 import { welcomeMessage, fetchWelcomeMessage } from '../confirmation-welcome';
 
 describe('welcomeMessage', () => {
@@ -24,10 +25,8 @@ describe('welcomeMessage', () => {
 });
 
 function fakeClient(result: { data: unknown; error: unknown }) {
-	const chain: Record<string, unknown> = {};
-	for (const m of ['select', 'eq', 'order']) chain[m] = vi.fn(() => chain);
-	chain.then = (resolve: (v: unknown) => unknown) => Promise.resolve(result).then(resolve);
-	return { client: { from: vi.fn(() => chain) }, chain };
+	const { client, chains } = createWriteVerdictSupabase({ class_members: { awaited: result } });
+	return { client, chain: chains.class_members };
 }
 
 describe('fetchWelcomeMessage', () => {
