@@ -1,17 +1,45 @@
 <!--
 @component
-Une doc rendue : titre, code décrit (replié), sommaire (replié), texte. Le HTML vient
-de `parseMarkdown` (docs du dépôt, admin seulement).
+Une doc rendue : titre, date de revérification, code décrit (replié), sommaire (replié), texte.
+Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement).
 -->
 <script lang="ts">
 	import type { ParsedDocument } from '#lib/server/markdown-parser.ts';
 
-	let { doc }: { doc: ParsedDocument } = $props();
+	// Constantes
+
+	const DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC'
+	});
+
+	// Variables
+
+	let { doc, verifiedOn = null }: { doc: ParsedDocument; verifiedOn?: string | null } = $props();
 
 	const couvre = $derived(doc.frontmatter.couvre);
+	const verifiedLabel = $derived(formatDate(verifiedOn));
+
+	// Functions
+
+	/** `2026-12-08` → « 8 décembre 2026 » ; une date illisible n'est pas affichée. */
+	function formatDate(date: string | null): string | null {
+		const parts = date?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+		if (!parts) return null;
+		const parsed = new Date(Date.UTC(+parts[1], +parts[2] - 1, +parts[3]));
+		// `2026-13-45` déborde sur un autre mois : illisible
+		if (parsed.getUTCMonth() !== +parts[2] - 1 || parsed.getUTCDate() !== +parts[3]) return null;
+		return DATE_FORMAT.format(parsed);
+	}
 </script>
 
 <h1 class="text-3xl font-bold">{doc.title}</h1>
+
+{#if verifiedLabel}
+	<p class="mt-2 text-sm text-muted-foreground">Revérifiée contre le code le {verifiedLabel}</p>
+{/if}
 
 {#if couvre.length > 0}
 	<details class="mt-3 text-sm text-muted-foreground">

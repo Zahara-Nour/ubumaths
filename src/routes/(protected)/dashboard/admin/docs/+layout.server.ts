@@ -2,7 +2,7 @@ import type { LayoutServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
-import { filterDocCategories, scanDocumentation } from '#lib/server/docs-scanner.ts';
+import { docCategories, filterDocCategories } from '#lib/server/docs-scanner.ts';
 
 // Constantes
 
@@ -20,7 +20,7 @@ export const load: LayoutServerLoad = async ({ locals, url }) => {
 	const searchQuery = parsed.data || null;
 
 	return {
-		categories: filterDocCategories(await scanDocumentation(), searchQuery),
+		categories: filterDocCategories(docCategories(), searchQuery),
 		searchQuery
 	};
 };

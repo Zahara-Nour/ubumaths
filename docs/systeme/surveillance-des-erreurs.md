@@ -10,7 +10,9 @@ couvre:
   - 'src/lib/server/web-vitals/**'
   - src/lib/stores/bugReportsConfig.svelte.ts
   - src/lib/types/bug-reports.ts
-  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,docs-scanner,markdown-parser,search}.ts'
+  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,docs-scanner,doc-index,markdown-parser,search}.ts'
+  - 'scripts/docs-index/**'
+  - src/virtual-docs-index.d.ts
   - 'src/lib/server/validation/{errors,bug-reports,health,search}.ts'
   - 'src/lib/server/openapi/**'
   - 'src/routes/(protected)/dev/api/**'
@@ -314,19 +316,25 @@ _Vérifié le 2026-12-08._
 - `/dashboard/admin/docs` (accueil : la carte `docs/README.md`) et `/dashboard/admin/docs/[...path]`
   (une doc, le README d'un dossier, ou la liste d'un dossier qui n'en a pas : `resolveDocPath`) ;
   la recherche et la navigation sont dans le `+layout` commun, le texte dans `DocArticle.svelte`.
-  Les `.md` de `docs/` sont embarqués dans le code serveur (`import.meta.glob`, chargés à la
-  demande, `src/lib/server/docs-scanner.ts` ; la navigation est lue une fois par serveur). Jamais de lecture sur le disque : un chemin
+  **Docs publiées** (`src/lib/server/doc-index.ts`) : la carte, `systeme/`, `pratiques/` et `adr/` ;
+  une doc de `systeme/` ou de `pratiques/` seulement si elle porte `verifie:` (revérifiée contre le
+  code, date affichée sous le titre : « Revérifiée contre le code le … ») ; les ADR toutes. `wip/`,
+  les archives, le lore, le registre des écarts, `ref/` et les transcriptions restent dans le dépôt.
+  Le plugin Vite `scripts/docs-index/plugin.ts` lit `docs/` au build et produit
+  `virtual:docs-index` : l'index (chemin, titre, date) et un `import()` (`?raw`) par doc publiée ;
+  seules celles-ci partent dans la fonction serveur, et les titres ne sont plus lus à chaque visite
+  (serveur de dev : un `.md` changé invalide le module). Jamais de lecture sur le disque : un chemin
   `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
-  Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seuls les fichiers embarqués se
-  lisent : un chemin qui sort de `docs/` (`..`) ne lit rien (404). Rubriques = dossiers de `docs/`,
-  dans l'ordre systeme, pratiques, adr, wip, archive, puis les autres. La recherche (`?q=`, Zod,
-  100 caractères au plus) garde les docs dont le titre ou le chemin contient le texte, sans tenir
-  compte des accents (`filterDocCategories`).
+  Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seules les docs publiées se lisent
+  (`readDocFile`) : une autre adresse, ou un chemin qui sort de `docs/` (`..`), répond 404.
+  Rubriques = dossiers publiés, dans l'ordre systeme, pratiques, adr (`docCategories`). La recherche
+  (`?q=`, Zod, 100 caractères au plus) garde les docs dont le titre ou le chemin contient le texte,
+  sans tenir compte des accents (`filterDocCategories`).
 - Rendu (`src/lib/server/markdown-parser.ts`, `parseMarkdown`, une instance de `marked` par doc) :
   l'en-tête YAML est retiré du texte et rendu à part (« Code décrit », replié, par `DocArticle.svelte`) ; un retour à la
   ligne ne coupe pas le paragraphe (`breaks: false`, les docs sont coupées par prettier) ; les
-  liens se résolvent depuis le dossier de la doc lue (`resolveDocHref`), comme sur GitHub, et un
-  fichier hors de `docs/` s'ouvre sur GitHub ; les ancres des titres sont celles de GitHub
+  liens se résolvent depuis le dossier de la doc lue (`resolveDocHref`), comme sur GitHub ; un
+  fichier hors de `docs/`, ou une doc (un dossier) non publiée, s'ouvre sur GitHub ; les ancres des titres sont celles de GitHub
   (`githubSlug`, accents gardés) ; le code est coloré par highlight.js côté serveur, sa feuille
   de style est importée par le layout (plus de CDN, refusé par la CSP).
   Limites : les images (`![…](…)`) et les liens HTML bruts (`<a href>`) ne sont pas résolus
@@ -499,7 +507,9 @@ _Vérifié le 2026-12-08._
   le même compte ; une navigation est retenue sans ses paramètres.
 
 - `src/lib/server/__tests__/docs-scanner.test.ts` : ordre et noms des rubriques de la doc
-  admin, filtre de la recherche (V116).
+  admin, filtre de la recherche (V116), lecture des seules docs publiées ;
+  `src/lib/server/__tests__/doc-index.test.ts` : quelles docs sont publiées (`verifie:`), titres,
+  index réel de `virtual:docs-index`.
 
 - Autres tests des mesures : `src/lib/utils/__tests__/{web-vitals-mesures,web-vitals-visibilite,inp-tracker,errorMonitoring-web-vitals.svelte}.test.ts`,
   `src/lib/server/web-vitals/__tests__/{reception,releve}.test.ts`,

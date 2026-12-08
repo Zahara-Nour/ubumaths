@@ -30,7 +30,7 @@
 <BackLink href={DOCS_BASE_URL} label="Retour à la documentation" class="mb-4" />
 
 {#if data.kind === 'doc'}
-	<DocArticle doc={data.doc} />
+	<DocArticle doc={data.doc} verifiedOn={data.verifiedOn} />
 {:else}
 	<h1 class="text-3xl font-bold">{data.dir}/</h1>
 	<ul class="mt-6 space-y-1">

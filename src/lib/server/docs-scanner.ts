@@ -1,6 +1,6 @@
 import { posix } from 'node:path';
-import { splitFrontmatter } from './markdown-parser.ts';
-import { createServerLogger } from '#lib/utils/logger.ts';
+import { DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
+import type { DocIndexEntry } from './doc-index.ts';
 
 // Types
 
@@ -23,39 +23,24 @@ export type ResolvedDocPath =
 
 // Constantes
 
-const logger = createServerLogger('server/docs-scanner');
-
-/** Navigation déjà lue (`scanDocumentation`). */
-let scanned: Promise<DocCategory[]> | null = null;
-
 /**
- * Les `.md` de `docs/`, embarqués dans le code serveur et chargés à la demande.
- * Pas de lecture sur le disque : un chemin `join(process.cwd(), 'docs')` faisait
- * embarquer TOUT `docs/` dans la fonction Vercel (images, JSON, scripts : ~135 Mo
- * inutiles), qui a dépassé 250 Mo à la v0.133.0 (2026-12-08).
+ * Les docs publiées (chemins sous `docs/` : `systeme/atelier.md`), lues au build par
+ * `scripts/docs-index/plugin.ts` : la carte, `systeme/`, `pratiques/` (revérifiées) et `adr/`.
+ * Pas de lecture sur le disque : un chemin `join(process.cwd(), 'docs')` faisait embarquer
+ * TOUT `docs/` dans la fonction Vercel (> 250 Mo à la v0.133.0, 2026-12-08).
  */
-const DOC_FILES = import.meta.glob<string>('/docs/**/*.md', {
-	query: '?raw',
-	import: 'default'
-});
+export const PUBLISHED_DOCS: ReadonlySet<string> = new Set(DOC_INDEX.map((entry) => entry.key));
 
-const DOCS_PREFIX = '/docs/';
-
-/** Les `.md` embarqués, en chemins sous `docs/` (`systeme/atelier.md`). */
-export const DOC_KEYS: readonly string[] = Object.keys(DOC_FILES).map((key) =>
-	key.slice(DOCS_PREFIX.length)
+/** Date de revérification de chaque doc publiée qui en porte une. */
+const VERIFIED_ON: ReadonlyMap<string, string> = new Map(
+	DOC_INDEX.flatMap((entry) => (entry.verifie ? [[entry.key, entry.verifie] as const] : []))
 );
 
-/**
- * Rubriques connues : les dossiers de `docs/` (README de `docs/`), dans
- * l'ordre de la barre de navigation. Un autre dossier vient après, sous son nom.
- */
+/** Rubriques : les dossiers embarqués de `docs/`, dans l'ordre de la barre de navigation. */
 const CATEGORY_CONFIG: Record<string, { name: string; icon: string; order: number }> = {
 	systeme: { name: 'Système', icon: '🏗️', order: 1 },
 	pratiques: { name: 'Pratiques', icon: '🛠️', order: 2 },
-	adr: { name: 'Décisions (ADR)', icon: '📜', order: 3 },
-	wip: { name: 'Chantiers en cours', icon: '🚧', order: 4 },
-	archive: { name: 'Archives', icon: '📦', order: 5 }
+	adr: { name: 'Décisions (ADR)', icon: '📜', order: 3 }
 };
 
 const DEFAULT_CATEGORY_ORDER = 99;
@@ -63,13 +48,17 @@ const DEFAULT_CATEGORY_ORDER = 99;
 // Functions
 
 /**
- * Le texte d'un `.md` de `docs/` (`systeme/atelier.md`, `README.md`), ou `null`.
- * Seuls les fichiers embarqués se lisent : un chemin avec `..` n'en est pas un
- * (finding M7, lecture hors de `docs/`).
+ * Le texte d'une doc publiée (`systeme/atelier.md`, `README.md`), ou `null`. Seules les docs
+ * publiées se lisent : un chemin avec `..` n'en est pas une (finding M7, lecture hors de `docs/`).
  */
 export async function readDocFile(relativePath: string): Promise<string | null> {
-	const load = DOC_FILES[DOCS_PREFIX + relativePath];
+	const load = Object.hasOwn(DOC_LOADERS, relativePath) ? DOC_LOADERS[relativePath] : undefined;
 	return load === undefined ? null : await load();
+}
+
+/** Date de revérification d'une doc publiée (`2026-12-08`), ou `null` (carte, ADR). */
+export function docVerifiedOn(relativePath: string): string | null {
+	return VERIFIED_ON.get(relativePath) ?? null;
 }
 
 /**
@@ -133,33 +122,17 @@ export function filterDocCategories(
 }
 
 /**
- * Les docs embarquées, rangées par rubrique (premier dossier de `docs/`). Elles ne
- * changent pas pendant la vie du serveur : lues une fois, gardées en mémoire.
+ * Les docs publiées `index`, rangées par rubrique (premier dossier de `docs/`). La carte,
+ * à la racine, n'est dans aucune rubrique : elle est l'accueil de la page.
  */
-export function scanDocumentation(): Promise<DocCategory[]> {
-	scanned ??= scanAllDocs().catch((error: unknown) => {
-		scanned = null;
-		throw error;
-	});
-	return scanned;
-}
-
-async function scanAllDocs(): Promise<DocCategory[]> {
+export function docCategories(index: readonly DocIndexEntry[] = DOC_INDEX): DocCategory[] {
 	const byCategory = new Map<string, DocEntry[]>();
-
-	for (const key of DOC_KEYS) {
+	for (const { key, title } of index) {
 		const [categoryName, ...rest] = key.split('/');
-		// Les fichiers à la racine de `docs/` (README.md) ne sont dans aucune rubrique.
 		if (rest.length === 0) continue;
-		const docPath = rest.join('/');
-		try {
-			const content = await DOC_FILES[DOCS_PREFIX + key]();
-			const docs = byCategory.get(categoryName) ?? [];
-			docs.push({ path: docPath, title: docTitle(content, docPath) });
-			byCategory.set(categoryName, docs);
-		} catch (error) {
-			logger.error(`Error reading ${key}:`, error);
-		}
+		const docs = byCategory.get(categoryName) ?? [];
+		docs.push({ path: rest.join('/'), title });
+		byCategory.set(categoryName, docs);
 	}
 
 	const categories = [...byCategory].map(([categoryName, docs]) => ({
@@ -185,11 +158,4 @@ function sortDocs(docs: DocEntry[]): DocEntry[] {
 
 		return a.title.localeCompare(b.title);
 	});
-}
-
-/** Titre d'une doc : son premier titre de niveau 1, sinon le nom du fichier. */
-function docTitle(content: string, path: string): string {
-	const h1 = splitFrontmatter(content).body.match(/^#\s+(.+)$/m);
-	const title = h1?.[1].replace(/\p{Extended_Pictographic}/gu, '').trim();
-	return title || posix.basename(path, '.md');
 }
