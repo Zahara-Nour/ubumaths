@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3a revue, PR ouverte._
+_Mis à jour le 2026-12-08, après #3775 (L3a mergée)._
 
-- **État** : lot 1 complet (#3748). **Lot 2 complet** : L2a à L2h mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772, #3773, #3774). Choix de L2g et L2h validés par David (« je suis tes recos »).
-- **Prochaine action** : PR L3a ouverte (`gh pr list --search head:feat/lois-post-bac-l3a`) : CI puis `pnpm pr:merger`, « Reprendre ici » mis à jour sur `main`. Ensuite L3b (`.classes` et histogramme réglable). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (« je suis tes recos », Q-L3-1 à Q-L3-9) ; L3a mergée (#3775 : mode, deux moitiés, coefficient de variation, covariance).
+- **Prochaine action** : L3b — `.classes` et histogramme réglable (phase 0 du lot 3 § 3, Q-L3-1 (a)), worktree `ubumaths-wt-lois-post-bac-l3b`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM).
-- **Worktree / branche** : `../ubumaths-wt-lois-post-bac-l3a`, `feat/lois-post-bac-l3a`.
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -541,3 +541,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2h mergée (#3774) (cent intervalles, « Retirer ») ; lot 2 complet. **Tranché (David, « je suis tes recos »)** : choix de L2g (bornes vers l'extérieur, f = 0 ou 1 refusés) et de L2h (conditions sur la vraie valeur, n ⩾ 30 hors loi normale, n ⩽ 1000, « Retirer » = nouvelle ligne).
 - 2026-12-08 : phase 0 du lot 3 écrite (indicateurs de D8, `.classes` et histogramme réglable, diagramme en points, boîtes côte à côte, nuage aux points qu'on déplace, carrés des écarts, TCL, `.centrer`, `.tirer`) ; questions Q-L3-1 à Q-L3-9 posées à David.
 - 2026-12-08 : phase 0 du lot 3 validée par David (« je suis tes recos ») : Q-L3-1 à Q-L3-9 selon la reco ; lot 3 découpé en 8 PR (L3a à L3h).
+- 2026-12-08 : L3a mergée (#3775) (mode, quartiles des deux moitiés, coefficient de variation dans `.stats`, covariance dans `.ajustement`).
