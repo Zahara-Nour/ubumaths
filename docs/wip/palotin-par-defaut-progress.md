@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, phase 0 validée, avant le code._
+_Mis à jour le 2026-12-08, revues faites, PR ouverte._
 
-- **État** : phase 0 validée (ci-dessous) ; rien de codé.
-- **Prochaine action** : tests d'intégration rouges (déclencheur, rattrapage, choix gratuit), migration, code, revues (code + sécurité), PR.
-- **En attente de David** : rien.
-- **Pièges en cours** : ordre de livraison : la migration avant le code laisse les nouveaux élèves avec un Palotin tiré, sans bandeau, jusqu'au `deploy:prod`.
+- **État** : codé et revu (code Opus + sécurité, sans bloquant ; points corrigés : export RGPD des deux dates, sortie du quiz à chaque étape, 409 relu). Tests verts : intégration complète (667 fichiers), ciblés, `check:incremental`, cliquet, `lint:fast`. Bandeau vu à l'écran (`pnpm voir`, petit téléphone).
+- **Prochaine action** : CI verte → `pnpm check:migrations --pr <n>` → merge → `db:migrate` (4 conditions réunies ; `migration list --linked` avant) → dire à David de déployer vite.
+- **En attente de David** : `deploy:prod` après le `db:migrate` (sans lui, les élèves neufs ont un Palotin tiré, sans bandeau).
+- **Pièges en cours** : la migration AVANT le code (schémas de réponse) ; un prof garde une ligne `student_buddies` inutile (créé élève puis promu), comme `game_players`, assumé.
 - **Worktree / branche** : `../ubumaths-wt-palotin-par-defaut`, `feat/palotin-par-defaut`
 
 ## But
@@ -40,3 +40,8 @@ création du compte, et un rappel dans le tableau de bord pour le choisir.
 ## Journal
 
 - 2026-12-08 : phase 0 validée ; worktree créé.
+- 2026-12-08 : tests d'intégration vus rouges sans la migration (10 sur 13, les 3 verts = témoins
+  de l'existant) ; migration, code, bandeau. Revue code : quiz sans sortie sur un 409 (corrigé),
+  ligne Palotin d'un futur prof (assumé, commentaire de migration), décors qui ignoraient l'erreur
+  de suppression (corrigé). Revue sécurité : export RGPD sans les deux dates (corrigé). Non faits
+  (suivi possible) : test du rattrapage, des courses ; 409 `conflict` non distingué de `already`.
