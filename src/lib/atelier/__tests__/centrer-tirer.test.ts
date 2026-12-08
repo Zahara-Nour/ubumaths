@@ -222,6 +222,11 @@ describe('.tirer L 5', () => {
 		expect(lines[1]).toBe('M = 7');
 	});
 
+	it('sans écran : les entrées telles que tapées, 1/3 et non 0,333', () => {
+		const lines = answer(screenless(session({ T: '1/3' })), '.tirer T 1').split('\n');
+		expect(lines[1]).toBe('M = 1/3');
+	});
+
 	it('au catalogue, section statistiques', () => {
 		const entry = commandCatalog(new WebReplEngine()).find((c) => c.french === 'tirer');
 		expect(entry?.section).toBe('statistiques');

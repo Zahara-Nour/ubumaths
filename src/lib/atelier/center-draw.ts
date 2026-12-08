@@ -71,14 +71,21 @@ function cellText(value: number): string {
 	return rounded === 0 ? '0' : String(rounded).replace('.', ',');
 }
 
-/** Sans écran : la liste créée, à la française (`Z = −1,5 ; 0 ; 2`) */
-function listedLine(atelier: CalcHolder, name: string): string[] {
-	if (atelier.screen !== undefined) return [];
+/** Les valeurs d'une liste numérique créée, à la française */
+function createdValues(atelier: CalcHolder, name: string): string[] {
 	const created = atelier.get(name);
-	if (created === undefined || !isList(created)) return [];
-	const shown = isQualitative(created)
-		? created.categories
-		: created.values.map((value) => formatStatNumber(value, 'fr'));
+	if (created === undefined || !isList(created) || isQualitative(created)) return [];
+	return created.values.map((value) => formatStatNumber(value, 'fr'));
+}
+
+/**
+ * Sans écran : la liste créée sous le texte (`Z = −1,5 ; 0 ; 2`, `M = 1/3 ; 7`)
+ *
+ * @param shown les entrées à écrire : celles de la définition pour `.tirer`
+ *   (`1/3` reste `1/3`), les valeurs au millième pour `.centrer`
+ */
+function listedLine(atelier: CalcHolder, name: string, shown: readonly string[]): string[] {
+	if (atelier.screen !== undefined) return [];
 	return [`${name} = ${shown.join(' ; ')}`];
 }
 
@@ -153,7 +160,7 @@ export function centerCommand(atelier: CalcHolder, argument: string): CenterDraw
 		text: [
 			`${name} centrée réduite → ${target} : z = (x − x̄) / ${letter}, au millième`,
 			`moyenne x̄ ${valueText(mean)} ; écart type ${letter} ${valueText(deviation)} (division par ${corrected ? 'n − 1' : 'n'})`,
-			...listedLine(atelier, target)
+			...listedLine(atelier, target, createdValues(atelier, target))
 		].join('\n')
 	};
 }
@@ -209,7 +216,7 @@ export function drawCommand(atelier: CalcHolder, argument: string, seed: number)
 		ok: true,
 		text: [
 			`${who} au hasard ${replace ? 'avec' : 'sans'} remise dans ${name} (graine ${seed}) → ${target}`,
-			...listedLine(atelier, target)
+			...listedLine(atelier, target, drawn)
 		].join('\n')
 	};
 }
