@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L4b poussée, PR ouverte (n° dans `gh pr list --search head:feat/lois-post-bac-l4b`)._
+_Mis à jour le 2026-12-09, après #3789 (L4b mergée)._
 
-- **État** : lots 1 à 3 complets ; L4a mergée (#3787). **L4b** (Fisher, gamma, bêta) : revue opus faite, ses 2 findings corrigés (tests rouges d'abord), PR ouverte, `pnpm pr:merger` lancé.
-- **Prochaine action** : si la PR L4b n'est pas `MERGED`, la suivre jusqu'au merge ; puis **L4b-H** (hypergéométrique : registre, bloc, `X ~ H(…)`, tableau et bâtons, approximation de H par B), puis L4c, puis clôture.
+- **État** : lots 1 à 3 complets ; L4a (#3787) et L4b (#3789, Fisher, gamma, bêta) mergées. Aucun worktree ouvert.
+- **Prochaine action** : **L4b-H** (hypergéométrique `H(N ; K ; n)` : registre, bloc, déclaration `X ~ H(…)`, tableau et bâtons, approximation de H par B ; phase 0 du lot 4 § 2) dans un worktree neuf `ubumaths-wt-lois-post-bac-l4b-h` depuis `origin/main` ; puis L4c, puis clôture (mesures de l'étude Rust/WASM à refaire à la clôture).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l4b`, `feat/lois-post-bac-l4b` (retiré par `pr:merger` au merge ; L4b-H dans un worktree neuf depuis `origin/main`).
+- **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -650,4 +650,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : David choisit le lot 4 complet et court, puis la clôture ; phase 0 du lot 4 écrite, Q-L4-1 à Q-L4-4 posées.
 - 2026-12-08 : phase 0 du lot 4 validée par David (« je valide tes recos ») : `H(N ; K ; n)`, Γ(k ; λ) en intensité, approximation de H par B, tirages de F, Γ, Bêta refusés.
 - 2026-12-08 : L4a mergée (#3787) : calcul de F, Γ, Bêta, H ; quantile hors des flottants du bon côté (revue opus).
-- 2026-12-08 : L4b : revue opus, 2 findings corrigés (garde de Fisher sur le bord du cadre, message V(F) pour d₂ ⩽ 4) ; PR ouverte.
+- 2026-12-08 : L4b : revue opus, 2 findings corrigés (garde de Fisher sur le bord du cadre, message V(F) pour d₂ ⩽ 4) ; mergée (#3789).
