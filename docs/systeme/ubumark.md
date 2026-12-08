@@ -1657,7 +1657,8 @@ sinon l'énoncé masqué ne se relirait plus). `comparer: position | forme` (dé
 `attendu:`) ; refus dans l'ordre : variable lue jamais mise (`variableJamaisMise`, `attendu:`
 seulement : `départ:` peut lire une variable que l'élève mettra), bloc
 au-dessus du niveau (`messageNiveauTortue` : « « mettre … à » est un bloc de 4e (ajouter niveau:
-4e) », même sans niveau), programme illisible ; autre valeur refusée (« 4e ou 3e »).
+4e) », même sans niveau ; sans niveau, il passe avant la variable : `avancer trois` dit « « trois »
+est une variable : un bloc de 4e »), programme illisible ; autre valeur refusée (« 4e ou 3e »).
 `blocs: N` (entier de 1 à 500, `TORTUE_BLOCS_MAX` ; défaut : sans limite, `spec.blocsMax`) : au
 plus N blocs, comptés par `nombreDeBlocsTortue` (au niveau) ; `attendu:` qui dépasse la limite refusé ; gardée dans
 l'énoncé masqué (consigne, pas réponse). Clés inconnues, valeurs
@@ -1710,6 +1711,8 @@ calcul. PDF (`calcul-typst.ts`, `calcul-typst.test.ts`, compilé pour de vrai) :
 sur Chiphre : assemble le programme de calcul avec les blocs, à l'écran. »
 (`CALCUL_A_FAIRE_SUR_CHIPHRE`), ni référence ni départ ; bloc en erreur : « Programme de calcul
 indisponible ». Fiche du catalogue : `block-catalog/calcul.ts`.
+
+_Vérifié le 2026-12-08._
 
 **Robot sur un quadrillage** (CE1-080, chantier [suite-fleches](../archive/wip/suite-fleches-progress.md),
 PR 1a : bloc et juge ; PR 1b : écran, corrigé, PDF) — `src/lib/ubumark/__tests__/robot/` (`robot-parser`,
