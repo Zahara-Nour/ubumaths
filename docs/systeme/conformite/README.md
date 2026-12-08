@@ -126,7 +126,8 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 >
 > ➕ **2026-10-18.** La section **`gaming`** exporte aussi la mémoire des Mathoux
 > (`student_mathoux`, meilleur stade et étoiles par notion) et le Palotin de l'élève
-> (`student_buddies`, décision de David) ; une lecture en échec rend 500, jamais un export
+> (`student_buddies`, décision de David ; Palotin tiré ou choisi et bandeau fermé, `chosen_at` et
+> `choice_reminder_dismissed_at`, depuis le 2026-12-08) ; une lecture en échec rend 500, jamais un export
 > incomplet. `format_version` inchangé (`1.4`). Tableau des catégories : [rgpd.md § 7.3](rgpd.md).
 >
 > ➕ **2026-11-11.** `gaming.avatars` exporte la collection de la boutique d'avatars
