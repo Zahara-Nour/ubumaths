@@ -165,3 +165,7 @@ dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent t
 - Corrigé en passant : le sélecteur de variante U+FE0F d'un pictogramme (🏗️) restait devant les titres.
 - Gardes « bouton signaler » / « comptes fictifs » (#3766) revues : toujours utiles (6 docs de
   `pratiques/` et `systeme/` publiées parlent de ces outils) ; seul leur commentaire change.
+- Vérifié : build vert (155 docs embarquées, ni `wip/`, ni archives, ni `programmes/`), gardes
+  « signaler » / « comptes fictifs » vertes sur le build ; `pnpm voir` : doc datée sous son titre,
+  doc de `wip/` en 404, accueil sans erreur. Revue `code-reviewer` : tests qui dépendaient de docs
+  précises réécrits, date invalide (`2026-13-45`) non affichée.
