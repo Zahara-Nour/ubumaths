@@ -224,6 +224,8 @@ function createBlockquoteView(
 	}
 
 	const content = document.createElement('div');
+	// Pas de marge au-dessus du premier paragraphe : l'étiquette le touche, comme à l'affichage
+	content.className = '[&>*:first-child]:mt-0 [&>*:last-child]:mb-0';
 	dom.append(header, content);
 
 	return {

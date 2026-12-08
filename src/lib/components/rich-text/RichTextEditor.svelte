@@ -1314,7 +1314,14 @@
 								</button>
 							{/snippet}
 						</DropdownMenu.Trigger>
-						<DropdownMenu.Content>
+						<!-- Focus rendu à l'éditeur, pas au bouton : sinon la première
+						     lettre tapée dans l'encadré neuf est perdue -->
+						<DropdownMenu.Content
+							onCloseAutoFocus={(event) => {
+								event.preventDefault();
+								editor?.commands.focus();
+							}}
+						>
 							{#each ACTIVITY_KINDS as kind (kind)}
 								<DropdownMenu.Item
 									onclick={() => editor?.chain().focus().setActivityCallout(kind).run()}
