@@ -76,6 +76,10 @@ import {
 	lockMajors,
 	auditFixFailed,
 	overrideChanges,
+	coveredOverrides,
+	removeOverrides,
+	lockVersions,
+	lockRegressions,
 	parseAudit,
 	parseFaillesPr,
 	parseOverrides,
@@ -716,17 +720,52 @@ async function proposeFailles(
 	}
 	if (status.output.trim() === '') return trial ? { preview: [] } : {};
 
+	const fullYaml = readFileSync(workspace, 'utf8');
+	const full = parseOverrides(fullYaml);
+	// `audit --fix` écrit un plancher par avis : ceux qu'un autre couvre sont retirés.
+	const covered = coveredOverrides(before, full);
+	const compactYaml = removeOverrides(fullYaml, covered);
+	if (trial) return { preview: overrideChanges(before, parseOverrides(compactYaml)) };
+
+	const install = (): Promise<unknown> =>
+		mustRun(
+			'pnpm install',
+			'pnpm',
+			['install', '--no-frozen-lockfile', '--prefer-offline'],
+			worktree,
+			FAILLES_MINUTES
+		);
+	await install();
+	const notes: string[] = [];
+	if (covered.length > 0) {
+		// Fusion gardée si elle n'apporte aucune version et ne fait que relever (lockRegressions).
+		// Refusée ou en échec : les deux fichiers de la liste complète, tels quels.
+		const fullLock = readFileSync(lockFile, 'utf8');
+		let refused: string;
+		try {
+			const kept = parseOverrides(compactYaml);
+			if (covered.some((key) => kept[key] !== undefined)) {
+				refused = 'pnpm-workspace.yaml mal relu';
+			} else {
+				writeFileSync(workspace, compactYaml);
+				await install();
+				const regressions = lockRegressions(
+					lockVersions(fullLock),
+					lockVersions(readFileSync(lockFile, 'utf8'))
+				);
+				refused = regressions.join(', ');
+			}
+		} catch (error) {
+			refused = `installation en échec (${error instanceof Error ? error.message : String(error)})`;
+		}
+		if (refused !== '') {
+			writeFileSync(workspace, fullYaml);
+			writeFileSync(lockFile, fullLock);
+			notes.push(`Planchers non fusionnés : ${refused}.`);
+		}
+	}
 	const after = parseOverrides(readFileSync(workspace, 'utf8'));
 	const changes = overrideChanges(before, after);
-	if (trial) return { preview: changes };
-
-	await mustRun(
-		'pnpm install',
-		'pnpm',
-		['install', '--no-frozen-lockfile', '--prefer-offline'],
-		worktree,
-		FAILLES_MINUTES
-	);
 	const review = [
 		...new Set([
 			...majorBumps(before, after, installedVersions(found)),
@@ -762,7 +801,7 @@ async function proposeFailles(
 			'--title',
 			title,
 			'--body',
-			faillesPrBody(fixed, changes, review)
+			faillesPrBody(fixed, changes, review, notes)
 		],
 		worktree,
 		{ minutes: 5 }

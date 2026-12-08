@@ -59,6 +59,11 @@ import {
 	parseAudit,
 	parseFaillesPr,
 	parseOverrides,
+	coveredOverrides,
+	overrideChanges,
+	removeOverrides,
+	lockVersions,
+	lockRegressions,
 	prState,
 	gitLockLeft,
 	isNight,
@@ -974,6 +979,136 @@ describe('failles : la 4e étape de la nuit', () => {
 		expect(parseOverrides('packages: []\n')).toEqual({});
 	});
 
+	describe('planchers fusionnés après audit --fix (un par avis, 2026-12-08)', () => {
+		// Les planchers de la PR des failles du 2026-12-07 (#3739), avec les anciens.
+		const before = {
+			tar: '>=7.5.21',
+			'glob@13': '^14.0.4',
+			'minimatch@10': '^11.0.5',
+			'cross-spawn@7': '^7.1.2'
+		};
+		const added = {
+			'fast-xml-parser@<=5.12.0': '^5.12.1',
+			'minimatch@>=11.0.0 <=11.0.6': '^11.0.7',
+			'minimatch@>=11.0.3 <=11.0.7': '^11.0.8',
+			'minimatch@>=7.4.0 <=11.0.7': '^11.0.8',
+			'tar@<8.0.0': '^8.0.0',
+			'tar@<8.0.2': '^8.0.2',
+			'tar@>=7.0.0 <7.5.24': '^7.5.24',
+			'tar@>=7.0.0 <8.0.0': '^8.0.0',
+			'tar@>=7.5.0 <8.0.0': '^8.0.0',
+			'tar@>=7.5.22 <8.0.0': '^8.0.0',
+			'tar@>=7.5.5 <8.0.0': '^8.0.0'
+		};
+		const after = { ...before, ...added };
+
+		it('le 7 décembre : 11 planchers neufs → 3, anciens tar et minimatch@10 retirés', () => {
+			const removed = coveredOverrides(before, after);
+			const kept = Object.keys(after).filter((k) => !removed.includes(k));
+			expect(kept.sort()).toEqual(
+				[
+					'glob@13',
+					'cross-spawn@7',
+					'fast-xml-parser@<=5.12.0',
+					'minimatch@>=7.4.0 <=11.0.7',
+					'tar@<8.0.2'
+				].sort()
+			);
+		});
+		it('un paquet que audit --fix ne touche pas reste tel quel', () => {
+			const old = { 'dompurify@3': '^3.4.12', dompurify: '>=3.4.18' };
+			expect(coveredOverrides(old, { ...old, 'tar@<8.0.0': '^8.0.0' })).toEqual([]);
+		});
+		it('plancher qui mène moins haut : pas retiré par celui qui couvre moins de versions', () => {
+			const next = { 'x@<2.0.0': '^2.0.0', 'x@<1.5.0': '^1.5.0' };
+			expect(coveredOverrides({}, next)).toEqual(['x@<1.5.0']);
+			// L'inverse : couvre plus de versions mais mène moins haut → les deux restent.
+			expect(coveredOverrides({}, { 'y@<3.0.0': '^2.5.0', 'y@<2.0.0': '^3.0.0' })).toEqual([]);
+		});
+		it('deux planchers identiques : un seul reste', () => {
+			const next = { 'z@>=1.0.0 <1.2.0': '^1.2.0', 'z@>=1.0.0 <=1.1.9': '^1.2.0' };
+			expect(coveredOverrides({}, next)).toHaveLength(1);
+		});
+		it('deux planchers qui se couvrent l’un l’autre : un seul retiré', () => {
+			expect(coveredOverrides({}, { 'x@<2.0.0': '^2.0.0', x: '^2.0.0' })).toEqual(['x@<2.0.0']);
+		});
+		it('version figée, sélecteur illisible (||) : jamais retiré, ne couvre rien', () => {
+			const next = {
+				parse5: '7.2.1',
+				'parse5@<8.0.0': '^8.0.0',
+				'q@<1.0.0 || >=2.0.0 <2.1.0': '^2.1.0',
+				'q@<3.0.0': '^3.0.0'
+			};
+			const removed = coveredOverrides({}, next);
+			expect(removed).not.toContain('parse5');
+			expect(removed).not.toContain('q@<1.0.0 || >=2.0.0 <2.1.0');
+		});
+
+		it('retire les lignes et le commentaire juste au-dessus, garde celui d’un voisin', () => {
+			const yaml = [
+				'overrides:',
+				"  tar: '>=7.5.21'",
+				'  # glob 13 et minimatch 10 : commentaire de glob',
+				'  glob@13: ^14.0.4',
+				'  minimatch@10: ^11.0.5',
+				'  # cross-spawn 7.0.x : commentaire',
+				'  cross-spawn@7: ^7.1.2',
+				'  # commentaire de tar 8',
+				"  'tar@<8.0.0': ^8.0.0",
+				"  'tar@<8.0.2': ^8.0.2",
+				'',
+				'minimumReleaseAge: 4320'
+			].join('\n');
+			expect(removeOverrides(yaml, ['tar', 'minimatch@10', 'tar@<8.0.0']).split('\n')).toEqual([
+				'overrides:',
+				'  # glob 13 et minimatch 10 : commentaire de glob',
+				'  glob@13: ^14.0.4',
+				'  # cross-spawn 7.0.x : commentaire',
+				'  cross-spawn@7: ^7.1.2',
+				'  # commentaire de tar 8',
+				"  'tar@<8.0.2': ^8.0.2",
+				'',
+				'minimumReleaseAge: 4320'
+			]);
+		});
+
+		it('versions résolues de pnpm-lock.yaml : nom@version de packages:, triées', () => {
+			const lock = [
+				'packages:',
+				'',
+				'  tar@8.1.2:',
+				'    resolution: {integrity: x}',
+				"  '@scope/pkg@2.1.0':",
+				'    resolution: {integrity: y}',
+				'',
+				'snapshots:',
+				'',
+				'  tar@8.1.2: {}'
+			].join('\n');
+			expect(lockVersions(lock)).toEqual(['@scope/pkg@2.1.0', 'tar@8.1.2']);
+		});
+
+		it('fusion gardée : aucune version apparue, une version disparue remplacée plus haut', () => {
+			// Le 2026-12-08 : la liste complète gardait minimatch 11.0.5 (touché), la fusion non.
+			const full = ['minimatch@11.0.10', 'minimatch@11.0.5', 'tar@8.1.3'];
+			expect(lockRegressions(full, ['minimatch@11.0.10', 'tar@8.1.3'])).toEqual([]);
+		});
+		it('fusion refusée : version apparue, ou disparue sans version plus haute', () => {
+			const full = ['a@2.0.0', 'b@1.5.0', 'b@1.0.0'];
+			expect(lockRegressions(full, ['a@2.0.0', 'b@1.0.0'])).toEqual([
+				'b@1.5.0 disparue sans version plus haute'
+			]);
+			expect(lockRegressions(full, ['a@2.0.1', 'b@1.5.0', 'b@1.0.0'])).toEqual(['a@2.0.1 apparue']);
+		});
+
+		it('planchers retirés : listés dans la PR', () => {
+			expect(overrideChanges({ tar: '>=7.5.21' }, { 'tar@<8.0.2': '^8.0.2' })).toEqual([
+				'tar@<8.0.2 : (aucun) → ^8.0.2',
+				'tar : >=7.5.21 → (retiré)'
+			]);
+		});
+	});
+
 	describe('pnpm audit --json (extrait réel)', () => {
 		it('lit paquet, gravité, version corrigée, avis, version installée', () => {
 			const advisories = parseAudit(auditJson);
@@ -1095,6 +1230,9 @@ describe('failles : la 4e étape de la nuit', () => {
 			'Doc-inchangée: planchers de sécurité, aucun comportement décrit ne change'
 		);
 		expect(faillesPrBody(advisories, [], [])).not.toContain('à relire');
+		expect(faillesPrBody(advisories, [], [], ['Planchers non fusionnés : x'])).toContain(
+			'Planchers non fusionnés : x'
+		);
 	});
 
 	it('une panne des failles se notifie comme les autres, une PR rouge non', () => {

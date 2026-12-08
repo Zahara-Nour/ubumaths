@@ -88,7 +88,13 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   `chore/failles-*`) avec l'état de sa CI : verte, rouge, en cours. **Le lundi** (jour de la
   nuit), **si aucune PR des failles n'est ouverte** : `pnpm audit --fix` écrit des planchers
   `overrides` dans `pnpm-workspace.yaml` ; rien de changé : rien d'autre. Sinon `pnpm install
---no-frozen-lockfile`, branche `chore/failles-<date>`, commit de `pnpm-workspace.yaml` et
+--no-frozen-lockfile`, puis **fusion des planchers** (`audit --fix` en écrit un par avis : 7 pour
+  `tar` le 2026-12-07) : dans un paquet qu'il a touché, un plancher est retiré quand un autre couvre
+  les versions qu'il relève et mène au moins aussi haut (`coveredOverrides`), ancien plancher
+  compris, avec le commentaire juste au-dessus de lui. La nuit réinstalle et garde la fusion si
+  `pnpm-lock.yaml` n'a aucune version nouvelle et que chaque version disparue a une version plus
+  haute du même paquet (`lockRegressions`) ; sinon elle remet la liste complète et le dit dans la
+  PR. Ensuite : branche `chore/failles-<date>`, commit de `pnpm-workspace.yaml` et
   `pnpm-lock.yaml`, push, `gh pr create` (le texte liste chaque faille corrigée, paquet, gravité,
   version corrigée, et les planchers posés). **Auto-merge** (`gh pr merge --auto --merge`)
   seulement si aucun plancher ne force une version **majeure** nouvelle (`tar` 7 → 8) ; sinon la
