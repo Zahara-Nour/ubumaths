@@ -4,17 +4,18 @@
 
 _Mis à jour le 2026-12-08 au soir, en pleine vague (lots par sections)._
 
-- **État** : PR 1 (#3770) mergée, pas en prod. Docs avec `verifie:` : voir `grep -l '^verifie:' docs/systeme -r`.
-  Faits : L01–L15, L22–L28, L31–L49, L57–L60, L67–L68 ([suivi](page-documentation-lots.md#suivi)).
-  En cours (worktree `…-lots4`) : L16, L29, L50, L61, L69, L70, L74.
+- **État** : PR 1 (#3770) mergée, pas en prod. Docs avec `verifie:` : voir `grep -l '^verifie:' docs/systeme -r`
+  (dont `questions`, `python/{architecture,executor-pattern,components}`, `mathast/tidy-spec`).
+  Faits aussi : L50–L52, L61–L64, L71, L76 (en partie). En cours (worktree `…-lots4`) : L17, L77
+  (conformité), L53 (atelier), L65 (ubumark, fin des blocs), L84 (`mathast/README`, sous-dossiers 1/3),
+  L85 (`python/README`, reste).
   · **Prochaine action** : à chaque lot fini, `git pull`, copier par fusion à trois (base = commit de la
-  dernière synchro du fichier, jamais une copie aveugle : un `cp` a déjà effacé une ligne d'une autre
-  session et le travail d'un agent), commit, recopier le fichier de `main` dans `…-lots4`. Restent :
-  L30, L51–L56, L62–L66, L71 (`mathast/README`), L75–L79, docs sans `verifie:` de L08–L11 à découper ;
-  puis PR 2 (tri en prod).
+  dernière synchro du fichier, jamais une copie aveugle), commit, recopier le fichier de `main` dans
+  `…-lots4`. Restent : L54–L56, L66, sous-dossiers 2/3 et 3/3 puis L72–L83 (`mathast/README`), L78–L79,
+  docs sans `verifie:` de L08–L11 à découper ; puis PR 2 (tri en prod).
   · **En attente de David** : spec des Palotins à garder ailleurs (L09) ? `db:neuf` (base locale en
   retard sur `20261128135334`) ? D47 (`flag_stale_python_rechecks` absent de pg_cron en prod) ?
-  Écarts relevés : T39–T40, L153–L166, M61–M70, V252–V260, C45–C53, D47.
+  Écarts relevés : T39–T40, L153–L171, M61–M72, V252–V263, C45–C59, D47.
   · **Pièges** : agents JAMAIS dans le dépôt principal ; UN agent par fichier ; `…-lots`, `…-lots2`,
   `…-lots3` à retirer (accord de David), tout leur travail est sur `main`.
 
