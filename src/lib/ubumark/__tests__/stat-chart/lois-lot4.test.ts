@@ -83,6 +83,24 @@ describe('loi de Fisher : F ~ F(d₁ ; d₂)', () => {
 		expect(chart.points[0].x).toBeGreaterThan(0);
 		expect(scene('F ~ F(3 ; 20)\ndiagramme: oui').chartNote).toBeUndefined();
 	});
+
+	it('d₁ minuscule : refus sur la borne du cadre, 20 × médiane (revue L4b)', () => {
+		// F(0,1 ; 20) : quantile 99,9 % au-dessus de 0,5, mais 20 × médiane ≈ 0,0002 —
+		// le cadre aurait été [0 ; 0,0002], presque vide
+		expect(refusal('F ~ F(0,1 ; 20)\ndiagramme: oui')).toBe(
+			'Ligne 2 : diagramme : F(d₁ ; d₂) avec d₁ si petit est collée à 0, pas de courbe à dessiner'
+		);
+		// Sans dessin, la loi se calcule
+		expect(scene('F ~ F(0,1 ; 20)').indicators).toEqual(['E(F) ≈ 1,11']);
+		// d₁ = 1 : 20 × médiane ≈ 9, la courbe se dessine
+		expect(scene('F ~ F(1 ; 20)\ndiagramme: oui').densityChart!.xMax).toBeGreaterThan(0.5);
+	});
+
+	it('approximation: N refusée sans variance : « pour d₂ ⩽ 4 » (revue L4b)', () => {
+		expect(refusal('F ~ F(3 ; 4)\napproximation: N')).toBe(
+			'Ligne 2 : approximation : V(F) n’existe pas pour d₂ ⩽ 4 : écris la loi, par exemple approximation: N(0 ; 1)'
+		);
+	});
 });
 
 describe('loi gamma : G ~ Γ(k ; λ), forme et intensité', () => {

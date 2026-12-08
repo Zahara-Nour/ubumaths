@@ -147,6 +147,7 @@ import {
 import {
 	hasTwoParameters,
 	twoParameterAlias,
+	twoParameterFrameHigh,
 	twoParameterDensity,
 	twoParameterInfiniteEdges,
 	twoParameterLawOf,
@@ -3174,10 +3175,7 @@ function twoParameterFrame(
 	curve: (x: number) => number
 ): { xMin: number; xMax: number; top: number } {
 	const low = twoParameterQuantile(shaped, 'lower', 1e-3);
-	let high = twoParameterQuantile(shaped, 'upper', 1e-3);
-	if (shaped.family === 'fisher') {
-		high = Math.min(high, 20 * twoParameterQuantile(shaped, 'lower', 0.5));
-	}
+	const high = twoParameterFrameHigh(shaped);
 	const xMin = low < high - low ? 0 : low;
 	const xMax = shaped.family === 'beta' && 1 - high < high - low ? 1 : high;
 	const edges = twoParameterInfiniteEdges(shaped);

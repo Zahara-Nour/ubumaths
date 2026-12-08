@@ -354,7 +354,7 @@ _Vérifié le 2026-12-08._
     `seuil:` de la binomiale au-delà de n = 1000, même recherche que `findThreshold`.
 16. **Approximations annoncées** (`approximation: N`, `.approcher X par N`, PR L1d, 2026-12-06,
     phase 0 § 4, Q-L1-5 (a)) : `approximation.ts`. N : la loi normale de même espérance et même
-    variance (refusée pour une loi déjà normale, T(ν) avec ν ⩽ 2, une loi d'une seule valeur) ;
+    variance (refusée pour une loi déjà normale, T(ν) avec ν ⩽ 2, F(d₁ ; d₂) avec d₂ ⩽ 4, une loi d'une seule valeur) ;
     P : la loi de Poisson de même espérance (lois à valeurs entières seulement, espérance > 0).
     Pas de règle « valable si n ⩾ 30 » : l'écart est affiché, à deux chiffres significatifs, lu
     sur les événements contraires quand la probabilité dépasse ½ (P(X ⩽ 60) pour B(100 ; 0,3) :

@@ -106,7 +106,7 @@ import { chiSquaredQuantile } from '#lib/statistics/chi-squared.ts';
 import {
 	hasTwoParameters,
 	TWO_PARAMETER_NAMES,
-	twoParameterQuantile,
+	twoParameterFrameHigh,
 	type TwoParameterFamily
 } from '#lib/statistics/two-parameter-densities.ts';
 import { GEOMETRIC_MAX_K } from '#lib/statistics/geometric.ts';
@@ -2565,14 +2565,15 @@ function checkTwoParameter(line: TwoParameterLine, drawn: boolean): string | nul
 	if (values.some((value) => value!.greaterThan(max)))
 		return `${name} : ${parameters} au plus 1 000 000`;
 	if (!drawn || line.family === 'beta') return null;
-	// Le quantile 99,9 % ramené à l'échelle de la loi (λ = 1 pour Γ) : sous 0,5, toute la
-	// masse est collée à 0 (même seuil que χ²(ν) = 2 Γ(ν/2 ; 1) : quantile ⩾ 1)
+	// Le bord droit du cadre (quantile 99,9 %, Fisher coupée à 20 × médiane), ramené à
+	// l'échelle de la loi (λ = 1 pour Γ) : sous 0,5, toute la masse est collée à 0 (même
+	// seuil que χ²(ν) = 2 Γ(ν/2 ; 1) : quantile ⩾ 1)
 	const law = {
 		family: line.family,
 		first: values[0]!,
 		second: line.family === 'gamma' ? Fraction.ONE : values[1]!
 	};
-	if (!(twoParameterQuantile(law, 'upper', 1e-3) >= 0.5)) {
+	if (!(twoParameterFrameHigh(law) >= 0.5)) {
 		return `diagramme : ${name} avec ${line.family === 'gamma' ? 'k' : 'd₁'} si petit est collée à 0, pas de courbe à dessiner`;
 	}
 	return null;

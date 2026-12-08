@@ -150,9 +150,11 @@ export function chooseNormal(
 	}
 	const { expectation, variance } = sourceMoments(law);
 	if (expectation === null || variance === null) {
+		// T(ν) : pas de variance pour ν ⩽ 2 ; F(d₁ ; d₂) : pour d₂ ⩽ 4 (revue L4b)
+		const bound = law.family === 'fisher' ? 'd₂ ⩽ 4' : 'ν ⩽ 2';
 		return {
 			ok: false,
-			message: `V(${variable}) n’existe pas pour ν ⩽ 2 : écris la loi, par exemple approximation: N(0 ; 1)`
+			message: `V(${variable}) n’existe pas pour ${bound} : écris la loi, par exemple approximation: N(0 ; 1)`
 		};
 	}
 	// B(n ; 0), G(1), U(a ; a) : une seule valeur, pas de loi normale de variance nulle

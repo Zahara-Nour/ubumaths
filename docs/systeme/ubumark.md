@@ -1309,7 +1309,8 @@ Danse = 7            ```                                     ```
   une courbe infinie au bord (`twoParameterInfiniteEdges`) est coupée au haut du cadre par la
   gauche, la droite ou les deux (Bêta en U), mention `chartNote`. « E(F) n’existe pas pour
   d₂ ⩽ 2 », « V(F) … d₂ ⩽ 4 ». Refus : paramètre nul, négatif ou au-delà de 10⁶, Γ ou F au
-  paramètre si petit que la masse est collée à 0 avec `diagramme: oui`, ` ```simulation ` —
+  paramètre si petit que la masse est collée à 0 avec `diagramme: oui` (bord droit du cadre
+  sous 0,5 : `twoParameterFrameHigh`, la même borne que le cadre), ` ```simulation ` —
   `src/lib/ubumark/__tests__/stat-chart/lois-lot4.test.ts`.
 - ` ```loi ` avec un **quantile** dans `probabilités:` (chantier lois-post-bac, PR L1c,
   2026-12-06) : `P(X ⩽ ?) = 0,95`, `<`, `⩾`, `>`, ou `P(? ⩽ X ⩽ ?) = 0,95` (deux « ? », même

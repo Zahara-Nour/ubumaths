@@ -132,6 +132,19 @@ export function twoParameterQuantile(law: TwoParameterLaw, tail: Tail, level: nu
 }
 
 /**
+ * Le bord droit du cadre de la courbe : le quantile 99,9 % ; Fisher, à queue
+ * lourde, coupée à 20 fois sa médiane. Le cadre (`stat-chart-scene.ts`) et la
+ * garde « collée à 0 » du bloc (`stat-chart-parser.ts`) lisent cette même borne :
+ * la garde sur le seul quantile laissait passer F(0,1 ; 20), dessinée sur
+ * [0 ; 0,0002] (revue L4b).
+ */
+export function twoParameterFrameHigh(law: TwoParameterLaw): number {
+	const high = twoParameterQuantile(law, 'upper', 1e-3);
+	if (law.family !== 'fisher') return high;
+	return Math.min(high, 20 * twoParameterQuantile(law, 'lower', 0.5));
+}
+
+/**
  * E et V exactes : F(d₁ ; d₂) : E = d₂/(d₂ − 2) pour d₂ > 2,
  * V = 2d₂²(d₁ + d₂ − 2)/(d₁(d₂ − 2)²(d₂ − 4)) pour d₂ > 4 ; Γ(k ; λ) : k/λ et
  * k/λ² ; Bêta(a ; b) : a/(a + b) et ab/((a + b)²(a + b + 1))
