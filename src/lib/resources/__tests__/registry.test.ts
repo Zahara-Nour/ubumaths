@@ -172,6 +172,19 @@ describe('resolveResource', () => {
 		expect(avecJeton.url).toBe(`/cahier/${SENTINEL.shareToken}/fiche/${SENTINEL.id}`);
 	});
 
+	it('une série se lance par son lien, pour l’élève comme sans compte, sans jeton', () => {
+		// Décision 17 du chantier cahier-de-texte : d'où qu'elle vienne.
+		for (const role of ['student', 'public'] as const) {
+			expect(resolveResource('series', SENTINEL.id, { role }).url).toBe(
+				`/automaths/serie/${SENTINEL.id}`
+			);
+		}
+		// Le prof garde la page d'édition.
+		expect(resolveResource('series', SENTINEL.id, { role: 'teacher' }).url).toBe(
+			`/dashboard/teacher/series/${SENTINEL.id}/edit`
+		);
+	});
+
 	it('returns a null URL when a required context id is missing', () => {
 		// The teacher chapter page is nested under its class.
 		expect(resolveResource('chapter', SENTINEL.id, { role: 'teacher' }).url).toBeNull();
