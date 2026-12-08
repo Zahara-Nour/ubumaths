@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-08, après #3782._
 
 - **État** : PR 1 (#3779) et **PR 1b (#3782) mergées**. Une série citée est un lien `/automaths/serie/<id>` (élève + lien public, sans jeton, décision 17) qui relit la série et lance la Saisie. Migrations `20261208180909_resources_series` et `20261208194742_series_lancement_par_lien` **appliquées en prod** (fonction vérifiée : DEFINER, anon + authenticated, pas `public`). **Code pas en prod** : aucun `deploy:prod` demandé (le lien n'existe en prod qu'après).
-- **Prochaine action** : **PR 2** (encadrés d'activité dans le texte de la séance, décisions 1-2, 9) : écrire d'abord les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-encadres`.
+- **Prochaine action** : **PR 2** (encadrés d’activité) : comportements **validés** (section « PR 2 ») ; coder dans le worktree `ubumaths-wt-cahier-de-texte-encadres`, branche `feat/cahier-de-texte-encadres`.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
 - **Pièges en cours** : une série ne peut pas être vide en base (`series_items_non_empty`) : la page « plus de questions » ne sert qu'aux compositions illisibles ; la RPC projette les clés de ligne (une clé posée à la main ne sort pas) ; nouvelle page publique = entrée dans `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` (`src/lib/seo/sitemap-pages.ts`) ; base locale : séances du 2026-11-20 de 1SPE 1 et 1SPE 2 citent la série « Épreuves successives » (essais).
 - **Worktree / branche** : aucun (PR 1b mergée, worktree retiré).
@@ -76,7 +76,7 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
 
-## PR 2 — encadrés d'activité : comportements proposés (2026-12-08, en attente de David)
+## PR 2 — encadrés d’activité : comportements validés (2026-12-08)
 
 Constats : l'éditeur du cahier (TipTap) **perd** le marqueur d'un encadré `> [!méthode]` (essai : `> [!méthode] Titre` revient `> Titre`) ; l'aperçu (`journalContentPreview`) garde `> [!méthode]` tel quel.
 
@@ -86,7 +86,7 @@ Constats : l'éditeur du cahier (TipTap) **perd** le marqueur d'un encadré `> [
 - **L1** `/` au milieu d'une phrase ou dans un encadré reste un `/` (pas d'encadré dans un encadré). **L2** Entrée deux fois en fin d'encadré → on en sort ; Retour arrière au début d'un encadré vide → il disparaît. **L3** Séances existantes inchangées. **L4** Les trois menus « Activités » restent jusqu'à la PR 6 ; les encadrés n'apportent encore aucun point (PR 3-5). **L5** Encadrés proposés dans l'éditeur du cahier seulement (séance et travail à faire ?), pas dans les autres éditeurs.
 - **E1** `> [!devoir]` tapé à la main (mot inconnu) → citation ordinaire, rien de perdu. **E2** Texte collé contenant `> [!exercices]` → encadré.
 
-Questions posées à David : (1) les 5 mots reconnus partout (Mon cours, questions) ou seulement dans le cahier ; (2) ~~raccourcis~~ tranché : aucun ; (3) réparer au passage la perte des encadrés Rappel / Méthode / Attention dans l'éditeur ; (4) encadré vide à l’enregistrement ; (5) encadrés aussi dans le travail à faire ?
+**Validé par David (2026-12-08)**, avec : (1) les 5 mots ne sont reconnus **que dans le cahier** (ailleurs : citation ordinaire) ; (2) aucun raccourci clavier ; (3) l’éditeur du cahier garde aussi Rappel / Méthode / Attention (réparation) ; (4) encadré vide **supprimé** à l’enregistrement ; (5) encadrés dans le **texte de la séance seulement**, pas dans le travail à faire.
 
 ## PR 1b — lien d'une série citée (2026-12-08)
 
