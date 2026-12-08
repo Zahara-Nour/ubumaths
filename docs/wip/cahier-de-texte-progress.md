@@ -76,6 +76,14 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
 
+## PR 4 — pastilles automatiques : comportements validés (2026-12-09)
+
+- **A1** Points d'une référence affichés après elle en pastilles **pointillées**, non écrites dans le texte (décoration), retirées avec la référence. **A2** Calcul après ~1,5 s de pause, seulement si les références ont changé ; bilan mis à jour en même temps (N6). **A3** Calcul à blanc, rien en base avant « Enregistrer ». **A4** Aussi dans le travail à faire. **A5** Invisibles pour l'élève, le lien public, les aperçus.
+- **L1** Point manuel + auto : deux pastilles, compté une fois, deux origines. **L2** Autre niveau / archivé : pas affiché. **L3** Anciennes activités : comptées au bilan, sans pastille (disparaissent en PR 6). **E1** Calcul en échec : pas de pastille pointillée, bilan « pas à jour », rien de bloqué.
+- **Q1** Beaucoup de points : 2 premières pastilles puis « +N » qui déplie au survol / toucher. **Q2** Ressource sans point tagué : pastille discrète « aucun point ».
+- **Q3** (séance ancienne qui s'allume quand son contenu est tagué plus tard : Avancement lit l'enregistré) : **non tranchée**, réexpliquée à David.
+- Réalisation : lecture seule serveur (références → points par référence, Zod, bornes), décoration dans l'éditeur ; aucune migration ; revue `code-reviewer` opus.
+
 ## PR 3 — pastilles manuelles et bilan : comportements validés (2026-12-08)
 
 - **N1** `[[point:tang` : points des chapitres cités d'abord, puis le niveau, puis la liste d'automatismes ; « Point » en tête des types après `[[`. **N2** Pastille = intitulé coupé (~40 car., « … »), complet au survol / toucher ; s'efface d'un bloc. **N3** Partout dans le texte de la séance **et dans le travail à faire** (David : un travail à faire compte déjà par ses références ; le point compte pour la séance qui le donne). **N4** Invisible pour l'élève, le lien public, les aperçus. **N5** Bilan sans cases, branche › notion, origine de chaque point ; Avancement inchangé. **N6** Pastilles en direct dans le bilan ; ressources recalculées à l'enregistrement (après une pause de frappe : PR 4).
