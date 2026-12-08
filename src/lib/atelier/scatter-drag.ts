@@ -109,8 +109,10 @@ function tickStep(ticks: readonly { value: number }[]): number {
 function snapped(value: number, unit: number): string {
 	const places = Math.max(0, Math.round(-Math.log10(unit)));
 	const rounded = Math.round(value / unit) * unit;
-	const text = String(Number(rounded.toFixed(places)));
-	return text === '-0' ? '0' : text;
+	// `toFixed` et non `String(Number(…))` : jamais `1e-7`, que `.ajustement` ne lit pas (revue)
+	const fixed = rounded.toFixed(places);
+	const text = fixed.includes('.') ? fixed.replace(/\.?0+$/, '') : fixed;
+	return /^-0(\.0*)?$/.test(text) ? '0' : text;
 }
 
 /** Une valeur écrite à la française pour l'historique (`2.5` → `2,5`) */
@@ -173,7 +175,18 @@ export function startValues(scene: ScatterScene): DragValues {
 /** Les valeurs ont-elles bougé depuis la ligne tapée ? */
 export function hasMoved(scene: ScatterScene, values: DragValues): boolean {
 	const drag = scene.drag!;
-	return values.xs.some((x, i) => x !== drag.xs[i]) || values.ys.some((y, i) => y !== drag.ys[i]);
+	// Les valeurs lues, pas les écritures : `2.0` ramené sur 2 n'a pas bougé (revue)
+	const differs = (a: string, b: string) => valueOf(a) !== valueOf(b);
+	return (
+		values.xs.some((x, i) => differs(x, drag.xs[i])) ||
+		values.ys.some((y, i) => differs(y, drag.ys[i]))
+	);
+}
+
+/** Une valeur du dessin en nombre (`1/3` compris), NaN si elle ne se lit pas */
+function valueOf(text: string): number {
+	const value = readExactValue(text);
+	return value === null ? Number.NaN : toSafeNumber(value);
 }
 
 /** Une valeur ramenée dans le cadre du dessin, puis aimantée */
@@ -193,6 +206,8 @@ export function movePoint(
 	y: number
 ): DragValues {
 	const { units } = scene.drag!;
+	// Un pointeur hors de tout nombre : le point ne bouge pas (jamais `NaN` écrit)
+	if (!Number.isFinite(x) || !Number.isFinite(y)) return values;
 	const xs = [...values.xs];
 	const ys = [...values.ys];
 	xs[index] = placed(x, scene.xMin, scene.xMax, units.x);
@@ -210,8 +225,9 @@ export function stepPoint(
 ): DragValues {
 	const { units } = scene.drag!;
 	const count = big ? 10 : 1;
-	const x = Number(values.xs[index]);
-	const y = Number(values.ys[index]);
+	// `valueOf` et non `Number` : `1/3` est une valeur de `.ajustement` (revue)
+	const x = valueOf(values.xs[index]);
+	const y = valueOf(values.ys[index]);
 	const dx = key === 'left' ? -1 : key === 'right' ? 1 : 0;
 	const dy = key === 'down' ? -1 : key === 'up' ? 1 : 0;
 	return movePoint(scene, values, index, x + dx * count * units.x, y + dy * count * units.y);

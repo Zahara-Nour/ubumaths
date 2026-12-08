@@ -342,6 +342,8 @@
 	 * un `touchstart` non passif — ailleurs sur le dessin, la page défile
 	 */
 	function holdPointsStill(svg: SVGSVGElement) {
+		// Lu ici : l'attache se rejoue si `points` arrive ; aucun écouteur sur les autres dessins
+		if (!points) return;
 		const listener = (event: TouchEvent) => {
 			if (!points || !scatter || event.touches.length !== 1) return;
 			const touch = event.touches[0];

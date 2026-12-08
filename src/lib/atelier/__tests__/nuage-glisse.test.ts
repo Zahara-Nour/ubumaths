@@ -224,6 +224,41 @@ describe('glisser un point', () => {
 		expect(stepPoint(scene, start, 3, 'down', true).ys[3]).toBe(String(Math.max(-3, scene.yMin)));
 	});
 
+	it('une fraction (`1/3`) se glisse et se déplace au clavier', () => {
+		const scene = drawn(session({}), '.ajustement 1/3 ; 2 ; 3 : 4 ; 5 ; 7');
+		const start = startValues(scene);
+
+		const stepped = stepPoint(scene, start, 0, 'right');
+		const shown = draggedScatter(scene, stepped);
+
+		// Un cran vers la droite, puis aimanté sur la grille (jamais `NaN`)
+		const unit = scene.drag!.units.x;
+		expect(Number(stepped.xs[0])).toBeGreaterThan(1 / 3);
+		expect(Number(stepped.xs[0])).toBeLessThanOrEqual(1 / 3 + unit + 1e-9);
+		expect(
+			Math.abs(Number(stepped.xs[0]) / unit - Math.round(Number(stepped.xs[0]) / unit))
+		).toBeLessThan(1e-6);
+		expect(shown.lines[0]).toMatch(/^Droite des moindres carrés/);
+		expect(hasMoved(scene, start)).toBe(false);
+		expect(writtenLine(scene, start)).toBe('.ajustement 1/3 ; 2 ; 3 : 4 ; 5 ; 7');
+	});
+
+	it('petites valeurs : jamais d’écriture `1e-7`, la ligne écrite se relit', () => {
+		const s = session({});
+		const scene = drawn(s, '.ajustement 0,0000001 ; 0,0000002 ; 0,0000004 : 1 ; 2 ; 4');
+		const moved = movePoint(scene, startValues(scene), 0, 0.0000001, 1.5);
+
+		expect(moved.xs.join(' ')).not.toMatch(/e/);
+		expect(runInput(s, writtenLine(scene, moved)).kind).toBe('commande');
+	});
+
+	it('une valeur écrite autrement (`2,0`) ramenée sur elle-même n’a pas bougé', () => {
+		const scene = drawn(session({}), '.ajustement 1 ; 2,0 ; 3 : 4 ; 5 ; 7');
+		const back = movePoint(scene, startValues(scene), 1, 2, 5);
+
+		expect(hasMoved(scene, back)).toBe(false);
+	});
+
 	it('le lecteur d’écran lit le point', () => {
 		const scene = drawn(session({}), '.ajustement 1,5 ; 2 : -2,5 ; 3');
 
