@@ -13,6 +13,7 @@
  */
 
 import { betaOddsDensity, betaOddsQuantile, betaOddsTails } from './beta';
+import { betaRegularized } from './special-functions';
 import { betweenTails, type Tail, type TailPair } from './tails';
 
 // =============================================================================
@@ -35,7 +36,12 @@ export function fisherDensity(d1: number, d2: number, x: number): number {
 
 /** P(F ⩽ x) et P(F > x) */
 export function fisherTails(d1: number, d2: number, x: number): TailPair {
-	return betaOddsTails(d1 / 2, d2 / 2, (d1 / d2) * x);
+	const odds = (d1 / d2) * x;
+	if (Number.isFinite(odds) || x === Infinity) return betaOddsTails(d1 / 2, d2 / 2, odds);
+	// La cote déborde (d₁ ≫ d₂, x immense) : son inverse r = (d₂/d₁)/x reste un flottant,
+	// u = 1/(1 + r), 1 − u = r/(1 + r) (revue L4a : F(10⁶ ; 10⁻³) en 10³⁰⁰)
+	const inverse = d2 / d1 / x;
+	return betaRegularized(1 / (1 + inverse), inverse / (1 + inverse), d1 / 2, d2 / 2);
 }
 
 /** P(low ⩽ F ⩽ high) ; `null` : pas de borne de ce côté */

@@ -38,6 +38,8 @@ export const GAMMA_MAX_PARAMETER = 1_000_000;
 export function gammaDensity(k: number, lambda: number, x: number): number {
 	if (x < 0) return 0;
 	if (x === 0) return k < 1 ? Infinity : k === 1 ? lambda : 0;
+	// λx au-delà des flottants : la densité y est nulle (sinon ∞ − ∞ = NaN dans la déviance)
+	if (lambda * x === Infinity) return 0;
 	return (poissonDensityRaw(k, lambda * x) * k) / x;
 }
 

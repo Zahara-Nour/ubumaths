@@ -266,6 +266,32 @@ describe('loi hypergéométrique H(N ; K ; n), exacte', () => {
 	});
 });
 
+describe('hors des flottants : le bon bord, et rien qui déborde (revue L4a)', () => {
+	// Valeurs vraies vérifiées par mpmath : P(Y > 1 − 10⁻⁴⁰⁰) = 0,635 pour Bêta(5·10⁵ ; 5·10⁻⁴),
+	// P(F > 10⁻³⁰⁰) = 0,2945 pour F(10⁻³ ; 10⁶)
+	it('médiane hors des flottants : 1 ou 0 pour la bêta, +∞ ou 0 pour Fisher', () => {
+		expect(betaQuantile(5e5, 5e-4, 'lower', 0.5)).toBe(1);
+		expect(betaQuantile(5e-4, 5e5, 'upper', 0.5)).toBe(0);
+		expect(betaQuantile(5e-4, 5e5, 'upper', 0.4)).toBe(0);
+		expect(fisherQuantile(1e-3, 1e6, 'upper', 0.5)).toBe(0);
+		expect(fisherQuantile(1e6, 1e-3, 'lower', 0.5)).toBe(Infinity);
+	});
+
+	it('quantiles dans l’ordre même au bord : 2,5 % ⩽ 50 %', () => {
+		const low = fisherQuantile(1e6, 1e-3, 'lower', 0.025);
+		expect(low).toBeLessThanOrEqual(fisherQuantile(1e6, 1e-3, 'lower', 0.5));
+	});
+
+	it('Fisher : la cote (d₁/d₂)·x qui déborde ne rend pas 1', () => {
+		expectClose(fisherTails(1e6, 1e-3, 1e300).lower, 0.29453619525947881, 'P(F ⩽ 10³⁰⁰)');
+	});
+
+	it('gamma : λx qui déborde, densité 0 et non NaN', () => {
+		expect(gammaDensity(2, 10, 1e308)).toBe(0);
+		expect(gammaDensity(2, 10, Infinity)).toBe(0);
+	});
+});
+
 describe('quantiles : probabilité hors de ]0 ; 1[ refusée', () => {
 	it.each([0, 1, -0.1, 1.5, Number.NaN])('p = %s', (p) => {
 		expect(() => fisherQuantile(3, 20, 'lower', p)).toThrow(RangeError);
