@@ -11,6 +11,7 @@
 	 * - Publish toggle for student visibility
 	 */
 
+	import { onDestroy } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -299,6 +300,11 @@
 	/** Seule la réponse au DERNIER calcul compte (une plus lente arriverait après). */
 	let coverageRequest = 0;
 
+	// Page quittée pendant la pause : pas de calcul pour une page disparue.
+	onDestroy(() => {
+		if (coverageTimer) clearTimeout(coverageTimer);
+	});
+
 	function referenceSignature(text: string): string {
 		return extractResourceReferences(text).map(referenceKey).sort().join('|');
 	}
@@ -519,8 +525,7 @@
 			});
 			if (request !== coverageRequest) return;
 			if (!res.ok) {
-				coverageStale = true;
-				pointsByReference = null;
+				coverageFailedNow();
 				return;
 			}
 			const body = await res.json();
@@ -530,9 +535,18 @@
 			coverageStale = false;
 		} catch {
 			if (request !== coverageRequest) return;
-			coverageStale = true;
-			pointsByReference = null;
+			coverageFailedNow();
 		}
+	}
+
+	/**
+	 * Calcul en échec (E1) : bilan « non à jour », pas de pastille automatique,
+	 * et la prochaine pause de frappe relance le calcul (revue de la PR 4).
+	 */
+	function coverageFailedNow() {
+		coverageStale = true;
+		pointsByReference = null;
+		computedSignature = '';
 	}
 
 	/**

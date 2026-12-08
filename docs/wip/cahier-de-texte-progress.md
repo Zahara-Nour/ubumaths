@@ -93,6 +93,12 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - Vu à l'écran : série « Généralités sur les suites · Bilan » → 2 pastilles + « +10 », dépliées au survol ; bilan rempli sans enregistrer ; `journal_entry_points` inchangé.
 - Remarqué, hors PR : un intitulé de point avec formules s'affiche en LaTeX brut dans les pastilles (manuelles comme automatiques, `shortPointLabel`) et vide dans le bilan (« Notations : , , , ») ; deux points au même début (« Succession de deux épreuves indépendantes : … ») se ressemblent une fois coupés à 40 caractères.
 
+### PR 4 — revues (2026-12-09)
+
+- **`security-auditor`** (opus) : rien de bloquant, aucun accès nouveau (tout sous la RLS du prof ; ressource d'un autre ou inexistante → `[]`, pas d'oracle). À corriger, fait : plafond de 200 références distinctes sur le calcul à blanc (une fiche citée = plusieurs lectures une à une). Noté sans correctif : le même coût existe déjà à l'enregistrement ; une fiche dont la déclinaison est illisible fait échouer tout le calcul (500, pastilles perdues) ; test d'intégration « série d'un autre » et « fiche à sélection » absents.
+- **`code-reviewer`** (opus) : « prêt pour PR ». Faits : minuteur arrêté en quittant la page (`onDestroy`) ; échec → la pause suivante relance (`coverageFailedNow`) ; clé du widget = ce qu'il montre (un calcul identique garde « +N » déplié) ; `role="note"` ; 404 « Classe introuvable ». Noté sans correctif : une référence dont une partie est mise en forme (gras) n'a pas de pastille dans l'éditeur (le bilan la compte), cas rare.
+- Test de la PR 3 (`cahier-pastilles.spec.ts`) : vise les pastilles manuelles seules (`[data-point-id]`), les automatiques portent aussi `.curriculum-point`.
+
 ## PR 3 — pastilles manuelles et bilan : comportements validés (2026-12-08)
 
 - **N1** `[[point:tang` : points des chapitres cités d'abord, puis le niveau, puis la liste d'automatismes ; « Point » en tête des types après `[[`. **N2** Pastille = intitulé coupé (~40 car., « … »), complet au survol / toucher ; s'efface d'un bloc. **N3** Partout dans le texte de la séance **et dans le travail à faire** (David : un travail à faire compte déjà par ses références ; le point compte pour la séance qui le donne). **N4** Invisible pour l'élève, le lien public, les aperçus. **N5** Bilan sans cases, branche › notion, origine de chaque point ; Avancement inchangé. **N6** Pastilles en direct dans le bilan ; ressources recalculées à l'enregistrement (après une pause de frappe : PR 4).

@@ -76,6 +76,13 @@ describe('POST coverage/preview', () => {
 		expect((await post({ ...BODY, contents: Array(52).fill('a') })).status).toBe(400);
 	});
 
+	it('plus de 200 références distinctes : 400 (audit de la PR 4)', async () => {
+		const many = Array.from({ length: 201 }, (_, i) => `[[worksheet:${EXO}#${i + 1}|Fiche]]`).join(
+			' '
+		);
+		expect((await post({ ...BODY, contents: [many] })).status).toBe(400);
+	});
+
 	it('classe illisible : 404', async () => {
 		expect((await post(BODY, { noClass: true })).status).toBe(404);
 	});

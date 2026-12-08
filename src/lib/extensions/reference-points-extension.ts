@@ -46,8 +46,6 @@ export interface ReferencePointsStorage {
 	pointsByReference: PointsByReference | null;
 	/** Points de la séance (intitulés, archivés, ordre du programme). */
 	catalog: PointCatalog | null;
-	/** Incrémenté à chaque changement : les pastilles sont redessinées. */
-	version: number;
 }
 
 declare module '@tiptap/core' {
@@ -150,6 +148,8 @@ function renderAutoPoints(view: AutoPointsView): HTMLElement {
 	dom.className = 'reference-points';
 	dom.contentEditable = 'false';
 	dom.setAttribute('data-reference-points', '');
+	// Sans rôle, un `aria-label` sur un `<span>` est ignoré des lecteurs d'écran.
+	dom.setAttribute('role', 'note');
 
 	if (view.empty) {
 		dom.append(pill(view.empty.text, view.empty.title, 'curriculum-point--vide'));
@@ -188,8 +188,9 @@ function buildDecorations(doc: PmNode, storage: ReferencePointsStorage): Decorat
 		decorations.push(
 			Decoration.widget(pos, () => renderAutoPoints(view), {
 				side: 1,
-				// La version dans la clé : un nouveau calcul redessine la pastille.
-				key: `${key}@${storage.version}`,
+				// Ce qu'elle montre dans la clé : un nouveau calcul qui ne change rien
+				// garde la pastille (et son « +N » déplié) ; un calcul qui change la redessine.
+				key: `${key}@${JSON.stringify(view)}`,
 				ignoreSelection: true,
 				stopEvent: () => true
 			})
@@ -205,7 +206,6 @@ function buildDecorations(doc: PmNode, storage: ReferencePointsStorage): Decorat
 export function refreshReferencePoints(editor: Editor): void {
 	const storage = editor.storage.referencePoints;
 	if (!storage || editor.isDestroyed) return;
-	storage.version += 1;
 	editor.view.dispatch(editor.state.tr.setMeta(pluginKey, true));
 }
 
@@ -217,7 +217,7 @@ export const ReferencePoints = Extension.create<Record<string, never>, Reference
 	name: 'referencePoints',
 
 	addStorage() {
-		return { pointsByReference: null, catalog: null, version: 0 };
+		return { pointsByReference: null, catalog: null };
 	},
 
 	addProseMirrorPlugins() {

@@ -24,8 +24,12 @@ import {
 	previewCoverage
 } from '#lib/server/curriculum-coverage.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { extractResourceReferences } from '#lib/resources/references.ts';
 
 const logger = createServerLogger('api/teacher/curriculum/coverage/preview/+server');
+
+/** Références distinctes d'une séance et de ses travaux, au plus. */
+const MAX_PREVIEW_REFERENCES = 200;
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	await requireRoles(locals, ['teacher', 'admin']);
@@ -40,6 +44,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!parsed.success) {
 		return Response.json({ error: parsed.error.issues[0].message }, { status: 400 });
 	}
+	// Audit de la PR 4 : chaque fiche citée coûte plusieurs lectures, une à une.
+	// Un appel sans effet se répète facilement : au-delà d'une séance réaliste, refus.
+	if (extractResourceReferences(...parsed.data.contents).length > MAX_PREVIEW_REFERENCES) {
+		return Response.json({ error: 'Trop de références citées' }, { status: 400 });
+	}
 
 	try {
 		const { origins, pointsByReference } = await previewCoverage(locals.supabase, {
@@ -52,7 +61,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			pointsByReference: Object.fromEntries(pointsByReference)
 		});
 	} catch (e) {
-		if (e instanceof ClassNotReadableError || e instanceof EntryNotReadableError) {
+		if (e instanceof ClassNotReadableError) {
+			return Response.json({ error: 'Classe introuvable' }, { status: 404 });
+		}
+		if (e instanceof EntryNotReadableError) {
 			return Response.json({ error: 'Séance introuvable' }, { status: 404 });
 		}
 		logger.error('[curriculum] coverage preview failed:', e);

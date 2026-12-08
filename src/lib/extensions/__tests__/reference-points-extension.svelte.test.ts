@@ -141,6 +141,15 @@ describe('dans l’éditeur', () => {
 		expect(editor.view.dom.querySelectorAll('[data-reference-points]')).toHaveLength(0);
 	});
 
+	it('un calcul qui ne change rien garde « +N » déplié', () => {
+		const editor = createEditor(TEXTE);
+		setPoints(editor, POINTS);
+		const group = editor.view.dom.querySelector('[data-reference-points]');
+		group?.classList.add('reference-points--ouvert');
+		setPoints(editor, { ...POINTS });
+		expect(editor.view.dom.querySelector('[data-reference-points]')).toBe(group);
+	});
+
 	it('un nouveau calcul redessine les pastilles', () => {
 		const editor = createEditor(TEXTE);
 		setPoints(editor, POINTS);
