@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, revues faites, PR ouverte._
+_Mis à jour le 2026-12-08, après #3771 et le `db:migrate`._
 
-- **État** : codé et revu (code Opus + sécurité, sans bloquant ; points corrigés : export RGPD des deux dates, sortie du quiz à chaque étape, 409 relu). Tests verts : intégration complète (667 fichiers), ciblés, `check:incremental`, cliquet, `lint:fast`. Bandeau vu à l'écran (`pnpm voir`, petit téléphone).
-- **Prochaine action** : CI verte → `pnpm check:migrations --pr <n>` → merge → `db:migrate` (4 conditions réunies ; `migration list --linked` avant) → dire à David de déployer vite.
-- **En attente de David** : `deploy:prod` après le `db:migrate` (sans lui, les élèves neufs ont un Palotin tiré, sans bandeau).
-- **Pièges en cours** : la migration AVANT le code (schémas de réponse) ; un prof garde une ligne `student_buddies` inutile (créé élève puis promu), comme `game_players`, assumé.
-- **Worktree / branche** : `../ubumaths-wt-palotin-par-defaut`, `feat/palotin-par-defaut`
+- **État** : #3771 mergée ; migration jouée en prod (vérifié : 0 élève sans Palotin, 22 tirés non choisis sur 81, trigger présent).
+- **Prochaine action** : après le `deploy:prod`, vérifier en prod qu'un élève neuf arrive sans quiz, avec le bandeau ; puis clôture (versement fait dans `buddy-palotins.md`, archiver ce journal). Chantier à venir (David) : refaire la page de choix du Palotin.
+- **En attente de David** : `deploy:prod` RAPIDE — d'ici là, les élèves neufs et les 22 ont un Palotin tiré sans bandeau, et un changement par l'ancien code compte comme 1er changement.
+- **Pièges en cours** : un prof garde une ligne `student_buddies` inutile (créé élève puis promu), assumé.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## But
 
