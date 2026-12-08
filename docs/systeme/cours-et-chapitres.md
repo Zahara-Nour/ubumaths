@@ -301,9 +301,9 @@ publié par un booléen, ses **contenus** par une date.
 
 **Ordre des chapitres** (`display_order`, chantier `ordre-chapitres`, 2026-12-05) : un chapitre
 créé à la main ou ajouté depuis un modèle se range **en dernier** de sa classe
-(`nextChapterDisplayOrder` ; l'ajout depuis un modèle posait le rang 0, ex aequo). Le prof
+(`nextChapterDisplayOrder`). Le prof
 réordonne par glisser-déposer dans `dashboard/teacher/cours/[classId]` (`svelte-dnd-action` ; au
-doigt, appui long de 300 ms pour ne pas gêner le défilement) ; l.action `reorder` refuse le tout,
+doigt, appui long de 300 ms pour ne pas gêner le défilement) ; l'action `reorder` refuse le tout,
 avant d'écrire, si la liste n'est pas exactement celle des chapitres de la classe (chapitre étranger, ajouté ou supprimé ailleurs : `ChapterListMismatchError`, 409), et la page relit la base après chaque enregistrement. À rang
 égal, toutes les listes départagent par `id`, comme le lien du cours (`display_order, id`) : prof,
 élève, lien et paquets de révision montrent le même ordre.
@@ -379,7 +379,7 @@ Réponses illisibles → tuiles sans maîtrise et « Progression indisponible »
 Les réponses d'un **contrôle** comptent aussi (validé par David le 2026-12-01) : aucun réglage ne
 cache aujourd'hui les résultats d'un contrôle. Si un jour un contrôle les cache jusqu'à ce que le
 prof les publie, il faudra écarter ses réponses ici, sinon la tuile qui passe au vert laisserait
-deviner le verdict. _Vérifié le 2026-12-01._
+deviner le verdict.
 
 **Tableau du prof** (PR 4 du 2026-12-01, `src/lib/server/chapter-check-table.ts`,
 `ChapterCheckTable.svelte`). Sur la page du chapitre côté prof, au-dessus de « Progression des
@@ -392,7 +392,9 @@ au vert. Les réponses de toute la classe se lisent d'un coup (`readClassMastery
 policy `skill_attempts_select_teacher`) : aucun accès nouveau. Aucune série publiée → pas de
 tableau ; réponses illisibles → cases « – » et « Progression indisponible ». La liste des élèves de
 la page (ce tableau et celui des objectifs) suit le **mode test** (`getTeacherTestMode`) : élèves
-de test en mode test, vrais élèves sinon (avant : toujours les vrais). _Vérifié le 2026-12-01._
+de test en mode test, vrais élèves sinon.
+
+_Vérifié le 2026-12-08._
 
 ### Publier une fiche = la distribuer
 
@@ -403,6 +405,8 @@ L'affectation créée désigne la **dernière version prête** de la fiche au mo
 (`mainWorksheetTrackId`).
 Détails : [fiches-et-pdf.md](fiches-et-pdf.md) et le chantier
 [publication progressive](../wip/publication-progressive-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ### Modèles de chapitre
 
@@ -470,19 +474,19 @@ après la garde de publication.
   (sections d'abord, fichiers copiés sous `templates/<id>/…`) AVANT de créer l'instanciation (sinon
   la base diffuserait des doublons), puis le chapitre **adopte** chaque élément (`source_id`) : mêmes
   identifiants, publications et cases cochées gardées. L'ancien fichier `chapters/…` reste (étape 5).
-  Un chapitre déjà rattaché garde son rattachement : copie sans adoption, et sans ce qu'il a
-  masqué. Une adoption ratée n'est pas un succès silencieux : `warning` dans le résultat (action
+  Ce que le chapitre a masqué n'est pas copié. Un chapitre déjà rattaché garde son
+  rattachement : copie sans adoption. Une adoption ratée n'est pas un succès silencieux : `warning` dans le résultat (action
   `createTemplate`).
-- **Supprimer un modèle** (`deleteChapterTemplate`) : refusé (`TemplateInUseError`, « archivez-le »,
+- **Supprimer un modèle** (`deleteChapterTemplate`) : refusé s'il est archivé (on ne détruit pas
+  une trace), puis refusé (`TemplateInUseError`, « archivez-le »,
   409 sur la page) tant qu'un chapitre non
   détaché le relie OU qu'une seule ligne de lien désigne un de ses éléments — vérifié avant de
   toucher au moindre fichier. Sinon la ligne du modèle est supprimée (vérifiée), puis ses fichiers
   `templates/<id>/` par le **client service** (la règle de stockage du professeur exige que le
   modèle existe), strictement dans ce dossier.
 - **Dans le chapitre**, une ligne de lien ne se supprime pas (actions `deleteDocument`,
-  `deleteChecklistItem`, `unlinkExercise`, `unlinkWorksheet`, `unlinkSeries` et les routes
-  `DELETE api/…/documents/[docId]`, `checklist/[itemId]`, `exercises/[linkId]`,
-  `worksheets/[linkId]` : 409 « masquez-le ») — le refus vit dans les fonctions mêmes
+  `deleteChecklistItem`, `unlinkExercise`, `unlinkWorksheet`, `unlinkSeries` : 409
+  « masquez-le ») — le refus vit dans les fonctions mêmes
   (`.is('source_id', null)`, `LinkedElementError`) — et son fichier n'est jamais touché ;
   `setHidden` la masque (et la dépublie) ou la démasque.
 - **Servir un fichier** (`api/documents/[id]`) : la ligne est lue avec le client de l'utilisateur
@@ -490,22 +494,19 @@ après la garde de publication.
   téléchargé avec le **client service** — l'élève n'a aucune règle de stockage sur `templates/…`.
   Le chemin vient toujours de la ligne lue, borné à `chapters/` ou `templates/`.
 
-- **Reprise des modèles à snapshot** (étape 4, faite en prod le 2026-10-14) : le modèle de 1SPE,
-  qui n'avait son contenu que dans `content_snapshot`, a reçu ses lignes, son chapitre d'origine
-  les a adoptées et le chapitre de 1SPE 2 a été réparé ; l'outil (`migrateSnapshotTemplate` et son script
-  `reprise-modeles-adr0029`) a été retiré à l'étape 5 — plus aucun modèle à snapshot.
-  Historique : [journal](../archive/wip/refonte-modeles-chapitre-progress.md).
+- **Reprise des modèles à snapshot** (faite en prod le 2026-10-14) : plus aucun modèle à
+  snapshot, l'outil de reprise est retiré. Historique :
+  [journal](../archive/wip/refonte-modeles-chapitre-progress.md).
 
 - **Refus d'un modèle inutilisable** : un brouillon ou un modèle archivé fait rendre à
   `instantiateTemplate` une `TemplateUnusableError`, dont le message est écrit pour le professeur
   (« publiez-le d'abord »). Les deux appelants (actions `instantiateFromTemplate` et
   `instantiate`) la rendent en **409**
   avec ce message ; toute autre erreur reste une panne (500, message générique, jamais le texte
-  Postgres). Le dialogue « Créer depuis un template » de la page Cours **grise** ces modèles,
-  statut dans le libellé (`src/lib/utils/template-select-items.ts`). Avant le 2026-10-14, il
-  proposait les brouillons, et le refus s'affichait « Erreur lors de la creation… ».
+  Postgres). Le dialogue « Créer depuis un modèle » de la page Cours **grise** ces modèles,
+  statut dans le libellé (`src/lib/utils/template-select-items.ts`).
 
-- **Pages** (onglet « Templates » du hub Contenu, vérifié le 2026-10-13) :
+- **Pages** (onglet « Templates » du hub Contenu) :
   `src/routes/(protected)/dashboard/teacher/contenu/templates/` — liste (`listChapterTemplates`,
   filtres validés par `listTemplatesQuerySchema`, valeurs par défaut si invalides), `new/`
   (action `create`, `createChapterTemplateSchema`) et `[templateId]/` (plan du modèle dans
@@ -518,6 +519,8 @@ après la garde de publication.
 - **Compteurs** (documents, objectifs, corvées, fiches, séries ; liste des modèles, page du
   modèle, aperçu « Créer depuis un modèle » de la page Cours) : lus
   dans le contenu réel non retiré (`countTemplateContent`, appelé par `listChapterTemplates`).
+
+_Vérifié le 2026-12-08._
 
 ### Séance et travaux à faire
 
