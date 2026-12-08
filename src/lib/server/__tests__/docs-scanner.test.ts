@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 import {
 	docCategoryName,
 	filterDocCategories,
+	getDocumentContent,
+	readDocFile,
 	orderDocCategories,
 	type DocCategory
 } from '#lib/server/docs-scanner.ts';
@@ -79,5 +81,16 @@ describe('filterDocCategories', () => {
 
 	it('rien ne correspond : aucune rubrique', () => {
 		expect(filterDocCategories(categories, 'introuvable')).toEqual([]);
+	});
+});
+
+describe('lecture des docs embarquées (finding M7)', () => {
+	it('un chemin qui sort de docs/ ne lit rien', async () => {
+		expect(await readDocFile('../package.json')).toBeNull();
+		expect(await readDocFile('systeme/../../.env')).toBeNull();
+		await expect(getDocumentContent('..', '.env.md')).rejects.toThrow('Document not found');
+	});
+	it('un fichier qui n’est pas un .md ne lit rien', async () => {
+		expect(await readDocFile('ref/inexistant.json')).toBeNull();
 	});
 });
