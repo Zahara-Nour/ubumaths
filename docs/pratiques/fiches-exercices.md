@@ -1,18 +1,21 @@
 ---
 couvre:
   - 'scripts/fiches/**'
+verifie: 2026-12-08
 ---
 
 # Créer des fiches d'exercices — démarche, choix et pièges
 
 > Une **évaluation** (sujets A/B, type `assessment`) se crée par un dossier et `pnpm evaluation:creer` : [evaluations.md](evaluations.md).
 
-> Rédigé le 2026-09-26, après les 18 fiches de 1re spécialité (8 thèmes + géométrie repérée).
-> Outillage : `scripts/fiches/` (#453). Scripts de création : `scripts/create-*-1spe.ts`.
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Rédigé le 2026-09-26, après les 18 fiches de 1re spécialité (8 thèmes + géométrie repérée).
+> Outillage : `scripts/fiches/` (#453). Scripts de création : `scripts/create-*.ts` (`-1spe`, `-2nde`, `-tcomp`, `-tspe`).
 
 Une fiche se fabrique **hors de l'application** : les exercices sont rédigés en fichiers `.md`
 (ubumark), vérifiés (calculs, rendu écran, PDF de production), puis écrits en base par un script
 gardé. On ne passe par l'éditeur qu'ensuite, pour retoucher.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -246,7 +249,7 @@ Puis versionner le script de création (branche → PR), et mettre à jour ce do
    base ne contient le défaut, « 0 changement » ne prouve rien : c'est le test qui prouve.
 4. Recompiler les fiches existantes les plus exposées (`regen-depuis-base.ts`).
 
-_§ 2.1 à 2.7 vérifiés le 2026-12-08 (scripts, options, garde-fous, ADR, fonctions citées confrontés)._
+_Vérifié le 2026-12-08 (§ 2.1 à 2.7 : scripts, options, garde-fous, ADR 0011/0019/0041/0044, fonctions citées confrontés au code)._
 
 ---
 
