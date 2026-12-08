@@ -1,67 +1,13 @@
-import { marked } from 'marked';
+import { Marked, type Tokens } from 'marked';
 import hljs from 'highlight.js';
-import { slugify } from '#lib/utils/string.ts';
-import { createServerLogger } from '#lib/utils/logger.ts';
+import { posix } from 'node:path';
 
-const logger = createServerLogger('server/markdown-parser');
+// Types
 
-// Configure marked
-marked.setOptions({
-	gfm: true, // GitHub Flavored Markdown
-	breaks: true // Convert \n to <br>
-});
-
-// Custom renderer with syntax highlighting and link fixing
-const renderer = new marked.Renderer();
-
-renderer.code = function ({ text, lang }: { text: string; lang?: string }) {
-	if (lang && hljs.getLanguage(lang)) {
-		try {
-			const highlighted = hljs.highlight(text, { language: lang }).value;
-			return `<pre><code class="hljs language-${lang}">${highlighted}</code></pre>`;
-		} catch (err) {
-			logger.error('Highlight error:', err);
-		}
-	}
-	const autoHighlighted = hljs.highlightAuto(text).value;
-	return `<pre><code class="hljs">${autoHighlighted}</code></pre>`;
-};
-
-// Fix relative markdown links to absolute doc paths
-renderer.link = function ({
-	href,
-	title,
-	text
-}: {
-	href: string;
-	title?: string | null;
-	text: string;
-}) {
-	// Transform relative .md links to absolute doc paths
-	if (href && href.endsWith('.md') && !href.startsWith('http') && !href.startsWith('/')) {
-		// Remove .md extension and prepend /dashboard/admin/docs/
-		const cleanHref = href.replace(/\.md$/, '');
-		href = `/dashboard/admin/docs/${cleanHref}`;
-	}
-
-	const titleAttr = title ? ` title="${title}"` : '';
-	return `<a href="${href}"${titleAttr}>${text}</a>`;
-};
-
-marked.setOptions({ renderer });
-
-export interface DocumentMetadata {
-	path: string;
-	title: string;
-	category: string;
-	status?: string;
-	lastUpdated?: string;
-}
-
-export interface ParsedDocument {
-	html: string;
-	metadata: DocumentMetadata;
-	toc: TableOfContentsItem[];
+/** En-tête YAML d'une doc : le code qu'elle décrit et sa date de revérification complète. */
+export interface DocFrontmatter {
+	couvre: string[];
+	verifie: string | null;
 }
 
 export interface TableOfContentsItem {
@@ -70,102 +16,185 @@ export interface TableOfContentsItem {
 	level: number;
 }
 
-/**
- * Parse markdown content to HTML with metadata extraction
- */
-export async function parseMarkdown(content: string, filePath: string): Promise<ParsedDocument> {
-	// Extract metadata from frontmatter or content
-	const metadata = extractMetadata(content, filePath);
-
-	// Generate table of contents
-	const toc = generateTableOfContents(content);
-
-	// Parse markdown to HTML
-	const html = await marked.parse(content);
-
-	return {
-		html,
-		metadata,
-		toc
-	};
+export interface ParsedDocument {
+	html: string;
+	title: string;
+	toc: TableOfContentsItem[];
+	frontmatter: DocFrontmatter;
 }
 
-/**
- * Extract metadata from markdown content
- */
-function extractMetadata(content: string, filePath: string): DocumentMetadata {
-	// Extract title (first # heading)
-	const titleMatch = content.match(/^#\s+(.+)$/m);
-	const title = titleMatch ? titleMatch[1].replace(/\p{Emoji}/gu, '').trim() : 'Untitled';
+// Constantes
 
-	// Extract status if present
-	const statusMatch = content.match(/\*\*Status\*\*\s*:\s*(.+)/);
-	const status = statusMatch ? statusMatch[1].trim() : undefined;
+/** Adresse de la page Documentation de l'admin. */
+export const DOCS_BASE_URL = '/dashboard/admin/docs';
 
-	// Extract last updated date if present
-	const dateMatch = content.match(/\*\*Last Updated\*\*\s*:\s*(.+)/i);
-	const lastUpdated = dateMatch ? dateMatch[1].trim() : undefined;
+/** Un lien vers un fichier hors des docs embarquées s'ouvre sur GitHub (dépôt public). */
+const REPO_BLOB_URL = 'https://github.com/Zahara-Nour/ubumaths/blob/main';
 
-	// Determine category from file path
-	const category = extractCategory(filePath);
+const FRONTMATTER = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/;
 
-	return {
-		path: filePath,
-		title,
-		category,
-		status,
-		lastUpdated
-	};
-}
+/** `https:`, `mailto:`… : une adresse complète, laissée telle quelle. */
+const URL_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 
-/**
- * Extract category from file path
- */
-function extractCategory(filePath: string): string {
-	const parts = filePath.split('/');
+const HTML_ENTITIES: Record<string, string> = {
+	'&amp;': '&',
+	'&lt;': '<',
+	'&gt;': '>',
+	'&quot;': '"',
+	'&#39;': "'"
+};
 
-	if (parts.includes('features')) return 'Features';
-	if (parts.includes('architecture')) return 'Architecture';
-	if (parts.includes('guides')) return 'Guides';
-	if (parts.includes('development')) return 'Development';
-	if (parts.includes('contributing')) return 'Contributing';
+// Functions
 
-	return 'Documentation';
-}
+/** Sépare l'en-tête YAML (`couvre:`, `verifie:`) du texte de la doc. */
+export function splitFrontmatter(content: string): { frontmatter: DocFrontmatter; body: string } {
+	const frontmatter: DocFrontmatter = { couvre: [], verifie: null };
+	const match = content.match(FRONTMATTER);
+	if (!match) return { frontmatter, body: content };
 
-/**
- * Generate table of contents from markdown headers
- */
-function generateTableOfContents(content: string): TableOfContentsItem[] {
-	const toc: TableOfContentsItem[] = [];
-	const headerRegex = /^(#{1,6})\s+(.+)$/gm;
-	const usedIds = new Set<string>();
-
-	let match;
-	while ((match = headerRegex.exec(content)) !== null) {
-		const level = match[1].length;
-		const text = match[2].replace(/\p{Emoji}/gu, '').trim();
-
-		// Skip level 1 headers (main title)
-		if (level === 1) continue;
-
-		// Generate ID from text (slugify)
-		const id = slugify(text);
-
-		// Ensure unique ID by appending number if needed
-		let uniqueId = id;
-		let counter = 1;
-		while (usedIds.has(uniqueId)) {
-			uniqueId = `${id}-${counter}`;
-			counter++;
+	let inCouvre = false;
+	for (const line of match[1].split('\n')) {
+		const key = line.match(/^(\w+):\s*(.*)$/);
+		if (key) {
+			const [, name, value] = key;
+			inCouvre = name === 'couvre' && value === '';
+			if (name === 'couvre' && value.startsWith('[')) {
+				frontmatter.couvre = value
+					.replace(/^\[|\]$/g, '')
+					.split(',')
+					.map(unquote)
+					.filter((item) => item.length > 0);
+			}
+			if (name === 'verifie') frontmatter.verifie = unquote(value) || null;
+			continue;
 		}
-		usedIds.add(uniqueId);
+		const item = line.match(/^\s+-\s+(.+)$/);
+		if (inCouvre && item) frontmatter.couvre.push(unquote(item[1]));
+	}
+	return { frontmatter, body: content.slice(match[0].length) };
+}
 
-		toc.push({ id: uniqueId, text, level });
+function unquote(text: string): string {
+	return text.trim().replace(/^(['"])(.*)\1$/, '$2');
+}
+
+/**
+ * Où mène un lien écrit dans la doc `docPath` (chemin sous `docs/`). Les liens des docs
+ * sont relatifs à leur dossier, comme sur GitHub : `atelier.md` lu depuis `systeme/`
+ * est `systeme/atelier.md`. Un `.md` ou un dossier de `docs/` → la page Documentation ;
+ * tout autre fichier du dépôt → GitHub.
+ */
+export function resolveDocHref(href: string, docPath: string): string {
+	if (URL_SCHEME.test(href) || href.startsWith('#') || href.startsWith('/')) return href;
+
+	// `chemin?requête#ancre` : la requête et l'ancre suivent la cible résolue
+	const suffixIndex = href.search(/[?#]/);
+	const target = suffixIndex === -1 ? href : href.slice(0, suffixIndex);
+	const anchor = suffixIndex === -1 ? '' : href.slice(suffixIndex);
+	if (target === '') return anchor;
+
+	const fromRepo = posix.normalize(posix.join('docs', posix.dirname(docPath), target));
+	// Hors du dépôt : rien à quoi mener
+	if (fromRepo.startsWith('../')) return href;
+	if (fromRepo !== 'docs' && !fromRepo.startsWith('docs/')) {
+		return `${REPO_BLOB_URL}/${fromRepo}${anchor}`;
 	}
 
-	return toc;
+	const inDocs = fromRepo.replace(/^docs\/?/, '').replace(/\/$/, '');
+	// Sans extension (`../pratiques`, `python/`) : un dossier, montré par la page
+	const isFolder = target.endsWith('/') || !posix.basename(inDocs).includes('.');
+	if (isFolder || inDocs === '') {
+		return `${DOCS_BASE_URL}${inDocs ? `/${inDocs}` : ''}${anchor}`;
+	}
+	if (!inDocs.endsWith('.md')) return `${REPO_BLOB_URL}/docs/${inDocs}${anchor}`;
+
+	const page = inDocs.replace(/\.md$/, '');
+	return page === 'README' ? `${DOCS_BASE_URL}${anchor}` : `${DOCS_BASE_URL}/${page}${anchor}`;
 }
 
-// Re-export from shared utility
-export { addHeaderIds } from '#lib/utils/markdown.ts';
+/**
+ * Ancre d'un titre, comme GitHub la calcule : minuscules, ponctuation retirée (accents
+ * gardés), un tiret par espace. Les liens `fichier.md#ancre` des docs sont écrits ainsi.
+ */
+export function githubSlug(text: string): string {
+	return text
+		.trim()
+		.toLowerCase()
+		.replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '')
+		.replace(/\s/g, '-');
+}
+
+function htmlToText(html: string): string {
+	return html
+		.replace(/<[^>]*>/g, '')
+		.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => HTML_ENTITIES[entity] ?? entity);
+}
+
+function escapeHtml(text: string): string {
+	return text
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;');
+}
+
+/**
+ * Rend une doc de `docs/` (`docPath` : chemin sous `docs/`) : HTML sans son titre, titre,
+ * sommaire et en-tête YAML à part. Une instance de `marked` par appel : les liens se résolvent
+ * depuis le dossier de CETTE doc.
+ */
+export async function parseMarkdown(content: string, docPath: string): Promise<ParsedDocument> {
+	const { frontmatter, body } = splitFrontmatter(content);
+	const toc: TableOfContentsItem[] = [];
+	const usedIds = new Set<string>();
+	let title: string | null = null;
+
+	const marked = new Marked({
+		gfm: true,
+		// Les docs sont coupées à ~110 colonnes par prettier : un retour à la ligne
+		// ne coupe pas le paragraphe
+		breaks: false,
+		walkTokens(token) {
+			if (token.type === 'link') token.href = resolveDocHref(token.href, docPath);
+		},
+		renderer: {
+			heading({ tokens, depth }: Tokens.Heading) {
+				const inner = this.parser.parseInline(tokens);
+				const text = htmlToText(inner)
+					.replace(/\p{Extended_Pictographic}/gu, '')
+					.trim();
+				const base = githubSlug(text);
+				// Le premier titre de niveau 1 est le titre de la page, affiché par elle ;
+				// son ancre reste prise, comme sur GitHub
+				if (depth === 1 && title === null) {
+					title = text;
+					usedIds.add(base);
+					return '';
+				}
+
+				let id = base;
+				for (let counter = 1; usedIds.has(id); counter++) id = `${base}-${counter}`;
+				usedIds.add(id);
+				if (depth >= 2) toc.push({ id, text, level: depth });
+
+				return `<h${depth} id="${escapeHtml(id)}">${inner}</h${depth}>\n`;
+			},
+			code({ text, lang }: Tokens.Code) {
+				const language = lang?.trim().split(/\s+/)[0];
+				if (language && hljs.getLanguage(language)) {
+					const highlighted = hljs.highlight(text, { language }).value;
+					return `<pre><code class="hljs language-${escapeHtml(language)}">${highlighted}</code></pre>\n`;
+				}
+				return `<pre><code class="hljs">${escapeHtml(text)}</code></pre>\n`;
+			}
+		}
+	});
+
+	const html = await marked.parse(body);
+	return {
+		html,
+		title: title ?? posix.basename(docPath, '.md'),
+		toc,
+		frontmatter
+	};
+}

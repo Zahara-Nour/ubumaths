@@ -1,0 +1,172 @@
+/**
+ * Rendu des docs de l'admin (chantier page-documentation, PR 1) : liens résolus depuis
+ * le dossier de la doc lue, en-tête YAML hors du rendu, paragraphes non hachés,
+ * ancres des titres comme sur GitHub (les liens des docs sont écrits pour GitHub).
+ */
+import { describe, expect, it } from 'vitest';
+import {
+	githubSlug,
+	parseMarkdown,
+	resolveDocHref,
+	splitFrontmatter
+} from '#lib/server/markdown-parser.ts';
+
+// Constantes
+
+const DOCS = '/dashboard/admin/docs';
+const REPO = 'https://github.com/Zahara-Nour/ubumaths/blob/main';
+
+describe('resolveDocHref : liens relatifs, depuis le dossier de la doc lue', () => {
+	it('une doc du même dossier', () => {
+		expect(resolveDocHref('atelier.md', 'systeme/questions.md')).toBe(`${DOCS}/systeme/atelier`);
+	});
+
+	it('une doc d’un autre dossier, ancre gardée', () => {
+		expect(resolveDocHref('../pratiques/tests.md#vérifier', 'systeme/questions.md')).toBe(
+			`${DOCS}/pratiques/tests#vérifier`
+		);
+	});
+
+	it('depuis la carte (racine de docs/)', () => {
+		expect(resolveDocHref('systeme/auth.md', 'README.md')).toBe(`${DOCS}/systeme/auth`);
+	});
+
+	it('la carte elle-même', () => {
+		expect(resolveDocHref('../README.md', 'systeme/auth.md')).toBe(DOCS);
+	});
+
+	it('un dossier : sa page (README ou liste)', () => {
+		expect(resolveDocHref('systeme/', 'README.md')).toBe(`${DOCS}/systeme`);
+		expect(resolveDocHref('python/', 'systeme/auth.md')).toBe(`${DOCS}/systeme/python`);
+	});
+
+	it('un dossier sans / final : sa page aussi', () => {
+		expect(resolveDocHref('../pratiques', 'systeme/auth.md')).toBe(`${DOCS}/pratiques`);
+	});
+
+	it('une requête suit la cible résolue, comme une ancre', () => {
+		expect(resolveDocHref('a.md?x=1', 'systeme/auth.md')).toBe(`${DOCS}/systeme/a?x=1`);
+	});
+
+	it('hors de docs/ : le fichier sur GitHub', () => {
+		expect(resolveDocHref('../../CONTEXT.md', 'systeme/auth.md')).toBe(`${REPO}/CONTEXT.md`);
+		expect(resolveDocHref('../src/lib/x.ts#L3', 'README.md')).toBe(`${REPO}/src/lib/x.ts#L3`);
+	});
+
+	it('un fichier de docs/ qui n’est pas un .md : sur GitHub', () => {
+		expect(resolveDocHref('schema.json', 'systeme/auth.md')).toBe(
+			`${REPO}/docs/systeme/schema.json`
+		);
+	});
+
+	it('adresses complètes, ancres seules et chemins absolus : inchangés', () => {
+		expect(resolveDocHref('https://exemple.test/a.md', 'README.md')).toBe(
+			'https://exemple.test/a.md'
+		);
+		expect(resolveDocHref('mailto:x@exemple.test', 'README.md')).toBe('mailto:x@exemple.test');
+		expect(resolveDocHref('#plus-bas', 'systeme/auth.md')).toBe('#plus-bas');
+		expect(resolveDocHref('/dashboard', 'systeme/auth.md')).toBe('/dashboard');
+	});
+});
+
+describe('splitFrontmatter : en-tête YAML', () => {
+	it('lit couvre (liste en bloc, guillemets ou non) et verifie', () => {
+		const { frontmatter, body } = splitFrontmatter(
+			"---\ncouvre:\n  - 'src/lib/a/**'\n  - src/lib/b.ts\nverifie: 2026-12-08\n---\n\n# Titre\n"
+		);
+		expect(frontmatter).toEqual({
+			couvre: ['src/lib/a/**', 'src/lib/b.ts'],
+			verifie: '2026-12-08'
+		});
+		expect(body.trim()).toBe('# Titre');
+	});
+
+	it('lit couvre en ligne', () => {
+		const { frontmatter } = splitFrontmatter("---\ncouvre: ['a.ts', b.ts]\n---\n# T\n");
+		expect(frontmatter.couvre).toEqual(['a.ts', 'b.ts']);
+	});
+
+	it('sans en-tête : rien, texte intact', () => {
+		const { frontmatter, body } = splitFrontmatter('# Titre\n\n---\n\nsuite\n');
+		expect(frontmatter).toEqual({ couvre: [], verifie: null });
+		expect(body).toBe('# Titre\n\n---\n\nsuite\n');
+	});
+});
+
+describe('githubSlug : ancres comme GitHub', () => {
+	it('garde les accents, retire la ponctuation, un tiret par espace', () => {
+		expect(githubSlug('Doc revérifiée : verifie:')).toBe('doc-revérifiée--verifie');
+		expect(githubSlug('BackLink — bouton retour (obligatoire)')).toBe(
+			'backlink--bouton-retour-obligatoire'
+		);
+	});
+});
+
+describe('parseMarkdown : rendu d’une doc', () => {
+	it('l’en-tête YAML n’est pas rendu ; il est rendu à part', async () => {
+		const doc = await parseMarkdown(
+			"---\ncouvre:\n  - 'src/x/**'\n---\n\n# Le titre\n\nTexte.\n",
+			'systeme/x.md'
+		);
+		expect(doc.html).not.toContain('couvre');
+		expect(doc.html).not.toContain('<hr');
+		expect(doc.title).toBe('Le titre');
+		// Le titre est affiché par la page, pas une seconde fois dans le texte
+		expect(doc.html).not.toContain('Le titre');
+		expect(doc.frontmatter.couvre).toEqual(['src/x/**']);
+	});
+
+	it('un retour à la ligne du fichier ne coupe pas le paragraphe', async () => {
+		const doc = await parseMarkdown('# T\n\nune ligne\nla suite\n', 'systeme/x.md');
+		expect(doc.html).not.toContain('<br');
+		expect(doc.html).toContain('une ligne\nla suite');
+	});
+
+	it('les liens sont résolus depuis le dossier de la doc', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\nVoir [tests](../pratiques/tests.md).\n',
+			'systeme/x.md'
+		);
+		expect(doc.html).toContain(`href="${DOCS}/pratiques/tests"`);
+	});
+
+	it('le texte d’un lien garde sa mise en forme', async () => {
+		const doc = await parseMarkdown('# T\n\n[`code` **gras**](y.md)\n', 'systeme/x.md');
+		expect(doc.html).toContain('<code>code</code> <strong>gras</strong></a>');
+	});
+
+	it('titres : ancres GitHub, uniques, et sommaire des niveaux 2 et plus', async () => {
+		const doc = await parseMarkdown(
+			'# Titre\n\n## Doc revérifiée : `verifie:`\n\n### Détail\n\n## Détail\n',
+			'systeme/x.md'
+		);
+		expect(doc.html).toContain('<h2 id="doc-revérifiée--verifie">');
+		expect(doc.html).toContain('<h3 id="détail">');
+		expect(doc.html).toContain('<h2 id="détail-1">');
+		expect(doc.toc).toEqual([
+			{ id: 'doc-revérifiée--verifie', text: 'Doc revérifiée : verifie:', level: 2 },
+			{ id: 'détail', text: 'Détail', level: 3 },
+			{ id: 'détail-1', text: 'Détail', level: 2 }
+		]);
+	});
+
+	it('l’ancre du titre de la page reste prise : un titre homonyme prend -1', async () => {
+		const doc = await parseMarkdown('# Règles\n\n## Règles\n', 'systeme/x.md');
+		expect(doc.html).toContain('<h2 id="règles-1">');
+	});
+
+	it('code : coloré si la langue est connue, sinon échappé tel quel', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\n```ts\nconst a = 1;\n```\n\n```\n<b>brut</b>\n```\n',
+			'systeme/x.md'
+		);
+		expect(doc.html).toContain('<code class="hljs language-ts">');
+		expect(doc.html).toContain('<span class="hljs-keyword">const</span>');
+		expect(doc.html).toContain('&lt;b&gt;brut&lt;/b&gt;');
+	});
+
+	it('sans titre de niveau 1 : le nom du fichier', async () => {
+		const doc = await parseMarkdown('Texte seul.\n', 'pratiques/mon-fichier.md');
+		expect(doc.title).toBe('mon-fichier');
+	});
+});
