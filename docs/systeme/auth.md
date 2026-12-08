@@ -9,6 +9,8 @@ couvre:
   - src/lib/server/redirectHandle.ts
   - src/lib/server/class-signup-link.ts
   - src/lib/utils/class-signup-link.ts
+  - src/lib/server/confirmation-welcome.ts
+  - src/lib/utils/welcome-param.ts
   - 'src/lib/server/auth/**'
   - 'src/lib/server/middleware/**'
   - src/lib/server/adminElevation.ts
