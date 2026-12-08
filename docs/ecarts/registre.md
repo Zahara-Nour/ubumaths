@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V273 · L182 · M79 · C68 · D51 · T40 · E101
+Derniers numéros : V276 · L182 · M80 · C68 · D51 · T40 · E101
 
 ## Écarts
 
@@ -601,3 +601,7 @@ Derniers numéros : V273 · L182 · M79 · C68 · D51 · T40 · E101
 - L182 · bug latent · questions · Génération d'instance : {{eval:factorial(n)}} dans un énoncé ou une réponse, avec n tiré négatif, fait échouer la génération au lieu de relancer le tirage (une variable eval: relance) : un modèle n: -2..3 peut échouer au hasard. Une variable non-eval b: 1/a avec a = 0 s'affiche \dfrac{1}{0} sans relance ni avertissement. Relevé par le lot L111 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V272 · bug visible · questions · Le message « Fonction inconnue : … Fonctions disponibles : sqrt, …, sign » de generateInstance ne cite ni factorial, ni binom, ni gcd, ni mod, qui existent (source exacte non repérée). Aussi : $P : {{a}}x+{{c}}$ avec cleanCoefficients s'affiche « P : 1 x » (le 1 reste ; « : » lu comme opérateur ?). Relevé par le lot L111 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V273 · bug visible · fiches · src/lib/components/worksheets/PdfPreview.svelte:390-392 : quand la compilation échoue avec Typst chargé, typstError est rempli mais jamais affiché (l'affichage, l. 775, exige !typst) : le prof n'a qu'un toast générique. Textes sans accents dans PdfPreview.svelte (l. 387 « PDF genere avec succes », 392 et 660 « generation », « Apercu », « Reessayer ») et student/worksheets/WorksheetHeader.svelte:106. Relevé par le lot L112 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V274 · bug visible · mathAST · Valeur fausse : .limite 1/(e^{-1/x}sin(1/x)) en 0⁺ rend +∞ alors qu'il n'y a pas de limite (limits/sign-tracking.ts, oscillatesUnboundedNear). Relevé par le lot L83 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V275 · bug visible · mathAST · .simplifier e^{\ln(-1/2)} écrit e^{ln(−1) − ln 2} : l'étape ln(a/b) = ln a − ln b (règle ln-quotient du moteur pédagogique) est appliquée à a = −1 et fait apparaître ln(−1). Relevé par le lot L83 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V276 · bug visible · mathAST · Étapes et conditions mal écrites : .simplifier \frac{e^{2x}x}{e^x x} propose « pour e ≠ 0 et x ≠ 0 » (condition sur la constante d'Euler, pedagogical-simplify/under-condition.ts) ; .simplifier (x^3-2)/(x^3-2) propose ℝ \ {1,2599210498948732} (décimal au lieu de ∛2) ; .résoudre d'une inéquation rationnelle : la 1re étape « Inéquation rationnelle » porte l'explication du second degré. Relevé par le lot L83 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M80 · code mort · mathAST · detectSymmetry (src/lib/mathAST/analysis/symmetry.ts:506) dit « aucune, prouvé » pour ∛x, qui est impaire ; aucun appelant en production (code mort hors réexports). Relevé par le lot L83 de page-documentation, 2026-12-08 · preuve : à la main · à faire
