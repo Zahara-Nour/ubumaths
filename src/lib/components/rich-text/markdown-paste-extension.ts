@@ -195,7 +195,9 @@ export const MarkdownPaste = Extension.create<MarkdownPasteOptions>({
 						// Convert Markdown to TipTap JSON
 						const json = markdownToTipTap(normalizedText, {
 							// Encadrés d'activité seulement dans l'éditeur du cahier
-							activityCallouts: editor.storage.activityCallout?.enabled ?? false
+							activityCallouts: editor.storage.activityCallout?.enabled ?? false,
+							// Pastilles de points seulement dans l'éditeur du cahier (catalogue fourni)
+							curriculumPoints: Boolean(editor.storage.curriculumPoint?.catalog)
 						});
 
 						// Only process if we got valid content

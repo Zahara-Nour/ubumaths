@@ -51,7 +51,7 @@ et la façon d'**afficher** sans risque un contenu écrit par quelqu'un d'autre.
   extensions TipTap (StarterKit, listes, colonnes, code, liens, couleurs, alignement,
   indices, tâches, tableaux, images, vidéo, formules, variables de modèle, liens de ressource,
   tableaux de variations, droites graduées, arbres de probabilité, cercles trigonométriques,
-  encadrés `ActivityCallout`, `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v31`) : les extensions
+  encadrés `ActivityCallout`, pastilles `CurriculumPoint`, `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v32`) : les extensions
   qui portent un plugin ProseMirror ne doivent exister qu'une fois, sinon deux éditeurs sur la
   même page lèvent « duplicate keyed plugin ». `getEditorProps({ minHeight })` donne les classes
   `prose` de la zone d'édition. Appelants : `RichTextEditor` (les deux fonctions) et `RichTextDisplay` (`createEditorExtensions`).
@@ -77,6 +77,24 @@ dans `storage.activityCallout.enabled` : extensions partagées entre les éditeu
 
 Tests : `src/lib/extensions/__tests__/activity-callout-extension.svelte.test.ts` ; à l'écran,
 `e2e/verifs/cahier-encadres.spec.ts`.
+
+### Pastilles de points (`src/lib/extensions/curriculum-point-extension.ts`)
+
+Nœud `curriculumPoint` en ligne, **atomique** (on l'efface d'un bloc), attributs `id` et `label` ;
+markdown `[[point:<uuid>|<repère>]]` ([ubumark.md](ubumark.md)). Registré dans **tous** les
+éditeurs : un markdown qui en contient doit s'importer partout. La page de la séance passe le
+catalogue des points (prop `pointCatalog` de `RichTextEditor`, écrit dans
+`storage.curriculumPoint.catalog` et `storage.resourceLink.points`) : la pastille montre alors
+l'intitulé **actuel** du point (`describePastille`) coupé à 40 caractères, complet au survol,
+« · archivé » ou barrée si le point est archivé ou introuvable ; les vues se redessinent quand le
+catalogue change (`storage.curriculumPoint.refresh`). Sans catalogue, le repère écrit. `[[` propose
+« Point du programme » seulement avec un catalogue, et `[[point:` cherche dans celui-ci, sans
+réseau ([cours-et-chapitres.md](cours-et-chapitres.md#couverture-du-programme)). Styles :
+`.curriculum-point` dans `src/app.css`.
+
+Tests : `src/lib/extensions/__tests__/curriculum-point-extension.svelte.test.ts`,
+`src/lib/components/rich-text/__tests__/curriculum-point-roundtrip.test.ts` ; à l'écran,
+`e2e/verifs/cahier-pastilles.spec.ts`.
 
 ### Coller du markdown (`markdown-paste-extension.ts`, `markdown-detection.ts`)
 

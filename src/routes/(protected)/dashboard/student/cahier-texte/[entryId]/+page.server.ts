@@ -10,6 +10,7 @@
  */
 
 import { fetchStaffDirectory, soleTeacher } from '#lib/server/staff-directory.ts';
+import { contentForReader, homeworkForReader } from '#lib/resources/references.ts';
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -103,9 +104,10 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		entry: {
 			id: entry.id,
 			entryDate: entry.entry_date,
-			lessonContent: entry.lesson_content,
+			// Pastilles de points retirées avant l'envoi (invisibles pour l'élève)
+			lessonContent: contentForReader(entry.lesson_content),
 			// Un travail par échéance, dans l'ordre voulu par le professeur.
-			homework: [...entry.journal_entry_homework]
+			homework: homeworkForReader(entry.journal_entry_homework)
 				.sort((a, b) => a.display_order - b.display_order)
 				.map((h) => ({ id: h.id, content: h.content, dueDate: h.due_date })),
 			isPublished: entry.is_published,

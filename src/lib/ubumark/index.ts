@@ -63,6 +63,7 @@ export type {
 	MentionNode,
 	HintReferenceNode,
 	InternalLinkNode,
+	CurriculumPointNode,
 	InternalLinkReferenceType,
 	InlineNode,
 	// Block nodes

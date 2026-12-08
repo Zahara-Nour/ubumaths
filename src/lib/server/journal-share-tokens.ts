@@ -19,6 +19,7 @@ import { generateShareTokenString } from '#lib/server/exercise-share-tokens.ts';
 import { classSchoolYearExpiry } from '#lib/server/school-year.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { withBranches } from '#lib/server/worksheets/worksheet-classification.ts';
+import { contentForReader, homeworkForReader } from '#lib/resources/references.ts';
 
 const logger = createServerLogger('server/journal-share-tokens');
 
@@ -235,7 +236,18 @@ export async function resolveShareToken(
 		return null;
 	}
 
-	return (data as PublicJournal | null) ?? null;
+	const journal = (data as PublicJournal | null) ?? null;
+	if (!journal) return null;
+	// Pastilles de points retirées de ce que sert l'appli (la page du lien) ;
+	// la fonction SQL appelée directement par un porteur du jeton les rend encore.
+	return {
+		...journal,
+		entries: journal.entries.map((entry) => ({
+			...entry,
+			lesson_content: contentForReader(entry.lesson_content),
+			homework: homeworkForReader(entry.homework)
+		}))
+	};
 }
 
 /**
