@@ -61,6 +61,10 @@ le module voulu.
 | `src/lib/statistics/poisson.ts`               | P(λ) en flottants : P(X = k), queues, encadrement, quantile                                                                                                                                |
 | `src/lib/statistics/student.ts`               | T(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                  |
 | `src/lib/statistics/chi-squared.ts`           | χ²(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                 |
+| `src/lib/statistics/fisher.ts`                | F(d₁ ; d₂), d₁, d₂ réels > 0 : densité, queues, encadrement, quantile ; la cote d'une loi bêta mise à l'échelle (L4a)                                                                      |
+| `src/lib/statistics/gamma.ts`                 | Γ(k ; λ), forme k et **intensité** λ (Γ(1 ; λ) = E(λ), Γ(ν/2 ; 1/2) = χ²(ν)) : densité, queues, encadrement, quantile (L4a)                                                                |
+| `src/lib/statistics/beta.ts`                  | Bêta(a ; b) sur [0 ; 1] : densité, queues, encadrement, quantile cherché sur la cote x/(1 − x) ; fonctions « de la cote » reprises par Fisher (L4a)                                        |
+| `src/lib/statistics/hypergeometric.ts`        | H(N ; K ; n) exacte (n tirages sans remise parmi N dont K succès, N ⩽ 1000) : P(X = k) sur le dénominateur C(N, n), tableau, E, V, refus des paramètres (L4a)                              |
 | `src/lib/statistics/binomial-float.ts`        | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                                                                                                  |
 | `src/lib/statistics/law-events.ts`            | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue                                                                                    |
 | `src/lib/statistics/probability-text.ts`      | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ; `scientificNumberText` : tout nombre non nul, « 1,0 × 10⁻²² », « −2,7 × 10²² » |
@@ -589,30 +593,33 @@ _Vérifié le 2026-12-08._
 
 `pnpm test:server src/lib/statistics/__tests__/` (21 fichiers) :
 
-| Fichier                                         | Couvre                                                                                                              |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `summary.test.ts`                               | quartiles du programme, effectifs, pourcentages, refus situés                                                       |
-| `describe-and-fit.test.ts`                      | `describeList`, `fitAffine`                                                                                         |
-| `classes.test.ts`                               | classes, interpolation, contiguïté                                                                                  |
-| `grouping.test.ts`                              | regrouper une liste : pas, début, bornes, valeur sur une borne, dernière classe fermée, refus, largeur de départ    |
-| `categories.test.ts`, `cross-table.test.ts`     | qualitatives, tableau croisé                                                                                        |
-| `bivariate.test.ts`, `variable-change.test.ts`  | deux variables exactes, changements de variable                                                                     |
-| `random-variable.test.ts`                       | loi finie, `Fraction`                                                                                               |
-| `simulation.test.ts`, `simulation-laws.test.ts` | simulations, échantillonneurs par inversion                                                                         |
-| `simulation-golden.test.ts`                     | non-régression « or » : tirages exacts figés pour une graine                                                        |
-| `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                                          |
-| `arrondi-unique.test.ts`                        | la règle d'arrondi unique de `rounding.ts`                                                                          |
-| `exact-summary.test.ts`                         | `exactSummary` d'accord avec `describe` sur des séries tirées au sort                                               |
-| `simulation-normale.test.ts`                    | tirage de la loi normale par inversion                                                                              |
-| `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10            |
-| `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières |
-| `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`     |
-| `tests-reference.test.ts`                       | tests et intervalles face aux valeurs de référence (mpmath, SciPy), écart relatif 1e-10                             |
-| `tests-bords.test.ts`                           | refus, données dégénérées, conditions, cases attendues < 5, bornes ramenées dans [0 ; 1]                            |
+| Fichier                                         | Couvre                                                                                                                                                                               |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `summary.test.ts`                               | quartiles du programme, effectifs, pourcentages, refus situés                                                                                                                        |
+| `describe-and-fit.test.ts`                      | `describeList`, `fitAffine`                                                                                                                                                          |
+| `classes.test.ts`                               | classes, interpolation, contiguïté                                                                                                                                                   |
+| `grouping.test.ts`                              | regrouper une liste : pas, début, bornes, valeur sur une borne, dernière classe fermée, refus, largeur de départ                                                                     |
+| `categories.test.ts`, `cross-table.test.ts`     | qualitatives, tableau croisé                                                                                                                                                         |
+| `bivariate.test.ts`, `variable-change.test.ts`  | deux variables exactes, changements de variable                                                                                                                                      |
+| `random-variable.test.ts`                       | loi finie, `Fraction`                                                                                                                                                                |
+| `simulation.test.ts`, `simulation-laws.test.ts` | simulations, échantillonneurs par inversion                                                                                                                                          |
+| `simulation-golden.test.ts`                     | non-régression « or » : tirages exacts figés pour une graine                                                                                                                         |
+| `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                                                                                                           |
+| `arrondi-unique.test.ts`                        | la règle d'arrondi unique de `rounding.ts`                                                                                                                                           |
+| `exact-summary.test.ts`                         | `exactSummary` d'accord avec `describe` sur des séries tirées au sort                                                                                                                |
+| `simulation-normale.test.ts`                    | tirage de la loi normale par inversion                                                                                                                                               |
+| `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10                                                                             |
+| `lois-lot4.test.ts`                             | Fisher, gamma, bêta face aux valeurs de référence (1e-10) ; hypergéométrique exacte face aux fractions de Python ; liens Γ(1 ; λ) = E(λ), Γ(ν/2 ; 1/2) = χ²(ν), Bêta(1 ; 1) uniforme |
+| `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières                                                                  |
+| `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`                                                                      |
+| `tests-reference.test.ts`                       | tests et intervalles face aux valeurs de référence (mpmath, SciPy), écart relatif 1e-10                                                                                              |
+| `tests-bords.test.ts`                           | refus, données dégénérées, conditions, cases attendues < 5, bornes ramenées dans [0 ; 1]                                                                                             |
 
 Valeurs de référence : `tests/fixtures/lois/scipy-reference.json`, produit par
 `scripts/lois/valeurs-de-reference.py` (mpmath à 50 chiffres et SciPy, dans un venv **hors du
-projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script ; pour les tests et les
+projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script ; `valeurs-de-reference.py fisher gamma`
+ne recalcule que les lois nommées et reprend les autres du fichier (une seule exécution à la fois : deux
+exécutions parallèles s'écrasent) ; pour les tests et les
 intervalles : `tests/fixtures/lois/tests-reference.json`, produit par `scripts/lois/valeurs-tests.py`
 (même venv ; il part des flottants que reçoit le code, pas de leur écriture décimale).
 
