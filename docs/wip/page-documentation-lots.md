@@ -118,6 +118,20 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 - **L55** — « Liens avec `mathAST` et `statistics` », seconde moitié
 - **L56** — « Invariants », « État »
 
+`systeme/ubumark.md` (opus ; L13 a signé tout sauf les blocs spéciaux de « **Courbe** » à
+« **Monnaie à construire** ») — bornes = paragraphes en gras de « Blocs spéciaux » :
+
+- **L57** — de « **Courbe** » jusqu'avant « **Figure** »
+- **L58** — de « **Figure** » jusqu'avant « **Statistiques** »
+- **L59** — de « **Statistiques** » jusqu'avant « **QR code** » (lire `main` à jour : scènes de statistiques récentes)
+- **L60** — de « **QR code** » jusqu'avant « **Robot sur un quadrillage** »
+- **L61** — de « **Robot sur un quadrillage** » jusqu'avant « **Formule de tableur** »
+- **L62** — de « **Formule de tableur** » jusqu'avant « **Programme Python exécuté** »
+- **L63** — de « **Programme Python exécuté** » jusqu'avant « **Assemblage de cubes** »
+- **L64** — de « **Assemblage de cubes** » jusqu'avant « **Repère du solide et points par coordonnées** »
+- **L65** — de « **Repère du solide et points par coordonnées** » jusqu'avant « **Patron d'un solide** »
+- **L66** — de « **Patron d'un solide** » jusqu'à « ### Cases à compléter » (exclu) ; puis `verifie:` si tout est signé
+
 ### Vague 3 (grosses docs, une par lot)
 
 - **L12** (sonnet) — `systeme/atelier.md`
@@ -161,3 +175,8 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 | L39 | `base-de-donnees` : Questions et exercices, Chapitres signés ; M67, L163                                                                                                                                                                                                   | 53dbf68405 |
 | L44 | `serveur` avec `verifie:` ; C47, D47                                                                                                                                                                                                                                       | 5b6f0d529b |
 | L45 | `carte-des-fonctionnalites` avec `verifie:` ; M64                                                                                                                                                                                                                          | 5b6f0d529b |
+| L12 | `atelier` : 4 sections signées, ~50 lignes corrigées (renvois à `calcul.ts`) ; reste L46–L56                                                                                                                                                                               | 819ed23979 |
+| L13 | `ubumark` : 20 sections signées, ~30 corrections ; reste L57–L66                                                                                                                                                                                                           | c7a36e7649 |
+| L25 | `questions` § 5 début (figures) signé ; C49                                                                                                                                                                                                                                | 150f2f71d7 |
+| L36 | `fiches-et-pdf` : production PDF, début signé ; C48                                                                                                                                                                                                                        | 23734d8e4f |
+| L40 | `base-de-donnees` : Fiches signée ; V256, M68                                                                                                                                                                                                                              | c3cfc6e742 |
