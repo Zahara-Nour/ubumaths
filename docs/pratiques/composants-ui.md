@@ -284,6 +284,7 @@ let content = $state('');
 ```
 
 Props clés : `preset` (`'full'` par défaut), `toolbar`, `minHeight`, `maxHeight`, `disabled`, `imageUpload`, `onchange`.  
+`resourceGrades` / `resourceSuggestions` : niveau et suggestions du sélecteur `[[` (séance du cahier de texte seulement ; écrits dans le stockage de l'extension, propre à chaque éditeur — voir [ubumark § Ressources](../systeme/ubumark.md)).  
 `bind:jsonValue` (mode form) : le document de l'éditeur, à envoyer à un serveur qui attend du jsonb (messagerie). L'initialiser à `null`, pas à `undefined` : il suit alors chaque frappe, et il est aussi rempli quand le contenu vient de `htmlValue` sans frappe (brouillon repris). Ne jamais envoyer `htmlValue` à sa place.  
 Section « Insertion » de la barre : droite graduée, tableau de variation, arbre de probabilité, cercle trigonométrique, QR code (bloc ubumark ` ```qr ` prérempli, sans nœud TipTap dédié).  
 Section « Formule » : formule en ligne, modèles, bloc `$$...$$`, et **« Calcul aligné »** (calcul centré `array{rcl}` d'une ligne, curseur dedans ; Cmd+Entrée y ajoute une ligne — voir [ubumark § Formules](../systeme/ubumark.md#formules)).  

@@ -132,11 +132,22 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   `referencesToLabels` (aperçu en texte du cahier de texte, via `journalContentPreview`). Lus par
   `src/lib/server/curriculum-coverage.ts` (couverture du programme tirée d'une séance) et
   `src/lib/server/worksheets/citations.ts`.
-- `prefixes.ts` (`KIND_PREFIXES`, `parseResourceQuery`, `prefixHint`) et
-  `exercise-selection.ts` (`parseExerciseSelection`, `formatExerciseSelection`,
-  `describeExerciseSelection`) servent le sélecteur `[[` de
+- `prefixes.ts` (`KIND_PREFIXES`, `parseResourceQuery`, `prefixHint`, `TYPE_CHOICES`,
+  `matchingTypeChoices`), `exercise-selection.ts` (`parseExerciseSelection`,
+  `formatExerciseSelection`, `describeExerciseSelection`) et `suggestions.ts`
+  (`recentReferences`, `citedChapterIds`) servent le sélecteur `[[` de
   `src/lib/extensions/resource-link-extension.ts` : `[[exos:derivees#3` cherche les fiches et vise
-  l'exercice 3. La sélection désigne des **numéros** dans la fiche, pas des identifiants.
+  l'exercice 3. La sélection désigne des **numéros** dans la fiche, pas des identifiants. Le
+  préfixe se tape avec ou sans accent (`controle:` = `contrôle:` = les contrôles ; `serie:` les
+  désigne encore). `[[` seul montre la **liste des types** (groupe « Types ») : un clic écrit le
+  préfixe (`[[fiche:`) et la popup reste ouverte ; une ou deux lettres filtrent la liste
+  (`[[co` → Contrôle, Construction). Sous les types viennent les **suggestions avant frappe**
+  (`suggestionItemsBeforeTyping`), lues dans le stockage de l'extension (`suggestions`, prop
+  `resourceSuggestions` de `RichTextEditor`), fournies par la seule séance du cahier de texte :
+  chapitres de la classe tant qu'aucun n'est cité, puis fiches et exercices de chaque chapitre
+  cité (dans l'ordre du texte, 10 au plus), puis « Cités récemment » ; un préfixe ne garde que son
+  type, `[[chapitre:` liste toujours les chapitres de la classe. Dès deux lettres, la recherche
+  `/api/search` prend le relais.
 - Tests : `src/lib/resources/__tests__/` ; `registry.test.ts` parcourt `src/routes` et vérifie
   que chaque route déclarée existe.
 
