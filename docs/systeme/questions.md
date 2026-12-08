@@ -2132,7 +2132,9 @@ frappe dès 5 lettres : « sphre » déclenche « sphère », « cine » ne déc
 prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) fait
 échouer le tirage (« serait jugée juste »), une erreur prévue vide après tirage est retirée. Jamais posée en QCM. Autre case qu'une écriture
 mathématique ordinaire ou une case texte tapée (choix, geste, figure, case d'un bloc, case signe /
-marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`) : génération refusée, message situé. Case `valeur`
+marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`, réponse jugée sur autre chose que
+l'attendu : primitive, solution d'équation différentielle, résolution ligne par ligne, droite
+paramétrique) : génération refusée, message situé. Case `valeur`
 d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`) : erreurs prévues
 résolues comme pour une case de calcul, un infini écrit en LaTeX par `infinityToken`. Le rejeu de
 `checkTemplate` répond chaque erreur prévue de chaque tirage et refuse le modèle si elle n'est pas
@@ -2155,8 +2157,8 @@ coche une variation « en QCM » sur une ligne de série (`choiceVariations`, [e
 `asChoiceInstance(instance, seed)` transforme la question **tirée** (le générateur n'y est pour rien :
 mêmes nombres en saisie et en QCM). Seulement pour une question à **une seule case** `math`, avec
 des erreurs prévues, sans veto de l'auteur (`neverChoice`, case « Jamais en QCM » d'`ExpectedErrorsEditor`),
-ni case d'opération posée, ni précision « ordre de grandeur » ou « tolérance » (pas un arrondi
-unique à montrer). Une case `valeur` (valeur ou limite d'une ligne `variation:`) seule case de l'unique
+ni case d'opération posée, ni bouton « impossible », ni case nommée (`expressionName`), ni précision
+« ordre de grandeur » ou « tolérance » (pas un arrondi unique à montrer). Une case `valeur` (valeur ou limite d'une ligne `variation:`) seule case de l'unique
 tableau à compléter compte aussi (`withSingleCellShown`) : le tableau devient ordinaire, sa case
 `\ldots` à sa hauteur, le bloc ``choix le suit ; deux cases cachées : pas de QCM. Case à arrondir (décimales, chiffres significatifs) : l'attendu du modèle est la
 valeur exacte, la bonne réponse montrée est son arrondi (`roundToPrecision`, zéros finaux gardés :
@@ -2220,7 +2222,9 @@ plus) ; `TortueCorrige` : tracé de l'élève vert ou rouge, l'attendu en pointi
 du bloc sans `case:`, valeur posée), sur le même patron que la figure. `BuildAnswer.svelte` dessine le
 plan **verrouillé, sans réserve** : la construction de l'élève (cadre vert si juste ; faux : « Tu as
 posé 32 €. » ou « Ta collection vaut 32. » et une construction juste à côté), ou la construction juste
-seule sans réponse (R9, verso de la flash-card) ou réponse vide (suivie de « Tu n'as rien posé. », propre à la case). Le plan vient après l'énoncé rempli (la figure, avant).
+seule sans réponse (R9, verso de la flash-card) ou réponse vide (suivie de « Tu n'as rien posé. », propre à la case). Les autres genres (figure à colorier, cubes, patron, solide, cercle
+trigonométrique, tableur, schéma en barres, robot à exécuter) suivent le même patron, chacun son
+texte de case vide (`emptyBuildText`). Le plan vient après l'énoncé rempli (la figure, avant).
 Le bloc est retiré de l'énoncé (`withoutBuildCases`), la consigne seule au-dessus. Seule la valeur est
 gardée : la construction de l'élève est redessinée « le moins d'objets » (3 × 10 € deviennent 20 + 10 €).
 
@@ -2242,6 +2246,8 @@ réponse attendue seule (vue concise). Correction : `{{solution}}` d'une case ch
 ses bons choix, séparés par « ; ». Série figée (PDF) : `**a)** …` à la place du bloc, `Réponse : **b)** …`
 dessous au corrigé ; le bloc compte pour une case.
 
+_Vérifié le 2026-12-08._
+
 ### 7. Correction (concise / détaillée, étapes)
 
 `QuestionCorrection` : `feedback` (correct / incorrect / partial), **mode A** `steps` (markdown
@@ -2252,7 +2258,8 @@ dessous au corrigé ; le bloc compte pour une case.
 **le mode A l'emporte à l'affichage**. Pour `limit`, l'expression et le point passent par
 `dispatchPedagogicalLimit`, qui lit la **syntaxe maison** (`parseCustomSafe` : `(x^2-4)/(x-2)`,
 `e^x/x`, `ln(x)`) et non le LaTeX : `\frac{1}{x}` y est une erreur de lecture, donc un repli
-silencieux sur le mode A (seul le point accepte aussi `\infty`, `+\infty`, `-\infty`).
+silencieux sur le mode A (le point, lui, se lit en LaTeX, `\infty`, `+\infty`, `-\infty` et `oo`
+compris).
 
 Mode B : `generateCorrection` résout les variables, appelle le pipeline `pedagogical-*` et range
 les étapes dans `correction._renderedSteps`. Les étapes de `linear-equation`,
@@ -2268,7 +2275,7 @@ la même suite d'opérations se rédige différemment. `verbosity` : `summarized
 Dans l'éditeur, le formulaire n'édite que le texte des étapes du mode A (un paragraphe = une étape) ;
 `feedback` et `generatedSteps` s'écrivent en mode JSON. Enregistré en mode formulaire, le modèle
 garde tel quel le reste de la correction chargée (`stringToCorrection`, variation et correction
-partagée ; la duplication d'une variation le copie aussi) — il l'effaçait avant le 2026-10-24.
+partagée ; la duplication d'une variation le copie aussi).
 Tests : `QuestionTemplateForm-correction-gardee.svelte.test.ts`.
 
 `simplify` avec `intent: 'developper'` ne montre **pas** la trace du pipeline (produits collés
@@ -2282,7 +2289,8 @@ silencieux sur le mode A, jamais sur la trace. Tests : `correction-developper.te
 `simplify` avec `intent: 'reduire'` ou `'auto'` ne passe plus par `normalize` (chantier
 simplify-carte § 33, 2026-10-23) : `reduire` ne développe ni ne factorise (`2(x+3)` reste) ; `auto`
 simplifie les fractions de polynômes en montrant la factorisation et la condition, et ne développe
-que si c'est plus court. Aucun modèle en prod ne les emploie (mesuré le 2026-10-23).
+que si c'est plus court. Aucun modèle en prod ne les emploie (mesuré le 2026-10-23 ; non vérifié le
+2026-12-08).
 
 **Forme de la réponse finale demandée** (D4, chantier simplify-carte lot 5e, 2026-10-24) :
 `differentiate` et `integrate` acceptent `finalForm: 'developpee' | 'factorisee'` (`FinalForm`,
@@ -2296,7 +2304,7 @@ de la correction (`calculusFinalAnswerLatex`) par la forme exigée de chaque cas
 valeur (`isBlankValueCorrect`, puis `blank.requiredForm`, comme le juge de l'élève), avec ou sans `finalForm` : la forme par défaut doit aussi passer le juge
 (E1, Q37, David 2026-10-24). Pas de réponse finale (repli sur le mode A, intégrale sans valeur) :
 rien à juger. Aucun modèle de la prod n'emploie
-le mode B (mesuré le 2026-10-24) : la bascule des modèles existants vers la correction automatique
+le mode B (mesuré le 2026-10-24 ; non vérifié le 2026-12-08) : la bascule des modèles existants vers la correction automatique
 est un chantier à venir (David). Tests : `correction-forme-demandee.test.ts`,
 `check-template-forme-demandee.test.ts`.
 
@@ -2317,7 +2325,7 @@ un indice qui contient `{{solution…}}` ou `{{answer…}}` (`solution_0`, `solu
 étape » sur une correction de moins de deux étapes ou dont la première affiche `{{solution}}`. Une
 première étape qui calcule la réponse sans `{{solution}}` ne se voit pas : l'auteur qui coche en
 répond (mesure du 2026-11-22 : 991 variations publiées sur 7 685 ont une seule étape, 635 premières
-étapes affichent `{{solution}}`). Au tirage, `instance.hint` est la première étape déjà résolue, ou
+étapes affichent `{{solution}}` ; non vérifié le 2026-12-08). Au tirage, `instance.hint` est la première étape déjà résolue, ou
 l'indice résolu comme le corrigé sur sa **propre** source de hasard (`hintSeed`, comme les erreurs
 prévues) : aucun autre tirage ne bouge ; résolu en vide, pas d'indice. La question publique de l'évaluation ne le porte pas (liste
 blanche). Formulaire : carte « Coup de pouce » sous la correction (case « première étape », sinon le
@@ -2336,6 +2344,8 @@ après « Valider » s'il n'a pas été ouvert. `onHintOpen` prévient la forme 
 « (avec indice) » après le nom dans les erreurs d'un point ([analytique-prof.md](analytique-prof.md)).
 Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
 
+_Vérifié le 2026-12-08._
+
 ### 8. Publication
 
 - Enregistrement (`POST` / `PUT /api/questions/templates`, admin ; lecture prof et admin) : Zod
@@ -2344,12 +2354,13 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
   les champs du QCM retiré → 400.
 - **Un seul contrôle de publication** : `templatePublicationErrors`
   (`src/lib/server/template-publication.ts`) = `checkTemplate` (structure, schéma strict, specs
-  vertes, une spec `correct` par variation, 50 tirages par variation) + dépendances circulaires.
+  vertes, une spec `correct` par variation, sauf carte de cours ou modèle aux seules cases Python,
+  50 tirages par variation) + dépendances circulaires.
   Les trois chemins qui publient l'appellent : création (`POST`), `PUT` d'un modèle, lot.
 - **Plus de contrôle « catégorie occupée »** (ADR 0035) : plusieurs modèles cohabitent dans une
-  notion. Ni l'éditeur, ni le `POST`, ni le `PUT`, ni le lot ne le font ; seul l'index unique des
-  anciens quadruplets subsiste en base — s'il refuse un lot (23505), le paquet est signalé comme
-  refus, pas comme plantage.
+  notion. Ni l'éditeur, ni le `POST`, ni le `PUT`, ni le lot ne le font ; l'index unique des
+  anciens quadruplets est parti avec leurs colonnes
+  (`20261104224856_automaths_fin_ancienne_forme.sql`).
 - `POST /api/questions/templates` (statut `published` **par défaut**) : `templatePublicationErrors`.
   Un brouillon n'est pas contrôlé.
 - `PUT` d'un modèle dont le statut fusionné est `published` (publication, **ou toute modification
@@ -2363,13 +2374,15 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
   (même confirmation que l'onglet « Publiés » de la liste ; on reste sur la page, refus → statut
   remis). Le contrôle côté client ne cherche plus de réponse dans `blanks` : les réponses écrites
   dans le texte (`?4`, `?flèche`) ne se lisent qu'au serveur, qui refuse une version sans réponse.
-- **Publication par lot** (`POST /api/questions/templates/bulk-status`, 1 à 100 modèles par envoi, `MAX_BULK_TEMPLATE_IDS` ; l’en-tête de la route dit encore 700) : chaque
+- **Publication par lot** (`POST /api/questions/templates/bulk-status`, 1 à 100 modèles par envoi, `MAX_BULK_TEMPLATE_IDS` ; l’en-tête de la route dit encore 700 et parle d'une collision de catégorie) : chaque
   modèle repasse `templatePublicationErrors` (le même contrôle que le `PUT`) ; un échec le laisse en brouillon avec sa raison, sans contrôle de catégorie. Seules les lignes **rendues** par
   `.update().select()` comptent (RLS silencieuse).
 - Tags du programme (`[id]/edit`, `#lib/server/programme-tags.ts`) : un point par programme, choisi
   parmi ceux du nœud du modèle et de sa notion ; un modèle sans nœud se range d'abord
   ([cours-et-chapitres.md](cours-et-chapitres.md)).
 - Un modèle publié devient lisible par tous et, sauf question de cours, entre au paquet SRS Programme (`entersProgrammeDeck`, [srs.md](srs.md)).
+
+_Vérifié le 2026-12-08._
 
 ## Invariants pédagogiques non évidents
 

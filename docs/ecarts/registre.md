@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V260 · L166 · M70 · C53 · D47 · T40 · E101
+Derniers numéros : V261 · L167 · M70 · C54 · D47 · T40 · E101
 
 ## Écarts
 
@@ -544,3 +544,6 @@ Derniers numéros : V260 · L166 · M70 · C53 · D47 · T40 · E101
 - C53 · commentaire périmé · atelier · src/lib/atelier/figure-sync.ts (~l. 17-19) dit que courbe() ne suit pas un curseur dans une conique, alors que createParametricQuadraticCurve (parameterRecipe) le fait. Relevé par le lot L67 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L165 · bug latent · constructions · dsl_script sans .min(1) dans src/routes/api/constructions/+server.ts (~l. 50-52) et [id]/+server.ts (~l. 43) : un script vide passe le Zod ; et petit ménage : if vide dans constructions-v2/core/choreographies/resolve.ts (~l. 178-180), commentaire de computeCompassEndAngle détaché au-dessus de computeStartAngleForStep (executor.ts ~l. 1156). Relevé par le lot L68 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L166 · bug latent · atelier · ObjectMemory.randomCells (src/lib/object-memory/object-memory.ts ~l. 2832) compte les cases aléatoires par /ALEA/i sur le texte brut : une formule qui cite « alea » entre guillemets compte à tort et le bouton « Relancer » apparaît pour rien. Relevé par le lot L49 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V261 · bug visible · python · src/lib/workers/pyodide.worker.ts (validateExercise, ~l. 1822-1870) n'appelle pas loadRequiredPackages : un exercice dont le code élève importe numpy ou sympy échoue à la validation, sauf si le paquet a déjà été chargé par un execute précédent (déduit à la lecture). Relevé par le lot L16 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L167 · bug latent · questions · POST et PUT des modèles de question renvoient { success: false, errors: ['Internal server error'] } en HTTP 200 sur une exception inattendue (src/routes/api/questions/templates/+server.ts ~l. 234-237, [id]/+server.ts ~l. 252-255). Relevé par le lot L29 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C54 · commentaire périmé · questions · Commentaires périmés depuis la suppression de l'index (ADR 0035) : api/questions/templates/bulk-status/+server.ts (l. 5-8, « 1..700 » au lieu de 100, « collision de catégorie »), server/questions-bulk-status.ts (l. 10-12, index « subsiste »), server/validation/questions.ts (l. 207-211, « rivaux d'une même catégorie »). Relevé par le lot L29 de page-documentation, 2026-12-08 · preuve : à la main · à faire
