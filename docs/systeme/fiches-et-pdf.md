@@ -21,13 +21,14 @@ couvre:
   - 'src/routes/api/student/reports/**'
   - 'src/routes/(protected)/dashboard/student/reports/**'
   - 'scripts/fiches/**'
+verifie: 2026-12-08
 ---
 
 # Fiches d'exercices et production PDF
 
 > Première doc de référence du module ; le savoir était dans les journaux de
 > [`archive/wip/`](../archive/wip/) (cités pour le **pourquoi**, jamais pour le code).
-> Vérifié contre le code le 2026-10-11. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -744,20 +745,16 @@ morceaux restent sur la même feuille) — mécanisme dans [ubumark](ubumark.md)
 `renderExercises` pose le marqueur de coupure (`TYPST_BREAK_MARKER`) avant la section ou le titre
 de chaque exercice ; l'énoncé, et la correction juste sous le titre (Réponses, Corrigé), continuent
 cette chaîne (`chainedStart`) ; la correction posée après l'énoncé (fiche + corrigé) a son propre
-marqueur. Mesure sur les 48 fiches en base (fiche + corrigé, 96 PDF) : 455 → 451 pages, aucun PDF
-plus long, trous de plus d'un quart de colonne 13 → 7. Test : `worksheet-document.test.ts`
-(§ marqueur de coupure). PR 2 (titre d'exercice seul en bas de page quand l'énoncé commence par une question collée à un
-dessin, ou par un dessin) : mécanisme dans [ubumark](ubumark.md) § Titre d'exercice jamais seul ;
-même mesure : 451 → 452 pages (un corrigé dont le titre « 2 » restait seul en bas de page 2 repousse
-une ligne sur une page 4). Écarts verticaux : 29 PDF sur 96 ; dans 25, le premier est en bas de page
-(titre d'exercice, « Partie B » ou numéro de question qui y restait seul et suit désormais son
-énoncé) ; dans 4, des retours à la ligne changés par la justification, désormais appliquée au
-texte des questions (choix de David).
+marqueur. Test : `worksheet-document.test.ts` (§ marqueur de coupure). Titre d'exercice seul en bas
+de page quand l'énoncé commence par une question collée à un dessin, ou par un dessin : mécanisme
+dans [ubumark](ubumark.md) § Titre d'exercice jamais seul. Mesures du 2026-11-09 sur les 48 fiches
+en base d'alors (96 PDF : 455 → 451 puis 452 pages, trous de plus d'un quart de colonne 13 → 7) :
+non vérifié le 2026-12-08 (mesure).
 
 Écarté (David, 2026-11-09) : un **garde-fou** qui couperait quand même en fin de page quand garder
-ensemble laisserait un trou de plus d'un tiers de colonne. Mesuré sur 12 fiches de 24 exercices
-avec un dessin chacune : 1 page gagnée sur 104, pour 4 introductions séparées de leur dessin par
-un changement de page. Les gros trous restants viennent des dessins insécables eux-mêmes, qu'aucune
+ensemble laisserait un trou de plus d'un tiers de colonne (mesuré alors : 1 page gagnée sur 104,
+pour 4 introductions séparées de leur dessin ; non vérifié le 2026-12-08, mesure). Les gros trous
+restants viennent des dessins insécables eux-mêmes, qu'aucune
 règle de coupure ne résout. Pièges Typst vus à l'étude : un `sticky` posé dans `layout(…)` est
 perdu (`layout` crée son propre bloc) ; un `metadata` seul part avec le bloc collé qui le suit.
 
@@ -786,7 +783,7 @@ cadre unique garde la sienne). Le PDF du prof la reçoit par la copie (`buildWor
 « (pas de cadre) » ; avertissement « Les questions de l'exercice ont changé : cadres remis en
 automatique ». Estimation de départ : copie guidée hors affectation (celle de l'aperçu PDF).
 Sauvegarde optimiste regroupée (600 ms) et en série (une requête à la fois ; envoyée aussitôt, `keepalive`, si l'éditeur est démonté avant) par `PUT /api/worksheets/[id]/exercises/[exerciseId]`
-(brouillon seulement, comme les points ; écriture `.select()`, aucune ligne rendue → 404
+(brouillon ou version en préparation, ADR 0050, comme les points ; écriture `.select()`, aucune ligne rendue → 404
 explicite), retour arrière + `toaster.error` si elle échoue. Le schéma de mise à jour n'applique
 plus les défauts de la création (`.partial()` seul remettait `is_essential` à faux). Nombre de
 pages : `PdfPreview` affiche « Aperçu : N pages » (⚠ au-delà d'une) après compilation
@@ -803,15 +800,17 @@ niveaux), sections (dont `translations`) et exercices (dont `translations`, `is_
 recopiés : identifiants et horodatages, `status` (brouillon), `version` (1), `published_at`,
 `archived_at`, `created_by` / `school_id` (qui duplique), le titre (suffixé « (copie) » ; un
 titre composé se recompose au prochain enregistrement) ; catégorie, `custom_title` et notions
-(dans leur ordre) suivent la copie ;
+(dans leur ordre) suivent la copie ; la version recopiée est celle que montre l'éditeur
+(`?version=`), sinon la dernière (ADR 0050) ;
 `section_id` est remappé vers la section copiée. Tout est lu avant d'écrire ; chaque insertion
 vérifie son erreur et ses lignes rendues (`.select`) ; au moindre échec la copie créée par la
 requête est supprimée (nettoyage lui-même vérifié, journalisé sinon) et la route répond 500. Tests :
 `duplicate/__tests__/echec-partiel.test.ts`, intégration `duplication-fiche-complete` (colonne par
 colonne) et `cadres-lignes-duplication`.
 
-**Trois PDF du prof** (`WorksheetPdfMode`, choix « Fiche · Réponses · Corrigé » de `PdfPreview` ;
-la lecture publique `variant="reader"` reste sur la fiche) :
+**Trois PDF du prof** (`WorksheetPdfMode` = `DocumentForm` ; le choix de `PdfPreview` y ajoute
+« Fiche + corrigé » (`WorksheetPdfKind`), la fiche avec chaque correction sous son énoncé ; la lecture
+publique `variant="reader"` reste sur la fiche) :
 
 - `worksheet` : les énoncés, consignes du prof et, avec « réponses sur le sujet », les cadres de
   réponse (après chaque question ou après l'exercice) ;
@@ -842,7 +841,7 @@ Shantell / Chiphre Math), pour les seuls exercices dont la correction est visibl
 fiche + corrigé) ; aucun gabarit n'est réécrit. `withoutCorrectionFonts` les retire.
 `withCorrectionFonts` (tout le document) ne sert plus qu'à `/dev/polices` et, avec d'autres
 règles (paramètre `rules`), à `/dev/polices/luciole`.
-Les trois fichiers (`static/fonts/chiphre-math-typst/`, 870 ko) ne sont chargés que par un
+Les trois fichiers (`static/fonts/chiphre-math-typst/`, environ 1 Mo) ne sont chargés que par un
 compilateur à part (`src/lib/typst/compiler/correction-fonts-compiler.ts`, construit au premier
 Corrigé, partagé avec `/dev/polices`) : la fiche et les Réponses ne les téléchargent pas.
 `createFontsCompiler(fichiers)` construit un tel compilateur pour d'autres polices (essai Luciole).
@@ -925,9 +924,9 @@ et les sorties numérotées (`generateLabyrintheTypst`), l'élève trace au cray
 d'automatismes (`labyrinthesAFiger`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc
 (même graine) avec `solution: oui` à la place de `parcourir:` (chemin teinté) suivi de
 « **Sortie N : … → …** » ; une case par labyrinthe ; mêmes refus que le robot. Des **engrenages** (` ```engrenages `, chantier `outil-engrenages`) comptent une figure ; le PDF les dessine à l'arrêt (`generateEngrenagesTypst`), sans animation ; le bloc n'a pas de case. Une **grille yohaku** (` ```yohaku `, chantier `outil-yohaku`) compte une figure ; le PDF dessine la grille et ses totaux, cases à remplir vides (`generateYohakuTypst`). Dans une série d'automatismes (`yohakusARemplir`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (la solution de l'auteur ; d'autres remplissages sont justes) ; une case par grille ; mêmes refus que le robot. Une **formule de tableur** (` ```tableur `, chantier `outil-formule-tableur`) compte une figure ; le PDF dessine la feuille en `#table`, cellules `?` vides au trait épais (`generateTableurTypst`). Dans une série d'automatismes (`tableursARemplir`), l'énoncé garde le bloc sans `case:` (l'élève écrit la formule au crayon), le corrigé le même bloc avec `solution: oui` (les formules de l'auteur ; d'autres formules sont justes) ; une case par cellule `?` ; mêmes refus que le robot. Un **échiquier** (` ```echiquier `, chantier `outil-echiquier`) compte une figure ; le PDF dessine le tableau de l'auteur, ou, à construire, un tableau vide d'une ligne et d'une colonne de plus et les listes dessous (`generateEchiquierTypst`) ; avec `griser:`, la consigne « Puis hachure les lignes et les colonnes qui ne servent pas. » sous les listes, et le tableau de l'auteur hachuré sur les lignes et colonnes à griser. Dans une série d'automatismes (`echiquiersAConstruire`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (le tableau de l'auteur) ; une case par échiquier ; mêmes refus que le robot. Un **schéma en barres à compléter** (` ```schema-barres ` à nombres cachés `?12`, outil n° 32) : le PDF dessine un cadre vide à la place de chaque nombre caché, et les nombres avec `solution: oui` (`generateSchemaBarresTypst`) ; dans une série d'automatismes (`schemasACompleter`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` ; une case par nombre caché ; mêmes refus que le robot. Un **motif à continuer** (` ```motif `, chantier `outil-motif-suivant`) compte une figure ; le PDF dessine les étapes données puis la grille vide de la dernière (quadrillage pour les jetons, grille de points pour les allumettes, `generateMotifTypst`). Dans une série d'automatismes (`motifsAConstruire`), l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` (l'étape attendue dessinée dans la grille) ; une case par motif ; mêmes refus que le robot. Un **programme Python à écrire** (` ```python-a-ecrire `, outil 49) compte une figure ; le PDF imprime le départ en bloc de code, jamais la solution (`generatePythonAEcrireTypst`) ; une série d'automatismes le refuse comme les autres questions à programme (« question à programme (tortue, calcul, Python) »). Une
-série d'automatismes refuse toute question à programme (tortue, calcul), elle se fait à l'écran
-(David, 2026-11-14) : « <id> : une question à programme (tortue, calcul) ne peut pas entrer dans
-une série d'automatismes » (`figer`, avant le compte des cases).
+série d'automatismes refuse toute question à programme (tortue, calcul, Python), elle se fait à l'écran
+(David, 2026-11-14) : « <id> : une question à programme (tortue, calcul, Python) ne peut pas entrer
+dans une série d'automatismes » (`figer`, avant le compte des cases).
 Un **programme Scratch** (` ```scratch `, palier 1) sort en texte brut monospace, clôture plus
 longue que toute suite d'accents graves du programme (le dessin en blocs n'existe qu'à l'écran),
 et compte une ligne par ligne du programme dans les cadres de réponse ; en erreur, « Programme
@@ -952,6 +951,8 @@ change **que le PDF** — `worksheetForLocale` remplace `config.language` dans u
 passée au générateur ; la fiche, et ce que voient ses élèves affectés, gardent leur langue. Choix
 non enregistré (David, 2026-11-12). Le lecteur du cahier public n'a pas le choix.
 
+_Vérifié le 2026-12-08._
+
 ## `pnpm fiche:verifier`
 
 `pnpm fiche:verifier <dossier> ["Titre"]` (`scripts/fiches/verifier-fiche.sh`) vérifie une fiche
@@ -972,12 +973,14 @@ variantes) et `scripts/fiches/empreinte-typst.ts` (empreinte Typst de tous les t
 comparer avant / après un correctif du générateur). Mode d'emploi :
 [pratiques/fiches-exercices.md § 2.4–2.7](../pratiques/fiches-exercices.md).
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 1. **Une seule erreur Typst fait échouer tout le PDF** de la fiche
    ([ADR 0004](../adr/0004-pdf-typst-et-jspdf.md)). Un générateur n'émet jamais de Typst invalide ;
    un correctif du générateur se mesure sur le contenu réel (`empreinte-typst.ts`).
-2. **La version de typst.ts est une seule valeur** : `TYPST_VERSION` de `typst-compiler.ts` (et, en dur, la page admin `debug/typst-preview`), la
+2. **La version de typst.ts est une seule valeur** : `TYPST_VERSION` de `typst/compiler/typst-compiler.ts` (et, en dur, la page `dev/pdf-typst`), la
    devDependency `@myriaddreamin/typst-ts-web-compiler` et `@myriaddreamin/typst.ts` dans
    `package.json` (`0.6.1-rc5`). Changer l'une sans les autres rend `fiche:verifier` mensonger.
 3. **Le numéro d'exercice** se calcule par `exercise-numbering.ts`, jamais depuis `position`.
@@ -989,7 +992,7 @@ comparer avant / après un correctif du générateur). Mode d'emploi :
 5. **Les images passent par le système de fichiers virtuel** (`/virtual/images/…`) : le WASM ne
    télécharge rien.
 6. **L'accès élève est hérité, jamais distribué** (pas de ligne par élève à la publication).
-7. **`correction-visibility.ts` ne contrôle pas l'autorisation** : l'appelant passe d'abord par
+7. **`server/worksheets/correction-visibility.ts` ne contrôle pas l'autorisation** : l'appelant passe d'abord par
    `resolveAssignmentAccess`.
 8. **Une série figée ne suit plus son modèle** : corriger le modèle ne corrige pas la fiche ; la
    régénérer par le script.
@@ -998,8 +1001,8 @@ comparer avant / après un correctif du générateur). Mode d'emploi :
    qui retire le choix de la fiche de l'[ADR 0017](../adr/0017-correction-concise-et-detaillee.md),
    D11 ; `config.correction_detail` n'est plus lue). Les marqueurs de détail sont résolus **à
    l'impression**, juste avant Typst, par `correctionForPrint(…, 'detailed')`
-   (`questions/correction-detail.ts`) : PDF du prof (`worksheet-generator.ts`, et l'aperçu
-   markdown de `PdfPreview.svelte`) et PDF de l'élève (`student-worksheet-typst.ts`). Le PDF d'un
+   (`questions/correction-detail.ts`) : dans `printedCorrection` de `render-exercise.ts`, commun au
+   PDF du prof, à celui de l'élève et à l'aperçu markdown de `PdfPreview.svelte`. Le PDF d'un
    exercice seul (`exercise-typst-generator.ts`, sans fiche) imprime la version détaillée. Une série d'automatismes **garde** ses marqueurs de détail ; les
    écrans qui affichent un corrigé d'exercice montrent la version détaillée (`detailedCorrection`).
    Aucun marqueur brut n'atteint Typst. Encadrés et détails en ligne mis en forme au PDF : voir
@@ -1007,6 +1010,7 @@ comparer avant / après un correctif du générateur). Mode d'emploi :
    Texte coloré `[texte]{.orange}` ([ADR 0042](../adr/0042-texte-colore-dans-la-prose.md)) : imprimé
    dans la variante claire du nom (celle des figures), paragraphes et cellules de tableau compris ;
    une classe inconnue donne du texte normal (détail dans [ubumark.md](ubumark.md), « Marquages »).
+   (Ce texte coloré : non vérifié le 2026-12-08, relève d'ubumark.)
 
 10. **Un type de fiche a un seul libellé**, en langage courant (« Fiche d'exercices »,
     « Évaluation écrite », « Devoir maison », « Examen blanc » ; décision de David du 2026-10-12,
@@ -1014,6 +1018,8 @@ comparer avant / après un correctif du générateur). Mode d'emploi :
     `src/lib/utils/worksheet-type-labels.ts`, lue par l'écran (prof et élève) et par le PDF
     français. Garde : `src/lib/utils/__tests__/type-de-fiche-controle.test.ts`, qui refuse aussi
     toute table recopiée.
+
+_Vérifié le 2026-12-08._
 
 ## Comment étendre
 
@@ -1030,6 +1036,8 @@ comparer avant / après un correctif du générateur). Mode d'emploi :
   `documentLabels`.
 - **Toucher l'accès ou la correction** : migration + tests d'intégration
   (CLAUDE.md § Base de données) ; poser d'abord la question d'accès.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -1069,7 +1077,12 @@ comparer avant / après un correctif du générateur). Mode d'emploi :
   (`worksheet-instance-not-writable-by-student`), numéro (`worksheet-exercise-number`),
   signalements (`worksheet-report-bonus`).
 
-Aucun test ne compile un vrai PDF dans la CI : la compilation se vérifie par `pnpm fiche:verifier`.
+Une trentaine de tests compilent du Typst par le compilateur de la production (typst.ts, hors réseau),
+par exemple `worksheets/document/__tests__/texte-du-prof-typst.test.ts`,
+`typst/generators/__tests__/titre-pied-de-page.test.ts` et les `*-typst-compilation.test.ts` de
+ubumark ; la compilation d'une fiche réelle, elle, se vérifie par `pnpm fiche:verifier`.
+
+_Vérifié le 2026-12-08._
 
 ## Décisions
 
@@ -1085,12 +1098,10 @@ Aucun test ne compile un vrai PDF dans la CI : la compilation se vérifie par `p
 - [ADR 0030](../adr/0030-type-de-fiche-decide-la-forme.md) — le type de fiche décide de l'en-tête ;
   options d'affichage retirées, corrigé PDF toujours détaillé.
 
+_Vérifié le 2026-12-08._
+
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
 
-### Points non vérifiés
-
-- **Plus de copie individuelle à imprimer pour une affectation individualisée** : le lot ZIP vit sur
-  la page de la fiche, hors affectation (même copie pour tous). Sans effet aujourd'hui (aucun
-  exercice à variables en prod, mesuré le 2026-10-11).
+_Vérifié le 2026-12-08._
