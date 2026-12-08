@@ -2,13 +2,25 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, décisions 8 et 9 codées, avant les revues du nouveau diff._
+_Mis à jour le 2026-12-08, revues du second diff faites, PR ouverte._
 
-- **État** : branche `feat/lien-inscription-classe` (pas encore de PR ; 3 commits locaux non poussés depuis `6a719c629d`). Fait : tests du plafond du lien (IP vide, panne → refus), test de rendu de la page d'inscription, chemin `lib/server/class-signup-link.ts` autorisé pour le client service, commentaire du limiteur ; **décision 9** (code saisi par l'admin : 8 caractères au moins, codes existants inchangés tant qu'ils ne changent pas) ; **décision 8** (`newJoinCode` + bouton « Nouveau code » avec `ConfirmDialog`) ; **L152** (IPv6 /64) inscrit au registre sur `main`. Vérifié à l'écran (Playwright, serveur 5177) : fenêtre, « Renoncer », nouveau code, ancien lien refusé, nouveau lien montre la classe. Tests ciblés verts, `check:incremental` 0 erreur, cliquet tenu.
-- **Prochaine action** : revue `code-reviewer` + `security-auditor` du diff `6a719c629d..HEAD` (auth, données d'élèves) ; `pnpm lint:fast` ; push ; PR ; `pnpm pr:merger`.
-- **En attente de David** : rien pour le code ; hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
-- **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · serveur de dev arrêté · base locale : classe « 1SPE 1 » du prof local a reçu deux nouveaux codes pendant la vérif (inscriptions refermées).
+- **État** : décisions 8 (« Nouveau code » avec confirmation) et 9 (code admin ≥ 8 caractères) codées, vérifiées à l'écran ; revues du diff `6a719c629d..HEAD` sans bloquant (cf. « Revues du second diff ») ; test `newJoinCode` renforcé (code écrit = code affiché, classe visée), rouge prouvé. `lint:fast` vert. PR ouverte, `pnpm pr:merger` en cours.
+- **Prochaine action** : après le merge, verser le chantier (doc durable déjà dans `docs/systeme/auth.md` et `comptes-classes-ecoles.md`), archiver ce journal.
+- **En attente de David** : hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
+- **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · base locale : classe « 1SPE 1 » du prof local a reçu deux nouveaux codes (inscriptions refermées) · plafond IPv6 /64 = écart L152, à part.
 - **Worktree / branche** : `../ubumaths-wt-lien-inscription-classe`, `feat/lien-inscription-classe`
+
+## Revues du second diff (2026-12-08, `6a719c629d..HEAD`)
+
+**Code** : aucun bloquant. Test `newJoinCode` ne vérifiait que la valeur du faux rpc → renforcé
+(`update({ join_code })`, `eq('id', classId)`), rouge prouvé en cassant l'action. Pas de test
+d'intégration « ancien code refusé » : `resolve_open_class_by_code` lit le `join_code` courant, vu
+à l'écran ; suivi seulement si un cas réel le demande. Nits laissés : toast de succès même si le
+rechargement échoue ; message d'unicité admin en anglais (antérieur).
+
+**Sécurité** : aucun bloquant. M1 = plafond par IP exacte en IPv6 → déjà L152. Info : tout compte
+`teacher` peut changer le code de toute classe (mono-professeur, comme `toggleRegistration`) ; à
+revoir si un second prof arrive (Akadada). Codes tirés : 32 bits crypto, uniques.
 
 ## Revues du 2026-12-08
 
