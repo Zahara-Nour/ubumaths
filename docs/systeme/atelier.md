@@ -1181,8 +1181,8 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   et objets remplacés, l'arbre va à `WebReplEngine.calculateRead` — la même fonction que la ligne
   tapée dans Calcul, après sa lecture (`=sin(30°)` → 1/2, `=u(3)` → 15 exact, `=2^100` →
   `≈ 1,2677 × 10^30`, l'écriture approchée du registre). Le moteur seul (`engineValue`) calcule
-  encore une case déjà approchée, un angle (`=60°`, écrit en degrés) et une écriture exacte trop
-  longue gardée par le registre ; une cellule
+  encore une case déjà approchée et un angle (`=60°`, écrit en degrés) ; une écriture exacte trop
+  longue (`=1000!`) garde la valeur approchée du registre (`approximateCell`) ; une cellule
   dont le calcul exact a pris plus de 20 ms rend ses dépendantes décimales (repli après coup : un
   calcul exact ne s'interrompt pas, mesuré) ; une valeur exacte plus longue que 24 caractères
   entre en décimal dans les formules qui la citent (`MAX_EXACT_CITED` : une colonne d'intérêts
@@ -1218,17 +1218,16 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
 - **Vue** : la case compose `latex` en écriture mathématique (MathLive, `{@html}` après
   `isSafeLatex` — une formule peut venir d'un lien reçu ; rendu mis en cache par texte LaTeX),
   sinon `shown` (ou le mot court d'une erreur, en rouge) ; son étiquette pour lecteur d'écran est
-  `shown`, en français (la lecture de MathLive est en anglais). La barre montre la formule ; sous
+  l'adresse puis `shown` (`B2 : 13/3`), en français (la lecture de MathLive est en anglais). La barre montre la formule ; sous
   la barre, la phrase de l'erreur ou de la case vide, et « Valeur exacte : … » quand la case montre
   `≈` d'une valeur exacte, ou une écriture exacte dont le texte lu est `≈` (`√2`, `π`) (Q2). Ces
   phrases et l'aide d'une fonction tiennent sur une place réservée (`.sous-barre`, une seule à la fois ; une ligne, deux quand la
   vue est étroite, container query sous 40rem) : la grille ne saute pas d'une case à l'autre — elle sautait d'une rangée, et pendant un clic
-  la case sous le pointeur enfoncé changeait, la zone s'étendait (2026-10-26). **Au téléphone** (une colonne, ≤ 720 px), la
+  la case sous le pointeur enfoncé changeait, la zone s'étendait. **Au téléphone** (une colonne, ≤ 720 px), la
   vue est plus haute que sa place : la barre de formule reste en haut et le reste (`.corps` : mise en forme, grille, outils,
   diagrammes) défile dessous ; l'aide d'une fonction s'y colle en haut le temps de l'écrire, par-dessus la grille. Écrire dans
-  la barre ne déplace donc plus la grille (écart E41, 2026-11-24 : il fallait remonter jusqu'à la barre, la grille descendait
-  d'environ 300 px ; une barre `sticky` dans la vue qui défile ne tient pas, WebKit ramène la vue à sa place d'origine à la
-  frappe). Ailleurs, `.corps` est en `display: contents` : rien ne change. La carte d'une liste à formules montre ses valeurs et « calculée
+  la barre ne déplace donc pas la grille (écart E41 : une barre `sticky` dans la vue qui défile ne tient pas, WebKit ramène
+  la vue à sa place d'origine à la frappe, non vérifié le 2026-12-08). Ailleurs, `.corps` est en `display: contents` : rien ne change. La carte d'une liste à formules montre ses valeurs et « calculée
   dans la grille » (`studentDefinitionOf`). Supprimer une liste dont des cellules d'autres colonnes
   se videront (`citingCells` : en chaîne, sans celles déjà vides) demande confirmation : « 3 cellules de la grille la citent : elles
   deviendront vides. » (`citingCellsNote`). La copie vers un autre logiciel et le CSV
@@ -1263,8 +1262,8 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   David du 2026-10-15, option 3). L'origine VOYAGE avec la valeur (`divided` de `CellValue`) : une
   formule exacte citée entre sous la forme de sa fraction (`=0,25` → 1/4), qu'on ne distinguerait
   plus d'une division écrite (revue). Une formule divise si son arbre AVANT injection en contient une
-  (`ownDivision` ; développé seulement quand elle cite un objet, `f(x) = x/2`), si une case citée ou
-  un appel divise (MOYENNE, écart type, médiane d'un nombre pair ; ARRONDI jamais ; les autres
+  (`ownDivision` ; développé seulement quand elle cite un objet, `f(x) = x/2` ; une puissance
+  négative compte aussi), si une case citée ou un appel divise (MOYENNE, écart type, médiane d'un nombre pair ; ARRONDI jamais ; les autres
   suivent leurs arguments). Une notation scientifique tapée (`1e-3`) s'écrit en clair
   (`plainDecimal`), pas en puissance négative :
   `=1/4`, `=6:8`, une MOYENNE, une case citée qui vient d'une division la montrent ; un décimal tapé
@@ -1272,7 +1271,7 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   `f(-1,5)` sans division la masquent. `shownExact` dit si la case montre déjà ce qui compte. Une
   valeur TAPÉE (sans `=`) s'écrit telle quelle (`1/4` reste `1/4`).
 - **Tabuler** (lot 3, phase 0 : [atelier-tableur-lot3-phase0.md](../archive/wip/atelier-tableur-lot3-phase0.md),
-  validée le 2026-10-15) : `Atelier.tabulate({ name, from, to, step })` écrit, dans les deux
+  validée le 2026-10-15) : `Atelier.tabulate({ name, from, to, step })` (ou la ligne `.tabulate` en texte) écrit, dans les deux
   premières colonnes libres, les abscisses (`-2`, `=A1+0,5`, `=A2+0,5`…) et les images (`=f(A1)`…),
   titrées `x` et `f(x)` (la lettre de l'élève : `t`, `f(t)`) — un tableau **vivant**, en un seul
   geste (T6). **Depuis la PR C8c de `registre-reference` (2026-12-05), le registre lit la commande,
@@ -1296,19 +1295,19 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   `tabulateCommand`, branchée avec les commandes qui lisent des NOMS (`SIMULATIONS` de
   `conduite/line.ts`) ; une expression sans nom est refusée avec la façon de faire (Q-L2-3). Le décor de
   son exemple (`exampleSetup: { 'f(x)': … }`) est posé par `stageExampleSetup` (`commands.ts`).
-  **Depuis la carte** (PR 2) : « Tabuler » (retiré de `NOT_YET` ; grisé avec sa raison pour `f⁻¹`,
-  `tabulationNotYet`) ouvre DANS la carte un formulaire « de / à / pas » pré-rempli par
-  `tabulationDefaults`, comme le champ de l'image. Valider appelle `onTabulate` →
+  **Depuis la carte** (PR 2) : « Tabuler » (grisé avec sa raison pour `f⁻¹`,
+  `tabulationNotYet`) ouvre une fenêtre « Tabuler f » (`Dialog` de `FunctionCard.svelte`) avec un
+  formulaire « de / à / pas » pré-rempli par `tabulationDefaults`. Valider appelle `onTabulate` →
   `handleTabulate` (`AtelierContainer`) : `atelier.tabulate`, puis la vue passe sur Données
   (Q-L3-1), recréée (`{#key}`) avec la zone du tableau sélectionnée (`initialZone` de `DataView`,
   lue à la création ; deux colonnes non voisines → la première case seule, pour ne pas englober
   une colonne de l'élève). La zone ne vaut qu'à l'arrivée : `showView` la remet à `null`, un
   retour par l'onglet ne la resélectionne pas ; à l'arrivée, le focus passe à la grille
-  (`onMount`), pour que Ctrl+Z et Entrée y agissent. Réussi, le formulaire se referme (une seconde
-  Entrée n'écrit pas un second tableau) ; la phrase de `tabulationReport` (ou le refus) s'écrit
-  dans une région `role="status"` de la carte, toujours présente, seule annonce, et s'efface dès
-  que la grille change (`atelier.revision`, comme l'image). Refermer la carte referme le
-  formulaire. Aucune ligne dans Calcul.
+  (`onMount`), pour que Ctrl+Z et Entrée y agissent. Réussi, la fenêtre se referme (une seconde
+  Entrée n'écrit pas un second tableau) ; la phrase de `tabulationReport` s'écrit dans une région
+  `role="status"` de la carte, toujours présente, seule annonce, et s'efface dès que la grille
+  change (`atelier.revision`). Un refus reste dans la fenêtre (`role="alert"`). Aucune ligne dans
+  Calcul.
 - **Fonctions du tableur** (lot 4, phase 0 :
   [atelier-tableur-lot4-phase0.md](../archive/wip/atelier-tableur-lot4-phase0.md), validée le 2026-10-15) :
   une couche AVANT mathAST (Q-L4-1). `findCalls` (`grid-functions.ts`) repère les appels SOMME,
@@ -1565,7 +1564,10 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
     l'écran (`relay`) ; une touche relâchée y rend le focus à la cellule (Ctrl sur Mac n'envoie ni
     `copy` ni `paste`).
 - **Calcul ne lit pas une cellule** (Q1) : un calcul qui échoue et cite `B2` répond « B2 est une
-  cellule de la grille : nomme sa colonne pour t’en servir. » (`cellCitedIn`, `conduite/line.ts`).
+  cellule de la grille : nomme sa colonne pour t’en servir. » (`cellCitedIn` de `grid.ts`, appelée
+  par `conduite/line.ts`).
+
+_Vérifié le 2026-12-08._
 
 ### Ce que fait la classe `Atelier`
 
@@ -1584,12 +1586,15 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
 - **sauvegarde** : `serialize`, `restore` ; `revision` est le **seul** signal « quelque chose a
   changé » (la session l'écoute pour enregistrer).
 
+_Vérifié le 2026-12-08._
+
 ### Ce qui se recalcule, et ce qui est gardé (chantier perf du 2026-10-19)
 
 **Tout se recalcule à chaque mutation** : `recomputeAll` relit chaque définition, refait chaque
 construction (`#constructions`) et chaque mesure (`#measures`), puis la grille ; ensuite les
 effets (`syncFigure`, `syncPlots`) et les cartes se refont sur la nouvelle révision. Pas de
-recalcul ciblé : l'invariant 4 (« recomputeAll repart de la lecture ») tient tel quel. Ce qui
+recalcul ciblé des objets (seules les formules de la grille gardent leur état d'avant, voir
+« Recalcul ciblé » plus haut) : l'invariant 4 (« recomputeAll repart de la lecture ») tient tel quel. Ce qui
 rend un cran de curseur rapide, ce sont trois **mémos sans invalidation**, exacts par
 construction (ils ne dépendent que de ce qui leur sert de clé) :
 
@@ -1622,14 +1627,17 @@ survit à un objet remplacé. `followsOf` (`card-state.ts`) lit `citedNames` au 
 Mesures (figure de 24 objets, Mac mini M6 ; détail et profil :
 [atelier-geometrie-progress.md](../archive/wip/atelier-geometrie-progress.md#performance)) :
 un cran coûtait 36 ms en node et 193 ms dans Chromium (mode dev, rendu compris) ; il coûte
-3 ms et 12,6 ms. Bancs : `banc-curseur.test.ts` et `banc-curseur.svelte.test.ts` (sautés sauf
-`VITE_ATELIER_BANC=1`). Garde-fous : `recalcul-performance.test.ts` (temps, borne 4× ; nombre de
+3 ms et 12,6 ms (chiffres mesurés à l'époque, non vérifiés le 2026-12-08). Bancs : `banc-curseur.test.ts` et
+`banc-curseur.svelte.test.ts` (sautés sauf `VITE_ATELIER_BANC=1`). Garde-fous :
+`recalcul-performance.test.ts` (temps : médiane de 20 crans sous 50 ms ; nombre de
 définitions liées par cran : 3, contre 5 808 sans les raccourcis) et
 `recalcul-equivalence.test.ts` (gestes tirés au hasard, graine fixe : raccourcis allumés ou
 éteints, atelier neuf restauré, `restore(photo)` — mêmes états, réponses, cartes et dessin).
 ⚠️ `items` reste un `$state` **profond** : ses proxies coûtaient 4× le temps de node avant les
 mémos, ~1,5× après ; un `$state.raw` ferait tomber `serialize.svelte.test.ts` (« l'état vivant
 N'EST PAS clonable »), qui asserte le proxy.
+
+_Vérifié le 2026-12-08._
 
 ### Commandes
 
