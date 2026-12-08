@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 4 en cours._
+_Mis à jour le 2026-12-09, après #3790._
 
-- **État** : PR 1, 1b, 2, 3 mergées ; PR 4 (pastilles automatiques) codée, tests verts, vue à l'écran ; revue puis PR.
-- **Prochaine action** : ouvrir la PR 4, suivre la CI, merger. Puis PR 5 (évaluation : phase 0 à proposer).
+- **État** : PR 1, 1b, 2, 3, 4 mergées (#3790 : pastilles automatiques pointillées, bilan calculé à blanc après une pause de frappe). Aucun worktree ouvert. Rien de déployé.
+- **Prochaine action** : PR 5 — évaluation (sujets visibles après la dernière séance qui les cite ; migration, RLS, lien public → `security-auditor`). Phase 0 à proposer à David avant de coder. Worktree neuf `../ubumaths-wt-cahier-de-texte-eval` depuis `origin/main`.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; nouveau fichier hors `couvre:` → garde `docs:check-a-jour --couverture` au pre-push ; recherche `[[` : la requête s'arrête à l'espace (un mot).
-- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-auto`, `feat/cahier-de-texte-auto`.
+- **Pièges en cours** : classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; nouveau fichier hors `couvre:` → garde au pre-push ; nouvelle route d'API testée en intégration → motif dans `nightly-integration.yml` ; recherche `[[` : la requête s'arrête à l'espace ; pastilles automatiques et manuelles partagent `.curriculum-point` (manuelle = `[data-point-id]`).
+- **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-eval`).
 
 ## Constat (2026-12-08)
 
