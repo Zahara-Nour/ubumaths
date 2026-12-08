@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V251 · L152 · M60 · C44 · D46 · T38 · E101
+Derniers numéros : V252 · L155 · M61 · C44 · D46 · T40 · E101
 
 ## Écarts
 
@@ -499,3 +499,10 @@ Derniers numéros : V251 · L152 · M60 · C44 · D46 · T38 · E101
 - ~~V249 · bug visible · mathAST · Atelier et pnpm math : après « x+1 », « .évaluer en x=2 » répond « Pour remplacer x par 2, écris : .évaluer en en x=2 » (« en » doublé : le mot-clé est pris pour l’expression, variable-argument.ts, cas eval) (revue de #3761, demandé par David le 2026-12-08) · preuve : à la main · à faire~~ · clos le 2026-12-08 (#3765)
 - V250 · bug visible · mathAST · Atelier et pnpm math : « .évaluer en » tapé seul répond « Il manque la valeur : .évaluer en en n=3, par exemple. » (« en » lu comme le produit e×n ; attendu : le refus « Rien à évaluer : écris une expression avant « en »… ») (revue de #3765, demandé par David le 2026-12-08) · preuve : à la main · à faire
 - V251 · bug visible · mathAST · Atelier et pnpm math : après « x+1 », « .évaluer en x=2 ; y=1 » répond « Pour remplacer y par 1, écris : .évaluer en x=2 en y=1 » (aide qui garde « en » en tête et le répète ; y n’est pas dans l’expression) (revue de #3765, demandé par David le 2026-12-08) · preuve : à la main · à faire
+- T39 · RGPD · messagerie · get_message_context_for_moderation (baseline, SECURITY DEFINER) : seule garde is_teacher_or_admin() ; accepte n'importe quel id de message, signalé ou non, et rend les messages précédents de la conversation avec prénom et nom des auteurs ; p_before_count borné à 50 par la route seulement, pas par la fonction (EXECUTE à authenticated) ; un prof ou admin lit donc toute conversation privée entre élèves. Même sens : review_report supprime tout message signalé, y compris de l'admin. Doc : messagerie-et-moderation.md. Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- T40 · RGPD · comptes · Policy « Teachers and admins can update user status » sur profiles : le prof peut écrire status et school_id de tout profil sauf le sien, profil admin compris (les triggers bloquent role, is_test, avatar et consentement seulement). Relevé par le lot L03 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L153 · bug latent · notifications · Policies SELECT sans TO de notifications (target_type = 'all') et policy FOR ALL admin d'achievements lisent profiles : pour anon, la requête échoue probablement (comme l'incident /automaths). Non mesuré. Relevé par le lot L04 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L154 · bug latent · tuteur IA · RPC rag_hybrid_search lit c.content_tsv, colonne absente de rag_chunks (d'après les migrations) : elle échoue à chaque appel et c'est toujours le repli plein texte qui sert. Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M61 · code mort · temps réel · Le composant du temps réel des succès n'est monté nulle part : l'abonnement Realtime aux succès est mort (realtime.md). Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L155 · bug latent · temps réel · Le canal chat-<id> n'est jamais quitté au démontage : chatStore.cleanup() n'est jamais appelé (realtime.md). Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V252 · bug visible · temps réel · Présence des amis : presenceManager.init est appelé après loadFriendships, donc aucun suivi de présence à la première visite (realtime.md). Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire

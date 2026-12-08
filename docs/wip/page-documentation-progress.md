@@ -7,10 +7,10 @@ _Mis à jour le 2026-12-08, après #3770 (PR 1, lecture : mergée, pas encore en
 - **État** : PR 1 mergée ; lots L01–L07 sur `main` ([suivi](page-documentation-lots.md#suivi)).
   · **Prochaine action** : vague 2 restante (L08–L11), puis découper les grosses docs restées sans
   `verifie:` ; PR 2 (tri en prod) quand les lots de `systeme/` sont finis.
-  · **En attente de David** : (1) faille `get_message_context_for_moderation` (L05 : prof/admin lit
-  toute conversation d'élèves par un id de message, sans plafond) → registre des écarts ? ;
-  (2) droit large du prof sur `profiles` (L03) et policies lues par `anon` (L04) → registre ? ;
-  (3) `verifie:` trop généreux de L01–L03 : retirer, ou 2e passe découpée ?
+  · **En attente de David** : `verifie:` trop généreux de L01–L03 (surtout `questions.md`) : retirer,
+  ou 2e passe découpée ? (posée le 2026-12-08, sans réponse). Écarts relevés par les lots inscrits au
+  registre le 2026-12-08 : T39 (faille modération), T40 (prof et `profiles`), L153 (`anon`), L154
+  (RAG), M61, L155, V252 (temps réel).
   · **Pièges** : agents JAMAIS dans le dépôt principal. Le worktree détaché
   `ubumaths-wt-page-documentation-lots` garde des fichiers modifiés DÉJÀ commités sur `main` : le
   recréer frais (nouveau dossier) plutôt que d'y repartir ; le retirer demande l'accord de David.
