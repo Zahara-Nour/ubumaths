@@ -155,7 +155,7 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 - **L91** (opus) — `statistiques.md` · **L92** (opus) — `grapheur.md` · **L93** — `calculatrice.md`
 - **L94** — `surveillance-des-erreurs.md` · **L95** — `blockly.md` · **L96** — `buddy-palotins.md`
 - **L97** — `jeux-et-economie.md` · **L98** — `mathoux.md` · **L99** — `utilitaires-et-demos.md`
-- **L100–L102** — `base-de-donnees-tables.md` (1 400 lignes), en trois tiers par sections
+- ~~**L100–L102**~~ — `base-de-donnees-tables.md` est **générée** (`scripts/generate-db-doc.ts`, depuis `database.ts` ; la CI vérifie qu'elle suit les migrations, `pnpm db:types:verifier`) : pas de revérification à la main. Question pour la PR 2 : la montrer en prod comme vérifiée d'office ?
 
 ### Vague 4
 
