@@ -403,14 +403,14 @@ A = (1 ; 2). » (P5), tapé aussi dans le champ de maths (`A\left(1;2\right)`, V
 ajoute « pour une combinaison, écris 3 parmi 10 » (V185). `3 parmi 10` se lit `binom(10 ; 3)`
 (`withChooseWritten`, `conduite/line.ts`, V185, David, 2026-12-04). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
 Calcul (`figureAnswer`, `object-memory/figure-line.ts`) ; taper `d` répond son équation. Un point ou une courbe cité dans un calcul
-(`A + 1`, `2A`) ou une définition (`a = A + 1`) est refusé (« On ne calcule pas encore avec des
-points. », `figureCitedMessage`, P9), y compris en argument d'une commande de calcul (`.dériver A` répondait `d/dA(A) = 1` ; lu dans le texte par `citesName`, les commandes de données lisant des modalités ne sont pas touchées). `(1 ; 2)` tapé seul répond « Pour définir un point, nomme-le : A = (1 ; 2). » (nom libre) ; un triplet ou un couple dans un calcul (`(1;2)+(3;4)`) garde le refus des couples, et la carte d'une valeur aussi. Ils citent des valeurs et des fonctions comme tout objet :
+(`A + 1`, `2A`) est refusé (« On ne calcule pas encore avec des points. », `figureCitedMessage`,
+P9) ; dans une définition (`a = A + 1`), la valeur est créée **en erreur** avec ce message, y compris en argument d'une commande de calcul (`.dériver A` répondait `d/dA(A) = 1` ; lu dans le texte par `citesName`, les commandes de données lisant des modalités ne sont pas touchées). `(1 ; 2)` tapé seul répond « Pour définir un point, nomme-le : A = (1 ; 2). » (nom libre) ; un triplet ou un couple dans un calcul (`(1;2)+(3;4)`) garde le refus des couples, et la carte d'une valeur aussi. Ils citent des valeurs et des fonctions comme tout objet :
 `M = (a ; 2a)` attend a avec l'offre de curseur (D9), `T : y = f'(2)(x − 2) + f(2)` suit f, et la
 suppression en cascade les emporte (M3). Ni le moteur (`calculationContextOf`) ni le grapheur ne les
-reçoivent ; `setPlotted` les ignore. Actions de carte : modifier (le champ, préfixe `d :`) et
-supprimer, rien d'autre au lot 1. Plafond `MAX_FIGURE_OBJECTS` (50, points et courbes, Q3). La
-**nature** d'une courbe (droite, cercle) et la courbe vide (C6) attendent la PR 2 :
-`geometry-core` ne l'expose pas encore hors de `courbe()`.
+reçoivent ; `setPlotted` les ignore. Actions de carte (`actionsFor`) : aucune (`point: []`,
+`curve: []`) ; la carte se modifie (le champ, préfixe `d :`) et se supprime. Plafond
+`MAX_FIGURE_OBJECTS` (50, points et courbes, Q3). La **nature** d'une courbe (droite, cercle…) et la
+courbe vide (C6) : voir « Nature d'une courbe » plus bas.
 
 **Constructions** (géométrie, lot 2, PR 1 — phase 0
 [atelier-geometrie-lot2-phase0.md](../archive/wip/atelier-geometrie-lot2-phase0.md), L1-L3, L7, L8) : un
@@ -442,8 +442,8 @@ l'atelier calcule, jamais la `Figure`. Règles :
   recréé en valeur : `#shortcutKinds`, au début de `recomputeAll`, fait de d une valeur).
   `[AB]`, `[AB)` n'ont pas d'autre sens qu'une construction (deux valeurs : « « a » n'est pas un
   point. »).
-- **Refus** (rien n'est créé) : un mot du DSL hors catalogue (« « médiatrice » n'est pas encore
-  dans l'atelier. », aussi dans un calcul : `2·bissectrice(A, B, C)` ; les mesures, elles, se calculent) ; un objet du mauvais type
+- **Refus** (rien n'est créé) : un mot du DSL hors catalogue (« « médiatrice » ne se construit pas
+  encore. », aussi dans un calcul : `2·bissectrice(A, B, C)` ; les mesures, elles, se calculent) ; un objet du mauvais type
   (« « d » n'est pas un point. », « « A » n'est pas une droite. ») ; `cercle(O, A)` avec un point
   (« … écris cercle(O, passant=A). ») ; une construction circulaire (`K = milieu(K, B)`, ou qui
   citerait un de ses dépendants) ; un changement de type (V62). Une construction prise dans un
@@ -453,10 +453,11 @@ l'atelier calcule, jamais la `Figure`. Règles :
   valeurs du moment** — deux points confondus, trois points alignés, une parallèle à un cercle, un
   rayon ≤ 0 — est en **erreur** avec sa raison (`#constructions`, après la propagation de
   `recomputeAll`, jusqu'au point fixe). Même principe pour une valeur dont les grandeurs ne se
-  combinent pas (`3[min] + 2[km]`) : `#quantityChecks`, juste après. Chaque construction se calcule **une fois par passe** :
+  combinent pas (`3[min] + 2[km]`) : `#quantityChecks`, en dernier (après `#measures` et
+  `#geometryWaits`). Chaque construction se calcule **une fois par passe** :
   mémo par révision (`Atelier.constructionMemo`, partagé par le recalcul, les cartes et Calcul),
   un mémo par passage pour la vue Géométrie (curseurs gardés en lettres) — sans lui, une chaîne
-  de 12 milieux coûtait 46 s. Renommer réécrit aussi les raccourcis écrits en LaTeX par la carte
+  de 12 milieux coûtait 46 s (non vérifié le 2026-12-08). Renommer réécrit aussi les raccourcis écrits en LaTeX par la carte
   (`\left(AB\right)`, `\left\lbrack AB\right\rbrack`, `A_{1}`). Un nom hors forme (`m2 = …`)
   est refusé comme nom d'abord.
 - **Tapée seule, c'est un calcul** : `(AB)` répond `(AB) : y=2x+1` (équation réduite ; `x = …`
@@ -466,9 +467,10 @@ l'atelier calcule, jamais la `Figure`. Règles :
   répond `I(1/2 ; 2)`, `d` son équation.
 - **Carte** (L7, contenu seulement) : la construction telle qu'écrite (régénérée par
   `constructionLatex`, jamais le texte saisi). Sa nature (« point », « droite », « segment »,
-  « demi-droite », « cercle » : `figureNatureOf`) et ce qu'elle vaut — coordonnées exactes,
-  longueur, équation (`constructionSummaryOf`) — ne sont plus montrées sur la carte depuis le
-  2026-10-23 (#1627) : elles iront dans les Propriétés de l'objet. Le champ de la carte relit le LaTeX de MathLive
+  « demi-droite », « cercle » : `figureNatureOf`, dont la carte ne montre que le constat d'une
+  courbe vide) et ce qu'elle vaut — coordonnées exactes, longueur, équation — ne sont plus montrées
+  sur la carte depuis le 2026-10-23 (#1627) : elles sont dans le panneau Propriétés
+  (`figure-properties.ts`). Le champ de la carte relit le LaTeX de MathLive
   (`\operatorname{milieu}\left(A,B\right)`, `\left(AB\right)`) ; préfixe `d =`.
 - **Vue Géométrie** : `syncFigure` reçoit les arbres calculés (curseurs gardés en lettres) et pose
   des éléments existants (droite, segment, demi-droite, cercle par rayon) ; un curseur cité suit
@@ -506,7 +508,7 @@ exacte. ») ; une commande de séries la lit aussi (`.stats AC ; 3`, `.ajustemen
 les commandes de données et d'écriture (`.latex`, `.texte`) ne lisent pas de mesure.
 Une **mesure nommée** (`S = aire(A, M, N, P)`, `L = AE`)
 est une valeur **non pilotable** (sans `steerable`, donc sans `slider` dans sa pochette — comme
-une grandeur, D4 ; critère de la carte) ; `#measures` (fin de `recomputeAll`) retire ou rend
+une grandeur, D4 ; critère de la carte) ; `#measures` (juste après `#constructions`, dans `recomputeAll`) retire ou rend
 `steerable`, et l'`Atelier` le curseur (`#pouchAfter`, cause `recomputed`), quand une valeur devient ou cesse d'être une
 mesure (`S = AM` tapé avant A et M), et met en erreur ce qui ne se calcule pas (polygone croisé,
 sommet d'un angle confondu avec un de ses points). Elle cite ses points (D9, cascade) ; un point cité HORS d'une mesure reste
@@ -704,7 +706,8 @@ rien : il relève, l'élève conjecture.
   valeur posée hors de ses bornes. ⚠️ Une copie du tableau (`[...items]`), pas
   `$state.snapshot` : hors navigateur, ce dernier rend le tableau lui-même, que le premier pas
   modifiait (mesuré, test rouge). Coût mesuré dans Chromium, 200 pas (après le chantier performance #1513) : 116 à 141 ms
-  sur la figure de l'aire, 861 à 901 ms sur la figure de 24 objets (`fixtures/figure-24.ts`).
+  sur la figure de l'aire, 861 à 901 ms sur la figure de 24 objets (`fixtures/figure-24.ts`)
+  (non vérifié le 2026-12-08).
 - **Les cases** : la valeur est calculée EXACTE d'abord, puis écrite en décimal (`sin(πt)` aux
   entiers → `0`, jamais un résidu de flottant ni `-0`) ; sinon en décimal, et un résultat sous
   10⁻¹² fois la taille des termes de premier niveau de son calcul (ou du plus grand nombre de la
@@ -718,7 +721,7 @@ rien : il relève, l'élève conjecture.
   pour que les lignes restent appariées (P1), et la ligne de réponse le compte (« 2 pas sans
   valeur… »). Une expression sans valeur à AUCUN pas est refusée avec la raison (« « M » est un
   point ; relève une mesure… », « « x » n'est pas défini… »).
-- **Les listes** : nommées par le mot-clé facultatif **`dans X ; Y`** (décision de David du
+- **Les listes** : nommées par le mot-clé facultatif **`dans X ; Y`**, en fin de ligne (décision de David du
   2026-10-19 ; noms validés comme tout nom d'objet — pris, réservé, invalide ou deux fois le même :
   refus, rien n'est créé) ; sans lui, deux noms libres de `nextName('list')` (L, M, N, puis L_1…),
   jamais un nom pris ;
@@ -761,6 +764,9 @@ entre fonction et suite. Avant, l'objet gardait son type rangé avec la nouvelle
 valeur a = x²), et `a = 3`, `f(x) = a x`, `a(x) = x^2` échappait au refus ci-dessus : `.dériver f`
 affichait 3x². Sans parenthèses, `f = t + 1` redéfinit toujours la fonction dans sa lettre (#905).
 Tests : `redefinir-autre-type.test.ts`.
+
+_Vérifié le 2026-12-08._
+
 **Noms indicés** (corrigé le 2026-10-19, ex-V63) : `a_1` est UN nom, jamais sa base. Le
 parseur en fait un nœud `subscript` (`a`, `1`) ; la lecture des noms le voit sous son nom
 entier (`variablesOf`, `parse.ts`, qui sert `referencesOf`, `bareNamesOf`, les refus x/y, les

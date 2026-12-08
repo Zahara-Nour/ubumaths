@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V256 · L163 · M68 · C52 · D47 · T40 · E101
+Derniers numéros : V259 · L163 · M70 · C52 · D47 · T40 · E101
 
 ## Écarts
 
@@ -534,3 +534,8 @@ Derniers numéros : V256 · L163 · M68 · C52 · D47 · T40 · E101
 - C50 · commentaire périmé · atelier · En-têtes périmés : src/lib/object-memory/definition.ts (~l. 15-17) dit que « sur », points et courbes gardent leur lecture dans l'Atelier jusqu'aux PR C6/C7 (déplacés depuis dans figure-line.ts, interval.ts) ; src/lib/atelier/virtual-keyboard.ts se dit « Prototype JETABLE » alors qu'il sert en production. Relevé par le lot L46 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C51 · commentaire périmé · ubumark · Commentaires de code qui renvoient à des journaux docs/wip/… archivés sous docs/archive/wip/ : CourbeConstruire.svelte:6, CourbeTracee.svelte:6, TrigPlacer.svelte:5, HorlogePlacer.svelte:23 (components/markdown/nodes), ubumark/utils/courbe-tracee.ts:7, trig-placer.ts:7, et l'en-tête de 6 tests (CourbeConstruire, CourbeTracee, CourbeVecteurVers, TrigPlacer, generation-courbe-construire, generation-courbe-tracee). Relevé par le lot L57 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C52 · commentaire périmé · tuteur · src/lib/server/tutor/tutor-rate-limiter.ts (~l. 563-565) cite une migration 20251227160535_atomic_rate_limit_increment.sql absente de supabase/migrations, et le transtypage (supabase.rpc as CallableFunction) est inutile (increment_rate_limit est typé). Relevé par le lot L42 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V257 · bug visible · atelier · Redéfinir une liste sous un autre type la garde en liste avec la nouvelle définition (w = 3 ; 4 puis w(x) = x → liste de définition x) : reste de V62 pour les listes, probablement l'exemption existing.kind !== 'list' de src/lib/object-memory/definition.ts:273 (w = 5 peut-être voulu, à trancher). Relevé par le lot L47 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V258 · bug visible · atelier · Atelier : 20°C collé répond 20C°, alors que la doc dit qu'il reste lu comme avant (atelier.md, Objets). Relevé par le lot L47 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M69 · code mort · atelier · figureSummaryOf (src/lib/atelier/card-state.ts:56) et constructionSummaryOf (src/lib/atelier/construction.ts:944) ne servent qu'à recalcul-equivalence.test.ts ; l'interface passe par figure-properties.ts. Relevé par le lot L47 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V259 · bug visible · geometrie · src/lib/components/geometry/GeometryCanvas.svelte (~l. 2082-2089) : le nom d'une courbe implicite est posé au centre de la toile (dims.width / 2, dims.height / 2), loin de la courbe. Relevé par le lot L15 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M70 · code mort · geometrie · src/lib/geometry-core/validation/checks.ts exporté par le barrel (index.ts:20) sans aucun appelant hors de son test ; et le commentaire de src/lib/ubumark/types/figure.ts (~l. 158-161) dit interactive absent d'un bloc d'exercice, alors que figure-parser.ts (l. 337, 448) le pose dès deplacable: ou rendu:. Relevé par le lot L15 de page-documentation, 2026-12-08 · preuve : à la main · à faire
