@@ -473,7 +473,8 @@ développement `\ln(ax)` → ln a + ln x, valable pour a > 0 seulement. `filterS
 (`solve.ts`) garde une solution à paramètre sans la comparer au domaine (l'évaluation levait).
 Tests : `solve/__tests__/parametre-litteral.test.ts` (vérification numérique pour plusieurs
 valeurs du paramètre). ⚠️ Dépassé en partie le 2026-10-13, voir le paragraphe suivant :
-`e^x = 1/a`, `\ln x = a` et `\ln(ax) = 1` sont résolues, avec condition quand il en faut une.
+`e^x = 1/a`, `\ln x = a` et `\ln(ax) = 1` sont résolues, avec condition quand il en faut une ; un
+coefficient littéral devant exp aussi, par le changement de variable (`a e^x = 2` → ln(2/a), si a > 0).
 
 Second membre littéral (2026-10-13, lot 1 « réciproque ») : **`y = f(x)` résolue en x, la
 solution porte sa condition** (`Solution.condition`, désormais rempli). `tryLiteralParameter`
@@ -490,7 +491,7 @@ paramètre, sauf si la condition de la couche, à une lettre, en tient compte. L
 écrit `Δ ≥ 0` quand Δ porte un paramètre (`x² = y` → ±√y si y ≥ 0 ; toujours négatif →
 `no-real-solution`) ; le changement de variable laisse passer une racine en u paramétrée
 (`y = eˣ/(eˣ + 1)` → x = ln(−y/(y − 1)) si 0 < y < 1) et lit alors une équation en u
-rationnelle. Le CLI affiche la condition (« x = ln(a)/2 − 1/2, si a > 0 », `\quad \text{si }
+rationnelle. Le CLI affiche la condition (`.solve e^{2x+1}=a` : « S = {{ln(a)-1}/2}, si a>0 », `\quad \text{si }
 a > 0`, une seule fois si toutes les solutions la partagent) et ne conclut plus « Δ < 0 » sur un
 Δ littéral (`parseFloat` rendait NaN). ⚠️ `P.func` ignore `base` (indice de racine, base de log) : `peel` et
 `extractTranscendentalEquation` la lisent (`logarithmBase`) — `\log_2(x) = 3` rendait 1000 sur
@@ -537,9 +538,11 @@ par une lettre neuve t, résout en t (premier degré, sans autre lettre : `2\lef
 `|x + 1| − 2 = 0`, `5 − |x| = 2` isolent |u| = c), lit le signe de c avec `constantSign`
 (c < 0 → ∅, c = 0 → u = 0, c > 0 → u = c ou u = −c) ; |u| = |v| (forme a(|u| − |v|) = 0) donne
 u = v ou u = −v, identité comprise (`|x − 1| = |1 − x|` → tout réel). Avant, `|x| = 3`,
-`|x| = \pi`, `|x| = \ln 2` répondaient « Type d'equation non supporte: unknown ». Refusés
-(rend la main) : u non affine (`|x^2 − 1| = 3`), l'inconnue hors de la valeur absolue
-(`|x| = x + 1`), un paramètre (`|x| = a`), deux valeurs absolues hors de |u| = |v|. Effet de
+`|x| = \pi`, `|x| = \ln 2` répondaient « Type d'equation non supporte: unknown ». Hors de ce
+périmètre, |u| = v, u non affine ou v dépendant de l'inconnue (`|x^2 − 1| = 3`, `|x| = x + 1`), se
+résout aussi : u = v ou u = −v, avec v ≥ 0 (`solveAbsoluteEqualsExpression`, sans rédaction pour
+l'élève). Refusés (rend la main) : un paramètre (`|x| = a`), deux valeurs absolues hors de
+|u| = |v|. Effet de
 bord juste : les décompositions qui rappellent `solve` (`\ln|x| = 1`, `\sqrt{|x|} = 2`) et les
 inéquations affines (`|x| < 3`, tableau de signes de |u| − c une fois ses zéros trouvés) se
 concluent. Un facteur collé à une barre se lit en produit implicite (2026-10-13 :
@@ -592,7 +595,7 @@ celui que traduit l'atelier (`cli/web/french-errors.ts`). `INVALID_UNIT` n'exist
 (refus « nombre après un facteur ») : lettre, nombre, `)`, `]`, `}`, `|` (`x2`, `x 2`, `(1+x)2`, `x^2 3`,
 `|x|2`, `2[m] 3`, `\sqrt{2}3`). Dans le maison, un nombre qui porte son exposant, après une
 espace, est un facteur : `(-1)^n 2^n` = (−1)ⁿ × 2ⁿ (V211, David, 2026-12-04 ; `2^n 3` reste refusé).
-Ce refus se reconnaît à son texte par `numberAfterFactorIn` (`parser/number-after-factor.ts`), qui rend
+Le refus des parseurs LaTeX (le maison dit « Unexpected token ») se reconnaît à son texte par `numberAfterFactorIn` (`parser/number-after-factor.ts`), qui rend
 le nombre mis en cause : le juge des réponses s'en sert pour dire à l'élève quoi écrire
 ([questions.md](../questions.md), étape « Valeur »).
 `LEADING_DECIMAL_POINT` (maison seul ; le LaTeX lit `.5` ; un `.` collé à un facteur, `1.2.3`, `x.5`,
@@ -647,7 +650,8 @@ Après une grandeur, un terme de plusieurs nombres est refusé, `AMBIGUOUS_TERM`
 seule en tête, `MISSING_NUMBER_BEFORE_UNIT` (`[m]` ; `[x]` reste un crochet de calcul). Espaces entre
 chiffres ignorés (`12 500` = 12500), sauf en exposant ou en indice (`x^2 3` refusé). `π` tapé tel quel est la
 constante (comme `\pi`) ; `pi` reste p × i, et un calcul de modèle (`{{eval}}`, `conditions`) qui l'écrit
-nu est refusé (« écris \pi », `barePiRefusal` ; la tolérance `BARE_PI` est retirée). `toCustom` ne
+nu est refusé (« écris \pi », `barePiRefusal` ; la tolérance qui le lisait π est retirée, `BARE_PI`
+ne sert plus qu'à repérer ces `pi`). `toCustom` ne
 parenthèse plus un signe (`-5[m]`) et ferme d'accolades l'opérande droit qui se relirait autrement
 (`x:/{2[m]}`, `{6[m]}/2*{3[s]}`, `needsClosedRightOperand`). Calcul (`cli/quantities.ts`) : une unité sur un
 terme qui porte déjà une grandeur le multiplie (`unitsOverQuantities`) ; `2*20[°C]` refusé, `-20[°C]` est
@@ -662,8 +666,9 @@ delimiter »). Tests : `parser/latex/__tests__/parser-pratt.test.ts` (« inside 
 **Ce que voit l'élève (2026-10-13, atelier seulement).** `generateEquationSteps` envoie toute
 équation où l'inconnue paraît sous une valeur absolue vers `pedagogical-solve/absolute-value.ts`
 (`equationType: 'absolute-value'`, rendu par `AbsoluteValueEquationRenderer`). La forme est lue
-par `analyzeAbsoluteValue`, la même analyse que `tryAbsoluteValue` : même périmètre, refus
-(`UnsupportedAbsoluteValueEquation`) ailleurs, et l'ensemble conclu est celui de `solve`.
+par `analyzeAbsoluteValue`, la même analyse que `tryAbsoluteValue` : u et v affines, refus
+(`UnsupportedAbsoluteValueEquation`) ailleurs (|u| = v, que `solve` résout seul), et l'ensemble
+conclu est celui de `solve`.
 Rédaction validée par David : « Équation avec une valeur absolue » → « On isole la valeur
 absolue » si besoin (`3\left|x-1\right| = 6` ⇒ `|x − 1| = 2`) → « Deux nombres ont pour valeur
 absolue $5$ : $5$ et $-5$ » (`|2x + 1| = 5 ⇔ 2x + 1 = 5 ou 2x + 1 = −5`), « Seul $0$ a pour
@@ -678,6 +683,8 @@ garde-fou vérifie `S = ℝ` contre le moteur (`solve-steps-check.ts`, qui ne pr
 du moteur, statut `no-solution` + `error`, pour un ∅). Les modèles de questions n'ont pas encore
 de `generatedSteps.kind` pour la valeur absolue (PR suivante). Tests :
 `pedagogical-solve/__tests__/valeur-absolue.test.ts`, `atelier/__tests__/resoudre-valeur-absolue.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 Écarts d'écriture vue par l'élève (2026-11-01, chantier `ecarts-ecriture`) :
 
