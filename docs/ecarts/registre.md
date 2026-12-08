@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V254 · L159 · M63 · C46 · D46 · T40 · E101
+Derniers numéros : V255 · L160 · M63 · C46 · D46 · T40 · E101
 
 ## Écarts
 
@@ -516,3 +516,5 @@ Derniers numéros : V254 · L159 · M63 · C46 · D46 · T40 · E101
 - L158 · bug latent · fiches · src/routes/api/worksheets/assignments/[assignmentId]/students/+server.ts (~l. 175-185) : lecture des membres d'une classe en échec → continue, le lot de PDF par élève peut être incomplet sans erreur. Relevé par le lot L34 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L159 · bug latent · questions · src/lib/questions/validators/choice-answer-count.ts (~l. 54-59) : blockCases ne compte pas result.buildBlanks (le générateur, isBlockCase, les compte) ; un modèle avec un bloc choix et un bloc à construire omis de blanks[] serait refusé à tort (« aucune bonne réponse »). Déduit à la lecture, sans test. Relevé par le lot L23 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V254 · bug visible · questions · /dev/modeles : seriesTotals (src/lib/questions/template-review.ts ~l. 501) et ParcoursRow.svelte (~l. 67) comptent une durée 0 comme 0 s, alors que 0 = durée par défaut (series-summary.ts passe par effectiveDelay) ; durées et total faux pour ces lignes. formatSeriesDuration existe en double (series-summary.ts, template-review.ts). Relevé par le lot L22 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V255 · bug visible · fiches · src/lib/typst/generators/worksheet-generator.ts (~l. 494) : instructions passées par escapeTypst, qui n'échappe pas ] ; les gabarits default-templates.ts (~l. 160, 263) posent {{instructions}} dans un bloc [...] : une consigne d'affectation contenant ] casse la compilation du PDF (L140 corrigé seulement dans render-exercise.ts). Relevé par le lot L35 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L160 · bug latent · fiches · src/routes/api/worksheets/assignments/[assignmentId]/correction/+server.ts (~l. 63) : format par défaut 'pdf' alors que l'enum n'accepte que typst et json ; un appel sans format renvoie 400 (CorrectionManager passe toujours format=typst). Relevé par le lot L35 de page-documentation, 2026-12-08 · preuve : à la main · à faire

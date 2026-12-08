@@ -288,8 +288,10 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
 
 - **Contenu** de chaque exercice : celui de la **version** que la ligne de fiche désigne
   (`worksheet_exercises.exercise_version_id`, ADR 0044), jamais la dernière ; lu par la jointure
-  `WORKSHEET_LINE_VERSION` + `withLineVersion` (`src/lib/server/exercise-versions.ts`), y compris
-  par les deux liens de partage (cahier de texte, cours).
+  `WORKSHEET_LINE_VERSION` + `withLineVersion` (`src/lib/server/exercise-versions.ts`) ; les deux
+  liens de partage (cahier de texte, cours) lisent la même version en SQL
+  (`get_worksheet_by_share_token`, `get_course_worksheet_by_share_token`, jointure sur
+  `exercise_versions`).
 - **Choisir la version** (ADR 0044 points 5 et 6, PR 3 du chantier `versions-exercices`) : un
   exercice ajouté entre à sa **dernière** version (`POST /api/worksheets/[id]/exercises`). Dans
   `ExerciseList`, un exercice à **plusieurs** versions a sous son titre `LineVersionControl.svelte`
@@ -310,15 +312,15 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   (numéro, « en préparation » / « prête », note, nombre d'affectations) qui change `?version=<numéro>`
   dans l'adresse, « Nouvelle version » (recopie de la dernière, en préparation ; grisé tant que la
   dernière est en préparation), « Marquer prête » / « En préparation » (grisé si une affectation
-  l'utilise), note, suppression (grisée si une affectation l'utilise, si c'est la seule ou si un élève
-  a signalé une erreur dessus) ; bandeau : « En préparation : aucune classe ne la voit », ou les
+  l'utilise ou si une autre version est déjà en préparation), note, suppression (grisée si une
+  affectation l'utilise, si c'est la seule ou si un élève a signalé une erreur dessus) ; bandeau : « En préparation : aucune classe ne la voit », ou les
   affectations qui l'utilisent. Le contenu d'une version (sections, exercices) se modifie dans un
   brouillon, **ou** quand la version est en préparation, fiche publiée comprise
   (`assertWorksheetVersionEditable`, réordonner compris). Une seule version, en préparation : la
   barre complète, pour pouvoir la marquer prête. Chaque écriture de l'éditeur vise la version affichée
   (`worksheetApiUrl`, `?version=<id>`) : une ligne ou une section d'une autre version est refusée
   (404). API : `/api/worksheets/[id]/versions` (GET, POST) et `/versions/[versionId]` (PATCH note et
-  état, DELETE), `server/worksheets/worksheet-versions.ts`. Le `CorrectionManager` d'une affectation
+  état, DELETE ; refus en 409), `server/worksheets/worksheet-versions.ts`. Le `CorrectionManager` d'une affectation
   lit les exercices de la version de l'affectation. Dupliquer une fiche recopie la version affichée
   (`POST /api/worksheets/[id]/duplicate?version=<id>`, sinon la dernière) : « Dupliquer cette
   version » de la barre (Q15) ; la liste des fiches duplique la dernière. Le **total fixé à la
@@ -382,7 +384,7 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
 - Le corrigé du prof est la copie commune, sauf si chaque élève a sa version
   (`hasPerStudentCopies` : affectation individualisée ET valeurs tirées ou mélange ; décision D6).
   Alors `.../correction` sans `studentId` répond `needs_student` ; `CorrectionManager` ouvre la
-  liste des élèves de l'affectation (triée par nom, premier par défaut, `MySelect`) et redemande
+  liste des élèves de l'affectation (triée sur « Prénom Nom », premier par défaut, `MySelect`) et redemande
   avec `studentId` (contrôlé par `isStudentOfAssignment`, sinon 400) : le corrigé est la copie de
   cet élève (valeurs et ordre), son nom n'est pas imprimé, et l'avertissement localisé
   `individualCopyNotice` (« Chaque élève a sa propre version : consulte ta correction
@@ -432,8 +434,10 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
 
 Tests : `src/lib/worksheets/__tests__/student-copy.test.ts`, `worksheet-copy.test.ts`,
 `worksheet-copy-ordre.test.ts` (mélange), `worksheet-copy-numeros.test.ts` (numéro dans la copie,
-`hasPerStudentCopies`), `exercise-anchor.test.ts`, `copie.test.ts` des trois routes, `ordre.test.ts` de
-l'aperçu d'affectation (API élève et aperçu), `ordre-melange.svelte.test.ts` (écran de l'élève), `PdfPreview-copie.svelte.test.ts`, `tests/integration/worksheet-assignment-guidance-level.test.ts`.
+`hasPerStudentCopies`), `exercise-anchor.test.ts`, `copie.test.ts` des trois routes, `ordre.test.ts` du
+dossier de l'aperçu d'affectation (API élève et aperçu), `ordre-melange.svelte.test.ts` (écran de l'élève), `PdfPreview-copie.svelte.test.ts`, `tests/integration/worksheet-assignment-guidance-level.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Copies par élève, nom pré-imprimé (ADR 0030, lot 5)
 
@@ -451,15 +455,18 @@ par élève visé, jamais stocké :
   le nom (« Nom Prénom », jamais saisi) remplit la ligne « Nom » **toujours**, même sur une fiche
   d'exercices sans « Nom de l'élève » (décision de David, 2026-10-15 : l'option ne règle que la
   ligne à remplir du PDF commun) ; la classe, si elle est connue, sinon ligne
-  à remplir (jamais les classes de toute l'affectation).
+  à remplir (jamais les classes de toute l'affectation). La taille du texte et la lecture
+  facilitée de chaque élève (ses réglages d'accessibilité) s'appliquent à sa copie.
 - **Nom et classe = texte, jamais code** : l'élève écrit lui-même son nom (profil). Le générateur
   les insère en chaîne Typst littérale (`typstTextLiteral` : `#"…";`, `\` et `"` échappés,
-  caractères de contrôle remplacés), pour toutes les fiches ; `escapeTypst` laissait passer `]`
-  (il le laisse toujours : `escapeTypstBrackets` l'échappe), `//` (échappé depuis L85), `<…>` (un nom pouvait fermer un bloc du gabarit et faire évaluer la suite, ou casser tout
-  le paquet).
+  caractères de contrôle remplacés), pour toutes les fiches. `escapeTypst` seul ne suffirait pas :
+  il n'échappe pas `]` (c'est `escapeTypstBrackets` qui le fait) et un nom pouvait fermer un bloc du
+  gabarit, faire évaluer la suite, ou casser tout le paquet.
 - **Titre d'exercice et consigne d'affectation = texte du prof** : crochets échappés (L140), `#`
   d'une formule du titre imprimé, jamais évalué (T38) ; détail dans
-  [ubumark.md](ubumark.md). Test compilé : `texte-du-prof-typst.test.ts`.
+  [ubumark.md](ubumark.md). Pour la consigne, les crochets ne sont échappés que dans l'encadré
+  d'en-tête (`renderDocumentPreamble`) ; dans un gabarit qui a sa case `{{instructions}}`, le
+  générateur n'applique que `escapeTypst`. Test compilé : `texte-du-prof-typst.test.ts`.
 - **Compilations une à une** : elles partagent le compilateur et ses images (`resetShadow`) ;
   le dernier choix du sélecteur gagne. Retour : la fiche, ou l'aperçu si l'on en vient
   (`?depuis=apercu`, `assignmentCopiesReturn`) ; une affectation d'une autre fiche que celle de
@@ -470,7 +477,10 @@ par élève visé, jamais stocké :
 true)` sont réécrits en `counter(page).at(<chiphre-copie-fin-i>)`. Un gabarit du prof qui compte
   ses pages autrement afficherait le total du paquet.
 - Mesure (2026-10-16, compilateur de prod) : 35 copies de 2 pages, 70 pages, compilées en moins
-  d'une seconde. Le style Examen (retiré du menu) n'a pas de `{{student_name}}` : nom non imprimé.
+  d'une seconde (non vérifié le 2026-12-08 : mesure). Le style Examen (retiré du menu) n'a pas de
+  `{{student_name}}` : nom non imprimé.
+
+_Vérifié le 2026-12-08._
 
 ## La production PDF
 
