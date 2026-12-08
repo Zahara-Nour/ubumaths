@@ -19,6 +19,8 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
+_Vérifié le 2026-12-08._
+
 ## Ce qui est là
 
 - **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`). Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
@@ -37,7 +39,7 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     calculatrice. ») ; sinon elle est relancée par `runInput` : l'aperçu ne retient pas la dernière
     réponse, que relit la ligne suivante (`ans`). Exception (K12a) : `binomiale` et `géométrique`
     (`LAW_COMMANDS`) passent pour de vrai, la conduite retient la loi et `P(X ⩽ 4)` tapé ensuite
-    la relit (la loi n'est pas gardée avec l'état : elle se perd au rechargement).
+    la relit (la loi n'est pas gardée avec l'état : elle se perd au rechargement (non vérifié le 2026-12-08)).
   - Ce que la conduite donne en plus de l'ancien appel direct : les unités dans un calcul, au
     collège comme au lycée (`3 km en m` → `3 km = 3000 m`, Q-B1) ; `f'(x) = 3x` tapé en texte →
     « f′ est la dérivée de f… » (dans le champ, `f^{\prime}` n'est pas encore lu : écart V218) ;
@@ -83,7 +85,7 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` = P(X ⩽ 3), de même `géométrique(0,2 ; 3)` et
     `géométriquecumul(…)` (`lawCallsIn` de `law-calls.ts`, avant tout le reste). Chaque appel
     devient sa valeur entre parenthèses (décimal exact, sinon fraction : `(5120/19683)` pour
-    p = 1/3 ; au-delà de 15 chiffres, le flottant, `m*10^(e)` s'il est minuscule), puis la ligne se calcule comme un calcul : le nombre seul, dans `Ans`, et
+    p = 1/3 ; au-delà de 15 chiffres significatifs pour un décimal, ou de 30 chiffres pour le numérateur et le dénominateur de la fraction, le flottant à 15 chiffres, écrit `m*10^(e)` hors de 10⁻⁶ à 10⁶), puis la ligne se calcule comme un calcul : le nombre seul, dans `Ans`, et
     `1 − binomialecumul(…)` marche (Q118-1, Q118-4). k impossible → 0 ou 1, comme
     `P(X = 11)` (Q118-2), un k fractionnaire aussi (P(X ⩽ 7/2) = P(X ⩽ 3)) ; k manquant → « Il manque k : binomiale(10 ; 0,5 ; 3) donne
     P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5). » (Q118-3) ; n ou p faux → le refus de la
@@ -129,8 +131,10 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   (`points`, `tabulation`, `quantities`), que la conduite ne rend pas.
 - **État** (`storage.ts`) : dans le `localStorage` (`chiphre-calculatrice`), un état par
   préréglage (application ouverte, 100 lignes, `Ans`, les noms, les cases de Hasard, de
-  Statistiques et de Probabilités) ; relu par Zod ligne par ligne,
+  Statistiques, de Probabilités et, au lycée, de Statistiques à deux variables et de Résoudre) ; relu par Zod ligne par ligne,
   chaque formule passée par `isSafeLatex` (elle est rendue en `{@html}`). Rien ne part au serveur.
+
+_Vérifié le 2026-12-08._
 
 ## Les noms (K7)
 
@@ -179,6 +183,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   est refusée (« Cette ligne ne se lit pas. ») au lieu de lever. Dans une question : le temps de la question, comme
   l'historique (une mémoire par panneau).
 
+_Vérifié le 2026-12-08._
+
 ## Le clavier (K2)
 
 - **Jamais le clavier de MathLive** sur la saisie : `NaturalField` reçoit `mathliveKeyboard={false}`
@@ -188,7 +194,7 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
 - **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
   - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
-    collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres ») ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
+    collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres » ; ⇥ dans Statistiques, `n` dans Suites) ; bloc de 12 touches par préréglage en Calculs, propre à l'application en Statistiques (3 touches de grille), Résoudre et Suites (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
     (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines,
     probabilités au lycée — n! et `k parmi n`, modèle à trous `\binom{▢}{▢}`, Q-K12-3 (a), puis
     « ~ » (`\sim`) quand les lois sont là (`binomiale` acceptée, outil 117) —,
@@ -213,7 +219,9 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   MathLive, est ajouté au seul champ de la calculatrice (`CALCULATOR_SHORTCUTS`, prop
   `extraShortcuts` de `NaturalField`).
 - Entrée répétée sur une ligne refusée ne la remet pas dans l'historique (`isRepeatedRefusal`) ;
-  ↑ après un refus rend la ligne d'avant, pas celle déjà affichée (`NaturalField.recall`).
+  ↑ après un refus rend la ligne d'avant, pas celle déjà affichée (`recall` de `NaturalField`).
+
+_Vérifié le 2026-12-08._
 
 ## Dans une question (K3)
 
@@ -256,6 +264,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
   (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
 
+_Vérifié le 2026-12-08._
+
 ## Division euclidienne et facteurs premiers (K6, collège)
 
 Deux commandes du registre, sans mémoire (`divide.command.ts`, `decompose.command.ts`, calcul
@@ -272,6 +282,8 @@ lycée de la calculatrice : refusées (décision 13).
 - Refus d'une phrase : diviser par 0, nombre non entier ou négatif, au-delà de 10¹², forme sans
   « par ».
 
+_Vérifié le 2026-12-08._
+
 ## Hasard (K4, collège)
 
 - **Où** : `hasard.ts` (tirages, simulation, refus), `HasardApp.svelte` (écran). Le tirage reste
@@ -283,7 +295,7 @@ lycée de la calculatrice : refusées (décision 13).
   récent en gros, avec leur origine (« dé », « entre 1 et 6 »).
 - **Simuler** : un dé, une pièce, la somme de deux dés (issues 2 à 12), une urne (8 couleurs au
   plus, 0 à 1000 boules chacune, **tirages avec remise**). Répétitions : 10, 100, 1000, 10 000
-  ou tapées, de 1 à 100 000 (au-delà, refus qui dit la borne ; 10 000 en ≈ 50 ms). Résultat :
+  ou tapées, de 1 à 100 000 (au-delà, refus qui dit la borne ; 10 000 en ≈ 50 ms, non vérifié le 2026-12-08). Résultat :
   tableau issue / effectif / fréquence (exacte jusqu'à quatre décimales, sinon `≈` arrondie ;
   une issue sortie mais trop rarement pour l'arrondi : `< 0,0001`, jamais `≈ 0`), ligne Total ; toucher une issue fait suivre sa fréquence au fil des répétitions
   (`buildRunningFrequencyScene` de `ubumark/utils/simulation-scene.ts`, 500 points au plus,
@@ -299,6 +311,8 @@ lycée de la calculatrice : refusées (décision 13).
   liste des tirages ne sont pas annoncés en bloc.
 - Refus d'une phrase (K4-E1) : bornes non entières, a > b, n nul ou non entier, urne vide, couleur
   sans nom, deux couleurs du même nom, nombre de boules non entier.
+
+_Vérifié le 2026-12-08._
 
 ## Fonctions (K8)
 
