@@ -9,7 +9,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 
-const goto = vi.hoisted(() => vi.fn(async () => {}));
+const goto = vi.hoisted(() => vi.fn(async (_url: string | URL) => {}));
 vi.mock('$app/navigation', async () =>
 	(await import('#tests/helpers/app-navigation-mock.ts')).appNavigationMock({ goto })
 );
@@ -131,7 +131,7 @@ describe('Page Séries — Lancer', () => {
 		await page.getByRole('button', { name: /En classe/ }).click();
 
 		await vi.waitFor(() => expect(goto).toHaveBeenCalledTimes(1));
-		const target = new URL(goto.mock.calls[0][0] as string, 'https://exemple.test');
+		const target = new URL(String(goto.mock.calls[0][0]), 'https://exemple.test');
 		expect(target.pathname).toBe('/automaths/test');
 		expect(target.searchParams.get('mode')).toBe('display');
 		expect(target.searchParams.get('depuis')).toBe('series');
@@ -146,7 +146,7 @@ describe('Page Séries — Lancer', () => {
 		await page.getByRole('button', { name: 'Commencer le test' }).click();
 
 		await vi.waitFor(() => expect(goto).toHaveBeenCalledTimes(1));
-		const target = new URL(goto.mock.calls[0][0] as string, 'https://exemple.test');
+		const target = new URL(String(goto.mock.calls[0][0]), 'https://exemple.test');
 		expect(target.searchParams.get('mode')).toBe('course');
 		expect(target.searchParams.get('time')).toBe('180');
 	});
