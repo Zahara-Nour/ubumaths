@@ -56,7 +56,7 @@
 	import type { MathouNews } from '#lib/mathoux/news.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
-	import { automathsQuitLink } from '#lib/navigation/return-links.ts';
+	import { automathsQuitLink, CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { CheckCircle2, ArrowUp } from '@lucide/svelte';
 	import { cn } from '#lib/utils.ts';
@@ -81,6 +81,8 @@
 		buddyGain?: BuddyGainView | null;
 		mathouNews?: MathouNews | null;
 		traceRecorder?: TraceRecorder | null;
+		/** Page d'origine d'un entraînement (panier par défaut, « Mes séries ») et libellé du retour */
+		practice?: ReturnLink;
 	}
 
 	let {
@@ -96,11 +98,19 @@
 		unitKeys = [],
 		buddyGain = null,
 		mathouNews = null,
-		traceRecorder = null
+		traceRecorder = null,
+		practice = CART_RETURN
 	}: Props = $props();
 
-	// « Quitter » : « Mes contrôles » (avec confirmation) en contrôle, le panier sinon
-	const quit = $derived(automathsQuitLink({ inEvaluation, attemptOpen: collectOnly, timed: true }));
+	// « Quitter » : « Mes contrôles » (avec confirmation) en contrôle, la page d'origine sinon
+	const quit = $derived(
+		automathsQuitLink({
+			inEvaluation,
+			attemptOpen: collectOnly,
+			timed: true,
+			practiceHref: practice.href
+		})
+	);
 
 	// State
 	let answers = $state<Map<number, AnswerData>>(new Map());
@@ -421,6 +431,7 @@
 		onRestart={handleRestart}
 		{sameQuestions}
 		onBackToCart={onBack}
+		backLabel={practice.label}
 		{inEvaluation}
 		{buddyGain}
 		{mathouNews}

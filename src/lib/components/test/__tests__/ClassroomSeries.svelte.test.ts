@@ -50,10 +50,13 @@ function useSettings(patch: Partial<ClassroomSettings> = {}) {
 }
 
 // Ouvre la forme ; par défaut, passe la page d'attente (« C'est parti ! »)
-async function open(items: ClassroomItem[], { start = true } = {}) {
+async function open(
+	items: ClassroomItem[],
+	{ start = true, practice }: { start?: boolean; practice?: { href: string; label: string } } = {}
+) {
 	const onBack = vi.fn();
 	const onRestart = vi.fn();
-	const result = await render(ClassroomSeries, { items, onBack, onRestart });
+	const result = await render(ClassroomSeries, { items, onBack, onRestart, practice });
 	flushSync();
 	await tick();
 	if (start) await startSeries(result.container);
@@ -256,6 +259,16 @@ describe('ClassroomSeries — projection', () => {
 			(link) => link.textContent?.trim() === 'Quitter'
 		);
 		expect(quit?.getAttribute('href')).toBe('/automaths/panier');
+	});
+
+	it('lancée depuis « Mes séries » : « Quitter » y ramène', async () => {
+		const { container } = await open(threeItems(), {
+			practice: { href: '/dashboard/teacher/series', label: 'Retour à mes séries' }
+		});
+		const quit = [...container.querySelectorAll<HTMLAnchorElement>('a')].find(
+			(link) => link.textContent?.trim() === 'Quitter'
+		);
+		expect(quit?.getAttribute('href')).toBe('/dashboard/teacher/series');
 	});
 });
 

@@ -3,6 +3,7 @@ couvre:
   - 'src/lib/questions/**'
   - 'src/lib/exercises/**'
   - src/lib/validation/series.ts
+  - src/lib/series/series-filters.ts
   - src/lib/srs/generator.ts
   - src/lib/utils/answer-validator.ts
   - src/lib/utils/text-answer.ts
@@ -427,6 +428,15 @@ _Vérifié le 2026-12-08._
   `src/routes/(protected)/dashboard/admin/questions/`
   (liste, `create`, `[id]/edit`, `[id]/preview`), Automaths `src/routes/(public)/automaths/`
   (catalogue, `panier`, `test`), séries du prof `src/routes/(protected)/dashboard/teacher/series/`.
+- Page « Mes séries » du prof (chantier `series-tuiles`) : recherche dans le titre (sans casse ni
+  accents) et menu des niveaux présents (`src/lib/series/series-filters.ts`) ; sur chaque tuile,
+  « Lancer » ouvre la fenêtre de choix de forme du panier (`TestModeDialog`) et lance la série dans
+  le même onglet avec `?depuis=series` (retour « Retour à mes séries », `practiceReturn`) ;
+  « Créer un contrôle » ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
+  (`aria-label` + infobulle) ; Partager ouvre une fenêtre avec `SeriesLinkShare` (forme du lien,
+  « Copier le lien », QR code). Le nombre de contrôles n'apparaît que s'il y en a, en lien vers
+  « Mes contrôles » filtrés sur la série (`?serie=<id>`, identifiant validé par Zod ; inconnu ou
+  invalide : tous les contrôles).
 - Lecture de **tous** les modèles (`templates/all`, brouillons et arbre des
   filtres de l'admin) : par `readAllRows`
   (`src/lib/server/read-all-rows.ts`), page par page, tri terminé par `.order('id')`.
