@@ -30,6 +30,7 @@ import {
 	type ImageSVG
 } from './svg-primitives';
 import { computeGridStep } from '../viewport/grid';
+import { splitPrimes } from './label-primes';
 import rough from 'roughjs';
 import type { RoughSVG } from 'roughjs/bin/svg';
 import {
@@ -411,7 +412,7 @@ export function exportToSVG(
 			const lx = svg.cx + (el.labelOffset?.dx ?? sty.pointSize + 4);
 			const ly = svg.cy + (el.labelOffset?.dy ?? -(sty.pointSize + 2));
 			lines.push(
-				`  <text x="${r(lx)}" y="${r(ly)}" fill="${sty.color}" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" font-family="KaTeX_Main, serif">${escapeXml(el.label)}</text>`
+				`  <text x="${r(lx)}" y="${r(ly)}" fill="${sty.color}" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" font-family="KaTeX_Main, serif">${labelSvgContent(el.label)}</text>`
 			);
 		}
 	}
@@ -459,6 +460,13 @@ function r(n: number): string {
 // inside double-quoted attribute values (e.g. `href="${escapeXml(url)}"`); without
 // escaping `"` a value could break out of the attribute (CodeQL
 // js/incomplete-html-attribute-sanitization). Harmless in text-content contexts too.
+/** Nom d'un point dans l'export : primes de fin en vrais « ′ », comme à l'écran (`PrimedLabel.svelte`). */
+function labelSvgContent(label: string): string {
+	const { base, primes } = splitPrimes(label);
+	if (!primes) return escapeXml(label);
+	return `${escapeXml(base)}<tspan font-size="0.8em" baseline-shift="35%">${primes}</tspan>`;
+}
+
 function escapeXml(s: string): string {
 	return s
 		.replace(/&/g, '&amp;')

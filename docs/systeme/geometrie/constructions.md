@@ -9,7 +9,7 @@ couvre:
   - 'src/routes/api/construction-demo-scripts/**'
   - src/lib/server/constructions-access.ts
   - 'src/lib/constructions-library/**'
-verifie: 2026-12-09
+verifie: 2026-12-10
 ---
 
 # Constructions animées (`constructions-v2`)
@@ -381,6 +381,15 @@ _Vérifié le 2026-12-08._
 | `/constructions/conversion` | prof (`requireRoles`)                                                                                                    | XML InstrumenPoche → DSL (`convertXmlToDsl`), aperçu par le lecteur v2 ; conversion en échec → erreurs affichées, rien à enregistrer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `/constructions/essais`     | prof (`requireRoles`)                                                                                                    | `ScriptEditor` interactif ; exemples XML lus dans `extern/instrumenpoche-main/devServer/fixtures` (absent → aucun) ; scripts d'essai enregistrés via l'API. Ex-`/construction-demo`, publique jusqu'au 2026-10-25, redirigée en 308 (`MOVED_PAGES`)                                                                                                                                                                                                                                                                                                                                                                      |
 | `/demo/constructions`       | tous (vitrine)                                                                                                           | 3 constructions écrites dans le code, `ConstructionPlayer` seul, sans base ni édition ([utilitaires-et-demos.md](../utilitaires-et-demos.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
+**Toile à la largeur de l'écran** (2026-12-10) : `ConstructionPlayer` mesure sa largeur ; plus
+étroite que `width` (800 par défaut, iPhone), la toile prend cette largeur et l'échelle de départ
+baisse d'autant (`core/fit-canvas.ts` : ratio arrondi au centième vers le bas, hauteur et pixels
+par unité multipliés par le même ratio). Même fenêtre mathématique, noms et traits à leur taille.
+La toile est remontée (`{#key}`) quand le ratio change : `GeometryCanvas` ne lit son échelle
+(`pixelsPerUnit`, prop `initialPixelsPerUnit` de `ConstructionCanvas`) qu'au montage. Avant la
+mesure (et sous jsdom, qui mesure 0) : taille pleine. Page `/constructions/[id]` : carte
+`w-fit max-w-full`.
 
 On y arrive par l'entrée « Constructions » du menu (groupe des outils, après Chiffrement :
 `PUBLIC_NAV_ITEMS`), visible de tous, visiteur compris (chantier `constructions-publiques`,

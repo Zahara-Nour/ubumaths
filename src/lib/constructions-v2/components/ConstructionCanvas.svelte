@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PrimedLabel from '#lib/components/geometry/PrimedLabel.svelte';
 	import GeometryCanvas from '#lib/components/geometry/GeometryCanvas.svelte';
 	import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
 	import type { Viewport } from '#lib/geometry-core/viewport/types.ts';
@@ -42,6 +43,12 @@
 		figureVersion?: number;
 		width?: number;
 		height?: number;
+		/**
+		 * Échelle de départ (pixels par unité). Le lecteur la réduit sur un écran
+		 * plus étroit que la toile : même fenêtre mathématique, en plus petit.
+		 * Lue au montage seulement (GeometryCanvas la garde ensuite pour son zoom).
+		 */
+		initialPixelsPerUnit?: number;
 		/** Grille et axes, et les projections pointillées d'un point libre qui apparaît. */
 		showGrid?: boolean;
 		interactive?: boolean;
@@ -55,6 +62,7 @@
 		figureVersion = 0,
 		width = 800,
 		height = 600,
+		initialPixelsPerUnit = PIXELS_PER_UNIT,
 		showGrid = true,
 		interactive = false,
 		class: className = ''
@@ -64,7 +72,8 @@
 	// Default matches GeometryCanvas's defaults (center=0,0, pixelsPerUnit=40) so
 	// instruments/overlay are positioned correctly on first paint, before the
 	// callback fires.
-	const INITIAL_PPU = PIXELS_PER_UNIT;
+	// svelte-ignore state_referenced_locally
+	const INITIAL_PPU = initialPixelsPerUnit;
 	// svelte-ignore state_referenced_locally
 	let viewport = $state<Viewport>({
 		xMin: -width / (2 * INITIAL_PPU),
@@ -331,6 +340,7 @@
 		{figure}
 		{width}
 		{height}
+		pixelsPerUnit={INITIAL_PPU}
 		{showGrid}
 		{interactive}
 		{hiddenElementIds}
@@ -514,7 +524,7 @@
 								stroke-width="3"
 								paint-order="stroke"
 								font-size="14"
-								font-family="KaTeX_Main, serif">{el.label}</text
+								font-family="KaTeX_Main, serif"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					</g>
@@ -579,7 +589,7 @@
 								style:fill={sty.color}
 								stroke-width="3"
 								paint-order="stroke"
-								opacity={lineFadeOpacity}>{el.label}</text
+								opacity={lineFadeOpacity}><PrimedLabel label={el.label} /></text
 							>
 						</g>
 					{/if}

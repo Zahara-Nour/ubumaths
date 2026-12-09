@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 du lot 2 validée._
+_Mis à jour le 2026-12-10, PR A (affichage) revue et corrigée, PR en cours d'ouverture._
 
-- **État** : lot 1 publié en prod (#3820). PR d'affichage #3822 MERGÉE (sur `main`, **pas encore en prod** : attend un `deploy:prod` demandé par David) : `@repere` sur demande (§ 7) + barre latérale élargie à 96 px.
-- **Prochaine action** : lot 2 validé (§ 8, décisions en bas) ; PR A (affichage : toile iPhone, noms de droites, prime) en cours dans `ubumaths-wt-constructions-bibliotheque-affichage2`.
-- **Lot 2, défauts préexistants à y ranger** : prime « ′ » peu lisible, noms des droites coupés au bord droit, toile de 800 px qui dépasse à droite sur iPhone (`/constructions/[id]`).
-- **Publication** : une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
-- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration ; `@repere` seulement au premier niveau du script.
-- **Worktree / branche** : aucun.
+- **État** : lot 2 validé (§ 8, décisions en bas). PR A (§ 9) : revue `code-reviewer` faite, ses 4 points retenus corrigés, poussée sur `fix/constructions-affichage-iphone` ; PR à merger par `pnpm pr:merger`. #3822 sur `main`, pas encore en prod (attend un `deploy:prod` demandé par David).
+- **Prochaine action** : si la PR A n'est pas MERGED, `pnpm pr:merger <n>` ; puis PR B (4 gestes) et PR C (13 pages + reprise du carré, du rectangle et des pages à « arc de 1° »).
+- **En attente de David** : rien pour la PR A.
+- **Pièges en cours** : la toile se remonte quand le ratio change (GeometryCanvas lit son échelle au montage) ; le navigateur des tests est étroit → toile réduite dans les tests du lecteur (mesurer en unités, pas en pixels). Retoucher un script déjà en prod = NOUVELLE migration.
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-affichage2` · `fix/constructions-affichage-iphone` (retiré par `pr:merger` au merge) · serveur de dev arrêté.
 
 ## 1. Origine
 
@@ -296,3 +295,44 @@ non retenu au § 2).
 - **Forme neuve** `demidroite(O, A, angle=50)` : oui. Angle positif = sens inverse des aiguilles
   d'une montre ; `angle=-50` pour l'autre côté.
 - **Ordre** : PR A (affichage) d'abord.
+
+## 9. PR A du lot 2 — affichage (2026-12-10)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-affichage2`, branche `fix/constructions-affichage-iphone`.
+
+- **Toile à la largeur de l'écran** : le lecteur mesure sa largeur ; plus étroite que la toile
+  (800 px), la toile prend cette largeur et l'échelle baisse d'autant (`core/fit-canvas.ts`,
+  ratio au centième vers le bas, toile remontée par `{#key}` car GeometryCanvas ne lit son
+  échelle qu'au montage). Même fenêtre mathématique, noms et traits à leur taille (une réduction
+  CSS les aurait mis à 7 px). Page `/constructions/[id]` : carte `w-fit max-w-full`.
+- **Noms coupés au bord droit** : c'étaient les 800 px qui dépassaient de la carte sur iPhone ;
+  vu à 1440 px, aucun nom coupé sur les 25. Réglé par le point précédent.
+- **Prime** : `M'` s'écrivait avec l'apostrophe de KaTeX_Main. Les primes de fin de nom
+  deviennent un vrai « ′ », 0,8 em, remonté de 35 % (`label-primes.ts`, `PrimedLabel.svelte`),
+  partout où GeometryCanvas écrit un nom (constructions, Atelier, figures des exercices) et dans
+  l'export SVG. TikZ et Typst inchangés (`$M'$` y est déjà juste). Le nom stocké ne change pas.
+- Tests : `fit-canvas.test.ts` (4), `label-primes.test.ts` (5), export SVG (1),
+  `ConstructionPlayer-ecran-etroit.svelte.test.ts` (3, **rouges sans le correctif : 2 sur 3**,
+  le 3e est la non-régression grand écran). `ConstructionPlayer-instruments-fin-etape` mesurait
+  en pixels à 40 px/unité : mesure passée en unités de la figure.
+- **Vu à l'écran** (Chromium, serveur du worktree, port 5178, visiteur, lecteur amené à la fin) :
+  390 px de large, les 25 constructions tiennent dans l'écran (`scrollWidth` = 390), noms entiers,
+  primes lisibles (d′, A′, A″, B′, M′), 0 erreur de console ; 1440 px : toile de 800 px inchangée.
+- Tests de la zone : `test:client` constructions-v2 + geometry + 3 suites Atelier (FigureView,
+  outils) verts ; `test:server` atelier + rendering + constructions-v2 : 10 708 verts ;
+  `check:incremental` 0 erreur.
+
+### Revue `code-reviewer` (Sonnet, 2026-12-10)
+
+- **Carte `w-fit` de `/constructions/[id]`** (corrigé) : la carte prenait la largeur de la toile, le
+  lecteur ne mesurait donc jamais plus que sa toile, et la toile ne regrandissait plus après une
+  rotation. Carte `w-full max-w-[850px]`. Mesuré dans Chromium en élargissant la fenêtre : avant,
+  304 → 496 → 496 px (bloquée) ; après, 304 → 704 → 800 → 304 px.
+- **Ratio nul pour une largeur de 1 à 7 px** (corrigé) : plancher à 0,1.
+- **Arrondi en flottants** (corrigé) : 456 px donnait 0,56 au lieu de 0,57 ; calcul en entiers.
+- **Bloc « Script non parsable »** (corrigé) : `width: 100%` → `width: {width}px; max-width: 100%`.
+- **Remontage de la toile au changement de ratio** (gardé) : voulu, la figure et l'animation
+  viennent des props ; seul un zoom de l'utilisateur est perdu au redimensionnement.
+- Tests ajoutés : `fit-canvas` (2, rouges sans le correctif), lecteur qui regrandit quand l'écran
+  s'élargit (1). `pnpm voir` iPhone et ordi : 0 erreur de console. `check:incremental` 0 erreur,
+  `types:cliquet` tenu, `lint:fast` propre.
