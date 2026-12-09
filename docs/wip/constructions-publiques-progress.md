@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3809._
+_Mis à jour le 2026-12-09, après le déploiement de #3809._
 
-- **État** : #3809 mergée ; migration `20261209141211` jouée en prod (`db:migrate`, seule en attente ; fonctions vérifiées en lecture : DEFINER, `pg_temp`, `execute` anon + authenticated). Le code des pages n'est **pas en prod** tant que David ne lance pas `pnpm deploy:prod`.
-- **Prochaine action** : après le déploiement, voir `/constructions` sans compte en prod ; puis le suivi de sécurité du § 7 (MathLive et `\href` / `\htmlStyle` dans les étiquettes de `GeometryCanvas`, désormais vues sans compte) ; puis clore le chantier (versement : le durable est déjà dans `docs/systeme/geometrie/constructions.md`, archiver ce journal).
-- **En attente de David** : `pnpm deploy:prod` quand il le veut ; libellé « Constructions » qui touche les bords de la barre latérale (§ 6).
+- **État** : en prod et vu sans compte (§ 8) : liste (8 publiées, aucun brouillon), lecteurs, 404, plan du site, aucune erreur de console. Suivi de sécurité du § 7 fait : pas d'injection de script par les étiquettes.
+- **Constat** : 3 publiées sur 8 affichent « Exécution interrompue » (défaut ancien des scripts, pas de #3809) : Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX.
+- **Prochaine action** : selon le choix de David (§ 8), clore le chantier (le durable est déjà dans `docs/systeme/geometrie/constructions.md`, archiver ce journal).
+- **En attente de David** : (1) corriger ou dépublier les 3 constructions (écriture en prod = David) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (§ 6).
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **Worktree / branche** : aucun.
 
 ---
 
@@ -100,3 +101,24 @@ Auth, RLS, données → `code-reviewer` + `security-auditor` (Opus), tests d'int
   `{@html}` — seul le prof écrit un script, mais l'audience s'élargit aux visiteurs : vérifier que
   MathLive neutralise `\href`, `\htmlStyle`, `\class` (ou filtrer). Mesure prod (lecture) : 9
   constructions, 8 publiées, 0 à NULL ; policies inchangées.
+
+## 8. Après le déploiement (2026-12-09)
+
+- **Vu en prod sans compte** (curl + Chromium de Playwright, contexte neuf) : `/constructions` 200, 8 publiées,
+  aucun brouillon ni badge ; lecteur 200, « Voir le script » replié ; identifiant inconnu et mal
+  formé → 404 ; plan du site avec `/constructions` et les publiées ; aucune erreur de console.
+- **3 publiées en erreur** (« ⚠ Exécution interrompue »). Défaut des scripts, antérieur à #3809 :
+  - `11c51859…` (Calcul mental : Soustraire 99) et `e07ebed9…` (Calcul mental : Ajouter 19) :
+    `addNode "seg_2": duplicate parent IDs are not allowed` (règle du graphe depuis 456eb10af4,
+    2026-04-23). Cause : 4 segments de longueur nulle par script, `segment(_p0, _p0)`,
+    `segment(_p11, _p11)`, `segment(_p13, _p13)`, `segment(_p25, _p25)`. Sans ces 4 lignes,
+    l'exécuteur charge les deux scripts sans erreur (rejoué en local).
+  - `d25a9985…` (Exemple MathJax/LaTeX) : `Ligne 2, colonne 14 : Chaine non fermee` (chaînes sur
+    plusieurs lignes) ; ce sont 2 consignes sans figure, et une consigne s'affiche en texte brut
+    (LaTeX non rendu) : une démo, à dépublier plutôt qu'à corriger.
+- **Suivi de sécurité du § 7** (sonde `convertLatexToMarkup` de MathLive dans Chromium) : guillemets
+  des attributs échappés, `<script>` échappé, `\href{javascript:…}` et `data:` refusés (exception :
+  l'étiquette casse le rendu de l'auteur, pas d'exécution), `\href` http rendu en `<span href>`
+  inerte, `\htmlStyle` ignoré. Restent permis : `\style{…}` (CSS libre), `\class{…}`, `\htmlId`,
+  `\htmlData`. Seul le prof écrit un script : pas d'exécution de code par un visiteur, le reste est
+  de la mise en forme de l'auteur. Aucun filtre ajouté.
