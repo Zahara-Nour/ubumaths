@@ -1,10 +1,10 @@
 <!--
-	Page de mise au point : cadres arrondis autour d'une formule (MathLive 0.111.1)
+	Page de mise au point : cadres arrondis autour d'une formule (MathLive 0.111.4)
 	==============================================================================
 
 	Encadre une large palette d'expressions (fractions, grandes parenthèses,
-	racines, matrices…) avec le cadre des solutions (`colorLatex`, par
-	`\htmlStyle`), à côté de `\bbox` et de `\enclose{roundedbox}` pour
+	racines, matrices…) avec le cadre des solutions (`colorLatex` :
+	cadre mesuré et dessiné par-dessus, `measured-frame.ts`), à côté de `\bbox` et de `\enclose{roundedbox}` pour
 	comparaison, plus un champ libre. En bas, le bloc aligné de la correction
 	d'une réponse fausse (`alignedComparisonMarkdown`). Rendu par le même chemin que le résultat attendu : markdown en
 	ligne → `<math-span>`, locale fr.
@@ -105,7 +105,7 @@
 	const VARIANTS: Variant[] = [
 		{
 			label: 'Cadre des solutions',
-			note: '\\htmlStyle — celui de l’application (colorLatex)',
+			note: 'mesuré par-dessus — celui de l’application (colorLatex)',
 			frame: (latex) => colorLatex(latex, 'correct', true)
 		},
 		{

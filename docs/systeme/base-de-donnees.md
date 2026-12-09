@@ -1061,7 +1061,9 @@ _Vérifié le 2026-12-08._
   sans compte par `get_public_constructions()` / `get_public_construction(p_id)` (`SECURITY
 DEFINER`, publiées seules, ni `format` ni `is_public`, `20261209141211` ; la liste rend aussi
   niveau, groupe et rang, `20261209171930` ; test
-  `tests/integration/constructions-lecture-publique.test.ts`).
+  `tests/integration/constructions-lecture-publique.test.ts`). Contenu livré par migration :
+  25 constructions classiques en **brouillon** (`20261209175744`, générée depuis
+  `src/lib/constructions-library/classiques.ts`, rejouable, aucune policy changée).
   `whiteboard_templates` : modèles publics (système compris), ou de leur auteur ; le prof gère
   ses modèles non système, l'admin tous.
 - **Figures géométriques** (ADR 0027) : `geometry_figures`, scripts du DSL `geometry-core`, distinctes

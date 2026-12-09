@@ -8,6 +8,7 @@ couvre:
   - src/lib/components/exercises/LaTeXImportDialog.svelte
   - src/lib/utils/markdown-cache.ts
   - src/lib/utils/latex-break-points.ts
+  - src/lib/utils/measured-frame-latex.ts
   - 'src/lib/utils/formula-speech/**'
   - scripts/check-ubumark.ts
 verifie: 2026-12-08
@@ -41,7 +42,7 @@ Le QCM est une **case choix** (bloc ` ```choix `, `parser/choix-parser.ts`) : sa
 l'ubumark, sa notation (bonne réponse, mélange) vit dans `src/lib/questions/` (`choice-case.ts`).
 Le type `multiple_choice` (choix hors de l'énoncé) n'existe plus ([ADR 0033](../adr/0033-le-qcm-est-une-case.md)).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ## Carte du code
 
@@ -107,7 +108,22 @@ _Vérifié le 2026-12-08._
   caractères ou de 40 niveaux d'imbrication, la formule est dite en texte brut, et
   `speakLatexInFrench` ne lève jamais ; ne jamais lire deux fois un même sous-arbre (une tour
   d'exposants coûterait 2^n). `speech-markup.ts` (`stripSpeechMarkup`) retire les balises de la
-  lecture anglaise de MathLive.
+  lecture anglaise de MathLive. Commandes de décor (`\class`, `\htmlStyle`, `\cssId`…) : seul
+  leur contenu se lit ; espaces à dimension (`\hspace`, `\kern`, `\mkern`…) : rien (V279, la
+  solution encadrée était épelée).
+- **Cadre mesuré** (solution encadrée de la correction) : `src/lib/components/markdown/measured-frame.ts`
+  (`measuredFrames`), posé par `MathInline` sur chaque `<math-span>` dont le LaTeX porte
+  `\class{cadre-mesure}` (`framedLatex` de `src/lib/utils/measured-frame-latex.ts`, avec une cale
+  `\hspace` de chaque côté). Mesure des caractères dans le shadow DOM (nœuds texte, barres de
+  fraction, SVG), comme `contentRect` de `InteractiveFormula.svelte`, puis cadre arrondi posé
+  par-dessus dans le shadow DOM, de la couleur des caractères. Repère de la formule retrouvé par
+  trois sondes : juste sous une mise à l'échelle ou une carte retournée (miroir). La formule est
+  rembourrée en hauteur juste assez pour contenir son cadre (sinon un conteneur qui défile le
+  rogne). Style par une feuille adoptée du shadow DOM (`:host`, `!important` : la remise à zéro
+  `* { padding: 0 }` de la page l'emporterait), jamais en ligne : le HTML de la page ne porte aucun
+  `style`. Recalé au rendu paresseux de MathLive, au changement de taille, à la fin d'une
+  transition. Tests : `src/lib/components/markdown/__tests__/cadre-mesure.svelte.test.ts`. À revoir
+  si arnog/mathlive#3108 (`\enclose{roundedbox}` à la taille du contenu) est publiée.
 - **Instanciation** des modèles : `src/lib/questions/generator/instance-generator.ts`
   (`generateInstance`) et `src/lib/questions/generator/content-resolver.ts` appellent le paramétrage.
 

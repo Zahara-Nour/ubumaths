@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3813._
+_Mis à jour le 2026-12-09, après #3815 (décisions de David du jour)._
 
-- **État** : PR 1 du lot 1 (#3813, rangement par niveau, groupe, rang) mergée ; migration `20261209171930` jouée en prod le 2026-12-09. Code PAS en prod (pas de `deploy:prod` demandé) : l'ancien code ignore les colonnes neuves, sans casse.
-- **Prochaine action** : PR 2 du lot 1 = écrire les 25 constructions du § 4 (décisions en fin de § 4 : F2 → lot 2, A4 ajoutée). Phase 0 d'abord : comment elles arrivent en prod (saisies par le prof dans l'éditeur, ou migration de contenu comme les modèles) — à demander à David.
-- **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (celui de #3813 retiré) ; le prochain : `ubumaths-wt-constructions-bibliotheque-lot1`.
+- **État** : lot 1 PR 1 (#3813) et PR 2 (#3815) mergées ; les 25 constructions classiques sont en prod en BROUILLON (25 lignes, 0 publiée). Code du rangement pas encore déployé (pas de `deploy:prod` demandé).
+- **Prochaine action (validée par David le 2026-12-09)** : une petite PR, worktree `ubumaths-wt-constructions-bibliotheque-affichage` : (a) cacher axes et grille sur `/constructions/[id]` (`showGrid={false}` dans `src/routes/(public)/constructions/[id]/+page.svelte`) ; (b) marge du libellé « Constructions » qui touche les bords de la barre latérale — voir d'abord si d'autres libellés longs ont le même défaut, corriger tous en une fois, sans renommer. Vérifier à l'écran ordi + iPhone (`pnpm voir`).
+- **Côté David** : dépublier les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; relire et publier les 25 brouillons niveau par niveau (6e d'abord), puis seulement dépublier les 4 anciennes de géométrie réécrites (§ 2) ; « Segment avec marque » à la sortie du lot 1.
+- **Lot 2 (gestes manquants)** : y ranger aussi deux défauts préexistants du moteur vus à l'écran — prime « ′ » peu lisible dans la police de la toile, noms des droites coupés au bord droit.
+- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration (celle-ci ignore les conflits).
+- **Worktree / branche** : aucun (worktree du lot 1 retiré, sondes effacées).
 
 ---
 
@@ -133,3 +134,58 @@ composables de 6e–5e en font 8 de plus.
   sont réunies (accès tranché, rouge vérifié, audit sans bloquant, additive + rollback).
 - #3813 mergée le 2026-12-09 (CI verte, `pr:merger`) ; `db:migrate` : une seule migration en
   attente (la nôtre, vérifié par `migration list --linked`), jouée.
+
+## 6. PR 2 du lot 1 — les 25 constructions (2026-12-09)
+
+### Décision (David, « je te suis », 2026-12-09)
+
+- **Arrivée en prod : migration de contenu**, comme les modèles de questions. Les scripts vivent
+  dans le dépôt (`src/lib/constructions-library/classiques.ts`), un test joue chacun jusqu'au bout ;
+  la migration est générée depuis ce fichier.
+- **En brouillon** (`is_public = false`) : David relit dans l'éditeur et coche « publiée » une par une.
+  Rien n'apparaît sur `/constructions` sans lui.
+
+### Comportements
+
+- **Nominal** : après `db:migrate`, le prof voit 25 brouillons neufs, chacun avec titre, description,
+  niveau, groupe et rang ; chaque script se joue jusqu'au bout sans « ⚠ Arrêt ».
+- **Limite** : la migration rejouée n'ajoute rien de plus (identifiants fixes, conflit ignoré) ;
+  une construction déjà retouchée par le prof n'est pas écrasée.
+- **Erreur** : un script qui ne se joue plus (moteur changé) fait rougir le test, pas la prod.
+- **Accès** : aucun changement (brouillons lus par le prof seul ; publiées comme avant).
+
+### Rangs (simple → complexe : niveau, puis groupe)
+
+10 Milieu à la règle graduée (CE2) · 20 Cercle de centre O passant par A (CM1) · 30 Perpendiculaire
+à l'équerre (CM1) · 40 Carré · 50 Rectangle (CM1) · 60–70 Parallèles à l'équerre (6e) · 80–90
+Médiatrice règle + équerre, compas arcs égaux (6e) · 100 Bissectrice au rapporteur (6e) · 110
+Triangle équilatéral (6e) · 120 Symétrique au compas (6e) · 130–140 Perpendiculaires au compas (5e) ·
+150–160 Parallèles au compas (5e) · 170 Médiatrice cercles de rayon AB (5e) · 180–190 Bissectrices au
+compas (5e) · 200 Reporter un angle · 210 Symétrique par rapport à un point · 220 Hauteur · 230
+Médiane · 240 Cercle circonscrit · 250 Centre d'un cercle (5e). Groupes : ceux du tableau du § 4.
+
+### Fait (2026-12-09)
+
+- Scripts écrits de zéro par `geometry-expert` (`classiques.ts`) ; migration générée
+  (`scripts/constructions-bibliotheque/migration-contenu.ts`), test qui la compare au générateur.
+- Tests : `classiques.test.ts` 84 (joué jusqu'au bout, voie de chorégraphie jouée = liste attendue
+  entière, chaque arc écrit en dur passe par un point de la figure — rouge vérifié en faussant un
+  rayon) ; intégration 3 (brouillons rangés avec description, invisibles d'un visiteur, rejouée sans
+  effet) — **rouge vérifié sans la migration** (fichier vidé : 2 rouges).
+- Vu à l'écran (Chromium, prof, base locale, lecteur amené à la fin) : 25/25 sans « ⚠ Arrêt » ni
+  erreur de console, figures justes. Remarques : axes et grille du lecteur gênent (droites
+  collées à l'axe des ordonnées) → question à David ; prime « ′ » peu lisible dans la police
+  de la toile (moteur, préexistant) ; noms des droites coupés au bord droit.
+- Revue `code-reviewer` (Opus) : aucun bloquant. Corrigés : bissectrices tracées en droite alors
+  que la consigne dit demi-droite (droite masquée, demi-droite d'origine O tracée) ; test de
+  chorégraphie en `toEqual` ; test des arcs ; description vérifiée en intégration ; identifiants
+  en anglais.
+- Accès : aucune policy changée, brouillons (prof seul). Pas de `security-auditor` : ni auth, ni
+  RLS, ni API, ni données d'élèves touchées (contenu seul).
+- Contournements du moteur notés dans `docs/systeme/geometrie/constructions.md` (arc de 1° pour
+  prendre un écartement, rayons d'arc en nombres, `_m` + `texte` pour les primes).
+- CI : motif `src/lib/constructions-library/classiques.ts` ajouté au filtre `paths` de
+  `nightly-integration.yml` (le test d'intégration le lit ; refus du pre-push sinon).
+- #3815 mergée le 2026-12-09 (CI verte au 2e passage : cliquet des types du test des arcs corrigé).
+  `security-auditor` : aucun finding bloquant. `migration list --linked` : une seule en attente (la
+  nôtre) ; `db:migrate` joué ; vérifié en prod : 25 brouillons, 0 publiée.

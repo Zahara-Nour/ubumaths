@@ -2133,6 +2133,15 @@ d'une case choix (bon / coché à tort / oublié, à leur place dans l'énoncé)
 (R10). Rendu par `ExpectedResultView.svelte` ; la réponse de l'élève passe par
 `student-answer-safety.ts` dès qu'elle s'affiche chez un autre (copie lue par le prof).
 
+Cadre de la solution (`colorLatex(…, boxed)` de `expected-result-markdown.ts`) : coins arrondis,
+couleur du statut. Il n'est pas dans le LaTeX : la solution est marquée `\class{cadre-mesure}`
+(`framedLatex`, `src/lib/utils/measured-frame-latex.ts`) et le cadre est mesuré puis dessiné à
+l'écran par `MathInline` (voir [ubumark.md](ubumark.md), « Cadre mesuré »). MathLive 0.111.4 retire
+`display` de `\htmlStyle` (cadre haut comme la police, fractions débordantes), `\bbox` a des coins
+carrés, `\enclose{roundedbox}` se décale : décision de David du 2026-12-09, comparaison sur
+`/dev/cadres`. Dans le bloc aligné (réponse fausse puis solution), un interligne de 6 px
+(`\\[6px]`) garde le cadre loin de la ligne du dessus.
+
 Type d'erreur (chantier `type-erreur`, PR 3) : une case fausse sans remarque du validateur reçoit en
 remarque la phrase de son type d'erreur deviné (`blankErrorGuess` et `errorGuessSentence` de
 `error-kinds.ts`), par exemple « Ta réponse est l'opposé du résultat : vérifie le signe. » ou « Ta

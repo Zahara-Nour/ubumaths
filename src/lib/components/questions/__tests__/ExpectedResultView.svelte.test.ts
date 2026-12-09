@@ -53,7 +53,7 @@ describe('R1 — comparaison', () => {
 		expect(line?.getAttribute('data-status')).toBe('correct');
 		expect(text(line)).toContain('juste');
 		expect(formulas(container)).toContain(
-			'\\htmlStyle{display:inline-block;border:1px solid var(--expected-correct);border-radius:4px;padding:3px 5px}{3+5 = 8}'
+			'\\class{cadre-mesure}{\\hspace{6px}3+5 = 8\\hspace{6px}}'
 		);
 		expect(formulas(container)).toContain('var(--expected-correct)');
 		expect(container.querySelector('[data-kind="solution"]')).toBeNull();
@@ -70,7 +70,7 @@ describe('R1 — comparaison', () => {
 		const latex = formulas(line as HTMLElement);
 		expect(latex.match(/\\begin\{aligned\}/g)).toHaveLength(1);
 		expect(latex).toMatch(
-			/\\begin\{aligned\}3\+5 &\\mathrel\{\\textcolor\{var\(--expected-incorrect\)\}\{\\neq\}\} .*9.*\\\\ &= \\textcolor\{var\(--expected-correct\)\}\{\\htmlStyle\{display:inline-block;border:1px solid var\(--expected-correct\);border-radius:4px;padding:3px 5px\}\{8\}\}\\end\{aligned\}/
+			/\\begin\{aligned\}3\+5 &\\mathrel\{\\textcolor\{var\(--expected-incorrect\)\}\{\\neq\}\} .*9.*\\\\\[6px\] &= \\textcolor\{var\(--expected-correct\)\}\{\\class\{cadre-mesure\}\{\\hspace\{6px\}8\\hspace\{6px\}\}\}\\end\{aligned\}/
 		);
 		// Plus de ligne de solution séparée
 		expect(container.querySelector('[data-kind="solution"]')).toBeNull();
@@ -115,7 +115,9 @@ describe('R2 — forme non optimale', () => {
 		// `3+5 = 08` (ambre) puis `= 8` encadré, alignés sur le `=`
 		const latex = formulas(line as HTMLElement);
 		expect(latex.match(/\\begin\{aligned\}/g)).toHaveLength(1);
-		expect(latex).toMatch(/3\+5 &= \\textcolor\{var\(--expected-unoptimal\)\}\{08\} \\\\ &= /);
+		expect(latex).toMatch(
+			/3\+5 &= \\textcolor\{var\(--expected-unoptimal\)\}\{08\} \\\\\[6px\] &= /
+		);
 		// La remarque reste hors de la formule, sous le bloc
 		const remark = container.querySelector('[data-kind="remark"]') as HTMLElement;
 		expect(line!.compareDocumentPosition(remark) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
