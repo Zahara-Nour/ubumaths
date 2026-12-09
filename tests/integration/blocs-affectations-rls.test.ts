@@ -136,7 +136,6 @@ async function idsLus(client: SupabaseClient, table: string, ids: string[]): Pro
 
 describe('exercices Blocs donnés : affectations et essais', () => {
 	let prof: { id: string; email: string };
-	let autreProf: { id: string; email: string };
 	let admin: { id: string; email: string };
 	let actif: { id: string; email: string };
 	let archive: { id: string; email: string };
@@ -154,7 +153,6 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 	beforeAll(async () => {
 		await cleanupAllTestData();
 		prof = await TestData.profile().withRole('teacher').create();
-		autreProf = await TestData.profile().withRole('teacher').create();
 		admin = await TestData.profile().withRole('admin').create();
 		actif = await TestData.profile().withRole('student').create();
 		archive = await TestData.profile().withRole('student').create();
@@ -167,9 +165,10 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 
 		const clientProf = await clientFor(prof.email);
 		priveId = await creerExercice(clientProf, prof.id, 'zz-privé', false);
-		const clientAutre = await clientFor(autreProf.email);
-		priveAutreProfId = await creerExercice(clientAutre, autreProf.id, 'zz-privé-autre', false);
-		publicAutreProfId = await creerExercice(clientAutre, autreProf.id, 'zz-public-autre', true);
+		// Mono-professeur : un seul compte prof. Les exercices « d'un autre » sont écrits par le
+		// client service au nom de l'admin (aucune policy ne lui permet d'en écrire lui-même).
+		priveAutreProfId = await creerExercice(service, admin.id, 'zz-privé-autre', false);
+		publicAutreProfId = await creerExercice(service, admin.id, 'zz-public-autre', true);
 
 		// Donné à la classe, et à l'élève qui sera archivé, à son nom.
 		const aClasse = await clientProf
@@ -202,13 +201,13 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 
 	afterAll(async () => {
 		const pg = await getPostgresClient();
-		const auteurs = [prof.id, autreProf.id];
+		const auteurs = [prof.id, admin.id];
 		await pg.query(
 			'delete from blockly_exercise_attempts where exercise_id in (select id from blockly_exercises where author_id = any($1))',
 			[auteurs]
 		);
 		await pg.query('delete from blockly_exercise_assignments where assigned_by = any($1)', [
-			[...auteurs, admin.id]
+			auteurs
 		]);
 		await pg.query('delete from blockly_exercises where author_id = any($1)', [auteurs]);
 		await pg.query('delete from classes where id = any($1)', [[classeId, autreClasseId]]);
@@ -245,7 +244,7 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 		const client = await clientFor(prof.email);
 		const auNomDunAutre = await client
 			.from('blockly_exercise_assignments')
-			.insert({ exercise_id: priveId, class_id: autreClasseId, assigned_by: autreProf.id })
+			.insert({ exercise_id: priveId, class_id: autreClasseId, assigned_by: admin.id })
 			.select('id');
 		expect(auNomDunAutre.data ?? []).toHaveLength(0);
 		const doublon = await client
@@ -273,7 +272,7 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 		const client = await clientFor(prof.email);
 		const { data } = await client
 			.from('blockly_exercise_assignments')
-			.insert({ exercise_id: priveId, student_id: autreProf.id, assigned_by: prof.id })
+			.insert({ exercise_id: priveId, student_id: admin.id, assigned_by: prof.id })
 			.select('id');
 		expect(data ?? []).toHaveLength(0);
 	});
@@ -439,13 +438,25 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 		expect(supprime.error?.code).toBe('23503');
 	});
 
-	it('seul celui qui a donné retire l’affectation', async () => {
-		const client = await clientFor(autreProf.email);
-		const { data } = await client
-			.from('blockly_exercise_assignments')
-			.delete()
-			.eq('id', aArchiveId)
-			.select('id');
-		expect(data ?? []).toHaveLength(0);
+	it('l’admin et l’élève ne retirent pas une affectation', async () => {
+		for (const qui of [admin, archive]) {
+			const client = await clientFor(qui.email);
+			const { data } = await client
+				.from('blockly_exercise_assignments')
+				.delete()
+				.eq('id', aArchiveId)
+				.select('id');
+			expect(data ?? []).toHaveLength(0);
+		}
+	});
+
+	it('l’affectation à son nom reste lisible par l’élève archivé, avec son exercice', async () => {
+		const client = await clientFor(archive.email);
+		expect(await idsLus(client, 'blockly_exercise_assignments', [aArchiveId])).toEqual([
+			aArchiveId
+		]);
+		expect(await idsLus(client, 'blockly_exercises', [publicAutreProfId])).toEqual([
+			publicAutreProfId
+		]);
 	});
 });

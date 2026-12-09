@@ -27,11 +27,12 @@
 --   · retirer une affectation GARDE les essais (`assignment_id` mis à NULL).
 --
 -- ── ADDITIVE ────────────────────────────────────────────────────────────────
--- Deux tables neuves, une policy SELECT de plus sur `blockly_exercises` (permissive : elle
+-- Deux tables neuves, un prédicat SECURITY DEFINER, une policy SELECT de plus sur `blockly_exercises` (permissive : elle
 -- élargit en OU, à l'élève à qui l'exercice est donné, et à lui seul). Aucune donnée touchée.
 --
 -- ── ROLLBACK ────────────────────────────────────────────────────────────────
 --   DROP POLICY IF EXISTS "blockly_exercises_select_assigned" ON public.blockly_exercises;
+--   DROP FUNCTION IF EXISTS public.is_blockly_exercise_assigned_to_me(uuid);
 --   DROP TABLE IF EXISTS public.blockly_exercise_attempts;
 --   DROP TABLE IF EXISTS public.blockly_exercise_assignments;
 
@@ -164,23 +165,38 @@ CREATE POLICY "blockly_exercise_attempts_select_teacher"
 -- ----------------------------------------------------------------------------
 -- L'élève lit l'exercice qu'on lui a donné (même non public)
 -- ----------------------------------------------------------------------------
--- Le sous-select lit les affectations sous la RLS de l'élève (« select_student » : classe où
--- il est actif, ou à son nom). Ni la solution ni les cas : autre table, inchangée.
+-- Prédicat SECURITY DEFINER : un sous-select direct sur les affectations bouclait (la policy
+-- INSERT des affectations lit `blockly_exercises`, dont cette policy relisait les
+-- affectations : « infinite recursion detected in policy »). La fonction ne regarde que
+-- `auth.uid()` (aucun paramètre de compte) et ne rend qu'un booléen sur l'exercice demandé :
+-- donné à l'appelant, à son nom ou à une classe où il est ACTIF. Ni la solution ni les cas :
+-- autre table, inchangée.
+
+CREATE FUNCTION public.is_blockly_exercise_assigned_to_me(p_exercise_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.blockly_exercise_assignments a
+    WHERE a.exercise_id = p_exercise_id
+      AND (
+        a.student_id = auth.uid()
+        OR EXISTS (
+          SELECT 1 FROM public.class_members cm
+          WHERE cm.class_id = a.class_id
+            AND cm.student_id = auth.uid()
+            AND cm.status = 'active'
+        )
+      )
+  );
+$$;
+
+REVOKE ALL ON FUNCTION public.is_blockly_exercise_assigned_to_me(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_blockly_exercise_assigned_to_me(uuid) TO authenticated;
 
 CREATE POLICY "blockly_exercises_select_assigned"
   ON public.blockly_exercises FOR SELECT TO authenticated
-  USING (
-    EXISTS (
-      SELECT 1 FROM public.blockly_exercise_assignments a
-      WHERE a.exercise_id = blockly_exercises.id
-        AND (
-          a.student_id = (SELECT auth.uid())
-          OR EXISTS (
-            SELECT 1 FROM public.class_members cm
-            WHERE cm.class_id = a.class_id
-              AND cm.student_id = (SELECT auth.uid())
-              AND cm.status = 'active'
-          )
-        )
-    )
-  );
+  USING ((SELECT public.is_blockly_exercise_assigned_to_me(id)));

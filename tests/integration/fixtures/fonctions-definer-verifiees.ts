@@ -709,6 +709,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'predicat-rls',
 		justification: 'student_id = auth.uid()'
 	},
+	'is_blockly_exercise_assigned_to_me(p_exercise_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'affectation de l’exercice à auth.uid() (à son nom, ou classe où il est actif) ; booléen seul'
+	},
 	'is_teacher()': {
 		categorie: 'predicat-rls',
 		justification: 'rôle de auth.uid()'

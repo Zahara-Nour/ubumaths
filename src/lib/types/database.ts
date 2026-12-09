@@ -454,6 +454,176 @@ export type Database = {
 				};
 				Relationships: [];
 			};
+			blockly_exercise_assignments: {
+				Row: {
+					assigned_by: string;
+					class_id: string | null;
+					created_at: string;
+					due_date: string | null;
+					exercise_id: string;
+					id: string;
+					max_attempts: number | null;
+					student_id: string | null;
+				};
+				ComputedFields: never;
+				Insert: {
+					assigned_by: string;
+					class_id?: string | null;
+					created_at?: string;
+					due_date?: string | null;
+					exercise_id: string;
+					id?: string;
+					max_attempts?: number | null;
+					student_id?: string | null;
+				};
+				Update: {
+					assigned_by?: string;
+					class_id?: string | null;
+					created_at?: string;
+					due_date?: string | null;
+					exercise_id?: string;
+					id?: string;
+					max_attempts?: number | null;
+					student_id?: string | null;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'blockly_exercise_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_assignments_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_assignments_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'blockly_exercises';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			blockly_exercise_attempts: {
+				Row: {
+					assignment_id: string | null;
+					attempt_number: number;
+					created_at: string;
+					exercise_id: string;
+					exercise_updated_at: string;
+					id: string;
+					is_correct: boolean;
+					is_late: boolean;
+					program: NonNullable<Json>;
+					student_id: string;
+					verdict: NonNullable<Json>;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id?: string | null;
+					attempt_number: number;
+					created_at?: string;
+					exercise_id: string;
+					exercise_updated_at: string;
+					id?: string;
+					is_correct: boolean;
+					is_late?: boolean;
+					program: NonNullable<Json>;
+					student_id: string;
+					verdict: NonNullable<Json>;
+				};
+				Update: {
+					assignment_id?: string | null;
+					attempt_number?: number;
+					created_at?: string;
+					exercise_id?: string;
+					exercise_updated_at?: string;
+					id?: string;
+					is_correct?: boolean;
+					is_late?: boolean;
+					program?: NonNullable<Json>;
+					student_id?: string;
+					verdict?: NonNullable<Json>;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'blockly_exercise_attempts_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'blockly_exercise_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_attempts_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'blockly_exercises';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_attempts_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_attempts_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercise_attempts_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			blockly_exercise_solutions: {
 				Row: {
 					configuration: NonNullable<Json>;
@@ -16626,6 +16796,7 @@ export type Database = {
 			};
 			is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
 			is_assignment_creator: { Args: { p_assignment_id: string }; Returns: boolean };
+			is_blockly_exercise_assigned_to_me: { Args: { p_exercise_id: string }; Returns: boolean };
 			is_class_member: { Args: { p_class_id: string }; Returns: boolean };
 			is_class_student: { Args: { p_class_id: string }; Returns: boolean };
 			is_class_teacher: { Args: { p_class_id: string }; Returns: boolean };
