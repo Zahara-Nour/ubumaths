@@ -1,7 +1,7 @@
 /**
  * Statistiques — les quantiles d'une loi discrète, tels que l'élève les
  * demande : `P(X ⩽ ?) = 0,95`, `P(X > ?) = 0,05`, `P(? ⩽ X ⩽ ?) = 0,95`
- * (chantier lois-post-bac, PR L1c ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 2).
+ * (chantier lois-post-bac, PR L1c ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 2).
  *
  * Une loi discrète y est vue par les points de son support, numérotés de
  * `low` à `high` (les entiers eux-mêmes pour B(n ; p), G(p), U(a ; b), P(λ) ;

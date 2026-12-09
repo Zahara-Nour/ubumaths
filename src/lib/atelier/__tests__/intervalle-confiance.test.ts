@@ -1,6 +1,6 @@
 /**
  * `.confiance` — intervalles de confiance d'une proportion et d'une moyenne
- * (chantier lois-post-bac, PR L2g ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * (chantier lois-post-bac, PR L2g ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 2, Q-L2-5).
  *
  * Le calcul est comparé à SciPy dans `statistics/__tests__/tests-reference.test.ts`

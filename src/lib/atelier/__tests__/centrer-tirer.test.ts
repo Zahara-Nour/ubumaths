@@ -1,6 +1,6 @@
 /**
  * `.centrer` et `.tirer` (chantier lois-post-bac, PR L3h ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot3.md` § 8, Q-L3-8 (c), Q-L3-9 (a)).
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot3.md` § 8, Q-L3-8 (c), Q-L3-9 (a)).
  *
  * - `.centrer L` crée la liste `Z` (ou le nom libre suivant) : z = (x − x̄) / σ ;
  *   `avec s` divise par s (n − 1). Le texte dit la moyenne et l'écart type.

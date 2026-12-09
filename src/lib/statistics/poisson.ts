@@ -1,6 +1,6 @@
 /**
  * Statistiques — loi de Poisson P(λ) (chantier lois-post-bac, PR L1a ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 1 à 3)
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 1 à 3)
  *
  * Flottants : e^(−λ) λᵏ / k! est irrationnel, comme l'exponentielle ; arrondi
  * une seule fois à l'affichage. P(X ⩽ k) = Q(k + 1, λ) et P(X > k) =

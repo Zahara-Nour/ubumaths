@@ -1,7 +1,7 @@
 /**
  * Atelier — tirer au hasard la loi retenue d'une variable (`.confiance X ; …`)
  *
- * Chantier lois-post-bac, PR L2h (phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * Chantier lois-post-bac, PR L2h (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 6). Les cent intervalles d'une moyenne tirent leurs échantillons dans la
  * loi de X, telle que la ligne `.binomiale X 20 0,3` (ou un bloc `.loi`) l'a
  * retenue. Chaque tirage consomme UN nombre du hasard à graine (inversion) :

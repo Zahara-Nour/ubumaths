@@ -1,6 +1,6 @@
 /**
  * Statistiques — loi de Fisher F(d₁ ; d₂) (chantier lois-post-bac, PR L4a ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md` § 1)
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md` § 1)
  *
  * d₁ > 0, d₂ > 0 réels (comme Student, Q-L1-2). F = (d₂/d₁) · T, où T est la
  * cote x/(1 − x) d'une loi Bêta(d₁/2 ; d₂/2) : P(F ⩽ x) = I_u(d₁/2, d₂/2) avec

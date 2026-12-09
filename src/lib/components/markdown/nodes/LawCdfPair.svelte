@@ -3,7 +3,7 @@
 	=====================================================================================
 
 	Chantier lois-post-bac, L1f-a (les deux dessins) et L1f-b (le curseur ;
-	phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 6f, validée le 2026-12-06).
+	phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6f, validée le 2026-12-06).
 
 	- Les deux dessins côte à côte, l'un sous l'autre quand la place manque.
 	- Une réglette sous les dessins, ou le doigt glissé sur l'un d'eux : en x,

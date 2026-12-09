@@ -1,6 +1,6 @@
 /**
  * Statistiques — approcher une loi par une autre (chantier lois-post-bac, PR
- * L1d ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 4, Q-L1-5 (a))
+ * L1d ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 4, Q-L1-5 (a))
  *
  * - les paramètres que choisit l'Atelier : la loi normale de même espérance et
  *   même variance, la loi de Poisson de même espérance ;

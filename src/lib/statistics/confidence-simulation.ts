@@ -1,6 +1,6 @@
 /**
  * Statistiques — cent intervalles de confiance tirés au hasard
- * (chantier lois-post-bac, PR L2h ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md` § 6)
+ * (chantier lois-post-bac, PR L2h ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 6)
  *
  * On connaît la vraie valeur (p, ou μ = E(X)) ; on tire `count` échantillons de
  * taille n, on construit pour chacun l'intervalle de `.confiance` (mêmes

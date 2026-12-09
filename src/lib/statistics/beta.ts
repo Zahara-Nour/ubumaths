@@ -1,6 +1,6 @@
 /**
  * Statistiques — loi bêta Bêta(a ; b) (chantier lois-post-bac, PR L4a ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md` § 1)
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md` § 1)
  *
  * a > 0, b > 0, support [0 ; 1]. P(Y ⩽ x) = I_x(a, b) (bêta incomplète
  * régularisée) ; densité x^(a − 1) (1 − x)^(b − 1) / B(a, b), écrite

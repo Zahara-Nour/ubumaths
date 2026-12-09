@@ -1,6 +1,6 @@
 /**
  * `.fisher`, `.gamma`, `.bêta` dans l'Atelier et dans `pnpm math` (chantier
- * lois-post-bac, PR L4b ; phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md`
+ * lois-post-bac, PR L4b ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md`
  * § 1) : la commande écrit le bloc ```loi, la loi est retenue, `P(…)`, `E(…)`
  * et les quantiles tapés seuls la relisent ; tirages refusés (Q-L4-4) ; la
  * somme refusée, E et V dites ; `.approcher G par N`.

@@ -1,7 +1,7 @@
 /**
  * `.test` — tests d'une proportion, de deux proportions, d'une moyenne à σ
  * connu (chantier lois-post-bac, PR L2b) et de Student (PR L2c ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot2.md` § 1, Q-L2-1 et Q-L2-3), et s dans
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 1, Q-L2-1 et Q-L2-3), et s dans
  * `.stats` (§ 7, Q-L2-8).
  *
  * Valeurs de référence : SciPy (`norm.sf`, `binom.sf`), calculées à part.

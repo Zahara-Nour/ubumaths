@@ -1,6 +1,6 @@
 /**
  * `.test adéquation`, `.test indépendance` — les tests du khi-deux (chantier
- * lois-post-bac, PR L2e ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * lois-post-bac, PR L2e ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 1 et § 4, Q-L2-4), le tableau observé / attendu / contributions, et le
  * bouton « Tester l'indépendance » sous `.croiser`.
  *

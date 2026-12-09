@@ -1,6 +1,6 @@
 /**
  * `.poisson`, `.student`, `.khideux` dans l'Atelier et dans `pnpm math`
- * (chantier lois-post-bac, PR L1b ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md`
+ * (chantier lois-post-bac, PR L1b ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md`
  * § 1, Q-L1-1) : la commande écrit le bloc ```loi, la loi est retenue, `P(X ⩽ 4)`
  * et `E(X)` tapés seuls la relisent ; les refus du bloc, sans « Ligne N : ».
  * Les quantiles tapés seuls (`P(X ⩽ ?) = 0,95`, PR L1c), en fin de fichier.

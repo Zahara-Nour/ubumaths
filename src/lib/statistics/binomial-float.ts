@@ -1,6 +1,6 @@
 /**
  * Statistiques — loi binomiale en flottants, au-delà de `BINOMIAL_MAX_N`
- * (chantier lois-post-bac, PR L1a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 3)
+ * (chantier lois-post-bac, PR L1a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 3)
  *
  * Jusqu'à n = 1000, la loi binomiale reste EXACTE en fractions (`binomial.ts`) ;
  * au-delà et jusqu'à `BINOMIAL_FLOAT_MAX_N`, les probabilités sont approchées,

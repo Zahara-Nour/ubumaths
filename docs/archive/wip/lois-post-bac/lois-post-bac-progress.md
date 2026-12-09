@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3797 (somme face à R mergée)._
+_Mis à jour le 2026-12-09 : chantier **CLOS** (clôture par la PR « docs(lois-post-bac): cloture »)._
 
-- **État** : lots 1 à 4 mergés ; comparaison avec R faite (#3795) ; la somme S = X + Y a sa référence R (#3797, `somme-reference.test.ts`). Aucun worktree ouvert.
-- **Prochaine action** : **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
-- **En attente de David** : rien.
-- **Pièges en cours** : R est sur le Mac mini (`/opt/homebrew/bin/Rscript`, installé le 2026-12-09) ; R écrit `"two.sided"` ; `n` est un nom réservé (prendre `t`) ; le JSON écrit par les scripts `scripts/lois/` est reformaté par prettier au commit ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`.
-- **Worktree / branche** : aucun.
+- **État** : lots 1 à 4 mergés (#3708 → #3792), référence R (#3795, #3797). Journal et phases 0 archivés ici ; décisions versées dans [statistiques.md § Décisions](../../../systeme/statistiques.md#décisions).
+- **Suite** : mesures de l'étude Rust/WASM (`/reprendre etude-rust-wasm`), au signal de David « machine au repos ». Listes « plus tard » : D6 et D8 ci-dessous.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -352,7 +349,7 @@ Worktree `ubumaths-wt-lois-post-bac-l1g`, branche `feat/lois-post-bac-l1g`. Phas
   minuscule, exotique), glisser au-delà des bâtons sans effet (Début / Fin au clavier).
 
 - Prévenir David qu'il est temps de refaire les mesures de
-  [etude-moteur-rust-wasm.md](etude-moteur-rust-wasm.md) (§ 6 : quantiles, queues, n > 1000, loi
+  [etude-moteur-rust-wasm.md](../../../wip/etude-moteur-rust-wasm.md) (§ 6 : quantiles, queues, n > 1000, loi
   d'une somme, aire à bornes glissantes, simulation du TCL, tests sur 10 000 valeurs), machine au
   repos (décision de David, 2026-12-06, § 10 du rapport).
 
@@ -652,11 +649,11 @@ Worktree `ubumaths-wt-lois-post-bac-somme-r`, branche `test/lois-post-bac-somme-
 
 ## Références
 
-Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
+Liste complète et règle des licences : [extern/repos.md](../../../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
 
 - Pour les calculs : R (`extern/r-source/src/nmath/`, tests dans `src/library/stats/R/`), stdlib-js, SciPy, Boost.Math (sa doc explique les méthodes), jStat, simple-statistics. Valeurs de référence pour les tests.
 - Pour la pédagogie et la présentation : calculateur de probabilités de GeoGebra (aire coloriée), StatKey (tests par simulation, idée pour plus tard), Seeing Theory, jamovi et JASP (présentation d'un test), appli Probabilités NumWorks.
-- Existant : [docs/systeme/statistiques.md](../systeme/statistiques.md), [docs/systeme/atelier.md](../systeme/atelier.md).
+- Existant : [docs/systeme/statistiques.md](../../../systeme/statistiques.md), [docs/systeme/atelier.md](../../../systeme/atelier.md).
 
 ## Historique
 

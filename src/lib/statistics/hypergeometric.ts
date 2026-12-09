@@ -1,7 +1,7 @@
 /**
  * Statistiques — loi hypergéométrique H(N ; K ; n), en valeurs EXACTES
  * (chantier lois-post-bac, PR L4a ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot4.md` § 1)
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md` § 1)
  *
  * n tirages sans remise parmi N individus dont K succès (Q-L4-2 (a)) ; X compte
  * les succès. P(X = k) = C(K, k) · C(N − K, n − k) / C(N, n) : tout se calcule

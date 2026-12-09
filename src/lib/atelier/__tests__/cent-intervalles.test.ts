@@ -1,6 +1,6 @@
 /**
  * Cent intervalles de confiance (chantier lois-post-bac, PR L2h ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot2.md` § 6) : `.confiance p = 0,3 ; n 50 ;
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 6) : `.confiance p = 0,3 ; n 50 ;
  * 100 fois` et `.confiance X ; n 50 ; 100 fois`.
  *
  * Le hasard est à graine : les tests fixent la graine de la session, et

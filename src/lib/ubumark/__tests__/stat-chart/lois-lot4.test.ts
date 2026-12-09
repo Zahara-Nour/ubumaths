@@ -1,6 +1,6 @@
 /**
  * Le bloc ```loi des lois à densité du lot 4 (chantier lois-post-bac, PR L4b ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md` § 1) : F(d₁ ; d₂),
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md` § 1) : F(d₁ ; d₂),
  * Γ(k ; λ), Bêta(a ; b) — moments exacts, probabilités par les queues,
  * quantiles, courbe et ses bords infinis, refus.
  *

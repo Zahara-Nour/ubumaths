@@ -1,6 +1,6 @@
 /**
  * Scène des cent intervalles de confiance (atelier, `.confiance p = 0,3 ; n 50 ;
- * 100 fois`, chantier lois-post-bac, L2h ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * 100 fois`, chantier lois-post-bac, L2h ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 6)
  *
  * Les intervalles l'un sous l'autre, la vraie valeur en trait vertical, ceux qui

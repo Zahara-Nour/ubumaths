@@ -1,7 +1,7 @@
 /**
  * Lois de Fisher, gamma, bêta et hypergéométrique face aux valeurs de
  * référence (chantier lois-post-bac, PR L4a ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot4.md` § 1).
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md` § 1).
  *
  * Référence : `tests/fixtures/lois/scipy-reference.json` (clés `fisher`,
  * `gamma`, `beta`, `hypergeometric`), produit par

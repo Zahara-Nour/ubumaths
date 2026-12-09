@@ -2,7 +2,7 @@
 	ScatterDragView — le nuage aux points qu'on déplace, sous `.ajustement`
 	=======================================================================
 
-	Chantier lois-post-bac, L3e (phase 0 : `docs/wip/lois-post-bac-phase0-lot3.md`
+	Chantier lois-post-bac, L3e (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot3.md`
 	§ 6, Q-L3-5 (a), validée le 2026-12-08), puis L3f (§ 6, Q-L3-6 (a)). On glisse
 	un point au doigt ou à la souris, ou au clavier : la droite, G, r et l'équation
 	suivent sous le dessin. La ligne tapée et les listes ne changent pas : « Revenir »

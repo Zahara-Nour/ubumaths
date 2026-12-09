@@ -1,6 +1,6 @@
 /**
  * Le dessin d'un test (chantier lois-post-bac, PR L2d ; phase 0 du lot 2 § 3,
- * `docs/wip/lois-post-bac-phase0-lot2.md`) : la loi de la statistique sous H₀
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`) : la loi de la statistique sous H₀
  * (N(0 ; 1), T(ν) ou χ²(ν)), la valeur observée en trait plein, l'aire de la
  * p-valeur coloriée, et, avec un seuil, la région de rejet : bornes en
  * pointillé, zone hachurée légèrement. Pas de curseur (Q-L2-6) : la ligne

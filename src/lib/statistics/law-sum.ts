@@ -1,7 +1,7 @@
 /**
  * Statistiques — loi de la somme de deux variables aléatoires finies et
  * indépendantes (chantier lois-post-bac, PR L1e ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 5) : P(S = s) = Σ P(X = x)·P(Y = y)
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 5) : P(S = s) = Σ P(X = x)·P(Y = y)
  * sur les paires x + y = s, en fractions EXACTES.
  *
  * Chaque loi est mise sur un dénominateur commun (b^n pour B(n ; a/b)) : une
