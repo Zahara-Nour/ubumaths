@@ -46,3 +46,56 @@ chaque construction (famille, niveau, rang, groupe), donc une migration. Questio
 lire quoi, qu'il ne pouvait pas lire avant ?** Proposition : personne de plus ; ces informations
 sont lues comme le reste d'une construction publiée (fonctions `get_public_constructions` /
 `get_public_construction`, tout le monde, sans compte), et seul le prof les écrit.
+
+## 4. Phase 0 du lot 1 — proposition (2026-12-09, à valider par David)
+
+### Liste exacte : 25 pages
+
+Une page par manière (§ 2). Les chorégraphies du moteur ont 17 manières
+(`core/choreographies/*.ts`, champ `id` des voies) ; elles font 17 pages. Les incontournables
+composables de 6e–5e en font 8 de plus.
+
+| Groupe            | Page (titre proposé)                               | Niveau | Inventaire | Moteur                                     |
+| ----------------- | -------------------------------------------------- | ------ | ---------- | ------------------------------------------ |
+| Milieu            | Milieu d'un segment à la règle graduée             | CE2    | A2         | `milieu @mesure`                           |
+| Perpendiculaire   | Perpendiculaire à l'équerre                        | CM1    | A5, D1     | `perpendiculaire @equerre`                 |
+| Perpendiculaire   | Perpendiculaire au compas (arcs égaux)             | 5e     | D2         | `perpendiculaire @euclide`                 |
+| Perpendiculaire   | Perpendiculaire au compas (rayon libre)            | 5e     | D2         | `perpendiculaire @euclide`                 |
+| Parallèle         | Parallèle à l'équerre (en faisant glisser)         | 6e     | D3         | `parallele @equerre`                       |
+| Parallèle         | Parallèle par deux perpendiculaires, à l'équerre   | 6e     | D4         | `parallele @equerre`                       |
+| Parallèle         | Parallèle par deux perpendiculaires, au compas     | 5e     | D4         | `parallele @euclide`                       |
+| Parallèle         | Parallèle au compas (parallélogramme)              | 5e     | B10        | `parallele @euclide`                       |
+| Médiatrice        | Médiatrice à la règle graduée et à l'équerre       | 6e     | D5         | `mediatrice @mesure`                       |
+| Médiatrice        | Médiatrice au compas (arcs égaux)                  | 6e     | D6         | `mediatrice @euclide`                      |
+| Médiatrice        | Médiatrice au compas (cercles de rayon AB)         | 5e     | D6         | `mediatrice @euclide`                      |
+| Bissectrice       | Bissectrice au rapporteur                          | 6e     | C2         | `bissectrice @mesure`                      |
+| Bissectrice       | Bissectrice au compas (arcs égaux)                 | 5e     | C3         | `bissectrice @euclide`                     |
+| Bissectrice       | Bissectrice au compas (arc et milieu)              | 5e     | C3         | `bissectrice @euclide`                     |
+| Angle             | Reporter un angle au compas                        | 5e     | C4         | `transporte @euclide`                      |
+| Triangles         | Triangle équilatéral au compas                     | 6e     | B5         | `triangle_equilateral @euclide`            |
+| Cercle            | Cercle circonscrit à un triangle                   | 5e     | E1         | `cercle_circonscrit @euclide`              |
+| Carré             | Carré de côté donné                                | CM1    | B1         | composé                                    |
+| Rectangle         | Rectangle de dimensions données                    | CM1    | B2         | composé                                    |
+| Symétrie axiale   | Symétrique d'un point à l'équerre                  | 6e     | F2         | composé (report au compas, pas à la règle) |
+| Symétrie axiale   | Symétrique d'un point au compas                    | 6e     | F3         | composé                                    |
+| Symétrie centrale | Symétrique d'un point par rapport à un point       | 5e     | F5         | composé                                    |
+| Triangle          | Hauteur d'un triangle (dont la hauteur extérieure) | 5e     | D8         | composé                                    |
+| Triangle          | Médiane d'un triangle                              | 5e     | D9         | composé                                    |
+| Cercle            | Retrouver le centre d'un cercle                    | 5e     | E2         | composé                                    |
+
+### Comportements
+
+- **Nominal** : `/constructions`, sans compte, liste les pages publiées de la plus simple à la plus
+  complexe ; les manières d'un même groupe sont côte à côte (« Médiatrice » : trois cartes). Au-dessus,
+  un filtre par niveau (Tous, CE–CM, 6e, 5e, 4e, 3e, 2de, Pour aller plus loin).
+- **Limite** : un niveau sans construction → « Aucune construction pour ce niveau pour l'instant. »
+  Un groupe dont une seule manière est publiée → une carte seule, sans titre de groupe.
+- **Erreur** : une construction dont le script ne se lit plus n'est jamais montrée en erreur à un
+  visiteur. Le prof la voit marquée dans l'éditeur.
+- **Écriture** : le prof donne niveau, groupe et rang dans l'éditeur de constructions ; personne
+  d'autre.
+
+### Questions ouvertes
+
+1. Filtre « 5e » : les seules constructions de 5e, ou celles de 5e **et des niveaux d'avant** ?
+2. Les 25 pages ci-dessus : garder, retirer, ajouter ?
