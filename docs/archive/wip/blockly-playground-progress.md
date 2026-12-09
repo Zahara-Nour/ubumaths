@@ -2,9 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3818 et la 0.139.0._
+_Mis à jour le 2026-12-09 : chantier CLOS._
 
-- **État** : étapes 1, 2 et 3 finies ; 3a (#3817) et 3b (#3818, pages) mergées et EN PROD (0.139.0) ; aucune migration en attente · **Prochaine action** : versement du chantier (journal → `docs/systeme/blockly.md`, archivage) ou suite qu'il choisit · **En attente de David** : choix entre versement et suite · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `program` / `verdict` en texte, jamais `{@html}` ; une page neuve sous `(public)` → `sitemap-pages.ts` (liste ou exclusion) · **Worktree / branche** : aucun
+- **État** : les 7 PR du découpage sont mergées (1a #3802, 1b #3803, 2a #3808, 2b #3810, 2c #3812, 3a #3817, 3b #3818), code livré en prod jusqu'à la v0.139.0, migrations jouées. Doc versée dans [`docs/systeme/blockly.md`](../../systeme/blockly.md).
+- **Suite décidée par David (2026-12-09), dans cet ordre** :
+  1. **Défaut des exercices Python** (chantier à part) : `python_exercise_mastery` n'a aucune policy INSERT et le trigger `update_python_mastery_on_submission` est SECURITY INVOKER, donc toute soumission d'exercice Python échoue pour tout élève ; la prod ne compte aucune soumission depuis l'origine. Signalé dans la migration `20260912170000` (abstention), aucune migration plus récente ne le corrige. Migration à prévoir (question d'accès, tests d'intégration rouges d'abord).
+  2. **Points laissés pour plus tard ici**, à reprendre ensuite (nouveau chantier, phase 0) : (a) blocs « fonctions » (définir, appeler) dans « Blocs » et les exercices, marqués « étape suivante » à l'étape 1 ; (b) bloc « demander un nombre » (page libre seulement, les exercices donnent les valeurs) ; (c) donner un exercice Blocs comme contenu d'un chapitre de « Mon cours » (Q1 B de l'étape 3, ADR 0005) ; (d) « Archiver » une affectation (§ 12, hors 3a).
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
@@ -16,13 +20,13 @@ pour les modèles de questions. David veut rouvrir l'environnement général.
 blocs génériques de Blockly (Logique, Boucles, Math, Texte, Listes, Variables, Fonctions), code
 JavaScript / Python généré, exécuté dans un worker, sortie en console, plein écran. Pas de scène ni de
 lutin. **Retiré le 2026-11-16** (#2715, commit `144e47da19`) : le worker s'évadait (revue
-`security-auditor` de #2627), d'où l'[ADR 0039](../adr/0039-blocs-interpretes-par-chiphre.md) : les
+`security-auditor` de #2627), d'où l'[ADR 0039](../../adr/0039-blocs-interpretes-par-chiphre.md) : les
 blocs sont interprétés par Chiphre, jamais évalués en JavaScript.
 
 **Ce qui reste** : `BlocklyWorkspace.svelte`, `toolbox/standard.ts`, les générateurs (aperçu Python),
 l'interpréteur des blocs tortue et calcul (`src/lib/shared/blockly/`). La page et la console retirées
 sont dans `144e47da19^` (`BlocklyPlayground.svelte`, `BlocklyToolbar.svelte`, `BlocklyOutput.svelte`).
-Doc : [blockly.md](../systeme/blockly.md).
+Doc : [blockly.md](../../systeme/blockly.md).
 
 ## 2. Phase 0 — questions à David (2026-12-09)
 
