@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3820._
+_Mis à jour le 2026-12-09, PR d'affichage commitée, pas encore poussée._
 
-- **État** : lot 1 livré et PUBLIÉ en prod (0.138.0 + migration `20261209211248`, #3820) : les 25 constructions classiques sont publiées, vues sans compte sur chiph.re/constructions ; « Symétrie axiale au compas » et « Segment avec marque » dépubliées ; les 3 en erreur supprimées par David. Restent publiées 3 anciennes (parallélogramme par ses diagonales, partage en trois, axes de symétrie et carré) jusqu'à leur réécriture (lot 2/3).
-- **Prochaine action (validée par David le 2026-12-09, « oui »)** : une petite PR, worktree `ubumaths-wt-constructions-bibliotheque-affichage`. (a) **Rien par défaut, `@repere` sur demande** : sur `/constructions/[id]`, ni grille ni axes, ni les projections pointillées + coordonnées qui accompagnent l'apparition d'un point libre (animation du moteur, `ConstructionCanvas.svelte` ~l. 413, aujourd'hui inconditionnelle, même sans grille) ; une construction qui veut un repère écrit `@repere` dans son script → grille, axes ET projections. Comportements : nominal (25 classiques : aucun repère, aucune projection) ; `@repere` (grille + axes + projections) ; limite (l'éditeur, son aperçu et les autres lecteurs : vérifier qui passe `showGrid` et garder leur comportement sauf décision). (b) Marge du libellé « Constructions » dans la barre latérale (voir les autres libellés longs, corriger tous en une fois, sans renommer). Revue `code-reviewer` Opus (moteur de géométrie). Vérifier à l'écran les 25 + une construction `@repere`, ordi + iPhone. Puis lot 2.
-- **Lot 2 (gestes manquants)** : y ranger aussi deux défauts préexistants du moteur vus à l'écran — prime « ′ » peu lisible dans la police de la toile, noms des droites coupés au bord droit.
-- **Publication** : David ne veut pas publier à la main ; une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
-- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration (celle-ci ignore les conflits).
-- **Worktree / branche** : aucun (worktree du lot 1 retiré, sondes effacées).
-
----
+- **État** : lot 1 publié en prod (#3820). PR d'affichage (§ 7) codée et commitée sur `feat/constructions-bibliotheque-affichage` (worktree `ubumaths-wt-constructions-bibliotheque-affichage`, `origin/main` fusionné) : `@repere` sur demande + barre latérale élargie. Tests verts, `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert, vu à l'écran (31 pages + essai `@repere`, ordi + iPhone).
+- **Prochaine action** : revue `code-reviewer` **Opus** (lancée, résultat perdu si `/clear` : la relancer sur le commit de la branche, questions listées au § 7), corriger, puis push, PR, `pnpm pr:merger <n>`. Après merge : réécrire ce bloc.
+- **Lot 2 (gestes manquants)** : y ranger aussi trois défauts préexistants vus à l'écran : prime « ′ » peu lisible, noms des droites coupés au bord droit, **toile de 800 px qui dépasse à droite sur iPhone** (`/constructions/[id]`).
+- **Publication** : une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
+- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration. Serveur de dev du worktree sur le port 5176 (l'arrêter par le port avant de retirer le worktree).
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-affichage` · `feat/constructions-bibliotheque-affichage`.
 
 ## 1. Origine
 
@@ -189,3 +187,27 @@ Médiane · 240 Cercle circonscrit · 250 Centre d'un cercle (5e). Groupes : ceu
 - #3815 mergée le 2026-12-09 (CI verte au 2e passage : cliquet des types du test des arcs corrigé).
   `security-auditor` : aucun finding bloquant. `migration list --linked` : une seule en attente (la
   nôtre) ; `db:migrate` joué ; vérifié en prod : 25 brouillons, 0 publiée.
+
+## 7. PR d'affichage — repère sur demande, barre latérale (2026-12-09)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-affichage`, branche
+`feat/constructions-bibliotheque-affichage`.
+
+- **`@repere`** : `core/repere.ts` (`scriptWantsRepere`, directive de premier niveau). Le lecteur
+  affiche grille, axes et projections si `showGrid` **ou** `@repere` ; la toile ne dessine les
+  projections d'un point libre qu'avec le repère. Page publique : `showGrid={false}`. Éditeur et
+  conversion : `true`, inchangés. Démo (`/demo/constructions`) : `false` déjà, elle perd ses
+  projections sans `@repere` (conforme à « rien par défaut »).
+- **Barre latérale** : `w-20` → `w-24`, liens `w-16` → `w-22`. Mesuré dans Chromium : avant,
+  « Constructions » (80,6 px) allait de −0,8 à 79,8 px dans une barre de 80 ; après, 7,2 à 87,8 px
+  dans une barre de 96, à l'intérieur de son lien (4 à 92). Calculatrice, Chiffrement, Zygomatics
+  débordaient aussi de leur lien de 64 px : tous tiennent désormais.
+- **Vu à l'écran** (Chromium, 1440 px) : les 31 constructions de la base locale, chaque étape animée
+  sondée pendant l'animation : 0 grille, 0 projection ; une construction d'essai `@repere` (ligne
+  locale, effacée après) : grille, axes, 4 projections. iPhone (`pnpm voir`, WebKit) : une classique
+  sans repère, l'essai avec. 0 erreur de console.
+- **Défaut préexistant vu sur iPhone** (pas corrigé ici) : la toile du lecteur fait 800 px de large
+  et dépasse à droite de l'écran sur `/constructions/[id]` → à ranger au lot 2 avec la prime et les
+  noms de droites coupés.
+- Tests : `core/__tests__/repere.test.ts` (7), `components/__tests__/ConstructionPlayer-repere.svelte.test.ts`
+  (5, rouges sans le correctif : 2 sur 5).
