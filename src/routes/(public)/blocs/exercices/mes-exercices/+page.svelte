@@ -1,10 +1,20 @@
 <!--
   /blocs/exercices/mes-exercices — les exercices Blocs du prof (journal `blockly-playground`,
-  PR 2c) : ouvrir, copier le lien, modifier, copier l'exercice, supprimer.
+  PR 2c) : ouvrir, copier le lien, modifier, copier l'exercice, supprimer ; donner et résultats
+  (PR 3b).
 -->
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
-	import { Copy, CopyPlus, ExternalLink, Pencil, Plus, Trash2 } from '@lucide/svelte';
+	import {
+		ChartColumn,
+		Copy,
+		CopyPlus,
+		ExternalLink,
+		Pencil,
+		Plus,
+		Send,
+		Trash2
+	} from '@lucide/svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -32,7 +42,16 @@
 		suppression = true;
 		try {
 			const reponse = await fetch(`/api/blockly-exercises/${aSupprimer.id}`, { method: 'DELETE' });
-			if (!reponse.ok) throw new Error(`Suppression impossible (${reponse.status})`);
+			if (!reponse.ok) {
+				// Exercice donné ou qui a des essais (409) : l'API dit quoi faire
+				const lu: unknown = await reponse.json().catch(() => null);
+				const message =
+					typeof lu === 'object' && lu !== null && 'message' in lu && typeof lu.message === 'string'
+						? lu.message
+						: `Suppression impossible (${reponse.status})`;
+				aSupprimer = null;
+				throw new Error(message);
+			}
 			toaster.success('Exercice supprimé');
 			aSupprimer = null;
 			await invalidateAll();
@@ -87,6 +106,24 @@
 							title="Ouvrir"
 						>
 							<ExternalLink class="size-4" aria-hidden="true" />
+						</Button>
+						<Button
+							variant="ghost"
+							size="sm"
+							href="/blocs/exercices/{exercice.id}/donner"
+							aria-label={`Donner « ${exercice.title} » à une classe ou à un élève`}
+							title="Donner"
+						>
+							<Send class="size-4" aria-hidden="true" />
+						</Button>
+						<Button
+							variant="ghost"
+							size="sm"
+							href="/blocs/exercices/{exercice.id}/resultats"
+							aria-label={`Résultats de « ${exercice.title} »`}
+							title="Résultats"
+						>
+							<ChartColumn class="size-4" aria-hidden="true" />
 						</Button>
 						<Button
 							variant="ghost"

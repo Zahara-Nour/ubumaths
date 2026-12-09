@@ -216,6 +216,25 @@ export async function compterEssais(
 }
 
 /**
+ * L'élève a-t-il un essai réussi sur l'exercice (« Réussi » acquis pour de bon, Q4) ? Compté
+ * en base : les essais relus sont bornés (`ESSAIS_LUS_MAX`). `null` en cas de panne.
+ */
+export async function aReussi(
+	client: Client,
+	exerciceId: string,
+	eleveId: string
+): Promise<boolean | null> {
+	const { count, error: erreur } = await client
+		.from('blockly_exercise_attempts')
+		.select('id', { count: 'exact', head: true })
+		.eq('exercise_id', exerciceId)
+		.eq('student_id', eleveId)
+		.eq('is_correct', true);
+	if (erreur || count === null) return null;
+	return count > 0;
+}
+
+/**
  * Les essais d'un élève sur un exercice, les plus récents d'abord, lus sous la RLS de la
  * personne (l'élève : les siens ; le prof : ceux de tout élève).
  */

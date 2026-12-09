@@ -247,6 +247,9 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 	{ pattern: '/blocs/exercices/mes-exercices', reason: LOGIN_REQUIRED },
 	{ pattern: '/blocs/exercices/nouveau', reason: LOGIN_REQUIRED },
 	{ pattern: '/blocs/exercices/[id]/modifier', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/donner', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/resultats', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/resultats/[eleveId]', reason: LOGIN_REQUIRED },
 
 	// Guides calculatrices : tout est « Bientôt » en production tant que David n'a pas relu
 	// les séquences sur la machine (docs/systeme/guides-calculatrices.md). À lister dès la

@@ -109,10 +109,11 @@ afterEach(() => {
 	localStorage.removeItem(CLE);
 });
 
-async function afficher() {
+async function afficher(autres: { bloque?: string | null } = {}) {
 	const screen = await render(ExerciceBlocsEleve, {
 		target: mainElement(),
 		props: {
+			...autres,
 			consigne: 'Affiche n × 1, n × 2 et n × 3.',
 			configuration: CONFIGURATION_ELEVE,
 			depart: DEPART,
@@ -215,5 +216,26 @@ describe('page élève d’un exercice Blocs', () => {
 		const pour = Blockly.getMainWorkspace().getBlockById('pour');
 		expect(pour?.isDeletable()).toBe(false);
 		expect(pour?.isMovable()).toBe(false);
+	});
+
+	it('essais épuisés : « Vérifier » grisé, le message dit pourquoi', async () => {
+		const screen = await afficher({ bloque: 'Tu as utilisé tes 5 essais.' });
+		await expect.element(page.getByRole('button', { name: 'Vérifier' })).toBeDisabled();
+		expect(screen.container.textContent).toContain('Tu as utilisé tes 5 essais.');
+	});
+
+	it('« Reprendre ce programme » : l’essai revient dans l’éditeur', async () => {
+		const screen = await afficher();
+		const composant = screen.component as unknown as { reprendre: (p: unknown) => boolean };
+		expect(composant.reprendre(SOLUTION)).toBe(true);
+		expect(await verifier(screen.container)).toBe('Bravo : les 3 cas sont réussis !');
+	});
+
+	it('programme repris illisible : faux, le programme en cours reste', async () => {
+		const screen = await afficher();
+		poserSolution();
+		const composant = screen.component as unknown as { reprendre: (p: unknown) => boolean };
+		expect(composant.reprendre({ blocks: { blocks: [{ type: 'bloc_inconnu' }] } })).toBe(false);
+		expect(await verifier(screen.container)).toBe('Bravo : les 3 cas sont réussis !');
 	});
 });
