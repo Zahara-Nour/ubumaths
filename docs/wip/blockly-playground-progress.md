@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, étape 1 et moteur neuf validés._
+_Mis à jour le 2026-12-09, PR 1a ouverte (moteur)._
 
-- **État** : phase 0, orientation validée par David (§ 3) : blocs génériques interprétés (Q5), sorties console + tortue, découpage en 3 étapes · **Prochaine action** : PR 1a, moteur neuf (`shared/blockly/programme/`), tests d'abord · **En attente de David** : rien · **Pièges en cours** : ADR 0039 (jamais de JavaScript généré puis exécuté) ; étape 3 = données d'élèves → question d'accès avant tout SQL ; l'entrée « Blocs » de la barre latérale attend l'étape 1 (cf. `accueil-infos-flottant-progress.md`) · **Worktree / branche** : `ubumaths-wt-blockly-playground` · `feat/blockly-playground`
+- **État** : phase 0 tranchée (§ 3) ; PR 1a = moteur `programme/interpreteur.ts` + tests (50), revue opus faite et corrigée (§ 4) · **Prochaine action** : merger la PR 1a dès la CI verte, puis PR 1b = page « Blocs » (définir `liste_ajouter` / `liste_element` + générateurs Python, boîte à outils, éditeur, console, tortue, aperçu Python, sauvegarde navigateur, entrée « Blocs » de la barre latérale) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc ajouté à la boîte à outils doit exister dans l'interpréteur ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : `ubumaths-wt-blockly-playground` · `feat/blockly-playground`
 
 ---
 
@@ -94,3 +94,18 @@ Doc : [blockly.md](../systeme/blockly.md).
   (`lecture.ts`) et le tracé de la tortue ; **ne touche pas** `creerMoteur` (questions tortue et
   calcul en prod). Écarté : agrandir `creerMoteur` avec un interrupteur de règles (risque sur les
   corrections en prod). Étape 1 = 2 PR : (1a) moteur seul et ses tests ; (1b) page « Blocs ».
+
+## 4. PR 1a — moteur (2026-12-09, branche `feat/blockly-playground`)
+
+- `src/lib/shared/blockly/programme/interpreteur.ts` (`executerProgramme`, `messageErreurProgramme`,
+  `ecrireValeur`, `egales`) ; `lecture.ts` garde `id` et `extra` des blocs (additif) ; garde
+  « sans Blockly » étendue. Doc : `docs/systeme/blockly.md` § Moteur de la page « Blocs ».
+- Blocs propres à définir en PR 1b : `liste_ajouter` (entrées `ELEMENT`, `LISTE`),
+  `liste_element` (entrées `RANG`, `LISTE`). Les autres sont ceux de Blockly.
+- Revue `code-reviewer` (opus) : **bloquant corrigé** — égalité de listes à morceaux partagés
+  exponentielle (`a = [a, a]` × 40 : 152 pas, des heures) → un pas par comparaison et par élément
+  écrit, un pas par bloc évalué (feuilles comprises) ; `lists_create_with` borné à 10 000 avant
+  d'évaluer ; champ de nombre vide = illisible ; `calcul-impossible` (NaN) distinct de
+  « trop grand » ; `0 ^ (−1)` = division par zéro ; « longueur de » accepte texte et liste (testé).
+- Vérifications : tests blockly 408 verts, ubumark + questions 17 240 verts, `check:incremental`
+  0 erreur, `types:cliquet` tenu, `lint:fast` propre.

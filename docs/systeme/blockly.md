@@ -57,7 +57,8 @@ _Vérifié le 2026-12-08._
 | `src/lib/shared/blockly/config.ts`                      | `BLOCKLY_CONFIG` (limites), `DEFAULT_WORKSPACE_OPTIONS`, thème `CHIPHRE_THEME`, messages d'erreur                                                                                                                                                                                                                      |
 | `src/lib/shared/blockly/toolbox/standard.ts`            | Boîte à outils : Logique, Boucles, Math, Texte, Listes, Variables, Fonctions                                                                                                                                                                                                                                           |
 | `src/lib/shared/blockly/generators/`                    | `generateCode` (générateurs Blockly, aperçu « Voir en Python »), enveloppes `wrapJavaScriptCode` / `wrapPythonCode`, garde-fous (longueur, boucles infinies)                                                                                                                                                           |
-| `src/lib/shared/blockly/lecture.ts`                     | Lecture commune (tortue, calcul) : état sérialisé → `BlocLu` vérifié (`lirePiles`), `premierBlocInconnu`, `nombreDeTours`                                                                                                                                                                                              |
+| `src/lib/shared/blockly/lecture.ts`                     | Lecture commune (tortue, calcul) : état sérialisé → `BlocLu` vérifié (`lirePiles`), `premierBlocInconnu`, `nombreDeTours` ; chaque `BlocLu` garde son `id` Blockly et son `extra` (`extraState` brut)                                                                                                                  |
+| `src/lib/shared/blockly/programme/interpreteur.ts`      | `executerProgramme(etat, { alea, limitePas })` : moteur de la page « Blocs » (à venir), à part de `creerMoteur` ; valeurs typées, règles strictes ; rend sorties de console, tracé de la tortue, erreur avec `blocId` ; `messageErreurProgramme`, `ecrireValeur` (cf. § Moteur de la page « Blocs »)                   |
 | `src/lib/shared/blockly/nombres.ts`                     | Nombres des programmes (tortue, calcul) : `ecrireSansExposant`, `messageExposant` (refus de `1e2`), `toursEntiers` (nombre de tours entier ≥ 0 à l'arrondi du calcul près)                                                                                                                                             |
 | `src/lib/shared/blockly/calcul/interpreteur.ts`         | `executerCalcul(etat, nombre, niveau)` : interprète un programme de calcul (5e, 4e, 3e) pour un nombre de départ (ADR 0039), rend les nombres affichés ; `branchesNonParcourues` ; **moteur commun** `creerMoteur` / `preparerProgramme` (variables, calculs, conditions, « si », répétitions), partagé avec la tortue |
 | `src/lib/shared/blockly/calcul/notation.ts`             | `etatVersTexteCalcul` / `texteVersEtatCalcul` : `mettre résultat à nombre + 2 ; afficher résultat × 4` ↔ état Blockly ; `messageNiveau`, `conditionsDuProgramme`                                                                                                                                                       |
@@ -78,6 +79,43 @@ _Vérifié le 2026-12-08._
 | `static/blockly/media/`                                 | Médias de Blockly (corbeille, sprites, icônes), servis par Chiphre                                                                                                                                                                                                                                                     |
 
 _Vérifié le 2026-12-08._
+
+## Moteur de la page « Blocs »
+
+`programme/interpreteur.ts` (chantier `blockly-playground`, décision du 2026-12-09) : un moteur
+**à part** de `creerMoteur`, qui n'en dépend pas et ne le change pas (les questions tortue et
+calcul gardent leurs règles). Sans Blockly : il tournera aussi sous Node pour corriger les
+exercices (garde `calcul/__tests__/sans-blockly.test.ts`).
+
+- **Blocs** : `text_print` (« afficher »), `variables_set` / `variables_get` / `math_change`,
+  `controls_if` (« sinon si », « sinon » : `elseIfCount` lu dans `extra` et dans les entrées),
+  `controls_repeat`, `controls_repeat_ext`, `controls_whileUntil` (tant que / jusqu'à),
+  `controls_for` (sens de `de` vers `à`, pas pris en valeur absolue, comme Blockly ; marge
+  d'arrondi : de 0 à 1 par 0,1 va jusqu'à 1), `math_number`, `math_arithmetic` (+ − × ÷ ^),
+  `math_modulo` (reste euclidien), `math_random_int` (bornes comprises, ordre indifférent,
+  tirage `alea` injectable), `logic_*` (comparer, ET / OU courts, NON, vrai / faux), `text`,
+  `text_join`, `text_length`, `lists_create_with`, `lists_length`, `liste_ajouter`,
+  `liste_element` (blocs propres, à définir avec la page), les 6 blocs tortue. Tout autre bloc
+  est refusé **avant** l'exécution (`bloc-inconnu`, avec son `blocId`).
+- **Valeurs** : nombre, texte, vrai / faux, liste. Listes numérotées **à partir de 1**, partagées
+  comme en Python. Égalité : nombres à la marge du calcul (`egauxCalcul`), textes exacts, listes
+  élément par élément ; `1 = "1"` est faux. `<`, `>` : nombres seulement.
+- **Règles strictes** : variable sans valeur, entrée vide, texte dans un calcul (« utilise
+  « joindre » »), condition qui n'est pas vrai / faux, rang hors de la liste ou non entier, pas
+  nul, nombre de tours non entier → erreur qui nomme le bloc (`blocId`). Variables repérées par
+  leur **id** Blockly (« Côté » et « cote » restent deux variables).
+- **Bornes** : 200 000 pas (`LIMITE_PAS_PROGRAMME`) ; **chaque bloc évalué compte un pas**,
+  feuilles comprises, ainsi que chaque élément comparé (`egales`) ou écrit (`ecrireValeur`) :
+  deux listes faites de morceaux partagés (`a = [a, a]` répété) ne font pas exploser la
+  comparaison (revue de la PR 1a). 1 000 lignes de console gardées (`sortiesTronquees`,
+  l'exécution continue), listes de 10 000 éléments (`lists_create_with` compris, refusé avant
+  d'évaluer), textes de 10 000 caractères, 50 variables. Une liste qui se contient s'écrit
+  `[…]` ; au-delà de 50 niveaux d'imbrication, deux listes sont dites différentes.
+- **Calculs** : un champ de nombre vide est illisible (jamais 0) ; un résultat infini →
+  `nombre-trop-grand`, sans résultat (`(−8) ^ 0,5`) → `calcul-impossible` ; `0 ^ (−1)` →
+  division par zéro. « longueur de » accepte un texte ou une liste dans ses deux blocs.
+- **Affichage** (`ecrireValeur`) : nombres à la française à 12 chiffres significatifs
+  (0,1 + 0,2 → `0,3`), `vrai` / `faux`, listes `[1 ; 2,5 ; 3]`.
 
 ## Invariants
 
