@@ -310,6 +310,13 @@ describe('Operation — saisie (case d’une question)', () => {
 		expect(bottomRow.map((e) => e.textContent)).toEqual(['1']);
 	});
 
+	it('compensation : la case du 1 est contre le chiffre du haut, pas au-dessus comme une retenue', async () => {
+		const { helpers } = await renderAnswer(['calcul: 52 - 37']);
+		const square = helpers()[0].closest('.operation-carreau')!;
+		expect(square.classList.contains('operation-dessus')).toBe(false);
+		expect(text(square as HTMLElement)).toBe('2');
+	});
+
 	it('retenues : jamais envoyées au juge (comportement 6)', async () => {
 		const { helpers, changes } = await renderAnswer(['calcul: 45 + 37']);
 		await userEvent.click(helpers()[1]);

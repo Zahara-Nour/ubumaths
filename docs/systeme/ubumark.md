@@ -3084,7 +3084,8 @@ voir **Division**). Facultatives : `cases: résultat | aucune` (défaut
 `résultat` : cases du résultat à remplir ; `aucune` : opération résolue), `retenues: oui | non`
 (cases de retenue, ou retenues écrites), `méthode: compensation | cassage` (soustraction seulement ;
 compensation : petit 1 devant le chiffre du haut et contre celui du bas de la colonne suivante —
-à remplir, une seule case par colonne, en haut, le 1 du bas suit ;
+à remplir, une seule case par colonne, contre le chiffre du haut (en haut à gauche, à cheval sur
+le trait, pas dans la rangée des retenues de l'addition, qui n'est pas dessinée), le 1 du bas suit ;
 cassage : chiffre barré, nouvelle valeur au-dessus). Le bloc calcule lui-même résultat et retenues
 (`operationResult`, chiffre par chiffre, jamais en flottant) : l'auteur ne les écrit pas. À
 remplir, une addition a une colonne de plus que son plus long terme (la largeur ne trahit pas la
