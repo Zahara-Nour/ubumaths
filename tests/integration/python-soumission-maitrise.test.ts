@@ -70,6 +70,8 @@ describe('soumission Python — la maîtrise suit la soumission', () => {
 	let exerciseCorrectFirst: string;
 	let exerciseWrongFirst: string;
 	let exerciseForged: string;
+	let exerciseMasteredForUpdate: string;
+	let exerciseReviewForUpdate: string;
 
 	beforeAll(async () => {
 		await cleanupAllTestData();
@@ -82,6 +84,8 @@ describe('soumission Python — la maîtrise suit la soumission', () => {
 		exerciseCorrectFirst = await createPublicExercise(teacher.id, 'Exo juste ZZ');
 		exerciseWrongFirst = await createPublicExercise(teacher.id, 'Exo faux ZZ');
 		exerciseForged = await createPublicExercise(teacher.id, 'Exo forgé ZZ');
+		exerciseMasteredForUpdate = await createPublicExercise(teacher.id, 'Exo maj maîtrisé ZZ');
+		exerciseReviewForUpdate = await createPublicExercise(teacher.id, 'Exo maj à revoir ZZ');
 	});
 
 	afterAll(async () => {
@@ -160,16 +164,25 @@ describe('soumission Python — la maîtrise suit la soumission', () => {
 		expect(await masteryStatus(exerciseForged)).toBeNull();
 	});
 
-	it('5 bis. ni passer « à revoir » en « maîtrisé » par une mise à jour', async () => {
-		const { data, error } = await student
-			.from('python_exercise_mastery')
-			.update({ status: 'needs_review' })
-			.eq('exercise_id', exerciseCorrectFirst)
-			.select('id');
-		// La RLS refuse en silence : zéro ligne rendue, aucune erreur
-		expect(error).toBeNull();
-		expect(data).toEqual([]);
-		expect(await masteryStatus(exerciseCorrectFirst)).toBe('mastered');
+	it('5 bis. ni changer sa maîtrise par une mise à jour, dans un sens ou dans l’autre', async () => {
+		// Lignes créées ici même : le test ne dépend pas des précédents
+		expect((await submit(exerciseMasteredForUpdate, true, 1)).error).toBeNull();
+		expect((await submit(exerciseReviewForUpdate, false, 1)).error).toBeNull();
+
+		for (const [exerciseId, forged, expected] of [
+			[exerciseMasteredForUpdate, 'needs_review', 'mastered'],
+			[exerciseReviewForUpdate, 'mastered', 'needs_review']
+		] as const) {
+			const { data, error } = await student
+				.from('python_exercise_mastery')
+				.update({ status: forged })
+				.eq('exercise_id', exerciseId)
+				.select('id');
+			// La RLS refuse en silence : zéro ligne rendue, aucune erreur
+			expect(error).toBeNull();
+			expect(data).toEqual([]);
+			expect(await masteryStatus(exerciseId)).toBe(expected);
+		}
 	});
 
 	it('5 ter. ni soumettre au nom d’un autre élève (et donc lui écrire une maîtrise)', async () => {

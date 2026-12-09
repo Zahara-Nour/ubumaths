@@ -24,11 +24,31 @@
 -- déclencheur sert les ÉLÈVES, la garde prof/admin exigée là ne s'applique pas.
 -- Le garde-fou (c) (search_path terminé par pg_temp) la couvre.
 --
+-- Limite : « maîtrisé » ne naît que d'une soumission, mais l'exactitude d'une
+-- soumission (`is_correct`) reste celle que calcule le client (Pyodide) ; la
+-- revérification serveur (20260827120000) informe le prof et ne touche pas la
+-- maîtrise. Ce correctif ne change rien à ce point connu.
+--
 -- ROLLBACK:START
 -- create or replace function public.update_python_mastery_on_submission()
 -- returns trigger language plpgsql security invoker
 -- set search_path to 'public', 'extensions', 'pg_temp'
--- as $$ <corps de 20260616220000_baseline_schema.sql, inchangé> $$;
+-- as $$
+-- begin
+--     if new.is_correct then
+--         insert into python_exercise_mastery (student_id, exercise_id, status)
+--         values (new.student_id, new.exercise_id, 'mastered')
+--         on conflict (student_id, exercise_id)
+--         do update set status = 'mastered'
+--         where python_exercise_mastery.status != 'mastered';
+--     else
+--         insert into python_exercise_mastery (student_id, exercise_id, status)
+--         values (new.student_id, new.exercise_id, 'needs_review')
+--         on conflict (student_id, exercise_id) do nothing;
+--     end if;
+--     return new;
+-- end;
+-- $$;
 -- ROLLBACK:END
 
 create or replace function public.update_python_mastery_on_submission()
@@ -39,7 +59,8 @@ set search_path = public, pg_temp
 as $$
 begin
 	-- Garde d'appelant : un élève ne fait naître de maîtrise que pour lui-même
-	-- (la RLS de la soumission l'exige déjà ; client service et scripts : auth.role() hors liste)
+	-- (la RLS de la soumission l'exige déjà, donc aucun test ne peut l'atteindre par
+	-- PostgREST : défense en profondeur ; client service et scripts : auth.role() hors liste)
 	if coalesce(auth.role(), '') in ('anon', 'authenticated')
 		and new.student_id is distinct from auth.uid() then
 		raise exception 'mastery write refused' using errcode = 'insufficient_privilege';

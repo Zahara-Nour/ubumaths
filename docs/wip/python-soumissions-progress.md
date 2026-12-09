@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09 : défaut constaté, phase 0 posée à David._
+_Mis à jour le 2026-12-09, PR du correctif ouverte._
 
-- **État** : défaut confirmé (prod en lecture seule, 2026-12-09) : 0 soumission, 0 ligne de maîtrise, 36 exercices tous publics, 0 distribution ; trigger `update_python_mastery_on_submission` SECURITY INVOKER (`prosecdef = false`), `python_exercise_mastery` n'a que deux policies SELECT.
-- **Prochaine action** : réponse de David à la phase 0 (section « Phase 0 » ci-dessous), puis tests d'intégration rouges, migration, `security-auditor`.
-- **En attente de David** : phase 0 (comportements + question d'accès, piste A recommandée).
-- **Pièges en cours** : `tests/integration/archived-member-python-access.test.ts` asserte aujourd'hui le défaut (lignes ~226-256, TODO) → à retourner dans la même PR ; nouvelle fonction DEFINER → liste blanche `tests/integration/fixtures/fonctions-definer-verifiees.ts`.
+- **État** : phase 0 validée par David (piste A). Migration `20261209224228_python_maitrise_trigger_definer` (déclencheur SECURITY DEFINER + garde `student_id = auth.uid()`), test `python-soumission-maitrise.test.ts` (rouge sans la migration, vert avec), test archivé retourné. Revue `code-reviewer` + `security-auditor` : aucun bloquant. Vu à l'écran (Chromium, base locale) : deux soumissions 201, badge « Maîtrisé ».
+- **Prochaine action** : CI verte → merge → `db:migrate` (4 conditions réunies) depuis le dépôt principal à jour.
+- **En attente de David** : deux défauts PRÉEXISTANTS relevés par l'audit, hors de ce correctif (section « Suites possibles »).
+- **Pièges en cours** : `db:migrate` pousse tout ce qui est en attente → `migration list --linked` avant.
 - **Worktree / branche** : `../ubumaths-wt-python-soumissions`, `fix/python-soumissions`.
 
 ## Le défaut
@@ -23,3 +23,12 @@ alors zéro soumission depuis l'origine. Aucune migration plus récente ne touch
 
 Piste A (recommandée) : le trigger passe en SECURITY DEFINER (`search_path` avec `pg_temp`), aucune policy ajoutée. Il n'écrit que pour `NEW.student_id`, et les deux policies INSERT de `python_exercise_submissions` exigent `student_id = auth.uid()`.
 Piste B (écartée) : policy INSERT/UPDATE élève sur sa ligne de maîtrise → l'élève pourrait se déclarer « maîtrisé » sans rien rendre.
+
+## Phase 0 validée (2026-12-09)
+
+David a validé les cinq comportements et la piste A.
+
+## Suites possibles (relevées par `security-auditor`, préexistantes, non traitées)
+
+1. Un élève peut forger `is_correct: true` par un POST direct à PostgREST et obtenir « maîtrisé » ; ce chemin contourne aussi `requireConsent` et la validation Zod de l'endpoint. Assumé par 20260827120000 (revérification serveur visible du prof, maîtrise intacte).
+2. `max_attempts` se contourne : la policy `_insert` accepte `assignment_id IS NULL` sur un exercice distribué, et `check_max_attempts` ne compte que les soumissions avec distribution.
