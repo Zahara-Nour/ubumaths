@@ -38,6 +38,12 @@ export const FORME_PAR_TYPE: Partial<Record<SeriesType, FormeSerie>> = {
 	review: 'interactive'
 };
 
+/** Types dont les modèles n'entrent jamais dans un Bilan (décision de David, 2026-12-09) */
+const HORS_BILAN: Partial<Record<SeriesType, string>> = {
+	algorithms: 'Algorithmes',
+	proofs: 'Démonstrations'
+};
+
 /** Une série du fichier : celle de `serie-fichier.ts` sans niveau, plus le chapitre */
 const serieChapitreSchema = serieFichierBaseSchema.omit({ grade: true }).extend({
 	notion: z.string().max(200).optional(),
@@ -97,6 +103,25 @@ export const chapitreFichierSchema = z
 					code: 'custom',
 					message: `forme ${serie.form} pour le type ${serie.series_type}, ${attendue} attendue`,
 					path: ['series', i, 'form']
+				});
+			}
+		}
+		// Un bilan ne reprend ni algorithme ni démonstration (David, 2026-12-09)
+		const horsBilan = new Map<string, string>();
+		for (const serie of chapitre.series) {
+			const nom = serie.series_type ? HORS_BILAN[serie.series_type] : undefined;
+			if (!nom) continue;
+			for (const item of serie.items) horsBilan.set(item.templateId, nom);
+		}
+		for (const [i, serie] of chapitre.series.entries()) {
+			if (serie.series_type !== 'review') continue;
+			for (const [j, item] of serie.items.entries()) {
+				const nom = horsBilan.get(item.templateId);
+				if (!nom) continue;
+				ctx.addIssue({
+					code: 'custom',
+					message: `bilan : « ${item.modele ?? item.templateId} » vient de la série ${nom}, à retirer du bilan`,
+					path: ['series', i, 'items', j]
 				});
 			}
 		}

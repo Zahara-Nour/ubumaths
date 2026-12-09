@@ -561,12 +561,6 @@
 					"templateId": "d3ae0f61-3377-4d00-896e-291aaaf6ba5d",
 					"quantity": 1,
 					"delay": 0
-				},
-				{
-					"modele": "Dichotomie : combien d'étapes pour une précision donnée ?",
-					"templateId": "857e8a44-8cb0-43b7-a301-ef53de360bdf",
-					"quantity": 1,
-					"delay": 0
 				}
 			]
 		}
