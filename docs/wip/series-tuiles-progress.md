@@ -26,3 +26,18 @@ David, sur `/dashboard/teacher/series` :
 3. Nombre de contrôles affiché seulement s'il y en a, cliquable vers ces contrôles (`?serie=<id>` sur
    « Mes contrôles »).
 4. Filtres : recherche dans le titre + niveau. Pas de filtre « verrouillées » ni « utilisées ».
+
+## Fait (branche `feat/series-tuiles`)
+
+- `src/lib/series/series-filters.ts` : `filterSeries` (titre sans casse ni accents + niveau),
+  `seriesGradeOptions` (niveaux présents, ordre scolaire), `gradeShortLabel` (badge « 1ère Spé »),
+  `evaluationsOfSeries` (`?serie=<id>` validé par Zod ; inconnu → tout).
+- Page « Mes séries » : filtres en haut ; tuile = niveau + icônes (Modifier, Dupliquer, Supprimer,
+  Partager) en en-tête, « Lancer » et « Créer un contrôle » en pied, pleine largeur (la tuile est trop
+  étroite pour tout sur une ligne : 3 lignes au premier essai, vu à l'écran).
+- `?depuis=series` : `practiceReturn` → « Retour à mes séries » ; « En classe » et Course aux nombres
+  avaient le panier EN DUR (`QUIT_HREF`, `automathsQuitLink` sans `practiceHref`) : branchés sur `practice`.
+- « Mes contrôles » : bandeau « Contrôles de la série « … » · Voir tous les contrôles ».
+- Vu à l'écran (Chrome, port 5176, compte prof local) : fenêtres Lancer et Partager, lancement « En
+  classe » puis « Quitter » → « Mes séries », recherche « seuil ». Non vu : le lien « N contrôles »
+  (aucune série locale n'a de contrôle) — couvert par le test de la page.
