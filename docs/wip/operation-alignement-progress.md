@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 1 (bloc) prête._
+_Mis à jour le 2026-12-10, après #3824._
 
-- **État** : PR 1 (réglages `cases: termes` + `alignement:`) écrite, testée, rendu vu · **Prochaine action** : PR 1 mergée → PR 2, lot de modèles QCM (CE2 entiers, CM1 et 6e décimaux, addition et soustraction) · **En attente de David** : rien · **Pièges en cours** : nombres de longueurs différentes dans les modèles (sinon grilles identiques) ; en décimaux, gauche et droite se confondent si les deux nombres ont autant de chiffres ; le lot `operation-placer` (outil 119) touchera le même bloc après · **Worktree / branche** : `../ubumaths-wt-operation-alignement` / `feat/operation-alignement`
+- **État** : PR 1 mergée (#3824 : `cases: termes`, `alignement: gauche | droite`), pas encore en prod (`deploy:prod` par David) · **Prochaine action** : PR 2, lot de modèles QCM « Quelle addition / soustraction est bien posée ? » (CE2 entiers, CM1 et 6e décimaux), skill `couvrir-niveau` pour la forme du lot ; nouveau worktree depuis `origin/main` · **En attente de David** : rien · **Pièges en cours** : conditions des modèles = trois grilles différentes (entiers : longueurs différentes ; décimaux : ni autant de chiffres avant la virgule, ni autant après, ex. 125,4 + 3,75) ; modèles utilisables en prod seulement après le `deploy:prod` de #3824 (outil neuf) ; le lot `operation-placer` (outil 119) touchera le même bloc · **Worktree / branche** : aucun (retiré au merge) ; prochaine branche `feat/operation-alignement-modeles`
 
 ## But
 
@@ -87,3 +87,4 @@ Quelle addition est bien posée ?
   Constat hors chantier : une opération à calculer placée dans un choix n'a jamais de case et le
   générateur ne la refuse pas (déjà sur `main`). Revue `code-reviewer` : rien de bloquant ; droite ou gauche peut redonner la bonne grille en décimaux (autant de décimales, ou autant de chiffres avant la virgule) : laissé passer comme en Q3, condition écrite dans la fiche du bloc et la doc, test ajouté. Tests rouges d’abord (17), puis verts ; rendu vu
   par capture Chromium (QCM A/B/C et entiers).
+- 2026-12-10 — #3824 mergée (PR 1, bloc).
