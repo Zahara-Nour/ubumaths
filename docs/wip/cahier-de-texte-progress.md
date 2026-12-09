@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-09, après #3790._
 
 - **État** : PR 1, 1b, 2, 3, 4 mergées (#3790 : pastilles automatiques pointillées, bilan calculé à blanc après une pause de frappe). Aucun worktree ouvert. Rien de déployé.
-- **Prochaine action** : PR 5 — évaluation (sujets visibles après la dernière séance qui les cite ; migration, RLS, lien public → `security-auditor`). Phase 0 à proposer à David avant de coder. Worktree neuf `../ubumaths-wt-cahier-de-texte-eval` depuis `origin/main`.
-- **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
+- **Prochaine action** : PR 5 — évaluation, **phase 0 validée** (section « PR 5 — évaluation : comportements validés », question d'accès tranchée) : tests d'intégration rouges, migration, puis code. Worktree `../ubumaths-wt-cahier-de-texte-eval`.
+- **En attente de David** : rien.
 - **Pièges en cours** : classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; nouveau fichier hors `couvre:` → garde au pre-push ; nouvelle route d'API testée en intégration → motif dans `nightly-integration.yml` ; recherche `[[` : la requête s'arrête à l'espace ; pastilles automatiques et manuelles partagent `.curriculum-point` (manuelle = `[data-point-id]`).
-- **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-eval`).
+- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-eval` · `feat/cahier-de-texte-eval`.
 
 ## Constat (2026-12-08)
 
@@ -73,8 +73,23 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 
 ## Questions ouvertes
 
-- **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
+- ~~**PR 5** : classe sans emploi du temps~~ → tranché le 2026-12-09 (section PR 5).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
+
+## PR 5 — évaluation : comportements validés (2026-12-09)
+
+Constats (code et prod en lecture seule) : le lien public ouvre une fiche citée dans une séance publiée **dès minuit le jour de la séance** (`get_worksheet_by_share_token`, `entry_date <= current_date`), encadré Évaluation compris ; l'élève avec compte n'ouvre une fiche que **distribuée** (`student_has_worksheet_access`) → un sujet ne s'ouvre jamais ; la page du lien public n'a pas de mode correction (`variant="reader"`). Prod : 7 classes actives, 4 avec emploi du temps (`class_schedules`), 7 écoles avec horaires (`schools.timetable`).
+
+Exemple : Sujet A cité dans l'encadré Évaluation de la 2de 3 lundi 14 (10 h–11 h) et de la 2de 5 jeudi 17 (14 h–15 h).
+
+- **N1** Énoncé **et** correction s'ouvrent jeudi 17 à 15 h, dans les deux classes, pour l'élève avec compte (accès nouveau : fiche non distribuée) et le lien public. **N2** Avant : texte de l'encadré visible, la référence non (ni lien, ni nom). **N3** Points de l'encadré = union des sujets (déjà le cas, PR 4).
+- **L1** Séance ajoutée plus tard → le sujet est re-caché jusqu'à la fin de ce cours. **L2** Règle par fiche (A ouvert, B caché dans le même encadré). **L3** Masquage fait aussi **en base** : la fonction du lien public appelée directement ne rend ni le nom ni la fiche avant l'heure.
+- **E1** Fiche cachée = fiche inexistante : même 404.
+- **Repli sans emploi du temps** (David, 2026-12-09) : fin de la **dernière heure de cours de l'école** ce jour-là ; école sans horaires → **lendemain 0 h**.
+- **Deux cours le même jour** (David, 2026-12-09) : fin du **dernier**.
+- **Sujet cité aussi ailleurs** (encadré Exercices, travail à faire) (David, 2026-12-09) : **caché là aussi** jusqu'à son heure.
+- **Question d'accès tranchée** (David, 2026-12-09, « d'accord ») : l'élève avec compte lit énoncé + correction d'un sujet non distribué, après l'heure, s'il est cité dans une séance publiée de sa classe ; le lien public gagne la correction à la même heure et voit l'énoncé plus tard qu'avant ; personne d'autre ne gagne d'accès.
+- Réalisation prévue : table des sujets cités par encadré Évaluation (tenue à l'enregistrement), fonctions `SECURITY DEFINER` (heure d'ouverture ; lecture élève), fonction du lien public modifiée, mode correction de la page publique ; revues `code-reviewer` + `security-auditor`.
 
 ## PR 4 — pastilles automatiques : comportements validés (2026-12-09)
 
