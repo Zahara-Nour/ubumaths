@@ -364,7 +364,7 @@
 		<!-- Parse errors are fatal: the script is unparsable, we cannot show anything. -->
 		<div
 			class="flex items-center justify-center rounded-md border border-destructive/30 bg-destructive/5 text-sm text-destructive/70"
-			style="width: 100%; height: {height}px"
+			style="width: {width}px; max-width: 100%; height: {height}px"
 		>
 			<div class="px-4 text-center">
 				<p class="font-medium">Script non parsable</p>

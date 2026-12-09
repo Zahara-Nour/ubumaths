@@ -124,7 +124,10 @@
 	{/if}
 
 	<div class="flex justify-center">
-		<Card.Root class="w-fit max-w-full overflow-hidden">
+		<!-- Pleine largeur bornée (toile 800 px + marges), jamais `w-fit` : la carte
+		     suivrait la toile, et le lecteur, qui mesure sa largeur disponible, ne
+		     regrandirait plus après une rotation de l'iPhone. -->
+		<Card.Root class="w-full max-w-[850px] overflow-hidden">
 			<Card.Content class="p-4 sm:p-6">
 				{#if data.construction.dsl_script}
 					{#if DslPlayer}

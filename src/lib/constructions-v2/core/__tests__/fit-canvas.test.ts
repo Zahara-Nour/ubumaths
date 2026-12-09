@@ -31,4 +31,16 @@ describe('fitCanvas', () => {
 			expect(fitCanvas(available, 800, 600).width).toBeLessThanOrEqual(available);
 		}
 	});
+
+	it('ratio exact au centième (calcul en entiers, pas en flottants)', () => {
+		// 456 / 800 × 100 = 56,999… en flottants
+		expect(fitCanvas(456, 800, 600).ratio).toBe(0.57);
+	});
+
+	it('largeur de quelques pixels : plancher, jamais une échelle nulle', () => {
+		const fit = fitCanvas(7, 800, 600);
+		expect(fit.ratio).toBe(0.1);
+		expect(fit.width).toBeGreaterThan(0);
+		expect(fit.pixelsPerUnit).toBeGreaterThan(0);
+	});
 });

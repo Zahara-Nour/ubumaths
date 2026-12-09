@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR A (affichage) commitée sur sa branche, pas encore de PR._
+_Mis à jour le 2026-12-10, PR A (affichage) revue et corrigée, PR en cours d'ouverture._
 
-- **État** : lot 2 validé (§ 8, décisions en bas). PR A (§ 9) : code, tests, doc et vérif à l'écran faits, **commités et poussés** sur `fix/constructions-affichage-iphone` ; **PR pas encore ouverte**. #3822 sur `main`, pas encore en prod (attend un `deploy:prod` demandé par David).
-- **Prochaine action** : revue `code-reviewer` (Sonnet) de la branche, `pnpm types:cliquet`, `pnpm lint:fast`, puis ouvrir la PR et `pnpm pr:merger <n>`. Ensuite PR B (4 gestes) puis PR C (13 pages + reprise du carré, rectangle et pages à « arc de 1° »).
+- **État** : lot 2 validé (§ 8, décisions en bas). PR A (§ 9) : revue `code-reviewer` faite, ses 4 points retenus corrigés, poussée sur `fix/constructions-affichage-iphone` ; PR à merger par `pnpm pr:merger`. #3822 sur `main`, pas encore en prod (attend un `deploy:prod` demandé par David).
+- **Prochaine action** : si la PR A n'est pas MERGED, `pnpm pr:merger <n>` ; puis PR B (4 gestes) et PR C (13 pages + reprise du carré, du rectangle et des pages à « arc de 1° »).
 - **En attente de David** : rien pour la PR A.
 - **Pièges en cours** : la toile se remonte quand le ratio change (GeometryCanvas lit son échelle au montage) ; le navigateur des tests est étroit → toile réduite dans les tests du lecteur (mesurer en unités, pas en pixels). Retoucher un script déjà en prod = NOUVELLE migration.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-affichage2` · `fix/constructions-affichage-iphone` · serveur de dev sur le port 5178 (à arrêter : `lsof -ti tcp:5178`).
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-affichage2` · `fix/constructions-affichage-iphone` (retiré par `pr:merger` au merge) · serveur de dev arrêté.
 
 ## 1. Origine
 
@@ -321,3 +321,18 @@ Worktree `ubumaths-wt-constructions-bibliotheque-affichage2`, branche `fix/const
 - Tests de la zone : `test:client` constructions-v2 + geometry + 3 suites Atelier (FigureView,
   outils) verts ; `test:server` atelier + rendering + constructions-v2 : 10 708 verts ;
   `check:incremental` 0 erreur.
+
+### Revue `code-reviewer` (Sonnet, 2026-12-10)
+
+- **Carte `w-fit` de `/constructions/[id]`** (corrigé) : la carte prenait la largeur de la toile, le
+  lecteur ne mesurait donc jamais plus que sa toile, et la toile ne regrandissait plus après une
+  rotation. Carte `w-full max-w-[850px]`. Mesuré dans Chromium en élargissant la fenêtre : avant,
+  304 → 496 → 496 px (bloquée) ; après, 304 → 704 → 800 → 304 px.
+- **Ratio nul pour une largeur de 1 à 7 px** (corrigé) : plancher à 0,1.
+- **Arrondi en flottants** (corrigé) : 456 px donnait 0,56 au lieu de 0,57 ; calcul en entiers.
+- **Bloc « Script non parsable »** (corrigé) : `width: 100%` → `width: {width}px; max-width: 100%`.
+- **Remontage de la toile au changement de ratio** (gardé) : voulu, la figure et l'animation
+  viennent des props ; seul un zoom de l'utilisateur est perdu au redimensionnement.
+- Tests ajoutés : `fit-canvas` (2, rouges sans le correctif), lecteur qui regrandit quand l'écran
+  s'élargit (1). `pnpm voir` iPhone et ordi : 0 erreur de console. `check:incremental` 0 erreur,
+  `types:cliquet` tenu, `lint:fast` propre.

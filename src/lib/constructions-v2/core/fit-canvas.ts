@@ -5,10 +5,15 @@
  * toile prend la largeur disponible et l'échelle baisse d'autant : même
  * fenêtre mathématique, figure entière, noms et traits à leur taille. Le ratio
  * est arrondi au centième vers le bas : la toile ne dépasse jamais, et il ne
- * change pas à chaque pixel de redimensionnement (il remonte la toile).
+ * change pas à chaque pixel de redimensionnement (il remonte la toile). Calcul
+ * en entiers (0,57 × 100 ≠ 57 en flottants) ; plancher à 0,1 pour qu'une
+ * largeur de quelques pixels (mise en page en cours) ne donne pas une échelle
+ * nulle.
  */
 
 import { PIXELS_PER_UNIT } from '../constants';
+
+const MIN_RATIO = 0.1;
 
 export interface CanvasFit {
 	/** Rapport à la taille pleine (1 = toile entière, pas de réduction). */
@@ -25,7 +30,9 @@ export interface CanvasFit {
  */
 export function fitCanvas(available: number, width: number, height: number): CanvasFit {
 	const ratio =
-		available > 0 && available < width ? Math.floor((available / width) * 100) / 100 : 1;
+		available > 0 && available < width
+			? Math.max(MIN_RATIO, Math.floor((available * 100) / width) / 100)
+			: 1;
 	return {
 		ratio,
 		width: Math.round(width * ratio),

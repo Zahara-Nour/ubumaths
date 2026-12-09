@@ -43,6 +43,20 @@ describe('ConstructionPlayer — écran étroit', () => {
 		expect(ratio).toBeCloseTo(800 / 600, 1);
 	});
 
+	it("l'écran s'élargit (rotation de l'iPhone) : la toile regrandit", async () => {
+		document.body.style.width = '320px';
+		const { container } = await render(ConstructionPlayer, {
+			script: SCRIPT,
+			seekToEnd: true,
+			showGrid: false
+		});
+		await expect
+			.poll(() => Number(figureSvg(container)?.getAttribute('width') ?? 0))
+			.toBeLessThanOrEqual(320);
+		document.body.style.width = '1200px';
+		await expect.poll(() => figureSvg(container)?.getAttribute('width')).toBe('800');
+	});
+
 	it('écran large : toile pleine de 800 px, inchangée', async () => {
 		document.body.style.width = '1200px';
 		const { container } = await render(ConstructionPlayer, {
