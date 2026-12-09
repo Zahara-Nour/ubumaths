@@ -428,8 +428,10 @@ Les 25 constructions classiques du lot 1 (milieu, perpendiculaires, parallèles,
 bissectrices, report d'angle, triangle équilatéral, carré, rectangle, symétriques, hauteur,
 médiane, cercles) sont écrites dans le dépôt : `src/lib/constructions-library/classiques.ts`
 (`CLASSIC_CONSTRUCTIONS` : identifiant fixe, titre, description, niveau, groupe, rang, script).
-Elles arrivent en base par une **migration de contenu générée**, en **brouillon** : le prof les
-publie une par une dans l'éditeur (décision de David, 2026-12-09).
+Elles arrivent en base par une **migration de contenu générée**, en **brouillon**, puis une
+seconde migration, écrite à la main, les **publie** d'un coup (`20261209211248`, décision de
+David, 2026-12-09 : pas de publication une à une dans l'éditeur). Une construction ajoutée plus
+tard suit le même chemin : arrivée en brouillon, relue, publiée par migration ou dans l'éditeur.
 
 - Générer après toute retouche d'un script :
   `tsx scripts/constructions-bibliotheque/migration-contenu.ts supabase/migrations/<horodatage>_<nom>.sql`
@@ -438,8 +440,9 @@ publie une par une dans l'éditeur (décision de David, 2026-12-09).
 - Tests : `src/lib/constructions-library/__tests__/classiques.test.ts` (chaque script joué
   jusqu'au bout, points finis, voie de chorégraphie attendue réellement jouée) ;
   `scripts/__tests__/constructions-bibliotheque-migration.test.ts` (migration = sortie du
-  générateur) ; `tests/integration/constructions-bibliotheque-classiques.test.ts` (brouillons
-  rangés, invisibles d'un visiteur, migration rejouée sans effet).
+  générateur) ; `tests/integration/constructions-bibliotheque-classiques.test.ts` (publiées et
+  rangées, toutes vues d'un visiteur, migration d'arrivée rejouée sans effet, publication qui
+  dépublie les deux anciennes).
 - Contournements utilisés par les scripts, faute de geste : prise d'écartement au compas hors
   chorégraphie = arc de 1° posé sur le point visé ; rayons d'arc écrits en nombres
   (`arc(O, rayon=distance(…))` est refusé, contrairement à `cercle`) ; image d'un point nommée

@@ -1063,7 +1063,9 @@ DEFINER`, publiées seules, ni `format` ni `is_public`, `20261209141211` ; la li
   niveau, groupe et rang, `20261209171930` ; test
   `tests/integration/constructions-lecture-publique.test.ts`). Contenu livré par migration :
   25 constructions classiques en **brouillon** (`20261209175744`, générée depuis
-  `src/lib/constructions-library/classiques.ts`, rejouable, aucune policy changée).
+  `src/lib/constructions-library/classiques.ts`, rejouable, aucune policy changée), puis
+  **publiées** d'un coup (`20261209211248`, qui dépublie aussi deux anciennes constructions
+  converties : « Symétrie axiale au compas », « Segment avec marque » ; seule `is_public` change).
   `whiteboard_templates` : modèles publics (système compris), ou de leur auteur ; le prof gère
   ses modèles non système, l'admin tous.
 - **Figures géométriques** (ADR 0027) : `geometry_figures`, scripts du DSL `geometry-core`, distinctes
