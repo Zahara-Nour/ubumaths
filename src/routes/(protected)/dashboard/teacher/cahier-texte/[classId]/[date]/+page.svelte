@@ -23,7 +23,6 @@
 	import { Separator } from '#lib/components/ui/separator/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
-	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import RichTextEditor from '#lib/components/rich-text/RichTextEditor.svelte';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -258,7 +257,7 @@
 	 * Les pastilles entrent dans le bilan dès la frappe (relues dans les
 	 * éditeurs) ; les points des ressources sont ceux du dernier calcul du
 	 * serveur, refait après une pause de frappe quand les références changent
-	 * (PR 4), à l'enregistrement et à chaque activité ajoutée ou retirée.
+	 * (PR 4), et à l'enregistrement.
 	 */
 	type CoverageOrigin = PageData['coverage'][number]['origins'][number];
 	let serverCoverage = $state(initialData.coverage);
@@ -416,98 +415,10 @@
 		return origin.kind === 'pastille' ? 'pastille' : origin.label;
 	}
 
-	async function covApi(url: string, method: string, body?: unknown): Promise<boolean> {
-		try {
-			const res = await fetch(url, {
-				method,
-				headers: body ? { 'Content-Type': 'application/json' } : undefined,
-				body: body ? JSON.stringify(body) : undefined
-			});
-			// Décocher un point qui ne l'est déjà plus (autre onglet) : l'état voulu est atteint.
-			if (method === 'DELETE' && res.status === 404) return true;
-			if (!res.ok) {
-				const j = await res.json().catch(() => ({}));
-				toaster.error(j?.error ?? 'Une erreur est survenue');
-				return false;
-			}
-			return true;
-		} catch {
-			toaster.error('Erreur réseau');
-			return false;
-		}
-	}
-
-	// --- Activités (5b) -------------------------------------------------------
-	let activities = $state(initialData.activities);
-	let selectedExercise = $state('');
-	let selectedSeries = $state('');
-	let selectedAssessment = $state('');
-
-	/**
-	 * Activités choisies sur une séance NEUVE, avant qu'il y ait une entrée à
-	 * référencer. Même traitement que la couverture : la page les garde et
-	 * l'action `create` les écrit après création, via le champ caché
-	 * `pendingActivities`. Sans ça, le bloc « Activités » n'apparaissait qu'une
-	 * fois la séance enregistrée — donc jamais, personne ne revenant sur une
-	 * séance déjà notée.
-	 */
-	type PendingKind = 'exercise' | 'series' | 'assessment';
-	type PendingActivity = { kind: PendingKind; id: string };
-	let pendingActivities = $state<PendingActivity[]>([]);
-
-	/** Retrouve le libellé d'une référence dans la liste qui l'a proposée. */
-	function optionLabel(
-		options: { value: string; label: string }[],
-		id: string | null,
-		fallback: string
-	): string {
-		if (!id) return fallback;
-		return options.find((o) => o.value === id)?.label ?? fallback;
-	}
-
-	function activityLabel(a: PageData['activities'][number]): string {
-		if (a.kind === 'exercise')
-			return optionLabel(data.exerciseOptions, a.exercise_id, lore.learning.exercise);
-		if (a.kind === 'question')
-			return optionLabel(data.questionLabels, a.question_template_id, 'Question');
-		if (a.kind === 'series') return optionLabel(data.seriesLabels, a.series_id, 'Série');
-		if (a.kind === 'assessment')
-			return optionLabel(data.evaluationOptions, a.evaluation_id, lore.learning.exam);
-		if (a.kind === 'textbook')
-			return (a.textbook_ref as { label?: string } | null)?.label ?? 'Référence manuel';
-		return a.label ?? 'Point de cours';
-	}
-
-	function pendingLabel(a: PendingActivity): string {
-		if (a.kind === 'exercise')
-			return optionLabel(data.exerciseOptions, a.id, lore.learning.exercise);
-		if (a.kind === 'series') return optionLabel(data.seriesOptions, a.id, 'Série');
-		return optionLabel(data.evaluationOptions, a.id, lore.learning.exam);
-	}
-
-	function kindShort(kind: string): string {
-		if (kind === 'exercise') return 'Exo';
-		if (kind === 'question') return 'Question';
-		if (kind === 'series') return 'Série';
-		if (kind === 'assessment') return lore.learning.exam;
-		if (kind === 'textbook') return 'Manuel';
-		return 'Cours';
-	}
-
-	/** Les types qui portent des tags de programme : eux seuls bougent la couverture. */
-	const TAGGED_KINDS = new Set(['exercise', 'question', 'assessment', 'series']);
-
-	async function refreshActivities() {
-		const entryId = data.entry?.id;
-		if (!entryId) return;
-		const res = await fetch(`/api/teacher/curriculum/activities?entry_id=${entryId}`);
-		if (res.ok) activities = (await res.json()).activities ?? [];
-	}
-
 	/**
 	 * Bilan et pastilles automatiques, calculés à blanc sur le texte des
 	 * éditeurs (A3 : rien n'est écrit ; l'enregistrement réconcilie). Après une
-	 * pause de frappe, un enregistrement, une activité ajoutée ou retirée.
+	 * pause de frappe ou un enregistrement.
 	 */
 	async function refreshCoverage() {
 		const contents = editorContents();
@@ -549,74 +460,6 @@
 		computedSignature = '';
 	}
 
-	/**
-	 * Ajoute une activité et rafraîchit ce qu'elle a pu changer.
-	 *
-	 * Les trois types portent des tags de programme, donc la couverture est
-	 * relue à chaque fois : les points du contenu référencé viennent s'ajouter
-	 * en `auto`, sans toucher les cases cochées à la main.
-	 */
-	async function addActivity(
-		kind: PendingKind,
-		reference: string,
-		successMessage: string
-	): Promise<boolean> {
-		if (!reference) return false;
-
-		const entryId = data.entry?.id;
-		if (!entryId) {
-			// Séance neuve : rien à référencer encore, on garde et on écrira à la
-			// création. Les doublons n'apportent rien, la couverture étant un
-			// ensemble.
-			if (!pendingActivities.some((a) => a.kind === kind && a.id === reference)) {
-				pendingActivities = [...pendingActivities, { kind, id: reference }];
-			}
-			toaster.success(successMessage);
-			return true;
-		}
-
-		const column =
-			kind === 'exercise' ? 'exercise_id' : kind === 'series' ? 'series_id' : 'evaluation_id';
-		const ok = await covApi('/api/teacher/curriculum/activities', 'POST', {
-			entry_id: entryId,
-			kind,
-			[column]: reference
-		});
-		if (ok) {
-			toaster.success(successMessage);
-			await refreshActivities();
-			await refreshCoverage();
-		}
-		return ok;
-	}
-
-	async function addExercise() {
-		if (await addActivity('exercise', selectedExercise, `${lore.learning.exercise} ajoutée`)) {
-			selectedExercise = '';
-		}
-	}
-
-	async function addSeries() {
-		if (await addActivity('series', selectedSeries, 'Série ajoutée')) {
-			selectedSeries = '';
-		}
-	}
-
-	async function addAssessment() {
-		if (await addActivity('assessment', selectedAssessment, `${lore.learning.exam} ajouté`)) {
-			selectedAssessment = '';
-		}
-	}
-
-	async function deleteActivity(a: PageData['activities'][number]) {
-		const ok = await covApi(`/api/teacher/curriculum/activities/${a.id}`, 'DELETE');
-		if (ok) {
-			toaster.success('Activité retirée');
-			await refreshActivities();
-			if (TAGGED_KINDS.has(a.kind)) await refreshCoverage();
-		}
-	}
-
 	// Derived values
 	let isEditing = $derived(!!data.entry);
 	let formAction = $derived(isEditing ? '?/update' : '?/create');
@@ -641,11 +484,11 @@
 		isSaving = false;
 		if (result?.success) {
 			if (result.action === 'create') {
-				toaster.success('Entrée créée avec succès');
+				toaster.success('Séance créée');
 			} else if (result.action === 'update') {
-				toaster.success('Entrée mise à jour');
+				toaster.success('Séance mise à jour');
 			} else if (result.action === 'publish') {
-				toaster.success(result.isPublished ? 'Entree publiee' : 'Publication retiree');
+				toaster.success(result.isPublished ? 'Séance publiée' : 'Publication retirée');
 			}
 
 			// Un numéro d'exercice cité mais inexistant ne casse rien — les autres
@@ -689,7 +532,7 @@
 
 <svelte:head>
 	<title>
-		{isEditing ? 'Modifier' : 'Nouvelle'} entree - {data.classData.name} | Chiphre
+		{isEditing ? 'Modifier la' : 'Nouvelle'} séance - {data.classData.name} | Chiphre
 	</title>
 </svelte:head>
 
@@ -706,7 +549,7 @@
 			</div>
 			<div>
 				<h1 class="text-2xl font-bold tracking-tight">
-					{isEditing ? 'Modifier' : 'Nouvelle'} entree
+					{isEditing ? 'Modifier la' : 'Nouvelle'} séance
 				</h1>
 				<p class="text-muted-foreground">
 					{data.classData.name} - {formatDateLong(data.entryDate)}
@@ -734,14 +577,14 @@
 					type="submit"
 					variant={isPublished ? 'default' : 'outline'}
 					size="sm"
-					title={isPublished ? 'Retirer la publication' : 'Publier aux eleves'}
+					title={isPublished ? 'Retirer la publication' : 'Publier aux élèves'}
 				>
 					{#if isPublished}
 						<Globe class="mr-2 h-4 w-4" />
-						Publie
+						Publiée
 					{:else}
 						<EyeOff class="mr-2 h-4 w-4" />
-						Non publie
+						Non publiée
 					{/if}
 				</Button>
 			</form>
@@ -776,10 +619,6 @@
 	>
 		{#if isEditing}
 			<input type="hidden" name="entryId" value={data.entry?.id} />
-		{:else}
-			<!-- Séance neuve : les activités choisies avant enregistrement voyagent
-			     avec la création. -->
-			<input type="hidden" name="pendingActivities" value={JSON.stringify(pendingActivities)} />
 		{/if}
 
 		<div class="space-y-6">
@@ -788,10 +627,10 @@
 				<Card.Header>
 					<Card.Title class="flex items-center gap-2">
 						<FileText class="h-5 w-5 text-primary" />
-						Contenu de la seance
+						Contenu de la séance
 					</Card.Title>
 					<Card.Description>
-						Decrivez ce qui a ete fait pendant le cours (visible par les eleves si publie)
+						Décrivez ce qui a été fait pendant le cours (visible par les élèves une fois publiée)
 					</Card.Description>
 				</Card.Header>
 				<Card.Content>
@@ -819,10 +658,10 @@
 				<Card.Header>
 					<Card.Title class="flex items-center gap-2">
 						<ClipboardList class="h-5 w-5 text-orange-500" />
-						Travail a faire
+						Travail à faire
 					</Card.Title>
 					<Card.Description>
-						Chaque homework a sa propre échéance. Les dates proposées sont les jours où la classe a
+						Chaque travail a sa propre échéance. Les dates proposées sont les jours où la classe a
 						cours, vacances exclues.
 					</Card.Description>
 				</Card.Header>
@@ -860,7 +699,7 @@
 									variant="ghost"
 									size="sm"
 									onclick={() => removeHomework(homework.key)}
-									aria-label="Retirer ce homework"
+									aria-label="Retirer ce travail"
 								>
 									<Trash2 class="h-4 w-4" />
 								</Button>
@@ -904,12 +743,12 @@
 					{/each}
 
 					{#if homeworkItems.length === 0}
-						<p class="text-sm text-muted-foreground">Aucun homework pour cette séance.</p>
+						<p class="text-sm text-muted-foreground">Aucun travail à faire pour cette séance.</p>
 					{/if}
 
 					<Button type="button" variant="outline" onclick={addHomework}>
 						<Plus class="mr-2 h-4 w-4" />
-						Ajouter un homework
+						Ajouter un travail
 					</Button>
 				</Card.Content>
 			</Card.Root>
@@ -921,10 +760,10 @@
 						<input type="hidden" name="isPublished" value={isPublished.toString()} />
 						<MyCheckbox
 							bind:checked={isPublished}
-							label="Publier immediatement (visible par les eleves)"
+							label="Publier immédiatement (visible par les élèves)"
 						/>
 						<p class="mt-2 text-sm text-muted-foreground">
-							Si non coche, l'entree sera enregistree comme brouillon.
+							Si la case n'est pas cochée, la séance sera enregistrée comme brouillon.
 						</p>
 					</Card.Content>
 				</Card.Root>
@@ -978,97 +817,6 @@
 				</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<!-- Activités de la séance. Sur une séance neuve elles n'ont pas
-					     d'entrée à référencer : elles attendent en mémoire et partent
-					     avec la création. -->
-				<div class="mb-4 space-y-3">
-					<p class="text-sm font-medium">Activités</p>
-					{#if activities.length > 0 || pendingActivities.length > 0}
-						<ul class="space-y-1">
-							{#each activities as a (a.id)}
-								<li class="flex items-center gap-2 text-sm">
-									<Badge variant="secondary" class="shrink-0">{kindShort(a.kind)}</Badge>
-									<span class="flex-1 truncate">{activityLabel(a)}</span>
-									<Button variant="ghost" size="sm" onclick={() => deleteActivity(a)}>
-										<Trash2 class="h-4 w-4 text-destructive" />
-									</Button>
-								</li>
-							{/each}
-							{#each pendingActivities as a (a.kind + a.id)}
-								<li class="flex items-center gap-2 text-sm">
-									<Badge variant="secondary" class="shrink-0">{kindShort(a.kind)}</Badge>
-									<span class="flex-1 truncate">{pendingLabel(a)}</span>
-									<Button
-										variant="ghost"
-										size="sm"
-										onclick={() =>
-											(pendingActivities = pendingActivities.filter(
-												(p) => !(p.kind === a.kind && p.id === a.id)
-											))}
-									>
-										<Trash2 class="h-4 w-4 text-destructive" />
-									</Button>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					<div class="space-y-2">
-						{#if data.exerciseOptions.length > 0}
-							<div class="flex gap-2">
-								<MySelect
-									type="single"
-									bind:value={selectedExercise}
-									items={data.exerciseOptions}
-									placeholder="{lore.learning.exercise} du système…"
-									triggerClass="flex-1"
-								/>
-								<Button
-									variant="outline"
-									size="sm"
-									disabled={!selectedExercise}
-									onclick={addExercise}
-								>
-									<Plus class="h-4 w-4" />
-								</Button>
-							</div>
-						{/if}
-						{#if data.seriesOptions.length > 0}
-							<div class="flex gap-2">
-								<MySelect
-									type="single"
-									bind:value={selectedSeries}
-									items={data.seriesOptions}
-									placeholder="Série travaillée…"
-									triggerClass="flex-1"
-								/>
-								<Button variant="outline" size="sm" disabled={!selectedSeries} onclick={addSeries}>
-									<Plus class="h-4 w-4" />
-								</Button>
-							</div>
-						{/if}
-						{#if data.evaluationOptions.length > 0}
-							<div class="flex gap-2">
-								<MySelect
-									type="single"
-									bind:value={selectedAssessment}
-									items={data.evaluationOptions}
-									placeholder="{lore.learning.exam}…"
-									triggerClass="flex-1"
-								/>
-								<Button
-									variant="outline"
-									size="sm"
-									disabled={!selectedAssessment}
-									onclick={addAssessment}
-								>
-									<Plus class="h-4 w-4" />
-								</Button>
-							</div>
-						{/if}
-					</div>
-				</div>
-				<Separator class="mb-4" />
-
 				{#if coverageStale}
 					<p class="mb-3 text-sm text-muted-foreground">
 						Bilan non à jour : il sera recalculé au prochain enregistrement.
@@ -1115,10 +863,10 @@
 <!-- Delete confirmation dialog -->
 <ConfirmDialog
 	bind:open={showDeleteDialog}
-	title="Supprimer cette entree ?"
-	description="Cette action est irreversible. L'entree du {formatDateLong(
+	title="Supprimer cette séance ?"
+	description="Cette action est irréversible. La séance du {formatDateLong(
 		data.entryDate
-	)} sera definitivement supprimee."
+	)} sera définitivement supprimée."
 	confirmLabel={lore.actions.delete}
 	variant="destructive"
 	onConfirm={handleDeleteConfirm}

@@ -53,23 +53,12 @@ interface FakeOptions {
 	entryClass?: string;
 	/** Classes lisibles (RLS) et leur niveau. */
 	classes?: Record<string, string | null>;
-	activities?: { kind: string; series_id?: string; exercise_id?: string }[];
 }
 
 function fakeFor(options: FakeOptions = {}) {
 	const classes = options.classes ?? { [CLASSE]: '1SPE' };
 	return createFakeSupabase((table, calls) => {
 		switch (table) {
-			case 'journal_entry_activities':
-				return {
-					data: (options.activities ?? []).map((a) => ({
-						kind: a.kind,
-						exercise_id: a.exercise_id ?? null,
-						question_template_id: null,
-						evaluation_id: null,
-						series_id: a.series_id ?? null
-					}))
-				};
 			case 'class_journal_entries':
 				return {
 					data: {
@@ -169,17 +158,17 @@ describe('previewCoverage — calcul à blanc sur le texte non enregistré (A2, 
 			contents: [`[[series:${SERIE}|Tangentes]]`]
 		});
 		expect([...origins.keys()]).toEqual([P_TANGENTE]);
-		expect(fake.on('journal_entry_activities')).toHaveLength(0);
 	});
 
-	it('séance enregistrée : ses anciennes activités comptent encore (L3)', async () => {
-		const fake = fakeFor({ activities: [{ kind: 'series', series_id: SERIE }] });
+	it('séance enregistrée : les anciennes activités ne sont plus lues (PR 6, N3)', async () => {
+		const fake = fakeFor();
 		const { origins } = await previewCoverage(fake.client as never, {
 			classId: CLASSE,
 			entryId: ENTRY,
 			contents: ['Rien de cité']
 		});
-		expect(origins.get(P_TANGENTE)).toEqual([{ kind: 'activity', label: 'activité Série' }]);
+		expect([...origins.keys()]).toEqual([]);
+		expect(fake.on('journal_entry_activities')).toHaveLength(0);
 	});
 
 	it('n’écrit rien en base', async () => {
@@ -202,7 +191,7 @@ describe('previewCoverage — calcul à blanc sur le texte non enregistré (A2, 
 		).rejects.toBeInstanceOf(ClassNotReadableError);
 	});
 
-	it('séance d’une autre classe → EntryNotReadableError (pas ses activités)', async () => {
+	it('séance d’une autre classe → EntryNotReadableError', async () => {
 		const fake = fakeFor({ entryClass: AUTRE_CLASSE });
 		await expect(
 			previewCoverage(fake.client as never, { classId: CLASSE, entryId: ENTRY, contents: [''] })

@@ -86,23 +86,19 @@ type CreateEvent = Parameters<(typeof actions)['create']>[0];
 
 interface FakeOptions {
 	pointsUnreadable?: boolean;
-	questionTemplates?: Record<string, unknown>[];
 	/** Lignes `curriculum_point_automatismes` (toutes listes confondues). */
 	automatismes?: { point_id: string; grade: string }[];
 	automatismesUnreadable?: boolean;
 	series?: { id: string; title: string; grade: string }[];
-	activities?: Record<string, unknown>[];
 	lessonContent?: string | null;
 }
 
 function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOptions = {}) {
 	const {
 		pointsUnreadable = false,
-		questionTemplates = [],
 		automatismes = [],
 		automatismesUnreadable = false,
 		series = [],
-		activities = [],
 		lessonContent = null
 	} = options;
 	return createFakeSupabase((table, calls) => {
@@ -130,8 +126,6 @@ function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOp
 				return {
 					data: coveredPointIds.map((point_id) => ({ point_id, source: 'manual' }))
 				};
-			case 'question_templates':
-				return { data: questionTemplates };
 			case 'curriculum_point_automatismes': {
 				if (automatismesUnreadable) return { data: null, error: { message: 'panne' } };
 				const wanted = calls.find((c) => c.method === 'eq' && c.args[0] === 'grade')?.args[1];
@@ -144,11 +138,6 @@ function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOp
 				if (ids) return { data: series.filter((x) => ids.includes(x.id)) };
 				return { data: series.filter((x) => x.grade === wanted) };
 			}
-			case 'journal_entry_activities':
-				return { data: activities };
-			case 'exercises':
-			case 'evaluations':
-				return { data: [] };
 			default:
 				throw new Error(`Table inattendue : ${table}`);
 		}
@@ -213,55 +202,30 @@ describe('cahier de texte — programme travaillé (C5, B2)', () => {
 	});
 });
 
-describe('cahier de texte — questions déjà notées (ADR 0035, outil 108)', () => {
-	it('une question notée avant l’outil 108 garde son libellé : titre et niveau', async () => {
-		const { result } = await loadWith('5', [], {
-			activities: [{ id: 'a1', kind: 'question', question_template_id: 'q1' }],
-			questionTemplates: [{ id: 'q1', title: 'Additionner', level: 2 }]
-		});
-		expect(result.questionLabels).toEqual([{ value: 'q1', label: 'Additionner (niv. 2)' }]);
-	});
-
-	it('plus de liste de questions à ajouter une par une : aucun modèle lu sans question notée', async () => {
-		const { fake } = await loadWith('5', [], {
-			questionTemplates: [{ id: 'q1', title: 'Additionner', level: 2 }]
-		});
-		expect(fake.on('question_templates')).toHaveLength(0);
-	});
-});
-
-describe('cahier de texte — séries du niveau (outil 108)', () => {
-	it('propose les séries du niveau de la classe, par titre', async () => {
-		const { result } = await loadWith('5', [], {
-			series: [
-				{ id: 's2', title: 'Puissances', grade: '5' },
-				{ id: 's1', title: 'Fractions', grade: '5' },
-				{ id: 's3', title: 'Équations', grade: '4' }
-			]
-		});
-		expect(result.seriesOptions).toEqual([
-			{ value: 's1', label: 'Fractions' },
-			{ value: 's2', label: 'Puissances' }
-		]);
-	});
-
-	it('une série déjà notée mais sortie du menu garde son titre', async () => {
-		const { result } = await loadWith('5', [], {
-			series: [
-				{ id: 's1', title: 'Fractions', grade: '5' },
-				{ id: 's9', title: 'Ancienne série de 4e', grade: '4' }
-			],
-			activities: [{ id: 'a1', kind: 'series', series_id: 's9', question_template_id: null }]
-		});
-		expect(result.seriesOptions.map((o) => o.value)).toEqual(['s1']);
-		expect(result.seriesLabels).toContainEqual({ value: 's9', label: 'Ancienne série de 4e' });
-	});
-
-	it('classe sans niveau : aucune série', async () => {
-		const { result } = await loadWith(null, [], {
+describe('cahier de texte — menus « Activités » retirés (PR 6)', () => {
+	it('ne lit ni les anciennes activités, ni les listes d’exercices, de séries et de contrôles', async () => {
+		const { result, fake } = await loadWith('5', [], {
 			series: [{ id: 's1', title: 'Fractions', grade: '5' }]
 		});
-		expect(result.seriesOptions).toEqual([]);
+		for (const table of [
+			'journal_entry_activities',
+			'exercises',
+			'evaluations',
+			'question_templates',
+			'series'
+		]) {
+			expect(fake.on(table)).toHaveLength(0);
+		}
+		for (const key of [
+			'activities',
+			'exerciseOptions',
+			'seriesOptions',
+			'seriesLabels',
+			'questionLabels',
+			'evaluationOptions'
+		]) {
+			expect(result).not.toHaveProperty(key);
+		}
 	});
 });
 

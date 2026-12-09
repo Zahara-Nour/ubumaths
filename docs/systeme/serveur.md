@@ -202,7 +202,6 @@ _Vérifié le 2026-12-08._
 | `chapters-publication.ts`      | Publier / dépublier les contenus d'un chapitre                        | —                                                         | `/dashboard/teacher/cours/[classId]/[chapterId]`      | —                                              |
 | `chapter-plan.ts`              | Plan d'un chapitre vu par l'élève                                     | —                                                         | `/dashboard/student/cours/[chapterId]`                | —                                              |
 | `journal.ts`                   | Cahier de texte : entrées de séance                                   | —                                                         | pages `cahier-texte`                                  | [base-de-donnees.md](base-de-donnees.md)       |
-| `journal-activities.ts`        | Activités choisies avant l'enregistrement d'une séance                | —                                                         | `/dashboard/teacher/cahier-texte/[classId]/[date]`    | —                                              |
 | `journal-homework.ts`          | Plusieurs travaux par séance, chacun son échéance                     | —                                                         | idem                                                  | —                                              |
 | `journal-share-tokens.ts`      | Lien public de lecture du cahier de texte                             | —                                                         | `/cahier/[token]`, cahier prof                        | —                                              |
 | `course-share-tokens.ts`       | Lien public de lecture du cours d'une classe (ADR 0025)               | —                                                         | `/cours/[token]` (page, fiche, document), cours prof  | [cours-et-chapitres.md](cours-et-chapitres.md) |
@@ -221,7 +220,7 @@ _Vérifié le 2026-12-08._
 | `shtam/`                       | Gazette du Shtam : articles Markdown et présentation                  | —                                                         | `/shtam`, accueil public, `sitemap.xml`               | —                                              |
 | `notebook-template-gallery.ts` | Qui figure dans la galerie de modèles de carnets Python               | —                                                         | `/dashboard/teacher/contenu/notebooks/templates`      | [python/](python/README.md)                    |
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ### Exercices, séries, évaluations, révisions
 
