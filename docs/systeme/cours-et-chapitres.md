@@ -612,11 +612,12 @@ la branche HTML retirée (PR 3). Une balise saisie est du texte. Une vidéo dans
 citation passe par `VideoDisplay` comme au premier niveau : au cahier, un lien hors de notre
 stockage, jamais de lecteur tiers.
 
-**Anciennes activités** (`journal_entry_activities`) : la table reste en base, vide en prod
-(2026-12-09), mais plus rien ne la lit ni ne l'écrit depuis la PR 6 du chantier `cahier-de-texte`
-(menus, routes `api/teacher/curriculum/activities` et `parsePendingActivities` retirés). Sa
-suppression est une migration destructive à jouer après la mise en prod de ce retrait. Tant
-qu'elle existe, sa clé étrangère vers `exercises` reste lue par `deleteExercise` (L113).
+**Anciennes activités** : la table `journal_entry_activities` (une ligne par exercice, série ou
+contrôle ajouté par les menus « Activités ») a été supprimée le 2026-12-09
+(`20261209070619_drop_journal_entry_activities.sql`, 0 ligne en prod), après la mise en prod de la
+PR 6 du chantier `cahier-de-texte` qui retirait ses menus et ses routes. Avec elle est parti le refus
+de supprimer un exercice qu'elle citait (L113, `ExerciseCitedError`) : un exercice cité par
+`[[exercise:…]]` dans le texte d'une séance n'a jamais eu ce refus.
 
 _Vérifié le 2026-12-09._
 

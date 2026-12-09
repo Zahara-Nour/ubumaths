@@ -219,7 +219,6 @@ export const INVENTE: readonly string[] = [
 	'pending_students',
 	// Cahier de texte : jamais copié (2026-10-10), inventé (2026-11-21)
 	'class_journal_entries',
-	'journal_entry_activities',
 	'journal_entry_homework',
 	'journal_entry_points',
 	// Liens de partage : de faux liens pour ouvrir les pages publiques

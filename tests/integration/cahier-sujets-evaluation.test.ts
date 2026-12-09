@@ -3,7 +3,7 @@
  * =======================================================================
  *
  * Migration : 20261209000829_cahier_sujets_evaluation.sql
- * Décisions : docs/wip/cahier-de-texte-progress.md, « PR 5 — évaluation :
+ * Décisions : docs/archive/wip/cahier-de-texte-progress.md, « PR 5 — évaluation :
  * comportements validés » (David, 2026-12-08 et 2026-12-09).
  *
  * Une fiche citée dans un encadré Évaluation est un SUJET : ni lien, ni nom,

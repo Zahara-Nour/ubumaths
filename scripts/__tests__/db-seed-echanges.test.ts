@@ -561,11 +561,7 @@ describe('planEchanges — cahier de texte, liens, tâches, signalements', () =>
 		expect(plan.devoirs.some((d) => String(d.due_date) > maintenant)).toBe(true);
 	});
 
-	it('activités de séance de la bonne forme ; points pris dans ceux de la classe', () => {
-		for (const a of plan.activitesSeances) {
-			if (a.kind === 'exercise') expect(a.exercise_id).not.toBeNull();
-			else expect(a).toMatchObject({ kind: 'course', label: expect.any(String) });
-		}
+	it('points des séances pris dans ceux de la classe', () => {
 		const points = contexte().points;
 		for (const p of plan.pointsSeances) {
 			const s = plan.seances.find((x) => x.id === p.entry_id);
@@ -646,7 +642,6 @@ describe('ECRITURE_ECHANGES — où va le plan', () => {
 			['parent_contacts', 'parent_notifications'],
 			['class_journal_entries', 'journal_entry_homework'],
 			['class_journal_entries', 'journal_entry_points'],
-			['class_journal_entries', 'journal_entry_activities'],
 			['kanban_boards', 'kanban_columns'],
 			['kanban_columns', 'kanban_cards'],
 			['kanban_tags', 'kanban_card_tags'],
@@ -666,7 +661,6 @@ describe('ECRITURE_ECHANGES — où va le plan', () => {
 			parent_carnet_links: 'parent_contacts',
 			journal_entry_homework: 'class_journal_entries',
 			journal_entry_points: 'class_journal_entries',
-			journal_entry_activities: 'class_journal_entries',
 			kanban_columns: 'kanban_boards',
 			kanban_tags: 'kanban_boards',
 			kanban_cards: 'kanban_columns',

@@ -160,7 +160,7 @@ describe('previewCoverage — calcul à blanc sur le texte non enregistré (A2, 
 		expect([...origins.keys()]).toEqual([P_TANGENTE]);
 	});
 
-	it('séance enregistrée : les anciennes activités ne sont plus lues (PR 6, N3)', async () => {
+	it('séance enregistrée sans référence : aucun point', async () => {
 		const fake = fakeFor();
 		const { origins } = await previewCoverage(fake.client as never, {
 			classId: CLASSE,
@@ -168,7 +168,6 @@ describe('previewCoverage — calcul à blanc sur le texte non enregistré (A2, 
 			contents: ['Rien de cité']
 		});
 		expect([...origins.keys()]).toEqual([]);
-		expect(fake.on('journal_entry_activities')).toHaveLength(0);
 	});
 
 	it('n’écrit rien en base', async () => {
