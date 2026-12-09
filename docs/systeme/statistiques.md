@@ -174,7 +174,7 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   `normalProbability`, `normalDensity`, `normalMoments` ; quantiles `normalQuantileOf`,
   `exponentialQuantile`.
 - **Poisson, Student, khi-deux, binomiale au-delà de n = 1000** (chantier
-  [lois-post-bac](../wip/lois-post-bac-progress.md), PR L1a, 2026-12-06) : flottants, mêmes
+  [lois-post-bac](../archive/wip/lois-post-bac/lois-post-bac-progress.md), PR L1a, 2026-12-06) : flottants, mêmes
   quatre fonctions pour chaque loi — masse ou densité, queues (`…Tails` : P(X ⩽ x) et
   P(X > x)), encadrement (`…Probability`, `null` : pas de borne), quantile (`…Quantile`,
   `Tail` = `lower` | `upper`). Plafonds `POISSON_MAX_LAMBDA`, `STUDENT_MAX_DF`,
@@ -383,7 +383,7 @@ _Vérifié le 2026-12-08._
     absent (plus de 60 valeurs) : une mention dessous le dit, avec la probabilité des valeurs
     non représentées (L1d-bis ; détail dans [ubumark.md](ubumark.md)).
 17. **Tests d'hypothèse et intervalles de confiance** (PR L2a, 2026-12-07, phase 0 du lot 2,
-    `docs/wip/lois-post-bac-phase0-lot2.md`) : `hypothesis-tests.ts` calcule la statistique, sa loi
+    `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`) : `hypothesis-tests.ts` calcule la statistique, sa loi
     sous H₀ (`NullLaw` : N(0 ; 1), T(ν), χ²(ν)), la p-valeur (`pValueOf`, par les queues précises du
     lot 1 : bilatérale = 2 × P(S > |s|), jamais 1 − l'autre queue) et la valeur critique d'un seuil
     (`criticalValue`) ; **il ne conclut jamais** (D2 : la phrase « on rejette H₀ » est à l'appelant).
@@ -713,7 +713,32 @@ intervalle Q140 (non vérifié le 2026-12-08), pas de liste créée par une loi 
 [changement de variable](../archive/wip/nuage-changement-variable-progress.md) (coefficients
 exacts, jamais les arrondis affichés). Variance de population : 2026-09-16.
 
-_Vérifié le 2026-12-08._
+Chantier [lois-post-bac](../archive/wip/lois-post-bac/lois-post-bac-progress.md) (2026-12-06 →
+2026-12-09, #3708 → #3797 ; phases 0 des lots 1 à 4 dans le même dossier) :
+
+- **σ et s** (D1) : l'écart type du programme (division par n) reste celui de l'Atelier ; s
+  (division par n − 1) est donné en plus, comme sur les calculatrices.
+- **Un test ne conclut jamais sur le monde réel** (D2) : sans seuil, la p-valeur et sa lecture ;
+  avec un seuil donné, la règle de décision (« on rejette H₀ » / « on ne rejette pas H₀ », jamais
+  « on accepte ») ; aucune phrase du type « donc le traitement est efficace ».
+- **Quartiles** (D8) : ceux du programme font foi ; la méthode des deux moitiés est affichée en
+  plus, nommée par la méthode et non par une marque.
+- **Proportion aux conditions non remplies** : la p-valeur exacte (binomiale) décide seule ; celle
+  de z reste écrite « (approximation peu fiable ici) ».
+- **Références des tests** : mpmath à 50 chiffres, SciPy en départ ; R de base en contre-épreuve
+  (2026-12-09 : tout d'accord à 1e-10 sauf 42 quantiles extrêmes, faux côté R).
+- **On ne copie ni ne traduit aucun code** (R, SciPy, stdlib-js, jStat…), même sous licence
+  permissive : on s'inspire et on réimplémente ([extern/repos.md](../../extern/repos.md)).
+- **Hors champ** (D5) : modèles linéaires complets, séries temporelles, classification ; écartés
+  (D6, D8) : courbe de densité lissée, matrice de corrélations, corrections pour tests multiples.
+- **Plus tard** (listes D6 et D8 du journal) : ANOVA, test F, test sur la pente, tests sans
+  hypothèse de normalité et tests de normalité, test exact de Fisher, McNemar, puissance et taille
+  d'échantillon, taille d'effet, loi d'un couple, lois de Pascal, Weibull, log-normale, Cauchy,
+  asymétrie et aplatissement, corrélation de rang, rééchantillonnage, test par permutation,
+  Bayes, diagramme quantile-quantile, courbe des fréquences cumulées dans l'Atelier, loi
+  construite en tirant les barres, jeux de données d'exemple.
+
+_Vérifié le 2026-12-09._
 
 ## Écarts connus
 

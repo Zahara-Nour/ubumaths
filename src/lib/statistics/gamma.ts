@@ -1,6 +1,6 @@
 /**
  * Statistiques — loi gamma Γ(k ; λ) (chantier lois-post-bac, PR L4a ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md` § 1)
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md` § 1)
  *
  * Forme k > 0, **intensité** λ > 0 (Q-L4-2 (a)) : Γ(1 ; λ) est la loi
  * exponentielle E(λ) de l'Atelier, Γ(ν/2 ; 1/2) le khi-deux χ²(ν).

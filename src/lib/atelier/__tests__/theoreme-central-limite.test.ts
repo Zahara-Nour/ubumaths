@@ -1,6 +1,6 @@
 /**
  * Théorème central limite (chantier lois-post-bac, PR L3g ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot3.md` § 7, Q-L3-7 (a)).
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot3.md` § 7, Q-L3-7 (a)).
  *
  * - `.échantillons X 1000 30` : 1000 échantillons de taille 30 de la LOI RETENUE
  *   de X (celles que tire L2h), à côté de l'écriture par deux listes ;

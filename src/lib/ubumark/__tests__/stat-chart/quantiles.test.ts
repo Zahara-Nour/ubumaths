@@ -1,6 +1,6 @@
 /**
  * Les quantiles du bloc ```loi (chantier lois-post-bac, PR L1c ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 2 et § 6e) : `P(X ⩽ ?) = 0,95`,
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 2 et § 6e) : `P(X ⩽ ?) = 0,95`,
  * `P(X > ?) = 0,05`, `P(? ⩽ X ⩽ ?) = 0,95`, toutes lois ; l'aire et la
  * flèche ; `intervalle:` et `seuil:` de B(n ; p) au-delà de n = 1 000.
  *

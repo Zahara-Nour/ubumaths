@@ -1,7 +1,7 @@
 /**
  * Atelier — `.confiance`, un intervalle de confiance d'une proportion ou d'une moyenne
  *
- * Chantier lois-post-bac, PR L2g (phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * Chantier lois-post-bac, PR L2g (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 2). L'élève écrit le paramètre, puis les données après un `;`, comme pour
  * `.test` :
  *

@@ -1,6 +1,6 @@
 /**
  * Statistiques — intervalles de confiance d'une proportion et d'une moyenne
- * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md` § 2)
+ * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 2)
  *
  * - proportion : f ± z √(f(1 − f)/n), z = Φ⁻¹(1 − α/2) (Q-L2-5), bornes ramenées
  *   dans [0 ; 1] ;

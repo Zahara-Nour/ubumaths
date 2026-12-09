@@ -2,7 +2,7 @@
 	SampleMeansView — l'histogramme des moyennes de `.échantillons`, à n réglable
 	============================================================================
 
-	Chantier lois-post-bac, L3g (phase 0 : `docs/wip/lois-post-bac-phase0-lot3.md`
+	Chantier lois-post-bac, L3g (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot3.md`
 	§ 7, Q-L3-7 (a), validée le 2026-12-08). Théorème central limite :
 
 	- « Courbe N(μ ; σ²/n) » superpose la densité normale, l'histogramme ramené à

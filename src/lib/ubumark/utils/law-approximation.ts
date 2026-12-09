@@ -1,6 +1,6 @@
 /**
  * Les approximations du bloc ```loi (chantier lois-post-bac, PR L1d ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 4, § 6d, Q-L1-5 (a)) :
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 4, § 6d, Q-L1-5 (a)) :
  *
  * - `approximation: N` / `P` (paramètres choisis), `B` pour une loi
  *   hypergéométrique (L4b-H), `N(30 ; 21)` (écrits),

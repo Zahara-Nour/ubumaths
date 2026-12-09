@@ -1,6 +1,6 @@
 /**
  * Atelier — les lois qui suivent un curseur (chantier lois-post-bac, L1h ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 6h, validée le 2026-12-07)
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6h, validée le 2026-12-07)
  *
  * `.normale Y m s` : bouger le curseur de `m` refait le DESSIN de la ligne, pas
  * sa réponse (Q-H-1) — la ligne reste un journal. Ce module tient, pour chaque

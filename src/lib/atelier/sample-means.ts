@@ -1,7 +1,7 @@
 /**
  * Atelier — les moyennes d'échantillons de `.échantillons`, retirées à un autre n
  *
- * Chantier lois-post-bac, PR L3g (phase 0 : `docs/wip/lois-post-bac-phase0-lot3.md`
+ * Chantier lois-post-bac, PR L3g (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot3.md`
  * § 7, Q-L3-7 (a)). Sous l'histogramme des moyennes, un curseur n (de 1 à 100)
  * retire les N échantillons À LA MÊME GRAINE et refait l'histogramme ; un bouton
  * superpose la courbe de N(μ ; σ²/n), l'histogramme ramené à une aire de 1. On

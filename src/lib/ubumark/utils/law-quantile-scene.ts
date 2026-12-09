@@ -1,6 +1,6 @@
 /**
  * Les quantiles d'un bloc ```loi (`P(X ⩽ ?) = 0,95`, chantier lois-post-bac,
- * PR L1c ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 2 et § 6e) :
+ * PR L1c ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 2 et § 6e) :
  * chaque loi du bloc vue comme le module statistique la lit (points d'un
  * support discret, ou quantile d'une loi à densité), les lignes de réponse, et
  * ce que le dessin montre (l'aire ou les bâtons de l'événement, la flèche vers

@@ -1,6 +1,6 @@
 /**
  * La somme `S = X + Y` du bloc ```loi (chantier lois-post-bac, PR L1e ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 5) : X et Y, supposées
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 5) : X et Y, supposées
  * indépendantes, écrites sur les deux lignes qui suivent.
  *
  * ```loi

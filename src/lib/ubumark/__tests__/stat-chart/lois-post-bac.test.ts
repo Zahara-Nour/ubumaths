@@ -1,6 +1,6 @@
 /**
  * Le bloc ```loi des lois post-bac (chantier lois-post-bac, PR L1b ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 1 et 3) : P(λ), T(ν), χ²(ν), la
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 1 et 3) : P(λ), T(ν), χ²(ν), la
  * loi binomiale jusqu'à n = 1 000 000, les probabilités loin du centre
  * (« ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ ») et « ≈ 1 » (Q-L1-4).
  *

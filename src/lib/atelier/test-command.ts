@@ -1,7 +1,7 @@
 /**
  * Atelier — `.test`, un test d'hypothèse écrit par son hypothèse alternative H₁
  *
- * Chantier lois-post-bac, PR L2b (phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * Chantier lois-post-bac, PR L2b (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 1). L'élève écrit H₁ avec son signe (Q-L2-1) : `≠` bilatéral, `>` ou `<`
  * unilatéral ; H₀ s'en déduit, toujours avec « = ». Les données suivent après
  * un `;`, le seuil est facultatif et peut être écrit n'importe où (`au seuil 5 %`).

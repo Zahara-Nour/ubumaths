@@ -1,7 +1,7 @@
 /**
  * Statistiques — les lois à densité à deux paramètres du lot 4 : Fisher
  * F(d₁ ; d₂), gamma Γ(k ; λ), bêta Bêta(a ; b) (chantier lois-post-bac, PR L4b ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md` § 1).
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md` § 1).
  *
  * Une seule porte vers leur calcul (L4a : `fisher.ts`, `gamma.ts`, `beta.ts`) :
  * densité, queues, quantile, support et moments exacts. Le bloc ```loi, le

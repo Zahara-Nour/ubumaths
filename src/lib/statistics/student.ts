@@ -1,6 +1,6 @@
 /**
  * Statistiques — loi de Student T(ν) (chantier lois-post-bac, PR L1a ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 1 à 3)
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 1 à 3)
  *
  * ν réel > 0 (Q-L1-2 : le test de Student à deux échantillons du lot 2 donne des
  * degrés de liberté non entiers), jusqu'à `STUDENT_MAX_DF`. Pour t > 0,

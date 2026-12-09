@@ -1,6 +1,6 @@
 /**
  * La fonction de répartition dessinée à côté de la loi (chantier lois-post-bac,
- * PR L1f-a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 6b et § 6e) :
+ * PR L1f-a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6b et § 6e) :
  * `répartition: oui` avec `diagramme: oui` → la courbe de F (lois à densité)
  * ou l'escalier (lois discrètes), sur le même axe horizontal que la loi ; le
  * quantile qui ouvre `probabilités:` se lit aussi sur F (de p sur l'axe

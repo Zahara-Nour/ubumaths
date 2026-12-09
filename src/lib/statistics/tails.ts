@@ -1,6 +1,6 @@
 /**
  * Statistiques — queues, encadrements et quantiles des lois en flottants
- * (chantier lois-post-bac, PR L1a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md`
+ * (chantier lois-post-bac, PR L1a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md`
  * § 2 et 3)
  *
  * Une loi y est décrite par ses deux queues en un point (`TailPair` :

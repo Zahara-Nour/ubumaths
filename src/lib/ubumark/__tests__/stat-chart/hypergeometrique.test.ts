@@ -1,6 +1,6 @@
 /**
  * Le bloc ```loi de la loi hypergéométrique `X ~ H(N ; K ; n)` (chantier
- * lois-post-bac, PR L4b-H ; phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md`
+ * lois-post-bac, PR L4b-H ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md`
  * § 1) : valeurs possibles, probabilités exactes, E et V, quantile, bâtons,
  * approximation par B(n ; K/N), refus.
  *

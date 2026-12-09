@@ -1,6 +1,6 @@
 /**
  * `.hypergéométrique` dans l'Atelier et dans `pnpm math` (chantier
- * lois-post-bac, PR L4b-H ; phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md`
+ * lois-post-bac, PR L4b-H ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot4.md`
  * § 1) : la commande écrit le bloc ```loi, la loi est retenue (aussi par
  * `X ~ H(…)`), `P(…)`, `E(…)` et les quantiles tapés seuls la relisent ;
  * `.approcher X par B` ; la somme, les tirages et le test d'adéquation lisent

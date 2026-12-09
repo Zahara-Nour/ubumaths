@@ -1,7 +1,7 @@
 /**
  * Atelier — les tests du khi-deux de `.test` : adéquation et indépendance
  *
- * Chantier lois-post-bac, PR L2e (phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * Chantier lois-post-bac, PR L2e (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 1 et § 4). Trois écritures :
  *
  * - `.test adéquation ; L ; X` : les valeurs de la liste L, rangées dans les
