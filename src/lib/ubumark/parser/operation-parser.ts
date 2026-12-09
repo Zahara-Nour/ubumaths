@@ -4,7 +4,8 @@
  *
  * ```operation
  * calcul: 245 + 437
- * cases: résultat | aucune
+ * cases: résultat | aucune | termes
+ * alignement: gauche | droite      (avec cases: termes seulement)
  * retenues: oui | non
  * méthode: compensation | cassage
  * étapes: soustractions | restes

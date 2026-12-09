@@ -15,7 +15,7 @@ export const operationEntry: BlockCatalogEntry = {
 	nodeType: 'operation',
 	summary: 'Addition, soustraction, multiplication ou division posée en colonnes ou en potence.',
 	intro:
-		'Le bloc pose l’opération comme au cahier. Par défaut, c’est une grille à remplir : l’élève écrit le résultat et les retenues. Avec « cases: aucune », l’opération est déjà résolue, pour un exemple ou une correction. On n’écrit jamais le résultat : seul le calcul est donné.',
+		'Le bloc pose l’opération comme au cahier. Par défaut, c’est une grille à remplir : l’élève écrit le résultat et les retenues. Avec « cases: aucune », l’opération est déjà résolue, pour un exemple ou une correction. Avec « cases: termes », seuls les nombres sont posés, bien ou mal alignés (« alignement: »), pour un QCM « Quelle opération est bien posée ? ». On n’écrit jamais le résultat : seul le calcul est donné.',
 	settingGroups: [
 		{
 			title: 'Réglages communs',
@@ -113,7 +113,7 @@ export const operationEntry: BlockCatalogEntry = {
 			title: 'Addition mal posée, pour un QCM',
 			source: fence('operation', 'calcul: 125,4 + 3,75', 'cases: termes', 'alignement: gauche'),
 			explanation:
-				'Les nombres seuls, calés à gauche : une mauvaise réponse de « Quelle addition est bien posée ? ». Dans un bloc ````choix, une grille par choix : sans alignement (la bonne), gauche, droite. Des nombres de longueurs différentes, sinon les grilles se ressemblent.'
+				'Les nombres seuls, calés à gauche : une mauvaise réponse de « Quelle addition est bien posée ? ». Dans un bloc ````choix, une grille par choix : sans alignement (la bonne), gauche, droite. Pour trois grilles différentes : autant de chiffres au total, mais pas autant avant la virgule ni autant après (125,4 et 3,75). Sinon gauche ou droite redonne la bonne grille : le bloc ne le refuse pas.'
 		},
 		{
 			title: 'Multiplication',

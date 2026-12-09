@@ -7,7 +7,8 @@
  *
  * Sur papier, l'élève écrit ses retenues où il veut : les cases de retenue
  * à remplir ne sont pas dessinées, les cases du résultat sont des carreaux
- * vides. En mode résolu (`cases: aucune`), tout est écrit. Multiplication :
+ * vides. En mode résolu (`cases: aucune`), tout est écrit ; `cases: termes` : les
+ * nombres seuls (bien ou mal alignés), résultat en carreaux vides. Multiplication :
  * produits partiels entre les deux traits, + devant le dernier. Division :
  * potence (trait vertical, trait sous le diviseur), depuis la scène de
  * `buildDivisionScene` ; à remplir, la zone des étapes est quadrillée.

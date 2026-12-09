@@ -94,6 +94,12 @@ describe('alignement: gauche | droite — mal posée exprès', () => {
 		expect(rows(left)).toEqual(rows(good));
 	});
 
+	it('autant de décimales : droite redonne la bonne grille, le bloc laisse passer (Q3)', () => {
+		const good = scene('calcul: 12,5 + 3,4', 'cases: termes');
+		const right = scene('calcul: 12,5 + 3,4', 'cases: termes', 'alignement: droite');
+		expect(rows(right)).toEqual(rows(good));
+	});
+
 	it('valeur sans accent ni casse', () => {
 		expect(parse('calcul: 1245 + 87', 'cases: termes', 'alignement: Gauche').errors).toEqual([]);
 	});

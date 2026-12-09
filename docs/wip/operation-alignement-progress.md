@@ -85,5 +85,5 @@ Quelle addition est bien posée ?
   de modèle, fiche du bloc, `docs/systeme/ubumark.md`. Précisé en codant : rangée du dessus non
   dessinée en `cases: termes` (rien à retenir) ; rangée du résultat gardée vide, sous le trait.
   Constat hors chantier : une opération à calculer placée dans un choix n'a jamais de case et le
-  générateur ne la refuse pas (déjà sur `main`). Tests rouges d'abord (17), puis verts ; rendu vu
+  générateur ne la refuse pas (déjà sur `main`). Revue `code-reviewer` : rien de bloquant ; droite ou gauche peut redonner la bonne grille en décimaux (autant de décimales, ou autant de chiffres avant la virgule) : laissé passer comme en Q3, condition écrite dans la fiche du bloc et la doc, test ajouté. Tests rouges d’abord (17), puis verts ; rendu vu
   par capture Chromium (QCM A/B/C et entiers).

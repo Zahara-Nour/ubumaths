@@ -3091,8 +3091,10 @@ cassage : chiffre barré, nouvelle valeur au-dessus), `alignement: gauche | droi
 `cases: termes` seulement : opération **mal posée exprès** pour un QCM « Quelle opération est bien
 posée ? », une grille par choix d'un bloc ````choix ; `gauche` : chaque nombre commence à la
 première colonne, `droite` : chaque nombre finit à la dernière, virgule ignorée, refusé avec des
-entiers qui seraient bien posés ; la virgule est dessinée où elle tombe ; nombres de même longueur :
-grille identique à la bonne, le modèle s'en garde). Le bloc calcule lui-même résultat et retenues
+entiers qui seraient bien posés ; la virgule est dessinée où elle tombe ; le bloc ne refuse pas une grille
+mal posée identique à la bonne : `gauche` l'est quand les nombres ont autant de chiffres avant la
+virgule, `droite` quand ils en ont autant après ; le modèle s'en garde par ses conditions, décision
+Q3 du chantier `operation-alignement`). Le bloc calcule lui-même résultat et retenues
 (`operationResult`, chiffre par chiffre, jamais en flottant) : l'auteur ne les écrit pas. À
 remplir, une addition a une colonne de plus que son plus long terme (la largeur ne trahit pas la
 retenue finale). Virgules alignées ; carreaux vides à droite des décimaux plus courts, jamais de

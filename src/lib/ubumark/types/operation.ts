@@ -12,6 +12,9 @@
  * retenues: oui
  * ```
  *
+ * `cases: aucune` : opération résolue ; `cases: termes` : les nombres seuls,
+ * éventuellement mal posés exprès (`alignement: gauche | droite`, QCM).
+ *
  * Le nœud porte les termes lus et les réglages ; le calcul (résultat,
  * retenues) et la grille sont faits par `utils/operation-scene.ts` (division :
  * `utils/operation-division-scene.ts`), partagés écran / PDF. L'auteur
