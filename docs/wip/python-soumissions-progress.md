@@ -30,5 +30,5 @@ David a validé les cinq comportements et la piste A.
 
 ## Suites possibles (relevées par `security-auditor`, préexistantes, non traitées)
 
-1. Un élève peut forger `is_correct: true` par un POST direct à PostgREST et obtenir « maîtrisé » ; ce chemin contourne aussi `requireConsent` et la validation Zod de l'endpoint. Assumé par 20260827120000 (revérification serveur visible du prof, maîtrise intacte).
+1. Un élève peut forger `is_correct: true` par un POST direct à PostgREST et obtenir « maîtrisé » ; ce chemin contourne aussi `requireConsent` et la validation Zod de l'endpoint. Assumé par l'[ADR 0010](../adr/0010-pas-de-reverification-serveur-python.md) (pas de revérification serveur).
 2. `max_attempts` se contourne : la policy `_insert` accepte `assignment_id IS NULL` sur un exercice distribué, et `check_max_attempts` ne compte que les soumissions avec distribution.

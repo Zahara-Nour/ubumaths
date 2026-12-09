@@ -25,9 +25,8 @@
 -- Le garde-fou (c) (search_path terminé par pg_temp) la couvre.
 --
 -- Limite : « maîtrisé » ne naît que d'une soumission, mais l'exactitude d'une
--- soumission (`is_correct`) reste celle que calcule le client (Pyodide) ; la
--- revérification serveur (20260827120000) informe le prof et ne touche pas la
--- maîtrise. Ce correctif ne change rien à ce point connu.
+-- soumission (`is_correct`) reste celle que calcule le client (Pyodide), sans
+-- revérification serveur (ADR 0010). Ce correctif ne change rien à ce point connu.
 --
 -- ROLLBACK:START
 -- create or replace function public.update_python_mastery_on_submission()
