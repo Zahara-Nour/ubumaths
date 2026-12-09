@@ -14,10 +14,10 @@
 
 	let { data } = $props();
 
-	// svelte-ignore state_referenced_locally
-	const initial = data.copie
-		? formulaireDepuisExercice(data.copie, { copie: true })
-		: formulaireVide();
+	// Refait si l'exercice copié change ; le formulaire est remonté par le {#key}
+	const initial = $derived(
+		data.copie ? formulaireDepuisExercice(data.copie, { copie: true }) : formulaireVide()
+	);
 
 	async function creer(corps: CorpsExercice): Promise<void> {
 		const id = await envoyerExercice('/api/blockly-exercises', 'POST', corps);
@@ -36,5 +36,11 @@
 			{data.copie ? `Copie de « ${data.copie.title} »` : 'Nouvel exercice Blocs'}
 		</h1>
 	</div>
-	<ExerciceBlocsFormulaire {initial} libelleEnregistrer="Créer l’exercice" onenregistrer={creer} />
+	{#key data.copie?.id}
+		<ExerciceBlocsFormulaire
+			{initial}
+			libelleEnregistrer="Créer l’exercice"
+			onenregistrer={creer}
+		/>
+	{/key}
 </div>

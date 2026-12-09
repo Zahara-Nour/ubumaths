@@ -9,6 +9,7 @@
  */
 
 import {
+	BLOCS_MAX_EXIGENCE,
 	configurationSchema,
 	NOMS_DES_BLOCS,
 	type CasExercice,
@@ -20,6 +21,11 @@ import { ecrireAffichages, ecrireValeur, lireAffichages, lireValeur } from './sa
 // =============================================================================
 // Constantes
 // =============================================================================
+
+/** Longueur maximale d'un titre (comme le schéma du serveur). */
+export const TITRE_MAX = 200;
+
+const SUFFIXE_COPIE = ' (copie)';
 
 export const NIVEAUX_EXERCICE = ['ecole', 'college', 'lycee'] as const;
 
@@ -124,7 +130,9 @@ export function formulaireDepuisExercice(
 ): FormulaireExercice {
 	const { configuration } = exercice;
 	return {
-		title: options.copie ? `${exercice.title} (copie)` : exercice.title,
+		title: options.copie
+			? `${exercice.title.slice(0, TITRE_MAX - SUFFIXE_COPIE.length)}${SUFFIXE_COPIE}`
+			: exercice.title,
 		instructions: exercice.instructions,
 		level: exercice.level,
 		is_public: options.copie ? false : exercice.is_public,
@@ -191,8 +199,13 @@ export function corpsDepuisFormulaire(f: FormulaireExercice): LectureFormulaire 
 	let blocsMax: number | null = null;
 	const max = f.blocsMax.trim();
 	if (max !== '') {
-		if (/^\d+$/.test(max)) blocsMax = Number(max);
-		else erreurs.push('Nombre de blocs au plus : écris un nombre entier (ou laisse vide).');
+		const nombre = /^\d+$/.test(max) ? Number(max) : NaN;
+		if (nombre >= 1 && nombre <= BLOCS_MAX_EXIGENCE) blocsMax = nombre;
+		else {
+			erreurs.push(
+				`Nombre de blocs au plus : écris un nombre entier entre 1 et ${BLOCS_MAX_EXIGENCE} (ou laisse vide).`
+			);
+		}
 	}
 
 	if (erreurs.length > 0) return { ok: false, erreurs };
@@ -208,7 +221,14 @@ export function corpsDepuisFormulaire(f: FormulaireExercice): LectureFormulaire 
 		}
 	});
 	if (!configuration.success) {
-		return { ok: false, erreurs: [...new Set(configuration.error.issues.map((i) => i.message))] };
+		// Chaque message dit où il porte (« Cas 2 : … ») : ceux de Zod seuls ne le disent pas
+		const messages = configuration.error.issues.map((issue) => {
+			const [champ, rang] = issue.path;
+			return champ === 'cas' && typeof rang === 'number'
+				? `Cas ${rang + 1} : ${issue.message}`
+				: issue.message;
+		});
+		return { ok: false, erreurs: [...new Set(messages)] };
 	}
 
 	return {

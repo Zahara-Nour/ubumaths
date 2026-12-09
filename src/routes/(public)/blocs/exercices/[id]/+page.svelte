@@ -22,6 +22,18 @@
 		return typeof valeur === 'object' && valeur !== null;
 	}
 
+	/** Forme du verdict, vérifiée avant l'affichage (réponse d'une autre version du serveur). */
+	function estVerdict(valeur: unknown): valeur is VerdictExercice {
+		if (!estObjet(valeur) || typeof valeur.reussi !== 'boolean') return false;
+		if (valeur.etape === 'programme' || valeur.etape === 'figes') {
+			return typeof valeur.message === 'string';
+		}
+		if (valeur.etape === 'exigences') {
+			return Array.isArray(valeur.messages) && valeur.messages.every((m) => typeof m === 'string');
+		}
+		return valeur.etape === 'cas' && Array.isArray(valeur.cas) && valeur.cas.every(estObjet);
+	}
+
 	async function verifier(programme: Record<string, unknown>): Promise<VerdictExercice> {
 		const reponse = await fetch(`/api/blockly-exercises/${exercice.id}/verifier`, {
 			method: 'POST',
@@ -35,10 +47,10 @@
 		}
 		if (reponse.status === 413) throw new Error('Ton programme est trop gros pour être vérifié.');
 		const lu: unknown = await reponse.json().catch(() => null);
-		if (!reponse.ok || !estObjet(lu) || !estObjet(lu.verdict)) {
+		if (!reponse.ok || !estObjet(lu) || !estVerdict(lu.verdict)) {
 			throw new Error('La vérification n’a pas pu se faire. Réessaie dans un moment.');
 		}
-		return lu.verdict as VerdictExercice;
+		return lu.verdict;
 	}
 </script>
 
@@ -64,12 +76,13 @@
 		</div>
 	</div>
 
-	{#key exercice.id}
+	<!-- Exercice modifié par le prof : nouvelle clé, l'élève repart du nouveau départ -->
+	{#key `${exercice.id}:${exercice.updated_at}`}
 		<ExerciceBlocsEleve
 			consigne={exercice.instructions}
 			configuration={exercice.configuration}
 			depart={exercice.starter}
-			cleSauvegarde={`chiphre:blocs:exercice:${exercice.id}`}
+			cleSauvegarde={`chiphre:blocs:exercice:${exercice.id}:${exercice.updated_at}`}
 			{verifier}
 		/>
 	{/key}

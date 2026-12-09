@@ -61,7 +61,16 @@ describe('ecrireValeur — la valeur réécrite pour le formulaire', () => {
 		'',
 		'vrai',
 		[1, 2.5, 'a', true],
-		[]
+		[],
+		// Revue PR 2c : liste d'un seul élément à virgule, séparateurs et espaces dans un texte
+		[2.5],
+		['bonjour, toi'],
+		['a,b'],
+		['a;b'],
+		[' a'],
+		' a',
+		'"cité"',
+		['"cité"', 'x']
 	];
 
 	it.each(VALEURS)('se relit à l’identique : %j', (valeur) => {

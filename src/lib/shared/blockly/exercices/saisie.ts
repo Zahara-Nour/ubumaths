@@ -9,8 +9,12 @@
  *   - texte : tel quel (`bonjour`), ou entre guillemets pour un texte qui se lirait autrement
  *     (`"4"`, `"vrai"`, `""`) ;
  *   - liste : entre crochets, éléments séparés par `;` (`[1; 2,5; chat]`), ou par `,` s'il n'y a
- *     aucun `;` (`[1, 2, 3.5]`, le point est alors le séparateur décimal) ; pas de liste dans une
- *     liste (le schéma de la configuration n'en accepte pas).
+ *     aucun `;` (`[1, 2, 3.5]`, le point est alors le séparateur décimal) ; un `;` final est
+ *     ignoré (`[2,5;]` : une liste d'un seul nombre) ; un élément entre guillemets garde ses `;`,
+ *     ses `,` et ses espaces ; pas de liste dans une liste (le schéma n'en accepte pas).
+ *
+ * `ecrireValeur` écrit toujours les listes avec `;` (et un `;` final pour un seul élément) :
+ * `lireValeur` relit exactement la valeur écrite.
  *
  * Sans dépendance à Blockly.
  */
@@ -44,13 +48,52 @@ const GUILLEMETS: readonly (readonly [string, string])[] = [
 // Fonctions — lecture
 // =============================================================================
 
+/**
+ * Contenu entre guillemets ; null si le texte n'est pas cité. Entre `"…"` (ce qu'écrit
+ * `ecrireValeur`), tel quel, espaces compris ; entre « … » et “…”, sans les espaces de la
+ * typographie française.
+ */
 function entreGuillemets(texte: string): string | null {
 	for (const [ouvrant, fermant] of GUILLEMETS) {
 		if (texte.length >= 2 && texte.startsWith(ouvrant) && texte.endsWith(fermant)) {
-			return texte.slice(ouvrant.length, texte.length - fermant.length).trim();
+			const contenu = texte.slice(ouvrant.length, texte.length - fermant.length);
+			return ouvrant === '"' ? contenu : contenu.trim();
 		}
 	}
 	return null;
+}
+
+/**
+ * Coupe l'intérieur d'une liste en éléments. Un élément qui commence par `"` va jusqu'au `"`
+ * suivi (espaces mis à part) du séparateur ou de la fin : ses `;`, `,` et guillemets intérieurs
+ * restent à lui. Un dernier morceau vide (séparateur final) est ignoré.
+ */
+function couper(dedans: string, separateur: string): string[] {
+	const morceaux: string[] = [];
+	let i = 0;
+	while (i <= dedans.length) {
+		while (i < dedans.length && dedans[i] === ' ') i++;
+		let fin = -1;
+		if (dedans[i] === '"') {
+			for (let j = i + 1; j < dedans.length; j++) {
+				if (dedans[j] !== '"') continue;
+				let k = j + 1;
+				while (k < dedans.length && dedans[k] === ' ') k++;
+				if (k === dedans.length || dedans[k] === separateur) {
+					fin = k;
+					break;
+				}
+			}
+		}
+		if (fin === -1) {
+			fin = dedans.indexOf(separateur, i);
+			if (fin === -1) fin = dedans.length;
+		}
+		morceaux.push(dedans.slice(i, fin));
+		i = fin + 1;
+	}
+	if (morceaux.length > 1 && morceaux.at(-1)?.trim() === '') morceaux.pop();
+	return morceaux;
 }
 
 function lireScalaire(brut: string): LectureScalaire {
@@ -80,7 +123,7 @@ export function lireValeur(brut: string): LectureValeur {
 		if (dedans === '') return { ok: true, valeur: [] };
 		const separateur = dedans.includes(';') ? ';' : ',';
 		const elements: Scalaire[] = [];
-		for (const morceau of dedans.split(separateur)) {
+		for (const morceau of couper(dedans, separateur)) {
 			const lu = lireScalaire(morceau);
 			if (!lu.ok) return lu;
 			elements.push(lu.valeur);
@@ -109,15 +152,22 @@ function ecrireNombre(n: number): string {
 function ecrireScalaire(valeur: Scalaire): string {
 	if (typeof valeur === 'number') return ecrireNombre(valeur);
 	if (typeof valeur === 'boolean') return valeur ? 'vrai' : 'faux';
-	// Texte qui se relirait autrement (nombre, vrai, crochet, guillemet, espaces au bord) : cité
+	// Texte qui se relirait autrement (nombre, vrai, crochet, guillemets, espaces au bord) ou qui
+	// porte un séparateur de liste : cité
 	const relu = lireScalaire(valeur);
-	const intact = relu.ok && relu.valeur === valeur && !valeur.includes(';');
+	const intact =
+		relu.ok && relu.valeur === valeur && !/[;,"]/.test(valeur) && entreGuillemets(valeur) === null;
 	return intact ? valeur : `"${valeur}"`;
 }
 
 /** Réécrit une valeur de départ pour le formulaire ; `lireValeur` la relit à l'identique. */
 export function ecrireValeur(valeur: ValeurDeDepart): string {
-	if (Array.isArray(valeur)) return `[${valeur.map(ecrireScalaire).join('; ')}]`;
+	if (Array.isArray(valeur)) {
+		if (valeur.length === 0) return '[]';
+		// Toujours `;` : un seul élément porte un `;` final (`[2,5;]`, sinon relu « 2 et 5 »)
+		const elements = valeur.map(ecrireScalaire).join('; ');
+		return valeur.length === 1 ? `[${elements};]` : `[${elements}]`;
+	}
 	return ecrireScalaire(valeur);
 }
 

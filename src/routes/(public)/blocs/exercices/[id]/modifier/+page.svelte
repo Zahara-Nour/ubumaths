@@ -13,8 +13,8 @@
 
 	let { data } = $props();
 
-	// svelte-ignore state_referenced_locally
-	const initial = formulaireDepuisExercice(data.exercice);
+	// Refait si l'exercice change ; le formulaire est remonté par le {#key}
+	const initial = $derived(formulaireDepuisExercice(data.exercice));
 
 	async function enregistrer(corps: CorpsExercice): Promise<void> {
 		const id = await envoyerExercice(`/api/blockly-exercises/${data.exercice.id}`, 'PUT', corps);
@@ -31,5 +31,11 @@
 		<BackLink href="/blocs/exercices/mes-exercices" label="Retour à mes exercices Blocs" />
 		<h1 class="text-2xl font-bold">Modifier « {data.exercice.title} »</h1>
 	</div>
-	<ExerciceBlocsFormulaire {initial} libelleEnregistrer="Enregistrer" onenregistrer={enregistrer} />
+	{#key data.exercice.id}
+		<ExerciceBlocsFormulaire
+			{initial}
+			libelleEnregistrer="Enregistrer"
+			onenregistrer={enregistrer}
+		/>
+	{/key}
 </div>

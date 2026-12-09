@@ -10,7 +10,8 @@
 -->
 <script lang="ts">
 	import type * as Blockly from 'blockly';
-	import { Plus, Trash2, Eye, Save, Lock, LockOpen } from '@lucide/svelte';
+	import * as BlocklyCore from 'blockly';
+	import { Plus, Trash2, Eye, Save, Lock, LockOpen, Copy } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
@@ -19,7 +20,7 @@
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import BlocsBacASable from './BlocsBacASable.svelte';
 	import ExerciceBlocsEleve from './ExerciceBlocsEleve.svelte';
-	import { figerTout } from './figer.ts';
+	import { figerTout, marquerFiges } from './figer.ts';
 	import { CAS_MAX, VARIABLES_DE_DEPART_MAX } from '#lib/shared/blockly/exercices/configuration.ts';
 	import {
 		BLOCS_PAR_NOM,
@@ -79,6 +80,7 @@
 	const solutionInitiale = initial.solution;
 
 	let espaceDepart = $state<Blockly.WorkspaceSvg | null>(null);
+	let espaceSolution = $state<Blockly.WorkspaceSvg | null>(null);
 
 	let prochaineCle = $state(1000);
 
@@ -114,6 +116,14 @@
 	// =============================================================================
 	// Fonctions
 	// =============================================================================
+
+	/** La solution repart du programme de départ (blocs figés compris, qu'elle doit garder). */
+	function partirDuDepart(): void {
+		if (!espaceSolution) return;
+		espaceSolution.clear();
+		BlocklyCore.serialization.workspaces.load($state.snapshot(f.starter), espaceSolution);
+		marquerFiges(espaceSolution);
+	}
 
 	function choisirNiveau(valeur: string): void {
 		const niveau = NIVEAUX_EXERCICE.find((n) => n === valeur);
@@ -276,8 +286,15 @@
 			recommencer={false}
 			classeHauteur="h-[55dvh] min-h-72"
 			valeursDeDepart={casLisibles[Number(casSolution)]?.valeurs}
+			bind:workspace={espaceSolution}
 			onprogramme={(etat) => (f.solution = etat)}
 		>
+			{#snippet actions()}
+				<Button variant="outline" onclick={partirDuDepart} disabled={!espaceSolution}>
+					<Copy class="size-4" aria-hidden="true" />
+					Partir du programme de départ
+				</Button>
+			{/snippet}
 			{#snippet enTete()}
 				{#if choixCasSolution.length > 1}
 					<MySelect

@@ -23,7 +23,10 @@ import {
 	type ExigencesExercice,
 	type ValeurDeDepart
 } from '#lib/shared/blockly/exercices/configuration.ts';
-import { NIVEAUX_EXERCICE } from '#lib/shared/blockly/exercices/formulaire.ts';
+import {
+	NIVEAUX_EXERCICE,
+	TITRE_MAX as TITRE_MAX_FORMULAIRE
+} from '#lib/shared/blockly/exercices/formulaire.ts';
 import type { Database } from '#lib/types/database.ts';
 import type { JsonRequis } from '#lib/types/database-helpers.ts';
 
@@ -83,7 +86,8 @@ export const CORPS_VERIFIER_MAX = PROGRAMME_OCTETS_MAX + 1_000;
 /** Corps d'une création ou modification : départ, solution, configuration. */
 export const CORPS_EXERCICE_MAX = 2 * PROGRAMME_OCTETS_MAX + CONFIGURATION_OCTETS_MAX + 30_000;
 
-export const TITRE_MAX = 200;
+/** Celle du formulaire (une seule valeur, partagée avec le navigateur). */
+export const TITRE_MAX = TITRE_MAX_FORMULAIRE;
 export const CONSIGNE_MAX = 10_000;
 export const LISTE_MAX = 100;
 

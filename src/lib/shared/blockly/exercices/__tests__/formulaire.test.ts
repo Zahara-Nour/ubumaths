@@ -81,8 +81,25 @@ describe('corpsDepuisFormulaire', () => {
 			'Cas 1 : donne un nom à la variable qui vaut « 3 ».',
 			'Cas 2, n : Pas de liste dans une liste.',
 			'Cas 2 : la variable n est donnée deux fois.',
-			'Nombre de blocs au plus : écris un nombre entier (ou laisse vide).'
+			'Nombre de blocs au plus : écris un nombre entier entre 1 et 500 (ou laisse vide).'
 		]);
+	});
+
+	it('« au plus 0 bloc » est refusé avec le nom du champ', () => {
+		const f = rempli();
+		f.blocsMax = '0';
+		const lu = corpsDepuisFormulaire(f);
+		expect(!lu.ok && lu.erreurs).toEqual([
+			'Nombre de blocs au plus : écris un nombre entier entre 1 et 500 (ou laisse vide).'
+		]);
+	});
+
+	it('copie d’un titre très long : reste sous la limite', () => {
+		const lu = corpsDepuisFormulaire({ ...rempli(), title: 'x'.repeat(200) });
+		if (!lu.ok) throw new Error('formulaire invalide');
+		expect(formulaireDepuisExercice(lu.corps, { copie: true }).title.length).toBeLessThanOrEqual(
+			200
+		);
 	});
 
 	it('reprend les règles de la configuration : au moins un cas visible', () => {

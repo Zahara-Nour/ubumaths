@@ -72,6 +72,9 @@
 	let erreurVerification = $state<string | null>(null);
 	let verification = $state(false);
 
+	/** Version du programme : un verdict revenu après une modification est ignoré. */
+	let version = 0;
+
 	// =============================================================================
 	// État dérivé
 	// =============================================================================
@@ -95,6 +98,7 @@
 
 	/** Le programme change : l'ancien verdict ne vaut plus. */
 	function handleProgramme(): void {
+		version += 1;
 		verdict = null;
 		erreurVerification = null;
 	}
@@ -105,13 +109,17 @@
 		erreurVerification = null;
 		verdict = null;
 		workspace.highlightBlock(null);
+		const versionVerifiee = version;
 		try {
 			const nouveau = await verifier(BlocklyCore.serialization.workspaces.save(workspace));
+			// Programme modifié pendant la vérification : ce verdict ne le concerne plus
+			if (versionVerifiee !== version) return;
 			verdict = nouveau;
 			const fautif =
 				nouveau.etape === 'cas' ? nouveau.cas.find((c) => c.blocId !== undefined)?.blocId : null;
 			if (fautif) workspace.highlightBlock(fautif);
 		} catch (e) {
+			if (versionVerifiee !== version) return;
 			erreurVerification = e instanceof Error ? e.message : 'Vérification impossible.';
 		} finally {
 			verification = false;

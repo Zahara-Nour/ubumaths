@@ -289,6 +289,16 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
   mes exercices, modifier + « Essayer », erreurs du formulaire, élève sans compte (départ seul →
   « Pas encore », programme juste → « Bravo : les 3 cas », figé retiré → message des figés,
   « Recommencer »), téléphone 390 px ; 0 erreur de console.
+- Revue `code-reviewer` (Sonnet) : ni fuite de la solution ni régression de `/blocs`. Corrigé :
+  **aller-retour de la saisie** (bloquant : `[2.5]` relu `[2, 5]`, `["a;b"]` coupé, espaces
+  perdus entre guillemets ; listes toujours écrites avec `;`, `;` final pour un élément,
+  éléments cités gardés entiers — tests vus rouges) ; « au plus 0 bloc » et messages de Zod
+  nommés par cas ; titre de copie sous 200 ; programme gardé par exercice ET par version
+  (`updated_at` dans la clé : un départ modifié par le prof repart à neuf) ; verdict revenu
+  après une modification ignoré ; formulaires remontés par `{#key}` ; total de « Mes exercices »
+  dit au-delà de 100 ; verdict de l'API vérifié avant affichage ; bouton « Partir du programme
+  de départ » pour la solution. Non changé : une dernière ligne attendue vide se perd à la
+  relecture, sans effet (la comparaison ignore les lignes vides de fin).
 - **Choix faits sans David** (à confirmer) : (1) `/blocs/exercices/[id]` exclu du plan du site,
   comme les exercices Python ; la liste y est. (2) Les valeurs posées dans les entrées d'un bloc
   figé (le « 3 » de « pour i de 1 à 3 ») restent modifiables par l'élève, règle de la 2a ; pour

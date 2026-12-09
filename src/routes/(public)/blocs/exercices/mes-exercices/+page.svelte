@@ -129,6 +129,11 @@
 				</li>
 			{/each}
 		</ul>
+		{#if data.total > data.exercices.length}
+			<p class="text-sm text-muted-foreground">
+				{data.exercices.length} exercices montrés sur {data.total} (les plus récemment modifiés).
+			</p>
+		{/if}
 	{/if}
 </div>
 
