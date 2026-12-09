@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 de l'étape 3 validée._
+_Mis à jour le 2026-12-09, findings de la PR 3a corrigés, PR à ouvrir._
 
-- **État** : étapes 1 et 2 finies (#3802, #3803, #3808, #3810, #3812) ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : PR 3a (base + API des affectations et essais, § 11, tout validé) dans le worktree `ubumaths-wt-blockly-affectation` · **En attente de David** : `deploy:prod` s'il veut les exercices Blocs en prod · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` ; trigger de maîtrise Python sans policy (ne pas recopier) · **Worktree / branche** : aucun
+- **État** : PR 3a (§ 12) + correctifs de la revue et de l'audit (commit `0e4b695957`, nouvelle migration `20261209195740` : totaux SECURITY INVOKER) sur `feat/blockly-affectation`, `origin/main` fusionné ; tests verts (RLS 21, routes 22, unitaires 8) ; code de 2b, 2c PAS en prod · **Prochaine action** : (audit du correctif fait, aucun bloquant) PR ouverte → `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, `db:migrate` (2 migrations du chantier ; `migration list --linked` avant), puis PR 3b (pages) · **En attente de David** : `deploy:prod` (rien d'autre) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; en 3b, `program` / `verdict` en texte, jamais `{@html}` ; deux plafonds si classe + nominal · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
 
 ## 1. Origine
 
@@ -377,3 +377,84 @@ historique de l'élève).
 élève, « Mon travail »), Q2 A (chaque « Vérifier » d'un exercice donné = un essai enregistré),
 Q3, Q4, Q5 (hors affectation rien d'enregistré), question d'accès telle quelle (admin : rien de
 neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
+
+## 12. PR 3a — affectations et essais, base et API (2026-12-09, branche `feat/blockly-affectation`)
+
+- Migration `20261209183516_blocs_affectations_essais.sql` : `blockly_exercise_assignments`
+  (classe OU élève, date limite, essais 1 à 100, une fois par classe ou par élève) et
+  `blockly_exercise_attempts` (programme, verdict reçu par l'élève, réussi, en retard, version
+  de l'exercice ; numéro unique par affectation et élève). Accès de § 11 : prof = `is_teacher()`
+  (l'admin exclu) ; élève : à son nom ou classe où il est actif ; essais écrits par le client
+  service seul (aucun droit d'écriture pour `authenticated`). Additive, rollback en tête.
+- **Récursion de policies** : la policy « l'élève lit l'exercice donné » relisait les
+  affectations, dont la policy d'écriture lit les exercices → `infinite recursion`. Prédicat
+  SECURITY DEFINER `is_blockly_exercise_assigned_to_me(exercise_id)` (auth.uid() seul, booléen),
+  ajouté à la liste blanche du garde-fou.
+- **Choix fait sans David** (à confirmer) : un exercice qui a des essais d'élèves ne se supprime
+  plus jamais, même après le retrait de toutes ses affectations (clé NO ACTION depuis les
+  essais) : le travail des élèves reste. Seul « donné » était tranché.
+- Mono-professeur : un seul compte `teacher` permis en base ; les tests écrivent « l'exercice
+  d'un autre » par le client service au nom de l'admin.
+- `src/lib/server/blockly-exercise-assignments.ts` ; routes `[id]/affectations` (GET, POST),
+  `[id]/affectations/[affectationId]` (DELETE), `[id]/essais` (GET, `?eleve=` pour le prof),
+  `[id]/resultats` (GET) ; `[id]/verifier` prend `affectationId` (élève seul, essais épuisés →
+  409 avant de vérifier) ; DELETE d'un exercice donné → 409.
+- Tests : `blocs-affectations-rls.test.ts` (19, vus rouges sans la migration : table absente),
+  `blocs-affectations-routes.test.ts` (17 ; gardes du plafond et du rôle cassées à la main → 6
+  rouges, puis remises), unitaires (5). Seed riche : tables classées `INVENTE`.
+- **Revue `code-reviewer` (opus), à corriger** (chacun avec un test vu rouge) :
+  1. plafond contourné : « Vérifier » SANS `affectationId` sur un exercice donné rend un verdict
+     sans essai → refuser (ou retrouver l'affectation côté serveur) quand l'exercice est donné
+     à l'élève ; test : épuisé puis POST sans `affectationId` → refusé, rien en base ;
+  2. `lireResultats` tronqué à 1 000 essais (`max_rows`) → agréger en base (count, bool_or,
+     max) ou paginer ;
+  3. `essaisFaits` calculé sur les 100 essais lus → `compterEssais` par affectation ;
+  4. CHECK 23514 (10 000 essais, verdict > 1 Mo) → 500 « panne » → statut clair ;
+  5. (perf, à surveiller) prédicat évalué par ligne de `blockly_exercises` ;
+  6. message Zod « pas les deux » aussi quand aucune cible ;
+  7. tests manquants : course (`Promise.all`, max 1 → un 200, un 409), branche `epuise` de
+     `enregistrerEssai`.
+- **Audit `security-auditor` (opus) : AUCUN bloquant** (grants et policies = § 11, vérifiées
+  aussi contre la prod en lecture). À corriger, en plus de la revue :
+  1. = point 1 de la revue (plafond contourné sans `affectationId`) ; reste après correction :
+     exercice public donné vérifié en anonyme (limité par adresse), à dire à David ;
+  2. **disque** : sans `max_attempts`, seul le CHECK 10 000 arrête (≈ 1,2 Go par élève et
+     affectation en 8 h) → plafond serveur par défaut (question posée à David : 200 ?) ;
+  3. test manquant : affectation À SON NOM sur un exercice NON public (actif et archivé), à voir
+     rouge sans la migration ;
+  4. faibles, sans effet aujourd'hui (mono-prof) : `is_class_teacher` à l'INSERT si un 2e prof ;
+     deux plafonds si classe + nominal (à signaler en 3b) ; en 3b, `program` / `verdict`
+     rendus en texte seulement, jamais `{@html}`.
+- **Questions posées à David le 2026-12-09** : (a) « Vérifier » sans `affectationId` sur un
+  exercice donné → l'essai est pris d'office sur son affectation (recommandé, = Q2) ou refusé ;
+  (b) plafond par défaut quand le prof ne fixe pas de nombre d'essais (recommandé : 200).
+- **Réponses de David (2026-12-09, « je valide »)** :
+  - (a) « Vérifier » sans `affectationId` sur un exercice donné à l'élève → l'essai est compté
+    d'office sur son affectation (l'affectation À SON NOM d'abord, sinon celle de sa classe) ;
+    plafond atteint → 409 « Tu as utilisé tes N essais » ;
+  - (b) plafond caché de **200** essais par élève et par affectation quand le prof n'en fixe pas
+    (message « Tu as utilisé tes 200 essais ») ;
+  - suppression : un exercice qui a des essais ne se supprime **jamais** (le retirer des classes
+    suffit ; « Archiver » éventuel plus tard, hors 3a).
+- **Correctifs (2026-12-09, commit `0e4b695957`)**, chacun avec son test vu rouge avant :
+  - « Vérifier » sans `affectationId` : `trouverAffectation` (sous la RLS de l'élève, rôle
+    `student` seulement), à son nom d'abord, sinon la plus ancienne de ses classes ; épuisé →
+    409 (test : 200 au lieu de 409 avant) ;
+  - plafond caché `ESSAIS_PLAFOND_CACHE` = 200 (`plafondEssais`), dans le pré-contrôle et dans
+    `enregistrerEssai` (test : 199 essais écrits, le 200ᵉ passe, le 201ᵉ → 409) ;
+  - résultats : fonction `blockly_exercise_attempt_totals` (SECURITY INVOKER, migration
+    `20261209195740`, aucun accès neuf) ; `statutEleve` prend les totaux ; `essaisFaits` par
+    `compterEssais` (test : 1 001 essais, rouge avant) ;
+  - 23514 → `trop_gros` → 413 ; message Zod « Choisis une classe ou un élève. » ;
+  - tests manquants ajoutés, déjà verts (pas de bug derrière) : course `Promise.all` (un 200, un
+    409), branche `epuise` d'`enregistrerEssai` ; affectation nominale sur exercice NON public
+    (actif et archivé) : vue rouge en retirant la branche « à son nom » du prédicat dans la pile
+    de test, puis fonction remise.
+  - Reste connu (dit par l'audit) : un exercice public donné reste vérifiable en anonyme (borné
+    par adresse), sans essai — voulu (Q5).
+- **Audit du correctif (opus, 2026-12-09) : aucun bloquant.** Test ajouté : la fonction de
+  totaux appelée directement (élève : ses totaux ; admin : rien ; anon : 42501). Questions pour
+  David (non tranchées, rien changé) : (1) un élève DÉCONNECTÉ vérifie sans limite un exercice
+  PUBLIC qu'on lui a donné (sans essai enregistré) ; (2) le plafond se compte par affectation :
+  donné à son nom ET à sa classe = deux quotas ; (3) faible : « Vérifier » connecté lit le
+  profil (une requête de plus ; compte sans profil → 403).

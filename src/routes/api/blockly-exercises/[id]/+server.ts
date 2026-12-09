@@ -7,7 +7,9 @@
  *          service APRÈS la lecture de l'exercice sous leur RLS, et pas l'identifiant de l'auteur.
  * PUT    : l'auteur remplace l'exercice et sa solution d'un coup ; refusé si la solution ne
  *          réussit pas ses cas.
- * DELETE : l'auteur le supprime (la solution part avec, ON DELETE CASCADE).
+ * DELETE : l'auteur le supprime (la solution part avec, ON DELETE CASCADE) ; refusé (409) tant
+ *          qu'il est donné, ou qu'il a des essais d'élèves (clés étrangères des affectations et
+ *          des essais, migration `20261209183516_blocs_affectations_essais.sql`).
  */
 import { error } from '@sveltejs/kit';
 
@@ -133,6 +135,12 @@ export const DELETE: RequestHandler = async ({ locals, params }) => {
 		.eq('id', exerciceId)
 		.eq('author_id', user.id)
 		.select('id');
+	if (erreur?.code === '23503') {
+		throw error(
+			409,
+			'Cet exercice a été donné à des élèves : retire-le d’abord des classes. S’ils ont déjà fait des essais, il reste pour garder leur travail.'
+		);
+	}
 	if (erreur) {
 		logger.error('Suppression d’un exercice Blocs impossible :', erreur);
 		throw error(500, 'Impossible de supprimer l’exercice');

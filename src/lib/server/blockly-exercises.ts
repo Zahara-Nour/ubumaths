@@ -131,7 +131,14 @@ export const exerciceBlocsSchema = z.object({
 
 export type ExerciceBlocsSaisi = z.infer<typeof exerciceBlocsSchema>;
 
-export const verifierSchema = z.object({ programme: programmeSchema });
+/**
+ * « Vérifier » : le programme, et sur un exercice donné l'affectation, pour que l'essai
+ * s'enregistre (journal `blockly-playground` § 11, Q2).
+ */
+export const verifierSchema = z.object({
+	programme: programmeSchema,
+	affectationId: z.uuid().optional()
+});
 
 export const listeSchema = z.object({
 	mine: z.enum(['true', 'false']).optional(),
