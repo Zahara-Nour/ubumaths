@@ -33,6 +33,7 @@ verifie: 2026-12-08
 > [chapitre-sections-spec](../archive/wip/chapitre-sections-spec.md),
 > [séries dans un chapitre](../archive/wip/series-de-questions-dans-un-chapitre-spec.md),
 > [cahier de texte, travaux multiples](../archive/wip/cahier-texte-travaux-multiples-progress.md),
+> [activités écrites dans le texte de la séance](../archive/wip/cahier-de-texte-progress.md),
 > [suivi du programme](../archive/wip/suivi-programme-progress.md),
 > [progression élève](../archive/wip/progression-eleve-progress.md)) et du chantier clos
 > [publication progressive](../wip/publication-progressive-progress.md).
@@ -564,6 +565,14 @@ travail à faire, `> [!cours]` reste une citation ordinaire. Un encadré
 ne porte rien d'autre que son texte : les points viennent des pastilles et des ressources citées
 (§ Couverture du programme). Les trois menus « Activités » (exercice, série, contrôle) ont été
 retirés en PR 6 : une activité s'écrit dans un encadré.
+
+Décisions de David (2026-12-08) qui fixent ce découpage : **cinq types, pas de type « Activité »**
+(une activité de découverte s'écrit dans un encadré Cours ou Exercices) ; un manuel se cite en
+texte libre ; l'évaluation n'est **jamais distribuée** (plusieurs sujets possibles, contre la
+triche) ; **on n'écarte jamais un point apporté par une ressource** (un point traité dans un
+exercice est vu) ; le chapitre se cite en tête de séance et sert de contexte aux suggestions. Le
+travail à faire reste hors du texte de la séance (échéances). Pas encore fait, voulu plus tard :
+**copier une séance vers une autre classe du même niveau**.
 
 **Sujets d'évaluation** (chantier cahier-de-texte, PR 5, décisions de David des 2026-12-08 et
 2026-12-09) : une fiche citée dans un encadré Évaluation est un **sujet**. À l'enregistrement,

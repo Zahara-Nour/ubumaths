@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3796._
+_Mis à jour le 2026-12-09, après #3796 — chantier clos, journal archivé._
 
-- **État** : PR 1 à 6 mergées (#3796 : menus « Activités » retirés, libellés du cahier). Découpage du chantier terminé. Code non déployé.
-- **Prochaine action** : versement de fin de chantier (commit doc direct sur `main`, décision N9) : le durable dans `docs/systeme/`, puis journal archivé.
-- **Plus tard** : après un `deploy:prod` qui livre #3796, PR destructive qui supprime `journal_entry_activities` (go de David, grep des usages collé ; reste lue par `deleteExercise`, `exercises.ts`).
-- **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition ; `db:a-jour` ne rejoue pas une migration modifiée.
-- **Worktree / branche** : aucun.
+- **État** : PR 1 à 6 mergées (#3779 → #3796). Durable versé dans `docs/systeme/cours-et-chapitres.md` (§ Séance et travaux à faire, § Couverture du programme, § Lien de partage du cahier), `ubumark.md`, `editeur-riche.md`, `questions.md`, `base-de-donnees.md`.
+- **Reste** : après un `deploy:prod` qui livre #3796, PR destructive qui supprime `journal_entry_activities` (go de David, grep des usages collé ; encore lue par `deleteExercise`). Plus tard : copier une séance vers une autre classe du même niveau (décision 12) ; réconcilier les séances au rattachement d'un contenu (`outils-manquants.md`).
+- **Pièges** : recopier une fonction SQL = sa DERNIÈRE définition ; `db:a-jour` ne rejoue pas une migration modifiée.
 
 ## Constat (2026-12-08)
 
