@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 6 revue, à pousser._
+_Mis à jour le 2026-12-09, après #3796._
 
-- **État** : PR 1 à 5 mergées. PR 6 (ménage) en cours, phase 0 validée (section PR 6). Code non déployé.
-- **Prochaine action** : PR 6 — revue faite et corrigée ; pousser, ouvrir la PR, `pnpm pr:merger` (section « PR 6 — réalisation »). Serveur de dev du worktree sur 5176 (l'arrêter par le port avant le retrait du worktree).
-- **Après la PR 6** : versement de fin de chantier (commit doc direct sur `main`) ; plus tard, après un `deploy:prod`, PR destructive qui supprime `journal_entry_activities` (go de David, grep des usages collé).
-- **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition ; `db:a-jour` ne rejoue pas une migration modifiée ; nouvelle page testée en intégration → motif dans `nightly-integration.yml`.
-- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-menage` · `feat/cahier-de-texte-menage`.
+- **État** : PR 1 à 6 mergées (#3796 : menus « Activités » retirés, libellés du cahier). Découpage du chantier terminé. Code non déployé.
+- **Prochaine action** : versement de fin de chantier (commit doc direct sur `main`, décision N9) : le durable dans `docs/systeme/`, puis journal archivé.
+- **Plus tard** : après un `deploy:prod` qui livre #3796, PR destructive qui supprime `journal_entry_activities` (go de David, grep des usages collé ; reste lue par `deleteExercise`, `exercises.ts`).
+- **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition ; `db:a-jour` ne rejoue pas une migration modifiée.
+- **Worktree / branche** : aucun.
 
 ## Constat (2026-12-08)
 
