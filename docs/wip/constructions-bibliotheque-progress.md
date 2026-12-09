@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3822._
+_Mis à jour le 2026-12-10, phase 0 du lot 2 proposée._
 
 - **État** : lot 1 publié en prod (#3820). PR d'affichage #3822 MERGÉE (sur `main`, **pas encore en prod** : attend un `deploy:prod` demandé par David) : `@repere` sur demande (§ 7) + barre latérale élargie à 96 px.
-- **Prochaine action** : lot 2 (gestes manquants : report de longueur, triangle par trois longueurs…, cf. § 2) — phase 0 à proposer à David avant de coder.
+- **Prochaine action** : lot 2, phase 0 proposée au § 8 (4 gestes, 13 pages, 3 PR) — **en attente de la réponse de David** aux 3 questions du § 8 ; rien de codé.
 - **Lot 2, défauts préexistants à y ranger** : prime « ′ » peu lisible, noms des droites coupés au bord droit, toile de 800 px qui dépasse à droite sur iPhone (`/constructions/[id]`).
 - **Publication** : une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
 - **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration ; `@repere` seulement au premier niveau du script.
@@ -213,3 +213,76 @@ Worktree `ubumaths-wt-constructions-bibliotheque-affichage`, branche
   (5, rouges sans le correctif : 2 sur 5).
 
 - Revue `code-reviewer` Opus : aucun finding bloquant ; `@repere` ignoré hors premier niveau → précisé dans la doc.
+
+## 8. Phase 0 du lot 2 — proposition (2026-12-10, à valider par David)
+
+### Ce que le moteur sait déjà (vérifié dans le code)
+
+- Le langage sait déjà **écrire** chaque objet du lot 2 : `segment(A, longueur=L, direction=B)`,
+  `point(A, longueur=L, direction=B)`, `cercle(O, rayon=r)`, `arc(O, rayon=r, debut=…, fin=…)`,
+  `intersection(c1, c2, k)`. Il ne sait pas les **animer avec le bon geste** : un segment de
+  longueur donnée se trace comme un segment quelconque (règle posée, aucune graduation lue), et le
+  lot 1 prend un écartement de compas par un « arc de 1° » (§ 6).
+- Le rapporteur ne s'anime que dans `bissectrice @mesure` ; aucun objet ne sait « une demi-droite
+  qui fait 50° avec [OA) ».
+
+### Gestes proposés : 4 chorégraphies, 1 forme neuve
+
+| Geste                         | Écriture dans le script                                   | Ce qu'on voit                                                                      |
+| ----------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| G1 Règle graduée              | `segment(A, longueur=5, direction=B) @mesure`             | règle posée, 0 en A ; crayon à la graduation 5 ; point, puis trait                 |
+| G2 Compas ouvert sur la règle | `cercle(O, rayon=3) @mesure` (et `arc(…) @mesure`)        | règle posée à part ; pointe sur 0, mine sur 3 ; compas piqué en O ; tracé          |
+| G3 Report au compas           | `point(A, longueur=distance(B, C), direction=D) @euclide` | compas pris sur [BC] ; piqué en A ; arc qui coupe [AD) ; point                     |
+| G4 Rapporteur                 | `demidroite(O, A, angle=50) @mesure` (**forme neuve**)    | rapporteur centré en O, 0 sur [OA) ; point à la graduation 50 ; demi-droite tracée |
+
+Le **triangle par trois longueurs** n'a pas besoin d'un geste à lui : [AB] par G1, deux arcs par G2,
+C à leur intersection. Idem pour l'isocèle.
+
+### Liste : 13 pages
+
+| Groupe            | Page (titre proposé)                                     | Niveau | Inv. | Gestes       |
+| ----------------- | -------------------------------------------------------- | ------ | ---- | ------------ |
+| Segment           | Segment de longueur donnée                               | CE1    | A1   | G1           |
+| Cercle            | Cercle de centre et de rayon donnés                      | CE2    | A3   | G2           |
+| Longueur          | Reporter une longueur au compas                          | CM1    | A6   | G3           |
+| Longueur          | Reporter les côtés d'un polygone bout à bout (périmètre) | CM2    | A7   | G3           |
+| Triangle          | Triangle rectangle (côtés de l'angle droit donnés)       | CM1    | B3   | G1 + équerre |
+| Triangle          | Triangle connaissant ses trois longueurs                 | 6e     | B4   | G1, G2       |
+| Triangle          | Triangle isocèle (base et côtés égaux donnés)            | 6e     | B6   | G1, G2       |
+| Angle             | Angle de mesure donnée au rapporteur                     | 6e     | C1   | G4           |
+| Symétrie axiale   | Symétrique d'un point à l'équerre                        | 6e     | F2   | équerre, G1  |
+| Triangle          | Triangle : un angle et les deux côtés qui l'encadrent    | 5e     | B7   | G1, G4       |
+| Triangle          | Triangle : un côté et les deux angles adjacents          | 5e     | B7   | G1, G4       |
+| Polygone régulier | Polygone régulier au rapporteur (angle 360°/n)           | 5e     | H5   | G2, G4       |
+| Rotation          | Image d'un point par une rotation                        | 3e     | F8   | G3, G4       |
+
+Hors lot 2 : F1 (symétrique sur quadrillage, demande un fond quadrillé, 4e geste de l'inventaire
+non retenu au § 2).
+
+### Découpage en PR
+
+1. **PR A, affichage** (défauts déjà vus) : toile du lecteur à la largeur de l'écran sur iPhone
+   (aujourd'hui 800 px fixes, `ConstructionPlayer.svelte:55`), noms de droites gardés dans la toile,
+   prime « ′ » lisible.
+2. **PR B, gestes** : G1 à G4 avec leurs tests (moteur seul, rien de neuf sur `/constructions`).
+3. **PR C, les 13 pages** : scripts, migration de contenu en brouillon, puis publication par
+   migration comme au lot 1.
+
+### Comportements
+
+- **Nominal** : sur `/constructions/[id]` de « Segment de longueur donnée », on voit la règle se
+  poser, son 0 sur A, le crayon aller à 5 et le trait se tracer ; la consigne dit « On place le 0 de
+  la règle sur A ; on marque la graduation 5 cm ».
+- **Limite** : longueur plus grande que la règle (15 cm), angle de 0° ou de plus de 180° → le
+  script s'arrête avec un message clair dans l'éditeur (jamais montré au visiteur : brouillon).
+  Longueur non entière (3,5 cm) : lue au millimètre.
+- **Erreur** : `@mesure` sur un segment sans `longueur=` → la voie ne s'applique pas, le segment
+  se trace comme aujourd'hui.
+
+### Questions ouvertes
+
+1. Les 13 pages : garder, retirer, ajouter ?
+2. Les pages du lot 1 qui « font semblant » (rectangle : « on pose la règle graduée » sans la
+   montrer ; carré : arc de 1° pour le compas) : les refaire avec G1 / G3 dans le lot 2 (nouvelle
+   migration, elles sont en prod), ou les laisser ?
+3. Forme neuve `demidroite(O, A, angle=50)` : d'accord pour l'ajouter au langage ?
