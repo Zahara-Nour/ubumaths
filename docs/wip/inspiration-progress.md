@@ -6,7 +6,7 @@ _Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-r
 
 - **État** : 9 propositions passées avec David. **5 retenues** : 4 livrée (chantier `lecture-facilitee`), **5 livrée** (chantier `memes-nombres`, #2922), **3 livrée** (chantier `diaporama-reglages`, #2936, #2984, #2988) ; restent 2, 10. **3 gardées pour plus tard** (7, 8, 9), **2 mises de côté** (1, 6).
 - **Prochaine action** : la 2 (multivue, même fichier `ClassroomSeries` que la 3), puis 10 (course de chevaux, gros chantier temps réel).
-- **En attente de David** : rien sur ce chantier.
+- **En attente de David** : avis sur la maquette de la course de chevaux (10), phase 0 validée le 2026-12-10.
 - **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`) : il n'existe aucun PDF de série.
 - **Worktree / branche** : aucun.
 
@@ -46,6 +46,17 @@ _Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-r
 - Chiphre a déjà du multijoueur en temps réel : le démineur en match (`src/lib/stores/multiplayer.svelte.ts`, un canal Supabase par match ; `docs/systeme/jeux-et-economie.md`, `docs/systeme/realtime.md`). Base possible.
 - Les questions viendraient d'une série (mêmes questions pour tous, cf. proposition 5).
 - Qui joue avec qui : jamais au-delà de l'école (frontière sociale, CLAUDE.md) ; en classe, lancée par le prof ?
+
+**Phase 0 validée par David le 2026-12-10** (session `course-chevaux`) :
+
+- **Lancée par le prof, en classe** : piste projetée au tableau, chaque élève répond sur son appareil (code ou QR).
+- **Chacun à son rythme** dans la série ; chaque bonne réponse = une foulée.
+- **Mauvaise réponse : le cavalier trébuche**, bloqué 2 à 3 s, puis question suivante.
+- **Course par équipes** (4 à 6 chevaux) : les bonnes réponses d'un membre font avancer le cheval de son écurie.
+- **Nom de course tiré au hasard** pour chaque élève, jamais son prénom au tableau.
+- **Aucune gidouille** (comme le démineur en match).
+- ⚠️ Nom à trouver : « Course aux nombres » est déjà une forme de série. Proposé : « Grand Prix de Phynances ». Sixième forme de série = complément de l'ADR 0037, à acter.
+- Avant tout code : **maquette complète** (tous les écrans, jouable, sans réseau), demandée par David.
 
 ### Gardées pour plus tard, sans priorité
 
