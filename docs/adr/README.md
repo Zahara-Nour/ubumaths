@@ -59,6 +59,7 @@ contourner en silence.
 | 0048 | [Calcul, mémoire, outils : trois étages](0048-calcul-memoire-outils-trois-etages.md)                                                     | 2026-12-01 |
 | 0049 | [La mémoire des objets connaît les six genres ; le calcul, trois calculateurs](0049-memoire-six-genres-calcul-trois-calculateurs.md)     | 2026-12-01 |
 | 0050 | [Versions d'une fiche (historique) et déclinaisons (travail différencié)](0050-versions-et-declinaisons-d-une-fiche.md)                  | 2026-12-03 |
+| 0051 | [Le Grand Prix de Phynances, sixième forme de série](0051-grand-prix-sixieme-forme-de-serie.md)                                          | 2026-12-10 |
 
 ## Écrire un ADR
 

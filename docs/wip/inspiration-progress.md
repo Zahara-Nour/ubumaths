@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-reglages` clos : #2936, #2984, #2988)._
+_Mis à jour le 2026-12-10 : phase 0 et maquette de la course de chevaux (10) validées, ADR 0051._
 
-- **État** : 9 propositions passées avec David. **5 retenues** : 4 livrée (chantier `lecture-facilitee`), **5 livrée** (chantier `memes-nombres`, #2922), **3 livrée** (chantier `diaporama-reglages`, #2936, #2984, #2988) ; restent 2, 10. **3 gardées pour plus tard** (7, 8, 9), **2 mises de côté** (1, 6).
-- **Prochaine action** : la 2 (multivue, même fichier `ClassroomSeries` que la 3), puis 10 (course de chevaux, gros chantier temps réel).
-- **En attente de David** : avis sur la maquette de la course de chevaux (10), phase 0 validée le 2026-12-10.
-- **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`) : il n'existe aucun PDF de série.
+- **État** : 5 retenues ; 4, 5, 3 livrées ; restent 2 et **10 (Grand Prix de Phynances, ADR 0051)**, phase 0 + maquette validées par David le 2026-12-10. 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
+- **Prochaine action** : 10 — poser à David les questions d'architecture (mécanisme temps réel, état de la course, où se vérifient les réponses : ADR 0001 vs 0015) et la question d'accès, avant tout SQL ; puis worktree `course-chevaux`. La 2 (multivue) reste à faire.
+- **En attente de David** : réponses aux questions d'architecture de la 10.
+- **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`) ; la maquette est un fichier HTML hors dépôt (lien ci-dessous), rien n'est codé.
 - **Worktree / branche** : aucun.
 
 ## Décisions de David (2026-11-18)
