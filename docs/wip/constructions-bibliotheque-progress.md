@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3815 (décisions de David du jour)._
+_Mis à jour le 2026-12-09, après #3820._
 
-- **État** : lot 1 PR 1 (#3813) et PR 2 (#3815) mergées ; les 25 constructions classiques sont en prod en BROUILLON (25 lignes, 0 publiée). Code du rangement en prod (version 0.138.0, 2026-12-09).
-- **Prochaine action (validée par David le 2026-12-09)** : une petite PR, worktree `ubumaths-wt-constructions-bibliotheque-affichage` : (a) cacher axes et grille sur `/constructions/[id]` (`showGrid={false}` dans `src/routes/(public)/constructions/[id]/+page.svelte`) ; (b) marge du libellé « Constructions » qui touche les bords de la barre latérale — voir d'abord si d'autres libellés longs ont le même défaut, corriger tous en une fois, sans renommer. Vérifier à l'écran ordi + iPhone (`pnpm voir`).
-- **Côté David** : dépublier les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; relire et publier les 25 brouillons niveau par niveau (6e d'abord), puis seulement dépublier les 4 anciennes de géométrie réécrites (§ 2) ; « Segment avec marque » à la sortie du lot 1.
+- **État** : lot 1 livré et PUBLIÉ en prod (0.138.0 + migration `20261209211248`, #3820) : les 25 constructions classiques sont publiées, vues sans compte sur chiph.re/constructions ; « Symétrie axiale au compas » et « Segment avec marque » dépubliées ; les 3 en erreur supprimées par David. Restent publiées 3 anciennes (parallélogramme par ses diagonales, partage en trois, axes de symétrie et carré) jusqu'à leur réécriture (lot 2/3).
+- **Prochaine action (validée par David le 2026-12-09)** : une petite PR, worktree `ubumaths-wt-constructions-bibliotheque-affichage` : (a) cacher axes et grille sur `/constructions/[id]` (`showGrid={false}` dans `src/routes/(public)/constructions/[id]/+page.svelte`) ; (b) marge du libellé « Constructions » qui touche les bords de la barre latérale — voir d'abord si d'autres libellés longs ont le même défaut, corriger tous en une fois, sans renommer. Vérifier à l'écran ordi + iPhone (`pnpm voir`). Puis lot 2.
 - **Lot 2 (gestes manquants)** : y ranger aussi deux défauts préexistants du moteur vus à l'écran — prime « ′ » peu lisible dans la police de la toile, noms des droites coupés au bord droit.
+- **Publication** : David ne veut pas publier à la main ; une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
 - **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration (celle-ci ignore les conflits).
 - **Worktree / branche** : aucun (worktree du lot 1 retiré, sondes effacées).
 
