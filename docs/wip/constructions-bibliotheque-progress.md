@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR A (affichage) revue et corrigée, PR en cours d'ouverture._
+_Mis à jour le 2026-12-10, après #3825._
 
-- **État** : lot 2 validé (§ 8, décisions en bas). PR A (§ 9) : revue `code-reviewer` faite, ses 4 points retenus corrigés, poussée sur `fix/constructions-affichage-iphone` ; PR à merger par `pnpm pr:merger`. #3822 sur `main`, pas encore en prod (attend un `deploy:prod` demandé par David).
-- **Prochaine action** : si la PR A n'est pas MERGED, `pnpm pr:merger <n>` ; puis PR B (4 gestes) et PR C (13 pages + reprise du carré, du rectangle et des pages à « arc de 1° »).
-- **En attente de David** : rien pour la PR A.
+- **État** : lot 2 validé (§ 8, décisions en bas). PR A (affichage, § 9) mergée : #3825. #3822 et #3825 sur `main`, pas encore en prod (attendent un `deploy:prod` demandé par David).
+- **Prochaine action** : PR B (4 gestes, § 8) dans un worktree neuf `ubumaths-wt-constructions-bibliotheque-gestes`, puis PR C (13 pages + reprise du carré, du rectangle et des pages à « arc de 1° »).
+- **En attente de David** : rien.
 - **Pièges en cours** : la toile se remonte quand le ratio change (GeometryCanvas lit son échelle au montage) ; le navigateur des tests est étroit → toile réduite dans les tests du lecteur (mesurer en unités, pas en pixels). Retoucher un script déjà en prod = NOUVELLE migration.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-affichage2` · `fix/constructions-affichage-iphone` (retiré par `pr:merger` au merge) · serveur de dev arrêté.
+- **Worktree / branche** : aucun (celui de la PR A retiré au merge).
 
 ## 1. Origine
 
