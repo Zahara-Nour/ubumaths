@@ -112,10 +112,12 @@
 	let visibleItems = $derived(navItemsForRole(sidebarItems, profile?.role ?? null));
 	// Mêmes groupes que la barre latérale, un trait entre deux groupes
 	let groups = $derived(groupNavItems(visibleItems));
+	// Adresses surlignables du menu : le lien le plus précis l'emporte (« Exercices Blocs »)
+	let liensActifs = $derived(groups.flat().map((item) => item.activeHref ?? item.href));
 
 	// Lien surligné : même règle que la barre latérale (écart V75)
 	function isActive(href: string): boolean {
-		return isNavItemActive(href, page.url.pathname);
+		return isNavItemActive(href, page.url.pathname, liensActifs);
 	}
 
 	// Mobile menu state

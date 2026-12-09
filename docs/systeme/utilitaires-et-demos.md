@@ -177,7 +177,7 @@ sont de vraies pages.
 - `/aide-ecriture/cercle-trigo` — Servie à : prof (`/aide-ecriture`) · Liens entrants : `/aide-ecriture`, `/aide-ecriture/blocs` · Contenu : Fiche du bloc `trig` (cercle trigonométrique) du catalogue des blocs, à son adresse d'origine · Statut : Aide à l'écriture
 - `/aide-ecriture/blocs` — Servie à : prof (`/aide-ecriture`) · Liens entrants : `/aide-ecriture` · Contenu : Catalogue des blocs spéciaux d'ubumark : une carte par bloc (`BLOCK_CATALOG`) · Statut : Aide à l'écriture
 - `/aide-ecriture/blocs/<bloc>` — Servie à : prof (`/aide-ecriture`) · Liens entrants : `/aide-ecriture/blocs` · Contenu : Fiche d'un bloc : réglages, exemples à copier, erreurs fréquentes, zone « Essayer » · Statut : Aide à l'écriture
-- `/dev/cadres` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Cadres arrondis autour d'une formule : `\htmlStyle` (`colorLatex`) contre `\enclose{roundedbox}` · Statut : Mise au point, gardée
+- `/dev/cadres` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Cadres autour d'une formule : `\htmlStyle` (`colorLatex`) contre `\bbox` et `\enclose{roundedbox}`, puis le bloc aligné de la correction d'une réponse fausse · Statut : Mise au point, gardée
 - `/dev/banc-trace` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Banc des courbes difficiles : notre tracé en direct à côté des captures du simulateur NumWorks, même fenêtre (voir [grapheur.md](grapheur.md#banc-des-courbes-difficiles)) · Statut : Mise au point, gardée
 - `/dev/polices` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Bascule des polices de formules KaTeX ↔ Shantell ↔ Luciole Math (`mathlive-fonts.ts`) · Statut : Mise au point, gardée
 - `/dev/polices/luciole` — Servie à : admin (`/dev`) · Liens entrants : `/dev`, `/dev/polices` · Contenu : Essai « Lecture facilitée » : consignes en Luciole, formules en Luciole Math (écran en MathML, PDF Typst) · Statut : **Chantier vivant**
@@ -344,7 +344,10 @@ trigo garde son adresse (`href` de la fiche) et n'a pas de double sous `/blocs` 
   Luciole en CC-BY 4.0 (version 2.001 non vérifiée le 2026-12-08), Luciole-Math 0.76 en SIL OFL 1.1), `.ttf`/`.otf` pour Typst, `.woff2`
   pour l'écran.
 - **`/dev/cadres`** (ex-`/test-cadres`) : garde la trace du choix `\htmlStyle` pour le cadre des solutions
-  (`\bbox` perd sa bordure en MathLive 0.111.1 — version alors mesurée ; le dépôt est en 0.111.4, non remesuré —, `roundedbox` est décalé).
+  (`roundedbox` est décalé, correctif en amont arnog/mathlive#3108 non fusionné). Remesuré en 0.111.4
+  le 2026-12-09 : `\htmlStyle` perd `display:inline-block` (refusé par MathLive), son cadre a la hauteur
+  de la police et une fraction ou une racine en déborde, dans le bloc aligné comme ailleurs ; `\bbox[3px,
+border: 1px solid …]` (virgule, pas de `;`) garde sa bordure et entoure toute la formule, coins carrés.
 
 ### Pièges
 

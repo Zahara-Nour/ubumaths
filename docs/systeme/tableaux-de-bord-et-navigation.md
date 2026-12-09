@@ -68,7 +68,7 @@ Couleur de fond selon le rôle du profil (élève, prof, admin).
 - **Prof** : accueil, Classes, Mes cours, Cahier de textes, Programme, Avancement, Mes contenus (dont
   l'onglet Dictionnaire, écart D43),
   Aide à l'écriture (`/aide-ecriture`, espace réservé au prof : jamais chez l'élève ni l'admin), Recherche, observations, export des compétences, Séries, Contrôles en ligne, Mes exercices
-  Python, Figures (figures géométriques stockées), Récompenses (`/dashboard/teacher/gamification`, badge : demandes de cartes VIP en attente), Modération, Messages (pastille : messages non lus), amis, Chat,
+  Python, Mes exercices Blocs (`/blocs/exercices/mes-exercices`), Figures (figures géométriques stockées), Récompenses (`/dashboard/teacher/gamification`, badge : demandes de cartes VIP en attente), Modération, Messages (pastille : messages non lus), amis, Chat,
   Administration. Ce dernier lien renvoie un prof non élevé vers l'écran d'élévation
   (`dashboard/admin/+layout.server.ts`).
 - **Admin** : accueil, Administration et ses pages (écoles, cours particuliers, utilisateurs, classes, questions,

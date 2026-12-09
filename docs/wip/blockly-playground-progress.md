@@ -2,11 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3810._
+_Mis à jour le 2026-12-09, phase 0 de l'étape 3 posée._
 
-- **État** : étape 2 ; 2a (#3808) et 2b (#3810 : tables, fonction `save_blockly_exercise`, API) mergées ; **migration `20261209152903` appliquée en prod** (policies et droits relus après coup) ; code de 2b PAS en prod (pas de `deploy:prod`) · **Prochaine action** : PR 2c dans un worktree neuf (`ubumaths-wt-blockly-exercices-pages`) : formulaire du prof (blocs figés, cas, exigences, « Essayer »), page de l'exercice (Lancer avec les valeurs d'un cas visible, Vérifier, Recommencer, programme gardé par exercice), liste des exercices publics, entrée de menu · **En attente de David** : 4 choix faits sans lui en 2b (§ 9) — admin exclu des solutions et de l'écriture ; niveau `ecole`/`college`/`lycee` ; console « pleine » à 100 000 caractères sur la page « Blocs » ; cas cachés devinables par essais (limite assumée) · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` (seul le build le voit) ; table neuve → la classer dans `scripts/db-seed-riche/regles.ts` et le filtre `paths` de `nightly-integration.yml` ; un seul compte prof dans les tests d'intégration ; imports `#lib` avec `.ts` · **Worktree / branche** : aucun
-
----
+- **État** : étapes 1 et 2 finies (#3802, #3803, #3808, #3810, #3812) ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : réponses de David à la phase 0 de l'étape 3 (§ 11 : Q1 à Q5, question d'accès, découpage), puis worktree `ubumaths-wt-blockly-affectation` et PR 3a — rien à coder avant · **En attente de David** : § 11 ; `deploy:prod` s'il veut les exercices Blocs en prod · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` ; trigger de maîtrise Python sans policy (ne pas recopier) · **Worktree / branche** : aucun
 
 ## 1. Origine
 
@@ -88,6 +86,11 @@ Doc : [blockly.md](../systeme/blockly.md).
   - **Erreurs** (message en français, bloc fautif surligné) : division par zéro ; variable
     utilisée avant d'avoir une valeur ; élément hors de la liste ; texte + nombre ; entrée vide là
     où il faut une valeur.
+- **2026-12-09 — Choix de 2b et 2c validés** (David, « je valide », après #3812) : admin exclu
+  des solutions et de l'écriture des exercices Blocs ; niveaux `ecole` / `college` / `lycee` ;
+  console « pleine » à 100 000 caractères ; cas cachés devinables par essais (limite assumée) ;
+  page d'un exercice hors du plan du site (la liste y est) ; valeurs posées dans les entrées
+  d'un bloc figé laissées à l'élève (pour en figer une : un vrai bloc nombre, figé).
 - **2026-12-09 — Moteur neuf pour « Blocs »** (David, B) : un interpréteur à part
   (`src/lib/shared/blockly/programme/`), valeurs typées (nombre, texte, liste, vrai / faux),
   règles strictes (variable sans valeur, entrée vide → erreur). Réutilise la lecture
@@ -271,3 +274,101 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
 - Mergée le 2026-12-09 (#3810) ; `db:migrate` fait le jour même (seule migration en attente),
   policies et droits relus en prod (anon : lecture de `blockly_exercises` seulement ; fonction
   SECURITY INVOKER, refusée à anon).
+
+## 10. PR 2c — pages (2026-12-09, branche `feat/blockly-exercices-pages`)
+
+- Pages : `/blocs/exercices` (liste publique, filtre par niveau, menu, plan du site),
+  `/blocs/exercices/[id]` (page élève), `/mes-exercices`, `/nouveau` (`?copie=`),
+  `/[id]/modifier` ; `load` par l'API (`blockly-exercises-pages.ts`), aucune lecture nouvelle.
+- `BlocsBacASable` généralisé (départ, clé par exercice, valeurs de départ, figer, emplacements) ;
+  `/blocs` inchangée (6 tests de la page verts). `figer.ts` : menu « Figer ce bloc », « Tout
+  figer », contour en pointillés.
+- Saisie du prof : `saisie.ts` (`4`, `2,5`, `vrai`, `"4"`, `[1; 2]`), `formulaire.ts` (erreurs
+  nommées par cas) ; « Essayer » vérifie dans le navigateur (le prof a la solution).
+- Menu : « Exercices Blocs » ; `isNavItemActive` : le lien le plus précis l'emporte (sinon
+  « Blocs » aussi surligné sous `/blocs/exercices`). Tableau de bord du prof : « Mes exercices
+  Blocs ».
+- Bug trouvé à l'écran : la lecture du programme gardé utilisait la clé de la page « Blocs »
+  (programme d'exercice jamais repris) ; test vu rouge avec le bug remis.
+- Vu à l'écran (Playwright, serveur du worktree, compte prof fictif) : création par l'API, liste,
+  mes exercices, modifier + « Essayer », erreurs du formulaire, élève sans compte (départ seul →
+  « Pas encore », programme juste → « Bravo : les 3 cas », figé retiré → message des figés,
+  « Recommencer »), téléphone 390 px ; 0 erreur de console.
+- Revue `code-reviewer` (Sonnet) : ni fuite de la solution ni régression de `/blocs`. Corrigé :
+  **aller-retour de la saisie** (bloquant : `[2.5]` relu `[2, 5]`, `["a;b"]` coupé, espaces
+  perdus entre guillemets ; listes toujours écrites avec `;`, `;` final pour un élément,
+  éléments cités gardés entiers — tests vus rouges) ; « au plus 0 bloc » et messages de Zod
+  nommés par cas ; titre de copie sous 200 ; programme gardé par exercice ET par version
+  (`updated_at` dans la clé : un départ modifié par le prof repart à neuf) ; verdict revenu
+  après une modification ignoré ; formulaires remontés par `{#key}` ; total de « Mes exercices »
+  dit au-delà de 100 ; verdict de l'API vérifié avant affichage ; bouton « Partir du programme
+  de départ » pour la solution. Non changé : une dernière ligne attendue vide se perd à la
+  relecture, sans effet (la comparaison ignore les lignes vides de fin).
+- **Choix faits sans David** (à confirmer) : (1) `/blocs/exercices/[id]` exclu du plan du site,
+  comme les exercices Python ; la liste y est. (2) Les valeurs posées dans les entrées d'un bloc
+  figé (le « 3 » de « pour i de 1 à 3 ») restent modifiables par l'élève, règle de la 2a ; pour
+  les figer, le prof y pose un vrai bloc nombre et le fige.
+- Mergée le 2026-12-09 (#3812) ; CI rouge deux fois après l'ouverture : `svelte/no-unused-props`
+  (`mode` jamais lu), tests de `Sidebar` qui figent le menu.
+
+## 11. Étape 3 — phase 0 : affectation, tentatives, résultats (posée à David le 2026-12-09)
+
+Modèle : les exercices Python (`python_exercise_assignments`, `…_submissions`, `…_mastery`,
+`student-inbox.ts`). Différence voulue : le verdict des Blocs est rendu **par le serveur**
+(étape 2, Q3), donc l'élève ne peut pas écrire lui-même un verdict ; Python, lui, enregistre le
+verdict du navigateur. Constat en passant : en Python, aucune soumission n'a jamais pu
+s'enregistrer en prod (trigger de maîtrise sans policy, cf. migration `20260912170000`).
+
+**Questions**
+
+- **Q1 — Comment le prof donne l'exercice ?** (A, recommandé) Comme Python : bouton « Donner »
+  sur l'exercice, à une classe ou à un élève, date limite et nombre d'essais facultatifs ;
+  l'élève le trouve dans « Mon travail ». (B) Comme contenu d'un chapitre de « Mon cours »
+  (ADR 0005). (C) Les deux. A d'abord, B plus tard si besoin.
+- **Q2 — Qu'est-ce qu'un essai ?** (A, recommandé) Sur un exercice donné, **chaque « Vérifier »
+  est un essai enregistré** (programme + verdict) ; un seul bouton, « Lancer » reste libre et
+  n'enregistre rien. Le nombre d'essais, s'il est fixé, freine aussi la devinette des cas cachés.
+  (B) Comme Python : « Vérifier » libre, rien d'enregistré ; « Rendre » consomme un essai.
+  Défaut de B : on vérifie jusqu'au vert, puis on rend → tout le monde réussit au premier rendu.
+- **Q3 — Ce que voit le prof** (recommandé) : par exercice donné, un tableau des élèves : Réussi /
+  Pas encore / Pas commencé, nombre d'essais, date du dernier ; clic → les programmes de l'élève
+  (lecture seule, dans l'éditeur) et leur verdict, cas cachés compris (le prof a la solution).
+- **Q4 — Ce que garde l'élève** (recommandé) : la liste de ses essais (verdict, date) et
+  « Reprendre ce programme » (utile sur un autre appareil) ; « Réussi » acquis pour de bon.
+- **Q5 — Hors affectation** : élève connecté sur un exercice public qu'on ne lui a pas donné →
+  **rien d'enregistré** (déjà tranché à l'étape 1, Q3 ; à confirmer).
+
+**Question d'accès — qui pourra lire quoi, qu'il ne pouvait pas lire avant ?**
+
+- **Le prof** : les programmes et verdicts de **ses** élèves sur les exercices Blocs (comme
+  `is_my_student` pour Python). Neuf : personne ne les lisait.
+- **L'élève** : ses affectations (sa classe active, ou à son nom) et ses propres essais. Et un
+  exercice **non public** qu'on lui a donné : titre, consigne, programme de départ — **jamais**
+  la solution ni les cas cachés. Neuf : aujourd'hui seul l'auteur lit un exercice non public.
+- **Élève archivé** (sorti de la classe) : ne voit plus ce qui a été donné à la classe, garde
+  ce qui est à son nom et relit ses propres essais (règle de `20260912170000`).
+- **L'admin** : rien de neuf (recommandé, comme pour les solutions en 2b).
+- **Écriture** : un essai est écrit **par le serveur seul**, après sa vérification ; l'élève ne
+  peut ni écrire, ni modifier, ni effacer un essai.
+
+**Comportements (si A partout)**
+
+- **Nominal, prof** : « Donner » (classe ou élève, date limite, nombre d'essais) ; liste des
+  affectations de l'exercice, « Retirer » ; page « Résultats » (Q3) ; depuis « Mes exercices
+  Blocs », lien « Résultats » sur un exercice donné.
+- **Nominal, élève** : l'exercice dans « Mon travail » (à faire / fait, date limite) ; page de
+  l'exercice : « Lancer », « Vérifier » (= un essai, « Essai 2 sur 5 »), historique, « Reprendre
+  ce programme », badge « Réussi ».
+- **Limites** : plus d'essais → « Vérifier » grisé, « Tu as utilisé tes 5 essais », le dernier
+  verdict reste ; date limite passée → essais encore permis, marqués « en retard » (comme Python) ;
+  « Vérifier » toujours borné en fréquence ; un exercice donné **ne se supprime pas** (« Retire-le
+  d'abord des classes ») ; retirer une affectation **garde** les essais (l'élève garde son travail,
+  ADR 0005) ; modifier un exercice déjà donné → avertissement, les anciens essais gardent leur
+  verdict d'alors.
+- **Erreurs** : élève à qui l'exercice n'est pas donné → rien d'enregistré (Q5) ; affectation à
+  un élève qui n'est pas dans mes classes → refusé ; essai sur une affectation d'une autre classe
+  → refusé.
+
+**Découpage proposé** : (3a) base + API (affectations, essais écrits par le serveur, RLS,
+intégration, `code-reviewer` + `security-auditor`) ; (3b) pages (Donner, Mon travail, Résultats,
+historique de l'élève).

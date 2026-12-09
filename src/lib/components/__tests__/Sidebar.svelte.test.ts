@@ -23,6 +23,7 @@ describe('Sidebar (Outils libres)', () => {
 				'Automaths',
 				'Jeux',
 				'Blocs',
+				'Exercices Blocs',
 				'Calculatrice',
 				'Atelier',
 				'Chiffrement',
@@ -131,12 +132,12 @@ describe('Sidebar (Outils libres)', () => {
 	});
 
 	describe('groupes séparés par un trait', () => {
-		// Accueil | Automaths, Jeux | Blocs | outils | Shtam, Zygomatics : 4 traits pour le visiteur
+		// Accueil | Automaths, Jeux | Blocs, Exercices Blocs | outils | Shtam, Zygomatics : 4 traits pour le visiteur
 		it('met un trait entre deux groupes, jamais en tête ni en double', async () => {
 			const { container } = await render(Sidebar, { profile: null });
 			const nav = container.querySelector('nav')!;
 			const kinds = [...nav.children].map((el) => (el.tagName === 'HR' ? '|' : 'a'));
-			expect(kinds.join('')).toBe('a|aa|a|aaaaa|aa');
+			expect(kinds.join('')).toBe('a|aa|aa|aaaaa|aa');
 		});
 
 		it('pour le prof, Python rejoint Blocs et Whiteboard ferme les outils', async () => {
@@ -153,6 +154,7 @@ describe('Sidebar (Outils libres)', () => {
 				'|',
 				'Python',
 				'Blocs',
+				'Exercices Blocs',
 				'|',
 				'Calculatrice',
 				'Atelier',

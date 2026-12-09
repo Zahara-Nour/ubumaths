@@ -55,7 +55,7 @@ _Vérifié le 2026-12-08._
   thème, plein écran ;
 - sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`), en groupes séparés par
   un trait (`section` de chaque lien, `groupNavItems`) : Accueil | Automaths, Jeux | Python (élève,
-  prof), Blocs | Calculatrice, Atelier, Chiffrement, Constructions, Glossaire, Whiteboard (prof) |
+  prof), Blocs, Exercices Blocs | Calculatrice, Atelier, Chiffrement, Constructions, Glossaire, Whiteboard (prof) |
   Shtam, Zygomatics. Libellés sur une ligne, survol sans agrandissement de l'icône. Sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
   si elle débordait, le cadre `overflow-hidden` qui la porte défilerait tout seul au focus d'un
   champ et la page resterait décalée (V228) ;
@@ -148,7 +148,9 @@ Les liens publics vivent dans une seule liste, `#lib/navigation/public-nav-items
 (barre, grand écran) et le tiroir mobile de `Header` la lisent toutes les deux. Un lien s'ajoute
 là, jamais dans un des deux composants. Le lien surligné suit la même règle des deux côtés,
 `isNavItemActive` du même fichier : l'adresse du lien, ou une adresse qui commence par elle + `/`
-(un article du Shtam surligne « Le Shtam ») ; « Accueil » seulement sur `/`. Les liens réservés
+(un article du Shtam surligne « Le Shtam ») ; « Accueil » seulement sur `/`. Quand un lien plus
+précis de la même liste correspond aussi, lui seul est surligné (`autres`, les adresses du menu :
+sous `/blocs/exercices`, « Exercices Blocs » et pas « Blocs »). Les liens réservés
 (`roles`) et l'adresse propre à un rôle (`hrefByRole` : « Automaths » mène le prof et l'admin au
 catalogue, l'élève et le visiteur au travail libre) passent par `navItemsForRole`. « Calculatrice » (`/calculatrice`) est ouverte à tous, comme l'Atelier.
 
