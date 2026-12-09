@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-09, après #3816._
 
-- **État** : décisions 1 à 6 de la phase 0 toutes livrées et mergées : PR A #3811 (décisions 1, 2), PR B #3814 (3, 4, 5), PR C #3816 (6, cadre de la solution mesuré, V279 clos). Rien de déployé.
-- **Prochaine action** : clôture du chantier si David la valide (versement du durable dans `docs/systeme/`, déjà fait pour le cadre mesuré dans `ubumark.md` et `questions.md`, puis archivage de ce journal).
-- **En attente de David** : go pour la clôture ; mise en prod (`pnpm deploy:prod`) à sa demande seulement.
+- **État** : **chantier CLOS le 2026-12-09** (journal archivé). Décisions 1 à 6 de la phase 0 toutes livrées et mergées : PR A #3811 (décisions 1, 2), PR B #3814 (3, 4, 5), PR C #3816 (6, cadre de la solution mesuré, V279 clos). Rien de déployé.
+- **Prochaine action** : aucune. Durable dans `docs/systeme/questions.md` (panier, lignes à 0, lenteur, champ de réponse), `evaluations.md` (plein écran), `ubumark.md` (cadre mesuré).
+- **En attente de David** : mise en prod (`pnpm deploy:prod`) à sa demande seulement.
 - **Pièges en cours** : cadre mesuré à revoir si arnog/mathlive#3108 (`\enclose{roundedbox}` à la taille du contenu) est publiée ; règle `:host` sans `!important` battue par `* { padding: 0 }` de la page.
 - **Worktree / branche** : aucun.
 
