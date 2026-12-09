@@ -26,6 +26,7 @@ describe('Sidebar (Outils libres)', () => {
 				'Calculatrice',
 				'Atelier',
 				'Chiffrement',
+				'Constructions',
 				'Glossaire',
 				'Shtam',
 				'Zygomatics'
@@ -135,7 +136,7 @@ describe('Sidebar (Outils libres)', () => {
 			const { container } = await render(Sidebar, { profile: null });
 			const nav = container.querySelector('nav')!;
 			const kinds = [...nav.children].map((el) => (el.tagName === 'HR' ? '|' : 'a'));
-			expect(kinds.join('')).toBe('a|aa|a|aaaa|aa');
+			expect(kinds.join('')).toBe('a|aa|a|aaaaa|aa');
 		});
 
 		it('pour le prof, Python rejoint Blocs et Whiteboard ferme les outils', async () => {
@@ -156,6 +157,7 @@ describe('Sidebar (Outils libres)', () => {
 				'Calculatrice',
 				'Atelier',
 				'Chiffrement',
+				'Constructions',
 				'Glossaire',
 				'Whiteboard',
 				'|',

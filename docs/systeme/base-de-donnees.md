@@ -90,7 +90,9 @@ visibles du dictionnaire (`dictionary_entries`, glossaire public) ; les tables d
 (`minesweeper_achievements`, `minesweeper_reference_times`, `minesweeper_tournament_3bv_reference`) ;
 `parody_evaluations` et leurs `resource_tags`, `tags`, `schools`, `riddle_of_the_day`, les
 `geometry_figures` publiques (ADR 0027, sans leurs tags). Les
-constructions publiques sont réservées aux comptes connectés, et les parties de `minesweeper_games`
+constructions publiées ne sont pas lisibles dans la table : `anon` les lit par
+`get_public_constructions()` / `get_public_construction(p_id)` (`SECURITY DEFINER`, colonnes
+projetées, `20261209141211`), et les parties de `minesweeper_games`
 à leur joueur. `python_files` garde une policy `public` « `is_public` », mais une autre de ses
 policies appelle `is_file_assigned_to_student`, qu'`anon` ne peut plus exécuter : sa lecture par
 `anon` échoue (`permission denied for function`) ; seules des routes authentifiées la lisent.
@@ -1011,7 +1013,10 @@ _Vérifié le 2026-12-08._
   `tests/integration/kanban-rls.test.ts`.
 - `constructions` : le prof (rôle `teacher`, `is_teacher()`, admin exclu) les lit toutes, les crée,
   les modifie et les efface (`20261024120100` ; plus de colonne `author_id` depuis
-  `20261024183700`) ; les constructions `is_public` sont lisibles par tout compte connecté.
+  `20261024183700`) ; les constructions `is_public` sont lisibles par tout compte connecté, et
+  sans compte par `get_public_constructions()` / `get_public_construction(p_id)` (`SECURITY
+DEFINER`, publiées seules, ni `format` ni `is_public`, `20261209141211` ; test
+  `tests/integration/constructions-lecture-publique.test.ts`).
   `whiteboard_templates` : modèles publics (système compris), ou de leur auteur ; le prof gère
   ses modèles non système, l'admin tous.
 - **Figures géométriques** (ADR 0027) : `geometry_figures`, scripts du DSL `geometry-core`, distinctes

@@ -48,6 +48,13 @@ vi.mock('#lib/server/sitemap-glossary.ts', () => ({
 	fetchGlossaryPages: async () => [{ path: '/glossaire/base-puissance', lastmod: '2026-10-11' }]
 }));
 
+// Constructions : leur lecture a son propre test (sitemap-constructions.test.ts)
+vi.mock('#lib/server/sitemap-constructions.ts', () => ({
+	fetchPublicConstructionPages: async () => [
+		{ path: '/constructions/22222222-2222-4222-8222-222222222222', lastmod: '2026-12-01' }
+	]
+}));
+
 const { GET } = await import('../+server');
 
 beforeEach(() => {
@@ -94,6 +101,14 @@ describe('sitemap.xml', () => {
 		const xml = await sitemapAt('2026-10-29T08:00:00Z');
 		expect(xml).toMatch(
 			/<loc>https:\/\/www\.chiph\.re\/glossaire\/base-puissance<\/loc>\s*<lastmod>2026-10-11<\/lastmod>/
+		);
+	});
+
+	it('liste la page de la liste des constructions et chaque construction publiée', async () => {
+		const xml = await sitemapAt('2026-12-09T08:00:00Z');
+		expect(xml).toContain('<loc>https://www.chiph.re/constructions</loc>');
+		expect(xml).toMatch(
+			/<loc>https:\/\/www\.chiph\.re\/constructions\/22222222-2222-4222-8222-222222222222<\/loc>\s*<lastmod>2026-12-01<\/lastmod>/
 		);
 	});
 

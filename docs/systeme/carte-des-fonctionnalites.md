@@ -154,7 +154,7 @@ _Vérifié le 2026-12-08._
   pour ne pas passer dessous sur téléphone.
 - **En-tête** (`src/lib/components/Header.svelte`) : « Connexion » en haut à droite ; l'inscription
   n'est atteinte que depuis la page de connexion (« Créer un compte »).
-- **Menu** (`PUBLIC_NAV_ITEMS`, trié par David le 2026-12-09), en groupes séparés par un trait : Accueil | Automaths, Jeux | Python (élève, prof), Blocs | Calculatrice, Atelier, Chiffrement, Glossaire, Whiteboard (prof) | Shtam, Zygomatics. Hors du menu, pages gardées : La Tortue et Programmes de calcul (liées depuis Blocs), Upsilon (tour du Royaume, sitemap), Almanach. Constructions : entrée prévue quand elles seront ouvertes sans compte (chantier à part).
+- **Menu** (`PUBLIC_NAV_ITEMS`, trié par David le 2026-12-09), en groupes séparés par un trait : Accueil | Automaths, Jeux | Python (élève, prof), Blocs | Calculatrice, Atelier, Chiffrement, Constructions, Glossaire, Whiteboard (prof) | Shtam, Zygomatics. Hors du menu, pages gardées : La Tortue et Programmes de calcul (liées depuis Blocs), Upsilon (tour du Royaume, sitemap), Almanach. Constructions : ouvertes sans compte depuis le 2026-12-09 (publiées seulement), dans le plan du site.
 
 _Vérifié le 2026-12-08._
 

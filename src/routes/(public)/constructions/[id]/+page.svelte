@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import type { Component } from 'svelte';
 	import type { PageData } from './$types';
+	import SeoHead from '#lib/seo/SeoHead.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -29,7 +30,7 @@
 	async function handleDelete() {
 		if (
 			!confirm(
-				`Etes-vous sur de vouloir supprimer la construction "${data.construction.title}" ?\n\nCette action est irreversible.`
+				`Êtes-vous sûr de vouloir supprimer la construction "${data.construction.title}" ?\n\nCette action est irréversible.`
 			)
 		) {
 			return;
@@ -53,7 +54,9 @@
 		}
 	}
 
-	function formatDate(dateStr: string): string {
+	// `created_at` est nullable en base : tiret plutôt qu'une « Invalid Date ».
+	function formatDate(dateStr: string | null): string {
+		if (!dateStr) return '—';
 		return new Date(dateStr).toLocaleDateString('fr-FR', {
 			day: 'numeric',
 			month: 'long',
@@ -62,9 +65,12 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{data.construction.title} - Constructions - Chiphre</title>
-</svelte:head>
+<SeoHead
+	title="{data.construction.title} : construction géométrique animée | Chiphre"
+	description={data.construction.description ||
+		`${data.construction.title} : construction géométrique jouée pas à pas, avec les instruments.`}
+	noindex={!data.construction.is_public}
+/>
 
 <div class="container mx-auto max-w-6xl p-4 sm:p-6">
 	<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -78,22 +84,18 @@
 						<Calendar class="h-4 w-4" />
 						<span>{formatDate(data.construction.created_at)}</span>
 					</div>
-					<Badge
-						variant={data.construction.format === 'dsl' ? 'default' : 'outline'}
-						class="text-xs"
-					>
-						{data.construction.format === 'dsl' ? 'DSL' : 'JSON'}
-					</Badge>
-					{#if data.construction.is_public}
-						<Badge variant="secondary" class="gap-1">
-							<Globe class="h-3 w-3" />
-							Public
-						</Badge>
-					{:else}
-						<Badge variant="outline" class="gap-1">
-							<Lock class="h-3 w-3" />
-							Prive
-						</Badge>
+					{#if data.canAuthor}
+						{#if data.construction.is_public}
+							<Badge variant="secondary" class="gap-1">
+								<Globe class="h-3 w-3" />
+								Publiée
+							</Badge>
+						{:else}
+							<Badge variant="outline" class="gap-1">
+								<Lock class="h-3 w-3" />
+								Brouillon
+							</Badge>
+						{/if}
 					{/if}
 				</div>
 			</div>
@@ -135,11 +137,20 @@
 				{:else}
 					<div class="flex h-[400px] w-[600px] items-center justify-center rounded-md border">
 						<p class="text-muted-foreground">
-							Cette construction utilise l'ancien format JSON qui n'est plus supporte.
+							Cette construction utilise l'ancien format JSON, qui n'est plus pris en charge.
 						</p>
 					</div>
 				{/if}
 			</Card.Content>
 		</Card.Root>
 	</div>
+
+	{#if data.construction.dsl_script}
+		<details class="mx-auto mt-6 max-w-3xl rounded-md border">
+			<summary class="cursor-pointer px-4 py-2 text-sm font-medium">Voir le script</summary>
+			<pre class="overflow-x-auto border-t px-4 py-3 text-sm"><code
+					>{data.construction.dsl_script}</code
+				></pre>
+		</details>
+	{/if}
 </div>

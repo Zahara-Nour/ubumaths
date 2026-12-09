@@ -16184,6 +16184,27 @@ export type Database = {
 			get_pending_reports_count: { Args: Record<PropertyKey, never>; Returns: number };
 			get_private_lesson_invitation: { Args: { p_token: string }; Returns: Json };
 			get_private_messages_unread_count: { Args: { p_user_id: string }; Returns: number };
+			get_public_construction: {
+				Args: { p_id: string };
+				Returns: {
+					created_at: string;
+					description: string;
+					dsl_script: string;
+					id: string;
+					title: string;
+					updated_at: string;
+				}[];
+			};
+			get_public_constructions: {
+				Args: Record<PropertyKey, never>;
+				Returns: {
+					created_at: string;
+					description: string;
+					id: string;
+					title: string;
+					updated_at: string;
+				}[];
+			};
 			get_reaction_users: {
 				Args: { p_emoji: string; p_message_id: string };
 				Returns: {

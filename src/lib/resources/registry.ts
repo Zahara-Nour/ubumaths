@@ -280,10 +280,11 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		label: 'Construction',
 		icon: Compass,
 		routes: {
-			teacher: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			student: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			admin: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			public: null
+			teacher: (id) => resolve('/(public)/constructions/[id]', { id }),
+			student: (id) => resolve('/(public)/constructions/[id]', { id }),
+			admin: (id) => resolve('/(public)/constructions/[id]', { id }),
+			// Page ouverte à tous ; un brouillon y rend 404 (chantier constructions-publiques).
+			public: (id) => resolve('/(public)/constructions/[id]', { id })
 		}
 	},
 	worksheet_exercise: {

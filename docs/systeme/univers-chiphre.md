@@ -8,6 +8,7 @@ couvre:
   - 'src/lib/server/shtam/**'
   - src/lib/server/sitemap-exercises.ts
   - src/lib/server/sitemap-glossary.ts
+  - src/lib/server/sitemap-constructions.ts
   - 'src/routes/(public)/almanach/**'
   - 'src/routes/(public)/chiffrement/**'
   - 'src/routes/(public)/shtam/**'
@@ -98,7 +99,9 @@ Autres lecteurs : l'accueil et `/royaume` (`pickRandomArticle` : un lien vers un
 exercices cochés « Afficher sur Google » (`is_public AND search_indexed`, lus par un client anonyme
 via `src/lib/server/sitemap-exercises.ts`, `lastmod` = `updated_at`) et les pages du glossaire
 (`/glossaire/<slug>`, sauf renvois nus, via `src/lib/server/sitemap-glossary.ts`, détail dans
-[dictionnaire.md](dictionnaire.md)) ; une panne de la base le sert sans eux, jamais en 500. Il
+[dictionnaire.md](dictionnaire.md)) et les constructions publiées (`/constructions/<id>`, lues en
+anonyme par `get_public_constructions` via `src/lib/server/sitemap-constructions.ts`, `lastmod` =
+`updated_at`, à défaut `created_at`) ; une panne de la base le sert sans eux, jamais en 500. Il
 liste enfin les sept pages des villes du Royaume (`/royaume/<ville>`, liste fixe `CITIES`, voir
 [carte-des-fonctionnalites.md](carte-des-fonctionnalites.md)).
 
@@ -200,15 +203,16 @@ pour la Patatovie, les seuils de l'Ordre de la Grande Passoire, « Madame la Fin
 
 ## Tests
 
-| Test                                              | Prouve                                                                                                   |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `src/lib/ciphers/__tests__/` (17 fichiers)        | Chaque chiffre (aller-retours), attaques, dépêches, progression, lien d'outil                            |
-| `src/routes/(public)/chiffrement/__tests__/`      | Pages rendues, campagne des dépêches, ouverture de l'établi depuis une dépêche                           |
-| `src/lib/almanach/__tests__/`                     | Conversion dans les deux sens, palettes, contraste du héros                                              |
-| `src/routes/(public)/almanach/__tests__/`         | Chargement serveur, page, convertisseur                                                                  |
-| `src/lib/server/shtam/__tests__/articles.test.ts` | En-tête, Vrai du faux obligatoire, filtrage brouillon / futur, vrais articles valides                    |
-| `src/routes/(public)/shtam/__tests__/`            | Une, pages intérieures, 404 indiscernable, rendu                                                         |
-| `src/routes/sitemap.xml/__tests__/server.test.ts` | Ni brouillon ni article futur ; exercices cochés Google seulement ; panne → sans eux ; villes du Royaume |
+| Test                                                     | Prouve                                                                                                                            |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/ciphers/__tests__/` (17 fichiers)               | Chaque chiffre (aller-retours), attaques, dépêches, progression, lien d'outil                                                     |
+| `src/routes/(public)/chiffrement/__tests__/`             | Pages rendues, campagne des dépêches, ouverture de l'établi depuis une dépêche                                                    |
+| `src/lib/almanach/__tests__/`                            | Conversion dans les deux sens, palettes, contraste du héros                                                                       |
+| `src/routes/(public)/almanach/__tests__/`                | Chargement serveur, page, convertisseur                                                                                           |
+| `src/lib/server/shtam/__tests__/articles.test.ts`        | En-tête, Vrai du faux obligatoire, filtrage brouillon / futur, vrais articles valides                                             |
+| `src/routes/(public)/shtam/__tests__/`                   | Une, pages intérieures, 404 indiscernable, rendu                                                                                  |
+| `src/routes/sitemap.xml/__tests__/server.test.ts`        | Ni brouillon ni article futur ; exercices cochés Google seulement ; panne → sans eux ; villes du Royaume ; constructions publiées |
+| `src/lib/server/__tests__/sitemap-constructions.test.ts` | Une page par construction publiée, datée ; panne → liste vide                                                                     |
 
 ## Décisions et journaux
 
