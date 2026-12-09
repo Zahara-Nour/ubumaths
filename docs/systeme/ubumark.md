@@ -133,10 +133,15 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   l'éditeur, `reference-points-extension.ts`), `referenceIdsOfKind`,
   `referencesToLabels` (aperçu en texte du cahier de texte, via `journalContentPreview`, pastilles
   retirées), `extractPointIds`, `stripPointReferences`, `contentForReader` / `homeworkForReader`
-  (contenu du cahier envoyé à l'élève et au lien public, sans pastille) et `pointMarkupLabel`
+  (contenu du cahier envoyé à l'élève et au lien public, sans pastille ; second argument : un
+  masque, les sujets d'évaluation cachés) et `pointMarkupLabel`
   (repère écrit dans une pastille) (pastilles `[[point:…]]`). Lus par
   `src/lib/server/curriculum-coverage.ts` (couverture du programme tirée d'une séance) et
   `src/lib/server/worksheets/citations.ts`.
+- `assessment-subjects.ts` : `assessmentWorksheetIds` (fiches citées dans un encadré Évaluation,
+  lues par `parseMarkdown` avec `activityCallouts`), `citedWorksheetIds`,
+  `stripWorksheetReferences` / `stripAllWorksheetReferences` (ni lien ni nom ; même grammaire que
+  `strip_worksheet_references` en base). Voir [cours-et-chapitres § Séance](cours-et-chapitres.md).
 - `prefixes.ts` (`KIND_PREFIXES`, `parseResourceQuery`, `prefixHint`, `TYPE_CHOICES`,
   `matchingTypeChoices`), `exercise-selection.ts` (`parseExerciseSelection`,
   `formatExerciseSelection`, `describeExerciseSelection`) et `suggestions.ts`
@@ -160,7 +165,7 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
 - Tests : `src/lib/resources/__tests__/` ; `registry.test.ts` parcourt `src/routes` et vérifie
   que chaque route déclarée existe.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ## La syntaxe
 

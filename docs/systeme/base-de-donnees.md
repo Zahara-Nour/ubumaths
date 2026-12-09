@@ -400,6 +400,16 @@ _Vérifié le 2026-12-08._
   `journal_entry_points` des séances **publiées et passées** de ses classes **actives**, comme la
   séance elle-même ; `journal_entry_points` sert au « Vu en classe » du travail libre (migration
   `20261130202122`).
+- `class_journal_entries.assessment_worksheet_ids` (`20261209000829`) : fiches citées dans un
+  encadré Évaluation (sujets), 50 au plus, écrites par l'application avec le texte. Fonctions
+  internes, sans droit pour `anon` ni `authenticated` : `journal_session_end_at` (fin du cours),
+  `assessment_release_at`, `unreleased_assessment_worksheets`, `strip_worksheet_references`,
+  `cited_worksheet_ids`, `worksheet_reader_payload` (ce que lit un lecteur d'une fiche, partagé par
+  les deux fonctions qui suivent). `SECURITY DEFINER` pour `authenticated` :
+  `hidden_assessment_worksheets` (parmi des identifiants donnés, les sujets encore cachés) et
+  `get_assessment_worksheet_for_student` (sujet passé, cité dans une séance publiée d'une classe
+  active de l'appelant). `get_worksheet_by_share_token` refuse un sujet caché et rend
+  `correction_visible` ; `get_class_journal_by_share_token` retire les sujets cachés du texte.
 
 **Publier au fur et à mesure** ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)) :
 chaque contenu de chapitre a sa colonne `published_at`. Les policies élève testent
@@ -470,7 +480,7 @@ navigateur au storage, le serveur choisit le chemin. Test : `tests/integration/c
 Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-templates.ts`, `journal.ts`,
 `journal-activities.ts`), `src/routes/api/teacher`. Tests : `chapter-publication-rls`, `chapter-worksheet-publish-distributes`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ### Fiches
 

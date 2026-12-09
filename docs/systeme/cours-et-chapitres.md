@@ -566,6 +566,29 @@ travail à faire, `> [!cours]` reste une citation ordinaire. Ils ne
 portent encore rien d'autre que leur texte : ni point du programme, ni activité en base (les trois
 menus « Activités » restent jusqu'à la fin du chantier).
 
+**Sujets d'évaluation** (chantier cahier-de-texte, PR 5, décisions de David des 2026-12-08 et
+2026-12-09) : une fiche citée dans un encadré Évaluation est un **sujet**. À l'enregistrement,
+`createJournalEntry` / `updateJournalEntry` écrivent ses sujets (`assessmentWorksheetIds`,
+`src/lib/resources/assessment-subjects.ts`, lu par le parser du cahier) dans
+`class_journal_entries.assessment_worksheet_ids`, **dans le même enregistrement que le texte** ;
+plus de 50 sujets → refus (`TooManyAssessmentWorksheetsError`, 400), jamais de troncature. Un
+sujet s'ouvre à la **fin du cours de la dernière séance** (toutes classes, brouillons compris) dont
+un encadré Évaluation le cite (`assessment_release_at`) ; fin du cours (`journal_session_end_at`,
+fuseau de l'école) = dernier créneau de la classe ce jour-là, sinon fin de la dernière heure de
+cours de l'école (`schools.timetable`), sinon le lendemain à 0 h. Une séance ajoutée plus tard le
+re-cache. Avant : ni lien, ni nom, **partout** où la fiche est citée (texte, travaux à faire, autres
+séances) — retirés pour l'élève par `assessmentMaskFor` (`src/lib/server/journal-assessments.ts`,
+RPC `hidden_assessment_worksheets` ; lecture en échec → toutes les fiches retirées) passé à
+`contentForReader` / `homeworkForReader` (pages élève, `getUpcomingHomework`), et **en base** pour
+le lien public. Après : énoncé **et** correction, sans bouton, pour l'élève avec compte
+(`/dashboard/student/cahier-texte/fiche/[id]`, RPC `get_assessment_worksheet_for_student` : séance
+publiée et passée de sa classe qui cite la fiche ; un sujet n'est jamais distribué, la résolution
+`worksheets/fiche/[id]` y renvoie faute de distribution) et sur le lien public. Un élève qui lirait
+ses séances par l'API, sous la RLS, verrait encore le nom d'un sujet caché (pas la fiche). Tests :
+`tests/integration/cahier-sujets-evaluation.test.ts`, `assessment-subjects.test.ts`.
+
+_Vérifié le 2026-12-09._
+
 **Suggestions du sélecteur `[[`** : la page de séance charge `loadJournalResourceSuggestions`
 (`src/lib/server/journal-resource-suggestions.ts`, aux droits du prof) — chapitres de la classe
 avec leurs fiches, exercices et séries rattachés (ni masqués ni retirés), et références des 10 dernières
@@ -691,9 +714,12 @@ expirant à la fin de l'année scolaire de l'école de la classe (`classSchoolYe
 les RPC `get_class_journal_by_share_token` et `get_worksheet_by_share_token` ; elle ne donne
 que les séances publiées, et seulement les fiches **citées** dans une séance visible (imprimées
 dans le style de la fiche, lot 4b). Jeton
-invalide, expiré, révoqué ou d'une classe archivée → **même 404**.
+invalide, expiré, révoqué ou d'une classe archivée → **même 404**. Un sujet d'évaluation encore
+caché (§ Séance et travaux à faire) est retiré du texte et des travaux **en base**
+(`strip_worksheet_references`) et sa fiche répond le même 404 ; passé, la fiche rend
+`correction_visible` vrai et la page l'imprime avec sa correction (« Fiche + corrigé »).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ### Lien du cours
 

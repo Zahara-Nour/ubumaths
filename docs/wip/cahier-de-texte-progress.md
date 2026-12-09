@@ -91,6 +91,15 @@ Exemple : Sujet A cité dans l'encadré Évaluation de la 2de 3 lundi 14 (10 h�
 - **Question d'accès tranchée** (David, 2026-12-09, « d'accord ») : l'élève avec compte lit énoncé + correction d'un sujet non distribué, après l'heure, s'il est cité dans une séance publiée de sa classe ; le lien public gagne la correction à la même heure et voit l'énoncé plus tard qu'avant ; personne d'autre ne gagne d'accès.
 - Réalisation prévue : table des sujets cités par encadré Évaluation (tenue à l'enregistrement), fonctions `SECURITY DEFINER` (heure d'ouverture ; lecture élève), fonction du lien public modifiée, mode correction de la page publique ; revues `code-reviewer` + `security-auditor`.
 
+### PR 5 — réalisation (2026-12-09)
+
+- Migration `20261209000829_cahier_sujets_evaluation.sql` : colonne `class_journal_entries.assessment_worksheet_ids` (≤ 50, GIN), fonctions internes (`journal_session_end_at`, `assessment_release_at`, `unreleased_assessment_worksheets`, `strip_worksheet_references`, `cited_worksheet_ids`, `worksheet_reader_payload`, `safe_time_zone`), DEFINER `hidden_assessment_worksheets` et `get_assessment_worksheet_for_student` ; `get_worksheet_by_share_token` (refus du sujet caché, `correction_visible`) et `get_class_journal_by_share_token` (sujets cachés retirés en base) remplacées.
+- Choix : sujets écrits dans le MÊME update que le texte (pas de table à part, pas d'échec à mi-chemin) ; séances en brouillon comptées (gardent le sujet caché) ; séance un jour sans créneau → repli école comme une classe sans emploi du temps.
+- App : `assessment-subjects.ts` (parser du cahier), `journal-assessments.ts` (`assessmentMaskFor`, échec → toutes les fiches retirées), `contentForReader(content, hide)`, page `/dashboard/student/cahier-texte/fiche/[id]` (énoncé + correction), résolution `worksheets/fiche/[id]` → elle faute de distribution, `PdfPreview` `withCorrection`.
+- Tests : intégration `cahier-sujets-evaluation.test.ts` (21, rouge sans la migration : colonne absente), `assessment-subjects.test.ts` (14) ; `cadres-lignes-partage` (clé `correction_visible` sur le lien du cahier), liste blanche DEFINER.
+- Vu à l'écran (`pnpm voir`, base locale, séance d'essai 1SPE 1 du 2026-12-07 laissée en base locale) : avant l'heure, encadré sans lien (élève et lien public), fiche 404 ; après, lien, page élève et lien public en « Fiche + corrigé » (11 pages), fiche ordinaire sans correction (2 pages).
+- Connu, non traité : l'élève qui lit ses séances par l'API (RLS) voit le NOM d'un sujet caché (pas la fiche).
+
 ## PR 4 — pastilles automatiques : comportements validés (2026-12-09)
 
 - **A1** Points d'une référence affichés après elle en pastilles **pointillées**, non écrites dans le texte (décoration), retirées avec la référence. **A2** Calcul après ~1,5 s de pause, seulement si les références ont changé ; bilan mis à jour en même temps (N6). **A3** Calcul à blanc, rien en base avant « Enregistrer ». **A4** Aussi dans le travail à faire. **A5** Invisibles pour l'élève, le lien public, les aperçus.
