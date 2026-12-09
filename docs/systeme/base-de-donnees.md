@@ -406,7 +406,8 @@ _Vérifié le 2026-12-08._
   `assessment_release_at`, `unreleased_assessment_worksheets`, `strip_worksheet_references`,
   `cited_worksheet_ids`, `worksheet_reader_payload` (ce que lit un lecteur d'une fiche, partagé par
   les deux fonctions qui suivent). `SECURITY DEFINER` pour `authenticated` :
-  `hidden_assessment_worksheets` (parmi des identifiants donnés, les sujets encore cachés) et
+  `hidden_assessment_worksheets` (parmi des identifiants donnés et cités dans les séances visibles de
+  l'appelant, les sujets encore cachés) et
   `get_assessment_worksheet_for_student` (sujet passé, cité dans une séance publiée d'une classe
   active de l'appelant). `get_worksheet_by_share_token` refuse un sujet caché et rend
   `correction_visible` ; `get_class_journal_by_share_token` retire les sujets cachés du texte.

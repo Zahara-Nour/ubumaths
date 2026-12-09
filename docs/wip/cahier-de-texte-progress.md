@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3790._
+_Mis à jour le 2026-12-09, PR 5 avant ouverture._
 
-- **État** : PR 1, 1b, 2, 3, 4 mergées (#3790 : pastilles automatiques pointillées, bilan calculé à blanc après une pause de frappe). Aucun worktree ouvert. Rien de déployé.
-- **Prochaine action** : PR 5 — évaluation, **phase 0 validée** (section « PR 5 — évaluation : comportements validés », question d'accès tranchée) : tests d'intégration rouges, migration, puis code. Worktree `../ubumaths-wt-cahier-de-texte-eval`.
-- **En attente de David** : rien.
-- **Pièges en cours** : classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; nouveau fichier hors `couvre:` → garde au pre-push ; nouvelle route d'API testée en intégration → motif dans `nightly-integration.yml` ; recherche `[[` : la requête s'arrête à l'espace ; pastilles automatiques et manuelles partagent `.curriculum-point` (manuelle = `[data-point-id]`).
+- **État** : PR 5 (sujets d'évaluation) codée, testée (intégration 24 + voisins verts), vue à l'écran, doc à jour ; revues faites, bloquant corrigé (corps de 20261204063208). Correctifs de revue (migration, tests, fixture DEFINER, `journal.ts`) **non commités** dans le worktree, en contre-vérification par `security-auditor`. Rien de déployé.
+- **Prochaine action** : avis de l'auditeur → commiter les correctifs → push, PR, CI, `pr:merger` → `db:migrate` (additive ; `migration list --linked` avant) → bloc à jour.
+- **En attente de David** : écart C1 — un élève qui lit ses séances par l'API voit le NOM d'un sujet caché (pas la fiche) : accepter, ou chantier « lecture élève par fonction DEFINER » ?
+- **Pièges en cours** : `db:a-jour` ne rejoue pas une migration modifiée (fonctions rejouées à la main dans la base locale) ; séance d'essai 1SPE 1 du 2026-12-07 en base locale ; serveur de dev 5176 ; recopier une fonction SQL = prendre sa DERNIÈRE définition (`grep -ln` sur toutes les migrations).
 - **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-eval` · `feat/cahier-de-texte-eval`.
 
 ## Constat (2026-12-08)
@@ -98,7 +98,8 @@ Exemple : Sujet A cité dans l'encadré Évaluation de la 2de 3 lundi 14 (10 h�
 - App : `assessment-subjects.ts` (parser du cahier), `journal-assessments.ts` (`assessmentMaskFor`, échec → toutes les fiches retirées), `contentForReader(content, hide)`, page `/dashboard/student/cahier-texte/fiche/[id]` (énoncé + correction), résolution `worksheets/fiche/[id]` → elle faute de distribution, `PdfPreview` `withCorrection`.
 - Tests : intégration `cahier-sujets-evaluation.test.ts` (21, rouge sans la migration : colonne absente), `assessment-subjects.test.ts` (14) ; `cadres-lignes-partage` (clé `correction_visible` sur le lien du cahier), liste blanche DEFINER.
 - Vu à l'écran (`pnpm voir`, base locale, séance d'essai 1SPE 1 du 2026-12-07 laissée en base locale) : avant l'heure, encadré sans lien (élève et lien public), fiche 404 ; après, lien, page élève et lien public en « Fiche + corrigé » (11 pages), fiche ordinaire sans correction (2 pages).
-- Connu, non traité : l'élève qui lit ses séances par l'API (RLS) voit le NOM d'un sujet caché (pas la fiche).
+- Revues (2026-12-09) : `security-auditor` et `code-reviewer` (opus) — **bloquant commun** corrigé : `worksheet_reader_payload` recopiait `get_worksheet_by_share_token` de 20261203192014 au lieu de 20261204063208 (filtre des déclinaisons perdu ; `versions-fiche-declinaisons.test.ts` rouge) → corps repris de 20261204063208, rollback corrigé (+ `cited_worksheet_ids`). Corrigés aussi : recherche de citation insensible à la casse (`lower`) ; `hidden_assessment_worksheets` bornée aux fiches citées dans les séances visibles de l'appelant (plus d'oracle entre écoles) ; test du `load` de la page séance élève (vu rouge sans le masque) ; `e instanceof Error`. Reprise des séances existantes : prod = 0 séance à encadré Évaluation (2 séances en tout, 2026-12-09) → rien.
+- **Connu, à faire trancher par David** : l'élève qui lit ses séances par l'API (RLS, PostgREST) voit le NOM et l'identifiant d'un sujet caché (pas la fiche) ; le fermer = lecture élève par fonction DEFINER et retrait du SELECT direct (gros changement). Hors de cette PR.
 
 ## PR 4 — pastilles automatiques : comportements validés (2026-12-09)
 
