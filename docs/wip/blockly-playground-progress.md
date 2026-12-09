@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3818._
+_Mis à jour le 2026-12-09, après #3818 et la 0.139.0._
 
-- **État** : étapes 1, 2 et 3 finies ; 3a (#3817) et 3b (#3818, pages) mergées, PAS en prod (2b et 2c en prod, 0.138.0) ; aucune migration en attente pour 3b · **Prochaine action** : demander à David s'il veut la mise en prod de l'étape 3 (`pnpm deploy:prod`, sur sa demande seulement) ; puis versement du chantier (journal → `docs/systeme/blockly.md`, archivage) ou suite qu'il choisit · **En attente de David** : go de mise en prod · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `program` / `verdict` en texte, jamais `{@html}` ; une page neuve sous `(public)` → `sitemap-pages.ts` (liste ou exclusion) · **Worktree / branche** : aucun
+- **État** : étapes 1, 2 et 3 finies ; 3a (#3817) et 3b (#3818, pages) mergées et EN PROD (0.139.0) ; aucune migration en attente · **Prochaine action** : versement du chantier (journal → `docs/systeme/blockly.md`, archivage) ou suite qu'il choisit · **En attente de David** : choix entre versement et suite · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `program` / `verdict` en texte, jamais `{@html}` ; une page neuve sous `(public)` → `sitemap-pages.ts` (liste ou exclusion) · **Worktree / branche** : aucun
 
 ## 1. Origine
 
