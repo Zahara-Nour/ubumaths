@@ -5,8 +5,8 @@
  * Single entry point: `getStudentWorkInbox(supabase, userId)`.
  *
  * Fans out across the four assignment systems (assessments, exercises a l'unite,
- * worksheets, python) in parallel, dedups items reachable by multiple paths
- * (direct + class), and buckets the result into the 5 sections the UI renders.
+ * worksheets, python) and the exercices Blocs in parallel, dedups items
+ * reachable by multiple paths (direct + class), and buckets the result into the 5 sections the UI renders.
  *
  * The caller-supplied Supabase client is assumed to already be RLS-scoped to
  * the logged-in user; we don't re-implement access control here.

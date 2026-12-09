@@ -319,7 +319,7 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Hors sujet malgré le nom
 
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
-  l'élève : évaluations, exercices, fiches et Python à faire, rangés en cinq sections
+  l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
   `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Une fiche est « faite »
   quand l'élève a positionné tous les exercices de la version de la fiche que désigne son affectation
@@ -645,8 +645,8 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 ### À savoir (voulu)
 
 - L'en-tête de `student-inbox.ts` parle de « quatre systèmes d'affectation » (évaluations,
-  exercices à l'unité, fiches, Python) : la liste est exacte au niveau des systèmes. Python en
-  regroupe trois tables, donc la fonction interroge six sources.
+  exercices à l'unité, fiches, Python), plus les exercices Blocs : Python en regroupe trois
+  tables, donc la fonction interroge sept sources.
 - Aucune page ne pointe vers `dashboard/teacher/notifications`, `dashboard/admin/notifications` ni
   `dashboard/admin/friendships` (grep sur `src/` du 2026-12-08 : seule mention,
   `TEACHER_ALLOWED_PREFIXES` du layout admin, qui n'est pas un lien).
