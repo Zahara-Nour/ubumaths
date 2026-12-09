@@ -2,6 +2,45 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.139.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.138.0...v0.139.0) (2026-12-09)
+
+### ✨ Features
+
+- **blockly:** affectations et essais des exercices Blocs (migration, tests RLS) ([7b85d99](https://github.com/Zahara-Nour/ubumaths/commit/7b85d990216a1f35c8ec22b7f01b6ca875012d7c))
+- **blockly:** pages des exercices donnes (donner, essais de l'eleve, resultats, Mon travail) ([e989e81](https://github.com/Zahara-Nour/ubumaths/commit/e989e81d91bd2035f46205c9fb9d2ed5508f9a27))
+- **blockly:** predicat d'affectation (recursion des policies), types generes ([44e3472](https://github.com/Zahara-Nour/ubumaths/commit/44e34723376181d1bdd635141ccf94bdc76c81ab))
+- **blockly:** routes des affectations, essais et resultats des exercices Blocs ([31a243b](https://github.com/Zahara-Nour/ubumaths/commit/31a243b9625a3a942e6af315053e7ce59ed69c70))
+- **constructions:** publier les 25 constructions classiques ([299c82c](https://github.com/Zahara-Nour/ubumaths/commit/299c82c055bcbd8161547cca841a1af74566ed14))
+- **questions:** consigne avant la case finale de 11 modeles publies (recto sans saisie) ([87b671a](https://github.com/Zahara-Nour/ubumaths/commit/87b671ab86ee5c0f9d1922c0b4f58debd9ed71bd))
+
+### 🐛 Bug Fixes
+
+- **blockly:** corrections de la revue des pages des exercices donnes ([08fbe7b](https://github.com/Zahara-Nour/ubumaths/commit/08fbe7bd65ec72c71734f3aad94bb996f1fc39d6))
+- **blockly:** essai compte d'office, plafond cache de 200, resultats agreges en base ([0e4b695](https://github.com/Zahara-Nour/ubumaths/commit/0e4b6959571f6bce6325dfa994387c40c562e134))
+- **cartes:** recto sans saisie sans la case finale (x = ?, 3+4=?) ([c78d179](https://github.com/Zahara-Nour/ubumaths/commit/c78d179a3c1be0161f456389639288335ea406bc))
+- **cartes:** relations, blocs relies et enonce vide gardes (revue) ([6009a46](https://github.com/Zahara-Nour/ubumaths/commit/6009a46ab84d33ca2727ce49566c26ff8cb15b1b))
+- **seo:** pages donner et resultats des exercices Blocs exclues du plan du site ([79acea7](https://github.com/Zahara-Nour/ubumaths/commit/79acea7becbd805bfa7250b8a75132463cb2de62))
+
+### 📚 Documentation
+
+- **blockly:** affectations et essais des exercices Blocs, tests unitaires ([425a9a2](https://github.com/Zahara-Nour/ubumaths/commit/425a9a27344bb1d78a3f6744f4ad8846db59ff66))
+- **blockly:** limites voulues du nombre d'essais, decisions de David ([5f0d95b](https://github.com/Zahara-Nour/ubumaths/commit/5f0d95b2a509aff9da3fc76d066688cf28980914))
+- **blockly:** pages des exercices donnes, source Blocs de Mon travail ([f83f78f](https://github.com/Zahara-Nour/ubumaths/commit/f83f78f0ef0ea0edb6e37de429a5cd63cabc2fba))
+- carte des fonctionnalites, exercices Blocs donnes ([1ae4f57](https://github.com/Zahara-Nour/ubumaths/commit/1ae4f57e17843878d81192dfe81cc7d28784949f))
+- **wip:** blockly-playground, 2b et 2c en prod ([8cbe144](https://github.com/Zahara-Nour/ubumaths/commit/8cbe14489d6e0424fe5a5e7450d976c5d0b3be9f))
+- **wip:** blockly-playground, audit de securite et questions ([4ba1fa5](https://github.com/Zahara-Nour/ubumaths/commit/4ba1fa52e064697a827d57945fd0493f06efcb07))
+- **wip:** blockly-playground, correctifs de la PR 3a ([c4311fb](https://github.com/Zahara-Nour/ubumaths/commit/c4311fbb5456da0a615c4ee17583a8c69febf177))
+- **wip:** blockly-playground, decisions de David sur la PR 3a ([ad989bb](https://github.com/Zahara-Nour/ubumaths/commit/ad989bb67bf2123feb269c22277d1da35de339de))
+- **wip:** blockly-playground, findings de la revue de code ([63eb7ec](https://github.com/Zahara-Nour/ubumaths/commit/63eb7ecabc15179f000073ad57d3b83f927fba0f))
+- **wip:** blockly-playground, plan de la PR 3b ([9db0ac4](https://github.com/Zahara-Nour/ubumaths/commit/9db0ac413d4f00f3b416c87b1d85cadd9b33d9e2))
+- **wip:** blockly-playground, PR 3a codee, revues en cours ([61da9ba](https://github.com/Zahara-Nour/ubumaths/commit/61da9bab56403c238176549d575b9527951d619e))
+- **wip:** blockly-playground, reprendre ici apres [#3817](https://github.com/Zahara-Nour/ubumaths/issues/3817) ([d629881](https://github.com/Zahara-Nour/ubumaths/commit/d629881d4a30461695ac03c3a7041f9943989bce))
+- **wip:** blockly-playground, reprendre ici apres [#3818](https://github.com/Zahara-Nour/ubumaths/issues/3818) ([5c25d1a](https://github.com/Zahara-Nour/ubumaths/commit/5c25d1aaffbf0bbfe07a2e8707fa1273a10ae794))
+- **wip:** carte-sans-case, migration jouee en prod ([5488eb3](https://github.com/Zahara-Nour/ubumaths/commit/5488eb30bf9d38a08339e54c8c8e02868549f9c8))
+- **wip:** carte-sans-case, reprendre ici apres [#3819](https://github.com/Zahara-Nour/ubumaths/issues/3819) ([4917405](https://github.com/Zahara-Nour/ubumaths/commit/49174053f0d563d0fe3f667a815d2d35e3736be1))
+- **wip:** constructions-bibliotheque, rangement en prod (0.138.0) ([e23c9ee](https://github.com/Zahara-Nour/ubumaths/commit/e23c9ee3799213f82aa0114dd14acdb3c87289d8))
+- **wip:** constructions-bibliotheque, reprendre ici apres [#3820](https://github.com/Zahara-Nour/ubumaths/issues/3820) ([b477144](https://github.com/Zahara-Nour/ubumaths/commit/b4771449d94b8e4a765cdcb2671a0f4267afa064))
+
 ## [0.138.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.137.0...v0.138.0) (2026-12-09)
 
 ### ✨ Features
