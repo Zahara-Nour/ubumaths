@@ -13,6 +13,11 @@ _Mis à jour le 2026-12-10, ouverture du chantier._
   [ADR 0052](../adr/0052-grand-prix-correction-serveur-course-ephemere.md).
 - Maquette validée par David le 2026-12-10 : https://claude.ai/artifact/XC24FVrjSXRivAUMYJrkCT
 - Origine : proposition 10 de [inspiration-progress.md](inspiration-progress.md).
+- **Appareil de l'élève (David, 2026-12-10)** : **aucune piste ni suivi de course** (ni barres, ni
+  compteur de foulées) : la course se suit au tableau. Il montre seulement : son écurie (lettre,
+  casaque) et son nom de course, la question, juste ou faux tout de suite, le trébuchement avec la
+  bonne réponse et le compte à rebours, puis un **bilan personnel de fin** (foulées apportées, bonnes
+  réponses), visible de lui seul. Maquette mise à jour.
 
 ## Existant à réutiliser (relevé le 2026-12-10)
 
