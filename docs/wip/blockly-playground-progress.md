@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 3b ouverte._
+_Mis à jour le 2026-12-09, après #3818._
 
-- **État** : 3a mergée (#3817, API) ; PR 3b (pages) faite, revue et audit passés, PR ouverte (§ 13) · **Prochaine action** : CI verte → merge ; puis étape 3 finie : demander à David s'il veut la mise en prod (3a + 3b), puis versement du chantier · **En attente de David** : rien · **Tranché pour 3b** : page « Donner » : avertir « Exercice public : les élèves peuvent aussi l'essayer sans compte, sans limite » ; côté élève, une seule affectation affichée (à son nom d'abord) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `program` / `verdict` en texte, jamais `{@html}` ; `<header>` dans `main` réduit le `h1` ; entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` · **Worktree / branche** : `ubumaths-wt-blockly-affectation-pages`, `feat/blockly-affectation-pages`
+- **État** : étapes 1, 2 et 3 finies ; 3a (#3817) et 3b (#3818, pages) mergées, PAS en prod (2b et 2c en prod, 0.138.0) ; aucune migration en attente pour 3b · **Prochaine action** : demander à David s'il veut la mise en prod de l'étape 3 (`pnpm deploy:prod`, sur sa demande seulement) ; puis versement du chantier (journal → `docs/systeme/blockly.md`, archivage) ou suite qu'il choisit · **En attente de David** : go de mise en prod · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `program` / `verdict` en texte, jamais `{@html}` ; une page neuve sous `(public)` → `sitemap-pages.ts` (liste ou exclusion) · **Worktree / branche** : aucun
 
 ## 1. Origine
 
@@ -507,3 +507,5 @@ Comportements de § 11 (validés), mis en pages :
   (6) `estVerdict` vérifie chaque valeur de départ (le rendu levait sur `null`) ; (7) « Le dessin
   n'est pas celui attendu » (vue du prof). **Non changé** : (4) « Tu as utilisé tes 200 essais »
   au plafond caché, message tranché par David le 2026-12-09.
+- Mergée le 2026-12-09 (#3818) ; CI rouge une fois : pages neuves absentes du plan du site
+  (`sitemap-pages.test.ts`), exclues comme `modifier`.
