@@ -193,6 +193,26 @@ describe('approximation de H(N ; K ; n) par B(n ; K/N)', () => {
 		expect(binomial[5].value).toBeCloseTo(0.8 ** 5, 12);
 	});
 
+	it('un événement impossible ou certain sous H garde sa valeur sous B (David, 2026-12-09)', () => {
+		// H(10 ; 8 ; 5) va de 3 à 5 ; B(5 ; 0,8) : P(Y ⩽ 2) = 1 − 0,94208 = 0,05792
+		const law = scene(
+			'X ~ H(10 ; 8 ; 5)\nprobabilités: P(X ⩽ 2) ; P(X ⩾ 3) ; P(X > 5)\napproximation: B'
+		);
+		expect(law.indicators.slice(2)).toEqual([
+			'P(X ⩽ 2) = 0',
+			'avec B(5 ; 0,8) : ≈ 0,058, écart ≈ 0,058',
+			'P(X ⩾ 3) = 1',
+			'avec B(5 ; 0,8) : ≈ 0,942, écart ≈ 0,058',
+			// Impossible sous les deux lois : rien à comparer
+			'P(X > 5) = 0'
+		]);
+	});
+
+	it('les autres lois gardent la règle du lot 1 : G(0,5) par P, P(X = 0) sans ligne', () => {
+		const law = scene('X ~ G(0,5)\nprobabilités: P(X = 0)\napproximation: P');
+		expect(law.indicators.at(-1)).toMatch(/^P\(X = 0\) = 0/);
+	});
+
 	it('B n’approche qu’une loi hypergéométrique', () => {
 		expect(refusal('X ~ B(10 ; 0,3)\napproximation: B')).toBe(
 			'Ligne 2 : approximation : B(n ; p) n’approche qu’une loi hypergéométrique H(N ; K ; n) : approche X par N ou P'

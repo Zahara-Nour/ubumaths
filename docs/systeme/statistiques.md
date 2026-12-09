@@ -203,6 +203,9 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   `.échantillons X`), `.test adéquation ; L ; X`. Approchée par B(n ; K/N) (`approximation: B`,
   `chooseBinomial`, Q-L4-3 (a)) : bâtons hachurés de 0 à n, et la condition usuelle n ⩽ N/10
   rappelée dans l'annonce, « non remplie » quand elle ne l'est pas ; N et P l'approchent aussi.
+  Exception à la règle « un événement impossible ou certain n'a pas d'approximation » (David,
+  2026-12-09, L4b-H-bis) : sous H approchée par B seulement, P(X ⩽ 2) = 0 de H(10 ; 8 ; 5) garde
+  sa ligne « avec B(5 ; 0,8) : ≈ 0,058 », sauf si B le dit impossible (ou certain) aussi.
 - **Somme de deux lois finies** (`law-sum.ts`, PR L1e, 2026-12-06) : `finiteLawSum(x, y,
 maxValues)` additionne chaque paire de valeurs, garde les numérateurs sur un dénominateur commun
   et ne réduit qu'une fois par valeur de S ; au-delà de `maxValues` valeurs distinctes, il rend

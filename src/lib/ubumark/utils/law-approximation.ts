@@ -463,7 +463,8 @@ function headerText(law: LawData, locale: ContentLocale) {
  * Les lignes d'une approximation : l'annonce, et sous chaque probabilité sa
  * valeur avec la loi qui approche (et l'écart) ; d'une loi à valeurs entières
  * vers une loi à densité, la même avec la correction de continuité (Q-L1-5 (a)).
- * Un événement impossible ou certain n'en a pas (rien à approcher).
+ * Un événement impossible ou certain n'en a pas (rien à approcher), sauf sous H
+ * approchée par B quand B ne le dit pas aussi (L4b-H-bis).
  */
 export function approximationLines(law: LawData, locale: ContentLocale): ApproximationLines {
 	const approximation = law.approximation!;
@@ -484,10 +485,21 @@ export function approximationLines(law: LawData, locale: ContentLocale): Approxi
 		3;
 	const en = locale === 'en';
 	const continuous = exactLaw.discrete && !approxLaw.discrete;
+	const withoutReplacement =
+		source.family === 'hypergeometric' && approximating.family === 'binomial';
 	const perQuery = queriesOf(law).map(({ display, event }) => {
 		if (event === null) return [];
 		const exact = eventProbability(exactLaw, event);
-		if (!exact.possible || !exact.complementPossible || exact.conditionTooSmall === true) return [];
+		if (exact.conditionTooSmall === true) return [];
+		// Un événement impossible ou certain n'a rien à approcher — sauf H par B (David,
+		// 2026-12-09) : P(X ⩽ 2) = 0 sous H(10 ; 8 ; 5), ≈ 0,058 sous B(5 ; 0,8), c'est ce
+		// que les tirages avec remise changent ; sauf aussi quand B le dit aussi (P(X > 5))
+		if (!exact.possible || !exact.complementPossible) {
+			if (!withoutReplacement) return [];
+			const approximate = eventProbability(approxLaw, event);
+			const same = exact.possible ? !approximate.complementPossible : !approximate.possible;
+			if (same) return [];
+		}
 		const valued = (target: LawEvent) => {
 			const approximate = eventProbability(approxLaw, target);
 			if (approximate.conditionTooSmall === true) {

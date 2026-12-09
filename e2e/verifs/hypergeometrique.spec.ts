@@ -45,6 +45,10 @@ test('.hypergéométrique : tableau et bâtons, approximation par B', async ({ p
 	await calc(page, '.hypergéométrique Z 10 8 5');
 	const shifted = await calc(page, '.approcher Z par B');
 	const shiftedFigure = shifted.line.locator('figure.stat-figure').first();
+	// Impossible sous H, pas sous B : la valeur sous B reste dite (L4b-H-bis)
+	const impossible = await calc(page, 'P(Z ⩽ 2)');
+	expect(impossible.text).toContain('avec B(5 ; 0,8) : ≈ 0,058, écart ≈ 0,058');
+	await impossible.line.screenshot({ path: info.outputPath('h-impossible-sous-b.png') });
 	await shiftedFigure.scrollIntoViewIfNeeded();
 	await shiftedFigure.screenshot({ path: info.outputPath('h-10-8-5-par-b.png') });
 });
