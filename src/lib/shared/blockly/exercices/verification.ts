@@ -9,7 +9,7 @@
  * Sans dépendance à Blockly : s'exécute sous Node (le serveur vérifie, Q3).
  */
 
-import { createRandomSource } from '#lib/utils/random';
+import { createRandomSource } from '#lib/utils/random.ts';
 
 import { estObjet } from '../lecture';
 import { egauxCalcul } from '../calcul/interpreteur';
