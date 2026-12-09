@@ -1086,12 +1086,15 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		);
 	});
 
-	test('#2989 : Palotins du prof — chaque classe active, ses élèves, Palotin, niveau et Constance ; un élève sans Palotin listé', async () => {
+	test('#2989 : Palotins du prof — chaque classe active, ses élèves, Palotin, niveau et Constance ; plus d’élève sans Palotin', async () => {
+		// Depuis f1798661fd (Palotin tiré au hasard à la création du compte, décision de David du
+		// 2026-12-08), la migration a donné un Palotin à chaque élève qui n'en avait pas : 1SPE 2
+		// passe de 5/6 à 6/6, « Pas de Palotin » ne se voit plus.
 		await check(
 			'/dashboard/teacher/gamification/buddies',
 			[
 				'Palotins des élèves',
-				/1SPE 2\s*5\/6 eleves avec un Palotin/,
+				/1SPE 2\s*6\/6 eleves avec un Palotin/,
 				/1SPE 1\s*6\/6 eleves avec un Palotin/
 			],
 			'Palotins'
@@ -1099,17 +1102,14 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		expect(await bodyText(session.page), 'plus « Aucun Bataillon actif »').not.toMatch(
 			/Aucun .*actif/
 		);
-		// Ouvre « 1SPE 2 » : 6 élèves, dont un sans Palotin
-		await expect(async () => {
-			await session.page.getByRole('button', { name: /1SPE 2\s*5\/6/ }).click({ timeout: 5000 });
-			await expect(session.page.getByText('Pas de Palotin')).toBeVisible({ timeout: 4000 });
-		}).toPass({ timeout: 40_000 });
+		// Ouvre « 1SPE 2 » : 6 élèves, tous avec un Palotin
 		const rows = session.page.locator('div.divide-y > div');
-		await expect(rows, 'six élèves listés').toHaveCount(6);
-		expect(await session.page.getByText('Pas de Palotin').count(), 'un seul sans Palotin').toBe(1);
-		const avecPalotin = (await rows.allInnerTexts()).filter((t) => !/Pas de Palotin/.test(t));
-		expect(avecPalotin.length).toBe(5);
-		for (const row of avecPalotin) {
+		await expect(async () => {
+			await session.page.getByRole('button', { name: /1SPE 2\s*6\/6/ }).click({ timeout: 5000 });
+			await expect(rows, 'six élèves listés').toHaveCount(6, { timeout: 4000 });
+		}).toPass({ timeout: 40_000 });
+		expect(await session.page.getByText('Pas de Palotin').count(), 'aucun sans Palotin').toBe(0);
+		for (const row of await rows.allInnerTexts()) {
 			expect(row, 'niveau + Constance').toMatch(/\d+\s*\n?\s*\d+ sem\./);
 			expect(row, 'nom de Palotin').toMatch(
 				/Pile|Giron|Cotice|Bande|Chef|Franc|Bordure|Chevron|Pal|Fasce/i

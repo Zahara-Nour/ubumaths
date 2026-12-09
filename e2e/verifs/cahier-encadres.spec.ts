@@ -71,6 +71,10 @@ test.describe('encadrés d’activité', () => {
 	});
 
 	test('menu `/` en début de ligne : filtre, Entrée insère l’encadré', async ({ page }) => {
+		// La séance peut déjà porter des encadrés (base locale, essais à la main) : on compte
+		// à partir de ce qu'elle contient (nuit du 2026-12-09).
+		const exercises = lessonEditor(page).locator('[data-activity="exercises"]');
+		const before = await exercises.count();
 		await newLineAtEnd(page);
 		await page.keyboard.type('/ex');
 		const menu = page.getByRole('listbox', { name: 'Types d’encadré' });
@@ -79,7 +83,8 @@ test.describe('encadrés d’activité', () => {
 		await page.keyboard.press('Enter');
 		await page.keyboard.type('Manuel p. 112');
 
-		const box = lessonEditor(page).locator('[data-activity="exercises"]').last();
+		await expect(exercises).toHaveCount(before + 1);
+		const box = exercises.filter({ hasText: 'Manuel p. 112' });
 		await expect(box).toContainText('Exercices');
 		await expect(box).toContainText('Manuel p. 112');
 		await expect(lessonEditor(page)).not.toContainText('/ex');
@@ -96,6 +101,9 @@ test.describe('encadrés d’activité', () => {
 	});
 
 	test('bouton « Activité ▾ », puis étiquette : changer de type, retirer', async ({ page }) => {
+		// Encadrés « Évaluation » déjà présents dans la séance : on revient à leur nombre
+		const assessments = lessonEditor(page).locator('[data-activity="assessment"]');
+		const before = await assessments.count();
 		await newLineAtEnd(page);
 		await page.getByRole('button', { name: 'Activité ▾' }).click();
 		await page.getByRole('menuitem', { name: 'Correction' }).click();
@@ -108,12 +116,12 @@ test.describe('encadrés d’activité', () => {
 
 		await box.getByRole('button', { name: /Correction/ }).click();
 		await page.getByRole('menuitem', { name: 'Évaluation' }).click();
-		const changed = lessonEditor(page).locator('[data-activity="assessment"]').last();
+		const changed = assessments.filter({ hasText: 'Devoir 3' });
 		await expect(changed).toContainText('Devoir 3');
 
 		await changed.getByRole('button', { name: /Évaluation/ }).click();
 		await page.getByRole('menuitem', { name: 'Retirer l’encadré' }).click();
-		await expect(lessonEditor(page).locator('[data-activity="assessment"]')).toHaveCount(0);
+		await expect(assessments).toHaveCount(before);
 		await expect(lessonEditor(page)).toContainText('Devoir 3');
 	});
 });
