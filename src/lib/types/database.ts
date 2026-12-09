@@ -454,6 +454,95 @@ export type Database = {
 				};
 				Relationships: [];
 			};
+			blockly_exercise_solutions: {
+				Row: {
+					configuration: NonNullable<Json>;
+					exercise_id: string;
+					solution: NonNullable<Json>;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					configuration: NonNullable<Json>;
+					exercise_id: string;
+					solution: NonNullable<Json>;
+					updated_at?: string;
+				};
+				Update: {
+					configuration?: NonNullable<Json>;
+					exercise_id?: string;
+					solution?: NonNullable<Json>;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'blockly_exercise_solutions_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: true;
+						referencedRelation: 'blockly_exercises';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			blockly_exercises: {
+				Row: {
+					author_id: string;
+					created_at: string;
+					id: string;
+					instructions: string;
+					is_public: boolean;
+					level: string;
+					starter: NonNullable<Json>;
+					title: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					author_id: string;
+					created_at?: string;
+					id?: string;
+					instructions?: string;
+					is_public?: boolean;
+					level?: string;
+					starter?: NonNullable<Json>;
+					title: string;
+					updated_at?: string;
+				};
+				Update: {
+					author_id?: string;
+					created_at?: string;
+					id?: string;
+					instructions?: string;
+					is_public?: boolean;
+					level?: string;
+					starter?: NonNullable<Json>;
+					title?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'blockly_exercises_author_id_fkey';
+						columns: ['author_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercises_author_id_fkey';
+						columns: ['author_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'blockly_exercises_author_id_fkey';
+						columns: ['author_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			bonus_history: {
 				Row: {
 					class_id: string | null;

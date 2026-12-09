@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-234 tables · 24 vues · 377 fonctions. Colonne suivie de `?` : peut être nulle.
+236 tables · 24 vues · 377 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (27)
 
@@ -691,6 +691,20 @@ Liens : `notebook_id` → `python_notebooks` · `user_id` → `profiles`
 ### `python_notebooks`
 
 `author_id` · `content` · `created_at` · `description?` · `id` · `is_public?` · `is_template` · `template_category?` · `title` · `updated_at`
+
+Liens : `author_id` → `profiles`
+
+## Blocs (exercices de programmation) (2)
+
+### `blockly_exercise_solutions`
+
+`configuration` · `exercise_id` · `solution` · `updated_at`
+
+Liens : `exercise_id` → `blockly_exercises`
+
+### `blockly_exercises`
+
+`author_id` · `created_at` · `id` · `instructions` · `is_public` · `level` · `starter` · `title` · `updated_at`
 
 Liens : `author_id` → `profiles`
 
