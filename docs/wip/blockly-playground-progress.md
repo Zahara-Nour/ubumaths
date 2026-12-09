@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 2a ouverte._
+_Mis à jour le 2026-12-09, après #3808._
 
-- **État** : étape 2 (exercices Blocs), phase 0 validée (§ 6), découpage 2a / 2b / 2c (§ 7) ; PR 2a (vérification seule, sans base) ouverte, § 8 · **Prochaine action** : merger 2a à la CI verte, puis PR 2b (table, RLS selon l'accès de Q1, API, `security-auditor`) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` (tests) ; la vérification tourne sur le serveur → budget de pas, cas cachés sans nombre · **Worktree / branche** : `ubumaths-wt-blockly-exercices` / `feat/blockly-exercices`
+- **État** : étape 2 (exercices Blocs) : phase 0 validée (§ 6), découpage 2a / 2b / 2c (§ 7) ; 2a (vérification seule, `exercices/`) mergée (#3808), rien en prod · **Prochaine action** : PR 2b dans un worktree neuf (`ubumaths-wt-blockly-exercices-base`) : table des exercices + table à part pour la solution et les cas cachés (auteur seul, modèle des énigmes `riddle_solutions` : le serveur la lit par le client service, seulement pour un exercice déjà lu sous la RLS de la personne) ; routes prof et publiques (vérifier, borné en fréquence) ; tests d'intégration vus rouges ; `code-reviewer` + `security-auditor` · **En attente de David** : rien (accès tranché en Q1) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` (tests) ; imports `#lib` avec extension (`.ts`) ; exercices Python : solution lisible en base pour un exercice public, à NE PAS reproduire · **Worktree / branche** : aucun
 
 ---
 
