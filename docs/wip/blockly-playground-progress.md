@@ -41,6 +41,18 @@ Doc : [blockly.md](../systeme/blockly.md).
   maintenant, plus tard, jamais ? (Tout programme venu d'un autre exige l'interpréteur, ADR 0039.)
 - **Q5 — Exécution** (architecture, à trancher par David) : étendre l'interpréteur de Chiphre aux
   blocs génériques (dans la ligne de l'ADR 0039 ; recommandation), ou autre voie.
+
+## 3. Décisions
+
+- **2026-12-09 — Q5 : l'interpréteur** (David). Les blocs génériques passent par l'interpréteur de
+  Chiphre (ADR 0039), en étendant le moteur commun (`creerMoteur`).
+- **Option écartée : JavaScript dans un cadre isolé** (`<iframe sandbox="allow-scripts">`, origine
+  opaque, worker interne coupé au délai). Jamais étudiée avant (rien dans le journal archivé
+  `blockly`). Faisable pour le jeu libre, mais la correction l'exclut : en évaluation le serveur
+  rejoue le programme (`evaluation-attempts.ts` → `validateAnswer` → `jugerProgrammeTortue`) ;
+  exécuter du JS d'élève côté serveur est exclu, et un résultat envoyé par le navigateur se
+  falsifie. Un montage mixte (cadre pour le jeu, interpréteur pour les exercices) ferait deux
+  moteurs qui peuvent diverger, pour n'économiser que les blocs jamais corrigés.
 - **2026-12-09 — « exercice Blocks »** (David) : l'élève fait ou complète un programme en blocs
   qui répond à une consigne, vérifié automatiquement. Ni une question (trop légère), ni un exercice
   de fiche (pas corrigé par la machine) : modèle = les **exercices Python** (`/python-exercises` :
