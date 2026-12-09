@@ -830,7 +830,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'hidden_assessment_worksheets(p_ids uuid[])': {
 		categorie: 'non-personnel',
 		justification:
-			'auth.uid() non NULL ; parmi les identifiants DONNÉS (500 au plus), ceux encore cachés — aucune donnée de compte (cahier de texte PR 5)'
+			'auth.uid() non NULL ; parmi les identifiants DONNÉS (500 au plus) et cités dans une séance publiée et passée d’une classe dont auth.uid() est membre actif, ceux encore cachés — aucune donnée de compte (cahier de texte PR 5)'
 	},
 	'get_series_items_for_launch(p_series_id uuid)': {
 		categorie: 'non-personnel',

@@ -35,7 +35,7 @@
 --
 -- ROLLBACK (dans cet ordre) :
 --   1. Restaurer `get_worksheet_by_share_token` telle qu'écrite dans
---      20261203192014_versions_fiche_socle.sql (CREATE OR REPLACE, lignes 866-1030).
+--      20261204063208_declinaisons_fiche_socle.sql (CREATE OR REPLACE, lignes 1107-1296).
 --   2. Restaurer `get_class_journal_by_share_token` telle qu'écrite dans
 --      20260910180000_drop_legacy_homework_columns.sql (lignes 60-135), puis
 --      `alter function public.get_class_journal_by_share_token(text)
@@ -44,6 +44,7 @@
 --      drop function public.hidden_assessment_worksheets(uuid[]);
 --      drop function public.worksheet_reader_payload(uuid);
 --      drop function public.strip_worksheet_references(text, uuid[]);
+--      drop function public.cited_worksheet_ids(text);
 --      drop function public.unreleased_assessment_worksheets(uuid[]);
 --      drop function public.assessment_release_at(uuid);
 --      drop function public.journal_session_end_at(uuid, date);
@@ -225,7 +226,8 @@ $$;
 -- 4. Ce que lit un lecteur d'une fiche (lien public, élève d'un sujet ouvert)
 -- -----------------------------------------------------------------------------
 
--- Corps repris de get_worksheet_by_share_token (20261203192014), sans changement :
+-- Corps repris de get_worksheet_by_share_token (20261204063208, déclinaisons : seules
+-- les lignes de la principale), sans changement :
 -- une seule définition de « ce que voit un lecteur » pour les deux chemins.
 create or replace function public.worksheet_reader_payload(p_worksheet_id uuid)
 returns jsonb
@@ -261,7 +263,11 @@ as $function$
 			where wc.worksheet_id = w.id
 		), '[]'::jsonb),
 		'translations', w.translations,
-		'total_points', w.total_points,
+		'total_points', (
+			-- Total fixé à la main : celui de la version montrée (ADR 0050, Q6)
+			select wv.total_points from public.worksheet_versions wv
+			where wv.id = public.latest_ready_worksheet_version(w.id)
+		),
 		'estimated_duration_minutes', w.estimated_duration_minutes,
 		-- Le style de la fiche (ADR 0028, lot 4a, D11) : le PDF le suit. Un style
 		-- de Chiphre est dans le code ; seule la fiche d'un style de l'AUTEUR de la
@@ -297,6 +303,20 @@ as $function$
 			)
 			from public.worksheet_sections s
 			where s.worksheet_version_id = public.latest_ready_worksheet_version(w.id)
+				-- Une section vide, ou avec une ligne de la principale (ADR 0050, Q17)
+				and (
+					not exists (select 1 from public.worksheet_exercises x where x.section_id = s.id)
+					or exists (
+						select 1 from public.worksheet_exercises x
+						where x.section_id = s.id
+							and not exists (
+								select 1
+								from public.worksheet_exercise_track_exclusions ex
+								join public.worksheet_tracks t on t.id = ex.track_id and t.is_main
+								where ex.worksheet_exercise_id = x.id
+							)
+					)
+				)
 		), '[]'::jsonb),
 		'exercises', coalesce((
 			select jsonb_agg(
@@ -334,6 +354,13 @@ as $function$
 			join public.exercises e on e.id = we.exercise_id
 			join public.exercise_versions v on v.id = we.exercise_version_id
 			where we.worksheet_version_id = public.latest_ready_worksheet_version(w.id)
+				-- Les lignes de la principale (ADR 0050)
+				and not exists (
+					select 1
+					from public.worksheet_exercise_track_exclusions ex
+					join public.worksheet_tracks t on t.id = ex.track_id and t.is_main
+					where ex.worksheet_exercise_id = we.id
+				)
 		), '[]'::jsonb)
 	)
 	from public.worksheets w
@@ -360,8 +387,10 @@ grant execute on function public.assessment_release_at(uuid) to service_role;
 -- L'élève lit ses séances sous la RLS ; le serveur retire, avant l'envoi, les
 -- références aux sujets encore cachés. Il ne peut pas lire les séances des
 -- autres classes (qui fixent l'heure) : d'où DEFINER.
--- Rend seulement, parmi les identifiants DONNÉS, ceux encore cachés : rien sur
--- une fiche dont l'appelant ne connaît pas déjà l'identifiant.
+-- Rend seulement, parmi les identifiants DONNÉS ET cités dans une séance
+-- publiée et passée d'une classe dont l'appelant est membre actif, ceux encore cachés : rien
+-- sur une fiche que ses propres séances ne citent pas (pas d'oracle d'une école
+-- à l'autre).
 create or replace function public.hidden_assessment_worksheets(p_ids uuid[])
 returns uuid[]
 language plpgsql
@@ -377,7 +406,30 @@ begin
 		raise exception 'hidden_assessment_worksheets: 500 identifiants au plus'
 			using errcode = '22023';
 	end if;
-	return public.unreleased_assessment_worksheets(p_ids);
+	return public.unreleased_assessment_worksheets(array(
+		select w
+		from unnest(p_ids) w
+		where exists (
+			-- Même portée que la RLS élève de class_journal_entries (classe
+			-- désactivée comprise) : toute séance qu'il lit est masquée.
+			select 1
+			from public.class_members cm
+			join public.class_journal_entries e on e.class_id = cm.class_id
+			where cm.student_id = auth.uid()
+				and cm.status = 'active'
+				and e.is_published
+				and e.entry_date <= current_date
+				and (
+					position('[[worksheet:' || w::text in lower(coalesce(e.lesson_content, ''))) > 0
+					or exists (
+						select 1
+						from public.journal_entry_homework h
+						where h.entry_id = e.id
+							and position('[[worksheet:' || w::text in lower(h.content)) > 0
+					)
+				)
+		)
+	));
 end;
 $$;
 
@@ -421,12 +473,12 @@ begin
 			and e.is_published
 			and e.entry_date <= current_date
 			and (
-				position('[[worksheet:' || p_worksheet_id::text in coalesce(e.lesson_content, '')) > 0
+				position('[[worksheet:' || p_worksheet_id::text in lower(coalesce(e.lesson_content, ''))) > 0
 				or exists (
 					select 1
 					from public.journal_entry_homework h
 					where h.entry_id = e.id
-						and position('[[worksheet:' || p_worksheet_id::text in h.content) > 0
+						and position('[[worksheet:' || p_worksheet_id::text in lower(h.content)) > 0
 				)
 			)
 	) into v_cite;
@@ -493,12 +545,12 @@ begin
 			and e.is_published
 			and e.entry_date <= current_date
 			and (
-				position('[[worksheet:' || p_worksheet_id::text in coalesce(e.lesson_content, '')) > 0
+				position('[[worksheet:' || p_worksheet_id::text in lower(coalesce(e.lesson_content, ''))) > 0
 				or exists (
 					select 1
 					from public.journal_entry_homework h
 					where h.entry_id = e.id
-						and position('[[worksheet:' || p_worksheet_id::text in h.content) > 0
+						and position('[[worksheet:' || p_worksheet_id::text in lower(h.content)) > 0
 				)
 			)
 	) into v_cite;

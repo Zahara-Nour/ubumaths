@@ -27,6 +27,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
 import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
 import { createJournalEntry, updateJournalEntry } from '#lib/server/journal.ts';
+import { load as loadStudentEntry } from '../../src/routes/(protected)/dashboard/student/cahier-texte/[entryId]/+page.server';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -77,6 +78,20 @@ async function insert<T = { id: string }>(table: string, row: Record<string, unk
 const evaluation = (id: string, label: string) =>
 	`> [!évaluation]\n> Contrôle sur les suites : [[worksheet:${id}|${label}]]`;
 
+/** La page séance de l'élève, chargée comme SvelteKit le ferait, sous SA session. */
+async function studentEntryPage(email: string, id: string, entryId: string) {
+	const client = await createAuthenticatedClient(email);
+	const result = (await loadStudentEntry({
+		params: { entryId },
+		locals: {
+			supabase: client,
+			safeGetSession: async () => ({ user: { id } }),
+			user: { id }
+		}
+	} as never)) as { entry: { lessonContent: string | null; homework: { content: string }[] } };
+	return JSON.stringify(result.entry);
+}
+
 describe('sujets d’évaluation du cahier de texte', () => {
 	let teacherId: string;
 	let schoolId: string;
@@ -86,6 +101,7 @@ describe('sujets d’évaluation du cahier de texte', () => {
 	let sujet: string;
 	let ordinaire: string;
 	let futureEntryId: string;
+	let pastEntryId: string;
 	let student: { id: string; email: string };
 	let outsider: { id: string; email: string };
 
@@ -151,6 +167,7 @@ describe('sujets d’évaluation du cahier de texte', () => {
 			lesson_content: `${evaluation(sujet, 'Sujet A')}\n\nExercices : [[worksheet:${ordinaire}|Fiche ordinaire]]`,
 			assessment_worksheet_ids: [sujet]
 		});
+		pastEntryId = past.id;
 		await insert('journal_entry_homework', {
 			entry_id: past.id,
 			content: `Revoir [[worksheet:${sujet}|Sujet A]] et [[worksheet:${ordinaire}|Fiche ordinaire]]`,
@@ -293,6 +310,23 @@ describe('sujets d’évaluation du cahier de texte', () => {
 			expect(hidden).toEqual([sujet]);
 		});
 
+		it('page séance de l’élève : ni lien ni nom du sujet, texte et travail compris', async () => {
+			const page = await studentEntryPage(student.email, student.id, pastEntryId);
+			expect(page).not.toContain(sujet);
+			expect(page).not.toContain('Sujet A');
+			expect(page).toContain('Contrôle sur les suites');
+			expect(page).toContain(`[[worksheet:${ordinaire}|Fiche ordinaire]]`);
+		});
+
+		it('élève d’une autre classe : hidden_assessment_worksheets ne dit rien du sujet', async () => {
+			const client = await createAuthenticatedClient(outsider.email);
+			const { data, error } = await rpc(client)('hidden_assessment_worksheets', {
+				p_ids: [sujet]
+			});
+			expect(error).toBeNull();
+			expect(data).toEqual([]);
+		});
+
 		it('visiteur sans compte : hidden_assessment_worksheets refusée', async () => {
 			const { error } = await rpc(anon())('hidden_assessment_worksheets', { p_ids: [sujet] });
 			expect(error).not.toBeNull();
@@ -369,6 +403,11 @@ describe('sujets d’évaluation du cahier de texte', () => {
 		it('lien public : le sujet réapparaît dans le texte', async () => {
 			const { data } = await rpc(anon())('get_class_journal_by_share_token', { p_token: TOKEN });
 			expect(JSON.stringify(data)).toContain(`[[worksheet:${sujet}|Sujet A]]`);
+		});
+
+		it('page séance de l’élève : le sujet réapparaît', async () => {
+			const page = await studentEntryPage(student.email, student.id, pastEntryId);
+			expect(page).toContain(`[[worksheet:${sujet}|Sujet A]]`);
 		});
 
 		it('élève de la classe : sujet ouvert, avec la correction', async () => {

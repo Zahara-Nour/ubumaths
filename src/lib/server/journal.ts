@@ -126,7 +126,7 @@ export async function createJournalEntry(
 	try {
 		assessmentIds = assessmentIdsOf(input.lessonContent);
 	} catch (e) {
-		return { data: null, error: e as Error };
+		return { data: null, error: e instanceof Error ? e : new Error(String(e)) };
 	}
 
 	// Create the entry
@@ -181,7 +181,7 @@ export async function updateJournalEntry(
 		try {
 			updateData.assessment_worksheet_ids = assessmentIdsOf(input.lessonContent);
 		} catch (e) {
-			return { data: null, error: e as Error };
+			return { data: null, error: e instanceof Error ? e : new Error(String(e)) };
 		}
 	}
 	if (input.isPublished !== undefined) updateData.is_published = input.isPublished;
