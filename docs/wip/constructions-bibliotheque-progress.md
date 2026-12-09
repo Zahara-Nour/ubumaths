@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3813._
+_Mis à jour le 2026-12-09, PR 2 du lot 1 en cours._
 
-- **État** : PR 1 du lot 1 (#3813, rangement par niveau, groupe, rang) mergée ; migration `20261209171930` jouée en prod le 2026-12-09. Code PAS en prod (pas de `deploy:prod` demandé) : l'ancien code ignore les colonnes neuves, sans casse.
-- **Prochaine action** : PR 2 du lot 1 = écrire les 25 constructions du § 4 (décisions en fin de § 4 : F2 → lot 2, A4 ajoutée). Phase 0 d'abord : comment elles arrivent en prod (saisies par le prof dans l'éditeur, ou migration de contenu comme les modèles) — à demander à David.
+- **État** : PR 1 (#3813) mergée, migration jouée en prod, code pas encore déployé. PR 2 (les 25 constructions) en cours, § 6.
+- **Prochaine action** : écrire les 25 scripts (`src/lib/constructions-library/classiques.ts`) + test qui les joue ; migration de contenu en brouillon ; vérif à l'écran ; revue ; PR.
 - **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (celui de #3813 retiré) ; le prochain : `ubumaths-wt-constructions-bibliotheque-lot1`.
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot1` · `feat/constructions-bibliotheque-lot1`.
 
 ---
 
@@ -133,3 +133,32 @@ composables de 6e–5e en font 8 de plus.
   sont réunies (accès tranché, rouge vérifié, audit sans bloquant, additive + rollback).
 - #3813 mergée le 2026-12-09 (CI verte, `pr:merger`) ; `db:migrate` : une seule migration en
   attente (la nôtre, vérifié par `migration list --linked`), jouée.
+
+## 6. PR 2 du lot 1 — les 25 constructions (2026-12-09)
+
+### Décision (David, « je te suis », 2026-12-09)
+
+- **Arrivée en prod : migration de contenu**, comme les modèles de questions. Les scripts vivent
+  dans le dépôt (`src/lib/constructions-library/classiques.ts`), un test joue chacun jusqu'au bout ;
+  la migration est générée depuis ce fichier.
+- **En brouillon** (`is_public = false`) : David relit dans l'éditeur et coche « publiée » une par une.
+  Rien n'apparaît sur `/constructions` sans lui.
+
+### Comportements
+
+- **Nominal** : après `db:migrate`, le prof voit 25 brouillons neufs, chacun avec titre, description,
+  niveau, groupe et rang ; chaque script se joue jusqu'au bout sans « ⚠ Arrêt ».
+- **Limite** : la migration rejouée n'ajoute rien de plus (identifiants fixes, `on conflict do
+nothing`) ; une construction déjà retouchée par le prof n'est pas écrasée.
+- **Erreur** : un script qui ne se joue plus (moteur changé) fait rougir le test, pas la prod.
+- **Accès** : aucun changement (brouillons lus par le prof seul ; publiées comme avant).
+
+### Rangs (simple → complexe : niveau, puis groupe)
+
+10 Milieu à la règle graduée (CE2) · 20 Cercle de centre O passant par A (CM1) · 30 Perpendiculaire
+à l'équerre (CM1) · 40 Carré · 50 Rectangle (CM1) · 60–70 Parallèles à l'équerre (6e) · 80–90
+Médiatrice règle + équerre, compas arcs égaux (6e) · 100 Bissectrice au rapporteur (6e) · 110
+Triangle équilatéral (6e) · 120 Symétrique au compas (6e) · 130–140 Perpendiculaires au compas (5e) ·
+150–160 Parallèles au compas (5e) · 170 Médiatrice cercles de rayon AB (5e) · 180–190 Bissectrices au
+compas (5e) · 200 Reporter un angle · 210 Symétrique par rapport à un point · 220 Hauteur · 230
+Médiane · 240 Cercle circonscrit · 250 Centre d'un cercle (5e). Groupes : ceux du tableau du § 4.
