@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3819._
+_Mis à jour le 2026-12-09, après #3819 et `db:migrate`._
 
-- **État** : #3819 mergée (règle du recto sans saisie + consigne ajoutée à 11 modèles publiés). Worktree retiré.
-- **Prochaine action** : `pnpm db:migrate` de `20261209210259_questions_carte_sans_case_contenu.sql` (contenu seul, aucun accès modifié), après `migration list --linked` ; puis `deploy:prod` pour le code (sur demande de David).
-- **En attente de David** : go pour `db:migrate` et pour la mise en prod.
+- **État** : #3819 mergée ; migration `20261209210259` jouée en prod le 2026-12-09 (consigne des 11 modèles publiés). Worktree retiré.
+- **Prochaine action** : `deploy:prod` pour le code (règle du recto sans saisie), sur demande de David ; puis archiver le chantier.
+- **En attente de David** : go pour la mise en prod.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : aucun (chantier à archiver après la mise en prod).
 
