@@ -42,6 +42,7 @@
 		figureVersion?: number;
 		width?: number;
 		height?: number;
+		/** Grille et axes, et les projections pointillées d'un point libre qui apparaît. */
 		showGrid?: boolean;
 		interactive?: boolean;
 		class?: string;
@@ -410,7 +411,7 @@
 				{#if pt && sty}
 					{@const s = pointScale}
 					{@const op = pointAnimProgress}
-					{#if el && isFreePoint(el)}
+					{#if showGrid && el && isFreePoint(el)}
 						{@const origin = transformer.mathToSvg(0, 0)}
 						{@const xMath = geoToNumber(el.position.x)}
 						{@const yMath = geoToNumber(el.position.y)}

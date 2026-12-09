@@ -83,14 +83,24 @@ _Vérifié le 2026-12-08._
 Traitées par `handleDirective` (`core/executor.ts:921-988`).
 Chaque directive occupe **une entrée du curseur** (0 ms sauf `@pause`).
 
-| Directive                                    | Effet                                                                                                                                                                 |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@instrument("regle", x=…, y=…, rotation=…)` | Montre l'instrument et le place (unités math, rotation en degrés). Noms : `regle`, `compas`, `rapporteur`, `equerre`, `crayon` (`executor.ts:106-112`).               |
-| `@instruction("texte")`                      | Consigne affichée sous la toile (`ConstructionPlayer.svelte:391-412`) jusqu'à la suivante. La consigne de la sous-étape en cours s'affiche dessous (§ 4).             |
-| `@vitesse(f)`                                | Fixe le facteur de vitesse à `f > 0` à partir de cette ligne ; un second `@vitesse` remplace le premier (lue à la pré-simulation seulement, `executor.ts:1367-1372`). |
-| `@pause(ms)`                                 | Entrée vide de `ms` millisecondes (300 par défaut).                                                                                                                   |
-| `@cacher` / `@cacher("compas")`              | Cache tous les instruments / un instrument.                                                                                                                           |
-| `@montrer("compas")`                         | Montre un instrument.                                                                                                                                                 |
+| Directive                                    | Effet                                                                                                                                                                                               |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@instrument("regle", x=…, y=…, rotation=…)` | Montre l'instrument et le place (unités math, rotation en degrés). Noms : `regle`, `compas`, `rapporteur`, `equerre`, `crayon` (`executor.ts:106-112`).                                             |
+| `@instruction("texte")`                      | Consigne affichée sous la toile (`ConstructionPlayer.svelte:391-412`) jusqu'à la suivante. La consigne de la sous-étape en cours s'affiche dessous (§ 4).                                           |
+| `@vitesse(f)`                                | Fixe le facteur de vitesse à `f > 0` à partir de cette ligne ; un second `@vitesse` remplace le premier (lue à la pré-simulation seulement, `executor.ts:1367-1372`).                               |
+| `@pause(ms)`                                 | Entrée vide de `ms` millisecondes (300 par défaut).                                                                                                                                                 |
+| `@cacher` / `@cacher("compas")`              | Cache tous les instruments / un instrument.                                                                                                                                                         |
+| `@montrer("compas")`                         | Montre un instrument.                                                                                                                                                                               |
+| `@repere`                                    | Grille, axes et projections pointillées d'un point libre qui apparaît, sur la page de lecture (`core/repere.ts`, lu par `ConstructionPlayer.svelte`) ; sans effet à l'exécution. Voir § « Repère ». |
+
+**Repère** (décision de David, 2026-12-09) : la page `/constructions/[id]` joue le lecteur avec
+`showGrid={false}` ; une construction n'y montre ni grille, ni axes, ni les projections et
+coordonnées d'un point libre qui apparaît (`ConstructionCanvas.svelte`, couche `points-overlay`),
+sauf si son script écrit `@repere`. Repère affiché = `showGrid` du lecteur **ou** `@repere` :
+l'éditeur (`ScriptEditor.svelte`) et la page de conversion passent `showGrid={true}` et gardent
+toujours le leur ; la démo (`DemoConstructionCard.svelte`) passe `false`, donc plus de projections
+sans `@repere`. Tests : `core/__tests__/repere.test.ts`,
+`components/__tests__/ConstructionPlayer-repere.svelte.test.ts`.
 
 Un nom de directive ou d'instrument inconnu est **ignoré sans message** (pas de `default` dans le
 `switch`). Masquer un point se fait avec les builtins `masque(…)` / `montre(…)`, pas avec ces
@@ -281,7 +291,7 @@ _Vérifié le 2026-12-08._
 | polygone (`polygone`, `triangle_equilateral` sans décorateur, `carre`…) | **un pas de frise par côté** (AB, BC, …, dernier → premier), chacun à la vitesse d'un segment ; côté déjà tracé par un segment visible entre ces deux sommets (un sens ou l'autre) sauté | règle + crayon, à chaque côté                      |
 | `circleByRadius`, `circleByPoint`, `arcByAngles`, `arcByPoints`         | tracé progressif                                                                                                                                                                         | compas (ouverture, levée, rotation)                |
 | `line`, `ray`                                                           | fondu (droite infinie)                                                                                                                                                                   | aucun                                              |
-| point                                                                   | fondu + rebond (+ projections sur les axes pour un point libre)                                                                                                                          | aucun                                              |
+| point                                                                   | fondu + rebond (+ projections sur les axes pour un point libre, repère affiché seulement)                                                                                                | aucun                                              |
 | tout le reste (courbe, texte, angle…)                                   | apparaît d'un coup                                                                                                                                                                       | aucun                                              |
 
 Liste des types tracés : `DRAWABLE_TYPES` (`types.ts`).
