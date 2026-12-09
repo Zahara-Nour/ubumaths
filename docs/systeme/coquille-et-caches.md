@@ -60,7 +60,8 @@ _Vérifié le 2026-12-08._
   champ et la page resterait décalée (V228) ;
 - sur mobile, le menu ouvre un tiroir (`Sheet`) avec les mêmes liens, le thème, la taille du
   texte et, connecté, « Mon cabinet » et « Déconnexion » ;
-- sur `/` seulement, le bouton « Infos et confidentialité » en bas à droite (`InfoPanel`, règle
+- sur `/` seulement, le bouton « Infos et confidentialité » : une icône « ? » seule, flottante en
+  bas à droite, sans bande de pied de page (`InfoPanel`, règle
   `showsInfoButton` de `src/lib/utils/footer.ts`) : à propos, démonstrations (`/demo`), données
   personnelles, CGU, éditeur,
   copyright, version.

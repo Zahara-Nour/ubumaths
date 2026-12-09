@@ -23,4 +23,9 @@ describe('pied de page de l’accueil', () => {
 		expect(layout).toMatch(/import InfoPanel from '#lib\/components\/InfoPanel\.svelte'/);
 		expect(layout).toMatch(/<InfoPanel\s*\/>/);
 	});
+
+	it('pose le bouton en flottant, sans bande de pied de page (décision du 2026-12-09)', () => {
+		expect(layout).not.toMatch(/<footer/);
+		expect(layout).toMatch(/<div class="fixed right-3 [^"]*">\s*<InfoPanel\s*\/>/);
+	});
 });
