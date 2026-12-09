@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3812._
+_Mis à jour le 2026-12-09, après #3812 et la validation des choix de 2b / 2c._
 
-- **État** : étape 2 FINIE — 2a (#3808), 2b (#3810, migration en prod), 2c (#3812, pages) mergées ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : étape 3 (affectation d'un exercice Blocs, tentatives, résultats : migration, phase 0 et question d'accès à poser à David) — rien à faire avant son go · **En attente de David** : `deploy:prod` s'il veut les exercices Blocs en prod ; 4 choix faits sans lui en 2b (§ 9 : admin exclu des solutions et de l'écriture ; niveaux `ecole`/`college`/`lycee` ; console « pleine » à 100 000 caractères ; cas cachés devinables par essais) et 2 en 2c (§ 10 : exercice `[id]` hors du plan du site ; valeurs dans les entrées d'un bloc figé laissées à l'élève) · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` · **Worktree / branche** : aucun
+- **État** : étape 2 FINIE — 2a (#3808), 2b (#3810, migration en prod), 2c (#3812, pages) mergées ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : étape 3 (affectation d'un exercice Blocs, tentatives, résultats : migration, phase 0 et question d'accès à poser à David) — rien à faire avant son go · **En attente de David** : `deploy:prod` s'il veut les exercices Blocs en prod (rien d'autre : les 6 choix de 2b et 2c validés le 2026-12-09, § 3) · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` · **Worktree / branche** : aucun
 
 ## 1. Origine
 
@@ -86,6 +86,11 @@ Doc : [blockly.md](../systeme/blockly.md).
   - **Erreurs** (message en français, bloc fautif surligné) : division par zéro ; variable
     utilisée avant d'avoir une valeur ; élément hors de la liste ; texte + nombre ; entrée vide là
     où il faut une valeur.
+- **2026-12-09 — Choix de 2b et 2c validés** (David, « je valide », après #3812) : admin exclu
+  des solutions et de l'écriture des exercices Blocs ; niveaux `ecole` / `college` / `lycee` ;
+  console « pleine » à 100 000 caractères ; cas cachés devinables par essais (limite assumée) ;
+  page d'un exercice hors du plan du site (la liste y est) ; valeurs posées dans les entrées
+  d'un bloc figé laissées à l'élève (pour en figer une : un vrai bloc nombre, figé).
 - **2026-12-09 — Moteur neuf pour « Blocs »** (David, B) : un interpréteur à part
   (`src/lib/shared/blockly/programme/`), valeurs typées (nombre, texte, liste, vrai / faux),
   règles strictes (variable sans valeur, entrée vide → erreur). Réutilise la lecture
