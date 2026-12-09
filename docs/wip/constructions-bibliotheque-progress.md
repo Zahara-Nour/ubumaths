@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 du lot 1 validée (aucune PR)._
+_Mis à jour le 2026-12-09, après #3813._
 
-- **État** : phase 0 du lot 1 validée (§ 4, décisions en fin de section). Inventaire : `constructions-bibliotheque-inventaire.md`.
-- **Prochaine action** : PR 1 du lot 1 — migration (niveau, groupe, rang), éditeur, liste filtrée ; tests d'abord.
+- **État** : PR 1 du lot 1 (#3813, rangement par niveau, groupe, rang) mergée ; migration `20261209171930` jouée en prod le 2026-12-09. Code PAS en prod (pas de `deploy:prod` demandé) : l'ancien code ignore les colonnes neuves, sans casse.
+- **Prochaine action** : PR 2 du lot 1 = écrire les 25 constructions du § 4 (décisions en fin de § 4 : F2 → lot 2, A4 ajoutée). Phase 0 d'abord : comment elles arrivent en prod (saisies par le prof dans l'éditeur, ou migration de contenu comme les modèles) — à demander à David.
 - **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque` · `feat/constructions-bibliotheque`.
+- **Worktree / branche** : aucun (celui de #3813 retiré) ; le prochain : `ubumaths-wt-constructions-bibliotheque-lot1`.
 
 ---
 
@@ -108,3 +108,28 @@ composables de 6e–5e en font 8 de plus.
 - **Liste** : les 25 pages du tableau, sauf « Symétrique d'un point à l'équerre » (F2), qui passe au
   lot 2 (report à la règle graduée, comme en classe), remplacée par « Cercle de centre O passant par
   A » (A4, CM1, groupe Cercle, composé). Toujours 25 pages.
+
+## 5. PR 1 du lot 1 — rangement (2026-12-09)
+
+- Migration `20261209171930_constructions_bibliotheque_niveau_groupe_rang.sql` : colonnes
+  `grade` (CP…2, contrainte), `group_label` (≤ 80), `rank` (0–100 000) ; `get_public_constructions`
+  recréée (drop + create : son type de retour change) avec ces colonnes, triée par rang puis titre.
+  Additive, rollback en tête.
+- Preuve rouge : `tests/integration/constructions-lecture-publique.test.ts`, 4 rouges sans la
+  migration (colonnes, rangement, ordre, élève sans écriture), 14/14 avec. Le test « niveau inconnu »
+  attend le nom de la contrainte (sans migration il passait pour une autre raison).
+- Code : `src/lib/constructions-library/` (filtre, groupes, champs → API ; `LibraryFields.svelte`),
+  API (`librarySchema` dans POST et PUT, 400 sur niveau de lycée, rang décimal ou négatif, groupe
+  trop long), liste `/constructions` (filtre en boutons, groupes encadrés, badge de niveau, titres sur
+  deux lignes), éditeur (création et modification ; case native remplacée par `MyCheckbox`).
+- Vu à l'écran (base locale, 6 constructions « zz-démo » retirées après) : ordi et iPhone, 0 erreur ;
+  Chrome : filtres 5e / CE–CM / 3e (message vide), PUT 200 puis 400 sur `T_SPE`.
+- Revue `code-reviewer` : aucun bloquant. Corrigés : un rang décimal saisi part tel quel (l'API
+  répond 400 au lieu d'effacer le rang en silence) ; filtres cachés quand rien n'est publié. Laissé :
+  les brouillons du prof ne sont pas filtrés par niveau (voulu, la section « Publiées » seule l'est).
+- Audit `security-auditor` : aucun finding bloquant (fonction, droits sans PUBLIC, policies
+  inchangées, Zod aligné sur les contraintes, additive). Corrigés : rollback qui dit perdre le
+  rangement saisi ; test « élève » rendu indépendant de l'ordre. Les 4 conditions de `db:migrate`
+  sont réunies (accès tranché, rouge vérifié, audit sans bloquant, additive + rollback).
+- #3813 mergée le 2026-12-09 (CI verte, `pr:merger`) ; `db:migrate` : une seule migration en
+  attente (la nôtre, vérifié par `migration list --linked`), jouée.
