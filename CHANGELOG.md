@@ -2,6 +2,76 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.138.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.137.0...v0.138.0) (2026-12-09)
+
+### ✨ Features
+
+- **blockly:** pages des exercices Blocs (liste, page eleve, formulaire du prof) ([db634b8](https://github.com/Zahara-Nour/ubumaths/commit/db634b882fdb99c9a4130dccbe7f132798867a9f))
+- **blockly:** routes des exercices Blocs (lire, ecrire, verifier sans compte) ([40e2631](https://github.com/Zahara-Nour/ubumaths/commit/40e2631f0a3ec6c7f242fc8c96613026a91bd59d))
+- **blockly:** tables des exercices Blocs, solution a part (auteur seul) ([247d751](https://github.com/Zahara-Nour/ubumaths/commit/247d751692bc5c8afd3c5b21406060f68d40cc9a))
+- **constructions:** 25 constructions classiques en brouillon par migration ([f16b9f8](https://github.com/Zahara-Nour/ubumaths/commit/f16b9f8133c494fc5d0921052994d937b179632e))
+- **constructions:** ranger la bibliotheque par niveau, groupe et rang ([bb31736](https://github.com/Zahara-Nour/ubumaths/commit/bb31736e424fa43ab5897ce34f4b162f0047eacd))
+- **correction:** cadre arrondi de la solution mesure et dessine par-dessus la formule ([b6cf22a](https://github.com/Zahara-Nour/ubumaths/commit/b6cf22a95e8a69e67246f58f69310a9c409aa74c))
+- **panier:** barre d'actions en icones, lignes a 0 repetition gardees ([371b77d](https://github.com/Zahara-Nour/ubumaths/commit/371b77d7cb278809e7adceedb5b2633d88872749))
+- **series:** champ de reponse centre, sans menu ni texte d'aide ([764a188](https://github.com/Zahara-Nour/ubumaths/commit/764a188d4300ecf78d7b14e971f7385b0e303c8f))
+- **series:** plein ecran, calque sans en-tete ni menu et plein ecran du navigateur au lancement ([633f5f0](https://github.com/Zahara-Nour/ubumaths/commit/633f5f0fbc04d257b746cc83ac8459d1e7894329))
+
+### 🐛 Bug Fixes
+
+- **blockly:** erreur de lecture du role journalisee, types des tests de saisie ([4a1e8b3](https://github.com/Zahara-Nour/ubumaths/commit/4a1e8b35eef99c9cf8431c224efaf938caef75fe))
+- **blockly:** exercices Blocs, ecriture atomique et verdict borne (revues) ([b834228](https://github.com/Zahara-Nour/ubumaths/commit/b8342280596e2c82b49bd5da201cc0a87b8f2c2b))
+- **blockly:** mode retire de la configuration eleve (propriete jamais lue) ([a870be0](https://github.com/Zahara-Nour/ubumaths/commit/a870be0f93bee6730c94f3a8735cf84cf5f97bc0))
+- **blockly:** route verifier sans export non autorise par SvelteKit ([ae5047b](https://github.com/Zahara-Nour/ubumaths/commit/ae5047b4de96312e53eab301a49047eeb2917e01))
+- **blockly:** saisie relue a l'identique, programme garde par version, retours de revue ([2c43373](https://github.com/Zahara-Nour/ubumaths/commit/2c433739bef28a3d3d9a7e6395a8bc15977f3840))
+- **constructions:** bissectrices en demi-droite, tests des choregraphies et des arcs ([47ef007](https://github.com/Zahara-Nour/ubumaths/commit/47ef007312f6ffde52b3b36b4c050c530f8f2ca9))
+- **constructions:** rang decimal refuse par l'API, filtres caches sans publiee ([48b8826](https://github.com/Zahara-Nour/ubumaths/commit/48b88263cebdac692e422bf6aecb1d54a239e831))
+- **correction:** cadre mesure, recalage limite a la carte et arret propre (revue) ([9ad7b4f](https://github.com/Zahara-Nour/ubumaths/commit/9ad7b4f2e7923687e7ac5ed6172368bfdb2086bc))
+- **panier:** lignes a 0 hors des totaux du catalogue, infobulle au focus clavier ([18e4a84](https://github.com/Zahara-Nour/ubumaths/commit/18e4a84241f81153972229dbc8d0fcc0f6d8b8a4))
+- **series:** retour en haut dans le calque, serie sans modele publie, liste series sans elevation ([011ef94](https://github.com/Zahara-Nour/ubumaths/commit/011ef944fe1465b6871243575aa7937fb583f27b))
+
+### ⚡ Performance Improvements
+
+- **test:** lien de serie, ne lire que les modeles de la serie ([e38cdb4](https://github.com/Zahara-Nour/ubumaths/commit/e38cdb4aa0396eff81ade3fc7dd794f345dd5dd9))
+
+### 📚 Documentation
+
+- **auth:** liste des modeles d'une serie hors elevation ([bfc82ab](https://github.com/Zahara-Nour/ubumaths/commit/bfc82ab2e21a499cb497c54df00e80633008934a))
+- **blockly:** cle du programme garde par version, depart copie dans la solution ([88e72e2](https://github.com/Zahara-Nour/ubumaths/commit/88e72e26ea2dec53c99fb4e5c11ae2b088f195d6))
+- **blockly:** client service des exercices Blocs dans auth et serveur ([014f4b5](https://github.com/Zahara-Nour/ubumaths/commit/014f4b5db4163a96f2bddc3c9ce22f0c8c455bf1))
+- cadre mesure de la solution (questions, ubumark, demos), V279 clos, journal ([5690ba5](https://github.com/Zahara-Nour/ubumaths/commit/5690ba55d1186112d824abe0c255df8a9cce1d78))
+- **constructions:** constructions classiques livrees par migration en brouillon ([e358443](https://github.com/Zahara-Nour/ubumaths/commit/e358443533c51cb6b882f32fe424f907ca03d2b3))
+- **ecarts:** solution encadree illisible au lecteur d'ecran (v279) ([e26a258](https://github.com/Zahara-Nour/ubumaths/commit/e26a258012d0dfe78cca1be92f8d401f1e9cb41a))
+- **geometrie:** bibliotheque de constructions dans la carte du module ([11ed609](https://github.com/Zahara-Nour/ubumaths/commit/11ed609147e01299d6b7379c48ddd0d297847f91))
+- **navigation:** lien Mes exercices Blocs du tableau de bord du prof ([0c6bdcd](https://github.com/Zahara-Nour/ubumaths/commit/0c6bdcdb11ea4ec3916692310a1d0c2bfb6c7a7a))
+- **systeme:** couvre, en-tetes de cache et plein ecran du navigateur ([9b6be43](https://github.com/Zahara-Nour/ubumaths/commit/9b6be43ea32f288f5903d31a3e4ecf05334309ac))
+- **systeme:** modeles d'une serie, plein ecran, cases centrees, cadres remesures ([9be3bd2](https://github.com/Zahara-Nour/ubumaths/commit/9be3bd201db0bfae88a8248607fe73d74e603731))
+- **ubumark:** couvre measured-frame-latex.ts ([9907d42](https://github.com/Zahara-Nour/ubumaths/commit/9907d42a105bd4f1dfbeb1388a658646e44ac988))
+- **ui:** bouton d'action en icone seule (IconActionButton) ([fba86df](https://github.com/Zahara-Nour/ubumaths/commit/fba86dfd7777e944358ed2f758bb787d5cb4d506))
+- **wip:** blockly-playground, choix de 2b et 2c valides ([2790609](https://github.com/Zahara-Nour/ubumaths/commit/279060993c77f05a9caca5e161d5513360f377a7))
+- **wip:** blockly-playground, phase 0 de l'etape 3 posee ([7c35863](https://github.com/Zahara-Nour/ubumaths/commit/7c35863d5d1292651b4d6f089d42b67711a5886b))
+- **wip:** blockly-playground, phase 0 de l'etape 3 validee ([27f9009](https://github.com/Zahara-Nour/ubumaths/commit/27f9009b865564488b68449e0088dd50295d65be))
+- **wip:** blockly-playground, reprendre ici apres [#3810](https://github.com/Zahara-Nour/ubumaths/issues/3810) ([320a42b](https://github.com/Zahara-Nour/ubumaths/commit/320a42b3eedaf71f3be1c226993faf63d103f185))
+- **wip:** blockly-playground, reprendre ici apres [#3812](https://github.com/Zahara-Nour/ubumaths/issues/3812) ([fe4f303](https://github.com/Zahara-Nour/ubumaths/commit/fe4f303b1e7bb1b3dd8e25918f90c64f9cdfef22))
+- **wip:** clot constructions-publiques, ouvre constructions-bibliotheque (decisions de phase 0) ([3ab4921](https://github.com/Zahara-Nour/ubumaths/commit/3ab49218f54a8274c06c0f65d2b7ff206a45f691))
+- **wip:** constructions-bibliotheque, decisions du 2026-12-09 ([dbea17c](https://github.com/Zahara-Nour/ubumaths/commit/dbea17c7d7b70e56d597e41d6ed8f397ac398643))
+- **wip:** constructions-bibliotheque, filtre de la CI d'integration ([99a3c37](https://github.com/Zahara-Nour/ubumaths/commit/99a3c37437b91c488b89c0d70e854572f20ceb98))
+- **wip:** constructions-bibliotheque, phase 0 du lot 1 proposee ([82e13ed](https://github.com/Zahara-Nour/ubumaths/commit/82e13ed6c74030745db024a8d7eac98cb1464351))
+- **wip:** constructions-bibliotheque, phase 0 du lot 1 validee ([d34c7ad](https://github.com/Zahara-Nour/ubumaths/commit/d34c7adb1b04639b1770d76a1245fd5e6fcf6da6))
+- **wip:** constructions-bibliotheque, PR 1 codee, revues en cours ([5fe7dc9](https://github.com/Zahara-Nour/ubumaths/commit/5fe7dc92edbda06d7c63f9d0245fa14732553797))
+- **wip:** constructions-bibliotheque, PR 2 du lot 1 en migration de contenu ([0514a37](https://github.com/Zahara-Nour/ubumaths/commit/0514a3797966d1726afa1108e9f8141c0ee4b6be))
+- **wip:** constructions-bibliotheque, reprendre ici apres [#3813](https://github.com/Zahara-Nour/ubumaths/issues/3813) ([a4264c0](https://github.com/Zahara-Nour/ubumaths/commit/a4264c0fa28c27220b1cf016711b273fc5c7e2db))
+- **wip:** constructions-bibliotheque, reprendre ici apres [#3815](https://github.com/Zahara-Nour/ubumaths/issues/3815) ([e1b5ed7](https://github.com/Zahara-Nour/ubumaths/commit/e1b5ed7696e7a833174345c994edae223ab3c4db))
+- **wip:** constructions-bibliotheque, worktree du lot 1 retire ([1148226](https://github.com/Zahara-Nour/ubumaths/commit/11482264e5b0eedc80a98be0a716fd66ec870f2a))
+- **wip:** constructions-publiques, vu en prod, 3 scripts en erreur, suivi securite ([4f19be3](https://github.com/Zahara-Nour/ubumaths/commit/4f19be3be467a04ba48dbf9c138b6ad924009f37))
+- **wip:** inventaire de la bibliotheque de constructions (proposition) ([99c4ce1](https://github.com/Zahara-Nour/ubumaths/commit/99c4ce19b7227cec5724a2a75f96fbcfb1f449bf))
+- **wip:** panier-test-ux clos ([#3816](https://github.com/Zahara-Nour/ubumaths/issues/3816)), journal archive ([e257d39](https://github.com/Zahara-Nour/ubumaths/commit/e257d3948ec797e36eac709cf8b025048abbf9c2))
+- **wip:** panier-test-ux, cadre mesure comme la demo structure ([7d36604](https://github.com/Zahara-Nour/ubumaths/commit/7d366046183b5f267b2097e2364f7ab22ee2f16a))
+- **wip:** panier-test-ux, PR B en revue, cause du cadre trouvee ([de9abed](https://github.com/Zahara-Nour/ubumaths/commit/de9abedbcae56880543fdfa1791702efb29c37b1))
+- **wip:** panier-test-ux, reprendre ici apres [#3811](https://github.com/Zahara-Nour/ubumaths/issues/3811) ([78488f3](https://github.com/Zahara-Nour/ubumaths/commit/78488f3a70e7805648bdeec72324ef4eb1f03d3c))
+- **wip:** panier-test-ux, reprendre ici apres [#3814](https://github.com/Zahara-Nour/ubumaths/issues/3814) ([8238d11](https://github.com/Zahara-Nour/ubumaths/commit/8238d1156549fa21cf0ff7e36648624299f2fc53))
+- **wip:** panier-test-ux, reprendre ici apres [#3816](https://github.com/Zahara-Nour/ubumaths/issues/3816) ([e7fdea6](https://github.com/Zahara-Nour/ubumaths/commit/e7fdea60e2671dd5c157dbc80308beae9efc2d24))
+- **wip:** panier-test-ux, revues de la PR B corrigees ([60c1400](https://github.com/Zahara-Nour/ubumaths/commit/60c1400df4becd9694adec496d221647d6998e51))
+
 ## [0.137.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.136.0...v0.137.0) (2026-12-09)
 
 ### ✨ Features
