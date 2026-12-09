@@ -2,9 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 validée._
+_Mis à jour le 2026-12-09, code fini, avant la PR._
 
-- **État** : question d'accès tranchée (§ 2), phase 0 validée par David (§ 5) ; rien de codé · **Prochaine action** : worktree `ubumaths-wt-constructions-publiques`, tests d'intégration rouges (visiteur : publiées seulement, sans `author_id` ; brouillon → rien ; aucune écriture), migration (fonction `SECURITY DEFINER`, rollback en commentaire), page `/constructions` sortie de `(protected)`, sitemap, entrée « Constructions » dans les outils du menu · **En attente de David** : rien · **Pièges en cours** : RLS qui échoue en silence ; ne jamais exposer un brouillon ni `author_id` ; `db:migrate` seulement aux 4 conditions de `CLAUDE.md` ; double revue `code-reviewer` + `security-auditor` · **Worktree / branche** : aucun
+- **État** : migration (`20261209141211`, 2 fonctions `SECURITY DEFINER`), pages `/constructions` et `[id]` sous `(public)`, plan du site, entrée de menu, doc : commités sur la branche, à jour avec `origin/main` ; tests intégration et unitaires verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre, rendu vu (§ 6). Migration jouée sur la base LOCALE seulement. **Pas encore poussé, pas de PR.**
+- **Prochaine action** : (re)lancer la double revue `code-reviewer` (opus) + `security-auditor` sur la branche (lancée avant un `/clear` : résultats perdus s'ils n'ont pas été lus), corriger, puis push + PR + `pnpm pr:merger <n>` ; après le merge, `db:migrate` si les 4 conditions de `CLAUDE.md` sont réunies (1 et 2 le sont, 3 = audit sans bloquant, 4 = additive + rollback écrit).
+- **En attente de David** : rien (libellé « Constructions » qui touche les bords de la barre, § 6, à lui montrer).
+- **Pièges en cours** : `pnpm dev` ne joue pas les migrations de la branche → `pnpm db:a-jour` ; serveur de dev du worktree sur le port 5176 (l'arrêter par `lsof -ti tcp:5176`).
+- **Worktree / branche** : `../ubumaths-wt-constructions-publiques` · `feat/constructions-publiques`
 
 ---
 
@@ -58,3 +62,30 @@ Auth, RLS, données → `code-reviewer` + `security-auditor` (Opus), tests d'int
   les colonnes sûres (titre, description, script ; pas `author_id`) ; policies de la table
   inchangées. Écarté : policy `anon using (is_public)` (toutes les colonnes exposées, y compris
   celles ajoutées plus tard).
+
+## 6. Réalisation (2026-12-09, branche `feat/constructions-publiques`)
+
+- **Tests rouges d'abord** : `tests/integration/constructions-lecture-publique.test.ts` rouge sans
+  la migration (6 échecs : fonctions absentes ; les 3 tests « table fermée, aucune écriture »
+  passaient déjà), vert avec.
+- **Migration** `20261209141211_constructions_lecture_publique.sql` (additive, rollback en
+  commentaire) : `get_public_constructions()` (id, titre, description, dates) et
+  `get_public_construction(p_id)` (+ `dsl_script`), `SECURITY DEFINER`, `is_public is true`,
+  `search_path` avec `pg_temp`, `execute` à `anon` et `authenticated` ; liste blanche de la garde
+  DEFINER complétée. `author_id` n'existe plus depuis `20261024183700` : la projection protège des
+  colonnes futures.
+- **Pages** `/constructions` et `/constructions/[id]` passées sous `(public)` (sous-pages du prof
+  restées sous `(protected)`). Le prof (rôle `teacher` ET compte `approved`,
+  `canAuthorConstructionsFrom` : la page ne passe plus par la garde du layout) lit la table ; tous
+  les autres passent par les fonctions. Même 404 pour brouillon, inconnue, identifiant mal formé.
+  Badges « Publiée / Brouillon » et format réservés au prof ; « Voir le script » replié ;
+  `SeoHead` (brouillon en `noindex`) ; accents rétablis.
+- **Plan du site** : `/constructions` + une entrée par publiée (`sitemap-constructions.ts`, client
+  anonyme, panne → sans elles).
+- **Menu** : « Constructions » dans les outils, **après Chiffrement** (décision du 2026-10-06 :
+  Chiffrement juste après l'Atelier, testée dans `Sidebar.svelte.test.ts`).
+- **Vu à l'écran** (`pnpm voir --chrome --ordi`, port 5176) : liste visiteur (8 publiées, aucun
+  badge ni bouton), lecteur visiteur (« Voir le script » replié), liste prof (brouillon, boutons) ;
+  brouillon local → 404 pour un visiteur ; `anon` sur la table → `[]`.
+- **À signaler à David** : le libellé « Constructions » touche les bords de la barre latérale
+  (80 px) ; il tient sur une ligne.
