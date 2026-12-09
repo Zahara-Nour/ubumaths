@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 5 ouverte._
+_Mis à jour le 2026-12-09, après #3793._
 
-- **État** : PR 5 (sujets d'évaluation) ouverte sur `feat/cahier-de-texte-eval` (`gh pr list --head feat/cahier-de-texte-eval`) ; revues faites, `security-auditor` : plus aucun bloquant après correctifs. Rien de déployé.
-- **Prochaine action** : CI verte → `pnpm pr:merger <n>` → `db:migrate` depuis le dépôt principal à jour (additive ; `pnpm exec supabase migration list --linked` : seule `20261209000829` en attente, sinon stop) → bloc à jour. Puis PR 6 (ménage : menus, libellés, doc).
-- **En attente de David** : écart C1 — un élève qui lit ses séances par l'API voit le NOM d'un sujet caché (pas la fiche) : accepter, ou chantier « lecture élève par fonction DEFINER » ?
-- **Pièges en cours** : `db:a-jour` ne rejoue pas une migration modifiée (fonctions rejouées à la main en base locale) ; séance d'essai 1SPE 1 du 2026-12-07 en base locale ; recopier une fonction SQL = sa DERNIÈRE définition (grep sur toutes les migrations).
-- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-eval` · `feat/cahier-de-texte-eval`.
+- **État** : PR 1, 1b, 2, 3, 4, 5 mergées (#3793 : sujets d'évaluation cachés jusqu'à la fin du cours, puis énoncé + correction). Migration `20261209000829` jouée en prod (`db:migrate`, 2026-12-09). Aucun worktree ouvert. Code non déployé.
+- **Prochaine action** : PR 6 — ménage (trois menus « Activités » retirés, libellés « homework » / accents, doc). Phase 0 à proposer à David. Worktree neuf `../ubumaths-wt-cahier-de-texte-menage` depuis `origin/main`.
+- **En attente de David** : écart de la PR 5 — un élève qui lit ses séances par l'API (PostgREST) voit le NOM d'un sujet caché (pas la fiche) : accepter, ou chantier « lecture élève par fonction DEFINER » ?
+- **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition (grep sur toutes les migrations) ; `db:a-jour` ne rejoue pas une migration modifiée ; nouvelle page testée en intégration → motif dans `nightly-integration.yml` (+ `Doc-inchangée:` dans le commit) ; séance d'essai 1SPE 1 du 2026-12-07 en base locale.
+- **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-menage`).
 
 ## Constat (2026-12-08)
 
