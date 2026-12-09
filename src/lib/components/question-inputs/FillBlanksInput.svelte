@@ -37,6 +37,7 @@
 <script lang="ts">
 	import '#lib/utils/mathlive-styles.ts';
 	import { parseMarkdown } from '#lib/ubumark/index.ts';
+	import { withoutFinalBlanks } from './recto-sans-case-finale.ts';
 	import { lexiconRuntime, loadLexiconRuntime } from '#lib/dictionary/runtime-store.svelte.ts';
 	import { readLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
@@ -331,9 +332,14 @@
 
 	// Parse statement to AST and augment expression nodes
 	// In flash mode, skip augmentation (no "= ?" appended to expressions)
+	// Recto sans saisie : la case finale (`x = ?`, `3+4=?`) ne sert qu'à taper, on la retire
 	let structuredAST = $derived.by(() => {
 		const ast = parseMarkdown(statement);
-		if (flashMode) return ast;
+		if (flashMode) {
+			if (showCorrectAnswers) return ast;
+			const prefilled = new Set(blanks.flatMap((blank, index) => (blank.prefilled ? [index] : [])));
+			return withoutFinalBlanks(ast, prefilled);
+		}
 		const augmented = augmentASTForExpressions(ast, expressions, blanksCapitalPairs());
 		if (onlyBlanks) {
 			const blanksOnly = augmented.children.filter(nodeHasBlanks);
