@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3792 (L4b-H-bis mergée)._
+_Mis à jour le 2026-12-09, après #3792 (L4b-H-bis mergée) ; comparaison avec R ajoutée._
 
 - **État** : lots 1 à 4 complets — L4a (#3787), L4b (#3789), L4b-H (#3791, hypergéométrique avec tout ce que prévoyait L4c), L4b-H-bis (#3792, événement impossible sous H gardé sous B). Aucun worktree ouvert.
-- **Prochaine action** : **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
+- **Prochaine action** : **d'abord, comparaison avec R** (demandée par David le 2026-12-09, R installé par lui) : script `scripts/lois/` qui rejoue avec R les deux fichiers de `tests/fixtures/lois/` (lois : densité, répartition, queues, quantiles ; tests et intervalles, p-valeur exacte binomiale comprise) et rapporte les écarts (référence = mpmath, R en contre-vérification comme SciPy) ; puis références extérieures pour les indicateurs du lot 3, qui n'en ont aucune (mode, quartiles des deux moitiés, coefficient de variation, covariance, droite d'ajustement) ; la somme S = X + Y n'a que des exemples. Ensuite **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
 - **En attente de David** : rien (L4c absorbée et exception H par B tranchées le 2026-12-09).
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
 - **Worktree / branche** : aucun.
