@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3814 et la décision de David sur le cadre._
+_Mis à jour le 2026-12-09, PR C ouverte (cadre mesuré)._
 
-- **État** : PR A (#3811) et PR B (#3814) mergées, rien de déployé. Écart d'accessibilité inscrit (V279).
-- **Prochaine action** : PR C, décision 6 — **cadre de la solution mesuré, comme `/demo/structure`** (décidé par David le 2026-12-09) : MathLive écrit la solution SANS cadre, marquée par `\class{…}` (jamais `\htmlData`, cf. `src/lib/mathAST/structure/markers.ts`), éventuellement avec `\htmlStyle{padding:…}` pour garder la place ; `ExpectedResultView` mesure les caractères dans le `shadowRoot` du `math-span` (procédé de `contentRect` dans `InteractiveFormula.svelte` : rects des nœuds texte + `.ML__frac-line` / `svg`) et pose par-dessus un cadre arrondi en HTML (couleur `--expected-correct`, arrondi 4px), recalé au redimensionnement. Toucher `colorLatex` / `alignedComparisonMarkdown` (`src/lib/questions/expected-result-markdown.ts`) et `ExpectedResultView.svelte` ; vérifier tous les lieux du cadre (correction en ligne, bloc aligné, `expectedOnlyMarkdown`, `solutionMarkdown`, FlashCard verso, PDF non concerné). Comparer sur `/dev/cadres`. Worktree neuf `../ubumaths-wt-panier-test-ux-cadre` depuis `origin/main`.
-- **Cause** : MathLive 0.111.4 refuse `display` dans `\htmlStyle` : le cadre actuel a la hauteur de la police, fractions et racines en débordent (bloc `aligned` comme ailleurs). Coins carrés par `\bbox` écartés : David garde l'arrondi.
+- **État** : PR A (#3811) et PR B (#3814) mergées ; PR C (décision 6, cadre de la solution mesuré, V279 clos) ouverte depuis `feat/panier-test-ux-cadre`. Rien de déployé.
+- **Prochaine action** : merger la PR C à CI verte (`pnpm pr:merger`), puis réécrire ce bloc sur `main`. Décisions 1 à 6 alors toutes livrées : proposer la clôture du chantier (recompter le découpage).
 - **En attente de David** : rien.
-- **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` ; modèle local de test `e32c95b0-6da2-42bd-8628-5aced23320c2` ; capture de `/dev/cadres` connecté admin par un script Playwright (connexion comme `scripts/voir/index.ts`, `LOCAL_ACCOUNTS`).
-- **Worktree / branche** : aucun.
+- **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` ; captures de `/dev/cadres` et du verso de `/dev/carte-question` connecté admin par scripts Playwright (`.captures/cadre/` du worktree, connexion comme `scripts/voir/index.ts`) ; règle `:host` sans `!important` battue par `* { padding: 0 }` de la page.
+- **Worktree / branche** : `../ubumaths-wt-panier-test-ux-cadre` · `feat/panier-test-ux-cadre`.
 
 ## Décisions de phase 0 (David, 2026-12-09)
 
@@ -37,3 +36,12 @@ _Mis à jour le 2026-12-09, après #3814 et la décision de David sur le cadre._
 - Décision 3 : calque `.series-fullscreen` (toutes formes) ; `browser-fullscreen.ts` au « Commencer » du panier (sauf En classe) et à « C'est parti ! » ; sortie au départ de la page. Rendu vu : 5 formes sans en-tête ni menu.
 - Décision 6 : voir « Reprendre ici ». Flash-cards : le « x = ? » statique reste aligné à gauche (pas de champ de réponse, hors décision 5).
 - Revues : `security-auditor` sans finding bloquant (`/series` sorti du handle d'élévation, comme `/all`) ; `code-reviewer` : « Retour en haut » de la Course mort dans le calque (corrigé : conteneur qui défile ; test rouge sans), série sans modèle publié démarrée vide (message), erreur de lecture journalisée, hauteur d'« En classe » sans l'en-tête.
+
+### 2026-12-09 — PR C (décision 6)
+
+- Cadre de la solution mesuré : `colorLatex(…, boxed)` écrit `\class{cadre-mesure}{\hspace{6px}…\hspace{6px}}` (`framedLatex`, `src/lib/utils/measured-frame-latex.ts`) ; `MathInline` attache `measuredFrames` (`src/lib/components/markdown/measured-frame.ts`) aux formules marquées : caractères mesurés dans le shadow DOM, cadre arrondi posé par-dessus, couleur des caractères. Tous les lieux passent par `MathInline` (correction en ligne, bloc aligné, réponse attendue seule, `solutionMarkdown`, verso de FlashCard).
+- Repère local par trois sondes : juste sur la carte retournée (miroir 3D) ; recalage au rendu paresseux, au redimensionnement, à la fin d'une transition.
+- Verso de carte : le cadre débordait de la formule et la zone qui défile le rognait → la formule est rembourrée en hauteur juste assez (feuille adoptée `:host`, `!important`, jamais de style en ligne : le test de sécurité du résultat attendu interdit `style=` dans le HTML).
+- Bloc aligné : interligne `\\[6px]`, le cadre ne touche plus la ligne du dessus.
+- V279 clos : `\class`, `\htmlStyle`, `\cssId` lus par leur contenu, `\hspace`/`\kern` muets (« x différent de 3, puis, égale moins 9 sur 7 »).
+- Tests : `cadre-mesure.svelte.test.ts` (fraction dans le cadre, cadre dans la boîte, miroir, aucun `style` ; rouge sans le correctif : aucun cadre), `french.test.ts` (3 cas rouges avant). Rendu vu : `/dev/cadres` (Chromium clair et sombre, Firefox, grande taille), verso de `/dev/carte-question` (Chromium).
