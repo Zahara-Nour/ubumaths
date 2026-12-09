@@ -18,6 +18,17 @@ export function canAuthorConstructions(role: string | null | undefined): boolean
 }
 
 /**
+ * Même règle pour les pages ouvertes à tous (`(public)/constructions`), qui ne passent
+ * pas par la garde du layout `(protected)` : un compte prof non approuvé (`pending`,
+ * `rejected`) y est un lecteur comme un autre, comme il l'était hors de ces pages.
+ */
+export function canAuthorConstructionsFrom(
+	profile: { role?: string | null; status?: string | null } | null | undefined
+): boolean {
+	return profile?.status === 'approved' && canAuthorConstructions(profile.role);
+}
+
+/**
  * Scripts de démo (table `construction_demo_scripts`, enregistrés depuis
  * `/constructions/essais`, page du prof seul) : le prof seul, chacun ses scripts
  * (décision de David du 2026-10-25, l'admin retiré). La RLS tient la même règle

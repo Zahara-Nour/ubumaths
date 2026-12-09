@@ -15,7 +15,8 @@ import {
 	Newspaper,
 	KeyRound,
 	SquareFunction,
-	BookA
+	BookA,
+	Compass
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
 
@@ -75,6 +76,9 @@ export const PUBLIC_NAV_ITEMS: NavItem[] = [
 	{ label: 'Atelier', href: '/atelier', icon: FlaskConical, section: 'outils' },
 	// Le Cabinet Noir de Turingrad : public, aucune donnée serveur
 	{ label: 'Chiffrement', href: '/chiffrement', icon: KeyRound, section: 'outils' },
+	// Constructions publiées, lisibles sans compte (chantier constructions-publiques, 2026-12-09) ;
+	// après Chiffrement, qui suit l'atelier (décision de David du 2026-10-06)
+	{ label: 'Constructions', href: '/constructions', icon: Compass, section: 'outils' },
 	{ label: 'Glossaire', href: '/glossaire', icon: BookA, section: 'outils' },
 	{
 		label: 'Whiteboard',

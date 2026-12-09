@@ -89,6 +89,12 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 	{ path: '/glossaire', title: 'Glossaire', priority: 0.7, changefreq: 'monthly' },
 	{ path: '/atelier', title: 'Atelier', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/grapheur', title: 'Grapheur', priority: 0.7, changefreq: 'monthly' },
+	{
+		path: '/constructions',
+		title: 'Constructions géométriques',
+		priority: 0.7,
+		changefreq: 'monthly'
+	},
 	{ path: '/calculatrice', title: 'Calculatrice', priority: 0.8, changefreq: 'monthly' },
 	{
 		path: '/upsilon',
@@ -167,6 +173,10 @@ export const SITEMAP_DYNAMIC_ROUTES: SitemapDynamicRoute[] = [
 		route: '/exercice/[slug]',
 		source:
 			'exercices publics cochés « Afficher sur Google », lus en anonyme (fetchIndexedExercises)'
+	},
+	{
+		route: '/constructions/[id]',
+		source: 'constructions publiées, lues en anonyme (fetchPublicConstructionPages)'
 	}
 ];
 

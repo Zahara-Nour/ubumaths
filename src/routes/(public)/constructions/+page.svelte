@@ -2,11 +2,13 @@
 	Constructions List Page
 	=======================
 	Le prof voit les constructions publiées et ses brouillons, avec les actions ;
-	les autres comptes, les publiées seules (décision de David, 2026-10-24).
+	tous les autres, visiteur sans compte compris, les publiées seules (décisions de
+	David du 2026-10-24 et du 2026-12-09, chantier constructions-publiques).
 -->
 
 <script lang="ts">
 	import type { PageData } from './$types';
+	import SeoHead from '#lib/seo/SeoHead.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -40,7 +42,7 @@
 	async function handleDelete(construction: Construction) {
 		if (
 			!confirm(
-				`Etes-vous sur de vouloir supprimer la construction "${construction.title}" ?\n\nCette action est irreversible.`
+				`Êtes-vous sûr de vouloir supprimer la construction "${construction.title}" ?\n\nCette action est irréversible.`
 			)
 		) {
 			return;
@@ -93,17 +95,17 @@
 							>
 								{construction.format === 'dsl' ? 'DSL' : 'JSON'}
 							</Badge>
-						{/if}
-						{#if construction.is_public}
-							<Badge variant="secondary" class="gap-1">
-								<Globe class="h-3 w-3" />
-								Publiée
-							</Badge>
-						{:else}
-							<Badge variant="outline" class="gap-1">
-								<Lock class="h-3 w-3" />
-								Brouillon
-							</Badge>
+							{#if construction.is_public}
+								<Badge variant="secondary" class="gap-1">
+									<Globe class="h-3 w-3" />
+									Publiée
+								</Badge>
+							{:else}
+								<Badge variant="outline" class="gap-1">
+									<Lock class="h-3 w-3" />
+									Brouillon
+								</Badge>
+							{/if}
 						{/if}
 					</div>
 				</div>
@@ -166,9 +168,10 @@
 	</Card.Root>
 {/snippet}
 
-<svelte:head>
-	<title>Constructions geometriques - Chiphre</title>
-</svelte:head>
+<SeoHead
+	title="Constructions géométriques animées, pas à pas | Chiphre"
+	description="Des constructions géométriques à la règle, au compas, à l’équerre et au rapporteur, jouées pas à pas. Gratuit et sans compte."
+/>
 
 <div class="container mx-auto max-w-6xl p-4 sm:p-6">
 	<!-- Header -->
@@ -176,10 +179,10 @@
 		<div>
 			<h1 class="flex items-center gap-2 text-3xl font-bold">
 				<Compass class="h-8 w-8 text-primary" />
-				Constructions geometriques
+				Constructions géométriques
 			</h1>
 			<p class="mt-2 text-muted-foreground">
-				Visualisez des constructions geometriques animees etape par etape
+				Visualisez des constructions géométriques animées étape par étape
 			</p>
 		</div>
 		{#if data.canAuthor}

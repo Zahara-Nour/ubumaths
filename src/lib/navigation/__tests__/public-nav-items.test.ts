@@ -61,7 +61,7 @@ describe('groupNavItems', () => {
 			['Accueil'],
 			['Automaths', 'Jeux'],
 			['Blocs'],
-			['Calculatrice', 'Atelier', 'Chiffrement', 'Glossaire'],
+			['Calculatrice', 'Atelier', 'Chiffrement', 'Constructions', 'Glossaire'],
 			['Shtam', 'Zygomatics']
 		]);
 	});
