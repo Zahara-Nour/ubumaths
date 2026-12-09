@@ -73,9 +73,13 @@ function fakeLocals(role: Role | null, { writeRefused = false, isPublic = false 
 	const rpcs: string[] = [];
 	const supabase = {
 		// Fonctions de lecture publique : brouillon → aucune ligne, comme en base.
-		rpc: async (name: string) => {
+		rpc: async (name: string, args?: { p_id?: string }) => {
 			rpcs.push(name);
-			return { data: isPublic || name === 'get_public_constructions' ? [row] : [], error: null };
+			if (name === 'get_public_constructions') return { data: [row], error: null };
+			// La ligne n'est rendue que pour SON identifiant : un loader qui passerait un autre
+			// `p_id` tomberait sur 404.
+			const found = isPublic && args?.p_id === CONSTRUCTION_ID;
+			return { data: found ? [row] : [], error: null };
 		},
 		from(table: string) {
 			if (table === 'profiles') {

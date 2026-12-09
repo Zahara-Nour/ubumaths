@@ -124,6 +124,20 @@ describe('constructions publiées : lecture sans compte', () => {
 			expect(data).toEqual([]);
 		});
 
+		it('une construction à publication NULL compte comme brouillon', async () => {
+			const pg = await getPostgresClient();
+			const { rows } = await pg.query<{ id: string }>(
+				`insert into constructions (title, format, dsl_script, script, is_public)
+				 values ($1, 'dsl', 'A = point(0, 0)', '{}', null) returning id`,
+				[TITRE]
+			);
+			const id = rows[0].id;
+			const { data: liste } = await visiteur().rpc('get_public_constructions');
+			expect((liste ?? []).map((c) => c.id)).not.toContain(id);
+			const { data: detail } = await visiteur().rpc('get_public_construction', { p_id: id });
+			expect(detail).toEqual([]);
+		});
+
 		it('un identifiant inconnu ne rend rien', async () => {
 			const { data, error } = await visiteur().rpc('get_public_construction', {
 				p_id: '00000000-0000-4000-8000-000000000000'

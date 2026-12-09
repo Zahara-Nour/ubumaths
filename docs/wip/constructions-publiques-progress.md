@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, code fini, avant la PR._
+_Mis à jour le 2026-12-09, revues faites, PR en cours._
 
-- **État** : migration (`20261209141211`, 2 fonctions `SECURITY DEFINER`), pages `/constructions` et `[id]` sous `(public)`, plan du site, entrée de menu, doc : commités sur la branche, à jour avec `origin/main` ; tests intégration et unitaires verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre, rendu vu (§ 6). Migration jouée sur la base LOCALE seulement. **Pas encore poussé, pas de PR.**
-- **Prochaine action** : (re)lancer la double revue `code-reviewer` (opus) + `security-auditor` sur la branche (lancée avant un `/clear` : résultats perdus s'ils n'ont pas été lus), corriger, puis push + PR + `pnpm pr:merger <n>` ; après le merge, `db:migrate` si les 4 conditions de `CLAUDE.md` sont réunies (1 et 2 le sont, 3 = audit sans bloquant, 4 = additive + rollback écrit).
+- **État** : migration (`20261209141211`, 2 fonctions `SECURITY DEFINER`), pages `/constructions` et `[id]` sous `(public)`, plan du site, entrée de menu, doc : commités sur la branche, à jour avec `origin/main` ; tests intégration et unitaires verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre, rendu vu (§ 6). Migration jouée sur la base LOCALE seulement. Revues faites (§ 7).
+- **Prochaine action** : PR ouverte → `pnpm pr:merger <n>` ; après le merge, `db:migrate` (4 conditions de `CLAUDE.md` réunies : accès tranché, tests rouges sans la migration, audit sans bloquant, additive + rollback). Suivi hors PR : vérifier que `convertLatexToMarkup` (MathLive) neutralise `\href`/`\htmlStyle` dans les étiquettes de `GeometryCanvas` (`{@html}`, l. 2458), désormais vues sans compte (§ 7).
 - **En attente de David** : rien (libellé « Constructions » qui touche les bords de la barre, § 6, à lui montrer).
 - **Pièges en cours** : `pnpm dev` ne joue pas les migrations de la branche → `pnpm db:a-jour` ; serveur de dev du worktree sur le port 5176 (l'arrêter par `lsof -ti tcp:5176`).
 - **Worktree / branche** : `../ubumaths-wt-constructions-publiques` · `feat/constructions-publiques`
@@ -89,3 +89,14 @@ Auth, RLS, données → `code-reviewer` + `security-auditor` (Opus), tests d'int
   brouillon local → 404 pour un visiteur ; `anon` sur la table → `[]`.
 - **À signaler à David** : le libellé « Constructions » touche les bords de la barre latérale
   (80 px) ; il tient sur une ligne.
+
+## 7. Revues (2026-12-09)
+
+- `code-reviewer` (opus) : aucun bloquant. Mineurs corrigés : le faux `rpc` du test unitaire rend la
+  ligne pour SON `p_id` seulement. Mineur laissé : une publiée sans `dsl_script` (ancien JSON)
+  afficherait « ancien format » ; la prod n'en a pas (8 publiées, toutes DSL selon la doc).
+- `security-auditor` : aucun bloquant ni à corriger. Mineurs : cas `is_public` NULL ajouté au test
+  d'intégration ; **suivi** : `GeometryCanvas.svelte:2458` rend `convertLatexToMarkup(svg.text)` en
+  `{@html}` — seul le prof écrit un script, mais l'audience s'élargit aux visiteurs : vérifier que
+  MathLive neutralise `\href`, `\htmlStyle`, `\class` (ou filtrer). Mesure prod (lecture) : 9
+  constructions, 8 publiées, 0 à NULL ; policies inchangées.
