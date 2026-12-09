@@ -57,6 +57,7 @@ _Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-r
 - **Aucune gidouille** (comme le démineur en match).
 - ⚠️ Nom à trouver : « Course aux nombres » est déjà une forme de série. Proposé : « Grand Prix de Phynances ». Sixième forme de série = complément de l'ADR 0037, à acter.
 - Avant tout code : **maquette complète** (tous les écrans, jouable, sans réseau), demandée par David.
+- Maquette publiée le 2026-12-10 : https://claude.ai/artifact/XC24FVrjSXRivAUMYJrkCT (lancement, écuries, course, photo-finish, podium ; téléphone d'un élève jouable). Source : un seul fichier HTML, hors dépôt.
 
 ### Gardées pour plus tard, sans priorité
 
