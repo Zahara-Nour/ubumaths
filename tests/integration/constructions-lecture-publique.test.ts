@@ -237,6 +237,8 @@ describe('constructions publiées : lecture sans compte', () => {
 		});
 
 		it('un élève ne change ni niveau, ni groupe, ni rang', async () => {
+			const pg = await getPostgresClient();
+			await pg.query(`update constructions set grade = '6', rank = 120 where id = $1`, [publiee]);
 			const client = await clientFor(eleve.email);
 			const { data } = await client
 				.from('constructions')
@@ -244,7 +246,6 @@ describe('constructions publiées : lecture sans compte', () => {
 				.eq('id', publiee)
 				.select('id');
 			expect(data ?? []).toEqual([]);
-			const pg = await getPostgresClient();
 			const { rows } = await pg.query<{ grade: string | null; rank: number | null }>(
 				'select grade, rank from constructions where id = $1',
 				[publiee]

@@ -30,6 +30,7 @@
 -- plus ne les gênent pas). `get_public_construction` (une seule) ne change pas.
 --
 -- ── ROLLBACK ────────────────────────────────────────────────────────────────
+-- ⚠️ Perd le niveau, le groupe et le rang déjà saisis par le prof (aucune donnée d'élève).
 -- drop function if exists public.get_public_constructions();
 -- (puis recréer la version de 20261209141211_constructions_lecture_publique.sql)
 -- alter table public.constructions
