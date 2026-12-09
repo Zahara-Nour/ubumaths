@@ -115,4 +115,12 @@ describe('modèles lus par la page de test', () => {
 
 		await expect.element(page.getByText(/Aucun modèle disponible/)).toBeVisible();
 	});
+
+	it('aucun modèle de la série publié : le dire, pas de série vide', async () => {
+		stubFetch(() => new Response(JSON.stringify({ templates: [] })));
+
+		await ouvrirLien();
+
+		await expect.element(page.getByText(/ne sont plus disponibles/)).toBeVisible();
+	});
 });

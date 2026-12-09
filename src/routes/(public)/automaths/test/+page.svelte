@@ -325,10 +325,15 @@
 			seriesTemplates = await questionTemplatesCache.fetchSeriesTemplates(
 				series.map((item) => item.templateId)
 			);
-		} catch {
+		} catch (err) {
+			console.error('Lecture des modèles de la série impossible :', err);
 			throw new Error(
 				'Aucun modèle disponible. Veuillez vous reconnecter à Internet et recharger la page.'
 			);
+		}
+		// Aucun modèle de la série n'est (plus) publié : le dire, pas une série vide
+		if (seriesTemplates.length === 0) {
+			throw new Error('Les modèles de cette série ne sont plus disponibles.');
 		}
 	}
 

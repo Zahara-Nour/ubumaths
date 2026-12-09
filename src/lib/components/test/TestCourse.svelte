@@ -121,6 +121,8 @@
 	let isCompleted = $state(false);
 	let testResult = $state<TestResult | null>(null);
 	let showScrollTop = $state(false);
+	/** Racine de la course : son conteneur qui défile est cherché à partir d'elle */
+	let courseRoot = $state<HTMLElement>();
 	// « C'est parti ! » cliqué (entraînement libre) : la course démarre
 	let started = $state(false);
 	// Début de la course : au clic ; contrôle, sans page d'attente : celui de la session
@@ -304,24 +306,43 @@
 	}
 
 	/**
-	 * Scroll to top
+	 * Conteneur qui défile : le premier ancêtre en `overflow-y: auto | scroll` (calque
+	 * plein écran de la page de test, `main` du site), sinon la fenêtre
 	 */
-	function scrollToTop() {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+	function scrollContainerOf(element: HTMLElement): HTMLElement | Window {
+		for (let node = element.parentElement; node; node = node.parentElement) {
+			const overflowY = getComputedStyle(node).overflowY;
+			if (overflowY === 'auto' || overflowY === 'scroll') return node;
+		}
+		return window;
 	}
 
-	/**
-	 * Handle scroll to show/hide scroll-to-top button
-	 */
-	function handleScroll() {
-		showScrollTop = window.scrollY > 300;
+	/** Position de défilement du conteneur */
+	function scrollTopOf(container: HTMLElement | Window): number {
+		return container instanceof Window ? container.scrollY : container.scrollTop;
 	}
 
-	// Écoute du défilement, retirée au démontage (composant remonté à chaque « Recommencer »)
+	// Défilement suivi sur le conteneur qui défile vraiment (la page de test est un calque :
+	// la fenêtre ne défile plus) ; retiré au démontage (« Recommencer » remonte la course)
+	let scrollContainer: HTMLElement | Window | null = null;
 	$effect(() => {
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
+		if (!courseRoot) return;
+		const container = scrollContainerOf(courseRoot);
+		scrollContainer = container;
+		const handleScroll = () => {
+			showScrollTop = scrollTopOf(container) > 300;
+		};
+		container.addEventListener('scroll', handleScroll);
+		return () => {
+			container.removeEventListener('scroll', handleScroll);
+			scrollContainer = null;
+		};
 	});
+
+	/** « Retour en haut » : remonte le conteneur qui défile */
+	function scrollToTop() {
+		(scrollContainer ?? window).scrollTo({ top: 0, behavior: 'smooth' });
+	}
 </script>
 
 {#if showStartScreen}
@@ -334,7 +355,7 @@
 	/>
 {:else if !isCompleted}
 	<!-- Course aux nombres mode -->
-	<div class="space-y-6">
+	<div class="space-y-6" bind:this={courseRoot}>
 		<!-- Sticky header with timer and stats -->
 		<div
 			class="sticky top-0 z-30 -mx-4 bg-background/95 px-4 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/60"
