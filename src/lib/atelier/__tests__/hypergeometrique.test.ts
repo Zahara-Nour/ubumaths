@@ -122,6 +122,12 @@ describe('.hypergéométrique dans l’Atelier', () => {
 		);
 	});
 
+	it('P(X ⩽ 2) tapé après .approcher X par B : 0 sous H, sa valeur sous B', () => {
+		expect(atelier('.hypergéométrique X 10 8 5', '.approcher X par B', 'P(X ⩽ 2)').text).toBe(
+			'P(X ⩽ 2) = 0\navec B(5 ; 0,8) : ≈ 0,058, écart ≈ 0,058'
+		);
+	});
+
 	it('.approcher par B une loi qui n’est pas hypergéométrique : refusé', () => {
 		expect(atelier('.binomiale X 10 0,3', '.approcher X par B').text).toBe(
 			'REFUS: B(n ; p) n’approche qu’une loi hypergéométrique H(N ; K ; n) : approche X par N ou P'
