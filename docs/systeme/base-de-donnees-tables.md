@@ -1232,7 +1232,7 @@ Liens : `author_id` → `profiles`
 
 ### `constructions`
 
-`created_at?` · `description?` · `dsl_script?` · `format` · `id` · `is_public?` · `script` · `title` · `updated_at?`
+`created_at?` · `description?` · `dsl_script?` · `format` · `grade?` · `group_label?` · `id` · `is_public?` · `rank?` · `script` · `title` · `updated_at?`
 
 ### `geometry_figures`
 

@@ -1038,7 +1038,8 @@ _Vérifié le 2026-12-08._
   les modifie et les efface (`20261024120100` ; plus de colonne `author_id` depuis
   `20261024183700`) ; les constructions `is_public` sont lisibles par tout compte connecté, et
   sans compte par `get_public_constructions()` / `get_public_construction(p_id)` (`SECURITY
-DEFINER`, publiées seules, ni `format` ni `is_public`, `20261209141211` ; test
+DEFINER`, publiées seules, ni `format` ni `is_public`, `20261209141211` ; la liste rend aussi
+  niveau, groupe et rang, `20261209171930` ; test
   `tests/integration/constructions-lecture-publique.test.ts`).
   `whiteboard_templates` : modèles publics (système compris), ou de leur auteur ; le prof gère
   ses modèles non système, l'admin tous.

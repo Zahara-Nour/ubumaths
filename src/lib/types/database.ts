@@ -2102,8 +2102,11 @@ export type Database = {
 					description: string | null;
 					dsl_script: string | null;
 					format: string;
+					grade: string | null;
+					group_label: string | null;
 					id: string;
 					is_public: boolean | null;
+					rank: number | null;
 					script: NonNullable<Json>;
 					title: string;
 					updated_at: string | null;
@@ -2114,8 +2117,11 @@ export type Database = {
 					description?: string | null;
 					dsl_script?: string | null;
 					format?: string;
+					grade?: string | null;
+					group_label?: string | null;
 					id?: string;
 					is_public?: boolean | null;
+					rank?: number | null;
 					script: NonNullable<Json>;
 					title: string;
 					updated_at?: string | null;
@@ -2125,8 +2131,11 @@ export type Database = {
 					description?: string | null;
 					dsl_script?: string | null;
 					format?: string;
+					grade?: string | null;
+					group_label?: string | null;
 					id?: string;
 					is_public?: boolean | null;
+					rank?: number | null;
 					script?: NonNullable<Json>;
 					title?: string;
 					updated_at?: string | null;
@@ -16289,7 +16298,10 @@ export type Database = {
 				Returns: {
 					created_at: string;
 					description: string;
+					grade: string;
+					group_label: string;
 					id: string;
+					rank: number;
 					title: string;
 					updated_at: string;
 				}[];

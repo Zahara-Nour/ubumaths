@@ -11,7 +11,7 @@ export const CONSTRUCTION_AUTHOR_ROLES: UserRole[] = ['teacher'];
 
 /** Colonnes d'une construction rendues au navigateur (`author_id` n'en fait plus partie). */
 export const CONSTRUCTION_COLUMNS =
-	'id, title, description, format, script, dsl_script, is_public, created_at, updated_at';
+	'id, title, description, format, script, dsl_script, is_public, grade, group_label, rank, created_at, updated_at';
 
 export function canAuthorConstructions(role: string | null | undefined): boolean {
 	return CONSTRUCTION_AUTHOR_ROLES.some((allowed) => allowed === role);

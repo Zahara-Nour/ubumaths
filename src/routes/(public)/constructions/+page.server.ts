@@ -27,6 +27,10 @@ export interface ConstructionListItem {
 	description: string | null;
 	format: string | null;
 	is_public: boolean | null;
+	/** Rangement dans la bibliothèque (chantier constructions-bibliotheque). */
+	grade: string | null;
+	group_label: string | null;
+	rank: number | null;
 	created_at: string | null;
 	updated_at: string | null;
 }
@@ -50,8 +54,13 @@ export const load: PageServerLoad = async ({ locals: { supabase, profile } }) =>
 
 	const { data: constructions, error: constructionsError } = await supabase
 		.from('constructions')
-		.select('id, title, description, format, is_public, created_at, updated_at')
-		.order('created_at', { ascending: false });
+		.select(
+			'id, title, description, format, is_public, grade, group_label, rank, created_at, updated_at'
+		)
+		// Même ordre que `get_public_constructions` : rang, puis titre.
+		.order('rank', { ascending: true, nullsFirst: false })
+		.order('title', { ascending: true })
+		.order('id', { ascending: true });
 
 	if (constructionsError) {
 		logger.error('Error fetching constructions:', constructionsError);

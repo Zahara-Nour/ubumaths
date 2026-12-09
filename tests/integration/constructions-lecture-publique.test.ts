@@ -32,8 +32,21 @@ const ANON_KEY =
 
 const TITRE = 'zz-construction lecture publique';
 
-/** Colonnes rendues par la liste : ni script, ni état de publication. */
-const COLONNES_LISTE = ['created_at', 'description', 'id', 'title', 'updated_at'];
+/**
+ * Colonnes rendues par la liste : ni script, ni état de publication. Niveau, groupe
+ * et rang servent au filtre et à l'ordre de la bibliothèque (chantier
+ * constructions-bibliotheque, question d'accès tranchée le 2026-12-09 : personne de plus).
+ */
+const COLONNES_LISTE = [
+	'created_at',
+	'description',
+	'grade',
+	'group_label',
+	'id',
+	'rank',
+	'title',
+	'updated_at'
+];
 
 /** Colonnes rendues par la lecture d'une construction. */
 const COLONNES_DETAIL = ['created_at', 'description', 'dsl_script', 'id', 'title', 'updated_at'];
@@ -183,6 +196,60 @@ describe('constructions publiées : lecture sans compte', () => {
 				[publiee]
 			);
 			expect(rows).toEqual([{ title: TITRE }]);
+		});
+	});
+
+	describe('bibliothèque : niveau, groupe, rang', () => {
+		it('la liste rend niveau, groupe et rang d’une publiée', async () => {
+			const pg = await getPostgresClient();
+			await pg.query(
+				`update constructions set grade = '6', group_label = 'zz-Médiatrice', rank = 120 where id = $1`,
+				[publiee]
+			);
+			const { data } = await visiteur().rpc('get_public_constructions');
+			const ligne = (data ?? []).find((c) => c.id === publiee);
+			expect(ligne?.grade).toBe('6');
+			expect(ligne?.group_label).toBe('zz-Médiatrice');
+			expect(ligne?.rank).toBe(120);
+		});
+
+		it('la liste suit le rang (sans rang : à la fin, par titre)', async () => {
+			const pg = await getPostgresClient();
+			const { rows } = await pg.query<{ id: string }>(
+				`insert into constructions (title, format, dsl_script, script, is_public, rank)
+				 values ($1, 'dsl', 'A = point(0, 0)', '{}', true, 5),
+				        ($1, 'dsl', 'A = point(0, 0)', '{}', true, null)
+				 returning id`,
+				[TITRE]
+			);
+			const [premiere, sansRang] = rows.map((r) => r.id);
+			const { data } = await visiteur().rpc('get_public_constructions');
+			const ids = (data ?? []).map((c) => c.id);
+			expect(ids.indexOf(premiere)).toBeLessThan(ids.indexOf(publiee));
+			expect(ids.indexOf(publiee)).toBeLessThan(ids.indexOf(sansRang));
+		});
+
+		it('un niveau inconnu est refusé par la base', async () => {
+			const pg = await getPostgresClient();
+			await expect(
+				pg.query(`update constructions set grade = 'zz' where id = $1`, [brouillon])
+			).rejects.toThrow(/constructions_grade_check/);
+		});
+
+		it('un élève ne change ni niveau, ni groupe, ni rang', async () => {
+			const client = await clientFor(eleve.email);
+			const { data } = await client
+				.from('constructions')
+				.update({ grade: '3', group_label: 'zz-pirate', rank: 1 })
+				.eq('id', publiee)
+				.select('id');
+			expect(data ?? []).toEqual([]);
+			const pg = await getPostgresClient();
+			const { rows } = await pg.query<{ grade: string | null; rank: number | null }>(
+				'select grade, rank from constructions where id = $1',
+				[publiee]
+			);
+			expect(rows).toEqual([{ grade: '6', rank: 120 }]);
 		});
 	});
 
