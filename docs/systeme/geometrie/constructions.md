@@ -422,6 +422,31 @@ effacés…).
 
 _Vérifié le 2026-12-08._
 
+### Constructions classiques de la bibliothèque (contenu livré par migration)
+
+Les 25 constructions classiques du lot 1 (milieu, perpendiculaires, parallèles, médiatrices,
+bissectrices, report d'angle, triangle équilatéral, carré, rectangle, symétriques, hauteur,
+médiane, cercles) sont écrites dans le dépôt : `src/lib/constructions-library/classiques.ts`
+(`CLASSIC_CONSTRUCTIONS` : identifiant fixe, titre, description, niveau, groupe, rang, script).
+Elles arrivent en base par une **migration de contenu générée**, en **brouillon** : le prof les
+publie une par une dans l'éditeur (décision de David, 2026-12-09).
+
+- Générer après toute retouche d'un script :
+  `tsx scripts/constructions-bibliotheque/migration-contenu.ts supabase/migrations/<horodatage>_<nom>.sql`
+  (une retouche d'une construction déjà en prod demande une **nouvelle** migration : celle-ci est
+  en `on conflict (id) do nothing` et n'écrase jamais ce que le prof a modifié).
+- Tests : `src/lib/constructions-library/__tests__/classiques.test.ts` (chaque script joué
+  jusqu'au bout, points finis, voie de chorégraphie attendue réellement jouée) ;
+  `scripts/__tests__/constructions-bibliotheque-migration.test.ts` (migration = sortie du
+  générateur) ; `tests/integration/constructions-bibliotheque-classiques.test.ts` (brouillons
+  rangés, invisibles d'un visiteur, migration rejouée sans effet).
+- Contournements utilisés par les scripts, faute de geste : prise d'écartement au compas hors
+  chorégraphie = arc de 1° posé sur le point visé ; rayons d'arc écrits en nombres
+  (`arc(O, rayon=distance(…))` est refusé, contrairement à `cercle`) ; image d'un point nommée
+  `_m` + `texte(…, "M′")` (un identifiant n'accepte que l'apostrophe droite).
+
+_Vérifié le 2026-12-09._
+
 ## 7. Convertisseur XML InstrumenPoche → DSL
 
 `converter.ts:105` `convertXmlToDsl(xml)` (DOMParser au navigateur, `xml2js` côté Node). Gère
