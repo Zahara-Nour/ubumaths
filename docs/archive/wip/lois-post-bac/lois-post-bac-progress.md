@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09 : chantier **CLOS** (clôture par la PR « docs(lois-post-bac): cloture »)._
+_Mis à jour le 2026-12-09 : chantier **CLOS** (clôture #3801 mergée)._
 
 - **État** : lots 1 à 4 mergés (#3708 → #3792), référence R (#3795, #3797). Journal et phases 0 archivés ici ; décisions versées dans [statistiques.md § Décisions](../../../systeme/statistiques.md#décisions).
 - **Suite** : mesures de l'étude Rust/WASM (`/reprendre etude-rust-wasm`), au signal de David « machine au repos ». Listes « plus tard » : D6 et D8 ci-dessous.
