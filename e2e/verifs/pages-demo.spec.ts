@@ -492,9 +492,19 @@ test('#1723 — /demo/editeur : une formule ajoutée par Σ paraît dans « mess
 	// Σ (bouton « Formule »), puis « $$ » : une formule dans le texte
 	await page.getByRole('button', { name: 'Formule', exact: true }).click();
 	await page.getByRole('button', { name: '$$', exact: true }).click();
-	// La formule vide est insérée, le clavier reste dans le texte : on la focalise
-	await editor.locator('math-field').last().focus();
+	// La formule vide est insérée, le clavier reste dans le texte : on clique dedans, comme
+	// l'élève. Un `focus()` programmé la laissait perdre le focus après la première touche
+	// (nuit du 2026-12-09 : `x^2` parti dans le texte ; 8 sur 8 à 300 ms par touche, 0 sur 6
+	// avec un clic) ; on attend qu'elle ait le focus avant de taper
+	const formula = editor.locator('math-field').last();
+	await expect(async () => {
+		await formula.click();
+		await expect(formula).toBeFocused({ timeout: 1000 });
+	}).toPass({ timeout: 10_000 });
 	await page.keyboard.type('x^2');
+	await expect
+		.poll(() => formula.evaluate((el) => (el as HTMLElement & { value: string }).value))
+		.toBe('x^2');
 	for (const id of ['usage-message', 'usage-cahier', 'usage-enonce']) {
 		const zone = page.getByTestId(id);
 		await expect(zone, id).toContainText('Pour');

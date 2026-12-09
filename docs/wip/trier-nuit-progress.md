@@ -14,6 +14,44 @@ Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefo
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
 
+## Nuit du 2026-12-09
+
+_Main joué : 74cd5fda9a. 27 rouges nouveaux (7 tests), 0 preuve cassée. Tri du matin pas ouvert
+(plus de 15) ; trié à la main le matin (session `verifs-auto`, à la demande de David), PR
+`test/verifs-nuit-2026-12-09`. Les 27 venaient des changements voulus du 8, pas de la machine._
+
+- **seances-paquet6 › #2544 élève sans Palotin** et **base-locale-paquet9 › #2989 Palotins du
+  prof** (Chrome, Firefox, Android, Safari, iPhone) : **défauts des tests, périmés par un
+  changement voulu**. f1798661fd (2026-12-08, décision de David) : Palotin tiré au hasard à la
+  création du compte, bandeau « Choisis celui qui te ressemble » au lieu du quiz ; la migration en
+  a donné un à eleve20 (`chosen_at` vide). #2544 vérifie maintenant le bandeau sur l'accueil
+  seulement, sans le fermer ni choisir (retenu en base) ; #2989 attend 1SPE 2 à 6/6, plus aucun
+  « Pas de Palotin ». Rejoués verts sur Chrome, Firefox, Android.
+- **atelier-cartes › lot 4a** (Chrome, Firefox, Android, Safari, iPhone) : **défaut du test,
+  périmé par un changement voulu**. 4c08b50aef (L3b, « Histogramme ») et fe299623d7 (L3c,
+  « Diagramme en points ») ajoutent deux actions au menu ⋮ d'une liste : cinq flèches (et non
+  trois) jusqu'à « Avec une autre liste ». Rejoué vert sur les trois. Le rouge Android
+  « à surveiller » du 7 (focus de la console) n'est pas revenu.
+- **cahier-encadres › « Activité ▾ » et menu `/`** (« Activité ▾ » : Chrome, Firefox, Android,
+  Safari, iPhone) : **défaut du test (décor)**. La dernière séance de la base locale porte
+  maintenant des encadrés « Évaluation » et « Exercices » posés à la main (sujets d'évaluation
+  du cahier de texte) ; le test comptait les encadrés de toute la séance. Il compte à partir de
+  ce que la séance contient et retrouve son encadré par son texte ; attendus inchangés. Rejoué
+  vert sur les trois.
+- **cahier-encadres › menu `/`** (iPhone seul, deux essais) : **non classé, à surveiller**.
+  Menu ouvert et filtré (« Exercices »), Entrée 7 ms après : aucun encadré, « /exManuel p. 112 »
+  reste en texte ; aucune erreur de console. Vert sur Safari ordinateur, Chrome, Firefox,
+  Android. Première nuit du test (16893c59d8, 2026-12-08). WebKit interdit de jour : la nuit
+  suivante, avec le test corrigé ci-dessus, dira si c'était le décor.
+- **programme › #1577 cahier de texte** (Chrome, Firefox, Android, Safari, iPhone) : **défaut du
+  test, périmé par un changement voulu**, déjà remis à jour par 1b87c29d5d (PR 6 du cahier de
+  texte, menus Activités retirés, mergée après la nuit). Vert au rejeu sur `main`.
+- **pages-demo › #1723 formule ajoutée par Σ** (iPhone, deux essais ; instable depuis le 7, Chrome
+  compris) : **défaut du test (geste)**. `x^2` tapé hors de la formule. Le test focalisait la
+  formule par `focus()` : elle perd alors le focus après la première touche (8 sur 8 à 300 ms par
+  touche). Avec un vrai clic, comme l'élève : 6 sur 6. Le test clique et attend le focus ;
+  attendus inchangés. Rejoué vert 36 fois sur 36 (Chrome, Firefox, Android, deux tests #1723).
+
 ## Nuit du 2026-12-08
 
 _Main joué : c41f795ff5. 10 rouges nouveaux (4 tests), 0 preuve cassée. Session
