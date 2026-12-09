@@ -74,6 +74,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 		changefreq: 'monthly'
 	},
 	{ path: '/blocs', title: 'Blocs', priority: 0.7, changefreq: 'monthly' },
+	{ path: '/blocs/exercices', title: 'Exercices Blocs', priority: 0.6, changefreq: 'weekly' },
 	{ path: '/tortue', title: 'La Tortue', priority: 0.7, changefreq: 'monthly' },
 	{
 		path: '/programmes-de-calcul',
@@ -243,6 +244,9 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 		pattern: '/python-exercises/students/[student_id]',
 		reason: `${LOGIN_REQUIRED} ; progression d’un élève`
 	},
+	{ pattern: '/blocs/exercices/mes-exercices', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/nouveau', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/modifier', reason: LOGIN_REQUIRED },
 
 	// Guides calculatrices : tout est « Bientôt » en production tant que David n'a pas relu
 	// les séquences sur la machine (docs/systeme/guides-calculatrices.md). À lister dès la
@@ -260,6 +264,10 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 	{
 		pattern: '/python-exercises/[id]',
 		reason: 'route dynamique : aucune source ne liste les corvées publiques'
+	},
+	{
+		pattern: '/blocs/exercices/[id]',
+		reason: 'route dynamique : la liste publique y mène, aucune source dans le plan (PR 2c)'
 	}
 ];
 

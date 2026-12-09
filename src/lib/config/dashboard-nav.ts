@@ -43,7 +43,8 @@ import {
 	DatabaseCheck,
 	Cat,
 	NotebookText,
-	UserPlus
+	UserPlus,
+	Puzzle
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
 import { lore } from '#lib/config/lore.ts';
@@ -169,6 +170,7 @@ export function getNavLinks(
 			{ href: '/dashboard/teacher/series', label: 'Séries', icon: ListOrdered },
 			{ href: '/dashboard/teacher/assessments', label: 'Contrôles en ligne', icon: FileCheck },
 			{ href: '/python-exercises/mine', label: 'Mes exercices Python', icon: Code },
+			{ href: '/blocs/exercices/mes-exercices', label: 'Mes exercices Blocs', icon: Puzzle },
 			{ href: '/dashboard/teacher/figures', label: 'Figures', icon: Shapes },
 			{
 				href: '/dashboard/teacher/gamification',

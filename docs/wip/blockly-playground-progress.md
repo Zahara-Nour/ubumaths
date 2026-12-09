@@ -2,11 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3810._
+_Mis à jour le 2026-12-09, PR 2c en cours (branche `feat/blockly-exercices-pages`)._
 
-- **État** : étape 2 ; 2a (#3808) et 2b (#3810 : tables, fonction `save_blockly_exercise`, API) mergées ; **migration `20261209152903` appliquée en prod** (policies et droits relus après coup) ; code de 2b PAS en prod (pas de `deploy:prod`) · **Prochaine action** : PR 2c dans un worktree neuf (`ubumaths-wt-blockly-exercices-pages`) : formulaire du prof (blocs figés, cas, exigences, « Essayer »), page de l'exercice (Lancer avec les valeurs d'un cas visible, Vérifier, Recommencer, programme gardé par exercice), liste des exercices publics, entrée de menu · **En attente de David** : 4 choix faits sans lui en 2b (§ 9) — admin exclu des solutions et de l'écriture ; niveau `ecole`/`college`/`lycee` ; console « pleine » à 100 000 caractères sur la page « Blocs » ; cas cachés devinables par essais (limite assumée) · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` (seul le build le voit) ; table neuve → la classer dans `scripts/db-seed-riche/regles.ts` et le filtre `paths` de `nightly-integration.yml` ; un seul compte prof dans les tests d'intégration ; imports `#lib` avec `.ts` · **Worktree / branche** : aucun
-
----
+- **État** : étape 2 ; 2a (#3808), 2b (#3810) mergées, migration en prod ; **2c écrite et vérifiée à l'écran** (§ 10), PR à ouvrir · code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : revue `code-reviewer`, PR, merge ; puis étape 3 (affectation, tentatives, résultats : migration, question d'accès) · **En attente de David** : 4 choix faits sans lui en 2b (§ 9) — admin exclu des solutions et de l'écriture ; niveau `ecole`/`college`/`lycee` ; console « pleine » à 100 000 caractères ; cas cachés devinables par essais — et 2 en 2c (§ 10) : exercice `[id]` hors du plan du site ; valeurs dans les entrées d'un bloc figé laissées à l'élève · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend (`await`) ; `<header>` dans `main` réduit le `h1` (app.css) · **Worktree / branche** : `ubumaths-wt-blockly-exercices-pages` · `feat/blockly-exercices-pages`
 
 ## 1. Origine
 
@@ -271,3 +269,37 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
 - Mergée le 2026-12-09 (#3810) ; `db:migrate` fait le jour même (seule migration en attente),
   policies et droits relus en prod (anon : lecture de `blockly_exercises` seulement ; fonction
   SECURITY INVOKER, refusée à anon).
+
+## 10. PR 2c — pages (2026-12-09, branche `feat/blockly-exercices-pages`)
+
+- Pages : `/blocs/exercices` (liste publique, filtre par niveau, menu, plan du site),
+  `/blocs/exercices/[id]` (page élève), `/mes-exercices`, `/nouveau` (`?copie=`),
+  `/[id]/modifier` ; `load` par l'API (`blockly-exercises-pages.ts`), aucune lecture nouvelle.
+- `BlocsBacASable` généralisé (départ, clé par exercice, valeurs de départ, figer, emplacements) ;
+  `/blocs` inchangée (6 tests de la page verts). `figer.ts` : menu « Figer ce bloc », « Tout
+  figer », contour en pointillés.
+- Saisie du prof : `saisie.ts` (`4`, `2,5`, `vrai`, `"4"`, `[1; 2]`), `formulaire.ts` (erreurs
+  nommées par cas) ; « Essayer » vérifie dans le navigateur (le prof a la solution).
+- Menu : « Exercices Blocs » ; `isNavItemActive` : le lien le plus précis l'emporte (sinon
+  « Blocs » aussi surligné sous `/blocs/exercices`). Tableau de bord du prof : « Mes exercices
+  Blocs ».
+- Bug trouvé à l'écran : la lecture du programme gardé utilisait la clé de la page « Blocs »
+  (programme d'exercice jamais repris) ; test vu rouge avec le bug remis.
+- Vu à l'écran (Playwright, serveur du worktree, compte prof fictif) : création par l'API, liste,
+  mes exercices, modifier + « Essayer », erreurs du formulaire, élève sans compte (départ seul →
+  « Pas encore », programme juste → « Bravo : les 3 cas », figé retiré → message des figés,
+  « Recommencer »), téléphone 390 px ; 0 erreur de console.
+- Revue `code-reviewer` (Sonnet) : ni fuite de la solution ni régression de `/blocs`. Corrigé :
+  **aller-retour de la saisie** (bloquant : `[2.5]` relu `[2, 5]`, `["a;b"]` coupé, espaces
+  perdus entre guillemets ; listes toujours écrites avec `;`, `;` final pour un élément,
+  éléments cités gardés entiers — tests vus rouges) ; « au plus 0 bloc » et messages de Zod
+  nommés par cas ; titre de copie sous 200 ; programme gardé par exercice ET par version
+  (`updated_at` dans la clé : un départ modifié par le prof repart à neuf) ; verdict revenu
+  après une modification ignoré ; formulaires remontés par `{#key}` ; total de « Mes exercices »
+  dit au-delà de 100 ; verdict de l'API vérifié avant affichage ; bouton « Partir du programme
+  de départ » pour la solution. Non changé : une dernière ligne attendue vide se perd à la
+  relecture, sans effet (la comparaison ignore les lignes vides de fin).
+- **Choix faits sans David** (à confirmer) : (1) `/blocs/exercices/[id]` exclu du plan du site,
+  comme les exercices Python ; la liste y est. (2) Les valeurs posées dans les entrées d'un bloc
+  figé (le « 3 » de « pour i de 1 à 3 ») restent modifiables par l'élève, règle de la 2a ; pour
+  les figer, le prof y pose un vrai bloc nombre et le fige.
