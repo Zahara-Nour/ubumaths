@@ -46,8 +46,8 @@ Trois surfaces du même métier, celui du professeur qui fait cours à une class
    contenus (documents, exercices, fiches, objectifs à cocher, séries de questions de cours). Le
    prof prépare tout, puis **publie au fur et à mesure**. Un chapitre peut venir d'un **modèle de
    chapitre** et en recevoir les mises à jour.
-2. **Le cahier de texte** : une **séance** par classe et par date, avec ce qui a été fait, ses
-   **activités**, et ses **travaux à faire** (chacun avec son échéance). L'élève le lit dans son
+2. **Le cahier de texte** : une **séance** par classe et par date, avec ce qui a été fait, écrit en
+   **encadrés d'activité** (Cours, Exercices, Évaluation…), et ses **travaux à faire** (chacun avec son échéance). L'élève le lit dans son
    tableau de bord ; une famille sans compte le lit par un **lien de partage**.
 3. **Le programme** : l'arbre `curriculum_*` d'un niveau, éditable par le prof (page
    **Programme**), sa **couverture** par les séances (page **Avancement**) et la **progression**
@@ -187,7 +187,6 @@ _Vérifié le 2026-12-08._
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `journal.ts`                      | Séances : `createJournalEntry`, `updateJournalEntry`, `deleteJournalEntry`, `getJournalEntriesForWeek` (vue semaine prof), `getUpcomingHomework` (élève).                                                                                                                                                                                                                          |
 | `journal-homework.ts`             | Travaux à faire : `resolveHomeworkItems` (règle des échéances), `prepareHomeworkForEntry`, `setHomeworkForEntry` (RPC `set_journal_entry_homework`).                                                                                                                                                                                                                               |
-| `journal-activities.ts`           | `parsePendingActivities` : activités choisies sur une séance pas encore enregistrée, relues à l'action `create`.                                                                                                                                                                                                                                                                   |
 | `journal-share-tokens.ts`         | Lien de partage : `rotateShareToken`, `revokeShareToken`, `getActiveShareToken`, `resolveShareToken`, `resolveWorksheetByShareToken`.                                                                                                                                                                                                                                              |
 | `journal-resource-suggestions.ts` | Sélecteur `[[` d'une séance : `loadJournalResourceSuggestions` (chapitres de la classe et leur contenu, références récentes), `buildChapterSuggestions`.                                                                                                                                                                                                                           |
 | `school-year.ts`                  | Année scolaire, **une règle** (L38) : `currentSchoolYear` (dates de l'école par la fonction SQL `current_school_year`, sinon 1er sept. → 31 août ; page Avancement), `schoolYearExpiry` / `classSchoolYearExpiry` (expiration des liens : dernier jour de cette même année, 23:59:59 UTC ; une fin d'année à plus de 18 mois du jour d'émission retombe sur le 31 août qui vient). |
@@ -205,25 +204,25 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 `JournalDatePicker`, `JournalContent`). Format du texte : `src/lib/journal/content.ts`
 (`journalContentPreview`).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ### Programme, couverture, progression
 
-| Fichier                                                     | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/server/curriculum.ts`                              | `curriculumDbError` (erreur Postgres → HTTP). L'ancien arbre (`getCurriculumTree`, thème → objectif → point) a disparu à l'étape 3 (B2).                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `src/lib/server/programme-tree.ts`                          | `getProgrammeTree` : points d'un niveau et leurs nœuds, lus explicitement (pas de `!inner`) ; `getProgrammeTreeKeeping` : le même, archivés masqués sauf ceux qu'on lui donne (déjà cochés ou tagués) ; `getAutomatismesTreeKeeping` : la liste d'automatismes d'un niveau, points d'autres niveaux compris, même règle des archivés ; `loadNodesWithAncestors`, `PROGRAMME_POINT_COLS` ; `getProgrammeMap` : l'arbre **complet** (nœuds actifs lus par pages de 1 000, plafond PostgREST) et les points actifs du niveau, plus les nœuds archivés qui portent encore un point.                   |
-| `src/lib/utils/programme-tree.ts`                           | `buildProgrammeTree` (branche > notion > points ; ordre de l'arbre `position` puis nom, ordre du BO `display_order`), `filterTreePoints` (notions et branches vidées retirées), `hideArchivedPoints` (archivés gardés sur demande), `taggableNodeIds` (nœuds où un exercice peut prendre un point), `countArchivedPoints`, `placeOfNode` (notion et branche d'un nœud, `null` si un maillon manque).                                                                                                                                                                                              |
-| `src/lib/utils/programme-map.ts`                            | `buildProgrammeMap` : la carte, arbre complet branche > notion > sous-notion, points du niveau en feuilles (sur leur notion ou leur sous-notion), compteurs attendus / approfondissements descendants compris ; points archivés exclus, nœud archivé gardé seulement s'il porte un point ; nœud introuvable, point sur une branche, exigence ou type inconnus → erreur. `hideEmptyNodes`, `countsLabel`, `kindLabel` (type du point en français), `defaultOpenIds`, `pointHolderIds`, `branchColor` (palette du diagramme de l'arbre), `linkPath`.                                                |
-| `src/lib/components/programme/ProgrammeMap.svelte`          | La carte mentale d'un niveau, une par branche, de gauche à droite. Boîtes en HTML (les libellés portent des maths, rendues par `InlineMarkdown`) ; seules les courbes sont en SVG, recalculées depuis la position des boîtes (attachment : `ResizeObserver` + `MutationObserver` sur l'arbre, le SVG étant hors de l'élément observé).                                                                                                                                                                                                                                                            |
-| `src/lib/programmes/official-programmes.ts`                 | `OFFICIAL_PROGRAMMES` : le texte officiel (BO) de chaque niveau — titre, PDF de `static/programmes/`, morceaux de transcription ; `null` pour la terminale générale (pas de maths au tronc commun). Un cycle = un PDF pour ses trois niveaux ; `cycleTranscription` liste les morceaux d'un niveau de cycle (domaines de `CYCLE_DOMAINS`, dans l'ordre du BO).                                                                                                                                                                                                                                    |
-| `src/lib/server/programmes/transcriptions.ts`               | `getTranscription` : la transcription ubumark d'un niveau, morceaux de `transcriptions/**/*.md` mis bout à bout (un sous-dossier `cycle-N/` par cycle) ; `null` si un morceau manque. Tous les niveaux qui ont des maths sont transcrits. Texte du BO mot à mot ; prettier ignore le dossier (il abîme l'ubumark). Conventions : [transcriptions-du-bo.md](programmes/transcriptions-du-bo.md).                                                                                                                                                                                                   |
-| `src/lib/components/programme/OfficialProgrammeView.svelte` | Le BO d'un niveau : PDF dans le lecteur du navigateur (`<iframe>` : la CSP `object-src 'none'` bloque `<embed>`), liens « Ouvrir le PDF dans un onglet » et « Télécharger » ; ou la transcription rendue par `MarkdownRenderer` (mots du lexique désactivés), titres `##` et `###` dans une seule couleur d'accent (`--color-curve-1`, filet sous `##`), les autres en couleur du texte.                                                                                                                                                                                                          |
-| `src/lib/server/curriculum-coverage.ts`                     | `computeEntryCoverage` : points d'une séance avec leur **origine** (pastille, ressource citée, activité) et les points de **chaque référence** (`pointsByReference`) ; `previewCoverage` : le même calcul à blanc, sur un texte non enregistré ; `reconcileCoverage` : écrit la couverture d'après ce calcul ; `chapterCurriculumPoints` : points de chaque chapitre, déduits de son contenu ; `evaluationCurriculumPoints` (points des modèles publiés de la série du contrôle) ; une activité `series` suit la même règle ; `TAGGED_ACTIVITY_KINDS`. Ne compte que les points **non archivés**. |
-| `src/lib/server/curriculum-grade.ts`                        | `keepLinksOfGrade` : une carte rattachée à plusieurs niveaux ne compte que pour celui qu'on lit (une carte sans aucun point de ce niveau garde tous les siens).                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `src/lib/server/curriculum-point-status.ts`                 | `readPointStatus` et `keepCheckablePointIds` : le point est-il lisible et non archivé, demandé à la base avant d'écrire (un point archivé ne se coche ni ne se tague). Depuis l'étape 4 de la C5, tout point porte un nœud (`node_id` NOT NULL) — [ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md).                                                                                                                                                                                                                                                                                  |
-| `src/lib/server/programme-tags.ts`                          | `loadTemplateProgrammeTags` : les choix de tags d'un modèle, un par programme, parmi les points de son nœud et de sa notion.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `src/lib/server/progression/student-progression.ts`         | Source **unique** de la progression élève : `getNotionsProgression` (branche > notion), `getNotionDetail` (page d'une notion), `aggregateNotionStats`, `getCompetencesProgression`.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Fichier                                                     | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/server/curriculum.ts`                              | `curriculumDbError` (erreur Postgres → HTTP). L'ancien arbre (`getCurriculumTree`, thème → objectif → point) a disparu à l'étape 3 (B2).                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/server/programme-tree.ts`                          | `getProgrammeTree` : points d'un niveau et leurs nœuds, lus explicitement (pas de `!inner`) ; `getProgrammeTreeKeeping` : le même, archivés masqués sauf ceux qu'on lui donne (déjà cochés ou tagués) ; `getAutomatismesTreeKeeping` : la liste d'automatismes d'un niveau, points d'autres niveaux compris, même règle des archivés ; `loadNodesWithAncestors`, `PROGRAMME_POINT_COLS` ; `getProgrammeMap` : l'arbre **complet** (nœuds actifs lus par pages de 1 000, plafond PostgREST) et les points actifs du niveau, plus les nœuds archivés qui portent encore un point.           |
+| `src/lib/utils/programme-tree.ts`                           | `buildProgrammeTree` (branche > notion > points ; ordre de l'arbre `position` puis nom, ordre du BO `display_order`), `filterTreePoints` (notions et branches vidées retirées), `hideArchivedPoints` (archivés gardés sur demande), `taggableNodeIds` (nœuds où un exercice peut prendre un point), `countArchivedPoints`, `placeOfNode` (notion et branche d'un nœud, `null` si un maillon manque).                                                                                                                                                                                      |
+| `src/lib/utils/programme-map.ts`                            | `buildProgrammeMap` : la carte, arbre complet branche > notion > sous-notion, points du niveau en feuilles (sur leur notion ou leur sous-notion), compteurs attendus / approfondissements descendants compris ; points archivés exclus, nœud archivé gardé seulement s'il porte un point ; nœud introuvable, point sur une branche, exigence ou type inconnus → erreur. `hideEmptyNodes`, `countsLabel`, `kindLabel` (type du point en français), `defaultOpenIds`, `pointHolderIds`, `branchColor` (palette du diagramme de l'arbre), `linkPath`.                                        |
+| `src/lib/components/programme/ProgrammeMap.svelte`          | La carte mentale d'un niveau, une par branche, de gauche à droite. Boîtes en HTML (les libellés portent des maths, rendues par `InlineMarkdown`) ; seules les courbes sont en SVG, recalculées depuis la position des boîtes (attachment : `ResizeObserver` + `MutationObserver` sur l'arbre, le SVG étant hors de l'élément observé).                                                                                                                                                                                                                                                    |
+| `src/lib/programmes/official-programmes.ts`                 | `OFFICIAL_PROGRAMMES` : le texte officiel (BO) de chaque niveau — titre, PDF de `static/programmes/`, morceaux de transcription ; `null` pour la terminale générale (pas de maths au tronc commun). Un cycle = un PDF pour ses trois niveaux ; `cycleTranscription` liste les morceaux d'un niveau de cycle (domaines de `CYCLE_DOMAINS`, dans l'ordre du BO).                                                                                                                                                                                                                            |
+| `src/lib/server/programmes/transcriptions.ts`               | `getTranscription` : la transcription ubumark d'un niveau, morceaux de `transcriptions/**/*.md` mis bout à bout (un sous-dossier `cycle-N/` par cycle) ; `null` si un morceau manque. Tous les niveaux qui ont des maths sont transcrits. Texte du BO mot à mot ; prettier ignore le dossier (il abîme l'ubumark). Conventions : [transcriptions-du-bo.md](programmes/transcriptions-du-bo.md).                                                                                                                                                                                           |
+| `src/lib/components/programme/OfficialProgrammeView.svelte` | Le BO d'un niveau : PDF dans le lecteur du navigateur (`<iframe>` : la CSP `object-src 'none'` bloque `<embed>`), liens « Ouvrir le PDF dans un onglet » et « Télécharger » ; ou la transcription rendue par `MarkdownRenderer` (mots du lexique désactivés), titres `##` et `###` dans une seule couleur d'accent (`--color-curve-1`, filet sous `##`), les autres en couleur du texte.                                                                                                                                                                                                  |
+| `src/lib/server/curriculum-coverage.ts`                     | `computeEntryCoverage` : points d'une séance avec leur **origine** (pastille ou ressource citée) et les points de **chaque référence** (`pointsByReference`) ; `previewCoverage` : le même calcul à blanc, sur un texte non enregistré ; `reconcileCoverage` : écrit la couverture d'après ce calcul ; `chapterCurriculumPoints` : points de chaque chapitre, déduits de son contenu ; `evaluationCurriculumPoints` (points des modèles publiés de la série du contrôle) ; une activité `series` suit la même règle ; `TAGGED_ACTIVITY_KINDS`. Ne compte que les points **non archivés**. |
+| `src/lib/server/curriculum-grade.ts`                        | `keepLinksOfGrade` : une carte rattachée à plusieurs niveaux ne compte que pour celui qu'on lit (une carte sans aucun point de ce niveau garde tous les siens).                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `src/lib/server/curriculum-point-status.ts`                 | `readPointStatus` et `keepCheckablePointIds` : le point est-il lisible et non archivé, demandé à la base avant d'écrire (un point archivé ne se coche ni ne se tague). Depuis l'étape 4 de la C5, tout point porte un nœud (`node_id` NOT NULL) — [ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md).                                                                                                                                                                                                                                                                          |
+| `src/lib/server/programme-tags.ts`                          | `loadTemplateProgrammeTags` : les choix de tags d'un modèle, un par programme, parmi les points de son nœud et de sa notion.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `src/lib/server/progression/student-progression.ts`         | Source **unique** de la progression élève : `getNotionsProgression` (branche > notion), `getNotionDetail` (page d'une notion), `aggregateNotionStats`, `getCompetencesProgression`.                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 - `dashboard/teacher/programme/` : **consultation** du programme d'un niveau dans la génération
   neuve (ADR 0020, C5 étape 3) — branche > notion > points du niveau, dans l'ordre du BO ; seules les
@@ -243,8 +242,7 @@ _Vérifié le 2026-12-08._
   inconnu ou RLS silencieuse → 404). Créer, supprimer, déplacer ou réordonner un point passe par une migration (le
   BO fait foi) : les routes `themes/**`, `objectives/**`, `points` (GET/POST), `points/reorder` et le
   DELETE d'un point ont été retirés à l'étape 3.
-- `api/teacher/curriculum/activities` : activités d'une séance (éditeur de séance) ;
-  `api/teacher/curriculum/coverage` : **GET** seul, le bilan « Programme travaillé » (chaque point
+- `api/teacher/curriculum/coverage` : **GET** seul, le bilan « Programme travaillé » (chaque point
   et ses origines). Plus de POST ni de DELETE : le texte fait foi.
   `api/teacher/curriculum/coverage/preview` : **POST**, le même bilan calculé **à blanc** sur le
   texte des éditeurs, pas encore enregistré, plus les points de chaque référence citée (PR 4) ;
@@ -275,7 +273,7 @@ _Vérifié le 2026-12-08._
   ou sans point de son niveau → **404**. L'ancienne page d'un objectif
   (`dashboard/student/objectifs/[id]`) redirige vers « Ma progression ».
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ### Calendrier scolaire et emploi du temps
 
@@ -562,9 +560,10 @@ encadrés Cours, Exercices, Évaluation, Automatismes, Correction (`> [!cours]`�
 [ubumark § Marques de bloc](ubumark.md) et [éditeur riche § Encadrés](editeur-riche.md)) ;
 l'éditeur de la séance les active (`activityCallouts`), pas ceux des travaux à faire ; à la
 lecture, `JournalContent` ne les lit que pour le texte de la séance (prop `activityCallouts`) : dans un
-travail à faire, `> [!cours]` reste une citation ordinaire. Ils ne
-portent encore rien d'autre que leur texte : ni point du programme, ni activité en base (les trois
-menus « Activités » restent jusqu'à la fin du chantier).
+travail à faire, `> [!cours]` reste une citation ordinaire. Un encadré
+ne porte rien d'autre que son texte : les points viennent des pastilles et des ressources citées
+(§ Couverture du programme). Les trois menus « Activités » (exercice, série, contrôle) ont été
+retirés en PR 6 : une activité s'écrit dans un encadré.
 
 **Sujets d'évaluation** (chantier cahier-de-texte, PR 5, décisions de David des 2026-12-08 et
 2026-12-09) : une fiche citée dans un encadré Évaluation est un **sujet**. À l'enregistrement,
@@ -604,16 +603,13 @@ la branche HTML retirée (PR 3). Une balise saisie est du texte. Une vidéo dans
 citation passe par `VideoDisplay` comme au premier niveau : au cahier, un lien hors de notre
 stockage, jamais de lecteur tiers.
 
-**Activités** d'une séance (`journal_entry_activities`) : six sortes — `exercise`, `series`,
-`assessment`, `course`, `textbook`, et `question` pour les séances notées avant l'outil 108. Sur une
-séance neuve, la page les garde et les envoie avec le formulaire (`parsePendingActivities`).
-**On note la série travaillée, jamais les questions une par une** (David, 2026-11-30, outil 108) :
-le menu « Série travaillée… » propose les séries du niveau de la classe (`series.grade`), et la
-page n'offre plus d'ajouter une question seule. Une question déjà notée reste affichée, par son
-titre et son niveau (`Titre (niv. 2)`, ADR 0035), et se retire. Une série supprimée emporte sa
-ligne (`series_id` en `ON DELETE CASCADE`, migration `20261130225701`).
+**Anciennes activités** (`journal_entry_activities`) : la table reste en base, vide en prod
+(2026-12-09), mais plus rien ne la lit ni ne l'écrit depuis la PR 6 du chantier `cahier-de-texte`
+(menus, routes `api/teacher/curriculum/activities` et `parsePendingActivities` retirés). Sa
+suppression est une migration destructive à jouer après la mise en prod de ce retrait. Tant
+qu'elle existe, sa clé étrangère vers `exercises` reste lue par `deleteExercise` (L113).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ### Couverture du programme
 
@@ -625,8 +621,8 @@ _Vérifié le 2026-12-08._
   faire (ubumark : [ubumark.md](ubumark.md)) → `manual` ;
 - une **ressource citée** dans le texte ou les travaux (`[[exercise:…]]`, `[[question:…]]`,
   `[[assessment:…]]`, `[[series:…]]`, `[[worksheet_exercise:…]]`, une fiche citée avec sa sélection
-  `[[worksheet:…#3,5-7]]`…) ou une ancienne **activité** taguée (exercice → ses points ; question →
-  ceux du modèle ; série ou évaluation → ceux des modèles **publiés** de la série) → `auto`.
+  `[[worksheet:…#3,5-7]]`…) : exercice → ses points ; question → ceux du modèle ; série ou
+  évaluation → ceux des modèles **publiés** de la série → `auto`.
 
 Un point à la fois en pastille et apporté par une ressource n'a qu'une ligne (`manual`) et deux
 origines. Une fiche citée sans sélection n'apporte rien ; un numéro absent de la fiche est rendu à
@@ -645,21 +641,19 @@ Un modèle rattaché à plusieurs
 niveaux ne garde que les points du niveau de la classe (`keepLinksOfGrade`), **sauf** un point de
 la liste d'automatismes de ce niveau, gardé quel que soit son niveau (outil 108). Les modèles et
 leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafond de PostgREST).
-Une série ne se note que si le prof peut la lire : `POST api/teacher/curriculum/activities` la
-relit sous RLS avant d'écrire (la clé étrangère ignore la RLS), et refuse sinon (400).
-Appelé à **chaque** enregistrement de séance
-et à chaque ajout ou retrait d'une activité à tags (`TAGGED_ACTIVITY_KINDS`) ; un échec de
+Une série citée que le prof ne peut pas lire n'apporte rien (lecture sous sa RLS).
+Appelé à **chaque** enregistrement de séance ; un échec de
 la réconciliation est journalisé, il n'annule pas l'enregistrement, et l'enregistrement le dit au
 professeur (« le bilan du programme n'a pas pu être mis à jour »). Recalculé plutôt que figé : une séance de septembre
 s'allume quand son contenu est tagué en juin.
 
 Le bloc « Programme travaillé » de l'éditeur de séance est un **bilan en lecture seule** : les
 points du texte, rangés branche › notion (niveau de la classe, puis liste d'automatismes), chacun
-suivi de ses origines (« pastille », libellé de la ressource, « activité Série »…). Les pastilles
+suivi de ses origines (« pastille » ou libellé de la ressource). Les pastilles
 y entrent dès la frappe (relues dans les éditeurs) ; les points des ressources sont ceux du dernier
 calcul du serveur : au chargement, puis **après une pause de frappe de 1,5 s quand les références
 du texte ont changé** (PR 4, `previewCoverage`, calcul à blanc : rien n'est écrit avant
-« Enregistrer »), à l'enregistrement et à chaque activité ajoutée ou retirée. Seule la réponse au
+« Enregistrer ») et à l'enregistrement. Seule la réponse au
 dernier calcul compte. Calcul en échec : la page s'ouvre, le bilan se dit « non à jour », et les
 pastilles automatiques disparaissent. Séance sans point : « Aucun point du programme dans cette
 séance ».
@@ -705,7 +699,7 @@ travaillé ou tagué — marqué « archivé » (`ProgrammePointLabel`). Dans un
 en pastille reste dans l'arbre chargé pour que l'éditeur nomme sa pastille. L'API refuse de taguer
 un archivé (400 « Point archivé ») ; retirer un tag reste permis.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ### Lien de partage du cahier
 
@@ -785,7 +779,7 @@ _Vérifié le 2026-12-08._
 8. **Une échéance est un jour de cours**, contrôlée à l'écriture (une requête forgée peut porter
    n'importe quelle date), pas seulement dans le sélecteur.
 9. **Le texte de la séance fait foi** pour la couverture : pastilles (`manual`) et ressources
-   citées (`auto`), recalculées à chaque enregistrement, même sans activité ; aucune case cochée
+   citées (`auto`), recalculées à chaque enregistrement ; aucune case cochée
    ne survit sans pastille.
 10. **Les jetons du cahier et du cours ne font que lire.** Ils ne se confondent jamais avec
     `classes.join_code`, qui inscrit dans la classe, ni entre eux.
@@ -794,7 +788,7 @@ _Vérifié le 2026-12-08._
 12. **Lecture d'un programme à un niveau** : tags dont le point est lisible (jointure non nulle), puis
     `keepLinksOfGrade` sur les liens carte → point, avec le niveau lu sur le point (`grade`).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ## Comment étendre
 
@@ -808,15 +802,11 @@ _Vérifié le 2026-12-08._
   `buildPublicCourseView` — sinon il n'y apparaît pas), à la migration (colonnes `published_at`, `section_id`, `section_order` et
   policy élève), et décider s'il entre dans les modèles (`LINKED_TABLES_SECTIONS_LAST`,
   déclencheurs du lien).
-- **Nouvelle sorte d'activité** : migration (`journal_entry_activities_valid_kind` et
-  `journal_entry_activities_kind_shape`), `validation/curriculum.ts` (union discriminée), `journal-activities.ts`, puis
-  `TAGGED_ACTIVITY_KINDS` dans `curriculum-coverage.ts` si elle porte des tags (lu aussi par les
-  deux routes `api/teacher/curriculum/activities`) et `TAGGED_KINDS` de la page de séance.
 - **Toute nouvelle surface de progression élève** passe par `student-progression.ts`.
 - Une route qui écrit dans ces tables valide son entrée avec les schémas de
   `src/lib/server/validation/` et lit `.select()` après écriture.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ## Tests
 
@@ -824,7 +814,7 @@ _Vérifié le 2026-12-08._
   `chapter-plan`, `chapter-series`, `chapter-templates`, `modele-lien`
   (ordre des opérations du lien : détacher, faire un modèle, supprimer, instancier, retirer),
   `template-content-counts` (compteurs lus dans les tables, jamais des zéros sur panne), `journal`,
-  `journal-homework`, `journal-activities`, `journal-weekend`, `curriculum-grade`,
+  `journal-homework`, `journal-weekend`, `curriculum-grade`,
   `curriculum-coverage-grade`, `evaluation-curriculum-points` ; `progression/__tests__/` ;
   chargements sur l'arbre neuf : `dashboard/teacher/{avancement,cahier-texte/[classId]/[date]}/__tests__/`
   et `api/teacher/curriculum/{coverage,exercise-tags}/__tests__/` (décor commun
@@ -846,7 +836,7 @@ _Vérifié le 2026-12-08._
   `placer-dans-une-section`, `backfill-chapter-sections`, `chapter-documents-size-limit`,
   `chapter-template-instantiation-unique`, `chapter-decks`, `class-journal-share-token`,
   `class-course-share-token`,
-  `security-share-tokens`, `journal-entry-homework`, `journal-pending-activities`,
+  `security-share-tokens`, `journal-entry-homework`, `journal-create-coverage`,
   `curriculum-api`, `curriculum-coverage`, `curriculum-tracking-rls`, `template-tags`,
   `ordre-chapitres` (rang en dernier depuis un modèle, action `reorder`, départage par `id`),
   `modele-possede-son-contenu` (base du lien), `modele-adoption`, `modele-serveur` (ADR 0029 :
@@ -855,7 +845,7 @@ _Vérifié le 2026-12-08._
   lignes de lien : `tests/helpers/database/purge-modeles.ts` supprime les liens, puis les
   modèles).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ## Décisions
 

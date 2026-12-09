@@ -156,7 +156,7 @@
 			</div>
 			<div>
 				<h1 class="text-3xl font-bold tracking-tight">Cahier de Texte</h1>
-				<p class="text-muted-foreground">Gerez le contenu des seances et les Corvées Domestiques</p>
+				<p class="text-muted-foreground">Gérez le contenu des séances et le travail à faire</p>
 			</div>
 		</div>
 	</div>
@@ -168,10 +168,10 @@
 				<GraduationCap class="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
 				<h2 class="text-xl font-semibold">Aucun {lore.entities.class}</h2>
 				<p class="mt-2 text-muted-foreground">
-					Vous devez d'abord creer un {lore.entities.class} pour utiliser le cahier de texte.
+					Vous devez d'abord créer un {lore.entities.class} pour utiliser le cahier de texte.
 				</p>
 				<Button href="/dashboard/teacher/classes" class="mt-4"
-					>Gerer les {lore.entities.class}s</Button
+					>Gérer les {lore.entities.class}s</Button
 				>
 			</Card.Content>
 		</Card.Root>
@@ -186,7 +186,7 @@
 					value={data.selectedClassId || ''}
 					items={classItems}
 					onValueChange={handleClassChange}
-					placeholder="Selectionner un {lore.entities.class}"
+					placeholder="Sélectionner un {lore.entities.class}"
 				/>
 			</div>
 
@@ -285,7 +285,7 @@
 				<Card.Content class="py-12 text-center">
 					<Calendar class="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
 					<p class="text-muted-foreground">
-						Selectionnez un {lore.entities.class} pour voir le cahier de texte
+						Sélectionnez un {lore.entities.class} pour voir le cahier de texte
 					</p>
 				</Card.Content>
 			</Card.Root>

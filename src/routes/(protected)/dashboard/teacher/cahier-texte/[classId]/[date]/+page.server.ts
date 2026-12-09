@@ -28,7 +28,6 @@ import {
 } from '#lib/server/curriculum-coverage.ts';
 import { extractPointIds } from '#lib/resources/references.ts';
 import { TooManyAssessmentWorksheetsError } from '#lib/resources/assessment-subjects.ts';
-import { parsePendingActivities } from '#lib/server/journal-activities.ts';
 import {
 	getHomeworkForEntry,
 	prepareHomeworkForEntry,
@@ -37,7 +36,6 @@ import {
 } from '#lib/server/journal-homework.ts';
 import { getUpcomingSessionDates } from '#lib/server/class-sessions.ts';
 import { z } from 'zod';
-import { formLabel } from '#lib/types/evaluation.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger(
@@ -120,18 +118,6 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	let coverageFailed = false;
 	// Points de chaque référence citée : pastilles automatiques de l'éditeur (PR 4).
 	let pointsByReference: Record<string, string[]> | null = null;
-	let activities: {
-		id: string;
-		kind: string;
-		exercise_id: string | null;
-		question_template_id: string | null;
-		evaluation_id: string | null;
-		series_id: string | null;
-		chapter_id: string | null;
-		textbook_ref: unknown;
-		label: string | null;
-		display_order: number;
-	}[] = [];
 	if (entry) {
 		try {
 			const computed = await computeEntryCoverage(locals.supabase, entry.id);
@@ -144,21 +130,6 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			logger.error('Couverture illisible :', e);
 			coverageFailed = true;
 		}
-
-		const { data: acts, error: actsError } = await locals.supabase
-			.from('journal_entry_activities')
-			.select(
-				'id, kind, exercise_id, question_template_id, evaluation_id, series_id, chapter_id, textbook_ref, label, display_order'
-			)
-			.eq('entry_id', entry.id)
-			.order('display_order', { ascending: true })
-			.order('created_at', { ascending: true });
-
-		if (actsError) {
-			logger.error('Lecture impossible :', actsError);
-			throw error(500, 'Impossible de charger les données');
-		}
-		activities = (acts ?? []) as typeof activities;
 	}
 
 	const homework = entry ? await getHomeworkForEntry(locals.supabase, entry.id) : [];
@@ -187,99 +158,6 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		} catch (e) {
 			logger.error('Automatismes illisibles :', e);
 		}
-	}
-
-	// Exercises selectable for this class's grade (for the activity picker).
-	let exerciseOptions: { value: string; label: string }[] = [];
-	if (classData.grade) {
-		const { data: exs, error: exsError } = await locals.supabase
-			.from('exercises')
-			.select('id, title, slug, topic')
-			.contains('grades', [classData.grade])
-			.order('title', { ascending: true })
-			.limit(500);
-
-		// Enrichissement d'affichage : son absence ne ferme pas l'écran, mais elle
-		// laisse une trace.
-		if (exsError) {
-			logger.error('Enrichissement illisible :', exsError);
-		}
-		exerciseOptions = (exs ?? []).map((e) => ({
-			value: e.id,
-			label: e.title || e.topic || e.slug || 'Exercice sans titre'
-		}));
-	}
-
-	// Séries et évaluations du niveau de la classe. Plus de question ajoutée une
-	// par une (outil 108, David 2026-11-30) : on note la SÉRIE travaillée.
-	let seriesOptions: { value: string; label: string }[] = [];
-	let evaluationOptions: { value: string; label: string }[] = [];
-	if (classData.grade) {
-		const [{ data: series, error: seriesError }, { data: evals }] = await Promise.all([
-			locals.supabase
-				.from('series')
-				.select('id, title')
-				.eq('grade', classData.grade)
-				.order('title', { ascending: true })
-				.limit(500),
-			// Q29 : une activité « évaluation » désigne l'ÉVALUATION (sa série donne
-			// le titre et le niveau)
-			locals.supabase
-				.from('evaluations')
-				.select('id, form, series:series!inner(title, grade)')
-				.eq('series.grade', classData.grade)
-				.neq('status', 'archived')
-				.limit(200)
-		]);
-		if (seriesError) logger.error('Séries illisibles :', seriesError);
-		seriesOptions = (series ?? [])
-			.map((x) => ({ value: x.id, label: x.title }))
-			.sort((a, b) => a.label.localeCompare(b.label, 'fr'));
-		evaluationOptions = (evals ?? [])
-			.map((e) => ({
-				value: e.id,
-				label: `${e.series?.title ?? 'Contrôle'} (${formLabel(e.form)})`
-			}))
-			.sort((a, b) => a.label.localeCompare(b.label, 'fr'));
-	}
-
-	// Libellés des séries déjà notées : une série sortie du menu (niveau changé,
-	// au-delà des 500 premières) garde son titre au lieu de « Série ».
-	const offMenuSeries = [
-		...new Set(activities.map((a) => a.series_id).filter((id): id is string => id !== null))
-	].filter((id) => !seriesOptions.some((o) => o.value === id));
-	let seriesLabels: { value: string; label: string }[] = [...seriesOptions];
-	if (offMenuSeries.length > 0) {
-		const { data: extra, error: extraError } = await locals.supabase
-			.from('series')
-			.select('id, title')
-			.in('id', offMenuSeries);
-		if (extraError) logger.error('Libellés des séries illisibles :', extraError);
-		seriesLabels = [
-			...seriesLabels,
-			...(extra ?? []).map((x) => ({ value: x.id, label: x.title }))
-		];
-	}
-
-	// Libellés des questions notées avant l'outil 108 : elles restent affichées
-	// (et supprimables), mais on n'en ajoute plus.
-	let questionLabels: { value: string; label: string }[] = [];
-	const questionIds = [
-		...new Set(
-			activities.map((a) => a.question_template_id).filter((id): id is string => id !== null)
-		)
-	];
-	if (questionIds.length > 0) {
-		const { data: qs, error: qsError } = await locals.supabase
-			.from('question_templates')
-			.select('id, title, level')
-			.in('id', questionIds);
-		if (qsError) logger.error('Libellés des questions illisibles :', qsError);
-		questionLabels = (qs ?? []).map((q) => ({
-			value: q.id,
-			// Un modèle neuf n'a plus de thème ni de domaine (ADR 0035) : titre et niveau
-			label: `${q.title} (niv. ${q.level})`
-		}));
 	}
 
 	// Travaux à faire de la séance, et les dates qu'on pourra leur donner.
@@ -324,18 +202,12 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		coverageFailed,
 		pointsByReference,
 		chapterPoints,
-		activities,
-		exerciseOptions,
-		seriesOptions,
-		seriesLabels,
-		questionLabels,
-		evaluationOptions,
 		resourceSuggestions
 	};
 };
 
 /**
- * Relit et valide les homeworkItems à faire AVANT toute écriture.
+ * Relit et valide les travaux à faire AVANT toute écriture.
  *
  * Séparé de l'écriture à dessein : une échéance invalide doit faire échouer
  * l'enregistrement sans que rien n'ait été touché. Valider après avoir créé la
@@ -464,27 +336,6 @@ export const actions: Actions = {
 			return fail(500, { error: 'Impossible d’enregistrer la séance', action: 'create' });
 		}
 
-		// Activités choisies avant enregistrement : sur une séance neuve, il n'y
-		// avait pas encore d'entrée à référencer.
-		// Elles arrivent en JSON parce qu'un type accompagne chaque référence.
-		if (entry?.id) {
-			const rows = parsePendingActivities(formData.get('pendingActivities'));
-			if (rows.length > 0) {
-				const { error: actError } = await locals.supabase
-					.from('journal_entry_activities')
-					.insert(rows.map((r) => ({ ...r, entry_id: entry.id })));
-				if (actError) {
-					logger.error('[Create Journal Entry] activities failed:', actError);
-					return {
-						success: true,
-						action: 'create',
-						entryId: entry.id,
-						warning: 'Séance créée, mais les activités n’ont pas pu être enregistrées.'
-					};
-				}
-			}
-		}
-
 		// Travaux à faire, écrits une fois la séance créée — ils la référencent.
 		if (entry?.id && homeworkItems) {
 			const { error: hwError } = await setHomeworkForEntry(
@@ -497,14 +348,13 @@ export const actions: Actions = {
 					success: true,
 					action: 'create',
 					entryId: entry.id,
-					warning: 'Séance créée, mais les homeworkItems à faire n’ont pas pu être enregistrés.'
+					warning: 'Séance créée, mais les travaux à faire n’ont pas pu être enregistrés.'
 				};
 			}
 		}
 
-		// La couverture `auto` vient des activités taguées ET des ressources citées
-		// dans le contenu : on réconcilie donc même sans activité, puisqu'une séance
-		// peut n'être qu'un texte contenant des [[exercice:…]].
+		// La couverture vient des pastilles et des ressources citées dans le texte
+		// de la séance et de ses travaux à faire.
 		let avertissement: string | undefined;
 		if (entry?.id) {
 			try {
@@ -532,7 +382,7 @@ export const actions: Actions = {
 		// Validate entry ID
 		const entryIdResult = uuidSchema.safeParse(entryId);
 		if (!entryIdResult.success) {
-			return fail(400, { error: 'ID entree invalide', action: 'update' });
+			return fail(400, { error: 'Séance invalide', action: 'update' });
 		}
 
 		// Build update data
@@ -606,16 +456,15 @@ export const actions: Actions = {
 			);
 			if (hwError) {
 				return fail(500, {
-					error: 'Les homeworkItems à faire n’ont pas pu être enregistrés.',
+					error: 'Les travaux à faire n’ont pas pu être enregistrés.',
 					action: 'update'
 				});
 			}
 		}
 
-		// La couverture suit désormais AUSSI les références citées dans le contenu :
-		// elle doit donc être recalculée à chaque enregistrement, et non plus
-		// seulement quand des activités changent. Retirer un `[[exercice]]` du texte
-		// retire son point, ce que seule une réconciliation complète peut faire.
+		// La couverture suit le texte : elle est recalculée à chaque enregistrement.
+		// Retirer un `[[exercice]]` du texte retire son point, ce que seule une
+		// réconciliation complète peut faire.
 		let avertissement: string | undefined;
 		try {
 			const rapport = await reconcileCoverage(locals.supabase, entryId);
@@ -641,7 +490,7 @@ export const actions: Actions = {
 		// Validate entry ID
 		const entryIdResult = uuidSchema.safeParse(entryId);
 		if (!entryIdResult.success) {
-			return fail(400, { error: 'ID entree invalide', action: 'delete' });
+			return fail(400, { error: 'Séance invalide', action: 'delete' });
 		}
 
 		// Delete the entry
@@ -669,7 +518,7 @@ export const actions: Actions = {
 		// Validate entry ID
 		const entryIdResult = uuidSchema.safeParse(entryId);
 		if (!entryIdResult.success) {
-			return fail(400, { error: 'ID entree invalide', action: 'publish' });
+			return fail(400, { error: 'Séance invalide', action: 'publish' });
 		}
 
 		// Update publication status

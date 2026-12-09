@@ -13,6 +13,8 @@ import { reconcileCoverage } from '../curriculum-coverage';
 import { createFakeSupabase, type Call, journalEntryPointsResponse } from './helpers/fake-supabase';
 
 const ENTRY = 'entry-1';
+const T1 = '11111111-1111-4111-8111-111111111111';
+const E1 = '22222222-2222-4222-8222-222222222222';
 const STAMP = '2026-10-01T00:00:00Z';
 
 /** Points en base : deux actifs, deux archivés. */
@@ -30,32 +32,20 @@ function inIds(calls: Call[]): string[] {
 async function reconcile(existing: { point_id: string; source: string }[] = []) {
 	const fake = createFakeSupabase((table, calls) => {
 		switch (table) {
-			case 'journal_entry_activities':
-				return {
-					data: [
-						{
-							kind: 'question',
-							exercise_id: null,
-							question_template_id: 't-1',
-							evaluation_id: null
-						},
-						{
-							kind: 'exercise',
-							exercise_id: 'e-1',
-							question_template_id: null,
-							evaluation_id: null
-						}
-					]
-				};
 			case 'class_journal_entries':
-				return { data: { lesson_content: null, classes: { grade: '5' } } };
+				return {
+					data: {
+						lesson_content: `[[question:${T1}|Modèle]] puis [[exercise:${E1}|Exercice]]`,
+						classes: { grade: '5' }
+					}
+				};
 			case 'journal_entry_homework':
 			case 'curriculum_point_automatismes':
 				return { data: [] };
 			case 'question_template_points':
 				return {
 					data: ['p-modele', 'p-modele-archive'].map((point_id) => ({
-						template_id: 't-1',
+						template_id: T1,
 						point_id,
 						curriculum_points: { grade: '5' }
 					}))
@@ -63,8 +53,8 @@ async function reconcile(existing: { point_id: string; source: string }[] = []) 
 			case 'exercise_curriculum_points':
 				return {
 					data: [
-						{ exercise_id: 'e-1', point_id: 'p-exercice' },
-						{ exercise_id: 'e-1', point_id: 'p-exercice-archive' }
+						{ exercise_id: E1, point_id: 'p-exercice' },
+						{ exercise_id: E1, point_id: 'p-exercice-archive' }
 					]
 				};
 			case 'curriculum_points':

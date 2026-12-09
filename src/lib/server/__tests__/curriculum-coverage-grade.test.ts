@@ -54,25 +54,13 @@ function tagsFor(calls: Call[]) {
 async function reconcile(classGrade: string | null) {
 	const fake = createFakeSupabase((table, calls) => {
 		switch (table) {
-			case 'journal_entry_activities':
-				return {
-					data: [
-						{
-							kind: 'question',
-							exercise_id: null,
-							question_template_id: T_PARTAGEE,
-							evaluation_id: null
-						},
-						{
-							kind: 'question',
-							exercise_id: null,
-							question_template_id: T_SEULE,
-							evaluation_id: null
-						}
-					]
-				};
 			case 'class_journal_entries':
-				return { data: { lesson_content: null, classes: { grade: classGrade } } };
+				return {
+					data: {
+						lesson_content: `[[question:${T_PARTAGEE}|Partagée]] [[question:${T_SEULE}|Seule]]`,
+						classes: { grade: classGrade }
+					}
+				};
 			case 'journal_entry_homework':
 			case 'curriculum_point_automatismes':
 				return { data: [] };

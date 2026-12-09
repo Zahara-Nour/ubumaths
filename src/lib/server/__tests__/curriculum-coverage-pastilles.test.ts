@@ -53,8 +53,6 @@ function fakeFor(
 ) {
 	return createFakeSupabase((table, calls) => {
 		switch (table) {
-			case 'journal_entry_activities':
-				return { data: [] };
 			case 'class_journal_entries':
 				return { data: { lesson_content: lesson, classes: { grade: '1SPE' } } };
 			case 'journal_entry_homework':

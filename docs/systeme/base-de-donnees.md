@@ -394,8 +394,8 @@ _Vérifié le 2026-12-08._
   Une section de chapitre se masque (`chapter_sections.hidden`, chapitre seulement) :
   `section_masquee_propage` masque et dépublie son contenu, ou le réaffiche non publié ; un lien
   qui naît dans une section masquée naît masqué (migration `20261016103600`).
-- `class_journal_entries` → `journal_entry_activities` (exercice, série, évaluation, cours,
-  manuel ; question pour les séances d'avant l'outil 108), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
+- `class_journal_entries` → `journal_entry_activities` (anciennes activités : plus lue ni écrite
+  depuis la PR 6 du chantier `cahier-de-texte`, à supprimer après sa mise en prod), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
   `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_homework` et
   `journal_entry_points` des séances **publiées et passées** de ses classes **actives**, comme la
   séance elle-même ; `journal_entry_points` sert au « Vu en classe » du travail libre (migration
@@ -422,8 +422,8 @@ Accès : le professeur gère tout. L'élève lit un contenu si le chapitre est v
 dans la classe (`is_class_student`) et si le contenu est publié. `chapter_worksheets` exige en plus
 `student_has_worksheet_access` : retirer l'une des deux gardes rouvrirait un canal de distribution
 parallèle. L'élève lit les séances publiées et passées des classes dont il est membre **actif**, avec leurs
-devoirs et leur couverture (`journal_entry_points`, `20261130202122`) ; les activités d'une séance
-sont réservées au professeur.
+devoirs et leur couverture (`journal_entry_points`, `20261130202122`) ; les anciennes activités d'une séance
+(`journal_entry_activities`) sont réservées au professeur.
 
 **Lecture par lien, sans compte** : le cahier (`class_journal_share_tokens`) et le cours
 (`class_course_share_tokens`, [ADR 0025](../adr/0025-cours-lisible-par-lien-sans-compte.md)) ont
@@ -478,8 +478,8 @@ Documents : plafond de **25 Mo** tenu à deux endroits qui doivent bouger ensemb
 `file_size_limit` et CHECK `valid_file_size` de `chapter_documents`) ; le fichier va directement du
 navigateur au storage, le serveur choisit le chemin. Test : `tests/integration/chapter-documents-size-limit.test.ts`.
 
-Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-templates.ts`, `journal.ts`,
-`journal-activities.ts`), `src/routes/api/teacher`. Tests : `chapter-publication-rls`, `chapter-worksheet-publish-distributes`.
+Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-templates.ts`, `journal.ts`),
+`src/routes/api/teacher`. Tests : `chapter-publication-rls`, `chapter-worksheet-publish-distributes`.
 
 _Vérifié le 2026-12-09._
 

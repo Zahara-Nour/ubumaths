@@ -21,7 +21,6 @@
 
 <script lang="ts">
 	import { journalContentPreview } from '#lib/journal/content.ts';
-	import { lore } from '#lib/config/lore.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { FileText, BookCheck, Globe, Plus, Calendar } from '@lucide/svelte';
@@ -133,7 +132,7 @@
 							<div class="flex items-center gap-1 text-xs text-orange-600">
 								<FileText class="h-3 w-3" />
 								<span>
-									{lore.learning.homework}{#if (day.homeworkCount ?? 0) > 1}
+									Travail à faire{#if (day.homeworkCount ?? 0) > 1}
 										&nbsp;({day.homeworkCount}){/if}
 								</span>
 							</div>

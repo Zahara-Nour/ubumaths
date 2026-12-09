@@ -539,17 +539,6 @@ export type CurriculumPointAutomatisme = Tables<'curriculum_point_automatismes'>
 /** How a journal entry came to cover a point. */
 export type CoverageSource = 'auto' | 'manual';
 
-/** The kind of activity attached to a cahier de texte entry. */
-export type JournalActivityKind = 'exercise' | 'textbook' | 'course';
-
-/** Free-form textbook reference (manuel scolaire). `label` is required. */
-export interface TextbookRef {
-	label: string;
-	manuel?: string;
-	page?: string;
-	numero?: string;
-}
-
 /**
  * Level 3 — Point: the single grain for programme coverage, resource tagging
  * and student acquisition (refonte 2026-08-29 — absorbed family A capacities).
@@ -591,12 +580,6 @@ export type ProgrammePoint = Pick<
 
 /** Tags a system exercise with a curriculum point it covers. */
 export type ExerciseCurriculumPoint = Tables<'exercise_curriculum_points'>;
-
-/** An activity attached to a journal entry (system exercise / textbook / course point). */
-export type JournalEntryActivity = Omit<
-	Tables<'journal_entry_activities'>,
-	'kind' | 'textbook_ref'
-> & { kind: JournalActivityKind; textbook_ref: TextbookRef | null };
 
 /** Coverage signal: a curriculum point worked on in a journal entry. */
 export type JournalEntryPoint = Omit<Tables<'journal_entry_points'>, 'source'> & {

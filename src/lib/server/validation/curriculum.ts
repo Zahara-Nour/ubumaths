@@ -12,12 +12,6 @@ import { z } from 'zod';
 import { MAX_CONTENT_LENGTH, MAX_HOMEWORK_ITEMS } from './journal.ts';
 
 // ---------------------------------------------------------------------------
-// Shared field schemas
-// ---------------------------------------------------------------------------
-
-const displayOrderSchema = z.number().int().min(0).max(100000);
-
-// ---------------------------------------------------------------------------
 // Point de programme — renommer, archiver
 // ---------------------------------------------------------------------------
 
@@ -86,72 +80,6 @@ export const exerciseTagListQuerySchema = z.object({
 	exercise_id: uuidSchema
 });
 
-/** Free-form textbook reference (manuel scolaire). */
-const textbookRefSchema = z
-	.object({
-		label: z.string().trim().min(1, 'Référence requise').max(200),
-		manuel: z.string().trim().max(200).optional(),
-		page: z.string().trim().max(50).optional(),
-		numero: z.string().trim().max(50).optional()
-	})
-	.strict();
-
-/** Add an activity to a cahier de texte entry (6 kinds). */
-export const createActivitySchema = z
-	.discriminatedUnion('kind', [
-		z.object({
-			entry_id: uuidSchema,
-			kind: z.literal('exercise'),
-			exercise_id: uuidSchema,
-			display_order: displayOrderSchema.optional()
-		}),
-		z.object({
-			entry_id: uuidSchema,
-			kind: z.literal('course'),
-			chapter_id: uuidSchema.optional(),
-			label: z.string().trim().min(1).max(200).optional(),
-			display_order: displayOrderSchema.optional()
-		}),
-		z.object({
-			entry_id: uuidSchema,
-			kind: z.literal('textbook'),
-			textbook_ref: textbookRefSchema,
-			display_order: displayOrderSchema.optional()
-		}),
-		z.object({
-			entry_id: uuidSchema,
-			kind: z.literal('question'),
-			question_template_id: uuidSchema,
-			display_order: displayOrderSchema.optional()
-		}),
-		z.object({
-			entry_id: uuidSchema,
-			kind: z.literal('assessment'),
-			// Q29 : une activité « évaluation » pointe vers l'ÉVALUATION
-			evaluation_id: uuidSchema,
-			display_order: displayOrderSchema.optional()
-		}),
-		z.object({
-			entry_id: uuidSchema,
-			// Outil 108 : la série travaillée pendant la séance
-			kind: z.literal('series'),
-			series_id: uuidSchema,
-			display_order: displayOrderSchema.optional()
-		})
-	])
-	.superRefine((d, ctx) => {
-		if (d.kind === 'course' && d.chapter_id === undefined && d.label === undefined) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				message: 'Un point de cours requiert un chapitre ou un libellé'
-			});
-		}
-	});
-
-export const activityListQuerySchema = z.object({
-	entry_id: uuidSchema
-});
-
 /** Bilan « Programme travaillé » d'une séance (lecture seule). */
 export const coverageListQuerySchema = z.object({
 	entry_id: uuidSchema
@@ -164,7 +92,7 @@ export const coverageListQuerySchema = z.object({
  */
 export const coveragePreviewSchema = z.object({
 	class_id: uuidSchema,
-	/** Séance déjà enregistrée (ses anciennes activités comptent) ; `null` sinon. */
+	/** Séance déjà enregistrée (lisible et de cette classe) ; `null` sinon. */
 	entry_id: uuidSchema.nullable(),
 	contents: z
 		.array(z.string().max(MAX_CONTENT_LENGTH, 'Texte trop long'))
@@ -173,4 +101,3 @@ export const coveragePreviewSchema = z.object({
 });
 
 export type ExerciseTagInput = z.infer<typeof exerciseTagSchema>;
-export type CreateActivityInput = z.infer<typeof createActivitySchema>;

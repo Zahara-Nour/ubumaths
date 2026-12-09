@@ -387,24 +387,23 @@ test('#1577 — prof, cahier de texte : une séance qui cite une série dont une
 	// ne cite plus une question seule : elle cite la série travaillée qui la contient.
 	expect(await coveredRows(DATES.question, equationPoint.id)).toHaveLength(0);
 	await open(page, cahierUrl(DATES.question));
-	const seriesPicker = page.getByRole('combobox', { name: /^Série travaillée/ });
-	await seriesPicker.click();
-	await page.getByRole('option', { name: SERIES_TITLE, exact: true }).click();
-	await page.locator('div.flex.gap-2', { has: seriesPicker }).getByRole('button').click();
+	// La série se cite dans le texte de la séance (`[[serie:`), puis « Enregistrer »
+	// (chantier cahier-de-texte, PR 6 : plus de menu « Série travaillée »).
+	const editor = page.locator('.ProseMirror').first();
+	await editor.click();
+	await page.keyboard.press('ControlOrMeta+End');
+	await page.keyboard.press('Enter');
+	await page.keyboard.type('[[serie:Verifs2');
+	await page.getByRole('listbox').last().getByRole('option', { name: SERIES_TITLE }).click();
+	await page.getByRole('button', { name: 'Enregistrer' }).click();
 	await expect
 		.poll(async () => (await coveredRows(DATES.question, equationPoint.id)).map((r) => r.source))
 		.toEqual(['auto']);
-	// À l'écran : le point est coché, signalé « (auto) »
-	await page
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(equationPoint.branch)}`) })
-		.click();
-	await page
-		.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(equationPoint.notion)}\\s*\\(\\d+/\\d+\\)`)
-		})
-		.click();
-	await expect(checkboxOf(page, equationPoint)).toBeChecked();
-	await expect(page.getByText('(auto)')).toBeVisible();
+	// À l'écran : le bilan « Programme travaillé » montre le point, apporté par la série
+	const bilan = page.locator('[data-slot="card"]', { hasText: 'Programme travaillé' });
+	await expect(
+		bilan.locator('li', { hasText: equationPoint.name }).filter({ hasText: SERIES_TITLE })
+	).toBeVisible();
 	await page.screenshot({ path: `${SHOTS}/1577-cahier-auto.png`, fullPage: true });
 });
 

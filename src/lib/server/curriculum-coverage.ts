@@ -5,7 +5,7 @@
  * à cocher. Un point est travaillé dans une séance quand
  * - une **pastille** `[[point:…]]` le cite (pastille « manuelle », `source='manual'`) ;
  * - une **ressource citée** l'apporte (`[[exercise:…]]`, fiche avec sélection,
- *   série, contrôle…) ou une ancienne **activité** taguée (`source='auto'`).
+ *   série, contrôle…) (`source='auto'`).
  * Séance ET travaux à faire : un travail donné compte pour la séance qui le donne.
  *
  * Volontairement recalculé, jamais figé : le tag arrive après coup, et une
@@ -13,7 +13,7 @@
  *
  * `computeEntryCoverage` lit (bilan « Programme travaillé », avec l'origine de
  * chaque point) ; `reconcileCoverage` écrit `journal_entry_points` d'après ce
- * calcul, à chaque enregistrement et à chaque activité ajoutée / retirée.
+ * calcul, à chaque enregistrement.
  */
 
 import {
@@ -29,26 +29,6 @@ import { keepCheckablePointIds } from '#lib/server/curriculum-point-status.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 
 type Sb = App.Locals['supabase'];
-
-/**
- * Les types d'activité qui portent des points du programme : en ajouter ou en
- * retirer un relance la réconciliation. Liste unique, lue par les routes
- * d'activités.
- */
-export const TAGGED_ACTIVITY_KINDS: readonly string[] = [
-	'exercise',
-	'question',
-	'assessment',
-	'series'
-];
-
-interface ActivityRef {
-	kind: string;
-	exercise_id: string | null;
-	question_template_id: string | null;
-	evaluation_id: string | null;
-	series_id: string | null;
-}
 
 interface TemplatePointRow {
 	template_id: string;
@@ -377,8 +357,7 @@ export class EntryNotReadableError extends Error {
 }
 
 /** D'où vient un point du bilan. */
-export type CoverageOrigin =
-	{ kind: 'pastille' } | { kind: 'reference'; label: string } | { kind: 'activity'; label: string };
+export type CoverageOrigin = { kind: 'pastille' } | { kind: 'reference'; label: string };
 
 /**
  * Classe introuvable ou illisible pour ce lecteur (RLS : zéro ligne, sans
@@ -423,14 +402,6 @@ interface CoverageSource {
 	seriesIds: string[];
 }
 
-/** Libellé d'une ancienne activité (menus « Activités », retirés en PR 6). */
-const ACTIVITY_LABELS: Record<string, string> = {
-	exercise: 'activité Exercice',
-	question: 'activité Question',
-	assessment: 'activité Contrôle',
-	series: 'activité Série'
-};
-
 function source(
 	origin: CoverageOrigin,
 	ids: Partial<Omit<CoverageSource, 'origin'>>
@@ -444,24 +415,11 @@ function source(
 	};
 }
 
-/** Les anciennes activités taguées d'une séance (menus « Activités », retirés en PR 6). */
-async function readActivities(supabase: Sb, entryId: string): Promise<ActivityRef[]> {
-	const { data, error } = await supabase
-		.from('journal_entry_activities')
-		.select('kind, exercise_id, question_template_id, evaluation_id, series_id')
-		.eq('entry_id', entryId)
-		.in('kind', TAGGED_ACTIVITY_KINDS);
-	if (error) throw new Error(`reconcileCoverage activities: ${error.message}`);
-	return (data ?? []) as ActivityRef[];
-}
-
 /**
  * Points travaillés dans une séance ENREGISTRÉE, chacun avec ses origines.
  * Lecture seule.
  */
 export async function computeEntryCoverage(supabase: Sb, entryId: string): Promise<EntryCoverage> {
-	const activities = await readActivities(supabase, entryId);
-
 	// Ce que le PROF A ÉCRIT : texte de la séance et travaux à faire.
 	const { data: entry, error: entryErr } = await supabase
 		.from('class_journal_entries')
@@ -485,21 +443,19 @@ export async function computeEntryCoverage(supabase: Sb, entryId: string): Promi
 		contents: [entry.lesson_content, ...(travaux ?? []).map((t) => t.content)],
 		// Niveau de la classe : écarte les points de l'autre programme des cartes
 		// partagées. Classe sans niveau → tous les points, comme avant.
-		classGrade: entry.classes?.grade ?? null,
-		activities
+		classGrade: entry.classes?.grade ?? null
 	});
 }
 
 /**
  * Calcul À BLANC, sur le texte que le prof est en train d'écrire (PR 4, A2 /
- * A3) : rien n'est lu de la séance enregistrée hormis ses anciennes activités,
- * rien n'est écrit. Sert au bilan et aux pastilles automatiques après une
+ * A3) : rien n'est lu du texte de la séance enregistrée, rien n'est écrit. Sert au bilan et aux pastilles automatiques après une
  * pause de frappe, avant tout « Enregistrer ».
  *
  * La classe est relue sous RLS : son niveau décide des points gardés, et une
  * classe illisible est refusée plutôt que calculée sans niveau. La séance, si
- * elle existe, doit être de cette classe : sinon ses activités se mêleraient à
- * une autre classe.
+ * elle existe, doit être lisible et de cette classe : le calcul ne se fait
+ * qu'au nom d'une séance que le prof peut lire.
  */
 export async function previewCoverage(
 	supabase: Sb,
@@ -513,7 +469,6 @@ export async function previewCoverage(
 	if (classErr) throw new Error(`previewCoverage class: ${classErr.message}`);
 	if (!classe) throw new ClassNotReadableError(input.classId);
 
-	let activities: ActivityRef[] = [];
 	if (input.entryId) {
 		const { data: entry, error: entryErr } = await supabase
 			.from('class_journal_entries')
@@ -522,13 +477,11 @@ export async function previewCoverage(
 			.maybeSingle();
 		if (entryErr) throw new Error(`previewCoverage entry: ${entryErr.message}`);
 		if (!entry || entry.class_id !== input.classId) throw new EntryNotReadableError(input.entryId);
-		activities = await readActivities(supabase, input.entryId);
 	}
 
 	return coverageOfTexts(supabase, {
 		contents: input.contents,
-		classGrade: classe.grade ?? null,
-		activities
+		classGrade: classe.grade ?? null
 	});
 }
 
@@ -543,8 +496,8 @@ const POINT_BEARING_KINDS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Le calcul commun : des textes (séance + travaux), le niveau de la classe et
- * les anciennes activités → chaque point avec ses origines, et les points de
+ * Le calcul commun : des textes (séance + travaux) et le niveau de la classe
+ * → chaque point avec ses origines, et les points de
  * chaque référence citée.
  */
 async function coverageOfTexts(
@@ -552,30 +505,10 @@ async function coverageOfTexts(
 	input: {
 		contents: (string | null | undefined)[];
 		classGrade: string | null;
-		activities: ActivityRef[];
 	}
 ): Promise<EntryCoverage> {
 	const { contents, classGrade } = input;
 	const sources: CoverageSource[] = [];
-	for (const a of input.activities) {
-		const origin: CoverageOrigin = {
-			kind: 'activity',
-			label: ACTIVITY_LABELS[a.kind] ?? 'activité'
-		};
-		if (a.kind === 'exercise' && a.exercise_id)
-			sources.push(source(origin, { exerciseIds: [a.exercise_id] }));
-		if (a.kind === 'question' && a.question_template_id) {
-			sources.push(source(origin, { templateIds: [a.question_template_id] }));
-		}
-		// Q29 : une activité « évaluation » pointe vers l'ÉVALUATION
-		if (a.kind === 'assessment' && a.evaluation_id) {
-			sources.push(source(origin, { evaluationIds: [a.evaluation_id] }));
-		}
-		// Outil 108 : la série travaillée en classe
-		if (a.kind === 'series' && a.series_id)
-			sources.push(source(origin, { seriesIds: [a.series_id] }));
-	}
-
 	const references = extractResourceReferences(...contents);
 	// Référence → sa source, pour rendre ensuite ses points (pastilles automatiques).
 	const referenceSources = new Map<string, CoverageSource>();
@@ -728,8 +661,7 @@ function sourceOf(origins: CoverageOrigin[]): 'manual' | 'auto' {
  * par point, `manual` s'il a une pastille, `auto` sinon. Tout le reste part,
  * anciennes cases cochées comprises (décision 3 : le texte seul fait foi).
  *
- * Idempotent. Appelé à chaque enregistrement et à chaque activité ajoutée /
- * retirée : sans cela, une citation effacée laisserait son point.
+ * Idempotent. Appelé à chaque enregistrement : sans cela, une citation effacée laisserait son point.
  */
 export async function reconcileCoverage(supabase: Sb, entryId: string): Promise<ReconcileReport> {
 	const { origins, numerosIntrouvables } = await computeEntryCoverage(supabase, entryId);

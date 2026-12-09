@@ -543,7 +543,7 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 		);
 		await check(
 			'/dashboard/student/cahier-texte',
-			['Cahier de Texte', 'Travail a faire', /Fiche de révision à finir/],
+			['Cahier de Texte', 'Travail à faire', /Fiche de révision à finir/],
 			'cahier de texte'
 		);
 	});

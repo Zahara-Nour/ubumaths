@@ -1,10 +1,9 @@
 /**
- * Cahier de texte — activités choisies AVANT enregistrement d'une séance.
+ * Cahier de texte — création d'une séance neuve (action `create`).
  *
- * Sur une séance neuve il n'y a pas d'entrée à référencer : la page garde les
- * activités et l'action `create` les écrit après création, puis réconcilie la
- * couverture. Ces tests exercent l'action elle-même, pas l'API des activités —
- * c'est le seul chemin par lequel une séance neuve reçoit des activités.
+ * Depuis la PR 6 du chantier `cahier-de-texte`, il n'y a plus d'« activités »
+ * choisies avant enregistrement : l'ancien champ `pendingActivities` est ignoré,
+ * et la couverture vient du seul texte (pastilles et ressources citées).
  *
  * Requires local Supabase (`pnpm db:start` + `pnpm db:reset`).
  *
@@ -258,8 +257,11 @@ async function coverageOf(entryId: string): Promise<Map<string, string>> {
 	return new Map((data ?? []).map((r) => [r.point_id, r.source]));
 }
 
-describe('Séance neuve — activités choisies avant enregistrement', () => {
-	it('écrit les activités et la couverture qu’elles apportent', async () => {
+describe('Séance neuve — ancien champ `pendingActivities`', () => {
+	// PR 6 : les activités choisies avant enregistrement n'existent plus. Un
+	// formulaire resté ouvert d'avant le déploiement peut encore envoyer le champ :
+	// il est ignoré, et rien n'est écrit dans l'ancienne table.
+	it('un `pendingActivities` envoyé à create est ignoré : séance créée, aucune activité', async () => {
 		const teacher = await TestData.profile().withRole('teacher').create();
 		const klass = (await TestData.class().create()) as { id: string };
 		const { pointId: point, notionId } = await makeNewPoint();
@@ -272,67 +274,11 @@ describe('Séance neuve — activités choisies avant enregistrement', () => {
 
 		const { data: acts } = await service
 			.from('journal_entry_activities')
-			.select('kind, question_template_id')
-			.eq('entry_id', entryId!);
-		expect(acts).toEqual([{ kind: 'question', question_template_id: template }]);
-
-		const cov = await coverageOf(entryId!);
-		expect(cov.get(point)).toBe('auto');
-	});
-
-	// Chantier cahier-de-texte, PR 3 : le point « manuel » vient d'une pastille
-	// du texte, plus d'une case cochée avant enregistrement.
-	it('cumule les points des pastilles du texte et ceux des activités', async () => {
-		const teacher = await TestData.profile().withRole('teacher').create();
-		const klass = (await TestData.class().create()) as { id: string };
-		// Une pastille ne compte que pour un point du programme de la classe (revue F10)
-		const { error: gErr } = await service
-			.from('classes')
-			.update({ grade: TEST_GRADE })
-			.eq('id', klass.id);
-		if (gErr) throw new Error(`niveau de la classe : ${gErr.message}`);
-		const { pointId: manuel } = await makeNewPoint();
-		const { pointId: auto, notionId } = await makeNewPoint();
-		const template = await makeTaggedTemplate([auto], notionId);
-
-		const { entryId } = await createEntry(teacher.id, klass.id, {
-			lessonContent: `Séance de test [[point:${manuel}|Point]]`,
-			pendingActivities: JSON.stringify([{ kind: 'question', id: template }])
-		});
-
-		const cov = await coverageOf(entryId!);
-		expect(cov.get(manuel)).toBe('manual');
-		expect(cov.get(auto)).toBe('auto');
-	});
-
-	it('une SÉRIE choisie avant enregistrement apporte les points de ses modèles (outil 108)', async () => {
-		const teacher = await TestData.profile().withRole('teacher').create();
-		const klass = (await TestData.class().create()) as { id: string };
-		const { pointId: point, notionId } = await makeNewPoint();
-		const template = await makeTaggedTemplate([point], notionId);
-		const { data: series, error } = await service
-			.from('series' as never)
-			.insert({
-				title: 'Série de test',
-				grade: TEST_GRADE,
-				created_by: teacher.id,
-				items: [{ templateId: template, quantity: 1, delay: 20 }]
-			} as never)
 			.select('id')
-			.single();
-		if (error) throw new Error(`series: ${error.message}`);
-		const seriesId = (series as { id: string }).id;
-
-		const { entryId } = await createEntry(teacher.id, klass.id, {
-			pendingActivities: JSON.stringify([{ kind: 'series', id: seriesId }])
-		});
-
-		const { data: acts } = await service
-			.from('journal_entry_activities')
-			.select('kind, series_id' as never)
 			.eq('entry_id', entryId!);
-		expect(acts).toEqual([{ kind: 'series', series_id: seriesId }]);
-		expect((await coverageOf(entryId!)).get(point)).toBe('auto');
+		expect(acts).toEqual([]);
+		// Et la question n'apporte aucun point : seule une citation dans le texte compte.
+		expect((await coverageOf(entryId!)).size).toBe(0);
 	});
 
 	it('crée la séance même sans activité', async () => {
