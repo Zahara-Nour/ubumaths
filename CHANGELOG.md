@@ -2,6 +2,55 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.137.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.136.0...v0.137.0) (2026-12-09)
+
+### ✨ Features
+
+- **blockly:** moteur de la page Blocs, valeurs typees et regles strictes (ADR 0039) ([185c670](https://github.com/Zahara-Nour/ubumaths/commit/185c670c2b6c180d5103288a8ea8b0599553631a))
+- **blockly:** page Blocs (console, listes, tortue, apercu Python, programme garde) ([566add5](https://github.com/Zahara-Nour/ubumaths/commit/566add51b9ab0819a037ec3908162dd30eaae5b6))
+- **blockly:** verification des exercices Blocs (solution, affichages, exigences, blocs figes) ([cef77e3](https://github.com/Zahara-Nour/ubumaths/commit/cef77e325aa32f56235c89db99586e1e77dd060b))
+- **constructions:** lecture des publiées sans compte par deux fonctions SECURITY DEFINER ([9bd5e28](https://github.com/Zahara-Nour/ubumaths/commit/9bd5e28c3e63fad829ff1bdcf4e8eec765d7b5be))
+- **constructions:** pages ouvertes a tous, plan du site et entree du menu ([6723f3b](https://github.com/Zahara-Nour/ubumaths/commit/6723f3b31fab60b7d384e0bdc80b9bbc8c472a37))
+- **menu:** barre laterale triee en groupes, Glossaire ajoute, Tortue et Upsilon hors du menu ([3226840](https://github.com/Zahara-Nour/ubumaths/commit/3226840cd294253adc0596673bf14a04503ab458))
+- **series:** actions en icones dans l'en-tete de la tuile, niveau abrege ([7ee33cf](https://github.com/Zahara-Nour/ubumaths/commit/7ee33cf9c29723305829dd17b633462427fe091c))
+- **series:** tuiles « Mes séries » avec Lancer, actions en icones, partage et filtres ([ffb7a2c](https://github.com/Zahara-Nour/ubumaths/commit/ffb7a2c770651118cacd3de484d0b5d7f8fa901f))
+
+### 🐛 Bug Fixes
+
+- **blockly:** extension de l'import du hasard ([b855a55](https://github.com/Zahara-Nour/ubumaths/commit/b855a559c6c753475dc33b7c2e6c3e98f4b353eb))
+- **blockly:** moteur Blocs, comparaisons et affichages comptes en pas (revue) ([1a59919](https://github.com/Zahara-Nour/ubumaths/commit/1a59919e3351a1ef1356d3582c86a10c9a92829d))
+- **blockly:** page Blocs, apercu Python et textes limites a la page (revue) ([ac83a39](https://github.com/Zahara-Nour/ubumaths/commit/ac83a3968a244a1dffb28c26dc60805b420c5708))
+- **blockly:** verification des exercices, corrections de la revue ([477daf3](https://github.com/Zahara-Nour/ubumaths/commit/477daf3a790192fd345e3a4d66c41b4b9f7cc801))
+- **series:** aucun algorithme ni demonstration dans les bilans de chapitre ([95389ae](https://github.com/Zahara-Nour/ubumaths/commit/95389aefb00a03dbc35736c3883fe793d5cd77f0))
+- **series:** onglet des controles d'une serie sans controle publie (revue) ([5654783](https://github.com/Zahara-Nour/ubumaths/commit/5654783dd876ee8bb770fcd2826c77979e38b8e8))
+- **series:** retirer algorithmes et demonstrations des bilans publies ([56f6630](https://github.com/Zahara-Nour/ubumaths/commit/56f6630f872cc6e1fabc5ff111e9c96711dd97d2)), closes [#3804](https://github.com/Zahara-Nour/ubumaths/issues/3804)
+
+### 📚 Documentation
+
+- **constructions:** pages ouvertes a tous, lecture publique, menu et plan du site ([552d878](https://github.com/Zahara-Nour/ubumaths/commit/552d878f526c4b459fe11b9a2a991da0aa5dd874))
+- **pratiques:** retour ?depuis=series ([a2ec3fc](https://github.com/Zahara-Nour/ubumaths/commit/a2ec3fc2c3f0f3ce5d3c6a44f5ed123e974781e9))
+- **systeme:** page Blocs dans la carte et le menu ([b1d7a81](https://github.com/Zahara-Nour/ubumaths/commit/b1d7a8112e71a8dc7bb48451ebf5108430a4a3ab))
+- **systeme:** series-filters couvert par questions.md ([0752467](https://github.com/Zahara-Nour/ubumaths/commit/0752467102e35051e77d1a83d80209276f14d9e9))
+- **wip:** accueil, reprendre ici apres [#3806](https://github.com/Zahara-Nour/ubumaths/issues/3806) ([44dee1b](https://github.com/Zahara-Nour/ubumaths/commit/44dee1b94afa5b63a2120c696cfadd39b7fec340))
+- **wip:** blockly-playground, decoupage de l'etape 2 ([9308c04](https://github.com/Zahara-Nour/ubumaths/commit/9308c04e485891f6d665c835f7ea04876a51fd48))
+- **wip:** blockly-playground, etape 1 mergee ([#3803](https://github.com/Zahara-Nour/ubumaths/issues/3803)) ([98e2e24](https://github.com/Zahara-Nour/ubumaths/commit/98e2e245f58644db591fa3f7e4507e8055667867))
+- **wip:** blockly-playground, etape 1 validee ([4cf1d44](https://github.com/Zahara-Nour/ubumaths/commit/4cf1d4446a11056e724f1ec95ac614957d7f6d6f))
+- **wip:** blockly-playground, moteur neuf (B) ([bc2dc06](https://github.com/Zahara-Nour/ubumaths/commit/bc2dc0688dbbe0a38cb632b4f2b5d4ff846252a2))
+- **wip:** blockly-playground, phase 0 de l'etape 2 posee ([5df3e28](https://github.com/Zahara-Nour/ubumaths/commit/5df3e2842317ada98761de84b4279fe9fa1e8e05))
+- **wip:** blockly-playground, phase 0 de l'etape 2 validee ([5aa9258](https://github.com/Zahara-Nour/ubumaths/commit/5aa9258d9172c2d9b25ff3d185be6782287bc12d))
+- **wip:** blockly-playground, phase 0 tranchee (Q1-Q5, decoupage) ([0dc8806](https://github.com/Zahara-Nour/ubumaths/commit/0dc880611994c5e1da082f7876808442908b2075))
+- **wip:** blockly-playground, PR 1b page Blocs (journal) ([83b1822](https://github.com/Zahara-Nour/ubumaths/commit/83b18223a173e24c37327adf1e93c6780726deac))
+- **wip:** blockly-playground, Q2 de l'etape 2 tranchee ([392fc9c](https://github.com/Zahara-Nour/ubumaths/commit/392fc9cccbea9c0bf9932a56923039f98927fb73))
+- **wip:** blockly-playground, reprendre ici apres [#3808](https://github.com/Zahara-Nour/ubumaths/issues/3808) ([1366939](https://github.com/Zahara-Nour/ubumaths/commit/1366939edf954b3da329e1369e8147eb26f226d8))
+- **wip:** blockly-playground, reprendre ici apres la phase 0 ([443b7af](https://github.com/Zahara-Nour/ubumaths/commit/443b7af713cccb32e3ee92eb6c1b5ab86370b255))
+- **wip:** blockly-playground, section decisions (Q5, cadre isole ecarte) ([fd0fb54](https://github.com/Zahara-Nour/ubumaths/commit/fd0fb5434cd24755fc10ee00add7f45d6f30a978))
+- **wip:** constructions-publiques, ouverture et phase 0 ([4e67280](https://github.com/Zahara-Nour/ubumaths/commit/4e67280aeeed87f6c2ad924ba275f5c07cf0a16a))
+- **wip:** constructions-publiques, phase 0 validee ([a0b0c4a](https://github.com/Zahara-Nour/ubumaths/commit/a0b0c4abeafabc2bf71ffc3b1205b9bf3c694828))
+- **wip:** constructions-publiques, reprendre ici apres [#3809](https://github.com/Zahara-Nour/ubumaths/issues/3809) ([f38517a](https://github.com/Zahara-Nour/ubumaths/commit/f38517ae9855756c050e610ace2da155d474e58b))
+- **wip:** constructions-publiques, reprendre ici avant la PR ([e573d8a](https://github.com/Zahara-Nour/ubumaths/commit/e573d8a560aeec655c1c3d0dc354233d3672cf02))
+- **wip:** series-tuiles clos ([#3805](https://github.com/Zahara-Nour/ubumaths/issues/3805)), journal archive ([c7d58ad](https://github.com/Zahara-Nour/ubumaths/commit/c7d58ad36f1d1ca37cf0dd6bcfc58ea9770f8aa6))
+- **wip:** series-tuiles, journal ([5364378](https://github.com/Zahara-Nour/ubumaths/commit/53643785bff76f483849e023ca1cfe514bae1164))
+
 ## [0.136.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.135.0...v0.136.0) (2026-12-09)
 
 ### ✨ Features
