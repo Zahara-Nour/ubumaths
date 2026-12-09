@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3800._
+_Mis à jour le 2026-12-09, après #3800 et le tri de la barre latérale._
 
-- **État** : #3800 mergée (icône « ? » flottante sur l'accueil, plus de pied de page) ; pas en prod avant le prochain `deploy:prod` · **Prochaine action** : tri et groupes de la barre latérale, en discussion avec David (Upsilon, Chiffrement, Zygomatics à trancher) · **En attente de David** : ces trois choix, puis la ligne sous la topbar et le bouton Connexion rouge · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré au merge)
+- **État** : #3800 mergée (icône « ? » flottante sur l'accueil) ; liste de la barre latérale décidée par David (§ Historique, 2026-12-09), pas codée · **Prochaine action** : coder la barre (tri + groupes + libellés d'une ligne + survol sans agrandissement), menu mobile compris ; lien `pnpm lien` à David avant la PR · **En attente de David** : faire la barre maintenant sans l'entrée « Blocs », ou attendre le chantier `blockly-playground` ; lien « Upsilon » depuis la page Calculatrice (proposé, pas tranché) ; ligne sous la topbar ; bouton Connexion rouge · **Pièges en cours** : l'entrée « Blocs » dépend de `docs/wip/blockly-playground-progress.md` · **Worktree / branche** : aucun
 
 ## Historique
 
@@ -13,3 +13,10 @@ _Mis à jour le 2026-12-09, après #3800._
   seulement). Le footer disparaît. Sur iPhone SE, la dépêche du Shtam touchait l'icône : marge
   `mx-11` de chaque côté. Vu par `pnpm voir` (ordi, iPhone, iPhone SE).
 - Remarque : la barre latérale qui ne défilait pas sur une fenêtre basse est déjà corrigée (V228).
+- 2026-12-09 — Barre latérale, liste gardée par David (un trait entre chaque groupe) : Accueil |
+  Automaths, Jeux | Python, Blockly/Scratch | Calculatrice (la nôtre), Atelier, Whiteboard (prof) |
+  Shtam, Zygomatics. Sortent : Upsilon, Chiffrement (pages gardées ; Chiffrement reste atteint par
+  le Tour du Royaume et le sitemap). La Tortue et Programmes de calcul sortent aussi en tant
+  qu'entrées : ce sont des cas particuliers faits pour les modèles. L'entrée « Blockly/Scratch »
+  (nom proposé : « Blocs », pas « Scratch ») attend l'environnement général → chantier
+  `blockly-playground` ouvert le même jour, poursuivi dans une autre session.
