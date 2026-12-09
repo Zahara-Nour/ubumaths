@@ -980,6 +980,18 @@ le même que le verso) : verte si juste, **ambre** si juste mais perfectible (`u
 forme à améliorer », `InputState.unoptimal`), rouge sinon. Aucune comparaison textuelle avec
 l'attendu : `6m` pour `6[m]`, `3.1` pour `3{,}1` ou `\dfrac{1}{2}` pour `\frac{1}{2}` sont verts.
 
+**Recto sans saisie** (`FillBlanksInput` en `flashMode`, donc toute `FlashCard` non interactive :
+En classe, Flash-cards, révisions, aperçus) : la case finale d'une formule, qui ne sert qu'à taper,
+est retirée (`withoutFinalBlanks`, `components/question-inputs/recto-sans-case-finale.ts`, décidé par
+David le 2026-12-09). `3+4=?` se lit `3+4` ; un paragraphe fait seulement de `lettre = ?` (`x = ?`,
+`S = ?`, `x = ? ou x = ?`, `x = ? et y = ?`) disparaît. Restent : case au milieu (`3+?=7`,
+`\frac{3}{4}=\frac{?}{8}`), case suivie d'une unité, inégalité, case préremplie, expression nommée,
+`lettre = ?` au milieu d'une phrase. Les cases gardent leur numéro (`\placeholder[N]{}`). Saisie et
+verso inchangés. Conséquence pour l'auteur : quand la ligne `… = ?` est la seule question, écrire une
+consigne avant (« Calcule : », « Détermine $n$. ») ; 11 modèles publiés complétés par
+`20261209210259_questions_carte_sans_case_contenu.sql`. Tests : `recto-sans-case-finale.test.ts`,
+`FillBlanksInput-recto-sans-case.svelte.test.ts`.
+
 Case « choix » : le parseur ubumark lit le bloc ```choix en nœud `choice` (`parseChoiceBlock`,
 choix gardés en markdown, formules non extraites) ; `FillBlanksInput` met à sa place un
 `MultipleChoiceInput` (ronds ou carrés, lettres A, B, C, groupe `radiogroup` / `group` nommé
