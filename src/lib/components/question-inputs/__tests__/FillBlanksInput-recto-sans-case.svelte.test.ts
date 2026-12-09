@@ -31,7 +31,7 @@ function mathBlank(expectedAnswer: string): InstanceBlank {
 }
 
 async function screenOf(statement: string, blanks: InstanceBlank[], flashMode: boolean) {
-	return render(FillBlanksInput, {
+	return await render(FillBlanksInput, {
 		target: mainElement(),
 		props: { statement: statement as ResolvedMarkdown, blanks, flashMode, validationResults: [] }
 	});
