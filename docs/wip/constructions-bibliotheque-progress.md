@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, à l'ouverture du chantier (aucune PR)._
+_Mis à jour le 2026-12-09, phase 0 du lot 1 validée (aucune PR)._
 
-- **État** : phase 0. Inventaire proposé (`constructions-bibliotheque-inventaire.md`, 77 constructions en 10 familles) ; décisions de David au § 2.
-- **Prochaine action** : réponse de David à la question d'accès (§ 3), puis comportements de la phase 0 du lot 1 (liste exacte des constructions, filtre par niveau, regroupement des manières), à faire valider avant tout code.
-- **En attente de David** : (1) question d'accès du § 3 ; (2) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (3) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
+- **État** : phase 0 du lot 1 validée (§ 4, décisions en fin de section). Inventaire : `constructions-bibliotheque-inventaire.md`.
+- **Prochaine action** : PR 1 du lot 1 — migration (niveau, groupe, rang), éditeur, liste filtrée ; tests d'abord.
+- **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun pour l'instant (`ubumaths-wt-constructions-bibliotheque` au premier code).
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque` · `feat/constructions-bibliotheque`.
 
 ---
 
@@ -99,3 +99,12 @@ composables de 6e–5e en font 8 de plus.
 
 1. Filtre « 5e » : les seules constructions de 5e, ou celles de 5e **et des niveaux d'avant** ?
 2. Les 25 pages ci-dessus : garder, retirer, ajouter ?
+
+### Décisions (David, « ok pour les recos », 2026-12-09)
+
+- **Accès** : personne de plus. Niveau, groupe et rang se lisent comme le reste d'une construction
+  publiée (`get_public_constructions` / `get_public_construction`) ; seul le prof les écrit.
+- **Filtre** : le niveau choisi seul (pas les niveaux d'avant) ; « Tous » garde tout, dans l'ordre.
+- **Liste** : les 25 pages du tableau, sauf « Symétrique d'un point à l'équerre » (F2), qui passe au
+  lot 2 (report à la règle graduée, comme en classe), remplacée par « Cercle de centre O passant par
+  A » (A4, CM1, groupe Cercle, composé). Toujours 25 pages.
