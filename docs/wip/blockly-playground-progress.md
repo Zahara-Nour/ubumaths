@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-09, findings de la PR 3a corrigés, PR à ouvrir._
 
-- **État** : PR 3a (§ 12) + correctifs de la revue et de l'audit (commit `0e4b695957`, nouvelle migration `20261209195740` : totaux SECURITY INVOKER) sur `feat/blockly-affectation`, `origin/main` fusionné ; tests verts (RLS 20, routes 22, unitaires 8) ; code de 2b, 2c PAS en prod · **Prochaine action** : audit sécurité du correctif, `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, `db:migrate` (2 migrations du chantier ; `migration list --linked` avant), puis PR 3b (pages) · **En attente de David** : `deploy:prod` (rien d'autre) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; en 3b, `program` / `verdict` en texte, jamais `{@html}` ; deux plafonds si classe + nominal · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
+- **État** : PR 3a (§ 12) + correctifs de la revue et de l'audit (commit `0e4b695957`, nouvelle migration `20261209195740` : totaux SECURITY INVOKER) sur `feat/blockly-affectation`, `origin/main` fusionné ; tests verts (RLS 21, routes 22, unitaires 8) ; code de 2b, 2c PAS en prod · **Prochaine action** : (audit du correctif fait, aucun bloquant) PR ouverte → `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, `db:migrate` (2 migrations du chantier ; `migration list --linked` avant), puis PR 3b (pages) · **En attente de David** : `deploy:prod` (rien d'autre) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; en 3b, `program` / `verdict` en texte, jamais `{@html}` ; deux plafonds si classe + nominal · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
 
 ## 1. Origine
 
@@ -452,3 +452,9 @@ neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
     de test, puis fonction remise.
   - Reste connu (dit par l'audit) : un exercice public donné reste vérifiable en anonyme (borné
     par adresse), sans essai — voulu (Q5).
+- **Audit du correctif (opus, 2026-12-09) : aucun bloquant.** Test ajouté : la fonction de
+  totaux appelée directement (élève : ses totaux ; admin : rien ; anon : 42501). Questions pour
+  David (non tranchées, rien changé) : (1) un élève DÉCONNECTÉ vérifie sans limite un exercice
+  PUBLIC qu'on lui a donné (sans essai enregistré) ; (2) le plafond se compte par affectation :
+  donné à son nom ET à sa classe = deux quotas ; (3) faible : « Vérifier » connecté lit le
+  profil (une requête de plus ; compte sans profil → 403).

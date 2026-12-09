@@ -480,4 +480,29 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 			await idsLus(await clientFor(horsClasse.email), 'blockly_exercises', [nominalId])
 		).toEqual([]);
 	});
+
+	it('totaux des essais par la fonction : l’élève les siens seuls, l’admin rien, anon refusé', async () => {
+		type Total = { student_id: string; attempts: number };
+		const totaux = async (client: SupabaseClient) =>
+			client.rpc('blockly_exercise_attempt_totals', { p_exercise_id: priveId });
+
+		const duProf = await totaux(await clientFor(prof.email));
+		expect(duProf.error).toBeNull();
+		expect(((duProf.data ?? []) as Total[]).map((t) => t.student_id).sort()).toEqual(
+			[actif.id, archive.id].sort()
+		);
+
+		const delEleve = await totaux(await clientFor(actif.email));
+		expect(delEleve.error).toBeNull();
+		expect((delEleve.data ?? []) as Total[]).toEqual([
+			expect.objectContaining({ student_id: actif.id, attempts: 1 })
+		]);
+
+		const deLAdmin = await totaux(await clientFor(admin.email));
+		expect(deLAdmin.error).toBeNull();
+		expect(deLAdmin.data).toEqual([]);
+
+		const anonyme = await totaux(clientAnonyme());
+		expect(anonyme.error?.code).toBe('42501');
+	});
 });
