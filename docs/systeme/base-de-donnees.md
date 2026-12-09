@@ -822,10 +822,28 @@ Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Dé
 - `save_blockly_exercise` (SECURITY INVOKER) : écrit l'exercice et sa solution dans une seule
   transaction, sous la RLS de l'appelant (création si `p_id` absent ; `P0002` si l'exercice
   n'est pas à lui) ; `EXECUTE` refusé à `anon`.
+- `blockly_exercise_assignments` (étape 3, migration `20261209183516`) : un exercice donné à une
+  classe **ou** à un élève (date limite, nombre d'essais 1 à 100, facultatifs), une fois par
+  classe ou par élève. Lu par le prof (`is_teacher()`, l'admin **non**) et par l'élève concerné :
+  à son nom, ou classe où il est **actif** (l'archivé perd ce qui a été donné à la classe).
+  Écrit par le prof à son nom, pour un exercice à lui ou public, à une classe ou à un élève
+  inscrit ; retiré par celui qui l'a fait.
+- `blockly_exercise_attempts` : chaque « Vérifier » d'un exercice donné (programme, verdict tel
+  que l'élève l'a reçu, réussi, en retard, `updated_at` de l'exercice vérifié). **Écrit par le
+  serveur seul** (client service, après sa vérification) : aucune personne connectée n'a
+  `INSERT`, `UPDATE` ni `DELETE`. Lu par l'élève (les siens, même sorti de la classe) et par le
+  prof ; ni l'admin ni `anon`. Numéro unique par (affectation, élève) : deux envois simultanés ne
+  dépassent pas le nombre d'essais.
+- L'élève lit l'exercice **non public** qu'on lui a donné (policy `select_assigned`, prédicat
+  SECURITY DEFINER `is_blockly_exercise_assigned_to_me` : un sous-select direct bouclait avec la
+  policy d'écriture des affectations) ; jamais sa solution.
+- **Suppressions** : un exercice donné, ou qui a des essais, ne se supprime pas (clés NO ACTION) ;
+  retirer une affectation garde les essais (`assignment_id` à NULL).
 
-Gardes : `tests/integration/blocs-exercices-rls.test.ts` (tables),
-`tests/integration/blocs-exercices-routes.test.ts` (routes, aucun cas caché ne sort). Code :
-`src/lib/server/blockly-exercises.ts`, `src/routes/api/blockly-exercises`.
+Gardes : `tests/integration/blocs-exercices-rls.test.ts` et `blocs-affectations-rls.test.ts`
+(tables), `blocs-exercices-routes.test.ts` et `blocs-affectations-routes.test.ts` (routes, aucun
+cas caché ne sort, essais bornés). Code : `src/lib/server/blockly-exercises.ts`,
+`src/lib/server/blockly-exercise-assignments.ts`, `src/routes/api/blockly-exercises`.
 
 _Vérifié le 2026-12-09._
 
