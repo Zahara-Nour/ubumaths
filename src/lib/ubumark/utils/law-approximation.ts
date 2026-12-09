@@ -463,7 +463,8 @@ function headerText(law: LawData, locale: ContentLocale) {
  * Les lignes d'une approximation : l'annonce, et sous chaque probabilité sa
  * valeur avec la loi qui approche (et l'écart) ; d'une loi à valeurs entières
  * vers une loi à densité, la même avec la correction de continuité (Q-L1-5 (a)).
- * Un événement impossible ou certain n'en a pas (rien à approcher).
+ * Un événement impossible ou certain n'en a pas (rien à approcher), sauf sous H
+ * approchée par B quand B ne le dit pas aussi (L4b-H-bis).
  */
 export function approximationLines(law: LawData, locale: ContentLocale): ApproximationLines {
 	const approximation = law.approximation!;

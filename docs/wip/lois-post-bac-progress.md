@@ -625,6 +625,7 @@ Worktree `ubumaths-wt-lois-post-bac-l4b-h-bis`, branche `fix/lois-post-bac-l4b-h
 
 - `approximationLines` : sous H approchée par B seulement (`withoutReplacement`), un événement impossible ou certain sous H garde sa ligne sous B : « P(X ⩽ 2) = 0 / avec B(5 ; 0,8) : ≈ 0,058, écart ≈ 0,058 » ; rien quand B le dit impossible (ou certain) aussi (`P(X > 5)`). Les autres lois gardent la règle du lot 1 (G par P, P(X = 0)).
 - `.approcher X par B` ne refait que la loi (pas les probabilités de la ligne d'avant) : la valeur se lit en tapant `P(X ⩽ 2)` après, vu à l'écran.
+- Revue Sonnet : 0 défaut ; commentaire de tête d'`approximationLines` corrigé.
 - Vérifié : tests rouges d'abord (`stat-chart/hypergeometrique.test.ts`, 23), `atelier/__tests__/hypergeometrique.test.ts` (15), suites voisines, `e2e/verifs/hypergeometrique.spec.ts` (image regardée).
 
 ## Références
