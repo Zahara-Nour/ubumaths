@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 écrite._
+_Mis à jour le 2026-12-10, PR 1 (bloc) prête._
 
-- **État** : phase 0 écrite, rien codé · **Prochaine action** : réponses de David aux questions Q1 à Q4, puis tests rouges · **En attente de David** : Q1 à Q4 · **Pièges en cours** : le lot `operation-placer` (outil 119) touchera le même bloc après ce chantier · **Worktree / branche** : `../ubumaths-wt-operation-alignement` / `feat/operation-alignement`
+- **État** : PR 1 (réglages `cases: termes` + `alignement:`) écrite, testée, rendu vu · **Prochaine action** : PR 1 mergée → PR 2, lot de modèles QCM (CE2 entiers, CM1 et 6e décimaux, addition et soustraction) · **En attente de David** : rien · **Pièges en cours** : nombres de longueurs différentes dans les modèles (sinon grilles identiques) ; en décimaux, gauche et droite se confondent si les deux nombres ont autant de chiffres ; le lot `operation-placer` (outil 119) touchera le même bloc après · **Worktree / branche** : `../ubumaths-wt-operation-alignement` / `feat/operation-alignement`
 
 ## But
 
@@ -78,3 +78,12 @@ Quelle addition est bien posée ?
 ## Historique
 
 - 2026-12-09 — chantier ouvert ; phase 0 écrite.
+- 2026-12-10 — David : « je valide tes recos » → Q1 `cases: termes` ; Q2 soustraction aussi ; Q3
+  le bloc laisse passer des nombres de même longueur ; Q4 premier lot CE2, CM1, 6e, addition et
+  soustraction. PR 1 : parseur, scène (`buildTermsScene`), saisie seulement en `cases: résultat`
+  (division comprise), `cases: termes` sans case pour le générateur, la série figée et le validateur
+  de modèle, fiche du bloc, `docs/systeme/ubumark.md`. Précisé en codant : rangée du dessus non
+  dessinée en `cases: termes` (rien à retenir) ; rangée du résultat gardée vide, sous le trait.
+  Constat hors chantier : une opération à calculer placée dans un choix n'a jamais de case et le
+  générateur ne la refuse pas (déjà sur `main`). Tests rouges d'abord (17), puis verts ; rendu vu
+  par capture Chromium (QCM A/B/C et entiers).

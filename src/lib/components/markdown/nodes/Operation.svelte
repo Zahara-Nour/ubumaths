@@ -130,7 +130,7 @@
 	let grid = $state<HTMLElement>();
 
 	let interactive = $derived(
-		answer !== undefined && scene !== null && node.spec?.cells !== 'aucune'
+		answer !== undefined && scene !== null && node.spec?.cells === 'résultat'
 	);
 	/** La virgule lue : celle de l'élève (multiplication), sinon celle de la grille */
 	let readComma = $derived(multiplication ? comma : undefined);
@@ -375,8 +375,8 @@
 				style:--operation-colonnes={scene.columns + 1}
 			>
 				<!-- Au-dessus : retenues (addition), nouvelles valeurs (cassage) ; à remplir : petites cases.
-					 Compensation : rien au-dessus, les 1 s'écrivent contre les chiffres -->
-				{#if !compensation}
+					 Compensation : rien au-dessus, les 1 s'écrivent contre les chiffres ; termes seuls : rien à retenir -->
+				{#if !compensation && node.spec?.cells !== 'termes'}
 					<span class="operation-carreau"></span>
 					{#each scene.above as mark, c (c)}
 						<span class="operation-carreau operation-dessus">

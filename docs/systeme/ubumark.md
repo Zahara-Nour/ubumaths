@@ -3081,12 +3081,18 @@ cases: aucune
 plus grand, 2 facteurs pour `×` (`x` et `*` acceptés) ; virgule ou point, espaces de milliers
 acceptés ; 10 chiffres au plus avant la virgule, 3 après ; 2 termes pour `÷` (`:` et `/` acceptés,
 voir **Division**). Facultatives : `cases: résultat | aucune` (défaut
-`résultat` : cases du résultat à remplir ; `aucune` : opération résolue), `retenues: oui | non`
+`résultat` : cases du résultat à remplir ; `aucune` : opération résolue ; `termes` : les nombres
+posés seuls, sans résultat ni retenues ni case, addition et soustraction seulement), `retenues: oui | non`
 (cases de retenue, ou retenues écrites), `méthode: compensation | cassage` (soustraction seulement ;
 compensation : petit 1 devant le chiffre du haut et contre celui du bas de la colonne suivante —
 à remplir, une seule case par colonne, contre le chiffre du haut (en haut à gauche, à cheval sur
 le trait, pas dans la rangée des retenues de l'addition, qui n'est pas dessinée), le 1 du bas suit ;
-cassage : chiffre barré, nouvelle valeur au-dessus). Le bloc calcule lui-même résultat et retenues
+cassage : chiffre barré, nouvelle valeur au-dessus), `alignement: gauche | droite` (avec
+`cases: termes` seulement : opération **mal posée exprès** pour un QCM « Quelle opération est bien
+posée ? », une grille par choix d'un bloc ````choix ; `gauche` : chaque nombre commence à la
+première colonne, `droite` : chaque nombre finit à la dernière, virgule ignorée, refusé avec des
+entiers qui seraient bien posés ; la virgule est dessinée où elle tombe ; nombres de même longueur :
+grille identique à la bonne, le modèle s'en garde). Le bloc calcule lui-même résultat et retenues
 (`operationResult`, chiffre par chiffre, jamais en flottant) : l'auteur ne les écrit pas. À
 remplir, une addition a une colonne de plus que son plus long terme (la largeur ne trahit pas la
 retenue finale). Virgules alignées ; carreaux vides à droite des décimaux plus courts, jamais de

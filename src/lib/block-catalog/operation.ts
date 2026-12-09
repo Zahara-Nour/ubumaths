@@ -30,9 +30,10 @@ export const operationEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'cases',
-					values: 'résultat | aucune',
+					values: 'résultat | aucune | termes',
 					defaultValue: 'résultat',
-					description: 'Résultat : grille à remplir. Aucune : opération résolue, tout est écrit.'
+					description:
+						'Résultat : grille à remplir. Aucune : opération résolue, tout est écrit. Termes : les nombres posés seuls, sans résultat ni retenues (addition, soustraction), pour un QCM « Quelle opération est bien posée ? ».'
 				},
 				{
 					key: 'retenues',
@@ -52,6 +53,18 @@ export const operationEntry: BlockCatalogEntry = {
 					defaultValue: 'compensation',
 					description:
 						'Compensation : on ajoute 1 en haut et en bas. Cassage : on casse une dizaine du chiffre voisin. Refusé hors soustraction.'
+				}
+			]
+		},
+		{
+			title: 'Opération mal posée (QCM)',
+			settings: [
+				{
+					key: 'alignement',
+					values: 'gauche | droite',
+					defaultValue: 'bien posée',
+					description:
+						'Avec « cases: termes » seulement. Gauche : chaque nombre commence à la première colonne. Droite : chaque nombre finit à la dernière, virgule ignorée (refusé avec des entiers : ils seraient bien posés).'
 				}
 			]
 		},
@@ -97,6 +110,12 @@ export const operationEntry: BlockCatalogEntry = {
 			explanation: 'On casse une centaine en dizaines, puis une dizaine en unités.'
 		},
 		{
+			title: 'Addition mal posée, pour un QCM',
+			source: fence('operation', 'calcul: 125,4 + 3,75', 'cases: termes', 'alignement: gauche'),
+			explanation:
+				'Les nombres seuls, calés à gauche : une mauvaise réponse de « Quelle addition est bien posée ? ». Dans un bloc ````choix, une grille par choix : sans alignement (la bonne), gauche, droite. Des nombres de longueurs différentes, sinon les grilles se ressemblent.'
+		},
+		{
 			title: 'Multiplication',
 			source: fence('operation', 'calcul: 346 × 27'),
 			explanation: 'Le facteur qui a le plus de chiffres est posé en haut.'
@@ -124,6 +143,13 @@ export const operationEntry: BlockCatalogEntry = {
 			message: 'le quotient ne s’arrête pas au millième',
 			explanation:
 				'10 ÷ 3 n’a pas de quotient décimal exact. Choisir une division qui tombe juste (785 ÷ 4) ou garder le quotient entier.'
+		},
+		{
+			title: 'Alignement sur une opération à calculer',
+			source: fence('operation', 'calcul: 125,4 + 3,75', 'alignement: gauche'),
+			message: 'alignement: seulement avec cases: termes',
+			explanation:
+				'Une opération mal posée ne se calcule pas : ajouter « cases: termes » (les nombres seuls).'
 		},
 		{
 			title: 'Méthode sur une division',
