@@ -13,6 +13,10 @@
 /** Bloc sérialisé, après vérification de forme. */
 export interface BlocLu {
 	type: string;
+	/** Identifiant Blockly du bloc ('' s'il manque) : sert à surligner le bloc fautif. */
+	id: string;
+	/** État de mutateur (`extraState` : nombre d'entrées d'un « joindre », « sinon si »…), brut. */
+	extra: unknown;
 	actif: boolean;
 	champs: Record<string, unknown>;
 	/** Entrées valeur ou instructions : le bloc posé, sinon l'ombre. */
@@ -92,6 +96,8 @@ function lireBloc(brut: unknown, imbrication: number): { bloc: BlocLu; suivant: 
 
 	const bloc: BlocLu = {
 		type: brut.type,
+		id: typeof brut.id === 'string' ? brut.id : '',
+		extra: brut.extraState,
 		actif: !desactive,
 		champs: estObjet(brut.fields) ? brut.fields : {},
 		entrees,

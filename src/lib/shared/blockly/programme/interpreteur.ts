@@ -1,0 +1,721 @@
+/**
+ * Interpréteur des programmes de la page « Blocs » (ADR 0039) : parcourt l'état sérialisé d'un
+ * espace de travail Blockly et applique chaque bloc connu. Aucun code n'est généré ni évalué : un
+ * bloc inconnu est refusé avant toute exécution.
+ *
+ * Moteur à part de `creerMoteur` (programmes de calcul, tortue des questions), qui n'en dépend
+ * pas : valeurs typées (nombre, texte, vrai / faux, liste) et règles strictes — une variable
+ * sans valeur ou une entrée vide sont des erreurs, jamais 0 (journal `blockly-playground`, § 3).
+ *
+ * Listes numérotées à partir de 1, partagées comme en Python (ajouter à une liste la change pour
+ * toutes les variables qui la désignent).
+ *
+ * Sans dépendance à Blockly : s'exécute aussi bien dans le navigateur que sous Node (correction).
+ */
+
+import { egauxCalcul, nomDeVariable, nomsDesVariables } from '../calcul/interpreteur';
+import { lirePiles, ProgrammeIllisible, type BlocLu } from '../lecture';
+import { ecrireSansExposant, toursEntiers } from '../nombres';
+import { DISTANCE_MAX, type EtapeTortue, type EtatTortue } from '../tortue/interpreteur';
+import { arrondir, type Segment } from '../tortue/segments';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+export type Valeur = number | string | boolean | Valeur[];
+
+/** Sorte d'une valeur, telle que la nomment les messages. */
+export type Sorte = 'nombre' | 'texte' | 'condition' | 'liste';
+
+export type ErreurProgramme =
+	| { type: 'vide' }
+	| { type: 'programme-illisible' }
+	| { type: 'trop-long' }
+	| { type: 'nombre-trop-grand' }
+	| { type: 'trop-loin' }
+	| { type: 'trop-de-variables' }
+	| { type: 'bloc-inconnu'; typeBloc: string; blocId: string }
+	| { type: 'division-par-zero'; blocId: string }
+	| { type: 'variable-sans-valeur'; nom: string; blocId: string }
+	| { type: 'entree-vide'; blocId: string }
+	| { type: 'type'; attendu: Sorte; recu: Sorte; typeBloc: string; blocId: string }
+	| { type: 'entier-attendu'; valeur: number; blocId: string }
+	| { type: 'hors-liste'; rang: number; longueur: number; blocId: string }
+	| { type: 'pas-nul'; blocId: string }
+	| { type: 'liste-trop-grande'; blocId: string }
+	| { type: 'texte-trop-long'; blocId: string };
+
+interface Execution {
+	/** Lignes de la console, dans l'ordre (au plus `SORTIES_MAX`). */
+	sorties: string[];
+	/** Des affichages ont été perdus au-delà de `SORTIES_MAX`. */
+	sortiesTronquees: boolean;
+	/** Le programme contient une instruction de la tortue (active) : la zone de dessin s'affiche. */
+	utiliseTortue: boolean;
+	segments: Segment[];
+	tortue: EtatTortue;
+	etapes: EtapeTortue[];
+	pas: number;
+}
+
+export type ResultatProgramme = (
+	{ ok: true; erreur?: undefined } | { ok: false; erreur: ErreurProgramme }
+) &
+	Execution;
+
+export interface OptionsProgramme {
+	/** Tirage au hasard dans [0 ; 1[ (par défaut `Math.random`) : fixé pour les tests et la correction. */
+	alea?: () => number;
+	limitePas?: number;
+}
+
+/** Entrées d'instructions d'un bloc ; les autres entrées portent des valeurs. */
+type SorteDeBloc = 'instruction' | 'valeur';
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+/** Nombre maximal de pas (blocs exécutés, tours de boucle, opérations) avant l'arrêt. */
+export const LIMITE_PAS_PROGRAMME = 200_000;
+
+/** Lignes de console gardées au plus. */
+export const SORTIES_MAX = 1_000;
+
+/** Éléments d'une liste au plus. */
+export const TAILLE_LISTE_MAX = 10_000;
+
+/** Caractères d'un texte au plus. */
+export const LONGUEUR_TEXTE_MAX = 10_000;
+
+/** Variables différentes au plus dans un programme. */
+export const VARIABLES_MAX_PROGRAMME = 50;
+
+/** Chiffres significatifs affichés : 0,1 + 0,2 s'écrit 0,3. */
+const CHIFFRES_AFFICHES = 12;
+
+/** Imbrication de listes au-delà de laquelle l'affichage et l'égalité s'arrêtent. */
+const PROFONDEUR_MAX = 50;
+
+const INSTRUCTIONS_TORTUE: ReadonlySet<string> = new Set([
+	'tortue_avancer',
+	'tortue_reculer',
+	'tortue_gauche',
+	'tortue_droite',
+	'tortue_lever_stylo',
+	'tortue_baisser_stylo'
+]);
+
+const INSTRUCTIONS: ReadonlySet<string> = new Set([
+	'text_print',
+	'variables_set',
+	'math_change',
+	'controls_if',
+	'controls_repeat',
+	'controls_repeat_ext',
+	'controls_whileUntil',
+	'controls_for',
+	'liste_ajouter',
+	...INSTRUCTIONS_TORTUE
+]);
+
+const VALEURS: ReadonlySet<string> = new Set([
+	'math_number',
+	'text',
+	'logic_boolean',
+	'variables_get',
+	'math_arithmetic',
+	'math_modulo',
+	'math_random_int',
+	'logic_compare',
+	'logic_operation',
+	'logic_negate',
+	'text_join',
+	'text_length',
+	'lists_create_with',
+	'lists_length',
+	'liste_element'
+]);
+
+/** Entrées qui portent des instructions : DO, DO0, DO1…, ELSE. */
+const ENTREE_INSTRUCTIONS = /^(?:DO\d*|ELSE)$/;
+
+const OPERATIONS = ['ADD', 'MINUS', 'MULTIPLY', 'DIVIDE', 'POWER'] as const;
+
+const NOMS_DES_SORTES: Readonly<Record<Sorte, string>> = {
+	nombre: 'un nombre',
+	texte: 'un texte',
+	condition: 'une condition (vrai ou faux)',
+	liste: 'une liste'
+};
+
+// =============================================================================
+// Fonctions — valeurs
+// =============================================================================
+
+export function sorteDe(valeur: Valeur): Sorte {
+	if (typeof valeur === 'number') return 'nombre';
+	if (typeof valeur === 'string') return 'texte';
+	if (typeof valeur === 'boolean') return 'condition';
+	return 'liste';
+}
+
+/** Nombre à la française, sans exposant ni bruit de la machine (0,1 + 0,2 → 0,3). */
+export function ecrireNombre(n: number): string {
+	return ecrireSansExposant(Number(n.toPrecision(CHIFFRES_AFFICHES)));
+}
+
+/**
+ * Écriture d'une valeur dans la console : nombres à la française, vrai / faux, listes entre
+ * crochets séparées par « ; ». Une liste qui se contient elle-même s'écrit `[…]` à l'endroit
+ * où elle revient.
+ */
+export function ecrireValeur(valeur: Valeur, deja: ReadonlySet<Valeur[]> = new Set()): string {
+	if (typeof valeur === 'number') return ecrireNombre(valeur);
+	if (typeof valeur === 'string') return valeur;
+	if (typeof valeur === 'boolean') return valeur ? 'vrai' : 'faux';
+	if (deja.has(valeur) || deja.size >= PROFONDEUR_MAX) return '[…]';
+	const vus = new Set(deja).add(valeur);
+	let ecrit = '[';
+	for (let i = 0; i < valeur.length; i++) {
+		if (i > 0) ecrit += ' ; ';
+		ecrit += ecrireValeur(valeur[i], vus);
+		// Une liste énorme ne fabrique pas un texte énorme
+		if (ecrit.length > LONGUEUR_TEXTE_MAX) return ecrit.slice(0, LONGUEUR_TEXTE_MAX) + '…]';
+	}
+	return ecrit + ']';
+}
+
+/** Égalité : nombres à la marge du calcul, textes exacts, listes élément par élément. */
+export function egales(a: Valeur, b: Valeur, profondeur = 0): boolean {
+	if (typeof a === 'number' && typeof b === 'number') return egauxCalcul(a, b);
+	if (Array.isArray(a) && Array.isArray(b)) {
+		if (a === b) return true;
+		if (a.length !== b.length || profondeur >= PROFONDEUR_MAX) return false;
+		return a.every((x, i) => egales(x, b[i], profondeur + 1));
+	}
+	return a === b;
+}
+
+// =============================================================================
+// Fonctions — messages
+// =============================================================================
+
+export function messageErreurProgramme(erreur: ErreurProgramme): string {
+	switch (erreur.type) {
+		case 'vide':
+			return 'Ajoute des blocs pour écrire ton programme.';
+		case 'programme-illisible':
+			return 'Programme illisible.';
+		case 'trop-long':
+			return `Programme trop long : il a été arrêté après ${LIMITE_PAS_PROGRAMME.toLocaleString('fr-FR')} pas (il ne s’arrête peut-être jamais).`;
+		case 'nombre-trop-grand':
+			return 'Un nombre est devenu trop grand pour être calculé.';
+		case 'trop-loin':
+			return 'La tortue est partie trop loin.';
+		case 'trop-de-variables':
+			return `${VARIABLES_MAX_PROGRAMME} variables au plus.`;
+		case 'bloc-inconnu':
+			return 'Ce bloc n’est pas pris en charge ici.';
+		case 'division-par-zero':
+			return 'Division par zéro : on ne peut pas diviser par 0.';
+		case 'variable-sans-valeur':
+			return `La variable « ${erreur.nom} » n’a pas encore de valeur : utilise d’abord « mettre ${erreur.nom} à… ».`;
+		case 'entree-vide':
+			return 'Il manque une valeur dans ce bloc.';
+		case 'type':
+			return messageDeType(erreur);
+		case 'entier-attendu':
+			return `${ecrireNombre(erreur.valeur)} : il faut ici un nombre entier.`;
+		case 'hors-liste':
+			if (erreur.rang < 1) {
+				return `Élément n° ${ecrireNombre(erreur.rang)} : les éléments sont numérotés à partir de 1.`;
+			}
+			return erreur.longueur === 0
+				? `Élément n° ${ecrireNombre(erreur.rang)} : la liste est vide.`
+				: `Élément n° ${ecrireNombre(erreur.rang)} : la liste n’a que ${erreur.longueur} élément${erreur.longueur > 1 ? 's' : ''}.`;
+		case 'pas-nul':
+			return 'Le pas ne peut pas valoir 0 : la boucle ne finirait jamais.';
+		case 'liste-trop-grande':
+			return `Une liste a ${TAILLE_LISTE_MAX.toLocaleString('fr-FR')} éléments au plus.`;
+		case 'texte-trop-long':
+			return `Un texte a ${LONGUEUR_TEXTE_MAX.toLocaleString('fr-FR')} caractères au plus.`;
+	}
+}
+
+function messageDeType(erreur: Extract<ErreurProgramme, { type: 'type' }>): string {
+	const attendu = NOMS_DES_SORTES[erreur.attendu];
+	const recu = NOMS_DES_SORTES[erreur.recu];
+	if (erreur.typeBloc === 'math_arithmetic' && erreur.recu === 'texte') {
+		return `On ne calcule qu’avec des nombres, pas avec un texte : pour coller des textes, utilise « joindre ».`;
+	}
+	return `Ce bloc attend ${attendu}, il a reçu ${recu}.`;
+}
+
+// =============================================================================
+// Fonctions — lecture et vérification
+// =============================================================================
+
+/** Arrêt de l'exécution sur une erreur. */
+class Arret extends Error {
+	constructor(readonly erreur: ErreurProgramme) {
+		super(erreur.type);
+	}
+}
+
+/** Premier bloc inconnu (ou à une place qui n'est pas la sienne) d'une pile, désactivés compris. */
+function premierBlocInconnu(bloc: BlocLu | undefined, attendu: SorteDeBloc): BlocLu | null {
+	for (let courant = bloc; courant; courant = courant.suivant) {
+		const connus = attendu === 'instruction' ? INSTRUCTIONS : VALEURS;
+		if (!connus.has(courant.type)) return courant;
+		for (const [nom, entree] of Object.entries(courant.entrees)) {
+			const inconnu = premierBlocInconnu(
+				entree,
+				ENTREE_INSTRUCTIONS.test(nom) ? 'instruction' : 'valeur'
+			);
+			if (inconnu) return inconnu;
+		}
+		// Une valeur n'a pas de suivant
+		if (attendu === 'valeur') return null;
+	}
+	return null;
+}
+
+function* tousLesBlocs(bloc: BlocLu | undefined): Generator<BlocLu> {
+	for (let courant = bloc; courant; courant = courant.suivant) {
+		yield courant;
+		for (const entree of Object.values(courant.entrees)) yield* tousLesBlocs(entree);
+	}
+}
+
+/** Nombre entier ≥ 0 d'un champ d'état de mutateur (`itemCount`, `elseIfCount`), 0 sinon. */
+function compteDe(extra: unknown, cle: string): number {
+	if (typeof extra !== 'object' || extra === null) return 0;
+	const brut: unknown = (extra as Record<string, unknown>)[cle];
+	return typeof brut === 'number' && Number.isInteger(brut) && brut >= 0 ? brut : 0;
+}
+
+// =============================================================================
+// Fonctions — exécution
+// =============================================================================
+
+/**
+ * Exécute un programme de la page « Blocs ». Ne lève jamais : un état mal formé, un bloc inconnu,
+ * une erreur d'exécution ou un programme trop long rendent une erreur, avec ce qui a déjà été
+ * affiché et tracé.
+ */
+export function executerProgramme(
+	etat: unknown,
+	options: OptionsProgramme = {}
+): ResultatProgramme {
+	const alea = options.alea ?? Math.random;
+	const limitePas = options.limitePas ?? LIMITE_PAS_PROGRAMME;
+
+	const sorties: string[] = [];
+	let sortiesTronquees = false;
+	let utiliseTortue = false;
+	const tortue: EtatTortue = { x: 0, y: 0, cap: 0, styloBaisse: true };
+	const segments: Segment[] = [];
+	const etapes: EtapeTortue[] = [];
+	let pas = 0;
+
+	const rendu = (erreur?: ErreurProgramme): ResultatProgramme => {
+		const execution = { sorties, sortiesTronquees, utiliseTortue, segments, tortue, etapes, pas };
+		return erreur ? { ok: false, erreur, ...execution } : { ok: true, ...execution };
+	};
+
+	// Lecture et vérification, avant toute exécution
+	let piles: BlocLu[];
+	let noms: Map<string, string>;
+	try {
+		piles = lirePiles(etat, VALEURS);
+		noms = nomsDesVariables(etat);
+		for (const pile of piles) {
+			const inconnu = premierBlocInconnu(pile, 'instruction');
+			if (inconnu) {
+				return rendu({ type: 'bloc-inconnu', typeBloc: inconnu.type, blocId: inconnu.id });
+			}
+		}
+		const vues = new Set<string>();
+		for (const pile of piles) {
+			for (const bloc of tousLesBlocs(pile)) {
+				if (INSTRUCTIONS_TORTUE.has(bloc.type) && bloc.actif) utiliseTortue = true;
+				if (bloc.champs.VAR === undefined) continue;
+				// Lève ProgrammeIllisible pour une variable absente de l'état
+				nomDeVariable(bloc, noms);
+				vues.add(idDeVariable(bloc));
+			}
+		}
+		if (vues.size > VARIABLES_MAX_PROGRAMME) return rendu({ type: 'trop-de-variables' });
+	} catch {
+		return rendu({ type: 'programme-illisible' });
+	}
+	if (!piles.some((pile) => [...tousLesBlocs(pile)].some((b) => b.actif))) {
+		return rendu({ type: 'vide' });
+	}
+
+	/** Variables, par identifiant Blockly : deux noms proches (« Côté », « cote ») restent distincts. */
+	const variables = new Map<string, Valeur>();
+
+	function idDeVariable(bloc: BlocLu): string {
+		const champ = bloc.champs.VAR;
+		if (
+			typeof champ === 'object' &&
+			champ !== null &&
+			'id' in champ &&
+			typeof champ.id === 'string'
+		) {
+			return champ.id;
+		}
+		throw new ProgrammeIllisible();
+	}
+
+	function compterUnPas(): void {
+		if (pas >= limitePas) throw new Arret({ type: 'trop-long' });
+		pas++;
+	}
+
+	function fini(n: number): number {
+		if (!Number.isFinite(n)) throw new Arret({ type: 'nombre-trop-grand' });
+		// −0 s'affiche 0
+		return n === 0 ? 0 : n;
+	}
+
+	function erreurDeType(bloc: BlocLu, attendu: Sorte, valeur: Valeur): Arret {
+		return new Arret({
+			type: 'type',
+			attendu,
+			recu: sorteDe(valeur),
+			typeBloc: bloc.type,
+			blocId: bloc.id
+		});
+	}
+
+	/** Valeur de l'entrée `nom` de `bloc` ; une entrée vide est une erreur, signalée sur `bloc`. */
+	function valeurDe(bloc: BlocLu, nom: string): Valeur {
+		const entree = bloc.entrees[nom];
+		if (!entree) throw new Arret({ type: 'entree-vide', blocId: bloc.id });
+		return evaluer(entree);
+	}
+
+	function nombreDe(bloc: BlocLu, nom: string): number {
+		const valeur = valeurDe(bloc, nom);
+		if (typeof valeur !== 'number') throw erreurDeType(bloc, 'nombre', valeur);
+		return valeur;
+	}
+
+	function conditionDe(bloc: BlocLu, nom: string): boolean {
+		const valeur = valeurDe(bloc, nom);
+		if (typeof valeur !== 'boolean') throw erreurDeType(bloc, 'condition', valeur);
+		return valeur;
+	}
+
+	function listeDe(bloc: BlocLu, nom: string): Valeur[] {
+		const valeur = valeurDe(bloc, nom);
+		if (!Array.isArray(valeur)) throw erreurDeType(bloc, 'liste', valeur);
+		return valeur;
+	}
+
+	function entierDe(bloc: BlocLu, nom: string): number {
+		const valeur = nombreDe(bloc, nom);
+		const entier = Math.round(valeur);
+		if (Math.abs(valeur - entier) > 1e-9) {
+			throw new Arret({ type: 'entier-attendu', valeur, blocId: bloc.id });
+		}
+		return entier;
+	}
+
+	function lireVariable(bloc: BlocLu): Valeur {
+		const valeur = variables.get(idDeVariable(bloc));
+		if (valeur === undefined) {
+			throw new Arret({
+				type: 'variable-sans-valeur',
+				nom: nomDeVariable(bloc, noms),
+				blocId: bloc.id
+			});
+		}
+		return valeur;
+	}
+
+	function texteBorne(bloc: BlocLu, texte: string): string {
+		if (texte.length > LONGUEUR_TEXTE_MAX)
+			throw new Arret({ type: 'texte-trop-long', blocId: bloc.id });
+		return texte;
+	}
+
+	/** Valeurs des entrées ADD0…ADDn d'un bloc à nombre d'entrées variable (`itemCount`). */
+	function morceaux(bloc: BlocLu): Valeur[] {
+		const n = Math.max(
+			compteDe(bloc.extra, 'itemCount'),
+			...Object.keys(bloc.entrees).map((nom) =>
+				/^ADD(\d+)$/.exec(nom) ? Number(nom.slice(3)) + 1 : 0
+			)
+		);
+		const valeurs: Valeur[] = [];
+		for (let k = 0; k < n; k++) valeurs.push(valeurDe(bloc, `ADD${k}`));
+		return valeurs;
+	}
+
+	function evaluer(bloc: BlocLu): Valeur {
+		switch (bloc.type) {
+			case 'math_number': {
+				const n = Number(bloc.champs.NUM);
+				if (!Number.isFinite(n)) throw new Arret({ type: 'entree-vide', blocId: bloc.id });
+				return n;
+			}
+			case 'text':
+				return texteBorne(bloc, typeof bloc.champs.TEXT === 'string' ? bloc.champs.TEXT : '');
+			case 'logic_boolean':
+				return bloc.champs.BOOL === 'TRUE';
+			case 'variables_get':
+				return lireVariable(bloc);
+			case 'math_arithmetic': {
+				const op = OPERATIONS.find((o) => o === bloc.champs.OP);
+				if (!op) throw new ProgrammeIllisible();
+				compterUnPas();
+				const a = nombreDe(bloc, 'A');
+				const b = nombreDe(bloc, 'B');
+				if (op === 'ADD') return fini(a + b);
+				if (op === 'MINUS') return fini(a - b);
+				if (op === 'MULTIPLY') return fini(a * b);
+				if (op === 'POWER') return fini(a ** b);
+				if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+				return fini(a / b);
+			}
+			case 'math_modulo': {
+				compterUnPas();
+				const a = nombreDe(bloc, 'DIVIDEND');
+				const b = Math.abs(nombreDe(bloc, 'DIVISOR'));
+				if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+				// Reste euclidien : jamais négatif (le reste de −7 par 3 est 2)
+				return fini(Math.max(0, a - b * Math.floor(a / b)));
+			}
+			case 'math_random_int': {
+				compterUnPas();
+				let a = entierDe(bloc, 'FROM');
+				let b = entierDe(bloc, 'TO');
+				if (a > b) [a, b] = [b, a];
+				return a + Math.min(b - a, Math.floor(alea() * (b - a + 1)));
+			}
+			case 'logic_compare': {
+				const op = bloc.champs.OP;
+				compterUnPas();
+				const a = valeurDe(bloc, 'A');
+				const b = valeurDe(bloc, 'B');
+				if (op === 'EQ') return egales(a, b);
+				if (op === 'NEQ') return !egales(a, b);
+				if (typeof a !== 'number') throw erreurDeType(bloc, 'nombre', a);
+				if (typeof b !== 'number') throw erreurDeType(bloc, 'nombre', b);
+				const egal = egauxCalcul(a, b);
+				if (op === 'LT') return a < b && !egal;
+				if (op === 'LTE') return a < b || egal;
+				if (op === 'GT') return a > b && !egal;
+				if (op === 'GTE') return a > b || egal;
+				throw new ProgrammeIllisible();
+			}
+			case 'logic_operation': {
+				const op = bloc.champs.OP;
+				if (op !== 'AND' && op !== 'OR') throw new ProgrammeIllisible();
+				compterUnPas();
+				// Évaluation courte : `x ≠ 0 et 1 ÷ x > 2` ne divise pas par 0
+				if (op === 'AND') return conditionDe(bloc, 'A') && conditionDe(bloc, 'B');
+				return conditionDe(bloc, 'A') || conditionDe(bloc, 'B');
+			}
+			case 'logic_negate':
+				compterUnPas();
+				return !conditionDe(bloc, 'BOOL');
+			case 'text_join': {
+				compterUnPas();
+				let texte = '';
+				for (const morceau of morceaux(bloc)) {
+					texte = texteBorne(bloc, texte + ecrireValeur(morceau));
+				}
+				return texte;
+			}
+			case 'text_length':
+			case 'lists_length': {
+				compterUnPas();
+				const valeur = valeurDe(bloc, 'VALUE');
+				if (typeof valeur === 'string' || Array.isArray(valeur)) return valeur.length;
+				throw erreurDeType(bloc, bloc.type === 'text_length' ? 'texte' : 'liste', valeur);
+			}
+			case 'lists_create_with': {
+				compterUnPas();
+				return morceaux(bloc);
+			}
+			case 'liste_element': {
+				compterUnPas();
+				const rang = entierDe(bloc, 'RANG');
+				const liste = listeDe(bloc, 'LISTE');
+				if (rang < 1 || rang > liste.length) {
+					throw new Arret({ type: 'hors-liste', rang, longueur: liste.length, blocId: bloc.id });
+				}
+				return liste[rang - 1];
+			}
+		}
+		throw new ProgrammeIllisible();
+	}
+
+	function afficher(valeur: Valeur): void {
+		if (sorties.length >= SORTIES_MAX) {
+			sortiesTronquees = true;
+			return;
+		}
+		sorties.push(ecrireValeur(valeur));
+	}
+
+	function deplacer(distance: number): void {
+		const radians = (tortue.cap * Math.PI) / 180;
+		const de = { x: tortue.x, y: tortue.y };
+		const x = arrondir(tortue.x + distance * Math.cos(radians));
+		const y = arrondir(tortue.y + distance * Math.sin(radians));
+		// Au-delà, Infinity puis NaN fausseraient le tracé ; la tortue reste où elle était
+		if (!(Math.hypot(x, y) <= DISTANCE_MAX)) throw new Arret({ type: 'trop-loin' });
+		tortue.x = x;
+		tortue.y = y;
+		if (tortue.styloBaisse && (x !== de.x || y !== de.y)) segments.push({ de, a: { x, y } });
+	}
+
+	function tourner(angle: number): void {
+		tortue.cap = arrondir((((tortue.cap + angle) % 360) + 360) % 360) % 360;
+	}
+
+	function instructionTortue(bloc: BlocLu): void {
+		switch (bloc.type) {
+			case 'tortue_avancer':
+				deplacer(nombreDe(bloc, 'VALEUR'));
+				break;
+			case 'tortue_reculer':
+				deplacer(-nombreDe(bloc, 'VALEUR'));
+				break;
+			case 'tortue_gauche':
+				tourner(nombreDe(bloc, 'ANGLE'));
+				break;
+			case 'tortue_droite':
+				tourner(-nombreDe(bloc, 'ANGLE'));
+				break;
+			case 'tortue_lever_stylo':
+				tortue.styloBaisse = false;
+				break;
+			case 'tortue_baisser_stylo':
+				tortue.styloBaisse = true;
+				break;
+		}
+		etapes.push({ tortue: { ...tortue }, segments: segments.length });
+	}
+
+	function repeter(tours: number, corps: BlocLu | undefined): void {
+		for (let i = 0; i < tours; i++) {
+			// Un tour compte même vide : « répéter 10¹² fois (rien) » s'arrête
+			compterUnPas();
+			executerPile(corps);
+		}
+	}
+
+	function toursDe(bloc: BlocLu, valeur: number): number {
+		const tours = toursEntiers(valeur);
+		if (tours === null) throw new Arret({ type: 'entier-attendu', valeur, blocId: bloc.id });
+		return tours;
+	}
+
+	function si(bloc: BlocLu): void {
+		const sinonSi = Math.max(
+			compteDe(bloc.extra, 'elseIfCount'),
+			...Object.keys(bloc.entrees).map((nom) => {
+				const k = /^(?:IF|DO)(\d+)$/.exec(nom);
+				return k ? Number(k[1]) : 0;
+			})
+		);
+		for (let k = 0; k <= sinonSi; k++) {
+			if (conditionDe(bloc, `IF${k}`)) {
+				executerPile(bloc.entrees[`DO${k}`]);
+				return;
+			}
+		}
+		executerPile(bloc.entrees.ELSE);
+	}
+
+	function pour(bloc: BlocLu): void {
+		const id = idDeVariable(bloc);
+		const de = nombreDe(bloc, 'FROM');
+		const a = nombreDe(bloc, 'TO');
+		const pasDeBoucle = Math.abs(nombreDe(bloc, 'BY'));
+		if (pasDeBoucle === 0) throw new Arret({ type: 'pas-nul', blocId: bloc.id });
+		const sens = de <= a ? 1 : -1;
+		// Marge : de 0 à 1 par 0,1 va jusqu'à 1 malgré les arrondis
+		const marge = 1e-9 * Math.max(1, Math.abs(a));
+		for (let k = 0; ; k++) {
+			// Valeur recalculée à chaque tour, sans cumuler les erreurs d'arrondi
+			const i = fini(de + sens * k * pasDeBoucle);
+			if (sens === 1 ? i > a + marge : i < a - marge) break;
+			compterUnPas();
+			variables.set(id, Number(i.toPrecision(15)));
+			executerPile(bloc.entrees.DO);
+		}
+	}
+
+	function executerPile(bloc: BlocLu | undefined): void {
+		for (let courant = bloc; courant; courant = courant.suivant) {
+			if (!courant.actif) continue;
+			compterUnPas();
+			switch (courant.type) {
+				case 'text_print':
+					afficher(valeurDe(courant, 'TEXT'));
+					break;
+				case 'variables_set':
+					variables.set(idDeVariable(courant), valeurDe(courant, 'VALUE'));
+					break;
+				case 'math_change': {
+					const avant = lireVariable(courant);
+					if (typeof avant !== 'number') throw erreurDeType(courant, 'nombre', avant);
+					variables.set(idDeVariable(courant), fini(avant + nombreDe(courant, 'DELTA')));
+					break;
+				}
+				case 'controls_if':
+					si(courant);
+					break;
+				case 'controls_repeat':
+					repeter(toursDe(courant, Number(courant.champs.TIMES)), courant.entrees.DO);
+					break;
+				case 'controls_repeat_ext':
+					repeter(toursDe(courant, nombreDe(courant, 'TIMES')), courant.entrees.DO);
+					break;
+				case 'controls_whileUntil': {
+					const jusqua = courant.champs.MODE === 'UNTIL';
+					for (;;) {
+						// Un tour compte même vide : une boucle sans fin s'arrête
+						compterUnPas();
+						if (conditionDe(courant, 'BOOL') === jusqua) break;
+						executerPile(courant.entrees.DO);
+					}
+					break;
+				}
+				case 'controls_for':
+					pour(courant);
+					break;
+				case 'liste_ajouter': {
+					const element = valeurDe(courant, 'ELEMENT');
+					const liste = listeDe(courant, 'LISTE');
+					if (liste.length >= TAILLE_LISTE_MAX) {
+						throw new Arret({ type: 'liste-trop-grande', blocId: courant.id });
+					}
+					liste.push(element);
+					break;
+				}
+				default:
+					if (!INSTRUCTIONS_TORTUE.has(courant.type)) throw new ProgrammeIllisible();
+					instructionTortue(courant);
+			}
+		}
+	}
+
+	try {
+		for (const pile of piles) executerPile(pile);
+	} catch (erreur) {
+		if (erreur instanceof Arret) return rendu(erreur.erreur);
+		// ProgrammeIllisible, ou une pile d'appels épuisée par une imbrication extrême
+		return rendu({ type: 'programme-illisible' });
+	}
+	return rendu();
+}
