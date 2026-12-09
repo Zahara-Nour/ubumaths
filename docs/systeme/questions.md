@@ -3,6 +3,7 @@ couvre:
   - 'src/lib/questions/**'
   - 'src/lib/exercises/**'
   - src/lib/validation/series.ts
+  - src/lib/series/series-filters.ts
   - src/lib/srs/generator.ts
   - src/lib/utils/answer-validator.ts
   - src/lib/utils/text-answer.ts
