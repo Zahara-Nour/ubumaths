@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR en cours._
+_Mis à jour le 2026-12-09, après #3821 (chantier clos)._
 
-- **État** : correctif écrit, testé, PR ouverte · **Prochaine action** : merge à la CI verte, puis archiver ce journal · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-retenues-soustraction` / `fix/retenues-soustraction`
+- **État** : clos, #3821 mergée (en prod au prochain `deploy:prod`) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-retenues-soustraction` / `fix/retenues-soustraction`
 
 ## Historique
 
