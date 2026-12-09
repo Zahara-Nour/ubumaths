@@ -35,7 +35,7 @@
 	<a
 		href={resolvePath(item.href)}
 		data-sveltekit-preload-data="tap"
-		class="flex w-16 flex-col items-center gap-1 rounded-lg px-1 py-2 transition-colors {isActive(
+		class="flex w-22 flex-col items-center gap-1 rounded-lg px-1 py-2 transition-colors {isActive(
 			item.activeHref ?? item.href
 		)
 			? 'bg-primary/10 text-primary'
@@ -47,11 +47,13 @@
 	</a>
 {/snippet}
 
-<!-- RAIL SIDEBAR - Vertical icon navigation (Claude AI style) -->
+<!-- RAIL SIDEBAR - Vertical icon navigation -->
+<!-- Largeur : le plus long libellé (« Constructions », ~81 px en text-xs) tient dans son lien
+     de 88 px, à distance du bord de la barre (96 px) ; libellés sur une ligne, jamais renommés -->
 <!-- Fenêtre basse : la barre défile seule ; sinon elle déborde du cadre de la coquille,
      qui se décale tout seul et reste coincé (V228) -->
 <aside
-	class="hidden w-20 shrink-0 [scrollbar-width:thin] overflow-y-auto border-r border-border bg-card/50 shadow-sm md:block dark:bg-card"
+	class="hidden w-24 shrink-0 [scrollbar-width:thin] overflow-y-auto border-r border-border bg-card/50 shadow-sm md:block dark:bg-card"
 >
 	<nav class="flex flex-col items-center gap-1 py-3" aria-label="Navigation principale">
 		{#each groups as group, index (group[0].href)}

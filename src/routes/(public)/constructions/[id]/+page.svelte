@@ -128,7 +128,8 @@
 			<Card.Content class="p-4 sm:p-6">
 				{#if data.construction.dsl_script}
 					{#if DslPlayer}
-						<DslPlayer script={data.construction.dsl_script} showGrid={true} showControls={true} />
+						<!-- Ni grille ni axes, sauf `@repere` dans le script -->
+						<DslPlayer script={data.construction.dsl_script} showGrid={false} showControls={true} />
 					{:else}
 						<div class="flex h-[400px] w-[600px] items-center justify-center">
 							<p class="text-muted-foreground">Chargement du player...</p>

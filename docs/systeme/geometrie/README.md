@@ -332,7 +332,8 @@ d = mediatrice(A, B) @euclide @arcs_egaux @complet -arcs
 ```
 
 - **Directives** (`ConstructionExecutor.handleDirective`) : `@instrument(nom, x=, y=, rotation=)`,
-  `@montrer(nom)`, `@cacher([nom])`, `@instruction("texte")`, `@vitesse(facteur)`, `@pause([ms])`.
+  `@montrer(nom)`, `@cacher([nom])`, `@instruction("texte")`, `@vitesse(facteur)`, `@pause([ms])`, `@repere` (grille, axes et
+  projections sur la page de lecture, absents sans elle).
   Noms d'instruments : `regle`, `compas`, `rapporteur`, `equerre`, `crayon`.
 - **Sans décorateur** (mode `direct`), l'exécuteur déduit l'animation des objets créés : règle pour
   un segment, compas pour un cercle ou un arc, durées proportionnelles

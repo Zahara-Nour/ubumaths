@@ -5,6 +5,7 @@
 	import type { DslRuntimeErrorDetails } from '#lib/geometry-core/dsl/errors.ts';
 	import { Figure } from '#lib/geometry-core/graph/figure.ts';
 	import { ConstructionExecutor } from '../core/executor';
+	import { scriptWantsRepere } from '../core/repere';
 	import type {
 		InstrumentType,
 		InstrumentState,
@@ -34,6 +35,7 @@
 		autoPlay?: boolean;
 		/** Seek to end on load (show final figure without animation). */
 		seekToEnd?: boolean;
+		/** Grille et axes toujours affichés (éditeur). Sinon, seulement si le script écrit `@repere`. */
 		showGrid?: boolean;
 		showControls?: boolean;
 		class?: string;
@@ -136,6 +138,9 @@
 			? `⚠ Arrêt : ${reason}`
 			: `⚠ Arrêt à la ligne ${runtimeError.line} : ${reason}`;
 	});
+
+	// Grille, axes et projections d'un point libre : demandés par le lecteur ou par `@repere`
+	let gridShown = $derived(showGrid || scriptWantsRepere(script));
 
 	// Parse script — $derived for pure computation
 	let parseResult = $derived.by(() => {
@@ -374,7 +379,7 @@
 				{figureVersion}
 				{width}
 				{height}
-				{showGrid}
+				showGrid={gridShown}
 				interactive={interactive && !tl.isPlaying}
 			/>
 
