@@ -156,11 +156,15 @@
 		return PLACE_NAMES[place] ?? `rang ${place}`;
 	}
 
-	/** Case d'aide au-dessus de la colonne `c` (retenue, cassage ; compensation : le 1 du haut) */
+	/** Case d'aide au-dessus de la colonne `c` (retenue, cassage) */
 	function helperAbove(c: number): boolean {
-		if (!scene) return false;
-		if (compensation) return scene.terms[0][c].mark?.blank === true;
+		if (!scene || compensation) return false;
 		return scene.above[c]?.blank === true;
+	}
+
+	/** Compensation : case du petit 1 du haut, contre le chiffre du haut, en haut à gauche */
+	function helperBeforeTop(c: number): boolean {
+		return compensation && scene?.terms[0][c].mark?.blank === true;
 	}
 
 	/** Multiplication : rang compté depuis la droite, sans dire où est la virgule */
@@ -316,9 +320,10 @@
 	}
 </script>
 
-{#snippet helperInput(c: number, row: number)}
+{#snippet helperInput(c: number, row: number, beforeDigit = false)}
 	<input
 		class="operation-saisie-petite"
+		class:operation-saisie-compensation={beforeDigit}
 		type="text"
 		inputmode="numeric"
 		autocomplete="off"
@@ -369,19 +374,22 @@
 				aria-label={OPERATION_ARIA_LABEL}
 				style:--operation-colonnes={scene.columns + 1}
 			>
-				<!-- Au-dessus : retenues (addition), nouvelles valeurs (cassage) ; à remplir : petites cases -->
-				<span class="operation-carreau"></span>
-				{#each scene.above as mark, c (c)}
-					<span class="operation-carreau operation-dessus">
-						{#if interactive && helperAbove(c)}
-							{@render helperInput(c, ROW_ABOVE)}
-						{:else if mark}
-							<span class="operation-petit" class:operation-case-petite={mark.blank}
-								>{markText(mark)}</span
-							>
-						{/if}
-					</span>
-				{/each}
+				<!-- Au-dessus : retenues (addition), nouvelles valeurs (cassage) ; à remplir : petites cases.
+					 Compensation : rien au-dessus, les 1 s'écrivent contre les chiffres -->
+				{#if !compensation}
+					<span class="operation-carreau"></span>
+					{#each scene.above as mark, c (c)}
+						<span class="operation-carreau operation-dessus">
+							{#if interactive && helperAbove(c)}
+								{@render helperInput(c, ROW_ABOVE)}
+							{:else if mark}
+								<span class="operation-petit" class:operation-case-petite={mark.blank}
+									>{markText(mark)}</span
+								>
+							{/if}
+						</span>
+					{/each}
+				{/if}
 
 				{#each scene.terms as row, r (r)}
 					{@const last = r === scene.terms.length - 1}
@@ -391,6 +399,10 @@
 					{#each row as cell, c (c)}
 						<span class="operation-carreau" class:operation-trait={last}>
 							{#if interactive && compensation}
+								<!-- Le 1 du haut : sa case contre le chiffre, comme au cahier (pas au-dessus) -->
+								{#if r === 0 && helperBeforeTop(c)}
+									{@render helperInput(c, ROW_ABOVE, true)}
+								{/if}
 								<!-- Le 1 du bas suit la case du haut de la colonne de droite (décision c) -->
 								{#if r === 1 && (helpers[c + 1] ?? '') !== ''}
 									<span class="operation-retenue">{helpers[c + 1]}</span>
@@ -661,6 +673,18 @@
 		margin-bottom: 0.1rem;
 		font-size: 0.7em;
 		border: 1px dashed var(--color-muted-foreground);
+	}
+
+	/* Compensation : petite case du 1 en haut à gauche du chiffre du haut, à cheval sur le
+	   trait de gauche (là où on l'écrit au cahier), sans cacher le chiffre */
+	.operation-saisie-compensation {
+		position: absolute;
+		z-index: 1;
+		top: 0.1rem;
+		left: -0.75rem;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin: 0;
 	}
 
 	.operation-saisie:focus-visible,

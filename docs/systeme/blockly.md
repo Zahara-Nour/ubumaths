@@ -15,13 +15,14 @@ verifie: 2026-12-09
 
 # Blockly — programmation par blocs
 
-> Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`, journaux
-> archivés dans `docs/archive/wip/`). Revérifiée en entier le 2026-12-08 (`verifie:`).
+> Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`,
+> `blockly-playground`, journaux archivés dans `docs/archive/wip/`). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
-L'élève assemble des **blocs** (Blockly) ; Chiphre en tire du **JavaScript** ou du **Python** et
-l'exécute, la sortie s'affiche dans une console. Programme visé : algorithmique par blocs du cycle 3
+L'élève assemble des **blocs** (Blockly) ; Chiphre les **interprète** lui-même, sans jamais
+exécuter de JavaScript ([ADR 0039](../adr/0039-blocs-interpretes-par-chiphre.md)) ; la sortie
+s'affiche dans une console, le **Python** équivalent n'est qu'un aperçu. Programme visé : algorithmique par blocs du cycle 3
 et du cycle 4 (Scratch au BO), relais vers Python au lycée.
 
 Trois bacs à sable, rien n'est enregistré sur le serveur (plus les exercices Blocs, § Exercices
@@ -117,6 +118,15 @@ _Vérifié le 2026-12-08._
 **à part** de `creerMoteur`, qui n'en dépend pas et ne le change pas (les questions tortue et
 calcul gardent leurs règles). Sans Blockly : il tournera aussi sous Node pour corriger les
 exercices (garde `calcul/__tests__/sans-blockly.test.ts`).
+
+Options écartées (2026-12-09, journal archivé `blockly-playground` § 3) :
+
+- **JavaScript dans un cadre isolé** (`<iframe sandbox>`, worker coupé au délai) : faisable pour
+  le jeu libre, exclu par la correction. Le serveur rejoue le programme pour rendre le verdict ;
+  il n'exécute jamais de JavaScript d'élève, et un résultat envoyé par le navigateur se falsifie.
+  Un montage mixte ferait deux moteurs qui peuvent diverger.
+- **Agrandir `creerMoteur`** avec un interrupteur de règles : risque sur les corrections des
+  questions tortue et calcul en prod.
 
 - **Blocs** : `text_print` (« afficher »), `variables_set` / `variables_get` / `math_change`,
   `controls_if` (« sinon si », « sinon » : `elseIfCount` lu dans `extra` et dans les entrées),
