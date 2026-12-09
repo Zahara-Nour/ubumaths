@@ -12,6 +12,9 @@
  * retenues: oui
  * ```
  *
+ * `cases: aucune` : opération résolue ; `cases: termes` : les nombres seuls,
+ * éventuellement mal posés exprès (`alignement: gauche | droite`, QCM).
+ *
  * Le nœud porte les termes lus et les réglages ; le calcul (résultat,
  * retenues) et la grille sont faits par `utils/operation-scene.ts` (division :
  * `utils/operation-division-scene.ts`), partagés écran / PDF. L'auteur
@@ -52,15 +55,17 @@ export const OPERATION_UNAVAILABLE = 'Opération indisponible';
 export const OPERATION_ARIA_LABEL = 'Opération posée en colonnes';
 export const OPERATION_DIVISION_ARIA_LABEL = 'Division posée en potence';
 
-export const OPERATION_CELLS = ['résultat', 'aucune'] as const;
+export const OPERATION_CELLS = ['résultat', 'aucune', 'termes'] as const;
 export const OPERATION_METHODS = ['compensation', 'cassage'] as const;
 export const OPERATION_STEPS = ['soustractions', 'restes'] as const;
 export const OPERATION_QUOTIENTS = ['entier', 'décimal'] as const;
+export const OPERATION_ALIGNMENTS = ['gauche', 'droite'] as const;
 
 export type OperationCells = (typeof OPERATION_CELLS)[number];
 export type OperationMethod = (typeof OPERATION_METHODS)[number];
 export type OperationSteps = (typeof OPERATION_STEPS)[number];
 export type OperationQuotient = (typeof OPERATION_QUOTIENTS)[number];
+export type OperationAlignment = (typeof OPERATION_ALIGNMENTS)[number];
 
 export type OperationOperator = '+' | '-' | '×' | '÷';
 
@@ -86,8 +91,18 @@ export interface OperationSpec {
 	 * division : le dividende, le diviseur
 	 */
 	terms: OperationTerm[];
-	/** `résultat` : cases à remplir ; `aucune` : opération résolue */
+	/**
+	 * `résultat` : cases à remplir ; `aucune` : opération résolue ; `termes` : les
+	 * nombres posés seuls, sans résultat ni retenues (addition, soustraction)
+	 */
 	cells: OperationCells;
+	/**
+	 * Avec `cases: termes` seulement : opération mal posée exprès, pour un QCM
+	 * « Quelle opération est bien posée ? ». `gauche` : chaque nombre commence à la
+	 * première colonne ; `droite` : chaque nombre finit à la dernière, virgule
+	 * ignorée. Absent : bien posée (unités sous unités, virgule sous virgule).
+	 */
+	alignment?: OperationAlignment;
 	/** Cases de retenue (à remplir) ou retenues écrites (résolue) */
 	carries: boolean;
 	/** Soustraction seulement ; `compensation` pour une addition (sans effet) */

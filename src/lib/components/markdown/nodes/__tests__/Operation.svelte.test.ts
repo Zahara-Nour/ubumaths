@@ -317,6 +317,19 @@ describe('Operation — saisie (case d’une question)', () => {
 		expect(text(square as HTMLElement)).toBe('2');
 	});
 
+	it('cases: termes : les nombres seuls, aucune case même avec une réponse, rien au-dessus', async () => {
+		const screen = await render(Operation, {
+			target: mainElement(),
+			props: {
+				node: node('calcul: 1245 + 87', 'cases: termes', 'alignement: gauche'),
+				answer: { value: '', isCorrect: null, disabled: false, onChange: () => {} }
+			}
+		});
+		expect(screen.container.querySelectorAll('input')).toHaveLength(0);
+		expect(screen.container.querySelectorAll('.operation-dessus')).toHaveLength(0);
+		expect(text(screen.container.querySelector('.operation-grille')!)).toBe('1245+87');
+	});
+
 	it('retenues : jamais envoyées au juge (comportement 6)', async () => {
 		const { helpers, changes } = await renderAnswer(['calcul: 45 + 37']);
 		await userEvent.click(helpers()[1]);

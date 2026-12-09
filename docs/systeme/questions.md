@@ -569,7 +569,7 @@ N, reste N + 1, seul N écrit ; `operationBlanks` les liste toutes deux). Sa ré
 (`operationExpectedAnswer` ; division : `divisionExpectedAnswers`, forme la plus simple), jamais du modèle : `blanks[]` peut l'omettre
 (case insérée à son rang ; un modèle sans autre case n'a pas besoin de `blanks`), ou lui donner
 une entrée de réglages avec `expectedAnswer` vide — une réponse écrite est refusée. Un bloc en
-erreur fait échouer la génération (message situé). Une ligne `case:` écrite par l'auteur aussi. Dans une carte de cours, le bloc ne porte aucune case. La case est `type: 'math'`,
+erreur fait échouer la génération (message situé). Une ligne `case:` écrite par l'auteur aussi. Dans une carte de cours, le bloc ne porte aucune case. Un bloc `cases: aucune` (résolu) ou `cases: termes` (les nombres seuls, bien ou mal alignés, pour un QCM « Quelle opération est bien posée ? » dont chaque choix est un bloc) ne porte jamais de case, au premier niveau comme dans un choix (`isSolvedOperation` ; validateur : `hasOperationToFill`). La case est `type: 'math'`,
 `operation: true`, jugée comme une case ordinaire. Un bloc ``figure-a-completer (au premier niveau,
    sinon échec) compte aussi pour **une** case, `case: N` posé en tête du bloc ; son contenu est mis à
    l'abri (un `?` ou un `[_]` du bloc ne crée pas de case). `blanks[]` peut l'omettre ; une réponse

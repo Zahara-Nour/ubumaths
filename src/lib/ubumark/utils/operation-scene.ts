@@ -289,12 +289,62 @@ function buildMultiplicationScene(spec: OperationSpec): OperationScene {
 }
 
 /**
+ * `cases: termes` : les nombres posés seuls (addition, soustraction), sans résultat ni
+ * retenues ; rangée du résultat en carreaux vides sous le trait. Sans `alignement:`,
+ * bien posés (unités sous unités, virgule sous virgule, aucune colonne de plus) ; avec,
+ * mal posés exprès (QCM « Quelle opération est bien posée ? ») : `gauche`, chaque
+ * nombre commence à la première colonne ; `droite`, chaque nombre finit à la
+ * dernière, virgule ignorée. La virgule est dessinée là où elle tombe.
+ */
+function buildTermsScene(spec: OperationSpec & { operator: ColumnOperator }): OperationScene {
+	const alignment = spec.alignment;
+	const decimals = alignment === undefined ? decimalsOf(spec) : 0;
+	const width = (t: OperationTerm) => t.integer.length + t.decimal.length;
+	const columns =
+		alignment === undefined
+			? Math.max(...spec.terms.map((t) => t.integer.length)) + decimals
+			: Math.max(...spec.terms.map(width));
+
+	/** Colonne du premier chiffre du terme */
+	const offsetOf = (t: OperationTerm): number => {
+		if (alignment === 'gauche') return 0;
+		if (alignment === 'droite') return columns - width(t);
+		return columns - decimals - t.integer.length;
+	};
+
+	const terms: OperationCell[][] = spec.terms.map((t) => {
+		const digits = (t.integer + t.decimal).split('');
+		const offset = offsetOf(t);
+		const unitsColumn = offset + t.integer.length - 1;
+		return Array.from({ length: columns }, (_, c) => ({
+			digit: digits[c - offset] ?? '',
+			struck: false,
+			mark: null,
+			comma: t.decimal !== '' && c === unitsColumn,
+			blank: false
+		}));
+	});
+
+	return {
+		operator: spec.operator,
+		columns,
+		decimals,
+		above: Array(columns).fill(null),
+		terms,
+		partialCarries: null,
+		partials: [],
+		result: Array.from({ length: columns }, () => ({ digit: '', blank: false, comma: false }))
+	};
+}
+
+/**
  * Construire la scène d'une opération. `spec` vient d'un bloc sans erreur :
  * une soustraction a deux termes, le premier le plus grand.
  */
 export function buildOperationScene(spec: OperationSpec): OperationScene {
 	assertNotDivision(spec);
 	if (spec.operator === '×') return buildMultiplicationScene(spec);
+	if (spec.cells === 'termes') return buildTermsScene(spec);
 	const decimals = decimalsOf(spec);
 	const toFill = spec.cells === 'résultat';
 	const digits = resultDigits(spec);
