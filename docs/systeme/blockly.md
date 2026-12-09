@@ -154,12 +154,18 @@ listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mo
   égaux (`4`, `4,0`, `4.0`) égaux, le reste exact (majuscules comptées).
 - **Ordre** (`verifierExercice`) : (1) le programme se lit et n'est pas vide (`etape:
 'programme'`) ; (2) **blocs figés** du programme de départ intacts (`deletable: false` ; même
-  id, type, champs, place sous le même bloc et dans la même entrée, actif — désactiver un bloc
-  désactive ce qu'il contient, pas son suivant) ; (3) **exigences** : boucle, condition, au
-  plus N blocs (blocs posés et actifs, les ombres ne comptent pas), blocs interdits ; (4) les
-  cas. Un cas **caché** ne rend que `reussi`, `cache` et le message d'une erreur.
+  id, **unique** dans le programme, type, champs, forme `extraState`, place sous le même bloc et
+  dans la même entrée, actif — désactiver un bloc désactive ce qu'il contient, pas son suivant) ;
+  (3) **exigences** : boucle, condition, au plus N blocs, blocs interdits ; (4) les cas.
+- **Blocs regardés** : ce que l'interpréteur exécute — ombres comprises (un calcul glissé en ombre
+  reste un calcul interdit), sans les piles qui commencent par un bloc valeur (jamais exécutées).
+  « Au plus N blocs » ne compte pas les ombres simples (nombre, texte par défaut).
+- **Cas caché** : ne rend que `reussi`, `cache` et le message d'une erreur, sans nombre calculé
+  (`entier-attendu`, `hors-liste` ont un message générique : « 7,5 » trahirait n = 7).
+- **Coût borné** : `BUDGET_DE_PAS` (5 × 200 000) pour tous les cas de l'élève, autant pour la
+  solution ; une console coupée (> 1 000 lignes) n'est jamais égale.
 - **Enregistrement** (`problemesDeLaSolution`) : la solution garde les figés, tient les
-  exigences, réussit chaque cas sans erreur ; en mode `solution`, elle affiche ou dessine
+  exigences, réussit chaque cas sans erreur, dans le budget et sans console coupée ; en mode `solution`, elle affiche ou dessine
   quelque chose (sinon tout programme réussirait).
 
 ## Invariants

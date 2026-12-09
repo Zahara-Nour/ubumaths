@@ -15,7 +15,10 @@ import { estObjet } from '../lecture';
 import { egauxCalcul } from '../calcul/interpreteur';
 import {
 	executerProgramme,
+	LIMITE_PAS_PROGRAMME,
 	messageErreurProgramme,
+	VALEURS,
+	type ErreurProgramme,
 	type ResultatProgramme
 } from '../programme/interpreteur';
 import { memesTraces } from '../tortue/segments';
@@ -70,6 +73,8 @@ interface BlocPlace {
 	place: string;
 	/** Ni lui ni un bloc qui le contient n'est désactivé (Blockly grise aussi ce qu'il contient). */
 	actif: boolean;
+	/** Ombre (valeur par défaut d'une entrée) : exécutée comme un bloc, mais une ombre simple ne compte pas. */
+	ombre: boolean;
 }
 
 // =============================================================================
@@ -93,6 +98,15 @@ const ERREURS_DE_PROGRAMME: ReadonlySet<string> = new Set([
 	'trop-de-variables'
 ]);
 
+/** Ombres simples (le nombre ou le texte par défaut d'une entrée) : ne comptent pas dans « au plus N blocs ». */
+const OMBRES_SIMPLES: ReadonlySet<string> = new Set(['math_number', 'text']);
+
+/**
+ * Pas de l'élève pour toute une vérification (tous les cas), et autant pour la solution : une
+ * requête anonyme ne coûte pas 20 × 200 000 pas de chaque côté (revue de la PR 2a).
+ */
+export const BUDGET_DE_PAS = 5 * LIMITE_PAS_PROGRAMME;
+
 export const MESSAGE_FIGES =
 	'Tu as modifié des blocs donnés par l’exercice (ils sont fixes) : utilise « Recommencer » pour les retrouver.';
 
@@ -101,9 +115,10 @@ export const MESSAGE_FIGES =
 // =============================================================================
 
 /**
- * Tous les blocs posés (pas les ombres : valeurs par défaut des entrées), avec leur place. Les
- * suivants sont lus en boucle ; à n'appeler que sur un état que l'interpréteur a pu lire
- * (imbrication bornée par la lecture).
+ * Tous les blocs que l'interpréteur lit, avec leur place : ombres comprises (une entrée sans bloc
+ * posé exécute son ombre, comme `lireBloc`), sans les piles qui commencent par un bloc valeur
+ * (ignorées par `lirePiles` : jamais exécutées, revue de la PR 2a). Les suivants sont lus en
+ * boucle ; à n'appeler que sur un état que l'interpréteur a pu lire (imbrication bornée).
  */
 function blocsPlaces(etat: unknown): BlocPlace[] {
 	const rendus: BlocPlace[] = [];
@@ -115,7 +130,8 @@ function blocsPlaces(etat: unknown): BlocPlace[] {
 		premier: unknown,
 		parent: string,
 		place: string,
-		conteneurActif: boolean
+		conteneurActif: boolean,
+		ombre: boolean
 	): void => {
 		let courant = premier;
 		let parentCourant = parent;
@@ -123,10 +139,12 @@ function blocsPlaces(etat: unknown): BlocPlace[] {
 		while (estObjet(courant)) {
 			const id = typeof courant.id === 'string' ? courant.id : '';
 			const actif = conteneurActif && estActif(courant);
-			rendus.push({ brut: courant, parent: parentCourant, place: placeCourante, actif });
+			rendus.push({ brut: courant, parent: parentCourant, place: placeCourante, actif, ombre });
 			if (estObjet(courant.inputs)) {
 				for (const [nom, entree] of Object.entries(courant.inputs)) {
-					if (estObjet(entree)) parcourir(entree.block, id, nom, actif);
+					if (!estObjet(entree)) continue;
+					if (entree.block !== undefined) parcourir(entree.block, id, nom, actif, false);
+					else parcourir(entree.shadow, id, nom, actif, true);
 				}
 			}
 			courant = estObjet(courant.next) ? courant.next.block : undefined;
@@ -135,7 +153,10 @@ function blocsPlaces(etat: unknown): BlocPlace[] {
 		}
 	};
 
-	for (const pile of etat.blocks.blocks) parcourir(pile, '', '', true);
+	for (const pile of etat.blocks.blocks) {
+		if (estObjet(pile) && typeof pile.type === 'string' && VALEURS.has(pile.type)) continue;
+		parcourir(pile, '', '', true, false);
+	}
 	return rendus;
 }
 
@@ -172,8 +193,8 @@ function memesJson(a: unknown, b: unknown): boolean {
 // =============================================================================
 
 /**
- * Les blocs figés du départ sont-ils intacts dans le programme ? Même identifiant, même type,
- * mêmes champs, même place (sous le même bloc, dans la même entrée). Ce qui est posé dans leurs
+ * Les blocs figés du départ sont-ils intacts dans le programme ? Même identifiant (unique), même
+ * type, mêmes champs, même forme (`extraState`), même place (sous le même bloc, dans la même entrée). Ce qui est posé dans leurs
  * entrées libres reste à l'élève.
  */
 export function figesIntacts(depart: unknown, programme: unknown): boolean {
@@ -181,7 +202,10 @@ export function figesIntacts(depart: unknown, programme: unknown): boolean {
 	if (figes.length === 0) return true;
 	const parId = new Map<string, BlocPlace>();
 	for (const bloc of blocsPlaces(programme)) {
-		if (typeof bloc.brut.id === 'string') parId.set(bloc.brut.id, bloc);
+		if (typeof bloc.brut.id !== 'string') continue;
+		// Deux blocs au même identifiant : une copie intacte cacherait le figé modifié (revue PR 2a)
+		if (parId.has(bloc.brut.id)) return false;
+		parId.set(bloc.brut.id, bloc);
 	}
 	return figes.every(({ brut, parent, place }) => {
 		const trouve = typeof brut.id === 'string' ? parId.get(brut.id) : undefined;
@@ -191,21 +215,29 @@ export function figesIntacts(depart: unknown, programme: unknown): boolean {
 			trouve.parent === parent &&
 			trouve.place === place &&
 			memesJson(trouve.brut.fields ?? {}, brut.fields ?? {}) &&
+			// Forme fixée aussi : pas de « sinon » ajouté à un « si » figé
+			memesJson(trouve.brut.extraState ?? null, brut.extraState ?? null) &&
 			trouve.actif
 		);
 	});
 }
 
-/** Nombre de blocs posés et actifs (les ombres ne comptent pas). */
+/** Blocs actifs qui comptent : tous, sauf les ombres simples (nombre, texte par défaut). */
+function blocsComptes(blocs: readonly BlocPlace[]): BlocPlace[] {
+	return blocs.filter((b) => b.actif && !(b.ombre && OMBRES_SIMPLES.has(String(b.brut.type))));
+}
+
+/** Nombre de blocs actifs, sans les ombres simples. */
 export function nombreDeBlocs(programme: unknown): number {
-	return blocsPlaces(programme).filter((b) => b.actif).length;
+	return blocsComptes(blocsPlaces(programme)).length;
 }
 
 /** Messages des exigences non tenues, dans l'ordre du formulaire ; vide si tout est tenu. */
 export function exigencesManquantes(exigences: ExigencesExercice, programme: unknown): string[] {
-	const actifs = blocsPlaces(programme)
-		.filter((b) => b.actif)
-		.map((b) => String(b.brut.type));
+	const blocs = blocsPlaces(programme);
+	// Types de tout ce qui s'exécute, ombres comprises : un calcul glissé en ombre reste un calcul
+	const actifs = blocs.filter((b) => b.actif).map((b) => String(b.brut.type));
+	const nombre = blocsComptes(blocs).length;
 	const messages: string[] = [];
 	if (exigences.boucle && !actifs.some((type) => BOUCLES.has(type))) {
 		messages.push('Ton programme doit utiliser une boucle (« répéter » ou « pour »).');
@@ -213,9 +245,9 @@ export function exigencesManquantes(exigences: ExigencesExercice, programme: unk
 	if (exigences.condition && !actifs.some((type) => CONDITIONS.has(type))) {
 		messages.push('Ton programme doit utiliser une condition (« si »).');
 	}
-	if (exigences.blocsMax !== null && actifs.length > exigences.blocsMax) {
+	if (exigences.blocsMax !== null && nombre > exigences.blocsMax) {
 		messages.push(
-			`Ton programme utilise ${actifs.length} blocs ; il en faut au plus ${exigences.blocsMax}.`
+			`Ton programme utilise ${nombre} blocs ; il en faut au plus ${exigences.blocsMax}.`
 		);
 	}
 	for (const interdit of exigences.blocsInterdits) {
@@ -261,17 +293,46 @@ export function memesAffichages(attendu: readonly string[], obtenu: readonly str
 	});
 }
 
+/** Pas qui restent pour une vérification, d'un côté (élève ou solution). */
+interface Budget {
+	reste: number;
+}
+
 /**
- * Lance un programme pour un cas : valeurs de départ et hasard du cas. Le hasard est le même pour
- * la solution et pour l'élève (même graine par cas) : un programme qui tire au hasard se compare.
+ * Lance un programme pour un cas : valeurs de départ et hasard du cas, pas pris sur le budget. Le
+ * hasard est le même pour la solution et pour l'élève (même graine par cas) : un programme qui
+ * tire au hasard se compare.
  */
-function lancer(programme: unknown, cas: CasExercice, rang: number): ResultatProgramme {
-	// Une graine par cas (son rang) : les cas sont indépendants, chaque programme repart du début
-	// de la suite de son cas
-	return executerProgramme(programme, {
+function lancer(
+	programme: unknown,
+	cas: CasExercice,
+	rang: number,
+	budget: Budget
+): ResultatProgramme {
+	const resultat = executerProgramme(programme, {
 		valeursDeDepart: cas.valeurs,
-		alea: createRandomSource(rang)
+		// Une graine par cas (son rang) : les cas sont indépendants, chaque programme repart du
+		// début de la suite de son cas
+		alea: createRandomSource(rang),
+		limitePas: Math.max(0, Math.min(LIMITE_PAS_PROGRAMME, budget.reste))
 	});
+	budget.reste -= resultat.pas;
+	return resultat;
+}
+
+/**
+ * Message d'une erreur pendant un cas. Cas caché : sans les nombres calculés, qui diraient ses
+ * valeurs de départ (« 7,5 : il faut un entier » trahit n = 7, revue de la PR 2a).
+ */
+function messageDuCas(erreur: ErreurProgramme, cache: boolean): string {
+	if (cache && erreur.type === 'entier-attendu') return 'Il faut ici un nombre entier.';
+	if (cache && erreur.type === 'hors-liste') return 'Un rang sort de la liste.';
+	return messageErreurProgramme(erreur);
+}
+
+/** Même console : mêmes lignes, et aucune des deux coupée au-delà de 1 000 lignes. */
+function memesConsoles(attendu: readonly string[], obtenu: ResultatProgramme): boolean {
+	return !obtenu.sortiesTronquees && memesAffichages(attendu, obtenu.sorties);
 }
 
 /** Verdict d'un cas, sans rien de caché. */
@@ -280,7 +341,8 @@ function verdictDuCas(
 	solution: unknown,
 	cas: CasExercice,
 	rang: number,
-	eleve: ResultatProgramme
+	eleve: ResultatProgramme,
+	budgetSolution: Budget
 ): VerdictCas {
 	const visible: Omit<VerdictCas, 'reussi' | 'cache'> = cas.cache
 		? {}
@@ -292,7 +354,7 @@ function verdictDuCas(
 			reussi: false,
 			cache: cas.cache,
 			...visible,
-			message: messageErreurProgramme(eleve.erreur),
+			message: messageDuCas(eleve.erreur, cas.cache),
 			...(cas.cache || blocId === undefined ? {} : { blocId })
 		};
 	}
@@ -300,17 +362,19 @@ function verdictDuCas(
 	if (configuration.mode === 'affichages') {
 		const attendu = cas.affichages ?? [];
 		return {
-			reussi: memesAffichages(attendu, eleve.sorties),
+			reussi: memesConsoles(attendu, eleve),
 			cache: cas.cache,
 			...visible,
 			...(cas.cache ? {} : { attendu })
 		};
 	}
 
-	const reference = lancer(solution, cas, rang);
-	// Une solution en erreur est refusée à l'enregistrement (`problemesDeLaSolution`) : jamais réussi
-	if (!reference.ok) return { reussi: false, cache: cas.cache, ...visible };
-	const memesSorties = memesAffichages(reference.sorties, eleve.sorties);
+	const reference = lancer(solution, cas, rang, budgetSolution);
+	// Une solution en erreur ou coupée est refusée à l'enregistrement : jamais réussi
+	if (!reference.ok || reference.sortiesTronquees) {
+		return { reussi: false, cache: cas.cache, ...visible };
+	}
+	const memesSorties = memesConsoles(reference.sorties, eleve);
 	const memeDessin =
 		!(reference.utiliseTortue || eleve.utiliseTortue) ||
 		memesTraces(reference.segments, eleve.segments);
@@ -325,13 +389,15 @@ function verdictDuCas(
 
 /**
  * Vérifie le programme de l'élève. Ne lève jamais : un programme illisible ou en erreur rend un
- * verdict qui le dit.
+ * verdict qui le dit. Coût borné : `BUDGET_DE_PAS` pour l'élève, autant pour la solution.
  */
 export function verifierExercice(exercice: ExerciceAVerifier, programme: unknown): VerdictExercice {
 	const { configuration, depart, solution } = exercice;
+	const budgetEleve: Budget = { reste: BUDGET_DE_PAS };
+	const budgetSolution: Budget = { reste: BUDGET_DE_PAS };
 
 	// (1) Le programme se lit et se lance (premier cas)
-	const premier = lancer(programme, configuration.cas[0], 0);
+	const premier = lancer(programme, configuration.cas[0], 0, budgetEleve);
 	if (!premier.ok && ERREURS_DE_PROGRAMME.has(premier.erreur.type)) {
 		return { reussi: false, etape: 'programme', message: messageErreurProgramme(premier.erreur) };
 	}
@@ -352,7 +418,8 @@ export function verifierExercice(exercice: ExerciceAVerifier, programme: unknown
 			solution,
 			c,
 			rang,
-			rang === 0 ? premier : lancer(programme, c, rang)
+			rang === 0 ? premier : lancer(programme, c, rang, budgetEleve),
+			budgetSolution
 		)
 	);
 	return { reussi: cas.every((c) => c.reussi), etape: 'cas', cas };
@@ -360,11 +427,13 @@ export function verifierExercice(exercice: ExerciceAVerifier, programme: unknown
 
 /**
  * Ce qui empêche d'enregistrer l'exercice : la solution doit garder les blocs figés, tenir les
- * exigences et réussir chaque cas ; en mode `solution`, elle doit afficher ou dessiner quelque
- * chose (sinon tout programme qui ne fait rien réussirait). Vide si tout va bien.
+ * exigences et réussir chaque cas sans erreur, dans le budget de pas et sans console coupée ; en
+ * mode `solution`, elle doit afficher ou dessiner quelque chose (sinon tout programme qui ne fait
+ * rien réussirait). Vide si tout va bien.
  */
 export function problemesDeLaSolution(exercice: ExerciceAVerifier): string[] {
 	const { configuration, depart, solution } = exercice;
+	const budget: Budget = { reste: BUDGET_DE_PAS };
 	const problemes: string[] = [];
 	if (!figesIntacts(depart, solution)) {
 		problemes.push('La solution doit garder les blocs figés du programme de départ.');
@@ -374,14 +443,16 @@ export function problemesDeLaSolution(exercice: ExerciceAVerifier): string[] {
 	}
 	configuration.cas.forEach((cas, rang) => {
 		const numero = `Cas ${rang + 1}`;
-		const resultat = lancer(solution, cas, rang);
+		const resultat = lancer(solution, cas, rang, budget);
 		if (!resultat.ok) {
 			problemes.push(
 				`${numero} : la solution s’arrête sur une erreur (${messageErreurProgramme(resultat.erreur)})`
 			);
 			return;
 		}
-		if (configuration.mode === 'affichages') {
+		if (resultat.sortiesTronquees) {
+			problemes.push(`${numero} : la solution affiche trop de lignes.`);
+		} else if (configuration.mode === 'affichages') {
 			if (!memesAffichages(cas.affichages ?? [], resultat.sorties)) {
 				problemes.push(`${numero} : la solution n’affiche pas les lignes attendues.`);
 			}

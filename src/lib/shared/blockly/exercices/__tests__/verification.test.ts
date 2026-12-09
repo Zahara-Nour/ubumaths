@@ -425,3 +425,97 @@ describe('NOMS_DES_BLOCS', () => {
 		expect(Object.keys(NOMS_DES_BLOCS).sort()).toEqual([...BLOCS_PROGRAMME].sort());
 	});
 });
+
+describe('revue de la PR 2a — contournements', () => {
+	it('un bloc interdit glissé en ombre reste interdit ; un corps en ombre compte', () => {
+		const calculEnOmbre = bloc('text_print', {
+			inputs: { TEXT: { shadow: fois(nombre(2), nombre(3)) } }
+		});
+		expect(executerProgramme(programme(calculEnOmbre)).sorties).toEqual(['6']);
+		expect(
+			exigencesManquantes(
+				{ boucle: false, condition: false, blocsMax: 1, blocsInterdits: ['math_arithmetic'] },
+				programme(calculEnOmbre)
+			)
+		).toEqual([
+			'Ton programme utilise 4 blocs ; il en faut au plus 1.',
+			'Le bloc « calcul (+, −, ×, ÷, puissance) » est interdit dans cet exercice.'
+		]);
+	});
+
+	it('une boucle dans une pile qui commence par une valeur ne compte pas (jamais exécutée)', () => {
+		const morte = nombre(1);
+		morte.inputs = { X: { block: bloc('controls_repeat', { fields: { TIMES: 2 } }) } };
+		const etat = programme(afficher(nombre(1)));
+		etat.blocks.blocks.push(morte);
+		expect(exigencesManquantes({ ...SANS_EXIGENCE, boucle: true }, etat)).toEqual([
+			'Ton programme doit utiliser une boucle (« répéter » ou « pour »).'
+		]);
+	});
+
+	it('un figé copié sous le même identifiant : refusé', () => {
+		const d = programme(fige(afficher(nombre(1))));
+		const modifie = copie(d.blocks.blocks[0] as Bloc);
+		modifie.inputs = { TEXT: { block: nombre(99) } };
+		const eleve = copie(d);
+		eleve.blocks.blocks.unshift(modifie);
+		expect(figesIntacts(d, eleve)).toBe(false);
+	});
+
+	it('un « sinon » ajouté à un « si » figé : refusé', () => {
+		const d = programme(fige(bloc('controls_if')));
+		const eleve = copie(d);
+		(eleve.blocks.blocks[0] as Bloc).extraState = { hasElse: true };
+		expect(figesIntacts(d, eleve)).toBe(false);
+	});
+
+	it('cas caché : le message d’erreur ne cite pas de nombre calculé', () => {
+		// afficher n ÷ 2 en rang de liste : « 2,5 : il faut un entier » trahirait n = 5
+		const element = bloc('liste_element', {
+			inputs: {
+				RANG: {
+					block: bloc('math_arithmetic', {
+						fields: { OP: 'DIVIDE' },
+						inputs: { A: { block: lire('vn') }, B: { shadow: nombre(2) } }
+					})
+				},
+				LISTE: { block: bloc('lists_create_with', { extraState: { itemCount: 0 } }) }
+			}
+		});
+		const ex = exercice({
+			cas: [
+				{ valeurs: { n: 2 }, cache: false },
+				{ valeurs: { n: 5 }, cache: true }
+			]
+		});
+		const verdict = verifierExercice(ex, programme(afficher(element)));
+		if (verdict.etape !== 'cas') throw new Error(verdict.etape);
+		expect(verdict.cas[1]).toEqual({
+			reussi: false,
+			cache: true,
+			message: 'Il faut ici un nombre entier.'
+		});
+	});
+
+	it('console coupée au-delà de 1 000 lignes : jamais la même', () => {
+		const beaucoup = programme(pour('vi', nombre(1), nombre(1500), [afficher(nombre(1))]));
+		const ex = { ...exercice(), solution: copie(beaucoup) };
+		expect(problemesDeLaSolution(ex)[0]).toBe('Cas 1 : la solution affiche trop de lignes.');
+		expect(verifierExercice(ex, beaucoup).reussi).toBe(false);
+	});
+
+	it('budget de pas commun à tous les cas', () => {
+		// Chaque cas fait ~ 150 000 pas (un par tour) : seuls les 6 premiers tiennent dans le budget
+		const long = programme(pour('vi', nombre(1), nombre(150000), []), afficher(nombre(1)));
+		const ex = {
+			...exercice({
+				cas: Array.from({ length: 20 }, (_, k) => ({ valeurs: { n: k }, cache: false }))
+			}),
+			solution: programme(afficher(nombre(1)))
+		};
+		const verdict = verifierExercice(ex, long);
+		if (verdict.etape !== 'cas') throw new Error(verdict.etape);
+		expect(verdict.cas.filter((c) => c.reussi)).toHaveLength(6);
+		expect(verdict.cas[19].message).toMatch(/Programme trop long/);
+	});
+});

@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 de l'étape 2 posée._
+_Mis à jour le 2026-12-09, PR 2a ouverte._
 
-- **État** : étape 1 finie (#3802, #3803 mergés, pas en prod) ; phase 0 de l'étape 2 (exercices Blocs) écrite, § 6 · **Prochaine action** : phase 0 validée : créer le worktree `ubumaths-wt-blockly-exercices`, tests rouges puis code · **En attente de David** : rien (phase 0 validée) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; migration → question d'accès avant tout SQL · **Worktree / branche** : aucun
+- **État** : étape 2 (exercices Blocs), phase 0 validée (§ 6), découpage 2a / 2b / 2c (§ 7) ; PR 2a (vérification seule, sans base) ouverte, § 8 · **Prochaine action** : merger 2a à la CI verte, puis PR 2b (table, RLS selon l'accès de Q1, API, `security-auditor`) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` (tests) ; la vérification tourne sur le serveur → budget de pas, cas cachés sans nombre · **Worktree / branche** : `ubumaths-wt-blockly-exercices` / `feat/blockly-exercices`
 
 ---
 
@@ -224,3 +224,16 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
   tests d'intégration ; `code-reviewer` + `security-auditor`.
 - **PR 2c — pages** : formulaire du prof, page de l'exercice (Lancer, Vérifier, Recommencer),
   liste des exercices publics, entrée de menu.
+
+## 8. PR 2a — vérification (2026-12-09, branche `feat/blockly-exercices`)
+
+- `exercices/configuration.ts` (Zod, `NOMS_DES_BLOCS`), `exercices/verification.ts`
+  (`verifierExercice`, `problemesDeLaSolution`), `valeursDeDepart` dans `executerProgramme`,
+  `VALEURS` exporté. Doc : `docs/systeme/blockly.md` § Exercices Blocs.
+- Revue `code-reviewer` (opus), tout corrigé, chaque point avec un test vu rouge avant : ombres
+  parcourues (un bloc interdit glissé en ombre) ; piles qui commencent par une valeur ignorées
+  (boucle « présente » jamais exécutée) ; identifiant en double refusé (copie intacte d'un figé
+  modifié) ; `extraState` d'un figé comparé (« sinon » ajouté) ; message d'un cas caché sans
+  nombre calculé ; console coupée jamais égale ; budget de pas commun à tous les cas.
+- Vérifications : tests blockly 455 verts, `check:incremental` 0 erreur, `types:cliquet` tenu,
+  `lint:fast` propre.

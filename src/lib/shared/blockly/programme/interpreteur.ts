@@ -126,7 +126,8 @@ const INSTRUCTIONS: ReadonlySet<string> = new Set([
 	...INSTRUCTIONS_TORTUE
 ]);
 
-const VALEURS: ReadonlySet<string> = new Set([
+/** Blocs valeurs (une pile qui commence par l'un d'eux ne fait rien : ignorée). */
+export const VALEURS: ReadonlySet<string> = new Set([
 	'math_number',
 	'text',
 	'logic_boolean',
