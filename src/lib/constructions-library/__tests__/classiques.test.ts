@@ -214,15 +214,11 @@ describe('CLASSIC_CONSTRUCTIONS — scripts', () => {
 		const arcs = [...c.dsl.matchAll(HARD_ARC)];
 		expect(arcs.length).toBeGreaterThan(0);
 		const { exec } = play(c.dsl);
-		const points = exec.figure
-			.getAllElements()
-			.map((el) => ({ label: el.label, pos: exec.figure.getPosition(el.id) }))
-			.filter((p) => p.label && p.pos)
-			.map((p) => ({
-				label: p.label as string,
-				x: geoToNumber(p.pos?.x ?? 0),
-				y: geoToNumber(p.pos?.y ?? 0)
-			}));
+		const points = exec.figure.getAllElements().flatMap((el) => {
+			const pos = exec.figure.getPosition(el.id);
+			if (!el.label || !pos) return [];
+			return [{ label: el.label, x: geoToNumber(pos.x), y: geoToNumber(pos.y) }];
+		});
 		for (const [text, centreLabel, r, start, end] of arcs) {
 			const centre = points.find((p) => p.label === centreLabel);
 			expect(centre, text).toBeDefined();
