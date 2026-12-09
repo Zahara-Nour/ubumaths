@@ -143,3 +143,51 @@ Doc : [blockly.md](../systeme/blockly.md).
   aperçu à chaque événement (petits programmes), `upRange` de Blockly pour une boucle à bornes
   variables.
 - **Mergée** le 2026-12-09 (#3803).
+
+## 6. Étape 2 — phase 0 : exercices Blocs (posée à David le 2026-12-09)
+
+Modèle : les exercices Python (`docs/systeme/python/README.md` § 4). Rien de l'élève n'est
+enregistré à cette étape (ni tentative ni résultat : étape 3).
+
+**Questions**
+
+- **Q1 — Où vivent les exercices ?** (A, recommandé) Le prof les écrit dans Chiphre, rangés en
+  base dans une table neuve, comme les exercices Python : l'étape 2 a donc **une migration, pour
+  les exercices seulement**. Question d'accès (table neuve, personne ne lisait rien avant) : un
+  exercice **public** se lit par tout le monde, même sans compte (titre, consigne, programme de
+  départ) ; un exercice non public, par son auteur seul ; la **solution**, par son auteur seul.
+  (B) Quelques exercices écrits dans le code, l'écriture par le prof à l'étape 3 : pas de
+  migration, mais contraire à « le contenu pédagogique est au prof ».
+- **Q2 — Comment on vérifie ?** (A, recommandé) Le prof fait **sa solution en blocs** et donne
+  des **valeurs de départ** (ex. `n = 4`, puis `n = 10`) ; Chiphre lance la solution et le
+  programme de l'élève avec les mêmes valeurs et compare ce qu'ils affichent, et le dessin s'il y a
+  une tortue. Le prof ne tape aucun résultat attendu ; le hasard tire les mêmes nombres des deux
+  côtés. (B) Le prof tape lui-même les lignes attendues pour chaque cas.
+- **Q3 — Où tourne la vérification ?** (A, recommandé) **Sur le serveur** : la solution ne quitte
+  jamais le serveur, les cas cachés restent cachés, et c'est le même code qui notera à l'étape 3.
+  « Lancer » reste dans le navigateur. (B) Dans le navigateur, comme Python : la solution est
+  envoyée à l'élève (lisible par qui ouvre les outils du navigateur).
+- **Q4 — Exigences sur les blocs**, en plus du résultat (cocher) : « doit utiliser une boucle »,
+  « doit utiliser une condition », « au plus N blocs », « sans tel bloc ». Recommandé : les quatre.
+- **Q5 — Programme de départ à compléter** : le prof peut **figer** des blocs (l'élève ne peut ni
+  les déplacer, ni les modifier, ni les supprimer ; il complète autour). Recommandé : oui.
+
+**Comportements (si A partout)**
+
+- **Nominal, prof** : « Exercices Blocs » : nouveau, mes exercices (modifier, copier, supprimer).
+  Formulaire : titre, consigne, niveau, public ou non, programme de départ (blocs figés ou non),
+  solution, cas (valeurs de départ, visible ou caché), exigences. « Essayer » montre la page élève.
+- **Nominal, élève (avec ou sans compte)** : liste des exercices publics, page d'un exercice :
+  consigne, éditeur avec le programme de départ, « Lancer » (console, dessin), « Vérifier » : un
+  verdict par cas (« Réussi » / « Pas encore »), pour un cas visible ce que la solution affiche et
+  ce que son programme affiche, pour un cas caché le verdict seul ; exigence manquante nommée
+  (« Ton programme doit utiliser une boucle »). Programme en cours gardé dans le navigateur, par
+  exercice ; « Recommencer » remet le programme de départ.
+- **Limites** : au moins un cas, au moins un visible, au plus 20 ; la solution doit réussir ses
+  propres cas et exigences, sinon enregistrement refusé avec la raison ; comparaison : espaces en
+  fin de ligne ignorés, `4` et `4.0` égaux, majuscules comptées ; programme de l'élève trop long →
+  « Pas encore : ton programme a été arrêté (trop long) » ; « Vérifier » borné en fréquence (appel
+  au serveur, ouvert sans compte).
+- **Erreurs** : erreur du programme pendant un cas → ce cas « Pas encore » avec le message du
+  moteur (bloc surligné si cas visible) ; exercice introuvable ou non public → 404 ; bloc inconnu
+  dans ce qu'envoie le navigateur → refusé (ADR 0039) ; programme envoyé trop gros → 400.
