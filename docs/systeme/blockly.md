@@ -196,8 +196,9 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
 - `GET /api/blockly-exercises/[id]` : 404 si la RLS ne rend pas l'exercice ; l'auteur reçoit
   solution et configuration, les autres `configurationPublique`, sans `author_id`.
 - `POST /api/blockly-exercises/[id]/verifier` : ouvert sans compte, 20 par minute (personne ou
-  adresse), corps ≤ 121 000 octets ; rend `{ verdict }` de `verifierExercice`. Sans
-  `affectationId`, rien n'est enregistré ; avec, c'est un **essai** (§ Affectations et essais).
+  adresse), corps ≤ 121 000 octets ; rend `{ verdict }` de `verifierExercice`. Sur un exercice
+  **donné** à l'élève connecté, c'est un **essai**, avec ou sans `affectationId` (§ Affectations
+  et essais) ; sinon, rien n'est enregistré.
 - **Taille du verdict bornée** : la console d'un lancement garde au plus 1 000 lignes et
   `CARACTERES_SORTIES_MAX` (100 000) caractères ; le verdict ne **montre** que
   `LIGNES_MONTREES_MAX` (50) lignes de `CARACTERES_LIGNE_MONTREE_MAX` (200) caractères par
@@ -239,24 +240,32 @@ limite et nombre d'essais facultatifs ; sur un exercice donné, **chaque « Vér
 est un essai enregistré** (« Lancer » reste libre). Accès et tables :
 [base-de-donnees.md § Blocs](base-de-donnees.md#blocs-exercices-de-programmation).
 `src/lib/server/blockly-exercise-assignments.ts` : `affectationSchema` (classe **ou** élève),
-`enregistrerEssai`, `lireEssais`, `lireResultats`, `statutEleve`.
+`trouverAffectation`, `plafondEssais`, `enregistrerEssai`, `compterEssais`, `lireEssais`,
+`lireResultats`, `statutEleve`.
 
 - `POST /api/blockly-exercises/[id]/verifier` avec `affectationId` : élève seulement (prof 403,
-  anon 401) ; affectation lue sous sa RLS (404 sinon) ; essais épuisés → 409 « Tu as utilisé tes
-  N essais » **avant** de vérifier ; puis vérification, et l'essai écrit par le **client
-  service** (numéro = essais déjà faits + 1 ; contrainte unique : un envoi simultané → 409
-  « réessaie ») ; après la date limite, permis et marqué `enRetard`. Rend
-  `{ verdict, essai: { numero, max, enRetard } }`.
+  anon 401) ; affectation lue sous sa RLS (404 sinon). **Sans** `affectationId`, un élève
+  connecté à qui l'exercice est donné fait quand même un essai, compté d'office sur son
+  affectation : **à son nom d'abord, sinon celle de sa classe** (David, 2026-12-09) ; « Vérifier »
+  ne contourne donc pas le nombre d'essais. Essais épuisés → 409 « Tu as utilisé tes N essais »
+  **avant** de vérifier. Sans nombre fixé par le prof, **plafond caché de 200**
+  (`ESSAIS_PLAFOND_CACHE`, « Tu as utilisé tes 200 essais »). Puis vérification, et l'essai
+  écrit par le **client service** (numéro = essais déjà faits + 1 ; contrainte unique : un envoi
+  simultané → 409 « réessaie ») ; essai refusé par une contrainte de taille (23514) → 413 ;
+  après la date limite, permis et marqué `enRetard`. Rend
+  `{ verdict, essai: { numero, max, enRetard } }` (`max` : celui du prof, `null` sinon).
 - `GET|POST /api/blockly-exercises/[id]/affectations` (prof) : liste (classe ou élève, date,
   essais) ; donner → 201, déjà donné → 409, classe absente ou compte qui n'est pas un élève
   inscrit → 404, classe ET élève → 400. `DELETE …/affectations/[affectationId]` : celui qui l'a
   faite ; les essais restent.
 - `GET /api/blockly-exercises/[id]/essais` : l'élève, ses essais (plus récents d'abord,
-  programme compris, pour « Reprendre ce programme ») et ses affectations avec `essaisFaits` ;
+  programme compris, au plus 100, pour « Reprendre ce programme ») et ses affectations avec
+  `essaisFaits` (compté en base, pas sur les essais relus) ;
   le prof, `?eleve=<uuid>` (un autre rôle : 403).
 - `GET /api/blockly-exercises/[id]/resultats` (prof) : par élève (membres **actifs** des classes
   données, élèves à leur nom, et tout élève qui a des essais) : `reussi` (un essai réussi suffit,
-  pour de bon), `pas_encore`, `pas_commence`, nombre d'essais, date du dernier.
+  pour de bon), `pas_encore`, `pas_commence`, nombre d'essais, date du dernier — totaux agrégés
+  en base (`blockly_exercise_attempt_totals`), jamais coupés à 1 000 lignes.
 - `DELETE /api/blockly-exercises/[id]` : 409 tant que l'exercice est donné ou a des essais.
 - **Verdict enregistré** = celui que l'élève a reçu (cas cachés réduits à leur verdict) ; un
   essai garde le verdict de la version vérifiée (`exercise_updated_at`).

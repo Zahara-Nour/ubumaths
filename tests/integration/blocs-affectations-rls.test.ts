@@ -459,4 +459,25 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 			publicAutreProfId
 		]);
 	});
+
+	it('un exercice NON public donné à son nom : lu par l’élève, actif ou archivé, et par lui seul', async () => {
+		const clientProf = await clientFor(prof.email);
+		const nominalId = await creerExercice(clientProf, prof.id, 'zz-privé-nominal', false);
+		for (const eleve of [actif, archive]) {
+			const donne = await clientProf
+				.from('blockly_exercise_assignments')
+				.insert({ exercise_id: nominalId, student_id: eleve.id, assigned_by: prof.id })
+				.select('id');
+			expect(donne.error).toBeNull();
+			expect(donne.data).toHaveLength(1);
+		}
+		for (const eleve of [actif, archive]) {
+			expect(await idsLus(await clientFor(eleve.email), 'blockly_exercises', [nominalId])).toEqual([
+				nominalId
+			]);
+		}
+		expect(
+			await idsLus(await clientFor(horsClasse.email), 'blockly_exercises', [nominalId])
+		).toEqual([]);
+	});
 });

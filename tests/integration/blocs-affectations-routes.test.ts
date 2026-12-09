@@ -195,6 +195,41 @@ async function essaisEnBase(exerciceId: string, eleveId: string) {
 	return data ?? [];
 }
 
+/** Écrit `combien` essais (numéros 1 à `combien`) par le client service ; le dernier réussi. */
+async function ecrireEssais(
+	exerciceId: string,
+	affectationId: string,
+	eleveId: string,
+	combien: number
+) {
+	const lignes = Array.from({ length: combien }, (_, i) => ({
+		exercise_id: exerciceId,
+		assignment_id: affectationId,
+		student_id: eleveId,
+		attempt_number: i + 1,
+		program: DEPART,
+		verdict: {},
+		is_correct: i === combien - 1,
+		exercise_updated_at: new Date().toISOString()
+	}));
+	const { error } = await service.from('blockly_exercise_attempts').insert(lignes);
+	if (error) throw new Error(`essais non écrits : ${error.message}`);
+}
+
+/** Donne un exercice par la route, rend l'identifiant de l'affectation. */
+async function donner(prof: Personne, exerciceId: string, corps: Record<string, unknown>) {
+	const donne = await appeler(donnerRoute, prof, { id: exerciceId, corps });
+	expect(donne.status).toBe(201);
+	return (donne.corps as { affectation: { id: string } }).affectation.id;
+}
+
+/** Crée un exercice non public par la route, rend son identifiant. */
+async function creerPrive(prof: Personne, titre: string) {
+	const cree = await appeler(creerRoute, prof, { corps: exercice(titre, false) });
+	expect(cree.status).toBe(201);
+	return (cree.corps as { exercice: { id: string } }).exercice.id;
+}
+
 // ============================================================================
 // TESTS
 // ============================================================================
@@ -204,6 +239,8 @@ describe('exercices Blocs donnés : routes', () => {
 	let eleve: Personne;
 	let camarade: Personne;
 	let horsClasse: Personne;
+	let eleve2: Personne;
+	let eleve3: Personne;
 	let admin: Personne;
 	let classeId: string;
 	let autreClasseId: string;
@@ -218,12 +255,16 @@ describe('exercices Blocs donnés : routes', () => {
 		eleve = await personne('student');
 		camarade = await personne('student');
 		horsClasse = await personne('student');
+		eleve2 = await personne('student');
+		eleve3 = await personne('student');
 		admin = await personne('admin');
 		classeId = (await TestData.class().withName('zz-blocs-routes').create()).id;
 		autreClasseId = (await TestData.class().withName('zz-blocs-routes-autre').create()).id;
 		await inscrire(classeId, eleve.id as string);
 		await inscrire(classeId, camarade.id as string);
 		await inscrire(autreClasseId, horsClasse.id as string);
+		await inscrire(classeId, eleve2.id as string);
+		await inscrire(autreClasseId, eleve3.id as string);
 
 		const prive = await appeler(creerRoute, prof, { corps: exercice('zz-privé', false) });
 		expect(prive.status).toBe(201);
@@ -334,6 +375,70 @@ describe('exercices Blocs donnés : routes', () => {
 		expect(await essaisEnBase(priveId, eleve.id as string)).toHaveLength(2);
 	});
 
+	it('essais épuisés, « Vérifier » SANS affectation : 409 aussi, rien de plus en base', async () => {
+		const sans = await appeler(verifierRoute, eleve, {
+			id: priveId,
+			corps: { programme: programme(2) }
+		});
+		expect(sans.status).toBe(409);
+		expect(sans.texte).toContain('Tu as utilisé tes 2 essais');
+		expect(await essaisEnBase(priveId, eleve.id as string)).toHaveLength(2);
+	});
+
+	it('sans affectation, sur un exercice donné : l’essai est compté d’office (à son nom d’abord)', async () => {
+		const donneId = await creerPrive(prof, 'zz-d-office');
+		const aLaClasse = await donner(prof, donneId, { classId: classeId, maxAttempts: 5 });
+		const aSonNom = await donner(prof, donneId, { studentId: eleve2.id, maxAttempts: 3 });
+
+		const nominal = await appeler(verifierRoute, eleve2, {
+			id: donneId,
+			corps: { programme: programme(3) }
+		});
+		expect(nominal.status).toBe(200);
+		expect(nominal.corps).toMatchObject({ essai: { numero: 1, max: 3 } });
+		expect((await essaisEnBase(donneId, eleve2.id as string)).map((e) => e.assignment_id)).toEqual([
+			aSonNom
+		]);
+
+		const classe = await appeler(verifierRoute, camarade, {
+			id: donneId,
+			corps: { programme: programme(3) }
+		});
+		expect(classe.status).toBe(200);
+		expect(classe.corps).toMatchObject({ essai: { numero: 1, max: 5 } });
+		expect(
+			(await essaisEnBase(donneId, camarade.id as string)).map((e) => e.assignment_id)
+		).toEqual([aLaClasse]);
+	});
+
+	it('deux « Vérifier » simultanés pour 1 essai : un 200, un 409, un seul essai en base', async () => {
+		const courseId = await creerPrive(prof, 'zz-course');
+		const affectationId = await donner(prof, courseId, { studentId: eleve2.id, maxAttempts: 1 });
+		const corps = { programme: programme(2), affectationId };
+		const reponses = await Promise.all([
+			appeler(verifierRoute, eleve2, { id: courseId, corps }),
+			appeler(verifierRoute, eleve2, { id: courseId, corps })
+		]);
+		expect(reponses.map((r) => r.status).sort()).toEqual([200, 409]);
+		expect(await essaisEnBase(courseId, eleve2.id as string)).toHaveLength(1);
+	});
+
+	it('sans nombre d’essais fixé : plafond caché de 200 (« Tu as utilisé tes 200 essais »)', async () => {
+		const plafondId = await creerPrive(prof, 'zz-plafond');
+		const affectationId = await donner(prof, plafondId, { studentId: eleve3.id });
+		await ecrireEssais(plafondId, affectationId, eleve3.id as string, 199);
+		const corps = { programme: programme(2), affectationId };
+
+		const dernier = await appeler(verifierRoute, eleve3, { id: plafondId, corps });
+		expect(dernier.status).toBe(200);
+		expect(dernier.corps).toMatchObject({ essai: { numero: 200, max: null } });
+
+		const deTrop = await appeler(verifierRoute, eleve3, { id: plafondId, corps });
+		expect(deTrop.status).toBe(409);
+		expect(deTrop.texte).toContain('Tu as utilisé tes 200 essais');
+		expect(await essaisEnBase(plafondId, eleve3.id as string)).toHaveLength(200);
+	});
+
 	it('l’élève d’une autre classe : affectation introuvable (404), exercice non public 404', async () => {
 		const avec = await appeler(verifierRoute, horsClasse, {
 			id: priveId,
@@ -436,6 +541,24 @@ describe('exercices Blocs donnés : routes', () => {
 		expect(parId.get(camarade.id as string)).toMatchObject({ statut: 'pas_commence', essais: 0 });
 		expect(parId.has(horsClasse.id as string)).toBe(false);
 		expect((await appeler(resultatsRoute, eleve, { id: priveId })).status).toBe(403);
+	});
+
+	it('plus de 1 000 essais : résultats et essais faits comptés en base, pas tronqués', async () => {
+		const grosId = await creerPrive(prof, 'zz-gros');
+		const affectationId = await donner(prof, grosId, { studentId: eleve3.id });
+		await ecrireEssais(grosId, affectationId, eleve3.id as string, 1001);
+
+		const resultats = await appeler(resultatsRoute, prof, { id: grosId });
+		expect(resultats.status).toBe(200);
+		expect(resultats.corps).toMatchObject({
+			eleves: [{ eleveId: eleve3.id, statut: 'reussi', essais: 1001 }]
+		});
+
+		const lu = await appeler(essaisRoute, eleve3, { id: grosId });
+		expect(lu.status).toBe(200);
+		expect((lu.corps as { affectations: unknown[] }).affectations).toEqual([
+			{ id: affectationId, dueDate: null, maxAttempts: null, essaisFaits: 1001 }
+		]);
 	});
 
 	// --- 4. Supprimer, retirer -------------------------------------------------

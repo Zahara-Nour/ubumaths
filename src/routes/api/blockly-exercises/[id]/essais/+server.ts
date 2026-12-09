@@ -10,7 +10,11 @@
  */
 import { error } from '@sveltejs/kit';
 
-import { essaisQuerySchema, lireEssais } from '#lib/server/blockly-exercise-assignments.ts';
+import {
+	compterEssais,
+	essaisQuerySchema,
+	lireEssais
+} from '#lib/server/blockly-exercise-assignments.ts';
 import { messageZod } from '#lib/server/blockly-exercises.ts';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
@@ -61,13 +65,22 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	// Le prof lit toutes les affectations : elles ne sont pas « les siennes » d'élève.
 	const siennes = profile.role === 'student' ? (affectations ?? []) : [];
 
+	// Compté en base, par affectation : les essais relus ci-dessus sont bornés (`ESSAIS_LUS_MAX`).
+	const faits = await Promise.all(
+		siennes.map((affectation) => compterEssais(locals.supabase, affectation.id, user.id))
+	);
+	if (faits.some((nombre) => nombre === null)) {
+		logger.error('Comptage des essais Blocs impossible');
+		throw error(500, 'Impossible de charger les essais');
+	}
+
 	return Response.json({
 		essais,
-		affectations: siennes.map((affectation) => ({
+		affectations: siennes.map((affectation, i) => ({
 			id: affectation.id,
 			dueDate: affectation.due_date,
 			maxAttempts: affectation.max_attempts,
-			essaisFaits: essais.filter((essai) => essai.affectationId === affectation.id).length
+			essaisFaits: faits[i] ?? 0
 		}))
 	});
 };

@@ -7,15 +7,20 @@
  * exercice que la personne vient de lire sous sa propre RLS ; un cas caché ne rend que son
  * verdict (`verifierExercice`).
  *
- * Exercice DONNÉ (`affectationId`, élève connecté) : la vérification est un essai, écrit par
- * le client service après la vérification (journal `blockly-playground` § 11, Q2) ; refusée
- * quand les essais sont épuisés. Sans affectation, rien n'est enregistré (Q5).
+ * Exercice DONNÉ à l'élève connecté : la vérification est un essai, écrit par le client
+ * service après la vérification (journal `blockly-playground` § 11, Q2) ; refusée quand les
+ * essais sont épuisés (nombre du prof, sinon plafond caché de 200). Sans `affectationId`,
+ * l'essai est compté d'office sur son affectation, à son nom d'abord, sinon à sa classe
+ * (§ 12) : « Vérifier » ne contourne pas le nombre d'essais. Exercice non donné : rien
+ * d'enregistré (Q5).
  */
 import { error } from '@sveltejs/kit';
 
 import {
 	compterEssais,
 	enregistrerEssai,
+	plafondEssais,
+	trouverAffectation,
 	type AffectationPourEssai
 } from '#lib/server/blockly-exercise-assignments.ts';
 import {
@@ -25,7 +30,7 @@ import {
 	messageZod,
 	verifierSchema
 } from '#lib/server/blockly-exercises.ts';
-import { requireRole } from '#lib/server/middleware/auth.ts';
+import { requireAuth, requireRole } from '#lib/server/middleware/auth.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
@@ -68,30 +73,33 @@ export const POST: RequestHandler = async ({ locals, params, request, getClientA
 
 	// (0) Exercice donné : l'affectation, sous la RLS de l'élève (classe où il est actif, ou à
 	// son nom). Seul un élève fait un essai ; ses essais épuisés, on ne vérifie même pas.
-	let affectation: AffectationPourEssai | null = null;
+	// `affectationId` demandé : élève seulement, affectation à lui. Sinon, un élève connecté
+	// à qui l'exercice est donné fait quand même un essai, sur son affectation.
+	const demandee = corps.data.affectationId;
 	let eleveId: string | null = null;
-	if (corps.data.affectationId !== undefined) {
-		const { user } = await requireRole(locals, 'student');
-		eleveId = user.id;
-		const { data, error: erreurAffectation } = await locals.supabase
-			.from('blockly_exercise_assignments')
-			.select('id, due_date, max_attempts')
-			.eq('id', corps.data.affectationId)
-			.eq('exercise_id', exerciceId)
-			.maybeSingle();
-		if (erreurAffectation) {
-			logger.error('Lecture d’une affectation Blocs impossible :', erreurAffectation);
+	if (demandee !== undefined) {
+		eleveId = (await requireRole(locals, 'student')).user.id;
+	} else if (locals.user) {
+		const { user, profile } = await requireAuth(locals);
+		if (profile.role === 'student') eleveId = user.id;
+	}
+	let affectation: AffectationPourEssai | null = null;
+	if (eleveId !== null) {
+		const trouvee = await trouverAffectation(locals.supabase, exerciceId, eleveId, demandee);
+		if (trouvee.erreur) {
+			logger.error('Lecture d’une affectation Blocs impossible :', trouvee.erreur);
 			throw error(500, 'Impossible de vérifier');
 		}
-		if (!data) throw error(404, 'Affectation introuvable');
-		affectation = data;
-		if (affectation.max_attempts !== null) {
-			const faits = await compterEssais(createServiceRoleClient(), affectation.id, eleveId);
-			if (faits === null) throw error(500, 'Impossible de vérifier');
-			if (faits >= affectation.max_attempts) {
-				throw error(409, messageEpuise(affectation.max_attempts));
-			}
+		if (demandee !== undefined && !trouvee.affectation) {
+			throw error(404, 'Affectation introuvable');
 		}
+		affectation = trouvee.affectation;
+	}
+	if (affectation !== null && eleveId !== null) {
+		const faits = await compterEssais(createServiceRoleClient(), affectation.id, eleveId);
+		if (faits === null) throw error(500, 'Impossible de vérifier');
+		const plafond = plafondEssais(affectation);
+		if (faits >= plafond) throw error(409, messageEpuise(plafond));
 	}
 
 	// (1) L'exercice, sous la RLS de la personne : public, à elle, ou donné à elle. Sinon 404.
@@ -149,6 +157,9 @@ export const POST: RequestHandler = async ({ locals, params, request, getClientA
 		if (ecrit.raison === 'epuise') throw error(409, messageEpuise(ecrit.max));
 		if (ecrit.raison === 'concurrence') {
 			throw error(409, 'Un autre essai vient d’être envoyé : réessaie.');
+		}
+		if (ecrit.raison === 'trop_gros') {
+			throw error(413, 'Ton programme est vérifié, mais il est trop long pour être enregistré.');
 		}
 		logger.error('Essai Blocs non enregistré :', ecrit.cause);
 		throw error(500, 'Ton programme est vérifié, mais l’essai n’a pas pu être enregistré.');

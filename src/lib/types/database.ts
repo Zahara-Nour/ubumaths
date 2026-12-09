@@ -15710,6 +15710,15 @@ export type Database = {
 					updated_count: number;
 				}[];
 			};
+			blockly_exercise_attempt_totals: {
+				Args: { p_exercise_id: string };
+				Returns: {
+					any_correct: boolean;
+					attempts: number;
+					last_attempt_at: string;
+					student_id: string;
+				}[];
+			};
 			buy_avatar: { Args: { p_avatar: string; p_student_id: string }; Returns: Json };
 			buy_mathou_decoration: {
 				Args: { p_decoration: string; p_notion_id: string; p_student_id: string };

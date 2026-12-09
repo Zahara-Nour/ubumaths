@@ -31,6 +31,9 @@ export type LigneAffectation = Database['public']['Tables']['blockly_exercise_as
 /** Ce qu'il faut d'une affectation pour enregistrer un essai. */
 export type AffectationPourEssai = Pick<LigneAffectation, 'id' | 'due_date' | 'max_attempts'>;
 
+/** Une affectation lue pour choisir celle d'un essai (à son nom, ou à sa classe). */
+type AffectationCandidate = AffectationPourEssai & Pick<LigneAffectation, 'student_id'>;
+
 /** Un essai tel que l'élève (ou le prof) le relit. */
 export interface EssaiLu {
 	id: string;
@@ -49,6 +52,7 @@ export type ResultatEssai =
 	| { ok: true; essai: { numero: number; max: number | null; enRetard: boolean } }
 	| { ok: false; raison: 'epuise'; max: number }
 	| { ok: false; raison: 'concurrence' }
+	| { ok: false; raison: 'trop_gros' }
 	| { ok: false; raison: 'panne'; cause: unknown };
 
 export type StatutEleve = 'reussi' | 'pas_encore' | 'pas_commence';
@@ -71,6 +75,12 @@ export interface LigneResultat {
 
 export const ESSAIS_MAX_AFFECTATION = 100;
 
+/**
+ * Plafond caché quand le prof ne fixe pas de nombre d'essais (David, 2026-12-09) : sans lui,
+ * seul le CHECK de 10 000 essais arrêtait un élève, au prix du disque.
+ */
+export const ESSAIS_PLAFOND_CACHE = 200;
+
 /** Essais relus d'un coup (les plus récents d'abord). */
 export const ESSAIS_LUS_MAX = 100;
 
@@ -89,8 +99,17 @@ export const affectationSchema = z
 		maxAttempts: z.number().int().min(1).max(ESSAIS_MAX_AFFECTATION).nullable().optional()
 	})
 	.strict()
-	.refine((corps) => (corps.classId === undefined) !== (corps.studentId === undefined), {
-		message: 'Choisis une classe ou un élève, pas les deux.'
+	.superRefine((corps, contexte) => {
+		const classe = corps.classId !== undefined;
+		const eleve = corps.studentId !== undefined;
+		if (classe && eleve) {
+			contexte.addIssue({
+				code: 'custom',
+				message: 'Choisis une classe ou un élève, pas les deux.'
+			});
+		} else if (!classe && !eleve) {
+			contexte.addIssue({ code: 'custom', message: 'Choisis une classe ou un élève.' });
+		}
 	});
 
 export type AffectationSaisie = z.infer<typeof affectationSchema>;
@@ -100,6 +119,38 @@ export const essaisQuerySchema = z.object({ eleve: z.uuid().optional() });
 // ============================================================================
 // FUNCTIONS
 // ============================================================================
+
+/** Le nombre d'essais permis sur une affectation : celui du prof, sinon le plafond caché. */
+export function plafondEssais(affectation: Pick<LigneAffectation, 'max_attempts'>): number {
+	return affectation.max_attempts ?? ESSAIS_PLAFOND_CACHE;
+}
+
+/**
+ * L'affectation de l'élève sur un exercice, lue sous SA RLS (à son nom, ou à une classe où il
+ * est actif) : celle demandée (`affectationId`), sinon celle à son nom, sinon la plus ancienne
+ * de ses classes (David, 2026-12-09). `null` : l'exercice ne lui est pas donné.
+ *
+ * À n'appeler qu'avec le client d'un ÉLÈVE : la RLS du prof lui rend toutes les affectations.
+ */
+export async function trouverAffectation(
+	client: Client,
+	exerciceId: string,
+	eleveId: string,
+	affectationId?: string
+): Promise<{ affectation: AffectationCandidate | null; erreur: unknown }> {
+	let requete = client
+		.from('blockly_exercise_assignments')
+		.select('id, due_date, max_attempts, student_id')
+		.eq('exercise_id', exerciceId);
+	if (affectationId !== undefined) requete = requete.eq('id', affectationId);
+	const { data, error: erreur } = await requete
+		.order('created_at', { ascending: true })
+		.order('id', { ascending: true });
+	if (erreur) return { affectation: null, erreur };
+	const lignes = data ?? [];
+	const affectation = lignes.find((ligne) => ligne.student_id === eleveId) ?? lignes[0] ?? null;
+	return { affectation, erreur: null };
+}
 
 /**
  * Enregistre un essai par le client SERVICE, sur une affectation que la RLS de l'élève vient
@@ -122,9 +173,8 @@ export async function enregistrerEssai(
 	const { exerciceId, affectation, eleveId } = entree;
 	const dejaFaits = await compterEssais(service, affectation.id, eleveId);
 	if (dejaFaits === null) return { ok: false, raison: 'panne', cause: 'comptage impossible' };
-	if (affectation.max_attempts !== null && dejaFaits >= affectation.max_attempts) {
-		return { ok: false, raison: 'epuise', max: affectation.max_attempts };
-	}
+	const plafond = plafondEssais(affectation);
+	if (dejaFaits >= plafond) return { ok: false, raison: 'epuise', max: plafond };
 
 	const maintenant = entree.maintenant ?? new Date();
 	const enRetard =
@@ -143,6 +193,8 @@ export async function enregistrerEssai(
 	});
 	if (erreur) {
 		if (erreur.code === '23505') return { ok: false, raison: 'concurrence' };
+		// CHECK de la table (verdict trop lourd, numéro hors bornes) : l'essai, pas la base.
+		if (erreur.code === '23514') return { ok: false, raison: 'trop_gros' };
 		return { ok: false, raison: 'panne', cause: erreur };
 	}
 	return { ok: true, essai: { numero, max: affectation.max_attempts, enRetard } };
@@ -198,12 +250,12 @@ export async function lireEssais(
 }
 
 /**
- * Statut d'un élève sur un exercice : « Réussi » acquis pour de bon dès un essai réussi
- * (Q4), « Pas encore » s'il a essayé, « Pas commencé » sinon.
+ * Statut d'un élève sur un exercice, d'après ses totaux d'essais : « Réussi » acquis pour de
+ * bon dès un essai réussi (Q4), « Pas encore » s'il a essayé, « Pas commencé » sinon.
  */
-export function statutEleve(essais: readonly { reussi: boolean }[]): StatutEleve {
-	if (essais.some((essai) => essai.reussi)) return 'reussi';
-	return essais.length > 0 ? 'pas_encore' : 'pas_commence';
+export function statutEleve(total: { essais: number; reussi: boolean } | undefined): StatutEleve {
+	if (total === undefined || total.essais === 0) return 'pas_commence';
+	return total.reussi ? 'reussi' : 'pas_encore';
 }
 
 /**
@@ -248,17 +300,20 @@ export async function lireResultats(
 		}
 	}
 
-	const essais = await client
-		.from('blockly_exercise_attempts')
-		.select('student_id, is_correct, created_at')
-		.eq('exercise_id', exerciceId);
-	if (essais.error) return { lignes: [], erreur: essais.error };
-	const essaisParEleve = new Map<string, { reussi: boolean; le: string }[]>();
-	for (const essai of essais.data ?? []) {
-		ajouter(essai.student_id);
-		const liste = essaisParEleve.get(essai.student_id) ?? [];
-		liste.push({ reussi: essai.is_correct, le: essai.created_at });
-		essaisParEleve.set(essai.student_id, liste);
+	// Totaux agrégés en base, une ligne par élève : relire les essais un à un serait coupé à
+	// 1 000 lignes par PostgREST (`max_rows`).
+	const totaux = await client.rpc('blockly_exercise_attempt_totals', {
+		p_exercise_id: exerciceId
+	});
+	if (totaux.error) return { lignes: [], erreur: totaux.error };
+	const totalParEleve = new Map<string, { essais: number; reussi: boolean; dernier: string }>();
+	for (const total of totaux.data ?? []) {
+		ajouter(total.student_id);
+		totalParEleve.set(total.student_id, {
+			essais: total.attempts,
+			reussi: total.any_correct,
+			dernier: total.last_attempt_at
+		});
 	}
 
 	const eleveIds = [...classesParEleve.keys()];
@@ -271,19 +326,16 @@ export async function lireResultats(
 	const profilParId = new Map((profils.data ?? []).map((profil) => [profil.id, profil]));
 
 	const lignes = eleveIds.map((eleveId): LigneResultat => {
-		const siens = essaisParEleve.get(eleveId) ?? [];
+		const total = totalParEleve.get(eleveId);
 		const profil = profilParId.get(eleveId);
 		return {
 			eleveId,
 			prenom: profil?.firstname ?? '',
 			nom: profil?.lastname ?? '',
 			classes: [...(classesParEleve.get(eleveId) ?? [])].sort(),
-			statut: statutEleve(siens),
-			essais: siens.length,
-			dernierEssai: siens.reduce<string | null>(
-				(dernier, essai) => (dernier === null || essai.le > dernier ? essai.le : dernier),
-				null
-			)
+			statut: statutEleve(total),
+			essais: total?.essais ?? 0,
+			dernierEssai: total?.dernier ?? null
 		};
 	});
 	lignes.sort(

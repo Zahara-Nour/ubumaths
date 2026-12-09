@@ -837,6 +837,9 @@ Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Dé
 - L'élève lit l'exercice **non public** qu'on lui a donné (policy `select_assigned`, prédicat
   SECURITY DEFINER `is_blockly_exercise_assigned_to_me` : un sous-select direct bouclait avec la
   policy d'écriture des affectations) ; jamais sa solution.
+- `blockly_exercise_attempt_totals(exercise_id)` (SECURITY INVOKER, migration `20261209195740`) :
+  par élève, nombre d'essais, au moins un réussi, date du dernier, sous la RLS de l'appelant
+  (tableau des résultats du prof : relire les essais un à un était coupé à 1 000 lignes).
 - **Suppressions** : un exercice donné, ou qui a des essais, ne se supprime pas (clés NO ACTION) ;
   retirer une affectation garde les essais (`assignment_id` à NULL).
 
