@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR de la barre latérale ouverte._
+_Mis à jour le 2026-12-09, après #3806._
 
-- **État** : #3800 mergée (icône « ? ») ; barre latérale triée et en groupes sur `feat/barre-laterale-tri` (PR ouverte) · **Prochaine action** : merge à la CI verte ; puis chantier `constructions-publiques` (constructions publiées lisibles sans compte, entrée « Constructions » dans les outils) · **En attente de David** : ligne sous la topbar ; bouton Connexion rouge ; lien « Upsilon » depuis la page Calculatrice (proposé) · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-barre-laterale` / `feat/barre-laterale-tri`
+- **État** : #3800 (icône « ? ») et #3806 (barre latérale triée en groupes) mergées, pas en prod · **Prochaine action** : rien dans ce chantier tant que David ne tranche pas les points en attente ; l'entrée « Constructions » viendra du chantier `constructions-publiques` (phase 0 validée) · **En attente de David** : ligne sous la topbar (ombre à retirer ?) ; bouton Connexion rouge (contour avec la couleur d'accent ?) ; lien « Upsilon » depuis la page Calculatrice · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré au merge)
 
 ## Historique
 
