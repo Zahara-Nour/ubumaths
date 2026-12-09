@@ -1,0 +1,292 @@
+/**
+ * Page « Blocs » dans Blockly : chaque bloc de la boîte à outils est exécuté par le moteur
+ * (ADR 0039), ce que Blockly enregistre est lu par `executerProgramme`, et l'aperçu Python
+ * numérote les listes comme Python (à partir de 0).
+ */
+import * as Blockly from 'blockly';
+import 'blockly/blocks';
+import * as BlocklyFr from 'blockly/msg/fr';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+
+import { definirBlocsCalcul, francaiserBlocsCalcul } from '../../calcul/blocs';
+import { definirBlocsTortue } from '../../tortue/blocs';
+import { apercuPython, definirBlocsProgramme } from '../blocs';
+import { BLOCS_PROGRAMME, executerProgramme } from '../interpreteur';
+import { PROGRAMME_TOOLBOX } from '../toolbox';
+
+// =============================================================================
+// Outils
+// =============================================================================
+
+interface EntreeBoite {
+	kind: string;
+	type?: string;
+	custom?: string;
+	contents?: readonly EntreeBoite[];
+	inputs?: Record<string, { block?: EntreeBoite; shadow?: EntreeBoite }>;
+}
+
+/** Types de blocs d'une boîte à outils, blocs posés dans les entrées compris. */
+function typesDe(entrees: readonly EntreeBoite[]): string[] {
+	const types: string[] = [];
+	const bloc = (b: EntreeBoite): void => {
+		if (b.type) types.push(b.type);
+		for (const entree of Object.values(b.inputs ?? {})) {
+			if (entree.block) bloc(entree.block);
+			if (entree.shadow) bloc(entree.shadow);
+		}
+	};
+	for (const entree of entrees) {
+		if (entree.contents) types.push(...typesDe(entree.contents));
+		else bloc(entree);
+	}
+	return types;
+}
+
+/** Blocs de la catégorie dynamique des variables de Blockly (« Créer une variable… »). */
+const BLOCS_VARIABLES = ['variables_set', 'math_change', 'variables_get'];
+
+let espace: Blockly.Workspace | null = null;
+
+/** État d'espace de travail → Blockly → état enregistré par Blockly (ce que la page exécute). */
+function charger(etat: object): Blockly.Workspace {
+	espace = new Blockly.Workspace();
+	Blockly.serialization.workspaces.load(etat, espace);
+	return espace;
+}
+
+const n = (NUM: number) => ({ shadow: { type: 'math_number', fields: { NUM } } });
+const t = (TEXT: string) => ({ shadow: { type: 'text', fields: { TEXT } } });
+const lire = (id: string) => ({ block: { type: 'variables_get', fields: { VAR: { id } } } });
+
+/**
+ * l ← [] ; pour i de 1 à 3 : ajouter i × i à l ; afficher l ; afficher élément n° 2 de l ;
+ * afficher joindre(« n = », longueur de l)
+ */
+const PROGRAMME_LISTES = {
+	variables: [
+		{ name: 'l', id: 'vl' },
+		{ name: 'i', id: 'vi' }
+	],
+	blocks: {
+		blocks: [
+			{
+				type: 'variables_set',
+				x: 0,
+				y: 0,
+				fields: { VAR: { id: 'vl' } },
+				inputs: { VALUE: { block: { type: 'lists_create_with', extraState: { itemCount: 0 } } } },
+				next: {
+					block: {
+						type: 'controls_for',
+						fields: { VAR: { id: 'vi' } },
+						inputs: {
+							FROM: n(1),
+							TO: n(3),
+							BY: n(1),
+							DO: {
+								block: {
+									type: 'liste_ajouter',
+									inputs: {
+										ELEMENT: {
+											block: {
+												type: 'math_arithmetic',
+												fields: { OP: 'MULTIPLY' },
+												inputs: { A: lire('vi'), B: lire('vi') }
+											}
+										},
+										LISTE: lire('vl')
+									}
+								}
+							}
+						},
+						next: {
+							block: {
+								type: 'text_print',
+								inputs: { TEXT: lire('vl') },
+								next: {
+									block: {
+										type: 'text_print',
+										inputs: {
+											TEXT: {
+												block: { type: 'liste_element', inputs: { RANG: n(2), LISTE: lire('vl') } }
+											}
+										},
+										next: {
+											block: {
+												type: 'text_print',
+												inputs: {
+													TEXT: {
+														block: {
+															type: 'text_join',
+															extraState: { itemCount: 2 },
+															inputs: {
+																ADD0: t('n = '),
+																ADD1: {
+																	block: { type: 'lists_length', inputs: { VALUE: lire('vl') } }
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		]
+	}
+};
+
+beforeAll(() => {
+	Blockly.setLocale(
+		Object.fromEntries(
+			Object.entries(BlocklyFr).filter(
+				(entree): entree is [string, string] => typeof entree[1] === 'string'
+			)
+		)
+	);
+	francaiserBlocsCalcul();
+	definirBlocsCalcul();
+	definirBlocsTortue();
+	definirBlocsProgramme();
+});
+
+afterEach(() => {
+	espace?.dispose();
+	espace = null;
+});
+
+// =============================================================================
+// Tests
+// =============================================================================
+
+describe('boîte à outils de la page « Blocs »', () => {
+	it('ne propose que des blocs que le moteur exécute (ADR 0039)', () => {
+		const types = [
+			...typesDe(PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[]),
+			...BLOCS_VARIABLES
+		];
+		expect(types.filter((type) => !BLOCS_PROGRAMME.has(type))).toEqual([]);
+	});
+
+	it('chaque bloc proposé est défini dans Blockly', () => {
+		const types = typesDe(PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[]);
+		expect(types.filter((type) => !Blockly.Blocks[type])).toEqual([]);
+	});
+
+	it('propose la catégorie dynamique des variables', () => {
+		const custom = (PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[]).map((c) => c.custom);
+		expect(custom).toContain('VARIABLE');
+	});
+});
+
+describe('programme enregistré par Blockly', () => {
+	it('nominal : listes numérotées à partir de 1, « joindre » écrit le nombre', () => {
+		const etat = Blockly.serialization.workspaces.save(charger(PROGRAMME_LISTES));
+		const resultat = executerProgramme(etat);
+		expect(resultat.ok).toBe(true);
+		expect(resultat.sorties).toEqual(['[1 ; 4 ; 9]', '4', 'n = 3']);
+		expect(resultat.utiliseTortue).toBe(false);
+	});
+
+	it('« si … sinon » de la boîte à outils garde son « sinon » une fois enregistré', () => {
+		const etat = Blockly.serialization.workspaces.save(
+			charger({
+				blocks: {
+					blocks: [
+						{
+							type: 'controls_if',
+							extraState: { hasElse: true },
+							inputs: {
+								IF0: { block: { type: 'logic_boolean', fields: { BOOL: 'FALSE' } } },
+								DO0: { block: { type: 'text_print', inputs: { TEXT: t('oui') } } },
+								ELSE: { block: { type: 'text_print', inputs: { TEXT: t('non') } } }
+							}
+						}
+					]
+				}
+			})
+		);
+		expect(executerProgramme(etat).sorties).toEqual(['non']);
+	});
+});
+
+describe('aperçu Python', () => {
+	it('listes : rang 2 → indice 1, append, len, sans déclaration « = None »', () => {
+		const python = apercuPython(charger(PROGRAMME_LISTES));
+		expect(python).toContain('l = []');
+		expect(python).toContain('for i in range(1, 4):');
+		expect(python).toContain('l.append(i * i)');
+		expect(python).toContain('print(l[1])');
+		expect(python).toContain('len(l)');
+		expect(python).not.toMatch(/= None/);
+	});
+
+	it('« ajouter 1 à x » s’écrit x = x + 1', () => {
+		const python = apercuPython(
+			charger({
+				variables: [{ name: 'x', id: 'vx' }],
+				blocks: {
+					blocks: [
+						{
+							type: 'variables_set',
+							fields: { VAR: { id: 'vx' } },
+							inputs: { VALUE: n(0) },
+							next: {
+								block: {
+									type: 'math_change',
+									fields: { VAR: { id: 'vx' } },
+									inputs: { DELTA: n(1) }
+								}
+							}
+						}
+					]
+				}
+			})
+		);
+		expect(python).toBe('x = 0\nx = x + 1');
+	});
+
+	it('nom accentué gardé tel quel (Python 3 l’accepte)', () => {
+		const python = apercuPython(
+			charger({
+				variables: [{ name: 'carrés', id: 'vc' }],
+				blocks: {
+					blocks: [
+						{ type: 'variables_set', fields: { VAR: { id: 'vc' } }, inputs: { VALUE: n(4) } }
+					]
+				}
+			})
+		);
+		expect(python).toBe('carrés = 4');
+	});
+
+	it('rang calculé : « - 1 » ajouté', () => {
+		const python = apercuPython(
+			charger({
+				variables: [
+					{ name: 'l', id: 'vl' },
+					{ name: 'k', id: 'vk' }
+				],
+				blocks: {
+					blocks: [
+						{
+							type: 'text_print',
+							inputs: {
+								TEXT: {
+									block: { type: 'liste_element', inputs: { RANG: lire('vk'), LISTE: lire('vl') } }
+								}
+							}
+						}
+					]
+				}
+			})
+		);
+		expect(python).toContain('print(l[k - 1])');
+	});
+});

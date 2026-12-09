@@ -73,6 +73,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 		priority: 0.5,
 		changefreq: 'monthly'
 	},
+	{ path: '/blocs', title: 'Blocs', priority: 0.7, changefreq: 'monthly' },
 	{ path: '/tortue', title: 'La Tortue', priority: 0.7, changefreq: 'monthly' },
 	{
 		path: '/programmes-de-calcul',

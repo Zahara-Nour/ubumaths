@@ -37,6 +37,10 @@
 	} from '#lib/shared/blockly/index.ts';
 	import { definirBlocsTortue } from '#lib/shared/blockly/tortue/index.ts';
 	import { definirBlocsCalcul, francaiserBlocsCalcul } from '#lib/shared/blockly/calcul/blocs.ts';
+	import {
+		definirBlocsProgramme,
+		francaiserBlocsProgramme
+	} from '#lib/shared/blockly/programme/blocs.ts';
 
 	// =============================================================================
 	// Types
@@ -133,10 +137,13 @@
 			// Textes des blocs génériques des programmes de calcul (« mettre x à », « reste de… ») :
 			// réglage global de Blockly, donc aussi pour la tortue (qui n'a pas ces blocs)
 			francaiserBlocsCalcul();
+			// « pour i allant de… », « joindre » (blocs de la page « Blocs » seulement)
+			francaiserBlocsProgramme();
 
-			// Blocs tortue et de calcul (définis une seule fois), avant l'injection
+			// Blocs tortue, de calcul et de la page « Blocs » (définis une seule fois), avant l'injection
 			definirBlocsTortue();
 			definirBlocsCalcul();
+			definirBlocsProgramme();
 
 			// Inject Blockly into the container
 			workspace = Blockly.inject(containerRef, options);
