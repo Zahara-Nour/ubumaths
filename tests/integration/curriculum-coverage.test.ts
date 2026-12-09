@@ -9,8 +9,8 @@
  *
  * Core behaviour: AUTO coverage is materialized from the resources cited in the
  * session text and homework (reconcileCoverage). Les anciennes « activités »
- * (table `journal_entry_activities`, routes supprimées en PR 6) ne comptent plus :
- * seules leurs contraintes CHECK/RLS en base restent testées. Depuis la PR 3 du chantier
+ * (routes supprimées en PR 6, table `journal_entry_activities` supprimée le
+ * 2026-12-09) n'existent plus. Depuis la PR 3 du chantier
  * `cahier-de-texte` (2026-12-08), la couche MANUELLE vient des pastilles
  * `[[point:…]]` du texte : plus de case cochée.
  *
@@ -1066,30 +1066,11 @@ describe('RLS & constraints', () => {
 		expect(error?.code).toBe('42501');
 	});
 
-	it('rejects an activity with an inconsistent kind shape (CHECK)', async () => {
+	// Table des anciennes activités supprimée (2026-12-09, après la PR 6)
+	it('la table des anciennes activités n’existe plus', async () => {
 		expect.assertions(1);
-		const ctx = await setup();
-		// kind='exercise' but no exercise_id → kind_shape CHECK violation
-		const { error } = await service
-			.from('journal_entry_activities' as never)
-			.insert({ entry_id: ctx.entryId, kind: 'exercise', exercise_id: null } as never);
-		expect(error?.code).toBe('23514');
-	});
-
-	// PR 6, N3 : la table des anciennes activités reste en base, mais plus rien ne la lit.
-	it('une ligne de l’ancienne table des activités n’apporte aucun point', async () => {
-		expect.assertions(2);
-		const ctx = await setup();
-		const point = await svcNewPoint(await makeNotion(), 'P-ancienne-activite');
-		const exercise = await makeTaggedExercise(ctx.teacher.id, [point]);
-
-		const { error } = await service
-			.from('journal_entry_activities' as never)
-			.insert({ entry_id: ctx.entryId, kind: 'exercise', exercise_id: exercise } as never);
-		expect(error).toBeNull();
-
-		await reconcileCoverage(service, ctx.entryId);
-		expect((await coverageMap(ctx)).size).toBe(0);
+		const { error } = await service.from('journal_entry_activities' as never).select('id');
+		expect(error?.code).toBe('PGRST205');
 	});
 
 	it('rejects an invalid coverage source (CHECK)', async () => {
@@ -1177,15 +1158,6 @@ describe('Questions citées dans le contenu', () => {
 		const ctx = await setup();
 		await writeLesson(ctx, `<p>[[question:${crypto.randomUUID()}|Fantôme]]</p>`);
 		expect((await coverageMap(ctx)).size).toBe(0);
-	});
-
-	it('refuse kind=question sans modèle, au niveau de la base (CHECK)', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const { error } = await service
-			.from('journal_entry_activities' as never)
-			.insert({ entry_id: ctx.entryId, kind: 'question', question_template_id: null } as never);
-		expect(error?.code).toBe('23514');
 	});
 });
 
@@ -1376,30 +1348,6 @@ describe('Séries citées dans le contenu', () => {
 			await reconcileCoverage(prof, ctx.entryId);
 			expect((await coverageMap(ctx)).size).toBe(0);
 		});
-
-		it('un élève ne peut pas noter une série dans une séance (RLS 42501)', async () => {
-			expect.assertions(1);
-			const ctx = await setup();
-			const template = await makeTaggedTemplate([]);
-			const series = await makeSeries(ctx.teacher.id, [template.id]);
-			const student = await TestData.profile().withRole('student').create();
-			const client = (await createAuthenticatedClient(
-				student.email
-			)) as unknown as SupabaseClient<Database>;
-			const { error } = await client
-				.from('journal_entry_activities' as never)
-				.insert({ entry_id: ctx.entryId, kind: 'series', series_id: series } as never);
-			expect(error?.code).toBe('42501');
-		});
-	});
-
-	it('refuse kind=series sans série, en base (CHECK)', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const { error } = await service
-			.from('journal_entry_activities' as never)
-			.insert({ entry_id: ctx.entryId, kind: 'series' } as never);
-		expect(error?.code).toBe('23514');
 	});
 });
 

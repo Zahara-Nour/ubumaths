@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-235 tables · 24 vues · 375 fonctions. Colonne suivie de `?` : peut être nulle.
+234 tables · 24 vues · 375 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (27)
 
@@ -330,7 +330,7 @@ Liens : `created_by` → `profiles` · `notion_node_id` → `classification_node
 
 Liens : `exercise_id` → `exercises` · `student_id` → `profiles`
 
-## Chapitres et cahier de texte (17)
+## Chapitres et cahier de texte (16)
 
 ### `chapter_checklist_items`
 
@@ -409,12 +409,6 @@ Liens : `class_id` → `classes`
 `access_count` · `class_id` · `created_at` · `created_by?` · `expires_at?` · `id` · `is_active` · `last_accessed_at?` · `token`
 
 Liens : `class_id` → `classes` · `created_by` → `profiles`
-
-### `journal_entry_activities`
-
-`chapter_id?` · `created_at` · `display_order` · `entry_id` · `evaluation_id?` · `exercise_id?` · `id` · `kind` · `label?` · `question_template_id?` · `series_id?` · `textbook_ref?`
-
-Liens : `chapter_id` → `class_chapters` · `entry_id` → `class_journal_entries` · `evaluation_id` → `evaluations` · `exercise_id` → `exercises` · `question_template_id` → `question_templates` · `series_id` → `series`
 
 ### `journal_entry_homework`
 

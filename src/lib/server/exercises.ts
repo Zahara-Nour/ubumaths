@@ -525,18 +525,6 @@ export async function updateExercise(
 export const EXERCISE_NOT_DELETED = 'Exercise not deleted';
 
 /**
- * Refus de `deleteExercise` : des séances du cahier de texte citent l'exercice
- * (L113, ON DELETE NO ACTION). Le cahier garde la trace de ce qui a été fait :
- * le prof retire d'abord l'exercice de ces séances. `sessions` est null quand
- * le compte n'a pas pu être lu.
- */
-export class ExerciseCitedError extends Error {
-	constructor(readonly sessions: number | null) {
-		super('Exercise cited by journal entries');
-	}
-}
-
-/**
  * Refus de `deleteExercise` : une version prête d'une fiche publiée cite
  * l'exercice (L144, VF014). `worksheetTitles` : les fiches de l'auteur de
  * l'exercice que l'appelant peut lire (vide si aucune).
@@ -561,9 +549,6 @@ export function exerciseInWorksheetMessage(titles: string[]): string {
 				: `de versions prêtes des fiches ${titles.map((t) => `« ${t} »`).join(', ')}`;
 	return `Cet exercice fait partie ${where} : il ne peut plus être supprimé.`;
 }
-
-/** Violation de clé étrangère (Postgres) : une autre ligne cite celle-ci */
-const FOREIGN_KEY_VIOLATION = '23503';
 
 /** Refus de la base : exercice cité par une version prête (L144) */
 const CITED_BY_READY_VERSION = 'VF014';
@@ -626,14 +611,6 @@ export async function deleteExercise(
 		return {
 			error: new ExerciseInWorksheetError(await citingWorksheetTitles(supabase, error.details))
 		};
-	}
-
-	if (error?.code === FOREIGN_KEY_VIOLATION) {
-		const { count } = await supabase
-			.from('journal_entry_activities')
-			.select('id', { count: 'exact', head: true })
-			.eq('exercise_id', id);
-		return { error: new ExerciseCitedError(typeof count === 'number' ? count : null) };
 	}
 
 	if (error) {

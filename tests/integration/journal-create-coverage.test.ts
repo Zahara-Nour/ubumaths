@@ -272,11 +272,6 @@ describe('Séance neuve — ancien champ `pendingActivities`', () => {
 		});
 		expect(entryId).toBeTruthy();
 
-		const { data: acts } = await service
-			.from('journal_entry_activities')
-			.select('id')
-			.eq('entry_id', entryId!);
-		expect(acts).toEqual([]);
 		// Et la question n'apporte aucun point : seule une citation dans le texte compte.
 		expect((await coverageOf(entryId!)).size).toBe(0);
 	});

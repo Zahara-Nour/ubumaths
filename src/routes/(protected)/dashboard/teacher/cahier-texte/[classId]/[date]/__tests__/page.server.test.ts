@@ -203,17 +203,11 @@ describe('cahier de texte — programme travaillé (C5, B2)', () => {
 });
 
 describe('cahier de texte — menus « Activités » retirés (PR 6)', () => {
-	it('ne lit ni les anciennes activités, ni les listes d’exercices, de séries et de contrôles', async () => {
+	it('ne lit pas les listes d’exercices, de séries et de contrôles', async () => {
 		const { result, fake } = await loadWith('5', [], {
 			series: [{ id: 's1', title: 'Fractions', grade: '5' }]
 		});
-		for (const table of [
-			'journal_entry_activities',
-			'exercises',
-			'evaluations',
-			'question_templates',
-			'series'
-		]) {
+		for (const table of ['exercises', 'evaluations', 'question_templates', 'series']) {
 			expect(fake.on(table)).toHaveLength(0);
 		}
 		for (const key of [

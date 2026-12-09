@@ -394,8 +394,7 @@ _Vérifié le 2026-12-08._
   Une section de chapitre se masque (`chapter_sections.hidden`, chapitre seulement) :
   `section_masquee_propage` masque et dépublie son contenu, ou le réaffiche non publié ; un lien
   qui naît dans une section masquée naît masqué (migration `20261016103600`).
-- `class_journal_entries` → `journal_entry_activities` (anciennes activités : plus lue ni écrite
-  depuis la PR 6 du chantier `cahier-de-texte`, à supprimer après sa mise en prod), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
+- `class_journal_entries` → `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
   `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_homework` et
   `journal_entry_points` des séances **publiées et passées** de ses classes **actives**, comme la
   séance elle-même ; `journal_entry_points` sert au « Vu en classe » du travail libre (migration
@@ -422,8 +421,7 @@ Accès : le professeur gère tout. L'élève lit un contenu si le chapitre est v
 dans la classe (`is_class_student`) et si le contenu est publié. `chapter_worksheets` exige en plus
 `student_has_worksheet_access` : retirer l'une des deux gardes rouvrirait un canal de distribution
 parallèle. L'élève lit les séances publiées et passées des classes dont il est membre **actif**, avec leurs
-devoirs et leur couverture (`journal_entry_points`, `20261130202122`) ; les anciennes activités d'une séance
-(`journal_entry_activities`) sont réservées au professeur.
+devoirs et leur couverture (`journal_entry_points`, `20261130202122`).
 
 **Lecture par lien, sans compte** : le cahier (`class_journal_share_tokens`) et le cours
 (`class_course_share_tokens`, [ADR 0025](../adr/0025-cours-lisible-par-lien-sans-compte.md)) ont
@@ -1150,9 +1148,6 @@ _Vérifié le 2026-12-08._
   tagué par un modèle l'est aussi (`question_template_points` en RESTRICT, `20260829100000`).
   Exercices, automatismes et drapeaux anti-triche suivent en CASCADE ; une Bête de la Descente
   garde sa ligne (SET NULL).
-- **Supprimer un exercice cité par une séance du cahier de texte est REFUSÉ**
-  (`journal_entry_activities.exercise_id` en NO ACTION, code `23503`, L113) : `deleteExercise` rend
-  `ExerciseCitedError`, et la page dit au prof combien de séances le citent.
 - **Deux générations de seeds du programme.** Les anciens (`20260621160000_seed_curriculum_6e`,
   `20260830090000_seed_curriculum_1re_spe`… : thème → objectif → point) ne laissent plus rien :
   `20261022080000_suppression_ancien_programme` efface leurs tables et leurs points (C5, étape 4).
