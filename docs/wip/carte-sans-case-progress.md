@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, à l'ouverture de la PR._
+_Mis à jour le 2026-12-09, après #3819._
 
-- **État** : règle codée, testée, revue (`code-reviewer`, findings traités) ; 11 modèles publiés complétés d'une consigne (migration `20261209210259_questions_carte_sans_case_contenu.sql`, test d'intégration vert) ; rendu vu à l'écran (« En classe », Chromium).
-- **Prochaine action** : CI → merge ; puis `db:migrate` de la migration de contenu (laissé à David, cf. ci-dessous) ; `deploy:prod` pour le code (sur demande de David).
-- **En attente de David** : go pour `db:migrate` (migration de contenu seule, sans changement d'accès).
-- **Pièges en cours** : 5 tests de saisie lents rouges sous charge (tous lancés ensemble), verts seuls.
-- **Worktree / branche** : `../ubumaths-wt-carte-sans-case` · `fix/carte-sans-case`.
+- **État** : #3819 mergée (règle du recto sans saisie + consigne ajoutée à 11 modèles publiés). Worktree retiré.
+- **Prochaine action** : `pnpm db:migrate` de `20261209210259_questions_carte_sans_case_contenu.sql` (contenu seul, aucun accès modifié), après `migration list --linked` ; puis `deploy:prod` pour le code (sur demande de David).
+- **En attente de David** : go pour `db:migrate` et pour la mise en prod.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun (chantier à archiver après la mise en prod).
 
 ## Demande (David, 2026-12-09)
 
