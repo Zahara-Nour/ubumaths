@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 1a ouverte (moteur)._
+_Mis à jour le 2026-12-09, après #3802 (moteur) ; PR 1b (page « Blocs ») en cours._
 
-- **État** : phase 0 tranchée (§ 3) ; PR 1a = moteur `programme/interpreteur.ts` + tests (50), revue opus faite et corrigée (§ 4) · **Prochaine action** : merger la PR 1a dès la CI verte, puis PR 1b = page « Blocs » (définir `liste_ajouter` / `liste_element` + générateurs Python, boîte à outils, éditeur, console, tortue, aperçu Python, sauvegarde navigateur, entrée « Blocs » de la barre latérale) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc ajouté à la boîte à outils doit exister dans l'interpréteur ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : `ubumaths-wt-blockly-playground` · `feat/blockly-playground`
+- **État** : PR 1a #3802 mergée (moteur). PR 1b sur `feat/blockly-page` : page `/blocs`, blocs de listes, boîte à outils, console, tortue, aperçu Python, programme gardé dans le navigateur, entrée « Blocs » du menu (§ 5) · **Prochaine action** : revue `code-reviewer` (Sonnet) lancée sur le commit du code, résultat pas encore lu à l'écriture de ce bloc — si la session a été vidée, la relancer (`git diff origin/main...HEAD`), corriger, puis ouvrir la PR 1b (rien n'est poussé), la merger CI verte ; puis étape 2 (exercices Blocks) = phase 0 à poser à David · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : `ubumaths-wt-blockly-playground-page` · `feat/blockly-page`
 
 ---
 
@@ -109,3 +109,29 @@ Doc : [blockly.md](../systeme/blockly.md).
   « trop grand » ; `0 ^ (−1)` = division par zéro ; « longueur de » accepte texte et liste (testé).
 - Vérifications : tests blockly 408 verts, ubumark + questions 17 240 verts, `check:incremental`
   0 erreur, `types:cliquet` tenu, `lint:fast` propre.
+- **Mergée** le 2026-12-09 (#3802).
+
+## 5. PR 1b — page « Blocs » (2026-12-09, branche `feat/blockly-page`)
+
+- Page `/blocs` (`BlocsBacASable.svelte`), entrée « Blocs » du menu (icône `Puzzle`) et du
+  sitemap. Boîte à outils `programme/toolbox.ts` (Afficher, Calcul, Variables, Conditions,
+  Boucles, Texte, Listes, Tortue), garde : chaque bloc est dans `BLOCS_PROGRAMME` (exporté par
+  le moteur) et défini dans Blockly.
+- `programme/blocs.ts` : `liste_ajouter` (« ajouter … à la fin de la liste … »), `liste_element`
+  (« élément n° … de … ») et leur Python (`l.append(x)`, `l[k - 1]`, rang écrit en chiffres
+  converti) ; `math_change` → `x = x + 1` (Blockly écrivait `isinstance`) ; textes « pour i
+  allant de … à … par pas de … » et « joindre » ; `apercuPython` retire les `x = None` et
+  décode les noms accentués (`carr_C3_A9s` → `carrés`).
+- Zone de dessin et « Tout de suite » seulement si le programme a un bloc tortue ; erreur : message
+  sous la console, bloc surligné ; dernier programme dans `localStorage`
+  (`chiphre:blocs:programme`).
+- `imageAnimation` ne lit plus que `segments`, `tortue`, `etapes` (le moteur de la page rend le
+  même tracé).
+- Vu à l'écran (`pnpm voir` ordi et iPhone en Chromium, puis Chrome : programme gardé remis en
+  place, console `[1 ; 4 ; 9 ; 16 ; 25]`, tracé, aperçu Python). Correction après coup : titre
+  « Console » trop gros (`h2` du site) → libellé simple.
+- Vérifications : tests blockly / navigation / SEO verts, page (navigateur) 5 tests, tortue et
+  programmes de calcul (navigateur) verts, `check:incremental` 0 erreur, `types:cliquet` tenu,
+  `lint:fast` propre. Piège local : une capture d'un test raté (`__screenshots__/…/page.svelte.test.ts/`,
+  ignorée par git) est un dossier nommé `.ts` qui fait échouer `aucun-javascript-execute.test.ts`
+  en local seulement.
