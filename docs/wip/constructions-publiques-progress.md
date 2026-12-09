@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, revues faites, PR en cours._
+_Mis à jour le 2026-12-09, après #3809._
 
-- **État** : migration (`20261209141211`, 2 fonctions `SECURITY DEFINER`), pages `/constructions` et `[id]` sous `(public)`, plan du site, entrée de menu, doc : commités sur la branche, à jour avec `origin/main` ; tests intégration et unitaires verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre, rendu vu (§ 6). Migration jouée sur la base LOCALE seulement. Revues faites (§ 7).
-- **Prochaine action** : PR ouverte → `pnpm pr:merger <n>` ; après le merge, `db:migrate` (4 conditions de `CLAUDE.md` réunies : accès tranché, tests rouges sans la migration, audit sans bloquant, additive + rollback). Suivi hors PR : vérifier que `convertLatexToMarkup` (MathLive) neutralise `\href`/`\htmlStyle` dans les étiquettes de `GeometryCanvas` (`{@html}`, l. 2458), désormais vues sans compte (§ 7).
-- **En attente de David** : rien (libellé « Constructions » qui touche les bords de la barre, § 6, à lui montrer).
-- **Pièges en cours** : `pnpm dev` ne joue pas les migrations de la branche → `pnpm db:a-jour` ; serveur de dev du worktree sur le port 5176 (l'arrêter par `lsof -ti tcp:5176`).
-- **Worktree / branche** : `../ubumaths-wt-constructions-publiques` · `feat/constructions-publiques`
+- **État** : #3809 mergée ; migration `20261209141211` jouée en prod (`db:migrate`, seule en attente ; fonctions vérifiées en lecture : DEFINER, `pg_temp`, `execute` anon + authenticated). Le code des pages n'est **pas en prod** tant que David ne lance pas `pnpm deploy:prod`.
+- **Prochaine action** : après le déploiement, voir `/constructions` sans compte en prod ; puis le suivi de sécurité du § 7 (MathLive et `\href` / `\htmlStyle` dans les étiquettes de `GeometryCanvas`, désormais vues sans compte) ; puis clore le chantier (versement : le durable est déjà dans `docs/systeme/geometrie/constructions.md`, archiver ce journal).
+- **En attente de David** : `pnpm deploy:prod` quand il le veut ; libellé « Constructions » qui touche les bords de la barre latérale (§ 6).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
