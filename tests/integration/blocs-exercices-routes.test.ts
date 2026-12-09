@@ -141,12 +141,14 @@ interface Reponse {
 async function appeler(
 	route: (event: never) => Promise<Response> | Response,
 	personne: Personne,
-	options: { id?: string; corps?: unknown; recherche?: string } = {}
+	options: { id?: string; corps?: unknown; brut?: string; recherche?: string } = {}
 ): Promise<Reponse> {
 	const url = new URL(`http://localhost/api/blockly-exercises${options.recherche ?? ''}`);
+	const body =
+		options.brut ?? (options.corps === undefined ? undefined : JSON.stringify(options.corps));
 	const request = new Request(url, {
-		method: options.corps === undefined ? 'GET' : 'POST',
-		...(options.corps !== undefined && { body: JSON.stringify(options.corps) })
+		method: body === undefined ? 'GET' : 'POST',
+		...(body !== undefined && { body })
 	});
 	try {
 		const reponse = await route({
@@ -178,6 +180,7 @@ function idDe(reponse: Reponse): string {
 describe('exercices Blocs : routes', () => {
 	let prof: Personne;
 	let eleve: Personne;
+	let admin: Personne;
 	const anon: Personne = { id: null, client: clientAnonyme() };
 	let publicId: string;
 	let priveId: string;
@@ -187,6 +190,8 @@ describe('exercices Blocs : routes', () => {
 		await cleanupAllTestData();
 		const p = await TestData.profile().withRole('teacher').create();
 		const e = await TestData.profile().withRole('student').create();
+		const a = await TestData.profile().withRole('admin').create();
+		admin = { id: a.id, client: await clientFor(a.email) };
 		profId = p.id;
 		prof = { id: p.id, client: await clientFor(p.email) };
 		eleve = { id: e.id, client: await clientFor(e.email) };
@@ -224,6 +229,14 @@ describe('exercices Blocs : routes', () => {
 		const ids = (liste.corps as { exercices: { id: string }[] }).exercices.map((e) => e.id);
 		expect(ids).toContain(publicId);
 		expect(ids).not.toContain(priveId);
+		expect(liste.texte).not.toContain(profId);
+	});
+
+	it('liste : `?mine=true` sans compte → 401 ; au-delà du total → liste vide, pas 500', async () => {
+		expect((await appeler(listerRoute, anon, { recherche: '?mine=true' })).status).toBe(401);
+		const loin = await appeler(listerRoute, anon, { recherche: '?offset=5000' });
+		expect(loin.status).toBe(200);
+		expect((loin.corps as { exercices: unknown[] }).exercices).toEqual([]);
 	});
 
 	// --- 2. public, lu sans compte ---------------------------------------------
@@ -235,6 +248,7 @@ describe('exercices Blocs : routes', () => {
 		expect(ex.title).toBe('zz-public');
 		expect(ex.starter).toEqual(DEPART);
 		expect(ex.solution).toBeUndefined();
+		expect(ex.author_id).toBeUndefined();
 		expect(ex.configuration).toEqual({
 			mode: 'solution',
 			casVisibles: [{ valeurs: { n: 4 } }],
@@ -290,6 +304,50 @@ describe('exercices Blocs : routes', () => {
 		expect((inconnu.corps as { verdict: { etape: string } }).verdict.etape).toBe('programme');
 	});
 
+	it('« Vérifier » : envoi trop gros → 413 ; JSON très imbriqué → 400, pas 500', async () => {
+		const gros = { programme: { blocks: { x: 'y'.repeat(300_000) } } };
+		expect((await appeler(verifierRoute, anon, { id: publicId, corps: gros })).status).toBe(413);
+		const profond = '{"programme":' + '{"a":'.repeat(20_000) + '1' + '}'.repeat(20_001);
+		expect((await appeler(verifierRoute, anon, { id: publicId, brut: profond })).status).toBe(400);
+	});
+
+	it('« Vérifier » : une console énorme ne fait pas une réponse énorme', async () => {
+		// « mettre n à (texte de 5 000 caractères) », puis l'afficher 1 000 fois
+		const long = bloc('text', { fields: { TEXT: 'x'.repeat(5_000) } });
+		const programmeLourd = {
+			blocks: {
+				languageVersion: 0,
+				blocks: [
+					bloc('variables_set', {
+						fields: { VAR: { id: 'vn' } },
+						inputs: { VALUE: { block: long } },
+						next: {
+							block: bloc('controls_repeat_ext', {
+								inputs: {
+									TIMES: { block: bloc('math_number', { fields: { NUM: 1_000 } }) },
+									DO: {
+										block: bloc('text_print', {
+											inputs: {
+												TEXT: { block: bloc('variables_get', { fields: { VAR: { id: 'vn' } } }) }
+											}
+										})
+									}
+								}
+							})
+						}
+					})
+				]
+			},
+			variables: [{ name: 'n', id: 'vn' }]
+		};
+		const verifie = await appeler(verifierRoute, anon, {
+			id: publicId,
+			corps: { programme: programmeLourd }
+		});
+		expect(verifie.status).toBe(200);
+		expect(verifie.texte.length).toBeLessThan(50_000);
+	});
+
 	// --- 4. écriture -------------------------------------------------------------
 
 	it('création refusée si la solution ne réussit pas ses propres cas', async () => {
@@ -302,6 +360,12 @@ describe('exercices Blocs : routes', () => {
 		const cree = await appeler(creerRoute, prof, { corps });
 		expect(cree.status).toBe(400);
 		expect((cree.corps as { problemes: string[] }).problemes.length).toBeGreaterThan(0);
+	});
+
+	it('l’admin ne crée pas d’exercice (contenu pédagogique = prof) : 403', async () => {
+		expect((await appeler(creerRoute, admin, { corps: exercice('zz-admin', true) })).status).toBe(
+			403
+		);
 	});
 
 	it('l’élève ne crée, ne modifie ni ne supprime : 403', async () => {

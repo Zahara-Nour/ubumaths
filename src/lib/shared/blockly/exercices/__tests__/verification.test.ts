@@ -3,12 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { BLOCS_PROGRAMME, executerProgramme } from '../../programme/interpreteur';
 import { configurationSchema, NOMS_DES_BLOCS, type ConfigurationExercice } from '../configuration';
 import {
+	CARACTERES_LIGNE_MONTREE_MAX,
 	exigencesManquantes,
 	figesIntacts,
 	MESSAGE_FIGES,
 	memesAffichages,
 	problemesDeLaSolution,
 	verifierExercice,
+	LIGNES_MONTREES_MAX,
 	type ExerciceAVerifier
 } from '../verification';
 
@@ -182,6 +184,29 @@ describe('verifierExercice — mode solution', () => {
 			obtenu: ['1', '4', '9', '16']
 		});
 		expect(verdict.cas[1]).toEqual({ reussi: false, cache: true });
+	});
+
+	it('ce qui est montré est coupé (50 lignes, 200 caractères), la comparaison porte sur tout', () => {
+		const eleve = programme(
+			pour('vi', nombre(1), nombre(300), [afficher(fois(lire('vi'), lire('vi')))]),
+			afficher(bloc('text', { fields: { TEXT: 'x'.repeat(500) } }))
+		);
+		const verdict = verifierExercice(exercice(), eleve);
+		if (verdict.etape !== 'cas') throw new Error('verdict des cas attendu');
+		const visible = verdict.cas[0];
+		expect(visible.reussi).toBe(false);
+		expect(visible.obtenu).toHaveLength(LIGNES_MONTREES_MAX);
+		expect(visible.obtenu?.[0]).toBe('1');
+		expect(visible.affichagesCoupes).toBe(true);
+		expect(verdict.cas[1]).toEqual({ reussi: false, cache: true });
+
+		const longue = verifierExercice(
+			exercice(),
+			programme(afficher(bloc('text', { fields: { TEXT: 'x'.repeat(500) } })))
+		);
+		if (longue.etape !== 'cas') throw new Error('verdict des cas attendu');
+		expect(longue.cas[0].obtenu?.[0]).toHaveLength(CARACTERES_LIGNE_MONTREE_MAX + 1);
+		expect(longue.cas[0].affichagesCoupes).toBe(true);
 	});
 
 	it('erreur pendant un cas : message ; bloc surligné seulement si le cas est visible', () => {

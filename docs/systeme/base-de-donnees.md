@@ -819,6 +819,9 @@ Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Dé
   (décision de David, 2026-12-09). Le serveur la lit par le client service pour « Vérifier » et
   pour les cas visibles, seulement pour un exercice déjà lu sous la RLS de la personne ; à
   l'inverse de `python_exercises.solution_code`, lisible en base pour un exercice public.
+- `save_blockly_exercise` (SECURITY INVOKER) : écrit l'exercice et sa solution dans une seule
+  transaction, sous la RLS de l'appelant (création si `p_id` absent ; `P0002` si l'exercice
+  n'est pas à lui) ; `EXECUTE` refusé à `anon`.
 
 Gardes : `tests/integration/blocs-exercices-rls.test.ts` (tables),
 `tests/integration/blocs-exercices-routes.test.ts` (routes, aucun cas caché ne sort). Code :

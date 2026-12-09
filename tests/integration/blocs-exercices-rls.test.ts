@@ -283,6 +283,47 @@ describe('exercices Blocs : exercice public lisible par tous, solution par l’a
 		expect(data ?? []).toHaveLength(0);
 	});
 
+	// --- 5 bis. fonction d'écriture (exercice + solution d'un coup) --------------
+
+	function enregistrer(client: SupabaseClient, id: string | null, titre: string) {
+		return client.rpc('save_blockly_exercise', {
+			...(id !== null && { p_id: id }),
+			p_title: titre,
+			p_instructions: 'zz',
+			p_level: 'college',
+			p_is_public: true,
+			p_starter: DEPART,
+			p_solution: SOLUTION,
+			p_configuration: CONFIGURATION
+		});
+	}
+
+	it('la fonction : l’auteur crée puis modifie, exercice et solution ensemble', async () => {
+		const client = await clientFor(auteur.email);
+		const cree = await enregistrer(client, null, 'zz-par la fonction');
+		expect(cree.error).toBeNull();
+		const id = cree.data as string;
+		const modifie = await enregistrer(client, id, 'zz-par la fonction, modifié');
+		expect(modifie.error).toBeNull();
+		expect(modifie.data).toBe(id);
+		expect(await solutionsLues(client, [id])).toBe(1);
+	});
+
+	it('la fonction : ni anon, ni l’élève, ni l’admin n’écrivent (rien de changé)', async () => {
+		const anon = await enregistrer(clientAnonyme(), null, 'zz-anon');
+		expect(anon.error).not.toBeNull();
+		const eleveCree = await enregistrer(await clientFor(eleve.email), null, 'zz-élève');
+		expect(eleveCree.error?.code).toBe('42501');
+		const adminModifie = await enregistrer(await clientFor(autre.email), publicId, 'zz-piraté');
+		expect(adminModifie.error?.code).toBe('P0002');
+		const pg = await getPostgresClient();
+		const titre = await pg.query<{ title: string }>(
+			'select title from blockly_exercises where id = $1',
+			[publicId]
+		);
+		expect(titre.rows[0].title).not.toBe('zz-piraté');
+	});
+
 	// --- 6. suppression --------------------------------------------------------
 
 	it('supprimer l’exercice supprime sa solution', async () => {

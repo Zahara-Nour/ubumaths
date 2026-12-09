@@ -67,8 +67,9 @@ export const POST: RequestHandler = async ({ locals, params, request, getClientA
 		throw error(500, 'Impossible de vérifier');
 	}
 
-	// (3) La vérification ne lève pas (verdict « programme » si illisible) ; un programme
-	// pathologique (pile trop profonde) reste une erreur de l'envoi, pas du serveur.
+	// (3) La vérification ne lève pas (verdict « programme » si illisible). Seul un programme
+	// pathologique qui dépasse la pile reste une faute de l'envoi (400) ; le reste est un
+	// incident serveur (500, journalisé).
 	try {
 		const verdict = verifierExercice(
 			{
@@ -80,7 +81,8 @@ export const POST: RequestHandler = async ({ locals, params, request, getClientA
 		);
 		return Response.json({ verdict });
 	} catch (cause) {
-		logger.warn('Programme d’élève impossible à vérifier :', cause);
-		throw error(400, 'Programme illisible.');
+		if (cause instanceof RangeError) throw error(400, 'Programme illisible.');
+		logger.error('Vérification d’un exercice Blocs impossible :', cause);
+		throw error(500, 'Impossible de vérifier');
 	}
 };

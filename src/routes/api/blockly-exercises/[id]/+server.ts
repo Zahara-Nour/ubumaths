@@ -4,8 +4,9 @@
  * GET    : l'exercice, s'il est lisible sous la RLS de la personne (public, ou à elle) ; 404
  *          sinon. L'auteur reçoit aussi sa solution et sa configuration (lues sous SA RLS) ;
  *          les autres, la configuration publique (cas visibles, exigences), lue par le client
- *          service APRÈS la lecture de l'exercice sous leur RLS.
- * PUT    : l'auteur remplace l'exercice ; refusé si la solution ne réussit pas ses cas.
+ *          service APRÈS la lecture de l'exercice sous leur RLS, et pas l'identifiant de l'auteur.
+ * PUT    : l'auteur remplace l'exercice et sa solution d'un coup ; refusé si la solution ne
+ *          réussit pas ses cas.
  * DELETE : l'auteur le supprime (la solution part avec, ON DELETE CASCADE).
  */
 import { error } from '@sveltejs/kit';
@@ -14,17 +15,17 @@ import {
 	COLONNES_EXERCICE,
 	CORPS_EXERCICE_MAX,
 	configurationPublique,
-	enregistrerSolution,
+	enregistrerExercice,
 	exerciceBlocsSchema,
 	lireCorpsJson,
 	lireSolution,
-	messageZod
+	messageZod,
+	sansAuteur
 } from '#lib/server/blockly-exercises.ts';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
 import { problemesDeLaSolution } from '#lib/shared/blockly/exercices/verification.ts';
-import type { JsonRequis } from '#lib/types/database-helpers.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 import type { RequestHandler } from './$types';
@@ -69,13 +70,16 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		});
 	}
 	return Response.json({
-		exercice: { ...exercice, configuration: configurationPublique(solution.configuration) }
+		exercice: {
+			...sansAuteur(exercice),
+			configuration: configurationPublique(solution.configuration)
+		}
 	});
 };
 
 export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	const exerciceId = validateUuidParam(params.id);
-	const { user } = await requireRole(locals, 'teacher');
+	await requireRole(locals, 'teacher');
 	const corps = exerciceBlocsSchema.safeParse(await lireCorpsJson(request, CORPS_EXERCICE_MAX));
 	if (!corps.success) throw error(400, messageZod(corps.error.issues));
 	const saisi = corps.data;
@@ -92,34 +96,26 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		);
 	}
 
-	// La RLS ne laisse modifier que l'auteur ; `author_id` filtré aussi, et zéro ligne = 404.
+	// Exercice et solution d'un coup ; un exercice qui n'est pas au prof → 404 (P0002)
+	const ecrit = await enregistrerExercice(locals.supabase, saisi, exerciceId);
+	if (!ecrit.ok) {
+		if (ecrit.status === 500) {
+			logger.error('Modification d’un exercice Blocs impossible :', ecrit.cause);
+		}
+		throw error(
+			ecrit.status,
+			ecrit.status === 404 ? 'Exercice introuvable' : 'Impossible de modifier l’exercice'
+		);
+	}
+
 	const { data: exercice, error: erreur } = await locals.supabase
 		.from('blockly_exercises')
-		.update({
-			title: saisi.title,
-			instructions: saisi.instructions,
-			level: saisi.level,
-			is_public: saisi.is_public,
-			starter: saisi.starter as JsonRequis,
-			updated_at: new Date().toISOString()
-		})
-		.eq('id', exerciceId)
-		.eq('author_id', user.id)
 		.select(COLONNES_EXERCICE)
-		.maybeSingle();
+		.eq('id', ecrit.id)
+		.single();
 	if (erreur) {
-		logger.error('Modification d’un exercice Blocs impossible :', erreur);
-		throw error(500, 'Impossible de modifier l’exercice');
-	}
-	if (!exercice) throw error(404, 'Exercice introuvable');
-
-	const ecrite = await enregistrerSolution(locals.supabase, exerciceId, {
-		solution: saisi.solution,
-		configuration: saisi.configuration
-	});
-	if (!ecrite.ok) {
-		logger.error('Solution d’un exercice Blocs non écrite :', ecrite.raison);
-		throw error(500, 'Impossible d’enregistrer la solution');
+		logger.error('Exercice Blocs modifié mais illisible :', erreur);
+		throw error(500, 'Exercice modifié, mais impossible de le relire');
 	}
 
 	return Response.json({

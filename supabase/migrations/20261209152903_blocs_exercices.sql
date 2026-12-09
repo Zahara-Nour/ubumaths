@@ -18,9 +18,10 @@
 -- base pour un exercice public (seule l'API le retire).
 --
 -- ── ADDITIVE ────────────────────────────────────────────────────────────────
--- Deux tables neuves, aucune donnée, aucun objet existant touché.
+-- Deux tables neuves et une fonction (SECURITY INVOKER), aucune donnée, aucun objet existant touché.
 --
 -- ── ROLLBACK ────────────────────────────────────────────────────────────────
+--   DROP FUNCTION IF EXISTS public.save_blockly_exercise(text, text, text, boolean, jsonb, jsonb, jsonb, uuid);
 --   DROP TABLE IF EXISTS public.blockly_exercise_solutions;
 --   DROP TABLE IF EXISTS public.blockly_exercises;
 
@@ -133,3 +134,65 @@ CREATE POLICY "blockly_exercise_solutions_author"
       WHERE e.id = exercise_id AND e.author_id = (SELECT auth.uid())
     )
   );
+
+-- ----------------------------------------------------------------------------
+-- Écrire l'exercice ET sa solution d'un coup (revue de la PR 2b)
+-- ----------------------------------------------------------------------------
+-- Deux écritures séparées laissaient une fenêtre : exercice publié avec l'ancienne solution,
+-- ou exercice sans solution. Une seule fonction, une seule transaction.
+-- SECURITY INVOKER : la RLS de l'appelant s'applique aux deux tables (seul un prof écrit, ce
+-- qui est à lui) ; la fonction n'ouvre aucun accès. Messages sans accent (PostgREST).
+--   p_id NULL : création ; sinon modification de l'exercice p_id (P0002 s'il n'est pas à lui).
+
+CREATE FUNCTION public.save_blockly_exercise(
+  p_title text,
+  p_instructions text,
+  p_level text,
+  p_is_public boolean,
+  p_starter jsonb,
+  p_solution jsonb,
+  p_configuration jsonb,
+  p_id uuid DEFAULT NULL
+)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+  v_id uuid;
+BEGIN
+  IF p_id IS NULL THEN
+    INSERT INTO public.blockly_exercises (author_id, title, instructions, level, is_public, starter)
+    VALUES ((SELECT auth.uid()), p_title, p_instructions, p_level, p_is_public, p_starter)
+    RETURNING id INTO v_id;
+  ELSE
+    UPDATE public.blockly_exercises
+    SET title = p_title,
+        instructions = p_instructions,
+        level = p_level,
+        is_public = p_is_public,
+        starter = p_starter,
+        updated_at = now()
+    WHERE id = p_id AND author_id = (SELECT auth.uid())
+    RETURNING id INTO v_id;
+    IF v_id IS NULL THEN
+      RAISE EXCEPTION 'exercice introuvable' USING ERRCODE = 'P0002';
+    END IF;
+  END IF;
+
+  INSERT INTO public.blockly_exercise_solutions (exercise_id, solution, configuration, updated_at)
+  VALUES (v_id, p_solution, p_configuration, now())
+  ON CONFLICT (exercise_id) DO UPDATE
+    SET solution = EXCLUDED.solution,
+        configuration = EXCLUDED.configuration,
+        updated_at = now();
+
+  RETURN v_id;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.save_blockly_exercise(text, text, text, boolean, jsonb, jsonb, jsonb, uuid)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.save_blockly_exercise(text, text, text, boolean, jsonb, jsonb, jsonb, uuid)
+  TO authenticated;

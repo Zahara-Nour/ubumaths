@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-09, PR 2b en cours._
 
-- **État** : étape 2 ; 2a mergée (#3808) ; 2b (base + API) codée sur `feat/blockly-exercices-base`, tests verts (intégration 24), revues à faire avant la PR · **Prochaine action** : revues `code-reviewer` + `security-auditor`, PR, `db:migrate` au merge si les 4 conditions sont réunies ; puis 2c (pages) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; un seul compte prof possible dans les tests (l'admin sert de « deuxième compte ») ; tout bloc de la boîte à outils dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` ; imports `#lib` avec extension (`.ts`) · **Worktree / branche** : `ubumaths-wt-blockly-exercices-base` · `feat/blockly-exercices-base`
+- **État** : étape 2 ; 2a mergée (#3808) ; 2b (base + API) codée sur `feat/blockly-exercices-base`, revues faites et corrigées, tests verts (intégration 30) · **Prochaine action** : PR, CI, merge, `db:migrate` au merge si les 4 conditions sont réunies ; puis 2c (pages) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; un seul compte prof possible dans les tests (l'admin sert de « deuxième compte ») ; tout bloc de la boîte à outils dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` ; imports `#lib` avec extension (`.ts`) · **Worktree / branche** : `ubumaths-wt-blockly-exercices-base` · `feat/blockly-exercices-base`
 
 ---
 
@@ -253,3 +253,16 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
 - Tests : `blocs-exercices-rls.test.ts` (14, vus rouges sans la migration : relation absente),
   `blocs-exercices-routes.test.ts` (10, garde « aucun cas caché ne sort » vue rouge par mutation :
   configuration complète renvoyée à anon).
+- Revues (`code-reviewer`, `security-auditor`) : aucun bloquant sur la RLS. Corrigé, chaque point
+  avec un test vu rouge (test neuf ou mutation) :
+  - **amplification** de « Vérifier » (184 Mo pour 20 cas visibles) : console bornée à 100 000
+    caractères par lancement (`CARACTERES_SORTIES_MAX`, la page « Blocs » le dit), verdict qui ne
+    montre que 50 lignes de 200 caractères (`affichagesCoupes`) ;
+  - **écritures non atomiques** (exercice publié avec l'ancienne solution) : fonction
+    `save_blockly_exercise`, SECURITY INVOKER, une transaction ;
+  - bornes Zod en octets sous celles de la base ; JSON trop imbriqué → 400 et non 500 ; corps lu
+    en flux, arrêté au plafond (413) ; `catch` de « Vérifier » limité à `RangeError` ;
+  - `author_id` retiré des réponses publiques ; liste triée aussi par `id` ; `offset` au-delà
+    du total → liste vide.
+- Limite assumée (doc `blockly.md`) : « Vérifier » dit si chaque cas caché est réussi, donc une
+  valeur cachée peut se deviner par essais ; à freiner par exercice à l'étape 3 si besoin.

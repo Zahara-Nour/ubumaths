@@ -16985,6 +16985,19 @@ export type Database = {
 			run_weekly_rewards: { Args: Record<PropertyKey, never>; Returns: undefined };
 			safe_time_zone: { Args: { p_tz: string }; Returns: string };
 			same_school: { Args: { p_other: string }; Returns: boolean };
+			save_blockly_exercise: {
+				Args: {
+					p_configuration: Json;
+					p_id?: string;
+					p_instructions: string;
+					p_is_public: boolean;
+					p_level: string;
+					p_solution: Json;
+					p_starter: Json;
+					p_title: string;
+				};
+				Returns: string;
+			};
 			save_evaluation_task_grid: { Args: { p_rows: Json; p_task_id: string }; Returns: number };
 			save_exercise_with_version: {
 				Args: { p_content: Json; p_exercise_id: string; p_identity: Json; p_version_id?: string };

@@ -11,7 +11,7 @@ import { error } from '@sveltejs/kit';
 import {
 	COLONNES_EXERCICE,
 	CORPS_EXERCICE_MAX,
-	enregistrerSolution,
+	enregistrerExercice,
 	exerciceBlocsSchema,
 	lireCorpsJson,
 	listeSchema,
@@ -19,7 +19,6 @@ import {
 } from '#lib/server/blockly-exercises.ts';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { problemesDeLaSolution } from '#lib/shared/blockly/exercices/verification.ts';
-import type { JsonRequis } from '#lib/types/database-helpers.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 import type { RequestHandler } from './$types';
@@ -30,8 +29,11 @@ import type { RequestHandler } from './$types';
 
 const logger = createServerLogger('api/blockly-exercises/+server');
 
-/** Liste : sans le programme de départ (il peut peser 200 000 caractères). */
-const COLONNES_LISTE = 'id, author_id, title, level, is_public, created_at, updated_at';
+/** Liste : sans le programme de départ (lourd), ni l'auteur (un identifiant de prof). */
+const COLONNES_LISTE = 'id, title, level, is_public, created_at, updated_at';
+
+/** PostgREST : `offset` au-delà du total, avec `count: 'exact'` (416). */
+const HORS_DU_TOTAL = 'PGRST103';
 
 // ============================================================================
 // HANDLERS
@@ -39,8 +41,9 @@ const COLONNES_LISTE = 'id, author_id, title, level, is_public, created_at, upda
 
 export const GET: RequestHandler = async ({ locals, url }) => {
 	const requete = listeSchema.safeParse(Object.fromEntries(url.searchParams));
-	if (!requete.success)
+	if (!requete.success) {
 		throw error(400, `Paramètres invalides : ${messageZod(requete.error.issues)}`);
+	}
 	const { mine, level, limit, offset } = requete.data;
 
 	let query = locals.supabase.from('blockly_exercises').select(COLONNES_LISTE, { count: 'exact' });
@@ -56,7 +59,13 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		data,
 		error: erreur,
 		count
-	} = await query.order('updated_at', { ascending: false }).range(offset, offset + limit - 1);
+	} = await query
+		.order('updated_at', { ascending: false })
+		.order('id', { ascending: true })
+		.range(offset, offset + limit - 1);
+	if (erreur?.code === HORS_DU_TOTAL) {
+		return Response.json({ exercices: [], total: count ?? 0, limit, offset });
+	}
 	if (erreur) {
 		logger.error('Lecture des exercices Blocs impossible :', erreur);
 		throw error(500, 'Impossible de charger les exercices');
@@ -65,7 +74,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 };
 
 export const POST: RequestHandler = async ({ locals, request }) => {
-	const { user } = await requireRole(locals, 'teacher');
+	await requireRole(locals, 'teacher');
 	const corps = exerciceBlocsSchema.safeParse(await lireCorpsJson(request, CORPS_EXERCICE_MAX));
 	if (!corps.success) throw error(400, messageZod(corps.error.issues));
 	const saisi = corps.data;
@@ -82,32 +91,22 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 		);
 	}
 
-	const { data: exercice, error: erreur } = await locals.supabase
-		.from('blockly_exercises')
-		.insert({
-			author_id: user.id,
-			title: saisi.title,
-			instructions: saisi.instructions,
-			level: saisi.level,
-			is_public: saisi.is_public,
-			starter: saisi.starter as JsonRequis
-		})
-		.select(COLONNES_EXERCICE)
-		.single();
-	if (erreur || !exercice) {
-		logger.error('Création d’un exercice Blocs impossible :', erreur);
-		throw error(500, 'Impossible de créer l’exercice');
+	// Exercice et solution d'un coup (une transaction, sous la RLS du prof)
+	const ecrit = await enregistrerExercice(locals.supabase, saisi);
+	if (!ecrit.ok) {
+		if (ecrit.status === 500)
+			logger.error('Création d’un exercice Blocs impossible :', ecrit.cause);
+		throw error(ecrit.status, 'Impossible de créer l’exercice');
 	}
 
-	const ecrite = await enregistrerSolution(locals.supabase, exercice.id, {
-		solution: saisi.solution,
-		configuration: saisi.configuration
-	});
-	if (!ecrite.ok) {
-		// Pas d'exercice sans solution : on retire celui qu'on vient de créer.
-		await locals.supabase.from('blockly_exercises').delete().eq('id', exercice.id).select('id');
-		logger.error('Solution d’un exercice Blocs non écrite :', ecrite.raison);
-		throw error(500, 'Impossible d’enregistrer la solution');
+	const { data: exercice, error: erreur } = await locals.supabase
+		.from('blockly_exercises')
+		.select(COLONNES_EXERCICE)
+		.eq('id', ecrit.id)
+		.single();
+	if (erreur) {
+		logger.error('Exercice Blocs créé mais illisible :', erreur);
+		throw error(500, 'Exercice créé, mais impossible de le relire');
 	}
 
 	return Response.json(

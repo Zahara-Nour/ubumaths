@@ -127,8 +127,8 @@ exercices (garde `calcul/__tests__/sans-blockly.test.ts`).
 - **Bornes** : 200 000 pas (`LIMITE_PAS_PROGRAMME`) ; **chaque bloc évalué compte un pas**,
   feuilles comprises, ainsi que chaque élément comparé (`egales`) ou écrit (`ecrireValeur`) :
   deux listes faites de morceaux partagés (`a = [a, a]` répété) ne font pas exploser la
-  comparaison (revue de la PR 1a). 1 000 lignes de console gardées (`sortiesTronquees`,
-  l'exécution continue), listes de 10 000 éléments (`lists_create_with` compris, refusé avant
+  comparaison (revue de la PR 1a). 1 000 lignes et 100 000 caractères de console gardés
+  (`sortiesTronquees`, l'exécution continue), listes de 10 000 éléments (`lists_create_with` compris, refusé avant
   d'évaluer), textes de 10 000 caractères, 50 variables. Une liste qui se contient s'écrit
   `[…]` ; au-delà de 50 niveaux d'imbrication, deux listes sont dites différentes.
 - **Calculs** : un champ de nombre vide est illisible (jamais 0) ; un résultat infini →
@@ -165,7 +165,7 @@ listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mo
 - **Cas caché** : ne rend que `reussi`, `cache` et le message d'une erreur, sans nombre calculé
   (`entier-attendu`, `hors-liste` ont un message générique : « 7,5 » trahirait n = 7).
 - **Coût borné** : `BUDGET_DE_PAS` (5 × 200 000) pour tous les cas de l'élève, autant pour la
-  solution ; une console coupée (> 1 000 lignes) n'est jamais égale.
+  solution ; une console coupée (> 1 000 lignes ou 100 000 caractères) n'est jamais égale.
 - **Enregistrement** (`problemesDeLaSolution`) : la solution garde les figés, tient les
   exigences, réussit chaque cas sans erreur, dans le budget et sans console coupée ; en mode `solution`, elle affiche ou dessine
   quelque chose (sinon tout programme réussirait).
@@ -173,18 +173,31 @@ listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mo
 **En base et par l'API** (PR 2b ; accès : [base-de-donnees.md § Blocs](base-de-donnees.md#blocs-exercices-de-programmation)) :
 l'exercice dans `blockly_exercises`, sa solution et sa configuration à part dans
 `blockly_exercise_solutions` (auteur seul). `src/lib/server/blockly-exercises.ts` : schémas
-(`exerciceBlocsSchema`, programme ≤ 200 000 caractères), `configurationPublique` (cas visibles,
-nombre de cas cachés, exigences : ce que reçoit l'élève, « Lancer » a besoin des valeurs),
-`lireSolution`, `enregistrerSolution` (ligne rendue vérifiée).
+(`exerciceBlocsSchema` ; programme ≤ 120 000 octets, configuration ≤ 300 000, sous les bornes de
+la base qui compte le texte jsonb, plus long ; `octetsJson` rend `Infinity` pour un JSON trop
+imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond : 413),
+`configurationPublique` (cas visibles, nombre de cas cachés, exigences : ce que reçoit l'élève,
+« Lancer » a besoin des valeurs), `lireSolution`, `enregistrerExercice` (fonction
+`save_blockly_exercise`, SECURITY INVOKER : exercice et solution dans une transaction).
 
-- `GET /api/blockly-exercises` : exercices publics (anon compris), `?mine=true` ceux du prof.
-- `POST /api/blockly-exercises`, `PUT` / `DELETE /api/blockly-exercises/[id]` : prof auteur ;
-  création ou modification refusée (400, `problemes`) si `problemesDeLaSolution` n'est pas vide.
+- `GET /api/blockly-exercises` : exercices publics (anon compris), `?mine=true` ceux du prof ;
+  sans `author_id` ni programme de départ ; au-delà du total, liste vide.
+- `POST /api/blockly-exercises`, `PUT` / `DELETE /api/blockly-exercises/[id]` : prof auteur
+  (l'admin non : contenu pédagogique) ; refus (400, `problemes`) si `problemesDeLaSolution` n'est
+  pas vide ; exercice d'un autre → 404.
 - `GET /api/blockly-exercises/[id]` : 404 si la RLS ne rend pas l'exercice ; l'auteur reçoit
-  solution et configuration, les autres `configurationPublique`.
+  solution et configuration, les autres `configurationPublique`, sans `author_id`.
 - `POST /api/blockly-exercises/[id]/verifier` : ouvert sans compte, 20 par minute (personne ou
-  adresse), corps ≤ 201 000 caractères (413 au-delà) ; rend `{ verdict }` de `verifierExercice`.
-  Rien n'est enregistré (tentatives : étape 3).
+  adresse), corps ≤ 121 000 octets ; rend `{ verdict }` de `verifierExercice`. Rien n'est
+  enregistré (tentatives : étape 3).
+- **Taille du verdict bornée** : la console d'un lancement garde au plus 1 000 lignes et
+  `CARACTERES_SORTIES_MAX` (100 000) caractères ; le verdict ne **montre** que
+  `LIGNES_MONTREES_MAX` (50) lignes de `CARACTERES_LIGNE_MONTREE_MAX` (200) caractères par
+  console (`affichagesCoupes`), la comparaison portant sur tout (revue de sécurité : 184 Mo
+  sans ces bornes).
+- **Limite assumée** : chaque « Vérifier » dit si chaque cas caché est réussi ; avec 20 essais
+  par minute, un élève peut deviner une valeur cachée par essais successifs. Inhérent aux cas
+  cachés ; à freiner par exercice si besoin (étape 3).
 
 ## Invariants
 

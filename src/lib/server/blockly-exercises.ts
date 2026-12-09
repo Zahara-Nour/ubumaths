@@ -48,12 +48,16 @@ export interface ConfigurationPublique {
 	exigences: ExigencesExercice;
 }
 
+/** Ce que reçoit une personne qui n'est pas l'auteur : sans `author_id`. */
+export type ExerciceBlocsPublic = Omit<LigneExerciceBlocs, 'author_id'>;
+
 export interface SolutionExercice {
 	solution: unknown;
 	configuration: ConfigurationExercice;
 }
 
-export type ResultatEcriture = { ok: true } | { ok: false; raison: 'erreur' | 'aucune-ligne' };
+export type ResultatEcriture =
+	{ ok: true; id: string } | { ok: false; status: 400 | 403 | 404 | 500; cause: unknown };
 
 // ============================================================================
 // CONSTANTES
@@ -61,20 +65,27 @@ export type ResultatEcriture = { ok: true } | { ok: false; raison: 'erreur' | 'a
 
 export const NIVEAUX_BLOCS = ['ecole', 'college', 'lycee'] as const;
 
-/** Un programme (état sérialisé Blockly) : même borne que la colonne en base. */
-export const PROGRAMME_CARACTERES_MAX = 200_000;
+/**
+ * Un programme (état sérialisé Blockly), en octets UTF-8 de son JSON. La colonne en base borne
+ * à 200 000 octets le texte jsonb, que Postgres réécrit plus long (espace après `:` et `,`) :
+ * la marge évite qu'un envoi accepté ici soit refusé par la base.
+ */
+export const PROGRAMME_OCTETS_MAX = 120_000;
+
+/** La configuration (cas, affichages attendus, exigences) : 500 000 octets en base. */
+export const CONFIGURATION_OCTETS_MAX = 300_000;
 
 /** Corps d'un « Vérifier » : un programme et un peu d'enveloppe. */
-export const CORPS_VERIFIER_MAX = PROGRAMME_CARACTERES_MAX + 1_000;
+export const CORPS_VERIFIER_MAX = PROGRAMME_OCTETS_MAX + 1_000;
 
 /** Corps d'une création ou modification : départ, solution, configuration. */
-export const CORPS_EXERCICE_MAX = 1_000_000;
+export const CORPS_EXERCICE_MAX = 2 * PROGRAMME_OCTETS_MAX + CONFIGURATION_OCTETS_MAX + 30_000;
 
 export const TITRE_MAX = 200;
 export const CONSIGNE_MAX = 10_000;
 export const LISTE_MAX = 100;
 
-/** Colonnes lues pour l'élève (rien de la solution : elle n'est pas dans cette table). */
+/** Colonnes de l'exercice (rien de la solution : elle n'est pas dans cette table). */
 export const COLONNES_EXERCICE =
 	'id, author_id, title, instructions, level, is_public, starter, created_at, updated_at';
 
@@ -82,13 +93,22 @@ export const COLONNES_EXERCICE =
 // SCHÉMAS
 // ============================================================================
 
+/**
+ * Taille en octets du JSON d'une valeur ; `Infinity` si elle ne s'écrit pas (imbrication trop
+ * profonde : `JSON.stringify` dépasse la pile), pour un 400 et non un 500.
+ */
+export function octetsJson(valeur: unknown): number {
+	try {
+		return new TextEncoder().encode(JSON.stringify(valeur) ?? '').length;
+	} catch {
+		return Infinity;
+	}
+}
+
 /** État sérialisé Blockly : un objet, borné en taille (le moteur refuse les blocs inconnus). */
 export const programmeSchema = z
 	.record(z.string(), z.unknown())
-	.refine(
-		(etat) => JSON.stringify(etat).length <= PROGRAMME_CARACTERES_MAX,
-		'Programme trop gros.'
-	);
+	.refine((etat) => octetsJson(etat) <= PROGRAMME_OCTETS_MAX, 'Programme trop gros.');
 
 export const exerciceBlocsSchema = z.object({
 	title: z.string().trim().min(1, 'Donne un titre.').max(TITRE_MAX),
@@ -97,7 +117,10 @@ export const exerciceBlocsSchema = z.object({
 	is_public: z.boolean(),
 	starter: programmeSchema,
 	solution: programmeSchema,
-	configuration: configurationSchema
+	configuration: configurationSchema.refine(
+		(configuration) => octetsJson(configuration) <= CONFIGURATION_OCTETS_MAX,
+		'Configuration trop grosse.'
+	)
 });
 
 export type ExerciceBlocsSaisi = z.infer<typeof exerciceBlocsSchema>;
@@ -116,14 +139,36 @@ export const listeSchema = z.object({
 // ============================================================================
 
 /**
- * Lit le corps JSON d'une requête, borné en taille AVANT l'analyse : 413 au-delà, 400 s'il
- * n'est pas du JSON.
+ * Lit le corps JSON d'une requête, borné en octets AVANT l'analyse et sans tout charger : la
+ * lecture s'arrête dès le plafond dépassé (413). 400 s'il n'est pas du JSON.
  */
-export async function lireCorpsJson(request: Request, caracteresMax: number): Promise<unknown> {
-	const texte = await request.text();
-	if (texte.length > caracteresMax) throw error(413, 'Envoi trop gros.');
+export async function lireCorpsJson(request: Request, octetsMax: number): Promise<unknown> {
+	const annonce = Number(request.headers.get('content-length'));
+	if (Number.isFinite(annonce) && annonce > octetsMax) throw error(413, 'Envoi trop gros.');
+
+	const morceaux: Uint8Array[] = [];
+	let total = 0;
+	if (request.body) {
+		const lecteur = request.body.getReader();
+		for (;;) {
+			const { done, value } = await lecteur.read();
+			if (done) break;
+			total += value.length;
+			if (total > octetsMax) {
+				await lecteur.cancel();
+				throw error(413, 'Envoi trop gros.');
+			}
+			morceaux.push(value);
+		}
+	}
+	const octets = new Uint8Array(total);
+	let position = 0;
+	for (const morceau of morceaux) {
+		octets.set(morceau, position);
+		position += morceau.length;
+	}
 	try {
-		return JSON.parse(texte) as unknown;
+		return JSON.parse(new TextDecoder().decode(octets)) as unknown;
 	} catch {
 		throw error(400, 'Corps de requête illisible (JSON attendu).');
 	}
@@ -132,6 +177,12 @@ export async function lireCorpsJson(request: Request, caracteresMax: number): Pr
 /** Messages Zod en une ligne, pour un 400. */
 export function messageZod(issues: readonly z.core.$ZodIssue[]): string {
 	return issues.map((issue) => `${issue.path.join('.') || 'corps'} : ${issue.message}`).join(' ; ');
+}
+
+/** L'exercice sans `author_id`, pour qui n'en est pas l'auteur. */
+export function sansAuteur(exercice: LigneExerciceBlocs): ExerciceBlocsPublic {
+	const { author_id: _auteur, ...reste } = exercice;
+	return reste;
 }
 
 /** Ce que l'élève voit de la configuration : cas visibles (valeurs, lignes attendues), exigences. */
@@ -175,27 +226,39 @@ export async function lireSolution(
 }
 
 /**
- * Écrit (ou remplace) la solution d'un exercice. La RLS échoue en silence : seule une ligne
- * rendue par `.select()` prouve l'écriture.
+ * Crée (`exerciceId` absent) ou remplace un exercice ET sa solution, d'un coup :
+ * `save_blockly_exercise` (SECURITY INVOKER, une transaction, la RLS de l'appelant). Le client
+ * est celui de la session, jamais le client service.
+ *
+ * Erreurs : 42501 (RLS : pas prof) → 403 ; P0002 (pas à lui, ou absent) → 404 ;
+ * 23514 (borne de la base) → 400 ; le reste → 500.
  */
-export async function enregistrerSolution(
+export async function enregistrerExercice(
 	client: Client,
-	exerciceId: string,
-	solution: SolutionExercice
+	saisi: ExerciceBlocsSaisi,
+	exerciceId?: string
 ): Promise<ResultatEcriture> {
-	const { data, error: erreur } = await client
-		.from('blockly_exercise_solutions')
-		.upsert(
-			{
-				exercise_id: exerciceId,
-				solution: solution.solution as JsonRequis,
-				configuration: solution.configuration as JsonRequis,
-				updated_at: new Date().toISOString()
-			},
-			{ onConflict: 'exercise_id' }
-		)
-		.select('exercise_id');
-	if (erreur) return { ok: false, raison: 'erreur' };
-	if (!data || data.length === 0) return { ok: false, raison: 'aucune-ligne' };
-	return { ok: true };
+	const { data, error: erreur } = await client.rpc('save_blockly_exercise', {
+		p_title: saisi.title,
+		p_instructions: saisi.instructions,
+		p_level: saisi.level,
+		p_is_public: saisi.is_public,
+		p_starter: saisi.starter as JsonRequis,
+		p_solution: saisi.solution as JsonRequis,
+		p_configuration: saisi.configuration as JsonRequis,
+		...(exerciceId !== undefined && { p_id: exerciceId })
+	});
+	if (erreur) {
+		const status =
+			erreur.code === '42501'
+				? 403
+				: erreur.code === 'P0002'
+					? 404
+					: erreur.code === '23514'
+						? 400
+						: 500;
+		return { ok: false, status, cause: erreur };
+	}
+	if (typeof data !== 'string') return { ok: false, status: 500, cause: 'aucun identifiant rendu' };
+	return { ok: true, id: data };
 }
