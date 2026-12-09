@@ -307,6 +307,7 @@
 						size="lg"
 						showHint
 						showCalculator
+						centerBlanks
 						onHintOpen={() => (helped = true)}
 						onAnswerSubmit={handleAnswerSubmit}
 					/>

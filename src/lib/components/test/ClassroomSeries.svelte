@@ -355,9 +355,10 @@
 		{/snippet}
 	</SeriesStartScreen>
 {:else if phase === 'slides'}
-	<!-- Projection : texte agrandi (--font-scale, relu par app.css et la FlashCard) -->
+	<!-- Projection : texte agrandi (--font-scale, relu par app.css et la FlashCard) ; hauteur :
+	     l'écran moins les marges de la page de test (calque plein écran, sans en-tête du site) -->
 	<div
-		class="classroom-projection h-[calc(100dvh-8rem)] min-h-96 w-full"
+		class="classroom-projection h-[calc(100dvh-4rem)] min-h-96 w-full"
 		style:--font-scale="2"
 		onkeydowncapture={handleKeydownCapture}
 	>

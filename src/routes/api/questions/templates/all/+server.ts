@@ -35,6 +35,7 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import { readAllRows } from '#lib/server/read-all-rows.ts';
 import { createAnonymousSupabase } from '#lib/server/anonymous-supabase.ts';
 import { TEMPLATE_COLUMNS } from '#lib/server/question-template-columns.ts';
+import { PUBLIC_TEMPLATES_CACHE_HEADERS } from '#lib/server/templates-cache-headers.ts';
 import type { CatalogueProgrammePoint } from '#lib/questions/catalogue-programme.ts';
 
 /** Colonnes de l'arbre dont le catalogue a besoin (`CatalogueNode`) */
@@ -50,16 +51,6 @@ interface Programme {
 }
 
 const logger = createServerLogger('api/questions/templates/all/+server');
-
-/** Navigateur : relit à chaque fois (le cache de Vercel répond vite) */
-const CACHE_CONTROL = 'public, max-age=0';
-
-/**
- * Cache de Vercel seul (il ne transmet pas cet en-tête) : 5 min, puis servie
- * périmée (5 min au plus) pendant la relecture ; un modèle dépublié (réponse
- * fausse…) disparaît en 10 min au pire.
- */
-const VERCEL_CDN_CACHE_CONTROL = 'max-age=300, stale-while-revalidate=300';
 
 export const GET: RequestHandler = async ({ setHeaders }) => {
 	const supabase = createAnonymousSupabase();
@@ -102,10 +93,7 @@ export const GET: RequestHandler = async ({ setHeaders }) => {
 	const publishedIds = new Set(templates.flatMap((row: unknown) => rowId(row) ?? []));
 	const { points, templatePoints } = await readProgramme(supabase, publishedIds);
 
-	setHeaders({
-		'cache-control': CACHE_CONTROL,
-		'vercel-cdn-cache-control': VERCEL_CDN_CACHE_CONTROL
-	});
+	setHeaders({ ...PUBLIC_TEMPLATES_CACHE_HEADERS });
 	return Response.json({ templates, nodes, points, templatePoints });
 };
 

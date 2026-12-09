@@ -20,6 +20,7 @@
 	import IconActionButton from '#lib/components/IconActionButton.svelte';
 	import { questionCart } from '#lib/stores/questionCart.svelte.ts';
 	import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
+	import { enterBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
 	import CartQuestionCard from '#lib/components/CartQuestionCard.svelte';
 	import TestModeDialog from '#lib/components/test/TestModeDialog.svelte';
 	import SaveSeriesDialog from '#lib/components/series/SaveSeriesDialog.svelte';
@@ -218,6 +219,10 @@
 		if (timeLimit !== undefined) {
 			params.set('time', String(timeLimit));
 		}
+
+		// Plein écran du navigateur : seulement dans ce clic (geste exigé) ; « En classe »
+		// a le sien (diaporama, réglage « Plein écran au lancement »)
+		if (mode !== 'display') enterBrowserFullscreen();
 
 		// Navigate to test page
 		goto(`/automaths/test?${params.toString()}`).then(() => {});

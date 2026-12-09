@@ -14,7 +14,7 @@ couvre:
   - src/lib/mathAST/cosmetic-transforms.ts
   - 'src/lib/questions/review/**'
   - 'src/lib/types/{question-display,question-template}.ts'
-  - 'src/lib/server/{evaluation-attempts,questions-bulk-status,template-publication,template-fact-sheet,grading-budget,corrected-detail,template-review,point-bounds,classification-node-error,classification-nodes,question-template-columns}.ts'
+  - 'src/lib/server/{evaluation-attempts,questions-bulk-status,template-publication,template-fact-sheet,grading-budget,corrected-detail,template-review,point-bounds,classification-node-error,classification-nodes,question-template-columns,templates-cache-headers}.ts'
   - 'src/routes/(protected)/dev/modeles/**'
   - src/lib/components/MathKeyboardClose.svelte
   - 'src/lib/components/dev/**'
@@ -403,7 +403,12 @@ _Vérifié le 2026-12-08._
     `fetchTemplates()` lit `/api/questions/templates/all` une fois par onglet (lectures
     simultanées partagées) ; naviguer entre ces pages ne recharge rien. Les pages admin
     invalident ce cache après écriture (`invalidate()`) : la relecture passe par `?frais=…`, adresse que
-    le cache de Vercel ne connaît pas.
+    le cache de Vercel ne connaît pas. La page `test` lit seulement **les modèles de sa série**
+    (`fetchSeriesTemplates(ids)`) : pris dans la liste de l'onglet si elle est lue (venue du
+    catalogue ou du panier), sinon par `/api/questions/templates/series` (identifiants triés sans
+    doublon, même adresse pour une même série ; `&frais=…` après `invalidate()`) ; cette lecture ne
+    marque pas la liste complète comme lue. Avant, un lien de série ouvert directement lisait toute la
+    liste (15,6 Mo, 2,4 à 4,6 s avant le premier octet, mesuré en prod le 2026-12-09). _Vérifié le 2026-12-09._
 - `/api/questions/templates/all` : liste publique (`{ templates, nodes, points, templatePoints }` :
   modèles publiés, nœuds non archivés de l'arbre, colonnes du rangement seulement, points du
   programme non archivés avec un niveau (`id, name, grade, rubrique, display_order, node_id`, tous
@@ -427,6 +432,11 @@ _Vérifié le 2026-12-08._
   L'éditeur, seul lecteur des cas de test, charge le modèle complet par son id. Le cache passe
   chaque ligne par `mapDbTemplateToForm` (`exercise_instruction` → `exerciseInstruction`…) : sans
   elle, la consigne d'exercice disparaîtrait des cartes Automaths.
+- `/api/questions/templates/series?ids=a,b,…` : les modèles publiés d'une série (1 à 50 UUID,
+  `MAX_SERIES_ITEMS`, validés par Zod, sinon 400), `{ templates }`. Mêmes règles que `/all` :
+  client anonyme, `TEMPLATE_COLUMNS`, publiés seulement, en-têtes de cache communs
+  (`server/templates-cache-headers.ts`), échec en 500 sans cache. Un identifiant inconnu ou non
+  publié est absent de la réponse : la ligne de la série est sautée. _Vérifié le 2026-12-09._
 - Routes : `src/routes/api/questions/` (`templates`, `templates/[id]`, `templates/bulk-status`,
   `generate/[id]`) ; leurs écritures (`POST`, `PUT`, `DELETE`, `bulk-status`) se gardent par
   `requireAdmin` et écrivent avec le client rendu (vrai compte admin, ou prof en mode
@@ -975,10 +985,11 @@ choix gardés en markdown, formules non extraites) ; `FillBlanksInput` met à sa
 `MultipleChoiceInput` (ronds ou carrés, lettres A, B, C, groupe `radiogroup` / `group` nommé
 « Case N : choix », flèches) dont la valeur est `formatChoiceAnswer(...)` en indices d'origine ;
 après validation, choix coché à tort et bons choix marqués (réponse connue seulement). Une case
-choix vide compte comme une case vide (`QuestionCard` : Valider grisé). Le texte d'aide « Remplissez
-les blancs avec vos réponses » n'apparaît que s'il y a une case à écrire (ni choix, ni figure, ni
-collection ou monnaie à construire, ni droite ou horloge à placer, ni barres à construire : toute case
-`construire`). Hors question
+choix vide compte comme une case vide (`QuestionCard` : Valider grisé). Plus de texte d'aide
+« Remplissez les blancs » sous les cases, ni de bouton ☰ de MathLive dans une case à écrire
+(`FillBlanksInput`, partout ; le clic droit ouvre toujours le menu) ; dans les séries (Contrôle blanc,
+Course aux nombres, Saisie), `centerBlanks` centre chaque paragraphe qui porte une case sous l'énoncé
+(chantier `panier-test-ux`, décision 5 ; _vérifié le 2026-12-09_). Hors question
 (`MarkdownRenderer`, cours, aperçu) : liste A, B, C non cliquable ; PDF (typst) : « A) … ».
 
 Tableau de signes à compléter (chantier [tableau-signes](../archive/wip/tableau-signes-progress.md)) :
