@@ -1627,6 +1627,7 @@ export type Database = {
 			};
 			class_journal_entries: {
 				Row: {
+					assessment_worksheet_ids: string[];
 					class_id: string;
 					created_at: string;
 					entry_date: string;
@@ -1637,6 +1638,7 @@ export type Database = {
 				};
 				ComputedFields: never;
 				Insert: {
+					assessment_worksheet_ids?: string[];
 					class_id: string;
 					created_at?: string;
 					entry_date: string;
@@ -1646,6 +1648,7 @@ export type Database = {
 					updated_at?: string;
 				};
 				Update: {
+					assessment_worksheet_ids?: string[];
 					class_id?: string;
 					created_at?: string;
 					entry_date?: string;
@@ -15493,6 +15496,7 @@ export type Database = {
 			are_classmates: { Args: { p_user_id: string }; Returns: boolean };
 			assert_can_read_student: { Args: { p_student_id: string }; Returns: undefined };
 			assert_teacher_or_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
+			assessment_release_at: { Args: { p_worksheet_id: string }; Returns: string };
 			auto_accept_exact_proposal: { Args: { p_proposal_id: string }; Returns: Json };
 			auto_activate_scheduled_tournaments: { Args: Record<PropertyKey, never>; Returns: number };
 			auto_complete_ended_tournaments: { Args: Record<PropertyKey, never>; Returns: number };
@@ -15667,6 +15671,7 @@ export type Database = {
 			check_marketplace_enabled: { Args: { p_student_id: string }; Returns: boolean };
 			check_match_status: { Args: Record<PropertyKey, never>; Returns: Json };
 			check_profanity_simple: { Args: { p_text: string }; Returns: boolean };
+			cited_worksheet_ids: { Args: { p_content: string }; Returns: string[] };
 			class_regularity_weeks: {
 				Args: { p_class_id: string; p_first_day: string; p_min_traces: number };
 				Returns: {
@@ -15990,6 +15995,7 @@ export type Database = {
 					user_id: string;
 				}[];
 			};
+			get_assessment_worksheet_for_student: { Args: { p_worksheet_id: string }; Returns: Json };
 			get_assignment_completion_stats: {
 				Args: { p_assignment_id: string };
 				Returns: {
@@ -16578,6 +16584,7 @@ export type Database = {
 				Args: { p_listing_id: string; p_user_id: string };
 				Returns: boolean;
 			};
+			hidden_assessment_worksheets: { Args: { p_ids: string[] }; Returns: string[] };
 			increment_rate_limit: { Args: { p_expires_at: string; p_key: string }; Returns: number };
 			initialize_default_categories: { Args: { p_class_id: string }; Returns: undefined };
 			insert_tutor_messages: {
@@ -16631,6 +16638,7 @@ export type Database = {
 				Args: { p_difficulty: string; p_match_type?: string };
 				Returns: Json;
 			};
+			journal_session_end_at: { Args: { p_class_id: string; p_date: string }; Returns: string };
 			latest_exercise_versions: {
 				Args: { p_exercise_ids: string[] };
 				Returns: {
@@ -16954,6 +16962,7 @@ export type Database = {
 			run_retention_c11: { Args: Record<PropertyKey, never>; Returns: Json };
 			run_weekly_best_bonuses: { Args: Record<PropertyKey, never>; Returns: undefined };
 			run_weekly_rewards: { Args: Record<PropertyKey, never>; Returns: undefined };
+			safe_time_zone: { Args: { p_tz: string }; Returns: string };
 			same_school: { Args: { p_other: string }; Returns: boolean };
 			save_evaluation_task_grid: { Args: { p_rows: Json; p_task_id: string }; Returns: number };
 			save_exercise_with_version: {
@@ -17149,6 +17158,7 @@ export type Database = {
 					seed: string;
 				}[];
 			};
+			strip_worksheet_references: { Args: { p_content: string; p_ids: string[] }; Returns: string };
 			student_assignment_view: {
 				Args: { p_assignment_id: string };
 				Returns: {
@@ -17217,6 +17227,7 @@ export type Database = {
 			unaccent: { Args: { '': string }; Returns: string };
 			unlock_cards: { Args: { p_entity_id: string }; Returns: number };
 			unlock_specific_cards: { Args: { p_card_ids: string[]; p_entity_id: string }; Returns: Json };
+			unreleased_assessment_worksheets: { Args: { p_ids: string[] }; Returns: string[] };
 			update_achievement_progress: {
 				Args: {
 					p_achievement_id: string;
@@ -17404,6 +17415,7 @@ export type Database = {
 				}[];
 			};
 			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
+			worksheet_reader_payload: { Args: { p_worksheet_id: string }; Returns: Json };
 			worksheet_track_line_labels: {
 				Args: { p_track_id: string; p_version_id: string };
 				Returns: {
