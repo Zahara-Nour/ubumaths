@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR d'affichage revue (Opus, aucun blocage), poussée._
+_Mis à jour le 2026-12-09, après #3822._
 
-- **État** : lot 1 publié en prod (#3820). PR d'affichage (§ 7) codée et commitée sur `feat/constructions-bibliotheque-affichage` (worktree `ubumaths-wt-constructions-bibliotheque-affichage`, `origin/main` fusionné) : `@repere` sur demande + barre latérale élargie. Tests verts, `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert, vu à l'écran (31 pages + essai `@repere`, ordi + iPhone).
-- **Prochaine action** : revue Opus faite (aucun blocage ; mineur « premier niveau » corrigé dans la doc). PR ouverte : `pnpm pr:merger <n>` ; si elle n'est pas `MERGED`, la suivre. Après merge : réécrire ce bloc.
-- **Lot 2 (gestes manquants)** : y ranger aussi trois défauts préexistants vus à l'écran : prime « ′ » peu lisible, noms des droites coupés au bord droit, **toile de 800 px qui dépasse à droite sur iPhone** (`/constructions/[id]`).
+- **État** : lot 1 publié en prod (#3820). PR d'affichage #3822 MERGÉE (sur `main`, **pas encore en prod** : attend un `deploy:prod` demandé par David) : `@repere` sur demande (§ 7) + barre latérale élargie à 96 px.
+- **Prochaine action** : lot 2 (gestes manquants : report de longueur, triangle par trois longueurs…, cf. § 2) — phase 0 à proposer à David avant de coder.
+- **Lot 2, défauts préexistants à y ranger** : prime « ′ » peu lisible, noms des droites coupés au bord droit, toile de 800 px qui dépasse à droite sur iPhone (`/constructions/[id]`).
 - **Publication** : une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
-- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration. Serveur de dev du worktree sur le port 5176 (l'arrêter par le port avant de retirer le worktree).
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-affichage` · `feat/constructions-bibliotheque-affichage`.
+- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration ; `@repere` seulement au premier niveau du script.
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
