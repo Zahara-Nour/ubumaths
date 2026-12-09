@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3802 (moteur) ; PR 1b (page « Blocs ») en cours._
+_Mis à jour le 2026-12-09, après #3803._
 
-- **État** : PR 1a #3802 mergée (moteur). PR 1b sur `feat/blockly-page` : page `/blocs`, blocs de listes, boîte à outils, console, tortue, aperçu Python, programme gardé dans le navigateur, entrée « Blocs » du menu (§ 5) · **Prochaine action** : PR 1b ouverte, la merger CI verte (`pnpm pr:merger`) ; puis étape 2 (exercices Blocks) = phase 0 à poser à David · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : `ubumaths-wt-blockly-playground-page` · `feat/blockly-page`
+- **État** : étape 1 finie — moteur (#3802) et page `/blocs` (#3803) mergés, pas encore en prod (`deploy:prod` sur demande de David seulement) · **Prochaine action** : étape 2, exercices Blocks (vérification par l'élève, rien d'enregistré) : écrire la phase 0 (comportements nominal / limite / erreur, modèle = exercices Python) et la poser à David, sans coder · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : aucun (en créer un pour l'étape 2)
 
 ---
 
@@ -142,3 +142,4 @@ Doc : [blockly.md](../systeme/blockly.md).
   seule ; test du programme gardé illisible (bloc inconnu : oublié, page utilisable). Laissé :
   aperçu à chaque événement (petits programmes), `upRange` de Blockly pour une boucle à bornes
   variables.
+- **Mergée** le 2026-12-09 (#3803).
