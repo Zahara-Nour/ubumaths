@@ -74,7 +74,9 @@ _Vérifié le 2026-12-08._
 | `src/lib/shared/blockly/toolbox/standard.ts`            | Boîte à outils : Logique, Boucles, Math, Texte, Listes, Variables, Fonctions                                                                                                                                                                                                                                                                     |
 | `src/lib/shared/blockly/generators/`                    | `generateCode` (générateurs Blockly, aperçu « Voir en Python »), enveloppes `wrapJavaScriptCode` / `wrapPythonCode`, garde-fous (longueur, boucles infinies)                                                                                                                                                                                     |
 | `src/lib/shared/blockly/lecture.ts`                     | Lecture commune (tortue, calcul) : état sérialisé → `BlocLu` vérifié (`lirePiles`), `premierBlocInconnu`, `nombreDeTours` ; chaque `BlocLu` garde son `id` Blockly et son `extra` (`extraState` brut)                                                                                                                                            |
-| `src/lib/shared/blockly/programme/interpreteur.ts`      | `executerProgramme(etat, { alea, limitePas })` : moteur de la page « Blocs », à part de `creerMoteur` ; valeurs typées, règles strictes ; rend sorties de console, tracé de la tortue, erreur avec `blocId` ; `messageErreurProgramme`, `ecrireValeur`, `BLOCS_PROGRAMME` (blocs exécutés) (cf. § Moteur de la page « Blocs »)                   |
+| `src/lib/shared/blockly/programme/interpreteur.ts`      | `executerProgramme(etat, { alea, limitePas, valeursDeDepart })` : moteur de la page « Blocs », à part de `creerMoteur` ; valeurs typées, règles strictes ; rend sorties de console, tracé de la tortue, erreur avec `blocId` ; `messageErreurProgramme`, `ecrireValeur`, `BLOCS_PROGRAMME` (blocs exécutés) (cf. § Moteur de la page « Blocs »)  |
+| `src/lib/shared/blockly/exercices/configuration.ts`     | Exercices Blocs : `configurationSchema` (Zod : cas, mode, exigences), `NOMS_DES_BLOCS` / `nomDuBloc` (cf. § Exercices Blocs)                                                                                                                                                                                                                     |
+| `src/lib/shared/blockly/exercices/verification.ts`      | `verifierExercice` (programme → blocs figés → exigences → cas), `problemesDeLaSolution`, `memesAffichages`, `figesIntacts`, `exigencesManquantes` (cf. § Exercices Blocs)                                                                                                                                                                        |
 | `src/lib/shared/blockly/nombres.ts`                     | Nombres des programmes (tortue, calcul) : `ecrireSansExposant`, `messageExposant` (refus de `1e2`), `toursEntiers` (nombre de tours entier ≥ 0 à l'arrondi du calcul près)                                                                                                                                                                       |
 | `src/lib/shared/blockly/calcul/interpreteur.ts`         | `executerCalcul(etat, nombre, niveau)` : interprète un programme de calcul (5e, 4e, 3e) pour un nombre de départ (ADR 0039), rend les nombres affichés ; `branchesNonParcourues` ; **moteur commun** `creerMoteur` / `preparerProgramme` (variables, calculs, conditions, « si », répétitions), partagé avec la tortue                           |
 | `src/lib/shared/blockly/calcul/notation.ts`             | `etatVersTexteCalcul` / `texteVersEtatCalcul` : `mettre résultat à nombre + 2 ; afficher résultat × 4` ↔ état Blockly ; `messageNiveau`, `conditionsDuProgramme`                                                                                                                                                                                 |
@@ -132,6 +134,39 @@ exercices (garde `calcul/__tests__/sans-blockly.test.ts`).
   division par zéro. « longueur de » accepte un texte ou une liste dans ses deux blocs.
 - **Affichage** (`ecrireValeur`) : nombres à la française à 12 chiffres significatifs
   (0,1 + 0,2 → `0,3`), `vrai` / `faux`, listes `[1 ; 2,5 ; 3]`.
+- **Valeurs de départ** (`valeursDeDepart`, par nom de variable) : posées avant l'exécution
+  (exercices : « n vaut 4 ») ; nom absent du programme ignoré, lu par `Object.hasOwn` (une
+  variable « constructor » ne lit pas le prototype), listes copiées.
+
+## Exercices Blocs
+
+`exercices/` (chantier `blockly-playground`, étape 2, phase 0 du 2026-12-09) : vérification
+automatique d'un programme d'élève, sans base ni Blockly (elle tournera sur le serveur).
+Configuration (`configurationSchema`) : 1 à 20 **cas** (valeurs de départ, au plus 10 variables,
+listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mode** et des
+**exigences**.
+
+- **Mode `solution`** : la solution du prof et le programme de l'élève sont lancés avec les
+  valeurs du cas et **le même hasard** (graine = rang du cas) ; on compare les affichages, et le
+  tracé (`memesTraces`) si l'un des deux utilise la tortue.
+- **Mode `affichages`** : les lignes tapées par le prof pour chaque cas (pas de dessin).
+- **Comparaison** (`memesAffichages`) : espaces et lignes vides de fin ignorés, deux nombres
+  égaux (`4`, `4,0`, `4.0`) égaux, le reste exact (majuscules comptées).
+- **Ordre** (`verifierExercice`) : (1) le programme se lit et n'est pas vide (`etape:
+'programme'`) ; (2) **blocs figés** du programme de départ intacts (`deletable: false` ; même
+  id, **unique** dans le programme, type, champs, forme `extraState`, place sous le même bloc et
+  dans la même entrée, actif — désactiver un bloc désactive ce qu'il contient, pas son suivant) ;
+  (3) **exigences** : boucle, condition, au plus N blocs, blocs interdits ; (4) les cas.
+- **Blocs regardés** : ce que l'interpréteur exécute — ombres comprises (un calcul glissé en ombre
+  reste un calcul interdit), sans les piles qui commencent par un bloc valeur (jamais exécutées).
+  « Au plus N blocs » ne compte pas les ombres simples (nombre, texte par défaut).
+- **Cas caché** : ne rend que `reussi`, `cache` et le message d'une erreur, sans nombre calculé
+  (`entier-attendu`, `hors-liste` ont un message générique : « 7,5 » trahirait n = 7).
+- **Coût borné** : `BUDGET_DE_PAS` (5 × 200 000) pour tous les cas de l'élève, autant pour la
+  solution ; une console coupée (> 1 000 lignes) n'est jamais égale.
+- **Enregistrement** (`problemesDeLaSolution`) : la solution garde les figés, tient les
+  exigences, réussit chaque cas sans erreur, dans le budget et sans console coupée ; en mode `solution`, elle affiche ou dessine
+  quelque chose (sinon tout programme réussirait).
 
 ## Invariants
 

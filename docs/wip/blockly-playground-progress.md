@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 de l'étape 2 posée._
+_Mis à jour le 2026-12-09, après #3808._
 
-- **État** : étape 1 finie (#3802, #3803 mergés, pas en prod) ; phase 0 de l'étape 2 (exercices Blocs) écrite, § 6 · **Prochaine action** : phase 0 validée : créer le worktree `ubumaths-wt-blockly-exercices`, tests rouges puis code · **En attente de David** : rien (phase 0 validée) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; migration → question d'accès avant tout SQL · **Worktree / branche** : aucun
+- **État** : étape 2 (exercices Blocs) : phase 0 validée (§ 6), découpage 2a / 2b / 2c (§ 7) ; 2a (vérification seule, `exercices/`) mergée (#3808), rien en prod · **Prochaine action** : PR 2b dans un worktree neuf (`ubumaths-wt-blockly-exercices-base`) : table des exercices + table à part pour la solution et les cas cachés (auteur seul, modèle des énigmes `riddle_solutions` : le serveur la lit par le client service, seulement pour un exercice déjà lu sous la RLS de la personne) ; routes prof et publiques (vérifier, borné en fréquence) ; tests d'intégration vus rouges ; `code-reviewer` + `security-auditor` · **En attente de David** : rien (accès tranché en Q1) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` (tests) ; imports `#lib` avec extension (`.ts`) ; exercices Python : solution lisible en base pour un exercice public, à NE PAS reproduire · **Worktree / branche** : aucun
 
 ---
 
@@ -208,3 +208,32 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
   - **Q4** : vérification de structure, comme `ast_requirements` en Python, faite avant le
     résultat : doit utiliser une boucle, une condition, au plus N blocs, sans tel bloc.
   - **Q5** : blocs figés dans le programme de départ.
+
+## 7. Étape 2 — découpage (2026-12-09, worktree `ubumaths-wt-blockly-exercices`)
+
+- **PR 2a — vérification seule** (`src/lib/shared/blockly/exercices/`, sans base) : valeurs de
+  départ dans `executerProgramme` (par nom de variable) ; `verifierExercice` : exigences de
+  structure d'abord (boucle, condition, au plus N blocs, sans tel bloc), blocs figés intacts
+  (même id, type, champs, parent), puis chaque cas — mode « solution » (affichages + dessin,
+  même hasard des deux côtés) ou mode « affichages » (lignes tapées par le prof) ; comparaison :
+  espaces de fin ignorés, `4` = `4.0`, majuscules comptées ; `verifierSolution` (la solution
+  réussit ses cas et exigences) ; schéma Zod de la configuration (1 à 20 cas, au moins un
+  visible). Revue `code-reviewer` opus (correction des réponses).
+- **PR 2b — base et API** : table des exercices Blocs, RLS (accès de Q1), routes prof (créer,
+  modifier, supprimer, lister les siens) et publiques (lire, vérifier, borné en fréquence) ;
+  tests d'intégration ; `code-reviewer` + `security-auditor`.
+- **PR 2c — pages** : formulaire du prof, page de l'exercice (Lancer, Vérifier, Recommencer),
+  liste des exercices publics, entrée de menu.
+
+## 8. PR 2a — vérification (2026-12-09, branche `feat/blockly-exercices`)
+
+- `exercices/configuration.ts` (Zod, `NOMS_DES_BLOCS`), `exercices/verification.ts`
+  (`verifierExercice`, `problemesDeLaSolution`), `valeursDeDepart` dans `executerProgramme`,
+  `VALEURS` exporté. Doc : `docs/systeme/blockly.md` § Exercices Blocs.
+- Revue `code-reviewer` (opus), tout corrigé, chaque point avec un test vu rouge avant : ombres
+  parcourues (un bloc interdit glissé en ombre) ; piles qui commencent par une valeur ignorées
+  (boucle « présente » jamais exécutée) ; identifiant en double refusé (copie intacte d'un figé
+  modifié) ; `extraState` d'un figé comparé (« sinon » ajouté) ; message d'un cas caché sans
+  nombre calculé ; console coupée jamais égale ; budget de pas commun à tous les cas.
+- Vérifications : tests blockly 455 verts, `check:incremental` 0 erreur, `types:cliquet` tenu,
+  `lint:fast` propre.
