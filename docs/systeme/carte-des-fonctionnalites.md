@@ -148,7 +148,9 @@ _Vérifié le 2026-12-08._
   [roue des publics](#la-roue-des-publics-et-les-trois-vues) dérive autour de Père Ubu et mène aux
   trois vues. Père Ubu mène au [Tour du Royaume](#le-tour-du-royaume-royaume) (pas de lien texte
   « Visiter le Royaume »). Le bouton « Infos et confidentialité »
-  (pages légales, `/a-propos`) est dans le coin inférieur droit (`src/routes/+layout.svelte`).
+  (pages légales, `/a-propos`) est une icône « ? » flottante dans le coin inférieur droit, sans
+  bande de pied de page (`src/routes/+layout.svelte`) ; la dépêche garde une marge de chaque côté
+  pour ne pas passer dessous sur téléphone.
 - **En-tête** (`src/lib/components/Header.svelte`) : « Connexion » en haut à droite ; l'inscription
   n'est atteinte que depuis la page de connexion (« Créer un compte »).
 - **Menu** (`PUBLIC_NAV_ITEMS`) : Accueil, Automaths, Jeux, Python (élève, prof), La Tortue, Programmes de calcul, Calculatrice, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), Zygomatics. Glossaire et Almanach n'y sont pas (décision de David du 2026-10-12 : le menu garde Automaths et le Shtam, les plus vivants).
