@@ -202,4 +202,68 @@ describe('questionTemplatesCache', () => {
 		// @ts-expect-error — nom de la colonne (lignes brutes), absent aussi
 		void modele?.test_specs;
 	});
+	describe('fetchSeriesTemplates : les modèles d’une série seulement', () => {
+		const A = '11111111-1111-4111-8111-111111111111';
+		const B = '22222222-2222-4222-8222-222222222222';
+
+		function reponseSerie(templates: Array<{ id: string }>, ok = true) {
+			return { ok, json: async () => ({ templates }) } as Response;
+		}
+
+		it('liste complète pas encore lue : lit seulement ces modèles, ids triés sans doublon', async () => {
+			fetchMock.mockResolvedValueOnce(reponseSerie([{ id: A }, { id: B }]));
+
+			const modeles = await questionTemplatesCache.fetchSeriesTemplates([B, A, B]);
+
+			expect(fetchMock).toHaveBeenCalledTimes(1);
+			expect(fetchMock).toHaveBeenCalledWith(`/api/questions/templates/series?ids=${A},${B}`);
+			expect(modeles.map((t) => t.id)).toEqual([A, B]);
+			// La liste complète n'est pas pour autant marquée lue (catalogue intact)
+			expect(questionTemplatesCache.isLoaded).toBe(false);
+			expect(questionTemplatesCache.templates).toEqual([]);
+		});
+
+		it('convertit les lignes de la base comme la liste complète (consigne d’exercice)', async () => {
+			fetchMock.mockResolvedValueOnce(
+				reponseSerie([{ id: A, exercise_instruction: 'Calculer.' } as { id: string }])
+			);
+			const [modele] = await questionTemplatesCache.fetchSeriesTemplates([A]);
+			expect(modele?.exerciseInstruction).toBe('Calculer.');
+		});
+
+		it('liste complète déjà lue (venue du panier) : aucune lecture, modèles pris dedans', async () => {
+			fetchMock.mockResolvedValueOnce(reponse([{ id: A }, { id: B }, { id: 'autre' }]));
+			await questionTemplatesCache.fetchTemplates();
+			fetchMock.mockClear();
+
+			const modeles = await questionTemplatesCache.fetchSeriesTemplates([B]);
+
+			expect(fetchMock).not.toHaveBeenCalled();
+			expect(modeles.map((t) => t.id)).toEqual([B]);
+		});
+
+		it('après invalidate() : relit en contournant le cache de Vercel', async () => {
+			await questionTemplatesCache.fetchTemplates();
+			questionTemplatesCache.invalidate();
+			fetchMock.mockResolvedValueOnce(reponseSerie([{ id: A }]));
+
+			await questionTemplatesCache.fetchSeriesTemplates([A]);
+
+			expect(fetchMock).toHaveBeenLastCalledWith(
+				expect.stringMatching(new RegExp(`^/api/questions/templates/series\\?ids=${A}&frais=\\d+$`))
+			);
+		});
+
+		it('échec de lecture : rejette, pour que la page le dise', async () => {
+			fetchMock.mockResolvedValueOnce(reponseSerie([], false));
+			await expect(questionTemplatesCache.fetchSeriesTemplates([A])).rejects.toThrow(
+				'Impossible de charger les modèles'
+			);
+		});
+
+		it('série vide : aucune lecture', async () => {
+			expect(await questionTemplatesCache.fetchSeriesTemplates([])).toEqual([]);
+			expect(fetchMock).not.toHaveBeenCalled();
+		});
+	});
 });

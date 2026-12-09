@@ -10,6 +10,7 @@
 	import type { PageData } from './$types';
 	import type { SeriesItem } from '#lib/validation/series.ts';
 	import type { ClassroomItem, TestMode, TestSession } from '#lib/types/test.ts';
+	import type { CatalogueTemplate } from '#lib/questions/types.ts';
 	import { AlertCircle } from '@lucide/svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -48,6 +49,12 @@
 	let testSession = $state<TestSession | null>(null);
 	// « En classe » et « Contrôle blanc » : chaque question porte sa durée et son modèle
 	let seriesItems = $state<ClassroomItem[]>([]);
+	/**
+	 * Modèles de la série SEULEMENT (`fetchSeriesTemplates`) : pris dans la liste
+	 * de l'onglet si elle est lue (venue du panier), sinon lus à part. Plus
+	 * jamais les 15 Mo du catalogue pour un lien ouvert directement.
+	 */
+	let seriesTemplates = $state<CatalogueTemplate[]>([]);
 	let isLoading = $state(true);
 	// Origine de l'entraînement : panier, ou travail libre (`?depuis=travail-libre`)
 	let practice = $derived(practiceReturn(page.url.searchParams));
@@ -102,7 +109,7 @@
 		data.user && !assignmentId
 			? {
 					notionOf: (templateId: string) =>
-						questionTemplatesCache.templates.find((template) => template.id === templateId)
+						seriesTemplates.find((template) => template.id === templateId)
 							?.classification_node_id ?? null
 				}
 			: null
@@ -135,6 +142,7 @@
 			}
 
 			seriesSeed = launch.seed;
+			await loadSeriesTemplates(launch.lines);
 			startSeries(launch.mode, launch.lines, launch.timeLimit);
 			isLoading = false;
 		} catch (err) {
@@ -213,7 +221,7 @@
 		if (start.preview) {
 			// Aperçu : les modèles sont chargés seulement maintenant (la page d'un
 			// élève en évaluation n'en reçoit aucun)
-			await questionTemplatesCache.fetchTemplates();
+			await loadSeriesTemplates(start.evaluation.items);
 			seriesItems = generateSeriesItems(start.evaluation.items, {
 				excludeCourseCards: true,
 				// Comme le tirage du serveur : pas de case Python dans une évaluation (outil 49)
@@ -305,11 +313,25 @@
 		};
 	}
 
+	/**
+	 * Modèles des lignes de la série. Lecture en échec (hors ligne) : le dire,
+	 * rien ne démarre.
+	 */
+	async function loadSeriesTemplates(series: SeriesItem[]) {
+		try {
+			seriesTemplates = await questionTemplatesCache.fetchSeriesTemplates(
+				series.map((item) => item.templateId)
+			);
+		} catch {
+			throw new Error(
+				'Aucun modèle disponible. Veuillez vous reconnecter à Internet et recharger la page.'
+			);
+		}
+	}
+
 	/** Toutes les lignes de la série sont-elles des cartes de cours ? */
 	function onlyCourseCards(series: SeriesItem[]): boolean {
-		const byId = new Map(
-			questionTemplatesCache.templates.map((template) => [template.id, template])
-		);
+		const byId = new Map(seriesTemplates.map((template) => [template.id, template]));
 		return series.every((item) => {
 			const template = byId.get(item.templateId);
 			return template !== undefined && isCourseCard(template);
@@ -318,7 +340,7 @@
 
 	/**
 	 * Questions d'une série, chacune avec sa durée et son modèle
-	 * (`buildSeriesItems`) ; modèles lus dans le cache de l'onglet. Avec une graine
+	 * (`buildSeriesItems`) ; modèles de la série (`loadSeriesTemplates`). Avec une graine
 	 * de série, les graines des questions en sont tirées, à neuf à chaque appel.
 	 */
 	function generateSeriesItems(
@@ -329,15 +351,7 @@
 			choiceCases?: boolean;
 		} = {}
 	): ClassroomItem[] {
-		const templates = questionTemplatesCache.templates;
-
-		// Aucun modèle du tout (hors ligne, sans cache) : échec explicite
-		if (templates.length === 0) {
-			throw new Error(
-				'Aucun modèle disponible. Veuillez vous reconnecter à Internet et recharger la page.'
-			);
-		}
-		return buildSeriesItems(series, templates, {
+		return buildSeriesItems(series, seriesTemplates, {
 			...options,
 			nextSeed: seriesSeed === undefined ? undefined : seriesSeedSequence(seriesSeed)
 		});
@@ -542,17 +556,9 @@
 		}
 	}
 
-	// Initialize on mount
+	// Modèles : ceux de la série seulement, lus par `initializeTest` (évaluation
+	// assignée : aucun, le serveur tire les questions ; l'aperçu du prof les lit)
 	onMount(async () => {
-		// Évaluation assignée : aucun modèle n'est chargé (le serveur tire les
-		// questions ; l'aperçu du prof les chargera lui-même)
-		if (!new URL(page.url.href).searchParams.has('assignment')) {
-			// Modèles : cache de l'onglet, lu une fois (déjà là si on vient du catalogue
-			// ou du panier ; sinon lu maintenant, lien de série ouvert directement)
-			await questionTemplatesCache.fetchTemplates();
-		}
-
-		// Initialize test after cache is ready
 		await initializeTest();
 	});
 </script>
