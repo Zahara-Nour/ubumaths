@@ -52,6 +52,18 @@ export interface ResumeExercice {
 	updated_at: string;
 }
 
+/** Une affectation telle que l'API la rend au prof (`[id]/affectations`). */
+export interface AffectationLue {
+	id: string;
+	classId: string | null;
+	classe: string | null;
+	studentId: string | null;
+	eleve: string | null;
+	dueDate: string | null;
+	maxAttempts: number | null;
+	le: string;
+}
+
 // ============================================================================
 // FUNCTIONS
 // ============================================================================

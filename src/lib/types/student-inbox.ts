@@ -11,7 +11,13 @@
  */
 
 export type WorkSource =
-	'assessment' | 'exercise' | 'worksheet' | 'python' | 'python_notebook' | 'python_file';
+	| 'assessment'
+	| 'exercise'
+	| 'worksheet'
+	| 'python'
+	| 'python_notebook'
+	| 'python_file'
+	| 'blockly';
 
 export type WorkStatus = 'todo' | 'done';
 
@@ -22,7 +28,7 @@ export type WorkStatus = 'todo' | 'done';
  */
 export interface WorkItem {
 	source: WorkSource;
-	/** Source item id (evaluation.id, exercise.id, worksheet.id, python_exercise.id, python_notebook.id, python_file.id). */
+	/** Source item id (evaluation.id, exercise.id, worksheet.id, python_exercise.id, python_notebook.id, python_file.id, blockly_exercise.id). */
 	itemId: string;
 	/** Row id in the corresponding *_assignments table. */
 	assignmentId: string;

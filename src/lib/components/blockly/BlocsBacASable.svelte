@@ -59,6 +59,8 @@
 		recommencer?: boolean;
 		/** Menu « Figer ce bloc » (programme de départ, formulaire du prof). */
 		figer?: boolean;
+		/** Programme montré sans pouvoir le changer (essai d'un élève relu par le prof) ; « Lancer » reste. */
+		lectureSeule?: boolean;
 		/** Nom du panneau, pour distinguer deux éditeurs sur une page. */
 		nom?: string;
 		/** Hauteur de l'éditeur (classes Tailwind). */
@@ -101,6 +103,7 @@
 		valeursDeDepart = undefined,
 		recommencer = true,
 		figer = false,
+		lectureSeule = false,
 		nom = 'blocs',
 		classeHauteur = HAUTEUR_PAGE,
 		onglet = $bindable('blocs'),
@@ -310,6 +313,28 @@
 		etape = -1;
 	}
 
+	/**
+	 * Remplace le programme par un autre (« Reprendre ce programme » d'un essai). Faux si le
+	 * programme est illisible (blocs retirés depuis) : l'espace est alors remis au départ.
+	 */
+	export function chargerProgramme(programme: unknown): boolean {
+		const espace = workspace;
+		if (!espace || typeof programme !== 'object' || programme === null) return false;
+		nomRefuse = null;
+		remettreAZero();
+		espace.clear();
+		try {
+			BlocklyCore.serialization.workspaces.load(programme, espace);
+		} catch {
+			espace.clear();
+			chargerDepart(espace);
+			return false;
+		}
+		marquerFiges(espace);
+		apresModification(espace);
+		return true;
+	}
+
 	/** « Effacer tout » (page « Blocs ») ou « Recommencer » (exercice : le départ revient). */
 	function effacerTout(): void {
 		nomRefuse = null;
@@ -378,7 +403,9 @@
 				Tout de suite
 			</Button>
 		{/if}
-		{#if depart && recommencer}
+		{#if lectureSeule}
+			<!-- Lecture seule : ni « Recommencer » ni « Effacer tout » -->
+		{:else if depart && recommencer}
 			<Button variant="ghost" onclick={effacerTout} disabled={!workspace}>
 				<RotateCcw class="size-4" aria-hidden="true" />
 				Recommencer
@@ -405,6 +432,7 @@
 		>
 			<BlocklyWorkspace
 				bind:workspace
+				readonly={lectureSeule}
 				toolbox={PROGRAMME_TOOLBOX}
 				textes={MESSAGES_PROGRAMME}
 				onchange={handleChange}

@@ -2,7 +2,8 @@
  * GET /api/blockly-exercises/[id]/essais — les essais d'un élève sur un exercice Blocs
  *
  * - l'élève : SES essais (les plus récents d'abord, programme compris pour « Reprendre ce
- *   programme ») et ses affectations de l'exercice, avec le nombre d'essais déjà faits ;
+ *   programme »), ses affectations de l'exercice (à son nom ou à sa classe, avec le nombre
+ *   d'essais déjà faits) et `reussi` : un essai réussi, même au-delà des essais relus (Q4) ;
  * - le prof : `?eleve=<uuid>`, les essais de cet élève.
  *
  * Tout est lu sous la RLS de la personne : un élève ne lit que ses essais (même sorti de la
@@ -11,6 +12,7 @@
 import { error } from '@sveltejs/kit';
 
 import {
+	aReussi,
 	compterEssais,
 	essaisQuerySchema,
 	lireEssais
@@ -54,7 +56,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	// L'élève : ses affectations de cet exercice (classe où il est actif, ou à son nom).
 	const { data: affectations, error: erreurAffectations } = await locals.supabase
 		.from('blockly_exercise_assignments')
-		.select('id, due_date, max_attempts')
+		.select('id, due_date, max_attempts, student_id')
 		.eq('exercise_id', exerciceId)
 		.order('created_at', { ascending: true })
 		.order('id', { ascending: true });
@@ -66,18 +68,23 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const siennes = profile.role === 'student' ? (affectations ?? []) : [];
 
 	// Compté en base, par affectation : les essais relus ci-dessus sont bornés (`ESSAIS_LUS_MAX`).
-	const faits = await Promise.all(
-		siennes.map((affectation) => compterEssais(locals.supabase, affectation.id, user.id))
-	);
-	if (faits.some((nombre) => nombre === null)) {
+	const [faits, reussi] = await Promise.all([
+		Promise.all(
+			siennes.map((affectation) => compterEssais(locals.supabase, affectation.id, user.id))
+		),
+		aReussi(locals.supabase, exerciceId, user.id)
+	]);
+	if (faits.some((nombre) => nombre === null) || reussi === null) {
 		logger.error('Comptage des essais Blocs impossible');
 		throw error(500, 'Impossible de charger les essais');
 	}
 
 	return Response.json({
 		essais,
+		reussi,
 		affectations: siennes.map((affectation, i) => ({
 			id: affectation.id,
+			aSonNom: affectation.student_id === user.id,
 			dueDate: affectation.due_date,
 			maxAttempts: affectation.max_attempts,
 			essaisFaits: faits[i] ?? 0

@@ -195,12 +195,16 @@ async function essaisEnBase(exerciceId: string, eleveId: string) {
 	return data ?? [];
 }
 
-/** Écrit `combien` essais (numéros 1 à `combien`) par le client service ; le dernier réussi. */
+/**
+ * Écrit `combien` essais (numéros 1 à `combien`) par le client service ; seul l'essai numéro
+ * `reussiAu` est réussi (le dernier par défaut).
+ */
 async function ecrireEssais(
 	exerciceId: string,
 	affectationId: string,
 	eleveId: string,
-	combien: number
+	combien: number,
+	reussiAu = combien
 ) {
 	const lignes = Array.from({ length: combien }, (_, i) => ({
 		exercise_id: exerciceId,
@@ -209,8 +213,10 @@ async function ecrireEssais(
 		attempt_number: i + 1,
 		program: DEPART,
 		verdict: {},
-		is_correct: i === combien - 1,
-		exercise_updated_at: new Date().toISOString()
+		is_correct: i === reussiAu - 1,
+		exercise_updated_at: new Date().toISOString(),
+		// Dates croissantes : l'essai numéro 1 est le plus ancien
+		created_at: new Date(Date.UTC(2026, 0, 1) + i * 1000).toISOString()
 	}));
 	const { error } = await service.from('blockly_exercise_attempts').insert(lignes);
 	if (error) throw new Error(`essais non écrits : ${error.message}`);
@@ -493,6 +499,7 @@ describe('exercices Blocs donnés : routes', () => {
 		expect(lu.status).toBe(200);
 		const corps = lu.corps as {
 			essais: { numero: number; reussi: boolean; programme: unknown }[];
+			reussi: boolean;
 			affectations: { id: string; maxAttempts: number; essaisFaits: number }[];
 		};
 		expect(corps.essais.map((e) => [e.numero, e.reussi])).toEqual([
@@ -500,8 +507,9 @@ describe('exercices Blocs donnés : routes', () => {
 			[1, false]
 		]);
 		expect(corps.essais[0]?.programme).toMatchObject({ blocks: { languageVersion: 0 } });
+		expect(corps.reussi).toBe(true);
 		expect(corps.affectations).toEqual([
-			{ id: affectationClasse, dueDate: null, maxAttempts: 2, essaisFaits: 2 }
+			{ id: affectationClasse, aSonNom: false, dueDate: null, maxAttempts: 2, essaisFaits: 2 }
 		]);
 	});
 
@@ -557,8 +565,21 @@ describe('exercices Blocs donnés : routes', () => {
 		const lu = await appeler(essaisRoute, eleve3, { id: grosId });
 		expect(lu.status).toBe(200);
 		expect((lu.corps as { affectations: unknown[] }).affectations).toEqual([
-			{ id: affectationId, dueDate: null, maxAttempts: null, essaisFaits: 1001 }
+			{ id: affectationId, aSonNom: true, dueDate: null, maxAttempts: null, essaisFaits: 1001 }
 		]);
+	});
+
+	it('« Réussi » acquis même quand l’essai réussi n’est plus parmi les essais relus', async () => {
+		const ancienId = await creerPrive(prof, 'zz-ancien');
+		const affectationId = await donner(prof, ancienId, { studentId: eleve3.id });
+		await ecrireEssais(ancienId, affectationId, eleve3.id as string, 150, 1);
+
+		const lu = await appeler(essaisRoute, eleve3, { id: ancienId });
+		expect(lu.status).toBe(200);
+		const corps = lu.corps as { essais: { reussi: boolean }[]; reussi: boolean };
+		expect(corps.essais).toHaveLength(100);
+		expect(corps.essais.some((essai) => essai.reussi)).toBe(false);
+		expect(corps.reussi).toBe(true);
 	});
 
 	// --- 4. Supprimer, retirer -------------------------------------------------

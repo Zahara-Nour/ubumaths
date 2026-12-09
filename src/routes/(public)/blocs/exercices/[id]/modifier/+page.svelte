@@ -3,6 +3,7 @@
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { TriangleAlert } from '@lucide/svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import ExerciceBlocsFormulaire from '#lib/components/blockly/ExerciceBlocsFormulaire.svelte';
 	import {
@@ -31,6 +32,18 @@
 		<BackLink href="/blocs/exercices/mes-exercices" label="Retour à mes exercices Blocs" />
 		<h1 class="text-2xl font-bold">Modifier « {data.exercice.title} »</h1>
 	</div>
+	{#if data.donne}
+		<p
+			class="flex items-start gap-2 rounded-md border border-border bg-muted px-3 py-2 text-sm"
+			role="note"
+		>
+			<TriangleAlert class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+			<span>
+				Cet exercice est déjà donné à des élèves. Leurs essais passés gardent le verdict qu’ils ont
+				reçu alors ; un nouveau programme de départ remet leur éditeur à zéro.
+			</span>
+		</p>
+	{/if}
 	{#key data.exercice.id}
 		<ExerciceBlocsFormulaire
 			{initial}

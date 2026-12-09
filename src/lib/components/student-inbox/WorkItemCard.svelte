@@ -31,7 +31,8 @@
 		FileCode,
 		GraduationCap,
 		Clock,
-		NotebookPen
+		NotebookPen,
+		Puzzle
 	} from '@lucide/svelte';
 	import { resolvePath } from '#lib/navigation/resolve-path.ts';
 	import { formatDistanceToNow } from 'date-fns';
@@ -94,6 +95,12 @@
 			badgeVariant: 'outline',
 			cta: 'Ouvrir',
 			icon: FileCode
+		},
+		blockly: {
+			label: 'Blocs',
+			badgeVariant: 'outline',
+			cta: 'Programmer',
+			icon: Puzzle
 		}
 	};
 

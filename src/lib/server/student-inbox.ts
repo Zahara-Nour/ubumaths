@@ -52,14 +52,16 @@ export async function getStudentWorkInbox(
 		worksheetItems,
 		pythonItems,
 		pythonNotebookItems,
-		pythonFileItems
+		pythonFileItems,
+		blocklyItems
 	] = await Promise.all([
 		fetchAssessmentItems(supabase, userId, classIds),
 		fetchExerciseItems(supabase, userId, classIds),
 		fetchWorksheetItems(supabase, userId, classIds),
 		fetchPythonItems(supabase, userId, classIds),
 		fetchPythonNotebookItems(supabase, userId, classIds),
-		fetchPythonFileItems(supabase, userId, classIds)
+		fetchPythonFileItems(supabase, userId, classIds),
+		fetchBlocklyItems(supabase, userId, classIds)
 	]);
 
 	const all = [
@@ -68,7 +70,8 @@ export async function getStudentWorkInbox(
 		...worksheetItems,
 		...pythonItems,
 		...pythonNotebookItems,
-		...pythonFileItems
+		...pythonFileItems,
+		...blocklyItems
 	];
 	const deduped = dedupItems(all);
 	const now = new Date();
@@ -638,6 +641,79 @@ async function fetchPythonItems(
 			doneAt,
 			href: `/python-exercises/${assignment.exercise_id}`,
 			assignedAt: assignment.created_at
+		};
+	});
+}
+
+// ============================================================================
+// EXERCICES BLOCS
+// ============================================================================
+
+/**
+ * Exercices Blocs donnés (journal `blockly-playground`, PR 3b) : à la classe active ou à son
+ * nom. « Fait » = un essai réussi, acquis pour de bon (§ 11, Q4) ; `doneAt` = le premier.
+ * Donné à son nom ET à sa classe : la carte à son nom l'emporte (`dedupItems`), comme sur la
+ * page de l'exercice. Une affectation retirée disparaît ; les essais, eux, restent.
+ */
+async function fetchBlocklyItems(
+	supabase: TypedSupabaseClient,
+	userId: string,
+	classIds: string[]
+): Promise<WorkItem[]> {
+	let query = supabase
+		.from('blockly_exercise_assignments')
+		.select('id, exercise_id, class_id, student_id, due_date, created_at');
+	if (classIds.length > 0) {
+		query = query.or(`student_id.eq.${userId},class_id.in.(${classIds.join(',')})`);
+	} else {
+		query = query.eq('student_id', userId);
+	}
+	const { data: affectationsLues, error: affectationsErr } = await query;
+	logError('blockly.assignments', affectationsErr);
+	const affectations = affectationsLues ?? [];
+	if (affectations.length === 0) return [];
+
+	const exerciseIds = Array.from(new Set(affectations.map((a) => a.exercise_id)));
+	const referencedClassIds = Array.from(
+		new Set(affectations.map((a) => a.class_id).filter((id): id is string => id !== null))
+	);
+
+	const [exercicesRes, reussisRes, classNames] = await Promise.all([
+		supabase.from('blockly_exercises').select('id, title').in('id', exerciseIds),
+		supabase
+			.from('blockly_exercise_attempts')
+			.select('exercise_id, created_at')
+			.eq('student_id', userId)
+			.eq('is_correct', true)
+			.in('exercise_id', exerciseIds),
+		fetchClassNames(supabase, referencedClassIds)
+	]);
+	logError('blockly.exercises', exercicesRes.error);
+	logError('blockly.attempts', reussisRes.error);
+
+	const titreParExercice = new Map((exercicesRes.data ?? []).map((row) => [row.id, row.title]));
+	const premierReussi = new Map<string, string>();
+	for (const row of reussisRes.data ?? []) {
+		const actuel = premierReussi.get(row.exercise_id);
+		if (!actuel || row.created_at < actuel) premierReussi.set(row.exercise_id, row.created_at);
+	}
+
+	return affectations.map<WorkItem>((affectation) => {
+		const doneAt = premierReussi.get(affectation.exercise_id) ?? null;
+		return {
+			source: 'blockly' satisfies WorkSource,
+			itemId: affectation.exercise_id,
+			assignmentId: affectation.id,
+			title: titreParExercice.get(affectation.exercise_id) ?? '',
+			classId: affectation.class_id,
+			className: affectation.class_id ? (classNames.get(affectation.class_id) ?? null) : null,
+			via: affectation.student_id === userId ? 'direct' : 'class',
+			dueAt: affectation.due_date,
+			status: doneAt ? 'done' : 'todo',
+			viewed: false,
+			doneAt,
+			href: `/blocs/exercices/${affectation.exercise_id}`,
+			assignedAt: affectation.created_at
 		};
 	});
 }
