@@ -31,7 +31,7 @@ import type { RequestHandler } from './$types';
 const logger = createServerLogger('api/blockly-exercises/[id]/verifier/+server');
 
 /** Une vérification coûte jusqu'à 2 × `BUDGET_DE_PAS` : 20 par minute et par personne. */
-export const VERIFICATIONS_PAR_MINUTE = 20;
+const VERIFICATIONS_PAR_MINUTE = 20;
 
 // ============================================================================
 // HANDLERS
