@@ -14,8 +14,10 @@
 		FileDown,
 		Rocket,
 		Save,
+		Share2,
 		AlertCircle
 	} from '@lucide/svelte';
+	import IconActionButton from '#lib/components/IconActionButton.svelte';
 	import { questionCart } from '#lib/stores/questionCart.svelte.ts';
 	import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 	import CartQuestionCard from '#lib/components/CartQuestionCard.svelte';
@@ -60,8 +62,24 @@
 
 	// Reactive cart state
 	let cartItems = $derived(questionCart.allItems);
+	/** Lignes qui comptent (au moins une répétition) : test, lien, enregistrement */
+	let activeItems = $derived(questionCart.activeItems);
 	let isEmpty = $derived(cartItems.length === 0);
 	let totalInstances = $derived(questionCart.totalInstances);
+	/** Lignes à 0 répétition : gardées, mises de côté */
+	let ignoredCount = $derived(cartItems.length - activeItems.length);
+	/** Résumé de la barre d'actions : « 10 questions · 2 modèles · 1 à 0 » */
+	let summary = $derived(
+		[
+			`${totalInstances} question${totalInstances > 1 ? 's' : ''}`,
+			`${activeItems.length} modèle${activeItems.length > 1 ? 's' : ''}`,
+			...(ignoredCount > 0 ? [`${ignoredCount} à 0`] : [])
+		].join(' · ')
+	);
+	/** Raison commune des actions indisponibles quand toutes les lignes sont à 0 */
+	let noQuestionReason = $derived(
+		activeItems.length === 0 ? 'Toutes les questions sont à 0 répétition' : null
+	);
 
 	// Durées trop courtes (chantier `durees-trop-courtes`) et durées observées
 	// (chantier `durees-ajustees`) chez les élèves du prof
@@ -91,6 +109,7 @@
 	// Test dialog state
 	let testDialogOpen = $state(false);
 	let saveSeriesDialogOpen = $state(false);
+	let shareDialogOpen = $state(false);
 
 	// Série reçue par un lien `?modeles=…` alors que le panier n'est pas vide (Q45)
 	let incomingSeries = $state<SeriesItem[] | null>(null);
@@ -150,7 +169,7 @@
 		questionCart.incrementQuantity(templateId);
 	}
 
-	/** Une question de moins ; la dernière retire la ligne */
+	/** Une question de moins ; à 0 la ligne reste (la corbeille la retire) */
 	function handleDecrementQuantity(templateId: string) {
 		questionCart.decrementQuantity(templateId);
 	}
@@ -192,7 +211,7 @@
 	function handleTestModeSelect(mode: TestMode, timeLimit?: number) {
 		const params = new URLSearchParams({
 			mode,
-			[SERIES_LINK_PARAM]: encodeSeriesParam(cartItems)
+			[SERIES_LINK_PARAM]: encodeSeriesParam(activeItems)
 		});
 
 		// Add time limit for course mode
@@ -294,13 +313,6 @@
 				</h1>
 			</div>
 		</div>
-
-		{#if !isEmpty}
-			<Button variant="outline" onclick={handleClearCart}>
-				<Trash2 class="mr-2 h-4 w-4" />
-				Vider ma série
-			</Button>
-		{/if}
 	</div>
 
 	{#if linkError}
@@ -333,6 +345,64 @@
 	{:else}
 		<!-- Cart content -->
 		<div class="space-y-6">
+			<!-- Barre d'actions (David, 2026-12-09) : icônes seules, nom et description en
+			     infobulle ; « Commencer » seul en couleur d'accent. Le partage ouvre une
+			     fenêtre. Enregistrer, partager et commencer attendent les modèles (un
+			     ancien panier attend encore les siens : ils seraient oubliés). -->
+			<div
+				class="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-2"
+				role="toolbar"
+				aria-label="Actions de ma série"
+			>
+				<p class="text-sm text-muted-foreground" data-resume-serie>
+					{summary}
+				</p>
+				<div class="flex items-center gap-1">
+					{#if questionTemplatesCache.isLoaded}
+						{#if isTeacher}
+							<IconActionButton
+								label="Enregistrer comme série"
+								description="Pour en faire un contrôle pour vos {lore.entities.class}s"
+								icon={Save}
+								onclick={handleOpenSaveSeries}
+								disabledReason={noQuestionReason}
+							/>
+						{/if}
+						<IconActionButton
+							label="Export PDF"
+							description="Imprimer les questions"
+							icon={FileDown}
+							onclick={handleExportPDF}
+							disabledReason={noQuestionReason}
+						/>
+						<IconActionButton
+							label="Partager"
+							description="Lien ou QR code de la série"
+							icon={Share2}
+							onclick={() => (shareDialogOpen = true)}
+							disabledReason={noQuestionReason}
+						/>
+					{/if}
+					<IconActionButton
+						label="Vider ma série"
+						description="Retirer toutes les questions"
+						icon={Trash2}
+						onclick={handleClearCart}
+					/>
+					{#if questionTemplatesCache.isLoaded}
+						<span class="mx-1 h-6 w-px bg-border" aria-hidden="true"></span>
+						<IconActionButton
+							label="Commencer"
+							description="Révision ou quiz"
+							icon={Rocket}
+							variant="default"
+							onclick={handleStartTest}
+							disabledReason={noQuestionReason}
+						/>
+					{/if}
+				</div>
+			</div>
+
 			<!-- Questions grid -->
 			{#if !questionTemplatesCache.isLoaded}
 				<p class="text-muted-foreground" role={questionTemplatesCache.error ? 'alert' : undefined}>
@@ -365,63 +435,6 @@
 					{/each}
 				</div>
 			{/if}
-
-			<!-- Actions : seulement une fois les modèles chargés (un ancien panier attend
-			     encore les siens : enregistrer ou partager les oublierait) -->
-			{#if questionTemplatesCache.isLoaded}
-				<Card.Root>
-					<Card.Header>
-						<Card.Title>Actions disponibles</Card.Title>
-						<Card.Description>
-							{totalInstances} question{totalInstances > 1 ? 's' : ''} au total ({cartItems.length}
-							modèle{cartItems.length > 1 ? 's' : ''})
-						</Card.Description>
-					</Card.Header>
-					<Card.Content class="grid gap-4 {isTeacher ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}">
-						{#if isTeacher}
-							<Button
-								onclick={handleOpenSaveSeries}
-								class="h-auto flex-col gap-2 py-6"
-								variant="default"
-							>
-								<Save class="h-6 w-6" />
-								<div class="text-center">
-									<div class="font-semibold">Enregistrer comme série</div>
-									<div class="text-xs font-normal opacity-80">
-										Pour en faire un contrôle pour vos {lore.entities.class}s
-									</div>
-								</div>
-							</Button>
-						{/if}
-
-						<Button onclick={handleExportPDF} class="h-auto flex-col gap-2 py-6" variant="outline">
-							<FileDown class="h-6 w-6" />
-							<div class="text-center">
-								<div class="font-semibold">Export PDF</div>
-								<div class="text-xs font-normal opacity-80">Imprimer les questions</div>
-							</div>
-						</Button>
-
-						<Button onclick={handleStartTest} class="h-auto flex-col gap-2 py-6">
-							<Rocket class="h-6 w-6" />
-							<div class="text-center">
-								<div class="font-semibold">Commencer un test</div>
-								<div class="text-xs font-normal opacity-80">Révision ou quiz</div>
-							</div>
-						</Button>
-					</Card.Content>
-					<Card.Footer class="flex-col items-stretch gap-2 border-t pt-6">
-						<div>
-							<p class="font-semibold">Partager cette série</p>
-							<p class="text-xs text-muted-foreground">
-								Sans forme, le lien met la série dans « Ma série » de qui l'ouvre ; avec une forme,
-								il la lance directement.
-							</p>
-						</div>
-						<SeriesLinkShare items={cartItems} canMakeQr={isTeacher} />
-					</Card.Footer>
-				</Card.Root>
-			{/if}
 		</div>
 	{/if}
 </div>
@@ -446,13 +459,27 @@
 	</Dialog.Content>
 </Dialog.Root>
 
+<!-- Partage : lien (avec ou sans forme) et QR code -->
+<Dialog.Root bind:open={shareDialogOpen}>
+	<Dialog.Content class="max-w-2xl">
+		<Dialog.Header>
+			<Dialog.Title>Partager cette série</Dialog.Title>
+			<Dialog.Description>
+				Sans forme, le lien met la série dans « Ma série » de qui l'ouvre ; avec une forme, il la
+				lance directement.
+			</Dialog.Description>
+		</Dialog.Header>
+		<SeriesLinkShare items={activeItems} canMakeQr={isTeacher} />
+	</Dialog.Content>
+</Dialog.Root>
+
 <!-- Test Mode Dialog -->
 <TestModeDialog bind:open={testDialogOpen} onSelect={handleTestModeSelect} />
 
 {#if isTeacher}
 	<SaveSeriesDialog
 		bind:open={saveSeriesDialogOpen}
-		items={cartItems}
+		items={activeItems}
 		nodes={data.nodes}
 		placementNames={data.placementNames}
 		onSaved={handleSeriesSaved}

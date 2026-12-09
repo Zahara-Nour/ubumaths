@@ -341,7 +341,12 @@ _Vérifié le 2026-12-08._
   « Difficulté ». Bouton de retournement de 32 px dans ces tuiles (`compactFlip` de `FlashCard`) ; la
   carte de l'élève garde le sien. **« Ma série »** (PR 4, phase 0 du 2026-11-19) : à l'écran, le panier s'appelle
   « Ma série » partout (catalogue, page `/automaths/panier` « Ma série », « Retour à ma série » des
-  formes de série) ; l'adresse et le code (`questionCart`) gardent « panier ». `MySeriesPreview`
+  formes de série) ; l'adresse et le code (`questionCart`) gardent « panier ». Page « Ma série »
+  (2026-12-09) : une **barre d'actions** sous le titre (« 10 questions · 2 modèles · 1 à 0 », puis
+  des icônes seules, nom et description en infobulle, `IconActionButton` : Enregistrer comme série
+  (prof), Export PDF, Partager — fenêtre avec `SeriesLinkShare` —, Vider, et Commencer en couleur
+  d'accent) ; lignes toutes à 0 → Enregistrer, Export, Partager et Commencer indisponibles, la raison
+  en infobulle. `MySeriesPreview`
   (aperçu : « 3 questions · environ 2 min 30 », chaque modèle avec ses répétitions « ×4 » et une
   croix qui le retire, « Ouvrir ma série » vers la page détaillée ; aucun réglage ; série vide → « Ta
   série est vide : ajoute des questions avec « Ajouter ». ») ; nombre et durée totale par
@@ -383,8 +388,10 @@ _Vérifié le 2026-12-08._
   [evaluations.md](evaluations.md)).
 - Stores (`src/lib/stores/`) :
   - `questionCart.svelte.ts` (`questionCart`) : le **panier**, des lignes `SeriesItem`
-    (`templateId`, nombre de questions 1 à 99, durée par question, variations choisies facultatives)
-    ; persistant en `localStorage` (`chiphre_question_cart`). `setVariations` règle le choix (vide =
+    (`templateId`, nombre de questions 0 à 99, durée par question, variations choisies facultatives)
+    ; persistant en `localStorage` (`chiphre_question_cart`). Une ligne à **0 répétition reste**
+    (David, 2026-12-09), atténuée avec « 0 question : ignorée » ; seule la corbeille la retire.
+    `activeItems` (lignes à au moins 1) est ce que reçoivent le test, le lien et l'enregistrement. `setVariations` règle le choix (vide =
     toutes, le champ disparaît). `replaceWith` / `mergeItems` y chargent une série (lien de série) ;
     une ligne déjà présente garde sa durée et ses variations.
     Un panier d'avant l'ADR 0035 (catégories) n'est plus relu : au chargement ses lignes sont
