@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 du lot 2 proposée._
+_Mis à jour le 2026-12-10, phase 0 du lot 2 validée._
 
 - **État** : lot 1 publié en prod (#3820). PR d'affichage #3822 MERGÉE (sur `main`, **pas encore en prod** : attend un `deploy:prod` demandé par David) : `@repere` sur demande (§ 7) + barre latérale élargie à 96 px.
-- **Prochaine action** : lot 2, phase 0 proposée au § 8 (4 gestes, 13 pages, 3 PR) — **en attente de la réponse de David** aux 3 questions du § 8 ; rien de codé.
+- **Prochaine action** : lot 2 validé (§ 8, décisions en bas) ; PR A (affichage : toile iPhone, noms de droites, prime) en cours dans `ubumaths-wt-constructions-bibliotheque-affichage2`.
 - **Lot 2, défauts préexistants à y ranger** : prime « ′ » peu lisible, noms des droites coupés au bord droit, toile de 800 px qui dépasse à droite sur iPhone (`/constructions/[id]`).
 - **Publication** : une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
 - **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration ; `@repere` seulement au premier niveau du script.
@@ -286,3 +286,13 @@ non retenu au § 2).
    montrer ; carré : arc de 1° pour le compas) : les refaire avec G1 / G3 dans le lot 2 (nouvelle
    migration, elles sont en prod), ou les laisser ?
 3. Forme neuve `demidroite(O, A, angle=50)` : d'accord pour l'ajouter au langage ?
+
+### Décisions (David, « je valide » les recos, 2026-12-10)
+
+- **Liste** : les 13 pages telles quelles ; F1 (quadrillage) hors lot.
+- **Lot 1 refait** : carré, rectangle et toute page du lot 1 qui prend un écartement par l'« arc de 1° »
+  sont refaits avec les vrais gestes, dans la PR des 13 pages (migration de plus) ; liste comptée avant
+  de coder.
+- **Forme neuve** `demidroite(O, A, angle=50)` : oui. Angle positif = sens inverse des aiguilles
+  d'une montre ; `angle=-50` pour l'autre côté.
+- **Ordre** : PR A (affichage) d'abord.
