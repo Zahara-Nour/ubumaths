@@ -2,14 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après le déploiement de #3809._
+_Mis à jour le 2026-12-09 : chantier CLOS._
 
-- **État** : en prod et vu sans compte (§ 8) : liste (8 publiées, aucun brouillon), lecteurs, 404, plan du site, aucune erreur de console. Suivi de sécurité du § 7 fait : pas d'injection de script par les étiquettes.
-- **Constat** : 3 publiées sur 8 affichent « Exécution interrompue » (défaut ancien des scripts, pas de #3809) : Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX.
-- **Prochaine action** : selon le choix de David (§ 8), clore le chantier (le durable est déjà dans `docs/systeme/geometrie/constructions.md`, archiver ce journal).
-- **En attente de David** : (1) corriger ou dépublier les 3 constructions (écriture en prod = David) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (§ 6).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun.
+- **État** : clos. #3809 en prod, vue sans compte (§ 8), suivi de sécurité fait. Le durable est dans `docs/systeme/geometrie/constructions.md`.
+- **Suite** : le contenu de `/constructions` devient une bibliothèque de constructions classiques, chantier `constructions-bibliotheque` (`docs/wip/constructions-bibliotheque-progress.md`), qui reprend les 3 constructions en erreur (§ 9) et le libellé du menu (§ 6).
 
 ---
 
@@ -18,7 +14,7 @@ _Mis à jour le 2026-12-09, après le déploiement de #3809._
 Le 2026-12-09, en triant la barre latérale (journal `accueil-infos-flottant-progress.md`), David
 veut une entrée « Constructions » dans le groupe des outils, **ouverte à tous**.
 
-Aujourd'hui (doc [constructions.md](../systeme/geometrie/constructions.md)) :
+Aujourd'hui (doc [constructions.md](../../systeme/geometrie/constructions.md)) :
 
 - `/constructions`, `/constructions/[id]` sont sous `(protected)` : il faut un compte. Les
   publiées (`is_public = true`) sont visibles de tout compte, les brouillons du prof seul.
@@ -122,3 +118,10 @@ Auth, RLS, données → `code-reviewer` + `security-auditor` (Opus), tests d'int
   inerte, `\htmlStyle` ignoré. Restent permis : `\style{…}` (CSS libre), `\class{…}`, `\htmlId`,
   `\htmlData`. Seul le prof écrit un script : pas d'exécution de code par un visiteur, le reste est
   de la mise en forme de l'auteur. Aucun filtre ajouté.
+
+## 9. Clôture (2026-12-09)
+
+David valide (« je valide ») : la page `/constructions` devient une bibliothèque de constructions
+classiques, réécrites de zéro dans notre langage (pas de conversion des scripts d'instrumenpoche).
+Les 3 constructions en erreur du § 8 sont **dépubliées par David** (pas corrigées) ; la suite est le
+chantier `constructions-bibliotheque`. Journal archivé.
