@@ -29,6 +29,8 @@ import {
 
 // Constantes
 const LAYER_ATTRIBUTE = 'data-measured-frames';
+/** Tolérance de l'arrondi du rembourrage, en px */
+const EPSILON = 1e-3;
 
 interface Box {
 	left: number;
@@ -163,13 +165,16 @@ export function measuredFrames(host: HTMLElement): () => void {
 	shadow.adoptedStyleSheets = [...shadow.adoptedStyleSheets, hostSheet];
 	let padding = { top: 0, bottom: 0 };
 	function styleHost() {
-		hostSheet.replaceSync(
-			`:host{position:relative!important;padding-top:${padding.top}px!important;padding-bottom:${padding.bottom}px!important}`
-		);
+		// Rembourrage posé seulement s'il sert : un `padding` de la page reste sinon
+		const rules = ['position:relative!important'];
+		if (padding.top > 0) rules.push(`padding-top:${padding.top}px!important`);
+		if (padding.bottom > 0) rules.push(`padding-bottom:${padding.bottom}px!important`);
+		hostSheet.replaceSync(`:host{${rules.join(';')}}`);
 	}
 	styleHost();
 
 	let raf = 0;
+	let disposed = false;
 
 	/** Cadre de chaque partie, dans le repère du calque (boîte de la formule, rembourrage compris) */
 	function measure(): Array<{ part: Element; frame: Box }> {
@@ -206,10 +211,13 @@ export function measuredFrames(host: HTMLElement): () => void {
 		const top = Math.min(...frames.map((f) => f.frame.top));
 		const bottom = Math.max(...frames.map((f) => f.frame.bottom));
 		// Sans rembourrage, le haut du cadre serait à `top − padTop` : il en faut `padTop − top`
-		const wantedTop = frames.length ? Math.ceil(Math.max(0, padTop - top)) : 0;
+		// `− EPSILON` : un entier au bruit flottant près n'ajoute pas un pixel (oscillation)
+		const wantedTop = frames.length ? Math.ceil(Math.max(0, padTop - top) - EPSILON) : 0;
 		// Hauteur sans rembourrage du bas : le cadre en dépasse de `bottom − (hauteur − padBottom)`
 		const height = layer.clientHeight;
-		const wantedBottom = frames.length ? Math.ceil(Math.max(0, bottom - (height - padBottom))) : 0;
+		const wantedBottom = frames.length
+			? Math.ceil(Math.max(0, bottom - (height - padBottom)) - EPSILON)
+			: 0;
 		if (wantedTop === padTop && wantedBottom === padBottom) return false;
 		padding = { top: wantedTop, bottom: wantedBottom };
 		styleHost();
@@ -218,6 +226,7 @@ export function measuredFrames(host: HTMLElement): () => void {
 
 	function draw() {
 		raf = 0;
+		if (disposed) return;
 		let measured = measure();
 		// Le rembourrage déplace la formule, parfois d'une fraction de pixel en plus
 		// (alignement au pixel) : mesure refaite jusqu'à ce qu'il ne change plus
@@ -241,7 +250,12 @@ export function measuredFrames(host: HTMLElement): () => void {
 	}
 
 	function schedule() {
-		if (!raf) raf = requestAnimationFrame(draw);
+		if (!raf && !disposed) raf = requestAnimationFrame(draw);
+	}
+
+	/** Seule une transition d'un ancêtre de la formule (carte retournée) la déplace */
+	function onTransitionEnd(event: Event) {
+		if (event.target instanceof Node && event.target.contains(host)) schedule();
 	}
 
 	// Rendu de MathLive (paresseux, à l'entrée dans l'écran) ou nouveau contenu
@@ -254,15 +268,16 @@ export function measuredFrames(host: HTMLElement): () => void {
 	resizes.observe(host);
 	// Fin d'une transition (carte retournée) : mesurée en perspective, à refaire
 	const ownerDocument = host.ownerDocument;
-	ownerDocument.addEventListener('transitionend', schedule, true);
+	ownerDocument.addEventListener('transitionend', onTransitionEnd, true);
 	void ownerDocument.fonts?.ready.then(schedule);
 	schedule();
 
 	return () => {
+		disposed = true;
 		if (raf) cancelAnimationFrame(raf);
 		mutations.disconnect();
 		resizes.disconnect();
-		ownerDocument.removeEventListener('transitionend', schedule, true);
+		ownerDocument.removeEventListener('transitionend', onTransitionEnd, true);
 		layer.remove();
 		shadow.adoptedStyleSheets = shadow.adoptedStyleSheets.filter((sheet) => sheet !== hostSheet);
 	};

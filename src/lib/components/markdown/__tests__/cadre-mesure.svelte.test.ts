@@ -94,7 +94,7 @@ describe('cadre mesuré de la solution', () => {
 			.toBeGreaterThan(0);
 		container.style.transform = 'scaleX(-1)';
 		// Fin de la transition d'une carte retournée : les cadres se recalent
-		document.dispatchEvent(new Event('transitionend'));
+		container.dispatchEvent(new Event('transitionend', { bubbles: true }));
 		await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 		const frame = frameElement(container).getBoundingClientRect();
 		const ink = inkRect(host);
