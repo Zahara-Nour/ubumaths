@@ -12,7 +12,7 @@ couvre:
   - 'src/lib/server/validation/{evaluations,tests,parody-evaluations,chapter-series}.ts'
   - 'src/lib/types/{evaluation,evaluation-attempt,evaluation-breakdown,duration-signals,test,skills}.ts'
   - src/lib/validation/series-type.ts
-  - 'src/lib/utils/{test-launch,test-score,duration-signals}.ts'
+  - 'src/lib/utils/{test-launch,test-score,duration-signals,browser-fullscreen}.ts'
 verifie: 2026-12-08
 ---
 
