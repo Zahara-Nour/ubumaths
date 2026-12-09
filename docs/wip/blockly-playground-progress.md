@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3808._
+_Mis à jour le 2026-12-09, PR 2b en cours._
 
-- **État** : étape 2 (exercices Blocs) : phase 0 validée (§ 6), découpage 2a / 2b / 2c (§ 7) ; 2a (vérification seule, `exercices/`) mergée (#3808), rien en prod · **Prochaine action** : PR 2b dans un worktree neuf (`ubumaths-wt-blockly-exercices-base`) : table des exercices + table à part pour la solution et les cas cachés (auteur seul, modèle des énigmes `riddle_solutions` : le serveur la lit par le client service, seulement pour un exercice déjà lu sous la RLS de la personne) ; routes prof et publiques (vérifier, borné en fréquence) ; tests d'intégration vus rouges ; `code-reviewer` + `security-auditor` · **En attente de David** : rien (accès tranché en Q1) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` (tests) ; imports `#lib` avec extension (`.ts`) ; exercices Python : solution lisible en base pour un exercice public, à NE PAS reproduire · **Worktree / branche** : aucun
+- **État** : étape 2 ; 2a mergée (#3808) ; 2b (base + API) codée sur `feat/blockly-exercices-base`, tests verts (intégration 24), revues à faire avant la PR · **Prochaine action** : revues `code-reviewer` + `security-auditor`, PR, `db:migrate` au merge si les 4 conditions sont réunies ; puis 2c (pages) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; un seul compte prof possible dans les tests (l'admin sert de « deuxième compte ») ; tout bloc de la boîte à outils dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` ; imports `#lib` avec extension (`.ts`) · **Worktree / branche** : `ubumaths-wt-blockly-exercices-base` · `feat/blockly-exercices-base`
 
 ---
 
@@ -237,3 +237,19 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
   nombre calculé ; console coupée jamais égale ; budget de pas commun à tous les cas.
 - Vérifications : tests blockly 455 verts, `check:incremental` 0 erreur, `types:cliquet` tenu,
   `lint:fast` propre.
+
+## 9. PR 2b — base et API (2026-12-09, branche `feat/blockly-exercices-base`)
+
+- Migration `20261209152903_blocs_exercices.sql` : `blockly_exercises` (public = lisible par tous,
+  anon compris ; sinon l'auteur ; seul un prof écrit, ce qui est à lui) et
+  `blockly_exercise_solutions` (solution + configuration, **auteur seul**, admin compris exclu :
+  Q1 dit « auteur seul »). Additive, rollback en tête.
+- `src/lib/server/blockly-exercises.ts` ; routes `/api/blockly-exercises` (GET liste publique ou
+  `?mine=true`, POST), `[id]` (GET, PUT, DELETE), `[id]/verifier` (POST, sans compte, 20/min).
+  Client service seulement dans `[id]` et `[id]/verifier`, après la lecture de l'exercice sous la
+  RLS de la personne.
+- Niveau : `ecole` / `college` / `lycee` (choix de la session, à revoir en 2c si David préfère
+  les classes).
+- Tests : `blocs-exercices-rls.test.ts` (14, vus rouges sans la migration : relation absente),
+  `blocs-exercices-routes.test.ts` (10, garde « aucun cas caché ne sort » vue rouge par mutation :
+  configuration complète renvoyée à anon).

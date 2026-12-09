@@ -3,6 +3,8 @@ couvre:
   - 'src/lib/shared/blockly/**'
   - 'src/lib/components/blockly/**'
   - 'src/routes/(public)/blocs/**'
+  - 'src/routes/api/blockly-exercises/**'
+  - 'src/lib/server/blockly-exercises.ts'
   - 'src/routes/(public)/tortue/**'
   - 'src/routes/(public)/programmes-de-calcul/**'
   - 'static/blockly/**'
@@ -167,6 +169,22 @@ listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mo
 - **Enregistrement** (`problemesDeLaSolution`) : la solution garde les figés, tient les
   exigences, réussit chaque cas sans erreur, dans le budget et sans console coupée ; en mode `solution`, elle affiche ou dessine
   quelque chose (sinon tout programme réussirait).
+
+**En base et par l'API** (PR 2b ; accès : [base-de-donnees.md § Blocs](base-de-donnees.md#blocs-exercices-de-programmation)) :
+l'exercice dans `blockly_exercises`, sa solution et sa configuration à part dans
+`blockly_exercise_solutions` (auteur seul). `src/lib/server/blockly-exercises.ts` : schémas
+(`exerciceBlocsSchema`, programme ≤ 200 000 caractères), `configurationPublique` (cas visibles,
+nombre de cas cachés, exigences : ce que reçoit l'élève, « Lancer » a besoin des valeurs),
+`lireSolution`, `enregistrerSolution` (ligne rendue vérifiée).
+
+- `GET /api/blockly-exercises` : exercices publics (anon compris), `?mine=true` ceux du prof.
+- `POST /api/blockly-exercises`, `PUT` / `DELETE /api/blockly-exercises/[id]` : prof auteur ;
+  création ou modification refusée (400, `problemes`) si `problemesDeLaSolution` n'est pas vide.
+- `GET /api/blockly-exercises/[id]` : 404 si la RLS ne rend pas l'exercice ; l'auteur reçoit
+  solution et configuration, les autres `configurationPublique`.
+- `POST /api/blockly-exercises/[id]/verifier` : ouvert sans compte, 20 par minute (personne ou
+  adresse), corps ≤ 201 000 caractères (413 au-delà) ; rend `{ verdict }` de `verifierExercice`.
+  Rien n'est enregistré (tentatives : étape 3).
 
 ## Invariants
 
