@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3814._
+_Mis à jour le 2026-12-09, après #3814 et la décision de David sur le cadre._
 
-- **État** : PR A (#3811) et PR B (#3814 : modèles de la série seuls, plein écran, champ de réponse centré) mergées. Rien de déployé.
-- **Prochaine action** : décision 6 (cadre de la correction), selon la réponse de David ; nouveau worktree `../ubumaths-wt-panier-test-ux-cadre` depuis `origin/main`.
-- **Cause du défaut (décision 6)** : MathLive 0.111.4 refuse `display` dans `\htmlStyle` ; le cadre a la hauteur de la police, fraction et racine en débordent, dans le bloc `aligned` comme ailleurs. `\bbox[3px, border: 1px solid …]` entoure juste, coins carrés. Comparaison : `/dev/cadres` (colonne `bbox`, section « bloc aligné »).
-- **En attente de David** : cadre carré par `\bbox` tout de suite, ou garder l'arrondi (qui déborde) jusqu'à arnog/mathlive#3108 ? (Écart d'accessibilité inscrit : V279.)
-- **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` ; modèle local de test `e32c95b0-6da2-42bd-8628-5aced23320c2`.
-- **Worktree / branche** : aucun (PR B retirée).
+- **État** : PR A (#3811) et PR B (#3814) mergées, rien de déployé. Écart d'accessibilité inscrit (V279).
+- **Prochaine action** : PR C, décision 6 — **cadre de la solution mesuré, comme `/demo/structure`** (décidé par David le 2026-12-09) : MathLive écrit la solution SANS cadre, marquée par `\class{…}` (jamais `\htmlData`, cf. `src/lib/mathAST/structure/markers.ts`), éventuellement avec `\htmlStyle{padding:…}` pour garder la place ; `ExpectedResultView` mesure les caractères dans le `shadowRoot` du `math-span` (procédé de `contentRect` dans `InteractiveFormula.svelte` : rects des nœuds texte + `.ML__frac-line` / `svg`) et pose par-dessus un cadre arrondi en HTML (couleur `--expected-correct`, arrondi 4px), recalé au redimensionnement. Toucher `colorLatex` / `alignedComparisonMarkdown` (`src/lib/questions/expected-result-markdown.ts`) et `ExpectedResultView.svelte` ; vérifier tous les lieux du cadre (correction en ligne, bloc aligné, `expectedOnlyMarkdown`, `solutionMarkdown`, FlashCard verso, PDF non concerné). Comparer sur `/dev/cadres`. Worktree neuf `../ubumaths-wt-panier-test-ux-cadre` depuis `origin/main`.
+- **Cause** : MathLive 0.111.4 refuse `display` dans `\htmlStyle` : le cadre actuel a la hauteur de la police, fractions et racines en débordent (bloc `aligned` comme ailleurs). Coins carrés par `\bbox` écartés : David garde l'arrondi.
+- **En attente de David** : rien.
+- **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` ; modèle local de test `e32c95b0-6da2-42bd-8628-5aced23320c2` ; capture de `/dev/cadres` connecté admin par un script Playwright (connexion comme `scripts/voir/index.ts`, `LOCAL_ACCOUNTS`).
+- **Worktree / branche** : aucun.
 
 ## Décisions de phase 0 (David, 2026-12-09)
 
