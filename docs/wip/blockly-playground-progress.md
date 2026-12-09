@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3817._
+_Mis à jour le 2026-12-09, PR 3b en cours._
 
-- **État** : étapes 1 et 2 finies ; étape 3, PR 3a mergée (#3817 : affectations, essais, résultats, base + API) et ses 2 migrations jouées en prod (`20261209183516`, `20261209195740`) ; 2b et 2c en prod (0.138.0, 2026-12-09 21:08) ; 3a (API seule, sans page) PAS en prod, rien à déployer avant 3b · **Prochaine action** : PR 3b (pages : donner, faire, résultats ; § 11) dans un worktree neuf `ubumaths-wt-blockly-affectation-pages` · **En attente de David** : rien · **Tranché pour 3b** : page « Donner » : avertir « Exercice public : les élèves peuvent aussi l'essayer sans compte, sans limite » ; côté élève, une seule affectation affichée (à son nom d'abord) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; en 3b, `program` / `verdict` en texte, jamais `{@html}` ; `<header>` dans `main` réduit le `h1` ; entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` · **Worktree / branche** : aucun
+- **État** : 3a mergée (#3817, API) ; PR 3b (pages) en cours, plan au § 13 · **Prochaine action** : finir la 3b (§ 13), revue, PR · **En attente de David** : rien · **Tranché pour 3b** : page « Donner » : avertir « Exercice public : les élèves peuvent aussi l'essayer sans compte, sans limite » ; côté élève, une seule affectation affichée (à son nom d'abord) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `program` / `verdict` en texte, jamais `{@html}` ; `<header>` dans `main` réduit le `h1` ; entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` · **Worktree / branche** : `ubumaths-wt-blockly-affectation-pages`, `feat/blockly-affectation-pages`
 
 ## 1. Origine
 
@@ -462,3 +462,22 @@ neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
   déconnecté sur exercice public donné : laissé tel quel, dit au prof dans la page « Donner » en
   3b ; (2) deux quotas si nominal + classe : gardés, l'élève ne voit que l'affectation à son nom
   d'abord. Écrit dans `docs/systeme/blockly.md` (§ cas cachés).
+
+## 13. PR 3b — pages : donner, faire, résultats (2026-12-09, branche `feat/blockly-affectation-pages`)
+
+Comportements de § 11 (validés), mis en pages :
+
+- **Prof, « Donner »** (`/blocs/exercices/[id]/donner`, tout prof, l'exercice à lui ou public) :
+  classe OU élève, date limite et nombre d'essais facultatifs ; exercice public → avertissement
+  « les élèves peuvent aussi l'essayer sans compte, sans limite » ; liste des affectations,
+  « Retirer » (les essais restent). Liens depuis la page de l'exercice et « Mes exercices ».
+- **Prof, « Résultats »** (`/blocs/exercices/[id]/resultats`) : tableau Réussi / Pas encore /
+  Pas commencé, essais, dernier ; clic → `…/resultats/[eleveId]` : essais de l'élève, programme
+  en lecture seule dans l'éditeur (« Lancer » permis), verdict reçu.
+- **Élève** : l'exercice dans « Mon travail » (source `blockly`, fait = un essai réussi) ; page
+  de l'exercice donné : « Essai 2 sur 5 » (rien quand le prof n'a pas fixé de nombre), badge
+  « Réussi », « Vérifier » grisé et « Tu as utilisé tes N essais » au plafond, historique
+  (numéro, date, verdict, en retard) et « Reprendre ce programme ». Une seule affectation
+  montrée : à son nom d'abord.
+- **Modifier un exercice donné** : avertissement « les anciens essais gardent leur verdict
+  d'alors » ; supprimer un exercice donné → message de l'API (409).
