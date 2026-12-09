@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-09, après #3795 (comparaison avec R mergée)._
 
 - **État** : lots 1 à 4 mergés ; comparaison avec R faite (#3795) : mpmath a raison sur les 42 quantiles extrêmes en écart, tout le reste < 1e-10 ; indicateurs du lot 3 testés face à R (`indicateurs-reference.test.ts`). Aucun worktree ouvert.
-- **Prochaine action** : proposer à David une référence pour la somme S = X + Y, qui n'a que des exemples (sommes de masses en R) ; puis **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
+- **Prochaine action** : **référence R pour la somme S = X + Y** (demandée par David le 2026-12-09, « ajoute ») : elle n'a que des exemples ; lire `src/lib/statistics/law-sum.ts` et ses tests, produire par R (sommes de masses, convolution) un fichier `tests/fixtures/lois/` + script `scripts/lois/` + test face au code, comme `valeurs-indicateurs.py` / `indicateurs-reference.test.ts` (#3795) ; worktree neuf ; puis **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
 - **En attente de David** : rien.
 - **Pièges en cours** : R est sur le Mac mini (`/opt/homebrew/bin/Rscript`, installé le 2026-12-09) ; R écrit `"two.sided"` ; `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`.
 - **Worktree / branche** : aucun.
@@ -685,3 +685,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L4a mergée (#3787) : calcul de F, Γ, Bêta, H ; quantile hors des flottants du bon côté (revue opus).
 - 2026-12-08 : L4b : revue opus, 2 findings corrigés (garde de Fisher sur le bord du cadre, message V(F) pour d₂ ⩽ 4) ; mergée (#3789).
 - 2026-12-09 : comparaison avec R mergée (#3795) : lois et tests concordent, 42 quantiles extrêmes faux côté R ; indicateurs du lot 3 face à R.
+- 2026-12-09 : David demande la référence R de la somme S = X + Y avant la clôture.
