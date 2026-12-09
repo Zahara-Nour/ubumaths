@@ -838,6 +838,18 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 			'items d’UNE série par sa clé (aucune autre colonne), lien /automaths/serie (décision 17 cahier-de-texte)',
 		anon: true
 	},
+	'get_public_constructions()': {
+		categorie: 'non-personnel',
+		justification:
+			'constructions PUBLIÉES seules (is_public), colonnes projetées id, titre, description, dates ; écrites par le prof seul, sans auteur (chantier constructions-publiques)',
+		anon: true
+	},
+	'get_public_construction(p_id uuid)': {
+		categorie: 'non-personnel',
+		justification:
+			'UNE construction PUBLIÉE par sa clé (brouillon → 0 ligne), colonnes projetées id, titre, description, dsl_script, dates ; sans auteur (chantier constructions-publiques)',
+		anon: true
+	},
 	'exercise_has_valid_share_token(exercise_uuid uuid)': {
 		categorie: 'jeton',
 		justification: 'booléen sur un EXERCICE (jeton actif), aucune donnée de compte'
