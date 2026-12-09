@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-09, après #3793._
 
 - **État** : PR 1, 1b, 2, 3, 4, 5 mergées (#3793 : sujets d'évaluation cachés jusqu'à la fin du cours, puis énoncé + correction). Migration `20261209000829` jouée en prod (`db:migrate`, 2026-12-09). Aucun worktree ouvert. Code non déployé.
 - **Prochaine action** : PR 6 — ménage (trois menus « Activités » retirés, libellés « homework » / accents, doc). Phase 0 à proposer à David. Worktree neuf `../ubumaths-wt-cahier-de-texte-menage` depuis `origin/main`.
-- **En attente de David** : écart de la PR 5 — un élève qui lit ses séances par l'API (PostgREST) voit le NOM d'un sujet caché (pas la fiche) : accepter, ou chantier « lecture élève par fonction DEFINER » ?
+- **En attente de David** : le go pour la phase 0 de la PR 6. Écart de la PR 5 (nom d'un sujet caché lisible par l'API) **accepté** par David le 2026-12-09.
 - **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition (grep sur toutes les migrations) ; `db:a-jour` ne rejoue pas une migration modifiée ; nouvelle page testée en intégration → motif dans `nightly-integration.yml` (+ `Doc-inchangée:` dans le commit) ; séance d'essai 1SPE 1 du 2026-12-07 en base locale.
 - **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-menage`).
 
@@ -99,7 +99,7 @@ Exemple : Sujet A cité dans l'encadré Évaluation de la 2de 3 lundi 14 (10 h�
 - Tests : intégration `cahier-sujets-evaluation.test.ts` (21, rouge sans la migration : colonne absente), `assessment-subjects.test.ts` (14) ; `cadres-lignes-partage` (clé `correction_visible` sur le lien du cahier), liste blanche DEFINER.
 - Vu à l'écran (`pnpm voir`, base locale, séance d'essai 1SPE 1 du 2026-12-07 laissée en base locale) : avant l'heure, encadré sans lien (élève et lien public), fiche 404 ; après, lien, page élève et lien public en « Fiche + corrigé » (11 pages), fiche ordinaire sans correction (2 pages).
 - Revues (2026-12-09) : `security-auditor` et `code-reviewer` (opus) — **bloquant commun** corrigé : `worksheet_reader_payload` recopiait `get_worksheet_by_share_token` de 20261203192014 au lieu de 20261204063208 (filtre des déclinaisons perdu ; `versions-fiche-declinaisons.test.ts` rouge) → corps repris de 20261204063208, rollback corrigé (+ `cited_worksheet_ids`). Corrigés aussi (contre-vérifiés par `security-auditor`, plus de bloquant) : recherche de citation insensible à la casse (`lower`) ; `hidden_assessment_worksheets` bornée aux fiches citées dans les séances que l'appelant lit sous la RLS (plus d'oracle entre écoles ; classe désactivée comprise, comme la RLS) ; test du `load` de la page séance élève (vu rouge sans le masque) ; `e instanceof Error`. Reprise des séances existantes : prod = 0 séance à encadré Évaluation (2 séances en tout, 2026-12-09) → rien.
-- **Connu, à faire trancher par David** : l'élève qui lit ses séances par l'API (RLS, PostgREST) voit le NOM et l'identifiant d'un sujet caché (pas la fiche) ; le fermer = lecture élève par fonction DEFINER et retrait du SELECT direct (gros changement). Hors de cette PR.
+- **Connu, accepté par David le 2026-12-09** (pas de chantier) : l'élève qui lit ses séances par l'API (RLS, PostgREST) voit le NOM et l'identifiant d'un sujet caché (pas la fiche) ; le fermer = lecture élève par fonction DEFINER et retrait du SELECT direct (gros changement). Hors de cette PR.
 
 ## PR 4 — pastilles automatiques : comportements validés (2026-12-09)
 
