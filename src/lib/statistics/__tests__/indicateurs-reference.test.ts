@@ -54,9 +54,9 @@ function float(text: string): number {
 
 describe('indicateurs d’une série, face à R', () => {
 	for (const serie of REFERENCE.series) {
-		const name = `${serie.values.slice(0, 6).join(' ')}${serie.values.length > 6 ? '…' : ''}${
-			serie.counts ? ` (effectifs ${serie.counts.join(' ')})` : ''
-		}`;
+		const name = `${serie.values.slice(0, 6).join(' ')}${serie.values.length > 6 ? '…' : ''} (${
+			serie.counts ? `effectifs ${serie.counts.join(' ')}` : `n = ${serie.values.length}`
+		})`;
 
 		it(name, () => {
 			const table = summarizeTable(serie.values, serie.counts ?? serie.values.map(() => 1));
@@ -69,10 +69,21 @@ describe('indicateurs d’une série, face à R', () => {
 
 			const halves = halvesQuartiles(rows);
 			if (halves === null) throw new Error('pas de moitiés');
-			expectClose(halves.q1, serie.halves.q1, 'Q1 des deux moitiés');
-			expectClose(halves.q3, serie.halves.q3, 'Q3 des deux moitiés');
+			// Des valeurs de la série ou la demi-somme de deux : le même flottant
+			// qu'en R, à l'égalité (un écart relatif de 1e-10 tolérerait 0,1 autour de 10⁹)
+			expect(halves).toEqual(serie.halves);
 
-			expectClose(summary.mean, serie.mean, 'moyenne');
+			// Même raison : la moyenne au flottant près, pas à 1e-10. Sauf avec des
+			// effectifs : R additionne la série dépliée (un million de valeurs le
+			// trompe de 4 × 10⁻¹² ; la vraie moyenne, 5 + 5/1 000 001, est la nôtre)
+			if (serie.counts) {
+				expectClose(summary.mean, serie.mean, 'moyenne');
+			} else {
+				expect(
+					Math.abs(summary.mean - serie.mean),
+					`moyenne : ${summary.mean} au lieu de ${serie.mean}`
+				).toBeLessThanOrEqual(4 * Number.EPSILON * Math.max(...serie.values.map(Math.abs)));
+			}
 			expectClose(summary.deviation, serie.deviation, 'σ');
 			const coefficient = variationCoefficient(
 				summary.deviation,
@@ -101,6 +112,7 @@ describe('ajustement de deux séries, face à R', () => {
 			expectClose(toSafeNumber(fit.covariance), pair.covariance, 'covariance');
 			if (fit.correlation === null) throw new Error('pas de r');
 			expectClose(fit.correlation.value, pair.correlation, 'r');
+			expectClose(fit.correlation.value ** 2, pair.r2, 'r²');
 		});
 
 		it(`${name} : calcul flottant (atelier, .linreg)`, () => {

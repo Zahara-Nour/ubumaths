@@ -19,7 +19,9 @@ Ce que R calcule, et comment :
   impair ; nous l'excluons. La définition est donc écrite en R : Q1 = `median`
   des ⌊n/2⌋ plus petites valeurs, Q3 = `median` des ⌊n/2⌋ plus grandes ;
 - coefficient de variation : 100 σ / moyenne, σ divisé par n (comme `.stats`) ;
-  séries de moyenne strictement positive seulement (sinon, pas de coefficient) ;
+  null quand la moyenne n'est pas strictement positive, ou négligeable (⩽ 10⁻⁹ ×
+  la plus grande valeur absolue) : c'est une règle de notre code (Q-L3-2, revue de
+  L3a), pas un calcul de R, qu'on reprend ici telle quelle ;
 - covariance : `cov(x, y)` ramenée à une division par n ;
 - droite : `coef(lm(y ~ x))`, r = `cor(x, y)`, R² = `summary(lm)$r.squared`.
 
@@ -58,6 +60,9 @@ SERIES = [
     ([1000000000.1, 1000000000.2, 1000000000.4, 1000000000.3, 1000000000.7], None),
     ([-4.5, -2, 0, 1.5, 3, 3, 8.25], None),
     ([-3, -1, -2, -1], None),
+    # Moyenne nulle, puis nulle à l'arrondi flottant près (1,85 × 10⁻¹⁷ en R comme en JS)
+    ([-1, 0, 1], None),
+    ([0.1, 0.2, -0.3], None),
 ]
 
 # Séries à deux variables, écrites comme l'auteur les écrit (fractions comprises)
@@ -154,7 +159,7 @@ def main():
             "mean": moyenne,
             "deviation": un("sigma"),
             # Pas de coefficient sans moyenne strictement positive (Q-L3-2)
-            "variationCoefficient": un("cv") if moyenne > 0 else None,
+            "variationCoefficient": un("cv") if moyenne > 1e-9 * max(abs(v) for v in valeurs) else None,
         })
     paires = []
     for i, (xs, ys) in enumerate(PAIRES):

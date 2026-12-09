@@ -198,6 +198,32 @@
 			"mean": -1.75,
 			"deviation": 0.82915619758885,
 			"variationCoefficient": null
+		},
+		{
+			"values": [-1, 0, 1],
+			"counts": null,
+			"mode": [-1.0, 0.0, 1.0],
+			"modeCount": 1,
+			"halves": {
+				"q1": -1.0,
+				"q3": 1.0
+			},
+			"mean": 0.0,
+			"deviation": 0.816496580927726,
+			"variationCoefficient": null
+		},
+		{
+			"values": [0.1, 0.2, -0.3],
+			"counts": null,
+			"mode": [-0.3, 0.1, 0.2],
+			"modeCount": 1,
+			"halves": {
+				"q1": -0.3,
+				"q3": 0.2
+			},
+			"mean": 1.850371707708594e-17,
+			"deviation": 0.21602468994692867,
+			"variationCoefficient": null
 		}
 	],
 	"pairs": [

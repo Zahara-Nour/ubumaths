@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR « comparaison avec R » commitée, pas encore poussée._
+_Mis à jour le 2026-12-09, PR « comparaison avec R » relue (Sonnet) et poussée._
 
-- **État** : lots 1 à 4 mergés. Comparaison avec R faite (mpmath a raison pour les 42 quantiles extrêmes en écart, tout le reste < 1e-10) ; références R des indicateurs du lot 3 (`indicateurs-reference.test.ts`, 29 tests verts, preuve rouge faite). Commité sur `feat/lois-comparaison-r`, revue `code-reviewer` (Sonnet) lancée avant le /clear : son rapport est perdu, **la relancer**.
-- **Prochaine action** : relancer la revue (scripts `scripts/lois/comparer-avec-r.py`, `valeurs-indicateurs.py`, test `indicateurs-reference.test.ts`), corriger, `docs:check-a-jour --depuis origin/main`, pousser, ouvrir la PR, `pnpm pr:merger`. Puis proposer à David une référence pour S = X + Y (sommes de masses en R) ; ensuite **clôture** du chantier (versement dans `docs/systeme/`, archivage du journal et des quatre phases 0, mesures Rust/WASM machine au repos).
+- **État** : lots 1 à 4 mergés. Comparaison avec R faite (mpmath a raison pour les 42 quantiles extrêmes en écart, tout le reste < 1e-10) ; références R des indicateurs du lot 3 (`indicateurs-reference.test.ts`, 29 tests verts, preuve rouge faite). Revue faite, findings corrigés ; PR ouverte sur `feat/lois-comparaison-r` (n° : `gh pr list --head feat/lois-comparaison-r`).
+- **Prochaine action** : si la PR n'est pas mergée : `pnpm pr:merger <n>`. Puis proposer à David une référence pour S = X + Y (sommes de masses en R) ; ensuite **clôture** du chantier (versement dans `docs/systeme/`, archivage du journal et des quatre phases 0, mesures Rust/WASM machine au repos).
 - **En attente de David** : rien.
 - **Pièges en cours** : R est sur le Mac mini depuis le 2026-12-09 (`/opt/homebrew/bin/Rscript`) ; R écrit `"two.sided"` ; `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac` / `feat/lois-comparaison-r`.
@@ -634,7 +634,8 @@ Worktree `ubumaths-wt-lois-post-bac`, branche `feat/lois-comparaison-r` (demand�
 
 - `scripts/lois/comparer-avec-r.py` : rejoue avec R 4.6.2 (base, sans paquet ; le script R est généré, Python sans dépendance) les 2 950 valeurs de `scipy-reference.json` et `tests-reference.json`, rapporte les écarts, n'écrit rien. Résultat : tout à moins de 1e-10 (quantiles discrets identiques ; tests, binomiale exacte, Welch, khi-deux, intervalles d'accord), sauf 42 quantiles extrêmes de Fisher et Student (p = 10⁻³⁰⁰ / 10⁻¹⁰⁰ / 10⁻¹⁰, T(0,5), T(2,5), F(2·10⁶ ; 2·10⁶)). Tranchés par la répartition de R elle-même appliquée aux deux valeurs : **mpmath a raison pour les 42** (`qf(1e-300, 2, 10)` = 0 au lieu de 1e-300 ; médiane de F(2·10⁶ ; 2·10⁶) 0,99999967 au lieu de 1 ; `qt(1e-100, 0.5)` = ∞). La contre-épreuve est dans le script.
 - Indicateurs du lot 3 : `scripts/lois/valeurs-indicateurs.py` (R) → `tests/fixtures/lois/indicateurs-reference.json` (15 séries dont effectifs et un million d'individus, 7 paires dont fractions et années) ; `indicateurs-reference.test.ts` (29 tests) : mode, deux moitiés, σ, coefficient de variation, `bivariateFit` (pente, ordonnée, covariance, r) et `fitAffine` (pente, ordonnée, R²). R n'a pas la méthode des deux moitiés (`fivenum` garde la médiane) : écrite en R avec `median`. `lm` mesuré face aux fractions de Python : ≤ 2 × 10⁻¹³ (années), bruit 10⁻¹⁶ là où la vraie valeur est 0 → comparaison absolue sous 1e-12.
-- Preuve rouge : moitiés avec la médiane (`Math.ceil`) → 7 tests rouges, valeurs nommées.
+- Preuves rouges : moitiés avec la médiane (`Math.ceil`) → 9 tests rouges ; seuil « moyenne négligeable » de `variationCoefficient` retiré → 1 rouge (série 0,1 ; 0,2 ; −0,3).
+- Revue (Sonnet), aucun bloquant ; corrigés : moitiés et moyenne comparées au flottant près (1e-10 relatif tolérait 0,1 autour de 10⁹) ; deux séries de moyenne nulle et quasi nulle ; r² vérifié aussi en exact ; noms de tests uniques ; `comparer-avec-r.py` sort en 1 si un écart reste inexpliqué. Trouvé en chemin : **R se trompe de 4 × 10⁻¹² sur la moyenne d'une série d'un million de valeurs** (la vraie, 5 + 5/1 000 001, est la nôtre) → séries à effectifs comparées à 1e-10. Laissé : `moitiés` en R pour n = 1 (aucune série).
 - Doc : `docs/systeme/statistiques.md` (contre-vérification par R, nouvelle ligne du tableau des tests).
 - Non fait : la somme S = X + Y n'a toujours que des exemples (R de base n'a pas de convolution de lois ; possible par `convolve` ou des sommes de masses, à proposer).
 

@@ -21,7 +21,9 @@ Lecture du rapport :
   au plus petit ; au-delà du seuil (1e-10, la tolérance de nos tests), la
   valeur est listée ;
 - un écart n'est pas une erreur de notre fichier : il dit où regarder.
-  mpmath fait foi tant qu'on n'a pas montré le contraire.
+  mpmath fait foi tant qu'on n'a pas montré le contraire ;
+- code de sortie 1 si un écart reste inexpliqué (quantile discret différent,
+  écart sans contre-épreuve, ou contre-épreuve qui donne raison à R), 0 sinon.
 """
 
 import argparse
@@ -417,6 +419,11 @@ def main():
     autres = len(au_dela) - len(tranches)
     if autres:
         print(f"Écarts sans contre-épreuve (à regarder à la main) : {autres}.")
+
+    # Code de sortie : 1 dès qu'un écart n'est pas expliqué (quantile discret
+    # différent, écart sans contre-épreuve, ou contre-épreuve qui donne raison à R)
+    inexplique = quantiles_faux or autres or any(v[6][1] <= v[6][0] for v in tranches)
+    sys.exit(1 if inexplique else 0)
 
 
 if __name__ == "__main__":
