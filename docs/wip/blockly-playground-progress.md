@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 de l'étape 3 posée._
+_Mis à jour le 2026-12-09, phase 0 de l'étape 3 validée._
 
-- **État** : étapes 1 et 2 finies (#3802, #3803, #3808, #3810, #3812) ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : réponses de David à la phase 0 de l'étape 3 (§ 11 : Q1 à Q5, question d'accès, découpage), puis worktree `ubumaths-wt-blockly-affectation` et PR 3a — rien à coder avant · **En attente de David** : § 11 ; `deploy:prod` s'il veut les exercices Blocs en prod · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` ; trigger de maîtrise Python sans policy (ne pas recopier) · **Worktree / branche** : aucun
+- **État** : étapes 1 et 2 finies (#3802, #3803, #3808, #3810, #3812) ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : PR 3a (base + API des affectations et essais, § 11, tout validé) dans le worktree `ubumaths-wt-blockly-affectation` · **En attente de David** : `deploy:prod` s'il veut les exercices Blocs en prod · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` ; trigger de maîtrise Python sans policy (ne pas recopier) · **Worktree / branche** : aucun
 
 ## 1. Origine
 
@@ -372,3 +372,8 @@ s'enregistrer en prod (trigger de maîtrise sans policy, cf. migration `20260912
 **Découpage proposé** : (3a) base + API (affectations, essais écrits par le serveur, RLS,
 intégration, `code-reviewer` + `security-auditor`) ; (3b) pages (Donner, Mon travail, Résultats,
 historique de l'élève).
+
+**Réponse** : **2026-12-09 — tout validé** (David, « je valide ») : Q1 A (« Donner », classe ou
+élève, « Mon travail »), Q2 A (chaque « Vérifier » d'un exercice donné = un essai enregistré),
+Q3, Q4, Q5 (hors affectation rien d'enregistré), question d'accès telle quelle (admin : rien de
+neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
