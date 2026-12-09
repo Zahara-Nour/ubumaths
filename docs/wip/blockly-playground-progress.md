@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 3a codée, revues en cours._
+_Mis à jour le 2026-12-09, PR 3a codée, revues faites, décisions de David reçues._
 
-- **État** : PR 3a (affectations, essais, résultats : base + API, § 12) codée et commitée sur `feat/blockly-affectation`, PAS poussée ; tests verts (RLS 19, routes 17, unitaires 5), `check:incremental` 0, `types:cliquet` tenu, garde de doc verte ; code de 2b, 2c PAS en prod · **Prochaine action** : revues `code-reviewer` + `security-auditor` (opus) lancées avant le `/clear` — résultats de `code-reviewer` en § 12 ; et de `security-auditor` (aucun bloquant) en § 12 sur `git diff origin/main...HEAD` ; corriger (test vu rouge avant), puis `git merge origin/main` (conflit possible dans `docs/systeme/base-de-donnees.md`), `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4 conditions : accès tranché ✓, rouges sans migration ✓, audit sans bloquant ✓, additive ✓) · **En attente de David** : questions (a) et (b) de § 12 ; confirmer « un exercice qui a des essais ne se supprime jamais » (§ 12) ; `deploy:prod` · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
+- **État** : PR 3a (affectations, essais, résultats : base + API, § 12) commitée sur `feat/blockly-affectation`, poussée sans PR ; tests verts (RLS 19, routes 17, unitaires 5) ; revues faites (findings en § 12, audit sans bloquant) ; code de 2b, 2c PAS en prod · **Prochaine action** : corriger TOUS les findings de § 12 (test vu rouge avant chacun) avec les réponses de David en fin de § 12 : essai compté d'office sans `affectationId` (nominative d'abord), plafond caché 200, `lireResultats` agrégé, `essaisFaits` par `compterEssais`, 23514 → statut clair, message Zod, tests course / `epuise` / affectation nominative non publique ; puis `git merge origin/main` (conflit possible `docs/systeme/base-de-donnees.md`), `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, `db:migrate` (4 conditions réunies) · **En attente de David** : `deploy:prod` (rien d'autre) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
 
 ## 1. Origine
 
@@ -428,3 +428,11 @@ neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
 - **Questions posées à David le 2026-12-09** : (a) « Vérifier » sans `affectationId` sur un
   exercice donné → l'essai est pris d'office sur son affectation (recommandé, = Q2) ou refusé ;
   (b) plafond par défaut quand le prof ne fixe pas de nombre d'essais (recommandé : 200).
+- **Réponses de David (2026-12-09, « je valide »)** :
+  - (a) « Vérifier » sans `affectationId` sur un exercice donné à l'élève → l'essai est compté
+    d'office sur son affectation (l'affectation À SON NOM d'abord, sinon celle de sa classe) ;
+    plafond atteint → 409 « Tu as utilisé tes N essais » ;
+  - (b) plafond caché de **200** essais par élève et par affectation quand le prof n'en fixe pas
+    (message « Tu as utilisé tes 200 essais ») ;
+  - suppression : un exercice qui a des essais ne se supprime **jamais** (le retirer des classes
+    suffit ; « Archiver » éventuel plus tard, hors 3a).
