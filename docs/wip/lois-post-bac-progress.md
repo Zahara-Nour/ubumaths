@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3792 (L4b-H-bis mergée) ; comparaison avec R ajoutée._
+_Mis à jour le 2026-12-09, PR « comparaison avec R » commitée, pas encore poussée._
 
-- **État** : lots 1 à 4 complets — L4a (#3787), L4b (#3789), L4b-H (#3791, hypergéométrique avec tout ce que prévoyait L4c), L4b-H-bis (#3792, événement impossible sous H gardé sous B). Aucun worktree ouvert.
-- **Prochaine action** : **d'abord, comparaison avec R** (demandée par David le 2026-12-09, R installé par lui) : script `scripts/lois/` qui rejoue avec R les deux fichiers de `tests/fixtures/lois/` (lois : densité, répartition, queues, quantiles ; tests et intervalles, p-valeur exacte binomiale comprise) et rapporte les écarts (référence = mpmath, R en contre-vérification comme SciPy) ; puis références extérieures pour les indicateurs du lot 3, qui n'en ont aucune (mode, quartiles des deux moitiés, coefficient de variation, covariance, droite d'ajustement) ; la somme S = X + Y n'a que des exemples. Ensuite **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
-- **En attente de David** : rien (L4c absorbée et exception H par B tranchées le 2026-12-09).
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
-- **Worktree / branche** : aucun.
+- **État** : lots 1 à 4 mergés. Comparaison avec R faite (mpmath a raison pour les 42 quantiles extrêmes en écart, tout le reste < 1e-10) ; références R des indicateurs du lot 3 (`indicateurs-reference.test.ts`, 29 tests verts, preuve rouge faite). Commité sur `feat/lois-comparaison-r`, revue `code-reviewer` (Sonnet) lancée avant le /clear : son rapport est perdu, **la relancer**.
+- **Prochaine action** : relancer la revue (scripts `scripts/lois/comparer-avec-r.py`, `valeurs-indicateurs.py`, test `indicateurs-reference.test.ts`), corriger, `docs:check-a-jour --depuis origin/main`, pousser, ouvrir la PR, `pnpm pr:merger`. Puis proposer à David une référence pour S = X + Y (sommes de masses en R) ; ensuite **clôture** du chantier (versement dans `docs/systeme/`, archivage du journal et des quatre phases 0, mesures Rust/WASM machine au repos).
+- **En attente de David** : rien.
+- **Pièges en cours** : R est sur le Mac mini depuis le 2026-12-09 (`/opt/homebrew/bin/Rscript`) ; R écrit `"two.sided"` ; `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac` / `feat/lois-comparaison-r`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -627,6 +627,16 @@ Worktree `ubumaths-wt-lois-post-bac-l4b-h-bis`, branche `fix/lois-post-bac-l4b-h
 - `.approcher X par B` ne refait que la loi (pas les probabilités de la ligne d'avant) : la valeur se lit en tapant `P(X ⩽ 2)` après, vu à l'écran.
 - Revue Sonnet : 0 défaut ; commentaire de tête d'`approximationLines` corrigé.
 - Vérifié : tests rouges d'abord (`stat-chart/hypergeometrique.test.ts`, 23), `atelier/__tests__/hypergeometrique.test.ts` (15), suites voisines, `e2e/verifs/hypergeometrique.spec.ts` (image regardée).
+
+## PR comparaison avec R (2026-12-09)
+
+Worktree `ubumaths-wt-lois-post-bac`, branche `feat/lois-comparaison-r` (demandée par David le 2026-12-09).
+
+- `scripts/lois/comparer-avec-r.py` : rejoue avec R 4.6.2 (base, sans paquet ; le script R est généré, Python sans dépendance) les 2 950 valeurs de `scipy-reference.json` et `tests-reference.json`, rapporte les écarts, n'écrit rien. Résultat : tout à moins de 1e-10 (quantiles discrets identiques ; tests, binomiale exacte, Welch, khi-deux, intervalles d'accord), sauf 42 quantiles extrêmes de Fisher et Student (p = 10⁻³⁰⁰ / 10⁻¹⁰⁰ / 10⁻¹⁰, T(0,5), T(2,5), F(2·10⁶ ; 2·10⁶)). Tranchés par la répartition de R elle-même appliquée aux deux valeurs : **mpmath a raison pour les 42** (`qf(1e-300, 2, 10)` = 0 au lieu de 1e-300 ; médiane de F(2·10⁶ ; 2·10⁶) 0,99999967 au lieu de 1 ; `qt(1e-100, 0.5)` = ∞). La contre-épreuve est dans le script.
+- Indicateurs du lot 3 : `scripts/lois/valeurs-indicateurs.py` (R) → `tests/fixtures/lois/indicateurs-reference.json` (15 séries dont effectifs et un million d'individus, 7 paires dont fractions et années) ; `indicateurs-reference.test.ts` (29 tests) : mode, deux moitiés, σ, coefficient de variation, `bivariateFit` (pente, ordonnée, covariance, r) et `fitAffine` (pente, ordonnée, R²). R n'a pas la méthode des deux moitiés (`fivenum` garde la médiane) : écrite en R avec `median`. `lm` mesuré face aux fractions de Python : ≤ 2 × 10⁻¹³ (années), bruit 10⁻¹⁶ là où la vraie valeur est 0 → comparaison absolue sous 1e-12.
+- Preuve rouge : moitiés avec la médiane (`Math.ceil`) → 7 tests rouges, valeurs nommées.
+- Doc : `docs/systeme/statistiques.md` (contre-vérification par R, nouvelle ligne du tableau des tests).
+- Non fait : la somme S = X + Y n'a toujours que des exemples (R de base n'a pas de convolution de lois ; possible par `convolve` ou des sommes de masses, à proposer).
 
 ## Références
 
