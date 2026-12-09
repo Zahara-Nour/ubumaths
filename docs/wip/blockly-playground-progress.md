@@ -70,3 +70,21 @@ Doc : [blockly.md](../systeme/blockly.md).
     compris) ; pas de partage entre élèves.
   - **Découpage** : (1) page « Blocs » libre ; (2) exercices Blocks, vérification par l'élève,
     rien d'enregistré ; (3) affectation et résultats (migration, question d'accès).
+- **2026-12-09 — Étape 1 validée** (David, « je valide ») :
+  - **Nom** : la page s'appelle « Blocs ».
+  - **Blocs** : ceux déjà interprétés (nombres, variables, calculs, reste, comparaisons, ET / OU /
+    NON, « si », « si… sinon », « répéter n fois », « répéter jusqu'à ») et la tortue ; **en
+    plus** : « afficher », « pour i allant de a à b », texte (texte, joindre, longueur), listes
+    (créer, ajouter, élément n° k, longueur), « nombre au hasard entre a et b ». **Pas encore** :
+    fonctions (étape suivante), « demander un nombre » (les exercices donneront les valeurs).
+  - **Listes numérotées à partir de 1** (comme Scratch et Blockly) ; l'aperçu Python convertit.
+  - **Nominal** : page publique sans compte ; éditeur, Lancer, console, zone de dessin seulement si
+    le programme utilise la tortue, « Voir en Python » replié ; dernier programme gardé dans le
+    navigateur, « Effacer tout » ; `/tortue` et `/programmes-de-calcul` inchangées, liées ;
+    entrée « Blocs » de la barre latérale.
+  - **Limites** : boucle sans fin arrêtée au nombre de pas (« Programme trop long : il a été
+    arrêté », affichages d'avant gardés) ; console bornée (~1 000 lignes, signalé) ; liste ou
+    texte trop grands refusés ; programme vide → « Ajoute des blocs ».
+  - **Erreurs** (message en français, bloc fautif surligné) : division par zéro ; variable
+    utilisée avant d'avoir une valeur ; élément hors de la liste ; texte + nombre ; entrée vide là
+    où il faut une valeur.
