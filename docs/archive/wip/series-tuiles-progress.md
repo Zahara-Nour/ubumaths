@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR ouverte._
+_Mis à jour le 2026-12-09, après #3805._
 
-- **État** : tout codé, testé, vu à l'écran, relu (`code-reviewer` : 0 bloquant ; onglet initial de « Mes contrôles » corrigé) · **Prochaine action** : CI verte → merge · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-tuiles` / `feat/series-tuiles`
+- **État** : chantier CLOS, tout livré dans #3805 (mergée ; pas encore en prod) · **Prochaine action** : aucune · **En attente de David** : `pnpm deploy:prod` quand il le voudra · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Demande (2026-12-09)
 
