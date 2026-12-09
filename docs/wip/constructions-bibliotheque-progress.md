@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-09, après #3815 (décisions de David du jour)._
 
-- **État** : lot 1 PR 1 (#3813) et PR 2 (#3815) mergées ; les 25 constructions classiques sont en prod en BROUILLON (25 lignes, 0 publiée). Code du rangement pas encore déployé (pas de `deploy:prod` demandé).
+- **État** : lot 1 PR 1 (#3813) et PR 2 (#3815) mergées ; les 25 constructions classiques sont en prod en BROUILLON (25 lignes, 0 publiée). Code du rangement en prod (version 0.138.0, 2026-12-09).
 - **Prochaine action (validée par David le 2026-12-09)** : une petite PR, worktree `ubumaths-wt-constructions-bibliotheque-affichage` : (a) cacher axes et grille sur `/constructions/[id]` (`showGrid={false}` dans `src/routes/(public)/constructions/[id]/+page.svelte`) ; (b) marge du libellé « Constructions » qui touche les bords de la barre latérale — voir d'abord si d'autres libellés longs ont le même défaut, corriger tous en une fois, sans renommer. Vérifier à l'écran ordi + iPhone (`pnpm voir`).
 - **Côté David** : dépublier les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; relire et publier les 25 brouillons niveau par niveau (6e d'abord), puis seulement dépublier les 4 anciennes de géométrie réécrites (§ 2) ; « Segment avec marque » à la sortie du lot 1.
 - **Lot 2 (gestes manquants)** : y ranger aussi deux défauts préexistants du moteur vus à l'écran — prime « ′ » peu lisible dans la police de la toile, noms des droites coupés au bord droit.
