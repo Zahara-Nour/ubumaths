@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, Q1 à Q5 et découpage validés._
+_Mis à jour le 2026-12-09, étape 1 et moteur neuf validés._
 
-- **État** : phase 0, orientation validée par David (§ 3) : blocs génériques interprétés (Q5), sorties console + tortue, découpage en 3 étapes · **Prochaine action** : écrire les comportements de l'étape 1 (page « Blocs » libre : nominal / limite / erreur) et la liste des blocs génériques à interpréter, les faire valider · **En attente de David** : rien · **Pièges en cours** : ADR 0039 (jamais de JavaScript généré puis exécuté) ; étape 3 = données d'élèves → question d'accès avant tout SQL ; l'entrée « Blocs » de la barre latérale attend l'étape 1 (cf. `accueil-infos-flottant-progress.md`) · **Worktree / branche** : aucun (rien de codé)
+- **État** : phase 0, orientation validée par David (§ 3) : blocs génériques interprétés (Q5), sorties console + tortue, découpage en 3 étapes · **Prochaine action** : PR 1a, moteur neuf (`shared/blockly/programme/`), tests d'abord · **En attente de David** : rien · **Pièges en cours** : ADR 0039 (jamais de JavaScript généré puis exécuté) ; étape 3 = données d'élèves → question d'accès avant tout SQL ; l'entrée « Blocs » de la barre latérale attend l'étape 1 (cf. `accueil-infos-flottant-progress.md`) · **Worktree / branche** : `ubumaths-wt-blockly-playground` · `feat/blockly-playground`
 
 ---
 
@@ -88,3 +88,9 @@ Doc : [blockly.md](../systeme/blockly.md).
   - **Erreurs** (message en français, bloc fautif surligné) : division par zéro ; variable
     utilisée avant d'avoir une valeur ; élément hors de la liste ; texte + nombre ; entrée vide là
     où il faut une valeur.
+- **2026-12-09 — Moteur neuf pour « Blocs »** (David, B) : un interpréteur à part
+  (`src/lib/shared/blockly/programme/`), valeurs typées (nombre, texte, liste, vrai / faux),
+  règles strictes (variable sans valeur, entrée vide → erreur). Réutilise la lecture
+  (`lecture.ts`) et le tracé de la tortue ; **ne touche pas** `creerMoteur` (questions tortue et
+  calcul en prod). Écarté : agrandir `creerMoteur` avec un interrupteur de règles (risque sur les
+  corrections en prod). Étape 1 = 2 PR : (1a) moteur seul et ses tests ; (1b) page « Blocs ».
