@@ -399,8 +399,8 @@
 	}
 
 	/**
-	 * Retour à l'origine de l'entraînement : le panier, ou la page de travail
-	 * libre qui l'a lancé (`?depuis=travail-libre`)
+	 * Retour à l'origine de l'entraînement : le panier, la page de travail
+	 * libre (`?depuis=travail-libre`) ou « Mes séries » (`?depuis=series`)
 	 */
 	function handleBackToCart() {
 		goto(practice.href).then(() => {});
@@ -648,6 +648,7 @@
 				items={seriesItems}
 				onBack={handleBackToCart}
 				onRestart={handleSeriesRestart}
+				{practice}
 			/>
 		{:else if testSession.mode === 'interactive'}
 			<!-- Forme « Contrôle blanc » : nouvelles questions = nouveau composant -->
@@ -680,6 +681,7 @@
 					onBack={handleBack}
 					onRestart={handleSeriesRestart}
 					onStart={handleSeriesStarted}
+					{practice}
 					sameQuestions={seriesSeed !== undefined}
 					inEvaluation={!!assignmentId}
 					collectOnly={!!attemptId}

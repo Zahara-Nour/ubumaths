@@ -210,7 +210,9 @@ Pas de confirmation en Contrôle blanc libre ni dans l'aperçu du prof. « En cl
 en contrôle) quittent vers le panier. Les boutons de l'écran de fin gardent `onBack`. Une série lancée par le
 **travail libre** (`?depuis=travail-libre`, chantier `travail-libre`) : Saisie, Flash-cards et Contrôle blanc
 quittent vers `/automaths`, et le bouton de fin dit « Choisir un autre thème » au lieu de « Retour à ma série »
-(`practiceReturn`, prop `practice` des formes, `backLabel` de `TestResults`).
+(`practiceReturn`, prop `practice` des formes, `backLabel` de `TestResults`). Une série lancée depuis **« Mes séries »**
+du prof (`?depuis=series`, chantier `series-tuiles`) : toutes les formes, « En classe » et Course aux nombres
+comprises, quittent vers `/dashboard/teacher/series` et le bouton de fin dit « Retour à mes séries ».
 
 **Traces d'une série libre** (ADR 0038, chantier `formes-de-serie`, PR 4) : chaque question laisse
 sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesTrace` et

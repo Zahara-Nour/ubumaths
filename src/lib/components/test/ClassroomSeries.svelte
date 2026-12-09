@@ -34,6 +34,7 @@
 	import { TILE_CARD_HEIGHT } from '#lib/components/questions/tile-card.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import SeriesStartScreen, { type StartHint } from './SeriesStartScreen.svelte';
 	import { seriesSummary } from './series-summary.ts';
 	import ClassroomSettingsPanel from './ClassroomSettingsPanel.svelte';
@@ -63,6 +64,8 @@
 		items: ClassroomItem[];
 		onBack: () => void;
 		onRestart: () => void;
+		/** Page d'origine (panier par défaut, « Mes séries ») et libellé du retour */
+		practice?: ReturnLink;
 	}
 
 	type Phase = 'ready' | 'slides' | 'questions' | 'corrections';
@@ -80,7 +83,6 @@
 	const DELAY_STEP_SECONDS = 5;
 	// Sous ce seuil (s), le temps restant passe en couleur d'alerte
 	const WARNING_SECONDS = 3;
-	const QUIT_HREF = '/automaths/panier';
 	const START_HINTS: StartHint[] = [
 		{ key: 'Espace', label: 'pause' },
 		{ key: 'F', label: 'plein écran' },
@@ -89,7 +91,7 @@
 	];
 
 	// Props
-	let { items, onBack, onRestart }: Props = $props();
+	let { items, onBack, onRestart, practice = CART_RETURN }: Props = $props();
 
 	// Variables
 	let phase = $state<Phase>('ready');
@@ -345,7 +347,7 @@
 		title="En classe"
 		{summary}
 		hints={START_HINTS}
-		quitHref={QUIT_HREF}
+		quitHref={practice.href}
 		onstart={handleStart}
 	>
 		{#snippet settings()}
@@ -408,8 +410,8 @@
 								<div
 									class="pointer-events-auto flex items-center gap-2 rounded-lg bg-background/85 p-1.5 pr-3 shadow-sm backdrop-blur"
 								>
-									<!-- La forme « En classe » ne s'ouvre que depuis le panier -->
-									<BackLink href={QUIT_HREF} label="Quitter" kind="quit" class="mb-0 ml-0" />
+									<!-- « Quitter » : la page d'où la série a été lancée (panier, « Mes séries ») -->
+									<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0 ml-0" />
 									<span class="text-lg font-semibold" data-testid="classroom-position">
 										{positionLabel(step)}
 									</span>
@@ -586,7 +588,7 @@
 				</Button>
 				<Button variant="outline" onclick={onBack}>
 					<ArrowLeft class="mr-2 h-4 w-4" />
-					Retour à ma série
+					{practice.label}
 				</Button>
 			</div>
 		</div>

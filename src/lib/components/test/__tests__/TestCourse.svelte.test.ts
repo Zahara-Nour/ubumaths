@@ -110,6 +110,17 @@ describe('TestCourse — fin de la course', () => {
 		});
 		expect(quitLink(container)?.getAttribute('href')).toBe('/automaths/panier');
 	});
+
+	it('lancée depuis « Mes séries » : « Quitter » y ramène', async () => {
+		const { container } = await renderCourse({
+			session: session(),
+			onComplete: vi.fn(),
+			onBack: vi.fn(),
+			inEvaluation: false,
+			practice: { href: '/dashboard/teacher/series', label: 'Retour à mes séries' }
+		});
+		expect(quitLink(container)?.getAttribute('href')).toBe('/dashboard/teacher/series');
+	});
 });
 
 /**

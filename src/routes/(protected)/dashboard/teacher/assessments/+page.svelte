@@ -1,20 +1,27 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Tabs from '#lib/components/ui/tabs/index.ts';
 	import { Plus } from '@lucide/svelte';
 	import EvaluationCard from '#lib/components/assessments/EvaluationCard.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { refreshPageData, submitAction } from '#lib/utils/form-action.ts';
+	import { SERIES_FILTER_PARAM, evaluationsOfSeries } from '#lib/series/series-filters.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 
+	// Les contrôles d'une série (`?serie=<id>`, depuis « Mes séries »), ou tous
+	let filtered = $derived(
+		evaluationsOfSeries(data.evaluations, page.url.searchParams.get(SERIES_FILTER_PARAM))
+	);
+
 	// Évaluations par statut
-	let drafts = $derived(data.evaluations.filter((a) => a.status === 'draft'));
-	let published = $derived(data.evaluations.filter((a) => a.status === 'published'));
-	let archived = $derived(data.evaluations.filter((a) => a.status === 'archived'));
+	let drafts = $derived(filtered.evaluations.filter((a) => a.status === 'draft'));
+	let published = $derived(filtered.evaluations.filter((a) => a.status === 'published'));
+	let archived = $derived(filtered.evaluations.filter((a) => a.status === 'archived'));
 
 	// Une évaluation se crée depuis une série (page « Séries »)
 	function handleCreateNew() {
@@ -69,6 +76,17 @@
 			Nouveau contrôle (depuis une série)
 		</Button>
 	</div>
+
+	{#if filtered.series}
+		<div
+			class="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/50 px-4 py-3 text-sm"
+		>
+			<p>Contrôles de la série « {filtered.series.title} »</p>
+			<a href="/dashboard/teacher/assessments" class="underline underline-offset-2">
+				Voir tous les contrôles
+			</a>
+		</div>
+	{/if}
 
 	<!-- Tabs -->
 	<Tabs.Root value="published" class="space-y-6">
