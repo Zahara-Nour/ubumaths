@@ -16,10 +16,12 @@
 import type { BlockNode, DocumentNode, InlineNode } from '#lib/ubumark/index.ts';
 
 // Espaces LaTeX autour du signe égal : blancs, `\,`, `\;`, `\:`, `\!`, `\ `, `~`
-const SPACES = String.raw`(?:\s|\\[,;:! ]|~)*`;
+const SPACES = String.raw`(?:\s|\\[,;:! ]|\\q?quad|~)*`;
 const FINAL_BLANK = new RegExp(String.raw`${SPACES}=${SPACES}\\placeholder\[(\d+)\]\{\}${SPACES}$`);
 // Une lettre seule, éventuellement indicée ou calligraphiée : x, S, u_n, x_{1}, \mathcal{S}
 const LONE_LETTER = /^\s*(?:[A-Za-z]|\\math(?:cal|scr|bb)\{[A-Za-z]\})(?:_\{?[A-Za-z0-9]+\}?)?\s*$/;
+// Membre gauche qui finit par une relation (`x<=?`, `x:=?`, `x\ge=?`) : la case fait la question
+const ENDS_WITH_RELATION = /(?:[<>:!]|\\(?:le|ge|leq|geq|ne|neq))\s*$/;
 // Ce qui relie deux lignes `lettre = ?` : « ou », « et », ponctuation
 const CONNECTOR = /^[\s,;.]*(?:(?:ou|et)[\s,;.]*)?$/i;
 
@@ -32,7 +34,9 @@ function trimFinalBlank(expression: string, prefilled: ReadonlySet<number>): Tri
 	const rest = expression.slice(0, match.index);
 	if (LONE_LETTER.test(rest)) return { kind: 'letter' };
 	// `= ?` seul, ou un membre gauche qui garde une case : rien à montrer de mieux
-	if (rest.trim() === '' || rest.includes('\\placeholder')) return { kind: 'unchanged' };
+	if (rest.trim() === '' || rest.includes('\\placeholder') || ENDS_WITH_RELATION.test(rest)) {
+		return { kind: 'unchanged' };
+	}
 	return { kind: 'calculation', expression: rest };
 }
 
@@ -63,24 +67,47 @@ function trimInline(node: InlineNode, prefilled: ReadonlySet<number>): InlineNod
 	return trimmed.kind === 'calculation' ? { ...node, expression: trimmed.expression } : node;
 }
 
-/** Énoncé du recto sans saisie : cases finales retirées (cf. en-tête). */
+/** Paragraphe fait seulement de « ou », « et », ponctuation (entre deux blocs `$$x=?$$`). */
+function isConnectorOnly(block: BlockNode): boolean {
+	return (
+		block.type === 'paragraph' &&
+		block.children.every((node) => node.type === 'text' && CONNECTOR.test(node.content))
+	);
+}
+
+/**
+ * Énoncé du recto sans saisie : cases finales retirées (cf. en-tête). Seuls les paragraphes
+ * et les blocs `$$…$$` de premier niveau sont touchés : listes, tableaux et blocs gardent
+ * leurs cases. Un énoncé qui ne serait plus que vide est rendu tel quel.
+ */
 export function withoutFinalBlanks(
 	doc: DocumentNode,
 	prefilled: ReadonlySet<number>
 ): DocumentNode {
-	const children = doc.children.flatMap((block): BlockNode[] => {
+	const removed = new Set<number>();
+	const kept = doc.children.map((block, index): BlockNode | null => {
 		if (isFormula(block)) {
 			const trimmed = trimFinalBlank(block.expression, prefilled);
-			if (trimmed.kind === 'letter') return [];
-			return trimmed.kind === 'calculation'
-				? [{ ...block, expression: trimmed.expression }]
-				: [block];
+			if (trimmed.kind === 'letter') {
+				removed.add(index);
+				return null;
+			}
+			return trimmed.kind === 'calculation' ? { ...block, expression: trimmed.expression } : block;
 		}
 		if (block.type === 'paragraph') {
-			if (isLetterAnswerLine(block.children, prefilled)) return [];
-			return [{ ...block, children: block.children.map((node) => trimInline(node, prefilled)) }];
+			if (isLetterAnswerLine(block.children, prefilled)) {
+				removed.add(index);
+				return null;
+			}
+			return { ...block, children: block.children.map((node) => trimInline(node, prefilled)) };
 		}
-		return [block];
+		return block;
 	});
-	return { ...doc, children };
+	// « et » / « ou » laissé seul entre deux lignes retirées
+	const children = kept.filter(
+		(block, index): block is BlockNode =>
+			block !== null &&
+			!(isConnectorOnly(block) && (removed.has(index - 1) || removed.has(index + 1)))
+	);
+	return children.length > 0 ? { ...doc, children } : doc;
 }

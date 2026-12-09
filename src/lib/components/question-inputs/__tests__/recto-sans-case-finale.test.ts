@@ -44,7 +44,8 @@ describe('withoutFinalBlanks', () => {
 		['x = ? ou x = ?', '$x=\\placeholder[0]{}$ ou $x=\\placeholder[1]{}$'],
 		['x = ? et y = ?', '$x=\\placeholder[0]{}$ et $y=\\placeholder[1]{}$'],
 		['x = ? ; x = ?', '$x=\\placeholder[0]{}$ ; $x=\\placeholder[1]{}$'],
-		['$$x=?$$ en bloc', '$$x=\\placeholder[0]{}$$']
+		['$$x=?$$ en bloc', '$$x=\\placeholder[0]{}$$'],
+		['deux blocs reliés par « et »', '$$x=\\placeholder[0]{}$$\n\net\n\n$$y=\\placeholder[1]{}$$']
 	])('ligne seule « %s » : disparaît', (_label, line) => {
 		const doc = recto(`Consigne.\n\n${line}`);
 		expect(doc.children).toHaveLength(1);
@@ -54,7 +55,8 @@ describe('withoutFinalBlanks', () => {
 		['3+4=?', '$3+4=\\placeholder[0]{}$', '3+4'],
 		['espaces fines', '$12\\times 3\\,=\\,\\placeholder[0]{}$', '12\\times 3'],
 		['développement', '$(x+1)^2=\\placeholder[0]{}$', '(x+1)^2'],
-		['f(2) = ?', '$f(2)=\\placeholder[0]{}$', 'f(2)']
+		['f(2) = ?', '$f(2)=\\placeholder[0]{}$', 'f(2)'],
+		['\\quad', '$3+4\\quad=\\quad\\placeholder[0]{}$', '3+4']
 	])('calcul « %s » : la case finale est retirée', (_label, line, kept) => {
 		expect(formulas(recto(`Calcule.\n\n${line}`))).toEqual([kept]);
 	});
@@ -69,6 +71,9 @@ describe('withoutFinalBlanks', () => {
 		['fraction à compléter', '$\\frac{3}{4}=\\frac{\\placeholder[0]{}}{8}$'],
 		['case suivie d’une unité', '$3\\,\\text{m}=\\placeholder[0]{}\\,\\text{cm}$'],
 		['inégalité', '$x<\\placeholder[0]{}$'],
+		['inégalité large écrite <=', '$x<=\\placeholder[0]{}$'],
+		['affectation :=', '$x:=\\placeholder[0]{}$'],
+		['\\ge=', '$x\\ge=\\placeholder[0]{}$'],
 		['case seule', '$\\placeholder[0]{}$']
 	])('%s : la formule reste telle quelle', (_label, line) => {
 		const markdown = `Complète.\n\n${line}`;
@@ -90,6 +95,11 @@ describe('withoutFinalBlanks', () => {
 			'Calcule.\n\n$3+4=\\placeholder[0]{}$\n\n$5+\\placeholder[1]{}=9$\n\n$x=\\placeholder[2]{}$'
 		);
 		expect(formulas(doc)).toEqual(['3+4', '5+\\placeholder[1]{}=9']);
+	});
+
+	it('énoncé réduit à la ligne x = ? : gardé (le recto ne reste pas vide)', () => {
+		const markdown = '$x=\\placeholder[0]{}$';
+		expect(recto(markdown)).toEqual(parseMarkdown(markdown));
 	});
 
 	it('expression nommée : laissée à son propre rendu', () => {

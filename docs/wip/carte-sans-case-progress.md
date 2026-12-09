@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, avant la PR._
+_Mis à jour le 2026-12-09, à l'ouverture de la PR._
 
-- **État** : règle codée et testée (`src/lib/components/question-inputs/recto-sans-case-finale.ts`, branchée dans `FillBlanksInput` en `flashMode`) ; relecture des modèles publiés faite par requête.
-- **Prochaine action** : réponse de David sur les modèles où `= ?` EST la question (`f'(x)=?` seul, cf. Q1) ; puis check, revue, PR.
-- **En attente de David** : Q1.
-- **Pièges en cours** : 5 tests de saisie lents rouges sous charge (lancés tous ensemble), verts seuls.
+- **État** : règle codée, testée, revue (`code-reviewer`, findings traités) ; 11 modèles publiés complétés d'une consigne (migration `20261209210259_questions_carte_sans_case_contenu.sql`, test d'intégration vert) ; rendu vu à l'écran (« En classe », Chromium).
+- **Prochaine action** : CI → merge ; puis `db:migrate` de la migration de contenu (laissé à David, cf. ci-dessous) ; `deploy:prod` pour le code (sur demande de David).
+- **En attente de David** : go pour `db:migrate` (migration de contenu seule, sans changement d'accès).
+- **Pièges en cours** : 5 tests de saisie lents rouges sous charge (tous lancés ensemble), verts seuls.
 - **Worktree / branche** : `../ubumaths-wt-carte-sans-case` · `fix/carte-sans-case`.
 
 ## Demande (David, 2026-12-09)
@@ -33,4 +33,8 @@ Recto d'une carte sans saisie (`FlashCard` non interactive : « En classe », fl
 
 ## Questions
 
-- **Q1** (posée le 2026-12-09) : pour ces modèles, ajouter une consigne (« Calcule $f'(x)$. ») ou garder `= ?` quand le membre gauche est une notation (f'(x), P(C)…) ?
+- **Q1** : tranchée par la phase 0 (« ajouter une phrase de consigne ») : « Calcule : » avant la formule (pas « Calcule $f'(x)$. », qui ferait lire `f'(x)` deux fois au recto), « Détermine $n$. » pour la ligne `n = ?`.
+
+## Revue (code-reviewer, 2026-12-09)
+
+Traités : `x<=?`, `x:=?`, `x\ge=?` gardés ; « et » seul entre deux blocs `$$x=?$$` retiré ; énoncé réduit à `x = ?` gardé tel quel ; `\quad` compté comme espace. Assumé : listes, tableaux et blocs gardent leurs cases (documenté dans l'en-tête).
