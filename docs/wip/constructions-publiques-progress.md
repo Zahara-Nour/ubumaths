@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, à l'ouverture du chantier._
+_Mis à jour le 2026-12-09, phase 0 validée._
 
-- **État** : chantier ouvert ; question d'accès tranchée par David (§ 2) ; phase 0 posée (§ 3), **aucune réponse encore** · **Prochaine action** : réponses de David à Q1–Q4, puis comportements validés, tests d'intégration rouges, migration · **En attente de David** : Q1–Q4 · **Pièges en cours** : RLS qui échoue en silence ; ne jamais exposer un brouillon ni l'identifiant de l'auteur ; `db:migrate` seulement aux 4 conditions de `CLAUDE.md` · **Worktree / branche** : aucun (rien de codé)
+- **État** : question d'accès tranchée (§ 2), phase 0 validée par David (§ 5) ; rien de codé · **Prochaine action** : worktree `ubumaths-wt-constructions-publiques`, tests d'intégration rouges (visiteur : publiées seulement, sans `author_id` ; brouillon → rien ; aucune écriture), migration (fonction `SECURITY DEFINER`, rollback en commentaire), page `/constructions` sortie de `(protected)`, sitemap, entrée « Constructions » dans les outils du menu · **En attente de David** : rien · **Pièges en cours** : RLS qui échoue en silence ; ne jamais exposer un brouillon ni `author_id` ; `db:migrate` seulement aux 4 conditions de `CLAUDE.md` ; double revue `code-reviewer` + `security-auditor` · **Worktree / branche** : aucun
 
 ---
 
@@ -46,3 +46,15 @@ auteur, ni écriture.
 
 Auth, RLS, données → `code-reviewer` + `security-auditor` (Opus), tests d'intégration locaux
 (visiteur : publiées seulement ; brouillon → rien ; aucune écriture).
+
+## 5. Décisions (David, « je valide », 2026-12-09)
+
+- **Q1** : un visiteur voit la liste des publiées (titre, description) et le lecteur pas à pas, avec
+  « Voir le script » replié ; ni brouillon, ni bouton du prof, ni auteur.
+- **Q2** : une seule page `/constructions` pour tous ; le prof y voit en plus ses brouillons et ses
+  boutons.
+- **Q3** : les constructions publiées vont dans le plan du site (indexées).
+- **Q4** : lecture sans compte par une fonction `SECURITY DEFINER` qui ne rend que les publiées et
+  les colonnes sûres (titre, description, script ; pas `author_id`) ; policies de la table
+  inchangées. Écarté : policy `anon using (is_public)` (toutes les colonnes exposées, y compris
+  celles ajoutées plus tard).
