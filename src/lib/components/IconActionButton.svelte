@@ -5,8 +5,9 @@
 	- Le nom est l'`aria-label` du bouton ; la description, lue aussi par les
 	  lecteurs d'écran (`aria-describedby`), complète l'infobulle.
 	- Indisponible : le bouton reste focalisable (`aria-disabled`, pas
-	  `disabled`) et l'infobulle dit pourquoi. L'infobulle s'accroche à une
-	  enveloppe : un bouton indisponible ne reçoit plus le survol.
+	  `disabled`) et l'infobulle dit pourquoi. Le déclencheur est le bouton
+	  lui-même (survol, focus clavier) : il garde le survol même indisponible
+	  (`aria-disabled:pointer-events-auto`), et le clic est ignoré ici.
 	- Porte son propre `Tooltip.Provider` (E66 : la page n'a pas à en fournir un).
 -->
 <script lang="ts">
@@ -51,18 +52,21 @@
 	<Tooltip.Root>
 		<Tooltip.Trigger>
 			{#snippet child({ props })}
-				<span {...props as Record<string, unknown>} class="inline-flex">
-					<Button
-						size="icon"
-						{variant}
-						aria-label={label}
-						aria-describedby={detail ? descriptionId : undefined}
-						aria-disabled={disabled ? 'true' : undefined}
-						onclick={handleClick}
-					>
-						<Icon class="size-5" aria-hidden="true" />
-					</Button>
-				</span>
+				<Button
+					{...props}
+					size="icon"
+					{variant}
+					class="aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed"
+					aria-label={label}
+					aria-describedby={detail ? descriptionId : undefined}
+					aria-disabled={disabled ? 'true' : undefined}
+					onclick={(event: MouseEvent) => {
+						if (typeof props.onclick === 'function') props.onclick(event);
+						handleClick();
+					}}
+				>
+					<Icon class="size-5" aria-hidden="true" />
+				</Button>
 			{/snippet}
 		</Tooltip.Trigger>
 		<Tooltip.Content side="bottom" sideOffset={6}>
