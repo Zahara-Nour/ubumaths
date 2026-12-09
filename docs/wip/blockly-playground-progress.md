@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, à l'ouverture du chantier._
+_Mis à jour le 2026-12-09, Q1 à Q5 et découpage validés._
 
-- **État** : chantier ouvert par David le 2026-12-09 ; phase 0 posée (§ 2), **aucune réponse encore** · **Prochaine action** : recueillir les réponses de David aux questions Q1 à Q5, puis écrire les comportements (nominal / limite / erreur) · **En attente de David** : Q1 à Q5 · **Pièges en cours** : ADR 0039 (jamais de JavaScript généré puis exécuté) ; l'entrée « Blocs » de la barre latérale attend ce chantier (cf. `accueil-infos-flottant-progress.md`) · **Worktree / branche** : aucun (rien de codé)
+- **État** : phase 0, orientation validée par David (§ 3) : blocs génériques interprétés (Q5), sorties console + tortue, découpage en 3 étapes · **Prochaine action** : écrire les comportements de l'étape 1 (page « Blocs » libre : nominal / limite / erreur) et la liste des blocs génériques à interpréter, les faire valider · **En attente de David** : rien · **Pièges en cours** : ADR 0039 (jamais de JavaScript généré puis exécuté) ; étape 3 = données d'élèves → question d'accès avant tout SQL ; l'entrée « Blocs » de la barre latérale attend l'étape 1 (cf. `accueil-infos-flottant-progress.md`) · **Worktree / branche** : aucun (rien de codé)
 
 ---
 
@@ -41,3 +41,20 @@ Doc : [blockly.md](../systeme/blockly.md).
   maintenant, plus tard, jamais ? (Tout programme venu d'un autre exige l'interpréteur, ADR 0039.)
 - **Q5 — Exécution** (architecture, à trancher par David) : étendre l'interpréteur de Chiphre aux
   blocs génériques (dans la ligne de l'ADR 0039 ; recommandation), ou autre voie.
+- **2026-12-09 — « exercice Blocks »** (David) : l'élève fait ou complète un programme en blocs
+  qui répond à une consigne, vérifié automatiquement. Ni une question (trop légère), ni un exercice
+  de fiche (pas corrigé par la machine) : modèle = les **exercices Python** (`/python-exercises` :
+  consigne, programme de départ, vérifications entrée → sortie ou contre une solution cachée,
+  « Vérifier » / « Soumettre », affectation, résultats). Vérification par l'interpréteur, donc
+  rejouable par le serveur.
+- **2026-12-09 — Q1 à Q4 et découpage** (David, « oui » aux recommandations) :
+  - **Q1** : B, blocs génériques (variables, boucles, conditions, listes, texte), sortie en console,
+    aperçu Python ; pas de scène « à la Scratch ».
+  - **Q2** : la tortue sert de scène, dans le même environnement (console + zone de dessin) ;
+    `/tortue` et `/programmes-de-calcul` restent tels quels.
+  - **Q3** : page libre sans compte, rien sur le serveur (dernier programme gardé dans le
+    navigateur) ; les exercices affectés enregistrent les tentatives (étape 3).
+  - **Q4** : partage prof → élèves = l'affectation d'un exercice Blocks (programme de départ
+    compris) ; pas de partage entre élèves.
+  - **Découpage** : (1) page « Blocs » libre ; (2) exercices Blocks, vérification par l'élève,
+    rien d'enregistré ; (3) affectation et résultats (migration, question d'accès).
