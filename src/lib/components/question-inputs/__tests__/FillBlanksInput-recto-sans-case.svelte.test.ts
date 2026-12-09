@@ -9,6 +9,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import FillBlanksInput from '../FillBlanksInput.svelte';
 import type { InstanceBlank } from '#lib/questions/types.ts';
+import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
 
 // Variables
 let mains: HTMLElement[] = [];
@@ -32,7 +33,7 @@ function mathBlank(expectedAnswer: string): InstanceBlank {
 async function screenOf(statement: string, blanks: InstanceBlank[], flashMode: boolean) {
 	return render(FillBlanksInput, {
 		target: mainElement(),
-		props: { statement, blanks, flashMode, validationResults: [] }
+		props: { statement: statement as ResolvedMarkdown, blanks, flashMode, validationResults: [] }
 	});
 }
 
