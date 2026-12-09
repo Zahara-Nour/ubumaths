@@ -16,7 +16,6 @@
 
 	/** Ce que l'élève reçoit de la configuration (jamais un cas caché). */
 	export interface ConfigurationEleve {
-		mode: ConfigurationExercice['mode'];
 		casVisibles: { valeurs: Record<string, ValeurDeDepart>; affichages?: string[] }[];
 		casCaches: number;
 		exigences: ConfigurationExercice['exigences'];
