@@ -111,6 +111,17 @@ describe('TestCourse — fin de la course', () => {
 		expect(quitLink(container)?.getAttribute('href')).toBe('/automaths/panier');
 	});
 
+	it('en contrôle, une origine « Mes séries » ne change rien : « Mes contrôles »', async () => {
+		const { container } = await renderCourse({
+			session: session(),
+			onComplete: vi.fn(),
+			onBack: vi.fn(),
+			inEvaluation: true,
+			practice: { href: '/dashboard/teacher/series', label: 'Retour à mes séries' }
+		});
+		expect(quitLink(container)?.getAttribute('href')).toBe('/dashboard/student/assessments');
+	});
+
 	it('lancée depuis « Mes séries » : « Quitter » y ramène', async () => {
 		const { container } = await renderCourse({
 			session: session(),

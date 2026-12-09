@@ -23,6 +23,18 @@
 	let published = $derived(filtered.evaluations.filter((a) => a.status === 'published'));
 	let archived = $derived(filtered.evaluations.filter((a) => a.status === 'archived'));
 
+	/**
+	 * Onglet ouvert : « Publiées », sauf pour les contrôles d'une série qui n'en
+	 * a aucun de publié (le lien « N contrôles » les compte tous) : le premier
+	 * onglet qui en montre.
+	 */
+	function initialTab(): string {
+		if (!filtered.series || published.length > 0) return 'published';
+		return drafts.length > 0 ? 'drafts' : 'archived';
+	}
+
+	let tab = $state(initialTab());
+
 	// Une évaluation se crée depuis une série (page « Séries »)
 	function handleCreateNew() {
 		goto('/dashboard/teacher/series').then(() => {});
@@ -89,7 +101,7 @@
 	{/if}
 
 	<!-- Tabs -->
-	<Tabs.Root value="published" class="space-y-6">
+	<Tabs.Root bind:value={tab} class="space-y-6">
 		<Tabs.List class="grid w-full grid-cols-3">
 			<Tabs.Trigger value="drafts">
 				Brouillons
