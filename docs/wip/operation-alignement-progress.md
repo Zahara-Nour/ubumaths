@@ -26,31 +26,28 @@ résultat. Un choix de QCM ` ```choix ` peut contenir un bloc (clôture ```` du 
      le 5 sous le 5).
      Sans réglage : comme aujourd'hui (unités sous unités, virgule sous virgule).
 2. Un réglage pour **ne montrer que les nombres** (ni résultat, ni retenues, ni cases), voir Q1.
-3. Exemple de modèle (CM1) :
+3. Exemple de modèle (CM1), énoncé :
 
-   `````
-   Quelle addition est bien posée ?
+`````text
+Quelle addition est bien posée ?
 
-   ````choix
-   - ```operation
-     calcul: 12,5 + 3,75
-     cases: termes
-     ```
-   - ```operation
-     calcul: 12,5 + 3,75
-     cases: termes
-     alignement: gauche
-     ```
-   - ```operation
-     calcul: 12,5 + 3,75
-     cases: termes
-     alignement: droite
-     ```
-   `````
-
-   ```
-
-   ```
+````choix
+- ```operation
+  calcul: 12,5 + 3,75
+  cases: termes
+  ```
+- ```operation
+  calcul: 12,5 + 3,75
+  cases: termes
+  alignement: gauche
+  ```
+- ```operation
+  calcul: 12,5 + 3,75
+  cases: termes
+  alignement: droite
+  ```
+````
+`````
 
 ### Limites
 
@@ -62,11 +59,11 @@ résultat. Un choix de QCM ` ```choix ` peut contenir un bloc (clôture ```` du 
 ### Erreurs (message à l'auteur)
 
 6. `alignement:` sans `cases: termes` → refusé (« une opération mal posée ne se calcule pas »).
-   6 bis. `alignement: droite` avec des **entiers** → refusé : des entiers calés à droite sont bien
+7. `alignement: droite` avec des **entiers** → refusé : des entiers calés à droite sont bien
    posés (« sans virgule, droite = bien aligné : utilise gauche »).
-7. `alignement:` sur une multiplication ou une division → refusé (les facteurs sont déjà calés à
+8. `alignement:` sur une multiplication ou une division → refusé (les facteurs sont déjà calés à
    droite, ce n'est pas l'erreur visée).
-8. PDF : la même grille, mal alignée aussi.
+9. PDF : la même grille, mal alignée aussi.
 
 ## Questions à David
 
