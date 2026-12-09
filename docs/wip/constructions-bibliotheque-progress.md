@@ -6,9 +6,9 @@ _Mis à jour le 2026-12-09, après #3815._
 
 - **État** : lot 1 PR 1 (#3813) et PR 2 (#3815) mergées ; migrations jouées en prod : les 25 constructions classiques y sont en BROUILLON (vérifié : 25 lignes, 0 publiée). Code du rangement pas encore déployé (pas de `deploy:prod` demandé).
 - **Prochaine action** : David relit les 25 brouillons dans l'éditeur et les publie ; puis dépublier les 4 anciennes de géométrie réécrites (§ 2) ; « Segment avec marque » à la sortie du lot 1. Ensuite lot 2 (gestes manquants).
-- **En attente de David** : (1) cacher axes et grille sur `/constructions/[id]` (`showGrid={false}`, ma reco) ? (2) dépublier les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (3) libellé « Constructions » qui touche les bords de la barre latérale ; (4) effacer trois sondes non suivies qui retiennent le worktree (`.captures-fin.ts`, `.sync-local.ts`, `src/lib/constructions-library/__tests__/sonde.test.ts`), puis retrait du worktree.
+- **En attente de David** : (1) cacher axes et grille sur `/constructions/[id]` (`showGrid={false}`, ma reco) ? (2) dépublier les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (3) libellé « Constructions » qui touche les bords de la barre latérale.
 - **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration (celle-ci ignore les conflits).
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot1` (branche mergée, laissé à cause des sondes).
+- **Worktree / branche** : aucun (worktree du lot 1 retiré, sondes effacées).
 
 ---
 
