@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 1 du lot 1 (rangement) revue, ouverte._
+_Mis à jour le 2026-12-09, après #3813._
 
-- **État** : PR 1 du lot 1 codée sur la branche (§ 5) : migration `20261209171930` (niveau, groupe, rang), API, liste filtrée et groupée, champs de l'éditeur. Tests verts, rendu vu. Migration PAS jouée en prod.
-- **Prochaine action** : PR ouverte → CI → merge (`pnpm pr:merger`) → merge → `db:migrate` (4 conditions, § 5) ; puis PR 2 : écrire les 25 constructions du lot 1 (§ 4).
+- **État** : PR 1 du lot 1 (#3813, rangement par niveau, groupe, rang) mergée ; migration `20261209171930` jouée en prod le 2026-12-09. Code PAS en prod (pas de `deploy:prod` demandé) : l'ancien code ignore les colonnes neuves, sans casse.
+- **Prochaine action** : PR 2 du lot 1 = écrire les 25 constructions du § 4 (décisions en fin de § 4 : F2 → lot 2, A4 ajoutée). Phase 0 d'abord : comment elles arrivent en prod (saisies par le prof dans l'éditeur, ou migration de contenu comme les modèles) — à demander à David.
 - **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque` · `feat/constructions-bibliotheque`.
+- **Worktree / branche** : aucun (celui de #3813 retiré) ; le prochain : `ubumaths-wt-constructions-bibliotheque-lot1`.
 
 ---
 
@@ -131,3 +131,5 @@ composables de 6e–5e en font 8 de plus.
   inchangées, Zod aligné sur les contraintes, additive). Corrigés : rollback qui dit perdre le
   rangement saisi ; test « élève » rendu indépendant de l'ordre. Les 4 conditions de `db:migrate`
   sont réunies (accès tranché, rouge vérifié, audit sans bloquant, additive + rollback).
+- #3813 mergée le 2026-12-09 (CI verte, `pr:merger`) ; `db:migrate` : une seule migration en
+  attente (la nôtre, vérifié par `migration list --linked`), jouée.
