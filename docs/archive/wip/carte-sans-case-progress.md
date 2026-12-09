@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3819 et `db:migrate`._
+_Mis à jour le 2026-12-09 : chantier CLOS._
 
-- **État** : #3819 mergée ; migration `20261209210259` jouée en prod le 2026-12-09 (consigne des 11 modèles publiés). Worktree retiré.
-- **Prochaine action** : `deploy:prod` pour le code (règle du recto sans saisie), sur demande de David ; puis archiver le chantier.
-- **En attente de David** : go pour la mise en prod.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (chantier à archiver après la mise en prod).
+- **État** : #3819 mergée, migration `20261209210259` jouée en prod, code livré en v0.139.0. Rien ne reste.
+- **Worktree / branche** : aucun.
 
 ## Demande (David, 2026-12-09)
 
