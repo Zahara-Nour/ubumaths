@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-09, après #3791 (L4b-H mergée)._
 
 - **État** : lots 1 à 3 complets ; L4a (#3787), L4b (#3789), L4b-H (#3791, hypergéométrique, avec tout ce que prévoyait L4c : somme, tirages, adéquation, approximation par B) mergées. Aucun worktree ouvert.
-- **Prochaine action** : **clôture** du chantier (versement dans `docs/systeme/`, archivage du journal et des phases 0, mesures de l'étude Rust/WASM machine au repos) — après les deux réponses de David ci-dessous.
-- **En attente de David** : (1) confirmer que L4c n'a plus lieu d'être ; (2) une probabilité nulle sous H (`P(X ⩽ 2)` de H(10 ; 8 ; 5)) doit-elle quand même montrer sa valeur sous B (≈ 0,058) ? Aujourd'hui non (règle du lot 1, même chose pour G par P).
+- **Prochaine action** : **L4b-H-bis** (worktree `ubumaths-wt-lois-post-bac-l4b-h-bis`) : sous H approchée par B, une probabilité nulle sous H montre quand même sa valeur sous B (« avec B(5 ; 0,8) : ≈ 0,058, écart ≈ 0,058 ») ; H seulement, la règle du lot 1 reste pour les autres lois. Puis **clôture** (versement, archivage, mesures Rust/WASM).
+- **En attente de David** : rien. Tranché le 2026-12-09 (« je te suis ») : L4c n'a plus lieu d'être ; l'exception ci-dessus pour H.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
 - **Worktree / branche** : aucun.
 
