@@ -187,8 +187,9 @@ async function viaCourse(token = COURSE_TOKEN): Promise<SharedWorksheet | null> 
 }
 
 const OPEN = [
-	['cahier de texte', viaJournal],
-	['cours partagé', viaCourse]
+	// Lien du cahier : plus `correction_visible` (sujet d'évaluation passée, PR 5)
+	['cahier de texte', viaJournal, [...WORKSHEET_KEYS, 'correction_visible'].sort()],
+	['cours partagé', viaCourse, WORKSHEET_KEYS]
 ] as const;
 
 // ============================================================================
@@ -288,7 +289,7 @@ describe('plafond : 25 lignes par cadre', () => {
 	});
 });
 
-describe.each(OPEN)('par le lien du %s', (_, open) => {
+describe.each(OPEN)('par le lien du %s', (_, open, worksheetKeys) => {
 	beforeAll(async () => {
 		await setInDb(firstRowId, FIRST_LINES);
 		await setInDb(secondRowId, SECOND_LINES);
@@ -317,7 +318,7 @@ describe.each(OPEN)('par le lien du %s', (_, open) => {
 	it('aucune autre clé nouvelle : fiche, exercice et contenu', async () => {
 		const fiche = await open();
 
-		expect(Object.keys(fiche ?? {}).sort()).toEqual(WORKSHEET_KEYS);
+		expect(Object.keys(fiche ?? {}).sort()).toEqual(worksheetKeys);
 		expect(fiche?.exercises).toHaveLength(2);
 		for (const exercise of fiche?.exercises ?? []) {
 			expect(Object.keys(exercise).sort()).toEqual(EXERCISE_KEYS);

@@ -122,10 +122,14 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
   s'ouvre depuis « Mon travail » (« Toutes mes fiches ») et y revient par « Retour à Mon travail ».
 - Résolution de références, sans page propre (elles redirigent) : `exercice/[id]/` côté prof et côté
   élève (lien `[[worksheet_exercise:<id>|…]]`, identifiant de la jonction `worksheet_exercises`) et
-  `fiche/[id]/` côté élève, qui trouvent la fiche, puis, pour l'élève, la distribution qui le concerne.
+  `fiche/[id]/` côté élève, qui trouvent la fiche, puis, pour l'élève, la distribution qui le concerne
+  — faute de distribution, renvoi vers `cahier-texte/fiche/[id]/` (sujet d'évaluation passée, lu
+  avec sa correction ; sinon « pas encore distribuée »,
+  [cours-et-chapitres § Séance](cours-et-chapitres.md)).
 - Public sans compte : `src/routes/(public)/cahier/[token]/fiche/[id]/` — une fiche **citée** dans
   une séance visible du cahier partagé (`resolveWorksheetByShareToken`, `security definer`) ; même
-  404 pour tout refus.
+  404 pour tout refus, sujet d'évaluation encore caché compris ; avec sa correction pour un sujet
+  passé (`correction_visible`).
 - API : `src/routes/api/worksheets/` (CRUD, `sections/`, `exercises/`, `duplicate/`,
   `[id]/tracks/` et `[id]/tracks/[trackId]/` : déclinaisons, GET / POST / PATCH / DELETE ;
   `[id]/exercises/[exerciseId]/tracks/` : les déclinaisons d'un exercice, PUT ;
@@ -810,7 +814,8 @@ colonne) et `cadres-lignes-duplication`.
 
 **Trois PDF du prof** (`WorksheetPdfMode` = `DocumentForm` ; le choix de `PdfPreview` y ajoute
 « Fiche + corrigé » (`WorksheetPdfKind`), la fiche avec chaque correction sous son énoncé ; la lecture
-publique `variant="reader"` reste sur la fiche) :
+publique `variant="reader"` reste sur la fiche, sauf `withCorrection` — sujet d'évaluation passée,
+décidé en base — qui la fixe sur « Fiche + corrigé », sans choix) :
 
 - `worksheet` : les énoncés, consignes du prof et, avec « réponses sur le sujet », les cadres de
   réponse (après chaque question ou après l'exercice) ;
@@ -951,7 +956,7 @@ change **que le PDF** — `worksheetForLocale` remplace `config.language` dans u
 passée au générateur ; la fiche, et ce que voient ses élèves affectés, gardent leur langue. Choix
 non enregistré (David, 2026-11-12). Le lecteur du cahier public n'a pas le choix.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ## `pnpm fiche:verifier`
 

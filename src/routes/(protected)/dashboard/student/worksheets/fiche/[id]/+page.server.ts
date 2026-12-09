@@ -43,9 +43,14 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		throw error(500, 'Erreur lors de la résolution de la référence');
 	}
 
-	// Le dire plutôt que de renvoyer vers une liste où il la chercherait en vain.
+	// Pas de distribution : peut-être un sujet d'évaluation passée, cité dans le
+	// cahier (jamais distribué). Sa page décide en base, et répond le même
+	// « pas encore distribuée » sinon.
 	if (!assignment) {
-		throw error(404, "Cette fiche n'a pas encore été distribuée");
+		redirect(
+			303,
+			resolve('/(protected)/dashboard/student/cahier-texte/fiche/[id]', { id: worksheetId })
+		);
 	}
 
 	redirect(

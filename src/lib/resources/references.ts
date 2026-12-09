@@ -176,10 +176,16 @@ export function stripPointReferences(content: string): string {
  *
  * Rend `null` pour un contenu vide une fois les pastilles retirées : une
  * séance faite seulement de pastilles n'a rien à montrer à l'élève.
+ *
+ * `hide` retire en plus ce que le lecteur ne doit pas encore voir (sujets
+ * d'évaluation cachés, `server/journal-assessments.ts`).
  */
-export function contentForReader(content: string | null | undefined): string | null {
+export function contentForReader(
+	content: string | null | undefined,
+	hide: (content: string) => string = (text) => text
+): string | null {
 	if (!content) return null;
-	const stripped = stripPointReferences(content);
+	const stripped = stripPointReferences(hide(content));
 	return stripped.trim() ? stripped : null;
 }
 
@@ -188,9 +194,12 @@ export function contentForReader(content: string | null | undefined): string | n
  * pastille, et sans le travail qui n'était fait QUE de pastilles (rien à faire
  * pour l'élève). Rend une copie : l'ordre et les autres champs sont gardés.
  */
-export function homeworkForReader<T extends { content: string }>(items: readonly T[]): T[] {
+export function homeworkForReader<T extends { content: string }>(
+	items: readonly T[],
+	hide?: (content: string) => string
+): T[] {
 	return items.flatMap((item) => {
-		const content = contentForReader(item.content);
+		const content = contentForReader(item.content, hide);
 		return content === null ? [] : [{ ...item, content }];
 	});
 }

@@ -99,6 +99,11 @@ export interface PublicWorksheet {
 		style_id: string | null;
 		template_content: string;
 	} | null;
+	/**
+	 * Vrai pour un sujet d'évaluation passée : énoncé ET correction (décision
+	 * 10 du cahier de texte). Calculé en base ; faux pour toute autre fiche.
+	 */
+	correction_visible?: boolean;
 }
 
 export interface JournalShareToken {

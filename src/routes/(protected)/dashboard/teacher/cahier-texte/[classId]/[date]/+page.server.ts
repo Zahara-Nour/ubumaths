@@ -27,6 +27,7 @@ import {
 	type ReconcileReport
 } from '#lib/server/curriculum-coverage.ts';
 import { extractPointIds } from '#lib/resources/references.ts';
+import { TooManyAssessmentWorksheetsError } from '#lib/resources/assessment-subjects.ts';
 import { parsePendingActivities } from '#lib/server/journal-activities.ts';
 import {
 	getHomeworkForEntry,
@@ -455,6 +456,9 @@ export const actions: Actions = {
 			validation.data
 		);
 
+		if (createError instanceof TooManyAssessmentWorksheetsError) {
+			return fail(400, { error: createError.message, action: 'create' });
+		}
 		if (createError) {
 			logServerError('cahier-texte/create', createError);
 			return fail(500, { error: 'Impossible d’enregistrer la séance', action: 'create' });
@@ -586,6 +590,9 @@ export const actions: Actions = {
 			validation.data
 		);
 
+		if (updateError instanceof TooManyAssessmentWorksheetsError) {
+			return fail(400, { error: updateError.message, action: 'update' });
+		}
 		if (updateError) {
 			logServerError('cahier-texte/update', updateError);
 			return fail(500, { error: 'Impossible de modifier la séance', action: 'update' });

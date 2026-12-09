@@ -12,6 +12,7 @@ import type { PageServerLoad } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { getUpcomingHomework } from '#lib/server/journal.ts';
 import { contentForReader, homeworkForReader } from '#lib/resources/references.ts';
+import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
 import type { UpcomingHomework, JournalDayView } from '#lib/types/journal.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -162,12 +163,17 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		if (entriesError) {
 			logger.error('[Student Cahier de Texte] Error fetching entries:', entriesError);
 		} else {
-			// Pastilles de points retirées AVANT l'envoi : invisibles pour l'élève,
-			// et une séance faite seulement de pastilles est vide pour lui.
-			weekEntries = (entries || []).map((e) => ({
+			// Pastilles de points et sujets d'évaluation encore cachés retirés
+			// AVANT l'envoi ; une séance faite seulement de pastilles est vide.
+			const rows = entries || [];
+			const hide = await assessmentMaskFor(locals.supabase, [
+				...rows.map((e) => e.lesson_content),
+				...rows.flatMap((e) => e.journal_entry_homework.map((h) => h.content))
+			]);
+			weekEntries = rows.map((e) => ({
 				...e,
-				lesson_content: contentForReader(e.lesson_content),
-				journal_entry_homework: homeworkForReader(e.journal_entry_homework),
+				lesson_content: contentForReader(e.lesson_content, hide),
+				journal_entry_homework: homeworkForReader(e.journal_entry_homework, hide),
 				classes: e.classes as unknown as { name: string; grade: string | null }
 			}));
 		}
