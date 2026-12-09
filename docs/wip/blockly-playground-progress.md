@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-09, PR 3a codée, revues en cours._
 
-- **État** : PR 3a (affectations, essais, résultats : base + API, § 12) codée et commitée sur `feat/blockly-affectation`, PAS poussée ; tests verts (RLS 19, routes 17, unitaires 5), `check:incremental` 0, `types:cliquet` tenu, garde de doc verte ; code de 2b, 2c PAS en prod · **Prochaine action** : revues `code-reviewer` + `security-auditor` (opus) lancées avant le `/clear` — si leurs résultats sont perdus, les RELANCER sur `git diff origin/main...HEAD` ; corriger (test vu rouge avant), puis `git merge origin/main` (conflit possible dans `docs/systeme/base-de-donnees.md`), `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4 conditions : accès tranché ✓, rouges sans migration ✓, audit sans bloquant ?, additive ✓) · **En attente de David** : confirmer « un exercice qui a des essais ne se supprime jamais » (§ 12) ; `deploy:prod` · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
+- **État** : PR 3a (affectations, essais, résultats : base + API, § 12) codée et commitée sur `feat/blockly-affectation`, PAS poussée ; tests verts (RLS 19, routes 17, unitaires 5), `check:incremental` 0, `types:cliquet` tenu, garde de doc verte ; code de 2b, 2c PAS en prod · **Prochaine action** : revues `code-reviewer` + `security-auditor` (opus) lancées avant le `/clear` — résultats de `code-reviewer` en § 12 ; si ceux de `security-auditor` sont perdus, le RELANCER sur `git diff origin/main...HEAD` ; corriger (test vu rouge avant), puis `git merge origin/main` (conflit possible dans `docs/systeme/base-de-donnees.md`), `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4 conditions : accès tranché ✓, rouges sans migration ✓, audit sans bloquant ?, additive ✓) · **En attente de David** : confirmer « un exercice qui a des essais ne se supprime jamais » (§ 12) ; `deploy:prod` · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
 
 ## 1. Origine
 
@@ -402,3 +402,15 @@ neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
 - Tests : `blocs-affectations-rls.test.ts` (19, vus rouges sans la migration : table absente),
   `blocs-affectations-routes.test.ts` (17 ; gardes du plafond et du rôle cassées à la main → 6
   rouges, puis remises), unitaires (5). Seed riche : tables classées `INVENTE`.
+- **Revue `code-reviewer` (opus), à corriger** (chacun avec un test vu rouge) :
+  1. plafond contourné : « Vérifier » SANS `affectationId` sur un exercice donné rend un verdict
+     sans essai → refuser (ou retrouver l'affectation côté serveur) quand l'exercice est donné
+     à l'élève ; test : épuisé puis POST sans `affectationId` → refusé, rien en base ;
+  2. `lireResultats` tronqué à 1 000 essais (`max_rows`) → agréger en base (count, bool_or,
+     max) ou paginer ;
+  3. `essaisFaits` calculé sur les 100 essais lus → `compterEssais` par affectation ;
+  4. CHECK 23514 (10 000 essais, verdict > 1 Mo) → 500 « panne » → statut clair ;
+  5. (perf, à surveiller) prédicat évalué par ligne de `blockly_exercises` ;
+  6. message Zod « pas les deux » aussi quand aucune cible ;
+  7. tests manquants : course (`Promise.all`, max 1 → un 200, un 409), branche `epuise` de
+     `enregistrerEssai`.
