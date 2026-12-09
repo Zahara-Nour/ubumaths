@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3793._
+_Mis à jour le 2026-12-09, PR 6 en cours._
 
-- **État** : PR 1, 1b, 2, 3, 4, 5 mergées (#3793 : sujets d'évaluation cachés jusqu'à la fin du cours, puis énoncé + correction). Migration `20261209000829` jouée en prod (`db:migrate`, 2026-12-09). Aucun worktree ouvert. Code non déployé.
-- **Prochaine action** : PR 6 — ménage (trois menus « Activités » retirés, libellés « homework » / accents, doc). Phase 0 à proposer à David. Worktree neuf `../ubumaths-wt-cahier-de-texte-menage` depuis `origin/main`.
-- **En attente de David** : le go pour la phase 0 de la PR 6. Écart de la PR 5 (nom d'un sujet caché lisible par l'API) **accepté** par David le 2026-12-09.
-- **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition (grep sur toutes les migrations) ; `db:a-jour` ne rejoue pas une migration modifiée ; nouvelle page testée en intégration → motif dans `nightly-integration.yml` (+ `Doc-inchangée:` dans le commit) ; séance d'essai 1SPE 1 du 2026-12-07 en base locale.
-- **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-menage`).
+- **État** : PR 1 à 5 mergées. PR 6 (ménage) en cours, phase 0 validée (section PR 6). Code non déployé.
+- **Prochaine action** : PR 6 — tests rouges, retrait des menus et de l'API des activités, libellés, doc ; revue `code-reviewer` (Sonnet).
+- **Après la PR 6** : versement de fin de chantier (commit doc direct sur `main`) ; plus tard, après un `deploy:prod`, PR destructive qui supprime `journal_entry_activities` (go de David, grep des usages collé).
+- **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition ; `db:a-jour` ne rejoue pas une migration modifiée ; nouvelle page testée en intégration → motif dans `nightly-integration.yml`.
+- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-menage` · `feat/cahier-de-texte-menage`.
 
 ## Constat (2026-12-08)
 
@@ -75,6 +75,16 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 
 - ~~**PR 5** : classe sans emploi du temps~~ → tranché le 2026-12-09 (section PR 5).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
+
+## PR 6 — ménage : comportements validés (2026-12-09)
+
+Constat (prod, lecture seule, 2026-12-09) : 0 activité dans `journal_entry_activities`, 2 séances, 0 point coché à la main.
+
+- **N1** Le bloc « Activités » (trois menus exercice / série / contrôle, liste des activités) disparaît du bilan « Programme travaillé ». **N2** Partent avec lui : routes `/api/teacher/curriculum/activities` (GET, POST, DELETE), activités en attente d'une séance neuve, chargement des trois listes. **N3** Le bilan ne lit plus les anciennes activités. **L1** Séances existantes inchangées.
+- **E1** La table `journal_entry_activities` reste ; suppression par une PR destructive à part, **après** le `deploy:prod` qui livre ce code (David, 2026-12-09, reco suivie).
+- **N4** Plus de « homework » affiché (« Ajouter un travail », « Retirer ce travail », « Aucun travail à faire pour cette séance », « Chaque travail a sa propre échéance »). **N5** Accents rétablis (prof et élève). **N6** « entrée » → « séance ». **N7** « Corvées Domestiques » → « Travail à faire » ; sous-titre élève « Prochains travaux à rendre » (David, 2026-12-09).
+- **N8** Doc système touchée par le ménage dans la PR. **N9** Versement de fin de chantier : commit doc direct sur `main` après le merge (David, 2026-12-09).
+- Revue : `code-reviewer` (Sonnet).
 
 ## PR 5 — évaluation : comportements validés (2026-12-09)
 
