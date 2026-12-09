@@ -185,6 +185,12 @@
 		genericFunctions?: GenericFunctionConfig;
 		/** Niveaux de la carte : Terminale → onglet « n! » (factorielle, coefficient binomial) */
 		grades?: readonly GradeLevel[];
+		/**
+		 * Séries (Contrôle blanc, Course aux nombres, Saisie) : chaque paragraphe qui
+		 * porte une case est centré sous l'énoncé (panier-test-ux, décision 5) ;
+		 * ailleurs, aligné au début
+		 */
+		centerBlanks?: boolean;
 	}
 
 	let {
@@ -195,6 +201,7 @@
 		valuesLatex = $bindable([]),
 		disabled = false,
 		flashMode = false,
+		centerBlanks = false,
 		showCorrectAnswers = false,
 		onlyBlanks = false,
 		validationResults = [],
@@ -222,13 +229,6 @@
 
 	// When showing correct answers, force disabled
 	let effectiveDisabled = $derived(disabled || showCorrectAnswers);
-
-	/**
-	 * Au moins une case à écrire (texte, formule, grille d'opération) : seule elle
-	 * justifie « Remplissez les blancs » ; un choix, une figure ou une collection
-	 * à construire ont leur propre consigne
-	 */
-	let hasWrittenBlank = $derived(blanks.some((b) => !b.choice && !b.construction && !b.construire));
 
 	/** Check if a block node contains blanks or math prompts */
 	function nodeHasBlanks(node: BlockNode): boolean {
@@ -1018,7 +1018,7 @@
 	/>
 {/snippet}
 
-<div class="fill-blanks-container" bind:this={container}>
+<div class="fill-blanks-container" class:center-blanks={centerBlanks} bind:this={container}>
 	{#if augmentedAST}
 		{#each augmentedAST.children as node, i (i)}
 			{#if node.type === 'paragraph'}
@@ -2014,13 +2014,6 @@
 			</ul>
 		{/if}
 	</div>
-
-	<!-- Helper text -->
-	{#if !flashMode && !effectiveDisabled && hasWrittenBlank}
-		<div class="helper-text">
-			<span class="text-xs text-muted-foreground"> Remplissez les blancs avec vos réponses </span>
-		</div>
-	{/if}
 </div>
 
 <style>
@@ -2056,6 +2049,11 @@
 		width: 100%;
 	}
 
+	/* Séries : la ligne de réponse centrée sous l'énoncé, la consigne sans case non */
+	.center-blanks :global(p:has(math-field)) {
+		text-align: center;
+	}
+
 	/* Case dans une cellule étroite : largeur minimale lisible, sans retour à la ligne */
 	:global(.table-blank-cell) {
 		white-space: nowrap;
@@ -2065,8 +2063,9 @@
 		min-width: 2.5em;
 	}
 
-	/* Cellule étroite : sans le bouton de menu (le clic droit l'ouvre toujours) */
-	:global(.table-blank-cell math-field::part(menu-toggle)) {
+	/* Cases à écrire : sans le bouton ☰ de MathLive, partout (panier-test-ux,
+	   décision 5) ; le clic droit ouvre toujours le menu */
+	.fill-blanks-container :global(math-field::part(menu-toggle)) {
 		display: none;
 	}
 
@@ -2089,11 +2088,5 @@
 		:global(.table-blank-cell math-field::part(virtual-keyboard-toggle)) {
 			display: none;
 		}
-	}
-
-	.helper-text {
-		margin-top: calc(0.5rem * var(--font-scale, 1));
-		font-size: calc(0.75rem * var(--font-scale, 1));
-		color: var(--color-muted-foreground);
 	}
 </style>

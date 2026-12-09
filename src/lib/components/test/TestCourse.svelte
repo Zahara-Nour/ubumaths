@@ -400,6 +400,7 @@
 							size="sm"
 							{collectOnly}
 							unitKeys={unitKeys[index]}
+							centerBlanks
 						/>
 					</div>
 				</div>

@@ -395,6 +395,7 @@
 						{collectOnly}
 						unitKeys={currentItem.unitKeys}
 						showCalculator
+						centerBlanks
 					/>
 				</div>
 			{/key}
