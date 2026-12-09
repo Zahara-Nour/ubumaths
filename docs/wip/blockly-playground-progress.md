@@ -208,3 +208,19 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
   - **Q4** : vérification de structure, comme `ast_requirements` en Python, faite avant le
     résultat : doit utiliser une boucle, une condition, au plus N blocs, sans tel bloc.
   - **Q5** : blocs figés dans le programme de départ.
+
+## 7. Étape 2 — découpage (2026-12-09, worktree `ubumaths-wt-blockly-exercices`)
+
+- **PR 2a — vérification seule** (`src/lib/shared/blockly/exercices/`, sans base) : valeurs de
+  départ dans `executerProgramme` (par nom de variable) ; `verifierExercice` : exigences de
+  structure d'abord (boucle, condition, au plus N blocs, sans tel bloc), blocs figés intacts
+  (même id, type, champs, parent), puis chaque cas — mode « solution » (affichages + dessin,
+  même hasard des deux côtés) ou mode « affichages » (lignes tapées par le prof) ; comparaison :
+  espaces de fin ignorés, `4` = `4.0`, majuscules comptées ; `verifierSolution` (la solution
+  réussit ses cas et exigences) ; schéma Zod de la configuration (1 à 20 cas, au moins un
+  visible). Revue `code-reviewer` opus (correction des réponses).
+- **PR 2b — base et API** : table des exercices Blocs, RLS (accès de Q1), routes prof (créer,
+  modifier, supprimer, lister les siens) et publiques (lire, vérifier, borné en fréquence) ;
+  tests d'intégration ; `code-reviewer` + `security-auditor`.
+- **PR 2c — pages** : formulaire du prof, page de l'exercice (Lancer, Vérifier, Recommencer),
+  liste des exercices publics, entrée de menu.
