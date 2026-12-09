@@ -315,11 +315,12 @@
 
 	/**
 	 * Remplace le programme par un autre (« Reprendre ce programme » d'un essai). Faux si le
-	 * programme est illisible (blocs retirés depuis) : l'espace est alors remis au départ.
+	 * programme est illisible (blocs retirés depuis) : le programme en cours revient, intact.
 	 */
 	export function chargerProgramme(programme: unknown): boolean {
 		const espace = workspace;
 		if (!espace || typeof programme !== 'object' || programme === null) return false;
+		const enCours = BlocklyCore.serialization.workspaces.save(espace);
 		nomRefuse = null;
 		remettreAZero();
 		espace.clear();
@@ -327,7 +328,9 @@
 			BlocklyCore.serialization.workspaces.load(programme, espace);
 		} catch {
 			espace.clear();
-			chargerDepart(espace);
+			BlocklyCore.serialization.workspaces.load(enCours, espace);
+			marquerFiges(espace);
+			apresModification(espace);
 			return false;
 		}
 		marquerFiges(espace);

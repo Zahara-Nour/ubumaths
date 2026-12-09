@@ -1399,6 +1399,27 @@ describe('getStudentWorkInbox — exercices Blocs', () => {
 		expect(blocs[0]).toMatchObject({ assignmentId: 'ba-2', via: 'direct' });
 	});
 
+	it('donné à deux de ses classes : la plus ancienne, comme la page et « Vérifier »', async () => {
+		const mock = createMockSupabase();
+		queueAvantBlocs(mock);
+		mock.enqueue('blockly_exercise_assignments', [
+			affectation({ id: 'ba-recente', class_id: 'class-b', created_at: ISO.yesterday }),
+			affectation({ id: 'ba-ancienne', created_at: ISO.tenDaysAgo })
+		]);
+		mock.enqueue('blockly_exercises', [{ id: 'bx-1', title: 'Table de 7' }]);
+		mock.enqueue('blockly_exercise_attempts', []);
+		mock.enqueue('classes', [
+			{ id: CLASS_A, name: '6e B' },
+			{ id: 'class-b', name: 'Club' }
+		]);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+
+		const blocs = [...inbox.thisWeek, ...inbox.noDeadline].filter((i) => i.source === 'blockly');
+		expect(blocs).toHaveLength(1);
+		expect(blocs[0]).toMatchObject({ assignmentId: 'ba-ancienne' });
+	});
+
 	it('aucune affectation : ni exercice ni essai lus', async () => {
 		const mock = createMockSupabase();
 		queueAvantBlocs(mock);

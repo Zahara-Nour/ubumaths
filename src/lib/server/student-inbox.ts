@@ -670,7 +670,23 @@ async function fetchBlocklyItems(
 	}
 	const { data: affectationsLues, error: affectationsErr } = await query;
 	logError('blockly.assignments', affectationsErr);
-	const affectations = affectationsLues ?? [];
+	// Une carte par exercice, celle que « Vérifier » compte (`trouverAffectation`) : à son nom
+	// d'abord, sinon la plus ancienne de ses classes. `dedupItems` garderait la plus récente.
+	const retenue = new Map<string, NonNullable<typeof affectationsLues>[number]>();
+	for (const affectation of affectationsLues ?? []) {
+		const actuelle = retenue.get(affectation.exercise_id);
+		const rang = (a: typeof affectation) => (a.student_id === userId ? 0 : 1);
+		if (
+			!actuelle ||
+			rang(affectation) < rang(actuelle) ||
+			(rang(affectation) === rang(actuelle) &&
+				(affectation.created_at < actuelle.created_at ||
+					(affectation.created_at === actuelle.created_at && affectation.id < actuelle.id)))
+		) {
+			retenue.set(affectation.exercise_id, affectation);
+		}
+	}
+	const affectations = [...retenue.values()];
 	if (affectations.length === 0) return [];
 
 	const exerciseIds = Array.from(new Set(affectations.map((a) => a.exercise_id)));

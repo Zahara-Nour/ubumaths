@@ -13,12 +13,19 @@ export const load: PageServerLoad = async ({ fetch, locals, params, url }) => {
 	await exigerProf(locals, url);
 	const exercice = await lireExercice(fetch, params.id);
 	if (!estDeLAuteur(exercice)) throw error(403, 'Seul l’auteur peut modifier cet exercice');
-	// Déjà donné : la page prévient que les anciens essais gardent leur verdict (PR 3b)
-	const reponse = await fetch(
-		`/api/blockly-exercises/${encodeURIComponent(exercice.id)}/affectations`
-	);
-	const donne = reponse.ok
-		? ((await reponse.json()) as { affectations: unknown[] }).affectations.length > 0
-		: false;
+	// Donné, ou des essais restés après le retrait : la page prévient que les anciens essais
+	// gardent leur verdict (PR 3b)
+	const base = `/api/blockly-exercises/${encodeURIComponent(exercice.id)}`;
+	const [affectations, resultats] = await Promise.all([
+		fetch(`${base}/affectations`),
+		fetch(`${base}/resultats`)
+	]);
+	const donne =
+		(affectations.ok &&
+			((await affectations.json()) as { affectations: unknown[] }).affectations.length > 0) ||
+		(resultats.ok &&
+			((await resultats.json()) as { eleves: { essais: number }[] }).eleves.some(
+				(eleve) => eleve.essais > 0
+			));
 	return { exercice, donne };
 };

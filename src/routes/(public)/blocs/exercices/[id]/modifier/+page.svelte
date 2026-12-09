@@ -39,8 +39,8 @@
 		>
 			<TriangleAlert class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
 			<span>
-				Cet exercice est déjà donné à des élèves. Leurs essais passés gardent le verdict qu’ils ont
-				reçu alors ; un nouveau programme de départ remet leur éditeur à zéro.
+				Cet exercice a déjà été donné à des élèves. Leurs essais passés gardent le verdict qu’ils
+				ont reçu alors ; un nouveau programme de départ remet leur éditeur à zéro.
 			</span>
 		</p>
 	{/if}

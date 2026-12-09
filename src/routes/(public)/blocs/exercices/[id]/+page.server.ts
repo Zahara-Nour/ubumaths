@@ -7,7 +7,11 @@
  * Élève connecté à qui l'exercice est donné (PR 3b) : ses essais et UNE affectation, celle à
  * son nom d'abord, sinon la plus ancienne de ses classes (comme « Vérifier » côté serveur).
  */
-import { plafondEssais, type EssaiLu } from '#lib/server/blockly-exercise-assignments.ts';
+import {
+	ESSAIS_LUS_MAX,
+	plafondEssais,
+	type EssaiLu
+} from '#lib/server/blockly-exercise-assignments.ts';
 import {
 	estDeLAuteur,
 	estProf,
@@ -52,6 +56,8 @@ async function lireTravail(
 	/** Essais permis : le nombre du prof, sinon le plafond caché. */
 	plafond: number;
 	essais: EssaiLu[];
+	/** Les essais relus sont bornés (`ESSAIS_LUS_MAX`) : d'autres, plus anciens, existent. */
+	historiqueCoupe: boolean;
 	reussi: boolean;
 } | null> {
 	const reponse = await fetch(`/api/blockly-exercises/${encodeURIComponent(exerciceId)}/essais`);
@@ -68,6 +74,7 @@ async function lireTravail(
 		affectation,
 		plafond: plafondEssais({ max_attempts: affectation.maxAttempts }),
 		essais: lu.essais,
+		historiqueCoupe: lu.essais.length >= ESSAIS_LUS_MAX,
 		reussi: lu.reussi
 	};
 }

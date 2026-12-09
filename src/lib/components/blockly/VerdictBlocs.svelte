@@ -74,7 +74,7 @@
 					<p class="mt-1 text-destructive">{cas.message}</p>
 				{/if}
 				{#if !cas.reussi && cas.dessinDifferent}
-					<p class="mt-1">Ton dessin n’est pas celui attendu.</p>
+					<p class="mt-1">Le dessin n’est pas celui attendu.</p>
 				{/if}
 				{#if !cas.reussi && !cas.cache && cas.attendu && cas.obtenu}
 					<div class="mt-2 grid grid-cols-2 gap-2 font-mono text-xs">

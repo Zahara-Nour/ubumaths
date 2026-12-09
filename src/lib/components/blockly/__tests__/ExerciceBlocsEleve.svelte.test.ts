@@ -231,11 +231,11 @@ describe('page élève d’un exercice Blocs', () => {
 		expect(await verifier(screen.container)).toBe('Bravo : les 3 cas sont réussis !');
 	});
 
-	it('programme repris illisible : faux, le départ revient', async () => {
+	it('programme repris illisible : faux, le programme en cours reste', async () => {
 		const screen = await afficher();
 		poserSolution();
 		const composant = screen.component as unknown as { reprendre: (p: unknown) => boolean };
 		expect(composant.reprendre({ blocks: { blocks: [{ type: 'bloc_inconnu' }] } })).toBe(false);
-		expect(await verifier(screen.container)).toBe('Pas encore : 0 cas réussi sur 3.');
+		expect(await verifier(screen.container)).toBe('Bravo : les 3 cas sont réussis !');
 	});
 });

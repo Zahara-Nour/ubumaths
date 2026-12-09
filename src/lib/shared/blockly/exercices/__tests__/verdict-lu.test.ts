@@ -36,6 +36,23 @@ describe('estVerdict', () => {
 			})
 		).toBe(false);
 		expect(estVerdict({ reussi: false, etape: 'autre' })).toBe(false);
+		// Valeur non montrable : le rendu (`resumeDesValeurs`) lèverait
+		for (const n of [null, { a: 1 }, [[1]], Number.NaN]) {
+			expect(
+				estVerdict({
+					reussi: false,
+					etape: 'cas',
+					cas: [{ reussi: false, cache: false, valeurs: { n } }]
+				})
+			).toBe(false);
+		}
+		expect(
+			estVerdict({
+				reussi: false,
+				etape: 'cas',
+				cas: [{ reussi: false, cache: false, valeurs: { l: [1, 'a', true], v: false } }]
+			})
+		).toBe(true);
 	});
 });
 

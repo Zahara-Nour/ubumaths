@@ -300,10 +300,10 @@ l'accès reste celui de l'API et de la RLS.
   essais faits (« Essais : 2 sur 3 », sans « sur » quand le prof n'a pas fixé de nombre), badge
   « Réussi », date limite (« en retard » après) ; au plafond, « Vérifier » grisé et « Tu as utilisé
   tes N essais » ; « Mes essais » (numéro, `resumeVerdict`, date, en retard) et « Reprendre ce
-  programme » (`chargerProgramme` ; programme illisible → départ remis, message). Après chaque
+  programme » (`chargerProgramme` ; programme illisible → le programme en cours reste, message). Après chaque
   « Vérifier », `invalidateAll` relit le compte et l'historique.
 - **« Mon travail »** : source `blockly` de `getStudentWorkInbox` ; « fait » = un essai réussi
-  (date du premier) ; donné à son nom et à sa classe → une seule carte, celle à son nom.
+  (date du premier) ; une seule carte par exercice, l'affectation que « Vérifier » compte (à son nom d'abord, sinon la plus ancienne de ses classes).
 - **Modifier** un exercice donné : avertissement (anciens essais gardent leur verdict, nouveau
   départ = éditeur de l'élève remis à zéro). **Supprimer** un exercice donné : le message 409 de
   l'API s'affiche dans « Mes exercices Blocs », qui porte aussi « Donner » et « Résultats ».

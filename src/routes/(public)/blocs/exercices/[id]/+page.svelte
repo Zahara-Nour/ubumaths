@@ -163,7 +163,7 @@
 	{#if travail && travail.essais.length > 0}
 		<details class="rounded-md border border-border">
 			<summary class="cursor-pointer px-3 py-2 text-sm font-medium">
-				Mes essais ({travail.essais.length})
+				Mes essais ({travail.essais.length}{travail.historiqueCoupe ? ', les plus récents' : ''})
 			</summary>
 			<ol class="flex flex-col divide-y divide-border border-t border-border">
 				{#each travail.essais as essai (essai.id)}
