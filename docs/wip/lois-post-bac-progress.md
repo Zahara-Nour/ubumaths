@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR « somme face à R » ouverte._
+_Mis à jour le 2026-12-09, après #3797 (somme face à R mergée)._
 
-- **État** : lots 1 à 4 mergés ; comparaison avec R faite (#3795) ; la somme S = X + Y a sa référence R (`somme-reference.test.ts`, PR ouverte, cf. section en bas).
-- **Prochaine action** : merger la PR de la somme, puis **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
+- **État** : lots 1 à 4 mergés ; comparaison avec R faite (#3795) ; la somme S = X + Y a sa référence R (#3797, `somme-reference.test.ts`). Aucun worktree ouvert.
+- **Prochaine action** : **clôture** du chantier : versement du durable dans `docs/systeme/`, archivage du journal et des quatre phases 0 (`docs/archive/`), mesures de l'étude Rust/WASM (machine au repos, une série à la fois, cf. mémoire `project_etude-rust-wasm`).
 - **En attente de David** : rien.
 - **Pièges en cours** : R est sur le Mac mini (`/opt/homebrew/bin/Rscript`, installé le 2026-12-09) ; R écrit `"two.sided"` ; `n` est un nom réservé (prendre `t`) ; le JSON écrit par les scripts `scripts/lois/` est reformaté par prettier au commit ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-somme-r`, `test/lois-post-bac-somme-r`.
+- **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -639,7 +639,7 @@ Worktree `ubumaths-wt-lois-post-bac`, branche `feat/lois-comparaison-r` (demand�
 - Doc : `docs/systeme/statistiques.md` (contre-vérification par R, nouvelle ligne du tableau des tests).
 - Non fait : la somme S = X + Y n'a toujours que des exemples (R de base n'a pas de convolution de lois ; possible par `convolve` ou des sommes de masses, à proposer).
 
-## PR somme face à R (2026-12-09)
+## PR somme face à R (2026-12-09, #3797 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-somme-r`, branche `test/lois-post-bac-somme-r` (demandée par David le 2026-12-09).
 
@@ -697,4 +697,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L4b : revue opus, 2 findings corrigés (garde de Fisher sur le bord du cadre, message V(F) pour d₂ ⩽ 4) ; mergée (#3789).
 - 2026-12-09 : comparaison avec R mergée (#3795) : lois et tests concordent, 42 quantiles extrêmes faux côté R ; indicateurs du lot 3 face à R.
 - 2026-12-09 : David demande la référence R de la somme S = X + Y avant la clôture.
-- 2026-12-09 : référence R de la somme S = X + Y (convolution), PR ouverte.
+- 2026-12-09 : référence R de la somme S = X + Y (convolution) mergée (#3797).
