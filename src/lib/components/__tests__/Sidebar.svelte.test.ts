@@ -14,17 +14,30 @@ function profile(role: 'student' | 'teacher' | 'admin'): Tables<'profiles'> {
 
 describe('Sidebar (Outils libres)', () => {
 	describe('items toujours visibles (sans profil ou tout rôle)', () => {
-		it('affiche Accueil, Jeux, Upsilon, Zygomatics quand profile est null', async () => {
-			await render(Sidebar, { profile: null });
-			await expect.element(page.getByText('Accueil', { exact: true })).toBeInTheDocument();
-			await expect.element(page.getByText('Jeux', { exact: true })).toBeInTheDocument();
-			await expect.element(page.getByText('Upsilon', { exact: true })).toBeInTheDocument();
-			await expect.element(page.getByText('Zygomatics', { exact: true })).toBeInTheDocument();
+		// Menu trié par David le 2026-12-09
+		it('donne au visiteur la liste triée, dans l’ordre', async () => {
+			const { container } = await render(Sidebar, { profile: null });
+			const labels = [...container.querySelectorAll('a')].map((a) => a.textContent?.trim());
+			expect(labels).toEqual([
+				'Accueil',
+				'Automaths',
+				'Jeux',
+				'Blocs',
+				'Calculatrice',
+				'Atelier',
+				'Chiffrement',
+				'Glossaire',
+				'Shtam',
+				'Zygomatics'
+			]);
 		});
 
-		it('affiche La Tortue sans connexion (bac à sable public)', async () => {
-			await render(Sidebar, { profile: null });
-			await expect.element(page.getByText('La Tortue', { exact: true })).toBeInTheDocument();
+		// Pages gardées, hors du menu : La Tortue et Programmes de calcul sont liées depuis Blocs
+		it('n’a plus d’entrée Upsilon, La Tortue ni Programmes de calcul', async () => {
+			const { container } = await render(Sidebar, { profile: null });
+			for (const href of ['/upsilon', '/tortue', '/programmes-de-calcul']) {
+				expect(container.querySelector(`a[href="${href}"]`)).toBeNull();
+			}
 		});
 	});
 
@@ -58,7 +71,7 @@ describe('Sidebar (Outils libres)', () => {
 			const { container } = await render(Sidebar, { profile: null });
 
 			await expect.element(page.getByText('Automaths', { exact: true })).toBeInTheDocument();
-			await expect.element(page.getByText('Le Shtam', { exact: true })).toBeInTheDocument();
+			await expect.element(page.getByText('Shtam', { exact: true })).toBeInTheDocument();
 			expect(container.textContent).not.toContain('Géométrie');
 		});
 
@@ -86,7 +99,7 @@ describe('Sidebar (Outils libres)', () => {
 
 			// Une icône Lucide manquante ne casse pas le rendu : le lien s'afficherait
 			// sans son SVG. On vérifie donc explicitement sa présence.
-			for (const href of ['/atelier', '/chiffrement', '/automaths', '/shtam']) {
+			for (const href of ['/atelier', '/chiffrement', '/automaths', '/shtam', '/glossaire']) {
 				const link = container.querySelector(`a[href="${href}"]`);
 				expect(link?.querySelector('svg')).not.toBeNull();
 			}
@@ -116,20 +129,45 @@ describe('Sidebar (Outils libres)', () => {
 		});
 	});
 
-	describe('séparation serious / fun', () => {
-		it('rend Zygomatics après le séparateur <hr> (section fun)', async () => {
+	describe('groupes séparés par un trait', () => {
+		// Accueil | Automaths, Jeux | Blocs | outils | Shtam, Zygomatics : 4 traits pour le visiteur
+		it('met un trait entre deux groupes, jamais en tête ni en double', async () => {
 			const { container } = await render(Sidebar, { profile: null });
-			const hr = container.querySelector('hr');
-			expect(hr).not.toBeNull();
-			const zygo = await page.getByText('Zygomatics', { exact: true }).element();
-			// Le hr doit précéder Zygomatics dans le DOM
-			expect(hr!.compareDocumentPosition(zygo)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+			const nav = container.querySelector('nav')!;
+			const kinds = [...nav.children].map((el) => (el.tagName === 'HR' ? '|' : 'a'));
+			expect(kinds.join('')).toBe('a|aa|a|aaaa|aa');
 		});
 
-		it("ne rend pas de <hr> si aucun item n'est en section fun", async () => {
+		it('pour le prof, Python rejoint Blocs et Whiteboard ferme les outils', async () => {
+			const { container } = await render(Sidebar, { profile: profile('teacher') });
+			const nav = container.querySelector('nav')!;
+			const suite = [...nav.children].map((el) =>
+				el.tagName === 'HR' ? '|' : (el.textContent?.trim() ?? '')
+			);
+			expect(suite).toEqual([
+				'Accueil',
+				'|',
+				'Automaths',
+				'Jeux',
+				'|',
+				'Python',
+				'Blocs',
+				'|',
+				'Calculatrice',
+				'Atelier',
+				'Chiffrement',
+				'Glossaire',
+				'Whiteboard',
+				'|',
+				'Shtam',
+				'Zygomatics'
+			]);
+		});
+
+		it('pas de trait avec un seul groupe', async () => {
 			const { container } = await render(Sidebar, {
 				profile: null,
-				items: [{ label: 'Accueil', href: '/', icon: Home }]
+				items: [{ label: 'Accueil', href: '/', icon: Home, section: 'accueil' }]
 			});
 			expect(container.querySelector('hr')).toBeNull();
 		});

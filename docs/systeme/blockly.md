@@ -33,15 +33,15 @@ Trois pages, rien n'est enregistré sur le serveur :
   « Voir en Python » replié (`apercuPython`). Le dernier programme est gardé dans le navigateur
   (`localStorage`, clé `chiphre:blocs:programme`, illisible → oublié) ; « Effacer tout » l'oublie.
   Onglets Blocs / Résultat sous `lg`. Renvoie vers `/tortue` et `/programmes-de-calcul`.
-- **`/tortue`, « La Tortue »** (publique, sans connexion, dans le menu et le sitemap) : bac à
+- **`/tortue`, « La Tortue »** (publique, sans connexion, liée depuis Blocs et dans le sitemap ; hors du menu depuis le 2026-12-09) : bac à
   sable de la tortue seule. **Aucun JavaScript n'y est exécuté** : seul l'interpréteur de blocs
   tourne ; le code Python est un aperçu replié (« Voir en Python »), au niveau de base seulement.
   Sélecteur « Blocs : base · 4e · 3e » (boutons `aria-pressed`, base par défaut) : changer de
   niveau change la boîte à outils (`toolboxTortue`), les blocs posés restent ; un bloc au-dessus
   du niveau choisi est refusé au lancer ; en 4e / 3e, pas d'aperçu Python (les blocs de calcul
   n'ont pas de générateur).
-- **`/programmes-de-calcul`, « Programmes de calcul »** (publique, sans connexion, dans le menu
-  et le sitemap) : bac à sable des blocs de calcul, avec le même éditeur que le geste ```calcul
+- **`/programmes-de-calcul`, « Programmes de calcul »** (publique, sans connexion, liée depuis Blocs
+  et dans le sitemap ; hors du menu depuis le 2026-12-09) : bac à sable des blocs de calcul, avec le même éditeur que le geste ```calcul
   (`CalculEditeur`, espace vide au départ) : « Essayer avec » un nombre, Lancer, affichages. Rien
   n'est jugé ; **aucun JavaScript exécuté** (interpréteur seul) ; pas d'aperçu Python (les blocs de
   calcul n'ont pas de générateur). Sélecteur « Blocs : 5e · 4e · 3e » (boutons `aria-pressed`, 5e

@@ -8,22 +8,23 @@ import {
 	Gamepad2,
 	PenTool,
 	Terminal,
-	Turtle,
-	Blocks,
 	Puzzle,
-	Calculator,
 	Laugh,
 	FlaskConical,
 	Zap,
 	Newspaper,
 	KeyRound,
-	SquareFunction
+	SquareFunction,
+	BookA
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
 
 // Types
-/** Rubrique de la barre latérale : « serious » par défaut, « fun » à part. Le tiroir l'ignore. */
-export type NavSection = 'serious' | 'fun';
+/**
+ * Groupe du menu (décision de David, 2026-12-09) : un trait sépare deux groupes, dans la barre
+ * latérale comme dans le tiroir. Les groupes suivent l'ordre de la liste.
+ */
+export type NavSection = 'accueil' | 'entrainement' | 'programmation' | 'outils' | 'lecture';
 
 export type NavItem = {
 	label: string;
@@ -34,59 +35,57 @@ export type NavItem = {
 	hrefByRole?: Record<string, string>;
 	/** Adresse qui décide du surlignage, quand le lien mène ailleurs pour ce rôle */
 	activeHref?: string;
-	section?: NavSection;
+	section: NavSection;
 };
 
 /** Catalogue d'Automaths : l'adresse du prof et de l'admin dans le menu */
 const CATALOGUE = '/automaths/catalogue';
 
 // Constantes
+/**
+ * Menu trié par David le 2026-12-09. Sortis du menu, pages gardées : La Tortue et Programmes de
+ * calcul (liées depuis Blocs), Upsilon (plan du site). Libellés sur une ligne dans la barre.
+ */
 export const PUBLIC_NAV_ITEMS: NavItem[] = [
-	{ label: 'Accueil', href: '/', icon: Home },
-	// D14 (décision de David, 2026-10-12) : les deux pages publiques les plus vivantes
-	// Chantier `travail-libre` : l'élève et le visiteur s'entraînent, le prof compose ses séries
+	{ label: 'Accueil', href: '/', icon: Home, section: 'accueil' },
+	// S'entraîner. Chantier `travail-libre` : l'élève et le visiteur s'entraînent, le prof compose
+	// ses séries (catalogue)
 	{
 		label: 'Automaths',
 		href: '/automaths',
 		icon: Zap,
-		hrefByRole: { teacher: CATALOGUE, admin: CATALOGUE }
+		hrefByRole: { teacher: CATALOGUE, admin: CATALOGUE },
+		section: 'entrainement'
 	},
-	{ label: 'Jeux', href: '/games', icon: Gamepad2 },
+	{ label: 'Jeux', href: '/games', icon: Gamepad2, section: 'entrainement' },
+	// Programmer
 	{
 		label: 'Python',
 		href: '/python',
 		icon: Terminal,
-		roles: ['student', 'teacher']
+		roles: ['student', 'teacher'],
+		section: 'programmation'
 	},
 	// Blocs (chantier blockly-playground) : publique, programme gardé dans le navigateur seulement
-	{ label: 'Blocs', href: '/blocs', icon: Puzzle },
-	// La Tortue (chantier blockly, PR 3) : publique, aucune donnée serveur
-	{ label: 'La Tortue', href: '/tortue', icon: Turtle },
-	// Programmes de calcul (chantier blockly) : publique, aucune donnée serveur
-	{ label: 'Programmes de calcul', href: '/programmes-de-calcul', icon: Blocks },
-	// La calculatrice (chantier calculatrice) : publique, rien n'y est enregistré côté serveur
-	{ label: 'Calculatrice', href: '/calculatrice', icon: SquareFunction },
-	{ label: 'Upsilon', href: '/upsilon', icon: Calculator },
-	// Sans `roles` : l'atelier, Automaths et le Shtam ne lisent aucune donnée serveur
-	// réservée, ils sont donc ouverts, y compris hors connexion.
-	// L'atelier est l'entrée unique du grapheur (`/grapheur` y mène encore,
-	// ouvert sur le Graphe) : décision G1 de David, 2026-10-04.
-	{ label: 'Atelier', href: '/atelier', icon: FlaskConical },
+	{ label: 'Blocs', href: '/blocs', icon: Puzzle, section: 'programmation' },
+	// Outils. Sans `roles` : ils ne lisent aucune donnée serveur réservée, ils sont donc ouverts,
+	// y compris hors connexion. L'atelier est l'entrée unique du grapheur (`/grapheur` y mène
+	// encore, ouvert sur le Graphe) : décision G1 de David, 2026-10-04.
+	{ label: 'Calculatrice', href: '/calculatrice', icon: SquareFunction, section: 'outils' },
+	{ label: 'Atelier', href: '/atelier', icon: FlaskConical, section: 'outils' },
 	// Le Cabinet Noir de Turingrad : public, aucune donnée serveur
-	{ label: 'Chiffrement', href: '/chiffrement', icon: KeyRound },
-	{ label: 'Le Shtam', href: '/shtam', icon: Newspaper },
+	{ label: 'Chiffrement', href: '/chiffrement', icon: KeyRound, section: 'outils' },
+	{ label: 'Glossaire', href: '/glossaire', icon: BookA, section: 'outils' },
 	{
 		label: 'Whiteboard',
 		href: '/whiteboard',
 		icon: PenTool,
-		roles: ['teacher']
+		roles: ['teacher'],
+		section: 'outils'
 	},
-	{
-		label: 'Zygomatics',
-		href: '/presques-evaluations',
-		icon: Laugh,
-		section: 'fun'
-	}
+	// Lire, rire
+	{ label: 'Shtam', href: '/shtam', icon: Newspaper, section: 'lecture' },
+	{ label: 'Zygomatics', href: '/presques-evaluations', icon: Laugh, section: 'lecture' }
 ];
 
 // Functions
@@ -106,10 +105,24 @@ export function navItemsForRole(items: readonly NavItem[], role: string | null):
 
 /**
  * Un lien est surligné si l'adresse est la sienne ou commence par elle + `/` : un article
- * du Shtam surligne « Le Shtam ». « Accueil » (`/`) ne l'est que sur `/`. Même règle pour
+ * du Shtam surligne « Shtam ». « Accueil » (`/`) ne l'est que sur `/`. Même règle pour
  * la barre latérale et le tiroir (écart V75).
  */
 export function isNavItemActive(href: string, pathname: string): boolean {
 	if (pathname === href) return true;
 	return href !== '/' && pathname.startsWith(href + '/');
+}
+
+/**
+ * Liens rangés par groupe, dans l'ordre de la liste : un groupe change dès que `section` change.
+ * Un groupe vide (lien réservé à un autre rôle) n'apparaît pas, donc pas de trait en double.
+ */
+export function groupNavItems(items: readonly NavItem[]): NavItem[][] {
+	const groups: NavItem[][] = [];
+	for (const item of items) {
+		const last = groups.at(-1);
+		if (last && last[0].section === item.section) last.push(item);
+		else groups.push([item]);
+	}
+	return groups;
 }

@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3800 et le tri de la barre latérale._
+_Mis à jour le 2026-12-09, PR de la barre latérale ouverte._
 
-- **État** : #3800 mergée (icône « ? » flottante sur l'accueil) ; liste de la barre latérale décidée par David (§ Historique, 2026-12-09), pas codée · **Prochaine action** : coder la barre (tri + groupes + libellés d'une ligne + survol sans agrandissement), menu mobile compris ; lien `pnpm lien` à David avant la PR · **En attente de David** : faire la barre maintenant sans l'entrée « Blocs », ou attendre le chantier `blockly-playground` ; lien « Upsilon » depuis la page Calculatrice (proposé, pas tranché) ; ligne sous la topbar ; bouton Connexion rouge · **Pièges en cours** : l'entrée « Blocs » dépend de `docs/wip/blockly-playground-progress.md` · **Worktree / branche** : aucun
+- **État** : #3800 mergée (icône « ? ») ; barre latérale triée et en groupes sur `feat/barre-laterale-tri` (PR ouverte) · **Prochaine action** : merge à la CI verte ; puis chantier `constructions-publiques` (constructions publiées lisibles sans compte, entrée « Constructions » dans les outils) · **En attente de David** : ligne sous la topbar ; bouton Connexion rouge ; lien « Upsilon » depuis la page Calculatrice (proposé) · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-barre-laterale` / `feat/barre-laterale-tri`
 
 ## Historique
 
@@ -20,3 +20,10 @@ _Mis à jour le 2026-12-09, après #3800 et le tri de la barre latérale._
   qu'entrées : ce sont des cas particuliers faits pour les modèles. L'entrée « Blockly/Scratch »
   (nom proposé : « Blocs », pas « Scratch ») attend l'environnement général → chantier
   `blockly-playground` ouvert le même jour, poursuivi dans une autre session.
+- 2026-12-09 — Suite du tri (David) : Chiffrement gardé, dans les outils ; Glossaire ajouté (outils) ;
+  Constructions ouvertes à tous (réponse de David à la question d'accès « tout le monde, même sans
+  compte, pourra lire les constructions publiées ? » : oui) → chantier à part, la RLS ne laisse
+  lire qu'aux comptes connectés (policy `Authenticated users can read public constructions`).
+  Barre codée : `section` obligatoire sur chaque lien, `groupNavItems`, trait entre groupes dans
+  la barre et le tiroir, libellés d'une ligne (« Shtam »), survol sans agrandissement. Vu par
+  `pnpm voir` (visiteur, prof) et Playwright (tiroir iPhone).

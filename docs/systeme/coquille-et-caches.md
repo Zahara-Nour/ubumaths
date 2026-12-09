@@ -53,12 +53,13 @@ _Vérifié le 2026-12-08._
 - un en-tête (`Header`) : gidouille et « Chiphre » (lien vers `/`), avatar (lien vers
   `/dashboard`) ou bouton « Connexion », et sur ordinateur taille du texte, « Lecture facilitée »,
   thème, plein écran ;
-- sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`) : Accueil, Automaths, Jeux,
-  Python (élève, prof), Blocs, La Tortue, Programmes de calcul, Calculatrice, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), puis, sous un
-  trait, Zygomatics ; sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
+- sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`), en groupes séparés par
+  un trait (`section` de chaque lien, `groupNavItems`) : Accueil | Automaths, Jeux | Python (élève,
+  prof), Blocs | Calculatrice, Atelier, Chiffrement, Glossaire, Whiteboard (prof) | Shtam,
+  Zygomatics. Libellés sur une ligne, survol sans agrandissement de l'icône. Sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
   si elle débordait, le cadre `overflow-hidden` qui la porte défilerait tout seul au focus d'un
   champ et la page resterait décalée (V228) ;
-- sur mobile, le menu ouvre un tiroir (`Sheet`) avec les mêmes liens, le thème, la taille du
+- sur mobile, le menu ouvre un tiroir (`Sheet`) avec les mêmes liens et les mêmes traits, le thème, la taille du
   texte et, connecté, « Mon cabinet » et « Déconnexion » ;
 - sur `/` seulement, le bouton « Infos et confidentialité » : une icône « ? » seule, flottante en
   bas à droite, sans bande de pied de page (`InfoPanel`, règle

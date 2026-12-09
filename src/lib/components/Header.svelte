@@ -42,6 +42,7 @@
 	import type { Profile } from '#lib/types/database-helpers.ts';
 	import {
 		PUBLIC_NAV_ITEMS,
+		groupNavItems,
 		isNavItemActive,
 		navItemsForRole,
 		type NavItem
@@ -109,6 +110,8 @@
 	// Filter items based on user role
 	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof)
 	let visibleItems = $derived(navItemsForRole(sidebarItems, profile?.role ?? null));
+	// Mêmes groupes que la barre latérale, un trait entre deux groupes
+	let groups = $derived(groupNavItems(visibleItems));
 
 	// Lien surligné : même règle que la barre latérale (écart V75)
 	function isActive(href: string): boolean {
@@ -259,19 +262,24 @@
 		</Sheet.Header>
 
 		<nav class="flex flex-1 flex-col py-2" aria-label="Navigation principale">
-			{#each visibleItems as item (item.href)}
-				<a
-					href={resolvePath(item.href)}
-					data-sveltekit-preload-data="tap"
-					onclick={handleNavClick}
-					class="flex items-center gap-3 px-4 py-3 text-base transition-colors
+			{#each groups as group, index (group[0].href)}
+				{#if index > 0}
+					<hr class="mx-4 my-1 border-t border-border" />
+				{/if}
+				{#each group as item (item.href)}
+					<a
+						href={resolvePath(item.href)}
+						data-sveltekit-preload-data="tap"
+						onclick={handleNavClick}
+						class="flex items-center gap-3 px-4 py-3 text-base transition-colors
 						{isActive(item.activeHref ?? item.href)
-						? 'bg-primary/10 font-medium text-primary'
-						: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
-				>
-					<item.icon class="h-5 w-5 shrink-0" />
-					<span class="flex-1">{item.label}</span>
-				</a>
+							? 'bg-primary/10 font-medium text-primary'
+							: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
+					>
+						<item.icon class="h-5 w-5 shrink-0" />
+						<span class="flex-1">{item.label}</span>
+					</a>
+				{/each}
 			{/each}
 		</nav>
 
