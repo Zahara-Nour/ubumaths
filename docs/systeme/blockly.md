@@ -104,9 +104,16 @@ exercices (garde `calcul/__tests__/sans-blockly.test.ts`).
   « joindre » »), condition qui n'est pas vrai / faux, rang hors de la liste ou non entier, pas
   nul, nombre de tours non entier → erreur qui nomme le bloc (`blocId`). Variables repérées par
   leur **id** Blockly (« Côté » et « cote » restent deux variables).
-- **Bornes** : 200 000 pas (`LIMITE_PAS_PROGRAMME`), 1 000 lignes de console gardées
-  (`sortiesTronquees`, l'exécution continue), listes de 10 000 éléments, textes de 10 000
-  caractères, 50 variables. Une liste qui se contient s'écrit `[…]`.
+- **Bornes** : 200 000 pas (`LIMITE_PAS_PROGRAMME`) ; **chaque bloc évalué compte un pas**,
+  feuilles comprises, ainsi que chaque élément comparé (`egales`) ou écrit (`ecrireValeur`) :
+  deux listes faites de morceaux partagés (`a = [a, a]` répété) ne font pas exploser la
+  comparaison (revue de la PR 1a). 1 000 lignes de console gardées (`sortiesTronquees`,
+  l'exécution continue), listes de 10 000 éléments (`lists_create_with` compris, refusé avant
+  d'évaluer), textes de 10 000 caractères, 50 variables. Une liste qui se contient s'écrit
+  `[…]` ; au-delà de 50 niveaux d'imbrication, deux listes sont dites différentes.
+- **Calculs** : un champ de nombre vide est illisible (jamais 0) ; un résultat infini →
+  `nombre-trop-grand`, sans résultat (`(−8) ^ 0,5`) → `calcul-impossible` ; `0 ^ (−1)` →
+  division par zéro. « longueur de » accepte un texte ou une liste dans ses deux blocs.
 - **Affichage** (`ecrireValeur`) : nombres à la française à 12 chiffres significatifs
   (0,1 + 0,2 → `0,3`), `vrai` / `faux`, listes `[1 ; 2,5 ; 3]`.
 

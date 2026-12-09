@@ -33,6 +33,7 @@ export type ErreurProgramme =
 	| { type: 'programme-illisible' }
 	| { type: 'trop-long' }
 	| { type: 'nombre-trop-grand' }
+	| { type: 'calcul-impossible'; blocId: string }
 	| { type: 'trop-loin' }
 	| { type: 'trop-de-variables' }
 	| { type: 'bloc-inconnu'; typeBloc: string; blocId: string }
@@ -171,7 +172,11 @@ export function ecrireNombre(n: number): string {
  * crochets séparées par « ; ». Une liste qui se contient elle-même s'écrit `[…]` à l'endroit
  * où elle revient.
  */
-export function ecrireValeur(valeur: Valeur, deja: ReadonlySet<Valeur[]> = new Set()): string {
+export function ecrireValeur(
+	valeur: Valeur,
+	compter: () => void = () => {},
+	deja: ReadonlySet<Valeur[]> = new Set()
+): string {
 	if (typeof valeur === 'number') return ecrireNombre(valeur);
 	if (typeof valeur === 'string') return valeur;
 	if (typeof valeur === 'boolean') return valeur ? 'vrai' : 'faux';
@@ -179,21 +184,34 @@ export function ecrireValeur(valeur: Valeur, deja: ReadonlySet<Valeur[]> = new S
 	const vus = new Set(deja).add(valeur);
 	let ecrit = '[';
 	for (let i = 0; i < valeur.length; i++) {
+		// Un pas par élément écrit : afficher une grande liste en boucle reste borné
+		compter();
 		if (i > 0) ecrit += ' ; ';
-		ecrit += ecrireValeur(valeur[i], vus);
+		ecrit += ecrireValeur(valeur[i], compter, vus);
 		// Une liste énorme ne fabrique pas un texte énorme
 		if (ecrit.length > LONGUEUR_TEXTE_MAX) return ecrit.slice(0, LONGUEUR_TEXTE_MAX) + '…]';
 	}
 	return ecrit + ']';
 }
 
-/** Égalité : nombres à la marge du calcul, textes exacts, listes élément par élément. */
-export function egales(a: Valeur, b: Valeur, profondeur = 0): boolean {
+/**
+ * Égalité : nombres à la marge du calcul, textes exacts, listes élément par élément. `compter`
+ * est appelé à chaque comparaison : deux listes faites de morceaux partagés (`a = [a, a]` répété)
+ * demanderaient un nombre exponentiel de comparaisons, le moteur les arrête au nombre de pas
+ * (revue de la PR 1a). Au-delà de `PROFONDEUR_MAX` niveaux, deux listes sont dites différentes.
+ */
+export function egales(
+	a: Valeur,
+	b: Valeur,
+	compter: () => void = () => {},
+	profondeur = 0
+): boolean {
+	compter();
 	if (typeof a === 'number' && typeof b === 'number') return egauxCalcul(a, b);
 	if (Array.isArray(a) && Array.isArray(b)) {
 		if (a === b) return true;
 		if (a.length !== b.length || profondeur >= PROFONDEUR_MAX) return false;
-		return a.every((x, i) => egales(x, b[i], profondeur + 1));
+		return a.every((x, i) => egales(x, b[i], compter, profondeur + 1));
 	}
 	return a === b;
 }
@@ -212,6 +230,8 @@ export function messageErreurProgramme(erreur: ErreurProgramme): string {
 			return `Programme trop long : il a été arrêté après ${LIMITE_PAS_PROGRAMME.toLocaleString('fr-FR')} pas (il ne s’arrête peut-être jamais).`;
 		case 'nombre-trop-grand':
 			return 'Un nombre est devenu trop grand pour être calculé.';
+		case 'calcul-impossible':
+			return 'Ce calcul n’a pas de résultat (par exemple, une puissance d’un nombre négatif par un nombre non entier).';
 		case 'trop-loin':
 			return 'La tortue est partie trop loin.';
 		case 'trop-de-variables':
@@ -376,7 +396,8 @@ export function executerProgramme(
 		pas++;
 	}
 
-	function fini(n: number): number {
+	function fini(n: number, bloc: BlocLu): number {
+		if (Number.isNaN(n)) throw new Arret({ type: 'calcul-impossible', blocId: bloc.id });
 		if (!Number.isFinite(n)) throw new Arret({ type: 'nombre-trop-grand' });
 		// −0 s'affiche 0
 		return n === 0 ? 0 : n;
@@ -444,7 +465,10 @@ export function executerProgramme(
 		return texte;
 	}
 
-	/** Valeurs des entrées ADD0…ADDn d'un bloc à nombre d'entrées variable (`itemCount`). */
+	/**
+	 * Valeurs des entrées ADD0…ADDn d'un bloc à nombre d'entrées variable (`itemCount`) ; au-delà
+	 * de `TAILLE_LISTE_MAX` entrées, refusé avant de rien évaluer.
+	 */
 	function morceaux(bloc: BlocLu): Valeur[] {
 		const n = Math.max(
 			compteDe(bloc.extra, 'itemCount'),
@@ -452,17 +476,30 @@ export function executerProgramme(
 				/^ADD(\d+)$/.exec(nom) ? Number(nom.slice(3)) + 1 : 0
 			)
 		);
+		if (n > TAILLE_LISTE_MAX) {
+			throw new Arret(
+				bloc.type === 'text_join'
+					? { type: 'texte-trop-long', blocId: bloc.id }
+					: { type: 'liste-trop-grande', blocId: bloc.id }
+			);
+		}
 		const valeurs: Valeur[] = [];
 		for (let k = 0; k < n; k++) valeurs.push(valeurDe(bloc, `ADD${k}`));
 		return valeurs;
 	}
 
 	function evaluer(bloc: BlocLu): Valeur {
+		// Un pas par bloc évalué, feuilles comprises (revue de la PR 1a)
+		compterUnPas();
 		switch (bloc.type) {
 			case 'math_number': {
-				const n = Number(bloc.champs.NUM);
-				if (!Number.isFinite(n)) throw new Arret({ type: 'entree-vide', blocId: bloc.id });
-				return n;
+				const brut = bloc.champs.NUM;
+				const n = typeof brut === 'number' || typeof brut === 'string' ? Number(brut) : NaN;
+				// `Number('')` vaut 0 : un champ vide est illisible, pas zéro
+				if (Number.isNaN(n) || (typeof brut === 'string' && brut.trim() === '')) {
+					throw new ProgrammeIllisible();
+				}
+				return fini(n, bloc);
 			}
 			case 'text':
 				return texteBorne(bloc, typeof bloc.champs.TEXT === 'string' ? bloc.champs.TEXT : '');
@@ -473,26 +510,26 @@ export function executerProgramme(
 			case 'math_arithmetic': {
 				const op = OPERATIONS.find((o) => o === bloc.champs.OP);
 				if (!op) throw new ProgrammeIllisible();
-				compterUnPas();
 				const a = nombreDe(bloc, 'A');
 				const b = nombreDe(bloc, 'B');
-				if (op === 'ADD') return fini(a + b);
-				if (op === 'MINUS') return fini(a - b);
-				if (op === 'MULTIPLY') return fini(a * b);
-				if (op === 'POWER') return fini(a ** b);
-				if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
-				return fini(a / b);
+				if (op === 'ADD') return fini(a + b, bloc);
+				if (op === 'MINUS') return fini(a - b, bloc);
+				if (op === 'MULTIPLY') return fini(a * b, bloc);
+				// 0 puissance −1 = 1 ÷ 0
+				if (op === 'POWER' && !(a === 0 && b < 0)) return fini(a ** b, bloc);
+				if (b === 0 || op === 'POWER') {
+					throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+				}
+				return fini(a / b, bloc);
 			}
 			case 'math_modulo': {
-				compterUnPas();
 				const a = nombreDe(bloc, 'DIVIDEND');
 				const b = Math.abs(nombreDe(bloc, 'DIVISOR'));
 				if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
 				// Reste euclidien : jamais négatif (le reste de −7 par 3 est 2)
-				return fini(Math.max(0, a - b * Math.floor(a / b)));
+				return fini(Math.max(0, a - b * Math.floor(a / b)), bloc);
 			}
 			case 'math_random_int': {
-				compterUnPas();
 				let a = entierDe(bloc, 'FROM');
 				let b = entierDe(bloc, 'TO');
 				if (a > b) [a, b] = [b, a];
@@ -500,11 +537,10 @@ export function executerProgramme(
 			}
 			case 'logic_compare': {
 				const op = bloc.champs.OP;
-				compterUnPas();
 				const a = valeurDe(bloc, 'A');
 				const b = valeurDe(bloc, 'B');
-				if (op === 'EQ') return egales(a, b);
-				if (op === 'NEQ') return !egales(a, b);
+				if (op === 'EQ') return egales(a, b, compterUnPas);
+				if (op === 'NEQ') return !egales(a, b, compterUnPas);
 				if (typeof a !== 'number') throw erreurDeType(bloc, 'nombre', a);
 				if (typeof b !== 'number') throw erreurDeType(bloc, 'nombre', b);
 				const egal = egauxCalcul(a, b);
@@ -517,35 +553,29 @@ export function executerProgramme(
 			case 'logic_operation': {
 				const op = bloc.champs.OP;
 				if (op !== 'AND' && op !== 'OR') throw new ProgrammeIllisible();
-				compterUnPas();
 				// Évaluation courte : `x ≠ 0 et 1 ÷ x > 2` ne divise pas par 0
 				if (op === 'AND') return conditionDe(bloc, 'A') && conditionDe(bloc, 'B');
 				return conditionDe(bloc, 'A') || conditionDe(bloc, 'B');
 			}
 			case 'logic_negate':
-				compterUnPas();
 				return !conditionDe(bloc, 'BOOL');
 			case 'text_join': {
-				compterUnPas();
 				let texte = '';
 				for (const morceau of morceaux(bloc)) {
-					texte = texteBorne(bloc, texte + ecrireValeur(morceau));
+					texte = texteBorne(bloc, texte + ecrireValeur(morceau, compterUnPas));
 				}
 				return texte;
 			}
 			case 'text_length':
 			case 'lists_length': {
-				compterUnPas();
 				const valeur = valeurDe(bloc, 'VALUE');
 				if (typeof valeur === 'string' || Array.isArray(valeur)) return valeur.length;
 				throw erreurDeType(bloc, bloc.type === 'text_length' ? 'texte' : 'liste', valeur);
 			}
 			case 'lists_create_with': {
-				compterUnPas();
 				return morceaux(bloc);
 			}
 			case 'liste_element': {
-				compterUnPas();
 				const rang = entierDe(bloc, 'RANG');
 				const liste = listeDe(bloc, 'LISTE');
 				if (rang < 1 || rang > liste.length) {
@@ -562,7 +592,7 @@ export function executerProgramme(
 			sortiesTronquees = true;
 			return;
 		}
-		sorties.push(ecrireValeur(valeur));
+		sorties.push(ecrireValeur(valeur, compterUnPas));
 	}
 
 	function deplacer(distance: number): void {
@@ -647,7 +677,7 @@ export function executerProgramme(
 		const marge = 1e-9 * Math.max(1, Math.abs(a));
 		for (let k = 0; ; k++) {
 			// Valeur recalculée à chaque tour, sans cumuler les erreurs d'arrondi
-			const i = fini(de + sens * k * pasDeBoucle);
+			const i = fini(de + sens * k * pasDeBoucle, bloc);
 			if (sens === 1 ? i > a + marge : i < a - marge) break;
 			compterUnPas();
 			variables.set(id, Number(i.toPrecision(15)));
@@ -669,7 +699,7 @@ export function executerProgramme(
 				case 'math_change': {
 					const avant = lireVariable(courant);
 					if (typeof avant !== 'number') throw erreurDeType(courant, 'nombre', avant);
-					variables.set(idDeVariable(courant), fini(avant + nombreDe(courant, 'DELTA')));
+					variables.set(idDeVariable(courant), fini(avant + nombreDe(courant, 'DELTA'), courant));
 					break;
 				}
 				case 'controls_if':

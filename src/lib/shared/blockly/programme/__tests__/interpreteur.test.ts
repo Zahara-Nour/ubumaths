@@ -440,7 +440,111 @@ describe('executerProgramme — limites', () => {
 			)
 		);
 		expect(r.ok).toBe(true);
-		expect(sorties(r)[0]).toBe('[1 ; […]]');
+		expect(sorties(r)).toEqual(['[1 ; […]]', 'vrai']);
+	});
+
+	it('deux listes distinctes de même contenu sont égales', () => {
+		const r = executerProgramme(
+			programme(
+				mettre('vl', creerListe(nombre(1), creerListe(texte('a')))),
+				mettre('vx', creerListe(nombre(1), creerListe(texte('a')))),
+				afficher(comparer('EQ', lire('vl'), lire('vx'))),
+				ajouter(nombre(2), lire('vx')),
+				afficher(comparer('EQ', lire('vl'), lire('vx')))
+			)
+		);
+		expect(sorties(r)).toEqual(['vrai', 'faux']);
+	});
+
+	it('listes faites de morceaux partagés (a = [a, a] × 40) : comparaison arrêtée au nombre de pas', () => {
+		// 2⁴⁰ comparaisons sans borne (revue de la PR 1a) ; arrêt rapide attendu
+		const doubler = (id: string) =>
+			repeter(nombre(40), [mettre(id, creerListe(lire(id), lire(id)))]);
+		const debut = performance.now();
+		const r = executerProgramme(
+			programme(
+				mettre('vl', creerListe()),
+				mettre('vx', creerListe()),
+				doubler('vl'),
+				doubler('vx'),
+				afficher(comparer('EQ', lire('vl'), lire('vx')))
+			)
+		);
+		expect(r).toMatchObject({ ok: false, erreur: { type: 'trop-long' } });
+		expect(performance.now() - debut).toBeLessThan(2_000);
+	});
+
+	it('deux listes qui se contiennent chacune : différentes au-delà de 50 niveaux, sans blocage', () => {
+		const r = executerProgramme(
+			programme(
+				mettre('vl', creerListe()),
+				ajouter(lire('vl'), lire('vl')),
+				ajouter(lire('vl'), lire('vl')),
+				mettre('vx', creerListe()),
+				ajouter(lire('vx'), lire('vx')),
+				ajouter(lire('vx'), lire('vx')),
+				afficher(comparer('EQ', lire('vl'), lire('vx')))
+			)
+		);
+		expect(r.ok).toBe(true);
+		expect(sorties(r)).toEqual(['faux']);
+	});
+
+	it('créer une liste de plus de TAILLE_LISTE_MAX éléments : refusé avant de rien évaluer', () => {
+		const grande = bloc('lists_create_with', {
+			extraState: { itemCount: TAILLE_LISTE_MAX + 1 },
+			inputs: {}
+		});
+		const r = executerProgramme(programme(afficher(grande)));
+		expect(r.erreur).toEqual({ type: 'liste-trop-grande', blocId: grande.id });
+	});
+
+	it('comparer en boucle deux grandes listes reste borné en pas', () => {
+		const r = executerProgramme(
+			programme(
+				mettre('vl', creerListe()),
+				repeter(nombre(5_000), [ajouter(nombre(1), lire('vl'))]),
+				mettre('vx', creerListe()),
+				repeter(nombre(5_000), [ajouter(nombre(1), lire('vx'))]),
+				tantQue('WHILE', comparer('EQ', lire('vl'), lire('vx')), [])
+			)
+		);
+		expect(r.erreur?.type).toBe('trop-long');
+		expect(r.pas).toBe(LIMITE_PAS_PROGRAMME);
+	});
+
+	it('longueur de : texte ou liste, dans les deux blocs', () => {
+		const r = executerProgramme(
+			programme(
+				afficher(bloc('text_length', { inputs: entrees({ VALUE: creerListe(nombre(1)) }) })),
+				afficher(bloc('lists_length', { inputs: entrees({ VALUE: texte('ab') }) }))
+			)
+		);
+		expect(sorties(r)).toEqual(['1', '2']);
+	});
+
+	it('champ de nombre vide ou illisible : programme illisible ; « 1e400 » : trop grand', () => {
+		const champ = (NUM: unknown) => ({ type: 'math_number', id: 'n', fields: { NUM } });
+		for (const NUM of ['', ' ', null, 'abc']) {
+			const r = executerProgramme(programme(afficher(champ(NUM))));
+			expect(r.erreur, String(NUM)).toEqual({ type: 'programme-illisible' });
+		}
+		expect(executerProgramme(programme(afficher(champ('1e400')))).erreur?.type).toBe(
+			'nombre-trop-grand'
+		);
+	});
+
+	it('puissance sans résultat : (−8) ^ 0,5 impossible, 0 ^ (−1) division par zéro', () => {
+		const p1 = operation('POWER', nombre(-8), nombre(0.5));
+		expect(executerProgramme(programme(afficher(p1))).erreur).toEqual({
+			type: 'calcul-impossible',
+			blocId: p1.id
+		});
+		const p2 = operation('POWER', nombre(0), nombre(-1));
+		expect(executerProgramme(programme(afficher(p2))).erreur).toEqual({
+			type: 'division-par-zero',
+			blocId: p2.id
+		});
 	});
 
 	it('nombre devenu infini : erreur', () => {
@@ -573,6 +677,7 @@ describe('executerProgramme — erreurs, avec le bloc fautif', () => {
 		const erreurs = [
 			{ type: 'trop-long' },
 			{ type: 'nombre-trop-grand' },
+			{ type: 'calcul-impossible', blocId: 'a' },
 			{ type: 'trop-loin' },
 			{ type: 'programme-illisible' },
 			{ type: 'trop-de-variables' },
