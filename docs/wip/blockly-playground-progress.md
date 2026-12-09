@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 2c en cours (branche `feat/blockly-exercices-pages`)._
+_Mis à jour le 2026-12-09, après #3812._
 
-- **État** : étape 2 ; 2a (#3808), 2b (#3810) mergées, migration en prod ; **2c écrite et vérifiée à l'écran** (§ 10), PR à ouvrir · code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : revue `code-reviewer`, PR, merge ; puis étape 3 (affectation, tentatives, résultats : migration, question d'accès) · **En attente de David** : 4 choix faits sans lui en 2b (§ 9) — admin exclu des solutions et de l'écriture ; niveau `ecole`/`college`/`lycee` ; console « pleine » à 100 000 caractères ; cas cachés devinables par essais — et 2 en 2c (§ 10) : exercice `[id]` hors du plan du site ; valeurs dans les entrées d'un bloc figé laissées à l'élève · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend (`await`) ; `<header>` dans `main` réduit le `h1` (app.css) · **Worktree / branche** : `ubumaths-wt-blockly-exercices-pages` · `feat/blockly-exercices-pages`
+- **État** : étape 2 FINIE — 2a (#3808), 2b (#3810, migration en prod), 2c (#3812, pages) mergées ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : étape 3 (affectation d'un exercice Blocs, tentatives, résultats : migration, phase 0 et question d'accès à poser à David) — rien à faire avant son go · **En attente de David** : `deploy:prod` s'il veut les exercices Blocs en prod ; 4 choix faits sans lui en 2b (§ 9 : admin exclu des solutions et de l'écriture ; niveaux `ecole`/`college`/`lycee` ; console « pleine » à 100 000 caractères ; cas cachés devinables par essais) et 2 en 2c (§ 10 : exercice `[id]` hors du plan du site ; valeurs dans les entrées d'un bloc figé laissées à l'élève) · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` · **Worktree / branche** : aucun
 
 ## 1. Origine
 
@@ -303,3 +303,5 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
   comme les exercices Python ; la liste y est. (2) Les valeurs posées dans les entrées d'un bloc
   figé (le « 3 » de « pour i de 1 à 3 ») restent modifiables par l'élève, règle de la 2a ; pour
   les figer, le prof y pose un vrai bloc nombre et le fige.
+- Mergée le 2026-12-09 (#3812) ; CI rouge deux fois après l'ouverture : `svelte/no-unused-props`
+  (`mode` jamais lu), tests de `Sidebar` qui figent le menu.
