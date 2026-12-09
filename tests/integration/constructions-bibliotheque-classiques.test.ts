@@ -1,13 +1,16 @@
 /**
- * Constructions classiques de la bibliothèque : arrivée en brouillon
- * ==================================================================
+ * Constructions classiques de la bibliothèque : arrivée puis publication
+ * =======================================================================
  *
- * Décision de David (2026-12-09, journal docs/wip/constructions-bibliotheque-progress.md § 6) :
+ * Décisions de David (2026-12-09, journal docs/wip/constructions-bibliotheque-progress.md) :
  * les constructions de `src/lib/constructions-library/classiques.ts` arrivent par une
- * migration, EN BROUILLON ; David les publie une par une. Donc :
- * - après les migrations, chacune est en base, non publiée, rangée (niveau, groupe, rang) ;
- * - un anon n'en voit aucune ;
- * - rejouer la migration n'ajoute rien et n'écrase pas une construction retouchée.
+ * migration en brouillon (§ 6), puis une seconde migration les publie d'un coup et dépublie
+ * deux anciennes constructions converties (§ 2). Donc :
+ * - après les migrations, chacune est en base, publiée, rangée (niveau, groupe, rang) ;
+ * - un anon les voit toutes ;
+ * - rejouer la migration d'arrivée n'ajoute rien et n'écrase pas une construction retouchée ;
+ * - la migration de publication dépublie « Symétrie axiale au compas » et « Segment avec
+ *   marque » (lignes de la prod, absentes de la pile de test : insérées le temps du test).
  *
  * @vitest-environment node
  */
@@ -30,6 +33,13 @@ const ANON_KEY =
 
 const MIGRATIONS = join(process.cwd(), 'supabase/migrations');
 const IDS = CLASSIC_CONSTRUCTIONS.map((c) => c.id);
+const ARRIVAL = '_constructions_bibliotheque_classiques.sql';
+const PUBLICATION = '_constructions_bibliotheque_publication.sql';
+// Anciennes constructions converties de la prod, dépubliées par la migration de publication.
+const RETIRED_IDS = [
+	'89b21e2c-ed1b-4196-a0be-0ad35f84abf6',
+	'b050247a-9257-4852-8fd8-b51a6c2a22f8'
+];
 
 interface Row {
 	id: string;
@@ -47,10 +57,8 @@ interface Row {
 // HELPERS
 // ============================================================================
 
-function migrationSql(): string {
-	const [file] = readdirSync(MIGRATIONS).filter((f) =>
-		f.endsWith('_constructions_bibliotheque_classiques.sql')
-	);
+function migrationSql(suffix: string): string {
+	const [file] = readdirSync(MIGRATIONS).filter((f) => f.endsWith(suffix));
 	return readFileSync(join(MIGRATIONS, file), 'utf-8');
 }
 
@@ -68,15 +76,15 @@ async function fetchRows(): Promise<Row[]> {
 // TESTS
 // ============================================================================
 
-describe('constructions classiques : arrivée en brouillon', () => {
-	it('chacune est en base, non publiée, rangée comme dans la source', async () => {
+describe('constructions classiques : arrivée puis publication', () => {
+	it('chacune est en base, publiée, rangée comme dans la source', async () => {
 		const rows = await fetchRows();
 		expect(rows).toHaveLength(CLASSIC_CONSTRUCTIONS.length);
 		for (const c of CLASSIC_CONSTRUCTIONS) {
 			const row = rows.find((x) => x.id === c.id);
 			expect(row, c.title).toMatchObject({
 				title: c.title,
-				is_public: false,
+				is_public: true,
 				format: 'dsl',
 				grade: c.grade,
 				group_label: c.group,
@@ -87,17 +95,17 @@ describe('constructions classiques : arrivée en brouillon', () => {
 		}
 	});
 
-	it('un anon n’en voit aucune', async () => {
+	it('un anon les voit toutes', async () => {
 		const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, {
 			auth: { persistSession: false, autoRefreshToken: false }
 		});
 		const { data, error } = await anon.rpc('get_public_constructions');
 		expect(error).toBeNull();
 		const visibleIds = (data ?? []).map((c) => c.id);
-		expect(visibleIds.filter((id) => IDS.includes(id))).toEqual([]);
+		expect(visibleIds.filter((id) => IDS.includes(id)).sort()).toEqual([...IDS].sort());
 	});
 
-	it('rejouée, elle n’ajoute rien et n’écrase pas une construction retouchée', async () => {
+	it('la migration d’arrivée, rejouée, n’ajoute rien et n’écrase pas une construction retouchée', async () => {
 		const pg = await getPostgresClient();
 		await pg.query('begin');
 		try {
@@ -105,7 +113,7 @@ describe('constructions classiques : arrivée en brouillon', () => {
 				IDS[0],
 				'zz-retouchée par le prof'
 			]);
-			await pg.query(migrationSql());
+			await pg.query(migrationSql(ARRIVAL));
 			const { rows } = await pg.query<{ n: number; titre: string; publiee: boolean }>(
 				`select (select count(*)::int from constructions where id = any($1::uuid[])) as n,
 				        title as titre, is_public as publiee
@@ -117,6 +125,32 @@ describe('constructions classiques : arrivée en brouillon', () => {
 				titre: 'zz-retouchée par le prof',
 				publiee: true
 			});
+		} finally {
+			await pg.query('rollback');
+		}
+	});
+
+	it('la migration de publication dépublie les deux anciennes et publie les brouillons', async () => {
+		const pg = await getPostgresClient();
+		await pg.query('begin');
+		try {
+			await pg.query(
+				`insert into constructions (id, title, script, is_public)
+				 select unnest($1::uuid[]), 'zz-ancienne', '{}'::jsonb, true`,
+				[RETIRED_IDS]
+			);
+			await pg.query('update constructions set is_public = false where id = $1', [IDS[0]]);
+			await pg.query(migrationSql(PUBLICATION));
+			const { rows } = await pg.query<{ id: string; is_public: boolean }>(
+				'select id, is_public from constructions where id = any($1::uuid[]) order by id',
+				[[...RETIRED_IDS, IDS[0]]]
+			);
+			expect(rows).toEqual(
+				[
+					{ id: IDS[0], is_public: true },
+					...RETIRED_IDS.map((id) => ({ id, is_public: false }))
+				].sort((a, b) => a.id.localeCompare(b.id))
+			);
 		} finally {
 			await pg.query('rollback');
 		}
