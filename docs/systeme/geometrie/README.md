@@ -7,6 +7,7 @@ couvre:
   - 'src/lib/ubumark/utils/figure-*.ts'
   - 'src/lib/ubumark/generators/figure-typst*.ts'
   - 'src/routes/(protected)/constructions/**'
+  - 'src/routes/(public)/constructions/**'
   - 'src/routes/(public)/demo/constructions/**'
   - 'src/routes/(protected)/aide-ecriture/geometrie/**'
   - 'src/routes/api/constructions/**'
@@ -95,8 +96,9 @@ Doc détaillée : [constructions.md](constructions.md) (parcours, directives, ch
 | `constants.ts`                               | Durées (`MS_PER_PIXEL`, `MS_PER_DEGREE`, `DEFAULT_PAUSE_DURATION`…)                                                              |
 
 Les scripts sont stockés en base dans `constructions.dsl_script`. Routes :
-`src/routes/(protected)/constructions/` (liste, `[id]`, `[id]/edit`, `new`, `conversion`, `essais`) et
-la vitrine `src/routes/(public)/demo/constructions/`.
+`src/routes/(public)/constructions/` (liste et `[id]`, ouvertes sans compte aux constructions
+publiées depuis le 2026-12-09), `src/routes/(protected)/constructions/` (`[id]/edit`, `new`,
+`conversion`, `essais`, prof) et la vitrine `src/routes/(public)/demo/constructions/`.
 
 L'ancien module src/lib/constructions (sans « -v2 ») (JSON, avant le DSL) est retiré ; ses instruments vivent dans `src/lib/whiteboard/components/instruments/`.
 

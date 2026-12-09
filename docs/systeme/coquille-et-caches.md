@@ -55,8 +55,8 @@ _Vérifié le 2026-12-08._
   thème, plein écran ;
 - sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`), en groupes séparés par
   un trait (`section` de chaque lien, `groupNavItems`) : Accueil | Automaths, Jeux | Python (élève,
-  prof), Blocs | Calculatrice, Atelier, Chiffrement, Glossaire, Whiteboard (prof) | Shtam,
-  Zygomatics. Libellés sur une ligne, survol sans agrandissement de l'icône. Sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
+  prof), Blocs | Calculatrice, Atelier, Chiffrement, Constructions, Glossaire, Whiteboard (prof) |
+  Shtam, Zygomatics. Libellés sur une ligne, survol sans agrandissement de l'icône. Sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
   si elle débordait, le cadre `overflow-hidden` qui la porte défilerait tout seul au focus d'un
   champ et la page resterait décalée (V228) ;
 - sur mobile, le menu ouvre un tiroir (`Sheet`) avec les mêmes liens et les mêmes traits, le thème, la taille du
