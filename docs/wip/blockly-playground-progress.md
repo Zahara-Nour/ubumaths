@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3803._
+_Mis à jour le 2026-12-09, phase 0 de l'étape 2 posée._
 
-- **État** : étape 1 finie — moteur (#3802) et page `/blocs` (#3803) mergés, pas encore en prod (`deploy:prod` sur demande de David seulement) · **Prochaine action** : étape 2, exercices Blocks (vérification par l'élève, rien d'enregistré) : écrire la phase 0 (comportements nominal / limite / erreur, modèle = exercices Python) et la poser à David, sans coder · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : aucun (en créer un pour l'étape 2)
+- **État** : étape 1 finie (#3802, #3803 mergés, pas en prod) ; phase 0 de l'étape 2 (exercices Blocs) écrite, § 6 · **Prochaine action** : selon les réponses, créer le worktree `ubumaths-wt-blockly-exercices`, tests rouges puis code · **En attente de David** : réponses Q1–Q5 du § 6 (dont la question d'accès de Q1) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; migration → question d'accès avant tout SQL · **Worktree / branche** : aucun
 
 ---
 
