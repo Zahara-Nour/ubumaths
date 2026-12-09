@@ -796,6 +796,9 @@ Exercices, fichiers et carnets Python, exécutés dans le navigateur (Pyodide). 
   avec `run_flag_stale_python_rechecks` (migration `20261016103000`).
 
 Accès : l'élève lit et soumet ses propres soumissions, le professeur lit celles de tous les élèves.
+`python_exercise_mastery` n'a aucune policy d'écriture : seul le déclencheur
+`update_python_mastery_on_submission` (SECURITY DEFINER depuis `20261209224228`) l'écrit, pour l'élève
+de la soumission.
 Un carnet est lu par son auteur, par l'élève à qui il est assigné (`is_notebook_assigned_to_student`,
 adhésion active), par le professeur (carnets publics, et carnets des élèves inscrits dans une classe,
 `is_teacher_of_student`), par l'admin (tous) ; seuls le professeur et l'admin rendent un carnet public

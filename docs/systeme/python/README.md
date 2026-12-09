@@ -475,7 +475,7 @@ Sur la page consultation, un panneau historique repliable affiche les 10 derniè
 
 ### Mastery automatique (Bloc B)
 
-Statut sticky `mastered` (au moins 1 soumission correcte) ou `needs_review` (a essayé sans réussir), absence de row = `not_worked`. Auto-dérivé via le trigger `update_python_mastery_on_submission` sur INSERT dans `python_exercise_submissions` (UPSERT `ON CONFLICT DO UPDATE WHERE status != 'mastered'` — sticky-mastered : une fois acquis, jamais reverti). Endpoints `GET /mastery` (global) et `GET /[id]/mastery` (par exo). Badge "Maîtrisé" / "À retravailler" sur la page consultation.
+Statut sticky `mastered` (au moins 1 soumission correcte) ou `needs_review` (a essayé sans réussir), absence de row = `not_worked`. Auto-dérivé via le trigger `update_python_mastery_on_submission` sur INSERT dans `python_exercise_submissions` (UPSERT `ON CONFLICT DO UPDATE WHERE status != 'mastered'` — sticky-mastered : une fois acquis, jamais reverti). Le trigger est SECURITY DEFINER (migration `20261209224228`, garde : `NEW.student_id = auth.uid()` pour un élève) et la table n'a **aucune policy d'écriture** : un élève ne se déclare pas « maîtrisé » sans rendre une soumission (l'exactitude de la soumission reste celle que calcule le client, sans revérification serveur : [ADR 0010](../../adr/0010-pas-de-reverification-serveur-python.md)). Jusque-là (trigger INVOKER), toute soumission échouait en 42501. Endpoints `GET /mastery` (global) et `GET /[id]/mastery` (par exo). Badge "Maîtrisé" / "À retravailler" sur la page consultation.
 
 ### Page résultats prof (Bloc C)
 
