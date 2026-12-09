@@ -23,6 +23,13 @@ describe('isNavItemActive', () => {
 		expect(isNavItemActive('/', '/')).toBe(true);
 		expect(isNavItemActive('/', '/shtam')).toBe(false);
 	});
+
+	it('un lien plus précis de la liste l’emporte : « Exercices Blocs » seul sous /blocs/exercices', () => {
+		const liens = ['/blocs', '/blocs/exercices'];
+		expect(isNavItemActive('/blocs', '/blocs/exercices/un-id', liens)).toBe(false);
+		expect(isNavItemActive('/blocs/exercices', '/blocs/exercices/un-id', liens)).toBe(true);
+		expect(isNavItemActive('/blocs', '/blocs', liens)).toBe(true);
+	});
 });
 
 describe('navItemsForRole', () => {
@@ -60,14 +67,14 @@ describe('groupNavItems', () => {
 		expect(labels(null)).toEqual([
 			['Accueil'],
 			['Automaths', 'Jeux'],
-			['Blocs'],
+			['Blocs', 'Exercices Blocs'],
 			['Calculatrice', 'Atelier', 'Chiffrement', 'Constructions', 'Glossaire'],
 			['Shtam', 'Zygomatics']
 		]);
 	});
 
 	it('un groupe dont tous les liens sont réservés disparaît, sans groupe vide', () => {
-		const items = PUBLIC_NAV_ITEMS.filter((i) => i.label !== 'Blocs');
+		const items = PUBLIC_NAV_ITEMS.filter((i) => i.section !== 'programmation' || i.roles);
 		const groups = groupNavItems(navItemsForRole(items, null));
 		expect(groups.every((g) => g.length > 0)).toBe(true);
 		expect(groups.map((g) => g[0].section)).toEqual([

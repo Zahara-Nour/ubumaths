@@ -22,10 +22,12 @@
 	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof),
 	// puis rangés par groupe : un trait entre deux groupes (décision de David, 2026-12-09)
 	let groups = $derived(groupNavItems(navItemsForRole(items, profile?.role ?? null)));
+	// Adresses surlignables du menu : le lien le plus précis l'emporte (« Exercices Blocs »)
+	let liensActifs = $derived(groups.flat().map((item) => item.activeHref ?? item.href));
 
 	// Lien surligné : même règle que le tiroir (écart V75)
 	function isActive(href: string): boolean {
-		return isNavItemActive(href, page.url.pathname);
+		return isNavItemActive(href, page.url.pathname, liensActifs);
 	}
 </script>
 

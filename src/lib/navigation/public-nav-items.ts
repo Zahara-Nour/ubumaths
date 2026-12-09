@@ -9,6 +9,7 @@ import {
 	PenTool,
 	Terminal,
 	Puzzle,
+	ListChecks,
 	Laugh,
 	FlaskConical,
 	Zap,
@@ -69,6 +70,13 @@ export const PUBLIC_NAV_ITEMS: NavItem[] = [
 	},
 	// Blocs (chantier blockly-playground) : publique, programme gardé dans le navigateur seulement
 	{ label: 'Blocs', href: '/blocs', icon: Puzzle, section: 'programmation' },
+	// Exercices Blocs (PR 2c) : publics, lisibles et vérifiables sans compte
+	{
+		label: 'Exercices Blocs',
+		href: '/blocs/exercices',
+		icon: ListChecks,
+		section: 'programmation'
+	},
 	// Outils. Sans `roles` : ils ne lisent aucune donnée serveur réservée, ils sont donc ouverts,
 	// y compris hors connexion. L'atelier est l'entrée unique du grapheur (`/grapheur` y mène
 	// encore, ouvert sur le Graphe) : décision G1 de David, 2026-10-04.
@@ -110,11 +118,19 @@ export function navItemsForRole(items: readonly NavItem[], role: string | null):
 /**
  * Un lien est surligné si l'adresse est la sienne ou commence par elle + `/` : un article
  * du Shtam surligne « Shtam ». « Accueil » (`/`) ne l'est que sur `/`. Même règle pour
- * la barre latérale et le tiroir (écart V75).
+ * la barre latérale et le tiroir (écart V75). `autres` : les liens de la même liste.
  */
-export function isNavItemActive(href: string, pathname: string): boolean {
-	if (pathname === href) return true;
-	return href !== '/' && pathname.startsWith(href + '/');
+export function isNavItemActive(
+	href: string,
+	pathname: string,
+	autres: readonly string[] = []
+): boolean {
+	const correspond = (lien: string) =>
+		pathname === lien || (lien !== '/' && pathname.startsWith(lien + '/'));
+	if (!correspond(href)) return false;
+	// Un lien plus précis de la liste l'emporte : sous `/blocs/exercices`, « Exercices Blocs »
+	// seul, pas aussi « Blocs »
+	return !autres.some((lien) => lien.length > href.length && correspond(lien));
 }
 
 /**

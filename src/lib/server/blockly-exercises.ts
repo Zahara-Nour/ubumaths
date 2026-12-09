@@ -23,6 +23,7 @@ import {
 	type ExigencesExercice,
 	type ValeurDeDepart
 } from '#lib/shared/blockly/exercices/configuration.ts';
+import { NIVEAUX_EXERCICE } from '#lib/shared/blockly/exercices/formulaire.ts';
 import type { Database } from '#lib/types/database.ts';
 import type { JsonRequis } from '#lib/types/database-helpers.ts';
 
@@ -63,7 +64,8 @@ export type ResultatEcriture =
 // CONSTANTES
 // ============================================================================
 
-export const NIVEAUX_BLOCS = ['ecole', 'college', 'lycee'] as const;
+/** Niveaux d'un exercice : ceux du formulaire (une seule liste, partagée avec le navigateur). */
+export const NIVEAUX_BLOCS = NIVEAUX_EXERCICE;
 
 /**
  * Un programme (état sérialisé Blockly), en octets UTF-8 de son JSON. La colonne en base borne

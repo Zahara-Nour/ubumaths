@@ -8,12 +8,16 @@
   Les blocs sont exécutés par `executerProgramme` (ADR 0039) : aucun JavaScript n'est exécuté
   ici, le code Python n'est qu'un aperçu. Rien n'est envoyé au serveur : le dernier programme est
   gardé dans le navigateur (`localStorage`).
+
+  Sert aussi aux exercices Blocs (PR 2c) : programme de départ (`depart`, « Recommencer » le
+  remet à la place d'« Effacer tout »), valeurs de départ d'un cas pour « Lancer », programme
+  gardé par exercice (`cleSauvegarde`), menu « Figer ce bloc » (`figer`, formulaire du prof).
 -->
 <script lang="ts">
 	import type * as Blockly from 'blockly';
 	import * as BlocklyCore from 'blockly';
-	import { onDestroy } from 'svelte';
-	import { Play, FastForward, Trash2 } from '@lucide/svelte';
+	import { onDestroy, untrack, type Snippet } from 'svelte';
+	import { Play, FastForward, Trash2, RotateCcw } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BlocklyWorkspace from './BlocklyWorkspace.svelte';
 	import TortueCanvas from './TortueCanvas.svelte';
@@ -22,7 +26,8 @@
 		messageErreurProgramme,
 		CARACTERES_SORTIES_MAX,
 		SORTIES_MAX,
-		type ResultatProgramme
+		type ResultatProgramme,
+		type Valeur
 	} from '#lib/shared/blockly/programme/interpreteur.ts';
 	import { PROGRAMME_TOOLBOX } from '#lib/shared/blockly/programme/toolbox.ts';
 	import { apercuPython, MESSAGES_PROGRAMME } from '#lib/shared/blockly/programme/blocs.ts';
@@ -32,12 +37,45 @@
 		PAUSE_DEPART_MS
 	} from '#lib/shared/blockly/tortue/index.ts';
 	import { surveillerNomsDeVariables } from '#lib/shared/blockly/calcul/blocs.ts';
+	import { marquerFiges, permettreDeFiger } from './figer.ts';
 
 	// =============================================================================
 	// Types
 	// =============================================================================
 
 	type Onglet = 'blocs' | 'resultat';
+
+	interface Props {
+		/** Programme de départ (exercice) : chargé si rien n'est gardé ; « Recommencer » le remet. */
+		depart?: Record<string, unknown> | null;
+		/** Clé du programme gardé dans le navigateur ; null : rien n'est gardé. */
+		cleSauvegarde?: string | null;
+		/** Valeurs données aux variables avant « Lancer » (cas visible d'un exercice). */
+		valeursDeDepart?: Readonly<Record<string, Valeur>>;
+		/**
+		 * Bouton « Recommencer » (remet `depart`) ; faux : « Effacer tout » vide l'espace (éditeurs
+		 * du formulaire du prof, où `depart` n'est que le programme déjà écrit).
+		 */
+		recommencer?: boolean;
+		/** Menu « Figer ce bloc » (programme de départ, formulaire du prof). */
+		figer?: boolean;
+		/** Nom du panneau, pour distinguer deux éditeurs sur une page. */
+		nom?: string;
+		/** Hauteur de l'éditeur (classes Tailwind). */
+		classeHauteur?: string;
+		/** Panneau montré sur téléphone (le parent passe au résultat après « Vérifier »). */
+		onglet?: Onglet;
+		/** L'espace de travail, pour lire le programme (« Vérifier »). */
+		workspace?: Blockly.WorkspaceSvg | null;
+		/** Appelé à chaque modification, avec le programme sérialisé. */
+		onprogramme?: (etat: Record<string, unknown>) => void;
+		/** Boutons ajoutés après ceux de l'éditeur. */
+		actions?: Snippet;
+		/** En tête du panneau de résultat (choix du cas lancé). */
+		enTete?: Snippet;
+		/** Sous le message du programme (verdict). */
+		apres?: Snippet;
+	}
 
 	// =============================================================================
 	// Constantes
@@ -48,17 +86,30 @@
 		{ valeur: 'resultat', libelle: 'Résultat' }
 	];
 
-	/** Clé du dernier programme dans le navigateur. */
+	/** Clé du dernier programme de la page « Blocs » dans le navigateur. */
 	const CLE_SAUVEGARDE = 'chiphre:blocs:programme';
+
+	const HAUTEUR_PAGE = 'h-[65dvh] min-h-80 lg:h-[calc(100vh-12rem)]';
 
 	// =============================================================================
 	// Variables
 	// =============================================================================
 
-	/** Panneau affiché sous `lg` ; au-dessus, les deux sont côte à côte. */
-	let onglet = $state<Onglet>('blocs');
-
-	let workspace = $state<Blockly.WorkspaceSvg | null>(null);
+	let {
+		depart = null,
+		cleSauvegarde = CLE_SAUVEGARDE,
+		valeursDeDepart = undefined,
+		recommencer = true,
+		figer = false,
+		nom = 'blocs',
+		classeHauteur = HAUTEUR_PAGE,
+		onglet = $bindable('blocs'),
+		workspace = $bindable(null),
+		onprogramme = undefined,
+		actions = undefined,
+		enTete = undefined,
+		apres = undefined
+	}: Props = $props();
 
 	/** Dernière exécution (null : rien lancé depuis la dernière modification). */
 	let resultat = $state<ResultatProgramme | null>(null);
@@ -122,29 +173,58 @@
 		return surveillerNomsDeVariables(espace, (refus) => (nomRefuse = refus));
 	});
 
-	// Dernier programme remis en place, une fois l'espace de travail prêt
+	// Dernier programme remis en place (sinon le programme de départ), une fois l'espace prêt
 	$effect(() => {
 		const espace = workspace;
 		if (!espace || restaure) return;
 		restaure = true;
+		// Une seule fois : ni `depart` ni les rappels ne doivent relancer le chargement
+		untrack(() => charger(espace));
+	});
+
+	function charger(espace: Blockly.WorkspaceSvg): void {
 		const garde = lireSauvegarde();
-		if (!garde) return;
-		try {
-			BlocklyCore.serialization.workspaces.load(garde, espace);
-		} catch {
-			// Programme gardé illisible (version précédente des blocs) : on repart d'un espace vide
-			espace.clear();
-			oublierSauvegarde();
+		if (garde) {
+			try {
+				BlocklyCore.serialization.workspaces.load(garde, espace);
+				marquerFiges(espace);
+				return;
+			} catch {
+				// Programme gardé illisible (version précédente des blocs) : on repart du départ
+				espace.clear();
+				oublierSauvegarde();
+			}
 		}
+		chargerDepart(espace);
+	}
+
+	// Menu « Figer ce bloc » : les drapeaux ne lèvent aucun événement, on prévient à la main
+	$effect(() => {
+		const espace = workspace;
+		if (!espace || !figer) return;
+		return permettreDeFiger(espace, () => apresModification(espace));
 	});
 
 	// =============================================================================
 	// Fonctions
 	// =============================================================================
 
-	function lireSauvegarde(): object | null {
+	function chargerDepart(espace: Blockly.WorkspaceSvg): void {
+		if (!depart) return;
 		try {
-			const brut = localStorage.getItem(CLE_SAUVEGARDE);
+			BlocklyCore.serialization.workspaces.load(depart, espace);
+		} catch {
+			// Départ illisible (blocs retirés depuis) : espace vide plutôt qu'une page cassée
+			espace.clear();
+		}
+		marquerFiges(espace);
+		apresModification(espace);
+	}
+
+	function lireSauvegarde(): object | null {
+		if (cleSauvegarde === null) return null;
+		try {
+			const brut = localStorage.getItem(cleSauvegarde);
 			if (!brut) return null;
 			const etat: unknown = JSON.parse(brut);
 			return typeof etat === 'object' && etat !== null ? etat : null;
@@ -154,9 +234,10 @@
 	}
 
 	function garder(espace: Blockly.WorkspaceSvg): void {
+		if (cleSauvegarde === null) return;
 		try {
 			localStorage.setItem(
-				CLE_SAUVEGARDE,
+				cleSauvegarde,
 				JSON.stringify(BlocklyCore.serialization.workspaces.save(espace))
 			);
 		} catch {
@@ -165,8 +246,9 @@
 	}
 
 	function oublierSauvegarde(): void {
+		if (cleSauvegarde === null) return;
 		try {
-			localStorage.removeItem(CLE_SAUVEGARDE);
+			localStorage.removeItem(cleSauvegarde);
 		} catch {
 			// Stockage refusé : rien à oublier
 		}
@@ -192,7 +274,9 @@
 		if (!workspace) return;
 		arreterAnimation();
 		surligner(null);
-		const nouveau = executerProgramme(BlocklyCore.serialization.workspaces.save(workspace));
+		const nouveau = executerProgramme(BlocklyCore.serialization.workspaces.save(workspace), {
+			valeursDeDepart
+		});
 		resultat = nouveau;
 		if (!nouveau.ok && 'blocId' in nouveau.erreur) surligner(nouveau.erreur.blocId);
 		// Sur téléphone, on montre le résultat
@@ -226,11 +310,23 @@
 		etape = -1;
 	}
 
+	/** « Effacer tout » (page « Blocs ») ou « Recommencer » (exercice : le départ revient). */
 	function effacerTout(): void {
 		nomRefuse = null;
 		workspace?.clear();
 		oublierSauvegarde();
 		remettreAZero();
+		if (!workspace) return;
+		if (recommencer) chargerDepart(workspace);
+		else apresModification(workspace);
+	}
+
+	/** Garde le programme, refait l'aperçu et prévient le parent. */
+	function apresModification(espace: Blockly.WorkspaceSvg): void {
+		aDesBlocsTortue = espace.getAllBlocks(false).some((b) => b.type.startsWith('tortue_'));
+		python = apercuPython(espace);
+		garder(espace);
+		onprogramme?.(BlocklyCore.serialization.workspaces.save(espace));
 	}
 
 	/** Toute modification des blocs efface le résultat, garde le programme et refait l'aperçu. */
@@ -239,9 +335,9 @@
 		if (!workspace) return;
 		// L'élève passe aux blocs : le nom refusé n'est plus d'actualité
 		if (event instanceof BlocklyCore.Events.BlockBase) nomRefuse = null;
-		aDesBlocsTortue = workspace.getAllBlocks(false).some((b) => b.type.startsWith('tortue_'));
-		python = apercuPython(workspace);
-		garder(workspace);
+		// Un bloc collé depuis un figé garde ses drapeaux : son contour suit
+		if (event instanceof BlocklyCore.Events.BlockCreate) marquerFiges(workspace);
+		apresModification(workspace);
 	}
 
 	onDestroy(arreterAnimation);
@@ -259,9 +355,9 @@
 				<button
 					type="button"
 					role="tab"
-					id="onglet-{valeur}"
+					id="{nom}-onglet-{valeur}"
 					aria-selected={onglet === valeur}
-					aria-controls="panneau-{valeur}"
+					aria-controls="{nom}-panneau-{valeur}"
 					class="rounded px-3 py-1.5 text-sm font-medium {onglet === valeur
 						? 'bg-primary text-primary-foreground'
 						: 'text-muted-foreground'}"
@@ -282,19 +378,27 @@
 				Tout de suite
 			</Button>
 		{/if}
-		<Button variant="ghost" onclick={effacerTout} disabled={!workspace}>
-			<Trash2 class="size-4" aria-hidden="true" />
-			Effacer tout
-		</Button>
+		{#if depart && recommencer}
+			<Button variant="ghost" onclick={effacerTout} disabled={!workspace}>
+				<RotateCcw class="size-4" aria-hidden="true" />
+				Recommencer
+			</Button>
+		{:else}
+			<Button variant="ghost" onclick={effacerTout} disabled={!workspace}>
+				<Trash2 class="size-4" aria-hidden="true" />
+				Effacer tout
+			</Button>
+		{/if}
+		{@render actions?.()}
 	</div>
 
 	<div class="flex flex-col gap-4 lg:flex-row">
 		<!-- Masqué, jamais démonté : le programme reste en place quand on change d'onglet -->
 		<div
-			id="panneau-blocs"
+			id="{nom}-panneau-blocs"
 			role="tabpanel"
-			aria-labelledby="onglet-blocs"
-			class="h-[65dvh] min-h-80 overflow-hidden rounded-md border border-border lg:block lg:h-[calc(100vh-12rem)] lg:flex-1 {onglet ===
+			aria-labelledby="{nom}-onglet-blocs"
+			class="{classeHauteur} overflow-hidden rounded-md border border-border lg:block lg:flex-1 {onglet ===
 			'blocs'
 				? ''
 				: 'hidden'}"
@@ -308,15 +412,17 @@
 		</div>
 
 		<div
-			id="panneau-resultat"
+			id="{nom}-panneau-resultat"
 			role="tabpanel"
-			aria-labelledby="onglet-resultat"
+			aria-labelledby="{nom}-onglet-resultat"
 			class="w-full flex-col gap-3 lg:flex lg:w-96 lg:flex-shrink-0 {onglet === 'resultat'
 				? 'flex'
 				: 'hidden'}"
 		>
-			<section aria-labelledby="titre-console" class="flex flex-col gap-1">
-				<p id="titre-console" class="text-sm font-medium">Console</p>
+			{@render enTete?.()}
+
+			<section aria-labelledby="{nom}-titre-console" class="flex flex-col gap-1">
+				<p id="{nom}-titre-console" class="text-sm font-medium">Console</p>
 				<div
 					class="blocs-console max-h-80 min-h-24 overflow-y-auto rounded-md border border-border bg-muted px-3 py-2 font-mono text-sm"
 					role="log"
@@ -354,6 +460,8 @@
 				{message?.texte ?? ''}
 			</p>
 
+			{@render apres?.()}
+
 			<details class="rounded-md border border-border">
 				<summary class="cursor-pointer px-3 py-2 text-sm font-medium">Voir en Python</summary>
 				<pre class="overflow-x-auto border-t border-border px-3 py-2 text-sm"><code
@@ -367,3 +475,13 @@
 		<p class="text-sm text-destructive" role="alert">{nomRefuse}</p>
 	{/if}
 </div>
+
+<style>
+	/* Bloc figé par le prof (exercice) : contour en pointillés */
+	/* Classe : `CLASSE_FIGE` de figer.ts */
+	:global(.chiphre-bloc-fige > .blocklyPath) {
+		stroke: var(--color-foreground);
+		stroke-dasharray: 5 3;
+		stroke-width: 2px;
+	}
+</style>
