@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR d'affichage commitée, pas encore poussée._
+_Mis à jour le 2026-12-09, PR d'affichage revue (Opus, aucun blocage), poussée._
 
 - **État** : lot 1 publié en prod (#3820). PR d'affichage (§ 7) codée et commitée sur `feat/constructions-bibliotheque-affichage` (worktree `ubumaths-wt-constructions-bibliotheque-affichage`, `origin/main` fusionné) : `@repere` sur demande + barre latérale élargie. Tests verts, `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert, vu à l'écran (31 pages + essai `@repere`, ordi + iPhone).
-- **Prochaine action** : revue `code-reviewer` **Opus** (lancée, résultat perdu si `/clear` : la relancer sur le commit de la branche, questions listées au § 7), corriger, puis push, PR, `pnpm pr:merger <n>`. Après merge : réécrire ce bloc.
+- **Prochaine action** : revue Opus faite (aucun blocage ; mineur « premier niveau » corrigé dans la doc). PR ouverte : `pnpm pr:merger <n>` ; si elle n'est pas `MERGED`, la suivre. Après merge : réécrire ce bloc.
 - **Lot 2 (gestes manquants)** : y ranger aussi trois défauts préexistants vus à l'écran : prime « ′ » peu lisible, noms des droites coupés au bord droit, **toile de 800 px qui dépasse à droite sur iPhone** (`/constructions/[id]`).
 - **Publication** : une construction neuve arrive en brouillon puis est publiée par migration (`docs/systeme/geometrie/constructions.md`).
 - **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration. Serveur de dev du worktree sur le port 5176 (l'arrêter par le port avant de retirer le worktree).
@@ -211,3 +211,5 @@ Worktree `ubumaths-wt-constructions-bibliotheque-affichage`, branche
   noms de droites coupés.
 - Tests : `core/__tests__/repere.test.ts` (7), `components/__tests__/ConstructionPlayer-repere.svelte.test.ts`
   (5, rouges sans le correctif : 2 sur 5).
+
+- Revue `code-reviewer` Opus : aucun finding bloquant ; `@repere` ignoré hors premier niveau → précisé dans la doc.
