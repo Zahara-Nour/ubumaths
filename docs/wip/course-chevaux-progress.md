@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, ouverture du chantier._
+_Mis à jour le 2026-12-10, avant tout code (aucune PR)._
 
-- **État** : phase 0, maquette et décisions validées (ADR 0051, 0052). Rien n'est codé. · **Prochaine action** : réponses de David aux questions A et B (architecture), puis PR 1 (base). · **En attente de David** : A (annonce de l'avancée par le serveur ou relecture), B (effacement des courses), validation du découpage. · **Pièges en cours** : la maquette est un fichier HTML hors dépôt (lien ci-dessous). · **Worktree / branche** : `../ubumaths-wt-course-chevaux`, `feat/course-chevaux`.
+- **État** : phase 0, maquette et architecture validées par David (ADR 0051, 0052, décisions A, B et découpage ci-dessous). Rien n'est codé. · **Prochaine action** : PR 1 (base) — avant le SQL, relire `src/lib/server/evaluation-attempts.ts` (graines côté serveur) et les policies `realtime.messages` du chat/troc ; tests d'intégration rouges d'abord, puis `code-reviewer` + `security-auditor`. · **En attente de David** : rien. · **Pièges en cours** : la maquette est un fichier HTML hors dépôt (lien ci-dessous) ; la question d'accès est déjà tranchée (ADR 0052, point 5), ne pas la reposer. · **Worktree / branche** : `../ubumaths-wt-course-chevaux`, `feat/course-chevaux`.
 
 ## Ce qui est décidé
 
@@ -27,11 +27,18 @@ _Mis à jour le 2026-12-10, ouverture du chantier._
   `docs/systeme/realtime.md`.
 - Démineur en match : `src/lib/stores/multiplayer.svelte.ts` (canal public, postgres_changes).
 
-## Questions ouvertes (posées le 2026-12-10)
+## Architecture (validée par David le 2026-12-10)
 
-- **A** — comment les écrans apprennent qu'une écurie a avancé.
-- **B** — quand effacer une course finie.
-- Découpage en PR proposé : base → serveur → écrans → effacement et doc.
+- **A — avancée des écuries : le serveur l'annonce lui-même** après avoir corrigé une réponse, sur un
+  canal privé de la course (ex. « Sinusborg : 18 foulées »), sans prénom ni réponse ; aucun élève ne
+  peut y émettre. Écarté : chaque écran relit les positions en base à chaque bonne réponse (trop de
+  lectures à 26 élèves).
+- **B — effacement : chaque nuit**, des courses finies depuis plus de 2 h. Écarté : une heure après
+  l'arrivée.
+- **Découpage, une PR chacune** : (1) base : course, écuries, noms de course, droits, canal privé ;
+  (2) serveur : lancer, rejoindre, répondre (correction serveur, trace, révisions), arrivée ;
+  (3) écrans : bouton « Grand Prix » parmi les formes de série, tableau projeté, page de l'élève ;
+  (4) effacement nocturne, doc système, vérifications à l'écran.
 
 ## Historique
 
