@@ -175,6 +175,16 @@ chantier `automaths-arbre`.
 | Contrôle blanc (`interactive`) | `TestInteractive` | **non**             | Par question ; à 0, ce qui est saisi est validé, rien = faux ; pas de chrono global                             | Navigateur (ADR 0001), score sur 10 (`computeTestScore`)                                                        | Trace `auto` par question, SRS, XP en fin |
 | Course aux nombres (`course`)  | `TestCourse`      | **non**             | Global, toutes les questions à l'écran ; 1 à 60 min (5 min proposées)                                           | Navigateur, score sur 10                                                                                        | Comme le Contrôle blanc                   |
 
+**Plein écran** (chantier `panier-test-ux`, décision 3) : la page `test` pose, pour toutes les formes
+(contrôle compris), un calque fixe par-dessus l'en-tête et le menu du site (`.series-fullscreen`,
+z-index 50 comme l'Atelier en plein écran ; la série défile dedans, marges de l'encoche respectées).
+Le plein écran du navigateur (`src/lib/utils/browser-fullscreen.ts`) n'est demandé que dans un clic :
+« Commencer » du panier (toutes les formes sauf En classe, qui a le sien), « C'est parti ! » du
+Contrôle blanc, de la Course et d'un contrôle ; quitter la page en sort. Un lien ouvert directement
+n'y entre pas tout seul ; sur iPhone (pas d'API pour une page), le calque seul. Les cases de réponse
+sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks`,
+[questions.md](questions.md)). _Vérifié le 2026-12-09._
+
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
 « Coup de pouce » sous l'énoncé quand la variation a un indice (`FlashCard`, `showHint`) ; indice
 ouvert → trace « avec indice » (`with_help`), réussite = « Difficile » pour la révision espacée
