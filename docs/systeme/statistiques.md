@@ -638,6 +638,7 @@ _Vérifié le 2026-12-08._
 | `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières                                                                  |
 | `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`                                                                      |
 | `tests-reference.test.ts`                       | tests et intervalles face aux valeurs de référence (mpmath, SciPy), écart relatif 1e-10                                                                                              |
+| `indicateurs-reference.test.ts`                 | mode, quartiles des deux moitiés, coefficient de variation, covariance, droite (exacte et flottante) face à R, écart relatif 1e-10                                                   |
 | `tests-bords.test.ts`                           | refus, données dégénérées, conditions, cases attendues < 5, bornes ramenées dans [0 ; 1]                                                                                             |
 
 Valeurs de référence : `tests/fixtures/lois/scipy-reference.json`, produit par
@@ -647,6 +648,22 @@ ne recalcule que les lois nommées et reprend les autres du fichier (une seule e
 exécutions parallèles s'écrasent) ; pour les tests et les
 intervalles : `tests/fixtures/lois/tests-reference.json`, produit par `scripts/lois/valeurs-tests.py`
 (même venv ; il part des flottants que reçoit le code, pas de leur écriture décimale).
+
+**Contre-vérification par R** (R de base, `brew install r`, aucun paquet ; Python sans
+dépendance) :
+
+- `scripts/lois/comparer-avec-r.py` rejoue avec R les deux fichiers ci-dessus (lois, tests,
+  intervalles ; près de 3 000 valeurs) et rapporte les écarts sans rien écrire. mpmath reste la
+  référence : pour un quantile continu en écart, le script tranche en appliquant la répartition
+  de R aux deux valeurs (celle qui redonne p a raison). Mesuré le 2026-12-09 (R 4.6.2) : tout
+  à moins de 1e-10, sauf 42 quantiles extrêmes de Fisher et de Student (p = 10⁻³⁰⁰, 10⁻¹⁰⁰,
+  ν < 1, F(2·10⁶ ; 2·10⁶)), tous faux côté R (`qf(1e-300, 2, 10)` = 0 ; médiane de
+  F(2·10⁶ ; 2·10⁶) à 0,99999967 au lieu de 1).
+- Les indicateurs du lot 3 n'ont pas de référence mpmath : `tests/fixtures/lois/indicateurs-reference.json`
+  est produit par R, `scripts/lois/valeurs-indicateurs.py`. R n'a pas la méthode des deux
+  moitiés (`fivenum` garde la médiane dans chaque moitié quand n est impair) : elle y est écrite
+  avec `median`. La droite de `lm` est juste à ~2 × 10⁻¹³ près, même sur des années (mesuré
+  face aux fractions de Python) ; une référence nulle à l'arrondi près se compare en absolu.
 
 ⚠️ **Binomiale exacte, géométrique, uniforme, densités (hors Φ, Φ⁻¹ et quantiles normal et
 exponentiel, testés dans le module), seuils, somme de lois et cent intervalles** n'ont pas de test
