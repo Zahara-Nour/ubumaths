@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-09, après #3817._
 
-- **État** : étapes 1 et 2 finies ; étape 3, PR 3a mergée (#3817 : affectations, essais, résultats, base + API) et ses 2 migrations jouées en prod (`20261209183516`, `20261209195740`) ; 2b et 2c en prod (0.138.0, 2026-12-09 21:08) ; 3a (API seule, sans page) PAS en prod, rien à déployer avant 3b · **Prochaine action** : PR 3b (pages : donner, faire, résultats ; § 11) dans un worktree neuf `ubumaths-wt-blockly-affectation-pages` · **En attente de David** : questions de l'audit en fin de § 12 (élève déconnecté sur exercice public donné ; deux quotas si nominal + classe) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; en 3b, `program` / `verdict` en texte, jamais `{@html}` ; `<header>` dans `main` réduit le `h1` ; entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` · **Worktree / branche** : aucun
+- **État** : étapes 1 et 2 finies ; étape 3, PR 3a mergée (#3817 : affectations, essais, résultats, base + API) et ses 2 migrations jouées en prod (`20261209183516`, `20261209195740`) ; 2b et 2c en prod (0.138.0, 2026-12-09 21:08) ; 3a (API seule, sans page) PAS en prod, rien à déployer avant 3b · **Prochaine action** : PR 3b (pages : donner, faire, résultats ; § 11) dans un worktree neuf `ubumaths-wt-blockly-affectation-pages` · **En attente de David** : rien · **Tranché pour 3b** : page « Donner » : avertir « Exercice public : les élèves peuvent aussi l'essayer sans compte, sans limite » ; côté élève, une seule affectation affichée (à son nom d'abord) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; en 3b, `program` / `verdict` en texte, jamais `{@html}` ; `<header>` dans `main` réduit le `h1` ; entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` · **Worktree / branche** : aucun
 
 ## 1. Origine
 
@@ -458,3 +458,7 @@ neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
   PUBLIC qu'on lui a donné (sans essai enregistré) ; (2) le plafond se compte par affectation :
   donné à son nom ET à sa classe = deux quotas ; (3) faible : « Vérifier » connecté lit le
   profil (une requête de plus ; compte sans profil → 403).
+- **Réponses de David aux questions de l'audit (2026-12-09, « je valide »)** : (1) élève
+  déconnecté sur exercice public donné : laissé tel quel, dit au prof dans la page « Donner » en
+  3b ; (2) deux quotas si nominal + classe : gardés, l'élève ne voit que l'affectation à son nom
+  d'abord. Écrit dans `docs/systeme/blockly.md` (§ cas cachés).

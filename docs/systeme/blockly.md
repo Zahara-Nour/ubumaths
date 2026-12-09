@@ -207,6 +207,12 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
 - **Limite assumée** : chaque « Vérifier » dit si chaque cas caché est réussi ; avec 20 essais
   par minute, un élève peut deviner une valeur cachée par essais successifs. Inhérent aux cas
   cachés ; sur un exercice donné, le nombre d'essais de l'affectation le freine.
+- **Nombre d'essais, limites voulues** (David, 2026-12-09) : il ne vaut que pour l'élève
+  **connecté**. Un exercice **public** donné reste vérifiable sans compte, sans limite et sans
+  essai enregistré : la page « Donner » le dit au prof ; pour une vraie limite, il donne un
+  exercice non public (anon : 404). Le nombre se compte **par affectation** : donné à l'élève à
+  son nom ET à sa classe, il a deux quotas (le nominal est un rattrapage) ; sa page n'en montre
+  qu'un, celle à son nom d'abord, comme « Vérifier ».
 
 **Pages** (PR 2c) : les `load` lisent par l'API (fetch de SvelteKit, cookies de la personne,
 `src/lib/server/blockly-exercises-pages.ts`) : la frontière d'accès reste celle de l'API.
