@@ -10,7 +10,11 @@ import type { ConfigurationExercice } from '#lib/shared/blockly/exercices/config
 import type { NiveauExercice } from '#lib/shared/blockly/exercices/formulaire.ts';
 
 import type { ConfigurationPublique } from './blockly-exercises.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
+
 import { requireRole } from './middleware/auth.ts';
+
+const logger = createServerLogger('server/blockly-exercises-pages');
 
 // ============================================================================
 // TYPES
@@ -63,11 +67,13 @@ export async function exigerProf(locals: App.Locals, url: URL): Promise<void> {
 /** Le visiteur est-il prof ? (boutons « Nouvel exercice », « Mes exercices ») */
 export async function estProf(locals: App.Locals): Promise<boolean> {
 	if (!locals.user) return false;
-	const { data } = await locals.supabase
+	const { data, error: erreur } = await locals.supabase
 		.from('profiles')
 		.select('role')
 		.eq('id', locals.user.id)
 		.maybeSingle();
+	// Boutons de prof seulement : sans profil lisible, on les cache (journalisé, page servie)
+	if (erreur) logger.error('Rôle illisible :', erreur);
 	return data?.role === 'teacher';
 }
 

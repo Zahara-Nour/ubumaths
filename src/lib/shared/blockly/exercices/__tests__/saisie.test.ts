@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ValeurDeDepart } from '../configuration';
+
 import {
 	ecrireAffichages,
 	ecrireValeur,
@@ -49,12 +51,22 @@ describe('lireValeur — ce que le prof tape pour une valeur de départ', () => 
 });
 
 describe('ecrireValeur — la valeur réécrite pour le formulaire', () => {
-	it.each([4, -2.5, true, false, 'bonjour', '4', '', 'vrai', [1, 2.5, 'a', true], []] as const)(
-		'se relit à l’identique : %j',
-		(valeur) => {
-			expect(lireValeur(ecrireValeur(valeur))).toEqual({ ok: true, valeur });
-		}
-	);
+	const VALEURS: ValeurDeDepart[] = [
+		4,
+		-2.5,
+		true,
+		false,
+		'bonjour',
+		'4',
+		'',
+		'vrai',
+		[1, 2.5, 'a', true],
+		[]
+	];
+
+	it.each(VALEURS)('se relit à l’identique : %j', (valeur) => {
+		expect(lireValeur(ecrireValeur(valeur))).toEqual({ ok: true, valeur });
+	});
 
 	it('écrit les décimaux avec une virgule et les listes avec des points-virgules', () => {
 		expect(ecrireValeur([1, 2.5])).toBe('[1; 2,5]');

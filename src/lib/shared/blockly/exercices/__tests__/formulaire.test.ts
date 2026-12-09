@@ -97,7 +97,9 @@ describe('formulaireDepuisExercice', () => {
 	it('relit un exercice de l’API : le corps refait est le même', () => {
 		const lu = corpsDepuisFormulaire(rempli());
 		if (!lu.ok) throw new Error('formulaire invalide');
-		const f = formulaireDepuisExercice({ ...lu.corps, id: 'x' });
+		// Un exercice de l'API porte d'autres champs (id, dates) : le formulaire les ignore
+		const exercice = { ...lu.corps, id: 'x', created_at: '2026-12-09' };
+		const f = formulaireDepuisExercice(exercice);
 		expect(corpsDepuisFormulaire(f)).toEqual(lu);
 	});
 
