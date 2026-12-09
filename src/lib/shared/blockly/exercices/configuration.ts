@@ -59,7 +59,12 @@ export const NOMS_DES_BLOCS: Readonly<Record<string, string>> = {
 	tortue_gauche: 'tourner à gauche',
 	tortue_droite: 'tourner à droite',
 	tortue_lever_stylo: 'lever le stylo',
-	tortue_baisser_stylo: 'baisser le stylo'
+	tortue_baisser_stylo: 'baisser le stylo',
+	procedures_defnoreturn: 'définir une fonction',
+	procedures_defreturn: 'définir une fonction qui rend un résultat',
+	procedures_callnoreturn: 'appeler une fonction',
+	procedures_callreturn: 'résultat d’une fonction',
+	procedures_ifreturn: 'si … rendre'
 };
 
 /** Nom français d'un bloc ; son type s'il n'en a pas (jamais pour un bloc du moteur, testé). */
@@ -95,6 +100,8 @@ export const casSchema = z.object({
 export const exigencesSchema = z.object({
 	boucle: z.boolean(),
 	condition: z.boolean(),
+	/** Absente des exercices écrits avant les fonctions (2026-12-10) : faux. */
+	fonction: z.boolean().default(false),
 	blocsMax: z.number().int().min(1).max(BLOCS_MAX_EXIGENCE).nullable(),
 	blocsInterdits: z
 		.array(z.string().refine((type) => BLOCS_PROGRAMME.has(type), 'Bloc inconnu.'))

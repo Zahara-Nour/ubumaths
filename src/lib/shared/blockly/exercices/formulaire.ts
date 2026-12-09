@@ -79,6 +79,7 @@ export interface FormulaireExercice {
 	cas: CasSaisi[];
 	boucle: boolean;
 	condition: boolean;
+	fonction: boolean;
 	/** Vide : pas de limite. */
 	blocsMax: string;
 	blocsInterdits: string[];
@@ -118,6 +119,7 @@ export function formulaireVide(): FormulaireExercice {
 		cas: [casVide(1)],
 		boucle: false,
 		condition: false,
+		fonction: false,
 		blocsMax: '',
 		blocsInterdits: []
 	};
@@ -150,6 +152,7 @@ export function formulaireDepuisExercice(
 		})),
 		boucle: configuration.exigences.boucle,
 		condition: configuration.exigences.condition,
+		fonction: configuration.exigences.fonction === true,
 		blocsMax:
 			configuration.exigences.blocsMax === null ? '' : String(configuration.exigences.blocsMax),
 		blocsInterdits: [...configuration.exigences.blocsInterdits]
@@ -216,6 +219,7 @@ export function corpsDepuisFormulaire(f: FormulaireExercice): LectureFormulaire 
 		exigences: {
 			boucle: f.boucle,
 			condition: f.condition,
+			fonction: f.fonction,
 			blocsMax,
 			blocsInterdits: f.blocsInterdits
 		}

@@ -253,7 +253,13 @@ describe('exercices Blocs : routes', () => {
 			mode: 'solution',
 			casVisibles: [{ valeurs: { n: 4 } }],
 			casCaches: 1,
-			exigences: { boucle: false, condition: false, blocsMax: null, blocsInterdits: [] }
+			exigences: {
+				boucle: false,
+				condition: false,
+				fonction: false,
+				blocsMax: null,
+				blocsInterdits: []
+			}
 		});
 		expect(lu.texte).not.toContain(String(N_CACHE));
 		expect(lu.texte).not.toContain('MULTIPLY');

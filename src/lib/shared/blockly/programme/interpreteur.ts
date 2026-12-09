@@ -10,6 +10,11 @@
  * Listes numérotées à partir de 1, partagées comme en Python (ajouter à une liste la change pour
  * toutes les variables qui la désignent).
  *
+ * Fonctions (journal `blockly-suites`, phase 0 validée le 2026-12-10) : blocs de Blockly
+ * « pour … » et « pour … rendre », retrouvés par leur nom sans tenir compte des majuscules (comme
+ * Blockly). Les paramètres ne vivent que dans l'appel : la variable du même nom retrouve ensuite
+ * sa valeur. Les autres variables sont communes à tout le programme (comme Scratch).
+ *
  * Sans dépendance à Blockly : s'exécute aussi bien dans le navigateur que sous Node (correction).
  */
 
@@ -45,7 +50,12 @@ export type ErreurProgramme =
 	| { type: 'hors-liste'; rang: number; longueur: number; blocId: string }
 	| { type: 'pas-nul'; blocId: string }
 	| { type: 'liste-trop-grande'; blocId: string }
-	| { type: 'texte-trop-long'; blocId: string };
+	| { type: 'texte-trop-long'; blocId: string }
+	| { type: 'trop-d-appels' }
+	| { type: 'fonction-inconnue'; nom: string; blocId: string }
+	| { type: 'parametre-sans-valeur'; parametre: string; fonction: string; blocId: string }
+	| { type: 'rendre-hors-fonction'; blocId: string }
+	| { type: 'fonction-sans-resultat'; nom: string; blocId: string };
 
 interface Execution {
 	/** Lignes de la console, dans l'ordre (au plus `SORTIES_MAX`). */
@@ -104,6 +114,12 @@ export const LONGUEUR_TEXTE_MAX = 10_000;
 /** Variables différentes au plus dans un programme. */
 export const VARIABLES_MAX_PROGRAMME = 50;
 
+/**
+ * Appels de fonction imbriqués au plus (une fonction qui s'appelle elle-même) : au-delà, la pile
+ * d'appels de JavaScript s'épuiserait (chaque appel imbrique plusieurs évaluations).
+ */
+export const APPELS_IMBRIQUES_MAX = 200;
+
 /** Chiffres significatifs affichés : 0,1 + 0,2 s'écrit 0,3. */
 const CHIFFRES_AFFICHES = 12;
 
@@ -129,7 +145,15 @@ const INSTRUCTIONS: ReadonlySet<string> = new Set([
 	'controls_whileUntil',
 	'controls_for',
 	'liste_ajouter',
+	'procedures_callnoreturn',
+	'procedures_ifreturn',
 	...INSTRUCTIONS_TORTUE
+]);
+
+/** Définitions de fonction : toujours en tête de pile, jamais exécutées à leur place. */
+const DEFINITIONS: ReadonlySet<string> = new Set([
+	'procedures_defnoreturn',
+	'procedures_defreturn'
 ]);
 
 /** Blocs valeurs (une pile qui commence par l'un d'eux ne fait rien : ignorée). */
@@ -148,14 +172,19 @@ export const VALEURS: ReadonlySet<string> = new Set([
 	'text_length',
 	'lists_create_with',
 	'lists_length',
-	'liste_element'
+	'liste_element',
+	'procedures_callreturn'
 ]);
 
 /** Tous les blocs que le moteur sait exécuter : la boîte à outils n'en propose pas d'autre. */
-export const BLOCS_PROGRAMME: ReadonlySet<string> = new Set([...INSTRUCTIONS, ...VALEURS]);
+export const BLOCS_PROGRAMME: ReadonlySet<string> = new Set([
+	...INSTRUCTIONS,
+	...VALEURS,
+	...DEFINITIONS
+]);
 
-/** Entrées qui portent des instructions : DO, DO0, DO1…, ELSE. */
-const ENTREE_INSTRUCTIONS = /^(?:DO\d*|ELSE)$/;
+/** Entrées qui portent des instructions : DO, DO0, DO1…, ELSE, STACK (corps d'une fonction). */
+const ENTREE_INSTRUCTIONS = /^(?:DO\d*|ELSE|STACK)$/;
 
 const OPERATIONS = ['ADD', 'MINUS', 'MULTIPLY', 'DIVIDE', 'POWER'] as const;
 
@@ -276,6 +305,16 @@ export function messageErreurProgramme(erreur: ErreurProgramme): string {
 			return `Une liste a ${TAILLE_LISTE_MAX.toLocaleString('fr-FR')} éléments au plus.`;
 		case 'texte-trop-long':
 			return `Un texte a ${LONGUEUR_TEXTE_MAX.toLocaleString('fr-FR')} caractères au plus.`;
+		case 'trop-d-appels':
+			return 'Trop d’appels imbriqués : le programme a été arrêté.';
+		case 'fonction-inconnue':
+			return `La fonction « ${erreur.nom} » n’existe pas (ou son bloc est désactivé).`;
+		case 'parametre-sans-valeur':
+			return `Il manque la valeur du paramètre « ${erreur.parametre} » dans cet appel de « ${erreur.fonction} ».`;
+		case 'rendre-hors-fonction':
+			return 'Le bloc « si … rendre » ne s’utilise que dans une fonction.';
+		case 'fonction-sans-resultat':
+			return `La fonction « ${erreur.nom} » ne rend pas de résultat : elle ne peut pas servir de valeur.`;
 	}
 }
 
@@ -299,6 +338,51 @@ class Arret extends Error {
 	}
 }
 
+/** « si … rendre » : sortie de la fonction en cours, avec son résultat éventuel. */
+class Retour extends Error {
+	constructor(readonly valeur: Valeur | undefined) {
+		super('retour');
+	}
+}
+
+interface Parametre {
+	nom: string;
+	/** Identifiant de la variable Blockly du paramètre. */
+	id: string;
+}
+
+/** Nom d'une fonction (champ NAME d'une définition) ; illisible s'il manque. */
+function nomDeDefinition(definition: BlocLu): string {
+	const nom = definition.champs.NAME;
+	if (typeof nom !== 'string' || nom === '') throw new ProgrammeIllisible();
+	return nom;
+}
+
+/** Nom de la fonction appelée (`extraState.name` d'un appel) ; illisible s'il manque. */
+function nomAppele(appel: BlocLu): string {
+	const extra = appel.extra;
+	if (typeof extra !== 'object' || extra === null) throw new ProgrammeIllisible();
+	const nom: unknown = (extra as Record<string, unknown>).name;
+	if (typeof nom !== 'string' || nom === '') throw new ProgrammeIllisible();
+	return nom;
+}
+
+/** Paramètres d'une définition (`extraState.params`) ; illisible si l'un est mal formé. */
+function parametresDe(definition: BlocLu): Parametre[] {
+	const extra = definition.extra;
+	if (extra === undefined || extra === null) return [];
+	if (typeof extra !== 'object') throw new ProgrammeIllisible();
+	const brut: unknown = (extra as Record<string, unknown>).params;
+	if (brut === undefined) return [];
+	if (!Array.isArray(brut)) throw new ProgrammeIllisible();
+	return brut.map((p: unknown) => {
+		if (typeof p !== 'object' || p === null) throw new ProgrammeIllisible();
+		const { name, id } = p as Record<string, unknown>;
+		if (typeof name !== 'string' || typeof id !== 'string') throw new ProgrammeIllisible();
+		return { nom: name, id };
+	});
+}
+
 /** Premier bloc inconnu (ou à une place qui n'est pas la sienne) d'une pile, désactivés compris. */
 function premierBlocInconnu(bloc: BlocLu | undefined, attendu: SorteDeBloc): BlocLu | null {
 	for (let courant = bloc; courant; courant = courant.suivant) {
@@ -313,6 +397,16 @@ function premierBlocInconnu(bloc: BlocLu | undefined, attendu: SorteDeBloc): Blo
 		}
 		// Une valeur n'a pas de suivant
 		if (attendu === 'valeur') return null;
+	}
+	return null;
+}
+
+/** Premier bloc inconnu d'une définition de fonction : corps (STACK) et résultat (RETURN). */
+function premierInconnuDeDefinition(definition: BlocLu): BlocLu | null {
+	for (const [nom, entree] of Object.entries(definition.entrees)) {
+		if (nom !== 'STACK' && nom !== 'RETURN') return definition;
+		const inconnu = premierBlocInconnu(entree, nom === 'STACK' ? 'instruction' : 'valeur');
+		if (inconnu) return inconnu;
 	}
 	return null;
 }
@@ -369,11 +463,15 @@ export function executerProgramme(
 	// Lecture et vérification, avant toute exécution
 	let piles: BlocLu[];
 	let noms: Map<string, string>;
+	/** Définitions actives, par nom en minuscules. */
+	const definitions = new Map<string, BlocLu>();
 	try {
 		piles = lirePiles(etat, VALEURS);
 		noms = nomsDesVariables(etat);
 		for (const pile of piles) {
-			const inconnu = premierBlocInconnu(pile, 'instruction');
+			const inconnu = DEFINITIONS.has(pile.type)
+				? premierInconnuDeDefinition(pile)
+				: premierBlocInconnu(pile, 'instruction');
 			if (inconnu) {
 				return rendu({ type: 'bloc-inconnu', typeBloc: inconnu.type, blocId: inconnu.id });
 			}
@@ -389,6 +487,16 @@ export function executerProgramme(
 			}
 		}
 		if (vues.size > VARIABLES_MAX_PROGRAMME) return rendu({ type: 'trop-de-variables' });
+		for (const pile of piles) {
+			if (!DEFINITIONS.has(pile.type)) continue;
+			// Lus même désactivés : une forme fausse reste illisible
+			const cle = nomDeDefinition(pile).toLowerCase();
+			parametresDe(pile);
+			if (!pile.actif) continue;
+			// Blockly n'en laisse pas deux du même nom
+			if (definitions.has(cle)) throw new ProgrammeIllisible();
+			definitions.set(cle, pile);
+		}
 	} catch {
 		return rendu({ type: 'programme-illisible' });
 	}
@@ -415,6 +523,66 @@ export function executerProgramme(
 			return champ.id;
 		}
 		throw new ProgrammeIllisible();
+	}
+
+	/** Définitions des appels en cours, de la plus ancienne à la plus récente. */
+	const appelsEnCours: BlocLu[] = [];
+
+	/**
+	 * Exécute la fonction appelée par `appel` ; rend son résultat (`undefined` pour une fonction
+	 * sans résultat). Les arguments sont calculés avant l'appel, avec les valeurs de l'appelant ;
+	 * les paramètres retrouvent ensuite leur valeur d'avant (ou aucune).
+	 */
+	function appeler(appel: BlocLu): Valeur | undefined {
+		const nom = nomAppele(appel);
+		const definition = definitions.get(nom.toLowerCase());
+		if (!definition) throw new Arret({ type: 'fonction-inconnue', nom, blocId: appel.id });
+		const parametres = parametresDe(definition);
+		const valeurs = parametres.map((parametre, k) => {
+			const entree = appel.entrees[`ARG${k}`];
+			if (!entree) {
+				throw new Arret({
+					type: 'parametre-sans-valeur',
+					parametre: parametre.nom,
+					fonction: nomDeDefinition(definition),
+					blocId: appel.id
+				});
+			}
+			return evaluer(entree);
+		});
+		if (appelsEnCours.length >= APPELS_IMBRIQUES_MAX) throw new Arret({ type: 'trop-d-appels' });
+
+		const avant = parametres.map((parametre) => variables.get(parametre.id));
+		parametres.forEach((parametre, k) => variables.set(parametre.id, valeurs[k]));
+		appelsEnCours.push(definition);
+		try {
+			try {
+				executerPile(definition.entrees.STACK);
+			} catch (sortie) {
+				if (sortie instanceof Retour) return sortie.valeur;
+				throw sortie;
+			}
+			return definition.type === 'procedures_defreturn'
+				? valeurDe(definition, 'RETURN')
+				: undefined;
+		} finally {
+			appelsEnCours.pop();
+			parametres.forEach((parametre, k) => {
+				const valeur = avant[k];
+				if (valeur === undefined) variables.delete(parametre.id);
+				else variables.set(parametre.id, valeur);
+			});
+		}
+	}
+
+	/** « si … rendre » : sort de la fonction en cours si la condition est vraie. */
+	function siRendre(bloc: BlocLu): void {
+		const definition = appelsEnCours.at(-1);
+		if (!definition) throw new Arret({ type: 'rendre-hors-fonction', blocId: bloc.id });
+		if (!conditionDe(bloc, 'CONDITION')) return;
+		throw new Retour(
+			definition.type === 'procedures_defreturn' ? valeurDe(bloc, 'VALUE') : undefined
+		);
 	}
 
 	function compterUnPas(): void {
@@ -609,6 +777,17 @@ export function executerProgramme(
 				}
 				return liste[rang - 1];
 			}
+			case 'procedures_callreturn': {
+				const resultat = appeler(bloc);
+				if (resultat === undefined) {
+					throw new Arret({
+						type: 'fonction-sans-resultat',
+						nom: nomAppele(bloc),
+						blocId: bloc.id
+					});
+				}
+				return resultat;
+			}
 		}
 		throw new ProgrammeIllisible();
 	}
@@ -765,6 +944,12 @@ export function executerProgramme(
 					liste.push(element);
 					break;
 				}
+				case 'procedures_callnoreturn':
+					appeler(courant);
+					break;
+				case 'procedures_ifreturn':
+					siRendre(courant);
+					break;
 				default:
 					if (!INSTRUCTIONS_TORTUE.has(courant.type)) throw new ProgrammeIllisible();
 					instructionTortue(courant);
@@ -773,7 +958,7 @@ export function executerProgramme(
 	}
 
 	try {
-		for (const pile of piles) executerPile(pile);
+		for (const pile of piles) if (!DEFINITIONS.has(pile.type)) executerPile(pile);
 	} catch (erreur) {
 		if (erreur instanceof Arret) return rendu(erreur.erreur);
 		// ProgrammeIllisible, ou une pile d'appels épuisée par une imbrication extrême
