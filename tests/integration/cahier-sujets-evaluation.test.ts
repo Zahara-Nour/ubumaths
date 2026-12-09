@@ -25,6 +25,8 @@ import {
 import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
+import { createJournalEntry, updateJournalEntry } from '#lib/server/journal.ts';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -294,6 +296,50 @@ describe('sujets d’évaluation du cahier de texte', () => {
 		it('visiteur sans compte : hidden_assessment_worksheets refusée', async () => {
 			const { error } = await rpc(anon())('hidden_assessment_worksheets', { p_ids: [sujet] });
 			expect(error).not.toBeNull();
+		});
+
+		it('pages de l’élève : le masque retire le sujet, garde la fiche ordinaire', async () => {
+			const client = await createAuthenticatedClient(student.email);
+			const content = `${evaluation(sujet, 'Sujet A')}\n\n[[worksheet:${ordinaire}|Fiche ordinaire]]`;
+			const hide = await assessmentMaskFor(client, [content]);
+			const masked = hide(content);
+			expect(masked).not.toContain(sujet);
+			expect(masked).not.toContain('Sujet A');
+			expect(masked).toContain(`[[worksheet:${ordinaire}|Fiche ordinaire]]`);
+		});
+	});
+
+	describe('enregistrement par le professeur', () => {
+		it('création puis modification : les sujets suivent le texte', async () => {
+			const prof = (await createAuthenticatedClient(
+				(await service.from('profiles').select('email').eq('id', teacherId).single()).data!
+					.email as string
+			)) as unknown as SupabaseClient<Database>;
+
+			const { data: created, error } = await createJournalEntry(prof, teacherId, {
+				classId: classC,
+				entryDate: dayOffset(40),
+				isPublished: false,
+				lessonContent: `${evaluation(ordinaire, 'Fiche ordinaire')}\n\nVoir [[worksheet:${sujet}|hors encadré]]`
+			});
+			expect(error).toBeNull();
+			const read = async () =>
+				(
+					await service
+						.from('class_journal_entries')
+						.select('assessment_worksheet_ids')
+						.eq('id', created!.id)
+						.single()
+				).data?.assessment_worksheet_ids;
+			expect(await read()).toEqual([ordinaire]);
+
+			const { error: updateError } = await updateJournalEntry(prof, created!.id, teacherId, {
+				lessonContent: 'Plus de sujet.'
+			});
+			expect(updateError).toBeNull();
+			expect(await read()).toEqual([]);
+
+			await service.from('class_journal_entries').delete().eq('id', created!.id);
 		});
 	});
 

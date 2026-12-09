@@ -16,6 +16,12 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { contentForReader } from '#lib/resources/references.ts';
+import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
+import {
+	assessmentWorksheetIds,
+	MAX_ASSESSMENT_WORKSHEETS,
+	TooManyAssessmentWorksheetsError
+} from '#lib/resources/assessment-subjects.ts';
 import type { Database, TablesUpdate } from '#lib/types/database.ts';
 import type {
 	ClassJournalEntry,
@@ -77,6 +83,17 @@ function convertJournalEntry(db: DbClassJournalEntry): ClassJournalEntry {
 // ============================================================================
 
 /**
+ * Sujets d'évaluation du texte d'une séance, écrits dans le MÊME enregistrement
+ * que le texte : les deux ne peuvent pas diverger (un sujet absent de la liste
+ * serait montré avant l'évaluation). Au-delà de la borne : refusé, jamais tronqué.
+ */
+function assessmentIdsOf(lessonContent: string | null | undefined): string[] {
+	const ids = assessmentWorksheetIds(lessonContent);
+	if (ids.length > MAX_ASSESSMENT_WORKSHEETS) throw new TooManyAssessmentWorksheetsError();
+	return ids;
+}
+
+/**
  * Create a new journal entry
  *
  * @param supabase - Supabase client
@@ -105,6 +122,13 @@ export async function createJournalEntry(
 		};
 	}
 
+	let assessmentIds: string[];
+	try {
+		assessmentIds = assessmentIdsOf(input.lessonContent);
+	} catch (e) {
+		return { data: null, error: e as Error };
+	}
+
 	// Create the entry
 	const { data: entry, error } = await supabase
 		.from('class_journal_entries')
@@ -112,6 +136,7 @@ export async function createJournalEntry(
 			class_id: input.classId,
 			entry_date: input.entryDate,
 			lesson_content: input.lessonContent ?? null,
+			assessment_worksheet_ids: assessmentIds,
 			is_published: input.isPublished ?? false
 		})
 		.select()
@@ -151,7 +176,14 @@ export async function updateJournalEntry(
 	const updateData: TablesUpdate<'class_journal_entries'> = {};
 
 	if (input.entryDate !== undefined) updateData.entry_date = input.entryDate;
-	if (input.lessonContent !== undefined) updateData.lesson_content = input.lessonContent;
+	if (input.lessonContent !== undefined) {
+		updateData.lesson_content = input.lessonContent;
+		try {
+			updateData.assessment_worksheet_ids = assessmentIdsOf(input.lessonContent);
+		} catch (e) {
+			return { data: null, error: e as Error };
+		}
+	}
 	if (input.isPublished !== undefined) updateData.is_published = input.isPublished;
 
 	// Update (RLS scopes access to teacher/admin; mono-teacher: entries have no per-teacher owner)
@@ -551,10 +583,14 @@ export async function getUpcomingHomework(
 	const joursRestants = (due: string) =>
 		Math.round((Date.parse(`${due}T00:00:00Z`) - todayUtc) / 86_400_000);
 
-	// Pastilles de points retirées avant l'envoi ; un travail fait seulement de
-	// pastilles n'a rien à montrer à l'élève.
+	// Pastilles de points et sujets d'évaluation encore cachés retirés avant
+	// l'envoi ; un travail fait seulement de pastilles n'a rien à montrer.
+	const hide = await assessmentMaskFor(
+		supabase,
+		(rows ?? []).map((row) => row.content)
+	);
 	const homework: UpcomingHomework[] = (rows ?? []).flatMap((row) => {
-		const content = contentForReader(row.content);
+		const content = contentForReader(row.content, hide);
 		if (content === null) return [];
 		return [
 			{

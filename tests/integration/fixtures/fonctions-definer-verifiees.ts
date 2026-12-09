@@ -822,6 +822,16 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification: 'jeton du cahier de textes + fiche citée par une séance',
 		anon: true
 	},
+	'get_assessment_worksheet_for_student(p_worksheet_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() membre actif d’une classe active dont une séance publiée et passée cite la fiche, ET sujet d’évaluation dont l’heure est passée (cahier de texte PR 5)'
+	},
+	'hidden_assessment_worksheets(p_ids uuid[])': {
+		categorie: 'non-personnel',
+		justification:
+			'auth.uid() non NULL ; parmi les identifiants DONNÉS (500 au plus), ceux encore cachés — aucune donnée de compte (cahier de texte PR 5)'
+	},
 	'get_series_items_for_launch(p_series_id uuid)': {
 		categorie: 'non-personnel',
 		justification:
