@@ -109,6 +109,9 @@ on:
       - 'src/lib/shared/blockly/calcul/**'
       - 'src/lib/shared/blockly/lecture.ts'
       - 'src/lib/shared/blockly/nombres.ts'
+      - 'src/lib/shared/blockly/exercices/**'
+      - 'src/lib/shared/blockly/programme/**'
+      - 'src/routes/api/blockly-exercises/**'
       - 'src/lib/seo/site.ts'
       - 'src/lib/utils/**'
       # src/lib : fichiers atteints ponctuellement

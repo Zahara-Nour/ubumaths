@@ -65,10 +65,12 @@ export const COPIE: readonly string[] = [
 	'chapter_exercises',
 	'chapter_checklist_items',
 	'coursework_categories',
-	// Python, géométrie, tableaux, devinettes
+	// Python, Blocs, géométrie, tableaux, devinettes
 	'python_exercises',
 	'python_notebooks',
 	'python_files',
+	'blockly_exercises',
+	'blockly_exercise_solutions',
 	'constructions',
 	'construction_demo_scripts',
 	'geometry_figures',

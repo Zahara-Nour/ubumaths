@@ -42,6 +42,8 @@ export interface VerdictCas {
 	attendu?: string[];
 	/** Cas visible : ce que le programme de l'élève a affiché. */
 	obtenu?: string[];
+	/** `attendu` ou `obtenu` coupés pour l'affichage (`LIGNES_MONTREES_MAX`, `CARACTERES_LIGNE_MONTREE_MAX`). */
+	affichagesCoupes?: boolean;
 	/** Le dessin de l'élève n'est pas celui de la solution. */
 	dessinDifferent?: boolean;
 	/** Erreur du programme de l'élève pendant ce cas. */
@@ -106,6 +108,14 @@ const OMBRES_SIMPLES: ReadonlySet<string> = new Set(['math_number', 'text']);
  * requête anonyme ne coûte pas 20 × 200 000 pas de chaque côté (revue de la PR 2a).
  */
 export const BUDGET_DE_PAS = 5 * LIMITE_PAS_PROGRAMME;
+
+/**
+ * Ce que le verdict MONTRE d'une console (attendu, obtenu), par cas visible : la comparaison
+ * porte sur tout, mais une réponse de « Vérifier » (ouvert sans compte) reste petite
+ * (revue de sécurité de la PR 2b : 184 Mo pour 20 cas visibles sans cette coupe).
+ */
+export const LIGNES_MONTREES_MAX = 50;
+export const CARACTERES_LIGNE_MONTREE_MAX = 200;
 
 export const MESSAGE_FIGES =
 	'Tu as modifié des blocs donnés par l’exercice (ils sont fixes) : utilise « Recommencer » pour les retrouver.';
@@ -335,6 +345,32 @@ function memesConsoles(attendu: readonly string[], obtenu: ResultatProgramme): b
 	return !obtenu.sortiesTronquees && memesAffichages(attendu, obtenu.sorties);
 }
 
+/** Les lignes à montrer, et si quelque chose a été coupé. */
+function aMontrer(lignes: readonly string[]): { lignes: string[]; coupe: boolean } {
+	let coupe = lignes.length > LIGNES_MONTREES_MAX;
+	const montrees = lignes.slice(0, LIGNES_MONTREES_MAX).map((ligne) => {
+		if (ligne.length <= CARACTERES_LIGNE_MONTREE_MAX) return ligne;
+		coupe = true;
+		return ligne.slice(0, CARACTERES_LIGNE_MONTREE_MAX) + '…';
+	});
+	return { lignes: montrees, coupe };
+}
+
+/** `attendu` / `obtenu` coupés pour le verdict d'un cas visible. */
+function consolesMontrees(consoles: { attendu?: readonly string[]; obtenu?: readonly string[] }): {
+	attendu?: string[];
+	obtenu?: string[];
+	affichagesCoupes?: boolean;
+} {
+	const attendu = consoles.attendu && aMontrer(consoles.attendu);
+	const obtenu = consoles.obtenu && aMontrer(consoles.obtenu);
+	return {
+		...(attendu && { attendu: attendu.lignes }),
+		...(obtenu && { obtenu: obtenu.lignes }),
+		...((attendu?.coupe || obtenu?.coupe) && { affichagesCoupes: true })
+	};
+}
+
 /** Verdict d'un cas, sans rien de caché. */
 function verdictDuCas(
 	configuration: ConfigurationExercice,
@@ -346,7 +382,7 @@ function verdictDuCas(
 ): VerdictCas {
 	const visible: Omit<VerdictCas, 'reussi' | 'cache'> = cas.cache
 		? {}
-		: { valeurs: cas.valeurs, obtenu: eleve.sorties };
+		: { valeurs: cas.valeurs, ...consolesMontrees({ obtenu: eleve.sorties }) };
 
 	if (!eleve.ok) {
 		const blocId = 'blocId' in eleve.erreur ? eleve.erreur.blocId : undefined;
@@ -365,7 +401,7 @@ function verdictDuCas(
 			reussi: memesConsoles(attendu, eleve),
 			cache: cas.cache,
 			...visible,
-			...(cas.cache ? {} : { attendu })
+			...(cas.cache ? {} : consolesMontrees({ attendu, obtenu: eleve.sorties }))
 		};
 	}
 
@@ -382,7 +418,7 @@ function verdictDuCas(
 		reussi: memesSorties && memeDessin,
 		cache: cas.cache,
 		...visible,
-		...(cas.cache ? {} : { attendu: reference.sorties }),
+		...(cas.cache ? {} : consolesMontrees({ attendu: reference.sorties, obtenu: eleve.sorties })),
 		...(memeDessin ? {} : { dessinDifferent: true })
 	};
 }

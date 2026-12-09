@@ -85,6 +85,11 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'lib/server/descente/combat.ts',
 	// Question d'âge en 2nde : la base refuse à l'élève l'écriture de sa réponse
 	'/api/student/age-declaration',
+	// Exercices Blocs : solution et cas cachés (auteur seul en base) lus pour vérifier ou pour
+	// les cas visibles, APRÈS la lecture de l'exercice sous la RLS de la personne ; un cas
+	// caché ne sort jamais (`configurationPublique`, `verifierExercice`)
+	'/api/blockly-exercises/[id]/+server',
+	'/api/blockly-exercises/[id]/verifier/+server',
 	// GDPR account deletion (requires auth.admin.deleteUser)
 	'/api/account/delete',
 	// Export RGPD : jour du dernier passage (table sans policy), filtré sur l'identité de la session

@@ -20,6 +20,7 @@
 	import {
 		executerProgramme,
 		messageErreurProgramme,
+		CARACTERES_SORTIES_MAX,
 		SORTIES_MAX,
 		type ResultatProgramme
 	} from '#lib/shared/blockly/programme/interpreteur.ts';
@@ -328,7 +329,8 @@
 						</ol>
 						{#if resultat.sortiesTronquees}
 							<p class="mt-1 text-muted-foreground">
-								… affichage arrêté après {SORTIES_MAX.toLocaleString('fr-FR')} lignes.
+								… affichage arrêté : la console est pleine ({SORTIES_MAX.toLocaleString('fr-FR')} lignes
+								ou {CARACTERES_SORTIES_MAX.toLocaleString('fr-FR')} caractères au plus).
 							</p>
 						{/if}
 					{:else}

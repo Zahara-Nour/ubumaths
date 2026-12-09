@@ -50,7 +50,7 @@ export type ErreurProgramme =
 interface Execution {
 	/** Lignes de la console, dans l'ordre (au plus `SORTIES_MAX`). */
 	sorties: string[];
-	/** Des affichages ont été perdus au-delà de `SORTIES_MAX`. */
+	/** Des affichages ont été perdus au-delà de `SORTIES_MAX` lignes ou de `CARACTERES_SORTIES_MAX`. */
 	sortiesTronquees: boolean;
 	/** Le programme contient une instruction de la tortue (active) : la zone de dessin s'affiche. */
 	utiliseTortue: boolean;
@@ -88,6 +88,12 @@ export const LIMITE_PAS_PROGRAMME = 200_000;
 
 /** Lignes de console gardées au plus. */
 export const SORTIES_MAX = 1_000;
+
+/**
+ * Caractères de console gardés au plus, toutes lignes comprises : 1 000 lignes de 10 000
+ * caractères pèseraient 10 Mo par lancement (et par cas, dans « Vérifier », ouvert sans compte).
+ */
+export const CARACTERES_SORTIES_MAX = 100_000;
 
 /** Éléments d'une liste au plus. */
 export const TAILLE_LISTE_MAX = 10_000;
@@ -347,6 +353,7 @@ export function executerProgramme(
 	const limitePas = options.limitePas ?? LIMITE_PAS_PROGRAMME;
 
 	const sorties: string[] = [];
+	let caracteresAffiches = 0;
 	let sortiesTronquees = false;
 	let utiliseTortue = false;
 	const tortue: EtatTortue = { x: 0, y: 0, cap: 0, styloBaisse: true };
@@ -607,11 +614,17 @@ export function executerProgramme(
 	}
 
 	function afficher(valeur: Valeur): void {
-		if (sorties.length >= SORTIES_MAX) {
+		if (sortiesTronquees || sorties.length >= SORTIES_MAX) {
 			sortiesTronquees = true;
 			return;
 		}
-		sorties.push(ecrireValeur(valeur, compterUnPas));
+		const ligne = ecrireValeur(valeur, compterUnPas);
+		if (caracteresAffiches + ligne.length > CARACTERES_SORTIES_MAX) {
+			sortiesTronquees = true;
+			return;
+		}
+		caracteresAffiches += ligne.length;
+		sorties.push(ligne);
 	}
 
 	function deplacer(distance: number): void {

@@ -3,7 +3,7 @@ couvre:
   - 'supabase/migrations/**'
   - src/lib/types/database-helpers.ts
   - src/lib/server/exercise-versions.ts
-verifie: 2026-12-08
+verifie: 2026-12-09
 ---
 
 # Base de données — ce que la liste des tables ne dit pas
@@ -84,7 +84,7 @@ les `question_templates` publiés (réponses comprises : `/automaths` génère d
 `source_types` (contenu public des programmes, ADR 0020) et le rangement des exercices lisibles
 (`exercise_classifications`) ; les liens `question_template_points` des modèles **publiés** (recherche
 du catalogue Automaths, `20261118204254` ; brouillons exclus, garde
-`tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises` ;
+`tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises`, `blockly_exercises` ;
 les versions (`exercise_versions`) des exercices publics ; les entrées
 visibles du dictionnaire (`dictionary_entries`, glossaire public) ; les tables de référence du démineur
 (`minesweeper_achievements`, `minesweeper_reference_times`, `minesweeper_tournament_3bv_reference`) ;
@@ -805,6 +805,29 @@ ou modèle (policies RESTRICTIVE `python_notebooks_public_par_le_prof_*`, `is_te
 Code : `src/routes/api/python-exercises`, `src/routes/api/python-notebooks`, `src/routes/(protected)/python-notebook`.
 
 _Vérifié le 2026-12-08._
+
+### Blocs (exercices de programmation)
+
+Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Détail :
+[blockly.md](blockly.md#exercices-blocs).
+
+- `blockly_exercises` : titre, consigne, niveau (`ecole`, `college`, `lycee`), programme de départ
+  (`starter`, état Blockly, blocs figés compris). **Public** : lisible par tous, `anon` compris ;
+  sinon l'auteur seul. Seul un prof crée, modifie, supprime, et seulement ce qui est à lui.
+- `blockly_exercise_solutions` (1-1, `ON DELETE CASCADE`) : solution et configuration (cas cachés
+  compris, affichages attendus, exigences) : **l'auteur seul**, ni l'élève, ni `anon`, ni l'admin
+  (décision de David, 2026-12-09). Le serveur la lit par le client service pour « Vérifier » et
+  pour les cas visibles, seulement pour un exercice déjà lu sous la RLS de la personne ; à
+  l'inverse de `python_exercises.solution_code`, lisible en base pour un exercice public.
+- `save_blockly_exercise` (SECURITY INVOKER) : écrit l'exercice et sa solution dans une seule
+  transaction, sous la RLS de l'appelant (création si `p_id` absent ; `P0002` si l'exercice
+  n'est pas à lui) ; `EXECUTE` refusé à `anon`.
+
+Gardes : `tests/integration/blocs-exercices-rls.test.ts` (tables),
+`tests/integration/blocs-exercices-routes.test.ts` (routes, aucun cas caché ne sort). Code :
+`src/lib/server/blockly-exercises.ts`, `src/routes/api/blockly-exercises`.
+
+_Vérifié le 2026-12-09._
 
 ### Messagerie, notifications, modération
 

@@ -137,6 +137,7 @@ export const DOMAINS: Domain[] = [
 	{ title: 'Dictionnaire (mots mathématiques)', match: ['dictionary_'] },
 	{ title: 'Révisions (SRS)', match: ['srs_'] },
 	{ title: 'Python', match: ['python_'] },
+	{ title: 'Blocs (exercices de programmation)', match: ['blockly_'] },
 	{
 		title: 'Messagerie, notifications, modération',
 		match: ['message', 'private_messages', 'conversation', 'moderation_logs', 'notification']

@@ -5,6 +5,7 @@ import {
 	LIMITE_PAS_PROGRAMME,
 	LONGUEUR_TEXTE_MAX,
 	messageErreurProgramme,
+	CARACTERES_SORTIES_MAX,
 	SORTIES_MAX,
 	TAILLE_LISTE_MAX,
 	type ResultatProgramme
@@ -408,6 +409,21 @@ describe('executerProgramme — limites', () => {
 		expect(r.ok).toBe(true);
 		expect(sorties(r)).toHaveLength(SORTIES_MAX);
 		expect(r.sortiesTronquees).toBe(true);
+	});
+
+	it('console bornée en caractères : de longues lignes s’arrêtent avant 1 000 lignes', () => {
+		// 1 000 lignes de 1 000 caractères = 1 000 000 caractères : bien au-delà du plafond
+		const r = executerProgramme(
+			programme(
+				mettre('vx', texte('x'.repeat(1_000))),
+				repeter(nombre(SORTIES_MAX), [afficher(lire('vx'))])
+			)
+		);
+		expect(r.ok).toBe(true);
+		expect(r.sortiesTronquees).toBe(true);
+		const total = sorties(r).reduce((somme, ligne) => somme + ligne.length, 0);
+		expect(total).toBeLessThanOrEqual(CARACTERES_SORTIES_MAX);
+		expect(sorties(r).length).toBeLessThan(SORTIES_MAX);
 	});
 
 	it('liste trop grande : refusée', () => {
