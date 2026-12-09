@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 2b en cours._
+_Mis à jour le 2026-12-09, après #3810._
 
-- **État** : étape 2 ; 2a mergée (#3808) ; 2b (base + API) codée sur `feat/blockly-exercices-base`, revues faites et corrigées, tests verts (intégration 30) · **Prochaine action** : PR, CI, merge, `db:migrate` au merge si les 4 conditions sont réunies ; puis 2c (pages) · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; un seul compte prof possible dans les tests (l'admin sert de « deuxième compte ») ; tout bloc de la boîte à outils dans `BLOCS_PROGRAMME` et `NOMS_DES_BLOCS` ; imports `#lib` avec extension (`.ts`) · **Worktree / branche** : `ubumaths-wt-blockly-exercices-base` · `feat/blockly-exercices-base`
+- **État** : étape 2 ; 2a (#3808) et 2b (#3810 : tables, fonction `save_blockly_exercise`, API) mergées ; **migration `20261209152903` appliquée en prod** (policies et droits relus après coup) ; code de 2b PAS en prod (pas de `deploy:prod`) · **Prochaine action** : PR 2c dans un worktree neuf (`ubumaths-wt-blockly-exercices-pages`) : formulaire du prof (blocs figés, cas, exigences, « Essayer »), page de l'exercice (Lancer avec les valeurs d'un cas visible, Vérifier, Recommencer, programme gardé par exercice), liste des exercices publics, entrée de menu · **En attente de David** : 4 choix faits sans lui en 2b (§ 9) — admin exclu des solutions et de l'écriture ; niveau `ecole`/`college`/`lycee` ; console « pleine » à 100 000 caractères sur la page « Blocs » ; cas cachés devinables par essais (limite assumée) · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` (seul le build le voit) ; table neuve → la classer dans `scripts/db-seed-riche/regles.ts` et le filtre `paths` de `nightly-integration.yml` ; un seul compte prof dans les tests d'intégration ; imports `#lib` avec `.ts` · **Worktree / branche** : aucun
 
 ---
 
@@ -266,3 +266,8 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
     du total → liste vide.
 - Limite assumée (doc `blockly.md`) : « Vérifier » dit si chaque cas caché est réussi, donc une
   valeur cachée peut se deviner par essais ; à freiner par exercice à l'étape 3 si besoin.
+- CI : deux rouges corrigés après l'ouverture — `export const` dans une route (refusé par le build
+  de SvelteKit) ; tables neuves à classer dans le seed riche (`COPIE`, comme `python_exercises`).
+- Mergée le 2026-12-09 (#3810) ; `db:migrate` fait le jour même (seule migration en attente),
+  policies et droits relus en prod (anon : lecture de `blockly_exercises` seulement ; fonction
+  SECURITY INVOKER, refusée à anon).
