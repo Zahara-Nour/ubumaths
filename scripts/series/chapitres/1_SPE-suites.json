@@ -540,18 +540,6 @@
 					"delay": 0
 				},
 				{
-					"modele": "Valeur renvoyée par une fonction Python qui calcule un terme",
-					"templateId": "31a77ba9-520c-4f35-82b3-066492b512c1",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Calculer une somme de termes avec Python",
-					"templateId": "e4eaaf16-407c-4a8b-9ba0-a93f28312fd6",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
 					"modele": "Méthode : calculer un terme éloigné d'une suite",
 					"templateId": "9e029e35-4f9a-4f0d-99a3-9c64839a749f",
 					"quantity": 1,
@@ -1008,18 +996,6 @@
 					"delay": 0
 				},
 				{
-					"modele": "Démontrer le terme général d'une suite arithmétique",
-					"templateId": "a81c4c9f-7a25-48a4-89c4-d48cadf0fa1b",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Démontrer la somme 1 + 2 + ⋯ + n",
-					"templateId": "5fbb9a04-d4c3-4810-b717-075493df916b",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
 					"modele": "Méthode : montrer qu'une suite n'est pas arithmétique",
 					"templateId": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
 					"quantity": 1,
@@ -1470,18 +1446,6 @@
 					"delay": 0
 				},
 				{
-					"modele": "Démontrer le terme général d'une suite géométrique",
-					"templateId": "acaeb02a-e934-43b6-99bc-46bb1ffb4f0f",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Démontrer la somme 1 + q + ⋯ + qⁿ",
-					"templateId": "b554a47f-1b2e-4530-a979-44d785890adf",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
 					"modele": "Méthode : montrer qu'une suite n'est pas géométrique",
 					"templateId": "e5bcf304-ea9f-4add-971f-21678964a97b",
 					"quantity": 1,
@@ -1754,12 +1718,6 @@
 				{
 					"modele": "Problème de seuil d'une évolution exponentielle, sur un graphique",
 					"templateId": "1a82af47-4609-4627-b1fb-295afa41d32b",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Valeur renvoyée par une fonction Python de seuil",
-					"templateId": "19961e67-88c4-43bf-a76b-6a2af61dedf3",
 					"quantity": 1,
 					"delay": 0
 				},

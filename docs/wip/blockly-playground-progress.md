@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-09, phase 0 de l'étape 2 posée._
 
-- **État** : étape 1 finie (#3802, #3803 mergés, pas en prod) ; phase 0 de l'étape 2 (exercices Blocs) écrite, § 6 · **Prochaine action** : selon les réponses, créer le worktree `ubumaths-wt-blockly-exercices`, tests rouges puis code · **En attente de David** : réponses Q1–Q5 du § 6 (dont la question d'accès de Q1) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; migration → question d'accès avant tout SQL · **Worktree / branche** : aucun
+- **État** : étape 1 finie (#3802, #3803 mergés, pas en prod) ; phase 0 de l'étape 2 (exercices Blocs) écrite, § 6 · **Prochaine action** : phase 0 validée : créer le worktree `ubumaths-wt-blockly-exercices`, tests rouges puis code · **En attente de David** : rien (phase 0 validée) · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; migration → question d'accès avant tout SQL · **Worktree / branche** : aucun
 
 ---
 
@@ -191,3 +191,20 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
 - **Erreurs** : erreur du programme pendant un cas → ce cas « Pas encore » avec le message du
   moteur (bloc surligné si cas visible) ; exercice introuvable ou non public → 404 ; bloc inconnu
   dans ce qu'envoie le navigateur → refusé (ADR 0039) ; programme envoyé trop gros → 400.
+
+**Réponses**
+
+- **2026-12-09 — Q2 : les deux** (David). Comme les exercices Python : (A) solution du prof en
+  blocs, cachée, comparée au programme de l'élève sur les mêmes valeurs de départ (affichages,
+  dessin, même hasard) ; (B) affichages attendus tapés par le prof pour chaque cas (pas de dessin
+  ni de hasard dans ce mode). Correction automatique dans les deux cas.
+- **2026-12-09 — Q1, Q3, Q4, Q5 validées** (David, « je valide ») :
+  - **Q1** : exercices écrits par le prof, rangés en base (table neuve, migration à l'étape 2
+    pour les exercices seulement). **Accès** : exercice public lisible par tous, même sans compte
+    (titre, consigne, programme de départ) ; non public : auteur seul ; solution et cas cachés :
+    auteur seul.
+  - **Q3** : vérification sur le serveur (même code qu'à l'étape 3) ; « Lancer » reste dans le
+    navigateur ; « Vérifier » borné en fréquence.
+  - **Q4** : vérification de structure, comme `ast_requirements` en Python, faite avant le
+    résultat : doit utiliser une boucle, une condition, au plus N blocs, sans tel bloc.
+  - **Q5** : blocs figés dans le programme de départ.
