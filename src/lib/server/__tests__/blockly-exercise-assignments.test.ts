@@ -67,9 +67,9 @@ describe('statutEleve', () => {
 
 function fauxClient(dejaFaits: number, erreur: { code: string } | null = null) {
 	const inseres: unknown[] = [];
+	// `compterEssais` : select(…).eq(affectation).eq(élève), puis await.
 	const comptage = {
-		eq: () => comptage,
-		then: (ok: (valeur: unknown) => unknown) => ok({ count: dejaFaits, error: null })
+		eq: () => ({ eq: () => Promise.resolve({ count: dejaFaits, error: null }) })
 	};
 	const client = {
 		from: () => ({
