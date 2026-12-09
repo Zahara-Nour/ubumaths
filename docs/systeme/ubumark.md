@@ -1344,7 +1344,8 @@ Danse = 7            ```                                     ```
   exacts, titre « H(10 ; 10 ; 5), X = 5 à coup sûr » quand une seule valeur est possible ;
   quantiles par `hypergeometricAdapter` ; somme par `finiteOf` (`law-sum.ts`). `approximation: B`
   (`law-approximation.ts`) : B(n ; K/N), bâtons hachurés de 0 à n (`approximationWindow`), la
-  condition n ⩽ N/10 dans l'annonce — `src/lib/ubumark/__tests__/stat-chart/hypergeometrique.test.ts`.
+  condition n ⩽ N/10 dans l'annonce ; un événement impossible ou certain sous H garde sa ligne sous B
+  (`approximationLines`, `withoutReplacement`, L4b-H-bis) — `src/lib/ubumark/__tests__/stat-chart/hypergeometrique.test.ts`.
 - ` ```loi ` avec un **quantile** dans `probabilités:` (chantier lois-post-bac, PR L1c,
   2026-12-06) : `P(X ⩽ ?) = 0,95`, `<`, `⩾`, `>`, ou `P(? ⩽ X ⩽ ?) = 0,95` (deux « ? », même
   risque de chaque côté) ; toutes les lois, la loi donnée par un tableau comprise. Parseur :
