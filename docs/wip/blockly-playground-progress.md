@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3812 et la validation des choix de 2b / 2c._
+_Mis à jour le 2026-12-09, phase 0 de l'étape 3 posée._
 
-- **État** : étape 2 FINIE — 2a (#3808), 2b (#3810, migration en prod), 2c (#3812, pages) mergées ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : étape 3 (affectation d'un exercice Blocs, tentatives, résultats : migration, phase 0 et question d'accès à poser à David) — rien à faire avant son go · **En attente de David** : `deploy:prod` s'il veut les exercices Blocs en prod (rien d'autre : les 6 choix de 2b et 2c validés le 2026-12-09, § 3) · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` · **Worktree / branche** : aucun
+- **État** : étapes 1 et 2 finies (#3802, #3803, #3808, #3810, #3812) ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : réponses de David à la phase 0 de l'étape 3 (§ 11 : Q1 à Q5, question d'accès, découpage), puis worktree `ubumaths-wt-blockly-affectation` et PR 3a — rien à coder avant · **En attente de David** : § 11 ; `deploy:prod` s'il veut les exercices Blocs en prod · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` ; trigger de maîtrise Python sans policy (ne pas recopier) · **Worktree / branche** : aucun
 
 ## 1. Origine
 
@@ -310,3 +310,65 @@ enregistré à cette étape (ni tentative ni résultat : étape 3).
   les figer, le prof y pose un vrai bloc nombre et le fige.
 - Mergée le 2026-12-09 (#3812) ; CI rouge deux fois après l'ouverture : `svelte/no-unused-props`
   (`mode` jamais lu), tests de `Sidebar` qui figent le menu.
+
+## 11. Étape 3 — phase 0 : affectation, tentatives, résultats (posée à David le 2026-12-09)
+
+Modèle : les exercices Python (`python_exercise_assignments`, `…_submissions`, `…_mastery`,
+`student-inbox.ts`). Différence voulue : le verdict des Blocs est rendu **par le serveur**
+(étape 2, Q3), donc l'élève ne peut pas écrire lui-même un verdict ; Python, lui, enregistre le
+verdict du navigateur. Constat en passant : en Python, aucune soumission n'a jamais pu
+s'enregistrer en prod (trigger de maîtrise sans policy, cf. migration `20260912170000`).
+
+**Questions**
+
+- **Q1 — Comment le prof donne l'exercice ?** (A, recommandé) Comme Python : bouton « Donner »
+  sur l'exercice, à une classe ou à un élève, date limite et nombre d'essais facultatifs ;
+  l'élève le trouve dans « Mon travail ». (B) Comme contenu d'un chapitre de « Mon cours »
+  (ADR 0005). (C) Les deux. A d'abord, B plus tard si besoin.
+- **Q2 — Qu'est-ce qu'un essai ?** (A, recommandé) Sur un exercice donné, **chaque « Vérifier »
+  est un essai enregistré** (programme + verdict) ; un seul bouton, « Lancer » reste libre et
+  n'enregistre rien. Le nombre d'essais, s'il est fixé, freine aussi la devinette des cas cachés.
+  (B) Comme Python : « Vérifier » libre, rien d'enregistré ; « Rendre » consomme un essai.
+  Défaut de B : on vérifie jusqu'au vert, puis on rend → tout le monde réussit au premier rendu.
+- **Q3 — Ce que voit le prof** (recommandé) : par exercice donné, un tableau des élèves : Réussi /
+  Pas encore / Pas commencé, nombre d'essais, date du dernier ; clic → les programmes de l'élève
+  (lecture seule, dans l'éditeur) et leur verdict, cas cachés compris (le prof a la solution).
+- **Q4 — Ce que garde l'élève** (recommandé) : la liste de ses essais (verdict, date) et
+  « Reprendre ce programme » (utile sur un autre appareil) ; « Réussi » acquis pour de bon.
+- **Q5 — Hors affectation** : élève connecté sur un exercice public qu'on ne lui a pas donné →
+  **rien d'enregistré** (déjà tranché à l'étape 1, Q3 ; à confirmer).
+
+**Question d'accès — qui pourra lire quoi, qu'il ne pouvait pas lire avant ?**
+
+- **Le prof** : les programmes et verdicts de **ses** élèves sur les exercices Blocs (comme
+  `is_my_student` pour Python). Neuf : personne ne les lisait.
+- **L'élève** : ses affectations (sa classe active, ou à son nom) et ses propres essais. Et un
+  exercice **non public** qu'on lui a donné : titre, consigne, programme de départ — **jamais**
+  la solution ni les cas cachés. Neuf : aujourd'hui seul l'auteur lit un exercice non public.
+- **Élève archivé** (sorti de la classe) : ne voit plus ce qui a été donné à la classe, garde
+  ce qui est à son nom et relit ses propres essais (règle de `20260912170000`).
+- **L'admin** : rien de neuf (recommandé, comme pour les solutions en 2b).
+- **Écriture** : un essai est écrit **par le serveur seul**, après sa vérification ; l'élève ne
+  peut ni écrire, ni modifier, ni effacer un essai.
+
+**Comportements (si A partout)**
+
+- **Nominal, prof** : « Donner » (classe ou élève, date limite, nombre d'essais) ; liste des
+  affectations de l'exercice, « Retirer » ; page « Résultats » (Q3) ; depuis « Mes exercices
+  Blocs », lien « Résultats » sur un exercice donné.
+- **Nominal, élève** : l'exercice dans « Mon travail » (à faire / fait, date limite) ; page de
+  l'exercice : « Lancer », « Vérifier » (= un essai, « Essai 2 sur 5 »), historique, « Reprendre
+  ce programme », badge « Réussi ».
+- **Limites** : plus d'essais → « Vérifier » grisé, « Tu as utilisé tes 5 essais », le dernier
+  verdict reste ; date limite passée → essais encore permis, marqués « en retard » (comme Python) ;
+  « Vérifier » toujours borné en fréquence ; un exercice donné **ne se supprime pas** (« Retire-le
+  d'abord des classes ») ; retirer une affectation **garde** les essais (l'élève garde son travail,
+  ADR 0005) ; modifier un exercice déjà donné → avertissement, les anciens essais gardent leur
+  verdict d'alors.
+- **Erreurs** : élève à qui l'exercice n'est pas donné → rien d'enregistré (Q5) ; affectation à
+  un élève qui n'est pas dans mes classes → refusé ; essai sur une affectation d'une autre classe
+  → refusé.
+
+**Découpage proposé** : (3a) base + API (affectations, essais écrits par le serveur, RLS,
+intégration, `code-reviewer` + `security-auditor`) ; (3b) pages (Donner, Mon travail, Résultats,
+historique de l'élève).
