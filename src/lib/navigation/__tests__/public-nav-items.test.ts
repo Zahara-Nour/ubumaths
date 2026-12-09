@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { isNavItemActive, navItemsForRole, PUBLIC_NAV_ITEMS } from '../public-nav-items.ts';
+import {
+	groupNavItems,
+	isNavItemActive,
+	navItemsForRole,
+	PUBLIC_NAV_ITEMS
+} from '../public-nav-items.ts';
 
 describe('isNavItemActive', () => {
 	it('surligne le lien de la page même', () => {
@@ -44,5 +49,32 @@ describe('navItemsForRole', () => {
 		expect(labels('student')).toContain('Python');
 		expect(labels('student')).not.toContain('Whiteboard');
 		expect(labels('teacher')).toContain('Whiteboard');
+	});
+});
+
+describe('groupNavItems', () => {
+	const labels = (role: string | null) =>
+		groupNavItems(navItemsForRole(PUBLIC_NAV_ITEMS, role)).map((g) => g.map((i) => i.label));
+
+	it('range le menu du visiteur en cinq groupes', () => {
+		expect(labels(null)).toEqual([
+			['Accueil'],
+			['Automaths', 'Jeux'],
+			['Blocs'],
+			['Calculatrice', 'Atelier', 'Chiffrement', 'Glossaire'],
+			['Shtam', 'Zygomatics']
+		]);
+	});
+
+	it('un groupe dont tous les liens sont réservés disparaît, sans groupe vide', () => {
+		const items = PUBLIC_NAV_ITEMS.filter((i) => i.label !== 'Blocs');
+		const groups = groupNavItems(navItemsForRole(items, null));
+		expect(groups.every((g) => g.length > 0)).toBe(true);
+		expect(groups.map((g) => g[0].section)).toEqual([
+			'accueil',
+			'entrainement',
+			'outils',
+			'lecture'
+		]);
 	});
 });

@@ -167,7 +167,7 @@ aux robots par `static/robots.txt` (`/test-`, `/dev`, `/aide-ecriture`) ; `/a-pr
 sont de vraies pages.
 
 - `/a-propos` — Servie à : tous · Liens entrants : `InfoPanel`, tour du Royaume, vue « parents », sitemap · Contenu : « Chiphre, c'est quoi ? » : le manifeste pour les parents (`docs/Chiphres/lore-pataphysique.md`, section I), puis le crédit des polices · Statut : **Vraie page**
-- `/upsilon` — Servie à : tous · Liens entrants : `Header`, `Sidebar`, tour du Royaume, sitemap · Contenu : Simulateur de la calculatrice Upsilon dans une `iframe` · Statut : **Vraie page**
+- `/upsilon` — Servie à : tous · Liens entrants : tour du Royaume, sitemap (hors du menu depuis le 2026-12-09) · Contenu : Simulateur de la calculatrice Upsilon dans une `iframe` · Statut : **Vraie page**
 - `/demo` — Servie à : tous (prérendue : `+page.ts`, `prerender`) · Liens entrants : vues des publics, `InfoPanel`, sitemap · Contenu : Accueil de la vitrine : une carte par vitrine, dans l'ordre de `DEMO_PAGES` (`src/lib/seo/demo-pages.ts`) · Statut : Vitrine
 - `/dev/bancs-essai` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Champ MathLive (`MathField`, `DynamicMathField`), cartes retournables, journal (`LoggerDemo`), toasts (`ToastDemo`) · Statut : Mise au point
 - `/dev/modeles` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Revue de tous les modèles en base par programme, branche, notion : fiches, aperçus des variations, verdicts (voir [questions.md](questions.md)) · Statut : Mise au point
