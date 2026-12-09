@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.136.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.135.0...v0.136.0) (2026-12-09)
+
+### ✨ Features
+
+- **accueil:** bouton « Infos et confidentialité » en icône flottante, sans pied de page ([4ba90e5](https://github.com/Zahara-Nour/ubumaths/commit/4ba90e5595956909b52775e6fc66e0ff72b359fa))
+
+### 📚 Documentation
+
+- **cahier-de-texte:** table des anciennes activites supprimee ([#3799](https://github.com/Zahara-Nour/ubumaths/issues/3799)) ([5d2afa6](https://github.com/Zahara-Nour/ubumaths/commit/5d2afa6502ec5571e2eca6b1e0599a3cd37379a1))
+- **lois-post-bac:** cloture [#3801](https://github.com/Zahara-Nour/ubumaths/issues/3801) mergee ([f5ea413](https://github.com/Zahara-Nour/ubumaths/commit/f5ea41375fca60ce63ce1b59f7822c647a00d757))
+- **lois-post-bac:** cloture, journal et phases 0 archives, decisions versees ([e24e870](https://github.com/Zahara-Nour/ubumaths/commit/e24e8709dbd17f1a4e8f1ed22230f2ebb2d0c9d9))
+- **lois-post-bac:** reprendre ici apres [#3797](https://github.com/Zahara-Nour/ubumaths/issues/3797) ([f174cd7](https://github.com/Zahara-Nour/ubumaths/commit/f174cd756643df1935996cfae2f0a4cdc839049f))
+- **wip:** accueil, barre laterale triee, blocs en attente de blockly-playground ([061d307](https://github.com/Zahara-Nour/ubumaths/commit/061d3073c8fbb8fa9df2e39991619e44f25bffed))
+- **wip:** accueil, reprendre ici apres [#3800](https://github.com/Zahara-Nour/ubumaths/issues/3800) ([ad5341a](https://github.com/Zahara-Nour/ubumaths/commit/ad5341a778b2e51066549d59638f0e2623508972))
+- **wip:** blockly-playground, ouverture et phase 0 ([5925ec6](https://github.com/Zahara-Nour/ubumaths/commit/5925ec61e7f9bf9723eaec4208c126cbaf2ffe80))
+
 ## [0.135.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.134.0...v0.135.0) (2026-12-09)
 
 ### ✨ Features
