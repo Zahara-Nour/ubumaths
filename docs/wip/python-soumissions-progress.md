@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR du correctif ouverte._
+_Mis à jour le 2026-12-09, après #3823._
 
-- **État** : phase 0 validée par David (piste A). Migration `20261209224228_python_maitrise_trigger_definer` (déclencheur SECURITY DEFINER + garde `student_id = auth.uid()`), test `python-soumission-maitrise.test.ts` (rouge sans la migration, vert avec), test archivé retourné. Revue `code-reviewer` + `security-auditor` : aucun bloquant. Vu à l'écran (Chromium, base locale) : deux soumissions 201, badge « Maîtrisé ».
-- **Prochaine action** : CI verte → merge → `db:migrate` (4 conditions réunies) depuis le dépôt principal à jour.
-- **En attente de David** : deux défauts PRÉEXISTANTS relevés par l'audit, hors de ce correctif (section « Suites possibles »).
-- **Pièges en cours** : `db:migrate` pousse tout ce qui est en attente → `migration list --linked` avant.
-- **Worktree / branche** : `../ubumaths-wt-python-soumissions`, `fix/python-soumissions`.
+- **État** : correctif mergé (#3823) et migration `20261209224228` jouée en prod (`db:migrate`, vérifié : déclencheur DEFINER, toujours 2 policies SELECT seulement). Les soumissions Python passent ; aucun `deploy:prod` nécessaire (le code en prod appelait déjà l'endpoint).
+- **Prochaine action** : selon la réponse de David sur les « Suites possibles » ; sinon clore le chantier (verser, archiver le journal) et passer aux suites de Blocs.
+- **En attente de David** : traiter ou non les deux défauts préexistants (verdict forgeable par POST direct, qui contourne aussi le consentement ; `max_attempts` contournable).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Le défaut
 
