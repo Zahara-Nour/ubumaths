@@ -55,20 +55,29 @@ function inkRect(host: HTMLElement): DOMRect {
 	return new DOMRect(left, top, right - left, bottom - top);
 }
 
+/**
+ * Le cadre entoure-t-il les caractères ? Attendu par `expect.poll` : les polices
+ * de MathLive se chargent après le premier rendu (en CI surtout), la formule
+ * grandit et le cadre se recale à l'image suivante.
+ */
+function encloses(container: HTMLElement, host: HTMLElement): boolean {
+	const frame = frameOf(container)?.getBoundingClientRect();
+	if (!frame || frame.height === 0) return false;
+	const ink = inkRect(host);
+	return (
+		frame.left < ink.left &&
+		frame.right > ink.right &&
+		frame.top < ink.top &&
+		frame.bottom > ink.bottom
+	);
+}
+
 describe('cadre mesuré de la solution', () => {
 	it('une fraction est entièrement dans son cadre, aux coins arrondis', async () => {
 		const { container, host } = await formula(
 			`avant $= ${colorLatex(String.raw`\frac{3x+1}{x^2-4}`, 'solution', true)}$ après`
 		);
-		await expect
-			.poll(() => frameOf(container)?.getBoundingClientRect().height ?? 0)
-			.toBeGreaterThan(0);
-		const frame = frameElement(container).getBoundingClientRect();
-		const ink = inkRect(host);
-		expect(frame.left).toBeLessThan(ink.left);
-		expect(frame.right).toBeGreaterThan(ink.right);
-		expect(frame.top).toBeLessThan(ink.top);
-		expect(frame.bottom).toBeGreaterThan(ink.bottom);
+		await expect.poll(() => encloses(container, host), { timeout: 5000 }).toBe(true);
 		expect(getComputedStyle(frameElement(container)).borderTopLeftRadius).toBe('4px');
 	});
 
@@ -76,32 +85,26 @@ describe('cadre mesuré de la solution', () => {
 		const { container, host } = await formula(
 			`$${colorLatex(String.raw`\sqrt{\frac{3}{4}}`, 'solution', true)}$`
 		);
+		await expect.poll(() => encloses(container, host), { timeout: 5000 }).toBe(true);
 		await expect
-			.poll(() => frameOf(container)?.getBoundingClientRect().height ?? 0)
-			.toBeGreaterThan(0);
-		const frame = frameElement(container).getBoundingClientRect();
-		const box = host.getBoundingClientRect();
-		expect(frame.top).toBeGreaterThanOrEqual(box.top - 0.5);
-		expect(frame.bottom).toBeLessThanOrEqual(box.bottom + 0.5);
+			.poll(() => {
+				const frame = frameElement(container).getBoundingClientRect();
+				const box = host.getBoundingClientRect();
+				return frame.top >= box.top - 0.5 && frame.bottom <= box.bottom + 0.5;
+			})
+			.toBe(true);
 	});
 
 	it('carte retournée (miroir) : le cadre reste sur la formule', async () => {
 		const { container, host } = await formula(
 			`$${colorLatex(String.raw`\frac{1}{2}+\frac{1}{3}`, 'solution', true)}$`
 		);
-		await expect
-			.poll(() => frameOf(container)?.getBoundingClientRect().height ?? 0)
-			.toBeGreaterThan(0);
+		await expect.poll(() => encloses(container, host), { timeout: 5000 }).toBe(true);
 		container.style.transform = 'scaleX(-1)';
 		// Fin de la transition d'une carte retournée : les cadres se recalent
 		container.dispatchEvent(new Event('transitionend', { bubbles: true }));
 		await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-		const frame = frameElement(container).getBoundingClientRect();
-		const ink = inkRect(host);
-		expect(frame.left).toBeLessThan(ink.left);
-		expect(frame.right).toBeGreaterThan(ink.right);
-		expect(frame.top).toBeLessThan(ink.top);
-		expect(frame.bottom).toBeGreaterThan(ink.bottom);
+		expect(encloses(container, host)).toBe(true);
 	});
 
 	it('aucun style dans le HTML de la page : tout est dans le shadow DOM de la formule', async () => {
