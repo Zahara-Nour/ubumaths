@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
 	const { data: construction, error: queryError } = await supabase
 		.from('constructions')
-		.select('id, title, description, format, dsl_script, is_public')
+		.select('id, title, description, format, dsl_script, is_public, grade, group_label, rank')
 		.eq('id', id)
 		.single();
 

@@ -841,7 +841,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'get_public_constructions()': {
 		categorie: 'non-personnel',
 		justification:
-			'constructions PUBLIÉES seules (is_public), colonnes projetées id, titre, description, dates ; écrites par le prof seul, sans auteur (chantier constructions-publiques)',
+			'constructions PUBLIÉES seules (is_public), colonnes projetées id, titre, description, niveau, groupe, rang, dates ; écrites par le prof seul, sans auteur (chantier constructions-publiques)',
 		anon: true
 	},
 	'get_public_construction(p_id uuid)': {

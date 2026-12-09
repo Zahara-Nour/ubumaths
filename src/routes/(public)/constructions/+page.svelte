@@ -16,6 +16,14 @@
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { refreshAll } from '$app/navigation';
 	import {
+		GRADE_LABELS,
+		LEVEL_FILTERS,
+		filterByLevel,
+		groupByManner,
+		isLibraryGrade,
+		type LevelFilterValue
+	} from '#lib/constructions-library/library.ts';
+	import {
 		Plus,
 		MoreVertical,
 		Edit,
@@ -32,7 +40,11 @@
 
 	let { data }: { data: PageData } = $props();
 
+	let levelFilter = $state<LevelFilterValue>('all');
+
 	let publishedConstructions = $derived(data.constructions.filter((c) => c.is_public));
+	let shownConstructions = $derived(filterByLevel(publishedConstructions, levelFilter));
+	let shownGroups = $derived(groupByManner(shownConstructions));
 	// Vide pour qui n'est pas prof : le serveur et la RLS ne lui rendent que les publiées.
 	let draftConstructions = $derived(data.constructions.filter((c) => !c.is_public));
 
@@ -86,8 +98,11 @@
 		<Card.Header class="pb-3">
 			<div class="flex items-start justify-between gap-2">
 				<div class="flex-1 space-y-1">
-					<Card.Title class="line-clamp-1 text-lg">{construction.title}</Card.Title>
+					<Card.Title class="line-clamp-2 text-lg">{construction.title}</Card.Title>
 					<div class="flex items-center gap-2">
+						{#if isLibraryGrade(construction.grade)}
+							<Badge variant="secondary" class="text-xs">{GRADE_LABELS[construction.grade]}</Badge>
+						{/if}
 						{#if data.canAuthor}
 							<Badge
 								variant={construction.format === 'dsl' ? 'default' : 'outline'}
@@ -208,9 +223,24 @@
 		<h2 class="mb-4 text-xl font-semibold">
 			Publiées
 			<span class="text-base font-normal text-muted-foreground">
-				({publishedConstructions.length})
+				({shownConstructions.length})
 			</span>
 		</h2>
+
+		{#if publishedConstructions.length > 0}
+			<div class="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filtrer par niveau">
+				{#each LEVEL_FILTERS as filter (filter.value)}
+					<Button
+						size="sm"
+						variant={levelFilter === filter.value ? 'default' : 'outline'}
+						aria-pressed={levelFilter === filter.value}
+						onclick={() => (levelFilter = filter.value)}
+					>
+						{filter.label}
+					</Button>
+				{/each}
+			</div>
+		{/if}
 
 		{#if publishedConstructions.length === 0}
 			<Card.Root class="border-dashed">
@@ -219,10 +249,25 @@
 					<h3 class="text-lg font-semibold">Aucune construction publiée</h3>
 				</Card.Content>
 			</Card.Root>
+		{:else if shownConstructions.length === 0}
+			<p class="text-sm text-muted-foreground">
+				Aucune construction pour ce niveau pour l'instant.
+			</p>
 		{:else}
 			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{#each publishedConstructions as construction (construction.id)}
-					{@render constructionCard(construction)}
+				{#each shownGroups as group (group.items[0].id)}
+					{#if group.label}
+						<div class="col-span-full rounded-lg border border-border p-3">
+							<h3 class="mb-3 text-lg font-semibold">{group.label}</h3>
+							<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+								{#each group.items as construction (construction.id)}
+									{@render constructionCard(construction)}
+								{/each}
+							</div>
+						</div>
+					{:else}
+						{@render constructionCard(group.items[0])}
+					{/if}
 				{/each}
 			</div>
 		{/if}

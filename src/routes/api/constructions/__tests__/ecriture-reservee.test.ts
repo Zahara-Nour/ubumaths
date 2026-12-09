@@ -189,6 +189,68 @@ describe('API constructions : seul le prof écrit', () => {
 		expect(status).toBe(200);
 	});
 
+	it('PUT par le prof : niveau, groupe et rang enregistrés', async () => {
+		const { locals, calls } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			PUT({
+				locals,
+				params: { id: CONSTRUCTION_ID },
+				request: jsonRequest({ grade: '6', group_label: '  Médiatrice ', rank: 120 })
+			} as never)
+		);
+		expect(status).toBe(200);
+		expect(calls).toContain('update({"grade":"6","group_label":"Médiatrice","rank":120})');
+	});
+
+	it('PUT par le prof : groupe vidé → null, niveau retiré → null', async () => {
+		const { locals, calls } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			PUT({
+				locals,
+				params: { id: CONSTRUCTION_ID },
+				request: jsonRequest({ grade: null, group_label: '', rank: null })
+			} as never)
+		);
+		expect(status).toBe(200);
+		expect(calls).toContain('update({"grade":null,"group_label":null,"rank":null})');
+	});
+
+	it.each([
+		['niveau inconnu', { grade: 'zz' }],
+		['niveau de lycée hors bibliothèque', { grade: 'T_SPE' }],
+		['rang négatif', { rank: -1 }],
+		['rang décimal', { rank: 1.5 }],
+		['groupe trop long', { group_label: 'x'.repeat(81) }]
+	])('PUT par le prof, %s → 400, table non touchée', async (_cas, body) => {
+		const { locals, tablesTouched } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			PUT({
+				locals,
+				params: { id: CONSTRUCTION_ID },
+				request: jsonRequest({ title: 'zz', ...body })
+			} as never)
+		);
+		expect(status).toBe(400);
+		expect(tablesTouched).toEqual([]);
+	});
+
+	it('POST par le prof : niveau, groupe et rang enregistrés', async () => {
+		const { locals, inserted } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			POST({
+				locals,
+				request: jsonRequest({
+					...NEW_CONSTRUCTION,
+					grade: '5',
+					group_label: 'Bissectrice',
+					rank: 7
+				})
+			} as never)
+		);
+		expect(status).toBe(201);
+		expect(inserted[0]).toMatchObject({ grade: '5', group_label: 'Bissectrice', rank: 7 });
+	});
+
 	it('DELETE par le prof sur une construction sans auteur → 200', async () => {
 		const { locals } = fakeLocals('teacher');
 		const status = await statusOf(() =>
