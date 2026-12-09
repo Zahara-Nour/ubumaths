@@ -261,7 +261,7 @@
 								</Card.Content>
 								<Card.Footer class="pt-0">
 									<Button variant="ghost" size="sm" class="ml-auto">
-										Voir le detail
+										Voir le détail
 										<ChevronRight class="ml-1 h-4 w-4" />
 									</Button>
 								</Card.Footer>

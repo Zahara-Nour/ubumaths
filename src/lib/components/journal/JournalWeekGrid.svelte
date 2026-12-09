@@ -146,7 +146,7 @@
 							<span class="text-xs">Ajouter</span>
 						</div>
 					{:else}
-						<p class="text-xs text-muted-foreground">Aucune entrée</p>
+						<p class="text-xs text-muted-foreground">Aucune séance</p>
 					{/if}
 				{/if}
 
