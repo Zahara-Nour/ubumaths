@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 6 en revue._
+_Mis à jour le 2026-12-09, PR 6 revue, à pousser._
 
 - **État** : PR 1 à 5 mergées. PR 6 (ménage) en cours, phase 0 validée (section PR 6). Code non déployé.
-- **Prochaine action** : PR 6 — commits faits sur la branche, NON poussée. Relancer la revue `code-reviewer` (Sonnet) sur `git diff origin/main...HEAD` si son rapport n'est pas dans la session, corriger, puis pousser, ouvrir la PR, `pnpm pr:merger` (section « PR 6 — réalisation »). Serveur de dev du worktree sur 5176 (l'arrêter par le port avant le retrait du worktree).
+- **Prochaine action** : PR 6 — revue faite et corrigée ; pousser, ouvrir la PR, `pnpm pr:merger` (section « PR 6 — réalisation »). Serveur de dev du worktree sur 5176 (l'arrêter par le port avant le retrait du worktree).
 - **Après la PR 6** : versement de fin de chantier (commit doc direct sur `main`) ; plus tard, après un `deploy:prod`, PR destructive qui supprime `journal_entry_activities` (go de David, grep des usages collé).
 - **Pièges en cours** : recopier une fonction SQL = sa DERNIÈRE définition ; `db:a-jour` ne rejoue pas une migration modifiée ; nouvelle page testée en intégration → motif dans `nightly-integration.yml`.
 - **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-menage` · `feat/cahier-de-texte-menage`.
@@ -91,6 +91,7 @@ Constat (prod, lecture seule, 2026-12-09) : 0 activité dans `journal_entry_acti
 - Retirés : bloc « Activités » de la page de séance, routes `api/teacher/curriculum/activities` (GET, POST, DELETE), `journal-activities.ts` (`parsePendingActivities`), chargement des listes (`exerciseOptions`, `seriesOptions`, `evaluationOptions`, `questionLabels`, `seriesLabels`), lecture des activités dans `curriculum-coverage.ts` (`TAGGED_ACTIVITY_KINDS`, origine `activity`), schémas `createActivitySchema` / `activityListQuerySchema`, types `JournalEntryActivity` / `TextbookRef`, motifs de `nightly-integration.yml`. Table `journal_entry_activities` gardée (E1).
 - Libellés : page de séance, listes prof et élève, page séance élève, `JournalWeekGrid` et `HomeworkCard` (« Travail à faire », « Aucune séance »), messages du serveur (« Séance invalide », « les travaux à faire »).
 - Tests : unitaires de couverture convertis aux références citées (le faux client refuse `journal_entry_activities`) ; `page.server.test.ts` (rien de lu, aucune clé rendue) ; intégration `curriculum-coverage.test.ts` (tests d'activités réécrits par référence citée, tests de l'API seule supprimés, + « une ligne de l'ancienne table n'apporte aucun point ») ; `journal-pending-activities.test.ts` renommé `journal-create-coverage.test.ts` (`pendingActivities` ignoré). Preuve rouge des deux tests d'intégration neufs sur l'ancien code. e2e #1577 réécrit (cite la série par `[[serie:`), vert sur `ordi-chrome` ; il était rouge la nuit (menu retiré).
+- Revue `code-reviewer` (Sonnet, 2026-12-09) : aucun bloquant ; deux phrases de doc corrigées (`TAGGED_ACTIVITY_KINDS`, « depuis les activités »), « Aucune entrée » déjà corrigé. Commentaires du code qui disent encore « homework » : laissés (identifiants, invisibles).
 - Vu à l'écran (`pnpm voir`, base locale) : page de séance du prof (plus de bloc « Activités », « Ajouter un travail »), liste du prof, cahier de l'élève (« Travail à faire », « Aucun travail à rendre », « Voir le détail »).
 
 ## PR 5 — évaluation : comportements validés (2026-12-09)

@@ -469,7 +469,7 @@ sans année scolaire connue), les évaluations restent sur 5 semaines. Migration
 `parent_notifications` de plus d'un an (Q42).
 
 `reconcileAutoCoverage()` (`src/lib/server/curriculum-coverage.ts`) recalcule les lignes `auto` de
-`journal_entry_points` depuis les activités et les références `[[…]]` citées dans le texte de la
+`journal_entry_points` depuis les références `[[…]]` citées dans le texte de la
 séance et ses travaux à faire, sans toucher aux lignes `manual` : la couverture
 s'allume quand le contenu est tagué après coup. Une évaluation se résout en points par les
 modèles de sa série, en TypeScript.
