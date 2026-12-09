@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-09, après #3802 (moteur) ; PR 1b (page « Blocs ») en cours._
 
-- **État** : PR 1a #3802 mergée (moteur). PR 1b sur `feat/blockly-page` : page `/blocs`, blocs de listes, boîte à outils, console, tortue, aperçu Python, programme gardé dans le navigateur, entrée « Blocs » du menu (§ 5) · **Prochaine action** : revue `code-reviewer` (Sonnet) lancée sur le commit du code, résultat pas encore lu à l'écriture de ce bloc — si la session a été vidée, la relancer (`git diff origin/main...HEAD`), corriger, puis ouvrir la PR 1b (rien n'est poussé), la merger CI verte ; puis étape 2 (exercices Blocks) = phase 0 à poser à David · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : `ubumaths-wt-blockly-playground-page` · `feat/blockly-page`
+- **État** : PR 1a #3802 mergée (moteur). PR 1b sur `feat/blockly-page` : page `/blocs`, blocs de listes, boîte à outils, console, tortue, aperçu Python, programme gardé dans le navigateur, entrée « Blocs » du menu (§ 5) · **Prochaine action** : PR 1b ouverte, la merger CI verte (`pnpm pr:merger`) ; puis étape 2 (exercices Blocks) = phase 0 à poser à David · **En attente de David** : rien · **Pièges en cours** : ADR 0039 ; tout bloc de la boîte à outils doit être dans `BLOCS_PROGRAMME` (test) ; étape 3 = données d'élèves → question d'accès avant tout SQL · **Worktree / branche** : `ubumaths-wt-blockly-playground-page` · `feat/blockly-page`
 
 ---
 
@@ -135,3 +135,10 @@ Doc : [blockly.md](../systeme/blockly.md).
   `lint:fast` propre. Piège local : une capture d'un test raté (`__screenshots__/…/page.svelte.test.ts/`,
   ignorée par git) est un dossier nommé `.ts` qui fait échouer `aucun-javascript-execute.test.ts`
   en local seulement.
+- Revue `code-reviewer` (Sonnet), corrigé : décodage des noms limité aux suites UTF-8 de
+  plusieurs octets (`x_10` restait `x\u0010`) ; `math_change` → `x = x + 1` posé le temps de
+  `apercuPython` seulement (l'aperçu de la tortue gardait sinon la version de la page) ; textes
+  « pour … allant de », « joindre » passés par la prop `textes` de `BlocklyWorkspace` à la page
+  seule ; test du programme gardé illisible (bloc inconnu : oublié, page utilisable). Laissé :
+  aperçu à chaque événement (petits programmes), `upRange` de Blockly pour une boucle à bornes
+  variables.

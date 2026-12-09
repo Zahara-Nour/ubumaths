@@ -24,7 +24,7 @@
 		type ResultatProgramme
 	} from '#lib/shared/blockly/programme/interpreteur.ts';
 	import { PROGRAMME_TOOLBOX } from '#lib/shared/blockly/programme/toolbox.ts';
-	import { apercuPython } from '#lib/shared/blockly/programme/blocs.ts';
+	import { apercuPython, MESSAGES_PROGRAMME } from '#lib/shared/blockly/programme/blocs.ts';
 	import {
 		imageAnimation,
 		rythmeAnimation,
@@ -298,7 +298,12 @@
 				? ''
 				: 'hidden'}"
 		>
-			<BlocklyWorkspace bind:workspace toolbox={PROGRAMME_TOOLBOX} onchange={handleChange} />
+			<BlocklyWorkspace
+				bind:workspace
+				toolbox={PROGRAMME_TOOLBOX}
+				textes={MESSAGES_PROGRAMME}
+				onchange={handleChange}
+			/>
 		</div>
 
 		<div

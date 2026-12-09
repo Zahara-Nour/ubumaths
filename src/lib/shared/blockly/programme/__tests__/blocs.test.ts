@@ -6,6 +6,7 @@
 import * as Blockly from 'blockly';
 import 'blockly/blocks';
 import * as BlocklyFr from 'blockly/msg/fr';
+import { pythonGenerator } from 'blockly/python';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import { definirBlocsCalcul, francaiserBlocsCalcul } from '../../calcul/blocs';
@@ -264,6 +265,35 @@ describe('aperçu Python', () => {
 			})
 		);
 		expect(python).toBe('carrés = 4');
+	});
+
+	it('nom et texte à soulignés gardés (`x_10`, « a_41 »)', () => {
+		const python = apercuPython(
+			charger({
+				variables: [{ name: 'x_10', id: 'vx' }],
+				blocks: {
+					blocks: [
+						{
+							type: 'variables_set',
+							fields: { VAR: { id: 'vx' } },
+							inputs: { VALUE: t('a_41') }
+						}
+					]
+				}
+			})
+		);
+		expect(python).toBe("x_10 = 'a_41'");
+	});
+
+	it('l’aperçu de la page ne change pas « ajouter 1 à x » pour les autres', () => {
+		const espaceTortue = charger({
+			variables: [{ name: 'x', id: 'vx' }],
+			blocks: {
+				blocks: [{ type: 'math_change', fields: { VAR: { id: 'vx' } }, inputs: { DELTA: n(1) } }]
+			}
+		});
+		apercuPython(espaceTortue);
+		expect(pythonGenerator.workspaceToCode(espaceTortue)).toContain('isinstance');
 	});
 
 	it('rang calculé : « - 1 » ajouté', () => {

@@ -37,10 +37,7 @@
 	} from '#lib/shared/blockly/index.ts';
 	import { definirBlocsTortue } from '#lib/shared/blockly/tortue/index.ts';
 	import { definirBlocsCalcul, francaiserBlocsCalcul } from '#lib/shared/blockly/calcul/blocs.ts';
-	import {
-		definirBlocsProgramme,
-		francaiserBlocsProgramme
-	} from '#lib/shared/blockly/programme/blocs.ts';
+	import { definirBlocsProgramme } from '#lib/shared/blockly/programme/blocs.ts';
 
 	// =============================================================================
 	// Types
@@ -60,6 +57,8 @@
 		readonly?: boolean;
 		/** Initial workspace state as JSON string */
 		initialState?: string;
+		/** Textes de blocs de Blockly remplacés pour cet espace (posés après la locale) */
+		textes?: Readonly<Record<string, string>>;
 		/** Callback for workspace change events */
 		onchange?: (event: Blockly.Events.Abstract) => void;
 	}
@@ -74,6 +73,7 @@
 		theme = undefined,
 		readonly = false,
 		initialState = undefined,
+		textes = undefined,
 		onchange = undefined
 	}: Props = $props();
 
@@ -137,8 +137,8 @@
 			// Textes des blocs génériques des programmes de calcul (« mettre x à », « reste de… ») :
 			// réglage global de Blockly, donc aussi pour la tortue (qui n'a pas ces blocs)
 			francaiserBlocsCalcul();
-			// « pour i allant de… », « joindre » (blocs de la page « Blocs » seulement)
-			francaiserBlocsProgramme();
+			// Textes propres à cet espace (page « Blocs ») ; `setLocale` les remet au suivant
+			if (textes) Object.assign(Blockly.Msg, textes);
 
 			// Blocs tortue, de calcul et de la page « Blocs » (définis une seule fois), avant l'injection
 			definirBlocsTortue();

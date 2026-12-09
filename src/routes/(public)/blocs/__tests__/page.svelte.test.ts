@@ -171,6 +171,20 @@ describe('page « Blocs »', () => {
 		expect(await lancer(screen.container)).toContain('Ajoute des blocs');
 	});
 
+	it('programme gardé illisible (bloc inconnu) : oublié, page utilisable', async () => {
+		localStorage.setItem(
+			CLE_SAUVEGARDE,
+			JSON.stringify({ blocks: { blocks: [{ type: 'bloc_inconnu' }] } })
+		);
+		const screen = await render(Page, { target: mainElement() });
+		await attendreBlocs(screen.container);
+		await expect
+			.poll(() => localStorage.getItem(CLE_SAUVEGARDE) ?? '')
+			.not.toContain('bloc_inconnu');
+		expect(Blockly.getMainWorkspace().getAllBlocks(false)).toEqual([]);
+		expect(await lancer(screen.container)).toContain('Ajoute des blocs');
+	});
+
 	it('le dernier programme est gardé dans le navigateur ; « Effacer tout » l’oublie', async () => {
 		const premiere = await render(Page, { target: mainElement() });
 		await attendreBlocs(premiere.container);

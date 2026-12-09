@@ -20,10 +20,10 @@ import { COULEURS_PROGRAMME } from './toolbox';
 
 /**
  * Textes des blocs génériques de Blockly réécrits pour la page (étape 1 validée le 2026-12-09) :
- * « pour i allant de … à … », « joindre ». Les blocs de la tortue et des programmes de calcul
- * n'utilisent pas ces blocs.
+ * « pour i allant de … à … », « joindre ». Passés à `BlocklyWorkspace` (`textes`) par la page
+ * seule : les autres espaces de travail gardent ceux de Blockly (revue de la PR 1b).
  */
-const MESSAGES_PROGRAMME: Readonly<Record<string, string>> = {
+export const MESSAGES_PROGRAMME: Readonly<Record<string, string>> = {
 	CONTROLS_FOR_TITLE: 'pour %1 allant de %2 à %3 par pas de %4',
 	CONTROLS_FOR_TOOLTIP:
 		'La variable %1 prend chaque valeur, du début à la fin, en avançant du pas donné.',
@@ -34,15 +34,6 @@ const MESSAGES_PROGRAMME: Readonly<Record<string, string>> = {
 // =============================================================================
 // Fonctions
 // =============================================================================
-
-/**
- * Textes des blocs génériques de la page. À appeler après `Blockly.setLocale` (qui les
- * remettrait), avant de créer un espace de travail : les blocs lisent leurs textes à leur
- * création.
- */
-export function francaiserBlocsProgramme(): void {
-	Object.assign(Blockly.Msg, MESSAGES_PROGRAMME);
-}
 
 /**
  * Définit les blocs de listes de la page et leurs générateurs Python. Idempotente ; à appeler
@@ -91,15 +82,18 @@ export function definirBlocsProgramme(): void {
 		const indice = /^\d+$/.test(rang) ? String(Number(rang) - 1) : `${rang} - 1`;
 		return [`${liste}[${indice}]`, OrdrePy.MEMBER];
 	};
-	// « ajouter 1 à x » : Blockly écrit `x = (x if isinstance(x, Number) else 0) + 1` (une
-	// variable sans valeur vaut 0 chez lui) ; le moteur refuse une variable sans valeur, l'aperçu
-	// suit le moteur
-	pythonGenerator.forBlock['math_change'] = (block, generateur) => {
-		const nom = generateur.getVariableName(String(block.getFieldValue('VAR')));
-		const pas = generateur.valueToCode(block, 'DELTA', OrdrePy.ADDITIVE) || '0';
-		return `${nom} = ${nom} + ${pas}\n`;
-	};
 }
+
+/**
+ * « ajouter 1 à x » : Blockly écrit `x = (x if isinstance(x, Number) else 0) + 1` (une variable
+ * sans valeur vaut 0 chez lui) ; le moteur refuse une variable sans valeur, l'aperçu suit le
+ * moteur. Posé le temps de `apercuPython` seulement : l'aperçu de la tortue n'en dépend pas.
+ */
+const ajouterA: (typeof pythonGenerator.forBlock)[string] = (block, generateur) => {
+	const nom = generateur.getVariableName(String(block.getFieldValue('VAR')));
+	const pas = generateur.valueToCode(block, 'DELTA', OrdrePy.ADDITIVE) || '0';
+	return `${nom} = ${nom} + ${pas}\n`;
+};
 
 /**
  * Aperçu Python du programme, sans les lignes `x = None` que Blockly place en tête pour déclarer
@@ -108,7 +102,14 @@ export function definirBlocsProgramme(): void {
 export function apercuPython(espace: Blockly.Workspace): string {
 	definirBlocsProgramme();
 	// `generateCode` ne lit que les blocs : un espace sans affichage (tests) convient
-	const genere = generateCode(espace as Blockly.WorkspaceSvg, 'python');
+	const avant = pythonGenerator.forBlock['math_change'];
+	pythonGenerator.forBlock['math_change'] = ajouterA;
+	let genere: ReturnType<typeof generateCode>;
+	try {
+		genere = generateCode(espace as Blockly.WorkspaceSvg, 'python');
+	} finally {
+		pythonGenerator.forBlock['math_change'] = avant;
+	}
 	if (!genere.success) return '';
 	return (
 		genere.code
@@ -116,8 +117,9 @@ export function apercuPython(espace: Blockly.Workspace): string {
 			.filter((ligne) => !/^\w+ = None$/.test(ligne))
 			.join('\n')
 			// Blockly encode les lettres accentuées des noms (`carrés` → `carr_C3_A9s`) ; Python 3 les
-			// accepte telles quelles
-			.replace(/(?:_[0-9A-F]{2})+/g, decoderNom)
+			// accepte telles quelles. Suites UTF-8 de plusieurs octets seulement : `x_10` reste
+			// `x_10` (revue de la PR 1b)
+			.replace(/(?:_[C-F][0-9A-F](?:_[89AB][0-9A-F])+)+/g, decoderNom)
 			.replace(/^\n+/, '')
 			.replace(/\n{3,}/g, '\n\n')
 			.trimEnd()
