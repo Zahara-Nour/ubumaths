@@ -45,6 +45,11 @@ function isGradeCode(grade: string): grade is GradeCode {
 	return (GRADE_CODES as readonly string[]).includes(grade);
 }
 
+/** Niveau abrégé du badge d'une tuile (« 1ère Spé ») ; un code inconnu reste tel quel */
+export function gradeShortLabel(grade: string): string {
+	return isGradeCode(grade) ? GRADES[grade].shortName : grade;
+}
+
 /**
  * Menu des niveaux : « Tous les niveaux », puis les niveaux des séries, dans
  * l'ordre scolaire ; un code inconnu reste proposé, à la fin, tel quel.

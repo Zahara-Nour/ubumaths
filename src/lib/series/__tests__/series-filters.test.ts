@@ -7,6 +7,7 @@ import {
 	ALL_GRADES,
 	evaluationsOfSeries,
 	filterSeries,
+	gradeShortLabel,
 	seriesGradeOptions
 } from '../series-filters.ts';
 
@@ -50,6 +51,14 @@ describe('seriesGradeOptions', () => {
 			{ value: '6', label: '6ème' },
 			{ value: 'inconnu', label: 'inconnu' }
 		]);
+	});
+});
+
+describe('gradeShortLabel', () => {
+	it('nom court du niveau ; code inconnu tel quel', () => {
+		expect(gradeShortLabel('1_SPE')).toBe('1ère Spé');
+		expect(gradeShortLabel('6')).toBe('6e');
+		expect(gradeShortLabel('inconnu')).toBe('inconnu');
 	});
 });
 

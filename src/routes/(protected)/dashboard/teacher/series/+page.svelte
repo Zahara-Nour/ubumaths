@@ -30,6 +30,7 @@
 		ALL_GRADES,
 		SERIES_FILTER_PARAM,
 		filterSeries,
+		gradeShortLabel,
 		seriesGradeOptions
 	} from '#lib/series/series-filters.ts';
 	import type { PageData } from './$types';
@@ -48,7 +49,6 @@
 	let shareOpen = $state(false);
 
 	let gradeOptions = $derived(seriesGradeOptions(data.series));
-	let gradeLabels = $derived(new Map(gradeOptions.map((option) => [option.value, option.label])));
 	let visibleSeries = $derived(filterSeries(data.series, { query, grade }));
 
 	function handleEdit(series: SeriesWithUsage) {
@@ -170,14 +170,61 @@
 					{@const questions = countSeriesQuestions(series.items)}
 					<Card.Root data-testid="series-card" class="flex flex-col">
 						<Card.Header>
-							<div class="mb-2 flex flex-wrap items-center gap-2">
-								<Badge variant="outline">{gradeLabels.get(series.grade) ?? series.grade}</Badge>
-								{#if series.locked}
-									<Badge class="bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
-										<Lock class="mr-1 h-3 w-3" />
-										verrouillée
-									</Badge>
-								{/if}
+							<div class="mb-2 flex items-start justify-between gap-2">
+								<div class="flex flex-wrap items-center gap-2">
+									<Badge variant="outline">{gradeShortLabel(series.grade)}</Badge>
+									{#if series.locked}
+										<Badge
+											class="bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200"
+										>
+											<Lock class="mr-1 h-3 w-3" />
+											verrouillée
+										</Badge>
+									{/if}
+								</div>
+								<div class="-mt-1 -mr-2 flex shrink-0 items-center">
+									<Button
+										size="icon-sm"
+										variant="ghost"
+										disabled={series.locked}
+										aria-label="Modifier"
+										title={series.locked
+											? 'Série verrouillée : duplique-la pour la modifier'
+											: 'Modifier'}
+										onclick={() => handleEdit(series)}
+									>
+										<FileEdit class="h-4 w-4" />
+									</Button>
+									<Button
+										size="icon-sm"
+										variant="ghost"
+										disabled={pendingId === series.id}
+										aria-label="Dupliquer"
+										title="Dupliquer"
+										onclick={() => handleDuplicate(series)}
+									>
+										<Copy class="h-4 w-4" />
+									</Button>
+									<Button
+										size="icon-sm"
+										variant="ghost"
+										disabled={pendingId === series.id}
+										aria-label="Supprimer"
+										title="Supprimer"
+										onclick={() => handleDelete(series)}
+									>
+										<Trash2 class="h-4 w-4" />
+									</Button>
+									<Button
+										size="icon-sm"
+										variant="ghost"
+										aria-label="Partager"
+										title="Partager : lien et QR code"
+										onclick={() => handleOpenShare(series)}
+									>
+										<Share2 class="h-4 w-4" />
+									</Button>
+								</div>
 							</div>
 							<Card.Title class="text-xl">{series.title}</Card.Title>
 							{#if series.description}
@@ -203,58 +250,20 @@
 								</p>
 							{/if}
 						</Card.Content>
-						<Card.Footer class="flex flex-wrap items-center gap-2">
-							<Button size="sm" onclick={() => handleOpenLaunch(series)}>
+						<Card.Footer class="flex flex-wrap gap-2">
+							<Button class="flex-1" size="sm" onclick={() => handleOpenLaunch(series)}>
 								<Play class="mr-1 h-4 w-4" />
 								Lancer
 							</Button>
-							<Button size="sm" variant="outline" onclick={() => handleCreateEvaluation(series)}>
+							<Button
+								class="flex-1"
+								size="sm"
+								variant="outline"
+								onclick={() => handleCreateEvaluation(series)}
+							>
 								<Plus class="mr-1 h-4 w-4" />
 								Créer un contrôle
 							</Button>
-							<div class="ml-auto flex items-center gap-1">
-								<Button
-									size="icon-sm"
-									variant="ghost"
-									disabled={series.locked}
-									aria-label="Modifier"
-									title={series.locked
-										? 'Série verrouillée : duplique-la pour la modifier'
-										: 'Modifier'}
-									onclick={() => handleEdit(series)}
-								>
-									<FileEdit class="h-4 w-4" />
-								</Button>
-								<Button
-									size="icon-sm"
-									variant="ghost"
-									disabled={pendingId === series.id}
-									aria-label="Dupliquer"
-									title="Dupliquer"
-									onclick={() => handleDuplicate(series)}
-								>
-									<Copy class="h-4 w-4" />
-								</Button>
-								<Button
-									size="icon-sm"
-									variant="ghost"
-									disabled={pendingId === series.id}
-									aria-label="Supprimer"
-									title="Supprimer"
-									onclick={() => handleDelete(series)}
-								>
-									<Trash2 class="h-4 w-4" />
-								</Button>
-								<Button
-									size="icon-sm"
-									variant="ghost"
-									aria-label="Partager"
-									title="Partager : lien et QR code"
-									onclick={() => handleOpenShare(series)}
-								>
-									<Share2 class="h-4 w-4" />
-								</Button>
-							</div>
 						</Card.Footer>
 					</Card.Root>
 				{/each}
