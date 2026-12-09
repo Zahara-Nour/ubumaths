@@ -54,7 +54,7 @@ _Vérifié le 2026-12-08._
   `/dashboard`) ou bouton « Connexion », et sur ordinateur taille du texte, « Lecture facilitée »,
   thème, plein écran ;
 - sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`) : Accueil, Automaths, Jeux,
-  Python (élève, prof), La Tortue, Programmes de calcul, Calculatrice, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), puis, sous un
+  Python (élève, prof), Blocs, La Tortue, Programmes de calcul, Calculatrice, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), puis, sous un
   trait, Zygomatics ; sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
   si elle débordait, le cadre `overflow-hidden` qui la porte défilerait tout seul au focus d'un
   champ et la page resterait décalée (V228) ;
