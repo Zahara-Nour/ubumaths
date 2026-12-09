@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 de l'étape 3 validée._
+_Mis à jour le 2026-12-09, PR 3a codée, revues en cours._
 
-- **État** : étapes 1 et 2 finies (#3802, #3803, #3808, #3810, #3812) ; code de 2b et 2c PAS en prod (pas de `deploy:prod`) · **Prochaine action** : PR 3a (base + API des affectations et essais, § 11, tout validé) dans le worktree `ubumaths-wt-blockly-affectation` · **En attente de David** : `deploy:prod` s'il veut les exercices Blocs en prod · **Pièges en cours** : ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; `render` de vitest-browser-svelte s'attend ; `<header>` dans `main` réduit le `h1` (app.css) ; une entrée de menu → `Sidebar.svelte.test.ts` et `public-nav-items.test.ts` ; `lint:fast` ne voit pas `svelte/no-unused-props` ; trigger de maîtrise Python sans policy (ne pas recopier) · **Worktree / branche** : aucun
+- **État** : PR 3a (affectations, essais, résultats : base + API, § 12) codée et commitée sur `feat/blockly-affectation`, PAS poussée ; tests verts (RLS 19, routes 17, unitaires 5), `check:incremental` 0, `types:cliquet` tenu, garde de doc verte ; code de 2b, 2c PAS en prod · **Prochaine action** : revues `code-reviewer` + `security-auditor` (opus) lancées avant le `/clear` — si leurs résultats sont perdus, les RELANCER sur `git diff origin/main...HEAD` ; corriger (test vu rouge avant), puis `git merge origin/main` (conflit possible dans `docs/systeme/base-de-donnees.md`), `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4 conditions : accès tranché ✓, rouges sans migration ✓, audit sans bloquant ?, additive ✓) · **En attente de David** : confirmer « un exercice qui a des essais ne se supprime jamais » (§ 12) ; `deploy:prod` · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
 
 ## 1. Origine
 
@@ -377,3 +377,28 @@ historique de l'élève).
 élève, « Mon travail »), Q2 A (chaque « Vérifier » d'un exercice donné = un essai enregistré),
 Q3, Q4, Q5 (hors affectation rien d'enregistré), question d'accès telle quelle (admin : rien de
 neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
+
+## 12. PR 3a — affectations et essais, base et API (2026-12-09, branche `feat/blockly-affectation`)
+
+- Migration `20261209183516_blocs_affectations_essais.sql` : `blockly_exercise_assignments`
+  (classe OU élève, date limite, essais 1 à 100, une fois par classe ou par élève) et
+  `blockly_exercise_attempts` (programme, verdict reçu par l'élève, réussi, en retard, version
+  de l'exercice ; numéro unique par affectation et élève). Accès de § 11 : prof = `is_teacher()`
+  (l'admin exclu) ; élève : à son nom ou classe où il est actif ; essais écrits par le client
+  service seul (aucun droit d'écriture pour `authenticated`). Additive, rollback en tête.
+- **Récursion de policies** : la policy « l'élève lit l'exercice donné » relisait les
+  affectations, dont la policy d'écriture lit les exercices → `infinite recursion`. Prédicat
+  SECURITY DEFINER `is_blockly_exercise_assigned_to_me(exercise_id)` (auth.uid() seul, booléen),
+  ajouté à la liste blanche du garde-fou.
+- **Choix fait sans David** (à confirmer) : un exercice qui a des essais d'élèves ne se supprime
+  plus jamais, même après le retrait de toutes ses affectations (clé NO ACTION depuis les
+  essais) : le travail des élèves reste. Seul « donné » était tranché.
+- Mono-professeur : un seul compte `teacher` permis en base ; les tests écrivent « l'exercice
+  d'un autre » par le client service au nom de l'admin.
+- `src/lib/server/blockly-exercise-assignments.ts` ; routes `[id]/affectations` (GET, POST),
+  `[id]/affectations/[affectationId]` (DELETE), `[id]/essais` (GET, `?eleve=` pour le prof),
+  `[id]/resultats` (GET) ; `[id]/verifier` prend `affectationId` (élève seul, essais épuisés →
+  409 avant de vérifier) ; DELETE d'un exercice donné → 409.
+- Tests : `blocs-affectations-rls.test.ts` (19, vus rouges sans la migration : table absente),
+  `blocs-affectations-routes.test.ts` (17 ; gardes du plafond et du rôle cassées à la main → 6
+  rouges, puis remises), unitaires (5). Seed riche : tables classées `INVENTE`.
