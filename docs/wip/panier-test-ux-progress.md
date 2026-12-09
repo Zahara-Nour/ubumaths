@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR C ouverte (cadre mesuré)._
+_Mis à jour le 2026-12-09, après #3816._
 
-- **État** : PR A (#3811) et PR B (#3814) mergées ; PR C (décision 6, cadre de la solution mesuré, V279 clos) ouverte depuis `feat/panier-test-ux-cadre`. Rien de déployé.
-- **Prochaine action** : merger la PR C à CI verte (`pnpm pr:merger`), puis réécrire ce bloc sur `main`. Décisions 1 à 6 alors toutes livrées : proposer la clôture du chantier (recompter le découpage).
-- **En attente de David** : rien.
-- **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` ; captures de `/dev/cadres` et du verso de `/dev/carte-question` connecté admin par scripts Playwright (`.captures/cadre/` du worktree, connexion comme `scripts/voir/index.ts`) ; règle `:host` sans `!important` battue par `* { padding: 0 }` de la page.
-- **Worktree / branche** : `../ubumaths-wt-panier-test-ux-cadre` · `feat/panier-test-ux-cadre`.
+- **État** : décisions 1 à 6 de la phase 0 toutes livrées et mergées : PR A #3811 (décisions 1, 2), PR B #3814 (3, 4, 5), PR C #3816 (6, cadre de la solution mesuré, V279 clos). Rien de déployé.
+- **Prochaine action** : clôture du chantier si David la valide (versement du durable dans `docs/systeme/`, déjà fait pour le cadre mesuré dans `ubumark.md` et `questions.md`, puis archivage de ce journal).
+- **En attente de David** : go pour la clôture ; mise en prod (`pnpm deploy:prod`) à sa demande seulement.
+- **Pièges en cours** : cadre mesuré à revoir si arnog/mathlive#3108 (`\enclose{roundedbox}` à la taille du contenu) est publiée ; règle `:host` sans `!important` battue par `* { padding: 0 }` de la page.
+- **Worktree / branche** : aucun.
 
 ## Décisions de phase 0 (David, 2026-12-09)
 
@@ -45,3 +45,4 @@ _Mis à jour le 2026-12-09, PR C ouverte (cadre mesuré)._
 - Bloc aligné : interligne `\\[6px]`, le cadre ne touche plus la ligne du dessus.
 - V279 clos : `\class`, `\htmlStyle`, `\cssId` lus par leur contenu, `\hspace`/`\kern` muets (« x différent de 3, puis, égale moins 9 sur 7 »).
 - Tests : `cadre-mesure.svelte.test.ts` (fraction dans le cadre, cadre dans la boîte, miroir, aucun `style` ; rouge sans le correctif : aucun cadre), `french.test.ts` (3 cas rouges avant). Rendu vu : `/dev/cadres` (Chromium clair et sombre, Firefox, grande taille), verso de `/dev/carte-question` (Chromium).
+- CI de #3816 : 1er passage rouge sur `cadre-mesure.svelte.test.ts` (cadre comparé avant le recalage dû au chargement des polices) ; test qui attend le recalage (`expect.poll`), vert au 2e passage. Mergée le 2026-12-09.
