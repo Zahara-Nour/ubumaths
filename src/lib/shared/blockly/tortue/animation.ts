@@ -36,7 +36,8 @@ const DEPART: EtatTortue = { x: 0, y: 0, cap: 0, styloBaisse: true };
  * rien n'est tracé ; à la dernière et au-delà, le tracé complet.
  */
 export function imageAnimation(
-	resultat: ResultatTortue,
+	// Les seuls champs lus : le moteur de la page « Blocs » rend aussi ce tracé
+	resultat: Pick<ResultatTortue, 'segments' | 'tortue' | 'etapes'>,
 	i: number
 ): { segments: Segment[]; tortue: EtatTortue } {
 	const derniere = resultat.etapes.length - 1;

@@ -10,6 +10,7 @@ import {
 	Terminal,
 	Turtle,
 	Blocks,
+	Puzzle,
 	Calculator,
 	Laugh,
 	FlaskConical,
@@ -57,6 +58,8 @@ export const PUBLIC_NAV_ITEMS: NavItem[] = [
 		icon: Terminal,
 		roles: ['student', 'teacher']
 	},
+	// Blocs (chantier blockly-playground) : publique, programme gardé dans le navigateur seulement
+	{ label: 'Blocs', href: '/blocs', icon: Puzzle },
 	// La Tortue (chantier blockly, PR 3) : publique, aucune donnée serveur
 	{ label: 'La Tortue', href: '/tortue', icon: Turtle },
 	// Programmes de calcul (chantier blockly) : publique, aucune donnée serveur

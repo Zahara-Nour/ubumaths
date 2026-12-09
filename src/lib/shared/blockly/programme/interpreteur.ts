@@ -139,6 +139,9 @@ const VALEURS: ReadonlySet<string> = new Set([
 	'liste_element'
 ]);
 
+/** Tous les blocs que le moteur sait exécuter : la boîte à outils n'en propose pas d'autre. */
+export const BLOCS_PROGRAMME: ReadonlySet<string> = new Set([...INSTRUCTIONS, ...VALEURS]);
+
 /** Entrées qui portent des instructions : DO, DO0, DO1…, ELSE. */
 const ENTREE_INSTRUCTIONS = /^(?:DO\d*|ELSE)$/;
 
