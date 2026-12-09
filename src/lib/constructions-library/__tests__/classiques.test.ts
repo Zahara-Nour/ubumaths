@@ -15,84 +15,91 @@ import { LIBRARY_GRADES } from '../library.ts';
 /** Une chorégraphie attendue : builtin appelé, contrainte et voie jouée. */
 interface ExpectedChoreography {
 	builtin: string;
-	contrainte: 'euclide' | 'equerre' | 'mesure';
-	voie: string;
+	constraint: 'euclide' | 'equerre' | 'mesure';
+	method: string;
 }
 
 // ===== Constantes =====
+
+/** `arc(C, rayon=r, debut=a, fin=b)` écrit en dur dans un script. */
+const HARD_ARC = /arc\((\w+), rayon=([\d.]+), debut=(-?[\d.]+), fin=(-?[\d.]+)\)/g;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /** Chorégraphie que chaque construction annonce (composées comprises, quand elles en jouent une). */
 const EXPECTED: Record<string, ExpectedChoreography[]> = {
 	'4bba7f7d-4686-4621-b46c-3564a6c5b531': [
-		{ builtin: 'milieu', contrainte: 'mesure', voie: 'regle_graduee' }
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' }
 	],
 	'6d4d2b3d-22d1-4940-a05c-290a87d7825f': [],
 	'ae175c26-e5e0-447e-965a-eef3e98f98db': [
-		{ builtin: 'perpendiculaire', contrainte: 'equerre', voie: 'pose_equerre' }
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
 	],
 	'6d07626f-67fa-4618-b8a2-f589a2084efd': [
-		{ builtin: 'perpendiculaire', contrainte: 'equerre', voie: 'pose_equerre' }
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
 	],
 	'256db0d4-7c34-4c69-99f7-2c2956ac8a21': [
-		{ builtin: 'perpendiculaire', contrainte: 'equerre', voie: 'pose_equerre' }
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
 	],
 	'c91893ae-6f23-454d-a945-c58da29aff3d': [
-		{ builtin: 'parallele', contrainte: 'equerre', voie: 'pose_equerre' }
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' }
 	],
 	'06c45311-bf7f-4e58-9d36-b43fc11049c7': [
-		{ builtin: 'parallele', contrainte: 'equerre', voie: 'double_perpendiculaire' }
+		{ builtin: 'parallele', constraint: 'equerre', method: 'double_perpendiculaire' }
 	],
 	'1a791b3d-a984-4bef-a4a9-e3f8e29abc5f': [
-		{ builtin: 'mediatrice', contrainte: 'mesure', voie: 'regle_equerre' }
+		{ builtin: 'mediatrice', constraint: 'mesure', method: 'regle_equerre' }
 	],
 	'db7ad6cc-83fa-448d-b87a-36f4d6d4133a': [
-		{ builtin: 'mediatrice', contrainte: 'euclide', voie: 'arcs_egaux' }
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' }
 	],
 	'3c118b05-6ea1-442f-bb3f-dfc40a19324c': [
-		{ builtin: 'bissectrice', contrainte: 'mesure', voie: 'rapporteur' }
+		{ builtin: 'bissectrice', constraint: 'mesure', method: 'rapporteur' }
 	],
 	'a57ebd52-501f-46b0-8c85-944cc3b3de22': [
-		{ builtin: 'triangle_equilateral', contrainte: 'euclide', voie: 'deux_arcs' }
+		{ builtin: 'triangle_equilateral', constraint: 'euclide', method: 'deux_arcs' }
 	],
 	'260f44db-fc9f-4450-9d2b-ed6a8c0fc45f': [],
 	'b31a7631-f7eb-4826-924d-7215e5670a33': [
-		{ builtin: 'perpendiculaire', contrainte: 'euclide', voie: 'arcs_egaux' }
+		{ builtin: 'perpendiculaire', constraint: 'euclide', method: 'arcs_egaux' }
 	],
 	'f483023a-61f2-44a1-a536-c0707da561e0': [
-		{ builtin: 'perpendiculaire', contrainte: 'euclide', voie: 'rayon_libre' }
+		{ builtin: 'perpendiculaire', constraint: 'euclide', method: 'rayon_libre' }
 	],
 	'a567c282-cc76-4e23-a164-a95bca99cb97': [
-		{ builtin: 'parallele', contrainte: 'euclide', voie: 'double_perpendiculaire' }
+		{ builtin: 'parallele', constraint: 'euclide', method: 'double_perpendiculaire' }
 	],
 	'f48b6417-ae44-419e-9714-37f485106fe0': [
-		{ builtin: 'parallele', contrainte: 'euclide', voie: 'parallelogramme' }
+		{ builtin: 'parallele', constraint: 'euclide', method: 'parallelogramme' }
 	],
 	'e2c2f66c-695a-49a6-a8ae-55b27a018ef7': [
-		{ builtin: 'mediatrice', contrainte: 'euclide', voie: 'cercles_rayon_ab' }
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'cercles_rayon_ab' }
 	],
 	'6296e855-aa7d-49bd-b8ee-413ccfbaaab0': [
-		{ builtin: 'bissectrice', contrainte: 'euclide', voie: 'arcs_egaux' }
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arcs_egaux' }
 	],
 	'4fb7ae5c-770c-4c1a-8e0d-bb6cca28328b': [
-		{ builtin: 'bissectrice', contrainte: 'euclide', voie: 'arc_milieu' }
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arc_milieu' }
 	],
 	'5db9823c-b1cb-419c-a460-081974a98e65': [
-		{ builtin: 'transporte', contrainte: 'euclide', voie: 'compas_report' }
+		{ builtin: 'transporte', constraint: 'euclide', method: 'compas_report' }
 	],
 	'604633bf-8a22-4d1e-a03b-145e7018c6a4': [],
 	'4472e248-9617-4e70-8c9b-cb6a2663f7d3': [
-		{ builtin: 'perpendiculaire', contrainte: 'equerre', voie: 'pose_equerre' }
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
 	],
 	'2fb791a3-8b63-4dc3-ab30-9b53e90bfa10': [
-		{ builtin: 'milieu', contrainte: 'mesure', voie: 'regle_graduee' }
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' }
 	],
 	'232afba3-a271-436b-a847-85d234163418': [
-		{ builtin: 'cercle_circonscrit', contrainte: 'euclide', voie: 'mediatrices' }
+		{ builtin: 'cercle_circonscrit', constraint: 'euclide', method: 'mediatrices' }
 	],
 	'a7f5aad2-5d8c-417f-8791-53b738cdf08c': [
-		{ builtin: 'mediatrice', contrainte: 'euclide', voie: 'arcs_egaux' }
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' }
 	]
 };
 
@@ -114,9 +121,9 @@ function playedChoreographies(exec: ConstructionExecutor): ExpectedChoreography[
 		if (!entry.isStatementBoundary || !entry.voie || !entry.decoratorTriple) continue;
 		const st = entry.statement;
 		if (st.kind !== 'assignment' || st.value.kind !== 'call') continue;
-		const contrainte = entry.decoratorTriple.contrainte;
-		if (contrainte === 'direct') continue;
-		played.push({ builtin: st.value.name, contrainte, voie: entry.voie.id });
+		const constraint = entry.decoratorTriple.contrainte;
+		if (constraint === 'direct') continue;
+		played.push({ builtin: st.value.name, constraint, method: entry.voie.id });
 	}
 	return played;
 }
@@ -190,13 +197,48 @@ describe('CLASSIC_CONSTRUCTIONS — scripts', () => {
 			const expected = EXPECTED[c.id];
 			for (const e of expected) {
 				// Le décorateur de contrainte est écrit dans le script…
-				expect(c.dsl).toMatch(new RegExp(`\\b${e.builtin}\\([^)]*\\) @${e.contrainte}\\b`));
+				expect(c.dsl).toMatch(new RegExp(`\\b${e.builtin}\\([^)]*\\) @${e.constraint}\\b`));
 			}
 			// …et la voie est bien celle que le moteur joue.
 			const { exec } = play(c.dsl);
 			expect(exec.loadError).toBeNull();
 			const played = playedChoreographies(exec);
-			for (const e of expected) expect(played).toContainEqual(e);
+			// Liste ENTIÈRE, dans l'ordre : une seconde chorégraphie qui change de voie fait rougir.
+			expect(played).toEqual(expected);
 		}
 	);
+
+	it.each(
+		CLASSIC_CONSTRUCTIONS.filter((c) => c.dsl.match(HARD_ARC)).map((c) => [c.title, c] as const)
+	)('%s : chaque arc écrit en dur passe par un point de la figure', (_title, c) => {
+		const arcs = [...c.dsl.matchAll(HARD_ARC)];
+		expect(arcs.length).toBeGreaterThan(0);
+		const { exec } = play(c.dsl);
+		const points = exec.figure
+			.getAllElements()
+			.map((el) => ({ label: el.label, pos: exec.figure.getPosition(el.id) }))
+			.filter((p) => p.label && p.pos)
+			.map((p) => ({
+				label: p.label as string,
+				x: geoToNumber(p.pos?.x ?? 0),
+				y: geoToNumber(p.pos?.y ?? 0)
+			}));
+		for (const [text, centreLabel, r, start, end] of arcs) {
+			const centre = points.find((p) => p.label === centreLabel);
+			expect(centre, text).toBeDefined();
+			if (!centre) continue;
+			// Le point visé (mesure prise, ou report) est sur l'arc : à la distance r du
+			// centre, dans le secteur [debut, fin] (degrés, à un demi-degré près).
+			const onArc = points.some((p) => {
+				if (p.label === centreLabel) return false;
+				const d = Math.hypot(p.x - centre.x, p.y - centre.y);
+				if (Math.abs(d - Number(r)) > 0.01) return false;
+				const angle = (Math.atan2(p.y - centre.y, p.x - centre.x) * 180) / Math.PI;
+				return [angle - 360, angle, angle + 360].some(
+					(a) => a >= Number(start) - 0.5 && a <= Number(end) + 0.5
+				);
+			});
+			expect(onArc, `${text} ne passe par aucun point de la figure`).toBe(true);
+		}
+	});
 });

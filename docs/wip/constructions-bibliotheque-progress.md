@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 2 du lot 1 en cours._
+_Mis à jour le 2026-12-09, PR 2 du lot 1 ouverte._
 
-- **État** : PR 1 (#3813) mergée, migration jouée en prod, code pas encore déployé. PR 2 (les 25 constructions) en cours, § 6.
-- **Prochaine action** : écrire les 25 scripts (`src/lib/constructions-library/classiques.ts`) + test qui les joue ; migration de contenu en brouillon ; vérif à l'écran ; revue ; PR.
-- **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
-- **Pièges en cours** : aucun.
+- **État** : PR 1 (#3813) mergée, migration en prod, code pas déployé. PR 2 (25 constructions en brouillon par migration `20261209175744`) ouverte, § 6.
+- **Prochaine action** : CI verte → `pnpm pr:merger` → `db:migrate` (4 conditions réunies, § 6) → David relit et publie dans l'éditeur.
+- **En attente de David** : (1) cacher axes et grille sur `/constructions/[id]` (`showGrid={false}`) ? (2) dépublier les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (3) libellé « Constructions » qui touche les bords de la barre latérale ; (4) effacer deux sondes non suivies du worktree (`.captures-fin.ts`, `src/lib/constructions-library/__tests__/sonde.test.ts`).
+- **Pièges en cours** : une retouche d'un script déjà en prod = NOUVELLE migration (celle-ci ignore les conflits).
 - **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot1` · `feat/constructions-bibliotheque-lot1`.
 
 ---
@@ -148,8 +148,8 @@ composables de 6e–5e en font 8 de plus.
 
 - **Nominal** : après `db:migrate`, le prof voit 25 brouillons neufs, chacun avec titre, description,
   niveau, groupe et rang ; chaque script se joue jusqu'au bout sans « ⚠ Arrêt ».
-- **Limite** : la migration rejouée n'ajoute rien de plus (identifiants fixes, `on conflict do
-nothing`) ; une construction déjà retouchée par le prof n'est pas écrasée.
+- **Limite** : la migration rejouée n'ajoute rien de plus (identifiants fixes, conflit ignoré) ;
+  une construction déjà retouchée par le prof n'est pas écrasée.
 - **Erreur** : un script qui ne se joue plus (moteur changé) fait rougir le test, pas la prod.
 - **Accès** : aucun changement (brouillons lus par le prof seul ; publiées comme avant).
 
@@ -162,3 +162,24 @@ Triangle équilatéral (6e) · 120 Symétrique au compas (6e) · 130–140 Perpe
 150–160 Parallèles au compas (5e) · 170 Médiatrice cercles de rayon AB (5e) · 180–190 Bissectrices au
 compas (5e) · 200 Reporter un angle · 210 Symétrique par rapport à un point · 220 Hauteur · 230
 Médiane · 240 Cercle circonscrit · 250 Centre d'un cercle (5e). Groupes : ceux du tableau du § 4.
+
+### Fait (2026-12-09)
+
+- Scripts écrits de zéro par `geometry-expert` (`classiques.ts`) ; migration générée
+  (`scripts/constructions-bibliotheque/migration-contenu.ts`), test qui la compare au générateur.
+- Tests : `classiques.test.ts` 84 (joué jusqu'au bout, voie de chorégraphie jouée = liste attendue
+  entière, chaque arc écrit en dur passe par un point de la figure — rouge vérifié en faussant un
+  rayon) ; intégration 3 (brouillons rangés avec description, invisibles d'un visiteur, rejouée sans
+  effet) — **rouge vérifié sans la migration** (fichier vidé : 2 rouges).
+- Vu à l'écran (Chromium, prof, base locale, lecteur amené à la fin) : 25/25 sans « ⚠ Arrêt » ni
+  erreur de console, figures justes. Remarques : axes et grille du lecteur gênent (droites
+  collées à l'axe des ordonnées) → question à David ; prime « ′ » peu lisible dans la police
+  de la toile (moteur, préexistant) ; noms des droites coupés au bord droit.
+- Revue `code-reviewer` (Opus) : aucun bloquant. Corrigés : bissectrices tracées en droite alors
+  que la consigne dit demi-droite (droite masquée, demi-droite d'origine O tracée) ; test de
+  chorégraphie en `toEqual` ; test des arcs ; description vérifiée en intégration ; identifiants
+  en anglais.
+- Accès : aucune policy changée, brouillons (prof seul). Pas de `security-auditor` : ni auth, ni
+  RLS, ni API, ni données d'élèves touchées (contenu seul).
+- Contournements du moteur notés dans `docs/systeme/geometrie/constructions.md` (arc de 1° pour
+  prendre un écartement, rayons d'arc en nombres, `_m` + `texte` pour les primes).

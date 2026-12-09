@@ -32,7 +32,7 @@ export interface ClassicConstruction {
 
 // ===== Constantes : scripts =====
 
-const MILIEU_REGLE = `# Milieu d’un segment à la règle graduée
+const MIDPOINT_RULER = `# Milieu d’un segment à la règle graduée
 @instruction("On veut placer le milieu I du segment [AB] avec la règle graduée.")
 @pause(1000)
 A = point(-3.6, -2)
@@ -46,7 +46,7 @@ I = milieu(A, B) @mesure +marqueurs
 @pause(2000)
 `;
 
-const CERCLE_PASSANT = `# Cercle de centre O passant par A
+const CIRCLE_THROUGH_POINT = `# Cercle de centre O passant par A
 @instruction("On veut tracer le cercle de centre O qui passe par le point A.")
 @pause(1000)
 O = point(0, -0.5)
@@ -66,7 +66,7 @@ segment(O, A, trait="tirets")
 @pause(2000)
 `;
 
-const PERPENDICULAIRE_EQUERRE = `# Perpendiculaire à l’équerre
+const PERPENDICULAR_SET_SQUARE = `# Perpendiculaire à l’équerre
 @instruction("On veut tracer la droite perpendiculaire à la droite (d) qui passe par le point M.")
 @pause(1000)
 U = point(-6, -2.5, visible=faux)
@@ -85,7 +85,7 @@ angle(V, H, M, marque="carre")
 @pause(2000)
 `;
 
-const CARRE_COTE = `# Carré de côté donné
+const SQUARE_FROM_SIDE = `# Carré de côté donné
 @instruction("On veut construire un carré ABCD de 4 cm de côté.")
 @pause(1000)
 @instruction("Un carré a quatre angles droits et quatre côtés de même longueur.")
@@ -130,7 +130,7 @@ marque_segment(D, A)
 @pause(2000)
 `;
 
-const RECTANGLE_DIMENSIONS = `# Rectangle de dimensions données
+const RECTANGLE_FROM_SIZES = `# Rectangle de dimensions données
 @instruction("On veut construire un rectangle ABCD de longueur 6 cm et de largeur 3,5 cm.")
 @pause(1000)
 @instruction("Un rectangle a quatre angles droits ; ses côtés opposés ont la même longueur.")
@@ -173,7 +173,7 @@ marque_segment(A, D, traits=2)
 @pause(2000)
 `;
 
-const PARALLELE_EQUERRE_GLISSER = `# Parallèle à l’équerre, en faisant glisser
+const PARALLEL_SET_SQUARE_SLIDE = `# Parallèle à l’équerre, en faisant glisser
 @instruction("On veut tracer la droite parallèle à la droite (d) qui passe par le point M.")
 @pause(1000)
 U = point(-6, -3, visible=faux)
@@ -188,7 +188,7 @@ d' = parallele(M, d) @equerre @epure
 @pause(2000)
 `;
 
-const PARALLELE_EQUERRE_DEUX_PERP = `# Parallèle par deux perpendiculaires, à l’équerre
+const PARALLEL_SET_SQUARE_TWO_PERP = `# Parallèle par deux perpendiculaires, à l’équerre
 @instruction("On veut tracer la droite parallèle à la droite (d) qui passe par le point M, avec deux perpendiculaires.")
 @pause(1000)
 U = point(-6, -3, visible=faux)
@@ -205,7 +205,7 @@ d' = parallele(M, d) @equerre @double_perpendiculaire +marqueurs
 @pause(2000)
 `;
 
-const MEDIATRICE_REGLE_EQUERRE = `# Médiatrice à la règle graduée et à l’équerre
+const BISECTOR_RULER_SET_SQUARE = `# Médiatrice à la règle graduée et à l’équerre
 @instruction("On veut tracer la médiatrice du segment [AB] avec la règle graduée et l’équerre.")
 @pause(1000)
 A = point(-2.4, 0.2)
@@ -221,7 +221,7 @@ d = mediatrice(A, B) @mesure +marqueurs
 @pause(2000)
 `;
 
-const MEDIATRICE_COMPAS_ARCS = `# Médiatrice au compas (arcs égaux)
+const BISECTOR_COMPASS_ARCS = `# Médiatrice au compas (arcs égaux)
 @instruction("On veut tracer la médiatrice du segment [AB] au compas, sans rien mesurer.")
 @pause(1000)
 A = point(-2.5, -1.5)
@@ -237,7 +237,7 @@ d = mediatrice(A, B) @euclide +arcs
 @pause(2000)
 `;
 
-const BISSECTRICE_RAPPORTEUR = `# Bissectrice au rapporteur
+const ANGLE_BISECTOR_PROTRACTOR = `# Bissectrice au rapporteur
 @instruction("On veut tracer la bissectrice de l’angle AOB avec le rapporteur.")
 @pause(1000)
 O = point(-4, -2.5)
@@ -250,12 +250,19 @@ demidroite(O, B)
 @pause(2500)
 @instruction("1. On mesure l’angle AOB avec le rapporteur. 2. On calcule la moitié de sa mesure et on marque un repère. 3. À la règle, on trace la demi-droite qui part de O et passe par ce repère.")
 d = bissectrice(A, O, B) @mesure +marqueurs
+@pause(500)
+@instruction("La bissectrice est la demi-droite d’origine O : on efface ce qui dépasse derrière O.")
+_u = point(O, longueur=4, direction=A, visible=faux)
+_v = point(O, longueur=4, direction=B, visible=faux)
+_w = milieu(_u, _v, visible=faux)
+masque(d)
+d = demidroite(O, _w)
 @pause(1000)
 @instruction("Les deux angles codés ont la même mesure : (d) est la bissectrice de l’angle AOB.")
 @pause(2000)
 `;
 
-const TRIANGLE_EQUILATERAL = `# Triangle équilatéral au compas
+const EQUILATERAL_TRIANGLE = `# Triangle équilatéral au compas
 @instruction("On veut construire un triangle équilatéral ABC à partir du côté [AB].")
 @pause(1000)
 A = point(-2.5, -2.5)
@@ -275,7 +282,7 @@ marque_segment(C, A)
 @pause(2000)
 `;
 
-const SYMETRIQUE_AXE_COMPAS = `# Symétrique d’un point au compas
+const REFLECTION_COMPASS = `# Symétrique d’un point au compas
 @instruction("On veut construire le symétrique M′ du point M par rapport à la droite (d), au compas.")
 @pause(1000)
 U = point(-6, -3.5, visible=faux)
@@ -309,7 +316,7 @@ marque_segment(_h, _m, traits=2)
 @pause(2000)
 `;
 
-const PERPENDICULAIRE_ARCS_EGAUX = `# Perpendiculaire au compas (arcs égaux)
+const PERPENDICULAR_EQUAL_ARCS = `# Perpendiculaire au compas (arcs égaux)
 @instruction("On veut tracer, au compas, la droite perpendiculaire à (d) qui passe par le point M.")
 @pause(1000)
 A = point(-5, -0.5)
@@ -326,7 +333,7 @@ angle(B, H, M, marque="carre")
 @pause(2000)
 `;
 
-const PERPENDICULAIRE_RAYON_LIBRE = `# Perpendiculaire au compas (rayon libre)
+const PERPENDICULAR_FREE_RADIUS = `# Perpendiculaire au compas (rayon libre)
 @instruction("On veut tracer, au compas, la droite perpendiculaire à (d) qui passe par le point M.")
 @pause(1000)
 U = point(-6, -0.5, visible=faux)
@@ -343,7 +350,7 @@ angle(V, H, M, marque="carre")
 @pause(2000)
 `;
 
-const PARALLELE_COMPAS_DEUX_PERP = `# Parallèle par deux perpendiculaires, au compas
+const PARALLEL_COMPASS_TWO_PERP = `# Parallèle par deux perpendiculaires, au compas
 @instruction("On veut tracer, au compas, la droite parallèle à (d) qui passe par le point M.")
 @pause(1000)
 U = point(-6, -1.5, visible=faux)
@@ -360,7 +367,7 @@ d' = parallele(M, d) @euclide @double_perpendiculaire +arcs
 @pause(2000)
 `;
 
-const PARALLELE_COMPAS_PARALLELOGRAMME = `# Parallèle au compas (parallélogramme)
+const PARALLEL_COMPASS_PARALLELOGRAM = `# Parallèle au compas (parallélogramme)
 @instruction("On veut tracer, au compas, la droite parallèle à (AB) qui passe par le point M.")
 @pause(1000)
 A = point(-4, -2.5)
@@ -377,7 +384,7 @@ d' = parallele(M, A, B) @euclide +arcs
 @pause(2000)
 `;
 
-const MEDIATRICE_COMPAS_RAYON_AB = `# Médiatrice au compas (cercles de rayon AB)
+const BISECTOR_COMPASS_RADIUS_AB = `# Médiatrice au compas (cercles de rayon AB)
 @instruction("On veut tracer la médiatrice du segment [AB] au compas, avec un écartement égal à AB.")
 @pause(1000)
 A = point(-2.4, -0.3)
@@ -393,7 +400,7 @@ d = mediatrice(A, B) @euclide @cercles_rayon_ab +arcs
 @pause(2000)
 `;
 
-const BISSECTRICE_ARCS_EGAUX = `# Bissectrice au compas (arcs égaux)
+const ANGLE_BISECTOR_EQUAL_ARCS = `# Bissectrice au compas (arcs égaux)
 @instruction("On veut tracer la bissectrice de l’angle AOB au compas.")
 @pause(1000)
 O = point(-4, -2.5)
@@ -404,12 +411,19 @@ demidroite(O, B)
 @pause(1000)
 @instruction("1. Pointe en O, on trace un arc qui coupe les deux côtés de l’angle. 2. Avec un même écartement, on trace deux arcs centrés sur ces deux points : ils se croisent. 3. On trace la demi-droite qui part de O et passe par ce croisement.")
 d = bissectrice(A, O, B) @euclide +arcs
+@pause(500)
+@instruction("La bissectrice est la demi-droite d’origine O : on efface ce qui dépasse derrière O.")
+_u = point(O, longueur=4, direction=A, visible=faux)
+_v = point(O, longueur=4, direction=B, visible=faux)
+_w = milieu(_u, _v, visible=faux)
+masque(d)
+d = demidroite(O, _w)
 @pause(1000)
 @instruction("(d) partage l’angle AOB en deux angles de même mesure.")
 @pause(2000)
 `;
 
-const BISSECTRICE_ARC_MILIEU = `# Bissectrice au compas (arc et milieu)
+const ANGLE_BISECTOR_ARC_MIDPOINT = `# Bissectrice au compas (arc et milieu)
 @instruction("On veut tracer la bissectrice de l’angle AOB au compas et à la règle.")
 @pause(1000)
 O = point(-4, -2.5)
@@ -420,12 +434,19 @@ demidroite(O, B)
 @pause(1000)
 @instruction("1. Pointe en O, on trace un arc qui coupe les deux côtés de l’angle. 2. On place le milieu du segment qui joint ces deux points. 3. On trace la demi-droite qui part de O et passe par ce milieu.")
 d = bissectrice(A, O, B) @euclide @arc_milieu +arcs
+@pause(500)
+@instruction("La bissectrice est la demi-droite d’origine O : on efface ce qui dépasse derrière O.")
+_u = point(O, longueur=4, direction=A, visible=faux)
+_v = point(O, longueur=4, direction=B, visible=faux)
+_w = milieu(_u, _v, visible=faux)
+masque(d)
+d = demidroite(O, _w)
 @pause(1000)
 @instruction("(d) partage l’angle AOB en deux angles de même mesure.")
 @pause(2000)
 `;
 
-const REPORTER_ANGLE = `# Reporter un angle au compas
+const COPY_ANGLE = `# Reporter un angle au compas
 @instruction("On veut reproduire l’angle AOB à partir de la demi-droite [EF), au compas, sans rapporteur.")
 @pause(1000)
 O = point(-6, -2.5)
@@ -448,7 +469,7 @@ demidroite(E, G)
 @pause(2000)
 `;
 
-const SYMETRIQUE_CENTRE = `# Symétrique d’un point par rapport à un point
+const POINT_REFLECTION = `# Symétrique d’un point par rapport à un point
 @instruction("On veut construire le symétrique M′ du point M par rapport au point O.")
 @pause(1000)
 M = point(-4, 2)
@@ -474,7 +495,7 @@ marque_segment(O, _m)
 @pause(2000)
 `;
 
-const HAUTEURS_TRIANGLE = `# Hauteurs d’un triangle
+const TRIANGLE_ALTITUDES = `# Hauteurs d’un triangle
 @instruction("On veut tracer deux hauteurs du triangle ABC à l’équerre. Ici, l’angle en B est obtus.")
 @pause(1000)
 A = point(-6, -3)
@@ -510,7 +531,7 @@ angle(B, K, A, marque="carre")
 @pause(2000)
 `;
 
-const MEDIANE_TRIANGLE = `# Médiane d’un triangle
+const TRIANGLE_MEDIAN = `# Médiane d’un triangle
 @instruction("On veut tracer la médiane issue de A du triangle ABC.")
 @pause(1000)
 A = point(-1.5, 3.5)
@@ -530,7 +551,7 @@ segment(A, I, couleur="rouge", epaisseur=2)
 @pause(2000)
 `;
 
-const CERCLE_CIRCONSCRIT = `# Cercle circonscrit à un triangle
+const CIRCUMCIRCLE = `# Cercle circonscrit à un triangle
 @instruction("On veut tracer le cercle qui passe par les trois sommets du triangle ABC.")
 @pause(1000)
 A = point(-4, -2.5)
@@ -550,7 +571,7 @@ O = centre(c)
 @pause(2000)
 `;
 
-const CENTRE_CERCLE = `# Retrouver le centre d’un cercle
+const CIRCLE_CENTRE = `# Retrouver le centre d’un cercle
 @instruction("On a tracé un cercle, mais on ne connaît pas son centre. On veut le retrouver.")
 @pause(1000)
 _o = point(0, -0.5, visible=faux)
@@ -593,7 +614,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: 'CE2',
 		group: 'Milieu',
 		rank: 10,
-		dsl: MILIEU_REGLE
+		dsl: MIDPOINT_RULER
 	},
 	{
 		id: '6d4d2b3d-22d1-4940-a05c-290a87d7825f',
@@ -603,7 +624,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: 'CM1',
 		group: 'Cercle',
 		rank: 20,
-		dsl: CERCLE_PASSANT
+		dsl: CIRCLE_THROUGH_POINT
 	},
 	{
 		id: 'ae175c26-e5e0-447e-965a-eef3e98f98db',
@@ -613,7 +634,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: 'CM1',
 		group: 'Perpendiculaire',
 		rank: 30,
-		dsl: PERPENDICULAIRE_EQUERRE
+		dsl: PERPENDICULAR_SET_SQUARE
 	},
 	{
 		id: '6d07626f-67fa-4618-b8a2-f589a2084efd',
@@ -623,7 +644,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: 'CM1',
 		group: 'Carré',
 		rank: 40,
-		dsl: CARRE_COTE
+		dsl: SQUARE_FROM_SIDE
 	},
 	{
 		id: '256db0d4-7c34-4c69-99f7-2c2956ac8a21',
@@ -633,7 +654,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: 'CM1',
 		group: 'Rectangle',
 		rank: 50,
-		dsl: RECTANGLE_DIMENSIONS
+		dsl: RECTANGLE_FROM_SIZES
 	},
 	{
 		id: 'c91893ae-6f23-454d-a945-c58da29aff3d',
@@ -643,7 +664,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '6',
 		group: 'Parallèle',
 		rank: 60,
-		dsl: PARALLELE_EQUERRE_GLISSER
+		dsl: PARALLEL_SET_SQUARE_SLIDE
 	},
 	{
 		id: '06c45311-bf7f-4e58-9d36-b43fc11049c7',
@@ -653,7 +674,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '6',
 		group: 'Parallèle',
 		rank: 70,
-		dsl: PARALLELE_EQUERRE_DEUX_PERP
+		dsl: PARALLEL_SET_SQUARE_TWO_PERP
 	},
 	{
 		id: '1a791b3d-a984-4bef-a4a9-e3f8e29abc5f',
@@ -663,7 +684,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '6',
 		group: 'Médiatrice',
 		rank: 80,
-		dsl: MEDIATRICE_REGLE_EQUERRE
+		dsl: BISECTOR_RULER_SET_SQUARE
 	},
 	{
 		id: 'db7ad6cc-83fa-448d-b87a-36f4d6d4133a',
@@ -673,7 +694,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '6',
 		group: 'Médiatrice',
 		rank: 90,
-		dsl: MEDIATRICE_COMPAS_ARCS
+		dsl: BISECTOR_COMPASS_ARCS
 	},
 	{
 		id: '3c118b05-6ea1-442f-bb3f-dfc40a19324c',
@@ -683,7 +704,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '6',
 		group: 'Bissectrice',
 		rank: 100,
-		dsl: BISSECTRICE_RAPPORTEUR
+		dsl: ANGLE_BISECTOR_PROTRACTOR
 	},
 	{
 		id: 'a57ebd52-501f-46b0-8c85-944cc3b3de22',
@@ -693,7 +714,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '6',
 		group: 'Triangles',
 		rank: 110,
-		dsl: TRIANGLE_EQUILATERAL
+		dsl: EQUILATERAL_TRIANGLE
 	},
 	{
 		id: '260f44db-fc9f-4450-9d2b-ed6a8c0fc45f',
@@ -703,7 +724,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '6',
 		group: 'Symétrie axiale',
 		rank: 120,
-		dsl: SYMETRIQUE_AXE_COMPAS
+		dsl: REFLECTION_COMPASS
 	},
 	{
 		id: 'b31a7631-f7eb-4826-924d-7215e5670a33',
@@ -713,7 +734,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Perpendiculaire',
 		rank: 130,
-		dsl: PERPENDICULAIRE_ARCS_EGAUX
+		dsl: PERPENDICULAR_EQUAL_ARCS
 	},
 	{
 		id: 'f483023a-61f2-44a1-a536-c0707da561e0',
@@ -723,7 +744,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Perpendiculaire',
 		rank: 140,
-		dsl: PERPENDICULAIRE_RAYON_LIBRE
+		dsl: PERPENDICULAR_FREE_RADIUS
 	},
 	{
 		id: 'a567c282-cc76-4e23-a164-a95bca99cb97',
@@ -733,7 +754,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Parallèle',
 		rank: 150,
-		dsl: PARALLELE_COMPAS_DEUX_PERP
+		dsl: PARALLEL_COMPASS_TWO_PERP
 	},
 	{
 		id: 'f48b6417-ae44-419e-9714-37f485106fe0',
@@ -743,7 +764,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Parallèle',
 		rank: 160,
-		dsl: PARALLELE_COMPAS_PARALLELOGRAMME
+		dsl: PARALLEL_COMPASS_PARALLELOGRAM
 	},
 	{
 		id: 'e2c2f66c-695a-49a6-a8ae-55b27a018ef7',
@@ -753,7 +774,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Médiatrice',
 		rank: 170,
-		dsl: MEDIATRICE_COMPAS_RAYON_AB
+		dsl: BISECTOR_COMPASS_RADIUS_AB
 	},
 	{
 		id: '6296e855-aa7d-49bd-b8ee-413ccfbaaab0',
@@ -763,7 +784,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Bissectrice',
 		rank: 180,
-		dsl: BISSECTRICE_ARCS_EGAUX
+		dsl: ANGLE_BISECTOR_EQUAL_ARCS
 	},
 	{
 		id: '4fb7ae5c-770c-4c1a-8e0d-bb6cca28328b',
@@ -773,7 +794,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Bissectrice',
 		rank: 190,
-		dsl: BISSECTRICE_ARC_MILIEU
+		dsl: ANGLE_BISECTOR_ARC_MIDPOINT
 	},
 	{
 		id: '5db9823c-b1cb-419c-a460-081974a98e65',
@@ -783,7 +804,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Angle',
 		rank: 200,
-		dsl: REPORTER_ANGLE
+		dsl: COPY_ANGLE
 	},
 	{
 		id: '604633bf-8a22-4d1e-a03b-145e7018c6a4',
@@ -793,7 +814,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Symétrie centrale',
 		rank: 210,
-		dsl: SYMETRIQUE_CENTRE
+		dsl: POINT_REFLECTION
 	},
 	{
 		id: '4472e248-9617-4e70-8c9b-cb6a2663f7d3',
@@ -803,7 +824,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Triangle',
 		rank: 220,
-		dsl: HAUTEURS_TRIANGLE
+		dsl: TRIANGLE_ALTITUDES
 	},
 	{
 		id: '2fb791a3-8b63-4dc3-ab30-9b53e90bfa10',
@@ -813,7 +834,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Triangle',
 		rank: 230,
-		dsl: MEDIANE_TRIANGLE
+		dsl: TRIANGLE_MEDIAN
 	},
 	{
 		id: '232afba3-a271-436b-a847-85d234163418',
@@ -823,7 +844,7 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Cercle',
 		rank: 240,
-		dsl: CERCLE_CIRCONSCRIT
+		dsl: CIRCUMCIRCLE
 	},
 	{
 		id: 'a7f5aad2-5d8c-417f-8791-53b738cdf08c',
@@ -833,6 +854,6 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		grade: '5',
 		group: 'Cercle',
 		rank: 250,
-		dsl: CENTRE_CERCLE
+		dsl: CIRCLE_CENTRE
 	}
 ];

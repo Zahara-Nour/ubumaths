@@ -60,7 +60,7 @@ function valuesRow(c: ClassicConstruction): string {
 /** Le texte complet de la migration. */
 export function buildMigration(constructions: readonly ClassicConstruction[]): string {
 	const ids = constructions.map((c) => `--   ${quote(c.id)}`).join(',\n');
-	const sommaire = constructions
+	const summary = constructions
 		.map((c) => `--   ${String(c.rank).padStart(3)} ${c.grade.padEnd(3)} « ${c.title} »`)
 		.join('\n');
 	return `-- ============================================================================
@@ -73,7 +73,7 @@ export function buildMigration(constructions: readonly ClassicConstruction[]): s
 -- src/lib/constructions-library/classiques.ts — ne pas éditer à la main.
 --
 -- Rang, niveau, titre :
-${sommaire}
+${summary}
 --
 -- ── ACCÈS ───────────────────────────────────────────────────────────────────
 -- Aucune policy ne change. Les lignes sont des BROUILLONS (is_public = false) : lues

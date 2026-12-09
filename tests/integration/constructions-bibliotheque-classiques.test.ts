@@ -6,7 +6,7 @@
  * les constructions de `src/lib/constructions-library/classiques.ts` arrivent par une
  * migration, EN BROUILLON ; David les publie une par une. Donc :
  * - après les migrations, chacune est en base, non publiée, rangée (niveau, groupe, rang) ;
- * - un visiteur n'en voit aucune ;
+ * - un anon n'en voit aucune ;
  * - rejouer la migration n'ajoute rien et n'écrase pas une construction retouchée.
  *
  * @vitest-environment node
@@ -31,9 +31,10 @@ const ANON_KEY =
 const MIGRATIONS = join(process.cwd(), 'supabase/migrations');
 const IDS = CLASSIC_CONSTRUCTIONS.map((c) => c.id);
 
-interface Ligne {
+interface Row {
 	id: string;
 	title: string;
+	description: string | null;
 	is_public: boolean | null;
 	format: string;
 	grade: string | null;
@@ -46,17 +47,17 @@ interface Ligne {
 // HELPERS
 // ============================================================================
 
-function migration(): string {
-	const [fichier] = readdirSync(MIGRATIONS).filter((f) =>
+function migrationSql(): string {
+	const [file] = readdirSync(MIGRATIONS).filter((f) =>
 		f.endsWith('_constructions_bibliotheque_classiques.sql')
 	);
-	return readFileSync(join(MIGRATIONS, fichier), 'utf-8');
+	return readFileSync(join(MIGRATIONS, file), 'utf-8');
 }
 
-async function lignes(): Promise<Ligne[]> {
+async function fetchRows(): Promise<Row[]> {
 	const pg = await getPostgresClient();
-	const { rows } = await pg.query<Ligne>(
-		`select id, title, is_public, format, grade, group_label, rank, dsl_script
+	const { rows } = await pg.query<Row>(
+		`select id, title, description, is_public, format, grade, group_label, rank, dsl_script
 		 from constructions where id = any($1::uuid[]) order by rank`,
 		[IDS]
 	);
@@ -69,30 +70,31 @@ async function lignes(): Promise<Ligne[]> {
 
 describe('constructions classiques : arrivée en brouillon', () => {
 	it('chacune est en base, non publiée, rangée comme dans la source', async () => {
-		const enBase = await lignes();
-		expect(enBase).toHaveLength(CLASSIC_CONSTRUCTIONS.length);
+		const rows = await fetchRows();
+		expect(rows).toHaveLength(CLASSIC_CONSTRUCTIONS.length);
 		for (const c of CLASSIC_CONSTRUCTIONS) {
-			const l = enBase.find((x) => x.id === c.id);
-			expect(l, c.title).toMatchObject({
+			const row = rows.find((x) => x.id === c.id);
+			expect(row, c.title).toMatchObject({
 				title: c.title,
 				is_public: false,
 				format: 'dsl',
 				grade: c.grade,
 				group_label: c.group,
 				rank: c.rank,
-				dsl_script: c.dsl
+				dsl_script: c.dsl,
+				description: c.description
 			});
 		}
 	});
 
-	it('un visiteur n’en voit aucune', async () => {
-		const visiteur = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+	it('un anon n’en voit aucune', async () => {
+		const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, {
 			auth: { persistSession: false, autoRefreshToken: false }
 		});
-		const { data, error } = await visiteur.rpc('get_public_constructions');
+		const { data, error } = await anon.rpc('get_public_constructions');
 		expect(error).toBeNull();
-		const visibles = (data ?? []).map((c) => c.id);
-		expect(visibles.filter((id) => IDS.includes(id))).toEqual([]);
+		const visibleIds = (data ?? []).map((c) => c.id);
+		expect(visibleIds.filter((id) => IDS.includes(id))).toEqual([]);
 	});
 
 	it('rejouée, elle n’ajoute rien et n’écrase pas une construction retouchée', async () => {
@@ -103,7 +105,7 @@ describe('constructions classiques : arrivée en brouillon', () => {
 				IDS[0],
 				'zz-retouchée par le prof'
 			]);
-			await pg.query(migration());
+			await pg.query(migrationSql());
 			const { rows } = await pg.query<{ n: number; titre: string; publiee: boolean }>(
 				`select (select count(*)::int from constructions where id = any($1::uuid[])) as n,
 				        title as titre, is_public as publiee
