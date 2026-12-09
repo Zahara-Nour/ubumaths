@@ -664,6 +664,14 @@ dépendance) :
   moitiés (`fivenum` garde la médiane dans chaque moitié quand n est impair) : elle y est écrite
   avec `median`. La droite de `lm` est juste à ~2 × 10⁻¹³ près, même sur des années (mesuré
   face aux fractions de Python) ; une référence nulle à l'arrondi près se compare en absolu.
+- La somme S = X + Y n'a pas non plus de référence mpmath : `tests/fixtures/lois/somme-reference.json`
+  est produit par R, `scripts/lois/valeurs-somme.py`, par convolution (toutes les paires pour deux
+  lois finies, sommes de masses pour B + B et P + P, `integrate` pour N + N et χ² + χ²) ; le test,
+  `src/lib/ubumark/__tests__/stat-chart/somme-reference.test.ts`, lit X et Y comme le bloc et
+  vérifie que la loi nommée par `resolveLawSum` est bien la convolution. Les lois finies se
+  comparent en logarithmes : en flottants ordinaires, R perdrait les 46 valeurs extrêmes de
+  B(500 ; 0,3) + B(499 ; 0,5) (10⁻⁴¹¹), que nos fractions exactes gardent. Les valeurs d'un
+  tableau (0,1 ; 1/3) sont mises sur un dénominateur commun avant d'être additionnées par R.
 
 ⚠️ **Binomiale exacte, géométrique, uniforme, densités (hors Φ, Φ⁻¹ et quantiles normal et
 exponentiel, testés dans le module), seuils, somme de lois et cent intervalles** n'ont pas de test
@@ -682,10 +690,11 @@ réécrit, sa probabilité — `ubumark/utils/law-handles.ts`) : `src/lib/atelie
 la loi qui suit le curseur de ses paramètres (le cadre imposé `LawData.frame`, posé par le code
 seulement : la densité refaite sur lui, le haut des bâtons qui ne descend pas pendant un glissé) :
 `src/lib/atelier/__tests__/parametres-au-curseur.test.ts`, la somme de deux lois :
-`src/lib/ubumark/__tests__/stat-chart/law-sums.test.ts`, les cent intervalles :
+`src/lib/ubumark/__tests__/stat-chart/law-sums.test.ts` (et face à R :
+`somme-reference.test.ts`), les cent intervalles :
 `src/lib/atelier/__tests__/cent-intervalles.test.ts`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-09._
 
 ## Décisions
 
