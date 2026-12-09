@@ -775,6 +775,8 @@ _Vérifié le 2026-12-08 (mesures de taille et de durée exceptées)._
 - [ ] Tests composants notebook (`CheckpointCell`, carnet d'élève lu par autrui, sorties MIME restreintes, glisser-déposer ✅ ; les autres `.svelte` non testés, manuels)
 - [ ] Variable inspector sidebar dans notebook
 - [ ] Notebook search (find in cells)
+- [ ] Soumission par requête directe à la base (sans passer par l'API, relevé le 2026-12-09, #3823) : `is_correct` vient du client (ADR 0010, assumé), et le **consentement parental** n'est pas vérifié par la base — aucune policy du projet ne le lit (sujet transversal, futur chantier)
+- [ ] `max_attempts` contournable : la soumission sans distribution (`assignment_id` nul) échappe à `check_max_attempts` ; à corriger quand un prof utilisera la limite (aucune distribution en prod au 2026-12-09)
 
 ### Backlog Notebook V2 (post-V1 features 2026-06)
 

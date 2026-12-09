@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3823._
+_Mis à jour le 2026-12-10 : chantier CLOS._
 
-- **État** : correctif mergé (#3823) et migration `20261209224228` jouée en prod (`db:migrate`, vérifié : déclencheur DEFINER, toujours 2 policies SELECT seulement). Les soumissions Python passent ; aucun `deploy:prod` nécessaire (le code en prod appelait déjà l'endpoint).
-- **Prochaine action** : selon la réponse de David sur les « Suites possibles » ; sinon clore le chantier (verser, archiver le journal) et passer aux suites de Blocs.
-- **En attente de David** : traiter ou non les deux défauts préexistants (verdict forgeable par POST direct, qui contourne aussi le consentement ; `max_attempts` contournable).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : retirés par `pr:merger`.
+- **État** : clos. Correctif #3823 mergé, migration `20261209224228` en prod. Durable versé dans `docs/systeme/python/README.md` (Mastery automatique, Lacunes connues) et `docs/systeme/base-de-donnees.md` (§ Python).
+- **Suites** (décision de David le 2026-12-10, sur recommandation) : verdict client falsifiable → rien (ADR 0010) ; consentement non vérifié par la base → futur chantier transversal ; `max_attempts` → plus tard, quand la limite servira.
 
 ## Le défaut
 
