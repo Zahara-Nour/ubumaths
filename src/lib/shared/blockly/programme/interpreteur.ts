@@ -69,6 +69,11 @@ export interface OptionsProgramme {
 	/** Tirage au hasard dans [0 ; 1[ (par défaut `Math.random`) : fixé pour les tests et la correction. */
 	alea?: () => number;
 	limitePas?: number;
+	/**
+	 * Valeurs données à des variables avant l'exécution, par nom (exercices : « n vaut 4 au
+	 * départ »). Un nom absent du programme est ignoré ; les listes sont copiées.
+	 */
+	valeursDeDepart?: Readonly<Record<string, Valeur>>;
 }
 
 /** Entrées d'instructions d'un bloc ; les autres entrées portent des valeurs. */
@@ -121,7 +126,8 @@ const INSTRUCTIONS: ReadonlySet<string> = new Set([
 	...INSTRUCTIONS_TORTUE
 ]);
 
-const VALEURS: ReadonlySet<string> = new Set([
+/** Blocs valeurs (une pile qui commence par l'un d'eux ne fait rien : ignorée). */
+export const VALEURS: ReadonlySet<string> = new Set([
 	'math_number',
 	'text',
 	'logic_boolean',
@@ -312,6 +318,11 @@ function* tousLesBlocs(bloc: BlocLu | undefined): Generator<BlocLu> {
 	}
 }
 
+/** Copie profonde d'une valeur donnée au départ : le programme ne change pas celle de l'appelant. */
+function copieDe(valeur: Valeur): Valeur {
+	return Array.isArray(valeur) ? valeur.map(copieDe) : valeur;
+}
+
 /** Nombre entier ≥ 0 d'un champ d'état de mutateur (`itemCount`, `elseIfCount`), 0 sinon. */
 function compteDe(extra: unknown, cle: string): number {
 	if (typeof extra !== 'object' || extra === null) return 0;
@@ -380,6 +391,11 @@ export function executerProgramme(
 
 	/** Variables, par identifiant Blockly : deux noms proches (« Côté », « cote ») restent distincts. */
 	const variables = new Map<string, Valeur>();
+	const departs = options.valeursDeDepart ?? {};
+	for (const [id, nom] of noms) {
+		// `hasOwn` : une variable nommée « constructor » ne lit pas le prototype
+		if (Object.hasOwn(departs, nom)) variables.set(id, copieDe(departs[nom]));
+	}
 
 	function idDeVariable(bloc: BlocLu): string {
 		const champ = bloc.champs.VAR;
