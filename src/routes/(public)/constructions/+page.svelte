@@ -227,18 +227,20 @@
 			</span>
 		</h2>
 
-		<div class="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filtrer par niveau">
-			{#each LEVEL_FILTERS as filter (filter.value)}
-				<Button
-					size="sm"
-					variant={levelFilter === filter.value ? 'default' : 'outline'}
-					aria-pressed={levelFilter === filter.value}
-					onclick={() => (levelFilter = filter.value)}
-				>
-					{filter.label}
-				</Button>
-			{/each}
-		</div>
+		{#if publishedConstructions.length > 0}
+			<div class="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filtrer par niveau">
+				{#each LEVEL_FILTERS as filter (filter.value)}
+					<Button
+						size="sm"
+						variant={levelFilter === filter.value ? 'default' : 'outline'}
+						aria-pressed={levelFilter === filter.value}
+						onclick={() => (levelFilter = filter.value)}
+					>
+						{filter.label}
+					</Button>
+				{/each}
+			</div>
+		{/if}
 
 		{#if publishedConstructions.length === 0}
 			<Card.Root class="border-dashed">

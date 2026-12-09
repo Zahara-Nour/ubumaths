@@ -136,7 +136,8 @@ export function groupByManner<T extends LibraryItem>(items: readonly T[]): Manne
 
 /**
  * Champs de rangement du formulaire de l'éditeur → corps de requête de l'API.
- * Niveau vide = hors programme (null) ; rang vide ou illisible = aucun (null).
+ * Niveau vide = hors programme (null) ; rang vide ou illisible = aucun (null) ; un rang
+ * décimal part tel quel pour que l'API le refuse.
  */
 export function libraryFieldsToBody(fields: {
 	grade: string;
@@ -154,6 +155,7 @@ export function libraryFieldsToBody(fields: {
 	return {
 		grade: isLibraryGrade(fields.grade) ? fields.grade : null,
 		group_label: fields.groupLabel.trim() === '' ? null : fields.groupLabel.trim(),
-		rank: rank !== null && Number.isInteger(rank) ? rank : null
+		// Rang décimal ou hors bornes : envoyé tel quel, l'API répond 400 (rien d'effacé en silence).
+		rank: rank !== null && Number.isFinite(rank) ? rank : null
 	};
 }

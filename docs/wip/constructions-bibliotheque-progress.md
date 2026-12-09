@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-09, PR 1 du lot 1 (rangement) en revue, pas encore ouverte._
 
 - **État** : PR 1 du lot 1 codée sur la branche (§ 5) : migration `20261209171930` (niveau, groupe, rang), API, liste filtrée et groupée, champs de l'éditeur. Tests verts, rendu vu. Migration PAS jouée en prod.
-- **Prochaine action** : revues (code-reviewer + security-auditor) → PR → merge → `db:migrate` (4 conditions, § 5) ; puis PR 2 : écrire les 25 constructions du lot 1 (§ 4).
+- **Prochaine action** : security-auditor (code-reviewer fait : 0 bloquant, mineurs 1 et 3 corrigés) → PR → merge → `db:migrate` (4 conditions, § 5) ; puis PR 2 : écrire les 25 constructions du lot 1 (§ 4).
 - **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque` · `feat/constructions-bibliotheque`.
@@ -124,3 +124,6 @@ composables de 6e–5e en font 8 de plus.
   deux lignes), éditeur (création et modification ; case native remplacée par `MyCheckbox`).
 - Vu à l'écran (base locale, 6 constructions « zz-démo » retirées après) : ordi et iPhone, 0 erreur ;
   Chrome : filtres 5e / CE–CM / 3e (message vide), PUT 200 puis 400 sur `T_SPE`.
+- Revue `code-reviewer` : aucun bloquant. Corrigés : un rang décimal saisi part tel quel (l'API
+  répond 400 au lieu d'effacer le rang en silence) ; filtres cachés quand rien n'est publié. Laissé :
+  les brouillons du prof ne sont pas filtrés par niveau (voulu, la section « Publiées » seule l'est).

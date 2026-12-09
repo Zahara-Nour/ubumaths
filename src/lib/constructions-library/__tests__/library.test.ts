@@ -126,7 +126,7 @@ describe('champs de l’éditeur → API', () => {
 		expect(libraryFieldsToBody({ grade: '5', groupLabel: '', rank: null }).rank).toBeNull();
 	});
 
-	it('rang décimal → null (l’API le refuserait)', () => {
-		expect(libraryFieldsToBody({ grade: '5', groupLabel: '', rank: '1.5' }).rank).toBeNull();
+	it('rang décimal envoyé tel quel : l’API le refuse, rien n’est effacé', () => {
+		expect(libraryFieldsToBody({ grade: '5', groupLabel: '', rank: '1.5' }).rank).toBe(1.5);
 	});
 });
