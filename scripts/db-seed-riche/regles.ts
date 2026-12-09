@@ -189,6 +189,9 @@ export const INVENTE: readonly string[] = [
 	'python_file_assignments',
 	'python_notebook_assignments',
 	'python_notebook_checkpoint_runs',
+	// Exercices Blocs donnés, et les essais des élèves (blockly-playground, étape 3)
+	'blockly_exercise_assignments',
+	'blockly_exercise_attempts',
 	// Échanges et modération
 	'conversations',
 	'conversation_participants',
