@@ -99,6 +99,8 @@ on:
       - 'src/lib/geometry-core/**'
       # Rapporteur posé imprimé (protractor-typst.ts) : rayon de référence du dessin
       - 'src/lib/constructions-v2/constants.ts'
+      # Constructions classiques insérées par migration (constructions-bibliotheque-classiques.test.ts)
+      - 'src/lib/constructions-library/classiques.ts'
       # Bloc ```courbe : suites (parseur)
       - 'src/lib/grapheur/sequence.ts'
       # Bloc ```qr : adresse (parseur) et matrice (générateur Typst)
