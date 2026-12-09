@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, PR 3a codée, revues faites, décisions de David reçues._
+_Mis à jour le 2026-12-09, findings de la PR 3a corrigés, PR à ouvrir._
 
-- **État** : PR 3a (affectations, essais, résultats : base + API, § 12) commitée sur `feat/blockly-affectation`, poussée sans PR ; tests verts (RLS 19, routes 17, unitaires 5) ; revues faites (findings en § 12, audit sans bloquant) ; code de 2b, 2c PAS en prod · **Prochaine action** : corriger TOUS les findings de § 12 (test vu rouge avant chacun) avec les réponses de David en fin de § 12 : essai compté d'office sans `affectationId` (nominative d'abord), plafond caché 200, `lireResultats` agrégé, `essaisFaits` par `compterEssais`, 23514 → statut clair, message Zod, tests course / `epuise` / affectation nominative non publique ; puis `git merge origin/main` (conflit possible `docs/systeme/base-de-donnees.md`), `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, `db:migrate` (4 conditions réunies) · **En attente de David** : `deploy:prod` (rien d'autre) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
+- **État** : PR 3a (§ 12) + correctifs de la revue et de l'audit (commit `0e4b695957`, nouvelle migration `20261209195740` : totaux SECURITY INVOKER) sur `feat/blockly-affectation`, `origin/main` fusionné ; tests verts (RLS 20, routes 22, unitaires 8) ; code de 2b, 2c PAS en prod · **Prochaine action** : audit sécurité du correctif, `lint:fast`, push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, `db:migrate` (2 migrations du chantier ; `migration list --linked` avant), puis PR 3b (pages) · **En attente de David** : `deploy:prod` (rien d'autre) · **Pièges en cours** : un seul compte `teacher` en base (mono-prof) ; récursion de policies → prédicat SECURITY DEFINER ; ADR 0039 ; aucun `export` autre que les verbes dans un `+server.ts` ; en 3b, `program` / `verdict` en texte, jamais `{@html}` ; deux plafonds si classe + nominal · **Worktree / branche** : `../ubumaths-wt-blockly-affectation`, `feat/blockly-affectation`
 
 ## 1. Origine
 
@@ -436,3 +436,19 @@ neuf ; essais écrits par le serveur seul), limites et découpage 3a / 3b.
     (message « Tu as utilisé tes 200 essais ») ;
   - suppression : un exercice qui a des essais ne se supprime **jamais** (le retirer des classes
     suffit ; « Archiver » éventuel plus tard, hors 3a).
+- **Correctifs (2026-12-09, commit `0e4b695957`)**, chacun avec son test vu rouge avant :
+  - « Vérifier » sans `affectationId` : `trouverAffectation` (sous la RLS de l'élève, rôle
+    `student` seulement), à son nom d'abord, sinon la plus ancienne de ses classes ; épuisé →
+    409 (test : 200 au lieu de 409 avant) ;
+  - plafond caché `ESSAIS_PLAFOND_CACHE` = 200 (`plafondEssais`), dans le pré-contrôle et dans
+    `enregistrerEssai` (test : 199 essais écrits, le 200ᵉ passe, le 201ᵉ → 409) ;
+  - résultats : fonction `blockly_exercise_attempt_totals` (SECURITY INVOKER, migration
+    `20261209195740`, aucun accès neuf) ; `statutEleve` prend les totaux ; `essaisFaits` par
+    `compterEssais` (test : 1 001 essais, rouge avant) ;
+  - 23514 → `trop_gros` → 413 ; message Zod « Choisis une classe ou un élève. » ;
+  - tests manquants ajoutés, déjà verts (pas de bug derrière) : course `Promise.all` (un 200, un
+    409), branche `epuise` d'`enregistrerEssai` ; affectation nominale sur exercice NON public
+    (actif et archivé) : vue rouge en retirant la branche « à son nom » du prédicat dans la pile
+    de test, puis fonction remise.
+  - Reste connu (dit par l'audit) : un exercice public donné reste vérifiable en anonyme (borné
+    par adresse), sans essai — voulu (Q5).
