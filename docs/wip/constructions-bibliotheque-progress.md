@@ -183,3 +183,5 @@ Médiane · 240 Cercle circonscrit · 250 Centre d'un cercle (5e). Groupes : ceu
   RLS, ni API, ni données d'élèves touchées (contenu seul).
 - Contournements du moteur notés dans `docs/systeme/geometrie/constructions.md` (arc de 1° pour
   prendre un écartement, rayons d'arc en nombres, `_m` + `texte` pour les primes).
+- CI : motif `src/lib/constructions-library/classiques.ts` ajouté au filtre `paths` de
+  `nightly-integration.yml` (le test d'intégration le lit ; refus du pre-push sinon).
