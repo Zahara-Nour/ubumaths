@@ -25,9 +25,11 @@
 	let sideOpen = $state(false);
 	let bottomOpen = $state(false);
 
-	let count = $derived(questionCart.totalItems);
+	// Les lignes à 0 répétition ne comptent pas ; la barre reste tant qu'il y a des lignes
+	let count = $derived(questionCart.activeItems.length);
+	let hasLines = $derived(questionCart.totalItems > 0);
 	let barLabel = $derived(
-		`Ma série · ${seriesQuestionCount(count)} · ${formatSeriesDuration(seriesTotalSeconds(questionCart.allItems))}`
+		`Ma série · ${seriesQuestionCount(count)} · ${formatSeriesDuration(seriesTotalSeconds(questionCart.activeItems))}`
 	);
 </script>
 
@@ -55,8 +57,8 @@
 	</span>
 </button>
 
-<!-- Téléphone : barre fine en bas, seulement si la série a des questions -->
-{#if count > 0}
+<!-- Téléphone : barre fine en bas, seulement si la série a des lignes -->
+{#if hasLines}
 	<button
 		type="button"
 		onclick={() => (bottomOpen = true)}
