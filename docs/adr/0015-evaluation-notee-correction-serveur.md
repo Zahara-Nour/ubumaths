@@ -1,6 +1,6 @@
 # 0015 — Évaluation notée : correction côté serveur
 
-- **Statut** : acceptée — restreint [ADR 0001](0001-correction-cote-client.md) aux usages non notés
+- **Statut** : acceptée — restreint [ADR 0001](0001-correction-cote-client.md) aux usages non notés ; élargie au Grand Prix par l'[ADR 0052](0052-grand-prix-correction-serveur-course-ephemere.md)
 - **Date** : 2026-09-30 · **Décidée par** : David
 
 ## Contexte
