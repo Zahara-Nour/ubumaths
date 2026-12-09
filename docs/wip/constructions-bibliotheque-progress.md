@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, phase 0 du lot 1 validée (aucune PR)._
+_Mis à jour le 2026-12-09, PR 1 du lot 1 (rangement) en revue, pas encore ouverte._
 
-- **État** : phase 0 du lot 1 validée (§ 4, décisions en fin de section). Inventaire : `constructions-bibliotheque-inventaire.md`.
-- **Prochaine action** : PR 1 du lot 1 — migration (niveau, groupe, rang), éditeur, liste filtrée ; tests d'abord.
+- **État** : PR 1 du lot 1 codée sur la branche (§ 5) : migration `20261209171930` (niveau, groupe, rang), API, liste filtrée et groupée, champs de l'éditeur. Tests verts, rendu vu. Migration PAS jouée en prod.
+- **Prochaine action** : revues (code-reviewer + security-auditor) → PR → merge → `db:migrate` (4 conditions, § 5) ; puis PR 2 : écrire les 25 constructions du lot 1 (§ 4).
 - **En attente de David** : (1) dépublier dans l'éditeur les 3 constructions en erreur (Soustraire 99, Ajouter 19, Exemple MathJax/LaTeX) ; (2) libellé « Constructions » qui touche les bords de la barre latérale (archive `constructions-publiques`, § 6).
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque` · `feat/constructions-bibliotheque`.
@@ -108,3 +108,19 @@ composables de 6e–5e en font 8 de plus.
 - **Liste** : les 25 pages du tableau, sauf « Symétrique d'un point à l'équerre » (F2), qui passe au
   lot 2 (report à la règle graduée, comme en classe), remplacée par « Cercle de centre O passant par
   A » (A4, CM1, groupe Cercle, composé). Toujours 25 pages.
+
+## 5. PR 1 du lot 1 — rangement (2026-12-09)
+
+- Migration `20261209171930_constructions_bibliotheque_niveau_groupe_rang.sql` : colonnes
+  `grade` (CP…2, contrainte), `group_label` (≤ 80), `rank` (0–100 000) ; `get_public_constructions`
+  recréée (drop + create : son type de retour change) avec ces colonnes, triée par rang puis titre.
+  Additive, rollback en tête.
+- Preuve rouge : `tests/integration/constructions-lecture-publique.test.ts`, 4 rouges sans la
+  migration (colonnes, rangement, ordre, élève sans écriture), 14/14 avec. Le test « niveau inconnu »
+  attend le nom de la contrainte (sans migration il passait pour une autre raison).
+- Code : `src/lib/constructions-library/` (filtre, groupes, champs → API ; `LibraryFields.svelte`),
+  API (`librarySchema` dans POST et PUT, 400 sur niveau de lycée, rang décimal ou négatif, groupe
+  trop long), liste `/constructions` (filtre en boutons, groupes encadrés, badge de niveau, titres sur
+  deux lignes), éditeur (création et modification ; case native remplacée par `MyCheckbox`).
+- Vu à l'écran (base locale, 6 constructions « zz-démo » retirées après) : ordi et iPhone, 0 erreur ;
+  Chrome : filtres 5e / CE–CM / 3e (message vide), PUT 200 puis 400 sur `T_SPE`.
