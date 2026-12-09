@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3824._
+_Mis à jour le 2026-12-10, phase 0 du lot de modèles (PR 2)._
 
-- **État** : PR 1 mergée (#3824 : `cases: termes`, `alignement: gauche | droite`), pas encore en prod (`deploy:prod` par David) · **Prochaine action** : PR 2, lot de modèles QCM « Quelle addition / soustraction est bien posée ? » (CE2 entiers, CM1 et 6e décimaux), skill `couvrir-niveau` pour la forme du lot ; nouveau worktree depuis `origin/main` · **En attente de David** : rien · **Pièges en cours** : conditions des modèles = trois grilles différentes (entiers : longueurs différentes ; décimaux : ni autant de chiffres avant la virgule, ni autant après, ex. 125,4 + 3,75) ; modèles utilisables en prod seulement après le `deploy:prod` de #3824 (outil neuf) ; le lot `operation-placer` (outil 119) touchera le même bloc · **Worktree / branche** : aucun (retiré au merge) ; prochaine branche `feat/operation-alignement-modeles`
+- **État** : PR 1 mergée (#3824), pas encore en prod · phase 0 du lot écrite ci-dessous (« Lot de modèles : phase 0 ») · **Prochaine action** : écrire le lot quand David aura validé · **En attente de David** : L1 à L4 · **Pièges en cours** : conditions = grilles distinctes (entiers : longueurs différentes ; décimaux : ni autant de chiffres avant la virgule, ni autant après) ; brouillons en prod seulement après le `deploy:prod` de #3824 · **Worktree / branche** : `ubumaths-wt-operation-alignement-modeles` · `feat/operation-alignement-modeles`
 
 ## But
 
@@ -74,6 +74,52 @@ Quelle addition est bien posée ?
   l'auteur) ou laisse-t-il passer ? Recommandation : laisser passer, le modèle s'en garde.
 - **Q4** Premier lot de modèles : CE2 (entiers, `1 245 + 87`), CM1 et 6e (décimaux,
   `12,5 + 3,75`) ? Recommandation : les trois, addition et soustraction.
+
+## Lot de modèles : phase 0 (2026-12-10)
+
+Six modèles, un par niveau et par opération, rangés comme les modèles « poser et calculer » déjà
+publiés (même sous-notion, même point). Brouillons, niveau 1, réponse = case choix.
+
+| Modèle                                     | Point   | Sous-notion                                                           |
+| ------------------------------------------ | ------- | --------------------------------------------------------------------- |
+| CE2 · Quelle addition est bien posée ?     | CE2-016 | Nombres et calculs > Entiers : addition et soustraction > calcul posé |
+| CE2 · Quelle soustraction est bien posée ? | CE2-090 | idem                                                                  |
+| CM1 · Quelle addition est bien posée ?     | CM1-050 | Nombres et calculs > Décimaux : calculs > addition                    |
+| CM1 · Quelle soustraction est bien posée ? | CM1-165 | Nombres et calculs > Décimaux : calculs > soustraction                |
+| 6e · Quelle addition est bien posée ?      | 6-114   | Nombres et calculs > Décimaux : calculs > addition                    |
+| 6e · Quelle soustraction est bien posée ?  | 6-198   | Nombres et calculs > Décimaux : calculs > soustraction                |
+
+Variations (de la plus simple à la plus dure) :
+
+- **CE2 addition** : 345 + 27 ; 1 245 + 87 ; 1 245 + 387 + 56 (trois termes).
+- **CE2 soustraction** : 345 − 27 ; 1 245 − 87 ; 2 031 − 456.
+- **CM1 addition** : 12,5 + 3,75 ; 125,4 + 3,75 ; 25,06 + 7,3.
+- **CM1 soustraction** : 12,5 − 3,75 ; 125,4 − 3,75 ; 25,06 − 7,3.
+- **6e addition** : celles du CM1, plus un entier et un décimal (47 + 3,85) et trois décimales
+  (12,345 + 6,7).
+- **6e soustraction** : même chose (47 − 3,85 ; 12,345 − 6,7).
+
+Choix : décimaux = trois grilles (bien posée, calée à gauche, calée à droite), mélangées ;
+conditions : pas autant de chiffres avant la virgule, ni après (sinon une mauvaise grille redevient
+la bonne). Entiers : le bloc n'a qu'une mauvaise grille (calée à gauche), voir L1.
+
+Chaque variation : coup de pouce (« On pose unités sous unités ; avec des décimaux, virgule sous
+virgule. »), correction qui dit pourquoi chaque mauvaise grille est fausse (« le 8 de 87 est sous
+les centaines de 1 245 : il vaut 8 dizaines »). Pas d'erreurs prévues (case choix).
+
+Question d'accès de la migration (nœud + tags) : personne ne lit rien de neuf (brouillons ; la
+migration ne fait que ranger et taguer).
+
+### Questions à David
+
+- **L1** CE2 : avec des entiers il n'y a qu'une mauvaise grille, donc deux choix = une chance sur
+  deux au hasard. Proposition : quatre grilles, deux calculs différents, chacun bien posé et calé à
+  gauche, consigne « Coche les additions bien posées. » (deux à cocher). Recommandation : oui.
+- **L2** Six modèles séparés (un par niveau) plutôt qu'un seul modèle CM1 + 6e ?
+  Recommandation : six.
+- **L3** Plages et variations ci-dessus. Recommandation : telles quelles.
+- **L4** 6e : on garde l'entier et le décimal (47 + 3,85, 47 − 3,85), l'erreur la plus
+  fréquente (47 calé à droite sous 3,85) ? Recommandation : oui.
 
 ## Historique
 
