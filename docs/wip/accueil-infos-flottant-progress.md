@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, à l'ouverture de la PR._
+_Mis à jour le 2026-12-09, après #3800._
 
-- **État** : PR ouverte (icône « ? » flottante en bas à droite de l'accueil, plus de `<footer>`) · **Prochaine action** : merge à la CI verte · **En attente de David** : les autres retouches de l'accueil sur ordinateur (cadre sous la topbar, bouton Connexion rouge, barre latérale), proposées mais pas tranchées · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-accueil-infos-flottant` / `feat/accueil-infos-flottant`
+- **État** : #3800 mergée (icône « ? » flottante sur l'accueil, plus de pied de page) ; pas en prod avant le prochain `deploy:prod` · **Prochaine action** : tri et groupes de la barre latérale, en discussion avec David (Upsilon, Chiffrement, Zygomatics à trancher) · **En attente de David** : ces trois choix, puis la ligne sous la topbar et le bouton Connexion rouge · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré au merge)
 
 ## Historique
 
