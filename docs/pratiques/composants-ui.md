@@ -1,7 +1,7 @@
 ---
 couvre:
   - 'src/lib/components/ui/**'
-  - 'src/lib/components/{MySelect,MyCheckbox,UserAvatar}.svelte'
+  - 'src/lib/components/{MySelect,MyCheckbox,UserAvatar,IconActionButton}.svelte'
   - 'src/lib/components/navigation/BackLink.svelte'
   - 'src/lib/navigation/return-links.ts'
   - 'src/lib/components/rich-text/{RichTextEditor,RichTextDisplay}.svelte'
@@ -244,6 +244,15 @@ from '#lib/components/ui/confirm-dialog/index.ts';
 _Vérifié le 2026-12-08._
 
 ---
+
+## IconActionButton — bouton d'action en icône seule
+
+Barre d'actions où chaque bouton n'est qu'une icône (page « Ma série », 2026-12-09) :
+`<IconActionButton label="Partager" description="Lien ou QR code de la série" icon={Share2} onclick={…} />`.
+Le nom est l'`aria-label` ; nom et description s'affichent en infobulle (bits-ui, `Tooltip.Provider`
+inclus). `disabledReason` (chaîne) rend le bouton indisponible sans le retirer du focus
+(`aria-disabled`) et remplace la description dans l'infobulle. `variant="default"` pour l'action
+principale (couleur d'accent), `ghost` par défaut.
 
 ## UserAvatar — avatars utilisateurs
 
