@@ -216,7 +216,7 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
   autres) : `ExerciceBlocsEleve`. « Lancer » dans le navigateur avec les valeurs du cas visible
   choisi ; « Vérifier » appelle l'API (429 → « attends une minute ») ; verdict : un par cas,
   attendu / obtenu pour un cas visible raté, rien d'un cas caché sauf son verdict et son message ;
-  bloc fautif surligné. Programme gardé par exercice (`chiphre:blocs:exercice:<id>`) ;
+  bloc fautif surligné. Programme gardé par exercice (`chiphre:blocs:exercice:<id>:<updated_at>` : un exercice modifié par le prof repart du nouveau départ) ;
   « Recommencer » remet le départ. L'auteur reçoit la même page (configuration publique, rien de
   la solution dans le navigateur), avec « Modifier ».
 - **Blocs figés** : le prof fige par clic droit (« Figer ce bloc » / « Libérer ce bloc ») ou
@@ -228,7 +228,7 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
   titre « (copie) », jamais public d'office), **`/[id]/modifier`** : prof (connexion d'abord,
   403 pour un autre rôle ; modifier : l'auteur, seul à recevoir la solution). Avant l'envoi, le
   formulaire lit la saisie (`corpsDepuisFormulaire`) et vérifie la solution dans le navigateur
-  (`problemesDeLaSolution`) ; le serveur refait les deux.
+  (`problemesDeLaSolution`) ; le serveur refait les deux. « Partir du programme de départ » copie le départ (figés compris) dans la solution.
 
 ## Invariants
 
