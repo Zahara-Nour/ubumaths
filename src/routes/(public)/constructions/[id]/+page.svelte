@@ -124,19 +124,21 @@
 	{/if}
 
 	<div class="flex justify-center">
-		<Card.Root class="w-fit overflow-hidden">
+		<Card.Root class="w-fit max-w-full overflow-hidden">
 			<Card.Content class="p-4 sm:p-6">
 				{#if data.construction.dsl_script}
 					{#if DslPlayer}
 						<!-- Ni grille ni axes, sauf `@repere` dans le script -->
 						<DslPlayer script={data.construction.dsl_script} showGrid={false} showControls={true} />
 					{:else}
-						<div class="flex h-[400px] w-[600px] items-center justify-center">
+						<div class="flex h-[400px] w-[600px] max-w-full items-center justify-center">
 							<p class="text-muted-foreground">Chargement du player...</p>
 						</div>
 					{/if}
 				{:else}
-					<div class="flex h-[400px] w-[600px] items-center justify-center rounded-md border">
+					<div
+						class="flex h-[400px] w-[600px] max-w-full items-center justify-center rounded-md border"
+					>
 						<p class="text-muted-foreground">
 							Cette construction utilise l'ancien format JSON, qui n'est plus pris en charge.
 						</p>

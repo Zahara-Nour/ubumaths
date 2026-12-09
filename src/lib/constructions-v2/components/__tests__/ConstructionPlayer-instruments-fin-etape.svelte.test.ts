@@ -46,6 +46,13 @@ function instrumentX(container: HTMLElement, type: string): number {
 	return Number(match[1]);
 }
 
+/** Largeur de la toile de la figure, en pixels. */
+function canvasWidth(container: HTMLElement): number {
+	const width = Number(container.querySelector('.construction-player svg')?.getAttribute('width'));
+	if (!width) throw new Error('toile introuvable');
+	return width;
+}
+
 async function next(container: HTMLElement, times = 1): Promise<void> {
 	const button = container.querySelector<HTMLButtonElement>(
 		'button[title="Etape suivante (instantane)"]'
@@ -69,8 +76,13 @@ describe('ConstructionPlayer — instruments à l’arrêt entre deux étapes', 
 		const { container } = await render(ConstructionPlayer, { script: SCRIPT });
 		await next(container, 3);
 		await expect.poll(() => shownInstruments(container)).toEqual(['pencil', 'ruler']);
-		// Règle posée en A, crayon en B : 4 unités plus loin
-		expect(instrumentX(container, 'pencil') - instrumentX(container, 'ruler')).toBeGreaterThan(100);
+		// Règle posée en A, crayon en B : 4 unités plus loin. La toile s'ajuste à
+		// la largeur du navigateur de test : l'écart se mesure en unités de la
+		// figure (800 px pleins = 20 unités), pas en pixels.
+		const pixelsPerUnit = canvasWidth(container) / 20;
+		expect(
+			(instrumentX(container, 'pencil') - instrumentX(container, 'ruler')) / pixelsPerUnit
+		).toBeGreaterThan(2.5);
 	});
 
 	it('pendant le @pause qui suit : règle et crayon toujours là, crayon en B', async () => {
