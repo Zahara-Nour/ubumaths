@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-09, après #3814._
 - **État** : PR A (#3811) et PR B (#3814 : modèles de la série seuls, plein écran, champ de réponse centré) mergées. Rien de déployé.
 - **Prochaine action** : décision 6 (cadre de la correction), selon la réponse de David ; nouveau worktree `../ubumaths-wt-panier-test-ux-cadre` depuis `origin/main`.
 - **Cause du défaut (décision 6)** : MathLive 0.111.4 refuse `display` dans `\htmlStyle` ; le cadre a la hauteur de la police, fraction et racine en débordent, dans le bloc `aligned` comme ailleurs. `\bbox[3px, border: 1px solid …]` entoure juste, coins carrés. Comparaison : `/dev/cadres` (colonne `bbox`, section « bloc aligné »).
-- **En attente de David** : cadre carré par `\bbox` tout de suite, ou garder l'arrondi (qui déborde) jusqu'à arnog/mathlive#3108 ? Et : inscrire au registre l'écart d'accessibilité (libellé lu de la solution encadrée épelé « htmlStyle d i s p l a y… », MathML sans la solution) ?
+- **En attente de David** : cadre carré par `\bbox` tout de suite, ou garder l'arrondi (qui déborde) jusqu'à arnog/mathlive#3108 ? (Écart d'accessibilité inscrit : V279.)
 - **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` ; modèle local de test `e32c95b0-6da2-42bd-8628-5aced23320c2`.
 - **Worktree / branche** : aucun (PR B retirée).
 

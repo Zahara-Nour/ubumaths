@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V278 · L183 · M80 · C68 · D52 · T40 · E101
+Derniers numéros : V279 · L183 · M80 · C68 · D52 · T40 · E101
 
 ## Écarts
 
@@ -609,3 +609,4 @@ Derniers numéros : V278 · L183 · M80 · C68 · D52 · T40 · E101
 - D52 · décision produit · cahier de texte · deux points au même début (« Succession de deux épreuves indépendantes : … arbre / … tableau ») donnent deux pastilles identiques une fois coupées à 40 caractères ; seul le survol les distingue · preuve : à la main · à trancher par David (coupe, ou fin de l'intitulé gardée)
 - V278 · bug visible · cahier de texte · une référence citée dont une partie seulement est mise en forme (libellé en gras) n'a pas de pastille automatique dans l'éditeur, alors que le bilan compte ses points (reference-points-extension.ts lit chaque morceau de texte à part) · preuve : à la main · à faire, cas rare
 - L183 · bug latent · cahier de texte · une fiche citée dont la déclinaison est illisible fait échouer tout le calcul du bilan (500) : le prof perd toutes les pastilles automatiques et le bilan se dit non à jour, au lieu d'ignorer cette seule fiche (resolveExercisesAtDisplayNumbers) · preuve : à la main · à faire
+- V279 · bug visible · correction (résultat attendu) · un lecteur d'écran lit la solution encadrée en épelant le LaTeX (« htmlStyle d i s p l a y deux-points… »), et le MathML caché de la formule perd la solution ; vu sur le bloc aligné réponse fausse + solution de /dev/cadres (aria-label du math-span ; alignedComparisonMarkdown, colorLatex par \htmlStyle, MathLive 0.111.4) ; relevé par la session panier-test-ux, 2026-12-09 · preuve : à la main · à faire
