@@ -198,8 +198,7 @@ lancer` : `pnpm install` dans le worktree, puis `claude '/trier-nuit <date>'` de
 | Cas                                           | Ce que fait la nuit                                                                                           |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | aucun test rouge ni preuve cassée nouveaux    | rien, aucune ligne au bilan                                                                                   |
-| 1 à 15                                        | ouvre la session ; bilan « session … ouverte »                                                                |
-| plus de 15 (`TRIAGE_MAX`)                     | n'ouvre rien : la machine ou la base a lâché ; raison dite                                                    |
+| au moins un, quel qu'en soit le nombre        | ouvre la session ; bilan « session … ouverte » (seuil de 15 retiré le 2026-12-10)                             |
 | une fenêtre `trier-nuit-…` d'une nuit d'avant | n'en ouvre pas une seconde ; raison dite                                                                      |
 | worktree ou tmux refusé                       | « ⚠️ Tri du matin : pas ouvert, … » au bilan ; tmux refusé : worktree et branche restent, à retirer à la main |
 
