@@ -349,7 +349,6 @@ describe('Grand Prix : fonctions du serveur', { timeout: 120_000 }, () => {
 
 		const r = await repondre(id, eleves[0], 0, true);
 		expect(r).toMatchObject({ outcome: 'recorded', strides: 1, next_position: 1, finished: false });
-		expect(typeof r.response_ms).toBe('number');
 
 		expect((await repondre(id, eleves[0], 0, true)).outcome).toBe('duplicate');
 		expect((await repondre(id, eleves[0], 5, true)).outcome).toBe('wrong_position');

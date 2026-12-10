@@ -105,6 +105,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/api/tests/save',
 	// Évaluation notée (ADR 0015) : séance, graines, réponses et note écrites par le serveur
 	'/api/evaluations/',
+	// Grand Prix (ADR 0052) : tables écrites par le serveur seul, fonctions
+	// `grand_prix_*` réservées à service_role, après vérification de l'utilisateur
+	'lib/server/grand-prix/',
 	'evaluation-attempts.ts',
 	// Marché : auto-acceptation vérifiée en base (serveur seul) et resoumission d'une
 	// proposition, que la RLS ne permet plus au proposant que de retirer (Q147)

@@ -1,0 +1,364 @@
+/**
+ * Grand Prix de Phynances — parcours complet du module serveur (PR 2)
+ * ===================================================================
+ *
+ * `src/lib/server/grand-prix/race.ts` sur la pile de test, avec un vrai modèle
+ * publié et la vraie correction : lancer → rejoindre → départ → répondre (juste,
+ * faux, double envoi) → arrivée → bilans → abandon. Les annonces sont
+ * enregistrées par un faux annonceur (le canal lui-même est prouvé par la PR 1).
+ *
+ * Ce que le fichier prouve, en plus de `grand-prix-serveur.test.ts` :
+ *   - les questions sont tirées par tours (60 au moins), réponses attendues
+ *     JAMAIS envoyées à l'élève avant sa réponse ;
+ *   - une classe qui a déjà une course non finie y est renvoyée ;
+ *   - le verdict est celui du SERVEUR ; une réponse fausse montre la correction ;
+ *   - chaque réponse laisse une trace au lieu `grand_prix` ;
+ *   - les annonces ne portent jamais un identifiant d'élève.
+ *
+ * @vitest-environment node
+ */
+import { readFileSync } from 'node:fs';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import {
+	createServiceRoleClient,
+	cleanupAllTestData
+} from '../helpers/database/trigger-test-helpers';
+import { createAuthenticatedClient } from '../helpers/database/supabase-client';
+import { TestData } from '../helpers/database/test-data-factory';
+import type { Database } from '#lib/types/database.ts';
+import type { QuestionInstance } from '#lib/questions/types.ts';
+import {
+	abandonRace,
+	answerQuestion,
+	GrandPrixError,
+	joinRace,
+	launchRace,
+	readRiderState,
+	startRace,
+	type RaceActors
+} from '#lib/server/grand-prix/race.ts';
+import type { RaceAnnouncer } from '#lib/server/grand-prix/announce.ts';
+import { MIN_RACE_QUESTIONS } from '#lib/grand-prix/rules.ts';
+
+// ============================================================================
+// TYPES
+// ============================================================================
+
+type Client = SupabaseClient<Database>;
+type Person = { id: string; client: Client; role: 'teacher' | 'student' };
+interface Annonce {
+	raceId: string;
+	event: string;
+	payload: unknown;
+}
+
+// ============================================================================
+// CONSTANTS
+// ============================================================================
+
+const service = createServiceRoleClient();
+const FILL_ID = '0a11f0e0-0000-4000-8000-00000000f701';
+/** Clés qui, présentes dans ce que reçoit l'élève avant de répondre, laisseraient tricher */
+const FORBIDDEN_KEYS = [
+	'expectedAnswer',
+	'expectedAnswerLatex',
+	'seed',
+	'templateId',
+	'template_id'
+];
+
+// ============================================================================
+// HELPERS
+// ============================================================================
+
+const annonces: Annonce[] = [];
+const announce: RaceAnnouncer = async (raceId, event, payload) => {
+	annonces.push({ raceId, event, payload });
+};
+
+function actors(who: Person): RaceActors {
+	return { userClient: who.client, service, userId: who.id, role: who.role, announce };
+}
+
+async function person(role: 'teacher' | 'student'): Promise<Person> {
+	const profile = await TestData.profile().withRole(role).create();
+	return { id: profile.id, client: await createAuthenticatedClient(profile.email), role };
+}
+
+async function storedInstance(raceId: string, position: number): Promise<QuestionInstance> {
+	const { data } = await service
+		.from('grand_prix_questions')
+		.select('instance, position')
+		.eq('race_id', raceId)
+		.eq('position', position)
+		.single();
+	return data?.instance as unknown as QuestionInstance;
+}
+
+async function rightValues(raceId: string, position: number): Promise<string[]> {
+	const instance = await storedInstance(raceId, position);
+	return (instance.blanks ?? []).map((b) => b.expectedAnswer);
+}
+
+function forbiddenKeysIn(value: unknown): string[] {
+	const text = JSON.stringify(value);
+	return FORBIDDEN_KEYS.filter((key) => text.includes(`"${key}"`));
+}
+
+async function erreur(promesse: Promise<unknown>): Promise<GrandPrixError> {
+	try {
+		await promesse;
+	} catch (e) {
+		if (e instanceof GrandPrixError) return e;
+		throw e;
+	}
+	throw new Error('aucune erreur levée');
+}
+
+// ============================================================================
+// TESTS
+// ============================================================================
+
+describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => {
+	let prof: Person;
+	let a: Person;
+	let b: Person;
+	let horsClasse: Person;
+	let classId: string;
+	let seriesId: string;
+	let raceId: string;
+	let code: string;
+
+	beforeAll(async () => {
+		await cleanupAllTestData();
+		prof = await person('teacher');
+		a = await person('student');
+		b = await person('student');
+		horsClasse = await person('student');
+
+		classId = (await TestData.class().withName('Classe Grand Prix parcours').create()).id;
+		const membres = await service
+			.from('class_members')
+			.insert([a, b].map((e) => ({ class_id: classId, student_id: e.id, status: 'active' })));
+		expect(membres.error, 'décor : membres').toBeNull();
+
+		// Vrai modèle publié (copie figée sous tests/fixtures)
+		const fill = JSON.parse(
+			readFileSync('tests/fixtures/relecture/entiers/142.json', 'utf-8')
+		).template;
+		await service.from('question_templates').delete().eq('id', FILL_ID);
+		const modele = await service.from('question_templates').insert({
+			id: FILL_ID,
+			type: 'fill_in_blanks',
+			title: 'Moitié ZZ Grand Prix',
+			level: 1,
+			grades: ['6'],
+			status: 'published',
+			variations: fill.variations
+		});
+		expect(modele.error, 'décor : modèle').toBeNull();
+
+		const serie = await service
+			.from('series')
+			.insert({
+				title: 'Grand Prix ZZ',
+				grade: '6',
+				items: [{ templateId: FILL_ID, quantity: 3, delay: 20 }],
+				created_by: prof.id
+			})
+			.select('id')
+			.single();
+		expect(serie.error, 'décor : série').toBeNull();
+		seriesId = (serie.data as { id: string }).id;
+	}, 180_000);
+
+	afterAll(async () => {
+		await service.from('grand_prix_races').delete().eq('class_id', classId);
+		await service.from('skill_attempts').delete().eq('template_id', FILL_ID);
+		await cleanupAllTestData();
+		await service.from('question_templates').delete().eq('id', FILL_ID);
+	});
+
+	it('lancer : questions tirées par tours, une course par classe', async () => {
+		const lance = await launchRace(actors(prof), {
+			seriesId,
+			classId,
+			format: 'teams',
+			teamCount: 2,
+			length: 'short'
+		});
+		expect(lance.existing).toBe(false);
+		expect(lance.joinCode).toMatch(/^[A-HJ-NP-Z2-9]{4}$/);
+		raceId = lance.raceId;
+		code = lance.joinCode;
+
+		const { data: race } = await service
+			.from('grand_prix_races')
+			.select('question_count, strides_per_rider, team_count, status')
+			.eq('id', raceId)
+			.single();
+		expect(race?.question_count).toBeGreaterThanOrEqual(MIN_RACE_QUESTIONS);
+		expect(race).toMatchObject({ strides_per_rider: 3, team_count: 2, status: 'lobby' });
+
+		const encore = await launchRace(actors(prof), {
+			seriesId,
+			classId,
+			format: 'solo',
+			teamCount: 2,
+			length: 'long'
+		});
+		expect(encore).toEqual({ raceId, joinCode: code, existing: true });
+	});
+
+	it('lancer : refus pour un élève et une série inconnue', async () => {
+		expect(
+			(
+				await erreur(
+					launchRace(actors(a), {
+						seriesId,
+						classId,
+						format: 'teams',
+						teamCount: 2,
+						length: 'short'
+					})
+				)
+			).status
+		).toBe(403);
+		const autreClasse = (await TestData.class().withName('Classe vide').create()).id;
+		expect(
+			(
+				await erreur(
+					launchRace(actors(prof), {
+						seriesId: '00000000-0000-4000-8000-000000000000',
+						classId: autreClasse,
+						format: 'teams',
+						teamCount: 2,
+						length: 'short'
+					})
+				)
+			).status
+		).toBe(404);
+	});
+
+	it('rejoindre : membres seulement, annonce sans identifiant', async () => {
+		const ja = await joinRace(actors(a), code);
+		const jb = await joinRace(actors(b), code);
+		expect(ja.raceId).toBe(raceId);
+		expect(new Set([ja.teamIndex, jb.teamIndex])).toEqual(new Set([0, 1]));
+		expect((await joinRace(actors(a), code)).raceName).toBe(ja.raceName);
+
+		const refus = await erreur(joinRace(actors(horsClasse), code));
+		expect(refus.status).toBe(403);
+		expect((await erreur(joinRace(actors(a), 'ZZZZ'))).status).toBe(404);
+
+		const arrivees = annonces.filter((x) => x.event === 'rider_joined');
+		expect(arrivees).toHaveLength(2);
+		expect(JSON.stringify(arrivees)).not.toContain(a.id);
+		expect(JSON.stringify(arrivees)).not.toContain(b.id);
+
+		const etat = await readRiderState(actors(a), raceId);
+		expect(etat).toMatchObject({ status: 'lobby', question: null, raceName: ja.raceName });
+		expect((await erreur(readRiderState(actors(horsClasse), raceId))).status).toBe(404);
+	});
+
+	it('départ : réservé au prof de la course', async () => {
+		expect((await erreur(startRace(actors(a), raceId))).status).toBe(404);
+		const parti = await startRace(actors(prof), raceId);
+		expect(parti.teams).toEqual([
+			{ teamIndex: 0, finishLine: 3 },
+			{ teamIndex: 1, finishLine: 3 }
+		]);
+		expect(annonces.at(-1)?.event).toBe('started');
+		// Trébuchement court pour la suite du test
+		await service.from('grand_prix_races').update({ stumble_seconds: 0 }).eq('id', raceId);
+	});
+
+	it('répondre : verdict du serveur, correction si faux, double envoi, trace', async () => {
+		const etat = await readRiderState(actors(a), raceId);
+		expect(etat.question?.position).toBe(0);
+		expect(forbiddenKeysIn(etat.question)).toEqual([]);
+
+		const juste = await answerQuestion(actors(a), raceId, {
+			position: 0,
+			values: await rightValues(raceId, 0)
+		});
+		expect(juste).toMatchObject({ outcome: 'recorded', isCorrect: true, missed: null });
+		if (juste.outcome !== 'recorded') throw new Error('attendu : recorded');
+		expect(juste.next?.position).toBe(1);
+		expect(forbiddenKeysIn(juste.next)).toEqual([]);
+		expect(annonces.at(-1)).toMatchObject({ event: 'strides', payload: { strides: 1 } });
+
+		const double = await answerQuestion(actors(a), raceId, {
+			position: 0,
+			values: await rightValues(raceId, 0)
+		});
+		expect(double.outcome).toBe('duplicate');
+
+		const faux = await answerQuestion(actors(a), raceId, { position: 1, values: ['987654'] });
+		if (faux.outcome !== 'recorded') throw new Error('attendu : recorded');
+		expect(faux.isCorrect).toBe(false);
+		// La correction de la question manquée, et elle seule
+		expect(faux.missed?.instance.blanks?.[0].expectedAnswer).toBeTruthy();
+		expect(faux.missed?.position).toBe(1);
+		expect(forbiddenKeysIn(faux.next)).toEqual([]);
+
+		const loin = await erreur(answerQuestion(actors(a), raceId, { position: 9, values: ['1'] }));
+		expect(loin.status).toBe(409);
+		expect(loin.details?.nextPosition).toBe(2);
+
+		const { data: traces } = await service
+			.from('skill_attempts')
+			.select('success, place, source')
+			.eq('student_id', a.id)
+			.eq('template_id', FILL_ID);
+		expect(traces).toHaveLength(2);
+		expect(traces?.every((t) => t.place === 'grand_prix' && t.source === 'auto')).toBe(true);
+		expect(traces?.map((t) => t.success).sort()).toEqual([false, true]);
+	});
+
+	it('arrivée : bilan du vainqueur, réponses refusées ensuite, bilan des autres', async () => {
+		let position = 2;
+		let fin = null;
+		for (let i = 0; i < 2; i++) {
+			const r = await answerQuestion(actors(a), raceId, {
+				position,
+				values: await rightValues(raceId, position)
+			});
+			if (r.outcome !== 'recorded') throw new Error('attendu : recorded');
+			position++;
+			fin = r;
+		}
+		expect(fin?.finished).toBe(true);
+		expect(fin?.next).toBeNull();
+		expect(fin?.summary).toMatchObject({ correctCount: 3, wrongCount: 1, place: 1 });
+
+		const fini = annonces.find((x) => x.event === 'finished');
+		expect(fini?.payload).toMatchObject({ stopped: false });
+
+		const tard = await erreur(
+			answerQuestion(actors(b), raceId, { position: 0, values: await rightValues(raceId, 0) })
+		);
+		expect(tard.status).toBe(409);
+		const bilanB = await readRiderState(actors(b), raceId);
+		expect(bilanB.summary).toMatchObject({ correctCount: 0, place: 2 });
+		expect(bilanB.question).toBeNull();
+	});
+
+	it('abandon : prof seul, la course disparaît, les traces restent', async () => {
+		expect((await erreur(abandonRace(actors(a), raceId))).status).toBe(404);
+		await abandonRace(actors(prof), raceId);
+		expect(annonces.at(-1)).toMatchObject({ raceId, event: 'abandoned' });
+		const { count } = await service
+			.from('grand_prix_races')
+			.select('*', { count: 'exact', head: true })
+			.eq('id', raceId);
+		expect(count).toBe(0);
+		const { count: traces } = await service
+			.from('skill_attempts')
+			.select('*', { count: 'exact', head: true })
+			.eq('student_id', a.id)
+			.eq('place', 'grand_prix');
+		expect(traces).toBe(4);
+	});
+});

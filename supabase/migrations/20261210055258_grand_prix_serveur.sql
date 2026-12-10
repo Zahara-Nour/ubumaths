@@ -24,9 +24,10 @@
 --   1. Forme de la course : `teams` (écuries, 2 à 6) ou `solo` (individuelle,
 --      8 couloirs au plus). Index d'écurie élargi à 0..7.
 --   2. Une seule course non finie par classe (décision C) : index unique.
---   3. Instance figée de chaque question tirée (comme les évaluations, Q42) ;
---      début de la question en cours d'un cavalier (durée de réponse).
---   4. Lieu de trace `grand_prix`, réservé au serveur.
+--   3. Instance figée de chaque question tirée (comme les évaluations, Q42).
+--   4. Lieu de trace `grand_prix`, réservé au serveur. Ni durée ni fin (aucune
+--      durée allouée : `chk_trace_timing_by_place` et `chk_trace_allotted_with_end`
+--      les refusent hors des formes chronométrées), ni réponse tapée.
 --   5. Fonctions service_role, chacune verrouille la ligne de la course
 --      (FOR UPDATE) : rejoindre, départ, réponse, arrêt. Le verrou sérialise les
 --      écritures d'une course : foulées sans perte, un seul vainqueur, aucune
@@ -55,7 +56,6 @@
 --     );
 --   drop index if exists public.grand_prix_races_one_open_per_class;
 --   delete from public.grand_prix_races where format = 'solo';
---   alter table public.grand_prix_riders drop column question_since;
 --   alter table public.grand_prix_questions drop column instance;
 --   alter table public.grand_prix_teams drop constraint grand_prix_teams_index_check;
 --   alter table public.grand_prix_teams add constraint grand_prix_teams_index_check
@@ -100,7 +100,7 @@ create unique index grand_prix_races_one_open_per_class
 	where status <> 'finished';
 
 -- ============================================================================
--- 3. Instance figée, début de la question en cours
+-- 3. Instance figée
 -- ============================================================================
 
 -- Réponses attendues comprises : service_role seul (la table l'est déjà)
@@ -108,11 +108,6 @@ alter table public.grand_prix_questions add column instance jsonb;
 
 comment on column public.grand_prix_questions.instance is
 	'Question générée au lancement, figée (réponses attendues comprises) : un modèle modifié en cours de course ne change ni la question ni sa correction. service_role seul.';
-
-alter table public.grand_prix_riders add column question_since timestamptz;
-
-comment on column public.grand_prix_riders.question_since is
-	'Début de la question en cours (départ, réponse précédente ou fin du trébuchement) : durée de réponse de la trace.';
 
 -- ============================================================================
 -- 4. Lieu de trace `grand_prix`, réservé au serveur
@@ -294,8 +289,6 @@ begin
 	)
 	where t.race_id = p_race_id;
 
-	update public.grand_prix_riders set question_since = now() where race_id = p_race_id;
-
 	update public.grand_prix_races
 	set status = 'running', started_at = now()
 	where id = p_race_id;
@@ -320,7 +313,7 @@ comment on function public.grand_prix_start(uuid, uuid) is
 --   outcome : recorded | duplicate | wrong_position | stumbling | not_rider |
 --             not_started | finished | not_found
 --   recorded : { team_index, strides, finish_line, next_position,
---                stumbled_until, response_ms, finished, winner_team }
+--                stumbled_until, finished, winner_team }
 
 create function public.grand_prix_answer(
 	p_race_id uuid,
@@ -339,7 +332,6 @@ declare
 	v_strides integer;
 	v_line integer;
 	v_stumbled timestamptz;
-	v_response_ms integer;
 	v_finished boolean := false;
 begin
 	select * into v_race from public.grand_prix_races where id = p_race_id for update;
@@ -375,13 +367,6 @@ begin
 		return jsonb_build_object('outcome', 'stumbling', 'stumbled_until', v_rider.stumbled_until);
 	end if;
 
-	v_response_ms := case
-		when v_rider.question_since is null then null
-		else least(
-			86400000,
-			greatest(0, (extract(epoch from (v_now - v_rider.question_since)) * 1000)::integer)
-		)
-	end;
 	v_stumbled := case
 		when p_correct then null
 		else v_now + make_interval(secs => v_race.stumble_seconds)
@@ -391,8 +376,7 @@ begin
 	set next_position = next_position + 1,
 		correct_count = correct_count + case when p_correct then 1 else 0 end,
 		wrong_count = wrong_count + case when p_correct then 0 else 1 end,
-		stumbled_until = v_stumbled,
-		question_since = coalesce(v_stumbled, v_now)
+		stumbled_until = v_stumbled
 	where race_id = p_race_id and student_id = p_student_id;
 
 	if p_correct then
@@ -421,7 +405,6 @@ begin
 		'finish_line', v_line,
 		'next_position', v_rider.next_position + 1,
 		'stumbled_until', v_stumbled,
-		'response_ms', v_response_ms,
 		'finished', v_finished,
 		'winner_team', case when v_finished then v_rider.team_index else null end
 	);
