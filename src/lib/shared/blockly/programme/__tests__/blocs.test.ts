@@ -268,7 +268,7 @@ describe('boîte à outils de la page « Blocs »', () => {
 	it('propose la catégorie dynamique des fonctions ; elle ne donne que des blocs du moteur', () => {
 		const custom = (PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[]).map((c) => c.custom);
 		expect(custom).toContain('PROCEDURE');
-		// Avec une fonction de chaque sorte : « si … rendre » et les appels apparaissent
+		// Avec une fonction de chaque sorte : « si … retourner » et les appels apparaissent
 		const etat = charger(PROGRAMME_FONCTIONS);
 		const offerts = Blockly.Procedures.flyoutCategory(etat as Blockly.WorkspaceSvg).map((item) =>
 			'type' in item ? String(item.type) : ''

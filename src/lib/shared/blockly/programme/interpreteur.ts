@@ -11,7 +11,7 @@
  * toutes les variables qui la désignent).
  *
  * Fonctions (journal `blockly-suites`, phase 0 validée le 2026-12-10) : blocs de Blockly
- * « pour … » et « pour … rendre », retrouvés par leur nom sans tenir compte des majuscules (comme
+ * « pour … » et « pour … retourner », retrouvés par leur nom sans tenir compte des majuscules (comme
  * Blockly). Les paramètres ne vivent que dans l'appel : la variable du même nom retrouve ensuite
  * sa valeur. Les autres variables sont communes à tout le programme (comme Scratch).
  *
@@ -312,7 +312,7 @@ export function messageErreurProgramme(erreur: ErreurProgramme): string {
 		case 'parametre-sans-valeur':
 			return `Il manque la valeur du paramètre « ${erreur.parametre} » dans cet appel de « ${erreur.fonction} ».`;
 		case 'rendre-hors-fonction':
-			return 'Le bloc « si … rendre » ne s’utilise que dans une fonction.';
+			return 'Le bloc « si … retourner » ne s’utilise que dans une fonction.';
 		case 'fonction-sans-resultat':
 			return `La fonction « ${erreur.nom} » ne rend pas de résultat : elle ne peut pas servir de valeur.`;
 	}
@@ -338,7 +338,7 @@ class Arret extends Error {
 	}
 }
 
-/** « si … rendre » : sortie de la fonction en cours, avec son résultat éventuel. */
+/** « si … retourner » : sortie de la fonction en cours, avec son résultat éventuel. */
 class Retour extends Error {
 	constructor(readonly valeur: Valeur | undefined) {
 		super('retour');
@@ -575,7 +575,7 @@ export function executerProgramme(
 		}
 	}
 
-	/** « si … rendre » : sort de la fonction en cours si la condition est vraie. */
+	/** « si … retourner » : sort de la fonction en cours si la condition est vraie. */
 	function siRendre(bloc: BlocLu): void {
 		const definition = appelsEnCours.at(-1);
 		if (!definition) throw new Arret({ type: 'rendre-hors-fonction', blocId: bloc.id });

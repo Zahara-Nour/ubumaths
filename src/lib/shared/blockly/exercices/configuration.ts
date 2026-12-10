@@ -64,7 +64,7 @@ export const NOMS_DES_BLOCS: Readonly<Record<string, string>> = {
 	procedures_defreturn: 'définir une fonction qui rend un résultat',
 	procedures_callnoreturn: 'appeler une fonction',
 	procedures_callreturn: 'résultat d’une fonction',
-	procedures_ifreturn: 'si … rendre'
+	procedures_ifreturn: 'si … retourner'
 };
 
 /** Nom français d'un bloc ; son type s'il n'en a pas (jamais pour un bloc du moteur, testé). */

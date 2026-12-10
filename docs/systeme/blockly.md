@@ -16,7 +16,8 @@ verifie: 2026-12-09
 # Blockly — programmation par blocs
 
 > Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`,
-> `blockly-playground`, journaux archivés dans `docs/archive/wip/`). Revérifiée en entier le 2026-12-08 (`verifie:`).
+> `blockly-playground`, journaux archivés dans `docs/archive/wip/` ; `blockly-suites`, journal
+> `docs/wip/blockly-suites-progress.md`). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -136,8 +137,24 @@ Options écartées (2026-12-09, journal archivé `blockly-playground` § 3) :
   `math_modulo` (reste euclidien), `math_random_int` (bornes comprises, ordre indifférent,
   tirage `alea` injectable), `logic_*` (comparer, ET / OU courts, NON, vrai / faux), `text`,
   `text_join`, `text_length`, `lists_create_with`, `lists_length`, `liste_ajouter`,
-  `liste_element` (blocs propres, `programme/blocs.ts`), les 6 blocs tortue. Tout autre bloc
-  est refusé **avant** l'exécution (`bloc-inconnu`, avec son `blocId`).
+  `liste_element` (blocs propres, `programme/blocs.ts`), les 6 blocs tortue, les **fonctions**
+  (ci-dessous). Tout autre bloc est refusé **avant** l'exécution (`bloc-inconnu`, avec son
+  `blocId`).
+- **Fonctions** (chantier `blockly-suites`, 2026-12-10) : blocs de Blockly
+  `procedures_defnoreturn` (« pour … »), `procedures_defreturn` (« pour … retourner »),
+  `procedures_callnoreturn`, `procedures_callreturn`, `procedures_ifreturn` (« si … retourner »),
+  catégorie dynamique `PROCEDURE` de la boîte à outils. Une définition est une pile à part,
+  jamais exécutée à sa place ; elle est retrouvée par son nom **sans tenir compte des
+  majuscules** (comme Blockly) ; désactivée = absente ; deux du même nom = illisible.
+  **Paramètres propres à l'appel** : arguments calculés avant l'appel avec les valeurs de
+  l'appelant, puis la variable du paramètre retrouve sa valeur d'avant (ou aucune) ; **les autres
+  variables sont communes** à tout le programme (l'aperçu Python écrit `global` pour elles).
+  Récursion permise, bornée à 200 appels imbriqués (`APPELS_IMBRIQUES_MAX`, `trop-d-appels`) ;
+  les pas faits dans une fonction comptent. Erreurs : `fonction-inconnue` (appel d'une fonction
+  supprimée ou désactivée), `parametre-sans-valeur` (nomme le paramètre et la fonction),
+  `rendre-hors-fonction`, `fonction-sans-resultat` (fonction sans résultat utilisée comme
+  valeur) ; « retourner » vide d'une fonction à résultat → `entree-vide`. Une fonction à résultat
+  appelée comme instruction : résultat ignoré.
 - **Valeurs** : nombre, texte, vrai / faux, liste. Listes numérotées **à partir de 1**, partagées
   comme en Python. Égalité : nombres à la marge du calcul (`egauxCalcul`), textes exacts, listes
   élément par élément ; `1 = "1"` est faux. `<`, `>` : nombres seulement.
@@ -179,7 +196,9 @@ listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mo
 'programme'`) ; (2) **blocs figés** du programme de départ intacts (`deletable: false` ; même
   id, **unique** dans le programme, type, champs, forme `extraState`, place sous le même bloc et
   dans la même entrée, actif — désactiver un bloc désactive ce qu'il contient, pas son suivant) ;
-  (3) **exigences** : boucle, condition, au plus N blocs, blocs interdits ; (4) les cas.
+  (3) **exigences** : boucle, condition, fonction (une définition **et** un appel actifs ;
+  clé absente des exercices écrits avant le 2026-12-10, lue fausse par `.default(false)`), au
+  plus N blocs, blocs interdits ; (4) les cas.
 - **Blocs regardés** : ce que l'interpréteur exécute — ombres comprises (un calcul glissé en ombre
   reste un calcul interdit), sans les piles qui commencent par un bloc valeur (jamais exécutées).
   « Au plus N blocs » ne compte pas les ombres simples (nombre, texte par défaut).
