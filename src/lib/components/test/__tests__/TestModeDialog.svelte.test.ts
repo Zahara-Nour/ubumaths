@@ -85,3 +85,23 @@ describe('TestModeDialog — un clic sur une carte lance la série', () => {
 		expect(onSelect).toHaveBeenCalledWith('course', 300);
 	});
 });
+
+describe('TestModeDialog — Grand Prix (prof, ADR 0051)', () => {
+	it('pas de carte « Grand Prix » sans `onGrandPrix` (panier public, admin)', async () => {
+		await render(TestModeDialog, { open: true, onSelect: vi.fn() });
+		await tick();
+
+		expect(findButton('Grand Prix')).toBeUndefined();
+	});
+
+	it('la carte « Grand Prix » ouvre sa fenêtre, sans lancer de forme', async () => {
+		const onSelect = vi.fn();
+		const onGrandPrix = vi.fn();
+		await render(TestModeDialog, { open: true, onSelect, onGrandPrix });
+		await tick();
+
+		await click('Grand Prix');
+		expect(onGrandPrix).toHaveBeenCalledTimes(1);
+		expect(onSelect).not.toHaveBeenCalled();
+	});
+});

@@ -4,6 +4,10 @@ couvre:
   - 'src/lib/server/grand-prix/**'
   - src/lib/server/validation/grand-prix.ts
   - 'src/routes/api/grand-prix/**'
+  - 'src/lib/components/grand-prix/**'
+  - 'src/routes/(protected)/grand-prix/**'
+  - 'src/routes/(protected)/dashboard/teacher/grand-prix/**'
+  - e2e/verifs/grand-prix.spec.ts
 verifie: 2026-12-10
 ---
 
@@ -16,8 +20,8 @@ verifie: 2026-12-10
 > [base-de-donnees.md](base-de-donnees.md) § Grand Prix ; canal : [realtime.md](realtime.md).
 
 Le prof lance une course tirée d'une série pour une de ses classes ; les élèves rejoignent par un
-code et répondent sur leur appareil ; la piste est projetée au tableau. **Aucun écran n'y mène
-encore** (PR 3) : seul le serveur existe.
+code et répondent sur leur appareil ; la piste est projetée au tableau. Effacement nocturne des
+courses : PR 4 (à venir).
 
 ## Deux formes
 
@@ -34,19 +38,49 @@ des écuries, noms de course, classement par part de piste parcourue).
 `src/lib/server/grand-prix/race.ts`, appelé par les routes `/api/grand-prix/**` (`http.ts` : acteurs
 de la session, erreurs) :
 
-| Route                              | Qui               | Ce qu'elle fait                                                                                         |
-| ---------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------- |
-| `POST /api/grand-prix`             | prof              | Lance : questions tirées par tours (120 au moins), écuries, code ; classe déjà en course → cette course |
-| `POST /api/grand-prix/join`        | élève             | Rejoint par le code (membre actif de la classe, au lobby) ; déjà inscrit → sa place                     |
-| `GET /api/grand-prix/[id]/me`      | cavalier          | Son état : écurie, nom de course, question en cours, trébuchement, bilan de fin                         |
-| `POST /api/grand-prix/[id]/start`  | prof de la course | Départ : écuries vides retirées, lignes figées                                                          |
-| `POST /api/grand-prix/[id]/answer` | cavalier          | Réponse corrigée par le serveur : foulée, ou trébuchement et correction montrée                         |
-| `POST /api/grand-prix/[id]/stop`   | prof de la course | Arrête : gagne la plus grande part de piste parcourue                                                   |
-| `DELETE /api/grand-prix/[id]`      | prof de la course | Abandonne : course effacée, puis annoncée ; les traces restent                                          |
+| Route                                | Qui               | Ce qu'elle fait                                                                                         |
+| ------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------- |
+| `POST /api/grand-prix`               | prof              | Lance : questions tirées par tours (120 au moins), écuries, code ; classe déjà en course → cette course |
+| `POST /api/grand-prix/join`          | élève             | Rejoint par le code (membre actif de la classe, au lobby) ; déjà inscrit → sa place                     |
+| `GET /api/grand-prix/[id]/me`        | cavalier          | Son état : écurie, nom de course, question en cours, trébuchement, bilan de fin                         |
+| `POST /api/grand-prix/[id]/start`    | prof de la course | Départ : écuries vides retirées, lignes figées                                                          |
+| `POST /api/grand-prix/[id]/answer`   | cavalier          | Réponse corrigée par le serveur : foulée, ou trébuchement et correction montrée                         |
+| `POST /api/grand-prix/[id]/stop`     | prof de la course | Arrête : gagne la plus grande part de piste parcourue                                                   |
+| `GET /api/grand-prix/[id]`           | prof de la course | Tableau : état, code, écuries, cavaliers (écurie et nom de course, jamais un identifiant d'élève)       |
+| `GET /api/grand-prix/[id]/questions` | prof de la course | Course finie : questions répondues, correction, réussite (justes / fausses, sans nom) ; sinon 409       |
+| `DELETE /api/grand-prix/[id]`        | prof de la course | Abandonne : course effacée, puis annoncée ; les traces restent                                          |
 
 Écritures en service_role par les fonctions `grand_prix_*` (verrou de la course). Chaque réponse
 laisse une trace `skill_attempts` au lieu `grand_prix` et une révision (FSRS), comme les autres
-formes de série ; aucune séance `test_sessions` (réservées aux évaluations). Ni gidouille ni XP.
+formes de série ; aucune séance `test_sessions` (réservées aux évaluations ; écart avec la phase 0
+de la PR 2 accepté par David le 2026-12-10). Ni gidouille ni XP. Chaque réponse compte aussi dans
+la réussite de sa question (`grand_prix_questions.correct_count` / `wrong_count`, sans nom).
+
+## Les écrans
+
+Phase 0 validée par David le 2026-12-10 ([course-chevaux-progress.md](../wip/course-chevaux-progress.md)
+§ Phase 0 de la PR 3). Règles d'affichage pures : `src/lib/grand-prix/display.ts` (casaques des
+8 couloirs, nom d'un couloir, classement d'arrivée, photo-finish, questions difficiles) ; écoute du
+canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/grand-prix/`
+(habillage `grand-prix.css`, importé par les pages du jeu seulement).
+
+- **Lancer** : « Mes séries » → « Lancer » → carte « Grand Prix » (prof seulement, `TestModeDialog`
+  prop `onGrandPrix`) → `GrandPrixLaunchDialog` : classe, forme, écuries, longueur ; en
+  individuelle, une classe de plus de 8 élèves est signalée (renvoi aux écuries). Une classe qui a
+  déjà une course non finie y est ramenée.
+- **Tableau projeté** `/dashboard/teacher/grand-prix/[id]` (prof de la course ; « Plein écran » met
+  le tableau seul en plein écran) : attente (code, QR vers `/grand-prix?code=…`, cavaliers par
+  écurie, « Donner le départ » dès 2), course (`RaceTrack` : 3-2-1, chevaux, foulées/ligne,
+  commentaire), arrivée (`RacePodium` : photo-finish, podium), questions (`RaceQuestionsReview` :
+  « les moins réussies d'abord », question à moins de 2 réponses non classée, ou ordre de la course ;
+  la carte se retourne pour montrer la correction). « Arrêter la course » et « Abandonner » se
+  confirment. Les foulées gardent le maximum reçu ; l'état est relu à la jonction du canal et au
+  retour au premier plan.
+- **Élève** : `/grand-prix` (adresse annoncée au tableau, code rempli par le QR) → `/grand-prix/[id]`
+  : nom de course et écurie, « Attends le départ… », la question (`QuestionCard`, réponse envoyée au
+  serveur), « +1 foulée », trébuchement (cheval qui trébuche, correction en flash-card retournée,
+  compte à rebours, puis « Repartir »), bilan de fin (place, foulées, bonnes réponses). Ni piste ni
+  rang pendant la course. Course abandonnée : « Course annulée par ton prof ».
 
 ## Annonces
 
@@ -58,5 +92,7 @@ foulées reçues.
 ## Tests
 
 `tests/integration/grand-prix-base.test.ts` (droits, canal), `grand-prix-serveur.test.ts`
-(fonctions), `grand-prix-parcours.test.ts` (parcours complet) ; unitaires sous
-`src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`.
+(fonctions), `grand-prix-parcours.test.ts` (parcours complet, tableau, réussite par question) ;
+unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
+l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
+écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`).

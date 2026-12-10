@@ -415,3 +415,64 @@ Worktree `ubumaths-wt-constructions-bibliotheque-pages`, branche `feat/construct
 - **`security-auditor`** : aucun finding bloquant (aucune policy ni fonction, lignes ciblées par
   identifiant, rollback écrit ; remarques : retouche silencieuse si la garde ne trouve rien → compter
   les 5 lignes en prod après `db:migrate`).
+
+## 12. Phase 0 du lot 3 — proposition (2026-12-10, à valider par David)
+
+### Ce qui reste de l'inventaire (compté)
+
+Lots 1 et 2 : 38 pages. Hors bibliothèque : J7 (§ 2), F1 (§ 8). Reste **46 constructions**, dont
+**26 du programme** (5e–3e) que le § 2 ne range dans aucun lot, et 20 d'art, curiosités et rares.
+
+En prod, **3 anciennes constructions sont encore publiées** sans niveau ni rang (lu en prod le
+2026-12-10) : « Construction d'un parallélogramme », « Partage d'un segment en trois parts égales »,
+« Axes de symétrie et construction d'un carré ». Le § 2 les dépublie quand leur réécriture est en
+ligne : ce sont B9, G1 et H1, toutes trois dans les 26.
+
+### Proposition : deux lots
+
+- **Lot 3 (programme, 26 pages)** : B8 losange, B9 parallélogramme par ses diagonales, B11 rectangle
+  sans équerre, B12 hexagone inscrit, C5 somme de deux angles, C6 angles de 60°, 30°, 45°… sans
+  rapporteur, D7 milieu au compas, D10 distance d'un point à une droite, E3 cercle inscrit, E4 centre
+  de gravité, E5 orthocentre, E6 tangente en un point, E7 tangentes depuis un point extérieur, E8
+  triangle rectangle dans un demi-cercle, F4 symétrique d'un triangle, F6 translation, F7 somme de
+  deux vecteurs, F9 homothétie, G1 partage en n parts (Thalès), G2 rapport donné, G3 quatrième
+  proportionnelle, G4 longueur √2, H1 carré inscrit, H2 octogone, H3 dodécagone, H4 pentagone du
+  programme de 3e. Puis dépublier les 3 anciennes.
+- **Lot 4 (art, curiosités, rares, 20 pages)** : E9 droite d'Euler, E10 cercle des neuf points, G5
+  spirale de Théodore, G6 racine carrée d'une longueur, G7 section dorée, H6 heptagone de Dürer,
+  I1–I7 (rosace, Reuleaux, trilobe, ogive, ovale, spirale d'or, entrelacs), J1–J6 et J8.
+
+### Moteur
+
+Aucun geste neuf attendu : tout est 🧩 dans l'inventaire, et les gestes du lot 2 (règle graduée,
+compas sur la règle, report, rapporteur) couvrent les longueurs et angles donnés. À vérifier page par
+page en écrivant ; un geste qui manque → s'arrêter et le dire, pas de contournement muet.
+Limite connue : le moteur remplit un polygone, pas une zone bordée d'arcs → les rosaces du lot 4
+seraient en traits seuls (question pour le lot 4, pas maintenant).
+
+### Comportements (lot 3)
+
+- **Nominal** : 26 pages neuves sur `/constructions`, rangées parmi les 38 (simple → complexe), filtre
+  par niveau ; chaque script se joue jusqu'au bout ; les 3 anciennes ne sont plus dans la liste.
+- **Limite** : une construction retouchée par le prof n'est pas écrasée (garde des migrations) ;
+  une ancienne page dépubliée garde son adresse, qui répond comme une construction non publiée.
+- **Erreur** : un script qui ne se joue plus fait rougir le test, pas la prod.
+- **Accès** : aucun changement (contenu seul).
+
+### Questions
+
+1. Lot 3 = les 26 du programme d'abord, l'art et les rares en lot 4 ? Ou l'art d'abord, comme le
+   § 2 l'écrivait ?
+2. Les 26 : garder, retirer, ajouter ? (Une page par manière : losange par côté et diagonale, et par
+   ses deux diagonales = 2 pages ; sinon 1 page par numéro.)
+3. Les 3 anciennes : dépubliées dans la même migration que la publication des pages qui les
+   remplacent ?
+
+### Décisions (David, « je valide » les recos, 2026-12-10)
+
+- **Ordre** : lot 3 = les 26 du programme ; art, curiosités et rares = lot 4.
+- **Liste** : les 26, losange en 2 pages (un côté et une diagonale ; ses deux diagonales) → **27 pages**.
+- **Les 3 anciennes** : dépubliées dans la migration qui publie leurs remplaçantes (B9, G1, H1).
+- **Décisions du lot 2 prises seul** (§ 10, § 11) : gardées.
+- **Découpage** : une PR, trois migrations (arrivée en brouillon, publication, dépublication).
+- `probe-wt` : retiré.

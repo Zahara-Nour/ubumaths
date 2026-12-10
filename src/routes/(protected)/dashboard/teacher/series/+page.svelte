@@ -21,6 +21,7 @@
 	import { submitAction, refreshPageData } from '#lib/utils/form-action.ts';
 	import SeriesLinkShare from '#lib/components/series/SeriesLinkShare.svelte';
 	import TestModeDialog from '#lib/components/test/TestModeDialog.svelte';
+	import GrandPrixLaunchDialog from '#lib/components/grand-prix/GrandPrixLaunchDialog.svelte';
 	import { countSeriesQuestions } from '#lib/types/evaluation.ts';
 	import type { SeriesWithUsage } from '#lib/types/evaluation.ts';
 	import type { TestMode } from '#lib/types/test.ts';
@@ -44,6 +45,8 @@
 	/** Série dont la fenêtre « Lancer » (choix de la forme) est ouverte */
 	let launchTarget = $state<SeriesWithUsage | null>(null);
 	let launchOpen = $state(false);
+	/** Fenêtre du Grand Prix (prof seulement : course en classe, ADR 0051) */
+	let grandPrixOpen = $state(false);
 	/** Série dont la fenêtre « Partager » (lien, QR code) est ouverte */
 	let shareTarget = $state<SeriesWithUsage | null>(null);
 	let shareOpen = $state(false);
@@ -72,6 +75,11 @@
 		launchOpen = false;
 		const link = buildSeriesLink('', series.items, { mode, timeLimit });
 		goto(`${link}&${FROM_PARAM}=${FROM_SERIES}`).then(() => {});
+	}
+
+	function handleGrandPrix() {
+		launchOpen = false;
+		grandPrixOpen = true;
 	}
 
 	function handleOpenShare(series: SeriesWithUsage) {
@@ -272,7 +280,19 @@
 	{/if}
 </div>
 
-<TestModeDialog bind:open={launchOpen} onSelect={handleLaunch} />
+<TestModeDialog
+	bind:open={launchOpen}
+	onSelect={handleLaunch}
+	onGrandPrix={data.grandPrixClasses ? handleGrandPrix : undefined}
+/>
+
+{#if data.grandPrixClasses}
+	<GrandPrixLaunchDialog
+		bind:open={grandPrixOpen}
+		series={launchTarget ? { id: launchTarget.id, title: launchTarget.title } : null}
+		classes={data.grandPrixClasses}
+	/>
+{/if}
 
 <!-- Lien de la série, avec ou sans forme, et son QR code (Q44, Q46) -->
 <Dialog.Root bind:open={shareOpen}>

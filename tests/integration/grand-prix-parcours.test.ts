@@ -13,7 +13,10 @@
  *   - une classe qui a déjà une course non finie y est renvoyée ;
  *   - le verdict est celui du SERVEUR ; une réponse fausse montre la correction ;
  *   - chaque réponse laisse une trace au lieu `grand_prix` ;
- *   - les annonces ne portent jamais un identifiant d'élève.
+ *   - les annonces ne portent jamais un identifiant d'élève ;
+ *   - le tableau du prof ne porte jamais un identifiant d'élève (PR 3) ;
+ *   - la réussite de chaque question (justes / fausses, sans nom) est comptée,
+ *     tours compris, et montrée au seul prof de la course FINIE (PR 3).
  *
  * @vitest-environment node
  */
@@ -34,6 +37,8 @@ import {
 	GrandPrixError,
 	joinRace,
 	launchRace,
+	readRaceBoard,
+	readRaceQuestions,
 	readRiderState,
 	startRace,
 	type RaceActors
@@ -269,6 +274,27 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 		expect((await erreur(readRiderState(actors(horsClasse), raceId))).status).toBe(404);
 	});
 
+	it("tableau : état de la course pour son prof, sans identifiant d'élève", async () => {
+		const tableau = await readRaceBoard(actors(prof), raceId);
+		expect(tableau).toMatchObject({
+			raceId,
+			status: 'lobby',
+			format: 'teams',
+			joinCode: code,
+			className: 'Classe Grand Prix parcours',
+			strideCount: 3,
+			winnerTeam: null
+		});
+		expect(tableau.riders).toHaveLength(2);
+		expect(tableau.teams.map((t) => t.teamIndex)).toEqual([0, 1]);
+		expect(JSON.stringify(tableau)).not.toContain(a.id);
+		expect(JSON.stringify(tableau)).not.toContain(b.id);
+		expect(Object.keys(tableau.riders[0]).sort()).toEqual(['raceName', 'teamIndex']);
+
+		// Mono-professeur : un seul compte prof possible ; un cavalier est refusé
+		expect((await erreur(readRaceBoard(actors(a), raceId))).status).toBe(404);
+	});
+
 	it('départ : réservé au prof de la course', async () => {
 		expect((await erreur(startRace(actors(a), raceId))).status).toBe(404);
 		const parti = await startRace(actors(prof), raceId);
@@ -322,6 +348,9 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 		expect(traces).toHaveLength(2);
 		expect(traces?.every((t) => t.place === 'grand_prix' && t.source === 'auto')).toBe(true);
 		expect(traces?.map((t) => t.success).sort()).toEqual([false, true]);
+
+		// Les questions et leur réussite : seulement une fois la course finie
+		expect((await erreur(readRaceQuestions(actors(prof), raceId))).status).toBe(409);
 	});
 
 	it('tours : au-delà des questions tirées, la course reprend au début de la liste', async () => {
@@ -375,6 +404,23 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 		const bilanB = await readRiderState(actors(b), raceId);
 		expect(bilanB.summary).toMatchObject({ correctCount: 1, place: 2 });
 		expect(bilanB.question).toBeNull();
+	});
+
+	it('questions : réussite comptée par question, tours compris, prof de la course seul', async () => {
+		const questions = await readRaceQuestions(actors(prof), raceId);
+		// A : 0 juste, 1 faux, 2 et 3 justes ; B : rang n (tour suivant) = question 0, juste
+		expect(questions.map((q) => [q.position, q.correctCount, q.wrongCount])).toEqual([
+			[0, 2, 0],
+			[1, 0, 1],
+			[2, 1, 0],
+			[3, 1, 0]
+		]);
+		expect(questions[1].instance.blanks?.[0].expectedAnswer).toBeTruthy();
+		// La graine ne quitte jamais le serveur
+		expect(JSON.stringify(questions)).not.toContain('"seed"');
+		expect(JSON.stringify(questions)).not.toContain(a.id);
+
+		expect((await erreur(readRaceQuestions(actors(a), raceId))).status).toBe(404);
 	});
 
 	it('abandon : prof seul, la course disparaît, les traces restent', async () => {

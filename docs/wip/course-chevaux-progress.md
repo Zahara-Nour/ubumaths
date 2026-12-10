@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 de la PR 3 validée._
+_Mis à jour le 2026-12-10, après #3840._
 
-- **État** : PR 1 (#3830) et PR 2 (#3836) mergées et migrées en prod. Phase 0 de la PR 3 (écrans) validée par David (§ Phase 0 de la PR 3) ; écart de la PR 2 (traces `grand_prix`, pas de `test_sessions`) accepté. · **Prochaine action** : réponse de David à la question d'accès « questions les moins réussies » (§ Phase 0 de la PR 3, point 6), puis worktree `ubumaths-wt-course-chevaux-ecrans`, tests d'abord. · **En attente de David** : cette question d'accès. · **Pièges en cours** : le tableau garde le MAX des foulées reçues (annonces dans le désordre) ; 409 « Course terminée » sur le double envoi de la réponse gagnante = normal ; une course restée vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4) ; annonces toujours `private: true`. · **Worktree / branche** : aucun.
+- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840, écrans) mergées ; migration `20261210113936` appliquée en prod le 2026-12-10 ; rien n'est déployé par ce chantier (`deploy:prod` = David). · **Prochaine action** : PR 4 = effacement nocturne (courses finies depuis plus de 2 h, jamais finies créées depuis plus de 4 h, décisions B et D), puis versement de la doc ; phase 0 d'abord. · **En attente de David** : rien. · **Pièges en cours** : `app.css` force la taille des `p`/`li`/`h*` dans `main` → `div`/`span` ; MathLive dans les verifs : `focus()` puis frappe ; le tableau garde le MAX des foulées et ignore une relecture qui reculerait ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : aucun (prochain : `ubumaths-wt-course-chevaux-effacement`).
 
 ## Ce qui est décidé
 
@@ -69,7 +69,11 @@ Deux formes de course : **écuries** (2 à 6, lignes 3/5/8 par cavalier en moyen
    course seul (revue de sécurité).
 6. **Idée de David (2026-12-10)** : à la fin, revenir sur les questions **les moins réussies**.
    Il faut compter, par question de la course, les réponses justes et fausses (sans nom) →
-   migration additive. Question d'accès posée à David, en attente.
+   migration additive. **Question d'accès tranchée par David le 2026-12-10** : le prof de la course
+   lit, par question, le nombre de réponses justes et fausses de sa classe (sans nom), jusqu'à
+   l'effacement de la course ; élèves et autres : rien de plus. Écran : « Revenir sur les questions
+   difficiles » après le podium, de la moins réussie à la plus réussie (« 4 justes sur 11 »),
+   correction au clic, question tirée moins de 2 fois non classée.
 
 ## Existant à réutiliser (relevé le 2026-12-10)
 
@@ -150,3 +154,33 @@ séances lue comme les autres formes).
   signalé destructif (traces `grand_prix`). Notés : un élève retiré de la classe en pleine course
   continue (membre vérifié à l'inscription, ADR 0052 point 3) ; correction montrée après une erreur
   = réponse connue au tour suivant (accepté en phase 0).
+
+### 2026-12-10 — PR 3 (écrans)
+
+- Migration `20261210113936` : `grand_prix_questions.correct_count` / `wrong_count` (réussite par
+  question, sans nom), incrémentés par `grand_prix_answer` (`create or replace`, même verrou).
+  Tests d'intégration rouges sans elle (`grand-prix-parcours.test.ts`), verts avec.
+- Serveur : `readRaceBoard` (tableau, jamais `student_id`), `readRaceQuestions` (course finie, prof
+  seul) ; routes `GET /api/grand-prix/[id]` et `/questions`.
+- Écrans : carte « Grand Prix » de `TestModeDialog` (prof seulement), `GrandPrixLaunchDialog`,
+  tableau `/dashboard/teacher/grand-prix/[id]` (attente, piste, photo-finish, podium, questions
+  difficiles), élève `/grand-prix` et `/grand-prix/[id]`. Règles pures `src/lib/grand-prix/display.ts`.
+- Piège : `app.css` force la taille des `p`, `li`, `h1-h6` dans `main` (`!important`) → texte de
+  taille propre dans un `div` ou un `span`.
+- À l'écran : `e2e/verifs/grand-prix.spec.ts` (course par écuries entière, trébuchement tapé,
+  questions difficiles, bilan ; course individuelle), vert sur `ordi-chrome`. Décor : classe
+  « Grand Prix verifs » (eleve28, eleve29) et série du même nom, gardées en base locale.
+- Choix d'écran à signaler à David : après le trébuchement, la correction reste affichée et
+  l'élève repart par « Repartir » (le compte à rebours ne passe pas seul à la question suivante,
+  pour qu'il ait le temps de lire) ; le dialogue de lancement ne liste pas les modèles de la série
+  (titre seul).
+- Revues : `security-auditor` (Opus) sans constat bloquant (2 faibles, aucune correction) ;
+  `code-reviewer` (Opus) : 3 importants corrigés (carte de question rouverte après tout refus,
+  relecture de l'état toutes les 12 s et au retour du réseau, relecture en retard ignorée si elle
+  ferait reculer le statut ou la question) et 4 mineurs corrigés (arrivée par sa propre réponse
+  sans seconde requête, canal raté retiré du cache, minuteurs du tableau annulés au démontage,
+  annonces aux lecteurs d'écran par zone permanente).
+- #3840 mergée (CI verte), `db:migrate` : seule `20261210113936` en attente, appliquée.
+- Choix d'écran validés par David le 2026-12-10 : « Repartir » après le trébuchement (le compte à
+  rebours est la pénalité, la correction se lit sans limite) ; titre seul dans la fenêtre de
+  lancement (pas de liste des modèles).

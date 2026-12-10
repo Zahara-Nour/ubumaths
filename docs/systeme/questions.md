@@ -36,7 +36,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
   - 'src/lib/components/free-practice/**'
-verifie: 2026-12-08
+verifie: 2026-12-10
 ---
 
 # Questions, exercices de fiche, validation des réponses
@@ -448,7 +448,9 @@ _Vérifié le 2026-12-08._
 - Page « Mes séries » du prof (chantier `series-tuiles`) : recherche dans le titre (sans casse ni
   accents) et menu des niveaux présents (`src/lib/series/series-filters.ts`) ; sur chaque tuile,
   « Lancer » ouvre la fenêtre de choix de forme du panier (`TestModeDialog`) et lance la série dans
-  le même onglet avec `?depuis=series` (retour « Retour à mes séries », `practiceReturn`) ;
+  le même onglet avec `?depuis=series` (retour « Retour à mes séries », `practiceReturn`) ; pour le
+  prof seulement (pas l'admin), une sixième carte « Grand Prix » ouvre `GrandPrixLaunchDialog` (ses
+  classes actives, lues au chargement de la page : [grand-prix.md](grand-prix.md)) ;
   « Créer un contrôle » ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
   (`aria-label` + infobulle) ; Partager ouvre une fenêtre avec `SeriesLinkShare` (forme du lien,
   « Copier le lien », QR code). Le nombre de contrôles n'apparaît que s'il y en a, en lien vers

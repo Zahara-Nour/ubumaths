@@ -5521,28 +5521,34 @@ export type Database = {
 			grand_prix_questions: {
 				Row: {
 					category_key: string;
+					correct_count: number;
 					instance: Json | null;
 					position: number;
 					race_id: string;
 					seed: number;
 					template_id: string;
+					wrong_count: number;
 				};
 				ComputedFields: never;
 				Insert: {
 					category_key: string;
+					correct_count?: number;
 					instance?: Json | null;
 					position: number;
 					race_id: string;
 					seed: number;
 					template_id: string;
+					wrong_count?: number;
 				};
 				Update: {
 					category_key?: string;
+					correct_count?: number;
 					instance?: Json | null;
 					position?: number;
 					race_id?: string;
 					seed?: number;
 					template_id?: string;
+					wrong_count?: number;
 				};
 				Relationships: [
 					{
