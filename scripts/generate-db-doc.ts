@@ -147,6 +147,7 @@ export const DOMAINS: Domain[] = [
 		title: 'Jeux, défis et récompenses',
 		match: [
 			'game_',
+			'grand_prix_',
 			'minesweeper_',
 			'mathemo_scores',
 			'riddle',

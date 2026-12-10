@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-238 tables · 24 vues · 380 fonctions. Colonne suivie de `?` : peut être nulle.
+242 tables · 24 vues · 380 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (27)
 
@@ -862,7 +862,7 @@ Liens : `offered_by` → `profiles` · `trade_id` → `marketplace_trades`
 
 Liens : `initiator_id` → `profiles` · `last_offer_by` → `profiles` · `listing_id` → `marketplace_listings` · `partner_id` → `profiles` · `proposal_id` → `marketplace_proposals`
 
-## Jeux, défis et récompenses (56)
+## Jeux, défis et récompenses (60)
 
 ### `achievement_events`
 
@@ -987,6 +987,30 @@ Liens : `class_id` → `classes`
 `class_id?` · `created_at` · `created_by?` · `delta` · `id` · `reason?` · `student_id`
 
 Liens : `class_id` → `classes` · `created_by` → `profiles` · `student_id` → `profiles`
+
+### `grand_prix_questions`
+
+`category_key` · `position` · `race_id` · `seed` · `template_id`
+
+Liens : `race_id` → `grand_prix_races` · `template_id` → `question_templates`
+
+### `grand_prix_races`
+
+`class_id` · `created_at` · `finished_at?` · `id` · `join_code` · `question_count` · `series_id?` · `started_at?` · `status` · `strides_per_rider` · `stumble_seconds` · `teacher_id` · `team_count` · `title` · `winner_team?`
+
+Liens : `class_id` → `classes` · `series_id` → `series` · `teacher_id` → `profiles`
+
+### `grand_prix_riders`
+
+`correct_count` · `joined_at` · `next_position` · `race_id` · `race_name` · `student_id` · `stumbled_until?` · `teacher_id` · `team_index` · `wrong_count`
+
+Liens : `race_id, teacher_id` → `grand_prix_races` · `race_id, team_index` → `grand_prix_teams` · `student_id` → `profiles`
+
+### `grand_prix_teams`
+
+`finish_line?` · `race_id` · `strides` · `teacher_id` · `team_index`
+
+Liens : `race_id, teacher_id` → `grand_prix_races`
 
 ### `mathemo_scores`
 

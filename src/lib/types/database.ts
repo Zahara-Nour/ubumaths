@@ -5515,6 +5515,246 @@ export type Database = {
 				};
 				Relationships: [];
 			};
+			grand_prix_questions: {
+				Row: {
+					category_key: string;
+					position: number;
+					race_id: string;
+					seed: number;
+					template_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					category_key: string;
+					position: number;
+					race_id: string;
+					seed: number;
+					template_id: string;
+				};
+				Update: {
+					category_key?: string;
+					position?: number;
+					race_id?: string;
+					seed?: number;
+					template_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'grand_prix_questions_race_id_fkey';
+						columns: ['race_id'];
+						isOneToOne: false;
+						referencedRelation: 'grand_prix_races';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_questions_template_id_fkey';
+						columns: ['template_id'];
+						isOneToOne: false;
+						referencedRelation: 'question_templates';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			grand_prix_races: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					finished_at: string | null;
+					id: string;
+					join_code: string;
+					question_count: number;
+					series_id: string | null;
+					started_at: string | null;
+					status: string;
+					strides_per_rider: number;
+					stumble_seconds: number;
+					teacher_id: string;
+					team_count: number;
+					title: string;
+					winner_team: number | null;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					finished_at?: string | null;
+					id?: string;
+					join_code: string;
+					question_count: number;
+					series_id?: string | null;
+					started_at?: string | null;
+					status?: string;
+					strides_per_rider: number;
+					stumble_seconds?: number;
+					teacher_id: string;
+					team_count: number;
+					title: string;
+					winner_team?: number | null;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					finished_at?: string | null;
+					id?: string;
+					join_code?: string;
+					question_count?: number;
+					series_id?: string | null;
+					started_at?: string | null;
+					status?: string;
+					strides_per_rider?: number;
+					stumble_seconds?: number;
+					teacher_id?: string;
+					team_count?: number;
+					title?: string;
+					winner_team?: number | null;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'grand_prix_races_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_races_series_id_fkey';
+						columns: ['series_id'];
+						isOneToOne: false;
+						referencedRelation: 'series';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_races_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_races_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_races_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			grand_prix_riders: {
+				Row: {
+					correct_count: number;
+					joined_at: string;
+					next_position: number;
+					race_id: string;
+					race_name: string;
+					student_id: string;
+					stumbled_until: string | null;
+					teacher_id: string;
+					team_index: number;
+					wrong_count: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					correct_count?: number;
+					joined_at?: string;
+					next_position?: number;
+					race_id: string;
+					race_name: string;
+					student_id: string;
+					stumbled_until?: string | null;
+					teacher_id: string;
+					team_index: number;
+					wrong_count?: number;
+				};
+				Update: {
+					correct_count?: number;
+					joined_at?: string;
+					next_position?: number;
+					race_id?: string;
+					race_name?: string;
+					student_id?: string;
+					stumbled_until?: string | null;
+					teacher_id?: string;
+					team_index?: number;
+					wrong_count?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'grand_prix_riders_race_id_teacher_id_fkey';
+						columns: ['race_id', 'teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'grand_prix_races';
+						referencedColumns: ['id', 'teacher_id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_riders_race_id_team_index_fkey';
+						columns: ['race_id', 'team_index'];
+						isOneToOne: false;
+						referencedRelation: 'grand_prix_teams';
+						referencedColumns: ['race_id', 'team_index'];
+					},
+					{
+						foreignKeyName: 'grand_prix_riders_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_riders_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_riders_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			grand_prix_teams: {
+				Row: {
+					finish_line: number | null;
+					race_id: string;
+					strides: number;
+					teacher_id: string;
+					team_index: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					finish_line?: number | null;
+					race_id: string;
+					strides?: number;
+					teacher_id: string;
+					team_index: number;
+				};
+				Update: {
+					finish_line?: number | null;
+					race_id?: string;
+					strides?: number;
+					teacher_id?: string;
+					team_index?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'grand_prix_teams_race_id_teacher_id_fkey';
+						columns: ['race_id', 'teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'grand_prix_races';
+						referencedColumns: ['id', 'teacher_id'];
+					}
+				];
+			};
 			journal_entry_homework: {
 				Row: {
 					content: string;

@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, avant tout code (aucune PR)._
+_Mis à jour le 2026-12-10, PR 1 (base) en cours._
 
-- **État** : phase 0, maquette et architecture validées par David (ADR 0051, 0052, décisions A, B et découpage ci-dessous). Rien n'est codé. · **Prochaine action** : PR 1 (base) — avant le SQL, relire `src/lib/server/evaluation-attempts.ts` (graines côté serveur) et les policies `realtime.messages` du chat/troc ; tests d'intégration rouges d'abord, puis `code-reviewer` + `security-auditor`. · **En attente de David** : rien. · **Pièges en cours** : la maquette est un fichier HTML hors dépôt (lien ci-dessous) ; la question d'accès est déjà tranchée (ADR 0052, point 5), ne pas la reposer. · **Worktree / branche** : `../ubumaths-wt-course-chevaux`, `feat/course-chevaux`.
+- **État** : PR 1 écrite sur `feat/course-chevaux` — migration `20261210044659_grand_prix_base.sql`, 19 tests d'intégration verts (rouges sans la migration, vérifié). · **Prochaine action** : revues `code-reviewer` + `security-auditor`, corriger, ouvrir la PR, merger au vert, puis `db:migrate` (additive, 4 conditions). · **En attente de David** : rien. · **Pièges en cours** : mono-professeur, un seul compte prof dans les tests ; `teacher_id` recopié sur écuries et cavaliers (clé composée) pour éviter la récursion des policies ; la maquette est hors dépôt (lien ci-dessous). · **Worktree / branche** : `../ubumaths-wt-course-chevaux`, `feat/course-chevaux`.
 
 ## Ce qui est décidé
 
@@ -45,3 +45,14 @@ _Mis à jour le 2026-12-10, avant tout code (aucune PR)._
 ### 2026-12-10 — ouverture
 
 Phase 0 (session `course-chevaux`), maquette complète publiée et validée, ADR 0051 et 0052 sur `main`.
+
+### 2026-12-10 — PR 1 (base)
+
+- Quatre tables : `grand_prix_races` (course : prof, classe, série, code, écuries, longueur,
+  état), `grand_prix_teams` (avancée, ligne d'arrivée figée au départ), `grand_prix_riders` (élève,
+  écurie, nom de course, prochaine question, bilan, fin du trébuchement), `grand_prix_questions`
+  (modèle + graine, service_role seul).
+- Droits : lecture seule ; le prof de la course voit tout, un cavalier voit sa course, ses écuries
+  et SA ligne. Aucune écriture client. Pas d'admin (moins de données lues sur des mineurs).
+- Canal `grand-prix:<id>` : recevoir pour le prof et les cavaliers, aucune policy d'émission.
+- Code de 4 signes (sans I, O, 0, 1), unique parmi les courses non finies.

@@ -96,11 +96,19 @@ await supabaseRealtimeManager.disconnect(); // tous les canaux
 | Chat           | `` `chat-${conversationId}` `` | **privé** | broadcast (signal) + postgres_changes `messages` |
 | Troc           | `` `trade:${tradeId}` ``       | **privé** | broadcast (signaux, chat éphémère, présence)     |
 | Match démineur | `` `match:${matchId}` ``       | public    | postgres_changes (canal direct)                  |
+| Grand Prix     | `` `grand-prix:${raceId}` ``   | **privé** | broadcast, émis par le serveur seul              |
 
 Un canal privé n'est joint que si les policies de `realtime.messages` l'acceptent :
 `chat_realtime_participants_receive` / `_send` (participants de la conversation) et
 `trade_realtime_participants_receive` / `_send` (les deux élèves de l'échange). Un canal public
 n'interroge pas ces policies.
+
+Grand Prix (ADR 0051, 0052) : `grand_prix_realtime_receive` laisse **recevoir** le prof de la
+course et ses cavaliers ; **aucune** policy d'émission : seul le serveur (service_role) y annonce
+l'avancée des écuries, sans prénom ni réponse. Migration
+`supabase/migrations/20261210044659_grand_prix_base.sql`, tests
+`tests/integration/grand-prix-base.test.ts`. Aucun client ne l'ouvre encore (chantier
+`course-chevaux`, PR 3).
 
 ## Les stores
 
