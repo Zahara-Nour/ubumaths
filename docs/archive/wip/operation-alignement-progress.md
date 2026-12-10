@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, relecture validée par David._
+_Mis à jour le 2026-12-10 : chantier CLOS._
 
-- **État** : 6 brouillons en prod, rangés et tagués (#3829) ; David : « je valide » (relecture, aucun verdict saisi en base) ; `publier-lot.ts` en simulation : 6 brouillons passent · **Prochaine action** : après la publication, vérifier `published` en base, puis clore le chantier (verser le durable dans `docs/systeme/`, archiver le journal) ; suite possible : lot `operation-placer` (outil 119) · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/operation-bien-posee --publier` (depuis le dépôt principal) · **Pièges en cours** : aucun · **Worktree / branche** : aucun
+- **État** : clos. Bloc (#3824, v0.140.0), 6 modèles QCM publiés en prod (#3826, #3829) · durable versé dans `docs/systeme/ubumark.md` (bloc ` ```operation `, `alignement:`) et `docs/pratiques/couvrir-un-niveau.md` (`sonde-operations.ts`) · **Suite** : lot `operation-placer` (outil 119, `docs/wip/outils-lots.md`)
 
 ## But
 
@@ -150,3 +150,4 @@ nouvelle `sonde-operations.ts` ; remplacée par 124,75 + 8,3 (CM1 : 25,06 + 7,3 
 - 2026-12-10 — v0.140.0 en prod (#3824) ; brouillons créés en prod (David) ; migration de rangement générée.
 - 2026-12-10 — #3829 mergée (rangement), `db:migrate` fait, 6 modèles rangés et tagués en prod ; relecture demandée à David.
 - 2026-12-10 — David valide la relecture ; publication en simulation verte, à lancer par David.
+- 2026-12-10 — publication lancée par David, 6 modèles `published` vérifiés en base ; chantier clos, journal archivé.

@@ -89,7 +89,6 @@ import {
 	redsToNotify,
 	staleDays,
 	withPatience,
-	TRIAGE_MAX,
 	triageCommand,
 	triageDecision,
 	triageLine,
@@ -1284,12 +1283,11 @@ describe('tri du matin', () => {
 		});
 	});
 
-	it(`plus de ${TRIAGE_MAX} rouges nouveaux : pas de tri, la raison dite`, () => {
-		expect(triageDecision(reds(TRIAGE_MAX), [], '2026-12-07')).toMatchObject({ open: true });
-		const decision = triageDecision(reds(TRIAGE_MAX + 1), [], '2026-12-07');
-		expect(decision).toEqual({
-			open: false,
-			reason: `${TRIAGE_MAX + 1} rouges nouveaux, plus de ${TRIAGE_MAX} : la machine ou la base plutôt que les tests`
+	it('beaucoup de rouges nouveaux (113, nuit du 2026-12-10) : le tri s’ouvre quand même', () => {
+		expect(triageDecision(reds(113), [], '2026-12-10')).toEqual({
+			open: true,
+			subject: 'trier-nuit-2026-12-10',
+			branch: 'test/verifs-nuit-2026-12-10'
 		});
 	});
 

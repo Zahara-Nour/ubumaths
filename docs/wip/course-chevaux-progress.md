@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, après #3830._
 
-- **État** : PR 1 (base) mergée (#3830) et migrée en prod (`20261210044659`). · **Prochaine action** : PR 2 (serveur) — phase 0 des comportements (lancer, rejoindre, répondre, arrivée, abandonner), puis migration : fonction service_role seule pour les réponses (foulée +1 atomique, idempotente par `next_position`, un seul vainqueur) + index unique « une course non finie par classe » ; nouveau worktree `ubumaths-wt-course-chevaux-serveur`. · **En attente de David** : rien. · **Pièges en cours** : annonces TOUJOURS en `private: true` (canal public de même nom) ; Presence refusée sur le canal ; mono-professeur dans les tests ; vérifications serveur (prof, membre actif, `team_index < team_count`, ligne figée au départ). · **Worktree / branche** : aucun (retiré après #3830).
+- **État** : PR 1 mergée (#3830, migrée en prod). Phase 0 de la PR 2 **validée** (section ci-dessous), course individuelle ajoutée (ADR 0051 § Complément). · **Prochaine action** : PR 2 (serveur) dans `ubumaths-wt-course-chevaux-serveur` : migration (forme de course, index « une course non finie par classe », fonctions service_role rejoindre / départ / réponse / arrêt), module serveur, routes API, tests. · **En attente de David** : rien. · **Pièges en cours** : annonces TOUJOURS en `private: true` ; Presence refusée sur le canal ; mono-professeur dans les tests ; vérifications serveur (prof, membre actif, ligne figée au départ). · **Worktree / branche** : `ubumaths-wt-course-chevaux-serveur` / `feat/course-chevaux-serveur`.
 
 ## Ce qui est décidé
 
@@ -18,6 +18,36 @@ _Mis à jour le 2026-12-10, après #3830._
   casaque) et son nom de course, la question, juste ou faux tout de suite, le trébuchement avec la
   bonne réponse et le compte à rebours, puis un **bilan personnel de fin** (foulées apportées, bonnes
   réponses), visible de lui seul. Maquette mise à jour.
+
+## Phase 0 de la PR 2 — serveur (validée par David le 2026-12-10)
+
+Deux formes de course : **écuries** (2 à 6, lignes 3/5/8 par cavalier en moyenne) et
+**individuelle** (2 à 8 cavaliers, lignes 5/10/15). Cf. ADR 0051 § Complément.
+
+1. **Lancer (prof)** : série, une de SES classes, forme, écuries (2-6), longueur. Questions tirées
+   une fois (cartes de cours retirées), écuries vides, code, état « lobby ». Classe qui a déjà une
+   course non finie → renvoi vers elle, rien de créé (index unique). Série sans question
+   corrigeable → refus. Classe d'un autre, élève, réglages hors bornes → refus / 400.
+2. **Rejoindre (élève)** : code + membre ACTIF de la classe ; écuries : l'écurie la moins remplie
+   (hasard à égalité) ; individuelle : son propre couloir, 8 au plus (9ᵉ → « La course est
+   complète ») ; nom de course tiré sans doublon ; annonce sans prénom. Déjà inscrit qui recharge →
+   sa place. Mauvais code, autre classe, course finie ou partie (« La course est partie, tu
+   courras la prochaine ») → refus ; le prof n'est jamais cavalier.
+3. **Départ (prof)** : lignes figées (longueur × cavaliers de l'écurie ; individuelle : longueur),
+   écuries vides retirées, moins de 2 cavaliers → refus, annonce du départ.
+4. **Répondre (élève)** : corrigée par le serveur ; juste → +1 foulée annoncée ; faux →
+   trébuchement (bonne réponse + question suivante) ; chaque réponse enregistrée tout de suite
+   (séance par cavalier, forme « Grand Prix ») et comptée pour les révisions ; ni gidouille ni XP.
+   Double envoi → compté une fois ; réponse pendant le trébuchement → refus ; deux réponses
+   simultanées → deux foulées. Course pas partie / finie, mauvais rang → refus, rien d'écrit.
+   Questions épuisées → **tour suivant** (mêmes modèles, autres nombres, les mêmes pour tous).
+5. **Arrivée** : première écurie (ou cavalier) à sa ligne, **un seul vainqueur** ; course finie,
+   séances closes, annonce du classement (part de piste parcourue) ; bilan (foulées, bonnes
+   réponses, place) sur l'appareil de l'élève seul, aucun rang pendant la course. Réponse après la
+   ligne → refusée, non comptée.
+6. **Arrêter la course (prof)** : arrivée immédiate, gagne la plus grande part de piste parcourue.
+7. **Abandonner (prof)** : au lobby comme en course ; annonce, séances closes (réponses gardées),
+   course effacée ; la classe peut relancer. Personne d'autre que son prof.
 
 ## Existant à réutiliser (relevé le 2026-12-10)
 
@@ -68,3 +98,10 @@ Phase 0 (session `course-chevaux`), maquette complète publiée et validée, ADR
   de même nom). Reporté en PR 2 : fonction atomique de réponse ; vérifications serveur (prof, membre
   actif, `team_index < team_count`, ligne d'arrivée figée au départ).
 - Mergée (#3830), migrée en prod le 2026-12-10 (seule migration en attente, vérifié).
+
+### 2026-12-10 — phase 0 de la PR 2
+
+Comportements validés (section ci-dessus) ; course individuelle ajoutée (8 au plus, lignes 5/10/15,
+aucun rang sur l'appareil pendant la course) ; ADR 0051 complétée. Question d'accès : personne ne
+gagne de lecture (fonctions service_role seules, index sans lecture, forme « Grand Prix » des
+séances lue comme les autres formes).

@@ -37,11 +37,32 @@ Le nom « Course aux nombres » était déjà pris par une forme de série.
 - **Appariement libre entre élèves, à toute heure** (file d'attente du démineur) : la course se
   lance en classe, par le prof.
 - **Même question pour tous en même temps**, le plus rapide avançant le plus : chacun va à son rythme.
-- **Un cheval par élève**, 30 couloirs au tableau : illisible ; écuries à la place.
+- **Un cheval par élève pour toute une classe**, 30 couloirs au tableau : illisible ; écuries à la
+  place (la course individuelle, plafonnée à 8, est ajoutée plus bas).
 - **Mauvaise réponse sans effet, ou qui fait reculer** : le cavalier trébuche.
 - **Prénom ou pseudo de Chiphre au tableau** : nom de course tiré au hasard.
 - **Gidouilles pour le podium.**
 - **Reprendre le nom « Course aux nombres »** : déjà une forme de série.
+
+## Complément du 2026-12-10 — course individuelle (David)
+
+8. **Deuxième forme de course : individuelle**, le premier cavalier à sa ligne gagne. **8 cavaliers
+   au plus** (8 couloirs lisibles au tableau), 2 au moins ; le 9ᵉ qui tape le code est refusé
+   (« La course est complète »). Au lancement, si la classe a plus de 8 élèves, l'écran prévient
+   que seuls les 8 premiers courront et renvoie aux écuries pour toute la classe.
+9. **Lignes en course individuelle : 5, 10, 15 bonnes réponses** (courte, normale, longue) ; en
+   écuries : 3, 5, 8 par cavalier en moyenne.
+10. **Aucun rang sur l'appareil de l'élève pendant la course** (la course se suit au tableau) ; sa
+    place s'ajoute à son bilan de fin.
+
+Règles communes aux deux formes, tranchées en phase 0 de la PR 2 :
+
+- **Arrivée** : gagne la première écurie (ou le premier cavalier) qui atteint sa ligne ; les autres
+  places se rangent selon la part de piste parcourue à cet instant.
+- **Pas d'entrée après le départ** ; un cavalier déjà inscrit qui recharge sa page continue.
+- **Questions épuisées → tour suivant** : mêmes modèles, autres nombres, les mêmes pour tous.
+- **« Arrêter la course »** (prof) : arrivée immédiate, gagne la plus grande part de piste
+  parcourue ; podium et bilans comme à une arrivée normale.
 
 ## Conséquences
 
