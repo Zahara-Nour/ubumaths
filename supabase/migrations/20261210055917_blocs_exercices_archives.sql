@@ -17,7 +17,9 @@
 -- Rollback (additif, rien à récupérer) :
 --   DROP POLICY "blockly_exercise_assignments_insert_teacher" ON public.blockly_exercise_assignments;
 --   -- puis recréer la policy de 20261209183516_blocs_affectations_essais.sql (sans `archived_at`)
---   ALTER TABLE public.blockly_exercises DROP COLUMN archived_at;
+--   ALTER TABLE public.blockly_exercises DROP COLUMN archived_at;  -- emporte l'index partiel
+--   CREATE INDEX blockly_exercises_public_idx ON public.blockly_exercises (updated_at DESC)
+--     WHERE is_public;
 
 ALTER TABLE public.blockly_exercises ADD COLUMN archived_at timestamptz;
 
