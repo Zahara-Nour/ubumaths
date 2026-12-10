@@ -106,7 +106,8 @@ d'exception : une étape qui échoue n'arrête pas les autres. Si l'effacement d
 le run est noté **`failed`** avec son message (`error_message` « Grand Prix cleanup failed: … »,
 migration `20261210140238`) : visible dans l'historique des tâches (`background_job_runs`, page
 `/dashboard/admin/cron`, vue `admin_job_failures`). Sinon, règle héritée du baseline : `success` dès
-qu'une étape réussit. Les métadonnées portent aussi `grand_prix_races_deleted` et
+qu'une étape réussit. Seule exception, héritée : une erreur hors des blocs d'étape relance
+l'exception et annule le run entier, qui ne reste alors que dans les journaux de pg_cron. Les métadonnées portent aussi `grand_prix_races_deleted` et
 `grand_prix_success`.
 
 Délais réels : la tâche passe une fois par nuit, à 2 h UTC. Une course finie à 16 h est effacée à

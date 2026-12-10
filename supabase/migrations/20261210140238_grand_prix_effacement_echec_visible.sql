@@ -143,6 +143,8 @@
 --       END;
 --   END;
 --   $$;
+--   comment on function public.run_cleanup_all() is
+--   	'pg_cron job « cleanup-all », chaque jour à 02:00 UTC. Efface : cache expiré, notifications expirées, rate_limits expirés, courses du Grand Prix finies depuis plus de 2 h ou jamais finies créées depuis plus de 4 h (purge_grand_prix_races).';
 --   COMMIT;
 -- ============================================================================
 

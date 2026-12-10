@@ -337,7 +337,7 @@ describe('Grand Prix : effacement nocturne', { timeout: 180_000 }, () => {
 			);
 			expect(rows).toHaveLength(1);
 			expect(rows[0].status).toBe('failed');
-			expect(rows[0].error_message).toMatch(/Grand Prix/);
+			expect(rows[0].error_message).toMatch(/^Grand Prix cleanup failed: .*foreign key/i);
 			expect(rows[0].metadata).toMatchObject({
 				grand_prix_success: false,
 				rate_limits_success: true
