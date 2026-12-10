@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3843 et `db:migrate`._
+_Mis à jour le 2026-12-10, lot 4 prêt pour la PR._
 
-- **État** : lots 1, 2 et 3 en prod, 65 constructions publiées sur chiph.re/constructions. Lot 3 (#3843) : migrations jouées ; vérifié en prod (lecture) : 65 publiées rangées, 3 anciennes dépubliées, Rotation au rang 400, scripts des 27 égaux à la source (md5).
-- **Prochaine action** : lot 4 (art, curiosités, rares) : phase 0 validée (§ 14), 21 pages à écrire dans `ubumaths-wt-constructions-bibliotheque-lot4`.
+- **État** : lot 4 (21 pages, § 14, § 15) fini sur la branche, revues faites et corrigées, revu à l'écran ; tests verts (428, intégration 10/10).
+- **Prochaine action** : PR, `pr:merger`, puis `migration list --linked` (nos 2 seules en attente), `db:migrate`, vérifier en prod (86 publiées, 14 sans niveau).
 - **En attente de David** : rien.
-- **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ (`@epure` efface aussi les points nommés) ; rosaces du lot 4 en traits seuls (pas de remplissage entre arcs) ; L184 au registre (`perpendiculaire @euclide` en un point de la droite) ; une seconde retouche demandera un autre suffixe de migration.
-- **Worktree / branche** : aucun.
+- **Pièges en cours** : L185, L186 ; rosaces en traits seuls ; serveur de dev du worktree sur le port 5176.
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot4`, `feat/constructions-lot4-art`.
 
 ## 1. Origine
 
@@ -576,3 +576,36 @@ Une PR, deux migrations (arrivée en brouillon, publication), comme le lot 3 ; r
 - **Lot 4** : les 21 pages telles quelles ; rosaces, Reuleaux et ogive en traits seuls (remplissage
   entre arcs → `outils-manquants.md`) ; ogive, trilobe, Reuleaux et entrelacs en 5e.
 - **Décisions du lot 3 prises seul** (§ 13) : validées.
+
+## 15. PR du lot 4 — art, curiosités, constructions rares (2026-12-10)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-lot4`, branche `feat/constructions-lot4-art`.
+Scripts écrits par `geometry-expert`.
+
+- **21 pages** dans `classiques-lot4.ts` : rosace (6e, rang 126) ; ogive, trilobe, Reuleaux,
+  entrelacs, droite d'Euler, cercle des neuf points (5e, 251 à 259) ; 14 hors programme, niveau
+  `null`, rangs 500 à 575.
+- **Erreur de phase 0 corrigée** (vue par la revue) : `cycle-4/5-espace.md:113` cite « Droite
+  d'Euler, cercle des neufs points » aux prolongements de 5e, comme l'ogive et Reuleaux. David
+  (2026-12-10) : **les deux en 5e** ; Ptolémée reste hors programme (le pentagone du programme est
+  la page du lot 3).
+- **Revue `code-reviewer` (Opus)** : maths justes page par page, aucun bloquant. Corrigés : tests
+  qui ne lisaient pas les arcs `arc(X, rayon=…, debut=…, fin=…)` ; groupe d'Euclide I.2 (pas
+  « compas seul » : la règle sert) ; « pavage » retiré de l'entrelacs (rosaces tangentes = trous) ;
+  condition des angles < 120° pour le minimum de Fermat ; codages d'angles droits (Théodore,
+  tangentes) ; codage des trois angles de 120° de Fermat (1, 2, 3 arcs → le même).
+- **`security-auditor`** : aucun finding ; les 21 ids absents de la prod (lu en lecture seule).
+- **Corrections après revue** (`geometry-expert`) faites ; vues à l'écran (Théodore, tangentes,
+  entrelacs, Fermat) après remise à jour des 21 lignes de la base locale. 21/21 jouées sans erreur.
+- **Socle** : `grade` d'une construction classique devient `LibraryGrade | null` ; générateur
+  `migration-contenu.ts lot4` (écrit `null`) ; tests : hors programme rangé après tous les niveaux.
+- **Migrations** : arrivée en brouillon `20261210152524` (générée) ; publication `20261210152540`
+  (à la main, `is_public` seul).
+- **Choix de l'agent** : ogive titrée « arc brisé équilatéral » (« tiers-point » gardé dans la
+  consigne) ; entrelacs réduit à 4 rosaces (7 rosaces = 229 s, L186) ; tangentes intérieures sans
+  chorégraphie des parallèles ; Ptolémée distinct du pentagone du lot 3 par le décagone ; Dürer
+  annoncé approché ; centres de Napoléon posés sans geste.
+- **Défauts du moteur** inscrits : L185, L186 ; troisième (charnière sans nom de `@equerre` en
+  `@squelette`) contourné par `@epure`, noté dans `constructions.md`.
+- **Tests** : bibliothèque et migrations 428 verts ; intégration 10/10, **rouges sans les 2
+  migrations : 6 sur 10**.

@@ -478,16 +478,20 @@ triangles, angle au rapporteur, symétrique à l'équerre, pentagone régulier, 
 `classiques-lot2.ts` (`LOT_2_CONSTRUCTIONS`), les 27 du lot 3 (programme de 6e à 3e : losanges,
 parallélogramme et rectangle par leurs diagonales, polygones réguliers à la règle et au compas,
 angles sans rapporteur, points et cercles remarquables, tangentes, translation et vecteurs,
-agrandissement, Thalès, √5) dans `classiques-lot3.ts` (`LOT_3_CONSTRUCTIONS`) ;
-`CLASSIC_CONSTRUCTIONS` = les trois, rangées par rang (6e de 59 à 125, 5e de 130 à 250, 4e de 300
-à 360, 3e à partir de 400).
+agrandissement, Thalès, √5) dans `classiques-lot3.ts` (`LOT_3_CONSTRUCTIONS`), les 21 du lot 4
+(art, curiosités, constructions rares : rosaces, ogive, Reuleaux, entrelacs, spirales, nombre
+d'or, Dürer, Ptolémée, Euler, compas seul, arc capable, Apollonius, tangentes communes, Fermat)
+dans `classiques-lot4.ts` (`LOT_4_CONSTRUCTIONS`) ; `CLASSIC_CONSTRUCTIONS` = les quatre, rangées
+par rang (6e de 59 à 126, 5e de 130 à 259, 4e de 300 à 360, 3e de 400 à 470, hors programme à
+partir de 500). Une construction hors programme a le niveau `null` : `/constructions` la range
+sous « Pour aller plus loin » (14 pages du lot 4).
 Un lot arrive en base par une **migration de contenu générée**, en **brouillon**, puis une
 migration écrite à la main le **publie** d'un coup (`20261209211248`, `20261210054757`,
-`20261210124536` ; décision de David, 2026-12-09 : pas de publication une à une dans l'éditeur).
+`20261210124536`, `20261210152540` ; décision de David, 2026-12-09 : pas de publication une à une dans l'éditeur).
 La publication du lot 3 dépublie aussi les 3 anciennes constructions converties qu'il remplace et
 passe la Rotation du rang 260 au rang 400 (garde `and rank = 260`).
 
-- **Arrivée d'un lot** : `tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2|lot3 <fichier.sql>`
+- **Arrivée d'un lot** : `tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2|lot3|lot4 <fichier.sql>`
   (`on conflict (id) do nothing`). L'arrivée du lot 1 (`20261209175744`) est en prod et figée ;
   celle du lot 2 se régénère avec la Rotation à son rang d'arrivée (`lot2AsArrived`).
 - **Retouche d'un script déjà en prod** : `migration-contenu.ts retouches <fichier.sql>` écrit un
@@ -498,11 +502,13 @@ passe la Rotation du rang 260 au rang 400 (garde `and rank = 260`).
   qu'une fois le moteur livré par `deploy:prod`.
 - Tests : `src/lib/constructions-library/__tests__/classiques.test.ts` (chaque script joué
   jusqu'au bout, points finis, voies de chorégraphie attendues réellement jouées, rangs dans
-  l'ordre des niveaux) ; `classiques-lot3-geometrie.test.ts` (figures du lot 3 justes, lues sur
-  les coordonnées : polygones réguliers, rapports de Thalès, angles, tangentes…) ;
+  l'ordre des niveaux, hors programme en dernier) ; `classiques-lot3-geometrie.test.ts` et
+  `classiques-lot4-geometrie.test.ts` (figures des lots 3 et 4 justes, lues sur les coordonnées :
+  polygones réguliers, rapports de Thalès, angles, tangentes, largeur constante de Reuleaux,
+  √k de Théodore, droite d'Euler, cercle des neuf points…) ;
   `scripts/__tests__/constructions-bibliotheque-migration.test.ts` (migrations = sortie du
   générateur ; jouées dans l'ordre, elles laissent en base les scripts et les rangs de la source ;
-  publication du lot 3) ;
+  publications des lots 3 et 4, niveau `null` du hors programme) ;
   `tests/integration/constructions-bibliotheque-classiques.test.ts` (publiées et rangées, toutes
   vues d'un visiteur, arrivées rejouées sans effet, retouche qui épargne un script du prof,
   publications).
@@ -525,6 +531,13 @@ direction=…) @mesure`) ou au compas (G3, `point(A, longueur=distance(B, C), di
   `+arcs` quand on garde la droite que l'arc explique, `@epure` quand la droite est masquée
   ensuite. Deux reports d'angle de suite (`transporte`) : nommer par le script le point de la
   direction (`U = cote(be, 1)`) évite des points auxiliaires A′′′′.
+  Pièges vus au lot 4 : `perpendiculaire(A, t) @equerre` quand t est une demi-droite d'origine A
+  échoue (« createTranslatedPoint: … must all be distinct ») → deux points cachés de t, de part et
+  d'autre de A (`perpendiculaire(A, _x, _y)`) ; `@vitesse(f)` raccourcit à peine un arc sans
+  chorégraphie (≈ 3 s) ou un report G3 (≈ 5 s), durée minimale de `computeSubStepTiming` : une
+  figure de dizaines d'arcs dépasse vite 3 min ; `perpendiculaire`/`parallele @equerre` en
+  `@squelette` laissent une charnière sans nom quand le pied n'est pas nommé → `@epure`. Un arc
+  par trois points `arc(début, centre, fin)` s'anime au compas.
 
 _Vérifié le 2026-12-10._
 

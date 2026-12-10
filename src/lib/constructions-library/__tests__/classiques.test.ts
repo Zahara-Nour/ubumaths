@@ -1,6 +1,6 @@
 /**
  * Les constructions classiques de la bibliothèque (chantier
- * constructions-bibliotheque, lots 1, 2 et 3) : champs dans les bornes de l'API,
+ * constructions-bibliotheque, lots 1 à 4) : champs dans les bornes de l'API,
  * rangs dans l'ordre, chaque script joué jusqu'au bout sans erreur ni point
  * indéfini, et chaque chorégraphie annoncée réellement jouée.
  */
@@ -11,6 +11,7 @@ import { isPointElement, isText } from '#lib/geometry-core/types/elements.ts';
 import { CLASSIC_CONSTRUCTIONS, LOT_1_CONSTRUCTIONS } from '../classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '../classiques-lot2.ts';
 import { LOT_3_CONSTRUCTIONS } from '../classiques-lot3.ts';
+import { LOT_4_CONSTRUCTIONS } from '../classiques-lot4.ts';
 import { LIBRARY_GRADES } from '../library.ts';
 
 // ===== Types =====
@@ -319,6 +320,130 @@ const EXPECTED: Record<string, ExpectedChoreography[]> = {
 		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
 		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
 		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' }
+	],
+	// ----- Lot 4 -----
+	'aa8b0631-44d4-48f7-930e-fb70e2ef0cd9': [],
+	'5ef5f17e-afa3-4f7c-bf33-c7a158f66b51': [],
+	'faa9449e-b5e8-48bb-8ef0-217e3d62d723': [
+		{ builtin: 'triangle_equilateral', constraint: 'euclide', method: 'deux_arcs' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'e6cb88ce-ed68-4737-bc5c-35954de0059f': [
+		{ builtin: 'triangle_equilateral', constraint: 'euclide', method: 'deux_arcs' }
+	],
+	'd160231d-45d9-4791-a80c-43d567326482': [
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'2f123457-4069-45dc-a993-0ff16c8a8b54': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'77aed3aa-5ea5-4ad7-b5e3-56dd75fad7c4': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'1de5ee03-88d3-4fcc-8be7-27e2fa642d2e': [],
+	'7cce1553-84ec-42eb-b60f-95c6006d77cb': [],
+	'3b62daaf-e64a-4150-ba33-ae0b372dcb74': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'ce183c4f-b796-4635-92ba-1d2862519a9c': [
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'e6315759-2974-4764-b42b-701f770ec8b6': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'72dc9b58-cfa3-4764-8472-0983f3e523ec': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'040949e2-d53f-47d6-8359-e57343ea6c04': [
+		{ builtin: 'triangle_equilateral', constraint: 'euclide', method: 'deux_arcs' }
+	],
+	'5d06f06c-6a3d-430b-b883-71b6d3131d24': [
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'373eaac4-54bd-4d08-88af-db7ad6db66fe': [
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'e1faacaa-dad0-4608-aba3-620ea1e1c186': [
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'fa37a435-352b-451f-83d8-893a9ce1f5e9': [
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'demidroite', constraint: 'mesure', method: 'rapporteur' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'094bcb53-ed3e-41fe-bf65-5c6ce3f623b5': [
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'ae3cf8d4-79af-4bf5-869a-a817dd05ee90': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' }
+	],
+	'1edb1e12-b4e0-4fa9-8340-9d9b71ac6174': [
+		{ builtin: 'triangle_equilateral', constraint: 'euclide', method: 'deux_arcs' },
+		{ builtin: 'triangle_equilateral', constraint: 'euclide', method: 'deux_arcs' },
+		{ builtin: 'triangle_equilateral', constraint: 'euclide', method: 'deux_arcs' }
 	]
 };
 
@@ -406,15 +531,27 @@ function playedChoreographies(exec: ConstructionExecutor): ExpectedChoreography[
 // ===== Tests =====
 
 describe('CLASSIC_CONSTRUCTIONS — champs', () => {
-	it('compte 65 constructions : 25 au lot 1, 13 au lot 2, 27 au lot 3', () => {
+	it('compte 86 constructions : 25 au lot 1, 13 au lot 2, 27 au lot 3, 21 au lot 4', () => {
 		expect(LOT_1_CONSTRUCTIONS).toHaveLength(25);
 		expect(LOT_2_CONSTRUCTIONS).toHaveLength(13);
 		expect(LOT_3_CONSTRUCTIONS).toHaveLength(27);
-		expect(CLASSIC_CONSTRUCTIONS).toHaveLength(65);
+		expect(LOT_4_CONSTRUCTIONS).toHaveLength(21);
+		expect(CLASSIC_CONSTRUCTIONS).toHaveLength(86);
 	});
 
 	it('rangées par niveau : le rang ne redescend jamais d’un niveau au précédent', () => {
-		const order: readonly string[] = ['CE1', 'CE2', 'CM1', 'CM2', '6', '5', '4', '3'];
+		// Hors programme (null) après tous les niveaux.
+		const order: readonly (string | null)[] = [
+			'CE1',
+			'CE2',
+			'CM1',
+			'CM2',
+			'6',
+			'5',
+			'4',
+			'3',
+			null
+		];
 		const levels = CLASSIC_CONSTRUCTIONS.map((c) => order.indexOf(c.grade));
 		for (const l of levels) expect(l).toBeGreaterThanOrEqual(0);
 		for (let i = 1; i < levels.length; i++) {
@@ -443,7 +580,7 @@ describe('CLASSIC_CONSTRUCTIONS — champs', () => {
 			expect(c.description.length, c.title).toBeGreaterThan(0);
 			expect(c.description.length, c.title).toBeLessThanOrEqual(2000);
 			expect(c.dsl.length, c.title).toBeLessThanOrEqual(50_000);
-			expect(LIBRARY_GRADES).toContain(c.grade);
+			if (c.grade !== null) expect(LIBRARY_GRADES).toContain(c.grade);
 		}
 	});
 
