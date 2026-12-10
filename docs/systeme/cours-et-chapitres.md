@@ -22,6 +22,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/contenu/templates/**'
   - 'src/routes/(protected)/dashboard/student/{cours,cahier-texte,progression,notions}/**'
   - 'src/routes/(public)/cahier/*/+page.{server.ts,svelte}'
+  - 'src/routes/api/student/journal-homework/**'
   - 'src/routes/(public)/cours/**'
 verifie: 2026-12-08
 ---
