@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, lot 4 avant PR (revues faites)._
+_Mis à jour le 2026-12-10, lot 4 prêt pour la PR._
 
-- **État** : lot 4 (21 pages, § 14, § 15) commité sur la branche ; tests verts, vu à l'écran (21/21, 1440 et 390 px) ; `security-auditor` sans finding ; `code-reviewer` : aucun bloquant, corrections demandées à `geometry-expert` (§ 15 : Euler et neuf points en 5e, tests des arcs, groupe d'Euclide, « pavage », Fermat < 120°, codages) — **peut-être pas finies si la session a été coupée : `git status` du worktree**.
-- **Prochaine action** : vérifier les corrections (tests, `check:incremental`, migration d'arrivée régénérée par `migration-contenu.ts lot4`), revoir à l'écran les pages retouchées (base locale : l'arrivée ne réécrit pas un script déjà inséré → mettre à jour les lignes locales), commit, PR, `pr:merger`, `migration list --linked`, `db:migrate`, vérifier en prod.
+- **État** : lot 4 (21 pages, § 14, § 15) fini sur la branche, revues faites et corrigées, revu à l'écran ; tests verts (428, intégration 10/10).
+- **Prochaine action** : PR, `pr:merger`, puis `migration list --linked` (nos 2 seules en attente), `db:migrate`, vérifier en prod (86 publiées, 14 sans niveau).
 - **En attente de David** : rien.
-- **Pièges en cours** : L185, L186 ; rosaces en traits seuls ; serveur de dev du worktree sur le port 5176 (l'arrêter par le port).
+- **Pièges en cours** : L185, L186 ; rosaces en traits seuls ; serveur de dev du worktree sur le port 5176.
 - **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot4`, `feat/constructions-lot4-art`.
 
 ## 1. Origine
@@ -595,6 +595,8 @@ Scripts écrits par `geometry-expert`.
   condition des angles < 120° pour le minimum de Fermat ; codages d'angles droits (Théodore,
   tangentes) ; codage des trois angles de 120° de Fermat (1, 2, 3 arcs → le même).
 - **`security-auditor`** : aucun finding ; les 21 ids absents de la prod (lu en lecture seule).
+- **Corrections après revue** (`geometry-expert`) faites ; vues à l'écran (Théodore, tangentes,
+  entrelacs, Fermat) après remise à jour des 21 lignes de la base locale. 21/21 jouées sans erreur.
 - **Socle** : `grade` d'une construction classique devient `LibraryGrade | null` ; générateur
   `migration-contenu.ts lot4` (écrit `null`) ; tests : hors programme rangé après tous les niveaux.
 - **Migrations** : arrivée en brouillon `20261210152524` (générée) ; publication `20261210152540`
