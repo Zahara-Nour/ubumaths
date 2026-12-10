@@ -3104,7 +3104,7 @@ PDF en `table` Typst native (sans les cases de retenue : l'élève écrit sur pa
 valeur attendue dans le DOM d'une case à remplir.
 
 **Nombres à placer** (`placer: oui | non`, outil 119, journal
-[outil-operation-placer](../wip/outil-operation-placer-progress.md)) : addition et soustraction à
+[outil-operation-placer](../archive/wip/outil-operation-placer-progress.md)) : addition et soustraction à
 remplir seulement (refusé avec `cases: aucune` ou `termes`, avec `alignement:`, sur une
 multiplication ou une division). La grille est celle de l'opération à remplir (colonne de la
 retenue finale comprise), mais chaque nombre arrive **collé à gauche** : il commence à la colonne

@@ -19,9 +19,8 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                                                                                                                                                                                                                                                                                                                                                        | Points                                                                                   | Où c'est écrit                                                                                                               | État    |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------- |
-| 119 | Opération posée, **placer les nombres** : la grille arrive avec chaque terme sur sa ligne, mal calé ; l'élève décale chaque ligne d'une colonne avec ◀ ▶ (pas de glisser libre : précis au doigt), puis remplit le résultat dans la même grille. Alignement juste = unités sous unités, virgule sous virgule ; résultat jugé comme aujourd'hui. Ex. : `87` collé à gauche sous `1 245`, deux ▶, puis `1 332`. Addition d'abord, soustraction ensuite | poser une addition / soustraction, CE1 à 6e (entiers de longueurs différentes, décimaux) | recommandation validée par David le 2026-12-09 (aucun modèle ne fait placer les nombres : la grille arrive toujours alignée) | à faire |
+| #   | Outil / geste | Points | Où c'est écrit | État |
+| --- | ------------- | ------ | -------------- | ---- |
 
 ## 2. Transformations géométriques
 
@@ -71,6 +70,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Opération posée, placer les nombres (ancien n° 119 : ` ```operation ` avec `placer: oui`, addition et soustraction à remplir ; nombres collés à gauche, l'élève décale chaque ligne avec ◀ ▶ puis calcule et pose la virgule ; juste si bien placés et résultat juste ; ligne mal placée surlignée ; PDF : calcul en ligne au-dessus d'un quadrillage vide) — #3838, 2026-12-10, lot `operation-placer`
 
 Probabilité sans déclarer X (ancien n° 118 : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3), de même `géométrique(…)`, `géométriquecumul(…)` ; un nombre dans un calcul, calculatrice et Atelier) — #3754, 2026-12-07, lot `lois-ecriture`
 

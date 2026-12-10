@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 tranchée._
+_Mis à jour le 2026-12-10 : lot CLOS._
 
-- **État** : outil 119 codé, revu, PR en cours (addition et soustraction, une PR) · **Prochaine
-  action** : merge, puis ligne 119 au § 4 « Livré » d'`outils-manquants.md` et clôture du lot
-  (seul outil) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
-  branche** : `../ubumaths-wt-outil-operation-placer`, `feat/outil-operation-placer`
+- **État** : clos. Outil 119 livré (#3838, addition et soustraction) ; durable versé dans
+  `docs/systeme/ubumark.md` § « Nombres à placer », `questions.md`, `fiches-et-pdf.md` et le
+  catalogue des blocs · **Suite** : les modèles de questions qui s'en servent (hors lot, sessions
+  « questions » / « idées ») · **Laissé** : résultat à décimales nulles écrit sans virgule (voir
+  Historique)
 
 ## But
 
@@ -134,3 +135,4 @@ Q6 addition et soustraction dans une seule PR.
   corrigé (remarques de la case) a montré un vrai défaut : sans remarque du juge, la relecture
   « faux sans un mot » lisait `1332@0;-2` comme une formule (« Nombre « 0 » écrit après un
   facteur… »). Corrigé : valeur à décalages écartée dès l'entrée de `validateSingleBlank`.
+- 2026-12-10 — #3838 mergée (CI verte après le correctif). Lot clos, journal archivé.
