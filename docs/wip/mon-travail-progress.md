@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, état des lieux complété._
 
-- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1 à Q4 tranchées** (§ 4) ; Q5 tranchée ; Q5 bis (quelle séance porte la ligne écrite par le raccourci) posée le 2026-12-10.
+- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1 à Q4 tranchées** (§ 4) ; Q5 et Q5 bis tranchées ; Q6 (travaux déjà donnés à toute une classe) posée le 2026-12-10.
 - **Prochaine action** : reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
 - **En attente de David** : ses réponses à Q1–Q4.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
@@ -51,3 +51,5 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - **Q4 → A (2026-12-10)** : ce chantier se limite aux **échéances** (Q1–Q3). « Aujourd'hui » (quoi faire ce jour : dû au prochain cours, cartes de révision, automatisme, préparer le contrôle) est un **chantier suivant**, bâti sur ce socle ; l'ADR dit seulement que « Mon travail » l'accueillera.
 - **Q5 → A (2026-12-10)** : depuis la page d'un contenu, le « Donner » à toute la classe devient **« Ajouter au cahier de texte »** (classe + échéance, la ligne s'écrit seule) ; « Donner » ne sert plus qu'à choisir des élèves.
 - **Q5 bis posée (2026-12-10)** : à quelle séance le raccourci rattache-t-il la ligne ? Fait vérifié : l'élève ne voit les travaux à faire que des séances **publiées** (`getUpcomingHomework`, `entry.is_published`).
+- **Q5 bis (2026-12-10)** : le raccourci rattache la ligne à la **séance du jour** (modifiable ; pas cours ce jour → dernière séance passée ; séance absente → créée). **Publication → C** : les **travaux à faire sont visibles même si la séance ne l'est pas** (dans « Mon travail » comme dans le cahier de texte) ; seul le contenu de la séance attend la publication. Conséquence : la ligne écrite par le raccourci est une **vraie ligne de la séance** ; en remplissant la séance, le prof la trouve déjà écrite, la modifie (échéance, texte) ou l'efface comme les autres, et « Mon travail » suit.
+- **Q6 posée (2026-12-10)** : que deviennent, au passage, les travaux déjà donnés à toute une classe par « Donner » ou par la publication d'une fiche ?
