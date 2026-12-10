@@ -7,6 +7,8 @@
  * refusé, `alignement: droite` avec des entiers…). Les grilles d'un même énoncé (choix d'un QCM
  * « Quelle opération est bien posée ? ») doivent être deux à deux différentes : une grille mal
  * posée identique à la bonne (nombres d'autant de chiffres avant ou après la virgule) est signalée.
+ * Un bloc `placer: oui` (outil 119) dont les nombres arrivent déjà bien placés (même forme : rien
+ * à décaler) est signalé aussi.
  * À lancer avant la relecture d'un lot qui pose des opérations : 0 problème.
  * Démarche : docs/pratiques/couvrir-un-niveau.md § 5 (calquée sur sonde-horloges.ts).
  *
@@ -19,7 +21,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { generateInstance } from '../../src/lib/questions/generator/instance-generator';
 import { parseOperationContent } from '../../src/lib/ubumark/parser/operation-parser';
-import { buildOperationScene } from '../../src/lib/ubumark/utils/operation-scene';
+import {
+	buildOperationScene,
+	operationPlacement
+} from '../../src/lib/ubumark/utils/operation-scene';
 import type { QuestionTemplate } from '../../src/lib/questions/types';
 import { readTemplateFile } from '../lib/template-file';
 import { valeurArgument } from '../lib/lot-questions';
@@ -55,6 +60,12 @@ function problemesDuTexte(texte: string, grillesDistinctes: boolean): string[] {
 		if (!noeud.spec) {
 			problemes.push(...noeud.errors.map((e) => e.message));
 			continue;
+		}
+		if (noeud.spec.placer) {
+			const placement = operationPlacement(noeud.spec, buildOperationScene(noeud.spec));
+			if (placement.start.every((debut, r) => debut === placement.correct[r])) {
+				problemes.push(`nombres déjà bien placés au départ : « ${corps.replace(/\n/g, ' · ')} »`);
+			}
 		}
 		if (!grillesDistinctes || noeud.spec.operator === '÷') continue;
 		// L'opérateur compte : deux grilles aux mêmes chiffres, l'une + et l'autre −, diffèrent

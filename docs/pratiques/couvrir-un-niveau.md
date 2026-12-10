@@ -349,6 +349,8 @@ principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    elle signale aussi deux grilles identiques dans un même énoncé (QCM « Quelle opération est bien
    posée ? » : `alignement: gauche` et `droite` donnent la même grille quand les deux nombres ont
    autant de chiffres en tout, 12,5 et 3,75 ; les specs ne le voient pas).
+   Elle signale encore un bloc `placer: oui` (outil 119) dont les nombres arrivent **déjà bien
+   placés** (même forme, `41 + 19` : rien à décaler ; lot `operation-placer`, 2026-12-10).
    Lot de formules (lycée) : passer chaque formule `$…$` des aperçus (`question:specs --apercu 40`) à
    `validateLatex` de `mathlive/ssr` **et** compter les accolades : `validateLatex` ne signale que les
    commandes inconnues et les environnements mal fermés, pas `\frac{1` ni `\sqrt{2}}` (vu le 2026-11-02,
