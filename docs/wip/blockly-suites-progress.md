@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR (d) en cours._
+_Mis à jour le 2026-12-10, après #3834._
 
-- **État** : (a) fonctions (#3827) et (b) « demander un nombre » (#3831) mergées, pas en prod ; (d) « Archiver » codée, en revue (§ 5) · **Prochaine action** : ouvrir la PR (d), CI, merge ; puis (c) chapitre de « Mon cours » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS ; migration `20261210055917` additive → `db:migrate` au merge · **Worktree / branche** : `ubumaths-wt-blockly-suites-archiver`, `feat/blockly-archiver`.
+- **État** : (a) fonctions (#3827), (b) « demander un nombre » (#3831) et (d) « Archiver » (#3834) mergées, pas en prod (`deploy:prod` sur demande de David) ; migration `20261210055917` jouée en prod (`db:migrate`, additive) · **Prochaine action** : (c) chapitre de « Mon cours » (Q5, question d'accès déjà validée, § 2) : nouveau worktree `ubumaths-wt-blockly-suites-cours`, branche `feat/blockly-cours` · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : aucun.
 
 ## 1. Origine
 
