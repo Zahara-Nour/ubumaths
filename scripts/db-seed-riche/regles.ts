@@ -226,6 +226,7 @@ export const INVENTE: readonly string[] = [
 	'class_journal_entries',
 	'journal_entry_homework',
 	'journal_entry_points',
+	'journal_homework_completions',
 	// Liens de partage : de faux liens pour ouvrir les pages publiques
 	'class_course_share_tokens',
 	'class_journal_share_tokens',
