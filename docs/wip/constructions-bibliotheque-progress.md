@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3835, v0.142.0 et `db:migrate`._
+_Mis à jour le 2026-12-10, phase 0 du lot 3 validée (§ 12)._
 
-- **État** : lot 2 fini et en prod. PR A (#3825), B (#3832), C (#3835) mergées ; v0.142.0 en ligne ; migrations 054755 à 054757 jouées (`--include-all`, horodatage antérieur à la dernière migration distante). Vérifié en prod (lecture, md5) : 13 pages du lot 2 publiées, scripts égaux à la source ; 5 pages du lot 1 retouchées, égales à la source.
-- **Prochaine action** : lot 3 (art, curiosités, rares, § 1) : phase 0 à poser à David avant tout code.
-- **En attente de David** : go pour le lot 3 ; relire s'il le veut les décisions prises seul (§ 10, § 11) ; dire s'il faut retirer le worktree de sondes `probe-wt`.
-- **Pièges en cours** : une seconde retouche demandera un autre suffixe de migration ; le `_` ne masque l'étiquette que d'un point ; un G3 caché sans `+arcs` ne laisse rien à l'écran.
-- **Worktree / branche** : aucun.
+- **État** : lots 1 et 2 en prod. Lot 3 validé : 27 pages du programme (§ 12), une PR, trois migrations (brouillon, publication, dépublication des 3 anciennes B9, G1, H1).
+- **Prochaine action** : scripts des 27 pages (`classiques-lot3.ts`) par `geometry-expert`, tests, migrations, vu à l'écran, revue, PR.
+- **En attente de David** : rien.
+- **Pièges en cours** : une seconde retouche demandera un autre suffixe de migration ; le `_` ne masque l'étiquette que d'un point ; un G3 caché sans `+arcs` ne laisse rien à l'écran ; lot 4 = art, curiosités, rares (rosaces en traits seuls, à reposer).
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot3`, `feat/constructions-lot3-programme`.
 
 ## 1. Origine
 
