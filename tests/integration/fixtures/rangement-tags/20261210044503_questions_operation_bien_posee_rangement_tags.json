@@ -1,0 +1,61 @@
+{
+	"migration": "supabase/migrations/20261210044503_questions_operation_bien_posee_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a11868e0-8729-4753-81b1-a42ebd5c9a15",
+			"title": "Reconnaître une addition bien posée",
+			"fichier": "01-ce2-addition-bien-posee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": "calcul posé",
+			"points": ["CE2-016"]
+		},
+		{
+			"id": "3d07aa2e-b2af-4794-a938-e35698b36ace",
+			"title": "Reconnaître une soustraction bien posée",
+			"fichier": "02-ce2-soustraction-bien-posee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": "calcul posé",
+			"points": ["CE2-090"]
+		},
+		{
+			"id": "cc27d46b-e6b4-43c0-8594-183221896c60",
+			"title": "Reconnaître une addition de décimaux bien posée",
+			"fichier": "03-cm1-addition-decimaux-bien-posee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["CM1-050"]
+		},
+		{
+			"id": "9f8daa71-7c9b-4674-9c87-e44adce5531e",
+			"title": "Reconnaître une soustraction de décimaux bien posée",
+			"fichier": "04-cm1-soustraction-decimaux-bien-posee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "soustraction",
+			"points": ["CM1-165"]
+		},
+		{
+			"id": "51c8a618-34da-4f41-830b-c959fb5afb67",
+			"title": "Reconnaître une addition de décimaux bien posée",
+			"fichier": "05-6-addition-decimaux-bien-posee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["6-114"]
+		},
+		{
+			"id": "5ae38a8a-240e-474b-a239-e78ec03d7560",
+			"title": "Reconnaître une soustraction de décimaux bien posée",
+			"fichier": "06-6-soustraction-decimaux-bien-posee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "soustraction",
+			"points": ["6-198"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
