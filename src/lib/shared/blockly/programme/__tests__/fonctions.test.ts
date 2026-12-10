@@ -1,6 +1,6 @@
 /**
  * Fonctions de la page « Blocs » (journal `blockly-suites`, phase 0 validée le 2026-12-10) :
- * « pour … » (sans résultat), « pour … retourner » (avec résultat), appels, « si … retourner ».
+ * « pour … » (sans résultat), « pour … renvoyer » (avec résultat), appels, « si … renvoyer ».
  * Paramètres propres à l'appel ; les autres variables, communes au programme.
  */
 
@@ -247,7 +247,7 @@ describe('fonctions — cas nominaux', () => {
 		expect(r).toMatchObject({ ok: true, sorties: ['3628800'] });
 	});
 
-	it('« si … retourner » arrête la fonction sans résultat, au milieu d’une boucle', () => {
+	it('« si … renvoyer » arrête la fonction sans résultat, au milieu d’une boucle', () => {
 		const boucle = bloc('controls_repeat_ext', {
 			inputs: {
 				...entrees({ TIMES: nombre(5) }),
@@ -365,7 +365,7 @@ describe('fonctions — limites et erreurs, avec le bloc fautif', () => {
 		);
 	});
 
-	it('« si … retourner » hors d’une fonction', () => {
+	it('« si … renvoyer » hors d’une fonction', () => {
 		const rendre = siRendre(vrai());
 		const r = executerProgramme(espace(enchainer([afficher(nombre(1)), rendre])!));
 		expect(r).toMatchObject({
@@ -389,7 +389,7 @@ describe('fonctions — limites et erreurs, avec le bloc fautif', () => {
 		expect(r.erreur).toEqual({ type: 'entree-vide', blocId: def.id });
 	});
 
-	it('« si … retourner » sans valeur dans une fonction qui rend un résultat : il manque une valeur', () => {
+	it('« si … renvoyer » sans valeur dans une fonction qui rend un résultat : il manque une valeur', () => {
 		const rendre = siRendre(vrai());
 		const r = executerProgramme(
 			espace(definir('f', [], [rendre], nombre(1)), afficher(valeurDe('f', [], [])))

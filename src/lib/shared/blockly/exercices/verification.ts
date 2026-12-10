@@ -107,6 +107,7 @@ const ERREURS_DE_PROGRAMME: ReadonlySet<string> = new Set([
 	'vide',
 	'programme-illisible',
 	'bloc-inconnu',
+	'bloc-non-permis',
 	'trop-de-variables'
 ]);
 

@@ -23,7 +23,7 @@
 			reste sur cet appareil.
 		</p>
 	</div>
-	<BlocsBacASable />
+	<BlocsBacASable demander />
 	<p class="text-sm text-muted-foreground">
 		Essaie aussi
 		<a href={resolve('tortue')} class="font-medium text-primary underline">La Tortue</a>

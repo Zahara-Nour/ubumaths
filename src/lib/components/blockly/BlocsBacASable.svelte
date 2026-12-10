@@ -12,12 +12,16 @@
   Sert aussi aux exercices Blocs (PR 2c) : programme de départ (`depart`, « Recommencer » le
   remet à la place d'« Effacer tout »), valeurs de départ d'un cas pour « Lancer », programme
   gardé par exercice (`cleSauvegarde`), menu « Figer ce bloc » (`figer`, formulaire du prof).
+
+  « Demander un nombre » (`demander`, page « Blocs » seulement ; journal `blockly-suites`, Q4 A) :
+  le programme s'arrête à la question, un champ s'ouvre dans la console ; chaque réponse relance
+  le programme depuis le début avec les réponses déjà données et la même graine de hasard.
 -->
 <script lang="ts">
 	import type * as Blockly from 'blockly';
 	import * as BlocklyCore from 'blockly';
 	import { onDestroy, untrack, type Snippet } from 'svelte';
-	import { Play, FastForward, Trash2, RotateCcw } from '@lucide/svelte';
+	import { Play, FastForward, Trash2, RotateCcw, CircleStop } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BlocklyWorkspace from './BlocklyWorkspace.svelte';
 	import TortueCanvas from './TortueCanvas.svelte';
@@ -29,7 +33,12 @@
 		type ResultatProgramme,
 		type Valeur
 	} from '#lib/shared/blockly/programme/interpreteur.ts';
-	import { PROGRAMME_TOOLBOX } from '#lib/shared/blockly/programme/toolbox.ts';
+	import {
+		PROGRAMME_TOOLBOX,
+		PROGRAMME_TOOLBOX_EXERCICE
+	} from '#lib/shared/blockly/programme/toolbox.ts';
+	import { lireNombreEcrit } from '#lib/shared/blockly/nombres.ts';
+	import { createRandomSource } from '#lib/utils/random.ts';
 	import { apercuPython, MESSAGES_PROGRAMME } from '#lib/shared/blockly/programme/blocs.ts';
 	import {
 		imageAnimation,
@@ -61,6 +70,8 @@
 		figer?: boolean;
 		/** Programme montré sans pouvoir le changer (essai d'un élève relu par le prof) ; « Lancer » reste. */
 		lectureSeule?: boolean;
+		/** « Demander un nombre » proposé et permis (page « Blocs » seulement, jamais un exercice). */
+		demander?: boolean;
 		/** Nom du panneau, pour distinguer deux éditeurs sur une page. */
 		nom?: string;
 		/** Hauteur de l'éditeur (classes Tailwind). */
@@ -104,6 +115,7 @@
 		recommencer = true,
 		figer = false,
 		lectureSeule = false,
+		demander = false,
 		nom = 'blocs',
 		classeHauteur = HAUTEUR_PAGE,
 		onglet = $bindable('blocs'),
@@ -136,6 +148,23 @@
 	/** Le programme gardé dans le navigateur a été remis en place (une seule fois). */
 	let restaure = false;
 
+	/** Réponses données depuis « Lancer », dans l'ordre des questions (rejeu). */
+	let reponses: number[] = [];
+
+	/** Graine du hasard de l'exécution en cours : chaque relance retire les mêmes nombres. */
+	let graine = 0;
+
+	/** Texte du champ de réponse. */
+	let reponseSaisie = $state('');
+
+	/** Réponse refusée (« Écris un nombre ») ; le champ reste. */
+	let reponseRefusee = $state(false);
+
+	/** « Arrêter » pendant une question. */
+	let arrete = $state(false);
+
+	let champReponse = $state<HTMLInputElement | null>(null);
+
 	// =============================================================================
 	// État dérivé
 	// =============================================================================
@@ -150,9 +179,19 @@
 
 	const avecTortue = $derived(aDesBlocsTortue || (resultat?.utiliseTortue ?? false));
 
+	/** Question qui attend sa réponse ; null sinon. */
+	const question = $derived(
+		resultat && !resultat.ok && resultat.erreur.type === 'question' && !arrete
+			? resultat.erreur
+			: null
+	);
+
 	/** Message sous la console : erreur aussitôt, fin du programme une fois le tracé fini. */
 	const message = $derived.by(() => {
 		if (!resultat) return null;
+		if (!resultat.ok && resultat.erreur.type === 'question') {
+			return arrete ? { erreur: false, texte: 'Programme arrêté.' } : null;
+		}
 		if (!resultat.ok) return { erreur: true, texte: messageErreurProgramme(resultat.erreur) };
 		if (enCours) return null;
 		if (resultat.utiliseTortue) {
@@ -274,30 +313,70 @@
 	}
 
 	function lancer(): void {
+		reponses = [];
+		graine = Math.floor(Math.random() * 2 ** 31);
+		etape = -1;
+		executer();
+	}
+
+	/**
+	 * Exécute le programme depuis le début avec les réponses déjà données. Le tracé repart d'où il
+	 * en était (`etape`) : une relance après une réponse ne redessine pas ce qui est déjà vu.
+	 */
+	function executer(): void {
 		if (!workspace) return;
 		arreterAnimation();
 		surligner(null);
+		arrete = false;
+		reponseSaisie = '';
+		reponseRefusee = false;
 		const nouveau = executerProgramme(BlocklyCore.serialization.workspaces.save(workspace), {
-			valeursDeDepart
+			valeursDeDepart,
+			demander,
+			reponses,
+			alea: createRandomSource(graine)
 		});
 		resultat = nouveau;
 		if (!nouveau.ok && 'blocId' in nouveau.erreur) surligner(nouveau.erreur.blocId);
 		// Sur téléphone, on montre le résultat
 		onglet = 'resultat';
-		// Tortue au départ, rien de tracé, le temps de voir le quadrillage ; puis premier pas
-		etape = -1;
 		const derniere = nouveau.etapes.length - 1;
-		if (derniere < 0) return;
-		const { dureeMs, etapesParTic } = rythmeAnimation(nouveau.etapes.length);
+		if (!nouveau.ok && nouveau.erreur.type === 'question') {
+			// En attente : le tracé fait jusque-là s'affiche d'un coup, le champ prend la main
+			etape = derniere;
+			queueMicrotask(() => champReponse?.focus());
+			return;
+		}
+		if (etape >= derniere) return;
+		const { dureeMs, etapesParTic } = rythmeAnimation(nouveau.etapes.length - Math.max(0, etape));
+		// Au premier lancement : tortue au départ, le temps de voir le quadrillage ; puis premier pas
+		const pause = etape < 0 ? PAUSE_DEPART_MS : 0;
 		attente = setTimeout(() => {
 			attente = null;
-			etape = 0;
+			etape = Math.max(etape, 0);
 			if (etape >= derniere) return;
 			minuterie = setInterval(() => {
 				etape = Math.min(etape + etapesParTic, derniere);
 				if (etape >= derniere) arreterAnimation();
 			}, dureeMs);
-		}, PAUSE_DEPART_MS);
+		}, pause);
+	}
+
+	function repondre(event: SubmitEvent): void {
+		event.preventDefault();
+		const n = lireNombreEcrit(reponseSaisie);
+		if (n === null) {
+			reponseRefusee = true;
+			champReponse?.focus();
+			return;
+		}
+		reponses = [...reponses, n];
+		executer();
+	}
+
+	function arreter(): void {
+		arrete = true;
+		surligner(null);
 	}
 
 	function toutDeSuite(): void {
@@ -311,6 +390,10 @@
 		surligner(null);
 		resultat = null;
 		etape = -1;
+		reponses = [];
+		arrete = false;
+		reponseSaisie = '';
+		reponseRefusee = false;
 	}
 
 	/**
@@ -436,7 +519,7 @@
 			<BlocklyWorkspace
 				bind:workspace
 				readonly={lectureSeule}
-				toolbox={PROGRAMME_TOOLBOX}
+				toolbox={demander ? PROGRAMME_TOOLBOX : PROGRAMME_TOOLBOX_EXERCICE}
 				textes={MESSAGES_PROGRAMME}
 				onchange={handleChange}
 			/>
@@ -470,10 +553,41 @@
 								ou {CARACTERES_SORTIES_MAX.toLocaleString('fr-FR')} caractères au plus).
 							</p>
 						{/if}
-					{:else}
+					{:else if !question}
 						<p class="text-muted-foreground">
 							{resultat ? 'Rien n’a été affiché.' : 'Ce que le programme affiche apparaît ici.'}
 						</p>
+					{/if}
+					{#if question}
+						<form class="mt-1 flex flex-col gap-1" onsubmit={repondre}>
+							<label for="{nom}-reponse" class="break-words whitespace-pre-wrap">
+								{question.question || 'Un nombre ?'}
+							</label>
+							<div class="flex flex-wrap items-center gap-2 font-sans">
+								<input
+									id="{nom}-reponse"
+									bind:this={champReponse}
+									bind:value={reponseSaisie}
+									oninput={() => (reponseRefusee = false)}
+									inputmode="decimal"
+									autocomplete="off"
+									maxlength="30"
+									aria-invalid={reponseRefusee}
+									aria-describedby={reponseRefusee ? `${nom}-reponse-refusee` : undefined}
+									class="w-32 rounded-md border border-input bg-background px-2 py-1 font-mono"
+								/>
+								<Button type="submit" size="sm">Valider</Button>
+								<Button type="button" size="sm" variant="ghost" onclick={arreter}>
+									<CircleStop class="size-4" aria-hidden="true" />
+									Arrêter
+								</Button>
+							</div>
+							{#if reponseRefusee}
+								<p id="{nom}-reponse-refusee" class="font-sans text-destructive" role="alert">
+									Écris un nombre.
+								</p>
+							{/if}
+						</form>
 					{/if}
 				</div>
 			</section>
