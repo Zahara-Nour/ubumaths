@@ -648,6 +648,24 @@ function resolveDirection(
 	return { dx: 1, dy: 0 };
 }
 
+/**
+ * Longueur de `point(A, longueur=…)` / `segment(A, longueur=…)` : un nombre,
+ * ou un scalaire de la figure (`distance(B, C)`), lu à sa valeur courante
+ * (le point créé est libre, comme avec un nombre).
+ */
+function requireLength(ctx: BuiltinCtx, val: ResolvedValue): number {
+	if (val.type === 'element' && val.elementType === 'scalar') {
+		const value = ctx.figure.getScalarValue(val.figureId);
+		if (value === undefined || !Number.isFinite(value))
+			throw new DslRuntimeError(
+				{ summary: '`longueur` : valeur du scalaire non résolue.' },
+				ctx.line
+			);
+		return value;
+	}
+	return requireNumber(val, 'longueur', ctx.line);
+}
+
 function handlePoint(ctx: BuiltinCtx): BuiltinResult {
 	const { pos, named, figure, toGeoValue, line, label } = ctx;
 
@@ -660,7 +678,7 @@ function handlePoint(ctx: BuiltinCtx): BuiltinResult {
 				{ summary: '`point()` : impossible de résoudre la position du point de référence.' },
 				line
 			);
-		const L = requireNumber(named.get('longueur')!, 'longueur', line);
+		const L = requireLength(ctx, named.get('longueur')!);
 		const dir = resolveDirection(ctx, Apos);
 		const x = geoToNumber(Apos.x) + dir.dx * L;
 		const y = geoToNumber(Apos.y) + dir.dy * L;
@@ -1993,7 +2011,7 @@ function handleSegment(ctx: BuiltinCtx): BuiltinResult {
 				},
 				line
 			);
-		const L = requireNumber(named.get('longueur')!, 'longueur', line);
+		const L = requireLength(ctx, named.get('longueur')!);
 		const dir = resolveDirection(ctx, Apos);
 		const x = geoToNumber(Apos.x) + dir.dx * L;
 		const y = geoToNumber(Apos.y) + dir.dy * L;
@@ -2041,24 +2059,52 @@ function handleDroite(ctx: BuiltinCtx): BuiltinResult {
 }
 HANDLERS.set('droite', handleDroite);
 
+const DEMIDROITE_FORMS = [
+	{ syntax: 'demidroite(O, A)', description: "demi-droite d'origine `O` passant par `A`" },
+	{
+		syntax: 'demidroite(O, A, angle=50)',
+		description:
+			"demi-droite d'origine `O` qui fait 50° avec `[OA)`, dans le sens inverse des aiguilles d'une montre (`angle=-50` : de l'autre côté)"
+	}
+];
+
 function handleDemidroite(ctx: BuiltinCtx): BuiltinResult {
-	const { pos, figure, line, label } = ctx;
+	const { pos, named, figure, line, label } = ctx;
 	if (pos.length !== 2)
-		throw twoPointsArityError(
-			'demidroite',
-			'origine, direction',
-			pos.length,
+		throw new DslRuntimeError(
 			{
-				syntax: 'demidroite(O, A)',
-				description: "demi-droite d'origine `O` dans la direction de `A`"
+				summary: `\`demidroite()\` attend 2 points (origine, direction), ${pos.length} argument(s) reçu(s).`,
+				forms: DEMIDROITE_FORMS
 			},
 			line
 		);
-	const id = figure.createRay(
-		requireElement(pos[0], 'arg1', line),
-		requireElement(pos[1], 'arg2', line),
-		{ label }
-	);
+	const originId = requireElement(pos[0], 'arg1', line);
+	const throughId = requireElement(pos[1], 'arg2', line);
+	if (!named.has('angle')) {
+		const id = figure.createRay(originId, throughId, { label });
+		return { figureId: id, symbolType: 'demidroite' };
+	}
+	// Forme `demidroite(O, A, angle=θ)` : la demi-droite passe par l'image de A
+	// par la rotation de centre O et d'angle θ (point d'appui caché) ; elle
+	// suit O, A et θ (curseur) quand ils bougent.
+	const O = figure.getPosition(originId);
+	const A = figure.getPosition(throughId);
+	if (
+		O &&
+		A &&
+		Math.hypot(geoToNumber(A.x) - geoToNumber(O.x), geoToNumber(A.y) - geoToNumber(O.y)) < 1e-12
+	)
+		throw new DslRuntimeError(
+			{
+				summary:
+					'`demidroite(O, A, angle=…)` : O et A sont confondus, `[OA)` n’a pas de direction.',
+				forms: DEMIDROITE_FORMS
+			},
+			line
+		);
+	const angle = resolveAngleParam(ctx, named.get('angle')!, 'demidroite');
+	const supportId = figure.createRotatedPoint(throughId, originId, angle, { visible: false });
+	const id = figure.createRay(originId, supportId, { label });
 	return { figureId: id, symbolType: 'demidroite' };
 }
 HANDLERS.set('demidroite', handleDemidroite);
@@ -2398,14 +2444,13 @@ function handleSymetrie(ctx: BuiltinCtx): BuiltinResult {
 }
 HANDLERS.set('symetrie', handleSymetrie);
 
-function handleRotation(ctx: BuiltinCtx): BuiltinResult {
-	const { pos, named, figure, line, label, angleMode } = ctx;
-	const centerId = requireElement(
-		named.get('centre') ?? { type: 'nombre', value: 0 },
-		'centre',
-		line
-	);
-	const angleArg = named.get('angle') ?? { type: 'nombre' as const, value: 0 };
+/**
+ * Angle `angle=` en radians : un nombre (dans l'unité d'angle active), un
+ * curseur ou un scalaire (réactif), ou un angle de la figure (sa mesure).
+ * Partagé par `rotation(…, angle=)` et `demidroite(O, A, angle=)`.
+ */
+function resolveAngleParam(ctx: BuiltinCtx, angleArg: ResolvedValue, fnName: string): ScalarParam {
+	const { figure, line, angleMode } = ctx;
 	let angleRad: ScalarParam;
 	if (angleArg.type === 'element' && angleArg.elementType === 'angle') {
 		// Overload: rotation(P, α, centre=O) where α is a GeoAngle.
@@ -2414,7 +2459,7 @@ function handleRotation(ctx: BuiltinCtx): BuiltinResult {
 		const angleEl = figure.getElementById(angleId);
 		if (!angleEl || !isAngle(angleEl)) {
 			throw new DslRuntimeError(
-				{ summary: '`rotation()` : `angle=` doit référencer un angle valide.' },
+				{ summary: `\`${fnName}()\` : \`angle=\` doit référencer un angle valide.` },
 				line
 			);
 		}
@@ -2454,6 +2499,18 @@ function handleRotation(ctx: BuiltinCtx): BuiltinResult {
 		const angleVal = requireNumber(angleArg, 'angle', line);
 		angleRad = { kind: 'numeric', value: toRadians(angleVal, angleMode) };
 	}
+	return angleRad;
+}
+
+function handleRotation(ctx: BuiltinCtx): BuiltinResult {
+	const { pos, named, figure, line, label } = ctx;
+	const centerId = requireElement(
+		named.get('centre') ?? { type: 'nombre', value: 0 },
+		'centre',
+		line
+	);
+	const angleArg = named.get('angle') ?? { type: 'nombre' as const, value: 0 };
+	const angleRad = resolveAngleParam(ctx, angleArg, 'rotation');
 	if (pos.length === 0) {
 		const id = figure.createRotation(centerId, angleRad, { label });
 		return { figureId: id, symbolType: 'transformation' };

@@ -30,6 +30,7 @@ import type { Figure } from '#lib/geometry-core/graph/figure.ts';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
 import { de, droite, en, labelAux, nom, role } from './names';
 import { PROTRACTOR_RADIUS } from '../../constants';
+import { formatDeg } from './graduations';
 
 const SEGMENT_TRACE_LENGTH_DEFAULT = 15;
 /** Distance V → repère `@mesure` : juste hors du bord du rapporteur. */
@@ -905,14 +906,6 @@ function buildArcMilieu(ctx: Parameters<ChoreographyFn>[0]): ChoreographyResult 
 			hiddenSupport: [...rulerStep.supportIds, MxScalar, MyScalar, VMScalar, ...supportScalars]
 		}
 	};
-}
-
-/** « 74 » · « 37,5 » : degrés écrits à la française, sans zéro inutile. */
-function formatDeg(value: number): string {
-	return value
-		.toFixed(1)
-		.replace(/\.?0+$/, '')
-		.replace('.', ',');
 }
 
 /**

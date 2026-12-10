@@ -88,7 +88,7 @@ existant, rien n'est créé), **—** (effet seul).
 
 | Builtin          | Formes                                                                                                                                                                                                         | Retour           |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `point`          | `point(x, y)` (libre, déplaçable) · `point(A, longueur=L, angle=θ \| direction=B \| vecteur=u)`                                                                                                                | point            |
+| `point`          | `point(x, y)` (libre, déplaçable) · `point(A, longueur=L, angle=θ \| direction=B \| vecteur=u)` (L nombre ou `distance(B, C)`, lue à la création)                                                              | point            |
 | `milieu`         | `milieu(A, B)` · `milieu(s)`                                                                                                                                                                                   | point            |
 | `point_sur`      | `point_sur(s)` (t = 0,5) · `point_sur(s, t)` · `point_sur(d, t)` · `point_sur(c, θ)` · `point_sur(f, x0)` · `point_sur(courbe_param, t0)`                                                                      | point (glissant) |
 | `intersection`   | `intersection(d1, d2)` · `(d, c, k)` · `(c1, c2, k)` · `(d, q, k)` · `(q1, q2, k)` (k = 1..4) · `(d, f, k)` · `(f1, f2, k)` · courbes paramétriques × {param., droite, cercle, fonction, segment, demi-droite} | point            |
@@ -110,24 +110,24 @@ _Vérifié le 2026-12-08._
 
 ### Lignes
 
-| Builtin           | Formes                                                                                                                                   | Retour   |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `segment`         | `segment(A, B)` · `segment(A, longueur=L, angle=θ \| direction=B \| vecteur=u)`                                                          | ligne    |
-| `droite`          | `droite(A, B)`                                                                                                                           | ligne    |
-| `demidroite`      | `demidroite(O, A)`                                                                                                                       | ligne    |
-| `mediatrice`      | `mediatrice(A, B)` · `mediatrice(s)` (segment `s`)                                                                                       | ligne    |
-| `perpendiculaire` | `perpendiculaire(P, A, B)` : par `P`, ⟂ `(AB)` · `perpendiculaire(P, d)` : ⟂ `d` (droite, segment, demi-droite ; `P` doit être un point) | ligne    |
-| `parallele`       | `parallele(P, A, B)` : par `P`, ∥ `(AB)` · `parallele(P, d)` : ∥ `d` (droite, segment, demi-droite ; `P` doit être un point)             | ligne    |
-| `mediane`         | `mediane(A, B, C)` : issue de `A`                                                                                                        | ligne    |
-| `hauteur`         | `hauteur(A, B, C)` : issue de `A`                                                                                                        | ligne    |
-| `bissectrice`     | `bissectrice(A, V, B)` · `bissectrice(α)` ; angle plat : ⟂ `(AB)` en `V` ; erreur si `A` ou `B` = `V`                                    | ligne    |
-| `droite_euler`    | `droite_euler(A, B, C)` (erreur si équilatéral)                                                                                          | ligne    |
-| `corde`           | `corde(c, d)` : segment entre les 2 intersections                                                                                        | ligne    |
-| `tangente`        | `tangente(f, x0)` · `tangente(f, P)` · `tangente(courbe_param, t0)` (+ vecteur tangent)                                                  | ligne    |
-| `asymptotes`      | `asymptotes(h)` (hyperbole)                                                                                                              | 2 lignes |
-| `axes`            | `axes(c)` (conique)                                                                                                                      | lignes   |
-| `directrice`      | `directrice(p)` (parabole)                                                                                                               | ligne    |
-| `polaire`         | `polaire(M, c)`                                                                                                                          | ligne    |
+| Builtin           | Formes                                                                                                                                                                          | Retour   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `segment`         | `segment(A, B)` · `segment(A, longueur=L, angle=θ \| direction=B \| vecteur=u)` (L comme pour `point`)                                                                          | ligne    |
+| `droite`          | `droite(A, B)`                                                                                                                                                                  | ligne    |
+| `demidroite`      | `demidroite(O, A)` · `demidroite(O, A, angle=θ)` : fait θ avec `[OA)`, sens inverse des aiguilles d'une montre (θ < 0 : l'autre côté) ; nombre, curseur ou angle ; suit O, A, θ | ligne    |
+| `mediatrice`      | `mediatrice(A, B)` · `mediatrice(s)` (segment `s`)                                                                                                                              | ligne    |
+| `perpendiculaire` | `perpendiculaire(P, A, B)` : par `P`, ⟂ `(AB)` · `perpendiculaire(P, d)` : ⟂ `d` (droite, segment, demi-droite ; `P` doit être un point)                                        | ligne    |
+| `parallele`       | `parallele(P, A, B)` : par `P`, ∥ `(AB)` · `parallele(P, d)` : ∥ `d` (droite, segment, demi-droite ; `P` doit être un point)                                                    | ligne    |
+| `mediane`         | `mediane(A, B, C)` : issue de `A`                                                                                                                                               | ligne    |
+| `hauteur`         | `hauteur(A, B, C)` : issue de `A`                                                                                                                                               | ligne    |
+| `bissectrice`     | `bissectrice(A, V, B)` · `bissectrice(α)` ; angle plat : ⟂ `(AB)` en `V` ; erreur si `A` ou `B` = `V`                                                                           | ligne    |
+| `droite_euler`    | `droite_euler(A, B, C)` (erreur si équilatéral)                                                                                                                                 | ligne    |
+| `corde`           | `corde(c, d)` : segment entre les 2 intersections                                                                                                                               | ligne    |
+| `tangente`        | `tangente(f, x0)` · `tangente(f, P)` · `tangente(courbe_param, t0)` (+ vecteur tangent)                                                                                         | ligne    |
+| `asymptotes`      | `asymptotes(h)` (hyperbole)                                                                                                                                                     | 2 lignes |
+| `axes`            | `axes(c)` (conique)                                                                                                                                                             | lignes   |
+| `directrice`      | `directrice(p)` (parabole)                                                                                                                                                      | ligne    |
+| `polaire`         | `polaire(M, c)`                                                                                                                                                                 | ligne    |
 
 _Vérifié le 2026-12-08._
 
