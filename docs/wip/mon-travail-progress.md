@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, état des lieux complété._
 
-- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1 à Q4 tranchées** (§ 4) ; Q5 et Q5 bis tranchées ; Q6 (travaux déjà donnés à toute une classe) posée le 2026-12-10.
+- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1 à Q4 tranchées** (§ 4) ; Q1 à Q6 tranchées ; Q7 (une ligne qui cite une ressource donne-t-elle l'accès ?) posée le 2026-12-10, avant l'ADR.
 - **Prochaine action** : reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
 - **En attente de David** : ses réponses à Q1–Q4.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
@@ -52,4 +52,6 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - **Q5 → A (2026-12-10)** : depuis la page d'un contenu, le « Donner » à toute la classe devient **« Ajouter au cahier de texte »** (classe + échéance, la ligne s'écrit seule) ; « Donner » ne sert plus qu'à choisir des élèves.
 - **Q5 bis posée (2026-12-10)** : à quelle séance le raccourci rattache-t-il la ligne ? Fait vérifié : l'élève ne voit les travaux à faire que des séances **publiées** (`getUpcomingHomework`, `entry.is_published`).
 - **Q5 bis (2026-12-10)** : le raccourci rattache la ligne à la **séance du jour** (modifiable ; pas cours ce jour → dernière séance passée ; séance absente → créée). **Publication → C** : les **travaux à faire sont visibles même si la séance ne l'est pas** (dans « Mon travail » comme dans le cahier de texte) ; seul le contenu de la séance attend la publication. Conséquence : la ligne écrite par le raccourci est une **vraie ligne de la séance** ; en remplissant la séance, le prof la trouve déjà écrite, la modifie (échéance, texte) ou l'efface comme les autres, et « Mon travail » suit.
-- **Q6 posée (2026-12-10)** : que deviennent, au passage, les travaux déjà donnés à toute une classe par « Donner » ou par la publication d'une fiche ?
+- **Q6 → A (2026-12-10)** : les travaux déjà donnés à toute une classe **restent en place** et s'éteignent à leur échéance ; les fiches données d'office par la publication **quittent « Mon travail »** et restent dans leur chapitre. Pas de conversion en lignes du cahier.
+- **À dire dans l'ADR** : Q5 bis C modifie l'« exception voulue, le cahier de texte » d'ADR 0005 (2026-11-24) pour les seuls travaux à faire ; Q1 remplace « Publier une fiche la distribue » et « deux gardes » d'ADR 0005. Le masque des sujets d'évaluation cachés (`server/journal-assessments.ts`) continue de s'appliquer aux travaux visibles.
+- **Q7 posée (2026-12-10)** : une ligne « Pour jeudi : fiche 3 » rend-elle la fiche ouvrable par les élèves de la classe, même non publiée ni donnée ? Après effacement de la ligne, l'élève garde-t-il son travail ?
