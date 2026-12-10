@@ -40,6 +40,7 @@ import type {
 	ChoreographyCtx,
 	ChoreographyResult,
 	ChoreographyProduced,
+	NamedArgRef,
 	SubStep
 } from './choreographies/types';
 import { ChoreographyError } from './choreographies/types';
@@ -182,6 +183,28 @@ function expandSegmentArgument(
 	const segmentId = symbolFigureId(callExpr.args[0], stepper);
 	const el = segmentId ? stepper.figure.getElementById(segmentId) : undefined;
 	return el && isSegment(el) ? [el.startId, el.endId] : callArgs;
+}
+
+/**
+ * Arguments nommés de l'appel pour les chorégraphies (`longueur=distance(B, C)`,
+ * `direction=D`) : ids des noms qu'ils citent. Null s'il n'y en a aucun.
+ */
+function namedArgRefs(
+	callExpr: DslFunctionCallExpr,
+	stepper: DslStepper
+): ReadonlyMap<string, NamedArgRef> | null {
+	if (callExpr.namedArgs.size === 0) return null;
+	const refs = new Map<string, NamedArgRef>();
+	for (const [key, expr] of callExpr.namedArgs) {
+		refs.set(key, {
+			id: symbolFigureId(expr, stepper),
+			call:
+				expr.kind === 'call'
+					? { name: expr.name, ids: expr.args.map((arg) => symbolFigureId(arg, stepper)) }
+					: null
+		});
+	}
+	return refs;
 }
 
 /**
@@ -632,7 +655,8 @@ export class ConstructionExecutor {
 			stepper
 		);
 		if (!resolved) return null;
-		const args = lineName ? { ...resolved, lineName } : resolved;
+		const named = namedArgRefs(callExpr, stepper);
+		const args = { ...resolved, ...(lineName ? { lineName } : {}), ...(named ? { named } : {}) };
 		const auxLabel = createAuxLabeler(
 			stepper.figure,
 			this._scriptNames,

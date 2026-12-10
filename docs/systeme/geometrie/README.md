@@ -362,6 +362,16 @@ d = mediatrice(A, B) @euclide @arcs_egaux @complet -arcs
 | `transporte`           | `compas_report`                             | —                                        | —               |
 | `milieu`               | —                                           | —                                        | `regle_graduee` |
 | `triangle_equilateral` | `deux_arcs`                                 | —                                        | —               |
+| `point`                | `report_compas`                             | —                                        | `regle_graduee` |
+| `segment`              | —                                           | —                                        | `regle_graduee` |
+| `cercle`, `arc`        | —                                           | —                                        | `compas_regle`  |
+| `demidroite`           | —                                           | —                                        | `rapporteur`    |
+
+Ces cinq voies ne jouent que sur la forme qui les porte : `point(A, longueur=…, direction=…)`
+(`@mesure`, ou `longueur=distance(B, C)` en `@euclide`), `segment(A, longueur=…, …)`, `cercle(O, rayon=r)` /
+`arc(O, rayon=r, …)` à rayon numérique, `demidroite(O, A, angle=a)`. Une autre forme du même builtin
+se trace comme sans décorateur, sans erreur (`noChoreography` de `regle-graduee.ts`). Lectures au
+millimètre et au degré : `graduations.ts`. Détail : [constructions.md](constructions.md).
 
 - **Erreurs** : `ConstructionExecutor.load()` ne lève que les erreurs de syntaxe ; une erreur
   d'exécution est rangée dans `executor.loadError` (le lecteur garde la figure partielle et affiche
