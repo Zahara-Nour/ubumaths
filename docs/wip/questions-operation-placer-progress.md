@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3839._
+_Mis à jour le 2026-12-10, après #3841._
 
-- **État** : 8 modèles écrits et mergés (`scripts/questions/operation-placer/`, #3839), pas
-  encore en base de prod · **Prochaine action** : après le `deploy:prod`, David lance
-  `create-questions --dir <chemin absolu d'un worktree neuf>/scripts/questions/operation-placer
---publier`, puis migration de rangement (`migration-rangement.ts`), relecture dans
-  `/dev/modeles`, publication · **En attente de David** : le `deploy:prod` (l'outil 119, #3838,
-  n'est pas en prod) · **Pièges en cours** : V280 (réponse en LaTeX brut dans la carte de
-  correction, hors lot) · **Worktree / branche** : aucun (retiré au merge)
+- **État** : 8 brouillons en prod, rangés et tagués (#3841, `db:migrate` fait, vérifié en
+  base) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`), puis
+  `publier-lot.ts --dir scripts/questions/operation-placer` en simulation, publication lancée par
+  David · **En attente de David** : la relecture dans `/dev/modeles?titre=Place les nombres` ·
+  **Pièges en cours** : V280 (réponse en LaTeX brut dans la carte de correction, hors lot) ·
+  **Worktree / branche** : aucun (retiré au merge)
 
 ## But
 
@@ -52,3 +51,7 @@ migration ne fait que ranger et taguer).
   laissé mal placé, résultat juste → faux ; correction (opération résolue, égalité) vue au verso.
   Vu en jouant : « Ta réponse : » écrit le LaTeX brut (`224{,}41`, et `\text{(nombre mal placé)}` en clair), déjà vrai pour une multiplication décimale publiée → écart **V280**, hors lot.
 - 2026-12-10 — #3839 mergée (fichiers du lot) ; worktree retiré.
+- 2026-12-10 — `deploy:prod` fait par David (outil 119 en prod) ; brouillons créés en prod par
+  David ; migration `20261210123931_questions_operation_placer_rangement_tags.sql` générée,
+  test d'intégration vert, rouge sans elle (4 échecs), `security-auditor` : non bloquant.
+- 2026-12-10 — #3841 mergée, `db:migrate` fait (seule migration en attente), 8 modèles rangés et tagués vérifiés en prod ; relecture demandée à David.
