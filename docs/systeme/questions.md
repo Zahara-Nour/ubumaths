@@ -91,7 +91,7 @@ _Vérifié le 2026-12-08._
 - Case choix — `choice-case.ts` (réponse « 0;2 », positions affichées → indices d'origine), `choices.ts` (`statusFromChoices`, `choiceLetter`).
 - Cours — `course-card.ts` (`excludeCourseCards`, `seriesFormExcludesCourseCards`), `course-question.ts`.
 - Case programme Python — `python/` (outil 49) : `python-answer.ts` (valeur de la case = code + verdict, `python1:` + JSON ; attendu `python-attendu1:` + JSON), `judge-python-case.ts` (`judgePythonCase`, dans le navigateur), `python-case.ts` (`hasPythonCase`, `excludePythonCases`).
-- Séries et évaluations — `series-items.ts` (`drawSeriesQuestions`, `buildSeriesItems`), `series-draw.ts` (variations réparties, doublons refusés, `variationOfSeed`, `distinctQuestionCount`, `distinctLimit`), `grading.ts` (`gradeQuestion`, `gradeOutOf20`), `public-question.ts` (`toPublicQuestion`, `toDisplayInstance`), `submission.ts` (copie d'un contrôle : réponses, durée et fin de chaque question, même vide), `series-trace.ts` (`buildSeriesTrace`, `createTraceRecorder` : une trace par question d'une série libre, ADR 0038 — voir [evaluations.md](evaluations.md)).
+- Séries et évaluations — `series-items.ts` (`drawSeriesQuestions`, `buildSeriesItems`), `series-draw.ts` (variations réparties, doublons refusés, `variationOfSeed`, `distinctQuestionCount`, `distinctLimit`), `series-views.ts` (multivue d’En classe : `drawOtherViews`), `grading.ts` (`gradeQuestion`, `gradeOutOf20`), `public-question.ts` (`toPublicQuestion`, `toDisplayInstance`), `submission.ts` (copie d'un contrôle : réponses, durée et fin de chaque question, même vide), `series-trace.ts` (`buildSeriesTrace`, `createTraceRecorder` : une trace par question d'une série libre, ADR 0038 — voir [evaluations.md](evaluations.md)).
 - Catalogue, éditeur, publication — `catalogue.ts`, `catalogue-search.ts` (recherche du catalogue Automaths), `series-summary.ts` (nombre et durée de « Ma série »), `classification-tree.ts` (chemin d'un nœud, cascade du sélecteur, filtre de liste), `cart-preview.ts`, `form-options.ts`, `template-put-body.ts`, `bulk-status.ts`, `test-spec-runner.ts` (`runAllTestSpecs`), `constants.ts` (bucket des images), `template-fact-sheet.ts` (fiche du modèle : types, réglages en mots, chemin dans l'arbre).
 
 _Vérifié le 2026-12-08._
@@ -830,6 +830,13 @@ tirée de la graine d'un lien « Mêmes nombres pour tous » par `seriesSeedSequ
 une graine neuve à chaque révision), le serveur pour les évaluations (graine enregistrée par élève),
 pour une série figée (`src/lib/worksheets/serie-automatismes.ts`, ADR 0011), pour la descente
 (`src/lib/server/descente/combat.ts`) et par `POST /api/questions/generate/[id]` (graine facultative).
+
+Multivue de la forme En classe (`src/lib/questions/series-views.ts`, `drawOtherViews`) : pour une
+question tirée, jusqu'à deux autres versions du même modèle et de la même variation, avec les
+empreintes de doublon du tirage de série (`questionFingerprints`, `isSeen`, `remember` de
+`series-draw.ts`) ; leurs graines sortent de celle de la question (`seedForVariation` sur une source
+tirée d'elle). Carte de cours ou génération en échec : aucune. Détail de la forme :
+[evaluations.md](evaluations.md).
 
 _Vérifié le 2026-12-08._
 

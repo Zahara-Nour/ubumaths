@@ -14,14 +14,15 @@ describe('classroomSettings', () => {
 		localStorage.clear();
 	});
 
-	it('par défaut : plein écran allumé, le reste éteint, 10 s de correction', () => {
+	it('par défaut : plein écran allumé, le reste éteint, 10 s de correction, une seule vue', () => {
 		const store = createClassroomSettingsStore();
 		expect(store.settings).toEqual({
 			fullscreenOnStart: true,
 			correctionAfterEach: false,
 			correctionSeconds: 10,
 			pauseAtEnd: false,
-			chime: false
+			chime: false,
+			views: 1
 		});
 		expect(DEFAULT_CLASSROOM_SETTINGS.correctionSeconds).toBe(10);
 	});
@@ -45,6 +46,19 @@ describe('classroomSettings', () => {
 		expect(store.settings.correctionSeconds).toBe(60);
 		store.update({ correctionSeconds: 17 });
 		expect(store.settings.correctionSeconds).toBe(15);
+	});
+
+	it('multivue : 1, 2 ou 3 versions, gardé ; toute autre valeur redonne 1', () => {
+		const store = createClassroomSettingsStore();
+		store.update({ views: 3 });
+		expect(createClassroomSettingsStore().settings.views).toBe(3);
+		store.update({ views: 4 });
+		expect(store.settings.views).toBe(1);
+
+		localStorage.setItem(CLASSROOM_SETTINGS_KEY, JSON.stringify({ views: 2.5 }));
+		expect(createClassroomSettingsStore().settings.views).toBe(1);
+		localStorage.setItem(CLASSROOM_SETTINGS_KEY, JSON.stringify({ views: 2 }));
+		expect(createClassroomSettingsStore().settings.views).toBe(2);
 	});
 
 	it('un contenu gardé illisible ou faux redonne les défauts, champ par champ', () => {
