@@ -1,5 +1,7 @@
 ---
 couvre:
+  - supabase/migrations/20261210123758_grand_prix_effacement_nocturne.sql
+  - tests/integration/grand-prix-effacement.test.ts
   - 'src/lib/grand-prix/**'
   - 'src/lib/server/grand-prix/**'
   - src/lib/server/validation/grand-prix.ts
@@ -20,8 +22,8 @@ verifie: 2026-12-10
 > [base-de-donnees.md](base-de-donnees.md) § Grand Prix ; canal : [realtime.md](realtime.md).
 
 Le prof lance une course tirée d'une série pour une de ses classes ; les élèves rejoignent par un
-code et répondent sur leur appareil ; la piste est projetée au tableau. Effacement nocturne des
-courses : PR 4 (à venir).
+code et répondent sur leur appareil ; la piste est projetée au tableau. La course est effacée par la tâche
+de nuit (au plus tard le surlendemain matin) ; les traces des réponses restent.
 
 ## Deux formes
 
@@ -89,10 +91,37 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
 réponse. Non bloquantes ; elles peuvent arriver dans le désordre : un écran garde le **maximum** des
 foulées reçues.
 
+## Effacement nocturne
+
+`purge_grand_prix_races()` (migration `20261210123758_grand_prix_effacement_nocturne.sql`) efface
+les courses **finies depuis plus de 2 h** et les courses **jamais finies** (salle d'attente ou en
+cours) **créées depuis plus de 4 h** (décisions B et D de David, 2026-12-10) ; écuries, cavaliers et
+questions (réussite par question comprise) partent par cascade. Restent les traces
+(`skill_attempts` au lieu `grand_prix`, sans lien vers la course) et les révisions.
+
+Pas de cron à part : c'est l'étape 4 de `run_cleanup_all()` (pg_cron `cleanup-all`, chaque jour à
+2 h UTC ; [serveur.md § 3](serveur.md#3-tâches-planifiées)). Chaque étape a son propre bloc
+d'exception : une étape qui échoue n'arrête pas les autres. ⚠️ Le job reste `success` si une
+étape au moins réussit (règle héritée du baseline) : un échec de l'effacement ne se voit qu'à
+`grand_prix_success: false` dans les métadonnées de `background_job_runs` (page
+`/dashboard/admin/cron`), à côté de `grand_prix_races_deleted`.
+
+Délais réels : la tâche passe une fois par nuit, à 2 h UTC. Une course finie à 16 h est effacée à
+la passe suivante ; une course finie moins de 2 h avant la passe (ex. 1 h 30 UTC) attend la nuit
+d'après, soit jusqu'à environ 26 h. Une salle d'attente abandonnée bloque sa classe jusqu'à environ
+28 h (décision C) : le prof peut l'abandonner lui-même pour en relancer une. Serveur seul : ni élève ni prof ne peut lancer
+l'effacement.
+
+Ce que voit chacun le lendemain : le prof qui rouvre le tableau lit « Course introuvable » (404) ;
+l'élève est renvoyé à « Rejoindre ». Une course effacée libère sa classe (une seule course ouverte
+par classe, décision C). L'abandon par le prof (`DELETE /api/grand-prix/[id]`) efface tout de
+suite.
+
 ## Tests
 
 `tests/integration/grand-prix-base.test.ts` (droits, canal), `grand-prix-serveur.test.ts`
-(fonctions), `grand-prix-parcours.test.ts` (parcours complet, tableau, réussite par question) ;
+(fonctions), `grand-prix-parcours.test.ts` (parcours complet, tableau, réussite par question),
+`grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits) ;
 unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
 l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
 écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`).
