@@ -92,13 +92,12 @@ Doc détaillée : [constructions.md](constructions.md) (parcours, directives, ch
 | `core/animator.ts`, `core/render-helpers.ts` | Tracé partiel (`partialSegment`, `partialArc`, `partialSegmentSVG`…)                                                             |
 | `instruments/`                               | `Ruler`, `Compass`, `CompassRaised`, `Protractor`, `SetSquare`, `Pencil` (.svelte) + `positioning.ts`                            |
 | `components/`                                | `ConstructionPlayer`, `ConstructionCanvas` (sur `GeometryCanvas`), `ScriptEditor`, contrôles                                     |
-| `converter.ts`                               | `convertXmlToDsl` : import des fichiers XML InstrumenPoche                                                                       |
 | `constants.ts`                               | Durées (`MS_PER_PIXEL`, `MS_PER_DEGREE`, `DEFAULT_PAUSE_DURATION`…)                                                              |
 
 Les scripts sont stockés en base dans `constructions.dsl_script`. Routes :
 `src/routes/(public)/constructions/` (liste et `[id]`, ouvertes sans compte aux constructions
 publiées depuis le 2026-12-09), `src/routes/(protected)/constructions/` (`[id]/edit`, `new`,
-`conversion`, `essais`, prof) et la vitrine `src/routes/(public)/demo/constructions/`.
+`essais`, prof) et la vitrine `src/routes/(public)/demo/constructions/`.
 
 L'ancien module src/lib/constructions (sans « -v2 ») (JSON, avant le DSL) est retiré ; ses instruments vivent dans `src/lib/whiteboard/components/instruments/`.
 

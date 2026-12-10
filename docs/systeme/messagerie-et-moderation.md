@@ -1,6 +1,5 @@
 ---
 couvre:
-  - src/lib/components/templates/TagsInput.svelte
   - 'src/routes/(protected)/messages/**'
   - 'src/routes/api/{messages,moderation,notifications,warnings}/**'
   - 'src/routes/api/{student,classes,students}/*/warnings/**'
@@ -301,9 +300,6 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `20261126224009_suppression_modeles_de_message.sql` (écart M60 ; 0 ligne en prod le
   2026-11-26). La suppression de compte (`delete_user_account`) n'efface donc plus rien dans
   `template_audit_log`. Garde : `tests/integration/suppression-modeles-de-message.test.ts`.
-- `TagsInput` (`src/lib/components/templates/`) sert à
-  `src/routes/(protected)/constructions/conversion/+page.svelte`. Sans rapport avec les modèles
-  de chapitre.
 
 ### Amitiés
 
