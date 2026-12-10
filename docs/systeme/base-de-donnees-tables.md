@@ -990,7 +990,7 @@ Liens : `class_id` → `classes` · `created_by` → `profiles` · `student_id` 
 
 ### `grand_prix_questions`
 
-`category_key` · `instance?` · `position` · `race_id` · `seed` · `template_id`
+`category_key` · `correct_count` · `instance?` · `position` · `race_id` · `seed` · `template_id` · `wrong_count`
 
 Liens : `race_id` → `grand_prix_races` · `template_id` → `question_templates`
 

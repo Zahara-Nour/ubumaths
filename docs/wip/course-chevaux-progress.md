@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 de la PR 3 validée._
+_Mis à jour le 2026-12-10, PR 3 en cours._
 
-- **État** : PR 1 (#3830) et PR 2 (#3836) mergées et migrées en prod. Phase 0 de la PR 3 (écrans) validée par David (§ Phase 0 de la PR 3) ; écart de la PR 2 (traces `grand_prix`, pas de `test_sessions`) accepté. · **Prochaine action** : réponse de David à la question d'accès « questions les moins réussies » (§ Phase 0 de la PR 3, point 6), puis worktree `ubumaths-wt-course-chevaux-ecrans`, tests d'abord. · **En attente de David** : cette question d'accès. · **Pièges en cours** : le tableau garde le MAX des foulées reçues (annonces dans le désordre) ; 409 « Course terminée » sur le double envoi de la réponse gagnante = normal ; une course restée vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4) ; annonces toujours `private: true`. · **Worktree / branche** : aucun.
+- **État** : PR 3 (écrans) en cours sur `feat/course-chevaux-ecrans` : migration `20261210113936` (réussite par question), `readRaceBoard` / `readRaceQuestions`, routes `GET /api/grand-prix/[id]` et `/questions` faites, tests d'intégration rouges sans la migration, verts avec. · **Prochaine action** : écrans (lancement dans « Mes séries », tableau `/dashboard/teacher/grand-prix/[id]`, élève `/grand-prix`). · **En attente de David** : rien. · **Pièges en cours** : le tableau garde le MAX des foulées reçues ; 409 « Course terminée » sur le double envoi de la réponse gagnante = normal ; course vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4) ; annonces `private: true` ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : `ubumaths-wt-course-chevaux-ecrans` / `feat/course-chevaux-ecrans`.
 
 ## Ce qui est décidé
 
@@ -69,7 +69,11 @@ Deux formes de course : **écuries** (2 à 6, lignes 3/5/8 par cavalier en moyen
    course seul (revue de sécurité).
 6. **Idée de David (2026-12-10)** : à la fin, revenir sur les questions **les moins réussies**.
    Il faut compter, par question de la course, les réponses justes et fausses (sans nom) →
-   migration additive. Question d'accès posée à David, en attente.
+   migration additive. **Question d'accès tranchée par David le 2026-12-10** : le prof de la course
+   lit, par question, le nombre de réponses justes et fausses de sa classe (sans nom), jusqu'à
+   l'effacement de la course ; élèves et autres : rien de plus. Écran : « Revenir sur les questions
+   difficiles » après le podium, de la moins réussie à la plus réussie (« 4 justes sur 11 »),
+   correction au clic, question tirée moins de 2 fois non classée.
 
 ## Existant à réutiliser (relevé le 2026-12-10)
 

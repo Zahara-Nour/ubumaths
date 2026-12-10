@@ -150,6 +150,31 @@ export type AnswerResult =
 	/** Double envoi : déjà comptée ; l'état actuel du cavalier */
 	| { outcome: 'duplicate'; state: RiderState };
 
+/** Tableau projeté : l'état de la course pour son prof, jamais un identifiant d'élève */
+export interface RaceBoard {
+	raceId: string;
+	status: RaceStatus;
+	format: RaceFormat;
+	joinCode: string;
+	title: string;
+	className: string;
+	strideCount: number;
+	winnerTeam: number | null;
+	startedAt: string | null;
+	teams: RaceStanding[];
+	/** Cavaliers : écurie et nom de course seulement */
+	riders: Array<{ teamIndex: number; raceName: string }>;
+}
+
+/** Une question de la course finie, pour le prof : énoncé, correction, réussite (sans nom) */
+export interface RaceQuestionReview {
+	position: number;
+	/** Instance complète (correction comprise), sans graine */
+	instance: QuestionInstance;
+	correctCount: number;
+	wrongCount: number;
+}
+
 export class GrandPrixError extends Error {
 	constructor(
 		public status: number,
@@ -679,6 +704,92 @@ export async function abandonRace(actors: RaceActors, raceId: string): Promise<v
 	if (!data || data.length === 0) throw new GrandPrixError(404, 'Course introuvable');
 	// Annoncée APRÈS l'effacement : une course restée en base n'est jamais dite abandonnée
 	await actors.announce(raceId, 'abandoned', {});
+}
+
+// ============================================================================
+// TABLEAU ET QUESTIONS (prof de la course)
+// ============================================================================
+
+export async function readRaceBoard(actors: RaceActors, raceId: string): Promise<RaceBoard> {
+	await teacherRace(actors, raceId);
+	const { service } = actors;
+	const { data: race, error } = await service
+		.from('grand_prix_races')
+		.select(
+			'id, status, format, join_code, title, strides_per_rider, winner_team, started_at, class_id'
+		)
+		.eq('id', raceId)
+		.single();
+	if (error || !race) {
+		logger.error('[grand-prix] Course illisible :', error);
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	const [{ data: klass }, { data: riders, error: ridersError }, teams] = await Promise.all([
+		service.from('classes').select('name').eq('id', race.class_id).maybeSingle(),
+		// Jamais `student_id` : le tableau est projeté devant la classe
+		service
+			.from('grand_prix_riders')
+			.select('team_index, race_name, joined_at')
+			.eq('race_id', raceId)
+			.order('joined_at'),
+		readStandings(service, raceId)
+	]);
+	if (ridersError) {
+		logger.error('[grand-prix] Cavaliers illisibles :', ridersError);
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	return {
+		raceId,
+		status: race.status as RaceStatus,
+		format: race.format as RaceFormat,
+		joinCode: race.join_code,
+		title: race.title,
+		className: klass?.name ?? '',
+		strideCount: race.strides_per_rider,
+		winnerTeam: race.winner_team,
+		startedAt: race.started_at,
+		teams: [...teams].sort((x, y) => x.teamIndex - y.teamIndex),
+		riders: (riders ?? []).map((r) => ({ teamIndex: r.team_index, raceName: r.race_name }))
+	};
+}
+
+/**
+ * Questions de la course FINIE auxquelles au moins un cavalier a répondu, dans
+ * l'ordre, avec leur réussite (justes / fausses, sans nom). Prof de la course seul.
+ */
+export async function readRaceQuestions(
+	actors: RaceActors,
+	raceId: string
+): Promise<RaceQuestionReview[]> {
+	const race = await teacherRace(actors, raceId);
+	if (race.status !== 'finished') {
+		throw new GrandPrixError(409, "La course n'est pas finie");
+	}
+	const { data, error } = await actors.service
+		.from('grand_prix_questions')
+		.select('position, instance, correct_count, wrong_count')
+		.eq('race_id', raceId)
+		.order('position');
+	if (error) {
+		logger.error('[grand-prix] Questions illisibles :', error);
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	return (data ?? [])
+		.filter((q) => q.correct_count + q.wrong_count > 0)
+		.flatMap((q) => {
+			const instance = q.instance;
+			if (!instance || typeof instance !== 'object' || Array.isArray(instance)) return [];
+			// La graine ne quitte jamais le serveur (D18)
+			const { seed: _seed, ...rest } = instance as unknown as QuestionInstance;
+			return [
+				{
+					position: q.position,
+					instance: rest as QuestionInstance,
+					correctCount: q.correct_count,
+					wrongCount: q.wrong_count
+				}
+			];
+		});
 }
 
 // ============================================================================
