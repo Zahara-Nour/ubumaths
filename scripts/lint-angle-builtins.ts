@@ -38,9 +38,6 @@ const FORBIDDEN = [
 ];
 
 // Directories to search
-// Note: constructions converters (src/lib/constructions*/converter.ts) handle IEP XML
-// action types which include 'angle_droit' as an IEP instrument name — not a DSL builtin.
-// They are excluded from the search.
 const SEARCH_DIRS = ['src', 'scripts', 'docs'];
 
 // Paths to exclude (grep --exclude-dir / --exclude)
@@ -57,9 +54,7 @@ const EXCLUDE_FILES = [
 	// Migration reference documentation — intentionally lists the removed builtins
 	'dsl-builtins.md',
 	// Reads legacy JSON format with old 'angleMark' kind — intentional backward-compat reader
-	'migrate-constructions-to-dsl.ts',
-	// IEP XML instrument type 'angle_droit' — not a DSL builtin, just an IEP action category
-	'converter.ts'
+	'migrate-constructions-to-dsl.ts'
 ];
 
 // ---------------------------------------------------------------------------
