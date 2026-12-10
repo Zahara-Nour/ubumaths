@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V280 · L184 · M80 · C68 · D52 · T40 · E103
+Derniers numéros : V280 · L186 · M80 · C68 · D52 · T40 · E103
 
 ## Écarts
 
@@ -614,3 +614,5 @@ Derniers numéros : V280 · L184 · M80 · C68 · D52 · T40 · E103
 - E103 · vérification à l'écran · séries (plein écran, lecture facilitée) · pendant une série en plein écran, on ne peut plus allumer ni éteindre la lecture facilitée : le calque .series-fullscreen (633f5f0fbc, 2026-12-09) couvre l'en-tête et son bouton « Lecture facilitée », et la série n'en offre aucun ; l'élève qui en a besoin doit quitter la série ; trouvé par la nuit du 2026-12-10 (lecture-facilitee-paquet9 #2898 #2900, Chrome, Firefox, Android, Safari, iPhone), lu sur la capture et le code ; correctif attendu : un bouton dans la série · preuve : à la main · à faire
 - ~~V280 · bug visible · correction (résultat attendu) · Carte de correction (fin de série, aperçu admin) : « Ta réponse : » d'une opération posée affiche le LaTeX brut au lieu de le rendre : « 217{,}3 » pour un résultat décimal (multiplication, addition), et « 2033\ \text{(nombre mal placé)} » pour un nombre mal placé (outil 119, #3838). La ligne expected-only de ExpectedResultView.svelte (l. 159-166) écrit studentAnswer en texte, alors que expected-result.ts (operationStudentLatex, neutralizeStudentLatex) le fabrique en LaTeX. Vu le 2026-12-10, chantier questions-operation-placer · preuve : à la main · à faire~~ · clos le 2026-12-10 (#3844 : la ligne `expected-only` porte `studentContext`, réponse rendue en formule en `math` ; tests `ExpectedResultView.svelte.test.ts` § V280 et `expected-result.test.ts` § V280)
 - L184 · bug latent · constructions · aucun effet visible dans la bibliothèque (contourné), mais perpendiculaire(P, d) @euclide avec P sur d trace sans erreur une droite sans direction : la voie part du symétrique de P, confondu avec P (Q′ = P). Attendu : la perpendiculaire en P, ou un refus clair. Relevé au lot 3 de constructions-bibliotheque (#3843), 2026-12-10 · preuve : à la main · à faire
+- L185 · bug latent · constructions · perpendiculaire(A, t) @equerre, quand t est une demi-droite d'origine A, échoue (« createTranslatedPoint: sourceId, vectorStartId, and vectorEndId must all be distinct »). Attendu : la perpendiculaire en A. Contourné au lot 4 de constructions-bibliotheque par deux points cachés de t, 2026-12-10 · preuve : à la main · à faire
+- L186 · bug latent · constructions · @vitesse(f) raccourcit à peine un arc tracé sans chorégraphie (≈ 3 s à vitesse 1 comme à 5) ni un report G3 (≈ 5 s) : durée minimale de computeSubStepTiming. Une figure de dizaines d'arcs dépasse 3 min (entrelacs du lot 4 de constructions-bibliotheque réduit à 4 rosaces), 2026-12-10 · preuve : à la main · à faire
