@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 1 ouverte._
+_Mis à jour le 2026-12-10, après #3847._
 
-- **État** : PR 1 codée, revues faites (`code-reviewer`, `security-auditor` : aucun bloquant, corrections faites), vue à l'écran en local (Mon travail, coche, compte « 1 / 6 »), PR ouverte.
-- **Prochaine action** : CI verte → merge (`pnpm pr:merger`) → `db:migrate` (migration `20261210150845`, additive ; 4 conditions remplies) ; puis PR 2 (une ligne qui cite un contenu donne l'accès et suit le « fait »), phase 0 d'abord.
-- **En attente de David** : ligne SANS échéance : A 14 jours après sa séance (appliqué, `NO_DEADLINE_KEEP_DAYS`, provisoire), B jusqu'à la séance suivante, C tant qu'elle n'est pas cochée.
-- **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
-- **Worktree / branche** : `ubumaths-wt-mon-travail` / `feat/mon-travail-cahier`.
+- **État** : **PR 1 mergée (#3847)**, migration `20261210150845` jouée en prod (`db:migrate`, vérifiée en lecture seule). **Pas en prod côté code** (`deploy:prod` sur demande de David seulement). PR 2 à 4 restent (§ 5).
+- **Prochaine action** : PR 2 (une ligne qui cite un contenu donne l'accès aux élèves de la classe et suit le « fait », ADR 0053 Q7) : phase 0 (comportements en français, question d'accès, lignes mixtes texte + contenu) AVANT tout code.
+- **En attente de David** : ligne SANS échéance non cochée : A quitte « Mon travail » 14 jours après sa séance (appliqué, `NO_DEADLINE_KEEP_DAYS` dans `src/lib/server/student-inbox.ts`, provisoire), B jusqu'à la séance suivante, C tant qu'elle n'est pas cochée. À trancher avant le `deploy:prod`.
+- **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde désormais les id (coches) : ne jamais revenir à DELETE + INSERT ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
+- **Worktree / branche** : aucun (worktree de la PR 1 retiré) ; la PR 2 aura `ubumaths-wt-mon-travail-acces`.
 - **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
 
 ## 1. Origine
