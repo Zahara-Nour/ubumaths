@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR (a) ouverte._
+_Mis à jour le 2026-12-10, après #3827._
 
-- **État** : PR (a) fonctions codée (moteur, boîte « Fonctions », exigence « fonction »), tests verts, vue à l'écran, revue faite et corrigée, PR ouverte · **Prochaine action** : merger au vert (`pnpm pr:merger`) ; puis (b) « demander un nombre » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; Blockly écrit « retourner » (pas « rendre ») · **Worktree / branche** : `ubumaths-wt-blockly-suites` / `feat/blockly-fonctions`.
+- **État** : (a) fonctions mergée (#3827), pas encore en prod (`deploy:prod` sur demande de David) · **Prochaine action** : (b) « demander un nombre », page libre seulement, par **rejeu** (Q4 A, § 2) : nouveau worktree `ubumaths-wt-blockly-suites-demander`, branche `feat/blockly-demander` ; puis (d) « Archiver », puis (c) chapitre de « Mon cours » · **En attente de David** : avis sur deux choix faits seul en (a) (§ 3) : exigence « fonction » = définir ET appeler ; libellé « retourner » (celui de Blockly) · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS ; le rejeu de (b) doit garder le même hasard (`alea`) · **Worktree / branche** : aucun.
 
 ## 1. Origine
 
