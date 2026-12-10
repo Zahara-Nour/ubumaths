@@ -11,7 +11,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/student/marketplace/trade/**'
   - 'src/routes/api/chat/**'
   - 'supabase/migrations/*_realtime_*.sql'
-verifie: 2026-12-08
+verifie: 2026-12-10
 ---
 
 # Temps réel (Supabase Realtime)
@@ -111,8 +111,10 @@ l'avancée des écuries, sans prénom ni réponse. Migration
 service_role, **toujours** `private: true` (`src/lib/server/grand-prix/announce.ts`) ; annonces :
 `rider_joined` (écurie, nom de course, nombre de cavaliers), `started` (lignes d'arrivée),
 `strides` (foulées d'une écurie), `finished` (vainqueur, classement, arrêt par le prof),
-`abandoned`. Une annonce perdue ne casse rien : la course est en base. Aucun client ne l'ouvre
-encore (chantier `course-chevaux`, PR 3).
+`abandoned`. Une annonce perdue ne casse rien : la course est en base. Deux écrans l'écoutent par
+`openRaceChannel` (`src/lib/grand-prix/race-channel.ts`, payloads validés par Zod) : le tableau du
+prof et la page du cavalier ; chacun relit l'état par l'API à la jonction et au retour au premier
+plan.
 
 ## Les stores
 
