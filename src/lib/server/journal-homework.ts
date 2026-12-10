@@ -149,15 +149,15 @@ export function resolveHomeworkItems(
 		const demandee = item.dueDate?.trim() || null;
 
 		// L'identifiant suit la ligne : c'est lui qui garde les coches.
-		const id = item.id ?? null;
+		const id = item.id ? { id: item.id } : {};
 
 		if (demandee === null) {
-			resolus.push({ id, content: item.content, dueDate: prochainCours });
+			resolus.push({ ...id, content: item.content, dueDate: prochainCours });
 			continue;
 		}
 
 		if (!calendar.hasSchedule) {
-			resolus.push({ id, content: item.content, dueDate: demandee });
+			resolus.push({ ...id, content: item.content, dueDate: demandee });
 			continue;
 		}
 
@@ -166,7 +166,7 @@ export function resolveHomeworkItems(
 			continue;
 		}
 
-		resolus.push({ id, content: item.content, dueDate: demandee });
+		resolus.push({ ...id, content: item.content, dueDate: demandee });
 	}
 
 	// Nothing is written when a deadline is refused — the caller turns this into
