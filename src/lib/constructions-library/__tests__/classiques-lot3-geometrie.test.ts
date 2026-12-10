@@ -150,10 +150,11 @@ describe('lot 3 : figures justes', () => {
 		}
 	});
 
-	it('somme de deux angles : EOK = EOF + GPH', () => {
+	it('somme de deux angles : XSK = EOF + GPH, XSY = EOF', () => {
 		const p = figure('Somme de deux angles au compas');
 		const sum = angleDeg(p('E'), p('O'), p('F')) + angleDeg(p('G'), p('P'), p('H'));
-		expectClose(angleDeg(p('E'), p('O'), p('K')), sum, 'EOK');
+		expectClose(angleDeg(p('X'), p('S'), p('U')), 0, 'U sur [SX)');
+		expectClose(angleDeg(p('X'), p('S'), p('K')), sum, 'XSK');
 		expectClose(sum, 75, 'EOF + GPH');
 	});
 

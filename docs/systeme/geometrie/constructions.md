@@ -520,6 +520,11 @@ direction=…) @mesure`) ou au compas (G3, `point(A, longueur=distance(B, C), di
   distance de P (angles sans rapporteur), ou `@equerre`. Une mesure lue sans rien placer (distance
   d'un point à une droite) montre la règle par `@instrument("regle", x=…, y=…, rotation=…)` :
   0 en (x, y), rotation = angle de la mesure en degrés, puis `@cacher("regle")`.
+  Aucun point sans nom ne flotte sur la figure finale (test de `classiques.test.ts`) : le mode
+  par défaut `@squelette` garde les charnières (croisements d'arcs, pied de l'équerre) ; on met
+  `+arcs` quand on garde la droite que l'arc explique, `@epure` quand la droite est masquée
+  ensuite. Deux reports d'angle de suite (`transporte`) : nommer par le script le point de la
+  direction (`U = cote(be, 1)`) évite des points auxiliaires A′′′′.
 
 _Vérifié le 2026-12-10._
 

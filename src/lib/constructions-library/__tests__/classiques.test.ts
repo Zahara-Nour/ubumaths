@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { ConstructionExecutor } from '#lib/constructions-v2/core/executor.ts';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
+import { isPointElement, isText } from '#lib/geometry-core/types/elements.ts';
 import { CLASSIC_CONSTRUCTIONS, LOT_1_CONSTRUCTIONS } from '../classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '../classiques-lot2.ts';
 import { LOT_3_CONSTRUCTIONS } from '../classiques-lot3.ts';
@@ -203,6 +204,7 @@ const EXPECTED: Record<string, ExpectedChoreography[]> = {
 		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' }
 	],
 	'7d839705-4140-41e0-8413-adbb40b1fe68': [
+		{ builtin: 'transporte', constraint: 'euclide', method: 'compas_report' },
 		{ builtin: 'transporte', constraint: 'euclide', method: 'compas_report' }
 	],
 	'9f41a264-08a5-4744-ba1c-9baea9c40d4b': [
@@ -331,6 +333,62 @@ function play(dsl: string): { exec: ConstructionExecutor; steps: number } {
 	return { exec, steps };
 }
 
+/**
+ * Points visibles sans nom qui flottent sur la figure finale. Un point sans nom (ni
+ * étiquette affichée, ni texte posé dessus comme `texte(_m, "M′")`) n'est admis que
+ * s'il est confondu avec un point nommé (pied de l'équerre sous H…), ou si c'est un
+ * croisement d'arcs posé sur un trait visible (médiatrice gardée avec `+arcs`).
+ */
+function floatingPoints(exec: ConstructionExecutor): string[] {
+	const fig = exec.figure;
+	const elements = fig.getAllElements();
+	const at = (id: string): { x: number; y: number } | null => {
+		const p = fig.getPosition(id);
+		return p ? { x: geoToNumber(p.x), y: geoToNumber(p.y) } : null;
+	};
+	const anchored = new Set(
+		elements.flatMap((el) => (isText(el) && el.visible && el.anchorId ? [el.anchorId] : []))
+	);
+	const named = elements.filter(
+		(el) => isPointElement(el) && el.visible && el.label && !el.labelHidden
+	);
+	// Traits visibles : deux points, et le domaine du paramètre (segment [0, 1], demi-droite [0, ∞)).
+	const strokes = elements.flatMap((el) => {
+		if (!el.visible) return [];
+		if (el.type === 'segment') return [{ a: at(el.startId), b: at(el.endId), min: 0, max: 1 }];
+		if (el.type === 'line')
+			return [{ a: at(el.point1Id), b: at(el.point2Id), min: -Infinity, max: Infinity }];
+		if (el.type === 'ray')
+			return [{ a: at(el.originId), b: at(el.throughId), min: 0, max: Infinity }];
+		return [];
+	});
+	const onStroke = (p: { x: number; y: number }) =>
+		strokes.some(({ a, b, min, max }) => {
+			if (!a || !b) return false;
+			const ux = b.x - a.x;
+			const uy = b.y - a.y;
+			const len = Math.hypot(ux, uy);
+			if (len < 1e-9) return false;
+			if (Math.abs(ux * (p.y - a.y) - uy * (p.x - a.x)) / len > 1e-6) return false;
+			const t = (ux * (p.x - a.x) + uy * (p.y - a.y)) / (len * len);
+			return t >= min - 1e-9 && t <= max + 1e-9;
+		});
+	return elements
+		.filter((el) => isPointElement(el) && el.visible)
+		.filter((el) => (!el.label || el.labelHidden) && !anchored.has(el.id))
+		.flatMap((el) => {
+			const p = at(el.id);
+			if (!p) return [];
+			const onNamed = named.some((n) => {
+				const q = at(n.id);
+				return q !== null && Math.hypot(q.x - p.x, q.y - p.y) < 1e-6;
+			});
+			// Croisement d'arcs gardé (`+arcs`) : admis seulement sur une droite tracée.
+			const keptCrossing = el.type === 'intersectionCC' && onStroke(p);
+			return onNamed || keptCrossing ? [] : [`(${p.x.toFixed(2)}, ${p.y.toFixed(2)})`];
+		});
+}
+
 /** Chorégraphies jouées : (builtin, contrainte, voie) de chaque instruction décorée. */
 function playedChoreographies(exec: ConstructionExecutor): ExpectedChoreography[] {
 	const played: ExpectedChoreography[] = [];
@@ -436,6 +494,14 @@ describe('CLASSIC_CONSTRUCTIONS — scripts', () => {
 			const played = playedChoreographies(exec);
 			// Liste ENTIÈRE, dans l'ordre : une seconde chorégraphie qui change de voie fait rougir.
 			expect(played).toEqual(expected);
+		}
+	);
+
+	it.each(CLASSIC_CONSTRUCTIONS.map((c) => [c.title, c] as const))(
+		'%s : aucun point sans nom ne flotte sur la figure finale',
+		(_title, c) => {
+			const { exec } = play(c.dsl);
+			expect(floatingPoints(exec)).toEqual([]);
 		}
 	);
 

@@ -60,12 +60,11 @@ segment(A, B)
 @pause(1000)
 @instruction("La médiatrice d’un segment passe par son milieu : le milieu de [AB] est le point où sa médiatrice coupe [AB].")
 @pause(2500)
-@instruction("1. Au compas, on trace la médiatrice de [AB]. 2. Elle coupe [AB] en son milieu I.")
+@instruction("1. Au compas, on trace deux arcs de centre A et deux arcs de centre B, de même écartement : ils se croisent en deux points. 2. À la règle, on trace la droite qui passe par ces deux points : c’est la médiatrice de [AB]. Elle coupe [AB] en son milieu I.")
 d = mediatrice(A, B) @euclide +arcs
 I = intersection(d, droite(A, B, visible=faux))
 @pause(1000)
-@instruction("3. On efface la médiatrice et on code les longueurs égales : AI = IB.")
-masque(d)
+@instruction("3. On code les longueurs égales : AI = IB.")
 marque_segment(A, I)
 marque_segment(I, B)
 @pause(2000)
@@ -206,7 +205,7 @@ C = point(A, longueur=7, direction=_e) @mesure
 segment(A, C, trait="tirets")
 @pause(1000)
 @instruction("2. Au compas, on trace la médiatrice de [AC] : elle est perpendiculaire à [AC] et le coupe en son milieu O.")
-d = mediatrice(A, C) @euclide +arcs
+d = mediatrice(A, C) @euclide @epure
 O = intersection(d, droite(A, C, visible=faux))
 @pause(1000)
 @instruction("3. BD = 4 cm, donc OB = OD = 2 cm : à la règle graduée, on place B et D sur la médiatrice, de part et d’autre de O.")
@@ -235,28 +234,39 @@ marque_segment(O, D, traits=2)
 const SUM_OF_ANGLES = `# Somme de deux angles au compas
 @instruction("On veut construire, au compas et sans rapporteur, un angle dont la mesure est la somme des mesures des angles EOF et GPH.")
 @pause(1000)
-O = point(-5, -3)
-E = point(1, -3)
-F = point(-0.9042, -0.1321)
+O = point(-8, 3)
+E = point(-5, 3)
+F = point(-5.5425, 4.7207)
 demidroite(O, E)
 demidroite(O, F)
 al = angle(E, O, F)
 @pause(500)
-P = point(2.5, 2)
-G = point(7, 2)
-H = point(5.5642, 4.5712)
+P = point(-8, -2.5)
+G = point(-5, -2.5)
+H = point(-5.7019, -0.5716)
 demidroite(P, G)
 demidroite(P, H)
 bt = angle(G, P, H)
 @pause(1000)
-@instruction("Idée : on reporte l’angle GPH juste à côté de l’angle EOF, sur le côté [OF), à l’extérieur de EOF.")
+@instruction("Idée : à partir d’une demi-droite [SX), on reporte l’angle EOF, puis l’angle GPH juste à côté, à l’extérieur du premier.")
 @pause(2500)
-@instruction("1. Pointe en P, on trace un arc qui coupe les côtés de l’angle GPH. 2. Même écartement, pointe en O, on trace un arc qui coupe [OF). 3. On reporte l’écartement entre les deux points du premier arc. 4. On trace la demi-droite [OK).")
-be = transporte(bt, O, F) @euclide +arcs
-K = cote(be, 2)
-demidroite(O, K)
+S = point(-1.5, -3)
+X = point(7, -3)
+demidroite(S, X)
 @pause(1000)
-@instruction("L’angle EOK mesure la somme des angles EOF et GPH : EOK = EOF + GPH.")
+@instruction("1. On reporte l’angle EOF au compas, à partir de [SX) : pointe en O, un arc coupe ses côtés ; même écartement, pointe en S, un arc coupe [SX) en U ; on reporte l’écartement entre les deux points du premier arc. On trace la demi-droite [SY).")
+be = transporte(al, S, X) @euclide +arcs
+U = cote(be, 1)
+Y = cote(be, 2)
+demidroite(S, Y)
+@pause(1000)
+@instruction("2. De même, on reporte l’angle GPH à partir de [SY), à l’extérieur de l’angle XSY. On trace la demi-droite [SK).")
+ga = transporte(bt, S, Y) @euclide +arcs
+Y = cote(ga, 1)
+K = cote(ga, 2)
+demidroite(S, K)
+@pause(1000)
+@instruction("L’angle XSK mesure la somme des angles EOF et GPH : XSK = EOF + GPH.")
 @pause(2000)
 `;
 
@@ -276,7 +286,7 @@ demidroite(O, J)
 texte(-0.6, 1.9, "60°")
 @pause(1000)
 @instruction("2. 30° : au compas, on trace la bissectrice de l’angle AOJ.")
-b = bissectrice(I, O, J) @euclide
+b = bissectrice(I, O, J) @euclide @epure
 masque(b)
 _k = rotation(I, centre=O, angle=30, visible=faux)
 demidroite(O, _k)
@@ -286,14 +296,14 @@ texte(2, -0.2, "30°")
 _z = point(-8, -3, visible=faux)
 segment(O, _z, trait="pointilles")
 L = point(O, longueur=3, direction=_z)
-m = mediatrice(I, L) @euclide
+m = mediatrice(I, L) @euclide @epure
 masque(m)
 M = rotation(I, centre=O, angle=90)
 demidroite(O, M)
 texte(-3.7, 2.2, "90°")
 @pause(1000)
 @instruction("4. 45° : au compas, on trace la bissectrice de l’angle droit AOM.")
-c = bissectrice(I, O, M) @euclide
+c = bissectrice(I, O, M) @euclide @epure
 masque(c)
 _n = rotation(I, centre=O, angle=45, visible=faux)
 demidroite(O, _n)
@@ -353,7 +363,7 @@ C = point(O, longueur=3, angle=20)
 segment(A, C, trait="tirets")
 @pause(1000)
 @instruction("2. Au compas, on trace la médiatrice de [AC] : elle passe par O et coupe le cercle en B et en D.")
-m = mediatrice(A, C) @euclide
+m = mediatrice(A, C) @euclide @epure
 B = intersection(m, c, 2)
 D = intersection(m, c, 1)
 masque(m)
@@ -382,13 +392,13 @@ J = point(3, 0)
 segment(I, J)
 @pause(1000)
 @instruction("2. Au compas, on trace la médiatrice de [IJ] : elle coupe le cercle en A, en haut.")
-m = mediatrice(I, J) @euclide
+m = mediatrice(I, J) @euclide @epure
 A = intersection(m, c, 1)
 masque(m)
 segment(O, A, trait="tirets")
 @pause(1000)
 @instruction("3. Au compas, on trace la médiatrice de [OI] : elle coupe [OI] en son milieu M.")
-n = mediatrice(O, I) @euclide
+n = mediatrice(O, I) @euclide @epure
 M = intersection(n, droite(I, J, visible=faux))
 masque(n)
 @pause(1000)
@@ -435,14 +445,14 @@ segment(C, A)
 @instruction("Les trois hauteurs d’un triangle se coupent en un même point : son orthocentre.")
 @pause(2500)
 @instruction("1. À l’équerre, on trace la hauteur issue de A : la perpendiculaire à (BC) qui passe par A.")
-h = perpendiculaire(A, B, C) @equerre
+h = perpendiculaire(A, B, C) @equerre @epure
 @pause(1000)
 @instruction("2. À l’équerre, on trace la hauteur issue de B : la perpendiculaire à (AC) qui passe par B. Les deux hauteurs se coupent en H.")
-k = perpendiculaire(B, A, C) @equerre
+k = perpendiculaire(B, A, C) @equerre @epure
 H = intersection(h, k)
 @pause(1000)
 @instruction("3. Vérification : la hauteur issue de C, perpendiculaire à (AB), passe elle aussi par H.")
-l = perpendiculaire(C, A, B) @equerre
+l = perpendiculaire(C, A, B) @equerre @epure
 @pause(1000)
 @instruction("On code les angles droits au pied de chaque hauteur.")
 _p = intersection(h, droite(B, C, visible=faux), visible=faux)
@@ -652,7 +662,7 @@ M = point(4, 0)
 @pause(3000)
 @instruction("1. On trace [OM] puis, au compas, sa médiatrice : elle coupe [OM] en son milieu I.")
 segment(O, M, trait="tirets")
-m = mediatrice(O, M) @euclide
+m = mediatrice(O, M) @euclide @epure
 I = intersection(m, droite(O, M, visible=faux))
 masque(m)
 @pause(1000)
@@ -794,13 +804,13 @@ G = point(F, longueur=distance(A, E), direction=_x) @euclide +arcs
 segment(G, B)
 @pause(1000)
 @instruction("4. À l’équerre et à la règle, on trace la parallèle à (GB) qui passe par F : elle coupe [AB] en N.")
-p = parallele(F, G, B) @equerre
+p = parallele(F, G, B) @equerre @epure
 N = intersection(p, droite(A, B, visible=faux))
 masque(p)
 segment(F, N, trait="tirets")
 @pause(1000)
 @instruction("5. De même, la parallèle à (GB) qui passe par E coupe [AB] en M.")
-q = parallele(E, G, B) @equerre
+q = parallele(E, G, B) @equerre @epure
 M = intersection(q, droite(A, B, visible=faux))
 masque(q)
 segment(E, M, trait="tirets")
@@ -836,7 +846,7 @@ F = point(A, longueur=5, direction=_x) @mesure
 segment(F, B)
 @pause(1000)
 @instruction("4. À l’équerre et à la règle, on trace la parallèle à (FB) qui passe par E : elle coupe [AB] en M.")
-p = parallele(E, F, B) @equerre
+p = parallele(E, F, B) @equerre @epure
 M = intersection(p, droite(A, B, visible=faux))
 masque(p)
 segment(E, M, trait="tirets")
@@ -863,7 +873,7 @@ C = point(O, longueur=2.5, direction=_y) @mesure
 segment(A, C)
 @pause(1000)
 @instruction("3. À l’équerre et à la règle, on trace la parallèle à (AC) qui passe par B : elle coupe la seconde demi-droite en D.")
-p = parallele(B, A, C) @equerre
+p = parallele(B, A, C) @equerre @epure
 D = intersection(p, droite(O, _y, visible=faux))
 masque(p)
 segment(B, D)
@@ -886,21 +896,21 @@ C = point(3, 0)
 segment(A, C, trait="tirets")
 @pause(1000)
 @instruction("2. Au compas, on trace la médiatrice de [AC] : elle coupe le cercle en B et en D.")
-m = mediatrice(A, C) @euclide
+m = mediatrice(A, C) @euclide @epure
 B = intersection(m, c, 2)
 D = intersection(m, c, 1)
 masque(m)
 segment(B, D, trait="tirets")
 @pause(1000)
 @instruction("3. Au compas, on trace la bissectrice de l’angle droit AOB : elle coupe le cercle en E et en G.")
-b = bissectrice(A, O, B) @euclide
+b = bissectrice(A, O, B) @euclide @epure
 E = intersection(b, c, 2)
 G = intersection(b, c, 1)
 masque(b)
 segment(E, G, trait="tirets")
 @pause(1000)
 @instruction("4. De même, la bissectrice de l’angle droit BOC coupe le cercle en F et en H.")
-b' = bissectrice(B, O, C) @euclide
+b' = bissectrice(B, O, C) @euclide @epure
 F = intersection(b', c, 2)
 H = intersection(b', c, 1)
 masque(b')
@@ -937,17 +947,17 @@ F = point(E, longueur=distance(O, A), direction=_r) @euclide
 polygone(A, C, E, couleur="bleu")
 @pause(1000)
 @instruction("3. Dodécagone : au compas, on trace la médiatrice de [AB]. Elle passe par O et coupe le cercle en G, entre A et B, et en J.")
-m = mediatrice(A, B) @euclide
+m = mediatrice(A, B) @euclide @epure
 G = intersection(m, c, 2)
 J = intersection(m, c, 1)
 masque(m)
 @pause(1000)
 @instruction("4. De même, la médiatrice de [BC] coupe le cercle en H et K, celle de [CD] en I et L.")
-n = mediatrice(B, C) @euclide
+n = mediatrice(B, C) @euclide @epure
 H = intersection(n, c, 2)
 K = intersection(n, c, 1)
 masque(n)
-q = mediatrice(C, D) @euclide
+q = mediatrice(C, D) @euclide @epure
 I = intersection(q, c, 2)
 L = intersection(q, c, 1)
 masque(q)
