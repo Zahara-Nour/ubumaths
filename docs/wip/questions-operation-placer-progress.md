@@ -55,3 +55,4 @@ migration ne fait que ranger et taguer).
   David ; migration `20261210123931_questions_operation_placer_rangement_tags.sql` générée,
   test d'intégration vert, rouge sans elle (4 échecs), `security-auditor` : non bloquant.
 - 2026-12-10 — #3841 mergée, `db:migrate` fait (seule migration en attente), 8 modèles rangés et tagués vérifiés en prod ; relecture demandée à David.
+- 2026-12-10 — V280 corrigé (#3844, mergée) : « Ta réponse » d'une opération posée rendue en formule ; à livrer par le prochain `deploy:prod`.
