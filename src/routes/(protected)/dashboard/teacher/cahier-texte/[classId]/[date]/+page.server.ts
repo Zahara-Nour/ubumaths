@@ -29,6 +29,7 @@ import {
 import { extractPointIds } from '#lib/resources/references.ts';
 import { TooManyAssessmentWorksheetsError } from '#lib/resources/assessment-subjects.ts';
 import {
+	getHomeworkCompletionCounts,
 	getHomeworkForEntry,
 	prepareHomeworkForEntry,
 	setHomeworkForEntry,
@@ -133,6 +134,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	}
 
 	const homework = entry ? await getHomeworkForEntry(locals.supabase, entry.id) : [];
+	// « 18 / 27 » à côté de chaque ligne enregistrée : un nombre, jamais un nom
+	// (ADR 0053). Illisible → la page s'ouvre sans les comptes.
+	const homeworkCounts = entry ? await getHomeworkCompletionCounts(locals.supabase, entry.id) : {};
 
 	// Programme travaillé — arbre du niveau de la classe. Un point archivé cité
 	// en pastille y reste : l'éditeur doit pouvoir nommer sa pastille (L2).
@@ -194,6 +198,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		entry,
 		entryDate: date,
 		homework,
+		homeworkCounts,
 		sessionDates,
 		hasSchedule,
 		curriculumTree,

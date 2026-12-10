@@ -1,0 +1,139 @@
+/**
+ * HomeworkItemCard — carte d'un travail du cahier dans « Mon travail »
+ * ====================================================================
+ *
+ * Comportements validés (docs/wip/mon-travail-progress.md § 5, PR 1) :
+ * 2. texte de la ligne, classe, « Cahier de texte », case « Fait » ;
+ * 3. cocher enregistre puis relit la liste ;
+ * 14. échec → « La coche n'a pas été enregistrée », la case revient.
+ */
+
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+import { page } from 'vitest/browser';
+import type { WorkItem } from '#lib/types/student-inbox.ts';
+
+// =============================================================================
+// MOCKS
+// =============================================================================
+
+const mocks = vi.hoisted(() => ({
+	invalidateAll: vi.fn(async () => {}),
+	toastError: vi.fn()
+}));
+
+vi.mock('$app/navigation', () => ({ invalidateAll: mocks.invalidateAll }));
+vi.mock('#lib/stores/toaster.svelte.ts', () => ({
+	toaster: { error: mocks.toastError, success: vi.fn() }
+}));
+
+import HomeworkItemCard from '../HomeworkItemCard.svelte';
+
+// =============================================================================
+// FIXTURES
+// =============================================================================
+
+function makeItem(overrides: Partial<WorkItem> = {}): WorkItem {
+	return {
+		source: 'homework',
+		itemId: 'da41e400-0000-4000-8000-00000000f001',
+		assignmentId: 'da41e400-0000-4000-8000-00000000f001',
+		title: 'Exercices 12 à 15',
+		content: 'Exercices 12 à 15 page 42',
+		classId: 'class-a',
+		className: '3e A',
+		via: 'class',
+		dueAt: '2026-12-14T23:59:59.999Z',
+		status: 'todo',
+		viewed: false,
+		doneAt: null,
+		href: '',
+		assignedAt: '2026-12-09T00:00:00.000Z',
+		...overrides
+	};
+}
+
+beforeEach(() => {
+	mocks.invalidateAll.mockClear();
+	mocks.toastError.mockClear();
+});
+
+afterEach(() => {
+	vi.unstubAllGlobals();
+});
+
+// =============================================================================
+// TESTS
+// =============================================================================
+
+describe('HomeworkItemCard', () => {
+	it('montre le texte, la classe, l’origine et une case « Fait » non cochée', async () => {
+		await render(HomeworkItemCard, { props: { item: makeItem() } });
+
+		await expect.element(page.getByText('Exercices 12 à 15 page 42')).toBeVisible();
+		await expect.element(page.getByText('3e A')).toBeVisible();
+		await expect.element(page.getByText('Cahier de texte')).toBeVisible();
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).not.toBeChecked();
+		await expect.element(page.getByText(/À rendre pour le lundi 14 décembre/)).toBeVisible();
+	});
+
+	it('une ligne sans échéance le dit', async () => {
+		await render(HomeworkItemCard, { props: { item: makeItem({ dueAt: null }) } });
+
+		await expect.element(page.getByText('Sans échéance')).toBeVisible();
+	});
+
+	it('cocher enregistre la coche puis relit la liste', async () => {
+		const fetchMock = vi.fn(async () => new Response(JSON.stringify({ done: true })));
+		vi.stubGlobal('fetch', fetchMock);
+		await render(HomeworkItemCard, { props: { item: makeItem() } });
+
+		await page.getByRole('checkbox', { name: 'Fait' }).click();
+
+		await vi.waitFor(() => expect(mocks.invalidateAll).toHaveBeenCalledTimes(1));
+		expect(fetchMock).toHaveBeenCalledWith(
+			'/api/student/journal-homework/done',
+			expect.objectContaining({
+				method: 'POST',
+				body: JSON.stringify({ homeworkId: makeItem().itemId, done: true })
+			})
+		);
+		expect(mocks.toastError).not.toHaveBeenCalled();
+	});
+
+	it('échec : message, et la case revient à son état', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('refus', { status: 500 }))
+		);
+		await render(HomeworkItemCard, { props: { item: makeItem() } });
+
+		const caseFait = page.getByRole('checkbox', { name: 'Fait' });
+		await caseFait.click();
+
+		await vi.waitFor(() =>
+			expect(mocks.toastError).toHaveBeenCalledWith('La coche n’a pas été enregistrée')
+		);
+		await expect.element(caseFait).not.toBeChecked();
+		expect(mocks.invalidateAll).not.toHaveBeenCalled();
+	});
+
+	it('réseau coupé : même message, case décochée rendue cochée', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => {
+				throw new TypeError('Failed to fetch');
+			})
+		);
+		await render(HomeworkItemCard, {
+			props: { item: makeItem({ status: 'done', doneAt: new Date().toISOString() }) }
+		});
+
+		const caseFait = page.getByRole('checkbox', { name: 'Fait' });
+		await expect.element(caseFait).toBeChecked();
+		await caseFait.click();
+
+		await vi.waitFor(() => expect(mocks.toastError).toHaveBeenCalledTimes(1));
+		await expect.element(caseFait).toBeChecked();
+	});
+});

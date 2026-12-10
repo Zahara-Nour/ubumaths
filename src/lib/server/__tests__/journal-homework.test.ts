@@ -28,7 +28,7 @@ const sansEmploiDuTemps: ClassSessionCalendar = {
 };
 
 function resolve_(
-	items: { content: string; dueDate: string | null }[],
+	items: { id?: string | null; content: string; dueDate: string | null }[],
 	calendar = avecEmploiDuTemps
 ) {
 	return resolveHomeworkItems(items, { entryDate: SESSION_DATE, calendar });
@@ -91,6 +91,21 @@ describe('resolveHomeworkItems — échéance absente', () => {
 
 		expect(rejected).toEqual([]);
 		expect(items[0].dueDate).toBeNull();
+	});
+});
+
+describe('resolveHomeworkItems — identifiant de ligne (ADR 0053)', () => {
+	it('garde l’identifiant d’une ligne enregistrée : ses coches restent', () => {
+		const id = 'da41e400-0000-4000-8000-00000000f001';
+		const { items } = resolve_([{ id, content: '<p>Exercice 12</p>', dueDate: null }]);
+
+		expect(items).toEqual([{ id, content: '<p>Exercice 12</p>', dueDate: PROCHAIN_COURS }]);
+	});
+
+	it('une ligne neuve part sans identifiant', () => {
+		const { items } = resolve_([{ id: null, content: '<p>Neuve</p>', dueDate: null }]);
+
+		expect(items[0]).not.toHaveProperty('id');
 	});
 });
 
