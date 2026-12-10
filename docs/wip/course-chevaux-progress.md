@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 1 (base) en cours._
+_Mis à jour le 2026-12-10, après #3830._
 
-- **État** : PR 1 (base) revue (`code-reviewer`, `security-auditor` : aucun bloquant) et corrigée, 21 tests d'intégration verts ; PR ouverte. · **Prochaine action** : merger au vert, puis `db:migrate` (additive, 4 conditions) ; ensuite PR 2 (serveur). · **En attente de David** : (a) une seule course ouverte par classe à la fois ? (b) courses jamais finies effacées 12 h après leur création ? · **Pièges en cours** : PR 2 doit apporter une fonction `service_role` seule pour les écritures concurrentes (foulée +1 atomique, réponse idempotente par `next_position`, un seul vainqueur `where status = 'running'`) ; annonces TOUJOURS en `private: true` (un canal public de même nom existe) ; Presence refusée sur le canal (extension `broadcast` seule) ; mono-professeur. · **Worktree / branche** : `../ubumaths-wt-course-chevaux`, `feat/course-chevaux`.
+- **État** : PR 1 (base) mergée (#3830) et migrée en prod (`20261210044659`). · **Prochaine action** : PR 2 (serveur) — phase 0 des comportements (lancer, rejoindre, répondre, arrivée, abandonner), puis migration : fonction service_role seule pour les réponses (foulée +1 atomique, idempotente par `next_position`, un seul vainqueur) + index unique « une course non finie par classe » ; nouveau worktree `ubumaths-wt-course-chevaux-serveur`. · **En attente de David** : rien. · **Pièges en cours** : annonces TOUJOURS en `private: true` (canal public de même nom) ; Presence refusée sur le canal ; mono-professeur dans les tests ; vérifications serveur (prof, membre actif, `team_index < team_count`, ligne figée au départ). · **Worktree / branche** : aucun (retiré après #3830).
 
 ## Ce qui est décidé
 
@@ -35,6 +35,11 @@ _Mis à jour le 2026-12-10, PR 1 (base) en cours._
   lectures à 26 élèves).
 - **B — effacement : chaque nuit**, des courses finies depuis plus de 2 h. Écarté : une heure après
   l'arrivée.
+- **C — une seule course ouverte par classe** (David, 2026-12-10) : « Lancer » sur une classe qui a
+  déjà une course non finie ramène à cette course ; « Abandonner cette course » l'efface tout de
+  suite. Tenu aussi par la base (index unique, migration de la PR 2).
+- **D — courses jamais finies effacées chaque nuit, créées depuis plus de 4 h** (David,
+  2026-12-10). Écarté : 12 h (une course abandonnée l'après-midi survivrait une nuit de plus).
 - **Découpage, une PR chacune** : (1) base : course, écuries, noms de course, droits, canal privé ;
   (2) serveur : lancer, rejoindre, répondre (correction serveur, trace, révisions), arrivée ;
   (3) écrans : bouton « Grand Prix » parmi les formes de série, tableau projeté, page de l'élève ;
@@ -62,3 +67,4 @@ Phase 0 (session `course-chevaux`), maquette complète publiée et validée, ADR
   témoins du geste d'émission, anon strictement `42501`, questions + modèle `NO ACTION`, canal public
   de même nom). Reporté en PR 2 : fonction atomique de réponse ; vérifications serveur (prof, membre
   actif, `team_index < team_count`, ligne d'arrivée figée au départ).
+- Mergée (#3830), migrée en prod le 2026-12-10 (seule migration en attente, vérifié).
