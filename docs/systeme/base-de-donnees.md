@@ -1053,7 +1053,8 @@ seule ligne** de cavalier (elle relie un élève à son nom de course) ; ni l'ad
 (clé composée `(race_id, teacher_id)`) pour que leurs policies ne relisent pas la course, sans
 quoi les policies se liraient en boucle. Tables éphémères : effacées chaque nuit par
 `purge_grand_prix_races()` (courses finies depuis plus de 2 h, jamais finies créées depuis plus de
-4 h ; étape 4 de `run_cleanup_all`, migration `20261210123758`, test
+4 h ; étape 4 de `run_cleanup_all`, migration `20261210123758` ; run noté `failed` si elle échoue,
+`20261210140238` ; test
 `grand-prix-effacement.test.ts`, [grand-prix.md](grand-prix.md#effacement-nocturne)), CASCADE
 depuis la course, l'élève, le prof ou la classe.
 
