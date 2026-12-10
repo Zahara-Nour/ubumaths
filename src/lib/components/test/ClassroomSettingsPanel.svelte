@@ -13,7 +13,8 @@
 		classroomSettings,
 		CORRECTION_SECONDS_MAX,
 		CORRECTION_SECONDS_MIN,
-		CORRECTION_SECONDS_STEP
+		CORRECTION_SECONDS_STEP,
+		VIEW_CHOICES
 	} from '#lib/stores/classroomSettings.svelte.ts';
 	import { unlockChime } from '#lib/utils/chime.ts';
 	import { Minus, Plus } from '@lucide/svelte';
@@ -85,6 +86,30 @@
 				</Button>
 			</div>
 		{/if}
+	</div>
+
+	<!-- Multivue : la même question avec d'autres nombres, une version par rangée -->
+	<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+		<span class="text-sm font-medium" id="classroom-views-label">Multivue</span>
+		<div class="flex items-center gap-1" role="group" aria-labelledby="classroom-views-label">
+			{#each VIEW_CHOICES as views (views)}
+				<Button
+					variant={settings.views === views ? 'default' : 'secondary'}
+					size="icon"
+					class="h-8 w-8"
+					aria-pressed={settings.views === views}
+					aria-label={views === 1 ? 'Une seule question' : `${views} versions côte à côte`}
+					onclick={() => classroomSettings.update({ views })}
+				>
+					{views}
+				</Button>
+			{/each}
+		</div>
+		<span class="text-xs text-muted-foreground">
+			{settings.views === 1
+				? 'une seule question'
+				: `${settings.views} versions (${settings.views === 2 ? 'A, B' : 'A, B, C'}), une par rangée`}
+		</span>
 	</div>
 
 	<MyCheckbox
