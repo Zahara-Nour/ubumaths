@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, à l'ouverture du chantier._
+_Mis à jour le 2026-12-10, état des lieux complété._
 
-- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux de départ écrit (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché.
-- **Prochaine action** : compléter l'état des lieux (§ 2, « À vérifier »), puis reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
+- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. Q1 reposée à David le 2026-12-10.
+- **Prochaine action** : reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
 - **En attente de David** : ses réponses à Q1–Q4.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
 - **Worktree / branche** : aucun (journal sur `main`, commits de doc directs).
@@ -28,7 +28,12 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - `/dashboard/student/devoirs` : devoirs partagés de Google Classroom, **coupés** (`GOOGLE_CLASSROOM_ENABLED`).
 - **Réflexion voisine** : `docs/wip/outils-organisation-idees.md` (2026-11-20, non validée), piste 1 « Ma semaine » (devoirs, contrôles à venir, cartes de révision dues), piste 2 « Préparer mon contrôle ».
 
-**À vérifier** : comment l'élève voit aujourd'hui les travaux à faire (page cahier de texte, accueil ?) ; échéances par type d'affectation ; ce que voit le prof (charge de la classe) ; ce que lit la boîte de l'accueil.
+**Complété le 2026-12-10 :**
+
+- **Travaux à faire, côté élève** : seulement sur la page cahier de texte (`/dashboard/student/cahier-texte`, `getUpcomingHomework` de `src/lib/server/journal.ts`), liste « à venir » sur 14 jours et pastille de la plus proche échéance sur la séance. **Rien sur l'accueil, rien dans « Mon travail ».** Pas de « fait / pas fait ».
+- **« Mon travail » a en fait sept sources**, pas cinq : s'ajoutent les carnets Python (`python_notebook`) et les fichiers Python (`python_file`). Échéance par source : contrôle `deadline` ; exercice `optional_deadline` ; fiche `closes_at` ; Python, Blocs et fichier Python `due_date` ; carnet Python aucune. « Fait » pour cinq sources ; carnet et fichier Python toujours « à faire ».
+- **Rangement** : en retard (gardé 30 jours), cette semaine (7 jours), plus tard, sans échéance, fait cette semaine. L'accueil (`InboxWidget`, `maxItems=5`) lit la même boîte que `/dashboard/student/work`.
+- **Côté prof** : aucune vue d'ensemble de ce qui est demandé à une classe (ni « charge de la semaine », ni ce que voit l'élève dans « Mon travail ») ; chaque affectation se suit depuis sa propre page, les travaux à faire depuis la séance du cahier de texte.
 
 ## 3. Questions pour David (posées le 2026-12-10, sans réponse)
 
