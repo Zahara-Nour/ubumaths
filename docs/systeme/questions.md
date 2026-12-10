@@ -2146,6 +2146,9 @@ d'une case choix (bon / coché à tort / oublié, à leur place dans l'énoncé)
 [resultat-attendu-progress](../archive/wip/resultat-attendu-progress.md). Pur et sans exception
 (R10). Rendu par `ExpectedResultView.svelte` ; la réponse de l'élève passe par
 `student-answer-safety.ts` dès qu'elle s'affiche chez un autre (copie lue par le prof).
+Réponse attendue seule (R8, R10, opération posée) : `studentContext` dit comment écrire la réponse
+de l'élève, `math` (LaTeX neutralisé, rendu en formule : `224{,}41`, `\text{(nombre mal placé)}` de
+l'outil 119) ou `text` (case graphique ou texte, écrite telle quelle) ; écart V280, 2026-12-10.
 
 Cadre de la solution (`colorLatex(…, boxed)` de `expected-result-markdown.ts`) : coins arrondis,
 couleur du statut. Il n'est pas dans le LaTeX : la solution est marquée `\class{cadre-mesure}`

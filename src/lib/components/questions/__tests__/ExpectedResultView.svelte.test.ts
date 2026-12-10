@@ -181,6 +181,68 @@ describe('attendu seul (R8, R10)', () => {
 	});
 });
 
+describe('V280 — réponse de l’élève en formule (opération posée)', () => {
+	/** Texte hors formules (le `textContent` d'un `math-span` est sa source LaTeX) */
+	const outside = (el: HTMLElement) => {
+		const copy = el.cloneNode(true) as HTMLElement;
+		copy.querySelectorAll('math-span, math-field').forEach((m) => m.remove());
+		return text(copy);
+	};
+	const only = (studentAnswer: string, studentContext: 'math' | 'text'): ExpectedResult => ({
+		status: 'incorrect',
+		lines: [
+			{
+				kind: 'expected-only',
+				index: 0,
+				context: 'math',
+				value: '224{,}41',
+				possible: false,
+				studentAnswer,
+				studentContext,
+				studentStatus: 'incorrect'
+			}
+		]
+	});
+
+	it('LaTeX de l’élève rendu en formule, jamais écrit brut', async () => {
+		const { container } = await show(only('224{,}41', 'math'));
+		const line = container.querySelector('[data-kind="expected-only"]') as HTMLElement;
+		expect(
+			formulas(line)
+				.split('\n')
+				.filter((f) => f.includes('224{,}41'))
+		).toHaveLength(2);
+		expect(outside(line)).not.toContain('{,}');
+	});
+
+	it('« nombre mal placé » rendu en formule, sans \\text visible', async () => {
+		const { container } = await show(only('2033\\ \\text{(nombre mal placé)}', 'math'));
+		const line = container.querySelector('[data-kind="expected-only"]') as HTMLElement;
+		expect(formulas(line)).toContain('nombre mal placé');
+		expect(outside(line)).not.toContain('\\text');
+	});
+
+	it('saisie hostile dans une opération : aucun lien, rien hors formule', async () => {
+		const operation = instance('Pose et calcule.\n\n```operation\ncalcul: 215,4 + 9,01\n```', [
+			{ expectedAnswer: '224,41', type: 'math', operation: true }
+		]);
+		const hostile = '[clic](https://evil.example) $x$ \\href{javascript:x}{1}@0;-2';
+		const { container } = await show(buildExpectedResult(operation, answer([hostile])));
+		const line = container.querySelector('[data-kind="expected-only"]') as HTMLElement;
+		expect(container.querySelector('a')).toBeNull();
+		expect(container.innerHTML).not.toContain('href=');
+		expect(outside(line)).not.toContain('evil.example');
+		expect(formulas(line)).toContain('nombre mal placé');
+	});
+
+	it('réponse en texte (case graphique) : toujours en texte', async () => {
+		const { container } = await show(only('3', 'text'));
+		const line = container.querySelector('[data-kind="expected-only"]') as HTMLElement;
+		expect(outside(line)).toContain('3');
+		expect(formulas(line)).not.toContain('{3}');
+	});
+});
+
 describe('sécurité — une valeur math est rendue comme formule', () => {
 	const HOSTILE = '[clic](https://evil.example)';
 
