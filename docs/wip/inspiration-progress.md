@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-10 : la course de chevaux (10) est livrée, chantier `co
 
 - **État** : 5 retenues ; 4, 5, 3 et 10 (Grand Prix de Phynances) livrées ; reste 2. 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
 - **Prochaine action** : la 2 (multivue). La 10 : chantier `course-chevaux` clos le 2026-12-10 (#3830, #3836, #3840, #3842), journal `docs/archive/course-chevaux-progress.md` (ADR 0051, 0052).
-- **En attente de David** : rien.
+- **En attente de David** : validation de la phase 0 de la multivue (section « Retenues », 2).
 - **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`)
 - **Worktree / branche** : aucun.
 
@@ -20,6 +20,19 @@ _Mis à jour le 2026-12-10 : la course de chevaux (10) est livrée, chantier `co
 - Chaque case porte une lettre A / B / C bien visible (pas de couleur seule : vidéoprojecteur, daltonisme).
 - Une question identique dans toutes les cases (carte de cours, question sans tirage) est montrée une seule fois, pleine largeur.
 - Grilles de fin (questions, corrections) en 2 ou 3 colonnes.
+
+**Phase 0 proposée le 2026-12-10 (en attente de David)** :
+
+- **Réglage** « Versions par question : 1 / 2 / 3 » dans le panneau de réglages (page d'attente et ⚙), **1 par défaut** (rien ne change), retenu dans le navigateur comme les autres réglages.
+- **Nominal** (exemple, 3 versions) : la diapositive montre trois cases côte à côte, **A** 3 × 7, **B** 4 × 8, **C** 6 × 9 ; grande lettre en tête de chaque case. Rangée 1 → A, rangée 2 → B… (au prof de le dire).
+- Les versions B et C : même modèle, autres nombres, tirées au lancement ; jamais identiques à A (même refus des doublons que dans une série).
+- **Limite** : carte de cours, question sans tirage, ou modèle qui ne peut pas donner des nombres différents → question montrée **une seule fois, pleine largeur, sans lettre** (= pour tout le monde).
+- Correction après chaque question : la correction est coupée de la même façon (A, B, C).
+- Minuteur, ±5 s, pause, son : inchangés (un seul minuteur pour toutes les cases).
+- **Fin** : grille des questions et grille des corrections = une ligne par question, ses versions A / B / C côte à côte.
+- « Mêmes nombres pour tous » (graine) : B et C aussi toujours les mêmes ; « Recommencer » : nouveaux tirages pour toutes les versions.
+- Changer le réglage pendant la série (⚙) : on reste sur la même question, les cases B/C apparaissent ou disparaissent.
+- Seulement la forme « En classe ».
 
 **3. Réglages du diaporama En classe**, tous en option, éteints par défaut :
 
