@@ -8,7 +8,7 @@
  * enregistrées par un faux annonceur (le canal lui-même est prouvé par la PR 1).
  *
  * Ce que le fichier prouve, en plus de `grand-prix-serveur.test.ts` :
- *   - les questions sont tirées par tours (60 au moins), réponses attendues
+ *   - les questions sont tirées par tours (MIN_RACE_QUESTIONS au moins), réponses attendues
  *     JAMAIS envoyées à l'élève avant sa réponse ;
  *   - une classe qui a déjà une course non finie y est renvoyée ;
  *   - le verdict est celui du SERVEUR ; une réponse fausse montre la correction ;
@@ -40,6 +40,7 @@ import {
 } from '#lib/server/grand-prix/race.ts';
 import type { RaceAnnouncer } from '#lib/server/grand-prix/announce.ts';
 import { MIN_RACE_QUESTIONS } from '#lib/grand-prix/rules.ts';
+import { toPublicQuestion } from '#lib/questions/public-question.ts';
 
 // ============================================================================
 // TYPES
@@ -99,6 +100,12 @@ async function storedInstance(raceId: string, position: number): Promise<Questio
 async function rightValues(raceId: string, position: number): Promise<string[]> {
 	const instance = await storedInstance(raceId, position);
 	return (instance.blanks ?? []).map((b) => b.expectedAnswer);
+}
+
+/** Version publique d'une question figée, au rang où le cavalier la reçoit */
+function toPublicQuestionOf(instance: QuestionInstance, position: number) {
+	const { seed: _seed, ...rest } = instance;
+	return toPublicQuestion(rest as QuestionInstance, { position, delaySeconds: 0 });
 }
 
 function forbiddenKeysIn(value: unknown): string[] {
@@ -317,6 +324,31 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 		expect(traces?.map((t) => t.success).sort()).toEqual([false, true]);
 	});
 
+	it('tours : au-delà des questions tirées, la course reprend au début de la liste', async () => {
+		const { data: race } = await service
+			.from('grand_prix_races')
+			.select('question_count')
+			.eq('id', raceId)
+			.single();
+		const n = race?.question_count ?? 0;
+		const avance = await service
+			.from('grand_prix_riders')
+			.update({ next_position: n })
+			.eq('race_id', raceId)
+			.eq('student_id', b.id)
+			.select('next_position');
+		expect(avance.data, 'décor : cavalier avancé').toEqual([{ next_position: n }]);
+
+		const etat = await readRiderState(actors(b), raceId);
+		const premiere = toPublicQuestionOf(await storedInstance(raceId, 0), n);
+		expect(etat.question).toEqual(premiere);
+		const r = await answerQuestion(actors(b), raceId, {
+			position: n,
+			values: await rightValues(raceId, 0)
+		});
+		expect(r).toMatchObject({ outcome: 'recorded', isCorrect: true });
+	});
+
 	it('arrivée : bilan du vainqueur, réponses refusées ensuite, bilan des autres', async () => {
 		let position = 2;
 		let fin = null;
@@ -341,7 +373,7 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 		);
 		expect(tard.status).toBe(409);
 		const bilanB = await readRiderState(actors(b), raceId);
-		expect(bilanB.summary).toMatchObject({ correctCount: 0, place: 2 });
+		expect(bilanB.summary).toMatchObject({ correctCount: 1, place: 2 });
 		expect(bilanB.question).toBeNull();
 	});
 
@@ -359,6 +391,6 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 			.select('*', { count: 'exact', head: true })
 			.eq('student_id', a.id)
 			.eq('place', 'grand_prix');
-		expect(traces).toBe(4);
+		expect(traces).toBe(4); // les 4 de A ; B en a 1 de plus, hors filtre
 	});
 });

@@ -33,7 +33,7 @@ import {
 	toPublicQuestion,
 	type PublicQuestion
 } from '#lib/questions/public-question.ts';
-import { gradeQuestion } from '#lib/questions/grading.ts';
+import { gradeQuestion, isKnownForSrs } from '#lib/questions/grading.ts';
 import { toOriginalChoiceValues } from '#lib/questions/choice-case.ts';
 import { isAnsweredAsChoice } from '#lib/questions/choice-from-errors.ts';
 import { toQuestionTemplate, type QuestionTemplateRow } from '#lib/types/question-template.ts';
@@ -41,7 +41,6 @@ import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
 import { detailOfCorrected } from '#lib/server/corrected-detail.ts';
 import { parseStoredSeries } from '#lib/server/series-lines.ts';
 import { recordSeriesReviews } from '#lib/server/srs/record-series-reviews.ts';
-import { isKnownForSrs } from '#lib/questions/grading.ts';
 import {
 	JOIN_CODE_ALPHABET,
 	JOIN_CODE_LENGTH,
@@ -180,7 +179,7 @@ interface FunctionResult {
 const UNAVAILABLE = 'Le Grand Prix est indisponible, réessayer dans un instant';
 const NO_QUESTION = "Cette série n'a pas de question à corriger";
 const CODE_ATTEMPTS = 8;
-/** Tours de série au plus (série d'une question : 60 tours) */
+/** Tours de série au plus (série d'une seule question : autant de tours que de questions) */
 const MAX_ROUNDS = MIN_RACE_QUESTIONS;
 
 // Functions
@@ -533,7 +532,8 @@ const JOIN_REFUSALS: Record<string, [number, string]> = {
 	teacher: [403, 'Le professeur ne monte pas en selle : la course est pour ses élèves'],
 	started: [409, 'La course est partie, tu courras la prochaine'],
 	finished: [409, 'Cette course est terminée'],
-	full: [409, `La course est complète (${MAX_SOLO_RIDERS} cavaliers)`]
+	full: [409, `La course est complète (${MAX_SOLO_RIDERS} cavaliers)`],
+	no_name: [409, 'La course est complète']
 };
 
 export async function joinRace(actors: RaceActors, code: string): Promise<JoinResult> {
@@ -666,7 +666,6 @@ export async function stopRace(
 /** Abandon : au lobby comme en course ; la course est effacée, les traces restent */
 export async function abandonRace(actors: RaceActors, raceId: string): Promise<void> {
 	await teacherRace(actors, raceId);
-	await actors.announce(raceId, 'abandoned', {});
 	const { data, error } = await actors.service
 		.from('grand_prix_races')
 		.delete()
@@ -678,6 +677,8 @@ export async function abandonRace(actors: RaceActors, raceId: string): Promise<v
 		throw new GrandPrixError(500, UNAVAILABLE);
 	}
 	if (!data || data.length === 0) throw new GrandPrixError(404, 'Course introuvable');
+	// Annoncée APRÈS l'effacement : une course restée en base n'est jamais dite abandonnée
+	await actors.announce(raceId, 'abandoned', {});
 }
 
 // ============================================================================

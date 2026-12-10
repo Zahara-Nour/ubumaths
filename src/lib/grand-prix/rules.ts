@@ -49,8 +49,8 @@ export const STRIDES_BY_LENGTH: Record<RaceFormat, Record<RaceLength, number>> =
 	solo: { short: 5, normal: 10, long: 15 }
 };
 
-/** Questions tirées au lancement : des tours de la série jusqu'à ce seuil */
-export const MIN_RACE_QUESTIONS = 60;
+/** Questions tirées au lancement : des tours de la série (autres nombres à chaque tour) jusqu'à ce seuil ; au-delà, la liste reprend au début */
+export const MIN_RACE_QUESTIONS = 120;
 /** Borne de la base (`grand_prix_races.question_count`) */
 export const MAX_RACE_QUESTIONS = 500;
 

@@ -35,6 +35,9 @@
 --      26 élèves qui répondent toutes les 10 s ne font pas file.
 --
 -- ── ROLLBACK (une transaction) ───────────────────────────────────────────────
+--   ⚠️ DESTRUCTIF après la mise en prod : il EFFACE les traces des réponses
+--   données en Grand Prix (skill_attempts au lieu `grand_prix`) et les courses
+--   individuelles en cours ; les révisions (FSRS) déjà comptées restent.
 --   begin;
 --   drop function if exists public.grand_prix_join(uuid, uuid, text[]);
 --   drop function if exists public.grand_prix_start(uuid, uuid);
