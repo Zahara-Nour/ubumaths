@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, après #3830._
 
-- **État** : PR 1 mergée (#3830, migrée en prod). Phase 0 de la PR 2 **validée** (section ci-dessous), course individuelle ajoutée (ADR 0051 § Complément). · **Prochaine action** : PR 2 (serveur) dans `ubumaths-wt-course-chevaux-serveur` : migration (forme de course, index « une course non finie par classe », fonctions service_role rejoindre / départ / réponse / arrêt), module serveur, routes API, tests. · **En attente de David** : rien. · **Pièges en cours** : annonces TOUJOURS en `private: true` ; Presence refusée sur le canal ; mono-professeur dans les tests ; vérifications serveur (prof, membre actif, ligne figée au départ). · **Worktree / branche** : `ubumaths-wt-course-chevaux-serveur` / `feat/course-chevaux-serveur`.
+- **État** : PR 2 (serveur) prête sur `feat/course-chevaux-serveur` : migration `20261210055258` (forme de course, une course non finie par classe, 4 fonctions service_role), module `src/lib/server/grand-prix/`, 7 routes `/api/grand-prix/**`, tests verts, revues faites. · **Prochaine action** : après le merge, `db:migrate` (additive) ; puis PR 3 (écrans) : bouton « Grand Prix » parmi les formes de série, tableau projeté, page de l'élève. · **En attente de David** : rien. · **Pièges en cours** : annonces TOUJOURS en `private: true` ; le tableau garde le MAX des foulées reçues (annonces dans le désordre) ; un 409 « Course terminée » sur le double envoi de la réponse gagnante est normal ; une course restée vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4). · **Worktree / branche** : `ubumaths-wt-course-chevaux-serveur` / `feat/course-chevaux-serveur`.
 
 ## Ce qui est décidé
 
@@ -105,3 +105,24 @@ Comportements validés (section ci-dessus) ; course individuelle ajoutée (8 au 
 aucun rang sur l'appareil pendant la course) ; ADR 0051 complétée. Question d'accès : personne ne
 gagne de lecture (fonctions service_role seules, index sans lecture, forme « Grand Prix » des
 séances lue comme les autres formes).
+
+### 2026-12-10 — PR 2 (serveur)
+
+- Migration `20261210055258` : `format` (`teams` / `solo`, 8 couloirs), index « une course non finie
+  par classe », instance figée des questions, lieu de trace `grand_prix` (écrit par le serveur seul),
+  fonctions `grand_prix_join`, `_start`, `_answer`, `_stop` réservées à service_role, chacune sous
+  verrou de la course (foulées sans perte, un seul vainqueur).
+- Module `src/lib/server/grand-prix/race.ts`, annonces `announce.ts` (REST Realtime, privé), règles
+  partagées `src/lib/grand-prix/rules.ts`, 7 routes. Tests : `grand-prix-serveur.test.ts` (15, rouges
+  sans la migration), `grand-prix-parcours.test.ts` (8, vrai modèle, vraie correction), unitaires.
+- **Écart avec ma phase 0, à signaler à David** : pas de `test_sessions` par cavalier. Depuis l'ADR
+  0038, seules les évaluations écrivent des séances ; les autres formes de série laissent une trace
+  par réponse (`skill_attempts`) et une révision. Le Grand Prix fait pareil (ADR 0052 point 2 :
+  « comme dans les autres formes ») : trace `grand_prix`, sans durée (aucune durée allouée, CHECK)
+  ni réponse tapée.
+- Revues : `security-auditor` sans finding bloquant ; `code-reviewer` : abandon annoncé APRÈS
+  l'effacement, test de bouclage des tours ajouté, 120 questions tirées au lancement (un cavalier
+  très rapide revoit les mêmes nombres au-delà), refus clair si plus aucun nom libre, rollback
+  signalé destructif (traces `grand_prix`). Notés : un élève retiré de la classe en pleine course
+  continue (membre vérifié à l'inscription, ADR 0052 point 3) ; correction montrée après une erreur
+  = réponse connue au tour suivant (accepté en phase 0).

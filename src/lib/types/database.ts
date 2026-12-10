@@ -5521,6 +5521,7 @@ export type Database = {
 			grand_prix_questions: {
 				Row: {
 					category_key: string;
+					instance: Json | null;
 					position: number;
 					race_id: string;
 					seed: number;
@@ -5529,6 +5530,7 @@ export type Database = {
 				ComputedFields: never;
 				Insert: {
 					category_key: string;
+					instance?: Json | null;
 					position: number;
 					race_id: string;
 					seed: number;
@@ -5536,6 +5538,7 @@ export type Database = {
 				};
 				Update: {
 					category_key?: string;
+					instance?: Json | null;
 					position?: number;
 					race_id?: string;
 					seed?: number;
@@ -5563,6 +5566,7 @@ export type Database = {
 					class_id: string;
 					created_at: string;
 					finished_at: string | null;
+					format: string;
 					id: string;
 					join_code: string;
 					question_count: number;
@@ -5581,6 +5585,7 @@ export type Database = {
 					class_id: string;
 					created_at?: string;
 					finished_at?: string | null;
+					format?: string;
 					id?: string;
 					join_code: string;
 					question_count: number;
@@ -5598,6 +5603,7 @@ export type Database = {
 					class_id?: string;
 					created_at?: string;
 					finished_at?: string | null;
+					format?: string;
 					id?: string;
 					join_code?: string;
 					question_count?: number;
@@ -17011,6 +17017,16 @@ export type Database = {
 				Returns: Json;
 			};
 			grade_ancestors: { Args: { p_grade: string }; Returns: string[] };
+			grand_prix_answer: {
+				Args: { p_correct: boolean; p_position: number; p_race_id: string; p_student_id: string };
+				Returns: Json;
+			};
+			grand_prix_join: {
+				Args: { p_names: string[]; p_race_id: string; p_student_id: string };
+				Returns: Json;
+			};
+			grand_prix_start: { Args: { p_race_id: string; p_teacher_id: string }; Returns: Json };
+			grand_prix_stop: { Args: { p_race_id: string; p_teacher_id: string }; Returns: Json };
 			grant_parental_consent: {
 				Args: { p_ip?: unknown; p_token: string; p_user_agent?: string };
 				Returns: Json;

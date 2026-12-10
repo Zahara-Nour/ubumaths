@@ -378,6 +378,7 @@ d'attente).
    écoulé → la durée allouée) **déclarées par la page** (`endReason`, `timeSpent`, envoyés même pour
    une question vide) ; fin absente (laissée par « Terminer », ancien onglet) → ni durée ni fin. Ni
    graine (D18), ni réponse ni verdict par case (dans `test_answers`). Copie en retard : aucune trace.
+   Le type commun `ServerTraceColumns` sert aussi au Grand Prix (lieu `grand_prix`, sans durée).
 
 `EvaluationResults` affiche la réponse telle quelle : rien n'est recalculé dans le navigateur.
 
