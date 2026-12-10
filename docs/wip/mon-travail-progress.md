@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, ADR 0053 écrit._
+_Mis à jour le 2026-12-10, comportements de la PR 1 validés._
 
-- **État** : phase 0 close : Q1 à Q7 tranchées (§ 4), **[ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)** écrit, `CONTEXT.md` à jour (travail à faire, Mon travail, affectation). Aucun code.
-- **Prochaine action** : PR 1, comportements écrits (§ 5, « PR 1 — comportements proposés ») ; après validation : worktree `ubumaths-wt-mon-travail`, tests rouges, code.
-- **En attente de David** : validation des comportements de la PR 1.
+- **État** : phase 0 close, [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md) écrit, découpage en 4 PR validé, **comportements de la PR 1 validés** (§ 5), accès de la PR 1 validés. Aucun code.
+- **Prochaine action** : PR 1. Créer le worktree `ubumaths-wt-mon-travail` (branche `feat/mon-travail-cahier`), copier ce journal, écrire les tests rouges (intégration RLS : séance non publiée du jour lisible, future non ; coche : la sienne seule ; compte du prof sans noms), puis migration (table de coches + policy + fonction de compte, question d'accès déjà tranchée), source « cahier de texte » de `getStudentWorkInbox`, carte avec case `MyCheckbox`, compte « 18 / 27 » dans la séance du prof, encadré « Travail à faire » de l'élève. Revue : `code-reviewer` + `security-auditor`.
+- **En attente de David** : rien.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
 - **Worktree / branche** : aucun (journal sur `main`, commits de doc directs).
 - **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
@@ -76,7 +76,7 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - **Séances futures → A** : un travail à faire n'apparaît qu'**à partir de la date de sa séance**, publiée ou non. Raison retenue : une séance préparée d'avance est un **brouillon** qui peut changer. Ce n'est pas « révéler un contrôle » : le masque des sujets d'évaluation (`20261209000829`) les cache déjà quelle que soit la date. Corriger le commentaire de la policy `20260910110000` en ce sens.
 - **Accès validés par David** : les élèves d'une classe (membres actifs) lisent les travaux à faire des séances **non publiées** de leur classe, **du jour ou passées**, pas le contenu de ces séances ; chaque élève lit et écrit **sa seule** coche ; le prof lit le **nombre** de coches d'une ligne, sans les noms ; personne d'autre (ni autre classe, ni lien de consultation, ni camarade).
 
-### PR 1 — comportements proposés (2026-12-10, à valider)
+### PR 1 — comportements validés par David (2026-12-10)
 
 Nominal :
 
@@ -84,7 +84,7 @@ Nominal :
 2. La carte montre le texte de la ligne (formules comprises, sans pastilles de programme, sujets cachés masqués), la classe, « Cahier de texte » comme origine, et une case « Fait ».
 3. L'élève coche « Fait » : la carte passe dans « Fait cette semaine » et y reste 7 jours. Il peut décocher : elle revient à sa place.
 4. Le prof voit, à côté de chaque ligne de la séance, « 18 / 27 » (élèves actifs de la classe qui ont coché), sans noms.
-5. La page cahier de texte de l'élève montre aussi, dans « À venir », les travaux des séances non publiées du jour ou passées.
+5. La page Cahier de texte de l'élève montre aussi, dans son encadré « Travail à faire », les travaux des séances non publiées du jour ou passées ; ceux-là s'affichent **sans lien** (la séance n'est pas lisible). « Mon travail » = la page `/dashboard/student/work` ET l'encadré de l'accueil (même liste, 5 premiers).
 6. Dans la PR 1, **toute** ligne se coche, même celle qui cite un contenu ; la PR 2 décidera du « fait » suivi des lignes qui citent (et des lignes mixtes, texte + contenu).
 
 Limites :
