@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR (a) en revue._
+_Mis à jour le 2026-12-10, PR (a) ouverte._
 
-- **État** : PR (a) fonctions codée (moteur, boîte « Fonctions », exigence « fonction »), tests verts, vue à l'écran ; revue `code-reviewer` (opus) en cours, PR pas encore ouverte · **Prochaine action** : corriger la revue, ouvrir la PR, merger au vert ; puis (b) « demander un nombre » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; Blockly écrit « retourner » (pas « rendre ») · **Worktree / branche** : `ubumaths-wt-blockly-suites` / `feat/blockly-fonctions`.
+- **État** : PR (a) fonctions codée (moteur, boîte « Fonctions », exigence « fonction »), tests verts, vue à l'écran, revue faite et corrigée, PR ouverte · **Prochaine action** : merger au vert (`pnpm pr:merger`) ; puis (b) « demander un nombre » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; Blockly écrit « retourner » (pas « rendre ») · **Worktree / branche** : `ubumaths-wt-blockly-suites` / `feat/blockly-fonctions`.
 
 ## 1. Origine
 
@@ -36,3 +36,4 @@ Suite du chantier `blockly-playground` (clos le 2026-12-09, journal `docs/archiv
 - **Exercices** : exigence `fonction` (définition ET appel actifs), case « Doit définir une fonction et s’en servir », phrase « Définis une fonction et sers-t’en. » ; `.default(false)` pour les exercices déjà en base (test d'intégration des routes mis à jour : la lecture rend `fonction: false`).
 - **Choix fait seul (à signaler à David)** : l'exigence demande une définition **et** un appel (« définir » seul laisserait passer une fonction jamais utilisée) ; libellés alignés sur Blockly : « si … retourner ».
 - **Vu à l'écran** (Chromium, serveur du worktree) : factorielles 1 à 6 par une fonction récursive, catégorie « Fonctions » ouverte, erreur « Il manque la valeur du paramètre « n » dans cet appel de « fact ». » avec le bloc surligné, case du formulaire du prof ; 0 erreur de console.
+- **Revue `code-reviewer` (opus)** : aucun bloquant. Corrigé, tests vus rouges avant : (1) la pile de JavaScript débordait avant 200 appels quand chaque appel imbrique une expression profonde (« programme illisible » au lieu de « trop d'appels », et serveur ≠ navigateur) → borne `IMBRICATION_EXECUTION_MAX = 1 000` sur les blocs en cours d'exécution ; (2) un bloc accroché sous une définition (état forgé) n'était pas vérifié → refusé. **Assumé** (écrit dans la doc) : l'exigence « fonction », comme « boucle » et « condition », accepte du code jamais exécuté.
