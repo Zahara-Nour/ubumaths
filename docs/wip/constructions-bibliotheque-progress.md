@@ -467,3 +467,12 @@ seraient en traits seuls (question pour le lot 4, pas maintenant).
    ses deux diagonales = 2 pages ; sinon 1 page par numéro.)
 3. Les 3 anciennes : dépubliées dans la même migration que la publication des pages qui les
    remplacent ?
+
+### Décisions (David, « je valide » les recos, 2026-12-10)
+
+- **Ordre** : lot 3 = les 26 du programme ; art, curiosités et rares = lot 4.
+- **Liste** : les 26, losange en 2 pages (un côté et une diagonale ; ses deux diagonales) → **27 pages**.
+- **Les 3 anciennes** : dépubliées dans la migration qui publie leurs remplaçantes (B9, G1, H1).
+- **Décisions du lot 2 prises seul** (§ 10, § 11) : gardées.
+- **Découpage** : une PR, trois migrations (arrivée en brouillon, publication, dépublication).
+- `probe-wt` : retiré.
