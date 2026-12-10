@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-10, après #3843 et `db:migrate`._
 
 - **État** : lots 1, 2 et 3 en prod, 65 constructions publiées sur chiph.re/constructions. Lot 3 (#3843) : migrations jouées ; vérifié en prod (lecture) : 65 publiées rangées, 3 anciennes dépubliées, Rotation au rang 400, scripts des 27 égaux à la source (md5).
-- **Prochaine action** : lot 4 (art, curiosités, rares : 20 pages, § 12) : phase 0 à poser à David avant tout code.
-- **En attente de David** : go pour le lot 4 ; relire s'il le veut les décisions prises seul (§ 13 : Rotation au rang 400, pentagone, hexagone et carré inscrit en 5e, niveaux hors programme actuel, √5 seul).
+- **Prochaine action** : lot 4 (art, curiosités, rares) : phase 0 posée (§ 14), coder après les réponses.
+- **En attente de David** : les 3 questions du § 14 ; relire s'il le veut les décisions prises seul (§ 13 : Rotation au rang 400, pentagone, hexagone et carré inscrit en 5e, niveaux hors programme actuel, √5 seul).
 - **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ (`@epure` efface aussi les points nommés) ; rosaces du lot 4 en traits seuls (pas de remplissage entre arcs) ; L184 au registre (`perpendiculaire @euclide` en un point de la droite) ; une seconde retouche demandera un autre suffixe de migration.
 - **Worktree / branche** : aucun.
 
@@ -514,3 +514,59 @@ Scripts écrits par `geometry-expert`, vus à l'écran et retouchés par la sess
 - **#3843 mergée le 2026-12-10** (CI verte, `pr:merger`). `migration list --linked` : nos 2 migrations
   seules en attente ; `db:migrate` joué. Vérifié en prod : 65 publiées et rangées, 0 ancienne publiée,
   Rotation au rang 400, md5 des 27 scripts égal à la base locale ; chiph.re/constructions liste 65 pages.
+
+## 14. Phase 0 du lot 4 — proposition (2026-12-10, à valider par David)
+
+### Liste : 20 numéros de l'inventaire, 21 pages proposées
+
+| Page (titre proposé)                              | Inv. | Niveau proposé       | Source du niveau                                   |
+| ------------------------------------------------- | ---- | -------------------- | -------------------------------------------------- |
+| Rosace à six pétales                              | I1   | 6e                   | inventaire (aucun texte du programme)              |
+| Ogive (arc en tiers-point)                        | I4   | 5e                   | `cycle-4/5-espace.md:115` (l'inventaire disait 4e) |
+| Rosace trilobée                                   | I3   | 5e                   | `cycle-4/5-espace.md:116` (idem)                   |
+| Triangle de Reuleaux                              | I2   | 5e                   | `cycle-4/5-espace.md:116` (idem)                   |
+| Entrelacs : pavage de rosaces hexagonales         | I7   | 5e                   | `cycle-4/5-espace.md:63` (rosaces et pavages)      |
+| Racine carrée d'une longueur (demi-cercle)        | G6   | Pour aller plus loin | hors programme                                     |
+| Spirale de Théodore (jusqu'à √17)                 | G5   | Pour aller plus loin | hors programme                                     |
+| Section dorée d'un segment, rectangle d'or        | G7   | Pour aller plus loin | hors programme                                     |
+| Spirale d'or                                      | I6   | Pour aller plus loin | hors programme                                     |
+| Spirale à quatre centres                          | I5   | Pour aller plus loin | hors programme                                     |
+| Ovale à quatre centres                            | I5   | Pour aller plus loin | hors programme                                     |
+| Heptagone approché de Dürer                       | H6   | Pour aller plus loin | hors programme                                     |
+| Pentagone dans un cercle (Ptolémée)               | J8   | Pour aller plus loin | hors programme                                     |
+| Droite d'Euler                                    | E9   | Pour aller plus loin | hors programme                                     |
+| Cercle des neuf points                            | E10  | Pour aller plus loin | hors programme                                     |
+| Reporter une longueur avec un compas qui se ferme | J1   | Pour aller plus loin | hors programme                                     |
+| Milieu d'un segment au compas seul                | J2   | Pour aller plus loin | hors programme                                     |
+| Point de Fermat et triangles de Napoléon          | J3   | Pour aller plus loin | hors programme                                     |
+| Tangentes communes à deux cercles                 | J4   | Pour aller plus loin | hors programme                                     |
+| Arc capable                                       | J5   | Pour aller plus loin | hors programme                                     |
+| Cercle d'Apollonius                               | J6   | Pour aller plus loin | hors programme                                     |
+
+« Pour aller plus loin » = niveau vide ; le filtre existe déjà (`library.ts`, `plus-loin`). Pages
+du programme : rangs intercalés parmi leur niveau ; les autres après le rang 470 (le plus grand
+aujourd'hui), du plus simple au plus complexe.
+
+### Moteur
+
+Aucun geste neuf attendu (tout est 🧩). Limite connue : le moteur remplit un polygone, pas une zone
+bordée d'arcs → rosaces, Reuleaux, ogive en traits seuls. Un geste qui manque en écrivant → s'arrêter
+et le dire.
+
+### Comportements
+
+- **Nominal** : 21 pages neuves sur `/constructions` ; les 5 du programme sous leur niveau, les 16
+  autres sous « Pour aller plus loin » ; chaque script se joue jusqu'au bout.
+- **Limite** : une construction retouchée par le prof n'est pas écrasée (garde des migrations).
+- **Erreur** : un script qui ne se joue plus fait rougir le test, pas la prod.
+- **Accès** : aucun changement (contenu seul).
+
+### Découpage
+
+Une PR, deux migrations (arrivée en brouillon, publication), comme le lot 3 ; rien à dépublier.
+
+### Questions
+
+1. La liste : garder, retirer, ajouter ? (I5 en 2 pages, spirale et ovale ; G7 et J3 en 1 page.)
+2. Rosaces, Reuleaux, ogive en traits seuls (reco), ou d'abord un geste de remplissage entre arcs ?
+3. Ogive, trilobe, Reuleaux et entrelacs en 5e (le programme les cite en 5e) plutôt qu'en 4e ?
