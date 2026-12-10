@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 du lot 3 validée (§ 12)._
+_Mis à jour le 2026-12-10, PR du lot 3 ouverte (§ 13)._
 
-- **État** : lots 1 et 2 en prod. Lot 3 validé : 27 pages du programme (§ 12), une PR, trois migrations (brouillon, publication, dépublication des 3 anciennes B9, G1, H1).
-- **Prochaine action** : scripts des 27 pages (`classiques-lot3.ts`) par `geometry-expert`, tests, migrations, vu à l'écran, revue, PR.
-- **En attente de David** : rien.
-- **Pièges en cours** : une seconde retouche demandera un autre suffixe de migration ; le `_` ne masque l'étiquette que d'un point ; un G3 caché sans `+arcs` ne laisse rien à l'écran ; lot 4 = art, curiosités, rares (rosaces en traits seuls, à reposer).
+- **État** : lots 1 et 2 en prod. Lot 3 (27 pages du programme) : PR ouverte, vue à l'écran, revue et audit sans bloquant.
+- **Prochaine action** : CI verte → merge ; `db:migrate` seulement après `deploy:prod`, ou tout de suite si le code en prod suffit (aucun geste neuf : la revue l'a vérifié) — `migration list --linked` d'abord ; puis compter en prod 27 publiées, 3 dépubliées, Rotation au rang 400.
+- **En attente de David** : relire s'il le veut les décisions prises seul (§ 13) ; lot 4 (art, curiosités, rares) : phase 0 à poser.
+- **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ sur les angles donnés (`@epure` efface aussi les points nommés) ; défaut `perpendiculaire(P, …) @euclide` avec P sur la droite à inscrire au registre ; une seconde retouche demandera un autre suffixe de migration.
 - **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot3`, `feat/constructions-lot3-programme`.
 
 ## 1. Origine
