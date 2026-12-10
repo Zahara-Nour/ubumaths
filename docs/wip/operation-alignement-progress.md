@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3829._
+_Mis à jour le 2026-12-10, relecture validée par David._
 
-- **État** : #3824 en prod (v0.140.0) ; 6 brouillons en prod, rangés et tagués (#3829, `db:migrate` fait, vérifié en base) · **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, « À revoir » + commentaire, postérieurs au 2026-12-10), corriger (instantané d'abord, § 7 de `couvrir-un-niveau.md`), puis `publier-lot.ts --dir scripts/questions/operation-bien-posee` en simulation, publication lancée par David · **En attente de David** : relecture dans `https://www.chiph.re/dev/modeles?titre=bien%20pos%C3%A9e` (les 6 modèles, et eux seuls) · **Pièges en cours** : homonymes CM1 / 6e voulus · **Worktree / branche** : aucun
+- **État** : 6 brouillons en prod, rangés et tagués (#3829) ; David : « je valide » (relecture, aucun verdict saisi en base) ; `publier-lot.ts` en simulation : 6 brouillons passent · **Prochaine action** : après la publication, vérifier `published` en base, puis clore le chantier (verser le durable dans `docs/systeme/`, archiver le journal) ; suite possible : lot `operation-placer` (outil 119) · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/operation-bien-posee --publier` (depuis le dépôt principal) · **Pièges en cours** : aucun · **Worktree / branche** : aucun
 
 ## But
 
@@ -149,3 +149,4 @@ nouvelle `sonde-operations.ts` ; remplacée par 124,75 + 8,3 (CM1 : 25,06 + 7,3 
 - 2026-12-10 — #3826 mergée (PR 2, fichiers du lot).
 - 2026-12-10 — v0.140.0 en prod (#3824) ; brouillons créés en prod (David) ; migration de rangement générée.
 - 2026-12-10 — #3829 mergée (rangement), `db:migrate` fait, 6 modèles rangés et tagués en prod ; relecture demandée à David.
+- 2026-12-10 — David valide la relecture ; publication en simulation verte, à lancer par David.
