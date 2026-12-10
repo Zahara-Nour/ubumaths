@@ -180,7 +180,7 @@ A = point(4, -2)
 demidroite(O, A)
 @pause(1000)
 @instruction("1. On place le centre du rapporteur sur O et le 0 sur [OA). 2. On marque un repère en face de la graduation 50. 3. À la règle, on trace la demi-droite qui part de O et passe par ce repère.")
-d = demidroite(O, A, angle=50) @mesure
+d = demidroite(O, A, angle=50) @mesure @epure
 @pause(1000)
 @instruction("4. On nomme B un point de cette demi-droite et on code l’angle.")
 B = rotation(A, centre=O, angle=50)
@@ -196,8 +196,8 @@ $dsl$,
 @instruction("On veut construire un triangle ABC tel que AB = 6 cm, AC = 5 cm et BC = 4 cm.")
 @pause(1000)
 @instruction("1. On trace le côté [AB] de 6 cm à la règle graduée.")
-A = point(-3, -0.5)
-_e = point(6, -0.5, visible=faux)
+A = point(-3, 0)
+_e = point(6, 0, visible=faux)
 B = point(A, longueur=6, direction=_e) @mesure
 segment(A, B)
 @pause(1000)
@@ -288,7 +288,7 @@ B = point(A, longueur=6, direction=_e) @mesure
 segment(A, B)
 @pause(1000)
 @instruction("2. Au rapporteur, on trace la demi-droite d’origine A qui fait un angle de 40° avec [AB).")
-r = demidroite(A, B, angle=40) @mesure
+d = demidroite(A, B, angle=40) @mesure @epure
 @pause(1000)
 @instruction("3. Sur cette demi-droite, à la règle graduée, on place C à 4 cm de A.")
 _r = rotation(B, centre=A, angle=40, visible=faux)
@@ -297,7 +297,7 @@ C = point(A, longueur=4, direction=_r) @mesure
 @instruction("4. On trace [AC] et [BC], puis on efface ce qui dépasse.")
 segment(A, C)
 segment(B, C)
-masque(r)
+masque(d)
 angle(B, A, C)
 @pause(1000)
 @instruction("Le triangle ABC a bien AB = 6 cm, AC = 4 cm et un angle de 40° en A.")
@@ -316,17 +316,17 @@ B = point(A, longueur=6, direction=_e) @mesure
 segment(A, B)
 @pause(1000)
 @instruction("2. Au rapporteur, centre en A, on trace la demi-droite qui fait un angle de 50° avec [AB).")
-r1 = demidroite(A, B, angle=50) @mesure
+d = demidroite(A, B, angle=50) @mesure @epure
 @pause(1000)
 @instruction("3. Au rapporteur, centre en B, on trace la demi-droite qui fait un angle de 35° avec [BA), du même côté.")
-r2 = demidroite(B, A, angle=-35) @mesure
+d' = demidroite(B, A, angle=-35) @mesure @epure
 @pause(1000)
 @instruction("4. Les deux demi-droites se coupent en C. On trace [AC] et [BC], puis on efface ce qui dépasse.")
-C = intersection(r1, r2)
+C = intersection(d, d')
 segment(A, C)
 segment(B, C)
-masque(r1)
-masque(r2)
+masque(d)
+masque(d')
 angle(B, A, C)
 angle(C, B, A, marque="arcs2")
 @pause(1000)
@@ -347,27 +347,27 @@ c = cercle(O, rayon=3) @mesure
 A = point(3, 0.5)
 @pause(1000)
 @instruction("2. Au rapporteur, centre en O, 0 sur [OA), on trace la demi-droite qui fait 72° avec [OA) : elle coupe le cercle en B.")
-r1 = demidroite(O, A, angle=72) @mesure
+d = demidroite(O, A, angle=72) @mesure @epure
 B = rotation(A, centre=O, angle=72)
+masque(d)
 @pause(1000)
-@instruction("3. On recommence à partir de [OB), puis de [OC), puis de [OD).")
-r2 = demidroite(O, B, angle=72) @mesure
+@instruction("3. On recommence à partir de [OB), puis de [OC), puis de [OD) : on obtient C, D et E.")
+d = demidroite(O, B, angle=72) @mesure @epure
 C = rotation(B, centre=O, angle=72)
-r3 = demidroite(O, C, angle=72) @mesure
+masque(d)
+d = demidroite(O, C, angle=72) @mesure @epure
 D = rotation(C, centre=O, angle=72)
-r4 = demidroite(O, D, angle=72) @mesure
+masque(d)
+d = demidroite(O, D, angle=72) @mesure @epure
 E = rotation(D, centre=O, angle=72)
+masque(d)
 @pause(1000)
-@instruction("4. On trace les côtés du pentagone, puis on efface les demi-droites.")
+@instruction("4. On trace les côtés du pentagone.")
 segment(A, B)
 segment(B, C)
 segment(C, D)
 segment(D, E)
 segment(E, A)
-masque(r1)
-masque(r2)
-masque(r3)
-masque(r4)
 @pause(1000)
 @instruction("Les cinq côtés ont la même longueur : ABCDE est un pentagone régulier.")
 marque_segment(A, B)
@@ -390,7 +390,7 @@ M = point(3.5, -1)
 @pause(2500)
 @instruction("1. On trace [OM]. 2. Au rapporteur, centre en O, 0 sur [OM), on trace la demi-droite qui fait 60° avec [OM).")
 segment(O, M, trait="tirets")
-r = demidroite(O, M, angle=60) @mesure
+d = demidroite(O, M, angle=60) @mesure @epure
 @pause(1000)
 @instruction("3. On prend au compas l’écartement OM et, pointe en O, on trace un arc qui coupe cette demi-droite : c’est M′.")
 _r = rotation(M, centre=O, angle=60, visible=faux)

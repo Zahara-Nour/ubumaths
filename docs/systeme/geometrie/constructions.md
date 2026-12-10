@@ -131,11 +131,12 @@ _Vérifié le 2026-12-08._
 ### Visibilité finale (`visibility.ts:51-97`)
 
 Chaque chorégraphie classe ce qu'elle crée (`ChoreographyProduced`, `types.ts:138`) :
-`principal`, `charnieres`, `traces` (+ `traceTags`), `hiddenSupport`.
+`principal`, `charnieres`, `traces` (+ `traceTags`), `hiddenSupport`, et `principalHidden` (principal
+déclaré caché par le script et que la chorégraphie ne montre pas : il reste masqué, seul G3 s'en sert).
 
 | Élément produit       | `@epure`                               | `@squelette` | `@complet`                       |
 | --------------------- | -------------------------------------- | ------------ | -------------------------------- |
-| principal             | visible                                | visible      | visible                          |
+| principal             | visible (masqué si `principalHidden`)  | idem         | idem                             |
 | charnières            | masquées                               | visibles     | visibles                         |
 | traces étiquetées     | masquées                               | masquées     | visibles, pointillé, opacité 0,4 |
 | traces sans étiquette | masquées                               | masquées     | visibles, pointillé, opacité 0,4 |
@@ -196,31 +197,31 @@ nomme (pied F de l'équerre, croisements des médiatrices) : sans étiquette.
 Nombres vérifiés par `core/__tests__/choreographies-integration.test.ts` (« int. ») et
 `transporte-choreography.test.ts`.
 
-| Builtin                | Contrainte | Voie (\* = défaut)          | Sous-étapes | Séquence                                                                                                                                          | Étiquettes de traces                             | État                                                                                                     |
-| ---------------------- | ---------- | --------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `mediatrice`           | `@euclide` | `arcs_egaux`\* (r = 0,7·AB) | 6           | CD ×4 (petits arcs), PF (I₁, I₂), RT                                                                                                              | `arc`                                            | livrée (int. :141)                                                                                       |
-| `mediatrice`           | `@euclide` | `cercles_rayon_ab` (r = AB) | 6           | idem                                                                                                                                              | `arc`                                            | livrée (int. :225)                                                                                       |
-| `bissectrice`          | `@euclide` | `arcs_egaux`\*              | 7           | CD ×2 en V, PF (A′, B′), CD ×2, PF (P), RT                                                                                                        | `arc`, `auxiliary-point`                         | livrée ; accepte `bissectrice(α)` (int. :1457)                                                           |
-| `bissectrice`          | `@euclide` | `arc_milieu`                | 5           | CD ×2, PF (A′, B′), PF (M), RT                                                                                                                    | `arc`, `auxiliary-point`                         | livrée (int. :339)                                                                                       |
-| `parallele`            | `@euclide` | `parallelogramme`\* (I.31)  | 6           | CM \|AB\|, CD en P, CM \|PA\|, CD en B, PF (Q), RT                                                                                                | `arc`                                            | livrée (int. :382)                                                                                       |
-| `parallele`            | `@euclide` | `double_perpendiculaire`    | 16          | perpendiculaire `rayon_libre` (7), LF (e), CD ×2 en P, PF (C\*, D\*), CM (ouverture plus grande), CD ×2, PF (R), RT                               | `arc`, `auxiliary-point`                         | **livrée, par `ctx.sub`** (int. :916) ; `P ∈ (AB)` → erreur citant la méthode                            |
-| `parallele`            | `@equerre` | `pose_equerre`\*            | 6           | pose équerre, pose règle-glissière, glissement, RT, échange équerre → règle, RT                                                                   | `segment-trace`, `marker`                        | livrée (int. :713)                                                                                       |
-| `parallele`            | `@equerre` | `double_perpendiculaire`    | 10          | perpendiculaire `pose_equerre` (5), LF (e), pose équerre sur e (angle droit en P), RT, échange → règle, RT ; carré en P dans le coin de l'équerre | `segment-trace`, `marker`, `auxiliary-point`     | **livrée, par `ctx.sub`** (int. :1009) ; `P ∈ (AB)` → erreur citant la méthode                           |
-| `perpendiculaire`      | `@euclide` | `rayon_libre`\*             | 7           | CD ×2 en P, PF (A\*, B\*), CD ×2, PF (Q), RT                                                                                                      | `arc`, `auxiliary-point`                         | livrée (int. :583)                                                                                       |
-| `perpendiculaire`      | `@euclide` | `arcs_egaux`                | 7           | CM \|PA\|, CD, PF (B′), CD ×2, PF (Q), RT                                                                                                         | idem                                             | livrée (int. :627)                                                                                       |
-| `perpendiculaire`      | `@equerre` | `pose_equerre`\*            | 5           | pose équerre, glissement jusqu'au pied F, RT, échange → règle, RT                                                                                 | `segment-trace`                                  | livrée (int. :672)                                                                                       |
-| `cercle_circonscrit`   | `@euclide` | `mediatrices`\*             | 17          | médiatrice(A,B) (6), LF, médiatrice(B,C) (6), LF, PF (O), CM \|OA\|, CD (cercle)                                                                  | reprises des médiatrices                         | **livrée, par `ctx.sub`** (int. :453)                                                                    |
-| `transporte`           | `@euclide` | `compas_report`\* (I.23)    | 7           | CD ×2, PF (A′, B′, A″), CM \|A′B′\|, CD, PF (B″), RT                                                                                              | `arc`                                            | livrée, 4 modes de direction (`transporte-choreography.test.ts`)                                         |
-| `bissectrice`          | `@mesure`  | `rapporteur`\*              | 4           | IM rapporteur (centre en V, 0 sur [VA)), IM crayon en face de la moitié (rapporteur en second), PF (P), RT                                        | `marker` (deux angles égaux)                     | livrée (`bissectrice-mesure.test.ts`) ; côtés confondus → erreur                                         |
-| `milieu`               | `@mesure`  | `regle_graduee`\*           | 3           | IM règle (0 sur l'extrémité de gauche), IM crayon à la graduation (règle en second), PF (I)                                                       | `marker` (codage AI = IB)                        | livrée (`milieu-mesure.test.ts`) ; > 15 cm ou confondus → erreur                                         |
-| `triangle_equilateral` | `@euclide` | `deux_arcs`\* (I.1)         | 7 (6)       | CM \|AB\|, CD en A (arc de rayon AB vers C), CD en B (même écartement), PF (C), RT [AB] — sauté s'il est déjà tracé —, RT [AC], RT [BC]           | `arc`                                            | livrée (`triangle-equilateral-euclide.test.ts`, D27, 2026-12-05)                                         |
-| `mediatrice`           | `@mesure`  | `regle_equerre`\*           | 7 (4)       | IM règle, IM crayon à la graduation, PF (I) — sautés si le milieu est déjà construit —, pose équerre (coin sur I), RT, échange → règle, RT        | `segment-trace`, `marker` (AI = IB, angle droit) | livrée (`mediatrice-mesure.test.ts`) ; > 15 cm ou confondus → erreur                                     |
-| `segment`              | `@mesure`  | `regle_graduee`\*           | 4           | IM règle (0 sur A, le long de la direction), IM crayon à la graduation L (règle en second), PF (extrémité), RT                                    | —                                                | G1 (`regle-graduee-longueur.test.ts`) ; forme `longueur=` seule ; > 15 cm ou nulle → erreur              |
-| `point`                | `@mesure`  | `regle_graduee`\*           | 3           | idem sans le trait : IM règle, IM crayon, PF (le point)                                                                                           | —                                                | G1, report d'une distance (symétrique à l'équerre) ; forme `longueur=` seule                             |
-| `point`                | `@euclide` | `report_compas`\* (I.3)     | 3           | CM \|BC\| (pointe en B, mine en C), CD en A (arc de 30° centré sur le point), PF (le point)                                                       | `arc`                                            | G3 (`report-compas.test.ts`) ; forme `longueur=distance(B, C)` seule ; B ou C = A admis ; B = C → erreur |
-| `cercle`               | `@mesure`  | `compas_regle`\*            | 3           | IM règle (à part, horizontale, 1 sous le cercle, 0 à r centrés sous O), CM sur la règle (pointe sur 0, mine sur r ; règle en second), CD en O     | —                                                | G2 (`compas-sur-regle.test.ts`) ; `rayon=` fixé seul ; > 15 cm → erreur                                  |
-| `arc`                  | `@mesure`  | `compas_regle`\*            | 3           | idem, CD de l'angle de début à l'angle de fin                                                                                                     | —                                                | G2 ; `arc(O, rayon=r, debut=…, fin=…)` à rayon et angles fixés                                           |
-| `demidroite`           | `@mesure`  | `rapporteur`\*              | 4           | IM rapporteur (centre en O, 0 sur [OA), retourné si angle < 0), IM crayon en face de la graduation, PF (repère P), RT depuis O                    | —                                                | G4 (`rapporteur-angle.test.ts`) ; forme `angle=` seule ; 0° ou \|angle\| > 180° → erreur                 |
+| Builtin                | Contrainte | Voie (\* = défaut)          | Sous-étapes | Séquence                                                                                                                                               | Étiquettes de traces                             | État                                                                                                     |
+| ---------------------- | ---------- | --------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `mediatrice`           | `@euclide` | `arcs_egaux`\* (r = 0,7·AB) | 6           | CD ×4 (petits arcs), PF (I₁, I₂), RT                                                                                                                   | `arc`                                            | livrée (int. :141)                                                                                       |
+| `mediatrice`           | `@euclide` | `cercles_rayon_ab` (r = AB) | 6           | idem                                                                                                                                                   | `arc`                                            | livrée (int. :225)                                                                                       |
+| `bissectrice`          | `@euclide` | `arcs_egaux`\*              | 7           | CD ×2 en V, PF (A′, B′), CD ×2, PF (P), RT                                                                                                             | `arc`, `auxiliary-point`                         | livrée ; accepte `bissectrice(α)` (int. :1457)                                                           |
+| `bissectrice`          | `@euclide` | `arc_milieu`                | 5           | CD ×2, PF (A′, B′), PF (M), RT                                                                                                                         | `arc`, `auxiliary-point`                         | livrée (int. :339)                                                                                       |
+| `parallele`            | `@euclide` | `parallelogramme`\* (I.31)  | 6           | CM \|AB\|, CD en P, CM \|PA\|, CD en B, PF (Q), RT                                                                                                     | `arc`                                            | livrée (int. :382)                                                                                       |
+| `parallele`            | `@euclide` | `double_perpendiculaire`    | 16          | perpendiculaire `rayon_libre` (7), LF (e), CD ×2 en P, PF (C\*, D\*), CM (ouverture plus grande), CD ×2, PF (R), RT                                    | `arc`, `auxiliary-point`                         | **livrée, par `ctx.sub`** (int. :916) ; `P ∈ (AB)` → erreur citant la méthode                            |
+| `parallele`            | `@equerre` | `pose_equerre`\*            | 6           | pose équerre, pose règle-glissière, glissement, RT, échange équerre → règle, RT                                                                        | `segment-trace`, `marker`                        | livrée (int. :713)                                                                                       |
+| `parallele`            | `@equerre` | `double_perpendiculaire`    | 10          | perpendiculaire `pose_equerre` (5), LF (e), pose équerre sur e (angle droit en P), RT, échange → règle, RT ; carré en P dans le coin de l'équerre      | `segment-trace`, `marker`, `auxiliary-point`     | **livrée, par `ctx.sub`** (int. :1009) ; `P ∈ (AB)` → erreur citant la méthode                           |
+| `perpendiculaire`      | `@euclide` | `rayon_libre`\*             | 7           | CD ×2 en P, PF (A\*, B\*), CD ×2, PF (Q), RT                                                                                                           | `arc`, `auxiliary-point`                         | livrée (int. :583)                                                                                       |
+| `perpendiculaire`      | `@euclide` | `arcs_egaux`                | 7           | CM \|PA\|, CD, PF (B′), CD ×2, PF (Q), RT                                                                                                              | idem                                             | livrée (int. :627)                                                                                       |
+| `perpendiculaire`      | `@equerre` | `pose_equerre`\*            | 5           | pose équerre, glissement jusqu'au pied F, RT, échange → règle, RT                                                                                      | `segment-trace`                                  | livrée (int. :672)                                                                                       |
+| `cercle_circonscrit`   | `@euclide` | `mediatrices`\*             | 17          | médiatrice(A,B) (6), LF, médiatrice(B,C) (6), LF, PF (O), CM \|OA\|, CD (cercle)                                                                       | reprises des médiatrices                         | **livrée, par `ctx.sub`** (int. :453)                                                                    |
+| `transporte`           | `@euclide` | `compas_report`\* (I.23)    | 7           | CD ×2, PF (A′, B′, A″), CM \|A′B′\|, CD, PF (B″), RT                                                                                                   | `arc`                                            | livrée, 4 modes de direction (`transporte-choreography.test.ts`)                                         |
+| `bissectrice`          | `@mesure`  | `rapporteur`\*              | 4           | IM rapporteur (centre en V, 0 sur [VA)), IM crayon en face de la moitié (rapporteur en second), PF (P), RT                                             | `marker` (deux angles égaux)                     | livrée (`bissectrice-mesure.test.ts`) ; côtés confondus → erreur                                         |
+| `milieu`               | `@mesure`  | `regle_graduee`\*           | 3           | IM règle (0 sur l'extrémité de gauche), IM crayon à la graduation (règle en second), PF (I)                                                            | `marker` (codage AI = IB)                        | livrée (`milieu-mesure.test.ts`) ; > 15 cm ou confondus → erreur                                         |
+| `triangle_equilateral` | `@euclide` | `deux_arcs`\* (I.1)         | 7 (6)       | CM \|AB\|, CD en A (arc de rayon AB vers C), CD en B (même écartement), PF (C), RT [AB] — sauté s'il est déjà tracé —, RT [AC], RT [BC]                | `arc`                                            | livrée (`triangle-equilateral-euclide.test.ts`, D27, 2026-12-05)                                         |
+| `mediatrice`           | `@mesure`  | `regle_equerre`\*           | 7 (4)       | IM règle, IM crayon à la graduation, PF (I) — sautés si le milieu est déjà construit —, pose équerre (coin sur I), RT, échange → règle, RT             | `segment-trace`, `marker` (AI = IB, angle droit) | livrée (`mediatrice-mesure.test.ts`) ; > 15 cm ou confondus → erreur                                     |
+| `segment`              | `@mesure`  | `regle_graduee`\*           | 4           | IM règle (0 sur A, le long de la direction), IM crayon à la graduation L (règle en second), PF (extrémité), RT                                         | —                                                | G1 (`regle-graduee-longueur.test.ts`) ; forme `longueur=` seule ; > 15 cm ou nulle → erreur              |
+| `point`                | `@mesure`  | `regle_graduee`\*           | 3           | idem sans le trait : IM règle, IM crayon, PF (le point)                                                                                                | —                                                | G1, report d'une distance (symétrique à l'équerre) ; forme `longueur=` seule                             |
+| `point`                | `@euclide` | `report_compas`\* (I.3)     | 3 (2)       | CM \|BC\| (pointe en B, mine en C), CD en A (arc de 30° centré sur le point), PF (le point) — sauté si le point est `visible=faux` (`principalHidden`) | `arc`                                            | G3 (`report-compas.test.ts`) ; forme `longueur=distance(B, C)` seule ; B ou C = A admis ; B = C → erreur |
+| `cercle`               | `@mesure`  | `compas_regle`\*            | 3           | IM règle (à part, horizontale, 1 sous le cercle, 0 à r centrés sous O), CM sur la règle (pointe sur 0, mine sur r ; règle en second), CD en O          | —                                                | G2 (`compas-sur-regle.test.ts`) ; `rayon=` fixé seul ; > 15 cm → erreur                                  |
+| `arc`                  | `@mesure`  | `compas_regle`\*            | 3           | idem, CD de l'angle de début à l'angle de fin                                                                                                          | —                                                | G2 ; `arc(O, rayon=r, debut=…, fin=…)` à rayon et angles fixés                                           |
+| `demidroite`           | `@mesure`  | `rapporteur`\*              | 4           | IM rapporteur (centre en O, 0 sur [OA), retourné si angle < 0), IM crayon en face de la graduation, PF (repère P), RT depuis O                         | —                                                | G4 (`rapporteur-angle.test.ts`) ; forme `angle=` seule ; 0° ou \|angle\| > 180° → erreur                 |
 
 **`ctx.sub` est implémenté** (`executor.ts:682-707`, `buildSubChoreographyFn`) : la chorégraphie
 parente crée elle-même l'élément principal du sous-appel puis demande la voie ; une voie inconnue
@@ -468,31 +469,42 @@ _Vérifié le 2026-12-08._
 
 ### Constructions classiques de la bibliothèque (contenu livré par migration)
 
-Les 25 constructions classiques du lot 1 (milieu, perpendiculaires, parallèles, médiatrices,
-bissectrices, report d'angle, triangle équilatéral, carré, rectangle, symétriques, hauteur,
-médiane, cercles) sont écrites dans le dépôt : `src/lib/constructions-library/classiques.ts`
-(`CLASSIC_CONSTRUCTIONS` : identifiant fixe, titre, description, niveau, groupe, rang, script).
-Elles arrivent en base par une **migration de contenu générée**, en **brouillon**, puis une
-seconde migration, écrite à la main, les **publie** d'un coup (`20261209211248`, décision de
-David, 2026-12-09 : pas de publication une à une dans l'éditeur). Une construction ajoutée plus
-tard suit le même chemin : arrivée en brouillon, relue, publiée par migration ou dans l'éditeur.
+Les constructions classiques sont écrites dans le dépôt, identifiant fixe, titre, description,
+niveau, groupe, rang et script : les 25 du lot 1 (milieu, perpendiculaires, parallèles,
+médiatrices, bissectrices, report d'angle, triangle équilatéral, carré, rectangle, symétriques,
+hauteur, médiane, cercles) dans `src/lib/constructions-library/classiques.ts`
+(`LOT_1_CONSTRUCTIONS`), les 13 du lot 2 (segment et cercle de longueur donnée, reports au compas,
+triangles, angle au rapporteur, symétrique à l'équerre, pentagone régulier, rotation) dans
+`classiques-lot2.ts` (`LOT_2_CONSTRUCTIONS`) ; `CLASSIC_CONSTRUCTIONS` = les deux, rangées par rang.
+Un lot arrive en base par une **migration de contenu générée**, en **brouillon**, puis une
+migration écrite à la main le **publie** d'un coup (`20261209211248`, `20261210054757` ; décision de
+David, 2026-12-09 : pas de publication une à une dans l'éditeur).
 
-- Générer après toute retouche d'un script :
-  `tsx scripts/constructions-bibliotheque/migration-contenu.ts supabase/migrations/<horodatage>_<nom>.sql`
-  (une retouche d'une construction déjà en prod demande une **nouvelle** migration : celle-ci est
-  en `on conflict (id) do nothing` et n'écrase jamais ce que le prof a modifié).
+- **Arrivée d'un lot** : `tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2 <fichier.sql>`
+  (`on conflict (id) do nothing`). L'arrivée du lot 1 (`20261209175744`) est en prod et figée.
+- **Retouche d'un script déjà en prod** : `migration-contenu.ts retouches <fichier.sql>` écrit un
+  `update` du seul script, gardé par `and dsl_script = <script d'avant>` (un script modifié par le
+  prof dans l'éditeur n'est pas écrasé ; rejouée, la migration ne fait rien). Le script d'avant est
+  lu dans les migrations commitées (`scriptsAfterMigrations`). Première retouche : `20261210054756`,
+  5 pages du lot 1 refaites avec G1 et G3. Un script qui utilise un geste neuf ne se joue en prod
+  qu'une fois le moteur livré par `deploy:prod`.
 - Tests : `src/lib/constructions-library/__tests__/classiques.test.ts` (chaque script joué
-  jusqu'au bout, points finis, voie de chorégraphie attendue réellement jouée) ;
-  `scripts/__tests__/constructions-bibliotheque-migration.test.ts` (migration = sortie du
-  générateur) ; `tests/integration/constructions-bibliotheque-classiques.test.ts` (publiées et
-  rangées, toutes vues d'un visiteur, migration d'arrivée rejouée sans effet, publication qui
-  dépublie les deux anciennes).
-- Contournements utilisés par les scripts, faute de geste : prise d'écartement au compas hors
-  chorégraphie = arc de 1° posé sur le point visé ; rayons d'arc écrits en nombres
+  jusqu'au bout, points finis, voies de chorégraphie attendues réellement jouées) ;
+  `scripts/__tests__/constructions-bibliotheque-migration.test.ts` (migrations = sortie du
+  générateur ; jouées dans l'ordre, elles laissent en base les scripts de la source) ;
+  `tests/integration/constructions-bibliotheque-classiques.test.ts` (publiées et rangées, toutes
+  vues d'un visiteur, arrivées rejouées sans effet, retouche qui épargne un script du prof,
+  publications).
+- Écriture des scripts : une longueur se prend à la règle graduée (G1, `point(A, longueur=5,
+direction=…) @mesure`) ou au compas (G3, `point(A, longueur=distance(B, C), direction=…)
+@euclide`), jamais par l'ancien « arc de 1° » ; premier arc d'un croisement = G3 sur un point
+  `visible=faux`. Un appel décoré est toujours affecté (`_a1 = arc(…) @mesure`). Le nom `_…` ne
+  masque l'étiquette que d'un point : une demi-droite prend un nom de cours (`d`, `d'`). Une
+  demi-droite au rapporteur en `@epure` ne laisse pas son repère P. Rayons d'arc écrits en nombres
   (`arc(O, rayon=distance(…))` est refusé, contrairement à `cercle`) ; image d'un point nommée
   `_m` + `texte(…, "M′")` (un identifiant n'accepte que l'apostrophe droite).
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-10._
 
 ## 7. Convertisseur XML InstrumenPoche → DSL
 
