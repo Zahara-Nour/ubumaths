@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, état des lieux complété._
 
-- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1 et Q2 tranchées** (§ 4) ; Q3 reformulée et posée le 2026-12-10.
+- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1, Q2, Q3 tranchées** (§ 4) ; Q4 posée le 2026-12-10.
 - **Prochaine action** : reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
 - **En attente de David** : ses réponses à Q1–Q4.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
@@ -47,3 +47,4 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - **Q1 → A (2026-12-10)** : publier dans un chapitre = **ranger**, rien de plus. Faire faire un contenu est un **second geste** (par exemple « Pour jeudi : fiche 3 » dans le cahier de texte). Conséquence à porter dans l'ADR : la fiche publiée cessera d'être distribuée d'office (ADR 0005 à amender) ; un exercice Blocs publié est seulement rangé dans le chapitre.
 - **Q2 (2026-12-10)** : le travail donné à **toute la classe** passe **uniquement par le cahier de texte**. « Donner » reste pour un travail donné à **des élèves particuliers** ; il n'apparaît pas dans le cahier de texte (il ne concerne pas tout le monde). **Pour chaque élève, la référence est « Mon travail »**, qui réunit les deux. Reste ouvert (à poser plus tard) : le « Donner » à toute la classe d'aujourd'hui disparaît-il, ou devient-il un raccourci qui écrit dans le cahier ? Que deviennent les affectations de classe existantes ?
 - **Q3 reformulée (2026-12-10)**, Q2 ayant acquis qu'une ligne du cahier qui cite une ressource suivie la met dans « Mon travail » avec fait / pas fait : que devient une ligne **en texte libre** (« Exercices 12 et 13 p. 45 du manuel ») ?
+- **Q3 → A (2026-12-10)** : une ligne en texte libre apparaît dans « Mon travail », rangée comme les autres ; **l'élève coche lui-même « fait »** (coche non vérifiée : elle sert à s'organiser, pas à noter). Détails pour après l'ADR : durée de garde d'une ligne non cochée en retard (plus courte que 30 jours ?) ; le prof voit-il qui a coché ?
