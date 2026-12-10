@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.142.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.141.0...v0.142.0) (2026-12-10)
+
+### ✨ Features
+
+- **constructions:** 13 constructions du lot 2 et 5 du lot 1 refaites avec les gestes ([e3ec46f](https://github.com/Zahara-Nour/ubumaths/commit/e3ec46fe4538bd7c8dabe071f8a4444a91fe98a6))
+- **constructions:** lot 2 vu a l'ecran, reperes effaces, doc ([d886e0e](https://github.com/Zahara-Nour/ubumaths/commit/d886e0e72b28a4e32355748316235a1d88d8f69a))
+- **operation:** placer les nombres d'une opération posée (outil 119) ([b395062](https://github.com/Zahara-Nour/ubumaths/commit/b395062d0b300149786bad0c7ce0028a66e98cf0))
+
+### 🐛 Bug Fixes
+
+- **operation:** suites de la revue du geste placer (catalogue, message, valeur illisible) ([ebe779e](https://github.com/Zahara-Nour/ubumaths/commit/ebe779e631d8d6574e858f3185e79d6a4890d823))
+- **operation:** valeur à décalages jamais relue comme une formule ([a684b44](https://github.com/Zahara-Nour/ubumaths/commit/a684b442ac34f187a5a66b40cb3b3be4ab90fc3c))
+
+### 📚 Documentation
+
+- **ecarts:** ajout de E103 (lecture facilitée inaccessible en plein écran) ([f12627c](https://github.com/Zahara-Nour/ubumaths/commit/f12627c0d1ad1ad7e816c6b9f95cfc3bda81a69f))
+- **ecarts:** ecart v280, reponse d'operation posee en LaTeX brut dans la correction ([b588649](https://github.com/Zahara-Nour/ubumaths/commit/b5886499634ea670571753e4ca8d91314cacaacc))
+- **operation:** nombres à placer dans les fiches et le jugement des questions ([fcb50e0](https://github.com/Zahara-Nour/ubumaths/commit/fcb50e0d385e263a6de96a21e6b2d60c50f50649))
+- **outil-operation-placer:** phase 0 de l'outil 119 ([5334952](https://github.com/Zahara-Nour/ubumaths/commit/53349523f23fb3a9d7229cc56c396e43dcd7d8b7))
+- **wip:** constructions-bibliotheque, [#3835](https://github.com/Zahara-Nour/ubumaths/issues/3835) mergee, db:migrate apres deploiement ([84829d3](https://github.com/Zahara-Nour/ubumaths/commit/84829d31c577e47a913b852cc46027025017eb80))
+- **wip:** course-chevaux, phase 0 de la PR 3 (ecrans) validee ([d7f3478](https://github.com/Zahara-Nour/ubumaths/commit/d7f347874e4df2eb584739e38a6ba689c78b208a))
+- **wip:** lot operation-placer clos ([#3838](https://github.com/Zahara-Nour/ubumaths/issues/3838)), outil 119 livré, journal archivé ([5eef521](https://github.com/Zahara-Nour/ubumaths/commit/5eef521699bc236055db9ef77feddb5f351705e6))
+- **wip:** trier-nuit, introduction du journal remise ([5caa090](https://github.com/Zahara-Nour/ubumaths/commit/5caa09058a74396801dd82b451fd67b53e678bf3))
+- **wip:** trier-nuit, reprendre ici apres [#3837](https://github.com/Zahara-Nour/ubumaths/issues/3837) ([946e1c6](https://github.com/Zahara-Nour/ubumaths/commit/946e1c6d7913d945e9e322800f855a8737519997))
+- **wip:** trier-nuit, section de la nuit du 2026-12-10 ([8aa384c](https://github.com/Zahara-Nour/ubumaths/commit/8aa384cd45729724fc0b7f7e0beb02f349e00dc2))
+
 ## [0.141.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.140.0...v0.141.0) (2026-12-10)
 
 ### ✨ Features
