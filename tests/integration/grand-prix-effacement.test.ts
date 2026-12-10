@@ -11,7 +11,9 @@
  *     → effacée ;
  *   - toutes les autres → gardées ;
  *   - les traces des réponses (`skill_attempts` au lieu `grand_prix`) restent ;
- *   - ni un élève ni un prof ne peut lancer l'effacement.
+ *   - ni un élève ni un prof ne peut lancer l'effacement ;
+ *   - si l'effacement échoue, la tâche de nuit est notée « failed » (visible dans
+ *     l'historique des tâches), et ses autres étapes s'exécutent quand même.
  *
  * @vitest-environment node
  */
@@ -35,6 +37,7 @@ import {
 	type RaceActors
 } from '#lib/server/grand-prix/race.ts';
 import type { RaceAnnouncer } from '#lib/server/grand-prix/announce.ts';
+import { getPostgresClient } from '../helpers/database/postgres-client';
 
 // ============================================================================
 // TYPES
@@ -305,5 +308,52 @@ describe('Grand Prix : effacement nocturne', { timeout: 180_000 }, () => {
 		expect(
 			(run?.metadata as { grand_prix_races_deleted?: number }).grand_prix_races_deleted
 		).toBeGreaterThanOrEqual(1);
+	});
+
+	it('effacement en échec : tâche de nuit « failed », les autres étapes tournent', async () => {
+		const blocked = await insertRace(prof.id, 'ZEFG', 'finished', 6, 5);
+		const pg = await getPostgresClient();
+		// Tout se passe dans une transaction annulée : la table qui bloque, le run, ses effets
+		await pg.query('begin');
+		try {
+			// Une référence NO ACTION vers la course fait échouer son effacement
+			await pg.query(
+				'create table public.zz_blocage_grand_prix (race_id uuid references public.grand_prix_races(id))'
+			);
+			await pg.query('insert into public.zz_blocage_grand_prix values ($1)', [blocked]);
+			await pg.query(
+				"insert into public.rate_limits (key, count, expires_at) values ('zz-effacement-alerte', 1, now() - interval '1 hour')"
+			);
+
+			await pg.query('select public.run_cleanup_all()');
+
+			// started_at = now() de la transaction : c'est notre run
+			const { rows } = await pg.query<{
+				status: string;
+				error_message: string | null;
+				metadata: Record<string, unknown>;
+			}>(
+				"select status, error_message, metadata from public.background_job_runs where job_name = 'cleanup_all' and started_at = now()"
+			);
+			expect(rows).toHaveLength(1);
+			expect(rows[0].status).toBe('failed');
+			expect(rows[0].error_message).toMatch(/^Grand Prix cleanup failed: .*foreign key/i);
+			expect(rows[0].metadata).toMatchObject({
+				grand_prix_success: false,
+				rate_limits_success: true
+			});
+
+			// La course est toujours là ; l'étape des limites de débit a tourné
+			const course = await pg.query('select 1 from public.grand_prix_races where id = $1', [
+				blocked
+			]);
+			expect(course.rowCount).toBe(1);
+			const limite = await pg.query(
+				"select 1 from public.rate_limits where key = 'zz-effacement-alerte'"
+			);
+			expect(limite.rowCount).toBe(0);
+		} finally {
+			await pg.query('rollback');
+		}
 	});
 });
