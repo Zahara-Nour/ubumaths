@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.144.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.143.0...v0.144.0) (2026-12-10)
+
+### ✨ Features
+
+- **constructions:** lot 4 de la bibliotheque, 21 constructions d'art, curiosites et rares ([1252f34](https://github.com/Zahara-Nour/ubumaths/commit/1252f3409930e489bbdeb220742a57796d63e2ba))
+
+### 🐛 Bug Fixes
+
+- **constructions:** lot 4 apres revue, Euler en 5e, arcs testes, codages et consignes ([aa8b850](https://github.com/Zahara-Nour/ubumaths/commit/aa8b8506cc5365bd6ef181e81b05bd3a30d0ac83))
+- **constructions:** meme codage pour les trois angles de 120 degres du point de Fermat ([83219f9](https://github.com/Zahara-Nour/ubumaths/commit/83219f970003384a9ef5165d674d1e16cd932eb0))
+
+### 📚 Documentation
+
+- constructions-bibliotheque clos, decisions versees, journal archive ([fbcce1b](https://github.com/Zahara-Nour/ubumaths/commit/fbcce1b30d9bfd2a768233b07ebbaf0db81161e8))
+- **wip:** constructions-bibliotheque, lot 4 apres revues, Euler en 5e ([0a5933b](https://github.com/Zahara-Nour/ubumaths/commit/0a5933bb1bebdc44388300e8eea209368c4231b7))
+- **wip:** constructions-bibliotheque, lot 4 en prod (migrations jouees) ([1db6be4](https://github.com/Zahara-Nour/ubumaths/commit/1db6be42d413da7e5d7ef12b1b0bd395a9c64256))
+- **wip:** constructions-bibliotheque, lot 4 pret pour la PR ([c8e3e1e](https://github.com/Zahara-Nour/ubumaths/commit/c8e3e1e7245579b806abacc35c08abc5f546bcbe))
+- **wip:** inspiration, multivue en prod (v0.143.0) ([547aaed](https://github.com/Zahara-Nour/ubumaths/commit/547aaed33605dd599bf1b37311bbc2c5c7160821))
+- **wip:** mon-travail, ligne sans echeance tranchee, PR 1 en prod ([9926067](https://github.com/Zahara-Nour/ubumaths/commit/9926067b9f87de780c2c374f83bc6220ff996818))
+- **wip:** mon-travail, phase 0 de la PR 2 posee ([628cd1b](https://github.com/Zahara-Nour/ubumaths/commit/628cd1b6e34ba76238bfe6bfa426208f7cf91aa0))
+- **wip:** outils-lots, tous les lots faits, journal barres-echelles archive ([8f98fae](https://github.com/Zahara-Nour/ubumaths/commit/8f98fae4f95605d79406337ba58a552b3b07ed1e))
+
 ## [0.143.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.142.0...v0.143.0) (2026-12-10)
 
 ### ✨ Features
