@@ -331,16 +331,16 @@ Les quatre s'authentifient par `Bearer CRON_SECRET` seul
 l'en-tête `x-vercel-cron`, que n'importe qui peut envoyer, n'ouvre plus rien. Le reste du
 travail périodique vit dans **pg_cron**, programmé **hors migrations** (le baseline crée l'extension et la vue `admin_pg_cron_jobs`, pas les jobs). État en production, lu le 2026-12-08 (`cron.job`, MCP Supabase en lecture seule) :
 
-| Job pg_cron                         | Planning (UTC) | Fonction                                      |
-| ----------------------------------- | -------------- | --------------------------------------------- |
-| `cleanup-all`                       | `0 2 * * *`    | `run_cleanup_all()`                           |
-| `rgpd-retention-cleanup`            | `0 3 * * 0`    | `run_cleanup_expired_data()` (rétention RGPD) |
-| `cleanup-stale-trades`              | `*/10 * * * *` | `cleanup_stale_trades()` (marché)             |
-| `cleanup-stuck-job-runs`            | `30 * * * *`   | `cleanup_stuck_job_runs()`                    |
-| `daily-summaries`                   | `0 * * * *`    | `run_daily_summaries()`                       |
-| `weekly-rewards`                    | `0 0,12 * * *` | `run_weekly_rewards()`                        |
-| `weekly-best-bonuses`               | `0 0,12 * * *` | `run_weekly_best_bonuses()`                   |
-| `recalculate-minesweeper-ref-times` | `30 1 * * 0`   | `run_recalculate_minesweeper_ref_times()`     |
+| Job pg_cron                         | Planning (UTC) | Fonction                                                                                             |
+| ----------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
+| `cleanup-all`                       | `0 2 * * *`    | `run_cleanup_all()` (dont courses du Grand Prix, [grand-prix.md](grand-prix.md#effacement-nocturne)) |
+| `rgpd-retention-cleanup`            | `0 3 * * 0`    | `run_cleanup_expired_data()` (rétention RGPD)                                                        |
+| `cleanup-stale-trades`              | `*/10 * * * *` | `cleanup_stale_trades()` (marché)                                                                    |
+| `cleanup-stuck-job-runs`            | `30 * * * *`   | `cleanup_stuck_job_runs()`                                                                           |
+| `daily-summaries`                   | `0 * * * *`    | `run_daily_summaries()`                                                                              |
+| `weekly-rewards`                    | `0 0,12 * * *` | `run_weekly_rewards()`                                                                               |
+| `weekly-best-bonuses`               | `0 0,12 * * *` | `run_weekly_best_bonuses()`                                                                          |
+| `recalculate-minesweeper-ref-times` | `30 1 * * 0`   | `run_recalculate_minesweeper_ref_times()`                                                            |
 
 Déclenchement manuel : page `/dashboard/admin/cron` → `api/admin/cron/trigger` (`requireAdmin`, mot `LANCER`, liste blanche `ALLOWED_JOB_PATHS` dans `src/lib/server/validation/cron.ts`) ; l'appel d'une tâche HTTP porte `Origin` (sans elle, le contrôle CSRF de `hooks.server.ts` refuserait le POST en prod) ; historique : `api/admin/cron/jobs`.
 

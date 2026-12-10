@@ -1051,7 +1051,10 @@ Lecture seule : le prof de la course lit tout ; un cavalier lit sa course, ses �
 seule ligne** de cavalier (elle relie un élève à son nom de course) ; ni l'admin ni `anon`. Aucune
 écriture client : tout passe par le serveur. `teacher_id` est recopié sur écuries et cavaliers
 (clé composée `(race_id, teacher_id)`) pour que leurs policies ne relisent pas la course, sans
-quoi les policies se liraient en boucle. Tables éphémères : effacées après la course, CASCADE
+quoi les policies se liraient en boucle. Tables éphémères : effacées chaque nuit par
+`purge_grand_prix_races()` (courses finies depuis plus de 2 h, jamais finies créées depuis plus de
+4 h ; étape 4 de `run_cleanup_all`, migration `20261210123758`, test
+`grand-prix-effacement.test.ts`, [grand-prix.md](grand-prix.md#effacement-nocturne)), CASCADE
 depuis la course, l'élève, le prof ou la classe.
 
 Serveur (PR 2, migration `20261210055258`, tests `tests/integration/grand-prix-serveur.test.ts` et

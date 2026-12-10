@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3840._
+_Mis à jour le 2026-12-10, PR 4 en cours._
 
-- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840, écrans) mergées ; migration `20261210113936` appliquée en prod le 2026-12-10 ; rien n'est déployé par ce chantier (`deploy:prod` = David). · **Prochaine action** : PR 4 = effacement nocturne (courses finies depuis plus de 2 h, jamais finies créées depuis plus de 4 h, décisions B et D), puis versement de la doc ; phase 0 d'abord. · **En attente de David** : rien. · **Pièges en cours** : `app.css` force la taille des `p`/`li`/`h*` dans `main` → `div`/`span` ; MathLive dans les verifs : `focus()` puis frappe ; le tableau garde le MAX des foulées et ignore une relecture qui reculerait ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : aucun (prochain : `ubumaths-wt-course-chevaux-effacement`).
+- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840) mergées et migrées ; PR 4 (effacement nocturne, doc versée) sur `feat/course-chevaux-effacement`, migration `20261210123758` (destructive dans la durée), tests d'intégration rouges sans elle, verts avec. · **Prochaine action** : revues, PR, CI ; ne PAS merger sans le go de David pour `db:migrate`. Après `db:migrate` : archiver ce journal (`docs/archive/`) et corriger les liens de `docs/systeme/grand-prix.md`. · **En attente de David** : go pour merger + `db:migrate` (question posée le 2026-12-10, sans réponse : « je suis tes reco » valait pour la phase 0, je n'avais pas recommandé sur ce point). · **Pièges en cours** : migration destructive mergée = poussée par le `db:migrate` de n'importe quelle session. · **Worktree / branche** : `ubumaths-wt-course-chevaux-effacement` / `feat/course-chevaux-effacement`.
 
 ## Ce qui est décidé
 
@@ -184,3 +184,23 @@ séances lue comme les autres formes).
 - Choix d'écran validés par David le 2026-12-10 : « Repartir » après le trébuchement (le compte à
   rebours est la pénalité, la correction se lit sans limite) ; titre seul dans la fenêtre de
   lancement (pas de liste des modèles).
+
+### 2026-12-10 — phase 0 de la PR 4 (validée par David le 2026-12-10)
+
+- Pas de nouveau cron : étape 4 de `run_cleanup_all()` (pg_cron `cleanup-all`, 2 h UTC), une étape
+  en échec n'arrête pas les autres. `purge_grand_prix_races()` SECURITY DEFINER, serveur seul.
+- Effacées : finies depuis plus de 2 h ; jamais finies (lobby, en cours) créées depuis plus de 4 h.
+  Écuries, cavaliers, questions par cascade ; traces et révisions gardées.
+- Question d'accès en miroir : le lendemain, le prof ne lit plus tableau, podium, questions
+  difficiles ; l'élève plus son bilan. Écrans déjà prêts (404 « Course introuvable », retour à
+  « Rejoindre »).
+- Ouvert : go de David pour merger et `db:migrate` (migration destructive dans la durée).
+
+### 2026-12-10 — PR 4 (effacement nocturne)
+
+- Migration `20261210123758_grand_prix_effacement_nocturne.sql` ; test
+  `tests/integration/grand-prix-effacement.test.ts` (vraie course jouée puis vieillie, 5 courses
+  posées aux seuils, refus élève/prof `42501`, traces gardées, passage par `cleanup-all` et ses
+  métadonnées) : rouge sans la migration (`PGRST202`), vert avec.
+- Doc versée : `docs/systeme/grand-prix.md` § Effacement nocturne, `serveur.md` § 3,
+  `base-de-donnees.md` § Grand Prix.

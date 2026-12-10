@@ -17251,6 +17251,7 @@ export type Database = {
 			};
 			promote_user_to_admin: { Args: { user_email: string }; Returns: undefined };
 			purchase_vip_card: { Args: { p_card_id: string; p_student_id: string }; Returns: Json };
+			purge_grand_prix_races: { Args: Record<PropertyKey, never>; Returns: number };
 			purge_trace_answers: { Args: Record<PropertyKey, never>; Returns: number };
 			purge_web_vital_samples: { Args: Record<PropertyKey, never>; Returns: number };
 			rag_hybrid_search: {
