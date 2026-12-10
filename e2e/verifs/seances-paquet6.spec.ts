@@ -3,6 +3,7 @@ import { buildSeriesLink, type SeriesItem } from '../../src/lib/validation/serie
 import { buddyMessages } from '../../src/lib/config/buddy-messages';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock, refreshLock } from './helpers/verrou';
+import { openCartShare, startCart } from './helpers/panier';
 
 /**
  * Séances de l'élève — paquet 6 du tri — base LOCALE
@@ -495,13 +496,16 @@ test('#2554 — « Contrôle blanc » partout : choix de la forme, page d’atte
 	await page.waitForLoadState('networkidle');
 
 	// Lien de partage : la forme se choisit dans une liste qui dit « Contrôle blanc »
-	await page.getByRole('combobox', { name: /forme/i }).first().click();
+	const share = await openCartShare(page);
+	await share.getByRole('combobox', { name: /forme/i }).first().click();
 	await expect(page.getByRole('option', { name: 'Contrôle blanc' })).toBeVisible();
 	await expect(page.getByRole('option', { name: /Entraînement/ })).toHaveCount(0);
 	await page.keyboard.press('Escape');
+	await page.keyboard.press('Escape');
+	await expect(share).toHaveCount(0);
 
 	// Choix de la forme : « Contrôle blanc », jamais « Entraînement »
-	await page.getByRole('button', { name: /Commencer un test/ }).click();
+	await startCart(page);
 	const dialog = page.getByRole('dialog');
 	await expect(dialog.getByText('Contrôle blanc', { exact: true })).toBeVisible();
 	await expect(dialog.getByText(/Entraînement/)).toHaveCount(0);

@@ -23,6 +23,7 @@ import {
 	pngDataUrl,
 	svgDataUrl
 } from './helpers/qr';
+import { openCartShare, qrDialog } from './helpers/panier';
 
 /**
  * QR codes — les vérifications manuelles, sur la base locale
@@ -76,12 +77,14 @@ async function openCart(page: Page): Promise<void> {
 	await page.goto(await seriesLink());
 	await page.waitForLoadState('networkidle');
 	// Le panier est vide au départ : la série du lien y est mise (le toast passe vite)
-	await expect(page.getByRole('button', { name: /^QR code de/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Partager', exact: true })).toBeVisible();
 }
 
+/** « Partager » puis le QR code : la fenêtre du QR, par-dessus celle du partage */
 async function openQr(page: Page) {
-	await page.getByRole('button', { name: /^QR code de/ }).click();
-	const dialog = page.getByRole('dialog');
+	const share = await openCartShare(page);
+	await share.getByRole('button', { name: /^QR code de/ }).click();
+	const dialog = qrDialog(page);
 	await expect(dialog.locator('img.qr')).toBeVisible();
 	return dialog;
 }
@@ -105,7 +108,7 @@ test.describe('#1539 liens courts des QR de série', () => {
 		await page.goto(pathOf(decoded as string));
 		await page.waitForLoadState('networkidle');
 		await expect(page.getByRole('heading', { name: 'Ma série' })).toBeVisible();
-		await expect(page.getByRole('button', { name: /^QR code de/ })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Partager', exact: true })).toBeVisible();
 
 		// Rouvrir le QR de la même série (elle est déjà dans le panier) : même code
 		await page.goto('/automaths/panier');
@@ -145,6 +148,7 @@ test.describe('#1539 liens courts : forme, élève, déconnecté, code inconnu',
 	}) => {
 		await login(page, TEACHER.email, TEACHER.password);
 		await openCart(page);
+		await openCartShare(page);
 		await page.getByRole('combobox', { name: 'Forme du lien' }).click();
 		await page.getByRole('option', { name: 'Course aux nombres' }).click();
 		await page.getByLabel('Temps limite (minutes)').fill('7');
@@ -174,13 +178,14 @@ test.describe('#1539 liens courts : forme, élève, déconnecté, code inconnu',
 			await allowClipboard(page);
 			if (who === 'élève') await login(page, STUDENT.email, STUDENT.password);
 			await openCart(page);
-			const qrButton = page.getByRole('button', { name: /^QR code de/ });
+			const share = await openCartShare(page);
+			const qrButton = share.getByRole('button', { name: /^QR code de/ });
 			await expect(qrButton).toHaveAttribute('aria-disabled', 'true');
 			await expect(qrButton).toHaveAttribute('title', /réservé aux profs/);
 			await qrButton.click({ force: true });
-			await expect(page.getByRole('dialog')).toHaveCount(0);
+			await expect(qrDialog(page)).toHaveCount(0);
 
-			await page.getByRole('button', { name: 'Copier le lien' }).click();
+			await share.getByRole('button', { name: 'Copier le lien' }).click();
 			await expect(page.getByText('Lien copié')).toBeVisible();
 			const copied = await readClipboard(page);
 			expect(copied).toMatch(/^http:\/\/localhost:\d+\/automaths\/panier\?modeles=/);
@@ -200,7 +205,7 @@ test.describe('#1539 liens courts : forme, élève, déconnecté, code inconnu',
 		await login(page, TEACHER.email, TEACHER.password);
 		await page.goto(long);
 		await page.waitForLoadState('networkidle');
-		await expect(page.getByRole('button', { name: /^QR code de/ })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Partager', exact: true })).toBeVisible();
 		const dialog = await openQr(page);
 		await expect(dialog.getByText('Ce lien est trop long')).toHaveCount(0);
 		const shown = await scan(page, dialog, '1539-serie-longue');
