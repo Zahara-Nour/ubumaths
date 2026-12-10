@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 3 prête, revues en cours._
+_Mis à jour le 2026-12-10, PR 3 ouverte._
 
-- **État** : PR 3 (écrans) faite sur `feat/course-chevaux-ecrans`, 3 commits, NON poussée : serveur (migration `20261210113936`, tableau, questions), écrans (lancement, tableau projeté, élève), `e2e/verifs/grand-prix.spec.ts` vert (`ordi-chrome`), doc système à jour, check/cliquet/lint:fast OK. · **Prochaine action** : revues `code-reviewer` + `security-auditor` (Opus) sur `git diff origin/main...HEAD` (relancer si la session a été vidée), corriger, merger `origin/main`, push, PR, `pnpm pr:merger`, puis `db:migrate` (seule migration en attente) et journal sur main. · **En attente de David** : avis sur 2 choix d'écran (« Repartir » après le trébuchement ; modèles non listés au lancement). · **Pièges en cours** : `app.css` force la taille des `p`/`li`/`h*` dans `main` → `div`/`span` ; MathLive dans les verifs : `focus()` puis frappe ; le tableau garde le MAX des foulées ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : `ubumaths-wt-course-chevaux-ecrans` / `feat/course-chevaux-ecrans` ; serveur de dev 5177 (lien du tailnet :8444).
+- **État** : PR 3 (écrans) ouverte depuis `feat/course-chevaux-ecrans` : serveur (migration `20261210113936`, tableau, questions), écrans, `e2e/verifs/grand-prix.spec.ts` vert, revues faites (sécurité : rien de bloquant ; code : carte figée après refus, relecture toutes les 12 s, état qui ne recule pas, corrigés). · **Prochaine action** : CI verte → `pnpm pr:merger` ; puis `db:migrate` SEULEMENT si `migration list --linked` ne montre que `20261210113936` en attente (les migrations `constructions_bibliotheque` de 05:47 attendent un déploiement : sinon stop et le dire) ; journal sur main. · **En attente de David** : avis sur 2 choix d'écran (« Repartir » après le trébuchement ; modèles non listés au lancement). · **Pièges en cours** : `app.css` force la taille des `p`/`li`/`h*` dans `main` → `div`/`span` ; MathLive dans les verifs : `focus()` puis frappe ; le tableau garde le MAX des foulées ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : `ubumaths-wt-course-chevaux-ecrans` / `feat/course-chevaux-ecrans` ; serveur de dev 5177 (lien du tailnet :8444).
 
 ## Ce qui est décidé
 
@@ -174,3 +174,9 @@ séances lue comme les autres formes).
   l'élève repart par « Repartir » (le compte à rebours ne passe pas seul à la question suivante,
   pour qu'il ait le temps de lire) ; le dialogue de lancement ne liste pas les modèles de la série
   (titre seul).
+- Revues : `security-auditor` (Opus) sans constat bloquant (2 faibles, aucune correction) ;
+  `code-reviewer` (Opus) : 3 importants corrigés (carte de question rouverte après tout refus,
+  relecture de l'état toutes les 12 s et au retour du réseau, relecture en retard ignorée si elle
+  ferait reculer le statut ou la question) et 4 mineurs corrigés (arrivée par sa propre réponse
+  sans seconde requête, canal raté retiré du cache, minuteurs du tableau annulés au démontage,
+  annonces aux lecteurs d'écran par zone permanente).
