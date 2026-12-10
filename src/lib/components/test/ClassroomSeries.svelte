@@ -90,8 +90,9 @@
 	// Sous ce seuil (s), le temps restant passe en couleur d'alerte
 	const WARNING_SECONDS = 3;
 	const VIEW_LETTERS = ['A', 'B', 'C'];
-	// Multivue : agrandissement du texte dans chaque case (la projection seule : 2)
-	const VIEW_FONT_SCALE: Record<number, number> = { 1: 2, 2: 1.6, 3: 1.3 };
+	// Multivue : agrandissement du texte dans chaque case, selon le nombre de cases
+	// (une seule question : celui de la projection, 2)
+	const VIEW_FONT_SCALE: Record<number, number> = { 2: 1.6, 3: 1.3 };
 	const START_HINTS: StartHint[] = [
 		{ key: 'Espace', label: 'pause' },
 		{ key: 'F', label: 'plein écran' },

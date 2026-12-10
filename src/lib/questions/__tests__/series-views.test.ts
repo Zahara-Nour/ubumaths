@@ -100,6 +100,39 @@ describe('drawOtherViews : versions B et C d une question', () => {
 		expect(drawOtherViews(CARTE, first(CARTE), 2, generate)).toEqual([]);
 	});
 
+	it('question A en QCM : B et C aussi en QCM', () => {
+		const QCM = model('qcm', [
+			{
+				statement: templateMarkdown('${{a}} + 3 = ?$'),
+				variables: [{ name: 'a', expression: '{{random:10..400}}' }],
+				blanks: [
+					{
+						expectedAnswer: '{{eval:{{a}}+3}}',
+						expectedErrors: [{ answer: '{{eval:{{a}}-3}}', message: 'Tu as soustrait.' }]
+					}
+				]
+			} as QuestionVariation
+		]);
+		const isChoice = (instance: { blanks?: { type: string }[] }) =>
+			instance.blanks?.[0]?.type === 'choice';
+		const [question] = drawLineQuestions(QCM, 1, 7, emptySeen(), generate, undefined, [0], [0]);
+		expect(isChoice(question.instance)).toBe(true);
+		const views = drawOtherViews(QCM, question, 2, generate);
+		expect(views).toHaveLength(2);
+		expect(views.every(isChoice)).toBe(true);
+	});
+
+	it('question sans tirage : peu de générations avant d abandonner', () => {
+		let calls = 0;
+		const counting = (template: QuestionTemplate, seed: number) => {
+			calls++;
+			return generate(template, seed);
+		};
+		const question = first(FIXE);
+		expect(drawOtherViews(FIXE, question, 2, counting)).toEqual([]);
+		expect(calls).toBeLessThanOrEqual(10);
+	});
+
 	it('génération en échec : on s arrête là', () => {
 		const question = first(MULTIPLIER);
 		const failing = () => ({ success: false as const, errors: ['panne'] });

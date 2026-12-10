@@ -26,3 +26,8 @@ validée par David le 2026-12-10 : trois cases côte à côte, réglage nommé �
   texte long, corrections, grille de fin avec carte de cours ; aucune erreur de console. Texte des
   cases d'abord trop petit (1,1) → 1,3 (3 vues) et 1,6 (2 vues) ; lettres déplacées contre leur
   carte (le message « En pause » les cachait).
+- Revue (`code-reviewer`, Sonnet) : aucun bloquant. Corrigé : test du cas QCM (B et C en QCM
+  sous une A en QCM) ; essais bornés à 10 générations par version (une question fixe en coûtait 50,
+  même au réglage 1) ; commentaire faux sur `VIEW_FONT_SCALE`. Laissé, conforme à la phase 0 : une
+  version B peut redonner l'énoncé d'une AUTRE question de la série ; avec 3 vues demandées et une
+  seule autre version possible, la question est montrée une fois (pas en A/B).

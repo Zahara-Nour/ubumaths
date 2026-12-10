@@ -23,7 +23,6 @@ import { asChoiceInstance, isAnsweredAsChoice } from '#lib/questions/choice-from
 import {
 	emptySeen,
 	isSeen,
-	MAX_GENERATIONS_PER_QUESTION,
 	questionFingerprints,
 	remember,
 	seedForVariation,
@@ -40,6 +39,13 @@ import { createRandomSource } from '#lib/utils/random.ts';
 // Constantes
 /** Plus grand nombre de versions d'une question (A, B, C) */
 export const MAX_VIEWS = 3;
+
+/**
+ * Générations essayées pour une version avant d'abandonner. Plus bas que pour
+ * une série (50) : les versions sont tirées pour chaque question En classe,
+ * même au réglage 1, et une question sans tirage les épuiserait toutes.
+ */
+const MAX_GENERATIONS_PER_VIEW = 10;
 
 /** Mêlée à la graine de A : la suite des versions ne rejoue pas celle de la ligne */
 const VIEWS_SALT = 0x5eed;
@@ -72,7 +78,7 @@ export function drawOtherViews(
 	return views;
 
 	function findView(): QuestionInstance | undefined {
-		for (let tries = 0; tries < MAX_GENERATIONS_PER_QUESTION; tries++) {
+		for (let tries = 0; tries < MAX_GENERATIONS_PER_VIEW; tries++) {
 			const seed = seedForVariation(template, variationIndex, random);
 			if (seed === undefined) return undefined;
 			const result = generate(template, seed);
