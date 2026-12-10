@@ -336,3 +336,26 @@ Worktree `ubumaths-wt-constructions-bibliotheque-affichage2`, branche `fix/const
 - Tests ajoutés : `fit-canvas` (2, rouges sans le correctif), lecteur qui regrandit quand l'écran
   s'élargit (1). `pnpm voir` iPhone et ordi : 0 erreur de console. `check:incremental` 0 erreur,
   `types:cliquet` tenu, `lint:fast` propre.
+
+## 10. PR B du lot 2 — les 4 gestes (2026-12-10)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-gestes`, branche `feat/constructions-gestes`.
+Code écrit par l'agent `geometry-expert`, relu et vu à l'écran par la session.
+
+- **G1** (`regle-graduee.ts`) : `segment(A, longueur=L, direction=B) @mesure` et `point(A, longueur=L, …) @mesure`
+  (`angle=` et `vecteur=` aussi). Règle posée 0 sur A ; crayon à la graduation ; point ; trait (segment seul).
+- **G2** (`compas-regle.ts`) : `cercle(O, rayon=r) @mesure`, `arc(O, rayon=r, …) @mesure`. Règle posée
+  à l'horizontale 1 cm sous le cercle ; compas ouvert dessus (pointe sur 0) ; piqué en O, tracé.
+- **G3** (`report-compas.ts`) : `point(A, longueur=distance(B, C), direction=D) @euclide`. Compas pris sur
+  [BC] ; arc de 30° autour du point, rangé avec les arcs ; point. B ou C = A marche (carré).
+- **G4** (`demidroite.ts` + langage) : forme neuve `demidroite(O, A, angle=a)` (sens trigo, `-a` horaire,
+  réactive, aussi sans décorateur) ; `@mesure` : rapporteur centré en O, 0 sur [OA) (retourné si a < 0) ;
+  crayon à la graduation ; repère P ; trait à la règle.
+- **Décisions prises sans David** (à lui signaler) : `longueur=distance(B, C)` accepté par `point`/`segment`
+  (lu à la création, non réactif) ; forme hors voie (`segment(A, B) @mesure`…) = tracé ordinaire sans
+  erreur ; 15 cm acceptés, plus refusé ; 180° accepté ; règle de G1 vers la gauche = tournée de 180°,
+  chiffres à l'envers (geste réel de l'élève) ; règle de G2 peut sortir de la fenêtre si le cercle est en bas.
+- **Tests** : 67 (4 fichiers moteur, `demidroite-angle`, lecteur) ; 61 sur 63 serveur rouges sans le code.
+- **Vu à l'écran** (Chromium 1440 px, `/constructions/essais`, prof local, étape par étape) : G1 vers la
+  droite et vers la gauche, G2, G3, G4 à 50° et à −120° ; positions lues sur les graduations justes ;
+  0 erreur de console.
