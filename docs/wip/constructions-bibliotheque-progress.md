@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR du lot 3 ouverte (§ 13)._
+_Mis à jour le 2026-12-10, après #3843 et `db:migrate`._
 
-- **État** : lots 1 et 2 en prod. Lot 3 (27 pages du programme) : PR ouverte, vue à l'écran, revue et audit sans bloquant.
-- **Prochaine action** : CI verte → merge ; `db:migrate` seulement après `deploy:prod`, ou tout de suite si le code en prod suffit (aucun geste neuf : la revue l'a vérifié) — `migration list --linked` d'abord ; puis compter en prod 27 publiées, 3 dépubliées, Rotation au rang 400.
-- **En attente de David** : relire s'il le veut les décisions prises seul (§ 13) ; lot 4 (art, curiosités, rares) : phase 0 à poser.
-- **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ sur les angles donnés (`@epure` efface aussi les points nommés) ; défaut `perpendiculaire(P, …) @euclide` avec P sur la droite à inscrire au registre ; une seconde retouche demandera un autre suffixe de migration.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot3`, `feat/constructions-lot3-programme`.
+- **État** : lots 1, 2 et 3 en prod, 65 constructions publiées sur chiph.re/constructions. Lot 3 (#3843) : migrations jouées ; vérifié en prod (lecture) : 65 publiées rangées, 3 anciennes dépubliées, Rotation au rang 400, scripts des 27 égaux à la source (md5).
+- **Prochaine action** : lot 4 (art, curiosités, rares : 20 pages, § 12) : phase 0 à poser à David avant tout code.
+- **En attente de David** : go pour le lot 4 ; relire s'il le veut les décisions prises seul (§ 13 : Rotation au rang 400, pentagone, hexagone et carré inscrit en 5e, niveaux hors programme actuel, √5 seul).
+- **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ (`@epure` efface aussi les points nommés) ; rosaces du lot 4 en traits seuls (pas de remplissage entre arcs) ; L184 au registre (`perpendiculaire @euclide` en un point de la droite) ; une seconde retouche demandera un autre suffixe de migration.
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
@@ -511,3 +511,6 @@ Scripts écrits par `geometry-expert`, vus à l'écran et retouchés par la sess
   « polygones réguliers à la règle et au compas » sont aux prolongements de 3e (`3-espace.md:54,74`).
 - **`security-auditor`** : aucun finding bloquant. Suggestion suivie : aucun contenu en prod (chapitres,
   séries, fiches, cartes, documents, modèles) ne renvoie aux 3 anciennes (grep en lecture seule).
+- **#3843 mergée le 2026-12-10** (CI verte, `pr:merger`). `migration list --linked` : nos 2 migrations
+  seules en attente ; `db:migrate` joué. Vérifié en prod : 65 publiées et rangées, 0 ancienne publiée,
+  Rotation au rang 400, md5 des 27 scripts égal à la base locale ; chiph.re/constructions liste 65 pages.
