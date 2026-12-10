@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR (b) en cours._
+_Mis à jour le 2026-12-10, après #3831._
 
-- **État** : (a) fonctions mergée (#3827), pas en prod ; (b) « demander un nombre » + « renvoyer » codée, testée, vue à l'écran (§ 4), revue puis PR · **Prochaine action** : merger (b), puis (d) « Archiver », puis (c) chapitre de « Mon cours » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : `ubumaths-wt-blockly-suites-demander`, `feat/blockly-demander`.
+- **État** : (a) fonctions (#3827) et (b) « demander un nombre » + « renvoyer » (#3831) mergées, pas en prod (`deploy:prod` sur demande de David) · **Prochaine action** : (d) « Archiver » un exercice de « Mes exercices » (Q6 A, § 2) : nouveau worktree `ubumaths-wt-blockly-suites-archiver`, branche `feat/blockly-archiver` (migration probable : poser d'abord la question d'accès à David) ; puis (c) chapitre de « Mon cours » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : aucun.
 
 ## 1. Origine
 
