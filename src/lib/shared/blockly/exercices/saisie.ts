@@ -197,6 +197,7 @@ export function exigencesEnPhrases(exigences: ExigencesExercice): string[] {
 	const phrases: string[] = [];
 	if (exigences.boucle) phrases.push('Utilise une boucle.');
 	if (exigences.condition) phrases.push('Utilise une condition (« si »).');
+	if (exigences.fonction === true) phrases.push('Définis une fonction et sers-t’en.');
 	if (exigences.blocsMax !== null) phrases.push(`Au plus ${exigences.blocsMax} blocs.`);
 	if (exigences.blocsInterdits.length > 0) {
 		// Deux types peuvent porter le même nom (« répéter … fois ») : un nom, une fois

@@ -85,7 +85,7 @@ const CONFIGURATION: ConfigurationExercice = {
 		{ valeurs: { n: 9 }, cache: false },
 		{ valeurs: { n: 7 }, cache: true }
 	],
-	exigences: { boucle: true, condition: false, blocsMax: 10, blocsInterdits: [] }
+	exigences: { boucle: true, condition: false, fonction: false, blocsMax: 10, blocsInterdits: [] }
 };
 
 const CONFIGURATION_ELEVE = {

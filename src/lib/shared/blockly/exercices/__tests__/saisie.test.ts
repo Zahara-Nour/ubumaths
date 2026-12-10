@@ -109,6 +109,7 @@ describe('exigencesEnPhrases', () => {
 			exigencesEnPhrases({
 				boucle: true,
 				condition: false,
+				fonction: false,
 				blocsMax: 8,
 				blocsInterdits: ['controls_repeat_ext', 'controls_repeat', 'text_print']
 			})
@@ -118,7 +119,22 @@ describe('exigencesEnPhrases', () => {
 			'Sans les blocs : « répéter … fois », « afficher ».'
 		]);
 		expect(
-			exigencesEnPhrases({ boucle: false, condition: false, blocsMax: null, blocsInterdits: [] })
+			exigencesEnPhrases({
+				boucle: false,
+				condition: false,
+				fonction: false,
+				blocsMax: null,
+				blocsInterdits: []
+			})
 		).toEqual([]);
+		expect(
+			exigencesEnPhrases({
+				boucle: false,
+				condition: false,
+				fonction: true,
+				blocsMax: null,
+				blocsInterdits: []
+			})
+		).toEqual(['Définis une fonction et sers-t’en.']);
 	});
 });

@@ -417,6 +417,7 @@
 		<div class="flex flex-wrap gap-6">
 			<MyCheckbox bind:checked={f.boucle} label="Doit utiliser une boucle" />
 			<MyCheckbox bind:checked={f.condition} label="Doit utiliser une condition" />
+			<MyCheckbox bind:checked={f.fonction} label="Doit définir une fonction et s’en servir" />
 		</div>
 		<div class="flex flex-wrap items-center gap-2">
 			<Label for="exercice-blocs-max">Nombre de blocs au plus</Label>

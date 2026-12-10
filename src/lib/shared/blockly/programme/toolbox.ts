@@ -3,7 +3,8 @@
  * 2026-12-09) : uniquement des blocs que `executerProgramme` sait exécuter (`BLOCS_PROGRAMME`,
  * ADR 0039). Chaque entrée porte une ombre, pour que l'élève voie une valeur à changer.
  *
- * Pas encore : fonctions, « demander un nombre ».
+ * Fonctions : catégorie dynamique de Blockly (`PROCEDURE`), journal `blockly-suites` (2026-12-10).
+ * Pas encore : « demander un nombre ».
  *
  * Sans import de Blockly : se charge partout.
  */
@@ -18,7 +19,16 @@ import { TORTUE } from '../tortue/toolbox';
 /** Couleurs des catégories propres à la page (même saturation que les autres). */
 export const COULEURS_PROGRAMME = {
 	texte: '#70603D',
-	listes: '#553D70'
+	listes: '#553D70',
+	fonctions: '#703D6A'
+} as const;
+
+/** Catégorie dynamique des fonctions de Blockly : « pour … », « pour … rendre », les appels. */
+export const CATEGORIE_DES_FONCTIONS = {
+	kind: 'category',
+	name: 'Fonctions',
+	colour: COULEURS_PROGRAMME.fonctions,
+	custom: 'PROCEDURE'
 } as const;
 
 function nombre(valeur: number) {
@@ -138,6 +148,7 @@ export const PROGRAMME_TOOLBOX = {
 				{ kind: 'block', type: 'lists_length' }
 			]
 		},
+		CATEGORIE_DES_FONCTIONS,
 		TORTUE
 	]
 } as const;

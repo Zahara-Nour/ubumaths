@@ -40,7 +40,13 @@ describe('corpsDepuisFormulaire', () => {
 						{ valeurs: { n: 4 }, cache: false },
 						{ valeurs: { n: 7 }, cache: true }
 					],
-					exigences: { boucle: false, condition: false, blocsMax: null, blocsInterdits: [] }
+					exigences: {
+						boucle: false,
+						condition: false,
+						fonction: false,
+						blocsMax: null,
+						blocsInterdits: []
+					}
 				}
 			}
 		});
@@ -118,6 +124,19 @@ describe('formulaireDepuisExercice', () => {
 		const exercice = { ...lu.corps, id: 'x', created_at: '2026-12-09' };
 		const f = formulaireDepuisExercice(exercice);
 		expect(corpsDepuisFormulaire(f)).toEqual(lu);
+	});
+
+	it('exigence « fonction » : relue cochée ; absente (exercice d’avant les fonctions) = décochée', () => {
+		const lu = corpsDepuisFormulaire({ ...rempli(), fonction: true });
+		if (!lu.ok) throw new Error('formulaire invalide');
+		expect(lu.corps.configuration.exigences.fonction).toBe(true);
+		expect(formulaireDepuisExercice(lu.corps).fonction).toBe(true);
+		const { fonction: _, ...avant } = lu.corps.configuration.exigences;
+		const ancien = {
+			...lu.corps,
+			configuration: { ...lu.corps.configuration, exigences: avant }
+		} as unknown as typeof lu.corps;
+		expect(formulaireDepuisExercice(ancien).fonction).toBe(false);
 	});
 
 	it('copie : titre suffixé, jamais public d’office', () => {

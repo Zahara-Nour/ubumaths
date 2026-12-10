@@ -97,7 +97,13 @@ function copie<T>(valeur: T): T {
 	return JSON.parse(JSON.stringify(valeur)) as T;
 }
 
-const SANS_EXIGENCE = { boucle: false, condition: false, blocsMax: null, blocsInterdits: [] };
+const SANS_EXIGENCE = {
+	boucle: false,
+	condition: false,
+	fonction: false,
+	blocsMax: null,
+	blocsInterdits: []
+};
 
 function exercice(configuration: Partial<ConfigurationExercice> = {}): ExerciceAVerifier {
 	return {
@@ -247,7 +253,7 @@ describe('verifierExercice — mode solution', () => {
 			reussi: false,
 			etape: 'programme'
 		});
-		const inconnu = verifierExercice(exercice(), programme(bloc('procedures_callnoreturn')));
+		const inconnu = verifierExercice(exercice(), programme(bloc('controls_flow_statements')));
 		expect(inconnu).toMatchObject({ reussi: false, etape: 'programme' });
 	});
 
@@ -286,7 +292,13 @@ describe('verifierExercice — mode affichages', () => {
 describe('exigences de structure', () => {
 	it('boucle, condition, nombre de blocs, bloc interdit : un message par exigence', () => {
 		const messages = exigencesManquantes(
-			{ boucle: true, condition: true, blocsMax: 1, blocsInterdits: ['text_print'] },
+			{
+				boucle: true,
+				condition: true,
+				fonction: false,
+				blocsMax: 1,
+				blocsInterdits: ['text_print']
+			},
 			programme(afficher(nombre(1)), afficher(nombre(2)))
 		);
 		expect(messages).toEqual([
@@ -301,11 +313,44 @@ describe('exigences de structure', () => {
 		// Le nombre posé dans le bloc désactivé ne compte pas non plus
 		const desactive = { ...afficher(nombre(2)), enabled: false };
 		const messages = exigencesManquantes(
-			{ boucle: true, condition: false, blocsMax: 3, blocsInterdits: [] },
+			{ boucle: true, condition: false, fonction: false, blocsMax: 3, blocsInterdits: [] },
 			programme(carres().blocks.blocks[0] as Bloc, desactive)
 		);
 		// pour (1) + lire n (1) + afficher (1) + fois (1) + lire i ×2 (2) = 6 > 3
 		expect(messages).toEqual(['Ton programme utilise 6 blocs ; il en faut au plus 3.']);
+	});
+
+	it('fonction : il faut en définir une ET s’en servir', () => {
+		const exigences = { ...SANS_EXIGENCE, fonction: true };
+		const message = 'Ton programme doit définir une fonction et s’en servir.';
+		const definition = bloc('procedures_defnoreturn', {
+			fields: { NAME: 'dire' },
+			inputs: { STACK: { block: afficher(nombre(1)) } }
+		});
+		const appel = bloc('procedures_callnoreturn', { extraState: { name: 'dire' } });
+		expect(exigencesManquantes(exigences, programme(afficher(nombre(1))))).toEqual([message]);
+		// Définie, jamais appelée
+		expect(
+			exigencesManquantes(exigences, {
+				blocks: { languageVersion: 0, blocks: [definition] },
+				variables: []
+			})
+		).toEqual([message]);
+		expect(
+			exigencesManquantes(exigences, {
+				blocks: { languageVersion: 0, blocks: [definition, { ...appel, y: 200 }] },
+				variables: []
+			})
+		).toEqual([]);
+	});
+
+	it('un exercice écrit avant les fonctions (sans « fonction ») se lit : exigence fausse', () => {
+		const lue = configurationSchema.parse({
+			mode: 'solution',
+			cas: [{ valeurs: {}, cache: false }],
+			exigences: { boucle: false, condition: false, blocsMax: null, blocsInterdits: [] }
+		});
+		expect(lue.exigences.fonction).toBe(false);
 	});
 
 	it('vérifiées avant les cas', () => {
@@ -430,7 +475,7 @@ describe('configurationSchema', () => {
 		expect(
 			refuse({
 				...base,
-				exigences: { ...SANS_EXIGENCE, blocsInterdits: ['procedures_defnoreturn'] }
+				exigences: { ...SANS_EXIGENCE, blocsInterdits: ['controls_flow_statements'] }
 			})
 		).toBe(true);
 	});
@@ -459,7 +504,13 @@ describe('revue de la PR 2a — contournements', () => {
 		expect(executerProgramme(programme(calculEnOmbre)).sorties).toEqual(['6']);
 		expect(
 			exigencesManquantes(
-				{ boucle: false, condition: false, blocsMax: 1, blocsInterdits: ['math_arithmetic'] },
+				{
+					boucle: false,
+					condition: false,
+					fonction: false,
+					blocsMax: 1,
+					blocsInterdits: ['math_arithmetic']
+				},
 				programme(calculEnOmbre)
 			)
 		).toEqual([

@@ -10,6 +10,11 @@
  * Listes numérotées à partir de 1, partagées comme en Python (ajouter à une liste la change pour
  * toutes les variables qui la désignent).
  *
+ * Fonctions (journal `blockly-suites`, phase 0 validée le 2026-12-10) : blocs de Blockly
+ * « pour … » et « pour … retourner », retrouvés par leur nom sans tenir compte des majuscules (comme
+ * Blockly). Les paramètres ne vivent que dans l'appel : la variable du même nom retrouve ensuite
+ * sa valeur. Les autres variables sont communes à tout le programme (comme Scratch).
+ *
  * Sans dépendance à Blockly : s'exécute aussi bien dans le navigateur que sous Node (correction).
  */
 
@@ -45,7 +50,12 @@ export type ErreurProgramme =
 	| { type: 'hors-liste'; rang: number; longueur: number; blocId: string }
 	| { type: 'pas-nul'; blocId: string }
 	| { type: 'liste-trop-grande'; blocId: string }
-	| { type: 'texte-trop-long'; blocId: string };
+	| { type: 'texte-trop-long'; blocId: string }
+	| { type: 'trop-d-appels' }
+	| { type: 'fonction-inconnue'; nom: string; blocId: string }
+	| { type: 'parametre-sans-valeur'; parametre: string; fonction: string; blocId: string }
+	| { type: 'rendre-hors-fonction'; blocId: string }
+	| { type: 'fonction-sans-resultat'; nom: string; blocId: string };
 
 interface Execution {
 	/** Lignes de la console, dans l'ordre (au plus `SORTIES_MAX`). */
@@ -104,6 +114,19 @@ export const LONGUEUR_TEXTE_MAX = 10_000;
 /** Variables différentes au plus dans un programme. */
 export const VARIABLES_MAX_PROGRAMME = 50;
 
+/** Appels de fonction imbriqués au plus (une fonction qui s'appelle elle-même). */
+export const APPELS_IMBRIQUES_MAX = 200;
+
+/**
+ * Blocs en cours d'exécution imbriqués au plus (évaluations et piles d'instructions, toutes
+ * fonctions comprises). Garde de la pile de JavaScript : 200 appels dont chacun imbrique une
+ * expression profonde la déborderaient vers 1 400 niveaux sous Node (revue de la PR (a),
+ * `blockly-suites`) ; la borne, la même partout, fait que serveur et navigateur rendent le même
+ * verdict. Atteinte dans une fonction → `trop-d-appels` ; hors fonction, la lecture (1 000
+ * niveaux d'entrées) la rend presque inatteignable → illisible.
+ */
+const IMBRICATION_EXECUTION_MAX = 1_000;
+
 /** Chiffres significatifs affichés : 0,1 + 0,2 s'écrit 0,3. */
 const CHIFFRES_AFFICHES = 12;
 
@@ -129,7 +152,15 @@ const INSTRUCTIONS: ReadonlySet<string> = new Set([
 	'controls_whileUntil',
 	'controls_for',
 	'liste_ajouter',
+	'procedures_callnoreturn',
+	'procedures_ifreturn',
 	...INSTRUCTIONS_TORTUE
+]);
+
+/** Définitions de fonction : toujours en tête de pile, jamais exécutées à leur place. */
+const DEFINITIONS: ReadonlySet<string> = new Set([
+	'procedures_defnoreturn',
+	'procedures_defreturn'
 ]);
 
 /** Blocs valeurs (une pile qui commence par l'un d'eux ne fait rien : ignorée). */
@@ -148,14 +179,19 @@ export const VALEURS: ReadonlySet<string> = new Set([
 	'text_length',
 	'lists_create_with',
 	'lists_length',
-	'liste_element'
+	'liste_element',
+	'procedures_callreturn'
 ]);
 
 /** Tous les blocs que le moteur sait exécuter : la boîte à outils n'en propose pas d'autre. */
-export const BLOCS_PROGRAMME: ReadonlySet<string> = new Set([...INSTRUCTIONS, ...VALEURS]);
+export const BLOCS_PROGRAMME: ReadonlySet<string> = new Set([
+	...INSTRUCTIONS,
+	...VALEURS,
+	...DEFINITIONS
+]);
 
-/** Entrées qui portent des instructions : DO, DO0, DO1…, ELSE. */
-const ENTREE_INSTRUCTIONS = /^(?:DO\d*|ELSE)$/;
+/** Entrées qui portent des instructions : DO, DO0, DO1…, ELSE, STACK (corps d'une fonction). */
+const ENTREE_INSTRUCTIONS = /^(?:DO\d*|ELSE|STACK)$/;
 
 const OPERATIONS = ['ADD', 'MINUS', 'MULTIPLY', 'DIVIDE', 'POWER'] as const;
 
@@ -276,6 +312,16 @@ export function messageErreurProgramme(erreur: ErreurProgramme): string {
 			return `Une liste a ${TAILLE_LISTE_MAX.toLocaleString('fr-FR')} éléments au plus.`;
 		case 'texte-trop-long':
 			return `Un texte a ${LONGUEUR_TEXTE_MAX.toLocaleString('fr-FR')} caractères au plus.`;
+		case 'trop-d-appels':
+			return 'Trop d’appels imbriqués : le programme a été arrêté.';
+		case 'fonction-inconnue':
+			return `La fonction « ${erreur.nom} » n’existe pas (ou son bloc est désactivé).`;
+		case 'parametre-sans-valeur':
+			return `Il manque la valeur du paramètre « ${erreur.parametre} » dans cet appel de « ${erreur.fonction} ».`;
+		case 'rendre-hors-fonction':
+			return 'Le bloc « si … retourner » ne s’utilise que dans une fonction.';
+		case 'fonction-sans-resultat':
+			return `La fonction « ${erreur.nom} » ne rend pas de résultat : elle ne peut pas servir de valeur.`;
 	}
 }
 
@@ -299,6 +345,51 @@ class Arret extends Error {
 	}
 }
 
+/** « si … retourner » : sortie de la fonction en cours, avec son résultat éventuel. */
+class Retour extends Error {
+	constructor(readonly valeur: Valeur | undefined) {
+		super('retour');
+	}
+}
+
+interface Parametre {
+	nom: string;
+	/** Identifiant de la variable Blockly du paramètre. */
+	id: string;
+}
+
+/** Nom d'une fonction (champ NAME d'une définition) ; illisible s'il manque. */
+function nomDeDefinition(definition: BlocLu): string {
+	const nom = definition.champs.NAME;
+	if (typeof nom !== 'string' || nom === '') throw new ProgrammeIllisible();
+	return nom;
+}
+
+/** Nom de la fonction appelée (`extraState.name` d'un appel) ; illisible s'il manque. */
+function nomAppele(appel: BlocLu): string {
+	const extra = appel.extra;
+	if (typeof extra !== 'object' || extra === null) throw new ProgrammeIllisible();
+	const nom: unknown = (extra as Record<string, unknown>).name;
+	if (typeof nom !== 'string' || nom === '') throw new ProgrammeIllisible();
+	return nom;
+}
+
+/** Paramètres d'une définition (`extraState.params`) ; illisible si l'un est mal formé. */
+function parametresDe(definition: BlocLu): Parametre[] {
+	const extra = definition.extra;
+	if (extra === undefined || extra === null) return [];
+	if (typeof extra !== 'object') throw new ProgrammeIllisible();
+	const brut: unknown = (extra as Record<string, unknown>).params;
+	if (brut === undefined) return [];
+	if (!Array.isArray(brut)) throw new ProgrammeIllisible();
+	return brut.map((p: unknown) => {
+		if (typeof p !== 'object' || p === null) throw new ProgrammeIllisible();
+		const { name, id } = p as Record<string, unknown>;
+		if (typeof name !== 'string' || typeof id !== 'string') throw new ProgrammeIllisible();
+		return { nom: name, id };
+	});
+}
+
 /** Premier bloc inconnu (ou à une place qui n'est pas la sienne) d'une pile, désactivés compris. */
 function premierBlocInconnu(bloc: BlocLu | undefined, attendu: SorteDeBloc): BlocLu | null {
 	for (let courant = bloc; courant; courant = courant.suivant) {
@@ -313,6 +404,18 @@ function premierBlocInconnu(bloc: BlocLu | undefined, attendu: SorteDeBloc): Blo
 		}
 		// Une valeur n'a pas de suivant
 		if (attendu === 'valeur') return null;
+	}
+	return null;
+}
+
+/** Premier bloc inconnu d'une définition de fonction : corps (STACK) et résultat (RETURN). */
+function premierInconnuDeDefinition(definition: BlocLu): BlocLu | null {
+	// Rien ne s'accroche sous une définition dans Blockly : un état forgé est refusé
+	if (definition.suivant) return definition;
+	for (const [nom, entree] of Object.entries(definition.entrees)) {
+		if (nom !== 'STACK' && nom !== 'RETURN') return definition;
+		const inconnu = premierBlocInconnu(entree, nom === 'STACK' ? 'instruction' : 'valeur');
+		if (inconnu) return inconnu;
 	}
 	return null;
 }
@@ -369,11 +472,15 @@ export function executerProgramme(
 	// Lecture et vérification, avant toute exécution
 	let piles: BlocLu[];
 	let noms: Map<string, string>;
+	/** Définitions actives, par nom en minuscules. */
+	const definitions = new Map<string, BlocLu>();
 	try {
 		piles = lirePiles(etat, VALEURS);
 		noms = nomsDesVariables(etat);
 		for (const pile of piles) {
-			const inconnu = premierBlocInconnu(pile, 'instruction');
+			const inconnu = DEFINITIONS.has(pile.type)
+				? premierInconnuDeDefinition(pile)
+				: premierBlocInconnu(pile, 'instruction');
 			if (inconnu) {
 				return rendu({ type: 'bloc-inconnu', typeBloc: inconnu.type, blocId: inconnu.id });
 			}
@@ -389,6 +496,16 @@ export function executerProgramme(
 			}
 		}
 		if (vues.size > VARIABLES_MAX_PROGRAMME) return rendu({ type: 'trop-de-variables' });
+		for (const pile of piles) {
+			if (!DEFINITIONS.has(pile.type)) continue;
+			// Lus même désactivés : une forme fausse reste illisible
+			const cle = nomDeDefinition(pile).toLowerCase();
+			parametresDe(pile);
+			if (!pile.actif) continue;
+			// Blockly n'en laisse pas deux du même nom
+			if (definitions.has(cle)) throw new ProgrammeIllisible();
+			definitions.set(cle, pile);
+		}
 	} catch {
 		return rendu({ type: 'programme-illisible' });
 	}
@@ -415,6 +532,79 @@ export function executerProgramme(
 			return champ.id;
 		}
 		throw new ProgrammeIllisible();
+	}
+
+	/** Définitions des appels en cours, de la plus ancienne à la plus récente. */
+	const appelsEnCours: BlocLu[] = [];
+
+	/**
+	 * Exécute la fonction appelée par `appel` ; rend son résultat (`undefined` pour une fonction
+	 * sans résultat). Les arguments sont calculés avant l'appel, avec les valeurs de l'appelant ;
+	 * les paramètres retrouvent ensuite leur valeur d'avant (ou aucune).
+	 */
+	function appeler(appel: BlocLu): Valeur | undefined {
+		const nom = nomAppele(appel);
+		const definition = definitions.get(nom.toLowerCase());
+		if (!definition) throw new Arret({ type: 'fonction-inconnue', nom, blocId: appel.id });
+		const parametres = parametresDe(definition);
+		const valeurs = parametres.map((parametre, k) => {
+			const entree = appel.entrees[`ARG${k}`];
+			if (!entree) {
+				throw new Arret({
+					type: 'parametre-sans-valeur',
+					parametre: parametre.nom,
+					fonction: nomDeDefinition(definition),
+					blocId: appel.id
+				});
+			}
+			return evaluer(entree);
+		});
+		if (appelsEnCours.length >= APPELS_IMBRIQUES_MAX) throw new Arret({ type: 'trop-d-appels' });
+
+		const avant = parametres.map((parametre) => variables.get(parametre.id));
+		parametres.forEach((parametre, k) => variables.set(parametre.id, valeurs[k]));
+		appelsEnCours.push(definition);
+		try {
+			try {
+				executerPile(definition.entrees.STACK);
+			} catch (sortie) {
+				if (sortie instanceof Retour) return sortie.valeur;
+				throw sortie;
+			}
+			return definition.type === 'procedures_defreturn'
+				? valeurDe(definition, 'RETURN')
+				: undefined;
+		} finally {
+			appelsEnCours.pop();
+			parametres.forEach((parametre, k) => {
+				const valeur = avant[k];
+				if (valeur === undefined) variables.delete(parametre.id);
+				else variables.set(parametre.id, valeur);
+			});
+		}
+	}
+
+	/** « si … retourner » : sort de la fonction en cours si la condition est vraie. */
+	function siRendre(bloc: BlocLu): void {
+		const definition = appelsEnCours.at(-1);
+		if (!definition) throw new Arret({ type: 'rendre-hors-fonction', blocId: bloc.id });
+		if (!conditionDe(bloc, 'CONDITION')) return;
+		throw new Retour(
+			definition.type === 'procedures_defreturn' ? valeurDe(bloc, 'VALUE') : undefined
+		);
+	}
+
+	/** Blocs en cours d'exécution, imbriqués (`IMBRICATION_EXECUTION_MAX`). */
+	let imbrication = 0;
+
+	/** Entre dans un bloc ; le `finally` de l'appelant en ressort. */
+	function entrer(): void {
+		if (imbrication >= IMBRICATION_EXECUTION_MAX) {
+			throw appelsEnCours.length > 0
+				? new Arret({ type: 'trop-d-appels' })
+				: new ProgrammeIllisible();
+		}
+		imbrication++;
 	}
 
 	function compterUnPas(): void {
@@ -515,102 +705,118 @@ export function executerProgramme(
 	}
 
 	function evaluer(bloc: BlocLu): Valeur {
-		// Un pas par bloc évalué, feuilles comprises (revue de la PR 1a)
-		compterUnPas();
-		switch (bloc.type) {
-			case 'math_number': {
-				const brut = bloc.champs.NUM;
-				const n = typeof brut === 'number' || typeof brut === 'string' ? Number(brut) : NaN;
-				// `Number('')` vaut 0 : un champ vide est illisible, pas zéro
-				if (Number.isNaN(n) || (typeof brut === 'string' && brut.trim() === '')) {
+		entrer();
+		try {
+			// Un pas par bloc évalué, feuilles comprises (revue de la PR 1a)
+			compterUnPas();
+			switch (bloc.type) {
+				case 'math_number': {
+					const brut = bloc.champs.NUM;
+					const n = typeof brut === 'number' || typeof brut === 'string' ? Number(brut) : NaN;
+					// `Number('')` vaut 0 : un champ vide est illisible, pas zéro
+					if (Number.isNaN(n) || (typeof brut === 'string' && brut.trim() === '')) {
+						throw new ProgrammeIllisible();
+					}
+					return fini(n, bloc);
+				}
+				case 'text':
+					return texteBorne(bloc, typeof bloc.champs.TEXT === 'string' ? bloc.champs.TEXT : '');
+				case 'logic_boolean':
+					return bloc.champs.BOOL === 'TRUE';
+				case 'variables_get':
+					return lireVariable(bloc);
+				case 'math_arithmetic': {
+					const op = OPERATIONS.find((o) => o === bloc.champs.OP);
+					if (!op) throw new ProgrammeIllisible();
+					const a = nombreDe(bloc, 'A');
+					const b = nombreDe(bloc, 'B');
+					if (op === 'ADD') return fini(a + b, bloc);
+					if (op === 'MINUS') return fini(a - b, bloc);
+					if (op === 'MULTIPLY') return fini(a * b, bloc);
+					// 0 puissance −1 = 1 ÷ 0
+					if (op === 'POWER' && !(a === 0 && b < 0)) return fini(a ** b, bloc);
+					if (b === 0 || op === 'POWER') {
+						throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+					}
+					return fini(a / b, bloc);
+				}
+				case 'math_modulo': {
+					const a = nombreDe(bloc, 'DIVIDEND');
+					const b = Math.abs(nombreDe(bloc, 'DIVISOR'));
+					if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+					// Reste euclidien : jamais négatif (le reste de −7 par 3 est 2)
+					return fini(Math.max(0, a - b * Math.floor(a / b)), bloc);
+				}
+				case 'math_random_int': {
+					let a = entierDe(bloc, 'FROM');
+					let b = entierDe(bloc, 'TO');
+					if (a > b) [a, b] = [b, a];
+					return a + Math.min(b - a, Math.floor(alea() * (b - a + 1)));
+				}
+				case 'logic_compare': {
+					const op = bloc.champs.OP;
+					const a = valeurDe(bloc, 'A');
+					const b = valeurDe(bloc, 'B');
+					if (op === 'EQ') return egales(a, b, compterUnPas);
+					if (op === 'NEQ') return !egales(a, b, compterUnPas);
+					if (typeof a !== 'number') throw erreurDeType(bloc, 'nombre', a);
+					if (typeof b !== 'number') throw erreurDeType(bloc, 'nombre', b);
+					const egal = egauxCalcul(a, b);
+					if (op === 'LT') return a < b && !egal;
+					if (op === 'LTE') return a < b || egal;
+					if (op === 'GT') return a > b && !egal;
+					if (op === 'GTE') return a > b || egal;
 					throw new ProgrammeIllisible();
 				}
-				return fini(n, bloc);
-			}
-			case 'text':
-				return texteBorne(bloc, typeof bloc.champs.TEXT === 'string' ? bloc.champs.TEXT : '');
-			case 'logic_boolean':
-				return bloc.champs.BOOL === 'TRUE';
-			case 'variables_get':
-				return lireVariable(bloc);
-			case 'math_arithmetic': {
-				const op = OPERATIONS.find((o) => o === bloc.champs.OP);
-				if (!op) throw new ProgrammeIllisible();
-				const a = nombreDe(bloc, 'A');
-				const b = nombreDe(bloc, 'B');
-				if (op === 'ADD') return fini(a + b, bloc);
-				if (op === 'MINUS') return fini(a - b, bloc);
-				if (op === 'MULTIPLY') return fini(a * b, bloc);
-				// 0 puissance −1 = 1 ÷ 0
-				if (op === 'POWER' && !(a === 0 && b < 0)) return fini(a ** b, bloc);
-				if (b === 0 || op === 'POWER') {
-					throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+				case 'logic_operation': {
+					const op = bloc.champs.OP;
+					if (op !== 'AND' && op !== 'OR') throw new ProgrammeIllisible();
+					// Évaluation courte : `x ≠ 0 et 1 ÷ x > 2` ne divise pas par 0
+					if (op === 'AND') return conditionDe(bloc, 'A') && conditionDe(bloc, 'B');
+					return conditionDe(bloc, 'A') || conditionDe(bloc, 'B');
 				}
-				return fini(a / b, bloc);
-			}
-			case 'math_modulo': {
-				const a = nombreDe(bloc, 'DIVIDEND');
-				const b = Math.abs(nombreDe(bloc, 'DIVISOR'));
-				if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
-				// Reste euclidien : jamais négatif (le reste de −7 par 3 est 2)
-				return fini(Math.max(0, a - b * Math.floor(a / b)), bloc);
-			}
-			case 'math_random_int': {
-				let a = entierDe(bloc, 'FROM');
-				let b = entierDe(bloc, 'TO');
-				if (a > b) [a, b] = [b, a];
-				return a + Math.min(b - a, Math.floor(alea() * (b - a + 1)));
-			}
-			case 'logic_compare': {
-				const op = bloc.champs.OP;
-				const a = valeurDe(bloc, 'A');
-				const b = valeurDe(bloc, 'B');
-				if (op === 'EQ') return egales(a, b, compterUnPas);
-				if (op === 'NEQ') return !egales(a, b, compterUnPas);
-				if (typeof a !== 'number') throw erreurDeType(bloc, 'nombre', a);
-				if (typeof b !== 'number') throw erreurDeType(bloc, 'nombre', b);
-				const egal = egauxCalcul(a, b);
-				if (op === 'LT') return a < b && !egal;
-				if (op === 'LTE') return a < b || egal;
-				if (op === 'GT') return a > b && !egal;
-				if (op === 'GTE') return a > b || egal;
-				throw new ProgrammeIllisible();
-			}
-			case 'logic_operation': {
-				const op = bloc.champs.OP;
-				if (op !== 'AND' && op !== 'OR') throw new ProgrammeIllisible();
-				// Évaluation courte : `x ≠ 0 et 1 ÷ x > 2` ne divise pas par 0
-				if (op === 'AND') return conditionDe(bloc, 'A') && conditionDe(bloc, 'B');
-				return conditionDe(bloc, 'A') || conditionDe(bloc, 'B');
-			}
-			case 'logic_negate':
-				return !conditionDe(bloc, 'BOOL');
-			case 'text_join': {
-				let texte = '';
-				for (const morceau of morceaux(bloc)) {
-					texte = texteBorne(bloc, texte + ecrireValeur(morceau, compterUnPas));
+				case 'logic_negate':
+					return !conditionDe(bloc, 'BOOL');
+				case 'text_join': {
+					let texte = '';
+					for (const morceau of morceaux(bloc)) {
+						texte = texteBorne(bloc, texte + ecrireValeur(morceau, compterUnPas));
+					}
+					return texte;
 				}
-				return texte;
-			}
-			case 'text_length':
-			case 'lists_length': {
-				const valeur = valeurDe(bloc, 'VALUE');
-				if (typeof valeur === 'string' || Array.isArray(valeur)) return valeur.length;
-				throw erreurDeType(bloc, bloc.type === 'text_length' ? 'texte' : 'liste', valeur);
-			}
-			case 'lists_create_with': {
-				return morceaux(bloc);
-			}
-			case 'liste_element': {
-				const rang = entierDe(bloc, 'RANG');
-				const liste = listeDe(bloc, 'LISTE');
-				if (rang < 1 || rang > liste.length) {
-					throw new Arret({ type: 'hors-liste', rang, longueur: liste.length, blocId: bloc.id });
+				case 'text_length':
+				case 'lists_length': {
+					const valeur = valeurDe(bloc, 'VALUE');
+					if (typeof valeur === 'string' || Array.isArray(valeur)) return valeur.length;
+					throw erreurDeType(bloc, bloc.type === 'text_length' ? 'texte' : 'liste', valeur);
 				}
-				return liste[rang - 1];
+				case 'lists_create_with': {
+					return morceaux(bloc);
+				}
+				case 'liste_element': {
+					const rang = entierDe(bloc, 'RANG');
+					const liste = listeDe(bloc, 'LISTE');
+					if (rang < 1 || rang > liste.length) {
+						throw new Arret({ type: 'hors-liste', rang, longueur: liste.length, blocId: bloc.id });
+					}
+					return liste[rang - 1];
+				}
+				case 'procedures_callreturn': {
+					const resultat = appeler(bloc);
+					if (resultat === undefined) {
+						throw new Arret({
+							type: 'fonction-sans-resultat',
+							nom: nomAppele(bloc),
+							blocId: bloc.id
+						});
+					}
+					return resultat;
+				}
 			}
+			throw new ProgrammeIllisible();
+		} finally {
+			imbrication--;
 		}
-		throw new ProgrammeIllisible();
 	}
 
 	function afficher(valeur: Valeur): void {
@@ -718,62 +924,73 @@ export function executerProgramme(
 	}
 
 	function executerPile(bloc: BlocLu | undefined): void {
-		for (let courant = bloc; courant; courant = courant.suivant) {
-			if (!courant.actif) continue;
-			compterUnPas();
-			switch (courant.type) {
-				case 'text_print':
-					afficher(valeurDe(courant, 'TEXT'));
-					break;
-				case 'variables_set':
-					variables.set(idDeVariable(courant), valeurDe(courant, 'VALUE'));
-					break;
-				case 'math_change': {
-					const avant = lireVariable(courant);
-					if (typeof avant !== 'number') throw erreurDeType(courant, 'nombre', avant);
-					variables.set(idDeVariable(courant), fini(avant + nombreDe(courant, 'DELTA'), courant));
-					break;
-				}
-				case 'controls_if':
-					si(courant);
-					break;
-				case 'controls_repeat':
-					repeter(toursDe(courant, Number(courant.champs.TIMES)), courant.entrees.DO);
-					break;
-				case 'controls_repeat_ext':
-					repeter(toursDe(courant, nombreDe(courant, 'TIMES')), courant.entrees.DO);
-					break;
-				case 'controls_whileUntil': {
-					const jusqua = courant.champs.MODE === 'UNTIL';
-					for (;;) {
-						// Un tour compte même vide : une boucle sans fin s'arrête
-						compterUnPas();
-						if (conditionDe(courant, 'BOOL') === jusqua) break;
-						executerPile(courant.entrees.DO);
+		entrer();
+		try {
+			for (let courant = bloc; courant; courant = courant.suivant) {
+				if (!courant.actif) continue;
+				compterUnPas();
+				switch (courant.type) {
+					case 'text_print':
+						afficher(valeurDe(courant, 'TEXT'));
+						break;
+					case 'variables_set':
+						variables.set(idDeVariable(courant), valeurDe(courant, 'VALUE'));
+						break;
+					case 'math_change': {
+						const avant = lireVariable(courant);
+						if (typeof avant !== 'number') throw erreurDeType(courant, 'nombre', avant);
+						variables.set(idDeVariable(courant), fini(avant + nombreDe(courant, 'DELTA'), courant));
+						break;
 					}
-					break;
-				}
-				case 'controls_for':
-					pour(courant);
-					break;
-				case 'liste_ajouter': {
-					const element = valeurDe(courant, 'ELEMENT');
-					const liste = listeDe(courant, 'LISTE');
-					if (liste.length >= TAILLE_LISTE_MAX) {
-						throw new Arret({ type: 'liste-trop-grande', blocId: courant.id });
+					case 'controls_if':
+						si(courant);
+						break;
+					case 'controls_repeat':
+						repeter(toursDe(courant, Number(courant.champs.TIMES)), courant.entrees.DO);
+						break;
+					case 'controls_repeat_ext':
+						repeter(toursDe(courant, nombreDe(courant, 'TIMES')), courant.entrees.DO);
+						break;
+					case 'controls_whileUntil': {
+						const jusqua = courant.champs.MODE === 'UNTIL';
+						for (;;) {
+							// Un tour compte même vide : une boucle sans fin s'arrête
+							compterUnPas();
+							if (conditionDe(courant, 'BOOL') === jusqua) break;
+							executerPile(courant.entrees.DO);
+						}
+						break;
 					}
-					liste.push(element);
-					break;
+					case 'controls_for':
+						pour(courant);
+						break;
+					case 'liste_ajouter': {
+						const element = valeurDe(courant, 'ELEMENT');
+						const liste = listeDe(courant, 'LISTE');
+						if (liste.length >= TAILLE_LISTE_MAX) {
+							throw new Arret({ type: 'liste-trop-grande', blocId: courant.id });
+						}
+						liste.push(element);
+						break;
+					}
+					case 'procedures_callnoreturn':
+						appeler(courant);
+						break;
+					case 'procedures_ifreturn':
+						siRendre(courant);
+						break;
+					default:
+						if (!INSTRUCTIONS_TORTUE.has(courant.type)) throw new ProgrammeIllisible();
+						instructionTortue(courant);
 				}
-				default:
-					if (!INSTRUCTIONS_TORTUE.has(courant.type)) throw new ProgrammeIllisible();
-					instructionTortue(courant);
 			}
+		} finally {
+			imbrication--;
 		}
 	}
 
 	try {
-		for (const pile of piles) executerPile(pile);
+		for (const pile of piles) if (!DEFINITIONS.has(pile.type)) executerPile(pile);
 	} catch (erreur) {
 		if (erreur instanceof Arret) return rendu(erreur.erreur);
 		// ProgrammeIllisible, ou une pile d'appels épuisée par une imbrication extrême
