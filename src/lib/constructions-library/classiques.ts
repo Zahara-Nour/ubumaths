@@ -1,6 +1,7 @@
 /**
  * Les constructions classiques de la bibliothèque `/constructions` : les 25 du lot 1
- * (CE2 → 5e) ici, les 13 du lot 2 dans `classiques-lot2.ts`.
+ * (CE2 → 5e) ici, les 13 du lot 2 dans `classiques-lot2.ts`, les 27 du lot 3
+ * (programme de 6e à 3e) dans `classiques-lot3.ts`.
  *
  * Chantier constructions-bibliotheque, PR 2 du lot 1. Scripts écrits de zéro dans
  * le DSL de géométrie, avec les chorégraphies du moteur `constructions-v2` quand
@@ -21,6 +22,7 @@
 
 import type { LibraryGrade } from './library.ts';
 import { LOT_2_CONSTRUCTIONS } from './classiques-lot2.ts';
+import { LOT_3_CONSTRUCTIONS } from './classiques-lot3.ts';
 
 // ===== Types =====
 
@@ -851,8 +853,9 @@ export const LOT_1_CONSTRUCTIONS: ClassicConstruction[] = [
 	}
 ];
 
-/** Toute la bibliothèque (lot 1 et lot 2 de `classiques-lot2.ts`), rangée par rang. */
+/** Toute la bibliothèque (lots 1, 2 et 3), rangée par rang. */
 export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 	...LOT_1_CONSTRUCTIONS,
-	...LOT_2_CONSTRUCTIONS
+	...LOT_2_CONSTRUCTIONS,
+	...LOT_3_CONSTRUCTIONS
 ].sort((a, b) => a.rank - b.rank);
