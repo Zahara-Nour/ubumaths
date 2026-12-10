@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 validée._
+_Mis à jour le 2026-12-10, PR (a) en revue._
 
-- **État** : phase 0 validée (Q0 à Q6, question d'accès de (c)) · **Prochaine action** : PR (a) fonctions, branche `feat/blockly-fonctions` · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` (tortue et calcul en prod) ne se touche pas, le moteur de « Blocs » est `src/lib/shared/blockly/programme/` · **Worktree / branche** : `ubumaths-wt-blockly-suites` / `feat/blockly-fonctions`.
+- **État** : PR (a) fonctions codée (moteur, boîte « Fonctions », exigence « fonction »), tests verts, vue à l'écran ; revue `code-reviewer` (opus) en cours, PR pas encore ouverte · **Prochaine action** : corriger la revue, ouvrir la PR, merger au vert ; puis (b) « demander un nombre » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; Blockly écrit « retourner » (pas « rendre ») · **Worktree / branche** : `ubumaths-wt-blockly-suites` / `feat/blockly-fonctions`.
 
 ## 1. Origine
 
@@ -27,3 +27,12 @@ Suite du chantier `blockly-playground` (clos le 2026-12-09, journal `docs/archiv
   - **Question d'accès** (validée) : les élèves de la classe lisent, dans le chapitre, titre, consigne et programme de départ d'un exercice non public publié dans ce chapitre — jamais la solution ni les cas cachés ; c'est ce qu'une affectation donne déjà, plus la place dans le chapitre. Personne d'autre ne gagne d'accès.
 - **(d) « Archiver »**
   - **Q6 A** : archiver un **exercice** de « Mes exercices » : il sort de la liste (onglet « Archivés »), rien n'est effacé, il ne peut plus être donné. Pas d'archivage d'affectation (« Retirer » garde déjà les essais).
+
+## 3. PR (a) — fonctions (2026-12-10, branche `feat/blockly-fonctions`)
+
+- **Moteur** (`programme/interpreteur.ts`) : blocs `procedures_*` de Blockly ; définitions = piles à part, retrouvées par nom sans majuscules ; paramètres sauvés puis rendus (valeur d'avant ou aucune) ; « si … retourner » par exception `Retour` ; `APPELS_IMBRIQUES_MAX = 200` ; erreurs `trop-d-appels`, `fonction-inconnue`, `parametre-sans-valeur`, `rendre-hors-fonction`, `fonction-sans-resultat`.
+- **Boîte à outils** : catégorie dynamique `PROCEDURE` (« Fonctions ») ; test : tout ce que Blockly y propose est connu du moteur.
+- **Aperçu Python** : celui de Blockly, juste (`global` pour les variables communes, pas pour le paramètre) ; figé par un test.
+- **Exercices** : exigence `fonction` (définition ET appel actifs), case « Doit définir une fonction et s’en servir », phrase « Définis une fonction et sers-t’en. » ; `.default(false)` pour les exercices déjà en base (test d'intégration des routes mis à jour : la lecture rend `fonction: false`).
+- **Choix fait seul (à signaler à David)** : l'exigence demande une définition **et** un appel (« définir » seul laisserait passer une fonction jamais utilisée) ; libellés alignés sur Blockly : « si … retourner ».
+- **Vu à l'écran** (Chromium, serveur du worktree) : factorielles 1 à 6 par une fonction récursive, catégorie « Fonctions » ouverte, erreur « Il manque la valeur du paramètre « n » dans cet appel de « fact ». » avec le bloc surligné, case du formulaire du prof ; 0 erreur de console.
