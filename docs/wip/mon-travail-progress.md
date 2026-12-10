@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, état des lieux complété._
 
-- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. Q1 reposée à David le 2026-12-10.
+- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1 tranchée (A)** ; Q2 posée le 2026-12-10.
 - **Prochaine action** : reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
 - **En attente de David** : ses réponses à Q1–Q4.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
@@ -41,3 +41,7 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - **Q2. Qui remplit « Mon travail » ?** Le cahier de texte, c'est acquis. Garde-t-on aussi une distribution hors du cahier de texte ? Si oui, a-t-elle sa propre existence, ou crée-t-elle un travail à faire dans le cahier ?
 - **Q3. Un travail à faire peut-il pointer vers une ressource suivie ?** Exemple : « Pour jeudi : fiche 3 » donnerait « fait / pas fait » et des résultats, pas seulement un lien.
 - **Q4. « Mon travail » dit-il aussi quoi faire aujourd'hui ?** S'avancer, automatismes, préparer le prochain contrôle d'après son programme (rejoint « Ma semaine » et « Préparer mon contrôle »).
+
+## 4. Réponses de David
+
+- **Q1 → A (2026-12-10)** : publier dans un chapitre = **ranger**, rien de plus. Faire faire un contenu est un **second geste** (par exemple « Pour jeudi : fiche 3 » dans le cahier de texte). Conséquence à porter dans l'ADR : la fiche publiée cessera d'être distribuée d'office (ADR 0005 à amender) ; un exercice Blocs publié est seulement rangé dans le chapitre.
