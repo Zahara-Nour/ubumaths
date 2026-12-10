@@ -1,0 +1,305 @@
+{
+	"title": "Reconnaître une addition bien posée",
+	"description": "QCM à quatre grilles, deux additions bien posées et calées à gauche : 345 + 27 ; 1 245 + 87 ; 1 245 + 387 + 56",
+	"grades": ["CE2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Coche les additions bien posées.\n\n````choix\nplusieurs: oui\n- ```operation\n  calcul: {{a}} + {{b}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{a}} + {{b}}\n  cases: termes\n  alignement: gauche\n  ```\n- ```operation\n  calcul: {{p}} + {{q}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{p}} + {{q}}\n  cases: termes\n  alignement: gauche\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "11..99"
+				},
+				{
+					"name": "p",
+					"expression": "101..999"
+				},
+				{
+					"name": "q",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["a != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2"
+				}
+			],
+			"hint": "Pour poser, on met les unités sous les unités, les dizaines sous les dizaines… en partant de la droite.",
+			"correction": {
+				"steps": [
+					"Pour poser une addition, on met les unités sous les unités, les dizaines sous les dizaines… : les nombres sont calés à droite.",
+					"Calée à gauche, les nombres commencent dans la même colonne. Le premier chiffre de ${{b}}$ est alors sous les centaines de ${{a}}$ : il ne vaut plus ce qu’il vaut. Les grilles calées à gauche sont fausses.",
+					"$\\textcolor{{{color:primary.0}}}{\\text{Les additions bien posées}}$ :\n\n```operation\ncalcul: {{a}} + {{b}}\ncases: termes\n```\n\n```operation\ncalcul: {{p}} + {{q}}\ncases: termes\n```"
+				]
+			}
+		},
+		{
+			"statement": "Coche les additions bien posées.\n\n````choix\nplusieurs: oui\n- ```operation\n  calcul: {{a}} + {{b}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{a}} + {{b}}\n  cases: termes\n  alignement: gauche\n  ```\n- ```operation\n  calcul: {{p}} + {{q}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{p}} + {{q}}\n  cases: termes\n  alignement: gauche\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "b",
+					"expression": "11..999"
+				},
+				{
+					"name": "p",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "q",
+					"expression": "11..999"
+				}
+			],
+			"conditions": ["a != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2"
+				}
+			],
+			"hint": "Pour poser, on met les unités sous les unités, les dizaines sous les dizaines… en partant de la droite.",
+			"correction": {
+				"steps": [
+					"Pour poser une addition, on met les unités sous les unités, les dizaines sous les dizaines… : les nombres sont calés à droite.",
+					"Calée à gauche, les nombres commencent dans la même colonne. Le premier chiffre de ${{b}}$ est alors sous les milliers de ${{a}}$ : il ne vaut plus ce qu’il vaut. Les grilles calées à gauche sont fausses.",
+					"$\\textcolor{{{color:primary.0}}}{\\text{Les additions bien posées}}$ :\n\n```operation\ncalcul: {{a}} + {{b}}\ncases: termes\n```\n\n```operation\ncalcul: {{p}} + {{q}}\ncases: termes\n```"
+				]
+			}
+		},
+		{
+			"statement": "Coche les additions bien posées.\n\n````choix\nplusieurs: oui\n- ```operation\n  calcul: {{a}} + {{b}} + {{c}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{a}} + {{b}} + {{c}}\n  cases: termes\n  alignement: gauche\n  ```\n- ```operation\n  calcul: {{p}} + {{q}} + {{r}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{p}} + {{q}} + {{r}}\n  cases: termes\n  alignement: gauche\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "b",
+					"expression": "101..999"
+				},
+				{
+					"name": "c",
+					"expression": "11..99"
+				},
+				{
+					"name": "p",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "q",
+					"expression": "101..999"
+				},
+				{
+					"name": "r",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["a != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2"
+				}
+			],
+			"hint": "Pour poser, on met les unités sous les unités, les dizaines sous les dizaines… en partant de la droite.",
+			"correction": {
+				"steps": [
+					"Pour poser une addition, on met les unités sous les unités, les dizaines sous les dizaines… : les nombres sont calés à droite.",
+					"Calée à gauche, les nombres commencent dans la même colonne. Le premier chiffre de ${{c}}$ est alors sous les milliers de ${{a}}$ : il ne vaut plus ce qu’il vaut. Les grilles calées à gauche sont fausses.",
+					"$\\textcolor{{{color:primary.0}}}{\\text{Les additions bien posées}}$ :\n\n```operation\ncalcul: {{a}} + {{b}} + {{c}}\ncases: termes\n```\n\n```operation\ncalcul: {{p}} + {{q}} + {{r}}\ncases: termes\n```"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "345 + 27 : les deux grilles bien posées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27",
+				"p": "512",
+				"q": "64"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;2"]
+		},
+		{
+			"description": "345 + 27 : erreur, les deux grilles calées à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27",
+				"p": "512",
+				"q": "64"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;3"]
+		},
+		{
+			"description": "345 + 27 : erreur, une bonne et une calée à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27",
+				"p": "512",
+				"q": "64"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "345 + 27 : une seule des deux bonnes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27",
+				"p": "512",
+				"q": "64"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "1245 + 87 : les deux grilles bien posées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1245",
+				"b": "87",
+				"p": "3062",
+				"q": "415"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;2"]
+		},
+		{
+			"description": "1245 + 87 : erreur, les deux grilles calées à gauche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1245",
+				"b": "87",
+				"p": "3062",
+				"q": "415"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;3"]
+		},
+		{
+			"description": "1245 + 87 : erreur, une bonne et une calée à gauche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1245",
+				"b": "87",
+				"p": "3062",
+				"q": "415"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "1245 + 87 : une seule des deux bonnes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1245",
+				"b": "87",
+				"p": "3062",
+				"q": "415"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "1245 + 387 + 56 : les deux grilles bien posées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1245",
+				"b": "387",
+				"c": "56",
+				"p": "2318",
+				"q": "604",
+				"r": "73"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;2"]
+		},
+		{
+			"description": "1245 + 387 + 56 : erreur, les deux grilles calées à gauche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1245",
+				"b": "387",
+				"c": "56",
+				"p": "2318",
+				"q": "604",
+				"r": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;3"]
+		},
+		{
+			"description": "1245 + 387 + 56 : erreur, une bonne et une calée à gauche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1245",
+				"b": "387",
+				"c": "56",
+				"p": "2318",
+				"q": "604",
+				"r": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "1245 + 387 + 56 : une seule des deux bonnes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1245",
+				"b": "387",
+				"c": "56",
+				"p": "2318",
+				"q": "604",
+				"r": "73"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		}
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : addition et soustraction > calcul posé",
+		"point": "CE2-016"
+	}
+}

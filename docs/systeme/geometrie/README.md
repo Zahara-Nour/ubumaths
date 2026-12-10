@@ -304,8 +304,14 @@ _Vérifié le 2026-12-08._
   d'abord, puis segments et demi-droites, puis droites ; un `labelOffset` ne bouge pas. Activé par
   la prop `avoidLabelOverlap` de `GeometryCanvas` (défaut false), que seule `ConstructionCanvas`
   passe ; les exports SVG/TikZ/Typst gardent les places habituelles (E4).
+- **Primes** (`M'`, `d''`, `A″`) : le nom s'écrit avec l'apostrophe droite, que KaTeX_Main dessine
+  comme une apostrophe. À l'écran (`GeometryCanvas`, `ConstructionCanvas`) et dans l'export SVG,
+  les primes de **fin** de nom deviennent de vrais « ′ », 0,8 em, remontés de 35 %
+  (`rendering/label-primes.ts` `splitPrimes`, `components/geometry/PrimedLabel.svelte`) ; apostrophe
+  au milieu du nom, nom fait de primes seules ou plus de 4 primes : inchangé. TikZ et Typst
+  inchangés. Le nom stocké ne change pas (2026-12-10).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-10._
 
 ### Thème clair / sombre
 

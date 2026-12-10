@@ -92,6 +92,16 @@ const BOUCLES: ReadonlySet<string> = new Set([
 
 const CONDITIONS: ReadonlySet<string> = new Set(['controls_if']);
 
+const DEFINITIONS_DE_FONCTION: ReadonlySet<string> = new Set([
+	'procedures_defnoreturn',
+	'procedures_defreturn'
+]);
+
+const APPELS_DE_FONCTION: ReadonlySet<string> = new Set([
+	'procedures_callnoreturn',
+	'procedures_callreturn'
+]);
+
 /** Erreurs qui disent que le programme ne peut pas être lancé du tout, quel que soit le cas. */
 const ERREURS_DE_PROGRAMME: ReadonlySet<string> = new Set([
 	'vide',
@@ -254,6 +264,15 @@ export function exigencesManquantes(exigences: ExigencesExercice, programme: unk
 	}
 	if (exigences.condition && !actifs.some((type) => CONDITIONS.has(type))) {
 		messages.push('Ton programme doit utiliser une condition (« si »).');
+	}
+	if (
+		exigences.fonction === true &&
+		!(
+			actifs.some((type) => DEFINITIONS_DE_FONCTION.has(type)) &&
+			actifs.some((type) => APPELS_DE_FONCTION.has(type))
+		)
+	) {
+		messages.push('Ton programme doit définir une fonction et s’en servir.');
 	}
 	if (exigences.blocsMax !== null && nombre > exigences.blocsMax) {
 		messages.push(

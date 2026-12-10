@@ -143,6 +143,91 @@ const PROGRAMME_LISTES = {
 	}
 };
 
+/**
+ * Fonctions telles que Blockly les crée : « dire » (sans résultat, touche « total »), « carré(n) »
+ * (rend n × n) ; le programme met n à 5, affiche carré(7), appelle dire, affiche n.
+ */
+const PROGRAMME_FONCTIONS = {
+	variables: [
+		{ name: 'n', id: 'vn' },
+		{ name: 'total', id: 'vt' }
+	],
+	blocks: {
+		blocks: [
+			{
+				type: 'procedures_defnoreturn',
+				x: 0,
+				y: 0,
+				fields: { NAME: 'dire' },
+				inputs: {
+					STACK: {
+						block: {
+							type: 'variables_set',
+							fields: { VAR: { id: 'vt' } },
+							inputs: { VALUE: n(1) },
+							next: { block: { type: 'text_print', inputs: { TEXT: t('bonjour') } } }
+						}
+					}
+				}
+			},
+			{
+				type: 'procedures_defreturn',
+				x: 0,
+				y: 200,
+				extraState: { params: [{ name: 'n', id: 'vn' }] },
+				fields: { NAME: 'carré' },
+				inputs: {
+					RETURN: {
+						block: {
+							type: 'math_arithmetic',
+							fields: { OP: 'MULTIPLY' },
+							inputs: {
+								A: { block: { type: 'variables_get', fields: { VAR: { id: 'vn' } } } },
+								B: { block: { type: 'variables_get', fields: { VAR: { id: 'vn' } } } }
+							}
+						}
+					}
+				}
+			},
+			{
+				type: 'variables_set',
+				x: 0,
+				y: 400,
+				fields: { VAR: { id: 'vn' } },
+				inputs: { VALUE: n(5) },
+				next: {
+					block: {
+						type: 'procedures_callnoreturn',
+						extraState: { name: 'dire' },
+						next: {
+							block: {
+								type: 'text_print',
+								inputs: {
+									TEXT: {
+										block: {
+											type: 'procedures_callreturn',
+											extraState: { name: 'carré', params: ['n'] },
+											inputs: { ARG0: n(7) }
+										}
+									}
+								},
+								next: {
+									block: {
+										type: 'text_print',
+										inputs: {
+											TEXT: { block: { type: 'variables_get', fields: { VAR: { id: 'vn' } } } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		]
+	}
+};
+
 beforeAll(() => {
 	Blockly.setLocale(
 		Object.fromEntries(
@@ -180,6 +265,26 @@ describe('boîte à outils de la page « Blocs »', () => {
 		expect(types.filter((type) => !Blockly.Blocks[type])).toEqual([]);
 	});
 
+	it('propose la catégorie dynamique des fonctions ; elle ne donne que des blocs du moteur', () => {
+		const custom = (PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[]).map((c) => c.custom);
+		expect(custom).toContain('PROCEDURE');
+		// Avec une fonction de chaque sorte : « si … retourner » et les appels apparaissent
+		const etat = charger(PROGRAMME_FONCTIONS);
+		const offerts = Blockly.Procedures.flyoutCategory(etat as Blockly.WorkspaceSvg).map((item) =>
+			'type' in item ? String(item.type) : ''
+		);
+		expect(offerts).toEqual(
+			expect.arrayContaining([
+				'procedures_defnoreturn',
+				'procedures_defreturn',
+				'procedures_ifreturn',
+				'procedures_callnoreturn',
+				'procedures_callreturn'
+			])
+		);
+		expect(offerts.filter((type) => type && !BLOCS_PROGRAMME.has(type))).toEqual([]);
+	});
+
 	it('propose la catégorie dynamique des variables', () => {
 		const custom = (PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[]).map((c) => c.custom);
 		expect(custom).toContain('VARIABLE');
@@ -187,6 +292,12 @@ describe('boîte à outils de la page « Blocs »', () => {
 });
 
 describe('programme enregistré par Blockly', () => {
+	it('fonctions : carré(n) rendu, « dire » appelée, paramètre rendu à sa valeur', () => {
+		const etat = Blockly.serialization.workspaces.save(charger(PROGRAMME_FONCTIONS));
+		const resultat = executerProgramme(etat);
+		expect(resultat).toMatchObject({ ok: true, sorties: ['bonjour', '49', '5'] });
+	});
+
 	it('nominal : listes numérotées à partir de 1, « joindre » écrit le nombre', () => {
 		const etat = Blockly.serialization.workspaces.save(charger(PROGRAMME_LISTES));
 		const resultat = executerProgramme(etat);
@@ -218,6 +329,27 @@ describe('programme enregistré par Blockly', () => {
 });
 
 describe('aperçu Python', () => {
+	it('fonctions : def, return, appel ; « global » pour les variables communes, pas pour le paramètre', () => {
+		const python = apercuPython(charger(PROGRAMME_FONCTIONS));
+		expect(python).toBe(
+			[
+				'def dire():',
+				'  global n, total',
+				'  total = 1',
+				"  print('bonjour')",
+				'',
+				'def carré(n):',
+				'  global total',
+				'  return n * n',
+				'',
+				'n = 5',
+				'dire()',
+				'print(carré(7))',
+				'print(n)'
+			].join('\n')
+		);
+	});
+
 	it('listes : rang 2 → indice 1, append, len, sans déclaration « = None »', () => {
 		const python = apercuPython(charger(PROGRAMME_LISTES));
 		expect(python).toContain('l = []');

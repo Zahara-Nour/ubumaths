@@ -652,11 +652,11 @@ describe('executerProgramme — erreurs, avec le bloc fautif', () => {
 	});
 
 	it('bloc inconnu : refusé avant de rien exécuter', () => {
-		const inconnu = bloc('procedures_callnoreturn');
+		const inconnu = bloc('controls_flow_statements');
 		const r = executerProgramme(programme(afficher(texte('a')), inconnu));
 		expect(r).toMatchObject({
 			ok: false,
-			erreur: { type: 'bloc-inconnu', typeBloc: 'procedures_callnoreturn', blocId: inconnu.id }
+			erreur: { type: 'bloc-inconnu', typeBloc: 'controls_flow_statements', blocId: inconnu.id }
 		});
 		expect(sorties(r)).toEqual([]);
 	});
