@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR B (gestes) en cours._
+_Mis à jour le 2026-12-10, après #3832._
 
-- **État** : PR A mergée (#3825). PR B (4 gestes, § 10) ouverte depuis `feat/constructions-gestes`. Rien du lot 2 en prod (attend un `deploy:prod` demandé par David).
-- **Prochaine action** : merger la PR B quand la CI est verte, puis PR C (13 pages + reprise du carré, du rectangle et des pages à « arc de 1° », liste comptée avant de coder).
-- **En attente de David** : rien.
-- **Pièges en cours** : la toile se remonte quand le ratio change (GeometryCanvas lit son échelle au montage) ; le navigateur des tests est étroit → toile réduite dans les tests du lecteur (mesurer en unités, pas en pixels). Retoucher un script déjà en prod = NOUVELLE migration.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-gestes`, `feat/constructions-gestes`.
+- **État** : PR A (#3825, affichage) et PR B (#3832, 4 gestes, § 10) mergées. Rien du lot 2 en prod (attend un `deploy:prod` demandé par David).
+- **Prochaine action** : PR C dans un worktree neuf : les 13 pages (§ 8) + reprise du carré, du rectangle et des pages du lot 1 à « arc de 1° » (liste comptée avant de coder), scripts avec G1–G4, migration en brouillon puis publication.
+- **En attente de David** : relire s'il le veut les décisions prises seul en PR B (§ 10) ; dire s'il faut retirer le worktree de sondes `probe-wt` (scratchpad, `git worktree remove --force`).
+- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration ; un angle de curseur se sérialise en nom interne (`angle=_el1`), défaut connu ; `/constructions/essais` (prof local) + Playwright pas à pas pour voir un geste.
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
