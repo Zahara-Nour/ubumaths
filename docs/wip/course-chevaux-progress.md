@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 3 en cours._
+_Mis à jour le 2026-12-10, PR 3 prête, revues en cours._
 
-- **État** : PR 3 (écrans) en cours sur `feat/course-chevaux-ecrans` : migration `20261210113936` (réussite par question), `readRaceBoard` / `readRaceQuestions`, routes `GET /api/grand-prix/[id]` et `/questions` faites, tests d'intégration rouges sans la migration, verts avec. · **Prochaine action** : écrans (lancement dans « Mes séries », tableau `/dashboard/teacher/grand-prix/[id]`, élève `/grand-prix`). · **En attente de David** : rien. · **Pièges en cours** : le tableau garde le MAX des foulées reçues ; 409 « Course terminée » sur le double envoi de la réponse gagnante = normal ; course vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4) ; annonces `private: true` ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : `ubumaths-wt-course-chevaux-ecrans` / `feat/course-chevaux-ecrans`.
+- **État** : PR 3 (écrans) faite sur `feat/course-chevaux-ecrans`, 3 commits, NON poussée : serveur (migration `20261210113936`, tableau, questions), écrans (lancement, tableau projeté, élève), `e2e/verifs/grand-prix.spec.ts` vert (`ordi-chrome`), doc système à jour, check/cliquet/lint:fast OK. · **Prochaine action** : revues `code-reviewer` + `security-auditor` (Opus) sur `git diff origin/main...HEAD` (relancer si la session a été vidée), corriger, merger `origin/main`, push, PR, `pnpm pr:merger`, puis `db:migrate` (seule migration en attente) et journal sur main. · **En attente de David** : avis sur 2 choix d'écran (« Repartir » après le trébuchement ; modèles non listés au lancement). · **Pièges en cours** : `app.css` force la taille des `p`/`li`/`h*` dans `main` → `div`/`span` ; MathLive dans les verifs : `focus()` puis frappe ; le tableau garde le MAX des foulées ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : `ubumaths-wt-course-chevaux-ecrans` / `feat/course-chevaux-ecrans` ; serveur de dev 5177 (lien du tailnet :8444).
 
 ## Ce qui est décidé
 
@@ -154,3 +154,23 @@ séances lue comme les autres formes).
   signalé destructif (traces `grand_prix`). Notés : un élève retiré de la classe en pleine course
   continue (membre vérifié à l'inscription, ADR 0052 point 3) ; correction montrée après une erreur
   = réponse connue au tour suivant (accepté en phase 0).
+
+### 2026-12-10 — PR 3 (écrans)
+
+- Migration `20261210113936` : `grand_prix_questions.correct_count` / `wrong_count` (réussite par
+  question, sans nom), incrémentés par `grand_prix_answer` (`create or replace`, même verrou).
+  Tests d'intégration rouges sans elle (`grand-prix-parcours.test.ts`), verts avec.
+- Serveur : `readRaceBoard` (tableau, jamais `student_id`), `readRaceQuestions` (course finie, prof
+  seul) ; routes `GET /api/grand-prix/[id]` et `/questions`.
+- Écrans : carte « Grand Prix » de `TestModeDialog` (prof seulement), `GrandPrixLaunchDialog`,
+  tableau `/dashboard/teacher/grand-prix/[id]` (attente, piste, photo-finish, podium, questions
+  difficiles), élève `/grand-prix` et `/grand-prix/[id]`. Règles pures `src/lib/grand-prix/display.ts`.
+- Piège : `app.css` force la taille des `p`, `li`, `h1-h6` dans `main` (`!important`) → texte de
+  taille propre dans un `div` ou un `span`.
+- À l'écran : `e2e/verifs/grand-prix.spec.ts` (course par écuries entière, trébuchement tapé,
+  questions difficiles, bilan ; course individuelle), vert sur `ordi-chrome`. Décor : classe
+  « Grand Prix verifs » (eleve28, eleve29) et série du même nom, gardées en base locale.
+- Choix d'écran à signaler à David : après le trébuchement, la correction reste affichée et
+  l'élève repart par « Repartir » (le compte à rebours ne passe pas seul à la question suivante,
+  pour qu'il ait le temps de lire) ; le dialogue de lancement ne liste pas les modèles de la série
+  (titre seul).
