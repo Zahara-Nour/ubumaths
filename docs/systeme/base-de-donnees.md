@@ -1039,6 +1039,18 @@ refait la réconciliation et s'annule si une énigme n'a pas sa solution identiq
 Code : `src/lib/server/games/`, `src/lib/server/achievements/`, `src/routes/api/games`,
 `src/routes/api/riddles`, `src/routes/api/rewards`.
 
+**Grand Prix de Phynances** (ADR 0051, 0052 ; migration `20261210044659`, test
+`tests/integration/grand-prix-base.test.ts`) : `grand_prix_races` (course lancée par le prof pour
+une classe, code de 4 signes unique parmi les courses non finies) → `grand_prix_teams` (écuries,
+foulées, ligne d'arrivée) et `grand_prix_riders` (élève, écurie, nom de course, bilan) ;
+`grand_prix_questions` (modèle + graine) : service_role seul, comme `evaluation_attempt_questions`.
+Lecture seule : le prof de la course lit tout ; un cavalier lit sa course, ses écuries et **sa
+seule ligne** de cavalier (elle relie un élève à son nom de course) ; ni l'admin ni `anon`. Aucune
+écriture client : tout passe par le serveur. `teacher_id` est recopié sur écuries et cavaliers
+(clé composée `(race_id, teacher_id)`) pour que leurs policies ne relisent pas la course, sans
+quoi les policies se liraient en boucle. Tables éphémères : effacées après la course, CASCADE
+depuis la course, l'élève, le prof ou la classe.
+
 _Vérifié le 2026-12-08._
 
 ### Google Classroom
