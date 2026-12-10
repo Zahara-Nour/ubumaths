@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, PR 2 (lot de modèles) en cours._
 
-- **État** : PR 1 mergée (#3824), pas encore en prod · lot écrit (`scripts/questions/operation-bien-posee/`, 6 modèles), sonde et simulation vertes, essayé en base locale · **Prochaine action** : lire la revue de `sonde-operations.ts` (code-reviewer, relancer si perdue), pousser, ouvrir la PR des fichiers, merge ; puis `deploy:prod` (David), `create-questions --publier` en prod (David), migration de rangement, relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges en cours** : décimaux = ni autant de chiffres avant la virgule, ni après, ni en tout (`sonde-operations.ts`) ; homonymes CM1 / 6e voulus (`--malgre-homonyme`) · **Worktree / branche** : `ubumaths-wt-operation-alignement-modeles` · `feat/operation-alignement-modeles`
+- **État** : PR 1 mergée (#3824), pas encore en prod · lot écrit (`scripts/questions/operation-bien-posee/`, 6 modèles), sonde et simulation vertes, essayé en base locale · **Prochaine action** : PR des fichiers (revue de la sonde faite, corrigée), merge ; puis `deploy:prod` (David), `create-questions --publier` en prod (David), migration de rangement, relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges en cours** : décimaux = ni autant de chiffres avant la virgule, ni après, ni en tout (`sonde-operations.ts`) ; homonymes CM1 / 6e voulus (`--malgre-homonyme`) · **Worktree / branche** : `ubumaths-wt-operation-alignement-modeles` · `feat/operation-alignement-modeles`
 
 ## But
 

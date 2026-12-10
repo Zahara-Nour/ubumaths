@@ -57,7 +57,8 @@ function problemesDuTexte(texte: string, grillesDistinctes: boolean): string[] {
 			continue;
 		}
 		if (!grillesDistinctes || noeud.spec.operator === '÷') continue;
-		const dessin = JSON.stringify(buildOperationScene(noeud.spec).terms);
+		// L'opérateur compte : deux grilles aux mêmes chiffres, l'une + et l'autre −, diffèrent
+		const dessin = `${noeud.spec.operator}|${JSON.stringify(buildOperationScene(noeud.spec).terms)}`;
 		const deja = grilles.get(dessin);
 		if (deja !== undefined) {
 			problemes.push(`deux grilles identiques : « ${deja} » et « ${corps.replace(/\n/g, ' · ')} »`);
@@ -111,7 +112,16 @@ function main(): number {
 		);
 		return 2;
 	}
-	return sonder(dossier, Number(valeurArgument(process.argv, '--tirages') ?? 300));
+	const tirages = Number(valeurArgument(process.argv, '--tirages') ?? 300);
+	if (!Number.isInteger(tirages) || tirages <= 0) {
+		console.error('--tirages : un entier positif');
+		return 2;
+	}
+	if (!readdirSync(dossier).some((x) => x.endsWith('.json'))) {
+		console.error(`${dossier} : aucun fichier .json`);
+		return 2;
+	}
+	return sonder(dossier, tirages);
 }
 
 process.exit(main());
