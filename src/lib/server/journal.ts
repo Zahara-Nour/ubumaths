@@ -17,6 +17,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { contentForReader } from '#lib/resources/references.ts';
 import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
+import { getStudentJournalHomework } from '#lib/server/journal-homework.ts';
 import {
 	assessmentWorksheetIds,
 	MAX_ASSESSMENT_WORKSHEETS,
@@ -492,29 +493,25 @@ export async function getJournalStatistics(
 // ============================================================================
 
 /**
- * Get upcoming homework for a student
+ * Travaux à rendre bientôt, pour l'encadré « Travail à faire » de l'élève.
  *
- * @param supabase - Supabase client
- * @param studentId - Student's user ID
- * @param daysAhead - Number of days to look ahead (default: 14)
- * @returns List of upcoming homework assignments
+ * Depuis mon-travail PR 1 (ADR 0053), les travaux des séances NON publiées du
+ * jour ou passées y figurent aussi : ils passent par `get_my_journal_homework`
+ * (SECURITY DEFINER, élève appelant seul), parce qu'une jointure sur une
+ * séance non publiée, illisible à l'élève, ferait disparaître le travail en
+ * silence. `entryPublished` dit si la carte peut mener à la séance.
+ *
+ * @param supabase - Client de l'élève connecté (la base lit `auth.uid()`)
+ * @param _studentId - Gardé pour les appelants ; la base ne lit que la session
+ * @param daysAhead - Fenêtre d'échéances, en jours (14 par défaut)
  */
 export async function getUpcomingHomework(
 	supabase: SupabaseClient<Database>,
-	studentId: string,
+	_studentId: string,
 	daysAhead: number = 14
 ): Promise<ListResult<UpcomingHomework>> {
-	// « Aujourd'hui » en UTC, comme la base.
-	//
-	// L'ancien calcul faisait `setHours(0,0,0,0)` — minuit LOCAL — puis
-	// `toISOString()`, qui rend en UTC : à l'est de Greenwich, minuit local est la
-	// VEILLE en UTC, et la date obtenue reculait d'un jour. Une séance écrite le
-	// jour même était alors exclue par le filtre `entry_date <= today`, et son
-	// devoir n'apparaissait pas dans « à venir » avant le lendemain.
-	//
-	// L'UTC n'est pas un choix arbitraire : la RLS de `journal_entry_homework`
-	// compare avec `current_date`, évalué en UTC côté Supabase. Filtrer dans la
-	// même référence évite de réclamer des lignes que la RLS refuse.
+	// « Aujourd'hui » en UTC, comme la base (`current_date`). Calculer depuis
+	// minuit LOCAL reculait d'un jour à l'est de Greenwich.
 	const maintenant = new Date();
 	const todayUtc = Date.UTC(
 		maintenant.getUTCFullYear(),
@@ -522,64 +519,22 @@ export async function getUpcomingHomework(
 		maintenant.getUTCDate()
 	);
 	const endUtc = todayUtc + daysAhead * 86_400_000;
-
-	// Get student's active classes only
-	const { data: memberships, error: membershipError } = await supabase
-		.from('class_members')
-		.select('class_id')
-		.eq('student_id', studentId)
-		.eq('status', 'active');
-
-	if (membershipError) {
-		logger.error('[getUpcomingHomework] Error fetching memberships:', membershipError);
-		return { data: [], error: new Error(membershipError.message), count: 0 };
-	}
-
-	const classIds = (memberships || []).map((m) => m.class_id);
-
-	if (classIds.length === 0) {
-		return { data: [], error: null, count: 0 };
-	}
-
 	const todayStr = new Date(todayUtc).toISOString().slice(0, 10);
 	const endStr = new Date(endUtc).toISOString().slice(0, 10);
 
-	// Un travail par ligne, et non plus un par séance : c'est toute la raison
-	// d'être de la table fille. Les filtres sur la séance sont posés
-	// explicitement bien que la RLS les impose déjà — la même fonction sert au
-	// professeur, dont la RLS, elle, ne filtre rien.
-	const { data: rows, error: rowsError } = await supabase
-		.from('journal_entry_homework')
-		.select(
-			`
-			id,
-			content,
-			due_date,
-			entry:class_journal_entries!inner(
-				id,
-				class_id,
-				entry_date,
-				is_published,
-				class:classes!inner(name, grade)
-			)
-		`
-		)
-		.in('entry.class_id', classIds)
-		.eq('entry.is_published', true)
-		.lte('entry.entry_date', todayStr)
-		.not('due_date', 'is', null)
-		.gte('due_date', todayStr)
-		.lte('due_date', endStr)
-		.order('due_date', { ascending: true });
-
-	if (rowsError) {
-		logger.error('[getUpcomingHomework] Error fetching homework:', rowsError);
-		return { data: [], error: new Error(rowsError.message), count: 0 };
+	const { data: rows, error } = await getStudentJournalHomework(supabase, todayStr);
+	if (error) {
+		logger.error('[getUpcomingHomework] Error fetching homework:', error.message);
+		return { data: [], error, count: 0 };
 	}
 
-	// Deux minuits UTC exacts : la division tombe juste, `Math.round` absorbe le
-	// flottant sans jamais décaler d'un jour comme le faisait `Math.ceil` sur des
-	// bornes de fuseaux différents.
+	// Sans échéance (classe sans emploi du temps) : rien à faire dans « à venir ».
+	const aVenir = rows.filter(
+		(row): row is typeof row & { dueDate: string } =>
+			row.dueDate !== null && row.dueDate >= todayStr && row.dueDate <= endStr
+	);
+
+	// Deux minuits UTC exacts : la division tombe juste.
 	const joursRestants = (due: string) =>
 		Math.round((Date.parse(`${due}T00:00:00Z`) - todayUtc) / 86_400_000);
 
@@ -587,25 +542,28 @@ export async function getUpcomingHomework(
 	// l'envoi ; un travail fait seulement de pastilles n'a rien à montrer.
 	const hide = await assessmentMaskFor(
 		supabase,
-		(rows ?? []).map((row) => row.content)
+		aVenir.map((row) => row.content)
 	);
-	const homework: UpcomingHomework[] = (rows ?? []).flatMap((row) => {
-		const content = contentForReader(row.content, hide);
-		if (content === null) return [];
-		return [
-			{
-				id: row.id,
-				entryId: row.entry.id,
-				classId: row.entry.class_id,
-				className: row.entry.class.name,
-				classGrade: row.entry.class.grade,
-				entryDate: row.entry.entry_date,
-				homeworkContent: content,
-				homeworkDueDate: row.due_date as string,
-				daysUntilDue: joursRestants(row.due_date as string)
-			}
-		];
-	});
+	const homework: UpcomingHomework[] = aVenir
+		.flatMap((row) => {
+			const content = contentForReader(row.content, hide);
+			if (content === null) return [];
+			return [
+				{
+					id: row.homeworkId,
+					entryId: row.entryId,
+					entryPublished: row.entryPublished,
+					classId: row.classId,
+					className: row.className,
+					classGrade: row.classGrade,
+					entryDate: row.entryDate,
+					homeworkContent: content,
+					homeworkDueDate: row.dueDate,
+					daysUntilDue: joursRestants(row.dueDate)
+				}
+			];
+		})
+		.sort((a, b) => a.homeworkDueDate.localeCompare(b.homeworkDueDate));
 
 	return { data: homework, error: null, count: homework.length };
 }

@@ -36,7 +36,8 @@
 		EyeOff,
 		Calendar,
 		ListTodo,
-		Plus
+		Plus,
+		CheckCircle2
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
@@ -113,6 +114,12 @@
 	 */
 	interface HomeworkDraft {
 		key: string;
+		/**
+		 * Identifiant de la ligne en base ; `null` pour une ligne neuve. Renvoyé
+		 * à l'enregistrement : la ligne est mise à jour au lieu d'être recréée, et
+		 * les coches « Fait » des élèves restent (ADR 0053).
+		 */
+		id: string | null;
 		content: string;
 		dueDate: string;
 	}
@@ -126,6 +133,7 @@
 	let homeworkItems = $state<HomeworkDraft[]>(
 		initialData.homework.map((h) => ({
 			key: nouvelleCle(),
+			id: h.id,
 			content: h.content,
 			dueDate: h.dueDate ?? ''
 		}))
@@ -206,7 +214,7 @@
 	function addHomework() {
 		homeworkItems = [
 			...homeworkItems,
-			{ key: nouvelleCle(), content: '', dueDate: defaultDueDate }
+			{ key: nouvelleCle(), id: null, content: '', dueDate: defaultDueDate }
 		];
 	}
 
@@ -226,6 +234,7 @@
 	function serializeHomework(): string {
 		return JSON.stringify(
 			homeworkItems.map((t) => ({
+				id: t.id,
 				content: editorText(homeworkEditors[t.key], t.content),
 				dueDate: t.dueDate
 			}))
@@ -244,6 +253,7 @@
 	function resyncHomework() {
 		homeworkItems = data.homework.map((h) => ({
 			key: nouvelleCle(),
+			id: h.id,
 			content: h.content,
 			dueDate: h.dueDate ?? ''
 		}));
@@ -670,7 +680,7 @@
 						type="hidden"
 						name="homeworkItems"
 						value={JSON.stringify(
-							homeworkItems.map((t) => ({ content: t.content, dueDate: t.dueDate }))
+							homeworkItems.map((t) => ({ id: t.id, content: t.content, dueDate: t.dueDate }))
 						)}
 					/>
 					{#if !data.hasSchedule}
@@ -691,8 +701,20 @@
 					{#each homeworkItems as homework, index (homework.key)}
 						<div class="space-y-3 rounded-lg border border-border p-4">
 							<div class="flex items-center justify-between">
-								<span class="text-sm font-medium text-muted-foreground">
-									Travail {index + 1}
+								<span class="flex items-center gap-3 text-sm font-medium text-muted-foreground">
+									<span>Travail {index + 1}</span>
+									{#if homework.id && data.homeworkCounts[homework.id]}
+										{@const compte = data.homeworkCounts[homework.id]}
+										<!-- Un nombre, jamais un nom (ADR 0053) -->
+										<span
+											class="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs"
+											title="Élèves de la classe qui ont coché « Fait »"
+											data-testid="homework-done-count"
+										>
+											<CheckCircle2 class="h-3 w-3" />
+											{compte.done} / {compte.students}
+										</span>
+									{/if}
 								</span>
 								<Button
 									type="button"

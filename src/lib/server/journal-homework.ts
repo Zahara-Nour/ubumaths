@@ -32,8 +32,37 @@ const logger = createServerLogger('server/journal-homework');
 
 /** One piece of work as the page sends it, before any resolution. */
 export interface HomeworkItemInput {
+	/**
+	 * Identifiant de la ligne quand elle existe déjà : la base la met à jour au
+	 * lieu de la recréer, et les coches « Fait » des élèves restent (ADR 0053).
+	 */
+	id?: string | null;
 	content: string;
 	dueDate: string | null;
+}
+
+/** Compte des coches d'une ligne, pour le prof : « 18 / 27 », sans noms. */
+export interface HomeworkCompletionCount {
+	done: number;
+	students: number;
+}
+
+/** Un travail à faire tel que « Mon travail » de l'élève le reçoit. */
+export interface StudentJournalHomework {
+	homeworkId: string;
+	entryId: string;
+	classId: string;
+	className: string;
+	classGrade: string | null;
+	entryDate: string;
+	/** Séance publiée : la carte peut mener à la séance ; sinon, pas de lien. */
+	entryPublished: boolean;
+	/** Texte brut (sujets cachés déjà retirés par la base, pastilles NON retirées). */
+	content: string;
+	dueDate: string | null;
+	displayOrder: number;
+	/** Date de la coche de l'élève, null s'il n'a pas coché. */
+	doneAt: string | null;
 }
 
 export interface ResolvedHomework {
@@ -119,13 +148,16 @@ export function resolveHomeworkItems(
 
 		const demandee = item.dueDate?.trim() || null;
 
+		// L'identifiant suit la ligne : c'est lui qui garde les coches.
+		const id = item.id ?? null;
+
 		if (demandee === null) {
-			resolus.push({ content: item.content, dueDate: prochainCours });
+			resolus.push({ id, content: item.content, dueDate: prochainCours });
 			continue;
 		}
 
 		if (!calendar.hasSchedule) {
-			resolus.push({ content: item.content, dueDate: demandee });
+			resolus.push({ id, content: item.content, dueDate: demandee });
 			continue;
 		}
 
@@ -134,7 +166,7 @@ export function resolveHomeworkItems(
 			continue;
 		}
 
-		resolus.push({ content: item.content, dueDate: demandee });
+		resolus.push({ id, content: item.content, dueDate: demandee });
 	}
 
 	// Nothing is written when a deadline is refused — the caller turns this into
@@ -190,7 +222,11 @@ export async function setHomeworkForEntry(
 ): Promise<{ error: Error | null }> {
 	const { error } = await supabase.rpc('set_journal_entry_homework', {
 		p_entry_id: entryId,
-		p_items: items.map((item) => ({ content: item.content, due_date: item.dueDate ?? '' }))
+		p_items: items.map((item) => ({
+			...(item.id ? { id: item.id } : {}),
+			content: item.content,
+			due_date: item.dueDate ?? ''
+		}))
 	});
 
 	if (error) {
@@ -199,6 +235,77 @@ export async function setHomeworkForEntry(
 	}
 
 	return { error: null };
+}
+
+/**
+ * Nombre de coches de chaque ligne d'une séance, pour le prof.
+ *
+ * Passe par `get_journal_homework_completion_counts` (réservée prof/admin) :
+ * le prof n'a aucune lecture directe des coches, il n'en voit que le nombre.
+ * Échec → table vide : le compte est une information d'appoint, la page de la
+ * séance doit rester utilisable sans lui.
+ */
+export async function getHomeworkCompletionCounts(
+	supabase: SupabaseClient<Database>,
+	entryId: string
+): Promise<Record<string, HomeworkCompletionCount>> {
+	const { data, error } = await supabase.rpc('get_journal_homework_completion_counts', {
+		p_entry_id: entryId
+	});
+
+	if (error) {
+		logger.error('[journal-homework] Comptes des coches illisibles :', error.message);
+		return {};
+	}
+
+	const counts: Record<string, HomeworkCompletionCount> = {};
+	for (const row of data ?? []) {
+		counts[row.homework_id] = { done: row.done_count, students: row.student_count };
+	}
+	return counts;
+}
+
+/**
+ * Les travaux à faire visibles de l'élève connecté, avec sa coche.
+ *
+ * Passe par `get_my_journal_homework` (SECURITY DEFINER, `auth.uid()` seul) :
+ * les séances non publiées sont illisibles à l'élève, une jointure sur elles
+ * ferait disparaître leurs travaux en silence. Les sujets d'évaluation encore
+ * cachés sont retirés du texte par la base ; les pastilles de programme, non
+ * (`contentForReader` côté appelant).
+ *
+ * `since` : première échéance (à défaut, date de séance) qui intéresse
+ * l'appelant, en `YYYY-MM-DD`.
+ */
+export async function getStudentJournalHomework(
+	supabase: SupabaseClient<Database>,
+	since: string
+): Promise<{ data: StudentJournalHomework[]; error: Error | null }> {
+	const { data, error } = await supabase.rpc('get_my_journal_homework', { p_since: since });
+
+	if (error) {
+		logger.error('[journal-homework] Travaux de l’élève illisibles :', error.message);
+		return { data: [], error: new Error(error.message) };
+	}
+
+	// Les types générés d'un `returns table` ne disent pas ce qui peut être NULL :
+	// niveau de classe, échéance et coche le peuvent (lus en `| null` ici).
+	return {
+		data: (data ?? []).map((row) => ({
+			homeworkId: row.homework_id,
+			entryId: row.entry_id,
+			classId: row.class_id,
+			className: row.class_name,
+			classGrade: (row.class_grade as string | null) ?? null,
+			entryDate: row.entry_date,
+			entryPublished: row.entry_published,
+			content: row.content,
+			dueDate: (row.due_date as string | null) ?? null,
+			displayOrder: row.display_order,
+			doneAt: (row.done_at as string | null) ?? null
+		})),
+		error: null
+	};
 }
 
 /**

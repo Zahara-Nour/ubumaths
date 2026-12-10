@@ -287,7 +287,14 @@
 						{:else}
 							<div class="space-y-3">
 								{#each data.upcomingHomework as homework (homework.id)}
-									<HomeworkCard {homework} onclick={() => goToEntry(homework.entryId)} />
+									<!-- Séance non publiée (ADR 0053) : le travail est montré, la séance
+									     reste illisible — pas de lien. -->
+									<HomeworkCard
+										{homework}
+										onclick={homework.entryPublished
+											? () => goToEntry(homework.entryId)
+											: undefined}
+									/>
 								{/each}
 							</div>
 						{/if}
