@@ -2,6 +2,62 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.140.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.139.0...v0.140.0) (2026-12-10)
+
+### ✨ Features
+
+- **blockly:** fonctions dans « Blocs » et les exercices (definir, appeler, rendre) ([c681f53](https://github.com/Zahara-Nour/ubumaths/commit/c681f53f265d0504b7da8a9c2dd7914e0a1ad6e0))
+- **constructions:** repere sur demande ([@repere](https://github.com/repere)) et libelles de la barre laterale ([7680143](https://github.com/Zahara-Nour/ubumaths/commit/7680143655f9a6498e6e69df17a889f388fff710))
+- **operation:** cases: termes et alignement: gauche | droite, pour un QCM bien posee ([a4cd7b0](https://github.com/Zahara-Nour/ubumaths/commit/a4cd7b09765b08b506b1a97d52ff3cfeee534d0a))
+- **questions:** lot QCM « operation bien posee » CE2, CM1, 6e et sonde-operations ([ec24662](https://github.com/Zahara-Nour/ubumaths/commit/ec2466221e549529ef2dec8411f46f5f87cccc58))
+
+### 🐛 Bug Fixes
+
+- **blockly:** borne d'imbrication a l'execution, rien sous une definition (revue) ([8177ad8](https://github.com/Zahara-Nour/ubumaths/commit/8177ad8263c81fb82e2f6ba8054e7869d9f24f9e))
+- **constructions:** la toile regrandit apres une rotation, ratio plancher et en entiers ([8236323](https://github.com/Zahara-Nour/ubumaths/commit/823632373e51418a3c844a7aa0b5989c02629b6f))
+- **constructions:** toile a la largeur de l'ecran, vrais primes dans les noms de figure ([cf80961](https://github.com/Zahara-Nour/ubumaths/commit/cf8096178df6df204e798e855d1cb91ddb997df7))
+- **operation:** case du 1 de la compensation contre le chiffre du haut ([e64ffba](https://github.com/Zahara-Nour/ubumaths/commit/e64ffba23d0dc54f74389cb5dc66ac37aa37a8dd))
+- **operation:** condition des grilles identiques ecrite, commentaires a jour ([7a9d7ce](https://github.com/Zahara-Nour/ubumaths/commit/7a9d7cebf89b8a30715d077d3b8d5ce50733ce4b))
+- **python:** maitrise ecrite par un declencheur SECURITY DEFINER, soumissions reparees ([5781528](https://github.com/Zahara-Nour/ubumaths/commit/5781528a93fa11583273f7354548e020796436c5))
+- **python:** retours de revue (rollback complet, limite du verdict client, test 5 bis autonome) ([8126477](https://github.com/Zahara-Nour/ubumaths/commit/81264775408d0f0766903607b91b2efb0d52b1fb))
+- **questions:** sonde-operations, operateur dans la cle et arguments gardes ([ef09973](https://github.com/Zahara-Nour/ubumaths/commit/ef099738863d994bba1d4e5a720bef621d4ea79e))
+
+### 📚 Documentation
+
+- **adr:** 0051, le Grand Prix de Phynances, sixieme forme de serie ([3bf1faa](https://github.com/Zahara-Nour/ubumaths/commit/3bf1faa145f2570156746fd73b84fe2c601d515f))
+- **adr:** 0052, Grand Prix corrige par le serveur, course effacee apres coup ([ca84477](https://github.com/Zahara-Nour/ubumaths/commit/ca84477efdccfcf1183db264443192a816f9eb56))
+- **blockly:** fonctions et exigence fonction ; libelle « si … retourner » ([a6eaaec](https://github.com/Zahara-Nour/ubumaths/commit/a6eaaec631fa84685ad88d4513482d4978f097cb))
+- **constructions:** [@repere](https://github.com/repere) au premier niveau du script ([d0dbc2f](https://github.com/Zahara-Nour/ubumaths/commit/d0dbc2f67b6e661faf6ea6fd2445c64be5012724))
+- **outils:** outil 119, placer les nombres d'une operation posee (lot operation-placer) ([69c34cc](https://github.com/Zahara-Nour/ubumaths/commit/69c34cc2a12d2618c4706e9011df1c3c267b30d7))
+- **python:** maitrise ecrite par le declencheur seul, verdict client sans recheck (ADR 0010) ([44dbd15](https://github.com/Zahara-Nour/ubumaths/commit/44dbd15a3f757125f41be205d4b337dc41d9cc3d))
+- **questions:** bloc operation cases: termes sans case ([eecdba4](https://github.com/Zahara-Nour/ubumaths/commit/eecdba41d44fcbcba79a9172dc78fdf1e9a0da2d))
+- **wip:** blockly-playground clos (v0.139.0), doc versee, journal archive ([376c507](https://github.com/Zahara-Nour/ubumaths/commit/376c507bc1024ca76ee9eedfe398f63f808f347c))
+- **wip:** blockly-playground, etape 3 en prod (0.139.0) ([8a253cf](https://github.com/Zahara-Nour/ubumaths/commit/8a253cf99a8af9d8bcb0feb924f434bf20d215d0))
+- **wip:** blockly-suites, phase 0 validee ([99bde50](https://github.com/Zahara-Nour/ubumaths/commit/99bde50414288bc433ceef2a725d9e79d06e82e1))
+- **wip:** blockly-suites, PR (a) fonctions en revue ([f2cdfa2](https://github.com/Zahara-Nour/ubumaths/commit/f2cdfa2cf3cf52e56ff0d33a1dfa0664ec4b604c))
+- **wip:** blockly-suites, reprendre ici apres [#3827](https://github.com/Zahara-Nour/ubumaths/issues/3827) ([c43f18a](https://github.com/Zahara-Nour/ubumaths/commit/c43f18a7932266dcc1ef4494462df9a62f9e7d80))
+- **wip:** blockly-suites, revue de la PR (a) corrigee ([40182f8](https://github.com/Zahara-Nour/ubumaths/commit/40182f8a0426973cb4d1f82279bde24abbdc800f))
+- **wip:** carte-sans-case clos (v0.139.0), journal archive ([cd2cbbc](https://github.com/Zahara-Nour/ubumaths/commit/cd2cbbc19728f6f2d3166859f6621a2fa5b1c9f1))
+- **wip:** constructions-bibliotheque, decision repere sur demande ([cf2b6fb](https://github.com/Zahara-Nour/ubumaths/commit/cf2b6fbab8a0533121e2bd3838aeae6e36785f79))
+- **wip:** constructions-bibliotheque, phase 0 du lot 2 proposee ([ce90fb0](https://github.com/Zahara-Nour/ubumaths/commit/ce90fb063a3a30c7fd63ffa88d5ef109964845ff))
+- **wip:** constructions-bibliotheque, phase 0 du lot 2 validee ([1546a6d](https://github.com/Zahara-Nour/ubumaths/commit/1546a6d1b40c4fc518e93c9e3b0ecb5c1da36535))
+- **wip:** constructions-bibliotheque, PR d'affichage commitee, revue en cours ([596f403](https://github.com/Zahara-Nour/ubumaths/commit/596f403d54617e4efe81d3b43ed98fa46c91dca1))
+- **wip:** constructions-bibliotheque, reprendre ici apres [#3822](https://github.com/Zahara-Nour/ubumaths/issues/3822) ([e8a0a69](https://github.com/Zahara-Nour/ubumaths/commit/e8a0a69beefeb1295660c67ae489b259d4404dc0))
+- **wip:** constructions-bibliotheque, reprendre ici apres [#3825](https://github.com/Zahara-Nour/ubumaths/issues/3825) ([4743f67](https://github.com/Zahara-Nour/ubumaths/commit/4743f67431ef4db6573eb9486bd8414643117eb7))
+- **wip:** inspiration, lien de la maquette de la course de chevaux ([d84cefc](https://github.com/Zahara-Nour/ubumaths/commit/d84cefc7eb9b7e7dae0db08068966e052b167b1b))
+- **wip:** inspiration, phase 0 de la course de chevaux validee ([77c9d7b](https://github.com/Zahara-Nour/ubumaths/commit/77c9d7baeeb04cd3a9eb08773f8fe7c184663518))
+- **wip:** liens du journal python-soumissions archive ([d1b79b4](https://github.com/Zahara-Nour/ubumaths/commit/d1b79b4959f612d4c8e4817134205fff8448218b))
+- **wip:** operation-alignement, exemple de la phase 0 repare ([65779a5](https://github.com/Zahara-Nour/ubumaths/commit/65779a51d54c1a74b7aba482269781fa6571415f))
+- **wip:** operation-alignement, phase 0 ([226dc77](https://github.com/Zahara-Nour/ubumaths/commit/226dc77a0c724e9c0bb6010d866bfbc0a5e51a44))
+- **wip:** operation-alignement, phase 0 du lot de modeles ([f783364](https://github.com/Zahara-Nour/ubumaths/commit/f78336457426e04bb695cb28a56a07d28c88ac7c))
+- **wip:** operation-alignement, reprendre ici apres [#3824](https://github.com/Zahara-Nour/ubumaths/issues/3824) ([7f9ee21](https://github.com/Zahara-Nour/ubumaths/commit/7f9ee211b1d6b9c2ef516a6b288e14c948db7662))
+- **wip:** operation-alignement, reprendre ici apres [#3826](https://github.com/Zahara-Nour/ubumaths/issues/3826) ([b8ecb13](https://github.com/Zahara-Nour/ubumaths/commit/b8ecb134cc6cc25d69c9ca9bf386d8f8a1a94394))
+- **wip:** python-soumissions clos ([#3823](https://github.com/Zahara-Nour/ubumaths/issues/3823)), doc versee, journal archive ([ea6a153](https://github.com/Zahara-Nour/ubumaths/commit/ea6a153475dbfc04dae5f24b3b7d251d9ad171bd))
+- **wip:** python-soumissions, correctif en prod ([#3823](https://github.com/Zahara-Nour/ubumaths/issues/3823)) ([cca7962](https://github.com/Zahara-Nour/ubumaths/commit/cca7962e916aa6edcdefb83d37346a51a29063b6))
+- **wip:** python-soumissions, defaut constate, phase 0 ([d081dcd](https://github.com/Zahara-Nour/ubumaths/commit/d081dcd43dea85fe8404b61f41c551d021172dbc))
+- **wip:** python-soumissions, journal de depart ([d718d9b](https://github.com/Zahara-Nour/ubumaths/commit/d718d9bf3b7d0fe450736b6de9c9fd8947ea4094))
+- **wip:** retenues-soustraction clos ([#3821](https://github.com/Zahara-Nour/ubumaths/issues/3821)), journal archive ([b33b0c4](https://github.com/Zahara-Nour/ubumaths/commit/b33b0c48d01fb12126a8f240898eaee6d4009946))
+
 ## [0.139.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.138.0...v0.139.0) (2026-12-09)
 
 ### ✨ Features
