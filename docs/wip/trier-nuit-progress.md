@@ -8,9 +8,9 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 _Mis à jour le 2026-12-10, après #3837._
 
-- **État** : nuit du 2026-12-10 triée (tests remis sur les changements voulus du 9, mergés) ; E102 inscrit ; seuil de 15 retiré (#3833), la nuit prochaine ouvre le tri quel que soit le nombre de rouges.
+- **État** : nuit du 2026-12-10 triée (tests remis sur les changements voulus du 9, mergés) ; E102 et E103 inscrits ; seuil de 15 retiré (#3833), la nuit prochaine ouvre le tri quel que soit le nombre de rouges.
 - **Prochaine action** : aucune ; la nuit suivante dira si les rouges iPhone hors E102 (#2297, menu `/`) restent.
-- **En attente de David** : lecture facilitée inaccessible pendant une série en plein écran (633f5f0fbc) : voulu ou bouton dans la série ? (#2898 laissé rouge).
+- **En attente de David** : rien ; la lecture facilitée inaccessible en plein écran est inscrite en E103 (David, 2026-12-10), #2898 reste rouge jusqu'au correctif.
 - **Pièges en cours** : WebKit interdit de jour ; les rouges iPhone des cases de réponse viennent d'E102 (Valider sous le clavier MathLive).
 - **Worktree / branche** : aucun.
 
@@ -63,10 +63,10 @@ venait des changements voulus du 9 (panier, plein écran, cadre mesuré, constru
   et vérifie le bilan en lecture seule et la couverture `manual` ; l'Avancement (test suivant)
   retrouve son point compté. Titre changé (le geste n'est plus le même).
 - **lecture-facilitee-paquet9 › #2898 #2900 allumée** (Chrome, Firefox, Android, Safari, iPhone) :
-  **question à David**. 633f5f0fbc (décision 3) pose la série en plein écran, sans en-tête ni
-  menu : le bouton « Lecture facilitée » de l'en-tête est sous le calque, on ne peut plus
-  l'allumer ni l'éteindre pendant une série. Voulu ? Sinon, un bouton dans la série. Test laissé
-  rouge.
+  **vrai défaut, E103** (question tranchée par David le jour même : non voulu). 633f5f0fbc
+  (décision 3) pose la série en plein écran, sans en-tête ni menu : le bouton « Lecture
+  facilitée » de l'en-tête est sous le calque, on ne peut plus l'allumer ni l'éteindre pendant
+  une série. Correctif attendu : un bouton dans la série. Test laissé rouge.
 - **Rouges iPhone seuls** — reponses-unites #1578 #1573 #1574, durees-ecritures (outil 109, case à
   unité), modeles-corrections #1628, modeles-lots #1568, questions-paquet5-suite #2276 :
   **vrai défaut, E102**. Le clavier MathLive couvre « Valider » dans le calque plein écran
