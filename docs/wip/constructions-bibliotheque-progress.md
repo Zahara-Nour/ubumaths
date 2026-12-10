@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-10, après #3843 et `db:migrate`._
 
 - **État** : lots 1, 2 et 3 en prod, 65 constructions publiées sur chiph.re/constructions. Lot 3 (#3843) : migrations jouées ; vérifié en prod (lecture) : 65 publiées rangées, 3 anciennes dépubliées, Rotation au rang 400, scripts des 27 égaux à la source (md5).
-- **Prochaine action** : lot 4 (art, curiosités, rares) : phase 0 posée (§ 14), coder après les réponses.
-- **En attente de David** : les 3 questions du § 14 ; relire s'il le veut les décisions prises seul (§ 13 : Rotation au rang 400, pentagone, hexagone et carré inscrit en 5e, niveaux hors programme actuel, √5 seul).
+- **Prochaine action** : lot 4 (art, curiosités, rares) : phase 0 validée (§ 14), 21 pages à écrire dans `ubumaths-wt-constructions-bibliotheque-lot4`.
+- **En attente de David** : rien.
 - **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ (`@epure` efface aussi les points nommés) ; rosaces du lot 4 en traits seuls (pas de remplissage entre arcs) ; L184 au registre (`perpendiculaire @euclide` en un point de la droite) ; une seconde retouche demandera un autre suffixe de migration.
 - **Worktree / branche** : aucun.
 
@@ -570,3 +570,9 @@ Une PR, deux migrations (arrivée en brouillon, publication), comme le lot 3 ; r
 1. La liste : garder, retirer, ajouter ? (I5 en 2 pages, spirale et ovale ; G7 et J3 en 1 page.)
 2. Rosaces, Reuleaux, ogive en traits seuls (reco), ou d'abord un geste de remplissage entre arcs ?
 3. Ogive, trilobe, Reuleaux et entrelacs en 5e (le programme les cite en 5e) plutôt qu'en 4e ?
+
+### Décisions (David, « je valide », 2026-12-10)
+
+- **Lot 4** : les 21 pages telles quelles ; rosaces, Reuleaux et ogive en traits seuls (remplissage
+  entre arcs → `outils-manquants.md`) ; ogive, trilobe, Reuleaux et entrelacs en 5e.
+- **Décisions du lot 3 prises seul** (§ 13) : validées.
