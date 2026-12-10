@@ -1,14 +1,16 @@
 /**
  * Les constructions classiques de la bibliothèque (chantier
- * constructions-bibliotheque, lots 1 et 2) : champs dans les bornes de l'API,
+ * constructions-bibliotheque, lots 1, 2 et 3) : champs dans les bornes de l'API,
  * rangs dans l'ordre, chaque script joué jusqu'au bout sans erreur ni point
  * indéfini, et chaque chorégraphie annoncée réellement jouée.
  */
 import { describe, expect, it } from 'vitest';
 import { ConstructionExecutor } from '#lib/constructions-v2/core/executor.ts';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
+import { isPointElement, isText } from '#lib/geometry-core/types/elements.ts';
 import { CLASSIC_CONSTRUCTIONS, LOT_1_CONSTRUCTIONS } from '../classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '../classiques-lot2.ts';
+import { LOT_3_CONSTRUCTIONS } from '../classiques-lot3.ts';
 import { LIBRARY_GRADES } from '../library.ts';
 
 // ===== Types =====
@@ -169,6 +171,154 @@ const EXPECTED: Record<string, ExpectedChoreography[]> = {
 	'36652b8a-f24d-4fe0-bd90-445763bc4199': [
 		{ builtin: 'demidroite', constraint: 'mesure', method: 'rapporteur' },
 		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	// ----- Lot 3 -----
+	'112ea073-d594-45d8-a9c0-c79ff0b097ac': [
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'079a88c2-a7b9-4339-975e-c6c8f50ee9e0': [
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' }
+	],
+	'e695e12f-c4d4-4ee5-ba32-b4b7c70a7ecd': [
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'9b5a83d9-ba06-491d-b8bf-1fe14b01a44c': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'8d6fde56-b369-41d1-8f2a-b1567f60f0a8': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'arc', constraint: 'mesure', method: 'compas_regle' }
+	],
+	'906a6a31-8296-40d7-bf1c-e3fa82c1bac6': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'7d839705-4140-41e0-8413-adbb40b1fe68': [
+		{ builtin: 'transporte', constraint: 'euclide', method: 'compas_report' },
+		{ builtin: 'transporte', constraint: 'euclide', method: 'compas_report' }
+	],
+	'9f41a264-08a5-4744-ba1c-9baea9c40d4b': [
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arcs_egaux' }
+	],
+	'e45bb5d5-bfc8-4a20-97e1-157ad5b05ea9': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'143c1c3d-8066-416a-a1c2-e3be601d75c5': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' }
+	],
+	'4de69f13-9120-4dcb-89ea-5d6664ee9cdb': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'1243357e-b83b-469b-b477-439b36b42d15': [
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'8ac7ada9-c5f6-481b-aaea-2f23493f7fef': [
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'30e1deb6-a3d4-40f2-9c24-fcfbad95c1c3': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'arc', constraint: 'mesure', method: 'compas_regle' }
+	],
+	'464e3a1f-f407-4421-ac39-b4fae52c5aca': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'6a0cf0c8-95cc-419f-998a-0a8803d4a0c5': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'milieu', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'03848c69-e774-4628-b4e7-fa7681eb9088': [
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'1c3fd305-4478-453d-bef8-779643a57a9a': [
+		{ builtin: 'perpendiculaire', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'2a958320-f195-44cf-bd76-cad2dc52a5dc': [
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' }
+	],
+	'7c2e2294-0204-45c9-9d09-302400e50a06': [
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'a10abb91-e1ae-4d84-b007-cb783b5b3cd2': [
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' }
+	],
+	'5a543f63-7a6a-4c42-adb5-20a36a5cd92d': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' }
+	],
+	'9bf5411e-44e3-4484-9f69-f2a5605db85d': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' },
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'a25c2e41-ad57-485a-9ee8-5583a2f5095b': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'58691140-de2f-4484-8e4f-00e1f40ca559': [
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'point', constraint: 'mesure', method: 'regle_graduee' },
+		{ builtin: 'parallele', constraint: 'equerre', method: 'pose_equerre' }
+	],
+	'8efbfb66-2be3-493b-ad36-4eb440184a08': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'bissectrice', constraint: 'euclide', method: 'arcs_egaux' }
+	],
+	'2380e2cc-ea59-4a80-bf07-db38f084f578': [
+		{ builtin: 'cercle', constraint: 'mesure', method: 'compas_regle' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'point', constraint: 'euclide', method: 'report_compas' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' },
+		{ builtin: 'mediatrice', constraint: 'euclide', method: 'arcs_egaux' }
 	]
 };
 
@@ -181,6 +331,62 @@ function play(dsl: string): { exec: ConstructionExecutor; steps: number } {
 	let steps = 0;
 	while (exec.step()) steps++;
 	return { exec, steps };
+}
+
+/**
+ * Points visibles sans nom qui flottent sur la figure finale. Un point sans nom (ni
+ * étiquette affichée, ni texte posé dessus comme `texte(_m, "M′")`) n'est admis que
+ * s'il est confondu avec un point nommé (pied de l'équerre sous H…), ou si c'est un
+ * croisement d'arcs posé sur un trait visible (médiatrice gardée avec `+arcs`).
+ */
+function floatingPoints(exec: ConstructionExecutor): string[] {
+	const fig = exec.figure;
+	const elements = fig.getAllElements();
+	const at = (id: string): { x: number; y: number } | null => {
+		const p = fig.getPosition(id);
+		return p ? { x: geoToNumber(p.x), y: geoToNumber(p.y) } : null;
+	};
+	const anchored = new Set(
+		elements.flatMap((el) => (isText(el) && el.visible && el.anchorId ? [el.anchorId] : []))
+	);
+	const named = elements.filter(
+		(el) => isPointElement(el) && el.visible && el.label && !el.labelHidden
+	);
+	// Traits visibles : deux points, et le domaine du paramètre (segment [0, 1], demi-droite [0, ∞)).
+	const strokes = elements.flatMap((el) => {
+		if (!el.visible) return [];
+		if (el.type === 'segment') return [{ a: at(el.startId), b: at(el.endId), min: 0, max: 1 }];
+		if (el.type === 'line')
+			return [{ a: at(el.point1Id), b: at(el.point2Id), min: -Infinity, max: Infinity }];
+		if (el.type === 'ray')
+			return [{ a: at(el.originId), b: at(el.throughId), min: 0, max: Infinity }];
+		return [];
+	});
+	const onStroke = (p: { x: number; y: number }) =>
+		strokes.some(({ a, b, min, max }) => {
+			if (!a || !b) return false;
+			const ux = b.x - a.x;
+			const uy = b.y - a.y;
+			const len = Math.hypot(ux, uy);
+			if (len < 1e-9) return false;
+			if (Math.abs(ux * (p.y - a.y) - uy * (p.x - a.x)) / len > 1e-6) return false;
+			const t = (ux * (p.x - a.x) + uy * (p.y - a.y)) / (len * len);
+			return t >= min - 1e-9 && t <= max + 1e-9;
+		});
+	return elements
+		.filter((el) => isPointElement(el) && el.visible)
+		.filter((el) => (!el.label || el.labelHidden) && !anchored.has(el.id))
+		.flatMap((el) => {
+			const p = at(el.id);
+			if (!p) return [];
+			const onNamed = named.some((n) => {
+				const q = at(n.id);
+				return q !== null && Math.hypot(q.x - p.x, q.y - p.y) < 1e-6;
+			});
+			// Croisement d'arcs gardé (`+arcs`) : admis seulement sur une droite tracée.
+			const keptCrossing = el.type === 'intersectionCC' && onStroke(p);
+			return onNamed || keptCrossing ? [] : [`(${p.x.toFixed(2)}, ${p.y.toFixed(2)})`];
+		});
 }
 
 /** Chorégraphies jouées : (builtin, contrainte, voie) de chaque instruction décorée. */
@@ -200,10 +406,20 @@ function playedChoreographies(exec: ConstructionExecutor): ExpectedChoreography[
 // ===== Tests =====
 
 describe('CLASSIC_CONSTRUCTIONS — champs', () => {
-	it('compte 38 constructions : 25 au lot 1, 13 au lot 2', () => {
+	it('compte 65 constructions : 25 au lot 1, 13 au lot 2, 27 au lot 3', () => {
 		expect(LOT_1_CONSTRUCTIONS).toHaveLength(25);
 		expect(LOT_2_CONSTRUCTIONS).toHaveLength(13);
-		expect(CLASSIC_CONSTRUCTIONS).toHaveLength(38);
+		expect(LOT_3_CONSTRUCTIONS).toHaveLength(27);
+		expect(CLASSIC_CONSTRUCTIONS).toHaveLength(65);
+	});
+
+	it('rangées par niveau : le rang ne redescend jamais d’un niveau au précédent', () => {
+		const order: readonly string[] = ['CE1', 'CE2', 'CM1', 'CM2', '6', '5', '4', '3'];
+		const levels = CLASSIC_CONSTRUCTIONS.map((c) => order.indexOf(c.grade));
+		for (const l of levels) expect(l).toBeGreaterThanOrEqual(0);
+		for (let i = 1; i < levels.length; i++) {
+			expect(levels[i], CLASSIC_CONSTRUCTIONS[i].title).toBeGreaterThanOrEqual(levels[i - 1]);
+		}
 	});
 
 	it('ids uniques, au format UUID', () => {
@@ -278,6 +494,14 @@ describe('CLASSIC_CONSTRUCTIONS — scripts', () => {
 			const played = playedChoreographies(exec);
 			// Liste ENTIÈRE, dans l'ordre : une seconde chorégraphie qui change de voie fait rougir.
 			expect(played).toEqual(expected);
+		}
+	);
+
+	it.each(CLASSIC_CONSTRUCTIONS.map((c) => [c.title, c] as const))(
+		'%s : aucun point sans nom ne flotte sur la figure finale',
+		(_title, c) => {
+			const { exec } = play(c.dsl);
+			expect(floatingPoints(exec)).toEqual([]);
 		}
 	);
 

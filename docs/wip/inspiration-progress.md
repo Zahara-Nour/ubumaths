@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-10 : phase 0 et maquette de la course de chevaux (10) validées, ADR 0051._
 
 - **État** : 5 retenues ; 4, 5, 3 livrées ; restent 2 et **10 (Grand Prix de Phynances, ADR 0051)**, phase 0 + maquette validées par David le 2026-12-10. 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
-- **Prochaine action** : 10 — chantier ouvert dans le worktree `course-chevaux`, journal `docs/wip/course-chevaux-progress.md` (ADR 0051, 0052). La 2 (multivue) reste à faire.
+- **Prochaine action** : 10 — chantier `course-chevaux` clos le 2026-12-10 (#3830, #3836, #3840, #3842), journal `docs/archive/course-chevaux-progress.md` (ADR 0051, 0052). La 2 (multivue) reste à faire.
 - **En attente de David** : rien ici ; la suite de la 10 vit dans le journal `course-chevaux`.
 - **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`) ; la maquette est un fichier HTML hors dépôt (lien ci-dessous), rien n'est codé.
 - **Worktree / branche** : aucun.

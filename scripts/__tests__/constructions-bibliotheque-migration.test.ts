@@ -13,13 +13,20 @@ import {
 	LOT_1_CONSTRUCTIONS
 } from '#lib/constructions-library/classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot2.ts';
+import { LOT_3_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot3.ts';
 import {
 	ARRIVAL_LOT_1_SUFFIX,
 	ARRIVAL_LOT_2_SUFFIX,
+	ARRIVAL_LOT_3_SUFFIX,
+	LOT_2_CONTEXT,
+	LOT_3_CONTEXT,
 	RETOUCH_SUFFIX,
+	ROTATION_ARRIVAL_RANK,
+	ROTATION_ID,
 	buildMigration,
 	buildRetouchMigration,
 	committedMigrations,
+	lot2AsArrived,
 	pendingRetouches,
 	scriptsAfterMigrations
 } from '../constructions-bibliotheque/migration-contenu';
@@ -27,7 +34,20 @@ import {
 // Constantes
 
 const MIGRATIONS = join(process.cwd(), 'supabase/migrations');
-const ALL_SUFFIXES = [ARRIVAL_LOT_1_SUFFIX, ARRIVAL_LOT_2_SUFFIX, RETOUCH_SUFFIX];
+const ALL_SUFFIXES = [
+	ARRIVAL_LOT_1_SUFFIX,
+	ARRIVAL_LOT_2_SUFFIX,
+	ARRIVAL_LOT_3_SUFFIX,
+	RETOUCH_SUFFIX
+];
+const PUBLICATION_LOT_3_SUFFIX = '_constructions_bibliotheque_publication_lot3.sql';
+
+/** Les 3 anciennes constructions converties que le lot 3 remplace (journal § 12). */
+const RETIRED_BY_LOT_3 = [
+	'7687e832-0069-4299-b05e-c9eabff60bf0', // Axes de symétrie et construction d'un carré
+	'2a865958-dfa9-49aa-8157-9605df6efc2a', // Construction d'un parallélogramme
+	'aa5b18b9-64dd-4681-9152-39ddd04c3277' // Partage d'un segment en trois parts égales
+];
 
 /** Les 5 constructions du lot 1 refaites avec les gestes du lot 2 (journal § 11). */
 const RETOUCHED_IDS = [
@@ -45,6 +65,21 @@ function file(suffix: string): string {
 	const files = readdirSync(MIGRATIONS).filter((f) => f.endsWith(suffix));
 	expect(files, suffix).toHaveLength(1);
 	return readFileSync(join(MIGRATIONS, files[0]), 'utf-8');
+}
+
+/** Rang qu'une migration d'arrivée donne à une construction, ou undefined. */
+function arrivalRank(sql: string, id: string): number | undefined {
+	const row = new RegExp(
+		`^\\t\\('${id}',[\\s\\S]*?\\$dsl\\$[\\s\\S]*?\\$dsl\\$,\\n\\t\\t'\\{\\}'::jsonb, false, '[^']*', (?:null|'(?:[^']|'')*'), (\\d+)\\)`,
+		'm'
+	).exec(sql);
+	return row ? Number(row[1]) : undefined;
+}
+
+/** Identifiants d'un `update … where id in (…)` de la migration de publication, par valeur posée. */
+function idsSetTo(sql: string, value: 'true' | 'false'): string[] {
+	const block = new RegExp(`set is_public = ${value}\\nwhere id in \\(([^;]*)\\);`).exec(sql);
+	return block ? [...block[1].matchAll(/'([0-9a-f-]{36})'/g)].map((m) => m[1]) : [];
 }
 
 /** Le SQL joué : sans commentaires ni scripts entre dollars. */
@@ -65,8 +100,41 @@ describe('migrations des constructions classiques', () => {
 		for (const c of CLASSIC_CONSTRUCTIONS) expect(inDatabase.get(c.id), c.title).toBe(c.dsl);
 	});
 
-	it('l’arrivée du lot 2 est celle que génère le script', () => {
-		expect(file(ARRIVAL_LOT_2_SUFFIX)).toBe(buildMigration(LOT_2_CONSTRUCTIONS));
+	it('l’arrivée du lot 2 est celle que génère le script (Rotation à son rang d’arrivée)', () => {
+		expect(file(ARRIVAL_LOT_2_SUFFIX)).toBe(buildMigration(lot2AsArrived(), LOT_2_CONTEXT));
+		// Seule la Rotation a changé de rang depuis : le reste du lot 2 est la source.
+		const arrived = lot2AsArrived();
+		const changed = LOT_2_CONSTRUCTIONS.filter((c, i) => c.rank !== arrived[i].rank);
+		expect(changed.map((c) => c.id)).toEqual([ROTATION_ID]);
+	});
+
+	it('l’arrivée du lot 3 est celle que génère le script', () => {
+		expect(file(ARRIVAL_LOT_3_SUFFIX)).toBe(buildMigration(LOT_3_CONSTRUCTIONS, LOT_3_CONTEXT));
+	});
+
+	it('jouées dans l’ordre, les migrations laissent chaque construction à son rang de la source', () => {
+		const arrivals = [ARRIVAL_LOT_1_SUFFIX, ARRIVAL_LOT_2_SUFFIX, ARRIVAL_LOT_3_SUFFIX].map(file);
+		const publication = file(PUBLICATION_LOT_3_SUFFIX);
+		for (const c of CLASSIC_CONSTRUCTIONS) {
+			const ranks = arrivals.map((sql) => arrivalRank(sql, c.id)).filter((r) => r !== undefined);
+			expect(ranks, c.title).toHaveLength(1);
+			if (c.id === ROTATION_ID) {
+				expect(ranks[0]).toBe(ROTATION_ARRIVAL_RANK);
+				expect(executed(publication)).toContain(
+					`set rank = ${c.rank}\nwhere id = '${ROTATION_ID}'\n\tand rank = ${ROTATION_ARRIVAL_RANK};`
+				);
+			} else {
+				expect(ranks[0], c.title).toBe(c.rank);
+			}
+		}
+	});
+
+	it('la publication du lot 3 publie ses 27 brouillons, dépublie les 3 anciennes, et rien d’autre', () => {
+		const sql = executed(file(PUBLICATION_LOT_3_SUFFIX));
+		expect(idsSetTo(sql, 'true').sort()).toEqual(LOT_3_CONSTRUCTIONS.map((c) => c.id).sort());
+		expect(idsSetTo(sql, 'false').sort()).toEqual([...RETIRED_BY_LOT_3].sort());
+		expect(sql.match(/^update public\.constructions$/gm)).toHaveLength(3);
+		expect(sql).not.toMatch(/\b(insert|delete|drop|truncate|dsl_script|title)\b/i);
 	});
 
 	it('la retouche est celle que génère le script, et touche les 5 pages refaites', () => {
@@ -86,11 +154,12 @@ describe('migrations des constructions classiques', () => {
 	});
 
 	it('l’arrivée insère en brouillon, sans jamais écraser', () => {
-		const sql = buildMigration(LOT_2_CONSTRUCTIONS);
-		expect(sql).toContain('on conflict (id) do nothing;');
-		expect(sql).not.toMatch(/'\{\}'::jsonb, true,/);
-		// Le rollback (en commentaire) supprime ; le SQL joué, jamais.
-		expect(executed(sql)).not.toMatch(/\b(update|delete|drop|truncate)\b/i);
+		for (const sql of [file(ARRIVAL_LOT_2_SUFFIX), file(ARRIVAL_LOT_3_SUFFIX)]) {
+			expect(sql).toContain('on conflict (id) do nothing;');
+			expect(sql).not.toMatch(/'\{\}'::jsonb, true,/);
+			// Le rollback (en commentaire) supprime ; le SQL joué, jamais.
+			expect(executed(sql)).not.toMatch(/\b(update|delete|drop|truncate)\b/i);
+		}
 	});
 
 	it('la retouche ne change que le script, et seulement s’il est encore celui d’avant', () => {

@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3835, v0.142.0 et `db:migrate`._
+_Mis à jour le 2026-12-10, après #3843 et `db:migrate`._
 
-- **État** : lot 2 fini et en prod. PR A (#3825), B (#3832), C (#3835) mergées ; v0.142.0 en ligne ; migrations 054755 à 054757 jouées (`--include-all`, horodatage antérieur à la dernière migration distante). Vérifié en prod (lecture, md5) : 13 pages du lot 2 publiées, scripts égaux à la source ; 5 pages du lot 1 retouchées, égales à la source.
-- **Prochaine action** : lot 3 (art, curiosités, rares, § 1) : phase 0 à poser à David avant tout code.
-- **En attente de David** : go pour le lot 3 ; relire s'il le veut les décisions prises seul (§ 10, § 11) ; dire s'il faut retirer le worktree de sondes `probe-wt`.
-- **Pièges en cours** : une seconde retouche demandera un autre suffixe de migration ; le `_` ne masque l'étiquette que d'un point ; un G3 caché sans `+arcs` ne laisse rien à l'écran.
+- **État** : lots 1, 2 et 3 en prod, 65 constructions publiées sur chiph.re/constructions. Lot 3 (#3843) : migrations jouées ; vérifié en prod (lecture) : 65 publiées rangées, 3 anciennes dépubliées, Rotation au rang 400, scripts des 27 égaux à la source (md5).
+- **Prochaine action** : lot 4 (art, curiosités, rares : 20 pages, § 12) : phase 0 à poser à David avant tout code.
+- **En attente de David** : go pour le lot 4 ; relire s'il le veut les décisions prises seul (§ 13 : Rotation au rang 400, pentagone, hexagone et carré inscrit en 5e, niveaux hors programme actuel, √5 seul).
+- **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ (`@epure` efface aussi les points nommés) ; rosaces du lot 4 en traits seuls (pas de remplissage entre arcs) ; L184 au registre (`perpendiculaire @euclide` en un point de la droite) ; une seconde retouche demandera un autre suffixe de migration.
 - **Worktree / branche** : aucun.
 
 ## 1. Origine
@@ -476,3 +476,41 @@ seraient en traits seuls (question pour le lot 4, pas maintenant).
 - **Décisions du lot 2 prises seul** (§ 10, § 11) : gardées.
 - **Découpage** : une PR, trois migrations (arrivée en brouillon, publication, dépublication).
 - `probe-wt` : retiré.
+
+## 13. PR du lot 3 — les 27 pages du programme (2026-12-10)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-lot3`, branche `feat/constructions-lot3-programme`.
+Scripts écrits par `geometry-expert`, vus à l'écran et retouchés par la session.
+
+- **27 pages** dans `classiques-lot3.ts` (6e : 3, 5e : 10, 4e : 7, 3e : 7). Rangs intercalés ; groupes
+  neufs : Losange, Parallélogramme, Tangente, Translation, Thalès, Agrandissement.
+- **Migrations** : arrivée en brouillon `…124511` (générée, `migration-contenu.ts lot3`) ; publication
+  `…124536` (écrite à la main) : publie les 27, dépublie les 3 anciennes (parallélogramme, partage en
+  trois, axes de symétrie et carré), passe la Rotation de 260 à 400 (garde `and rank = 260`).
+- **Décisions prises sans David** (à lui signaler) : Rotation au rang 400 (les 7 pages de 4e ne tenaient
+  pas entre 250 et 260) ; pentagone en 5e (prolongements de 5e, `5-espace.md:114`), pas en 3e ;
+  niveaux absents des programmes actuels gardés de l'inventaire (cercle inscrit 4e, tangente 4e,
+  distance point-droite 6e, homothétie 3e), tangentes depuis un point en 4e (l'inventaire disait 2de) ;
+  √5 seul (√2 trop petit à l'écran) ; partage en 3 parts, rapport 2/5, homothétie de rapport 2.
+- **Défaut du moteur vu** (contourné, pas corrigé) : `perpendiculaire(P, …) @euclide` avec P sur la
+  droite trace une droite sans direction (Q′ = P), sans erreur → à inscrire au registre des écarts.
+- **Vu à l'écran** (Chromium, serveur du worktree port 5176, base locale, visiteur, lecteur amené à la
+  fin, 1440 et 390 px) : 27/27 sans arrêt ni erreur de console, `scrollWidth` = largeur. Corrigés après
+  coup : points sans nom restés sur 7 figures (charnières de `@squelette` dont la droite est masquée →
+  `@epure`), règle ajoutée en test sur les 65 pages ; « Milieu au compas » sans le trait qui donne I ;
+  « Somme de deux angles » (angles donnés en demi-droites qui traversaient la construction, second
+  « Y » sur U).
+- **Tests** : zone 314 verts ; intégration 9/9, **rouges sans les 2 migrations : 7 sur 9** ;
+  `check:incremental` 0 erreur.
+- **Revue `code-reviewer` (Opus)** : aucun bloquant, maths sondées page par page. Corrigés : M annoncé
+  dans la consigne des angles sans rapporteur ; « Image d'un point par une translation » en **3e**
+  (rang 405 : définition par le parallélogramme, `cycle-4/3-espace.md:64`) ; « six fois » du
+  dodécagone ; en-tête qui présentait le défaut de `perpendiculaire @euclide` comme un usage. Gardé :
+  A′, B′, A″, B″ de `transporte` sur les angles donnés (convention du moteur ; `@epure` effaçait aussi
+  U, Y, K, vu à l'écran). À signaler à David : hexagone et carré inscrits en 5e alors que les
+  « polygones réguliers à la règle et au compas » sont aux prolongements de 3e (`3-espace.md:54,74`).
+- **`security-auditor`** : aucun finding bloquant. Suggestion suivie : aucun contenu en prod (chapitres,
+  séries, fiches, cartes, documents, modèles) ne renvoie aux 3 anciennes (grep en lecture seule).
+- **#3843 mergée le 2026-12-10** (CI verte, `pr:merger`). `migration list --linked` : nos 2 migrations
+  seules en attente ; `db:migrate` joué. Vérifié en prod : 65 publiées et rangées, 0 ancienne publiée,
+  Rotation au rang 400, md5 des 27 scripts égal à la base locale ; chiph.re/constructions liste 65 pages.
