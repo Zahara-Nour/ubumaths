@@ -28,10 +28,113 @@
 -- (service_role seul, 20261003180000) ; aucune policy touchée.
 --
 -- ROLLBACK (dans une transaction) :
+--   (corps du baseline 20260616220000, search_path du lot 4 ; run_cleanup_all d'abord,
+--   sinon son étape 4 échouerait chaque nuit en silence)
 --   BEGIN;
---   -- run_cleanup_all : recréer le corps du baseline (20260616220000_baseline_schema.sql),
---   -- c'est-à-dire celui-ci sans l'étape 4 ni les clés grand_prix_* des métadonnées,
---   -- avec SET search_path = public, pg_temp ;
+--   CREATE OR REPLACE FUNCTION "public"."run_cleanup_all"() RETURNS "void"
+--       LANGUAGE "plpgsql" SECURITY DEFINER
+--       SET "search_path" TO 'public', 'pg_temp'
+--       AS $$
+--   DECLARE
+--       v_run_id UUID;
+--       v_cache_deleted INTEGER := 0;
+--       v_notifications_deleted INTEGER := 0;
+--       v_rate_limits_deleted INTEGER := 0;
+--       v_total_deleted INTEGER := 0;
+--       v_cache_success BOOLEAN := false;
+--       v_notifications_success BOOLEAN := false;
+--       v_rate_limits_success BOOLEAN := false;
+--   BEGIN
+--       v_run_id := start_job_run('cleanup_all', '{}'::jsonb);
+--
+--       BEGIN
+--           -- ============================================================
+--           -- CLEANUP 1: Expired cache entries
+--           -- ============================================================
+--           BEGIN
+--               v_cache_deleted := cleanup_expired_cache();
+--               v_cache_success := true;
+--               RAISE NOTICE 'Cache cleanup: % entries deleted', v_cache_deleted;
+--           EXCEPTION WHEN OTHERS THEN
+--               RAISE NOTICE 'Cache cleanup failed: %', SQLERRM;
+--               v_cache_success := false;
+--           END;
+--
+--           -- ============================================================
+--           -- CLEANUP 2: Expired notifications (hard delete)
+--           -- ============================================================
+--           BEGIN
+--               DELETE FROM notifications
+--               WHERE expires_at < NOW();
+--
+--               GET DIAGNOSTICS v_notifications_deleted = ROW_COUNT;
+--               v_notifications_success := true;
+--               RAISE NOTICE 'Notifications cleanup: % entries deleted', v_notifications_deleted;
+--           EXCEPTION WHEN OTHERS THEN
+--               RAISE NOTICE 'Notifications cleanup failed: %', SQLERRM;
+--               v_notifications_success := false;
+--           END;
+--
+--           -- ============================================================
+--           -- CLEANUP 3: Expired rate_limits entries
+--           -- ============================================================
+--           BEGIN
+--               DELETE FROM rate_limits
+--               WHERE expires_at < NOW();
+--
+--               GET DIAGNOSTICS v_rate_limits_deleted = ROW_COUNT;
+--               v_rate_limits_success := true;
+--               RAISE NOTICE 'Rate limits cleanup: % entries deleted', v_rate_limits_deleted;
+--           EXCEPTION WHEN OTHERS THEN
+--               RAISE NOTICE 'Rate limits cleanup failed: %', SQLERRM;
+--               v_rate_limits_success := false;
+--           END;
+--
+--           -- ============================================================
+--           -- Complete job run with results
+--           -- ============================================================
+--           v_total_deleted := v_cache_deleted + v_notifications_deleted + v_rate_limits_deleted;
+--
+--           PERFORM complete_job_run(
+--               v_run_id,
+--               CASE
+--                   WHEN v_cache_success AND v_notifications_success AND v_rate_limits_success THEN 'success'
+--                   WHEN v_cache_success OR v_notifications_success OR v_rate_limits_success THEN 'success'  -- Partial success = success
+--                   ELSE 'failed'
+--               END,
+--               NULL,
+--               jsonb_build_object(
+--                   'cache_deleted', v_cache_deleted,
+--                   'notifications_deleted', v_notifications_deleted,
+--                   'rate_limits_deleted', v_rate_limits_deleted,
+--                   'total_deleted', v_total_deleted,
+--                   'cache_success', v_cache_success,
+--                   'notifications_success', v_notifications_success,
+--                   'rate_limits_success', v_rate_limits_success
+--               )
+--           );
+--
+--           RAISE NOTICE 'Cleanup complete: % total entries deleted (cache: %, notifications: %, rate_limits: %)',
+--               v_total_deleted, v_cache_deleted, v_notifications_deleted, v_rate_limits_deleted;
+--
+--       EXCEPTION WHEN OTHERS THEN
+--           PERFORM complete_job_run(
+--               v_run_id,
+--               'failed',
+--               SQLERRM,
+--               jsonb_build_object(
+--                   'cache_deleted', v_cache_deleted,
+--                   'notifications_deleted', v_notifications_deleted,
+--                   'rate_limits_deleted', v_rate_limits_deleted,
+--                   'cache_success', v_cache_success,
+--                   'notifications_success', v_notifications_success,
+--                   'rate_limits_success', v_rate_limits_success
+--               )
+--           );
+--           RAISE;
+--       END;
+--   END;
+--   $$;
 --   DROP FUNCTION public.purge_grand_prix_races();
 --   COMMIT;
 -- Le rollback ne rend pas les courses déjà effacées.

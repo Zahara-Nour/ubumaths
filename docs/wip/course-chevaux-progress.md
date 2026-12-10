@@ -204,3 +204,10 @@ séances lue comme les autres formes).
   métadonnées) : rouge sans la migration (`PGRST202`), vert avec.
 - Doc versée : `docs/systeme/grand-prix.md` § Effacement nocturne, `serveur.md` § 3,
   `base-de-donnees.md` § Grand Prix.
+- Revues : `security-auditor` (Opus) sans finding bloquant ni important (droits, cascades bornées
+  aux 4 tables, ordre des verrous avec `grand_prix_answer`, corps de `run_cleanup_all` en prod =
+  baseline, 0 course en prod) ; corrigé : rollback en SQL complet. `code-reviewer` : doc précisée
+  (job `success` même si l'étape 4 échoue, seul `grand_prix_success` le dit ; délais réels jusqu'à
+  ~26 h / ~28 h), test du job sans comparaison d'horloges, `afterAll` gardé. Non fait : preuve
+  qu'une étape en échec n'arrête pas les autres (bloc d'exception par étape, lu).
+- À proposer à David plus tard : surveiller `grand_prix_success` dans le bilan de nuit.

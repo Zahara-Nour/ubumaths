@@ -224,7 +224,7 @@ describe('Grand Prix : effacement nocturne', { timeout: 180_000 }, () => {
 	}, 180_000);
 
 	afterAll(async () => {
-		await service.from('grand_prix_races').delete().eq('teacher_id', prof.id);
+		if (prof) await service.from('grand_prix_races').delete().eq('teacher_id', prof.id);
 		await service.from('skill_attempts').delete().eq('template_id', FILL_ID);
 		await cleanupAllTestData();
 		await service.from('question_templates').delete().eq('id', FILL_ID);
@@ -282,20 +282,24 @@ describe('Grand Prix : effacement nocturne', { timeout: 180_000 }, () => {
 
 	it('la tâche de nuit cleanup-all passe par l’effacement du Grand Prix', async () => {
 		const finishedOld = await insertRace(prof.id, 'ZEFF', 'finished', 6, 5);
-		const avant = new Date().toISOString();
+		// Runs déjà là : le nôtre est le seul nouveau (pas de comparaison d'horloges)
+		const { data: anciens } = await service
+			.from('background_job_runs')
+			.select('id')
+			.eq('job_name', 'cleanup_all');
+		const dejaLa = new Set((anciens ?? []).map((r) => r.id));
 
 		const { error } = await service.rpc('run_cleanup_all');
 		expect(error).toBeNull();
 		expect(await exists('grand_prix_races', finishedOld)).toBe(false);
 
-		const { data: run } = await service
+		const { data: runs } = await service
 			.from('background_job_runs')
-			.select('status, metadata')
-			.eq('job_name', 'cleanup_all')
-			.gte('started_at', avant)
-			.order('started_at', { ascending: false })
-			.limit(1)
-			.single();
+			.select('id, status, metadata')
+			.eq('job_name', 'cleanup_all');
+		const nouveaux = (runs ?? []).filter((r) => !dejaLa.has(r.id));
+		expect(nouveaux).toHaveLength(1);
+		const run = nouveaux[0];
 		expect(run?.status).toBe('success');
 		expect(run?.metadata).toMatchObject({ grand_prix_success: true });
 		expect(

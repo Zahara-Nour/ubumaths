@@ -17,13 +17,13 @@ verifie: 2026-12-10
 
 > Décisions : [ADR 0051](../adr/0051-grand-prix-sixieme-forme-de-serie.md) (sixième forme de série,
 > course individuelle en complément), [ADR 0052](../adr/0052-grand-prix-correction-serveur-course-ephemere.md)
-> (correction par le serveur, course effacée après coup). Chantier et phases 0 :
+> (correction par le serveur, course effacée après coup). Chantier et phase 0 :
 > [course-chevaux-progress.md](../wip/course-chevaux-progress.md). Base et droits :
 > [base-de-donnees.md](base-de-donnees.md) § Grand Prix ; canal : [realtime.md](realtime.md).
 
 Le prof lance une course tirée d'une série pour une de ses classes ; les élèves rejoignent par un
-code et répondent sur leur appareil ; la piste est projetée au tableau. La course est effacée la nuit
-suivante ; les traces des réponses restent.
+code et répondent sur leur appareil ; la piste est projetée au tableau. La course est effacée par la tâche
+de nuit (au plus tard le surlendemain matin) ; les traces des réponses restent.
 
 ## Deux formes
 
@@ -100,9 +100,16 @@ questions (réussite par question comprise) partent par cascade. Restent les tra
 (`skill_attempts` au lieu `grand_prix`, sans lien vers la course) et les révisions.
 
 Pas de cron à part : c'est l'étape 4 de `run_cleanup_all()` (pg_cron `cleanup-all`, chaque jour à
-2 h UTC ; [serveur.md § 3](serveur.md#3-tâches-planifiées)). Une étape qui échoue n'arrête pas les
-autres ; l'historique (`background_job_runs`, page `/dashboard/admin/cron`) porte
-`grand_prix_races_deleted` et `grand_prix_success`. Serveur seul : ni élève ni prof ne peut lancer
+2 h UTC ; [serveur.md § 3](serveur.md#3-tâches-planifiées)). Chaque étape a son propre bloc
+d'exception : une étape qui échoue n'arrête pas les autres. ⚠️ Le job reste `success` si une
+étape au moins réussit (règle héritée du baseline) : un échec de l'effacement ne se voit qu'à
+`grand_prix_success: false` dans les métadonnées de `background_job_runs` (page
+`/dashboard/admin/cron`), à côté de `grand_prix_races_deleted`.
+
+Délais réels : la tâche passe une fois par nuit, à 2 h UTC. Une course finie à 16 h est effacée à
+la passe suivante ; une course finie moins de 2 h avant la passe (ex. 1 h 30 UTC) attend la nuit
+d'après, soit jusqu'à environ 26 h. Une salle d'attente abandonnée bloque sa classe jusqu'à environ
+28 h (décision C) : le prof peut l'abandonner lui-même pour en relancer une. Serveur seul : ni élève ni prof ne peut lancer
 l'effacement.
 
 Ce que voit chacun le lendemain : le prof qui rouvre le tableau lit « Course introuvable » (404) ;
