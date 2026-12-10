@@ -3094,7 +3094,7 @@ première colonne, `droite` : chaque nombre finit à la dernière, virgule ignor
 entiers qui seraient bien posés ; la virgule est dessinée où elle tombe ; le bloc ne refuse pas une grille
 mal posée identique à la bonne : `gauche` l'est quand les nombres ont autant de chiffres avant la
 virgule, `droite` quand ils en ont autant après ; le modèle s'en garde par ses conditions, décision
-Q3 du chantier `operation-alignement`). Le bloc calcule lui-même résultat et retenues
+Q3 du chantier `operation-alignement` ; modèles publiés : QCM « Quelle addition / soustraction est bien posée ? », CE2, CM1 et 6e, `scripts/questions/operation-bien-posee/` ; `scripts/questions/sonde-operations.ts` signale deux grilles identiques dans un énoncé : `gauche` = `droite` quand les nombres ont autant de chiffres en tout). Le bloc calcule lui-même résultat et retenues
 (`operationResult`, chiffre par chiffre, jamais en flottant) : l'auteur ne les écrit pas. À
 remplir, une addition a une colonne de plus que son plus long terme (la largeur ne trahit pas la
 retenue finale). Virgules alignées ; carreaux vides à droite des décimaux plus courts, jamais de
