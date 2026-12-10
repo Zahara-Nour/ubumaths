@@ -1520,7 +1520,7 @@ describe('getStudentWorkInbox — travaux du cahier de texte', () => {
 		expect(ancienne.doneRecently).toEqual([]);
 	});
 
-	it('sans échéance : « Sans échéance », gardée NO_DEADLINE_KEEP_DAYS jours après la séance (provisoire)', async () => {
+	it('sans échéance : « Sans échéance », gardée NO_DEADLINE_KEEP_DAYS jours après la séance', async () => {
 		const recente = await inboxWith([homeworkRow({ due_date: null, entry_date: dateOf(-3) })]);
 		expect(recente.noDeadline.map((i) => i.itemId)).toEqual(['hw-1']);
 

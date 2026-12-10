@@ -326,7 +326,7 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
   de texte** y arrivent aussi (source `homework`, [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)) :
   dès la date de leur séance, publiée ou non ; échéance = fin du jour (UTC) ; « en retard » 7 jours
-  (`HOMEWORK_LATE_ARCHIVE_MS`) ; sans échéance gardée `NO_DEADLINE_KEEP_DAYS` (14, **provisoire**)
+  (`HOMEWORK_LATE_ARCHIVE_MS`) ; sans échéance gardée `NO_DEADLINE_KEEP_DAYS` (14, décision de David du 2026-12-10)
   après la séance ; carte `HomeworkItemCard` (texte rendu, classe, case `MyCheckbox` « Fait »,
   pas de lien), coche par `POST /api/student/journal-homework/done`. Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
