@@ -35,7 +35,7 @@ import { answerGrade } from '#lib/server/srs/answer-grade.ts';
 import { applyFsrsReview } from '#lib/server/srs/fsrs-actions.ts';
 import { ensureProgrammeDeckCard } from '#lib/server/srs/programme-deck.ts';
 import { entersProgrammeDeck } from '#lib/server/srs/programme-deck-rule.ts';
-import type { EvaluationTraceColumns } from '#lib/server/evaluation-trace.ts';
+import type { ServerTraceColumns } from '#lib/server/evaluation-trace.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/srs/record-series-reviews');
@@ -46,8 +46,8 @@ export interface SeriesReview {
 	success: boolean;
 	/** Auto-évaluation de l'élève (flash-cards, carte de cours) */
 	selfAssessed: boolean;
-	/** Colonnes de trace d'une question de contrôle (lieu, durées, fin) */
-	trace?: EvaluationTraceColumns;
+	/** Colonnes de trace écrite par le serveur : contrôle ou Grand Prix (lieu, durées, fin) */
+	trace?: ServerTraceColumns;
 	/** Posée en QCM depuis ses erreurs prévues (idée 4) : demi-réussite, trace « en QCM » */
 	answeredAsChoice?: boolean;
 }
@@ -97,7 +97,7 @@ export async function recordSeriesReviews(
 			source: 'auto' | 'student_self';
 			with_help: boolean;
 			answered_as_choice: boolean;
-		} & Partial<EvaluationTraceColumns>
+		} & Partial<ServerTraceColumns>
 	> = [];
 
 	for (const review of reviews) {

@@ -68,7 +68,7 @@ Quatre sortes de paquets :
 | `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                               |
 | `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                    |
 | `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`). |
-| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) ; une série libre passe par `api/skill-attempts`, question par question.                                                               |
+| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.      |
 | `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent (23505 = déjà là).                                                                                               |
 | `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — décision Q113).                                                                                                                      |
 | `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                          |
@@ -184,6 +184,7 @@ par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé 
 | Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)             | `student_self`, lieu `review` (¹)      |
 | Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again ; carte = meilleur du jour (⁴) | `auto`, lieu `evaluation` (²)          |
 | Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)                        | `auto`, lieu `descente` (³)            |
+| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur)           | `auto`, lieu `grand_prix` (⁶)          |
 
 (¹) `success = note ≥ 2`, note gardée dans `grade` (`recordSrsReviewAttempt`). Avant l'ADR 0038, la
 révision écrivait la source `srs` ; ces anciennes traces se lisent « déclaré », sans réécriture.
@@ -197,6 +198,10 @@ et fin calculées par `evaluationTraceOf` ([evaluations.md](evaluations.md), env
 (³) Même cœur que `api/skill-attempts` (`recordStudentAttempt`), trace écrite au client service
 (la policy élève refuse `descente`) ; graine, réponse et verdict par case, sans durée
 ([descente.md](descente.md), combat).
+
+(⁶) Une réponse à la fois, après la correction par le serveur (`src/lib/server/grand-prix/race.ts`,
+ADR 0052), trace écrite au client service (la policy élève refuse `grand_prix`) ; ni durée, ni fin,
+ni réponse (aucune durée allouée, CHECK de `skill_attempts`).
 
 (⁴) Question posée **en QCM** depuis ses erreurs prévues (chantier `idees-format`, idée 4,
 [questions.md](questions.md)) : juste → **Hard (2)**, demi-réussite, la question revient plus tôt ;

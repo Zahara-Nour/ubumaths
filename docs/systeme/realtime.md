@@ -107,8 +107,12 @@ Grand Prix (ADR 0051, 0052) : `grand_prix_realtime_receive` laisse **recevoir** 
 course et ses cavaliers ; **aucune** policy d'émission : seul le serveur (service_role) y annonce
 l'avancée des écuries, sans prénom ni réponse. Migration
 `supabase/migrations/20261210044659_grand_prix_base.sql`, tests
-`tests/integration/grand-prix-base.test.ts`. Aucun client ne l'ouvre encore (chantier
-`course-chevaux`, PR 3).
+`tests/integration/grand-prix-base.test.ts`. Le serveur diffuse par l'API REST de Realtime, clé
+service_role, **toujours** `private: true` (`src/lib/server/grand-prix/announce.ts`) ; annonces :
+`rider_joined` (écurie, nom de course, nombre de cavaliers), `started` (lignes d'arrivée),
+`strides` (foulées d'une écurie), `finished` (vainqueur, classement, arrêt par le prof),
+`abandoned`. Une annonce perdue ne casse rien : la course est en base. Aucun client ne l'ouvre
+encore (chantier `course-chevaux`, PR 3).
 
 ## Les stores
 

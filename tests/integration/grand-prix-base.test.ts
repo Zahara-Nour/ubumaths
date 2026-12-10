@@ -165,12 +165,17 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 	let autreRaceId: string;
 	let tous: Client[];
 
-	async function creerCourse(code: string): Promise<string> {
+	/** Une classe neuve par course : une seule course non finie par classe (PR 2) */
+	async function nouvelleClasse(): Promise<string> {
+		return (await TestData.class().withName('Autre classe Grand Prix').create()).id;
+	}
+
+	async function creerCourse(code: string, classe?: string): Promise<string> {
 		const { data, error } = await service
 			.from('grand_prix_races')
 			.insert({
 				teacher_id: profId,
-				class_id: classId,
+				class_id: classe ?? (await nouvelleClasse()),
 				title: 'Automatismes de la semaine',
 				join_code: code,
 				team_count: 2,
@@ -200,7 +205,7 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 			.insert([a, b, n].map((e) => ({ class_id: classId, student_id: e.id, status: 'active' })));
 		expect(membres.error).toBeNull();
 
-		raceId = await creerCourse('K7RX');
+		raceId = await creerCourse('K7RX', classId);
 		// Seconde course du même prof, dont A n'est pas cavalier
 		autreRaceId = await creerCourse('M3QZ');
 
@@ -465,7 +470,7 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 	it('un code ne désigne qu’une course ouverte ; une course finie le libère', async () => {
 		const doublon = await service.from('grand_prix_races').insert({
 			teacher_id: profId,
-			class_id: classId,
+			class_id: await nouvelleClasse(),
 			title: 'Doublon',
 			join_code: 'K7RX',
 			team_count: 2,

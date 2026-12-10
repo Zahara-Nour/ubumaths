@@ -2,7 +2,8 @@
  * /api/blockly-exercises/[id]/affectations — donner un exercice Blocs
  *
  * GET  : le prof lit à qui l'exercice est donné (classe ou élève, date limite, essais).
- * POST : le prof donne l'exercice (le sien, ou un public) à une classe ou à un élève inscrit.
+ * POST : le prof donne l'exercice (le sien, ou un public) à une classe ou à un élève inscrit ;
+ *        un exercice archivé ne se donne plus (409).
  *
  * Tout passe sous la RLS du prof (migration `20261209183516_blocs_affectations_essais.sql`) :
  * l'API n'élargit rien, elle traduit les refus en messages.
@@ -73,7 +74,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	// L'exercice, sous la RLS du prof : le sien, ou un public. Sinon 404.
 	const { data: exercice, error: erreurExercice } = await locals.supabase
 		.from('blockly_exercises')
-		.select('id, author_id, is_public')
+		.select('id, author_id, is_public, archived_at')
 		.eq('id', exerciceId)
 		.maybeSingle();
 	if (erreurExercice) {
@@ -82,6 +83,15 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	}
 	if (!exercice || (exercice.author_id !== user.id && !exercice.is_public)) {
 		throw error(404, 'Exercice introuvable');
+	}
+	// La RLS refuse aussi (policy d'écriture) ; ici, pour un message clair.
+	if (exercice.archived_at !== null) {
+		throw error(
+			409,
+			exercice.author_id === user.id
+				? 'Cet exercice est archivé : désarchive-le pour le donner.'
+				: 'Cet exercice est archivé par son auteur : il ne se donne plus.'
+		);
 	}
 
 	const { data, error: erreur } = await locals.supabase

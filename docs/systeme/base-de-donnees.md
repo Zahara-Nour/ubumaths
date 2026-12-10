@@ -235,17 +235,18 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   pas le cache d'un élève supprimé (cascade d'un compte : ses caches partent avec lui).
 - **Contenu d'une trace** ([ADR 0038](../adr/0038-contenu-d-une-trace.md), `20261111092522`) :
   colonnes facultatives `place` (lieu : `flash_cards`, `typing`, `mock_test`, `number_race`, `review`,
-  `evaluation`, `descente`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
+  `evaluation`, `descente`, `grand_prix`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
   `answer_parts` (une chaîne par case) et `part_verdicts` (juste / faux par case). Bornes **et**
   cohérence par lieu en CHECK, parce que l'élève insère ses traces directement par PostgREST :
   50 cases, 2 000 caractères par case et 10 000 en tout (`trace_answer_parts_valid`), durées 0-24 h ; durées et fin
   seulement en `mock_test` / `number_race` / `evaluation` ; réponse seulement en `typing` /
   `mock_test` / `number_race`, avec autant de verdicts que de cases ; sans lieu, aucune de ces
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
-  Une trace `evaluation` (contrôle) ou `descente` (combat de la Descente de la Vistule) est
-  **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la refuse à
-  l'élève (`place not in ('evaluation', 'descente')`, `20261111111212` puis `20261118060323`) ; ses
-  traces sans lieu restent acceptées.
+  Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule) ou
+  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse) est **écrite par le serveur
+  seulement** : la policy `skill_attempts_insert_own_student` la refuse à l'élève
+  (`place not in ('evaluation', 'descente', 'grand_prix')`, `20261111111212`, `20261118060323` puis
+  `20261210055258`) ; ses traces sans lieu restent acceptées.
   **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
   CHECK : seulement en `source = 'auto'` et en `typing` / `mock_test` / `number_race` /
@@ -817,6 +818,8 @@ Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Dé
 - `blockly_exercises` : titre, consigne, niveau (`ecole`, `college`, `lycee`), programme de départ
   (`starter`, état Blockly, blocs figés compris). **Public** : lisible par tous, `anon` compris ;
   sinon l'auteur seul. Seul un prof crée, modifie, supprime, et seulement ce qui est à lui.
+  `archived_at` (migration `20261210055917`) : archivé par l'auteur, hors des listes ; la lecture
+  ne change pas, seule l'écriture d'une affectation le refuse.
 - `blockly_exercise_solutions` (1-1, `ON DELETE CASCADE`) : solution et configuration (cas cachés
   compris, affichages attendus, exigences) : **l'auteur seul**, ni l'élève, ni `anon`, ni l'admin
   (décision de David, 2026-12-09). Le serveur la lit par le client service pour « Vérifier » et
@@ -829,8 +832,8 @@ Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Dé
   classe **ou** à un élève (date limite, nombre d'essais 1 à 100, facultatifs), une fois par
   classe ou par élève. Lu par le prof (`is_teacher()`, l'admin **non**) et par l'élève concerné :
   à son nom, ou classe où il est **actif** (l'archivé perd ce qui a été donné à la classe).
-  Écrit par le prof à son nom, pour un exercice à lui ou public, à une classe ou à un élève
-  inscrit ; retiré par celui qui l'a fait.
+  Écrit par le prof à son nom, pour un exercice à lui ou public **non archivé**, à une classe ou
+  à un élève inscrit ; retiré par celui qui l'a fait.
 - `blockly_exercise_attempts` : chaque « Vérifier » d'un exercice donné (programme, verdict tel
   que l'élève l'a reçu, réussi, en retard, `updated_at` de l'exercice vérifié). **Écrit par le
   serveur seul** (client service, après sa vérification) : aucune personne connectée n'a
@@ -851,7 +854,7 @@ Gardes : `tests/integration/blocs-exercices-rls.test.ts` et `blocs-affectations-
 cas caché ne sort, essais bornés). Code : `src/lib/server/blockly-exercises.ts`,
 `src/lib/server/blockly-exercise-assignments.ts`, `src/routes/api/blockly-exercises`.
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-10._
 
 ### Messagerie, notifications, modération
 
@@ -1050,6 +1053,18 @@ seule ligne** de cavalier (elle relie un élève à son nom de course) ; ni l'ad
 (clé composée `(race_id, teacher_id)`) pour que leurs policies ne relisent pas la course, sans
 quoi les policies se liraient en boucle. Tables éphémères : effacées après la course, CASCADE
 depuis la course, l'élève, le prof ou la classe.
+
+Serveur (PR 2, migration `20261210055258`, tests `tests/integration/grand-prix-serveur.test.ts` et
+`grand-prix-parcours.test.ts`) : deux formes, `format` = `teams` (écuries, 2 à 6) ou `solo`
+(individuelle, un couloir = une « écurie » d'un seul cavalier, 8 au plus) ; **une seule course non
+finie par classe** (index unique `grand_prix_races_one_open_per_class`) ; instance figée de chaque
+question (`grand_prix_questions.instance`, service_role seul). Quatre fonctions **réservées à
+service_role**, appelées par `src/lib/server/grand-prix/race.ts` après vérification de
+l'utilisateur : `grand_prix_join` (membre actif de la classe, course au lobby, écurie la moins
+remplie ou couloir libre, premier nom de course libre), `grand_prix_start` (écuries vides retirées,
+lignes figées), `grand_prix_answer` (verdict du serveur : foulée ou trébuchement, idempotente par
+`next_position`) et `grand_prix_stop` (gagne la plus grande part de piste parcourue). Chacune
+verrouille la ligne de la course (`for update`) : foulées sans perte, un seul vainqueur.
 
 _Vérifié le 2026-12-08._
 

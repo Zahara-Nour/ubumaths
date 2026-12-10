@@ -5,7 +5,16 @@
 -->
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
-	import { CalendarClock, ChartColumn, Send, TriangleAlert, User, Users, X } from '@lucide/svelte';
+	import {
+		Archive,
+		CalendarClock,
+		ChartColumn,
+		Send,
+		TriangleAlert,
+		User,
+		Users,
+		X
+	} from '@lucide/svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -185,85 +194,100 @@
 		</p>
 	{/if}
 
-	<form class="flex flex-col gap-4 rounded-lg border border-border bg-card p-4" onsubmit={donner}>
-		<h2 class="text-lg font-semibold">Donner l’exercice</h2>
+	{#if data.exercice.archive}
+		<p
+			class="flex items-start gap-2 rounded-md border border-border bg-muted px-3 py-2 text-sm"
+			role="note"
+		>
+			<Archive class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+			<span>
+				{data.auteur
+					? 'Exercice archivé : il ne se donne plus. Désarchive-le dans « Mes exercices » pour le donner.'
+					: 'Exercice archivé par son auteur : il ne se donne plus.'}
+				Ce qui a déjà été donné continue.
+			</span>
+		</p>
+	{:else}
+		<form class="flex flex-col gap-4 rounded-lg border border-border bg-card p-4" onsubmit={donner}>
+			<h2 class="text-lg font-semibold">Donner l’exercice</h2>
 
-		<div class="flex flex-col gap-2">
-			<Label for="donner-cible">À qui ?</Label>
-			<MySelect
-				id="donner-cible"
-				items={CIBLES}
-				bind:value={() => cible, (valeur) => (cible = valeur === 'eleve' ? 'eleve' : 'classe')}
-				triggerAriaLabel={`Donner à : ${cible === 'classe' ? 'une classe' : 'un élève'}`}
-			/>
-		</div>
-
-		{#if cible === 'classe'}
 			<div class="flex flex-col gap-2">
-				<Label for="donner-classe">Classe</Label>
-				{#if choixDesClasses.length === 0}
-					<p class="text-sm text-muted-foreground">Tu n’as pas encore de classe.</p>
-				{:else}
-					<MySelect
-						id="donner-classe"
-						items={choixDesClasses}
-						bind:value={classeId}
-						placeholder="Choisis une classe"
-						triggerAriaLabel={`Classe : ${choixDesClasses.find((c) => c.value === classeId)?.label ?? 'aucune choisie'}`}
-					/>
-				{/if}
-			</div>
-		{:else}
-			<div class="flex flex-col gap-2">
-				<Label for="donner-eleve">Élève</Label>
-				{#if choixDesEleves.length === 0}
-					<p class="text-sm text-muted-foreground">Aucun élève inscrit.</p>
-				{:else}
-					<MySelect
-						id="donner-eleve"
-						items={choixDesEleves}
-						bind:value={eleveId}
-						placeholder="Choisis un élève"
-						triggerAriaLabel={`Élève : ${choixDesEleves.find((e) => e.value === eleveId)?.label ?? 'aucun choisi'}`}
-					/>
-				{/if}
-			</div>
-		{/if}
-
-		<div class="grid gap-4 sm:grid-cols-2">
-			<div class="flex flex-col gap-2">
-				<Label for="donner-date">Date limite (facultative)</Label>
-				<Input id="donner-date" type="datetime-local" bind:value={dateLimite} />
-				<p class="text-xs text-muted-foreground">
-					Après la date, les essais restent permis, marqués « en retard ».
-				</p>
-			</div>
-			<div class="flex flex-col gap-2">
-				<Label for="donner-essais">Nombre d’essais (facultatif)</Label>
-				<Input
-					id="donner-essais"
-					type="number"
-					inputmode="numeric"
-					min="1"
-					max={ESSAIS_MAX}
-					placeholder="Pas de nombre fixé"
-					bind:value={essais}
+				<Label for="donner-cible">À qui ?</Label>
+				<MySelect
+					id="donner-cible"
+					items={CIBLES}
+					bind:value={() => cible, (valeur) => (cible = valeur === 'eleve' ? 'eleve' : 'classe')}
+					triggerAriaLabel={`Donner à : ${cible === 'classe' ? 'une classe' : 'un élève'}`}
 				/>
-				<p class="text-xs text-muted-foreground">De 1 à {ESSAIS_MAX}.</p>
 			</div>
-		</div>
 
-		{#if erreur}
-			<p class="text-sm text-destructive" role="alert">{erreur}</p>
-		{/if}
+			{#if cible === 'classe'}
+				<div class="flex flex-col gap-2">
+					<Label for="donner-classe">Classe</Label>
+					{#if choixDesClasses.length === 0}
+						<p class="text-sm text-muted-foreground">Tu n’as pas encore de classe.</p>
+					{:else}
+						<MySelect
+							id="donner-classe"
+							items={choixDesClasses}
+							bind:value={classeId}
+							placeholder="Choisis une classe"
+							triggerAriaLabel={`Classe : ${choixDesClasses.find((c) => c.value === classeId)?.label ?? 'aucune choisie'}`}
+						/>
+					{/if}
+				</div>
+			{:else}
+				<div class="flex flex-col gap-2">
+					<Label for="donner-eleve">Élève</Label>
+					{#if choixDesEleves.length === 0}
+						<p class="text-sm text-muted-foreground">Aucun élève inscrit.</p>
+					{:else}
+						<MySelect
+							id="donner-eleve"
+							items={choixDesEleves}
+							bind:value={eleveId}
+							placeholder="Choisis un élève"
+							triggerAriaLabel={`Élève : ${choixDesEleves.find((e) => e.value === eleveId)?.label ?? 'aucun choisi'}`}
+						/>
+					{/if}
+				</div>
+			{/if}
 
-		<div>
-			<Button type="submit" disabled={!pret || envoi}>
-				<Send class="size-4" aria-hidden="true" />
-				{envoi ? 'Envoi…' : 'Donner'}
-			</Button>
-		</div>
-	</form>
+			<div class="grid gap-4 sm:grid-cols-2">
+				<div class="flex flex-col gap-2">
+					<Label for="donner-date">Date limite (facultative)</Label>
+					<Input id="donner-date" type="datetime-local" bind:value={dateLimite} />
+					<p class="text-xs text-muted-foreground">
+						Après la date, les essais restent permis, marqués « en retard ».
+					</p>
+				</div>
+				<div class="flex flex-col gap-2">
+					<Label for="donner-essais">Nombre d’essais (facultatif)</Label>
+					<Input
+						id="donner-essais"
+						type="number"
+						inputmode="numeric"
+						min="1"
+						max={ESSAIS_MAX}
+						placeholder="Pas de nombre fixé"
+						bind:value={essais}
+					/>
+					<p class="text-xs text-muted-foreground">De 1 à {ESSAIS_MAX}.</p>
+				</div>
+			</div>
+
+			{#if erreur}
+				<p class="text-sm text-destructive" role="alert">{erreur}</p>
+			{/if}
+
+			<div>
+				<Button type="submit" disabled={!pret || envoi}>
+					<Send class="size-4" aria-hidden="true" />
+					{envoi ? 'Envoi…' : 'Donner'}
+				</Button>
+			</div>
+		</form>
+	{/if}
 
 	<section aria-labelledby="donner-liste" class="flex flex-col gap-3">
 		<div class="flex flex-wrap items-center justify-between gap-2">

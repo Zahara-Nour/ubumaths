@@ -97,6 +97,9 @@
 			{#if !exercice.is_public}
 				<Badge variant="secondary">Privé</Badge>
 			{/if}
+			{#if data.prof && exercice.archived_at}
+				<Badge variant="secondary">Archivé</Badge>
+			{/if}
 			{#if data.auteur}
 				<Button variant="outline" size="sm" href="/blocs/exercices/{exercice.id}/modifier">
 					<Pencil class="size-4" aria-hidden="true" /> Modifier

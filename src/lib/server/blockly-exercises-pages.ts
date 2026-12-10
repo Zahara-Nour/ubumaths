@@ -27,6 +27,8 @@ interface ExerciceCommun {
 	level: NiveauExercice;
 	is_public: boolean;
 	starter: Record<string, unknown>;
+	/** Archivé par son auteur : hors des listes, ne se donne plus. */
+	archived_at: string | null;
 	created_at: string;
 	updated_at: string;
 }
@@ -48,6 +50,7 @@ export interface ResumeExercice {
 	title: string;
 	level: NiveauExercice;
 	is_public: boolean;
+	archived_at: string | null;
 	created_at: string;
 	updated_at: string;
 }
