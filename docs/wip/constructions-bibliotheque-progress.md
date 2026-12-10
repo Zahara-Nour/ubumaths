@@ -476,3 +476,29 @@ seraient en traits seuls (question pour le lot 4, pas maintenant).
 - **Décisions du lot 2 prises seul** (§ 10, § 11) : gardées.
 - **Découpage** : une PR, trois migrations (arrivée en brouillon, publication, dépublication).
 - `probe-wt` : retiré.
+
+## 13. PR du lot 3 — les 27 pages du programme (2026-12-10)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-lot3`, branche `feat/constructions-lot3-programme`.
+Scripts écrits par `geometry-expert`, vus à l'écran et retouchés par la session.
+
+- **27 pages** dans `classiques-lot3.ts` (6e : 3, 5e : 10, 4e : 7, 3e : 7). Rangs intercalés ; groupes
+  neufs : Losange, Parallélogramme, Tangente, Translation, Thalès, Agrandissement.
+- **Migrations** : arrivée en brouillon `…124511` (générée, `migration-contenu.ts lot3`) ; publication
+  `…124536` (écrite à la main) : publie les 27, dépublie les 3 anciennes (parallélogramme, partage en
+  trois, axes de symétrie et carré), passe la Rotation de 260 à 400 (garde `and rank = 260`).
+- **Décisions prises sans David** (à lui signaler) : Rotation au rang 400 (les 7 pages de 4e ne tenaient
+  pas entre 250 et 260) ; pentagone en 5e (prolongements de 5e, `5-espace.md:114`), pas en 3e ;
+  niveaux absents des programmes actuels gardés de l'inventaire (cercle inscrit 4e, tangente 4e,
+  distance point-droite 6e, homothétie 3e), tangentes depuis un point en 4e (l'inventaire disait 2de) ;
+  √5 seul (√2 trop petit à l'écran) ; partage en 3 parts, rapport 2/5, homothétie de rapport 2.
+- **Défaut du moteur vu** (contourné, pas corrigé) : `perpendiculaire(P, …) @euclide` avec P sur la
+  droite trace une droite sans direction (Q′ = P), sans erreur → à inscrire au registre des écarts.
+- **Vu à l'écran** (Chromium, serveur du worktree port 5176, base locale, visiteur, lecteur amené à la
+  fin, 1440 et 390 px) : 27/27 sans arrêt ni erreur de console, `scrollWidth` = largeur. Corrigés après
+  coup : points sans nom restés sur 7 figures (charnières de `@squelette` dont la droite est masquée →
+  `@epure`), règle ajoutée en test sur les 65 pages ; « Milieu au compas » sans le trait qui donne I ;
+  « Somme de deux angles » (angles donnés en demi-droites qui traversaient la construction, second
+  « Y » sur U).
+- **Tests** : zone 314 verts ; intégration 9/9, **rouges sans les 2 migrations : 7 sur 9** ;
+  `check:incremental` 0 erreur.
