@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 écrite._
+_Mis à jour le 2026-12-10, phase 0 tranchée._
 
-- **État** : phase 0 de l'outil 119 écrite, rien codé · **Prochaine action** : réponses de David
-  aux questions Q1 à Q6, puis tests rouges · **En attente de David** : Q1 à Q6 · **Pièges en
+- **État** : phase 0 tranchée (recommandations Q1 à Q6 suivies), code en cours · **Prochaine
+  action** : tests rouges, puis code (§ Plan) · **En attente de David** : rien · **Pièges en
   cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-operation-placer`,
   `feat/outil-operation-placer`
 
@@ -95,3 +95,23 @@ Module : bloc ` ```operation ` (`operation-parser.ts`, `operation-scene.ts`, `Op
 - **Q6** Découpage : PR 1 addition (entiers et décimaux, 2 ou 3 termes), PR 2 soustraction ?
   Ou les deux d'un coup (le geste est le même, la soustraction n'a que 2 termes) ?
   Recommandation : les deux d'un coup, une seule PR.
+
+## Décisions (David, 2026-12-10)
+
+« Je suis tes recos » : Q1 `placer: oui` ; Q2 virgule du résultat posée par l'élève ; Q3 collés à
+gauche, à droite si déjà bien placés à gauche, le bloc laisse passer des nombres de même forme ;
+Q4 faux, « Ce nombre est mal placé » ; Q5 PDF : calcul en ligne au-dessus d'un quadrillage vide ;
+Q6 addition et soustraction dans une seule PR.
+
+## Plan technique
+
+- **Réponse** : toujours UNE case (comme aujourd'hui). Valeur = le résultat lu quand tous les
+  nombres sont bien placés (`1\,332`, juge ordinaire inchangé) ; sinon le résultat suivi du
+  décalage de chaque ligne par rapport à sa bonne place (`1\,332@0;-2`). `''` : rien saisi et
+  nombres à leur place de départ. Le `@` ne sort jamais d'une opération ordinaire : le validateur
+  juge faux toute valeur d'opération qui en porte un décalage non nul, avec le message. Retour
+  sur la question : sans `@`, nombres à leur place ; avec, bonne place + décalage.
+- **« Collés à gauche »** : chaque nombre commence à la colonne du nombre qui a le plus de
+  chiffres avant la virgule (ex. ligne 119 : `87` sous `12` de `1 245`), pas dans la colonne de la
+  retenue finale.
+- Corrigé de fiche (`serie-automatismes.ts`) : la ligne `placer:` retirée avec `cases: aucune`.

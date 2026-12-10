@@ -122,6 +122,8 @@ import {
 	isRepresentedIntervalCorrect
 } from '#lib/ubumark/utils/number-line-representer.ts';
 import { isColoringCorrect } from '#lib/ubumark/utils/partage-colorier.ts';
+import { placementVerdict } from '#lib/ubumark/utils/operation-answer.ts';
+import { OPERATION_MISPLACED } from '#lib/ubumark/types/operation.ts';
 import { isCubesAnswerCorrect } from '#lib/ubumark/utils/cubes-gestes.ts';
 import { isPatronAnswerCorrect } from '#lib/ubumark/utils/patron-gestes.ts';
 import { isSolideAnswerCorrect } from '#lib/ubumark/utils/solide-gestes.ts';
@@ -916,6 +918,8 @@ function validateBlankValue(
 	if (isLineToRepresentBlank(blank)) {
 		return isRepresentedIntervalCorrect(userAnswer, blank.expectedAnswer);
 	}
+	// Opération à placer (outil 119) : une valeur qui porte des décalages est fausse
+	if (blank.operation && placementVerdict(userAnswer) !== null) return false;
 	// Horloge à placer : la même lecture des aiguilles que la correction
 	if (blank.construire === 'horloge') return isPlacedTimeCorrect(userAnswer, blank.expectedAnswer);
 	// Repère : les coordonnées exactes du nœud posé, ou deux points distincts de la droite à tracer
@@ -1715,6 +1719,14 @@ function judgeSingleBlank(
 	if (isLineToRepresentBlank(blank)) {
 		return isRepresentedIntervalCorrect(userAnswer, blank.expectedAnswer)
 			? { isCorrect: true, status: 'correct' }
+			: { isCorrect: false };
+	}
+
+	// Opération à placer (outil 119) : un nombre mal placé, ou bien placés sans résultat
+	const placement = blank.operation ? placementVerdict(userAnswer) : null;
+	if (placement !== null) {
+		return placement.misplaced
+			? { isCorrect: false, feedback: OPERATION_MISPLACED }
 			: { isCorrect: false };
 	}
 
