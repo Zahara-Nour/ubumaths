@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 4 en cours._
+_Mis à jour le 2026-12-10, après #3842. Chantier CLOS._
 
-- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840) mergées et migrées ; PR 4 (effacement nocturne, doc versée) sur `feat/course-chevaux-effacement`, migration `20261210123758` (destructive dans la durée), tests d'intégration rouges sans elle, verts avec. · **Prochaine action** : revues, PR, CI ; ne PAS merger sans le go de David pour `db:migrate`. Après `db:migrate` : archiver ce journal (`docs/archive/`) et corriger les liens de `docs/systeme/grand-prix.md`. · **En attente de David** : go pour merger + `db:migrate` (question posée le 2026-12-10, sans réponse : « je suis tes reco » valait pour la phase 0, je n'avais pas recommandé sur ce point). · **Pièges en cours** : migration destructive mergée = poussée par le `db:migrate` de n'importe quelle session. · **Worktree / branche** : `ubumaths-wt-course-chevaux-effacement` / `feat/course-chevaux-effacement`.
+- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840), 4 (#3842, effacement nocturne) mergées ; migrations appliquées en prod, la dernière (`20261210123758`) le 2026-12-10 sur go explicite de David ; doc versée dans `docs/systeme/grand-prix.md`. Rien n'est déployé par ce chantier (`deploy:prod` = David). · **Prochaine action** : aucune. Idée notée : surveiller `grand_prix_success` (métadonnées de `cleanup_all`) dans le bilan de nuit. · **En attente de David** : rien. · **Worktree / branche** : aucun.
 
 ## Ce qui est décidé
 
@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-10, PR 4 en cours._
 - Correction serveur, traces, qui rejoint, effacement, question d'accès :
   [ADR 0052](../adr/0052-grand-prix-correction-serveur-course-ephemere.md).
 - Maquette validée par David le 2026-12-10 : https://claude.ai/artifact/XC24FVrjSXRivAUMYJrkCT
-- Origine : proposition 10 de [inspiration-progress.md](inspiration-progress.md).
+- Origine : proposition 10 de [inspiration-progress.md](../wip/inspiration-progress.md).
 - **Appareil de l'élève (David, 2026-12-10)** : **aucune piste ni suivi de course** (ni barres, ni
   compteur de foulées) : la course se suit au tableau. Il montre seulement : son écurie (lettre,
   casaque) et son nom de course, la question, juste ou faux tout de suite, le trébuchement avec la
@@ -211,3 +211,8 @@ séances lue comme les autres formes).
   ~26 h / ~28 h), test du job sans comparaison d'horloges, `afterAll` gardé. Non fait : preuve
   qu'une étape en échec n'arrête pas les autres (bloc d'exception par étape, lu).
 - À proposer à David plus tard : surveiller `grand_prix_success` dans le bilan de nuit.
+- #3842 mergée (CI verte, 21 contrôles) sur go de David ; `db:migrate` : une migration plus récente
+  d'une autre session déjà en prod → `db push --dry-run --include-all` (seule `20261210123758`),
+  puis `--include-all`. Vérifié en prod (lecture) : deux fonctions SECURITY DEFINER,
+  `search_path = public, pg_temp`, ni `anon` ni `authenticated` ; `run_cleanup_all` appelle
+  `purge_grand_prix_races`. Journal archivé, chantier clos.

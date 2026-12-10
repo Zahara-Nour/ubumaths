@@ -18,7 +18,7 @@ verifie: 2026-12-10
 > Décisions : [ADR 0051](../adr/0051-grand-prix-sixieme-forme-de-serie.md) (sixième forme de série,
 > course individuelle en complément), [ADR 0052](../adr/0052-grand-prix-correction-serveur-course-ephemere.md)
 > (correction par le serveur, course effacée après coup). Chantier et phase 0 :
-> [course-chevaux-progress.md](../wip/course-chevaux-progress.md). Base et droits :
+> [course-chevaux-progress.md](../archive/course-chevaux-progress.md). Base et droits :
 > [base-de-donnees.md](base-de-donnees.md) § Grand Prix ; canal : [realtime.md](realtime.md).
 
 Le prof lance une course tirée d'une série pour une de ses classes ; les élèves rejoignent par un
@@ -60,7 +60,7 @@ la réussite de sa question (`grand_prix_questions.correct_count` / `wrong_count
 
 ## Les écrans
 
-Phase 0 validée par David le 2026-12-10 ([course-chevaux-progress.md](../wip/course-chevaux-progress.md)
+Phase 0 validée par David le 2026-12-10 ([course-chevaux-progress.md](../archive/course-chevaux-progress.md)
 § Phase 0 de la PR 3). Règles d'affichage pures : `src/lib/grand-prix/display.ts` (casaques des
 8 couloirs, nom d'un couloir, classement d'arrivée, photo-finish, questions difficiles) ; écoute du
 canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/grand-prix/`
