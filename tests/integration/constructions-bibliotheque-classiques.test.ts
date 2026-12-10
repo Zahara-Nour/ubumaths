@@ -3,12 +3,15 @@
  * =======================================================================
  *
  * Décisions de David (2026-12-09, journal docs/wip/constructions-bibliotheque-progress.md) :
- * les constructions de `src/lib/constructions-library/classiques.ts` arrivent par une
+ * les constructions de `src/lib/constructions-library/classiques*.ts` arrivent par une
  * migration en brouillon (§ 6), puis une seconde migration les publie d'un coup et dépublie
- * deux anciennes constructions converties (§ 2). Donc :
+ * deux anciennes constructions converties (§ 2). Lot 2 (§ 8, § 11) : même arrivée et même
+ * publication, plus une retouche des scripts de 5 constructions du lot 1. Donc :
  * - après les migrations, chacune est en base, publiée, rangée (niveau, groupe, rang) ;
  * - un anon les voit toutes ;
  * - rejouer la migration d'arrivée n'ajoute rien et n'écrase pas une construction retouchée ;
+ * - la retouche ne change pas un script que le prof a modifié, et rejouée ne fait rien ;
+ * - la publication du lot 2 publie ses 13 brouillons ;
  * - la migration de publication dépublie « Symétrie axiale au compas » et « Segment avec
  *   marque » (lignes de la prod, absentes de la pile de test : insérées le temps du test).
  *
@@ -20,6 +23,7 @@ import { describe, it, expect } from 'vitest';
 import { createClient } from '@supabase/supabase-js';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { CLASSIC_CONSTRUCTIONS } from '#lib/constructions-library/classiques.ts';
+import { LOT_2_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot2.ts';
 import type { Database } from '#lib/types/database.ts';
 
 // ============================================================================
@@ -35,6 +39,14 @@ const MIGRATIONS = join(process.cwd(), 'supabase/migrations');
 const IDS = CLASSIC_CONSTRUCTIONS.map((c) => c.id);
 const ARRIVAL = '_constructions_bibliotheque_classiques.sql';
 const PUBLICATION = '_constructions_bibliotheque_publication.sql';
+const ARRIVAL_LOT_2 = '_constructions_bibliotheque_lot2.sql';
+const RETOUCHES = '_constructions_bibliotheque_retouches.sql';
+const PUBLICATION_LOT_2 = '_constructions_bibliotheque_publication_lot2.sql';
+// Milieu à la règle graduée : une construction du lot 1 (arrivée et publication du lot 1).
+const MIDPOINT_ID = '4bba7f7d-4686-4621-b46c-3564a6c5b531';
+const LOT_2_IDS = LOT_2_CONSTRUCTIONS.map((c) => c.id);
+// Carré de côté donné : une des 5 constructions du lot 1 dont la retouche change le script.
+const SQUARE_ID = '6d07626f-67fa-4618-b8a2-f589a2084efd';
 // Anciennes constructions converties de la prod, dépubliées par la migration de publication.
 const RETIRED_IDS = [
 	'89b21e2c-ed1b-4196-a0be-0ad35f84abf6',
@@ -58,7 +70,9 @@ interface Row {
 // ============================================================================
 
 function migrationSql(suffix: string): string {
-	const [file] = readdirSync(MIGRATIONS).filter((f) => f.endsWith(suffix));
+	const files = readdirSync(MIGRATIONS).filter((f) => f.endsWith(suffix));
+	expect(files, suffix).toHaveLength(1);
+	const [file] = files;
 	return readFileSync(join(MIGRATIONS, file), 'utf-8');
 }
 
@@ -110,7 +124,7 @@ describe('constructions classiques : arrivée puis publication', () => {
 		await pg.query('begin');
 		try {
 			await pg.query('update constructions set title = $2, is_public = true where id = $1', [
-				IDS[0],
+				MIDPOINT_ID,
 				'zz-retouchée par le prof'
 			]);
 			await pg.query(migrationSql(ARRIVAL));
@@ -118,7 +132,7 @@ describe('constructions classiques : arrivée puis publication', () => {
 				`select (select count(*)::int from constructions where id = any($1::uuid[])) as n,
 				        title as titre, is_public as publiee
 				 from constructions where id = $2`,
-				[IDS, IDS[0]]
+				[IDS, MIDPOINT_ID]
 			);
 			expect(rows[0]).toEqual({
 				n: CLASSIC_CONSTRUCTIONS.length,
@@ -139,18 +153,71 @@ describe('constructions classiques : arrivée puis publication', () => {
 				 select unnest($1::uuid[]), 'zz-ancienne', '{}'::jsonb, true`,
 				[RETIRED_IDS]
 			);
-			await pg.query('update constructions set is_public = false where id = $1', [IDS[0]]);
+			await pg.query('update constructions set is_public = false where id = $1', [MIDPOINT_ID]);
 			await pg.query(migrationSql(PUBLICATION));
 			const { rows } = await pg.query<{ id: string; is_public: boolean }>(
 				'select id, is_public from constructions where id = any($1::uuid[]) order by id',
-				[[...RETIRED_IDS, IDS[0]]]
+				[[...RETIRED_IDS, MIDPOINT_ID]]
 			);
 			expect(rows).toEqual(
 				[
-					{ id: IDS[0], is_public: true },
+					{ id: MIDPOINT_ID, is_public: true },
 					...RETIRED_IDS.map((id) => ({ id, is_public: false }))
 				].sort((a, b) => a.id.localeCompare(b.id))
 			);
+		} finally {
+			await pg.query('rollback');
+		}
+	});
+	it('les arrivées des lots 1 et 2, rejouées, n’ajoutent rien', async () => {
+		const pg = await getPostgresClient();
+		await pg.query('begin');
+		try {
+			await pg.query(migrationSql(ARRIVAL));
+			await pg.query(migrationSql(ARRIVAL_LOT_2));
+			const { rows } = await pg.query<{ n: number }>(
+				'select count(*)::int as n from constructions where id = any($1::uuid[])',
+				[IDS]
+			);
+			expect(rows[0].n).toBe(CLASSIC_CONSTRUCTIONS.length);
+		} finally {
+			await pg.query('rollback');
+		}
+	});
+
+	it('la retouche n’écrase pas un script modifié par le prof, et rejouée ne fait rien', async () => {
+		const pg = await getPostgresClient();
+		await pg.query('begin');
+		try {
+			await pg.query('update constructions set dsl_script = $2 where id = $1', [
+				SQUARE_ID,
+				'# zz-script du prof'
+			]);
+			await pg.query(migrationSql(RETOUCHES));
+			await pg.query(migrationSql(RETOUCHES));
+			const rows = await fetchRows();
+			for (const c of CLASSIC_CONSTRUCTIONS) {
+				const row = rows.find((x) => x.id === c.id);
+				expect(row?.dsl_script, c.title).toBe(c.id === SQUARE_ID ? '# zz-script du prof' : c.dsl);
+			}
+		} finally {
+			await pg.query('rollback');
+		}
+	});
+
+	it('la publication du lot 2 publie ses 13 brouillons, et eux seuls', async () => {
+		const pg = await getPostgresClient();
+		await pg.query('begin');
+		try {
+			await pg.query('update constructions set is_public = false where id = any($1::uuid[])', [
+				IDS
+			]);
+			await pg.query(migrationSql(PUBLICATION_LOT_2));
+			const { rows } = await pg.query<{ id: string }>(
+				'select id from constructions where id = any($1::uuid[]) and is_public',
+				[IDS]
+			);
+			expect(rows.map((r) => r.id).sort()).toEqual([...LOT_2_IDS].sort());
 		} finally {
 			await pg.query('rollback');
 		}

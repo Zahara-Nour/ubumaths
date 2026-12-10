@@ -166,6 +166,12 @@ export interface ChoreographyProduced {
 	 * (e.g. compass arcs that show the construction gesture).
 	 */
 	readonly hiddenSupport?: readonly string[];
+	/**
+	 * Principal déclaré caché par le script (`visible=faux`) et que la
+	 * chorégraphie ne montre pas (G3 : premier arc d'un croisement). Sans ce
+	 * drapeau, le principal est toujours visible à la fin.
+	 */
+	readonly principalHidden?: boolean;
 }
 
 /**

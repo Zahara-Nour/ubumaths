@@ -1,35 +1,68 @@
 /**
- * Migration de contenu des constructions classiques (chantier constructions-bibliotheque)
- * ======================================================================================
+ * Migrations de contenu des constructions classiques (chantier constructions-bibliotheque)
+ * =======================================================================================
  *
  * Décision de David (2026-12-09, journal docs/wip/constructions-bibliotheque-progress.md § 6) :
  * les constructions de la bibliothèque arrivent en prod par une migration, comme les
- * modèles de questions, EN BROUILLON (`is_public = false`) ; David les publie une par une
- * dans l'éditeur.
+ * modèles de questions, EN BROUILLON (`is_public = false`).
  *
- * Source : `src/lib/constructions-library/classiques.ts`. Le SQL est rejouable : identifiants
- * fixes, `on conflict (id) do nothing` (une construction déjà retouchée par le prof n'est
- * jamais écrasée).
+ * Deux sortes de migrations, générées depuis `src/lib/constructions-library/classiques*.ts` :
+ * - **arrivée** d'un lot (`buildMigration`) : insertion, identifiants fixes,
+ *   `on conflict (id) do nothing` (une construction déjà là n'est jamais écrasée) ;
+ * - **retouche** de scripts déjà en prod (`buildRetouchMigration`) : `update` du script
+ *   seul, et seulement si la ligne porte encore le script d'avant (une construction
+ *   retouchée par le prof dans l'éditeur n'est jamais écrasée). Le script d'avant est
+ *   celui que les migrations commitées ont mis en base (`scriptsAfterMigrations`).
+ *
+ * L'arrivée du lot 1 (`20261209175744`) est en prod : figée, elle n'est plus régénérée.
  *
  * Usage :
- *   tsx scripts/constructions-bibliotheque/migration-contenu.ts <fichier.sql>   # écrit
- *   tsx scripts/constructions-bibliotheque/migration-contenu.ts                # affiche
+ *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2 <fichier.sql>
+ *   tsx scripts/constructions-bibliotheque/migration-contenu.ts retouches <fichier.sql>
+ *   (sans fichier : affiche)
  *
- * `scripts/__tests__/constructions-bibliotheque-migration.test.ts` vérifie que la migration
- * commitée est bien celle que ce script génère.
+ * `scripts/__tests__/constructions-bibliotheque-migration.test.ts` vérifie que les
+ * migrations commitées sont celles que ce script génère, et qu'une fois jouées dans
+ * l'ordre elles laissent en base exactement les scripts de la source.
  */
 
-import { writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
-	CLASSIC_CONSTRUCTIONS,
+	LOT_1_CONSTRUCTIONS,
 	type ClassicConstruction
 } from '../../src/lib/constructions-library/classiques.ts';
+import { LOT_2_CONSTRUCTIONS } from '../../src/lib/constructions-library/classiques-lot2.ts';
+
+// ============================================================================
+// TYPES
+// ============================================================================
+
+/** Un script en prod à remplacer : celui d'avant (garde) et celui d'après. */
+export interface Retouch {
+	id: string;
+	title: string;
+	before: string;
+	after: string;
+}
 
 // ============================================================================
 // CONSTANTES
 // ============================================================================
 
 const DOLLAR_TAG = '$dsl$';
+
+/** Suffixes des migrations de contenu de la bibliothèque. */
+export const ARRIVAL_LOT_1_SUFFIX = '_constructions_bibliotheque_classiques.sql';
+export const ARRIVAL_LOT_2_SUFFIX = '_constructions_bibliotheque_lot2.sql';
+export const RETOUCH_SUFFIX = '_constructions_bibliotheque_retouches.sql';
+
+/** Une ligne de `values` d'une migration d'arrivée : identifiant, puis script entre dollars. */
+const ARRIVAL_ROW = /^\t\('([0-9a-f-]{36})',[\s\S]*?\$dsl\$([\s\S]*?)\$dsl\$/gm;
+
+/** Un `update` de migration de retouche : script d'après, identifiant, script d'avant. */
+const RETOUCH_UPDATE =
+	/^update public\.constructions\nset dsl_script = \$dsl\$([\s\S]*?)\$dsl\$\nwhere id = '([0-9a-f-]{36})'\n\tand dsl_script = \$dsl\$([\s\S]*?)\$dsl\$;$/gm;
 
 // ============================================================================
 // FONCTIONS
@@ -57,7 +90,7 @@ function valuesRow(c: ClassicConstruction): string {
 	].join('\n');
 }
 
-/** Le texte complet de la migration. */
+/** Le texte complet de la migration d'arrivée du lot 2. */
 export function buildMigration(constructions: readonly ClassicConstruction[]): string {
 	const ids = constructions.map((c) => `--   ${quote(c.id)}`).join(',\n');
 	const summary = constructions
@@ -66,19 +99,21 @@ export function buildMigration(constructions: readonly ClassicConstruction[]): s
 	return `-- ============================================================================
 -- Bibliothèque de constructions : ${constructions.length} constructions classiques, EN BROUILLON
 -- ============================================================================
--- Chantier constructions-bibliotheque, PR 2 du lot 1 (journal
--- docs/wip/constructions-bibliotheque-progress.md § 4 et § 6).
+-- Chantier constructions-bibliotheque, PR C du lot 2 (journal
+-- docs/wip/constructions-bibliotheque-progress.md § 8 et § 11).
 --
 -- Fichier GÉNÉRÉ par scripts/constructions-bibliotheque/migration-contenu.ts depuis
--- src/lib/constructions-library/classiques.ts — ne pas éditer à la main.
+-- src/lib/constructions-library/classiques-lot2.ts — ne pas éditer à la main.
+--
+-- ⚠️ Les scripts utilisent les gestes G1 à G4 (#3832) : à jouer en prod seulement
+-- quand ce code y est (deploy:prod).
 --
 -- Rang, niveau, titre :
 ${summary}
 --
 -- ── ACCÈS ───────────────────────────────────────────────────────────────────
 -- Aucune policy ne change. Les lignes sont des BROUILLONS (is_public = false) : lues
--- par le prof seul, comme tout brouillon ; personne ne gagne d'accès. Le prof les
--- publie une par une dans l'éditeur (décision de David, 2026-12-09). Aucune donnée d'élève.
+-- par le prof seul, comme tout brouillon ; personne ne gagne d'accès. Aucune donnée d'élève.
 --
 -- ── ADDITIVE ET REJOUABLE ───────────────────────────────────────────────────
 -- Insertion seule. Identifiants fixes et « on conflict (id) do nothing » : rejouée,
@@ -99,16 +134,114 @@ on conflict (id) do nothing;
 `;
 }
 
+function retouchUpdate(r: Retouch): string {
+	return [
+		`-- « ${r.title} »`,
+		'update public.constructions',
+		`set dsl_script = ${dollarQuote(r.after)}`,
+		`where id = ${quote(r.id)}`,
+		`\tand dsl_script = ${dollarQuote(r.before)};`
+	].join('\n');
+}
+
+/** Le texte complet d'une migration de retouche de scripts déjà en prod. */
+export function buildRetouchMigration(retouches: readonly Retouch[]): string {
+	const summary = retouches.map((r) => `--   « ${r.title} »`).join('\n');
+	return `-- ============================================================================
+-- Bibliothèque de constructions : ${retouches.length} scripts du lot 1 refaits avec les gestes du lot 2
+-- ============================================================================
+-- Chantier constructions-bibliotheque, PR C du lot 2 (journal
+-- docs/wip/constructions-bibliotheque-progress.md § 8 et § 11) : décision de David
+-- (2026-12-10) de refaire le carré, le rectangle et les pages qui prenaient un
+-- écartement de compas par un « arc de 1° », avec la règle graduée (G1) et le report
+-- au compas (G3).
+--
+-- Fichier GÉNÉRÉ par scripts/constructions-bibliotheque/migration-contenu.ts depuis
+-- src/lib/constructions-library/classiques.ts — ne pas éditer à la main.
+--
+-- ⚠️ Ces constructions sont PUBLIÉES et les nouveaux scripts utilisent les gestes
+-- G1 à G4 (#3832) : à jouer en prod seulement quand ce code y est (deploy:prod).
+--
+-- Constructions retouchées :
+${summary}
+--
+-- ── ACCÈS ───────────────────────────────────────────────────────────────────
+-- Aucune policy ne change, aucune ligne ne change de visibilité : seul le script de
+-- ces constructions change. Aucune donnée d'élève.
+--
+-- ── DONNÉES ─────────────────────────────────────────────────────────────────
+-- Chaque update ne touche sa ligne que si elle porte encore le script d'avant : une
+-- construction retouchée par le prof dans l'éditeur n'est pas écrasée ; rejouée, la
+-- migration ne fait rien.
+--
+-- ── ROLLBACK ────────────────────────────────────────────────────────────────
+-- Les mêmes updates, scripts d'avant et d'après échangés.
+-- ============================================================================
+
+${retouches.map(retouchUpdate).join('\n\n')}
+`;
+}
+
+/**
+ * Scripts en base après les migrations de contenu données, jouées dans l'ordre :
+ * une arrivée insère les lignes absentes, une retouche remplace un script qui est
+ * encore celui d'avant. C'est ce que la prod a, ou aura une fois ces migrations jouées.
+ */
+export function scriptsAfterMigrations(sqls: readonly string[]): Map<string, string> {
+	const scripts = new Map<string, string>();
+	for (const sql of sqls) {
+		for (const [, id, dsl] of sql.matchAll(ARRIVAL_ROW)) {
+			if (!scripts.has(id)) scripts.set(id, dsl);
+		}
+		for (const [, after, id, before] of sql.matchAll(RETOUCH_UPDATE)) {
+			if (scripts.get(id) === before) scripts.set(id, after);
+		}
+	}
+	return scripts;
+}
+
+/** Retouches à écrire : les constructions dont la source diffère de ce qui est en base. */
+export function pendingRetouches(
+	constructions: readonly ClassicConstruction[],
+	inDatabase: ReadonlyMap<string, string>
+): Retouch[] {
+	return constructions.flatMap((c) => {
+		const before = inDatabase.get(c.id);
+		if (before === undefined || before === c.dsl) return [];
+		return [{ id: c.id, title: c.title, before, after: c.dsl }];
+	});
+}
+
+/** Contenu des migrations commitées qui finissent par l'un des suffixes, par horodatage. */
+export function committedMigrations(dir: string, suffixes: readonly string[]): string[] {
+	return readdirSync(dir)
+		.filter((f) => suffixes.some((s) => f.endsWith(s)))
+		.sort()
+		.map((f) => readFileSync(join(dir, f), 'utf-8'));
+}
+
 // ============================================================================
 // EXÉCUTION
 // ============================================================================
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-	const sql = buildMigration(CLASSIC_CONSTRUCTIONS);
-	const target = process.argv[2];
+	const [kind, target] = process.argv.slice(2);
+	let sql: string;
+	if (kind === 'lot2') {
+		sql = buildMigration(LOT_2_CONSTRUCTIONS);
+	} else if (kind === 'retouches') {
+		// État de la base avant la retouche : arrivée du lot 1 seule.
+		const before = scriptsAfterMigrations(
+			committedMigrations(join(process.cwd(), 'supabase/migrations'), [ARRIVAL_LOT_1_SUFFIX])
+		);
+		sql = buildRetouchMigration(pendingRetouches(LOT_1_CONSTRUCTIONS, before));
+	} else {
+		console.error('Usage : migration-contenu.ts lot2|retouches [fichier.sql]');
+		process.exit(1);
+	}
 	if (target) {
 		writeFileSync(target, sql);
-		console.log(`✅ ${CLASSIC_CONSTRUCTIONS.length} constructions écrites dans ${target}`);
+		console.log(`✅ ${kind} écrit dans ${target}`);
 	} else {
 		process.stdout.write(sql);
 	}
