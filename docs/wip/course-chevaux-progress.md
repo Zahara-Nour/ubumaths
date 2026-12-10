@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3830._
+_Mis à jour le 2026-12-10, après #3836._
 
-- **État** : PR 2 (serveur) prête sur `feat/course-chevaux-serveur` : migration `20261210055258` (forme de course, une course non finie par classe, 4 fonctions service_role), module `src/lib/server/grand-prix/`, 7 routes `/api/grand-prix/**`, tests verts, revues faites. · **Prochaine action** : après le merge, `db:migrate` (additive) ; puis PR 3 (écrans) : bouton « Grand Prix » parmi les formes de série, tableau projeté, page de l'élève. · **En attente de David** : rien. · **Pièges en cours** : annonces TOUJOURS en `private: true` ; le tableau garde le MAX des foulées reçues (annonces dans le désordre) ; un 409 « Course terminée » sur le double envoi de la réponse gagnante est normal ; une course restée vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4). · **Worktree / branche** : `ubumaths-wt-course-chevaux-serveur` / `feat/course-chevaux-serveur`.
+- **État** : PR 1 (#3830) et PR 2 serveur (#3836) mergées et migrées en prod (`20261210055258`, fonctions vérifiées fermées aux clients). · **Prochaine action** : PR 3 (écrans) — phase 0 des écrans (bouton « Grand Prix » parmi les formes de série, lancement, tableau projeté, page de l'élève), nouveau worktree `ubumaths-wt-course-chevaux-ecrans` ; API prête : `docs/systeme/grand-prix.md`. · **En attente de David** : confirmer l'écart signalé (traces `grand_prix` au lieu d'une séance `test_sessions` par cavalier, § Historique PR 2). · **Pièges en cours** : le tableau garde le MAX des foulées reçues (annonces dans le désordre) ; 409 « Course terminée » sur le double envoi de la réponse gagnante = normal ; une course restée vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4) ; annonces toujours `private: true`. · **Worktree / branche** : aucun (retiré après #3836).
 
 ## Ce qui est décidé
 
@@ -120,6 +120,8 @@ séances lue comme les autres formes).
   par réponse (`skill_attempts`) et une révision. Le Grand Prix fait pareil (ADR 0052 point 2 :
   « comme dans les autres formes ») : trace `grand_prix`, sans durée (aucune durée allouée, CHECK)
   ni réponse tapée.
+- Mergée (#3836), migrée en prod le 2026-12-10 (`--include-all` : horodatée avant une migration
+  déjà poussée ; seule en attente, vérifié par `--dry-run`).
 - Revues : `security-auditor` sans finding bloquant ; `code-reviewer` : abandon annoncé APRÈS
   l'effacement, test de bouclage des tours ajouté, 120 questions tirées au lancement (un cavalier
   très rapide revoit les mêmes nombres au-delà), refus clair si plus aucun nom libre, rollback
