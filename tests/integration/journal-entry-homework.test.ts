@@ -467,7 +467,10 @@ describe('travaux à faire d’une séance', () => {
 		expect((data as TravailLu[]).map((t) => t.content)).toEqual(['Exercices 12 à 15']);
 	});
 
-	it('un élève ne lit PAS le travail d’un brouillon', async () => {
+	it('un élève lit le travail d’un brouillon passé, pas la séance (ADR 0053)', async () => {
+		// Depuis mon-travail PR 1 : le travail d'une séance non publiée arrive
+		// chez l'élève dès la date de la séance. Le contenu de la séance, lui,
+		// reste illisible.
 		await poserTravaux(BROUILLON_ID, [{ content: 'Travail non publié', due_date: jour(3) }]);
 
 		const { data, error } = await loose(eleve)
@@ -475,11 +478,14 @@ describe('travaux à faire d’une séance', () => {
 			.select('content')
 			.eq('entry_id', BROUILLON_ID);
 
-		// La RLS filtre, elle ne refuse pas : la requête aboutit sur zéro ligne.
-		// Exiger `error === null` distingue ce silence-là de « la table n'existe
-		// pas », qui rendrait ce test vert sans rien prouver.
 		expect(error).toBeNull();
-		expect(data).toEqual([]);
+		expect((data as TravailLu[]).map((t) => t.content)).toEqual(['Travail non publié']);
+
+		const { data: seance } = await eleve
+			.from('class_journal_entries')
+			.select('lesson_content')
+			.eq('id', BROUILLON_ID);
+		expect(seance).toEqual([]);
 	});
 
 	it('un élève ne lit PAS le travail d’une séance future, même publiée', async () => {
@@ -666,12 +672,14 @@ describe('travaux à faire d’une séance', () => {
 		expect(data.map((h) => h.homeworkContent)).toEqual(['Dans la fenêtre']);
 	});
 
-	it('ne remonte pas le travail d’un brouillon', async () => {
+	it('remonte le travail d’un brouillon passé, sans lien vers la séance (ADR 0053)', async () => {
 		await poserTravaux(BROUILLON_ID, [{ content: 'Travail non publié', due_date: jour(3) }]);
 
 		const { data } = await getUpcomingHomework(eleve, eleveId);
 
-		expect(data).toEqual([]);
+		expect(data.map((h) => [h.homeworkContent, h.entryPublished])).toEqual([
+			['Travail non publié', false]
+		]);
 	});
 
 	it('ne remonte pas le travail d’une autre classe', async () => {

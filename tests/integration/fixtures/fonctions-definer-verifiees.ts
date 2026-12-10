@@ -837,6 +837,26 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'auth.uid() non NULL ; parmi les identifiants DONNÉS (500 au plus) et cités dans une séance publiée et passée d’une classe dont auth.uid() est membre actif, ceux encore cachés — aucune donnée de compte (cahier de texte PR 5)'
 	},
+	'student_reads_journal_entry_homework(p_entry_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'booléen sur auth.uid() seul : séance du jour ou passée d’une classe dont l’appelant est membre actif (policy élève de journal_entry_homework, mon-travail PR 1)'
+	},
+	'student_can_check_journal_homework(p_homework_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'booléen sur auth.uid() seul : ligne d’une séance du jour ou passée d’une classe active dont l’appelant est membre actif, due depuis son arrivée (policies de journal_homework_completions, mon-travail PR 1)'
+	},
+	'get_my_journal_homework(p_since date)': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() seul (NULL → rien) : travaux des séances du jour ou passées des classes actives dont il est membre actif, sa seule coche, sujets cachés retirés du texte, jamais le contenu de séance (mon-travail PR 1)'
+	},
+	'get_journal_homework_completion_counts(p_entry_id uuid)': {
+		categorie: 'prof',
+		justification:
+			'is_teacher_or_admin() sinon 42501 ; rend des NOMBRES de coches et d’élèves actifs par ligne, aucun nom (mon-travail PR 1)'
+	},
 	'get_series_items_for_launch(p_series_id uuid)': {
 		categorie: 'non-personnel',
 		justification:

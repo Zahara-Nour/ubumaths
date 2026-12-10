@@ -5849,6 +5849,54 @@ export type Database = {
 					}
 				];
 			};
+			journal_homework_completions: {
+				Row: {
+					completed_at: string;
+					homework_id: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					completed_at?: string;
+					homework_id: string;
+					student_id: string;
+				};
+				Update: {
+					completed_at?: string;
+					homework_id?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'journal_homework_completions_homework_id_fkey';
+						columns: ['homework_id'];
+						isOneToOne: false;
+						referencedRelation: 'journal_entry_homework';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'journal_homework_completions_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'journal_homework_completions_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'journal_homework_completions_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			kanban_boards: {
 				Row: {
 					class_id: string | null;
@@ -16575,6 +16623,14 @@ export type Database = {
 					friend_id: string;
 				}[];
 			};
+			get_journal_homework_completion_counts: {
+				Args: { p_entry_id: string };
+				Returns: {
+					done_count: number;
+					homework_id: string;
+					student_count: number;
+				}[];
+			};
 			get_match_state: { Args: { p_match_id: string }; Returns: Json };
 			get_mathemo_user_rank: {
 				Args: { p_user_id: string };
@@ -16703,6 +16759,22 @@ export type Database = {
 					worksheet_exercise_id: string;
 					worksheet_id: string;
 					worksheet_title: string;
+				}[];
+			};
+			get_my_journal_homework: {
+				Args: { p_since: string };
+				Returns: {
+					class_grade: string;
+					class_id: string;
+					class_name: string;
+					content: string;
+					display_order: number;
+					done_at: string;
+					due_date: string;
+					entry_date: string;
+					entry_id: string;
+					entry_published: boolean;
+					homework_id: string;
 				}[];
 			};
 			get_next_export_counter: {
@@ -17666,6 +17738,7 @@ export type Database = {
 					worksheet_version_id: string;
 				}[];
 			};
+			student_can_check_journal_homework: { Args: { p_homework_id: string }; Returns: boolean };
 			student_can_read_evaluation: { Args: { p_evaluation_id: string }; Returns: boolean };
 			student_can_read_series: { Args: { p_series_id: string }; Returns: boolean };
 			student_can_report_worksheet_line: {
@@ -17687,6 +17760,7 @@ export type Database = {
 			student_has_worksheet_section_access: { Args: { p_section_id: string }; Returns: boolean };
 			student_has_worksheet_version_access: { Args: { p_version_id: string }; Returns: boolean };
 			student_reaches_worksheet_assignment: { Args: { p_assignment_id: string }; Returns: boolean };
+			student_reads_journal_entry_homework: { Args: { p_entry_id: string }; Returns: boolean };
 			student_worksheet_line_labels: {
 				Args: { p_assignment_id: string };
 				Returns: {
