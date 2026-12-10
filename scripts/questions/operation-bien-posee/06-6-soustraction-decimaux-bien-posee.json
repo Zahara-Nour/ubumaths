@@ -1,4 +1,5 @@
 {
+	"id": "5ae38a8a-240e-474b-a239-e78ec03d7560",
 	"title": "Reconnaître une soustraction de décimaux bien posée",
 	"description": "QCM à trois grilles (bien posée, calée à gauche, calée à droite) : 25,06 − 7,3 ; 125,4 − 3,75 ; 124,75 − 8,3 ; 47 − 3,85 ; 12,345 − 6,7",
 	"grades": ["6"],

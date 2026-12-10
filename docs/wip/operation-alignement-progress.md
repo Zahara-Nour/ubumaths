@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3826._
+_Mis à jour le 2026-12-10, PR 3 (rangement) en cours._
 
-- **État** : #3824 (bloc) et #3826 (6 modèles, fichiers `scripts/questions/operation-bien-posee/`, `sonde-operations.ts`) mergées ; rien en prod · **Prochaine action** : après les gestes de David, ouvrir un worktree, poser `id` des fichiers (commit), migration de rangement (`migration-rangement.ts --dir scripts/questions/operation-bien-posee`, champ `rangement` déjà écrit), `security-auditor`, `db:migrate`, puis relecture dans `/dev/modeles` · **En attente de David** : `pnpm deploy:prod` (livre #3824), puis `create-questions --dir <chemin absolu du worktree>/scripts/questions/operation-bien-posee --malgre-homonyme --publier` en prod · **Pièges en cours** : décimaux = ni autant de chiffres avant la virgule, ni après, ni en tout ; homonymes CM1 / 6e voulus · **Worktree / branche** : aucun (retiré au merge) ; prochaine branche `feat/operation-alignement-rangement`
+- **État** : #3824 en prod (v0.140.0) ; 6 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement générée (`20261210044503_questions_operation_bien_posee_rangement_tags.sql`), test d'intégration vert · **Prochaine action** : PR de rangement, `security-auditor`, CI, `check:migrations --pr`, merge, `db:migrate` depuis le dépôt principal (`migration list --linked` avant), vérification en prod, puis adresse de relecture `/dev/modeles` à David · **En attente de David** : rien · **Pièges en cours** : homonymes CM1 / 6e voulus · **Worktree / branche** : `ubumaths-wt-operation-alignement-rangement` · `feat/operation-alignement-rangement`
 
 ## But
 
@@ -147,3 +147,4 @@ nouvelle `sonde-operations.ts` ; remplacée par 124,75 + 8,3 (CM1 : 25,06 + 7,3 
   modèles créés en base locale et joués dans l'aperçu admin (CE2 quatre grilles, 6e trois grilles,
   réponse fausse et correction vues).
 - 2026-12-10 — #3826 mergée (PR 2, fichiers du lot).
+- 2026-12-10 — v0.140.0 en prod (#3824) ; brouillons créés en prod (David) ; migration de rangement générée.

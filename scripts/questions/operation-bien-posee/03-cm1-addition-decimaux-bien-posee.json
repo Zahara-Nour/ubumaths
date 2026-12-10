@@ -1,4 +1,5 @@
 {
+	"id": "cc27d46b-e6b4-43c0-8594-183221896c60",
 	"title": "Reconnaître une addition de décimaux bien posée",
 	"description": "QCM à trois grilles (bien posée, calée à gauche, calée à droite) : 25,06 + 7,3 ; 125,4 + 3,75 ; 124,75 + 8,3",
 	"grades": ["CM1"],
