@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3841._
+_Mis à jour le 2026-12-10, chantier clos._
 
-- **État** : 8 brouillons en prod, rangés et tagués (#3841, `db:migrate` fait, vérifié en
-  base) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`), puis
-  `publier-lot.ts --dir scripts/questions/operation-placer` en simulation, publication lancée par
-  David · **En attente de David** : la relecture dans `/dev/modeles?titre=Place les nombres` ·
-  **Pièges en cours** : aucun (V280 corrigé par #3844, en prod au prochain `deploy:prod`) ·
-  **Worktree / branche** : aucun (retiré au merge)
+- **État** : clos — les 8 modèles sont publiés (vérifié en base : `status = published`) ·
+  **Prochaine action** : aucune · **En attente de David** : le prochain `deploy:prod` livre V280
+  (#3844, « Ta réponse » de la correction) · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun
 
 ## But
 
@@ -56,3 +54,4 @@ migration ne fait que ranger et taguer).
   test d'intégration vert, rouge sans elle (4 échecs), `security-auditor` : non bloquant.
 - 2026-12-10 — #3841 mergée, `db:migrate` fait (seule migration en attente), 8 modèles rangés et tagués vérifiés en prod ; relecture demandée à David.
 - 2026-12-10 — V280 corrigé (#3844, mergée) : « Ta réponse » d'une opération posée rendue en formule ; à livrer par le prochain `deploy:prod`.
+- 2026-12-10 — relecture validée par David (aucun « À revoir »), simulation `publier-lot.ts` : 8 brouillons passent ; publication lancée par David, 8 modèles `published` vérifiés en base. Chantier clos, journal archivé.

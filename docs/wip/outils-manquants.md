@@ -72,7 +72,7 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 
 ## 4. Livré (pour mémoire)
 
-Opération posée, placer les nombres (ancien n° 119 : ` ```operation ` avec `placer: oui`, addition et soustraction à remplir ; nombres collés à gauche, l'élève décale chaque ligne avec ◀ ▶ puis calcule et pose la virgule ; juste si bien placés et résultat juste ; ligne mal placée surlignée ; PDF : calcul en ligne au-dessus d'un quadrillage vide) — #3838, 2026-12-10, lot `operation-placer`
+Opération posée, placer les nombres (ancien n° 119 : ` ```operation ` avec `placer: oui`, addition et soustraction à remplir ; nombres collés à gauche, l'élève décale chaque ligne avec ◀ ▶ puis calcule et pose la virgule ; juste si bien placés et résultat juste ; ligne mal placée surlignée ; PDF : calcul en ligne au-dessus d'un quadrillage vide) — #3838, 2026-12-10, lot `operation-placer` ; modèles : 8 « Place les nombres, puis calcule » (CE1 → 6e, addition et soustraction) publiés le 2026-12-10 (#3839, #3841, chantier [`questions-operation-placer`](../archive/wip/questions-operation-placer-progress.md), clos)
 
 Probabilité sans déclarer X (ancien n° 118 : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3), de même `géométrique(…)`, `géométriquecumul(…)` ; un nombre dans un calcul, calculatrice et Atelier) — #3754, 2026-12-07, lot `lois-ecriture`
 

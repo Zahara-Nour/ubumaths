@@ -1,6 +1,6 @@
 """Écrit les 8 modèles « Place les nombres, puis calcule » dans scripts/questions/operation-placer/.
 
-Chantier `questions-operation-placer` (journal docs/wip/questions-operation-placer-progress.md,
+Chantier `questions-operation-placer` (journal docs/archive/wip/questions-operation-placer-progress.md,
 phase 0 validée par David le 2026-12-10, P1 à P5).
 
 - Le bloc ```operation avec `placer: oui` (outil 119, #3838) pose chaque nombre collé à gauche ;
