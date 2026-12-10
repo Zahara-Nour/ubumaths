@@ -1,6 +1,7 @@
 ---
 couvre:
   - supabase/migrations/20261210123758_grand_prix_effacement_nocturne.sql
+  - supabase/migrations/20261210140238_grand_prix_effacement_echec_visible.sql
   - tests/integration/grand-prix-effacement.test.ts
   - 'src/lib/grand-prix/**'
   - 'src/lib/server/grand-prix/**'
@@ -101,16 +102,19 @@ questions (réussite par question comprise) partent par cascade. Restent les tra
 
 Pas de cron à part : c'est l'étape 4 de `run_cleanup_all()` (pg_cron `cleanup-all`, chaque jour à
 2 h UTC ; [serveur.md § 3](serveur.md#3-tâches-planifiées)). Chaque étape a son propre bloc
-d'exception : une étape qui échoue n'arrête pas les autres. ⚠️ Le job reste `success` si une
-étape au moins réussit (règle héritée du baseline) : un échec de l'effacement ne se voit qu'à
-`grand_prix_success: false` dans les métadonnées de `background_job_runs` (page
-`/dashboard/admin/cron`), à côté de `grand_prix_races_deleted`.
+d'exception : une étape qui échoue n'arrête pas les autres. Si l'effacement du Grand Prix échoue,
+le run est noté **`failed`** avec son message (`error_message` « Grand Prix cleanup failed: … »,
+migration `20261210140238`) : visible dans l'historique des tâches (`background_job_runs`, page
+`/dashboard/admin/cron`, vue `admin_job_failures`). Sinon, règle héritée du baseline : `success` dès
+qu'une étape réussit. Les métadonnées portent aussi `grand_prix_races_deleted` et
+`grand_prix_success`.
 
 Délais réels : la tâche passe une fois par nuit, à 2 h UTC. Une course finie à 16 h est effacée à
 la passe suivante ; une course finie moins de 2 h avant la passe (ex. 1 h 30 UTC) attend la nuit
 d'après, soit jusqu'à environ 26 h. Une salle d'attente abandonnée bloque sa classe jusqu'à environ
-28 h (décision C) : le prof peut l'abandonner lui-même pour en relancer une. Serveur seul : ni élève ni prof ne peut lancer
-l'effacement.
+28 h (décision C) : le prof peut l'abandonner lui-même pour en relancer une.
+
+Serveur seul : ni élève ni prof ne peut lancer l'effacement.
 
 Ce que voit chacun le lendemain : le prof qui rouvre le tableau lit « Course introuvable » (404) ;
 l'élève est renvoyé à « Rejoindre ». Une course effacée libère sa classe (une seule course ouverte
@@ -121,7 +125,7 @@ suite.
 
 `tests/integration/grand-prix-base.test.ts` (droits, canal), `grand-prix-serveur.test.ts`
 (fonctions), `grand-prix-parcours.test.ts` (parcours complet, tableau, réussite par question),
-`grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits) ;
+`grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits, échec visible) ;
 unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
 l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
 écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`).
