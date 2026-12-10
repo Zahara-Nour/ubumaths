@@ -540,6 +540,13 @@ Une séance (`class_journal_entries`) : une classe, une date, un texte, et `is_p
   (`isSessionDate`) ; sinon elle est acceptée telle quelle ;
 - une seule échéance refusée → **rien n'est écrit**, l'appelant répond 400.
 
+Chaque ligne envoyée porte son `id` quand elle existe : la RPC la **met à jour** au lieu de la
+recréer, et les coches « Fait » des élèves restent ; une ligne effacée emporte ses coches. Le
+prof voit « 18 / 27 » à côté de chaque ligne enregistrée (`getHomeworkCompletionCounts`, sans
+noms). Côté élève, les travaux des séances **non publiées** du jour ou passées arrivent dans
+« Mon travail » et dans l'encadré « Travail à faire » du cahier, **sans lien** vers la séance
+(`getStudentJournalHomework` → RPC `get_my_journal_homework` ; [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
+
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
 scolaire de l'école (`getClassSessionCalendar`).
 
