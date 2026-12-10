@@ -262,6 +262,11 @@ export const JAMAIS: readonly string[] = [
 	'minesweeper_multiplayer_queue',
 	'minesweeper_multiplayer_matches',
 	'minesweeper_multiplayer_game_state',
+	// Grand Prix : courses éphémères, effacées quelques heures après la fin (ADR 0052)
+	'grand_prix_races',
+	'grand_prix_teams',
+	'grand_prix_riders',
+	'grand_prix_questions',
 	'srs_anti_fraud_flags',
 	'short_links',
 	// Clôtures d'année : la ligne garde les identifiants des inscriptions d'élèves, sans clé
