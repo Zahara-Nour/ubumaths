@@ -408,7 +408,8 @@ test('#1581 — cahier de texte : une pastille du point dans la séance, le bila
 }) => {
 	test.setTimeout(120_000);
 	// Cases à cocher retirées le 2026-12-08 (f91b38efce) : le texte fait foi, une pastille `[[point:`
-	// compte (source « manual »). Le point sert ensuite à l'Avancement (test suivant).
+	// compte (source « manual »). Le point sert ensuite à l'Avancement (test suivant). Le retrait d'une
+	// pastille est couvert par src/lib/server/__tests__/curriculum-coverage-pastilles.test.ts.
 	const id = await entryId(DATES.journal);
 	await sql(
 		`update class_journal_entries set lesson_content = coalesce(lesson_content, '') || $2

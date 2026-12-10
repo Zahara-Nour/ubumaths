@@ -15,6 +15,7 @@ export async function startCart(page: Page): Promise<Locator> {
 }
 
 /** « Partager » : ouvre (si elle ne l'est pas déjà) la fenêtre « Partager cette série » (forme du lien, Copier le lien, QR) et la rend */
+// ⚠️ Pas avec le QR ouvert par-dessus : la fenêtre de partage est alors cachée (`aria-hidden`)
 export async function openCartShare(page: Page): Promise<Locator> {
 	const dialog = page.getByRole('dialog', { name: 'Partager cette série' });
 	if (await dialog.isVisible()) return dialog;

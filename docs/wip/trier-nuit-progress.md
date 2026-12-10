@@ -8,8 +8,8 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 _Mis à jour le 2026-12-10, nuit du 2026-12-10 triée à la main._
 
-- **État** : tests remis à jour et rejoués verts (Chrome, Android, Firefox), E102 inscrit, section de la nuit écrite ; relecture Sonnet en cours avant la PR.
-- **Prochaine action** : appliquer la relecture, commit, `gh pr create` (branche `test/verifs-nuit-2026-12-10`), `pnpm pr:merger <n>` (session de David : merge autorisé).
+- **État** : tests remis à jour et rejoués verts (Chrome, Android, Firefox), E102 inscrit, section de la nuit écrite ; relecture Sonnet faite et appliquée, PR ouverte.
+- **Prochaine action** : `pnpm pr:merger <n>` de la PR `test/verifs-nuit-2026-12-10` (session de David : merge autorisé), puis retirer ce bloc à l'état « aucune ».
 - **En attente de David** : lecture facilitée inaccessible pendant une série (plein écran) : voulu ou bouton dans la série ? (#2898 laissé rouge).
 - **Pièges en cours** : WebKit interdit de jour ; E102 explique les rouges iPhone (Valider sous le clavier MathLive).
 - **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-10` · `test/verifs-nuit-2026-12-10`.
