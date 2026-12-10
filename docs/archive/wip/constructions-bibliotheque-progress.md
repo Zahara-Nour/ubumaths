@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3849 et `db:migrate`._
+_Mis à jour le 2026-12-10 : chantier CLOS (go de David)._
 
-- **État** : lots 1 à 4 en prod, **86 constructions publiées** sur chiph.re/constructions (14 sous « Pour aller plus loin »). Vérifié en prod (lecture) : 86 publiées et rangées, 14 sans niveau, md5 des 21 scripts du lot 4 = source.
-- **Prochaine action** : tout l'inventaire est fait sauf J7 (règle marquée) et F1 (quadrillage), écartés par David (§ 2, § 8) → proposer à David la clôture du chantier (versement dans `docs/systeme/`, journal archivé) ; le retrait du convertisseur `/constructions/conversion` reste une décision à part (§ 2).
-- **En attente de David** : go de clôture.
-- **Pièges en cours** : L184, L185, L186 au registre (moteur de constructions) ; remplissage entre arcs = outil n° 120.
-- **Worktree / branche** : aucun.
+- **État** : clos. Lots 1 à 4 en prod, 86 constructions publiées sur chiph.re/constructions (#3843, #3849 et précédentes). Le durable est dans `docs/systeme/geometrie/constructions.md` (§ « Constructions classiques de la bibliothèque »).
+- **Reste ouvert ailleurs** : L184, L185, L186 au registre des écarts ; outil n° 120 (remplissage entre arcs) ; retrait du convertisseur `/constructions/conversion` (décision à part, non prise).
 
 ## 1. Origine
 

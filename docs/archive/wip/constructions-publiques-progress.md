@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-09 : chantier CLOS._
 
 - **État** : clos. #3809 en prod, vue sans compte (§ 8), suivi de sécurité fait. Le durable est dans `docs/systeme/geometrie/constructions.md`.
-- **Suite** : le contenu de `/constructions` devient une bibliothèque de constructions classiques, chantier `constructions-bibliotheque` (`docs/wip/constructions-bibliotheque-progress.md`), qui reprend les 3 constructions en erreur (§ 9) et le libellé du menu (§ 6).
+- **Suite** : le contenu de `/constructions` devient une bibliothèque de constructions classiques, chantier `constructions-bibliotheque` (`docs/archive/wip/constructions-bibliotheque-progress.md`, clos le 2026-12-10), qui reprend les 3 constructions en erreur (§ 9) et le libellé du menu (§ 6).
 
 ---
 

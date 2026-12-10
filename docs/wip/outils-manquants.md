@@ -19,9 +19,9 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                              | Points                                                                     | Où c'est écrit                                                                        | État                                                  |
-| --- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| 120 | Constructions : remplir une zone bordée d'arcs (rosace, triangle de Reuleaux, ogive) ; le moteur ne remplit qu'un polygone | bibliothèque `/constructions`, lot 4 (I1–I4, I7), aucun point du programme | [constructions-bibliotheque-progress.md](constructions-bibliotheque-progress.md) § 14 | non prévu ; lot 4 en traits seuls (David, 2026-12-10) |
+| #   | Outil / geste                                                                                                              | Points                                                                     | Où c'est écrit                                                                                       | État                                                  |
+| --- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 120 | Constructions : remplir une zone bordée d'arcs (rosace, triangle de Reuleaux, ogive) ; le moteur ne remplit qu'un polygone | bibliothèque `/constructions`, lot 4 (I1–I4, I7), aucun point du programme | [constructions-bibliotheque-progress.md](../archive/wip/constructions-bibliotheque-progress.md) § 14 | non prévu ; lot 4 en traits seuls (David, 2026-12-10) |
 
 ## 2. Transformations géométriques
 

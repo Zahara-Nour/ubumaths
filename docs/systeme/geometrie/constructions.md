@@ -469,6 +469,16 @@ _Vérifié le 2026-12-08._
 
 ### Constructions classiques de la bibliothèque (contenu livré par migration)
 
+Décisions de David (chantier `constructions-bibliotheque`, clos le 2026-12-10, journal et
+inventaire numéroté A1…J8 dans `docs/archive/wip/constructions-bibliotheque-*.md`) : scripts
+écrits de zéro, inspirés d'instrumenpoche sans rien convertir ni copier ; ordre simple → complexe
+avec un filtre par niveau ; une page par manière, groupées côte à côte ; niveau = premier niveau
+où le programme cite la construction, prolongements possibles compris (ogive, Reuleaux, droite
+d'Euler en 5e). Écartées : J7 (trisection à la règle marquée, un instrument neuf pour une page) et
+F1 (symétrique sur quadrillage, fond quadrillé). Rosaces, Reuleaux et ogive en traits seuls
+(remplissage entre arcs : outil n° 120 de `docs/wip/outils-manquants.md`). Le retrait du
+convertisseur `/constructions/conversion` est une décision à part, pas prise.
+
 Les constructions classiques sont écrites dans le dépôt, identifiant fixe, titre, description,
 niveau, groupe, rang et script : les 25 du lot 1 (milieu, perpendiculaires, parallèles,
 médiatrices, bissectrices, report d'angle, triangle équilatéral, carré, rectangle, symétriques,
