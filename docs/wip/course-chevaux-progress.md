@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 3 ouverte._
+_Mis à jour le 2026-12-10, après #3840._
 
-- **État** : PR 3 (écrans) ouverte depuis `feat/course-chevaux-ecrans` : serveur (migration `20261210113936`, tableau, questions), écrans, `e2e/verifs/grand-prix.spec.ts` vert, revues faites (sécurité : rien de bloquant ; code : carte figée après refus, relecture toutes les 12 s, état qui ne recule pas, corrigés). · **Prochaine action** : CI verte → `pnpm pr:merger` ; puis `db:migrate` SEULEMENT si `migration list --linked` ne montre que `20261210113936` en attente (les migrations `constructions_bibliotheque` de 05:47 attendent un déploiement : sinon stop et le dire) ; journal sur main. · **En attente de David** : avis sur 2 choix d'écran (« Repartir » après le trébuchement ; modèles non listés au lancement). · **Pièges en cours** : `app.css` force la taille des `p`/`li`/`h*` dans `main` → `div`/`span` ; MathLive dans les verifs : `focus()` puis frappe ; le tableau garde le MAX des foulées ; mono-professeur : pas de second prof dans les tests. · **Worktree / branche** : `ubumaths-wt-course-chevaux-ecrans` / `feat/course-chevaux-ecrans` ; serveur de dev 5177 (lien du tailnet :8444).
+- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840, écrans) mergées ; migration `20261210113936` appliquée en prod le 2026-12-10 ; rien n'est déployé par ce chantier (`deploy:prod` = David). · **Prochaine action** : PR 4 = effacement nocturne (courses finies depuis plus de 2 h, jamais finies créées depuis plus de 4 h, décisions B et D), puis versement de la doc ; phase 0 d'abord. · **En attente de David** : rien. · **Pièges en cours** : `app.css` force la taille des `p`/`li`/`h*` dans `main` → `div`/`span` ; MathLive dans les verifs : `focus()` puis frappe ; le tableau garde le MAX des foulées et ignore une relecture qui reculerait ; mono-professeur : pas de second prof dans les tests ; dossier `../ubumaths-wt-course-chevaux-ecrans` resté (seulement `.svelte-kit`, 1,4 Mo) : à effacer par David. · **Worktree / branche** : aucun (prochain : `ubumaths-wt-course-chevaux-effacement`).
 
 ## Ce qui est décidé
 
@@ -180,3 +180,7 @@ séances lue comme les autres formes).
   ferait reculer le statut ou la question) et 4 mineurs corrigés (arrivée par sa propre réponse
   sans seconde requête, canal raté retiré du cache, minuteurs du tableau annulés au démontage,
   annonces aux lecteurs d'écran par zone permanente).
+- #3840 mergée (CI verte), `db:migrate` : seule `20261210113936` en attente, appliquée.
+- Choix d'écran validés par David le 2026-12-10 : « Repartir » après le trébuchement (le compte à
+  rebours est la pénalité, la correction se lit sans limite) ; titre seul dans la fenêtre de
+  lancement (pas de liste des modèles).
