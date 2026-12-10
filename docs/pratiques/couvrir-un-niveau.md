@@ -6,6 +6,7 @@ couvre:
   - scripts/questions/publier-lot.ts
   - scripts/questions/sonde-courbes.ts
   - scripts/questions/sonde-figures.ts
+  - scripts/questions/sonde-operations.ts
   - scripts/questions/sonde-cubes.ts
   - scripts/questions/sonde-collections.ts
   - scripts/questions/sonde-horloges.ts
@@ -343,6 +344,11 @@ principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    Lot d'horloges ou de droites graduées : `pnpm tsx scripts/questions/sonde-horloges.ts --dir …`, même
    principe, chaque bloc ` ```horloge ` et ` ```line ` (énoncé, corrigé, horloges d'un choix) passé à son
    parseur → **0 problème** (heure refusée, point hors de la droite : les specs ne le voient pas).
+   Lot d'opérations posées : `pnpm tsx scripts/questions/sonde-operations.ts --dir …`, même principe,
+   chaque bloc ` ```operation ` (énoncé, choix, corrigé) passé à `parseOperationContent` → **0 problème** ;
+   elle signale aussi deux grilles identiques dans un même énoncé (QCM « Quelle opération est bien
+   posée ? » : `alignement: gauche` et `droite` donnent la même grille quand les deux nombres ont
+   autant de chiffres en tout, 12,5 et 3,75 ; les specs ne le voient pas).
    Lot de formules (lycée) : passer chaque formule `$…$` des aperçus (`question:specs --apercu 40`) à
    `validateLatex` de `mathlive/ssr` **et** compter les accolades : `validateLatex` ne signale que les
    commandes inconnues et les environnements mal fermés, pas `\frac{1` ni `\sqrt{2}}` (vu le 2026-11-02,

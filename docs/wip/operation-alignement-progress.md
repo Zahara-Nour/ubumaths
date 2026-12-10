@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, phase 0 du lot de modèles (PR 2)._
+_Mis à jour le 2026-12-10, PR 2 (lot de modèles) en cours._
 
-- **État** : PR 1 mergée (#3824), pas encore en prod · phase 0 du lot écrite ci-dessous (« Lot de modèles : phase 0 ») · **Prochaine action** : écrire le lot quand David aura validé · **En attente de David** : L1 à L4 · **Pièges en cours** : conditions = grilles distinctes (entiers : longueurs différentes ; décimaux : ni autant de chiffres avant la virgule, ni autant après) ; brouillons en prod seulement après le `deploy:prod` de #3824 · **Worktree / branche** : `ubumaths-wt-operation-alignement-modeles` · `feat/operation-alignement-modeles`
+- **État** : PR 1 mergée (#3824), pas encore en prod · lot écrit (`scripts/questions/operation-bien-posee/`, 6 modèles), sonde et simulation vertes, essayé en base locale · **Prochaine action** : lire la revue de `sonde-operations.ts` (code-reviewer, relancer si perdue), pousser, ouvrir la PR des fichiers, merge ; puis `deploy:prod` (David), `create-questions --publier` en prod (David), migration de rangement, relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges en cours** : décimaux = ni autant de chiffres avant la virgule, ni après, ni en tout (`sonde-operations.ts`) ; homonymes CM1 / 6e voulus (`--malgre-homonyme`) · **Worktree / branche** : `ubumaths-wt-operation-alignement-modeles` · `feat/operation-alignement-modeles`
 
 ## But
 
@@ -121,6 +121,14 @@ migration ne fait que ranger et taguer).
 - **L4** 6e : on garde l'entier et le décimal (47 + 3,85, 47 − 3,85), l'erreur la plus
   fréquente (47 calé à droite sous 3,85) ? Recommandation : oui.
 
+### Décisions (David, 2026-12-10)
+
+« Je valide » : L1 quatre grilles en CE2 (« Coche les … bien posées. »), L2 six modèles, L3 plages
+telles quelles, L4 entier et décimal gardés en 6e. Corrigé en écrivant : la forme 12,5 + 3,75
+donne deux mauvaises grilles identiques (autant de chiffres en tout : gauche = droite), vu par la
+nouvelle `sonde-operations.ts` ; remplacée par 124,75 + 8,3 (CM1 : 25,06 + 7,3 ; 125,4 + 3,75 ;
+124,75 + 8,3).
+
 ## Historique
 
 - 2026-12-09 — chantier ouvert ; phase 0 écrite.
@@ -134,3 +142,7 @@ migration ne fait que ranger et taguer).
   générateur ne la refuse pas (déjà sur `main`). Revue `code-reviewer` : rien de bloquant ; droite ou gauche peut redonner la bonne grille en décimaux (autant de décimales, ou autant de chiffres avant la virgule) : laissé passer comme en Q3, condition écrite dans la fiche du bloc et la doc, test ajouté. Tests rouges d’abord (17), puis verts ; rendu vu
   par capture Chromium (QCM A/B/C et entiers).
 - 2026-12-10 — #3824 mergée (PR 1, bloc).
+- 2026-12-10 — phase 0 du lot validée (L1 à L4) ; lot écrit (`docs/wip/questions/lot-operation-bien-posee.py`),
+  `create-questions` en simulation vert (72 specs), `sonde-operations.ts` 0 problème sur 300 tirages,
+  modèles créés en base locale et joués dans l'aperçu admin (CE2 quatre grilles, 6e trois grilles,
+  réponse fausse et correction vues).
