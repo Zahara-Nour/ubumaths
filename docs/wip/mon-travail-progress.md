@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, état des lieux complété._
+_Mis à jour le 2026-12-10, ADR 0053 écrit._
 
-- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux complet (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché. **Q1 à Q4 tranchées** (§ 4) ; Q1 à Q6 tranchées ; Q7 (une ligne qui cite une ressource donne-t-elle l'accès ?) posée le 2026-12-10, avant l'ADR.
-- **Prochaine action** : reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
-- **En attente de David** : ses réponses à Q1–Q4.
+- **État** : phase 0 close : Q1 à Q7 tranchées (§ 4), **[ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)** écrit, `CONTEXT.md` à jour (travail à faire, Mon travail, affectation). Aucun code.
+- **Prochaine action** : découper la mise en œuvre en PR (phase 0 de comportements par PR) ; avant le code, trancher les deux détails de l'ADR (le prof voit-il les coches ? durée « en retard » d'une ligne non cochée) et poser la question d'accès de la RLS (Q7).
+- **En attente de David** : son go sur le découpage.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
 - **Worktree / branche** : aucun (journal sur `main`, commits de doc directs).
-- **Bloque** : `blockly-suites` (c), chapitre de « Mon cours » pour les exercices Blocs, en pause jusqu'à l'ADR de ce chantier.
+- **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
 
 ## 1. Origine
 
@@ -54,4 +54,5 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - **Q5 bis (2026-12-10)** : le raccourci rattache la ligne à la **séance du jour** (modifiable ; pas cours ce jour → dernière séance passée ; séance absente → créée). **Publication → C** : les **travaux à faire sont visibles même si la séance ne l'est pas** (dans « Mon travail » comme dans le cahier de texte) ; seul le contenu de la séance attend la publication. Conséquence : la ligne écrite par le raccourci est une **vraie ligne de la séance** ; en remplissant la séance, le prof la trouve déjà écrite, la modifie (échéance, texte) ou l'efface comme les autres, et « Mon travail » suit.
 - **Q6 → A (2026-12-10)** : les travaux déjà donnés à toute une classe **restent en place** et s'éteignent à leur échéance ; les fiches données d'office par la publication **quittent « Mon travail »** et restent dans leur chapitre. Pas de conversion en lignes du cahier.
 - **À dire dans l'ADR** : Q5 bis C modifie l'« exception voulue, le cahier de texte » d'ADR 0005 (2026-11-24) pour les seuls travaux à faire ; Q1 remplace « Publier une fiche la distribue » et « deux gardes » d'ADR 0005. Le masque des sujets d'évaluation cachés (`server/journal-assessments.ts`) continue de s'appliquer aux travaux visibles.
-- **Q7 posée (2026-12-10)** : une ligne « Pour jeudi : fiche 3 » rend-elle la fiche ouvrable par les élèves de la classe, même non publiée ni donnée ? Après effacement de la ligne, l'élève garde-t-il son travail ?
+- **Q7 → A (2026-12-10, « je te suis » sur la recommandation A)** : la ligne **donne l'accès** au contenu cité à tous les élèves de la classe (arrivés après compris), même non publié ni donné ; ligne effacée → le contenu quitte « Mon travail », l'élève garde son travail et ses résultats ; ni autre classe ni lien de consultation.
+- **ADR 0053 écrit le 2026-12-10** à partir de Q1–Q7.
