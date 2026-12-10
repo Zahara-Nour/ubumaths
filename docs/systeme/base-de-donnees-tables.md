@@ -1002,7 +1002,7 @@ Liens : `class_id` → `classes` · `series_id` → `series` · `teacher_id` →
 
 ### `grand_prix_riders`
 
-`correct_count` · `joined_at` · `next_position` · `question_since?` · `race_id` · `race_name` · `student_id` · `stumbled_until?` · `teacher_id` · `team_index` · `wrong_count`
+`correct_count` · `joined_at` · `next_position` · `race_id` · `race_name` · `student_id` · `stumbled_until?` · `teacher_id` · `team_index` · `wrong_count`
 
 Liens : `race_id, teacher_id` → `grand_prix_races` · `race_id, team_index` → `grand_prix_teams` · `student_id` → `profiles`
 

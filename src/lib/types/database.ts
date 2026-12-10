@@ -5657,7 +5657,6 @@ export type Database = {
 					correct_count: number;
 					joined_at: string;
 					next_position: number;
-					question_since: string | null;
 					race_id: string;
 					race_name: string;
 					student_id: string;
@@ -5671,7 +5670,6 @@ export type Database = {
 					correct_count?: number;
 					joined_at?: string;
 					next_position?: number;
-					question_since?: string | null;
 					race_id: string;
 					race_name: string;
 					student_id: string;
@@ -5684,7 +5682,6 @@ export type Database = {
 					correct_count?: number;
 					joined_at?: string;
 					next_position?: number;
-					question_since?: string | null;
 					race_id?: string;
 					race_name?: string;
 					student_id?: string;
