@@ -401,9 +401,10 @@ _Vérifié le 2026-12-08._
   `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_points` des
   séances **publiées et passées** de ses classes **actives**, comme la séance elle-même ;
   `journal_entry_points` sert au « Vu en classe » du travail libre (migration `20261130202122`).
-  Il lit `journal_entry_homework` des séances **du jour ou passées, publiées ou non** de ses classes
-  actives, sans le contenu de la séance (prédicat DEFINER `student_reads_journal_entry_homework`,
-  migration `20261210150845`, [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
+  Il lit `journal_entry_homework` des séances **publiées et passées** seulement ; les travaux des
+  séances **non publiées** du jour ou passées ne lui arrivent que par `get_my_journal_homework`
+  (sujets cachés retirés en SQL, migration `20261210150845`,
+  [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
 - `journal_homework_completions` (`20261210150845`) : coche « Fait » d'un élève sur un travail à faire,
   clé (travail, élève), supprimée avec la ligne. L'élève lit, pose et retire **la sienne** sur une ligne
   de son « Mon travail » (`student_can_check_journal_homework`) ; INSERT limité à `homework_id`,

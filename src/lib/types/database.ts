@@ -17760,7 +17760,6 @@ export type Database = {
 			student_has_worksheet_section_access: { Args: { p_section_id: string }; Returns: boolean };
 			student_has_worksheet_version_access: { Args: { p_version_id: string }; Returns: boolean };
 			student_reaches_worksheet_assignment: { Args: { p_assignment_id: string }; Returns: boolean };
-			student_reads_journal_entry_homework: { Args: { p_entry_id: string }; Returns: boolean };
 			student_worksheet_line_labels: {
 				Args: { p_assignment_id: string };
 				Returns: {

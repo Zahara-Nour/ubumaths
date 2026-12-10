@@ -467,10 +467,7 @@ describe('travaux à faire d’une séance', () => {
 		expect((data as TravailLu[]).map((t) => t.content)).toEqual(['Exercices 12 à 15']);
 	});
 
-	it('un élève lit le travail d’un brouillon passé, pas la séance (ADR 0053)', async () => {
-		// Depuis mon-travail PR 1 : le travail d'une séance non publiée arrive
-		// chez l'élève dès la date de la séance. Le contenu de la séance, lui,
-		// reste illisible.
+	it('un élève ne lit PAS en direct le travail d’un brouillon', async () => {
 		await poserTravaux(BROUILLON_ID, [{ content: 'Travail non publié', due_date: jour(3) }]);
 
 		const { data, error } = await loose(eleve)
@@ -478,14 +475,13 @@ describe('travaux à faire d’une séance', () => {
 			.select('content')
 			.eq('entry_id', BROUILLON_ID);
 
+		// La RLS filtre, elle ne refuse pas : la requête aboutit sur zéro ligne.
+		// Exiger `error === null` distingue ce silence-là de « la table n'existe
+		// pas », qui rendrait ce test vert sans rien prouver. Le travail d'un
+		// brouillon passé arrive à l'élève par `get_my_journal_homework` seulement
+		// (ADR 0053, tests de mon-travail-cahier).
 		expect(error).toBeNull();
-		expect((data as TravailLu[]).map((t) => t.content)).toEqual(['Travail non publié']);
-
-		const { data: seance } = await eleve
-			.from('class_journal_entries')
-			.select('lesson_content')
-			.eq('id', BROUILLON_ID);
-		expect(seance).toEqual([]);
+		expect(data).toEqual([]);
 	});
 
 	it('un élève ne lit PAS le travail d’une séance future, même publiée', async () => {

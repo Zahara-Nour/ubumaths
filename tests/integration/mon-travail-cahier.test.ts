@@ -316,16 +316,50 @@ describe('Mon travail : travaux du cahier de texte et coche « Fait »', () => {
 	// Lecture des travaux par l'élève
 	// ========================================================================
 
-	it('l’élève lit le travail d’une séance NON publiée passée de sa classe', async () => {
+	it('l’élève ne lit PAS en direct le travail d’une séance non publiée', async () => {
+		// Le texte brut (PostgREST) n'est pas masqué des sujets cachés : la lecture
+		// directe reste limitée aux séances publiées. Le travail d'une séance non
+		// publiée ne passe que par `get_my_journal_homework`.
 		const { data, error } = await loose(eleve)
 			.from('journal_entry_homework')
-			.select('id, content')
-			.eq('entry_id', BROUILLON_ID);
-
+			.select('id')
+			.in('entry_id', [BROUILLON_ID, DU_JOUR_ID]);
 		expect(error).toBeNull();
-		expect((data as { id: string }[]).map((t) => t.id).sort()).toEqual(
-			[L_BROUILLON, L_BROUILLON_ANCIENNE].sort()
-		);
+		expect(data).toEqual([]);
+
+		// Témoin : la ligne de la séance publiée se lit, elle
+		const { data: publiee } = await loose(eleve)
+			.from('journal_entry_homework')
+			.select('id')
+			.eq('entry_id', PUBLIEE_ID);
+		expect(publiee).toEqual([{ id: L_PUBLIEE }]);
+	});
+
+	it('par la fonction, le travail d’une séance non publiée arrive sans le sujet caché', async () => {
+		const SUJET = 'da41e400-0000-4000-8000-00000000a001';
+		// Le sujet est évalué dans la séance FUTURE : il reste caché jusqu'à elle.
+		const { error: sujetError } = await loose(service)
+			.from('class_journal_entries')
+			.update({ assessment_worksheet_ids: [SUJET] })
+			.eq('id', FUTURE_ID);
+		expect(sujetError).toBeNull();
+		const { error: texteError } = await loose(service)
+			.from('journal_entry_homework')
+			.update({ content: `Réviser [[worksheet:${SUJET}|Sujet du contrôle]] et ex. 4` })
+			.eq('id', L_BROUILLON);
+		expect(texteError).toBeNull();
+
+		try {
+			const ligne = (await mesTravaux(eleve)).find((t) => t.homework_id === L_BROUILLON);
+			expect(ligne?.content).toMatch(/Réviser/);
+			expect(ligne?.content).toMatch(/ex\. 4/);
+			expect(ligne?.content).not.toMatch(/Sujet du contrôle|worksheet:/);
+		} finally {
+			await loose(service)
+				.from('class_journal_entries')
+				.update({ assessment_worksheet_ids: [] })
+				.eq('id', FUTURE_ID);
+		}
 	});
 
 	it('l’élève ne lit PAS le contenu de cette séance non publiée', async () => {

@@ -9,14 +9,19 @@
 -- lisait pas avant :
 --   * les élèves ACTIFS d'une classe lisent les travaux à faire des séances
 --     NON publiées de leur classe, du jour ou passées — pas le contenu de ces
---     séances (`class_journal_entries` reste fermée aux séances non publiées) ;
+--     séances (`class_journal_entries` reste fermée aux séances non publiées) —
+--     et SEULEMENT par `get_my_journal_homework`, qui retire les sujets
+--     d'évaluation cachés en SQL. La lecture directe de `journal_entry_homework`
+--     (PostgREST, texte brut) reste limitée aux séances publiées : la policy
+--     élève n'est PAS touchée ;
 --   * chaque élève lit, pose et retire SA seule coche ;
 --   * le prof lit le NOMBRE de coches d'une ligne, sans les noms ;
 --   * personne d'autre : ni un élève d'une autre classe, ni un camarade, ni le
 --     lien de consultation (`get_class_journal_by_share_token`, inchangée :
 --     séances publiées seulement).
 --
--- Pourquoi la date reste et la publication part : une séance préparée d'avance
+-- Pourquoi, dans `get_my_journal_homework`, la date reste et la publication
+-- part : une séance préparée d'avance
 -- est un BROUILLON qui peut changer ; le travail n'apparaît qu'à partir de la
 -- date de sa séance. Ce n'est pas la protection d'un contrôle : les sujets
 -- d'évaluation sont masqués ailleurs, quelle que soit la date
@@ -26,34 +31,20 @@
 --   1. `set_journal_entry_homework` GARDE les identifiants des lignes (elle
 --      effaçait puis recréait toute la liste : les coches auraient été perdues
 --      à chaque enregistrement de la séance) ;
---   2. table `journal_homework_completions` (la coche), RLS, droits ;
---   3. la policy élève de `journal_entry_homework` ne demande plus la
---      publication ;
+--   2. prédicat DEFINER de la coche ;
+--   3. table `journal_homework_completions` (la coche), RLS, droits ;
 --   4. `get_my_journal_homework` : les travaux visibles de l'élève appelant ;
 --   5. `get_journal_homework_completion_counts` : le compte du prof.
+--   Aucune policy de `journal_entry_homework` n'est modifiée.
 --
 -- ADDITIVE : une table neuve, des fonctions neuves, une fonction remplacée
--- (même signature, accepte en plus un `id` par ligne), une policy élargie.
+-- (même signature, accepte en plus un `id` par ligne).
 --
 -- ROLLBACK (dans cet ordre) :
 --   drop function if exists public.get_journal_homework_completion_counts(uuid);
 --   drop function if exists public.get_my_journal_homework(date);
---   alter policy "Students read homework of visible entries" on public.journal_entry_homework
---   using (
---   	exists (
---   		select 1
---   		from public.class_journal_entries e
---   		join public.class_members m on m.class_id = e.class_id
---   		where e.id = journal_entry_homework.entry_id
---   			and e.is_published
---   			and e.entry_date <= current_date
---   			and m.student_id = auth.uid()
---   			and m.status = 'active'
---   	)
---   );
 --   drop table if exists public.journal_homework_completions;
 --   drop function if exists public.student_can_check_journal_homework(uuid);
---   drop function if exists public.student_reads_journal_entry_homework(uuid);
 --   -- puis restaurer set_journal_entry_homework(uuid, jsonb) telle qu'écrite
 --   -- dans 20260910110000_journal_entry_homework.sql (§ 6).
 -- =============================================================================
@@ -163,32 +154,12 @@ revoke all on function public.set_journal_entry_homework(uuid, jsonb) from publi
 grant execute on function public.set_journal_entry_homework(uuid, jsonb) to authenticated;
 
 -- -----------------------------------------------------------------------------
--- 2. Prédicats de policy (SECURITY DEFINER)
+-- 2. Prédicat de policy de la coche (SECURITY DEFINER)
 -- -----------------------------------------------------------------------------
 -- La sous-requête d'une policy s'exécute sous la RLS de l'appelant : un élève
 -- ne lit pas une séance non publiée, donc une policy qui la joindrait ne la
--- trouverait jamais (refus silencieux). D'où ces deux prédicats, qui ne
--- répondent que sur l'appelant (`auth.uid()`) et ne rendent qu'un booléen.
-
--- Lecture d'un travail : séance du jour ou passée d'une classe dont l'appelant
--- est membre ACTIF. Même portée qu'avant, publication en moins.
-create or replace function public.student_reads_journal_entry_homework(p_entry_id uuid)
-returns boolean
-language sql
-stable
-security definer
-set search_path = public, pg_temp
-as $$
-	select exists (
-		select 1
-		from public.class_journal_entries e
-		join public.class_members m on m.class_id = e.class_id
-		where e.id = p_entry_id
-			and e.entry_date <= current_date
-			and m.student_id = auth.uid()
-			and m.status = 'active'
-	);
-$$;
+-- trouverait jamais (refus silencieux). D'où ce prédicat, qui ne répond que
+-- sur l'appelant (`auth.uid()`) et ne rend qu'un booléen.
 
 -- Coche d'un travail : la ligne est dans « Mon travail » de l'appelant — même
 -- règle que `get_my_journal_homework` (classe active, membre actif, séance du
@@ -215,23 +186,11 @@ as $$
 	);
 $$;
 
-revoke all on function public.student_reads_journal_entry_homework(uuid) from public, anon;
-grant execute on function public.student_reads_journal_entry_homework(uuid) to authenticated;
 revoke all on function public.student_can_check_journal_homework(uuid) from public, anon;
 grant execute on function public.student_can_check_journal_homework(uuid) to authenticated;
 
 -- -----------------------------------------------------------------------------
--- 3. La policy élève des travaux : sans la publication
--- -----------------------------------------------------------------------------
--- La date protège le BROUILLON d'une séance préparée d'avance (qui peut
--- encore changer) ; les sujets d'évaluation sont masqués ailleurs, quelle que
--- soit la date (20261209000829). Le contenu de la séance non publiée reste
--- illisible : seule cette table s'ouvre.
-alter policy "Students read homework of visible entries" on public.journal_entry_homework
-using (public.student_reads_journal_entry_homework(entry_id));
-
--- -----------------------------------------------------------------------------
--- 4. La coche « Fait »
+-- 3. La coche « Fait »
 -- -----------------------------------------------------------------------------
 create table if not exists public.journal_homework_completions (
 	homework_id uuid not null references public.journal_entry_homework (id) on delete cascade,
@@ -283,11 +242,15 @@ grant select, delete on public.journal_homework_completions to authenticated;
 grant insert (homework_id, student_id) on public.journal_homework_completions to authenticated;
 
 -- -----------------------------------------------------------------------------
--- 5. Les travaux visibles de l'élève appelant
+-- 4. Les travaux visibles de l'élève appelant
 -- -----------------------------------------------------------------------------
--- Les séances non publiées sont illisibles à l'élève : une jointure
--- `!inner` sur elles ferait disparaître leurs travaux en silence. Cette
--- fonction rend, pour l'appelant SEUL (`auth.uid()`, aucun paramètre
+-- SEUL chemin de l'élève vers les travaux d'une séance NON publiée : ni la
+-- séance ni ses travaux ne lui sont lisibles en direct (policies inchangées),
+-- et une jointure `!inner` ferait disparaître ces travaux en silence.
+-- La date protège le BROUILLON d'une séance préparée d'avance (qui peut encore
+-- changer) : rien avant la date de la séance. Ce n'est pas la protection d'un
+-- contrôle : les sujets d'évaluation cachés sont retirés du texte ci-dessous,
+-- quelle que soit la date (20261209000829). Cette fonction rend, pour l'appelant SEUL (`auth.uid()`, aucun paramètre
 -- d'identité) :
 --   * classes ACTIVES dont il est membre ACTIF ;
 --   * séances du jour ou passées, publiées ou non ;
@@ -363,7 +326,7 @@ revoke all on function public.get_my_journal_homework(date) from public, anon;
 grant execute on function public.get_my_journal_homework(date) to authenticated;
 
 -- -----------------------------------------------------------------------------
--- 6. Le compte du prof : « 18 / 27 »
+-- 5. Le compte du prof : « 18 / 27 »
 -- -----------------------------------------------------------------------------
 -- Par ligne d'une séance : nombre d'élèves ACTIFS de la classe qui l'ont
 -- cochée, et nombre d'élèves actifs. Jamais les noms.

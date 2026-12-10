@@ -837,11 +837,6 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'auth.uid() non NULL ; parmi les identifiants DONNÉS (500 au plus) et cités dans une séance publiée et passée d’une classe dont auth.uid() est membre actif, ceux encore cachés — aucune donnée de compte (cahier de texte PR 5)'
 	},
-	'student_reads_journal_entry_homework(p_entry_id uuid)': {
-		categorie: 'predicat-rls',
-		justification:
-			'booléen sur auth.uid() seul : séance du jour ou passée d’une classe dont l’appelant est membre actif (policy élève de journal_entry_homework, mon-travail PR 1)'
-	},
 	'student_can_check_journal_homework(p_homework_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
