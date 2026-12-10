@@ -224,7 +224,7 @@ describe('V280 — réponse de l’élève en formule (opération posée)', () =
 
 	it('saisie hostile dans une opération : aucun lien, rien hors formule', async () => {
 		const operation = instance('Pose et calcule.\n\n```operation\ncalcul: 215,4 + 9,01\n```', [
-			{ expectedAnswer: '224,41', operation: true }
+			{ expectedAnswer: '224,41', type: 'math', operation: true }
 		]);
 		const hostile = '[clic](https://evil.example) $x$ \\href{javascript:x}{1}@0;-2';
 		const { container } = await show(buildExpectedResult(operation, answer([hostile])));
