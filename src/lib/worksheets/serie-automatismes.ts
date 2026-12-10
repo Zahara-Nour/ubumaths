@@ -300,7 +300,7 @@ function nombre(n: number): string {
 	return texte;
 }
 
-/** Ligne `placer:` d'un bloc (droite graduée ou repère) */
+/** Ligne `placer:` d’un bloc (droite graduée, repère, opération à placer) */
 const PLACER_LINE = /^\s*placer\s*:/i;
 /** Ligne `points:` d'un repère */
 const POINTS_LINE = /^\s*points\s*:/i;
@@ -1096,7 +1096,11 @@ function operationsAPoser(modele: string, texte: string, corrige: boolean) {
 		if (spec === null || errors.length > 0) return errors.map((e) => e.message).join(' ; ');
 		const cases = operationCaseCount(spec);
 		const lignes = corrige
-			? [...corps.filter((ligne) => !CASES_LINE.test(ligne)), 'cases: aucune']
+			? [
+					// `placer:` (outil 119) est refusé avec `cases: aucune` : nombres bien posés
+					...corps.filter((ligne) => !CASES_LINE.test(ligne) && !PLACER_LINE.test(ligne)),
+					'cases: aucune'
+				]
 			: corps;
 		return { cases, lignes: enBloc('operation', lignes) };
 	});

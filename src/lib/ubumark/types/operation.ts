@@ -14,6 +14,7 @@
  *
  * `cases: aucune` : opération résolue ; `cases: termes` : les nombres seuls,
  * éventuellement mal posés exprès (`alignement: gauche | droite`, QCM).
+ * `placer: oui` (outil 119) : l'élève place lui-même les nombres, puis calcule.
  *
  * Le nœud porte les termes lus et les réglages ; le calcul (résultat,
  * retenues) et la grille sont faits par `utils/operation-scene.ts` (division :
@@ -50,6 +51,10 @@ export const OPERATION_MAX_DIVISION = { dividend: 6, divisor: 2, quotientDecimal
 
 /** Message à l'élève (et dans le PDF) pour un bloc en erreur */
 export const OPERATION_UNAVAILABLE = 'Opération indisponible';
+
+/** Outil 119 : message d'une ligne mal placée (écran et juge) */
+export const OPERATION_MISPLACED =
+	'Ce nombre est mal placé : unités sous unités, virgule sous virgule.';
 
 /** Nom accessible de la grille : il ne dit JAMAIS le résultat */
 export const OPERATION_ARIA_LABEL = 'Opération posée en colonnes';
@@ -103,6 +108,12 @@ export interface OperationSpec {
 	 * ignorée. Absent : bien posée (unités sous unités, virgule sous virgule).
 	 */
 	alignment?: OperationAlignment;
+	/**
+	 * Outil 119 (addition, soustraction, `cases: résultat`) : chaque nombre arrive mal
+	 * calé, l'élève décale chaque ligne d'une colonne (◀ ▶) puis calcule ; la virgule du
+	 * résultat n'est pas dessinée (il la pose). Absent : la grille arrive bien posée.
+	 */
+	placer?: true;
 	/** Cases de retenue (à remplir) ou retenues écrites (résolue) */
 	carries: boolean;
 	/** Soustraction seulement ; `compensation` pour une addition (sans effet) */

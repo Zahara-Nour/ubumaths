@@ -3080,7 +3080,8 @@ cases: aucune
 `calcul:` (obligatoire) : 2 ou 3 termes pour `+`, 2 pour `−` (`-` et `–` acceptés), le premier le
 plus grand, 2 facteurs pour `×` (`x` et `*` acceptés) ; virgule ou point, espaces de milliers
 acceptés ; 10 chiffres au plus avant la virgule, 3 après ; 2 termes pour `÷` (`:` et `/` acceptés,
-voir **Division**). Facultatives : `cases: résultat | aucune` (défaut
+voir **Division**). Facultatives : `placer: oui` (l'élève place les nombres, voir **Nombres à
+placer**), `cases: résultat | aucune` (défaut
 `résultat` : cases du résultat à remplir ; `aucune` : opération résolue ; `termes` : les nombres
 posés seuls, sans résultat ni retenues ni case, addition et soustraction seulement), `retenues: oui | non`
 (cases de retenue, ou retenues écrites), `méthode: compensation | cassage` (soustraction seulement ;
@@ -3101,6 +3102,31 @@ retenue finale). Virgules alignées ; carreaux vides à droite des décimaux plu
 zéro ajouté. Scène partagée `utils/operation-scene.ts` ; écran en grille HTML (carreaux de cahier),
 PDF en `table` Typst native (sans les cases de retenue : l'élève écrit sur papier libre). Aucune
 valeur attendue dans le DOM d'une case à remplir.
+
+**Nombres à placer** (`placer: oui | non`, outil 119, journal
+[outil-operation-placer](../wip/outil-operation-placer-progress.md)) : addition et soustraction à
+remplir seulement (refusé avec `cases: aucune` ou `termes`, avec `alignement:`, sur une
+multiplication ou une division). La grille est celle de l'opération à remplir (colonne de la
+retenue finale comprise), mais chaque nombre arrive **collé à gauche** : il commence à la colonne
+du nombre qui a le plus de chiffres avant la virgule (`87` sous le `12` de `1 245`) ; des nombres
+déjà bien placés ainsi arrivent **collés à droite** ; des nombres de même forme (autant de chiffres
+avant et après la virgule, `45 + 37`) arrivent bien placés, le bloc laisse passer
+(`operationPlacement`, `placedTermRow`). Chaque ligne a ses boutons ◀ ▶ (flèches ← → sur un
+bouton), grisés par `aria-disabled` au bord de la grille (un bouton `disabled` perdrait le focus).
+La virgule du résultat n'est pas dessinée : l'élève la pose comme pour une multiplication ; noms
+accessibles neutres (« case 3 en partant de la droite »). **Valeur de la case** : le résultat seul
+quand tous les nombres sont bien placés (juge ordinaire), sinon suivi du décalage de chaque ligne
+par rapport à sa bonne place (`1332@0;-2`, `placedAnswer`) ; `''` quand rien n'est saisi et que les
+nombres sont à leur place de départ. Le validateur juge fausse toute valeur d'opération qui porte
+un `@` (`placementVerdict`, `@` illisible compris), sans remarque : la grille dit « Ce nombre est mal
+placé : unités sous unités, virgule sous virgule. » et le corrigé montre le résultat et « (nombre
+mal placé) », jamais les décalages. Une valeur au `@` illisible remet les lignes à leur place de
+départ. Lecteur d'écran : après un décalage, « 87 : dernier chiffre en case 2 en partant de la
+droite » (neutre). Correction à l'écran : lignes mal placées surlignées, le message, opération
+résolue à côté. Retour sur la question : lignes remises où l'élève les avait laissées. Sans case
+(aperçu, flash) : les nombres à leur place de départ, sans boutons. PDF : « Pose et calcule :
+1 245 + 87 » au-dessus d'un quadrillage vide de la même taille. Fiche d'automatismes : corrigé
+sans la ligne `placer:` (`cases: aucune`).
 
 **Multiplication** : le facteur qui a le plus de chiffres (virgule ôtée) est posé en haut, égalité →
 ordre écrit (6 chiffres au plus en haut, 3 en bas). Facteurs alignés à droite sur leur dernier

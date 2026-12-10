@@ -23,6 +23,11 @@
 	  jugés ; noms accessibles neutres (« chiffre des unités » dirait où est la
 	  virgule) ; correction : virgule absente ou mal placée surlignée.
 	- Flèches ↑/↓ : d'une rangée de cases à l'autre.
+	- Nombres à placer (`placer: oui`, outil 119) : chaque ligne de termes a ses
+	  boutons ◀ ▶ (ou les flèches ← → sur un bouton) qui la décalent d'une colonne ;
+	  la valeur porte les décalages (`placedAnswer`) ; virgule du résultat posée par
+	  l'élève (décimaux), noms accessibles neutres comme la multiplication ;
+	  correction : lignes mal placées surlignées, avec le message.
 
 	@module components/markdown/nodes/Operation
 -->
@@ -30,14 +35,24 @@
 	import { untrack } from 'svelte';
 	import {
 		OPERATION_ARIA_LABEL,
+		OPERATION_MISPLACED,
 		OPERATION_UNAVAILABLE,
-		type OperationNode
+		type OperationNode,
+		type OperationTerm
 	} from '#lib/ubumark/types/operation.ts';
-	import { buildOperationScene, type OperationMark } from '#lib/ubumark/utils/operation-scene.ts';
+	import {
+		buildOperationScene,
+		operationPlacement,
+		placedTermRow,
+		type OperationMark
+	} from '#lib/ubumark/utils/operation-scene.ts';
 	import {
 		commaFromAnswer,
 		digitsFromAnswer,
+		misplacedLines,
+		placedAnswer,
 		readOperationAnswer,
+		readPlacedAnswer,
 		wrongComma,
 		wrongResultDigits
 	} from '#lib/ubumark/utils/operation-answer.ts';
@@ -112,14 +127,44 @@
 
 	let multiplication = $derived(node.spec?.operator === '×');
 
+	/** Outil 119 : nombres à placer par l'élève (opération à remplir seulement) */
+	let placing = $derived(node.spec?.placer === true && node.spec.cells === 'résultat');
+	let placement = $derived(
+		placing && node.spec && scene ? operationPlacement(node.spec, scene) : null
+	);
+	/** L'élève pose la virgule du résultat : multiplication, nombres décimaux à placer (Q2) */
+	let posesComma = $derived(multiplication || (placing && (scene?.decimals ?? 0) > 0));
+	/** Noms accessibles sans « unités » ni « dizaines » : ils diraient où est la virgule, ou où placer */
+	let neutralLabels = $derived(multiplication || placing);
+
+	/** Le résultat saisi, sans les décalages d'une opération à placer */
+	const resultOf = (value: string) => (placing ? readPlacedAnswer(value).result : value);
+
+	/** Places de départ des lignes : celles de la réponse déjà saisie, sinon la place de départ */
+	function initialFirsts(): number[] {
+		if (!placement) return [];
+		const { start, correct, min, max } = placement;
+		const value = answer?.value ?? '';
+		if (value === '') return [...start];
+		// Sans `@` : bien placés ; `@` illisible (valeur ancienne ou forgée) : place de départ
+		const { shifts } = readPlacedAnswer(value);
+		if (!value.includes('@')) return [...correct];
+		if (shifts === null || shifts.length !== correct.length) return [...start];
+		return correct.map((c, r) => Math.min(max[r], Math.max(min[r], c + shifts[r])));
+	}
+
 	// Saisie : chiffres du résultat (de gauche à droite) et petites cases d'aide
 	let digits = $state<string[]>(
-		untrack(() => (scene && answer ? digitsFromAnswer(scene, answer.value) : []))
+		untrack(() => (scene && answer ? digitsFromAnswer(scene, resultOf(answer.value)) : []))
 	);
-	/** Multiplication : case suivie de la virgule posée par l'élève, null sans virgule */
+	/** Multiplication, décimaux à placer : case suivie de la virgule posée par l'élève, null sans virgule */
 	let comma = $state<number | null>(
-		untrack(() => (scene && answer && multiplication ? commaFromAnswer(scene, answer.value) : null))
+		untrack(() =>
+			scene && answer && posesComma ? commaFromAnswer(scene, resultOf(answer.value)) : null
+		)
 	);
+	/** Outil 119 : colonne du premier chiffre de chaque ligne de termes */
+	let firsts = $state<number[]>(untrack(initialFirsts));
 	/** Retenues, nouvelles valeurs (cassage), 1 de la compensation : par colonne, jamais gardées */
 	let helpers = $state<Record<number, string>>({});
 	/** Multiplication : retenues de l'addition des produits partiels, par colonne */
@@ -132,13 +177,26 @@
 	let interactive = $derived(
 		answer !== undefined && scene !== null && node.spec?.cells === 'résultat'
 	);
-	/** La virgule lue : celle de l'élève (multiplication), sinon celle de la grille */
-	let readComma = $derived(multiplication ? comma : undefined);
+	/** La virgule lue : celle de l'élève (multiplication, décimaux à placer), sinon celle de la grille */
+	let readComma = $derived(posesComma ? comma : undefined);
 	let corrected = $derived(interactive && answer?.isCorrect === false && scene !== null);
 	let wrong = $derived(corrected && scene ? wrongResultDigits(scene, digits, readComma) : []);
-	let commaMistake = $derived(
-		corrected && scene && multiplication ? wrongComma(scene, comma) : null
+	let commaMistake = $derived(corrected && scene && posesComma ? wrongComma(scene, comma) : null);
+	/** Outil 119 : lignes de termes posées là où l'élève les a mises (sans l'élève : place de départ) */
+	let termRows = $derived(
+		scene && placement && node.spec
+			? node.spec.terms.map((t, r) =>
+					placedTermRow(
+						t,
+						(interactive ? firsts[r] : undefined) ?? placement.start[r],
+						scene.columns
+					)
+				)
+			: (scene?.terms ?? [])
 	);
+	/** Boutons ◀ ▶ : deux colonnes de plus, à droite de la grille */
+	let moving = $derived(interactive && placement !== null);
+	let misplaced = $derived(corrected && placing && answer ? misplacedLines(answer.value) : []);
 	/** Case suivie de la virgule attendue (surlignée quand l'élève l'a oubliée) */
 	let expectedComma = $derived(scene ? scene.columns - scene.decimals - 1 : -1);
 	let compensation = $derived(node.spec?.operator === '-' && node.spec.method === 'compensation');
@@ -173,6 +231,10 @@
 	}
 
 	function helperLabel(c: number, row: number): string {
+		if (placing) {
+			const kind = node.spec?.operator === '-' && !compensation ? 'Nouvelle valeur' : 'Retenue';
+			return `${kind}, ${fromRight(c)}`;
+		}
 		if (multiplication) {
 			const kind = row === ROW_PARTIAL_CARRIES ? 'Retenue de l’addition' : 'Retenue';
 			return `${kind}, ${fromRight(c)}`;
@@ -182,7 +244,7 @@
 	}
 
 	function resultLabel(c: number): string {
-		if (!multiplication) return `Chiffre des ${placeName(c)}`;
+		if (!neutralLabels) return `Chiffre des ${placeName(c)}`;
 		const after = comma === c ? ', virgule à sa droite' : '';
 		return `Résultat, case ${(scene?.columns ?? 0) - c} sur ${scene?.columns ?? 0} en partant de la droite${after}`;
 	}
@@ -190,7 +252,40 @@
 	function emit() {
 		if (!scene || !answer) return;
 		const options = answer.minDigits === undefined ? {} : { minDigits: answer.minDigits };
-		answer.onChange(readOperationAnswer(scene, digits, options, readComma));
+		const result = readOperationAnswer(scene, digits, options, readComma);
+		if (!placement) {
+			answer.onChange(result);
+			return;
+		}
+		const shifts = firsts.map((first, r) => first - placement.correct[r]);
+		const atStart = firsts.every((first, r) => first === placement.start[r]);
+		answer.onChange(placedAnswer(result, shifts, atStart));
+	}
+
+	/** Un nombre écrit comme dans l'énoncé (nom des boutons ◀ ▶) */
+	const termText = (t: OperationTerm) =>
+		t.decimal === '' ? t.integer : `${t.integer},${t.decimal}`;
+
+	/** Outil 119 : annonce au lecteur d'écran, après un décalage (neutre : ne dit pas la bonne place) */
+	let placeStatus = $state('');
+
+	/** Outil 119 : décaler la ligne `r` d'une colonne, sans sortir de la grille */
+	function shift(r: number, step: -1 | 1) {
+		if (!placement || !scene || !node.spec || answer?.disabled) return;
+		const next = firsts[r] + step;
+		if (next < placement.min[r] || next > placement.max[r]) return;
+		firsts[r] = next;
+		const term = node.spec.terms[r];
+		const lastColumn = next + term.integer.length + term.decimal.length - 1;
+		placeStatus = `${termText(term)} : dernier chiffre en case ${scene.columns - lastColumn} en partant de la droite`;
+		emit();
+	}
+
+	/** Flèches ← → sur un bouton de la ligne : la décaler aussi */
+	function onShiftKeydown(event: KeyboardEvent, r: number) {
+		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+		event.preventDefault();
+		shift(r, event.key === 'ArrowLeft' ? -1 : 1);
 	}
 
 	/** La case de la rangée `row`, colonne `c` (null : pas de case là) */
@@ -262,7 +357,7 @@
 	) {
 		const typed = event.currentTarget.value;
 		const data = event instanceof InputEvent ? (event.data ?? '') : '';
-		if (row === resultRow && multiplication && /^[,.]$/.test(data || typed.replace(/\d/g, ''))) {
+		if (row === resultRow && posesComma && /^[,.]$/.test(data || typed.replace(/\d/g, ''))) {
 			comma = comma === c ? null : c;
 			event.currentTarget.value = readCell(row, c);
 			emit();
@@ -372,7 +467,7 @@
 				class:operation-grille-saisie={interactive}
 				role="group"
 				aria-label={OPERATION_ARIA_LABEL}
-				style:--operation-colonnes={scene.columns + 1}
+				style:--operation-colonnes={scene.columns + 1 + (moving ? 2 : 0)}
 			>
 				<!-- Au-dessus : retenues (addition), nouvelles valeurs (cassage) ; à remplir : petites cases.
 					 Compensation : rien au-dessus, les 1 s'écrivent contre les chiffres ; termes seuls : rien à retenir -->
@@ -389,15 +484,20 @@
 							{/if}
 						</span>
 					{/each}
+					{#if moving}<span></span><span></span>{/if}
 				{/if}
 
-				{#each scene.terms as row, r (r)}
-					{@const last = r === scene.terms.length - 1}
+				{#each termRows as row, r (r)}
+					{@const last = r === termRows.length - 1}
 					<span class="operation-carreau operation-signe" class:operation-trait={last}
 						>{last ? SIGN[scene.operator] : ''}</span
 					>
 					{#each row as cell, c (c)}
-						<span class="operation-carreau" class:operation-trait={last}>
+						<span
+							class="operation-carreau"
+							class:operation-trait={last}
+							class:operation-ligne-faux={misplaced[r] === true}
+						>
 							{#if interactive && compensation}
 								<!-- Le 1 du haut : sa case contre le chiffre, comme au cahier (pas au-dessus) -->
 								{#if r === 0 && helperBeforeTop(c)}
@@ -416,6 +516,33 @@
 							{#if cell.comma}<span class="operation-virgule">,</span>{/if}
 						</span>
 					{/each}
+					{#if moving && placement && node.spec}
+						{@const term = termText(node.spec.terms[r])}
+						<span class="operation-bouton-cellule">
+							<button
+								type="button"
+								class="operation-decaler"
+								data-operation-decaler="gauche"
+								data-ligne={r}
+								aria-label="Décaler {term} d’une colonne vers la gauche"
+								aria-disabled={answer?.disabled || firsts[r] <= placement.min[r]}
+								onclick={() => shift(r, -1)}
+								onkeydown={(e) => onShiftKeydown(e, r)}>◀</button
+							>
+						</span>
+						<span class="operation-bouton-cellule">
+							<button
+								type="button"
+								class="operation-decaler"
+								data-operation-decaler="droite"
+								data-ligne={r}
+								aria-label="Décaler {term} d’une colonne vers la droite"
+								aria-disabled={answer?.disabled || firsts[r] >= placement.max[r]}
+								onclick={() => shift(r, 1)}
+								onkeydown={(e) => onShiftKeydown(e, r)}>▶</button
+							>
+						</span>
+					{/if}
 				{/each}
 
 				<!-- Multiplication : retenues de l'addition, puis les produits partiels (aide, jamais jugés) -->
@@ -477,7 +604,7 @@
 								class:operation-juste={answer?.isCorrect === true}
 								class:operation-faux={wrong[c] === true}
 								type="text"
-								inputmode={multiplication ? 'decimal' : 'numeric'}
+								inputmode={posesComma ? 'decimal' : 'numeric'}
 								enterkeyhint="done"
 								autocomplete="off"
 								spellcheck="false"
@@ -498,7 +625,7 @@
 						{:else}
 							{cell.digit}
 						{/if}
-						{#if interactive && multiplication}
+						{#if interactive && posesComma}
 							<!-- Virgule posée par l'élève ; à la correction, absente ou mal placée surlignée -->
 							{#if comma === c}
 								<span
@@ -511,7 +638,14 @@
 						{:else if cell.comma}<span class="operation-virgule">,</span>{/if}
 					</span>
 				{/each}
+				{#if moving}<span></span><span></span>{/if}
 			</div>
+			{#if moving}
+				<p class="sr-only" role="status">{placeStatus}</p>
+			{/if}
+			{#if misplaced.some(Boolean)}
+				<p class="operation-message-faux mt-2 text-sm">{OPERATION_MISPLACED}</p>
+			{/if}
 			{#if interactive && answer?.isCorrect != null}
 				<p class="sr-only" role="status">
 					{answer.isCorrect ? 'réponse juste' : 'réponse fausse'}
@@ -706,6 +840,45 @@
 	.operation-faux {
 		border-color: var(--color-destructive);
 		background: color-mix(in oklab, var(--color-destructive) 12%, transparent);
+	}
+
+	/* Outil 119 : boutons ◀ ▶ d'une ligne, hors des carreaux */
+	.operation-bouton-cellule {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 1;
+	}
+
+	.operation-decaler {
+		width: 85%;
+		height: 85%;
+		border: 1px solid var(--color-border);
+		border-radius: 4px;
+		color: var(--color-foreground);
+		background: var(--color-muted);
+		font-size: 0.8em;
+		cursor: pointer;
+	}
+
+	.operation-decaler:focus-visible {
+		outline: 2px solid var(--color-ring);
+		outline-offset: 1px;
+	}
+
+	/* Grisé par aria-disabled, jamais disabled : un bouton désactivé perdrait le focus au bord */
+	.operation-decaler[aria-disabled='true'] {
+		cursor: not-allowed;
+		opacity: 0.4;
+	}
+
+	/* Correction : ligne mal placée */
+	.operation-ligne-faux {
+		background: color-mix(in oklab, var(--color-destructive) 12%, transparent);
+	}
+
+	.operation-message-faux {
+		color: var(--color-destructive);
 	}
 
 	.operation-correction {

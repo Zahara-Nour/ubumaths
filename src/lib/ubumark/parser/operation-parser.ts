@@ -6,6 +6,7 @@
  * calcul: 245 + 437
  * cases: résultat | aucune | termes
  * alignement: gauche | droite      (avec cases: termes seulement)
+ * placer: oui | non                (outil 119 : l'élève place les nombres, + et − seulement)
  * retenues: oui | non
  * méthode: compensation | cassage
  * étapes: soustractions | restes
@@ -98,11 +99,20 @@ const BLOCK_KEYS = [
 	'etapes',
 	'quotient',
 	'alignement',
+	'placer',
 	'case'
 ] as const;
 
 type Key =
-	'calcul' | 'cases' | 'retenues' | 'méthode' | 'étapes' | 'quotient' | 'alignement' | 'case';
+	| 'calcul'
+	| 'cases'
+	| 'retenues'
+	| 'méthode'
+	| 'étapes'
+	| 'quotient'
+	| 'alignement'
+	| 'placer'
+	| 'case';
 
 /** Clés de l'auteur ; `case:` est posée par le générateur de questions, jamais écrite */
 const KEY_NAMES: Key[] = [
@@ -112,7 +122,8 @@ const KEY_NAMES: Key[] = [
 	'méthode',
 	'étapes',
 	'quotient',
-	'alignement'
+	'alignement',
+	'placer'
 ];
 
 /** `case: N` : numéro de la case de la question (0, 1, 2…) */
@@ -301,6 +312,7 @@ export function parseOperationContent(source: string): OperationNode {
 	let steps: OperationSteps = 'soustractions';
 	let quotient: OperationQuotient | null = null;
 	let alignment: OperationAlignment | null = null;
+	let placer = false;
 	let caseIndex: number | undefined;
 	const seen = new Map<Key, number>();
 
@@ -348,6 +360,9 @@ export function parseOperationContent(source: string): OperationNode {
 					break;
 				case 'alignement':
 					alignment = oneOf(value, OPERATION_ALIGNMENTS, 'alignement');
+					break;
+				case 'placer':
+					placer = oneOf(value, ['oui', 'non'] as const, 'placer') === 'oui';
 					break;
 				case 'case':
 					if (!CASE_INDEX_REGEX.test(value)) {
@@ -401,6 +416,21 @@ export function parseOperationContent(source: string): OperationNode {
 		);
 	}
 
+	// Outil 119 : l'élève place les nombres d'une addition ou d'une soustraction à calculer
+	if (placer as boolean) {
+		const line = seen.get('placer')!;
+		if (read?.operator === '×' || read?.operator === '÷') {
+			fail(line, 'placer: seulement pour une addition ou une soustraction');
+		} else if ((cells as OperationCells) !== 'résultat') {
+			fail(line, 'placer: seulement avec des cases à remplir (cases: résultat)');
+		} else if (chosenAlignment !== null) {
+			fail(
+				line,
+				'placer: et alignement: ne vont pas ensemble (l’élève place lui-même les nombres)'
+			);
+		}
+	}
+
 	if (errors.length > 0 || read === null) {
 		return { type: 'operation', source, spec: null, errors };
 	}
@@ -416,7 +446,8 @@ export function parseOperationContent(source: string): OperationNode {
 		method,
 		steps,
 		quotient: read.operator === '÷' ? chosen : 'entier',
-		...(chosenAlignment !== null && { alignment: chosenAlignment })
+		...(chosenAlignment !== null && { alignment: chosenAlignment }),
+		...((placer as boolean) && { placer: true as const })
 	};
 	if (read.operator === '÷') {
 		const line = seen.get('quotient') ?? seen.get('calcul')!;
