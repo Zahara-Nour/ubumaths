@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3825._
+_Mis à jour le 2026-12-10, PR B (gestes) en cours._
 
-- **État** : lot 2 validé (§ 8, décisions en bas). PR A (affichage, § 9) mergée : #3825. #3822 et #3825 sur `main`, pas encore en prod (attendent un `deploy:prod` demandé par David).
-- **Prochaine action** : PR B (4 gestes, § 8) dans un worktree neuf `ubumaths-wt-constructions-bibliotheque-gestes`, puis PR C (13 pages + reprise du carré, du rectangle et des pages à « arc de 1° »).
+- **État** : PR A mergée (#3825). PR B (4 gestes, § 10) ouverte depuis `feat/constructions-gestes`. Rien du lot 2 en prod (attend un `deploy:prod` demandé par David).
+- **Prochaine action** : merger la PR B quand la CI est verte, puis PR C (13 pages + reprise du carré, du rectangle et des pages à « arc de 1° », liste comptée avant de coder).
 - **En attente de David** : rien.
 - **Pièges en cours** : la toile se remonte quand le ratio change (GeometryCanvas lit son échelle au montage) ; le navigateur des tests est étroit → toile réduite dans les tests du lecteur (mesurer en unités, pas en pixels). Retoucher un script déjà en prod = NOUVELLE migration.
-- **Worktree / branche** : aucun (celui de la PR A retiré au merge).
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-gestes`, `feat/constructions-gestes`.
 
 ## 1. Origine
 
@@ -359,3 +359,16 @@ Code écrit par l'agent `geometry-expert`, relu et vu à l'écran par la session
 - **Vu à l'écran** (Chromium 1440 px, `/constructions/essais`, prof local, étape par étape) : G1 vers la
   droite et vers la gauche, G2, G3, G4 à 50° et à −120° ; positions lues sur les graduations justes ;
   0 erreur de console.
+
+### Revue `code-reviewer` (Opus, 2026-12-10)
+
+- **Arc à l'envers** (corrigé) : `arc(O, rayon=3, debut=80, fin=20)` animait 60° au lieu des 300° tracés ;
+  balayage ramené dans [0, 2π) comme `buildArcSVGPath`.
+- **Rayon négatif** (corrigé) : `cercle(O, rayon=-3) @mesure` passait (« graduation -3 cm ») ; erreur claire.
+- **Angle de ±360°** (corrigé) : le message proposait `angle=0`, lui-même refusé ; message à part.
+- **« confondues »** (corrigé) : noms de repli au masculin en G3.
+- **Test du curseur** (corrigé) : il bouge maintenant le curseur (30° → 120°).
+- **Gardé** : un angle donné par un curseur se sérialise avec un nom interne (`angle=_el1`), défaut
+  déjà présent pour `rotation` ; hors de ce chantier.
+- 3 tests ajoutés, rouges sans le correctif (3 sur 3). Zone verte : 2 661 tests ; `check:incremental` 0 erreur ;
+  `types:cliquet` tenu.
