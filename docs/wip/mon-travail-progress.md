@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 1 en cours (agent)._
+_Mis à jour le 2026-12-10, PR 1 ouverte._
 
-- **État** : phase 0 close, [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md) écrit, découpage en 4 PR validé, **comportements de la PR 1 validés** (§ 5), accès de la PR 1 validés. Aucun code.
-- **Prochaine action** : PR 1 en cours dans le worktree (plan technique § 5, « PR 1 — plan technique ») ; relire le travail de l'agent, revues, PR.
-- **En attente de David** : rien.
+- **État** : PR 1 codée, revues faites (`code-reviewer`, `security-auditor` : aucun bloquant, corrections faites), vue à l'écran en local (Mon travail, coche, compte « 1 / 6 »), PR ouverte.
+- **Prochaine action** : CI verte → merge (`pnpm pr:merger`) → `db:migrate` (migration `20261210150845`, additive ; 4 conditions remplies) ; puis PR 2 (une ligne qui cite un contenu donne l'accès et suit le « fait »), phase 0 d'abord.
+- **En attente de David** : ligne SANS échéance : A 14 jours après sa séance (appliqué, `NO_DEADLINE_KEEP_DAYS`, provisoire), B jusqu'à la séance suivante, C tant qu'elle n'est pas cochée.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
 - **Worktree / branche** : `ubumaths-wt-mon-travail` / `feat/mon-travail-cahier`.
 - **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
@@ -111,3 +111,9 @@ Erreurs :
 - Compte du prof : fonction `SECURITY DEFINER` gardée par `is_teacher_or_admin()`, rend par ligne d'une séance le nombre de coches et le nombre d'élèves actifs.
 - « Mon travail » : nouvelle source `homework` ; en retard 7 jours ; fait 7 jours ; texte via `homeworkForReader` + masque des sujets cachés.
 - Coche : point d'API avec Zod (UUID), `.select()` vérifié (RLS silencieuse).
+
+### PR 1 — fait (2026-12-10)
+
+- Migration `20261210150845_mon_travail_coches_cahier.sql` : table `journal_homework_completions` ; `set_journal_entry_homework` garde les id ; `get_my_journal_homework` (DEFINER, seul chemin vers les travaux des séances non publiées, sujets cachés retirés en SQL) ; `student_can_check_journal_homework` ; `get_journal_homework_completion_counts` (prof, nombres seuls ; dénominateur = élèves actifs arrivés au plus tard à l'échéance). **Lecture directe de `journal_entry_homework` inchangée** (séances publiées) : choix de sécurité pour ne pas exposer le texte brut des brouillons.
+- Choix pris dans le code : échéance comptée jusqu'à la fin du jour (UTC, comme le reste du cahier : entre 0 h et 1 h/2 h à Paris, une ligne de la veille n'est pas encore « en retard ») ; élève arrivé après la séance ne voit pas une ligne sans échéance de cette séance ; la carte de « Mon travail » n'est pas un lien ; l'accueil montre aussi les lignes sans échéance du cahier (après les urgentes).
+- Défaut ancien signalé par l'audit, non corrigé : un libellé de référence contenant `]` échappe au masque des sujets cachés (`strip_worksheet_references`, `20261209000829`).
