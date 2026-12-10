@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, lot 4 en cours (avant PR)._
+_Mis à jour le 2026-12-10, lot 4 avant PR (revues faites)._
 
-- **État** : lots 1 à 3 en prod (65 pages). Lot 4 (21 pages, § 14, § 15) écrit dans `classiques-lot4.ts`, migrations `…152524` (arrivée) et `…152540` (publication) ; tests verts.
-- **Prochaine action** : vérification à l'écran, revue `code-reviewer` (Opus), PR, merge, `db:migrate`.
+- **État** : lot 4 (21 pages, § 14, § 15) commité sur la branche ; tests verts, vu à l'écran (21/21, 1440 et 390 px) ; `security-auditor` sans finding ; `code-reviewer` : aucun bloquant, corrections demandées à `geometry-expert` (§ 15 : Euler et neuf points en 5e, tests des arcs, groupe d'Euclide, « pavage », Fermat < 120°, codages) — **peut-être pas finies si la session a été coupée : `git status` du worktree**.
+- **Prochaine action** : vérifier les corrections (tests, `check:incremental`, migration d'arrivée régénérée par `migration-contenu.ts lot4`), revoir à l'écran les pages retouchées (base locale : l'arrivée ne réécrit pas un script déjà inséré → mettre à jour les lignes locales), commit, PR, `pr:merger`, `migration list --linked`, `db:migrate`, vérifier en prod.
 - **En attente de David** : rien.
-- **Pièges en cours** : L185 (`perpendiculaire @equerre` sur une demi-droite d'origine A), L186 (`@vitesse` sans effet sur les arcs) ; rosaces en traits seuls.
+- **Pièges en cours** : L185, L186 ; rosaces en traits seuls ; serveur de dev du worktree sur le port 5176 (l'arrêter par le port).
 - **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot4`, `feat/constructions-lot4-art`.
 
 ## 1. Origine
@@ -583,7 +583,18 @@ Worktree `ubumaths-wt-constructions-bibliotheque-lot4`, branche `feat/constructi
 Scripts écrits par `geometry-expert`.
 
 - **21 pages** dans `classiques-lot4.ts` : rosace (6e, rang 126) ; ogive, trilobe, Reuleaux,
-  entrelacs (5e, 251 à 257) ; 16 hors programme, niveau `null`, rangs 500 à 575.
+  entrelacs, droite d'Euler, cercle des neuf points (5e, 251 à 259) ; 14 hors programme, niveau
+  `null`, rangs 500 à 575.
+- **Erreur de phase 0 corrigée** (vue par la revue) : `cycle-4/5-espace.md:113` cite « Droite
+  d'Euler, cercle des neufs points » aux prolongements de 5e, comme l'ogive et Reuleaux. David
+  (2026-12-10) : **les deux en 5e** ; Ptolémée reste hors programme (le pentagone du programme est
+  la page du lot 3).
+- **Revue `code-reviewer` (Opus)** : maths justes page par page, aucun bloquant. Corrigés : tests
+  qui ne lisaient pas les arcs `arc(X, rayon=…, debut=…, fin=…)` ; groupe d'Euclide I.2 (pas
+  « compas seul » : la règle sert) ; « pavage » retiré de l'entrelacs (rosaces tangentes = trous) ;
+  condition des angles < 120° pour le minimum de Fermat ; codages d'angles droits (Théodore,
+  tangentes) ; codage des trois angles de 120° de Fermat (1, 2, 3 arcs → le même).
+- **`security-auditor`** : aucun finding ; les 21 ids absents de la prod (lu en lecture seule).
 - **Socle** : `grade` d'une construction classique devient `LibraryGrade | null` ; générateur
   `migration-contenu.ts lot4` (écrit `null`) ; tests : hors programme rangé après tous les niveaux.
 - **Migrations** : arrivée en brouillon `20261210152524` (générée) ; publication `20261210152540`

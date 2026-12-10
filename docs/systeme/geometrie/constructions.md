@@ -482,9 +482,9 @@ agrandissement, Thalès, √5) dans `classiques-lot3.ts` (`LOT_3_CONSTRUCTIONS`)
 (art, curiosités, constructions rares : rosaces, ogive, Reuleaux, entrelacs, spirales, nombre
 d'or, Dürer, Ptolémée, Euler, compas seul, arc capable, Apollonius, tangentes communes, Fermat)
 dans `classiques-lot4.ts` (`LOT_4_CONSTRUCTIONS`) ; `CLASSIC_CONSTRUCTIONS` = les quatre, rangées
-par rang (6e de 59 à 126, 5e de 130 à 257, 4e de 300 à 360, 3e de 400 à 470, hors programme à
+par rang (6e de 59 à 126, 5e de 130 à 259, 4e de 300 à 360, 3e de 400 à 470, hors programme à
 partir de 500). Une construction hors programme a le niveau `null` : `/constructions` la range
-sous « Pour aller plus loin » (16 pages du lot 4).
+sous « Pour aller plus loin » (14 pages du lot 4).
 Un lot arrive en base par une **migration de contenu générée**, en **brouillon**, puis une
 migration écrite à la main le **publie** d'un coup (`20261209211248`, `20261210054757`,
 `20261210124536`, `20261210152540` ; décision de David, 2026-12-09 : pas de publication une à une dans l'éditeur).
