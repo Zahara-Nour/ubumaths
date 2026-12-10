@@ -3,10 +3,11 @@
  * curiosités et constructions rares.
  *
  * Chantier constructions-bibliotheque, lot 4 (journal § 14 : liste validée par
- * David le 2026-12-10). Cinq pages du programme (rosace à six pétales en 6e ;
- * ogive, rosace trilobée, triangle de Reuleaux et entrelacs en 5e,
- * `cycle-4/5-espace.md:63,115-116`), les seize autres hors programme : niveau
- * `null`, rangées sous « Pour aller plus loin », après le rang 470.
+ * David le 2026-12-10). Sept pages du programme : la rosace à six pétales en 6e ;
+ * ogive, rosace trilobée, triangle de Reuleaux, entrelacs, droite d’Euler et cercle
+ * des neuf points en 5e (`cycle-4/5-espace.md:63,113-116`, prolongements ; Euler et
+ * neuf points passés en 5e par David). Les quatorze autres hors programme : niveau
+ * `null`, rangées sous « Pour aller plus loin », à partir du rang 500.
  *
  * Mêmes conventions que `classiques.ts`, `classiques-lot2.ts` et `classiques-lot3.ts`.
  * Rosaces, Reuleaux et ogive en traits seuls : le moteur ne remplit pas une zone
@@ -151,8 +152,8 @@ droite(B, _b, trait="tirets")
 @pause(2000)
 `;
 
-const INTERLACE = `# Entrelacs : pavage de rosaces hexagonales
-@instruction("On veut paver le plan de rosaces à six pétales qui se touchent par la pointe de leurs pétales, avec le compas seul.")
+const INTERLACE = `# Entrelacs de rosaces hexagonales
+@instruction("On veut dessiner un motif de rosaces à six pétales qui se touchent par la pointe de leurs pétales, avec le compas seul.")
 @pause(1000)
 O = point(0, 0)
 A = point(1.5, 0)
@@ -221,7 +222,7 @@ _t5 = point(T, longueur=1.5, angle=300, visible=faux)
 arc(_t5, rayon=1.5, debut=60, fin=180)
 @vitesse(1)
 @pause(1000)
-@instruction("Les rosaces se touchent par la pointe de leurs pétales. En continuant à partir des autres pointes, on couvrirait tout le plan d’un pavage de rosaces.")
+@instruction("Les rosaces se touchent par la pointe de leurs pétales. En continuant à partir des autres pointes, on agrandit le motif autant qu’on veut.")
 @pause(2000)
 `;
 
@@ -276,9 +277,10 @@ _p2 = point(A, longueur=1, direction=_d) @mesure
 masque(p)
 segment(A, _p2)
 @pause(1000)
-@instruction("3. On trace l’hypoténuse : d’après le théorème de Pythagore, elle mesure √(1² + 1²) = √2 cm.")
+@instruction("3. Le triangle est rectangle en A : on code l’angle droit, puis on trace l’hypoténuse. D’après le théorème de Pythagore, elle mesure √(1² + 1²) = √2 cm.")
 segment(O, _p2, couleur="rouge")
 texte(_p2, "√2", dx=0.32, dy=0.32)
+angle(O, A, _p2, marque="carre")
 @pause(1000)
 @instruction("4. On recommence sur l’hypoténuse : perpendiculaire à l’équerre, 1 cm à la règle. La nouvelle hypoténuse mesure √(2 + 1) = √3 cm.")
 _z = homothetie(_p2, centre=O, rapport=2, visible=faux)
@@ -289,8 +291,9 @@ masque(q)
 segment(_p2, _p3)
 segment(O, _p3, couleur="rouge")
 texte(_p3, "√3", dx=0.08, dy=0.44)
+angle(O, _p2, _p3, marque="carre")
 @pause(1000)
-@instruction("5. On continue de la même façon : chaque triangle ajoute 1 sous la racine, jusqu’à √17.")
+@instruction("5. On continue de la même façon : chaque triangle ajoute 1 sous la racine, jusqu’à √17. Tous les triangles sont rectangles ; pour ne pas surcharger la figure, seuls les deux premiers angles droits sont codés.")
 @vitesse(5)
 _d = rotation(O, centre=_p3, angle=-90, visible=faux)
 _p4 = point(_p3, longueur=1, direction=_d)
@@ -952,12 +955,20 @@ segment(_o, N, trait="tirets")
 droite(G, M, couleur="bleu", epaisseur=2)
 droite(H, N, couleur="bleu", epaisseur=2)
 @pause(1000)
-@instruction("Chaque tangente est perpendiculaire aux deux rayons qui aboutissent à ses points de contact.")
+@instruction("Chaque tangente est perpendiculaire aux deux rayons qui aboutissent à ses points de contact : on code les angles droits.")
+angle(O, E, K, marque="carre")
+angle(_o, K, E, marque="carre")
+angle(O, F, L, marque="carre")
+angle(_o, L, F, marque="carre")
+angle(O, G, M, marque="carre")
+angle(_o, M, G, marque="carre")
+angle(O, H, N, marque="carre")
+angle(_o, N, H, marque="carre")
 @pause(2000)
 `;
 
 const FERMAT_NAPOLEON = `# Point de Fermat et triangle de Napoléon
-@instruction("On veut construire le point de Fermat F du triangle ABC, le point qui rend la somme FA + FB + FC la plus petite possible, puis le triangle de Napoléon.")
+@instruction("On veut construire le point de Fermat F du triangle ABC, puis le triangle de Napoléon. Quand les trois angles du triangle mesurent moins de 120°, comme ici, F est le point qui rend la somme FA + FB + FC la plus petite possible.")
 @pause(1000)
 A = point(-1.8, -1)
 B = point(1.8, -1)
@@ -1027,7 +1038,7 @@ export const LOT_4_CONSTRUCTIONS: ClassicConstruction[] = [
 		id: 'faa9449e-b5e8-48bb-8ef0-217e3d62d723',
 		title: 'Rosace trilobée',
 		description:
-			'Trois lobes centrés aux sommets d’un triangle équilatéral se touchent au milieu de ses côtés, et un cercle de même centre les entoure.',
+			'Trois lobes centrés aux sommets d’un triangle équilatéral se touchent au milieu de ses côtés ; un cercle centré au centre du triangle, point de concours de ses médianes, les entoure.',
 		grade: '5',
 		group: 'Art gothique',
 		rank: 253,
@@ -1045,13 +1056,33 @@ export const LOT_4_CONSTRUCTIONS: ClassicConstruction[] = [
 	},
 	{
 		id: 'd160231d-45d9-4791-a80c-43d567326482',
-		title: 'Entrelacs : pavage de rosaces hexagonales',
+		title: 'Entrelacs de rosaces hexagonales',
 		description:
-			'On reporte le rayon d’une rosace à six pétales pour trouver les centres de ses voisines : les rosaces se touchent par la pointe de leurs pétales et pavent le plan.',
+			'On reporte le rayon d’une rosace à six pétales pour trouver les centres de ses voisines : les rosaces du motif se touchent par la pointe de leurs pétales.',
 		grade: '5',
-		group: 'Pavage',
+		group: null,
 		rank: 257,
 		dsl: INTERLACE
+	},
+	{
+		id: '373eaac4-54bd-4d08-88af-db7ad6db66fe',
+		title: 'Droite d’Euler',
+		description:
+			'Le centre du cercle circonscrit, le centre de gravité et l’orthocentre d’un triangle sont alignés, et le centre de gravité est au tiers du segment qui joint les deux autres.',
+		grade: '5',
+		group: 'Euler',
+		rank: 258,
+		dsl: EULER_LINE
+	},
+	{
+		id: 'e1faacaa-dad0-4608-aba3-620ea1e1c186',
+		title: 'Cercle des neuf points',
+		description:
+			'Les milieux des côtés, les pieds des hauteurs et les milieux des segments qui joignent les sommets à l’orthocentre sont sur un même cercle.',
+		grade: '5',
+		group: 'Euler',
+		rank: 259,
+		dsl: NINE_POINT_CIRCLE
 	},
 	{
 		id: '2f123457-4069-45dc-a993-0ff16c8a8b54',
@@ -1139,7 +1170,7 @@ export const LOT_4_CONSTRUCTIONS: ClassicConstruction[] = [
 		description:
 			'La proposition 2 des Éléments d’Euclide : avec un triangle équilatéral et deux cercles, on reporte une longueur sans jamais transporter l’écartement du compas.',
 		grade: null,
-		group: 'Compas seul',
+		group: null,
 		rank: 540,
 		dsl: EUCLID_I2
 	},
@@ -1152,26 +1183,6 @@ export const LOT_4_CONSTRUCTIONS: ClassicConstruction[] = [
 		group: 'Compas seul',
 		rank: 545,
 		dsl: MIDPOINT_COMPASS_ONLY
-	},
-	{
-		id: '373eaac4-54bd-4d08-88af-db7ad6db66fe',
-		title: 'Droite d’Euler',
-		description:
-			'Le centre du cercle circonscrit, le centre de gravité et l’orthocentre d’un triangle sont alignés, et le centre de gravité est au tiers du segment qui joint les deux autres.',
-		grade: null,
-		group: 'Euler',
-		rank: 550,
-		dsl: EULER_LINE
-	},
-	{
-		id: 'e1faacaa-dad0-4608-aba3-620ea1e1c186',
-		title: 'Cercle des neuf points',
-		description:
-			'Les milieux des côtés, les pieds des hauteurs et les milieux des segments qui joignent les sommets à l’orthocentre sont sur un même cercle.',
-		grade: null,
-		group: 'Euler',
-		rank: 555,
-		dsl: NINE_POINT_CIRCLE
 	},
 	{
 		id: 'fa37a435-352b-451f-83d8-893a9ce1f5e9',

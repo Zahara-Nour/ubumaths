@@ -1,6 +1,7 @@
 /**
  * Lot 4 de la bibliothèque : chaque figure, jouée jusqu'au bout, est juste. On lit
- * les coordonnées des points nommés (et les arcs tracés par trois points) et on
+ * les coordonnées des points nommés et les arcs tracés (par trois points, ou par
+ * centre, rayon et angles), et on
  * vérifie la propriété que la construction annonce (√ construite, rapport doré,
  * largeur constante, droite d'Euler, cercle des neuf points, point de Fermat…),
  * indépendamment du script.
@@ -8,7 +9,8 @@
 import { describe, expect, it } from 'vitest';
 import { ConstructionExecutor } from '#lib/constructions-v2/core/executor.ts';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
-import { isArcByPoints } from '#lib/geometry-core/types/elements.ts';
+import { resolveScalarParam } from '#lib/geometry-core/graph/compute-position.ts';
+import { isArcByAngles, isArcByPoints } from '#lib/geometry-core/types/elements.ts';
 import { LOT_4_CONSTRUCTIONS } from '../classiques-lot4.ts';
 
 // ===== Types =====
@@ -27,9 +29,18 @@ interface Arc {
 	end: Pt;
 }
 
+/** Arc tracé par `arc(X, rayon=r, debut=…, fin=…)` : angles en radians, de `from` à `to`. */
+interface HardArc {
+	centre: Pt;
+	r: number;
+	from: number;
+	to: number;
+}
+
 interface Played {
 	p: Points;
 	arcs: Arc[];
+	hardArcs: HardArc[];
 }
 
 // ===== Constantes =====
@@ -57,9 +68,18 @@ function play(title: string): Played {
 	};
 	const byLabel = new Map<string, Pt>();
 	const arcs: Arc[] = [];
+	const hardArcs: HardArc[] = [];
 	for (const el of exec.figure.getAllElements()) {
 		if (isArcByPoints(el) && el.visible) {
 			arcs.push({ start: at(el.startId), centre: at(el.centerId), end: at(el.endId) });
+		}
+		if (isArcByAngles(el) && el.visible) {
+			hardArcs.push({
+				centre: at(el.centerId),
+				r: resolveScalarParam(el.radius),
+				from: resolveScalarParam(el.startAngle),
+				to: resolveScalarParam(el.endAngle)
+			});
 		}
 		const pos = exec.figure.getPosition(el.id);
 		if (!el.label || !pos) continue;
@@ -71,11 +91,39 @@ function play(title: string): Played {
 		if (!pt) throw new Error(`${title} : point ${label} absent`);
 		return pt;
 	};
-	return { p, arcs };
+	return { p, arcs, hardArcs };
 }
 
 function figure(title: string): Points {
 	return play(title).p;
+}
+
+/** Point de l'arc à l'angle `t` (radians). */
+function arcAt(arc: HardArc, t: number): Pt {
+	return { x: arc.centre.x + arc.r * Math.cos(t), y: arc.centre.y + arc.r * Math.sin(t) };
+}
+
+/** Le point q est sur l'arc tracé : à la distance r du centre, entre ses deux angles. */
+function onHardArc(arc: HardArc, q: Pt): boolean {
+	if (Math.abs(dist(arc.centre, q) - arc.r) > EPS) return false;
+	const a = Math.atan2(q.y - arc.centre.y, q.x - arc.centre.x);
+	return [a - 2 * Math.PI, a, a + 2 * Math.PI].some(
+		(b) => b >= arc.from - 1e-6 && b <= arc.to + 1e-6
+	);
+}
+
+/** Les arcs tracés centrés en c. */
+function hardArcsAt(arcs: HardArc[], c: Pt): HardArc[] {
+	return arcs.filter((a) => dist(a.centre, c) < EPS);
+}
+
+/** Un seul arc tracé centré en c ; ses extrémités sont, dans l'ordre, sur from et to (si donnés). */
+function expectHardArc(arcs: HardArc[], c: Pt, through: Pt[], what: string): HardArc {
+	const found = hardArcsAt(arcs, c);
+	expect(found, `${what} : un arc centré`).toHaveLength(1);
+	for (const q of through)
+		expect(onHardArc(found[0], q), `${what} : passe par le point`).toBe(true);
+	return found[0];
 }
 
 function dist(a: Pt, b: Pt): number {
@@ -168,15 +216,41 @@ function expectSmoothChain(arcs: Arc[], closed: boolean, what: string): void {
 
 describe('lot 4 : figures justes', () => {
 	it('rosace à six pétales : les pointes forment un hexagone régulier de côté OA', () => {
-		const p = figure('Rosace à six pétales');
-		const tips = ['A', 'B', 'C', 'D', 'E', 'F'].map(p);
+		const { p, hardArcs } = play('Rosace à six pétales');
+		const names = ['A', 'B', 'C', 'D', 'E', 'F'];
+		const tips = names.map(p);
 		expectRegular(tips, p('O'), 3, 'hexagone ABCDEF');
+		// Chaque arc tracé : centré sur une pointe, de rayon OA, passe par O, et ses deux
+		// extrémités tombent sur les pointes voisines (lues sur l'arc, pas sur le script).
+		expect(hardArcs).toHaveLength(6);
+		names.forEach((name, i) => {
+			const arc = expectHardArc(hardArcs, p(name), [p('O')], `arc de centre ${name}`);
+			expectClose(arc.r, dist(p('O'), p('A')), `rayon de l’arc ${name}`);
+			expectSame(arcAt(arc, arc.from), tips[(i + 1) % 6], `début de l’arc ${name}`);
+			expectSame(arcAt(arc, arc.to), tips[(i + 5) % 6], `fin de l’arc ${name}`);
+			// Extrémités sur le cercle de centre O : c'est le compas qui les trouve.
+			expectClose(dist(arcAt(arc, arc.from), p('O')), 3, `début de ${name} sur le cercle`);
+		});
 	});
 
 	it('ogive : AC = BC = AB, la clé C est sur l’axe de l’ouverture', () => {
-		const p = figure('Ogive (arc brisé équilatéral)');
-		expectClose(dist(p('A'), p('C')), dist(p('A'), p('B')), 'AC');
-		expectClose(dist(p('B'), p('C')), dist(p('A'), p('B')), 'BC');
+		const { p, hardArcs } = play('Ogive (arc brisé équilatéral)');
+		const [A, B, C] = [p('A'), p('B'), p('C')];
+		expect(hardArcs).toHaveLength(2);
+		const left = expectHardArc(hardArcs, A, [B], 'arc de centre A');
+		const right = expectHardArc(hardArcs, B, [A], 'arc de centre B');
+		expectClose(left.r, dist(A, B), 'rayon AB');
+		expectClose(right.r, dist(A, B), 'rayon AB');
+		expectSame(arcAt(left, left.from), B, 'l’arc de centre A part de B');
+		expectSame(arcAt(right, right.to), A, 'l’arc de centre B finit en A');
+		// Les deux arcs se rejoignent en un même point, la clé C.
+		const apex = arcAt(left, left.to);
+		expectSame(apex, arcAt(right, right.from), 'les arcs se rejoignent');
+		expectSame(apex, C, 'clé C');
+		// C sur l'axe de l'ouverture : la médiatrice de [AB], perpendiculaire à (AB) en son milieu.
+		expectClose(dot(sub(C, mid(A, B)), sub(B, A)), 0, 'C sur la médiatrice de [AB]');
+		expectClose(dist(A, C), dist(A, B), 'AC');
+		expectClose(dist(B, C), dist(A, B), 'BC');
 	});
 
 	it('rosace trilobée : trois lobes tangents deux à deux, cercle extérieur tangent aux trois', () => {
@@ -212,8 +286,21 @@ describe('lot 4 : figures justes', () => {
 	});
 
 	it('entrelacs : les rosaces voisines ont le même rayon et se touchent en A, C, E', () => {
-		const p = figure('Entrelacs : pavage de rosaces hexagonales');
+		const { p, hardArcs } = play('Entrelacs de rosaces hexagonales');
 		const r = dist(p('O'), p('A'));
+		// 6 arcs par rosace ; chacun passe par le centre de sa rosace et ses extrémités sont
+		// sur le cercle de cette rosace.
+		const centres = ['O', 'P', 'R', 'T'].map(p);
+		expect(hardArcs).toHaveLength(24);
+		for (const arc of hardArcs) {
+			expectClose(arc.r, r, 'rayon des arcs');
+			const own = centres.filter((c) => onHardArc(arc, c));
+			expect(own, 'chaque arc passe par un seul centre de rosace').toHaveLength(1);
+			for (const end of [arcAt(arc, arc.from), arcAt(arc, arc.to)]) {
+				expectClose(dist(end, own[0]), r, 'extrémité sur le cercle de la rosace');
+			}
+		}
+		for (const c of centres) expect(hardArcs.filter((a) => onHardArc(a, c))).toHaveLength(6);
 		for (const [centre, tip] of [
 			['P', 'A'],
 			['R', 'C'],
@@ -274,8 +361,12 @@ describe('lot 4 : figures justes', () => {
 	});
 
 	it('section dorée : AB/AS = AS/SB = φ, ABFE rectangle d’or', () => {
-		const p = figure('Section dorée d’un segment et rectangle d’or');
+		const { p, hardArcs } = play('Section dorée d’un segment et rectangle d’or');
 		const [A, B, S, E, F] = [p('A'), p('B'), p('S'), p('E'), p('F')];
+		// L'arc de centre C part de B et coupe [AC] en D.
+		const arc = expectHardArc(hardArcs, p('C'), [B, p('D')], 'arc de centre C');
+		expectClose(arc.r, dist(p('C'), B), 'rayon CB');
+		expectAligned(A, p('C'), p('D'), 'D sur (AC)');
 		expectClose(dist(A, B) / dist(A, S), PHI, 'AB/AS');
 		expectClose(dist(A, S) / dist(S, B), PHI, 'AS/SB');
 		expectAligned(A, B, S, 'S sur [AB]');
@@ -322,9 +413,15 @@ describe('lot 4 : figures justes', () => {
 	});
 
 	it('heptagone de Dürer : six côtés égaux à BM, à 0,2 % du côté régulier', () => {
-		const p = figure('Heptagone approché de Dürer');
+		const { p, hardArcs } = play('Heptagone approché de Dürer');
 		const O = p('O');
 		const R = 3.5;
+		// L'arc de centre A et de rayon AO passe par O ; ses extrémités B et C sont sur le cercle.
+		const arc = expectHardArc(hardArcs, p('A'), [O, p('B'), p('C')], 'arc de centre A');
+		expectClose(arc.r, dist(p('A'), O), 'rayon AO');
+		for (const end of [arcAt(arc, arc.from), arcAt(arc, arc.to)]) {
+			expectClose(dist(end, O), R, 'extrémité de l’arc sur le cercle');
+		}
 		const vertices = ['D', 'E', 'F', 'G', 'H', 'I', 'J'].map(p);
 		for (const v of vertices) expectClose(dist(O, v), R, 'sommet sur le cercle');
 		const bm = dist(p('B'), p('M'));
@@ -339,8 +436,12 @@ describe('lot 4 : figures justes', () => {
 	});
 
 	it('pentagone de Ptolémée : pentagone régulier exact, ON côté du décagone', () => {
-		const p = figure('Pentagone dans un cercle (Ptolémée)');
+		const { p, hardArcs } = play('Pentagone dans un cercle (Ptolémée)');
 		const O = p('O');
+		// L'arc de centre M, d'écartement MA, passe par A et coupe [OJ] en N.
+		const arc = expectHardArc(hardArcs, p('M'), [p('A'), p('N')], 'arc de centre M');
+		expectClose(arc.r, dist(p('M'), p('A')), 'rayon MA');
+		expectAligned(O, p('J'), p('N'), 'N sur (OJ)');
 		expectRegular(['A', 'B', 'C', 'D', 'E'].map(p), O, 3, 'pentagone ABCDE');
 		const decagonSide = 2 * 3 * Math.sin(Math.PI / 10);
 		expectClose(dist(O, p('N')), decagonSide, 'ON');
@@ -350,7 +451,12 @@ describe('lot 4 : figures justes', () => {
 	});
 
 	it('Euclide I.2 : AL = BC, L sur la demi-droite [DA) au-delà de A', () => {
-		const p = figure('Reporter une longueur avec un compas qui se ferme');
+		const { p, hardArcs } = play('Reporter une longueur avec un compas qui se ferme');
+		// L'arc de centre D passe par G (compas qui se ferme : centre D, point G) et par L.
+		const arc = expectHardArc(hardArcs, p('D'), [p('G'), p('L')], 'arc de centre D');
+		expectClose(arc.r, dist(p('D'), p('G')), 'rayon DG');
+		expectClose(dist(p('B'), p('G')), dist(p('B'), p('C')), 'BG = BC');
+		expectAligned(p('D'), p('B'), p('G'), 'G sur (DB)');
 		expectClose(dist(p('A'), p('L')), dist(p('B'), p('C')), 'AL = BC');
 		expectAligned(p('D'), p('A'), p('L'), 'L sur (DA)');
 		expectClose(
@@ -361,7 +467,14 @@ describe('lot 4 : figures justes', () => {
 	});
 
 	it('milieu au compas seul : M milieu de [AB], AC = 2 AB', () => {
-		const p = figure('Milieu d’un segment au compas seul');
+		const { p, hardArcs } = play('Milieu d’un segment au compas seul');
+		// Arc de centre C (écartement CA) par F, A, G ; arcs de centres F et G par A et M.
+		const big = expectHardArc(hardArcs, p('C'), [p('F'), p('A'), p('G')], 'arc de centre C');
+		expectClose(big.r, dist(p('C'), p('A')), 'rayon CA');
+		for (const c of ['F', 'G']) {
+			const arc = expectHardArc(hardArcs, p(c), [p('A'), p('M')], `arc de centre ${c}`);
+			expectClose(arc.r, dist(p(c), p('A')), `rayon ${c}A`);
+		}
 		expectSame(p('M'), mid(p('A'), p('B')), 'M');
 		expectClose(dist(p('A'), p('C')), 2 * dist(p('A'), p('B')), 'AC');
 		for (const q of ['D', 'E', 'C'])

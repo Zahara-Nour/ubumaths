@@ -15,7 +15,9 @@
 --   251 5   « Ogive (arc brisé équilatéral) »
 --   253 5   « Rosace trilobée »
 --   255 5   « Triangle de Reuleaux »
---   257 5   « Entrelacs : pavage de rosaces hexagonales »
+--   257 5   « Entrelacs de rosaces hexagonales »
+--   258 5   « Droite d’Euler »
+--   259 5   « Cercle des neuf points »
 --   500 —   « Racine carrée d’une longueur »
 --   505 —   « Spirale de Théodore »
 --   510 —   « Spirale à quatre centres »
@@ -26,8 +28,6 @@
 --   535 —   « Pentagone dans un cercle (Ptolémée) »
 --   540 —   « Reporter une longueur avec un compas qui se ferme »
 --   545 —   « Milieu d’un segment au compas seul »
---   550 —   « Droite d’Euler »
---   555 —   « Cercle des neuf points »
 --   560 —   « Arc capable »
 --   565 —   « Cercle d’Apollonius »
 --   570 —   « Tangentes communes à deux cercles »
@@ -49,6 +49,8 @@
 --   'faa9449e-b5e8-48bb-8ef0-217e3d62d723',
 --   'e6cb88ce-ed68-4737-bc5c-35954de0059f',
 --   'd160231d-45d9-4791-a80c-43d567326482',
+--   '373eaac4-54bd-4d08-88af-db7ad6db66fe',
+--   'e1faacaa-dad0-4608-aba3-620ea1e1c186',
 --   '2f123457-4069-45dc-a993-0ff16c8a8b54',
 --   '77aed3aa-5ea5-4ad7-b5e3-56dd75fad7c4',
 --   '1de5ee03-88d3-4fcc-8be7-27e2fa642d2e',
@@ -59,8 +61,6 @@
 --   '72dc9b58-cfa3-4764-8472-0983f3e523ec',
 --   '040949e2-d53f-47d6-8359-e57343ea6c04',
 --   '5d06f06c-6a3d-430b-b883-71b6d3131d24',
---   '373eaac4-54bd-4d08-88af-db7ad6db66fe',
---   'e1faacaa-dad0-4608-aba3-620ea1e1c186',
 --   'fa37a435-352b-451f-83d8-893a9ce1f5e9',
 --   '094bcb53-ed3e-41fe-bf65-5c6ce3f623b5',
 --   'ae3cf8d4-79af-4bf5-869a-a817dd05ee90',
@@ -139,7 +139,7 @@ marque_segment(C, A)
 $dsl$,
 		'{}'::jsonb, false, '5', 'Art gothique', 251),
 	('faa9449e-b5e8-48bb-8ef0-217e3d62d723', 'Rosace trilobée',
-		'Trois lobes centrés aux sommets d’un triangle équilatéral se touchent au milieu de ses côtés, et un cercle de même centre les entoure.',
+		'Trois lobes centrés aux sommets d’un triangle équilatéral se touchent au milieu de ses côtés ; un cercle centré au centre du triangle, point de concours de ses médianes, les entoure.',
 		'dsl', $dsl$# Rosace trilobée
 @instruction("On veut tracer une rosace trilobée : trois lobes qui se touchent, inscrits dans un cercle.")
 @pause(1000)
@@ -213,10 +213,10 @@ droite(B, _b, trait="tirets")
 @pause(2000)
 $dsl$,
 		'{}'::jsonb, false, '5', 'Art gothique', 255),
-	('d160231d-45d9-4791-a80c-43d567326482', 'Entrelacs : pavage de rosaces hexagonales',
-		'On reporte le rayon d’une rosace à six pétales pour trouver les centres de ses voisines : les rosaces se touchent par la pointe de leurs pétales et pavent le plan.',
-		'dsl', $dsl$# Entrelacs : pavage de rosaces hexagonales
-@instruction("On veut paver le plan de rosaces à six pétales qui se touchent par la pointe de leurs pétales, avec le compas seul.")
+	('d160231d-45d9-4791-a80c-43d567326482', 'Entrelacs de rosaces hexagonales',
+		'On reporte le rayon d’une rosace à six pétales pour trouver les centres de ses voisines : les rosaces du motif se touchent par la pointe de leurs pétales.',
+		'dsl', $dsl$# Entrelacs de rosaces hexagonales
+@instruction("On veut dessiner un motif de rosaces à six pétales qui se touchent par la pointe de leurs pétales, avec le compas seul.")
 @pause(1000)
 O = point(0, 0)
 A = point(1.5, 0)
@@ -285,10 +285,110 @@ _t5 = point(T, longueur=1.5, angle=300, visible=faux)
 arc(_t5, rayon=1.5, debut=60, fin=180)
 @vitesse(1)
 @pause(1000)
-@instruction("Les rosaces se touchent par la pointe de leurs pétales. En continuant à partir des autres pointes, on couvrirait tout le plan d’un pavage de rosaces.")
+@instruction("Les rosaces se touchent par la pointe de leurs pétales. En continuant à partir des autres pointes, on agrandit le motif autant qu’on veut.")
 @pause(2000)
 $dsl$,
-		'{}'::jsonb, false, '5', 'Pavage', 257),
+		'{}'::jsonb, false, '5', null, 257),
+	('373eaac4-54bd-4d08-88af-db7ad6db66fe', 'Droite d’Euler',
+		'Le centre du cercle circonscrit, le centre de gravité et l’orthocentre d’un triangle sont alignés, et le centre de gravité est au tiers du segment qui joint les deux autres.',
+		'dsl', $dsl$# Droite d’Euler
+@instruction("On veut construire le centre O du cercle circonscrit, le centre de gravité G et l’orthocentre H du triangle ABC, puis montrer qu’ils sont alignés.")
+@pause(1000)
+A = point(-5, -2.5)
+B = point(5, -2.5)
+C = point(-2.5, 3.5)
+segment(A, B)
+segment(B, C)
+segment(C, A)
+@pause(1000)
+@instruction("1. Au compas, on trace les médiatrices de [BC] et de [CA] : elles se coupent en O, le centre du cercle circonscrit.")
+m = mediatrice(B, C) @euclide @epure
+n = mediatrice(C, A) @euclide @epure
+O = intersection(m, n)
+masque(m)
+masque(n)
+@pause(1000)
+@instruction("2. À la règle graduée, on place les milieux I de [BC] et J de [CA] : les médianes [AI] et [BJ] se coupent en G, le centre de gravité.")
+@vitesse(1.5)
+I = milieu(B, C) @mesure
+J = milieu(C, A) @mesure
+segment(A, I, trait="tirets")
+segment(B, J, trait="tirets")
+G = intersection(droite(A, I, visible=faux), droite(B, J, visible=faux))
+@pause(1000)
+@instruction("3. À l’équerre, on trace les hauteurs issues de A et de B : elles se coupent en H, l’orthocentre.")
+h = perpendiculaire(A, B, C) @equerre @epure
+k = perpendiculaire(B, C, A) @equerre @epure
+H = intersection(h, k)
+masque(h)
+masque(k)
+@vitesse(1)
+@pause(1000)
+@instruction("4. On trace la droite (OH) : elle passe aussi par G. C’est la droite d’Euler du triangle (1765).")
+droite(O, H, couleur="rouge", epaisseur=2)
+@pause(1000)
+@instruction("5. De plus, G est au tiers de [OH] en partant de O : HG = 2 × GO. On le code.")
+_k = milieu(G, H, visible=faux)
+marque_segment(O, G)
+marque_segment(G, _k)
+marque_segment(_k, H)
+@pause(1000)
+@instruction("Dans tout triangle non équilatéral, O, G et H sont alignés sur la droite d’Euler, et HG = 2 × GO.")
+@pause(2000)
+$dsl$,
+		'{}'::jsonb, false, '5', 'Euler', 258),
+	('e1faacaa-dad0-4608-aba3-620ea1e1c186', 'Cercle des neuf points',
+		'Les milieux des côtés, les pieds des hauteurs et les milieux des segments qui joignent les sommets à l’orthocentre sont sur un même cercle.',
+		'dsl', $dsl$# Cercle des neuf points
+@instruction("On veut construire le cercle des neuf points du triangle ABC : il passe par les milieux des côtés, par les pieds des hauteurs et par les milieux des segments qui joignent les sommets à l’orthocentre.")
+@pause(1000)
+A = point(-4.5, -3)
+B = point(4.5, -3)
+C = point(1, 4)
+segment(A, B)
+segment(B, C)
+segment(C, A)
+@pause(1000)
+@instruction("1. À la règle graduée, on place les milieux I de [BC], J de [CA] et K de [AB].")
+@vitesse(2)
+I = milieu(B, C) @mesure
+J = milieu(C, A) @mesure
+K = milieu(A, B) @mesure
+@vitesse(1)
+@pause(1000)
+@instruction("2. À l’équerre, on trace les trois hauteurs : leurs pieds sont D sur [BC], E sur [CA] et F sur [AB]. Elles se coupent en H, l’orthocentre.")
+@vitesse(2)
+h = perpendiculaire(A, B, C) @equerre @epure
+D = intersection(h, droite(B, C, visible=faux))
+k = perpendiculaire(B, C, A) @equerre @epure
+E = intersection(k, droite(C, A, visible=faux))
+l = perpendiculaire(C, A, B) @equerre @epure
+F = intersection(l, droite(A, B, visible=faux))
+H = intersection(h, k)
+@vitesse(1)
+masque(h)
+masque(k)
+masque(l)
+segment(A, D, trait="tirets")
+segment(B, E, trait="tirets")
+segment(C, F, trait="tirets")
+@pause(1000)
+@instruction("3. À la règle graduée, on place les milieux P de [AH], Q de [BH] et R de [CH].")
+@vitesse(2)
+P = milieu(A, H) @mesure
+Q = milieu(B, H) @mesure
+R = milieu(C, H) @mesure
+@vitesse(1)
+@pause(1000)
+@instruction("4. [IP] est un diamètre du cercle cherché : on place son milieu N à la règle graduée, puis, pointe en N, écartement NI, on trace le cercle.")
+segment(I, P, trait="pointilles")
+N = milieu(I, P) @mesure
+cercle(N, passant=I, couleur="rouge", epaisseur=2)
+@pause(1000)
+@instruction("Le cercle passe par les neuf points I, J, K, D, E, F, P, Q et R ; son rayon est la moitié de celui du cercle circonscrit.")
+@pause(2000)
+$dsl$,
+		'{}'::jsonb, false, '5', 'Euler', 259),
 	('2f123457-4069-45dc-a993-0ff16c8a8b54', 'Racine carrée d’une longueur',
 		'Dans un demi-cercle, la hauteur issue de l’angle droit est la moyenne géométrique des deux morceaux du diamètre : on construit ainsi un segment de √6 cm.',
 		'dsl', $dsl$# Racine carrée d’une longueur
@@ -344,9 +444,10 @@ _p2 = point(A, longueur=1, direction=_d) @mesure
 masque(p)
 segment(A, _p2)
 @pause(1000)
-@instruction("3. On trace l’hypoténuse : d’après le théorème de Pythagore, elle mesure √(1² + 1²) = √2 cm.")
+@instruction("3. Le triangle est rectangle en A : on code l’angle droit, puis on trace l’hypoténuse. D’après le théorème de Pythagore, elle mesure √(1² + 1²) = √2 cm.")
 segment(O, _p2, couleur="rouge")
 texte(_p2, "√2", dx=0.32, dy=0.32)
+angle(O, A, _p2, marque="carre")
 @pause(1000)
 @instruction("4. On recommence sur l’hypoténuse : perpendiculaire à l’équerre, 1 cm à la règle. La nouvelle hypoténuse mesure √(2 + 1) = √3 cm.")
 _z = homothetie(_p2, centre=O, rapport=2, visible=faux)
@@ -357,8 +458,9 @@ masque(q)
 segment(_p2, _p3)
 segment(O, _p3, couleur="rouge")
 texte(_p3, "√3", dx=0.08, dy=0.44)
+angle(O, _p2, _p3, marque="carre")
 @pause(1000)
-@instruction("5. On continue de la même façon : chaque triangle ajoute 1 sous la racine, jusqu’à √17.")
+@instruction("5. On continue de la même façon : chaque triangle ajoute 1 sous la racine, jusqu’à √17. Tous les triangles sont rectangles ; pour ne pas surcharger la figure, seuls les deux premiers angles droits sont codés.")
 @vitesse(5)
 _d = rotation(O, centre=_p3, angle=-90, visible=faux)
 _p4 = point(_p3, longueur=1, direction=_d)
@@ -751,7 +853,7 @@ marque_segment(A, L)
 @instruction("Le segment [AL] a la même longueur que [BC] : un compas qui se ferme suffit pour reporter une longueur.")
 @pause(2000)
 $dsl$,
-		'{}'::jsonb, false, null, 'Compas seul', 540),
+		'{}'::jsonb, false, null, null, 540),
 	('5d06f06c-6a3d-430b-b883-71b6d3131d24', 'Milieu d’un segment au compas seul',
 		'Sans règle, avec quatre cercles et quelques arcs, on place le milieu d’un segment (construction de Mohr et Mascheroni).',
 		'dsl', $dsl$# Milieu d’un segment au compas seul
@@ -792,106 +894,6 @@ marque_segment(M, B)
 @pause(2000)
 $dsl$,
 		'{}'::jsonb, false, null, 'Compas seul', 545),
-	('373eaac4-54bd-4d08-88af-db7ad6db66fe', 'Droite d’Euler',
-		'Le centre du cercle circonscrit, le centre de gravité et l’orthocentre d’un triangle sont alignés, et le centre de gravité est au tiers du segment qui joint les deux autres.',
-		'dsl', $dsl$# Droite d’Euler
-@instruction("On veut construire le centre O du cercle circonscrit, le centre de gravité G et l’orthocentre H du triangle ABC, puis montrer qu’ils sont alignés.")
-@pause(1000)
-A = point(-5, -2.5)
-B = point(5, -2.5)
-C = point(-2.5, 3.5)
-segment(A, B)
-segment(B, C)
-segment(C, A)
-@pause(1000)
-@instruction("1. Au compas, on trace les médiatrices de [BC] et de [CA] : elles se coupent en O, le centre du cercle circonscrit.")
-m = mediatrice(B, C) @euclide @epure
-n = mediatrice(C, A) @euclide @epure
-O = intersection(m, n)
-masque(m)
-masque(n)
-@pause(1000)
-@instruction("2. À la règle graduée, on place les milieux I de [BC] et J de [CA] : les médianes [AI] et [BJ] se coupent en G, le centre de gravité.")
-@vitesse(1.5)
-I = milieu(B, C) @mesure
-J = milieu(C, A) @mesure
-segment(A, I, trait="tirets")
-segment(B, J, trait="tirets")
-G = intersection(droite(A, I, visible=faux), droite(B, J, visible=faux))
-@pause(1000)
-@instruction("3. À l’équerre, on trace les hauteurs issues de A et de B : elles se coupent en H, l’orthocentre.")
-h = perpendiculaire(A, B, C) @equerre @epure
-k = perpendiculaire(B, C, A) @equerre @epure
-H = intersection(h, k)
-masque(h)
-masque(k)
-@vitesse(1)
-@pause(1000)
-@instruction("4. On trace la droite (OH) : elle passe aussi par G. C’est la droite d’Euler du triangle (1765).")
-droite(O, H, couleur="rouge", epaisseur=2)
-@pause(1000)
-@instruction("5. De plus, G est au tiers de [OH] en partant de O : HG = 2 × GO. On le code.")
-_k = milieu(G, H, visible=faux)
-marque_segment(O, G)
-marque_segment(G, _k)
-marque_segment(_k, H)
-@pause(1000)
-@instruction("Dans tout triangle non équilatéral, O, G et H sont alignés sur la droite d’Euler, et HG = 2 × GO.")
-@pause(2000)
-$dsl$,
-		'{}'::jsonb, false, null, 'Euler', 550),
-	('e1faacaa-dad0-4608-aba3-620ea1e1c186', 'Cercle des neuf points',
-		'Les milieux des côtés, les pieds des hauteurs et les milieux des segments qui joignent les sommets à l’orthocentre sont sur un même cercle.',
-		'dsl', $dsl$# Cercle des neuf points
-@instruction("On veut construire le cercle des neuf points du triangle ABC : il passe par les milieux des côtés, par les pieds des hauteurs et par les milieux des segments qui joignent les sommets à l’orthocentre.")
-@pause(1000)
-A = point(-4.5, -3)
-B = point(4.5, -3)
-C = point(1, 4)
-segment(A, B)
-segment(B, C)
-segment(C, A)
-@pause(1000)
-@instruction("1. À la règle graduée, on place les milieux I de [BC], J de [CA] et K de [AB].")
-@vitesse(2)
-I = milieu(B, C) @mesure
-J = milieu(C, A) @mesure
-K = milieu(A, B) @mesure
-@vitesse(1)
-@pause(1000)
-@instruction("2. À l’équerre, on trace les trois hauteurs : leurs pieds sont D sur [BC], E sur [CA] et F sur [AB]. Elles se coupent en H, l’orthocentre.")
-@vitesse(2)
-h = perpendiculaire(A, B, C) @equerre @epure
-D = intersection(h, droite(B, C, visible=faux))
-k = perpendiculaire(B, C, A) @equerre @epure
-E = intersection(k, droite(C, A, visible=faux))
-l = perpendiculaire(C, A, B) @equerre @epure
-F = intersection(l, droite(A, B, visible=faux))
-H = intersection(h, k)
-@vitesse(1)
-masque(h)
-masque(k)
-masque(l)
-segment(A, D, trait="tirets")
-segment(B, E, trait="tirets")
-segment(C, F, trait="tirets")
-@pause(1000)
-@instruction("3. À la règle graduée, on place les milieux P de [AH], Q de [BH] et R de [CH].")
-@vitesse(2)
-P = milieu(A, H) @mesure
-Q = milieu(B, H) @mesure
-R = milieu(C, H) @mesure
-@vitesse(1)
-@pause(1000)
-@instruction("4. [IP] est un diamètre du cercle cherché : on place son milieu N à la règle graduée, puis, pointe en N, écartement NI, on trace le cercle.")
-segment(I, P, trait="pointilles")
-N = milieu(I, P) @mesure
-cercle(N, passant=I, couleur="rouge", epaisseur=2)
-@pause(1000)
-@instruction("Le cercle passe par les neuf points I, J, K, D, E, F, P, Q et R ; son rayon est la moitié de celui du cercle circonscrit.")
-@pause(2000)
-$dsl$,
-		'{}'::jsonb, false, null, 'Euler', 555),
 	('fa37a435-352b-451f-83d8-893a9ce1f5e9', 'Arc capable',
 		'On trace l’arc de cercle formé des points d’où l’on voit un segment sous un angle donné, à partir de la tangente à l’une de ses extrémités.',
 		'dsl', $dsl$# Arc capable
@@ -1046,14 +1048,22 @@ segment(_o, N, trait="tirets")
 droite(G, M, couleur="bleu", epaisseur=2)
 droite(H, N, couleur="bleu", epaisseur=2)
 @pause(1000)
-@instruction("Chaque tangente est perpendiculaire aux deux rayons qui aboutissent à ses points de contact.")
+@instruction("Chaque tangente est perpendiculaire aux deux rayons qui aboutissent à ses points de contact : on code les angles droits.")
+angle(O, E, K, marque="carre")
+angle(_o, K, E, marque="carre")
+angle(O, F, L, marque="carre")
+angle(_o, L, F, marque="carre")
+angle(O, G, M, marque="carre")
+angle(_o, M, G, marque="carre")
+angle(O, H, N, marque="carre")
+angle(_o, N, H, marque="carre")
 @pause(2000)
 $dsl$,
 		'{}'::jsonb, false, null, null, 570),
 	('1edb1e12-b4e0-4fa9-8340-9d9b71ac6174', 'Point de Fermat et triangle de Napoléon',
 		'Trois triangles équilatéraux construits sur les côtés d’un triangle donnent le point de Fermat, d’où l’on voit chaque côté sous 120°, et le triangle équilatéral de Napoléon.',
 		'dsl', $dsl$# Point de Fermat et triangle de Napoléon
-@instruction("On veut construire le point de Fermat F du triangle ABC, le point qui rend la somme FA + FB + FC la plus petite possible, puis le triangle de Napoléon.")
+@instruction("On veut construire le point de Fermat F du triangle ABC, puis le triangle de Napoléon. Quand les trois angles du triangle mesurent moins de 120°, comme ici, F est le point qui rend la somme FA + FB + FC la plus petite possible.")
 @pause(1000)
 A = point(-1.8, -1)
 B = point(1.8, -1)
