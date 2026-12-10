@@ -4,6 +4,16 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 # Tri du matin : les nuits triées
 
+## Reprendre ici
+
+_Mis à jour le 2026-12-10, nuit du 2026-12-10 triée à la main._
+
+- **État** : tests remis à jour et rejoués verts (Chrome, Android, Firefox), E102 inscrit, section de la nuit écrite ; relecture Sonnet en cours avant la PR.
+- **Prochaine action** : appliquer la relecture, commit, `gh pr create` (branche `test/verifs-nuit-2026-12-10`), `pnpm pr:merger <n>` (session de David : merge autorisé).
+- **En attente de David** : lecture facilitée inaccessible pendant une série (plein écran) : voulu ou bouton dans la série ? (#2898 laissé rouge).
+- **Pièges en cours** : WebKit interdit de jour ; E102 explique les rouges iPhone (Valider sous le clavier MathLive).
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-10` · `test/verifs-nuit-2026-12-10`.
+
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
 David du 2026-12-06), ou par une session lancée à la main. Les nuits du 2026-11-26 au 2026-12-06
@@ -18,6 +28,64 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (branche `feat/nu
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-10
+
+_Main joué : c43f18a793. 113 rouges nouveaux (environ 27 tests), 0 preuve cassée. Tri du matin pas
+ouvert (plus de 15 : seuil retiré le jour même, #3833) ; trié à la main (session de David), rejoué
+sur `main` a5a4921bbd (30 commits après la nuit), PR `test/verifs-nuit-2026-12-10`. Presque tout
+venait des changements voulus du 9 (panier, plein écran, cadre mesuré, constructions, cahier)._
+
+- **Barre d'actions de « Ma série »** — qr-codes #1539 #1534, automaths-series #2380 #2377,
+  automaths-paquet9 #2875 #2955, series-paquet9 #2936, seances-paquet6 #2554 (Chrome, Firefox,
+  Android, Safari, iPhone ; ~80 rouges) : **défauts des tests, périmés par un changement voulu**.
+  371b77d7cb (chantier `panier-test-ux`, décision 1) : « Commencer un test » devient l'icône
+  « Commencer », « Copier le lien », la forme du lien et le QR passent dans la fenêtre
+  « Partager cette série » (le QR s'ouvre par-dessus). Gestes dans `e2e/verifs/helpers/panier.ts`
+  (`startCart`, `openCartShare`, `qrDialog`), attendus inchangés ; #2922 (non rouge, même geste)
+  suit aussi. Firefox : la lecture du presse-papiers collait hors de la fenêtre qui garde le focus
+  → le champ de collage va dans la fenêtre ouverte (`readClipboard`, `helpers/atelier.ts`).
+- **controles-paquet7 › #2626 Erreurs d'une question** (Chrome, Firefox, Android, Safari, iPhone) :
+  **défaut du test, périmé par un changement voulu**. b6cf22a95e (décision 6) : la solution
+  encadrée s'écrit `\class{cadre-mesure}{\hspace{6px}7\hspace{6px}}` ; l'attendu suit.
+- **constructions › #1659/#1662** (Chrome, Firefox, Android, Safari, iPhone) : **défaut du test,
+  périmé par un changement voulu**. 299c82c055 dépublie « Symétrie axiale au compas » (remplacée
+  par « Symétrique d'un point au compas ») ; la liste publique l'attend absente. « Hauteur d'un
+  triangle » (bibliothèque du 9) contenait « auteur » : l'absence de ligne « Auteur » se lit au
+  mot. Le test « partage en trois et symétrie axiale » (non joué la nuit, après le rouge) ne lit
+  plus que le partage.
+- **constructions-droits › #1615 élève** (Android, iPhone) : **défaut du test, périmé par un
+  changement voulu**. cf8096178d (2026-12-10) met la toile à la largeur de l'écran : 344 px sur un
+  Pixel 7, le test voulait plus de 400. Seuil : 400 px ou 80 % de l'écran.
+- **programme › #1581 cahier de texte** (Chrome, Firefox, Android, Safari, iPhone) : **défaut du
+  test, périmé par un changement voulu**. f91b38efce (2026-12-08) retire les cases à cocher du
+  « Programme travaillé » : le texte fait foi. Le test pose une pastille `[[point:` dans la séance
+  et vérifie le bilan en lecture seule et la couverture `manual` ; l'Avancement (test suivant)
+  retrouve son point compté. Titre changé (le geste n'est plus le même).
+- **lecture-facilitee-paquet9 › #2898 #2900 allumée** (Chrome, Firefox, Android, Safari, iPhone) :
+  **question à David**. 633f5f0fbc (décision 3) pose la série en plein écran, sans en-tête ni
+  menu : le bouton « Lecture facilitée » de l'en-tête est sous le calque, on ne peut plus
+  l'allumer ni l'éteindre pendant une série. Voulu ? Sinon, un bouton dans la série. Test laissé
+  rouge.
+- **Rouges iPhone seuls** — reponses-unites #1578 #1573 #1574, durees-ecritures (outil 109, case à
+  unité), modeles-corrections #1628, modeles-lots #1568, questions-paquet5-suite #2276 :
+  **vrai défaut, E102**. Le clavier MathLive couvre « Valider » dans le calque plein écran
+  (MathLive allonge le bas du `body`, pas celui du calque, qui ne défile plus). Reproduit sous
+  Chromium au format iPhone 15 (393×659, tactile) : clavier à 442 px, Valider à 453 px, calque
+  `scrollHeight = clientHeight`. Tests laissés rouges.
+- **questions-paquet5 › #2297 corrigé du tableau** (iPhone seul) : « ta réponse : - », jugé faux au
+  lieu de « forme à améliorer ». Probablement E102 (frappe sous le clavier) ; WebKit interdit de
+  jour, la nuit suivante le dira.
+- **cahier-encadres › menu `/`** (iPhone seul, 2e nuit) : **à surveiller**, comme le 9 (le test
+  corrigé du décor n'a pas suffi sous WebKit) ; vert ailleurs.
+- **base-locale-paquet9 › #3011 Notifications** (Safari seul) : **charge**, instable depuis le 6
+  (flaky les 6 et 8, rouge iPhone le 7).
+- Rouges connus, non retriés : #2866 #2536 #2492 #2978 sous Firefox, #2634 Tortue (charge).
+- Hors nuit, vu au rejeu : **automaths-series › #2376** (Chrome, 6,8 s pour 5) au premier
+  chargement du serveur de dev (13,8 s seul, Vite compile la page), vert aux deux passages
+  suivants ; vert la nuit. Rien changé.
+- Rejoués verts : Chrome (162 tests des fichiers touchés), Android et Firefox (139 tests des rouges
+  de la nuit). Pas de WebKit de jour.
 
 ## Nuit du 2026-12-09
 
