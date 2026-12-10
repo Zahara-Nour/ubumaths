@@ -13,7 +13,6 @@ import { load as loadNew } from '../../../(protected)/constructions/new/+page.se
 import { load as loadEdit } from '../../../(protected)/constructions/[id]/edit/+page.server';
 import { load as loadDetail } from '../../../(public)/constructions/[id]/+page.server';
 import { load as loadList } from '../../../(public)/constructions/+page.server';
-import { load as loadConversion } from '../../../(protected)/constructions/conversion/+page.server';
 
 // ============================================================================
 // TYPES
@@ -300,11 +299,6 @@ describe('pages constructions', () => {
 	it.each(READERS)('/constructions/new par %s → 403', async (role) => {
 		const { locals } = fakeLocals(role);
 		expect(await statusOf(() => loadNew({ locals } as never))).toBe(403);
-	});
-
-	it.each(READERS)('/constructions/conversion par %s → 403', async (role) => {
-		const { locals } = fakeLocals(role);
-		expect(await statusOf(() => loadConversion({ locals } as never))).toBe(403);
 	});
 
 	it('/constructions/new par le prof → ouverte', async () => {

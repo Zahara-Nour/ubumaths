@@ -902,8 +902,7 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 ### Points non vérifiés
 
 - **`src/lib/components/templates/`** ne garde que `ChapterTemplateIndicator` pour les modèles de
-  chapitre (les composants de l'ancien système ont été supprimés à l'étape 5A) ; il héberge aussi
-  `TagsInput` (page de conversion des constructions, hors de cette zone, donc hors `couvre:`).
+  chapitre (les composants de l'ancien système ont été supprimés à l'étape 5A).
 - **Tableau du prof du bloc « Je vérifie que j'ai compris »** (facultatifs de la revue, 2026-12-01,
   non faits) : aucun test d'intégration du contrat « le prof lit les réponses de sa classe » ;
   `readClassMastery` filtre `.in('student_id', …)` sans lots (adresse trop longue au-delà de ~150

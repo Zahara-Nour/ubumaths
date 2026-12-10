@@ -32,7 +32,6 @@
 		Globe,
 		Lock,
 		Compass,
-		FileUp,
 		FlaskConical
 	} from '@lucide/svelte';
 
@@ -205,10 +204,6 @@
 				<Button variant="outline" href="/constructions/essais">
 					<FlaskConical class="mr-2 h-4 w-4" />
 					Essais
-				</Button>
-				<Button variant="outline" href="/constructions/conversion">
-					<FileUp class="mr-2 h-4 w-4" />
-					Importer XML
 				</Button>
 				<Button href="/constructions/new">
 					<Plus class="mr-2 h-4 w-4" />

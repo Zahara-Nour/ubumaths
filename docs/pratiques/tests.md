@@ -413,9 +413,6 @@ _Vérifié le 2026-12-08._
   `src/lib/geometry-core/dsl/__tests__/builtins-transporte.test.ts` (3),
   `src/lib/mathAST/solve/__tests__/trig-periodic.test.ts` (3) ; plus les écarts connus de
   `src/lib/ubumark/__tests__/tableur/tableur-synchro-atelier.test.ts` (liste `ECARTS`).
-  `src/lib/constructions-v2/core/__tests__/converter.test.ts` : 3 `describe.skipIf(!hasFixtures)`,
-  qui demandent `extern/instrumenpoche-main/` (non suivi par git, `pnpm extern:sync`) → **toujours
-  sautés en CI**.
 - **e2e** : `e2e/navadra/challenge-types.spec.ts` a un `test.skip` inconditionnel (saisie
   MathLive, « Phase 2 ») ; les specs `e2e/student/assessments/` et `e2e/teacher/assessments/`
   se sautent quand la base n'a pas les données attendues (`test.skip(condition, …)`).
