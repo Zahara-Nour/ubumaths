@@ -11,7 +11,7 @@
 --    par ses diagonales, « Partage d'un segment en trois parts égales » → partage en
 --    parts égales) ;
 -- 3. « Image d'un point par une rotation » (lot 2, 3e) passe du rang 260 au rang 400,
---    pour laisser la place aux constructions de 4e (rangs 300 à 360) entre la 5e et
+--    pour laisser la place aux constructions de 4e (rangs 300 à 350) entre la 5e et
 --    la 3e. Seulement si son rang est encore 260 : un rang changé par le prof dans
 --    l'éditeur n'est pas écrasé.
 --

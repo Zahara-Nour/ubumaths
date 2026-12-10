@@ -502,3 +502,12 @@ Scripts écrits par `geometry-expert`, vus à l'écran et retouchés par la sess
   « Y » sur U).
 - **Tests** : zone 314 verts ; intégration 9/9, **rouges sans les 2 migrations : 7 sur 9** ;
   `check:incremental` 0 erreur.
+- **Revue `code-reviewer` (Opus)** : aucun bloquant, maths sondées page par page. Corrigés : M annoncé
+  dans la consigne des angles sans rapporteur ; « Image d'un point par une translation » en **3e**
+  (rang 405 : définition par le parallélogramme, `cycle-4/3-espace.md:64`) ; « six fois » du
+  dodécagone ; en-tête qui présentait le défaut de `perpendiculaire @euclide` comme un usage. Gardé :
+  A′, B′, A″, B″ de `transporte` sur les angles donnés (convention du moteur ; `@epure` effaçait aussi
+  U, Y, K, vu à l'écran). À signaler à David : hexagone et carré inscrits en 5e alors que les
+  « polygones réguliers à la règle et au compas » sont aux prolongements de 3e (`3-espace.md:54,74`).
+- **`security-auditor`** : aucun finding bloquant. Suggestion suivie : aucun contenu en prod (chapitres,
+  séries, fiches, cartes, documents, modèles) ne renvoie aux 3 anciennes (grep en lecture seule).

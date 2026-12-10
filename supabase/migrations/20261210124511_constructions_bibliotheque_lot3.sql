@@ -30,7 +30,7 @@
 --   330 4   « Cercle inscrit dans un triangle »
 --   340 4   « Tangente à un cercle en un point »
 --   350 4   « Tangentes à un cercle depuis un point extérieur »
---   360 4   « Image d’un point par une translation »
+--   405 3   « Image d’un point par une translation »
 --   410 3   « Somme de deux vecteurs »
 --   420 3   « Agrandissement d’un triangle (homothétie) »
 --   430 3   « Partager un segment en parts égales (Thalès) »
@@ -370,7 +370,7 @@ _k = rotation(I, centre=O, angle=30, visible=faux)
 demidroite(O, _k)
 texte(2, -0.2, "30°")
 @pause(1000)
-@instruction("3. 90° : on prolonge [OA) au-delà de O ; le grand arc le coupe en L. Au compas, on trace la médiatrice de [IL] : elle est perpendiculaire à (OA) en O.")
+@instruction("3. 90° : on prolonge [OA) au-delà de O ; le grand arc le coupe en L. Au compas, on trace la médiatrice de [IL] : elle est perpendiculaire à (OA) en O et coupe le grand arc en M.")
 _z = point(-8, -3, visible=faux)
 segment(O, _z, trait="pointilles")
 L = point(O, longueur=3, direction=_z)
@@ -812,7 +812,7 @@ segment(B, _m, trait="tirets")
 @instruction("Les flèches de A à B et de M à M′ ont la même direction, le même sens et la même longueur.")
 @pause(2000)
 $dsl$,
-		'{}'::jsonb, false, '4', 'Translation', 360),
+		'{}'::jsonb, false, '3', 'Translation', 405),
 	('a10abb91-e1ae-4d84-b007-cb783b5b3cd2', 'Somme de deux vecteurs',
 		'On enchaîne les deux translations à partir d’un point, au compas : le vecteur qui joint le point de départ au point d’arrivée est la somme.',
 		'dsl', $dsl$# Somme de deux vecteurs
@@ -1044,7 +1044,7 @@ $dsl$,
 @pause(1000)
 @instruction("On part de l’hexagone régulier inscrit : son côté est égal au rayon.")
 @pause(2500)
-@instruction("1. On trace le cercle de centre O et de rayon 3 cm et on place A sur le cercle. Avec l’écartement OA, on reporte six fois le rayon sur le cercle : B, C, D, E, F.")
+@instruction("1. On trace le cercle de centre O et de rayon 3 cm et on place A sur le cercle. Avec l’écartement OA, on reporte le rayon sur le cercle : B, C, D, E, F (le sixième report retombe sur A).")
 O = point(0, 0)
 c = cercle(O, rayon=3) @mesure
 A = point(3, 0)

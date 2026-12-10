@@ -13,8 +13,9 @@
  * départ, étapes numérotées, segments jamais nommés, images `_m` + `texte(…, "M′")`,
  * appel décoré toujours affecté). Deux usages propres à ce lot :
  * - une perpendiculaire en un point P d'une droite se trace au compas comme la
- *   médiatrice de deux points de la droite à égale distance de P :
- *   `perpendiculaire(P, …) @euclide` part du symétrique de P, confondu avec P ;
+ *   médiatrice de deux points de la droite à égale distance de P. À éviter :
+ *   `perpendiculaire(P, …) @euclide` avec P sur la droite (défaut du moteur, part
+ *   du symétrique de P, confondu avec P, et trace une droite sans direction) ;
  * - une mesure lue à la règle (sans rien placer) montre la règle par
  *   `@instrument("regle", x=…, y=…, rotation=…)` : 0 sur le point de départ,
  *   rotation = angle de la mesure en degrés, comme la règle de G1.
@@ -295,7 +296,7 @@ _k = rotation(I, centre=O, angle=30, visible=faux)
 demidroite(O, _k)
 texte(2, -0.2, "30°")
 @pause(1000)
-@instruction("3. 90° : on prolonge [OA) au-delà de O ; le grand arc le coupe en L. Au compas, on trace la médiatrice de [IL] : elle est perpendiculaire à (OA) en O.")
+@instruction("3. 90° : on prolonge [OA) au-delà de O ; le grand arc le coupe en L. Au compas, on trace la médiatrice de [IL] : elle est perpendiculaire à (OA) en O et coupe le grand arc en M.")
 _z = point(-8, -3, visible=faux)
 segment(O, _z, trait="pointilles")
 L = point(O, longueur=3, direction=_z)
@@ -931,7 +932,7 @@ const DODECAGON = `# Dodécagone régulier et triangle équilatéral à partir d
 @pause(1000)
 @instruction("On part de l’hexagone régulier inscrit : son côté est égal au rayon.")
 @pause(2500)
-@instruction("1. On trace le cercle de centre O et de rayon 3 cm et on place A sur le cercle. Avec l’écartement OA, on reporte six fois le rayon sur le cercle : B, C, D, E, F.")
+@instruction("1. On trace le cercle de centre O et de rayon 3 cm et on place A sur le cercle. Avec l’écartement OA, on reporte le rayon sur le cercle : B, C, D, E, F (le sixième report retombe sur A).")
 O = point(0, 0)
 c = cercle(O, rayon=3) @mesure
 A = point(3, 0)
@@ -1170,9 +1171,9 @@ export const LOT_3_CONSTRUCTIONS: ClassicConstruction[] = [
 		title: 'Image d’un point par une translation',
 		description:
 			'L’image M′ de M par la translation qui transforme A en B fait de ABM′M un parallélogramme : deux reports au compas suffisent.',
-		grade: '4',
+		grade: '3',
 		group: 'Translation',
-		rank: 360,
+		rank: 405,
 		dsl: TRANSLATION_IMAGE
 	},
 	{
