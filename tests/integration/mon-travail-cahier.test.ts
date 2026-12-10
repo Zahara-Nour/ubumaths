@@ -526,6 +526,22 @@ describe('Mon travail : travaux du cahier de texte et coche « Fait »', () => {
 		expect(await cochesEnBase(L_PUBLIEE)).toEqual([]);
 	});
 
+	it('l’élève archivé retire encore sa coche (elle est à lui)', async () => {
+		const { error: poseError } = await loose(service)
+			.from('journal_homework_completions')
+			.insert({ homework_id: L_PUBLIEE, student_id: archiveId });
+		expect(poseError).toBeNull();
+
+		const { data, error } = await loose(eleveArchive)
+			.from('journal_homework_completions')
+			.delete()
+			.eq('homework_id', L_PUBLIEE)
+			.select('homework_id');
+		expect(error).toBeNull();
+		expect(data).toEqual([{ homework_id: L_PUBLIEE }]);
+		expect(await cochesEnBase(L_PUBLIEE)).toEqual([]);
+	});
+
 	// ========================================================================
 	// Le prof : un nombre, pas des noms
 	// ========================================================================
@@ -550,7 +566,8 @@ describe('Mon travail : travaux du cahier de texte et coche « Fait »', () => {
 		});
 		expect(error).toBeNull();
 		const comptes = data as CompteCoches[];
-		// 3 élèves actifs dans la classe A (l'archivé ne compte pas)
+		// 3 élèves actifs dans la classe A (l'archivé ne compte pas) ; l'élève
+		// arrivé aujourd'hui ne voit pas la ligne due hier : il n'y compte pas.
 		expect(comptes.find((c) => c.homework_id === L_BROUILLON)).toEqual({
 			homework_id: L_BROUILLON,
 			done_count: 2,
@@ -559,7 +576,7 @@ describe('Mon travail : travaux du cahier de texte et coche « Fait »', () => {
 		expect(comptes.find((c) => c.homework_id === L_BROUILLON_ANCIENNE)).toEqual({
 			homework_id: L_BROUILLON_ANCIENNE,
 			done_count: 0,
-			student_count: 3
+			student_count: 2
 		});
 		expect(JSON.stringify(comptes)).not.toContain(eleveId);
 		await loose(service)
@@ -613,6 +630,36 @@ describe('Mon travail : travaux du cahier de texte et coche « Fait »', () => {
 		expect(lignes.find((l) => l.content === 'Ligne neuve')?.display_order).toBe(2);
 
 		expect(await cochesEnBase(L_BROUILLON)).toEqual([{ student_id: eleveId }]);
+	});
+
+	it('réordonner les lignes (ordre inversé) garde les coches', async () => {
+		await loose(service)
+			.from('journal_homework_completions')
+			.insert([
+				{ homework_id: L_BROUILLON, student_id: eleveId },
+				{ homework_id: L_BROUILLON_ANCIENNE, student_id: camaradeId }
+			]);
+
+		const { data, error } = await loose(prof).rpc('set_journal_entry_homework', {
+			p_entry_id: BROUILLON_ID,
+			p_items: [
+				{ id: L_BROUILLON_ANCIENNE, content: 'Dû hier', due_date: jour(-1) },
+				{ id: L_BROUILLON, content: 'Travail du brouillon', due_date: jour(2) }
+			]
+		});
+		expect(error).toBeNull();
+		const lignes = data as { id: string; display_order: number }[];
+		expect(lignes.map((l) => [l.id, l.display_order])).toEqual([
+			[L_BROUILLON_ANCIENNE, 0],
+			[L_BROUILLON, 1]
+		]);
+
+		expect(await cochesEnBase(L_BROUILLON)).toEqual([{ student_id: eleveId }]);
+		expect(await cochesEnBase(L_BROUILLON_ANCIENNE)).toEqual([{ student_id: camaradeId }]);
+		await loose(service)
+			.from('journal_homework_completions')
+			.delete()
+			.in('homework_id', [L_BROUILLON, L_BROUILLON_ANCIENNE]);
 	});
 
 	it('effacer une ligne supprime ses coches', async () => {

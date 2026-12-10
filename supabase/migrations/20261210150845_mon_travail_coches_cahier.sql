@@ -228,10 +228,9 @@ drop policy if exists "Students uncheck visible homework" on public.journal_home
 create policy "Students uncheck visible homework"
 	on public.journal_homework_completions for delete
 	to authenticated
-	using (
-		student_id = auth.uid()
-		and public.student_can_check_journal_homework(homework_id)
-	);
+	-- Sa coche seule, sans condition de visibilité : un élève parti de la
+	-- classe peut toujours retirer ce qui est à lui (minimisation).
+	using (student_id = auth.uid());
 
 -- Le baseline accorde tout aux tables neuves (anon compris, TRUNCATE compris,
 -- qui ignore la RLS) : on retire tout, puis on rend le strict nécessaire.
@@ -329,7 +328,8 @@ grant execute on function public.get_my_journal_homework(date) to authenticated;
 -- 5. Le compte du prof : « 18 / 27 »
 -- -----------------------------------------------------------------------------
 -- Par ligne d'une séance : nombre d'élèves ACTIFS de la classe qui l'ont
--- cochée, et nombre d'élèves actifs. Jamais les noms.
+-- cochée, et nombre d'élèves actifs qui VOIENT la ligne (arrivés au plus tard
+-- à son échéance). Jamais les noms.
 create or replace function public.get_journal_homework_completion_counts(p_entry_id uuid)
 returns table (
 	homework_id uuid,
@@ -364,6 +364,9 @@ begin
 			from public.class_members m
 			where m.class_id = e.class_id
 				and m.status = 'active'
+				-- Ceux qui voient la ligne : arrivés au plus tard à son échéance
+				-- (à défaut, à sa séance), comme dans get_my_journal_homework.
+				and m.joined_at::date <= coalesce(h.due_date, e.entry_date)
 		)
 	from public.journal_entry_homework h
 	join public.class_journal_entries e on e.id = h.entry_id
@@ -373,7 +376,7 @@ end;
 $$;
 
 comment on function public.get_journal_homework_completion_counts(uuid) is
-	'Par travail d''une séance : nombre d''élèves actifs de la classe qui l''ont coché, et nombre d''élèves actifs. Réservée prof/admin (is_teacher_or_admin). Aucun nom.';
+	'Par travail d''une séance : nombre d''élèves actifs de la classe qui l''ont coché, et nombre d''élèves actifs qui voient la ligne (arrivés au plus tard à son échéance). Réservée prof/admin (is_teacher_or_admin). Aucun nom.';
 
 revoke all on function public.get_journal_homework_completion_counts(uuid) from public, anon;
 grant execute on function public.get_journal_homework_completion_counts(uuid) to authenticated;

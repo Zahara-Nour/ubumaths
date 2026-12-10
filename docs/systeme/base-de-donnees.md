@@ -406,9 +406,10 @@ _Vérifié le 2026-12-08._
   (sujets cachés retirés en SQL, migration `20261210150845`,
   [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
 - `journal_homework_completions` (`20261210150845`) : coche « Fait » d'un élève sur un travail à faire,
-  clé (travail, élève), supprimée avec la ligne. L'élève lit, pose et retire **la sienne** sur une ligne
-  de son « Mon travail » (`student_can_check_journal_homework`) ; INSERT limité à `homework_id`,
-  `student_id`. Le prof n'en lit que le **nombre** (`get_journal_homework_completion_counts`, prof/admin).
+  clé (travail, élève), supprimée avec la ligne. L'élève lit et retire **la sienne** (même parti de la
+  classe), et ne la pose que sur une ligne de son « Mon travail » (`student_can_check_journal_homework`) ;
+  INSERT limité à `homework_id`, `student_id`. Le prof n'en lit que le **nombre**, sur les élèves actifs
+  arrivés au plus tard à l'échéance (`get_journal_homework_completion_counts`, prof/admin).
   « Mon travail » lit `get_my_journal_homework(p_since)` (DEFINER, appelant seul : classes actives,
   membre actif, dû depuis son arrivée, sujets cachés retirés du texte).
   `set_journal_entry_homework` garde les identifiants : `id` d'une ligne de la séance → mise à jour

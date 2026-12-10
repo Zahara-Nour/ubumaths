@@ -850,7 +850,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'get_journal_homework_completion_counts(p_entry_id uuid)': {
 		categorie: 'prof',
 		justification:
-			'is_teacher_or_admin() sinon 42501 ; rend des NOMBRES de coches et d’élèves actifs par ligne, aucun nom (mon-travail PR 1)'
+			'is_teacher_or_admin() sinon 42501 ; rend des NOMBRES par ligne (coches, élèves actifs arrivés au plus tard à l’échéance), aucun nom (mon-travail PR 1)'
 	},
 	'get_series_items_for_launch(p_series_id uuid)': {
 		categorie: 'non-personnel',
