@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-10, ADR 0053 écrit._
 
 - **État** : phase 0 close : Q1 à Q7 tranchées (§ 4), **[ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)** écrit, `CONTEXT.md` à jour (travail à faire, Mon travail, affectation). Aucun code.
-- **Prochaine action** : phase 0 de la PR 1 (§ 5) : la question des séances futures et la question d'accès posées le 2026-12-10, puis comportements en français, puis worktree `ubumaths-wt-mon-travail`.
-- **En attente de David** : ses réponses aux deux questions de la PR 1 (§ 5).
+- **Prochaine action** : PR 1, comportements écrits (§ 5, « PR 1 — comportements proposés ») ; après validation : worktree `ubumaths-wt-mon-travail`, tests rouges, code.
+- **En attente de David** : validation des comportements de la PR 1.
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
 - **Worktree / branche** : aucun (journal sur `main`, commits de doc directs).
 - **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
@@ -71,4 +71,33 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - Le prof voit **le nombre** d'élèves qui ont coché une ligne en texte libre (« 18 / 27 »), **pas les noms**, pour commencer.
 - Une ligne en texte libre non cochée reste « en retard » **7 jours** (30 pour les affectations).
 
-**PR 1, questions posées le 2026-12-10** : (a) séances futures, la policy actuelle (`20260910110000`) cache les travaux des séances non publiées OU futures pour ne pas révéler un contrôle avant l'heure ; (b) question d'accès.
+**PR 1, questions tranchées le 2026-12-10** :
+
+- **Séances futures → A** : un travail à faire n'apparaît qu'**à partir de la date de sa séance**, publiée ou non. Raison retenue : une séance préparée d'avance est un **brouillon** qui peut changer. Ce n'est pas « révéler un contrôle » : le masque des sujets d'évaluation (`20261209000829`) les cache déjà quelle que soit la date. Corriger le commentaire de la policy `20260910110000` en ce sens.
+- **Accès validés par David** : les élèves d'une classe (membres actifs) lisent les travaux à faire des séances **non publiées** de leur classe, **du jour ou passées**, pas le contenu de ces séances ; chaque élève lit et écrit **sa seule** coche ; le prof lit le **nombre** de coches d'une ligne, sans les noms ; personne d'autre (ni autre classe, ni lien de consultation, ni camarade).
+
+### PR 1 — comportements proposés (2026-12-10, à valider)
+
+Nominal :
+
+1. Une ligne du cahier de texte apparaît dans « Mon travail » (et dans les 5 premiers de l'accueil) dès la date de sa séance, publiée ou non, rangée par son échéance : en retard, cette semaine, plus tard ; sans échéance (classe sans emploi du temps) → « Sans échéance ».
+2. La carte montre le texte de la ligne (formules comprises, sans pastilles de programme, sujets cachés masqués), la classe, « Cahier de texte » comme origine, et une case « Fait ».
+3. L'élève coche « Fait » : la carte passe dans « Fait cette semaine » et y reste 7 jours. Il peut décocher : elle revient à sa place.
+4. Le prof voit, à côté de chaque ligne de la séance, « 18 / 27 » (élèves actifs de la classe qui ont coché), sans noms.
+5. La page cahier de texte de l'élève montre aussi, dans « À venir », les travaux des séances non publiées du jour ou passées.
+6. Dans la PR 1, **toute** ligne se coche, même celle qui cite un contenu ; la PR 2 décidera du « fait » suivi des lignes qui citent (et des lignes mixtes, texte + contenu).
+
+Limites :
+
+7. Séance future : rien n'apparaît avant sa date, ni dans « Mon travail » ni dans le cahier de l'élève.
+8. Ligne non cochée dont l'échéance est passée : « en retard » pendant 7 jours, puis elle disparaît.
+9. Élève arrivé dans la classe après l'échéance d'une ligne : il ne la voit pas (pas de « en retard » pour un travail donné avant son arrivée).
+10. Élève sorti de la classe (archivé) : les lignes de cette classe quittent son « Mon travail », comme les affectations aujourd'hui.
+11. Le prof modifie le texte ou l'échéance d'une ligne : la carte suit, la coche reste. Il efface la ligne : la carte et les coches disparaissent ; le compte du prof aussi.
+12. Ligne réduite à des pastilles de programme (rien à faire pour l'élève) : n'apparaît pas.
+13. Le lien de consultation (sans compte) ne change pas : séances publiées seulement.
+
+Erreurs :
+
+14. Échec de l'enregistrement de la coche : message « La coche n'a pas été enregistrée », la case revient à son état.
+15. Coche d'une ligne qui n'est pas d'une de ses classes (requête forgée) : refusée, rien n'est écrit.
