@@ -20,6 +20,7 @@
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
 	import { STUMBLE_SECONDS, TEAMS } from '#lib/grand-prix/rules.ts';
 	import { toDisplayInstance } from '#lib/questions/public-question.ts';
+	import { MAX_ANSWER_LENGTH, MAX_ANSWER_PARTS } from '#lib/questions/submission.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { AnswerData } from '#lib/types/question-display.ts';
 	import type { AnswerResult, MissedQuestion, RiderState } from '#lib/server/grand-prix/race.ts';
@@ -28,6 +29,9 @@
 	// Constantes
 	const QUIT_HREF = '/dashboard';
 	const UNAVAILABLE = 'Le Grand Prix est indisponible, réessaie dans un instant.';
+	/** Relecture de l'état pendant l'attente et la course : une annonce perdue se rattrape */
+	const REFRESH_MS = 12_000;
+	const STATUS_RANK = { lobby: 0, running: 1, finished: 2 } as const;
 
 	let { data }: { data: PageData } = $props();
 
@@ -41,6 +45,10 @@
 	let sending = $state(false);
 	let abandoned = $state(false);
 	let stumbleTimer: ReturnType<typeof setInterval> | null = null;
+	/** Change à chaque envoi refusé : la carte de question est remontée, de nouveau répondable */
+	let attempt = $state(0);
+	/** Annonce aux lecteurs d'écran (zone permanente) */
+	let announcement = $state('');
 
 	const teamLabel = $derived(
 		rider.format === 'teams'
@@ -53,9 +61,10 @@
 	// Functions
 	function startStumble(until: string | null) {
 		if (stumbleTimer) clearInterval(stumbleTimer);
-		// Horloge de l'appareil ≠ horloge du serveur : jamais plus que la règle
+		// Horloge de l'appareil ≠ horloge du serveur : jamais plus que la règle, au moins 1 s
+		// (`until` absent = trébuchement qui vient d'arriver : la durée de la règle)
 		const remaining = until ? Math.ceil((Date.parse(until) - Date.now()) / 1000) : STUMBLE_SECONDS;
-		stumbleLeft = Math.max(0, Math.min(STUMBLE_SECONDS, remaining));
+		stumbleLeft = Math.max(1, Math.min(STUMBLE_SECONDS, remaining));
 		stumbleTimer = setInterval(() => {
 			stumbleLeft = Math.max(0, stumbleLeft - 1);
 			if (stumbleLeft === 0 && stumbleTimer) {
@@ -73,14 +82,33 @@
 		}
 		if (!response.ok) return;
 		const fresh = (await response.json()) as RiderState;
+		// Réponse en retard (annonce ou réponse arrivée entre-temps) : ne jamais reculer
+		if (STATUS_RANK[fresh.status] < STATUS_RANK[rider.status]) return;
+		if (
+			fresh.status === 'running' &&
+			rider.status === 'running' &&
+			fresh.question &&
+			rider.question &&
+			fresh.question.position < rider.question.position
+		) {
+			return;
+		}
+		// Même question : la carte n'est pas remontée (la réponse en cours de saisie reste)
 		rider = fresh;
 		if (fresh.status !== 'running') missed = null;
 	}
 
+	/** Mêmes bornes que les autres formes (`submission.ts`) : le serveur refuserait au-delà */
 	function valuesOf(answer: AnswerData): string[] | undefined {
 		if (answer.value === '') return undefined;
 		const list = Array.isArray(answer.value) ? answer.value : [answer.value];
-		return list.map((v) => String(v));
+		return list.slice(0, MAX_ANSWER_PARTS).map((v) => String(v).slice(0, MAX_ANSWER_LENGTH));
+	}
+
+	function bodyField(body: unknown, key: string): string | null {
+		if (!body || typeof body !== 'object' || !(key in body)) return null;
+		const value: unknown = (body as Record<string, unknown>)[key];
+		return typeof value === 'string' ? value : null;
 	}
 
 	async function submit(answer: AnswerData) {
@@ -96,13 +124,10 @@
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok) {
 				// Course finie, pas la bonne question, trébuchement : l'état du serveur fait foi
-				if (response.status !== 409) {
-					toaster.error(
-						body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
-							? body.error
-							: UNAVAILABLE
-					);
-				}
+				if (response.status !== 409) toaster.error(bodyField(body, 'error') ?? UNAVAILABLE);
+				const stumbledUntil = bodyField(body, 'stumbledUntil');
+				if (response.status === 409 && stumbledUntil) startStumble(stumbledUntil);
+				attempt += 1;
 				await refresh();
 				return;
 			}
@@ -112,17 +137,21 @@
 				return;
 			}
 			lastCorrect = result.isCorrect;
+			announcement = result.isCorrect ? '+1 foulée' : 'Ton cheval a trébuché !';
 			if (!result.isCorrect) {
 				missed = result.missed;
-				startStumble(result.stumbledUntil);
+				startStumble(null);
 			}
 			if (result.finished) {
-				await refresh();
+				// Le bilan est dans la réponse : pas de seconde requête
+				missed = null;
+				rider = { ...rider, status: 'finished', question: null, summary: result.summary };
 				return;
 			}
 			rider = { ...rider, question: result.next, stumbledUntil: result.stumbledUntil };
 		} catch {
 			toaster.error(UNAVAILABLE);
+			attempt += 1;
 		} finally {
 			sending = false;
 		}
@@ -154,12 +183,21 @@
 		const onVisible = () => {
 			if (document.visibilityState === 'visible') refresh().catch(() => {});
 		};
+		const onOnline = () => refresh().catch(() => {});
 		document.addEventListener('visibilitychange', onVisible);
+		window.addEventListener('online', onOnline);
+		const poll = setInterval(() => {
+			if (!abandoned && rider.status !== 'finished' && document.visibilityState === 'visible') {
+				refresh().catch(() => {});
+			}
+		}, REFRESH_MS);
 		return () => {
 			closed = true;
 			leave?.();
 			if (stumbleTimer) clearInterval(stumbleTimer);
+			clearInterval(poll);
 			document.removeEventListener('visibilitychange', onVisible);
+			window.removeEventListener('online', onOnline);
 		};
 	});
 </script>
@@ -169,6 +207,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-xl space-y-3 p-3">
+	<div class="sr-only" aria-live="polite">{announcement}</div>
 	<BackLink href={QUIT_HREF} label="Quitter la course" kind="quit" />
 
 	<header class="gp-scene flex items-center gap-3 rounded-xl px-4 py-3">
@@ -222,10 +261,7 @@
 			<div class="text-sm text-muted-foreground">Ce bilan n'est visible que sur ton appareil.</div>
 		</section>
 	{:else if missed}
-		<section
-			class="space-y-3 rounded-xl border-2 border-red-300 p-4 text-center"
-			aria-live="polite"
-		>
+		<section class="space-y-3 rounded-xl border-2 border-red-300 p-4 text-center">
 			<div class="mx-auto w-36"><Horse index={rider.teamIndex} gait="trip" /></div>
 			<h2 class="text-xl font-black text-red-700 dark:text-red-400">Ton cheval a trébuché !</h2>
 			<FlashCard
@@ -238,6 +274,7 @@
 			{#if stumbleLeft > 0}
 				<div
 					class="gp-display text-5xl text-red-700 dark:text-red-400"
+					role="timer"
 					aria-label="{stumbleLeft} secondes"
 				>
 					{stumbleLeft}
@@ -246,15 +283,24 @@
 				<Button size="lg" class="w-full" onclick={() => (missed = null)}>Repartir</Button>
 			{/if}
 		</section>
+	{:else if rider.status === 'running' && stumbleLeft > 0}
+		<!-- Page rechargée ou envoi refusé pendant un trébuchement : on attend que le cheval se relève -->
+		<section class="space-y-3 rounded-xl border-2 border-red-300 p-6 text-center">
+			<div class="mx-auto w-36"><Horse index={rider.teamIndex} gait="trip" /></div>
+			<div class="text-xl font-black text-red-700 dark:text-red-400">Ton cheval se relève…</div>
+			<div class="gp-display text-5xl" role="timer" aria-label="{stumbleLeft} secondes">
+				{stumbleLeft}
+			</div>
+		</section>
 	{:else if rider.status === 'running' && displayed && rider.question}
 		<section class="space-y-2">
 			<div class="text-center text-sm text-muted-foreground">
 				Suis ton cheval {laneLetter(rider.teamIndex)} au tableau
 			</div>
-			{#key rider.question.position}
+			{#key `${rider.question.position}-${attempt}`}
 				<div class="relative">
 					{#if lastCorrect}
-						<span class="gp-stride" aria-live="polite">+1 foulée</span>
+						<span class="gp-stride" aria-hidden="true">+1 foulée</span>
 					{/if}
 					<QuestionCard
 						instance={displayed}

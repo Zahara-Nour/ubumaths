@@ -4,7 +4,8 @@
  *
  * Seul le serveur y annonce (aucune policy d'émission, PR 1) ; chaque payload
  * est quand même validé par Zod avant d'être lu. Une annonce perdue ne casse
- * rien : l'écran relit l'état par l'API (page rechargée, reconnexion).
+ * rien : l'écran relit l'état par l'API à la jonction, au retour au premier
+ * plan, au retour du réseau et toutes les 12 s pendant l'attente et la course.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -81,8 +82,14 @@ export async function openRaceChannel(
 	channel.on('broadcast', { event: 'abandoned' }, () => handlers.abandoned?.());
 
 	// Canal privé : le jeton de session AVANT la jonction
-	await supabase.realtime.setAuth();
-	await supabaseRealtimeManager.subscribeChannel(name);
+	try {
+		await supabase.realtime.setAuth();
+		await supabaseRealtimeManager.subscribeChannel(name);
+	} catch (e) {
+		// Canal raté : retiré du cache, sinon un remontage le reprendrait mort
+		await supabaseRealtimeManager.unsubscribeChannel(name).catch(() => {});
+		throw e;
+	}
 
 	return () => {
 		supabaseRealtimeManager.unsubscribeChannel(name).catch((e: unknown) => {

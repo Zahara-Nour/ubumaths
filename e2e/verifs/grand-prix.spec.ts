@@ -196,7 +196,7 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 		const close = a.locator('.math-keyboard-close');
 		if ((await close.count()) > 0) await close.click();
 		await validate.click();
-		await expect(a.getByText('Ton cheval a trébuché !')).toBeVisible();
+		await expect(a.getByRole('heading', { name: 'Ton cheval a trébuché !' })).toBeVisible();
 		// La carte apparaît en fondu
 		await a.waitForTimeout(700);
 		await shoot(a, '07-eleve-trebuche');

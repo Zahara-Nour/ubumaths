@@ -39,6 +39,7 @@ cavaliers arrivés par écurie (noms de course, jamais un prénom), départ.
 		</div>
 		<div
 			class="gp-display gp-gold text-6xl tracking-widest lg:text-8xl"
+			role="img"
 			aria-label="Code {joinCode.split('').join(' ')}"
 		>
 			{joinCode}

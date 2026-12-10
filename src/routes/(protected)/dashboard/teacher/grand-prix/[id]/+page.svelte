@@ -35,6 +35,9 @@
 	const SERIES_HREF = '/dashboard/teacher/series';
 	const GALLOP_MS = 650;
 	const COUNTDOWN = ['3', '2', '1', 'Partez !'];
+	/** Relecture de l'état pendant l'attente et la course : une annonce perdue se rattrape */
+	const REFRESH_MS = 12_000;
+	const STATUS_RANK = { lobby: 0, running: 1, finished: 2 } as const;
 
 	let { data }: { data: PageData } = $props();
 
@@ -54,6 +57,8 @@
 	/** Annonces déjà faites (dernière ligne droite) */
 	const announced = new SvelteSet<number>();
 	let leader: number | null = untrack(() => leaderOf(data.board.teams));
+	/** Minuteurs d'animation, annulés au démontage */
+	const timers = new Set<ReturnType<typeof setTimeout>>();
 
 	const laneCount = $derived(board.teams.length);
 	const chrono = $derived.by(() => {
@@ -65,14 +70,27 @@
 	// Functions
 	const nameOf = (index: number) => laneName(board.format, index, board.riders);
 
+	function later(action: () => void, ms: number) {
+		const timer = setTimeout(() => {
+			timers.delete(timer);
+			action();
+		}, ms);
+		timers.add(timer);
+	}
+
 	function gallop(teamIndex: number) {
 		galloping.add(teamIndex);
-		setTimeout(() => galloping.delete(teamIndex), GALLOP_MS);
+		later(() => galloping.delete(teamIndex), GALLOP_MS);
 	}
 
 	function playCountdown() {
-		COUNTDOWN.forEach((step, i) => setTimeout(() => (countdown = step), i * 900));
-		setTimeout(() => (countdown = null), COUNTDOWN.length * 900);
+		// Course finie pendant le compte à rebours : il s'arrête
+		COUNTDOWN.forEach((step, i) =>
+			later(() => {
+				if (board.status === 'running') countdown = step;
+			}, i * 900)
+		);
+		later(() => (countdown = null), COUNTDOWN.length * 900);
 	}
 
 	function onJoined(payload: RaceEvents['rider_joined']) {
@@ -133,8 +151,15 @@
 		}
 		if (!response.ok) return;
 		const fresh = (await response.json()) as RaceBoard;
+		// Réponse en retard (une annonce est arrivée entre-temps) : ne jamais reculer
+		if (STATUS_RANK[fresh.status] < STATUS_RANK[board.status]) return;
+		const riders = [
+			...fresh.riders,
+			...board.riders.filter((r) => !fresh.riders.some((f) => f.raceName === r.raceName))
+		];
 		board = {
 			...fresh,
+			riders,
 			teams: fresh.teams.map((t) => ({
 				...t,
 				strides: Math.max(
@@ -222,12 +247,23 @@
 		const onVisible = () => {
 			if (document.visibilityState === 'visible') refresh().catch(() => {});
 		};
+		const onOnline = () => refresh().catch(() => {});
 		document.addEventListener('visibilitychange', onVisible);
+		window.addEventListener('online', onOnline);
+		const poll = setInterval(() => {
+			if (!abandoned && board.status !== 'finished' && document.visibilityState === 'visible') {
+				refresh().catch(() => {});
+			}
+		}, REFRESH_MS);
 		return () => {
 			closed = true;
 			leave?.();
 			clearInterval(clock);
+			clearInterval(poll);
+			for (const timer of timers) clearTimeout(timer);
+			timers.clear();
 			document.removeEventListener('visibilitychange', onVisible);
+			window.removeEventListener('online', onOnline);
 		};
 	});
 </script>

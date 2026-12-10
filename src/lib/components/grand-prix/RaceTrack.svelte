@@ -74,10 +74,11 @@ d'arrivée, commentaire du speaker. Aucun prénom : noms d'écuries ou de course
 		{commentary}
 	</p>
 
+	<div class="sr-only" aria-live="assertive">{countdown ?? ''}</div>
 	{#if countdown}
 		<div
 			class="pointer-events-none absolute inset-0 z-20 grid place-items-center"
-			aria-live="assertive"
+			aria-hidden="true"
 		>
 			{#key countdown}
 				<span class="gp-display gp-countdown text-[clamp(60px,14vw,170px)] text-white">
