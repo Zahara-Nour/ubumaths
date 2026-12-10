@@ -14,12 +14,15 @@ import {
 } from '#lib/constructions-library/classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot2.ts';
 import { LOT_3_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot3.ts';
+import { LOT_4_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot4.ts';
 import {
 	ARRIVAL_LOT_1_SUFFIX,
 	ARRIVAL_LOT_2_SUFFIX,
 	ARRIVAL_LOT_3_SUFFIX,
+	ARRIVAL_LOT_4_SUFFIX,
 	LOT_2_CONTEXT,
 	LOT_3_CONTEXT,
+	LOT_4_CONTEXT,
 	RETOUCH_SUFFIX,
 	ROTATION_ARRIVAL_RANK,
 	ROTATION_ID,
@@ -38,9 +41,11 @@ const ALL_SUFFIXES = [
 	ARRIVAL_LOT_1_SUFFIX,
 	ARRIVAL_LOT_2_SUFFIX,
 	ARRIVAL_LOT_3_SUFFIX,
+	ARRIVAL_LOT_4_SUFFIX,
 	RETOUCH_SUFFIX
 ];
 const PUBLICATION_LOT_3_SUFFIX = '_constructions_bibliotheque_publication_lot3.sql';
+const PUBLICATION_LOT_4_SUFFIX = '_constructions_bibliotheque_publication_lot4.sql';
 
 /** Les 3 anciennes constructions converties que le lot 3 remplace (journal § 12). */
 const RETIRED_BY_LOT_3 = [
@@ -70,7 +75,7 @@ function file(suffix: string): string {
 /** Rang qu'une migration d'arrivée donne à une construction, ou undefined. */
 function arrivalRank(sql: string, id: string): number | undefined {
 	const row = new RegExp(
-		`^\\t\\('${id}',[\\s\\S]*?\\$dsl\\$[\\s\\S]*?\\$dsl\\$,\\n\\t\\t'\\{\\}'::jsonb, false, '[^']*', (?:null|'(?:[^']|'')*'), (\\d+)\\)`,
+		`^\\t\\('${id}',[\\s\\S]*?\\$dsl\\$[\\s\\S]*?\\$dsl\\$,\\n\\t\\t'\\{\\}'::jsonb, false, (?:null|'[^']*'), (?:null|'(?:[^']|'')*'), (\\d+)\\)`,
 		'm'
 	).exec(sql);
 	return row ? Number(row[1]) : undefined;
@@ -112,8 +117,25 @@ describe('migrations des constructions classiques', () => {
 		expect(file(ARRIVAL_LOT_3_SUFFIX)).toBe(buildMigration(LOT_3_CONSTRUCTIONS, LOT_3_CONTEXT));
 	});
 
+	it('l’arrivée du lot 4 est celle que génère le script, hors programme sans niveau', () => {
+		const sql = file(ARRIVAL_LOT_4_SUFFIX);
+		expect(sql).toBe(buildMigration(LOT_4_CONSTRUCTIONS, LOT_4_CONTEXT));
+		const withoutGrade = LOT_4_CONSTRUCTIONS.filter((c) => c.grade === null);
+		expect(withoutGrade.length).toBeGreaterThan(0);
+		for (const c of withoutGrade) {
+			expect(sql, c.title).toMatch(
+				new RegExp(`^\\t\\('${c.id}',[\\s\\S]*?'\\{\\}'::jsonb, false, null, `, 'm')
+			);
+		}
+	});
+
 	it('jouées dans l’ordre, les migrations laissent chaque construction à son rang de la source', () => {
-		const arrivals = [ARRIVAL_LOT_1_SUFFIX, ARRIVAL_LOT_2_SUFFIX, ARRIVAL_LOT_3_SUFFIX].map(file);
+		const arrivals = [
+			ARRIVAL_LOT_1_SUFFIX,
+			ARRIVAL_LOT_2_SUFFIX,
+			ARRIVAL_LOT_3_SUFFIX,
+			ARRIVAL_LOT_4_SUFFIX
+		].map(file);
 		const publication = file(PUBLICATION_LOT_3_SUFFIX);
 		for (const c of CLASSIC_CONSTRUCTIONS) {
 			const ranks = arrivals.map((sql) => arrivalRank(sql, c.id)).filter((r) => r !== undefined);
@@ -137,6 +159,13 @@ describe('migrations des constructions classiques', () => {
 		expect(sql).not.toMatch(/\b(insert|delete|drop|truncate|dsl_script|title)\b/i);
 	});
 
+	it('la publication du lot 4 publie ses 21 brouillons, et rien d’autre', () => {
+		const sql = executed(file(PUBLICATION_LOT_4_SUFFIX));
+		expect(idsSetTo(sql, 'true').sort()).toEqual(LOT_4_CONSTRUCTIONS.map((c) => c.id).sort());
+		expect(sql.match(/^update public\.constructions$/gm)).toHaveLength(1);
+		expect(sql).not.toMatch(/\b(insert|delete|drop|truncate|dsl_script|title|rank)\b/i);
+	});
+
 	it('la retouche est celle que génère le script, et touche les 5 pages refaites', () => {
 		const lot1 = scriptsAfterMigrations([file(ARRIVAL_LOT_1_SUFFIX)]);
 		const retouches = pendingRetouches(LOT_1_CONSTRUCTIONS, lot1);
@@ -154,7 +183,9 @@ describe('migrations des constructions classiques', () => {
 	});
 
 	it('l’arrivée insère en brouillon, sans jamais écraser', () => {
-		for (const sql of [file(ARRIVAL_LOT_2_SUFFIX), file(ARRIVAL_LOT_3_SUFFIX)]) {
+		for (const sql of [ARRIVAL_LOT_2_SUFFIX, ARRIVAL_LOT_3_SUFFIX, ARRIVAL_LOT_4_SUFFIX].map(
+			file
+		)) {
 			expect(sql).toContain('on conflict (id) do nothing;');
 			expect(sql).not.toMatch(/'\{\}'::jsonb, true,/);
 			// Le rollback (en commentaire) supprime ; le SQL joué, jamais.

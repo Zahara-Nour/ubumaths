@@ -104,6 +104,7 @@ on:
       - 'src/lib/constructions-library/classiques.ts'
       - 'src/lib/constructions-library/classiques-lot2.ts'
       - 'src/lib/constructions-library/classiques-lot3.ts'
+      - 'src/lib/constructions-library/classiques-lot4.ts'
       # Bloc ```courbe : suites (parseur)
       - 'src/lib/grapheur/sequence.ts'
       # Bloc ```qr : adresse (parseur) et matrice (générateur Typst)

@@ -21,6 +21,7 @@
  * Usage :
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2 <fichier.sql>
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot3 <fichier.sql>
+ *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot4 <fichier.sql>
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts retouches <fichier.sql>
  *   (sans fichier : affiche)
  *
@@ -37,6 +38,7 @@ import {
 } from '../../src/lib/constructions-library/classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '../../src/lib/constructions-library/classiques-lot2.ts';
 import { LOT_3_CONSTRUCTIONS } from '../../src/lib/constructions-library/classiques-lot3.ts';
+import { LOT_4_CONSTRUCTIONS } from '../../src/lib/constructions-library/classiques-lot4.ts';
 
 // ============================================================================
 // TYPES
@@ -70,6 +72,7 @@ const DOLLAR_TAG = '$dsl$';
 export const ARRIVAL_LOT_1_SUFFIX = '_constructions_bibliotheque_classiques.sql';
 export const ARRIVAL_LOT_2_SUFFIX = '_constructions_bibliotheque_lot2.sql';
 export const ARRIVAL_LOT_3_SUFFIX = '_constructions_bibliotheque_lot3.sql';
+export const ARRIVAL_LOT_4_SUFFIX = '_constructions_bibliotheque_lot4.sql';
 export const RETOUCH_SUFFIX = '_constructions_bibliotheque_retouches.sql';
 
 /** Rotation (lot 2) : rang 260 à son arrivée, 400 depuis la publication du lot 3. */
@@ -97,6 +100,18 @@ export const LOT_3_CONTEXT: ArrivalContext = {
 	warning: [
 		'Aucun geste neuf : les scripts n’utilisent que des chorégraphies déjà en prod',
 		'(lots 1 et 2).'
+	]
+};
+
+export const LOT_4_CONTEXT: ArrivalContext = {
+	origin: [
+		'Chantier constructions-bibliotheque, lot 4 : art, curiosités et constructions rares',
+		'(journal docs/wip/constructions-bibliotheque-progress.md § 14).'
+	],
+	source: 'classiques-lot4.ts',
+	warning: [
+		'Aucun geste neuf : les scripts n’utilisent que des chorégraphies déjà en prod',
+		'(lots 1 et 2). Niveau null = hors programme (« Pour aller plus loin »).'
 	]
 };
 
@@ -129,7 +144,7 @@ function valuesRow(c: ClassicConstruction): string {
 		`\t(${quote(c.id)}, ${quote(c.title)},`,
 		`\t\t${quote(c.description)},`,
 		`\t\t'dsl', ${dollarQuote(c.dsl)},`,
-		`\t\t'{}'::jsonb, false, ${quote(c.grade)}, ${c.group === null ? 'null' : quote(c.group)}, ${c.rank})`
+		`\t\t'{}'::jsonb, false, ${c.grade === null ? 'null' : quote(c.grade)}, ${c.group === null ? 'null' : quote(c.group)}, ${c.rank})`
 	].join('\n');
 }
 
@@ -148,7 +163,7 @@ export function buildMigration(
 	const comment = (lines: readonly string[]) => lines.map((l) => `-- ${l}\n`).join('');
 	const ids = constructions.map((c) => `--   ${quote(c.id)}`).join(',\n');
 	const summary = constructions
-		.map((c) => `--   ${String(c.rank).padStart(3)} ${c.grade.padEnd(3)} « ${c.title} »`)
+		.map((c) => `--   ${String(c.rank).padStart(3)} ${(c.grade ?? '—').padEnd(3)} « ${c.title} »`)
 		.join('\n');
 	return `-- ============================================================================
 -- Bibliothèque de constructions : ${constructions.length} constructions classiques, EN BROUILLON
@@ -281,6 +296,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 		sql = buildMigration(lot2AsArrived(), LOT_2_CONTEXT);
 	} else if (kind === 'lot3') {
 		sql = buildMigration(LOT_3_CONSTRUCTIONS, LOT_3_CONTEXT);
+	} else if (kind === 'lot4') {
+		sql = buildMigration(LOT_4_CONSTRUCTIONS, LOT_4_CONTEXT);
 	} else if (kind === 'retouches') {
 		// État de la base avant la retouche : arrivée du lot 1 seule.
 		const before = scriptsAfterMigrations(
@@ -288,7 +305,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 		);
 		sql = buildRetouchMigration(pendingRetouches(LOT_1_CONSTRUCTIONS, before));
 	} else {
-		console.error('Usage : migration-contenu.ts lot2|lot3|retouches [fichier.sql]');
+		console.error('Usage : migration-contenu.ts lot2|lot3|lot4|retouches [fichier.sql]');
 		process.exit(1);
 	}
 	if (target) {

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3843 et `db:migrate`._
+_Mis à jour le 2026-12-10, lot 4 en cours (avant PR)._
 
-- **État** : lots 1, 2 et 3 en prod, 65 constructions publiées sur chiph.re/constructions. Lot 3 (#3843) : migrations jouées ; vérifié en prod (lecture) : 65 publiées rangées, 3 anciennes dépubliées, Rotation au rang 400, scripts des 27 égaux à la source (md5).
-- **Prochaine action** : lot 4 (art, curiosités, rares) : phase 0 validée (§ 14), 21 pages à écrire dans `ubumaths-wt-constructions-bibliotheque-lot4`.
+- **État** : lots 1 à 3 en prod (65 pages). Lot 4 (21 pages, § 14, § 15) écrit dans `classiques-lot4.ts`, migrations `…152524` (arrivée) et `…152540` (publication) ; tests verts.
+- **Prochaine action** : vérification à l'écran, revue `code-reviewer` (Opus), PR, merge, `db:migrate`.
 - **En attente de David** : rien.
-- **Pièges en cours** : `transporte` laisse A′, B′, A″, B″ (`@epure` efface aussi les points nommés) ; rosaces du lot 4 en traits seuls (pas de remplissage entre arcs) ; L184 au registre (`perpendiculaire @euclide` en un point de la droite) ; une seconde retouche demandera un autre suffixe de migration.
-- **Worktree / branche** : aucun.
+- **Pièges en cours** : L185 (`perpendiculaire @equerre` sur une demi-droite d'origine A), L186 (`@vitesse` sans effet sur les arcs) ; rosaces en traits seuls.
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot4`, `feat/constructions-lot4-art`.
 
 ## 1. Origine
 
@@ -576,3 +576,23 @@ Une PR, deux migrations (arrivée en brouillon, publication), comme le lot 3 ; r
 - **Lot 4** : les 21 pages telles quelles ; rosaces, Reuleaux et ogive en traits seuls (remplissage
   entre arcs → `outils-manquants.md`) ; ogive, trilobe, Reuleaux et entrelacs en 5e.
 - **Décisions du lot 3 prises seul** (§ 13) : validées.
+
+## 15. PR du lot 4 — art, curiosités, constructions rares (2026-12-10)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-lot4`, branche `feat/constructions-lot4-art`.
+Scripts écrits par `geometry-expert`.
+
+- **21 pages** dans `classiques-lot4.ts` : rosace (6e, rang 126) ; ogive, trilobe, Reuleaux,
+  entrelacs (5e, 251 à 257) ; 16 hors programme, niveau `null`, rangs 500 à 575.
+- **Socle** : `grade` d'une construction classique devient `LibraryGrade | null` ; générateur
+  `migration-contenu.ts lot4` (écrit `null`) ; tests : hors programme rangé après tous les niveaux.
+- **Migrations** : arrivée en brouillon `20261210152524` (générée) ; publication `20261210152540`
+  (à la main, `is_public` seul).
+- **Choix de l'agent** : ogive titrée « arc brisé équilatéral » (« tiers-point » gardé dans la
+  consigne) ; entrelacs réduit à 4 rosaces (7 rosaces = 229 s, L186) ; tangentes intérieures sans
+  chorégraphie des parallèles ; Ptolémée distinct du pentagone du lot 3 par le décagone ; Dürer
+  annoncé approché ; centres de Napoléon posés sans geste.
+- **Défauts du moteur** inscrits : L185, L186 ; troisième (charnière sans nom de `@equerre` en
+  `@squelette`) contourné par `@epure`, noté dans `constructions.md`.
+- **Tests** : bibliothèque et migrations 428 verts ; intégration 10/10, **rouges sans les 2
+  migrations : 6 sur 10**.
