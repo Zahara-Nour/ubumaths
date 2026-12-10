@@ -6,28 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, nuit du 2026-12-10 triée à la main._
+_Mis à jour le 2026-12-10, après #3837._
 
-- **État** : tests remis à jour et rejoués verts (Chrome, Android, Firefox), E102 inscrit, section de la nuit écrite ; relecture Sonnet faite et appliquée, PR ouverte.
-- **Prochaine action** : `pnpm pr:merger <n>` de la PR `test/verifs-nuit-2026-12-10` (session de David : merge autorisé), puis retirer ce bloc à l'état « aucune ».
-- **En attente de David** : lecture facilitée inaccessible pendant une série (plein écran) : voulu ou bouton dans la série ? (#2898 laissé rouge).
-- **Pièges en cours** : WebKit interdit de jour ; E102 explique les rouges iPhone (Valider sous le clavier MathLive).
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-10` · `test/verifs-nuit-2026-12-10`.
-
-Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
-que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
-David du 2026-12-06), ou par une session lancée à la main. Les nuits du 2026-11-26 au 2026-12-06
-sont triées dans le journal du chantier `verifs-auto` (`docs/archive/wip/verifs-auto/verifs-auto-progress.md`, archivé
-le 2026-12-08).
-
-**Seuil retiré le 2026-12-10 (David)** : la nuit n'ouvrait pas le tri au-delà de 15 rouges nouveaux
-(« la machine ou la base a lâché »). Les nuits du 9 (27 rouges, 7 tests) et du 10 (113 rouges,
-~27 tests) n'étaient pas des pannes : un test cassé par un changement voulu rougit sur les cinq
-navigateurs. Le tri s'ouvre désormais quel que soit le nombre (branche `feat/nuit-tri-sans-seuil`).
-
-Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
-Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
-Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+- **État** : nuit du 2026-12-10 triée (tests remis sur les changements voulus du 9, mergés) ; E102 inscrit ; seuil de 15 retiré (#3833), la nuit prochaine ouvre le tri quel que soit le nombre de rouges.
+- **Prochaine action** : aucune ; la nuit suivante dira si les rouges iPhone hors E102 (#2297, menu `/`) restent.
+- **En attente de David** : lecture facilitée inaccessible pendant une série en plein écran (633f5f0fbc) : voulu ou bouton dans la série ? (#2898 laissé rouge).
+- **Pièges en cours** : WebKit interdit de jour ; les rouges iPhone des cases de réponse viennent d'E102 (Valider sous le clavier MathLive).
+- **Worktree / branche** : aucun.
 
 ## Nuit du 2026-12-10
 
