@@ -217,14 +217,6 @@ async function coveredRows(date: string, pointId: string) {
 	);
 }
 
-/** Les rangs du cahier de texte : ouvre la branche puis la notion du « Programme travaillé » */
-async function openCahierNotion(page: Page, point: PointRow): Promise<void> {
-	await page.getByRole('button', { name: new RegExp(`^${escapeRegExp(point.branch)}`) }).click();
-	await page
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(point.notion)}\\s*\\(\\d+/\\d+\\)`) })
-		.click();
-}
-
 function cahierUrl(date: string): string {
 	return `/dashboard/teacher/cahier-texte/${classId}/${date}`;
 }
@@ -411,65 +403,32 @@ test('#1577 — prof, cahier de texte : une séance qui cite une série dont une
 // #1581 — bascule B2
 // ============================================================================
 
-test('#1581 — cahier de texte : « Programme travaillé » en branches > notions, sous-notion en étiquette ; cocher, recharger, compteur de la branche à 1 ; décocher → 0', async ({
+test('#1581 — cahier de texte : une pastille du point dans la séance, le bilan « Programme travaillé » le montre et la couverture est enregistrée (lecture seule)', async ({
 	page
 }) => {
 	test.setTimeout(120_000);
+	// Cases à cocher retirées le 2026-12-08 (f91b38efce) : le texte fait foi, une pastille `[[point:`
+	// compte (source « manual »). Le point sert ensuite à l'Avancement (test suivant). Le retrait d'une
+	// pastille est couvert par src/lib/server/__tests__/curriculum-coverage-pastilles.test.ts.
+	const id = await entryId(DATES.journal);
+	await sql(
+		`update class_journal_entries set lesson_content = coalesce(lesson_content, '') || $2
+		 where id = $1 and position($2 in coalesce(lesson_content, '')) = 0`,
+		[id, `\n\n[[point:${subPoint.id}|${subPoint.name}]]`]
+	);
 	await login(page, TEACHER.email, TEACHER.password);
 	await open(page, cahierUrl(DATES.journal));
 	await expect(page.getByText('Programme travaillé')).toBeVisible();
-
-	const branchButton = page.getByRole('button', {
-		name: new RegExp(`^${escapeRegExp(subPoint.branch)}`)
-	});
-	await expect(branchButton).toBeVisible();
-	// Branche sans compteur : rien de coché
-	await expect(branchButton).toHaveText(subPoint.branch);
-	await openCahierNotion(page, subPoint);
-	// Le ratio de la notion : 0 point coché sur le total de la notion
-	await expect(
-		page.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(subPoint.notion)}\\s*\\(0/${subPoint.total}\\)`)
-		})
-	).toBeVisible();
-	// La sous-notion est une étiquette à côté du point
-	const box = checkboxOf(page, subPoint);
-	await expect(box).toBeVisible();
-	await expect(
-		page
-			.locator('div.checkbox-wrapper', { has: box })
-			.getByText(subPoint.sub as string, { exact: true })
-	).toBeVisible();
-
-	await box.click();
-	await expect(box).toBeChecked();
-	await expect.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).length).toBe(1);
-	// Enregistrer la séance, recharger : toujours coché, compteur de la branche à 1
+	const bilan = page.locator('[data-slot="card"]', { hasText: 'Programme travaillé' });
+	await expect(bilan.locator('li', { hasText: subPoint.name })).toBeVisible();
+	await expect(bilan.getByRole('checkbox')).toHaveCount(0);
+	// Enregistrer : la couverture est recalculée d'après le texte
 	await page.getByRole('button', { name: 'Enregistrer' }).click();
 	await page.waitForLoadState('networkidle');
-	await open(page, cahierUrl(DATES.journal));
-	await expect(
-		page.getByRole('button', { name: new RegExp(`^${escapeRegExp(subPoint.branch)}`) })
-	).toContainText('1');
-	await page.getByRole('button', { name: new RegExp(`^${escapeRegExp(subPoint.branch)}`) }).click();
-	await page
-		.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(subPoint.notion)}\\s*\\(1/${subPoint.total}\\)`)
-		})
-		.click();
-	await expect(checkboxOf(page, subPoint)).toBeChecked();
-	await page.screenshot({ path: `${SHOTS}/1581-cahier-coche.png`, fullPage: true });
-
-	// Décocher : le compteur disparaît, la base est vide
-	await checkboxOf(page, subPoint).click();
-	await expect(checkboxOf(page, subPoint)).not.toBeChecked();
-	await expect.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).length).toBe(0);
-	await expect(
-		page.getByRole('button', { name: new RegExp(`^${escapeRegExp(subPoint.branch)}`) })
-	).toHaveText(subPoint.branch);
-	// Recocher pour la suite (Avancement)
-	await checkboxOf(page, subPoint).click();
-	await expect.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).length).toBe(1);
+	await expect
+		.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).map((r) => r.source))
+		.toEqual(['manual']);
+	await page.screenshot({ path: `${SHOTS}/1581-cahier-pastille.png`, fullPage: true });
 });
 
 test('#1581 — Avancement de la même classe : même arbre, le point compté une seule fois', async ({
