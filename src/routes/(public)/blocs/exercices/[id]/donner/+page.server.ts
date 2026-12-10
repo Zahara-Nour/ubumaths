@@ -5,6 +5,7 @@
  *
  * Tout prof, sur son exercice ou un exercice public (l'API refuse le reste). Les affectations
  * sont lues par l'API ; les classes et les élèves, comme les autres pages « Assigner ».
+ * Exercice archivé : pas de formulaire (il ne se donne plus), la liste et « Retirer » restent.
  */
 import { error } from '@sveltejs/kit';
 
@@ -72,7 +73,12 @@ export const load: PageServerLoad = async ({ fetch, params, locals, url }) => {
 	}
 
 	return {
-		exercice: { id: exercice.id, title: exercice.title, is_public: exercice.is_public },
+		exercice: {
+			id: exercice.id,
+			title: exercice.title,
+			is_public: exercice.is_public,
+			archive: exercice.archived_at !== null
+		},
 		auteur,
 		affectations,
 		classes: classes.map((classe) => ({

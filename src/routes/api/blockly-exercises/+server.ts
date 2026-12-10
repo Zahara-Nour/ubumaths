@@ -1,7 +1,8 @@
 /**
  * /api/blockly-exercises — exercices Blocs
  *
- * GET  : exercices publics (anon compris) ; `?mine=true` : ceux du prof connecté (publics ou non).
+ * GET  : exercices publics non archivés (anon compris) ; `?mine=true` : ceux du prof connecté
+ *        (publics ou non) non archivés, `&archived=true` : ses archivés.
  * POST : un prof crée un exercice ; refusé si sa solution ne réussit pas ses propres cas.
  *
  * Accès : `src/lib/server/blockly-exercises.ts` (la RLS fait la frontière, l'API n'élargit rien).
@@ -30,7 +31,7 @@ import type { RequestHandler } from './$types';
 const logger = createServerLogger('api/blockly-exercises/+server');
 
 /** Liste : sans le programme de départ (lourd), ni l'auteur (un identifiant de prof). */
-const COLONNES_LISTE = 'id, title, level, is_public, created_at, updated_at';
+const COLONNES_LISTE = 'id, title, level, is_public, archived_at, created_at, updated_at';
 
 /** PostgREST : `offset` au-delà du total, avec `count: 'exact'` (416). */
 const HORS_DU_TOTAL = 'PGRST103';
@@ -44,14 +45,17 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 	if (!requete.success) {
 		throw error(400, `Paramètres invalides : ${messageZod(requete.error.issues)}`);
 	}
-	const { mine, level, limit, offset } = requete.data;
+	const { mine, archived, level, limit, offset } = requete.data;
 
 	let query = locals.supabase.from('blockly_exercises').select(COLONNES_LISTE, { count: 'exact' });
 	if (mine === 'true') {
 		const { user } = await requireRole(locals, 'teacher');
 		query = query.eq('author_id', user.id);
+		query =
+			archived === 'true' ? query.not('archived_at', 'is', null) : query.is('archived_at', null);
 	} else {
-		query = query.eq('is_public', true);
+		// Un exercice public archivé sort de la liste ; son lien direct reste ouvert (Q2).
+		query = query.eq('is_public', true).is('archived_at', null);
 	}
 	if (level) query = query.eq('level', level);
 

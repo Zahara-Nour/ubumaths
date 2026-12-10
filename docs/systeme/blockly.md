@@ -234,11 +234,15 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
 « Lancer » a besoin des valeurs), `lireSolution`, `enregistrerExercice` (fonction
 `save_blockly_exercise`, SECURITY INVOKER : exercice et solution dans une transaction).
 
-- `GET /api/blockly-exercises` : exercices publics (anon compris), `?mine=true` ceux du prof ;
-  sans `author_id` ni programme de départ ; au-delà du total, liste vide.
+- `GET /api/blockly-exercises` : exercices publics non archivés (anon compris), `?mine=true` ceux
+  du prof non archivés, `&archived=true` ses archivés ; sans `author_id` ni programme de départ ;
+  au-delà du total, liste vide.
 - `POST /api/blockly-exercises`, `PUT` / `DELETE /api/blockly-exercises/[id]` : prof auteur
   (l'admin non : contenu pédagogique) ; refus (400, `problemes`) si `problemesDeLaSolution` n'est
   pas vide ; exercice d'un autre → 404.
+- `PATCH /api/blockly-exercises/[id]` (`{ archive: boolean }`, corps ≤ 200 octets) : l'auteur
+  archive ou désarchive (`archived_at`) ; `updated_at` ne bouge pas (il nomme le programme gardé
+  par l'élève et l'essai) ; élève, admin 403 ; exercice qu'il ne possède pas 404.
 - `GET /api/blockly-exercises/[id]` : 404 si la RLS ne rend pas l'exercice ; l'auteur reçoit
   solution et configuration, les autres `configurationPublique`, sans `author_id`.
 - `POST /api/blockly-exercises/[id]/verifier` : ouvert sans compte, 20 par minute (personne ou
@@ -278,6 +282,13 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
   posées dans les entrées d'un bloc figé (ombres) restent modifiables : ce qui est dans ses
   entrées est à l'élève (règle de `figesIntacts`) ; pour figer une valeur, y poser un vrai bloc
   et le figer.
+- **Archiver** (journal `blockly-suites` § 2, Q6 A, 2026-12-10) : un exercice archivé sort de la
+  liste publique et de l'onglet « En cours » de « Mes exercices » (onglet « Archivés »,
+  `?onglet=archives`, bouton « Désarchiver ») ; rien n'est effacé ; il **ne se donne plus**
+  (409 de l'API, refus de la RLS) ; ce qui a déjà été donné continue (« Mon travail »,
+  « Vérifier », résultats) ; le lien direct reste ouvert ; il se modifie comme les autres. Sa page
+  porte le badge « Archivé » pour un prof ; « Donner » n'y montre plus le formulaire, seulement
+  les affectations et « Retirer ».
 - **`/blocs/exercices/mes-exercices`**, **`/nouveau`** (`?copie=<id>` : un de ses exercices,
   titre « (copie) », jamais public d'office), **`/[id]/modifier`** : prof (connexion d'abord,
   403 pour un autre rôle ; modifier : l'auteur, seul à recevoir la solution). Avant l'envoi, le
@@ -319,6 +330,8 @@ est un essai enregistré** (« Lancer » reste libre). Accès et tables :
   données, élèves à leur nom, et tout élève qui a des essais) : `reussi` (un essai réussi suffit,
   pour de bon), `pas_encore`, `pas_commence`, nombre d'essais, date du dernier — totaux agrégés
   en base (`blockly_exercise_attempt_totals`), jamais coupés à 1 000 lignes.
+- `POST /api/blockly-exercises/[id]/affectations` : exercice archivé → 409 (« désarchive-le »
+  pour l'auteur).
 - `DELETE /api/blockly-exercises/[id]` : 409 tant que l'exercice est donné ou a des essais.
 - **Verdict enregistré** = celui que l'élève a reçu (cas cachés réduits à leur verdict) ; un
   essai garde le verdict de la version vérifiée (`exercise_updated_at`).

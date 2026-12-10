@@ -716,7 +716,7 @@ Liens : `exercise_id` → `blockly_exercises`
 
 ### `blockly_exercises`
 
-`author_id` · `created_at` · `id` · `instructions` · `is_public` · `level` · `starter` · `title` · `updated_at`
+`archived_at?` · `author_id` · `created_at` · `id` · `instructions` · `is_public` · `level` · `starter` · `title` · `updated_at`
 
 Liens : `author_id` → `profiles`
 

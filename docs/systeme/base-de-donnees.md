@@ -817,6 +817,8 @@ Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Dé
 - `blockly_exercises` : titre, consigne, niveau (`ecole`, `college`, `lycee`), programme de départ
   (`starter`, état Blockly, blocs figés compris). **Public** : lisible par tous, `anon` compris ;
   sinon l'auteur seul. Seul un prof crée, modifie, supprime, et seulement ce qui est à lui.
+  `archived_at` (migration `20261210055917`) : archivé par l'auteur, hors des listes ; la lecture
+  ne change pas, seule l'écriture d'une affectation le refuse.
 - `blockly_exercise_solutions` (1-1, `ON DELETE CASCADE`) : solution et configuration (cas cachés
   compris, affichages attendus, exigences) : **l'auteur seul**, ni l'élève, ni `anon`, ni l'admin
   (décision de David, 2026-12-09). Le serveur la lit par le client service pour « Vérifier » et
@@ -829,8 +831,8 @@ Exercices Blocs (chantier `blockly-playground`, migration `20261209152903`). Dé
   classe **ou** à un élève (date limite, nombre d'essais 1 à 100, facultatifs), une fois par
   classe ou par élève. Lu par le prof (`is_teacher()`, l'admin **non**) et par l'élève concerné :
   à son nom, ou classe où il est **actif** (l'archivé perd ce qui a été donné à la classe).
-  Écrit par le prof à son nom, pour un exercice à lui ou public, à une classe ou à un élève
-  inscrit ; retiré par celui qui l'a fait.
+  Écrit par le prof à son nom, pour un exercice à lui ou public **non archivé**, à une classe ou
+  à un élève inscrit ; retiré par celui qui l'a fait.
 - `blockly_exercise_attempts` : chaque « Vérifier » d'un exercice donné (programme, verdict tel
   que l'élève l'a reçu, réussi, en retard, `updated_at` de l'exercice vérifié). **Écrit par le
   serveur seul** (client service, après sa vérification) : aucune personne connectée n'a
@@ -851,7 +853,7 @@ Gardes : `tests/integration/blocs-exercices-rls.test.ts` et `blocs-affectations-
 cas caché ne sort, essais bornés). Code : `src/lib/server/blockly-exercises.ts`,
 `src/lib/server/blockly-exercise-assignments.ts`, `src/routes/api/blockly-exercises`.
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-10._
 
 ### Messagerie, notifications, modération
 
