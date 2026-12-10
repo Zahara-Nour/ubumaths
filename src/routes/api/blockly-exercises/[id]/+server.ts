@@ -7,6 +7,9 @@
  *          service APRÈS la lecture de l'exercice sous leur RLS, et pas l'identifiant de l'auteur.
  * PUT    : l'auteur remplace l'exercice et sa solution d'un coup ; refusé si la solution ne
  *          réussit pas ses cas.
+ * PATCH  : l'auteur archive (`{ archive: true }`) ou désarchive (`false`) ; `updated_at` ne bouge
+ *          pas (il nomme le programme gardé par l'élève et ses essais). Archivé : hors des
+ *          listes, ne se donne plus ; ce qui a été donné continue (`blockly-suites` § 2, Q6 A).
  * DELETE : l'auteur le supprime (la solution part avec, ON DELETE CASCADE) ; refusé (409) tant
  *          qu'il est donné, ou qu'il a des essais d'élèves (clés étrangères des affectations et
  *          des essais, migration `20261209183516_blocs_affectations_essais.sql`).
@@ -14,6 +17,7 @@
 import { error } from '@sveltejs/kit';
 
 import {
+	archivageSchema,
 	COLONNES_EXERCICE,
 	CORPS_EXERCICE_MAX,
 	configurationPublique,
@@ -37,6 +41,9 @@ import type { RequestHandler } from './$types';
 // ============================================================================
 
 const logger = createServerLogger('api/blockly-exercises/[id]/+server');
+
+/** Corps d'un archivage : `{ "archive": true }`. */
+const CORPS_ARCHIVAGE_MAX = 200;
 
 // ============================================================================
 // HANDLERS
@@ -123,6 +130,28 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	return Response.json({
 		exercice: { ...exercice, solution: saisi.solution, configuration: saisi.configuration }
 	});
+};
+
+export const PATCH: RequestHandler = async ({ locals, params, request }) => {
+	const exerciceId = validateUuidParam(params.id);
+	const { user } = await requireRole(locals, 'teacher');
+	const corps = archivageSchema.safeParse(await lireCorpsJson(request, CORPS_ARCHIVAGE_MAX));
+	if (!corps.success) throw error(400, messageZod(corps.error.issues));
+
+	const { data, error: erreur } = await locals.supabase
+		.from('blockly_exercises')
+		.update({ archived_at: corps.data.archive ? new Date().toISOString() : null })
+		.eq('id', exerciceId)
+		.eq('author_id', user.id)
+		.select('id, archived_at');
+	if (erreur) {
+		logger.error('Archivage d’un exercice Blocs impossible :', erreur);
+		throw error(500, 'Impossible d’archiver l’exercice');
+	}
+	// RLS : zéro ligne sans erreur si l'exercice n'est pas à lui
+	const exercice = data?.[0];
+	if (!exercice) throw error(404, 'Exercice introuvable');
+	return Response.json({ exercice });
 };
 
 export const DELETE: RequestHandler = async ({ locals, params }) => {

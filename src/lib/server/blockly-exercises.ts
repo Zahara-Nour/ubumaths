@@ -93,7 +93,7 @@ export const LISTE_MAX = 100;
 
 /** Colonnes de l'exercice (rien de la solution : elle n'est pas dans cette table). */
 export const COLONNES_EXERCICE =
-	'id, author_id, title, instructions, level, is_public, starter, created_at, updated_at';
+	'id, author_id, title, instructions, level, is_public, starter, archived_at, created_at, updated_at';
 
 // ============================================================================
 // SCHÉMAS
@@ -131,6 +131,9 @@ export const exerciceBlocsSchema = z.object({
 
 export type ExerciceBlocsSaisi = z.infer<typeof exerciceBlocsSchema>;
 
+/** Archiver (`true`) ou désarchiver (`false`) un exercice (journal `blockly-suites` § 2, Q6 A). */
+export const archivageSchema = z.object({ archive: z.boolean() }).strict();
+
 /**
  * « Vérifier » : le programme, et sur un exercice donné l'affectation, pour que l'essai
  * s'enregistre (journal `blockly-playground` § 11, Q2).
@@ -142,6 +145,8 @@ export const verifierSchema = z.object({
 
 export const listeSchema = z.object({
 	mine: z.enum(['true', 'false']).optional(),
+	/** Avec `mine=true` : l'onglet « Archivés » de « Mes exercices ». */
+	archived: z.enum(['true', 'false']).optional(),
 	level: z.enum(NIVEAUX_BLOCS).optional(),
 	limit: z.coerce.number().int().min(1).max(LISTE_MAX).default(50),
 	offset: z.coerce.number().int().min(0).max(100_000).default(0)

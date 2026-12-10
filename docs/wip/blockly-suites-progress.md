@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3831._
+_Mis à jour le 2026-12-10, PR (d) en cours._
 
-- **État** : (a) fonctions (#3827) et (b) « demander un nombre » + « renvoyer » (#3831) mergées, pas en prod (`deploy:prod` sur demande de David) · **Prochaine action** : (d) « Archiver » un exercice de « Mes exercices » (Q6 A, § 2) : nouveau worktree `ubumaths-wt-blockly-suites-archiver`, branche `feat/blockly-archiver` (migration probable : poser d'abord la question d'accès à David) ; puis (c) chapitre de « Mon cours » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : aucun.
+- **État** : (a) fonctions (#3827) et (b) « demander un nombre » (#3831) mergées, pas en prod ; (d) « Archiver » codée, en revue (§ 5) · **Prochaine action** : ouvrir la PR (d), CI, merge ; puis (c) chapitre de « Mon cours » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS ; migration `20261210055917` additive → `db:migrate` au merge · **Worktree / branche** : `ubumaths-wt-blockly-suites-archiver`, `feat/blockly-archiver`.
 
 ## 1. Origine
 
@@ -48,3 +48,12 @@ Suite du chantier `blockly-playground` (clos le 2026-12-09, journal `docs/archiv
 - **Aperçu Python** : `float(input('…'))`.
 - **Vu à l'écran** (Chromium, serveur du worktree, 1440 × 900) : deux questions puis la somme (« Premier nombre ? 3,5 / Second nombre ? 4 / 7,5 »), « abc » refusé (« Écris un nombre. »), « Arrêter », catégorie « Fonctions » avec « renvoyer » ; 0 erreur de console.
 - **Revue `code-reviewer` (opus)** : aucun bloquant. Corrigé : (1) test de `verifierExercice` avec un état forgé qui contient le bloc (un seul message, étape `programme`) ; (2) test de composant (navigateur) du parcours : focus, « Écris un nombre », graine gardée entre deux relances (vu rouge en retirant la graine à chaque relance), « Arrêter », bloc refusé sans `demander` ; (4) espaces insécables acceptés dans la réponse ; (5) champ sorti de la région `role="log"`, focus après `tick()`. (3) aperçu Python : espace après la question comme dans la console ; `float` assumé (aperçu jamais exécuté).
+
+## 5. PR (d) — « Archiver » (2026-12-10, branche `feat/blockly-archiver`)
+
+- **Tranché par David le 2026-12-10** (« je valide ») : question d'accès → personne ne gagne de lecture ; (1) ce qui a été donné continue (« Mon travail », « Vérifier », résultats), seul « donner à nouveau » est refusé ; (2) public archivé : hors de la liste publique, lien direct ouvert ; (3) désarchiver à tout moment ; (4) modifier un archivé : permis.
+- **Base** (migration `20261210055917_blocs_exercices_archives.sql`, additive) : `blockly_exercises.archived_at` ; policy d'écriture des affectations + `e.archived_at IS NULL` ; index public partiel `WHERE is_public AND archived_at IS NULL`. Lecture inchangée. Pas de trigger : archiver ne touche pas `updated_at` (clé du programme gardé par l'élève).
+- **API** : `PATCH /api/blockly-exercises/[id]` `{ archive }` ; listes filtrées (`archived=true` pour l'onglet) ; donner un archivé → 409.
+- **Pages** : onglets « En cours » / « Archivés » de « Mes exercices » (`?onglet=archives`), boutons Archiver / Désarchiver, « Donner » caché dans l'onglet « Archivés » ; page « Donner » : note, sans formulaire, affectations et « Retirer » gardés ; badge « Archivé » pour un prof sur la page de l'exercice.
+- **Tests** (vus rouges sans la migration ni la route : 4 rouges) : `blocs-affectations-rls.test.ts` (archivé non donnable, par l'auteur ni public par un autre ; désarchivé donnable ; déjà donné lu par l'élève ; public archivé lu par anon ; archiver ce qui n'est pas à soi refusé) ; `blocs-affectations-routes.test.ts` (listes, 409, « Vérifier » encore, désarchiver ; 403 / 404 / 400).
+- **Vu à l'écran** (Chromium, serveur du worktree 5177, compte prof, 1440 × 900) : onglets, icônes Archiver / Désarchiver, page « Donner » d'un archivé (note, « Déjà donné à », « Retirer ») ; 0 erreur de console.

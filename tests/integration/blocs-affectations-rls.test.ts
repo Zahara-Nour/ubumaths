@@ -505,4 +505,111 @@ describe('exercices Blocs donnés : affectations et essais', () => {
 		const anonyme = await totaux(clientAnonyme());
 		expect(anonyme.error?.code).toBe('42501');
 	});
+	// --- Archiver (journal `blockly-suites` § 2, Q6 A, validé le 2026-12-10) -----------------
+
+	it('un exercice archivé ne se donne plus, ni par son auteur ni, public, par un autre ; désarchivé, si', async () => {
+		const client = await clientFor(prof.email);
+		const aArchiver = await creerExercice(client, prof.id, 'zz-archivé', true);
+		const archive = await client
+			.from('blockly_exercises')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', aArchiver)
+			.select('id');
+		expect(archive.data).toHaveLength(1);
+
+		const donne = await client
+			.from('blockly_exercise_assignments')
+			.insert({ exercise_id: aArchiver, class_id: autreClasseId, assigned_by: prof.id })
+			.select('id');
+		expect(donne.data ?? []).toHaveLength(0);
+		expect(donne.error?.code).toBe('42501');
+
+		// Public d'un autre, archivé par son auteur : le prof ne le donne pas non plus
+		const archivePublic = await service
+			.from('blockly_exercises')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', publicAutreProfId)
+			.select('id');
+		expect(archivePublic.data).toHaveLength(1);
+		const donnePublic = await client
+			.from('blockly_exercise_assignments')
+			.insert({ exercise_id: publicAutreProfId, student_id: actif.id, assigned_by: prof.id })
+			.select('id');
+		expect(donnePublic.data ?? []).toHaveLength(0);
+
+		// Désarchivé : il se donne de nouveau
+		await client
+			.from('blockly_exercises')
+			.update({ archived_at: null })
+			.eq('id', aArchiver)
+			.select('id');
+		const redonne = await client
+			.from('blockly_exercise_assignments')
+			.insert({ exercise_id: aArchiver, class_id: autreClasseId, assigned_by: prof.id })
+			.select('id');
+		expect(redonne.error).toBeNull();
+		expect(redonne.data).toHaveLength(1);
+
+		await service
+			.from('blockly_exercises')
+			.update({ archived_at: null })
+			.eq('id', publicAutreProfId);
+	});
+
+	it('archivé, l’exercice déjà donné reste lu par l’élève ; public, par anon (lien direct)', async () => {
+		// Exercice non public donné à la classe de l'élève actif, puis archivé
+		const client = await clientFor(prof.email);
+		const donneId = await creerExercice(client, prof.id, 'zz-donné-puis-archivé', false);
+		const donne = await client
+			.from('blockly_exercise_assignments')
+			.insert({ exercise_id: donneId, class_id: classeId, assigned_by: prof.id })
+			.select('id')
+			.single();
+		if (donne.error) throw new Error(`affectation impossible : ${donne.error.message}`);
+		const archive = await client
+			.from('blockly_exercises')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', donneId)
+			.select('id');
+		expect(archive.data).toHaveLength(1);
+		const eleveActif = await clientFor(actif.email);
+		expect(await idsLus(eleveActif, 'blockly_exercises', [donneId])).toEqual([donneId]);
+		expect(await idsLus(eleveActif, 'blockly_exercise_assignments', [donne.data.id])).toEqual([
+			donne.data.id
+		]);
+
+		await service
+			.from('blockly_exercises')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', publicAutreProfId);
+		try {
+			expect(await idsLus(clientAnonyme(), 'blockly_exercises', [publicAutreProfId])).toEqual([
+				publicAutreProfId
+			]);
+		} finally {
+			await service
+				.from('blockly_exercises')
+				.update({ archived_at: null })
+				.eq('id', publicAutreProfId);
+		}
+	});
+
+	it('le prof n’archive pas l’exercice d’un autre ; l’élève n’archive rien', async () => {
+		const parLeProf = await (
+			await clientFor(prof.email)
+		)
+			.from('blockly_exercises')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', publicAutreProfId)
+			.select('id');
+		expect(parLeProf.data ?? []).toHaveLength(0);
+		const parLEleve = await (
+			await clientFor(actif.email)
+		)
+			.from('blockly_exercises')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', priveId)
+			.select('id');
+		expect(parLEleve.data ?? []).toHaveLength(0);
+	});
 });

@@ -656,6 +656,7 @@ export type Database = {
 			};
 			blockly_exercises: {
 				Row: {
+					archived_at: string | null;
 					author_id: string;
 					created_at: string;
 					id: string;
@@ -668,6 +669,7 @@ export type Database = {
 				};
 				ComputedFields: never;
 				Insert: {
+					archived_at?: string | null;
 					author_id: string;
 					created_at?: string;
 					id?: string;
@@ -679,6 +681,7 @@ export type Database = {
 					updated_at?: string;
 				};
 				Update: {
+					archived_at?: string | null;
 					author_id?: string;
 					created_at?: string;
 					id?: string;

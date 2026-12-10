@@ -22,8 +22,15 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
-import { POST as creerRoute } from '../../src/routes/api/blockly-exercises/+server';
-import { DELETE as supprimerRoute } from '../../src/routes/api/blockly-exercises/[id]/+server';
+import {
+	GET as listerRoute,
+	POST as creerRoute
+} from '../../src/routes/api/blockly-exercises/+server';
+import {
+	DELETE as supprimerRoute,
+	GET as lireRoute,
+	PATCH as archiverRoute
+} from '../../src/routes/api/blockly-exercises/[id]/+server';
 import { POST as verifierRoute } from '../../src/routes/api/blockly-exercises/[id]/verifier/+server';
 import {
 	GET as affectationsRoute,
@@ -610,5 +617,70 @@ describe('exercices Blocs donnés : routes', () => {
 		const lu = await appeler(essaisRoute, eleve, { id: priveId });
 		expect((lu.corps as { essais: unknown[] }).essais).toHaveLength(2);
 		expect((await appeler(supprimerRoute, prof, { id: priveId })).status).toBe(409);
+	});
+	// --- 4. Archiver (journal `blockly-suites` § 2, Q6 A, validé le 2026-12-10) --------------
+
+	it('archiver : hors des listes, plus donnable (409), l’élève qui l’a reçu vérifie encore ; désarchiver le rend donnable', async () => {
+		const cree = await appeler(creerRoute, prof, { corps: exercice('zz-à-archiver', true) });
+		expect(cree.status).toBe(201);
+		const id = (cree.corps as { exercice: { id: string } }).exercice.id;
+		const affectation = await donner(prof, id, { classId: classeId });
+
+		const archive = await appeler(archiverRoute, prof, { id, corps: { archive: true } });
+		expect(archive.status).toBe(200);
+		expect(
+			(archive.corps as { exercice: { archived_at: string | null } }).exercice.archived_at
+		).not.toBeNull();
+
+		const idsDe = (reponse: Awaited<ReturnType<typeof appeler>>) =>
+			(reponse.corps as { exercices: { id: string }[] }).exercices.map((e) => e.id);
+		// Hors de la liste publique et de « Mes exercices », dans l'onglet « Archivés »
+		expect(idsDe(await appeler(listerRoute, eleve))).not.toContain(id);
+		expect(idsDe(await appeler(listerRoute, prof, { recherche: '?mine=true' }))).not.toContain(id);
+		expect(
+			idsDe(await appeler(listerRoute, prof, { recherche: '?mine=true&archived=true' }))
+		).toEqual([id]);
+
+		// Le lien direct reste ouvert ; l'élève qui l'a reçu vérifie encore (Q1, Q2)
+		expect((await appeler(lireRoute, eleve, { id })).status).toBe(200);
+		const verifie = await appeler(verifierRoute, eleve, {
+			id,
+			corps: { programme: programme(2), affectationId: affectation }
+		});
+		expect(verifie.status).toBe(200);
+		expect(verifie.corps).toMatchObject({ verdict: { reussi: true }, essai: { numero: 1 } });
+
+		// Plus donnable
+		const redonne = await appeler(donnerRoute, prof, { id, corps: { classId: autreClasseId } });
+		expect(redonne.status).toBe(409);
+		expect(redonne.texte).toContain('archivé');
+
+		// Désarchiver (Q3)
+		const desarchive = await appeler(archiverRoute, prof, { id, corps: { archive: false } });
+		expect(desarchive.status).toBe(200);
+		expect(idsDe(await appeler(listerRoute, prof, { recherche: '?mine=true' }))).toContain(id);
+		await donner(prof, id, { classId: autreClasseId });
+	});
+
+	it('archiver : l’élève et l’admin 403, exercice introuvable 404, corps invalide 400', async () => {
+		expect(
+			(await appeler(archiverRoute, eleve, { id: publicId, corps: { archive: true } })).status
+		).toBe(403);
+		expect(
+			(await appeler(archiverRoute, admin, { id: publicId, corps: { archive: true } })).status
+		).toBe(403);
+		// Mono-professeur : « l'exercice d'un autre » est ici un exercice qu'il ne lit pas
+		expect(
+			(await appeler(archiverRoute, prof, { id: crypto.randomUUID(), corps: { archive: true } }))
+				.status
+		).toBe(404);
+		expect(
+			(await appeler(archiverRoute, prof, { id: publicId, corps: { archive: 'oui' } })).status
+		).toBe(400);
+		// Rien n'a bougé
+		const lu = await appeler(lireRoute, prof, { id: publicId });
+		expect(
+			(lu.corps as { exercice: { archived_at: string | null } }).exercice.archived_at
+		).toBeNull();
 	});
 });

@@ -1,11 +1,14 @@
 <!--
   /blocs/exercices/mes-exercices — les exercices Blocs du prof (journal `blockly-playground`,
   PR 2c) : ouvrir, copier le lien, modifier, copier l'exercice, supprimer ; donner et résultats
-  (PR 3b).
+  (PR 3b). Onglets « En cours » / « Archivés », archiver et désarchiver (journal `blockly-suites`
+  § 2, Q6 A) : l'archivé sort de la liste et ne se donne plus, rien n'est effacé.
 -->
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import {
+		Archive,
+		ArchiveRestore,
 		ChartColumn,
 		Copy,
 		CopyPlus,
@@ -27,6 +30,13 @@
 	/** Exercice dont la suppression attend la confirmation. */
 	let aSupprimer = $state<{ id: string; title: string } | null>(null);
 	let suppression = $state(false);
+	/** Exercice dont l'archivage (ou le désarchivage) est en cours. */
+	let archivage = $state<string | null>(null);
+
+	const ONGLETS = [
+		{ href: '/blocs/exercices/mes-exercices', label: 'En cours', archives: false },
+		{ href: '/blocs/exercices/mes-exercices?onglet=archives', label: 'Archivés', archives: true }
+	];
 
 	async function copierLien(id: string): Promise<void> {
 		try {
@@ -34,6 +44,27 @@
 			toaster.success('Lien copié');
 		} catch {
 			toaster.error('Impossible de copier le lien');
+		}
+	}
+
+	async function archiver(id: string, archive: boolean): Promise<void> {
+		if (archivage) return;
+		archivage = id;
+		try {
+			const reponse = await fetch(`/api/blockly-exercises/${id}`, {
+				method: 'PATCH',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ archive })
+			});
+			if (!reponse.ok) throw new Error(`(${reponse.status})`);
+			toaster.success(archive ? 'Exercice archivé' : 'Exercice remis dans « En cours »');
+			await invalidateAll();
+		} catch (e) {
+			toaster.error(
+				`${archive ? 'Archivage' : 'Désarchivage'} impossible ${e instanceof Error ? e.message : ''}`.trim()
+			);
+		} finally {
+			archivage = null;
 		}
 	}
 
@@ -78,9 +109,23 @@
 		</div>
 	</div>
 
+	<nav aria-label="Mes exercices" class="flex gap-1 border-b border-border">
+		{#each ONGLETS as onglet (onglet.href)}
+			<a
+				href={onglet.href}
+				aria-current={onglet.archives === data.archives ? 'page' : undefined}
+				class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {onglet.archives === data.archives
+					? 'border-primary text-foreground'
+					: 'border-transparent text-muted-foreground hover:text-foreground'}"
+			>
+				{onglet.label}
+			</a>
+		{/each}
+	</nav>
+
 	{#if data.exercices.length === 0}
 		<p class="rounded-lg border border-dashed border-border p-8 text-center text-muted-foreground">
-			Tu n’as pas encore d’exercice Blocs.
+			{data.archives ? 'Aucun exercice archivé.' : 'Tu n’as pas encore d’exercice Blocs.'}
 		</p>
 	{:else}
 		<ul class="flex flex-col gap-2">
@@ -107,15 +152,17 @@
 						>
 							<ExternalLink class="size-4" aria-hidden="true" />
 						</Button>
-						<Button
-							variant="ghost"
-							size="sm"
-							href="/blocs/exercices/{exercice.id}/donner"
-							aria-label={`Donner « ${exercice.title} » à une classe ou à un élève`}
-							title="Donner"
-						>
-							<Send class="size-4" aria-hidden="true" />
-						</Button>
+						{#if !data.archives}
+							<Button
+								variant="ghost"
+								size="sm"
+								href="/blocs/exercices/{exercice.id}/donner"
+								aria-label={`Donner « ${exercice.title} » à une classe ou à un élève`}
+								title="Donner"
+							>
+								<Send class="size-4" aria-hidden="true" />
+							</Button>
+						{/if}
 						<Button
 							variant="ghost"
 							size="sm"
@@ -151,6 +198,22 @@
 							title="Faire une copie"
 						>
 							<CopyPlus class="size-4" aria-hidden="true" />
+						</Button>
+						<Button
+							variant="ghost"
+							size="sm"
+							disabled={archivage !== null}
+							onclick={() => archiver(exercice.id, !data.archives)}
+							aria-label={data.archives
+								? `Désarchiver « ${exercice.title} »`
+								: `Archiver « ${exercice.title} »`}
+							title={data.archives ? 'Désarchiver' : 'Archiver'}
+						>
+							{#if data.archives}
+								<ArchiveRestore class="size-4" aria-hidden="true" />
+							{:else}
+								<Archive class="size-4" aria-hidden="true" />
+							{/if}
 						</Button>
 						<Button
 							variant="ghost"
