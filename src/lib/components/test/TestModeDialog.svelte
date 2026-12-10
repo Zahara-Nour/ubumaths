@@ -9,6 +9,8 @@
 	- Typing (« Saisie ») : l'élève tape, la carte se retourne après « Valider », sans chrono
 	- Course aux nombres: All questions at once with time limit
 	- Flash (« Flash-cards ») : l'élève retourne chaque carte et s'auto-évalue, sans chrono
+	- Grand Prix de Phynances (prof, « Mes séries » seulement, `onGrandPrix`) : course de
+	  chevaux en classe, réglée dans sa propre fenêtre (ADR 0051)
 
 	Un clic sur une carte lance la série, sauf la Course aux nombres : elle
 	affiche d'abord le temps imparti, puis « Commencer le test » la lance.
@@ -16,6 +18,7 @@
 	Props:
 	- open: boolean - Dialog open state
 	- onSelect: (mode: TestMode, timeLimit?: number) => void - Callback when mode selected
+	- onGrandPrix?: () => void - présent : carte « Grand Prix » (prof), qui ouvre sa fenêtre
 -->
 
 <script lang="ts">
@@ -25,16 +28,18 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
-	import { Eye, BrainCircuit, Timer, Rocket, Layers, Keyboard } from '@lucide/svelte';
+	import { Eye, BrainCircuit, Timer, Rocket, Layers, Keyboard, Trophy } from '@lucide/svelte';
 	import type { TestMode } from '#lib/types/test.ts';
 
 	// Props
 	interface Props {
 		open: boolean;
 		onSelect: (mode: TestMode, timeLimit?: number) => void;
+		/** Carte « Grand Prix » (prof) : ouvre sa fenêtre de réglages */
+		onGrandPrix?: () => void;
 	}
 
-	let { open = $bindable(), onSelect }: Props = $props();
+	let { open = $bindable(), onSelect, onGrandPrix }: Props = $props();
 
 	// State
 	let selectedMode = $state<TestMode | null>(null);
@@ -44,6 +49,12 @@
 	let canStart = $derived(
 		selectedMode !== null && (selectedMode !== 'course' || (timeLimit > 0 && timeLimit <= 60))
 	);
+
+	const GRAND_PRIX_FEATURES = [
+		'Piste projetée au tableau',
+		'Les élèves rejoignent par un code',
+		'Par écuries ou en individuelle'
+	];
 
 	// Mode configurations
 	const modeConfigs = [
@@ -178,6 +189,35 @@
 					</Card.Root>
 				</button>
 			{/each}
+			{#if onGrandPrix}
+				<button type="button" onclick={onGrandPrix} class="text-left transition-all">
+					<Card.Root
+						class="h-full cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg"
+					>
+						<Card.Header>
+							<div class="flex items-center gap-3">
+								<div class="rounded-lg bg-muted p-2">
+									<Trophy class="h-6 w-6" />
+								</div>
+								<Card.Title class="text-base">Grand Prix</Card.Title>
+							</div>
+						</Card.Header>
+						<Card.Content>
+							<p class="mb-3 text-sm text-muted-foreground">
+								Course de chevaux en classe : chaque bonne réponse fait avancer un cheval.
+							</p>
+							<ul class="space-y-1 text-xs text-muted-foreground">
+								{#each GRAND_PRIX_FEATURES as feature (feature)}
+									<li class="flex items-center gap-2">
+										<span class="h-1 w-1 rounded-full bg-primary"></span>
+										{feature}
+									</li>
+								{/each}
+							</ul>
+						</Card.Content>
+					</Card.Root>
+				</button>
+			{/if}
 		</div>
 
 		<!-- Time limit input (for course mode) -->
