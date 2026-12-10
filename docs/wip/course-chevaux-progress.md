@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3836._
+_Mis à jour le 2026-12-10, phase 0 de la PR 3 validée._
 
-- **État** : PR 1 (#3830) et PR 2 serveur (#3836) mergées et migrées en prod (`20261210055258`, fonctions vérifiées fermées aux clients). · **Prochaine action** : PR 3 (écrans) — phase 0 des écrans (bouton « Grand Prix » parmi les formes de série, lancement, tableau projeté, page de l'élève), nouveau worktree `ubumaths-wt-course-chevaux-ecrans` ; API prête : `docs/systeme/grand-prix.md`. · **En attente de David** : confirmer l'écart signalé (traces `grand_prix` au lieu d'une séance `test_sessions` par cavalier, § Historique PR 2). · **Pièges en cours** : le tableau garde le MAX des foulées reçues (annonces dans le désordre) ; 409 « Course terminée » sur le double envoi de la réponse gagnante = normal ; une course restée vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4) ; annonces toujours `private: true`. · **Worktree / branche** : aucun (retiré après #3836).
+- **État** : PR 1 (#3830) et PR 2 (#3836) mergées et migrées en prod. Phase 0 de la PR 3 (écrans) validée par David (§ Phase 0 de la PR 3) ; écart de la PR 2 (traces `grand_prix`, pas de `test_sessions`) accepté. · **Prochaine action** : réponse de David à la question d'accès « questions les moins réussies » (§ Phase 0 de la PR 3, point 6), puis worktree `ubumaths-wt-course-chevaux-ecrans`, tests d'abord. · **En attente de David** : cette question d'accès. · **Pièges en cours** : le tableau garde le MAX des foulées reçues (annonces dans le désordre) ; 409 « Course terminée » sur le double envoi de la réponse gagnante = normal ; une course restée vide au lobby bloque sa classe jusqu'à l'abandon ou l'effacement nocturne (PR 4) ; annonces toujours `private: true`. · **Worktree / branche** : aucun.
 
 ## Ce qui est décidé
 
@@ -48,6 +48,28 @@ Deux formes de course : **écuries** (2 à 6, lignes 3/5/8 par cavalier en moyen
 6. **Arrêter la course (prof)** : arrivée immédiate, gagne la plus grande part de piste parcourue.
 7. **Abandonner (prof)** : au lobby comme en course ; annonce, séances closes (réponses gardées),
    course effacée ; la classe peut relancer. Personne d'autre que son prof.
+
+## Phase 0 de la PR 3 — écrans (validée par David le 2026-12-10)
+
+1. **Lancer (prof)** : 6ᵉ carte « Grand Prix » dans la fenêtre « Lancer » de « Mes séries » seulement
+   (ni panier public, ni contrôles) ; classe (une des siennes), forme, écuries (2-6), longueur ;
+   modèles de la série, cartes de cours retirées signalées ; individuelle et classe > 8 élèves →
+   avertissement et renvoi aux écuries ; classe déjà en course → cette course ; refus serveur montré.
+2. **Tableau projeté** (page du prof, plein écran) : lobby (code, QR, adresse, colonnes des écuries
+   avec les noms de course, compteur, « Donner le départ » dès 2 cavaliers, « Abandonner ») ; course
+   (3-2-1, piste, casaques, foulées/ligne, commentaire, « Arrêter la course ») ; arrivée
+   (photo-finish, podium, « Voir les questions et corrections », « Nouvelle course ») ; jamais un
+   prénom ; page rechargée → reprend l'état.
+3. **Téléphone de l'élève** : adresse **`chiph.re/grand-prix`** (QR = adresse + code rempli), aucune
+   entrée de menu ; nom de course + écurie, « Attends le départ… » ; question, juste/faux, « +1
+   foulée », trébuchement (bonne réponse + 3 s) ; ni piste ni rang ; bilan de fin (place, foulées,
+   bonnes réponses) ; refus en clair ; page rechargée → reprend.
+4. **Abandon** → « Course annulée par ton prof » sur tous les écrans.
+5. **Questions et corrections pour le prof** après la course : nouvel accès en lecture, prof de la
+   course seul (revue de sécurité).
+6. **Idée de David (2026-12-10)** : à la fin, revenir sur les questions **les moins réussies**.
+   Il faut compter, par question de la course, les réponses justes et fausses (sans nom) →
+   migration additive. Question d'accès posée à David, en attente.
 
 ## Existant à réutiliser (relevé le 2026-12-10)
 
