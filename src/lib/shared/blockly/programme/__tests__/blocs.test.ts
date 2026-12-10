@@ -519,7 +519,7 @@ describe('« demander un nombre » et « renvoyer »', () => {
 				}
 			})
 		);
-		expect(python).toBe("print(float(input('n ?')))");
+		expect(python).toBe("print(float(input('n ? ')))");
 	});
 
 	it('« renvoyer » à la place de « retourner » (décision de David, 2026-12-10)', () => {

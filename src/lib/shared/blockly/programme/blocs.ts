@@ -97,9 +97,12 @@ export function definirBlocsProgramme(): void {
 	};
 	pythonGenerator.forBlock['demander_nombre'] = (block, generateur) => {
 		const question = generateur.valueToCode(block, 'QUESTION', OrdrePy.NONE);
-		const texte = question ? `str(${question})` : '';
-		// Texte écrit tel quel : `str('a ?')` serait lourd pour l'élève
-		const argument = /^'.*'$/.test(question) ? question : texte;
+		// Texte écrit tel quel, suivi d'une espace comme dans la console (« n ? 4 ») ; sinon `str(…)`
+		const argument = /^'.*'$/.test(question)
+			? `${question.slice(0, -1)} '`
+			: question
+				? `str(${question}) + ' '`
+				: '';
 		return [`float(input(${argument}))`, OrdrePy.FUNCTION_CALL];
 	};
 }

@@ -57,7 +57,7 @@ const NOMBRE_ECRIT = /^[-−+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/;
  * vide ou un nombre trop grand. Pas d'exposant (`1e3`) : l'élève l'écrit en entier.
  */
 export function lireNombreEcrit(brut: string): number | null {
-	const texte = brut.trim().replaceAll(' ', '');
+	const texte = brut.replace(/[\s\u00a0\u202f]/g, '');
 	if (!NOMBRE_ECRIT.test(texte)) return null;
 	const n = Number(texte.replace(',', '.').replace('−', '-'));
 	return Number.isFinite(n) ? n || 0 : null;

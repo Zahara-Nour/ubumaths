@@ -20,7 +20,7 @@
 <script lang="ts">
 	import type * as Blockly from 'blockly';
 	import * as BlocklyCore from 'blockly';
-	import { onDestroy, untrack, type Snippet } from 'svelte';
+	import { onDestroy, tick, untrack, type Snippet } from 'svelte';
 	import { Play, FastForward, Trash2, RotateCcw, CircleStop } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BlocklyWorkspace from './BlocklyWorkspace.svelte';
@@ -344,7 +344,7 @@
 		if (!nouveau.ok && nouveau.erreur.type === 'question') {
 			// En attente : le tracé fait jusque-là s'affiche d'un coup, le champ prend la main
 			etape = derniere;
-			queueMicrotask(() => champReponse?.focus());
+			void tick().then(() => champReponse?.focus());
 			return;
 		}
 		if (etape >= derniere) return;
@@ -553,43 +553,46 @@
 								ou {CARACTERES_SORTIES_MAX.toLocaleString('fr-FR')} caractères au plus).
 							</p>
 						{/if}
-					{:else if !question}
+					{:else}
 						<p class="text-muted-foreground">
 							{resultat ? 'Rien n’a été affiché.' : 'Ce que le programme affiche apparaît ici.'}
 						</p>
 					{/if}
-					{#if question}
-						<form class="mt-1 flex flex-col gap-1" onsubmit={repondre}>
-							<label for="{nom}-reponse" class="break-words whitespace-pre-wrap">
-								{question.question || 'Un nombre ?'}
-							</label>
-							<div class="flex flex-wrap items-center gap-2 font-sans">
-								<input
-									id="{nom}-reponse"
-									bind:this={champReponse}
-									bind:value={reponseSaisie}
-									oninput={() => (reponseRefusee = false)}
-									inputmode="decimal"
-									autocomplete="off"
-									maxlength="30"
-									aria-invalid={reponseRefusee}
-									aria-describedby={reponseRefusee ? `${nom}-reponse-refusee` : undefined}
-									class="w-32 rounded-md border border-input bg-background px-2 py-1 font-mono"
-								/>
-								<Button type="submit" size="sm">Valider</Button>
-								<Button type="button" size="sm" variant="ghost" onclick={arreter}>
-									<CircleStop class="size-4" aria-hidden="true" />
-									Arrêter
-								</Button>
-							</div>
-							{#if reponseRefusee}
-								<p id="{nom}-reponse-refusee" class="font-sans text-destructive" role="alert">
-									Écris un nombre.
-								</p>
-							{/if}
-						</form>
-					{/if}
 				</div>
+				{#if question}
+					<form
+						class="flex flex-col gap-1 rounded-md border border-border px-3 py-2 text-sm"
+						onsubmit={repondre}
+					>
+						<label for="{nom}-reponse" class="font-mono break-words whitespace-pre-wrap">
+							{question.question || 'Un nombre ?'}
+						</label>
+						<div class="flex flex-wrap items-center gap-2">
+							<input
+								id="{nom}-reponse"
+								bind:this={champReponse}
+								bind:value={reponseSaisie}
+								oninput={() => (reponseRefusee = false)}
+								inputmode="decimal"
+								autocomplete="off"
+								maxlength="30"
+								aria-invalid={reponseRefusee}
+								aria-describedby={reponseRefusee ? `${nom}-reponse-refusee` : undefined}
+								class="w-32 rounded-md border border-input bg-background px-2 py-1 font-mono"
+							/>
+							<Button type="submit" size="sm">Valider</Button>
+							<Button type="button" size="sm" variant="ghost" onclick={arreter}>
+								<CircleStop class="size-4" aria-hidden="true" />
+								Arrêter
+							</Button>
+						</div>
+						{#if reponseRefusee}
+							<p id="{nom}-reponse-refusee" class="text-destructive" role="alert">
+								Écris un nombre.
+							</p>
+						{/if}
+					</form>
+				{/if}
 			</section>
 
 			{#if avecTortue}

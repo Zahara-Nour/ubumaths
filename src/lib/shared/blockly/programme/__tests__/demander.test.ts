@@ -205,7 +205,7 @@ describe('demander un nombre : limites et erreurs', () => {
 			erreur: { type: 'bloc-non-permis', blocId: q.id },
 			sorties: []
 		});
-		expect(messageErreurProgramme({ type: 'bloc-non-permis', blocId: q.id })).toBe(
+		expect(messageErreurProgramme({ type: 'bloc-non-permis', blocId: 'x' })).toBe(
 			'Ce bloc n’est pas permis ici.'
 		);
 	});
@@ -234,7 +234,9 @@ describe('réponse écrite par l’élève', () => {
 		['3,5', 3.5],
 		['0.25', 0.25],
 		[',5', 0.5],
-		['1 000', 1000]
+		['1 000', 1000],
+		['1\u00a0000', 1000],
+		['1\u202f000,5', 1000.5]
 	])('« %s » se lit %s', (brut, attendu) => {
 		expect(lireNombreEcrit(brut)).toBe(attendu);
 	});
