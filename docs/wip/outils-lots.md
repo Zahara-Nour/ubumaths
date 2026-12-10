@@ -1,7 +1,7 @@
 ---
 title: Outils manquants — lots pour des sessions en parallèle
 date: 2026-11-28
-status: lots écrits le 2026-11-28, tous les outils restants rangés le 2026-11-30, 111 et 112 le 2026-12-01, 113 à 116 le 2026-12-02 ; operation-placer fait le 2026-12-10
+status: lots écrits le 2026-11-28, tous les outils restants rangés le 2026-11-30, 111 et 112 le 2026-12-01, 113 à 116 le 2026-12-02 ; operation-placer fait le 2026-12-10 ; tous les lots faits au 2026-12-10, n° 120 hors lot (non prévu)
 ---
 
 # Outils manquants : lots pour des sessions en parallèle
@@ -16,6 +16,8 @@ par lot (worktree + Claude avec Remote Control, dans tmux) ; chaque session suit
 `/prendre-outil`.
 
 **2026-11-30** : David veut faire **tous** les outils restants, y compris ceux marqués « Plus tard », « Pas maintenant » ou « le jour où un modèle en a besoin » dans `outils-manquants.md` : cette décision l'emporte sur l'« État » de leur ligne. Les lots ouverts ce jour-là suivent l'ordre du programme (école et collège d'abord).
+
+**2026-12-10 : tous les lots sont faits.** Le seul outil « À faire » d'`outils-manquants.md` § 1 est le n° 120 (remplir une zone bordée d'arcs, bibliothèque `/constructions`, aucun point du programme) : David l'a noté « non prévu » le 2026-12-10, il n'est rangé dans aucun lot. Un outil ajouté plus tard au § 1 prend ici un lot neuf, en bas du tableau.
 
 ## Règles
 
