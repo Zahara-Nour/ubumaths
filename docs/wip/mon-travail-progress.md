@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3847._
+_Mis à jour le 2026-12-10, après #3848._
 
-- **État** : **PR 1 mergée (#3847)**, migration `20261210150845` jouée en prod (`db:migrate`, vérifiée en lecture seule). **Pas en prod côté code** (`deploy:prod` sur demande de David seulement). PR 2 à 4 restent (§ 5).
+- **État** : **PR 1 mergée (#3847)**, migration `20261210150845` jouée en prod (`db:migrate`, vérifiée en lecture seule). **En prod** (version 0.143.0, `deploy:prod` de David du 2026-12-10). #3848 (texte « provisoire » retiré) mergée, pas encore en prod, sans effet. PR 2 à 4 restent (§ 5).
 - **Prochaine action** : PR 2 (une ligne qui cite un contenu donne l'accès aux élèves de la classe et suit le « fait », ADR 0053 Q7) : phase 0 (comportements en français, question d'accès, lignes mixtes texte + contenu) AVANT tout code.
-- **En attente de David** : ligne SANS échéance non cochée : A quitte « Mon travail » 14 jours après sa séance (appliqué, `NO_DEADLINE_KEEP_DAYS` dans `src/lib/server/student-inbox.ts`, provisoire), B jusqu'à la séance suivante, C tant qu'elle n'est pas cochée. À trancher avant le `deploy:prod`.
+- **En attente de David** : rien.
 - **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde désormais les id (coches) : ne jamais revenir à DELETE + INSERT ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
 - **Worktree / branche** : aucun (worktree de la PR 1 retiré) ; la PR 2 aura `ubumaths-wt-mon-travail-acces`.
 - **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
@@ -67,6 +67,8 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 4. Publier ne donne plus : les fiches distribuées d'office quittent « Mon travail ».
 
 **Détails de l'ADR 0053 tranchés le 2026-12-10** (recommandations validées par David) :
+
+- Ligne **sans échéance** non cochée : quitte « Mon travail » **14 jours après sa séance** (A ; B impossible sans emploi du temps, C déborderait). `NO_DEADLINE_KEEP_DAYS`, mention « provisoire » retirée (#3848).
 
 - Le prof voit **le nombre** d'élèves qui ont coché une ligne en texte libre (« 18 / 27 »), **pas les noms**, pour commencer.
 - Une ligne en texte libre non cochée reste « en retard » **7 jours** (30 pour les affectations).
