@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 2 (lot de modèles) en cours._
+_Mis à jour le 2026-12-10, après #3826._
 
-- **État** : PR 1 mergée (#3824), pas encore en prod · lot écrit (`scripts/questions/operation-bien-posee/`, 6 modèles), sonde et simulation vertes, essayé en base locale · **Prochaine action** : PR des fichiers (revue de la sonde faite, corrigée), merge ; puis `deploy:prod` (David), `create-questions --publier` en prod (David), migration de rangement, relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges en cours** : décimaux = ni autant de chiffres avant la virgule, ni après, ni en tout (`sonde-operations.ts`) ; homonymes CM1 / 6e voulus (`--malgre-homonyme`) · **Worktree / branche** : `ubumaths-wt-operation-alignement-modeles` · `feat/operation-alignement-modeles`
+- **État** : #3824 (bloc) et #3826 (6 modèles, fichiers `scripts/questions/operation-bien-posee/`, `sonde-operations.ts`) mergées ; rien en prod · **Prochaine action** : après les gestes de David, ouvrir un worktree, poser `id` des fichiers (commit), migration de rangement (`migration-rangement.ts --dir scripts/questions/operation-bien-posee`, champ `rangement` déjà écrit), `security-auditor`, `db:migrate`, puis relecture dans `/dev/modeles` · **En attente de David** : `pnpm deploy:prod` (livre #3824), puis `create-questions --dir <chemin absolu du worktree>/scripts/questions/operation-bien-posee --malgre-homonyme --publier` en prod · **Pièges en cours** : décimaux = ni autant de chiffres avant la virgule, ni après, ni en tout ; homonymes CM1 / 6e voulus · **Worktree / branche** : aucun (retiré au merge) ; prochaine branche `feat/operation-alignement-rangement`
 
 ## But
 
@@ -146,3 +146,4 @@ nouvelle `sonde-operations.ts` ; remplacée par 124,75 + 8,3 (CM1 : 25,06 + 7,3 
   `create-questions` en simulation vert (72 specs), `sonde-operations.ts` 0 problème sur 300 tirages,
   modèles créés en base locale et joués dans l'aperçu admin (CE2 quatre grilles, 6e trois grilles,
   réponse fausse et correction vues).
+- 2026-12-10 — #3826 mergée (PR 2, fichiers du lot).
