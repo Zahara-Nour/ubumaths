@@ -28,7 +28,7 @@ const sansEmploiDuTemps: ClassSessionCalendar = {
 };
 
 function resolve_(
-	items: { content: string; dueDate: string | null }[],
+	items: { id?: string | null; content: string; dueDate: string | null }[],
 	calendar = avecEmploiDuTemps
 ) {
 	return resolveHomeworkItems(items, { entryDate: SESSION_DATE, calendar });
