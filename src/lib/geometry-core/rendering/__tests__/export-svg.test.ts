@@ -58,6 +58,15 @@ describe('exportToSVG', () => {
 		expect(result).toContain('A');
 	});
 
+	it("nom à prime : vrai signe « ′ » remonté, plus d'apostrophe", () => {
+		const f = new Figure();
+		f.createFreePoint(pt(0, 0), { label: "M'" });
+		const result = exportToSVG(f, viewport);
+		expect(result).toContain('>M<tspan font-size="0.8em" baseline-shift="35%">′</tspan></text>');
+		expect(result).not.toContain("M'");
+		expect(result).not.toContain('M&apos;');
+	});
+
 	it('exports cross-shaped point as two lines', () => {
 		const f = new Figure();
 		f.createFreePoint(pt(0, 0), { style: { pointShape: 'cross' } });
