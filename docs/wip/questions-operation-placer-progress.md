@@ -8,7 +8,7 @@ _Mis à jour le 2026-12-10, après #3841._
   base) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`), puis
   `publier-lot.ts --dir scripts/questions/operation-placer` en simulation, publication lancée par
   David · **En attente de David** : la relecture dans `/dev/modeles?titre=Place les nombres` ·
-  **Pièges en cours** : V280 (réponse en LaTeX brut dans la carte de correction, hors lot) ·
+  **Pièges en cours** : aucun (V280 corrigé par #3844, en prod au prochain `deploy:prod`) ·
   **Worktree / branche** : aucun (retiré au merge)
 
 ## But
