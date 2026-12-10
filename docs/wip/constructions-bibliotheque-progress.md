@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, lot 4 prêt pour la PR._
+_Mis à jour le 2026-12-10, après #3849 et `db:migrate`._
 
-- **État** : lot 4 (21 pages, § 14, § 15) fini sur la branche, revues faites et corrigées, revu à l'écran ; tests verts (428, intégration 10/10).
-- **Prochaine action** : PR, `pr:merger`, puis `migration list --linked` (nos 2 seules en attente), `db:migrate`, vérifier en prod (86 publiées, 14 sans niveau).
-- **En attente de David** : rien.
-- **Pièges en cours** : L185, L186 ; rosaces en traits seuls ; serveur de dev du worktree sur le port 5176.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-lot4`, `feat/constructions-lot4-art`.
+- **État** : lots 1 à 4 en prod, **86 constructions publiées** sur chiph.re/constructions (14 sous « Pour aller plus loin »). Vérifié en prod (lecture) : 86 publiées et rangées, 14 sans niveau, md5 des 21 scripts du lot 4 = source.
+- **Prochaine action** : tout l'inventaire est fait sauf J7 (règle marquée) et F1 (quadrillage), écartés par David (§ 2, § 8) → proposer à David la clôture du chantier (versement dans `docs/systeme/`, journal archivé) ; le retrait du convertisseur `/constructions/conversion` reste une décision à part (§ 2).
+- **En attente de David** : go de clôture.
+- **Pièges en cours** : L184, L185, L186 au registre (moteur de constructions) ; remplissage entre arcs = outil n° 120.
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
@@ -609,3 +609,6 @@ Scripts écrits par `geometry-expert`.
   `@squelette`) contourné par `@epure`, noté dans `constructions.md`.
 - **Tests** : bibliothèque et migrations 428 verts ; intégration 10/10, **rouges sans les 2
   migrations : 6 sur 10**.
+- **#3849 mergée le 2026-12-10** (CI verte, `pr:merger`). `migration list --linked` : nos 2
+  migrations seules en attente ; `db:migrate` joué. Vérifié en prod : 86 publiées, 14 hors
+  programme, md5 des 21 scripts égal à la source ; chiph.re/constructions les affiche.
