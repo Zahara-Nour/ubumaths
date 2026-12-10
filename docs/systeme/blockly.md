@@ -149,7 +149,7 @@ Options écartées (2026-12-09, journal archivé `blockly-playground` § 3) :
   **Paramètres propres à l'appel** : arguments calculés avant l'appel avec les valeurs de
   l'appelant, puis la variable du paramètre retrouve sa valeur d'avant (ou aucune) ; **les autres
   variables sont communes** à tout le programme (l'aperçu Python écrit `global` pour elles).
-  Récursion permise, bornée à 200 appels imbriqués (`APPELS_IMBRIQUES_MAX`, `trop-d-appels`) ;
+  Récursion permise, bornée à 200 appels imbriqués (`APPELS_IMBRIQUES_MAX`) et à 1 000 blocs en cours d'exécution imbriqués (`IMBRICATION_EXECUTION_MAX`, garde de la pile de JavaScript, même borne au serveur et au navigateur) → `trop-d-appels` ;
   les pas faits dans une fonction comptent. Erreurs : `fonction-inconnue` (appel d'une fonction
   supprimée ou désactivée), `parametre-sans-valeur` (nomme le paramètre et la fonction),
   `rendre-hors-fonction`, `fonction-sans-resultat` (fonction sans résultat utilisée comme
@@ -196,7 +196,7 @@ listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mo
 'programme'`) ; (2) **blocs figés** du programme de départ intacts (`deletable: false` ; même
   id, **unique** dans le programme, type, champs, forme `extraState`, place sous le même bloc et
   dans la même entrée, actif — désactiver un bloc désactive ce qu'il contient, pas son suivant) ;
-  (3) **exigences** : boucle, condition, fonction (une définition **et** un appel actifs ;
+  (3) **exigences** : boucle, condition, fonction (une définition **et** un appel actifs, même jamais exécutés, comme `boucle` et `condition` ;
   clé absente des exercices écrits avant le 2026-12-10, lue fausse par `.default(false)`), au
   plus N blocs, blocs interdits ; (4) les cas.
 - **Blocs regardés** : ce que l'interpréteur exécute — ombres comprises (un calcul glissé en ombre

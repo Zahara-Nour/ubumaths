@@ -114,11 +114,18 @@ export const LONGUEUR_TEXTE_MAX = 10_000;
 /** Variables différentes au plus dans un programme. */
 export const VARIABLES_MAX_PROGRAMME = 50;
 
-/**
- * Appels de fonction imbriqués au plus (une fonction qui s'appelle elle-même) : au-delà, la pile
- * d'appels de JavaScript s'épuiserait (chaque appel imbrique plusieurs évaluations).
- */
+/** Appels de fonction imbriqués au plus (une fonction qui s'appelle elle-même). */
 export const APPELS_IMBRIQUES_MAX = 200;
+
+/**
+ * Blocs en cours d'exécution imbriqués au plus (évaluations et piles d'instructions, toutes
+ * fonctions comprises). Garde de la pile de JavaScript : 200 appels dont chacun imbrique une
+ * expression profonde la déborderaient vers 1 400 niveaux sous Node (revue de la PR (a),
+ * `blockly-suites`) ; la borne, la même partout, fait que serveur et navigateur rendent le même
+ * verdict. Atteinte dans une fonction → `trop-d-appels` ; hors fonction, la lecture (1 000
+ * niveaux d'entrées) la rend presque inatteignable → illisible.
+ */
+const IMBRICATION_EXECUTION_MAX = 1_000;
 
 /** Chiffres significatifs affichés : 0,1 + 0,2 s'écrit 0,3. */
 const CHIFFRES_AFFICHES = 12;
@@ -403,6 +410,8 @@ function premierBlocInconnu(bloc: BlocLu | undefined, attendu: SorteDeBloc): Blo
 
 /** Premier bloc inconnu d'une définition de fonction : corps (STACK) et résultat (RETURN). */
 function premierInconnuDeDefinition(definition: BlocLu): BlocLu | null {
+	// Rien ne s'accroche sous une définition dans Blockly : un état forgé est refusé
+	if (definition.suivant) return definition;
 	for (const [nom, entree] of Object.entries(definition.entrees)) {
 		if (nom !== 'STACK' && nom !== 'RETURN') return definition;
 		const inconnu = premierBlocInconnu(entree, nom === 'STACK' ? 'instruction' : 'valeur');
@@ -585,6 +594,19 @@ export function executerProgramme(
 		);
 	}
 
+	/** Blocs en cours d'exécution, imbriqués (`IMBRICATION_EXECUTION_MAX`). */
+	let imbrication = 0;
+
+	/** Entre dans un bloc ; le `finally` de l'appelant en ressort. */
+	function entrer(): void {
+		if (imbrication >= IMBRICATION_EXECUTION_MAX) {
+			throw appelsEnCours.length > 0
+				? new Arret({ type: 'trop-d-appels' })
+				: new ProgrammeIllisible();
+		}
+		imbrication++;
+	}
+
 	function compterUnPas(): void {
 		if (pas >= limitePas) throw new Arret({ type: 'trop-long' });
 		pas++;
@@ -683,113 +705,118 @@ export function executerProgramme(
 	}
 
 	function evaluer(bloc: BlocLu): Valeur {
-		// Un pas par bloc évalué, feuilles comprises (revue de la PR 1a)
-		compterUnPas();
-		switch (bloc.type) {
-			case 'math_number': {
-				const brut = bloc.champs.NUM;
-				const n = typeof brut === 'number' || typeof brut === 'string' ? Number(brut) : NaN;
-				// `Number('')` vaut 0 : un champ vide est illisible, pas zéro
-				if (Number.isNaN(n) || (typeof brut === 'string' && brut.trim() === '')) {
+		entrer();
+		try {
+			// Un pas par bloc évalué, feuilles comprises (revue de la PR 1a)
+			compterUnPas();
+			switch (bloc.type) {
+				case 'math_number': {
+					const brut = bloc.champs.NUM;
+					const n = typeof brut === 'number' || typeof brut === 'string' ? Number(brut) : NaN;
+					// `Number('')` vaut 0 : un champ vide est illisible, pas zéro
+					if (Number.isNaN(n) || (typeof brut === 'string' && brut.trim() === '')) {
+						throw new ProgrammeIllisible();
+					}
+					return fini(n, bloc);
+				}
+				case 'text':
+					return texteBorne(bloc, typeof bloc.champs.TEXT === 'string' ? bloc.champs.TEXT : '');
+				case 'logic_boolean':
+					return bloc.champs.BOOL === 'TRUE';
+				case 'variables_get':
+					return lireVariable(bloc);
+				case 'math_arithmetic': {
+					const op = OPERATIONS.find((o) => o === bloc.champs.OP);
+					if (!op) throw new ProgrammeIllisible();
+					const a = nombreDe(bloc, 'A');
+					const b = nombreDe(bloc, 'B');
+					if (op === 'ADD') return fini(a + b, bloc);
+					if (op === 'MINUS') return fini(a - b, bloc);
+					if (op === 'MULTIPLY') return fini(a * b, bloc);
+					// 0 puissance −1 = 1 ÷ 0
+					if (op === 'POWER' && !(a === 0 && b < 0)) return fini(a ** b, bloc);
+					if (b === 0 || op === 'POWER') {
+						throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+					}
+					return fini(a / b, bloc);
+				}
+				case 'math_modulo': {
+					const a = nombreDe(bloc, 'DIVIDEND');
+					const b = Math.abs(nombreDe(bloc, 'DIVISOR'));
+					if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+					// Reste euclidien : jamais négatif (le reste de −7 par 3 est 2)
+					return fini(Math.max(0, a - b * Math.floor(a / b)), bloc);
+				}
+				case 'math_random_int': {
+					let a = entierDe(bloc, 'FROM');
+					let b = entierDe(bloc, 'TO');
+					if (a > b) [a, b] = [b, a];
+					return a + Math.min(b - a, Math.floor(alea() * (b - a + 1)));
+				}
+				case 'logic_compare': {
+					const op = bloc.champs.OP;
+					const a = valeurDe(bloc, 'A');
+					const b = valeurDe(bloc, 'B');
+					if (op === 'EQ') return egales(a, b, compterUnPas);
+					if (op === 'NEQ') return !egales(a, b, compterUnPas);
+					if (typeof a !== 'number') throw erreurDeType(bloc, 'nombre', a);
+					if (typeof b !== 'number') throw erreurDeType(bloc, 'nombre', b);
+					const egal = egauxCalcul(a, b);
+					if (op === 'LT') return a < b && !egal;
+					if (op === 'LTE') return a < b || egal;
+					if (op === 'GT') return a > b && !egal;
+					if (op === 'GTE') return a > b || egal;
 					throw new ProgrammeIllisible();
 				}
-				return fini(n, bloc);
-			}
-			case 'text':
-				return texteBorne(bloc, typeof bloc.champs.TEXT === 'string' ? bloc.champs.TEXT : '');
-			case 'logic_boolean':
-				return bloc.champs.BOOL === 'TRUE';
-			case 'variables_get':
-				return lireVariable(bloc);
-			case 'math_arithmetic': {
-				const op = OPERATIONS.find((o) => o === bloc.champs.OP);
-				if (!op) throw new ProgrammeIllisible();
-				const a = nombreDe(bloc, 'A');
-				const b = nombreDe(bloc, 'B');
-				if (op === 'ADD') return fini(a + b, bloc);
-				if (op === 'MINUS') return fini(a - b, bloc);
-				if (op === 'MULTIPLY') return fini(a * b, bloc);
-				// 0 puissance −1 = 1 ÷ 0
-				if (op === 'POWER' && !(a === 0 && b < 0)) return fini(a ** b, bloc);
-				if (b === 0 || op === 'POWER') {
-					throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
+				case 'logic_operation': {
+					const op = bloc.champs.OP;
+					if (op !== 'AND' && op !== 'OR') throw new ProgrammeIllisible();
+					// Évaluation courte : `x ≠ 0 et 1 ÷ x > 2` ne divise pas par 0
+					if (op === 'AND') return conditionDe(bloc, 'A') && conditionDe(bloc, 'B');
+					return conditionDe(bloc, 'A') || conditionDe(bloc, 'B');
 				}
-				return fini(a / b, bloc);
-			}
-			case 'math_modulo': {
-				const a = nombreDe(bloc, 'DIVIDEND');
-				const b = Math.abs(nombreDe(bloc, 'DIVISOR'));
-				if (b === 0) throw new Arret({ type: 'division-par-zero', blocId: bloc.id });
-				// Reste euclidien : jamais négatif (le reste de −7 par 3 est 2)
-				return fini(Math.max(0, a - b * Math.floor(a / b)), bloc);
-			}
-			case 'math_random_int': {
-				let a = entierDe(bloc, 'FROM');
-				let b = entierDe(bloc, 'TO');
-				if (a > b) [a, b] = [b, a];
-				return a + Math.min(b - a, Math.floor(alea() * (b - a + 1)));
-			}
-			case 'logic_compare': {
-				const op = bloc.champs.OP;
-				const a = valeurDe(bloc, 'A');
-				const b = valeurDe(bloc, 'B');
-				if (op === 'EQ') return egales(a, b, compterUnPas);
-				if (op === 'NEQ') return !egales(a, b, compterUnPas);
-				if (typeof a !== 'number') throw erreurDeType(bloc, 'nombre', a);
-				if (typeof b !== 'number') throw erreurDeType(bloc, 'nombre', b);
-				const egal = egauxCalcul(a, b);
-				if (op === 'LT') return a < b && !egal;
-				if (op === 'LTE') return a < b || egal;
-				if (op === 'GT') return a > b && !egal;
-				if (op === 'GTE') return a > b || egal;
-				throw new ProgrammeIllisible();
-			}
-			case 'logic_operation': {
-				const op = bloc.champs.OP;
-				if (op !== 'AND' && op !== 'OR') throw new ProgrammeIllisible();
-				// Évaluation courte : `x ≠ 0 et 1 ÷ x > 2` ne divise pas par 0
-				if (op === 'AND') return conditionDe(bloc, 'A') && conditionDe(bloc, 'B');
-				return conditionDe(bloc, 'A') || conditionDe(bloc, 'B');
-			}
-			case 'logic_negate':
-				return !conditionDe(bloc, 'BOOL');
-			case 'text_join': {
-				let texte = '';
-				for (const morceau of morceaux(bloc)) {
-					texte = texteBorne(bloc, texte + ecrireValeur(morceau, compterUnPas));
+				case 'logic_negate':
+					return !conditionDe(bloc, 'BOOL');
+				case 'text_join': {
+					let texte = '';
+					for (const morceau of morceaux(bloc)) {
+						texte = texteBorne(bloc, texte + ecrireValeur(morceau, compterUnPas));
+					}
+					return texte;
 				}
-				return texte;
-			}
-			case 'text_length':
-			case 'lists_length': {
-				const valeur = valeurDe(bloc, 'VALUE');
-				if (typeof valeur === 'string' || Array.isArray(valeur)) return valeur.length;
-				throw erreurDeType(bloc, bloc.type === 'text_length' ? 'texte' : 'liste', valeur);
-			}
-			case 'lists_create_with': {
-				return morceaux(bloc);
-			}
-			case 'liste_element': {
-				const rang = entierDe(bloc, 'RANG');
-				const liste = listeDe(bloc, 'LISTE');
-				if (rang < 1 || rang > liste.length) {
-					throw new Arret({ type: 'hors-liste', rang, longueur: liste.length, blocId: bloc.id });
+				case 'text_length':
+				case 'lists_length': {
+					const valeur = valeurDe(bloc, 'VALUE');
+					if (typeof valeur === 'string' || Array.isArray(valeur)) return valeur.length;
+					throw erreurDeType(bloc, bloc.type === 'text_length' ? 'texte' : 'liste', valeur);
 				}
-				return liste[rang - 1];
-			}
-			case 'procedures_callreturn': {
-				const resultat = appeler(bloc);
-				if (resultat === undefined) {
-					throw new Arret({
-						type: 'fonction-sans-resultat',
-						nom: nomAppele(bloc),
-						blocId: bloc.id
-					});
+				case 'lists_create_with': {
+					return morceaux(bloc);
 				}
-				return resultat;
+				case 'liste_element': {
+					const rang = entierDe(bloc, 'RANG');
+					const liste = listeDe(bloc, 'LISTE');
+					if (rang < 1 || rang > liste.length) {
+						throw new Arret({ type: 'hors-liste', rang, longueur: liste.length, blocId: bloc.id });
+					}
+					return liste[rang - 1];
+				}
+				case 'procedures_callreturn': {
+					const resultat = appeler(bloc);
+					if (resultat === undefined) {
+						throw new Arret({
+							type: 'fonction-sans-resultat',
+							nom: nomAppele(bloc),
+							blocId: bloc.id
+						});
+					}
+					return resultat;
+				}
 			}
+			throw new ProgrammeIllisible();
+		} finally {
+			imbrication--;
 		}
-		throw new ProgrammeIllisible();
 	}
 
 	function afficher(valeur: Valeur): void {
@@ -897,63 +924,68 @@ export function executerProgramme(
 	}
 
 	function executerPile(bloc: BlocLu | undefined): void {
-		for (let courant = bloc; courant; courant = courant.suivant) {
-			if (!courant.actif) continue;
-			compterUnPas();
-			switch (courant.type) {
-				case 'text_print':
-					afficher(valeurDe(courant, 'TEXT'));
-					break;
-				case 'variables_set':
-					variables.set(idDeVariable(courant), valeurDe(courant, 'VALUE'));
-					break;
-				case 'math_change': {
-					const avant = lireVariable(courant);
-					if (typeof avant !== 'number') throw erreurDeType(courant, 'nombre', avant);
-					variables.set(idDeVariable(courant), fini(avant + nombreDe(courant, 'DELTA'), courant));
-					break;
-				}
-				case 'controls_if':
-					si(courant);
-					break;
-				case 'controls_repeat':
-					repeter(toursDe(courant, Number(courant.champs.TIMES)), courant.entrees.DO);
-					break;
-				case 'controls_repeat_ext':
-					repeter(toursDe(courant, nombreDe(courant, 'TIMES')), courant.entrees.DO);
-					break;
-				case 'controls_whileUntil': {
-					const jusqua = courant.champs.MODE === 'UNTIL';
-					for (;;) {
-						// Un tour compte même vide : une boucle sans fin s'arrête
-						compterUnPas();
-						if (conditionDe(courant, 'BOOL') === jusqua) break;
-						executerPile(courant.entrees.DO);
+		entrer();
+		try {
+			for (let courant = bloc; courant; courant = courant.suivant) {
+				if (!courant.actif) continue;
+				compterUnPas();
+				switch (courant.type) {
+					case 'text_print':
+						afficher(valeurDe(courant, 'TEXT'));
+						break;
+					case 'variables_set':
+						variables.set(idDeVariable(courant), valeurDe(courant, 'VALUE'));
+						break;
+					case 'math_change': {
+						const avant = lireVariable(courant);
+						if (typeof avant !== 'number') throw erreurDeType(courant, 'nombre', avant);
+						variables.set(idDeVariable(courant), fini(avant + nombreDe(courant, 'DELTA'), courant));
+						break;
 					}
-					break;
-				}
-				case 'controls_for':
-					pour(courant);
-					break;
-				case 'liste_ajouter': {
-					const element = valeurDe(courant, 'ELEMENT');
-					const liste = listeDe(courant, 'LISTE');
-					if (liste.length >= TAILLE_LISTE_MAX) {
-						throw new Arret({ type: 'liste-trop-grande', blocId: courant.id });
+					case 'controls_if':
+						si(courant);
+						break;
+					case 'controls_repeat':
+						repeter(toursDe(courant, Number(courant.champs.TIMES)), courant.entrees.DO);
+						break;
+					case 'controls_repeat_ext':
+						repeter(toursDe(courant, nombreDe(courant, 'TIMES')), courant.entrees.DO);
+						break;
+					case 'controls_whileUntil': {
+						const jusqua = courant.champs.MODE === 'UNTIL';
+						for (;;) {
+							// Un tour compte même vide : une boucle sans fin s'arrête
+							compterUnPas();
+							if (conditionDe(courant, 'BOOL') === jusqua) break;
+							executerPile(courant.entrees.DO);
+						}
+						break;
 					}
-					liste.push(element);
-					break;
+					case 'controls_for':
+						pour(courant);
+						break;
+					case 'liste_ajouter': {
+						const element = valeurDe(courant, 'ELEMENT');
+						const liste = listeDe(courant, 'LISTE');
+						if (liste.length >= TAILLE_LISTE_MAX) {
+							throw new Arret({ type: 'liste-trop-grande', blocId: courant.id });
+						}
+						liste.push(element);
+						break;
+					}
+					case 'procedures_callnoreturn':
+						appeler(courant);
+						break;
+					case 'procedures_ifreturn':
+						siRendre(courant);
+						break;
+					default:
+						if (!INSTRUCTIONS_TORTUE.has(courant.type)) throw new ProgrammeIllisible();
+						instructionTortue(courant);
 				}
-				case 'procedures_callnoreturn':
-					appeler(courant);
-					break;
-				case 'procedures_ifreturn':
-					siRendre(courant);
-					break;
-				default:
-					if (!INSTRUCTIONS_TORTUE.has(courant.type)) throw new ProgrammeIllisible();
-					instructionTortue(courant);
 			}
+		} finally {
+			imbrication--;
 		}
 	}
 

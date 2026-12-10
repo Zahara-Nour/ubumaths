@@ -307,6 +307,35 @@ describe('fonctions — limites et erreurs, avec le bloc fautif', () => {
 		expect(r).toMatchObject({ ok: true, sorties: [String((n * (n + 1)) / 2)] });
 	});
 
+	it('récursion dont le résultat est une expression imbriquée sur 300 niveaux : trop d’appels, jamais « illisible »', () => {
+		// f rend (((f() + 1) + 1) … + 1) : la pile de JavaScript déborderait avant 200 appels
+		let expression: Bloc = valeurDe('f', [], []);
+		for (let k = 0; k < 300; k++) expression = operation('ADD', expression, nombre(1));
+		const r = executerProgramme(
+			espace(definir('f', [], [], expression), afficher(valeurDe('f', [], [])))
+		);
+		expect(r).toMatchObject({ ok: false, erreur: { type: 'trop-d-appels' } });
+	});
+
+	it('même chose avec des « si » imbriqués sur 300 niveaux', () => {
+		let corpsF: Bloc = faire('f', [], []);
+		for (let k = 0; k < 300; k++) {
+			corpsF = bloc('controls_if', {
+				inputs: { IF0: { block: vrai() }, DO0: { block: corpsF } }
+			});
+		}
+		const r = executerProgramme(espace(definir('f', [], [corpsF]), faire('f', [], [])));
+		expect(r).toMatchObject({ ok: false, erreur: { type: 'trop-d-appels' } });
+	});
+
+	it('un bloc accroché sous une définition est refusé avant toute exécution', () => {
+		const def = definir('f', [], []);
+		const inconnu = bloc('js_eval');
+		def.next = { block: inconnu };
+		const r = executerProgramme(espace(afficher(nombre(1)), def));
+		expect(r).toMatchObject({ ok: false, sorties: [], erreur: { type: 'bloc-inconnu' } });
+	});
+
 	it('appel d’une fonction supprimée, avec son nom', () => {
 		const a = faire('disparue', [], []);
 		const r = executerProgramme(espace(a));
