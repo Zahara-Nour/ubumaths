@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR 3 (rangement) en cours._
+_Mis à jour le 2026-12-10, après #3829._
 
-- **État** : #3824 en prod (v0.140.0) ; 6 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement générée (`20261210044503_questions_operation_bien_posee_rangement_tags.sql`), test d'intégration vert · **Prochaine action** : PR de rangement, `security-auditor`, CI, `check:migrations --pr`, merge, `db:migrate` depuis le dépôt principal (`migration list --linked` avant), vérification en prod, puis adresse de relecture `/dev/modeles` à David · **En attente de David** : rien · **Pièges en cours** : homonymes CM1 / 6e voulus · **Worktree / branche** : `ubumaths-wt-operation-alignement-rangement` · `feat/operation-alignement-rangement`
+- **État** : #3824 en prod (v0.140.0) ; 6 brouillons en prod, rangés et tagués (#3829, `db:migrate` fait, vérifié en base) · **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, « À revoir » + commentaire, postérieurs au 2026-12-10), corriger (instantané d'abord, § 7 de `couvrir-un-niveau.md`), puis `publier-lot.ts --dir scripts/questions/operation-bien-posee` en simulation, publication lancée par David · **En attente de David** : relecture dans `https://www.chiph.re/dev/modeles?titre=bien%20pos%C3%A9e` (les 6 modèles, et eux seuls) · **Pièges en cours** : homonymes CM1 / 6e voulus · **Worktree / branche** : aucun
 
 ## But
 
@@ -148,3 +148,4 @@ nouvelle `sonde-operations.ts` ; remplacée par 124,75 + 8,3 (CM1 : 25,06 + 7,3 
   réponse fausse et correction vues).
 - 2026-12-10 — #3826 mergée (PR 2, fichiers du lot).
 - 2026-12-10 — v0.140.0 en prod (#3824) ; brouillons créés en prod (David) ; migration de rangement générée.
+- 2026-12-10 — #3829 mergée (rangement), `db:migrate` fait, 6 modèles rangés et tagués en prod ; relecture demandée à David.
