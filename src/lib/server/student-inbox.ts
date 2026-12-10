@@ -41,9 +41,9 @@ export const HOMEWORK_LATE_ARCHIVE_MS = 7 * DAY_MS;
  * Travail du cahier SANS échéance (classe sans emploi du temps) non coché :
  * gardé dans « Mon travail » ce nombre de jours après la date de sa séance.
  *
- * ⚠️ PROVISOIRE, en attente de David : sans borne, une ligne sans échéance
- * s'accumulerait à vie dans « Sans échéance » (3 classes sur 4 n'ont pas
- * d'emploi du temps).
+ * Décision de David (2026-12-10) : sans borne, une ligne sans échéance
+ * s'accumulerait dans « Sans échéance » (3 classes sur 4 n'ont pas d'emploi du
+ * temps) ; « jusqu'à la séance suivante » est impossible sans emploi du temps.
  */
 export const NO_DEADLINE_KEEP_DAYS = 14;
 
@@ -209,7 +209,7 @@ function lateArchiveMs(item: WorkItem): number {
 
 /**
  * Travail du cahier sans échéance, non coché, dont la séance date de plus de
- * {@link NO_DEADLINE_KEEP_DAYS} jours : il quitte « Mon travail » (provisoire).
+ * {@link NO_DEADLINE_KEEP_DAYS} jours : il quitte « Mon travail ».
  */
 function isStaleNoDeadlineHomework(item: WorkItem, nowMs: number): boolean {
 	if (item.source !== 'homework') return false;
