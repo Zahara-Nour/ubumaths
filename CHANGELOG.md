@@ -2,6 +2,53 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.141.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.140.0...v0.141.0) (2026-12-10)
+
+### ✨ Features
+
+- **blockly:** archiver un exercice de Mes exercices (onglet Archives, plus donnable) ([70b899d](https://github.com/Zahara-Nour/ubumaths/commit/70b899d0dc5289871263a019f99dda2e88dee963))
+- **blockly:** demander un nombre sur la page Blocs, libelle renvoyer ([16b0e82](https://github.com/Zahara-Nour/ubumaths/commit/16b0e8232690029faf8e7f40fd28ac7337ae92ba))
+- **constructions:** gestes regle graduee, compas sur la regle, report au compas, rapporteur ([2a462df](https://github.com/Zahara-Nour/ubumaths/commit/2a462df53dbf7f3abd99ee387e3e8f03c8aecf08))
+- **grand-prix:** base des courses, ecuries, cavaliers et canal prive ([c6a83f4](https://github.com/Zahara-Nour/ubumaths/commit/c6a83f4fc5ef6a7c5966963c1f7dc4785d725a5f))
+- **grand-prix:** fonctions serveur (rejoindre, depart, reponse, arret) et course individuelle ([9bc2990](https://github.com/Zahara-Nour/ubumaths/commit/9bc2990fd87dfb6b1ae848f3afb0dafced599274))
+- **grand-prix:** module serveur, routes API et annonces sur le canal prive ([328cb49](https://github.com/Zahara-Nour/ubumaths/commit/328cb4915507979ad3dcdffcde63d363c49d2831))
+- **nuit:** tri du matin ouvert quel que soit le nombre de rouges nouveaux ([cd86240](https://github.com/Zahara-Nour/ubumaths/commit/cd86240bc79a056f1f3fb08ace20e9239537c9d6))
+- **questions:** rangement et tags du lot operation-bien-posee ([416f38c](https://github.com/Zahara-Nour/ubumaths/commit/416f38c76ba80b720f50d95f75345c7d3600d012))
+
+### 🐛 Bug Fixes
+
+- **blockly:** demander un nombre, corrections de la revue ([e5588d6](https://github.com/Zahara-Nour/ubumaths/commit/e5588d67034a0653b26c3944adef32b7fe17c37b))
+- **constructions:** arc a l'envers, rayon negatif, tour complet au rapporteur ([37a053c](https://github.com/Zahara-Nour/ubumaths/commit/37a053cf9179ac10689b6809cdd32e4f90f60d06))
+- **grand-prix:** contraintes d'etat et tests durcis apres revue ([2cd3390](https://github.com/Zahara-Nour/ubumaths/commit/2cd339065e5c79e201a119bb1923a92b6e930460))
+- **grand-prix:** suites des revues (abandon, tours, nom libre, rollback) ([86e9ed8](https://github.com/Zahara-Nour/ubumaths/commit/86e9ed8d1176860648335ed64db6329d97850bc4))
+- **grand-prix:** types de la base regeneres apres le retrait de question_since ([33c2e33](https://github.com/Zahara-Nour/ubumaths/commit/33c2e33298115679a64e555e1eafa65976fc5027))
+
+### 📚 Documentation
+
+- **base-de-donnees:** tables du Grand Prix ([e57b7fe](https://github.com/Zahara-Nour/ubumaths/commit/e57b7fef5cdfc8d7582f5d662dd7735c37c392eb))
+- **blockly:** revue de l'archivage, rollback qui recree l'index ([bfd5e39](https://github.com/Zahara-Nour/ubumaths/commit/bfd5e39eee745448d81aa1a0c93b37ef422554a7))
+- **course-chevaux:** phase 0 de la PR 2 validee, course individuelle (ADR 0051) ([a5a4921](https://github.com/Zahara-Nour/ubumaths/commit/a5a4921bbd7a5338948eb8901cda0615a8a7fc6b))
+- **ecarts:** ajout de E102 (clavier MathLive sur Valider en plein ecran) ([b9b2d64](https://github.com/Zahara-Nour/ubumaths/commit/b9b2d649da9d2386ab0e6d97e80ba4a6c1c62637))
+- **geometrie:** voies des gestes regle graduee, compas sur la regle, report, rapporteur ([d6be04f](https://github.com/Zahara-Nour/ubumaths/commit/d6be04f6248b6bcdbe377aeaa3d3ba28612a54e9))
+- **grand-prix:** doc systeme du serveur du Grand Prix ([42f0818](https://github.com/Zahara-Nour/ubumaths/commit/42f0818fdf4f6be3aeb8664a1fc707cc3fe24927))
+- **grand-prix:** service role, traces grand_prix et module serveur ([e829f00](https://github.com/Zahara-Nour/ubumaths/commit/e829f00ebfae32a9e1094b46c9439adcc3c7a4cb))
+- **wip:** blockly-suites, exigence fonction tranchee ([1a94b07](https://github.com/Zahara-Nour/ubumaths/commit/1a94b078ea299eb26d1059aa006eca1ec1d5c691))
+- **wip:** blockly-suites, libelle renvoyer valide ([a37b07c](https://github.com/Zahara-Nour/ubumaths/commit/a37b07c4e1b0a592278979e5a8d751c6724f9160))
+- **wip:** blockly-suites, reprendre ici apres [#3831](https://github.com/Zahara-Nour/ubumaths/issues/3831) ([ce68b38](https://github.com/Zahara-Nour/ubumaths/commit/ce68b382ae6d4582d0e9735f5da57694343d83d6))
+- **wip:** blockly-suites, reprendre ici apres [#3834](https://github.com/Zahara-Nour/ubumaths/issues/3834) ([e3e0256](https://github.com/Zahara-Nour/ubumaths/commit/e3e025664966a63d6f00a7f54bf48974c21b700d))
+- **wip:** constructions-bibliotheque, PR B (gestes) ([e107391](https://github.com/Zahara-Nour/ubumaths/commit/e10739118c587501d75c4af69c41d9da8574f7d8))
+- **wip:** constructions-bibliotheque, reprendre ici apres [#3832](https://github.com/Zahara-Nour/ubumaths/issues/3832) ([c9efbd6](https://github.com/Zahara-Nour/ubumaths/commit/c9efbd64bfd4537e516f4dce7da0f907c77d87b7))
+- **wip:** constructions-bibliotheque, revue de la PR B ([715f143](https://github.com/Zahara-Nour/ubumaths/commit/715f143700ebfb3fc07afde96ff410b1cfc01064))
+- **wip:** course-chevaux, architecture validee, reprendre ici ([7c44e7f](https://github.com/Zahara-Nour/ubumaths/commit/7c44e7f81c0aba41bb7eceef2b484eb793b7c658))
+- **wip:** course-chevaux, ouverture du chantier ([bfbb561](https://github.com/Zahara-Nour/ubumaths/commit/bfbb561c94188181748d88fafae5108d56c77740))
+- **wip:** course-chevaux, reprendre ici apres [#3830](https://github.com/Zahara-Nour/ubumaths/issues/3830) ([48fb601](https://github.com/Zahara-Nour/ubumaths/commit/48fb6014cc407ac3b7c8b4423e6895f6a3d7f1ec))
+- **wip:** course-chevaux, reprendre ici apres [#3836](https://github.com/Zahara-Nour/ubumaths/issues/3836) ([ce4e495](https://github.com/Zahara-Nour/ubumaths/commit/ce4e495b686747b499562cc47c2ac9ebc9834430))
+- **wip:** course-chevaux, rien de la course sur l'appareil de l'eleve ([30df294](https://github.com/Zahara-Nour/ubumaths/commit/30df294ec3031caed1fdeeee72d61962831de272))
+- **wip:** operation-alignement clos ([#3829](https://github.com/Zahara-Nour/ubumaths/issues/3829)), doc versee, journal archive ([7728297](https://github.com/Zahara-Nour/ubumaths/commit/7728297f35c535a0ddd972cb1efabc47bf58e20c))
+- **wip:** operation-alignement, relecture validee, publication a lancer ([e6d906f](https://github.com/Zahara-Nour/ubumaths/commit/e6d906f2a8b7a4fe41e26623a97e5deab126fa3b))
+- **wip:** operation-alignement, reprendre ici apres [#3829](https://github.com/Zahara-Nour/ubumaths/issues/3829) ([549678b](https://github.com/Zahara-Nour/ubumaths/commit/549678bc643697ae0f402f743970fc18ac44f918))
+- **wip:** outils-lots, lot operation-placer pris ([552a391](https://github.com/Zahara-Nour/ubumaths/commit/552a391abac4492e7dee4b7bce8472d91b4556e0))
+
 ## [0.140.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.139.0...v0.140.0) (2026-12-10)
 
 ### ✨ Features
