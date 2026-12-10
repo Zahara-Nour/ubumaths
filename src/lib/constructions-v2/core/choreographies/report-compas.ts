@@ -70,6 +70,9 @@ const reportChoreography: ChoreographyFn = (ctx): ChoreographyResult => {
 	const Did = args.named?.get('direction')?.id ?? null;
 	const nD = role(figure, Did ?? undefined, '');
 	const ray = nA.name && nD.name ? `[${nA.name}${nD.name})` : null;
+	// Point déclaré caché (`visible=faux`) : l'arc seul est le geste (premier arc
+	// d'un croisement) ; on ne marque rien, le point reste caché.
+	const declaredHidden = figure.getElementById(principalId)?.visible === false;
 
 	const dir = Math.atan2(E.y - A.y, E.x - A.x);
 	const half = ARC_SWEEP / 2;
@@ -109,16 +112,20 @@ const reportChoreography: ChoreographyFn = (ctx): ChoreographyResult => {
 			animateLineIds: [],
 			instruction: `Pointe ${en(nA)}, même écartement, on trace un arc${ray ? ` qui coupe ${ray}` : ''}`
 		},
-		{
-			kind: 'point-fade-in',
-			geometricDistance: 0,
-			animateDrawableIds: [],
-			animatePointIds: [principalId],
-			animateLineIds: [],
-			instruction: ray
-				? `L’arc coupe ${ray}${nE.name ? ` en ${nE.name}` : ' : on marque le point'}`
-				: `On marque ${nE.name ?? 'le point'} sur l’arc`
-		}
+		...(declaredHidden
+			? []
+			: [
+					{
+						kind: 'point-fade-in' as const,
+						geometricDistance: 0,
+						animateDrawableIds: [],
+						animatePointIds: [principalId],
+						animateLineIds: [],
+						instruction: ray
+							? `L’arc coupe ${ray}${nE.name ? ` en ${nE.name}` : ' : on marque le point'}`
+							: `On marque ${nE.name ?? 'le point'} sur l’arc`
+					}
+				])
 	];
 
 	return {
@@ -127,7 +134,8 @@ const reportChoreography: ChoreographyFn = (ctx): ChoreographyResult => {
 			principal: principalId,
 			charnieres: [],
 			traces: [arc],
-			traceTags: new Map<string, TraceTag>([[arc, 'arc']])
+			traceTags: new Map<string, TraceTag>([[arc, 'arc']]),
+			principalHidden: declaredHidden
 		}
 	};
 };

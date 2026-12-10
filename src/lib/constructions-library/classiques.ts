@@ -1,5 +1,6 @@
 /**
- * Les 25 constructions classiques de la bibliothèque `/constructions` (CE2 → 5e).
+ * Les constructions classiques de la bibliothèque `/constructions` : les 25 du lot 1
+ * (CE2 → 5e) ici, les 13 du lot 2 dans `classiques-lot2.ts`.
  *
  * Chantier constructions-bibliotheque, PR 2 du lot 1. Scripts écrits de zéro dans
  * le DSL de géométrie, avec les chorégraphies du moteur `constructions-v2` quand
@@ -13,10 +14,13 @@
  * - un segment n’est jamais affecté à un nom (son nom s’afficherait sur la figure) ;
  * - un point image se nomme `_x` (sans étiquette) et reçoit son nom avec prime
  *   par `texte(…, "M′")` : un identifiant du DSL ne s’écrit qu’avec l’apostrophe droite ;
- * - un « écartement de compas » se montre par un arc de 1° posé sur le point visé.
+ * - une longueur se prend à la règle graduée (`point(A, longueur=5, direction=…) @mesure`)
+ *   ou au compas (`point(A, longueur=distance(B, C), direction=…) @euclide`), jamais
+ *   par un arc de 1° posé sur le point visé (contournement d'avant le lot 2).
  */
 
 import type { LibraryGrade } from './library.ts';
+import { LOT_2_CONSTRUCTIONS } from './classiques-lot2.ts';
 
 // ===== Types =====
 
@@ -52,11 +56,7 @@ const CIRCLE_THROUGH_POINT = `# Cercle de centre O passant par A
 O = point(0, -0.5)
 A = point(2.4, 1.3)
 @pause(1000)
-@instruction("1. On pique la pointe du compas sur le centre O et on écarte le compas jusqu’au point A.")
-# Arc de 1° posé sur A : le compas s’ouvre de O jusqu’à A
-arc(O, rayon=3, debut=36.37, fin=37.37)
-@pause(1000)
-@instruction("2. Sans changer l’écartement, on fait tourner le compas autour de O : la mine trace le cercle.")
+@instruction("1. On pique la pointe du compas sur le centre O et on écarte le compas jusqu’au point A. 2. Sans changer l’écartement, on fait tourner le compas autour de O : la mine trace le cercle.")
 c = cercle(O, passant=A)
 @pause(1000)
 @instruction("3. Le segment [OA] est un rayon du cercle : ici OA = 3 cm.")
@@ -90,26 +90,24 @@ const SQUARE_FROM_SIDE = `# Carré de côté donné
 @pause(1000)
 @instruction("Un carré a quatre angles droits et quatre côtés de même longueur.")
 @pause(1500)
-@instruction("1. On trace un côté [AB] de 4 cm.")
+@instruction("1. On trace un côté [AB] de 4 cm à la règle graduée.")
 A = point(-2, -2.5)
-B = point(2, -2.5)
+_e = point(6, -2.5, visible=faux)
+B = point(A, longueur=4, direction=_e) @mesure
 segment(A, B)
 @pause(1000)
 @instruction("2. Avec l’équerre, on trace la droite perpendiculaire à (AB) qui passe par A.")
-E = point(6, -2.5, visible=faux)
-p = perpendiculaire(A, B, E) @equerre
+p = perpendiculaire(A, B, _e) @equerre
 @pause(500)
 @instruction("3. On prend au compas l’écartement AB, puis on le reporte sur cette droite, à partir de A : on obtient D.")
-# Arc de 1° posé sur B : le compas s’ouvre de A jusqu’à B
-arc(A, rayon=4, debut=-0.5, fin=0.5)
-arc(A, rayon=4, debut=80, fin=100)
-D = point(-2, 1.5)
+_h = point(-2, 3, visible=faux)
+D = point(A, longueur=distance(A, B), direction=_h) @euclide +arcs
 @pause(1000)
 @instruction("4. On recommence en B : perpendiculaire à (AB) passant par B, puis report de la même longueur. On obtient C.")
 F = point(-6, -2.5, visible=faux)
 q = perpendiculaire(B, A, F) @equerre
-arc(B, rayon=4, debut=80, fin=100)
-C = point(2, 1.5)
+_k = point(2, 3, visible=faux)
+C = point(B, longueur=distance(A, B), direction=_k) @euclide +arcs
 @pause(1000)
 @instruction("5. On trace les côtés [AD], [BC] et [DC], puis on efface les traits de construction.")
 segment(A, D)
@@ -135,26 +133,26 @@ const RECTANGLE_FROM_SIZES = `# Rectangle de dimensions données
 @pause(1000)
 @instruction("Un rectangle a quatre angles droits ; ses côtés opposés ont la même longueur.")
 @pause(1500)
-@instruction("1. On trace la longueur [AB] : 6 cm.")
+@instruction("1. On trace la longueur [AB] de 6 cm à la règle graduée.")
 A = point(-3, -2)
-B = point(3, -2)
+_e = point(6.5, -2, visible=faux)
+B = point(A, longueur=6, direction=_e) @mesure
 segment(A, B)
 @pause(1000)
 @instruction("2. Avec l’équerre, on trace la droite perpendiculaire à (AB) qui passe par A.")
-E = point(6.5, -2, visible=faux)
-p = perpendiculaire(A, B, E) @equerre
+p = perpendiculaire(A, B, _e) @equerre
 @pause(500)
-@instruction("3. On pose la règle graduée sur cette droite, le 0 en A, et on trace la largeur [AD] : 3,5 cm.")
-D = point(-3, 1.5, visible=faux)
+@instruction("3. On pose la règle graduée sur cette droite, le 0 en A, on marque D à 3,5 cm et on trace la largeur [AD].")
+_h = point(-3, 3, visible=faux)
+D = point(A, longueur=3.5, direction=_h) @mesure
 segment(A, D)
-montre(D)
 @pause(1000)
 @instruction("4. Même chose en B : perpendiculaire à (AB) passant par B, puis la largeur [BC] de 3,5 cm.")
 F = point(-6.5, -2, visible=faux)
 q = perpendiculaire(B, A, F) @equerre
-C = point(3, 1.5, visible=faux)
+_k = point(3, 3, visible=faux)
+C = point(B, longueur=3.5, direction=_k) @mesure
 segment(B, C)
-montre(C)
 @pause(1000)
 @instruction("5. On trace le côté [DC], puis on efface les traits de construction.")
 segment(D, C)
@@ -296,15 +294,13 @@ N = point(3, 1)
 P = point(-3, -2)
 @pause(1000)
 @instruction("2. Pointe du compas en N, on prend l’écartement NM, puis on trace un arc de l’autre côté de (d).")
-arc(N, rayon=5.385, debut=157.7, fin=158.7)
-arc(N, rayon=5.385, debut=240, fin=270)
+_s = symetrie(M, axe=d, visible=faux)
+_n = point(N, longueur=distance(N, M), direction=_s, visible=faux) @euclide +arcs
 @pause(1000)
 @instruction("3. Pointe du compas en P, on prend l’écartement PM, puis on trace un arc qui coupe le premier.")
-arc(P, rayon=5.099, debut=78.2, fin=79.2)
-arc(P, rayon=5.099, debut=-40, fin=-10)
+_m = point(P, longueur=distance(P, M), direction=_s) @euclide +arcs
 @pause(1000)
 @instruction("4. Les deux arcs se coupent au point M′ : c’est le symétrique de M par rapport à (d).")
-_m = symetrie(M, axe=d)
 texte(_m, "M′", dx=0.2, dy=-0.15)
 @pause(1000)
 @instruction("Vérification : (d) est la médiatrice du segment [MM′].")
@@ -480,13 +476,9 @@ O = point(0.5, 0)
 @instruction("1. On trace la demi-droite [MO).")
 demidroite(M, O)
 @pause(1000)
-@instruction("2. Pointe du compas en O, on prend l’écartement OM.")
-# Arc de 1° posé sur M : le compas s’ouvre de O jusqu’à M
-arc(O, rayon=4.924, debut=155.5, fin=156.5)
-@pause(1000)
-@instruction("3. On reporte cet écartement de l’autre côté de O : l’arc coupe la demi-droite en M′.")
-arc(O, rayon=4.924, debut=-38, fin=-10)
-_m = symetrie(M, centre=O)
+@instruction("2. Pointe du compas en O, on prend l’écartement OM, puis on le reporte de l’autre côté de O : l’arc coupe la demi-droite en M′.")
+_d = point(5, -2, visible=faux)
+_m = point(O, longueur=distance(O, M), direction=_d) @euclide +arcs
 texte(_m, "M′", dx=0.2, dy=0.35)
 @pause(1000)
 @instruction("On code les longueurs égales : OM = OM′, O est le milieu de [MM′].")
@@ -605,7 +597,8 @@ cercle(O, passant=A)
 
 // ===== Constantes : bibliothèque =====
 
-export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
+/** Lot 1 (25 constructions, CE2 → 5e), arrivé par `20261209175744_constructions_bibliotheque_classiques.sql`. */
+export const LOT_1_CONSTRUCTIONS: ClassicConstruction[] = [
 	{
 		id: '4bba7f7d-4686-4621-b46c-3564a6c5b531',
 		title: 'Milieu d’un segment à la règle graduée',
@@ -857,3 +850,9 @@ export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
 		dsl: CIRCLE_CENTRE
 	}
 ];
+
+/** Toute la bibliothèque (lot 1 et lot 2 de `classiques-lot2.ts`), rangée par rang. */
+export const CLASSIC_CONSTRUCTIONS: ClassicConstruction[] = [
+	...LOT_1_CONSTRUCTIONS,
+	...LOT_2_CONSTRUCTIONS
+].sort((a, b) => a.rank - b.rank);

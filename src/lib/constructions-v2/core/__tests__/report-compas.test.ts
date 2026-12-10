@@ -147,3 +147,30 @@ describe('G3 — formes hors voie et erreurs', () => {
 		expect(exec.loadError?.message).toMatch(/B et C sont confondus/);
 	});
 });
+
+describe('G3 — point déclaré caché (premier arc d’un croisement)', () => {
+	const script = [
+		'A = point(0, 0)',
+		'B = point(1, 3)',
+		'C = point(5, 6)',
+		'D = point(9, 0)',
+		'E = point(A, longueur=distance(B, C), direction=D, visible=faux) @euclide +arcs'
+	];
+
+	it('deux sous-étapes : mesure et arc, pas de point marqué', () => {
+		const { steps } = load(script);
+		expect(steps.map((s) => s.kind)).toEqual(['compass-measure', 'compass-draw']);
+		expect(steps.map((s) => s.instruction)).toEqual([
+			'On prend l’écartement BC au compas',
+			'Pointe en A, même écartement, on trace un arc qui coupe [AD)'
+		]);
+	});
+
+	it('le point reste caché, l’arc reste (+arcs)', () => {
+		const { exec, steps } = load(script);
+		exec.executeAll();
+		expect(exec.figure.getElementById(figureId(exec, 'E'))?.visible).toBe(false);
+		const arcId = steps[1].animateDrawableIds[0];
+		expect(exec.figure.getElementById(arcId)?.visible).not.toBe(false);
+	});
+});
