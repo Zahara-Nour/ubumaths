@@ -1648,6 +1648,9 @@ function validateSingleBlank(
 	userAnswerLatex: string | undefined,
 	instance: QuestionInstance
 ): SingleBlankVerdict {
+	// Opération à placer (outil 119) : une valeur qui porte des décalages (`1332@0;-2`) est
+	// fausse, sans remarque ni relecture (la lire comme une formule inventerait un message)
+	if (blank.operation && placementVerdict(userAnswer) !== null) return { isCorrect: false };
 	const rereadable = isBareFormulaBlank(blank);
 	const repaired = rereadable ? malformedBareNumber(userAnswer) : null;
 	let verdict: SingleBlankVerdict;
@@ -1723,6 +1726,7 @@ function judgeSingleBlank(
 
 	// Opération à placer (outil 119) : un nombre mal placé, ou bien placés sans résultat. Pas
 	// de remarque : la grille dit « Ce nombre est mal placé » et le corrigé « (nombre mal placé) »
+	// (déjà écartée par `validateSingleBlank` ; gardée pour les autres appelants)
 	if (blank.operation && placementVerdict(userAnswer) !== null) return { isCorrect: false };
 
 	// Horloge à placer : les deux aiguilles de l'élève, petite aiguille jugée sur son secteur

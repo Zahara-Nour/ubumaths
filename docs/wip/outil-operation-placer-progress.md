@@ -130,3 +130,7 @@ Q6 addition et soustraction dans une seule PR.
   placée ») ; place annoncée au lecteur d'écran. **Laissé** : un résultat à décimales nulles
   (`3,5 + 2,5`) écrit sans virgule se lit comme un entier, où que soit le chiffre — comme la
   multiplication depuis le lot 2 ; à trancher si un cas réel d'élève le montre.
+- 2026-12-10 — PR #3838, CI rouge (cliquet des types : `blanks[0].feedback` n'existe pas). Le test
+  corrigé (remarques de la case) a montré un vrai défaut : sans remarque du juge, la relecture
+  « faux sans un mot » lisait `1332@0;-2` comme une formule (« Nombre « 0 » écrit après un
+  facteur… »). Corrigé : valeur à décalages écartée dès l'entrée de `validateSingleBlank`.

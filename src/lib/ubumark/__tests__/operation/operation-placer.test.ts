@@ -257,15 +257,21 @@ describe('dans une question : une case, jugée placement compris (comportements 
 		const detailed = validateAnswerDetailed(instance, { values: ['1\\,332@0;-2'] });
 		expect(detailed.status).toBe('incorrect');
 		// Pas de remarque du juge : la grille et le corrigé le disent déjà (revue, message en double)
-		expect(detailed.blanks[0].feedback).toBeUndefined();
+		// Ni relue comme une formule (« Nombre « 0 » écrit après un facteur… », CI de #3838)
+		expect(detailed.blanks[0].remarks).toEqual([]);
 	});
 
 	it('bien placés, résultat vide : faux', () => {
 		expect(validateAnswer('@0;0', instance, '@0;0').isCorrect).toBe(false);
 	});
 
-	it('décalage illisible (valeur forgée) : faux', () => {
+	it('décalage illisible (valeur forgée) : faux, sans remarque', () => {
 		expect(validateAnswer('1332@x', instance, '1332@x').isCorrect).toBe(false);
+		for (const value of ['1332@x', '@0;0', '1332@0;0;0']) {
+			const detailed = validateAnswerDetailed(instance, { values: [value] });
+			expect(detailed.status).toBe('incorrect');
+			expect(detailed.blanks[0].remarks).toEqual([]);
+		}
 	});
 });
 
