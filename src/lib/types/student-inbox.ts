@@ -17,7 +17,9 @@ export type WorkSource =
 	| 'python'
 	| 'python_notebook'
 	| 'python_file'
-	| 'blockly';
+	| 'blockly'
+	/** Travail à faire du cahier de texte, coché « Fait » par l'élève (ADR 0053). */
+	| 'homework';
 
 export type WorkStatus = 'todo' | 'done';
 
@@ -74,6 +76,13 @@ export interface WorkItem {
 	href: string;
 	/** ISO timestamp; used as secondary sort key. */
 	assignedAt: string;
+	/**
+	 * Travail du cahier de texte seulement : le texte de la ligne, en ubumark,
+	 * prêt à lire (pastilles et sujets cachés retirés). La carte le rend au lieu
+	 * d'un titre ; `href` est vide (la carte n'est pas un lien, elle porte la
+	 * case « Fait »).
+	 */
+	content?: string;
 }
 
 /**

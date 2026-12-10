@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10 : la course de chevaux (10) est livrée, chantier `course-chevaux` clos._
+_Mis à jour le 2026-12-10 : la multivue (2) est livrée (#3846), chantier `multivue` clos._
 
-- **État** : 5 retenues ; 4, 5, 3 et 10 (Grand Prix de Phynances) livrées ; reste 2. 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
-- **Prochaine action** : la 2 (multivue), phase 0 validée, chantier `multivue` (journal `docs/wip/multivue-progress.md` sur sa branche). La 10 : chantier `course-chevaux` clos le 2026-12-10 (#3830, #3836, #3840, #3842), journal `docs/archive/course-chevaux-progress.md` (ADR 0051, 0052).
-- **En attente de David** : rien.
+- **État** : les 5 idées retenues sont livrées (4, 5, 3, 10, 2). 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
+- **Prochaine action** : aucune retenue en attente ; à David de dire s'il reprend une des idées gardées (7, 8, 9) ou s'il clôt le chantier. Multivue : `docs/archive/multivue-progress.md` (#3846, pas encore en prod).
+- **En attente de David** : suite du chantier (idée gardée ou clôture).
 - **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`)
 - **Worktree / branche** : aucun.
 
@@ -21,7 +21,7 @@ _Mis à jour le 2026-12-10 : la course de chevaux (10) est livrée, chantier `co
 - Une question identique dans toutes les cases (carte de cours, question sans tirage) est montrée une seule fois, pleine largeur.
 - Grilles de fin (questions, corrections) en 2 ou 3 colonnes.
 
-**Phase 0 validée par David le 2026-12-10** (trois cases côte à côte ; réglage nommé « Multivue : 1 / 2 / 3 ») → chantier `multivue` :
+**Phase 0 validée par David le 2026-12-10** (trois cases côte à côte ; réglage nommé « Multivue : 1 / 2 / 3 ») → chantier `multivue`, livré par #3846 (journal `docs/archive/multivue-progress.md`) :
 
 - **Réglage** « Multivue : 1 / 2 / 3 » dans le panneau de réglages (page d'attente et ⚙), **1 par défaut** (rien ne change), retenu dans le navigateur comme les autres réglages.
 - **Nominal** (exemple, 3 versions) : la diapositive montre trois cases côte à côte, **A** 3 × 7, **B** 4 × 8, **C** 6 × 9 ; grande lettre en tête de chaque case. Rangée 1 → A, rangée 2 → B… (au prof de le dire).

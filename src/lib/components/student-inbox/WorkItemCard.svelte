@@ -41,6 +41,7 @@
 	import { cn } from '#lib/utils.ts';
 	import type { WorkItem, WorkSource } from '#lib/types/student-inbox.ts';
 	import { formatGrade } from '#lib/types/evaluation.ts';
+	import HomeworkItemCard from './HomeworkItemCard.svelte';
 
 	interface Props {
 		item: WorkItem;
@@ -101,6 +102,14 @@
 			badgeVariant: 'outline',
 			cta: 'Programmer',
 			icon: Puzzle
+		},
+		// Rendu par HomeworkItemCard (case « Fait », pas de lien) ; gardé ici
+		// pour que la table couvre toutes les sources.
+		homework: {
+			label: 'Cahier de texte',
+			badgeVariant: 'secondary',
+			cta: 'Voir',
+			icon: ClipboardList
 		}
 	};
 
@@ -130,78 +139,82 @@
 	const ctaVariant = $derived(item.status === 'done' ? 'outline' : 'default');
 </script>
 
-<a
-	href={resolvePath(item.href)}
-	class="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-	aria-label="{meta.label} : {item.title}"
->
-	<Card.Root
-		class="flex flex-col gap-3 p-4 transition-shadow group-hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+{#if item.source === 'homework'}
+	<HomeworkItemCard {item} />
+{:else}
+	<a
+		href={resolvePath(item.href)}
+		class="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+		aria-label="{meta.label} : {item.title}"
 	>
-		<!-- Left: badge + title block -->
-		<div class="min-w-0 flex-1">
-			<div class="mb-1.5 flex flex-wrap items-center gap-2">
-				<Badge variant={meta.badgeVariant}>
-					<SourceIcon class="mr-1 h-3 w-3" />
-					{meta.label}
-				</Badge>
-				{#if item.formLabel}
-					<Badge variant="outline" data-testid="work-item-form">{item.formLabel}</Badge>
-				{/if}
-				{#if item.bestGrade !== null && item.bestGrade !== undefined}
-					<Badge variant="secondary" data-testid="work-item-grade">
-						{formatGrade(item.bestGrade)}
+		<Card.Root
+			class="flex flex-col gap-3 p-4 transition-shadow group-hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+		>
+			<!-- Left: badge + title block -->
+			<div class="min-w-0 flex-1">
+				<div class="mb-1.5 flex flex-wrap items-center gap-2">
+					<Badge variant={meta.badgeVariant}>
+						<SourceIcon class="mr-1 h-3 w-3" />
+						{meta.label}
 					</Badge>
+					{#if item.formLabel}
+						<Badge variant="outline" data-testid="work-item-form">{item.formLabel}</Badge>
+					{/if}
+					{#if item.bestGrade !== null && item.bestGrade !== undefined}
+						<Badge variant="secondary" data-testid="work-item-grade">
+							{formatGrade(item.bestGrade)}
+						</Badge>
+					{/if}
+					{#if item.resumable}
+						<!-- La carte entière mène à la reprise (lien de la carte) -->
+						<Badge variant="outline" data-testid="work-item-resume">
+							Reprendre la tentative en cours
+						</Badge>
+					{/if}
+					{#if showViewedDot}
+						<span
+							class="text-base leading-none text-primary/50"
+							aria-label="Déjà ouvert"
+							title="Déjà ouvert"
+						>
+							•
+						</span>
+					{/if}
+				</div>
+
+				<h3 class="truncate text-base leading-tight font-semibold">
+					{item.title}
+				</h3>
+
+				{#if item.className}
+					<p class="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+						<GraduationCap class="h-3 w-3 flex-shrink-0" />
+						<span class="truncate">{item.className}</span>
+					</p>
 				{/if}
-				{#if item.resumable}
-					<!-- La carte entière mène à la reprise (lien de la carte) -->
-					<Badge variant="outline" data-testid="work-item-resume">
-						Reprendre la tentative en cours
-					</Badge>
-				{/if}
-				{#if showViewedDot}
-					<span
-						class="text-base leading-none text-primary/50"
-						aria-label="Déjà ouvert"
-						title="Déjà ouvert"
+
+				{#if dateLabel}
+					<p
+						class="mt-1 flex items-center gap-1 text-xs"
+						class:text-muted-foreground={item.status === 'done'}
+						class:text-foreground={item.status === 'todo'}
 					>
-						•
-					</span>
+						<Clock class="h-3 w-3 flex-shrink-0" />
+						<span>{dateLabel}</span>
+					</p>
 				{/if}
 			</div>
 
-			<h3 class="truncate text-base leading-tight font-semibold">
-				{item.title}
-			</h3>
-
-			{#if item.className}
-				<p class="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-					<GraduationCap class="h-3 w-3 flex-shrink-0" />
-					<span class="truncate">{item.className}</span>
-				</p>
-			{/if}
-
-			{#if dateLabel}
-				<p
-					class="mt-1 flex items-center gap-1 text-xs"
-					class:text-muted-foreground={item.status === 'done'}
-					class:text-foreground={item.status === 'todo'}
-				>
-					<Clock class="h-3 w-3 flex-shrink-0" />
-					<span>{dateLabel}</span>
-				</p>
-			{/if}
-		</div>
-
-		<!-- Right: CTA. Decorative <span> styled like a button — the actual
+			<!-- Right: CTA. Decorative <span> styled like a button — the actual
 		     click target is the wrapping <a> to keep the HTML semantics clean. -->
-		<div class="flex-shrink-0">
-			<span
-				class={cn(buttonVariants({ variant: ctaVariant, size: 'sm' }), 'w-full sm:w-auto')}
-				aria-hidden="true"
-			>
-				{ctaLabel}
-			</span>
-		</div>
-	</Card.Root>
-</a>
+			<div class="flex-shrink-0">
+				<span
+					class={cn(buttonVariants({ variant: ctaVariant, size: 'sm' }), 'w-full sm:w-auto')}
+					aria-hidden="true"
+				>
+					{ctaLabel}
+				</span>
+			</div>
+		</Card.Root>
+	</a>
+{/if}

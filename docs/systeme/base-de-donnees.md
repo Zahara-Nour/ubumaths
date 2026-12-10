@@ -398,10 +398,22 @@ _Vérifié le 2026-12-08._
   `section_masquee_propage` masque et dépublie son contenu, ou le réaffiche non publié ; un lien
   qui naît dans une section masquée naît masqué (migration `20261016103600`).
 - `class_journal_entries` → `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
-  `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_homework` et
-  `journal_entry_points` des séances **publiées et passées** de ses classes **actives**, comme la
-  séance elle-même ; `journal_entry_points` sert au « Vu en classe » du travail libre (migration
-  `20261130202122`).
+  `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_points` des
+  séances **publiées et passées** de ses classes **actives**, comme la séance elle-même ;
+  `journal_entry_points` sert au « Vu en classe » du travail libre (migration `20261130202122`).
+  Il lit `journal_entry_homework` des séances **publiées et passées** seulement ; les travaux des
+  séances **non publiées** du jour ou passées ne lui arrivent que par `get_my_journal_homework`
+  (sujets cachés retirés en SQL, migration `20261210150845`,
+  [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
+- `journal_homework_completions` (`20261210150845`) : coche « Fait » d'un élève sur un travail à faire,
+  clé (travail, élève), supprimée avec la ligne. L'élève lit et retire **la sienne** (même parti de la
+  classe), et ne la pose que sur une ligne de son « Mon travail » (`student_can_check_journal_homework`) ;
+  INSERT limité à `homework_id`, `student_id`. Le prof n'en lit que le **nombre**, sur les élèves actifs
+  arrivés au plus tard à l'échéance (`get_journal_homework_completion_counts`, prof/admin).
+  « Mon travail » lit `get_my_journal_homework(p_since)` (DEFINER, appelant seul : classes actives,
+  membre actif, dû depuis son arrivée, sujets cachés retirés du texte).
+  `set_journal_entry_homework` garde les identifiants : `id` d'une ligne de la séance → mise à jour
+  (coches gardées), sans `id` ou `id` étranger → ligne neuve, ligne absente → supprimée.
 - `class_journal_entries.assessment_worksheet_ids` (`20261209000829`) : fiches citées dans un
   encadré Évaluation (sujets), 50 au plus, écrites par l'application avec le texte. Fonctions
   internes, sans droit pour `anon` ni `authenticated` : `journal_session_end_at` (fin du cours),

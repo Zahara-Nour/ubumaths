@@ -70,6 +70,8 @@ function makeTableChain(queue: QueuedResult[]) {
 interface MockSupabase {
 	client: SupabaseClient<Database>;
 	enqueue(table: string, data: unknown): void;
+	/** Réponse d'un appel `.rpc(fn)` ; sans file, `{ data: [], error: null }`. */
+	enqueueRpc(fn: string, data: unknown): void;
 	calls(table: string): number;
 }
 
@@ -84,8 +86,18 @@ function createMockSupabase(): MockSupabase {
 		return makeTableChain(queue);
 	});
 
+	const rpcQueues = new Map<string, QueuedResult[]>();
+	const rpc = vi.fn((fn: string) =>
+		Promise.resolve(rpcQueues.get(fn)?.shift() ?? { data: [], error: null })
+	);
+
 	return {
-		client: { from } as unknown as SupabaseClient<Database>,
+		client: { from, rpc } as unknown as SupabaseClient<Database>,
+		enqueueRpc(fn, data) {
+			const queue = rpcQueues.get(fn) ?? [];
+			queue.push({ data, error: null });
+			rpcQueues.set(fn, queue);
+		},
 		enqueue(table, data) {
 			const queue = queues.get(table) ?? [];
 			queue.push({ data, error: null });
@@ -1430,5 +1442,108 @@ describe('getStudentWorkInbox — exercices Blocs', () => {
 		expect(mock.calls('blockly_exercise_assignments')).toBe(1);
 		expect(mock.calls('blockly_exercises')).toBe(0);
 		expect(mock.calls('blockly_exercise_attempts')).toBe(0);
+	});
+});
+
+// ============================================================================
+// CAHIER DE TEXTE — travaux à faire (ADR 0053, mon-travail PR 1)
+// ============================================================================
+
+describe('getStudentWorkInbox — travaux du cahier de texte', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	function homeworkRow(overrides: Record<string, unknown> = {}) {
+		return {
+			homework_id: 'hw-1',
+			entry_id: 'entry-1',
+			class_id: CLASS_A,
+			class_name: '3e A',
+			class_grade: '3',
+			entry_date: dateOf(-1),
+			entry_published: false,
+			content: 'Exercices 12 à 15 page 42',
+			due_date: dateOf(3),
+			display_order: 0,
+			done_at: null,
+			...overrides
+		};
+	}
+
+	async function inboxWith(rows: unknown[]) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', rows);
+		return getStudentWorkInbox(mock.client, STUDENT);
+	}
+
+	it('une ligne à rendre dans 3 jours arrive dans « Cette semaine », texte et classe compris', async () => {
+		const inbox = await inboxWith([homeworkRow()]);
+
+		expect(inbox.thisWeek).toHaveLength(1);
+		expect(inbox.thisWeek[0]).toMatchObject({
+			source: 'homework',
+			itemId: 'hw-1',
+			content: 'Exercices 12 à 15 page 42',
+			className: '3e A',
+			status: 'todo',
+			href: ''
+		});
+	});
+
+	it('le jour de l’échéance, la ligne n’est pas encore en retard', async () => {
+		const inbox = await inboxWith([homeworkRow({ due_date: dateOf(0) })]);
+
+		expect(inbox.late).toEqual([]);
+		expect(inbox.thisWeek.map((i) => i.itemId)).toEqual(['hw-1']);
+	});
+
+	it('en retard 7 jours, puis elle disparaît', async () => {
+		const enRetard = await inboxWith([homeworkRow({ due_date: dateOf(-6) })]);
+		expect(enRetard.late.map((i) => i.itemId)).toEqual(['hw-1']);
+
+		const tropVieille = await inboxWith([homeworkRow({ due_date: dateOf(-9) })]);
+		expect(tropVieille.late).toEqual([]);
+	});
+
+	it('cochée : « Fait cette semaine » 7 jours', async () => {
+		const faite = await inboxWith([
+			homeworkRow({ done_at: new Date(FIXED_NOW.getTime() - 2 * DAY).toISOString() })
+		]);
+		expect(faite.doneRecently.map((i) => i.itemId)).toEqual(['hw-1']);
+		expect(faite.thisWeek).toEqual([]);
+
+		const ancienne = await inboxWith([
+			homeworkRow({ done_at: new Date(FIXED_NOW.getTime() - 8 * DAY).toISOString() })
+		]);
+		expect(ancienne.doneRecently).toEqual([]);
+	});
+
+	it('sans échéance : « Sans échéance », gardée NO_DEADLINE_KEEP_DAYS jours après la séance (provisoire)', async () => {
+		const recente = await inboxWith([homeworkRow({ due_date: null, entry_date: dateOf(-3) })]);
+		expect(recente.noDeadline.map((i) => i.itemId)).toEqual(['hw-1']);
+
+		const vieille = await inboxWith([homeworkRow({ due_date: null, entry_date: dateOf(-20) })]);
+		expect(vieille.noDeadline).toEqual([]);
+	});
+
+	it('une ligne faite seulement de pastilles de programme n’apparaît pas', async () => {
+		const inbox = await inboxWith([
+			homeworkRow({ content: '[[point:11111111-1111-4111-8111-111111111111|Repère]]' })
+		]);
+
+		expect(inbox.thisWeek).toEqual([]);
+	});
+
+	it('les pastilles sont retirées du texte montré', async () => {
+		const inbox = await inboxWith([
+			homeworkRow({
+				content: 'Exercice 3 [[point:11111111-1111-4111-8111-111111111111|Repère du prof]]'
+			})
+		]);
+
+		expect(inbox.thisWeek[0].content).not.toMatch(/\[\[point:/);
+		expect(inbox.thisWeek[0].content).toMatch(/Exercice 3/);
 	});
 });

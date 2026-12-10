@@ -17,6 +17,10 @@ import type { Database, Tables } from '#lib/types/database.ts';
 import type { StudentWorkInbox, WorkItem, WorkSource } from '#lib/types/student-inbox.ts';
 import { formLabel } from '#lib/types/evaluation.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { getStudentJournalHomework } from '#lib/server/journal-homework.ts';
+import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
+import { contentForReader } from '#lib/resources/references.ts';
+import { journalContentPreview } from '#lib/journal/content.ts';
 
 const logger = createServerLogger('server/student-inbox');
 
@@ -25,6 +29,30 @@ type TypedSupabaseClient = SupabaseClient<Database>;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEK_MS = 7 * DAY_MS;
 const LATE_ARCHIVE_MS = 30 * DAY_MS;
+
+/**
+ * Travail du cahier de texte non coché : « en retard » 7 jours après son
+ * échéance, puis il disparaît (30 pour les affectations) — décision de David,
+ * ADR 0053, 2026-12-10.
+ */
+export const HOMEWORK_LATE_ARCHIVE_MS = 7 * DAY_MS;
+
+/**
+ * Travail du cahier SANS échéance (classe sans emploi du temps) non coché :
+ * gardé dans « Mon travail » ce nombre de jours après la date de sa séance.
+ *
+ * ⚠️ PROVISOIRE, en attente de David : sans borne, une ligne sans échéance
+ * s'accumulerait à vie dans « Sans échéance » (3 classes sur 4 n'ont pas
+ * d'emploi du temps).
+ */
+export const NO_DEADLINE_KEEP_DAYS = 14;
+
+/**
+ * Fenêtre lue en base pour les travaux du cahier : de quoi couvrir le retard
+ * (7 j), la ligne sans échéance (14 j) et le « fait » gardé 7 j après la coche
+ * d'une ligne déjà en retard. Au-delà, plus rien ne s'affiche.
+ */
+const HOMEWORK_LOOKBACK_DAYS = 30;
 
 /**
  * Log Supabase errors without aborting the inbox build. A transient failure on
@@ -53,7 +81,8 @@ export async function getStudentWorkInbox(
 		pythonItems,
 		pythonNotebookItems,
 		pythonFileItems,
-		blocklyItems
+		blocklyItems,
+		homeworkItems
 	] = await Promise.all([
 		fetchAssessmentItems(supabase, userId, classIds),
 		fetchExerciseItems(supabase, userId, classIds),
@@ -61,7 +90,8 @@ export async function getStudentWorkInbox(
 		fetchPythonItems(supabase, userId, classIds),
 		fetchPythonNotebookItems(supabase, userId, classIds),
 		fetchPythonFileItems(supabase, userId, classIds),
-		fetchBlocklyItems(supabase, userId, classIds)
+		fetchBlocklyItems(supabase, userId, classIds),
+		fetchHomeworkItems(supabase)
 	]);
 
 	const all = [
@@ -71,7 +101,8 @@ export async function getStudentWorkInbox(
 		...pythonItems,
 		...pythonNotebookItems,
 		...pythonFileItems,
-		...blocklyItems
+		...blocklyItems,
+		...homeworkItems
 	];
 	const deduped = dedupItems(all);
 	const now = new Date();
@@ -141,6 +172,7 @@ function bucketize(items: WorkItem[], now: Date): StudentWorkInbox {
 		}
 
 		if (item.dueAt === null) {
+			if (isStaleNoDeadlineHomework(item, nowMs)) continue;
 			inbox.noDeadline.push(item);
 			continue;
 		}
@@ -152,7 +184,7 @@ function bucketize(items: WorkItem[], now: Date): StudentWorkInbox {
 		}
 
 		if (dueMs < nowMs) {
-			if (nowMs - dueMs > LATE_ARCHIVE_MS) continue;
+			if (nowMs - dueMs > lateArchiveMs(item)) continue;
 			inbox.late.push(item);
 		} else if (dueMs <= nowMs + WEEK_MS) {
 			inbox.thisWeek.push(item);
@@ -168,6 +200,22 @@ function bucketize(items: WorkItem[], now: Date): StudentWorkInbox {
 	inbox.noDeadline.sort(sorter);
 	inbox.doneRecently.sort(sorter);
 	return inbox;
+}
+
+/** Durée pendant laquelle un travail non fait reste « en retard ». */
+function lateArchiveMs(item: WorkItem): number {
+	return item.source === 'homework' ? HOMEWORK_LATE_ARCHIVE_MS : LATE_ARCHIVE_MS;
+}
+
+/**
+ * Travail du cahier sans échéance, non coché, dont la séance date de plus de
+ * {@link NO_DEADLINE_KEEP_DAYS} jours : il quitte « Mon travail » (provisoire).
+ */
+function isStaleNoDeadlineHomework(item: WorkItem, nowMs: number): boolean {
+	if (item.source !== 'homework') return false;
+	const assignedMs = Date.parse(item.assignedAt);
+	if (Number.isNaN(assignedMs)) return false;
+	return nowMs - assignedMs > NO_DEADLINE_KEEP_DAYS * DAY_MS;
 }
 
 function makeBucketSorter() {
@@ -873,5 +921,66 @@ async function fetchPythonFileItems(
 			href: `/python?file=${assignment.file_id}`,
 			assignedAt: assignment.assigned_at
 		};
+	});
+}
+
+// ============================================================================
+// CAHIER DE TEXTE — travaux à faire (ADR 0053)
+// ============================================================================
+
+/**
+ * Instant d'échéance d'un travail du cahier : la FIN du jour d'échéance (UTC).
+ *
+ * L'échéance est une date de cours, sans heure : le jour même, le travail est
+ * encore « à rendre », il ne passe « en retard » que le lendemain.
+ */
+export function homeworkDueAt(dueDate: string | null): string | null {
+	return dueDate ? `${dueDate}T23:59:59.999Z` : null;
+}
+
+/**
+ * Les travaux à faire du cahier de texte, visibles de l'élève connecté
+ * (séances du jour ou passées de ses classes actives, publiées ou non), avec
+ * sa coche « Fait ».
+ *
+ * Texte : sujets d'évaluation cachés retirés par la base, puis par le masque
+ * du serveur, et pastilles de programme retirées ; une ligne faite seulement
+ * de pastilles n'a rien à montrer et n'apparaît pas.
+ */
+async function fetchHomeworkItems(supabase: TypedSupabaseClient): Promise<WorkItem[]> {
+	const since = new Date(Date.now() - HOMEWORK_LOOKBACK_DAYS * DAY_MS).toISOString().slice(0, 10);
+	const { data: rows, error } = await getStudentJournalHomework(supabase, since);
+	if (error) {
+		logError('homework', error);
+		return [];
+	}
+	if (rows.length === 0) return [];
+
+	const hide = await assessmentMaskFor(
+		supabase,
+		rows.map((row) => row.content)
+	);
+
+	return rows.flatMap((row) => {
+		const content = contentForReader(row.content, hide);
+		if (content === null) return [];
+		return [
+			{
+				source: 'homework' satisfies WorkSource,
+				itemId: row.homeworkId,
+				assignmentId: row.homeworkId,
+				title: journalContentPreview(content, 120) || 'Travail à faire',
+				content,
+				classId: row.classId,
+				className: row.className,
+				via: 'class',
+				dueAt: homeworkDueAt(row.dueDate),
+				status: row.doneAt ? 'done' : 'todo',
+				viewed: false,
+				doneAt: row.doneAt,
+				href: '',
+				assignedAt: `${row.entryDate}T00:00:00.000Z`
+			}
+		];
 	});
 }

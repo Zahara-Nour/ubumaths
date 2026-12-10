@@ -87,6 +87,7 @@ on:
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
       - 'src/lib/resources/**'
+      - 'src/lib/journal/**'
       - 'src/lib/server/**'
       # Versions d'exercices (versions-exercices-lectures.test.ts) : import, slug, tuteur
       - 'src/lib/exercises/markdown-frontmatter.ts'

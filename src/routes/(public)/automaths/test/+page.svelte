@@ -18,6 +18,7 @@
 
 	// Import test components
 	import ClassroomSeries from '#lib/components/test/ClassroomSeries.svelte';
+	import { MAX_VIEWS } from '#lib/questions/series-views.ts';
 	import TestInteractive from '#lib/components/test/TestInteractive.svelte';
 	import TestCourse from '#lib/components/test/TestCourse.svelte';
 	import FlashSeries from '#lib/components/test/FlashSeries.svelte';
@@ -292,7 +293,8 @@
 		// Variations « en QCM » (idée 4) : jamais en flash-cards, où rien ne se répond
 		const items = generateSeriesItems(series, {
 			excludeCourseCards,
-			choiceCases: mode !== 'flash'
+			choiceCases: mode !== 'flash',
+			otherViews: classroomOtherViews(mode)
 		});
 		// Série vide parce que toutes ses lignes sont des cartes : le dire (pas une panne)
 		if (items.length === 0 && excludeCourseCards && onlyCourseCards(series)) {
@@ -347,6 +349,14 @@
 	}
 
 	/**
+	 * « En classe » : versions B et C de chaque question tirées d'avance, le
+	 * réglage « Multivue » peut changer pendant la série (chantier `multivue`)
+	 */
+	function classroomOtherViews(mode: TestMode): number | undefined {
+		return mode === 'display' ? MAX_VIEWS - 1 : undefined;
+	}
+
+	/**
 	 * Questions d'une série, chacune avec sa durée et son modèle
 	 * (`buildSeriesItems`) ; modèles de la série (`loadSeriesTemplates`). Avec une graine
 	 * de série, les graines des questions en sont tirées, à neuf à chaque appel.
@@ -357,6 +367,7 @@
 			excludeCourseCards?: boolean;
 			excludePythonCases?: boolean;
 			choiceCases?: boolean;
+			otherViews?: number;
 		} = {}
 	): ClassroomItem[] {
 		return buildSeriesItems(series, seriesTemplates, {
@@ -379,7 +390,8 @@
 			seriesItems = generateSeriesItems(testSession.items, {
 				excludeCourseCards: !!assignmentId || seriesFormExcludesCourseCards(testSession.mode),
 				excludePythonCases: !!assignmentId,
-				choiceCases: testSession.mode !== 'flash'
+				choiceCases: testSession.mode !== 'flash',
+				otherViews: classroomOtherViews(testSession.mode)
 			});
 			testSession.instances = seriesItems.map((item) => item.instance);
 			testSession.startTime = Date.now();

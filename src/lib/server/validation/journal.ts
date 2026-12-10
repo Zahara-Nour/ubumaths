@@ -292,6 +292,12 @@ const homeworkDueDateSchema = z
  * `resolveHomeworkItems` s'en charge, avec la connaissance du format.
  */
 export const homeworkItemSchema = z.object({
+	/**
+	 * Identifiant de la ligne déjà enregistrée ; absent pour une ligne neuve.
+	 * La base met à jour la ligne au lieu de la recréer : les coches « Fait »
+	 * des élèves restent (ADR 0053).
+	 */
+	id: uuidSchema.nullable().optional(),
 	content: z
 		.string()
 		.max(
@@ -342,3 +348,17 @@ export function parseHomeworkItems(
 
 	return { success: true, data: validation.data };
 }
+
+// ============================================================================
+// COCHE « FAIT » D'UN TRAVAIL (élève)
+// ============================================================================
+
+/** Corps de `POST /api/student/journal-homework/done`. */
+export const homeworkDoneSchema = z
+	.object({
+		homeworkId: uuidSchema,
+		done: z.boolean()
+	})
+	.strict();
+
+export type HomeworkDoneInput = z.infer<typeof homeworkDoneSchema>;
