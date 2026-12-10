@@ -11,9 +11,10 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import { definirBlocsCalcul, francaiserBlocsCalcul } from '../../calcul/blocs';
 import { definirBlocsTortue } from '../../tortue/blocs';
-import { apercuPython, definirBlocsProgramme } from '../blocs';
+import { apercuPython, definirBlocsProgramme, MESSAGES_PROGRAMME } from '../blocs';
 import { BLOCS_PROGRAMME, executerProgramme } from '../interpreteur';
-import { PROGRAMME_TOOLBOX } from '../toolbox';
+import { PROGRAMME_TOOLBOX, PROGRAMME_TOOLBOX_EXERCICE } from '../toolbox';
+import { BLOCS_PAR_NOM } from '../../exercices/formulaire';
 
 // =============================================================================
 // Outils
@@ -268,7 +269,7 @@ describe('boîte à outils de la page « Blocs »', () => {
 	it('propose la catégorie dynamique des fonctions ; elle ne donne que des blocs du moteur', () => {
 		const custom = (PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[]).map((c) => c.custom);
 		expect(custom).toContain('PROCEDURE');
-		// Avec une fonction de chaque sorte : « si … retourner » et les appels apparaissent
+		// Avec une fonction de chaque sorte : « si … renvoyer » et les appels apparaissent
 		const etat = charger(PROGRAMME_FONCTIONS);
 		const offerts = Blockly.Procedures.flyoutCategory(etat as Blockly.WorkspaceSvg).map((item) =>
 			'type' in item ? String(item.type) : ''
@@ -450,5 +451,78 @@ describe('aperçu Python', () => {
 			})
 		);
 		expect(python).toContain('print(l[k - 1])');
+	});
+});
+
+describe('« demander un nombre » et « renvoyer »', () => {
+	it('dans la boîte de la page, pas dans celle des exercices (ni dans les blocs à interdire)', () => {
+		expect(typesDe(PROGRAMME_TOOLBOX.contents as readonly EntreeBoite[])).toContain(
+			'demander_nombre'
+		);
+		const exercice = typesDe(PROGRAMME_TOOLBOX_EXERCICE.contents as readonly EntreeBoite[]);
+		expect(exercice).not.toContain('demander_nombre');
+		// Le reste est identique
+		expect(PROGRAMME_TOOLBOX_EXERCICE.contents.slice(1)).toEqual(
+			PROGRAMME_TOOLBOX.contents.slice(1)
+		);
+		expect(BLOCS_PAR_NOM.flatMap((b) => b.types)).not.toContain('demander_nombre');
+	});
+
+	it('enregistré par Blockly : la question est posée, puis la réponse sert', () => {
+		const etat = Blockly.serialization.workspaces.save(
+			charger({
+				blocks: {
+					languageVersion: 0,
+					blocks: [
+						{
+							type: 'text_print',
+							inputs: {
+								TEXT: {
+									block: {
+										type: 'math_arithmetic',
+										fields: { OP: 'MULTIPLY' },
+										inputs: {
+											A: { block: { type: 'demander_nombre', inputs: { QUESTION: t('n ?') } } },
+											B: n(2)
+										}
+									}
+								}
+							}
+						}
+					]
+				}
+			})
+		);
+		expect(executerProgramme(etat, { demander: true })).toMatchObject({
+			ok: false,
+			erreur: { type: 'question', question: 'n ?' }
+		});
+		expect(executerProgramme(etat, { demander: true, reponses: [4] })).toMatchObject({
+			ok: true,
+			sorties: ['n ? 4', '8']
+		});
+	});
+
+	it('aperçu Python : float(input(…))', () => {
+		const python = apercuPython(
+			charger({
+				blocks: {
+					languageVersion: 0,
+					blocks: [
+						{
+							type: 'text_print',
+							inputs: {
+								TEXT: { block: { type: 'demander_nombre', inputs: { QUESTION: t('n ?') } } }
+							}
+						}
+					]
+				}
+			})
+		);
+		expect(python).toBe("print(float(input('n ? ')))");
+	});
+
+	it('« renvoyer » à la place de « retourner » (décision de David, 2026-12-10)', () => {
+		expect(MESSAGES_PROGRAMME.PROCEDURES_DEFRETURN_RETURN).toBe('renvoyer');
 	});
 });

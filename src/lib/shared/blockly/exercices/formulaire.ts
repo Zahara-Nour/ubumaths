@@ -16,6 +16,7 @@ import {
 	type ConfigurationExercice,
 	type ValeurDeDepart
 } from './configuration';
+import { BLOCS_PAGE_SEULEMENT } from '../programme/interpreteur';
 import { ecrireAffichages, ecrireValeur, lireAffichages, lireValeur } from './saisie';
 
 // =============================================================================
@@ -42,6 +43,8 @@ export const LIBELLES_NIVEAUX: Readonly<Record<NiveauExercice, string>> = {
 export const BLOCS_PAR_NOM: readonly { value: string; label: string; types: string[] }[] = (() => {
 	const parNom: Record<string, string[]> = {};
 	for (const [type, nom] of Object.entries(NOMS_DES_BLOCS)) {
+		// Jamais permis dans un exercice : rien à interdire
+		if (BLOCS_PAGE_SEULEMENT.has(type)) continue;
 		parNom[nom] = [...(parNom[nom] ?? []), type];
 	}
 	return Object.entries(parNom).map(([label, types]) => ({ value: types[0], label, types }));

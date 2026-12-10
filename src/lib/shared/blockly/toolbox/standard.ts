@@ -1,6 +1,6 @@
 import type { toolboxTortue } from '../tortue/toolbox';
 import type { toolboxCalcul } from '../calcul/toolbox';
-import type { PROGRAMME_TOOLBOX } from '../programme/toolbox';
+import type { PROGRAMME_TOOLBOX, PROGRAMME_TOOLBOX_EXERCICE } from '../programme/toolbox';
 
 /**
  * Standard Blockly toolbox configuration for Chiphre.
@@ -558,4 +558,5 @@ export type ToolboxDefinition =
 	| typeof STANDARD_TOOLBOX
 	| ReturnType<typeof toolboxTortue>
 	| ReturnType<typeof toolboxCalcul>
-	| typeof PROGRAMME_TOOLBOX;
+	| typeof PROGRAMME_TOOLBOX
+	| typeof PROGRAMME_TOOLBOX_EXERCICE;

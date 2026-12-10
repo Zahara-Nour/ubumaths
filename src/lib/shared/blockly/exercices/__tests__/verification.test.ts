@@ -257,6 +257,15 @@ describe('verifierExercice — mode solution', () => {
 		expect(inconnu).toMatchObject({ reussi: false, etape: 'programme' });
 	});
 
+	it('« demander un nombre » (état forgé) : refusé, un seul message, avant les cas', () => {
+		const forge = programme(afficher(bloc('demander_nombre')));
+		expect(verifierExercice(exercice(), forge)).toEqual({
+			reussi: false,
+			etape: 'programme',
+			message: 'Ce bloc n’est pas permis ici.'
+		});
+	});
+
 	it('programme sans fin : arrêté, le cas échoue', () => {
 		const boucle = bloc('controls_whileUntil', {
 			fields: { MODE: 'WHILE' },

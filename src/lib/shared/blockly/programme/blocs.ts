@@ -1,6 +1,7 @@
 /**
  * Blocs propres à la page « Blocs » : définitions Blockly des listes numérotées à partir de 1
- * (« ajouter … à la liste … », « élément n° … de … ») et aperçu Python du programme.
+ * (« ajouter … à la liste … », « élément n° … de … »), « demander un nombre » et aperçu Python du
+ * programme.
  *
  * Ce fichier importe Blockly : seuls l'éditeur et les tests le chargent. L'interpréteur
  * (`interpreteur.ts`) n'en dépend pas et tourne sous Node : ne jamais le faire importer d'ici.
@@ -12,6 +13,7 @@
 import * as Blockly from 'blockly';
 import { pythonGenerator, Order as OrdrePy } from 'blockly/python';
 import { generateCode } from '../generators/index';
+import { COULEURS_CALCUL } from '../calcul/toolbox';
 import { COULEURS_PROGRAMME } from './toolbox';
 
 // =============================================================================
@@ -28,6 +30,8 @@ export const MESSAGES_PROGRAMME: Readonly<Record<string, string>> = {
 	CONTROLS_FOR_TOOLTIP:
 		'La variable %1 prend chaque valeur, du début à la fin, en avançant du pas donné.',
 	TEXT_JOIN_TITLE_CREATEWITH: 'joindre',
+	// « renvoyer » plutôt que « retourner » (calque de `return`) : décision de David, 2026-12-10
+	PROCEDURES_DEFRETURN_RETURN: 'renvoyer',
 	TEXT_JOIN_TOOLTIP: 'Colle les morceaux bout à bout en un seul texte (les nombres sont écrits).'
 };
 
@@ -67,6 +71,15 @@ export function definirBlocsProgramme(): void {
 			output: null,
 			colour: COULEURS_PROGRAMME.listes,
 			tooltip: 'L’élément de la liste à ce rang ; le premier élément a le n° 1.'
+		},
+		{
+			type: 'demander_nombre',
+			message0: 'demander un nombre %1',
+			args0: [{ type: 'input_value', name: 'QUESTION' }],
+			inputsInline: true,
+			output: 'Number',
+			colour: COULEURS_CALCUL.afficher,
+			tooltip: 'Le programme s’arrête, pose la question et attend un nombre.'
 		}
 	]);
 
@@ -81,6 +94,16 @@ export function definirBlocsProgramme(): void {
 		// Python numérote à partir de 0 : un rang écrit en chiffres est converti directement
 		const indice = /^\d+$/.test(rang) ? String(Number(rang) - 1) : `${rang} - 1`;
 		return [`${liste}[${indice}]`, OrdrePy.MEMBER];
+	};
+	pythonGenerator.forBlock['demander_nombre'] = (block, generateur) => {
+		const question = generateur.valueToCode(block, 'QUESTION', OrdrePy.NONE);
+		// Texte écrit tel quel, suivi d'une espace comme dans la console (« n ? 4 ») ; sinon `str(…)`
+		const argument = /^'.*'$/.test(question)
+			? `${question.slice(0, -1)} '`
+			: question
+				? `str(${question}) + ' '`
+				: '';
+		return [`float(input(${argument}))`, OrdrePy.FUNCTION_CALL];
 	};
 }
 

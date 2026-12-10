@@ -11,9 +11,14 @@
  * toutes les variables qui la désignent).
  *
  * Fonctions (journal `blockly-suites`, phase 0 validée le 2026-12-10) : blocs de Blockly
- * « pour … » et « pour … retourner », retrouvés par leur nom sans tenir compte des majuscules (comme
+ * « pour … » et « pour … renvoyer », retrouvés par leur nom sans tenir compte des majuscules (comme
  * Blockly). Les paramètres ne vivent que dans l'appel : la variable du même nom retrouve ensuite
  * sa valeur. Les autres variables sont communes à tout le programme (comme Scratch).
+ *
+ * « Demander un nombre » (même journal, Q4 A) : page « Blocs » seulement (`demander`), par rejeu.
+ * L'exécution s'arrête à la première question sans réponse (erreur `question`) ; la page relance
+ * le programme depuis le début avec les réponses déjà données (`reponses`) et le même hasard
+ * (`alea`, fourni par la page). Hors de la page (exercices), le bloc est refusé avant de lancer.
  *
  * Sans dépendance à Blockly : s'exécute aussi bien dans le navigateur que sous Node (correction).
  */
@@ -55,7 +60,11 @@ export type ErreurProgramme =
 	| { type: 'fonction-inconnue'; nom: string; blocId: string }
 	| { type: 'parametre-sans-valeur'; parametre: string; fonction: string; blocId: string }
 	| { type: 'rendre-hors-fonction'; blocId: string }
-	| { type: 'fonction-sans-resultat'; nom: string; blocId: string };
+	| { type: 'fonction-sans-resultat'; nom: string; blocId: string }
+	/** Pas une faute : le programme attend la réponse à cette question (page « Blocs »). */
+	| { type: 'question'; question: string; blocId: string }
+	| { type: 'trop-de-questions' }
+	| { type: 'bloc-non-permis'; blocId: string };
 
 interface Execution {
 	/** Lignes de la console, dans l'ordre (au plus `SORTIES_MAX`). */
@@ -84,6 +93,10 @@ export interface OptionsProgramme {
 	 * départ »). Un nom absent du programme est ignoré ; les listes sont copiées.
 	 */
 	valeursDeDepart?: Readonly<Record<string, Valeur>>;
+	/** « Demander un nombre » permis (page « Blocs ») ; refusé sinon, avant toute exécution. */
+	demander?: boolean;
+	/** Réponses déjà données, dans l'ordre des questions (rejeu). */
+	reponses?: readonly number[];
 }
 
 /** Entrées d'instructions d'un bloc ; les autres entrées portent des valeurs. */
@@ -116,6 +129,15 @@ export const VARIABLES_MAX_PROGRAMME = 50;
 
 /** Appels de fonction imbriqués au plus (une fonction qui s'appelle elle-même). */
 export const APPELS_IMBRIQUES_MAX = 200;
+
+/** Questions posées au plus dans une exécution (« demander un nombre » dans une boucle sans fin). */
+export const QUESTIONS_MAX = 50;
+
+/** Bloc permis sur la page « Blocs » seulement (`OptionsProgramme.demander`). */
+const DEMANDER = 'demander_nombre';
+
+/** Blocs de la page « Blocs » seulement : jamais dans un exercice (ni proposés, ni à interdire). */
+export const BLOCS_PAGE_SEULEMENT: ReadonlySet<string> = new Set([DEMANDER]);
 
 /**
  * Blocs en cours d'exécution imbriqués au plus (évaluations et piles d'instructions, toutes
@@ -180,7 +202,8 @@ export const VALEURS: ReadonlySet<string> = new Set([
 	'lists_create_with',
 	'lists_length',
 	'liste_element',
-	'procedures_callreturn'
+	'procedures_callreturn',
+	DEMANDER
 ]);
 
 /** Tous les blocs que le moteur sait exécuter : la boîte à outils n'en propose pas d'autre. */
@@ -319,9 +342,15 @@ export function messageErreurProgramme(erreur: ErreurProgramme): string {
 		case 'parametre-sans-valeur':
 			return `Il manque la valeur du paramètre « ${erreur.parametre} » dans cet appel de « ${erreur.fonction} ».`;
 		case 'rendre-hors-fonction':
-			return 'Le bloc « si … retourner » ne s’utilise que dans une fonction.';
+			return 'Le bloc « si … renvoyer » ne s’utilise que dans une fonction.';
 		case 'fonction-sans-resultat':
 			return `La fonction « ${erreur.nom} » ne rend pas de résultat : elle ne peut pas servir de valeur.`;
+		case 'question':
+			return erreur.question;
+		case 'trop-de-questions':
+			return `Plus de ${QUESTIONS_MAX} questions : le programme a été arrêté.`;
+		case 'bloc-non-permis':
+			return 'Ce bloc n’est pas permis ici.';
 	}
 }
 
@@ -345,7 +374,7 @@ class Arret extends Error {
 	}
 }
 
-/** « si … retourner » : sortie de la fonction en cours, avec son résultat éventuel. */
+/** « si … renvoyer » : sortie de la fonction en cours, avec son résultat éventuel. */
 class Retour extends Error {
 	constructor(readonly valeur: Valeur | undefined) {
 		super('retour');
@@ -488,6 +517,10 @@ export function executerProgramme(
 		const vues = new Set<string>();
 		for (const pile of piles) {
 			for (const bloc of tousLesBlocs(pile)) {
+				// Désactivés compris, comme un bloc inconnu
+				if (bloc.type === DEMANDER && !options.demander) {
+					return rendu({ type: 'bloc-non-permis', blocId: bloc.id });
+				}
 				if (INSTRUCTIONS_TORTUE.has(bloc.type) && bloc.actif) utiliseTortue = true;
 				if (bloc.champs.VAR === undefined) continue;
 				// Lève ProgrammeIllisible pour une variable absente de l'état
@@ -584,7 +617,7 @@ export function executerProgramme(
 		}
 	}
 
-	/** « si … retourner » : sort de la fonction en cours si la condition est vraie. */
+	/** « si … renvoyer » : sort de la fonction en cours si la condition est vraie. */
 	function siRendre(bloc: BlocLu): void {
 		const definition = appelsEnCours.at(-1);
 		if (!definition) throw new Arret({ type: 'rendre-hors-fonction', blocId: bloc.id });
@@ -605,6 +638,25 @@ export function executerProgramme(
 				: new ProgrammeIllisible();
 		}
 		imbrication++;
+	}
+
+	const reponses = options.reponses ?? [];
+	let questions = 0;
+
+	/**
+	 * « demander un nombre » : la réponse déjà donnée (l'échange s'écrit dans la console, comme
+	 * `input` en Python), sinon arrêt sur la question.
+	 */
+	function demanderNombre(bloc: BlocLu): number {
+		const entree = bloc.entrees.QUESTION;
+		const question = entree ? ecrireValeur(evaluer(entree), compterUnPas) : '';
+		if (questions >= QUESTIONS_MAX) throw new Arret({ type: 'trop-de-questions' });
+		const reponse = reponses[questions];
+		questions++;
+		if (reponse === undefined) throw new Arret({ type: 'question', question, blocId: bloc.id });
+		const n = fini(reponse, bloc);
+		afficher(question === '' ? ecrireNombre(n) : `${question} ${ecrireNombre(n)}`);
+		return n;
 	}
 
 	function compterUnPas(): void {
@@ -801,6 +853,8 @@ export function executerProgramme(
 					}
 					return liste[rang - 1];
 				}
+				case DEMANDER:
+					return demanderNombre(bloc);
 				case 'procedures_callreturn': {
 					const resultat = appeler(bloc);
 					if (resultat === undefined) {

@@ -141,8 +141,8 @@ Options écartées (2026-12-09, journal archivé `blockly-playground` § 3) :
   (ci-dessous). Tout autre bloc est refusé **avant** l'exécution (`bloc-inconnu`, avec son
   `blocId`).
 - **Fonctions** (chantier `blockly-suites`, 2026-12-10) : blocs de Blockly
-  `procedures_defnoreturn` (« pour … »), `procedures_defreturn` (« pour … retourner »),
-  `procedures_callnoreturn`, `procedures_callreturn`, `procedures_ifreturn` (« si … retourner »),
+  `procedures_defnoreturn` (« pour … »), `procedures_defreturn` (« pour … renvoyer »),
+  `procedures_callnoreturn`, `procedures_callreturn`, `procedures_ifreturn` (« si … renvoyer » ; « renvoyer » plutôt que le « retourner » de Blockly, décision de David du 2026-12-10, `MESSAGES_PROGRAMME`),
   catégorie dynamique `PROCEDURE` de la boîte à outils. Une définition est une pile à part,
   jamais exécutée à sa place ; elle est retrouvée par son nom **sans tenir compte des
   majuscules** (comme Blockly) ; désactivée = absente ; deux du même nom = illisible.
@@ -153,8 +153,22 @@ Options écartées (2026-12-09, journal archivé `blockly-playground` § 3) :
   les pas faits dans une fonction comptent. Erreurs : `fonction-inconnue` (appel d'une fonction
   supprimée ou désactivée), `parametre-sans-valeur` (nomme le paramètre et la fonction),
   `rendre-hors-fonction`, `fonction-sans-resultat` (fonction sans résultat utilisée comme
-  valeur) ; « retourner » vide d'une fonction à résultat → `entree-vide`. Une fonction à résultat
+  valeur) ; « renvoyer » vide d'une fonction à résultat → `entree-vide`. Une fonction à résultat
   appelée comme instruction : résultat ignoré.
+- **« Demander un nombre »** (`demander_nombre`, chantier `blockly-suites`, Q4 A, 2026-12-10) :
+  **page « Blocs » seulement** (`OptionsProgramme.demander`, prop `demander` de
+  `BlocsBacASable`, boîte `PROGRAMME_TOOLBOX` ; les exercices ont `PROGRAMME_TOOLBOX_EXERCICE`).
+  Ailleurs le bloc est refusé avant l'exécution, même désactivé (`bloc-non-permis`, « Ce bloc
+  n'est pas permis ici », erreur de programme pour la vérification) et n'est pas proposé dans
+  les blocs à interdire du formulaire (`BLOCS_PAGE_SEULEMENT`). **Par rejeu** : l'exécution
+  s'arrête à la première question sans réponse (`question`, avec son texte et son `blocId`) ; la
+  page montre un champ dans la console et relance le programme **depuis le début** avec les
+  réponses données (`reponses`) et la **même graine** de hasard (tirée à « Lancer ») ; le tracé
+  de la tortue repart d'où il en était. Une réponse s'écrit dans la console après la question
+  (« a ? 3 », comme `input` en Python). Réponse lue par `lireNombreEcrit` (virgule ou point,
+  signe −, sans exposant) ; sinon « Écris un nombre. », le champ reste. « Arrêter » →
+  « Programme arrêté. » ; plus de 50 questions dans une exécution → `trop-de-questions`
+  (`QUESTIONS_MAX`). Aperçu Python : `float(input('…'))`.
 - **Valeurs** : nombre, texte, vrai / faux, liste. Listes numérotées **à partir de 1**, partagées
   comme en Python. Égalité : nombres à la marge du calcul (`egauxCalcul`), textes exacts, listes
   élément par élément ; `1 = "1"` est faux. `<`, `>` : nombres seulement.

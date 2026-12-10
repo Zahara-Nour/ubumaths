@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3827._
+_Mis à jour le 2026-12-10, PR (b) en cours._
 
-- **État** : (a) fonctions mergée (#3827), pas encore en prod (`deploy:prod` sur demande de David) · **Prochaine action** : (b) « demander un nombre », page libre seulement, par **rejeu** (Q4 A, § 2) : nouveau worktree `ubumaths-wt-blockly-suites-demander`, branche `feat/blockly-demander` ; puis (d) « Archiver », puis (c) chapitre de « Mon cours » · **En attente de David** : rien · **Tranché le 2026-12-10** : exigence « fonction » = définir ET appeler (gardée) ; « retourner » → « renvoyer », fait dans la PR (b) · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS ; le rejeu de (b) doit garder le même hasard (`alea`) · **Worktree / branche** : aucun.
+- **État** : (a) fonctions mergée (#3827), pas en prod ; (b) « demander un nombre » + « renvoyer » codée, testée, vue à l'écran (§ 4), revue puis PR · **Prochaine action** : merger (b), puis (d) « Archiver », puis (c) chapitre de « Mon cours » · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : `ubumaths-wt-blockly-suites-demander`, `feat/blockly-demander`.
 
 ## 1. Origine
 
@@ -38,3 +38,13 @@ Suite du chantier `blockly-playground` (clos le 2026-12-09, journal `docs/archiv
 - **Tranché par David le 2026-12-10** : exigence « fonction » = définir ET appeler, **gardée** (« oui »). Libellé « retourner » → « renvoyer » **validé** (« je valide »), à faire dans la PR (b).
 - **Vu à l'écran** (Chromium, serveur du worktree) : factorielles 1 à 6 par une fonction récursive, catégorie « Fonctions » ouverte, erreur « Il manque la valeur du paramètre « n » dans cet appel de « fact ». » avec le bloc surligné, case du formulaire du prof ; 0 erreur de console.
 - **Revue `code-reviewer` (opus)** : aucun bloquant. Corrigé, tests vus rouges avant : (1) la pile de JavaScript débordait avant 200 appels quand chaque appel imbrique une expression profonde (« programme illisible » au lieu de « trop d'appels », et serveur ≠ navigateur) → borne `IMBRICATION_EXECUTION_MAX = 1 000` sur les blocs en cours d'exécution ; (2) un bloc accroché sous une définition (état forgé) n'était pas vérifié → refusé. **Assumé** (écrit dans la doc) : l'exigence « fonction », comme « boucle » et « condition », accepte du code jamais exécuté.
+
+## 4. PR (b) — « demander un nombre » (2026-12-10, branche `feat/blockly-demander`)
+
+- **Moteur** : bloc `demander_nombre` (valeur, entrée `QUESTION`) ; options `demander` (permis : page « Blocs » seulement) et `reponses` (rejeu). Sans réponse → erreur `question` (texte + `blocId`) ; avec → l'échange « question réponse » s'écrit dans la console ; `QUESTIONS_MAX = 50` → `trop-de-questions` ; hors de la page → `bloc-non-permis` avant l'exécution, même désactivé (erreur de programme dans la vérification des exercices).
+- **Page** (`BlocsBacASable`, prop `demander`, passée par `/blocs` seule) : champ dans la console, « Valider », « Arrêter » (« Programme arrêté. ») ; graine du hasard tirée à « Lancer », gardée à chaque relance ; tracé de la tortue repris où il en était ; réponse lue par `lireNombreEcrit` (virgule, point, −), sinon « Écris un nombre. ».
+- **Boîtes à outils** : `PROGRAMME_TOOLBOX` (page, bloc dans « Afficher ») / `PROGRAMME_TOOLBOX_EXERCICE` (sans) ; absent des blocs à interdire du formulaire (`BLOCS_PAGE_SEULEMENT`).
+- **« renvoyer »** à la place de « retourner » (`PROCEDURES_DEFRETURN_RETURN`, message `rendre-hors-fonction`, nom du bloc dans le formulaire).
+- **Aperçu Python** : `float(input('…'))`.
+- **Vu à l'écran** (Chromium, serveur du worktree, 1440 × 900) : deux questions puis la somme (« Premier nombre ? 3,5 / Second nombre ? 4 / 7,5 »), « abc » refusé (« Écris un nombre. »), « Arrêter », catégorie « Fonctions » avec « renvoyer » ; 0 erreur de console.
+- **Revue `code-reviewer` (opus)** : aucun bloquant. Corrigé : (1) test de `verifierExercice` avec un état forgé qui contient le bloc (un seul message, étape `programme`) ; (2) test de composant (navigateur) du parcours : focus, « Écris un nombre », graine gardée entre deux relances (vu rouge en retirant la graine à chaque relance), « Arrêter », bloc refusé sans `demander` ; (4) espaces insécables acceptés dans la réponse ; (5) champ sorti de la région `role="log"`, focus après `tick()`. (3) aperçu Python : espace après la question comme dans la console ; `float` assumé (aperçu jamais exécuté).
