@@ -1,0 +1,38 @@
+# Chantier « mon-travail » : le travail donné aux élèves
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-10, à l'ouverture du chantier._
+
+- **État** : phase 0, **réflexion seulement, aucun code**. État des lieux de départ écrit (§ 2), questions Q1–Q4 posées (§ 3), rien de tranché.
+- **Prochaine action** : compléter l'état des lieux (§ 2, « À vérifier »), puis reprendre Q1–Q4 avec David, une à la fois, en mots simples avec un exemple. Les réponses mènent à un ADR.
+- **En attente de David** : ses réponses à Q1–Q4.
+- **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
+- **Worktree / branche** : aucun (journal sur `main`, commits de doc directs).
+- **Bloque** : `blockly-suites` (c), chapitre de « Mon cours » pour les exercices Blocs, en pause jusqu'à l'ADR de ce chantier.
+
+## 1. Origine
+
+Ouvert le 2026-12-10 à la demande de David, pendant la phase 0 de `blockly-suites` (c) : « publier un exercice Blocs dans un chapitre le donne à la classe » soulevait la question de ce que veut dire « donner » et de ce que l'élève retrouve dans « Mon travail ».
+
+Ce que veut David, à la place de l'élève (2026-12-10) :
+
+> Je veux réfléchir le moins possible pour savoir quels sont les prochains devoirs à faire, les prochaines évaluations, les prochains travaux à rendre. Je peux aller chercher dans le cahier de texte, mais tout est dispersé. Le plus simple est que je retrouve tout dans « Mon travail ». J'y retrouve toutes mes échéances, mais en plus cette section pourrait m'aider à m'organiser chaque jour en me disant ce qu'il faut faire aujourd'hui, même si je n'ai pas maths le lendemain (s'avancer dans le travail, s'entraîner aux automatismes, commencer la prochaine évaluation à partir de son programme…).
+
+## 2. État des lieux (vérifié dans le code le 2026-12-10)
+
+- **« Mon travail »** (`/dashboard/student/work`, `getStudentWorkInbox` de `src/lib/server/student-inbox.ts`) n'est rempli que par la **distribution** (affectations), en cinq sources : contrôles (`assessment`), exercices (`exercise`), fiches (`worksheet`), exercices Python (`python`), exercices Blocs (`blockly`). Chaque carte : échéance, à faire / fait, en retard ; « fait » de la semaine écoulée gardé. L'accueil de l'élève montre les plus urgents (`InboxWidget`).
+- **Travaux à faire du cahier de texte** (`journal_entry_homework`) : texte libre (ubumark) rattaché à une séance, avec une échéance (prochain cours par défaut, `resolveHomeworkItems`). Il peut citer une ressource (`[[exercice:…]]`…), qui sert à la couverture du programme. **Il ne crée aucune affectation et n'apparaît pas dans « Mon travail ».** Aucun lien entre un travail à faire et une affectation.
+- **Publier dans un chapitre** (`setContentPublication`, `src/lib/server/chapters-publication.ts`) : la **fiche** est aussi **distribuée** (affectation à la classe, sans échéance ; ADR 0005) et arrive dans « Mon travail » ; dépublier garde l'affectation. Les **séries**, **exercices**, **documents** et **objectifs** publiés sont seulement disponibles dans le chapitre.
+- **Donner hors chapitre** : « Donner » des exercices Blocs, distribution des fiches, contrôles assignés (`deadline`), exercices affectés, chacun avec sa page.
+- `/dashboard/student/devoirs` : devoirs partagés de Google Classroom, **coupés** (`GOOGLE_CLASSROOM_ENABLED`).
+- **Réflexion voisine** : `docs/wip/outils-organisation-idees.md` (2026-11-20, non validée), piste 1 « Ma semaine » (devoirs, contrôles à venir, cartes de révision dues), piste 2 « Préparer mon contrôle ».
+
+**À vérifier** : comment l'élève voit aujourd'hui les travaux à faire (page cahier de texte, accueil ?) ; échéances par type d'affectation ; ce que voit le prof (charge de la classe) ; ce que lit la boîte de l'accueil.
+
+## 3. Questions pour David (posées le 2026-12-10, sans réponse)
+
+- **Q1. Publier un contenu dans un chapitre, ça veut dire quoi ?** Le rendre disponible dans l'espace de l'élève ? En faire un travail à faire ? Ou deux gestes séparés ?
+- **Q2. Qui remplit « Mon travail » ?** Le cahier de texte, c'est acquis. Garde-t-on aussi une distribution hors du cahier de texte ? Si oui, a-t-elle sa propre existence, ou crée-t-elle un travail à faire dans le cahier ?
+- **Q3. Un travail à faire peut-il pointer vers une ressource suivie ?** Exemple : « Pour jeudi : fiche 3 » donnerait « fait / pas fait » et des résultats, pas seulement un lien.
+- **Q4. « Mon travail » dit-il aussi quoi faire aujourd'hui ?** S'avancer, automatismes, préparer le prochain contrôle d'après son programme (rejoint « Ma semaine » et « Préparer mon contrôle »).

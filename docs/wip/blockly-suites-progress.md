@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3834._
+_Mis à jour le 2026-12-10, (c) mise en pause._
 
-- **État** : (a) fonctions (#3827), (b) « demander un nombre » (#3831) et (d) « Archiver » (#3834) mergées, pas en prod (`deploy:prod` sur demande de David) ; migration `20261210055917` jouée en prod (`db:migrate`, additive) · **Prochaine action** : (c) chapitre de « Mon cours » (Q5, question d'accès déjà validée, § 2) : nouveau worktree `ubumaths-wt-blockly-suites-cours`, branche `feat/blockly-cours` · **En attente de David** : rien · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : aucun.
+- **État** : (a) fonctions (#3827), (b) « demander un nombre » (#3831) et (d) « Archiver » (#3834) mergées, pas en prod (`deploy:prod` sur demande de David) ; migration `20261210055917` jouée en prod (`db:migrate`, additive) · **(c) chapitre de « Mon cours » EN PAUSE** (David, 2026-12-10) : ce que veut dire « publier = donner » et ce que remplit « Mon travail » se tranchent d'abord dans le chantier `mon-travail` (`docs/wip/mon-travail-progress.md`) ; Q5 de la § 2 sera relue à la lumière de son ADR · **Prochaine action** : rien ici tant que l'ADR de `mon-travail` n'est pas écrit · **En attente de David** : ses réponses dans `mon-travail` · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`, vide (aucun commit), gardé pour reprendre (c).
 
 ## 1. Origine
 
@@ -23,6 +23,7 @@ Suite du chantier `blockly-playground` (clos le 2026-12-09, journal `docs/archiv
   - **Q4 A** (architecture) : **rejouer**. Le programme tourne jusqu'à la question, s'arrête, montre un champ dans la console ; à la réponse, il est relancé depuis le début avec les réponses déjà données, les tirages au hasard gardent leurs valeurs. Moteur presque intouché, corrections des exercices pas du tout.
   - **Limites / erreurs** : réponse non numérique → « Écris un nombre », le champ reste ; « Arrêter » pendant la question ; au-delà de 50 questions dans une exécution → arrêt ; absent de la boîte à outils des exercices, présent quand même → « Ce bloc n'est pas permis ici ».
 - **(c) Chapitre de « Mon cours »**
+  - ⏸ **En pause le 2026-12-10** : David remet en question « publier = donner » et ce que remplit « Mon travail » → chantier `mon-travail`.
   - **Q5** (ADR 0005) : publier l'exercice dans le chapitre le **donne** à la classe (affectation de l'étape 3, tout suit : « Mon travail », essais, résultats) ; dépublier le retire du chapitre, garde affectation et essais ; élève sorti de la classe relit ce qu'il a reçu.
   - **Question d'accès** (validée) : les élèves de la classe lisent, dans le chapitre, titre, consigne et programme de départ d'un exercice non public publié dans ce chapitre — jamais la solution ni les cas cachés ; c'est ce qu'une affectation donne déjà, plus la place dans le chapitre. Personne d'autre ne gagne d'accès.
 - **(d) « Archiver »**
