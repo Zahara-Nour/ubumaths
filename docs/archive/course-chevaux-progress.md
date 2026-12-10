@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3842. Chantier CLOS._
+_Mis à jour le 2026-12-10, après #3845. Chantier CLOS._
 
-- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840), 4 (#3842, effacement nocturne) mergées ; migrations appliquées en prod, la dernière (`20261210123758`) le 2026-12-10 sur go explicite de David ; doc versée dans `docs/systeme/grand-prix.md`. Rien n'est déployé par ce chantier (`deploy:prod` = David). · **Prochaine action** : aucune. Idée notée : surveiller `grand_prix_success` (métadonnées de `cleanup_all`) dans le bilan de nuit. · **En attente de David** : rien. · **Worktree / branche** : aucun.
+- **État** : PR 1 (#3830), 2 (#3836), 3 (#3840), 4 (#3842, effacement nocturne) et #3845 (échec de l'effacement visible) mergées ; migrations appliquées en prod, la dernière (`20261210123758`) le 2026-12-10 sur go explicite de David ; doc versée dans `docs/systeme/grand-prix.md`. Rien n'est déployé par ce chantier (`deploy:prod` = David). · **Prochaine action** : aucune. · **En attente de David** : rien. · **Worktree / branche** : aucun.
 
 ## Ce qui est décidé
 
@@ -216,3 +216,11 @@ séances lue comme les autres formes).
   puis `--include-all`. Vérifié en prod (lecture) : deux fonctions SECURITY DEFINER,
   `search_path = public, pg_temp`, ni `anon` ni `authenticated` ; `run_cleanup_all` appelle
   `purge_grand_prix_races`. Journal archivé, chantier clos.
+
+### 2026-12-10 — #3845 (échec de l'effacement visible)
+
+- La tâche de nuit locale ne lit pas la prod : l'idée « surveiller dans le bilan de nuit » ne
+  tenait pas. Option retenue par David (recommandée) : `run_cleanup_all` noté `failed`, avec
+  `error_message`, si l'étape 4 échoue (migration `20261210140238`) ; visible sur
+  `/dashboard/admin/cron`. Test rouge sans (`success`), vert avec ; revues sans finding bloquant.
+- Mergée, `db:migrate` (seule en attente, `--include-all` après `--dry-run`), vérifiée en prod.
