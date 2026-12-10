@@ -7,7 +7,7 @@
 	fin, son bilan, visible de lui seul. Réponses corrigées par le serveur.
 -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -32,7 +32,7 @@
 	let { data }: { data: PageData } = $props();
 
 	// Variables
-	let rider = $state<RiderState>(structuredClone(data.state));
+	let rider = $state<RiderState>(untrack(() => structuredClone(data.state)));
 	let missed = $state<MissedQuestion | null>(null);
 	/** Secondes avant de pouvoir repartir (trébuchement) */
 	let stumbleLeft = $state(0);
@@ -174,14 +174,14 @@
 	<header class="gp-scene flex items-center gap-3 rounded-xl px-4 py-3">
 		<SilkBadge index={rider.teamIndex} class="size-9" />
 		<div class="leading-tight">
-			<p class="gp-display text-lg">{rider.raceName}</p>
-			<p class="text-sm opacity-80">{teamLabel}</p>
+			<div class="gp-display text-lg">{rider.raceName}</div>
+			<div class="text-sm opacity-80">{teamLabel}</div>
 		</div>
 	</header>
 
 	{#if abandoned}
 		<section class="space-y-4 rounded-xl border p-6 text-center">
-			<p class="gp-display text-2xl">Course annulée par ton prof</p>
+			<div class="gp-display text-2xl">Course annulée par ton prof</div>
 			<Button href={QUIT_HREF}>Retour au tableau de bord</Button>
 		</section>
 	{:else if rider.status === 'lobby'}
@@ -206,7 +206,7 @@
 			<p class="text-muted-foreground">
 				{rider.format === 'teams' ? 'Ton écurie finit' : 'Tu finis'}
 			</p>
-			<p class="gp-display text-6xl">{placeLabel(summary.place)}</p>
+			<div class="gp-display text-6xl">{placeLabel(summary.place)}</div>
 			<dl class="grid grid-cols-2 gap-3">
 				<div class="rounded-lg border p-3">
 					<dt class="text-sm text-muted-foreground">foulées apportées</dt>
@@ -219,7 +219,7 @@
 					</dd>
 				</div>
 			</dl>
-			<p class="text-sm text-muted-foreground">Ce bilan n'est visible que sur ton appareil.</p>
+			<div class="text-sm text-muted-foreground">Ce bilan n'est visible que sur ton appareil.</div>
 		</section>
 	{:else if missed}
 		<section
@@ -236,21 +236,21 @@
 				size="sm"
 			/>
 			{#if stumbleLeft > 0}
-				<p
+				<div
 					class="gp-display text-5xl text-red-700 dark:text-red-400"
 					aria-label="{stumbleLeft} secondes"
 				>
 					{stumbleLeft}
-				</p>
+				</div>
 			{:else}
 				<Button size="lg" class="w-full" onclick={() => (missed = null)}>Repartir</Button>
 			{/if}
 		</section>
 	{:else if rider.status === 'running' && displayed && rider.question}
 		<section class="space-y-2">
-			<p class="text-center text-sm text-muted-foreground">
+			<div class="text-center text-sm text-muted-foreground">
 				Suis ton cheval {laneLetter(rider.teamIndex)} au tableau
-			</p>
+			</div>
 			{#key rider.question.position}
 				<div class="relative">
 					{#if lastCorrect}

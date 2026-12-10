@@ -7,7 +7,7 @@
 	par David le 2026-12-10 (docs/wip/course-chevaux-progress.md).
 -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -40,7 +40,7 @@
 
 	// Variables
 	// Copie locale : les annonces la font avancer sans recharger la page
-	let board = $state<RaceBoard>(structuredClone(data.board));
+	let board = $state<RaceBoard>(untrack(() => structuredClone(data.board)));
 	let view = $state<'race' | 'review'>('race');
 	let reviewOrder = $state<'hardest' | 'race'>('hardest');
 	let countdown = $state<string | null>(null);
@@ -52,8 +52,8 @@
 	let boardElement = $state<HTMLElement>();
 	const galloping = new SvelteSet<number>();
 	/** Annonces déjà faites (dernière ligne droite) */
-	const announced = new Set<number>();
-	let leader: number | null = leaderOf(data.board.teams);
+	const announced = new SvelteSet<number>();
+	let leader: number | null = untrack(() => leaderOf(data.board.teams));
 
 	const laneCount = $derived(board.teams.length);
 	const chrono = $derived.by(() => {
@@ -276,7 +276,7 @@
 		{#if abandoned}
 			<div class="grid h-full place-items-center p-6 text-center">
 				<div class="space-y-4">
-					<p class="gp-display text-4xl">Course annulée</p>
+					<div class="gp-display text-4xl">Course annulée</div>
 					<Button class="gp-button-gold" href={SERIES_HREF}>Retour aux séries</Button>
 				</div>
 			</div>

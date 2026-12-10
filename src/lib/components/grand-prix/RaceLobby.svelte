@@ -34,22 +34,24 @@ cavaliers arrivés par écurie (noms de course, jamais un prénom), départ.
 
 <div class="grid h-full gap-6 p-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
 	<div class="flex flex-col items-start gap-3">
-		<p class="text-lg font-bold">Rejoins la course sur <span class="gp-gold">{address}</span></p>
-		<p
+		<div class="text-lg font-bold">
+			Rejoins la course sur <span class="gp-gold">{address}</span>
+		</div>
+		<div
 			class="gp-display gp-gold text-6xl tracking-widest lg:text-8xl"
 			aria-label="Code {joinCode.split('').join(' ')}"
 		>
 			{joinCode}
-		</p>
+		</div>
 		{#if qr}
 			<div class="w-40 rounded-lg bg-white p-2 lg:w-52 [&_svg]:h-auto [&_svg]:w-full">
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -- SVG fabriqué par qr-code.ts -->
 				{@html qr}
 			</div>
 		{/if}
-		<p class="text-sm opacity-80">
+		<div class="text-sm opacity-80">
 			Ton prénom n'apparaît jamais au tableau : chacun reçoit un nom de course.
-		</p>
+		</div>
 	</div>
 
 	<div class="flex min-h-0 flex-col gap-4">
@@ -59,14 +61,16 @@ cavaliers arrivés par écurie (noms de course, jamais un prénom), départ.
 			>
 				{#each lanes as lane (lane)}
 					<li class="rounded-lg bg-white/10 p-3">
-						<h3 class="mb-2 flex items-center gap-2 font-bold">
+						<h3 class="mb-2 flex items-center gap-2 font-sans">
 							<SilkBadge index={lane} />
-							{laneLetter(lane)} · {laneName(format, lane, riders)}
+							<span class="text-base leading-tight font-bold">
+								{laneLetter(lane)} · {laneName(format, lane, riders)}
+							</span>
 						</h3>
 						<ul class="list-none space-y-1 p-0">
 							{#each riders.filter((r) => r.teamIndex === lane) as rider (rider.raceName)}
-								<li class="gp-pop truncate rounded bg-white/10 px-2 py-0.5 text-sm">
-									{rider.raceName}
+								<li class="gp-pop truncate rounded bg-white/10 px-2 py-0.5">
+									<span class="text-sm">{rider.raceName}</span>
 								</li>
 							{/each}
 						</ul>
@@ -85,9 +89,9 @@ cavaliers arrivés par écurie (noms de course, jamais un prénom), départ.
 		{/if}
 
 		<div class="mt-auto flex flex-wrap items-center gap-4">
-			<p class="text-xl font-black" aria-live="polite">
+			<div class="text-xl font-black" aria-live="polite">
 				{riders.length} cavalier{riders.length > 1 ? 's' : ''} en selle
-			</p>
+			</div>
 			<Button
 				size="lg"
 				class="gp-button-gold"
@@ -97,7 +101,7 @@ cavaliers arrivés par écurie (noms de course, jamais un prénom), départ.
 				Donner le départ
 			</Button>
 			{#if riders.length < MIN_RIDERS}
-				<p class="text-sm opacity-80">Il faut au moins {MIN_RIDERS} cavaliers.</p>
+				<div class="text-sm opacity-80">Il faut au moins {MIN_RIDERS} cavaliers.</div>
 			{/if}
 		</div>
 	</div>

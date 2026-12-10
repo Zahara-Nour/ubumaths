@@ -186,7 +186,7 @@ Phase 0 de la PR 3 (docs/wip/course-chevaux-progress.md).
 					</div>
 					{#if perTeam !== null}
 						<p class="text-sm text-muted-foreground">
-							Environ {perTeam} cavaliers par écurie, répartis à leur arrivée.
+							Environ {perTeam} cavalier{perTeam > 1 ? 's' : ''} par écurie, répartis à leur arrivée.
 						</p>
 					{/if}
 					<ul class="flex flex-wrap gap-2" aria-label="Écuries">

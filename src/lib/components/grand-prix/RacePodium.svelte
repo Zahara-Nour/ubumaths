@@ -82,7 +82,9 @@ Le vainqueur est en tête ; les autres places suivent la part de piste parcourue
 					<b class="text-[clamp(13px,1.6vw,19px)]">
 						{laneLetter(standing.teamIndex)} · {nameOf(standing.teamIndex)}
 					</b>
-					<small class="opacity-80">{standing.strides} foulées</small>
+					<small class="opacity-80"
+						>{standing.strides} foulée{standing.strides > 1 ? 's' : ''}</small
+					>
 					<div
 						class="gp-display grid w-full place-items-center rounded-t-lg text-[clamp(24px,4vw,52px)] text-[#2b1d00]"
 						style="height: {STEP_HEIGHT[place]}; background: {STEP_COLOR[place]}"

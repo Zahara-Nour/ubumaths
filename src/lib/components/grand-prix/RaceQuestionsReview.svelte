@@ -82,9 +82,9 @@ montre au clic (la carte se retourne) : la classe peut d'abord chercher.
 		</Button>
 		<Button variant="outline" onclick={onBack}>Revenir au podium</Button>
 	</div>
-	<p class="text-sm text-muted-foreground">
+	<div class="text-sm text-muted-foreground">
 		Les mêmes questions pour toute la classe. Retournez une carte pour montrer sa correction.
-	</p>
+	</div>
 
 	{#if failure}
 		<p role="alert" class="text-destructive">{failure}</p>
@@ -105,17 +105,17 @@ montre au clic (la carte se retourne) : la classe peut d'abord chercher.
 						<span>Question {question.position + 1}</span>
 						<span class="text-sm text-muted-foreground">{scoreLabel(question)}</span>
 					</p>
-					<FlashCard instance={question.instance} interactive={false} size="sm" height="14rem" />
+					<FlashCard instance={question.instance} interactive={false} size="sm" height="18rem" />
 				</li>
 			{/each}
 		</ol>
 		{#if order === 'hardest' && split.unranked.length > 0}
-			<p class="text-sm text-muted-foreground">
+			<div class="text-sm text-muted-foreground">
 				Non classées (moins de {MIN_ANSWERS_TO_RANK} réponses) : question{split.unranked.length > 1
 					? 's'
 					: ''}
 				{split.unranked.map((q) => q.position + 1).join(', ')}.
-			</p>
+			</div>
 		{/if}
 	{/if}
 </div>

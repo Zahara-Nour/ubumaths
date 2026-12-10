@@ -91,9 +91,9 @@
 					Monter en selle
 				</Button>
 			</form>
-			<p class="text-sm opacity-80">
+			<div class="text-sm opacity-80">
 				Tu reçois un nom de course au hasard : ton prénom n'apparaît jamais au tableau.
-			</p>
+			</div>
 		{/if}
 	</div>
 </div>

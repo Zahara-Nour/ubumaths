@@ -3,7 +3,7 @@ couvre:
   - 'supabase/migrations/**'
   - src/lib/types/database-helpers.ts
   - src/lib/server/exercise-versions.ts
-verifie: 2026-12-09
+verifie: 2026-12-10
 ---
 
 # Base de données — ce que la liste des tables ne dit pas
@@ -1065,6 +1065,13 @@ remplie ou couloir libre, premier nom de course libre), `grand_prix_start` (écu
 lignes figées), `grand_prix_answer` (verdict du serveur : foulée ou trébuchement, idempotente par
 `next_position`) et `grand_prix_stop` (gagne la plus grande part de piste parcourue). Chacune
 verrouille la ligne de la course (`for update`) : foulées sans perte, un seul vainqueur.
+
+Écrans (PR 3, migration `20261210113936`) : `grand_prix_questions.correct_count` / `wrong_count`
+comptent les réponses justes et fausses de chaque question, tous cavaliers et tous tours confondus,
+sans nom ; `grand_prix_answer` les incrémente sous le même verrou. La table reste service_role
+seul : le serveur les montre au seul prof de la course finie (« questions difficiles »). Question
+d'accès tranchée par David le 2026-12-10 : le prof lit des nombres par question, jamais qui a
+répondu quoi ; effacés avec la course.
 
 _Vérifié le 2026-12-08._
 
