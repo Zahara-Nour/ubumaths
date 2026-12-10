@@ -1,4 +1,5 @@
 {
+	"id": "75c5a842-2fc7-41f0-9a06-6cdba6bd53a1",
 	"title": "Place les nombres et calcule une soustraction",
 	"description": "Soustraction posée (cassage) où l’élève place lui-même les nombres : 345 − 27 ; 582 − 9 ; 604 − 38",
 	"grades": ["CE1"],

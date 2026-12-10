@@ -1,4 +1,5 @@
 {
+	"id": "8b254533-63da-46d7-82d3-c7edd48b0461",
 	"title": "Place les nombres et calcule une addition",
 	"description": "Addition posée où l’élève place lui-même les nombres : 345 + 27 ; 408 + 6 ; 125 + 46 + 8",
 	"grades": ["CE1"],

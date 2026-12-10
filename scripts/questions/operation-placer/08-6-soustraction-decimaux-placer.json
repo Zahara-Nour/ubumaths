@@ -1,4 +1,5 @@
 {
+	"id": "01bdf786-3813-4281-a45e-15fd6d11c87b",
 	"title": "Place les nombres et calcule une soustraction de décimaux (jusqu’aux millièmes)",
 	"description": "Soustraction posée de décimaux (cassage) où l’élève place les nombres et la virgule : 125,4 − 3,75 ; 25,06 − 7,3 ; 47 − 3,85 ; 12,345 − 6,7 ; 30 − 4,85",
 	"grades": ["6"],

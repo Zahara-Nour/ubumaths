@@ -1,0 +1,79 @@
+{
+	"migration": "supabase/migrations/20261210123931_questions_operation_placer_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8b254533-63da-46d7-82d3-c7edd48b0461",
+			"title": "Place les nombres et calcule une addition",
+			"fichier": "01-ce1-addition-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": "calcul posé",
+			"points": ["CE1-022"]
+		},
+		{
+			"id": "75c5a842-2fc7-41f0-9a06-6cdba6bd53a1",
+			"title": "Place les nombres et calcule une soustraction",
+			"fichier": "02-ce1-soustraction-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": "calcul posé",
+			"points": ["CE1-100"]
+		},
+		{
+			"id": "d6647376-66c7-4b27-88e3-0c67dee152db",
+			"title": "Place les nombres et calcule une addition (jusqu’à 10 000)",
+			"fichier": "03-ce2-addition-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": "calcul posé",
+			"points": ["CE2-016"]
+		},
+		{
+			"id": "2c21a38b-11df-450e-b384-607bf68c7992",
+			"title": "Place les nombres et calcule une soustraction (jusqu’à 10 000)",
+			"fichier": "04-ce2-soustraction-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": "calcul posé",
+			"points": ["CE2-090"]
+		},
+		{
+			"id": "e1917d4d-1a77-4b21-9ab5-1fda2f0a19ec",
+			"title": "Place les nombres et calcule une addition de décimaux",
+			"fichier": "05-cm1-addition-decimaux-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["CM1-050"]
+		},
+		{
+			"id": "44191904-2054-4fda-b2bd-0166dbe156b7",
+			"title": "Place les nombres et calcule une soustraction de décimaux",
+			"fichier": "06-cm1-soustraction-decimaux-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "soustraction",
+			"points": ["CM1-165"]
+		},
+		{
+			"id": "e69cfdc9-5f74-4a8d-a7b4-1c96e6edd9a8",
+			"title": "Place les nombres et calcule une addition de décimaux (jusqu’aux millièmes)",
+			"fichier": "07-6-addition-decimaux-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["6-114"]
+		},
+		{
+			"id": "01bdf786-3813-4281-a45e-15fd6d11c87b",
+			"title": "Place les nombres et calcule une soustraction de décimaux (jusqu’aux millièmes)",
+			"fichier": "08-6-soustraction-decimaux-placer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "soustraction",
+			"points": ["6-198"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
