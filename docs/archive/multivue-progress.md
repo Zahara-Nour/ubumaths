@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-10, après #3846._
 
-- **État** : code, tests, doc et vérification à l'écran faits sur `feat/multivue` · **Prochaine action** : revue, PR, merge · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-multivue` / `feat/multivue`
+- **État** : chantier CLOS, livré par #3846 (mergée, pas encore en prod) ; durable versé dans `docs/systeme/evaluations.md` (multivue) et `docs/systeme/questions.md` (`series-views.ts`) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun
 
 ## Origine
 
