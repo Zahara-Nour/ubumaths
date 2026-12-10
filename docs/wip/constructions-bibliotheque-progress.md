@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3832._
+_Mis à jour le 2026-12-10, PR C en cours._
 
-- **État** : PR A (#3825, affichage) et PR B (#3832, 4 gestes, § 10) mergées. Rien du lot 2 en prod (attend un `deploy:prod` demandé par David).
-- **Prochaine action** : PR C dans un worktree neuf : les 13 pages (§ 8) + reprise du carré, du rectangle et des pages du lot 1 à « arc de 1° » (liste comptée avant de coder), scripts avec G1–G4, migration en brouillon puis publication.
-- **En attente de David** : relire s'il le veut les décisions prises seul en PR B (§ 10) ; dire s'il faut retirer le worktree de sondes `probe-wt` (scratchpad, `git worktree remove --force`).
-- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration ; un angle de curseur se sérialise en nom interne (`angle=_el1`), défaut connu ; `/constructions/essais` (prof local) + Playwright pas à pas pour voir un geste.
-- **Worktree / branche** : aucun.
+- **État** : PR A (#3825) et PR B (#3832) mergées ; PR C (13 pages + 5 pages du lot 1 refaites) en cours (§ 11).
+- **Prochaine action** : finir la PR C (vu à l'écran, revue, PR). Ses 3 migrations ne se jouent en prod (`db:migrate`) qu'APRÈS le `deploy:prod` qui livre #3832 : sinon les pages publiées s'arrêtent en erreur.
+- **En attente de David** : relire s'il le veut les décisions prises seul en PR B (§ 10) et en PR C (§ 11) ; dire s'il faut retirer le worktree de sondes `probe-wt` (scratchpad, `git worktree remove --force`) ; `deploy:prod` quand il le veut.
+- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration de retouche (`migration-contenu.ts retouches`) ; un angle de curseur se sérialise en nom interne (`angle=_el1`), défaut connu ; un appel décoré doit être affecté (`_a1 = arc(…) @mesure`).
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-pages`, `feat/constructions-lot2-pages`.
 
 ## 1. Origine
 
@@ -372,3 +372,31 @@ Code écrit par l'agent `geometry-expert`, relu et vu à l'écran par la session
   déjà présent pour `rotation` ; hors de ce chantier.
 - 3 tests ajoutés, rouges sans le correctif (3 sur 3). Zone verte : 2 661 tests ; `check:incremental` 0 erreur ;
   `types:cliquet` tenu.
+
+## 11. PR C du lot 2 — les 13 pages et le lot 1 refait (2026-12-10)
+
+Worktree `ubumaths-wt-constructions-bibliotheque-pages`, branche `feat/constructions-lot2-pages`.
+
+- **Lot 1 refait, liste comptée** (grep des « arc de 1° » et des gestes simulés dans `classiques.ts`) :
+  5 pages. Cercle de centre O passant par A (arc de 1° retiré : le compas du tracé ordinaire
+  s'ouvre déjà de O jusqu'à A) ; Carré (AB par G1, D et C par G3) ; Rectangle (AB, AD, BC par G1 ;
+  il disait « on pose la règle graduée » sans la montrer) ; Symétrique d'un point au compas (deux
+  G3, le premier sur un point caché) ; Symétrique par rapport à un point (G3). Aucune autre page
+  n'utilisait l'arc de 1°.
+- **13 pages** dans `classiques-lot2.ts`, liste et groupes du § 8. Rangs intercalés dans ceux du
+  lot 1 (simple → complexe) : 5 Segment (CE1), 15 Cercle de rayon donné (CE2), 25 Reporter une
+  longueur (CM1), 55 Triangle rectangle (CM1), 58 Périmètre (CM2), 95 Angle au rapporteur, 112
+  Trois longueurs, 114 Isocèle, 118 Symétrique à l'équerre (6e), 202 Angle et deux côtés, 204 Côté
+  et deux angles, 206 Pentagone régulier (5e), 260 Rotation (3e).
+- **Moteur, G3** : un point déclaré `visible=faux` n'est pas marqué (pas de « On marque le point ») et
+  reste caché (`principalHidden`, `visibility.ts`) : premier arc d'un croisement (symétrique au compas).
+- **Migrations** (générées, `migration-contenu.ts lot2 | retouches`) : arrivée du lot 2 en brouillon
+  (`…054755`), retouche des 5 scripts (`…054756`, `update` gardé par `and dsl_script = <script d'avant>` :
+  un script modifié par le prof n'est pas écrasé), publication du lot 2 (`…054757`, écrite à la main
+  comme celle du lot 1). L'arrivée du lot 1 est figée ; le test unitaire simule les migrations dans
+  l'ordre et compare à la source.
+- **Décisions prises sans David** (à lui signaler) : publication du lot 2 dans la même PR (comme le
+  lot 1, publié d'un coup) ; pentagone pour le polygone régulier (72°) ; rotation de 60° ; triangle
+  6-5-4 et isocèle 5-4-4 ; second arc de l'isocèle sans règle (« sans changer l'écartement »).
+- **Tests** : `classiques.test.ts` (38 constructions, chorégraphies attendues) ; migrations 7 ;
+  intégration 7 — **rouges sans les 3 migrations : 6 sur 7** ; G3 caché 2.
