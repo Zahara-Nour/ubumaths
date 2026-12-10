@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-10, ADR 0053 écrit._
 
 - **État** : phase 0 close : Q1 à Q7 tranchées (§ 4), **[ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)** écrit, `CONTEXT.md` à jour (travail à faire, Mon travail, affectation). Aucun code.
-- **Prochaine action** : découper la mise en œuvre en PR (phase 0 de comportements par PR) ; avant le code, trancher les deux détails de l'ADR (le prof voit-il les coches ? durée « en retard » d'une ligne non cochée) et poser la question d'accès de la RLS (Q7).
-- **En attente de David** : son go sur le découpage.
+- **Prochaine action** : phase 0 de la PR 1 (§ 5) : la question des séances futures et la question d'accès posées le 2026-12-10, puis comportements en français, puis worktree `ubumaths-wt-mon-travail`.
+- **En attente de David** : ses réponses aux deux questions de la PR 1 (§ 5).
 - **Pièges en cours** : ne pas décider seul ; ne rien coder avant l'ADR ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
 - **Worktree / branche** : aucun (journal sur `main`, commits de doc directs).
 - **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
@@ -56,3 +56,19 @@ Ce que veut David, à la place de l'élève (2026-12-10) :
 - **À dire dans l'ADR** : Q5 bis C modifie l'« exception voulue, le cahier de texte » d'ADR 0005 (2026-11-24) pour les seuls travaux à faire ; Q1 remplace « Publier une fiche la distribue » et « deux gardes » d'ADR 0005. Le masque des sujets d'évaluation cachés (`server/journal-assessments.ts`) continue de s'appliquer aux travaux visibles.
 - **Q7 → A (2026-12-10, « je te suis » sur la recommandation A)** : la ligne **donne l'accès** au contenu cité à tous les élèves de la classe (arrivés après compris), même non publié ni donné ; ligne effacée → le contenu quitte « Mon travail », l'élève garde son travail et ses résultats ; ni autre classe ni lien de consultation.
 - **ADR 0053 écrit le 2026-12-10** à partir de Q1–Q7.
+
+## 5. Mise en œuvre
+
+**Découpage validé par David le 2026-12-10**, dans cet ordre :
+
+1. Les travaux à faire du cahier arrivent dans « Mon travail », visibles même si la séance n'est pas publiée ; ligne en texte libre cochée par l'élève (migration : la coche).
+2. Une ligne qui cite un contenu donne l'accès et suit le « fait » (RLS, intégration, `security-auditor`).
+3. Raccourci « Ajouter au cahier de texte » sur les pages des contenus ; « Donner » réservé aux élèves choisis.
+4. Publier ne donne plus : les fiches distribuées d'office quittent « Mon travail ».
+
+**Détails de l'ADR 0053 tranchés le 2026-12-10** (recommandations validées par David) :
+
+- Le prof voit **le nombre** d'élèves qui ont coché une ligne en texte libre (« 18 / 27 »), **pas les noms**, pour commencer.
+- Une ligne en texte libre non cochée reste « en retard » **7 jours** (30 pour les affectations).
+
+**PR 1, questions posées le 2026-12-10** : (a) séances futures, la policy actuelle (`20260910110000`) cache les travaux des séances non publiées OU futures pour ne pas révéler un contrôle avant l'heure ; (b) question d'accès.
