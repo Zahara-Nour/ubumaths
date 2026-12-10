@@ -48,7 +48,11 @@
 --
 -- ── EFFACEMENT (décision B, ADR 0052 point 4) ────────────────────────────────
 --   Chaque nuit, les courses finies depuis plus de 2 h sont supprimées (PR 4) ;
---   écuries, cavaliers et questions partent en CASCADE. Seules restent les
+--   écuries, cavaliers et questions partent en CASCADE. Une course jamais
+--   finie (prof qui ferme l'onglet au lobby ou en pleine course) n'a pas de
+--   finished_at : la PR 4 la supprime aussi, d'après created_at, sans quoi
+--   noms de course et liens élève ↔ nom resteraient, et son code bloqué.
+--   Annuler une course au lobby = la supprimer (pas d'état « annulée »). Seules restent les
 --   traces des réponses (test_sessions / test_answers, PR 2).
 --   RGPD : un élève effacé emporte ses lignes de cavalier (CASCADE) ; un prof
 --   effacé, ses courses ; une classe supprimée, ses courses.
@@ -58,6 +62,15 @@
 --     sans le modèle, la question ne se régénère plus et la course en cours ne
 --     se corrige plus. Supprimer un modèle tiré dans une course est refusé
 --     jusqu'à l'effacement nocturne (quelques heures).
+--   · Ce que la base ne vérifie PAS, au serveur de le faire (PR 2) : que
+--     teacher_id soit le prof, qu'un cavalier soit membre actif de class_id,
+--     que team_index < team_count, que finish_line soit figée au départ (une
+--     écurie sans ligne ne finirait jamais), que les annonces partent en
+--     `private: true` (un canal PUBLIC de même nom existe à côté, ouvert à
+--     tous : il ne reçoit pas les diffusions privées, cf. test).
+--     Les écritures concurrentes (foulée +1, un seul vainqueur, réponse
+--     idempotente) passeront par une fonction réservée à service_role, dans
+--     la migration de la PR 2.
 --   · grand_prix_races.series_id : SET NULL. La série sert au lancement ; les
 --     questions sont déjà tirées (grand_prix_questions).
 --
@@ -114,6 +127,13 @@ create table public.grand_prix_races (
 	constraint grand_prix_races_finished_check check (
 		(status = 'finished') = (finished_at is not null)
 	),
+	-- Un vainqueur seulement à l'arrivée ; l'arrivée suit le départ
+	constraint grand_prix_races_winner_finished_check check (
+		winner_team is null or status = 'finished'
+	),
+	constraint grand_prix_races_dates_order_check check (
+		finished_at is null or finished_at >= started_at
+	),
 	-- Cible des clés composées (race_id, teacher_id) des écuries et cavaliers
 	constraint grand_prix_races_id_teacher_unique unique (id, teacher_id)
 );
@@ -132,8 +152,9 @@ create unique index grand_prix_races_join_code_open
 create index idx_grand_prix_races_teacher on public.grand_prix_races (teacher_id);
 create index idx_grand_prix_races_class on public.grand_prix_races (class_id);
 create index idx_grand_prix_races_series on public.grand_prix_races (series_id);
--- Effacement nocturne (PR 4)
+-- Effacement nocturne (PR 4) : courses finies, et courses jamais finies
 create index idx_grand_prix_races_finished_at on public.grand_prix_races (finished_at);
+create index idx_grand_prix_races_created_at on public.grand_prix_races (created_at);
 
 -- ============================================================================
 -- 2. Les écuries

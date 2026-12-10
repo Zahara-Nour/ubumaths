@@ -16,10 +16,12 @@
  *   5. Aucune écriture par un client, prof compris.
  *   6. La copie de teacher_id sur écuries et cavaliers ne peut pas mentir.
  *   7. Un code ne désigne qu'une course ouverte ; une course finie le libère.
- *   8. Effacement : la course emporte écuries, cavaliers et questions.
+ *   8. Effacement : la course emporte écuries, cavaliers et questions ;
+ *      un modèle tiré dans une course ne se supprime pas.
  *   9. Canal privé `grand-prix:<id>` : le prof et les cavaliers reçoivent les
  *      annonces du serveur ; personne d'autre ne s'abonne ; aucun client
- *      n'y diffuse, pas même un cavalier.
+ *      n'y diffuse, pas même un cavalier ; le canal PUBLIC de même nom ne
+ *      reçoit rien des annonces privées.
  *
  * Les TÉMOINS positifs (1, 2, 9) échouent sans la migration.
  *
@@ -86,11 +88,12 @@ function abonner(channel: RealtimeChannel): Promise<ResultatAbonnement> {
 
 async function recepteur(
 	client: Client,
-	topic: string
+	topic: string,
+	prive = true
 ): Promise<{ channel: RealtimeChannel; recus: unknown[]; abonnement: ResultatAbonnement }> {
 	const recus: unknown[] = [];
 	const channel = client.channel(topic, {
-		config: { private: true, broadcast: { self: false } }
+		config: { private: prive, broadcast: { self: false } }
 	});
 	channel.on('broadcast', { event: EVENEMENT }, ({ payload }) => recus.push(payload));
 	const abonnement = await abonner(channel);
@@ -107,12 +110,18 @@ async function attendreReception(recus: unknown[], n = 1): Promise<void> {
 }
 
 /** Diffusion par l'API REST de Realtime ; `jeton` = celui d'un client ou la clé service. */
-async function diffuserRest(jeton: string, cle: string, topic: string, texte: string) {
+async function diffuserRest(
+	jeton: string,
+	cle: string,
+	topic: string,
+	texte: string,
+	prive = true
+): Promise<number> {
 	const res = await fetch(`${URL_LOCALE}/realtime/v1/api/broadcast`, {
 		method: 'POST',
 		headers: { apikey: cle, Authorization: `Bearer ${jeton}`, 'Content-Type': 'application/json' },
 		body: JSON.stringify({
-			messages: [{ topic, event: EVENEMENT, payload: { texte }, private: true }]
+			messages: [{ topic, event: EVENEMENT, payload: { texte }, private: prive }]
 		})
 	});
 	return res.status;
@@ -123,6 +132,12 @@ async function jetonDe(client: Client): Promise<string> {
 	const jeton = data.session?.access_token;
 	expect(jeton, 'session absente').toBeTruthy();
 	return jeton as string;
+}
+
+/** Refus d'abonnement par la RLS : CHANNEL_ERROR avec une raison, pas une panne. */
+function expectRefus(abonnement: ResultatAbonnement, contexte: string): void {
+	expect(abonnement.status, contexte).toBe('CHANNEL_ERROR');
+	expect(abonnement.message, contexte).not.toBe('');
 }
 
 async function connecter(email: string): Promise<Client> {
@@ -323,9 +338,10 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 
 	it('anon : aucun droit sur les tables', async () => {
 		for (const table of ['grand_prix_races', 'grand_prix_teams', 'grand_prix_riders'] as const) {
-			const { data, error } = await anon.from(table).select('*').limit(1);
-			// Droits révoqués : erreur 42501, ou au pire rien.
-			expect(error?.code === '42501' || (data ?? []).length === 0, table).toBe(true);
+			const { error } = await anon.from(table).select('*').limit(1);
+			// Droits révoqués : 42501, pas seulement zéro ligne (un GRANT rendu à
+			// anon passerait sinon inaperçu derrière la RLS).
+			expect(error?.code, table).toBe('42501');
 		}
 	});
 
@@ -488,12 +504,59 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 		}
 	});
 
+	it('vainqueur hors arrivée, arrivée avant le départ : refusés (23514)', async () => {
+		const id = await creerCourse('S4TT');
+		const vainqueurTot = await service
+			.from('grand_prix_races')
+			.update({ status: 'running', started_at: new Date().toISOString(), winner_team: 0 })
+			.eq('id', id)
+			.select('id');
+		expect(vainqueurTot.error?.code).toBe('23514');
+		const depart = new Date();
+		const avant = new Date(depart.getTime() - 60_000);
+		const arriveeAvant = await service
+			.from('grand_prix_races')
+			.update({
+				status: 'finished',
+				started_at: depart.toISOString(),
+				finished_at: avant.toISOString()
+			})
+			.eq('id', id)
+			.select('id');
+		expect(arriveeAvant.error?.code).toBe('23514');
+		await service.from('grand_prix_races').delete().eq('id', id);
+	});
+
 	// ===========================================================================
 	// 8. Effacement
 	// ===========================================================================
 
-	it('supprimer la course emporte ses écuries et ses cavaliers', async () => {
+	it('supprimer la course emporte écuries, cavaliers et questions ; pas le modèle tiré', async () => {
+		const { data: modele, error: modeleErreur } = await service
+			.from('question_templates')
+			.insert({
+				type: 'fill_in_blanks',
+				title: 'Grand Prix ZZ',
+				level: 1,
+				grades: ['6'],
+				status: 'draft',
+				variations: [
+					{ statement: 'Combien font $$2+2$$ ? ____', blanks: [{ expectedAnswer: '4' }] }
+				]
+			})
+			.select('id')
+			.single();
+		expect(modeleErreur, 'décor : modèle').toBeNull();
+		const modeleId = (modele as { id: string }).id;
 		const id = await creerCourse('E8FF');
+		const question = await service
+			.from('grand_prix_questions')
+			.insert({ race_id: id, position: 0, template_id: modeleId, seed: 42, category_key: 'c' });
+		expect(question.error).toBeNull();
+		// NO ACTION : le modèle d'une course en cours ne disparaît pas
+		const supModele = await service.from('question_templates').delete().eq('id', modeleId);
+		expect(supModele.error?.code).toBe('23503');
+
 		await service
 			.from('grand_prix_teams')
 			.insert({ race_id: id, teacher_id: profId, team_index: 0 });
@@ -508,8 +571,16 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 		expect(sup.data).toHaveLength(1);
 		const ecuries = await service.from('grand_prix_teams').select('race_id').eq('race_id', id);
 		const cavaliers = await service.from('grand_prix_riders').select('race_id').eq('race_id', id);
+		const questions = await service
+			.from('grand_prix_questions')
+			.select('race_id')
+			.eq('race_id', id);
 		expect(ecuries.data).toEqual([]);
 		expect(cavaliers.data).toEqual([]);
+		expect(questions.data).toEqual([]);
+		// La course partie, le modèle se supprime
+		const fin = await service.from('question_templates').delete().eq('id', modeleId).select('id');
+		expect(fin.data).toHaveLength(1);
 	});
 
 	// ===========================================================================
@@ -534,9 +605,15 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 	});
 
 	it('élève non inscrit, admin, anon : abonnement refusé', async () => {
-		for (const cl of [nonInscrit, admin, anon]) {
-			const r = await recepteur(cl, `grand-prix:${raceId}`);
-			expect(r.abonnement.status).not.toBe('SUBSCRIBED');
+		// Témoin dans le même test : le canal s'ouvre bien à un cavalier
+		const temoin = await recepteur(cavalierA, `grand-prix:${raceId}`);
+		expect(temoin.abonnement.status).toBe('SUBSCRIBED');
+		for (const [nom, cl] of [
+			['non inscrit', nonInscrit],
+			['admin', admin],
+			['anon', anon]
+		] as const) {
+			expectRefus((await recepteur(cl, `grand-prix:${raceId}`)).abonnement, nom);
 		}
 	});
 
@@ -547,17 +624,33 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 			'grand-prix:pas-un-uuid',
 			`grand-prix:${raceId}x`
 		]) {
-			const r = await recepteur(cavalierA, topic);
-			expect(r.abonnement.status, topic).not.toBe('SUBSCRIBED');
+			expectRefus((await recepteur(cavalierA, topic)).abonnement, topic);
 		}
 	});
 
 	it("aucun client n'y diffuse : ni un cavalier, ni le prof (socket et REST)", async () => {
+		// Témoin du GESTE : les mêmes envois, sur un canal public sans rapport, arrivent.
+		const neutre = `test-grand-prix-temoin-${raceId}`;
+		const temoinPublic = await recepteur(cavalierB, neutre, false);
+		const emetteurPublic = await recepteur(cavalierA, neutre, false);
+		expect(temoinPublic.abonnement.status).toBe('SUBSCRIBED');
+		expect(emetteurPublic.abonnement.status).toBe('SUBSCRIBED');
+		await emetteurPublic.channel.send({
+			type: 'broadcast',
+			event: EVENEMENT,
+			payload: { texte: 'socket' }
+		});
+		expect(await diffuserRest(await jetonDe(cavalierA), CLE_ANON, neutre, 'rest', false)).toBe(202);
+		await attendreReception(temoinPublic.recus, 2);
+		expect(temoinPublic.recus).toEqual([{ texte: 'socket' }, { texte: 'rest' }]);
+
 		const topic = `grand-prix:${raceId}`;
 		const temoin = await recepteur(cavalierB, topic);
 		expect(temoin.abonnement.status).toBe('SUBSCRIBED');
 		const emetteurA = await recepteur(cavalierA, topic);
 		const emetteurProf = await recepteur(prof, topic);
+		expect(emetteurA.abonnement.status).toBe('SUBSCRIBED');
+		expect(emetteurProf.abonnement.status).toBe('SUBSCRIBED');
 
 		await emetteurA.channel.send({ type: 'broadcast', event: EVENEMENT, payload: { texte: 'A' } });
 		await emetteurProf.channel.send({
@@ -569,5 +662,25 @@ describe('Grand Prix : la base et son canal privé', { timeout: 120_000 }, () =>
 		await diffuserRest(await jetonDe(prof), CLE_ANON, topic, 'rest prof');
 		await attendre(ATTENTE_MS);
 		expect(temoin.recus).toEqual([]);
+	});
+
+	it('le canal PUBLIC de même nom ne reçoit rien des annonces du serveur', async () => {
+		// Realtime sépare canaux privés et publics de même nom : n'importe qui ouvre
+		// le public, mais les annonces partent en privé (à garder côté serveur).
+		const topic = `grand-prix:${raceId}`;
+		const prive = await recepteur(cavalierA, topic);
+		expect(prive.abonnement.status).toBe('SUBSCRIBED');
+		const publics = [];
+		for (const cl of [anon, nonInscrit]) {
+			const r = await recepteur(cl, topic, false);
+			expect(r.abonnement.status).toBe('SUBSCRIBED');
+			publics.push(r);
+		}
+		expect(await diffuserRest(TEST_SERVICE_ROLE_KEY, TEST_SERVICE_ROLE_KEY, topic, 'C : 7')).toBe(
+			202
+		);
+		await attendreReception(prive.recus);
+		expect(prive.recus).toEqual([{ texte: 'C : 7' }]);
+		for (const r of publics) expect(r.recus).toEqual([]);
 	});
 });

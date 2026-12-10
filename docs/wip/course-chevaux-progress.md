@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10, PR 1 (base) en cours._
 
-- **État** : PR 1 écrite sur `feat/course-chevaux` — migration `20261210044659_grand_prix_base.sql`, 19 tests d'intégration verts (rouges sans la migration, vérifié). · **Prochaine action** : revues `code-reviewer` + `security-auditor`, corriger, ouvrir la PR, merger au vert, puis `db:migrate` (additive, 4 conditions). · **En attente de David** : rien. · **Pièges en cours** : mono-professeur, un seul compte prof dans les tests ; `teacher_id` recopié sur écuries et cavaliers (clé composée) pour éviter la récursion des policies ; la maquette est hors dépôt (lien ci-dessous). · **Worktree / branche** : `../ubumaths-wt-course-chevaux`, `feat/course-chevaux`.
+- **État** : PR 1 (base) revue (`code-reviewer`, `security-auditor` : aucun bloquant) et corrigée, 21 tests d'intégration verts ; PR ouverte. · **Prochaine action** : merger au vert, puis `db:migrate` (additive, 4 conditions) ; ensuite PR 2 (serveur). · **En attente de David** : (a) une seule course ouverte par classe à la fois ? (b) courses jamais finies effacées 12 h après leur création ? · **Pièges en cours** : PR 2 doit apporter une fonction `service_role` seule pour les écritures concurrentes (foulée +1 atomique, réponse idempotente par `next_position`, un seul vainqueur `where status = 'running'`) ; annonces TOUJOURS en `private: true` (un canal public de même nom existe) ; Presence refusée sur le canal (extension `broadcast` seule) ; mono-professeur. · **Worktree / branche** : `../ubumaths-wt-course-chevaux`, `feat/course-chevaux`.
 
 ## Ce qui est décidé
 
@@ -56,3 +56,9 @@ Phase 0 (session `course-chevaux`), maquette complète publiée et validée, ADR
   et SA ligne. Aucune écriture client. Pas d'admin (moins de données lues sur des mineurs).
 - Canal `grand-prix:<id>` : recevoir pour le prof et les cavaliers, aucune policy d'émission.
 - Code de 4 signes (sans I, O, 0, 1), unique parmi les courses non finies.
+- Revues : schéma lu sans faille d'accès (jointures embarquées, comptage, filtres, présence sondés
+  par l'audit). Corrigé : CHECK vainqueur seulement à l'arrivée, arrivée après le départ ; index
+  `created_at` pour effacer aussi les courses jamais finies ; tests durcis (refus = `CHANNEL_ERROR`,
+  témoins du geste d'émission, anon strictement `42501`, questions + modèle `NO ACTION`, canal public
+  de même nom). Reporté en PR 2 : fonction atomique de réponse ; vérifications serveur (prof, membre
+  actif, `team_index < team_count`, ligne d'arrivée figée au départ).
