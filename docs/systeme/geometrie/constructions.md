@@ -475,13 +475,21 @@ médiatrices, bissectrices, report d'angle, triangle équilatéral, carré, rect
 hauteur, médiane, cercles) dans `src/lib/constructions-library/classiques.ts`
 (`LOT_1_CONSTRUCTIONS`), les 13 du lot 2 (segment et cercle de longueur donnée, reports au compas,
 triangles, angle au rapporteur, symétrique à l'équerre, pentagone régulier, rotation) dans
-`classiques-lot2.ts` (`LOT_2_CONSTRUCTIONS`) ; `CLASSIC_CONSTRUCTIONS` = les deux, rangées par rang.
+`classiques-lot2.ts` (`LOT_2_CONSTRUCTIONS`), les 27 du lot 3 (programme de 6e à 3e : losanges,
+parallélogramme et rectangle par leurs diagonales, polygones réguliers à la règle et au compas,
+angles sans rapporteur, points et cercles remarquables, tangentes, translation et vecteurs,
+agrandissement, Thalès, √5) dans `classiques-lot3.ts` (`LOT_3_CONSTRUCTIONS`) ;
+`CLASSIC_CONSTRUCTIONS` = les trois, rangées par rang (6e de 59 à 125, 5e de 130 à 250, 4e de 300
+à 360, 3e à partir de 400).
 Un lot arrive en base par une **migration de contenu générée**, en **brouillon**, puis une
-migration écrite à la main le **publie** d'un coup (`20261209211248`, `20261210054757` ; décision de
-David, 2026-12-09 : pas de publication une à une dans l'éditeur).
+migration écrite à la main le **publie** d'un coup (`20261209211248`, `20261210054757`,
+`20261210124536` ; décision de David, 2026-12-09 : pas de publication une à une dans l'éditeur).
+La publication du lot 3 dépublie aussi les 3 anciennes constructions converties qu'il remplace et
+passe la Rotation du rang 260 au rang 400 (garde `and rank = 260`).
 
-- **Arrivée d'un lot** : `tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2 <fichier.sql>`
-  (`on conflict (id) do nothing`). L'arrivée du lot 1 (`20261209175744`) est en prod et figée.
+- **Arrivée d'un lot** : `tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2|lot3 <fichier.sql>`
+  (`on conflict (id) do nothing`). L'arrivée du lot 1 (`20261209175744`) est en prod et figée ;
+  celle du lot 2 se régénère avec la Rotation à son rang d'arrivée (`lot2AsArrived`).
 - **Retouche d'un script déjà en prod** : `migration-contenu.ts retouches <fichier.sql>` écrit un
   `update` du seul script, gardé par `and dsl_script = <script d'avant>` (un script modifié par le
   prof dans l'éditeur n'est pas écrasé ; rejouée, la migration ne fait rien). Le script d'avant est
@@ -489,9 +497,12 @@ David, 2026-12-09 : pas de publication une à une dans l'éditeur).
   5 pages du lot 1 refaites avec G1 et G3. Un script qui utilise un geste neuf ne se joue en prod
   qu'une fois le moteur livré par `deploy:prod`.
 - Tests : `src/lib/constructions-library/__tests__/classiques.test.ts` (chaque script joué
-  jusqu'au bout, points finis, voies de chorégraphie attendues réellement jouées) ;
+  jusqu'au bout, points finis, voies de chorégraphie attendues réellement jouées, rangs dans
+  l'ordre des niveaux) ; `classiques-lot3-geometrie.test.ts` (figures du lot 3 justes, lues sur
+  les coordonnées : polygones réguliers, rapports de Thalès, angles, tangentes…) ;
   `scripts/__tests__/constructions-bibliotheque-migration.test.ts` (migrations = sortie du
-  générateur ; jouées dans l'ordre, elles laissent en base les scripts de la source) ;
+  générateur ; jouées dans l'ordre, elles laissent en base les scripts et les rangs de la source ;
+  publication du lot 3) ;
   `tests/integration/constructions-bibliotheque-classiques.test.ts` (publiées et rangées, toutes
   vues d'un visiteur, arrivées rejouées sans effet, retouche qui épargne un script du prof,
   publications).
@@ -503,7 +514,12 @@ direction=…) @mesure`) ou au compas (G3, `point(A, longueur=distance(B, C), di
   masque l'étiquette que d'un point : une demi-droite prend un nom de cours (`d`, `d'`). Une
   demi-droite au rapporteur en `@epure` ne laisse pas son repère P. Rayons d'arc écrits en nombres
   (`arc(O, rayon=distance(…))` est refusé, contrairement à `cercle`) ; image d'un point nommée
-  `_m` + `texte(…, "M′")` (un identifiant n'accepte que l'apostrophe droite).
+  `_m` + `texte(…, "M′")` (un identifiant n'accepte que l'apostrophe droite). Perpendiculaire en
+  un point P **d'une** droite : `perpendiculaire(P, …) @euclide` part du symétrique de P, confondu
+  avec P (droite indéfinie) ; on trace au compas la médiatrice de deux points de la droite à égale
+  distance de P (angles sans rapporteur), ou `@equerre`. Une mesure lue sans rien placer (distance
+  d'un point à une droite) montre la règle par `@instrument("regle", x=…, y=…, rotation=…)` :
+  0 en (x, y), rotation = angle de la mesure en degrés, puis `@cacher("regle")`.
 
 _Vérifié le 2026-12-10._
 

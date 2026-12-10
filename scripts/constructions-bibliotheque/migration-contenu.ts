@@ -15,9 +15,12 @@
  *   celui que les migrations commitées ont mis en base (`scriptsAfterMigrations`).
  *
  * L'arrivée du lot 1 (`20261209175744`) est en prod : figée, elle n'est plus régénérée.
+ * Celle du lot 2 se régénère avec le rang qu'elle portait (la Rotation a changé de rang
+ * depuis, par la migration de publication du lot 3).
  *
  * Usage :
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot2 <fichier.sql>
+ *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot3 <fichier.sql>
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts retouches <fichier.sql>
  *   (sans fichier : affiche)
  *
@@ -33,10 +36,21 @@ import {
 	type ClassicConstruction
 } from '../../src/lib/constructions-library/classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '../../src/lib/constructions-library/classiques-lot2.ts';
+import { LOT_3_CONSTRUCTIONS } from '../../src/lib/constructions-library/classiques-lot3.ts';
 
 // ============================================================================
 // TYPES
 // ============================================================================
+
+/** En-tête d'une migration d'arrivée : d'où vient le lot, de quel fichier, ce qu'il demande. */
+export interface ArrivalContext {
+	/** Lignes qui disent d'où vient le lot (chantier, journal), sans le « -- » de tête. */
+	origin: readonly string[];
+	/** Fichier source, sous src/lib/constructions-library/. */
+	source: string;
+	/** Avertissement de livraison (lignes sans « -- »), ou aucune ligne. */
+	warning: readonly string[];
+}
 
 /** Un script en prod à remplacer : celui d'avant (garde) et celui d'après. */
 export interface Retouch {
@@ -55,7 +69,36 @@ const DOLLAR_TAG = '$dsl$';
 /** Suffixes des migrations de contenu de la bibliothèque. */
 export const ARRIVAL_LOT_1_SUFFIX = '_constructions_bibliotheque_classiques.sql';
 export const ARRIVAL_LOT_2_SUFFIX = '_constructions_bibliotheque_lot2.sql';
+export const ARRIVAL_LOT_3_SUFFIX = '_constructions_bibliotheque_lot3.sql';
 export const RETOUCH_SUFFIX = '_constructions_bibliotheque_retouches.sql';
+
+/** Rotation (lot 2) : rang 260 à son arrivée, 400 depuis la publication du lot 3. */
+export const ROTATION_ID = '36652b8a-f24d-4fe0-bd90-445763bc4199';
+export const ROTATION_ARRIVAL_RANK = 260;
+
+export const LOT_2_CONTEXT: ArrivalContext = {
+	origin: [
+		'Chantier constructions-bibliotheque, PR C du lot 2 (journal',
+		'docs/wip/constructions-bibliotheque-progress.md § 8 et § 11).'
+	],
+	source: 'classiques-lot2.ts',
+	warning: [
+		'⚠️ Les scripts utilisent les gestes G1 à G4 (#3832) : à jouer en prod seulement',
+		'quand ce code y est (deploy:prod).'
+	]
+};
+
+export const LOT_3_CONTEXT: ArrivalContext = {
+	origin: [
+		'Chantier constructions-bibliotheque, lot 3 : les constructions du programme de 6e',
+		'à 3e (journal docs/wip/constructions-bibliotheque-progress.md § 12).'
+	],
+	source: 'classiques-lot3.ts',
+	warning: [
+		'Aucun geste neuf : les scripts n’utilisent que des chorégraphies déjà en prod',
+		'(lots 1 et 2).'
+	]
+};
 
 /** Une ligne de `values` d'une migration d'arrivée : identifiant, puis script entre dollars. */
 const ARRIVAL_ROW = /^\t\('([0-9a-f-]{36})',[\s\S]*?\$dsl\$([\s\S]*?)\$dsl\$/gm;
@@ -90,8 +133,19 @@ function valuesRow(c: ClassicConstruction): string {
 	].join('\n');
 }
 
-/** Le texte complet de la migration d'arrivée du lot 2. */
-export function buildMigration(constructions: readonly ClassicConstruction[]): string {
+/** Le lot 2 tel qu'il est arrivé en base : la Rotation au rang 260. */
+export function lot2AsArrived(): ClassicConstruction[] {
+	return LOT_2_CONSTRUCTIONS.map((c) =>
+		c.id === ROTATION_ID ? { ...c, rank: ROTATION_ARRIVAL_RANK } : c
+	);
+}
+
+/** Le texte complet d'une migration d'arrivée (lot 2 par défaut). */
+export function buildMigration(
+	constructions: readonly ClassicConstruction[],
+	context: ArrivalContext = LOT_2_CONTEXT
+): string {
+	const comment = (lines: readonly string[]) => lines.map((l) => `-- ${l}\n`).join('');
 	const ids = constructions.map((c) => `--   ${quote(c.id)}`).join(',\n');
 	const summary = constructions
 		.map((c) => `--   ${String(c.rank).padStart(3)} ${c.grade.padEnd(3)} « ${c.title} »`)
@@ -99,15 +153,11 @@ export function buildMigration(constructions: readonly ClassicConstruction[]): s
 	return `-- ============================================================================
 -- Bibliothèque de constructions : ${constructions.length} constructions classiques, EN BROUILLON
 -- ============================================================================
--- Chantier constructions-bibliotheque, PR C du lot 2 (journal
--- docs/wip/constructions-bibliotheque-progress.md § 8 et § 11).
---
+${comment(context.origin)}--
 -- Fichier GÉNÉRÉ par scripts/constructions-bibliotheque/migration-contenu.ts depuis
--- src/lib/constructions-library/classiques-lot2.ts — ne pas éditer à la main.
+-- src/lib/constructions-library/${context.source} — ne pas éditer à la main.
 --
--- ⚠️ Les scripts utilisent les gestes G1 à G4 (#3832) : à jouer en prod seulement
--- quand ce code y est (deploy:prod).
---
+${comment(context.warning)}--
 -- Rang, niveau, titre :
 ${summary}
 --
@@ -228,7 +278,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	const [kind, target] = process.argv.slice(2);
 	let sql: string;
 	if (kind === 'lot2') {
-		sql = buildMigration(LOT_2_CONSTRUCTIONS);
+		sql = buildMigration(lot2AsArrived(), LOT_2_CONTEXT);
+	} else if (kind === 'lot3') {
+		sql = buildMigration(LOT_3_CONSTRUCTIONS, LOT_3_CONTEXT);
 	} else if (kind === 'retouches') {
 		// État de la base avant la retouche : arrivée du lot 1 seule.
 		const before = scriptsAfterMigrations(
@@ -236,7 +288,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 		);
 		sql = buildRetouchMigration(pendingRetouches(LOT_1_CONSTRUCTIONS, before));
 	} else {
-		console.error('Usage : migration-contenu.ts lot2|retouches [fichier.sql]');
+		console.error('Usage : migration-contenu.ts lot2|lot3|retouches [fichier.sql]');
 		process.exit(1);
 	}
 	if (target) {

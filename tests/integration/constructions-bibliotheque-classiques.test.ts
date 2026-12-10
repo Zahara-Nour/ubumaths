@@ -14,6 +14,9 @@
  * - la publication du lot 2 publie ses 13 brouillons ;
  * - la migration de publication dépublie « Symétrie axiale au compas » et « Segment avec
  *   marque » (lignes de la prod, absentes de la pile de test : insérées le temps du test).
+ * Lot 3 (§ 12) : même arrivée ; sa publication publie ses 27 brouillons, dépublie les 3
+ * anciennes constructions qu'ils remplacent et passe la Rotation du rang 260 au rang 400,
+ * sauf si le prof a changé ce rang.
  *
  * @vitest-environment node
  */
@@ -24,6 +27,7 @@ import { createClient } from '@supabase/supabase-js';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { CLASSIC_CONSTRUCTIONS } from '#lib/constructions-library/classiques.ts';
 import { LOT_2_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot2.ts';
+import { LOT_3_CONSTRUCTIONS } from '#lib/constructions-library/classiques-lot3.ts';
 import type { Database } from '#lib/types/database.ts';
 
 // ============================================================================
@@ -42,9 +46,20 @@ const PUBLICATION = '_constructions_bibliotheque_publication.sql';
 const ARRIVAL_LOT_2 = '_constructions_bibliotheque_lot2.sql';
 const RETOUCHES = '_constructions_bibliotheque_retouches.sql';
 const PUBLICATION_LOT_2 = '_constructions_bibliotheque_publication_lot2.sql';
+const ARRIVAL_LOT_3 = '_constructions_bibliotheque_lot3.sql';
+const PUBLICATION_LOT_3 = '_constructions_bibliotheque_publication_lot3.sql';
 // Milieu à la règle graduée : une construction du lot 1 (arrivée et publication du lot 1).
 const MIDPOINT_ID = '4bba7f7d-4686-4621-b46c-3564a6c5b531';
 const LOT_2_IDS = LOT_2_CONSTRUCTIONS.map((c) => c.id);
+const LOT_3_IDS = LOT_3_CONSTRUCTIONS.map((c) => c.id);
+// Image d’un point par une rotation (lot 2) : rang 260 à l'arrivée, 400 après le lot 3.
+const ROTATION_ID = '36652b8a-f24d-4fe0-bd90-445763bc4199';
+// Anciennes constructions converties de la prod que le lot 3 remplace (absentes de la pile de test).
+const RETIRED_BY_LOT_3_IDS = [
+	'7687e832-0069-4299-b05e-c9eabff60bf0',
+	'2a865958-dfa9-49aa-8157-9605df6efc2a',
+	'aa5b18b9-64dd-4681-9152-39ddd04c3277'
+];
 // Carré de côté donné : une des 5 constructions du lot 1 dont la retouche change le script.
 const SQUARE_ID = '6d07626f-67fa-4618-b8a2-f589a2084efd';
 // Anciennes constructions converties de la prod, dépubliées par la migration de publication.
@@ -169,12 +184,13 @@ describe('constructions classiques : arrivée puis publication', () => {
 			await pg.query('rollback');
 		}
 	});
-	it('les arrivées des lots 1 et 2, rejouées, n’ajoutent rien', async () => {
+	it('les arrivées des lots 1, 2 et 3, rejouées, n’ajoutent rien', async () => {
 		const pg = await getPostgresClient();
 		await pg.query('begin');
 		try {
 			await pg.query(migrationSql(ARRIVAL));
 			await pg.query(migrationSql(ARRIVAL_LOT_2));
+			await pg.query(migrationSql(ARRIVAL_LOT_3));
 			const { rows } = await pg.query<{ n: number }>(
 				'select count(*)::int as n from constructions where id = any($1::uuid[])',
 				[IDS]
@@ -218,6 +234,50 @@ describe('constructions classiques : arrivée puis publication', () => {
 				[IDS]
 			);
 			expect(rows.map((r) => r.id).sort()).toEqual([...LOT_2_IDS].sort());
+		} finally {
+			await pg.query('rollback');
+		}
+	});
+
+	it('la publication du lot 3 publie ses 27 brouillons et dépublie les 3 anciennes', async () => {
+		const pg = await getPostgresClient();
+		await pg.query('begin');
+		try {
+			await pg.query(
+				`insert into constructions (id, title, script, is_public)
+				 select unnest($1::uuid[]), 'zz-ancienne', '{}'::jsonb, true`,
+				[RETIRED_BY_LOT_3_IDS]
+			);
+			await pg.query('update constructions set is_public = false where id = any($1::uuid[])', [
+				IDS
+			]);
+			await pg.query(migrationSql(PUBLICATION_LOT_3));
+			const { rows } = await pg.query<{ id: string }>(
+				'select id from constructions where id = any($1::uuid[]) and is_public',
+				[[...IDS, ...RETIRED_BY_LOT_3_IDS]]
+			);
+			expect(rows.map((r) => r.id).sort()).toEqual([...LOT_3_IDS].sort());
+		} finally {
+			await pg.query('rollback');
+		}
+	});
+
+	it('la publication du lot 3 passe la Rotation de 260 à 400, sauf rang changé par le prof', async () => {
+		const pg = await getPostgresClient();
+		const rank = async () =>
+			(
+				await pg.query<{ rank: number }>('select rank from constructions where id = $1', [
+					ROTATION_ID
+				])
+			).rows[0]?.rank;
+		await pg.query('begin');
+		try {
+			await pg.query('update constructions set rank = 260 where id = $1', [ROTATION_ID]);
+			await pg.query(migrationSql(PUBLICATION_LOT_3));
+			expect(await rank()).toBe(400);
+			await pg.query('update constructions set rank = 999 where id = $1', [ROTATION_ID]);
+			await pg.query(migrationSql(PUBLICATION_LOT_3));
+			expect(await rank()).toBe(999);
 		} finally {
 			await pg.query('rollback');
 		}

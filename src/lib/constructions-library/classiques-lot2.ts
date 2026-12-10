@@ -471,7 +471,9 @@ export const LOT_2_CONSTRUCTIONS: ClassicConstruction[] = [
 			'On trace au rapporteur la demi-droite qui fait l’angle de la rotation, puis on y reporte au compas la distance du centre au point.',
 		grade: '3',
 		group: 'Rotation',
-		rank: 260,
+		// 260 à l'arrivée (20261210054755) ; 400 depuis le lot 3, pour laisser la place
+		// aux constructions de 4e (migration de publication du lot 3).
+		rank: 400,
 		dsl: ROTATION_IMAGE
 	}
 ];
