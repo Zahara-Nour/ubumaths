@@ -136,8 +136,6 @@ export type Args = { command: 'show' } | { command: 'run'; trial: boolean };
 // Constantes
 // ============================================================================
 
-/** Au-delà, la machine ou la base a lâché plutôt que les tests : pas de tri (David, 2026-12-06). */
-export const TRIAGE_MAX = 15;
 const TRIAGE_PREFIX = 'trier-nuit-';
 /** Les rouges que le tri du matin rejoue : tests à l'écran et preuves d'écarts. */
 const TRIABLE = /^(test rouge|preuve cassée) : /;
@@ -592,12 +590,8 @@ export function triageDecision(
 	// Une panne d'étape ou une garde de doc ne se trie pas en rejouant : la session n'y peut rien
 	const triable = reds.filter((red) => TRIABLE.test(red));
 	if (triable.length === 0) return null;
-	if (triable.length > TRIAGE_MAX) {
-		return {
-			open: false,
-			reason: `${triable.length} rouges nouveaux, plus de ${TRIAGE_MAX} : la machine ou la base plutôt que les tests`
-		};
-	}
+	// Aucun seuil (David, 2026-12-10) : un test cassé par un changement voulu rougit sur les cinq
+	// navigateurs, 27 et 113 rouges les nuits du 9 et du 10 n'étaient pas une panne. Le tri rejoue et le dit.
 	const running = windows.find((name) => name.startsWith(TRIAGE_PREFIX));
 	if (running !== undefined) return { open: false, reason: `${running} encore ouvert` };
 	return { open: true, subject: `${TRIAGE_PREFIX}${date}`, branch: `test/verifs-nuit-${date}` };

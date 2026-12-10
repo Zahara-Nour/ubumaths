@@ -10,6 +10,11 @@ David du 2026-12-06), ou par une session lancée à la main. Les nuits du 2026-1
 sont triées dans le journal du chantier `verifs-auto` (`docs/archive/wip/verifs-auto/verifs-auto-progress.md`, archivé
 le 2026-12-08).
 
+**Seuil retiré le 2026-12-10 (David)** : la nuit n'ouvrait pas le tri au-delà de 15 rouges nouveaux
+(« la machine ou la base a lâché »). Les nuits du 9 (27 rouges, 7 tests) et du 10 (113 rouges,
+~27 tests) n'étaient pas des pannes : un test cassé par un changement voulu rougit sur les cinq
+navigateurs. Le tri s'ouvre désormais quel que soit le nombre (branche `feat/nuit-tri-sans-seuil`).
+
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
