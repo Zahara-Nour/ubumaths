@@ -119,7 +119,25 @@ describe('arc(O, rayon=3, debut=…, fin=…) @mesure', () => {
 	});
 });
 
+describe('arc « à l’envers » (debut > fin)', () => {
+	it('le compas balaie l’arc tracé, dans le sens trigonométrique (300°, pas 60°)', () => {
+		const { exec, steps } = load([
+			'O = point(0, 0)',
+			'a = arc(O, rayon=3, debut=80, fin=20) @mesure'
+		]);
+		exec.executeAll();
+		expect(steps[2].instrumentTarget?.rotation).toBeCloseTo(80);
+		expect(steps[2].geometricDistance).toBeCloseTo((3 * 300 * Math.PI) / 180);
+	});
+});
+
 describe('G2 — limites et formes hors voie', () => {
+	it('rayon négatif : erreur claire', () => {
+		expect(loadError(['O = point(0, 0)', 'c = cercle(O, rayon=-3) @mesure'])).toMatch(
+			/un rayon se prend positif/
+		);
+	});
+
 	it('rayon plus grand que la règle : erreur claire', () => {
 		expect(loadError(['O = point(0, 0)', 'c = cercle(O, rayon=17) @mesure'])).toMatch(
 			/17 cm : trop grand pour la règle de 15 cm/

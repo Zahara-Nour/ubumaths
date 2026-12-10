@@ -70,6 +70,11 @@ const rapporteurChoreography: ChoreographyFn = (ctx): ChoreographyResult => {
 	}
 	if (Math.abs(angleDeg) > 180 + EPS) {
 		const other = angleDeg > 0 ? angleDeg - 360 : angleDeg + 360;
+		if (Math.abs(other) < EPS) {
+			throw new ChoreographyError(
+				`Angle de ${formatDeg(angleDeg)}° : un tour complet ramène la demi-droite sur le côté de départ, il n’y a rien à construire au rapporteur.`
+			);
+		}
 		throw new ChoreographyError(
 			`Angle de ${formatDeg(angleDeg)}° : le rapporteur ne va que jusqu’à 180°, écrivez angle=${formatDeg(other).replace(',', '.')}.`
 		);

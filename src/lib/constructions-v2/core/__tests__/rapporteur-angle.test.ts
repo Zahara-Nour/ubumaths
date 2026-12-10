@@ -153,6 +153,16 @@ describe('G4 — limites et formes hors voie', () => {
 		).toMatch(/180°/);
 	});
 
+	it('angle de 360° : un tour complet, message à part (pas « écrivez angle=0 »)', () => {
+		const message = loadError([
+			'O = point(0, 0)',
+			'A = point(5, 0)',
+			'x = demidroite(O, A, angle=360) @mesure'
+		]);
+		expect(message).toMatch(/un tour complet/);
+		expect(message).not.toMatch(/angle=0/);
+	});
+
 	it('demidroite(O, A) @mesure : pas de voie, tracé ordinaire, sans erreur', () => {
 		const exec = new ConstructionExecutor();
 		exec.load(['O = point(0, 0)', 'A = point(5, 0)', 'x = demidroite(O, A) @mesure'].join('\n'));

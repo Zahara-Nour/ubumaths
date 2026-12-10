@@ -92,6 +92,9 @@ describe('demidroite(O, A, angle=θ)', () => {
 			].join('\n')
 		);
 		expect(rayDirectionDeg(run, 'd')).toBeCloseTo(30);
+		run.figure.moveSlider(idOf(run, 'a'), 120);
+		run.figure.recompute();
+		expect(rayDirectionDeg(run, 'd')).toBeCloseTo(120);
 	});
 
 	it('round-trip : le script sérialisé redonne la même direction', () => {

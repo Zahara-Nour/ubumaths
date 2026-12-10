@@ -58,9 +58,9 @@ const reportChoreography: ChoreographyFn = (ctx): ChoreographyResult => {
 	const nC = role(figure, Cid, 'le second point');
 	const radius = Math.hypot(C.x - B.x, C.y - B.y);
 	if (radius < EPS) {
-		const both = nB.name && nC.name;
+		// « confondus » dans tous les cas : les noms de repli sont au masculin.
 		throw new ChoreographyError(
-			`${capitalize(nom(nB))} et ${nom(nC)} sont ${both ? 'confondus' : 'confondues'} : il n'y a pas d'écartement à prendre au compas.`
+			`${capitalize(nom(nB))} et ${nom(nC)} sont confondus : il n'y a pas d'écartement à prendre au compas.`
 		);
 	}
 

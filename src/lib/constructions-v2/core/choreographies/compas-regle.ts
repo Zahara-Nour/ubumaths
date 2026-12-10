@@ -55,7 +55,10 @@ function readShape(
 	const start = fixedNumber(el.startAngle);
 	const end = fixedNumber(el.endAngle);
 	if (radius === null || start === null || end === null) return null;
-	return { radius, start, sweep: end - start };
+	// Balayage ramené dans [0, 2π), comme le tracé (`buildArcSVGPath`) : un arc
+	// tourne toujours dans le sens trigonométrique, de `debut` à `fin`.
+	const sweep = (((end - start) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+	return { radius, start, sweep };
 }
 
 function buildCompasRegle(ctx: ChoreographyCtx, shape: 'cercle' | 'arc'): ChoreographyResult {
@@ -67,6 +70,11 @@ function buildCompasRegle(ctx: ChoreographyCtx, shape: 'cercle' | 'arc'): Choreo
 	const O = args.coords[0];
 
 	const read = readMm(radius);
+	if (read < 0) {
+		throw new ChoreographyError(
+			`Rayon de ${formatCm(read)} cm : un rayon se prend positif sur la règle.`
+		);
+	}
 	if (read === 0) {
 		throw new ChoreographyError("Rayon nul : il n'y a rien à prendre sur la règle.");
 	}
