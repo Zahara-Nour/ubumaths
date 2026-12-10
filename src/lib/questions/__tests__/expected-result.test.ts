@@ -440,6 +440,43 @@ describe('Revue PR #643 — sécurité : la réponse de l’élève est neutrali
 	});
 });
 
+describe('V280 — réponse d’une opération posée : en formule, pas en texte', () => {
+	const operationInstance = (calcul: string, expected: string) => ({
+		...equalsInstance,
+		statement: `Pose et calcule.\n\n\`\`\`operation\ncalcul: ${calcul}\n\`\`\`` as ResolvedMarkdown,
+		blanks: [{ expectedAnswer: expected, operation: true } as InstanceBlank]
+	});
+
+	it('résultat décimal : LaTeX de l’élève marqué « math »', () => {
+		const r = buildExpectedResult(
+			operationInstance('215,4 + 9,01', '224,41'),
+			answer(['224{,}41'])
+		);
+		expect(line(r, 'expected-only')).toMatchObject({
+			studentAnswer: '224{,}41',
+			studentContext: 'math'
+		});
+	});
+
+	it('nombre mal placé (outil 119) : la remarque en \\text, marquée « math »', () => {
+		const r = buildExpectedResult(operationInstance('1245 + 87', '1332'), answer(['1332@0;-2']));
+		const only = line(r, 'expected-only');
+		expect(only.studentContext).toBe('math');
+		expect(only.studentAnswer).toContain('\\text{(nombre mal placé)}');
+	});
+
+	it('case graphique : réponse marquée « texte »', () => {
+		const inst = {
+			...equalsInstance,
+			statement: 'Place le point.' as ResolvedMarkdown,
+			blanks: [{ expectedAnswer: '2.5', type: 'graphical' } as InstanceBlank]
+		};
+		expect(line(buildExpectedResult(inst, answer(['3'])), 'expected-only').studentContext).toBe(
+			'text'
+		);
+	});
+});
+
 describe('Revue PR #643 — R1 seulement sans autre relation', () => {
 	const r1 = (statement: string, expected = '3') =>
 		kinds(

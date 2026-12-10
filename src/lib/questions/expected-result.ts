@@ -173,6 +173,12 @@ export type ExpectedLine =
 			/** R7 : « Une réponse possible : » plutôt que « Réponse attendue : » */
 			possible: boolean;
 			studentAnswer?: string;
+			/**
+			 * `math` : `studentAnswer` est du LaTeX NEUTRALISÉ, rendu en formule (opération
+			 * posée : `224{,}41`, `\text{(nombre mal placé)}`, V280) ; `text` : texte
+			 * échappé (case graphique ou texte), écrit tel quel
+			 */
+			studentContext?: 'math' | 'text';
 			studentStatus?: ExpectedStatus;
 	  }
 	| { kind: 'empty'; text: string }
@@ -1047,6 +1053,7 @@ function expectedOnlyLine(view: BlankView, withAnswer: boolean): ExpectedLine {
 		possible: isOnlyPossible(view),
 		...(withAnswer && {
 			studentAnswer: view.student ?? '',
+			studentContext: view.context === 'math' && !view.graphical ? 'math' : 'text',
 			studentStatus: toExpectedStatus(view.status ?? 'empty')
 		})
 	};
