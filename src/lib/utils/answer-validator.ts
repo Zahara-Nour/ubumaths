@@ -123,7 +123,6 @@ import {
 } from '#lib/ubumark/utils/number-line-representer.ts';
 import { isColoringCorrect } from '#lib/ubumark/utils/partage-colorier.ts';
 import { placementVerdict } from '#lib/ubumark/utils/operation-answer.ts';
-import { OPERATION_MISPLACED } from '#lib/ubumark/types/operation.ts';
 import { isCubesAnswerCorrect } from '#lib/ubumark/utils/cubes-gestes.ts';
 import { isPatronAnswerCorrect } from '#lib/ubumark/utils/patron-gestes.ts';
 import { isSolideAnswerCorrect } from '#lib/ubumark/utils/solide-gestes.ts';
@@ -1722,13 +1721,9 @@ function judgeSingleBlank(
 			: { isCorrect: false };
 	}
 
-	// Opération à placer (outil 119) : un nombre mal placé, ou bien placés sans résultat
-	const placement = blank.operation ? placementVerdict(userAnswer) : null;
-	if (placement !== null) {
-		return placement.misplaced
-			? { isCorrect: false, feedback: OPERATION_MISPLACED }
-			: { isCorrect: false };
-	}
+	// Opération à placer (outil 119) : un nombre mal placé, ou bien placés sans résultat. Pas
+	// de remarque : la grille dit « Ce nombre est mal placé » et le corrigé « (nombre mal placé) »
+	if (blank.operation && placementVerdict(userAnswer) !== null) return { isCorrect: false };
 
 	// Horloge à placer : les deux aiguilles de l'élève, petite aiguille jugée sur son secteur
 	if (blank.construire === 'horloge') {

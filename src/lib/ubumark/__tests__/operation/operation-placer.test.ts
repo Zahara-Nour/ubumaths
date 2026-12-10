@@ -256,11 +256,16 @@ describe('dans une question : une case, jugée placement compris (comportements 
 		expect(verdict.isCorrect).toBe(false);
 		const detailed = validateAnswerDetailed(instance, { values: ['1\\,332@0;-2'] });
 		expect(detailed.status).toBe('incorrect');
-		expect(JSON.stringify(detailed)).toContain('mal placé');
+		// Pas de remarque du juge : la grille et le corrigé le disent déjà (revue, message en double)
+		expect(detailed.blanks[0].feedback).toBeUndefined();
 	});
 
 	it('bien placés, résultat vide : faux', () => {
 		expect(validateAnswer('@0;0', instance, '@0;0').isCorrect).toBe(false);
+	});
+
+	it('décalage illisible (valeur forgée) : faux', () => {
+		expect(validateAnswer('1332@x', instance, '1332@x').isCorrect).toBe(false);
 	});
 });
 

@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-10, phase 0 tranchée._
 
-- **État** : phase 0 tranchée (recommandations Q1 à Q6 suivies), code en cours · **Prochaine
-  action** : tests rouges, puis code (§ Plan) · **En attente de David** : rien · **Pièges en
-  cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-operation-placer`,
-  `feat/outil-operation-placer`
+- **État** : outil 119 codé, revu, PR en cours (addition et soustraction, une PR) · **Prochaine
+  action** : merge, puis ligne 119 au § 4 « Livré » d'`outils-manquants.md` et clôture du lot
+  (seul outil) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : `../ubumaths-wt-outil-operation-placer`, `feat/outil-operation-placer`
 
 ## But
 
@@ -115,3 +115,18 @@ Q6 addition et soustraction dans une seule PR.
   chiffres avant la virgule (ex. ligne 119 : `87` sous `12` de `1 245`), pas dans la colonne de la
   retenue finale.
 - Corrigé de fiche (`serie-automatismes.ts`) : la ligne `placer:` retirée avec `cases: aucune`.
+
+## Historique
+
+- 2026-12-10 — phase 0 tranchée (« je suis tes recos »). Tests rouges (clé `placer:` inconnue),
+  puis code : parseur, scène (`operationPlacement`, `placedTermRow`), réponse (`placedAnswer`,
+  `placementVerdict`), juge, corrigé, PDF, fiche d'automatismes, catalogue, écran. Précisé en
+  codant : boutons grisés par `aria-disabled` (un bouton `disabled` perdait le focus au bord,
+  test clavier rouge) ; 1332 s'écrit sans espace (groupement dès 5 chiffres). Rendu vu par
+  captures Chromium (départ, placé et calculé, mal placé corrigé, décimaux, soustraction).
+- 2026-12-10 — revue `code-reviewer` (Opus) : rien de bloquant. Corrigé : catalogue des blocs
+  (`placer:`, exemple, erreur) ; message en double (le juge ne renvoie plus de remarque) ; `@`
+  illisible → place de départ (sinon le premier chiffre retouché rendait la valeur « bien
+  placée ») ; place annoncée au lecteur d'écran. **Laissé** : un résultat à décimales nulles
+  (`3,5 + 2,5`) écrit sans virgule se lit comme un entier, où que soit le chiffre — comme la
+  multiplication depuis le lot 2 ; à trancher si un cas réel d'élève le montre.

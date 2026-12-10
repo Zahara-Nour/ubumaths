@@ -15,7 +15,7 @@ export const operationEntry: BlockCatalogEntry = {
 	nodeType: 'operation',
 	summary: 'Addition, soustraction, multiplication ou division posée en colonnes ou en potence.',
 	intro:
-		'Le bloc pose l’opération comme au cahier. Par défaut, c’est une grille à remplir : l’élève écrit le résultat et les retenues. Avec « cases: aucune », l’opération est déjà résolue, pour un exemple ou une correction. Avec « cases: termes », seuls les nombres sont posés, bien ou mal alignés (« alignement: »), pour un QCM « Quelle opération est bien posée ? ». On n’écrit jamais le résultat : seul le calcul est donné.',
+		'Le bloc pose l’opération comme au cahier. Par défaut, c’est une grille à remplir : l’élève écrit le résultat et les retenues. Avec « cases: aucune », l’opération est déjà résolue, pour un exemple ou une correction. Avec « cases: termes », seuls les nombres sont posés, bien ou mal alignés (« alignement: »), pour un QCM « Quelle opération est bien posée ? ». Avec « placer: oui », l’élève place lui-même les nombres avant de calculer. On n’écrit jamais le résultat : seul le calcul est donné.',
 	settingGroups: [
 		{
 			title: 'Réglages communs',
@@ -53,6 +53,18 @@ export const operationEntry: BlockCatalogEntry = {
 					defaultValue: 'compensation',
 					description:
 						'Compensation : on ajoute 1 en haut et en bas. Cassage : on casse une dizaine du chiffre voisin. Refusé hors soustraction.'
+				}
+			]
+		},
+		{
+			title: 'Nombres à placer',
+			settings: [
+				{
+					key: 'placer',
+					values: 'oui | non',
+					defaultValue: 'non',
+					description:
+						'Addition ou soustraction à remplir seulement. Les nombres arrivent collés à gauche (à droite s’ils seraient déjà bien placés) ; l’élève décale chaque ligne avec ◀ ▶, puis calcule et pose la virgule du résultat. Juste si les nombres sont bien placés et le résultat juste. Des nombres de même forme (45 + 37) arrivent bien placés : le bloc ne le refuse pas. PDF : le calcul en ligne au-dessus d’un quadrillage vide.'
 				}
 			]
 		},
@@ -116,6 +128,12 @@ export const operationEntry: BlockCatalogEntry = {
 				'Les nombres seuls, calés à gauche : une mauvaise réponse de « Quelle addition est bien posée ? ». Dans un bloc ````choix, une grille par choix : sans alignement (la bonne), gauche, droite. Pour trois grilles différentes : autant de chiffres au total, mais pas autant avant la virgule ni autant après (125,4 et 3,75). Sinon gauche ou droite redonne la bonne grille : le bloc ne le refuse pas.'
 		},
 		{
+			title: 'Addition dont l’élève place les nombres',
+			source: fence('operation', 'calcul: 1245 + 87', 'placer: oui'),
+			explanation:
+				'87 arrive collé sous le 12 de 1 245 : deux appuis sur ▶ pour le poser unités sous unités, puis l’élève calcule 1 332.'
+		},
+		{
 			title: 'Multiplication',
 			source: fence('operation', 'calcul: 346 × 27'),
 			explanation: 'Le facteur qui a le plus de chiffres est posé en haut.'
@@ -150,6 +168,13 @@ export const operationEntry: BlockCatalogEntry = {
 			message: 'alignement: seulement avec cases: termes',
 			explanation:
 				'Une opération mal posée ne se calcule pas : ajouter « cases: termes » (les nombres seuls).'
+		},
+		{
+			title: 'Nombres à placer dans une opération résolue',
+			source: fence('operation', 'calcul: 1245 + 87', 'cases: aucune', 'placer: oui'),
+			message: 'placer: seulement avec des cases à remplir',
+			explanation:
+				'L’élève place les nombres d’une opération qu’il calcule : retirer « cases: aucune ».'
 		},
 		{
 			title: 'Méthode sur une division',

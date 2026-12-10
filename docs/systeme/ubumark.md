@@ -3118,9 +3118,11 @@ accessibles neutres (« case 3 en partant de la droite »). **Valeur de la case*
 quand tous les nombres sont bien placés (juge ordinaire), sinon suivi du décalage de chaque ligne
 par rapport à sa bonne place (`1332@0;-2`, `placedAnswer`) ; `''` quand rien n'est saisi et que les
 nombres sont à leur place de départ. Le validateur juge fausse toute valeur d'opération qui porte
-un `@` (`placementVerdict`), avec « Ce nombre est mal placé : unités sous unités, virgule sous
-virgule. » si un décalage n'est pas nul ; le corrigé montre le résultat et « (nombre mal placé) »,
-jamais les décalages. Correction à l'écran : lignes mal placées surlignées, le message, opération
+un `@` (`placementVerdict`, `@` illisible compris), sans remarque : la grille dit « Ce nombre est mal
+placé : unités sous unités, virgule sous virgule. » et le corrigé montre le résultat et « (nombre
+mal placé) », jamais les décalages. Une valeur au `@` illisible remet les lignes à leur place de
+départ. Lecteur d'écran : après un décalage, « 87 : dernier chiffre en case 2 en partant de la
+droite » (neutre). Correction à l'écran : lignes mal placées surlignées, le message, opération
 résolue à côté. Retour sur la question : lignes remises où l'élève les avait laissées. Sans case
 (aperçu, flash) : les nombres à leur place de départ, sans boutons. PDF : « Pose et calcule :
 1 245 + 87 » au-dessus d'un quadrillage vide de la même taille. Fiche d'automatismes : corrigé

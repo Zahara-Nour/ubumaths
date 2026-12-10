@@ -159,6 +159,19 @@ describe('placer: oui — retour sur la question et correction', () => {
 		expect(rows()).toEqual(['_1245', '__87_']);
 	});
 
+	it('retour : décalage illisible, les nombres à leur place de départ (revue)', async () => {
+		const { rows } = await renderPlacer(['calcul: 1245 + 87'], { value: '1332@x' });
+		expect(rows()).toEqual(['_1245', '_87__']);
+	});
+
+	it('lecteur d’écran : la place de la ligne annoncée après un décalage, sans la bonne place', async () => {
+		const { container, button } = await renderPlacer(['calcul: 1245 + 87']);
+		await userEvent.click(button(1, 'droite'));
+		expect(container.querySelector('[role="status"]')?.textContent).toBe(
+			'87 : dernier chiffre en case 2 en partant de la droite'
+		);
+	});
+
 	it('faux, 87 mal placé : sa ligne surlignée, le message, l’opération bien posée à côté (Q4)', async () => {
 		const { container } = await renderPlacer(['calcul: 1245 + 87'], {
 			value: '1\\,332@0;-2',

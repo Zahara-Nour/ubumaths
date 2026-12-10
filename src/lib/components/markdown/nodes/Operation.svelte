@@ -146,9 +146,10 @@
 		const { start, correct, min, max } = placement;
 		const value = answer?.value ?? '';
 		if (value === '') return [...start];
+		// Sans `@` : bien placés ; `@` illisible (valeur ancienne ou forgée) : place de départ
 		const { shifts } = readPlacedAnswer(value);
-		if (shifts === null) return [...correct];
-		if (shifts.length !== correct.length) return [...start];
+		if (!value.includes('@')) return [...correct];
+		if (shifts === null || shifts.length !== correct.length) return [...start];
 		return correct.map((c, r) => Math.min(max[r], Math.max(min[r], c + shifts[r])));
 	}
 
@@ -265,12 +266,18 @@
 	const termText = (t: OperationTerm) =>
 		t.decimal === '' ? t.integer : `${t.integer},${t.decimal}`;
 
+	/** Outil 119 : annonce au lecteur d'écran, après un décalage (neutre : ne dit pas la bonne place) */
+	let placeStatus = $state('');
+
 	/** Outil 119 : décaler la ligne `r` d'une colonne, sans sortir de la grille */
 	function shift(r: number, step: -1 | 1) {
-		if (!placement || answer?.disabled) return;
+		if (!placement || !scene || !node.spec || answer?.disabled) return;
 		const next = firsts[r] + step;
 		if (next < placement.min[r] || next > placement.max[r]) return;
 		firsts[r] = next;
+		const term = node.spec.terms[r];
+		const lastColumn = next + term.integer.length + term.decimal.length - 1;
+		placeStatus = `${termText(term)} : dernier chiffre en case ${scene.columns - lastColumn} en partant de la droite`;
 		emit();
 	}
 
@@ -633,6 +640,9 @@
 				{/each}
 				{#if moving}<span></span><span></span>{/if}
 			</div>
+			{#if moving}
+				<p class="sr-only" role="status">{placeStatus}</p>
+			{/if}
 			{#if misplaced.some(Boolean)}
 				<p class="operation-message-faux mt-2 text-sm">{OPERATION_MISPLACED}</p>
 			{/if}
