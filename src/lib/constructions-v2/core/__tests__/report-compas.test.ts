@@ -160,7 +160,10 @@ describe('G3 — point déclaré caché (premier arc d’un croisement)', () => 
 	it('deux sous-étapes : mesure et arc, pas de point marqué', () => {
 		const { steps } = load(script);
 		expect(steps.map((s) => s.kind)).toEqual(['compass-measure', 'compass-draw']);
-		expect(steps.some((s) => s.instruction?.includes('marque'))).toBe(false);
+		expect(steps.map((s) => s.instruction)).toEqual([
+			'On prend l’écartement BC au compas',
+			'Pointe en A, même écartement, on trace un arc qui coupe [AD)'
+		]);
 	});
 
 	it('le point reste caché, l’arc reste (+arcs)', () => {

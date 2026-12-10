@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR C en cours._
+_Mis à jour le 2026-12-10, PR C ouverte (non mergée)._
 
-- **État** : PR A (#3825) et PR B (#3832) mergées ; PR C (13 pages + 5 pages du lot 1 refaites) en cours (§ 11).
-- **Prochaine action** : finir la PR C (vu à l'écran, revue, PR). Ses 3 migrations ne se jouent en prod (`db:migrate`) qu'APRÈS le `deploy:prod` qui livre #3832 : sinon les pages publiées s'arrêtent en erreur.
-- **En attente de David** : relire s'il le veut les décisions prises seul en PR B (§ 10) et en PR C (§ 11) ; dire s'il faut retirer le worktree de sondes `probe-wt` (scratchpad, `git worktree remove --force`) ; `deploy:prod` quand il le veut.
-- **Pièges en cours** : retoucher un script déjà en prod = NOUVELLE migration de retouche (`migration-contenu.ts retouches`) ; un angle de curseur se sérialise en nom interne (`angle=_el1`), défaut connu ; un appel décoré doit être affecté (`_a1 = arc(…) @mesure`).
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-pages`, `feat/constructions-lot2-pages`.
+- **État** : PR A (#3825) et PR B (#3832) mergées ; PR C (13 pages + 5 pages du lot 1 refaites, § 11) ouverte, revue faite, vue à l'écran. **Non mergée exprès** : #3832 n'est pas dans `origin/production`.
+- **Prochaine action** : après le `deploy:prod` qui livre #3832 (vérifier `git merge-base --is-ancestor 8e78675044 origin/production`) → merger la PR C, puis `db:migrate` (`migration list --linked` d'abord : 3 migrations seulement), puis compter en prod (lecture) : 13 publiées, 5 scripts retouchés.
+- **En attente de David** : `deploy:prod` (ou dire s'il préfère autrement) ; relire s'il le veut les décisions prises seul en PR B (§ 10) et PR C (§ 11) ; dire s'il faut retirer le worktree de sondes `probe-wt`.
+- **Pièges en cours** : merger AVANT le déploiement = le `db:migrate` de n'importe quelle session casserait 5 pages publiées ; une seconde retouche demandera un autre suffixe de migration ; le `_` ne masque l'étiquette que d'un point.
+- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-pages`, `feat/constructions-lot2-pages` ; serveur de dev sur 5176.
 
 ## 1. Origine
 
@@ -400,3 +400,18 @@ Worktree `ubumaths-wt-constructions-bibliotheque-pages`, branche `feat/construct
   6-5-4 et isocèle 5-4-4 ; second arc de l'isocèle sans règle (« sans changer l'écartement »).
 - **Tests** : `classiques.test.ts` (38 constructions, chorégraphies attendues) ; migrations 7 ;
   intégration 7 — **rouges sans les 3 migrations : 6 sur 7** ; G3 caché 2.
+- **Vu à l'écran** (Chromium, serveur du worktree port 5176, base locale à jour, visiteur, lecteur
+  amené à la fin) : les 18 pages (13 + 5 refaites) à 1440 et 390 px, 0 arrêt, 0 erreur de console,
+  pas de débordement ; étapes vues pour le triangle 6-5-4 (règle de G2 remontée dans la toile), le
+  pentagone, le côté et deux angles, la rotation. Corrigés après coup : repères P de G4 laissés sur la
+  figure (`@epure` sur les demi-droites au rapporteur) ; noms internes affichés (`r1`, `_ray` : le
+  `_` ne masque que l'étiquette d'un point) → demi-droites nommées `d`, `d'`.
+- **Revue `code-reviewer` (Opus)** : aucun bloquant ; maths et consignes justes (sonde des
+  coordonnées). Corrigé : test G3 caché qui ne prouvait rien sur la consigne. Documenté : G1 ignore
+  `visible=faux` ; G3 caché sans `+arcs` ne laisse rien. Gardé : HM = 4,025 lu « 4 cm » ; sous-étapes
+  qui ne nomment pas M′ (convention `_m`) ; une seconde retouche demandera un autre suffixe.
+  **Vérifié en prod en lecture seule par la revue** : les 5 scripts d'avant sont identiques octet pour
+  octet (la garde jouera), les 13 identifiants absents.
+- **`security-auditor`** : aucun finding bloquant (aucune policy ni fonction, lignes ciblées par
+  identifiant, rollback écrit ; remarques : retouche silencieuse si la garde ne trouve rien → compter
+  les 5 lignes en prod après `db:migrate`).

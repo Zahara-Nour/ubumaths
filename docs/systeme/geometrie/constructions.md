@@ -498,7 +498,8 @@ David, 2026-12-09 : pas de publication une à une dans l'éditeur).
 - Écriture des scripts : une longueur se prend à la règle graduée (G1, `point(A, longueur=5,
 direction=…) @mesure`) ou au compas (G3, `point(A, longueur=distance(B, C), direction=…)
 @euclide`), jamais par l'ancien « arc de 1° » ; premier arc d'un croisement = G3 sur un point
-  `visible=faux`. Un appel décoré est toujours affecté (`_a1 = arc(…) @mesure`). Le nom `_…` ne
+  `visible=faux` avec `+arcs` (sans trace gardée, rien ne reste à l'écran) ; G1 ne lit pas
+  `visible=faux` (le point est montré à la fin). Un appel décoré est toujours affecté (`_a1 = arc(…) @mesure`). Le nom `_…` ne
   masque l'étiquette que d'un point : une demi-droite prend un nom de cours (`d`, `d'`). Une
   demi-droite au rapporteur en `@epure` ne laisse pas son repère P. Rayons d'arc écrits en nombres
   (`arc(O, rayon=distance(…))` est refusé, contrairement à `cercle`) ; image d'un point nommée
