@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, PR C ouverte (non mergée)._
+_Mis à jour le 2026-12-10, après #3835._
 
-- **État** : PR A (#3825) et PR B (#3832) mergées ; PR C (13 pages + 5 pages du lot 1 refaites, § 11) ouverte, revue faite, vue à l'écran. **Non mergée exprès** : #3832 n'est pas dans `origin/production`.
-- **Prochaine action** : après le `deploy:prod` qui livre #3832 (vérifier `git merge-base --is-ancestor 8e78675044 origin/production`) → merger la PR C, puis `db:migrate` (`migration list --linked` d'abord : 3 migrations seulement), puis compter en prod (lecture) : 13 publiées, 5 scripts retouchés.
-- **En attente de David** : `deploy:prod` (ou dire s'il préfère autrement) ; relire s'il le veut les décisions prises seul en PR B (§ 10) et PR C (§ 11) ; dire s'il faut retirer le worktree de sondes `probe-wt`.
-- **Pièges en cours** : merger AVANT le déploiement = le `db:migrate` de n'importe quelle session casserait 5 pages publiées ; une seconde retouche demandera un autre suffixe de migration ; le `_` ne masque l'étiquette que d'un point.
-- **Worktree / branche** : `ubumaths-wt-constructions-bibliotheque-pages`, `feat/constructions-lot2-pages` ; serveur de dev sur 5176.
+- **État** : PR A (#3825), B (#3832) et C (#3835) mergées ; #3832 en prod (v0.141.0). Les 3 migrations de la PR C (054755 arrivée, 054756 retouches, 054757 publication) sont **en attente, non jouées**.
+- **Prochaine action** : après le `deploy:prod` qui livre #3835 (`git merge-base --is-ancestor 4f19ed12b9 origin/production`) → `migration list --linked` (ces 3 seules) → `pnpm db:migrate` → compter en prod (lecture) : 13 pages du lot 2 publiées, 5 scripts retouchés égaux à la source.
+- **En attente de David** : `deploy:prod` de #3835 ; relire s'il le veut les décisions prises seul (§ 10, § 11) ; dire s'il faut retirer le worktree de sondes `probe-wt`.
+- **Pièges en cours** : la retouche « Symétrique d'un point au compas » cache un report au compas (`visible=faux`, drapeau `principalHidden` de #3835) : jouée avec le moteur v0.141.0, M′ apparaît dès le premier arc. Le `db:migrate` d'une autre session la jouerait aussi : défaut visuel seulement, jusqu'au déploiement. Une seconde retouche demandera un autre suffixe de migration.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Origine
 
