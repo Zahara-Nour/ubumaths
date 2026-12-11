@@ -78,7 +78,7 @@ la page ; variante claire au PDF) ; un hexadécimal reste fixe. Code : `src/lib/
 
 _Vérifié le 2026-12-08._
 
-## 3. Les 92 builtins par famille
+## 3. Les 93 builtins par famille
 
 Retour : **point**, **ligne** (droite/segment/demi-droite), **objet**, **scalaire** (valeur réactive,
 invisible sauf `mesure`), **transf.** (objet transformation), **réf.** (référence à un objet
@@ -139,6 +139,7 @@ _Vérifié le 2026-12-08._
 | `arc`                  | `arc(A, O, B)` (sens trigonométrique) · `arc(O, rayon=r, debut=0, fin=90)`                                                                                                                                                                                                                                                                                                                                                                               |
 | `secteur`              | `secteur(O, A, B)` · `secteur(O, rayon=r, debut=0, fin=90)`                                                                                                                                                                                                                                                                                                                                                                                              |
 | `couronne`             | `couronne(O, r1=2, r2=3)`                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `zone`                 | `zone(A, B, arc1, C, arc2)` : surface remplie, sans bord ; coins dans l'ordre, entre deux coins rien (tout droit) ou un arc / un cercle à suivre (voir plus bas)                                                                                                                                                                                                                                                                                         |
 | `cercle_circonscrit`   | `cercle_circonscrit(A, B, C)`                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `cercle_inscrit`       | `cercle_inscrit(A, B, C)`                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `cercle_euler`         | `cercle_euler(A, B, C)` (cercle des neuf points)                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -158,6 +159,26 @@ _Vérifié le 2026-12-08._
 Convention « un builtin = un objet principal » : les points intermédiaires sont créés masqués ;
 on les récupère par les accesseurs (`centre(c)`, `sommet(p, i)`…) et on les montre par `montre()`.
 `polygone_regulier` et `etoile` rendent un polygone seul (sommets par `sommet(p, i)`).
+
+**`zone(…)`** (outil n° 120) : on fait le tour de la surface par ses **coins** (points), dans
+l'ordre ; entre deux coins, rien (on va tout droit) ou un **arc** / un **cercle** qu'on suit de l'un
+à l'autre ; le tour se referme seul (un arc après le dernier coin ramène au premier). Sur un arc,
+la portion entre les deux coins est celle contenue dans l'arc (sens trigo ou horaire selon l'ordre
+des coins) ; sur un cercle, le **petit** arc (demi-cercle exact : sens trigo). Exemples : ogive
+`zone(A, B, gauche, C, adroite)`, Reuleaux `zone(A, arcC, B, arcA, C, arcB)`, pétale
+`zone(O, arcA, B, arcC, remplissage="rose")`. Pas de bord (les arcs déjà tracés le dessinent) ;
+sans `remplissage=`, la couleur de l'objet (celle des aires : bleu) à 30 % ; `remplissage=` seul
+garde 30 %, `opacite_fond=` la change ; `motif=` avec `rendu="croquis"`. Erreurs à la ligne : moins
+de deux coins, deux coins sans arc, tour qui commence par un arc, deux arcs de suite, argument ni
+point ni arc / cercle, coin hors de l'arc cité à côté de lui (« le point D n'est pas sur l'arc
+gauche », tolérance 10⁻³ × max(1, rayon)). Un coin qui quitte son arc en bougeant rend la zone
+indéfinie (non dessinée). Élément `GeoZone` (`cornerIds`, `edgeCurveIds`), tour calculé par
+`graph/zone-contour.ts` (`figure.getZoneContour`) ; écran et export SVG en `A` natif, TikZ en
+`arc[…]`, Typst en polygone (arcs échantillonnés tous les 2°) ; toujours dessinée sous les traits.
+Dans une construction animée : apparaît d'un coup, sans instrument. Refusée dans un bloc
+` ```figure ` (`REFUSED_CALLS`, pas de rendu dans `figure-svg.ts`). ⚠️ `droite` est un mot réservé
+(builtin) : ne pas l'utiliser comme nom d'arc. Tests : `dsl/__tests__/zone.test.ts`,
+`rendering/__tests__/zone-render.test.ts`, `constructions-v2/core/__tests__/zone-construction.test.ts`.
 
 _Vérifié le 2026-12-08._
 
@@ -385,7 +406,7 @@ Le bloc interprète le même DSL, sans interactivité (`ubumark/utils/figure-sce
 - **Refusés avant exécution** (`REFUSED_CALLS`) : courbes et analyse (`courbe tangente derivee
 integrale zeros extrema inflections asymptotes courbure cercle_osculateur axes directrice foyers
 excentricite polaire`), `aire`, `aire_entre`, `lieu`, `trace`, `image`, `slider`, `secteur`,
-  `couronne`, `mtexte`, `rtexte`, et les directives d'animation. Le message renvoie au bloc
+  `couronne`, `zone`, `mtexte`, `rtexte`, et les directives d'animation. Le message renvoie au bloc
   ` ```courbe ` pour les fonctions.
 - `;` séparateur et virgule décimale française sont normalisés (`normalizeFigureScript`).
 - Budget : taille du script, nombre d'objets (`Figure.setElementLimit`), `maxSteps`.
