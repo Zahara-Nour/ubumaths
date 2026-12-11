@@ -169,3 +169,21 @@ d'origine et sans tag, 4 modèles publiés aux niveaux et tags exacts du relevé
 Mergé (#3856) après un premier passage rouge de la CI (anciens tests de migration : `seed-curriculum-points-tcomp`,
 `questions-tspe-lot2`, ceux de `later-migrations.ts`), corrigé dans la PR. `db:migrate` joué le 2026-12-11 (seule
 migration en attente), relu en prod : 122 / 179 points couverts.
+
+## 8. Lot 0c : contenu corrigé en place (2026-12-11)
+
+Worktree `ubumaths-wt-questions-tcomp-0c`, branche `feat/questions-tcomp-lot0c`. Dossier
+`scripts/questions/tcomp-0c-contenu/` : modèles exportés de la prod, corrigés par `corriger.py` (rejouable sur un
+export neuf ; chaque correction vérifie l'état de départ). ⚠️ Les rapports `verif-*.md` numérotent les variations
+**à partir de 1**, les fichiers à partir de 0.
+
+Corrigés, specs vertes, rendu relu au tirage (`question:specs --apercu 80`) :
+
+- **F2** d3301f2d v3 `e^{ax} = b` (x = ln b / a), v4 `(eˣ)^u = e^v` ; 14036c68 v3 `e^{ax} <|⩾ b`, v4 `e^{−ax} <|⩾ b`
+  (sens qui change). Les deux modèles gardent leurs niveaux (T_SPE, T_COMP).
+- **S2** 9f14d672 v3 : a ∈ {2, 3, 4, 5} (spec a = −3 remplacée par a = 3).
+- **S3** 98ba277c v3 : encadrement `L − a·0,5ⁿ ⩽ uₙ ⩽ L + b/n`, plus de forme indéterminée à lever.
+- **Affichage** : 04ec9518 v4 `−x + 3` ; 560effd0 v1 `1 − e^{?}` et v0 (corrigé) `e^{2x+x}` ; b52c53d8 v2 `\ln` ;
+  d3301f2d v5 `ln(4x + 0)` (b, d ≠ 0) et `1x = −9` du corrigé.
+
+Questions à David (portée hors T_COMP, non vue au § 4) : voir le message du 2026-12-11 (S1, S6, P1, F1).

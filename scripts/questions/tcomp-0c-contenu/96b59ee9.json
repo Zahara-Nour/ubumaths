@@ -1,0 +1,44 @@
+{
+	"id": "96b59ee9-3309-491f-b334-ba6083cbc793",
+	"title": "Calculer des valeurs approchées de e, du nombre d'or et de ln 2 en Python",
+	"description": "Écrire en Python une somme ou une suite récurrente qui approche e, le nombre d'or ou ln 2",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "$\\dfrac{1}{k!} = \\dfrac{1}{(k-1)!} \\times \\dfrac{1}{k}$.",
+			"statement": "Le nombre $\\text{e}$ est la limite de la suite $S_n = \\dfrac{1}{0!} + \\dfrac{1}{1!} + \\dfrac{1}{2!} + \\ldots + \\dfrac{1}{n!}$.\n\nÉcris la fonction `approx_e(n)` qui renvoie $S_n$. Pour ne pas recalculer chaque factorielle, la variable `t` contient le dernier terme ajouté : on passe de $\\dfrac{1}{(k-1)!}$ à $\\dfrac{1}{k!}$ en divisant par $k$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: approx_e\ndepart: |\n  def approx_e(n):\n      s = 1\n      t = 1\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def approx_e(n):\n      s = 1\n      t = 1\n      for k in range(1, n + 1):\n          t = t / k\n          s = s + t\n      return s\nessais: approx_e(0) ; approx_e(1) ; approx_e(4) ; approx_e(15)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`k` va de $1$ à $n$ : `range(1, n + 1)`. À chaque tour, `t = t / k` donne $\\dfrac{1}{k!}$, qu'on ajoute à la somme : `s = s + t`.",
+					"Le terme $\\dfrac{1}{0!} = 1$ est déjà dans `s` au départ."
+				]
+			}
+		},
+		{
+			"hint": "Combien de fois faut-il appliquer la relation de récurrence pour aller de $u_0$ à $u_n$ ?",
+			"statement": "La suite $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = 1 + \\dfrac{1}{u_n}$ converge vers le nombre d'or $\\varphi = \\dfrac{1 + \\sqrt{5}}{2}$.\n\nÉcris la fonction `phi(n)` qui renvoie $u_n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: phi\ndepart: |\n  def phi(n):\n      u = 1\n      for k in range(...):\n          ...\n      return u\nsolution: |\n  def phi(n):\n      u = 1\n      for k in range(n):\n          u = 1 + 1 / u\n      return u\nessais: phi(0) ; phi(1) ; phi(5) ; phi(40)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part de $u_0 = 1$ et on applique $n$ fois `u = 1 + 1 / u` : `range(n)`.",
+					"Par exemple $u_1 = 2$, $u_2 = 1{,}5$, $u_3 = \\dfrac{5}{3}$."
+				]
+			}
+		},
+		{
+			"hint": "Le terme d'indice $k$ est positif quand $k$ est impair, négatif quand $k$ est pair.",
+			"statement": "La suite $S_n = 1 - \\dfrac{1}{2} + \\dfrac{1}{3} - \\dfrac{1}{4} + \\ldots + \\dfrac{(-1)^{n+1}}{n}$ converge vers $\\ln 2$.\n\nÉcris la fonction `ln2(n)` qui renvoie $S_n = \\displaystyle\\sum_{k=1}^{n} \\dfrac{(-1)^{k+1}}{k}$ (pour $n \\geqslant 1$). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: ln2\ndepart: |\n  def ln2(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def ln2(n):\n      s = 0\n      for k in range(1, n + 1):\n          s = s + (-1)**(k + 1) / k\n      return s\nessais: ln2(1) ; ln2(2) ; ln2(5) ; ln2(100)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`k` va de $1$ à $n$ : `range(1, n + 1)`. On ajoute à chaque tour `(-1)**(k + 1) / k`.",
+					"Les parenthèses de `(-1)` sont indispensables : en Python, `-1**(k + 1)` vaut toujours $-1$."
+				]
+			}
+		}
+	]
+}

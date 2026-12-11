@@ -1,0 +1,347 @@
+{
+	"id": "849aabbc-4576-4644-a5c6-5b840b4dbbb9",
+	"title": "Conjecturer la limite d'une suite",
+	"description": "Suites usuelles",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9;±"
+			},
+			{
+				"name": "b",
+				"expression": "2..9;±"
+			},
+			{
+				"name": "c",
+				"expression": "digits:0.1"
+			},
+			{
+				"name": "d",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "4"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr1}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$-1$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr1",
+					"expression": "(-1)^n"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite de terme général $u_n=(-1)^n$ prend alternativement les valeurs $1$ et $-1$ : elle n'a pas de limite."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr2}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $${{a}}$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr2",
+					"expression": "a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite de terme général $u_n={{a}}$ est constante, donc sa limite est ${{a}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$$n$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": []
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr4}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr4",
+					"expression": "n^d"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr5}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr5",
+					"expression": "sqrt(n)"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr6}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr6",
+					"expression": "1/n"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr7}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr7",
+					"expression": "1/n^d"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:b>0|0|4}}"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr8}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr8",
+					"expression": "{{eval:b;()}}^n"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr9}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr9",
+					"expression": "({{eval:1/(b)}})^n"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-1<{{eval:1/(b)}}<1$ : les termes se rapprochent de $0$, la limite semble être $0$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Quelle semble être la limite de la suite dont le terme général est donné ci-dessous ?\n\n$${{expr10}}$$\n\n```choix\nmelanger: non\n- $$+\\infty$$\n- $$-\\infty$$\n- $$1$$\n- $$0$$\n- Cette suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "expr10",
+					"expression": "c^n"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "(-1)^n : pas de limite",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "(-1)^n : 1 refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-6"
+			},
+			"description": "constante -6 → -6",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-6"
+			},
+			"description": "constante : 0 refusé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "n → +∞",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "5"
+			},
+			"description": "n^d → +∞",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "sqrt(n) → +∞",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "1/n → 0",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "1/n → +∞ refusé",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "2"
+			},
+			"description": "1/n^d → 0",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "9"
+			},
+			"description": "9^n → +∞",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "-2"
+			},
+			"description": "(-2)^n → pas de limite",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "-2"
+			},
+			"description": "(-2)^n : -∞ refusé",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "-7"
+			},
+			"description": "(-1/7)^n → 0",
+			"variationIndex": 8
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0.1"
+			},
+			"description": "0,1^n → 0",
+			"variationIndex": 9
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0.9"
+			},
+			"description": "0,9^n : 1 refusé",
+			"variationIndex": 9
+		}
+	]
+}
