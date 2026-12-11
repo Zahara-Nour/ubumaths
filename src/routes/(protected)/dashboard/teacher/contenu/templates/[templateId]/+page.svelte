@@ -17,7 +17,7 @@
 
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import type { PageData, ActionData } from './$types';
 	import { Button } from '#lib/components/ui/button/index.ts';

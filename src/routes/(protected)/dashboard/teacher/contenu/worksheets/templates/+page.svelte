@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { WORKSHEET_TYPE_LABELS } from '#lib/utils/worksheet-type-labels.ts';
 	import { lore } from '#lib/config/lore.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';

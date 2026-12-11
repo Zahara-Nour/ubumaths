@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
 	// Imports
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import type { SubmitFunction } from '$app/forms';
 	import type { TemplateReview, Verdict } from '#lib/questions/template-review.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';

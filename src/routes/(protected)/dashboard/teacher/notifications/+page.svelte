@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	import type { PageData } from './$types';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
-	import { enhance } from '$app/forms';
+	import { enhance, isConnexionPerdueResult } from '#lib/utils/enhance.ts';
+	import { CONNEXION_PERDUE_MESSAGE } from '#lib/utils/connexion-perdue.ts';
 	import { refreshAll } from '$app/navigation';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import UserAvatar from '#lib/components/UserAvatar.svelte';
@@ -233,6 +234,8 @@
 								if (result.type === 'success') {
 									toaster.success('Amitié supprimée');
 									await refreshAll();
+								} else if (isConnexionPerdueResult(result)) {
+									toaster.error(CONNEXION_PERDUE_MESSAGE);
 								} else {
 									toaster.error("Impossible de supprimer l'amitié");
 								}
