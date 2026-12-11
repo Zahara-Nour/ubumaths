@@ -59,9 +59,14 @@ function serviceUnavailable(event: RequestEvent): Response {
 	if (event.url.pathname.startsWith('/api/')) {
 		return json(
 			{ error: SERVICE_SLOW_MESSAGE, message: SERVICE_SLOW_MESSAGE },
-			{ status: 503, headers: { 'Retry-After': RETRY_AFTER_SECONDS } }
+			{
+				status: 503,
+				// Part avant securityHeadersHandle : jamais en cache (CDN compris)
+				headers: { 'Retry-After': RETRY_AFTER_SECONDS, 'Cache-Control': 'no-store' }
+			}
 		);
 	}
+	event.setHeaders({ 'Cache-Control': 'no-store' });
 	error(503, SERVICE_SLOW_MESSAGE);
 }
 
@@ -79,7 +84,8 @@ export const userProfileHandle: Handle = async ({ event, resolve }) => {
 		if (lookup.status === 'unavailable') {
 			// La base n'a pas répondu : on ne sait rien du profil, on ne déconnecte pas
 			logger.error('[userProfileHandle] Profile unavailable for user:', user.id, lookup.reason);
-			await logProfileIssue(
+			// Sans attendre : une écriture en base pendant une panne de la base l'aggraverait
+			void logProfileIssue(
 				event,
 				user.id,
 				`[profile_unavailable] Profile fetch failed: ${lookup.reason}`

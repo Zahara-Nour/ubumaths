@@ -2,13 +2,35 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11 (23 h 55), PR A commitée, pas encore de PR ouverte._
+_Mis à jour le 2026-12-12 (minuit), relectures de la PR A reçues, PR pas encore ouverte._
 
-- **État** : PR A (hook : 503 sans déconnexion + messages 401 du Grand Prix) commitée sur la branche (`1a26371c1e`) ; tests verts, preuve rouge faite, typecheck 0, `auth.md` à jour. Relecture `code-reviewer` + `security-auditor` (Opus) lancées dans la session précédente : **si leurs findings ne sont pas notés ci-dessous, les relancer** sur `git diff origin/main...HEAD`.
-- **Prochaine action** : traiter les findings → ouvrir la PR A → `pnpm pr:merger <n>`. Puis PR B (bouton « Signaler cette question », B1 question sautée, B2 compteur prof) en reproduisant B3 dans le navigateur.
+- **État** : PR A commitée et poussée sur la branche ; audit sécurité **sans bloquant** ; relecture du code **à corriger** (findings R1-R4 ci-dessous). Déjà faits : journal de `profile_unavailable` non attendu, `Cache-Control: no-store` sur le 503, docs `grand-prix.md` / `serveur.md` / `architecture-generale.md` à jour.
+- **Prochaine action** : corriger R1 (bloquant) et R2, puis R3-R4 ; tests ; ouvrir la PR A → `pnpm pr:merger <n>`. Ensuite PR B (bouton « Signaler », B1, B2, B3 à reproduire dans le navigateur).
 - **En attente de David** : rien.
-- **Pièges en cours** : B3 n'est PAS la correction serveur (rejouée, saine) : chercher le refus 409/400 ou l'envoi du tableau de signes par `QuestionCard collectOnly`. Rendu des messages 503/401 pas encore vu à l'écran.
+- **Pièges en cours** : R1 (cookies) ; B3 n'est PAS la correction serveur (rejouée, saine).
 - **Worktree / branche** : `../ubumaths-wt-grand-prix` · `fix/grand-prix-deconnexion`.
+
+## Relectures de la PR A (2026-12-11)
+
+- **R1 — BLOQUANT (code-reviewer)** : le 503 rendu sans `resolve()` (JSON) ou levé (`error(503)`)
+  **perd les `Set-Cookie`** posés par le `setAll` de `supabase.ts` si `getUser()` a rafraîchi le
+  jeton. Le navigateur garde l'ancien refresh token, déjà consommé → « Already Used » → session
+  révoquée. SvelteKit 3.2 n'ajoute les cookies qu'au `then` de `resolve` (`respond.js:513-521`).
+  Correction : faire passer le 503 par `resolve` (drapeau dans `locals`, réponse en aval) ou
+  recopier les `Set-Cookie` ; test avec un `setAll` appelé avant le délai.
+- **R2** : `requireAuth` (`src/lib/server/middleware/auth.ts:136-140`) rappelle `safeGetSession()`
+  (2e `getUser()`) et rend **401** si indisponible → l'élève lirait « déconnecté ». Lire
+  `locals.user` (déjà vérifié par le hook) ou 503 sur `unavailable`. Les ~100 autres appels
+  `safeGetSession` (pages : redirection sans `signOut`) → hors PR, à noter.
+- **R3** : hors `/api`, `error(503)` dans un handle rend la page statique par défaut (pas de
+  `src/error.html`) ; `__data.json` est correct. Créer `src/error.html` en français
+  (« Réessayer ») ou corriger le commentaire et `auth.md`.
+- **R4 (mineur)** : commentaires périmés `getUserProfile` (`src/routes/+layout.server.ts:15`,
+  `src/lib/server/auth.ts` `@param profile`) ; test « trop lente (API) » sans `resolved === false` ;
+  `isAuthServerUnavailable` : préférer les gardes d'auth-js (`isAuthRetryableFetchError`,
+  `isAuthApiError`) et instancier les vraies classes dans les tests (audit).
+- Audit sécurité : aucun accès gagné ; pendant une panne, 503 aussi sur `/auth/login` et
+  `/auth/logout` (disponibilité, pas sécurité).
 
 ## Diagnostic (2026-12-11, course `ad7417aa…`, 10 élèves)
 

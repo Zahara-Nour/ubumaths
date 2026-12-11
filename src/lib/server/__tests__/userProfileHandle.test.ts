@@ -47,6 +47,7 @@ function evenement(
 	const event = {
 		url: new URL(`http://localhost${chemin}`),
 		request: new Request(`http://localhost${chemin}`),
+		setHeaders: vi.fn(),
 		locals: {
 			supabase: client,
 			safeGetSession: () => Promise.resolve(session),

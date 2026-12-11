@@ -57,7 +57,8 @@ Ordre dans un fichier : Imports → Types → Constantes → Variables → Funct
 Supabase, pour fonctionner base gelée) → `supabaseHandle` (`src/lib/server/supabase.ts` :
 `locals.supabase`, `locals.safeGetSession` vérifié par `getUser()`) → `redirectHandle`
 (`src/lib/server/redirectHandle.ts` : anciennes adresses, dont `/login` et `/cas`) →
-`userProfileHandle` (`locals.user`, `locals.profile`) → `accountStatusHandle` (compte non
+`userProfileHandle` (`src/lib/server/userProfileHandle.ts` : `locals.user`, `locals.profile` ;
+base ou auth indisponible → 503 sans déconnexion) → `accountStatusHandle` (compte non
 approuvé : 403 sur API et écritures) → `passwordChangeHandle` (mot de passe provisoire à
 changer) → `studentPresenceHandle` (présence de l'élève, une fois par jour, pages seulement :
 retour après une pause fêté par le Palotin) → `adminElevationHandle` → `reservedAreasHandle` (`/dev`
