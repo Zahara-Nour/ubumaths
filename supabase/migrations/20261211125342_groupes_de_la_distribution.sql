@@ -29,6 +29,7 @@
 -- Tests : tests/integration/groupes-de-la-distribution.test.ts (preuve rouge sans la migration).
 --
 -- ROLLBACK:BEGIN
+-- drop trigger if exists class_members_supprime_garde_son_groupe on public.class_members;
 -- drop trigger if exists class_members_garde_son_groupe on public.class_members;
 -- drop trigger if exists worksheet_assignment_classes_sans_groupes on public.worksheet_assignment_classes;
 -- drop function if exists public.class_member_garde_son_groupe();
@@ -453,6 +454,9 @@ security definer
 set search_path = public, pg_temp
 as $$
 begin
+	-- Retiré de la classe (DELETE) : il ne relit plus rien, rien à noter. Et l'insertion échouerait
+	-- quand la suppression vient de son compte (clé vers `profiles` en cours d'effacement).
+	if tg_op = 'UPDATE' then
 	insert into worksheet_assignment_departure_groups
 		(assignment_id, student_id, class_id, worksheet_track_id, guidance_level)
 	select wa.id, old.student_id, old.class_id, g.worksheet_track_id, g.guidance_level
@@ -462,6 +466,7 @@ begin
 		on m.assignment_id = wa.id and m.student_id = old.student_id
 	left join worksheet_assignment_groups g on g.id = m.group_id
 	where wac.class_id = old.class_id;
+	end if;
 
 	-- Puis il sort de ses groupes de distribution : son réglage est noté, et une ligne restée
 	-- ferait refuser (WG004) le prochain enregistrement des groupes par le prof. Revenu dans la
@@ -486,6 +491,12 @@ create trigger class_members_garde_son_groupe
 		or old.student_id is distinct from new.student_id
 	)
 	execute function public.class_member_garde_son_groupe();
+
+-- Retiré de la classe par suppression de l'adhésion : il sort aussi de ses groupes de distribution
+-- (audit du 2026-12-11 : sinon le prochain enregistrement des groupes est refusé, WG004)
+create trigger class_members_supprime_garde_son_groupe
+	after delete on public.class_members
+	for each row execute function public.class_member_garde_son_groupe();
 
 -- ---------------------------------------------------------------------------
 -- 6. Ce que l'élève lit d'une distribution : son groupe

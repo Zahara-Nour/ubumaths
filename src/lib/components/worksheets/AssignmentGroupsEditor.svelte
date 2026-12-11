@@ -167,7 +167,7 @@
 				size="sm"
 				variant="outline"
 				onclick={() => void differentiate()}
-				disabled={disabled || loading}
+				disabled={disabled || loading || !rest.worksheet_track_id}
 			>
 				{#if loading}
 					<Loader2 class="mr-2 h-4 w-4 animate-spin" />
@@ -181,7 +181,11 @@
 		{/if}
 	</div>
 
-	{#if groups.length === 0}
+	{#if groups.length === 0 && !rest.worksheet_track_id}
+		<p class="text-xs text-destructive">
+			Déclinaisons de la fiche illisibles : rechargez la page pour différencier par groupes.
+		</p>
+	{:else if groups.length === 0}
 		<p class="text-xs text-muted-foreground">
 			Tous les élèves reçoivent le réglage ci-dessus. « Différencier par groupes » recopie les
 			groupes de la classe ; vous les ajustez ensuite pour cette distribution seulement.

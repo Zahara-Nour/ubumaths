@@ -500,6 +500,25 @@ describe('le professeur fixe les groupes de sa distribution', () => {
 		expect(await groupesEnBase(d.affectation)).toEqual([]);
 	});
 
+	it('un élève retiré de la classe (adhésion supprimée) sort du groupe ; le prof réenregistre', async () => {
+		const d = await decor();
+		const retire = await TestData.profile().withRole('student').create();
+		await sql(
+			`insert into public.class_members (class_id, student_id, joined_at)
+			 values ($1, $2, now() - interval '1 day')`,
+			[classeId, retire.id]
+		);
+		expect(
+			await fixerGroupes(prof, d.affectation, [soutienAvec(d, comptes.lea, retire)])
+		).toBeNull();
+		await sql('delete from public.class_members where class_id = $1 and student_id = $2', [
+			classeId,
+			retire.id
+		]);
+		expect(await groupesEnBase(d.affectation)).toEqual([`Soutien:${comptes.lea.id}`]);
+		expect(await fixerGroupes(prof, d.affectation, [soutienAvec(d, comptes.lea)])).toBeNull();
+	});
+
 	it('une déclinaison utilisée par un groupe ne se supprime pas', async () => {
 		const d = await decor();
 		expect(await fixerGroupes(prof, d.affectation, [soutienAvec(d)])).toBeNull();
@@ -783,7 +802,8 @@ describe('route PUT des groupes : confirmation si des élèves qui ont commencé
 	async function put(
 		affectation: string,
 		groups: GroupeDonne[],
-		confirm?: boolean
+		confirm?: boolean,
+		extra: { dry_run?: boolean; rest_track_id?: string } = {}
 	): Promise<{ status: number; body: Record<string, unknown> }> {
 		const user = { id: profId } as User;
 		const locals = {
@@ -798,7 +818,7 @@ describe('route PUT des groupes : confirmation si des élèves qui ont commencé
 				params: { assignmentId: affectation },
 				request: new Request('http://localhost/', {
 					method: 'PUT',
-					body: JSON.stringify({ groups, confirm })
+					body: JSON.stringify({ groups, confirm, ...extra })
 				})
 			} as never);
 			return { status: response.status, body: (await response.json()) as Record<string, unknown> };
@@ -837,6 +857,57 @@ describe('route PUT des groupes : confirmation si des élèves qui ont commencé
 		expect(await groupesEnBase(d.affectation)).toEqual([
 			`Soutien:${tri([comptes.zoe.id, comptes.tom.id]).join(',')}`
 		]);
+	});
+
+	it('vérification seule (dry_run) : la même réponse, rien n’est écrit', async () => {
+		const d = await decor();
+		await leaRevenue();
+		await sql(
+			`insert into public.student_exercise_mastery (student_id, exercise_id, status) values ($1, $2, 'mastered')
+			 on conflict do nothing`,
+			[comptes.tom.id, exo.id]
+		);
+		const verif = await put(d.affectation, [soutienAvec(d, comptes.tom)], false, { dry_run: true });
+		expect(verif.status).toBe(409);
+		expect(verif.body.startedCount).toBe(1);
+		const sansRisque = await put(d.affectation, [soutienAvec(d, comptes.zoe)], false, {
+			dry_run: true
+		});
+		expect(sansRisque.status).toBe(200);
+		expect(await groupesEnBase(d.affectation)).toEqual([]);
+	});
+
+	it('« pas travaillé » ne compte pas comme commencé', async () => {
+		const d = await decor();
+		await leaRevenue();
+		await sql(
+			`insert into public.student_exercise_mastery (student_id, exercise_id, status) values ($1, $2, 'not_worked')
+			 on conflict (student_id, exercise_id) do update set status = 'not_worked'`,
+			[comptes.tom.id, exo.id]
+		);
+		expect((await put(d.affectation, [soutienAvec(d, comptes.tom)])).status).toBe(200);
+	});
+
+	it('le reste change de déclinaison dans le même enregistrement : pas de confirmation à tort', async () => {
+		const d = await decor();
+		await leaRevenue();
+		await sql(
+			`insert into public.student_exercise_mastery (student_id, exercise_id, status) values ($1, $2, 'mastered')
+			 on conflict (student_id, exercise_id) do update set status = 'mastered'`,
+			[comptes.tom.id, exo.id]
+		);
+		// Le reste passe à Soutien ; Tom, qui a commencé, reste sur la principale par un groupe
+		const tomPrincipale: GroupeDonne = {
+			name: 'Principale',
+			worksheet_track_id: d.principale,
+			guidance_level: 'guided',
+			student_ids: [comptes.tom.id]
+		};
+		const r = await put(d.affectation, [tomPrincipale], false, {
+			dry_run: true,
+			rest_track_id: d.soutien
+		});
+		expect(r.status).toBe(200);
 	});
 
 	it('un élève d’une autre classe : 400, message lisible', async () => {

@@ -5,7 +5,9 @@
  * GET : les groupes de la distribution (nom, déclinaison, guidage, élèves).
  * PUT : les remplace tous, d'un geste. Corps `{ groups, confirm? }` ; liste vide = la distribution
  *       ne différencie plus. Des élèves qui ont commencé changent de déclinaison et `confirm` est
- *       absent : 409 `{ startedCount, message }`, rien n'est écrit (Q4).
+ *       absent : 409 `{ startedCount, message }`, rien n'est écrit (Q4). `dry_run` : la même
+ *       vérification, sans rien écrire (le formulaire vérifie AVANT d'enregistrer le reste) ;
+ *       `rest_track_id` : déclinaison du reste de la classe après cet enregistrement.
  *
  * Professeur créateur de la distribution ou admin seulement : un élève ne lit jamais un groupe.
  */
@@ -69,7 +71,9 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	let result;
 	try {
 		result = await writeAssignmentGroups(locals.supabase, assignment, parsed.data.groups, {
-			confirm: parsed.data.confirm
+			confirm: parsed.data.confirm,
+			dryRun: parsed.data.dry_run,
+			restTrackAfter: parsed.data.rest_track_id
 		});
 	} catch (cause) {
 		logger.error('Groupes non écrits :', cause);

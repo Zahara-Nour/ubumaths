@@ -275,11 +275,14 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   cette distribution seulement : nom, déclinaison, guidage, élèves (un élève coché dans un autre
   groupe en change), ajout, suppression, « Ne plus différencier ». Plusieurs classes cochées : pas de
   groupes ; une autre classe choisie en modification : groupes vidés. Création : `groups` dans le
-  `POST` (une seule classe, sinon 400). Modification : `PATCH`, puis
-  `PUT /api/worksheets/assignments/[assignmentId]/groups` (`{ groups, confirm }`, `GET` pour relire) ;
-  des élèves qui ont commencé (auto-évaluation sur un exercice de la version) et changent de
-  déclinaison → 409 « N élèves ont commencé ; les exercices absents de leur nouvelle fiche
-  disparaîtront pour eux », fenêtre de confirmation, puis `confirm: true` (Q4). Serveur :
+  `POST` (une seule classe, sinon 400). Modification, si les groupes ont changé : d'abord
+  `PUT /api/worksheets/assignments/[assignmentId]/groups` en `dry_run` (vérifie, n'écrit rien ;
+  `rest_track_id` = déclinaison du reste après l'enregistrement ; `GET` pour relire), puis `PATCH`,
+  puis le `PUT` réel. Des élèves qui ont commencé (auto-évaluation autre que « pas travaillé » sur
+  un exercice de la version) et changent de déclinaison → 409 « N élèves ont commencé ; les
+  exercices absents de leur nouvelle fiche disparaîtront pour eux », fenêtre de confirmation :
+  « Renoncer » n'écrit rien, « Changer les groupes » enregistre tout (Q4). Groupes illisibles :
+  le reste s'enregistre sans y toucher, bouton « Réessayer ». Serveur :
   `src/lib/server/worksheets/assignment-groups.ts`. L'élève lit la déclinaison et le guidage de son
   groupe par sa vue (`student-assignment-view.ts`) ; les routes élève (copie, signalement) ne lisent
   plus `worksheet_assignments.guidance_level`. Règles et accès :

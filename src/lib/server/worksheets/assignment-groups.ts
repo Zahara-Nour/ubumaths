@@ -114,10 +114,16 @@ export const assignmentGroupsSchema = z
 		return new Set(ids).size === ids.length;
 	}, 'Un élève est dans deux groupes.');
 
-/** Corps du PUT : les groupes, et la confirmation quand des élèves ont commencé */
+/**
+ * Corps du PUT : les groupes, et la confirmation quand des élèves ont commencé. `dry_run` : vérifier
+ * seulement (rien n'est écrit), avant d'enregistrer le reste du formulaire ; `rest_track_id` : la
+ * déclinaison du reste de la classe APRÈS l'enregistrement, si le formulaire la change aussi.
+ */
 export const putAssignmentGroupsSchema = z.object({
 	groups: assignmentGroupsSchema,
-	confirm: z.boolean().optional().default(false)
+	confirm: z.boolean().optional().default(false),
+	dry_run: z.boolean().optional().default(false),
+	rest_track_id: z.string().uuid('UUID invalide').optional()
 });
 
 // ============================================================================
@@ -165,27 +171,29 @@ export async function readAssignmentGroups(
 
 /**
  * Les élèves dont la déclinaison change quand les groupes `before` deviennent `after` : un élève
- * absent des deux listes reste dans le reste de la classe (déclinaison de la distribution).
- * Le guidage ne compte pas : il ne retire aucun exercice.
+ * sans groupe lit la déclinaison du reste de la classe (`restBefore`, puis `restAfter` si le même
+ * enregistrement la change). Le guidage ne compte pas : il ne retire aucun exercice. Un élève du
+ * reste dans les deux états change avec la déclinaison du reste : c'est la confirmation de
+ * déclinaison du formulaire qui le couvre, pas celle-ci.
  */
 export function studentsChangingTrack(
 	before: readonly AssignmentGroup[],
 	after: readonly AssignmentGroup[],
-	restTrackId: string
+	restBefore: string,
+	restAfter: string = restBefore
 ): string[] {
 	const trackOf = (groups: readonly AssignmentGroup[]): Map<string, string> =>
 		new Map(groups.flatMap((g) => g.student_ids.map((id) => [id, g.worksheet_track_id])));
 	const old = trackOf(before);
 	const next = trackOf(after);
 	const concerned = new Set([...old.keys(), ...next.keys()]);
-	return [...concerned].filter(
-		(id) => (old.get(id) ?? restTrackId) !== (next.get(id) ?? restTrackId)
-	);
+	return [...concerned].filter((id) => (old.get(id) ?? restBefore) !== (next.get(id) ?? restAfter));
 }
 
 /**
- * Parmi ces élèves, ceux qui ont commencé la fiche : une auto-évaluation sur un exercice de la
- * version distribuée. Lecture en échec : exception (mieux vaut un 500 qu'un changement sans
+ * Parmi ces élèves, ceux qui ont commencé la fiche : une auto-évaluation (autre que « pas
+ * travaillé ») sur un exercice de la version distribuée. Approché : un même exercice évalué dans
+ * une autre fiche compte aussi (une confirmation de trop, jamais une de moins). Lecture en échec : exception (mieux vaut un 500 qu'un changement sans
  * confirmation).
  */
 async function countStarted(
@@ -205,25 +213,32 @@ async function countStarted(
 		.from('student_exercise_mastery')
 		.select('student_id')
 		.in('student_id', [...studentIds])
-		.in('exercise_id', exerciseIds);
+		.in('exercise_id', exerciseIds)
+		.neq('status', 'not_worked');
 	if (masteryError) throw new Error(`Travail des élèves illisible : ${masteryError.message}`);
 	return new Set((mastery ?? []).map((m) => m.student_id)).size;
 }
 
 /**
  * Remplace les groupes de la distribution (tout ou rien). Sans `confirm`, refuse en 409 si des
- * élèves qui ont commencé changent de déclinaison (Q4). `assignment` : la distribution déjà lue
- * et autorisée par l'appelant.
+ * élèves qui ont commencé changent de déclinaison (Q4). `dryRun` : vérifie seulement, n'écrit rien.
+ * `restTrackAfter` : déclinaison du reste de la classe après l'enregistrement en cours.
+ * `assignment` : la distribution déjà lue et autorisée par l'appelant.
  */
 export async function writeAssignmentGroups(
 	supabase: Sb,
 	assignment: { id: string; worksheet_version_id: string; worksheet_track_id: string },
 	groups: readonly AssignmentGroup[],
-	options: { confirm: boolean }
+	options: { confirm: boolean; dryRun?: boolean; restTrackAfter?: string }
 ): Promise<AssignmentGroupsWriteResult> {
 	if (!options.confirm) {
 		const before = await readAssignmentGroups(supabase, assignment.id);
-		const changing = studentsChangingTrack(before, groups, assignment.worksheet_track_id);
+		const changing = studentsChangingTrack(
+			before,
+			groups,
+			assignment.worksheet_track_id,
+			options.restTrackAfter ?? assignment.worksheet_track_id
+		);
 		const started = await countStarted(supabase, assignment.worksheet_version_id, changing);
 		if (started > 0) {
 			return {
@@ -234,6 +249,8 @@ export async function writeAssignmentGroups(
 			};
 		}
 	}
+
+	if (options.dryRun) return { ok: true };
 
 	const { error } = await supabase.rpc('set_worksheet_assignment_groups', {
 		p_assignment_id: assignment.id,

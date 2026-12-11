@@ -30,6 +30,14 @@ describe('groupes d’une distribution (serveur)', () => {
 		);
 	});
 
+	it('le reste change de déclinaison dans le même enregistrement', () => {
+		const apres = [groupe('P', 'principale', ['tom'])];
+		// Tom (reste, principale) passe dans un groupe principale pendant que le reste passe en soutien
+		expect(studentsChangingTrack([], apres, 'principale', 'soutien')).toEqual([]);
+		// Zoé reste dans le reste : elle suit le reste, pas cette confirmation
+		expect(studentsChangingTrack([], [], 'principale', 'soutien')).toEqual([]);
+	});
+
 	it('message de confirmation (Q4)', () => {
 		expect(startedMessage(1)).toBe(
 			'1 élève a commencé ; les exercices absents de leur nouvelle fiche disparaîtront pour eux.'

@@ -206,6 +206,7 @@
 	let groups = $state<GroupDraft[]>([]);
 	let initialGroups = $state<GroupPayload[]>([]);
 	let groupsLoaded = $state(!initialAssignment);
+	let groupsLoadFailed = $state(false);
 	let confirmGroupsOpen = $state(false);
 	let confirmGroupsMessage = $state('');
 
@@ -256,7 +257,7 @@
 
 	// Validation : une classe au moins, ou un élève au moins, selon le mode ; des groupes valides
 	let isValid = $derived(
-		(targetClassIds.length > 0 || targetStudentIds.length > 0) && !groupsError && groupsLoaded
+		(targetClassIds.length > 0 || targetStudentIds.length > 0) && !groupsError
 	);
 
 	// ============================================================================
@@ -279,6 +280,7 @@
 	});
 
 	async function loadAssignmentGroups(assignmentId: string): Promise<void> {
+		groupsLoadFailed = false;
 		try {
 			const response = await fetch(`/api/worksheets/assignments/${assignmentId}/groups`);
 			const body = (await response.json().catch(() => ({}))) as {
@@ -290,7 +292,9 @@
 			groups = draftsFromPayload(initialGroups);
 			groupsLoaded = true;
 		} catch (err) {
-			// Sans les groupes, enregistrer les effacerait : le formulaire reste bloqué
+			// Sans les groupes, l'éditeur reste caché : le reste s'enregistre sans y toucher
+			// (les groupes ne s'écrivent que s'ils ont changé)
+			groupsLoadFailed = true;
 			console.error('Groupes de la distribution illisibles :', err);
 			toaster.error('Impossible de lire les groupes de cette distribution');
 		}
@@ -300,6 +304,14 @@
 	function changeEditClass(classId: string): void {
 		if (classId !== editClassId) groups = [];
 		editClassId = classId;
+	}
+
+	/** Création : une autre classe (ou plusieurs) vide les groupes recopiés */
+	function changeSelectedClasses(classIds: string[]): void {
+		const before = selectedClassIds.length === 1 ? selectedClassIds[0] : null;
+		const after = classIds.length === 1 ? classIds[0] : null;
+		if (before !== after) groups = [];
+		selectedClassIds = classIds;
 	}
 
 	async function loadClassStudents(classId: string): Promise<void> {
@@ -328,16 +340,22 @@
 		void handleSubmit();
 	}
 
-	async function handleSubmit(): Promise<void> {
+	/**
+	 * Enregistre. Modification : les groupes sont VÉRIFIÉS d'abord, avant toute écriture (des élèves
+	 * qui ont commencé changent de fiche, Q4) ; une confirmation demandée ouvre la fenêtre et rien
+	 * n'est écrit. Puis le reste du formulaire, puis les groupes s'ils ont changé.
+	 */
+	async function handleSubmit(groupsConfirmed = false): Promise<void> {
 		if (!isValid || isSubmitting) return;
 
 		isSubmitting = true;
 
 		try {
 			if (isEditMode && assignment) {
+				const groupsDirty = groupsLoaded && groupsChanged(initialGroups, activeGroups);
+				if (groupsDirty && !groupsConfirmed && !(await checkGroups(assignment.id))) return;
 				await updateAssignment();
-				// Les groupes ensuite : une confirmation peut être demandée (élèves qui ont commencé)
-				if (!(await saveGroups(assignment.id, false))) return;
+				if (groupsDirty) await putGroups(assignment.id, { confirm: true });
 				toaster.success('Assignation mise a jour');
 			} else {
 				const count = await createAssignment();
@@ -352,47 +370,41 @@
 		}
 	}
 
-	/**
-	 * Enregistre les groupes s'ils ont changé ; rend `false` si une confirmation est demandée (des
-	 * élèves qui ont commencé changent de fiche, Q4) : la fenêtre s'ouvre.
-	 */
-	async function saveGroups(assignmentId: string, confirm: boolean): Promise<boolean> {
-		if (!groupsChanged(initialGroups, activeGroups)) return true;
+	/** Envoie les groupes ; rend la réponse (409 compris) */
+	async function putGroups(
+		assignmentId: string,
+		options: { confirm: boolean; dryRun?: boolean }
+	): Promise<{ status: number; message?: string; startedCount?: number }> {
 		const response = await fetch(`/api/worksheets/assignments/${assignmentId}/groups`, {
 			method: 'PUT',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ groups: groupsPayload(activeGroups), confirm })
+			body: JSON.stringify({
+				groups: groupsPayload(activeGroups),
+				confirm: options.confirm,
+				dry_run: options.dryRun ?? false,
+				// La déclinaison du reste de la classe après cet enregistrement
+				...(restSetting.worksheet_track_id ? { rest_track_id: restSetting.worksheet_track_id } : {})
+			})
 		});
 		const data = (await response.json().catch(() => ({}))) as {
 			message?: string;
 			startedCount?: number;
 		};
-		if (response.status === 409 && typeof data.startedCount === 'number') {
-			confirmGroupsMessage = data.message ?? '';
+		if (!response.ok && response.status !== 409) {
+			throw new Error(data.message || "Erreur lors de l'enregistrement des groupes");
+		}
+		return { status: response.status, ...data };
+	}
+
+	/** Vérifie les groupes sans rien écrire ; `false` : confirmation demandée, la fenêtre s'ouvre */
+	async function checkGroups(assignmentId: string): Promise<boolean> {
+		const check = await putGroups(assignmentId, { confirm: false, dryRun: true });
+		if (check.status === 409 && typeof check.startedCount === 'number') {
+			confirmGroupsMessage = check.message ?? '';
 			confirmGroupsOpen = true;
 			return false;
 		}
-		if (!response.ok) {
-			throw new Error(data.message || "Erreur lors de l'enregistrement des groupes");
-		}
-		initialGroups = groupsPayload(activeGroups);
 		return true;
-	}
-
-	/** Confirmation donnée : les groupes s'enregistrent malgré les élèves qui ont commencé */
-	async function confirmGroups(): Promise<void> {
-		if (!assignment || isSubmitting) return;
-		isSubmitting = true;
-		try {
-			await saveGroups(assignment.id, true);
-			toaster.success('Assignation mise a jour');
-			onSuccess?.();
-		} catch (err) {
-			console.error('Error saving groups:', err);
-			toaster.error(err instanceof Error ? err.message : "Erreur lors de l'enregistrement");
-		} finally {
-			isSubmitting = false;
-		}
 	}
 
 	/** « Distribution créée », ou « 3 distributions créées (4eA, 4eB, 4eC) » */
@@ -537,7 +549,8 @@
 					{:else}
 						<MySelect
 							type="multiple"
-							bind:value={selectedClassIds}
+							value={selectedClassIds}
+							onValueChange={changeSelectedClasses}
 							items={classItems}
 							placeholder="Selectionnez un ou plusieurs {lore.entities.class}s"
 						/>
@@ -636,6 +649,18 @@
 				{#if groupsError}
 					<p class="text-sm text-destructive">{groupsError}</p>
 				{/if}
+			{:else if groupClassId && groupsLoadFailed && assignment}
+				<p class="text-sm text-destructive">
+					Groupes de cette distribution illisibles : le reste s’enregistre sans les changer.
+					<Button
+						type="button"
+						variant="link"
+						size="sm"
+						onclick={() => assignment && void loadAssignmentGroups(assignment.id)}
+					>
+						Réessayer
+					</Button>
+				</p>
 			{:else if target === 'class' && targetClassIds.length > 1}
 				<p class="text-xs text-muted-foreground">
 					Pour différencier par groupes, ouvrez ensuite la distribution d’une classe.
@@ -769,7 +794,7 @@
 	description={confirmGroupsMessage}
 	confirmLabel="Changer les groupes"
 	variant="default"
-	onConfirm={() => void confirmGroups()}
+	onConfirm={() => void handleSubmit(true)}
 />
 
 <ConfirmDialog
