@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, PR 4 prête à pousser (branche `feat/groupes-eleves-progression`)._
+_Mis à jour le 2026-12-11, après #3873._
 
-- **État** : PR 1 à 3 mergées, leurs migrations en prod (`20261211125342` vérifiée le 2026-12-11). PR 4 (avancement, aperçu, impression, corrigé par groupe) codée, vue à l'écran ; § 9. Code pas déployé (`deploy:prod` = David).
-- **Prochaine action** : push, PR, CI, merge (`pnpm pr:merger`). Revues faites et corrigées (§ 9). Puis clore le chantier (versement, journal archivé), sauf si David veut la grille élève × exercice. Puis clore le chantier (versement dans `docs/systeme/`, journal archivé), sauf si David veut la grille élève × exercice.
+- **État** : PR 1 (#3858), 2 (#3861), 3 (#3867), 4 (#3873) mergées ; migrations en prod ; PR 4 sans migration. Code pas déployé (`deploy:prod` = David).
+- **Prochaine action** : selon la réponse de David à la question ci-dessous : grille élève × exercice (PR à part, nouveau worktree), sinon clore le chantier (versement dans `docs/systeme/` déjà fait pour la PR 4 ; journal à archiver).
 - **En attente de David** : Q5 de la phase 0 (« colonnes = exercices, cases grisées ») : la page « Avancement » n'a pas de colonnes par exercice ; faut-il une grille élève × exercice ? (§ 9)
-- **Pièges en cours** : nom de groupe jamais visible d'un élève ; pile de test : migration modifiée = `pnpm db:test:reset` ; déclencheur sur une table effacée en cascade depuis `profiles`/`classes` → DEFINER ; toute migration qui vise `worksheet_tracks` doit être annulée d'abord dans les tests de reprise des versions de fiche ; seed riche : classer toute table neuve ; base de DEV locale : distribution « Essai titre » retouchée pour les essais (exclusion posée hors garde, groupe « Besoin d'aide » en autonome).
-- **Worktree / branche** : `ubumaths-wt-groupes-eleves-progression` · `feat/groupes-eleves-progression`.
+- **Pièges en cours** : nom de groupe jamais visible d'un élève (mais présent dans le nom des PDF du prof, Q9) ; base de DEV locale : distribution « Essai titre » retouchée pour les essais (exclusion posée hors garde, groupe « Besoin d'aide » en autonome).
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
