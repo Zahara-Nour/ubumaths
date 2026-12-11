@@ -103,6 +103,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
 - `src/lib/server/worksheets/correction-release.ts` — Libération de la correction : `canAccessCorrections`, `releaseCorrections`, `revokeCorrections`, `updateCorrectionSettings`, `getCorrectionReleaseStatus`.
 - `src/lib/server/worksheets/correction-visibility.ts` — `isCorrectionVisible`, `getCorrectionVisibilityMap`, `getCorrectionContext` (cascade, voir plus bas). Ne vérifie **pas** l'autorisation : à l'appelant.
 - `src/lib/server/worksheets/display-number.ts` — `fetchCopyNumbering` : le numéro d'un exercice dans la copie de chaque élève (ordre mélangé compris, `copyDisplayNumbers`), pour les signalements ; `resolveExercisesAtDisplayNumbers` (`[[worksheet:…#3]]`).
+- `src/lib/server/worksheets/assignment-target.ts` — **Ce que vise une distribution** (ADR 0054, points 4-5) : une classe **ou** des élèves choisis. `targetError` (validation précoce du PATCH), `isClassOrStudentsViolation` / `isOneClassViolation` (codes de la base `DG001` et index unique `worksheet_assignment_classes_une_classe`) et leurs messages. Lus par le POST et le PATCH des affectations et les deux routes d'ajout d'élèves (`…/students`, 400 sur une distribution à une classe).
 - `src/lib/server/worksheets/assignment-recipients.ts` — `isStudentOfAssignment` : l'élève est-il destinataire (nommé ou membre actif d'une classe visée) ? Aperçu « vue élève » et corrigé d'après la copie d'un élève.
 - `src/lib/server/worksheets/worksheet-classification.ts` — Catégorie, notions, titre (ADR 0041), client de l'appelant : `loadWorksheetClassifications` (notions nommées, ordre d'impression, sous la RLS de la fiche) ; `prepareClassification` (nœud = notion ou sous-notion, sans doublon, titre composé relu des noms en base ; refus = message 400, rien d'écrit) ; `applyClassification` (fonction SQL `save_worksheet_classification`, droits de l'appelant : notions retirées, PUIS fiche mise à jour, PUIS notions écrites, en UNE transaction — une coupure ne laisse plus une fiche sans ses notions, L86 ; chaque écriture vérifiée en base, un refus annule tout ; rend la fiche enregistrée).
 - `src/lib/server/worksheets/citations.ts` — `fetchWorksheetCitations` : où la fiche est citée (cahier de texte, chapitres).
@@ -255,6 +256,17 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   `worksheet_assignments.class_id` n'existe plus (« voie 1 » soldée,
   [journal](../archive/wip/voie1-affectations-fiches-progress.md)). Détails :
   [base-de-donnees.md](base-de-donnees.md) § Fiches.
+- **Une classe ou des élèves choisis** ([ADR 0054](../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md),
+  points 4-5) : une distribution vise une classe **ou** des élèves choisis, jamais les deux (la base
+  le refuse, `20261211111719`). Le formulaire (`WorksheetAssignmentForm`, deux modes « À un
+  Bataillon » / « À des élèves choisis ») coche plusieurs classes ; `POST
+/api/worksheets/[id]/assignments` crée alors **une distribution par classe**, mêmes réglages,
+  toutes en brouillon puis activées ensemble (un échec supprime les brouillons : la policy DELETE
+  n'en laisse pas supprimer d'autres) ; réponse `assignments` (toutes) et `assignment` (la
+  première). Le PATCH accepte une classe au plus et retire avant d'ajouter : passer d'une classe à
+  des élèves choisis, ou l'inverse, est permis. Tests :
+  `tests/integration/distribution-une-classe.test.ts`, `distribution-une-classe-api.test.ts`.
+  _Vérifié le 2026-12-11._
 - **Correction visible** si, dans l'ordre : interrupteur global `show_corrections` de l'affectation,
   puis le moment (`correction_release_mode` : `manual`, `immediate`, `scheduled` ; `after_due` est
   déprécié et se comporte comme `manual` ; une affectation en brouillon ou annulée ne montre rien),

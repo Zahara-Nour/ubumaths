@@ -21,6 +21,10 @@ import {
 } from '#lib/server/validation/worksheets.ts';
 import { validateJsonResponse } from '#lib/server/validation/response-utils.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	CLASS_ASSIGNMENT_STUDENTS_MESSAGE,
+	isClassOrStudentsViolation
+} from '#lib/server/worksheets/assignment-target.ts';
 
 const logger = createServerLogger(
 	'api/worksheets/[id]/assignments/[assignmentId]/students/+server'
@@ -219,6 +223,10 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		.upsert(insertData, { onConflict: 'assignment_id,student_id', ignoreDuplicates: true })
 		.select('id');
 
+	// Une distribution qui vise une classe n'a pas d'élèves choisis (ADR 0054)
+	if (isClassOrStudentsViolation(insertError)) {
+		throw error(400, CLASS_ASSIGNMENT_STUDENTS_MESSAGE);
+	}
 	if (insertError) {
 		logger.error('Failed to add students to assignment:', insertError);
 		throw error(500, 'Impossible d’ajouter les élèves');

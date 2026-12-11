@@ -6,19 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3856._
+_Mis à jour le 2026-12-11, après #3857._
 
-- **État** : lots 0a (#3855) et 0b (#3856) mergés et joués en prod : **122 points sur 179** couverts (relu en
-  prod : 7 points déplacés, 4 modèles retagués). 208 et 269 ont perdu leur seul modèle (S5, I3) : modèles neufs.
-- **Prochaine action** : lot 0c, contenu corrigé en place par migration générée (§ 7 de la démarche :
-  `migration-contenu.ts`) : S1, S2, S3, S6, F2, P1, écarts d'affichage du § 2, scission de 50feeefd (F1). Puis
-  les modèles neufs (§ 5 ; 208, 269, 338 compris).
+- **État** : lots 0a (#3855) et 0b (#3856) en prod, **122 / 179 points**. Lot 0c (contenu corrigé en place, 7
+  modèles, § 8) : `20261211110424_questions_tcomp_0c_contenu_contenu.sql` mergé (#3857), `db:migrate` joué et relu en prod le 2026-12-11.
+- **Prochaine action** : les modèles neufs (§ 5), un thème par lot, avec en plus : 208, 269, 338 ; 218 en Python (S6) ; σ de Bernoulli
+  pour 359 (P1, retirer 359 de 1043c29e par migration à la main) ; scission de 50feeefd en trois modèles 228 / 342 /
+  343 (F1, lot « ln et dérivées »).
 - **En attente de David** : rien.
-- **Pièges en cours** : une variation ne se retire pas d'un modèle publié : on la corrige en place. Un modèle qui
-  change de nœud perd les tags d'autres programmes posés ailleurs : relever TOUS ses tags (Q8). Une migration
-  qui déplace des points casse les anciens tests de migration : `later-migrations.ts` (LATER) + fixture
-  `seed-*-points.json` dans la même PR (vécu sur #3856, CI rouge au premier passage).
-- **Worktree / branche** : aucun (celui du lot 0b retiré par `pr:merger`).
+- **Pièges en cours** : corriger en place un modèle partagé change aussi la Tle spé / 1re spé : vérifier ses niveaux
+  (§ 8). Une variation ne se retire pas d'un publié. Un modèle qui change de nœud perd ses tags d'autres programmes
+  (Q8). Déplacer des points casse les anciens tests de migration (`later-migrations.ts` + fixture `seed-*-points.json`).
+- **Worktree / branche** : aucun (celui du lot 0c retiré par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -169,3 +168,78 @@ d'origine et sans tag, 4 modèles publiés aux niveaux et tags exacts du relevé
 Mergé (#3856) après un premier passage rouge de la CI (anciens tests de migration : `seed-curriculum-points-tcomp`,
 `questions-tspe-lot2`, ceux de `later-migrations.ts`), corrigé dans la PR. `db:migrate` joué le 2026-12-11 (seule
 migration en attente), relu en prod : 122 / 179 points couverts.
+
+## 8. Lot 0c : contenu corrigé en place (2026-12-11)
+
+Worktree `ubumaths-wt-questions-tcomp-0c`, branche `feat/questions-tcomp-lot0c`. Dossier
+`scripts/questions/tcomp-0c-contenu/` : modèles exportés de la prod, corrigés par `corriger.py` (rejouable sur un
+export neuf ; chaque correction vérifie l'état de départ). ⚠️ Les rapports `verif-*.md` numérotent les variations
+**à partir de 1**, les fichiers à partir de 0.
+
+Corrigés, specs vertes, rendu relu au tirage (`question:specs --apercu 80`) :
+
+- **F2** d3301f2d v3 `e^{ax} = b` (x = ln b / a), v4 `(eˣ)^u = e^v` ; 14036c68 v3 `e^{ax} <|⩾ b`, v4 `e^{−ax} <|⩾ b`
+  (sens qui change). Les deux modèles gardent leurs niveaux (T_SPE, T_COMP).
+- **S2** 9f14d672 v3 : a ∈ {2, 3, 4, 5} (spec a = −3 remplacée par a = 3).
+- **S3** 98ba277c v3 : encadrement `L − a·0,5ⁿ ⩽ uₙ ⩽ L + b/n`, plus de forme indéterminée à lever.
+- **Affichage** : 04ec9518 v4 `−x + 3` ; 560effd0 v1 `1 − e^{?}` et v0 (corrigé) `e^{2x+x}` ; b52c53d8 v2 `\ln` ;
+  d3301f2d v5 `ln(4x + 0)` (b, d ≠ 0) et `1x = −9` du corrigé.
+
+**Décisions (David, 2026-12-11, « je te suis »)** : ces modèles servent aussi la Tle spé ou la 1re spé, où le
+contenu visé est au programme ; on n'y touche pas.
+
+- **S1** : 849aabbc (1_SPE seul, jamais rattaché ; 203 déjà couvert) reste tel quel.
+- **S6** : 96b59ee9 et b7fd4743 (T_SPE seul, factorielles au programme) restent tels quels ; modèle Python neuf pour
+  218 dans le lot « suites et limites ».
+- **P1** : 1043c29e (« variance », titre non modifiable par migration) reste tel quel ; modèle neuf « Loi de
+  Bernoulli : écart type » pour 359, et 359 retiré de 1043c29e (migration à la main) quand il sera publié.
+- **F1** : 50feeefd reste tel quel ; trois modèles neufs (228, 342, 343) dans le lot « ln et dérivées ».
+
+Migration générée `20261211110424_questions_tcomp_0c_contenu_contenu.sql` (7 modèles, 11 variations corrigées, aucun
+refus) et sa fixture ; `migrations-contenu-publie` vert (695). Question d'accès : aucune (modèles déjà publiés, mêmes
+niveaux et tags).
+
+Mergé (#3857), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 7 modèles
+publiés, aux mêmes niveaux, portent le contenu corrigé, plus aucune trace de l'ancien.
+
+## 9. Lot 1 « suites » : phase 0 (2026-12-11)
+
+Relevé prod (lecture seule) : **57 points** T_COMP sans modèle publié. Le thème « suites et limites » en compte 15,
+coupé en deux lots : **lot 1 « suites »** (206, 207, 208, 211, 215, 217, 218, 332), puis **lot 2 « limites de
+fonctions »** (221, 334-338, 378). Bornes : `tcomp.json` (206 q ⩾ 0 ; 207 0 ⩽ q < 1 ; 208 a ⩾ 0 pour la limite ;
+215, 217, 218 sans borne propre ; 332 admis, sans démonstration).
+
+| #   | Point | Sous-notion (nœud)                             | Modèle                                                    | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                       |
+| --- | ----- | ---------------------------------------------- | --------------------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1  | 206   | Limites de suites › suites géométriques        | Cours : limite de qⁿ, raison positive                     | 1    | q > 1 (1,2 ; 1,5 ; 2 ; 3) → +∞ ; 0 < q < 1 (0,3 ; 0,5 ; 0,8 ; 0,95) → 0 ; q = 1 → 1 (case) ; « pour quels q ⩾ 0 qⁿ → 0 ? » (choix : 0 ⩽ q < 1, q > 1, q = 1, q ⩽ 1)                                                                                 |
+| M2  | 207   | Limites de suites › suites géométriques        | Cours : limite de 1 + q + … + qⁿ, 0 ⩽ q < 1               | 2    | q fraction (2/3, 3/4, 4/5) → 1/(1 − q) ; q décimal (0,2 ; 0,5 ; 0,6 ; 0,8) ; formule du cours en choix (1/(1 − q), 1/(1 + q), q/(1 − q), +∞). Distinct de 708f8a08 (1/r) et de 1ebd1c86                                                             |
+| M3  | 208   | Suites arithmético-géométriques › limite       | Suite arithmético-géométrique : la reconnaître, sa limite | 3    | laquelle est arithmético-géométrique (choix : uₙ₊₁ = 0,8uₙ + 3 / 0,8uₙ + 3n / uₙ² + 3 / uₙ = 0,8n + 3) ; modéliser (« 20 % partent, 300 arrivent » → a = 0,8, b = 300, deux cases) ; 0 < a < 1 → ℓ ; a > 1 → +∞ ou −∞ selon u₀ face à ℓ, u₀ = ℓ → ℓ |
+| M4  | 211   | Suites récurrentes › escalier                  | uₙ₊₁ = f(uₙ) : construire l'escalier                      | 3    | `construire 3` (outil 48, premier modèle publié à s'en servir) : f(x) = √(x + 2) ; f(x) = 0,5x + 2 ; f(x) = 6/(x + 1) (escalier en spirale). Une case par terme                                                                                     |
+| M5  | 215   | Limites de suites › suites géométriques        | Démontrer la limite de 1 + q + … + qⁿ (0 ⩽ q < 1)         | 5    | format Tle spé : Sₙ − qSₙ = 1 − qⁿ⁺¹ (case) ; Sₙ = (1 − qⁿ⁺¹)/(1 − q) (case) ; pourquoi qⁿ⁺¹ → 0 (choix) ; étapes à ranger (` ```ranger `)                                                                                                          |
+| M6  | 217   | Suites récurrentes (notion)                    | Termes successifs : lire un programme Python              | 3    | fonction `u(n)` à boucle `for` ; « que renvoie `u(3)` ? » : uₙ₊₁ = 3uₙ − 2, uₙ₊₁ = uₙ² − 1, uₙ₊₁ = 0,5uₙ + 3 (case, entiers ou décimaux exacts)                                                                                                     |
+| M7  | 217   | Suites récurrentes (notion)                    | Programmer les termes successifs en Python                | 4    | ` ```python-a-ecrire ` : `u(n)` renvoie uₙ ; `termes(n)` renvoie [u₀, …, uₙ]                                                                                                                                                                        |
+| M8  | 218   | Limites de suites (notion, comme 96b59ee9)     | Valeurs approchées de √2, ln 2 et π en Python             | 5    | Héron pour √2 (uₙ₊₁ = (uₙ + 2/uₙ)/2) ; ln 2 = 1 − 1/2 + 1/3 − … ; π = 4(1 − 1/3 + 1/5 − …) (Leibniz) ; chacune à écrire. Sans factorielle (S6)                                                                                                      |
+| M9  | 332   | Limites de suites › comparaison et encadrement | Passage à la limite dans une inégalité                    | 2    | uₙ ⩽ 3 et uₙ → ℓ : ℓ ⩽ 3 (choix) ; piège uₙ < 3 ⇒ ℓ ⩽ 3 seulement (uₙ = 3 − 1/(n + 1)) ; 2 ⩽ uₙ ⩽ 5 ⇒ 2 ⩽ ℓ ⩽ 5 ; contexte (température toujours ⩾ 18 °C)                                                                                           |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : M3 sur la sous-notion « limite » (vide aujourd'hui), le point 208 étant sur la notion ; M6, M7 sur la
+notion « Suites récurrentes » (point 217 sur la notion) ; M8 sur la notion « Limites de suites ».
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L1 Découpage : lot 1 « suites » (9 modèles ci-dessus), puis lot 2 « limites de fonctions ». [oui]
+- L2 Point 217 : deux modèles (lire, puis écrire), comme la Tle spé. [oui]
+- L3 Point 218, π : somme de Leibniz (déterministe, se vérifie) plutôt que Monte-Carlo (hasard). [Leibniz]
+- L4 M3 : variation a > 1 (la suite part vers +∞ ou −∞), dans la borne a ⩾ 0. [oui]
+
+**Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations.
+
+Écrit : `docs/wip/questions/lot-tcomp-1-suites.py` → `scripts/questions/tcomp-1-suites/` (9 fichiers, champ
+`rangement`). Simulation `create-questions` toute verte (70 specs), `sonde-courbes` 0 problème (escalier de M4).
+Pièges vus : les messages des erreurs prévues sont réécrits avec des espaces (`$q > 1$`), à écrire ainsi dans les
+specs ; la réponse d'un ` ```ranger ` à 5 étapes dans l'ordre est `4 0 1 2 3` (mélange tiré par le générateur).
+Essai en base locale (copie des fichiers, ids locaux hors du dossier du lot) : 9 brouillons créés ; aperçu admin
+vu à l'écran (`pnpm voir --chrome`) pour M4 (escalier, cases u₁ u₂ u₃), M5 (étapes à ranger), M6, M8 : 0 erreur de console.
