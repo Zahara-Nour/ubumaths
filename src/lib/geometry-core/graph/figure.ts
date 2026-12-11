@@ -41,6 +41,7 @@ import type {
 	GeoSectorByPoints,
 	GeoSectorByAngles,
 	GeoAnnulus,
+	GeoZone,
 	GeoPolygon,
 	GeoFunction,
 	GeoFunctionDomain,
@@ -115,7 +116,8 @@ import {
 	isTransformation,
 	isVector,
 	isSlider,
-	isAngle
+	isAngle,
+	isArc
 } from '../types/elements';
 import type { GeoValue, ScalarParam } from '../types/geo-value';
 import { geoValueToMathNode, numeric, isScalarRef, isInfinityParam } from '../types/geo-value';
@@ -156,6 +158,7 @@ import type { SampledCurve, Viewport, Point } from '../viewport/types';
 import { sampleParametric2D, type ParametricSampleResult } from '../viewport/sampler';
 import { findClosestParameterOnCurve } from './parametric-newton';
 import { computeOsculatingCircle } from './parametric-calculus';
+import { computeZoneContour, type ZoneContour, type ZoneContourResult } from './zone-contour';
 
 // Couleur des objets sans couleur : le bleu de la palette, qui suit le thème (décision L2-a)
 const DEFAULT_COLOR = 'bleu';
@@ -2089,6 +2092,66 @@ export class Figure {
 		};
 		this.addElement(id, element, deps);
 		return id;
+	}
+
+	// ─── Zone factory ─────────────────────────────────────────────
+
+	/**
+	 * Zone bordée de segments et de morceaux d'arcs (DSL `zone(...)`). Aucune
+	 * vérification géométrique ici : `getZoneContourResult` dit si les coins
+	 * sont sur leurs arcs. Sans style : remplie de sa couleur (celle des aires,
+	 * le bleu, quelle que soit la couleur par défaut de la figure) à 30 %, sans bord.
+	 */
+	createZone(
+		cornerIds: readonly string[],
+		edgeCurveIds: readonly (string | null)[],
+		options?: ElementOptions
+	): string {
+		if (cornerIds.length < 2 || edgeCurveIds.length !== cornerIds.length) {
+			throw new Error('createZone: at least 2 corners, one edge slot per corner');
+		}
+		for (const cid of cornerIds) {
+			const el = this.elements.get(cid);
+			if (!el || !isPointElement(el)) throw new Error(`createZone: "${cid}" is not a point`);
+		}
+		for (const eid of edgeCurveIds) {
+			if (eid === null) continue;
+			const el = this.elements.get(eid);
+			if (!el || !(isArc(el) || isCircle(el))) {
+				throw new Error(`createZone: "${eid}" is not an arc or a circle`);
+			}
+		}
+		const id = this.generateId('zone');
+		const deps = [...new Set([...cornerIds, ...edgeCurveIds.filter((e): e is string => !!e)])];
+		const element: GeoZone = {
+			type: 'zone',
+			id,
+			cornerIds: [...cornerIds],
+			edgeCurveIds: [...edgeCurveIds],
+			// Le bleu des aires, même si la figure a une autre couleur par défaut
+			// (noir du bloc ```figure) : une zone n'a pas de trait à accorder
+			color: options?.color ?? DEFAULT_COLOR,
+			visible: true,
+			label: options?.label,
+			labelOffset: options?.labelOffset,
+			style: options?.style ? { ...options.style } : { fillOpacity: 0.3 },
+			dependsOn: deps
+		};
+		this.addElement(id, element, deps);
+		return id;
+	}
+
+	/** Tour d'une zone, ou la raison pour laquelle il est indéfini. */
+	getZoneContourResult(id: string): ZoneContourResult | null {
+		const el = this.elements.get(id);
+		if (!el || el.type !== 'zone') return null;
+		return computeZoneContour(el, this);
+	}
+
+	/** Tour d'une zone ; `null` s'il est indéfini (coin hors de son arc…). */
+	getZoneContour(id: string): ZoneContour | null {
+		const result = this.getZoneContourResult(id);
+		return result?.ok ? result.contour : null;
 	}
 
 	// ─── Annotation factories ───────────────────────────────────────

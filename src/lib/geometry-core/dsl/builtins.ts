@@ -82,6 +82,7 @@ import type {
 import { intersectLL } from '../geometry/intersections';
 import { applyAngleMode } from './apply-angle-mode';
 import { interpretAreaBuiltin } from './area-builtin-helper';
+import { computeZoneContour } from '../graph/zone-contour';
 
 /** Resolve a line-like element's two defining point IDs. */
 function resolveLinePoints(el: GeoElement): { p1: string; p2: string } | null {
@@ -4739,6 +4740,161 @@ function handleCouronne(ctx: BuiltinCtx): BuiltinResult {
 }
 HANDLERS.set('couronne', handleCouronne);
 
+const ZONE_FORMS = [
+	{
+		syntax: 'zone(A, B, arc1, C, arc2)',
+		description:
+			'le tour de la zone : ses coins dans l’ordre ; entre deux coins, rien (tout droit) ou un arc (ou un cercle) qu’on suit de l’un à l’autre'
+	},
+	{
+		syntax: 'zone(O, arcA, B, arcC, remplissage="rose")',
+		description: 'deux coins reliés par deux arcs (pétale, lentille)'
+	}
+];
+
+/** Nom d'un objet dans un message : celui de l'auteur, sinon sa place dans l'appel. */
+function zoneArgName(figure: Figure, id: string, index: number): string {
+	const el = figure.getElementById(id);
+	return el?.label ?? `n° ${index + 1} de \`zone()\``;
+}
+
+/**
+ * `zone(coin, [arc], coin, [arc], …)` : surface remplie (sans bord) dont le tour
+ * passe par les coins dans l'ordre, tout droit ou le long de l'arc cité entre
+ * deux coins ; le tour se referme seul (un arc après le dernier coin ramène au
+ * premier). Outil n° 120 (journal `outil-remplir-arcs-progress.md` § 2).
+ */
+function handleZone(ctx: BuiltinCtx): BuiltinResult {
+	const { pos, figure, line, label } = ctx;
+	const cornerIds: string[] = [];
+	const edgeCurveIds: (string | null)[] = [];
+	/** Place dans l'appel de chaque coin / courbe (pour les messages). */
+	const argIndex = new Map<string, number>();
+	pos.forEach((val, i) => {
+		const el = val.type === 'element' ? figure.getElementById(val.figureId) : undefined;
+		const isCorner = el !== undefined && isPointElement(el);
+		const isCurve = el !== undefined && (isArcByAngles(el) || isArcByPoints(el) || isCircle(el));
+		if (!el || (!isCorner && !isCurve)) {
+			throw new DslRuntimeError(
+				{
+					summary: `\`zone()\` : l’argument n° ${i + 1} n’est ni un point ni un arc (ou un cercle).`,
+					hint: 'On cite les coins de la zone (des points) et, entre deux coins, l’arc ou le cercle à suivre.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+		if (!argIndex.has(el.id)) argIndex.set(el.id, i);
+		if (isCorner) {
+			cornerIds.push(el.id);
+			edgeCurveIds.push(null);
+			return;
+		}
+		if (cornerIds.length === 0) {
+			throw new DslRuntimeError(
+				{
+					summary: '`zone()` : le tour commence par un coin (un point), pas par un arc.',
+					hint: 'Écrire le premier coin, puis l’arc qui en part : `zone(A, arc1, B, …)`.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+		if (edgeCurveIds[edgeCurveIds.length - 1] !== null) {
+			throw new DslRuntimeError(
+				{
+					summary: '`zone()` : deux arcs de suite, sans coin entre eux.',
+					hint: 'Citer le point où l’on passe d’un arc à l’autre : `zone(A, arc1, B, arc2, C)`.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+		edgeCurveIds[edgeCurveIds.length - 1] = el.id;
+	});
+	if (cornerIds.length < 2) {
+		throw new DslRuntimeError(
+			{
+				summary: `\`zone()\` attend au moins deux coins (des points), ${cornerIds.length} reçu(s).`,
+				forms: ZONE_FORMS
+			},
+			line
+		);
+	}
+	if (cornerIds.length === 2 && edgeCurveIds.every((e) => e === null)) {
+		throw new DslRuntimeError(
+			{
+				summary: '`zone()` : avec deux coins, il faut au moins un arc entre eux.',
+				hint: 'Deux coins reliés tout droit ne ferment aucune surface : `zone(A, arc1, B)`.',
+				forms: ZONE_FORMS
+			},
+			line
+		);
+	}
+	// Deux coins qui se suivent (le dernier suivi du premier compris) au même endroit
+	for (let i = 0; i < cornerIds.length; i++) {
+		const j = (i + 1) % cornerIds.length;
+		const p = figure.getPosition(cornerIds[i]);
+		const q = figure.getPosition(cornerIds[j]);
+		const same =
+			cornerIds[i] === cornerIds[j] ||
+			(p !== null &&
+				q !== null &&
+				Math.hypot(geoToNumber(p.x) - geoToNumber(q.x), geoToNumber(p.y) - geoToNumber(q.y)) <
+					1e-9);
+		if (same) {
+			const a = zoneArgName(figure, cornerIds[i], argIndex.get(cornerIds[i]) ?? 0);
+			const b = zoneArgName(figure, cornerIds[j], argIndex.get(cornerIds[j]) ?? 0);
+			throw new DslRuntimeError(
+				{
+					summary: `\`zone()\` : deux coins confondus (${a === b ? a : `${a} et ${b}`}).`,
+					hint: 'Deux coins qui se suivent dans le tour doivent être distincts ; le tour se referme seul sur le premier coin, inutile de le répéter.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+	}
+	// Coins sur leurs arcs : vérifié AVANT de créer l'objet (rien n'est laissé dans la figure)
+	const result = computeZoneContour(
+		{
+			type: 'zone',
+			id: '',
+			color: '',
+			visible: true,
+			cornerIds,
+			edgeCurveIds,
+			dependsOn: []
+		},
+		figure
+	);
+	if (!result.ok && result.reason === 'offCurve') {
+		const curve = figure.getElementById(result.curveId);
+		const kind = curve && isCircle(curve) ? 'le cercle' : 'l’arc';
+		const corner = zoneArgName(figure, result.cornerId, argIndex.get(result.cornerId) ?? 0);
+		const curveName = zoneArgName(figure, result.curveId, argIndex.get(result.curveId) ?? 0);
+		// `arc(A, O, B)` : l'arc a le rayon OA et s'arrête sur la demi-droite [OB), pas en B
+		let hint =
+			'Chaque arc cité relie les deux coins écrits autour de lui : ils doivent être sur cet arc.';
+		if (curve && isArcByPoints(curve) && curve.endId === result.cornerId) {
+			const o = figure.getElementById(curve.centerId)?.label ?? 'O';
+			const a = figure.getElementById(curve.startId)?.label ?? 'A';
+			hint = `L’arc ${curveName} a le rayon ${o}${a} : il s’arrête sur la demi-droite [${o}${corner}), pas en ${corner}, car ${o}${corner} ≠ ${o}${a}. Prendre comme coin le point où l’arc coupe [${o}${corner}).`;
+		}
+		throw new DslRuntimeError(
+			{
+				summary: `\`zone()\` : le point ${corner} n’est pas sur ${kind} ${curveName}.`,
+				hint,
+				forms: ZONE_FORMS
+			},
+			line
+		);
+	}
+	const id = figure.createZone(cornerIds, edgeCurveIds, { label });
+	return { figureId: id, symbolType: 'zone' };
+}
+HANDLERS.set('zone', handleZone);
+
 function handlePuissance(ctx: BuiltinCtx): BuiltinResult {
 	const { pos, figure, line, label } = ctx;
 	if (pos.length !== 2)
@@ -6622,6 +6778,7 @@ export const BUILTIN_NAMES = new Set([
 	'slider',
 	'secteur',
 	'couronne',
+	'zone',
 	'puissance',
 	'centre',
 	'extremite',

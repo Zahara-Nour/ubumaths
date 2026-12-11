@@ -12,6 +12,7 @@ import type { ConicParams } from '../types/elements';
 import { isPointElement, isVector, type GeoImage } from '../types/elements';
 import { geoToNumber } from '../compute/to-number';
 import { circumcircle } from '../geometry/circumcircle';
+import { sampleZoneContour } from '../graph/zone-contour';
 import { resolvePrintStyle } from './svg-primitives';
 import { computeAngleGeometry, projectAngleEndpoints } from './angle-geometry-shared';
 import { extendLineToViewport, extendRayToViewport } from './viewport-clipping';
@@ -237,6 +238,20 @@ export function exportToTypst(
 		if (!el.visible || el.type !== 'image' || el.layer !== 'fond') continue;
 		const typst = imageToTypst(el, figure);
 		if (typst) lines.push(typst);
+	}
+
+	// Pass 0b: zones (`zone(...)`) — remplies, sans bord, sous les traits ; les
+	// arcs du tour sont échantillonnés (polygone fermé, au plus 2° par pas)
+	for (const el of elements) {
+		if (!el.visible || el.type !== 'zone') continue;
+		const contour = figure.getZoneContour(el.id);
+		if (!contour) continue;
+		const sty = resolvePrintStyle(el, figure.defaults);
+		const fill = fillExpr({ fillColor: sty.fillColor ?? sty.color, fillOpacity: sty.fillOpacity });
+		if (fill === 'none') continue;
+		const pts = sampleZoneContour(contour).map((p) => c(p.x, p.y));
+		tag(el.id);
+		lines.push(`  line(${pts.join(', ')}, close: true, stroke: none, fill: ${fill})`);
 	}
 
 	// Pass 1: segments, lines, rays
