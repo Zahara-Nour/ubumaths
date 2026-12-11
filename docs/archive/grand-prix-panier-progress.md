@@ -1,12 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, ouverture du chantier._
+_Mis à jour le 2026-12-11, après #3863._
 
-- **État** : code, tests, revues et vérification à l'écran faits ; PR ouverte · **Prochaine action** : CI verte → merge ; puis versement (journal archivé, la doc système est déjà à jour) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-grand-prix-panier` / `feat/grand-prix-panier`
-
----
-
-# Chantier `grand-prix-panier` — lancer un Grand Prix depuis le panier
+- **État**- **État** : chantier CLOS, #3863 mergée le 2026-12-11 ; journal versé dans `docs/archive/` (la doc système `grand-prix.md` et l'ADR 0051 étaient déjà à jour dans la PR) · **Prochaine action** : aucune ; mise en prod à la demande de David · **En attente de David** : `pnpm deploy:prod` quand il le voudra · **Pièges en cours** : aucun · **Worktree / branche** : retirés par `pr:merger`hantier `grand-prix-panier` — lancer un Grand Prix depuis le panier
 
 Demande de David (2026-12-11) : lancer un Grand Prix depuis « Ma série » (`/automaths/panier`)
 sans enregistrer la série. Revient sur la phase 0 de la PR 3 du Grand Prix (2026-12-10 : « Mes
