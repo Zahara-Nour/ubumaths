@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3875._
+_Mis à jour le 2026-12-11, après la v0.147.0._
 
-- **État** : les trois points sont réglés. Point 1 livré (v0.146.0) ; point 2 abandonné (sans objet, mesuré) ; point 3 mergé (#3875 : alerte en direct dans `deploy:prod`, job en cours > 3 × sa référence), pas encore en prod · **Prochaine action** : voir l'alerte au prochain `deploy:prod` (rien ne doit sonner sur une CI normale), puis clore le chantier (versement dans `docs/systeme/`, archivage du journal) si David le veut · **En attente de David** : clôture du chantier · **Pièges en cours** : remise à zéro des alertes après une relance de la CI non testée ; pas de délai maximum sur `gh` · **Worktree / branche** : aucun
+- **État** : les trois points sont réglés et en prod (v0.147.0, avec #3875). Première mise en prod avec l'alerte : CI de version 10 min 49, Lint 1 min 36, aucun job au-delà de 3 × sa référence, aucune alerte (attendu) · **Prochaine action** : clore le chantier (versement dans `docs/systeme/` ou `docs/pratiques/`, archivage du journal) si David le veut · **En attente de David** : clôture du chantier · **Pièges en cours** : remise à zéro des alertes après une relance de la CI non testée ; pas de délai maximum sur `gh` · **Worktree / branche** : aucun
 
 ---
 
@@ -94,6 +94,9 @@ Questions pour David :
   vrai run fini et un en cours : rien à signaler, code 0), `signaler_jobs_lents` dans
   `deploy-prod.sh` (3 tests : une alerte par job malgré plusieurs attentes, deux jobs, outil
   illisible). Doc : environnement-de-dev.md § durées.
+- 2026-12-11 — #3875 mergée, `deploy:prod` lancé à la demande de David : v0.147.0 en ligne. CI de
+  version 649 s, Lint 96 s (diff depuis la prod), plus long job Client Tests 2/2 594 s ; aucune
+  alerte affichée, ce qui est juste (tous sous 3 × leur référence).
 - 2026-12-11 — Migrations des autres sessions jouées (par elles), `deploy:prod` relancé : v0.146.0
   en ligne. Lint de la version 14 h 35 → 14 h 37 min 44 (2 min 41 s), CI de version 10 min, Vercel
   3 min 30. La v0.145.0 n'a jamais été livrée (dépassée par la 0.146.0).
