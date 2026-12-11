@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, avant la PR._
+_Mis à jour le 2026-12-11, après #3865 (lot clos, journal archivé)._
 
-- **État** : V250 et V251 corrigés sur la branche (commit `fix(atelier)`), tests verts, revue `code-reviewer` (Opus) : rien de bloquant.
-- **Prochaine action** : PR et `pnpm pr:merger` ; après le merge, barrer V250 et V251 au registre, clore le lot (`fait (#PR, date)`), archiver ce journal.
-- **En attente de David** : rien (phase 0 validée le 2026-12-11).
-- **Pièges en cours** : `pnpm -s math` ne marche pas : `pnpm math "ligne 1" "ligne 2"`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-commandes-4` · `fix/ecarts-mathast-commandes-4`.
+- **État** : lot fini, V250 et V251 corrigés par #3865 et barrés.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## Journal
 
@@ -31,3 +31,4 @@ _Mis à jour le 2026-12-11, avant la PR._
 - Vert : 17/17 du fichier ; `math-terminal`, `mathAST/cli`, `conduite` (2 613) ; `atelier`, `mathAST/hypotheses` (9 746) ; `check:incremental` 0 erreur ; `types:cliquet` tenu.
 - Doc : les trois docs signalées par la garde ne décrivent pas ces cas (comme #3765) → `Doc-inchangée`.
 - Revue `code-reviewer` (Opus) : rien de bloquant. Mineurs laissés : `.évaluer en x=2 y=1` (point-virgule oublié) répond « La valeur de x doit être un nombre, pas « 2 y=1 » » (cas voisin sans cas réel, pas inscrit) ; `.évaluer En` lu comme le mot-clé (`/i`) ; `.évaluer en+1` reste e·n+1.
+- #3865 mergée (CI verte), V250 et V251 barrés au registre, lot clos.
