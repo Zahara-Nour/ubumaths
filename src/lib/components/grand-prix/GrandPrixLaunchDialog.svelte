@@ -1,8 +1,10 @@
 <!--
 @component
-Lancer un Grand Prix depuis « Mes séries » (prof) : classe, forme de course,
-écuries, longueur. Une classe qui a déjà une course non finie y est ramenée.
-Phase 0 de la PR 3 (docs/wip/course-chevaux-progress.md).
+Lancer un Grand Prix (prof) depuis « Mes séries » ou depuis le panier (« Ma série »,
+non enregistrée) : classe, forme de course, écuries, longueur. Une classe qui a déjà
+une course non finie y est ramenée.
+Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
+`grand-prix-panier`.
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
@@ -20,13 +22,15 @@ Phase 0 de la PR 3 (docs/wip/course-chevaux-progress.md).
 		type RaceFormat,
 		type RaceLength
 	} from '#lib/grand-prix/rules.ts';
-	import type { LaunchClass } from '#lib/grand-prix/display.ts';
+	import type { LaunchClass, LaunchSource } from '#lib/grand-prix/display.ts';
+	import { totalQuestions } from '#lib/validation/series.ts';
 	import SilkBadge from './SilkBadge.svelte';
 
 	// Types
 	interface Props {
 		open: boolean;
-		series: { id: string; title: string } | null;
+		/** Série enregistrée ou panier ; `null` : rien à lancer */
+		source: LaunchSource | null;
 		classes: LaunchClass[];
 	}
 
@@ -42,7 +46,7 @@ Phase 0 de la PR 3 (docs/wip/course-chevaux-progress.md).
 		{ value: 'solo', label: 'Individuelle' }
 	];
 
-	let { open = $bindable(), series, classes }: Props = $props();
+	let { open = $bindable(), source, classes }: Props = $props();
 
 	// Variables
 	let classId = $state('');
@@ -51,6 +55,14 @@ Phase 0 de la PR 3 (docs/wip/course-chevaux-progress.md).
 	let length = $state<RaceLength>('normal');
 	let submitting = $state(false);
 
+	/** Nom montré : le titre de la série, ou « Ma série » et son nombre de questions */
+	const sourceLabel = $derived(
+		!source
+			? ''
+			: source.kind === 'series'
+				? `« ${source.title} »`
+				: `« Ma série » (${questionCount(totalQuestions(source.items))})`
+	);
 	const selectedClass = $derived(classes.find((c) => c.id === classId) ?? null);
 	const strides = $derived(STRIDES_BY_LENGTH[format][length]);
 	const tooManyForSolo = $derived(
@@ -67,14 +79,26 @@ Phase 0 de la PR 3 (docs/wip/course-chevaux-progress.md).
 	);
 
 	// Functions
+	function questionCount(n: number): string {
+		return `${n} question${n > 1 ? 's' : ''}`;
+	}
+
+	/** Corps de la requête : la série par son identifiant, ou le panier tel quel */
+	function launchBody(from: LaunchSource) {
+		const options = { classId, format, teamCount, length };
+		return from.kind === 'series'
+			? { seriesId: from.id, ...options }
+			: { items: from.items, ...options };
+	}
+
 	async function launch() {
-		if (!series || !classId || submitting) return;
+		if (!source || !classId || submitting) return;
 		submitting = true;
 		try {
 			const response = await fetch('/api/grand-prix', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ seriesId: series.id, classId, format, teamCount, length })
+				body: JSON.stringify(launchBody(source))
 			});
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok || !body || typeof body !== 'object' || !('raceId' in body)) {
@@ -101,9 +125,9 @@ Phase 0 de la PR 3 (docs/wip/course-chevaux-progress.md).
 		<Dialog.Header>
 			<Dialog.Title>Grand Prix de Phynances</Dialog.Title>
 			<Dialog.Description>
-				{#if series}
-					« {series.title} » : mêmes questions pour tous, dans le même ordre. Chaque bonne réponse fait
-					avancer un cheval ; la course se projette au tableau.
+				{#if source}
+					{sourceLabel} : mêmes questions pour tous, dans le même ordre. Chaque bonne réponse fait avancer
+					un cheval ; la course se projette au tableau.
 				{/if}
 			</Dialog.Description>
 		</Dialog.Header>

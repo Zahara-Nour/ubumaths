@@ -1119,8 +1119,8 @@ export class WebReplEngine {
 			}
 
 			// `.évaluer en x=2` : rien à lire avant `en`, la commande reprend la dernière
-			// expression (V249)
-			if (command.name === 'eval' && /^(?:en|pour)\s/i.test(args)) {
+			// expression (V249) ; `en` tapé seul n'est pas le produit e×n (V250)
+			if (command.name === 'eval' && /^(?:en|pour)(?:\s|$)/i.test(args)) {
 				const ctx: CommandContext = {
 					ast: this.lastAst,
 					input: args,

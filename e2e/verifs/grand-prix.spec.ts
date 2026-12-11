@@ -294,3 +294,56 @@ test('course individuelle : un couloir par cavalier, nommé par son nom de cours
 		releaseLock(LOCK);
 	}
 });
+
+test('depuis le panier : la course part sans série enregistrée, nommée « Ma série »', async ({
+	browser
+}) => {
+	test.setTimeout(LOCK_WAIT_MAX_MS + 120_000);
+	assertLocalServerEnv();
+	await acquireLock(LOCK);
+	try {
+		await prepareDecor();
+		const profContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+		const prof = await profContext.newPage();
+		await login(prof, TEACHER.email, TEACHER.password);
+		const [{ count: seriesBefore }] = await sql<{ count: string }>(
+			'select count(*) from series where created_by = (select id from profiles where email = $1)',
+			[TEACHER.email]
+		);
+
+		// Le panier se remplit par un lien de série (contexte neuf : panier vide)
+		const items = [{ templateId: TEMPLATE_ID, quantity: 3, delay: 20 }];
+		await prof.goto(`/automaths/panier?modeles=${encodeURIComponent(JSON.stringify(items))}`);
+		await prof.waitForLoadState('networkidle');
+		await prof.getByRole('button', { name: 'Commencer' }).click();
+		await shoot(prof, '30-panier-cartes');
+		await prof.getByRole('button', { name: /Grand Prix/ }).click();
+		await expect(prof.getByText('« Ma série » (3 questions)')).toBeVisible();
+		await prof.getByRole('combobox', { name: 'Classe qui court' }).click();
+		await prof.getByRole('option', { name: /Grand Prix verifs/ }).click();
+		await shoot(prof, '31-panier-fenetre');
+		await prof.getByRole('button', { name: 'Ouvrir les écuries' }).click();
+		await prof.waitForURL(/\/dashboard\/teacher\/grand-prix\//);
+		const raceId = prof.url().split('/').pop() ?? '';
+		await expect(prof.getByText('Ma série').first()).toBeVisible();
+		await shoot(prof, '32-panier-tableau');
+
+		const [race] = await sql<{ series_id: string | null; title: string }>(
+			'select series_id, title from grand_prix_races where id = $1',
+			[raceId]
+		);
+		expect(race).toEqual({ series_id: null, title: 'Ma série' });
+		const [{ count: seriesAfter }] = await sql<{ count: string }>(
+			'select count(*) from series where created_by = (select id from profiles where email = $1)',
+			[TEACHER.email]
+		);
+		expect(seriesAfter).toBe(seriesBefore);
+
+		await prof.getByRole('button', { name: 'Abandonner' }).click();
+		await prof.getByRole('button', { name: "Confirmer l'abandon" }).click();
+		await profContext.close();
+	} finally {
+		await sql('delete from grand_prix_races where class_id = $1', [CLASS_ID]).catch(() => {});
+		releaseLock(LOCK);
+	}
+});

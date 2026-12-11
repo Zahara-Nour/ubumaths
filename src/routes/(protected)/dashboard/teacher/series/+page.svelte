@@ -289,7 +289,9 @@
 {#if data.grandPrixClasses}
 	<GrandPrixLaunchDialog
 		bind:open={grandPrixOpen}
-		series={launchTarget ? { id: launchTarget.id, title: launchTarget.title } : null}
+		source={launchTarget
+			? { kind: 'series', id: launchTarget.id, title: launchTarget.title }
+			: null}
 		classes={data.grandPrixClasses}
 	/>
 {/if}

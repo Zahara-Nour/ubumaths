@@ -1,0 +1,311 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TCOMP-337"
+	},
+	"title": "Cours : limites de la fonction exponentielle",
+	"description": "Limites de eˣ en +∞ et en −∞ (case), lue sur la courbe (choix), limite de a + b eˣ en −∞, de e^(−kx) en +∞",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Détermine la limite de la fonction exponentielle en $+\\infty$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}\\mathrm{e}^x=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Quand $x$ grandit, $\\mathrm{e}^x$ grandit très vite : $\\mathrm{e}^{10}\\approx22\\,026$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "1",
+							"message": "$\\mathrm{e}^0=1$, mais ici $x$ ne tend pas vers $0$.",
+							"label": "Limite 1"
+						},
+						{
+							"answer": "-\\infty",
+							"message": "$\\mathrm{e}^x$ est toujours strictement positif : il ne peut pas tendre vers $-\\infty$.",
+							"label": "Limite −∞"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{10}\\approx22\\,026$, $\\mathrm{e}^{20}\\approx485\\,165\\,195$ : $\\mathrm{e}^x$ grandit sans fin.",
+					"$$\\displaystyle\\lim_{x\\to+\\infty}\\mathrm{e}^x=\\textcolor{{{color:primary.0}}}{+\\infty}$$"
+				]
+			},
+			"hint": "Calcule $\\mathrm{e}^{10}$ à la calculatrice."
+		},
+		{
+			"statement": "Détermine la limite de la fonction exponentielle en $-\\infty$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}\\mathrm{e}^x=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"message": "$\\mathrm{e}^x$ est toujours strictement positif : il ne peut pas tendre vers $-\\infty$.",
+							"label": "Limite −∞"
+						},
+						{
+							"answer": "1",
+							"message": "$\\mathrm{e}^0=1$, mais ici $x$ ne tend pas vers $0$.",
+							"label": "Limite 1"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Quand $x$ tend vers $-\\infty$, $\\mathrm{e}^x$ devient très petit : $\\mathrm{e}^{-10}\\approx0{,}000\\,045$.",
+							"label": "Limite +∞"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-10}\\approx0{,}000\\,045$ : quand $x$ tend vers $-\\infty$, $\\mathrm{e}^x$ se rapproche de $0$, en restant positif.",
+					"$$\\displaystyle\\lim_{x\\to-\\infty}\\mathrm{e}^x=\\textcolor{{{color:primary.0}}}{0}$$"
+				]
+			},
+			"hint": "Calcule $\\mathrm{e}^{-10}$ à la calculatrice."
+		},
+		{
+			"statement": "On a tracé la courbe de la fonction exponentielle.\n\n```courbe\nx: -5 ; 3\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = exp(x)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe croissante, au-dessus de l'axe des abscisses, passant par le point (0 ; 1).\n```\n\nQuand $x$ tend vers $-\\infty$, $\\mathrm{e}^x$…\n\n```choix\n- se rapproche de $0$ en restant positif\n- tend vers $-\\infty$\n- devient négatif\n- se rapproche de $1$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, la courbe se rapproche de l'axe des abscisses sans jamais le traverser : $\\mathrm{e}^x>0$.",
+					"Donc $\\displaystyle\\lim_{x\\to-\\infty}\\mathrm{e}^x=\\textcolor{{{color:primary.0}}}{0}$ : l'axe des abscisses est asymptote en $-\\infty$."
+				]
+			},
+			"hint": "Suis la courbe vers la gauche : de quelle droite se rapproche-t-elle ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}{{b;+}}\\mathrm{e}^x$.\n\nDétermine la limite de $f$ en $-\\infty$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$\\mathrm{e}^x$ tend vers $0$ en $-\\infty$, mais la constante ${{a}}$ reste.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "C'est en $0$ que $\\mathrm{e}^x$ vaut $1$ ; en $-\\infty$, il tend vers $0$.",
+							"label": "e^x remplacé par 1"
+						},
+						{
+							"answer": "{{if:b>0|-\\infty|+\\infty}}",
+							"message": "Quand $x$ tend vers $-\\infty$, $\\mathrm{e}^x$ devient très petit : $\\mathrm{e}^{-10}\\approx0{,}000\\,045$.",
+							"label": "Limite infinie"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to-\\infty}\\mathrm{e}^x=0$, donc ${{b}}\\mathrm{e}^x$ tend aussi vers $0$.",
+					"$$\\displaystyle\\lim_{x\\to-\\infty}f(x)={{a}}+0=\\textcolor{{{color:primary.0}}}{{{a}}}$$"
+				]
+			},
+			"hint": "Quelle est la limite de $\\mathrm{e}^x$ en $-\\infty$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{-{{k}}x}$.\n\nDétermine la limite de $f$ en $+\\infty$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"message": "Quand $x$ tend vers $+\\infty$, $-{{k}}x$ tend vers $-\\infty$ : $\\mathrm{e}^{-{{k}}x}$ se rapproche de $0$.",
+							"label": "Limite +∞"
+						},
+						{
+							"answer": "-\\infty",
+							"message": "$\\mathrm{e}^x$ est toujours strictement positif : il ne peut pas tendre vers $-\\infty$.",
+							"label": "Limite −∞"
+						},
+						{
+							"answer": "1",
+							"message": "$\\mathrm{e}^0=1$, mais ici $x$ ne tend pas vers $0$.",
+							"label": "Limite 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $+\\infty$, $-{{k}}x$ tend vers $-\\infty$.",
+					"Or $\\mathrm{e}^X$ tend vers $0$ quand $X$ tend vers $-\\infty$ : $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\textcolor{{{color:primary.0}}}{0}$."
+				]
+			},
+			"hint": "Que devient l'exposant $-{{k}}x$ quand $x$ tend vers $+\\infty$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "+∞",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ grandit, $\\mathrm{e}^x$ grandit très vite : $\\mathrm{e}^{10}\\approx22\\,026$."
+			}
+		},
+		{
+			"description": "0 en −∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ est toujours strictement positif : il ne peut pas tendre vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^0=1$, mais ici $x$ ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "Courbe : 0 en restant positif",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Courbe : −∞",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2 − 3eˣ en −∞ : 2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ tend vers $0$ en $-\\infty$, mais la constante $2$ reste."
+			}
+		},
+		{
+			"description": "Erreur : a + b",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est en $0$ que $\\mathrm{e}^x$ vaut $1$ ; en $-\\infty$, il tend vers $0$."
+			}
+		},
+		{
+			"description": "e^(−2x) en +∞ : 0",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $+\\infty$, $-2 x$ tend vers $-\\infty$ : $\\mathrm{e}^{-2x}$ se rapproche de $0$."
+			}
+		}
+	]
+}

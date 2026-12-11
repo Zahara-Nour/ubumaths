@@ -878,8 +878,9 @@ function readLegacy(
 		case 'eval': {
 			const { expression, variable } = splitVariableArgument(withTail);
 			const trailing = TRAILING_ASSIGNMENT.exec(expression);
-			// `en x=2` sans expression : la commande reprend la dernière (V249)
-			const keywordOnly = trailing !== null && /^(?:en|pour)$/i.test(trailing[1].trim());
+			// `en x=2` sans expression (`en x=2 ; y=1` compris, V251) : la commande
+			// reprend la dernière et lit les valeurs avec elle (V249)
+			const keywordOnly = /^(?:en|pour)\s/i.test(withTail.trim());
 			if (variable === null && trailing !== null && !keywordOnly) {
 				return {
 					ok: false,
