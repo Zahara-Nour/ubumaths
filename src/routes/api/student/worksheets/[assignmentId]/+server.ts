@@ -141,7 +141,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				`
 				id,
 				worksheet_id,
-				guidance_level,
 				individualized,
 				instructions,
 				available_from,
@@ -274,7 +273,11 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		const locale = worksheetLocale(asWorksheetConfig(worksheet.config));
 
 		// La copie de CET élève pour CETTE affectation (ADR 0023)
-		const copyScope = assignmentCopyScope(assignment, { studentId: user.id, locale });
+		const copyScope = assignmentCopyScope(
+			// Le guidage de SON groupe (ADR 0054), pas celui de l'affectation
+			{ ...assignment, guidance_level: view.guidance_level },
+			{ studentId: user.id, locale }
+		);
 
 		// Build exercises array
 		const exercises: StudentExerciseView[] = [];

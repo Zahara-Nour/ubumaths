@@ -267,6 +267,29 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   des élèves choisis, ou l'inverse, est permis. Tests :
   `tests/integration/distribution-une-classe.test.ts`, `distribution-une-classe-api.test.ts`.
   _Vérifié le 2026-12-11._
+- **Différencier par groupes** ([ADR 0054](../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md),
+  points 6-9) : une distribution à **une** classe n'a aucun groupe par défaut. Dans le formulaire,
+  « Différencier par groupes » (`AssignmentGroupsEditor.svelte`, logique pure dans
+  `src/lib/worksheets/assignment-groups-draft.ts`) recopie les groupes de la classe
+  (`GET /api/classes/[classId]/groups`) au réglage du reste de la classe ; le prof les ajuste pour
+  cette distribution seulement : nom, déclinaison, guidage, élèves (un élève coché dans un autre
+  groupe en change), ajout, suppression, « Ne plus différencier ». Plusieurs classes cochées : pas de
+  groupes ; une autre classe choisie en modification : groupes vidés. Création : `groups` dans le
+  `POST` (une seule classe, sinon 400). Modification, si les groupes ont changé : d'abord
+  `PUT /api/worksheets/assignments/[assignmentId]/groups` en `dry_run` (vérifie, n'écrit rien ;
+  `rest_track_id` = déclinaison du reste après l'enregistrement ; `GET` pour relire), puis `PATCH`,
+  puis le `PUT` réel. Des élèves qui ont commencé (auto-évaluation autre que « pas travaillé » sur
+  un exercice de la version) et changent de déclinaison → 409 « N élèves ont commencé ; les
+  exercices absents de leur nouvelle fiche disparaîtront pour eux », fenêtre de confirmation :
+  « Renoncer » n'écrit rien, « Changer les groupes » enregistre tout (Q4). Groupes illisibles :
+  le reste s'enregistre sans y toucher, bouton « Réessayer ». Serveur :
+  `src/lib/server/worksheets/assignment-groups.ts`. L'élève lit la déclinaison et le guidage de son
+  groupe par sa vue (`student-assignment-view.ts`) ; les routes élève (copie, signalement) ne lisent
+  plus `worksheet_assignments.guidance_level`. Règles et accès :
+  [base-de-donnees.md](base-de-donnees.md) § Fiches. Tests :
+  `tests/integration/groupes-de-la-distribution.test.ts`, `assignment-groups*.test.ts`. La page
+  « Progression », l'aperçu et l'impression par groupe viennent ensuite (PR 4 du chantier).
+  _Vérifié le 2026-12-11._
 - **Correction visible** si, dans l'ordre : interrupteur global `show_corrections` de l'affectation,
   puis le moment (`correction_release_mode` : `manual`, `immediate`, `scheduled` ; `after_due` est
   déprécié et se comporte comme `manual` ; une affectation en brouillon ou annulée ne montre rien),
@@ -367,7 +390,8 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   `tests/integration/versions-fiche-affectations-declinaison.test.ts`,
   `e2e/verifs/affectations-declinaison.spec.ts`.
 - Le **niveau de guidage** d'un exercice, choisi à l'affectation
-  (`worksheet_assignments.guidance_level`, guidé par défaut), **jamais tiré** :
+  (`worksheet_assignments.guidance_level`, guidé par défaut ; celui du groupe de l'élève si la
+  distribution est différenciée, lu par `student_assignment_views`), **jamais tiré** :
   `guidanceVariationIndex` (`src/lib/worksheets/student-copy.ts`) prend le niveau demandé, sinon le
   plus proche du côté le plus guidé. `worksheet_exercises.variation_index`, s'il est posé, prime.
 - **Valeurs tirées** (exercices à variables) : `copySeed` — affectation (fiche hors affectation), +
@@ -444,8 +468,8 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   (`worksheetExerciseSeed`, 31 bits, tient dans `worksheet_error_reports.seed`).
   Seuls le prof et l'admin traitent le signalement (statut, relu par, date, réponse) : la base le
   refuse à l'élève (`20261016101700`).
-- Groupes de niveau : la même fiche affectée plusieurs fois, chaque affectation visant ses élèves
-  nommément ; un élève ne lit pas l'affectation d'un autre groupe.
+- Groupes de niveau : une seule distribution différenciée par groupes (voir « Différencier par
+  groupes ») ; un élève ne lit ni le nom de son groupe ni le réglage d'un autre.
 - Le réglage par exercice « Mode de variante » (`variant_mode`) est retiré de l'interface et n'est
   plus lu par les chemins vivants.
 

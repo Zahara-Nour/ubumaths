@@ -11,6 +11,8 @@
  * - studentId (optional): UUID of a student to simulate their view —
  *   EXACTEMENT sa copie, la même que celle de l'API élève (ADR 0023).
  *   Absent : la copie de la classe (sans élève), au niveau de l'affectation.
+ *   ⚠️ Distribution différenciée par groupes (ADR 0054) : l'aperçu prend encore la déclinaison et
+ *   le guidage de la distribution, pas ceux du groupe de l'élève (PR 4 du chantier groupes-eleves).
  *
  * RESPONSE:
  * Same format as /api/student/worksheets/[assignmentId]:

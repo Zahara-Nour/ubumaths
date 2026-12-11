@@ -9,6 +9,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
+import { MOCK_GUIDANCE } from '#lib/server/worksheets/__tests__/student-assignment-view-mock.ts';
 import {
 	selectedColumns,
 	tableMock,
@@ -85,6 +86,8 @@ function supabase(
 	exercise: object = twoLevelExercise(),
 	config: Record<string, unknown> = {}
 ): TableMock {
+	// L'API élève lit le guidage par sa vue (groupe de l'élève, sinon la distribution)
+	MOCK_GUIDANCE.level = guidanceLevel;
 	return tableMock({
 		worksheet_assignments: {
 			data: {

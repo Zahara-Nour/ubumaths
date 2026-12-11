@@ -4,8 +4,10 @@
  *
  * L'élève atteint toute affectation demandée et en lit une version et une déclinaison fixes
  * (`MOCK_VIEW`) : les routes filtrent leurs lignes sur cette version, que la base simulée ignore.
- * La vraie règle (ancien membre, Q30) est prouvée par
- * `tests/integration/versions-fiche-ancien-membre.test.ts`.
+ * Le guidage (celui de son groupe, ADR 0054) est `MOCK_GUIDANCE.level`, que le test règle.
+ * Les vraies règles (ancien membre, Q30 ; groupes, Q8) sont prouvées par
+ * `tests/integration/versions-fiche-ancien-membre.test.ts` et
+ * `tests/integration/groupes-de-la-distribution.test.ts`.
  *
  * Usage :
  *
@@ -24,10 +26,14 @@ export const MOCK_VIEW: AssignmentTrack = {
 	worksheet_track_id: 'declinaison-de-la-vue'
 };
 
+/** Le guidage que lit l'élève, lu à chaque appel : le test le règle avant d'appeler la route */
+export const MOCK_GUIDANCE = { level: 'guided' };
+
 /** `view` : la version et la déclinaison lues (celles du décor quand le code les recoupe) */
 export function reachesEveryAssignment(view: AssignmentTrack = MOCK_VIEW): typeof ViewModule {
+	const read = () => ({ ...view, guidance_level: MOCK_GUIDANCE.level });
 	return {
-		fetchStudentAssignmentViews: async (_supabase, ids) => new Map(ids.map((id) => [id, view])),
-		fetchStudentAssignmentView: async () => view
+		fetchStudentAssignmentViews: async (_supabase, ids) => new Map(ids.map((id) => [id, read()])),
+		fetchStudentAssignmentView: async () => read()
 	};
 }

@@ -222,6 +222,7 @@ on:
       - 'src/routes/api/student/worksheets/*server.ts'
       - 'src/routes/api/student/worksheets/*/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/preview/*server.ts'
+      - 'src/routes/api/worksheets/assignments/*/groups/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/correction/*server.ts'
       # Versions d'un exercice (versions-exercices-editeur.test.ts)
       - 'src/routes/api/exercises/*/*server.ts'
