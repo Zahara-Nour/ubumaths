@@ -6,14 +6,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3864._
+_Mis à jour le 2026-12-11, brouillons du lot 2 en prod._
 
 - **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10, 7 modèles,
-  points 221, 334-338, 378) : fichiers mergés (#3864), pas encore en base.
-- **Prochaine action** : après la création des brouillons par David, commiter les `id`, générer la migration de
-  rangement (`migration-rangement.ts`), PR, `security-auditor`, merge, `db:migrate`, relecture dans `/dev/modeles`.
-- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir
-/Users/david/Coding/js/ubumaths-wt-questions-tcomp-lot2-rangement/scripts/questions/tcomp-2-limites --publier`.
+  points 221, 334-338, 378) : fichiers mergés (#3864), brouillons créés en prod.
+- **Prochaine action** : brouillons en prod (ca158850…c7aa6bcf) ; migration de rangement commitée sur la branche,
+  test vert et rouge sans elle. Reste : `security-auditor` (à relancer si pas de résultat), push + PR, CI, merge,
+  `db:migrate`, relecture dans `/dev/modeles`, puis `publier-lot.ts`.
+- **En attente de David** : la relecture du lot 2 dans `/dev/modeles`, après le `db:migrate`.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
   `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé. Toujours : modèle partagé corrigé en place
   = Tle spé / 1re spé touchées.
@@ -302,3 +302,9 @@ d'erreurs prévues réécrits avec espaces (`$x = 1$`, `$0 < x < 1$`, `$\dfrac{ 
 admin vu à l'écran (`pnpm voir --chrome`) pour N2, N4 (hyperbole et choix des asymptotes, 1/x en 0⁻), N6, N7
 (décimaux `0,2` bien rendus) : 0 erreur de console (hors une coupure réseau passagère). Doublon « (avec x < 0) »
 derrière la case retiré de N4 et N6.
+
+PR des fichiers mergée (#3864). Brouillons créés en prod par David le 2026-12-11 : ca158850 (N1), 24b93988 (N2),
+039c778c (N3), 07dc200e (N4), 76e1ecb5 (N5), e49adb14 (N6), c7aa6bcf (N7), relus en base (draft, T_COMP, sans
+nœud ni point). Migration générée `20261211131124_questions_tcomp_2_limites_rangement_tags.sql` et sa fixture : aucun
+refus ; `migrations-rangement-tags` vert (419), **rouge sans la migration** (5 tests du lot). Question d'accès :
+celle de la phase 0 (aucun accès gagné ni perdu).
