@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261211163628_questions_tcomp_3_ln_derivees_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "fda3dc0b-3e60-4b32-aaf7-e87c78fc3032",
+			"title": "Dériver x ↦ e^(u(x))",
+			"fichier": "01-deriver-exp-u.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-228"]
+		},
+		{
+			"id": "ae42147e-460b-48ee-8330-f999ddc76275",
+			"title": "Dériver x ↦ ln(u(x))",
+			"fichier": "02-deriver-ln-u.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-342"]
+		},
+		{
+			"id": "9eec2c3e-e5e1-477b-888b-25dc604c9eed",
+			"title": "Dériver x ↦ u(x)²",
+			"fichier": "03-deriver-u-carre.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-343"]
+		},
+		{
+			"id": "cb67bd64-a104-4dc8-bf19-e8ef51d2891f",
+			"title": "Démontrer la dérivée de x ↦ e^(u(x))",
+			"fichier": "04-demontrer-derivee-exp-u.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-347"]
+		},
+		{
+			"id": "9b1aab7c-2b47-49be-9605-bbd138e9a9e2",
+			"title": "Démontrer la dérivée de x ↦ ln(u(x))",
+			"fichier": "05-demontrer-derivee-ln-u.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-242"]
+		},
+		{
+			"id": "8d478fb8-1d37-45a4-bf5f-35de3a33e492",
+			"title": "Démontrer ln(ab) = ln a + ln b",
+			"fichier": "06-demontrer-ln-produit.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TCOMP-240"]
+		},
+		{
+			"id": "2fdb4844-39c6-40a9-ad4f-04b6eff4a9d1",
+			"title": "Démontrer ln(1/a) = −ln a",
+			"fichier": "07-demontrer-ln-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TCOMP-346"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
