@@ -383,3 +383,43 @@ Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun
 simulation : 7 brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
 Publié par David le 2026-12-11 (`publier-lot.ts --publier`) : 7/7 `published`, relu en base ; **144 / 179 points**
 couverts.
+
+## 12. Lot 4 « réciproque, allure, inéquation f(x) ⩽ k, balayage » : phase 0 (2026-12-11)
+
+Relevé prod (lecture seule) : 223, 340 (sous-notion « Continuité › fonction réciproque »), 232 (notion
+« Généralités sur les fonctions »), 234 (« Généralités › variations »), 243 (« Continuité › encadrement d'une
+solution ») n'ont **aucun modèle**. La sous-notion « fonction réciproque » est vide, tous niveaux confondus.
+Candidats écartés (déjà vus, `verif-fonctions.md`) : d5252b76 (balayage lu dans un tableau = 235, pas la méthode) ;
+66cd841d, 3263f8f6 (balayage Python, autre nœud : tag interdit) ; 852e04db, 9e35f8ba, 4f887f53 (lire, comparer :
+pas « résoudre f(x) ⩽ k ») ; 2de d86c9577, 2a249385, 5eec6d7d (sans exp ni ln ; F5 : modèle neuf).
+Bornes : `tcomp.json` (223, 340 : pas de théorie, couples carré/racine et exp/ln, **toute** fonction admise par
+ltc-8 ; 232 : les six fonctions seulement ; 234 : à partir du tableau ; 243 : Python ou langage naturel).
+Outils (classe B, aucun neuf) : ` ```courbe ` à plusieurs courbes colorées et `sur [a ; b]` (comme 9ad36217),
+`tracer: courbe … avec N points` (outil 60), ` ```variation `, case `answerKind: intervalles` avec `\cup`
+(comme 1spe-analyse-a/03), ` ```python-a-ecrire ` (comme a48f550e).
+
+| #   | Point | Sous-notion (nœud)                      | Modèle                                                 | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                                                                                              |
+| --- | ----- | --------------------------------------- | ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| R1  | 223   | Continuité › fonction réciproque        | Cours : la fonction réciproque                         | 2    | f(x) = x² sur [0 ; +∞[, g sa réciproque : g(b²) = ? (case : b) ; réciproque de exp : g(e^{a}) = ? (case : a) puis « g est la fonction… » (choix : ln, 1/exp, −exp, √) ; réciproque de x ↦ x² sur [0 ; +∞[ (choix : √x, 1/x², −x², x/2) ; f(x) = 2x + 3 (ou x³) : g(f(a)) lu en résolvant f(x) = y (case) ; « x ↦ x² sur ℝ a-t-elle une réciproque ? » (choix : non, f(−2) = f(2))          |
+| R2  | 340   | idem                                    | Courbe de la réciproque : symétrie par rapport à y = x | 2    | courbe de f (√x, eˣ, x³ sur [0 ; 2], 2x + 1) et trois autres courbes colorées + y = x en pointillés : « laquelle est celle de la réciproque ? » (choix par couleur) ; A(a ; b) sur C_f → point de C_g (choix : (b ; a), (−a ; b)…) ; transformation (choix) ; **tracer** la courbe de la réciproque de x ↦ x² sur [0 ; 3] point par point (`tracer: … avec 4 points`)                      |
+| R3  | 232   | Généralités sur les fonctions (notion)  | Problème : utiliser l'allure des courbes de référence  | 3    | courbe dessinée à chaque fois. eˣ = k : nombre de solutions selon le signe de k (case : 0 ou 1) ; ln x = k (case : 1) ; x² = k et x³ = k (case : 2 / 1 / 0) ; sur ]0 ; 1[, ranger x, x², x³ (choix) ; aire d'un carré x² < 9 pour x ⩾ 0 (intervalle) ; 1/x < k sur ]0 ; +∞[ (intervalle)                                                                                                   |
+| R4  | 234   | Généralités › variations                | Résoudre f(x) ⩽ k avec le tableau de variation         | 3    | tableau donné (croissante puis décroissante, ou l'inverse), avec f(α) = k et f(β) = k dans l'énoncé : f(x) ⩽ k → [a ; α] ∪ [β ; b] ; f(x) ⩾ k → [α ; β] ; f(x) < k (bornes ouvertes) ; k sous le minimum → ∅ (choix) ou tout l'intervalle ; fonction monotone (eˣ, ln en contexte) → un seul intervalle. Case `intervalles` ; erreurs : sens inversé, crochet fermé/ouvert, morceau oublié |
+| R5  | 243   | Continuité › encadrement d'une solution | Programmer la méthode de balayage en Python            | 4    | ` ```python-a-ecrire ` (format a48f550e) : `balayage(a, pas)` pour f croissante, f(a) < 0, renvoie `[x, x + pas]` où f change de signe ; f(x) = x³ + x − c, puis eˣ − c (`from math import exp`) ; une variation « à trous » : quelle condition dans `while` ? (choix : `f(x + pas) < 0`, `f(x) > 0`…) ; une variation « que renvoie `balayage(1, 0.1)` ? » (case : encadrement)           |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : R1, R2 sur « fonction réciproque » ; R3 sur la notion « Généralités sur les fonctions » ; R4 sur
+« variations » ; R5 sur « encadrement d'une solution » (les points y sont).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L13 Découpage : un modèle par point, 5 modèles. [oui]
+- L14 R1, R2 : surtout les deux couples du BO (carré/racine, exp/ln), plus une variation avec une autre fonction
+  (2x + 3, x³ sur [0 ; 2]) puisque ltc-8 admet toute fonction ; jamais la notation ∛ (F7). [oui]
+- L15 R2 : une variation « tracer point par point » (outil 60) en plus des choix de courbes. [oui]
+- L16 R3 : problèmes courts lus sur l'allure (nombre de solutions, comparer x, x², x³, résoudre), pas de
+  problème long en contexte (378 et 233 sont déjà couverts). [oui]
+- L17 R5 : balayage pour une fonction **croissante** seulement (f(a) < 0), comme le BO l'illustre ; pas de cas
+  décroissant. [oui]
