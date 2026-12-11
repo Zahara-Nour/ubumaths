@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-11, après l'état des lieux (§ 3)._
 
 - **État** : état des lieux fait (§ 3). Rien de codé.
 - **Prochaine action** : réponses de David aux questions Q1 à Q6 (§ 4), puis ADR, puis phase 0 (comportements, question d'accès).
-- **En attente de David** : Q1 à Q6 (§ 4).
+- **En attente de David** : Q1 à Q6 (§ 4) ; une ou plusieurs classes par distribution (§ 5).
 - **Pièges en cours** : nom de groupe jamais visible d'un élève (mineurs) ; tout ce que voit l'élève passe par `student_assignment_view` (une seule déclinaison par distribution aujourd'hui) ; ne pas décider seul.
 - **Worktree / branche** : aucun.
 
@@ -41,3 +41,27 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 - **Q4. Élève déplacé d'un groupe à l'autre en cours de travail** : sa fiche change (les exercices absents de sa nouvelle déclinaison disparaissent pour lui, comme un changement de version, ADR 0050 point 5), avec confirmation. Proposition : oui.
 - **Q5. Page « Progression »** : un seul tableau, colonnes = tous les exercices de toutes les déclinaisons ; une case grisée quand l'exercice n'est pas dans la fiche de l'élève ; un filtre par groupe. Proposition : oui.
 - **Q6. Impression et corrigé** : une distribution à trois groupes imprime trois fiches (une par groupe) et trois corrigés. Proposition : oui, au choix du prof (un groupe ou tous).
+
+## 5. Étude : une ou plusieurs classes par distribution (2026-12-11, demandée par David)
+
+**Faits**
+
+- Prod (lecture seule, 2026-12-11) : 12 distributions de fiches, **toutes à une seule classe**, aucune avec des élèves nommés. Les distributions à plusieurs classes, possibles depuis le 2025-12-12 (`worksheet_assignment_classes`), n'ont jamais servi.
+- Les fiches sont le **seul** contenu qui accepte plusieurs classes : les sept autres distributions (`exercise_`, `evaluation_`, `python_exercise_`, `python_file_`, `python_notebook_`, `blockly_exercise_`, `riddle_assignments`) ont une colonne `class_id` (une classe ou un élève par ligne).
+- La publication dans un chapitre crée **une distribution par classe** (`ensureWorksheetDistributed`, le chapitre appartient à une classe) ; le cahier de texte est celui d'une classe ; l'option A de `mon-travail` fait pointer le lien d'une fiche citée vers une distribution.
+- Plusieurs classes touchent 13 fichiers de `src` (jonction), dont la page « Progression » (titre « 4eA, 4eB »), le PATCH (`class_ids`, 50 au plus), l'accès élève.
+
+**Voie A — plusieurs classes par distribution (aujourd'hui)**
+
+- Pour : un seul réglage et une seule page « Progression » pour une fiche donnée à trois classes ; comparaison des classes sur une page.
+- Contre : les groupes de deux classes dans la même distribution ; « le reste » ambigu (Q3) ; une classe ajoutée après coup apporte ses groupes à ce moment-là (règle à écrire) ; le lien du cahier de la 4eA pointe vers une distribution que partage la 4eB : un réglage changé pour la 4eB change ce que voit la 4eA ; deux formes coexistent (publication de chapitre = une classe, formulaire = plusieurs) ; « Progression » demande un filtre par classe en plus du filtre par groupe.
+
+**Voie B — une classe par distribution (+ élèves nommés hors classe)**
+
+- Pour : les groupes sont ceux de LA classe, « le reste de la classe » dit vrai, Q3 disparaît ; même forme que le cahier de texte, les chapitres et les sept autres contenus ; une classe changée de réglage ne touche jamais une autre ; aucune donnée à reprendre (prod déjà à une classe).
+- Contre : une fiche pour trois classes = trois distributions, trois pages « Progression » ; changer un réglage commun = le faire trois fois. Parade : le formulaire garde la case « plusieurs classes » et crée **une distribution par classe cochée**, mêmes réglages au départ ; ensuite chacune vit sa vie.
+- Coût : contrainte d'unicité sur `worksheet_assignment_classes.assignment_id` (restriction, rien de perdu en prod), PATCH à un seul `class_id`, formulaire.
+
+**Voie C — plusieurs classes, groupes seulement à une classe** : écartée en recommandation, deux règles à expliquer pour un cas jamais utilisé.
+
+**Recommandation de Claude** : voie B avec la parade (formulaire à plusieurs classes → une distribution par classe). Décision à David.
