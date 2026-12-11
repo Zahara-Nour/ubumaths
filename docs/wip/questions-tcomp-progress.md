@@ -6,18 +6,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3879._
+_Mis à jour le 2026-12-11, après #3880._
 
 - **État** : lots 0a-0c, 1, 2, 3 publiés : **144 / 179 points**. Lot 4 « réciproque, allure, f(x) ⩽ k, balayage »
-  (5 modèles, § 12) : fichiers mergés (#3879), **pas encore en base**.
-- **Prochaine action** : David crée les brouillons en prod depuis le worktree de la suite
-  (`create-questions --publier --dir /Users/david/Coding/js/ubumaths-wt-questions-tcomp-lot4-rangement/scripts/questions/tcomp-4-fonctions`),
-  puis commit des `id`, migration de rangement générée, PR, `db:migrate`, relecture, publication.
-- **En attente de David** : la commande de création des brouillons.
+  (5 modèles, § 12) : brouillons en prod, rangés et tagués (#3880, `db:migrate` joué, relu en prod).
+- **Prochaine action** : après la relecture de David, lire les verdicts en base (`question_template_reviews`),
+  `publier-lot.ts --dir scripts/questions/tcomp-4-fonctions` en simulation, David publie ; puis les ~30 points
+  restants (relevé § 11).
+- **En attente de David** : relecture dans
+  `/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (branche « Fonctions »).
 - **Pièges en cours** : messages d'erreurs prévues réécrits (`f(x)` → `f\left( x \right)`, `e^{a}` →
   `\exponentialE^a`) ; `answerKind: intervalles` case par case quand un modèle mêle nombres et intervalles ;
   `nom=` de courbe = `C_…` seulement ; variation `python-a-ecrire` = spec « compté juste d'office ».
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot4-rangement` · `feat/questions-tcomp-lot4-rangement`.
+- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -447,3 +448,8 @@ PR des fichiers mergée (#3879). Brouillons créés en prod par David le 2026-12
 phase 0 (aucun accès gagné ni perdu).
 
 `security-auditor` : aucun finding.
+
+Mergé (#3880), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 5 brouillons sur leur
+nœud (2 sur « fonction réciproque », 1 sur « Généralités sur les fonctions », 1 sur « variations », 1 sur
+« encadrement d'une solution »), un point chacun. Relecture :
+`/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (branche « Fonctions »).
