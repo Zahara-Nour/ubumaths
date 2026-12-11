@@ -6,16 +6,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3862._
+_Mis à jour le 2026-12-11, après la publication du lot 1._
 
-- **État** : lots 0a, 0b, 0c en prod (122 / 179 points). Lot 1 « suites » (§ 9) : 9 modèles neufs (206, 207, 208, 211,
-  215, 217 × 2, 218, 332) créés en **brouillon** en prod, rangés et tagués (#3859, #3862, `db:migrate` joué).
-- **Prochaine action** : si les 9 ne sont pas encore publiés (`status`), redonner à David la commande
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-1-suites --publier` (simulation verte le
-  2026-12-11), puis vérifier `published` en base. Ensuite lot 2 « limites de fonctions » (221, 334-338, 378), puis les
-  autres thèmes du § 5.
-- **En attente de David** : la publication du lot 1 (relecture validée par David le 2026-12-11, « je valide la
-  relecture », sans verdict enregistré en base).
+- **État** : lots 0a, 0b, 0c et lot 1 « suites » (§ 9, 9 modèles neufs) en prod et **publiés** : **130 / 179 points**
+  couverts (relu en base le 2026-12-11).
+- **Prochaine action** : phase 0 du lot 2 « limites de fonctions » (221, 334-338, 378 ; 338 sans a6b6db45, Q8),
+  puis les autres thèmes du § 5 (ln et dérivées avec 228 / 342 / 343, intégration avec 269, lois discrètes avec 359…).
+- **En attente de David** : rien.
 - **Pièges en cours** : messages d'erreurs prévues réécrits avec espaces (`$q > 1$`) ; réponse d'un ` ```ranger ` =
   ordre affiché (5 étapes : `4 0 1 2 3`) ; `-t` de vitest sur ce test = nom du fichier de migration. Toujours :
   modèle partagé corrigé en place = Tle spé / 1re spé touchées ; points déplacés = anciens tests de migration.
@@ -257,3 +254,4 @@ nœud, chacun avec son point. Relecture : `/dev/modeles?noeud=T_COMP~bfe69202-e5
 (branche « Suites » de Tle compl., brouillons : exactement les 9 du lot).
 Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun verdict en base ; `publier-lot.ts` en
 simulation : 9 brouillons passent le contrôle.
+Publié par David le 2026-12-11 (`publier-lot.ts --publier`) : 9/9 `published`, relu en base ; 130 / 179 points couverts.
