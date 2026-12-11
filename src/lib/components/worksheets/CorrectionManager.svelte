@@ -526,13 +526,17 @@
 
 		{#if groupItems.length > 0}
 			<!-- Distribution par groupes : le corrigé de quelle fiche (ADR 0054, Q6) -->
-			<MySelect
-				type="single"
-				bind:value={correctionGroupId}
-				items={groupItems}
-				class="h-8 w-44 text-xs"
-				triggerAriaLabel="Corrigé de"
-			/>
+			<div class="flex items-center gap-2">
+				<span class="text-xs text-muted-foreground">Corrigé de :</span>
+				<MySelect
+					type="single"
+					bind:value={correctionGroupId}
+					items={groupItems}
+					triggerClass="h-8 text-xs"
+					triggerAriaLabel="Corrigé de"
+					fitContent
+				/>
+			</div>
 		{/if}
 
 		<!-- PDF preview -->

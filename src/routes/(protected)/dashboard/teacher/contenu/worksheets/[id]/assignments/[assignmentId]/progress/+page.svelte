@@ -64,8 +64,8 @@
 		<p class="text-sm text-muted-foreground">
 			{#if data.className}{data.className} ·{/if}
 			{#if hasGroups}
-				{data.groups.length + 1} fiches (reste de la classe et {data.groups.length}
-				{data.groups.length > 1 ? 'groupes' : 'groupe'})
+				{data.groups.length}
+				{data.groups.length > 1 ? 'groupes' : 'groupe'} et le reste de la classe
 			{:else}
 				{data.exerciseCount}
 				{data.exerciseCount > 1 ? 'exercices' : 'exercice'}
