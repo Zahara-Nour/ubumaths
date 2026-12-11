@@ -779,7 +779,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_assignment_views(p_assignment_ids uuid[])': {
 		categorie: 'auth-uid',
 		justification:
-			'pour chaque affectation donnée (500 au plus), la version et la déclinaison que auth.uid() lit (student_assignment_view : classe active, nommé, ou ancien membre à celles de son départ) ; aucune ligne pour une affectation qu’il n’atteint pas ; ni nom de déclinaison ni historique rendu (ADR 0050, Q30)'
+			'pour chaque affectation donnée (500 au plus), la version, la déclinaison et le guidage que auth.uid() lit (student_assignment_view : classe active, nommé, ou ancien membre à la version de son départ ; déclinaison et guidage de SON groupe) ; aucune ligne pour une affectation qu’il n’atteint pas ; ni nom ni identifiant de groupe, ni nom de déclinaison, ni historique rendu (ADR 0050, Q30 ; ADR 0054)'
 	},
 	'student_worksheet_line_labels(p_assignment_id uuid)': {
 		categorie: 'auth-uid',

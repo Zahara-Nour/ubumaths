@@ -190,8 +190,8 @@ depuis `20261211121641`) : la suppression d'un compte efface ses adhésions en c
 ne lit aucune ligne**, pas même la sienne (le nom d'un groupe ne lui est jamais visible) ; `anon`
 rien. Écran : carte « Groupes » de la page Classes
 ([comptes-classes-ecoles.md § Professeur](comptes-classes-ecoles.md#professeur)). Test :
-`tests/integration/groupes-de-la-classe.test.ts`. La recopie dans une distribution de fiche vient
-ensuite (PR 3 du chantier).
+`tests/integration/groupes-de-la-classe.test.ts`. La recopie dans une distribution de fiche :
+§ Fiches, « Groupes d'une distribution ».
 
 **Import d'élèves** : deux ordres possibles, à toujours considérer. Import puis connexion : la ligne
 `pending_students` est activée à la première connexion (`handle_new_user` crée profil et
@@ -677,6 +677,25 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   affectation (`guided` par défaut, `intermediate`, `autonomous`) — [ADR 0023](../adr/0023-copie-d-une-fiche-niveau-de-guidage-par-affectation.md).
   L'élève visé lit celui de sa propre affectation, jamais celui d'un autre groupe (test :
   `tests/integration/worksheet-assignment-guidance-level.test.ts`).
+  **Groupes d'une distribution** (ADR 0054 points 6-9, `20261211125342`) :
+  `worksheet_assignment_groups` (distribution, nom 1-40 unique casse ignorée, déclinaison — FK NO
+  ACTION : une déclinaison utilisée par un groupe ne se supprime pas —, guidage, position) et
+  `worksheet_assignment_group_members` (clé `(assignment_id, student_id)` : un groupe par élève et par
+  distribution). Règles en base (déclencheurs INVOKER) : `WG001` déclinaison d'une autre fiche,
+  `WG002` distribution sans classe (élèves choisis), `WG003` plus de 12 groupes, `WG004` élève non
+  actif de la classe. `set_worksheet_assignment_groups(distribution, jsonb)` (INVOKER) remplace tous
+  les groupes d'un geste, tout ou rien (`WG005` distribution introuvable ou non modifiable, `WG006`
+  plus de 200 élèves dans un groupe). La classe retirée de la distribution emporte ses groupes
+  (`worksheet_assignment_class_retire_les_groupes`, DEFINER : cascade possible sous
+  `supabase_auth_admin`). Accès : professeur et admin, sur une distribution qu'ils voient ; **un élève
+  ne lit aucune ligne de groupe**. Ce que lit l'élève : `student_assignment_view(s)` rend aussi
+  `guidance_level` ; déclinaison et guidage de **son** groupe, sinon ceux de la distribution (le
+  reste de la classe) ; ni nom ni identifiant de groupe. **Ancien élève** (Q8) : au départ
+  (`class_members_garde_son_groupe`, DEFINER), `worksheet_assignment_departure_groups` note le réglage
+  de son groupe dans chaque distribution de la classe (vide sans groupe), puis il sort de ces groupes ;
+  il garde la version de l'historique (Q30) et la déclinaison et le guidage de son groupe au départ.
+  Aucune policy sur cette table. Test : `tests/integration/groupes-de-la-distribution.test.ts`.
+  _Vérifié le 2026-12-11._
 - `worksheet_error_reports` (signalement d'un élève sur un exercice de fiche) : l'élève le crée en
   attente, seulement sur une ligne de la version et de la déclinaison de l'affectation citée
   (`student_can_report_worksheet_line`, SECURITY DEFINER ; lisible par une autre de ses affectations

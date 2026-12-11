@@ -23,6 +23,7 @@ import {
 	arcToSVG,
 	sectorToSVG,
 	annulusToSVG,
+	zoneToSVG,
 	angleToSVG,
 	segmentMarkToSVG,
 	textToSVG,
@@ -41,6 +42,8 @@ import {
 	roughCircle,
 	roughArc,
 	roughPolygon,
+	roughZone,
+	zoneRoughOptions,
 	roughAngle,
 	roughSegmentMark,
 	roughVectorHTML
@@ -163,6 +166,24 @@ export function exportToSVG(
 		lines.push(
 			`  <image href="${escapeXml(svg.url)}" x="${r(svg.x)}" y="${r(svg.y)}" width="${r(svg.width)}"${heightAttr} opacity="${sty.opacity ?? 1}" preserveAspectRatio="xMidYMid meet"${imageTransformAttr(svg)} />`
 		);
+	}
+
+	// Pass 0b: zones (`zone(...)`) — remplies, sans bord, sous les traits
+	for (const el of elements) {
+		if (!el.visible || el.type !== 'zone') continue;
+		const sty = resolvePrintStyle(el, figure.defaults);
+		const svg = zoneToSVG(el.id, figure, transformer);
+		if (!svg) continue;
+		if (useRough(sty, el.type)) {
+			const opacity = sty.roughFillStyle === 'solid' ? sty.opacity * sty.fillOpacity : sty.opacity;
+			const opts = zoneRoughOptions(roughOpts(el.id, sty), sty);
+			lines.push(roughHTML(roughZone(rc!, svg.path, opts), opacity));
+		} else {
+			const opacityAttr = sty.opacity < 1 ? ` opacity="${sty.opacity}"` : '';
+			lines.push(
+				`  <path d="${svg.path}" stroke="none" fill="${sty.fillColor ?? sty.color}" fill-opacity="${sty.fillOpacity}"${opacityAttr} />`
+			);
+		}
 	}
 
 	// Pass 1: segments, lines, rays

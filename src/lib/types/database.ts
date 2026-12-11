@@ -14240,6 +14240,80 @@ export type Database = {
 					}
 				];
 			};
+			worksheet_assignment_departure_groups: {
+				Row: {
+					assignment_id: string;
+					class_id: string;
+					departed_at: string;
+					guidance_level: string | null;
+					id: string;
+					student_id: string;
+					worksheet_track_id: string | null;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id: string;
+					class_id: string;
+					departed_at?: string;
+					guidance_level?: string | null;
+					id?: string;
+					student_id: string;
+					worksheet_track_id?: string | null;
+				};
+				Update: {
+					assignment_id?: string;
+					class_id?: string;
+					departed_at?: string;
+					guidance_level?: string | null;
+					id?: string;
+					student_id?: string;
+					worksheet_track_id?: string | null;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_assignment_departure_groups_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_departure_groups_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_departure_groups_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_departure_groups_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_departure_groups_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_departure_groups_worksheet_track_id_fkey';
+						columns: ['worksheet_track_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_tracks';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			worksheet_assignment_exercise_settings: {
 				Row: {
 					assignment_id: string;
@@ -14279,6 +14353,106 @@ export type Database = {
 						columns: ['assignment_id'];
 						isOneToOne: false;
 						referencedRelation: 'worksheet_assignments';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			worksheet_assignment_group_members: {
+				Row: {
+					assignment_id: string;
+					created_at: string;
+					group_id: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id: string;
+					created_at?: string;
+					group_id: string;
+					student_id: string;
+				};
+				Update: {
+					assignment_id?: string;
+					created_at?: string;
+					group_id?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_assignment_group_members_group';
+						columns: ['group_id', 'assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_assignment_groups';
+						referencedColumns: ['id', 'assignment_id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_group_members_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_group_members_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_group_members_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			worksheet_assignment_groups: {
+				Row: {
+					assignment_id: string;
+					created_at: string;
+					guidance_level: string;
+					id: string;
+					name: string;
+					position: number;
+					updated_at: string;
+					worksheet_track_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id: string;
+					created_at?: string;
+					guidance_level: string;
+					id?: string;
+					name: string;
+					position?: number;
+					updated_at?: string;
+					worksheet_track_id: string;
+				};
+				Update: {
+					assignment_id?: string;
+					created_at?: string;
+					guidance_level?: string;
+					id?: string;
+					name?: string;
+					position?: number;
+					updated_at?: string;
+					worksheet_track_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_assignment_groups_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_groups_worksheet_track_id_fkey';
+						columns: ['worksheet_track_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_tracks';
 						referencedColumns: ['id'];
 					}
 				];
@@ -17795,6 +17969,10 @@ export type Database = {
 				Args: { p_date: string; p_riddle_id: string; p_selected_by: string };
 				Returns: string;
 			};
+			set_worksheet_assignment_groups: {
+				Args: { p_assignment_id: string; p_groups: Json };
+				Returns: undefined;
+			};
 			set_worn_avatar: { Args: { p_avatar: string; p_student_id: string }; Returns: Json };
 			shared_coursework_is_restricted: {
 				Args: { p_shared_coursework_id: string };
@@ -17817,6 +17995,7 @@ export type Database = {
 			student_assignment_view: {
 				Args: { p_assignment_id: string };
 				Returns: {
+					guidance_level: string;
 					worksheet_track_id: string;
 					worksheet_version_id: string;
 				}[];
@@ -17825,6 +18004,7 @@ export type Database = {
 				Args: { p_assignment_ids: string[] };
 				Returns: {
 					assignment_id: string;
+					guidance_level: string;
 					worksheet_track_id: string;
 					worksheet_version_id: string;
 				}[];

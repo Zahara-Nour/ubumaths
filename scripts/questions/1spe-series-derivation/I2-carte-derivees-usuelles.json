@@ -1,0 +1,31 @@
+{
+	"id": "f22234af-f725-4eb7-82c3-4566c09c40f8",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions dérivées",
+		"point": "1SPE-263"
+	},
+	"title": "Cours : tableau des dérivées usuelles",
+	"description": "Carte de cours : dérivées des fonctions usuelles et ensembles de dérivabilité.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dérivées des fonctions usuelles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"- $k$ (constante) : $0$ ; $x$ : $1$\n- $x^2$ : $2x$ ; $x^3$ : $3x^2$\n- $x^n$ ($n$ entier relatif) : $nx^{n-1}$ (sur $\\mathbb{R}^*$ si $n<0$)\n- $\\dfrac{1}{x}$ : $-\\dfrac{1}{x^2}$, sur $]-\\infty\\,;0[$ et sur $]0\\,;+\\infty[$\n- $\\sqrt{x}$ : $\\dfrac{1}{2\\sqrt{x}}$, sur $]0\\,;+\\infty[$ (pas en $0$)"
+				]
+			},
+			"hint": "Commence par $x^n$ : beaucoup en découlent."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

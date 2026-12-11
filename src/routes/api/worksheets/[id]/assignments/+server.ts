@@ -7,7 +7,9 @@
  *
  * - `class_ids[]` : une distribution PAR classe cochée, mêmes réglages ;
  * - `student_ids[]` : une distribution pour ces élèves choisis ;
- * - jamais les deux (400) ; `class_id` seul (ancien champ) est fusionné dans `class_ids`.
+ * - jamais les deux (400) ; `class_id` seul (ancien champ) est fusionné dans `class_ids` ;
+ * - `groups[]` (ADR 0054, point 6) : la distribution à UNE classe est différenciée dès sa création
+ *   (groupes recopiés de la classe et ajustés par le formulaire).
  * Réponse : `assignments` (toutes) et `assignment` (la première).
  */
 
@@ -28,6 +30,13 @@ import { getCorrectionReleaseStatus } from '#lib/server/worksheets/correction-re
 import { guidanceLevelSchema } from '#lib/server/validation/worksheets.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { CLASS_OR_STUDENTS_MESSAGE } from '#lib/server/worksheets/assignment-target.ts';
+import {
+	assignmentGroupsSchema,
+	writeAssignmentGroups
+} from '#lib/server/worksheets/assignment-groups.ts';
+
+/** Des groupes pour plusieurs classes, ou pour des élèves choisis */
+const GROUPS_ONE_CLASS_MESSAGE = 'Les groupes se règlent pour une seule classe à la fois';
 
 const logger = createServerLogger('api/worksheets/[id]/assignments/+server');
 
@@ -84,7 +93,9 @@ const createAssignmentSchema = z
 		// La version distribuée (ADR 0050, A4) : sans elle, la dernière prête
 		worksheet_version_id: z.string().uuid().optional(),
 		// La déclinaison distribuée (ADR 0050, point 11, Q31) : sans elle, la principale
-		worksheet_track_id: z.string().uuid().optional()
+		worksheet_track_id: z.string().uuid().optional(),
+		// Les groupes de la distribution (ADR 0054, point 6) : une seule classe
+		groups: assignmentGroupsSchema.optional().default([])
 	})
 	.refine(
 		(data) => {
@@ -105,6 +116,15 @@ const createAssignmentSchema = z
 			return classIds.length === 0 || data.student_ids.length === 0;
 		},
 		{ message: CLASS_OR_STUDENTS_MESSAGE, path: ['student_ids'] }
+	)
+	// Des groupes : une seule classe, pas d'élèves choisis (ADR 0054, points 5 et 9)
+	.refine(
+		(data) => {
+			if (data.groups.length === 0) return true;
+			const classIds = new Set([...(data.class_id ? [data.class_id] : []), ...data.class_ids]);
+			return classIds.size === 1 && data.student_ids.length === 0;
+		},
+		{ message: GROUPS_ONE_CLASS_MESSAGE, path: ['groups'] }
 	);
 
 /** « Affectation créée » ou « 3 affectations créées » */
@@ -489,6 +509,27 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 				logger.error('Destinataires non écrits :', recipientsError);
 				await undo();
 				throw error(500, 'Impossible d’affecter la fiche');
+			}
+
+			// Les groupes (une seule classe, vérifié par le schéma) : personne n'a encore commencé
+			if (data.groups.length > 0) {
+				const groupsResult = await writeAssignmentGroups(
+					locals.supabase,
+					{ id: assignmentId, worksheet_version_id: versionId, worksheet_track_id: trackId },
+					data.groups,
+					{ confirm: true }
+				).catch((cause: unknown) => {
+					logger.error('Groupes non écrits :', cause);
+					return {
+						ok: false as const,
+						status: 500,
+						message: 'Impossible d’enregistrer les groupes'
+					};
+				});
+				if (!groupsResult.ok) {
+					await undo();
+					throw error(groupsResult.status, groupsResult.message);
+				}
 			}
 		}
 

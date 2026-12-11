@@ -342,6 +342,10 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   traduits dans `src/lib/server/class-groups.ts`. Les comptes masqués par le mode test restent dans
   leur groupe quand le prof enregistre. Règles et accès :
   [base-de-donnees.md § Établissement et personnes](base-de-donnees.md#établissement-et-personnes).
+  `GET /api/classes/[classId]/groups` (`src/routes/api/classes/[classId]/groups/+server.ts`,
+  professeur ou admin) rend ces groupes, élèves actifs seulement, au formulaire de distribution
+  qui les recopie ([fiches-et-pdf.md](fiches-et-pdf.md), « Différencier par groupes »).
+  _Vérifié le 2026-12-11._
 - Aides de lecture : `src/lib/server/students.ts`. `getTeacherClassesWithCounts` (fonction SQL
   `get_teacher_classes_with_data`), `getTeacherClassesWithStudents` (fonction SQL
   `get_teacher_classes_with_students` : seuls les élèves encore dans la classe, `status = 'active'`,

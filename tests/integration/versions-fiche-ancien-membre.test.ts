@@ -310,7 +310,13 @@ async function vues(client: SupabaseClient, ids: string[]): Promise<Vue[]> {
 		p_assignment_ids: ids
 	});
 	expect(error).toBeNull();
-	return (data ?? []) as Vue[];
+	// Version et déclinaison seulement : le guidage (ADR 0054) a son test,
+	// groupes-de-la-distribution.test.ts
+	return ((data ?? []) as Vue[]).map((v) => ({
+		assignment_id: v.assignment_id,
+		worksheet_version_id: v.worksheet_version_id,
+		worksheet_track_id: v.worksheet_track_id
+	}));
 }
 
 async function localsOf(compte: Compte, client: SupabaseClient): Promise<App.Locals> {

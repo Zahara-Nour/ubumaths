@@ -802,6 +802,45 @@ export function annulusToSVG(
 }
 
 // =============================================================================
+// Zone rendering (surface bordée de segments et d'arcs — `zone(...)`)
+// =============================================================================
+
+export interface ZoneSVG {
+	/** Chemin fermé (M … L / A … Z), à remplir sans trait. */
+	path: string;
+}
+
+/**
+ * Chemin SVG d'une zone : coins reliés par `L`, morceaux d'arcs par `A` (sens
+ * trigo en maths = drapeau de balayage 0, l'axe des y étant inversé). `null`
+ * si la zone est indéfinie (un coin a quitté son arc).
+ */
+export function zoneToSVG(
+	id: string,
+	figure: Figure,
+	transformer: CoordinateTransformer
+): ZoneSVG | null {
+	const contour = figure.getZoneContour(id);
+	if (!contour) return null;
+	const round = (n: number) => Math.round(n * 100) / 100;
+	const start = transformer.mathToSvg(contour.start.x, contour.start.y);
+	const parts = [`M ${round(start.x)} ${round(start.y)}`];
+	for (const piece of contour.pieces) {
+		const to = transformer.mathToSvg(piece.to.x, piece.to.y);
+		if (piece.kind === 'line' || Math.abs(piece.sweep) < 1e-9) {
+			parts.push(`L ${round(to.x)} ${round(to.y)}`);
+			continue;
+		}
+		const rPx = round(piece.r * transformer.scaleX);
+		const largeArc = Math.abs(piece.sweep) > Math.PI ? 1 : 0;
+		const sweepFlag = piece.sweep > 0 ? 0 : 1;
+		parts.push(`A ${rPx} ${rPx} 0 ${largeArc} ${sweepFlag} ${round(to.x)} ${round(to.y)}`);
+	}
+	parts.push('Z');
+	return { path: parts.join(' ') };
+}
+
+// =============================================================================
 // Angle rendering (first-class GeoAngle)
 // =============================================================================
 

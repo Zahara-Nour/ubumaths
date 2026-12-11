@@ -1,0 +1,228 @@
+{
+	"id": "3adc9a3f-884d-4187-8ddf-9e206058f84b",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-269"
+	},
+	"title": "Méthode : taux de variation ou nombre dérivé ?",
+	"description": "En contexte : moyenne sur une durée → taux ; valeur à un instant → nombre dérivé ; total → différence.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cycliste a parcouru $d(t)$ kilomètres au bout de $t$ heures. On veut sa vitesse moyenne entre la $1^\\text{re}$ et la $3^\\text{e}$ heure. Sans faire le calcul : que calcule-t-on ?\n\n```choix\n- un taux de variation $\\dfrac{f(b)-f(a)}{b-a}$\n- un nombre dérivé $f'(a)$\n- une image $f(a)$\n- une différence $f(b)-f(a)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une vitesse moyenne est une distance divisée par une durée : $\\dfrac{d(3)-d(1)}{3-1}$, un taux de variation."
+				]
+			},
+			"hint": "Moyenne sur une durée, ou valeur à un instant précis ?"
+		},
+		{
+			"statement": "Un cycliste a parcouru $d(t)$ kilomètres au bout de $t$ heures. On veut la vitesse qu'affiche son compteur à l'instant $t=2$. Sans faire le calcul : que calcule-t-on ?\n\n```choix\n- un nombre dérivé $f'(a)$\n- un taux de variation $\\dfrac{f(b)-f(a)}{b-a}$\n- une image $f(a)$\n- une différence $f(b)-f(a)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le compteur affiche la vitesse à un instant précis : la vitesse instantanée $d'(2)$, un nombre dérivé."
+				]
+			},
+			"hint": "Moyenne sur une durée, ou valeur à un instant précis ?"
+		},
+		{
+			"statement": "Le coût de production de $q$ objets est $C(q)$ euros. On veut le coût marginal pour $q=100$ : le coût, à peu près, d'un objet de plus. Sans faire le calcul : que calcule-t-on ?\n\n```choix\n- un nombre dérivé $f'(a)$\n- un taux de variation $\\dfrac{f(b)-f(a)}{b-a}$\n- une image $f(a)$\n- une différence $f(b)-f(a)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Le coût marginal pour $q=100$ est le nombre dérivé $C'(100)$."]
+			},
+			"hint": "Le coût marginal est la « vitesse » à laquelle le coût augmente."
+		},
+		{
+			"statement": "Une population compte $P(t)$ habitants au bout de $t$ années. On veut savoir de combien d'habitants elle a augmenté en tout entre $t=0$ et $t=5$. Sans faire le calcul : que calcule-t-on ?\n\n```choix\n- une différence $f(b)-f(a)$\n- un taux de variation $\\dfrac{f(b)-f(a)}{b-a}$\n- un nombre dérivé $f'(a)$\n- une image $f(a)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'augmentation totale est $P(5)-P(0)$ : une différence, sans division.",
+					"Le taux de variation $\\dfrac{P(5)-P(0)}{5}$ donnerait l'augmentation moyenne par an."
+				]
+			},
+			"hint": "Veut-on une augmentation totale, une augmentation par an, ou une valeur à un instant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,123 @@
+{
+	"id": "10d5dfa8-88fa-472a-9495-6afd040e0c11",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-282"
+	},
+	"title": "Cours : f′(a) = 0 suffit-il pour un extremum ?",
+	"description": "Vrai ou faux : une dérivée nulle ne suffit pas, il faut un changement de signe (x³ en 0).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : si $f'(a)=0$, alors $f$ admet un extremum en $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Contre-exemple : $f(x)=x^3$. On a $f'(0)=0$, mais $f$ est croissante sur $\\mathbb{R}$ : pas d'extremum en $0$.",
+					"Il faut que $f'$ **change de signe** en $a$."
+				]
+			},
+			"hint": "Pense à la fonction cube en $0$."
+		},
+		{
+			"statement": "Vrai ou faux : si $f'$ s'annule en $a$ en changeant de signe, alors $f$ admet un extremum en $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Si $f'$ passe de $+$ à $-$, $f$ croît puis décroît : maximum en $a$.",
+					"Si $f'$ passe de $-$ à $+$ : minimum en $a$."
+				]
+			},
+			"hint": "Dessine le tableau de variations correspondant."
+		},
+		{
+			"statement": "Vrai ou faux : pour $f(x)=x^3$, on a $f'(0)=0$, et $f$ admet un extremum en $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $f'(0)=3\\times0^2=0$, mais $f'(x)=3x^2\\geqslant0$ ne change pas de signe : $f$ est croissante sur $\\mathbb{R}$.",
+					"Pas d'extremum en $0$."
+				]
+			},
+			"hint": "Étudie le signe de $f'(x)=3x^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

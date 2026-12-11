@@ -215,6 +215,14 @@
 				style:fill={s.fill ?? 'none'}
 				fill-opacity={s.fill ? s.fillOpacity : undefined}
 			/>
+		{:else if s.kind === 'zone'}
+			<path
+				data-element={s.elementId}
+				d={s.d}
+				stroke="none"
+				style:fill={s.fill}
+				fill-opacity={s.fillOpacity}
+			/>
 		{:else if s.kind === 'path'}
 			<path
 				data-element={s.elementId}

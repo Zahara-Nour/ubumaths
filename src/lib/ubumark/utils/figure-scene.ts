@@ -205,6 +205,7 @@ const DRAWABLE_TYPES: ReadonlySet<string> = new Set([
 	'arcByAngles',
 	'arcByPoints',
 	'polygon',
+	'zone',
 	'angle',
 	'segmentMark',
 	'text'

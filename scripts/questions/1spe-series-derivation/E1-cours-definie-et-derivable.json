@@ -1,0 +1,155 @@
+{
+	"id": "80e1e017-2373-45e0-a9b6-91008535b31a",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > dérivabilité en un point",
+		"point": "1SPE-267"
+	},
+	"title": "Cours : définie en a, dérivable en a ?",
+	"description": "Vrai ou faux sur la dérivabilité : valeur absolue et racine carrée en 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : la fonction valeur absolue est dérivable en $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Entre $0$ et $h$, le taux de variation de $x\\mapsto|x|$ vaut $\\dfrac{|h|}{h}$ : $1$ si $h>0$, $-1$ si $h<0$.",
+					"Il n'a pas de limite quand $h$ tend vers $0$ : la valeur absolue n'est pas dérivable en $0$."
+				]
+			},
+			"hint": "Calcule le taux de variation entre $0$ et $h$, pour $h>0$ puis pour $h<0$."
+		},
+		{
+			"statement": "Vrai ou faux : une fonction définie en $a$ est toujours dérivable en $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} La valeur absolue est définie en $0$ mais n'y est pas dérivable ; la racine carrée aussi."
+				]
+			},
+			"hint": "Pense à la valeur absolue en $0$."
+		},
+		{
+			"statement": "Vrai ou faux : la fonction racine carrée est définie en $0$, mais n'est pas dérivable en $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Entre $0$ et $h>0$, le taux de variation vaut $\\dfrac{\\sqrt h}{h}=\\dfrac{1}{\\sqrt h}$, qui devient aussi grand qu'on veut quand $h$ tend vers $0$ : pas de limite réelle."
+				]
+			},
+			"hint": "Simplifie le taux de variation $\\dfrac{\\sqrt h-\\sqrt0}{h}$."
+		},
+		{
+			"statement": "Vrai ou faux : la fonction valeur absolue est dérivable en $2$, et son nombre dérivé en $2$ vaut $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Près de $2$, $|x|=x$ : la fonction coïncide avec $x\\mapsto x$, de dérivée $1$.",
+					"Seul $0$ pose problème."
+				]
+			},
+			"hint": "Que vaut $|x|$ quand $x$ est proche de $2$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

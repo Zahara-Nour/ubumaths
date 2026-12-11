@@ -474,8 +474,10 @@ inventaire numéroté A1…J8 dans `docs/archive/wip/constructions-bibliotheque-
 avec un filtre par niveau ; une page par manière, groupées côte à côte ; niveau = premier niveau
 où le programme cite la construction, prolongements possibles compris (ogive, Reuleaux, droite
 d'Euler en 5e). Écartées : J7 (trisection à la règle marquée, un instrument neuf pour une page) et
-F1 (symétrique sur quadrillage, fond quadrillé). Rosaces, Reuleaux et ogive en traits seuls
-(remplissage entre arcs : outil n° 120 de `docs/wip/outils-manquants.md`). Le retrait du
+F1 (symétrique sur quadrillage, fond quadrillé). Rosaces, Reuleaux et ogive en traits seuls ;
+le remplissage entre arcs existe depuis l'outil n° 120 (`zone(…)`, `dsl-builtins.md` § 3 : la zone
+apparaît d'un coup, en un pas sans instrument, sous les traits), pages à remplir dans une PR de
+contenu à part. Le retrait du
 convertisseur XML InstrumenPoche (`/constructions/conversion`, `converter.ts`) est fait le
 2026-12-10 : toutes les pages sont écrites de zéro, il ne servait plus.
 

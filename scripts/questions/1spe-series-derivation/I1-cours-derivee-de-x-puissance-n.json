@@ -1,0 +1,200 @@
+{
+	"id": "c9ef23bd-f28d-4e86-82ff-2d7b483edeaf",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions dérivées",
+		"point": "1SPE-266"
+	},
+	"title": "Cours : dérivée de x puissance n, n entier relatif",
+	"description": "Choisir (xⁿ)′ = nxⁿ⁻¹, n positif ou négatif.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour $n$ entier naturel non nul, la dérivée de $x\\mapsto x^n$ est :\n\n```choix\n- $x\\mapsto nx^{n-1}$\n- $x\\mapsto nx^{n+1}$\n- $x\\mapsto x^{n-1}$\n- $x\\mapsto (n-1)x^{n}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["On multiplie par l'exposant, puis on le diminue de $1$ : $(x^n)'=nx^{n-1}$."]
+			},
+			"hint": "Vérifie avec $n=2$ : la dérivée de $x^2$ est $2x$."
+		},
+		{
+			"statement": "La dérivée de $x\\mapsto x^{ {{n}} }$ est :\n\n```choix\n- $x\\mapsto {{n}}x^{ {{eval:n-1}} }$\n- $x\\mapsto {{n}}x^{ {{eval:n+1}} }$\n- $x\\mapsto x^{ {{eval:n-1}} }$\n- $x\\mapsto {{eval:n-1}}x^{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$(x^n)'=nx^{n-1}$ avec $n={{n}}$ : $(x^{ {{n}} })'={{n}}x^{ {{eval:n-1}} }$."]
+			},
+			"hint": "On multiplie par l'exposant, puis on le diminue de $1$."
+		},
+		{
+			"statement": "Sur $\\mathbb{R}^*$, la dérivée de $x\\mapsto x^{-{{n}}}$ est :\n\n```choix\n- $x\\mapsto -{{n}}x^{-{{eval:n+1}}}$\n- $x\\mapsto -{{n}}x^{-{{eval:n-1}}}$\n- $x\\mapsto {{n}}x^{-{{eval:n+1}}}$\n- $x\\mapsto -{{n}}x^{ {{eval:n-1}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La formule $(x^n)'=nx^{n-1}$ vaut aussi pour $n$ entier négatif.",
+					"Avec l'exposant $-{{n}}$ : $-{{n}}x^{-{{n}}-1}=-{{n}}x^{-{{eval:n+1}}}$."
+				]
+			},
+			"hint": "Diminuer l'exposant $-{{n}}$ de $1$, cela donne combien ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

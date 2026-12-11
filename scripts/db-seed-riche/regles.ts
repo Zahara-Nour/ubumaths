@@ -133,6 +133,11 @@ export const INVENTE: readonly string[] = [
 	'worksheet_assignment_exercise_settings',
 	// Écrite par le déclencheur des affectations (ADR 0050, Q30)
 	'worksheet_assignment_history',
+	// Groupes d'une distribution (ADR 0054) : noms et membres, jamais copiés ; réglage au départ
+	// écrit par le déclencheur de `class_members`
+	'worksheet_assignment_groups',
+	'worksheet_assignment_group_members',
+	'worksheet_assignment_departure_groups',
 	'worksheet_error_reports',
 	'exercise_assignments',
 	'exercise_completions',

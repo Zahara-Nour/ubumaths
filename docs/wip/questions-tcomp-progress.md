@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, PR des fichiers du lot 2 ouverte._
+_Mis à jour le 2026-12-11, après #3866._
 
-- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10, 7 modèles,
-  points 221, 334-338, 378) écrit, simulation verte, essayé en local : PR des fichiers ouverte.
-- **Prochaine action** : merge de la PR des fichiers, puis **David** lance `create-questions --dir
-<chemin absolu du worktree>/scripts/questions/tcomp-2-limites --publier` ; puis migration de rangement générée.
-- **En attente de David** : la création des brouillons en prod après le merge.
+- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10) : 7 brouillons en
+  prod (ca158850…c7aa6bcf), migration de rangement `20261211131124_…` mergée (#3866), **pas encore jouée**.
+- **Prochaine action** : `db:migrate` depuis le dépôt principal, puis relecture en prod (7 modèles sur leur nœud,
+  un point chacun) et adresse de relecture `/dev/modeles` à David ; puis `publier-lot.ts`.
+- **En attente de David** : le feu vert pour `db:migrate`. Deux autres migrations attendent aussi en prod
+  (`20261211125342_groupes_de_la_distribution`, `20261211134700_questions_1spe_series_derivation_…`) :
+  `db:migrate` les pousserait toutes ; à vérifier par `migration list --linked` avant.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
-  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé. Toujours : modèle partagé corrigé en place
-  = Tle spé / 1re spé touchées.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot2`, `feat/questions-tcomp-lot2`.
+  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -247,7 +248,8 @@ PR des fichiers mergée (#3859). Brouillons créés en prod par David le 2026-12
 ba3ddc52 (M3), 37192c60 (M4), bb6dedba (M5), bd1cb5fb (M6), 3fc4d098 (M7), 4c1a5c19 (M8), f8b8ca36 (M9), relus en
 base (draft, T_COMP, sans nœud). Migration générée `20261211122917_questions_tcomp_1_suites_rangement_tags.sql` et sa
 fixture : aucun refus ; `migrations-rangement-tags` vert (414), **rouge sans la migration** (4 tests du lot) ;
-`security-auditor` : aucun finding bloquant. Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
+`security-auditor` : aucun finding bloquant. Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding bloquant (même gabarit que
+tcomp_1, additive, gardes tout ou rien, rollback écrit ; 7 brouillons sans nœud ni tag mesurés en prod).
 
 Mergé (#3862), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 9 brouillons sur leur
 nœud, chacun avec son point. Relecture : `/dev/modeles?noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542&statut=draft`
@@ -301,3 +303,9 @@ d'erreurs prévues réécrits avec espaces (`$x = 1$`, `$0 < x < 1$`, `$\dfrac{ 
 admin vu à l'écran (`pnpm voir --chrome`) pour N2, N4 (hyperbole et choix des asymptotes, 1/x en 0⁻), N6, N7
 (décimaux `0,2` bien rendus) : 0 erreur de console (hors une coupure réseau passagère). Doublon « (avec x < 0) »
 derrière la case retiré de N4 et N6.
+
+PR des fichiers mergée (#3864). Brouillons créés en prod par David le 2026-12-11 : ca158850 (N1), 24b93988 (N2),
+039c778c (N3), 07dc200e (N4), 76e1ecb5 (N5), e49adb14 (N6), c7aa6bcf (N7), relus en base (draft, T_COMP, sans
+nœud ni point). Migration générée `20261211131124_questions_tcomp_2_limites_rangement_tags.sql` et sa fixture : aucun
+refus ; `migrations-rangement-tags` vert (419), **rouge sans la migration** (5 tests du lot). Question d'accès :
+celle de la phase 0 (aucun accès gagné ni perdu).
