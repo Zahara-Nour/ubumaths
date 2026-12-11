@@ -24,7 +24,7 @@ export const launchRaceSchema = z
 		length: z.enum(['short', 'normal', 'long'])
 	})
 	.refine((input) => (input.seriesId === undefined) !== (input.items === undefined), {
-		message: 'Une série ou ma série, pas les deux'
+		message: 'Lancer depuis une série ou depuis ma série : l’une des deux'
 	});
 
 export const joinRaceSchema = z.object({

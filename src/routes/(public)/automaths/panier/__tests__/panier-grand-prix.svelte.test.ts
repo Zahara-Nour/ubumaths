@@ -138,6 +138,19 @@ describe('Panier — Grand Prix', () => {
 			.toBeInTheDocument();
 	});
 
+	it('plus de 500 questions : carte « Grand Prix » indisponible, et pourquoi', async () => {
+		questionCart.clearCart();
+		for (let i = 0; i < 6; i++) {
+			questionCart.addToCart(`44444444-4444-4444-8444-44444444444${i}`, 99, 20);
+		}
+		await renderPanier('teacher', CLASSES);
+		await page.getByRole('button', { name: 'Commencer' }).click();
+		await expect.element(grandPrixCard()).toBeDisabled();
+		await expect
+			.element(page.getByText('Trop de questions pour une course : 500 au plus'))
+			.toBeInTheDocument();
+	});
+
 	it('admin, élève, visiteur : pas de carte « Grand Prix »', async () => {
 		for (const role of ['admin', 'student', null]) {
 			const { unmount } = await renderPanier(role, null);

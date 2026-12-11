@@ -2,7 +2,7 @@
 
 _Mis à jour le 2026-12-11, ouverture du chantier._
 
-- **État** : code et tests écrits, verts ; revues à passer · **Prochaine action** : `code-reviewer` + `security-auditor`, rendu à l'écran, PR · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-grand-prix-panier` / `feat/grand-prix-panier`
+- **État** : code, tests, revues et vérification à l'écran faits ; PR ouverte · **Prochaine action** : CI verte → merge ; puis versement (journal archivé, la doc système est déjà à jour) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-grand-prix-panier` / `feat/grand-prix-panier`
 
 ---
 
@@ -61,3 +61,9 @@ ADR 0051 complétée : le Grand Prix part d'une série enregistrée **ou** du pa
   du prof partagées (`launch-classes.ts`), carte et fenêtre dans le panier
   (`panier-grand-prix.svelte.test.ts`, 4 tests). Point 5 : panier vide ou tout à 0 → « Commencer »
   déjà indisponible ; que des cartes de cours → carte « Grand Prix » indisponible avec sa raison.
+- 2026-12-11 — Revues : `code-reviewer` et `security-auditor`, aucun bloquant. Suites : test d'intégration
+  avec un vrai brouillon (rouge prouvé sans le filtre `status = 'published'`), carte « Grand Prix »
+  indisponible au-delà de 500 questions, message du refus « ni l'un ni l'autre » clarifié. Note
+  laissée pour plus tard (audit, N1) : budget de générations par lancement, cas déjà possible avec
+  une série enregistrée. Vérification à l'écran : `e2e/verifs/grand-prix.spec.ts` « depuis le
+  panier » (ordi-chrome, 3/3 verts), captures `.captures/verifs/grand-prix/30-32`.

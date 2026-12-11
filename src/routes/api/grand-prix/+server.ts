@@ -32,7 +32,11 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	let input: LaunchInput | null = null;
 	if (items) input = { ...options, items };
 	else if (seriesId) input = { ...options, seriesId };
-	if (!input) return json({ error: 'Une série ou ma série, pas les deux' }, { status: 400 });
+	if (!input)
+		return json(
+			{ error: 'Lancer depuis une série ou depuis ma série : l’une des deux' },
+			{ status: 400 }
+		);
 
 	try {
 		return json(
