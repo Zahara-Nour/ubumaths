@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, ouverture du chantier (analyse, rien de codé)._
+_Mis à jour le 2026-12-11, après #3870._
 
-- **État** : point 1 codé (script + workflow + tests verts), PR à ouvrir · **Prochaine action** : PR, CI verte, merge, puis `pnpm deploy:prod` (la v0.145.0 existe ; son commit de version a déjà tourné avec l'ancien Lint : redemander à David s'il faut une 0.145.1 pour profiter du correctif) · **En attente de David** : points 2 et 3 (non tranchés) · **Pièges en cours** : `deploy:prod` v0.145.0 abandonné à 45 min, prod en 0.144.0 · **Worktree / branche** : `../ubumaths-wt-lint-version` / `fix/lint-version`
+- **État** : point 1 livré sur main (#3870, mergée 14 h 22) ; la v0.145.0 ne sera pas livrée (`deploy:prod` repart toujours de main) · **Prochaine action** : `pnpm deploy:prod` (nouvelle version, Lint court) dès que les 3 migrations des autres sessions (groupes de la distribution, tcomp 2 limites, 1spe dérivation) sont jouées en prod ; vérifier la durée du Lint de cette version · **En attente de David** : points 2 et 3 (non tranchés) · **Pièges en cours** : ne pas jouer soi-même les migrations des autres sessions (`db:migrate` pousse tout) · **Worktree / branche** : retirés par `pr:merger`
 
 ---
 
