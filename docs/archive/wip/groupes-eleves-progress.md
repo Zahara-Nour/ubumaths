@@ -70,7 +70,7 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 
 - **Q7 (posée)** : la distribution à des **élèves choisis**, sans classe (« Donner », CONTEXT.md ; ex. un élève hors classe, ou deux élèves de la 4eA seulement), reste-t-elle, à part ? Proposition : oui, une distribution = une classe **ou** des élèves choisis, jamais les deux ; sans groupes (un seul réglage).
 
-**Q7 tranchée (David, 2026-12-11)** : une distribution = une classe **ou** des élèves choisis, jamais les deux ; à des élèves choisis, pas de groupes. Tout est consigné dans l'**[ADR 0054](../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md)** et le terme **Groupe** de CONTEXT.md.
+**Q7 tranchée (David, 2026-12-11)** : une distribution = une classe **ou** des élèves choisis, jamais les deux ; à des élèves choisis, pas de groupes. Tout est consigné dans l'**[ADR 0054](../../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md)** et le terme **Groupe** de CONTEXT.md.
 
 ## 6. Phase 0 — comportements (proposés le 2026-12-11, à valider)
 
