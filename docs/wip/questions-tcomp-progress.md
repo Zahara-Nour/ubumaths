@@ -6,19 +6,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, lot 0c en PR._
+_Mis à jour le 2026-12-11, après #3857._
 
 - **État** : lots 0a (#3855) et 0b (#3856) en prod, **122 / 179 points**. Lot 0c (contenu corrigé en place, 7
-  modèles, § 8) : migration générée `20261211110424_questions_tcomp_0c_contenu_contenu.sql`, test vert, PR ouverte.
-- **Prochaine action** : merge du lot 0c, puis `db:migrate` (seule migration en attente : `migration list --linked`).
-  Ensuite les modèles neufs (§ 5), un thème par lot, avec en plus : 208, 269, 338 ; 218 en Python (S6) ; σ de Bernoulli
+  modèles, § 8) : `20261211110424_questions_tcomp_0c_contenu_contenu.sql` mergé (#3857), `db:migrate` à jouer s'il n'est pas noté ici.
+- **Prochaine action** : `db:migrate` du lot 0c s'il n'est pas fait (seule migration en attente le 2026-12-11),
+  relire en prod ; puis les modèles neufs (§ 5), un thème par lot, avec en plus : 208, 269, 338 ; 218 en Python (S6) ; σ de Bernoulli
   pour 359 (P1, retirer 359 de 1043c29e par migration à la main) ; scission de 50feeefd en trois modèles 228 / 342 /
   343 (F1, lot « ln et dérivées »).
 - **En attente de David** : rien.
 - **Pièges en cours** : corriger en place un modèle partagé change aussi la Tle spé / 1re spé : vérifier ses niveaux
   (§ 8). Une variation ne se retire pas d'un publié. Un modèle qui change de nœud perd ses tags d'autres programmes
   (Q8). Déplacer des points casse les anciens tests de migration (`later-migrations.ts` + fixture `seed-*-points.json`).
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-0c`, `feat/questions-tcomp-lot0c`.
+- **Worktree / branche** : aucun (celui du lot 0c retiré par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
