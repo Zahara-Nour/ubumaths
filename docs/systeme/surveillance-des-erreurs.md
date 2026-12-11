@@ -60,7 +60,10 @@ _Vérifié le 2026-12-08._
   `load`). SvelteKit 3 lui passe toutes les erreurs avec un `kind` : une 404 de
   navigation (`framework`, statut 404) part en `warning`, une autre erreur de SvelteKit
   (`framework` hors 404) ou une exception (`unknown`) en `error`, une
-  erreur voulue (`app`, levée par `error(...)`) n'est pas journalisée.
+  erreur voulue (`app`, levée par `error(...)`) n'est pas journalisée. Une coupure
+  réseau (`fetch` sans réponse, `isNetworkError` de `src/lib/utils/connexion-perdue.ts`)
+  ne l'est pas non plus : le journal passe lui aussi par le réseau. Elle est marquée
+  `connexionPerdue` ([page-erreur.md](page-erreur.md#connexion-perdue)).
 - `src/lib/utils/errorMonitoring.ts` :
   - écoute `error` et `unhandledrejection` sur `window` ;
   - API manuelle : `captureError`, `captureValidationError`, `capturePerformance`,

@@ -9,7 +9,7 @@
 	en toast.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import type { SubmitFunction } from '$app/forms';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';

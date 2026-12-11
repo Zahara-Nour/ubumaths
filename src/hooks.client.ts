@@ -11,6 +11,7 @@
 import { browser } from '$app/env';
 import { initErrorMonitoring, initWebVitals } from '#lib/utils/errorMonitoring.ts';
 import { initFreezeDetection } from '#lib/utils/freezeDetection.ts';
+import { isNetworkError } from '#lib/utils/connexion-perdue.ts';
 import { installFormulaSpeech } from '#lib/utils/formula-speech/install.ts';
 import type { HandleClientError } from '@sveltejs/kit/hooks';
 
@@ -56,11 +57,20 @@ if (browser && import.meta.env.DEV) {
  *   journalisée en avertissement ;
  * - `unknown` : une exception — journalisée en erreur ; le détail technique part
  *   dans `detail`, que la page d'erreur replie sous « Détails techniques », et le
- *   message reste celui de SvelteKit (« Internal Error »).
+ *   message reste celui de SvelteKit (« Internal Error »). Sauf la coupure réseau
+ *   (`fetch` sans réponse) : rien n'est journalisé, l'erreur est marquée
+ *   `connexionPerdue` (`#lib/utils/connexion-perdue.ts`).
  * Ne rien rendre garde le statut et le message par défaut.
  */
 export const handleError: HandleClientError = async ({ kind, error, event }) => {
 	if (kind === 'app') return;
+
+	// Coupure réseau : rien à journaliser (le journal passe lui aussi par le réseau),
+	// et ni la page d'erreur ni le formulaire ne doivent parler de « 500 ».
+	if (kind === 'unknown' && isNetworkError(error)) {
+		console.warn('[SvelteKit Client] Connexion perdue :', event.url.href);
+		return { message: 'Connexion perdue', connexionPerdue: true };
+	}
 
 	const notFound = kind === 'framework' && error.status === 404;
 	const err =

@@ -20,7 +20,7 @@
 	import JournalDatePicker from '#lib/components/journal/JournalDatePicker.svelte';
 	import QrCodeButton from '#lib/components/qr/QrCodeButton.svelte';
 	import { BookOpen, GraduationCap, Calendar, Link2, Copy, Check } from '@lucide/svelte';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { stayOnPage } from '#lib/utils/enhance-stay-on-page.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { GRADES, type GradeCode } from '#lib/types/grades.ts';

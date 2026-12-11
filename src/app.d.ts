@@ -15,6 +15,12 @@ declare global {
 			 * utile pour déboguer d'après une capture d'écran, sans l'imposer à l'élève.
 			 */
 			detail?: string;
+			/**
+			 * `fetch` sans réponse (coupure réseau) : posé par `handleError` côté client.
+			 * La page d'erreur dit « Connexion perdue » au lieu de « 500 », et le
+			 * `enhance` du projet garde la page et la saisie (`#lib/utils/connexion-perdue.ts`).
+			 */
+			connexionPerdue?: true;
 		}
 		interface Locals {
 			supabase: SupabaseClient<Database>;

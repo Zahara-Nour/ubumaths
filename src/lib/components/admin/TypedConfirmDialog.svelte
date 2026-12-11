@@ -20,7 +20,7 @@
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { refreshAll } from '$app/navigation';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { Snippet } from 'svelte';
