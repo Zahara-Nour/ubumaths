@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, lot 3 publié._
+_Mis à jour le 2026-12-11, après #3879._
 
-- **État** : lots 0a-0c, 1 « suites », 2 « limites », 3 « ln et dérivées » en prod et **publiés** : **144 / 179
-  points** couverts (relu en base le 2026-12-11).
-- **Prochaine action** : phase 0 du lot 4 « fonctions : réciproque, allure, inéquation f(x) ⩽ k, balayage »
-  (223, 340, 232, 234, 243 ; § 11, L9), dans un worktree neuf ; puis les 30 autres points sans modèle (relevé § 11).
-- **En attente de David** : rien.
-- **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`) ; `u'(x)` réécrit `u'\left( x \right)`
-  et `e^{0}` réécrit `\exponentialE^0` dans les messages ; `\textcolor` de `\text{}` entre `$` ; `-{{k}}x` avec k = 1
-  non nettoyé ; réponse d'un ` ```ranger ` = ordre affiché. Modèle partagé corrigé en place = Tle spé / 1re spé touchées.
-- **Worktree / branche** : aucun ; le lot 4 ouvrira le sien.
+- **État** : lots 0a-0c, 1, 2, 3 publiés : **144 / 179 points**. Lot 4 « réciproque, allure, f(x) ⩽ k, balayage »
+  (5 modèles, § 12) : fichiers mergés (#3879), **pas encore en base**.
+- **Prochaine action** : David crée les brouillons en prod depuis le worktree de la suite
+  (`create-questions --publier --dir /Users/david/Coding/js/ubumaths-wt-questions-tcomp-lot4-rangement/scripts/questions/tcomp-4-fonctions`),
+  puis commit des `id`, migration de rangement générée, PR, `db:migrate`, relecture, publication.
+- **En attente de David** : la commande de création des brouillons.
+- **Pièges en cours** : messages d'erreurs prévues réécrits (`f(x)` → `f\left( x \right)`, `e^{a}` →
+  `\exponentialE^a`) ; `answerKind: intervalles` case par case quand un modèle mêle nombres et intervalles ;
+  `nom=` de courbe = `C_…` seulement ; variation `python-a-ecrire` = spec « compté juste d'office ».
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot4-rangement` · `feat/questions-tcomp-lot4-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
