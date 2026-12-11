@@ -157,7 +157,7 @@ describe('Panier — Grand Prix', () => {
 			await page.getByRole('button', { name: 'Commencer' }).click();
 			await expect.element(page.getByText('Flash-cards').first()).toBeInTheDocument();
 			expect(grandPrixCard().elements()).toHaveLength(0);
-			unmount();
+			await unmount();
 		}
 	});
 });
