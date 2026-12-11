@@ -18,8 +18,17 @@
 # tsconfig, types globaux `.d.ts`, version de Node ; hors PR ; diff illisible ; plus
 # de 300 fichiers de code changés.
 #
-# Seulement sur `pull_request` : le checkout est alors le commit de merge, dont le
-# premier parent est la base ; `git diff HEAD^1 HEAD` = ce que la PR change.
+# Sur `pull_request` : le checkout est alors le commit de merge, dont le premier parent
+# est la base ; `git diff HEAD^1 HEAD` = ce que la PR change.
+#
+# Commit de version (`chore(release): …` de `pnpm deploy:prod`, `CI_LINT_BASE` posé par
+# quality.yml) : ce qui a changé depuis la version en prod (`git diff <base> HEAD`),
+# avec les importeurs `.svelte` comme sur une PR. Mais ni config, ni dépendance, ni
+# nombre de fichiers ne font relire tout l'arbre : la PR qui a changé la config ou les
+# dépendances l'a déjà relu entier (règle ci-dessous), chaque autre fichier a été linté
+# sur sa PR, et lint-nocturne.yml relit tout chaque nuit. Le 2026-12-11 (v0.145.0), une
+# config ESLint changée le midi avait invalidé le cache : tout l'arbre a dépassé 45 min
+# et fait abandonner la mise en prod. Base illisible → tout l'arbre.
 #
 # Écrit les fichiers sur la sortie standard, un par ligne (`.` = tout l'arbre, rien =
 # aucun fichier à relire) ; la raison sur l'erreur standard. Dans le doute : `.`.
@@ -32,31 +41,45 @@ tout() {
 	exit 0
 }
 
+# Base du diff : le premier parent du commit de merge (PR) ou la version en prod.
+base="HEAD^1"
+
 # quotepath=off : un chemin accentué sort tel quel, pas en octal entre guillemets.
 diff_pr() {
-	git -c core.quotepath=off diff "$@" HEAD^1 HEAD 2>/dev/null
+	git -c core.quotepath=off diff "$@" "$base" HEAD 2>/dev/null
 }
 
-[ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] || tout "pas une PR"
-git rev-parse -q --verify HEAD^2 >/dev/null || tout "pas un commit de merge"
+if [ "${GITHUB_EVENT_NAME:-}" = "push" ] && [ -n "${CI_LINT_BASE:-}" ]; then
+	base="$CI_LINT_BASE"
+	git rev-parse -q --verify "$base^{commit}" >/dev/null || tout "version en prod illisible"
+else
+	[ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] || tout "pas une PR"
+	git rev-parse -q --verify HEAD^2 >/dev/null || tout "pas un commit de merge"
+fi
 changes="$(diff_pr --name-only --diff-filter=ACMR)" || tout "diff illisible"
 # Supprimés, et ancien nom des renommés (2e colonne de --name-status).
 supprimes="$(diff_pr --name-status --diff-filter=DR)" || tout "diff illisible"
 supprimes="$(echo "$supprimes" | cut -f2)"
 
-while IFS= read -r f; do
-	case "$f" in
-	eslint.config.* | eslint.fast.config.* | eslint-rules/* | package.json | pnpm-lock.yaml | \
-		pnpm-workspace.yaml | .gitignore | svelte.config.* | vite.config.* | tsconfig*.json | \
-		*.d.ts | .nvmrc)
-		tout "$f change le verdict de tous les fichiers"
-		;;
-	esac
-done <<<"$changes"$'\n'"$supprimes"
+version=0
+[ "$base" = "HEAD^1" ] || version=1
+
+# Sur une PR seulement (voir l'en-tête pour le commit de version).
+if [ "$version" = 0 ]; then
+	while IFS= read -r f; do
+		case "$f" in
+		eslint.config.* | eslint.fast.config.* | eslint-rules/* | package.json | pnpm-lock.yaml | \
+			pnpm-workspace.yaml | .gitignore | svelte.config.* | vite.config.* | tsconfig*.json | \
+			*.d.ts | .nvmrc)
+			tout "$f change le verdict de tous les fichiers"
+			;;
+		esac
+	done <<<"$changes"$'\n'"$supprimes"
+fi
 
 CODE='\.(ts|mts|cts|js|mjs|cjs|svelte)$'
 a_relire="$(echo "$changes" | grep -E "$CODE" || true)"
-[ "$(echo "$a_relire" | grep -c .)" -le 300 ] || tout "plus de 300 fichiers de code"
+[ "$version" = 1 ] || [ "$(echo "$a_relire" | grep -c .)" -le 300 ] || tout "plus de 300 fichiers de code"
 
 # Motifs d'import des modules TS/JS modifiés ou supprimés : `/logger.` et `/logger'`
 # couvrent `#lib/utils/logger.ts` comme `./logger` ; un `index` se cherche par son

@@ -116,7 +116,12 @@ l'arbre prenait 19 à 24 min par PR. Les règles d'erreur ne lisent qu'un fichie
 la PR touche la config ESLint, une règle maison, les dépendances, `.gitignore`, `vite.config`, un
 `tsconfig`, un `.d.ts` ou `.nvmrc`, ou plus de 300 fichiers de code. Le filet :
 `lint-nocturne.yml` relit tout l'arbre chaque nuit sur `main` et y enregistre le cache ESLint que
-les PR restaurent (`main` ne lance pas le Lint sur push).
+les PR restaurent (`main` ne lance pas le Lint sur push). Sur le commit de version de
+`pnpm deploy:prod`, le Lint relit seulement ce qui a changé depuis la version en prod, avec ses
+importeurs (`CI_LINT_BASE=origin/production`), sans jamais repasser à tout l'arbre pour une config ou
+une dépendance changée : la PR qui les a changées a déjà tout relu. Le 2026-12-11, une config ESLint
+changée le midi avait invalidé le cache ; tout l'arbre a dépassé 45 min et fait abandonner la mise en
+prod de la v0.145.0.
 
 **Cache Prettier** : `prettier --check .` revérifie tout l'arbre en ~270 s sans cache, ~30 s avec. Une
 PR ne restaure que son propre cache ou celui de `main`, et `main` ne lance pas le Lint sur push :
