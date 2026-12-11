@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-11, après l'état des lieux (§ 3)._
 
 - **État** : état des lieux fait (§ 3). Rien de codé.
-- **Prochaine action** : réponses de David aux questions Q1 à Q6 (§ 4), puis ADR, puis phase 0 (comportements, question d'accès).
-- **En attente de David** : Q1 à Q6 (§ 4) ; une ou plusieurs classes par distribution (§ 5).
+- **Prochaine action** : réponses de David aux questions restantes (§ 4), puis ADR, puis phase 0 (comportements, question d'accès).
+- **En attente de David** : Q1, Q2, Q4, Q5, Q6 (§ 4) ; Q3 tombée (voie B, § 5).
 - **Pièges en cours** : nom de groupe jamais visible d'un élève (mineurs) ; tout ce que voit l'élève passe par `student_assignment_view` (une seule déclinaison par distribution aujourd'hui) ; ne pas décider seul.
 - **Worktree / branche** : aucun.
 
@@ -65,3 +65,5 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 **Voie C — plusieurs classes, groupes seulement à une classe** : écartée en recommandation, deux règles à expliquer pour un cas jamais utilisé.
 
 **Recommandation de Claude** : voie B avec la parade (formulaire à plusieurs classes → une distribution par classe). Décision à David.
+
+**Décision de David (2026-12-11) : voie B**, avec le formulaire qui crée **une distribution par classe cochée** (mêmes réglages au départ, puis chacune vit sa vie). Q3 tombe.
