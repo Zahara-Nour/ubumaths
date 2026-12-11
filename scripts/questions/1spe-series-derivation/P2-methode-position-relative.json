@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > position relative de deux courbes",
+		"point": "1SPE-286"
+	},
+	"title": "Méthode : position relative de deux courbes",
+	"description": "Étudier le signe de f − g : au-dessus, au-dessous, points d'intersection.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour étudier la position relative des courbes de $f$ et de $g$ sur un intervalle $I$, on étudie :\n\n```choix\n- le signe de $f(x)-g(x)$\n- le signe de $f'(x)-g'(x)$\n- le signe de $f(x)$, puis celui de $g(x)$\n- les variations de $f$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe de $f$ est au-dessus de celle de $g$ là où $f(x)-g(x)\\geqslant0$, au-dessous là où $f(x)-g(x)\\leqslant0$."
+				]
+			},
+			"hint": "Être au-dessus, c'est avoir une ordonnée plus grande."
+		},
+		{
+			"statement": "Sur un intervalle $I$, on a $f(x)-g(x)<0$. Alors, sur $I$ :\n\n```choix\n- la courbe de $f$ est au-dessous de celle de $g$\n- la courbe de $f$ est au-dessus de celle de $g$\n- $f$ est décroissante\n- les deux courbes se coupent\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)-g(x)<0$ signifie $f(x)<g(x)$ : la courbe de $f$ est au-dessous de celle de $g$."
+				]
+			},
+			"hint": "Traduis $f(x)-g(x)<0$ en comparant $f(x)$ et $g(x)$."
+		},
+		{
+			"statement": "Les courbes de $f$ et de $g$ se coupent aux points dont l'abscisse est solution de :\n\n```choix\n- $f(x)=g(x)$\n- $f'(x)=g'(x)$\n- $f(x)=0$\n- $f(x)\\times g(x)=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point commun aux deux courbes a la même abscisse et la même ordonnée : $f(x)=g(x)$."
+				]
+			},
+			"hint": "Un point d'intersection est sur les deux courbes : que vaut son ordonnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

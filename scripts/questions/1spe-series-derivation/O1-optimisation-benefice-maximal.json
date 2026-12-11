@@ -1,0 +1,269 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-284"
+	},
+	"title": "Optimisation : bénéfice maximal",
+	"description": "Bénéfice B(q) du second degré ou de degré 3 : quantité qui le rend maximal, bénéfice maximal.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique $q$ objets par jour, avec $0\\leqslant q\\leqslant100$. La recette est $R(q)={{r}}q$ et le coût $C(q)=q^2+{{c}}q+{{f}}$, en euros. Le bénéfice est $B(q)=R(q)-C(q)$.\n\nPour quelle quantité le bénéfice est-il maximal ? Quel est ce bénéfice maximal ?\n\n$q=?$ objets ; bénéfice maximal : $?$ €.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "60|70|80|90|100"
+				},
+				{
+					"name": "c",
+					"expression": "10|20|30"
+				},
+				{
+					"name": "f",
+					"expression": "100|200|300"
+				}
+			],
+			"conditions": ["(r-c)^2/4 > f"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(r-c)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r-c}}",
+							"message": "$B'(q)=-2q+{{eval:r-c}}$ s'annule pour $q=\\dfrac{ {{eval:r-c}} }{2}$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "{{eval:r/2}}",
+							"message": "Le bénéfice est $R(q)-C(q)$ : le coût ${{c}}q$ compte aussi.",
+							"label": "Coût variable oublié"
+						},
+						{
+							"answer": "100",
+							"message": "Produire le plus possible ne rend pas le bénéfice maximal : étudie le signe de $B'(q)$.",
+							"label": "Borne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(r-c)^2/4-f}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r-c)^2/4}}",
+							"message": "N'oublie pas les frais fixes : $-{{f}}$ dans $B(q)$.",
+							"label": "Frais fixes oubliés"
+						},
+						{
+							"answer": "{{eval:r*(r-c)/2}}",
+							"message": "C'est la recette : le bénéfice est la recette moins le coût.",
+							"label": "Recette"
+						},
+						{
+							"answer": "{{eval:(r-c)^2/2-f}}",
+							"message": "Calcule $B$ en $q={{eval:(r-c)/2}}$ : $-q^2+{{eval:r-c}}q-{{f}}$.",
+							"label": "Carré oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B(q)={{r}}q-(q^2+{{c}}q+{{f}})=-q^2+{{eval:r-c}}q-{{f}}$.",
+					"$B'(q)=-2q+{{eval:r-c}}$ : positive pour $q<{{eval:(r-c)/2}}$, négative après. $B$ est maximal pour $q=\\mathbf{ {{eval:(r-c)/2}} }$.",
+					"$B({{eval:(r-c)/2}})=\\mathbf{ {{eval:(r-c)^2/4-f}} }$ €."
+				]
+			},
+			"hint": "Écris $B(q)$, dérive-le, et étudie le signe de $B'(q)$."
+		},
+		{
+			"statement": "Une entreprise fabrique $q$ milliers d'objets, avec $0\\leqslant q\\leqslant20$. Son bénéfice, en milliers d'euros, est $B(q)=-q^3+{{eval:3*k^2}}q-{{f}}$.\n\nPour quelle quantité le bénéfice est-il maximal ? Quel est ce bénéfice maximal ?\n\n$q=?$ milliers d'objets ; bénéfice maximal : $?$ milliers d'euros.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..9"
+				},
+				{
+					"name": "f",
+					"expression": "50|100|150"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*k^2}}",
+							"message": "$B'(q)=-3q^2+{{eval:3*k^2}}$ s'annule quand $q^2={{eval:k^2}}$.",
+							"label": "Équation mal résolue"
+						},
+						{
+							"answer": "{{eval:k^2}}",
+							"message": "$q^2={{eval:k^2}}$ donne $q={{k}}$ : prends la racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "20",
+							"message": "Produire le plus possible ne rend pas le bénéfice maximal : étudie le signe de $B'(q)$.",
+							"label": "Borne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*k^3-f}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k^3}}",
+							"message": "N'oublie pas le $-{{f}}$ dans $B(q)$.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "{{eval:3*k^3-f}}",
+							"message": "Calcule $B({{k}})=-{{k}}^3+{{eval:3*k^2}}\\times{{k}}-{{f}}$ : le terme $-{{k}}^3$ compte.",
+							"label": "Cube oublié"
+						},
+						{
+							"answer": "{{eval:4*k^3-f}}",
+							"message": "$-{{k}}^3+{{eval:3*k^3}}={{eval:2*k^3}}$, pas ${{eval:4*k^3}}$.",
+							"label": "Signe du cube"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B'(q)=-3q^2+{{eval:3*k^2}}=3({{eval:k^2}}-q^2)$ : positive sur $[0\\,;{{k}}[$, négative sur $]{{k}}\\,;20]$.",
+					"$B$ est maximal pour $q=\\mathbf{ {{k}} }$.",
+					"$B({{k}})=-{{eval:k^3}}+{{eval:3*k^3}}-{{f}}=\\mathbf{ {{eval:2*k^3-f}} }$."
+				]
+			},
+			"hint": "Dérive $B$ et cherche où $B'(q)$ change de signe sur $[0\\,;20]$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "r 80, c 20, f 200 : q = 30, B = 700",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["30", "700"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["60", "700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B'(q)=-2q+60$ s'annule pour $q = \\dfrac{60}{2}$."
+			}
+		},
+		{
+			"description": "Coût variable oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["40", "700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bénéfice est $R \\left( q \\right) - C \\left( q \\right)$ : le coût $20 q$ compte aussi."
+			}
+		},
+		{
+			"description": "Frais fixes oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["30", "900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas les frais fixes : $-200$ dans $B \\left( q \\right)$."
+			}
+		},
+		{
+			"description": "Recette",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["30", "2400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la recette : le bénéfice est la recette moins le coût."
+			}
+		},
+		{
+			"description": "k 5, f 100 : q = 5, B = 150",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"f": "100"
+			},
+			"answers": ["5", "150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"f": "100"
+			},
+			"answers": ["25", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$q^2 = 25$ donne $q = 5$ : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"f": "100"
+			},
+			"answers": ["5", "250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le $-100$ dans $B \\left( q \\right)$."
+			}
+		},
+		{
+			"description": "Cube oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"f": "100"
+			},
+			"answers": ["5", "275"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $B(5)=-5^3+75\\times5-100$ : le terme $-5^3$ compte."
+			}
+		}
+	]
+}

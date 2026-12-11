@@ -1,0 +1,146 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-272"
+	},
+	"title": "Méthode : tangente parallèle à une droite donnée",
+	"description": "Choisir l'équation à résoudre : f′(x) = m, ou f′(x) = 0 pour une tangente horizontale.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche les points de la courbe de $f$ où la tangente est parallèle à la droite $y={{m}}x{{p;+}}$. Sans faire le calcul : quelle équation résout-on ?\n\n```choix\n- $f'(x)={{m}}$\n- $f(x)={{m}}x{{p;+}}$\n- $f'(x)=0$\n- $f(x)={{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites parallèles ont le même coefficient directeur.",
+					"La tangente au point d'abscisse $x$ a pour pente $f'(x)$ : on résout $f'(x)={{m}}$."
+				]
+			},
+			"hint": "Que doivent avoir en commun deux droites parallèles ?"
+		},
+		{
+			"statement": "On cherche les points de la courbe de $f$ où la tangente est horizontale. Sans faire le calcul : quelle équation résout-on ?\n\n```choix\n- $f'(x)=0$\n- $f(x)=0$\n- $f'(x)=1$\n- $f(x)=f'(x)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une tangente horizontale a pour coefficient directeur $0$ : on résout $f'(x)=0$."
+				]
+			},
+			"hint": "Quel est le coefficient directeur d'une droite horizontale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

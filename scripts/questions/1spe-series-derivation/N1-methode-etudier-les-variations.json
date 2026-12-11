@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-283"
+	},
+	"title": "Méthode : les étapes de l'étude des variations",
+	"description": "Ranger : f′, signe de f′, tableau de variations, extremums.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est dérivable sur un intervalle $I$. Remets dans l'ordre les étapes de l'étude de ses variations.\n\n```ranger\nsigne: aucun\n- On calcule $f'(x)$.\n- On étudie le signe de $f'(x)$.\n- On en déduit les variations de $f$ et on dresse son tableau de variations.\n- On lit les extremums dans le tableau et on calcule leurs valeurs.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dérivée, signe de la dérivée, variations, extremums.",
+					"1. On calcule $f'(x)$.\n2. On étudie le signe de $f'(x)$.\n3. On en déduit les variations de $f$ et on dresse son tableau de variations.\n4. On lit les extremums dans le tableau et on calcule leurs valeurs."
+				]
+			},
+			"hint": "Les variations de $f$ se déduisent du signe de quelle fonction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

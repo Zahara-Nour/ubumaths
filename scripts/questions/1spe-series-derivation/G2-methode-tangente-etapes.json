@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-272"
+	},
+	"title": "Méthode : les étapes de l'équation d'une tangente",
+	"description": "Ranger : dériver, calculer f(a) et f′(a), remplacer dans la formule, réduire.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut l'équation réduite de la tangente à la courbe d'une fonction $f$ au point d'abscisse $a$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On calcule la dérivée $f'(x)$.\n- On en déduit $f(a)$ et $f'(a)$.\n- On remplace dans $y=f(a)+f'(a)(x-a)$.\n- On développe et on réduit : on obtient $y=mx+p$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On calcule ce dont la formule a besoin, on remplace, puis on réduit.",
+					"1. On calcule la dérivée $f'(x)$.\n2. On en déduit $f(a)$ et $f'(a)$.\n3. On remplace dans $y=f(a)+f'(a)(x-a)$.\n4. On développe et on réduit : on obtient $y=mx+p$."
+				]
+			},
+			"hint": "Pour avoir $f'(a)$, que faut-il calculer avant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

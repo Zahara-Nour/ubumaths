@@ -1,0 +1,256 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-283"
+	},
+	"title": "Méthode : comment étudier le signe de f′(x) ?",
+	"description": "Selon la forme de f′ : affine, trinôme, quotient à dénominateur carré.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f'(x)={{a}}x{{b;+}}$. Sans faire le calcul : comment étudier le signe de $f'(x)$ ?\n\n```choix\n- on cherche où ${{a}}x{{b;+}}$ s'annule ; à droite de cette valeur, le signe est celui de ${{a}}$\n- on calcule le discriminant\n- on calcule $f'(0)$ : son signe est celui de $f'$\n- $f'(x)$ est toujours du signe de ${{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)$ est affine : elle s'annule une fois et change de signe à cet endroit.",
+					"Son signe à droite est celui du coefficient de $x$."
+				]
+			},
+			"hint": "Quelle sorte de fonction est $x\\mapsto{{a}}x{{b;+}}$ ?"
+		},
+		{
+			"statement": "$f'(x)={{a}}x^2{{b;+}}x{{c;+}}$. Sans faire le calcul : comment étudier le signe de $f'(x)$ ?\n\n```choix\n- on calcule le discriminant et les racines ; le signe est celui de ${{a}}$ à l'extérieur des racines\n- on regarde seulement le signe de ${{a}}$\n- on calcule $f'(0)$\n- on résout $f(x)=0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)$ est un trinôme du second degré : son signe se lit avec ses racines et le signe de son coefficient ${{a}}$."
+				]
+			},
+			"hint": "Quelle sorte de fonction est $f'$ ? Que sait-on de son signe ?"
+		},
+		{
+			"statement": "$f'(x)=\\dfrac{ {{a}}x{{b;+}} }{(x{{c;+}})^2}$, pour $x\\neq{{eval:-c}}$. Sans faire le calcul : comment étudier le signe de $f'(x)$ ?\n\n```choix\n- le dénominateur est un carré, positif : $f'(x)$ a le signe de son numérateur\n- on étudie le signe du dénominateur\n- $f'(x)$ est positif, car c'est un quotient\n- on développe le dénominateur\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x{{c;+}})^2>0$ pour $x\\neq{{eval:-c}}$ : le signe de $f'(x)$ est celui de ${{a}}x{{b;+}}$."
+				]
+			},
+			"hint": "Quel est le signe d'un carré non nul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-6",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-6",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-6",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-6",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-4",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-4",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-4",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-4",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

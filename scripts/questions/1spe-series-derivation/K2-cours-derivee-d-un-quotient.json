@@ -1,0 +1,106 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-396"
+	},
+	"title": "Cours : dérivée d'un quotient",
+	"description": "Choisir (u/v)′ = (u′v − uv′)/v² ; (u/v)′ n'est pas u′/v′.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$u$ et $v$ sont dérivables sur $I$, et $v$ ne s'annule pas sur $I$. La dérivée de $\\dfrac{u}{v}$ est :\n\n```choix\n- $\\dfrac{u'v-uv'}{v^2}$\n- $\\dfrac{u'v+uv'}{v^2}$\n- $\\dfrac{uv'-u'v}{v^2}$\n- $\\dfrac{u'}{v'}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$ : attention au signe « $-$ » et à l'ordre."
+				]
+			},
+			"hint": "Le numérateur ressemble à celui du produit, avec un signe qui change."
+		},
+		{
+			"statement": "Vrai ou faux : si $u$ et $v$ sont dérivables et $v$ ne s'annule pas, $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'}{v'}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$.",
+					"Contre-exemple : $\\dfrac{x}{x}=1$ a pour dérivée $0$, alors que $\\dfrac{1}{1}=1$."
+				]
+			},
+			"hint": "Teste avec $u(x)=v(x)=x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > taux de variation",
+		"point": "1SPE-259"
+	},
+	"title": "Cours : taux de variation entre a et a + h",
+	"description": "Carte de cours : l'écriture du taux de variation entre a et a + h.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Taux de variation de $f$ entre $a$ et $a+h$ ($h\\neq0$) ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$$\\dfrac{f(a+h)-f(a)}{h}$$",
+					"C'est le coefficient directeur de la sécante passant par les points de la courbe d'abscisses $a$ et $a+h$."
+				]
+			},
+			"hint": "Le dénominateur est la différence des abscisses : $(a+h)-a$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-269"
+	},
+	"title": "Cours : vitesse moyenne, vitesse instantanée, dy/dx",
+	"description": "Taux de variation ↔ vitesse moyenne, nombre dérivé ↔ vitesse instantanée ; notation dy/dx.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La distance parcourue par un mobile au bout de $t$ secondes est $d(t)$ mètres. Que représente $\\dfrac{d(t_1)-d(t_0)}{t_1-t_0}$ ?\n\n```choix\n- la vitesse moyenne du mobile entre $t_0$ et $t_1$\n- la vitesse instantanée du mobile à l'instant $t_0$\n- la distance parcourue entre $t_0$ et $t_1$\n- la durée du trajet\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est le taux de variation de $d$ entre $t_0$ et $t_1$ : la distance parcourue divisée par la durée.",
+					"C'est la vitesse moyenne entre $t_0$ et $t_1$."
+				]
+			},
+			"hint": "Une distance divisée par une durée, c'est quoi ?"
+		},
+		{
+			"statement": "La distance parcourue par un mobile au bout de $t$ secondes est $d(t)$ mètres. Que représente $d'(t_0)$ ?\n\n```choix\n- la vitesse instantanée du mobile à l'instant $t_0$\n- la vitesse moyenne du mobile entre $0$ et $t_0$\n- la distance parcourue au bout de $t_0$ secondes\n- la durée mise pour parcourir $t_0$ mètres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d'(t_0)$ est la limite des vitesses moyennes entre $t_0$ et $t_0+h$ quand $h$ tend vers $0$.",
+					"C'est la vitesse à l'instant précis $t_0$ : la vitesse instantanée."
+				]
+			},
+			"hint": "$d'(t_0)$ est la limite de quel taux de variation ?"
+		},
+		{
+			"statement": "En physique, on note une dérivée $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. Si $y=f(x)$, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ désigne :\n\n```choix\n- $f'(x)$\n- $\\dfrac{f(x)}{x}$\n- le taux de variation de $f$ entre $0$ et $x$\n- $f(x)\\times x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{\\Delta y}{\\Delta x}$ note un taux de variation ; $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, sa limite, la dérivée.",
+					"Si $y=f(x)$ : $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=f'(x)$."
+				]
+			},
+			"hint": "Le « d » remplace le « $\\Delta$ » du taux de variation quand l'écart devient très petit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

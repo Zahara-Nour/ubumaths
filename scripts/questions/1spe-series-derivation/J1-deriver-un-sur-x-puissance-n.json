@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions dérivées",
+		"point": "1SPE-266"
+	},
+	"title": "Dériver k/xⁿ en l'écrivant kx⁻ⁿ",
+	"description": "Dériver k/xⁿ avec la formule de xⁿ pour un exposant négatif.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ {{k}} }{x^{ {{n}} }}$. Calcule $f'(x)$ et donne le résultat sous la forme d'un quotient.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n+1}} }}",
+					"expectedErrors": [
+						{
+							"answer": "-\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n-1}} }}",
+							"message": "Écris $f(x)={{k}}x^{-{{n}}}$ : en diminuant l'exposant $-{{n}}$ de $1$, on obtient $-{{eval:n+1}}$, pas $-{{eval:n-1}}$.",
+							"label": "Exposant n − 1"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n+1}} }}",
+							"message": "L'exposant $-{{n}}$ est négatif : il descend devant avec son signe.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "{{eval:k*n}}x^{ {{eval:n-1}} }",
+							"message": "Tu as dérivé ${{k}}x^{ {{n}} }$ : ici $x^{ {{n}} }$ est au dénominateur.",
+							"label": "xⁿ au lieu de 1/xⁿ"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit $f(x)={{k}}x^{-{{n}}}$.",
+					"$f'(x)={{k}}\\times(-{{n}})x^{-{{n}}-1}=-{{eval:k*n}}x^{-{{eval:n+1}}}=\\mathbf{-\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n+1}} }}}$."
+				]
+			},
+			"hint": "Écris $\\dfrac{1}{x^{ {{n}} }}$ sous la forme $x^{\\ldots}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{1}{x^{ {{n}} }}$. Calcule $f'(x)$ et donne le résultat sous la forme d'un quotient.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{ {{n}} }{x^{ {{eval:n+1}} }}",
+					"expectedErrors": [
+						{
+							"answer": "-\\dfrac{ {{n}} }{x^{ {{eval:n-1}} }}",
+							"message": "Écris $f(x)=x^{-{{n}}}$ : en diminuant l'exposant $-{{n}}$ de $1$, on obtient $-{{eval:n+1}}$, pas $-{{eval:n-1}}$.",
+							"label": "Exposant n − 1"
+						},
+						{
+							"answer": "\\dfrac{ {{n}} }{x^{ {{eval:n+1}} }}",
+							"message": "L'exposant $-{{n}}$ est négatif : il descend devant avec son signe.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "-\\dfrac{1}{x^{ {{eval:2*n}} }}",
+							"message": "La formule de $\\dfrac{1}{x}$ ne se généralise pas ainsi : écris $f(x)=x^{-{{n}}}$.",
+							"label": "Carré du dénominateur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit $f(x)=x^{-{{n}}}$.",
+					"$f'(x)=-{{n}}x^{-{{eval:n+1}}}=\\mathbf{-\\dfrac{ {{n}} }{x^{ {{eval:n+1}} }}}$."
+				]
+			},
+			"hint": "Écris $\\dfrac{1}{x^{ {{n}} }}$ sous la forme $x^{\\ldots}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "3/x² : −6/x³",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["-\\frac{6}{x^3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "3/x² : −6x⁻³, forme refusée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["-6x^{-3}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Exposant n − 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["-\\frac{6}{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $f\\left( x \\right) = 3 x^{-2}$ : en diminuant l'exposant $-2$ de $1$, on obtient $-3$, pas $-1$."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{6}{x^3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $-2$ est négatif : il descend devant avec son signe."
+			}
+		},
+		{
+			"description": "xⁿ au lieu de 1/xⁿ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["6x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé $3 x^2$ : ici $x^2$ est au dénominateur."
+			}
+		},
+		{
+			"description": "1/x⁴ : −4/x⁵",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-\\frac{4}{x^5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "1/x⁴ : −4x⁻⁵, forme refusée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-4x^{-5}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Exposant n − 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-\\frac{4}{x^3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $f\\left( x \\right) = x^{-4}$ : en diminuant l'exposant $-4$ de $1$, on obtient $-5$, pas $-3$."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{4}{x^5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $-4$ est négatif : il descend devant avec son signe."
+			}
+		},
+		{
+			"description": "Carré du dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["-\\frac{1}{x^8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule de $\\dfrac{1}{x}$ ne se généralise pas ainsi : écris $f\\left( x \\right) = x^{-4}$."
+			}
+		}
+	]
+}

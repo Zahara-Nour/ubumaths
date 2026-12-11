@@ -1,0 +1,163 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > taux de variation",
+		"point": "1SPE-388"
+	},
+	"title": "Cours : taux de variation et pente d'une sécante",
+	"description": "Le taux de variation entre a et b est le coefficient directeur de la sécante (AB).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont les points de la courbe de $f$ d'abscisses $a$ et $b$. Le taux de variation de $f$ entre $a$ et $b$ est :\n\n```choix\n- le coefficient directeur de la droite $(AB)$\n- l'ordonnée à l'origine de la droite $(AB)$\n- la longueur du segment $[AB]$\n- le coefficient directeur de la tangente à la courbe en $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur de $(AB)$ est $\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{f(b)-f(a)}{b-a}$.",
+					"C'est exactement le taux de variation de $f$ entre $a$ et $b$ : la pente de la sécante $(AB)$."
+				]
+			},
+			"hint": "Écris le coefficient directeur de $(AB)$ avec les coordonnées de $A$ et de $B$."
+		},
+		{
+			"statement": "La sécante à la courbe de $f$ passant par les points d'abscisses ${{a}}$ et ${{b}}$ a pour équation $y={{m}}x{{p;+}}$. Que vaut le taux de variation de $f$ entre ${{a}}$ et ${{b}}$ ?\n\n```choix\n- ${{m}}$\n- ${{p}}$\n- $\\dfrac{1}{ {{m}} }$\n- ${{eval:b-a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..0"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["p != m", "b - a != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux de variation de $f$ entre ${{a}}$ et ${{b}}$ est le coefficient directeur de la sécante passant par les points d'abscisses ${{a}}$ et ${{b}}$.",
+					"Dans $y={{m}}x{{p;+}}$, ce coefficient directeur est ${{m}}$."
+				]
+			},
+			"hint": "Quel lien entre le taux de variation et la droite qui joint les deux points ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"m": "4",
+				"p": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"m": "4",
+				"p": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"m": "4",
+				"p": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"m": "4",
+				"p": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

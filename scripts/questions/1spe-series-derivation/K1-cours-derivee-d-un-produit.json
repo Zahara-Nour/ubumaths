@@ -1,0 +1,154 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-394"
+	},
+	"title": "Cours : dérivée d'un produit",
+	"description": "Choisir (uv)′ = u′v + uv′, en général puis sur un exemple.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$u$ et $v$ sont deux fonctions dérivables sur un intervalle $I$. La dérivée de $uv$ est :\n\n```choix\n- $u'v+uv'$\n- $u'v'$\n- $u'v-uv'$\n- $u'+v'$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(uv)'=u'v+uv'$ : on dérive chaque facteur à son tour, l'autre restant tel quel."
+				]
+			},
+			"hint": "Vérifie avec $u(x)=v(x)=x$ : $(x\\times x)'=(x^2)'=2x$."
+		},
+		{
+			"statement": "On dérive $f(x)=({{a}}x{{b;+}})(x^2{{c;+}})$ avec $u(x)={{a}}x{{b;+}}$ et $v(x)=x^2{{c;+}}$. Sans réduire, $f'(x)$ vaut :\n\n```choix\n- ${{a}}(x^2{{c;+}})+({{a}}x{{b;+}})\\times2x$\n- ${{a}}\\times2x$\n- ${{a}}(x^2{{c;+}})-({{a}}x{{b;+}})\\times2x$\n- ${{a}}(x^2{{c;+}})\\times({{a}}x{{b;+}})\\times2x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u'(x)={{a}}$ et $v'(x)=2x$.",
+					"$f'(x)=u'(x)v(x)+u(x)v'(x)={{a}}(x^2{{c;+}})+({{a}}x{{b;+}})\\times2x$."
+				]
+			},
+			"hint": "Calcule $u'$ et $v'$, puis applique $(uv)'=u'v+uv'$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

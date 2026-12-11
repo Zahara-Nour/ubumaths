@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-281"
+	},
+	"title": "Cours : signe de f′ et sens de variation de f",
+	"description": "f′ > 0 ⟹ f croissante ; f′ = 0 ⟹ f constante ; f décroissante ⟹ f′ ≤ 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est dérivable sur un intervalle $I$, et $f'(x)>0$ pour tout $x$ de $I$. Alors :\n\n```choix\n- $f$ est strictement croissante sur $I$\n- $f$ est positive sur $I$\n- $f$ est strictement décroissante sur $I$\n- $f$ est constante sur $I$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le signe de $f'$ donne le sens de variation de $f$ : $f'>0$ sur $I$, donc $f$ strictement croissante sur $I$.",
+					"Il ne dit rien du signe de $f$."
+				]
+			},
+			"hint": "Le signe de $f'$ renseigne-t-il sur le signe de $f$, ou sur ses variations ?"
+		},
+		{
+			"statement": "$f$ est dérivable sur un intervalle $I$, et $f'(x)=0$ pour tout $x$ de $I$. Alors :\n\n```choix\n- $f$ est constante sur $I$\n- $f$ est nulle sur $I$\n- $f$ s'annule en un point de $I$\n- $f$ est croissante puis décroissante sur $I$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction de dérivée nulle sur un intervalle est constante sur cet intervalle.",
+					"Elle n'est pas forcément nulle : $x\\mapsto5$ a pour dérivée $0$."
+				]
+			},
+			"hint": "Pense à $x\\mapsto5$."
+		},
+		{
+			"statement": "$f$ est dérivable et décroissante sur un intervalle $I$. Alors :\n\n```choix\n- $f'(x)\\leqslant0$ pour tout $x$ de $I$\n- $f(x)\\leqslant0$ pour tout $x$ de $I$\n- $f'$ est décroissante sur $I$\n- $f'(x)\\geqslant0$ pour tout $x$ de $I$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction dérivable décroissante sur $I$ a une dérivée négative ou nulle sur $I$."
+				]
+			},
+			"hint": "Le sens de variation de $f$ renseigne sur le signe de quelle fonction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

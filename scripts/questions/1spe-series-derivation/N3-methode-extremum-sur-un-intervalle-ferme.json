@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-401"
+	},
+	"title": "Méthode : maximum et minimum sur un intervalle fermé",
+	"description": "Comparer l'extremum local et les valeurs aux bornes, d'après les variations.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur $[{{m}}\\,;{{n}}]$, $f$ est croissante sur $[{{m}}\\,;{{p}}]$ puis décroissante sur $[{{p}}\\,;{{n}}]$. Sans faire le calcul : comment trouver le minimum de $f$ sur $[{{m}}\\,;{{n}}]$ ?\n\n```choix\n- on compare $f({{m}})$ et $f({{n}})$\n- on calcule $f({{p}})$\n- on résout $f'(x)=0$\n- on calcule $f'({{m}})$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-2..0"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "n",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ croît puis décroît : $f({{p}})$ est le **maximum**.",
+					"Le minimum est atteint à une des bornes : le plus petit de $f({{m}})$ et $f({{n}})$."
+				]
+			},
+			"hint": "Dessine le tableau de variations : où peut se trouver la plus petite valeur ?"
+		},
+		{
+			"statement": "Sur $[{{m}}\\,;{{n}}]$, $f$ est croissante sur $[{{m}}\\,;{{p}}]$ puis décroissante sur $[{{p}}\\,;{{n}}]$. Sans faire le calcul : comment trouver le maximum de $f$ sur $[{{m}}\\,;{{n}}]$ ?\n\n```choix\n- on calcule $f({{p}})$\n- on compare $f({{m}})$ et $f({{n}})$\n- on calcule $f'({{p}})$\n- on calcule $f({{n}})$, la plus grande borne\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-2..0"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "n",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$f$ croît jusqu'en ${{p}}$, puis décroît : le maximum est $f({{p}})$."]
+			},
+			"hint": "Dessine le tableau de variations : où peut se trouver la plus grande valeur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"p": "2",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"p": "2",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"p": "2",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"p": "2",
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-1",
+				"p": "3",
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-1",
+				"p": "3",
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-1",
+				"p": "3",
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-1",
+				"p": "3",
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
