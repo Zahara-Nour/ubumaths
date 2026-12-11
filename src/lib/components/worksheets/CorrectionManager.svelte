@@ -111,6 +111,8 @@
 	// `''` = le reste de la classe. Groupes illisibles : le choix n'apparaît pas, le corrigé est
 	// celui du reste, comme avant les groupes.
 	let groupItems = $state<{ value: string; label: string }[]>([]);
+	/** Élèves de chaque groupe : la copie de référence (D6) est prise dans la fiche du corrigé */
+	let groupMembers = $state<Record<string, string[]>>({});
 	let correctionGroupId = $state('');
 
 	let visibleCorrectionsCount = $derived(exercises.filter((e) => e.show_correction).length);
@@ -140,8 +142,10 @@
 		try {
 			const response = await fetch(`/api/worksheets/assignments/${assignment.id}/groups`);
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
-			const data: { groups?: { id: string; name: string }[] } = await response.json();
+			const data: { groups?: { id: string; name: string; student_ids: string[] }[] } =
+				await response.json();
 			const groups = data.groups ?? [];
+			groupMembers = Object.fromEntries(groups.map((g) => [g.id, g.student_ids]));
 			groupItems =
 				groups.length > 0
 					? [
@@ -332,7 +336,12 @@
 					class_name: string | null;
 				}[];
 			} = await response.json();
+			// Distribution par groupes : les élèves de la fiche du corrigé (groupe choisi, ou reste)
+			const grouped = new Set(Object.values(groupMembers).flat());
+			const inSheet = (id: string): boolean =>
+				correctionGroupId ? (groupMembers[correctionGroupId] ?? []).includes(id) : !grouped.has(id);
 			copyStudentItems = (data.students ?? [])
+				.filter((s) => inSheet(s.id))
 				.map((s) => ({
 					value: s.id,
 					label: [s.first_name, s.last_name].filter(Boolean).join(' ') || 'Élève sans nom',

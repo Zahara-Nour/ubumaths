@@ -313,7 +313,8 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 		stats: {
 			total: students.length,
 			started: students.filter((s) => s.untouched < s.exerciseCount).length,
-			completed: students.filter((s) => s.untouched === 0).length,
+			// Une fiche sans exercice n'est jamais « terminée »
+			completed: students.filter((s) => s.exerciseCount > 0 && s.untouched === 0).length,
 			struggling: students.filter((s) => s.needsReview > 0).length
 		}
 	};

@@ -15,6 +15,19 @@ const ZOE = '550e8400-e29b-41d4-a716-446655440022';
 const WORKSHEET_ID = '550e8400-e29b-41d4-a716-446655440011';
 const ASSIGNMENT_ID = '550e8400-e29b-41d4-a716-446655440010';
 
+/** Numéros de chaque déclinaison (un test vide celle du soutien) */
+const labels = vi.hoisted(() => ({
+	principale: new Map([
+		['l1', '1'],
+		['l2', '2']
+	]),
+	soutien: new Map([
+		['l1', '1'],
+		['l3', '1+'],
+		['l4', '1++']
+	])
+}));
+
 vi.mock('#lib/server/middleware/auth.ts', () => ({ requireRoles: async () => ({}) }));
 vi.mock('#lib/server/worksheets/assignment-classes.ts', () => ({
 	fetchAssignmentClasses: async () => [{ id: 'classe', name: '4eA' }],
@@ -25,21 +38,8 @@ vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/server/worksheets/track-labels.ts')>()),
 	fetchDistributionTrackLabels: async () =>
 		new Map([
-			[
-				'principale',
-				new Map([
-					['l1', '1'],
-					['l2', '2']
-				])
-			],
-			[
-				'soutien',
-				new Map([
-					['l1', '1'],
-					['l3', '1+'],
-					['l4', '1++']
-				])
-			]
+			['principale', labels.principale],
+			['soutien', labels.soutien]
 		])
 }));
 vi.mock('#lib/server/worksheets/assignment-groups.ts', async (importOriginal) => ({
@@ -116,5 +116,17 @@ describe('avancement d’une distribution par groupes', () => {
 		expect(zoe).toMatchObject({ exerciseCount: 2, mastered: 2, untouched: 0, groupId: null });
 		expect(data.groups).toEqual([{ id: 'g1', name: 'Soutien' }]);
 		expect(data.stats).toEqual({ total: 2, started: 2, completed: 1, struggling: 1 });
+	});
+
+	it('un groupe dont la fiche est vide : jamais compté « terminé »', async () => {
+		labels.soutien = new Map();
+		const { load } = await import('../+page.server');
+		const data = (await load({
+			params: { id: WORKSHEET_ID, assignmentId: ASSIGNMENT_ID },
+			locals: { supabase: supabase().client }
+		} as never)) as WorksheetProgressData;
+		expect(data.students.find((s) => s.studentId === LEA)).toMatchObject({ exerciseCount: 0 });
+		// Zoé seule a fini sa fiche
+		expect(data.stats.completed).toBe(1);
 	});
 });

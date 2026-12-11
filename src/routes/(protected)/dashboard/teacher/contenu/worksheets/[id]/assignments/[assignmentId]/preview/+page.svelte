@@ -381,12 +381,14 @@
 	 */
 	async function downloadAllGroups(ending: StudentPdfEnding) {
 		isPdfLoading = true;
-		const targets = [{ id: '', name: REST_LABEL }, ...data.groups];
+		// Les fiches qui ont des élèves : les seules imprimées
+		const targets = [{ id: '', name: REST_LABEL }, ...data.groups].filter(
+			(target) => membersOf(target.id).size > 0
+		);
 		let printed = 0;
 		try {
 			for (const target of targets) {
 				const members = membersOf(target.id);
-				if (members.size === 0) continue;
 				const url = new URL(
 					`/api/worksheets/assignments/${data.assignmentId}/preview`,
 					window.location.origin

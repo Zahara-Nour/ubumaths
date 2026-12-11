@@ -18,6 +18,8 @@ import { ALL_LINES } from '#lib/server/worksheets/__tests__/track-labels-mock.ts
 
 /** Les déclinaisons dont le corrigé a lu les lignes */
 const tracksRead = vi.hoisted(() => [] as string[]);
+/** Nombre de lectures des groupes : un élève n'en déclenche aucune */
+const groupReads = vi.hoisted(() => ({ count: 0 }));
 
 vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/server/worksheets/track-labels.ts')>()),
@@ -28,15 +30,18 @@ vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) => ({
 }));
 vi.mock('#lib/server/worksheets/assignment-groups.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/server/worksheets/assignment-groups.ts')>()),
-	readAssignmentGroups: async () => [
-		{
-			id: GROUP_ID,
-			name: 'Soutien',
-			worksheet_track_id: 'track-soutien',
-			guidance_level: 'autonomous',
-			student_ids: []
-		}
-	]
+	readAssignmentGroups: async () => {
+		groupReads.count += 1;
+		return [
+			{
+				id: GROUP_ID,
+				name: 'Soutien',
+				worksheet_track_id: 'track-soutien',
+				guidance_level: 'autonomous',
+				student_ids: [LEA]
+			}
+		];
+	}
 }));
 vi.mock('#lib/server/worksheets/assignment-classes.ts', () => ({
 	fetchAssignmentClasses: async () => [],
@@ -48,8 +53,16 @@ const WORKSHEET_ID = '550e8400-e29b-41d4-a716-446655440011';
 const WE_ID = '550e8400-e29b-41d4-a716-446655440012';
 const TEACHER = '550e8400-e29b-41d4-a716-446655440001';
 const GROUP_ID = '550e8400-e29b-41d4-a716-446655440031';
+const LEA = '550e8400-e29b-41d4-a716-446655440021';
+const ZOE = '550e8400-e29b-41d4-a716-446655440022';
 
-function supabase(): TableMock {
+function supabase(
+	reader: { role: string; createdBy: string; access: boolean } = {
+		role: 'teacher',
+		createdBy: TEACHER,
+		access: false
+	}
+): TableMock {
 	const exercise = twoLevelExercise();
 	return tableMock(
 		{
@@ -57,7 +70,7 @@ function supabase(): TableMock {
 				data: {
 					id: ASSIGNMENT_ID,
 					title: null,
-					created_by: TEACHER,
+					created_by: reader.createdBy,
 					worksheet_id: WORKSHEET_ID,
 					worksheet_version_id: 'version-1',
 					worksheet_track_id: 'track-principale',
@@ -95,20 +108,23 @@ function supabase(): TableMock {
 				},
 				error: null
 			},
-			profiles: { data: { role: 'teacher', class_ids: [] }, error: null },
+			profiles: { data: { role: reader.role, class_ids: [] }, error: null },
 			worksheet_assignment_classes: { data: [], error: null }
 		},
-		{ can_access_assignment: { data: false, error: null } }
+		{ can_access_assignment: { data: reader.access, error: null } }
 	);
 }
 
-async function correction(query: Record<string, string>): Promise<Response> {
+async function correction(
+	query: Record<string, string>,
+	mock: TableMock = supabase()
+): Promise<Response> {
 	const { GET } = await import('../+server');
 	return GET({
 		params: { assignmentId: ASSIGNMENT_ID },
 		url: new URL(`http://localhost/x?${new URLSearchParams(query).toString()}`),
 		locals: {
-			supabase: supabase().client,
+			supabase: mock.client,
 			safeGetSession: async () => ({ user: { id: TEACHER }, session: {} })
 		} as unknown as App.Locals
 	} as never);
@@ -117,6 +133,29 @@ async function correction(query: Record<string, string>): Promise<Response> {
 describe('corrigé de classe par groupe', () => {
 	beforeEach(() => {
 		tracksRead.length = 0;
+		groupReads.count = 0;
+	});
+
+	it('un élève avec `group` : 404, aucun groupe lu (le nom ne peut pas sortir par `filename`)', async () => {
+		const eleve = supabase({
+			role: 'student',
+			createdBy: '550e8400-e29b-41d4-a716-446655440099',
+			access: true
+		});
+		await expect(correction({ format: 'typst', group: GROUP_ID }, eleve)).rejects.toMatchObject({
+			status: 404
+		});
+		expect(groupReads.count).toBe(0);
+	});
+
+	it('l’élève de référence doit être du groupe demandé ; sans `group`, son groupe', async () => {
+		await expect(
+			correction({ format: 'json', group: GROUP_ID, studentId: ZOE })
+		).rejects.toMatchObject({ status: 400 });
+		const ok = await correction({ format: 'json', group: GROUP_ID, studentId: LEA });
+		expect(ok.status).toBe(200);
+		await correction({ format: 'json', studentId: LEA });
+		expect(tracksRead).toEqual(['track-soutien', 'track-soutien']);
 	});
 
 	it('sans groupe : le reste de la classe ; avec : la fiche du groupe', async () => {

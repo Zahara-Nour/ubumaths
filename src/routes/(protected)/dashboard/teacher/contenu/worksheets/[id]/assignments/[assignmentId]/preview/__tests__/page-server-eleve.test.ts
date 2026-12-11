@@ -63,13 +63,20 @@ describe('aperçu d’affectation : groupes de la distribution (ADR 0054)', () =
 		};
 	}
 
+	/** Une requête attendue telle quelle (une promesse), ou après `select`/`eq`/`order` */
 	function table(data: unknown, error: unknown = null) {
-		const query = {
-			select: () => query,
-			eq: () => query,
-			order: () => Promise.resolve({ data, error }),
-			then: (resolve: (v: unknown) => void) => resolve({ data, error })
+		type Result = { data: unknown; error: unknown };
+		type Query = Promise<Result> & {
+			select: () => Query;
+			eq: () => Query;
+			order: () => Promise<Result>;
 		};
+		const result: Promise<Result> = Promise.resolve({ data, error });
+		const query: Query = Object.assign(result, {
+			select: (): Query => query,
+			eq: (): Query => query,
+			order: () => result
+		});
 		return query;
 	}
 

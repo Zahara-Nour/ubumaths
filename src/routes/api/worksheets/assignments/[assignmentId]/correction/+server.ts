@@ -195,7 +195,13 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 		if (requested === undefined) {
 			throw error(400, 'Ce groupe n’est pas un groupe de la distribution');
 		}
-		const group = requested ?? (studentId ? groupOfStudent(groups, studentId) : null);
+		const ownGroup = studentId ? groupOfStudent(groups, studentId) : null;
+		// L'élève dont la copie sert de corrigé doit être de la fiche demandée : sinon sa copie
+		// serait calculée sur la déclinaison d'un autre groupe que le sien
+		if (requested && studentId && ownGroup?.id !== requested.id) {
+			throw error(400, 'Cet élève n’est pas dans ce groupe');
+		}
+		const group = requested ?? ownGroup;
 		const setting = withGroupSetting(assignment, group);
 
 		// Contenu : la version choisie par la fiche pour chaque exercice (ADR 0044), pas la dernière
