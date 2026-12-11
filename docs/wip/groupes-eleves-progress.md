@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-11, après #3858._
 
-- **État** : PR 1 mergée (#3858) : une distribution = une classe ou des élèves choisis ; formulaire à deux modes (une distribution par classe cochée). Migration `20261211111719` passée en prod (`db:migrate`, index + 2 déclencheurs vérifiés, fonction en INVOKER). **Pas encore déployée** (`deploy:prod` = David).
-- **Prochaine action** : PR 2 — groupes de la classe (tables, RLS, carte « Groupes » de la page Classes, § 6 A) : tests d'intégration RLS d'abord ; nouveau worktree `ubumaths-wt-groupes-eleves-classe`.
+- **État** : PR 1 mergée (#3858), migration `20261211111719` en prod, **pas encore déployée** (`deploy:prod` = David). PR 2 (groupes de la classe, § 7) en cours : migration `20261211115426`, carte « Groupes », tests verts, rendu vu à l'écran ; revues en cours.
+- **Prochaine action** : PR 2 → revues `code-reviewer` + `security-auditor`, PR, CI, merge, puis `db:migrate` (4 conditions). Ensuite PR 3 (groupes dans la distribution).
 - **En attente de David** : rien.
 - **Pièges en cours** : nom de groupe jamais visible d'un élève ; la pile de test garde une migration modifiée comme jouée → `pnpm db:test:reset` ; le sélecteur d'élèves ne propose que les élèves des classes du prof (pas les hors-classe, limite antérieure) ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct (PR 3).
-- **Worktree / branche** : aucun (celui de la PR 1 retiré).
+- **Worktree / branche** : `ubumaths-wt-groupes-eleves-classe` · `feat/groupes-eleves-classe` (serveur de dev 5176).
 
 ## 1. Origine
 
@@ -121,3 +121,10 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 4. **PR 4** : « Progression », aperçu, impression et corrigé par groupe.
 
 **Phase 0 validée par David (2026-12-11)** : tout le § 6 corrigé (aucun groupe par défaut), Q8 à Q11 oui, question d'accès : personne ne lit rien de nouveau (un élève ne lit aucune ligne de groupe). Découpage en 4 PR validé.
+
+## 7. PR 2 — groupes de la classe (2026-12-11)
+
+- **Base** (`20261211115426_groupes_de_la_classe.sql`) : `class_groups` + `class_group_members`, RLS prof/admin seuls (`is_teacher_or_admin`), élève et `anon` : aucune ligne. Règles en base : nom 1-40 sans espace en bord, unique casse ignorée (23505), 12 groupes au plus (GR001, verrou consultatif), un groupe par élève et par classe (clé primaire), élève actif seulement (GR002), départ de la classe (archivé, déplacé, retiré) = sortie des groupes. `set_class_group_members` (INVOKER) fixe la liste d'un groupe et rend les déplacés avec le nom du groupe quitté. Aucune fonction DEFINER.
+- **Preuve rouge** : `tests/integration/groupes-de-la-classe.test.ts` sans la migration → 14 échecs (table absente) ; avec → 19/19.
+- **Écran** : carte « Groupes » sous la liste des élèves de chaque onglet de classe (`ClassGroupsCard.svelte`), actions `createGroup` / `renameGroup` / `deleteGroup` / `setGroupMembers` (`src/lib/server/class-groups.ts`, tests unitaires). Vu dans Chromium (script Playwright, base locale) : création, doublon refusé (« Un groupe de ce nom existe déjà dans la classe. »), cocher, élève d'un autre groupe marqué « (Besoin d'aide) », déplacement (« Élève 06 passe de Besoin d'aide à Autonomes »), renommage, suppression avec confirmation, « Reste de la classe : N élèves ».
+- **Choix sans question** : comptes masqués par le mode test gardés dans leur groupe quand le prof enregistre ; erreurs 400 des doublons visibles comme « Failed to load resource » dans la console (normal pour un `fail(400)`).

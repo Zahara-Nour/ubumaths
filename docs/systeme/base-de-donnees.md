@@ -172,6 +172,24 @@ Une invitation finie (utilisée, annulée, expirée) est **effacée 30 jours apr
 cron Vercel quotidien `api/cron/invitations-cours-particulier` (décision 8) ; écrans et écritures du
 serveur : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 
+**Groupes de la classe** (ADR 0054, migration `20261211115426`, chantier `groupes-eleves`) :
+`class_groups` (nom de 1 à 40 caractères sans espace en bord, unique dans la classe casse
+ignorée, 12 au plus par classe → `GR001`) et `class_group_members` (clé primaire
+`(class_id, student_id)` : **un groupe au plus par élève et par classe** ; clé composite
+`(group_id, class_id)` vers le groupe, qui interdit un groupe d'une classe avec la classe d'une
+autre). Seul un élève **actif** de la classe entre dans un groupe (`GR002`, déclencheur
+`class_group_members_eleve_actif`) ; un élève archivé, déplacé ou retiré de la classe **sort de ses
+groupes** (déclencheurs `class_members_quitte_ses_groupes` et `…_supprime_…` sur `class_members`).
+`set_class_group_members(p_group_id, p_student_ids)` fixe d'un geste les élèves d'un groupe : ceux
+d'un autre groupe de la classe en changent ; la fonction rend les déplacés et le nom du groupe
+quitté (tout ou rien ; `GR003` groupe introuvable, `GR004` plus de 200 élèves). Tout en
+`security invoker`. Accès : **professeur et admin seulement** (`is_teacher_or_admin`) ; **un élève
+ne lit aucune ligne**, pas même la sienne (le nom d'un groupe ne lui est jamais visible) ; `anon`
+rien. Écran : carte « Groupes » de la page Classes
+([comptes-classes-ecoles.md § Professeur](comptes-classes-ecoles.md#professeur)). Test :
+`tests/integration/groupes-de-la-classe.test.ts`. La recopie dans une distribution de fiche vient
+ensuite (PR 3 du chantier).
+
 **Import d'élèves** : deux ordres possibles, à toujours considérer. Import puis connexion : la ligne
 `pending_students` est activée à la première connexion (`handle_new_user` crée profil et
 adhésions), puis effacée par le trigger `purge_pending_student_on_activation_trg`. Connexion avant import : il faut insérer
