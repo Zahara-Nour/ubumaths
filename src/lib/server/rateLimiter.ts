@@ -11,7 +11,7 @@
  * - Fail-open on database errors (prevents DoS from DB issues)
  *
  * CONFIGURATION:
- * - Login attempts: 5 per 15 minutes per IP
+ * - Login attempts: 100 per 15 minutes per IP (shared school networks)
  * - Login attempts: 3 per 15 minutes per email (stricter)
  * - Signup attempts: 3 per hour per IP
  * - OAuth attempts: 100 per 15 minutes per IP (high limit for shared school networks)
@@ -302,16 +302,22 @@ function maskKey(key: string): string {
 // PUBLIC API
 // ============================================================================
 
+/** Connexions par IP et par 15 minutes : une classe entière se connecte depuis le réseau de l'établissement. */
+export const LOGIN_IP_LIMIT = 100;
+
 /**
  * Check login rate limit by IP address
  *
  * Prevents brute force attacks by limiting login attempts from a single IP address.
  * This is the first line of defense - checked before email-based rate limiting.
  *
- * **Rate Limit**: 5 attempts per 15 minutes per IP
+ * **Rate Limit**: 100 attempts per 15 minutes per IP
  *
  * **Security Considerations**:
- * - Shared IPs (schools, offices): Multiple users behind NAT may hit this limit
+ * - Shared IPs (schools, offices): a whole class, its teacher and the class next door log in
+ *   from ONE school IP. The former cap (5) locked out a teacher in front of a class
+ *   (2026-12-11). 100 lets two classes through; guessing a password stays bounded by the
+ *   per-email limit (3 per 15 min, {@link checkLoginRateLimitByEmail}).
  * - VPN/Proxy: Attackers can bypass by rotating IPs, hence email-based limit is also used
  * - Fail-open: If database is unavailable, allows requests (prevents DoS)
  *
@@ -357,7 +363,7 @@ export async function checkLoginRateLimitByIP(ip: string): Promise<RateLimitResu
 	const key = `ratelimit:login:ip:${ip}`;
 	const result = await checkRateLimitWithMessage(
 		key,
-		5,
+		LOGIN_IP_LIMIT,
 		900, // 15 minutes
 		'Trop de tentatives de connexion. Réessayer dans 15 minutes.'
 	);
