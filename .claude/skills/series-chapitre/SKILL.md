@@ -119,7 +119,13 @@ Pièges propres à ces modèles :
 - Méthodes : un choix multiple incomplet est jugé « forme non optimale », pas faux. Le vérifier dans
   l'aperçu, ou passer à un choix simple.
 - Variable `e` interdite (Euler). Messages d'erreur prévus sans `P(A)` ni `E(Y)` bruts : ils sont
-  réécrits à la résolution.
+  réécrits à la résolution (`f(x)` → `f\left( x \right)`, `2x` → `2 x`, `q=5` → `q = 5`) : recopier dans la spec
+  le message « obtenu » que donne `question:specs` (Dérivation, 2026-12-11).
+- Spec d'une forme refusée : `status: 'bad_form'` **et** `constraintViolations: ['form']`, sinon « attendu
+  bad_form, obtenu bad_form » reste rouge ; et la consigne dit la forme attendue (« sous la forme d'un quotient »).
+- Essai local du fichier des séries : les modèles neufs y sont des **brouillons** (ids locaux) → les publier en
+  local (SQL, base locale seulement) avant l'essai ; modèle de chapitre d'essai = `chapter_templates` +
+  `class_chapters` + `chapter_template_instantiations` ; rattachements dans `chapter_series`.
 - Bloc ```python : jamais `{{eval:…}}` dedans (il rend du LaTeX dans le code), écrire `0.{{p}}`.
 - `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …`.
 - `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») : écarter ±1 des tirages ou

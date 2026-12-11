@@ -1,7 +1,7 @@
 # 0054 — Groupes d'élèves d'une classe ; une distribution vise une classe et se règle par groupe
 
 - **Statut** : acceptée — chantier `groupes-eleves` (journal
-  [`docs/wip/groupes-eleves-progress.md`](../wip/groupes-eleves-progress.md), § 2, 4, 5)
+  [`docs/archive/wip/groupes-eleves-progress.md`](../archive/wip/groupes-eleves-progress.md), § 2, 4, 5)
 - **Date** : 2026-12-11 · **Décidée par** : David (réponses aux questions Q1 à Q7 et choix de la
   voie B)
 - **Complète l'[ADR 0050](0050-versions-et-declinaisons-d-une-fiche.md)** : son point 11 renvoyait

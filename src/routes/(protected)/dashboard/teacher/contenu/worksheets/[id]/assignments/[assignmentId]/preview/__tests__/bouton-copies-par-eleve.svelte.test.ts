@@ -46,7 +46,9 @@ function data(students: { id: string; first_name: string; last_name: string }[])
 		assignmentId: ASSIGNMENT_ID,
 		students: students.map((s) => ({ ...s, class_name: '3e Lune' })),
 		initialStudentId: null,
-		discardedStudent: false
+		discardedStudent: false,
+		groups: [],
+		groupsUnreadable: false
 	};
 }
 

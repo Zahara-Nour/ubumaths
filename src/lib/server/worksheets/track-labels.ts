@@ -92,3 +92,50 @@ export function withTrackLabels<L extends { id: string }>(
 		display_label: shuffled ? null : (labels.get(line.id) ?? null)
 	}));
 }
+
+/**
+ * Les lignes de plusieurs déclinaisons d'une même version, sans doublon (distribution par groupes,
+ * ADR 0054) : l'ordre de la première (le reste de la classe) ; une ligne des suivantes qui n'y est
+ * pas s'insère juste après la ligne qui la précède dans SA déclinaison (en tête sans voisine). Une
+ * ligne déjà vue garde son premier numéro.
+ */
+export function mergeTrackLabels(tracks: readonly TrackLabels[]): TrackLabels {
+	const order: string[] = [];
+	const labelOf = new Map<string, string>();
+	for (const track of tracks) {
+		let previous: string | null = null;
+		for (const [id, label] of track) {
+			if (!labelOf.has(id)) {
+				const at = previous === null ? 0 : order.indexOf(previous) + 1;
+				order.splice(at, 0, id);
+				labelOf.set(id, label);
+			}
+			previous = id;
+		}
+	}
+	return new Map(order.map((id) => [id, labelOf.get(id)!]));
+}
+
+/**
+ * Prof ou admin : les numéros de chaque déclinaison qu'une distribution emploie, celle du reste de la
+ * classe d'abord, puis celles des groupes (ADR 0054). Une déclinaison partagée n'est lue qu'une fois.
+ * Lecture en échec : 500.
+ */
+export async function fetchDistributionTrackLabels(
+	supabase: Sb,
+	assignment: AssignmentTrack,
+	groups: readonly { worksheet_track_id: string }[]
+): Promise<Map<string, TrackLabels>> {
+	const trackIds = [
+		...new Set([assignment.worksheet_track_id, ...groups.map((g) => g.worksheet_track_id)])
+	];
+	const labels = await Promise.all(
+		trackIds.map((worksheet_track_id) =>
+			fetchTrackLabels(supabase, {
+				worksheet_version_id: assignment.worksheet_version_id,
+				worksheet_track_id
+			})
+		)
+	);
+	return new Map(trackIds.map((id, i) => [id, labels[i]]));
+}

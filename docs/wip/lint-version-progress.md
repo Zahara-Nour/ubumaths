@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, go de David pour les points 2 et 3._
+_Mis à jour le 2026-12-11, point 2 mesuré, phase 0 du point 3 posée._
 
-- **État** : point 1 livré et mesuré (v0.146.0, Lint de version 2 min 41 s) ; **points 2 et 3 acceptés par David le 2026-12-11** (« Ok pour les améliorations »), rien codé · **Prochaine action** : worktree `fix/lint-cache-alerte` ; point 2 : MESURER d'abord (taille et contenu des caches `eslint-content-*` d'une PR et du lint de nuit, `gh api …/actions/caches`), puis PR en lecture seule (`actions/cache/restore`) si un cache de PR remplace bien celui de la nuit ; point 3 : phase 0 à écrire (quand alerter, par quel canal : `pnpm prevenir` ? message de `deploy:prod` ?) et à faire valider avant de coder · **En attente de David** : phase 0 du point 3 · **Pièges en cours** : aucun · **Worktree / branche** : aucun
+- **État** : point 1 livré (v0.146.0) ; **point 2 mesuré : sans objet** (GitHub ne laisse jamais un run de `main` lire le cache d'une PR, cf. section « Point 2 ») → abandon proposé ; **point 3 : phase 0 écrite** (section « Point 3 — phase 0 »), rien codé · **Prochaine action** : après le go de David, worktree `fix/lint-cache-alerte`, tests rouges puis code dans `scripts/deploy-prod.sh` · **En attente de David** : abandon du point 2 ; questions A et B de la phase 0 du point 3 · **Pièges en cours** : seuil de 1,5 × trop serré en direct (aurait sonné à tort sur la v0.146.0) · **Worktree / branche** : aucun
 
 ---
 
@@ -34,6 +34,45 @@ référence 1 min 30 (`scripts/durees/reference.json`). Ce jour-là, tous les jo
 
 Plan de secours proposé : annuler le run bloqué, relancer le Lint seul ; s'il dépasse 5 min (plus que
 le lint de nuit le plus lent), l'arrêter, faire le point 1, puis relancer `deploy:prod`.
+
+## Point 2 — mesure (2026-12-11)
+
+- Les caches ESLint de `refs/pull/N/merge` ne sont lisibles que par la PR elle-même : un run de
+  `main` ne lit que les caches de `refs/heads/main` (portée des caches GitHub par branche). Sur
+  `main`, le Lint ne tourne que sur les commits de version (merges : job `Lint` « skipped ») ; les
+  caches de `main` viennent donc des versions et du lint de nuit.
+- Taille : tous les caches font 503 à 521 Ko (PR comme `main`), donc tous couvrent l'arbre entier ;
+  aucun cache « partiel ». Total : 149 caches, environ 75 Mo, sans effet sur le quota.
+- La v0.145.0 a relu de zéro parce que sa clé (config `a3598…`) ne trouvait que des caches de
+  l'ancienne config (`b9eca…`, venus de la v0.144.0 et du lint de nuit) : un cache sans valeur
+  après #3860. Une PR ne pouvait rien y changer.
+- Conclusion : passer les PR en restauration seule n'aurait rien changé à la version, et ferait
+  relire davantage à chaque nouveau push sur une même PR. **Proposé : abandonner le point 2.**
+
+## Point 3 — phase 0 (à valider)
+
+But : pendant `pnpm deploy:prod`, voir tout de suite qu'un job de la CI de version tourne beaucoup
+trop longtemps, au lieu de le découvrir 30 min plus tard.
+
+- **Nominal** : à l'étape 3 (attente de la CI de la version, relue toutes les 30 s), lire aussi les
+  jobs en cours. Si un job tourne depuis plus de N × sa référence (`job:<nom>` dans
+  `scripts/durees/reference.json`), afficher **une fois** pour ce job : « ⚠️ Lint tourne depuis
+  4 min 40 s, plus de 3 × sa référence (1 min 32 s) : anormal. <lien du job> ». La mise en prod
+  continue d'attendre : l'alerte n'arrête ni n'annule rien.
+- **Limite** : job sans référence → aucune alerte. Run relancé par le script (`relancer`) → les
+  alertes repartent de zéro. Job déjà fini, même lent → pas d'alerte en direct (`pnpm durees` le
+  voit la nuit).
+- **Erreur** : API GitHub illisible → aucune alerte, l'attente continue comme aujourd'hui.
+
+Mesure du seuil (durées des jobs, v0.144.0 et v0.146.0) : à 1,5 × la référence, l'alerte aurait
+sonné à tort sur la v0.146.0 (Lint 161 s > 138 s ; Client Tests 2/2 615 s > 588 s). À 3 ×, aucune
+fausse alerte sur ces deux versions, et le 2026-12-11 elle sonnait à 4 min 36 s au lieu de 34 min.
+
+Questions pour David :
+
+- **A. Seuil** : 3 × la référence de chaque job (recommandé, mesuré ci-dessus), ou autre ?
+- **B. Canal** : une ligne dans la sortie de `deploy:prod` seulement (la session qui le lance la
+  lit et te le dit, recommandé), ou aussi une notification sur ton téléphone (`pnpm prevenir`) ?
 
 ## Journal
 

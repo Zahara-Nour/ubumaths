@@ -287,8 +287,32 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   groupe par sa vue (`student-assignment-view.ts`) ; les routes élève (copie, signalement) ne lisent
   plus `worksheet_assignments.guidance_level`. Règles et accès :
   [base-de-donnees.md](base-de-donnees.md) § Fiches. Tests :
-  `tests/integration/groupes-de-la-distribution.test.ts`, `assignment-groups*.test.ts`. La page
-  « Progression », l'aperçu et l'impression par groupe viennent ensuite (PR 4 du chantier).
+  `tests/integration/groupes-de-la-distribution.test.ts`, `assignment-groups*.test.ts`.
+  _Vérifié le 2026-12-11._
+- **Suivre et imprimer par groupe** (ADR 0054, Q5, Q6, Q9). Règle commune, côté prof :
+  `groupOfStudent` / `findGroup` / `withGroupSetting` (`assignment-groups.ts`) remplacent la
+  déclinaison et le guidage de la distribution par ceux du groupe, comme `student_assignment_view`
+  pour l'élève. **Aperçu** (`GET …/assignments/[assignmentId]/preview`) : `studentId` = la fiche
+  de SON groupe ; vue prof = le reste de la classe, ou le groupe `group` (UUID ; inconnu → 400).
+  L'écran (`…/preview`) propose « Fiche de : » (reste de la classe, chaque groupe), dit « Fiche de
+  son groupe : … » en vue élève, ajoute le groupe à la classe dans la liste des élèves, et prend la
+  copie de référence (D6) parmi les élèves de la fiche montrée. **Impression** : case « Tous les
+  groupes (un PDF par groupe) » de la fenêtre PDF en vue prof : un PDF par fiche qui a des élèves
+  (reste de la classe, puis chaque groupe), le nom du groupe dans le **nom du fichier seulement**,
+  jamais sur la feuille (Q9). Les copies par élève passent par l'aperçu, donc par le groupe de
+  chacun. **Corrigé de classe** (`GET …/correction`) : `group`, sinon le groupe de `studentId`,
+  sinon le reste ; nom du groupe dans `filename` ; dans `CorrectionManager.svelte`, choix « Corrigé
+  de : » quand la distribution a des groupes. **Corrigés visibles par exercice** (`GET
+/api/worksheets/[id]/assignments/[assignmentId]/corrections`) : `track_lines` = les lignes de
+  toutes les déclinaisons employées (`fetchDistributionTrackLabels` puis `mergeTrackLabels` :
+  l'ordre du reste, une ligne en plus insérée après sa voisine). **Avancement**
+  (`…/progress`) : chaque élève compté sur les exercices de SA fiche (un exercice d'une autre
+  fiche ne compte pas), colonne « Groupe » et filtre par groupe. **Carte « Déclinaisons »** et
+  refus de suppression : une déclinaison employée par un groupe est nommée « 4eA (groupe
+  Soutien) » (`assignmentsByTrackFrom`, `worksheet-tracks.ts`). Tests :
+  `preview/__tests__/groupes.test.ts`, `correction/__tests__/groupes.test.ts`,
+  `progress/__tests__/groupes.test.ts`, `worksheet-tracks-groupes.test.ts`,
+  `tests/integration/versions-fiche-declinaisons-editeur.test.ts`.
   _Vérifié le 2026-12-11._
 - **Correction visible** si, dans l'ordre : interrupteur global `show_corrections` de l'affectation,
   puis le moment (`correction_release_mode` : `manual`, `immediate`, `scheduled` ; `after_due` est
