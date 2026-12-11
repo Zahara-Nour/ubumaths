@@ -1,0 +1,1499 @@
+{
+	"modeleDeChapitre": {
+		"titre": "La dérivation",
+		"id": "ce84363c-18c1-43ac-a4da-fca91a9326c8"
+	},
+	"grade": "1_SPE",
+	"niveauxAcceptes": ["1_TECHNO"],
+	"series": [
+		{
+			"title": "1ère Spé · Taux de variation · Cours",
+			"series_type": "course",
+			"notion": "taux de variation",
+			"notion_node_id": "db29cbb6-64c2-4b18-b5f6-0a76531574a8",
+			"group_name": "Taux de variation",
+			"part_name": "Nombre dérivé",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le taux de variation entre deux réels",
+					"templateId": "260d3a28-0bb9-4ac5-873b-da025d588d32",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : taux de variation et pente d'une sécante",
+					"templateId": "e581889f-68be-4149-8234-1e0820a1054d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : taux de variation entre a et a + h",
+					"templateId": "80cd9d53-dabf-42f2-b2dc-f599e4b5aa6b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Taux de variation · Applications",
+			"series_type": "applications",
+			"notion": "taux de variation",
+			"notion_node_id": "db29cbb6-64c2-4b18-b5f6-0a76531574a8",
+			"group_name": "Taux de variation",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un taux de variation",
+					"templateId": "286a68a8-49c1-4d7d-b845-452457e8dab8",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la pente d'une sécante",
+					"templateId": "9f072622-9ce5-4e76-b02e-a738bf6ea39a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire la pente d'une sécante sur un graphique",
+					"templateId": "8a384698-1367-4a12-a995-b6cd4df9cfe1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la définition du taux de variation",
+					"templateId": "de73e71d-031b-4f9a-b3c9-a1cc6f970a0e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Taux de variation · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "taux de variation",
+			"notion_node_id": "db29cbb6-64c2-4b18-b5f6-0a76531574a8",
+			"group_name": "Taux de variation",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Pentes des sécantes avec Python",
+					"templateId": "3020b065-2be5-4541-beda-1115718121c5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire la liste des pentes des sécantes en Python",
+					"templateId": "4803228a-1a06-4eb1-889a-9205e3017698",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Nombre dérivé · Cours",
+			"series_type": "course",
+			"notion": "Dérivation",
+			"notion_node_id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+			"group_name": "Nombre dérivé",
+			"part_name": "Nombre dérivé",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le nombre dérivé, limite du taux de variation",
+					"templateId": "2c2a22a9-0fa3-4c1c-ae2f-3d88a589d1ea",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition du nombre dérivé",
+					"templateId": "979834ed-76a1-4569-88d9-0d5e90d7d8f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombre dérivé et pente de la tangente",
+					"templateId": "d90214d4-6691-4e88-ab86-191ab6f59842",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vitesse moyenne, vitesse instantanée, dy/dx",
+					"templateId": "5a8881d1-fa86-4a44-98ae-5a6ab1b95692",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Nombre dérivé · Méthodes",
+			"series_type": "methods",
+			"notion": "nombre dérivé",
+			"notion_node_id": "b6c274da-6978-4c64-965f-b69d00024d9b",
+			"group_name": "Nombre dérivé",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer un nombre dérivé par la définition",
+					"templateId": "4b37bb0c-e714-4c53-9f07-e18eec980fde",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que lire pour trouver f′(a) sur un graphique ?",
+					"templateId": "3d6820c8-8ede-4652-ba0d-0c3f2cca515e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : taux de variation ou nombre dérivé ?",
+					"templateId": "3adc9a3f-884d-4187-8ddf-9e206058f84b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Nombre dérivé · Applications",
+			"series_type": "applications",
+			"notion": "nombre dérivé",
+			"notion_node_id": "b6c274da-6978-4c64-965f-b69d00024d9b",
+			"group_name": "Nombre dérivé",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Taux de variation et nombre dérivé",
+					"templateId": "46913a48-c97f-4f00-9cdc-b98214b8420b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre dérivé de la fonction inverse par le taux de variation",
+					"templateId": "904fb546-fa1d-4fb3-b5a5-3a6681d16a2d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un nombre dérivé sur un graphique",
+					"templateId": "d58208eb-48f8-4a77-b5bb-55cddcd845ab",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Nombre dérivé · Problèmes",
+			"series_type": "problems",
+			"notion": "nombre dérivé",
+			"notion_node_id": "b6c274da-6978-4c64-965f-b69d00024d9b",
+			"group_name": "Nombre dérivé",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Interpréter le nombre dérivé en contexte",
+					"templateId": "e9fe1a28-be69-4ac8-8cd0-019f76a981da",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un nombre dérivé : coût marginal, vitesse d'évolution",
+					"templateId": "4d09d748-8385-4ac2-b28f-0229effdd1cf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une vitesse instantanée sur la courbe des distances",
+					"templateId": "1ed32749-82ea-4965-b4aa-39b2db3e4e38",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivabilité en un point · Cours",
+			"series_type": "course",
+			"notion": "dérivabilité en un point",
+			"notion_node_id": "3cfed021-5c0a-4150-8b81-2558a8561682",
+			"group_name": "Dérivabilité en un point",
+			"part_name": "Nombre dérivé",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Dérivabilité de la valeur absolue en 0",
+					"templateId": "b359cd25-c05c-4f15-be5b-a0e581c45b47",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définie en a, dérivable en a ?",
+					"templateId": "80e1e017-2373-45e0-a9b6-91008535b31a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivabilité en un point · Démonstrations",
+			"series_type": "proofs",
+			"notion": "dérivabilité en un point",
+			"notion_node_id": "3cfed021-5c0a-4150-8b81-2558a8561682",
+			"group_name": "Dérivabilité en un point",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que la racine carrée n'est pas dérivable en 0",
+					"templateId": "f7938cd3-471f-43e8-81e0-3108215d399a",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Nombre dérivé · Bilan 1",
+			"series_type": "review",
+			"notion": "Dérivation",
+			"notion_node_id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+			"group_name": null,
+			"part_name": "Nombre dérivé",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : le taux de variation entre deux réels",
+					"templateId": "260d3a28-0bb9-4ac5-873b-da025d588d32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : taux de variation et pente d'une sécante",
+					"templateId": "e581889f-68be-4149-8234-1e0820a1054d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un taux de variation",
+					"templateId": "286a68a8-49c1-4d7d-b845-452457e8dab8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la pente d'une sécante",
+					"templateId": "9f072622-9ce5-4e76-b02e-a738bf6ea39a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire la pente d'une sécante sur un graphique",
+					"templateId": "8a384698-1367-4a12-a995-b6cd4df9cfe1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la définition du taux de variation",
+					"templateId": "de73e71d-031b-4f9a-b3c9-a1cc6f970a0e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le nombre dérivé, limite du taux de variation",
+					"templateId": "2c2a22a9-0fa3-4c1c-ae2f-3d88a589d1ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombre dérivé et pente de la tangente",
+					"templateId": "d90214d4-6691-4e88-ab86-191ab6f59842",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vitesse moyenne, vitesse instantanée, dy/dx",
+					"templateId": "5a8881d1-fa86-4a44-98ae-5a6ab1b95692",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un nombre dérivé par la définition",
+					"templateId": "4b37bb0c-e714-4c53-9f07-e18eec980fde",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que lire pour trouver f′(a) sur un graphique ?",
+					"templateId": "3d6820c8-8ede-4652-ba0d-0c3f2cca515e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : taux de variation ou nombre dérivé ?",
+					"templateId": "3adc9a3f-884d-4187-8ddf-9e206058f84b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Taux de variation et nombre dérivé",
+					"templateId": "46913a48-c97f-4f00-9cdc-b98214b8420b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre dérivé de la fonction inverse par le taux de variation",
+					"templateId": "904fb546-fa1d-4fb3-b5a5-3a6681d16a2d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un nombre dérivé sur un graphique",
+					"templateId": "d58208eb-48f8-4a77-b5bb-55cddcd845ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter le nombre dérivé en contexte",
+					"templateId": "e9fe1a28-be69-4ac8-8cd0-019f76a981da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un nombre dérivé : coût marginal, vitesse d'évolution",
+					"templateId": "4d09d748-8385-4ac2-b28f-0229effdd1cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une vitesse instantanée sur la courbe des distances",
+					"templateId": "1ed32749-82ea-4965-b4aa-39b2db3e4e38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivabilité de la valeur absolue en 0",
+					"templateId": "b359cd25-c05c-4f15-be5b-a0e581c45b47",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définie en a, dérivable en a ?",
+					"templateId": "80e1e017-2373-45e0-a9b6-91008535b31a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Tangente · Cours",
+			"series_type": "course",
+			"notion": "tangente",
+			"notion_node_id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+			"group_name": "Tangente",
+			"part_name": "Nombre dérivé",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Tangente : position limite des sécantes",
+					"templateId": "5643abd0-1454-4b03-b612-3fd3b1a1ca33",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Équation réduite de la tangente : la formule",
+					"templateId": "382171b6-f5b5-490d-97c1-e0e9db592ac4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équation de la tangente en a",
+					"templateId": "8784b67b-10c0-42e7-95b3-bcebdcab8208",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Tangente · Méthodes",
+			"series_type": "methods",
+			"notion": "tangente",
+			"notion_node_id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+			"group_name": "Tangente",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que calculer pour l'équation d'une tangente ?",
+					"templateId": "aeac93b8-bc1b-4628-9817-71202407460e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes de l'équation d'une tangente",
+					"templateId": "38eb8fa0-a83e-4937-9dd5-820791653921",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tracer une tangente connaissant f′(a)",
+					"templateId": "6b218346-5b53-4b6b-90be-3842c33df06b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tangente parallèle à une droite donnée",
+					"templateId": "4a51449b-3ebc-42ef-9c61-6d817be6c06b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Tangente · Applications",
+			"series_type": "applications",
+			"notion": "tangente",
+			"notion_node_id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+			"group_name": "Tangente",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Équation d'une tangente connaissant f(a) et f′(a)",
+					"templateId": "f52395d1-31ca-4bdb-be8f-723c5d96d2ac",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équation de la tangente à un polynôme",
+					"templateId": "05387201-2403-409a-8ebe-5898b6e77e3c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équation de la tangente à une fonction rationnelle",
+					"templateId": "d1cf9d7c-3851-4389-ba99-abf9f479e68e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'équation d'une tangente sur un graphique",
+					"templateId": "ed8444bb-dfa3-4b6c-8414-27afb3066d2b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une tangente connaissant le nombre dérivé",
+					"templateId": "edb094bd-ad97-4144-b293-9a4fea4bfa84",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Tangente · Démonstrations",
+			"series_type": "proofs",
+			"notion": "tangente",
+			"notion_node_id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+			"group_name": "Tangente",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer l'équation de la tangente",
+					"templateId": "9e377c97-6940-48c9-9442-d64f05cb9a94",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Approximation affine · Cours",
+			"series_type": "course",
+			"notion": "approximation affine",
+			"notion_node_id": "2a86a152-3e07-4da7-ada4-7c0b32639dc4",
+			"group_name": "Approximation affine",
+			"part_name": "Nombre dérivé",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : approcher f(a + h) par la tangente",
+					"templateId": "0ae13fa4-0ebc-4c9d-97d4-cab0a0075278",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fonction affine tangente",
+					"templateId": "9f07bee9-4a01-4cd8-b79b-de92c422976c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Approximation affine · Applications",
+			"series_type": "applications",
+			"notion": "approximation affine",
+			"notion_node_id": "2a86a152-3e07-4da7-ada4-7c0b32639dc4",
+			"group_name": "Approximation affine",
+			"part_name": "Nombre dérivé",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fonction affine tangente",
+					"templateId": "be57bd36-3bd4-4852-9033-b443630eab40",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Approximation affine de f(a + h)",
+					"templateId": "5be4ac71-a093-4501-bf71-47f0db619177",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur approchée de f(a + h)",
+					"templateId": "2067f7a4-c00d-4b9b-b590-70987d82372c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Nombre dérivé · Bilan 2",
+			"series_type": "review",
+			"notion": "Dérivation",
+			"notion_node_id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+			"group_name": null,
+			"part_name": "Nombre dérivé",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Tangente : position limite des sécantes",
+					"templateId": "5643abd0-1454-4b03-b612-3fd3b1a1ca33",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation réduite de la tangente : la formule",
+					"templateId": "382171b6-f5b5-490d-97c1-e0e9db592ac4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que calculer pour l'équation d'une tangente ?",
+					"templateId": "aeac93b8-bc1b-4628-9817-71202407460e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes de l'équation d'une tangente",
+					"templateId": "38eb8fa0-a83e-4937-9dd5-820791653921",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tracer une tangente connaissant f′(a)",
+					"templateId": "6b218346-5b53-4b6b-90be-3842c33df06b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tangente parallèle à une droite donnée",
+					"templateId": "4a51449b-3ebc-42ef-9c61-6d817be6c06b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d'une tangente connaissant f(a) et f′(a)",
+					"templateId": "f52395d1-31ca-4bdb-be8f-723c5d96d2ac",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation de la tangente à un polynôme",
+					"templateId": "05387201-2403-409a-8ebe-5898b6e77e3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation de la tangente à une fonction rationnelle",
+					"templateId": "d1cf9d7c-3851-4389-ba99-abf9f479e68e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'équation d'une tangente sur un graphique",
+					"templateId": "ed8444bb-dfa3-4b6c-8414-27afb3066d2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une tangente connaissant le nombre dérivé",
+					"templateId": "edb094bd-ad97-4144-b293-9a4fea4bfa84",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : approcher f(a + h) par la tangente",
+					"templateId": "0ae13fa4-0ebc-4c9d-97d4-cab0a0075278",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction affine tangente",
+					"templateId": "be57bd36-3bd4-4852-9033-b443630eab40",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Approximation affine de f(a + h)",
+					"templateId": "5be4ac71-a093-4501-bf71-47f0db619177",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur approchée de f(a + h)",
+					"templateId": "2067f7a4-c00d-4b9b-b590-70987d82372c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivées des fonctions usuelles · Cours",
+			"series_type": "course",
+			"notion": "fonctions dérivées",
+			"notion_node_id": "9f11f79d-6065-4361-a40f-df8d9dd52a9a",
+			"group_name": "Dérivées des fonctions usuelles",
+			"part_name": "Fonction dérivée",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Dérivée de la fonction carré",
+					"templateId": "a181f10b-1b9c-436c-8f8c-51cce68352db",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de la fonction cube",
+					"templateId": "a16a9bba-2cc5-48d8-b98b-eb4fee6ded3d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de la fonction inverse",
+					"templateId": "7201f3b2-bb5c-4963-a6a6-f64cdeb6f111",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de la fonction racine carrée",
+					"templateId": "ff36ebdf-b40d-4a1a-9eae-abe61c05cc80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ensemble de dérivabilité",
+					"templateId": "d2bca2d8-1824-44ae-954e-96a5cb69fd61",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction dérivée et nombre dérivé",
+					"templateId": "9b89e676-8833-4b2e-aa44-ef34c8655785",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée de x puissance n, n entier relatif",
+					"templateId": "c9ef23bd-f28d-4e86-82ff-2d7b483edeaf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : tableau des dérivées usuelles",
+					"templateId": "f22234af-f725-4eb7-82c3-4566c09c40f8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivées des fonctions usuelles · Applications",
+			"series_type": "applications",
+			"notion": "fonctions dérivées",
+			"notion_node_id": "9f11f79d-6065-4361-a40f-df8d9dd52a9a",
+			"group_name": "Dérivées des fonctions usuelles",
+			"part_name": "Fonction dérivée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une dérivée",
+					"templateId": "a86442c1-78a0-42d1-af23-7f43d217bfa3",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver k/xⁿ en l'écrivant kx⁻ⁿ",
+					"templateId": "ec941bf5-fb23-44c3-bbdc-c33abe02fa8d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivées des fonctions usuelles · Démonstrations",
+			"series_type": "proofs",
+			"notion": "fonctions dérivées",
+			"notion_node_id": "9f11f79d-6065-4361-a40f-df8d9dd52a9a",
+			"group_name": "Dérivées des fonctions usuelles",
+			"part_name": "Fonction dérivée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la dérivée de la fonction carré",
+					"templateId": "b05ec37a-3e3a-4a98-bd32-635636b84281",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la dérivée de la fonction inverse",
+					"templateId": "e2908d60-2360-453c-a6e2-5c0318d8b9b2",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Opérations sur les dérivées · Cours",
+			"series_type": "course",
+			"notion": "opérations sur les dérivées",
+			"notion_node_id": "a4c971ee-ce04-4d1b-bf4f-22653977b4b7",
+			"group_name": "Opérations sur les dérivées",
+			"part_name": "Fonction dérivée",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : dérivée d'un produit",
+					"templateId": "821df556-58d5-4fa1-99a0-40d44158188c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée d'un quotient",
+					"templateId": "04db07fb-12f2-477a-8ba6-8a4908bbcf2d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée de 1/v",
+					"templateId": "ef45f334-1da9-489c-95a2-4cff1fcaaf20",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les opérations",
+					"templateId": "3102789a-6c4c-422e-b825-49785f348d3e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formules des opérations sur les dérivées",
+					"templateId": "41b6bf9f-86aa-41d3-a7c6-3c422c8ac209",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Opérations sur les dérivées · Méthodes",
+			"series_type": "methods",
+			"notion": "opérations sur les dérivées",
+			"notion_node_id": "a4c971ee-ce04-4d1b-bf4f-22653977b4b7",
+			"group_name": "Opérations sur les dérivées",
+			"part_name": "Fonction dérivée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle formule pour dériver cette fonction ?",
+					"templateId": "685c7096-e4ac-4c61-a5c5-0debd1b0513c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quotient, inverse ou réel fois une fonction ?",
+					"templateId": "886eb8e3-3e5f-4686-bfe8-8ba55a72d75c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour dériver un produit ou un quotient",
+					"templateId": "76eb2ff8-f65d-488e-859b-59568e738c4c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Opérations sur les dérivées · Applications",
+			"series_type": "applications",
+			"notion": "opérations sur les dérivées",
+			"notion_node_id": "a4c971ee-ce04-4d1b-bf4f-22653977b4b7",
+			"group_name": "Opérations sur les dérivées",
+			"part_name": "Fonction dérivée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dériver un polynôme",
+					"templateId": "1666b8e9-8225-4e66-8b8c-4d5190806ed1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une dérivée",
+					"templateId": "74d77343-34b9-4259-94c2-c9e2c473b052",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver une somme avec 1/x et √x",
+					"templateId": "9755a856-1059-40aa-abf7-cb531d85cebc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit",
+					"templateId": "8997f7c6-4a99-44e0-bd03-e76c7e69c596",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver l'inverse d'une fonction",
+					"templateId": "0140fdfa-1066-4885-b0ab-c597ff503283",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un quotient",
+					"templateId": "f1440b52-5a2b-4e6a-a112-7182b029d023",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un nombre dérivé",
+					"templateId": "cda8e0d2-366c-482f-8cf3-2564b4b7083d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Opérations sur les dérivées · Démonstrations",
+			"series_type": "proofs",
+			"notion": "opérations sur les dérivées",
+			"notion_node_id": "a4c971ee-ce04-4d1b-bf4f-22653977b4b7",
+			"group_name": "Opérations sur les dérivées",
+			"part_name": "Fonction dérivée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la dérivée d'un produit",
+					"templateId": "16ee6f33-695d-45c0-b6fe-deb1ae02138f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Fonction dérivée · Bilan",
+			"series_type": "review",
+			"notion": "Dérivation",
+			"notion_node_id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+			"group_name": null,
+			"part_name": "Fonction dérivée",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Dérivée de la fonction carré",
+					"templateId": "a181f10b-1b9c-436c-8f8c-51cce68352db",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de la fonction cube",
+					"templateId": "a16a9bba-2cc5-48d8-b98b-eb4fee6ded3d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de la fonction inverse",
+					"templateId": "7201f3b2-bb5c-4963-a6a6-f64cdeb6f111",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de la fonction racine carrée",
+					"templateId": "ff36ebdf-b40d-4a1a-9eae-abe61c05cc80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ensemble de dérivabilité",
+					"templateId": "d2bca2d8-1824-44ae-954e-96a5cb69fd61",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction dérivée et nombre dérivé",
+					"templateId": "9b89e676-8833-4b2e-aa44-ef34c8655785",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée de x puissance n, n entier relatif",
+					"templateId": "c9ef23bd-f28d-4e86-82ff-2d7b483edeaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une dérivée",
+					"templateId": "a86442c1-78a0-42d1-af23-7f43d217bfa3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver k/xⁿ en l'écrivant kx⁻ⁿ",
+					"templateId": "ec941bf5-fb23-44c3-bbdc-c33abe02fa8d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée d'un produit",
+					"templateId": "821df556-58d5-4fa1-99a0-40d44158188c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée d'un quotient",
+					"templateId": "04db07fb-12f2-477a-8ba6-8a4908bbcf2d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée de 1/v",
+					"templateId": "ef45f334-1da9-489c-95a2-4cff1fcaaf20",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les opérations",
+					"templateId": "3102789a-6c4c-422e-b825-49785f348d3e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle formule pour dériver cette fonction ?",
+					"templateId": "685c7096-e4ac-4c61-a5c5-0debd1b0513c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quotient, inverse ou réel fois une fonction ?",
+					"templateId": "886eb8e3-3e5f-4686-bfe8-8ba55a72d75c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour dériver un produit ou un quotient",
+					"templateId": "76eb2ff8-f65d-488e-859b-59568e738c4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un polynôme",
+					"templateId": "1666b8e9-8225-4e66-8b8c-4d5190806ed1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une dérivée",
+					"templateId": "74d77343-34b9-4259-94c2-c9e2c473b052",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver une somme avec 1/x et √x",
+					"templateId": "9755a856-1059-40aa-abf7-cb531d85cebc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit",
+					"templateId": "8997f7c6-4a99-44e0-bd03-e76c7e69c596",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver l'inverse d'une fonction",
+					"templateId": "0140fdfa-1066-4885-b0ab-c597ff503283",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un quotient",
+					"templateId": "f1440b52-5a2b-4e6a-a112-7182b029d023",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un nombre dérivé",
+					"templateId": "cda8e0d2-366c-482f-8cf3-2564b4b7083d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Variations et extremums · Cours",
+			"series_type": "course",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"group_name": "Variations et extremums",
+			"part_name": "Variations et extremums",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Du signe de f′ au sens de variation de f",
+					"templateId": "17f64f63-9af0-48ea-96b1-a74e0bef16f4",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Étude de fonction : ce qu'on cherche",
+					"templateId": "bb554c62-ed89-4c2f-817b-c5aed549a469",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Étude de fonction : par quoi commencer",
+					"templateId": "318ea542-65cb-4040-9b46-1d5803d9dee5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Étude de fonction : ce que donne la dérivée",
+					"templateId": "03b3d9b3-2d38-4062-a70b-c9b31839444b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe de f′ et sens de variation de f",
+					"templateId": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : f′(a) = 0 suffit-il pour un extremum ?",
+					"templateId": "10d5dfa8-88fa-472a-9495-6afd040e0c11",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : extremum et tangente horizontale",
+					"templateId": "fafe3bc9-a749-4e8e-bffe-a0631da7c216",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Variations et extremums · Méthodes",
+			"series_type": "methods",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"group_name": "Variations et extremums",
+			"part_name": "Variations et extremums",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes de l'étude des variations",
+					"templateId": "d9b413d1-3bef-466a-9a7c-0d134cc1911a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comment étudier le signe de f′(x) ?",
+					"templateId": "51354292-3c93-4123-b641-69316e07502d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : maximum et minimum sur un intervalle fermé",
+					"templateId": "c404a5ac-51f1-4ad8-9c45-a4c126b988be",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Variations et extremums · Applications",
+			"series_type": "applications",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"group_name": "Variations et extremums",
+			"part_name": "Variations et extremums",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire les variations de f sur la courbe de f′",
+					"templateId": "782bf7f8-b6af-43f2-a1d7-78089cdb9485",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Intervalles où f est croissante, f′ trinôme du second degré",
+					"templateId": "2b382069-eaad-4627-8405-bddd24b81c38",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Variations d'une fonction rationnelle",
+					"templateId": "80c43412-3b52-47d3-a10b-00600323822d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Variations et extremums d'un polynôme de degré 3 sur un intervalle",
+					"templateId": "8f08fca1-76c3-46c5-a947-4ef342c81d19",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Maximum local d'une fonction polynôme de degré 3",
+					"templateId": "83b1f614-95db-4d74-9fbf-d4d502ee8c01",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Maximum et minimum de ax + b/x sur un intervalle",
+					"templateId": "61c4a8ed-56c3-438b-bd41-d3300d46d6ff",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Extrémum et tangente horizontale",
+					"templateId": "47843e39-cf3c-4d19-873b-5d630177aafd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction de dérivée nulle",
+					"templateId": "75b2aa08-1481-4a82-9551-9d9378b3dbb8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Optimisation · Problèmes",
+			"series_type": "problems",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"group_name": "Optimisation",
+			"part_name": "Variations et extremums",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre un problème d'optimisation",
+					"templateId": "b7b0c27b-0c30-4297-b707-53f328d36f7a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Optimisation : bénéfice maximal",
+					"templateId": "403e409a-07ae-41b2-9fdc-6d9453a03ea2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Optimisation : rectangle d'aire maximale sous une parabole",
+					"templateId": "0b4f2f83-a586-4f6f-aa79-d77b032043ad",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Inégalités et position de deux courbes · Méthodes",
+			"series_type": "methods",
+			"notion": "Dérivation",
+			"notion_node_id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+			"group_name": "Inégalités et position de deux courbes",
+			"part_name": "Variations et extremums",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : établir une inégalité par les variations",
+					"templateId": "4a1eb1ac-782e-4332-b9fa-6e9ca1c11de5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : position relative de deux courbes",
+					"templateId": "807a99ce-2b13-4bf4-8876-df093a7569fd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Inégalités et position de deux courbes · Applications",
+			"series_type": "applications",
+			"notion": "Dérivation",
+			"notion_node_id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+			"group_name": "Inégalités et position de deux courbes",
+			"part_name": "Variations et extremums",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Établir une inégalité par les variations",
+					"templateId": "3fa3af6c-e50f-42ff-88a9-85ca0d913cef",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Position relative de deux courbes",
+					"templateId": "1e097d3d-0fdf-4fdc-9549-836d1a0efb48",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Second degré et dérivation · Applications",
+			"series_type": "applications",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"group_name": "Second degré et dérivation",
+			"part_name": "Variations et extremums",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Variations et extremum d'une fonction du second degré",
+					"templateId": "0113c53d-ee4a-4da9-9327-537461ffdc85",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Extremum d'une fonction du second degré sur un intervalle",
+					"templateId": "f900ea05-189f-4f48-b891-c815d5447b58",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Allure de la parabole selon le signe de a",
+					"templateId": "8a7e39b7-83c0-4c28-8d90-d1f42dc62c0e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la nature de l'extremum",
+					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Méthode de Newton · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "tangente",
+			"notion_node_id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+			"group_name": "Méthode de Newton",
+			"part_name": "Variations et extremums",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode de Newton en Python",
+					"templateId": "2286c302-b8d0-49bc-b47c-2b53130e38d7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode de Newton en Python",
+					"templateId": "49060516-1954-4b9f-b799-6c0a8dd0bebf",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Variations et extremums · Bilan",
+			"series_type": "review",
+			"notion_node_id": null,
+			"group_name": null,
+			"part_name": "Variations et extremums",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Du signe de f′ au sens de variation de f",
+					"templateId": "17f64f63-9af0-48ea-96b1-a74e0bef16f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe de f′ et sens de variation de f",
+					"templateId": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : f′(a) = 0 suffit-il pour un extremum ?",
+					"templateId": "10d5dfa8-88fa-472a-9495-6afd040e0c11",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : extremum et tangente horizontale",
+					"templateId": "fafe3bc9-a749-4e8e-bffe-a0631da7c216",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes de l'étude des variations",
+					"templateId": "d9b413d1-3bef-466a-9a7c-0d134cc1911a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comment étudier le signe de f′(x) ?",
+					"templateId": "51354292-3c93-4123-b641-69316e07502d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : maximum et minimum sur un intervalle fermé",
+					"templateId": "c404a5ac-51f1-4ad8-9c45-a4c126b988be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire les variations de f sur la courbe de f′",
+					"templateId": "782bf7f8-b6af-43f2-a1d7-78089cdb9485",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intervalles où f est croissante, f′ trinôme du second degré",
+					"templateId": "2b382069-eaad-4627-8405-bddd24b81c38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations d'une fonction rationnelle",
+					"templateId": "80c43412-3b52-47d3-a10b-00600323822d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations et extremums d'un polynôme de degré 3 sur un intervalle",
+					"templateId": "8f08fca1-76c3-46c5-a947-4ef342c81d19",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Maximum local d'une fonction polynôme de degré 3",
+					"templateId": "83b1f614-95db-4d74-9fbf-d4d502ee8c01",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Maximum et minimum de ax + b/x sur un intervalle",
+					"templateId": "61c4a8ed-56c3-438b-bd41-d3300d46d6ff",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Extrémum et tangente horizontale",
+					"templateId": "47843e39-cf3c-4d19-873b-5d630177aafd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction de dérivée nulle",
+					"templateId": "75b2aa08-1481-4a82-9551-9d9378b3dbb8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre un problème d'optimisation",
+					"templateId": "b7b0c27b-0c30-4297-b707-53f328d36f7a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Optimisation : bénéfice maximal",
+					"templateId": "403e409a-07ae-41b2-9fdc-6d9453a03ea2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Optimisation : rectangle d'aire maximale sous une parabole",
+					"templateId": "0b4f2f83-a586-4f6f-aa79-d77b032043ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : établir une inégalité par les variations",
+					"templateId": "4a1eb1ac-782e-4332-b9fa-6e9ca1c11de5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : position relative de deux courbes",
+					"templateId": "807a99ce-2b13-4bf4-8876-df093a7569fd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Établir une inégalité par les variations",
+					"templateId": "3fa3af6c-e50f-42ff-88a9-85ca0d913cef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Position relative de deux courbes",
+					"templateId": "1e097d3d-0fdf-4fdc-9549-836d1a0efb48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations et extremum d'une fonction du second degré",
+					"templateId": "0113c53d-ee4a-4da9-9327-537461ffdc85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Extremum d'une fonction du second degré sur un intervalle",
+					"templateId": "f900ea05-189f-4f48-b891-c815d5447b58",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Allure de la parabole selon le signe de a",
+					"templateId": "8a7e39b7-83c0-4c28-8d90-d1f42dc62c0e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la nature de l'extremum",
+					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
