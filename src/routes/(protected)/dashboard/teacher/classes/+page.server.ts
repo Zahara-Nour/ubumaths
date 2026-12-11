@@ -263,13 +263,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 	}
 	const registrationOpenById = new Map((regRows ?? []).map((r) => [r.id, r.registration_open]));
 
-	// Groupes de chaque classe (ADR 0054) : la carte « Groupes » ne s'affiche pas sans eux.
-	let classGroupsMap: Record<string, ClassGroup[]>;
+	// Groupes de chaque classe (ADR 0054). Enrichissement : illisibles, la carte « Groupes » est
+	// masquée (null) plutôt que montrée vide, et le reste de la page s'affiche.
+	let classGroupsMap: Record<string, ClassGroup[]> | null = null;
 	try {
 		classGroupsMap = await loadClassGroups(supabase, allClassIds);
 	} catch (groupsError) {
 		logger.error('Lecture des groupes impossible :', groupsError);
-		throw error(500, 'Impossible de charger les données');
 	}
 
 	return {

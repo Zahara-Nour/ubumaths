@@ -271,6 +271,22 @@ describe('groupes de la classe', () => {
 			await service.from('class_members').delete().eq('student_id', eleve.id);
 			expect(await membresDe(groupe)).toEqual([]);
 		});
+
+		it('archivé par l’admin, avec son propre client (chemin de remove-from-class)', async () => {
+			const profilAdmin = await TestData.profile().withRole('admin').create();
+			const admin = await createAuthenticatedClient(profilAdmin.email);
+			const eleve = await nouvelEleve(classeA);
+			const groupe = await nouveauGroupe(classeA, 'Départ admin');
+			await prof.rpc('set_class_group_members', { p_group_id: groupe, p_student_ids: [eleve.id] });
+			const { data: archive } = await admin
+				.from('class_members')
+				.update({ status: 'archived' })
+				.eq('class_id', classeA)
+				.eq('student_id', eleve.id)
+				.select('id');
+			expect(archive).toHaveLength(1);
+			expect(await membresDe(groupe)).toEqual([]);
+		});
 	});
 
 	describe('l’élève ne voit rien', () => {
@@ -306,6 +322,27 @@ describe('groupes de la classe', () => {
 				p_student_ids: []
 			});
 			expect(error?.code).toBe(CODE_GROUPE_INTROUVABLE);
+			expect(await membresDe(groupe)).toEqual([lea.id]);
+		});
+
+		it('ne s’ajoute pas à un groupe par la fonction', async () => {
+			const autre = await nouveauGroupe(classeA, 'Pas le sien');
+			const { error } = await eleveClient.rpc('set_class_group_members', {
+				p_group_id: autre,
+				p_student_ids: [lea.id]
+			});
+			expect(error?.code).toBe(CODE_GROUPE_INTROUVABLE);
+			expect(await membresDe(autre)).toEqual([]);
+			expect(await membresDe(groupe)).toEqual([lea.id]);
+		});
+
+		it('ne s’écrit pas directement dans un groupe', async () => {
+			const autre = await nouveauGroupe(classeA, 'Écriture directe');
+			const { error } = await eleveClient
+				.from('class_group_members')
+				.upsert({ group_id: autre, class_id: classeA, student_id: lea.id });
+			expect(error).not.toBeNull();
+			expect(await membresDe(autre)).toEqual([]);
 			expect(await membresDe(groupe)).toEqual([lea.id]);
 		});
 

@@ -135,15 +135,30 @@ export async function loadClassGroups(
 	const byClass: Record<string, ClassGroup[]> = Object.fromEntries(classIds.map((id) => [id, []]));
 	if (classIds.length === 0) return byClass;
 
-	const [groupsResult, membersResult] = await Promise.all([
+	const [groupsResult, membersResult, activeResult] = await Promise.all([
 		supabase.from('class_groups').select('id, class_id, name').in('class_id', classIds),
-		supabase.from('class_group_members').select('group_id, student_id').in('class_id', classIds)
+		supabase
+			.from('class_group_members')
+			.select('group_id, class_id, student_id')
+			.in('class_id', classIds),
+		supabase
+			.from('class_members')
+			.select('class_id, student_id')
+			.in('class_id', classIds)
+			.eq('status', 'active')
 	]);
 	if (groupsResult.error) throw groupsResult.error;
 	if (membersResult.error) throw membersResult.error;
+	if (activeResult.error) throw activeResult.error;
 
+	// Seuls les élèves ACTIFS de la classe comptent. Un départ concurrent d'un ajout au groupe peut
+	// laisser une ligne d'un élève parti (revue du 2026-12-11) : rendue à la carte, elle serait
+	// renvoyée à chaque enregistrement et ferait refuser tout le groupe (GR002). Écartée ici, elle
+	// disparaît au prochain enregistrement du groupe.
+	const active = new Set((activeResult.data ?? []).map((m) => `${m.class_id}:${m.student_id}`));
 	const studentsByGroup = new Map<string, string[]>();
 	for (const member of membersResult.data ?? []) {
+		if (!active.has(`${member.class_id}:${member.student_id}`)) continue;
 		const list = studentsByGroup.get(member.group_id) ?? [];
 		list.push(member.student_id);
 		studentsByGroup.set(member.group_id, list);

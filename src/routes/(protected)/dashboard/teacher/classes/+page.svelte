@@ -817,12 +817,14 @@
 					</Card.Root>
 
 					<!-- Groupes de la classe (ADR 0054) -->
-					<ClassGroupsCard
-						classId={classItem.id}
-						className={classItem.name}
-						students={students.map((s) => ({ id: s.id, name: getStudentDisplayName(s) }))}
-						groups={data.classGroupsMap[classItem.id] ?? []}
-					/>
+					{#if data.classGroupsMap}
+						<ClassGroupsCard
+							classId={classItem.id}
+							className={classItem.name}
+							students={students.map((s) => ({ id: s.id, name: getStudentDisplayName(s) }))}
+							groups={data.classGroupsMap[classItem.id] ?? []}
+						/>
+					{/if}
 				</Tabs.Content>
 			{/each}
 		</Tabs.Root>

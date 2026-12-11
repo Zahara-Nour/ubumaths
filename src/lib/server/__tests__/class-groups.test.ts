@@ -31,6 +31,7 @@ const OTHER_CLASS_ID = '550e8400-e29b-41d4-a716-446655440021';
 const GROUP_ID = '550e8400-e29b-41d4-a716-446655440030';
 const LEA = '550e8400-e29b-41d4-a716-446655440041';
 const TOM = '550e8400-e29b-41d4-a716-446655440042';
+const PARTI = '550e8400-e29b-41d4-a716-446655440043';
 
 function client(tables: Record<string, FakeResult>, rpc?: FakeResult) {
 	const fake = createWriteVerdictSupabase(
@@ -148,7 +149,7 @@ describe('écritures', () => {
 });
 
 describe('lecture', () => {
-	it('range les groupes par classe et par nom, avec leurs élèves ; classe sans groupe = liste vide', async () => {
+	it('range les groupes par classe et par nom, avec leurs élèves actifs ; classe sans groupe = liste vide', async () => {
 		const result = await loadClassGroups(
 			client({
 				class_groups: {
@@ -160,8 +161,17 @@ describe('lecture', () => {
 				},
 				class_group_members: {
 					data: [
-						{ group_id: 'g1', student_id: LEA },
-						{ group_id: 'g1', student_id: TOM }
+						{ group_id: 'g1', class_id: CLASS_ID, student_id: LEA },
+						{ group_id: 'g1', class_id: CLASS_ID, student_id: TOM },
+						// Parti de la classe, resté dans le groupe (départ concurrent) : écarté
+						{ group_id: 'g2', class_id: CLASS_ID, student_id: PARTI }
+					],
+					error: null
+				},
+				class_members: {
+					data: [
+						{ class_id: CLASS_ID, student_id: LEA },
+						{ class_id: CLASS_ID, student_id: TOM }
 					],
 					error: null
 				}
