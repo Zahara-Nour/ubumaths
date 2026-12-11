@@ -107,6 +107,12 @@
 	let exercises = $state<ExerciseWithVisibility[]>([]);
 	let exercisePopoverOpen = $state(false);
 
+	// Distribution différenciée par groupes (ADR 0054, Q6) : le corrigé de la fiche d'un groupe ;
+	// `''` = le reste de la classe. Groupes illisibles : le choix n'apparaît pas, le corrigé est
+	// celui du reste, comme avant les groupes.
+	let groupItems = $state<{ value: string; label: string }[]>([]);
+	let correctionGroupId = $state('');
+
 	let visibleCorrectionsCount = $derived(exercises.filter((e) => e.show_correction).length);
 	let isCorrectionsReleased = $derived(correctionStatus?.isReleased ?? false);
 	let hasChanges = $derived(
@@ -126,7 +132,28 @@
 
 	onMount(() => {
 		loadExercisesWithSettings();
+		// Seule une distribution à une classe se différencie par groupes
+		if (classes.length === 1) loadGroups();
 	});
+
+	async function loadGroups(): Promise<void> {
+		try {
+			const response = await fetch(`/api/worksheets/assignments/${assignment.id}/groups`);
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const data: { groups?: { id: string; name: string }[] } = await response.json();
+			const groups = data.groups ?? [];
+			groupItems =
+				groups.length > 0
+					? [
+							{ value: '', label: 'Reste de la classe' },
+							...groups.map((g) => ({ value: g.id, label: g.name }))
+						]
+					: [];
+		} catch (err) {
+			console.error('Groupes de la distribution illisibles :', err);
+			groupItems = [];
+		}
+	}
 
 	async function loadExercisesWithSettings() {
 		isLoadingExercises = true;
@@ -332,6 +359,7 @@
 		try {
 			const query = new URLSearchParams({ format: 'typst' });
 			if (studentId) query.set('studentId', studentId);
+			if (correctionGroupId) query.set('group', correctionGroupId);
 			const response = await fetch(
 				`/api/worksheets/assignments/${assignment.id}/correction?${query.toString()}`
 			);
@@ -495,6 +523,17 @@
 				</div>
 			</Popover.Content>
 		</Popover.Root>
+
+		{#if groupItems.length > 0}
+			<!-- Distribution par groupes : le corrigé de quelle fiche (ADR 0054, Q6) -->
+			<MySelect
+				type="single"
+				bind:value={correctionGroupId}
+				items={groupItems}
+				class="h-8 w-44 text-xs"
+				triggerAriaLabel="Corrigé de"
+			/>
+		{/if}
 
 		<!-- PDF preview -->
 		<Button

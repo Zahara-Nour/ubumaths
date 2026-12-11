@@ -74,7 +74,9 @@ const DATA = {
 		{ id: TOM, first_name: 'Tom', last_name: 'Durand', class_name: '2nde A' },
 		{ id: LEA, first_name: 'Léa', last_name: 'Martin', class_name: '2nde A' }
 	],
-	initialStudentId: null
+	initialStudentId: null,
+	groups: [],
+	groupsUnreadable: false
 };
 
 describe('aperçu vue prof : affectation dont chaque élève a sa version', () => {

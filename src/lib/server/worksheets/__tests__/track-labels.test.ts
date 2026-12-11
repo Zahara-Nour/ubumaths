@@ -2,7 +2,12 @@
  * Lignes et numéros d'une déclinaison : les fonctions pures (ADR 0050 point 10, Q18)
  */
 import { describe, it, expect } from 'vitest';
-import { keepTrackLines, withTrackLabels } from '../track-labels';
+import {
+	keepTrackLines,
+	mergeTrackLabels,
+	withTrackLabels,
+	type TrackLabels
+} from '../track-labels';
 
 const LINES = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
 const LABELS = new Map([
@@ -29,5 +34,30 @@ describe('withTrackLabels', () => {
 			{ id: 'a', display_label: null },
 			{ id: 'c', display_label: null }
 		]);
+	});
+});
+
+describe('lignes de plusieurs déclinaisons (distribution par groupes, ADR 0054)', () => {
+	const labels = (...pairs: [string, string][]): TrackLabels => new Map(pairs);
+
+	it('l’ordre de la première, les lignes en plus insérées après leur voisine', () => {
+		const reste = labels(['a', '1'], ['b', '2'], ['d', '3']);
+		const soutien = labels(['a', '1'], ['a2', '1+'], ['b', '2'], ['c', '2+'], ['d', '3']);
+		const experts = labels(['x', '0+'], ['d', '3'], ['e', '3+']);
+		expect([...mergeTrackLabels([reste, soutien, experts])]).toEqual([
+			['x', '0+'],
+			['a', '1'],
+			['a2', '1+'],
+			['b', '2'],
+			['c', '2+'],
+			['d', '3'],
+			['e', '3+']
+		]);
+	});
+
+	it('une seule déclinaison : elle-même ; une ligne déjà vue garde son premier numéro', () => {
+		const reste = labels(['a', '1'], ['b', '2']);
+		expect([...mergeTrackLabels([reste])]).toEqual([...reste]);
+		expect(mergeTrackLabels([reste, labels(['a', '9'])]).get('a')).toBe('1');
 	});
 });

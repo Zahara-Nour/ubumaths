@@ -48,7 +48,10 @@ const NEUTRAL_RESPONSES: Record<string, TableResponse> = {
 	worksheet_versions: {
 		data: { id: 'version-neutre', number: 1, status: 'ready', total_points: null },
 		error: null
-	}
+	},
+	// Distribution sans groupe (ADR 0054) : toute la classe au réglage de la distribution
+	worksheet_assignment_groups: { data: [], error: null },
+	worksheet_assignment_group_members: { data: [], error: null }
 };
 
 /** Fonctions appelées par toutes les routes de la copie : réponse neutre (ADR 0050, Q9) */

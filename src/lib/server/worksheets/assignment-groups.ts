@@ -35,6 +35,11 @@ export interface AssignmentGroup {
 	student_ids: string[];
 }
 
+/** Un groupe lu en base : avec son identifiant (écrans du prof : aperçu, impression, avancement) */
+export interface StoredAssignmentGroup extends AssignmentGroup {
+	id: string;
+}
+
 /** Verdict d'une écriture des groupes */
 export type AssignmentGroupsWriteResult =
 	| { ok: true }
@@ -140,7 +145,7 @@ export function startedMessage(count: number): string {
 export async function readAssignmentGroups(
 	supabase: Sb,
 	assignmentId: string
-): Promise<AssignmentGroup[]> {
+): Promise<StoredAssignmentGroup[]> {
 	const [groupsResult, membersResult] = await Promise.all([
 		supabase
 			.from('worksheet_assignment_groups')
@@ -162,11 +167,47 @@ export async function readAssignmentGroups(
 		membersOf.set(m.group_id, [...(membersOf.get(m.group_id) ?? []), m.student_id]);
 	}
 	return (groupsResult.data ?? []).map((g) => ({
+		id: g.id,
 		name: g.name,
 		worksheet_track_id: g.worksheet_track_id,
 		guidance_level: guidanceLevelSchema.catch('guided').parse(g.guidance_level),
 		student_ids: membersOf.get(g.id) ?? []
 	}));
+}
+
+/** Le groupe de l'élève dans la distribution ; `null` : il est dans le reste de la classe */
+export function groupOfStudent<G extends AssignmentGroup>(
+	groups: readonly G[],
+	studentId: string
+): G | null {
+	return groups.find((g) => g.student_ids.includes(studentId)) ?? null;
+}
+
+/**
+ * Le groupe demandé par l'écran du prof : `null` sans identifiant (reste de la classe),
+ * `undefined` s'il n'est pas un groupe de la distribution (l'appelant refuse en 400).
+ */
+export function findGroup<G extends StoredAssignmentGroup>(
+	groups: readonly G[],
+	groupId: string | undefined
+): G | null | undefined {
+	if (groupId === undefined) return null;
+	return groups.find((g) => g.id === groupId);
+}
+
+/**
+ * La distribution vue depuis un groupe : sa déclinaison et son guidage remplacent ceux de la
+ * distribution (la règle de `student_assignment_view`, côté prof). Sans groupe : la distribution.
+ */
+export function withGroupSetting<
+	A extends { worksheet_track_id: string; guidance_level: string | null }
+>(assignment: A, group: AssignmentGroup | null): A {
+	if (!group) return assignment;
+	return {
+		...assignment,
+		worksheet_track_id: group.worksheet_track_id,
+		guidance_level: group.guidance_level
+	};
 }
 
 /**

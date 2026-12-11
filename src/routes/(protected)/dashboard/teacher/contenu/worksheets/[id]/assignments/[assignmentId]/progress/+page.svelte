@@ -4,6 +4,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 
@@ -11,8 +12,26 @@
 
 	let onlyStruggling = $state(false);
 
+	// Distribution différenciée par groupes (ADR 0054, Q5) : filtre par groupe. `all` : tous les
+	// élèves ; `rest` : ceux sans groupe ; sinon l'identifiant du groupe.
+	const REST_LABEL = 'Reste de la classe';
+	let groupFilter = $state('all');
+	let hasGroups = $derived(data.groups.length > 0);
+	let groupNameOf = $derived(new Map(data.groups.map((g) => [g.id, g.name])));
+	let groupFilterItems = $derived([
+		{ value: 'all', label: 'Tous les élèves' },
+		{ value: 'rest', label: REST_LABEL },
+		...data.groups.map((g) => ({ value: g.id, label: g.name }))
+	]);
+
 	let rows = $derived(
-		onlyStruggling ? data.students.filter((s) => s.needsReview > 0) : data.students
+		data.students
+			.filter((s) => !onlyStruggling || s.needsReview > 0)
+			.filter(
+				(s) =>
+					groupFilter === 'all' ||
+					(groupFilter === 'rest' ? s.groupId === null : s.groupId === groupFilter)
+			)
 	);
 
 	function relativeDate(iso: string | null): string {
@@ -24,10 +43,10 @@
 		return new Date(iso).toLocaleDateString('fr-FR');
 	}
 
-	/** Part des exercices positionnés, en pourcentage. */
-	function progressPct(untouched: number): number {
-		if (data.exerciseCount === 0) return 0;
-		return Math.round(((data.exerciseCount - untouched) / data.exerciseCount) * 100);
+	/** Part des exercices de SA fiche positionnés, en pourcentage. */
+	function progressPct(untouched: number, exerciseCount: number): number {
+		if (exerciseCount === 0) return 0;
+		return Math.round(((exerciseCount - untouched) / exerciseCount) * 100);
 	}
 </script>
 
@@ -44,8 +63,13 @@
 		</h1>
 		<p class="text-sm text-muted-foreground">
 			{#if data.className}{data.className} ·{/if}
-			{data.exerciseCount}
-			{data.exerciseCount > 1 ? 'exercices' : 'exercice'}
+			{#if hasGroups}
+				{data.groups.length + 1} fiches (reste de la classe et {data.groups.length}
+				{data.groups.length > 1 ? 'groupes' : 'groupe'})
+			{:else}
+				{data.exerciseCount}
+				{data.exerciseCount > 1 ? 'exercices' : 'exercice'}
+			{/if}
 		</p>
 	</div>
 
@@ -95,8 +119,19 @@
 			</Card.Root>
 		</div>
 
-		<div class="flex items-center justify-between gap-3">
-			<MyCheckbox bind:checked={onlyStruggling} label="Seulement ceux à aider" />
+		<div class="flex flex-wrap items-center justify-between gap-3">
+			<div class="flex flex-wrap items-center gap-3">
+				<MyCheckbox bind:checked={onlyStruggling} label="Seulement ceux à aider" />
+				{#if hasGroups}
+					<MySelect
+						type="single"
+						bind:value={groupFilter}
+						items={groupFilterItems}
+						triggerAriaLabel="Groupe"
+						fitContent
+					/>
+				{/if}
+			</div>
 			<span class="text-xs text-muted-foreground">
 				Trié : ceux qui ont besoin d'attention d'abord
 			</span>
@@ -107,6 +142,9 @@
 				<thead>
 					<tr class="border-b bg-muted/40 text-left text-xs text-muted-foreground">
 						<th class="px-4 py-2 font-medium">Élève</th>
+						{#if hasGroups}
+							<th class="px-4 py-2 font-medium">Groupe</th>
+						{/if}
 						<th class="px-4 py-2 font-medium">Avancement</th>
 						<th class="px-4 py-2 text-right font-medium">Maîtrisé</th>
 						<th class="px-4 py-2 text-right font-medium">À retravailler</th>
@@ -124,16 +162,21 @@
 									</span>
 								{/if}
 							</td>
+							{#if hasGroups}
+								<td class="px-4 py-2 text-xs text-muted-foreground">
+									{row.groupId ? (groupNameOf.get(row.groupId) ?? '—') : REST_LABEL}
+								</td>
+							{/if}
 							<td class="px-4 py-2">
 								<div class="flex items-center gap-2">
 									<div class="h-2 w-24 overflow-hidden rounded-full bg-muted">
 										<div
 											class="h-full rounded-full bg-primary"
-											style="width: {progressPct(row.untouched)}%"
+											style="width: {progressPct(row.untouched, row.exerciseCount)}%"
 										></div>
 									</div>
 									<span class="text-xs text-muted-foreground tabular-nums">
-										{data.exerciseCount - row.untouched}/{data.exerciseCount}
+										{row.exerciseCount - row.untouched}/{row.exerciseCount}
 									</span>
 								</div>
 							</td>

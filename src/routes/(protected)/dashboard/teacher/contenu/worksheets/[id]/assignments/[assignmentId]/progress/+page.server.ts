@@ -12,9 +12,18 @@
  *
  * Périmètre des élèves = membres actifs de la classe ciblée ∪ élèves assignés
  * individuellement. Une assignation peut être l'un, l'autre, ou les deux.
+ *
+ * Distribution différenciée par groupes (ADR 0054, Q5) : chaque élève est compté sur les exercices
+ * de SA fiche (déclinaison de son groupe, sinon celle du reste de la classe) ; son groupe est rendu
+ * au prof pour le filtre. Un exercice positionné hors de sa fiche ne compte pas.
  */
 
-import { fetchTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
+import {
+	fetchDistributionTrackLabels,
+	keepTrackLines,
+	type TrackLabels
+} from '#lib/server/worksheets/track-labels.ts';
+import { groupOfStudent, readAssignmentGroups } from '#lib/server/worksheets/assignment-groups.ts';
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
@@ -51,13 +60,20 @@ export interface StudentProgressRow {
 	masteryHidden: boolean;
 	/** Date de la dernière auto-évaluation, ou null si aucune. */
 	lastActivityAt: string | null;
+	/** Exercices de SA fiche (déclinaison de son groupe, sinon celle du reste de la classe) */
+	exerciseCount: number;
+	/** Son groupe dans la distribution (ADR 0054) ; null : le reste de la classe */
+	groupId: string | null;
 }
 
 export interface WorksheetProgressData {
 	worksheetTitle: string;
 	assignmentTitle: string | null;
 	className: string | null;
+	/** Exercices de la fiche du reste de la classe (de chaque élève : `StudentProgressRow`) */
 	exerciseCount: number;
+	/** Groupes de la distribution, dans leur ordre (vide : distribution sans groupe) */
+	groups: { id: string; name: string }[];
 	students: StudentProgressRow[];
 	stats: {
 		total: number;
@@ -169,24 +185,36 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 		for (const id of individualIds) if (!enrolled.has(id)) outsideClass.add(id);
 	}
 
-	// --- Exercices de la fiche ------------------------------------------------
-	const [{ data: exercises, error: exercisesError }, trackLabels] = await Promise.all([
+	// --- Groupes de la distribution (ADR 0054) --------------------------------
+	// Illisibles : 500 plutôt qu'un avancement compté sur la mauvaise fiche
+	const groups = await readAssignmentGroups(locals.supabase, assignment.id).catch((err) => {
+		logger.error('Groupes illisibles :', err);
+		throw error(500, 'Impossible de charger les groupes de la distribution');
+	});
+	const groupViews = groups.map((g) => ({ id: g.id, name: g.name }));
+
+	// --- Exercices de chaque fiche ----------------------------------------------
+	const [{ data: exercises, error: exercisesError }, labelsByTrack] = await Promise.all([
 		locals.supabase
 			.from('worksheet_exercises')
 			.select('id, exercise_id')
 			// Les exercices de la version que désigne l'affectation (ADR 0050)
 			.eq('worksheet_version_id', assignment.worksheet_version_id),
-		fetchTrackLabels(locals.supabase, assignment)
+		fetchDistributionTrackLabels(locals.supabase, assignment, groups)
 	]);
 
 	if (exercisesError) {
 		logger.error('Lecture impossible :', exercisesError);
 		throw error(500, 'Impossible de charger les données');
 	}
-	// …et de sa déclinaison (ADR 0050, B10)
-	const exerciseIds = [
-		...new Set(keepTrackLines(exercises ?? [], trackLabels).map((e) => e.exercise_id))
-	];
+	// …et de chaque déclinaison employée (ADR 0050, B10)
+	const exercisesOf = (labels: TrackLabels | undefined): Set<string> =>
+		new Set(keepTrackLines(exercises ?? [], labels ?? new Map()).map((e) => e.exercise_id));
+	const exercisesByTrack = new Map(
+		[...labelsByTrack].map(([trackId, labels]) => [trackId, exercisesOf(labels)])
+	);
+	const restExercises = exercisesByTrack.get(assignment.worksheet_track_id) ?? new Set<string>();
+	const exerciseIds = [...new Set([...exercisesByTrack.values()].flatMap((set) => [...set]))];
 
 	const ids = [...studentIds];
 	if (ids.length === 0 || exerciseIds.length === 0) {
@@ -194,7 +222,8 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 			worksheetTitle: worksheet.title,
 			assignmentTitle: assignment.title,
 			className,
-			exerciseCount: exerciseIds.length,
+			exerciseCount: restExercises.size,
+			groups: groupViews,
 			students: [],
 			stats: { total: 0, started: 0, completed: 0, struggling: 0 }
 		};
@@ -224,7 +253,15 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 
 	type Bucket = { mastered: number; needsReview: number; notWorked: number; last: string | null };
 	const byStudent = new Map<string, Bucket>();
+	const groupOf = new Map(ids.map((id) => [id, groupOfStudent(groups, id)]));
+	const exercisesOfStudent = (id: string): Set<string> => {
+		const group = groupOf.get(id);
+		return group ? (exercisesByTrack.get(group.worksheet_track_id) ?? new Set()) : restExercises;
+	};
+
 	for (const row of mastery ?? []) {
+		// Un exercice hors de SA fiche (celle d'un autre groupe) ne compte pas
+		if (!exercisesOfStudent(row.student_id).has(row.exercise_id)) continue;
 		const b = byStudent.get(row.student_id) ?? {
 			mastered: 0,
 			needsReview: 0,
@@ -243,15 +280,18 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 		.map((id) => {
 			const b = byStudent.get(id) ?? { mastered: 0, needsReview: 0, notWorked: 0, last: null };
 			const positioned = b.mastered + b.needsReview + b.notWorked;
+			const exerciseCount = exercisesOfStudent(id).size;
 			return {
 				studentId: id,
 				displayName: nameById.get(id) ?? 'Élève sans nom',
 				mastered: b.mastered,
 				needsReview: b.needsReview,
 				notWorked: b.notWorked,
-				untouched: Math.max(0, exerciseIds.length - positioned),
+				untouched: Math.max(0, exerciseCount - positioned),
 				masteryHidden: outsideClass.has(id),
-				lastActivityAt: b.last
+				lastActivityAt: b.last,
+				exerciseCount,
+				groupId: groupOf.get(id)?.id ?? null
 			};
 		})
 		// Ceux qui ont le plus besoin d'attention d'abord : « à retravailler »
@@ -267,11 +307,12 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 		worksheetTitle: worksheet.title,
 		assignmentTitle: assignment.title,
 		className,
-		exerciseCount: exerciseIds.length,
+		exerciseCount: restExercises.size,
+		groups: groupViews,
 		students,
 		stats: {
 			total: students.length,
-			started: students.filter((s) => s.untouched < exerciseIds.length).length,
+			started: students.filter((s) => s.untouched < s.exerciseCount).length,
 			completed: students.filter((s) => s.untouched === 0).length,
 			struggling: students.filter((s) => s.needsReview > 0).length
 		}

@@ -17,6 +17,10 @@
  *   un avertissement imprimé en tête ; son nom n'est pas imprimé. Sans
  *   `studentId`, la réponse demande l'élève (`needs_student`) au lieu d'un
  *   corrigé qui ne vaudrait pour personne. `per_student_copies` le dit.
+ * - Distribution différenciée par groupes (ADR 0054, Q6) : `group` = le corrigé de la fiche de ce
+ *   groupe (déclinaison et guidage) ; absent, celui de l'élève choisi (`studentId`), sinon celui du
+ *   reste de la classe. Le nom du groupe n'est que dans le nom du fichier, jamais sur la feuille
+ *   (Q9). Groupe inconnu : 400.
  */
 
 import { fetchTrackLabels, withTrackLabels } from '#lib/server/worksheets/track-labels.ts';
@@ -43,6 +47,12 @@ import {
 	type WorksheetForCopy
 } from '#lib/worksheets/worksheet-copy.ts';
 import { isStudentOfAssignment } from '#lib/server/worksheets/assignment-recipients.ts';
+import {
+	findGroup,
+	groupOfStudent,
+	readAssignmentGroups,
+	withGroupSetting
+} from '#lib/server/worksheets/assignment-groups.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/worksheets/assignments/[assignmentId]/correction/+server');
@@ -53,7 +63,9 @@ const logger = createServerLogger('api/worksheets/assignments/[assignmentId]/cor
 const querySchema = z.object({
 	format: z.enum(['typst', 'json']).optional().default('typst'),
 	/** L'élève dont la copie sert de corrigé de classe (affectation individualisée) */
-	studentId: z.string().uuid('Identifiant d’élève invalide').optional()
+	studentId: z.string().uuid('Identifiant d’élève invalide').optional(),
+	/** Le groupe de la distribution dont on veut le corrigé (ADR 0054) ; absent, le reste */
+	group: z.string().uuid('Identifiant de groupe invalide').optional()
 });
 
 // ============================================================================
@@ -72,14 +84,15 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 	// Validate query parameters
 	const queryParams = querySchema.safeParse({
 		format: url.searchParams.get('format') || 'pdf',
-		studentId: url.searchParams.get('studentId') || undefined
+		studentId: url.searchParams.get('studentId') || undefined,
+		group: url.searchParams.get('group') || undefined
 	});
 
 	if (!queryParams.success) {
 		throw error(400, queryParams.error.issues[0].message);
 	}
 
-	const { format, studentId } = queryParams.data;
+	const { format, studentId, group: groupId } = queryParams.data;
 
 	try {
 		// Fetch assignment with worksheet details
@@ -173,6 +186,18 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 			throw error(404, 'Aucune correction disponible');
 		}
 
+		// Distribution différenciée (ADR 0054) : le groupe demandé, sinon celui de l'élève choisi,
+		// sinon le reste de la classe (le réglage de la distribution)
+		const groups = await readAssignmentGroups(locals.supabase, assignmentId).catch(() => {
+			throw error(500, 'Impossible de charger les groupes de la distribution');
+		});
+		const requested = findGroup(groups, groupId);
+		if (requested === undefined) {
+			throw error(400, 'Ce groupe n’est pas un groupe de la distribution');
+		}
+		const group = requested ?? (studentId ? groupOfStudent(groups, studentId) : null);
+		const setting = withGroupSetting(assignment, group);
+
 		// Contenu : la version choisie par la fiche pour chaque exercice (ADR 0044), pas la dernière
 		const worksheetRow = assignment.worksheet;
 		if (!worksheetRow) throw error(404, 'Fiche introuvable');
@@ -189,14 +214,14 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 			// Les lignes de la déclinaison de l'affectation, avec leur numéro (« 3+ », ADR 0050)
 			worksheet_exercises: withTrackLabels(
 				worksheetRow.worksheet_exercises.filter((line) => line.worksheet_version_id === version),
-				await fetchTrackLabels(locals.supabase, assignment),
+				await fetchTrackLabels(locals.supabase, setting),
 				false
 			).map((line) => withLineVersion(line))
 		} as unknown as WorksheetForCopy;
 
 		// La copie de la classe, recalculée (ADR 0023) : la même que l'aperçu
 		// d'affectation sans élève
-		const classScope = assignmentCopyScope(assignment, {
+		const classScope = assignmentCopyScope(setting, {
 			locale: worksheetLocale(worksheet.config)
 		});
 
@@ -273,7 +298,9 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 		});
 
 		// Return Typst source (PDF generation must be done client-side)
-		const filename = `${sanitizeForFileName(worksheet.title)}_correction_${sanitizeForFileName(studentName)}.pdf`;
+		// Le nom du groupe : dans le nom du fichier seulement, la feuille va aux élèves (Q9)
+		const groupSuffix = group ? `_${sanitizeForFileName(group.name)}` : '';
+		const filename = `${sanitizeForFileName(worksheet.title)}_correction${groupSuffix}_${sanitizeForFileName(studentName)}.pdf`;
 
 		return Response.json({
 			success: true,

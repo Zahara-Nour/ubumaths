@@ -49,3 +49,52 @@ describe('aperçu d’affectation : élève lu dans l’adresse', () => {
 		});
 	});
 });
+
+describe('aperçu d’affectation : groupes de la distribution (ADR 0054)', () => {
+	async function loadWith(supabase: unknown) {
+		return (await load({
+			params: { id: '550e8400-e29b-41d4-a716-446655440011', assignmentId: ASSIGNMENT_ID },
+			url: new URL('http://localhost/preview'),
+			locals: { safeGetSession: async () => ({ user: { id: 'prof' } }), supabase },
+			fetch: async () => new Response(JSON.stringify({ students: [] }))
+		} as never)) as {
+			groups: { id: string; name: string; student_ids: string[] }[];
+			groupsUnreadable: boolean;
+		};
+	}
+
+	function table(data: unknown, error: unknown = null) {
+		const query = {
+			select: () => query,
+			eq: () => query,
+			order: () => Promise.resolve({ data, error }),
+			then: (resolve: (v: unknown) => void) => resolve({ data, error })
+		};
+		return query;
+	}
+
+	it('nom et élèves de chaque groupe, sans le réglage', async () => {
+		const supabase = {
+			from: (name: string) =>
+				name === 'worksheet_assignment_groups'
+					? table([
+							{
+								id: 'g1',
+								name: 'Soutien',
+								worksheet_track_id: 't',
+								guidance_level: 'guided',
+								position: 0
+							}
+						])
+					: table([{ group_id: 'g1', student_id: STUDENT_ID }])
+		};
+		const result = await loadWith(supabase);
+		expect(result.groups).toEqual([{ id: 'g1', name: 'Soutien', student_ids: [STUDENT_ID] }]);
+		expect(result.groupsUnreadable).toBe(false);
+	});
+
+	it('groupes illisibles : aucun groupe, et la page le sait', async () => {
+		const supabase = { from: () => table(null, { message: 'panne' }) };
+		expect(await loadWith(supabase)).toMatchObject({ groups: [], groupsUnreadable: true });
+	});
+});

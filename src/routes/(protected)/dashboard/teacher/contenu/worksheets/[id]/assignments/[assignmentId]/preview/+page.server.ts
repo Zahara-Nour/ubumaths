@@ -4,11 +4,21 @@
  *
  * Loads the list of students for the assignment preview selector.
  * The actual worksheet data is fetched client-side via API.
+ *
+ * Distribution différenciée (ADR 0054) : ses groupes (nom, élèves) pour le choix « Fiche de » de la
+ * vue prof et l'impression par groupe. Le prof seul les lit (RLS) ; illisibles, l'aperçu reste
+ * celui du reste de la classe et l'écran le dit (`groupsUnreadable`).
  */
 
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { PageServerLoad } from './$types';
+import { readAssignmentGroups } from '#lib/server/worksheets/assignment-groups.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
+
+const logger = createServerLogger(
+	'(protected)/dashboard/teacher/contenu/worksheets/[id]/assignments/[assignmentId]/preview/+page.server'
+);
 
 interface StudentItem {
 	id: string;
@@ -66,10 +76,26 @@ export const load: PageServerLoad = async ({ params, locals, fetch, url }) => {
 	// l'écran le dit, plutôt que de montrer en silence une autre copie
 	const discardedStudent = requestedParam !== null && initialStudentId === null;
 
+	// Groupes de la distribution : le nom et les élèves seulement (le réglage reste au serveur)
+	let groups: { id: string; name: string; student_ids: string[] }[] = [];
+	let groupsUnreadable = false;
+	try {
+		groups = (await readAssignmentGroups(locals.supabase, assignmentId)).map((g) => ({
+			id: g.id,
+			name: g.name,
+			student_ids: g.student_ids
+		}));
+	} catch (err) {
+		logger.error('Groupes de la distribution illisibles :', err);
+		groupsUnreadable = true;
+	}
+
 	return {
 		worksheetId,
 		assignmentId,
 		students,
+		groups,
+		groupsUnreadable,
 		initialStudentId,
 		discardedStudent
 	};
