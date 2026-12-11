@@ -1,0 +1,52 @@
+{
+	"migration": "supabase/migrations/20261211223749_questions_tcomp_4_fonctions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "b52763c5-432d-4d8c-a680-5848e744103e",
+			"title": "Cours : la fonction réciproque",
+			"fichier": "01-fonction-reciproque.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "fonction réciproque",
+			"points": ["TCOMP-223"]
+		},
+		{
+			"id": "0e517a6b-ccb4-4bc0-8008-3b6e8d2a3404",
+			"title": "Courbe de la réciproque : symétrie par rapport à y = x",
+			"fichier": "02-courbe-de-la-reciproque.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "fonction réciproque",
+			"points": ["TCOMP-340"]
+		},
+		{
+			"id": "04f3fc54-133f-436f-8bab-359545065a88",
+			"title": "Problème : utiliser l'allure des courbes de référence",
+			"fichier": "03-allure-des-courbes-de-reference.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-232"]
+		},
+		{
+			"id": "7defafb9-21d3-40c3-855d-b8d3c0410c28",
+			"title": "Résoudre f(x) ⩽ k avec le tableau de variation",
+			"fichier": "04-inequation-avec-le-tableau-de-variation.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["TCOMP-234"]
+		},
+		{
+			"id": "575ce0cf-b537-4352-9178-84344ab8b191",
+			"title": "Programmer la méthode de balayage en Python",
+			"fichier": "05-programmer-le-balayage.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TCOMP-243"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
