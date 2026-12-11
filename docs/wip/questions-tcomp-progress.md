@@ -1,0 +1,117 @@
+# Chantier « questions-tcomp » : couvrir les maths complémentaires de Terminale
+
+> Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
+> Niveau : `T_COMP`, option mathématiques complémentaires de Terminale générale.
+> Bornes : `docs/systeme/programmes/bornes/lycee/tcomp.json` → `["T_COMP"]`, lecture et décisions ltc-N dans `tcomp.md`.
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-11, après le relevé (aucune PR encore)._
+
+- **État** : relevé fait, existant vérifié, points sans modèle classés (§ 1 à 3). **Aucune** ligne de code ni de
+  migration.
+- **En attente de David** : les 26 questions du § 4 (recommandations données). Rien ne s'écrit avant ses réponses.
+- **Prochaine action** : après les réponses, lot 0 = une migration de tags (modèles existants rattachés) + les
+  retouches tranchées, puis les lots de modèles neufs (§ 5).
+- **Pièges en cours** : un modèle rattaché à T_COMP l'est pour TOUTES ses variations (bornes T_COMP, ex. raison
+  positive, pas de cos/sin) ; un seul point TCOMP par modèle ; point sur le nœud du modèle ou sur sa notion.
+- **Worktree / branche** : aucun pour l'instant (journal commité sur `main`).
+
+## 1. Relevé (prod, lecture seule, 2026-12-11)
+
+- **178 points** `T_COMP` actifs (90 connaissances, 61 savoir-faire, 15 démonstrations, 13 algorithmes ; un point en
+  plus dans le décompte par rubrique). **78** ont au moins un modèle publié (44 savoir-faire, 34 connaissances,
+  **0 démonstration, 0 algorithme**), **101** aucun. Spécialité pour comparaison : 299 sur 326.
+- **96 modèles** `'T_COMP' = any(grades)`, tous publiés, presque tous partagés avec la Tle spé. 4 n'ont aucun point
+  TCOMP : 50feeefd (dérivées eᵘ, ln u, u²), a6b6db45 (limite de ln en 0), dd0ee69a (encadrer une intégrale),
+  a80a780f (caractérisations de la convexité).
+- 5 modèles de 2de portent TCOMP-302 sans le niveau T_COMP : permis (point d'un niveau suivant).
+- Aucun chantier antérieur sur ce niveau en modèles de questions ; deux fiches d'exercices (loi binomiale, loi
+  géométrique, octobre 2026). La plateforme d'idées n'a presque pas d'exercices `TCA` : `/idees-rubrique` n'y
+  apporte rien.
+
+## 2. L'existant contre les bornes
+
+Vérifié par quatre lectures parallèles (variations tirées, plages, corrigés). Détail par modèle :
+[suites et limites](questions-tcomp/verif-suites-limites.md) ·
+[fonctions, ln, convexité](questions-tcomp/verif-fonctions.md) ·
+[primitives, intégration](questions-tcomp/verif-integration.md) ·
+[probabilités et statistique](questions-tcomp/verif-probas-stats.md).
+
+| Rubrique              | Modèles T_COMP lus | OK  | Réserve | Partiel / à retoucher                             |
+| --------------------- | ------------------ | --- | ------- | ------------------------------------------------- |
+| Suites et limites     | 13                 | 8   | 4       | a6b6db45 : bon contenu, règle du nœud (Q4 suites) |
+| Fonctions, ln, convex | 23                 | 17  | 4       | d3301f2d, 14036c68 var. 4-5 (aˣ, x réel)          |
+| Primitives, intégrale | 27                 | 24  | 1       | dd0ee69a : nœud (Q1 intégration)                  |
+| Probas, statistique   | 36                 | 33  | 3       | —                                                 |
+
+Écarts d'affichage relevés (à corriger dans le lot 0 ou à inscrire au registre) : 04ec9518 v4 « −1x − 2 » ;
+b52c53d8 v3 `ln` sans antislash ; d3301f2d v6 `ln(4x+0)` ; 560effd0 v2 `1-1e^{…}`.
+
+## 3. Points sans modèle : bilan
+
+| Rubrique              | Sans modèle | Couverts par un tag (tel quel) | Restent | Classes   |
+| --------------------- | ----------- | ------------------------------ | ------- | --------- |
+| Suites et limites     | 23          | 5 (+2 avec réserve)            | 16      | 13 A, 3 B |
+| Fonctions, ln, convex | 27          | 16                             | 11      | A et B    |
+| Primitives, intégrale | 17          | 11                             | 6       | A (4) + Q |
+| Probas, statistique   | 37          | 11 (+2 avec réserve)           | 24      | A et B    |
+
+- **Aucun point en classe C ni D** : pas d'outil neuf à créer. Outils servis : `courbe` (dont `aire:`), `probtree`,
+  `loi`, `frequences-cumulees`, `python-a-ecrire`, `ranger`, geste `construire` (outil 48, escalier de 211).
+- Démonstrations et algorithmes : format de la Tle spé (« Démontrer… » à trous + `ranger`, « Programmer… en
+  Python ») ; démonstrations T_COMP par calcul direct (pas de somme de variables aléatoires).
+- Après la migration de tags, il resterait **environ 57 points** à couvrir par des modèles neufs (chiffre à recompter
+  après les réponses du § 4, qui en déplacent quelques-uns).
+
+## 4. Questions à David (2026-12-11)
+
+Recommandation entre crochets. Le détail et les exemples sont dans le rapport de la rubrique.
+
+**Suites et limites**
+
+- S1 (−1)ⁿ comme exemple de suite sans limite dans les conjectures, alors que seule la raison positive est au
+  programme. [oui pour l'exemple qui oscille ; retirer (−1/5)ⁿ → 0, 849aabbc v8]
+- S2 Arithmético-géométrique avec a < 0 (9f14d672 v3, 667a3618 v4). [garder la spirale ; 9f14d672 v3 → a ∈ {2…5}]
+- S3 « Forme indéterminée » : la reconnaître oui, la lever non ? [oui ; retirer 98ba277c v3]
+- S4 Points 221, 334-338 (limites des fonctions de référence) rangés sur « opérations », les modèles sur « limites
+  usuelles ». [déplacer les six points sur « limites usuelles » ; a6b6db45 → « limites usuelles », tag 338]
+- S5 81ff485d fait surtout 213 (solution constante). [le retaguer 213, modèle neuf pour 208]
+- S6 Factorielles pour approcher e (96b59ee9 v0, b7fd4743 v2). [retirer ces variations, taguer 218]
+- S7 Seuil sans algorithme pour le point « algorithme » 216. [non : modèles Python seulement]
+- S8 x ↦ 1,4ˣ (x réel) hors borne. [hors borne ; sans effet]
+
+**Fonctions, ln, convexité**
+
+- F1 50feeefd couvre trois points (eᵘ, ln u, u²). [le scinder en trois modèles]
+- F2 2ˣ = 49 avec x réel dans d3301f2d et 14036c68. [à trancher ; même calcul que n ln q]
+- F3 Tag T_COMP de modèles de 1re spé (exponentielle, point 379), comme pour la 1re générale. [oui]
+- F4 Courbe tracée avec un sinus, jamais affiché (37ce7759, 98f9d4b2). [admis]
+- F5 Allure des courbes (232) : modèles de 2de sans exp ni ln, ou modèle neuf avec exp et ln. [modèle neuf]
+- F6 « TVI sans continuité » (928de202). [à trancher]
+- F7 Newton « racine cubique » (85a3aec6), notation ∛2. [ne pas le taguer, f8d3aff1 suffit]
+
+**Primitives et intégration**
+
+- I1 Point 354 (encadrer une intégrale) sur « aire algébrique », les modèles sur « positivité et inégalités ».
+  [déplacer le point]
+- I2 90ddb100 (équations différentielles « autres ») : deux variations hors borne. [modèle neuf T_COMP pour 245]
+- I3 7a0b795c sur 269 ou 355. [le passer sur 355, QCM de cours neuf pour 269]
+- I4 Chasles avec intégrales négatives et bornes inversées (3b396d9c). [garder en T_COMP]
+- I5 Toutes les rattaches en une seule migration, avec la correction d'affichage de b52c53d8. [oui]
+
+**Probabilités et statistique**
+
+- P1 1043c29e calcule la variance de Bernoulli, le point dit écart type. [remplacer par σ]
+- P2 Démontrer E(X) = np pour n ⩽ 3 par le calcul direct (modèle neuf). [oui]
+- P3 Droite de régression « par calcul », formules données dans l'énoncé. [dans le point]
+- P4 Ajustement au jugé et méthode de Mayer hors programme : 3fec6b41 non tagué, modèle neuf pour 327. [oui]
+- P5 Bayes en T_COMP : 69a05f98 suffit, ou modèle « test médical » (sensibilité, spécificité). [à trancher]
+- P6 Déciles : série brute et lecture graphique (classes) dans un même modèle. [oui, une variation chacune]
+
+## 5. Suite prévue (après les réponses)
+
+1. **Lot 0** : migration de tags (≈ 43 points couverts sans écrire de modèle) + retouches de variations tranchées
+   (§ 7 de la démarche : instantané d'abord) + déplacements de points (S4, I1) s'ils sont acceptés.
+2. **Lots de modèles neufs**, un thème par lot, 3 à 10 modèles : suites et limites ; ln et dérivées ;
+   intégration ; lois discrètes ; lois à densité ; statistique à deux variables ; démonstrations ; algorithmes.
