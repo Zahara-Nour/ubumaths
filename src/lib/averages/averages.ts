@@ -84,7 +84,9 @@ export function parseNumber(raw: string): number | null {
 	const text = raw.trim();
 	if (!NUMBER_PATTERN.test(text)) return null;
 	const value = Number(text.replace(',', '.'));
-	return Number.isFinite(value) ? value : null;
+	if (!Number.isFinite(value)) return null;
+	// « -0 » est 0 : jamais de « -0 » affiché
+	return value === 0 ? 0 : value;
 }
 
 /** Valide une ligne ; un coefficient vide vaut 1 */
@@ -209,10 +211,11 @@ export function requiredScore(
 
 /** Arrondi au centième par excès : la note annoncée suffit toujours */
 export function roundUpHundredth(value: number): number {
-	return Math.ceil(value * 100 - 1e-6) / 100;
+	const rounded = Math.ceil(value * 100 - 1e-6) / 100;
+	return rounded === 0 ? 0 : rounded;
 }
 
 /** Un nombre à la française, au centième au plus : 13,6 ; 12,33 ; 17 */
 export function formatGrade(value: number): string {
-	return FORMAT.format(value);
+	return FORMAT.format(value === 0 ? 0 : value);
 }

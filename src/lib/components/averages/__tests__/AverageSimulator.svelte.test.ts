@@ -4,7 +4,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import AverageSimulator from '../AverageSimulator.svelte';
 import { STORAGE_KEY } from '#lib/averages/scenarios.ts';
 
@@ -64,9 +64,48 @@ describe('AverageSimulator', () => {
 		await page.getByRole('textbox', { name: 'Note 1', exact: true }).fill('9');
 		await expect.poll(() => localStorage.getItem(STORAGE_KEY)).toContain('"score":"9"');
 
+		await page.getByRole('textbox', { name: 'Barème de la prochaine note' }).fill('40');
 		await page.getByRole('button', { name: 'Effacer mes notes' }).click();
-		await expect.poll(() => localStorage.getItem(STORAGE_KEY)).not.toContain('"score":"9"');
+		// Rien ne reste : ni les notes, ni le barème de la prochaine note
+		await expect.poll(() => localStorage.getItem(STORAGE_KEY)).toBeNull();
 		await expect.element(page.getByText('Ajoute une note pour commencer.').first()).toBeVisible();
+		await expect
+			.element(page.getByRole('textbox', { name: 'Barème de la prochaine note' }))
+			.toHaveValue('20');
+	});
+
+	it('retaper le barème de la prochaine note garde la note du curseur', async () => {
+		await render(AverageSimulator);
+		const outOf = page.getByRole('textbox', { name: 'Barème de la prochaine note' });
+		await expect.element(page.getByText('10 / 20', { exact: true })).toBeVisible();
+		// « 2 » en passant, comme en retapant « 25 » : le curseur se recale sur 2 sans oublier 10
+		await outOf.fill('2');
+		await expect.element(page.getByText('2 / 2', { exact: true })).toBeVisible();
+		await outOf.fill('20');
+		await expect.element(page.getByText('10 / 20', { exact: true })).toBeVisible();
+	});
+
+	it('le curseur répond au clavier', async () => {
+		await render(AverageSimulator);
+		const slider = page.getByRole('slider', { name: 'Prochaine note' });
+		(slider.element() as HTMLInputElement).focus();
+		await userEvent.keyboard('{ArrowRight}');
+		await expect.element(page.getByText('10,25 / 20', { exact: true })).toBeVisible();
+	});
+
+	it('modifier une note fait disparaître la bulle du scénario', async () => {
+		await render(AverageSimulator);
+		await page.getByRole('button', { name: 'Le coefficient 3' }).click();
+		await expect.element(page.getByText(/Le devoir commun compte/)).toBeVisible();
+		await page.getByRole('textbox', { name: 'Note 3', exact: true }).fill('18');
+		await expect.element(page.getByText(/Le devoir commun compte/)).not.toBeInTheDocument();
+	});
+
+	it('une case ne dépasse pas 20 caractères', async () => {
+		await render(AverageSimulator);
+		await expect
+			.element(page.getByRole('textbox', { name: 'Note 1', exact: true }))
+			.toHaveAttribute('maxlength', '20');
 	});
 
 	it('relit les notes gardées', async () => {

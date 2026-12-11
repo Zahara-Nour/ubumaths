@@ -10,7 +10,6 @@
 	import { Eraser } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
-	import { Slider } from '#lib/components/ui/slider/index.ts';
 	import AverageChart from '#lib/components/averages/AverageChart.svelte';
 	import GradesEditor from '#lib/components/averages/GradesEditor.svelte';
 	import {
@@ -34,6 +33,7 @@
 	import {
 		cloneState,
 		DEFAULT_STATE,
+		MAX_FIELD_LENGTH,
 		readState,
 		SCENARIOS,
 		STORAGE_KEY,
@@ -126,7 +126,11 @@
 				? 'Écris un gain entre 0 et 20.'
 				: 'Écris une moyenne entre 0 et 20.';
 		}
-		if (goalMode === 'gain' && current === null) return '— (ajoute une note d’abord)';
+		if (goalMode === 'gain' && current === null) {
+			return grades.length === 0
+				? '— (ajoute une note d’abord)'
+				: '— (pas de moyenne : tous les coefficients valent 0)';
+		}
 		const target = goalMode === 'gain' ? (current ?? 0) + goal : goal;
 		return requiredText(requiredScore(method, grades, next, target), next.outOf);
 	}
@@ -143,17 +147,36 @@
 		nextScore = Number(chosen.state.next.outOf) / 2;
 	}
 
+	/** Les notes ne sont plus celles du scénario : sa bulle « À regarder » disparaît */
+	function edited() {
+		scenario = null;
+	}
+
 	function addRow() {
 		rows.push({ id: nextId++, score: '', outOf: '20', coefficient: '1' });
+		edited();
 	}
 
 	function removeRow(id: number) {
 		rows = rows.filter((row) => row.id !== id);
+		edited();
+	}
+
+	/**
+	 * Le curseur natif n'écrit dans `nextScore` que sous le geste de l'élève : retaper le barème
+	 * (« 20 » → « 2 » en tapant « 25 ») ne fait pas oublier la note choisie (revue de la PR,
+	 * le curseur de bits-ui la réécrivait en se recalant)
+	 */
+	function slide(event: Event & { currentTarget: HTMLInputElement }) {
+		nextScore = Number(event.currentTarget.value);
 	}
 
 	/** « Effacer mes notes » : pour un ordinateur partagé (phase 0, choix 2) */
 	function clearAll() {
 		rows = withIds([{ score: '', outOf: '20', coefficient: '1' }]);
+		nextOutOf = DEFAULT_STATE.next.outOf;
+		nextCoefficient = DEFAULT_STATE.next.coefficient;
+		nextScore = 10;
 		scenario = null;
 		try {
 			localStorage.removeItem(STORAGE_KEY);
@@ -177,7 +200,8 @@
 		loaded = true;
 	});
 
-	// Garde les notes sur l'appareil à chaque changement
+	// Garde les notes sur l'appareil à chaque changement ; sans aucune note tapée, rien n'est
+	// gardé (« Effacer mes notes » ne doit rien laisser derrière lui)
 	$effect(() => {
 		if (!loaded) return;
 		const state: SimulatorState = {
@@ -185,7 +209,11 @@
 			next: { outOf: nextOutOf, coefficient: nextCoefficient }
 		};
 		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+			if (state.rows.every((row) => row.score.trim() === '')) {
+				localStorage.removeItem(STORAGE_KEY);
+			} else {
+				localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+			}
 		} catch {
 			// Stockage plein ou refusé : tant pis, la page marche sans lui
 		}
@@ -204,7 +232,7 @@
 		<p class="text-sm text-muted-foreground">
 			Tes notes restent sur cet appareil : elles ne sont envoyées nulle part.
 		</p>
-		<GradesEditor bind:rows {parsed} onadd={addRow} onremove={removeRow} />
+		<GradesEditor bind:rows {parsed} onadd={addRow} onremove={removeRow} onedit={edited} />
 
 		<div class="flex flex-col gap-2">
 			<span id="scenarios" class="text-sm font-medium">Ou essaie un scénario :</span>
@@ -280,38 +308,46 @@
 			<span class="text-sm">Prochaine note sur</span>
 			<Input
 				bind:value={nextOutOf}
+				oninput={edited}
 				inputmode="decimal"
+				maxlength={MAX_FIELD_LENGTH}
 				class="w-20 text-center"
 				aria-label="Barème de la prochaine note"
+				aria-describedby={nextError ? 'prochaine-erreur' : undefined}
 				aria-invalid={!parsedNext.ok && 'field' in parsedNext && parsedNext.field === 'outOf'}
 			/>
 			<span class="text-sm">coef.</span>
 			<Input
 				bind:value={nextCoefficient}
+				oninput={edited}
 				inputmode="decimal"
+				maxlength={MAX_FIELD_LENGTH}
 				class="w-16 text-center"
 				aria-label="Coefficient de la prochaine note"
+				aria-describedby={nextError ? 'prochaine-erreur' : undefined}
 				aria-invalid={!parsedNext.ok && 'field' in parsedNext && parsedNext.field === 'coefficient'}
 			/>
 		</div>
 
 		{#if next}
 			<div class="flex max-w-xl items-center gap-4">
-				<Slider
-					type="single"
-					bind:value={nextScore}
-					min={0}
+				<input
+					type="range"
+					min="0"
 					max={next.outOf}
 					{step}
-					class="flex-1"
+					value={score}
+					oninput={slide}
+					class="h-2 flex-1 cursor-pointer accent-[var(--color-primary)]"
 					aria-label="Prochaine note"
+					aria-valuetext="{formatGrade(score)} sur {formatGrade(next.outOf)}"
 				/>
 				<span class="w-24 text-right text-lg font-semibold tabular-nums">
 					{formatGrade(score)} / {formatGrade(next.outOf)}
 				</span>
 			</div>
 
-			<ul class="grid gap-2 md:grid-cols-3" aria-live="polite">
+			<ul class="grid gap-2 md:grid-cols-3">
 				{#each results as result (result.method)}
 					<li class="flex items-center gap-2 text-sm tabular-nums">
 						<span
@@ -347,7 +383,7 @@
 				{score}
 			/>
 		{:else}
-			<p class="text-sm text-destructive">{nextError}</p>
+			<p id="prochaine-erreur" class="text-sm text-destructive">{nextError}</p>
 		{/if}
 	</section>
 
@@ -393,6 +429,7 @@
 				<Input
 					bind:value={gainText}
 					inputmode="decimal"
+					maxlength={MAX_FIELD_LENGTH}
 					class="w-20 text-center"
 					aria-label="Points de moyenne à gagner"
 					aria-invalid={goal === null}
@@ -405,6 +442,7 @@
 				<Input
 					bind:value={targetText}
 					inputmode="decimal"
+					maxlength={MAX_FIELD_LENGTH}
 					class="w-20 text-center"
 					aria-label="Moyenne visée"
 					aria-invalid={goal === null}

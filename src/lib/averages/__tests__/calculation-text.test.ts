@@ -68,6 +68,8 @@ describe('requiredText', () => {
 			'Impossible en un seul devoir : il faudrait 23 / 20'
 		);
 		expect(requiredText({ kind: 'reached' }, 20)).toBe('Déjà acquis, même avec 0');
+		// L'arrondi par excès ne dépasse pas le barème
+		expect(requiredText({ kind: 'needed', score: 0.504 }, 0.5)).toBe('Il faut 0,5 / 0,5');
 		expect(requiredText({ kind: 'noEffect' }, 20)).toMatch(/coefficient 0/);
 	});
 });

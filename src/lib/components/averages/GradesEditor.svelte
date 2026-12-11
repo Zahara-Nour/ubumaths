@@ -7,16 +7,18 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import type { EditableRow, GradeField, ParsedRow } from '#lib/averages/averages.ts';
-	import { MAX_ROWS } from '#lib/averages/scenarios.ts';
+	import { MAX_FIELD_LENGTH, MAX_ROWS } from '#lib/averages/scenarios.ts';
 
 	interface Props {
 		rows: EditableRow[];
 		parsed: ParsedRow[];
 		onadd: () => void;
 		onremove: (id: number) => void;
+		/** Une case a changé */
+		onedit: () => void;
 	}
 
-	let { rows = $bindable(), parsed, onadd, onremove }: Props = $props();
+	let { rows = $bindable(), parsed, onadd, onremove, onedit }: Props = $props();
 
 	// Functions
 
@@ -40,7 +42,9 @@
 				<span class="w-14 shrink-0 text-sm text-muted-foreground">Note {index + 1}</span>
 				<Input
 					bind:value={row.score}
+					oninput={onedit}
 					inputmode="decimal"
+					maxlength={MAX_FIELD_LENGTH}
 					class="w-20 text-center"
 					placeholder="12"
 					aria-label="Note {index + 1}"
@@ -50,7 +54,9 @@
 				<span aria-hidden="true" class="text-muted-foreground">/</span>
 				<Input
 					bind:value={row.outOf}
+					oninput={onedit}
 					inputmode="decimal"
+					maxlength={MAX_FIELD_LENGTH}
 					class="w-20 text-center"
 					aria-label="Barème de la note {index + 1}"
 					aria-invalid={field === 'outOf'}
@@ -59,7 +65,9 @@
 				<span class="text-sm text-muted-foreground">coef.</span>
 				<Input
 					bind:value={row.coefficient}
+					oninput={onedit}
 					inputmode="decimal"
+					maxlength={MAX_FIELD_LENGTH}
 					class="w-16 text-center"
 					aria-label="Coefficient de la note {index + 1}"
 					aria-invalid={field === 'coefficient'}

@@ -27,8 +27,10 @@ export interface Scenario {
 
 export const STORAGE_KEY = 'chiphre:simulateur-moyennes';
 export const MAX_ROWS = 50;
+/** Longueur d'une case : les champs la bornent, la relecture la vérifie */
+export const MAX_FIELD_LENGTH = 20;
 
-const FIELD = z.string().max(20);
+const FIELD = z.string().max(MAX_FIELD_LENGTH);
 
 const STATE_SCHEMA = z.object({
 	rows: z.array(z.object({ score: FIELD, outOf: FIELD, coefficient: FIELD })).max(MAX_ROWS),

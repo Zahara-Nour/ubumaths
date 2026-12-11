@@ -121,7 +121,8 @@ export function requiredText(required: RequiredScore, outOf: number): string {
 	const over = `/ ${formatGrade(outOf)}`;
 	switch (required.kind) {
 		case 'needed':
-			return `Il faut ${formatGrade(roundUpHundredth(required.score))} ${over}`;
+			// L'arrondi par excès ne dépasse jamais le barème (barème 0,5 : 0,504 → 0,5)
+			return `Il faut ${formatGrade(Math.min(roundUpHundredth(required.score), outOf))} ${over}`;
 		case 'impossible':
 			return `Impossible en un seul devoir : il faudrait ${formatGrade(roundUpHundredth(required.score))} ${over}`;
 		case 'reached':

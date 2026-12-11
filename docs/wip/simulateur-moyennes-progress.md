@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-11, avant la PR._
 
-- **État** : la page est codée et testée (calculs, rendu), vérifiée à l'écran en téléphone et en grand écran par `pnpm voir`. Il reste à ouvrir la PR.
-- **Prochaine action** : PR, revue (`code-reviewer`), CI, merge.
+- **État** : la page est codée, testée (calculs, rendu), vérifiée à l'écran par `pnpm voir`, et relue par `code-reviewer` (8 findings, tous corrigés). La PR est ouverte.
+- **Prochaine action** : CI verte, puis merge.
 - **En attente de David** : rien.
-- **Pièges en cours** : `main p, main li` impose 1rem en `!important` (`app.css`). Un grand nombre ne va donc pas dans un `<p>`.
+- **Pièges en cours** : `main p, main li` impose 1rem en `!important` (`app.css`). Un grand nombre ne va donc pas dans un `<p>`. Le `Slider` de bits-ui réécrit sa valeur liée quand `max` change, et sa poignée n'a pas de nom accessible : on utilise un curseur natif à sa place.
 - **Worktree / branche** : `../ubumaths-wt-simulateur-moyennes` · `feat/simulateur-moyennes`.
 
 ## Phase 0 (validée par David le 2026-12-11)
@@ -33,3 +33,12 @@ Choix tranchés par David (recommandations acceptées en bloc) :
 ## Journal
 
 - 2026-12-11 : tests d'abord (calculs, textes, scénarios : 48 tests) puis implémentation, et rendu testé dans le navigateur (7 tests). Vu à l'écran : la droite B se confondait avec A, elle est passée en pointillés ; la moyenne s'affichait en petit (règle globale des `<p>`), elle est passée dans un `<div>`. Doc système : `docs/systeme/simulateur-moyennes.md`.
+- 2026-12-11 : revue `code-reviewer`, 8 findings corrigés :
+  1. le curseur bits-ui oubliait la note en retapant le barème, remplacé par `<input type="range">` ;
+  2. les cases sont bornées à 20 caractères, sinon l'état gardé était rejeté en entier ;
+  3. jamais de « -0 » affiché ;
+  4. la note annoncée est plafonnée au barème ;
+  5. « Effacer » remet aussi la prochaine note à zéro et ne garde rien ;
+  6. la bulle du scénario disparaît dès qu'on modifie une note ;
+  7. l'erreur de la prochaine note est reliée à ses champs, et il n'y a plus d'`aria-live` sur le curseur ;
+  8. le message est juste pour des coefficients tous nuls.

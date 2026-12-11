@@ -34,6 +34,10 @@ describe('parseNumber', () => {
 		expect(parseNumber(' 7 ')).toBe(7);
 	});
 
+	it('« -0 » est 0, sans signe', () => {
+		expect(Object.is(parseNumber('-0'), 0)).toBe(true);
+	});
+
 	it('refuse le vide et ce qui n’est pas un nombre', () => {
 		expect(parseNumber('')).toBeNull();
 		expect(parseNumber('douze')).toBeNull();
@@ -253,6 +257,8 @@ describe('roundUpHundredth', () => {
 		expect(roundUpHundredth(17)).toBe(17);
 		// Le bruit des flottants ne fait pas monter d'un centième
 		expect(roundUpHundredth(0.1 + 0.2)).toBe(0.3);
+		// Presque 0 : 0, jamais -0
+		expect(Object.is(roundUpHundredth(2e-9), 0)).toBe(true);
 	});
 });
 
@@ -261,5 +267,6 @@ describe('formatGrade', () => {
 		expect(formatGrade(13.6)).toBe('13,6');
 		expect(formatGrade(37 / 3)).toBe('12,33');
 		expect(formatGrade(17)).toBe('17');
+		expect(formatGrade(-0)).toBe('0');
 	});
 });
