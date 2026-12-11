@@ -20,6 +20,7 @@
  *    distribution ; déplacé, il lit ceux de son nouveau groupe.
  * 4. Ancien élève (Q8) : le réglage de son groupe au jour de son départ.
  * 5. Preuve rouge : sans la migration, Léa lit la Principale ; rejouée, Soutien.
+ * 6. Route du prof : un élève qui a commencé et change de déclinaison demande confirmation (409).
  *
  * Décor par `pg` (superutilisateur) ; lectures et écritures par des clients CONNECTÉS.
  *
@@ -35,6 +36,7 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { GET as studentWorksheetRoute } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
+import { PUT as putGroupsRoute } from '../../src/routes/api/worksheets/assignments/[assignmentId]/groups/+server';
 
 // ============================================================================
 // TYPES
@@ -663,6 +665,8 @@ describe('ancien élève : le réglage de son groupe au jour de son départ (Q8)
 			await fixerGroupes(prof, d.affectation, [soutienAvec(d, comptes.lea, comptes.tom)])
 		).toBeNull();
 		await leaPartie();
+		// Elle sort du groupe de la distribution (le prof réenregistre sans refus WG004)
+		expect(await groupesEnBase(d.affectation)).toEqual([`Soutien:${comptes.tom.id}`]);
 
 		// Le groupe passe sur la Principale, guidé ; puis plus de groupes
 		expect(
@@ -768,5 +772,77 @@ describe('preuve rouge : rollback documenté, puis migration rejouée depuis son
 		} finally {
 			await pg.query('rollback');
 		}
+	});
+});
+
+// ============================================================================
+// 6. ROUTE DU PROF : CONFIRMATION QUAND DES ÉLÈVES ONT COMMENCÉ (Q4)
+// ============================================================================
+
+describe('route PUT des groupes : confirmation si des élèves qui ont commencé changent de fiche', () => {
+	async function put(
+		affectation: string,
+		groups: GroupeDonne[],
+		confirm?: boolean
+	): Promise<{ status: number; body: Record<string, unknown> }> {
+		const user = { id: profId } as User;
+		const locals = {
+			supabase: prof as unknown as App.Locals['supabase'],
+			safeGetSession: vi.fn().mockResolvedValue({ user }),
+			user,
+			requestId: crypto.randomUUID()
+		} as unknown as App.Locals;
+		try {
+			const response = await putGroupsRoute({
+				locals,
+				params: { assignmentId: affectation },
+				request: new Request('http://localhost/', {
+					method: 'PUT',
+					body: JSON.stringify({ groups, confirm })
+				})
+			} as never);
+			return { status: response.status, body: (await response.json()) as Record<string, unknown> };
+		} catch (err) {
+			const httpError = err as { status: number; body: Record<string, unknown> };
+			return { status: httpError.status, body: httpError.body };
+		}
+	}
+
+	it('Tom a commencé : le mettre dans Soutien demande confirmation ; Zoé non', async () => {
+		const d = await decor();
+		await leaRevenue();
+		await sql(
+			`insert into public.student_exercise_mastery (student_id, exercise_id, status) values ($1, $2, 'mastered')
+			 on conflict do nothing`,
+			[comptes.tom.id, exo.id]
+		);
+
+		// Zoé n'a rien fait : pas de confirmation
+		expect((await put(d.affectation, [soutienAvec(d, comptes.zoe)])).status).toBe(200);
+
+		const refus = await put(d.affectation, [soutienAvec(d, comptes.zoe, comptes.tom)]);
+		expect(refus.status).toBe(409);
+		expect(refus.body.startedCount).toBe(1);
+		expect(String(refus.body.message)).toMatch(/^1 élève a commencé/);
+		expect(await groupesEnBase(d.affectation)).toEqual([`Soutien:${comptes.zoe.id}`]);
+
+		// Le guidage seul ne retire aucun exercice : pas de confirmation
+		const memeDeclinaison = await put(d.affectation, [
+			{ ...soutienAvec(d, comptes.zoe), guidance_level: 'intermediate' }
+		]);
+		expect(memeDeclinaison.status).toBe(200);
+
+		const confirme = await put(d.affectation, [soutienAvec(d, comptes.zoe, comptes.tom)], true);
+		expect(confirme.status).toBe(200);
+		expect(await groupesEnBase(d.affectation)).toEqual([
+			`Soutien:${tri([comptes.zoe.id, comptes.tom.id]).join(',')}`
+		]);
+	});
+
+	it('un élève d’une autre classe : 400, message lisible', async () => {
+		const d = await decor();
+		const hors = await put(d.affectation, [soutienAvec(d, comptes.hugo)]);
+		expect(hors.status).toBe(400);
+		expect(String(hors.body.message)).toMatch(/élèves de la classe/);
 	});
 });

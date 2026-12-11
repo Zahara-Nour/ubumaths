@@ -440,7 +440,7 @@ revoke all on public.worksheet_assignment_departure_groups from public, anon, au
 grant all on public.worksheet_assignment_departure_groups to service_role;
 
 -- Au départ (adhésion archivée, déplacée, changée de titulaire) : une ligne par distribution de la
--- classe, avec le réglage du groupe de l'élève s'il en a un.
+-- classe, avec le réglage du groupe de l'élève s'il en a un ; puis il sort de ces groupes.
 --
 -- SECURITY DEFINER (propriétaire postgres, EXECUTE retiré) : écrit une table fermée à l'appelant,
 -- et tourne sous tous ceux qui archivent une adhésion (professeur, admin, fonctions de fin
@@ -462,6 +462,15 @@ begin
 		on m.assignment_id = wa.id and m.student_id = old.student_id
 	left join worksheet_assignment_groups g on g.id = m.group_id
 	where wac.class_id = old.class_id;
+
+	-- Puis il sort de ses groupes de distribution : son réglage est noté, et une ligne restée
+	-- ferait refuser (WG004) le prochain enregistrement des groupes par le prof. Revenu dans la
+	-- classe, il est dans le reste de la classe.
+	delete from worksheet_assignment_group_members m
+	using worksheet_assignment_classes wac
+	where wac.assignment_id = m.assignment_id
+		and wac.class_id = old.class_id
+		and m.student_id = old.student_id;
 	return null;
 end;
 $$;

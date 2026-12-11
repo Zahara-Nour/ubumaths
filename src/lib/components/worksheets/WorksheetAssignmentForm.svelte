@@ -8,6 +8,8 @@
 	Features:
 	- Deux modes : « À une classe » / « À des élèves choisis »
 	- Création : plusieurs classes cochées = une distribution par classe ; modification : une classe
+	- Une classe : « Différencier par groupes » (ADR 0054, points 6 à 8), groupes recopiés de la
+	  classe puis ajustés pour cette distribution ; aucun groupe par défaut
 	- Individual student selection with MultiClassStudentSelector
 	- Create and Edit modes
 	- Availability dates configuration
@@ -28,6 +30,7 @@
 	- onCancel?: callback for cancel
 -->
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { lore } from '#lib/config/lore.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -38,6 +41,7 @@
 	import MySelect from '#lib/components/MySelect.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MultiClassStudentSelector from '#lib/components/worksheets/MultiClassStudentSelector.svelte';
+	import AssignmentGroupsEditor from '#lib/components/worksheets/AssignmentGroupsEditor.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { Loader2, Users, Calendar, Monitor, Info } from '@lucide/svelte';
 	import type {
@@ -61,6 +65,14 @@
 		type ClassStudent,
 		type ServingAssignment
 	} from '#lib/worksheets/assignment-track.ts';
+	import {
+		draftsFromPayload,
+		groupDraftsError,
+		groupsChanged,
+		groupsPayload,
+		type GroupDraft,
+		type GroupPayload
+	} from '#lib/worksheets/assignment-groups-draft.ts';
 
 	// ============================================================================
 	// TYPES
@@ -190,6 +202,13 @@
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- mémoire des lectures lancées, rien ne s'affiche d'après elle (réactive, elle relancerait l'effet)
 	const requestedClassIds = new Set<string>();
 
+	// Groupes de la distribution (ADR 0054) : aucun par défaut ; en modification, ceux enregistrés
+	let groups = $state<GroupDraft[]>([]);
+	let initialGroups = $state<GroupPayload[]>([]);
+	let groupsLoaded = $state(!initialAssignment);
+	let confirmGroupsOpen = $state(false);
+	let confirmGroupsMessage = $state('');
+
 	// Loading state
 	let isSubmitting = $state(false);
 
@@ -225,8 +244,20 @@
 		alreadyServedMessage(alreadyServedStudents(targetStudentIds, otherAssignments, classStudents))
 	);
 
-	// Validation : une classe au moins, ou un élève au moins, selon le mode
-	let isValid = $derived(targetClassIds.length > 0 || targetStudentIds.length > 0);
+	// Groupes : une seule classe visée (ADR 0054, points 5 et 9)
+	let groupClassId = $derived(targetClassIds.length === 1 ? targetClassIds[0] : null);
+	let activeGroups = $derived(groupClassId ? groups : []);
+	let groupsError = $derived(groupDraftsError(activeGroups));
+	// Le réglage du reste de la classe : celui que prend un groupe recopié ou ajouté
+	let restSetting = $derived({
+		worksheet_track_id: trackId || (tracks.find((track) => track.is_main)?.id ?? ''),
+		guidance_level: readGuidanceLevel(guidanceLevel)
+	});
+
+	// Validation : une classe au moins, ou un élève au moins, selon le mode ; des groupes valides
+	let isValid = $derived(
+		(targetClassIds.length > 0 || targetStudentIds.length > 0) && !groupsError && groupsLoaded
+	);
 
 	// ============================================================================
 	// HANDLERS
@@ -241,6 +272,35 @@
 			void loadClassStudents(classId);
 		}
 	});
+
+	// Modification : les groupes enregistrés de la distribution, lus une fois
+	onMount(() => {
+		if (initialAssignment) void loadAssignmentGroups(initialAssignment.id);
+	});
+
+	async function loadAssignmentGroups(assignmentId: string): Promise<void> {
+		try {
+			const response = await fetch(`/api/worksheets/assignments/${assignmentId}/groups`);
+			const body = (await response.json().catch(() => ({}))) as {
+				groups?: GroupPayload[];
+				message?: string;
+			};
+			if (!response.ok) throw new Error(body.message ?? 'Groupes illisibles');
+			initialGroups = body.groups ?? [];
+			groups = draftsFromPayload(initialGroups);
+			groupsLoaded = true;
+		} catch (err) {
+			// Sans les groupes, enregistrer les effacerait : le formulaire reste bloqué
+			console.error('Groupes de la distribution illisibles :', err);
+			toaster.error('Impossible de lire les groupes de cette distribution');
+		}
+	}
+
+	/** Une autre classe : les groupes recopiés de l'ancienne n'ont plus de sens */
+	function changeEditClass(classId: string): void {
+		if (classId !== editClassId) groups = [];
+		editClassId = classId;
+	}
 
 	async function loadClassStudents(classId: string): Promise<void> {
 		try {
@@ -276,6 +336,8 @@
 		try {
 			if (isEditMode && assignment) {
 				await updateAssignment();
+				// Les groupes ensuite : une confirmation peut être demandée (élèves qui ont commencé)
+				if (!(await saveGroups(assignment.id, false))) return;
 				toaster.success('Assignation mise a jour');
 			} else {
 				const count = await createAssignment();
@@ -284,6 +346,49 @@
 			onSuccess?.();
 		} catch (err) {
 			console.error('Error saving assignment:', err);
+			toaster.error(err instanceof Error ? err.message : "Erreur lors de l'enregistrement");
+		} finally {
+			isSubmitting = false;
+		}
+	}
+
+	/**
+	 * Enregistre les groupes s'ils ont changé ; rend `false` si une confirmation est demandée (des
+	 * élèves qui ont commencé changent de fiche, Q4) : la fenêtre s'ouvre.
+	 */
+	async function saveGroups(assignmentId: string, confirm: boolean): Promise<boolean> {
+		if (!groupsChanged(initialGroups, activeGroups)) return true;
+		const response = await fetch(`/api/worksheets/assignments/${assignmentId}/groups`, {
+			method: 'PUT',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ groups: groupsPayload(activeGroups), confirm })
+		});
+		const data = (await response.json().catch(() => ({}))) as {
+			message?: string;
+			startedCount?: number;
+		};
+		if (response.status === 409 && typeof data.startedCount === 'number') {
+			confirmGroupsMessage = data.message ?? '';
+			confirmGroupsOpen = true;
+			return false;
+		}
+		if (!response.ok) {
+			throw new Error(data.message || "Erreur lors de l'enregistrement des groupes");
+		}
+		initialGroups = groupsPayload(activeGroups);
+		return true;
+	}
+
+	/** Confirmation donnée : les groupes s'enregistrent malgré les élèves qui ont commencé */
+	async function confirmGroups(): Promise<void> {
+		if (!assignment || isSubmitting) return;
+		isSubmitting = true;
+		try {
+			await saveGroups(assignment.id, true);
+			toaster.success('Assignation mise a jour');
+			onSuccess?.();
+		} catch (err) {
+			console.error('Error saving groups:', err);
 			toaster.error(err instanceof Error ? err.message : "Erreur lors de l'enregistrement");
 		} finally {
 			isSubmitting = false;
@@ -320,7 +425,9 @@
 			// Sans menu, le serveur prend la dernière version prête
 			...(versionItems.length > 0 && versionId ? { worksheet_version_id: versionId } : {}),
 			// Sans menu, le serveur prend la principale
-			...(trackItems.length > 0 && trackId ? { worksheet_track_id: trackId } : {})
+			...(trackItems.length > 0 && trackId ? { worksheet_track_id: trackId } : {}),
+			// Groupes : une seule classe (ADR 0054)
+			...(activeGroups.length > 0 ? { groups: groupsPayload(activeGroups) } : {})
 		};
 
 		const response = await fetch(`/api/worksheets/${worksheetId}/assignments`, {
@@ -421,7 +528,8 @@
 					{:else if isEditMode}
 						<MySelect
 							type="single"
-							bind:value={editClassId}
+							value={editClassId}
+							onValueChange={changeEditClass}
 							items={classItems}
 							placeholder="Choisissez un {lore.entities.class}"
 							triggerAriaLabel={lore.entities.class}
@@ -510,10 +618,29 @@
 					triggerAriaLabel="Niveau de guidage"
 				/>
 				<p class="text-xs text-muted-foreground">
-					Pour des groupes de niveau, choisis les élèves un par un ; le titre de l'affectation est
-					visible par ses élèves.
+					{groupClassId
+						? 'Réglage du reste de la classe si vous différenciez par groupes.'
+						: 'Le titre de l’affectation est visible par ses élèves.'}
 				</p>
 			</div>
+
+			<!-- Groupes (ADR 0054) : une seule classe -->
+			{#if groupClassId && groupsLoaded}
+				<AssignmentGroupsEditor
+					classId={groupClassId}
+					{tracks}
+					rest={restSetting}
+					bind:groups
+					disabled={isSubmitting}
+				/>
+				{#if groupsError}
+					<p class="text-sm text-destructive">{groupsError}</p>
+				{/if}
+			{:else if target === 'class' && targetClassIds.length > 1}
+				<p class="text-xs text-muted-foreground">
+					Pour différencier par groupes, ouvrez ensuite la distribution d’une classe.
+				</p>
+			{/if}
 
 			<!-- Optional title override -->
 			<div class="space-y-2">
@@ -635,6 +762,15 @@
 		</Button>
 	</div>
 </div>
+
+<ConfirmDialog
+	bind:open={confirmGroupsOpen}
+	title="Changer les groupes ?"
+	description={confirmGroupsMessage}
+	confirmLabel="Changer les groupes"
+	variant="default"
+	onConfirm={() => void confirmGroups()}
+/>
 
 <ConfirmDialog
 	bind:open={confirmVersionOpen}
