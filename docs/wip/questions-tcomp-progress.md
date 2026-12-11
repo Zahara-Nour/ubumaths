@@ -6,17 +6,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, lot 0a en PR._
+_Mis à jour le 2026-12-11, après #3855._
 
-- **État** : relevé, vérification, questions tranchées (§ 4, toutes les recommandations validées par David le
-  2026-12-11, F2 / F6 / P5 compris). Lot 0a (73 rattachements de modèles publiés, 44 points) : migration générée,
-  test d'intégration vert, PR en cours.
-- **Prochaine action** : après le merge de 0a, `db:migrate` (vérifier `migration list --linked` avant), relire en prod ;
-  puis lot 0b (à la main : déplacements de points S4 / I1, retags 81ff485d → 213 et 7a0b795c → 355, a6b6db45, dd0ee69a)
-  et lot 0c (contenu : variations corrigées, scission de 50feeefd), puis les modèles neufs (§ 5).
+- **État** : lot 0a mergé (#3855) et joué en prod (`db:migrate` du 2026-12-11) : **121 points sur 179** ont un modèle
+  publié (78 avant). Toutes les questions du § 4 sont tranchées.
+- **Prochaine action** : lot 0b, migration à la main (§ 7 de la démarche, gabarit
+  `20261130180239_questions_automatismes_lycee_calcul_niveaux_et_retags.sql`) : déplacer les points 221, 334-338 sur
+  « limites usuelles » (S4) et 354 sur « positivité et inégalités » (I1) ; retags 81ff485d 208 → 213 (S5) et
+  7a0b795c 269 → 355 (I3) ; a6b6db45 déplacé + tag 338 ; dd0ee69a tag 354 ; a9c71276 (T_SPE « Test de dépistage »,
+  lu : dans la borne) + T_COMP et tag 302. Puis lot 0c (contenu corrigé en place : S1, S2, S3, S6, F2, P1, écarts
+  d'affichage, scission de 50feeefd = F1), puis les modèles neufs (§ 5).
 - **En attente de David** : rien.
 - **Pièges en cours** : une variation ne se retire pas d'un modèle publié (refus du générateur) : on la corrige en place.
-- **Worktree / branche** : `../ubumaths-wt-questions-tcomp`, `feat/questions-tcomp-lot0a`.
+- **Worktree / branche** : aucun (celui du lot 0a retiré par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -137,4 +139,5 @@ Recommandation entre crochets. Le détail et les exemples sont dans le rapport d
 257, 258, 260, 261, 262, 263, 274, 275, 282, 283, 284, 286, 289, 292, 296, 303, 317, 318, 319, 320, 324, 325, 330,
 333, 339, 341, 348, 349, 352, 356, 358, 377, 379 (+ 302 au niveau, bonus 249 et 251).
 Réserves retenues (dans la borne) : eeb72d3a (261), 04e65a91 (296), 43f277b2 (203, exemple qui oscille, S1).
-Écarté : dc5ae580, 303aeac2 (réserves), 928de202 (F6), 85a3aec6 (F7).
+Mergé (#3855), `db:migrate` joué le 2026-12-11, relu en prod : 121 / 179 points couverts, 0 modèle T_COMP non
+publié, trigger `updated_at` à `O`. Écarté : dc5ae580, 303aeac2 (réserves), 928de202 (F6), 85a3aec6 (F7).
