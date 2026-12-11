@@ -23,10 +23,12 @@
 #
 # Commit de version (`chore(release): …` de `pnpm deploy:prod`, `CI_LINT_BASE` posé par
 # quality.yml) : ce qui a changé depuis la version en prod (`git diff <base> HEAD`),
-# mêmes règles qu'une PR. Chaque fichier a déjà été linté sur sa PR ; tout l'arbre avec
-# un cache venu d'une PR a pris plus de 45 min le 2026-12-11 (v0.145.0, mise en prod
-# abandonnée). La montée de `version` de package.json n'est pas un changement de
-# dépendance. Base illisible → tout l'arbre.
+# avec les importeurs `.svelte` comme sur une PR. Mais ni config, ni dépendance, ni
+# nombre de fichiers ne font relire tout l'arbre : la PR qui a changé la config ou les
+# dépendances l'a déjà relu entier (règle ci-dessous), chaque autre fichier a été linté
+# sur sa PR, et lint-nocturne.yml relit tout chaque nuit. Le 2026-12-11 (v0.145.0), une
+# config ESLint changée le midi avait invalidé le cache : tout l'arbre a dépassé 45 min
+# et fait abandonner la mise en prod. Base illisible → tout l'arbre.
 #
 # Écrit les fichiers sur la sortie standard, un par ligne (`.` = tout l'arbre, rien =
 # aucun fichier à relire) ; la raison sur l'erreur standard. Dans le doute : `.`.
@@ -59,26 +61,25 @@ changes="$(diff_pr --name-only --diff-filter=ACMR)" || tout "diff illisible"
 supprimes="$(diff_pr --name-status --diff-filter=DR)" || tout "diff illisible"
 supprimes="$(echo "$supprimes" | cut -f2)"
 
-# Commit de version : package.json dont seule la ligne `"version"` change n'est pas
-# un changement de dépendance.
-if [ "$base" != "HEAD^1" ] && echo "$changes" | grep -qx 'package.json'; then
-	reel="$(git diff -U0 "$base" HEAD -- package.json 2>/dev/null | grep -E '^[+-][^+-]' | grep -vE '^[+-][[:space:]]*"version":' || true)"
-	[ -n "$reel" ] || changes="$(echo "$changes" | grep -vx 'package.json' || true)"
-fi
+version=0
+[ "$base" = "HEAD^1" ] || version=1
 
-while IFS= read -r f; do
-	case "$f" in
-	eslint.config.* | eslint.fast.config.* | eslint-rules/* | package.json | pnpm-lock.yaml | \
-		pnpm-workspace.yaml | .gitignore | svelte.config.* | vite.config.* | tsconfig*.json | \
-		*.d.ts | .nvmrc)
-		tout "$f change le verdict de tous les fichiers"
-		;;
-	esac
-done <<<"$changes"$'\n'"$supprimes"
+# Sur une PR seulement (voir l'en-tête pour le commit de version).
+if [ "$version" = 0 ]; then
+	while IFS= read -r f; do
+		case "$f" in
+		eslint.config.* | eslint.fast.config.* | eslint-rules/* | package.json | pnpm-lock.yaml | \
+			pnpm-workspace.yaml | .gitignore | svelte.config.* | vite.config.* | tsconfig*.json | \
+			*.d.ts | .nvmrc)
+			tout "$f change le verdict de tous les fichiers"
+			;;
+		esac
+	done <<<"$changes"$'\n'"$supprimes"
+fi
 
 CODE='\.(ts|mts|cts|js|mjs|cjs|svelte)$'
 a_relire="$(echo "$changes" | grep -E "$CODE" || true)"
-[ "$(echo "$a_relire" | grep -c .)" -le 300 ] || tout "plus de 300 fichiers de code"
+[ "$version" = 1 ] || [ "$(echo "$a_relire" | grep -c .)" -le 300 ] || tout "plus de 300 fichiers de code"
 
 # Motifs d'import des modules TS/JS modifiés ou supprimés : `/logger.` et `/logger'`
 # couvrent `#lib/utils/logger.ts` comme `./logger` ; un `index` se cherche par son

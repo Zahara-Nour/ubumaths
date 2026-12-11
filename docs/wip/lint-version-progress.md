@@ -43,3 +43,10 @@ le lint de nuit le plus lent), l'arrêter, faire le point 1, puis relancer `depl
   → lenteur. `deploy:prod` abandonné à 45 min, prod en 0.144.0. Point 1 codé :
   `CI_LINT_BASE` (quality.yml, commit `chore(release): …`) → `ci-lint-fichiers.sh` compare à
   `origin/production`, mêmes règles qu'une PR, montée de `version` ignorée ; 3 tests (rouges puis verts).
+- 2026-12-11 — Vraie cause trouvée : `eslint.config.js` changé par #3860 (12 h 45) → cache ESLint
+  invalidé, et aucun lint de nuit encore passé avec la nouvelle config → tout l'arbre de zéro (530 s
+  en local, > 45 min en CI). La relance du Lint de la v0.145.0 tournait encore dans « Run ESLint »
+  (la capture de David montrait « Guard doc coverage » à 8 min : l'API donne 6 s pour cette étape).
+  Revue (`code-reviewer`) : le premier correctif retombait sur tout l'arbre dans ce cas précis →
+  au commit de version, ni config, ni dépendances, ni nombre de fichiers ne font relire tout
+  l'arbre (la PR qui les change a tout relu ; filet : lint de nuit). Filtre de package.json retiré.
