@@ -45,7 +45,8 @@ test('#1615 prof : créer une construction (brouillon), elle s’ouvre', async (
 	await page.goto('/constructions');
 	await page.waitForLoadState('networkidle');
 	await expect(page.getByRole('link', { name: 'Nouvelle construction' })).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Importer XML' })).toBeVisible();
+	// Plus d'import XML pour personne depuis le retrait du convertisseur (44299f8856)
+	await expect(page.getByRole('link', { name: 'Importer XML' })).toHaveCount(0);
 
 	await page.getByRole('link', { name: 'Nouvelle construction' }).click();
 	await expect(page).toHaveURL(/\/constructions\/new/);

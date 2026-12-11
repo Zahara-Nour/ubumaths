@@ -1687,6 +1687,9 @@ test('#2565 — clavier MathLive au téléphone, forme Saisie : toucher la case 
 		field.evaluate((el) => (el as HTMLElement & { value: string }).value);
 	for (let attempt = 1; attempt <= 3 && !(await typed()).includes('{7}'); attempt++) {
 		await field.tap();
+		// Frapper avant que le champ ait le focus (clavier pas encore rouvert) perd la frappe sous
+		// Chromium mobile (nuit du 2026-12-11, quatre fois sur quatre) : attendre le clavier d'abord.
+		await expect.poll(keyboardVisible).toBe(true);
 		await page.keyboard.type('7', { delay: 80 });
 	}
 	expect(await typed()).toContain('{7}');

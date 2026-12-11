@@ -84,9 +84,11 @@ export function isNavigationAbortNoise(error: string, projectName: string): bool
 	}
 	return (
 		projectName.includes('firefox') &&
-		/Channel "user-notifications" error|The connection to ws:\/\/(localhost|127\.0\.0\.1)[^ ]* was interrupted while the page was loading/.test(
+		(/Channel "user-notifications" error|The connection to ws:\/\/(localhost|127\.0\.0\.1)[^ ]* was interrupted while the page was loading/.test(
 			error
-		)
+		) ||
+			// Police dont le téléchargement est coupé par la navigation : 2152398850 = NS_BINDING_ABORTED
+			/downloadable font: download failed .*status=2152398850/.test(error))
 	);
 }
 
