@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3869 et son `db:migrate`._
+_Mis à jour le 2026-12-11, 41 modèles publiés, fichier des séries prêt._
 
-- **État** : 41 brouillons en prod, rangés et tagués (migration appliquée, vérifiée : 41/41 nœud + tag).
-- **Prochaine action** : relecture par David dans `/dev/modeles` (série de relecture, filtre titre ou point
-  1SPE-259…401) ; corrections éventuelles (`create-questions --mettre-a-jour`) ; publication (`publier-lot`, David) ;
-  puis le fichier des séries `scripts/series/chapitres/1_SPE-derivation.json` (nouveau worktree, autre PR).
-- **En attente de David** : relecture validée le 2026-12-11 ; `publier-lot --publier` (simulation : 41 passent).
-- **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre « La dérivation ».
-- **Worktree / branche** : aucun (retiré après #3869).
+- **État** : 41 modèles publiés par David. Fichier `scripts/series/chapitres/1_SPE-derivation.json` (34 séries,
+  302 questions) généré par `docs/wip/questions/series-1spe-derivation-fichier.py` ; simulation prod : 34 prêtes,
+  0 refus ; essai local fait.
+- **Prochaine action** : merge de la PR du fichier, puis versement du journal (archive) : chantier fini.
+- **En attente de David** : lier un chapitre de classe au modèle « La dérivation » quand il le voudra (les séries s'y diffuseront).
+- **Pièges en cours** : aucun chapitre de classe lié au modèle « La dérivation » : les séries ne seront publiées
+  dans aucune classe tant qu'un chapitre n'y est pas lié.
+- **Worktree / branche** : `../ubumaths-wt-series-1spe-derivation`, `feat/series-1spe-derivation-fichier`.
 
 ## Chapitre (prod, lecture seule, 2026-12-11)
 
@@ -258,3 +259,23 @@ ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès 
 - `db:migrate` lancé par David (2026-12-11), avec les deux autres migrations en attente (#3866, #3867). Vérifié en
   prod : 3 migrations appliquées, 41 modèles en brouillon, 41 rangés, 41 tagués.
 - Relecture validée par David (2026-12-11). `publier-lot` en simulation : 41 brouillons passent le contrôle.
+
+## Fichier des séries (2026-12-11)
+
+- Publication des 41 par David (`publier-lot --publier`) : 41/41 publiés.
+- Générateur `docs/wip/questions/series-1spe-derivation-fichier.py` (composition validée ; ids des publiés tirés de
+  l'export prod, des neufs de leurs fichiers ; nœuds relevés en prod) → 34 séries : le Bilan de la partie 1 coupé
+  en **Bilan 1** (taux, nombre dérivé, dérivabilité : 20 q.) et **Bilan 2** (tangente, approximation : 15 q.) ;
+  Bilan 2 : 23 q. ; Bilan 3 : 26 q. Modèles neufs : `quantity` = 2 (1 pour une carte ou un modèle à une variation).
+- Notion = plus petit nœud commun : « Nombre dérivé · Cours » → Dérivation (B3 est rangé sous tangente) ;
+  « Inégalités… » → Dérivation ; « Second degré… » → Second degré ; Bilan de la partie 3 → aucune (Second degré
+  et Dérivation n'ont que la branche en commun). Le P1 du journal comptait 17 neufs évaluables : il y en a 16.
+- Simulation prod : 34 prêtes, 0 refus, 0 chapitre lié. Essai local (copie sans les 2 modèles Python absents en
+  local, 46 brouillons locaux publiés, modèle d'essai « La dérivation (essai) » `d5acf5d8` lié à 1SPE 1) :
+  34 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu (`pnpm voir --ordi --chrome`, prof) : 3 parties,
+  groupes, bilans en fin de partie, tableau du bloc, 0 erreur de console.
+- **Commande pour David** :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/series/chapitres/1_SPE-derivation.json --publier`
+- 2026-12-11 : David a lancé `creer-series-chapitre --publier` ; ids et `base` écrits dans le fichier de la branche
+  (dépôt principal propre). Vérifié en prod : 34 séries, 34 rattachements actifs au modèle `ce84363c`, 0 publication
+  (0 chapitre lié), 0 série sans partie, 1 sans notion (Bilan de la partie 3, voulu).
