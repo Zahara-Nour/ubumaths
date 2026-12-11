@@ -346,7 +346,9 @@ _Vérifié le 2026-12-08._
   des icônes seules, nom et description en infobulle, `IconActionButton` : Enregistrer comme série
   (prof), Export PDF, Partager — fenêtre avec `SeriesLinkShare` —, Vider, et Commencer en couleur
   d'accent) ; lignes toutes à 0 → Enregistrer, Export, Partager et Commencer indisponibles, la raison
-  en infobulle. `MySeriesPreview`
+  en infobulle. Pour le prof (pas l'admin), « Commencer » propose aussi la carte « Grand Prix », qui
+  lance une course depuis le panier sans l'enregistrer (indisponible pour un panier de cartes de
+  cours seulement ; chantier `grand-prix-panier`, [grand-prix.md](grand-prix.md)). `MySeriesPreview`
   (aperçu : « 3 questions · environ 2 min 30 », chaque modèle avec ses répétitions « ×4 » et une
   croix qui le retire, « Ouvrir ma série » vers la page détaillée ; aucun réglage ; série vide → « Ta
   série est vide : ajoute des questions avec « Ajouter ». ») ; nombre et durée totale par
@@ -450,7 +452,7 @@ _Vérifié le 2026-12-08._
   « Lancer » ouvre la fenêtre de choix de forme du panier (`TestModeDialog`) et lance la série dans
   le même onglet avec `?depuis=series` (retour « Retour à mes séries », `practiceReturn`) ; pour le
   prof seulement (pas l'admin), une sixième carte « Grand Prix » ouvre `GrandPrixLaunchDialog` (ses
-  classes actives, lues au chargement de la page : [grand-prix.md](grand-prix.md)) ;
+  classes actives, lues au chargement de la page par `loadGrandPrixClasses` : [grand-prix.md](grand-prix.md)) ;
   « Créer un contrôle » ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
   (`aria-label` + infobulle) ; Partager ouvre une fenêtre avec `SeriesLinkShare` (forme du lien,
   « Copier le lien », QR code). Le nombre de contrôles n'apparaît que s'il y en a, en lien vers
