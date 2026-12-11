@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-11, après l'ADR 0054._
 
 - **État** : décisions toutes tranchées (Q1 à Q7, voie B) et consignées : ADR 0054, terme « Groupe » de CONTEXT.md. Rien de codé.
-- **Prochaine action** : validation de la phase 0 (§ 6) par David, puis worktree et PR 1.
-- **En attente de David** : validation de la phase 0 (§ 6, corrigée : aucun groupe par défaut), Q8 à Q11, question d'accès.
+- **Prochaine action** : PR 1 (une distribution = une classe ou des élèves choisis ; formulaire = une distribution par classe cochée), worktree `ubumaths-wt-groupes-eleves`.
+- **En attente de David** : rien (phase 0 validée).
 - **Pièges en cours** : nom de groupe jamais visible d'un élève ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct par ses routes ; ligne « Distribuer » de CONTEXT.md à réécrire avec l'ADR 0053 (`mon-travail`).
 - **Worktree / branche** : aucun.
 
@@ -119,3 +119,5 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 2. **PR 2** : groupes de la classe (tables, RLS, carte « Groupes »).
 3. **PR 3** : groupes dans la distribution (recopie, réglage par groupe, déplacement), lecture de l'élève par groupe (base + routes), ancien élève.
 4. **PR 4** : « Progression », aperçu, impression et corrigé par groupe.
+
+**Phase 0 validée par David (2026-12-11)** : tout le § 6 corrigé (aucun groupe par défaut), Q8 à Q11 oui, question d'accès : personne ne lit rien de nouveau (un élève ne lit aucune ligne de groupe). Découpage en 4 PR validé.
