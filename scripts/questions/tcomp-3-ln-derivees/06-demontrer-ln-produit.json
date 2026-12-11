@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TCOMP-240"
+	},
+	"title": "Démontrer ln(ab) = ln a + ln b",
+	"description": "Démonstration à trous : e^(ln a + ln b) = ab (case), propriété de exp utilisée (choix), conclusion (choix) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soient $a$ et $b$ deux réels strictement positifs. On démontre que $\\ln(ab)=\\ln a+\\ln b$.\n\nComplète.\n\n$e^{\\ln a+\\ln b}=e^{\\ln a}\\times e^{\\ln b}=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "ab",
+					"expectedErrors": [
+						{
+							"answer": "a+b",
+							"message": "$e^{\\ln a}=a$ et $e^{\\ln b}=b$ : on multiplie, on n'additionne pas.",
+							"label": "Somme a + b"
+						},
+						{
+							"answer": "\\ln a\\times\\ln b",
+							"message": "L'exponentielle et le logarithme se compensent : $e^{\\ln a}=a$.",
+							"label": "ln a × ln b"
+						},
+						{
+							"answer": "e^{a+b}",
+							"message": "On calcule $e^{\\ln a}\\times e^{\\ln b}$ : chaque facteur se simplifie, $e^{\\ln a}=a$.",
+							"label": "e^(a+b)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $a>0$, $e^{\\ln a}=a$ ; de même $e^{\\ln b}=b$.",
+					"Donc $e^{\\ln a+\\ln b}=\\textcolor{{{color:primary.0}}}{ab}$."
+				]
+			},
+			"hint": "Que vaut $e^{\\ln a}$ ?"
+		},
+		{
+			"statement": "Soient $a$ et $b$ deux réels strictement positifs. On démontre que $\\ln(ab)=\\ln a+\\ln b$.\n\nPour écrire $e^{\\ln a+\\ln b}=e^{\\ln a}\\times e^{\\ln b}$, on utilise :\n\n```choix\n- $e^{x+y}=e^{x}\\times e^{y}$ pour tous réels $x$ et $y$\n- $e^{xy}=e^{x}\\times e^{y}$ pour tous réels $x$ et $y$\n- $e^{x+y}=e^{x}+e^{y}$ pour tous réels $x$ et $y$\n- $\\ln(x+y)=\\ln x+\\ln y$ pour tous réels $x>0$ et $y>0$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La propriété de l'exponentielle : l'exponentielle d'une somme est le produit des exponentielles.",
+					"Avec $x=\\ln a$ et $y=\\ln b$ : $\\textcolor{{{color:primary.0}}}{e^{x+y}=e^{x}\\times e^{y}}$."
+				]
+			},
+			"hint": "L'exposant est une somme ; le résultat est un produit."
+		},
+		{
+			"statement": "Soient $a$ et $b$ deux réels strictement positifs. On démontre que $\\ln(ab)=\\ln a+\\ln b$.\n\nOn a $e^{\\ln a+\\ln b}=ab$, et aussi $e^{\\ln(ab)}=ab$. Pourquoi peut-on conclure que $\\ln a+\\ln b=\\ln(ab)$ ?\n\n```choix\n- Car la fonction exponentielle est strictement croissante : deux réels qui ont la même exponentielle sont égaux.\n- Car $ab>0$.\n- Car la fonction exponentielle est sa propre dérivée.\n- Car $e^{\\ln a}=a$ pour tout réel $a>0$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les réels $\\ln a+\\ln b$ et $\\ln(ab)$ ont la même exponentielle, $ab$.",
+					"La fonction exponentielle est strictement croissante : deux réels différents ont des exponentielles différentes. Donc $\\textcolor{{{color:primary.0}}}{\\ln a+\\ln b=\\ln(ab)}$."
+				]
+			},
+			"hint": "Si $e^{X}=e^{Y}$, que peut-on dire de $X$ et $Y$ ?"
+		},
+		{
+			"statement": "Soient $a$ et $b$ deux réels strictement positifs. On démontre que $\\ln(ab)=\\ln a+\\ln b$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit $e^{\\ln a+\\ln b}=e^{\\ln a}\\times e^{\\ln b}$.\n- Comme $e^{\\ln a}=a$ et $e^{\\ln b}=b$, on obtient $e^{\\ln a+\\ln b}=ab$.\n- Or $e^{\\ln(ab)}=ab$ : les deux réels ont la même exponentielle.\n- La fonction exponentielle étant strictement croissante, $\\ln a+\\ln b=\\ln(ab)$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On calcule l'exponentielle de $\\ln a+\\ln b$, puis on la compare à celle de $\\ln(ab)$.",
+					"Conclusion : $\\textcolor{{{color:primary.0}}}{\\ln(ab)=\\ln a+\\ln b}$."
+				]
+			},
+			"hint": "La démonstration commence par l'exponentielle de $\\ln a+\\ln b$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ab",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["ab"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ba",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["ba"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a + b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["a+b"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$e^{\\ln a}=a$ et $e^{\\ln b}=b$ : on multiplie, on n'additionne pas."
+			}
+		},
+		{
+			"description": "Choix : e^(x+y)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : e^(xy)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : croissance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : ab > 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TCOMP-346"
+	},
+	"title": "Démontrer ln(1/a) = −ln a",
+	"description": "Démonstration à trous : ln(1/a) + ln a = ln 1 (case), ln 1 = 0 (case), conclusion (choix) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $a$ un réel strictement positif. On démontre que $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, en utilisant $\\ln(xy)=\\ln x+\\ln y$ pour tous réels $x>0$ et $y>0$.\n\nComplète.\n\n$\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=\\ln\\left(?\\right)$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{a}+a",
+							"message": "La propriété transforme un produit en somme : $\\ln x+\\ln y=\\ln(xy)$, avec le produit $\\dfrac{1}{a}\\times a$.",
+							"label": "Somme au lieu du produit"
+						},
+						{
+							"answer": "0",
+							"message": "$\\dfrac{1}{a}\\times a=1$, pas $0$ (et $\\ln 0$ n'existe pas).",
+							"label": "Produit 0"
+						},
+						{
+							"answer": "a",
+							"message": "On multiplie $\\dfrac{1}{a}$ par $a$ : le résultat ne dépend plus de $a$.",
+							"label": "Produit a"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $x=\\dfrac{1}{a}$ et $y=a$ : $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=\\ln\\left(\\dfrac{1}{a}\\times a\\right)$.",
+					"Or $\\dfrac{1}{a}\\times a=1$ : $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=\\ln\\left(\\textcolor{{{color:primary.0}}}{1}\\right)$."
+				]
+			},
+			"hint": "Une somme de logarithmes est le logarithme d'un produit : lequel ?"
+		},
+		{
+			"statement": "Soit $a$ un réel strictement positif. On démontre que $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, en utilisant $\\ln(xy)=\\ln x+\\ln y$ pour tous réels $x>0$ et $y>0$.\n\nOn a $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=\\ln 1$. Complète.\n\n$\\ln 1=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "$\\mathrm{e}^{0}=1$, donc $\\ln 1=0$ (c'est $\\ln e$ qui vaut $1$).",
+							"label": "ln 1 = 1"
+						},
+						{
+							"answer": "e",
+							"message": "$\\ln e=1$ ; ici on cherche $\\ln 1$, le réel dont l'exponentielle vaut $1$.",
+							"label": "ln 1 = e"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln 1$ est le réel dont l'exponentielle vaut $1$.",
+					"Comme $e^{0}=1$, $\\ln 1=\\textcolor{{{color:primary.0}}}{0}$."
+				]
+			},
+			"hint": "Quel réel a pour exponentielle $1$ ?"
+		},
+		{
+			"statement": "Soit $a$ un réel strictement positif. On démontre que $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, en utilisant $\\ln(xy)=\\ln x+\\ln y$ pour tous réels $x>0$ et $y>0$.\n\nOn a $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=0$. Donc :\n\n```choix\n- $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$\n- $\\ln\\left(\\dfrac{1}{a}\\right)=\\dfrac{1}{\\ln a}$\n- $\\ln\\left(\\dfrac{1}{a}\\right)=\\ln a$\n- $\\ln\\left(\\dfrac{1}{a}\\right)=\\ln(-a)$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retranche $\\ln a$ aux deux membres de $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=0$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a}$."
+				]
+			},
+			"hint": "Isole $\\ln\\left(\\dfrac{1}{a}\\right)$ dans l'égalité."
+		},
+		{
+			"statement": "Soit $a$ un réel strictement positif. On démontre que $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, en utilisant $\\ln(xy)=\\ln x+\\ln y$ pour tous réels $x>0$ et $y>0$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=\\ln\\left(\\dfrac{1}{a}\\times a\\right)$.\n- Comme $\\dfrac{1}{a}\\times a=1$, on obtient $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=\\ln 1$.\n- Or $\\ln 1=0$, donc $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a=0$.\n- On en déduit $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On applique $\\ln(xy)=\\ln x+\\ln y$ avec $x=\\dfrac{1}{a}$ et $y=a$, puis on utilise $\\ln 1=0$.",
+					"Conclusion : $\\textcolor{{{color:primary.0}}}{\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a}$."
+				]
+			},
+			"hint": "La démonstration commence par la somme $\\ln\\left(\\dfrac{1}{a}\\right)+\\ln a$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ln 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{a}+a"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété transforme un produit en somme : $\\ln x+\\ln y=\\ln(xy)$, avec le produit $\\dfrac{1}{a}\\times a$."
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{a}\\times a=1$, pas $0$ (et $\\ln 0$ n'existe pas)."
+			}
+		},
+		{
+			"description": "ln 1 = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{0}=1$, donc $\\ln 1=0$ (c'est $\\ln e$ qui vaut $1$)."
+			}
+		},
+		{
+			"description": "Choix : −ln a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1/ln a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
