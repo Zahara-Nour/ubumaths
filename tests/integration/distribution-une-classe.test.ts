@@ -25,7 +25,8 @@ const CODE_UNIQUE = '23505';
 async function nouvelleDistribution(worksheetId: string, profId: string): Promise<string> {
 	const { data, error } = await service
 		.from('worksheet_assignments')
-		.insert({ worksheet_id: worksheetId, status: 'active', created_by: profId })
+		// Version et déclinaison : posées par la base (fiche à une version, déclinaison principale)
+		.insert({ worksheet_id: worksheetId, status: 'active', created_by: profId } as never)
 		.select('id')
 		.single();
 	if (error || !data) throw new Error(`distribution : ${error?.message}`);

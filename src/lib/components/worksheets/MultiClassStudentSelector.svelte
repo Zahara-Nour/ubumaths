@@ -72,13 +72,16 @@
 		selectedStudentIds: string[];
 		allTeacherClasses: ClassOption[];
 		disabled?: boolean;
+		/** Classes visées dépliées au chargement (repliées quand on les montre toutes) */
+		openClasses?: boolean;
 	}
 
 	let {
 		classIds,
 		selectedStudentIds = $bindable([]),
 		allTeacherClasses,
-		disabled = false
+		disabled = false,
+		openClasses = true
 	}: Props = $props();
 
 	// ============================================================================
@@ -204,7 +207,7 @@
 						id: cls.id,
 						name: cls.name,
 						students,
-						isOpen: selectedClassIdSet.has(cls.id)
+						isOpen: openClasses && selectedClassIdSet.has(cls.id)
 					};
 
 					if (selectedClassIdSet.has(cls.id)) {
