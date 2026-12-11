@@ -445,3 +445,5 @@ PR des fichiers mergée (#3879). Brouillons créés en prod par David le 2026-12
 `20261211223749_questions_tcomp_4_fonctions_rangement_tags.sql` et sa fixture : aucun refus ;
 `migrations-rangement-tags` vert (434), **rouge sans la migration** (4 tests du lot). Question d'accès : celle de la
 phase 0 (aucun accès gagné ni perdu).
+
+`security-auditor` : aucun finding.
