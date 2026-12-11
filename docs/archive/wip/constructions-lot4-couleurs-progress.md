@@ -1,23 +1,19 @@
 ---
 title: Colorier les pages du lot 4 de /constructions avec zone — journal
 date: 2026-12-11
-status: livré en prod, avis de David attendu sur un écart
+status: clos (2026-12-11)
 ---
 
 # Colorier les pages du lot 4 de `/constructions` (`zone`)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3876 et le `db:migrate`._
+_Mis à jour le 2026-12-11, chantier CLOS._
 
-- **État** : LIVRÉ. #3876 mergée, `zone` en prod (v0.147.0), `db:migrate` lancé par David le
-  2026-12-11 ; md5 des 5 scripts en prod = source (lecture seule). Les 5 pages finissent coloriées.
-- **Prochaine action** : selon la réponse de David sur l'écart 1 (§ 4) : rien (clore et archiver
-  le journal) ou une retouche « vraiment d'un coup » (une zone par rosace, ou moteur).
-- **En attente de David** : avis sur « zones d'un coup » (§ 4, écart 1).
-- **Pièges en cours** : ne jamais `db:migrate` avant le deploy (pages publiées) ; commande
-  `retouches-lot4`, pas `retouches`.
-- **Worktree / branche** : aucun (travail suivant depuis le dépôt principal).
+- **État** : CLOS. Livré en prod (#3876, `db:migrate` du 2026-12-11, md5 en prod = source).
+  Écart 1 tranché par David (« tes recos », 2026-12-11) : on garde les zones une par une, rapides.
+- Le durable est dans `docs/systeme/geometrie/constructions.md` (zones du lot 4, commande
+  `retouches-lot4`) et `docs/systeme/base-de-donnees.md` (migration `20261211154811`).
 
 ## 1. Contexte
 
@@ -69,3 +65,9 @@ prod (mémoire « retouche d'un modèle publié avec un outil neuf »). Donc :
   (octet pour octet). Garde vérifiée en prod (lecture seule, 2026-12-11) : md5 des 5 `dsl_script`
   = md5 des scripts « d'avant » de la migration, donc les 5 `update` toucheront leurs lignes.
   À refaire juste avant `db:migrate` (un prof peut avoir retouché une page entre-temps).
+
+## 5. Clôture (2026-12-11)
+
+Écart 1 tranché : zones une par une à 100 ms, gardé (0,6 s à l'œil = d'un coup ; une zone par
+rosace qui repasse par le centre = rendu fragile et script illisible ; un geste « grouper des
+zones » au moteur seulement si d'autres pages en ont besoin, les 5 pages suivraient par retouche).

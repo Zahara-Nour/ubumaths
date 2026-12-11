@@ -478,7 +478,7 @@ F1 (symétrique sur quadrillage, fond quadrillé). Rosaces, trilobe, Reuleaux, o
 du lot 4 finissent **coloriés** (outil n° 120, `zone(…)`, `dsl-builtins.md` § 3 : chaque zone
 apparaît d'un coup, en un pas sans instrument, sous les traits) : une dernière étape « On colorie … »,
 après tous les gestes au compas, couleur par défaut, `@vitesse(5)` pour que les zones se suivent vite
-(100 ms chacune) ; pétales et lobes seulement (trous de l'entrelacs et triangle du trilobe blancs).
+(100 ms chacune ; le moteur n'a pas de geste qui groupe des zones en un pas, à ajouter seulement si d'autres pages en ont besoin) ; pétales et lobes seulement (trous de l'entrelacs et triangle du trilobe blancs).
 Test : `classiques-lot4-zones.test.ts`. Le retrait du
 convertisseur XML InstrumenPoche (`/constructions/conversion`, `converter.ts`) est fait le
 2026-12-10 : toutes les pages sont écrites de zéro, il ne servait plus.
