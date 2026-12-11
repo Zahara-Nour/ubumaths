@@ -1,24 +1,23 @@
 ---
 title: Colorier les pages du lot 4 de /constructions avec zone — journal
 date: 2026-12-11
-status: phase 0 validée, rien de codé
+status: PR de contenu, db:migrate après deploy:prod
 ---
 
 # Colorier les pages du lot 4 de `/constructions` (`zone`)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, à l'ouverture._
+_Mis à jour le 2026-12-11, PR de contenu prête (avant merge)._
 
-- **État** : chantier ouvert ; phase 0 validée (§ 2) ; rien de codé.
-- **Prochaine action** : agent `geometry-expert` : ajouter les `zone(…)` aux 5 scripts de
-  `src/lib/constructions-library/classiques-lot4.ts`, migration de retouche
-  (`tsx scripts/constructions-bibliotheque/migration-contenu.ts retouches <fichier.sql>`), tests,
-  vérification à l'écran sur `/constructions`, PR, merge **sans `db:migrate`**.
-- **En attente de David** : après le merge, son `pnpm deploy:prod` (livre `zone`, #3868) ; ensuite
-  seulement `db:migrate` (§ 3).
-- **Pièges en cours** : `droite` est un mot réservé du DSL (nommer les arcs autrement) ; ordre de
-  livraison (§ 3).
+- **État** : 5 scripts coloriés (`classiques-lot4.ts`), migration
+  `20261211154811_constructions_bibliotheque_retouches_lot4.sql` (5 `update` gardés), jouée en LOCAL
+  seulement ; rendu vu à l'écran (§ 4). PR à merger **sans `db:migrate`**.
+- **Prochaine action** : après le merge, attendre le `pnpm deploy:prod` de David, puis § 3, étape 3.
+- **En attente de David** : son `pnpm deploy:prod` (livre `zone`, #3868, et ces scripts) ; avis sur
+  « zones d'un coup » (§ 4, écart 1).
+- **Pièges en cours** : `droite` mot réservé du DSL ; ordre de livraison (§ 3) ; la commande de
+  retouche du lot 4 est `retouches-lot4` (pas `retouches`, câblée sur le lot 1).
 - **Worktree / branche** : `../ubumaths-wt-constructions-lot4-couleurs` · `feat/constructions-lot4-couleurs`.
 
 ## 1. Contexte
@@ -51,3 +50,19 @@ prod (mémoire « retouche d'un modèle publié avec un outil neuf »). Donc :
 3. vérifier que `origin/production` contient `zone` (`git grep handleZone origin/production`), puis
    `migration list --linked` (notre migration seule en attente), puis `db:migrate`, puis md5 des
    5 scripts en prod égal à la source (lecture seule).
+
+## 4. Réalisation (2026-12-11)
+
+- Une étape « N. On colorie … » à la fin de chaque page, sans `remplissage=` : rosace 6 zones,
+  ogive 1, trilobe 3 (chaque lobe = disque moins sa part dans le triangle, le triangle reste
+  blanc), Reuleaux 1, entrelacs 24 (4 rosaces × 6 pétales, trous blancs).
+- Script de migration : nouvelle commande `retouches-lot4` (suffixe `_retouches_lot4.sql`),
+  en-tête de retouche paramétré (`RetouchContext`), `lot4AsArrived` pour que l'arrivée du lot 4 se
+  régénère à l'identique.
+- Tests : `classiques-lot4-zones.test.ts` (rouge avant, vert après : nombre et aire des zones, aucun
+  arc après la 1re zone, une seule étape « On colorie », pas de `remplissage=`) ; 444 tests verts.
+- Écran : les 5 pages jouées jusqu'au bout (Chromium, serveur du worktree, base locale à jour) :
+  coloriées comme décidé, aucune erreur de console.
+- **Écart 1 (à dire à David)** : le moteur fait un pas par `zone(…)` ; « d'un coup » est approché
+  par `@vitesse(5)`, 100 ms par zone (0,6 s rosace, 2,4 s entrelacs). Un vrai « d'un coup »
+  demanderait une zone par rosace passant plusieurs fois par le centre, ou une évolution du moteur.
