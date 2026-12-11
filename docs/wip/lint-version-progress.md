@@ -2,7 +2,7 @@
 
 _Mis à jour le 2026-12-11, ouverture du chantier (analyse, rien de codé)._
 
-- **État** : analyse faite, propositions posées à David · **Prochaine action** : point 1 (le commit de version ne lint que ce qui a changé depuis `production`) si la relance du Lint de la v0.145.0 dépasse 5 min ; sinon attendre la réponse de David sur 1, 2, 3 · **En attente de David** : « je fais 1 et 2, et 3 aussi ? » ; autoriser l'annulation du run bloqué 48790850163 · **Pièges en cours** : `deploy:prod` v0.145.0 en cours (Lint de la version bloqué ou lent, > 34 min ; abandon seul à 45 min, prod restée en 0.144.0) ; aucun commit sur `main` pendant le déploiement · **Worktree / branche** : `../ubumaths-wt-lint-version` / `fix/lint-version`
+- **État** : point 1 codé (script + workflow + tests verts), PR à ouvrir · **Prochaine action** : PR, CI verte, merge, puis `pnpm deploy:prod` (la v0.145.0 existe ; son commit de version a déjà tourné avec l'ancien Lint : redemander à David s'il faut une 0.145.1 pour profiter du correctif) · **En attente de David** : points 2 et 3 (non tranchés) · **Pièges en cours** : `deploy:prod` v0.145.0 abandonné à 45 min, prod en 0.144.0 · **Worktree / branche** : `../ubumaths-wt-lint-version` / `fix/lint-version`
 
 ---
 
@@ -34,3 +34,12 @@ référence 1 min 30 (`scripts/durees/reference.json`). Ce jour-là, tous les jo
 
 Plan de secours proposé : annuler le run bloqué, relancer le Lint seul ; s'il dépasse 5 min (plus que
 le lint de nuit le plus lent), l'arrêter, faire le point 1, puis relancer `deploy:prod`.
+
+## Journal
+
+- 2026-12-11 — Run de la v0.145.0 annulé (autorisé par David) : le journal de l'étape ESLint
+  n'écrivait rien pendant 37 min (ESLint ne parle qu'à la fin : blocage ou lenteur, impossible à
+  dire). Lint relancé seul : toujours en cours après 7 min 30, plus que le lint de nuit le plus lent
+  → lenteur. `deploy:prod` abandonné à 45 min, prod en 0.144.0. Point 1 codé :
+  `CI_LINT_BASE` (quality.yml, commit `chore(release): …`) → `ci-lint-fichiers.sh` compare à
+  `origin/production`, mêmes règles qu'une PR, montée de `version` ignorée ; 3 tests (rouges puis verts).

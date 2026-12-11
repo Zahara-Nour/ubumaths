@@ -18,8 +18,15 @@
 # tsconfig, types globaux `.d.ts`, version de Node ; hors PR ; diff illisible ; plus
 # de 300 fichiers de code changés.
 #
-# Seulement sur `pull_request` : le checkout est alors le commit de merge, dont le
-# premier parent est la base ; `git diff HEAD^1 HEAD` = ce que la PR change.
+# Sur `pull_request` : le checkout est alors le commit de merge, dont le premier parent
+# est la base ; `git diff HEAD^1 HEAD` = ce que la PR change.
+#
+# Commit de version (`chore(release): …` de `pnpm deploy:prod`, `CI_LINT_BASE` posé par
+# quality.yml) : ce qui a changé depuis la version en prod (`git diff <base> HEAD`),
+# mêmes règles qu'une PR. Chaque fichier a déjà été linté sur sa PR ; tout l'arbre avec
+# un cache venu d'une PR a pris plus de 45 min le 2026-12-11 (v0.145.0, mise en prod
+# abandonnée). La montée de `version` de package.json n'est pas un changement de
+# dépendance. Base illisible → tout l'arbre.
 #
 # Écrit les fichiers sur la sortie standard, un par ligne (`.` = tout l'arbre, rien =
 # aucun fichier à relire) ; la raison sur l'erreur standard. Dans le doute : `.`.
@@ -32,17 +39,32 @@ tout() {
 	exit 0
 }
 
+# Base du diff : le premier parent du commit de merge (PR) ou la version en prod.
+base="HEAD^1"
+
 # quotepath=off : un chemin accentué sort tel quel, pas en octal entre guillemets.
 diff_pr() {
-	git -c core.quotepath=off diff "$@" HEAD^1 HEAD 2>/dev/null
+	git -c core.quotepath=off diff "$@" "$base" HEAD 2>/dev/null
 }
 
-[ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] || tout "pas une PR"
-git rev-parse -q --verify HEAD^2 >/dev/null || tout "pas un commit de merge"
+if [ "${GITHUB_EVENT_NAME:-}" = "push" ] && [ -n "${CI_LINT_BASE:-}" ]; then
+	base="$CI_LINT_BASE"
+	git rev-parse -q --verify "$base^{commit}" >/dev/null || tout "version en prod illisible"
+else
+	[ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] || tout "pas une PR"
+	git rev-parse -q --verify HEAD^2 >/dev/null || tout "pas un commit de merge"
+fi
 changes="$(diff_pr --name-only --diff-filter=ACMR)" || tout "diff illisible"
 # Supprimés, et ancien nom des renommés (2e colonne de --name-status).
 supprimes="$(diff_pr --name-status --diff-filter=DR)" || tout "diff illisible"
 supprimes="$(echo "$supprimes" | cut -f2)"
+
+# Commit de version : package.json dont seule la ligne `"version"` change n'est pas
+# un changement de dépendance.
+if [ "$base" != "HEAD^1" ] && echo "$changes" | grep -qx 'package.json'; then
+	reel="$(git diff -U0 "$base" HEAD -- package.json 2>/dev/null | grep -E '^[+-][^+-]' | grep -vE '^[+-][[:space:]]*"version":' || true)"
+	[ -n "$reel" ] || changes="$(echo "$changes" | grep -vx 'package.json' || true)"
+fi
 
 while IFS= read -r f; do
 	case "$f" in

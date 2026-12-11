@@ -234,10 +234,15 @@ jobs:
       # l'arbre prenait 19 à 24 min par PR. Tout l'arbre quand la PR touche la config
       # ESLint, les dépendances, les ignores, un tsconfig, un .d.ts… ; le filet est
       # lint-nocturne.yml.
+      # Commit de version (`chore(release): …` de `pnpm deploy:prod`) : seulement ce
+      # qui a changé depuis la version en prod (`origin/production`, présente grâce au
+      # checkout complet) ; tout l'arbre avec un cache de PR a dépassé 45 min le
+      # 2026-12-11 et fait abandonner la mise en prod.
       - name: Run ESLint
         if: needs.version.outputs.contenu != 'true'
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CI_LINT_BASE: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): ') && 'origin/production' || '' }}
         run: |
           bash scripts/ci-lint-fichiers.sh > "$RUNNER_TEMP/eslint-fichiers.txt"
           if [ ! -s "$RUNNER_TEMP/eslint-fichiers.txt" ]; then

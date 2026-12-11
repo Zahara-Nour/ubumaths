@@ -160,6 +160,39 @@ describe('ci-lint-fichiers', () => {
 		}
 	});
 
+	it('commit de version : ce qui a changé depuis la version en prod, montée de version ignorée', () => {
+		ecrire('package.json', '{\n  "name": "x",\n  "version": "1.0.0"\n}\n');
+		git('commit', '-q', '-m', 'package');
+		git('branch', 'production');
+		pr(['src/a.ts', 'src/lib/types/carte.ts']);
+		ecrire('package.json', '{\n  "name": "x",\n  "version": "1.1.0"\n}\n');
+		git('commit', '-q', '-m', 'chore(release): 1.1.0');
+		const version = { GITHUB_EVENT_NAME: 'push', CI_LINT_BASE: 'production' };
+		expect(liste(version).sort()).toEqual([
+			'src/a.ts',
+			'src/autre-chose-sur-main.ts',
+			'src/lib/Carte.svelte',
+			'src/lib/Voisin.svelte',
+			'src/lib/types/carte.ts'
+		]);
+	});
+
+	it('commit de version : dépendance changée depuis la version en prod → tout l’arbre', () => {
+		ecrire('package.json', '{\n  "name": "x",\n  "version": "1.0.0"\n}\n');
+		git('commit', '-q', '-m', 'package');
+		git('branch', 'production');
+		ecrire(
+			'package.json',
+			'{\n  "name": "x",\n  "version": "1.1.0",\n  "dependencies": { "y": "1" }\n}\n'
+		);
+		git('commit', '-q', '-m', 'chore(release): 1.1.0');
+		expect(liste({ GITHUB_EVENT_NAME: 'push', CI_LINT_BASE: 'production' })).toEqual(['.']);
+	});
+
+	it('commit de version : version en prod illisible → tout l’arbre', () => {
+		expect(liste({ GITHUB_EVENT_NAME: 'push', CI_LINT_BASE: 'pas-une-branche' })).toEqual(['.']);
+	});
+
 	it('hors PR (push, nuit) ou sans commit de merge : tout l’arbre', () => {
 		pr(['src/a.ts']);
 		expect(liste({ GITHUB_EVENT_NAME: 'push' })).toEqual(['.']);
