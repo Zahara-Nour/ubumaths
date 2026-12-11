@@ -8,7 +8,7 @@ _Mis à jour le 2026-12-11, après #3869 et son `db:migrate`._
 - **Prochaine action** : relecture par David dans `/dev/modeles` (série de relecture, filtre titre ou point
   1SPE-259…401) ; corrections éventuelles (`create-questions --mettre-a-jour`) ; publication (`publier-lot`, David) ;
   puis le fichier des séries `scripts/series/chapitres/1_SPE-derivation.json` (nouveau worktree, autre PR).
-- **En attente de David** : la relecture des 41 modèles (page à cocher : https://claude.ai/artifact/SMHB5dKVvbdiVA4JoqrySC).
+- **En attente de David** : relecture validée le 2026-12-11 ; `publier-lot --publier` (simulation : 41 passent).
 - **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre « La dérivation ».
 - **Worktree / branche** : aucun (retiré après #3869).
 
@@ -257,3 +257,4 @@ ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès 
   `db:migrate`.
 - `db:migrate` lancé par David (2026-12-11), avec les deux autres migrations en attente (#3866, #3867). Vérifié en
   prod : 3 migrations appliquées, 41 modèles en brouillon, 41 rangés, 41 tagués.
+- Relecture validée par David (2026-12-11). `publier-lot` en simulation : 41 brouillons passent le contrôle.
