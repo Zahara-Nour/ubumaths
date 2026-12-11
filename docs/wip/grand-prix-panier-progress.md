@@ -2,7 +2,7 @@
 
 _Mis à jour le 2026-12-11, ouverture du chantier._
 
-- **État** : phase 0 écrite, en attente de validation · **Prochaine action** : tests rouges (validation, route, fenêtre) · **En attente de David** : validation de la phase 0 ci-dessous · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-grand-prix-panier` / `feat/grand-prix-panier`
+- **État** : code et tests écrits, verts ; revues à passer · **Prochaine action** : `code-reviewer` + `security-auditor`, rendu à l'écran, PR · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-grand-prix-panier` / `feat/grand-prix-panier`
 
 ---
 
@@ -18,7 +18,7 @@ contrôlée par `seriesItemsSchema` (`src/lib/validation/series.ts`). Le serveur
 réutilise ce contrôle ; les modèles restent lus avec les droits du prof (`loadTemplates`, client de
 la session). `grand_prix_races.series_id` accepte déjà le vide : aucune migration.
 
-## Phase 0 — comportements (à valider)
+## Phase 0 — comportements (validée par David le 2026-12-11, sans nom de course à taper)
 
 ### Nominal
 
@@ -53,3 +53,11 @@ la session). `grand_prix_races.series_id` accepte déjà le vide : aucune migrat
 
 `code-reviewer` + `security-auditor` (route API qui écrit dans les données d'élèves).
 ADR 0051 complétée : le Grand Prix part d'une série enregistrée **ou** du panier.
+
+## Journal
+
+- 2026-12-11 — Tests rouges vérifiés (validation : 1 rouge ; intégration : 2 rouges, 500 au lieu de
+  409), puis verts : schéma `seriesId` XOR `items`, `launchComposition` dans `race.ts`, classes
+  du prof partagées (`launch-classes.ts`), carte et fenêtre dans le panier
+  (`panier-grand-prix.svelte.test.ts`, 4 tests). Point 5 : panier vide ou tout à 0 → « Commencer »
+  déjà indisponible ; que des cartes de cours → carte « Grand Prix » indisponible avec sa raison.

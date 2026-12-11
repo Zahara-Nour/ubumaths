@@ -37,6 +37,34 @@ describe('Grand Prix : entrées des routes', () => {
 		).toBe(false);
 	});
 
+	it('lancer depuis le panier : la composition tient lieu de série', () => {
+		const items = [{ templateId: UUID, quantity: 3, delay: 20 }];
+		const options = { classId: UUID, format: 'teams', teamCount: 2, length: 'short' };
+		expect(launchRaceSchema.safeParse({ ...options, items }).success).toBe(true);
+		// Ni les deux, ni aucun
+		expect(launchRaceSchema.safeParse({ ...options, items, seriesId: UUID }).success).toBe(false);
+		expect(launchRaceSchema.safeParse(options).success).toBe(false);
+		// Bornes du panier : 1 à 50 modèles, répétitions 1 à 99, 500 questions, UUID
+		expect(launchRaceSchema.safeParse({ ...options, items: [] }).success).toBe(false);
+		const trop = Array.from({ length: 51 }, () => ({ templateId: UUID, quantity: 1, delay: 20 }));
+		expect(launchRaceSchema.safeParse({ ...options, items: trop }).success).toBe(false);
+		for (const quantity of [0, 100, 1.5]) {
+			const r = launchRaceSchema.safeParse({
+				...options,
+				items: [{ templateId: UUID, quantity, delay: 20 }]
+			});
+			expect(r.success, String(quantity)).toBe(false);
+		}
+		const longue = Array.from({ length: 6 }, () => ({ templateId: UUID, quantity: 99, delay: 20 }));
+		expect(launchRaceSchema.safeParse({ ...options, items: longue }).success).toBe(false);
+		expect(
+			launchRaceSchema.safeParse({
+				...options,
+				items: [{ templateId: 'x', quantity: 1, delay: 20 }]
+			}).success
+		).toBe(false);
+	});
+
 	it('rejoindre : code mis en majuscules, espaces retirés ; signes ambigus refusés', () => {
 		expect(joinRaceSchema.parse({ code: ' k7 rx ' })).toEqual({ code: 'K7RX' });
 		for (const code of ['K0RX', 'KIRX', 'K7R', 'K7RXX', '']) {

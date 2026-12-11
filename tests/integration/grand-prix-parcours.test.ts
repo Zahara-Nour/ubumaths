@@ -253,6 +253,54 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 		).toBe(404);
 	});
 
+	it('lancer depuis le panier : sans série liée, nommée « Ma série »', async () => {
+		const classePanier = (await TestData.class().withName('Classe Grand Prix panier').create()).id;
+		const lance = await launchRace(actors(prof), {
+			items: [{ templateId: FILL_ID, quantity: 3, delay: 20 }],
+			classId: classePanier,
+			format: 'solo',
+			teamCount: 2,
+			length: 'short'
+		});
+		expect(lance.existing).toBe(false);
+		const { data: race } = await service
+			.from('grand_prix_races')
+			.select('series_id, title, question_count, team_count')
+			.eq('id', lance.raceId)
+			.single();
+		expect(race).toMatchObject({ series_id: null, title: 'Ma série', team_count: 8 });
+		expect(race?.question_count).toBeGreaterThanOrEqual(MIN_RACE_QUESTIONS);
+		// Aucune série créée pour le prof
+		const { count } = await service
+			.from('series')
+			.select('*', { count: 'exact', head: true })
+			.eq('created_by', prof.id);
+		expect(count).toBe(1);
+		await service.from('grand_prix_races').delete().eq('id', lance.raceId);
+	});
+
+	it('lancer depuis le panier : modèle illisible ignoré, plus rien → 409, rien de créé', async () => {
+		const classeVide = (await TestData.class().withName('Classe Grand Prix inconnu').create()).id;
+		expect(
+			(
+				await erreur(
+					launchRace(actors(prof), {
+						items: [{ templateId: '00000000-0000-4000-8000-0000000000f9', quantity: 3, delay: 20 }],
+						classId: classeVide,
+						format: 'teams',
+						teamCount: 2,
+						length: 'short'
+					})
+				)
+			).status
+		).toBe(409);
+		const { count } = await service
+			.from('grand_prix_races')
+			.select('*', { count: 'exact', head: true })
+			.eq('class_id', classeVide);
+		expect(count).toBe(0);
+	});
+
 	it('rejoindre : membres seulement, annonce sans identifiant', async () => {
 		const ja = await joinRace(actors(a), code);
 		const jb = await joinRace(actors(b), code);

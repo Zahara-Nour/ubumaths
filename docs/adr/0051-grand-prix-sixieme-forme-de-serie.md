@@ -73,3 +73,12 @@ Règles communes aux deux formes, tranchées en phase 0 de la PR 2 :
   avant d'écrire du SQL.
 - L'école reste la frontière sociale (ADR 0002) : une course ne réunit que des élèves du prof,
   lancée par lui.
+
+## Complément du 2026-12-11 — lancer depuis le panier
+
+David a choisi de lancer aussi un Grand Prix depuis le panier (« Ma série »), **sans enregistrer la
+série** (chantier `grand-prix-panier`). La route de lancement reçoit soit une série enregistrée,
+soit la composition du panier, jamais les deux ; le panier est borné comme une série enregistrée
+(`savedSeriesItemsSchema`) et ses modèles sont relus sous les droits du prof, comme ceux d'une
+série. La course n'a alors pas de série liée et s'appelle « Ma série ». Le Grand Prix reste une
+forme de série : le panier est une série non enregistrée, comme pour les autres formes.
