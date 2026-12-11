@@ -1,24 +1,24 @@
 ---
 title: Colorier les pages du lot 4 de /constructions avec zone — journal
 date: 2026-12-11
-status: PR de contenu, db:migrate après deploy:prod
+status: mergé (#3876), db:migrate après deploy:prod
 ---
 
 # Colorier les pages du lot 4 de `/constructions` (`zone`)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, PR de contenu prête (avant merge)._
+_Mis à jour le 2026-12-11, après #3876 (mergée, sans `db:migrate`)._
 
-- **État** : 5 scripts coloriés (`classiques-lot4.ts`), migration
-  `20261211154811_constructions_bibliotheque_retouches_lot4.sql` (5 `update` gardés), jouée en LOCAL
-  seulement ; rendu vu à l'écran (§ 4). PR à merger **sans `db:migrate`**.
-- **Prochaine action** : après le merge, attendre le `pnpm deploy:prod` de David, puis § 3, étape 3.
-- **En attente de David** : son `pnpm deploy:prod` (livre `zone`, #3868, et ces scripts) ; avis sur
-  « zones d'un coup » (§ 4, écart 1).
-- **Pièges en cours** : `droite` mot réservé du DSL ; ordre de livraison (§ 3) ; la commande de
-  retouche du lot 4 est `retouches-lot4` (pas `retouches`, câblée sur le lot 1).
-- **Worktree / branche** : `../ubumaths-wt-constructions-lot4-couleurs` · `feat/constructions-lot4-couleurs`.
+- **État** : scripts coloriés et migration `20261211154811` sur `main` ; migration jouée en LOCAL
+  seulement, PAS en prod. Worktree retiré.
+- **Prochaine action** : après le `deploy:prod` de David, § 3 étape 3 : `git grep handleZone
+origin/production`, revérifier les md5 des 5 scripts en prod (§ 4), `migration list --linked`
+  (celle-ci seule en attente), `db:migrate`, puis md5 en prod = source.
+- **En attente de David** : son `pnpm deploy:prod` ; avis sur « zones d'un coup » (§ 4, écart 1).
+- **Pièges en cours** : ne jamais `db:migrate` avant le deploy (pages publiées) ; commande
+  `retouches-lot4`, pas `retouches`.
+- **Worktree / branche** : aucun (travail suivant depuis le dépôt principal).
 
 ## 1. Contexte
 
