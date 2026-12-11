@@ -1,3 +1,7 @@
+---
+verifie: 2026-12-08
+---
+
 # Alertes du Mac mini : que faire
 
 Guide pratique des notifications « Mac mini » reçues sur l'iPhone (ntfy). Le fonctionnement
@@ -20,7 +24,7 @@ Il ne touche à rien. Il dit presque toujours qui est le coupable.
 | Notification                                                               | Ce que ça veut dire                                                                        | Quoi faire                                                                                                                                                |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **RAS : surveillance active · …** (chaque matin)                           | Tout va bien, la surveillance tourne.                                                      | Rien. Pas de RAS un matin = surveillance arrêtée → `pnpm surveillance:installer`.                                                                         |
-| **… · N worktrees en danger** (dans le RAS)                                | Des worktrees gardent du travail jamais commité ou jamais poussé, intouché depuis 7 jours. | `pnpm surveillance:worktrees` pour les noms, puis reprendre ou clore ces chantiers.                                                                       |
+| **… · N worktrees en danger** (dans le RAS ; « 1 worktree » au singulier)  | Des worktrees gardent du travail jamais commité ou jamais poussé, intouché depuis 7 jours. | `pnpm surveillance:worktrees` pour les noms, puis reprendre ou clore ces chantiers.                                                                       |
 | **Serveur de dev :PORT arrêté (dépôt principal…)**                         | Un `pnpm dev` tournait dans le dépôt principal (interdit) : déjà arrêté.                   | Rien. Le relancer dans un worktree s'il servait.                                                                                                          |
 | **Serveur de dev :PORT : N Mo, N h.**                                      | Serveur de dev trop gros (> 1,5 Go) ou trop vieux (> 6 h).                                 | S'il ne sert plus : `pnpm menage`. Sinon, ignorer.                                                                                                        |
 | **Orphelins de test fermés : …**                                           | Tests ou navigateurs Playwright abandonnés : déjà fermés.                                  | Rien.                                                                                                                                                     |
@@ -83,3 +87,5 @@ se ferment à la main.
 
 Ils sont en tête de `scripts/surveillance-machine.sh` et de `scripts/machine-commun.sh`. Une alerte
 qui sonne à tort : le dire à une session, on ajuste le seuil.
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).

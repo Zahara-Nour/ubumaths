@@ -1,6 +1,6 @@
 /**
  * La fonction de répartition dessinée à côté de la loi (chantier lois-post-bac,
- * PR L1f-a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 6b et § 6e) :
+ * PR L1f-a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6b et § 6e) :
  * `répartition: oui` avec `diagramme: oui` → la courbe de F (lois à densité)
  * ou l'escalier (lois discrètes), sur le même axe horizontal que la loi ; le
  * quantile qui ouvre `probabilités:` se lit aussi sur F (de p sur l'axe
@@ -171,7 +171,7 @@ describe('refus', () => {
 
 	it('loi donnée par un tableau : pas de dessin, donc pas de F', () => {
 		expect(refusal('X = 1 ; 2 ; 3\nP = 0,2 ; 0,5 ; 0,3\nrépartition: oui')).toBe(
-			'Ligne 3 : répartition : seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν)) ou la loi d’une somme'
+			'Ligne 3 : répartition : seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b)) ou la loi d’une somme'
 		);
 	});
 });

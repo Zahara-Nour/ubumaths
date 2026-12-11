@@ -65,10 +65,12 @@ export const COPIE: readonly string[] = [
 	'chapter_exercises',
 	'chapter_checklist_items',
 	'coursework_categories',
-	// Python, géométrie, tableaux, devinettes
+	// Python, Blocs, géométrie, tableaux, devinettes
 	'python_exercises',
 	'python_notebooks',
 	'python_files',
+	'blockly_exercises',
+	'blockly_exercise_solutions',
 	'constructions',
 	'construction_demo_scripts',
 	'geometry_figures',
@@ -121,6 +123,9 @@ export const INVENTE: readonly string[] = [
 	// Comptes
 	'profiles',
 	'class_members',
+	// Groupes de la classe (ADR 0054) : noms et membres, jamais copiés
+	'class_groups',
+	'class_group_members',
 	// Fiches et exercices assignés
 	'worksheet_assignments',
 	'worksheet_assignment_classes',
@@ -187,6 +192,9 @@ export const INVENTE: readonly string[] = [
 	'python_file_assignments',
 	'python_notebook_assignments',
 	'python_notebook_checkpoint_runs',
+	// Exercices Blocs donnés, et les essais des élèves (blockly-playground, étape 3)
+	'blockly_exercise_assignments',
+	'blockly_exercise_attempts',
 	// Échanges et modération
 	'conversations',
 	'conversation_participants',
@@ -219,9 +227,9 @@ export const INVENTE: readonly string[] = [
 	'pending_students',
 	// Cahier de texte : jamais copié (2026-10-10), inventé (2026-11-21)
 	'class_journal_entries',
-	'journal_entry_activities',
 	'journal_entry_homework',
 	'journal_entry_points',
+	'journal_homework_completions',
 	// Liens de partage : de faux liens pour ouvrir les pages publiques
 	'class_course_share_tokens',
 	'class_journal_share_tokens',
@@ -258,6 +266,11 @@ export const JAMAIS: readonly string[] = [
 	'minesweeper_multiplayer_queue',
 	'minesweeper_multiplayer_matches',
 	'minesweeper_multiplayer_game_state',
+	// Grand Prix : courses éphémères, effacées quelques heures après la fin (ADR 0052)
+	'grand_prix_races',
+	'grand_prix_teams',
+	'grand_prix_riders',
+	'grand_prix_questions',
 	'srs_anti_fraud_flags',
 	'short_links',
 	// Clôtures d'année : la ligne garde les identifiants des inscriptions d'élèves, sans clé

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PrimedLabel from '#lib/components/geometry/PrimedLabel.svelte';
 	import '#lib/utils/mathlive-styles.ts';
 	import { escapeHtml } from '#lib/utils/html-escape.ts';
 	import ElementPopover from './ElementPopover.svelte';
@@ -1373,7 +1374,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1428,7 +1429,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1474,7 +1475,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1539,7 +1540,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1704,7 +1705,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1758,7 +1759,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1809,7 +1810,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -1946,7 +1947,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -2000,7 +2001,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{:else}
 								<text
@@ -2009,7 +2010,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -2049,7 +2050,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -2086,7 +2087,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -2112,7 +2113,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -2316,7 +2317,8 @@
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
 								paint-order="stroke"
-								onpointerdown={(e) => onLabelPointerDown(e, el.id)}>{el.label}</text
+								onpointerdown={(e) => onLabelPointerDown(e, el.id)}
+								><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}

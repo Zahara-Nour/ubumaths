@@ -19,7 +19,15 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { Editor } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import { findSuggestionMatch } from '@tiptap/suggestion';
-import { ResourceLink, toSuggestionItem, createDebouncedSearch } from '../resource-link-extension';
+import {
+	ResourceLink,
+	toSuggestionItem,
+	createDebouncedSearch,
+	typeChoiceItems,
+	suggestionItemsBeforeTyping,
+	resourceItemsForQuery
+} from '../resource-link-extension';
+import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
 import { createSuggestionRenderer } from '../suggestion-renderer';
 import { parseResourceQuery } from '#lib/resources/prefixes.ts';
 
@@ -153,6 +161,82 @@ describe('construction du lien', () => {
 		// Dans la liste en revanche, la fiche est déjà sur la deuxième ligne.
 		expect(item.label).toBe('Exercice 3');
 		expect(item.description).toBe('Exercice de fiche · Fiche : Dérivées');
+	});
+});
+
+describe('libellé des séries', () => {
+	it('une série s’appelle « Série »', () => {
+		const item = toSuggestionItem({
+			kind: 'series',
+			id: '550e8400-e29b-41d4-a716-446655440000',
+			title: 'Dérivées usuelles',
+			subtitle: null
+		});
+		expect(item.id).toBe('[[series:550e8400-e29b-41d4-a716-446655440000|Dérivées usuelles]]');
+		expect(item.description).toBe('Série');
+	});
+});
+
+describe('libellé des contrôles', () => {
+	it('un contrôle s’appelle « Contrôle », pas « Série de questions »', () => {
+		// Le type `assessment` désigne les contrôles (série assignée et notée) ;
+		// « Série de questions » faisait croire qu'on citait une série.
+		const item = toSuggestionItem({
+			kind: 'assessment',
+			id: '550e8400-e29b-41d4-a716-446655440000',
+			title: 'Bac blanc',
+			subtitle: null
+		});
+		expect(item.description).toBe('Contrôle');
+	});
+});
+
+// ============================================================================
+// LA LISTE DES TYPES, AVANT TOUTE FRAPPE
+// ============================================================================
+
+/**
+ * Aujourd'hui, `[[` seul n'affiche qu'une ligne d'aide : les préfixes ne se
+ * découvrent qu'en lisant la doc. La liste cliquable des types les montre, et
+ * un clic écrit le préfixe à la place du prof.
+ */
+describe('liste des types', () => {
+	it('`[[` seul propose les types, chacun écrivant son préfixe', () => {
+		const items = typeChoiceItems('');
+		const labels = items.map((item) => item.label);
+
+		expect(labels).toEqual(
+			expect.arrayContaining(['Fiche', 'Exercice', 'Contrôle', 'Chapitre', 'Document'])
+		);
+		const fiche = items.find((item) => item.label === 'Fiche');
+		expect(fiche?.id).toBe('[[fiche:');
+		expect(items.find((item) => item.label === 'Contrôle')?.id).toBe('[[controle:');
+		expect(items.find((item) => item.label === 'Série')?.id).toBe('[[serie:');
+		// Tous sous un même titre, pour ne pas se confondre avec des ressources.
+		expect(new Set(items.map((item) => item.group))).toEqual(new Set(['Types']));
+	});
+
+	it('chaque type montre son préfixe, pour qu’on l’apprenne en cliquant', () => {
+		expect(typeChoiceItems('').find((item) => item.label === 'Fiche')?.description).toBe('fiche:');
+	});
+
+	it('les premières lettres filtrent la liste, accents ignorés', () => {
+		expect(typeChoiceItems('fi').map((item) => item.label)).toEqual(['Fiche']);
+		expect(typeChoiceItems('se').map((item) => item.label)).toEqual(['Série']);
+		expect(typeChoiceItems('co').map((item) => item.label)).toEqual(['Contrôle', 'Construction']);
+		expect(typeChoiceItems('CONT').map((item) => item.label)).toEqual(['Contrôle']);
+	});
+
+	it('aucun type ne correspond : liste vide, pas d’erreur', () => {
+		expect(typeChoiceItems('zz')).toEqual([]);
+	});
+
+	it('après un clic sur un type, la recherche reste ouverte sur ce type', () => {
+		// Le préfixe inséré ne ferme pas le lien : TipTap voit toujours `[[fiche:`
+		// et la popup continue, restreinte aux fiches.
+		const match = matchAfterTyping('Voir [[fiche:');
+		expect(match?.query).toBe('fiche:');
+		expect(parseResourceQuery(match?.query ?? '').kind).toBe('worksheet');
 	});
 });
 
@@ -431,6 +515,19 @@ describe('résolution du numéro d’exercice', () => {
 		});
 	});
 
+	it('`serie:` cherche les séries, plus les contrôles', () => {
+		// Décision du 2026-12-08 : les séries entrent dans le catalogue ; le mot
+		// « série » désigne enfin une série.
+		expect(parseResourceQuery('serie:derivees').kind).toBe('series');
+		expect(parseResourceQuery('Série:derivees').kind).toBe('series');
+	});
+
+	it('`controle:` cherche les contrôles', () => {
+		expect(parseResourceQuery('controle:bac').kind).toBe('assessment');
+		// Majuscules et accent tolérés : c'est le mot que le prof a en tête.
+		expect(parseResourceQuery('Contrôle:bac').kind).toBe('assessment');
+	});
+
 	it('sans numéro, la référence reste celle de la fiche', () => {
 		const item = toSuggestionItem({
 			kind: 'worksheet',
@@ -440,5 +537,180 @@ describe('résolution du numéro d’exercice', () => {
 		});
 
 		expect(item.id).toBe(`[[worksheet:${WORKSHEET_ID}|Dérivées]]`);
+	});
+});
+
+// ============================================================================
+// SUGGESTIONS AVANT TOUTE FRAPPE
+// ============================================================================
+
+/**
+ * Phase 0 validée (David, 2026-12-08) : après `[[`, sous la liste des types,
+ * le contenu des chapitres cités dans la séance, puis les ressources citées
+ * dans les dernières séances. Tant qu'aucun chapitre n'est cité, on propose
+ * les chapitres de la classe : c'est par lui que la séance commence.
+ */
+describe('suggestions avant toute frappe', () => {
+	const CH_DERIVEES = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+	const CH_SUITES = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+	const FICHE = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+	const EXO = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+	const EXO_SUITES = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+
+	const suggestions: ResourceSuggestions = {
+		chapters: [
+			{
+				chapterId: CH_DERIVEES,
+				title: 'Dérivées',
+				items: [
+					{ kind: 'worksheet', id: FICHE, title: 'Fiche dérivées', subtitle: null },
+					{ kind: 'exercise', id: EXO, title: 'Tangente', subtitle: null }
+				]
+			},
+			{
+				chapterId: CH_SUITES,
+				title: 'Suites',
+				items: [{ kind: 'exercise', id: EXO_SUITES, title: 'Suite géométrique', subtitle: null }]
+			}
+		],
+		recent: [
+			{ kind: 'exercise', id: EXO, label: 'Tangente', selection: null },
+			{ kind: 'worksheet', id: FICHE, label: 'Fiche dérivées — exercice 3', selection: '3' }
+		]
+	};
+
+	const CITE_DERIVEES = `Chapitre [[chapter:${CH_DERIVEES}|Dérivées]].`;
+
+	it('sans chapitre cité, propose les chapitres de la classe, puis les récents', () => {
+		const items = suggestionItemsBeforeTyping(suggestions, 'Séance du jour', null, '');
+
+		expect(items.filter((i) => i.group === 'Chapitres de la classe').map((i) => i.id)).toEqual([
+			`[[chapter:${CH_DERIVEES}|Dérivées]]`,
+			`[[chapter:${CH_SUITES}|Suites]]`
+		]);
+		expect(items.at(-1)?.group).toBe('Cités récemment');
+	});
+
+	it('un chapitre cité : son contenu, sous son titre, et pas celui des autres', () => {
+		const items = suggestionItemsBeforeTyping(suggestions, CITE_DERIVEES, null, '');
+		const duChapitre = items.filter((i) => i.group === 'Chapitre : Dérivées');
+
+		expect(duChapitre.map((i) => i.label)).toEqual(['Fiche dérivées', 'Tangente']);
+		expect(duChapitre[0].id).toBe(`[[worksheet:${FICHE}|Fiche dérivées]]`);
+		expect(items.some((i) => i.label === 'Suite géométrique')).toBe(false);
+		expect(items.some((i) => i.group === 'Chapitres de la classe')).toBe(false);
+	});
+
+	it('les récents gardent la sélection d’exercices et ne répètent pas le chapitre', () => {
+		const items = suggestionItemsBeforeTyping(suggestions, CITE_DERIVEES, null, '');
+		const recents = items.filter((i) => i.group === 'Cités récemment');
+
+		// « Tangente » est déjà proposée sous son chapitre ; la fiche avec
+		// sélection est une autre référence, elle reste.
+		expect(recents.map((i) => i.id)).toEqual([
+			`[[worksheet:${FICHE}#3|Fiche dérivées — exercice 3]]`
+		]);
+	});
+
+	it('un préfixe ne garde que son type', () => {
+		const items = suggestionItemsBeforeTyping(suggestions, CITE_DERIVEES, 'exercise', '');
+		expect(items.map((i) => i.label)).toEqual(['Tangente']);
+	});
+
+	it('`[[chapitre:` liste les chapitres de la classe, même si l’un est cité', () => {
+		const items = suggestionItemsBeforeTyping(suggestions, CITE_DERIVEES, 'chapter', '');
+		expect(items.map((i) => i.label)).toEqual(['Dérivées', 'Suites']);
+	});
+
+	it('les lettres tapées après un préfixe filtrent, accents ignorés', () => {
+		const items = suggestionItemsBeforeTyping(suggestions, '', 'chapter', 'd');
+		expect(items.map((i) => i.label)).toEqual(['Dérivées']);
+	});
+
+	it('sans suggestions chargées (autre éditeur que la séance) : rien', () => {
+		expect(suggestionItemsBeforeTyping(null, CITE_DERIVEES, null, '')).toEqual([]);
+	});
+});
+
+// ============================================================================
+// LE CHEMIN RÉEL DE LA POPUP
+// ============================================================================
+
+/**
+ * Revue du 2026-12-08 : les tests appelaient `typeChoiceItems` directement, et
+ * le chemin réel (seuil de recherche à 2 lettres) ne proposait plus les types dès
+ * `[[co`. Ces tests passent par `resourceItemsForQuery`, celui de l'extension.
+ */
+describe('requête tapée après `[[`', () => {
+	const CH = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+	const FICHE = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+	const suggestions: ResourceSuggestions = {
+		chapters: [
+			{
+				chapterId: CH,
+				title: 'Dérivées',
+				items: [{ kind: 'worksheet', id: FICHE, title: 'Fiche dérivées', subtitle: null }]
+			}
+		],
+		recent: []
+	};
+
+	function context(editorText = '') {
+		const search = vi.fn(async () => ({
+			entries: [
+				{
+					item: { id: '[[exercise:x|Comparer]]', label: 'Comparer', group: 'Exercice' },
+					row: { kind: 'exercise', id: 'x', title: 'Comparer', subtitle: null }
+				}
+			],
+			failed: false
+		}));
+		return {
+			search,
+			ctx: {
+				search,
+				maxSuggestions: 8,
+				minQueryLength: 2,
+				grades: null,
+				suggestions,
+				editorText
+			}
+		};
+	}
+
+	it('`[[co` : les types qui commencent par « co », puis les résultats', async () => {
+		const { ctx, search } = context();
+		const { items } = await resourceItemsForQuery('co', ctx);
+
+		expect(items.map((i) => i.label)).toEqual(['Contrôle', 'Construction', 'Comparer']);
+		expect(search).toHaveBeenCalledOnce();
+	});
+
+	it('avec un préfixe, aucun type ne s’intercale', async () => {
+		const { ctx } = context();
+		const { items } = await resourceItemsForQuery('exo:co', ctx);
+		expect(items.map((i) => i.label)).toEqual(['Comparer']);
+	});
+
+	it('`[[` seul : types puis suggestions, sans requête', async () => {
+		const { ctx, search } = context();
+		const { items } = await resourceItemsForQuery('', ctx);
+
+		expect(items[0].group).toBe('Types');
+		expect(items.at(-1)?.group).toBe('Chapitres de la classe');
+		expect(search).not.toHaveBeenCalled();
+	});
+
+	it('le chapitre cité dans le CONTEXTE (la séance) vaut pour un travail à faire', async () => {
+		// L'éditeur d'un travail est vide ; la page lui passe le texte de la séance.
+		const { ctx } = context(`\n[[chapter:${CH}|Dérivées]]`);
+		const { items } = await resourceItemsForQuery('fiche:', ctx);
+		expect(items.map((i) => i.label)).toEqual(['Fiche dérivées']);
+	});
+
+	it('un chapitre cité deux fois ne double pas ses suggestions', async () => {
+		const { ctx } = context(`[[chapter:${CH}|Dérivées]] et [[chapter:${CH}#2|Dérivées]]`);
+		const { items } = await resourceItemsForQuery('fiche:', ctx);
+		expect(items).toHaveLength(1);
 	});
 });

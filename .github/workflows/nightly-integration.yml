@@ -83,9 +83,11 @@ on:
       - 'src/lib/mathAST/**'
       - 'src/lib/mathoux/**'
       - 'src/lib/descente/**'
+      - 'src/lib/grand-prix/**'
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
       - 'src/lib/resources/**'
+      - 'src/lib/journal/**'
       - 'src/lib/server/**'
       # Versions d'exercices (versions-exercices-lectures.test.ts) : import, slug, tuteur
       - 'src/lib/exercises/markdown-frontmatter.ts'
@@ -99,6 +101,11 @@ on:
       - 'src/lib/geometry-core/**'
       # Rapporteur posé imprimé (protractor-typst.ts) : rayon de référence du dessin
       - 'src/lib/constructions-v2/constants.ts'
+      # Constructions classiques insérées par migration (constructions-bibliotheque-classiques.test.ts)
+      - 'src/lib/constructions-library/classiques.ts'
+      - 'src/lib/constructions-library/classiques-lot2.ts'
+      - 'src/lib/constructions-library/classiques-lot3.ts'
+      - 'src/lib/constructions-library/classiques-lot4.ts'
       # Bloc ```courbe : suites (parseur)
       - 'src/lib/grapheur/sequence.ts'
       # Bloc ```qr : adresse (parseur) et matrice (générateur Typst)
@@ -109,6 +116,9 @@ on:
       - 'src/lib/shared/blockly/calcul/**'
       - 'src/lib/shared/blockly/lecture.ts'
       - 'src/lib/shared/blockly/nombres.ts'
+      - 'src/lib/shared/blockly/exercices/**'
+      - 'src/lib/shared/blockly/programme/**'
+      - 'src/routes/api/blockly-exercises/**'
       - 'src/lib/seo/site.ts'
       - 'src/lib/utils/**'
       # src/lib : fichiers atteints ponctuellement
@@ -186,6 +196,7 @@ on:
       - 'src/routes/*/automaths/test/*page.server.ts'
       - 'src/routes/api/questions/templates/all/*server.ts'
       - 'src/routes/*/dashboard/student/*layout.server.ts'
+      - 'src/routes/*/dashboard/student/cahier-texte/*/*page.server.ts'
       - 'src/routes/api/evaluations/assignments/*/start/*server.ts'
       - 'src/routes/api/worksheets/templates/*/*server.ts'
       - 'src/routes/api/worksheets/*/sections/*/*server.ts'
@@ -205,6 +216,7 @@ on:
       - 'src/routes/api/tests/save/*server.ts'
       - 'src/routes/api/student/buddy/*server.ts'
       - 'src/routes/api/student/buddy/change/*server.ts'
+      - 'src/routes/api/student/buddy/choice-reminder/*server.ts'
       - 'src/routes/api/student/buddy/presence/*server.ts'
       - 'src/routes/api/student/reports/*server.ts'
       - 'src/routes/api/student/worksheets/*server.ts'
@@ -219,9 +231,9 @@ on:
       - 'src/routes/api/worksheets/*/exercises/*/version/*server.ts'
       - 'src/routes/api/tutor/conversations/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/students/*server.ts'
-      - 'src/routes/api/teacher/curriculum/activities/*server.ts'
-      - 'src/routes/api/teacher/curriculum/activities/*/*server.ts'
+      - 'src/routes/api/worksheets/*/assignments/*/students/*server.ts'
       - 'src/routes/api/teacher/curriculum/coverage/*server.ts'
+      - 'src/routes/api/teacher/curriculum/coverage/*/*server.ts'
       - 'src/routes/api/teacher/curriculum/exercise-tags/*server.ts'
       - 'src/routes/api/teacher/curriculum/points/*/*server.ts'
       - 'src/routes/api/teacher/curriculum/template-tags/*server.ts'

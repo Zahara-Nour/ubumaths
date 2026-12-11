@@ -103,6 +103,10 @@ function classifyTemplate(
 export interface MarkdownImportOptions {
 	/** Generic function configuration for math parsing (e.g., for C', P' notation) */
 	genericFunctions?: GenericFunctionConfig;
+	/** Encadrés d'activité du cahier (`> [!cours]`…) : lus seulement dans le cahier. */
+	activityCallouts?: boolean;
+	/** Pastilles de points `[[point:…]]` : lues seulement dans le cahier (sinon texte). */
+	curriculumPoints?: boolean;
 }
 
 /**
@@ -145,7 +149,10 @@ export function markdownToTipTap(markdown: string, options?: MarkdownImportOptio
 
 	try {
 		// Parse markdown to AST using existing parser
-		const ast = parseMarkdown(markdown);
+		const ast = parseMarkdown(markdown, {
+			activityCallouts: options?.activityCallouts,
+			curriculumPoints: options?.curriculumPoints
+		});
 
 		// Convert AST to TipTap JSON
 		return convertDocument(ast);
@@ -586,9 +593,17 @@ function convertBlockquote(quote: BlockquoteNode): JSONContent {
 		.map((block) => convertBlock(block))
 		.filter((node): node is JSONContent => node !== null);
 
+	// Encadré typé (ADR 0017) ou d'activité (cahier) : porté par un attribut,
+	// réécrit en `> [!mot]` à l'export
+	const attrs = {
+		...(quote.callout && { callout: quote.callout }),
+		...(quote.activity && { activity: quote.activity })
+	};
 	return {
 		type: 'blockquote',
-		content
+		...(Object.keys(attrs).length > 0 && { attrs }),
+		// Marqueur seul (`> [!cours]` sans texte) : la citation TipTap exige un bloc
+		content: content.length > 0 ? content : [{ type: 'paragraph' }]
 	};
 }
 
@@ -1088,6 +1103,10 @@ function convertInlineNode(node: InlineNode): JSONContent[] {
 
 		case 'hint-reference':
 			return [{ type: 'text', text: `{{hint:${node.hintId}}}` }];
+
+		// Pastille de point du programme : un nœud atomique (on l'efface d'un bloc).
+		case 'curriculum-point':
+			return [{ type: 'curriculumPoint', attrs: { id: node.uuid, label: node.label } }];
 
 		default:
 			return [];

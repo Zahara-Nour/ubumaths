@@ -13,21 +13,26 @@ couvre:
   - src/lib/utils/buddy-xp.ts
   - src/lib/utils/student-buddy-fetch.ts
   - 'src/routes/api/student/buddy/**'
+verifie: 2026-12-08
 ---
 
 # Buddy System — Les Palotins
 
-> Document de specification pour le systeme de compagnon virtuel d'UbuMaths.
+> Le compagnon virtuel des eleves : ce que fait le code. Revérifiée en entier le 2026-12-08 (`verifie:`). Les parties de la specification d'origine qui n'ont jamais ete construites sont listees en fin de document (« Specifie, jamais construit »).
 
 ## Concept
 
 Chaque eleve choisit un **Palotin** comme compagnon. Les Palotins sont les hommes de main du Pere Ubu dans l'oeuvre d'Alfred Jarry (_Ubu Roi_, 1896). Leurs noms viennent du vocabulaire heraldique (blason).
 
-Le buddy est **toujours la dans sa maison** (accueil eleve, Chatterie) et **passe** ailleurs (voir [Maison et passages](#maison-et-passages-2026-11-11)), reagit aux actions de l'eleve, donne des encouragements et des indices, et **evolue avec l'activite de l'eleve** via un systeme d'XP permanent.
+Le buddy est **toujours la dans sa maison** (accueil eleve, Chatterie) et **passe** ailleurs (voir [Maison et passages](#maison-et-passages-2026-11-11)), reagit aux actions de l'eleve, donne des encouragements, et **evolue avec l'activite de l'eleve** via un systeme d'XP permanent.
+
+_Vérifié le 2026-12-08._
 
 ---
 
 ## Les 3 Palotins
+
+Les fiches qui suivent sont la **ligne d'ecriture** de la specification d'origine. Les phrases entre guillemets sont des exemples de ton, **pas** les repliques du code (`src/lib/config/buddy-messages.ts` : les repliques reelles ; la plupart de ces exemples n'y figurent pas). Les noms, sous-titres et descriptions du quiz sont dans `PALOTIN_INFO` (`src/lib/config/buddy-quiz.ts`).
 
 ### Giron — Le triangle qui fonce
 
@@ -68,15 +73,18 @@ Le buddy est **toujours la dans sa maison** (accueil eleve, Chatterie) et **pass
 - **Parle comment** : Ton conversationnel, blagues, references au quotidien
 - **Attire les eleves** : Sociables, anxieux face aux maths, ceux qui ont besoin d'etre rassures
 
+_Vérifié le 2026-12-08 (noms et sous-titres) ; le reste est une ligne d'ecriture, non confrontable au code (non vérifié le 2026-12-08)._
+
 ---
 
 ## ADN commun des 3 Palotins
 
 - **Loyaux** envers l'eleve (comme les Palotins envers Ubu, mais mieux traites)
 - Jamais condescendants, jamais moralisateurs
-- Parlent **entre eux** parfois (petites remarques dans l'interface)
 - Respect mele de moquerie pour le Pere Ubu ("Le Patron ? Il est occupe a compter ses gidouilles...")
 - Personnalite propre, distincte du Pere Ubu — plus jeunes, plus espiegles, moins pompeux
+
+(Principes d'ecriture, non confrontables au code : non vérifié le 2026-12-08.)
 
 ---
 
@@ -96,20 +104,22 @@ L'XP buddy est le **reflet de l'investissement de l'eleve dans la duree**. Pas d
 | **Fonction**     | Pouvoir d'achat       | Surprise, strategie       | Fil rouge, identite     |
 | **Horizon**      | Court terme           | Moyen terme               | Long terme              |
 
+(Colonnes Gidouilles et Cartes VIP : non vérifié le 2026-12-08, voir les docs de ces systemes. Colonne XP Buddy : `student_buddies.xp` n'est jamais diminuee par le code ; `add_buddy_xp` n'ajoute que des valeurs positives.)
+
 ### Sources d'XP
 
-| Action                                           | XP  | Pourquoi                             |
-| ------------------------------------------------ | --- | ------------------------------------ |
-| Exercice complete (bonne reponse)                | 10  | Recompense de base                   |
-| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat |
-| Exercice corrige apres erreur                    | 7   | Encourage a reessayer                |
-| Premier exercice du jour                         | 5   | Juste se connecter et commencer      |
-| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)             |
-| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)         |
-| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)         |
-| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)         |
-| Nouvelle thematique exploree                     | 25  | Curiosite                            |
-| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)      |
+| Action                                           | XP  | Pourquoi                                                                                                                                                                  |
+| ------------------------------------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Exercice complete (bonne reponse)                | 10  | Recompense de base                                                                                                                                                        |
+| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat                                                                                                                                      |
+| Exercice corrige apres erreur                    | 7   | **Prevu, pas construit** : `XP_SOURCES.corrected_retry` et `calculateXpGain` le prevoient, mais aucun appelant ne le declenche (`isCorrectedRetry` vaut toujours `false`) |
+| Premier exercice du jour                         | 5   | Juste se connecter et commencer                                                                                                                                           |
+| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)                                                                                                                                                  |
+| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)                                                                                                                                              |
+| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)                                                                                                                                              |
+| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)                                                                                                                                              |
+| Nouvelle thematique exploree                     | 25  | Curiosite                                                                                                                                                                 |
+| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)                                                                                                                                           |
 
 Le bonus quotidien de serie (+15) et les paliers 7 / 14 / 30 jours ont disparu le 2026-10-18
 (Constance Royale hebdomadaire, voir [Systeme de streak](#systeme-de-streak)). Le « premier exercice
@@ -121,7 +131,7 @@ revision le meme jour.
 que valide la question (`question_template_points` → `curriculum_points.node_id` → notion → branche,
 `placeOfNode`), lue par `fetchTemplateThemeIds` (`src/lib/server/buddy-themes.ts`) en deux lectures
 par seance (les tags, puis les noeuds et leurs ancetres). Une question sans point n'a pas de
-theme ;
+theme ; une evaluation ne transmet aucun theme (pas de bonus) ; une enigme a le theme fixe `enigmes` ;
 une question rattachee a plusieurs branches recoit toujours le plus petit identifiant. Une panne de
 lecture rend « aucun theme », jamais une erreur. Les themes candidats au bonus (absents de `themes_explored`, bonus non tronque par le
 plafond dans le calcul local) sont RESERVES avant le credit (`addExploredThemes`, une ecriture sous
@@ -145,78 +155,45 @@ vide un paquet (plus aucune carte due) apres au moins 3 cartes. Detail dans [srs
 ### Anti-gaming
 
 - **Cap d'XP journalier : 100 XP** (les paliers de Constance 4 / 8 / 16 semaines ne comptent PAS dans le cap ; les +30 de la semaine tenue, si)
-- **Pas d'XP pour les exercices repetes** identiques dans la meme session
 - **L'XP ne s'achete pas** avec des gidouilles
 - **Pas de perte d'XP** possible : evite la frustration et les hacks defensifs
 
 ### Table XP par niveau
 
-| Niveau | XP cumule | XP pour ce niveau | Phase        |
-| ------ | --------- | ----------------- | ------------ |
-| 1      | 0         | —                 | Depart       |
-| 2      | 30        | 30                | Decouverte   |
-| 3      | 70        | 40                | Decouverte   |
-| 4      | 120       | 50                | Decouverte   |
-| 5      | 180       | 60                | Decouverte   |
-| 6      | 260       | 80                | Construction |
-| 7      | 360       | 100               | Construction |
-| 8      | 480       | 120               | Construction |
-| 9      | 620       | 140               | Construction |
-| 10     | 780       | 160               | Construction |
-| 11     | 960       | 180               | Construction |
-| 12     | 1160      | 200               | Construction |
-| 13     | 1400      | 240               | Construction |
-| 14     | 1680      | 280               | Construction |
-| 15     | 2000      | 320               | Construction |
-| 16     | 2400      | 400               | Prestige     |
-| 17     | 2900      | 500               | Prestige     |
-| 18     | 3500      | 600               | Prestige     |
-| 19     | 4200      | 700               | Prestige     |
-| 20     | 5000      | 800               | Prestige     |
+| Niveau | XP cumule | XP pour ce niveau | Phase (etiquette de la specification, non lue par le code) |
+| ------ | --------- | ----------------- | ---------------------------------------------------------- |
+| 1      | 0         | —                 | Depart                                                     |
+| 2      | 30        | 30                | Decouverte                                                 |
+| 3      | 70        | 40                | Decouverte                                                 |
+| 4      | 120       | 50                | Decouverte                                                 |
+| 5      | 180       | 60                | Decouverte                                                 |
+| 6      | 260       | 80                | Construction                                               |
+| 7      | 360       | 100               | Construction                                               |
+| 8      | 480       | 120               | Construction                                               |
+| 9      | 620       | 140               | Construction                                               |
+| 10     | 780       | 160               | Construction                                               |
+| 11     | 960       | 180               | Construction                                               |
+| 12     | 1160      | 200               | Construction                                               |
+| 13     | 1400      | 240               | Construction                                               |
+| 14     | 1680      | 280               | Construction                                               |
+| 15     | 2000      | 320               | Construction                                               |
+| 16     | 2400      | 400               | Prestige                                                   |
+| 17     | 2900      | 500               | Prestige                                                   |
+| 18     | 3500      | 600               | Prestige                                                   |
+| 19     | 4200      | 700               | Prestige                                                   |
+| 20     | 5000      | 800               | Prestige                                                   |
 
-### Simulation
-
-**Eleve actif (4-5 sessions/semaine, ~8 exos/session, ~70% reussite) :**
-
-- Par session : ~86 XP (sous le cap de 100)
-- Par semaine : ~300 XP effective (absences, weekends)
-- Niv 5 (180 XP) → ~3-4 jours
-- Niv 10 (780 XP) → ~2-3 semaines
-- Niv 15 (2000 XP) → ~6-7 semaines
-- Niv 20 (5000 XP) → ~4-5 mois
-
-**Eleve occasionnel (1-2 sessions/semaine) :**
-
-- Par semaine : ~100-170 XP
-- Niv 5 → ~2 semaines
-- Niv 10 → ~5-8 semaines
-- Niv 15 → ~3-4 mois
-- Niv 20 → difficilement atteignable sur l'annee (et c'est voulu)
+Seuils : `XP_TABLE` (`src/lib/utils/buddy-xp.ts`), identiques a ceux de `add_buddy_xp` en base.
 
 ### Deblocages par niveau
 
-| Niveau | Deblocage                                                                                  | Type                 |
-| ------ | ------------------------------------------------------------------------------------------ | -------------------- |
-| 1      | Palotin choisi, apparence de base, reactions simples (correct/incorrect)                   | Visuel + fonctionnel |
-| 2      | Bulle de parole : commentaires idle ("Je m'ennuie, fais un exo !")                         | Personnalite         |
-| 3      | Reaction aux streaks ("3 d'affilee, pas mal !")                                            | Fonctionnel          |
-| 4      | Premier accessoire visuel (ex: petit chapeau)                                              | Cosmetique           |
-| 5      | **Hints basiques** — le Palotin peut donner un indice par session                          | Fonctionnel majeur   |
-| 6      | Animation speciale quand on se connecte                                                    | Visuel               |
-| 7      | Anecdote Ubu #1 debloquee                                                                  | Narratif             |
-| 8      | Second accessoire visuel                                                                   | Cosmetique           |
-| 9      | Le Palotin commente le type d'exercice ("Ah, des fractions ! Mon prefere / Ma bete noire") | Personnalite         |
-| 10     | **Bonus quotidien** — le Palotin offre 1 gidouille/jour                                    | Fonctionnel majeur   |
-| 11     | Reactions aux erreurs plus detaillees (encouragements personnalises)                       | Personnalite         |
-| 12     | Troisieme accessoire / evolution visuelle                                                  | Cosmetique           |
-| 13     | Anecdote Ubu #2                                                                            | Narratif             |
-| 14     | Le Palotin reagit aux cartes VIP obtenues                                                  | Fonctionnel          |
-| 15     | **2 hints par session** + hints plus precis                                                | Fonctionnel majeur   |
-| 16     | Apparence prestige (evolution visuelle majeure)                                            | Cosmetique           |
-| 17     | Le Palotin peut "parler" aux Palotins des camarades (messages predefinis)                  | Social               |
-| 18     | Anecdote Ubu #3 + replique exclusive                                                       | Narratif             |
-| 19     | Animation de prestige                                                                      | Visuel               |
-| 20     | **Titre "Palotin Royal"** visible par la classe + skin doree                               | Social + cosmetique  |
+Le niveau ne debloque presque rien dans le code : le seul palier lu est `idle_lore` (repliques de
+lore dans la maison, une fois sur cinq environ, a partir du niveau 5 : `BuddyWidget`). Le niveau
+indexe aussi la replique de montee de niveau (`getLevelUpMessage`, une par niveau de 1 a 20). Les
+autres deblocages de la specification d'origine (indices, bonus de gidouille quotidien, accessoires,
+titre « Palotin Royal »…) n'existent pas.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -264,7 +241,7 @@ Le mot affiche est celui du lore : **Constance Royale** (`lore.learning.streak`)
   tenue, sans rien transmettre au client.
 - **Ancienne serie en jours** (ligne sans `constance_week_start`, tout Palotin d'avant le
   2026-10-18) : `current_streak` et `longest_streak` comptaient des jours. Ils sont remis a 0 (record
-  compris) au premier chargement du tableau de bord ou au premier jour travaille, sans replique ; le
+  compris) a la premiere lecture de presence (`resetLostConstance`) ou au premier jour travaille, sans replique ; le
   jour meme est compte meme si l'ancienne serie l'avait deja marque.
 - Une panne de la Constance APRES le credit (`recordWorkedDay`, ou credit de la recompense) est
   journalisee et ne remonte jamais : le gain rendu est celui du credit, sans recompense. Sinon le
@@ -273,35 +250,10 @@ Le mot affiche est celui du lore : **Constance Royale** (`lore.learning.streak`)
   le jour ; `newStreak` = la Constance apres lui ; `streakBonusXp` = la recompense de la semaine
   tenue ; `constanceWeekStart` / `constanceDaysThisWeek` en plus, quand le jour a ete compte, pour
   mettre le widget a jour sans rechargement (`updateBuddyConstanceOptimistic`).
-- **Perte** : le Palotin n'en dit rien. Pas de punition mecanique : l'XP acquise reste.
+- **Perte** : le Palotin n'en dit rien. Pas de punition mecanique : l'XP acquise reste. Aucune carte VIP ne protege la Constance.
 - **La Constance est un bonus d'XP**, pas une condition.
 
-### Protection du streak
-
-- **Carte VIP "Bouclier de streak"** : protege le streak 1 jour (nouvelle action VIP `streak_shield`)
-- Integration naturelle avec le systeme VIP existant
-
----
-
-## Integration systeme VIP
-
-Le buddy ne remplace pas les cartes VIP, il les **enrichit** :
-
-### Nouvelles actions de cartes VIP
-
-| Action              | Effet                                             |
-| ------------------- | ------------------------------------------------- |
-| `unlock_buddy_skin` | Debloque un cosmetique specifique pour le Palotin |
-| `buddy_xp_boost`    | Double l'XP pendant 24h                           |
-| `streak_shield`     | Protege le streak pendant 1 jour                  |
-
-### Reactions du Palotin aux cartes (niv 14+)
-
-- **Giron** : "Oh, une legendaire ! DONNE !"
-- **Pile** : "Hmm, celle-ci est rare... sais-tu pourquoi ?"
-- **Cotice** : "Trop bien ! Montre aux autres !"
-
----
+_Vérifié le 2026-12-08._
 
 ## Maison et passages (2026-11-11)
 
@@ -330,7 +282,8 @@ le visiteur ni le prof ne telechargent son code). La zone se lit dans l'adresse
   Le Palotin va dans `studentCache` (`hydrateBuddy`). Lecture en echec : pas de passage ; l'ecusson
   reste si le Palotin est deja en cache (layout de l'espace eleve).
 - **Maison** : `BuddyWidget` (recree en passant de l'accueil a la Chatterie) : replique du retour
-  (au montage, ou plus tard si la presence relue l'apporte ; une fois par widget), annonce de la
+  ou de la semaine qui devient active (au montage, ou plus tard si la presence relue l'apporte ; une
+  seule fete par widget), annonce de la
   Chatterie ou salutation, repliques `idle` / `idle_lore` toutes les 45 a 90 s, etat
   au clic. La replique du retour dite, `onWelcomeBackSaid` l'efface : elle ne sera pas redite.
 - **Ecusson** (`PalotinBadge.svelte`) : blason immobile a la piece heraldique du Palotin (giron,
@@ -341,7 +294,8 @@ le visiteur ni le prof ne telechargent son code). La zone se lit dans l'adresse
   enchaine la suivante s'il y en a, puis repart. Changer de page vers une seance ou la maison
   l'interrompt ; ce qui reste en file attend la page de passage suivante.
   - **importants**, une fois chacun, hors plafond : retour apres une pause (acquitte a
-    l'affichage), puis nouveautes de la Chatterie (avec le lien) ;
+    l'affichage), semaine qui devient active (idem, jamais avec un retour), puis nouveautes de la
+    Chatterie (avec le lien) ;
   - **spontanes**, au plus un toutes les **10 minutes** (`PASSAGE_COOLDOWN`), tous onglets
     confondus : Mathoux en sieste (avec le lien). Heure du dernier passage
     dans `localStorage` (`chiphre:palotin:dernier-passage`, `createPassageClock`) ; stockage
@@ -350,6 +304,8 @@ le visiteur ni le prof ne telechargent son code). La zone se lit dans l'adresse
   (`fetchChatterieAnnouncement`, `chatterie-announcement.ts`, partagee avec `BuddyWidget`) ; jamais
   en seance (l'ecran de fin de seance montre deja les nouveautes).
 - Hors perimetre, chantier suivant : indices et rappels (devoirs, revisions dues).
+
+_Vérifié le 2026-12-08._
 
 ### Reactions en seance (2026-11-11)
 
@@ -374,19 +330,23 @@ Decide par David (journal `palotins`, C1 a C14). Logique pure dans
   `/automaths/test` a un eleve connecte hors controle ; notion lue dans `questionTemplatesCache`)
   et revisions (`ReviewSession` : reussite = note >= 3, notion jointe a chaque carte par
   `GET /api/srs/review/due` et `GET /api/srs/chapters/<id>/due`, champ `notionId`). Jamais en
-  controle, en flash-cards de l'Entrainement, en Course aux nombres, ni sur une carte de cours.
+  controle, en flash-cards ni en Saisie de l'Entrainement, en Course aux nombres, ni sur une carte
+  de cours.
 - Les passages de la partie « passages » (sieste, retour…) restent interdits en seance.
 - **Limites connues** (revue de la PR 2, gardees telles quelles) : une reaction qui ne peut pas etre
   jouee (etat ouvert, presence pas encore lue) est perdue pour la seance, conforme a « une au plus » ;
-  le chrono de la question repondue continue pendant la pause du Palotin.
+  le chrono de la question repondue continue pendant la pause du Palotin (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
 
 ### Gain visible en fin de seance (2026-10-18)
 
 `api/tests/save` (fin d'un Contrôle blanc, d'une Course ou d'une Saisie : il ne fait plus que ce calcul, et la question longtemps ratée, voir plus bas) et `api/srs/review/submit` renvoient `buddy_xp` (meme forme, ou `null`).
 `parseBuddyGain` (`src/lib/components/buddy/buddy-gain.ts`) le valide avec Zod : absent, `null`,
-mal forme ou `xp_gained` = 0 → rien n'est affiche. `BuddyGainCard.svelte` montre l'avatar (`happy`,
-`excited` si montee), « Giron a gagne 12 pansees », une replique (`session_gain`, ou `daily_cap`
-quand le plafond du jour est atteint) et « Nouveau tour de panse : N ! ».
+mal forme ou `xp_gained` = 0 sans plafond atteint → rien n'est affiche. `BuddyGainCard.svelte` montre
+l'avatar (`happy`, `excited` si montee de tour ou question longtemps ratee), « Giron a gagne 12
+pansees », une replique (`session_gain`, ou `daily_cap` quand le plafond du jour est atteint ; celle
+du nouveau tour en cas de montee) et « Nouveau tour de panse : N ! ».
 
 `daily_cap_reached` est vrai des qu'une reponse a ete tronquee par le plafond du jour, que la
 troncature vienne du calcul local du service (`calculateXpGain` : la base ne voit alors aucun
@@ -396,6 +356,7 @@ vrai, la carte s'affiche quand meme et dit « Sa panse est pleine pour aujourd'h
 qui remplit le plafond au plus juste (rien de tronque) ne l'annonce pas. Ou la carte apparait :
 
 - `/automaths/test` (Entrainement, Course aux nombres) : sous la carte du score de `TestResults` ;
+  Saisie : fin de `TypingSeries` ;
 - revision espacee : ecran « Session terminee » de `ReviewSession` (dernier gain non nul de la
   seance).
 
@@ -404,6 +365,8 @@ Palotin est en cache, sinon relecture de `GET /api/student/buddy`, qui contient 
 lecture partagee avec la relecture a l'echeance du cache eleve, `src/lib/utils/student-buddy-fetch.ts`,
 ecart L141).
 
+_Vérifié le 2026-12-08._
+
 ### Mots affiches
 
 Le Compendium interdit d'afficher « XP » et « niveau ». Mots choisis par David le 2026-10-18
@@ -411,17 +374,21 @@ Le Compendium interdit d'afficher « XP » et « niveau ». Mots choisis par Dav
 (« 1 pansee » au singulier) et **Tour de panse** pour le niveau. Les identifiants de code restent
 `xp` et `level`.
 
+_Vérifié le 2026-12-08._
+
 ### Gardien de la Chatterie
 
 Dans la maison, au montage, `BuddyWidget` demande `GET /api/student/mathoux` ; sur les pages de
 passage, `PalotinPresence` le demande une fois par chargement (voir [Maison et passages](#maison-et-passages-2026-11-11)) ; toujours après l'affichage, pas dans le
-layout : environ 39 requêtes pour un parcours de Tle spé). S'il y a une nouveauté (naissance,
+layout (le calcul de la collection alourdirait chaque chargement ; le chiffre « environ 39 requêtes pour un parcours de Tle spé » n'est pas confrontable : non vérifié le 2026-12-08). S'il y a une nouveauté (naissance,
 croissance, étoile qu'aucun écran de fin de séance n'a montrée), la bulle l'annonce d'abord, avec
 le même lien. Sinon, si au moins un Mathou fait la sieste,
 la bulle dit « 2 Mathoux font la sieste. » avec le lien « Aller à la Chatterie »
 (`BuddySpeechBubble`, prop `link`), pendant 20 s, dans une zone `aria-live="polite"` ; sinon le
 Palotin salue. La salutation attend la réponse, pour ne jamais précéder l'annonce. Sur la Chatterie
 elle-même, ni appel ni annonce. Durées : `buddy-timing.ts`. Détail : [mathoux.md](mathoux.md).
+
+_Vérifié le 2026-12-08._
 
 ### Regularite : ce que le Palotin dit, et ne dit jamais (2026-11-12, chantier `regularite`)
 
@@ -442,6 +409,8 @@ ou ils vivent :
 
 Cote prof, la meme regularite se lit dans la grille eleve x semaine (`analytique-prof.md`, widget C).
 Journal du chantier : `docs/archive/wip/regularite-progress.md`.
+
+_Vérifié le 2026-12-08._
 
 ### Retour apres une pause (2026-10-21, revu le 2026-11-12)
 
@@ -491,6 +460,8 @@ l'arrivee, contexte `long_absence`) est retire.
   **travaille** (un eleve qui passe sans travailler ne la change pas) ; `auth.users.last_sign_in_at`
   ne bouge pas tant que la session reste ouverte.
 
+_Vérifié le 2026-12-08._
+
 ### Semaine qui devient active (2026-11-12, chantier `regularite`, B2)
 
 Le Palotin fete, **une fois par semaine**, la semaine qui devient active : au palier **3, 5 ou 10
@@ -522,6 +493,8 @@ moment, neutres en genre, sans nombre de jours ni Constance Royale.
 - Limite connue (comme le retour) : la presence se relit apres un gain ; des flash-cards seules
   rendent la semaine active sans relecture immediate, la fete vient a la page de maison suivante.
 
+_Vérifié le 2026-12-08._
+
 ### Question longtemps ratee enfin reussie (2026-11-12, chantier `regularite`, B3)
 
 Sur la carte de fin de serie (Saisie, Controle blanc, Course aux nombres ; ni revision ni
@@ -539,8 +512,10 @@ et `daily_cap` ; « Nouveau tour de panse » et la panse pleine restent dits a p
   propre horloge. Sans duree (ancien client) : pas de fete.
 - **Lecture** : `api/tests/save` relit, avec le client de l'eleve (RLS) et l'`id` de la session, les
   100 dernieres traces de chaque modele **reussi** de la serie (30 modeles au plus), seulement si
-  l'eleve a un Palotin (gain non nul). Champ `buddy_xp.longStruggleWon` ; lecture en echec → `false`,
+  l'eleve a un Palotin (un gain existe). Champ `buddy_xp.longStruggleWon` ; lecture en echec → `false`,
   le gain reste. Cote client, mal forme → ignore (la fete manque, jamais le gain).
+
+_Vérifié le 2026-12-08._
 
 ### Images
 
@@ -564,102 +539,49 @@ copier `final/*.svg`) ; journal : `docs/wip/palotins-svg-progress.md`.
   vaut `false`, et Svelte ne corrige pas `src` a l'hydratation.
 - Repli en cercle colore si l'image manque.
 
+_Vérifié le 2026-12-08._
+
 ---
 
-## Architecture des messages (mix pre-ecrit + IA)
+## Architecture des messages (pre-ecrits)
 
 ### Principe
 
-~90% des messages sont **pre-ecrits** (instantanes, zero cout). ~10% sont **generes par IA** via Groq (hints contextuels). Le MVP peut demarrer 100% pre-ecrit et ajouter l'IA plus tard.
+Tous les messages sont **pre-ecrits** (instantanes, zero cout) : aucun appel a une IA. Pioche aleatoire
+avec rotation anti-repetition (`buddyMessageEngine.getMessage`, `RECENT_HISTORY_SIZE`).
 
 ### Messages pre-ecrits
 
-Banque de messages par Palotin, par contexte. Pioche aleatoire avec rotation anti-repetition.
+Banque de messages par Palotin, par contexte (`buddyMessages`). Effectifs **recomptes le 2026-12-08**,
+identiques pour les trois Palotins :
 
-| Contexte                               | Par Palotin | Total (x3) |
-| -------------------------------------- | ----------- | ---------- |
-| Bonne reponse                          | 20          | 60         |
-| Mauvaise reponse                       | 15          | 45         |
-| Idle                                   | 15          | 45         |
-| Streak (par palier)                    | 10          | 30         |
-| Level up (par niveau)                  | 20          | 60         |
-| Commentaire par theme math (~8 themes) | 16          | 48         |
-| Reaction carte VIP (par rarete)        | 8           | 24         |
-| Onboarding / presentation              | 3           | 9          |
-| Retour apres une longue absence        | 3           | 9          |
-| **Total**                              | **~107**    | **~321**   |
+| Contexte                                                      | Par Palotin       | Total (x3) |
+| ------------------------------------------------------------- | ----------------- | ---------- |
+| Bonne reponse (`correct`)                                     | 20                | 60         |
+| Mauvaise reponse (`incorrect`)                                | 15                | 45         |
+| Idle (`idle`)                                                 | 15                | 45         |
+| Idle lore (`idle_lore`)                                       | 15                | 45         |
+| Streak (`streak_3` a `streak_30`, 4 paliers)                  | 3 par palier (12) | 36         |
+| Level up (une par niveau, de 1 a 20)                          | 20                | 60         |
+| Commentaire par theme (8 themes, `theme_*`)                   | 2 par theme (16)  | 48         |
+| Reaction carte VIP (4 raretes, `vip_card_*`)                  | 2 par rarete (8)  | 24         |
+| Onboarding (`onboarding`)                                     | 3                 | 9          |
+| Retour apres une pause                                        | 3                 | 9          |
+| Semaine active (`week_first_activity`, `active_weeks_3/5/10`) | 3 par moment (12) | 36         |
+| Question longtemps ratee (`long_struggle_won`)                | 3                 | 9          |
+| Gain de fin de seance (`session_gain`)                        | 4                 | 12         |
+| Plafond du jour (`daily_cap`)                                 | 3                 | 9          |
+| **Total**                                                     | **149**           | **447**    |
 
-Les messages peuvent etre generes par batch via ChatGPT en lui donnant la personnalite de chaque Palotin.
+Contextes joues par le code : `correct`, `incorrect`, `idle`, `idle_lore`, `level_up`,
+`return_after_pause`, `week_first_activity`, `active_weeks_3/5/10`, `long_struggle_won`,
+`session_gain`, `daily_cap` (voir les sections ci-dessus), et `onboarding`, dont **seule la premiere
+replique** de chaque Palotin est lue, directement dans `buddyMessages` par `PalotinResult` (carte du
+choix, pas par le moteur). Les banques `theme_*`, `vip_card_*` et `streak_3/7/14/30` existent dans
+`src/lib/config/buddy-messages.ts` mais **aucun code ne les joue** aujourd'hui (prevues, pas
+branchees). Les 10 anecdotes par Palotin (`buddyAnecdotes`) ne sont lues nulle part.
 
-### Repartition pre-ecrit vs IA
-
-| Contexte                  | Frequence  | Approche                | Raison                                      |
-| ------------------------- | ---------- | ----------------------- | ------------------------------------------- |
-| Bonne reponse             | Tres haute | **Pre-ecrit**           | Instantane, pas besoin de contexte          |
-| Mauvaise reponse          | Tres haute | **Pre-ecrit**           | Instantane, encouragement immediat          |
-| Idle / commentaires       | Moyenne    | **Pre-ecrit**           | Ambiance, pas critique                      |
-| Streak milestones         | Rare       | **Pre-ecrit**           | Moment important mais previsible            |
-| Level up                  | Rare       | **Pre-ecrit**           | Message de celebration unique par niveau    |
-| Hints sur exercice        | Basse      | **IA (Groq)**           | Doit etre contextuel au probleme specifique |
-| Reaction cartes VIP       | Basse      | **Pre-ecrit**           | Quelques messages par rarete suffisent      |
-| Anecdotes narratives      | Tres rare  | **Pre-ecrit**           | Contenu editorial, doit etre soigne         |
-| Commentaire type exercice | Moyenne    | **Pre-ecrit par theme** | Quelques messages par thematique            |
-
-### Endpoint `/api/buddy-chat` (hints IA uniquement)
-
-Nouvel endpoint dedie, reutilisant l'infrastructure Groq existante (`/api/chat`).
-
-**Requete :**
-
-```json
-{
-	"palotinType": "giron",
-	"context": {
-		"exerciseType": "fractions",
-		"statement": "Calculer 3/4 + 1/2",
-		"studentAnswer": "4/6",
-		"correctAnswer": "5/4",
-		"studentGrade": "6",
-		"buddyLevel": 12
-	}
-}
-```
-
-**Reponse :**
-
-```json
-{
-	"message": "T'as additionne les numerateurs ET les denominateurs ? Non non non. Quand les denominateurs sont differents, faut d'abord les mettre au meme niveau !",
-	"emotion": "thinking"
-}
-```
-
-**Architecture (reutilisation existante) :**
-
-| Composant              | Existant                            | Nouveau                           |
-| ---------------------- | ----------------------------------- | --------------------------------- |
-| Groq API (fetch, auth) | `src/lib/server/env.ts`             | Reutilise tel quel                |
-| Modele                 | `llama-3.3-70b-versatile`           | Meme modele                       |
-| Rate limiter           | `src/lib/server/rateLimiter.ts`     | Nouveaux quotas dedies            |
-| Validation Zod         | `src/lib/server/validation/chat.ts` | Nouveau schema buddy              |
-| Personnalites          | `src/lib/config/personalities.ts`   | 3 nouvelles personnalites Palotin |
-
-**Rate limiting buddy-chat :**
-
-- 3 hints par session (debloque au niveau 5, passe a 5 au niveau 15)
-- 10 hints par jour par eleve
-- Cout estime negligeable : ~50 tokens/appel, quelques hints/session
-
-**System prompt (exemple Giron) :**
-
-```
-Tu es Giron, un Palotin compagnon mathematique. Tu es fonceur, enthousiaste,
-un peu tete brulee. Tu parles en phrases courtes et exclamatives.
-Tu t'enerves contre les exercices difficiles, jamais contre l'eleve.
-Tu donnes un indice en 1-2 phrases MAX, sans donner la reponse.
-Tu ne fais jamais la morale. Tu es un pote, pas un prof.
-L'eleve est en classe de [grade]. Adapte ton vocabulaire.
-```
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -676,7 +598,11 @@ student_buddies
 ├── current_streak (integer, Constance Royale en semaines tenues d'affilee)
 ├── longest_streak (integer, record, en semaines)
 ├── last_activity_date (date, dernier jour travaille compte)
-├── equipped_skin_id (FK buddy_skins, nullable)
+├── equipped_skin_id (FK buddy_skins, nullable ; jamais ecrit par le code)
+├── themes_explored (text[], thematiques deja explorees)
+├── xp_earned_today (integer) / last_xp_date (date) : cumul du jour pour le plafond
+├── change_count (integer, changements de Palotin deja faits)
+├── chosen_at / choice_reminder_dismissed_at (timestamptz, nullables : voir « Choix du Palotin »)
 ├── constance_week_start (date, nullable : lundi de la derniere semaine comptee, NULL = ancienne serie en jours)
 ├── constance_days_this_week (smallint, defaut 0, contrainte 0..7 : jours travailles de cette semaine)
 ├── created_at (timestamptz)
@@ -687,7 +613,7 @@ student_buddies
 
 Toutes les ecritures de `student_buddies` passent par le client service (`src/lib/server/buddy-queries.ts`),
 avec l'identifiant de l'eleve tire de la SESSION, jamais du corps de la requete : choix
-(`createStudentBuddy`), changement (`changeStudentPalotin`), Constance Royale (`recordWorkedDay`,
+(`chooseStudentPalotin`), bandeau ferme (`dismissPalotinChoiceReminder`), changement (`changeStudentPalotin`), Constance Royale (`recordWorkedDay`,
 `resetLostConstance` depuis `loadBuddyPresence`), themes (`addExploredThemes`,
 `removeExploredThemes`), XP (`add_buddy_xp`). Les fonctions d'ecriture ne recoivent pas le client de
 l'eleve ; la lecture (`getStudentBuddy`) reste sur son client (sa RLS).
@@ -718,6 +644,8 @@ Constance perdue est reevaluee sur la ligne relue (un jour travaille arrive entr
 efface). Jour « aujourd'hui » : jour UTC,
 celui du plafond.
 
+_Vérifié le 2026-12-08._
+
 ### Table `student_last_visits` (2026-10-21)
 
 ```
@@ -739,102 +667,15 @@ premier) ; atomique, le jour enregistre ne recule jamais. Migration
 Export RGPD : `gaming.dernier_passage`, `gaming.retour_a_feter` et `gaming.semaine_fetee` (`api/account/export`, lu au client service, filtre sur l'identite de la
 session) ; mentionne dans `legal/confidentialite` (§ 3.2 et § 7).
 
+_Vérifié le 2026-12-08._
+
 ### Table `buddy_skins`
 
-```
-buddy_skins
-├── id (uuid, PK)
-├── palotin_type (enum: giron, pile, cotice)
-├── name (text)
-├── description (text)
-├── image_path (text)
-├── unlock_method (enum: level, vip_card)
-├── unlock_requirement (jsonb: {level: 4} or {card_id: "xxx"})
-├── sort_order (integer)
-└── is_enabled (boolean)
-```
+Table sans code : `student_buddies.equipped_skin_id` y renvoie, mais aucun code ne lit
+`buddy_skins` ni n'ecrit `equipped_skin_id` (les skins de la specification n'ont pas ete construits).
+Le contenu de la table en base n'est pas verifiable ici (non vérifié le 2026-12-08).
 
----
-
-## Prompt ChatGPT pour generer les messages pre-ecrits
-
-Lancer ce prompt **une fois par Palotin** en changeant la section personnalite.
-
-### Prompt (Giron)
-
-```
-Tu vas m'aider a generer une banque de messages pre-ecrits en francais pour un compagnon virtuel dans une application educative de mathematiques destinee a des collegiens/lyceens francophones.
-
-## Le personnage : GIRON
-
-Giron est un Palotin (personnage inspire d'Alfred Jarry / Ubu Roi). C'est un compagnon qui accompagne l'eleve pendant qu'il fait des exercices de maths.
-
-**Personnalite** : L'aventurier impatient. Fonceur, enthousiaste, un peu tete brulee. Il voit les maths comme un defi, un combat. Il s'enerve contre les exercices difficiles, JAMAIS contre l'eleve. Trop confiant, il se trompe parfois et l'assume. Il parle en phrases courtes et exclamatives, avec un argot leger. Il n'est PAS un prof, c'est un pote.
-
-**Regles** :
-- Tutoiement obligatoire
-- Jamais condescendant, jamais moralisateur
-- Jamais de "tu aurais du" ou "il fallait"
-- Pas d'emojis
-- 1-2 phrases max par message
-- Vocabulaire adapte a des 11-17 ans
-- Il peut mentionner le "Pere Ubu" (son patron) de temps en temps avec moquerie
-- Il peut utiliser des exclamations inventees style Jarry ("Cornegidouille", "Par ma chandelle verte") mais rarement (1 message sur 5 max)
-
-## Messages a generer
-
-Genere les messages au format JSON suivant :
-
-{
-  "correct": ["message1", "message2", ...],
-  "incorrect": ["message1", "message2", ...],
-  "idle": ["message1", "message2", ...],
-  "streak_3": ["message1", ...],
-  "streak_7": ["message1", ...],
-  "streak_14": ["message1", ...],
-  "streak_30": ["message1", ...],
-  "return_after_pause": ["message1", ...],
-  "level_up": ["message1", ...],
-  "theme_fractions": ["message1", ...],
-  "theme_geometry": ["message1", ...],
-  "theme_algebra": ["message1", ...],
-  "theme_calcul_mental": ["message1", ...],
-  "theme_proportions": ["message1", ...],
-  "theme_statistiques": ["message1", ...],
-  "theme_nombres": ["message1", ...],
-  "theme_equations": ["message1", ...],
-  "vip_card_common": ["message1", ...],
-  "vip_card_rare": ["message1", ...],
-  "vip_card_epic": ["message1", ...],
-  "vip_card_legendary": ["message1", ...],
-  "onboarding": ["message1", ...]
-}
-
-**Quantites demandees** :
-- correct : 20 messages
-- incorrect : 15 messages
-- idle : 15 messages
-- streak_3, streak_7, streak_14, streak_30 : 3 messages chacun
-- return_after_pause : 3 messages (joyeux, sans duree ni absence, neutres en genre)
-- level_up : 20 messages (un par niveau, du 1 au 20, de plus en plus impressionnes)
-- theme_* : 2 messages par theme
-- vip_card_* : 2 messages par rarete
-- onboarding : 3 messages (le Palotin se presente a l'eleve pour la premiere fois)
-
-Assure-toi que chaque message est unique, varie, et fidele a la personnalite du personnage. Les messages "correct" doivent varier en intensite (de "pas mal" a "explosion de joie"). Les messages "incorrect" ne doivent JAMAIS culpabiliser l'eleve.
-```
-
-### Variante personnalite pour Pile
-
-```
-**Personnalite** : Le reveur philosophe. Calme, contemplatif, un peu lunaire. Il voit les maths comme des mysteres a contempler. Satisfaction tranquille quand l'eleve reussit, il pousse a reflechir plus loin. Dedramatise les erreurs avec philosophie. Part dans des digressions bizarres et fait des liens improbables. Il parle en phrases longues, ton pose, metaphores inattendues. Il n'est PAS un prof, c'est un compagnon sage et un peu bizarre.
-```
-
-### Variante personnalite pour Cotice
-
-```
-**Personnalite** : Le pote encourageant. Chaleureux, sociable, optimiste. Il voit les maths partout dans la vie quotidienne. Celebre avec l'eleve, partage la joie. Rassure et relativise quand ca se passe mal. Fait des paralleles avec des choses connues (pizza, jeux video, sport...). Bavard, blagues pas toujours droles, un peu pot de colle. Ton conversationnel, references au quotidien. Il n'est PAS un prof, c'est un pote.
-```
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -848,24 +689,46 @@ Les Palotins apparaissent dans _Ubu Roi_ (1896) et _Cesar-Antechrist_ d'Alfred J
 
 Jarry joue sur ces noms (quand Bougrelas coupe Giron en quatre, il devient un "gironne"). L'origine geometrique/heraldique des noms cree un lien naturel avec les mathematiques.
 
+(Section litteraire, hors code : non vérifié le 2026-12-08.)
+
 ---
-
-## Decisions prises
-
-- [x] **Personnalites** : 3 Palotins distincts (Giron, Pile, Cotice) — valide
-- [x] **Direction artistique** : Illustration dessinee (IA generative ChatGPT), humanoides, style marionnette grotesque mais attachant → convertie en sprite sheets
-- [x] **Messages** : Mix pre-ecrit (~90%) + IA Groq pour hints (~10%)
-- [x] **Endpoint IA** : Nouveau `/api/buddy-chat` dedie, reutilisant l'infra Groq existante
-- [x] **XP** : Systeme structurant, progression permanente, non achetable
 
 ## Choix du Palotin
 
 ### Quand
 
-A la **premiere connexion**, avant d'acceder au dashboard. Le choix du buddy est un moment fun qui cree un lien immediat.
+**Depuis le 2026-12-08 (chantier `palotin-par-defaut`)** : l'eleve n'est plus arrete par le quiz a
+son arrivee. Un Palotin **tire au hasard** (Giron, Pile, Cotice) lui est attribue des la creation
+de son profil, par le trigger `assign_default_palotin` (AFTER INSERT ON `profiles`, role `student`,
+migration `20261208091309_palotin_par_defaut`), quel que soit le chemin de creation (inscription,
+parent, import, admin). Deux dates sur `student_buddies` :
 
-Depuis le 2026-11-11 (chantier `palotins`), le quiz `PalotinQuiz` s'ouvre **sur l'accueil eleve
-seulement** (`PalotinPresence`), plus sur toutes les pages de l'espace eleve.
+- `chosen_at` : vide = tire au hasard, pas encore choisi ; rempli au choix (quiz ou changement) ;
+- `choice_reminder_dismissed_at` : bandeau ferme.
+
+Lues par l'eleve (sa ligne) et le prof (ses eleves), comme le reste de la fiche ; ecrites par le
+serveur seulement. Les Palotins existants au 2026-12-08 ont `chosen_at` = leur date de creation ;
+les eleves sans Palotin en ont recu un au hasard (rattrapage de la migration).
+
+**Bandeau** `PalotinChoiceReminder` (accueil eleve, `StudentDashboard`) tant que `chosen_at` et
+`choice_reminder_dismissed_at` sont vides : « Ton Palotin, c'est Pile. Choisis celui qui te
+ressemble ! » [Choisir] [×]. « Choisir » ouvre le quiz, qu'on quitte par « Plus tard » (prop
+`onCancel`) ; × appelle `POST /api/student/buddy/choice-reminder` (404 sans Palotin) : le bandeau
+ne revient plus, sur aucun appareil.
+
+**Choisir avant d'avoir choisi est gratuit et ne compte pas** : `POST /api/student/buddy`
+(`chooseStudentPalotin`) remplace le Palotin tire (200), ou le cree s'il n'y en a pas (201), et note
+`chosen_at` ; deja choisi → 409. `changeStudentPalotin` sur un Palotin tire fait de meme (cout 0,
+`change_count` inchange). Ensuite, la regle du changement ci-dessous.
+
+Le quiz plein ecran s'ouvre encore tout seul sur l'accueil (`PalotinPresence`) pour un eleve
+**sans** Palotin (tirage manque). La page de choix doit etre refaite (autre chantier, David,
+2026-12-08).
+
+⚠️ Ordre de livraison : la migration avant le code (les schemas de reponse
+`palotin-presence.ts` et `student-buddy-fetch.ts` exigent les deux dates).
+
+_Vérifié le 2026-12-08._
 
 ### Comment — Quiz de personnalite + presentation
 
@@ -873,10 +736,10 @@ seulement** (`PalotinPresence`), plus sur toutes les pages de l'espace eleve.
 
 1. Ecran titre : "Choisis ton Palotin !" avec les 3 silhouettes
 2. 4 questions, une par ecran, reponses en gros boutons
-3. Resultat : "On te suggere **[Palotin]** !" avec le Palotin qui se presente (bulle onboarding)
-4. En dessous : les 2 autres Palotins, cliquables, avec leurs bulles aussi
-5. Bouton "Choisir" sur chacun des 3
-6. Confirmation : "Tu pars avec [Palotin] ?" → Oui / Non
+3. Resultat : "On te suggere **[Palotin]** !", puis les 3 Palotins en cartes (le suggere en premier,
+   marque « Suggere »), chacune avec son nom, son sous-titre et sa premiere replique d'onboarding
+4. Cliquer une carte la choisit (pas de bouton « Choisir » separe)
+5. Confirmation : "Tu pars avec [Palotin] ?" → « Oui, c'est parti ! » / « Non, revenir »
 
 **Questions du quiz :**
 
@@ -904,7 +767,9 @@ seulement** (`PalotinPresence`), plus sur toutes les pages de l'espace eleve.
 - B) Un mystere a explorer → Pile
 - C) Plus sympa quand on est bien accompagne → Cotice
 
-**Scoring :** +1 par reponse au Palotin correspondant. Score max 4. En cas d'egalite, les ex-aequo sont mis en avant et l'eleve tranche.
+**Scoring :** +1 par reponse au Palotin correspondant. Score max 4. En cas d'egalite, le premier dans l'ordre giron, pile, cotice est suggere (`scoreQuiz`) ; l'eleve choisit parmi les trois.
+
+_Vérifié le 2026-12-08._
 
 ### Changement de Palotin
 
@@ -924,191 +789,30 @@ paye, journalise. Choix assume : un changement gratuit est moins grave qu'un ele
 changement. Reponses de `POST /api/student/buddy/change` : 404 sans Palotin, 400
 meme Palotin ou solde insuffisant, 409 conflit repete.
 
----
-
-## Decisions prises
-
-- [x] **Personnalites** : 3 Palotins distincts (Giron, Pile, Cotice) — valide
-- [x] **Direction artistique** : Illustration dessinee (IA generative ChatGPT), humanoides, style marionnette grotesque mais attachant → convertie en sprite sheets
-- [x] **Messages** : Mix pre-ecrit (~90%) + IA Groq pour hints (~10%)
-- [x] **Messages pre-ecrits** : 396 textes dans `src/lib/config/buddy-messages.ts` (321 messages contextuels + 30 anecdotes de niveau + 45 idle lore)
-- [x] **Endpoint IA** : Nouveau `/api/buddy-chat` dedie, reutilisant l'infra Groq existante
-- [x] **XP** : Systeme structurant, progression permanente, non achetable
-- [x] **Choix du Palotin** : A la premiere connexion, quiz de personnalite (4 questions) + presentation des 3 + choix libre
-- [x] **Changement de Palotin** : 1er gratuit, puis payant en gidouilles, XP conservee
-- [x] **Animations** : differe — images statiques + CSS simple pour le MVP, Rive envisage pour v2
-- [x] **Mobile** : icone reduite 60px (zone tactile 64px) en bas a droite, bulles au-dessus (max 70% largeur, 4-5s)
-
-- [x] **Skins** : 6 skins de niveau (base, acc.1, acc.2, evolution, prestige, royal) + skins VIP en v2
-- [x] **Skins VIP** : skin debloque pour le Palotin actuel, conserve si changement
-- [x] **Equilibrage XP** : 5000 XP total niv 20, cap 100/jour (hors milestones streak), streak x14 ajoute (100 XP)
-- [x] **Contenu narratif** : 10 anecdotes/Palotin + 15 idle lore/Palotin = 75 textes generes et integres
-- [x] **Role enseignant** : vue agregee + detail au clic, pas d'XP bonus, mode silencieux classe
-- [x] **Interactions sociales** : reactions automatiques passives (niv 17+), skin visible mais pas le niveau, pas de leaderboard
-- [x] **Scope MVP** : roadmap en 5 phases (MVP → v1.1 → v1.2 → v2 → v3)
-
-## Skins detailles
-
-### Skins par niveau (MVP)
-
-| Niveau | Skin             | Description                                     |
-| ------ | ---------------- | ----------------------------------------------- |
-| 1      | **Base**         | Apparence de depart, simple                     |
-| 4      | **Accessoire 1** | Petit chapeau / bandeau / echarpe               |
-| 8      | **Accessoire 2** | Arme heraldique (epee en bois, bouclier, baton) |
-| 12     | **Evolution**    | Look enrichi (vetements detailles, couleurs)    |
-| 16     | **Prestige**     | Evolution majeure (cape, armure legere, aura)   |
-| 20     | **Royal**        | Skin doree, couronne, titre "Palotin Royal"     |
-
-**Assets** : 6 skins x 3 Palotins = 18 images
-
-### Skins VIP (v2, apres validation du concept)
-
-| Skin           | Rarete carte | Description                                           |
-| -------------- | ------------ | ----------------------------------------------------- |
-| **Pirate**     | Rare         | Bandeau sur l'oeil, chapeau tricorne                  |
-| **Savant fou** | Rare         | Blouse blanche, lunettes, cheveux en l'air            |
-| **Sportif**    | Rare         | Maillot, bandeau, baskets                             |
-| **Chevalier**  | Epique       | Armure complete, ecu heraldique                       |
-| **Astronaute** | Epique       | Combinaison spatiale, casque                          |
-| **Pere Ubu**   | Legendaire   | Deguise en mini Pere Ubu (couronne, ventre a spirale) |
-
-**Mecanique** : nouvelle action VIP `unlock_buddy_skin` → debloque le skin pour le Palotin actuel, conserve si changement de Palotin.
+_Vérifié le 2026-12-08._
 
 ---
 
-## Contenu narratif
+## Specifie, jamais construit
 
-### Anecdotes de niveau (10 par Palotin, 30 total)
+La specification d'origine (septembre 2026) prevoyait ce qui suit ; rien n'existe dans le code ni
+en base (verifie le 2026-12-08, `git grep` sur `src` et `supabase/migrations`). Ne pas le presenter
+comme livre :
 
-Debloquees tous les 2 niveaux a partir du niveau 3. Mix lore invente et anecdotes litteraires.
+- **Indices par IA** : endpoint `/api/buddy-chat` (Groq), indices par session, personnalites IA des
+  Palotins. Les Palotins ne donnent aucun indice.
+- **Cartes VIP du Palotin** : actions `unlock_buddy_skin`, `buddy_xp_boost` (XP doublee 24 h),
+  `streak_shield` (protege la Constance).
+- **Skins** : six skins de niveau (niveaux 1, 4, 8, 12, 16, 20), skins VIP, « Palotin Royal »,
+  accessoires visuels. La table `buddy_skins` existe, vide de code.
+- **Deblocages par niveau** autres que `idle_lore` : bonus quotidien d'une gidouille au niveau 10,
+  animations de connexion. Les anecdotes de niveau sont ecrites (`buddyAnecdotes`, 10 par Palotin) mais aucun ecran ne les affiche.
+- **Role enseignant** : l'onglet Palotins montre, par classe, nom, Palotin, niveau (avec barre de
+  progression), Constance et derniere activite (`teacher/gamification/buddies`), plus des agregats
+  de classe (niveau moyen, Constance moyenne, effectif par Palotin) ; **pas** de mode silencieux de
+  classe. Pas d'XP bonus enseignant (decision tenue).
+- **Interactions sociales** : reactions entre Palotins de camarades connectes, icone du Palotin sur
+  la page classe. Pas de classement des Palotins (decision tenue).
+- **Animations Rive**, arcs narratifs, messages IA.
 
-| Niveau | Type       | Theme                                                                 |
-| ------ | ---------- | --------------------------------------------------------------------- |
-| 3      | Lore       | Presentation du Palotin (comment il est devenu Palotin)               |
-| 5      | Lore       | Relation avec les deux autres Palotins                                |
-| 7      | Lore       | Mission ratee pour le Pere Ubu (comique)                              |
-| 9      | Litteraire | Jarry et la creation d'Ubu Roi (15 ans, parodie prof, scandale 1896)  |
-| 11     | Lore       | Secret sur le Pere Ubu                                                |
-| 13     | Litteraire | Origine des noms heraldiques (Giron, Pile, Cotice = formes de blason) |
-| 15     | Lore       | Ce que le Palotin pense vraiment des maths                            |
-| 17     | Litteraire | La pataphysique ("science des solutions imaginaires")                 |
-| 18     | Lore       | Souvenir complice entre les 3 Palotins                                |
-| 20     | Lore       | Confidence exclusive (moment intime)                                  |
-
-### Idle lore (15 par Palotin, 45 total)
-
-Bribes de lore qui apparaissent aleatoirement en idle a partir du niveau 5. Themes : habitudes du Pere Ubu, la Mere Ubu, la chandelle verte, les gidouilles, les autres Palotins, souvenirs de missions.
-
-**Tout le contenu est genere et integre dans `src/lib/config/buddy-messages.ts`.**
-
----
-
-## Role de l'enseignant
-
-### Visibilite
-
-- **Vue agregee** par defaut : repartition Giron/Pile/Cotice, niveau moyen, % d'eleves actifs (streak > 0)
-- **Detail individuel au clic** : Palotin choisi, niveau, XP, streak actuel, streak record
-- Permet de reperer les decrocheurs sans fliquer en permanence
-
-### XP bonus enseignant
-
-- **Non** — l'XP reste pure, se merite uniquement par le travail de l'eleve
-- L'enseignant a deja les gidouilles et cartes VIP comme leviers de recompense
-
-### Mode silencieux classe
-
-- L'enseignant peut activer un **mode silencieux** qui desactive les bulles pour tous les eleves pendant une duree choisie
-- Le buddy reste visible (icone) mais ne parle pas
-- Pas de desactivation individuelle (eviter l'effet punitif)
-- Utile en contexte d'evaluation ou de concentration
-
----
-
-## Interactions sociales
-
-### Interaction entre Palotins (niv 17+)
-
-- **Reactions automatiques passives** : quand deux eleves de la meme classe sont connectes en meme temps, leurs Palotins se commentent mutuellement
-- Ex : "Tiens, le Palotin de [prenom] est en ligne aussi !", "On dirait que [prenom] bosse dur la-bas !"
-- Pas d'envoi de messages par l'eleve, pas d'interaction directe
-- Zero risque, zero effort, cree du lien passif
-
-### Visibilite du Palotin des autres
-
-- **Icone du Palotin visible** a cote du nom sur la page classe, des le niveau 1
-- **Niveau non visible** par les autres — seul le skin montre la progression (pas de chiffre)
-- **Exception** : titre "Palotin Royal" (niv 20) affiche explicitement
-
-### Anti-moquerie
-
-- Pas de leaderboard des niveaux de Palotins
-- Pas de chiffre visible, seul le skin reflète la progression
-- Tout le monde a un Palotin (pas de division "ceux qui ont / ceux qui n'ont pas")
-- Le Palotin de base (niv 1) doit etre visuellement cool, juste plus simple
-- Les reactions automatiques entre Palotins sont toujours positives ou droles
-
----
-
-## Roadmap
-
-### MVP (v1) — Le buddy qui marche (~2-3 semaines)
-
-| Feature              | Detail                                                                                        |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| Choix du Palotin     | Quiz 4 questions + presentation + choix libre                                                 |
-| Buddy visible        | Bas-droite desktop (80-100px), icone mobile (60px)                                            |
-| Messages pre-ecrits  | Correct, incorrect, idle, streak, level up, themes, onboarding                                |
-| Systeme XP           | Sources d'XP, cap journalier, table de niveaux 1-20                                           |
-| Streak               | Compteur, bonus XP, perte : Palotin determine (« on repart »)                                 |
-| Niveaux 1-10         | Deblocages : bulles idle, streaks, hints basiques (niv 5), bonus gidouille quotidien (niv 10) |
-| Apparence base       | 1 image par Palotin (6 expressions du character sheet)                                        |
-| DB                   | Tables `student_buddies` + `buddy_skins`                                                      |
-| Dashboard enseignant | Vue agregee + detail au clic                                                                  |
-| Changement Palotin   | 1er gratuit, puis payant                                                                      |
-
-**Pas dans le MVP** : skins de niveau, hints IA, anecdotes, idle lore, interactions sociales, cartes VIP buddy, mode silencieux, animations.
-
-### v1.1 — Le buddy qui parle (~1 semaine)
-
-| Feature              | Detail                                             |
-| -------------------- | -------------------------------------------------- |
-| Anecdotes de niveau  | 10 par Palotin, debloquees tous les 2 niveaux      |
-| Idle lore            | 15 par Palotin, aleatoire a partir du niv 5        |
-| Messages themes      | Commentaires par type d'exercice                   |
-| Reactions cartes VIP | Messages quand l'eleve obtient une carte (niv 14+) |
-
-Contenu deja ecrit (396 textes). Il suffit de brancher la logique de deblocage.
-
-### v1.2 — Le buddy qui evolue (~2 semaines)
-
-| Feature         | Detail                                                    |
-| --------------- | --------------------------------------------------------- |
-| Skins de niveau | 6 skins par Palotin (niv 1, 4, 8, 12, 16, 20) = 18 images |
-| Animations CSS  | Idle (balancement), reactions (bounce, tremblement)       |
-| Niveaux 11-20   | Tous les deblocages restants                              |
-
-Depend des assets visuels.
-
-### v2 — Le buddy social et IA (~3-4 semaines)
-
-| Feature                       | Detail                                                                  |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| Hints IA                      | `/api/buddy-chat` via Groq, hints contextuels                           |
-| Skins VIP                     | Nouvelles cartes `unlock_buddy_skin`, `buddy_xp_boost`, `streak_shield` |
-| Interactions sociales         | Reactions automatiques entre Palotins (niv 17+)                         |
-| Mode silencieux classe        | Controle enseignant                                                     |
-| Icone Palotin sur page classe | Visible par les camarades                                               |
-
-### v3 (si succes) — Le buddy immersif
-
-| Feature             | Detail                                           |
-| ------------------- | ------------------------------------------------ |
-| Animations Rive     | State machine, transitions fluides entre humeurs |
-| Arcs narratifs      | Mini-quetes, histoire suivie                     |
-| Messages IA etendus | Commentaires contextuels rares                   |
-
----
-
-## Toutes les decisions sont prises. La spec est complete et prete pour le plan d'implementation.
+_Vérifié le 2026-12-08 (aucune trace de ces points dans `src` ni `supabase/migrations`, hors la table `buddy_skins`, ses types et `equipped_skin_id`)._

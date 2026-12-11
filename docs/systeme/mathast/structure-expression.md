@@ -3,10 +3,13 @@ couvre:
   - 'src/lib/mathAST/structure/**'
   - 'src/lib/components/structure/**'
   - src/lib/dictionary/parentheses-advice-grade.ts
+verifie: 2026-12-08
 ---
 
 # Structure d'une expression
 
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
+>
 > Outil **« Structure d'une expression »** : page de mise au point `/dev/structure` (admin seul, ex-`/test-structure`), vitrine publique `/demo/structure`
 > ([utilitaires-et-demos.md](../utilitaires-et-demos.md)) ; moteur `src/lib/mathAST/structure/`
 > ([README.md](README.md)). Héritier d'Algebria (outil Flash/Haxe de David, Sésamath, article 487
@@ -37,7 +40,7 @@ l'expression demande les relatifs ou les priorités de 5e.
 | Q12 | Mots cliquables              | la **même fiche que dans les énoncés** (niveau de l'élève) ; définitions manquantes proposées par Claude, validées par David.                                                                                                                                                                                                                 |
 | Q13 | Deux termes avec « − »       | « la différence de 5 et 3 » (exactement deux termes), à tous les niveaux.                                                                                                                                                                                                                                                                     |
 | Q14 | Élève de 6e ou avant         | message si une suite **mêle `+` et `−` sur 3 termes ou plus**, ou commence par **`−`** ; structure et lecture **masquées** tant que le message est là.                                                                                                                                                                                        |
-| Q15 | Accès                        | page **publique** ; niveau = celui de l'élève connecté (`readReaderGrade`) ; visiteur : pas de message.                                                                                                                                                                                                                                       |
+| Q15 | Accès                        | page **publique** (depuis : `/dev/structure` admin, `/demo/structure` publique, § D) ; niveau = celui de l'élève connecté (`readReaderGrade`) ; visiteur : pas de message.                                                                                                                                                                    |
 | Q16 | Puissance d'un groupe        | base composée OU exposant composé, exposant ≠ 2, 3 : « la puissance 4 de la somme de a et b », « la puissance n + 1 de 2 », « la puissance 2x de e » (exposant en formule, accord au féminin). Base et exposant nombre ou lettre seuls : forme simple, « x puissance 4 », « x puissance n », « e puissance x ».                               |
 | Q17 | Base 10                      | jamais carré ni cube : « le produit de 3 par 10 puissance 2 », « 10 puissance −3 ».                                                                                                                                                                                                                                                           |
 | Q18 | `AB²` lu comme un produit    | rien dans la lecture : chantier séparé (parseur).                                                                                                                                                                                                                                                                                             |
@@ -51,6 +54,8 @@ l'expression demande les relatifs ou les priorités de 5e.
 Programmes (points en base) : relatifs, opposé, priorités opératoires et enchaînement d'additions et
 soustractions de relatifs arrivent en **5e** (5-007, 5-012, 5-013, 5-023) ; avant, calculs avec
 parenthèses (CM1-049, CM2-054). D'où la frontière « 6e ou avant ».
+
+_Vérifié le 2026-12-08._
 
 ## Spécification (validée par David le 2026-10-11)
 
@@ -71,6 +76,8 @@ parenthèses (CM1-049, CM2-054). D'où la frontière « 6e ou avant ».
 | A11 | tactile                                    | un toucher encadre ; un nouveau toucher dans le cadre remonte d'un cran ; l'expression entière reste.    |
 | A12 | expression vide                            | rien (pas de message).                                                                                   |
 | A13 | expression non reconnue ou incomplète      | « Expression non reconnue ou incomplète », pas d'encadré, pas de lecture.                                |
+
+_Vérifié le 2026-12-08._
 
 ### B. La lecture
 
@@ -115,6 +122,8 @@ parenthèses (CM1-049, CM2-054). D'où la frontière « 6e ou avant ».
   image…) : la fiche du dictionnaire au niveau de l'élève, comme dans un énoncé. Un mot absent du
   dictionnaire s'affiche sans lien.
 
+_Vérifié le 2026-12-08._
+
 ### C. Élève de 6e ou avant
 
 | #   | Expression (élève de 6e ou avant)   | Comportement                           |
@@ -127,6 +136,8 @@ parenthèses (CM1-049, CM2-054). D'où la frontière « 6e ou avant ».
 Texte : « Ajoute des parenthèses pour montrer ce que tu calcules d'abord : (5 − 3) + x ou
 5 − (3 + x) ? » — les deux propositions construites depuis l'expression de l'élève.
 
+_Vérifié le 2026-12-08._
+
 ### D. Accès
 
 Page **`/dev/structure`** (ex-`/test-structure`), réservée à l'admin depuis le rangement des pages
@@ -137,6 +148,8 @@ un visiteur (`#lib/components/structure/structure-lexicon.svelte.ts`, partagé p
 
 Points proposés par Claude et acceptés : « x puissance 4 » (B9) ; survol de « sin » = la fonction
 appliquée (A8) ; cadres englobants en pointillés gris (A10).
+
+_Vérifié le 2026-12-08._
 
 ## Comment c'est fait (mesuré, Chromium et WebKit)
 
@@ -181,6 +194,10 @@ appliquée (A8) ; cadres englobants en pointillés gris (A10).
   `\mathord{\class{ubs-gap<k>}{\hspace{…em}\vphantom{…}}}` (largeur animée, hauteur de la
   partie saisie ; un « − » en tête précédé d'un espace est groupé, sinon il devient binaire).
 
+Les mesures de rendu (em, px) ne sont pas refaites (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
+
 ## Le champ de formule (glisser-déposer, lot 2, 2026-10-14)
 
 `#lib/components/structure/StructureField.svelte` : une seule formule, qu'on écrit et qu'on
@@ -189,8 +206,8 @@ et décisions G1-G11 : [structure-glisser-deposer-progress.md](../../wip/structu
 
 - **Réglages** : `structure` (cadres au survol, règles A), `reading` (lecture de l'expression
   entière et de la dernière sous-expression survolée, sens inverse), `move` (glisser, allume
-  `structure`, bouton « Annuler »), `lift` (la carte monte au-dessus de la ligne). Aucun : un
-  champ de saisie ordinaire.
+  `structure`, bouton « Annuler »), `lift` (la carte monte au-dessus de la ligne). `structure` et
+  `lift` sont allumés par défaut ; tous éteints : un champ de saisie ordinaire.
 - **Gestes** : clic court → champ de saisie MathLive, curseur au même endroit relatif (le champ
   n'a ni la taille ni la place de la formule) ; Entrée ou un clic ailleurs garde la saisie,
   Échap l'annule. Appui sur une partie puis mouvement → déplacement (pas de délai : un délai de
@@ -215,6 +232,8 @@ et décisions G1-G11 : [structure-glisser-deposer-progress.md](../../wip/structu
 - **6e ou avant** : message C1 → formule affichée et modifiable, sans cadres ni déplacement ;
   sinon somme avec soustraction figée, × toujours écrit.
 
+_Vérifié le 2026-12-08._
+
 ## Mots ajoutés au dictionnaire pour la lecture (validés par David le 2026-10-11)
 
 Niveaux vérifiés contre les points des programmes en base. Ajout par migration de données
@@ -228,6 +247,8 @@ comme les autres entrées, rien d'autre.
 | racine n-ième      | T_EXP    | TEXP-257 à 269, racines $n$-ièmes (complexes)                  |
 | logarithme décimal | T_TECHNO | TTECHNO-040, unique solution de $10^x = b$, définition sans ln |
 
+_Vérifié le 2026-12-08._
+
 ## Suites décidées, pas commencées
 
 - **L'Atelier** (Q1 : « d'abord un outil dédié, puis l'Atelier ») : phase 0 à ouvrir.
@@ -237,3 +258,5 @@ comme les autres entrées, rien d'autre.
   (la réécriture, `rearrange.ts`) et lot 2 (le champ de formule, ci-dessus) livrés ; lot 3 :
   phrase de refus sur un numérateur ou un dénominateur (G7), flèches du clavier (E6) ; puis
   l'Atelier.
+
+_Vérifié le 2026-12-08._

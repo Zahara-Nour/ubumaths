@@ -1,6 +1,6 @@
 /**
  * Tests d'hypothèse et intervalles de confiance : cas limites, refus, conditions
- * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md` § 1, § 2).
+ * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 1, § 2).
  * Les valeurs elles-mêmes sont dans `tests-reference.test.ts`.
  */
 import { describe, it, expect } from 'vitest';

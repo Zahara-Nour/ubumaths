@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'src/lib/mathAST/tidy/**'
+verifie: 2026-12-08
 ---
 
 # `tidy()` — la mise au propre sans développement
@@ -16,6 +17,7 @@ réponses (§G.3).
 > Réécrit d'après le code le 2026-10-20 : tout ce qui suit est codé, les
 > exemples sont mesurés. Les lettres de section (§A–§F) sont citées dans le
 > code : ne pas les renuméroter.
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## 0. Les décisions fondatrices (David, 2026-09-20)
 
@@ -23,12 +25,14 @@ réponses (§G.3).
    **décide l'équivalence**. Une nouvelle fonction, **`tidy`**, met une
    expression au propre **sans jamais développer** ; c'est elle que `simplify`
    utilise. Le principe vient de la forme canonique du Compute Engine (mesurée
-   dans le relevé), pas son code : leurs `Terms` ratent `x+x` et `x²+x²`.
+   dans le relevé), pas son code : leurs `Terms` ratent `x+x` et `x²+x²` (non vérifié le
+   2026-12-08 : mesure du relevé, hors du dépôt).
 2. **Les grandeurs sont équivalentes à conversion près** : `12000 m ≡ 12 km`,
    `20 °C ≡ 293,15 K`. C'est `normalize` qui convertit en unités de base.
 3. **`simplify` écrit une grandeur numérique dans l'unité adaptée à son ordre
-   de grandeur**, en décimal, comme le mode `best` de `evaluateWithUnits`
-   (`12000 m → 12 km`, `3600 s → 1 h`) — révisé : unités scolaires (§D.3).
+   de grandeur**, en décimal, comme le mode `best` de l'ancien `evaluateWithUnits`
+   (`12000 m → 12 km`, `3600 s → 1 h`) — révisé : unités scolaires (§D.3), puis, par
+   défaut depuis le 2026-11-02, une unité tapée (`unitChoice: 'written'`, §G.1).
 4. **Ce qui entre dans `tidy` : quatre tests** (David, 2026-10-22, chantier simplify-carte, S1-S4 ;
    [ADR 0032](../../adr/0032-la-forme-affichee-se-choisit-par-le-but.md)). Une réécriture n'entre
    dans `tidy` que si elle passe les quatre :
@@ -46,6 +50,8 @@ réponses (§G.3).
    absorbants, termes semblables, calculs numériques, fractions numériques, ordre (§A). Les
    gardes que les appelants recopiaient autour de `tidy` (« le réécrirait en fraction »,
    « simplifierait `x/x` »…) étaient exactement ses écarts à cette définition : elles ont disparu.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -73,7 +79,8 @@ forme canonique du Compute Engine, qui est une expression).
   en un seul passage, `provenSign` : « positif » et « positif ou nul » se relisaient l'un l'autre à
   chaque étage d'une somme, et `(n+1)^100` développé ne rendait pas la main, écart V163,
   2026-12-01). Les bornes de
-  sin et cos (entre −1 et 1, `structuralBounds` de `limits/bounded.ts`) le prouvent aussi :
+  sin et cos (entre −1 et 1, `exactBounds` de `tidy/bounds.ts`, en rationnels exacts — pas
+  `limits/bounded.ts`, qui borne en flottants) le prouvent aussi :
   `(sin(x)+2)/(sin(x)+2) → 1`, `ln(2−cos(x)) − ln(2−cos(x)) → 0`, `√(1+cos(x))` défini partout —
   donc aucune condition dite pour elles (`.dériver ln(sin(x)+2)` ne dit pas « pour sin(x) + 2 > 0 » ;
   David, 2026-11-29). Une borne touchée (`sin(x) + 1`) ou un paramètre hors du sinus (`a·sin(x) + 2`)
@@ -105,30 +112,36 @@ terme étant un **coefficient rationnel exact** multiplié par des **facteurs**
 (base opaque + exposant rationnel) ; il accumule, regroupe, range, puis
 reconstruit l'AST (`build.ts`, qui décide aussi des parenthèses).
 
-| fichier            | rôle                                                                |
-| ------------------ | ------------------------------------------------------------------- |
-| `index.ts`         | point d'entrée, `stripUnnecessaryBrackets` en pré-traitement        |
-| `collect.ts`       | décomposition en termes, regroupements, unités, narration           |
-| `order.ts`         | l'ordre canonique des termes et des facteurs (étape 8)              |
-| `build.ts`         | reconstruction de l'AST (signes, barres de fraction, parenthèses)   |
-| `affine.ts`        | l'arithmétique des températures (§D.2)                              |
-| `terms.ts`         | `tidyTerms` : chaque terme au propre, ordre des termes gardé (§G.1) |
-| `step-recorder.ts` | les étapes racontées à l'élève (§G.1)                               |
+| fichier            | rôle                                                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `index.ts`         | point d'entrée, `withImpliedParentheses` et `stripUnnecessaryBrackets` en pré-traitement, `tidyWithConditions` |
+| `collect.ts`       | décomposition en termes, regroupements, unités, narration                                                      |
+| `order.ts`         | l'ordre canonique des termes et des facteurs (étape 8)                                                         |
+| `build.ts`         | reconstruction de l'AST (signes, barres de fraction, parenthèses)                                              |
+| `affine.ts`        | l'arithmétique des températures (§D.2)                                                                         |
+| `terms.ts`         | `tidyTerms` : chaque terme au propre, ordre des termes gardé (§G.1)                                            |
+| `step-recorder.ts` | les étapes racontées à l'élève, `TidyOptions` (§G.1)                                                           |
+| `sign.ts`          | signe prouvé, « défini partout », conditions de définition (S3)                                                |
+| `bounds.ts`        | bornes exactes de sin et cos (S3)                                                                              |
+| `conditions.ts`    | conditions de `tidyWithConditions`, `domainLoss`, `domainChanges` (§G.1)                                       |
+| `decimal.ts`       | écriture décimale finie d'un rationnel (§A.3)                                                                  |
+| `duration.ts`      | durées en h-min-s (§G.1)                                                                                       |
+| `types.ts`         | `TidyTerm`, `TidyFactor`, `TidyCondition`                                                                      |
 
 **Ce qu'il fait** :
 
-| étape                                  | comportement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | brique existante                             |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| 1. aplatir                             | `(a+b)+c` → somme à trois termes ; `(a·b)·c` → produit à trois facteurs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `flattenSumShallow`, `flattenProductShallow` |
-| 2. parenthèses                         | celles que la priorité rend inutiles disparaissent ; celles d'une somme dans un produit ou sous une puissance restent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `stripUnnecessaryBrackets`                   |
-| 3. neutres et signes                   | `x+0 → x`, `x·1 → x`, `x·0 → 0`, `x/1 → x`, `0/x → 0`, `−(−x) → x`, `+x → x`, `x+(−3) → x−3`, `x/(−y) → −x/y`, `(−x)/(−y) → x/y`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `removeNullTermsAST`, `removeSignsAST`       |
-| 4. arithmétique exacte entre littéraux | `2·3·x → 6x`, `2/6+1/4 → 7/12`, `2/4·6/8 → 3/8`, `3/6 → 1/2` — fractions irréductibles ; un décimal reste décimal (§A.3)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `extractRational`, `foldCoefficients`        |
-| 5. termes semblables                   | clé = `hashMathNode` du terme mis au propre, coefficient rationnel replié : `x+x → 2x`, `3x+2x−x → 4x`, `2x+3−x+1 → x+4`, **`2(x+1)²+3(x+1)² → 5(x+1)²`**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `hashMathNode`, `extractRational`            |
-| 6. facteurs semblables                 | même base → exposants additionnés : `x·x → x²`, `x·x·x → x³`, `x²·x³ → x⁵`, `x/x² → 1/x`, `(x+1)²·(x+1) → (x+1)³` — `x/x` et `x²/x` restent (domaine, §A) ; **exponentielles identiques regroupées** (Q29, David, 2026-10-24) : règle des exposants, `eˣ·eˣ → e^{2x}`, `(eˣ)²·eˣ → e^{3x}`, `2ˣ·2ˣ → 2^{2x}` ; une puissance tapée seule reste (`(eˣ)²`), deux exposants différents aussi (`eˣ·e^{−x}` : `réduire`, Q31)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `hashMathNode`                               |
-| 7. radicaux numériques                 | `√9 → 3`, `√8 → 2√2`, `√2·√8 → 4`, `√12+√3 → 3√3` (extraction puis étape 5)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `simplifyRadicals` (`normal/rules`)          |
-| 8. ordre canonique                     | termes : degré décroissant, puis alphabétique, constante en dernier (`x+4`, `8x²+17x+1`, `4hx+2h²`, `x²cos(x)+2x sin(x)`) ; **le degré ne compte que les inconnues** (Q14, décision de David, 2026-10-26) : `√2`, `π`, `e`, `ln 2`, `cos 1` sont de degré 0 comme un nombre (`x+√2`, `2x+ln 2`, `x²+2x+√5`, `x²+πx`, `x+1+√2` — le rationnel d'abord entre constantes), `i` garde son degré 1 (l'écriture des complexes ne change pas) ; **somme sans variable** (`e`, `i`, `π` sont des constantes ; décision de David, 2026-10-12) : le rationnel passe en tête, comme dans les manuels (`1+√5`, `3+2√2`, `1+ln 2`, `1+π`, `½+√3`, `-3(1+√2)`) — négatif, seulement si tous les autres termes le sont (`-1-√2`, mais `√2-1`) ; une fonction de l'énoncé est une inconnue (`f(2)+1`, `f'(1)+3` gardent leur ordre), une fonction usuelle en un nombre non (`1+2sin(1)`) ; **nombre complexe** (décision de David, 2026-10-12) : forme algébrique a + ib, la partie réelle (les termes sans `i`) en tête, même négative ou irrationnelle (`-2+3i`, `-1+i√3`, `-1-i`, `-√2+i`, `π+i`, `√2-1+i`) ; la partie réelle se range comme un réel, `i` doit y être un facteur d'exposant 1 (`e^{iπ/3}-1`, `x+iy` gardent leur ordre) ; **partie imaginaire sous une barre de fraction** (V35, décisions de David, 2026-11-03 et 2026-11-27) : la fraction d'abord, `i` derrière, dans une somme ou seul (`-½+(√3/2)i`, `1+(3/2)i`, `√3/2+(1/2)i`, `(√3/2)i`), sauf avec π (`e^{iπ/3}` garde `iπ/3`) ou une inconnue (`ix/2`) ; sans fraction rien ne change (`-1+i√3`, `2i√3`) ; sous un `−`, que `tidy` ne distribue pas, une partie réelle négative ne passe pas en tête, pour éviter le double signe (`-(i-2)`, `-3(i-2)`, mais `-(2+i)`) ; étape propre `tidy-number-first`, « On écrit le nombre en tête », pour les deux règles ; **facteurs** (Q13, décision de David, 2026-10-23) : nombre, constantes, **valeurs** — une fonction usuelle en un nombre (`√2`, `ln 2`, `sin 1`, ` | −3                                           | `), rangée comme un coefficient (Q30, décision de David, 2026-10-24 : `2√2 x`, `√2(x+1)`, `ln(2) x`, `1/(ln(2) x)`, `2 ln(2) x·2^{x²}`; une fonction de l'énoncé reste une inconnue :`x f(2)`) —, lettres et leurs puissances (`x²`, `xⁿ`), parenthèses (sommes et leurs puissances), fonctions d'une inconnue (ordre alphabétique : `ln x`, `sin x`, `√x`, ` | x   | `), exponentielles, base sans inconnue (`eˣ`, `2ˣ`, `(1/2)ˣ`), le reste — `6x(x²+1)²`, `(x+1)eˣ`, `x(x+1)eˣ`, `(2x+1)cos x`, `ln(2)·2ˣ`, `2cos(x)e^{sin x}` ; **entre deux parenthèses, l'ordre écrit** (`(x-1)(x+2)`, `(1-√2)(1+√2)`restent ; les termes semblables se regroupent quand même, clé triée :`2(x-1)(x+1)+3(x+1)(x-1) → 5(x-1)(x+1)`) ; codé (`tidy/order.ts`) : les constantes forment la première catégorie de facteurs, dans l'ordre `e`, `i`, `π`, devant toute lettre latine (minuscule ou majuscule) et grecque (`\pi a`, `\pi A`, `\pi\alpha`, `e a`, `i x`, `i\beta`, `e^{i\pi}`) ; clés `\euler` (`toCustom`écrit`e`, 2026-10-10) et `\i` (`complex(0, 1)`, 2026-10-11) | `tidy/order.ts` (l'ancien `sortTermsAndFactorsAST` est défectueux : `3x+2x−x → −x+2x+3x`) |
-| 9. fonctions                           | arguments mis au propre ; `sin(x)²` et `sin²(x)` : une seule forme, le `superscript` (comme `normalize` depuis la PR #376)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                              |
-| 10. grandeurs                          | voir §D                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `selectBestUnit`, `normalizeToBase`          |
+| étape                                  | comportement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | code                                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 1. aplatir                             | `(a+b)+c` → somme à trois termes ; `(a·b)·c` → produit à trois facteurs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `flattenSumShallow`, `flattenProductShallow`                                                                 |
+| 2. parenthèses                         | celles que la priorité rend inutiles disparaissent ; celles d'une somme dans un produit ou sous une puissance restent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | `stripUnnecessaryBrackets`, `withImpliedParentheses`                                                         |
+| 3. neutres et signes                   | `x+0 → x`, `x·1 → x`, `x·0 → 0`, `x/1 → x`, `0/x → 0`, `−(−x) → x`, `+x → x`, `x+(−3) → x−3`, `x/(−y) → −x/y`, `(−x)/(−y) → x/y`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `collect.ts`                                                                                                 |
+| 4. arithmétique exacte entre littéraux | `2·3·x → 6x`, `2/6+1/4 → 7/12`, `2/4·6/8 → 3/8`, `3/6 → 1/2` — fractions irréductibles ; un décimal reste décimal (§A.3)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `extractRational`, `normal/rational`                                                                         |
+| 5. termes semblables                   | clé = `hashMathNode` du terme mis au propre, coefficient rationnel replié : `x+x → 2x`, `3x+2x−x → 4x`, `2x+3−x+1 → x+4`, **`2(x+1)²+3(x+1)² → 5(x+1)²`**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `hashMathNode`, `extractRational`                                                                            |
+| 6. facteurs semblables                 | même base → exposants additionnés : `x·x → x²`, `x·x·x → x³`, `x²·x³ → x⁵`, `x/x² → 1/x`, `(x+1)²·(x+1) → (x+1)³` — `x/x` et `x²/x` restent (domaine, §A) ; **exponentielles identiques regroupées** (Q29, David, 2026-10-24) : règle des exposants, `eˣ·eˣ → e^{2x}`, `(eˣ)²·eˣ → e^{3x}`, `2ˣ·2ˣ → 2^{2x}` ; une puissance tapée seule reste (`(eˣ)²`), deux exposants différents aussi (`eˣ·e^{−x}` : `réduire`, Q31)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `hashMathNode`                                                                                               |
+| 7. radicaux numériques                 | `√9 → 3`, `√8 → 2√2`, `√2·√8 → 4`, `√12+√3 → 3√3` (extraction puis étape 5)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | `extractPerfectPower` (`normal/radical`)                                                                     |
+| 8. ordre canonique                     | termes : degré décroissant, puis alphabétique, constante en dernier (`x+4`, `8x²+17x+1`, `4hx+2h²`, `x²cos(x)+2x sin(x)`) ; **le degré ne compte que les inconnues** (Q14, décision de David, 2026-10-26) : `√2`, `π`, `e`, `ln 2`, `cos 1` sont de degré 0 comme un nombre (`x+√2`, `2x+ln 2`, `x²+2x+√5`, `x²+πx`, `x+1+√2` — le rationnel d'abord entre constantes), `i` garde son degré 1 (l'écriture des complexes ne change pas) ; **somme sans variable** (`e`, `i`, `π` sont des constantes ; décision de David, 2026-10-12) : le rationnel passe en tête, comme dans les manuels (`1+√5`, `3+2√2`, `1+ln 2`, `1+π`, `½+√3`, `-3(1+√2)`) — négatif, seulement si tous les autres termes le sont (`-1-√2`, mais `√2-1`) ; une fonction de l'énoncé est une inconnue (`f(2)+1`, `f'(1)+3` gardent leur ordre), une fonction usuelle en un nombre non (`1+2sin(1)`) ; **nombre complexe** (décision de David, 2026-10-12) : forme algébrique a + ib, la partie réelle (les termes sans `i`) en tête, même négative ou irrationnelle (`-2+3i`, `-1+i√3`, `-1-i`, `-√2+i`, `π+i`, `√2-1+i`) ; la partie réelle se range comme un réel, `i` doit y être un facteur d'exposant 1 (`e^{iπ/3}-1` garde son ordre ; `x+iy` se range comme une somme à inconnues : `iy+x`) ; **partie imaginaire sous une barre de fraction** (V35, décisions de David, 2026-11-03 et 2026-11-27) : la fraction d'abord, `i` derrière, dans une somme ou seul (`-½+(√3/2)i`, `1+(3/2)i`, `√3/2+(1/2)i`, `(√3/2)i`), sauf avec π (`e^{iπ/3}` garde `iπ/3`) ou une inconnue (`ix/2`) ; sans fraction rien ne change (`-1+i√3`, `2i√3`) ; sous un `−`, que `tidy` ne distribue pas, une partie réelle négative ne passe pas en tête, pour éviter le double signe (`-(i-2)`, `-3(i-2)`, mais `-(2+i)`) ; étape propre `tidy-number-first`, « On écrit le nombre en tête », pour les deux règles ; **facteurs** (Q13, décision de David, 2026-10-23) : nombre, constantes, **valeurs** — une fonction usuelle en un nombre (`√2`, `ln 2`, `sin 1`, `\|−3\|`), rangée comme un coefficient (Q30, décision de David, 2026-10-24 : `2√2 x`, `√2(x+1)`, `ln(2) x`, `1/(ln(2) x)`, `2 ln(2) x·2^{x²}` ; une fonction de l'énoncé reste une inconnue : `x f(2)`) —, lettres et leurs puissances (`x²`, `xⁿ`), parenthèses (sommes et leurs puissances), fonctions d'une inconnue (ordre alphabétique : `ln x`, `sin x`, `√x`, `\|x\|`), exponentielles, base sans inconnue (`eˣ`, `2ˣ`, `(1/2)ˣ`), le reste — `6x(x²+1)²`, `(x+1)eˣ`, `x(x+1)eˣ`, `(2x+1)cos x`, `ln(2)·2ˣ`, `2cos(x)e^{sin x}` ; **entre deux parenthèses, l'ordre écrit** (`(x-1)(x+2)`, `(1-√2)(1+√2)` restent ; les termes semblables se regroupent quand même, clé triée : `2(x-1)(x+1)+3(x+1)(x-1) → 5(x-1)(x+1)`) ; codé (`tidy/order.ts`) : les constantes forment la première catégorie de facteurs, dans l'ordre `e`, `i`, `π`, devant toute lettre latine (minuscule ou majuscule) et grecque (`\pi a`, `\pi A`, `\pi\alpha`, `e a`, `i x`, `i\beta`, `e^{i\pi}`) ; clés `\euler` (`toCustom` écrit `e`, 2026-10-10) et `\i` (`complex(0, 1)`, 2026-10-11) | `tidy/order.ts` (`sortTermsAndFactorsAST`, que `checkForm` utilise encore, range mal : `3x+2x−x → −x+2x+3x`) |
+| 9. fonctions                           | arguments mis au propre ; `sin(x)²` et `sin²(x)` : une seule forme, le `superscript` (comme `normalize` depuis la PR #376)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                              |
+| 10. grandeurs                          | voir §D                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `schoolFamily`, `recognizeDerivedUnit`, `exactConversion`                                                    |
 
 Compléments mesurés :
 
@@ -162,6 +175,8 @@ Compléments mesurés :
 
 Un **décimal reste décimal** (§A.3) : `0,5+0,25 → 0,75`, `x×0,5 → 0,5x`.
 
+_Vérifié le 2026-12-08._
+
 ### A.1 Fraction de sommes (décisions de David, 2026-10-20)
 
 Quand le numérateur ou le dénominateur est une somme, la fraction est rendue
@@ -192,8 +207,9 @@ division). Code : `reduceFractionOfSums` dans `collect.ts`.
 | `2x/3 + 1/3`      | inchangé    | `tidy` ne réunit pas deux fractions en une             |
 
 La réduction travaille sur le **terme déjà accumulé** (coefficient × facteurs),
-pas sur la fraction telle qu'elle est écrite : `−(6x+3)/9`, `(x(6x+3))/(9x)`
-et `(6x+3)/9` donnent tous `(2x+1)/3`, et `tidy` reste idempotent. Deux
+pas sur la fraction telle qu'elle est écrite : `(6x+3)/9 → (2x+1)/3`,
+`−(6x+3)/9 → −(2x+1)/3`, `(x(6x+3))/(9x) → x(2x+1)/(3x)` (le `x` reste, S3), et
+`tidy` reste idempotent. Deux
 garde-fous, issus de la revue de la PR :
 
 - **pas d'annulation cachée** : si la somme réduite devient égale à un facteur
@@ -233,23 +249,26 @@ Hors périmètre : une somme dont un terme contient lui-même une somme
 (`(2(x+1)+4)/2`), une grandeur avec unité, un nœud opaque, une somme à
 exposant non entier.
 
+_Vérifié le 2026-12-08._
+
 ### A.2 Ce que `tidy` ne fait pas (mesuré)
 
-| non fait                                 | exemple qui ressort tel quel                     | à qui c'est                        |
-| ---------------------------------------- | ------------------------------------------------ | ---------------------------------- |
-| développer, distribuer un signe          | `(x+1)²`, `x(x+1)`, `(x+1)(x−1)`, `−(x+2)`       | `simplify` (si moins cher, §B)     |
-| factoriser, simplifier par une variable  | `(x²−1)/(x+1)`                                   | `simplify`, `pedagogical-simplify` |
-| réunir des fractions à variables         | `1/x + 1/y`, `2x/3 + 1/3`                        | —                                  |
-| appliquer une identité                   | `sin²x+cos²x`, `ln(eˣ)`, `e^{ln 2}`, `eˣ·e^{2x}` | règles de motif, `normalize`       |
-| évaluer une fonction, utiliser la parité | `sin(0)`, `cos(−x)`                              | `normalize`                        |
-| radical à variable, radical non carré    | `√(x²)`, `∛8` ; `√x·√x → √x²` (pas `x`)          | —                                  |
-| valeur absolue                           | `\|−3\|`, `\|x\|²`                               | —                                  |
-| ce qui n'a pas de valeur                 | `0⁰`, `x/0`                                      | —                                  |
+| non fait                                 | exemple qui ressort tel quel                                             | à qui c'est                        |
+| ---------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------- |
+| développer, distribuer un signe          | `(x+1)²`, `x(x+1)`, `(x+1)(x−1)`, `−(x+2)`                               | `simplify` (si moins cher, §B)     |
+| factoriser, simplifier par une variable  | `(x²−1)/(x+1)`                                                           | `simplify`, `pedagogical-simplify` |
+| réunir des fractions à variables         | `1/x + 1/y`, `2x/3 + 1/3`                                                | —                                  |
+| appliquer une identité                   | `sin²x+cos²x` (rangé : `cos²x+sin²x`), `ln(eˣ)`, `e^{ln 2}`, `eˣ·e^{2x}` | règles de motif, `normalize`       |
+| évaluer une fonction, utiliser la parité | `sin(0)`, `cos(−x)`                                                      | `normalize`                        |
+| radical à variable, radical non carré    | `√(x²)`, `∛8` ; `√x·√x → √x²` (pas `x`)                                  | —                                  |
+| valeur absolue                           | `\|−3\|`, `\|x\|²`                                                       | —                                  |
+| ce qui n'a pas de valeur                 | `0⁰`, `x/0`                                                              | —                                  |
 
-⚠️ **Écart connu (mesuré le 2026-10-23, lot 4c)** : le `−(x+2)` gardé suppose un
-nœud de parenthèse. Un arbre construit par le moteur, `x(2x+1) − (x²+x+1)` sans
-ce nœud, est aplati par `flattenSumShallow` et le − est distribué
-(`x(2x+1) − x² − x − 1`). `tidyTerms` le contourne (§G.1) ; `tidy` non.
+Un arbre construit par le moteur, `x(2x+1) − (x²+x+1)` sans nœud de parenthèse,
+garde lui aussi son `−(…)` : `withImpliedParentheses` (§A, Q40) a fermé l'écart
+relevé au lot 4c.
+
+_Vérifié le 2026-12-08._
 
 ### A.3 Le registre décimal (S1, David, 2026-10-22 ; Q3, Q8 le 2026-10-23 ; Q9 le 2026-11-02)
 
@@ -258,8 +277,8 @@ un opérande est une fraction — **une barre de fraction en est une**, quel que
 soit son dénominateur (Q3, Q9), un facteur resté au dénominateur aussi
 (`0,5·x⁻¹`) — ou si le résultat n'a pas
 d'écriture décimale finie. Un entier ne compte ni pour l'un ni pour l'autre.
-Code : `Accumulator.decimal` / `.fraction` / `.bar`, `readsFraction` et
-`TidyTerm.decimal` dans `collect.ts`, rendu par `buildTermMagnitude`.
+Code : `Accumulator.decimal` / `.fraction` / `.bar` et `readsFraction` dans `collect.ts`,
+`TidyTerm.decimal` (`types.ts`), rendu par `buildTermMagnitude` (`build.ts`).
 
 | entrée       | sortie    | pourquoi                                          |
 | ------------ | --------- | ------------------------------------------------- |
@@ -299,6 +318,8 @@ si la racine est irrationnelle — `√0,5 → √2/2`, `√0,2 → √5/5`,
 Limite connue : un exposant décimal devient une fraction (`x^{0,5} → x^{1/2}`),
 l'exposant d'un facteur ne porte pas de registre.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## B. `simplify` avec `tidy`
@@ -308,19 +329,24 @@ Une itération du moteur de réécriture devient :
 1. `tidy` (à la place de `normalizePass` en pré-traitement) ;
 2. règles de motif, sur la forme `tidy` — les motifs `P.sub` et `f^n` la voient
    déjà (PR #376, #377) ;
-3. **développer seulement si moins cher** : candidat = `tidy(denormalize(normalize(x)))`,
-   retenu si son coût est **strictement** inférieur. C'est la seule place où
-   `normalize` intervient dans `simplify`, et la barrière de coût ne juge plus
-   que ça ;
+3. **développer seulement si moins cher** : candidat = `tidy(normalizePass(x))`
+   (`normalizeExtended` puis `denormalizeExtended`), retenu si son coût est
+   **strictement** inférieur — à coût égal, seulement s'il n'a pas plus de termes
+   (une identité passe, `2(x+1) → 2x+2` non). Jamais pour une expression qui porte
+   une température, ni pour un candidat qui écrit une unité absente de la forme
+   mise au propre. C'est la seule place où `normalize` intervient dans `simplify`
+   (`makeTidyThenExpandIfCheaper`, `simplify/simplify.ts`) ;
 4. `tidy` en post-traitement, point fixe.
 
 Conséquences sur le panel : `(x+1)²` reste (21 > 9), `(x+1)²−x² → 2x+1`
 (13 < 18), `(3x+2)²−x²+5x−3 → 8x²+17x+1`, `(x+1)(x−1) → x²−1` (10 < 18),
 `x(x+1) → x²+x` (9 < 13), `2(x+h)²−2x² → 4hx+2h²` (33 < 34, toujours d'un
-point — voir §C.5).
+point — voir le panel, §C).
 
 `normalizeExtended` (infini, zéro signé) : conservé dans l'étape 3 ; `tidy`
 laisse ces nœuds tels quels.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -329,8 +355,8 @@ laisse ces nœuds tels quels.
 > Les cases ⚠️ étaient ouvertes en phase 0 ; le panel figé est
 > `src/lib/mathAST/simplify/__tests__/panel.test.ts`.
 
-Chaque ligne : entrée · attendu · qui le fait. ⚠️ = case encore ouverte du §7
-du relevé, avec la valeur que je propose par défaut.
+Chaque ligne : entrée · attendu · qui le fait. ⚠️ = case ouverte au §7 du
+relevé en phase 0 ; la valeur écrite est celle que le panel a figée.
 
 | entrée                  | attendu                        | qui                                                           |
 | ----------------------- | ------------------------------ | ------------------------------------------------------------- |
@@ -360,7 +386,7 @@ du relevé, avec la valeur que je propose par défaut.
 | `x*(x+1)`               | ⚠️ `x²+x` (§7.4)               | développement, moins cher                                     |
 | `2*x*3*y`               | `6xy`                          | tidy 4 + 8                                                    |
 | `2*3*x*(x^2+1)^2`       | `6x(x²+1)²`                    | tidy 4 + 8                                                    |
-| `exp(x)+x*exp(x)`       | inchangé                       | hors périmètre                                                |
+| `exp(x)+x*exp(x)`       | ni factorisé ni développé      | hors périmètre (rangé : `xeˣ+eˣ`)                             |
 | `2*x*sin(x)+x^2*cos(x)` | ⚠️ `x²cos(x)+2x sin(x)` (§7.6) | tidy 8                                                        |
 | `(x^2-1)/(x+1)`         | `x−1`                          | développement, moins cher                                     |
 | `(x^2+2x+1)/(x+1)`      | `x+1`                          | développement, moins cher                                     |
@@ -386,6 +412,8 @@ de `normalize` :
 | `(x+1)^2*(x+1)`         | `(x+1)³`    | facteurs semblables sur une somme        |
 | `x^2*cos(x)+cos(x)*x^2` | `2x²cos(x)` | clé structurelle indépendante de l'ordre |
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## D. Les grandeurs
@@ -394,18 +422,19 @@ de `normalize` :
 
 `normalize` convertit toute grandeur en unités de base, avec des coefficients
 **rationnels exacts**. Un facteur opaque par unité **de base** (`m`, `s`,
-`kg`, `K`, …), le coefficient replié dans le nombre.
+`g` — `1[kg]` ressort `1000[g]` —, `K`, …), le coefficient replié dans le nombre.
 
 > **Erratum du 2026-09-20 (mesuré après validation)** : la première version
 > disait « `floatToRational` sur les coefficients des définitions ». Faux :
 > `floatToRational(273.15)` rend `8535937499999999/31250000000000`, pas
 > `5463/20`, et `floatToRational(1/3600)` n'est pas `1/3600`. L'exactitude
-> vient de **l'écriture décimale des définitions** (`parseDecimalToRational`
-> sur `"273.15"`, `"0.3048"`, `"1000"` : exact), composée **par unité nommée**
+> vient de **l'écriture décimale des définitions** (`parseDecimalToRational`, par
+> `extractRational`, sur `"273.15"`, `"0.3048"`, `"1000"` : exact ; `units/exact.ts`),
+> composée **par unité nommée**
 > (`km/h` = `1000` × `3600⁻¹` = `5/18`, jamais le flottant `0,2777…`). Deux
 > familles n'ont pas d'écriture décimale finie et demandent une définition
 > exacte : `°F` (`5/9`) et les angles `°`/`deg` (`π/180`, à porter comme
-> multiple **symbolique** de π, ce que `normalize` sait déjà faire : `30° ≡ π/6`).
+> multiple **symbolique** de π, ce que `normalize` sait déjà faire : `30° ≡ π/6 rad`).
 
 | paire                     | attendu                   |
 | ------------------------- | ------------------------- |
@@ -418,14 +447,16 @@ de `normalize` :
 | `1[ft]` ≡ `0.3048[m]`     | vrai (exact : 3048/10000) |
 
 ⚠️ Ceci **remplace** le choix de la PR #376 (un facteur par unité nommée, sans
-conversion) : le test `12[km] ≢ 12000[m]` de `unit-factor.test.ts` bascule.
+conversion) : `unit-factor.test.ts` (`normal/__tests__/`) a basculé, `12[km]` y ressort
+`12000[m]`.
 
-### D.2 Températures — les règles de `evaluateWithUnits`, reprises telles quelles
+_Vérifié le 2026-12-08._
 
-Mesuré le 2026-09-20 : l'évaluation existante refuse déjà `20 °C + 5 °C` et
-`2 × 20 °C` (« sum of absolute temperatures is forbidden »), et rend
-`30 °C − 20 °C → 10 K`, `20 °C + 5 K → 25 °C`. `normalize` applique les mêmes
-règles, **sans lever d'exception** :
+### D.2 Températures — les règles de l'ancien `evaluateWithUnits`, reprises telles quelles
+
+L'ancienne évaluation (`evaluateWithUnits`, retirée depuis) refusait `20 °C + 5 °C` et
+`2 × 20 °C`, et rendait `30 °C − 20 °C → 10 K`, `20 °C + 5 K → 25 °C`. `normalize`
+applique les mêmes règles, **sans lever d'exception** :
 
 | expression       | forme normale                       | équivalences attendues             |
 | ---------------- | ----------------------------------- | ---------------------------------- |
@@ -447,7 +478,9 @@ Pourquoi « ça change le sens de même grandeur » : une valeur en °C se lit s
 comme une température absolue (20 °C = 293,15 K), soit comme un écart (une
 hausse de 20 °C = 20 K). La décision 2 choisit la lecture absolue pour une
 grandeur seule ; la différence de deux absolues est un écart. C'est exactement
-la convention de `evaluateWithUnits`.
+la convention de l'ancien `evaluateWithUnits`.
+
+_Vérifié le 2026-12-08._
 
 ### D.3 Affichage (`tidy`, étape 10) — décision 3
 
@@ -458,18 +491,19 @@ la convention de `evaluateWithUnits`.
 > l'option `unitChoice: 'school'`, que plus aucun appelant ne demande, et le repli de
 > `'written'` quand aucune unité tapée ne convient.
 
-Une grandeur **numérique** est écrite dans l'unité qui place sa valeur entre
-0,1 et 1000 (`selectBestUnit`, mode `best`), en **décimal** :
+Une grandeur **numérique** est écrite, en **décimal**, dans une unité scolaire de sa
+famille (`schoolFamily`, `units/selection.ts`) — la phase 0 disait « l'unité qui place sa
+valeur entre 0,1 et 1000 (`selectBestUnit`, mode `best`) » :
 
 > **Erratum 2 du 2026-09-20 (revue de la PR 3, mesuré)** : le mode `best`
 > parcourt la famille de la plus grande unité à la plus petite et retient la
 > première au-dessus du plancher — il rend `5 m → 0,5 dam`, `0,3 kg → 3 hg`,
 > `30 s → 0,5 min`. Décision prise pour `tidy` : **unités scolaires seulement**
-> (km/m/cm/mm, kg/g/mg, L/mL, h/min/s) et **valeur ≥ 1 préférée** — la plus
+> (km/m/cm/mm, km²…mm², m³/L/mL, kg/g/mg, an/j/h/min/s/ms ; une seule unité pour
+> K, A, mol, cd, rad, €, $) et **valeur ≥ 1 préférée** — la plus
 > grande unité scolaire dont la valeur est ≥ 1, sinon la plus petite. D'où
 > `0,005 m → 5 mm` (et non `0,5 cm`, exemple hérité du mode `best`), `600 m → 600 m`, `0,3 kg → 300 g`. Une valeur sans écriture décimale
-> finie garde son unité (`1/3 km`). L'évaluation (`evaluateWithUnits`) garde
-> son mode `best` inchangé.
+> finie garde son unité (`1/3 km`).
 
 | entrée          | attendu   |
 | --------------- | --------- |
@@ -485,29 +519,36 @@ Une grandeur **numérique** est écrite dans l'unité qui place sa valeur entre
 Cas limites :
 
 - **grandeur symbolique** (`x[m]`, `v[km/h]·t[h]`) : pas de choix d'unité, unité
-  composée mise au propre (`v t km`) ;
-- **unité composée sans famille** (`kg·m/s²`) : `selectBestUnit` rend l'unité de
-  base ; on affiche l'unité dérivée reconnue quand il y en a une (`N`), c'est
-  `recognizeDerived` du mode `best` ;
-- **températures** : **jamais** de `selectBestUnit` — mesuré, il ignore le
-  décalage (`20[°C]` → `20 K`, faux). Une température s'affiche dans l'unité
+  composée mise au propre (`t v km`) ;
+- **unité composée sans famille** (`kg·m/s²`) : on affiche l'unité dérivée
+  reconnue quand il y en a une (`N`, `recognizeDerivedUnit` de
+  `units/conversion.ts`) ; en `'written'`, l'unité tapée passe d'abord
+  (`3[kg·m/s²]` reste) ;
+- **températures** : **jamais** de changement d'unité (`selectBestUnit` ignorait
+  le décalage : `20[°C]` → `20 K`, faux). Une température s'affiche dans l'unité
   écrite par l'utilisateur ; une différence en K.
 - **nombre exact vs décimal** : la valeur d'une grandeur avec unité s'écrit en
   décimal si elle est finie ; un nombre sans unité suit son registre (§A.3) :
   `7/12`, `2√2`, `0,75`.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## E. Cas limites et erreurs (toutes fonctions)
 
-- `tidy` sur une relation, une matrice, un morceau, une limite : enfants mis
-  au propre, nœud conservé.
+- `tidy` sur une relation, une matrice, un morceau, une limite (et une
+  expression logique, un complexe, une composition) : enfants mis au propre,
+  nœud conservé (`tidyStructure`, `collect.ts`) ; infini et zéro signé rendus tels
+  quels.
 - `tidy` sur une composition d'unités affines interdite : nœud conservé, pas
   d'exception ; `areEquivalent` rend `false` sans lever.
 - Une expression sans variable ni unité qui n'est pas un rationnel exact
-  (`√2+1`, `π/3`) : conservée telle quelle, jamais évaluée en décimal.
+  (`√2+1`, `π/3`) : jamais évaluée en décimal (seulement rangée : `1+√2`).
 - Coût : `tidy` ne consulte jamais la fonction de coût. Seule l'étape 3 de
   `simplify` compare.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -515,11 +556,14 @@ Cas limites :
 
 - `normalize` reste le seul décideur d'équivalence ; `areEquivalent` ne
   regarde jamais `tidy`.
-- `pedagogical-simplify` continue d'appliquer ses règles à l'AST brut, puis
-  `normalize` en phase B ; il pourra adopter `tidy` plus tard, hors de ce
-  chantier.
-- Les deux appelants de `simplify` (commande `.simplify` du REPL,
-  `simplifyExact` du grapheur) sont mesurés avant/après, panel en main.
+- `pedagogical-simplify` applique ses règles (phase A), puis met au propre
+  par `tidy` en racontant ses gestes (`tidyAsSteps`, `reduce-steps.ts`, intentions
+  `reduire` et `auto`).
+- `simplify` est appelée par la console de mathAST (`cli/core/`), la conduite
+  (`conduite/line.ts`) et le développement de Taylor (`taylor/expand.ts`) ;
+  `simplifyExact` (géométrie) passe par `evaluate`, pas par `simplify`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -571,7 +615,8 @@ Cas limites :
   simplification n'a pas lieu. Sans condition à poser, le résultat est
   celui de `tidy`. Écriture : `describeConditions` (`x ≠ −1`, `x \neq -1` ; sur la lettre si
   l'expression est affine en une seule lettre, entière sinon : `x^2−1 ≠ 0`). Le moteur :
-  `settings.conditions` dans `collect.ts`, aux deux refus de S3 (`keepDomain`, somme nulle).
+  `settings.conditions` dans `collect.ts`, aux refus de S3 (`keepDomain`, `keepsUnderBar`,
+  somme nulle).
 - **`domainLoss(before, after)`** (`tidy/conditions.ts`) : ce que `after` a perdu du domaine de
   `before` — `[]` si rien, `null` si une condition perdue ne s'écrit pas. Comparaison
   des conditions de définition (dénominateurs, `ln`, racines, puissances), indépendante de
@@ -646,13 +691,18 @@ domain)`** : `cos u ≠ 0` ou `sin u ≠ 0` (familles π/2 + kπ, kπ, que `cond
   parenthèse : `tidy` la garde (§A), et `tidyTerms` ne l'ouvre que si cela
   regroupe des termes (`x − 1 − (x + 1) → −2`).
 
+_Vérifié le 2026-12-08._
+
 ### G.2 Qui appelle `tidy`
 
-`simplify` (§B), l'Atelier (`src/lib/atelier/`), `solve`, les variations, les
-limites, la réciproque, l'intégration (forme de classe, valeur interdite), les
-dérivées des corrections (`withTidyStep`, par `finalDerivative` : `tidy` autour de
-la politique `auto`), le REPL, la lecture de la valeur
-d'une grandeur (`questions/units/parser.ts`).
+`simplify` (§B), `pedagogical-simplify` (§F), l'Atelier (`src/lib/atelier/`), `solve`
+(`pedagogical-solve`), les variations, les limites, la réciproque, l'intégration (forme
+de classe, valeur interdite), les dérivées des corrections (`withTidyStep`, par
+`finalDerivative` : `tidy` autour de la politique `auto`), le REPL (`cli/`),
+l'évaluation (`eval/`), la génération des questions (`questions/generator/`, ubumark),
+la lecture de la valeur d'une grandeur (`questions/units/parser.ts`).
+
+_Vérifié le 2026-12-08._
 
 ### G.3 ⚠️ La validation des réponses n'utilise pas `tidy`
 
@@ -663,13 +713,17 @@ attendu dans sa propre chaîne (`buildASTPipeline` : `reduceRadicalsAST`,
 compare les LaTeX. Les deux définitions de « propre » peuvent diverger (ordre
 des termes notamment).
 
+Seule exception : un calcul tapé dans un trou à unité (`2×3 m`, `3m+2m`) est
+réduit à une grandeur par `tidy` (`questions/units/student-calculation.ts`) avant
+d'être comparé comme toute réponse ; sa forme reste jugée sans `tidy`.
+
+_Vérifié le 2026-12-08._
+
 ## H. Historique
 
 - 2026-09-20 : phase 0, décisions fondatrices (§0), contrat (§A).
 - 2026-09-21 : narration (G.1).
 - 2026-09-27 : `unitChoice: 'written'`.
-- 2026-11-02 : `unitChoice: 'written'` par défaut, une unité tapée (moins de
-  chiffres) ; durées en h-min-s (`durations`) ; chantier registre-reference.
 - 2026-10-06 : ordre des sommes de degré 1, signe des sommes toutes négatives.
 - 2026-10-12 : rationnel en tête, forme a + ib (étape 8).
 - 2026-10-20 : fraction de sommes irréductible (§A.1) ; document réécrit
@@ -702,3 +756,9 @@ des termes notamment).
   chasse : `0,5/x → 1/(2x)`) ; une somme réduite égale à un facteur de
   l'autre côté reste des deux côtés au lieu de bloquer la réduction
   (`(2x+2)/(4(x+1)) → (x+1)/(2(x+1))`) — chantier registre-reference.
+- 2026-11-02 : `unitChoice: 'written'` par défaut, une unité tapée (moins de
+  chiffres) ; durées en h-min-s (`durations`) ; chantier registre-reference.
+- 2026-11-29 : bornes de sin et cos (`tidy/bounds.ts`), aucune condition toujours vraie.
+- 2026-12-01 : `cot` a un domaine écrit (L64) ; signe prouvé en un passage (`provenSign`, V163).
+
+_Vérifié le 2026-12-08._

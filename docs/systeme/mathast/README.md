@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'src/lib/mathAST/**'
+verifie: 2026-12-08
 ---
 
 # mathAST — le moteur de calcul symbolique
@@ -8,7 +9,7 @@ couvre:
 > Code : `src/lib/mathAST/` · Agent spécialisé : `mathast-expert` (`.claude/agents/mathast-expert.md`).
 > Cette page remplace la vue d'ensemble de juin 2026 et le `README.md` de `src/lib/mathAST/`
 > (janvier), écrits avant `tidy`, la réécriture de `simplify()` (#378 → #389) et l'ADR 0007.
-> **Vérifié contre le code le 2026-10-11** (les lois au registre, 2026-12-03 ; `.diff f` garde le nom de la fonction, argument d'une fonction définie posé en une passe, 2026-11-30 ; unité du résultat de `tidy`, 2026-11-03 ; domaine : zéros transcendants, 2026-10-15 ; unité × terme, durées juxtaposées, 2026-10-20 ; virgule et point-virgule, 2026-10-21 ; symétrie et égalité de la console, 2026-10-22 ; `tidy` `order` et ordre des facteurs, `\times` devant `3^x`, 2026-10-23 ; espaces de groupement (règle du BIPM, réglage « Espaces dès 4 chiffres »), 2026-10-23 ; registre des règles de superflu, 2026-10-23 ; forme finale de f′, `(eˣ)²` regroupé avec `e^{2x}` par `auto`, racines n-ièmes dans `sqrt-square`/`square-sqrt`/`sqrt-quotient`, 2026-10-23 ; f′ factorisée de l'étude des variations, 2026-10-23 ; valeur exacte à afficher commune, 2026-10-24 ; une fonction en un nombre rangée comme un coefficient, Q30, 2026-10-24 ; `eˣ·eˣ → e^{2x}`, Q29, 2026-10-24 ; des termes à domaine restreint ne s'annulent pas, S3, 2026-10-24 ; forme demandée par l'énoncé, D4, 2026-10-24 ; sommes sous-entendues de f′ ouvertes, lot 5f-1, 2026-10-24 ; étapes de limite : décimaux gardés, développé et factorisé montrés, lot 5f-3, 2026-10-25 ; valeur d'une intégrale bornée à décimaux, Q49, 2026-10-25 ; étapes du solveur écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; inconnue divisée multipliée, membre factorisé défait, Q51-Q52, 2026-10-25 ; puissance d'exposant n/2 écrite avec une racine carrée par `tidy`, quotient et produit de puissances de même base dans `.simplifier`, lot 5f-5, 2026-10-25 ; évaluateur flottant unique des limites (`sin²`, `cos⁻¹`, `∛`), lot 6a, 2026-10-25 ; conditions de `tidyWithConditions` écrites aux points irrationnels, `tan`/`arcsin` (tidy-conditions § 5, 2026-10-26) ; limites en −∞ de (−∞)ⁿ, u^{p/q} hors du domaine, inverse d'une somme à conjuguer, V67-V69, 2026-10-26 ; eᵘ d'une forme indéterminée, polynôme × exponentielle, V68, 2026-10-27 ; u^{−n} en un point où u s'annule lu 1/uⁿ, zéro sans signe d'un facteur sin / cos d'argument non borné, V70-V71, 2026-10-27 ; signe inconnu d'un paramètre jamais lu positif par `normalizeExtended`, coefficient littéral du terme dominant, limites-parametres, 2026-10-27 ; valeurs remarquables de sin, cos, tan dans `reduire`, `auto`, `.développer`, `.résoudre`, 2026-10-27 ; inconnues indicées dans `solve`, solution vérifiée sur une contrainte non résolue, décalage paramétré sans `approximate`, racine de cubique arrondie non exacte, V13/V45/V42/L27, 2026-11-01 ; forme résolue du 1er degré, coefficient devant dans une somme de primitives, règle arctan à coefficient, V32/V27/V64, 2026-11-01 ; `\imaginaryI`, `\exponentialE` lus par rd, nœuds de la fabrique dans `partial-fractions.ts` et le point d'essai de |f| des limites, 2026-11-01 ; lecture des degrés et de `π` par le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, refus de `≈`, 2026-11-03 ; forme finale de f′ dans `.diff` du registre, exponentielle commune sous une barre de nombre, 2026-11-03 ; `.simplify` du registre garde le domaine, `·` `⋅` `×` lus en syntaxe maison par le portier, 2026-11-03 ; `.solve` répond par l'ensemble des solutions, 2026-11-04 ; `.solve` lit comme l'Atelier, 2026-11-09 ; `.solve … dans` refuse une solution à paramètre, 2026-11-29 ; registre en langue interne et porte de la virgule, `cli/core/door.ts`, ADR 0046, 2026-11-29 ; `.integrate`, `.diff`, `.taylor` lisent et écrivent comme l'Atelier, degrés et paramètres, 2026-11-29 ; bornes de sin et cos dans `tidy/sign.ts`, une condition toujours vraie ne se dit plus, 2026-11-29 ; `f(x) = …` définit au registre, fonctions de la session dépliées à la lecture, `cli/core/session-functions.ts`, 2026-11-30 ; suites de la session, récurrence et premier terme, `cli/core/session-sequences.ts`, 2026-12-01 ; valeurs d'une série et réponse rangée, `cli/core/series-values.ts`, 2026-12-03 ; un calcul hors du domaine refusé d'une phrase (`ln(0)`, `sqrt(-1)`, `arcsin(2)`, V192), `cli/core/value-refusal.ts`, et calcul d'un arbre déjà lu (`calculateRead`, la grille de l'Atelier), 2026-12-04 ; `.tabulate` au registre, `cli/core/tabulation.ts`, 2026-12-05 ; `.threshold` et `.sum` d'une suite, `cli/core/threshold-sum.ts` et `sequence-walk.ts`, 2026-12-06 ; règles de signe affine, trinôme, somme, a^u, signe facteur par facteur, V164, 2026-12-06 ; un morceau hors du domaine refuse tout le calcul (`domainRefusalIn`, `0·ln(0)`), `ln`/`log` d'un complexe refusés, `i` jamais lu comme 1 par `normalize` (`exp(i)` → e^i, plus e), égalités refusées comme le calcul, `a mod b` lu `mod(a, b)` par le parseur maison, égalité de la console sur les fonctions de la session dépliées, V213/V214/V193/V174, 2026-12-06 ; les logarithmes d'un calcul de complexes contrôlés (`i + ln(-1)` refusé), `round(x)` arrondit la moitié loin de zéro sur tous les chemins (`round(-2,5)` = −3), V224/V225, 2026-12-07).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -29,17 +30,19 @@ Deux usages portent tout le reste :
 Bibliothèque pure : ni base de données, ni réseau, ni `eval` JavaScript. Consommateurs
 principaux (imports de `#lib/mathAST/index.ts` hors du module) : `src/lib/atelier/`,
 `src/lib/questions/`, `src/lib/geometry-core/`, `src/lib/math/`,
-`src/lib/components/markdown/`, `src/lib/ubumark/`,
-`src/lib/grapheur/`.
+`src/lib/components/`, `src/lib/ubumark/`,
+`src/lib/grapheur/`, `src/lib/worksheets/`.
 
-Taille au 2026-10-10 : 502 fichiers `.ts` hors tests (~188 000 lignes), 445 fichiers de
-test, ~14 000 cas (`it(`/`test(`).
+Taille au 2026-12-08 : 624 fichiers `.ts` hors tests (~234 000 lignes), 652 fichiers de
+test, ~15 000 cas (`it(`/`test(`).
+
+_Vérifié le 2026-12-08._
 
 ## Carte du code
 
 ### Fichiers racine
 
-- `types.ts` — l'union `MathNode` (29 variantes), `NodeMetadata`, styles d'affichage
+- `types.ts` — l'union `MathNode` (31 variantes), `NodeMetadata`, styles d'affichage
 - `factory.ts` — constructeurs de nœuds, regroupés dans l'espace de noms `MathAST`
 - `guards.ts` — prédicats de type (`isAddition`, `isDelimiter`, `isFraction`, `isMinusOne`…)
 - `transforms.ts` — `mapNode`, `mapNodeTopDown`, `findNodes`, `findFirst`, `replaceNode`, `withMetadata`, `getChildren`, `cloneNode`, `countNodes`, `getDepth`, `stripUnnecessaryBrackets`
@@ -49,14 +52,17 @@ test, ~14 000 cas (`it(`/`test(`).
 - `equivalence.ts`, `equivalence-core.ts` — `areEquivalent` : le **décideur** de la correction
 - `assumptions.ts` — hypothèses de l'énoncé (« x > 0 », « n entier », ADR 0012) traduites pour le décideur
 - `digit-grouping.ts` — **la** règle des espaces de groupement (BIPM : facultative jusqu'à 4 chiffres, exigée dès 5, chaque côté de la virgule à part ; `SCHOOL_MIN_DIGITS_FOR_GROUPING` = 4 pour un modèle « Espaces dès 4 chiffres »), partagée par le juge, `french-math.ts` et l'atelier
-- `cosmetic-transforms.ts` — `checkForm` et ses transformations (contraintes de forme de la correction) ; tests d'écriture d'un nombre (`isSimpleNumberLatex`, `isNumberOrNumberFractionLatex`, `isQuantityValueLatex` : fraction écrite `\frac` seulement, `6\div2` est un calcul)
+- `cosmetic-transforms.ts` — `checkForm` et ses transformations (contraintes de forme de la correction) ; tests d'écriture d'un nombre (`isSimpleNumberLatex`, `isNumberOrNumberFractionLatex`, `isQuantityValueLatex` ; ce dernier veut une fraction écrite `\frac`, `6\div2` y est un calcul, alors que `isNumberOrNumberFractionLatex` accepte `6\div2` et `6/2`, mesuré le 2026-12-08)
 - `error-kind.ts` — `guessErrorKind(réponse, attendu)` : type d'une réponse **fausse** (opposé, ×10ᵏ avec |k| ≤ 3, inverse, double, moitié, carré oublié / en trop), lu sur les valeurs ; `null` si la réponse n'est pas une écriture finale de nombre, si l'attendu vaut 0 ou ±1, est littéral ou en pourcentage, ou si deux types collent (chantier `type-erreur`, calculé à la lecture, ne change pas la note)
 - `superflu/` — Registre des règles de superflu (`rules.ts` : identifiant, libellé, message, transformation) et leurs transformations (`transforms.ts`), lus par `checkForm`, l'éditeur de modèles, les messages et le schéma Zod
 - `decimal-comma.ts` — la virgule décimale nue (`3,14`) : nombre ou séparateur
 - `latex-generator.ts` — `toLatex`, `LatexGenerator` (options `renderMetadata`, `preserveHoles`) ; `\times` d'un produit implicite qui ne se relirait pas (`3 \times 3x^2`, `x \times 3^x`, `juxtaposesDigits`) ; un `\dfrac` tait la parenthèse de groupement qui enveloppe tout son numérateur ou dénominateur (`(x^2-1)/(x+1)` → `\dfrac{x^2 - 1}{x + 1}`, `fractionPart`, E9 : l'arbre la garde)
 - `custom-generator.ts` — `toCustom`, `CustomGenerator` (syntaxe maison)
+- `requested-form.ts` — `requestedForm`, `requestedFormTitle` : la forme de la réponse finale demandée par l'énoncé pour une dérivée ou une primitive (factorisée, développée ; D4), lue par `pedagogical-differentiation/tidy-step.ts` et `pedagogical-integration/pipeline.ts`
 - `pretty-print.ts` — `prettyPrint` (débogage)
 - `index.ts` — point d'entrée `#lib/mathAST/index.ts`
+
+_Vérifié le 2026-12-08._
 
 ### Sous-dossiers
 
@@ -81,6 +87,9 @@ test, ~14 000 cas (`it(`/`test(`).
 - `factor/` — noyau exact de factorisation (ADR 0024) : `factorPolynomial`, `factorizationToNode` ; lecture exacte des polynômes, racines ±p/q et Δ partagées avec `domain/` — voir [§ factor/](#factor--le-moteur-commun-de-factorisation)
 - `sign/` — `analyzeSign` (tableaux de signes) : domaine, zéros (par `solve`), découpage, puis signe de chaque morceau par **règles** (`helpers/interval-sign.ts`) : nombre, variable selon les bornes (bornes exactes `7/3`, `√2` comprises), −u, règle des signes d'un produit et d'un quotient, puissance, a^u > 0 quand a > 0 (`eˣ`, `2^{−x}`), fonctions de signe connu ; **affine** du signe de a à droite de la racine, **trinôme** du signe de a hors des racines (Δ exact, Δ < 0 : partout) ; **somme** de termes tous ≥ 0 dont un > 0 → > 0 (de même ≤), avec « positif ou nul » interne au module pour x⁴, |u|, √u (x⁴ + eˣ > 0 sans les zéros). Faute de règle : échantillonnage **facteur par facteur** (`sampleSignByFactors`, `helpers/sampling.ts`) — chaque facteur non tranché se mesure seul, puis la règle des signes ; échantillonner le produit entier lisait « nul » un produit minuscule ((x − 50)·e^{−x} ≈ 10⁻²³ sur ]50 ; +∞[, V164, 2026-12-06). Le signe se lit sur la forme **écrite ou factorisée** : `solveInequality` étudie la forme écrite d'un produit ou d'un quotient comparé à 0 (`canonicalForm` développe), `computeVariations` reprend la forme factorisée de f′ (`displayedDerivatives`, produit ou quotient) quand f′ calculée, développée, est lue « nulle » sur un intervalle — seulement là : partout ailleurs, elle changeait le tableau des fonctions périodiques (cos(x°), ln(sin x)) ; au-delà de 100, f′ reste « inconnue » (refus de #3552)
 - `variations/` — `computeVariations`
+
+_Vérifié le 2026-12-08 (puces jusqu'à « `taylor/` — développements de Taylor » exclue)._
+
 - `taylor/` — développements de Taylor
 - `analysis/` — continuité (`analyzeContinuity`), périodicité, symétrie (f(−x) comparé à ±f(x) par la forme d'équivalence, ADR 0006), classification, détecteurs d'identités (`structures.ts`, lus par `algebraicFactoringRules`) ; zéros hybrides exact + balayage (`roots.ts`, `critical-points.ts`), où un échantillon presque nul ne compte que si |f| y est un minimum local (`touchesZero`, `near-zero.ts`)
 - `piecewise/` — `extractPiecewiseBoundaries` : ruptures d'une fonction par morceaux. `cut-markers.ts` (2026-11-28) : `extractPiecewiseCuts` (abscisses de toutes les comparaisons de x, `=`/`≠`/« ou » compris), `cutMarkers` (ronds d'une coupure d'après la VALEUR : f(a) comparée aux limites à gauche et à droite, trois sondes à 10⁻², 10⁻⁴, 10⁻⁶ × max(1, |a|) — limite si leur écart diminue en s'approchant, sinon côté infini écarté (`ln x`, `1/x`) ; bornes calculées par `compile`, `1/2`, `π`, `2k` compris), `avoidingCuts` — règle commune de `geometry-core` (`functionToSVG`) et du grapheur (`curveMarkers`). Le nœud `piecewise` se **calcule** dans `evaluate` (`eval/evaluate.ts`, `reducePiecewise`, avant les deux modes) : premier morceau dont la condition se tranche vraie (comme une comparaison tapée seule : égalité exacte, puis signe), seul ce morceau est calculé ; condition non tranchée avant → nœud gardé ; aucune vraie et pas de `sinon` → `unevaluable`, « Aucun morceau ne s’applique pour cette valeur » (`NO_PIECE_APPLIES`). Il se **relit** en LaTeX : `\begin{cases} v & c \\ … \end{cases}` (`parseCasesContent`, `parser/latex/parser-pratt.ts`), `\text{si}`/`\text{pour}` sautés devant la condition, dernière ligne `v & \text{sinon}` → `otherwise`, ligne sans condition refusée ; aller-retour avec `toLatex`. Le parseur maison ne relit PAS `{ v si c, … }` (seul `geometry-core/dsl/piecewise-parser.ts` le lit)
@@ -88,7 +97,7 @@ test, ~14 000 cas (`it(`/`test(`).
 - `units/` — unités physiques (`parse`, `format`, conversions, `selectBestUnit`) ; dimension `information` (octet, bit, multiples nommés un à un, 2026-10-13 ; `Ko` accepté pour `ko`, 2026-10-18) — doc : `units/README.md`, notation : [notation-unites.md](../../pratiques/notation-unites.md), contrat : [grandeurs.md](../grandeurs.md)
 - `dimensional/` — analyse dimensionnelle
 - **Raconter** —
-- `pedagogical-simplify/` — `generatePedagogicalSimplifySteps` : quatre intentions (`SimplifyIntent`) ; `explainExpansion` (`expand-explained.ts`) : la seule rédaction montrée de `developper` (atelier, corrections, démo), par `writeExpandSteps` (`expand-steps.ts`, ordre du manuel `expand-order.ts`) ; `simplifyKeepingDomain` (`keep-domain.ts`) : simplifier sans changer le domaine (S3), coupé avant la première étape qui le change (un `ln-product` / `ln-quotient` qui ne sert qu'à une annulation qui le change part avec elle : la ligne garde l'écriture tapée, V82) — la réponse de `.simplify` du registre et de l'Atelier, qui y ajoute ses étapes et son bouton « Simplifier pour … » (registre-reference, 2026-11-03) ; `finishedUnderCondition` (`finish.ts`, 2026-11-29) : le calcul du moteur fini sous condition, en étapes (parenthèses après un −, termes qui s'annulent, `ln 6 − ln 2 = ln(6/2)`, règle `ln-quotient-combine`) ; dans `pipeline.ts`, `exp-ln` se lit de haut en bas avant le passage remontant (`e^{ln(x²)} = x²`, L63), et chaque étape d'un passage a son image (une étape par suite de réécritures d'une même règle, l'arbre entre deux règles rejoué par `applyRulesDeepOnceLimited`) ; une ligne ramenée à la saisie la garde telle quelle, dans l'ordre tapé (`KeptDomain.asTyped`)
+- `pedagogical-simplify/` — `generatePedagogicalSimplifySteps` : quatre intentions (`SimplifyIntent`) ; `explainExpansion` (`expand-explained.ts`) : la seule rédaction montrée de `developper` (atelier, corrections, démo), par `writeExpandSteps` (`expand-steps.ts`, ordre du manuel `expand-order.ts`) ; `simplifiedKeepingDomain` (`keep-domain.ts`) : simplifier sans changer le domaine (S3), coupé avant la première étape qui le change (un `ln-product` / `ln-quotient` qui ne sert qu'à une annulation qui le change part avec elle : la ligne garde l'écriture tapée, V82) — la réponse de `.simplify` du registre et de l'Atelier, qui y ajoute ses étapes et son bouton « Simplifier pour … » (registre-reference, 2026-11-03) ; `finishedUnderCondition` (`finish.ts`, 2026-11-29) : le calcul du moteur fini sous condition, en étapes (parenthèses après un −, termes qui s'annulent, `ln 6 − ln 2 = ln(6/2)`, règle `ln-quotient-combine`) ; dans `pipeline.ts`, `exp-ln` se lit de haut en bas avant le passage remontant (`e^{ln(x²)} = x²`, L63), et chaque étape d'un passage a son image (une étape par suite de réécritures d'une même règle, l'arbre entre deux règles rejoué par `applyRulesDeepOnceLimited`) ; une ligne ramenée à la saisie la garde telle quelle, dans l'ordre tapé (`KeptDomain.asTyped`)
 - `hypotheses/`, `pedagogical-simplify/under-condition.ts` — `avec CONDITION` / `dans ENSEMBLE` (`splitHypotheses`, `readHypotheses`, `hypothesisVerdict`) et la simplification SOUS CONDITION (`UnderCondition` : `x/x` → `1`, pour x ≠ 0 ; `simplifyWithCondition`, `literalKeepingDomain`) : lus par le registre (`.simplify`, expression seule : champs `note` et `underCondition`) et par l'Atelier, qui en fait son bouton « Simplifier pour … » (registre-reference, étape H, 2026-11-29) ; `erasedRestriction` : la restriction de f que l'écriture de f′ a effacée, dite par `.diff` dans `answer` (`1/x, pour x > 0`, champ `restriction`) et ôtée par l'hypothèse qui la garantit (`conditionsLeft`) ; `signed-line.ts` (V151, 2026-12-07) : `avec` / `dans` comptent aussi pour `.simplifier` et `.dériver` (`lineUnderSigns`, `outputWithTypedExpression`) — sous une hypothèse de signe, √(u²) → |u| → ±u (`.simplifier sqrt(x^2) avec x ≥ 0` → `x`, `.dériver abs(x) avec x > 0` → `1`), la réponse disant l'expression tapée ; l'hypothèse ayant servi, la note « ne change rien » ne se dit pas. `.limite … avec/dans` : la condition donne le côté du point (`concludeLimit`, V153), `.réciproque … avec/dans` est lu comme `sur` (`reciprocalLineParts`, V154), refus si la condition porte sur une autre lettre. _Vérifié le 2026-12-07._
 - `pedagogical-simplify/factor-answer.ts`, `expand-answer.ts` — la réponse de `.factoriser` et de `.développer` (`factorAnswer`, `expandAnswer`), commune aux commandes `factor` / `expand` du registre et à l'Atelier : réponse, phrase « rien à faire / pas su » ou refus, et la simplification sous condition (Q1 de `registre-reference`, 2026-11-29) ; `.développer` dit aussi « On peut simplifier davantage pour x ≠ … » quand `tidy` n'y arrive pas mais que le calcul de `.simplifier` (`simplifyWithCondition`) y arrive (`(x+1)(x-1)/(x+1)`, V152, 2026-12-07). Refus écrits pour l'élève (`INPUT_REFUSED`, montrés tels quels par la conduite, 2026-12-07) : `.résoudre 2+2` → « L’entrée doit être une équation, comme 2x + 3 = 0. » (V216), `.dériver` seul → « Rien à dériver : écris une expression après « dériver », comme dériver x^3. » (V217)
 - `cli/core/limit-answer.ts` — la réponse de `.limite`, commune à la commande `limit` du registre et à l'Atelier : lecture de `EXPR en POINT` (`splitLimitLine`, `readLimitPoint`, `limitLetter`), puis `concludeLimit` — le point peut préciser le domaine (`0 avec x > 0`, `0 dans ]0;+∞[` : la condition devient le côté, V153) ; la valeur seule (`answer` : `2`, `+\infty`, `\dfrac{1}{k}` « pour k ≠ 0 ») avec la formule `\lim … = 2` à côté, une phrase sans réponse (« Pas de limite … », « Je ne sais pas … ») ; une équation est refusée (`relationRefusal`) (Q1 de `registre-reference`, 2026-11-30)
@@ -100,28 +109,36 @@ test, ~14 000 cas (`it(`/`test(`).
 - `cli/core/context-pieces.ts` et `cli/core/piecewise-solve.ts` — les FONCTIONS PAR MORCEAUX de l'appelant (PR C6a). Le contexte porte `piecewise` (par nom : écrite par morceaux ou citant une telle fonction, sa lettre, ses morceaux — formule en x et ensemble —, la phrase de celle qui attend une valeur). `piecewiseCommandRefusal` : « f est définie par morceaux : .résoudre ne l'étudie pas encore… » ; `pendingPiecewiseRefusal` : ce qu'elle attend, à la porte. `piecewiseEquationOf` dit si `.solve f(x) = 4` se résout morceau par morceau (une seule fonction par morceaux, appelée en sa lettre, un seul signe de relation, pas de `dans`), `solveOnPieces` rend la réponse (`solve` ou `solveInequality` sur chaque morceau, les solutions du morceau gardées, la réunion écrite en LaTeX et en texte). `SolveCommand.solveOnPiecewise` s'en sert d'après `EvalState.piecewise`. Les étapes restent à l'Atelier.
 - `cli/core/context-reciprocals.ts` — la RÉCIPROQUE des fonctions de l'appelant, lue dans une ligne (étape C de `registre-reference`, PR C6b ; ADR 0048). Le contexte de calcul porte `reciprocals(base, on?)`, un accès que l'appelant sert quand une ligne cite `f⁻¹` (`ContextReciprocal` : la formule en x, l'ensemble de départ, la ligne de `.reciprocal f` et ses étapes, ou la phrase du refus) — rien n'est calculé avant. `reciprocalsWritten` écrit `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'appelant en `f^{-1}` (à la porte du registre) ; `reciprocalsReplaced` remplace `f⁻¹(5)` et `f⁻¹` par la formule dans un arbre (de l'intérieur vers l'extérieur ; appelée par `withContextCalls` et `contextExpression`) ; `citedReciprocalRefusal` refuse un nom à indice, `f⁻¹'(2)`, `f⁻¹(x) = 2x`, une fonction sans réciproque (code `NOT_BIJECTIVE` quand le message cite des formules `$…$`), une image hors de l'ensemble de départ (lue sur l'arbre, la regex en repli pour l'argument d'une commande) ; `citedReciprocalSet` rend l'ensemble sur lequel une commande étudie une ligne qui cite `f⁻¹` (par un `ReciprocalLookup` : le registre le fabrique d'après le contexte, la mémoire des objets d'après ses objets) ; `reciprocalOfCallerFunction` répond à `.reciprocal f [sur I]` quand la cible est un nom (une fonction de l'appelant, un autre objet, un nom que personne ne porte) et dit quelle carte l'outil peut poser (`ReplExecutionResult.reciprocal`) ; une expression suit la commande `.reciprocal`, qui rend ses étapes (`steps`).
 - `cli/core/context-lists.ts` — les LISTES de l'appelant, lues dans une ligne (étape C de `registre-reference`, PR C7a ; ADR 0048). Le contexte de calcul porte `lists()`, un accès relu à chaque demande (par nom : les nombres de la liste, la ligne de la grille de chacun, `numeric`). `seriesWithLists` remplace, dans l'argument de `.stats` et `.linreg`, une liste citée seule entre deux séparateurs par ses nombres, apparie `L : M` par LIGNE (`commonRows`, `valuesOn`, note `droppedNote`, refus « aucune ligne remplie en commun ») et refuse une liste prise dans un calcul (`.stats 2L`) : « Dans .stats, écris L seule : .stats L » (`listInSeriesSentence`, V182). Les nombres d'une liste y sont écrits sans exposant, 15 chiffres au plus (`written` : `1e-7`, `1/3`, V181). `listCitedRefusal` (texte d'une commande, appelée par `withContextArgument`) et `withContextCalls` (arbre d'une ligne de calcul) refusent une liste citée comme un nombre : « L est une liste : utilise .stats L ». Sans contexte, rien ne change. `atelier/pairs.ts` et `atelier/list-cited.ts` s'en servent.
-- `cli/core/series-values.ts` — les VALEURS d'une série (étape C de `registre-reference`, PR C8a ; Q-C8-1). `seriesWithValues` découpe l'argument de `.stats` et `.linreg` (séparateurs « ; » et « : », prévisions après `en` / `pour`) et remplace chaque élément qui n'est pas un nombre écrit par sa valeur décimale, calculée par le moteur comme la ligne de calcul qu'il ferait tapé seul, à pleine précision (`seriesItemValue` de `web-repl-engine.ts` : `a`, `2a`, `f(2)`, `u(3)`, `1/2`, `sqrt(2)` ; rien n'en reste, ni dernière expression ni grandeur ; `.linreg` garde une fraction exacte). Une lettre seule sans valeur est refusée (« « z » n’a pas de valeur. », `unvaluedSentence`) ; le reste est laissé tel quel, la commande dit que ce ne sont pas des nombres ; l'ancienne écriture à virgules (`.stats 12,15,9`) ne lit que des nombres. Avec ou sans contexte. La réponse de `.stats` et de `.linreg` porte en plus `quantities` (`AnswerQuantity` de `cli/web/types.ts` : `id`, `label`, `value`, `text` écrit comme `output`, `exact`, `fraction` quand le calcul est exact — Q-C8-6), à côté d'`output` inchangé ; `writeTyped` y écrit la virgule. PR C8a bis : `.stats` lit aussi les fractions (`seriesItemValue(item, true)`, forme « ; » seulement ; `seriesWithValues` rend dans `approximate` les rangs des valeurs seulement approchées, par côté), range la `fraction` de chaque grandeur rationnelle (`exactSummary` de `statistics/exact-summary.ts` ; aucune si elle dépasse 40 caractères ou contredit le flottant écrit, `keptFraction`) et le tableau `frequencyRows` (`FrequencyRowQuantities` : valeur, effectif, fréquence `40 %` / `2/5`, effectif cumulé), absent du texte. V188 (2026-12-06, K11b de la calculatrice) : `.linreg` range ses prévisions (`predictions`, `AnswerPrediction` : `axis`, `given` tel que tapé, `result` en grandeur `predictedY` « y pour x = 8 » ou `predictedX`, exacte en affine, `null` sans valeur, `interpolation`, `sentence` = la ligne d'`output`), dans l'ordre tapé, absent sans prévision (`answerPrediction`, d'après les `outcomes` de `exactPredictionLines` / `changedPredictionLines`) ; avec un changement de variable, les noms des grandeurs disent la droite et le nuage (« Coefficient directeur a de z = ax + b », « … du nuage (x ; z) ») ; `writeTyped` met la virgule dans `given`, le nom, le texte et la phrase.
-- `cli/core/law-commands.ts`, `cli/core/law-lines.ts` — les LOIS au registre (étape C de `registre-reference`, PR C8b ; Q-C8-2, Q-C8-3, Q-C8-6). `lawCommand(name, argument, valueOf, lawOf)` sert `.binomial`, `.geometric`, `.uniform`, `.exponential`, `.gaussian`, `.poisson`, `.student`, `.chisquared` (français `.khideux` ; lois post-bac, PR L1b : `degreesCommand` pour ν, une probabilité loin du centre rangée depuis « 6,2 × 10⁻¹⁶ »), `.approximate` (français `.approcher X par N | P | Z`, PR L1d : relit par `lawOf` la loi retenue de X et celle de Z, rend la même tête suivie de `approximation: …` ; `lawEvent` rend alors la probabilité ET ses lignes approchées), `lawSum(line, lawOf)` (`S = X + Y`, PR L1e : relit les deux lois retenues, rend la tête `S = X + Y` suivie des deux lois, ou `S ~ B(15 ; 0,3)` pour une famille reconnue) et `.distribution` (alias `.loi`, la loi donnée par un tableau `X 1 ; 2 : 0,5 ; 0,5`, K12b de la calculatrice : tête retenue sur deux lignes `X = …` / `P = …`, `lawHeadSentence` la dit en français ; `P(X ⩽ a)` tapé ensuite ou écrit après les probabilités, `.loi X 1 ; 2 : 0,5 ; 0,5 ; P(X ⩾ 2)`, passe par `probabilités:` du bloc, K12c) : elle écrit le bloc ```loi (`ubumark/parser/stat-chart-parser.ts`) et en construit la scène — mêmes textes et mêmes valeurs qu'une fiche, aucun calcul en double ; une loi qui se dessine y reçoit aussi F, repliée (`withFoldedCdf`, `LawScene.cdfHidden`, bouton « Répartition » de l'Atelier, lois post-bac, PR L1f-b). La scène d'une commande de loi garde ses lignes (`LawScene.block`) : `lawChartFor(block, frame)` la refait sur un cadre imposé (`LawData.frame`), pour une loi qui suit un curseur dans l'Atelier (lois post-bac, PR L1h). Le moteur (`executeLawLine`, `web-repl-engine.ts`) répond la phrase puis les lignes du dessin (`output`), la scène (`chart`), la ligne de tête (`law.head`, `X ~ B(10 ; 0,3)`) et les grandeurs rangées (`quantities`, lues dans les lignes par `lawQuantities` : `expectation`, `variance`, `deviation`, `probability1`…, `intervalLow`, `intervalHigh`, `intervalProbability`, `threshold`, `thresholdProbability`, `quantile`, `quantileHigh` — ⚠️ leur `value` est la valeur montrée, arrondie quand `exact` est faux). **Le registre ne retient pas la loi** : l'outil garde `law.head` à côté de ses objets (`ObjectMemory.rememberLaw`) et le contexte la rend (`lawOf`) ; `P(X ⩽ 3)` tapé seul (`isEventProbability`, `lawEvent`) la relit, un quantile aussi (`P(Y ⩽ ?) = 0,95`, `QUANTILE_PROBABILITY` ; deux lignes pour `P(? ⩽ Y ⩽ ?) = p` ; lois post-bac, PR L1c), de même `E(X)`, `V(X)`, `σ(X)` (`lawMomentOf`, `lawMoment` : la ligne de la carte) et plusieurs questions séparées par « ; » (`lawQueriesOf`, `lawQueries`, une ligne chacune ; V187, V191, 2026-12-04) — sauf `E(X)` quand l'appelant a un nom `E` (`context.names`) : c'est le sien, et le mêler à d'autres questions est refusé. Un paramètre qui n'est pas un nombre écrit est calculé comme un élément de série (`seriesItemValue`) ; sans valeur il reste tel quel. Une ligne de loi est déjà dans la langue de saisie du bloc (virgule décimale, « ; ») : la porte ne la traduit pas (`isLawLine`, `door.ts`), le moteur ne lui cherche ni hypothèse ni degrés. `law-lines.ts` est le module léger (reconnaître une ligne ; `lawDeclarationOf` lit `X ~ B(10 ; 0,5)` et `declaredLawLine` en fait la commande, outil 117 ; `.normale Y μ √σ²` reçoit la variance), `law-commands.ts` charge le bloc et sa scène. `cli/core/law-calls.ts` (`lawCallsIn`, outil 118) remplace `binomiale(10 ; 0,5 ; 3)`, `binomialecumul(…)`, `géométrique(…)`, `géométriquecumul(…)` par leur valeur, prise à `lawEvent`, dans la ligne de la calculatrice et de l'Atelier (pas au registre) ; un k non entier donne 0 (cumul : sa partie entière), une valeur exacte de plus de 15 chiffres s'écrit en flottant.
+
+_Vérifié le 2026-12-08 (puces de « `taylor/` » à « `cli/core/series-values.ts` — les VALEURS d'une série » exclue)._
+
+- `cli/core/series-values.ts` — les VALEURS d'une série (étape C de `registre-reference`, PR C8a ; Q-C8-1). `seriesWithValues` découpe l'argument de `.stats` et `.linreg` (séparateurs « ; » et « : », prévisions après `en` / `pour`) et remplace chaque élément qui n'est pas un nombre écrit par sa valeur décimale, calculée par le moteur comme la ligne de calcul qu'il ferait tapé seul, à pleine précision (`seriesItemValue` de `web-repl-engine.ts` : `a`, `2a`, `f(2)`, `u(3)`, `1/2`, `sqrt(2)` ; rien n'en reste, ni dernière expression ni grandeur ; `.linreg` garde une fraction exacte). Une lettre seule sans valeur est refusée (« « z » n’a pas de valeur. », `unvaluedSentence`) ; le reste est laissé tel quel, la commande dit que ce ne sont pas des nombres ; l'ancienne écriture à virgules (`.stats 12,15,9`) ne lit que des nombres. Avec ou sans contexte. La réponse de `.stats` et de `.linreg` porte en plus `quantities` (`AnswerQuantity` de `cli/web/types.ts` : `id`, `label`, `value`, `text` écrit comme `output`, `exact`, `fraction` quand le calcul est exact — Q-C8-6), à côté d'`output` inchangé ; `writeTyped` y écrit la virgule. PR C8a bis : `.stats` lit aussi les fractions (`seriesItemValue(item, true)`, forme « ; » seulement ; `seriesWithValues` rend dans `approximate` les rangs des valeurs seulement approchées, par côté), range la `fraction` de chaque grandeur rationnelle (`exactSummary` de `statistics/exact-summary.ts` ; aucune si elle dépasse 40 caractères ou contredit le flottant écrit, `keptFraction`) et le tableau `frequencyRows` (`FrequencyRowQuantities` : valeur, effectif, fréquence `40 %` / `2/5`, effectif cumulé), absent du texte. V188 (2026-12-06, K11b de la calculatrice) : `.linreg` range ses prévisions (`predictions`, `AnswerPrediction` : `axis`, `given` tel que tapé, `result` en grandeur `predictedY` « y pour x = 8 » ou `predictedX`, exacte en affine, `null` sans valeur, `interpolation`, `sentence` = la ligne d'`output`), dans l'ordre tapé, absent sans prévision (`answerPrediction`, d'après les `outcomes` de `exactPredictionLines` / `changedPredictionLines`) ; avec un changement de variable, les noms des grandeurs disent la droite et le nuage (« Coefficient directeur a de z = ax + b », « … du nuage (x ; z) ») ; `writeTyped` met la virgule dans `given`, le nom, le texte et la phrase. Lois post-bac, PR L3e (2026-12-08) : `.linreg` sans changement de variable rend aussi `cloud` (les valeurs lues `xs`, `ys` en langue interne, telles qu'écrites, et les prévisions tapées) ; l'Atelier en dessine le nuage aux points qu'on déplace, la réponse et `output` ne changent pas.
+- `cli/core/law-commands.ts`, `cli/core/law-lines.ts` — les LOIS au registre (étape C de `registre-reference`, PR C8b ; Q-C8-2, Q-C8-3, Q-C8-6). `lawCommand(name, argument, valueOf, lawOf)` sert `.binomial`, `.geometric`, `.uniform`, `.exponential`, `.gaussian`, `.poisson`, `.student`, `.chisquared` (français `.khideux` ; lois post-bac, PR L1b : `degreesCommand` pour ν, une probabilité loin du centre rangée depuis « 6,2 × 10⁻¹⁶ »), `.fisher`, `.gamma`, `.beta` (français `.bêta` ; lot 4, PR L4b : `twoParametersCommand`, têtes `F(d₁ ; d₂), `.hypergeometric`(français`.hypergéométrique`; PR L4b-H :`hypergeometricCommand`, trois paramètres, tête `H(N ; K ; n)`, la phrase « n tirages sans remise parmi N individus dont K succès » ; `lawDeclarationOf`lit`X ~ H(…)`;`.approcher X par B`)`, `Γ(k ; λ)`, `Bêta(a ; b)` ; `lawDeclarationOf` lit aussi `F`, `Γ`, `\Gamma`, `fisher`, `gamma`, `bêta`), `.approximate` (français `.approcher X par N | P | Z`, PR L1d : relit par `lawOf` la loi retenue de X et celle de Z, rend la même tête suivie de `approximation: …` ; `lawEvent` rend alors la probabilité ET ses lignes approchées), `lawSum(line, lawOf)` (`S = X + Y`, PR L1e : relit les deux lois retenues, rend la tête `S = X + Y` suivie des deux lois ; la phrase dit « S suit B(15 ; 0,3) » pour une famille reconnue) et `.distribution` (alias `.loi`, la loi donnée par un tableau `X 1 ; 2 : 0,5 ; 0,5`, K12b de la calculatrice : tête retenue sur deux lignes `X = …` / `P = …`, `lawHeadSentence` la dit en français ; `P(X ⩽ a)` tapé ensuite ou écrit après les probabilités, `.loi X 1 ; 2 : 0,5 ; 0,5 ; P(X ⩾ 2)`, passe par `probabilités:` du bloc, K12c) : elle écrit le bloc ```loi (`ubumark/parser/stat-chart-parser.ts`) et en construit la scène — mêmes textes et mêmes valeurs qu'une fiche, aucun calcul en double ; une loi qui se dessine y reçoit aussi F, repliée (`withFoldedCdf`, `LawScene.cdfHidden`, bouton « Répartition » de l'Atelier, lois post-bac, PR L1f-b). La scène d'une commande de loi garde ses lignes (`LawScene.block`) : `lawChartFor(block, frame)` la refait sur un cadre imposé (`LawData.frame`), pour une loi qui suit un curseur dans l'Atelier (lois post-bac, PR L1h). Le moteur (`executeLawLine`, `web-repl-engine.ts`) répond la phrase puis les lignes du dessin (`output`), la scène (`chart`), la ligne de tête (`law.head`, `X ~ B(10 ; 0,3)`) et les grandeurs rangées (`quantities`, lues dans les lignes par `lawQuantities` : `expectation`, `variance`, `deviation`, `probability1`…, `intervalLow`, `intervalHigh`, `intervalProbability`, `threshold`, `thresholdProbability`, `quantile`, `quantileHigh` — `value` et `fraction` prennent la valeur sans arrondi de la ligne quand le dessin la rend, `LawScene.indicatorValues` ; ⚠️ sinon `value` est la valeur montrée, arrondie quand `exact` est faux). **Le registre ne retient pas la loi** : l'outil garde `law.head` à côté de ses objets (`ObjectMemory.rememberLaw`) et le contexte la rend (`lawOf`) ; `P(X ⩽ 3)` tapé seul (`isEventProbability`, `lawEvent`) la relit, un quantile aussi (`P(Y ⩽ ?) = 0,95`, `QUANTILE_PROBABILITY` ; deux lignes pour `P(? ⩽ Y ⩽ ?) = p` ; lois post-bac, PR L1c), de même `E(X)`, `V(X)`, `σ(X)` (`lawMomentOf`, `lawMoment` : la ligne de la carte) et plusieurs questions séparées par « ; » (`lawQueriesOf`, `lawQueries`, une ligne chacune ; V187, V191, 2026-12-04) — sauf `E(X)` quand l'appelant a un nom `E` (`context.names`) : c'est le sien, et le mêler à d'autres questions est refusé. Un paramètre qui n'est pas un nombre écrit est calculé comme un élément de série (`seriesItemValue`) ; sans valeur il reste tel quel. Une ligne de loi est déjà dans la langue de saisie du bloc (virgule décimale, « ; ») : la porte ne la traduit pas (`isLawLine`, `door.ts`), le moteur ne lui cherche ni hypothèse ni degrés. `law-lines.ts` est le module léger (reconnaître une ligne ; `lawDeclarationOf` lit `X ~ B(10 ; 0,5)` et `declaredLawLine` en fait la commande, outil 117 ; `.normale Y μ √σ²` reçoit la variance), `law-commands.ts` charge le bloc et sa scène. `cli/core/law-calls.ts` (`lawCallsIn`, outil 118) remplace `binomiale(10 ; 0,5 ; 3)`, `binomialecumul(…)`, `géométrique(…)`, `géométriquecumul(…)` par leur valeur, prise à `lawEvent`, dans la ligne de la calculatrice et de l'Atelier (pas au registre) ; un k non entier donne 0 (cumul : sa partie entière), une valeur exacte de plus de 15 chiffres s'écrit en flottant.
 - `cli/core/tabulation.ts` — `.tabulate` (`.tabuler`) au registre (étape C de `registre-reference`, PR C8c ; Q-C8-4, Q-C8-6, Q-C8c-1 à 4). `readTabulation` lit `NOM [de A à B [pas S]]` (sans pas : 1 ; une expression → la phrase qui propose un nom libre), `tabulationDefaults` (de −5 à 5, ou l'intervalle fermé de la fonction, `context.sets`), `sequenceDefaults` (premier rang et dix suivants), les phrases des refus (communes avec l'Atelier). Le moteur (`executeTabulate`, `web-repl-engine.ts`) tabule une fonction, sa dérivée `f'`, ou une suite explicite ou récurrente de l'appelant (`kindOfName`, `firstRankOf` ; en attente, en erreur, par morceaux en attente : la phrase de `notReadyMessage`) ; `f⁻¹` est refusée (« tabule f, et lis son tableau à l'envers »). Bornes et pas comptent ce qui a une valeur ; chaque abscisse est calculée exactement (`(A)+k*(S)`) puis chaque image comme la ligne `f(x₀)` tapée seule (`quietLine` : rien ne reste, ni mode ni dernière expression), au plus 200 lignes (`TOO_MANY_ROWS`) ; une suite veut un début et un pas entiers, pas avant son premier rang. Réponse : une ligne de tête, une ligne par abscisse (`f(1/3) = 1/9`, `t(1) = sin(1) ≈ 0,8415` — un décimal ou une fraction sans arrondi —, `g(0) : pas de valeur (division par zéro)`), la note quand le pas ne tombe pas juste ; et le tableau rangé `tabulation` (`AnswerTabulation`, `TabulationRow`, `TabulationCell` de `cli/web/types.ts` : bornes à écrire, lignes avec texte, valeur, LaTeX de la valeur exacte (sauf un décimal), arrondi, ou la raison d'une case vide ; un terme sans écriture exacte — récurrence `√(u(n) + 2)` — porte `approximateOnly` : texte et arrondi à 4 décimales, sans LaTeX, ligne `m(1) ≈ 1,4142`, K10a du chantier calculatrice, 2026-12-06), que `writeTyped` écrit à la française. L'Atelier y prend la lecture et écrit ses formules dans la grille (`atelier/tabulate.ts`).
 - `cli/core/written-pieces.ts` — l'ÉCRITURE d'une fonction par morceaux (`piecesOf`, `piecewiseNodeOf`), venue de `atelier/piecewise.ts` à la PR C6a : `readDefinitionLine` s'en sert pour ne pas couper une écriture par morceaux au mot « pour ».
-- `cli/core/context-arguments.ts` — l'ARGUMENT D'UNE COMMANDE lu avec le contexte de calcul (étape C de `registre-reference`, PR C4 ; ADR 0048) : depuis la PR C6b, il refuse une réciproque citée qui n'existe pas (`citedReciprocalRefusal`) et lit lui-même l'ensemble de départ de `f⁻¹` (`citedReciprocalSet` ; l'option `cited` n'existe plus) ; depuis la PR C6a, il rend aussi `study` (l'ensemble des fonctions citées sur lequel `.solve`, `.variations` et `.domain` travaillent, déjà écrit dans le `dans` de l'argument ; `.domain` le reçoit par `EvalState.studiedSet`), `pieces` (une équation à résoudre morceau par morceau), la variante `reads: 'answer'` (la phrase de `.domain f`), et refuse une fonction par morceaux dans une commande d'étude (`piecewiseRefusalIn`) ; `withContextArgument(commande, texte, contexte)` rend l'argument à donner à la commande (noms remplacés, variable dite), ses parties tapées et lues (`CommandArguments`), la note des lettres mêlées, la dérivée à nommer (`DerivativeName`), ou un refus. Chaque partie d'un argument à mots-clés (`mapCommandArguments`, `variable-argument.ts` : expression, bornes, valeurs après `en`, intervalle, seconde expression — jamais la variable) est lue en arbre et ses noms remplacés (`contextExpression` : valeurs prêtes ou en attente, fonctions et suites explicites citées seules, appels, dérivées ; de l'intérieur vers l'extérieur, une seule passe, une formule remplacée n'est pas relue), puis récrite par `toCustom`. La lettre de la fonction (`context.letters` : `g(t)` → calcul en t, `g'(t) = 3t^2` ; lettres mêlées → en x et `MIXED_LETTERS_NOTE`). Refus, dans l'ordre : objet de `context.refused` cité (`refusedObjectIn` : en erreur, en attente d'une fonction) ; `.solve`, `.variations`, `.limit`, `.domain`, `.reciprocal` qui citent un objet en attente d'une valeur (`awaitedRefusalIn`, « Le résultat dépend de a… », code `VALUE_AWAITED`) ; lettre nommée (`pour a`, `en a=1`) déjà posée (« a vaut déjà 2… ») ; `.diff` d'une suite. `'unreadable'` : une partie cite un objet mais ne se lit pas. Options : `prepare` (ce que l'appelant remplace lui-même avant, `f⁻¹` et listes pour l'Atelier), `onReals` (la lecture sur ℝ d'une ligne qui cite une suite explicite, pour les étapes de l'Atelier ; sans elle `.solve`, `.variations`, `.limit` reçoivent l'argument tel que tapé et le lisent sur les rangs — `RANK_COMMANDS`, PR C5). `executeCommand` de `web-repl-engine.ts` l'appelle à chaque commande (le contexte vide quand l'appelant n'en donne pas), sauf si l'appelant l'a déjà fait (`execute(ligne, contexte, { argumentRead: true })`, l'Atelier) ; il met la dérivée au nom de la fonction et ajoute la note à la sortie
-- `cli/core/context-calls.ts` — les appels d'une LIGNE DE CALCUL remplacés à partir du contexte de calcul (étape C de `registre-reference`, PR C3 ; ADR 0048) : `withContextCalls(arbre, contexte)` rend l'arbre lu, un refus ou « division par zéro ». Depuis la PR C4 : un objet de `context.refused` cité est refusé (code `INPUT_REFUSED`), et une égalité ou une comparaison à n'importe quelle profondeur (`f(2) > 1 && 2 > 1`) qui cite un objet en attente l'est aussi. Dérivées (`f'(2)`, `f''(x)`, `f'` : `finalDerivative` de la formule du contexte, toujours) ; objets EN ATTENTE d'une valeur (`context.pending` : `f(x) = a x` → `f(2)` = `2a`, `u(n) = a n`, `a = b + 1` → `a + 1` = `b + 2`), chaque appel réduit par `simplify` ; appel d'une fonction prête quand la ligne garde une lettre libre (`f(x+1)` → `(x+1)^2`, non réduit, fonctions par morceaux exclues) ; `f` seule → sa formule ; un terme indicé (`u_3`, u fonction ou suite explicite du contexte, aucun objet `u_3`) est d'abord lu `u(3)` (`indexedTermsAsCalls`). Hors du plafond de calcul (`isTooLongToCompute`), ni le dénominateur n'est réduit pour y chercher un zéro, ni l'appel remplacé (`f(2^{30000000}) + x` figeait 18 s). Sans lettre libre ni objet en attente, rien n'est remplacé (`f(2)` est évalué par le calcul). Refus : égalité ou comparaison qui cite un objet en attente (« Le résultat dépend de a… », code `VALUE_AWAITED`), dérivée d'un nom inconnu, d'une suite, ou qui ne se calcule pas (`NOT_DIFFERENTIABLE`). Appelé par `executeExpression` et `executeEquality` (`inContext`) seulement quand la porte a reçu un contexte ; le résultat porte alors `contextCalls: true` et `ast` la ligne LUE. Les commandes ne passent pas par là (PR C4). `readTypedLine` lit l'apostrophe typographique (`f’(2)`)
-- `cli/core/session-values.ts` — les valeurs du contexte (`a = 2`), lues par `.diff`, `.simplify`, `.expand`, `.factor`, `.taylor`, `.variations` et `.domain` du registre comme par l'Atelier (`.diff a*x+1` → 2) ; la variable du calcul reste une lettre ; `.diff` ne pose pas une valeur qui contient la variable (`a = 2x`)
-- `cli/core/session-functions.ts` — les fonctions du contexte, lues par le registre sans Atelier devant lui (calculatrice, `pnpm math`) : `withSessionFunctions` déplie les fonctions à la lecture de la ligne (option `expandFunctions` de `parse`, `cli/core/pipeline.ts`) — appel `f(x+1)`, dérivées `f'(x)` et `f''(x)` (`withHigherDerivatives`), nom seul `f` lu `f(x)` dans la lettre de f (une variable), fonction définie à partir d'une autre dépliée jusqu'au bout (`g(x) = f(2x)+f(x)`, écart V155) — pour `.integrate`, `.solve`, `.limit`, `.variations`, `.domain`, `.taylor`, `.eval` (leurs `parserOptions`), `.simplify`, `.expand`, `.factor` (`EXPANDING_COMMANDS`) et `.diff` (avant de dériver) ; `f'(x)` et `f''(2)` tapées seules se calculent (`citesSessionDerivative`) (registre-reference, 2026-11-30). La ligne `f(x) = 2x+3` est LUE (`definition-line.ts`) et rangée par la mémoire des objets de l'appelant, qui refuse les noms réservés et dit la fonction qui se cite ; `.def`, `.fns`, `.undef`, le sac où ils rangeaient et leurs refus (`reservedFunctionName`, `definesItself`, `intervalWordRefusal`) sont retirés depuis la PR C9b (2026-12-05)
-- `cli/core/threshold-sum.ts`, `cli/core/sequence-walk.ts` — `.threshold` (`.seuil`) et `.sum` (`.somme`) d'une suite de l'appelant (K10b du chantier calculatrice, Q-K10-5 (a) et Q-K10-6 (a), 2026-12-06). `sequenceWalker` parcourt les termes en UNE passe, rang après rang (`u(k)` tapé seul réitère depuis le premier terme : 1 000 appels coûtaient 5 s) : une récurrente en fractions exactes tant qu'elles s'écrivent (`exactRecurrenceTerms`, générateur de `recurrence-exact.ts`, borne de 20 000 chiffres comme `u(12)`), puis en flottants ; une explicite terme par terme d'après sa formule. `readThreshold` lit `CONDITION` (un seul comparateur `<`, `>`, `<=`, `>=`, `⩽`, `⩾`, `≤`, `≥`, `\le`…) ; `prepareCondition` remplace `u(n)` (ou `u_n`) de chaque suite citée par une lettre (un autre rang, `u(n+1)`, est refusé), les fonctions et valeurs de la session par leur formule ; `findThreshold` cherche le premier rang depuis le plus grand des premiers rangs, comparaison exacte quand termes et membres le sont (`u(n) ⩽ 1/8` s'arrête sur 1/8), approchée sinon, mille rangs au plus (« Pas atteint avant n = 1000. », ou « Pas atteint avant n = 30 : u(30) est trop grand… » quand un terme manque). Réponse `n = 7` (`answer`, `latex`) et en `note` les termes du rang d'avant et du rang trouvé (`thresholdTermText` du moteur). `readSum` lit `NOM [(n) | _n] de A à B` ; le moteur (`executeSum`) vérifie le nom (`kindOfName`), les bornes valuées et entières, le premier rang, mille termes au plus ; `sequenceSum` additionne en fractions (somme gardée si elle a au plus 1 000 caractères) ou en flottants, et la réponse est celle d'un calcul (`createAutoEvaluationResult`, « ≈ » par `saidApproximate`). `recurrenceRefusalIn` (`context-arguments.ts`) laisse passer les deux commandes. Tests : `atelier/__tests__/seuil-somme-au-registre.test.ts`
-- `cli/core/session-sequences.ts` — les suites du contexte, lues par le registre sans Atelier devant lui : la ligne `u(n+1) = 0,5u(n)+3` (ou `u_{n+1} = 0,5u_n+3`, `withCallNotation`), avec son premier terme (`… avec u(0) = 3`, `splitFirstTerm`, `readFirstTermClause`) ou seul ensuite (`u(0) = 3`, `readTermLine`, `isFirstIndex`), est LUE par `definition-line.ts` et rangée par la mémoire de l'appelant, qui donne ses récurrences dans le contexte (`EvalState.recurrences` de `cli/core/eval-state.ts` : corps, premier rang, premier terme ; pas dans `functions`, une récurrence n'est pas une fonction de n) ; termes : `u_5`, `u_{12}` lus `u(5)` sur une ligne de calcul (`rankedTermsAsCalls`), terme d'une récurrence itéré en fractions EXACTES tant que chaque terme est un rationnel d'au plus 1 000 caractères (`cli/core/recurrence-exact.ts`, `exactRecurrenceTerm`, partagé avec `atelier/engine.ts` : `u(60)` de `2u(n)` → `1152921504606846976`, `u(n)/3` → `1/9`, une suite écrite en décimaux rend le décimal exact `5,90625`), sinon en flottant, 15 chiffres, et la réponse est alors dite « ≈ » (`saidApproximate` de `web-repl-engine.ts` ; mêlé à une fraction ou au-delà de 15 chiffres, `isFloatWriting`, le décimal du mode décimal), 1000 termes au plus (`withRecurrenceTerms`, écart V159), refus de l'Atelier (rang non entier d'une fonction de n, rang avant le premier, « limité aux 1000 premiers termes », terme trop grand) ; dans les commandes qui calculent, `u_n` et `u_{n+1}` d'une suite explicite lus `u(n)`, `u(n+1)` (`sequenceTermsAsCalls`, appelé par `withSessionFunctions`) ; `.limit u` sans point d'une suite explicite lue en +∞ (`sequenceLimitAtInfinity`) ; refusés à la porte : ordre 2 (`orderOneRefusal`) en montrant la forme lue (`u(n) = u(n-1)+2` est lue comme une définition et rangée par la mémoire de l'appelant, comme dans l'Atelier ; `selfCitingExplicitRefusal` retiré à la PR C9b), `f_n = 3` quand le nom est pris (`sequenceNameRefusal`) ; dérivée et réciproque d'une récurrence refusées (`u'(3)`) ; lecteurs de texte partagés avec `conduite/line.ts` (registre-reference, 2026-12-01). Le sac qui rangeait lui-même récurrences et premiers termes (`readRecurrenceLine`, `defineRecurrence`, `setFirstTerm`, `.def u(n) = …`, `.undef u`) et la note de redéfinition qu'il donnait (`defineTypedFunction`) sont retirés depuis la PR C9b (2026-12-05) : la note « f est remplacée (elle valait x^2). Pour résoudre : .résoudre x^2 = 0 » est celle du rangement de la mémoire (`object-memory/definition.ts`)
+- `cli/core/context-arguments.ts` — l'ARGUMENT D'UNE COMMANDE lu avec le contexte de calcul (étape C de `registre-reference`, PR C4 ; ADR 0048) : depuis la PR C6b, il refuse une réciproque citée qui n'existe pas (`citedReciprocalRefusal`) et lit lui-même l'ensemble de départ de `f⁻¹` (`citedReciprocalSet`) ; depuis la PR C6a, il rend aussi `study` (l'ensemble des fonctions citées sur lequel `.solve`, `.variations` et `.domain` travaillent, déjà écrit dans le `dans` de l'argument ; `.domain` le reçoit par `EvalState.studiedSet`), `pieces` (une équation à résoudre morceau par morceau), la variante `reads: 'answer'` (la phrase de `.domain f`), et refuse une fonction par morceaux dans une commande d'étude (`piecewiseRefusalIn`) ; `withContextArgument(commande, texte, contexte)` rend l'argument à donner à la commande (noms remplacés, variable dite), ses parties tapées et lues (`CommandArguments`), la note des lettres mêlées, la dérivée à nommer (`DerivativeName`), ou un refus. Chaque partie d'un argument à mots-clés (`readCommandArguments`, `variable-argument.ts` : expression, bornes, valeurs après `en`, seconde expression — jamais la variable ; un intervalle, ses valeurs mot à mot, `posedValuesIn`) est lue en arbre et ses noms remplacés (`contextExpression` : valeurs prêtes ou en attente, fonctions et suites explicites citées seules, appels, dérivées ; de l'intérieur vers l'extérieur, une seule passe, une formule remplacée n'est pas relue), puis récrite par `toCustom`, et l'argument par `writeCommandArguments`. La lettre de la fonction (`context.letters` : `g(t)` → calcul en t, `g'(t) = 3t^2` ; lettres mêlées → en x et `MIXED_LETTERS_NOTE`). Refus, dans l'ordre : objet de `context.refused` cité (`refusedObjectIn` : en erreur, en attente d'une fonction) ; `.solve`, `.variations`, `.limit`, `.domain`, `.reciprocal` qui citent un objet en attente d'une valeur (`awaitedRefusalIn`, « Le résultat dépend de a… », code `VALUE_AWAITED`) ; suite récurrente citée par une commande de calcul (`recurrenceRefusalIn`) ; réciproque citée qui n'existe pas ; fonction par morceaux dans une commande d'étude ; liste citée (`listCitedRefusal`, `context-lists.ts`) ; lettre nommée (`pour a`, `en a=1`) ou variable déjà posée (« a vaut déjà 2… ») ; `.diff` d'une suite. `'unreadable'` : une partie cite un objet mais ne se lit pas. Options : `label` (le mot de l'appelant pour la commande, dans un refus), `onReals` (la lecture sur ℝ d'une ligne qui cite une suite explicite, pour les étapes de l'Atelier ; sans elle `.solve`, `.variations`, `.limit` reçoivent l'argument tel que tapé et le lisent sur les rangs — `RANK_COMMANDS`, PR C5). `executeCommand` de `web-repl-engine.ts` l'appelle à chaque commande (le contexte vide quand l'appelant n'en donne pas), sauf si l'appelant l'a déjà fait (`execute(ligne, contexte, { argumentRead: true })`, l'Atelier) ; il met la dérivée au nom de la fonction et ajoute la note à la sortie
+- `cli/core/context-calls.ts` — les appels d'une LIGNE DE CALCUL remplacés à partir du contexte de calcul (étape C de `registre-reference`, PR C3 ; ADR 0048) : `withContextCalls(arbre, contexte)` rend l'arbre lu, un refus ou « division par zéro ». Depuis la PR C4 : un objet de `context.refused` cité est refusé (code `INPUT_REFUSED`), et une égalité ou une comparaison à n'importe quelle profondeur (`f(2) > 1 && 2 > 1`) qui cite un objet en attente l'est aussi. Dérivées (`f'(2)`, `f''(x)`, `f'` : `finalDerivative` de la formule du contexte, toujours) ; objets EN ATTENTE d'une valeur (`context.pending` : `f(x) = a x` → `f(2)` = `2a`, `u(n) = a n`, `a = b + 1` → `a + 1` = `b + 2`), chaque appel réduit par `simplify` ; appel d'une fonction prête quand la ligne garde une lettre libre (`f(x+1)` → `(x+1)^2`, non réduit, fonctions par morceaux exclues) ; `f` seule → sa formule ; un terme indicé (`u_3`, u fonction ou suite explicite du contexte, aucun objet `u_3`) est d'abord lu `u(3)` (`indexedTermsAsCalls`). Hors du plafond de calcul (`isTooLongToCompute`), ni le dénominateur n'est réduit pour y chercher un zéro (`1/2^{30000000}` figeait 18 s), ni l'appel remplacé n'est réduit. Sans lettre libre ni objet en attente, rien n'est remplacé (`f(2)` est évalué par le calcul). Refus : égalité ou comparaison qui cite un objet en attente (« Le résultat dépend de a… », code `VALUE_AWAITED`), dérivée d'un nom inconnu, d'une suite, ou qui ne se calcule pas (`NOT_DIFFERENTIABLE`). Appelé par `calculation` (la ligne de calcul tapée, et `calculateRead`) et `executeEquality`, par `inContext` (sans contexte de l'appelant, `NO_CONTEXT` : rien à remplacer) ; un appel remplacé, le résultat porte `contextCalls: true` et `ast` la ligne LUE. Les commandes ne passent pas par là (PR C4). `readTypedLine` lit l'apostrophe typographique (`f’(2)`)
+- `cli/core/session-values.ts` — les valeurs du contexte (`a = 2`), lues par `.diff`, `.simplify`, `.expand`, `.factor`, `.taylor`, `.variations`, `.domain`, `.asymptotes`, `.tangent`, `.divide` et `.decompose` du registre comme par l'Atelier (`.diff a*x+1` → 2) ; la variable du calcul reste une lettre ; `.diff` ne pose pas une valeur qui contient la variable (`a = 2x`)
+- `cli/core/session-functions.ts` — les fonctions du contexte, lues par le registre sans Atelier devant lui (calculatrice, `pnpm math`) : `withSessionFunctions` déplie les fonctions à la lecture de la ligne (option `expandFunctions` de `parse`, `cli/core/pipeline.ts`) — appel `f(x+1)`, dérivées `f'(x)` et `f''(x)` (`withHigherDerivatives`), nom seul `f` lu `f(x)` dans la lettre de f (une variable), fonction définie à partir d'une autre dépliée jusqu'au bout (`g(x) = f(2x)+f(x)`, écart V155) — pour `.integrate`, `.solve` (systèmes compris), `.limit`, `.variations`, `.domain`, `.taylor`, `.eval`, `.asymptotes`, `.tangent` (leurs `parserOptions`), `.simplify`, `.expand`, `.factor` (`EXPANDING_COMMANDS`) et `.diff` (avant de dériver) ; `f'(x)` et `f''(2)` tapées seules se calculent (`citesSessionDerivative`) (registre-reference, 2026-11-30). La ligne `f(x) = 2x+3` est LUE (`definition-line.ts`) et rangée par la mémoire des objets de l'appelant, qui refuse les noms réservés et dit la fonction qui se cite ; le registre n'a plus de commande `.def` (retirée à la PR C9b)
+- `cli/core/threshold-sum.ts`, `cli/core/sequence-walk.ts` — `.threshold` (`.seuil`) et `.sum` (`.somme`) d'une suite de l'appelant (K10b du chantier calculatrice, Q-K10-5 (a) et Q-K10-6 (a), 2026-12-06). `sequenceWalker` parcourt les termes en UNE passe, rang après rang (`u(k)` tapé seul réitère depuis le premier terme : 1 000 appels coûtaient 5 s) : une récurrente en fractions exactes tant qu'elles s'écrivent (`exactRecurrenceTerms`, générateur de `recurrence-exact.ts`, borne de 20 000 chiffres comme `u(12)`), puis en flottants ; une explicite terme par terme d'après sa formule. `readThreshold` lit `CONDITION` (un seul comparateur `<`, `>`, `<=`, `>=`, `⩽`, `⩾`, `≤`, `≥`, `\le`…) ; `prepareCondition` remplace `u(n)` (ou `u_n`) de chaque suite citée par une lettre (un autre rang, `u(n+1)`, est refusé), les fonctions et valeurs de la session par leur formule ; `findThreshold` cherche le premier rang depuis le plus grand des premiers rangs, comparaison en flottants quand les deux membres sont nettement séparés, en fractions près de l'égalité quand termes et membres sont exacts (`u(n) ⩽ 1/8` s'arrête sur 1/8), mille rangs au plus (« Pas atteint avant n = 1000. », ou « Pas atteint avant n = 30 : u(30) est trop grand… » quand un terme manque). Réponse `n = 7` (`answer`, `latex`) et en `note` les termes du rang d'avant et du rang trouvé (`thresholdTermText` du moteur). `readSum` lit `NOM [(n) | _n] de A à B` ; le moteur (`executeSum`) vérifie le nom (`kindOfName`), les bornes valuées et entières, le premier rang, mille termes au plus ; `sequenceSum` additionne en fractions (somme gardée si elle a au plus 1 000 caractères) ou en flottants, et la réponse est celle d'un calcul (`createAutoEvaluationResult`, « ≈ » par `saidApproximate`). `recurrenceRefusalIn` (`context-arguments.ts`) laisse passer les deux commandes. Tests : `atelier/__tests__/seuil-somme-au-registre.test.ts`
+- `cli/core/session-sequences.ts` — les suites du contexte, lues par le registre sans Atelier devant lui : la ligne `u(n+1) = 0,5u(n)+3` (ou `u_{n+1} = 0,5u_n+3`, `withCallNotation`), avec son premier terme (`… avec u(0) = 3`, `splitFirstTerm`, `readFirstTermClause`) ou seul ensuite (`u(0) = 3`, `readTermLine`, `isFirstIndex`), est LUE par `definition-line.ts` et rangée par la mémoire de l'appelant, qui donne ses récurrences dans le contexte (`EvalState.recurrences` de `cli/core/eval-state.ts` : corps, premier rang, premier terme ; pas dans `functions`, une récurrence n'est pas une fonction de n) ; termes : `u_5`, `u_{12}` lus `u(5)` sur une ligne de calcul (`rankedTermsAsCalls`), terme d'une récurrence itéré en fractions EXACTES tant que chaque terme est un rationnel d'au plus 1 000 caractères (`cli/core/recurrence-exact.ts`, `exactRecurrenceTerm` ; son générateur `exactRecurrenceTerms` sert aussi `sequence-walk.ts` : `u(60)` de `2u(n)` → `1152921504606846976`, `u(n)/3` → `1/9`, une suite écrite en décimaux rend le décimal exact `5,90625`), sinon en flottant, 15 chiffres, et la réponse est alors dite « ≈ » (`saidApproximate` de `web-repl-engine.ts` ; mêlé à une fraction ou au-delà de 15 chiffres, `isFloatWriting`, le décimal du mode décimal), 1000 termes au plus (`withRecurrenceTerms`, écart V159), refus de l'Atelier (rang non entier d'une fonction de n, rang avant le premier, « limité aux 1000 premiers termes », terme trop grand) ; dans les commandes qui calculent, `u_n` et `u_{n+1}` d'une suite explicite lus `u(n)`, `u(n+1)` (`sequenceTermsAsCalls`, appelé par `withSessionFunctions`) ; `.limit u` sans point d'une suite explicite lue en +∞ (`sequenceLimitAtInfinity`) ; refusés à la porte : ordre 2 (`orderOneRefusal`) en montrant la forme lue (`u(n) = u(n-1)+2` est lue comme une définition et rangée par la mémoire de l'appelant, comme dans l'Atelier), `f_n = 3` quand le nom est pris (`sequenceNameRefusal`) ; dérivée et réciproque d'une récurrence refusées (`u'(3)`) ; lecteurs de texte partagés avec `conduite/line.ts` (registre-reference, 2026-12-01). La note « f est remplacée (elle valait x^2). Pour résoudre : .résoudre x^2 = 0 » est celle du rangement de la mémoire (`object-memory/definition.ts`, écrite par `cli/core/redefinition-note.ts`)
 - `cli/commands/divide.command.ts`, `decompose.command.ts`, `integer-argument.ts` et `eval/integer-arithmetic.ts` — la division euclidienne (`.divide 17 par 5` → `answer` `17 = 5 \times 3 + 2`, `note` « quotient 3, reste 2 ») et la décomposition en facteurs premiers (`.decompose 360` → `2^{3} \times 3^{2} \times 5` ; un premier : lui-même et la note « 17 est un nombre premier. » ; 1 : une phrase sans réponse), K6 du chantier calculatrice (2026-12-03). Argument : tout calcul sans lettre libre qui vaut un entier (`readInteger` : valeur approchée d'abord, car l'exacte de `2^(10^9)` gèle ; « hors d'échelle » ou au-delà de 10¹² → « Nombre trop grand »), noms du contexte remplacés de part et d'autre de « par » (`dividedArgument`, `cli/core/context-arguments.ts`) ; BigInt, essais de diviseurs jusqu'à la racine (5 ms au pire sous 10¹²). Refus d'une phrase : forme, diviseur nul, non entier ou négatif, trop grand. Tests : `cli/commands/__tests__/divide-decompose.test.ts`
-- `analysis/tangent.ts` et `cli/commands/tangent.command.ts` — la tangente (PR C10b-3 de `registre-reference`, 2026-12-04) : `.tangent f en a` (français `.tangente`, mots-clés `en`, `pour` de `variable-argument.ts` ; `centerText` garde le point tel que tapé, `1/3` reste exact ; pour `.tangent` seul, un point exact sans variable, `\pi/4`, `sqrt(2)`, `e`, `ln(2)`, `f(2)` développé (V207), `center` restant `null` ; refus d'un point avec unité (`45°`), infini, ou sans valeur réelle (`1/0`)) → `answer` `y = -2 x`, réduite en m x + p, exacte ; `points[0]` = le point de contact avec sa pente (`AnswerPoint.slope`) ; dérivée non calculable (`max(x, 0)` en 0) → pentes à gauche et à droite par différences finies ; |u| et ⌊u⌋ hors de leurs points anguleux ou de saut ont une pente exacte par `derivativeAt` (`.tangente abs(x) en -3` → `y = -x`, V208, 2026-12-07 ; au point anguleux, le repli mesuré répond) : égales, `approached` et `y \approx x - 2` ; différentes, refus « Pas de tangente en 2 : la courbe fait un angle (pente -1 à gauche, 1 à droite). » ; pente infinie (`sqrt(x)`, `x^(2/3)` en 0) → `verticalTangent`, `answer` `x = 0`, point sans pente ; refus en `INPUT_REFUSED` (f non définie en a, pas de point). `.integrate f a b` à bornes numériques et sans paramètre : sans primitive connue, la valeur approchée d'`integrateDefinite` (Gauss-Kronrod adaptatif G7-K15, `adaptiveGaussKronrod` de `integration/numeric.ts`, erreur visée 10⁻¹⁰ : une singularité intégrable intérieure, 1/√|x³ − 2| en ∛2, est cernée par les coupes ; le Simpson adaptatif borné en profondeur s'y trompait de 10⁻³ ; l'erreur estimée est rendue avec la valeur, et au-delà de 5·10⁻⁶ (arrondi à 4 décimales faussé : singularité d'ordre 0,7 à 0,85, oscillations trop nombreuses) refus « Je ne sais pas calculer cette intégrale avec assez de précision… » ; `\approx 0.7468`, `--numeric` n'a plus d'effet) ; la valeur rangée dans `integral` (`AnswerCoordinate`, exacte ou approchée à 4 décimales). R2 : le repli « dérivée non calculable » de `.variations` se reconnaît à `DerivativeFailureError` (`variations/types.ts`). La vue Graphe pose ces lignes (`grapheur/registry-questions.ts`, `tangentQuestion`, `integralUnder`). Tests : `cli/web/__tests__/web-repl-tangente-integrale.test.ts`
+- `analysis/tangent.ts` et `cli/commands/tangent.command.ts` — la tangente (PR C10b-3 de `registre-reference`, 2026-12-04) : `.tangent f en a` (français `.tangente`, mots-clés `en`, `pour` de `variable-argument.ts` ; `centerText` garde le point tel que tapé, `1/3` reste exact ; pour `.tangent` seul, un point exact sans variable, `\pi/4`, `sqrt(2)`, `e`, `ln(2)`, `f(2)` développé (V207), `center` restant `null` ; refus d'un point avec unité (`45°`), infini, ou sans valeur réelle (`1/0`)) → `answer` `y = -2 x`, réduite en m x + p, exacte ; `points[0]` = le point de contact avec sa pente (`AnswerPoint.slope`) ; dérivée non calculable (`max(x, 0)` en 0) → pentes à gauche et à droite par différences finies ; |u| et ⌊u⌋ hors de leurs points anguleux ou de saut ont une pente exacte par `derivativeAt` (`.tangente abs(x) en -3` → `y = -x`, V208, 2026-12-07 ; au point anguleux, le repli mesuré répond) : égales, `approached` et `y \approx x - 2` ; différentes, refus « Pas de tangente en 2 : la courbe fait un angle (pente -1 à gauche, 1 à droite). » ; pente infinie (`sqrt(x)`, `x^(2/3)` en 0) → `verticalTangent`, `answer` `x = 0`, point sans pente ; refus en `INPUT_REFUSED` (f non définie ou non continue en a, angle) ; sans point, `COMMAND_SYNTAX`. `.integrate f a b` à bornes numériques et sans paramètre : sans primitive connue, la valeur approchée d'`integrateDefinite` (Gauss-Kronrod adaptatif G7-K15, `adaptiveGaussKronrod` de `integration/numeric.ts`, erreur visée 10⁻¹⁰ : une singularité intégrable intérieure, 1/√|x³ − 2| en ∛2, est cernée par les coupes ; le Simpson adaptatif borné en profondeur s'y trompait de 10⁻³ ; l'erreur estimée est rendue avec la valeur, et au-delà de 5·10⁻⁶ (arrondi à 4 décimales faussé : singularité d'ordre 0,7 à 0,85, oscillations trop nombreuses) refus « Je ne sais pas calculer cette intégrale avec assez de précision… » ; `\approx 0.7468`, `--numeric` n'a plus d'effet) ; la valeur rangée dans `integral` (`AnswerCoordinate`, exacte ou approchée à 4 décimales). R2 : le repli « dérivée non calculable » de `.variations` se reconnaît à `DerivativeFailureError` (`variations/types.ts`). La vue Graphe pose ces lignes (`tangentLine`, `integralLine` de `grapheur/registry-questions.ts`, appelées par `tangentQuestion` et `integralUnder` de `grapheur/analysis.ts`). Tests : `cli/web/__tests__/web-repl-tangente-integrale.test.ts`
 - `analysis/asymptotes.ts`, `analysis/asymptotes-numeric.ts` et `cli/commands/asymptotes.command.ts` — les asymptotes (PR C10b-4 de `registre-reference`, 2026-12-04) : `.asymptotes f [dans I]` (alias `asymptote`, mots-clés `pour`, `dans`) → `asymptotesOf` : fraction rationnelle → division euclidienne (`rationalQuotient`, horizontale, oblique ou courbe des deux côtés) ; sinon par côté, L = lim f, puis m = lim f(x)/x et p = lim (f(x) − m x) (`safeLimit` / `knownValue` de `cli/core/limit-answer.ts`) ; verticales : `getAllDiscontinuities` et bornes finies du domaine, gardées quand une limite à gauche ou à droite est ±∞ (`divergesOnSide` quand la limite n'est pas calculée) ; famille périodique (tan) écrite `x = \dfrac{\pi}{2} + k\pi` sans intervalle, énumérée avec un intervalle borné jusqu'à 100 (`MAX_LISTED_FAMILY_MEMBERS`) ; sans analyse des discontinuités, balayage numérique avec `dans`, refus sans. Limite que le moteur ne conclut pas (arctan en ±∞, 1/(1 + e^(−x)) en +∞, x e^(1/x) − x) : asymptote APPROCHÉE par le sondage (`asymptotes-numeric.ts`, venu de `grapheur/analysis.ts` : `estimateLimit`, `fitPolynomialBranch`, `fitAsymptoteBranch`, `differsFromPolynomial`, `numericVerticalAsymptotes`…), `approached`, `y \approx 1.5708` ; l'exact, quand il conclut, fait foi. Une courbe qui se confond avec une droite n'a pas d'asymptote (`differsFromPolynomial` : |x − 2|, V195). Réponse : une phrase par asymptote (`output`, `answer` en LaTeX) et le champ rangé `asymptotes` (`AnswerAsymptote` de `cli/web/types.ts` : genre, côté, coefficients, `latex`, `family`), virgule à la porte (`door.ts`) ; lettre libre → `PARAMETER_DEPENDS`. La vue Graphe pose `.asymptotes <f> dans ]xMin ; xMax[` (`grapheur/registry-questions.ts`). Tests : `cli/commands/__tests__/asymptotes.command.test.ts`, `analysis/__tests__/asymptotes-numeric.test.ts`. _Vérifié le 2026-12-04._
-- `cli/core/integer-ranks.ts`, `cli/core/sequence-variations.ts`, `cli/core/redefinition-note.ts` — une suite explicite lue sur les rangs entiers, registre et Atelier (écarts V158 et V160, 2026-12-01). `firstRankOf` : premier rang d'une formule de n (0, ou celui qui suit le dernier terme inexistant, lu sur l'ensemble de définition puis confirmé sur 200 termes ; `null` → refus `noFirstRankMessage`) ; `rankSetting` : premier rang, intervalle `dans`, phrase « u est étudiée à partir du rang k : u(k−1) n'existe pas. » (`studiedFromSentence` ; quand c'est la carte de l'Atelier qui fait commencer la suite plus loin que son premier terme, u(k−1) existe et la phrase s'arrête à « u est étudiée à partir du rang k. », pour `.résoudre` comme pour `.variations`), une seule fonction pour `commands/solve.command.ts` et `conduite/line.ts` ; `startsAt` : le rang de départ de la carte de l'Atelier, le premier rang est le plus grand des deux ; `valueInWords` : une valeur écartée s'écrit `(5-3√5)/2` dans la note, pas `{5-3sqrt(5)}/2` ; `solveOnRanks` : résolution sur ℝ par `solve`, puis `ranksOf` / `ranksWritten` ramènent l'ensemble aux rangs (`S = {5}`, « aucun rang » avec la raison en `note`, `n ≥ 50`, `1 ≤ n ≤ 3`, `2 ≤ n ≤ 10` quand le premier rang n'est pas 0, « tous les rangs »), `'threshold'` laisse le seuil en ln au moteur (`2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64`), échec du moteur → refus, jamais la réponse sur ℝ ; la décision se prend sur la ligne (`sequencesCalledAtRank` : une suite appelée au rang n, suite constante comprise), les valeurs de la session sont remplacées dans la formule (`explicitSequenceBody` de `session-sequences.ts`). `sequenceVariations` (`.variations u`, `u(n)`, `u_n`, `sequenceNamed`) : différence `u(n+1) − u(n)` en réponse, et en `note` (`CommandResult.note`, `cli/types.ts`) le signe sur les rangs, la conclusion (croissante, décroissante, constante, par morceaux, palier `u(2) = u(3) = -6`, plus petit ou plus grand terme), la limite en +∞ quand le moteur la trouve ; puissance `a^(c·n + k)`, a > 0, mise en facteur ; « ni croissante ni décroissante » prouvé par deux écarts numériques de signes contraires ; ni signe ni écarts contraires → second chemin `functionConclusion` (2026-12-01) : l'étude de fonction `computeVariations` de x ↦ u(x) sur [premier rang ; +∞[, retenue seulement si la fonction y est définie partout (ni trou ni point exclu), si les zéros de la dérivée sont trouvés et si le sens est le même sur tout l'intervalle (une dérivée nulle au premier rang seulement est admise), avec un garde-fou sur 50 termes ; la réponse est alors la fonction (`x \mapsto \sqrt{x}`) et la note dit la méthode (« x ↦ √x est croissante sur [0 ; +∞[, donc u est croissante. » : `sqrt(n)`, `ln(n)`, `3^n/n`, `ln(n) - n`) ; sinon refus (`sqrt(n) - n`, `n + sin(n)`, `2^n/n^100`), jamais l'étude sur ℝ. `recurrence-exact.ts` : un terme exact trop long pour un flottant s'écrit en scientifique à 15 chiffres (`termBeyondFloat`, `scientificNode`, borne `MAX_LARGE_TERM_CHARACTERS` = 20 000 chiffres, itération arrêtée avant le terme qui la dépassera), au-delà « trop grand pour être calculé ». `redefinitionNote` : la note de `f(x) = 0` quand f existe, sortie de `defineTypedFunction` et appelée aussi par l'Atelier. Tests : `atelier/__tests__/suites-n-entier.test.ts`
+- `cli/core/integer-ranks.ts`, `cli/core/sequence-variations.ts`, `cli/core/redefinition-note.ts` — une suite explicite lue sur les rangs entiers, registre et Atelier (écarts V158 et V160, 2026-12-01). `firstRankOf` : premier rang d'une formule de n (0, ou celui qui suit le dernier terme inexistant, lu sur l'ensemble de définition puis confirmé sur 200 termes ; `null` → refus `noFirstRankMessage`) ; `rankSetting` : premier rang, intervalle `dans`, phrase « u est étudiée à partir du rang k : u(k−1) n'existe pas. » (`studiedFromSentence` ; quand c'est la carte de l'Atelier qui fait commencer la suite plus loin que son premier terme, u(k−1) existe et la phrase s'arrête à « u est étudiée à partir du rang k. », pour `.résoudre` comme pour `.variations`), une seule fonction pour `.résoudre` au registre et dans l'Atelier (`commands/solve.command.ts` ; `conduite/line.ts` n'en prend que `sequencesCalledAtRank`) ; `startsAt` : le rang de départ de la carte de l'Atelier, le premier rang est le plus grand des deux ; `valueInWords` : une valeur écartée s'écrit `(5-3√5)/2` dans la note, pas `{5-3sqrt(5)}/2` ; `solveOnRanks` : résolution sur ℝ par `solve`, puis `ranksOf` / `ranksWritten` ramènent l'ensemble aux rangs (`S = {5}`, « aucun rang » avec la raison en `note`, `n ≥ 50`, `1 ≤ n ≤ 3`, `2 ≤ n ≤ 10` quand le premier rang n'est pas 0, « tous les rangs »), `'threshold'` laisse le seuil en ln au moteur (`2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64`), échec du moteur → refus, jamais la réponse sur ℝ ; la décision se prend sur la ligne (`sequencesCalledAtRank` : une suite appelée au rang n, suite constante comprise), les valeurs de la session sont remplacées dans la formule (`explicitSequenceBody` de `session-sequences.ts`). `sequenceVariations` (`.variations u`, `u(n)`, `u_n`, `sequenceNamed`) : différence `u(n+1) − u(n)` en réponse, et en `note` (`CommandResult.note`, `cli/types.ts`) le signe sur les rangs, la conclusion (croissante, décroissante, constante, par morceaux, palier `u(2) = u(3) = -6`, plus petit ou plus grand terme), la limite en +∞ quand le moteur la trouve ; puissance `a^(c·n + k)`, a > 0, mise en facteur ; « ni croissante ni décroissante » prouvé par deux écarts numériques de signes contraires ; ni signe ni écarts contraires → second chemin `functionConclusion` (2026-12-01) : l'étude de fonction `computeVariations` de x ↦ u(x) sur [premier rang ; +∞[, retenue seulement si la fonction y est définie partout (ni trou ni point exclu), si les zéros de la dérivée sont trouvés et si le sens est le même sur tout l'intervalle (une dérivée nulle au premier rang seulement est admise), avec un garde-fou sur 50 termes ; la réponse est alors la fonction (`x \mapsto \sqrt{x}`) et la note dit la méthode (« x ↦ √x est croissante sur [0 ; +∞[, donc u est croissante. » : `sqrt(n)`, `ln(n)`, `3^n/n`, `ln(n) - n`) ; sinon refus (`sqrt(n) - n`, `n + sin(n)`, `2^n/n^100`), jamais l'étude sur ℝ. `recurrence-exact.ts` : un terme exact trop long pour un flottant s'écrit en scientifique à 15 chiffres (`termBeyondFloat`, `scientificNode`, borne `MAX_LARGE_TERM_CHARACTERS` = 20 000 chiffres, itération arrêtée avant le terme qui la dépassera), au-delà « trop grand pour être calculé ». `redefinitionNote` : la note de `f(x) = 0` quand f existe, appelée par le rangement de la mémoire des objets (`object-memory/definition.ts`). Tests : `atelier/__tests__/suites-n-entier.test.ts`
 - `cli/core/interval-words.ts`, `cli/core/written-set.ts` — les mots qui suivent une formule (« sur » + ensemble, « pour » + condition : `intervalWord`) et la lecture de l'ensemble écrit (`readWrittenSet` : illisible, vide, réduit à un point) ; descendus de l'Atelier le 2026-11-30 (`atelier/interval-words.ts` réexporte, `readInterval` appelle) pour que `.réciproque` lise `EXPR sur I` au registre
 - `pedagogical-solve/` — `generateEquationSteps`, `generateInequalitySteps` ; paliers par tables `STRATEGIES*`
 - `pedagogical-arithmetic/`, `pedagogical-differentiation/`, `pedagogical-integration/`, `pedagogical-limits/`, `pedagogical-domain/` — `generatePedagogical…Steps` du domaine
 - `pedagogical-evaluate/` — types seuls, aucune logique
 - `structure/` — `structureFromLatex`, `buildStructure` : arbre des sous-expressions vu par l'élève (sommes et produits aplatis, signe « − » à la somme, `signs` gardés pour la lecture) et LaTeX marqué `\class{ubs-n<id>}{…}` au rendu identique à `toLatex` ; lecture en français (`readingOf`) et message « 6e ou avant » (`parenthesesAdvice`) ; déplacer une partie dans son groupe, glisser-déposer (`rearrange.ts` : `movableGroupOf`, `movedLatex`, `expressionLatex` pour la formule redessinée pendant le glisser) ; outil « Structure d'une expression » (`/dev/structure`), voir [structure-expression.md](structure-expression.md)
 - **Outils** —
-- `cli/` — les sous-commandes à un coup de `pnpm math` (`cli/cli.ts` : `parse`, `tree`, `latex`, `custom`, `simplify`, `normal`, `hash`, `equiv`) ; le terminal et le rejeu de lignes vivent hors de mathAST, dans `src/lib/math-terminal/` ([pnpm-math.md](../pnpm-math.md), registre-reference étape B, 2026-12-02 : `cli/repl.ts` et `startRepl` retirés) ; **contexte de calcul** (`cli/core/calculation-context.ts`, ADR 0048 ; registre-reference étape C, PR C1, 2026-12-02) : `execute(ligne, contexte)` et `executeTyped(ligne, contexte)` lisent les valeurs et les fonctions du contexte donné par l'appelant et ne retiennent rien de la ligne (`withContext`) ; son unité d'angle `angleUnit` (K0 du chantier calculatrice, 2026-12-02 : `'deg'` lit en degrés les sin, cos, tan, cot, sec, csc sans unité (`cos(60)` réduit comme `cos(60°)`, en nombre : `cos(arccos(1/2))` se calcule) et rend les réciproques en degrés, un nombre sans `°` — `cos(60)` → 1/2, `arccos(1/2)` → 60 —, en passant par l'unité degré déjà lue, `cli/core/angle-unit.ts` ; lignes de calcul seulement, pas les commandes ; absente ou `'rad'` : radians) — sans contexte, le contexte vide (`NO_CONTEXT`) : le sac d'avant est retiré depuis la PR C9b (2026-12-05) ; moteur web de Calcul (`cli/web/`, allégé de ce que seule `/cas` lisait le 2026-10-13, puis de sa sortie HTML `outputHtml` au retrait de `/calc` le 2026-10-25) ; grandeurs de la console (`cli/quantities.ts`, contrat : [grandeurs.md](../grandeurs.md)) ; arguments à mots-clés des commandes (`cli/core/variable-argument.ts`, `readCommandArguments` → `CommandArguments`) : pour `.eval`, `assignments`, la liste des lettres et valeurs dans l'ordre tapé — `en x=3`, plusieurs lettres séparées par « ; » (`en a=1.5 ; b=2`, E6, 2026-10-14), point décimal seul (langue interne : la virgule de `en a=1,5` est traduite par la porte, voir plus bas) ; refus de la lecture : virgule entre deux valeurs (« Sépare les valeurs avec « ; » … »), lettre donnée deux fois, « ; » final sans valeur (« Il manque la valeur de b : … », « x a déjà sa valeur … ») ; refus de `cli/commands/eval.command.ts` : lettre absente de l'expression, valeur qui n'est pas un nombre, lettre sans valeur (« Il manque la valeur de b : … ; b=3, par exemple. »), valeur interdite citant toutes les valeurs (« Pour $a = 1$ et $b = 0$, ce calcul n'a pas de valeur : … ») ; fonction usuelle sans parenthèses (`sin x`, lu s·i·n·x) : `bareFunctionName` (refus des commandes du CLI, « Écris sin(x) avec des parenthèses. ») et `bareFunctionRefusal` (refus de l'atelier, qui cite le fragment tapé : « « ln 2x » : écris ln(2x) avec des parenthèses. », V59 ; refuse aussi le nom collé, `lnx`, `cost`, `ln2x` : `GLUED_FUNCTION`, que `bareFunctionName` ignore ; et la touche MathLive suivie d'un nombre puis d'un facteur, `\cos2\pi` : `LATEX_FUNCTION_NUMBER`, E1) ; réponse brute de chaque commande : champ `answer` (LaTeX de la réponse seule, `S = …` — `.solve` répond toujours par l'ensemble des solutions, une seule comprise (`S = {3}`), famille périodique dans S (`S = {a + 2kπ ; b + 2kπ, k ∈ ℤ}`), valeur approchée d'une solution en ln laissée au bouton ≈ sauf pour le seuil d'une inéquation au rang `n` d'une suite (`n > … ≈ 10,32`) — en toute autre lettre, l'ensemble (`ln(x) > 2` → `S = ]e² ; +∞[`, K9a du chantier calculatrice, 2026-12-06 ; `SEQUENCE_RANK`), `solve-latex.ts`, 2026-11-03 ; texte du terminal en S aussi, `S = {-2 ; 2}`, `S = {ln(3)}` et `S ≈ {1.0986}` au mode décimal, point décimal (`solutionsSetText`, `approximateSolutionsText`) ; lecture comme l'Atelier, 2026-11-09 : décimal tapé gardé (`x+0.5=2` → `S = {1.5}`, `SolutionWriting`), valeur remarquable calculée (`cos(60°)x=1` → `S = {2}`) et angle quelconque gardé en degrés (`cos(20°)x=1` → `1/cos(20°)`, `anglesAsTyped`), lettre posée remplacée (`a = 2` du contexte), refus `PARAMETER_DEPENDS` quand la résolution divise par un paramètre non posé (`a x = 4`, V57 : `cli/core/parameter-refusal.ts`, `parameterSolveRefusal`, message `dependsOnMessage`) ; `.integrate` écrit sa réponse comme l'Atelier (2026-11-29, `cli/core/integral-parameters.ts`) : valeur à paramètre réduite (`e^(a x) de 0 à 1` → `(e^a − 1)/a`), exposant réduit (`x^{a-1}` → `x^a/a`), un seul registre pour un décimal tapé (`0.5x` → `0.25 x^2 + C`), conditions introduites dans `answer` (`… \quad (a \neq 0)`) et au bout du texte, `\ln\left|x\right| `, et refuse `PARAMETER_DEPENDS` une intégrale bornée qui dépend du paramètre sans le dire (`1/x de 1 à a`, `1/(x-a) de 0 à 1`, `x^a de 0 à 1`:`parameterBoundsRefusal`) ; même refus dans un intervalle quand une solution dépend du paramètre et ne s'y place donc pas (`x^2=a dans [0;1]`, qui répondait `S = ∅`:`parameterIntervalRefusal`, 2026-11-29) ; une virgule entre deux chiffres dans l'ensemble de `dans` est refusée (`dans [-3,3]`, ni décimale ni séparatrice : « ; » sépare les bornes) —, `D = …`, `+ C`d'une primitive ; exacte dans les deux modes ; l'écriture gardée d'un résultat exact trop long,`exactTooLong`; un quotient de factorielles court calculé,`1000!/999!`→ 1000,`shortFactorialValue`de`cli/exact-size.ts`), écriture décimale d'un calcul ou d'une grandeur seule : `decimal`(LaTeX au point, sans`=`/`≈`) et `decimalExact`, et la même valeur à pleine précision, `fullDecimal` / `fullDecimalExact`, sur demande du contexte (`fullPrecision: true`, la calculatrice ; sinon ni champ ni coût) (jusqu'à 15 chiffres significatifs, tous justes : la fraction exacte quand il y en a une, sinon autant de chiffres que la borne d'erreur des flottants en garantit — `evaluateNodeToRationalWithError` d'`eval/evaluate.ts`, qui sonde chaque flottant à son tour et prend π et e à 50 décimales ; mêmes seuils ; `fullPrecisionDigitsOf` de `cli/approximation.ts`, K0 du chantier calculatrice : l'outil choisit combien de chiffres montrer) ; une égalité ou une comparaison tranchée (`2=2`, `2 = 2 = 3`) : `\text{vrai}`/`\text{faux}` (`booleanResult`, décision C du lot 2), une comparaison que le calcul ne tranche pas (`2 \approx 2`, `isBooleanExpression` d'`eval/evaluate.ts`) : refus `RELATION_UNDECIDABLE`, contrat : corpus `tests/fixtures/mathast/registre-corpus.ts`jugé par`cli/**tests**/registre-corpus/` (registre-reference, 2026-11-01) ; lecture de la ligne comme l'Atelier, avant tout parseur (`cli/core/typed-line.ts`, `readTypedLine`, 2026-11-03) : degrés en unité (`cli/core/degrees.ts`, `60°`→`60[°]`), `π`en constante, refus de`pi`en lettres, d'un`°`seul, d'une puissance d'angle — sauf`.stats`, `.linreg`, `.convert`, `.help` ; une commande de calcul reçoit la valeur remarquable d'un angle mesuré dans un sin, cos, tan (`remarkableValuesInTrigonometry`, `cli/core/angle-radians.ts`:`.simplify cos(420°)`→ 1/2,`cos(20°)`gardé ; aussi une égalité tapée seule et`.equiv`), pas une commande d'écriture (`.latex`, `.tree`…) ; **langue interne et porte** ([ADR 0046](../../adr/0046-registre-en-langue-interne-une-porte-traduit.md), 2026-11-29) : toutes les commandes lisent et écrivent le point décimal (`.solve 2x = 0.6`→`S = {0.3}`, `answer`, `latex`, `decimal`et texte ;`.solve 2x = 0,6`est refusé comme`.integrate 0,5x`), le « ; » d'une commande reste sa ponctuation (`dans [0 ; 1]`, `en a=1 ; b=2`, `.stats 1.5 ; 2.5`) ; la virgule décimale est traduite par la porte seule, `cli/core/door.ts`:`readTyped`(ligne tapée → langue interne, ou refus de`1,2,3`et`max(1,5)`avec la forme corrigée) et`writeTyped`(réponse →`0,5`en texte,`0{,}5`en LaTeX, messages compris : un refus qui cite`[-3.3]`redit`[-3,3]`), réunies par `WebReplEngine.executeTyped` (`execute`reste en langue interne : c'est lui que juge le corpus et qu'appelle l'Atelier après ses propres substitutions) ; les fonctions de traduction sont écrites une fois,`cli/core/decimal-comma.ts`(sorti de`atelier/`), pour la porte et pour les objets propres à l'Atelier ; `.stats`et`.linreg` aussi : leur texte est celui du bloc de statistiques, phrases françaises et nombres au point (`Moyenne = 7.75`, `y = 1.95x + 0.1`, écriture `'internal'`de`statistics/format.ts`, espace des milliers gardée : `40 000.167`), la porte rend `Moyenne = 7,75`;`pnpm math` passe par la porte depuis l'étape B (`math-terminal/session.ts`) — doc :`cli/README.md`, `cli/web/README.md`
+- `cli/` — les sous-commandes à un coup de `pnpm math` (`cli/cli.ts` : `parse`, `tree`, `latex`, `custom`, `simplify`, `normal`, `hash`, `equiv`) ; le terminal et le rejeu de lignes vivent hors de mathAST, dans `src/lib/math-terminal/` ([pnpm-math.md](../pnpm-math.md), registre-reference étape B, 2026-12-02 : `cli/repl.ts` et `startRepl` retirés) ; **contexte de calcul** (`cli/core/calculation-context.ts`, ADR 0048 ; registre-reference étape C, PR C1, 2026-12-02) : `execute(ligne, contexte)` et `executeTyped(ligne, contexte)` lisent les valeurs et les fonctions du contexte donné par l'appelant et ne retiennent rien de la ligne (`withContext`) ; son unité d'angle `angleUnit` (K0 du chantier calculatrice, 2026-12-02 : `'deg'` lit en degrés les sin, cos, tan, cot, sec, csc sans unité (`cos(60)` réduit comme `cos(60°)`, en nombre : `cos(arccos(1/2))` se calcule) et rend les réciproques en degrés, un nombre sans `°` — `cos(60)` → 1/2, `arccos(1/2)` → 60 — : `cos(60)` devient `cos(60·π/180)`, `arccos(1/2)` devient `(180/π)·arccos(1/2)`, `cli/core/angle-unit.ts` ; lignes de calcul seulement, pas les commandes ; absente ou `'rad'` : radians) — sans contexte, le contexte vide (`NO_CONTEXT`) : le sac d'avant est retiré depuis la PR C9b (2026-12-05) ; moteur web de Calcul (`cli/web/`, `WebReplEngine`, sans ce que seules `/cas` et `/calc`, retirées, lisaient) ; grandeurs de la console (`cli/quantities.ts`, contrat : [grandeurs.md](../grandeurs.md)) ; arguments à mots-clés des commandes (`cli/core/variable-argument.ts`, `readCommandArguments` → `CommandArguments`) : pour `.eval`, `assignments`, la liste des lettres et valeurs dans l'ordre tapé — `en x=3`, plusieurs lettres séparées par « ; » (`en a=1.5 ; b=2`, E6, 2026-10-14), point décimal seul (langue interne : la virgule de `en a=1,5` est traduite par la porte, voir plus bas) ; refus de la lecture : virgule entre deux valeurs (« Sépare les valeurs avec « ; » … »), lettre donnée deux fois, « ; » final sans valeur (« Il manque la valeur de b : … », « x a déjà sa valeur … ») ; refus de `cli/commands/eval.command.ts` : lettre absente de l'expression, valeur qui n'est pas un nombre, lettre sans valeur (« Il manque la valeur de b : … ; b=3, par exemple. »), valeur interdite citant toutes les valeurs (« Pour $a = 1$ et $b = 0$, ce calcul n'a pas de valeur : … ») ; fonction usuelle sans parenthèses (`sin x`, lu s·i·n·x) : `bareFunctionName` (refus des commandes du CLI, « Écris sin(x) avec des parenthèses. ») et `bareFunctionRefusal` (refus de l'atelier, qui cite le fragment tapé : « « ln 2x » : écris ln(2x) avec des parenthèses. », V59 ; refuse aussi le nom collé, `lnx`, `cost`, `ln2x` : `GLUED_FUNCTION`, que `bareFunctionName` ignore ; et la touche MathLive suivie d'un nombre puis d'un facteur, `\cos2\pi` : `LATEX_FUNCTION_NUMBER`, E1) ; réponse brute de chaque commande : champ `answer` (LaTeX de la réponse seule, `S = …` — `.solve` répond toujours par l'ensemble des solutions, une seule comprise (`S = {3}`), famille périodique dans S (`S = {a + 2kπ ; b + 2kπ, k ∈ ℤ}`), valeur approchée d'une solution en ln laissée au bouton ≈ sauf pour le seuil d'une inéquation au rang `n` d'une suite (`n > … ≈ 10,32`) — en toute autre lettre, l'ensemble (`ln(x) > 2` → `S = ]e² ; +∞[`, K9a du chantier calculatrice, 2026-12-06 ; `SEQUENCE_RANK`), `solve-latex.ts`, 2026-11-03 ; texte du terminal en S aussi, `S = {-2 ; 2}`, `S = {ln(3)}` et `S ≈ {1.0986}` au mode décimal, point décimal (`solutionsSetText`, `approximateSolutionsText`) ; lecture comme l'Atelier, 2026-11-09 : décimal tapé gardé (`x+0.5=2` → `S = {1.5}`, `SolutionWriting`), valeur remarquable calculée (`cos(60°)x=1` → `S = {2}`) et angle quelconque gardé en degrés (`cos(20°)x=1` → `1/cos(20°)`, `anglesAsTyped`), lettre posée remplacée (`a = 2` du contexte), refus `PARAMETER_DEPENDS` quand la résolution divise par un paramètre non posé (`a x = 4`, V57 : `cli/core/parameter-refusal.ts`, `parameterSolveRefusal`, message `dependsOnMessage`) ; `.integrate` écrit sa réponse comme l'Atelier (2026-11-29, `cli/core/integral-parameters.ts`) : valeur à paramètre réduite (`e^(a x) de 0 à 1` → `(e^a − 1)/a`), exposant réduit (`x^{a-1}` → `x^a/a`), un seul registre pour un décimal tapé (`0.5x` → `0.25 x^2 + C`), conditions introduites dans `answer` (`… \quad (a \neq 0)`) et au bout du texte, `\ln\left|x\right| `, et refuse `PARAMETER_DEPENDS` une intégrale bornée qui dépend du paramètre sans le dire (`1/x de 1 à a`, `1/(x-a) de 0 à 1`, `x^a de 0 à 1` : `parameterBoundsRefusal`) ; même refus dans un intervalle quand une solution dépend du paramètre et ne s'y place donc pas (`x^2=a dans [0;1]`, qui répondait `S = ∅` : `parameterIntervalRefusal`, 2026-11-29) ; une virgule entre deux chiffres dans l'ensemble de `dans` est refusée (`dans [-3,3]`, ni décimale ni séparatrice : « ; » sépare les bornes) —, `D = …`, `+ C` d'une primitive ; exacte dans les deux modes ; l'écriture gardée d'un résultat exact trop long, `exactTooLong` ; un quotient de factorielles court calculé, `1000!/999!` → 1000, `shortFactorialValue` de `cli/exact-size.ts`), écriture décimale d'un calcul ou d'une grandeur seule : `decimal` (LaTeX au point, sans `=`/`≈`) et `decimalExact`, et la même valeur à pleine précision, `fullDecimal` / `fullDecimalExact`, sur demande du contexte (`fullPrecision: true`, la calculatrice ; sinon ni champ ni coût) (jusqu'à 15 chiffres significatifs, tous justes : la fraction exacte quand il y en a une, sinon autant de chiffres que la borne d'erreur des flottants en garantit — `evaluateNodeToRationalWithError` d'`eval/evaluate.ts`, qui sonde chaque flottant à son tour et prend π et e à 50 décimales ; mêmes seuils ; `fullPrecisionDigitsOf` de `cli/approximation.ts`, K0 du chantier calculatrice : l'outil choisit combien de chiffres montrer) ; une égalité ou une comparaison tranchée (`2=2`, `2 = 2 = 3`) : `\text{vrai}`/`\text{faux}` (`booleanResult`, décision C du lot 2), une comparaison que le calcul ne tranche pas (`2 \approx 2`, `isBooleanExpression` d'`eval/evaluate.ts`) : refus `RELATION_UNDECIDABLE`, contrat : corpus `tests/fixtures/mathast/registre-corpus.ts` jugé par `cli/__tests__/registre-corpus/` (registre-reference, 2026-11-01) ; lecture de la ligne comme l'Atelier, avant tout parseur (`cli/core/typed-line.ts`, `readTypedLine`, 2026-11-03) : degrés en unité (`cli/core/degrees.ts`, `60°` → `60[°]`), `π` en constante, refus de `pi` en lettres, d'un `°` seul, d'une puissance d'angle — sauf `.stats`, `.linreg`, `.convert`, `.help` ; une commande de calcul reçoit la valeur remarquable d'un angle mesuré dans un sin, cos, tan (`remarkableValuesInTrigonometry`, `cli/core/angle-radians.ts` : `.simplify cos(420°)` → 1/2, `cos(20°)` gardé ; aussi une égalité tapée seule et `.equiv`), pas une commande d'écriture (`.latex`, `.tree`…) ; **langue interne et porte** ([ADR 0046](../../adr/0046-registre-en-langue-interne-une-porte-traduit.md), 2026-11-29) : toutes les commandes lisent et écrivent le point décimal (`.solve 2x = 0.6` → `S = {0.3}`, `answer`, `latex`, `decimal` et texte ; `.solve 2x = 0,6` est refusé comme `.integrate 0,5x`), le « ; » d'une commande reste sa ponctuation (`dans [0 ; 1]`, `en a=1 ; b=2`, `.stats 1.5 ; 2.5`) ; la virgule décimale est traduite par la porte seule, `cli/core/door.ts` : `readTyped` (ligne tapée → langue interne, ou refus de `1,2,3` et `max(1,5)` avec la forme corrigée) et `writeTyped` (réponse → `0,5` en texte, `0{,}5` en LaTeX, messages compris : un refus qui cite `[-3.3]` redit `[-3,3]`), réunies par `WebReplEngine.executeTyped` (`execute` reste en langue interne : c'est lui que juge le corpus et qu'appelle l'Atelier après ses propres substitutions) ; les fonctions de traduction sont écrites une fois, `cli/core/decimal-comma.ts` (sorti de `atelier/`), pour la porte et pour les objets propres à l'Atelier ; `.stats` et `.linreg` aussi : leur texte est celui du bloc de statistiques, phrases françaises et nombres au point (`Moyenne = 7.75`, `y = 1.95x + 0.1`, écriture `'internal'` de `statistics/format.ts`, espace des milliers gardée : `40 000.167`), la porte rend `Moyenne = 7,75` ; `pnpm math` passe, comme l'Atelier, par la conduite de l'Atelier (`runInput` de `src/lib/conduite/line.ts`, appelée par `math-terminal/session.ts`), qui appelle `execute` après ses propres substitutions — doc : `cli/README.md`, `cli/web/README.md`
+
+_Vérifié le 2026-12-08 (puce « `cli/` »)._
+
 - `__tests__/` — tests transverses (garde-fous, panel)
+
+_Vérifié le 2026-12-08 (puces de « `cli/core/series-values.ts` » à « `cli/` — les sous-commandes à un coup » exclue, et puce « `__tests__/` »)._
 
 ## Le pipeline
 
@@ -148,6 +165,8 @@ syntaxe maison ──── parseCustom ─┤
 | `normalize`       | `NormalForm` | toujours    | calcul exact, forme canonique (`denormalize` pour revenir à un arbre)                                                                    |
 | `equivalenceForm` | `NormalForm` | toujours    | **comparer seulement** : y vivent les réductions trigonométriques (ADR 0006)                                                             |
 
+_Vérifié le 2026-12-08._
+
 ### Quelle fonction pour quel besoin
 
 Carte dressée par le chantier simplify-carte (2026-10-22 → 2026-10-25, lots 1 à 7,
@@ -157,7 +176,7 @@ l'appelant, jamais du nom d'une fonction qui « a l'air de convenir ».
 - **Comparer** deux expressions (égalité, nullité, dédoublonner, parité) — Appeler : `areEquivalent` (ne lève jamais, repli flottant) ; `equivalenceForms` + `normalFormsEquivalent` quand l'échec doit se voir (égalité `a = b` de la console, coordonnées de vecteurs et de matrices) · Ne pas faire : `normalize` + égalité (rate `sin²+cos²`, `2^{x+1} = 2·2^x`) ; `tidy` + égalité d'écriture (dépend de l'ordre des facteurs)
 - **Juger** la réponse d'un élève — Appeler : la chaîne de `validateAnswer` : valeur (`areEquivalent`), puis forme (`checkForm`, règles du registre `superflu/`, [questions.md](../questions.md)) · Ne pas faire : `tidy` comme juge : il range (`3+x` serait une faute), calcule (`400+80`) et ne nomme pas la faute
 - **Écrire** une expression avec variable — Appeler : la **forme cible** du contexte (table ci-dessous), puis `tidy` ; `tidy({ order: 'kept' })` / `tidyTerms` quand l'ordre écrit compte · Ne pas faire : `denormalize(normalize())` à l'écran : développe, met au même dénominateur, réécrit les décimaux, simplifie en perdant le domaine
-- **Écrire** une valeur exacte (sans variable) — Appeler : `evaluate` puis `exactValueToShow` (§ ci-dessous) · Ne pas faire : une mise au propre locale avec ses propres gardes (il y en avait 7, aux gardes divergentes)
+- **Écrire** une valeur exacte (sans variable) — Appeler : `evaluate` puis `exactValueToShow` (§ ci-dessous) · Ne pas faire : une mise au propre locale avec ses propres gardes (il y en avait 7, aux gardes divergentes ; non vérifié le 2026-12-08)
 - **Appliquer une consigne**, avec étapes (réduire, développer, factoriser, simplifier) — Appeler : `generatePedagogicalSimplifySteps` avec son intention (ADR 0007) ; « développer » est rédigé par `writeExpandSteps` / `explainExpansion` · Ne pas faire : `simplify` : pas d'étapes
 - **Calculer en interne** (coefficients, degré, discriminant) — Appeler : `canonicalForm` (`denormalize ∘ normalize`), `exactRational`, `polynomialCoefficients` (`normal/canonical-form.ts` ; le nom est juste : une forme normale ; David, 2026-10-22) · Ne pas faire : montrer sa sortie à l'élève quand l'expression a une variable
 - **Une valeur approchée** — Appeler : `computeNumericValue` (fini ou `null`), `computeNumericValueOrInfinity` (±∞ permis : bornes, images de la réciproque), `compile` dans les boucles (tracé, échantillonnage) ; invariant 11 · Ne pas faire : un `try/catch` + `isFinite` local ; une décision « vaut 0 » sur un flottant (le juge et `isZeroTerm` restent sur les rationnels)
@@ -166,21 +185,21 @@ l'appelant, jamais du nom d'une fonction qui « a l'air de convenir ».
 La même dérivée est réduite pour répondre à « calculer f′(x) » et factorisée pour lire son signe.
 `auto` ne sert que là où il n'y a pas de but (`.simplifier`).
 
-| Contexte                                                                                         | Forme cible                                                                   | Où                                                                                                       |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Valeur exacte : Atelier, `.eval`, `{{eval}}`, limite, solutions, tableau de variations, grapheur | la plus calculée, décimal gardé (S1)                                          | `exactValueToShow`                                                                                       |
-| Expression littérale tapée dans l'Atelier ou au registre                                         | `tidy`, ordre de l'élève, ni identité ni développement (D3)                   | `resultToShow` (`atelier/render.ts`), `tidiedExpression` (`cli/web`)                                     |
-| Dérivée, étapes                                                                                  | la règle telle quelle, puis « On simplifie »                                  | `withTidyStep`                                                                                           |
-| Dérivée, réponse finale                                                                          | réduite, exponentielle commune en facteur, rien d'autre de factorisé (D1)     | `finalDerivative` (`final-form.ts`)                                                                      |
-| f′ dans l'étude des variations                                                                   | factorisée pour lire le signe, numérateur d'un quotient seul (D2)             | `displayedDerivatives` (`variations/display.ts`)                                                         |
-| Primitive                                                                                        | ordre de la règle, exponentielle commune en facteur, un seul registre décimal | `tidyTerms`, `developAndFactor`, `withUniformCoefficients`                                               |
-| Dérivée ou primitive dont l'énoncé demande une forme                                             | la forme demandée (D4)                                                        | `finalForm` du modèle, `requested-form.ts`                                                               |
-| Étapes d'une limite                                                                              | décimaux gardés, développé et factorisé montrés                               | lot 5f-3, § Le moteur de réécriture                                                                      |
-| Étapes du solveur                                                                                | écrites comme la réponse                                                      | `stepsAsShown`                                                                                           |
-| `.développer`, `.factoriser`, corrections « réduire / développer / factoriser »                  | l'intention de la consigne                                                    | `generatePedagogicalSimplifySteps`, `tidyEachFactor` pour `factoriser`                                   |
-| `.simplifier` (calcul libre)                                                                     | la plus propre (`auto`), domaine gardé (S3)                                   | `simplifyKeepingDomain` (`pedagogical-simplify/keep-domain.ts`) : la réponse du registre et de l'Atelier |
-| `.simplifier … avec x ≠ 0` / `dans ]0;+∞[` (aussi une expression seule)                          | la simplification sous condition, si l'hypothèse la garantit                  | `hypothesisVerdict` (`hypotheses/`), `simplifyWithCondition`                                             |
-| `.dériver` (avec ou sans `avec` / `dans`)                                                        | la forme finale de f′, suivie de la restriction de f qu'elle n'écrit plus     | `finalDerivative`, `erasedRestriction` (`under-condition.ts`), `conditionsLeft` (`hypotheses/`)          |
+| Contexte                                                                                         | Forme cible                                                                   | Où                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Valeur exacte : Atelier, `.eval`, `{{eval}}`, limite, solutions, tableau de variations, grapheur | la plus calculée, décimal gardé (S1)                                          | `exactValueToShow`                                                                                                                          |
+| Expression littérale tapée dans l'Atelier ou au registre                                         | `tidy`, ordre de l'élève, ni identité ni développement (D3)                   | `resultToShow` (`atelier/render.ts`), `tidiedExpression` (`cli/web`)                                                                        |
+| Dérivée, étapes                                                                                  | la règle telle quelle, puis « On simplifie »                                  | `withTidyStep`                                                                                                                              |
+| Dérivée, réponse finale                                                                          | réduite, exponentielle commune en facteur, rien d'autre de factorisé (D1)     | `finalDerivative` (`final-form.ts`)                                                                                                         |
+| f′ dans l'étude des variations                                                                   | factorisée pour lire le signe, numérateur d'un quotient seul (D2)             | `displayedDerivatives` (`variations/display.ts`)                                                                                            |
+| Primitive                                                                                        | ordre de la règle, exponentielle commune en facteur, un seul registre décimal | `tidyTerms`, `developAndFactor`, `withUniformCoefficients`                                                                                  |
+| Dérivée ou primitive dont l'énoncé demande une forme                                             | la forme demandée (D4)                                                        | `finalForm` du modèle, `requested-form.ts`                                                                                                  |
+| Étapes d'une limite                                                                              | décimaux gardés, développé et factorisé montrés                               | lot 5f-3, § Le moteur de réécriture                                                                                                         |
+| Étapes du solveur                                                                                | écrites comme la réponse                                                      | `stepsAsShown`                                                                                                                              |
+| `.développer`, `.factoriser`, corrections « réduire / développer / factoriser »                  | l'intention de la consigne                                                    | `generatePedagogicalSimplifySteps`, `tidyEachFactor` pour `factoriser`                                                                      |
+| `.simplifier` (calcul libre)                                                                     | la plus propre (`auto`), domaine gardé (S3)                                   | `simplifyWithCondition` (`pedagogical-simplify/under-condition.ts`, sur `simplifiedKeepingDomain`) : la réponse du registre et de l'Atelier |
+| `.simplifier … avec x ≠ 0` / `dans ]0;+∞[` (aussi une expression seule)                          | la simplification sous condition, si l'hypothèse la garantit                  | `hypothesisVerdict` (`hypotheses/`), `simplifyWithCondition`                                                                                |
+| `.dériver` (avec ou sans `avec` / `dans`)                                                        | la forme finale de f′, suivie de la restriction de f qu'elle n'écrit plus     | `finalDerivative`, `erasedRestriction` (`under-condition.ts`), `conditionsLeft` (`hypotheses/`)                                             |
 
 **`simplify(node, options)`** (`simplify/simplify.ts`) tourne sur le moteur `rewrite`
 (`common/rewriting-engine.ts`), stratégie `cost-fixpoint`. Par itération : `tidy` →
@@ -205,7 +224,7 @@ Ni `simplify` ni `pedagogical-simplify` ne sont sur ce chemin.
    `10 24`, est toujours une faute — `digit-grouping.ts`), `removeSpaces`, `normalizeDecimalComma` ;
 2. `parseLatexSafe` ;
 3. arbre, dans cet ordre (`buildASTPipeline`) : unifications de notation sans contrainte
-   (`e` : forme unique `euler()`, `\exp(u)` lu `e^{u}` ; `∞`, angles en π, complexes, fractions de monômes — `√` d'un nombre y compte comme une lettre, `(−3√2)/2` = `−3√2/2` —, `|x|` sous hypothèse) →
+   (segments ; `e` : forme unique `euler()`, `\exp(u)` lu `e^{u}` ; `∞`, angles en π, complexes, fractions de monômes — `√` d'un nombre y compte comme une lettre, `(−3√2)/2` = `−3√2/2` —, `|x|` sous hypothèse) →
    les règles de superflu, dans l'ordre de leur registre (`superflu/rules.ts`, transformations
    dans `superflu/transforms.ts`) : `reduceRadicalsAST` (`reducedRadicals`, extraction des
    carrés par `extractPerfectPower`, comme `tidy`) → `reduceFractionsAST` (`reducedFractions` ;
@@ -232,6 +251,8 @@ Chaque étape qui modifie la réponse lève sa contrainte (`strict`, `warn` ou `
 juger est gardé par `tidy/__tests__/tidy-passe-le-juge.test.ts` : pour chaque règle du
 registre, au moins un cas fautif, que le juge nomme et dont la sortie de `tidy` passe le juge.
 
+_Vérifié le 2026-12-08._
+
 ### Deux moteurs de simplification, et leur fusion (ADR 0007)
 
 Il y a aujourd'hui **deux moteurs** qui ne partagent pas leurs règles :
@@ -239,10 +260,11 @@ Il y a aujourd'hui **deux moteurs** qui ne partagent pas leurs règles :
 - `simplify` — `tidy` + quelques jeux de règles + `normalize` sous barrière de coût.
   Il a **le juge** (la fonction de coût).
 - `generatePedagogicalSimplifySteps` (`pedagogical-simplify/pipeline.ts`) — une boucle de
-  règles de motifs choisies par intention (`selectRulesForIntent`), puis une passe
-  `normalize` enregistrée (`runNormalizePass`), sauf pour `factoriser` qui finit par la mise
-  en facteur du contenu, puis les **stratégies qui racontent** de l'ADR 0024 (voir
-  [§ Les stratégies](#les-stratégies-de-factoriser-lot-2)) et `tidy`. Le contenu est numérique,
+  règles de motifs choisies par intention (`selectRulesForIntent`, phase A), puis, selon
+  l'intention, `tidy` raconté (`reduire`, `auto` : `runReduce`, voir plus bas) ou, pour
+  `factoriser`, la mise en facteur du contenu, puis les **stratégies qui racontent** de l'ADR 0024 (voir
+  [§ Les stratégies](#les-stratégies-de-factoriser-lot-2)) et `tidyEachFactor` ; `developper`
+  sort avant la phase A (`expand`). Aucune intention ne passe plus par `normalize`. Le contenu est numérique,
   monôme **ou non polynomial** depuis le 2026-10-11 (`xe^x - e^x` → `(x-1)e^x`,
   `(x+1)^2-(x+1)` → `x(x+1)` ; le facteur non polynomial s'écrit après la parenthèse). Il a
   **le vocabulaire** (les étapes nommées).
@@ -257,8 +279,9 @@ ni l'autre ne passe plus par `normalize` (`reduce-steps.ts`) : `reduire` = règl
 raconté (`2(x+3)`, `(x+1)²` restent) ; `auto` = `reduire`, puis les fractions de polynômes
 simplifiées en montrant la factorisation et la condition (`(x²−1)/(x+1) = (x−1)(x+1)/(x+1) =
 x−1`, pour `x ≠ −1`), puis le développement **s'il est plus court** (règle de `simplify`),
-rédigé comme `.développer` ; jamais de factorisation dans le résultat. Mesuré : `auto` rend
-ce que rend `simplify` sur tout le panel, sauf 3 écarts de capacité.
+rédigé comme `.développer` ; jamais de factorisation dans le résultat. Mesuré le 2026-12-08 sur
+les 49 lignes du panel pinné : `auto` rend ce que rend `simplify`, sauf 4 lignes où `auto` réduit
+davantage (`√(x²)`, `(eˣ)³`, `xᵃxᵇ`, `e^{2x}/eˣ`).
 
 **État au 2026-10-25 : `developper` fait** (chantier normalize-usages, § 23 de simplify-carte).
 Son résultat est `expand` (`pedagogical-simplify/expand.ts`), plus `normalize` : distribuer un
@@ -294,7 +317,7 @@ bornes avant le calcul, comme pour `.solve`. Le
 solveur trigonométrique rend l'angle lui-même pour ± sin, cos, tan d'un angle connu
 (`cos(x) = cos(π/5)` → `±π/5 + 2kπ`, `inverseOfKnownAngle`, `solve/solvers/transcendental.ts`), et
 `dans [0;360]` se lit en degrés quand la réponse est en degrés ; sans mesure simple en degrés,
-les solutions sont approchées au dixième de degré (`S ≈ {20,3° ; 159,7°}`, V136).
+les solutions sont approchées au dixième de degré (`S ≈ {20,3° ; 159,7°}`, V136 ; non vérifié le 2026-12-08).
 `developper` n'a pas de phase A : `explainExpansion` calcule d'abord les valeurs
 (`generateRemarkableValueSteps`, `pipeline.ts`, qui ne garde rien si aucune valeur n'est
 atteinte), puis développe — `(x + cos(π/3))²` → étape de valeur, puis `x² + x + 1/4` ; l'atelier
@@ -304,12 +327,15 @@ n'enchaîne pas par « = » (`renderer.ts`).
 Le tableau des écarts, pinné par un test : [panel-simplifications.md](panel-simplifications.md).
 Spec d'`auto` (colonne « attendu ») : [tidy-spec.md](tidy-spec.md) §C.
 
+_Vérifié le 2026-12-08._
+
 ### La valeur exacte à afficher (`eval/exact-value.ts`, lot 5c)
 
 `evaluate` rend une forme de **calcul** (`⅓ π`, `½ √2`) ; `exactValueToShow(valeur, { source?, decimal? })`
 en fait la forme de **lecture**, la même pour tous les affichages d'une valeur calculée : ligne de
 l'Atelier (`resultToShow`, `render.ts`), `.eval`, `{{eval}}` (`formatExact`), valeurs du tableau de
-variations (`exactImageToShow`, `abscissaToShow`), ordonnées du grapheur (`simplifyExact`),
+variations (`exactImageToShow`, `abscissaToShow`), ordonnées exactes du grapheur (demandées au
+registre, `.variations`, `grapheur/registry-questions.ts`),
 limites (`writeLimitValue`) et solutions (`solve-latex.ts`, `solve.command.ts`, ligne `S = …` de
 l'Atelier). `evaluate` reste inchangé pour les calculs internes.
 
@@ -330,8 +356,12 @@ l'Atelier). `evaluate` reste inchangé pour les calculs internes.
   chère (`computeCost`, la plus tardive gagne à 20 % près).
 - **Logarithmes** (décision de David, 2026-10-24, « B ») : le logarithme d'une puissance d'un seul
   entier s'écrit `n ln p` (`ln 8 → 3 ln 2`, `ln 1000 → 3 ln 10`, `ln(1/8) → −3 ln 2`, `ln 4 + ln 2 → 3 ln 2`) ;
-  sinon il reste tel quel (`ln 6`, `ln 2 + ln 3`), aucune décomposition en facteurs premiers. Un
-  décimal écrit reste (`ln(0,1)`), et un quotient de deux logarithmes — la borne d'un seuil — garde
+  sinon il reste tel quel (`ln 6`, `ln 2 + ln 3`), aucune décomposition en facteurs premiers — avec
+  une `source` : sans elle, la valeur d'`evaluate` est la seule candidate (`ln 6 → ln 2 + ln 3`,
+  `ln 1000 → 3 ln 2 + 3 ln 5`, mesuré le 2026-12-08). Un décimal écrit devait rester (`ln(0,1)`,
+  garde de `withLogarithmsOfPowers`) : la source décimale est écartée par la règle Q22 ci-dessus,
+  et `ln(0,1)` s'écrit `−ln 2 − ln 5` (`exactValueToShow` avec sa source, et la ligne `ln(0,1)` du
+  registre, mesuré le 2026-12-08). Un quotient de deux logarithmes — la borne d'un seuil — garde
   l'écriture de l'énoncé (« b » : `n > ln 1000 / ln 2`).
 - **Dénominateur commun** (Q23) : une somme dont tous les termes sont des fractions de même
   dénominateur s'écrit en une seule (`1/2 + √5/2 → (1 + √5)/2`).
@@ -339,6 +369,8 @@ l'Atelier). `evaluate` reste inchangé pour les calculs internes.
 Tests : `eval/__tests__/exact-value.test.ts`, et un test par appelant (Atelier `valeur-exacte`,
 `resoudre-valeur-exacte`, `variations/valeur-exacte-affichee`, grapheur `analysis-inputs`, limites
 `valeur-ecrite`, `evaluate-with-modifiers`).
+
+_Vérifié le 2026-12-08._
 
 ### La valeur approchée garantie (`eval/enclosure/`, PR 2 de `ecarts-mathast-refus-valeurs`)
 
@@ -378,6 +410,8 @@ valait 1,0001 × 10⁻¹², `tan(1,5707963)` 37320539,6344, `floor(e^40)` …168
 
 Tests : `eval/enclosure/__tests__/garanti.test.ts` (références de `bc -l`, un calcul indépendant),
 `cli/web/__tests__/valeur-garantie.test.ts` (les cinq points de la phase 0 bis).
+
+_Vérifié le 2026-12-08._
 
 ## factor/ — le moteur commun de factorisation
 
@@ -440,7 +474,8 @@ développement `\ln(ax)` → ln a + ln x, valable pour a > 0 seulement. `filterS
 (`solve.ts`) garde une solution à paramètre sans la comparer au domaine (l'évaluation levait).
 Tests : `solve/__tests__/parametre-litteral.test.ts` (vérification numérique pour plusieurs
 valeurs du paramètre). ⚠️ Dépassé en partie le 2026-10-13, voir le paragraphe suivant :
-`e^x = 1/a`, `\ln x = a` et `\ln(ax) = 1` sont résolues, avec condition quand il en faut une.
+`e^x = 1/a`, `\ln x = a` et `\ln(ax) = 1` sont résolues, avec condition quand il en faut une ; un
+coefficient littéral devant exp aussi, par le changement de variable (`a e^x = 2` → ln(2/a), si a > 0).
 
 Second membre littéral (2026-10-13, lot 1 « réciproque ») : **`y = f(x)` résolue en x, la
 solution porte sa condition** (`Solution.condition`, désormais rempli). `tryLiteralParameter`
@@ -457,7 +492,7 @@ paramètre, sauf si la condition de la couche, à une lettre, en tient compte. L
 écrit `Δ ≥ 0` quand Δ porte un paramètre (`x² = y` → ±√y si y ≥ 0 ; toujours négatif →
 `no-real-solution`) ; le changement de variable laisse passer une racine en u paramétrée
 (`y = eˣ/(eˣ + 1)` → x = ln(−y/(y − 1)) si 0 < y < 1) et lit alors une équation en u
-rationnelle. Le CLI affiche la condition (« x = ln(a)/2 − 1/2, si a > 0 », `\quad \text{si }
+rationnelle. Le CLI affiche la condition (`.solve e^{2x+1}=a` : « S = {{ln(a)-1}/2}, si a>0 », `\quad \text{si }
 a > 0`, une seule fois si toutes les solutions la partagent) et ne conclut plus « Δ < 0 » sur un
 Δ littéral (`parseFloat` rendait NaN). ⚠️ `P.func` ignore `base` (indice de racine, base de log) : `peel` et
 `extractTranscendentalEquation` la lisent (`logarithmBase`) — `\log_2(x) = 3` rendait 1000 sur
@@ -504,9 +539,11 @@ par une lettre neuve t, résout en t (premier degré, sans autre lettre : `2\lef
 `|x + 1| − 2 = 0`, `5 − |x| = 2` isolent |u| = c), lit le signe de c avec `constantSign`
 (c < 0 → ∅, c = 0 → u = 0, c > 0 → u = c ou u = −c) ; |u| = |v| (forme a(|u| − |v|) = 0) donne
 u = v ou u = −v, identité comprise (`|x − 1| = |1 − x|` → tout réel). Avant, `|x| = 3`,
-`|x| = \pi`, `|x| = \ln 2` répondaient « Type d'equation non supporte: unknown ». Refusés
-(rend la main) : u non affine (`|x^2 − 1| = 3`), l'inconnue hors de la valeur absolue
-(`|x| = x + 1`), un paramètre (`|x| = a`), deux valeurs absolues hors de |u| = |v|. Effet de
+`|x| = \pi`, `|x| = \ln 2` répondaient « Type d'equation non supporte: unknown ». Hors de ce
+périmètre, |u| = v, u non affine ou v dépendant de l'inconnue (`|x^2 − 1| = 3`, `|x| = x + 1`), se
+résout aussi : u = v ou u = −v, avec v ≥ 0 (`solveAbsoluteEqualsExpression`, sans rédaction pour
+l'élève). Refusés (rend la main) : un paramètre (`|x| = a`), deux valeurs absolues hors de
+|u| = |v|. Effet de
 bord juste : les décompositions qui rappellent `solve` (`\ln|x| = 1`, `\sqrt{|x|} = 2`) et les
 inéquations affines (`|x| < 3`, tableau de signes de |u| − c une fois ses zéros trouvés) se
 concluent. Un facteur collé à une barre se lit en produit implicite (2026-10-13 :
@@ -559,7 +596,7 @@ celui que traduit l'atelier (`cli/web/french-errors.ts`). `INVALID_UNIT` n'exist
 (refus « nombre après un facteur ») : lettre, nombre, `)`, `]`, `}`, `|` (`x2`, `x 2`, `(1+x)2`, `x^2 3`,
 `|x|2`, `2[m] 3`, `\sqrt{2}3`). Dans le maison, un nombre qui porte son exposant, après une
 espace, est un facteur : `(-1)^n 2^n` = (−1)ⁿ × 2ⁿ (V211, David, 2026-12-04 ; `2^n 3` reste refusé).
-Ce refus se reconnaît à son texte par `numberAfterFactorIn` (`parser/number-after-factor.ts`), qui rend
+Le refus des parseurs LaTeX (le maison dit « Unexpected token ») se reconnaît à son texte par `numberAfterFactorIn` (`parser/number-after-factor.ts`), qui rend
 le nombre mis en cause : le juge des réponses s'en sert pour dire à l'élève quoi écrire
 ([questions.md](../questions.md), étape « Valeur »).
 `LEADING_DECIMAL_POINT` (maison seul ; le LaTeX lit `.5` ; un `.` collé à un facteur, `1.2.3`, `x.5`,
@@ -614,7 +651,8 @@ Après une grandeur, un terme de plusieurs nombres est refusé, `AMBIGUOUS_TERM`
 seule en tête, `MISSING_NUMBER_BEFORE_UNIT` (`[m]` ; `[x]` reste un crochet de calcul). Espaces entre
 chiffres ignorés (`12 500` = 12500), sauf en exposant ou en indice (`x^2 3` refusé). `π` tapé tel quel est la
 constante (comme `\pi`) ; `pi` reste p × i, et un calcul de modèle (`{{eval}}`, `conditions`) qui l'écrit
-nu est refusé (« écris \pi », `barePiRefusal` ; la tolérance `BARE_PI` est retirée). `toCustom` ne
+nu est refusé (« écris \pi », `barePiRefusal` ; la tolérance qui le lisait π est retirée, `BARE_PI`
+ne sert plus qu'à repérer ces `pi`). `toCustom` ne
 parenthèse plus un signe (`-5[m]`) et ferme d'accolades l'opérande droit qui se relirait autrement
 (`x:/{2[m]}`, `{6[m]}/2*{3[s]}`, `needsClosedRightOperand`). Calcul (`cli/quantities.ts`) : une unité sur un
 terme qui porte déjà une grandeur le multiplie (`unitsOverQuantities`) ; `2*20[°C]` refusé, `-20[°C]` est
@@ -629,8 +667,9 @@ delimiter »). Tests : `parser/latex/__tests__/parser-pratt.test.ts` (« inside 
 **Ce que voit l'élève (2026-10-13, atelier seulement).** `generateEquationSteps` envoie toute
 équation où l'inconnue paraît sous une valeur absolue vers `pedagogical-solve/absolute-value.ts`
 (`equationType: 'absolute-value'`, rendu par `AbsoluteValueEquationRenderer`). La forme est lue
-par `analyzeAbsoluteValue`, la même analyse que `tryAbsoluteValue` : même périmètre, refus
-(`UnsupportedAbsoluteValueEquation`) ailleurs, et l'ensemble conclu est celui de `solve`.
+par `analyzeAbsoluteValue`, la même analyse que `tryAbsoluteValue` : u et v affines, refus
+(`UnsupportedAbsoluteValueEquation`) ailleurs (|u| = v, que `solve` résout seul), et l'ensemble
+conclu est celui de `solve`.
 Rédaction validée par David : « Équation avec une valeur absolue » → « On isole la valeur
 absolue » si besoin (`3\left|x-1\right| = 6` ⇒ `|x − 1| = 2`) → « Deux nombres ont pour valeur
 absolue $5$ : $5$ et $-5$ » (`|2x + 1| = 5 ⇔ 2x + 1 = 5 ou 2x + 1 = −5`), « Seul $0$ a pour
@@ -645,6 +684,8 @@ garde-fou vérifie `S = ℝ` contre le moteur (`solve-steps-check.ts`, qui ne pr
 du moteur, statut `no-solution` + `error`, pour un ∅). Les modèles de questions n'ont pas encore
 de `generatedSteps.kind` pour la valeur absolue (PR suivante). Tests :
 `pedagogical-solve/__tests__/valeur-absolue.test.ts`, `atelier/__tests__/resoudre-valeur-absolue.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 Écarts d'écriture vue par l'élève (2026-11-01, chantier `ecarts-ecriture`) :
 
@@ -662,7 +703,7 @@ de `generatedSteps.kind` pour la valeur absolue (PR suivante). Tests :
   avec des parenthèses écrites : `\ln(5)^2` et `\ln\left(5\right)^2` restent (ln 5)² ; `\ln 2x^2`
   reste ln(2)·x² (l'Atelier le refuse avant) ; `\sqrt 5^2`
   reste (√5)². Mesuré avant le changement : aucun modèle de question de la prod ni aucune réponse
-  d'élève enregistrée n'avait cette forme. Tests : `parser/latex/__tests__/puissance-sous-fonction.test.ts`,
+  d'élève enregistrée n'avait cette forme (non vérifié le 2026-12-08). Tests : `parser/latex/__tests__/puissance-sous-fonction.test.ts`,
   `ubumark/__tests__/parameterization/resolver/variable-resolver.test.ts`.
 - **V51** : le transfert du lycée (`transpose-terms`) n'écrit plus `0` devant le terme déplacé :
   `5=2x+1` donne `\textcolor{blue}{-2x} = 1 \textcolor{blue}{- 5}` (`transposedMember`,
@@ -700,8 +741,10 @@ devient irrationnelle, `ln u ⊳ c` donne u ⊳ e^c et `e^u ⊳ c` (c > 0) donne
 `solveAffineAgainstConstant` reporte cette borne EXACTE sur x quand u = ax + b (coefficients
 rationnels) : ln 2, e, e^{-2}, e², (ln 3 − 1)/2, −ln 3, 2e. Même mécanisme pour les inéquations de
 domaine (`\sqrt{\ln x - 1}` → [e ; +∞[, `\ln(e^x-2)` → ]ln 2 ; +∞[). Sans solution réelle
-(eˣ + 2) : rien d'exclu. Non couvert : u non affine (`\ln(x^2)-1` reste `unresolved`),
-`log`, `log10`, `log2` avec c ≠ 0 (refus, comme avant), écriture non simplifiée de ln(1/2). Tests :
+(eˣ + 2) : rien d'exclu. Non couvert : u non affine (`\ln(x^3)-1`, `\ln(x^2+x)-1` restent
+`unresolved` ; `\ln(x^2)-1` exclut ±√e), `log`, `log10`, `log2` quand la borne n'est pas rationnelle
+(`\log x - \frac{1}{2}` reste `unresolved` ; `\log x - 1` exclut 10), écriture non simplifiée de
+ln(1/2). Tests :
 `domain/__tests__/denominateurs-transcendants.test.ts`,
 `analysis/__tests__/continuity-denominateurs-transcendants.test.ts` (discontinuité `infinite` à
 la valeur exacte) ; oracle : `comp-16` (1/(1 − ln x)) n'est plus un refus connu.
@@ -730,8 +773,11 @@ branches sans famille, réunies à la famille par la brique : `(x − 1) cos x =
 S = {1 ; π/2 + kπ}, `x sin x = 0` reste kπ (0 est un kπ). Réunion impossible : la famille seule,
 comme avant. Un quotient dont la famille du numérateur touche les pôles en est privé par la
 différence de la brique (`familyWithoutPoles`, `solve/rational.ts` ; `differencePeriodicFamily`,
-`solve/periodic.ts`) : `sin 2x / sin x = 0` rend π/2 + kπ, `sin 2x / cos x = 0` rend kπ. Différence
-impossible (`sin x / x` : kπ privé de 0 ne s'écrit pas) : `droppedPeriodicSolutions`, comme avant.
+`solve/periodic.ts`) : `sin 2x / sin x = 0` rend π/2 + kπ, `sin 2x / cos x = 0` rend kπ. Famille
+privée d'un membre de bord : rangs restreints (`quotientFamilyOnDomain`, `solve/rational.ts` ;
+`familyOnCuts`, `solve/family-domain.ts`) — `sin x / x = 0` rend kπ, k ∈ ℤ*, `cos x / √x = 0`
+rend π/2 + kπ, k ∈ ℕ. Différence impossible (`sin x / (x(x − π))`) : `droppedPeriodicSolutions`,
+et la console refuse.
 L'affichage (`periodicMembers`, `cli/commands/solve-latex.ts`) écrit les solutions isolées d'abord,
 en ordre croissant, puis les familles ; `displayFamilies` reste prioritaire. Même règle d'écriture
 que le domaine : `sin(x + 2) = 0` rend −2 + kπ, `sin(x + 3) cos(2x + 6) = 0` rend
@@ -762,7 +808,10 @@ après `normalizeExcludedPoints`. Statut `all-real` lu sur le découpage (chaque
 `difference` ne voyant pas « tout ℝ \ {0} ». Contrainte non résolue (`x^5 − x + 1 ≠ 0`) →
 `InequalityNotSolvable` ; exclusion périodique (`\frac{\sin x}{\sin x}`), que le découpage du
 signe lit comme ℝ → statut `partial`, sauf si aucun pôle ne tombe dans le domaine imposé
-(`\tan x \geq 0` sur [-1 ; 1] reste `complete`). La console (avec ou sans `dans`) en hérite. Le pipeline
+(`\tan x \geq 0` sur [-1 ; 1] reste `complete`). La console (avec ou sans `dans`) en hérite ; elle
+résout sur ℝ puis intersecte avec `dans` (`solveInequalityInInterval`, `cli/commands/solve.command.ts`) :
+un statut `partial` sur ℝ y est refusé même sur un intervalle borné (`.résoudre \tan x \geq 0 dans
+[-1;1]` → « Je ne sais pas encore résoudre cette inéquation. »). Le pipeline
 pédagogique du premier degré, dont la conclusion est une forme résolue (`x ≥ 0`), refuse une
 inéquation à valeur interdite (`rejectForbiddenValues`, `pedagogical-solve/_helpers.ts`) ; le
 second degré refuse aussi depuis V48 (`\frac{2x^3}{x}<2` se rédigeait 2x² − 2 < 0 sans exclure 0) :
@@ -879,7 +928,7 @@ cause :
    non résolus, rien ne se conclut. Un contrôle numérique (« finie au membre et de part et
    d'autre ») a été essayé puis retiré : il gardait des membres où f n'est pas définie (0/0 de
    `sin 2x/(sin x·√(2 + sin x))` en π et 2π, `cos x/ln(sin x + 1)` en 3π/2). `2√(sin x)` sur
-   ]0 ; π[ reste donc inconnu ;
+   [0 ; π] a pourtant un signe aujourd'hui (zéros 0 et π, positif entre) ;
 2. **le premier membre de la famille au-delà d'une borne finie compte** (`familyBetweenKnownZeros`,
    `sign/helpers/zeros.ts`) : `ln(2 + sin x)` sur [0 ; +∞[ était « positif » sans aucun zéro (le
    solveur rend −π/2, hors du domaine), au lieu de 0 en 3π/2 ; `cos x/eˣ` sur [0 ; +∞[ se lit
@@ -910,10 +959,12 @@ Reste connu : `ln(2 + sin x)`, `1/(2 + cos x)`, `√(2 + cos x)` sur ℝ sont re
 2 + sin x > 0 non déterminé) ; `1/sin x` sur ℝ a un signe « inconnu » partout (pôles périodiques non
 découpés) ; sur un domaine fourni BRUT qui déborde l'ensemble de définition, le tableau de signes
 ne coupe pas aux valeurs interdites non périodiques (`cos x/ln x` sur [−π ; π] : pas de coupure
-en 1) ni ne retire ce qui sort du domaine (`ln(sin x)` « négatif » sur ]π ; 2π[) — déjà le cas
-sur main, les appelants passent l'ensemble d'étude restreint ; `cos x/(x² + 1)` a des variations non résolues (tan x = −2x/(x² + 1), honnête). Tests :
+en 1) ni ne retire ce qui sort du domaine (`ln(sin x)` « négatif » sur ]π ; 2π[) — les appelants
+passent l'ensemble d'étude restreint ; `cos x/(x² + 1)` a des variations non résolues (tan x = −2x/(x² + 1), honnête). Tests :
 `solve/__tests__/rational.test.ts`, `solve/__tests__/quartic.test.ts`,
 `domain/__tests__/preimage-quartic.test.ts`, `variations/__tests__/periodique-non-borne.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Carte du code
 
@@ -930,13 +981,15 @@ sur main, les appelants passent l'ensemble d'étude restreint ; `cos x/(x² + 1)
 
 `factor.ts` exporte aussi `compareFactors` (l'ordre des facteurs, réutilisé par les stratégies) et
 `primitivePart` (contenu et partie primitive entière). `common-root.ts` exporte aussi
-`integerLinearFactorNode`, le facteur entier `q·x − p` en nœud (`2x - 1`), lu par les éléments
-simples de l'intégration.
+`integerLinearFactorNode`, le facteur entier `q·x − p` en nœud (`2x - 1`), lu par l'intégration
+(éléments simples, dénominateur du second degré, `pedagogical-integration/`) et par
+`pedagogical-limits/`. `MAX_DIVISOR_SEARCH` est exportée de `rational-roots.ts`, les autres bornes
+de `factor.ts` (`MAX_FACTOR_DEGREE` vaut `MAX_POLYNOMIAL_DEGREE` de `polynomial.ts`).
 
-`domain/exact-roots.ts` et `normal/rules/trig-multiple-arcs.ts` importent désormais ces pièces de
-`factor/` : aucune copie n'a été ajoutée. Comportement inchangé (877 tests de `domain/` et de
-`trig-normal-form` verts avant et après ; ancien / nouveau `exactRealRoots` comparés sur 4 000
-polynômes : 0 différence).
+`domain/exact-roots.ts` et `normal/rules/trig-multiple-arcs.ts` importent ces pièces de
+`factor/` : aucune copie.
+
+_Vérifié le 2026-12-08._
 
 ### Le noyau
 
@@ -977,7 +1030,9 @@ polynomial, plusieurs lettres).
 | `MAX_RADICAND`                 | 10¹⁰   | ℝ seulement : le facteur de degré 2 n'est pas scindé, `complete = false`                             |
 
 Un reste de degré 2 est toujours tranché exactement par Δ (racine carrée entière de Newton),
-même au-delà de ces bornes : `10^{12}x^2-1` → `(10^6x-1)(10^6x+1)`.
+même au-delà de ces bornes : `1000000000000x^2-1` → `(1000000x-1)(1000000x+1)`. (Écrit
+`10^{12}x^2-1`, le coefficient n'est pas lu : un exposant au-delà de `MAX_POLYNOMIAL_DEGREE` rend
+`null`, même sur une base constante.)
 
 **Limites assumées du lot 1** : pas de recherche de facteur de degré 2 dans un reste de degré ≥ 3
 (`x^8-1` → `(x-1)(x+1)(x^6+x^4+x^2+1)`, `x^4+4` reste) ; pas de décomposition sans carré
@@ -986,6 +1041,8 @@ bicarré `x^4-5x^2+6`, que `domain` sait pourtant résoudre).
 
 Tests : `factor/__tests__/factor-core.test.ts` (panel de l'ADR, ℝ, hors champ, bornes ; chaque
 rendu comparé à l'entrée par `areEquivalent`).
+
+_Vérifié le 2026-12-08._
 
 ### Les stratégies de `factoriser` (lot 2)
 
@@ -1036,13 +1093,16 @@ lettres (`x^2-y^2`, `ax+ay`) : la seule passe de motifs, comme avant. « Factori
 étape de factorisation **et** un résultat qui n'est plus une somme. Aucune stratégie ne conclut
 « ne se factorise pas » : rien ne bouge, sans phrase.
 
-**Limites** : la stratégie 6 ne s'applique qu'à l'expression entière (`2x(x+1)-12` → `2(x(x+1)-6)`,
-pas développé dans la parenthèse) ; un facteur à coefficients non entiers (`x/2 - 1/4`) n'est pas
+**Limites** : la stratégie 6 ne s'applique qu'à l'expression entière (`runFactoriserStrategies`,
+et seulement sur une somme ; `2x(x+1)-12` n'en a pas besoin : le facteur commun rend déjà
+`2(x^2+x-6)`, que Δ finit au lycée en `2(x-2)(x+3)`) ; un facteur à coefficients non entiers (`x/2 - 1/4`) n'est pas
 repris par les stratégies ; une identité ne se lit que sur une partie primitive (`4x^2-16` passe
 d'abord par `4(x^2-4)`).
 
 Tests : `pedagogical-simplify/__tests__/factoriser-strategies.test.ts` (rendu, `areEquivalent` de
 chaque étape avec l'entrée, suite des règles, titres, collège et lycée, atelier).
+
+_Vérifié le 2026-12-08._
 
 ### Les étapes de « développer » (`expand-steps.ts`)
 
@@ -1050,8 +1110,9 @@ chaque étape avec l'entrée, suite des règles, titres, collège et lycée, ate
 montre à un élève les étapes de l'intention `developper` passe par `explainExpansion`
 (`expand-explained.ts`) — le « Comment ? » de `.développer` (atelier), les corrections d'exercices
 générées (`generatedSteps: { kind: 'simplify', intent: 'developper' }`, `correction-generator.ts`)
-et la démo du module (`demo-helpers.ts`, script `pedagogical-simplify-demo`). Son chemin : résultat
-du pipeline (`-(x+1)` écrit `-1(x+1)`, parenthèses de tête retirées) → `orderExpanded` → décimaux
+et la démo du module (`demo-helpers.ts`, script `pedagogical-simplify-demo`). Son chemin : valeurs
+remarquables d'abord, avec leur étape (`generateRemarkableValueSteps` : `(x + cos(π/3))²` se
+développe comme `(x + 1/2)²`) → résultat du pipeline (`-(x+1)` écrit `-1(x+1)`, parenthèses de tête retirées) → `orderExpanded` → décimaux
 (un décimal écrit dans l'expression, ou `decimal: true` pour le mode décimal de l'atelier ; sinon
 des fractions) → `writeExpandSteps` → rendu détaillé et résumé au niveau demandé. Trois issues :
 `expanded` (réponse, étapes ou `null`), `unchanged` (rien à développer), `unfinished` (réponse que
@@ -1078,7 +1139,7 @@ regroupent, « On ordonne les termes » si seul l'ordre change dans une somme de
 module fondu dans la ligne précédente, « On écrit chaque terme avec son coefficient » ou « On
 calcule chaque terme » si un terme change d'écriture. Exposant ≥ 4 : une seule ligne. Une division
 par un nombre se lit comme un facteur `1/n` (« On distribue ½ »). Chaque terme
-est calculé par `expandedForm` (`expand.ts`, le moteur de la réponse) ; chaque image est vérifiée par `areEquivalent` ; jamais deux images
+est calculé par `expandedForm` (`expand.ts`, le moteur de la réponse) ; chaque image est vérifiée par `areEquivalent`, sauf la réponse reçue ; jamais deux images
 identiques de suite ; `format` (les décimaux de l'atelier) s'applique à chaque image, la dernière
 comprise. La version résumée fond chaque ligne à × dans le calcul qui la suit. Ce qui ne se lit pas
 (somme sous une fonction, une racine, dans un exposant ou une fraction à dénominateur littéral ; plus de `MAX_PRODUCTS`
@@ -1095,6 +1156,8 @@ Tests : `pedagogical-simplify/__tests__/expand-steps.test.ts` (équivalence de c
 même rédaction que l'atelier ; repli au mode A), `__tests__/prose-maths-delimitees.test.ts` (titres
 à maths entre `$…$`), `developper-sans-normalize.test.ts` (Q1-Q3 de normalize-usages : fractions,
 division par un nombre, identités).
+
+_Vérifié le 2026-12-08._
 
 ## Les nœuds
 
@@ -1120,8 +1183,8 @@ division par un nombre, identités).
   l'ordre écrit ; `figureName` (`ABC`, trois points ou plus) s'affiche tel quel et ne se calcule
   pas. Le parseur LaTeX (Pratt et rd) les lit selon l'option **`capitalPairs`**, transmise aussi
   par `areEquivalent` (`math/index.ts`) et `checkForm` : `'product'` (défaut,
-  `DEFAULT_CAPITAL_PAIRS`, décision Q-M : seuls les questions et `/dev/structure` demandent la
-  longueur) — l'arbre d'avant, à l'identique ; `'length'` — deux majuscules **collées dans la source**, primes
+  `DEFAULT_CAPITAL_PAIRS`, décision Q-M : seuls les questions, les exercices (selon leur thème)
+  et `/dev/structure` demandent la longueur) — l'arbre d'avant, à l'identique ; `'length'` — deux majuscules **collées dans la source**, primes
   et indices compris (`AB`, `A'B'`, `A^{\prime}B^{\prime}`, `A_1B_1`) ; `A B` (espace), `x_{AB}`
   (indice) et les minuscules restent des produits (empreinte de 4 122 chaînes, dont environ 2 400 formules, `parser/latex/__tests__/capital-pairs-empreinte.test.ts`). Lecture
   sur les jetons : `parser/latex/point-names.ts`, qui fournit aussi `separateSpacedCapitals` :
@@ -1146,7 +1209,8 @@ division par un nombre, identités).
   domaine passé par l'appelant) et écrit `√(−c/a)` pour `a·L² + c = 0` (Pythagore littéral →
   `√(AC² + BC²)`, aucune solution si `−c/a` est négatif ou nul : `AB² = −CD²`) ; les quatre
   intentions pédagogiques commencent par l'étape `length-radical` (`√(9AB²)` → `3AB`). Non-régression : 3 327 saisies du corpus en produit et 3 143 sans longueur
-  en mode longueur, `simplify`/`solve`/`areEquivalent` identiques avant/après.
+  en mode longueur, `simplify`/`solve`/`areEquivalent` identiques avant/après (mesure ponctuelle
+  sans test, non vérifié le 2026-12-08).
   **Lecture** (lot 4) : `structureFromLatex(latex, { capitalPairs })`
   (sans option : le parseur par défaut, produit) ; une longueur est une feuille de genre `length`
   (un bloc, comme une lettre), lue « la longueur AB » (mot du dictionnaire `longueur`) ; un nom
@@ -1169,12 +1233,11 @@ division par un nombre, identités).
   y laisse `u_3`, terme d'une suite), sert `substitute`, `hasAllBindings`, `getMissingBindings`,
   la liste « (variables: a_1, x) » du REPL web et `variablesOf` (`atelier/parse.ts`). Un indice non
   entier (`x_n`, `u_{n+1}`) n'est pas un nom : sa base se remplace comme avant. ⚠️ `getVariables`
-  rend toujours la base (`a`) : ses ~80 appelants (solveur, validation des réponses…) n'ont pas été
+  rend toujours la base (`a`) : ses quelque 290 appels (≈ 110 fichiers : solveur, validation des réponses…) n'ont pas été
   revus pour un changement de sens. **Le pipeline de la console** (`cli/core/pipeline.ts`, `parse`,
   2026-10-19) lit chaque nom indicé LATIN comme une variable entière `x_1` (`hideIndexedNames`) :
-  dans le REPL et les commandes (`.variations`, `.résoudre`, `.intégrer`, `.évaluer`, `.diff`…),
-  `x_1` est donc une autre lettre que x, comme `a` (avant : `.variations x^2 - x_1 x` ne savait pas
-  résoudre f'(x) = 0, `.intégrer x_1 de 0 à 1` rendait 1). Le grec indicé reste un `subscript`.
+  dans le REPL et les commandes (`.variations`, `.solve`, `.integrate`, `.eval`, `.diff`…),
+  `x_1` est donc une autre lettre que x, comme `a`. Le grec indicé reste un `subscript`.
   `toLatex` écrit une telle variable `x_1`, `a_{12}` (`indexedVariableLatex`), plus `\mathit{x_1}`.
   **`solve` (l'API) aplatit aussi les inconnues indicées** (V13, 2026-11-01) : `indexVariables`
   (`eval/index-variables.ts`, partagée avec la console) fait de `x_1`, `u_n`, `u_{n+1}`, `e_1` UNE
@@ -1186,8 +1249,10 @@ division par un nombre, identités).
   sont retirés (L22) : le parseur lit déjà `e`, `i`, `π` en constantes, ces filtres ne voyaient
   plus que des bases indicées (`e_1` → `e`).
   `.variations` ne conclut pas sur un sens indéterminé : tous les intervalles « ? » → « Signe …
-  et sens de variation : non déterminés » et « Extrema : non déterminés » ; un seul « ? » sans
-  extremum trouvé → « Extrema : non déterminés », jamais « aucun ».
+  et sens de variation : non déterminés » et « Extrema : non déterminés » ; des « ? » parmi des
+  sens connus, sans extremum trouvé → « Extrema : non déterminés », jamais « aucun ».
+
+_Vérifié le 2026-12-08._
 
 ## Invariants structurels non évidents
 
@@ -1306,12 +1371,13 @@ division par un nombre, identités).
     arrondis vers l'extérieur, `+ − × ÷` et puissances entières), refus s'ils se recouvrent. ⚠️ Jamais
     la valeur approchée du bouton ≈ pour trancher : elle a donné des sens faux. Une chaîne `a < b < c` est
     vraie si chaque maillon l'est (`evaluateToBoolean`), et passe par le plafond maillon par
-    maillon. La console réécrit les opérateurs logiques et d'égalité (`&&`, `and`, `!=`, `==`…) dans la notation du parseur (`cli/core/pipeline.ts`, `withLogicOperators`) — au plus près : mots et « non » seulement s'il y a une comparaison ou un opérateur logique, `||` hors d'une valeur absolue, un « non » sans parenthèses enveloppant toute la comparaison qui le suit. Les messages d'erreur de la console sont traduits à sa sortie (`cli/web/french-errors.ts`, `withFrenchErrors` dans `execute`) : le message seul, remplacé dans la sortie (`knownFrench` : la table seule, sans formule générique, pour l'aide qu'une carte de l'atelier ajoute à son refus) — les parseurs gardent leurs messages anglais (leurs tests les vérifient), et
-    lit en entier une entrée à plusieurs `=` ou dont un membre est une comparaison.
+    maillon. La console réécrit les opérateurs logiques et d'égalité (`&&`, `and`, `!=`, `==`…) dans la notation du parseur (`cli/core/pipeline.ts`, `withLogicOperators`) — au plus près : mots et « non » seulement s'il y a une comparaison ou un opérateur logique, `||` hors d'une valeur absolue, un « non » sans parenthèses enveloppant toute la comparaison qui le suit — et lit en entier une
+    entrée à plusieurs `=` ou dont un membre est une comparaison ou une expression logique
+    (`executeEquality`, `cli/web/web-repl-engine.ts`). Les messages d'erreur de la console sont traduits à sa sortie (`cli/web/french-errors.ts`, `withFrenchErrors` dans `execute`) : le message seul, remplacé dans la sortie (`knownFrench` : la table seule, sans formule générique, pour l'aide qu'une carte de l'atelier ajoute à son refus) — les parseurs gardent leurs messages anglais (leurs tests les vérifient).
     Chaque lecture de la console reçoit son état (`parseOptions` de `web-repl-engine.ts`) : les
     fonctions du contexte de calcul (`k(x) = …` rangée par l'appelant) s'ajoutent aux noms par défaut
     du parseur (f, g, h, u, v, w, F, G, H), en texte comme en LaTeX (`genericFunctionsOf`,
-    `cli/core/pipeline.ts`). Avant le 2026-10-13, `k(0)` restait `k(0)`.
+    `cli/core/pipeline.ts`).
     Un nom déclaré peut porter un indice entier (`f_1`, `g_12`, noms de l'atelier) : les deux
     parseurs pratt lisent `f_1(3)`, `f_{1}\left(3\right)`, `f_1'(2)`, `f_1^{-1}(x)` comme un appel
     de la fonction `f_1` (`indexedGenericFunctionName`) ; non déclaré, ou sans appel (`f_1`,
@@ -1326,6 +1392,11 @@ division par un nombre, identités).
     remonte, `outOfDomainNear` (lit le message), `differentiability` (±∞/NaN = branches),
     `transcendental` (repli 0), et les `try` qui protègent aussi `substitute`, `normalize`…
 
+Les durées citées au point 10 (5,7 s, 1,7 s → 0,4 s, 4,1 s → 71 ms, 194 s → 2 ms, 305 s) sont des
+mesures d'octobre 2026, non refaites (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
+
 ## Le moteur de réécriture et les étapes
 
 - `rewrite(node, config)` (`common/rewriting-engine.ts`) : boucle jusqu'au point fixe
@@ -1338,6 +1409,9 @@ division par un nombre, identités).
   `SchoolLevel` (`'primaire' | 'college' | 'lycee' | 'superieur'`). Référence :
   `pedagogical-solve/linear-renderer.ts` (titres par niveau, repli sur `lycee` puis sur la
   description du pas).
+
+_Vérifié le 2026-12-08 (puces « `rewrite` » et « Un enregistreur, deux rendus »)._
+
 - **Les maths de la prose entre `$…$`** (V25, 2026-10-12). `GeneratedStepsCorrection.svelte`
   rend le titre et l'explication d'une étape par `InlineMarkdown` (ubumark) : une formule entre
   `$…$` s'affiche en maths, le reste en texte. L'intégration, la dérivation et le premier degré
@@ -1361,6 +1435,9 @@ division par un nombre, identités).
   (`\int \left( -3 \right) f(x)\,dx = -3 \int f(x)\,dx`).
   Côté atelier, `decimalCommaProse` écrit `{,}` dans les `$…$` et `historyToUbumark` garde ces
   formules (`$…$`, pas `\$`).
+
+_Vérifié le 2026-12-08 (puce « Les maths de la prose entre `$…$` »)._
+
 - **Étapes d'ensemble de définition** (`pedagogical-domain/`, 2026-10-13). Chaque étape de
   contrainte montre l'ensemble de **sa** contrainte (`intermediateDomain` posé par
   `domain/compute.ts`) : `\frac{\ln x}{x-2}` → « $x - 2 \neq 0$ » : ℝ ∖ {2} ;
@@ -1383,6 +1460,9 @@ division par un nombre, identités).
   répond `D = …` écrit par ce même `domainToLatex`, et branche ces étapes derrière sa propre garde
   (`src/lib/atelier/domain-steps.ts`, voir [atelier.md](../atelier.md)) ; l'oracle du domaine
   (`domain/__tests__/oracle/oracle.test.ts`) lit cette réponse texte, `D = ℝ \ {1/2}`.
+
+_Vérifié le 2026-12-08 (puce « Étapes d'ensemble de définition »)._
+
 - **Calcul numérique : une opération par étape au collège** (`pedagogical-arithmetic/`,
   décisions de David du 2026-10-14). Plus aucun sous-calcul avalé sous « On calcule »
   (`evaluate-final`) quand une règle existe : `(-3)^2 = (-3) \times (-3) = 9`
@@ -1400,6 +1480,9 @@ division par un nombre, identités).
   `generateCorrection` l'attrape comme toute erreur et laisse la question sans étapes. Le lycée
   garde son niveau de détail (règles nouvelles au collège seulement, sauf le produit
   fraction × entier). Tests : `pedagogical-arithmetic/__tests__/college-une-operation-par-etape.test.ts`.
+
+_Vérifié le 2026-12-08 (puce « Calcul numérique : une opération par étape au collège »)._
+
 - La résolution d'équation pédagogique ne rejoue **pas** le solveur algorithmique : elle
   suit ce que l'élève fait sur papier (`pedagogical-solve/`). Paliers : 1 (équation du
   1er degré), 2a (inéquation du 1er degré), 2b (inéquation du 2nd degré), 3 (inéquation
@@ -1446,9 +1529,8 @@ division par un nombre, identités).
   l'inverse d'une fraction : `\frac{1}{2}(x+1)` → × 2), `−(…)` multiplié par −1, `(…)/d`
   multiplié par d, sens retourné pour un facteur négatif (`-2(x+1) ≤ 4` → `x + 1 ≥ −2`) ; on
   recommence jusqu'à ce que les termes en x soient `a·x` (`2(3(x−1)+1) = 8`). Le membre obtenu
-  reprend les nœuds tapés, sans `canonicalForm` (qui le développerait). Avant : aucune étape
-  (`UndevelopedLinearForm`, posé le 2026-10-08 pour ne plus montrer d'étapes fausses), qui
-  reste levée pour une forme qu'on ne sait pas défaire. Opérations `expand` et
+  reprend les nœuds tapés, sans `canonicalForm` (qui le développerait). Une forme qu'on ne sait
+  pas défaire lève `UndevelopedLinearForm` (aucune étape plutôt que des étapes fausses). Opérations `expand` et
   `remove-parentheses` (`types.ts`). Tests : `atelier/__tests__/resoudre-q51-q52.test.ts`,
   `pedagogical-solve/__tests__/membres-non-developpes.test.ts`.
   **Une inéquation du 2nd degré garde son opérateur à chaque ligne** (2026-10-13) : la forme
@@ -1471,6 +1553,9 @@ division par un nombre, identités).
   (`constantSign`) : `5x+1=(1+\sqrt{2})x+7` → « On soustrait $(1+\sqrt2)x$ ». `movedTerm` écrit
   le terme déplacé factorisé et rangé par `tidy` (`\left(4 - \pi\right)x`, `\left(\sqrt{2} - 1\right)x`),
   et l'omet s'il est nul (`5x-0=x+1` : plus d'« On ajoute 0 »). Tests : `terme-negatif-deplace.test.ts`.
+
+_Vérifié le 2026-12-08 (puce « La résolution d'équation pédagogique », jusqu'à « Un terme déplacé s'écrit sans signe moins » compris)._
+
 - **Dérivées et primitives finissent par « On simplifie ».** Les règles laissent le
   résultat brut (la méthode, qu'on garde visible) ; une dernière étape l'écrit au propre.
   Primitives : `tidyTerms` (`tidy/terms.ts`, l'ordre de la règle gardé : `tidy({ order: 'kept' })`).
@@ -1551,7 +1636,8 @@ division par un nombre, identités).
   facteur, par `factoriser`, la `e^{u}` que portent au moins deux termes (exposants comparés par
   `areEquivalent`, écrits partout comme dans la primitive brute) : ∫x²eˣ → `(x^2-2x+2)e^x`,
   ∫xe^{-x} → `-(x+1)e^{-x}`, ∫xe^{2x} → `\left(\dfrac{x}{2}-\dfrac{1}{4}\right)e^{2x}` (accepté
-  pour l'instant), ∫eˣ sin x → `\left(\dfrac{\sin x}{2}-\dfrac{\cos x}{2}\right)e^x`, ∫x²e^{2x}+x →
+  pour l'instant), ∫eˣ sin x → `\dfrac{1}{2}\left(\sin x-\cos x\right)e^x` (V17, forme du registre,
+  `trigFactorForm`), ∫x²e^{2x}+x →
   `(…)e^{2x}+\dfrac{x^2}{2}`. Le rendu montre brute = développée = factorisée, la ligne
   développée omise (et le texte réduit à « On met eᵘ en facteur ») si elle égale la brute.
   Des termes qui portaient la même `e^{u}` s'annulent au développement : la forme développée
@@ -1564,8 +1650,11 @@ division par un nombre, identités).
   laisse la primitive telle quelle. La VALEUR d'une intégrale bornée suit le même registre quand
   elle est calculée exactement (Q49, `withValueInRegister` : ∫₀¹ 0,5x → `0,25`, ∫₀¹ 0,5x² →
   `1/6`) ; une valeur irrationnelle n'a pas d'écriture décimale finie : `exactValueToShow` l'écrit
-  (∫₀^π 0,5x → `π²/4`, ∫₀¹ 0,5eˣ → `(e − 1)/2`, jamais `0,25π²`, Q22) ; une valeur à paramètre
-  suit la primitive (`0,25a`). Même règle pour `.intégrer` de l'atelier, primitive et valeur.
+  (∫₀^π 0,5x → `π²/4`, ∫₀¹ 0,5eˣ → `(e − 1)/2`, jamais `0,25π²`, Q22). Même règle pour
+  `.intégrer` de l'atelier, primitive et valeur ; une valeur à paramètre y est réduite par `tidy`
+  puis suit la primitive (`.intégrer 0,5a x de 0 à 1` → `0,25a`, R1). Le pipeline pédagogique,
+  lui, ne calcule pas une valeur à paramètre : elle reste `F(b) − F(a)`
+  (`0.25 a \times 1^2 - 0.25 a \times 0^2`, mesuré le 2026-12-08).
   Sans exponentielle partagée, une parenthèse de `- ∫ v du` est développée puis rangée par `tidy`
   (∫x² sin x) ; sinon `tidy` seul (∫x cos x, ∫ln x, la parenthèse de u dans ∫(2x+1) sin x). Seul
   `PedagogicalSimplifyNotImplemented` fait revenir à `tidy` ; les autres erreurs remontent. L'IPP accepte `e^{ax+b}`
@@ -1573,6 +1662,9 @@ division par un nombre, identités).
   l'intégrale restante en toutes lettres, avant sa valeur (pas de « = » faux). Le facteur 1/u′ des formes composées est un rationnel exact
   (`findProportionalityRatio`), et l'exponentielle s'écrit `e^{u}`
   (`superscript(euler(), u)`), jamais `\exp(u)` (décisions de David du 2026-10-11).
+
+_Vérifié le 2026-12-08 (puce « Dérivées et primitives finissent par « On simplifie » »)._
+
 - **Composées : le coefficient s'explique** (décisions de David du 2026-10-13). Quand
   l'intégrande n'est pas exactement u′·g(u), `integrateComposite` émet d'abord
   `reveal-derivative` (« On fait apparaître $u'$ ») : `e^{2x} = \dfrac12 \times 2e^{2x}`, ∫ = ½∫2e^{2x}
@@ -1593,6 +1685,9 @@ division par un nombre, identités).
   Les étapes s'enchaînent (`after` de la réécriture =
   `before` de la forme). Dans une IPP, v = ∫dv avec réécriture vient en sous-étapes de
   `choose-u-dv`. u′ s'écrit propre (`cleanDerivative` : constante exacte, sinon `tidyTerms`).
+
+_Vérifié le 2026-12-08 (puce « Composées : le coefficient s'explique »)._
+
 - **IPP : notation selon le niveau** (décision de David du 2026-10-13). Au **lycée**, notation de
   terminale (`descriptions-fr.ts`) : « On pose $u(x) = …$ et $v'(x) = …$, donc $u'(x) = …$ et
   $v(x) = …$ », formule $\int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx$ ; dans une intégrale
@@ -1602,6 +1697,9 @@ division par un nombre, identités).
   primitive avant le théorème fondamental). Les intégrales imbriquées d'une IPP (v, ∫u′v) se
   calculent sans bornes (`primitiveInsideParts`). Au **supérieur**, inchangé : u, dv, du
   (`SUPERIEUR_EXPLANATIONS`). L'IPP cyclique suit la même notation.
+
+_Vérifié le 2026-12-08 (puce « IPP : notation selon le niveau »)._
+
 - **ln|u| ou ln u.** Les étapes écrivent `\ln\left| u \right|` (`latex.ts`, `collapseLnAbs` ;
   la réponse du moteur garde `\ln\left( \left| u \right| \right)`), et `\ln u` sans valeur absolue
   quand u > 0 est **certain** (`positivity.ts`, `isCertainlyPositive` par `analyzeSign` : domaine
@@ -1609,6 +1707,9 @@ division par un nombre, identités).
   des nombres et sans valeur interdite (`ctx.interval` ; `\frac1x` de 1 à e). Couvert : forme
   u′/u et 1/x ; les éléments simples gardent |…|. L'évaluation aux bornes dit
   « $F(b) - F(a)$ » (juste quand a > b), ou les bornes elles-mêmes si l'une s'appelle a ou b.
+
+_Vérifié le 2026-12-08 (puce « ln|u| ou ln u »)._
+
 - **Intégrale définie : aucune valeur à travers une valeur interdite.** Version pédagogique
   (V28, 2026-10-12) : avant tout calcul, **primitive comprise**, `forbiddenValueOnInterval`
   (`integration/forbidden-value.ts`) lit le domaine exact de f (`computeDomain` : points exclus,
@@ -1623,8 +1724,8 @@ division par un nombre, identités).
   pipeline ne sait pas écrire (∫₀¹ 4/(3x − 2)²). Bornes littérales : pas de contrôle, valeur
   symbolique comme avant. **Domaine non résolu** (`unresolved`, par exemple un dénominateur
   `x^5+x+1`) avec des bornes numériques : `PedagogicalIntegrationNotImplemented`, aucun nombre
-  publié, et `correction-generator` se replie sur le mode A. Depuis le 2026-10-15, `e^x - 2`
-  n'en est plus un : ln 2 est exclu exactement, et ∫₀¹ eˣ/(eˣ − 2) reçoit le refus
+  publié, et `correction-generator` se replie sur le mode A. `e^x - 2`
+  n'en est pas un : ln 2 est exclu exactement, et ∫₀¹ eˣ/(eˣ − 2) reçoit le refus
   `integrand-undefined-on-interval` en ln 2 ∈ [0 ; 1]. Sous ∫, une somme ou un opposé s'écrit entre
   parenthèses dans toutes les étapes (`integralLatex`, `renderer.ts`). Moteur
   (`integrateDefinite`) : contrôle **numérique** de la continuité de F sur [a ; b]
@@ -1644,6 +1745,9 @@ division par un nombre, identités).
   Les messages de refus nomment le point dans la variable de l'intégrale (`t ≈ 0` pour
   `\int \frac1t\,dt`, plus `x ≈ 0`) et écrivent les bornes lisibles (`boundText` : `1/2`, plus
   la division en ligne `1:/2` de `toCustom`), mesurés le 2026-10-14.
+
+_Vérifié le 2026-12-08 (puce « Intégrale définie : aucune valeur à travers une valeur interdite »)._
+
 - **Intégrales à paramètre** (V61, 2026-10-14) : la règle arctan (`isArctanPattern`,
   `integrators/basic.ts`) déballe les parenthèses du dénominateur — `1/(x^2+a^2)` tapé en
   notation maison arrive en `delimiter` et n'était pas reconnu (« Unable to factor
@@ -1659,8 +1763,13 @@ division par un nombre, identités).
   `integrateDefinite` les recopie dans `error`, que l'atelier montre à l'élève ;
   `integrate.command.ts` dit « Je ne sais pas calculer cette intégrale » et nomme la technique
   tentée en français (`TECHNIQUE_LABELS`).
+
+_Vérifié le 2026-12-08 (puce « Intégrales à paramètre »)._
+
 - ⚠️ Les étapes de `normalize` sont du calcul interne, pas une leçon : `auto` et `reduire`
   ne les montrent plus (2026-10-23), `developper` n'y passe plus (2026-10-25, `expand.ts`).
+
+_Vérifié le 2026-12-08 (dernière puce, et la section « Le moteur de réécriture et les étapes » en entier)._
 
 ## Comment étendre
 
@@ -1678,7 +1787,8 @@ d'écriture et d'aller-retour.
 `pattern/rule-sets/` de sa famille, avec un `name` unique ; l'ajouter au jeu exporté.
 Décider qui la verra : `simplify` (`buildSimplifyRules`) et/ou une intention de
 `pedagogical-simplify` (`selectRulesForIntent`), et donner sa catégorie
-(`categorizeRule`, `RULE_CATEGORY_MAP`) et sa phrase française. La tester sur une entrée
+(`categorizeRule`, `RULE_CATEGORY_MAP`) et sa phrase française
+(`pedagogical-simplify/descriptions-fr.ts`). La tester sur une entrée
 **parsée** (invariant 6), avec un coefficient ≠ 1.
 
 **Un nouveau motif d'analyse.** Utiliser `P.sum`/`P.prod` + `tryMatch` plutôt qu'un
@@ -1692,6 +1802,8 @@ là. Référence : [pattern-matching.md](pattern-matching.md).
 français, attendre la validation, tests rouges, puis code ; une entrée de table
 `STRATEGIES*` par niveau.
 
+_Vérifié le 2026-12-08._
+
 ## Tests
 
 - À côté du code : `src/lib/mathAST/<dossier>/__tests__/` ; transverses dans
@@ -1701,11 +1813,14 @@ français, attendre la validation, tests rouges, puis code ; une entrée de tabl
 - **Panels pinnés** (un écart rougit, le document se met à jour dans le même commit) :
   `__tests__/panel-simplifications.test.ts` ↔ [panel-simplifications.md](panel-simplifications.md).
 - Garde-fous : `__tests__/no-negative-number-node.test.ts` (invariant 1),
-  `__tests__/cosmetic-transforms.test.ts` (ordre de `checkForm`), `tidy/__tests__/`
+  `__tests__/cosmetic-transforms.test.ts` (transformations de `checkForm` et `checkForm`
+  lui-même), `tidy/__tests__/`
   (contrat de `tidy`).
 - Cas de démonstration de `pedagogical-simplify` par catégorie :
   `pedagogical-simplify/demo-cases/`.
 - Méthode générale (TDD, intégration) : [docs/pratiques/tests.md](../../pratiques/tests.md).
+
+_Vérifié le 2026-12-08._
 
 ### Les appelants migrés (lot 3a)
 
@@ -1725,7 +1840,7 @@ Le noyau fournit les nombres, l'appelant garde son écriture et ses étapes :
   `/1`, de `(x - 2)·1` ni de `1·(√x + 2)`. La substitution directe, les limites à un côté et les
   gendarmes acceptent aussi un point négatif ou fractionnaire. La **substitution directe rend la
   valeur exacte** de `limits/exact-evaluation.ts` (`tryEvaluateLimitExact`, réduite par
-  `normalize`) quand elle retombe sur la valeur flottante : `\dfrac{3}{2}`, `3\sqrt{2}`, plus
+  `canonicalForm`) quand elle retombe sur la valeur flottante : `\dfrac{3}{2}`, `3\sqrt{2}`, plus
   `1.5` (K21, V21) ; titres en LaTeX entre `$…$` (« La limite vaut $\dfrac{3}{2}$ », « $3 \sqrt{2}$ »).
   Un numérateur ou un dénominateur qui EST déjà le facteur (`x - 1` en 1) n'a pas de sous-étape
   (plus de « x − 1 = x − 1 ») ; une fraction simplifiée en constante (`\dfrac{x+1}{x+1}` → 1)
@@ -1739,9 +1854,9 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   décimal — un nombre ou un coefficient à écriture décimale finie en décimal (`x²(0,5 + 1/x²)`,
   « La limite vaut 0,5 », `0,5(x − 1)(x + 1)`), sinon en fraction (`1/3` reste) ; ni exposant,
   ni argument de fonction (la racine d'un nombre, seulement avec le réglage `roots` du solveur,
-  lot 5f-4), ni constante ni racine (`π/4`, `√2/2` restent)
-  (`π/4`), et l'expression tapée reste telle quelle. La
-  valeur rendue (`value`) ne change pas. Tests : `atelier/__tests__/limite-etapes-5f3.test.ts`.
+  lot 5f-4), ni constante ni racine (`π/4`, `√2/2` restent), et l'expression tapée reste telle
+  quelle. La valeur rendue (`value`) ne change pas. Tests :
+  `src/lib/atelier/__tests__/limite-etapes-5f3.test.ts`.
   **Limites de référence** (`tryKnownLimit`) : `e^u` est lu comme `\exp(u)` pour la table
   `KNOWN_LIMITS`, et la parenthèse autour de la base d'une puissance ôtée
   (`toKnownLimitShape`) — `\dfrac{e^x}{x}`, `x e^{-x}`, `\dfrac{x^3}{e^x}` en +∞ (croissances
@@ -1796,7 +1911,8 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   d'annonce, dont le membre de droite égale le gauche (identification, forme indéterminée,
   encadrement, comparaison des côtés), s'écrit `\lim_{x\to a} f(x)` seul, sans « = ».
 - **Valeur rendue par `limits/`** (`writeLimitValue`, `limits/exact-evaluation.ts`, 2026-10-12) :
-  la valeur de `evaluateLimit` et le quotient dominant pédagogique passent par `tidy` — signe
+  la valeur de `evaluateLimit` et le quotient dominant pédagogique passent par la valeur exacte à
+  afficher (`exactValueToShow`, `eval/exact-value.ts`, mise au propre par `tidy`) — signe
   devant la fraction (`-\dfrac{\sqrt{2}}{2}`, plus `\dfrac{-\sqrt{2}}{2}` de `denormalize`),
   radical au numérateur (`\dfrac{\sqrt{3}}{2}`, plus `\dfrac{1}{2}\sqrt{3}`), ordre canonique
   (somme sans variable : le rationnel en tête, `1 + \sqrt{2}`, depuis le 2026-10-12). `exp(1)` s'écrit
@@ -1824,9 +1940,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   u → ±∞ donne ±∞ (n > 0, signe selon la parité) ou 0 (n < 0). u → 0 avec n < 0 n'y est PAS
   traité : `classifyWithSign` suppose un signe constant près du point et rendait −∞ pour
   `(\frac{\sin x}{x})^{-1}` en +∞ (revue de #1839) ; les pôles `(x-3)^{-n}` passent par
-  d'autres stratégies. Avant elle, `(x-3)^2` en +∞ sortait « non supportée » (la
-  composition ne connaît que xⁿ, variable nue) et `.variations (x-3)^2` n'avait pas de
-  tableau. **En −∞** (V67, V69, 2026-10-26) : `powExtended` (`normal/normalize-extended.ts`)
+  d'autres stratégies (la composition ne connaît que xⁿ, variable nue). **En −∞** (V67, V69, 2026-10-26) : `powExtended` (`normal/normalize-extended.ts`)
   calcule (−∞)ⁿ, n entier non nul, signe selon la parité — sans lui l'évaluation exacte levait
   dès `x^2`, et `\frac{(x-3)^2}{x^2}` en −∞ n'était pas vu ∞/∞ (non supportée ; 1 en +∞). Un
   exposant non entier y reste refusé : `undefinedTowardInfinity` sonde aussi la base de u^a, a
@@ -1850,8 +1964,9 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   xⁿe^{−x} concluait). Enfin `detectIndeterminateForm` (`limits/indeterminate.ts`) tranche une
   somme exacte +∞ − ∞ en ±∞ par le terme dominant (`limitByGeneralizedDegree`, cas infini
   seulement) : le repli numérique classait `x^2-6x+9` « fini » (10²⁰), et
-  `\frac{x^2-6x+9}{e^x}` n'était pas vu ∞/∞. Reste refusé (pas faux) : `x^3e^{-x^2+x}` et
-  `x^2e^{-\sqrt{x}}` en +∞.
+  `\frac{x^2-6x+9}{e^x}` n'était pas vu ∞/∞. `x^3e^{-x^2+x}` et `x^2e^{-\sqrt{x}}` en +∞
+  valent 0 par la **stratégie 7.7** (croissance comparée R·e^u, u → −∞ comme une puissance
+  de x, `limitByExponentialDecay`).
   Les étapes « limite à gauche /
   à droite » d'une limite bilatérale s'écrivent en `a^-` / `a^+` (côté étudié, pas celui de la
   limite).
@@ -1871,8 +1986,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   `floor(sin x)` en 0 : −1 et 0), égaux → leur valeur (`floor(x^2)` en 0 = 0). **Refus**
   (`unsupported`) : appels imbriqués, argument sans limite ou côté illisible, `floor(x)/x` ou
   `x − floor(x)` en ±∞, `mod`/`gcd` appliqués à la variable (fonctions des entiers). Les étapes
-  du résultat sont vidées (elles parleraient du reste). Remplace l'ancienne évaluation en
-  a ± 10⁻⁸. Tests : `limits/__tests__/step-functions.test.ts`.
+  du résultat sont vidées (elles parleraient du reste). Tests : `limits/__tests__/step-functions.test.ts`.
 - **Domaine d'un côté, raison du « pas de limite », oscillation** (`limits/evaluate.ts`,
   2026-10-14). Deux champs optionnels de `LimitResult` (`limits/types.ts`) :
   `definedSide: 'left' | 'right'` — limite bilatérale en un point fini où f n'est définie que
@@ -1886,7 +2000,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   en un **point exclu** du domaine (`isOnDomainBoundary`, `limits/one-sided.ts` : `2 + 1/x` en 0),
   et ne conclut « pas de limite » que si les DEUX côtés ont une limite exacte ou infinie
   différente — un côté non conclu laisse la main aux stratégies suivantes. **Oscillation** (`oscillatesWithoutLimit`, stratégie
-  6.5, en dernier recours) : `a\sin(u) + b`, `a\cos(u) + b` (a ≠ 0 et b constants ; somme à un
+  6.5, après l'analyse côté par côté ; les stratégies 7 à 7.7 la suivent) : `a\sin(u) + b`, `a\cos(u) + b` (a ≠ 0 et b constants ; somme à un
   seul terme variable, facteur ou diviseur constant, opposé) avec u → ±∞ du côté demandé — en
   bilatéral en un point fini, des deux côtés (`\sin\frac{1}{x}` en 0). Les limites trouvées
   avant restent (`\frac{\sin x}{x}` en +∞ = 0, `x\sin\frac{1}{x}` en 0 = 0) ; `x\sin x`,
@@ -1913,7 +2027,7 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   annonçait `(x − r₁)(x − r₂)` sans le coefficient dominant). Depuis le 2026-10-12, la
   décomposition elle-même porte sur ces facteurs entiers (`integratePartialFractions`,
   `pipeline.ts`) : `\frac{1}{2(2x - 1)} - \frac{1}{2(2x + 1)}` (A′ = A·q), primitive
-  `\frac{\ln|2x - 1|}{4} - \frac{\ln|2x + 1|}{4}` ; les facteurs annoncés (`factor1`,
+  `\dfrac{1}{4}\ln|2x - 1| - \dfrac{1}{4}\ln|2x + 1|` (coefficient devant, comme le moteur) ; les facteurs annoncés (`factor1`,
   `factor2`) sont ceux du dénominateur factorisé. Un facteur `px + q`, p ≠ 1, ajoute la liaison
   `p`, qui fait écrire les formules en `$\int \dfrac{A}{px+q}\,dx = \dfrac{A}{p}\ln|px+q|$`. Un coefficient nul
   (P et Q ont un facteur commun, `(3x + 1)/(6x² − x − 1)`) laisse un seul terme
@@ -1926,6 +2040,8 @@ Tests : `limits/__tests__/factorisation-noyau.test.ts`,
 `{integration,pedagogical-integration}/__tests__/elements-simples-entiers.test.ts` ; K21 :
 `pedagogical-limits/__tests__/{valeur-exacte,point-fractionnaire,terme-preponderant}.test.ts`,
 `pedagogical-integration/__tests__/explications-exactes.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Le ménage (lot 3b)
 
@@ -1941,7 +2057,9 @@ somme → produit `trigFactorizationRules`, `hypFactorizationRules` et les agré
 Doublons qui restent, chacun pour un autre besoin :
 
 - **Carré parfait** : `isPerfectSquareTrinomial` (`analysis/structures.ts`) lit des termes
-  **symboliques** (`sin²x + 2 sin x cos x + cos²x`, plusieurs lettres) pour `simplify` et `auto` ;
+  **symboliques** (`sin²x + 2 sin x cos x + cos²x`, plusieurs lettres) pour l'intention
+  `factoriser` de `pedagogical-simplify` (règle `perfect-square-trinomial`, hors du domaine des
+  coefficients) ;
   `polynomialIdentity` (stratégies) des coefficients entiers d'un polynôme d'une lettre ;
   `tryFactorPerfectSquareTrinomial` (`normal/normalize.ts`) une `NormalForm`, sur le chemin du
   décideur (ADR 0006).
@@ -1958,24 +2076,34 @@ Doublons qui restent, chacun pour un autre besoin :
   `extract{Quadratic,Cubic,Quartic}Coefficients` (`solve/`, coefficients `MathNode`).
 - **Δ** : un seul calcul exact sur ℚ, `discriminant` (`factor/quadratic.ts`). Les autres
   calculent en `MathNode` pour l'afficher (`pedagogical-solve/quadratic.ts`, `solve/`) ou en
-  flottants sur des coefficients décimaux (`domain/preimage.ts`, solveurs de degré 3-4 de
-  `solve/`).
+  flottants sur des coefficients décimaux (`domain/preimage.ts`, `common/quartic-roots.ts`,
+  solveurs de degré 3-4 de `solve/`).
 
-## Points ouverts connus (mesurés le 2026-10-10, mis à jour le 2026-10-27)
+_Vérifié le 2026-12-08._
+
+## Points ouverts connus (remesurés le 2026-12-08)
+
+Chaque point a été rejoué le 2026-12-08 sur la conduite de l'Atelier (`runInput`, comme
+`pnpm math`) ou sur le moteur directement ; un point corrigé depuis son relevé le dit, avec ce qui
+l'a corrigé.
 
 - Fusion des deux moteurs : `reduire` et `auto` ne passent plus par `normalize` (2026-10-23),
   `developper` non plus (2026-10-25, chantier normalize-usages). Les copies locales de
-  `denormalize(normalize())` passent par `canonicalForm` (lot b), et les 77 appels écrits en
+  `denormalize(normalize())` passent par `canonicalForm` (lot b), et les appels écrits en
   ligne qui restaient aussi (chantier canonical-form, 2026-10-27), sans rien changer à l'écran.
   Une règle ESLint (`no-restricted-syntax`, `eslint.config.js`) refuse tout nouvel appel en
   ligne ; deux exceptions marquées : la définition de `canonicalForm` et le lambda
   `canonicalExponent` de `normalize.ts` (import circulaire).
   **Futur chantier (David, 2026-10-27) : finir la fusion.** `simplify()` sert encore au repli de
-  l'atelier (`conduite/line.ts` : sans étape de `pedagogical-simplify`, `.simplifier` montre
-  la sortie de `simplify()`, calculée en silence — `cos(π/3)/x → 1/(2x)` passait par là avant le
-  chantier valeurs-remarquables), à la commande `simplify` du REPL (`simplify.command.ts`) et à
-  Taylor (`taylor/expand.ts`). Les 3 écarts du panel sont tous en faveur d'`auto` (il sait,
-  `simplify()` non) : ils ne bloquent rien. Question à trancher, après un relevé des entrées
+  `.simplifier` : sans étape de `pedagogical-simplify`, la réponse est celle de `simplify()`,
+  calculée en silence et gardée si le domaine ne change pas (`simplifyWithCondition` /
+  `simplifyKeepingDomain`, `pedagogical-simplify/under-condition.ts` et `keep-domain.ts`, que
+  lisent la commande `simplify` du registre, `simplify.command.ts`, et le bouton de
+  `conduite/line.ts`) — `cos(π/3)/x → 1/(2x)` passait par là avant le chantier
+  valeurs-remarquables, il a ses étapes depuis. Il sert aussi à Taylor (`taylor/expand.ts`) et à
+  des calculs internes du registre (`cli/core/` : `context-arguments.ts`, `context-calls.ts`,
+  `integral-parameters.ts`, `parameter-refusal.ts`, `piecewise-solve.ts`). Les 3 écarts du panel
+  sont tous en faveur d'`auto` (il sait, `simplify()` non) : ils ne bloquent rien. Question à trancher, après un relevé des entrées
   qui tombent dans le repli : sans étape, l'atelier garde-t-il l'expression telle quelle
   (« ce qu'on ne sait pas expliquer, on ne le fait pas », ADR 0007) ou montre-t-il le résultat
   sans étape, comme aujourd'hui ?
@@ -1983,23 +2111,27 @@ Doublons qui restent, chacun pour un autre besoin :
   `docs/archive/wip/simplify-carte-progress.md`) :
   - **bascule des modèles existants** vers la correction automatique (correction écrite →
     `generatedSteps`) : « plus tard » (David, § 67-68, Q38) ;
-  - **`pnpm math` à brancher sur l'atelier** (console Calcul en ligne de commande) : futur
-    chantier (§ 68) ; aujourd'hui les deux divergent ;
+  - ~~**`pnpm math` à brancher sur l'atelier**~~ : corrigé — depuis l'étape D du chantier
+    `registre-reference` (2026-12-05), toute ligne de `pnpm math` passe par la conduite de
+    l'Atelier (`runInput`, `math-terminal/session.ts`, [pnpm-math.md](../pnpm-math.md)) ;
   - **conventions d'échec des évaluateurs** (lot 6, § 100) : des évaluateurs laissent passer NaN,
     d'autres lèvent une exception qui remonte ; le lot « 6c » (une convention, un test rouge par
     site) n'a pas été fait ; le signe d'un pôle (`1/(−x)` en 0 : signe du numérateur ou −0 de
-    `compile`) reste non tranché, ancienne règle par défaut ;
+    `compile`) reste non tranché, ancienne règle par défaut (non vérifié le 2026-12-08) ;
   - **`tidy` dans `evaluate`** (§ 13, option B) : A choisie (une fonction « valeur exacte à
-    afficher »), « B reste possible plus tard » ;
-  - **Q29** (§ 62) : `eˣ·eˣ → e^{2x}` fait ; un `(eˣ)²` tapé devait rester tel quel, ce que `tidy`
-    ne distinguait pas — à vérifier.
+    afficher », `exactValueToShow`), « B reste possible plus tard » ; `eval/evaluate.ts`
+    n'appelle toujours pas `tidy` ;
+  - **Q29** (§ 62) : `eˣ·eˣ → e^{2x}` fait ; un `(eˣ)²` tapé devait rester tel quel. Mesuré :
+    `tidy` le garde, mais `.simplifier (e^x)^2` rend `e^{2x}` (étape « (aᵐ)ⁿ = aᵐⁿ ») — reste à
+    trancher.
 - Laissés par le chantier normalize-usages (2026-10-26), écritures de `developper`, aucune
-  valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2` en deux écritures (le coefficient ne
-  passe devant que pour un dénominateur entier) ; `√8` seul reste écrit (`√8(x+1) → 2√2x +
-2√2`) ; ordre d'une somme d'exponentielles ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le
-  bouton « Simplifier pour x ≠ 0 » donne `−x + 1`, chantier tidy-conditions). `√x√x` → rien
-  à développer (produit sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà
-  écrite) et `∛x∛x → (∛x)²` se regroupent encore.
+  valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2 → ½√2x + √2/2`, deux écritures (le
+  coefficient ne passe devant que pour un dénominateur entier) ; `√8(x+1) → 2√2x + 2√2` ;
+  ordre d'une somme d'exponentielles (`.développer eˣ(e^{2x} + 1 + e^{3x})` → `e^{3x} + eˣ +
+e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifier pour x ≠ 0 »
+  donne `−x + 1`, sans étapes, chantier tidy-conditions). `√x√x` → rien à développer (produit
+  sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà écrite) et
+  `∛x∛x → (∛x)²` se regroupent encore.
 - Laissés par le § 4.2 de tidy-conditions (2026-10-26, `domainChanges` par ensembles), aucune
   valeur fausse : à plusieurs lettres, une réécriture qui rétrécit le domaine n'a ni bouton
   ni simplification quand une condition d'après porte sur deux lettres sans être affine, ou
@@ -2010,14 +2142,17 @@ Doublons qui restent, chacun pour un autre besoin :
   l'écriture, le bouton « pour x > 0 » rend `ln 3` en étapes, `finish.ts`) — corrigé en PR D : `ln(xy) − ln(xy)`, `ln(2x) − ln(2x)`, `ln(x(x+1)) − ln(x(x+1))`
   ont leur bouton `0` (parenthèses implicites écrites après la phase A, et dans `engineAlternative`
   la réponse de `tidy` seul quand elle est plus courte) ; une condition dont les points
-  exclus n'ont pas d'écriture exacte reste entière (`x³ − 2 ≠ 0` ; les irrationnels exacts
+  exclus n'ont pas d'écriture exacte reste entière (`x³ − 2 ≠ 0`, mais la note propose
+  « dans ℝ \ {1,2599210498948732} », un décimal ; les irrationnels exacts
   s'écrivent depuis le § 5, `x ≠ √2`) ; le bouton d'un calcul qui passe par
   une étape plus étroite que sa condition n'a pas d'étapes (`e^{ln(x²)}` → `x²`, pour x ≠ 0, a
   depuis le 2026-11-29 l'étape `e^{ln a} = a`, L63 ; `ln(xy) − ln(xy)` celle de `tidy` seul, V80). Corrigé ensuite : `e^{k ln a + c}` (k et a > 0 rationnels)
   se réduit en `aᵏ e^{c}` dans `normalize` (`e^{2 ln 3}` → `9`, `e^{1 + ln 2}` → `2e`, § 5,
   L6 ; `e^{2 ln x}` garde son écriture) ; `e^{ln a}` pour un nombre `a ≤ 0`
   (`e^{ln(−3)}` donnait −3, `e^{ln(−1/2)}` était équivalent à −1/2) n'est plus réduit, ni par
-  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`).
+  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`). Reste (mesuré le
+  2026-12-08) : `.simplifier e^{\ln(-1/2)}` écrit `e^{ln(−1) − ln 2}`, par l'étape
+  « ln(a/b) = ln(a) − ln(b) » appliquée à a = −1.
 - Laissés à la clôture de tidy-conditions (2026-10-26, journal archivé
   `docs/archive/wip/tidy-conditions-progress.md`), aucune valeur fausse :
   - conditions : `sec`, `csc`, `arccosh` n'ont pas de condition écrivable (la
@@ -2028,18 +2163,24 @@ Doublons qui restent, chacun pour un autre besoin :
     L119, 2026-11-28), `1/(sin x cos x)` et `1/sin x + 1/cos x` → kπ/2 ; depuis le 2026-11-29 (ADR 0047), `1/(sin x cos(2x))`
     s'écrit en plusieurs bases et `1/((x − 1) cos x)` avec un point isolé, cf. « Pôle isolé à
     côté d'une famille périodique ») ;
-    libellés bruts (« pour x^2y > 0 », « 2xy > 0 ») et conditions redondantes (« xy > 0 et
-    x > 0 et y > 0 », « x/y > 0 et y ≠ 0 ») ; condition écrite sur le facteur
+    libellés bruts (`ln(x²y) − ln(x²y)` → « pour x^2y > 0 », `ln(2xy) − ln(2xy)` → « pour
+    2xy > 0 ») et conditions redondantes (« xy > 0 et x > 0 et y > 0 », non reproduit le
+    2026-12-08 ; `ln(x/y) − ln(x/y)` → « x/y > 0 et y ≠ 0 ») ; condition écrite sur le facteur
     (`ln(ln(x) y)` → « pour ln(x) > 0 et y > 0 », sans `avec` proposé) ; `ln(xy) − ln y` sans
-    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; `engineAlternative` ne vérifie pas chaque étape sur l'ensemble annoncé quand le
-    domaine rétrécit ;
+    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; les étapes du
+    bouton ne sont pas contrôlées sur l'ensemble annoncé quand le domaine rétrécit (`stepsHold`,
+    `pedagogical-simplify/under-condition.ts`, rend vrai d'office dans ce cas) ;
   - différences de ln (corrigées le 2026-11-29, V80, V81, V82) : `.factoriser ln(xy) − ln(xy)`
     (bouton « pour xy > 0 » → `0`, une étape) ; `.simplifier ln x + ln y − ln(xy)` (bouton
     « pour x > 0 et y > 0 » → `0`) ; `.simplifier ln(2x) − ln(2x)` (la ligne garde l'écriture) ;
-  - `tidy` : deux termes gardés sous une barre ne se regroupent pas (`1/(1/x) + 1/(1/x)`) ;
-  - `normalize` : `e^{k ln a}` plafonné à |k| ≤ 1000, mais `exp(10000000 ln 2)` n'a pas de
-    plafond (antérieur) ; `e^{ln 1 + x}`, `e^{2 ln e}`, `e^{2 ln √2}` gardent leur écriture ;
-    `2^{1/3}` et `∛2` ont des formes normales différentes ;
+  - `tidy` : deux termes gardés sous une barre ne se regroupent pas (`1/(1/x) + 1/(1/x)` ;
+    `.simplifier` garde la ligne, le bouton « pour x ≠ 0 » rend `2x`) ;
+  - `normalize` : `e^{k ln a}` plafonné à |k| ≤ 1000 (`MAX_EXACT_LOG_COEFFICIENT`), mais
+    `exp(10000000 ln 2)` n'a pas de plafond (`canonicalForm` écrit l'entier entier, antérieur) ;
+    `e^{ln 1 + x}`, `e^{2 ln e}`, `e^{2 ln √2}` gardent leur écriture dans `canonicalForm`
+    (`.simplifier` les réduit, en étapes : `eˣ`, `e²`, `2`). ~~`2^{1/3}` et `∛2` ont des formes
+    normales différentes~~ : corrigé, même forme normale (hachage `1*R3:2`, mesuré le
+    2026-12-08) ;
   - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`.
 - Laissés par le chantier valeurs-remarquables (2026-10-27) :
   - **`.domaine 1/(x − cos(π/3))` → `ℝ \ {1/2}` voulu plus tard** (David, 2026-10-27) ;
@@ -2047,24 +2188,32 @@ Doublons qui restent, chacun pour un autre besoin :
   - les corrections d'exercices de résolution (`correction-generator.ts`, `pedagogical-solve`)
     n'ont pas l'étape de valeur : seul `.résoudre` de l'atelier la fait (les corrections de
     développement l'ont, par `explainExpansion`) ;
-  - `.simplifier cos(0.5π)x` → `0` sans étape (repli du moteur, décimal) ;
-    `cos(\frac{-\pi}{3})` est refusé comme écriture mélangée ;
-  - revue de la PR (aucune valeur fausse) : `sin(−(π/6))` garde sa parenthèse et n'atteint pas
-    la valeur (`extractPiCoefficient`) ; l'étape réunie de `withValuesTogether` montre la ligne
-    entière, une période du même passage y passe sans être nommée
-    (`sin(π/3) + cos(π/6) + tan(7π/3)`) ; `cos(30° + 30°)` devient `cos(60°)` « au propre » sans
-    que la valeur suive ;
-  - `.résoudre cos(π/5)x = 1` titre « On divise par $\cos(\frac{1}{5}π)$ » (écriture du
-    solveur, antérieur).
+  - ~~`.simplifier cos(0.5π)x` → `0` sans étape~~ : corrigé, étapes « On écrit l'angle en
+    fraction de π : 0,5π = π/2 » puis la valeur remarquable ; ~~`cos(\frac{-\pi}{3})` refusé
+    comme écriture mélangée~~ : corrigé, → `1/2` (étapes : période, puis `cos(5π/3) = 1/2`) ;
+  - revue de la PR (aucune valeur fausse), tout corrigé depuis (mesuré le 2026-12-08) :
+    `sin(−(π/6))` → `−1/2` (étapes « sin est impaire », puis la valeur) ;
+    `sin(π/3) + cos(π/6) + tan(7π/3)` nomme sa période (« tan est π-périodique ») dans une étape
+    à elle (`withValuesTogether`) ; `cos(30° + 30°)` → `1/2` (« au propre », puis
+    `cos(60°) = 1/2`) ;
+  - ~~`.résoudre cos(π/5)x = 1` titre « On divise par $\cos(\frac{1}{5}π)$ »~~ : corrigé, le
+    titre écrit `cos(π/5)`.
 - Laissés par le chantier simplify-carte (2026-10-25), **à trancher par David**, aucun ne donne
   une valeur fausse :
-  - `.intégrer` à bornes : une borne décimale dans une exponentielle mêle les registres
-    (`∫₀^{0,5} 0,5eˣ = \dfrac{1}{2}e^{0,5} − \dfrac{1}{2}`) ; paramètre au dénominateur laissé en
-    fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`) ; `0,5x²` de 0 à a → `\dfrac{1}{6}a³` ;
-  - `.simplifier` : `x(−eˣ)e` non regroupé ; `\frac{e^{2x}x}{eˣx} → \frac{x eˣ}{x}` ;
-  - `factoriser` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)` ; facteurs opposés non
-    reconnus (`(x²−1)/(1−x)` reste) ; `MAX_FRACTIONS = 8` coupe en silence ;
-  - `tidy` : `reduceFractionOfSums` ignore `domain` (`(2x−2)/(x−1)` reste) ;
+  - `.intégrer` à bornes : une borne décimale dans une exponentielle mêlait les registres
+    (`\dfrac{1}{2}e^{0,5} − \dfrac{1}{2}`) ; le LaTeX rend désormais `\dfrac{e^{1/2} − 1}{2}`,
+    la sortie texte mêle encore (`{1/2}e^0,5-1/2`) ; paramètre au dénominateur laissé en
+    fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`, avec « (a ≠ 0) ») ; `0,5x²` de 0 à a →
+    `\dfrac{1}{6}a³` ;
+  - `.simplifier` : `x(−eˣ)e` non regroupé (→ `−e x eˣ`) ; `\frac{e^{2x}x}{eˣx}` : `auto` rend
+    `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
+    condition sur la constante e) ;
+  - ~~`factoriser` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
+    et `.factoriser` répond « n'est pas une somme » avec le bouton `1` « pour a−b ≠ 0 et
+    a+b ≠ 0 » ; facteurs opposés non reconnus (`(x²−1)/(1−x)` → `(x−1)(x+1)/(1−x)`) ;
+    `MAX_FRACTIONS = 8` (`pedagogical-simplify/reduce-steps.ts`) coupe en silence ;
+  - ~~`tidy` : `reduceFractionOfSums` ignore `domain`~~ : corrigé, avec un domaine acquis
+    (`domain: [1/(x−1)]`) `(2x−2)/(x−1)` → `2` ; sans, il reste `2(x−1)/(x−1)` (S3, voulu) ;
   - `detectSymmetry` conclut « aucune, prouvé » pour `∛x`, `x^{1/3}`, `x^{2/3}`,
     `ln(x+√(x²+1))` (sans appelant en production) ;
   - `toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison.
@@ -2081,13 +2230,17 @@ Doublons qui restent, chacun pour un autre besoin :
   valeur déjà solution sans condition l'emporte sur sa jumelle conditionnelle (`x³ − a²bx = 0`,
   `x⁴ − a²bx² = 0` : 0 une seule fois, sans condition). Deux conditions différentes restent deux
   cas (`(x² − a²b)(x² − c²d) = 0` : `0 si a = 0` et `0 si c = 0`). Une lettre aussi présente dans le
-  coefficient de x² n'ajoute rien (`a²x² − bc = 0` : pour a = 0 ce n'est plus un second degré).
+  coefficient de x² n'ajoute rien (`a²x² − bc = 0` : pour a = 0 ce n'est plus un second degré) ;
+  l'Atelier refuse d'ailleurs une équation dont le coefficient dominant dépend d'une lettre
+  (`a²x² − bc = 0`, `ax² − 1 = 0`, `x(ax² + bx + c) = 0` : « Le résultat dépend de a : donne-lui
+  une valeur (a = 2) pour l'étudier. », `cli/core/parameter-refusal.ts`).
   Filet : un discriminant non lu dont la forme canonique écrirait deux racines de lettres garde
-  `√Δ` entière ; `ax² − 1 = 0` → condition `a ≥ 0` au lieu de `a > 0` ; conditions non
-  réduites (`4α ≥ 0`, `4a + 4b ≥ 0`), racines peu lisibles (`½√(−4a)`) ; une condition réduite à
-  un point écrite `0 ≤ a ≤ 0`, ses racines gardées : `x³ + a²x = 0` → 0, puis deux racines nulles
-  si a = 0 (redondant, pas faux) ; étapes détaillées en double, coefficient « a » homonyme du
-  paramètre.
+  `√Δ` entière (non vérifié le 2026-12-08) ; ~~`ax² − 1 = 0` → condition `a ≥ 0` au lieu de
+  `a > 0`~~ : refusé par l'Atelier (ci-dessus) ; conditions non réduites (`x² + a + b = 0` →
+  « si −4a − 4b ⩾ 0 » ; `x² + α = 0` dit désormais « si α ⩽ 0 »), racines peu lisibles
+  (`√(−4α)/2`) ; ~~`x³ + a²x = 0` → 0, puis deux racines nulles si a = 0~~ : corrigé, → `{0}` ;
+  étapes détaillées en double, coefficient « a » homonyme du paramètre (non vérifié le
+  2026-12-08 : l'Atelier ne montre pas d'étapes pour ces équations).
 - Solveur pédagogique, écritures perfectibles (simplify-carte § 87, § 89), **à trancher par
   David** : x à droite (`4 < 2(x−1)` → `2 < x − 1`, puis − x, − 2, ÷ (−1) ; échanger les
   membres ?) ; `\frac{2}{3}x = 0,5` → « On multiplie par 1,5 » ; `0,5x = \frac{x}{3} + 1` → « On
@@ -2099,10 +2252,12 @@ Doublons qui restent, chacun pour un autre besoin :
 - `pedagogical-evaluate/` réduit à des types (importés par `pedagogical-arithmetic/`).
 - Cycle dans `runPatternLoop` (`pedagogical-simplify/pipeline.ts`) : sur `x(1+1)` et
   `x(1-1)`, `sum-cubes-numeric` (et `diff-squares-numeric`) tirait jusqu'à la limite de
-  20 itérations sans point fixe. **Corrigé pour `factoriser` le 2026-10-11** : ses règles
-  d'identité ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré : `x(1-1)` →
-  0 étape). Les règles d'origine gardent ce défaut là où elles servent encore (`simplify`, sous
-  barrière de coût) ; la boucle s'arrête toujours sans le signaler.
+  20 itérations sans point fixe. **Corrigé le 2026-10-11** : les règles d'identité de
+  `factoriser` ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré le 2026-12-08 :
+  `x(1-1)` → `0` en une étape « On réduit chaque facteur »). Les règles d'origine
+  (`algebraicFactoringRules`) ne servent plus qu'à travers elles : ni `simplify()` ni les
+  autres intentions ne les chargent. La boucle s'arrête toujours sans le signaler
+  (`DEFAULT_MAX_ITERATIONS = 20`, `aborted: false`).
 - Cubique à trois racines réelles irrationnelles (`handleCubicThreeReal`, `x^3-3x+1=0`) et
   quartique résolue en flottants (`numericToSymbolic`, `quartic.ts`, `x^4-x-3=0`) : les
   racines sont des flottants arrondis à 10 décimales, marqués `exact: false` depuis L27
@@ -2142,7 +2297,8 @@ Doublons qui restent, chacun pour un autre besoin :
   `EQUATION_UNSOLVED` « Je n’ai trouvé aucune solution dans cet intervalle. » (le balayage ne
   garantit pas l'absence). Famille périodique tronquée, réunion, borne infinie, degrés : la
   réponse ou le refus d'avant ; lettre libre : le refus du paramètre, comme sans `dans`. Limites
-  connues : une racine double hors des 200 échantillons (`e^x − x − 1`), une solution sur tout un
+  connues : une racine double hors des 200 échantillons (`e^x − x − 1` dans [−1 ; 1,3] : « aucune
+  solution » ; dans [−1 ; 1], 0 tombe sur un échantillon et se voit), une solution sur tout un
   palier (`floor(x) = 0`) ne sont pas vues. **Sans intervalle**, l'équation non
   résolue dit d'en donner un (`unsolvedWithoutIntervalMessage`, code `EQUATION_UNSOLVED` gardé).
   La vue Graphe pose ces lignes pour ses zéros et intersections ([grapheur.md](../grapheur.md)).
@@ -2186,10 +2342,13 @@ Doublons qui restent, chacun pour un autre besoin :
   réduite comme non calculée, et `cbrt` comme un radical. Réponses changées : `∛2⁴` → `2∛2`,
   `∜(1/5)` → `∜125/5`, l'extremum de `1 + x − x⁵` → `4∜125/25 + 1`. Non réduits : base négative
   ou non numérique (`(x+1)^{5/3}`), `1/∛2`, réciproque d'un irrationnel, sec / csc / cot.
-- Domaine (`domain/compute.ts`, relevé le 2026-10-15) : `shiftedLinearRoot` construit un nœud
-  `{ type: 'opposite', … }` à la main, hors `factory.ts` (invariant 2) ; l'inversion exacte de
-  `ln u ⊳ c` / `e^u ⊳ c` ne couvre ni u non affine (`\ln(x^2)-1`) ni `log`, `log10`, `log2`
-  avec c ≠ 0 (contrainte `unresolved`).
+- Domaine (`domain/compute.ts`, relevé le 2026-10-15) : ~~`shiftedLinearRoot` construit un nœud
+  `{ type: 'opposite', … }` à la main~~ : corrigé, il passe par `opposite` de `factory.ts`
+  (invariant 2). L'inversion exacte de `ln u ⊳ c` / `e^u ⊳ c` ne couvre pas tout u non affine :
+  `\sqrt{\ln(x^2+1)-1}` et `\sqrt{e^{x^2}-2}` sont refusés (« Je ne sais pas encore déterminer ce
+  domaine. ») ; ~~`\ln(x^2)-1` et `log` avec c ≠ 0~~ se résolvent désormais
+  (`\sqrt{\ln(x^2)-1}` → `]−∞ ; −√e] ∪ [√e ; +∞[`, `\sqrt{\log(x)-1}` → `[10 ; +∞[`,
+  `\sqrt{\log_2(x)-1}` → `[2 ; +∞[`).
 - Limites, évaluation flottante (relevé le 2026-10-25, simplify-carte lot 6a) : `evaluateNumeric`
   (`common/numeric.ts`), seul évaluateur flottant de `limits/` et de `evaluateAtPoint` des limites
   pédagogiques (réglage `'undefined'`), **n'évalue ni π ni e** (`null`). Depuis L76
@@ -2198,22 +2357,25 @@ Doublons qui restent, chacun pour un autre besoin :
   finies sans valeur rationnelle ; preuve avec un évaluateur qui lit π et e :
   `limits/__tests__/l76-exact-sans-evaluateur.test.ts`. Ajouter π et e à l'évaluateur reste à
   NE PAS faire seul : l'oracle des limites voit alors quatre valeurs fausses (`ln(eˣ + 1) − x`
-  en +∞ rendu −∞, au lieu de 0).
+  en +∞ rendu −∞, au lieu de 0 ; non vérifié le 2026-12-08 — aujourd'hui `.limite` la refuse).
 - Limites, laissés par le chantier limites-ecarts (2026-10-27, journal archivé
   `docs/archive/wip/limites-ecarts-progress.md`) :
   - **valeur fausse, antérieure** : `\frac{1}{e^{-1/x}\sin\frac{1}{x}}` en 0⁺ rend +∞ — sur la
     fenêtre dense de `oscillatesUnboundedNear` (`limits/sign-tracking.ts`), e^{−1/x} vaut 0 en
     flottant, aucun changement de signe n'est vu ;
   - refus (pas faux) : u^{−p/q} non entier (`(1-\cos x)^{-1/2}` en 0, +∞ attendu) ; produit
-    f·u^{−n} jamais réécrit en quotient (`x^{-1}\sin x`, `(1-x)^{-1}\ln x`, `x^2(\cos x-1)^{-1}`,
-    alors que `\frac{\ln x}{1-x}` conclut) ; `x^3e^{-x^2+x}`, `x^2e^{-\sqrt{x}}` en +∞,
-    `x^{\frac{4}{2}}` en −∞ ;
-  - approché : `\frac{x^2}{x\sin\frac1x}` en 0⁺ « ≈ 0 » ;
+    f·u^{−n} pas toujours réécrit en quotient (`(1-x)^{-1}\ln x` en 1, `x^2(\cos x-1)^{-1}` en 0,
+    alors que `\frac{\ln x}{1-x}` conclut ; `x^{-1}\sin x` en 0 → 1 depuis). Corrigés depuis
+    (mesuré le 2026-12-08) : `x^3e^{-x^2+x}` et `x^2e^{-\sqrt{x}}` en +∞ → 0, `x^{\frac{4}{2}}`
+    en −∞ → +∞ ;
+  - ~~approché : `\frac{x^2}{x\sin\frac1x}` en 0⁺ « ≈ 0 »~~ : refusé désormais (« Je ne sais pas
+    calculer cette limite. ») ;
   - paramètre de signe inconnu (`e^{kx}` en +∞ rendait +∞) : refusé depuis le chantier
     `limites-parametres` (choix A, #1869) ; la discussion selon le signe de k (choix C) est pour
     plus tard (futur chantier, David, 2026-10-27 ; journal archivé
     `docs/archive/wip/limites-parametres-progress.md`). Depuis V103 (2026-11-24,
-    `limits/parametric.ts`, appelé par `.limite` de l'Atelier seulement) : une limite finie à
+    `limits/parametric.ts`, appelé seulement par la réponse de `.limite`,
+    `cli/core/limit-answer.ts`) : une limite finie à
     paramètre dit sa condition, celle de l'existence de la valeur (`\frac{1}{x^2+k}` en 0 →
     « 1/k, pour k ≠ 0 », `\ln(x+k)` en 0⁺ → « ln k, pour k > 0 », `\tan(x+k)` en 0 → « pour
     k ≠ π/2 + nπ, n ∈ ℤ ») ; sans condition quand la valeur existe pour tout k ou quand
@@ -2224,20 +2386,24 @@ Doublons qui restent, chacun pour un autre besoin :
     (`\frac{x}{x^2+k}` en 0 → « 0, pour k ≠ 0 », `\frac{1}{x}-\frac{1}{x^2+k}` en 0⁺ → « +∞, pour
     k ≠ 0 »). Les refus qui valent la même chose pour
     tout k sont rattrapés terme à terme, au-dessus du moteur (`x^2+kx`, `x+kx^2`, `x\ln x+kx`
-    en 0⁺ → 0, `\frac{k^2+1}{x}` en 0⁺ → +∞) ; `\frac{x}{kx+x^2}` en 0⁺ reste refusé (1/k, pour
-    k ≠ 0, demanderait le moteur). Le « zéro de côté inconnu » dans `normalizeExtended` n'est
-    pas fait (piste toujours ouverte) ;
+    en 0⁺ → 0, `\frac{k^2+1}{x}` en 0⁺ → +∞) ; ~~`\frac{x}{kx+x^2}` en 0⁺ reste refusé~~ :
+    → « 1/k, pour k ≠ 0 » (mesuré le 2026-12-08). Le « zéro de côté inconnu » dans
+    `normalizeExtended` n'est pas fait (piste toujours ouverte ; non vérifié le 2026-12-08) ;
 - Conditions de √ et ln à paramètre (Atelier), laissés par le chantier ecarts-conditions
   (2026-11-01, #2118, journal archivé `docs/archive/wip/ecarts-conditions-progress.md`), aucune
   condition fausse :
-  - doublons d'écritures différentes entre la saisie et la réponse (`\sqrt{a-1.5}` →
-    « a-3/2 ⩾ 0, a ⩾ 1,5 », `\sqrt{a+(-2)}`, `\ln(a^3)`, `1/\sqrt{a^2}`) ; « a > -0 » ;
-    « a^{1:/2} » (`toCustom`) ; « 2a-2 ≠ 0 » non réduit (antérieur) ;
+  - doublons d'écritures différentes entre la saisie et la réponse (`.intégrer \sqrt{a-1.5} x
+de 0 à 1` → « a − 3/2 ⩾ 0, a ⩾ 1,5 », de même `\sqrt{a+(-2)}`, `\ln(a^3)`, `1/\sqrt{a^2}`) ;
+    « a > -0 » et « a^{1:/2} » (`toCustom`) (non reproduits le 2026-12-08) ; « 2a − 2 ≠ 0 »
+    non réduit, à côté de « 4a − 4 ≠ 0 » (antérieur) ;
   - contradictions affichées telles quelles (`\ln(a-3)\ln(3-a)` → « a < 3, a > 3 ») ;
   - `1/\ln(a)` garde « ln(a) ≠ 0 » brut (Q4 de David, laissé) : « a > 0, a ≠ 1 » possible ;
-  - `.intégrer e^{\sqrt{a} x} de 0 à 1` : valeur non réduite
-    (`{-sqrt(a)e^{sqrt(a)*0}+sqrt(a)e^{sqrt(a)*1}}/a`, réduction `tidy` → `fusion-moteurs`),
-    condition juste (a > 0).
+  - `.intégrer e^{\sqrt{a} x} de 0 à 1` : la sortie texte reste non réduite
+    (`{-sqrt(a)e^{sqrt(a)*0}+sqrt(a)e^{sqrt(a)*1}}/a`, réduction `tidy` → `fusion-moteurs`) ;
+    le LaTeX affiché est réduit (`\frac{\sqrt{a}e^{\sqrt{a}} − \sqrt{a}}{a}`) ; condition juste
+    (a > 0).
+
+_Vérifié le 2026-12-08._
 
 ## Décisions
 
@@ -2262,6 +2428,8 @@ Décisions de module, toujours en vigueur (ex-`decisions.md` de juin, revérifi�
 - **Immuabilité par convention** (`readonly`, pas de `Object.freeze`, pour le coût).
 - **Négatifs = `opposite(positif)`**, garde dans `number()` (invariant 1).
 
+_Vérifié le 2026-12-08._
+
 ## Documents liés
 
 - [tidy-spec.md](tidy-spec.md) — contrat de `tidy` (§A), `simplify` avec `tidy` (§B),
@@ -2271,12 +2439,16 @@ Décisions de module, toujours en vigueur (ex-`decisions.md` de juin, revérifi�
 - [convention-equivalence.md](convention-equivalence.md) — ce que `areEquivalent` veut dire.
 - [pattern-matching.md](pattern-matching.md) — le module `pattern`.
 - [reciproque.md](reciproque.md) — la réciproque calculée (`reciprocal/`).
+- [structure-expression.md](structure-expression.md) — la structure d'une expression vue par
+  l'élève (`structure/`).
 - [notation-unites.md](../../pratiques/notation-unites.md) — écrire une grandeur.
 - [grandeurs.md](../grandeurs.md) — lire, calculer, écrire une grandeur : le contrat unique.
 
+_Vérifié le 2026-12-08._
+
 ## Glossaire technique
 
-- **AST / `MathNode`** — l'arbre d'une expression ; union de 29 variantes (`types.ts`).
+- **AST / `MathNode`** — l'arbre d'une expression ; union de 31 variantes (`types.ts`).
 - **constructeur (factory)** — fonction de `factory.ts` qui fabrique un nœud ; seule voie
   sûre (gardes).
 - **`delimiter`** — nœud de parenthèses ; frontière d'aplatissement et de motif.
@@ -2289,7 +2461,10 @@ Décisions de module, toujours en vigueur (ex-`decisions.md` de juin, revérifi�
 - **motif (`Pattern`)** — description d'une forme ; **joker** — partie du motif qui capture
   (`P._`) ; **règle** — motif + remplacement.
 - **intention** — `reduire`, `developper`, `factoriser`, `auto` (`SimplifyIntent`).
-- **palier** — niveau de détail d'une résolution pédagogique (1, 2a, 2b, 3).
+- **palier** — étape du solveur pédagogique d'inéquations, par type : 1 (`solveInequality`, le
+  solveur), 2a (premier degré), 2b (second degré), 3 (rationnelle).
 - **`SchoolLevel`** — `'primaire' | 'college' | 'lycee' | 'superieur'`.
 - **enregistreur (recorder)** — collecte les pas d'un calcul pour les rendre en étapes.
 - **coût** — mesure de la complexité d'une écriture (`computeCost`), juge de `simplify`.
+
+_Vérifié le 2026-12-08._

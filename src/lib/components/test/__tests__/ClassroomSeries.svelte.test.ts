@@ -50,10 +50,13 @@ function useSettings(patch: Partial<ClassroomSettings> = {}) {
 }
 
 // Ouvre la forme ; par défaut, passe la page d'attente (« C'est parti ! »)
-async function open(items: ClassroomItem[], { start = true } = {}) {
+async function open(
+	items: ClassroomItem[],
+	{ start = true, practice }: { start?: boolean; practice?: { href: string; label: string } } = {}
+) {
 	const onBack = vi.fn();
 	const onRestart = vi.fn();
-	const result = await render(ClassroomSeries, { items, onBack, onRestart });
+	const result = await render(ClassroomSeries, { items, onBack, onRestart, practice });
 	flushSync();
 	await tick();
 	if (start) await startSeries(result.container);
@@ -256,6 +259,16 @@ describe('ClassroomSeries — projection', () => {
 			(link) => link.textContent?.trim() === 'Quitter'
 		);
 		expect(quit?.getAttribute('href')).toBe('/automaths/panier');
+	});
+
+	it('lancée depuis « Mes séries » : « Quitter » y ramène', async () => {
+		const { container } = await open(threeItems(), {
+			practice: { href: '/dashboard/teacher/series', label: 'Retour à mes séries' }
+		});
+		const quit = [...container.querySelectorAll<HTMLAnchorElement>('a')].find(
+			(link) => link.textContent?.trim() === 'Quitter'
+		);
+		expect(quit?.getAttribute('href')).toBe('/dashboard/teacher/series');
 	});
 });
 
@@ -669,5 +682,109 @@ describe('ClassroomSeries — réglages pendant la série', () => {
 		expect(activeSlideText(container)).toContain('Énoncé B');
 		elapse(10_000);
 		expect(text(container, 'classroom-position')).toBe('Correction 2 / 3');
+	});
+});
+
+describe('ClassroomSeries — multivue', () => {
+	beforeEach(() => {
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	// Question 1 : trois versions ; question 2 : une seule autre (modèle presque vide)
+	function multiItems(): ClassroomItem[] {
+		return [
+			{
+				...item('Énoncé A', 10, 'x'),
+				otherViews: [makeInstance('Énoncé A bis'), makeInstance('Énoncé A ter')]
+			},
+			{ ...item('Énoncé B', 10, 'y'), otherViews: [makeInstance('Énoncé B bis')] }
+		];
+	}
+
+	function letters(container: HTMLElement): string[] {
+		return [...container.querySelectorAll('.slide.active section')].map(
+			(section) => section.getAttribute('aria-label') ?? ''
+		);
+	}
+
+	it('une seule vue (défaut) : la question seule, sans lettre', async () => {
+		useSettings();
+		const { container } = await open(multiItems());
+
+		expect(container.querySelector('.slide.active [data-testid="classroom-views"]')).toBeNull();
+		expect(activeSlideText(container)).not.toContain('Énoncé A bis');
+	});
+
+	it('trois vues : cases A, B, C côte à côte, mêmes questions autres nombres', async () => {
+		useSettings({ views: 3 });
+		const { container } = await open(multiItems());
+
+		expect(letters(container)).toEqual(['Version A', 'Version B', 'Version C']);
+		const slide = activeSlideText(container);
+		expect(slide).toContain('Énoncé A');
+		expect(slide).toContain('Énoncé A bis');
+		expect(slide).toContain('Énoncé A ter');
+	});
+
+	it('pas assez de versions : la question une seule fois, sans lettre', async () => {
+		useSettings({ views: 3 });
+		const { container } = await open(multiItems());
+		elapse(10_000);
+
+		expect(text(container, 'classroom-position')).toBe('Question 2 / 2');
+		expect(letters(container)).toEqual([]);
+		expect(activeSlideText(container)).not.toContain('Énoncé B bis');
+	});
+
+	it('deux vues : cases A et B', async () => {
+		useSettings({ views: 2 });
+		const { container } = await open(multiItems());
+		expect(letters(container)).toEqual(['Version A', 'Version B']);
+		elapse(10_000);
+		expect(letters(container)).toEqual(['Version A', 'Version B']);
+		expect(activeSlideText(container)).toContain('Énoncé B bis');
+	});
+
+	it('le réglage changé pendant la série : même question, cases ajoutées', async () => {
+		useSettings();
+		const { container } = await open(multiItems());
+
+		click(container, 'Réglages');
+		click(container, '3 versions côte à côte');
+		click(container, 'Fermer les réglages');
+		await tick();
+		flushSync();
+
+		expect(text(container, 'classroom-position')).toBe('Question 1 / 2');
+		expect(letters(container)).toEqual(['Version A', 'Version B', 'Version C']);
+	});
+
+	it('correction après chaque question : la correction aussi en cases', async () => {
+		useSettings({ views: 3, correctionAfterEach: true });
+		const { container } = await open(multiItems());
+		elapse(10_000);
+
+		expect(text(container, 'classroom-position')).toBe('Correction 1 / 2');
+		expect(letters(container)).toEqual(['Version A', 'Version B', 'Version C']);
+		expect(activeSlideText(container)).toContain('Correction de Énoncé A ter');
+	});
+
+	it('grilles de fin : une ligne par question, ses versions côte à côte', async () => {
+		useSettings({ views: 3 });
+		const { container } = await open(multiItems());
+		elapse(20_000);
+
+		const grid = container.querySelector('[data-testid="classroom-questions-grid"]');
+		expect(grid?.textContent).toContain('Version C');
+		expect(grid?.textContent).toContain('Énoncé A ter');
+		// Question 2 sans assez de versions : une seule tuile
+		expect(grid?.textContent).not.toContain('Énoncé B bis');
+
+		click(container, 'Voir les corrections');
+		const corrections = container.querySelector('[data-testid="classroom-corrections-grid"]');
+		expect(corrections?.textContent).toContain('Correction de Énoncé A ter');
 	});
 });

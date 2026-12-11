@@ -45,7 +45,8 @@ test('#1615 prof : créer une construction (brouillon), elle s’ouvre', async (
 	await page.goto('/constructions');
 	await page.waitForLoadState('networkidle');
 	await expect(page.getByRole('link', { name: 'Nouvelle construction' })).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Importer XML' })).toBeVisible();
+	// Plus d'import XML pour personne depuis le retrait du convertisseur (44299f8856)
+	await expect(page.getByRole('link', { name: 'Importer XML' })).toHaveCount(0);
 
 	await page.getByRole('link', { name: 'Nouvelle construction' }).click();
 	await expect(page).toHaveURL(/\/constructions\/new/);
@@ -107,14 +108,16 @@ test('#1615 élève : la construction publiée se lit et se joue, sans bouton de
 	await expect(page).toHaveURL(new RegExp(`/constructions/${constructionId}$`));
 	await page.waitForLoadState('networkidle');
 	await expect(page.getByRole('heading', { name: RENAMED })).toBeVisible();
-	// Elle se joue : le lecteur dessine sa grille (un grand tracé, pas une icône)
+	// Elle se joue : le lecteur dessine sa grille (un grand tracé, pas une icône). Au téléphone, la
+	// toile tient dans la largeur de l'écran (cf8096178d, 2026-12-10) : 400 px ou 80 % de l'écran
+	const viewportWidth = page.viewportSize()?.width ?? 1280;
 	await expect
 		.poll(async () =>
 			page
 				.locator('canvas, svg')
 				.evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().width)))
 		)
-		.toBeGreaterThan(400);
+		.toBeGreaterThan(Math.min(400, viewportWidth * 0.8));
 	// Pas de « Modifier » ni de « Supprimer » sur la page de l'élève
 	await expect(page.getByRole('link', { name: 'Modifier' })).toHaveCount(0);
 	await expect(page.getByRole('button', { name: 'Supprimer' })).toHaveCount(0);

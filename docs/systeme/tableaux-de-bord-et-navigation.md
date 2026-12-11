@@ -10,11 +10,12 @@ couvre:
   - src/lib/config/dashboard-nav.ts
   - 'src/lib/components/navigation/**'
   - src/lib/navigation/resolve-path.ts
+verifie: 2026-12-08
 ---
 
 # Tableaux de bord et navigation
 
-> Vérifié contre le code le 2026-10-12. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -26,34 +27,32 @@ Cette doc couvre la navigation (en-tête, barre latérale, onglets de rubrique, 
 trois accueils. Le reste de la coquille a sa doc ou attend la sienne :
 
 - realtime, notifications, présence : [realtime.md](realtime.md) ;
-- caches des tableaux de bord, layouts par rôle (`dashboard/{admin,student,teacher}/+layout*`),
-  en-tête public, modales, squelettes : pas encore documentés (`trous` de
-  `scripts/doc-a-jour.config.ts`, note « coquille de l’app, caches »).
+- caches des tableaux de bord, layouts racine, modales : [coquille-et-caches.md](coquille-et-caches.md).
 
 La règle du bouton retour (quand, où, vers quelle page) est dans
 [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire).
 
 ## Carte du code
 
-| Fichier                                                                       | Rôle                                                                                                                                                                                                                                                                                        |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/routes/(protected)/dashboard/+layout.server.ts`                          | Pour tous : la date de l'Almanach du jour, calculée au serveur (fuseau de Paris, pas d'écart à l'hydratation). Prof : nombre de demandes d'activation de cartes VIP en attente. Élève : marché ouvert ou non. Une lecture en échec rend 0 ou `false`, journalisé.                           |
-| `src/routes/(protected)/dashboard/+layout.svelte`                             | En-tête, barre latérale, tiroir mobile, zone de contenu, bouton de signalement de bug. Ses parties realtime sont décrites dans [realtime.md](realtime.md).                                                                                                                                  |
-| `src/lib/config/dashboard-nav.ts`                                             | `getZoneTitle` (nom de l'espace), `getNavLinks` (liens par rôle), `isNavLinkActive` (lien surligné). Hors du layout pour être testé.                                                                                                                                                        |
-| `src/lib/components/navigation/MobileNavDrawer.svelte`                        | Tiroir mobile : les mêmes liens, plus le thème, la taille du texte et « Lecture facilitée ». Aussi utilisé par le layout de `/messages`, avec ses propres liens.                                                                                                                            |
-| `src/lib/components/navigation/GroupedRouteLayout.svelte`                     | Libellé de rubrique et onglets (Mes contenus, Gamification, Modération) ; un onglet est actif sur toute adresse qui commence par la sienne ; pastille `badge` (nombre > 0, ou `'?'` quand il est inconnu, avec `badgeLabel` pour l'infobulle et le nom lu).                                 |
-| `src/lib/navigation/resolve-path.ts`                                          | `resolvePath(chemin)` : adresse d'un chemin porté par une variable (`item.href`), préfixée du chemin de base. SvelteKit 3 lit `resolve('/x')` comme un id de route et ne sait pas typer une chaîne quelconque ; un chemin écrit en dur passe par `resolve('x')`, vérifié contre les routes. |
-| `src/lib/components/navigation/BackLink.svelte`                               | Bouton retour, voir [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire).                                                                                                                                                                       |
-| `src/routes/(protected)/dashboard/+page.server.ts`                            | Données des accueils : semaine de l'école et périodes scolaires (prof, élève) ; pour l'élève, boîte de travail, progression et nombre d'énigmes résolues. Avec `?bienvenue=1` (lien du courriel de confirmation), `welcome` : « Ton adresse est confirmée. Bienvenue dans la classe … ! ».  |
-| `src/routes/(protected)/dashboard/+page.svelte`                               | Choisit l'accueil d'après `profile.role`. Montre `welcome` une fois (toast), puis retire `bienvenue` de l'adresse (`replaceState`).                                                                                                                                                         |
-| `StudentDashboard.svelte`, `TeacherDashboard.svelte`, `AdminDashboard.svelte` | Les trois accueils (même dossier).                                                                                                                                                                                                                                                          |
+| Fichier                                                                       | Rôle                                                                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes/(protected)/dashboard/+layout.server.ts`                          | Pour tous : la date de l'Almanach du jour, calculée au serveur (fuseau de Paris, pas d'écart à l'hydratation). Prof : nombre de demandes d'activation de cartes VIP en attente, mode test du compte. Élève : marché ouvert ou non. Une lecture en échec rend 0 ou `false`, journalisé.                                                                                                    |
+| `src/routes/(protected)/dashboard/+layout.svelte`                             | En-tête, barre latérale, tiroir mobile, zone de contenu, bouton de signalement de bug. Ses parties realtime sont décrites dans [realtime.md](realtime.md).                                                                                                                                                                                                                                |
+| `src/lib/config/dashboard-nav.ts`                                             | `getZoneTitle` (nom de l'espace), `getNavLinks` (liens par rôle), `isNavLinkActive` (lien surligné). Hors du layout pour être testé.                                                                                                                                                                                                                                                      |
+| `src/lib/components/navigation/MobileNavDrawer.svelte`                        | Tiroir mobile : les mêmes liens, plus le thème, la taille du texte et « Lecture facilitée ». Aussi utilisé par le layout de `/messages`, avec ses propres liens.                                                                                                                                                                                                                          |
+| `src/lib/components/navigation/GroupedRouteLayout.svelte`                     | Libellé de rubrique et onglets (Mes contenus, Gamification, Modération) ; un onglet est actif sur toute adresse qui commence par la sienne ; pastille `badge` (nombre > 0, ou `'?'` quand il est inconnu, avec `badgeLabel` pour l'infobulle et le nom lu).                                                                                                                               |
+| `src/lib/navigation/resolve-path.ts`                                          | `resolvePath(chemin)` : adresse d'un chemin porté par une variable (`item.href`), préfixée du chemin de base. SvelteKit 3 lit `resolve('/x')` comme un id de route et ne sait pas typer une chaîne quelconque ; un chemin écrit en dur passe par `resolve('x')`, vérifié contre les routes.                                                                                               |
+| `src/lib/components/navigation/BackLink.svelte`                               | Bouton retour, voir [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire).                                                                                                                                                                                                                                                                     |
+| `src/routes/(protected)/dashboard/+page.server.ts`                            | Données des accueils : semaine de l'école et périodes scolaires (prof, élève) ; pour l'élève, boîte de travail, progression et nombre d'énigmes résolues. Avec `?bienvenue=1` (lien du courriel de confirmation), `welcome` : « Ton adresse est confirmée. Bienvenue dans la classe … ! » pour l'élève (ses classes actives), « … Bienvenue ! » sans nom de classe pour les autres rôles. |
+| `src/routes/(protected)/dashboard/+page.svelte`                               | Choisit l'accueil d'après `profile.role`. Montre `welcome` une fois (toast), puis retire `bienvenue` de l'adresse (`replaceState`).                                                                                                                                                                                                                                                       |
+| `StudentDashboard.svelte`, `TeacherDashboard.svelte`, `AdminDashboard.svelte` | Les trois accueils (même dossier).                                                                                                                                                                                                                                                                                                                                                        |
 
 ## L'en-tête
 
 De gauche à droite : le menu (mobile), la gidouille (lien vers l'accueil du site, `/`), le nom de l'espace
 (« Mon cabinet », « Espace enseignant », « Administration ») avec la date de l'Almanach dessous, la
 bascule du mode test (profs ; état du **compte**, `teacherTestMode` lu par `+layout.server.ts`, jamais celui du navigateur, L40), l'avatar (lien vers le profil), puis sur ordinateur la taille du
-texte, le thème et le plein écran. Le nom de l'espace n'est pas un titre : le seul `h1` est celui
+texte, « Lecture facilitée », le thème et le plein écran. Le nom de l'espace n'est pas un titre : le seul `h1` est celui
 de la page.
 
 Couleur de fond selon le rôle du profil (élève, prof, admin).
@@ -69,7 +68,7 @@ Couleur de fond selon le rôle du profil (élève, prof, admin).
 - **Prof** : accueil, Classes, Mes cours, Cahier de textes, Programme, Avancement, Mes contenus (dont
   l'onglet Dictionnaire, écart D43),
   Aide à l'écriture (`/aide-ecriture`, espace réservé au prof : jamais chez l'élève ni l'admin), Recherche, observations, export des compétences, Séries, Contrôles en ligne, Mes exercices
-  Python, Figures (figures géométriques stockées), Gamification (badge : demandes de cartes VIP en attente), Modération, Messages (pastille : messages non lus), amis, Chat,
+  Python, Mes exercices Blocs (`/blocs/exercices/mes-exercices`), Figures (figures géométriques stockées), Récompenses (`/dashboard/teacher/gamification`, badge : demandes de cartes VIP en attente), Modération, Messages (pastille : messages non lus), amis, Chat,
   Administration. Ce dernier lien renvoie un prof non élevé vers l'écran d'élévation
   (`dashboard/admin/+layout.server.ts`).
 - **Admin** : accueil, Administration et ses pages (écoles, cours particuliers, utilisateurs, classes, questions,
@@ -79,8 +78,8 @@ Couleur de fond selon le rôle du profil (élève, prof, admin).
 - **Pied**, sous un séparateur : Mon profil, Déconnexion.
 - **Surlignage** (`isNavLinkActive`) : un lien est surligné sur sa propre adresse, et seulement
   elle. Exception : les entrées de `ACTIVE_PREFIXES` restent surlignées sur toute adresse qui
-  commence par l'un de leurs préfixes. Ce sont les rubriques (débogage, docs et signalements de
-  l'admin, Mes contenus, Figures, Gamification, Modération, signalements) et **Mon travail**, qui couvre
+  commence par l'un de leurs préfixes. Ce sont les rubriques (docs et signalements de
+  l'admin, Mes contenus, Figures, Récompenses, Modération, signalements, messagerie) et **Mon travail**, qui couvre
   aussi les listes complètes de fiches (`/dashboard/student/worksheets`) et de contrôles
   (`/dashboard/student/assessments`) : elles s'ouvrent depuis lui et y reviennent (#1121).
 
@@ -102,6 +101,9 @@ Test : `src/lib/__tests__/accessibilite-k19.test.ts`.
 en élévation admin garde l'accueil prof. Un rôle inconnu affiche un message d'erreur.
 
 ### Élève (`StudentDashboard.svelte`)
+
+En tête, le bandeau `PalotinChoiceReminder` tant que le Palotin tiré au hasard à l'inscription
+n'est ni choisi ni écarté (cf. [buddy-palotins.md](buddy-palotins.md)).
 
 Dans l'ordre :
 
@@ -127,12 +129,12 @@ s'ouvre par sa carte de « Mon travail » ou par un chapitre de cours.
 
 - La période scolaire en cours.
 - **Ma classe** : choix de la classe (retenu dans le navigateur, store `selectedClass`) et
-  « Trouver ma classe ». Ce bouton cherche la classe dont l'emploi du temps correspond au jour et
+  « Auto-détecter ». Ce bouton cherche la classe dont l'emploi du temps correspond au jour et
   à l'heure, d'après la semaine de l'école (`weekConfig`). Un week-end, une absence de classe ou
   d'emploi du temps donnent un message.
 - **Boutons de classe** : la roue de la fortune (tirage d'un élève, `Wheel`) et cinq cartes VIP
   (`VipCardUseDialog` : Batman & Robin, Mathémagie, Jeu, Help !, Trou de mémoire).
-- **Élèves de la classe** (`StudentQuickActionsTable`) : le journal d'un élève s'ouvre avec
+- **Actions rapides** (`StudentQuickActionsTable`, une fois classe et période choisies) : le journal d'un élève s'ouvre avec
   `?depuis=accueil` et y revient.
 - Lien vers les decks SRS.
 
@@ -146,7 +148,7 @@ première, ou vidée s'il n'y en a aucune ([coquille-et-caches.md](coquille-et-c
 La santé du système, lue dans `/api/admin/health-stats` (statistiques mises en cache au serveur,
 `healthStats.ts`, voir [serveur.md](serveur.md)) : état critique, activité des utilisateurs,
 performance et erreurs, contenu et activité, tâches de fond. Chargée à l'ouverture ; bouton
-« Actualiser » ; actualisation automatique toutes les 2 minutes quand elle est cochée.
+« Rafraîchir » ; actualisation automatique toutes les 2 minutes quand l'interrupteur « Auto-refresh (2 min) » est activé.
 
 ## Invariants
 

@@ -1,9 +1,17 @@
+---
+couvre:
+  - .github/workflows/production-health.yml
+  - .github/workflows/nightly-integration.yml
+  - src/lib/server/errorMonitoring.ts
+verifie: 2026-12-08
+---
+
 # Lire ce que la production a à dire
 
 > Écrit le 2026-09-15, après une journée où **trois pannes de production ont été
 > trouvées par accident** — un décor de test qui butait dessus, pas un test, pas
 > une alerte. Le premier passage sur les journaux Vercel en a révélé trois
-> autres en quatre minutes.
+> autres en quatre minutes. Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## Le problème, en une phrase
 
@@ -14,6 +22,13 @@ sont journalisées le sont dans un endroit que personne ne regarde.
 
 Un bug qui crie se corrige le jour même ; un bug qui chuchote survit des mois.
 Le classement des jeux rendait `permission denied` depuis le **6 septembre**.
+
+Depuis, deux filets existent : `production-health.yml` (chaque matin, vérifie que les pages publiques
+répondent et ouvre une issue sinon) et la table `error_logs` (erreurs non rattrapées, `errorMonitoring.ts`,
+page admin `/dashboard/admin/errors` : [surveillance-des-erreurs.md](../systeme/surveillance-des-erreurs.md)).
+Ils ne remplacent pas la lecture des erreurs d'exécution de Vercel décrite ci-dessous.
+
+_Vérifié le 2026-12-08._
 
 ## Comment regarder (4 minutes)
 
@@ -51,6 +66,8 @@ toute carte réelle, et les journaux étaient vides — simplement parce qu'aucu
 élève n'avait ouvert le marché depuis la migration. Une panne réelle, jamais
 servie. Ne pas conclure d'un journal vide que le code est sain.
 
+_Vérifié le 2026-12-08 (outils MCP : noms non revérifiés, hors du dépôt)._
+
 ## Trier ce qui remonte
 
 | Ce qu'on voit                                                    | Ce que ça veut dire                                                                       |
@@ -61,6 +78,8 @@ servie. Ne pas conclure d'un journal vide que le code est sain.
 | « Enrichissement illisible : … »                                 | Nos propres journaux de dégradation : l'écran s'affiche, amputé                           |
 | `[404] GET /.netrc`, `/.pypirc`, `/config.json`, `/sitemap*.xml` | **Bruit.** Balayage de robots, à ignorer                                                  |
 
+_Vérifié le 2026-12-08 (`/sitemap.xml` existe : seuls les autres noms de plan de site, balayés par les robots, sont du bruit)._
+
 ## Ce que le premier passage a trouvé (2026-09-15)
 
 | Erreur                                                                | Portée                                         | Suite donnée                                                      |
@@ -69,7 +88,7 @@ servie. Ne pas conclure d'un journal vide que le code est sain.
 | `game_leaderboard` → `42501 permission denied`                        | 3 occurrences, 3 utilisateurs, depuis le 06/09 | **Corrigé** — ce n'était pas une question d'accès (voir plus bas) |
 | `presques-evaluations` → `42501 permission denied for table profiles` | 2 utilisateurs, page **publique**              | **Corrigé** — besoin retiré (voir plus bas)                       |
 
-### Les deux questions d'accès qui restent
+### Les deux questions d'accès (tranchées)
 
 Elles ne se tranchent pas en lisant du code — ce sont des questions de produit,
 et la réponse facile (« rendre l'accès à `anon` ») déferait le durcissement
@@ -86,7 +105,7 @@ transformé en **500** au lieu d'une redirection vers `/login`. Corrigé par un
 ⚠️ **À vérifier sur toute page `(protected)` qui interroge la base** : sans
 `await parent()` — ou sans garde explicite (`requireAdmin`, `locals.user`…) — le
 `load` s'exécute pour un visiteur non connecté. Les 12 autres pages du dépôt qui
-appellent une RPC ont été vérifiées une par une : toutes gardées.
+appellent une RPC avaient été vérifiées une par une le 2026-09-15 : toutes gardées (non revérifié le 2026-12-08).
 
 1. **La page publique « presques-évaluations » a besoin de `profiles`.** Depuis
    le durcissement, `anon` ne lit plus cette table. Même alternative : retirer le
@@ -96,6 +115,8 @@ appellent une RPC ont été vérifiées une par une : toutes gardées.
 
 ⚠️ Dans les deux cas, **ne pas re-`grant` à `anon`** sans mesurer ce que ça
 rouvre : c'est la cause racine de l'audit d'août.
+
+_Vérifié le 2026-12-08 : les correctifs sont en place (`await parent()` dans `games/leaderboards`, jointure retirée de `presques-evaluations`, `checkForTemplateUpdates` disparu du code)._
 
 ## La limite, et pourquoi ça ne s'automatise pas (encore)
 
@@ -110,18 +131,21 @@ semaines n'affiche que ses sept derniers jours.
    accès aux connecteurs MCP**. Vérifié quatre fois le 2026-06-14 (« No connected
    MCP connectors found »), et c'est pour cette raison exacte que les routines
    « advisors Supabase » et « erreurs de prod » avaient déjà été abandonnées à
-   l'époque. Les quatre routines qui tournent (triage CI, audit des dépendances,
-   scan de secrets, hygiène des PR) ne dépendent, elles, que de `git` et `gh`.
+   l'époque. Les quatre routines qui tournaient alors (triage CI, audit des dépendances,
+   scan de secrets, hygiène des PR) ne dépendaient, elles, que de `git` et `gh`
+   (non vérifié le 2026-12-08 : état des routines claude.ai, hors du dépôt).
 2. **Le CLI Vercel** — `vercel logs --environment production --level error
 --since 7d` fonctionne, mais **ne voit pas les mêmes données** : il rend
    « No logs found » là où `get_runtime_errors` remonte 14 groupes. Le CLI lit
    les journaux bruts (rétention courte) ; l'outil MCP lit la table d'erreurs
    **agrégée** (7 jours). Mesuré le 2026-09-15 sur le message exact
-   « Enrichissement illisible » : trouvé par le MCP, introuvable par le CLI.
+   « Enrichissement illisible » : trouvé par le MCP, introuvable par le CLI (non revérifié le 2026-12-08 : dépend de la version du CLI et de l'outil MCP).
 
    ⚠️ Un script `errors:prod` (hypothétique) bâti sur le CLI annoncerait donc « aucune
    erreur » alors qu'il y en a. Pire que rien : ça institutionnalise le piège du
    journal vide. **Ne pas le faire.**
+
+_Vérifié le 2026-12-08 (`vercel logs`, MCP et routines claude.ai : non revérifiés, hors du dépôt)._
 
 ### Donc : un rituel, pas une automatisation
 
@@ -140,4 +164,4 @@ vieille de neuf jours.
 Lié : [rls-echecs-silencieux.md](rls-echecs-silencieux.md) — pourquoi tant de
 choses échouent sans rien dire.
 
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08 (`pnpm db:migrate` est bien la commande de migration ; geste de rituel, rien à confronter)._

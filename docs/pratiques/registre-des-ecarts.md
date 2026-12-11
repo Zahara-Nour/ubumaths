@@ -3,9 +3,12 @@ couvre:
   - 'scripts/ecarts/**'
   - 'scripts/lots/**'
   - 'tests/ecarts/**'
+verifie: 2026-12-08
 ---
 
 # Registre des écarts : `pnpm ecarts`
+
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 > Un **écart** est un défaut connu et pas encore corrigé : bug, code mort, commentaire faux,
 > décision qui attend. Ils vivent tous dans **un seul fichier**,
@@ -78,6 +81,8 @@ suivre ce renvoi :
 Les anciennes listes (`ecarts-a-trier.md`, sa recollecte) sont dans `docs/archive/wip/` et ne font
 plus foi.
 
+_Vérifié le 2026-12-08._
+
 ## Une ligne
 
 ```
@@ -110,6 +115,8 @@ Une ligne close est barrée et datée, jamais effacée :
 ```
 - ~~L9 · bug latent · PDF · … · à faire~~ · clos le 2026-11-25 (preuve verte)
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Les trois preuves
 
@@ -154,6 +161,8 @@ disparu.
 - **Preuve cassée** : fichier absent, aucun test de ce nom, fichier qui ne se charge pas, commande
   introuvable. Une ligne n'est **jamais** fermée sur une preuve cassée ; elle sort à part dans le
   bilan, à réparer.
+
+_Vérifié le 2026-12-08._
 
 ## Commandes
 
@@ -214,3 +223,5 @@ Pour lancer plusieurs `/prendre-lot` à la fois sans que David ait rien à faire
 
 Code : `scripts/ecarts/` (`logique.ts` décide, `index.ts` lance), tests
 `scripts/__tests__/ecarts.test.ts`.
+
+_Vérifié le 2026-12-08._

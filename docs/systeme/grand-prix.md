@@ -1,0 +1,132 @@
+---
+couvre:
+  - supabase/migrations/20261210123758_grand_prix_effacement_nocturne.sql
+  - supabase/migrations/20261210140238_grand_prix_effacement_echec_visible.sql
+  - tests/integration/grand-prix-effacement.test.ts
+  - 'src/lib/grand-prix/**'
+  - 'src/lib/server/grand-prix/**'
+  - src/lib/server/validation/grand-prix.ts
+  - 'src/routes/api/grand-prix/**'
+  - 'src/lib/components/grand-prix/**'
+  - 'src/routes/(protected)/grand-prix/**'
+  - 'src/routes/(protected)/dashboard/teacher/grand-prix/**'
+  - e2e/verifs/grand-prix.spec.ts
+verifie: 2026-12-10
+---
+
+# Le Grand Prix de Phynances — course de chevaux en classe
+
+> Décisions : [ADR 0051](../adr/0051-grand-prix-sixieme-forme-de-serie.md) (sixième forme de série,
+> course individuelle en complément), [ADR 0052](../adr/0052-grand-prix-correction-serveur-course-ephemere.md)
+> (correction par le serveur, course effacée après coup). Chantier et phase 0 :
+> [course-chevaux-progress.md](../archive/course-chevaux-progress.md). Base et droits :
+> [base-de-donnees.md](base-de-donnees.md) § Grand Prix ; canal : [realtime.md](realtime.md).
+
+Le prof lance une course tirée d'une série pour une de ses classes ; les élèves rejoignent par un
+code et répondent sur leur appareil ; la piste est projetée au tableau. La course est effacée par la tâche
+de nuit (au plus tard le surlendemain matin) ; les traces des réponses restent.
+
+## Deux formes
+
+- **Écuries** (`teams`, 2 à 6) : élèves répartis dans l'écurie la moins remplie ; la ligne d'une
+  écurie vaut la longueur × ses cavaliers (3, 5 ou 8 bonnes réponses par cavalier en moyenne).
+- **Individuelle** (`solo`, 8 cavaliers au plus) : un couloir par cavalier (une « écurie » d'un
+  seul) ; ligne de 5, 10 ou 15 bonnes réponses.
+
+Règles partagées par le serveur et les écrans : `src/lib/grand-prix/rules.ts` (longueurs, noms
+des écuries, noms de course, classement par part de piste parcourue).
+
+## Le serveur
+
+`src/lib/server/grand-prix/race.ts`, appelé par les routes `/api/grand-prix/**` (`http.ts` : acteurs
+de la session, erreurs) :
+
+| Route                                | Qui               | Ce qu'elle fait                                                                                         |
+| ------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------- |
+| `POST /api/grand-prix`               | prof              | Lance : questions tirées par tours (120 au moins), écuries, code ; classe déjà en course → cette course |
+| `POST /api/grand-prix/join`          | élève             | Rejoint par le code (membre actif de la classe, au lobby) ; déjà inscrit → sa place                     |
+| `GET /api/grand-prix/[id]/me`        | cavalier          | Son état : écurie, nom de course, question en cours, trébuchement, bilan de fin                         |
+| `POST /api/grand-prix/[id]/start`    | prof de la course | Départ : écuries vides retirées, lignes figées                                                          |
+| `POST /api/grand-prix/[id]/answer`   | cavalier          | Réponse corrigée par le serveur : foulée, ou trébuchement et correction montrée                         |
+| `POST /api/grand-prix/[id]/stop`     | prof de la course | Arrête : gagne la plus grande part de piste parcourue                                                   |
+| `GET /api/grand-prix/[id]`           | prof de la course | Tableau : état, code, écuries, cavaliers (écurie et nom de course, jamais un identifiant d'élève)       |
+| `GET /api/grand-prix/[id]/questions` | prof de la course | Course finie : questions répondues, correction, réussite (justes / fausses, sans nom) ; sinon 409       |
+| `DELETE /api/grand-prix/[id]`        | prof de la course | Abandonne : course effacée, puis annoncée ; les traces restent                                          |
+
+Écritures en service_role par les fonctions `grand_prix_*` (verrou de la course). Chaque réponse
+laisse une trace `skill_attempts` au lieu `grand_prix` et une révision (FSRS), comme les autres
+formes de série ; aucune séance `test_sessions` (réservées aux évaluations ; écart avec la phase 0
+de la PR 2 accepté par David le 2026-12-10). Ni gidouille ni XP. Chaque réponse compte aussi dans
+la réussite de sa question (`grand_prix_questions.correct_count` / `wrong_count`, sans nom).
+
+## Les écrans
+
+Phase 0 validée par David le 2026-12-10 ([course-chevaux-progress.md](../archive/course-chevaux-progress.md)
+§ Phase 0 de la PR 3). Règles d'affichage pures : `src/lib/grand-prix/display.ts` (casaques des
+8 couloirs, nom d'un couloir, classement d'arrivée, photo-finish, questions difficiles) ; écoute du
+canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/grand-prix/`
+(habillage `grand-prix.css`, importé par les pages du jeu seulement).
+
+- **Lancer** : « Mes séries » → « Lancer » → carte « Grand Prix » (prof seulement, `TestModeDialog`
+  prop `onGrandPrix`) → `GrandPrixLaunchDialog` : classe, forme, écuries, longueur ; en
+  individuelle, une classe de plus de 8 élèves est signalée (renvoi aux écuries). Une classe qui a
+  déjà une course non finie y est ramenée.
+- **Tableau projeté** `/dashboard/teacher/grand-prix/[id]` (prof de la course ; « Plein écran » met
+  le tableau seul en plein écran) : attente (code, QR vers `/grand-prix?code=…`, cavaliers par
+  écurie, « Donner le départ » dès 2), course (`RaceTrack` : 3-2-1, chevaux, foulées/ligne,
+  commentaire), arrivée (`RacePodium` : photo-finish, podium), questions (`RaceQuestionsReview` :
+  « les moins réussies d'abord », question à moins de 2 réponses non classée, ou ordre de la course ;
+  la carte se retourne pour montrer la correction). « Arrêter la course » et « Abandonner » se
+  confirment. Les foulées gardent le maximum reçu ; l'état est relu à la jonction du canal et au
+  retour au premier plan.
+- **Élève** : `/grand-prix` (adresse annoncée au tableau, code rempli par le QR) → `/grand-prix/[id]`
+  : nom de course et écurie, « Attends le départ… », la question (`QuestionCard`, réponse envoyée au
+  serveur), « +1 foulée », trébuchement (cheval qui trébuche, correction en flash-card retournée,
+  compte à rebours, puis « Repartir »), bilan de fin (place, foulées, bonnes réponses). Ni piste ni
+  rang pendant la course. Course abandonnée : « Course annulée par ton prof ».
+
+## Annonces
+
+`announce.ts` diffuse sur le canal privé `grand-prix:<id>` (REST Realtime, `private: true`) :
+`rider_joined`, `started`, `strides`, `finished`, `abandoned` — jamais un identifiant d'élève ni une
+réponse. Non bloquantes ; elles peuvent arriver dans le désordre : un écran garde le **maximum** des
+foulées reçues.
+
+## Effacement nocturne
+
+`purge_grand_prix_races()` (migration `20261210123758_grand_prix_effacement_nocturne.sql`) efface
+les courses **finies depuis plus de 2 h** et les courses **jamais finies** (salle d'attente ou en
+cours) **créées depuis plus de 4 h** (décisions B et D de David, 2026-12-10) ; écuries, cavaliers et
+questions (réussite par question comprise) partent par cascade. Restent les traces
+(`skill_attempts` au lieu `grand_prix`, sans lien vers la course) et les révisions.
+
+Pas de cron à part : c'est l'étape 4 de `run_cleanup_all()` (pg_cron `cleanup-all`, chaque jour à
+2 h UTC ; [serveur.md § 3](serveur.md#3-tâches-planifiées)). Chaque étape a son propre bloc
+d'exception : une étape qui échoue n'arrête pas les autres. Si l'effacement du Grand Prix échoue,
+le run est noté **`failed`** avec son message (`error_message` « Grand Prix cleanup failed: … »,
+migration `20261210140238`) : visible dans l'historique des tâches (`background_job_runs`, page
+`/dashboard/admin/cron`, vue `admin_job_failures`). Sinon, règle héritée du baseline : `success` dès
+qu'une étape réussit. Seule exception, héritée : une erreur hors des blocs d'étape relance
+l'exception et annule le run entier, qui ne reste alors que dans les journaux de pg_cron. Les métadonnées portent aussi `grand_prix_races_deleted` et
+`grand_prix_success`.
+
+Délais réels : la tâche passe une fois par nuit, à 2 h UTC. Une course finie à 16 h est effacée à
+la passe suivante ; une course finie moins de 2 h avant la passe (ex. 1 h 30 UTC) attend la nuit
+d'après, soit jusqu'à environ 26 h. Une salle d'attente abandonnée bloque sa classe jusqu'à environ
+28 h (décision C) : le prof peut l'abandonner lui-même pour en relancer une.
+
+Serveur seul : ni élève ni prof ne peut lancer l'effacement.
+
+Ce que voit chacun le lendemain : le prof qui rouvre le tableau lit « Course introuvable » (404) ;
+l'élève est renvoyé à « Rejoindre ». Une course effacée libère sa classe (une seule course ouverte
+par classe, décision C). L'abandon par le prof (`DELETE /api/grand-prix/[id]`) efface tout de
+suite.
+
+## Tests
+
+`tests/integration/grand-prix-base.test.ts` (droits, canal), `grand-prix-serveur.test.ts`
+(fonctions), `grand-prix-parcours.test.ts` (parcours complet, tableau, réussite par question),
+`grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits, échec visible) ;
+unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
+l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
+écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`).

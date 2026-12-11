@@ -3,11 +3,12 @@ couvre:
   - 'src/lib/mathAST/units/**'
   - src/lib/mathAST/parser/custom/unit-writing.ts
   - 'src/lib/questions/units/{feedback,keyboard-units,student-input}.ts'
+verifie: 2026-12-08
 ---
 
 # Notation des unités (grandeurs)
 
-> Référence de la notation d'une **grandeur** (un nombre et son unité) dans les énoncés, les corrigés, les questions et l'atelier. Chaque comportement ci-dessous a été mesuré sur le code le 2026-09-24 ; les tests qui le verrouillent sont listés en fin de page.
+> Référence de la notation d'une **grandeur** (un nombre et son unité) dans les énoncés, les corrigés, les questions et l'atelier. Chaque comportement ci-dessous a été confronté au code (revérifiée en entier le 2026-12-08, `verifie:`) ; les tests qui le verrouillent sont listés en fin de page.
 
 ## En une ligne
 
@@ -17,6 +18,8 @@ $3~\unit{m.s^-1}$  LaTeX : la commande \unit, précédée de ~
 ```
 
 S'affiche « 3 m·s⁻¹ » : à l'écran, dans l'export `.tex` et dans le PDF. `kg/(m.s)` s'affiche « kg/(m·s) », parenthèses comprises.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -73,6 +76,8 @@ Depuis le 2026-09-24, `[…]` sert aussi de crochet de calcul. La règle ne chan
 | Après un nombre, une lettre, `)` | tout le reste                                                       | **unité** (erreur si elle n'existe pas)  | `3[cm]`, `3[m.s^-1]`, `3[kg/(m.s)]` ; `3[kms]` → erreur |
 
 Une faute de frappe dans une unité reste donc une erreur, jamais un produit silencieux. Affichage : `\left[ … \right]` (écran, PDF), relu par le parseur LaTeX. Limite : `[[` ouvre toujours une matrice — écrire `[ [x-1]^2+1]` avec une espace.
+
+_Vérifié le 2026-12-08._
 
 ## 2. L'écriture de l'unité
 
@@ -148,13 +153,15 @@ Le parseur LaTeX **ignore** les commandes d'espacement, qui n'ont aucun sens mat
 
 ### Températures
 
-`°C` et `°F` ne se composent pas : `°C` seul, sans exposant (`[°C/s]` est refusé).
+`°C` et `°F` ne se composent pas : `°C` seul, sans exposant (`3[°C/s]` est refusé).
 
 Le signe fait partie de la température (décisions de David du 2026-10-20) : `-20[°C]` est −20 °C, donc
 `-20[°C]-5[°C]` est un écart (−25 K) et `-20[°C]+30[°C]` une somme de deux températures, refusée ;
 `-(20[°C])+30[°C]` reste l'écart de 10 K. Une température dont la valeur est un **produit sans parenthèses**
 (`2*20[°C]`) ne se calcule pas (« ne se multiplie pas ») et reste opaque dans `tidy` et `normalize`
 (`isMultipliedTemperature`, `src/lib/mathAST/units/conversion.ts`) ; `(2*20)[°C]` = 40 °C, `1/2[°C]` = 1/2 °C.
+
+_Vérifié le 2026-12-08._
 
 ## Calculer avec des grandeurs
 
@@ -166,23 +173,25 @@ a le moins de chiffres, à égalité la plus petite ; règle détaillée dans
 `docs/archive/wip/grandeurs-phase0.md`, lot A). L'ancien `evaluateWithUnits` est retiré : il écrivait l'unité
 sans son coefficient (`10[km]/1[h]` → « 10 m/s »).
 
-| Calcul              | Réponse                                                           |
-| ------------------- | ----------------------------------------------------------------- |
-| `10[km]/1[h]`       | `10 km/h`                                                         |
-| `3[h]+20[min]`      | `3 h 20 min` (`{{eval}}` : `{3[h]}{20[min]}`)                     |
-| `5[km]+3[m]`        | `5003 m` (4 chiffres partout : la plus petite unité)              |
-| `3[h]/1[min]`       | `180` (même dimension : un nombre)                                |
-| `10[km]/3`          | `10/3 km` (exact)                                                 |
-| `9.81[m/s^2]*2[kg]` | `19.62 m.kg/s^2 = 19.62 N` (Calcul : l'unité dérivée nommée suit) |
-| `5[m]+3[s]`         | « On ne peut pas ajouter une longueur et une durée. »             |
+| Calcul              | Réponse                                                                  |
+| ------------------- | ------------------------------------------------------------------------ |
+| `10[km]/1[h]`       | `10 km/h`                                                                |
+| `3[h]+20[min]`      | `3 h 20 min` (`{{eval}}` : `200[min]`, ou `{3[h]}{20[min]}` avec `;hms`) |
+| `5[km]+3[m]`        | `5003 m` (4 chiffres partout : la plus petite unité)                     |
+| `3[h]/1[min]`       | `180` (même dimension : un nombre)                                       |
+| `10[km]/3`          | `10/3 km` (exact)                                                        |
+| `9.81[m/s^2]*2[kg]` | `19.62 m.kg/s^2 = 19.62 N` (Calcul : l'unité dérivée nommée suit)        |
+| `5[m]+3[s]`         | « On ne peut pas ajouter une longueur et une durée. »                    |
 
 Calcul ajoute l'unité dérivée nommée à côté (`3[kW]*2[h]` → `6 kW.h = 21600000 J`) ; ce que `tidy` ne réduit pas (racine, valeur absolue, fonction d'un angle,
 comparaison) passe par un repli exact, unités ramenées à leurs unités de base
 (`sqrt(9[km^2])` → `3 km`, `sin(30[°])` → `1/2`).
 
 `.convertir` (Calcul) exprime la dernière grandeur dans l'unité donnée, exactement :
-`12,3 km = 12300 m`. La réponse est un arbre qui garde son unité, affiché par `displayUnitsInLatex`
+`12.3 km = 12300 m`. La réponse est un arbre qui garde son unité, affiché par `displayUnitsInLatex`
 comme un énoncé.
+
+_Vérifié le 2026-12-08._
 
 ## 3. Comment c'est affiché
 
@@ -199,6 +208,8 @@ Règles communes : symboles en romain, espace avant l'unité, exposant entier (l
 
 - ⚠️ **Ne jamais traduire avant Typst** : le PDF reçoit le LaTeX brut (`expressionToRawLatex`). En Typst, une barre nue fait une fraction : `\mathrm{km}/\mathrm{h}` y deviendrait km sur h.
 - ⚠️ **Ne jamais relire la forme traduite** : `\mathrm{m}\cdot\mathrm{s}^{-1}` se relit comme un produit de variables, plus comme une grandeur.
+
+_Vérifié le 2026-12-08._
 
 ## 3 bis. Ce que l'élève tape (réponses)
 
@@ -220,9 +231,13 @@ L'élève ne tape jamais `\unit` : dans un blanc **à unité** (`blank.unit.expe
 - **Nombre mal écrit devant l'unité** (`36, mm`, `,036 m`) : le nombre est relu (`malformedNumberQuantity`, lecture seule) pour juger la valeur. Valeur juste → message de forme (`bad_form`) ; valeur fausse → faux, comme la même saisie bien écrite ; unité illisible (`36, xyz`) → « Unité inconnue ».
 - La correction lit les unités avec la même règle que ce document (`parseUnitExpression` délègue à mathAST) ; exposants Unicode (`m²`) admis en réponse.
 
+_Vérifié le 2026-12-08._
+
 ## 4. Défauts connus, non corrigés
 
 - La page `/dev/champ-math` déclare sa propre macro `\unit` (fond vert, police sans empattement), pour son champ de saisie uniquement. Elle ne suit pas les règles d'affichage ci-dessus.
+
+_Vérifié le 2026-12-08._
 
 ## 5. Code et tests
 
@@ -242,4 +257,4 @@ Tests :
 - `src/lib/mathAST/parser/custom/__tests__/unite-terme.test.ts` : l'unité multiplie le terme, refus E7 et `[m]`, espaces entre chiffres, `π`, températures, rendu inchangé.
 - `src/lib/mathAST/parser/custom/__tests__/multiplication-symbols.test.ts` : `×`, `·`, `⋅` lus `*`, et `·`/`⋅` lus `.` dans une unité.
 
-Vérifié contre le code le 2026-10-20 ; calcul avec des grandeurs le 2026-11-03.
+_Vérifié le 2026-12-08._

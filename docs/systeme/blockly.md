@@ -2,41 +2,60 @@
 couvre:
   - 'src/lib/shared/blockly/**'
   - 'src/lib/components/blockly/**'
+  - 'src/routes/(public)/blocs/**'
+  - 'src/routes/api/blockly-exercises/**'
+  - 'src/lib/server/blockly-exercises.ts'
+  - 'src/lib/server/blockly-exercises-pages.ts'
+  - 'src/lib/server/blockly-exercise-assignments.ts'
   - 'src/routes/(public)/tortue/**'
   - 'src/routes/(public)/programmes-de-calcul/**'
   - 'static/blockly/**'
+verifie: 2026-12-09
 ---
 
 # Blockly — programmation par blocs
 
-> Écrite à partir du code le 2026-11-14 (chantier `blockly`, journal
-> `docs/archive/wip/blockly-progress.md`). Vérifié contre le code le 2026-11-14 (écran du geste, PR 4b, le même jour) ; programme de calcul (logique, PR 5a) et `départ:` le 2026-11-14 ; écran du programme de calcul (PR 5b) le 2026-11-14 ; nombre maximal de blocs (`blocs:`) le 2026-11-15 ; bac à sable « Programmes de calcul » le 2026-11-15 ; blocs de 4e / 3e et `niveau:` (logique, sans écran) le 2026-11-16 ; leur écran (blocs Blockly, boîtes à outils par niveau, sélecteur du bac à sable) le 2026-11-16 ; module partagé (`types.ts`, `config.ts`, `generators/index.ts`) après le ménage, le 2026-11-16 ; tortue de 4e / 3e (logique, sans écran : moteur commun, `tortue/niveaux.ts`) le 2026-11-16 ; son écran (boîtes à outils par niveau, carte, corrigé, sélecteur de `/tortue`), `départ:` sans contrôle des variables et messages de la notation au vocabulaire tortue le 2026-11-17.
+> Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`,
+> `blockly-playground`, journaux archivés dans `docs/archive/wip/` ; `blockly-suites`, journal
+> `docs/wip/blockly-suites-progress.md`). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
-L'élève assemble des **blocs** (Blockly) ; Chiphre en tire du **JavaScript** ou du **Python** et
-l'exécute, la sortie s'affiche dans une console. Programme visé : algorithmique par blocs du cycle 3
+L'élève assemble des **blocs** (Blockly) ; Chiphre les **interprète** lui-même, sans jamais
+exécuter de JavaScript ([ADR 0039](../adr/0039-blocs-interpretes-par-chiphre.md)) ; la sortie
+s'affiche dans une console, le **Python** équivalent n'est qu'un aperçu. Programme visé : algorithmique par blocs du cycle 3
 et du cycle 4 (Scratch au BO), relais vers Python au lycée.
 
-Trois pages, rien n'est enregistré :
+Trois bacs à sable, rien n'est enregistré sur le serveur (plus les exercices Blocs, § Exercices
+Blocs) :
 
-- **`/tortue`, « La Tortue »** (publique, sans connexion, dans le menu et le sitemap) : bac à
+- **`/blocs`, « Blocs »** (publique, sans connexion, dans le menu et le sitemap ; chantier
+  `blockly-playground`, étape 1) : blocs généraux — afficher, calculs (+ − × ÷ ^, reste, nombre
+  au hasard), variables, conditions, boucles (« répéter », « pour i allant de … à … par pas
+  de … », « tant que » / « jusqu'à »), texte (« joindre », longueur), listes (créer, ajouter,
+  élément n°, longueur), tortue. Exécutés par `executerProgramme` (§ Moteur de la page
+  « Blocs »), **aucun JavaScript exécuté**. Console (lignes affichées, arrêt signalé au-delà de
+  1 000) ; zone de dessin et « Tout de suite » **seulement si le programme a un bloc tortue** ;
+  message en français sous la console, **bloc fautif surligné** (`highlightBlock(blocId)`) ;
+  « Voir en Python » replié (`apercuPython`). Le dernier programme est gardé dans le navigateur
+  (`localStorage`, clé `chiphre:blocs:programme`, illisible → oublié) ; « Effacer tout » l'oublie.
+  Onglets Blocs / Résultat sous `lg`. Renvoie vers `/tortue` et `/programmes-de-calcul`.
+- **`/tortue`, « La Tortue »** (publique, sans connexion, liée depuis Blocs et dans le sitemap ; hors du menu depuis le 2026-12-09) : bac à
   sable de la tortue seule. **Aucun JavaScript n'y est exécuté** : seul l'interpréteur de blocs
   tourne ; le code Python est un aperçu replié (« Voir en Python »), au niveau de base seulement.
   Sélecteur « Blocs : base · 4e · 3e » (boutons `aria-pressed`, base par défaut) : changer de
   niveau change la boîte à outils (`toolboxTortue`), les blocs posés restent ; un bloc au-dessus
   du niveau choisi est refusé au lancer ; en 4e / 3e, pas d'aperçu Python (les blocs de calcul
   n'ont pas de générateur).
-- **`/programmes-de-calcul`, « Programmes de calcul »** (publique, sans connexion, dans le menu
-  et le sitemap) : bac à sable des blocs de calcul, avec le même éditeur que le geste ```calcul
+- **`/programmes-de-calcul`, « Programmes de calcul »** (publique, sans connexion, liée depuis Blocs
+  et dans le sitemap ; hors du menu depuis le 2026-12-09) : bac à sable des blocs de calcul, avec le même éditeur que le geste ```calcul
   (`CalculEditeur`, espace vide au départ) : « Essayer avec » un nombre, Lancer, affichages. Rien
   n'est jugé ; **aucun JavaScript exécuté** (interpréteur seul) ; pas d'aperçu Python (les blocs de
   calcul n'ont pas de générateur). Sélecteur « Blocs : 5e · 4e · 3e » (boutons `aria-pressed`, 5e
   par défaut) : changer de niveau change la boîte à outils, les blocs posés restent ; un bloc
   au-dessus du niveau choisi est refusé au lancer (« Ce bloc n'est pas pris en charge… »). Chaque bac à sable renvoie vers l'autre (« Essaie aussi … »).
-- **Plus de page admin** : le prototype `/dev/blockly` (mode Programme exécuté dans un worker
-  JavaScript ou Pyodide) a été retiré le 2026-11-16 avec son sandbox, qui s'évadait
-  ([ADR 0039](../adr/0039-blocs-interpretes-par-chiphre.md)). Pour essayer des blocs : `/tortue`,
+- **Plus de page admin** : le prototype `/dev/blockly` (programme exécuté dans un worker) est
+  retiré avec son sandbox, qui s'évadait ([ADR 0039](../adr/0039-blocs-interpretes-par-chiphre.md)). Pour essayer des blocs : `/blocs`, `/tortue`,
   `/programmes-de-calcul`.
 
 Dans une question (bloc ubumark ```tortue, cf. [ubumark](ubumark.md) et
@@ -44,36 +63,308 @@ Dans une question (bloc ubumark ```tortue, cf. [ubumark](ubumark.md) et
 et jugé sur son tracé (§ Programme tortue en réponse), avec les blocs dans la carte, un corrigé
 dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue).
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
-| Fichier                                                 | Rôle                                                                                                                                                                                                                                                                                                                   |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/routes/(public)/tortue/+page.svelte`               | Page publique « La Tortue », sélecteur de niveau (base, 4e, 3e), monte `TortueBacASable`                                                                                                                                                                                                                               |
-| `src/lib/components/blockly/TortueBacASable.svelte`     | Blocs tortue du niveau, boutons Lancer / Tout de suite / Effacer, quadrillage animé, aperçu Python replié (base seulement) ; onglets Blocs / Tortue sous `lg`                                                                                                                                                          |
-| `src/routes/(public)/programmes-de-calcul/+page.svelte` | Page publique « Programmes de calcul », sélecteur de niveau, monte `CalculEditeur` (programme vide), rien de jugé                                                                                                                                                                                                      |
-| `src/lib/components/blockly/BlocklyWorkspace.svelte`    | `Blockly.inject` ; charge la locale française (`blockly/msg/fr`) puis `francaiserBlocsCalcul` avant                                                                                                                                                                                                                    |
-| `src/lib/shared/blockly/config.ts`                      | `BLOCKLY_CONFIG` (limites), `DEFAULT_WORKSPACE_OPTIONS`, thème `CHIPHRE_THEME`, messages d'erreur                                                                                                                                                                                                                      |
-| `src/lib/shared/blockly/toolbox/standard.ts`            | Boîte à outils : Logique, Boucles, Math, Texte, Listes, Variables, Fonctions                                                                                                                                                                                                                                           |
-| `src/lib/shared/blockly/generators/`                    | `generateCode` (générateurs Blockly, aperçu « Voir en Python »), enveloppes `wrapJavaScriptCode` / `wrapPythonCode`, garde-fous (longueur, boucles infinies)                                                                                                                                                           |
-| `src/lib/shared/blockly/lecture.ts`                     | Lecture commune (tortue, calcul) : état sérialisé → `BlocLu` vérifié (`lirePiles`), `premierBlocInconnu`, `nombreDeTours`                                                                                                                                                                                              |
-| `src/lib/shared/blockly/nombres.ts`                     | Nombres des programmes (tortue, calcul) : `ecrireSansExposant`, `messageExposant` (refus de `1e2`), `toursEntiers` (nombre de tours entier ≥ 0 à l'arrondi du calcul près)                                                                                                                                             |
-| `src/lib/shared/blockly/calcul/interpreteur.ts`         | `executerCalcul(etat, nombre, niveau)` : interprète un programme de calcul (5e, 4e, 3e) pour un nombre de départ (ADR 0039), rend les nombres affichés ; `branchesNonParcourues` ; **moteur commun** `creerMoteur` / `preparerProgramme` (variables, calculs, conditions, « si », répétitions), partagé avec la tortue |
-| `src/lib/shared/blockly/calcul/notation.ts`             | `etatVersTexteCalcul` / `texteVersEtatCalcul` : `mettre résultat à nombre + 2 ; afficher résultat × 4` ↔ état Blockly ; `messageNiveau`, `conditionsDuProgramme`                                                                                                                                                       |
-| `src/lib/shared/blockly/calcul/jugement.ts`             | `jugerProgrammeCalcul` (mêmes affichages sur chaque essai), `dependDuNombre`, `lireProgrammeCalcul`, `lireEssais` / `ecrireEssais`, `ESSAIS_PAR_DEFAUT`                                                                                                                                                                |
-| `src/lib/shared/blockly/calcul/blocs.ts`                | `definirBlocsCalcul` (blocs de calcul, « si », « répéter jusqu'à », sans générateur), `francaiserBlocsCalcul`, `surveillerNomsDeVariables` ; **seul fichier de `calcul/` qui importe Blockly**                                                                                                                         |
-| `src/lib/shared/blockly/calcul/toolbox.ts`              | `toolboxCalcul(niveau)` (5e = `CALCUL_TOOLBOX` : Calcul, Résultat, Afficher, Boucles avec `controls_repeat` seul ; 4e / 3e : cf. § Niveaux), `COULEURS_CALCUL`, `operation`, `CATEGORIE_DES_VARIABLES`, `categorieConditions` (repris par la tortue) ; sans import de Blockly                                          |
-| `src/lib/components/blockly/CalculEditeur.svelte`       | Éditeur d'une question de calcul (blocs du niveau, « Essayer avec », Lancer, affichages) ; rend le programme en texte à chaque modification ; chargé à la demande                                                                                                                                                      |
-| `src/lib/shared/blockly/tortue/interpreteur.ts`         | `executerTortue(etat, niveau)` : interprète l'état sérialisé des blocs tortue (ADR 0039) par le moteur commun, avec les blocs du niveau (`base`, `4e`, `3e`) ; rend segments, tortue finale et étapes                                                                                                                  |
-| `src/lib/shared/blockly/tortue/niveaux.ts`              | Tortue de 4e / 3e : `texteVersEtatTortue` / `etatVersTexteTortue` (notation de base ou celle du calcul étendue), `nombreDeBlocsTortue`, `messageNiveauTortue`                                                                                                                                                          |
-| `src/lib/shared/blockly/tortue/animation.ts`            | `imageAnimation` (image à l'étape i), `rythmeAnimation` (durée d'un tic, étapes par tic)                                                                                                                                                                                                                               |
-| `src/lib/shared/blockly/tortue/segments.ts`             | Arrondi, `normaliserSegments` / `memesTraces` (comparer deux tracés sans le chemin), `memesFormes` (8 symétries + translation), `sortDuCadre`                                                                                                                                                                          |
-| `src/lib/shared/blockly/tortue/notation.ts`             | `etatVersTexte` / `texteVersEtat` : programme en notation texte (`répéter 4 [ avancer 3 ; tourner à droite 90 ]`) ↔ état Blockly                                                                                                                                                                                       |
-| `src/lib/shared/blockly/tortue/jugement.ts`             | `jugerProgrammeTortue` (comparaison `position` ou `forme`, niveau), `lireProgrammeTortue` (segments ou message d'erreur)                                                                                                                                                                                               |
-| `src/lib/shared/blockly/tortue/blocs.ts`                | `definirBlocsTortue` : définitions Blockly et générateurs d'aperçu JS / Python (`from turtle import *`)                                                                                                                                                                                                                |
-| `src/lib/shared/blockly/tortue/toolbox.ts`              | `toolboxTortue(niveau)` : base = `TORTUE_TOOLBOX` (Tortue, « répéter n fois » `controls_repeat` à champ entier ≥ 0, nombre) ; 4e / 3e : cf. § Tortue de 4e et 3e — uniquement des blocs interprétés au niveau                                                                                                          |
-| `src/lib/components/blockly/TortueCanvas.svelte`        | Quadrillage fixe 20 × 20 en SVG, segments coupés au cadre, dépassement signalé ; figure modèle en gris, attendu en pointillés, tracé vert / rouge ; sans Blockly                                                                                                                                                       |
-| `src/lib/components/blockly/TortueEditeur.svelte`       | Éditeur d'une question tortue (blocs du niveau, Lancer, quadrillage, onglets sous `lg`) ; rend le programme en texte au niveau à chaque modification ; chargé à la demande                                                                                                                                             |
-| `static/blockly/media/`                                 | Médias de Blockly (corbeille, sprites, icônes), servis par Chiphre                                                                                                                                                                                                                                                     |
+| Fichier                                                        | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes/(public)/blocs/+page.svelte`                       | Page publique « Blocs », monte `BlocsBacASable`                                                                                                                                                                                                                                                                                                                                                                                               |
+| `src/lib/components/blockly/BlocsBacASable.svelte`             | Éditeur de la page « Blocs » : Lancer / Tout de suite (tortue) / Effacer tout, console, zone de dessin si bloc tortue, bloc fautif surligné, aperçu Python replié, programme gardé dans `localStorage` ; onglets Blocs / Résultat sous `lg`. Sert aussi aux exercices : `depart` (« Recommencer »), `cleSauvegarde` (par exercice, `null` : rien gardé), `valeursDeDepart` (« Lancer »), `figer`, emplacements `actions` / `enTete` / `apres` |
+| `src/lib/components/blockly/figer.ts`                          | Blocs figés : `figerBloc` / `figerTout` (trois drapeaux de Blockly), menu « Figer ce bloc » limité aux espaces de `permettreDeFiger`, contour en pointillés (`marquerFiges`)                                                                                                                                                                                                                                                                  |
+| `src/lib/components/blockly/ExerciceBlocsEleve.svelte`         | Page élève d'un exercice : consigne, exigences (`exigencesEnPhrases`), éditeur avec le départ, choix du cas visible lancé, « Vérifier » (fonction donnée par le parent), verdict par cas                                                                                                                                                                                                                                                      |
+| `src/lib/components/blockly/VerdictBlocs.svelte`               | Verdict par cas (attendu / obtenu, cas caché sans valeurs), pour « Vérifier » et pour un essai relu par le prof                                                                                                                                                                                                                                                                                                                               |
+| `src/lib/shared/blockly/exercices/verdict-lu.ts`               | Verdict relu : `estVerdict` (forme vérifiée avant affichage), `resumeVerdict` (une phrase pour l'historique)                                                                                                                                                                                                                                                                                                                                  |
+| `src/routes/(public)/blocs/exercices/[id]/{donner,resultats}/` | Pages du prof : donner, tableau des résultats, essais d'un élève (`resultats/[eleveId]`)                                                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/components/blockly/ExerciceBlocsFormulaire.svelte`    | Formulaire du prof : exercice, départ (figer), solution (« Lancer » sur un cas), cas, exigences ; « Essayer » (page élève, vérifiée dans le navigateur), « Enregistrer » (`envoyer-exercice.ts`)                                                                                                                                                                                                                                              |
+| `src/lib/shared/blockly/exercices/saisie.ts`                   | Saisie du prof ↔ configuration : `lireValeur` / `ecrireValeur` (`4`, `2,5`, `vrai`, `"4"`, `[1; 2]`), `lireAffichages` ; phrases pour l'élève : `resumeDesValeurs`, `exigencesEnPhrases`                                                                                                                                                                                                                                                      |
+| `src/lib/shared/blockly/exercices/formulaire.ts`               | `FormulaireExercice` ↔ corps de l'API : `corpsDepuisFormulaire` (erreurs nommées par cas), `formulaireDepuisExercice` (modifier, copier), `NIVEAUX_EXERCICE`, `BLOCS_PAR_NOM`                                                                                                                                                                                                                                                                 |
+| `src/lib/shared/blockly/programme/blocs.ts`                    | `definirBlocsProgramme` (`liste_ajouter`, `liste_element` et leurs générateurs Python), `MESSAGES_PROGRAMME` (« pour … allant de », « joindre », passés à l'espace de la page seule), `apercuPython` (`math_change` s'écrit `x = x + 1` le temps de l'aperçu seulement, sans `x = None`, noms accentués décodés, `x_10` gardé) ; importe Blockly                                                                                              |
+| `src/lib/shared/blockly/programme/toolbox.ts`                  | `PROGRAMME_TOOLBOX` : Afficher, Calcul, Variables, Conditions, Boucles, Texte, Listes, Tortue — uniquement des blocs de `BLOCS_PROGRAMME` ; sans import de Blockly                                                                                                                                                                                                                                                                            |
+| `src/routes/(public)/tortue/+page.svelte`                      | Page publique « La Tortue », sélecteur de niveau (base, 4e, 3e), monte `TortueBacASable`                                                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/components/blockly/TortueBacASable.svelte`            | Blocs tortue du niveau, boutons Lancer / Tout de suite / Effacer, quadrillage animé, aperçu Python replié (base seulement) ; onglets Blocs / Tortue sous `lg`                                                                                                                                                                                                                                                                                 |
+| `src/routes/(public)/programmes-de-calcul/+page.svelte`        | Page publique « Programmes de calcul », sélecteur de niveau, monte `CalculEditeur` (programme vide), rien de jugé                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/components/blockly/BlocklyWorkspace.svelte`           | `Blockly.inject` ; charge la locale française (`blockly/msg/fr`) puis `francaiserBlocsCalcul` et les `textes` propres à l'espace (prop, page « Blocs »), définit les blocs tortue, calcul et de la page « Blocs » avant                                                                                                                                                                                                                       |
+| `src/lib/shared/blockly/config.ts`                             | `BLOCKLY_CONFIG` (limites), `DEFAULT_WORKSPACE_OPTIONS`, thème `CHIPHRE_THEME`, messages d'erreur                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/shared/blockly/toolbox/standard.ts`                   | Boîte à outils : Logique, Boucles, Math, Texte, Listes, Variables, Fonctions                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/shared/blockly/generators/`                           | `generateCode` (générateurs Blockly, aperçu « Voir en Python »), enveloppes `wrapJavaScriptCode` / `wrapPythonCode`, garde-fous (longueur, boucles infinies)                                                                                                                                                                                                                                                                                  |
+| `src/lib/shared/blockly/lecture.ts`                            | Lecture commune (tortue, calcul) : état sérialisé → `BlocLu` vérifié (`lirePiles`), `premierBlocInconnu`, `nombreDeTours` ; chaque `BlocLu` garde son `id` Blockly et son `extra` (`extraState` brut)                                                                                                                                                                                                                                         |
+| `src/lib/shared/blockly/programme/interpreteur.ts`             | `executerProgramme(etat, { alea, limitePas, valeursDeDepart })` : moteur de la page « Blocs », à part de `creerMoteur` ; valeurs typées, règles strictes ; rend sorties de console, tracé de la tortue, erreur avec `blocId` ; `messageErreurProgramme`, `ecrireValeur`, `BLOCS_PROGRAMME` (blocs exécutés) (cf. § Moteur de la page « Blocs »)                                                                                               |
+| `src/lib/shared/blockly/exercices/configuration.ts`            | Exercices Blocs : `configurationSchema` (Zod : cas, mode, exigences), `NOMS_DES_BLOCS` / `nomDuBloc` (cf. § Exercices Blocs)                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/shared/blockly/exercices/verification.ts`             | `verifierExercice` (programme → blocs figés → exigences → cas), `problemesDeLaSolution`, `memesAffichages`, `figesIntacts`, `exigencesManquantes` (cf. § Exercices Blocs)                                                                                                                                                                                                                                                                     |
+| `src/lib/shared/blockly/nombres.ts`                            | Nombres des programmes (tortue, calcul) : `ecrireSansExposant`, `messageExposant` (refus de `1e2`), `toursEntiers` (nombre de tours entier ≥ 0 à l'arrondi du calcul près)                                                                                                                                                                                                                                                                    |
+| `src/lib/shared/blockly/calcul/interpreteur.ts`                | `executerCalcul(etat, nombre, niveau)` : interprète un programme de calcul (5e, 4e, 3e) pour un nombre de départ (ADR 0039), rend les nombres affichés ; `branchesNonParcourues` ; **moteur commun** `creerMoteur` / `preparerProgramme` (variables, calculs, conditions, « si », répétitions), partagé avec la tortue                                                                                                                        |
+| `src/lib/shared/blockly/calcul/notation.ts`                    | `etatVersTexteCalcul` / `texteVersEtatCalcul` : `mettre résultat à nombre + 2 ; afficher résultat × 4` ↔ état Blockly ; `messageNiveau`, `conditionsDuProgramme`                                                                                                                                                                                                                                                                              |
+| `src/lib/shared/blockly/calcul/jugement.ts`                    | `jugerProgrammeCalcul` (mêmes affichages sur chaque essai), `dependDuNombre`, `lireProgrammeCalcul`, `lireEssais` / `ecrireEssais`, `ESSAIS_PAR_DEFAUT`                                                                                                                                                                                                                                                                                       |
+| `src/lib/shared/blockly/calcul/blocs.ts`                       | `definirBlocsCalcul` (blocs de calcul, « si », « répéter jusqu'à », sans générateur), `francaiserBlocsCalcul`, `surveillerNomsDeVariables` ; **seul fichier de `calcul/` qui importe Blockly**                                                                                                                                                                                                                                                |
+| `src/lib/shared/blockly/calcul/toolbox.ts`                     | `toolboxCalcul(niveau)` (5e = `CALCUL_TOOLBOX` : Calcul, Résultat, Afficher, Boucles avec `controls_repeat` seul ; 4e / 3e : cf. § Niveaux), `COULEURS_CALCUL`, `operation`, `CATEGORIE_DES_VARIABLES`, `categorieConditions` (repris par la tortue) ; sans import de Blockly                                                                                                                                                                 |
+| `src/lib/components/blockly/CalculEditeur.svelte`              | Éditeur d'une question de calcul (blocs du niveau, « Essayer avec », Lancer, affichages) ; rend le programme en texte à chaque modification ; chargé à la demande                                                                                                                                                                                                                                                                             |
+| `src/lib/shared/blockly/tortue/interpreteur.ts`                | `executerTortue(etat, niveau)` : interprète l'état sérialisé des blocs tortue (ADR 0039) par le moteur commun, avec les blocs du niveau (`base`, `4e`, `3e`) ; rend segments, tortue finale et étapes                                                                                                                                                                                                                                         |
+| `src/lib/shared/blockly/tortue/niveaux.ts`                     | Tortue de 4e / 3e : `texteVersEtatTortue` / `etatVersTexteTortue` (notation de base ou celle du calcul étendue), `nombreDeBlocsTortue`, `messageNiveauTortue`                                                                                                                                                                                                                                                                                 |
+| `src/lib/shared/blockly/tortue/animation.ts`                   | `imageAnimation` (image à l'étape i), `rythmeAnimation` (durée d'un tic, étapes par tic)                                                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/shared/blockly/tortue/segments.ts`                    | Arrondi, `normaliserSegments` / `memesTraces` (comparer deux tracés sans le chemin), `memesFormes` (8 symétries + translation), `sortDuCadre`                                                                                                                                                                                                                                                                                                 |
+| `src/lib/shared/blockly/tortue/notation.ts`                    | `etatVersTexte` / `texteVersEtat` : programme en notation texte (`répéter 4 [ avancer 3 ; tourner à droite 90 ]`) ↔ état Blockly                                                                                                                                                                                                                                                                                                              |
+| `src/lib/shared/blockly/tortue/jugement.ts`                    | `jugerProgrammeTortue` (comparaison `position` ou `forme`, niveau), `lireProgrammeTortue` (segments ou message d'erreur)                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/shared/blockly/tortue/blocs.ts`                       | `definirBlocsTortue` : définitions Blockly et générateurs d'aperçu JS / Python (`from turtle import *`)                                                                                                                                                                                                                                                                                                                                       |
+| `src/lib/shared/blockly/tortue/toolbox.ts`                     | `toolboxTortue(niveau)` : base = `TORTUE_TOOLBOX` (Tortue, « répéter n fois » `controls_repeat` à champ entier ≥ 0, nombre) ; 4e / 3e : cf. § Tortue de 4e et 3e — uniquement des blocs interprétés au niveau                                                                                                                                                                                                                                 |
+| `src/lib/components/blockly/TortueCanvas.svelte`               | Quadrillage fixe 20 × 20 en SVG, segments coupés au cadre, dépassement signalé ; figure modèle en gris, attendu en pointillés, tracé vert / rouge ; sans Blockly                                                                                                                                                                                                                                                                              |
+| `src/lib/components/blockly/TortueEditeur.svelte`              | Éditeur d'une question tortue (blocs du niveau, Lancer, quadrillage, onglets sous `lg`) ; rend le programme en texte au niveau à chaque modification ; chargé à la demande                                                                                                                                                                                                                                                                    |
+| `static/blockly/media/`                                        | Médias de Blockly (corbeille, sprites, icônes), servis par Chiphre                                                                                                                                                                                                                                                                                                                                                                            |
+
+_Vérifié le 2026-12-08._
+
+## Moteur de la page « Blocs »
+
+`programme/interpreteur.ts` (chantier `blockly-playground`, décision du 2026-12-09) : un moteur
+**à part** de `creerMoteur`, qui n'en dépend pas et ne le change pas (les questions tortue et
+calcul gardent leurs règles). Sans Blockly : il tournera aussi sous Node pour corriger les
+exercices (garde `calcul/__tests__/sans-blockly.test.ts`).
+
+Options écartées (2026-12-09, journal archivé `blockly-playground` § 3) :
+
+- **JavaScript dans un cadre isolé** (`<iframe sandbox>`, worker coupé au délai) : faisable pour
+  le jeu libre, exclu par la correction. Le serveur rejoue le programme pour rendre le verdict ;
+  il n'exécute jamais de JavaScript d'élève, et un résultat envoyé par le navigateur se falsifie.
+  Un montage mixte ferait deux moteurs qui peuvent diverger.
+- **Agrandir `creerMoteur`** avec un interrupteur de règles : risque sur les corrections des
+  questions tortue et calcul en prod.
+
+- **Blocs** : `text_print` (« afficher »), `variables_set` / `variables_get` / `math_change`,
+  `controls_if` (« sinon si », « sinon » : `elseIfCount` lu dans `extra` et dans les entrées),
+  `controls_repeat`, `controls_repeat_ext`, `controls_whileUntil` (tant que / jusqu'à),
+  `controls_for` (sens de `de` vers `à`, pas pris en valeur absolue, comme Blockly ; marge
+  d'arrondi : de 0 à 1 par 0,1 va jusqu'à 1), `math_number`, `math_arithmetic` (+ − × ÷ ^),
+  `math_modulo` (reste euclidien), `math_random_int` (bornes comprises, ordre indifférent,
+  tirage `alea` injectable), `logic_*` (comparer, ET / OU courts, NON, vrai / faux), `text`,
+  `text_join`, `text_length`, `lists_create_with`, `lists_length`, `liste_ajouter`,
+  `liste_element` (blocs propres, `programme/blocs.ts`), les 6 blocs tortue, les **fonctions**
+  (ci-dessous). Tout autre bloc est refusé **avant** l'exécution (`bloc-inconnu`, avec son
+  `blocId`).
+- **Fonctions** (chantier `blockly-suites`, 2026-12-10) : blocs de Blockly
+  `procedures_defnoreturn` (« pour … »), `procedures_defreturn` (« pour … renvoyer »),
+  `procedures_callnoreturn`, `procedures_callreturn`, `procedures_ifreturn` (« si … renvoyer » ; « renvoyer » plutôt que le « retourner » de Blockly, décision de David du 2026-12-10, `MESSAGES_PROGRAMME`),
+  catégorie dynamique `PROCEDURE` de la boîte à outils. Une définition est une pile à part,
+  jamais exécutée à sa place ; elle est retrouvée par son nom **sans tenir compte des
+  majuscules** (comme Blockly) ; désactivée = absente ; deux du même nom = illisible.
+  **Paramètres propres à l'appel** : arguments calculés avant l'appel avec les valeurs de
+  l'appelant, puis la variable du paramètre retrouve sa valeur d'avant (ou aucune) ; **les autres
+  variables sont communes** à tout le programme (l'aperçu Python écrit `global` pour elles).
+  Récursion permise, bornée à 200 appels imbriqués (`APPELS_IMBRIQUES_MAX`) et à 1 000 blocs en cours d'exécution imbriqués (`IMBRICATION_EXECUTION_MAX`, garde de la pile de JavaScript, même borne au serveur et au navigateur) → `trop-d-appels` ;
+  les pas faits dans une fonction comptent. Erreurs : `fonction-inconnue` (appel d'une fonction
+  supprimée ou désactivée), `parametre-sans-valeur` (nomme le paramètre et la fonction),
+  `rendre-hors-fonction`, `fonction-sans-resultat` (fonction sans résultat utilisée comme
+  valeur) ; « renvoyer » vide d'une fonction à résultat → `entree-vide`. Une fonction à résultat
+  appelée comme instruction : résultat ignoré.
+- **« Demander un nombre »** (`demander_nombre`, chantier `blockly-suites`, Q4 A, 2026-12-10) :
+  **page « Blocs » seulement** (`OptionsProgramme.demander`, prop `demander` de
+  `BlocsBacASable`, boîte `PROGRAMME_TOOLBOX` ; les exercices ont `PROGRAMME_TOOLBOX_EXERCICE`).
+  Ailleurs le bloc est refusé avant l'exécution, même désactivé (`bloc-non-permis`, « Ce bloc
+  n'est pas permis ici », erreur de programme pour la vérification) et n'est pas proposé dans
+  les blocs à interdire du formulaire (`BLOCS_PAGE_SEULEMENT`). **Par rejeu** : l'exécution
+  s'arrête à la première question sans réponse (`question`, avec son texte et son `blocId`) ; la
+  page montre un champ dans la console et relance le programme **depuis le début** avec les
+  réponses données (`reponses`) et la **même graine** de hasard (tirée à « Lancer ») ; le tracé
+  de la tortue repart d'où il en était. Une réponse s'écrit dans la console après la question
+  (« a ? 3 », comme `input` en Python). Réponse lue par `lireNombreEcrit` (virgule ou point,
+  signe −, sans exposant) ; sinon « Écris un nombre. », le champ reste. « Arrêter » →
+  « Programme arrêté. » ; plus de 50 questions dans une exécution → `trop-de-questions`
+  (`QUESTIONS_MAX`). Aperçu Python : `float(input('…'))`.
+- **Valeurs** : nombre, texte, vrai / faux, liste. Listes numérotées **à partir de 1**, partagées
+  comme en Python. Égalité : nombres à la marge du calcul (`egauxCalcul`), textes exacts, listes
+  élément par élément ; `1 = "1"` est faux. `<`, `>` : nombres seulement.
+- **Règles strictes** : variable sans valeur, entrée vide, texte dans un calcul (« utilise
+  « joindre » »), condition qui n'est pas vrai / faux, rang hors de la liste ou non entier, pas
+  nul, nombre de tours non entier → erreur qui nomme le bloc (`blocId`). Variables repérées par
+  leur **id** Blockly (« Côté » et « cote » restent deux variables).
+- **Bornes** : 200 000 pas (`LIMITE_PAS_PROGRAMME`) ; **chaque bloc évalué compte un pas**,
+  feuilles comprises, ainsi que chaque élément comparé (`egales`) ou écrit (`ecrireValeur`) :
+  deux listes faites de morceaux partagés (`a = [a, a]` répété) ne font pas exploser la
+  comparaison (revue de la PR 1a). 1 000 lignes et 100 000 caractères de console gardés
+  (`sortiesTronquees`, l'exécution continue), listes de 10 000 éléments (`lists_create_with` compris, refusé avant
+  d'évaluer), textes de 10 000 caractères, 50 variables. Une liste qui se contient s'écrit
+  `[…]` ; au-delà de 50 niveaux d'imbrication, deux listes sont dites différentes.
+- **Calculs** : un champ de nombre vide est illisible (jamais 0) ; un résultat infini →
+  `nombre-trop-grand`, sans résultat (`(−8) ^ 0,5`) → `calcul-impossible` ; `0 ^ (−1)` →
+  division par zéro. « longueur de » accepte un texte ou une liste dans ses deux blocs.
+- **Affichage** (`ecrireValeur`) : nombres à la française à 12 chiffres significatifs
+  (0,1 + 0,2 → `0,3`), `vrai` / `faux`, listes `[1 ; 2,5 ; 3]`.
+- **Valeurs de départ** (`valeursDeDepart`, par nom de variable) : posées avant l'exécution
+  (exercices : « n vaut 4 ») ; nom absent du programme ignoré, lu par `Object.hasOwn` (une
+  variable « constructor » ne lit pas le prototype), listes copiées.
+
+## Exercices Blocs
+
+`exercices/` (chantier `blockly-playground`, étape 2, phase 0 du 2026-12-09) : vérification
+automatique d'un programme d'élève, sans base ni Blockly (elle tournera sur le serveur).
+Configuration (`configurationSchema`) : 1 à 20 **cas** (valeurs de départ, au plus 10 variables,
+listes d'une seule profondeur ; visible ou caché, au moins un visible), un **mode** et des
+**exigences**.
+
+- **Mode `solution`** : la solution du prof et le programme de l'élève sont lancés avec les
+  valeurs du cas et **le même hasard** (graine = rang du cas) ; on compare les affichages, et le
+  tracé (`memesTraces`) si l'un des deux utilise la tortue.
+- **Mode `affichages`** : les lignes tapées par le prof pour chaque cas (pas de dessin).
+- **Comparaison** (`memesAffichages`) : espaces et lignes vides de fin ignorés, deux nombres
+  égaux (`4`, `4,0`, `4.0`) égaux, le reste exact (majuscules comptées).
+- **Ordre** (`verifierExercice`) : (1) le programme se lit et n'est pas vide (`etape:
+'programme'`) ; (2) **blocs figés** du programme de départ intacts (`deletable: false` ; même
+  id, **unique** dans le programme, type, champs, forme `extraState`, place sous le même bloc et
+  dans la même entrée, actif — désactiver un bloc désactive ce qu'il contient, pas son suivant) ;
+  (3) **exigences** : boucle, condition, fonction (une définition **et** un appel actifs, même jamais exécutés, comme `boucle` et `condition` ;
+  clé absente des exercices écrits avant le 2026-12-10, lue fausse par `.default(false)`), au
+  plus N blocs, blocs interdits ; (4) les cas.
+- **Blocs regardés** : ce que l'interpréteur exécute — ombres comprises (un calcul glissé en ombre
+  reste un calcul interdit), sans les piles qui commencent par un bloc valeur (jamais exécutées).
+  « Au plus N blocs » ne compte pas les ombres simples (nombre, texte par défaut).
+- **Cas caché** : ne rend que `reussi`, `cache` et le message d'une erreur, sans nombre calculé
+  (`entier-attendu`, `hors-liste` ont un message générique : « 7,5 » trahirait n = 7).
+- **Coût borné** : `BUDGET_DE_PAS` (5 × 200 000) pour tous les cas de l'élève, autant pour la
+  solution ; une console coupée (> 1 000 lignes ou 100 000 caractères) n'est jamais égale.
+- **Enregistrement** (`problemesDeLaSolution`) : la solution garde les figés, tient les
+  exigences, réussit chaque cas sans erreur, dans le budget et sans console coupée ; en mode `solution`, elle affiche ou dessine
+  quelque chose (sinon tout programme réussirait).
+
+**En base et par l'API** (PR 2b ; accès : [base-de-donnees.md § Blocs](base-de-donnees.md#blocs-exercices-de-programmation)) :
+l'exercice dans `blockly_exercises`, sa solution et sa configuration à part dans
+`blockly_exercise_solutions` (auteur seul). `src/lib/server/blockly-exercises.ts` : schémas
+(`exerciceBlocsSchema` ; programme ≤ 120 000 octets, configuration ≤ 300 000, sous les bornes de
+la base qui compte le texte jsonb, plus long ; `octetsJson` rend `Infinity` pour un JSON trop
+imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond : 413),
+`configurationPublique` (cas visibles, nombre de cas cachés, exigences : ce que reçoit l'élève,
+« Lancer » a besoin des valeurs), `lireSolution`, `enregistrerExercice` (fonction
+`save_blockly_exercise`, SECURITY INVOKER : exercice et solution dans une transaction).
+
+- `GET /api/blockly-exercises` : exercices publics non archivés (anon compris), `?mine=true` ceux
+  du prof non archivés, `&archived=true` ses archivés ; sans `author_id` ni programme de départ ;
+  au-delà du total, liste vide.
+- `POST /api/blockly-exercises`, `PUT` / `DELETE /api/blockly-exercises/[id]` : prof auteur
+  (l'admin non : contenu pédagogique) ; refus (400, `problemes`) si `problemesDeLaSolution` n'est
+  pas vide ; exercice d'un autre → 404.
+- `PATCH /api/blockly-exercises/[id]` (`{ archive: boolean }`, corps ≤ 200 octets) : l'auteur
+  archive ou désarchive (`archived_at`) ; `updated_at` ne bouge pas (il nomme le programme gardé
+  par l'élève et l'essai) ; élève, admin 403 ; exercice qu'il ne possède pas 404.
+- `GET /api/blockly-exercises/[id]` : 404 si la RLS ne rend pas l'exercice ; l'auteur reçoit
+  solution et configuration, les autres `configurationPublique`, sans `author_id`.
+- `POST /api/blockly-exercises/[id]/verifier` : ouvert sans compte, 20 par minute (personne ou
+  adresse), corps ≤ 121 000 octets ; rend `{ verdict }` de `verifierExercice`. Sur un exercice
+  **donné** à l'élève connecté, c'est un **essai**, avec ou sans `affectationId` (§ Affectations
+  et essais) ; sinon, rien n'est enregistré.
+- **Taille du verdict bornée** : la console d'un lancement garde au plus 1 000 lignes et
+  `CARACTERES_SORTIES_MAX` (100 000) caractères ; le verdict ne **montre** que
+  `LIGNES_MONTREES_MAX` (50) lignes de `CARACTERES_LIGNE_MONTREE_MAX` (200) caractères par
+  console (`affichagesCoupes`), la comparaison portant sur tout (revue de sécurité : 184 Mo
+  sans ces bornes).
+- **Limite assumée** : chaque « Vérifier » dit si chaque cas caché est réussi ; avec 20 essais
+  par minute, un élève peut deviner une valeur cachée par essais successifs. Inhérent aux cas
+  cachés ; sur un exercice donné, le nombre d'essais de l'affectation le freine.
+- **Nombre d'essais, limites voulues** (David, 2026-12-09) : il ne vaut que pour l'élève
+  **connecté**. Un exercice **public** donné reste vérifiable sans compte, sans limite et sans
+  essai enregistré : la page « Donner » le dit au prof ; pour une vraie limite, il donne un
+  exercice non public (anon : 404). Le nombre se compte **par affectation** : donné à l'élève à
+  son nom ET à sa classe, il a deux quotas (le nominal est un rattrapage) ; sa page n'en montre
+  qu'un, celle à son nom d'abord, comme « Vérifier ».
+
+**Pages** (PR 2c) : les `load` lisent par l'API (fetch de SvelteKit, cookies de la personne,
+`src/lib/server/blockly-exercises-pages.ts`) : la frontière d'accès reste celle de l'API.
+
+- **`/blocs/exercices`** (publique, menu, plan du site) : exercices publics, filtre par niveau
+  (`?niveau=`), 100 au plus (le nombre total est dit au-delà) ; un prof voit « Nouvel exercice »
+  et « Mes exercices ».
+- **`/blocs/exercices/[id]`** (publique si l'exercice l'est ; sinon son auteur seul, 404 pour les
+  autres) : `ExerciceBlocsEleve`. « Lancer » dans le navigateur avec les valeurs du cas visible
+  choisi ; « Vérifier » appelle l'API (429 → « attends une minute ») ; verdict : un par cas,
+  attendu / obtenu pour un cas visible raté, rien d'un cas caché sauf son verdict et son message ;
+  bloc fautif surligné. Programme gardé par exercice (`chiphre:blocs:exercice:<id>:<updated_at>` : un exercice modifié par le prof repart du nouveau départ) ;
+  « Recommencer » remet le départ. L'auteur reçoit la même page (configuration publique, rien de
+  la solution dans le navigateur), avec « Modifier ».
+- **Blocs figés** : le prof fige par clic droit (« Figer ce bloc » / « Libérer ce bloc ») ou
+  « Tout figer » ; ce qu'il voit est ce que l'élève reçoit (drapeaux sérialisés). Les valeurs
+  posées dans les entrées d'un bloc figé (ombres) restent modifiables : ce qui est dans ses
+  entrées est à l'élève (règle de `figesIntacts`) ; pour figer une valeur, y poser un vrai bloc
+  et le figer.
+- **Archiver** (journal `blockly-suites` § 2, Q6 A, 2026-12-10) : un exercice archivé sort de la
+  liste publique et de l'onglet « En cours » de « Mes exercices » (onglet « Archivés »,
+  `?onglet=archives`, bouton « Désarchiver ») ; rien n'est effacé ; il **ne se donne plus**
+  (409 de l'API, refus de la RLS) ; ce qui a déjà été donné continue (« Mon travail »,
+  « Vérifier », résultats) ; le lien direct reste ouvert ; il se modifie comme les autres. Sa page
+  porte le badge « Archivé » pour un prof ; « Donner » n'y montre plus le formulaire, seulement
+  les affectations et « Retirer ».
+- **`/blocs/exercices/mes-exercices`**, **`/nouveau`** (`?copie=<id>` : un de ses exercices,
+  titre « (copie) », jamais public d'office), **`/[id]/modifier`** : prof (connexion d'abord,
+  403 pour un autre rôle ; modifier : l'auteur, seul à recevoir la solution). Avant l'envoi, le
+  formulaire lit la saisie (`corpsDepuisFormulaire`) et vérifie la solution dans le navigateur
+  (`problemesDeLaSolution`) ; le serveur refait les deux. « Partir du programme de départ » copie le départ (figés compris) dans la solution.
+
+### Affectations et essais
+
+Étape 3 (phase 0 validée le 2026-12-09, journal `blockly-playground` § 11 ; PR 3a = base et
+API). Le prof **donne** un exercice (le sien ou un public) à une classe ou à un élève, avec date
+limite et nombre d'essais facultatifs ; sur un exercice donné, **chaque « Vérifier » de l'élève
+est un essai enregistré** (« Lancer » reste libre). Accès et tables :
+[base-de-donnees.md § Blocs](base-de-donnees.md#blocs-exercices-de-programmation).
+`src/lib/server/blockly-exercise-assignments.ts` : `affectationSchema` (classe **ou** élève),
+`trouverAffectation`, `plafondEssais`, `enregistrerEssai`, `compterEssais`, `lireEssais`,
+`lireResultats`, `statutEleve`.
+
+- `POST /api/blockly-exercises/[id]/verifier` avec `affectationId` : élève seulement (prof 403,
+  anon 401) ; affectation lue sous sa RLS (404 sinon). **Sans** `affectationId`, un élève
+  connecté à qui l'exercice est donné fait quand même un essai, compté d'office sur son
+  affectation : **à son nom d'abord, sinon celle de sa classe** (David, 2026-12-09) ; « Vérifier »
+  ne contourne donc pas le nombre d'essais. Essais épuisés → 409 « Tu as utilisé tes N essais »
+  **avant** de vérifier. Sans nombre fixé par le prof, **plafond caché de 200**
+  (`ESSAIS_PLAFOND_CACHE`, « Tu as utilisé tes 200 essais »). Puis vérification, et l'essai
+  écrit par le **client service** (numéro = essais déjà faits + 1 ; contrainte unique : un envoi
+  simultané → 409 « réessaie ») ; essai refusé par une contrainte de taille (23514) → 413 ;
+  après la date limite, permis et marqué `enRetard`. Rend
+  `{ verdict, essai: { numero, max, enRetard } }` (`max` : celui du prof, `null` sinon).
+- `GET|POST /api/blockly-exercises/[id]/affectations` (prof) : liste (classe ou élève, date,
+  essais) ; donner → 201, déjà donné → 409, classe absente ou compte qui n'est pas un élève
+  inscrit → 404, classe ET élève → 400. `DELETE …/affectations/[affectationId]` : celui qui l'a
+  faite ; les essais restent.
+- `GET /api/blockly-exercises/[id]/essais` : l'élève, ses essais (plus récents d'abord,
+  programme compris, au plus 100, pour « Reprendre ce programme »), ses affectations avec
+  `essaisFaits` (compté en base, pas sur les essais relus) et `aSonNom`, et `reussi` (un essai
+  réussi sur l'exercice, compté en base : acquis même hors des 100 essais relus, `aReussi`) ;
+  le prof, `?eleve=<uuid>` (un autre rôle : 403).
+- `GET /api/blockly-exercises/[id]/resultats` (prof) : par élève (membres **actifs** des classes
+  données, élèves à leur nom, et tout élève qui a des essais) : `reussi` (un essai réussi suffit,
+  pour de bon), `pas_encore`, `pas_commence`, nombre d'essais, date du dernier — totaux agrégés
+  en base (`blockly_exercise_attempt_totals`), jamais coupés à 1 000 lignes.
+- `POST /api/blockly-exercises/[id]/affectations` : exercice archivé → 409 (« désarchive-le »
+  pour l'auteur).
+- `DELETE /api/blockly-exercises/[id]` : 409 tant que l'exercice est donné ou a des essais.
+- **Verdict enregistré** = celui que l'élève a reçu (cas cachés réduits à leur verdict) ; un
+  essai garde le verdict de la version vérifiée (`exercise_updated_at`).
+
+### Pages des exercices donnés
+
+PR 3b (journal `blockly-playground` § 13). Les `load` lisent par l'API (fetch de SvelteKit) :
+l'accès reste celui de l'API et de la RLS.
+
+- **`/blocs/exercices/[id]/donner`** (prof ; l'exercice à lui ou public, 404 sinon) : classe
+  **ou** élève (élèves de ses classes et hors classe), date limite et nombre d'essais (1 à 100,
+  vide = pas de nombre fixé) facultatifs ; exercice public → « les élèves peuvent aussi
+  l'essayer sans compte, sans limite » ; liste des affectations, « Retirer » (les essais restent).
+- **`/blocs/exercices/[id]/resultats`** (prof) : tableau Réussi / Pas encore / Pas commencé,
+  essais, dernier essai ; un élève qui a des essais → **`…/resultats/[eleveId]`** : ses essais
+  (100 derniers), le programme choisi dans l'éditeur **en lecture seule** (`BlocsBacASable`
+  `lectureSeule` : ni boîte à outils ni « Recommencer » ; « Lancer » avec les valeurs du premier
+  cas visible) et le verdict reçu (`VerdictBlocs`) ; essai antérieur à une modification de
+  l'exercice → « le verdict est celui d'alors ».
+- **Page de l'exercice** (`/blocs/exercices/[id]`) : tout prof y a « Donner » et « Résultats ».
+  Élève connecté à qui l'exercice est donné : **une** affectation montrée, à son nom d'abord ;
+  essais faits (« Essais : 2 sur 3 », sans « sur » quand le prof n'a pas fixé de nombre), badge
+  « Réussi », date limite (« en retard » après) ; au plafond, « Vérifier » grisé et « Tu as utilisé
+  tes N essais » ; « Mes essais » (numéro, `resumeVerdict`, date, en retard) et « Reprendre ce
+  programme » (`chargerProgramme` ; programme illisible → le programme en cours reste, message). Après chaque
+  « Vérifier », `invalidateAll` relit le compte et l'historique.
+- **« Mon travail »** : source `blockly` de `getStudentWorkInbox` ; « fait » = un essai réussi
+  (date du premier) ; une seule carte par exercice, l'affectation que « Vérifier » compte (à son nom d'abord, sinon la plus ancienne de ses classes).
+- **Modifier** un exercice donné : avertissement (anciens essais gardent leur verdict, nouveau
+  départ = éditeur de l'élève remis à zéro). **Supprimer** un exercice donné : le message 409 de
+  l'API s'affiche dans « Mes exercices Blocs », qui porte aussi « Donner » et « Résultats ».
+- Programme et verdict relus de la base : rendus **en texte** seulement ; le verdict passe par
+  `estVerdict` (`exercices/verdict-lu.ts`) avant tout affichage.
 
 ## Invariants
 
@@ -89,6 +380,8 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   au chargement du module) : `text_print` s'écrit `console.log` dans l'aperçu (Blockly génère
   `window.alert`).
 - Renderer `thrasos` explicite (défaut depuis Blockly 13).
+
+_Vérifié le 2026-12-09._
 
 ## Tortue
 
@@ -115,11 +408,10 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
 - **Boîte à outils** : `controls_repeat` (champ entier ≥ 0 : ni virgule ni négatif ne se
   saisissent) ; l'interpréteur lit encore `controls_repeat_ext`, qui revient avec les variables
   (§ Tortue de 4e et 3e).
-- **Moteur commun** : depuis le chantier `tortue-variables`, `executerTortue` passe par le moteur
-  des programmes de calcul (`creerMoteur`) ; les blocs tortue lui sont confiés comme instructions
-  propres au domaine. Sans niveau, mêmes pas qu'avant ; le nombre de tours calculé suit la règle
-  de tous les niveaux (entier ≥ 0, sinon arrêt `tours-non-entier` — correctif `tortue-nombres`,
-  2026-11-17 ; avant : entier inférieur, négatif → 0).
+- **Moteur commun** : `executerTortue` passe par le moteur des programmes de calcul
+  (`creerMoteur`) ; les blocs tortue lui sont confiés comme instructions propres au domaine. Le
+  nombre de tours calculé suit la règle de tous les niveaux (entier ≥ 0, sinon arrêt
+  `tours-non-entier`).
 - Quadrillage fixe 20 × 20 (`DEMI_COTE_CADRE`). Sur `/tortue`, **animé** : pause de 600 ms au départ (`PAUSE_DEPART_MS`, tortue au départ, rien de
   tracé), puis 300 ms par étape jusqu'à 40 étapes, au-delà l'animation entière dure
   12 s (plusieurs étapes par tic sous 16 ms) ; « Tout de suite » saute à la fin, toute
@@ -130,6 +422,8 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   (le programme reste) ; Blockly se redimensionne au retour (`ResizeObserver`). Au-dessus de `lg`,
   les deux panneaux côte à côte, sans onglets ; les boutons sont au-dessus des deux.
 
+_Vérifié le 2026-12-08._
+
 ## Programme tortue en réponse
 
 - **Notation texte** (`notation.ts`) : `avancer n`, `reculer n`, `tourner à droite n`,
@@ -138,7 +432,7 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   décimal) ; écriture canonique (accents, virgule, `;`, `[ … ]` espacés). C'est ce que l'auteur
   écrit dans `attendu:` et ce qui est **enregistré** comme réponse de l'élève : une réponse fait au
   plus 2 000 caractères (`MAX_ANSWER_LENGTH`) et l'état Blockly sérialisé est trop bavard (un
-  carré ≈ 700 caractères). `LONGUEUR_MAX_PROGRAMME` = `MAX_ANSWER_LENGTH - 1` : l'envoi tronque
+  carré ≈ 700 caractères, non vérifié le 2026-12-08). `LONGUEUR_MAX_PROGRAMME` = `MAX_ANSWER_LENGTH - 1` : l'envoi tronque
   une réponse trop longue à `MAX_ANSWER_LENGTH`, un programme de cette longueur exacte peut avoir
   été coupé (et rejoué comme un autre programme) : il est refusé (« Programme trop long »).
 - `etatVersTexte` suit l'exécution : piles de haut en bas, blocs désactivés et nombres posés
@@ -165,12 +459,13 @@ dessiné et un PDF « À faire sur Chiphre » (§ L'écran d'une question tortue
   lecture. Programmes de calcul : pas de limite (« un bloc » y est flou).
 - `normaliserSegments` range chaque droite dans une case de taille 1e-6 (direction, décalage) et
   cherche sa pareille dans les cases voisines : deux morceaux d'une même droite à cheval sur une
-  frontière d'arrondi sont fusionnés (avant la PR 4, une clé arrondie pouvait les séparer).
+  frontière d'arrondi sont fusionnés (une clé arrondie les séparerait).
+
+_Vérifié le 2026-12-08._
 
 ### Tortue de 4e et 3e
 
-Chantier `tortue-variables`, phase 0 validée par David le 2026-11-16 (journal
-`docs/archive/wip/tortue-variables-progress.md`). Même bloc ```tortue, clé `niveau: 4e | 3e` ; absente →
+Chantier `tortue-variables` (journal `docs/archive/wip/tortue-variables-progress.md`). Même bloc ```tortue, clé `niveau: 4e | 3e` ; absente →
 `base`, rien ne change (modèles publiés compris). Écran : boîtes à outils par niveau, carte et
 corrigé au niveau, sélecteur de `/tortue` (§ L'écran d'une question tortue, § Trois pages).
 
@@ -214,13 +509,14 @@ tourner à gauche 360 ÷ n ]`. Écriture canonique du calcul (`−`, `×`, `÷`,
   notation de 4e / 3e même sans niveau (« « mettre … à » est un bloc de 4e (ajouter niveau: 4e) »
   plutôt qu'« instruction inconnue ») ; nom du bloc par `messageBlocAuDessus`, commun au calcul.
   Variable lue jamais mise : refusée dans `attendu:` (faute de frappe), admise dans `départ:`
-  (« complète le programme » : `départ: répéter n [ … ]`, l'élève met `n` ; David, 2026-11-17).
+  (« complète le programme » : `départ: répéter n [ … ]`, l'élève met `n`).
+
+_Vérifié le 2026-12-08._
 
 ## Programme de calcul en réponse
 
 Programmes de calcul de 5e (« choisir un nombre, ajouter 2, multiplier par 4 »), bloc `calcul
-d'une question ([ubumark](ubumark.md)). Logique en PR 5a, écran en PR 5b (cf. « L'écran d'une
-question de calcul »).
+d'une question ([ubumark](ubumark.md)) ; écran : cf. « L'écran d'une question de calcul ».
 
 - **Blocs interprétés** (`calcul/interpreteur.ts`, ADR 0039) : `calcul_nombre_choisi` (le nombre
   de départ, lu seulement : la variable de 5e « en lecture d'une donnée saisie »), `math_number`,
@@ -259,11 +555,13 @@ question de calcul »).
   (`PROGRAMME_CONSTANT`). Mesuré par `dependDuNombre` sur les nombres témoins
   (`ESSAIS_PAR_DEFAUT`), un témoin en erreur ignoré, moins de deux témoins utilisables → on ne
   sait pas, rien refusé. Une réponse déjà fausse sur les essais garde son verdict sans message ;
-  un attendu constant ne déclenche rien (David, 2026-11-15).
+  un attendu constant ne déclenche rien.
+
+_Vérifié le 2026-12-08._
 
 ### Niveaux 4e et 3e
 
-Phase 0 validée par David le 2026-11-16 (journal `blockly`). Même bloc ```calcul, même
+Même bloc ```calcul, même
 interpréteur, même jugement ; la clé `niveau:` (5e par défaut) choisit les blocs **admis**
 (`NIVEAU_DES_BLOCS` de `calcul/interpreteur.ts`) : un bloc au-dessus du niveau est un bloc inconnu
 (`executerCalcul(etat, nombre, niveau)`, 5e par défaut : les appelants d'avant ne changent pas).
@@ -323,13 +621,15 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   de Blockly 13, restylé dans `src/app.css` (la remise à zéro de Tailwind l'envoyait en haut à
   gauche, sans marges).
 
+_Vérifié le 2026-12-08._
+
 ## L'écran d'une question tortue
 
 - **Carte** : `TortueProgramme.svelte` (nœud ubumark, `components/markdown/nodes/`), monté par
   `FillBlanksInput` à la place du bloc (case `data-construire-case`). Il montre d'abord le
   quadrillage seul (rendu serveur, figure `montrer: oui` en gris), puis charge
   `TortueEditeur.svelte` par `import()` au montage : Blockly n'est téléchargé que par une carte
-  tortue. Chaque modification des blocs donne `etatVersTexte` ; la réponse de la case est ce texte,
+  tortue. Chaque modification des blocs donne `etatVersTexteTortue` ; la réponse de la case est ce texte,
   ou `''` quand le programme est vide, trop long (> `LONGUEUR_MAX_PROGRAMME`, message « Programme
   trop long », gardé après la validation) ou illisible. Une réponse déjà donnée revient en blocs
   (`texteVersEtat`) sans être renvoyée, même écrite autrement que `etatVersTexte` (point décimal).
@@ -355,6 +655,8 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   en pointillés et le corrigé se lisent au niveau de la réponse attendue (`4e | …`), sinon à celui
   du bloc (gardé dans l'énoncé masqué).
 - **PDF** (`ubumark/generators/tortue-typst.ts`) : cf. [ubumark](ubumark.md).
+
+_Vérifié le 2026-12-08._
 
 ## L'écran d'une question de calcul
 
@@ -385,6 +687,8 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   Référence inconnue (`attendu: ?`) : la colonne de l'élève seule.
 - **PDF** (`ubumark/generators/calcul-typst.ts`) : le cadre « À faire sur Chiphre » seul.
 
+_Vérifié le 2026-12-08._
+
 ## Comment étendre
 
 - Nouveau bloc de calcul : définition dans `calcul/blocs.ts`, entrée dans `toolboxCalcul` au bon niveau
@@ -399,7 +703,14 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
 - Bloc générique de Blockly (logique, variables… pour la 4e / 3e) : il ne s'exécute **que** par
   l'interpréteur, comme les blocs tortue et calcul ; ses générateurs ne servent qu'à l'aperçu
   (modèle de test d'aperçu : `generators/__tests__/print.test.ts`).
+- Nouveau bloc de la page « Blocs » : cas dans `executerProgramme` (et `INSTRUCTIONS` / `VALEURS`
+  de `programme/interpreteur.ts`, d'où `BLOCS_PROGRAMME`), définition et aperçu Python dans
+  `programme/blocs.ts` s'il n'est pas de Blockly, entrée dans `PROGRAMME_TOOLBOX` ;
+  `programme/__tests__/blocs.test.ts` refuse un bloc de la boîte à outils que le moteur
+  n'exécute pas.
 - Générateur Blockly inadapté à l'aperçu : le remplacer dans `installerGenerateursChiphre`.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -409,8 +720,10 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   blocs passés par un vrai `Blockly.Workspace` sérialisé (dont le champ de `controls_repeat`),
   étapes et `imageAnimation` ; `niveaux.test.ts` (4e / 3e : spirale, polygone, calculs dans les
   entrées, « si », « jusqu'à », blocs admis, ÷ 0, trop loin, trop long, noms, notation, compte des
-  blocs, jugement). `src/lib/ubumark/__tests__/tortue/tortue-niveau.test.ts` : `niveau:` du
-  parseur, réponse attendue avec niveau.
+  blocs, jugement) ; `niveaux-blockly.test.ts` : chaque bloc de la boîte à outils d'un niveau est
+  admis à ce niveau, blocs passés par un vrai `Blockly.Workspace`.
+  `src/lib/ubumark/__tests__/tortue/tortue-niveau.test.ts` : `niveau:` du parseur, réponse
+  attendue avec niveau.
 - `src/lib/shared/blockly/calcul/__tests__/` : interpréteur (opérations, variable, répétition,
   erreurs), `niveaux.test.ts` (4e / 3e : variables, conditions, reste, boucles, niveaux, état mal
   formé, aller-retours, branches, jugement), notation (priorités, lecture souple, refus expliqués, aller-retour), jugement (calcul
@@ -432,10 +745,29 @@ sinon [ … ]`, `répéter <calcul> [ … ]` (un entier écrit reste le bloc de 
   figure montrée ou non, blocs → réponse en texte, programme vidé, trop long refusé, verrouillé
   (tracé rouge, attendu en pointillés), évaluation notée sans attendu, téléphone, question
   générée dans `FillBlanksInput` ; corrigé (`TortueCorrige`).
+- `src/lib/shared/blockly/programme/__tests__/` : `interpreteur.test.ts` (moteur de la page
+  « Blocs ») ; `blocs.test.ts` : boîte à outils ⊂ `BLOCS_PROGRAMME` et définie dans Blockly,
+  programmes passés par un vrai `Blockly.Workspace` (listes, « si … sinon »), aperçu Python
+  (indice − 1, `append`, `x = x + 1`, noms accentués, sans `= None`).
+- `src/lib/shared/blockly/exercices/__tests__/` : `verification.test.ts` (2a) ; `saisie.test.ts`
+  (valeurs tapées et relues à l'identique, lignes attendues, phrases) ; `formulaire.test.ts`
+  (corps de l'API, erreurs nommées par cas, aller-retour, copie).
+- `src/lib/components/blockly/__tests__/ExerciceBlocsEleve.svelte.test.ts` (navigateur) :
+  consigne et exigences, « Pas encore » (cas visible détaillé, cas caché muet), « Bravo »,
+  programme gardé repris, « Lancer » avec le cas choisi, « Recommencer », bloc figé.
+- `src/routes/(public)/blocs/__tests__/page.svelte.test.ts` (navigateur) : console, pas de zone
+  de dessin sans tortue, aperçu Python, tortue (zone et segments), erreur en français et bloc
+  surligné, programme vide, programme gardé puis « Effacer tout ».
+- `src/routes/(public)/tortue/__tests__/page.svelte.test.ts` (navigateur) : sélecteur de niveau
+  (base avec aperçu Python, 4e, 3e), nominal 4e, bloc au-dessus du niveau, nom réservé.
+- `src/lib/components/markdown/nodes/__tests__/TortueProgramme-niveau.svelte.test.ts` (navigateur) :
+  carte tortue de 4e (boîte à outils, réponse en notation de 4e, `départ:` à compléter, compte des blocs).
 - `src/lib/components/__tests__/Sidebar.svelte.test.ts` : « La Tortue » visible sans connexion.
-- `src/lib/shared/python/execution/__tests__/import-direct.test.ts` : exécuteur Python importé par
-  son fichier.
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
+
+_Vérifié le 2026-12-08._

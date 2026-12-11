@@ -56,12 +56,19 @@ montrée par la carte d'une mesure).
   arrondi pour les lois binomiale et géométrique, et la loi d'un tableau, `.loi`, K12b), et
   `.résoudre` ses solutions rangées (`solutionQuantities`, K9a de la calculatrice ; d'un système
   2 × 2, K9b, le couple : `solution1` pour la première inconnue, `solution2` pour la seconde — la
-  conduite n'y devine aucune lettre, le registre lit les deux inconnues). La
+  conduite n'y devine aucune lettre, le registre lit les deux inconnues). `.ajustement` (`linreg`) sans changement de variable reçoit du registre les valeurs lues
+  (`cloud`) : à l'écran seulement, `cloudChart` pose sous la ligne le nuage aux points qu'on
+  déplace (lois post-bac, PR L3e, `atelier/scatter-drag.ts`, 50 points au plus, axes nommés comme
+  les listes de `.ajustement L : M`) ; `pnpm math` garde le texte. La
   table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
-  (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
+  (lois post-bac, PR L1b), `.fisher`, `.gamma` et `.bêta` (PR L4b), `.hypergéométrique` (PR L4b-H), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
   ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. Elle
-  sert aussi `.test` (lois post-bac, PR L2b, `atelier/test-command.ts`) : du texte seul, hors de
-  `SCREEN_COMMANDS`, donc la même réponse dans `pnpm math`. Une loi
+  sert aussi `.test` (lois post-bac, PR L2b, `atelier/test-command.ts`), `.confiance` (PR L2g,
+  `atelier/confidence-command.ts`), `.classes` (PR L3b, `atelier/classes-command.ts`, un
+  histogramme sous le texte), `.centrer` et `.tirer` (PR L3h, `atelier/center-draw.ts`, une liste
+  créée, écrite sous le texte sans écran) : du texte seul, hors de
+  `SCREEN_COMMANDS`, donc la même réponse dans `pnpm math` ; `.confiance` reçoit la graine (cent
+  intervalles tirés, PR L2h) et ajoute un dessin que seul l'Atelier montre. Une loi
   déclarée par l'écriture du cours (`X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)`, outil 117,
   2026-12-07) est lue dans `computeInput` par `lawDeclarationOf` et passe par `runCommand` sous
   la forme de sa commande (`declaredLawLine`, `.binomiale X 10 0,5`) ; `X = B(10 ; 0,5)` y est

@@ -111,6 +111,8 @@
 		compactFlip?: boolean;
 		/** Bouton « Calculatrice » permis par la forme si le modèle la règle (K3) ; défaut : non */
 		showCalculator?: boolean;
+		/** Séries : cases de réponse centrées sous l'énoncé (`FillBlanksInput`) ; défaut : non */
+		centerBlanks?: boolean;
 	}
 
 	let {
@@ -131,7 +133,8 @@
 		showHint = false,
 		onHintOpen,
 		compactFlip = false,
-		showCalculator = false
+		showCalculator = false,
+		centerBlanks = false
 	}: Props = $props();
 
 	// Recto : la calculatrice y cherche le champ réponse (K3)
@@ -460,6 +463,7 @@
 										bind:valuesLatex={fillBlankValuesLatex}
 										disabled={!interactive || isInputDisabled}
 										flashMode={!interactive}
+										{centerBlanks}
 										validationResults={isSubmitted ? blankValidationResults : []}
 										unoptimalResults={isSubmitted ? blankUnoptimalResults : []}
 										blankFeedback={isSubmitted && showValidationFeedback ? blankFeedback : []}

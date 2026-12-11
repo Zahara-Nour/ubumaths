@@ -76,7 +76,7 @@
 	import PublicationToggle from './PublicationToggle.svelte';
 	import { SERIES_TYPE_LABELS } from '#lib/validation/series-type.ts';
 	import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import {
 		GripVertical,
 		Pencil,

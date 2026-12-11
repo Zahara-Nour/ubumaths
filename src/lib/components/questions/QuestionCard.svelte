@@ -69,6 +69,8 @@
 		unitKeys?: string[];
 		/** Bouton « Calculatrice » permis par l'hôte si le modèle la règle (K3) ; défaut : non */
 		showCalculator?: boolean;
+		/** Séries : cases de réponse centrées sous l'énoncé (`FillBlanksInput`) ; défaut : non */
+		centerBlanks?: boolean;
 	}
 
 	let {
@@ -79,7 +81,8 @@
 		size = 'md',
 		collectOnly = false,
 		unitKeys,
-		showCalculator = false
+		showCalculator = false,
+		centerBlanks = false
 	}: Props = $props();
 
 	// La calculatrice y cherche le champ réponse (K3)
@@ -381,6 +384,7 @@
 								{unitKeys}
 								{genericFunctions}
 								grades={instance.grades}
+								{centerBlanks}
 							/>
 						{/if}
 

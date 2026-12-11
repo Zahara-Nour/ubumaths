@@ -3,6 +3,10 @@
 	David, 2026-10-06). Il remplace l'ancien pied de page : quatre liens (à propos,
 	données personnelles, CGU, éditeur), le copyright et la version.
 
+	Le bouton est une icône « ? » seule, flottante en bas à droite (décision de
+	David, 2026-12-09) : plus de bande de pied de page pour un seul bouton. Son nom
+	accessible reste « Infos et confidentialité » (aria-label + infobulle).
+
 	Une seule fenêtre Dialog (bits-ui), responsive : sous `sm`, elle est collée en
 	bas de l'écran et monte du bas, comme un Sheet ; au-delà, elle est centrée.
 	Bits-ui piège le focus, ferme sur Échap et rend le focus au bouton.
@@ -11,6 +15,7 @@
 	// Imports
 	import { resolvePath } from '#lib/navigation/resolve-path.ts';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import CircleQuestionMark from '@lucide/svelte/icons/circle-question-mark';
 	import XIcon from '@lucide/svelte/icons/x';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { getVersion } from '#lib/utils/version.ts';
@@ -55,9 +60,11 @@
 
 <Dialog.Root bind:open>
 	<Dialog.Trigger
-		class="rounded-md px-3 py-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden dark:text-foreground"
+		aria-label="Infos et confidentialité"
+		title="Infos et confidentialité"
+		class="flex size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden dark:text-foreground"
 	>
-		Infos et confidentialité
+		<CircleQuestionMark class="size-5" aria-hidden="true" />
 	</Dialog.Trigger>
 	<Dialog.Content
 		showCloseButton={false}

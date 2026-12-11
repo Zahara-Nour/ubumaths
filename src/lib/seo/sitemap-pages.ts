@@ -73,6 +73,8 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 		priority: 0.5,
 		changefreq: 'monthly'
 	},
+	{ path: '/blocs', title: 'Blocs', priority: 0.7, changefreq: 'monthly' },
+	{ path: '/blocs/exercices', title: 'Exercices Blocs', priority: 0.6, changefreq: 'weekly' },
 	{ path: '/tortue', title: 'La Tortue', priority: 0.7, changefreq: 'monthly' },
 	{
 		path: '/programmes-de-calcul',
@@ -88,6 +90,13 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 	{ path: '/glossaire', title: 'Glossaire', priority: 0.7, changefreq: 'monthly' },
 	{ path: '/atelier', title: 'Atelier', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/grapheur', title: 'Grapheur', priority: 0.7, changefreq: 'monthly' },
+	{ path: '/moyennes', title: 'Simulateur de moyennes', priority: 0.6, changefreq: 'monthly' },
+	{
+		path: '/constructions',
+		title: 'Constructions géométriques',
+		priority: 0.7,
+		changefreq: 'monthly'
+	},
 	{ path: '/calculatrice', title: 'Calculatrice', priority: 0.8, changefreq: 'monthly' },
 	{
 		path: '/upsilon',
@@ -166,6 +175,10 @@ export const SITEMAP_DYNAMIC_ROUTES: SitemapDynamicRoute[] = [
 		route: '/exercice/[slug]',
 		source:
 			'exercices publics cochés « Afficher sur Google », lus en anonyme (fetchIndexedExercises)'
+	},
+	{
+		route: '/constructions/[id]',
+		source: 'constructions publiées, lues en anonyme (fetchPublicConstructionPages)'
 	}
 ];
 
@@ -196,6 +209,10 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 	{
 		pattern: '/automaths/test',
 		reason: 'lance la série décrite par l’adresse ; sans elle, renvoie au panier'
+	},
+	{
+		pattern: '/automaths/serie/[id]',
+		reason: 'lien d’une série enregistrée : redirige vers son entraînement, en noindex'
 	},
 	{ pattern: '/l/[code]', reason: 'lien court d’un QR code : redirige vers sa cible, en noindex' },
 	{ pattern: '/cahier/[token]/**', reason: 'cahier de textes ouvert par le jeton du professeur' },
@@ -228,6 +245,12 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 		pattern: '/python-exercises/students/[student_id]',
 		reason: `${LOGIN_REQUIRED} ; progression d’un élève`
 	},
+	{ pattern: '/blocs/exercices/mes-exercices', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/nouveau', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/modifier', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/donner', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/resultats', reason: LOGIN_REQUIRED },
+	{ pattern: '/blocs/exercices/[id]/resultats/[eleveId]', reason: LOGIN_REQUIRED },
 
 	// Guides calculatrices : tout est « Bientôt » en production tant que David n'a pas relu
 	// les séquences sur la machine (docs/systeme/guides-calculatrices.md). À lister dès la
@@ -245,6 +268,10 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 	{
 		pattern: '/python-exercises/[id]',
 		reason: 'route dynamique : aucune source ne liste les corvées publiques'
+	},
+	{
+		pattern: '/blocs/exercices/[id]',
+		reason: 'route dynamique : la liste publique y mène, aucune source dans le plan (PR 2c)'
 	}
 ];
 

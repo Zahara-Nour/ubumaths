@@ -1,6 +1,6 @@
 /**
  * Statistiques — écrire une probabilité loin du centre (chantier lois-post-bac,
- * PR L1b ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 3, Q-L1-4)
+ * PR L1b ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 3, Q-L1-4)
  *
  * Une probabilité qui s'arrondirait à 0 garde deux chiffres significatifs
  * (« ≈ 0,00042 », « ≈ 6,2 × 10⁻¹⁶ »), jamais « ≈ 0,000 » ; plus petite que ce

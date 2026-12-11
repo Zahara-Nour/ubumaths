@@ -148,11 +148,15 @@
 				<Card.Header>
 					<Card.Title class="flex items-center gap-2">
 						<FileText class="h-5 w-5 text-primary" />
-						Contenu de la seance
+						Contenu de la séance
 					</Card.Title>
 				</Card.Header>
 				<Card.Content>
-					<JournalContent content={data.entry.lessonContent} links={{ role: 'student' }} />
+					<JournalContent
+						activityCallouts
+						content={data.entry.lessonContent}
+						links={{ role: 'student' }}
+					/>
 				</Card.Content>
 			</Card.Root>
 		{/if}
@@ -168,7 +172,7 @@
 					<div class="flex items-start justify-between gap-4">
 						<Card.Title class="flex items-center gap-2">
 							<ClipboardList class="h-5 w-5 text-orange-500" />
-							Travail a faire
+							Travail à faire
 						</Card.Title>
 						{#if travail.echeance}
 							<Badge variant={travail.echeance.isUrgent ? 'destructive' : 'secondary'}>
@@ -195,7 +199,7 @@
 			<Card.Root>
 				<Card.Content class="py-12 text-center">
 					<BookOpen class="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-					<p class="text-muted-foreground">Aucun contenu pour cette entree</p>
+					<p class="text-muted-foreground">Aucun contenu pour cette séance</p>
 				</Card.Content>
 			</Card.Root>
 		{/if}

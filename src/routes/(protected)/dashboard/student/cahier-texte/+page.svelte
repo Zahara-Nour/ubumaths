@@ -155,7 +155,7 @@
 			</div>
 			<div>
 				<h1 class="text-3xl font-bold tracking-tight">Cahier de Texte</h1>
-				<p class="text-muted-foreground">Contenu des seances et travail a faire</p>
+				<p class="text-muted-foreground">Contenu des séances et travail à faire</p>
 			</div>
 		</div>
 	</div>
@@ -211,7 +211,7 @@
 					<Card.Root>
 						<Card.Content class="py-12 text-center">
 							<Calendar class="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-							<p class="text-muted-foreground">Aucune entree publiee pour cette semaine</p>
+							<p class="text-muted-foreground">Aucune séance publiée cette semaine</p>
 						</Card.Content>
 					</Card.Root>
 				{:else}
@@ -243,7 +243,7 @@
 											{#if entry.homework.length > 0}
 												<Badge variant="outline" class="text-orange-600">
 													<ClipboardList class="mr-1 h-3 w-3" />
-													Corvées Domestiques
+													Travail à faire
 													{#if entry.homework.length > 1}
 														({entry.homework.length})
 													{/if}
@@ -261,7 +261,7 @@
 								</Card.Content>
 								<Card.Footer class="pt-0">
 									<Button variant="ghost" size="sm" class="ml-auto">
-										Voir le detail
+										Voir le détail
 										<ChevronRight class="ml-1 h-4 w-4" />
 									</Button>
 								</Card.Footer>
@@ -277,21 +277,24 @@
 					<Card.Header>
 						<Card.Title class="flex items-center gap-2">
 							<ClipboardList class="h-5 w-5 text-orange-500" />
-							Travail a faire
+							Travail à faire
 						</Card.Title>
-						<Card.Description
-							>Prochaines Corvées Domestiques et {lore.learning.exercise}s</Card.Description
-						>
+						<Card.Description>Prochains travaux à rendre</Card.Description>
 					</Card.Header>
 					<Card.Content>
 						{#if data.upcomingHomework.length === 0}
-							<p class="py-4 text-center text-sm text-muted-foreground">
-								Aucune {lore.learning.homework} a venir
-							</p>
+							<p class="py-4 text-center text-sm text-muted-foreground">Aucun travail à rendre</p>
 						{:else}
 							<div class="space-y-3">
 								{#each data.upcomingHomework as homework (homework.id)}
-									<HomeworkCard {homework} onclick={() => goToEntry(homework.entryId)} />
+									<!-- Séance non publiée (ADR 0053) : le travail est montré, la séance
+									     reste illisible — pas de lien. -->
+									<HomeworkCard
+										{homework}
+										onclick={homework.entryPublished
+											? () => goToEntry(homework.entryId)
+											: undefined}
+									/>
 								{/each}
 							</div>
 						{/if}

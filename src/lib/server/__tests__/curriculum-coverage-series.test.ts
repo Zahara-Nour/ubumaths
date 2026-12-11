@@ -2,14 +2,14 @@
  * Couverture d'une séance — série travaillée (outil 108).
  *
  * Revue de code du 2026-12-01 : une série porte au plus 50 modèles, mais une
- * séance peut noter plusieurs séries (jusqu'à 100 activités). PostgREST
+ * séance peut citer plusieurs séries. PostgREST
  * plafonne une réponse à 1 000 lignes et coupe sans erreur, et une URL trop
  * longue est refusée : les lectures par identifiants se font par lots, et
  * chaque lot se lit par pages.
  */
 import { describe, it, expect } from 'vitest';
-import { reconcileAutoCoverage } from '../curriculum-coverage';
-import { createFakeSupabase, type Call } from './helpers/fake-supabase';
+import { reconcileCoverage } from '../curriculum-coverage';
+import { createFakeSupabase, type Call, journalEntryPointsResponse } from './helpers/fake-supabase';
 
 const ENTRY = 'entry-1';
 const TEMPLATES = Array.from(
@@ -50,22 +50,17 @@ function page<T>(rows: T[], calls: Call[], key: (r: T) => string): { data: T[] }
 async function reconcile() {
 	const fake = createFakeSupabase((table, calls) => {
 		switch (table) {
-			case 'journal_entry_activities':
-				return {
-					data: SERIES.map((x) => ({
-						kind: 'series',
-						exercise_id: null,
-						question_template_id: null,
-						evaluation_id: null,
-						series_id: x.id
-					}))
-				};
 			case 'class_journal_entries':
-				return { data: { lesson_content: null, classes: { grade: '1_SPE' } } };
+				return {
+					data: {
+						lesson_content: SERIES.map((x, i) => `[[series:${x.id}|Série ${i + 1}]]`).join(' '),
+						classes: { grade: '1_SPE' }
+					}
+				};
 			case 'curriculum_point_automatismes':
 			case 'journal_entry_homework':
 			case 'journal_entry_points':
-				return { data: [] };
+				return journalEntryPointsResponse(calls);
 			case 'series':
 				return { data: SERIES };
 			case 'question_templates':
@@ -84,11 +79,11 @@ async function reconcile() {
 				throw new Error(`Table inattendue : ${table}`);
 		}
 	});
-	await reconcileAutoCoverage(fake.client as never, ENTRY);
+	await reconcileCoverage(fake.client as never, ENTRY);
 	return fake;
 }
 
-describe('reconcileAutoCoverage — séance de plusieurs séries', () => {
+describe('reconcileCoverage — séance de plusieurs séries', () => {
 	it('retient les points de TOUS les modèles, au-delà d’une page de 1 000 liens', async () => {
 		const fake = await reconcile();
 		const upsert = fake

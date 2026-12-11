@@ -1,6 +1,6 @@
 /**
  * Le bouton « Répartition » de l'Atelier (chantier lois-post-bac, PR L1f-b ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 6f) : chaque commande
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6f) : chaque commande
  * d'une loi qui se dessine porte F, repliée (`cdfHidden`) — sauf `.uniforme` et
  * `.exponentielle`, qui la montraient déjà. Les lignes écrites ne changent pas.
  * Pas de F quand elle ne se dessine pas (B(100 ; 0,3), loi donnée par un tableau).

@@ -77,6 +77,7 @@ import { expectedErrorOf } from './expected-errors';
 import { judgeRequiredForm } from './required-form-validator';
 import { readingOf } from './formula-reading';
 import { impossibleAnswerLatex, isImpossibleAnswer } from './impossible-answer';
+import { readPlacedAnswer } from '#lib/ubumark/utils/operation-answer.ts';
 import {
 	validateAnswerDetailed,
 	type BlankVerdict,
@@ -172,6 +173,12 @@ export type ExpectedLine =
 			/** R7 : « Une réponse possible : » plutôt que « Réponse attendue : » */
 			possible: boolean;
 			studentAnswer?: string;
+			/**
+			 * `math` : `studentAnswer` est du LaTeX NEUTRALISÉ, rendu en formule (opération
+			 * posée : `224{,}41`, `\text{(nombre mal placé)}`, V280) ; `text` : texte
+			 * échappé (case graphique ou texte), écrit tel quel
+			 */
+			studentContext?: 'math' | 'text';
 			studentStatus?: ExpectedStatus;
 	  }
 	| { kind: 'empty'; text: string }
@@ -655,6 +662,20 @@ function inertStudentPreview(typed: string): string {
 	return String.raw`\text{${escapeStudentText(typed.slice(0, MULTILINE_INERT_PREVIEW))}${ellipsis}}`;
 }
 
+/**
+ * Opération à placer (outil 119) : le résultat saisi, jamais les décalages de la
+ * valeur (`1\,332@0;-2`) ; un nombre mal placé est dit en mots
+ */
+function operationStudentLatex(typed: string): string {
+	const { result, shifts } = readPlacedAnswer(typed);
+	if (shifts === null) return neutralizeStudentLatex(typed);
+	const misplaced = shifts.some((s) => s !== 0);
+	const shown = result === '' ? '' : neutralizeStudentLatex(result);
+	if (!misplaced) return shown === '' ? String.raw`\text{(rien calculé)}` : shown;
+	const note = String.raw`\text{(nombre mal placé)}`;
+	return shown === '' ? note : String.raw`${shown}\ ${note}`;
+}
+
 function blankViews(
 	instance: QuestionInstance,
 	answer: StudentAnswer | undefined,
@@ -684,9 +705,11 @@ function blankViews(
 					? parametricStudentLatex(typed)
 					: blank.answerKind === 'resolution'
 						? resolutionStudentLatex(typed)
-						: context === 'math' && blank.type !== 'graphical'
-							? neutralizeStudentLatex(typed)
-							: escapeStudentText(typed);
+						: blank.operation
+							? operationStudentLatex(typed)
+							: context === 'math' && blank.type !== 'graphical'
+								? neutralizeStudentLatex(typed)
+								: escapeStudentText(typed);
 		return [
 			{
 				index,
@@ -1030,6 +1053,7 @@ function expectedOnlyLine(view: BlankView, withAnswer: boolean): ExpectedLine {
 		possible: isOnlyPossible(view),
 		...(withAnswer && {
 			studentAnswer: view.student ?? '',
+			studentContext: view.context === 'math' && !view.graphical ? 'math' : 'text',
 			studentStatus: toExpectedStatus(view.status ?? 'empty')
 		})
 	};

@@ -34,7 +34,10 @@ export const KIND_PREFIXES: Record<string, ResourceKind> = {
 	notebook: 'python_notebook',
 	construction: 'construction',
 	question: 'question',
-	serie: 'assessment',
+	// « serie » a désigné les CONTRÔLES jusqu'au 2026-12-08 ; depuis que les
+	// séries sont au catalogue, il désigne une série, et `controle:` un contrôle.
+	serie: 'series',
+	controle: 'assessment',
 	chapitre: 'chapter',
 	doc: 'document'
 };
@@ -71,7 +74,7 @@ export function parseResourceQuery(raw: string): ParsedQuery {
 
 	const separator = text.indexOf(':');
 	if (separator > 0) {
-		const candidate = text.slice(0, separator).toLowerCase();
+		const candidate = withoutAccents(text.slice(0, separator).toLowerCase());
 		const matched = KIND_PREFIXES[candidate];
 		if (matched) {
 			kind = matched;
@@ -95,6 +98,43 @@ export function parseResourceQuery(raw: string): ParsedQuery {
 	return { kind, text, selection };
 }
 
+/** `contrôle` → `controle` : le préfixe se tape avec ou sans accent. */
+export function withoutAccents(value: string): string {
+	return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+/**
+ * Types proposés en liste après `[[`, dans l'ordre où un prof les cherche.
+ *
+ * Un type par ligne, avec LE préfixe qu'on lui écrit (un seul, même quand
+ * plusieurs mots mènent au même type : `fiche` plutôt que `exos`).
+ */
+export const TYPE_CHOICES: readonly { label: string; prefix: string }[] = [
+	{ label: 'Fiche', prefix: 'fiche' },
+	{ label: 'Exercice', prefix: 'exo' },
+	{ label: 'Série', prefix: 'serie' },
+	{ label: 'Contrôle', prefix: 'controle' },
+	{ label: 'Chapitre', prefix: 'chapitre' },
+	{ label: 'Document', prefix: 'doc' },
+	{ label: 'Exercice Python', prefix: 'python' },
+	{ label: 'Notebook Python', prefix: 'notebook' },
+	{ label: 'Construction', prefix: 'construction' },
+	{ label: 'Question', prefix: 'question' }
+];
+
+/**
+ * Types dont le nom ou le préfixe commence par `typed` (accents et casse
+ * ignorés) : `[[co` → Contrôle, Construction.
+ */
+export function matchingTypeChoices(typed: string): { label: string; prefix: string }[] {
+	const wanted = withoutAccents(typed.trim().toLowerCase());
+	return TYPE_CHOICES.filter(
+		(choice) =>
+			withoutAccents(choice.label.toLowerCase()).startsWith(wanted) ||
+			choice.prefix.startsWith(wanted)
+	);
+}
+
 /**
  * Quelques préfixes, pour l'aide affichée dans la popup.
  *
@@ -102,7 +142,7 @@ export function parseResourceQuery(raw: string): ParsedQuery {
  * qu'on ne lit pas. Ceux-ci suffisent à faire comprendre le mécanisme ; les
  * autres se découvrent en essayant, et ils sont tous ici.
  */
-const HINTED_PREFIXES = ['exos', 'exo', 'python', 'serie'] as const;
+const HINTED_PREFIXES = ['fiche', 'exo', 'controle', 'chapitre'] as const;
 
 export function prefixHint(): string {
 	return HINTED_PREFIXES.map((prefix) => `${prefix}:`).join(' ');

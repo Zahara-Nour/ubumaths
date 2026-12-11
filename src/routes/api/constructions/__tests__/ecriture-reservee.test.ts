@@ -11,9 +11,8 @@ import { GET as getList, POST } from '../+server';
 import { GET, PUT, DELETE } from '../[id]/+server';
 import { load as loadNew } from '../../../(protected)/constructions/new/+page.server';
 import { load as loadEdit } from '../../../(protected)/constructions/[id]/edit/+page.server';
-import { load as loadDetail } from '../../../(protected)/constructions/[id]/+page.server';
-import { load as loadList } from '../../../(protected)/constructions/+page.server';
-import { load as loadConversion } from '../../../(protected)/constructions/conversion/+page.server';
+import { load as loadDetail } from '../../../(public)/constructions/[id]/+page.server';
+import { load as loadList } from '../../../(public)/constructions/+page.server';
 
 // ============================================================================
 // TYPES
@@ -39,7 +38,7 @@ const READERS: Role[] = ['student', 'admin'];
  * auteur, comme en prod. `writeRefused` : la liste rendue est vide, comme après un
  * refus RLS silencieux ; `isPublic` : la construction rendue est publiée ou non.
  */
-function fakeLocals(role: Role, { writeRefused = false, isPublic = false } = {}) {
+function fakeLocals(role: Role | null, { writeRefused = false, isPublic = false } = {}) {
 	const tablesTouched: string[] = [];
 	const calls: string[] = [];
 	const inserted: unknown[] = [];
@@ -70,7 +69,17 @@ function fakeLocals(role: Role, { writeRefused = false, isPublic = false } = {})
 		}
 	});
 
+	const rpcs: string[] = [];
 	const supabase = {
+		// Fonctions de lecture publique : brouillon → aucune ligne, comme en base.
+		rpc: async (name: string, args?: { p_id?: string }) => {
+			rpcs.push(name);
+			if (name === 'get_public_constructions') return { data: [row], error: null };
+			// La ligne n'est rendue que pour SON identifiant : un loader qui passerait un autre
+			// `p_id` tomberait sur 404.
+			const found = isPublic && args?.p_id === CONSTRUCTION_ID;
+			return { data: found ? [row] : [], error: null };
+		},
 		from(table: string) {
 			if (table === 'profiles') {
 				return {
@@ -83,12 +92,17 @@ function fakeLocals(role: Role, { writeRefused = false, isPublic = false } = {})
 			return chain;
 		}
 	};
+	// `role` null : visiteur sans compte (pages ouvertes à tous).
+	const user = role ? { id: USER_ID } : null;
+	const profile = role ? { id: USER_ID, role, status: 'approved' } : null;
 	const locals = {
-		safeGetSession: async () => ({ user: { id: USER_ID }, session: {} }),
-		supabase
+		safeGetSession: async () => ({ user, session: role ? {} : null }),
+		supabase,
+		user,
+		profile
 	};
-	const parent = async () => ({ user: { id: USER_ID }, profile: { role } });
-	return { locals, parent, tablesTouched, calls, inserted };
+	const parent = async () => ({ user, profile });
+	return { locals, parent, tablesTouched, calls, inserted, rpcs };
 }
 
 function jsonRequest(body: unknown): Request {
@@ -174,6 +188,68 @@ describe('API constructions : seul le prof écrit', () => {
 		expect(status).toBe(200);
 	});
 
+	it('PUT par le prof : niveau, groupe et rang enregistrés', async () => {
+		const { locals, calls } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			PUT({
+				locals,
+				params: { id: CONSTRUCTION_ID },
+				request: jsonRequest({ grade: '6', group_label: '  Médiatrice ', rank: 120 })
+			} as never)
+		);
+		expect(status).toBe(200);
+		expect(calls).toContain('update({"grade":"6","group_label":"Médiatrice","rank":120})');
+	});
+
+	it('PUT par le prof : groupe vidé → null, niveau retiré → null', async () => {
+		const { locals, calls } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			PUT({
+				locals,
+				params: { id: CONSTRUCTION_ID },
+				request: jsonRequest({ grade: null, group_label: '', rank: null })
+			} as never)
+		);
+		expect(status).toBe(200);
+		expect(calls).toContain('update({"grade":null,"group_label":null,"rank":null})');
+	});
+
+	it.each([
+		['niveau inconnu', { grade: 'zz' }],
+		['niveau de lycée hors bibliothèque', { grade: 'T_SPE' }],
+		['rang négatif', { rank: -1 }],
+		['rang décimal', { rank: 1.5 }],
+		['groupe trop long', { group_label: 'x'.repeat(81) }]
+	])('PUT par le prof, %s → 400, table non touchée', async (_cas, body) => {
+		const { locals, tablesTouched } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			PUT({
+				locals,
+				params: { id: CONSTRUCTION_ID },
+				request: jsonRequest({ title: 'zz', ...body })
+			} as never)
+		);
+		expect(status).toBe(400);
+		expect(tablesTouched).toEqual([]);
+	});
+
+	it('POST par le prof : niveau, groupe et rang enregistrés', async () => {
+		const { locals, inserted } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			POST({
+				locals,
+				request: jsonRequest({
+					...NEW_CONSTRUCTION,
+					grade: '5',
+					group_label: 'Bissectrice',
+					rank: 7
+				})
+			} as never)
+		);
+		expect(status).toBe(201);
+		expect(inserted[0]).toMatchObject({ grade: '5', group_label: 'Bissectrice', rank: 7 });
+	});
+
 	it('DELETE par le prof sur une construction sans auteur → 200', async () => {
 		const { locals } = fakeLocals('teacher');
 		const status = await statusOf(() =>
@@ -225,11 +301,6 @@ describe('pages constructions', () => {
 		expect(await statusOf(() => loadNew({ locals } as never))).toBe(403);
 	});
 
-	it.each(READERS)('/constructions/conversion par %s → 403', async (role) => {
-		const { locals } = fakeLocals(role);
-		expect(await statusOf(() => loadConversion({ locals } as never))).toBe(403);
-	});
-
 	it('/constructions/new par le prof → ouverte', async () => {
 		const { locals } = fakeLocals('teacher');
 		expect(await statusOf(() => loadNew({ locals } as never))).toBe(200);
@@ -252,34 +323,82 @@ describe('pages constructions', () => {
 		expect(status).toBe(200);
 	});
 
-	it.each(READERS)('/constructions/[id] d’un brouillon par %s → 404', async (role) => {
-		const { locals, parent } = fakeLocals(role, { isPublic: false });
-		const status = await statusOf(() =>
-			loadDetail({ locals, parent, params: { id: CONSTRUCTION_ID } } as never)
-		);
+	// Pages ouvertes à tous (chantier constructions-publiques) : qui n'est pas le
+	// prof, visiteur compris, lit par les fonctions publiques, jamais la table.
+	const LECTEURS: (Role | null)[] = [...READERS, null];
+	const nom = (role: Role | null) => role ?? 'visiteur';
+
+	it.each(LECTEURS.map((r) => [nom(r), r]))(
+		'/constructions/[id] d’un brouillon par %s → 404, table non touchée',
+		async (_nom, role) => {
+			const { locals, tablesTouched } = fakeLocals(role, { isPublic: false });
+			const status = await statusOf(() =>
+				loadDetail({ locals, params: { id: CONSTRUCTION_ID } } as never)
+			);
+			expect(status).toBe(404);
+			expect(tablesTouched).toEqual([]);
+		}
+	);
+
+	it.each(LECTEURS.map((r) => [nom(r), r]))(
+		'/constructions/[id] d’une publiée par %s → lue par get_public_construction',
+		async (_nom, role) => {
+			const { locals, tablesTouched, rpcs } = fakeLocals(role, { isPublic: true });
+			const data = (await loadDetail({
+				locals,
+				params: { id: CONSTRUCTION_ID }
+			} as never)) as { canAuthor: boolean };
+			expect(data.canAuthor).toBe(false);
+			expect(rpcs).toEqual(['get_public_construction']);
+			expect(tablesTouched).toEqual([]);
+		}
+	);
+
+	it('/constructions/[id] d’un identifiant mal formé → 404', async () => {
+		const { locals, rpcs } = fakeLocals(null);
+		const status = await statusOf(() => loadDetail({ locals, params: { id: 'abc' } } as never));
 		expect(status).toBe(404);
+		expect(rpcs).toEqual([]);
 	});
 
 	it('/constructions/[id] par le prof : brouillon ouvert et modifiable', async () => {
-		const { locals, parent } = fakeLocals('teacher', { isPublic: false });
+		const { locals } = fakeLocals('teacher', { isPublic: false });
 		const data = (await loadDetail({
 			locals,
-			parent,
 			params: { id: CONSTRUCTION_ID }
 		} as never)) as { canAuthor: boolean };
 		expect(data.canAuthor).toBe(true);
 	});
 
-	it.each(READERS)('/constructions par %s : publiées seulement', async (role) => {
-		const { locals, parent, calls } = fakeLocals(role);
-		await loadList({ locals, parent } as never);
-		expect(calls).toContain('eq("is_public",true)');
-		expect(calls.join(' ')).not.toMatch(/author_id/);
+	it('/constructions/[id] par un prof non approuvé : lecteur comme un autre', async () => {
+		const { locals, tablesTouched } = fakeLocals('teacher', { isPublic: false });
+		Object.assign(locals.profile ?? {}, { status: 'pending' });
+		const status = await statusOf(() =>
+			loadDetail({ locals, params: { id: CONSTRUCTION_ID } } as never)
+		);
+		expect(status).toBe(404);
+		expect(tablesTouched).toEqual([]);
 	});
 
+	it.each(LECTEURS.map((r) => [nom(r), r]))(
+		'/constructions par %s : publiées seulement, par get_public_constructions',
+		async (_nom, role) => {
+			const { locals, tablesTouched, rpcs } = fakeLocals(role);
+			const data = (await loadList({ locals } as never)) as {
+				canAuthor: boolean;
+				constructions: { is_public: boolean | null }[];
+			};
+			expect(rpcs).toEqual(['get_public_constructions']);
+			expect(tablesTouched).toEqual([]);
+			expect(data.canAuthor).toBe(false);
+			expect(data.constructions.every((c) => c.is_public === true)).toBe(true);
+		}
+	);
+
 	it('/constructions par le prof : tout, brouillons compris', async () => {
-		const { locals, parent, calls } = fakeLocals('teacher');
-		await loadList({ locals, parent } as never);
+		const { locals, calls, rpcs } = fakeLocals('teacher');
+		await loadList({ locals } as never);
+		expect(rpcs).toEqual([]);
 		expect(calls.join(' ')).not.toMatch(/is_public",true|author_id/);
 	});
 });

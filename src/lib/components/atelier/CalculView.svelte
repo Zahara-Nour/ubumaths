@@ -32,6 +32,8 @@
 	import { insertProposal, proposalsFor, type Proposal } from '#lib/atelier/completion.ts';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
+	import ScatterDragView from './ScatterDragView.svelte';
+	import SampleMeansView from './SampleMeansView.svelte';
 	import { provideLawWriter } from '#lib/components/markdown/law-writer.ts';
 	import { forgetLineStates } from '#lib/components/markdown/law-handle-state.svelte.ts';
 	import { forgetLineCursors } from '#lib/components/markdown/nodes/LawCdfPair.svelte';
@@ -39,6 +41,8 @@
 	import FormulaText from './FormulaText.svelte';
 	import StepsOnDemand from './StepsOnDemand.svelte';
 	import ChiSquaredTable from './ChiSquaredTable.svelte';
+	import MosaicChart from './MosaicChart.svelte';
+	import ConfidenceIntervalsChart from './ConfidenceIntervalsChart.svelte';
 	import { definedName } from '#lib/atelier/desk.svelte.ts';
 	import {
 		readStepsVerbosity,
@@ -199,6 +203,20 @@
 
 	function toggleCdf(entry: Entry) {
 		lineCdf.set(entry.id, !cdfShownOf(entry));
+	}
+
+	/**
+	 * Le bouton « Mosaïque » d'un tableau croisé (L2f, Q-L2-7) : la mosaïque sous
+	 * le tableau, ou repliée (au départ). Non persisté, comme « Répartition ».
+	 */
+	const lineMosaic = new SvelteMap<number, boolean>();
+
+	function mosaicShownOf(entry: Entry): boolean {
+		return lineMosaic.get(entry.id) ?? false;
+	}
+
+	function toggleMosaic(entry: Entry) {
+		lineMosaic.set(entry.id, !mosaicShownOf(entry));
 	}
 
 	/**
@@ -974,6 +992,16 @@
 									<button type="button" class="choix" title={line} onclick={() => desk.write(line)}
 										>Tester l’indépendance</button
 									>
+									{#if chart.mosaic}
+										<!-- « Mosaïque » (L2f, Q-L2-7) : sous le tableau, à la demande -->
+										<button
+											type="button"
+											class="choix"
+											aria-pressed={mosaicShownOf(entry)}
+											onclick={() => toggleMosaic(entry)}
+											><span class="coche" aria-hidden="true">✓</span>Mosaïque</button
+										>
+									{/if}
 								</div>
 							{/if}
 							{#if (chart.kind === 'densite' || chart.kind === 'barres') && chart.test}
@@ -987,7 +1015,45 @@
 									>
 								</div>
 							{/if}
-							<StatChart scene={shownChart(chart, entry)} />
+							{#if chart.kind === 'intervalles'}
+								<!-- Cent intervalles (L2h, phase 0 § 6) : « Retirer » écrit la même ligne,
+								     rejouée avec une autre graine ; l'historique garde le tirage d'avant -->
+								{@const line = chart.redrawLine}
+								<div class="redaction">
+									<button
+										type="button"
+										class="choix"
+										title="Nouveau tirage : {line}"
+										onclick={() => desk.write(line)}>Retirer</button
+									>
+								</div>
+								<ConfidenceIntervalsChart scene={chart} />
+							{:else if chart.kind === 'nuage' && chart.drag}
+								<!-- Le nuage aux points qu'on déplace (L3e, Q-L3-5) : « Écrire » ajoute
+								     `.ajustement` avec les valeurs du dessin, la ligne reste -->
+								{#key chart.drag}
+									<ScatterDragView scene={chart} write={(line) => desk.write(line)} />
+								{/key}
+							{:else if chart.kind === 'histogramme' && chart.samples}
+								<!-- Théorème central limite (L3g, Q-L3-7) : courbe N(μ ; σ²/n) et curseur n,
+								     « Écrire » ajoute `.échantillons` au n du curseur, la ligne reste -->
+								{#key chart.samples}
+									<SampleMeansView
+										scene={chart}
+										samples={chart.samples}
+										write={(line) => desk.write(line)}
+									/>
+								{/key}
+							{:else}
+								<StatChart scene={shownChart(chart, entry)} />
+							{/if}
+							{#if chart.kind === 'tableau-croise' && chart.mosaic && mosaicShownOf(entry)}
+								<MosaicChart mosaic={chart.mosaic} />
+							{/if}
+							{#if chart.kind === 'densite' && chart.test?.mosaic}
+								<!-- Khi-deux d'indépendance (L2f, Q-L2-7) : la mosaïque d'office, sous le dessin -->
+								<MosaicChart mosaic={chart.test.mosaic} />
+							{/if}
 						</div>
 					{/if}
 				{/if}

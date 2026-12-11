@@ -1,0 +1,232 @@
+/**
+ * Grand Prix de Phynances — ce que montrent les écrans (PR 3)
+ * ===========================================================
+ *
+ * Fonctions pures partagées par le tableau projeté (prof) et la page du
+ * cavalier : casaques, noms des couloirs, classement, commentaires, ordre des
+ * questions difficiles. Phase 0 validée par David le 2026-12-10
+ * (docs/wip/course-chevaux-progress.md § Phase 0 de la PR 3).
+ */
+
+import {
+	MAX_SOLO_RIDERS,
+	TEAMS,
+	rankStandings,
+	type RaceFormat,
+	type RaceStanding
+} from './rules.ts';
+
+// Types
+/** Casaque d'un couloir : couleur, motif, robe du cheval */
+export interface Silk {
+	color: string;
+	/** Couleur du motif (bandes, pois…) */
+	accent: string;
+	pattern: 'plain' | 'hoops' | 'stripes' | 'dots' | 'checks' | 'sash';
+	/** Couleur de la lettre posée sur la casaque */
+	text: string;
+	coat: string;
+	dark: string;
+	mane: string;
+}
+
+/** Une classe du prof, pour le choix de la classe qui court */
+export interface LaunchClass {
+	id: string;
+	name: string;
+	studentCount: number;
+}
+
+/** Une question de la course, vue par le prof après l'arrivée */
+export interface QuestionScore {
+	position: number;
+	correctCount: number;
+	wrongCount: number;
+}
+
+// Constantes
+/** Couloirs : 6 écuries, 8 en course individuelle */
+export const SILKS: readonly Silk[] = [
+	{
+		color: '#e4472f',
+		accent: '#e4472f',
+		pattern: 'plain',
+		text: '#fff',
+		coat: '#8a4b2a',
+		dark: '#6a3519',
+		mane: '#2b1a10'
+	},
+	{
+		color: '#2f6fe4',
+		accent: '#fff',
+		pattern: 'hoops',
+		text: '#fff',
+		coat: '#b5652e',
+		dark: '#8f4c1f',
+		mane: '#5a2e12'
+	},
+	{
+		color: '#f2c230',
+		accent: '#1d1d1d',
+		pattern: 'stripes',
+		text: '#1d1d1d',
+		coat: '#9aa0a6',
+		dark: '#767c82',
+		mane: '#3b3f44'
+	},
+	{
+		color: '#8a4fd6',
+		accent: '#fff',
+		pattern: 'dots',
+		text: '#fff',
+		coat: '#2f2a28',
+		dark: '#1b1817',
+		mane: '#0e0c0b'
+	},
+	{
+		color: '#13a39a',
+		accent: '#fff',
+		pattern: 'checks',
+		text: '#fff',
+		coat: '#c9a26b',
+		dark: '#a7824f',
+		mane: '#f1e6cf'
+	},
+	{
+		color: '#e85a9b',
+		accent: '#fff',
+		pattern: 'sash',
+		text: '#fff',
+		coat: '#6b3a22',
+		dark: '#4e2915',
+		mane: '#1f120a'
+	},
+	{
+		color: '#f08a24',
+		accent: '#1d1d1d',
+		pattern: 'hoops',
+		text: '#1d1d1d',
+		coat: '#d8c3a0',
+		dark: '#b39d78',
+		mane: '#6b5640'
+	},
+	{
+		color: '#1d1d1d',
+		accent: '#f6b81c',
+		pattern: 'stripes',
+		text: '#fff',
+		coat: '#7a4a2c',
+		dark: '#5a331b',
+		mane: '#e8e0d0'
+	}
+];
+
+/** Réponses en dessous desquelles une question n'est pas classée (score sans valeur) */
+export const MIN_ANSWERS_TO_RANK = 2;
+
+/** Part de piste à partir de laquelle on annonce la dernière ligne droite */
+export const LAST_STRAIGHT = 0.8;
+
+// Functions
+export function silkOf(index: number): Silk {
+	return SILKS[((index % SILKS.length) + SILKS.length) % SILKS.length];
+}
+
+/** Lettre d'un couloir : A, B, C… (8 en individuelle) */
+export function laneLetter(index: number): string {
+	return String.fromCharCode(65 + Math.max(0, Math.min(index, MAX_SOLO_RIDERS - 1)));
+}
+
+/**
+ * Nom d'un couloir au tableau : l'écurie (« A · Sandomir ») ; en individuelle,
+ * le nom de course de son seul cavalier.
+ */
+export function laneName(
+	format: RaceFormat,
+	index: number,
+	riders: ReadonlyArray<{ teamIndex: number; raceName: string }>
+): string {
+	if (format === 'teams') return TEAMS[index]?.name ?? laneLetter(index);
+	return riders.find((r) => r.teamIndex === index)?.raceName ?? laneLetter(index);
+}
+
+/** Part de piste parcourue, entre 0 et 1 (course pas partie : 0) */
+export function progressOf(standing: RaceStanding): number {
+	if (!standing.finishLine) return 0;
+	return Math.min(1, standing.strides / standing.finishLine);
+}
+
+/**
+ * Annonce de foulées reçue : les annonces peuvent arriver dans le désordre, on
+ * garde le MAXIMUM (une écurie ne recule jamais).
+ */
+export function withStrides(
+	teams: readonly RaceStanding[],
+	teamIndex: number,
+	strides: number
+): RaceStanding[] {
+	return teams.map((t) =>
+		t.teamIndex === teamIndex ? { ...t, strides: Math.max(t.strides, strides) } : t
+	);
+}
+
+/** Classement d'arrivée : le vainqueur en tête, puis la part de piste parcourue */
+export function finalOrder(
+	standings: readonly RaceStanding[],
+	winnerTeam: number | null
+): RaceStanding[] {
+	const ranked = rankStandings(standings);
+	if (winnerTeam === null) return ranked;
+	return [
+		...ranked.filter((s) => s.teamIndex === winnerTeam),
+		...ranked.filter((s) => s.teamIndex !== winnerTeam)
+	];
+}
+
+/** Couloir en tête (au moins une foulée), ou null */
+export function leaderOf(standings: readonly RaceStanding[]): number | null {
+	const [first] = rankStandings(standings);
+	return first && first.strides > 0 ? first.teamIndex : null;
+}
+
+/** Écart du photo-finish entre le premier et le second */
+export function gapText(first: RaceStanding, second: RaceStanding | undefined): string {
+	if (!second) return 'seul en piste';
+	const gap = progressOf(first) - progressOf(second);
+	if (gap < 0.04) return "d'une encolure";
+	if (gap < 0.1) return "d'une longueur";
+	return 'de plusieurs longueurs';
+}
+
+/** « 1re », « 2e »… */
+export function placeLabel(place: number): string {
+	return place === 1 ? '1re' : `${place}e`;
+}
+
+/**
+ * Questions difficiles : de la moins réussie à la plus réussie (à égalité, le
+ * plus de réponses fausses, puis l'ordre de la course). Une question avec moins
+ * de `MIN_ANSWERS_TO_RANK` réponses n'est pas classée.
+ */
+export function hardestFirst<T extends QuestionScore>(
+	questions: readonly T[]
+): {
+	ranked: T[];
+	unranked: T[];
+} {
+	const answered = (q: T) => q.correctCount + q.wrongCount;
+	const rate = (q: T) => q.correctCount / answered(q);
+	const ranked = questions
+		.filter((q) => answered(q) >= MIN_ANSWERS_TO_RANK)
+		.sort((a, b) => rate(a) - rate(b) || b.wrongCount - a.wrongCount || a.position - b.position);
+	const unranked = questions
+		.filter((q) => answered(q) < MIN_ANSWERS_TO_RANK)
+		.sort((a, b) => a.position - b.position);
+	return { ranked, unranked };
+}
+
+/** « 4 justes sur 11 » */
+export function scoreLabel(q: QuestionScore): string {
+	const total = q.correctCount + q.wrongCount;
+	return `${q.correctCount} juste${q.correctCount > 1 ? 's' : ''} sur ${total}`;
+}

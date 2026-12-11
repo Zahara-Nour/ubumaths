@@ -264,13 +264,57 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Lot 4 (lois-post-bac, L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b)
+		'fisher',
+		{
+			french: 'fisher',
+			section: 'probabilites',
+			description: 'Loi de Fisher F(d₁ ; d₂) : courbe, E, V, σ, probabilités',
+			example: '.fisher F 3 20 P(F > 3,1)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'gamma',
+		{
+			french: 'gamma',
+			section: 'probabilites',
+			description:
+				'Loi gamma Γ(k ; λ), de forme k et d’intensité λ : courbe, E, V, σ, probabilités',
+			example: '.gamma G 2 3 P(G ⩽ 1)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'beta',
+		{
+			french: 'bêta',
+			section: 'probabilites',
+			description: 'Loi bêta Bêta(a ; b) : courbe sur [0 ; 1], E, V, σ, probabilités',
+			example: '.bêta Y 2 5 P(Y ⩽ 0,5)',
+			exampleSetup: {}
+		}
+	],
+	[
+		// L4b-H : H(N ; K ; n), n tirages sans remise parmi N individus dont K succès
+		'hypergeometric',
+		{
+			french: 'hypergéométrique',
+			section: 'probabilites',
+			description:
+				'Loi hypergéométrique H(N ; K ; n) : n tirages sans remise parmi N individus dont K succès ; tableau, bâtons, E, V, σ, probabilités',
+			example: '.hypergéométrique X 32 4 5 P(X ⩾ 1)',
+			exampleSetup: {}
+		}
+	],
+	[
 		// `.approcher X par N` (chantier lois-post-bac, L1d) : deux lois superposées
 		'approximate',
 		{
 			french: 'approcher',
 			section: 'probabilites',
 			description:
-				'Approcher une loi par une loi normale (N), de Poisson (P) ou une autre loi : valeurs approchées et écarts',
+				'Approcher une loi par une loi normale (N), de Poisson (P), binomiale (B, pour une loi hypergéométrique) ou une autre loi : valeurs approchées et écarts',
 			example: '.approcher X par N',
 			// La loi de X d'abord : le décor la retient
 			exampleSetup: { 'law:X': 'X ~ B(100 ; 0,3)' }
@@ -281,7 +325,8 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		{
 			french: 'comparer',
 			section: 'statistiques',
-			description: 'Comparer deux séries de nombres : un tableau d’indicateurs',
+			description:
+				'Comparer de 2 à 5 séries de nombres : un tableau d’indicateurs et leurs boîtes à moustaches',
 			example: '.comparer L M',
 			exampleSetup: { L: '12 ; 15 ; 9 ; 14', M: '8 ; 17 ; 11 ; 13 ; 16' }
 		}
@@ -305,6 +350,53 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 			description:
 				'Tester une hypothèse : une proportion, deux proportions, une moyenne (z ou Student), deux moyennes (Welch, apparié), khi-deux (adéquation, indépendance) ; H₁ écrite, seuil facultatif',
 			example: '.test p > 0,5 ; 58 sur 100'
+		}
+	],
+	[
+		// Servie par l'atelier (`classes-command.ts`, chantier lois-post-bac, L3b)
+		'classes',
+		{
+			french: 'classes',
+			section: 'statistiques',
+			description:
+				'Regrouper une liste de nombres en classes : tableau des effectifs et histogramme (pas, début, ou bornes)',
+			example: '.classes L pas 5',
+			exampleSetup: { L: '151 ; 158 ; 163 ; 165 ; 171 ; 174 ; 180 ; 186' }
+		}
+	],
+	[
+		// Servie par l'atelier (`center-draw.ts`, chantier lois-post-bac, L3h)
+		'center',
+		{
+			french: 'centrer',
+			section: 'statistiques',
+			description:
+				'Centrer et réduire une liste de nombres : z = (x − x̄) / σ dans une nouvelle liste (avec s pour diviser par n − 1)',
+			example: '.centrer L',
+			exampleSetup: { L: '2 ; 4 ; 4 ; 4 ; 5 ; 5 ; 7 ; 9' }
+		}
+	],
+	[
+		// Servie par l'atelier (`center-draw.ts`, chantier lois-post-bac, L3h)
+		'draw',
+		{
+			french: 'tirer',
+			section: 'statistiques',
+			description:
+				'Tirer au hasard des individus d’une liste, sans remise (ou avec remise) : un échantillon dans une nouvelle liste',
+			example: '.tirer L 3',
+			exampleSetup: { L: '12 ; 15 ; 9 ; 14 ; 11 ; 17' }
+		}
+	],
+	[
+		// Servie par l'atelier (`confidence-command.ts`, chantier lois-post-bac, L2g)
+		'confidence',
+		{
+			french: 'confiance',
+			section: 'statistiques',
+			description:
+				'Intervalle de confiance d’une proportion ou d’une moyenne (Student, ou σ connu) ; niveau 95 % par défaut',
+			example: '.confiance p ; 58 sur 100'
 		}
 	],
 	[
@@ -332,7 +424,8 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		{
 			french: 'échantillons',
 			section: 'probabilites',
-			description: 'N échantillons de taille n, et l’écart de leur moyenne à μ',
+			description:
+				'N échantillons de taille n (de L avec probabilités M, ou .échantillons X 1000 30 pour la loi retenue de X), et l’écart de leur moyenne à μ',
 			example: '.échantillons L M 50 100',
 			exampleSetup: { L: '1 ; 2 ; 3 ; 4 ; 5 ; 6', M: '1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6' }
 		}
@@ -590,6 +683,13 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'compare',
 	// `.test` (lois-post-bac, L2b) : lit H₁, des noms de listes et des données
 	'test',
+	// `.confiance` (lois-post-bac, L2g) : lit des noms de listes et des données
+	'confidence',
+	// `.classes` (lois-post-bac, L3b) : lit un nom de liste, un pas ou des bornes
+	'classes',
+	// `.centrer`, `.tirer` (lois-post-bac, L3h) : lisent un nom de liste, en créent une
+	'center',
+	'draw',
 	'binomial',
 	'geometric',
 	'uniform',
@@ -599,6 +699,10 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'poisson',
 	'student',
 	'chisquared',
+	'fisher',
+	'gamma',
+	'beta',
+	'hypergeometric',
 	'approximate'
 ]);
 

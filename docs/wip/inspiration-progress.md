@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-reglages` clos : #2936, #2984, #2988)._
+_Mis à jour le 2026-12-10 : la multivue (2) est livrée (#3846), chantier `multivue` clos._
 
-- **État** : 9 propositions passées avec David. **5 retenues** : 4 livrée (chantier `lecture-facilitee`), **5 livrée** (chantier `memes-nombres`, #2922), **3 livrée** (chantier `diaporama-reglages`, #2936, #2984, #2988) ; restent 2, 10. **3 gardées pour plus tard** (7, 8, 9), **2 mises de côté** (1, 6).
-- **Prochaine action** : la 2 (multivue, même fichier `ClassroomSeries` que la 3), puis 10 (course de chevaux, gros chantier temps réel).
-- **En attente de David** : rien sur ce chantier.
-- **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`) : il n'existe aucun PDF de série.
+- **État** : les 5 idées retenues sont livrées (4, 5, 3, 10, 2). 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
+- **Prochaine action** : aucune retenue en attente ; à David de dire s'il reprend une des idées gardées (7, 8, 9) ou s'il clôt le chantier. Multivue : `docs/archive/multivue-progress.md` (#3846, en prod depuis v0.143.0 le 2026-12-10).
+- **En attente de David** : suite du chantier (idée gardée ou clôture).
+- **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`)
 - **Worktree / branche** : aucun.
 
 ## Décisions de David (2026-11-18)
@@ -20,6 +20,19 @@ _Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-r
 - Chaque case porte une lettre A / B / C bien visible (pas de couleur seule : vidéoprojecteur, daltonisme).
 - Une question identique dans toutes les cases (carte de cours, question sans tirage) est montrée une seule fois, pleine largeur.
 - Grilles de fin (questions, corrections) en 2 ou 3 colonnes.
+
+**Phase 0 validée par David le 2026-12-10** (trois cases côte à côte ; réglage nommé « Multivue : 1 / 2 / 3 ») → chantier `multivue`, livré par #3846 (journal `docs/archive/multivue-progress.md`) :
+
+- **Réglage** « Multivue : 1 / 2 / 3 » dans le panneau de réglages (page d'attente et ⚙), **1 par défaut** (rien ne change), retenu dans le navigateur comme les autres réglages.
+- **Nominal** (exemple, 3 versions) : la diapositive montre trois cases côte à côte, **A** 3 × 7, **B** 4 × 8, **C** 6 × 9 ; grande lettre en tête de chaque case. Rangée 1 → A, rangée 2 → B… (au prof de le dire).
+- Les versions B et C : même modèle, autres nombres, tirées au lancement ; jamais identiques à A (même refus des doublons que dans une série).
+- **Limite** : carte de cours, question sans tirage, ou modèle qui ne peut pas donner des nombres différents → question montrée **une seule fois, pleine largeur, sans lettre** (= pour tout le monde).
+- Correction après chaque question : la correction est coupée de la même façon (A, B, C).
+- Minuteur, ±5 s, pause, son : inchangés (un seul minuteur pour toutes les cases).
+- **Fin** : grille des questions et grille des corrections = une ligne par question, ses versions A / B / C côte à côte.
+- « Mêmes nombres pour tous » (graine) : B et C aussi toujours les mêmes ; « Recommencer » : nouveaux tirages pour toutes les versions.
+- Changer le réglage pendant la série (⚙) : on reste sur la même question, les cases B/C apparaissent ou disparaissent.
+- Seulement la forme « En classe ».
 
 **3. Réglages du diaporama En classe**, tous en option, éteints par défaut :
 
@@ -46,6 +59,18 @@ _Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-r
 - Chiphre a déjà du multijoueur en temps réel : le démineur en match (`src/lib/stores/multiplayer.svelte.ts`, un canal Supabase par match ; `docs/systeme/jeux-et-economie.md`, `docs/systeme/realtime.md`). Base possible.
 - Les questions viendraient d'une série (mêmes questions pour tous, cf. proposition 5).
 - Qui joue avec qui : jamais au-delà de l'école (frontière sociale, CLAUDE.md) ; en classe, lancée par le prof ?
+
+**Phase 0 validée par David le 2026-12-10** (session `course-chevaux`) :
+
+- **Lancée par le prof, en classe** : piste projetée au tableau, chaque élève répond sur son appareil (code ou QR).
+- **Chacun à son rythme** dans la série ; chaque bonne réponse = une foulée.
+- **Mauvaise réponse : le cavalier trébuche**, bloqué 2 à 3 s, puis question suivante.
+- **Course par équipes** (4 à 6 chevaux) : les bonnes réponses d'un membre font avancer le cheval de son écurie.
+- **Nom de course tiré au hasard** pour chaque élève, jamais son prénom au tableau.
+- **Aucune gidouille** (comme le démineur en match).
+- ⚠️ Nom à trouver : « Course aux nombres » est déjà une forme de série. Proposé : « Grand Prix de Phynances ». Sixième forme de série = complément de l'ADR 0037, à acter.
+- Avant tout code : **maquette complète** (tous les écrans, jouable, sans réseau), demandée par David.
+- Maquette publiée le 2026-12-10 : https://claude.ai/artifact/XC24FVrjSXRivAUMYJrkCT (lancement, écuries, course, photo-finish, podium ; téléphone d'un élève jouable). Source : un seul fichier HTML, hors dépôt.
 
 ### Gardées pour plus tard, sans priorité
 

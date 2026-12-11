@@ -20,11 +20,19 @@
 // Types
 export type EvaluationEndReason = 'validated' | 'timeout';
 
-export interface EvaluationTraceColumns {
-	place: 'evaluation';
+/**
+ * Colonnes d'une trace écrite par le SERVEUR (client service : la policy élève
+ * refuse ces lieux) : contrôle, ou Grand Prix (ADR 0052, verdict du serveur).
+ */
+export interface ServerTraceColumns {
+	place: 'evaluation' | 'grand_prix';
 	response_ms?: number;
 	allotted_ms?: number;
 	end_reason?: EvaluationEndReason;
+}
+
+export interface EvaluationTraceColumns extends ServerTraceColumns {
+	place: 'evaluation';
 }
 
 // Constantes (bornes de la base, CHECK de `skill_attempts`)

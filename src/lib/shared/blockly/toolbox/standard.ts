@@ -1,5 +1,6 @@
 import type { toolboxTortue } from '../tortue/toolbox';
 import type { toolboxCalcul } from '../calcul/toolbox';
+import type { PROGRAMME_TOOLBOX, PROGRAMME_TOOLBOX_EXERCICE } from '../programme/toolbox';
 
 /**
  * Standard Blockly toolbox configuration for Chiphre.
@@ -554,4 +555,8 @@ export const STANDARD_TOOLBOX = {
  * Boîtes à outils connues : standard (prototype), tortue ou programme de calcul (ADR 0039).
  */
 export type ToolboxDefinition =
-	typeof STANDARD_TOOLBOX | ReturnType<typeof toolboxTortue> | ReturnType<typeof toolboxCalcul>;
+	| typeof STANDARD_TOOLBOX
+	| ReturnType<typeof toolboxTortue>
+	| ReturnType<typeof toolboxCalcul>
+	| typeof PROGRAMME_TOOLBOX
+	| typeof PROGRAMME_TOOLBOX_EXERCICE;

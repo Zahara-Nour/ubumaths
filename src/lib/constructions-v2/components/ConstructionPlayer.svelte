@@ -5,6 +5,7 @@
 	import type { DslRuntimeErrorDetails } from '#lib/geometry-core/dsl/errors.ts';
 	import { Figure } from '#lib/geometry-core/graph/figure.ts';
 	import { ConstructionExecutor } from '../core/executor';
+	import { scriptWantsRepere } from '../core/repere';
 	import type {
 		InstrumentType,
 		InstrumentState,
@@ -18,6 +19,7 @@
 	import PlayerControls from './PlayerControls.svelte';
 	import TimelineSlider from './TimelineSlider.svelte';
 	import SpeedControl from './SpeedControl.svelte';
+	import { fitCanvas } from '../core/fit-canvas';
 
 	interface RuntimeErrorInfo {
 		message: string;
@@ -34,6 +36,7 @@
 		autoPlay?: boolean;
 		/** Seek to end on load (show final figure without animation). */
 		seekToEnd?: boolean;
+		/** Grille et axes toujours affichés (éditeur). Sinon, seulement si le script écrit `@repere`. */
 		showGrid?: boolean;
 		showControls?: boolean;
 		class?: string;
@@ -136,6 +139,13 @@
 			? `⚠ Arrêt : ${reason}`
 			: `⚠ Arrêt à la ligne ${runtimeError.line} : ${reason}`;
 	});
+
+	// Grille, axes et projections d'un point libre : demandés par le lecteur ou par `@repere`
+	let gridShown = $derived(showGrid || scriptWantsRepere(script));
+
+	// Largeur disponible pour la toile, mesurée : la toile s'y ajuste (`fitCanvas`)
+	let availableWidth = $state(0);
+	let fit = $derived(fitCanvas(availableWidth, width, height));
 
 	// Parse script — $derived for pure computation
 	let parseResult = $derived.by(() => {
@@ -354,7 +364,7 @@
 		<!-- Parse errors are fatal: the script is unparsable, we cannot show anything. -->
 		<div
 			class="flex items-center justify-center rounded-md border border-destructive/30 bg-destructive/5 text-sm text-destructive/70"
-			style="width: {width}px; height: {height}px"
+			style="width: {width}px; max-width: 100%; height: {height}px"
 		>
 			<div class="px-4 text-center">
 				<p class="font-medium">Script non parsable</p>
@@ -366,17 +376,23 @@
 			<h3 class="mb-2 text-sm font-medium">{title}</h3>
 		{/if}
 
-		<div class="relative">
-			<ConstructionCanvas
-				figure={currentFigure}
-				instrumentStates={currentInstrumentStates}
-				{animation}
-				{figureVersion}
-				{width}
-				{height}
-				{showGrid}
-				interactive={interactive && !tl.isPlaying}
-			/>
+		<!-- Avant la mesure (et sous jsdom, qui mesure 0), la toile a sa taille
+		     pleine ; un autre ratio la remonte, car GeometryCanvas ne lit son
+		     échelle qu'au montage. -->
+		<div class="relative w-full" bind:clientWidth={availableWidth}>
+			{#key fit.ratio}
+				<ConstructionCanvas
+					figure={currentFigure}
+					instrumentStates={currentInstrumentStates}
+					{animation}
+					{figureVersion}
+					width={fit.width}
+					height={fit.height}
+					initialPixelsPerUnit={fit.pixelsPerUnit}
+					showGrid={gridShown}
+					interactive={interactive && !tl.isPlaying}
+				/>
+			{/key}
 
 			{#if runtimeError}
 				<!-- Subtle in-canvas badge: signals the figure is partial without hiding it. -->

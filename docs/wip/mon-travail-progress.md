@@ -1,0 +1,137 @@
+# Chantier « mon-travail » : le travail donné aux élèves
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-11, après la remise à plat des fiches (aucune PR depuis #3848)._
+
+- **État** : PR 1 (#3847) en prod (0.143.0). Phase 0 de la PR 2 **remplacée** par une remise à plat des fiches avec David (§ 5, « Remise à plat ») : séparer « ouvrir » (distribution) et « mettre dans Mon travail » (travail à faire) ; flux 1 ; lien d'une fiche citée → **distribution** (option A) ; groupes validés.
+- **Prochaine action** : **attendre le chantier `groupes-eleves`** (`docs/wip/groupes-eleves-progress.md`), préalable à la PR 2. Puis : réécrire l'ADR 0053 (Q1 « publier = ranger » remplacé, flux 1, lien → distribution), puis phase 0 de la PR 2 refaite sur ces bases, puis les autres types de contenu un par un.
+- **En attente de David** : rien (5 points sur les groupes validés le 2026-12-11).
+- **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; type de fiche ≠ forme (PDF) ; mode corrigé `after_due` déclaré mais non traité ; lien élève `[[assessment:…]]` probablement cassé (non testé).
+- **Worktree / branche** : aucun.
+- **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
+
+## 1. Origine
+
+Ouvert le 2026-12-10 à la demande de David, pendant la phase 0 de `blockly-suites` (c) : « publier un exercice Blocs dans un chapitre le donne à la classe » soulevait la question de ce que veut dire « donner » et de ce que l'élève retrouve dans « Mon travail ».
+
+Ce que veut David, à la place de l'élève (2026-12-10) :
+
+> Je veux réfléchir le moins possible pour savoir quels sont les prochains devoirs à faire, les prochaines évaluations, les prochains travaux à rendre. Je peux aller chercher dans le cahier de texte, mais tout est dispersé. Le plus simple est que je retrouve tout dans « Mon travail ». J'y retrouve toutes mes échéances, mais en plus cette section pourrait m'aider à m'organiser chaque jour en me disant ce qu'il faut faire aujourd'hui, même si je n'ai pas maths le lendemain (s'avancer dans le travail, s'entraîner aux automatismes, commencer la prochaine évaluation à partir de son programme…).
+
+## 2. État des lieux (vérifié dans le code le 2026-12-10)
+
+- **« Mon travail »** (`/dashboard/student/work`, `getStudentWorkInbox` de `src/lib/server/student-inbox.ts`) n'est rempli que par la **distribution** (affectations), en cinq sources : contrôles (`assessment`), exercices (`exercise`), fiches (`worksheet`), exercices Python (`python`), exercices Blocs (`blockly`). Chaque carte : échéance, à faire / fait, en retard ; « fait » de la semaine écoulée gardé. L'accueil de l'élève montre les plus urgents (`InboxWidget`).
+- **Travaux à faire du cahier de texte** (`journal_entry_homework`) : texte libre (ubumark) rattaché à une séance, avec une échéance (prochain cours par défaut, `resolveHomeworkItems`). Il peut citer une ressource (`[[exercice:…]]`…), qui sert à la couverture du programme. **Il ne crée aucune affectation et n'apparaît pas dans « Mon travail ».** Aucun lien entre un travail à faire et une affectation.
+- **Publier dans un chapitre** (`setContentPublication`, `src/lib/server/chapters-publication.ts`) : la **fiche** est aussi **distribuée** (affectation à la classe, sans échéance ; ADR 0005) et arrive dans « Mon travail » ; dépublier garde l'affectation. Les **séries**, **exercices**, **documents** et **objectifs** publiés sont seulement disponibles dans le chapitre.
+- **Donner hors chapitre** : « Donner » des exercices Blocs, distribution des fiches, contrôles assignés (`deadline`), exercices affectés, chacun avec sa page.
+- `/dashboard/student/devoirs` : devoirs partagés de Google Classroom, **coupés** (`GOOGLE_CLASSROOM_ENABLED`).
+- **Réflexion voisine** : `docs/wip/outils-organisation-idees.md` (2026-11-20, non validée), piste 1 « Ma semaine » (devoirs, contrôles à venir, cartes de révision dues), piste 2 « Préparer mon contrôle ».
+
+**Complété le 2026-12-10 :**
+
+- **Travaux à faire, côté élève** : seulement sur la page cahier de texte (`/dashboard/student/cahier-texte`, `getUpcomingHomework` de `src/lib/server/journal.ts`), liste « à venir » sur 14 jours et pastille de la plus proche échéance sur la séance. **Rien sur l'accueil, rien dans « Mon travail ».** Pas de « fait / pas fait ».
+- **« Mon travail » a en fait sept sources**, pas cinq : s'ajoutent les carnets Python (`python_notebook`) et les fichiers Python (`python_file`). Échéance par source : contrôle `deadline` ; exercice `optional_deadline` ; fiche `closes_at` ; Python, Blocs et fichier Python `due_date` ; carnet Python aucune. « Fait » pour cinq sources ; carnet et fichier Python toujours « à faire ».
+- **Rangement** : en retard (gardé 30 jours), cette semaine (7 jours), plus tard, sans échéance, fait cette semaine. L'accueil (`InboxWidget`, `maxItems=5`) lit la même boîte que `/dashboard/student/work`.
+- **Côté prof** : aucune vue d'ensemble de ce qui est demandé à une classe (ni « charge de la semaine », ni ce que voit l'élève dans « Mon travail ») ; chaque affectation se suit depuis sa propre page, les travaux à faire depuis la séance du cahier de texte.
+
+## 3. Questions pour David (posées le 2026-12-10, sans réponse)
+
+- **Q1. Publier un contenu dans un chapitre, ça veut dire quoi ?** Le rendre disponible dans l'espace de l'élève ? En faire un travail à faire ? Ou deux gestes séparés ?
+- **Q2. Qui remplit « Mon travail » ?** Le cahier de texte, c'est acquis. Garde-t-on aussi une distribution hors du cahier de texte ? Si oui, a-t-elle sa propre existence, ou crée-t-elle un travail à faire dans le cahier ?
+- **Q3. Un travail à faire peut-il pointer vers une ressource suivie ?** Exemple : « Pour jeudi : fiche 3 » donnerait « fait / pas fait » et des résultats, pas seulement un lien.
+- **Q4. « Mon travail » dit-il aussi quoi faire aujourd'hui ?** S'avancer, automatismes, préparer le prochain contrôle d'après son programme (rejoint « Ma semaine » et « Préparer mon contrôle »).
+
+## 4. Réponses de David
+
+- **Q1 → A (2026-12-10)** : publier dans un chapitre = **ranger**, rien de plus. Faire faire un contenu est un **second geste** (par exemple « Pour jeudi : fiche 3 » dans le cahier de texte). Conséquence à porter dans l'ADR : la fiche publiée cessera d'être distribuée d'office (ADR 0005 à amender) ; un exercice Blocs publié est seulement rangé dans le chapitre.
+- **Q2 (2026-12-10)** : le travail donné à **toute la classe** passe **uniquement par le cahier de texte**. « Donner » reste pour un travail donné à **des élèves particuliers** ; il n'apparaît pas dans le cahier de texte (il ne concerne pas tout le monde). **Pour chaque élève, la référence est « Mon travail »**, qui réunit les deux. Reste ouvert (à poser plus tard) : le « Donner » à toute la classe d'aujourd'hui disparaît-il, ou devient-il un raccourci qui écrit dans le cahier ? Que deviennent les affectations de classe existantes ?
+- **Q3 reformulée (2026-12-10)**, Q2 ayant acquis qu'une ligne du cahier qui cite une ressource suivie la met dans « Mon travail » avec fait / pas fait : que devient une ligne **en texte libre** (« Exercices 12 et 13 p. 45 du manuel ») ?
+- **Q3 → A (2026-12-10)** : une ligne en texte libre apparaît dans « Mon travail », rangée comme les autres ; **l'élève coche lui-même « fait »** (coche non vérifiée : elle sert à s'organiser, pas à noter). Détails pour après l'ADR : durée de garde d'une ligne non cochée en retard (plus courte que 30 jours ?) ; le prof voit-il qui a coché ?
+- **Q4 → A (2026-12-10)** : ce chantier se limite aux **échéances** (Q1–Q3). « Aujourd'hui » (quoi faire ce jour : dû au prochain cours, cartes de révision, automatisme, préparer le contrôle) est un **chantier suivant**, bâti sur ce socle ; l'ADR dit seulement que « Mon travail » l'accueillera.
+- **Q5 → A (2026-12-10)** : depuis la page d'un contenu, le « Donner » à toute la classe devient **« Ajouter au cahier de texte »** (classe + échéance, la ligne s'écrit seule) ; « Donner » ne sert plus qu'à choisir des élèves.
+- **Q5 bis posée (2026-12-10)** : à quelle séance le raccourci rattache-t-il la ligne ? Fait vérifié : l'élève ne voit les travaux à faire que des séances **publiées** (`getUpcomingHomework`, `entry.is_published`).
+- **Q5 bis (2026-12-10)** : le raccourci rattache la ligne à la **séance du jour** (modifiable ; pas cours ce jour → dernière séance passée ; séance absente → créée). **Publication → C** : les **travaux à faire sont visibles même si la séance ne l'est pas** (dans « Mon travail » comme dans le cahier de texte) ; seul le contenu de la séance attend la publication. Conséquence : la ligne écrite par le raccourci est une **vraie ligne de la séance** ; en remplissant la séance, le prof la trouve déjà écrite, la modifie (échéance, texte) ou l'efface comme les autres, et « Mon travail » suit.
+- **Q6 → A (2026-12-10)** : les travaux déjà donnés à toute une classe **restent en place** et s'éteignent à leur échéance ; les fiches données d'office par la publication **quittent « Mon travail »** et restent dans leur chapitre. Pas de conversion en lignes du cahier.
+- **À dire dans l'ADR** : Q5 bis C modifie l'« exception voulue, le cahier de texte » d'ADR 0005 (2026-11-24) pour les seuls travaux à faire ; Q1 remplace « Publier une fiche la distribue » et « deux gardes » d'ADR 0005. Le masque des sujets d'évaluation cachés (`server/journal-assessments.ts`) continue de s'appliquer aux travaux visibles.
+- **Q7 → A (2026-12-10, « je te suis » sur la recommandation A)** : la ligne **donne l'accès** au contenu cité à tous les élèves de la classe (arrivés après compris), même non publié ni donné ; ligne effacée → le contenu quitte « Mon travail », l'élève garde son travail et ses résultats ; ni autre classe ni lien de consultation.
+- **ADR 0053 écrit le 2026-12-10** à partir de Q1–Q7.
+
+## 5. Mise en œuvre
+
+**Découpage validé par David le 2026-12-10**, dans cet ordre :
+
+1. Les travaux à faire du cahier arrivent dans « Mon travail », visibles même si la séance n'est pas publiée ; ligne en texte libre cochée par l'élève (migration : la coche).
+2. Une ligne qui cite un contenu donne l'accès et suit le « fait » (RLS, intégration, `security-auditor`).
+3. Raccourci « Ajouter au cahier de texte » sur les pages des contenus ; « Donner » réservé aux élèves choisis.
+4. Publier ne donne plus : les fiches distribuées d'office quittent « Mon travail ».
+
+**Détails de l'ADR 0053 tranchés le 2026-12-10** (recommandations validées par David) :
+
+- Ligne **sans échéance** non cochée : quitte « Mon travail » **14 jours après sa séance** (A ; B impossible sans emploi du temps, C déborderait). `NO_DEADLINE_KEEP_DAYS`, mention « provisoire » retirée (#3848).
+
+- Le prof voit **le nombre** d'élèves qui ont coché une ligne en texte libre (« 18 / 27 »), **pas les noms**, pour commencer.
+- Une ligne en texte libre non cochée reste « en retard » **7 jours** (30 pour les affectations).
+
+**PR 1, questions tranchées le 2026-12-10** :
+
+- **Séances futures → A** : un travail à faire n'apparaît qu'**à partir de la date de sa séance**, publiée ou non. Raison retenue : une séance préparée d'avance est un **brouillon** qui peut changer. Ce n'est pas « révéler un contrôle » : le masque des sujets d'évaluation (`20261209000829`) les cache déjà quelle que soit la date. Corriger le commentaire de la policy `20260910110000` en ce sens.
+- **Accès validés par David** : les élèves d'une classe (membres actifs) lisent les travaux à faire des séances **non publiées** de leur classe, **du jour ou passées**, pas le contenu de ces séances ; chaque élève lit et écrit **sa seule** coche ; le prof lit le **nombre** de coches d'une ligne, sans les noms ; personne d'autre (ni autre classe, ni lien de consultation, ni camarade).
+
+### PR 1 — comportements validés par David (2026-12-10)
+
+Nominal :
+
+1. Une ligne du cahier de texte apparaît dans « Mon travail » (et dans les 5 premiers de l'accueil) dès la date de sa séance, publiée ou non, rangée par son échéance : en retard, cette semaine, plus tard ; sans échéance (classe sans emploi du temps) → « Sans échéance ».
+2. La carte montre le texte de la ligne (formules comprises, sans pastilles de programme, sujets cachés masqués), la classe, « Cahier de texte » comme origine, et une case « Fait ».
+3. L'élève coche « Fait » : la carte passe dans « Fait cette semaine » et y reste 7 jours. Il peut décocher : elle revient à sa place.
+4. Le prof voit, à côté de chaque ligne de la séance, « 18 / 27 » (élèves actifs de la classe qui ont coché), sans noms.
+5. La page Cahier de texte de l'élève montre aussi, dans son encadré « Travail à faire », les travaux des séances non publiées du jour ou passées ; ceux-là s'affichent **sans lien** (la séance n'est pas lisible). « Mon travail » = la page `/dashboard/student/work` ET l'encadré de l'accueil (même liste, 5 premiers).
+6. Dans la PR 1, **toute** ligne se coche, même celle qui cite un contenu ; la PR 2 décidera du « fait » suivi des lignes qui citent (et des lignes mixtes, texte + contenu).
+
+Limites :
+
+7. Séance future : rien n'apparaît avant sa date, ni dans « Mon travail » ni dans le cahier de l'élève.
+8. Ligne non cochée dont l'échéance est passée : « en retard » pendant 7 jours, puis elle disparaît.
+9. Élève arrivé dans la classe après l'échéance d'une ligne : il ne la voit pas (pas de « en retard » pour un travail donné avant son arrivée).
+10. Élève sorti de la classe (archivé) : les lignes de cette classe quittent son « Mon travail », comme les affectations aujourd'hui.
+11. Le prof modifie le texte ou l'échéance d'une ligne : la carte suit, la coche reste. Il efface la ligne : la carte et les coches disparaissent ; le compte du prof aussi.
+12. Ligne réduite à des pastilles de programme (rien à faire pour l'élève) : n'apparaît pas.
+13. Le lien de consultation (sans compte) ne change pas : séances publiées seulement.
+
+Erreurs :
+
+14. Échec de l'enregistrement de la coche : message « La coche n'a pas été enregistrée », la case revient à son état.
+15. Coche d'une ligne qui n'est pas d'une de ses classes (requête forgée) : refusée, rien n'est écrit.
+
+### PR 1 — plan technique (2026-12-10, choix de Claude dans le cadre validé)
+
+- ⚠️ **Piège trouvé** : `set_journal_entry_homework` efface puis recrée toutes les lignes à chaque enregistrement de la séance, donc **les identifiants changent et les coches seraient perdues** (contraire au comportement 11). → la fonction garde les identifiants : chaque ligne envoyée porte son `id` s'il existe ; mise à jour des lignes connues de la séance, insertion des neuves, suppression des absentes. L'éditeur du prof garde l'`id` de chaque ligne.
+- Table `journal_homework_completions` (ligne, élève, date de la coche), clé (ligne, élève). Élève : lit, pose, retire **sa** coche, sur une ligne lisible de sa classe active. Prof : aucune lecture directe.
+- Policy « Students read homework of visible entries » : retirer `e.is_published`, garder la date et l'appartenance ; commentaire corrigé (raison : brouillon, pas le contrôle).
+- Les séances non publiées restent illisibles à l'élève (`class_journal_entries`) : un `!inner` sur elles ferait disparaître les lignes en silence. → fonction `SECURITY DEFINER` gardée par `auth.uid()` qui rend les travaux visibles de l'élève appelant (classes actives, séance ≤ aujourd'hui, échéance ≥ date d'arrivée), avec classe, date de séance, séance publiée ou non, coche.
+- Compte du prof : fonction `SECURITY DEFINER` gardée par `is_teacher_or_admin()`, rend par ligne d'une séance le nombre de coches et le nombre d'élèves actifs.
+- « Mon travail » : nouvelle source `homework` ; en retard 7 jours ; fait 7 jours ; texte via `homeworkForReader` + masque des sujets cachés.
+- Coche : point d'API avec Zod (UUID), `.select()` vérifié (RLS silencieuse).
+
+### PR 1 — fait (2026-12-10)
+
+- Migration `20261210150845_mon_travail_coches_cahier.sql` : table `journal_homework_completions` ; `set_journal_entry_homework` garde les id ; `get_my_journal_homework` (DEFINER, seul chemin vers les travaux des séances non publiées, sujets cachés retirés en SQL) ; `student_can_check_journal_homework` ; `get_journal_homework_completion_counts` (prof, nombres seuls ; dénominateur = élèves actifs arrivés au plus tard à l'échéance). **Lecture directe de `journal_entry_homework` inchangée** (séances publiées) : choix de sécurité pour ne pas exposer le texte brut des brouillons.
+- Choix pris dans le code : échéance comptée jusqu'à la fin du jour (UTC, comme le reste du cahier : entre 0 h et 1 h/2 h à Paris, une ligne de la veille n'est pas encore « en retard ») ; élève arrivé après la séance ne voit pas une ligne sans échéance de cette séance ; la carte de « Mon travail » n'est pas un lien ; l'accueil montre aussi les lignes sans échéance du cahier (après les urgentes).
+- Défaut ancien signalé par l'audit, non corrigé : un libellé de référence contenant `]` échappe au masque des sujets cachés (`strip_worksheet_references`, `20261209000829`).
+
+### PR 2 — phase 0 (posée le 2026-12-10, sans réponse)
+
+**Faits vérifiés** : en prod, 2 travaux à faire en tout, chacun = une fiche citée seule. Aujourd'hui une fiche s'ouvre pour l'élève seulement par une distribution (`student_has_worksheet_access`) ; le chapitre n'y suffit pas ; seul le sujet d'évaluation passé s'ouvre par la citation (`get_assessment_worksheet_for_student`, séance publiée). « Fait » d'une fiche = tous ses exercices positionnés (`student_exercise_mastery`, sans lien avec la distribution). Les autres types : exercice (`exercise_completions`), Python (soumission), contrôle (tentative liée à une affectation, impossible sans), série (lancement ouvert à tous, aucun « fait »), carnet, construction, chapitre, document (pas de « fait »). Lien élève `[[assessment:…]]` probablement cassé (le registre envoie l'id de l'évaluation, la page attend une assignation ; non testé).
+
+**Questions** (détail dans le message à David) : Q8 types couverts (reco : fiches et exercices de fiche seulement) ; Q9 « fait » d'une fiche citée (reco : exercices désignés positionnés) ; Q10 ligne mixte (reco : automatique si la ligne ne fait que citer, sinon case + avancement) ; Q11 corrigé ouvert par la ligne (reco : non) ; Q12 fiche à la fois citée et distribuée (reco : une seule carte, celle du cahier).
+
+**Remise à plat des fiches (2026-12-10/11, avec David)** — remplace la phase 0 ci-dessus (Q8–Q12 abandonnées) :
+
+- Vocabulaire rappelé : **type** (de la fiche) ≠ **forme** (contenu du PDF, choisie à la demande) ; **version** et **déclinaison** fixées par la distribution.
+- **Décision de David : séparer « ouvrir » et « mettre dans Mon travail ».** Publier dans un chapitre crée une distribution qui **ouvre** la fiche, **sans** la mettre dans « Mon travail ». Un travail à faire qui cite la fiche la met dans « Mon travail » avec son échéance. « Donner » à des élèves choisis fait les deux. ⚠️ Revient sur ADR 0053 Q1 (« publier = ranger ») : ADR à réécrire.
+- **Décision de David : flux 1.** La citation ne crée jamais de distribution ; l'éditeur signale les élèves sans accès et propose « l'ouvrir à la classe » (un clic). Même chose pour « Ajouter au cahier de texte ».
+- Échéance d'une fiche : ne ferme pas l'accès, n'ouvre pas le corrigé (mode `after_due` déclaré mais non traité par `correction-release.ts`) ; sert au rangement de « Mon travail ».
+- **Demande de David : une seule distribution pour une fiche différenciée** (groupes avec réglages différents). Vérifié : impossible aujourd'hui, une distribution = une version + une déclinaison ; « groupes d'élèves » = autre chantier (D3 de `versions-fiches`, 2026-12-03). Question en cours : lien vers la distribution ou vers la fiche.
+- **Décision de David (2026-12-11) : option A, le lien d'une fiche citée pointe vers la DISTRIBUTION** (pas vers la fiche). Groupes : David veut des **groupes de référence** (non figés) **modulés par distribution** ; plus tard, groupes créés automatiquement d'après les résultats (séries, contrôles). Recommandation de Claude posée, sans réponse.
+- **Groupes validés par David (2026-12-11)** : (1) groupes de référence rattachés à une classe, modifiables, remplis plus tard aussi automatiquement ; (2) une distribution se règle groupe par groupe (déclinaison, guidage), « reste de la classe » = défaut, élève déplaçable dans cette distribution seulement ; (3) la distribution recopie les groupes à sa création ; (4) un élève = un groupe par distribution, arrivant = reste de la classe, nom de groupe jamais visible des élèves ; (5) chantier à part `groupes-eleves`, avant la PR 2.

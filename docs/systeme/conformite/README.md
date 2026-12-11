@@ -3,6 +3,7 @@ couvre:
   - 'src/routes/api/account/**'
   - 'src/routes/api/consent/**'
   - 'src/routes/(public)/legal/**'
+verifie: 2026-12-08
 ---
 
 # Conformité au droit — UbuMaths
@@ -13,23 +14,28 @@ Il rassemble la documentation existante **et** confronte l'audit RGPD historique
 > ⚠️ **Statut de ce dossier** : l'audit RGPD de référence (`rgpd.md`) date du **2026-01-16** (v1.12,
 > « CONFORME 9/10 »). L'implémentation est **toujours en place**, mais **~5 mois de commits** l'ont
 > fait dériver. Ce README est la **source de vérité courante** ; les autres fichiers sont datés.
+>
+> Revérifiée en entier le 2026-12-08 (`verifie:`) contre le code et les migrations (pg_cron, triggers
+> et policies lus en prod, en lecture seule).
 
 ---
 
 ## Index du dossier
 
-| Fichier                      | Contenu                                          | Date / état             |
-| ---------------------------- | ------------------------------------------------ | ----------------------- |
-| `README.md` (ce fichier)     | Index + **rapport de confrontation** code actuel | **2026-06-15 — à jour** |
-| `registre-traitements.md`    | Registre des traitements (Art. 30)               | 2026-06-15 (neuf)       |
-| `aipd-dpia.md`               | Analyse d'impact (Art. 35)                       | 2026-06-15 (brouillon)  |
-| `rgpd.md`                    | Audit RGPD maître (historique)                   | 2026-01-16 — **daté**   |
-| `registre-sous-traitants.md` | Sous-traitants & DPA (Art. 28)                   | 2026-01-16 — **daté**   |
-| `consentement-parental.md`   | Doc d'implémentation consentement (Art. 8)       | 2026-01-16 — **daté**   |
-| `audit-trail.md`             | Schéma de l'audit trail                          | 2026-01-16 — **daté**   |
-| `violation-de-donnees.md`    | Procédure de violation de données (Art. 33-34)   | 2026-11-03 (brouillon)  |
+| Fichier                      | Contenu                                          | Date / état                 |
+| ---------------------------- | ------------------------------------------------ | --------------------------- |
+| `README.md` (ce fichier)     | Index + **rapport de confrontation** code actuel | **2026-06-15 — à jour**     |
+| `registre-traitements.md`    | Registre des traitements (Art. 30)               | 2026-06-15 (neuf)           |
+| `aipd-dpia.md`               | Analyse d'impact (Art. 35)                       | 2026-11-03 (brouillon v0.5) |
+| `rgpd.md`                    | Audit RGPD maître (historique)                   | 2026-01-16 — **daté**       |
+| `registre-sous-traitants.md` | Sous-traitants & DPA (Art. 28)                   | 2026-01-16 — **daté**       |
+| `consentement-parental.md`   | Doc d'implémentation consentement (Art. 8)       | 2026-01-16 — **daté**       |
+| `audit-trail.md`             | Schéma de l'audit trail                          | 2026-01-16 — **daté**       |
+| `violation-de-donnees.md`    | Procédure de violation de données (Art. 33-34)   | 2026-11-03 (brouillon)      |
 
 **Pages publiques liées** : `src/routes/(public)/legal/{mentions-legales,confidentialite,cgu}/+page.svelte`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -41,10 +47,13 @@ supprimé) — **tout est encore dans le code**. Trois évolutions majeures depu
 
 1. ✅ **Hébergement migré US → UE (eu-west-3, Paris)** le 2026-06-15 → fin du transfert hors UE pour la BDD.
 2. ✅ **Lacune « error logs PII » fermée** : `sanitizeErrorData()` masque secrets/emails avant insertion.
-3. ⚠️ **Deux régressions de rétention/export** sur les données pédagogiques (voir §Écarts).
+3. ✅ **Deux régressions de rétention/export** sur les données pédagogiques, refermées (§ 1 et § 3).
 
-**Verdict** : conformité globale **maintenue**, mais **2 trous réels à corriger** (le n°1 est refermé par C11, voir plus bas) + registre des
-sous-traitants **incomplet** (IA tierce non listée) + des **docts datés** à rafraîchir.
+**Verdict** : conformité globale **maintenue** ; les deux trous de rétention et d'export sont
+refermés ; le registre des sous-traitants liste désormais Groq et HuggingFace (CCT / zero-retention
+de Groq encore ouverts) ; des **docs datées** restent à rafraîchir.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -66,13 +75,12 @@ sous-traitants **incomplet** (IA tierce non listée) + des **docts datés** à r
 | skill_attempts : réponse et verdict par case | —                     | **avant le 1er août de l'année scolaire en cours** | ajouté (L6, 2026-11-11, `purge_trace_answers`)                                           |
 | private_lesson_invitations                   | —                     | **30 j après la fin** (utilisée, annulée, expirée) | ajouté (2026-11-25, cron `invitations-cours-particulier`) ; écrit dans la politique v1.5 |
 
-> 🔴 **Trou n°1 — rétention pédagogique non appliquée.** Le cron ne nettoie **plus aucune donnée
-> pédagogique**. Les tables ont été renommées (`exercise_completions`, `student_exercise_mastery`
-> d'après les triggers d'audit) mais **ne sont pas réintégrées au cron**. Or la
-> [politique de confidentialité §7](<../../../src/routes/(public)/legal/confidentialite>) **promet
-> « 5 ans »**. → décider : réimplémenter le cleanup sur les nouvelles tables, ou ajuster la promesse.
+> **Trou n°1 (historique) — rétention pédagogique non appliquée** : après le retrait des tables
+> mortes, le cron ne purgeait plus aucune donnée pédagogique, alors que la
+> [politique de confidentialité §7](<../../../src/routes/(public)/legal/confidentialite>) promet
+> « 5 ans sans activité ».
 >
-> ✅ **Refermé le 2026-10-11 par C11** (vérifié le 2026-12-05, écart T35) : `run_retention_c11()`,
+> ✅ **Refermé le 2026-10-11 par C11** : `run_retention_c11()`,
 > appelée en tête de `run_cleanup_expired_data()`, supprime chaque dimanche les comptes élèves sans
 > activité depuis 5 ans (connexion, session rafraîchie ou présence ; comptes de test exclus) par
 > `delete_user_account` puis `auth.users` : `exercise_completions` et `exercise_assignments` effacées
@@ -80,6 +88,8 @@ sous-traitants **incomplet** (IA tierce non listée) + des **docts datés** à r
 > cascade. Prod (lecture seule, 2026-12-05) : cron `rgpd-retention-cleanup` actif, dernier passage
 > réussi, 0 compte concerné (plus ancien profil élève : 2025-10-11). Détail : [rgpd.md](rgpd.md).
 > Test : `tests/integration/conservation-c11.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### 2. Droit à l'effacement (Art. 17)
 
@@ -97,6 +107,8 @@ sous-traitants **incomplet** (IA tierce non listée) + des **docts datés** à r
 > Fichiers du storage : retirés par la route, et repris chaque dimanche par
 > `/api/cron/deleted-account-files` tant que `account_deletion_audit.storage_removed_at` est nul
 > (purge C11 comprise, 2026-10-13).
+
+_Vérifié le 2026-12-08._
 
 ### 3. Portabilité (Art. 20)
 
@@ -126,7 +138,8 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 >
 > ➕ **2026-10-18.** La section **`gaming`** exporte aussi la mémoire des Mathoux
 > (`student_mathoux`, meilleur stade et étoiles par notion) et le Palotin de l'élève
-> (`student_buddies`, décision de David) ; une lecture en échec rend 500, jamais un export
+> (`student_buddies`, décision de David ; Palotin tiré ou choisi et bandeau fermé, `chosen_at` et
+> `choice_reminder_dismissed_at`, depuis le 2026-12-08) ; une lecture en échec rend 500, jamais un export
 > incomplet. `format_version` inchangé (`1.4`). Tableau des catégories : [rgpd.md § 7.3](rgpd.md).
 >
 > ➕ **2026-11-11.** `gaming.avatars` exporte la collection de la boutique d'avatars
@@ -160,6 +173,8 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > ➕ **2026-10-26.** Puis les lunettes et les chapeaux : portés (`student_mathoux.glasses`,
 > `.hat`) et achetés (mêmes `mathou_decorations`).
 
+_Vérifié le 2026-12-08._
+
 ### 4. Consentement parental (Art. 8)
 
 | Élément                                 | Doc janv.              | **Code actuel**              | Drift                       |
@@ -167,7 +182,7 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 | Grades déclencheurs                     | 6,5,4,3,2 + défaut sûr | **tout sauf 1re/Tle** (base) | ⚠️ corrigé le 2026-10-10    |
 | **Période de grâce**                    | 30 jours               | **30 jours glissants**       | ✓ (date fixe retirée)       |
 | Service email                           | Gmail                  | **Brevo** (`email/brevo.ts`) | modifié                     |
-| Endpoints protégés                      | ~12                    | **21** (`requireConsent`)    | étendu (+jeux, marketplace) |
+| Endpoints protégés                      | ~12                    | **22** (`requireConsent`)    | étendu (+jeux, marketplace) |
 | Tables / fonctions / mode lecture seule | présents               | présents                     | ✓                           |
 
 > **Règle (A3, décision de David du 2026-10-10)** : la **base fait foi** —
@@ -185,6 +200,8 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > `consent_rule_pending` (migrations `20261001210000`, `20261015090100`). L'ancienne date fixe du
 > 2026-06-30 n'existe plus. Sans consentement validé à l'échéance, l'élève passe en **lecture seule**.
 
+_Vérifié le 2026-12-08._
+
 ### 5. Audit trail (Art. 5.2)
 
 | Élément                   | Doc janv.                                    | **Code actuel**                                                   | Drift     |
@@ -194,24 +211,28 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 | Rétention                 | `cleanup_old_audit_logs(730 j)`              | fonction présente mais **non appelée** ; réel = **60 j** via cron | réduit    |
 | RLS (admin / user / prof) | présent                                      | présent                                                           | ✓         |
 
+_Vérifié le 2026-12-08._
+
 ### 6. Sécurité des error logs (Art. 5.1.c) — ✅ lacune fermée
 
 La lacune §5.9 du doc (PII non sanitisées dans `request_body`) est **corrigée** :
 `sanitizeErrorData()` (`src/lib/server/errorMonitoring.ts`) masque password/token/secret/api_key et
 anonymise les emails avant insertion.
 
+_Vérifié le 2026-12-08._
+
 ### 7. Sous-traitants (Art. 28)
 
-| Sous-traitant                        | Doc janv.                 | **Code actuel**                                                               | Drift                    |
-| ------------------------------------ | ------------------------- | ----------------------------------------------------------------------------- | ------------------------ |
-| Supabase                             | UE                        | **UE — France eu-west-3**                                                     | ✓ (migration)            |
-| Google (OAuth/Classroom/Drive/Gmail) | 7 scopes                  | **+`classroom.topics.readonly`, `courseworkmaterials`**                       | scopes élargis           |
-| Brevo                                | emails parents            | + carnet de liaison (2026-11, politique v1.4 ; expiration du lien v1.6)       | ✓ documenté (2026-11-17) |
-| Gmail API                            | emails élèves (scolaires) | identique (stratégie hybride)                                                 | ✓                        |
-| **Groq** (LLM tuteur/chat)           | « à vérifier »            | **🟠 actif en prod** (`/api/chat`, llama-3.3-70b ; msg élève dits anonymisés) | à documenter             |
-| **HuggingFace** (embeddings RAG)     | **absent**                | **non activé** (`HF_API_KEY` absente)                                         | ✓ documenté (2026-11-03) |
-| Vercel Analytics / Speed Insights    | non détaillé              | **actifs, sans cookie**                                                       | ✓ documenté (2026-11-03) |
-| Sentry                               | non utilisé               | non utilisé                                                                   | ✓                        |
+| Sous-traitant                        | Doc janv.                 | **Code actuel**                                                                                                  | Drift                                        |
+| ------------------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Supabase                             | UE                        | **UE — France eu-west-3**                                                                                        | ✓ (migration)                                |
+| Google (OAuth/Classroom/Drive/Gmail) | 7 scopes                  | **+`classroom.topics.readonly`, `courseworkmaterials`**                                                          | scopes élargis                               |
+| Brevo                                | emails parents            | + carnet de liaison (2026-11, politique v1.4 ; expiration du lien v1.6)                                          | ✓ documenté (2026-11-17)                     |
+| Gmail API                            | emails élèves (scolaires) | identique (stratégie hybride)                                                                                    | ✓                                            |
+| **Groq** (LLM tuteur/chat)           | « à vérifier »            | **🟠 actif en prod** (`/api/chat`, llama-3.3-70b ; sans nom ni e-mail ajouté, le texte de l'élève part tel quel) | ✓ au registre ; CCT / zero-retention ouverts |
+| **HuggingFace** (embeddings RAG)     | **absent**                | **non activé** (`HF_API_KEY` absente en prod, non vérifié le 2026-12-08)                                         | ✓ documenté (2026-11-03)                     |
+| Vercel Analytics / Speed Insights    | non détaillé              | **actifs, sans cookie**                                                                                          | ✓ documenté (2026-11-03)                     |
+| Sentry                               | non utilisé               | non utilisé                                                                                                      | ✓                                            |
 
 > ✅ **2026-11-03** : registre complété (HuggingFace non activé, Vercel Analytics). Reste ouvert :
 > Groq (CCT / zero-retention) et l'archivage des DPA (écart T15).
@@ -219,6 +240,8 @@ anonymise les emails avant insertion.
 > 🟠 **Trou n°3 (historique) — registre des sous-traitants incomplet.** **HuggingFace** (RAG) manque totalement, et
 > **Groq** doit passer de « à vérifier » à « actif » (préférer un prestataire _zero-retention_ + CCT
 > pour ces deux IA US). À reporter dans `registre-traitements.md` (T6) et `registre-sous-traitants.md`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -232,6 +255,8 @@ Les écarts de cette zone sont au [registre des écarts](../../ecarts/registre.m
 | --- | ------------------------------------------------- | -------- | ------- | --------------------------------------- |
 | 5   | Docs datées (hébergement US, email Gmail, durées) | 🟡 Basse | —       | Bandeaux ajoutés ; rafraîchir au besoin |
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Méthode de confrontation
@@ -242,3 +267,5 @@ export, consentement, audit/error-logs, sous-traitants). Sources vérifiées :
 `20260215184116_*` ; `src/routes/api/account/{delete,export}/`, `src/routes/api/consent/`,
 `src/lib/utils/consent.ts`, `src/lib/server/{errorMonitoring,email/brevo,google/oauth}.ts`,
 `src/routes/+layout.svelte`.
+
+_Vérifié le 2026-12-08._

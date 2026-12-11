@@ -8,6 +8,7 @@ couvre:
   - 'static/programmes/**'
   - 'src/lib/components/{cours,journal,progression,programme}/**'
   - 'src/lib/journal/**'
+  - 'src/lib/curriculum/**'
   - 'src/lib/components/templates/{Chapter,Template}*.svelte'
   - 'src/lib/components/templates/{index.ts,__tests__/**}'
   - 'src/lib/components/{ClassScheduleGrid,ScheduleEntryModal}.svelte'
@@ -17,12 +18,13 @@ couvre:
   - src/routes/api/teacher/chapters/+server.ts
   - 'src/routes/api/teacher/chapters/*/+server.ts'
   - 'src/routes/api/teacher/chapters/*/{checklist,document-upload-url,documents,exercises,progress,reorder,sections}/**'
-  - 'src/routes/api/student/{chapters,checklist}/**'
   - 'src/routes/(protected)/dashboard/teacher/{cours,cahier-texte,avancement,programme}/**'
   - 'src/routes/(protected)/dashboard/teacher/contenu/templates/**'
   - 'src/routes/(protected)/dashboard/student/{cours,cahier-texte,progression,notions}/**'
   - 'src/routes/(public)/cahier/*/+page.{server.ts,svelte}'
+  - 'src/routes/api/student/journal-homework/**'
   - 'src/routes/(public)/cours/**'
+verifie: 2026-12-08
 ---
 
 # Le cours : chapitres, cahier de texte, programme
@@ -32,10 +34,11 @@ couvre:
 > [chapitre-sections-spec](../archive/wip/chapitre-sections-spec.md),
 > [séries dans un chapitre](../archive/wip/series-de-questions-dans-un-chapitre-spec.md),
 > [cahier de texte, travaux multiples](../archive/wip/cahier-texte-travaux-multiples-progress.md),
+> [activités écrites dans le texte de la séance](../archive/wip/cahier-de-texte-progress.md),
 > [suivi du programme](../archive/wip/suivi-programme-progress.md),
 > [progression élève](../archive/wip/progression-eleve-progress.md)) et du chantier clos
 > [publication progressive](../wip/publication-progressive-progress.md).
-> Vérifié contre le code le 2026-10-10. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -45,8 +48,8 @@ Trois surfaces du même métier, celui du professeur qui fait cours à une class
    contenus (documents, exercices, fiches, objectifs à cocher, séries de questions de cours). Le
    prof prépare tout, puis **publie au fur et à mesure**. Un chapitre peut venir d'un **modèle de
    chapitre** et en recevoir les mises à jour.
-2. **Le cahier de texte** : une **séance** par classe et par date, avec ce qui a été fait, ses
-   **activités**, et ses **travaux à faire** (chacun avec son échéance). L'élève le lit dans son
+2. **Le cahier de texte** : une **séance** par classe et par date, avec ce qui a été fait, écrit en
+   **encadrés d'activité** (Cours, Exercices, Évaluation…), et ses **travaux à faire** (chacun avec son échéance). L'élève le lit dans son
    tableau de bord ; une famille sans compte le lit par un **lien de partage**.
 3. **Le programme** : l'arbre `curriculum_*` d'un niveau, éditable par le prof (page
    **Programme**), sa **couverture** par les séances (page **Avancement**) et la **progression**
@@ -70,6 +73,8 @@ Docs voisines, à lire plutôt que recopier :
   [srs.md](srs.md) ;
 - le contenu des programmes officiels : [programmes/](programmes/).
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
 ### Mon cours — serveur (`src/lib/server/`)
@@ -88,7 +93,7 @@ Docs voisines, à lire plutôt que recopier :
 | `template-content.ts`      | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                   |
 | `content-owner.ts`         | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                            |
 | `template-preview.ts`      | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                  |
-| `template-guard.ts`        | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403), pour les routes et actions du contenu d'un modèle.                                                                                                                                                         |
+| `template-guard.ts`        | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403 ; 500 si la lecture échoue), pour les routes et actions du contenu d'un modèle.                                                                                                                              |
 
 Validation Zod : `src/lib/server/validation/{chapters,chapter-sections,chapter-series,chapter-templates,chapter-documents}.ts`
 (`chapter-documents` : types MIME, plafond 25 Mo, `isPathInFolder` pour un dépôt de modèle).
@@ -97,6 +102,8 @@ Types : `src/lib/types/chapters.ts` (convertisseurs `dbChapterToApp`…, `Chapte
 `ChapterTemplate`, `InstantiationWithStatus` ; aucune colonne de l'ancien système de versions
 n'y est lue). Les éléments de chapitre portent `sourceId` (élément du
 modèle relié, `null` si propre) et `hidden` (masqué dans ce chapitre).
+
+_Vérifié le 2026-12-08._
 
 ### Mon cours — pages et API
 
@@ -110,10 +117,10 @@ modèle relié, `null` si propre) et `hidden` (masqué dans ce chapitre).
   chapitre, action `toggleChecklist`).
 - Sans compte (ADR 0025) : `src/routes/(public)/cours/[token]/` (tout le cours, chapitre par
   chapitre), `fiche/[id]/` (PDF en lecture) et `document/[id]/+server.ts` (redirection 303).
-- Composants : `src/lib/components/cours/` (élève : `ChapterCard`, `ChecklistSection`,
+- Composants : `src/lib/components/cours/` (`ChapterCard` (aussi dans la liste des chapitres du prof), `ChecklistSection`,
   `ChapterSeriesCard`, `ChapterCheckBlock` (bloc « Je vérifie que j'ai compris »), `ChapterRevisionButton` → `/dashboard/revisions/chapitres/[chapterId]`) et
   `cours/teacher/` (`ChapterSectionsEditor` + `section-dnd.ts`, `ChapterAddDialogs`,
-  `DocumentUpload`, `PublicationToggle`, `StudentProgressTable`, `CourseShareLinkCard`).
+  `DocumentUpload`, `PublicationToggle`, `StudentProgressTable`, `ChapterCheckTable`, `CourseShareLinkCard`).
   `ChapterSeriesCard` ne demande que titre, forme, nombre de questions et lien : la page publique
   la réutilise.
 - **Rendu du plan côté élève** (lien de consultation et `dashboard/student/cours/[chapterId]`,
@@ -174,16 +181,18 @@ modèle relié, `null` si propre) et `hidden` (masqué dans ce chapitre).
   le reste du travail passe par les actions de formulaire des pages (les routes sans appelant ont
   été retirées le 2026-11-28).
 
+_Vérifié le 2026-12-08._
+
 ### Cahier de texte
 
-| Fichier (`src/lib/server/`) | Rôle                                                                                                                                                                                                                                                                                                                                                                               |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `journal.ts`                | Séances : `createJournalEntry`, `updateJournalEntry`, `deleteJournalEntry`, `getJournalEntriesForWeek` (vue semaine prof), `getUpcomingHomework` (élève).                                                                                                                                                                                                                          |
-| `journal-homework.ts`       | Travaux à faire : `resolveHomeworkItems` (règle des échéances), `prepareHomeworkForEntry`, `setHomeworkForEntry` (RPC `set_journal_entry_homework`).                                                                                                                                                                                                                               |
-| `journal-activities.ts`     | `parsePendingActivities` : activités choisies sur une séance pas encore enregistrée, relues à l'action `create`.                                                                                                                                                                                                                                                                   |
-| `journal-share-tokens.ts`   | Lien de partage : `rotateShareToken`, `revokeShareToken`, `getActiveShareToken`, `resolveShareToken`, `resolveWorksheetByShareToken`.                                                                                                                                                                                                                                              |
-| `school-year.ts`            | Année scolaire, **une règle** (L38) : `currentSchoolYear` (dates de l'école par la fonction SQL `current_school_year`, sinon 1er sept. → 31 août ; page Avancement), `schoolYearExpiry` / `classSchoolYearExpiry` (expiration des liens : dernier jour de cette même année, 23:59:59 UTC ; une fin d'année à plus de 18 mois du jour d'émission retombe sur le 31 août qui vient). |
-| `class-sessions.ts`         | `getClassSessionCalendar`, `getUpcomingSessionDates` : les jours où la classe a cours (emploi du temps moins vacances).                                                                                                                                                                                                                                                            |
+| Fichier (`src/lib/server/`)       | Rôle                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `journal.ts`                      | Séances : `createJournalEntry`, `updateJournalEntry`, `deleteJournalEntry`, `getJournalEntriesForWeek` (vue semaine prof), `getUpcomingHomework` (élève).                                                                                                                                                                                                                          |
+| `journal-homework.ts`             | Travaux à faire : `resolveHomeworkItems` (règle des échéances), `prepareHomeworkForEntry`, `setHomeworkForEntry` (RPC `set_journal_entry_homework`).                                                                                                                                                                                                                               |
+| `journal-share-tokens.ts`         | Lien de partage : `rotateShareToken`, `revokeShareToken`, `getActiveShareToken`, `resolveShareToken`, `resolveWorksheetByShareToken`.                                                                                                                                                                                                                                              |
+| `journal-resource-suggestions.ts` | Sélecteur `[[` d'une séance : `loadJournalResourceSuggestions` (chapitres de la classe et leur contenu, références récentes), `buildChapterSuggestions`.                                                                                                                                                                                                                           |
+| `school-year.ts`                  | Année scolaire, **une règle** (L38) : `currentSchoolYear` (dates de l'école par la fonction SQL `current_school_year`, sinon 1er sept. → 31 août ; page Avancement), `schoolYearExpiry` / `classSchoolYearExpiry` (expiration des liens : dernier jour de cette même année, 23:59:59 UTC ; une fin d'année à plus de 18 mois du jour d'émission retombe sur le 31 août qui vient). |
+| `class-sessions.ts`               | `getClassSessionCalendar`, `getUpcomingSessionDates` : les jours où la classe a cours (emploi du temps moins vacances).                                                                                                                                                                                                                                                            |
 
 Calcul pur : `src/lib/utils/class-sessions.ts` (`computeSessionDates`, `isSessionDate`,
 `DEFAULT_SESSION_LIMIT`). Validation : `src/lib/server/validation/journal.ts`. Types :
@@ -197,6 +206,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 `JournalDatePicker`, `JournalContent`). Format du texte : `src/lib/journal/content.ts`
 (`journalContentPreview`).
 
+_Vérifié le 2026-12-09._
+
 ### Programme, couverture, progression
 
 | Fichier                                                     | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -209,8 +220,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 | `src/lib/programmes/official-programmes.ts`                 | `OFFICIAL_PROGRAMMES` : le texte officiel (BO) de chaque niveau — titre, PDF de `static/programmes/`, morceaux de transcription ; `null` pour la terminale générale (pas de maths au tronc commun). Un cycle = un PDF pour ses trois niveaux ; `cycleTranscription` liste les morceaux d'un niveau de cycle (domaines de `CYCLE_DOMAINS`, dans l'ordre du BO).                                                                                                                                                                                                                  |
 | `src/lib/server/programmes/transcriptions.ts`               | `getTranscription` : la transcription ubumark d'un niveau, morceaux de `transcriptions/**/*.md` mis bout à bout (un sous-dossier `cycle-N/` par cycle) ; `null` si un morceau manque. Tous les niveaux qui ont des maths sont transcrits. Texte du BO mot à mot ; prettier ignore le dossier (il abîme l'ubumark). Conventions : [transcriptions-du-bo.md](programmes/transcriptions-du-bo.md).                                                                                                                                                                                 |
 | `src/lib/components/programme/OfficialProgrammeView.svelte` | Le BO d'un niveau : PDF dans le lecteur du navigateur (`<iframe>` : la CSP `object-src 'none'` bloque `<embed>`), liens « Ouvrir le PDF dans un onglet » et « Télécharger » ; ou la transcription rendue par `MarkdownRenderer` (mots du lexique désactivés), titres `##` et `###` dans une seule couleur d'accent (`--color-curve-1`, filet sous `##`), les autres en couleur du texte.                                                                                                                                                                                        |
-| `src/lib/server/curriculum-coverage.ts`                     | `reconcileAutoCoverage` : recalcule la couverture **auto** d'une séance ; `evaluationCurriculumPoints` (points des modèles publiés de la série du contrôle) ; une activité `series` suit la même règle ; `TAGGED_ACTIVITY_KINDS`. Ne compte que les points **non archivés**.                                                                                                                                                                                                                                                                                                    |
-| `src/lib/server/curriculum-grade.ts`                        | `keepLinksOfGrade` : une carte rattachée à plusieurs niveaux ne compte que pour celui qu'on lit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `src/lib/server/curriculum-coverage.ts`                     | `computeEntryCoverage` : points d'une séance avec leur **origine** (pastille ou ressource citée) et les points de **chaque référence** (`pointsByReference`) ; `previewCoverage` : le même calcul à blanc, sur un texte non enregistré ; `reconcileCoverage` : écrit la couverture d'après ce calcul ; `chapterCurriculumPoints` : points de chaque chapitre, déduits de son contenu ; `evaluationCurriculumPoints` (points des modèles publiés de la série du contrôle). Ne compte que les points **non archivés**.                                                            |
+| `src/lib/server/curriculum-grade.ts`                        | `keepLinksOfGrade` : une carte rattachée à plusieurs niveaux ne compte que pour celui qu'on lit (une carte sans aucun point de ce niveau garde tous les siens).                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `src/lib/server/curriculum-point-status.ts`                 | `readPointStatus` et `keepCheckablePointIds` : le point est-il lisible et non archivé, demandé à la base avant d'écrire (un point archivé ne se coche ni ne se tague). Depuis l'étape 4 de la C5, tout point porte un nœud (`node_id` NOT NULL) — [ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md).                                                                                                                                                                                                                                                                |
 | `src/lib/server/programme-tags.ts`                          | `loadTemplateProgrammeTags` : les choix de tags d'un modèle, un par programme, parmi les points de son nœud et de sa notion.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `src/lib/server/progression/student-progression.ts`         | Source **unique** de la progression élève : `getNotionsProgression` (branche > notion), `getNotionDetail` (page d'une notion), `aggregateNotionStats`, `getCompetencesProgression`.                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -233,8 +244,11 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
   inconnu ou RLS silencieuse → 404). Créer, supprimer, déplacer ou réordonner un point passe par une migration (le
   BO fait foi) : les routes `themes/**`, `objectives/**`, `points` (GET/POST), `points/reorder` et le
   DELETE d'un point ont été retirés à l'étape 3.
-- `api/teacher/curriculum/{activities,coverage}` : activités et couverture **manuelle** d'une
-  séance (éditeur de séance).
+- `api/teacher/curriculum/coverage` : **GET** seul, le bilan « Programme travaillé » (chaque point
+  et ses origines). Plus de POST ni de DELETE : le texte fait foi.
+  `api/teacher/curriculum/coverage/preview` : **POST**, le même bilan calculé **à blanc** sur le
+  texte des éditeurs, pas encore enregistré, plus les points de chaque référence citée (PR 4) ;
+  n'écrit rien. Classe illisible ou séance d'une autre classe → 404.
 - `api/teacher/curriculum/exercise-tags` et `template-tags` : rattacher un exercice ou un modèle
   de questions à des points (pages d'édition d'exercice et de question). L'édition admin d'un
   modèle propose **un choix par programme** (MySelect), parmi les points du nœud du modèle et de sa
@@ -243,10 +257,10 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
   pouvoir les retirer), les points posés sur l'un de ses nœuds de
   rangement ou sur leur notion (règle 1, en base aussi) ; un exercice non rangé n'en reçoit aucun :
   le prof le range d'abord, dans le bloc « Notions » de la même page ([exercices.md](exercices.md)).
-- Écritures de points (POST `coverage`, POST `exercise-tags`, points cochés à la création d'une
-  séance) : un point archivé est refusé (**400** « Point archivé »), ou écarté à la création.
-  Les DELETE de `coverage`, `exercise-tags` et `template-tags` relisent la ligne supprimée (zéro
-  ligne → **404**, que l'écran traite comme « déjà retiré »).
+- Écritures de points (POST `exercise-tags`) : un point archivé est refusé (**400** « Point
+  archivé ») ; dans une séance, une pastille d'un point archivé ne compte pas. Les DELETE de
+  `exercise-tags` et `template-tags` relisent la ligne supprimée (zéro ligne → **404**, que
+  l'écran traite comme « déjà retiré »).
 - `dashboard/teacher/avancement/` : nombre de séances de l'année par point, en lecture seule, sur
   l'arbre branche > notion > points du niveau de la classe.
 - `dashboard/student/progression/` : deux onglets, `src/lib/components/progression/`
@@ -260,6 +274,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
   BO, sous-notion nommée, « Pas encore d'entraînement ici » sans modèle tagué) ; notion inconnue
   ou sans point de son niveau → **404**. L'ancienne page d'un objectif
   (`dashboard/student/objectifs/[id]`) redirige vers « Ma progression ».
+
+_Vérifié le 2026-12-09._
 
 ### Calendrier scolaire et emploi du temps
 
@@ -278,6 +294,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 - `src/lib/server/validation/academic.ts` : schémas de l'organisation d'une école (années,
   périodes, vacances), utilisés par l'administration des écoles.
 
+_Vérifié le 2026-12-08._
+
 ## Le modèle
 
 ### Chapitre, sections, contenus
@@ -290,9 +308,9 @@ publié par un booléen, ses **contenus** par une date.
 
 **Ordre des chapitres** (`display_order`, chantier `ordre-chapitres`, 2026-12-05) : un chapitre
 créé à la main ou ajouté depuis un modèle se range **en dernier** de sa classe
-(`nextChapterDisplayOrder` ; l'ajout depuis un modèle posait le rang 0, ex aequo). Le prof
+(`nextChapterDisplayOrder`). Le prof
 réordonne par glisser-déposer dans `dashboard/teacher/cours/[classId]` (`svelte-dnd-action` ; au
-doigt, appui long de 300 ms pour ne pas gêner le défilement) ; l.action `reorder` refuse le tout,
+doigt, appui long de 300 ms pour ne pas gêner le défilement) ; l'action `reorder` refuse le tout,
 avant d'écrire, si la liste n'est pas exactement celle des chapitres de la classe (chapitre étranger, ajouté ou supprimé ailleurs : `ChapterListMismatchError`, 409), et la page relit la base après chaque enregistrement. À rang
 égal, toutes les listes départagent par `id`, comme le lien du cours (`display_order, id`) : prof,
 élève, lien et paquets de révision montrent le même ordre.
@@ -368,7 +386,7 @@ Réponses illisibles → tuiles sans maîtrise et « Progression indisponible »
 Les réponses d'un **contrôle** comptent aussi (validé par David le 2026-12-01) : aucun réglage ne
 cache aujourd'hui les résultats d'un contrôle. Si un jour un contrôle les cache jusqu'à ce que le
 prof les publie, il faudra écarter ses réponses ici, sinon la tuile qui passe au vert laisserait
-deviner le verdict. _Vérifié le 2026-12-01._
+deviner le verdict.
 
 **Tableau du prof** (PR 4 du 2026-12-01, `src/lib/server/chapter-check-table.ts`,
 `ChapterCheckTable.svelte`). Sur la page du chapitre côté prof, au-dessus de « Progression des
@@ -381,7 +399,9 @@ au vert. Les réponses de toute la classe se lisent d'un coup (`readClassMastery
 policy `skill_attempts_select_teacher`) : aucun accès nouveau. Aucune série publiée → pas de
 tableau ; réponses illisibles → cases « – » et « Progression indisponible ». La liste des élèves de
 la page (ce tableau et celui des objectifs) suit le **mode test** (`getTeacherTestMode`) : élèves
-de test en mode test, vrais élèves sinon (avant : toujours les vrais). _Vérifié le 2026-12-01._
+de test en mode test, vrais élèves sinon.
+
+_Vérifié le 2026-12-08._
 
 ### Publier une fiche = la distribuer
 
@@ -392,6 +412,8 @@ L'affectation créée désigne la **dernière version prête** de la fiche au mo
 (`mainWorksheetTrackId`).
 Détails : [fiches-et-pdf.md](fiches-et-pdf.md) et le chantier
 [publication progressive](../wip/publication-progressive-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ### Modèles de chapitre
 
@@ -459,19 +481,19 @@ après la garde de publication.
   (sections d'abord, fichiers copiés sous `templates/<id>/…`) AVANT de créer l'instanciation (sinon
   la base diffuserait des doublons), puis le chapitre **adopte** chaque élément (`source_id`) : mêmes
   identifiants, publications et cases cochées gardées. L'ancien fichier `chapters/…` reste (étape 5).
-  Un chapitre déjà rattaché garde son rattachement : copie sans adoption, et sans ce qu'il a
-  masqué. Une adoption ratée n'est pas un succès silencieux : `warning` dans le résultat (action
+  Ce que le chapitre a masqué n'est pas copié. Un chapitre déjà rattaché garde son
+  rattachement : copie sans adoption. Une adoption ratée n'est pas un succès silencieux : `warning` dans le résultat (action
   `createTemplate`).
-- **Supprimer un modèle** (`deleteChapterTemplate`) : refusé (`TemplateInUseError`, « archivez-le »,
+- **Supprimer un modèle** (`deleteChapterTemplate`) : refusé s'il est archivé (on ne détruit pas
+  une trace), puis refusé (`TemplateInUseError`, « archivez-le »,
   409 sur la page) tant qu'un chapitre non
   détaché le relie OU qu'une seule ligne de lien désigne un de ses éléments — vérifié avant de
   toucher au moindre fichier. Sinon la ligne du modèle est supprimée (vérifiée), puis ses fichiers
   `templates/<id>/` par le **client service** (la règle de stockage du professeur exige que le
   modèle existe), strictement dans ce dossier.
 - **Dans le chapitre**, une ligne de lien ne se supprime pas (actions `deleteDocument`,
-  `deleteChecklistItem`, `unlinkExercise`, `unlinkWorksheet`, `unlinkSeries` et les routes
-  `DELETE api/…/documents/[docId]`, `checklist/[itemId]`, `exercises/[linkId]`,
-  `worksheets/[linkId]` : 409 « masquez-le ») — le refus vit dans les fonctions mêmes
+  `deleteChecklistItem`, `unlinkExercise`, `unlinkWorksheet`, `unlinkSeries` : 409
+  « masquez-le ») — le refus vit dans les fonctions mêmes
   (`.is('source_id', null)`, `LinkedElementError`) — et son fichier n'est jamais touché ;
   `setHidden` la masque (et la dépublie) ou la démasque.
 - **Servir un fichier** (`api/documents/[id]`) : la ligne est lue avec le client de l'utilisateur
@@ -479,22 +501,19 @@ après la garde de publication.
   téléchargé avec le **client service** — l'élève n'a aucune règle de stockage sur `templates/…`.
   Le chemin vient toujours de la ligne lue, borné à `chapters/` ou `templates/`.
 
-- **Reprise des modèles à snapshot** (étape 4, faite en prod le 2026-10-14) : le modèle de 1SPE,
-  qui n'avait son contenu que dans `content_snapshot`, a reçu ses lignes, son chapitre d'origine
-  les a adoptées et le chapitre de 1SPE 2 a été réparé ; l'outil (`migrateSnapshotTemplate` et son script
-  `reprise-modeles-adr0029`) a été retiré à l'étape 5 — plus aucun modèle à snapshot.
-  Historique : [journal](../archive/wip/refonte-modeles-chapitre-progress.md).
+- **Reprise des modèles à snapshot** (faite en prod le 2026-10-14) : plus aucun modèle à
+  snapshot, l'outil de reprise est retiré. Historique :
+  [journal](../archive/wip/refonte-modeles-chapitre-progress.md).
 
 - **Refus d'un modèle inutilisable** : un brouillon ou un modèle archivé fait rendre à
   `instantiateTemplate` une `TemplateUnusableError`, dont le message est écrit pour le professeur
   (« publiez-le d'abord »). Les deux appelants (actions `instantiateFromTemplate` et
   `instantiate`) la rendent en **409**
   avec ce message ; toute autre erreur reste une panne (500, message générique, jamais le texte
-  Postgres). Le dialogue « Créer depuis un template » de la page Cours **grise** ces modèles,
-  statut dans le libellé (`src/lib/utils/template-select-items.ts`). Avant le 2026-10-14, il
-  proposait les brouillons, et le refus s'affichait « Erreur lors de la creation… ».
+  Postgres). Le dialogue « Créer depuis un modèle » de la page Cours **grise** ces modèles,
+  statut dans le libellé (`src/lib/utils/template-select-items.ts`).
 
-- **Pages** (onglet « Templates » du hub Contenu, vérifié le 2026-10-13) :
+- **Pages** (onglet « Templates » du hub Contenu) :
   `src/routes/(protected)/dashboard/teacher/contenu/templates/` — liste (`listChapterTemplates`,
   filtres validés par `listTemplatesQuerySchema`, valeurs par défaut si invalides), `new/`
   (action `create`, `createChapterTemplateSchema`) et `[templateId]/` (plan du modèle dans
@@ -508,6 +527,8 @@ après la garde de publication.
   modèle, aperçu « Créer depuis un modèle » de la page Cours) : lus
   dans le contenu réel non retiré (`countTemplateContent`, appelé par `listChapterTemplates`).
 
+_Vérifié le 2026-12-08._
+
 ### Séance et travaux à faire
 
 Une séance (`class_journal_entries`) : une classe, une date, un texte, et `is_published`. Ses
@@ -519,6 +540,13 @@ Une séance (`class_journal_entries`) : une classe, une date, un texte, et `is_p
 - avec échéance, si la classe a un emploi du temps → elle doit être un **jour de cours**
   (`isSessionDate`) ; sinon elle est acceptée telle quelle ;
 - une seule échéance refusée → **rien n'est écrit**, l'appelant répond 400.
+
+Chaque ligne envoyée porte son `id` quand elle existe : la RPC la **met à jour** au lieu de la
+recréer, et les coches « Fait » des élèves restent ; une ligne effacée emporte ses coches. Le
+prof voit « 18 / 27 » à côté de chaque ligne enregistrée (`getHomeworkCompletionCounts`, sans
+noms). Côté élève, les travaux des séances **non publiées** du jour ou passées arrivent dans
+« Mon travail » et dans l'encadré « Travail à faire » du cahier, **sans lien** vers la séance
+(`getStudentJournalHomework` → RPC `get_my_journal_homework` ; [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
 
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
 scolaire de l'école (`getClassSessionCalendar`).
@@ -533,7 +561,58 @@ part, inchangé — `getMarkdown()` rendrait `''` et effacerait la séance. Les 
 `JournalContent` → `MarkdownRenderer` (jamais `{@html}`), avec le lecteur des références
 (`internalLinks` : `student` sur la page élève, `public` + jeton sur `/cahier/[token]`). Les
 aperçus (grille, cartes, liste élève) passent par `journalContentPreview` : texte brut, références
-réduites à leur libellé.
+réduites à leur libellé, chevrons de citation retirés et marqueur d'encadré remplacé par son
+étiquette (`> [!cours]` → « Cours : »).
+
+**Encadrés d'activité** (chantier cahier-de-texte, PR 2) : le texte de la séance s'écrit avec des
+encadrés Cours, Exercices, Évaluation, Automatismes, Correction (`> [!cours]`…, voir
+[ubumark § Marques de bloc](ubumark.md) et [éditeur riche § Encadrés](editeur-riche.md)) ;
+l'éditeur de la séance les active (`activityCallouts`), pas ceux des travaux à faire ; à la
+lecture, `JournalContent` ne les lit que pour le texte de la séance (prop `activityCallouts`) : dans un
+travail à faire, `> [!cours]` reste une citation ordinaire. Un encadré
+ne porte rien d'autre que son texte : les points viennent des pastilles et des ressources citées
+(§ Couverture du programme). Les trois menus « Activités » (exercice, série, contrôle) ont été
+retirés en PR 6 : une activité s'écrit dans un encadré.
+
+Décisions de David (2026-12-08) qui fixent ce découpage : **cinq types, pas de type « Activité »**
+(une activité de découverte s'écrit dans un encadré Cours ou Exercices) ; un manuel se cite en
+texte libre ; l'évaluation n'est **jamais distribuée** (plusieurs sujets possibles, contre la
+triche) ; **on n'écarte jamais un point apporté par une ressource** (un point traité dans un
+exercice est vu) ; le chapitre se cite en tête de séance et sert de contexte aux suggestions. Le
+travail à faire reste hors du texte de la séance (échéances). Pas encore fait, voulu plus tard :
+**copier une séance vers une autre classe du même niveau**.
+
+**Sujets d'évaluation** (chantier cahier-de-texte, PR 5, décisions de David des 2026-12-08 et
+2026-12-09) : une fiche citée dans un encadré Évaluation est un **sujet**. À l'enregistrement,
+`createJournalEntry` / `updateJournalEntry` écrivent ses sujets (`assessmentWorksheetIds`,
+`src/lib/resources/assessment-subjects.ts`, lu par le parser du cahier) dans
+`class_journal_entries.assessment_worksheet_ids`, **dans le même enregistrement que le texte** ;
+plus de 50 sujets → refus (`TooManyAssessmentWorksheetsError`, 400), jamais de troncature. Un
+sujet s'ouvre à la **fin du cours de la dernière séance** (toutes classes, brouillons compris) dont
+un encadré Évaluation le cite (`assessment_release_at`) ; fin du cours (`journal_session_end_at`,
+fuseau de l'école) = dernier créneau de la classe ce jour-là, sinon fin de la dernière heure de
+cours de l'école (`schools.timetable`), sinon le lendemain à 0 h. Une séance ajoutée plus tard le
+re-cache. Avant : ni lien, ni nom, **partout** où la fiche est citée (texte, travaux à faire, autres
+séances) — retirés pour l'élève par `assessmentMaskFor` (`src/lib/server/journal-assessments.ts`,
+RPC `hidden_assessment_worksheets` ; lecture en échec → toutes les fiches retirées) passé à
+`contentForReader` / `homeworkForReader` (pages élève, `getUpcomingHomework`), et **en base** pour
+le lien public. Après : énoncé **et** correction, sans bouton, pour l'élève avec compte
+(`/dashboard/student/cahier-texte/fiche/[id]`, RPC `get_assessment_worksheet_for_student` : séance
+publiée et passée de sa classe qui cite la fiche ; un sujet n'est jamais distribué, la résolution
+`worksheets/fiche/[id]` y renvoie faute de distribution) et sur le lien public. Un élève qui lirait
+ses séances par l'API, sous la RLS, verrait encore le nom d'un sujet caché (pas la fiche). Tests :
+`tests/integration/cahier-sujets-evaluation.test.ts`, `assessment-subjects.test.ts`.
+
+_Vérifié le 2026-12-09._
+
+**Suggestions du sélecteur `[[`** : la page de séance charge `loadJournalResourceSuggestions`
+(`src/lib/server/journal-resource-suggestions.ts`, aux droits du prof) — chapitres de la classe
+avec leurs fiches, exercices et séries rattachés (ni masqués ni retirés), et références des 10 dernières
+séances de la classe (hors la séance ouverte), la plus récente d'abord. Lecture en échec → liste
+vide et trace, jamais une page fermée. Les documents d'un chapitre ne sont pas proposés (pas un
+type de ressource). Les éditeurs des travaux à faire lisent aussi le texte de la séance
+(`resourceContext`) : le chapitre qui y est cité vaut pour eux. Ce que l'éditeur en montre :
+[ubumark](ubumark.md).
 
 Plus de lecture HTML : les 4 lignes écrites avant le chantier en HTML (TipTap) ont été
 converties le 2026-11-08 (migration `20261106164230_cahier_texte_conversion_ubumark.sql`), puis
@@ -541,42 +620,90 @@ la branche HTML retirée (PR 3). Une balise saisie est du texte. Une vidéo dans
 citation passe par `VideoDisplay` comme au premier niveau : au cahier, un lien hors de notre
 stockage, jamais de lecteur tiers.
 
-**Activités** d'une séance (`journal_entry_activities`) : six sortes — `exercise`, `series`,
-`assessment`, `course`, `textbook`, et `question` pour les séances notées avant l'outil 108. Sur une
-séance neuve, la page les garde et les envoie avec le formulaire (`parsePendingActivities`).
-**On note la série travaillée, jamais les questions une par une** (David, 2026-11-30, outil 108) :
-le menu « Série travaillée… » propose les séries du niveau de la classe (`series.grade`), et la
-page n'offre plus d'ajouter une question seule. Une question déjà notée reste affichée, par son
-titre et son niveau (`Titre (niv. 2)`, ADR 0035), et se retire. Une série supprimée emporte sa
-ligne (`series_id` en `ON DELETE CASCADE`, migration `20261130225701`).
+**Anciennes activités** : la table `journal_entry_activities` (une ligne par exercice, série ou
+contrôle ajouté par les menus « Activités ») a été supprimée le 2026-12-09
+(`20261209070619_drop_journal_entry_activities.sql`, 0 ligne en prod), après la mise en prod de la
+PR 6 du chantier `cahier-de-texte` qui retirait ses menus et ses routes. Avec elle est parti le refus
+de supprimer un exercice qu'elle citait (L113, `ExerciseCitedError`) : un exercice cité par
+`[[exercise:…]]` dans le texte d'une séance n'a jamais eu ce refus.
+
+_Vérifié le 2026-12-09._
 
 ### Couverture du programme
 
-`journal_entry_points` relie une séance à des points, avec `source` `manual` ou `auto`.
-`reconcileAutoCoverage` recalcule l'ensemble `auto` depuis **deux sources unies** : les activités
-taguées (exercice, question, série ou évaluation → les modèles **publiés** de la série) et les ressources **citées
-dans le texte** (`[[exercise:…]]`, `[[worksheet_exercise:…]]`…). Il supprime les `auto` périmés,
-insère les manquants, ne touche jamais aux `manual`. Quelle que soit la source, seuls les points
-**non archivés** comptent (`keepCheckablePointIds`, la règle du coché manuel) : une ligne `auto`
-sur un point devenu archivé sort à la réconciliation suivante. Un modèle rattaché à plusieurs
+`journal_entry_points` relie une séance à des points, avec `source` `manual` ou `auto`. Le
+**texte fait foi** (chantier `cahier-de-texte`, PR 3, 2026-12-08) : plus aucune case à cocher.
+`computeEntryCoverage` calcule, pour une séance, chaque point et ses **origines** :
+
+- une **pastille** `[[point:<uuid>|<repère>]]` écrite dans le texte de la séance ou d'un travail à
+  faire (ubumark : [ubumark.md](ubumark.md)) → `manual` ;
+- une **ressource citée** dans le texte ou les travaux (`[[exercise:…]]`, `[[question:…]]`,
+  `[[assessment:…]]`, `[[series:…]]`, `[[worksheet_exercise:…]]`, une fiche citée avec sa sélection
+  `[[worksheet:…#3,5-7]]`…) : exercice → ses points ; question → ceux du modèle ; série ou
+  évaluation → ceux des modèles **publiés** de la série → `auto`.
+
+Un point à la fois en pastille et apporté par une ressource n'a qu'une ligne (`manual`) et deux
+origines. Une fiche citée sans sélection n'apporte rien ; un numéro absent de la fiche est rendu à
+l'appelant, qui le signale au professeur. `reconcileCoverage` écrit ce calcul : une ligne par
+point, tout le reste supprimé — anciennes cases cochées comprises — et chaque écriture relue (un
+refus RLS rend zéro ligne). Quelle que soit l'origine, seuls les points **non archivés** comptent
+(`keepCheckablePointIds`) : une pastille d'un point archivé ou disparu reste dans le texte mais ne
+compte pas. Une pastille ne compte que pour un point du **programme de la classe** (son niveau) ou
+de sa liste d'automatismes — ceux que le bilan sait montrer ; classe sans niveau : aucune.
+Séance illisible pour l'appelant (RLS : zéro ligne) → `EntryNotReadableError`, jamais une
+couverture vide que `reconcileCoverage` prendrait pour « plus aucun point » (le GET répond 404).
+Les ressources sont lues **une fois par type** (exercices, modèles, évaluations, séries), puis
+réparties origine par origine. Une suppression qui rend moins de lignes qu'attendu est relue : une
+réconciliation concurrente a pu passer avant ; seule une ligne restante est une erreur.
+Un modèle rattaché à plusieurs
 niveaux ne garde que les points du niveau de la classe (`keepLinksOfGrade`), **sauf** un point de
 la liste d'automatismes de ce niveau, gardé quel que soit son niveau (outil 108). Les modèles et
 leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafond de PostgREST).
-Une série ne se note que si le prof peut la lire : `POST api/teacher/curriculum/activities` la
-relit sous RLS avant d'écrire (la clé étrangère ignore la RLS), et refuse sinon (400).
-Appelé à **chaque** enregistrement de séance
-et à chaque ajout ou retrait d'activité. Recalculé plutôt que figé : une séance de septembre
+Une série citée que le prof ne peut pas lire n'apporte rien (lecture sous sa RLS).
+Appelé à **chaque** enregistrement de séance ; un échec de
+la réconciliation est journalisé, il n'annule pas l'enregistrement, et l'enregistrement le dit au
+professeur (« le bilan du programme n'a pas pu être mis à jour »). Recalculé plutôt que figé : une séance de septembre
 s'allume quand son contenu est tagué en juin.
 
-Le bloc « Programme travaillé » de l'éditeur de séance coche les points du niveau de la
-classe, rangés branche > notion (la sous-notion nommée à côté du point) ; un compteur par branche, un
-« cochés / total » par notion.
+Le bloc « Programme travaillé » de l'éditeur de séance est un **bilan en lecture seule** : les
+points du texte, rangés branche › notion (niveau de la classe, puis liste d'automatismes), chacun
+suivi de ses origines (« pastille » ou libellé de la ressource). Les pastilles
+y entrent dès la frappe (relues dans les éditeurs) ; les points des ressources sont ceux du dernier
+calcul du serveur : au chargement, puis **après une pause de frappe de 1,5 s quand les références
+du texte ont changé** (PR 4, `previewCoverage`, calcul à blanc : rien n'est écrit avant
+« Enregistrer ») et à l'enregistrement. Seule la réponse au
+dernier calcul compte. Calcul en échec : la page s'ouvre, le bilan se dit « non à jour », et les
+pastilles automatiques disparaissent. Séance sans point : « Aucun point du programme dans cette
+séance ».
 
-Dessous, fermée au départ, la **liste d'automatismes du niveau** (« Automatismes de 1ère Spé
-(172) », outil 108) : les points de `curriculum_point_automatismes` pour le niveau de la classe,
+`computeEntryCoverage` rend aussi `pointsByReference` : pour chaque référence citée (clé
+`referenceKey`, `series:<uuid>`, `worksheet:<uuid>#3`…), les points qu'elle apporte, non archivés.
+Une ressource qui peut porter des points mais n'en apporte aucun (exercice non tagué, fiche sans
+sélection) a une liste vide ; une ressource qui n'en porte jamais (chapitre, document) est absente.
+Avancement et « vu en classe » lisent `journal_entry_points`, donc ce qui a été **enregistré** : une
+séance dont le contenu est tagué après coup ne s'y allume qu'une fois réenregistrée (choix de
+David, 2026-12-09 ; la mise à jour au moment du tag est notée dans `docs/wip/outils-manquants.md`).
+
+**Pastilles automatiques.** Après chaque référence, l'éditeur de la séance et des travaux montre ses
+points en pastilles **pointillées** (`reference-points-extension.ts`, prop `referencePoints` de
+`RichTextEditor`) : décorations, **non écrites dans le texte** ; on les retire en retirant la
+référence. Deux pastilles dans l'ordre du programme, puis « +N » qui déplie le reste au survol ou
+au toucher ; « aucun point » pour une liste vide ; seulement les points du catalogue de la séance,
+non archivés. Invisibles hors de l'éditeur du prof.
+
+**Pastilles dans l'éditeur.** `[[` propose « Point du programme » en tête des types, dans les
+éditeurs de la séance seulement (prop `pointCatalog` de `RichTextEditor`). `[[point:tang` cherche
+sans réseau (`pointSuggestions`, `src/lib/curriculum/point-catalog.ts`) : points des **chapitres
+cités** dans la séance d'abord (`chapterCurriculumPoints`, recalculés à l'ouverture : exercices,
+exercices des fiches, modèles publiés des séries du chapitre), puis ceux du niveau, puis la liste
+d'automatismes ; un point déjà apporté par une ressource est marqué. La pastille
+(`curriculum-point-extension.ts`, nœud atomique) montre l'intitulé **actuel** du point coupé à 40
+caractères, complet au survol ; archivé : « · archivé » ; introuvable : barrée.
+
+La **liste d'automatismes du niveau** (outil 108) : les points de `curriculum_point_automatismes` pour le niveau de la classe,
 rangés de même (`getAutomatismesTreeKeeping`), chacun marqué de son niveau d'origine (« 2nde »,
 « 3e ») — un automatisme vit dans l'arbre du niveau où il est introduit. Un point présent aux deux
-endroits est la même case. C'est là que se voient les points de 2de cochés par une série
+endroits est le même point. C'est là que se voient les points de 2de apportés par une série
 d'automatismes de 1re. Liste illisible : la page s'ouvre sans elle (trace dans les journaux).
 Les modèles n'ont qu'un niveau : la liste fait le lien, jamais un niveau ajouté au modèle.
 
@@ -585,19 +712,26 @@ le couvrent, sur le même arbre. Ses « vus / total » et pourcentages ne compte
 actifs (`coverageStats`) : un archivé travaillé est affiché mais n'y entre pas, et une notion qui
 n'a que des archivés n'affiche pas de ratio.
 
-Sur les trois écrans (séance, Avancement, tags d'un exercice), un point **archivé** n'apparaît que
-s'il est déjà coché, travaillé ou tagué — marqué « archivé » (`ProgrammePointLabel`), pour qu'on
-puisse le décocher. L'API refuse de cocher ou de taguer
-un archivé (400 « Point archivé ») ; décocher et retirer un tag restent permis.
+Sur Avancement et les tags d'un exercice, un point **archivé** n'apparaît que s'il est déjà
+travaillé ou tagué — marqué « archivé » (`ProgrammePointLabel`). Dans une séance, un archivé cité
+en pastille reste dans l'arbre chargé pour que l'éditeur nomme sa pastille. L'API refuse de taguer
+un archivé (400 « Point archivé ») ; retirer un tag reste permis.
+
+_Vérifié le 2026-12-09._
 
 ### Lien de partage du cahier
 
 `class_journal_share_tokens` : un jeton **actif** par classe (`rotateShareToken` révoque l'ancien),
-expirant à la fin de l'année scolaire de l'école de la classe (`classSchoolYearExpiry` de `school-year.ts` : ses dates saisies, sinon le 31 août ; jamais plus de 18 mois après l'émission ; lue avant la révocation, une lecture en panne laisse l'ancien lien ; un lien émis avant cette règle, le 2026-11-28, garde son 31 août). La page publique passe par
+expirant à la fin de l'année scolaire de l'école de la classe (`classSchoolYearExpiry` de `school-year.ts` : ses dates saisies, sinon le 31 août ; jamais plus de 18 mois après l'émission ; lue avant la révocation, une lecture en panne laisse l'ancien lien ; un lien émis avant cette règle, le 2026-11-28, garde son 31 août : non vérifié le 2026-12-08, c'est une donnée de la base). La page publique passe par
 les RPC `get_class_journal_by_share_token` et `get_worksheet_by_share_token` ; elle ne donne
 que les séances publiées, et seulement les fiches **citées** dans une séance visible (imprimées
 dans le style de la fiche, lot 4b). Jeton
-invalide, expiré ou révoqué → **même 404**.
+invalide, expiré, révoqué ou d'une classe archivée → **même 404**. Un sujet d'évaluation encore
+caché (§ Séance et travaux à faire) est retiré du texte et des travaux **en base**
+(`strip_worksheet_references`) et sa fiche répond le même 404 ; passé, la fiche rend
+`correction_visible` vrai et la page l'imprime avec sa correction (« Fiche + corrigé »).
+
+_Vérifié le 2026-12-09._
 
 ### Lien du cours
 
@@ -606,7 +740,7 @@ distinct** de la table du cahier : le jeton du cahier n'ouvre pas le cours, et i
 règles de vie : un jeton actif par classe (`rotateCourseShareToken` révoque l'ancien), expiration
 à la fin de l'année scolaire de l'école, révoquer = désactiver. Le professeur le gère sur la page Cours d'une classe
 (`CourseShareLinkCard` : copier, renouveler, révoquer ; consultations et expiration affichées).
-Révoquer relit ses lignes : zéro ligne désactivée → 404 « Aucun lien actif », pas un faux succès.
+Révoquer relit ses lignes : zéro ligne désactivée → 404 « Aucun lien actif à révoquer », pas un faux succès.
 
 Ce que lit un visiteur sans compte, par trois portes seulement :
 
@@ -630,16 +764,18 @@ Ce que lit un visiteur sans compte, par trois portes seulement :
   (`resolveWorksheetByShareToken`).
 - `/cours/[token]/document/[id]` — RPC `get_course_document_by_share_token`, **réservée au service
   role** (le chemin de stockage ne sort jamais vers le navigateur) ; fichier → URL signée de
-  **60 s** (téléchargement forcé hors PDF et images), Drive → l'URL Drive si elle est en `https:`.
-  Redirection 303, `noindex`, `no-store`. La table `chapter_documents` n'est jamais lue.
+  **60 s** (téléchargement forcé hors PDF et images, ou avec `?download`), Drive → l'URL Drive si elle est en `https:`.
+  Redirection 303, `noindex`, `no-store`. La route ne lit jamais `chapter_documents` : seule la fonction SQL la lit.
 
 Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null` de la base → le
 **même** 404. Toutes les pages sont en `noindex` et exclues du plan du site.
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 1. **La garde d'accès élève est dans la policy**, pas dans le code : `chapters-publication.ts` ne
-   fait qu'écrire une date. Les policies testent `published_at <= now()`, jamais `is not null`
+   fait qu'écrire une date (et, pour une fiche, la distribuer d'abord). Les policies testent `published_at <= now()`, jamais `is not null`
    ([base-de-donnees.md](base-de-donnees.md)).
 2. **Le type de contenu venu du client ne choisit jamais une table** : il est cherché dans une
    table de correspondance fermée (`TABLES`, `CONTENT_TABLES`) ; un type inconnu ne produit aucune
@@ -660,8 +796,9 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
    (`api/documents/[id]`), et seulement un chemin lu sur cette ligne.
 8. **Une échéance est un jour de cours**, contrôlée à l'écriture (une requête forgée peut porter
    n'importe quelle date), pas seulement dans le sélecteur.
-9. **La couverture `manual` est intouchable** par le recalcul ; le recalcul tourne à chaque
-   enregistrement, même sans activité.
+9. **Le texte de la séance fait foi** pour la couverture : pastilles (`manual`) et ressources
+   citées (`auto`), recalculées à chaque enregistrement ; aucune case cochée
+   ne survit sans pastille.
 10. **Les jetons du cahier et du cours ne font que lire.** Ils ne se confondent jamais avec
     `classes.join_code`, qui inscrit dans la classe, ni entre eux.
 11. **Progression élève : une seule source**, `student-progression.ts`. Deux agrégations
@@ -669,24 +806,25 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
 12. **Lecture d'un programme à un niveau** : tags dont le point est lisible (jointure non nulle), puis
     `keepLinksOfGrade` sur les liens carte → point, avec le niveau lu sur le point (`grade`).
 
+_Vérifié le 2026-12-09._
+
 ## Comment étendre
 
 - **Nouvelle garde côté élève** (policy d'un contenu de chapitre) : la reporter dans les trois
   fonctions du lien du cours, qui la refont à la main (ADR 0025).
 - **Nouveau type de contenu de chapitre** : l'ajouter à `ChapterContentType`, à `TABLES`
   (`chapters-publication.ts`, le `satisfies` casse sinon), à `CONTENT_TABLES`
-  (`chapter-sections.ts`, rien ne casse sinon : le type ne serait jamais rangeable), à
+  (`chapter-sections.ts`, indexée par `SectionContentKind` de `validation/chapter-sections.ts` :
+  rien ne casse sinon, le type ne serait jamais rangeable), à
   `buildChapterPlan`, au lien du cours s'il doit y être lisible (fonction SQL, schéma Zod et
   `buildPublicCourseView` — sinon il n'y apparaît pas), à la migration (colonnes `published_at`, `section_id`, `section_order` et
   policy élève), et décider s'il entre dans les modèles (`LINKED_TABLES_SECTIONS_LAST`,
   déclencheurs du lien).
-- **Nouvelle sorte d'activité** : migration (`journal_entry_activities_valid_kind` et
-  `_kind_shape`), `validation/curriculum.ts` (union discriminée), `journal-activities.ts`, puis
-  `TAGGED_ACTIVITY_KINDS` dans `curriculum-coverage.ts` si elle porte des tags (lu aussi par les
-  deux routes `api/teacher/curriculum/activities`) et `TAGGED_KINDS` de la page de séance.
 - **Toute nouvelle surface de progression élève** passe par `student-progression.ts`.
 - Une route qui écrit dans ces tables valide son entrée avec les schémas de
   `src/lib/server/validation/` et lit `.select()` après écriture.
+
+_Vérifié le 2026-12-09._
 
 ## Tests
 
@@ -694,7 +832,7 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
   `chapter-plan`, `chapter-series`, `chapter-templates`, `modele-lien`
   (ordre des opérations du lien : détacher, faire un modèle, supprimer, instancier, retirer),
   `template-content-counts` (compteurs lus dans les tables, jamais des zéros sur panne), `journal`,
-  `journal-homework`, `journal-activities`, `journal-weekend`, `curriculum-grade`,
+  `journal-homework`, `journal-weekend`, `curriculum-grade`,
   `curriculum-coverage-grade`, `evaluation-curriculum-points` ; `progression/__tests__/` ;
   chargements sur l'arbre neuf : `dashboard/teacher/{avancement,cahier-texte/[classId]/[date]}/__tests__/`
   et `api/teacher/curriculum/{coverage,exercise-tags}/__tests__/` (décor commun
@@ -716,7 +854,7 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
   `placer-dans-une-section`, `backfill-chapter-sections`, `chapter-documents-size-limit`,
   `chapter-template-instantiation-unique`, `chapter-decks`, `class-journal-share-token`,
   `class-course-share-token`,
-  `security-share-tokens`, `journal-entry-homework`, `journal-pending-activities`,
+  `security-share-tokens`, `journal-entry-homework`, `journal-create-coverage`,
   `curriculum-api`, `curriculum-coverage`, `curriculum-tracking-rls`, `template-tags`,
   `ordre-chapitres` (rang en dernier depuis un modèle, action `reorder`, départage par `id`),
   `modele-possede-son-contenu` (base du lien), `modele-adoption`, `modele-serveur` (ADR 0029 :
@@ -724,6 +862,8 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
   `purge-tests-lignes-de-lien` (la purge des tests et `global-setup` passent malgré les
   lignes de lien : `tests/helpers/database/purge-modeles.ts` supprime les liens, puis les
   modèles).
+
+_Vérifié le 2026-12-09._
 
 ## Décisions
 
@@ -737,9 +877,11 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
 - [ADR 0002](../adr/0002-mono-professeur-ecole-frontiere-sociale.md) — mono-professeur : la policy
   prof est un rôle, pas un propriétaire (`_teacherId` inutilisé dans `journal.ts`).
 - [ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md) — l'arbre des notions devient
-  central ; les points du programme le pointent (chantier C5 en cours, d'où `isLegacyPoint`).
+  central ; les points du programme le pointent.
 - Le détail des décisions du 2026-09-13 qui ont produit l'ADR 0005 :
   [publication progressive](../wip/publication-progressive-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
@@ -760,9 +902,12 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 ### Points non vérifiés
 
 - **`src/lib/components/templates/`** ne garde que `ChapterTemplateIndicator` pour les modèles de
-  chapitre (les composants de l'ancien système ont été supprimés à l'étape 5A) ; il héberge aussi
-  `TagsInput` (page de conversion des constructions, hors de cette zone, donc hors `couvre:`).
+  chapitre (les composants de l'ancien système ont été supprimés à l'étape 5A).
 - **Tableau du prof du bloc « Je vérifie que j'ai compris »** (facultatifs de la revue, 2026-12-01,
   non faits) : aucun test d'intégration du contrat « le prof lit les réponses de sa classe » ;
   `readClassMastery` filtre `.in('student_id', …)` sans lots (adresse trop longue au-delà de ~150
-  élèves) ; la maîtrise se lit réponse par réponse, sans agrégat SQL ni borne de date.
+  élèves) ; la maîtrise se lit réponse par réponse, sans agrégat SQL ni borne de date. Le filtre
+  sans lots et l'absence d'agrégat sont revérifiés le 2026-12-08 (`series-mastery.ts`) ; l'absence de
+  test d'intégration est non vérifiée le 2026-12-08.
+
+_Vérifié le 2026-12-08._

@@ -174,7 +174,7 @@ describe('RPC lot 3 : un élève n’agit plus sur le compte d’un autre', () =
 		for (const id of [aId, bId]) {
 			const { error } = await service
 				.from('student_buddies')
-				.insert({ student_id: id, palotin_type: 'giron' });
+				.upsert({ student_id: id, palotin_type: 'giron' }, { onConflict: 'student_id' });
 			expect(error).toBeNull();
 		}
 		const { error: succesError } = await service.from('achievements').insert({

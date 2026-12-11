@@ -35,6 +35,10 @@ export const RESOURCE_KINDS = [
 	'worksheet_exercise',
 	'question',
 	'assessment',
+	// Une SÉRIE de questions (`series`) : ce qu'on travaille en Automatismes.
+	// Distincte du contrôle (`assessment`), qui l'utilise : la même série peut
+	// donc apparaître deux fois au catalogue, chacune étiquetée.
+	'series',
 	'chapter',
 	'python_exercise',
 	'python_notebook',

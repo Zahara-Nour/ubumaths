@@ -70,8 +70,12 @@ export const AUTOMATISMES_LYCEE_STATISTIQUES =
 /** Renvois 1SPE-340, 4-049, 2-390, 2-383 du bloc « probabilités », chantier automatismes-lycee-probabilites. */
 export const AUTOMATISMES_LYCEE_PROBABILITES =
 	'supabase/migrations/20261201233723_automatismes_lycee_probabilites_renvois.sql';
+/** Points TCOMP-221, 334-338 sur « limites usuelles », 354 sur « positivité et inégalités », chantier questions-tcomp (lot 0b). */
+export const QUESTIONS_TCOMP_0B =
+	'supabase/migrations/20261211102140_questions_tcomp_0b_points_et_retags.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	QUESTIONS_TCOMP_0B,
 	AUTOMATISMES_LYCEE_PROBABILITES,
 	AUTOMATISMES_LYCEE_STATISTIQUES,
 	AUTOMATISMES_LYCEE_GEOMETRIE,

@@ -68,6 +68,8 @@ export const DOMAINS: Domain[] = [
 			'academic_periods',
 			'classes',
 			'class_members',
+			'class_groups',
+			'class_group_members',
 			'class_schedules',
 			'profiles',
 			'pending_students',
@@ -126,6 +128,7 @@ export const DOMAINS: Domain[] = [
 			'class_journal_',
 			'class_course_',
 			'journal_entry_',
+			'journal_homework_',
 			'student_checklist_progress'
 		]
 	},
@@ -137,6 +140,7 @@ export const DOMAINS: Domain[] = [
 	{ title: 'Dictionnaire (mots mathématiques)', match: ['dictionary_'] },
 	{ title: 'Révisions (SRS)', match: ['srs_'] },
 	{ title: 'Python', match: ['python_'] },
+	{ title: 'Blocs (exercices de programmation)', match: ['blockly_'] },
 	{
 		title: 'Messagerie, notifications, modération',
 		match: ['message', 'private_messages', 'conversation', 'moderation_logs', 'notification']
@@ -146,6 +150,7 @@ export const DOMAINS: Domain[] = [
 		title: 'Jeux, défis et récompenses',
 		match: [
 			'game_',
+			'grand_prix_',
 			'minesweeper_',
 			'mathemo_scores',
 			'riddle',

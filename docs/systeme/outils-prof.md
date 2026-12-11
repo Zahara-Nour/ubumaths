@@ -20,13 +20,14 @@ couvre:
   - 'src/routes/api/constructions/**'
   - 'src/routes/api/student/{shared-coursework,shared-materials}/**'
   - 'src/routes/api/teacher/categories/**'
+verifie: 2026-12-08
 ---
 
 # Outils du prof : tableau blanc, diaporamas, ancien tableur, kanban, anciennes constructions, Google Classroom
 
 > Six outils périphériques, sans doc jusqu'ici. Écrit depuis le code, le schéma
 > (`supabase/migrations/20260616220000_baseline_schema.sql` et suivantes) et un comptage
-> en lecture seule de la prod. Vérifié contre le code le 2026-10-11.
+> en lecture seule de la prod (2026-10-10, non revérifié). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## État d'un coup d'œil
 
@@ -93,7 +94,7 @@ ImageElement | GroupElement`), un fond uni, une surcouche optionnelle (image ou 
 
 ### Tests
 
-27 fichiers unitaires : `src/lib/whiteboard/__tests__/` (store, sélection, historique,
+28 fichiers unitaires : `src/lib/whiteboard/__tests__/` (store, sélection, historique,
 sérialisation, import PDF / image, export, formes, lissage…), `src/lib/whiteboard/core/__tests__/`
 (liaisons, routage coudé, extension de page), `src/lib/whiteboard/types/__tests__/binding-schema.test.ts`.
 Pas de test d'intégration (aucune RLS propre en jeu hors modèles).
@@ -195,7 +196,8 @@ de David, 2026-10-11) : les retirer couperait l'unique point d'entrée de la bar
 `src/lib/slides/core/__tests__/UbuMarkSlide.fragments.svelte.test.ts`,
 `src/lib/slides/core/__tests__/slide-theme.test.ts`,
 `src/lib/slides/core/__tests__/Deck.fleches.svelte.test.ts`,
-`src/lib/slides/actions/__tests__/inputFilter.svelte.test.ts`.
+`src/lib/slides/actions/__tests__/inputFilter.svelte.test.ts`,
+`src/lib/slides/actions/__tests__/keyboard.svelte.test.ts`.
 
 ---
 
@@ -266,8 +268,9 @@ Intégration : `tests/integration/kanban-rls.test.ts`, `tests/integration/kanban
 Le moteur **d'avant le DSL** (src/lib/constructions (sans « -v2 »), scripts en JSON plat, convertisseur XML
 → JSON) est retiré depuis le 2026-11-28 (écart M38) : la prod n'avait plus aucune construction
 au format JSON. Le système actuel est `constructions-v2` + `geometry-core`
-([geometrie/README.md](geometrie/README.md)) ; sa page `/constructions/conversion` traduit le
-XML **vers le DSL**. Deux morceaux gardés, déplacés :
+([geometrie/README.md](geometrie/README.md)) ; son convertisseur XML InstrumenPoche → DSL
+(`/constructions/conversion`) est retiré depuis le 2026-12-10. `src/routes/api/constructions/` (liste, création, `[id]`) est l'API de ce système actuel, pas de
+l'ancien. Deux morceaux gardés, déplacés :
 
 | Morceau                                        | Nouvelle place                               | Utilisé par                                            |
 | ---------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
@@ -289,8 +292,9 @@ rediriger vers `/dashboard` les pages `dashboard/teacher/settings/google`,
 `/api/google/**` et `api/whiteboard/export-to-classroom` répondent 403
 (`assertGoogleClassroomEnabled()`), sauf `auth/disconnect` et
 `auth/status` (B8 ; une intégration reste enregistrée en prod). **Drive n'en fait pas partie**
-(décision de David, 2026-10-11) : les routes `api/whiteboard/drive/*` et le bouton Drive du
-`FileDrawer` restent actifs, interrupteur coupé ou non. Tables, routes et dialogues
+(décision de David, 2026-10-11) : les routes `api/whiteboard/drive/*` ne sont pas gardées par
+l'interrupteur. Le bouton Drive du `FileDrawer`, lui, est masqué tant que le drapeau est à
+`false` (V5) : sans connexion Google possible, Drive est inatteignable (§ 1). Tables, routes et dialogues
 `src/lib/components/google/` sont conservés : remettre le drapeau à `true` rallume tout. La connexion Google (`GOOGLE_LOGIN_ENABLED`, autre drapeau)
 est décrite dans [auth.md](auth.md).
 
@@ -368,5 +372,5 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
    `src/routes/api/google/__tests__/interrupteur-google.test.ts` : 403 pour chaque méthode, sauf
    `auth/disconnect` et `auth/status`).
 5. **Diaporamas** : l'annotation (`AnnotatableSlide`, `WhiteboardSlide`, `slideAnnotationStore`)
-   n'est montée que par la démo `/dev/diaporama` (remise en place le 2026-10-11) ;
+   n'est montée que par les deux démos, `/dev/diaporama` et `/demo/diaporama` ;
    la brancher dans les carnets ou les séries en classe serait un choix de produit.

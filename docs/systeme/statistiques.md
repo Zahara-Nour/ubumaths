@@ -2,17 +2,18 @@
 couvre:
   - 'src/lib/statistics/**'
   - src/lib/utils/random.ts
-  - 'src/lib/atelier/{chart,compare,desk.svelte,filter,simulate}.ts'
+  - 'src/lib/atelier/{center-draw,chart,classes-command,compare,desk.svelte,dot-plot,filter,simulate}.ts'
   - 'src/lib/mathAST/cli/core/{law-commands,law-lines,law-calls}.ts'
   - src/lib/components/atelier/DataView.svelte
   - src/lib/ubumark/parser/stat-chart-parser.ts
   - src/lib/ubumark/types/stat-chart.ts
   - 'src/lib/ubumark/utils/{comparison-scene,scatter-lines,stat-chart-scene}.ts'
+verifie: 2026-12-08
 ---
 
 # Statistiques et probabilités (`src/lib/statistics/`)
 
-> Vérifié contre le code le 2026-10-10. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
 > (§ « Liens avec `mathAST` et `statistics` ») ; syntaxe des blocs statistiques :
 > [ubumark.md](ubumark.md) (genres de `stat-chart`). Cette doc ne décrit que le **calcul**.
 
@@ -29,51 +30,65 @@ lignes de texte** ; les scènes (diagrammes, courbes de densité) sont construit
 Termes ([CONTEXT.md](../../CONTEXT.md)) : **Série statistique** — toujours avec l'adjectif
 (sans lui, « série » = composition de questions) ; jamais `series` dans le code pour des données.
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
-36 modules, 20 fichiers de tests. Aucun point d'entrée unique (pas de `index.ts`) : on importe
+37 modules, 20 fichiers de tests. Aucun point d'entrée unique (pas de `index.ts`) : on importe
 le module voulu.
 
-| Fichier                                   | Rôle                                                                                                                                                                                       |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/lib/statistics/describe.ts`          | Série brute / à effectifs : `Summary`, tableau d'effectifs, fréquences de catégories                                                                                                       |
-| `src/lib/statistics/classes.ts`           | Série en classes `[a ; b[` : moyenne aux centres, médiane et quantiles interpolés                                                                                                          |
-| `src/lib/statistics/cumulative.ts`        | `reaches` / `isExactly` : comparer un cumul à un seuil (tolérance relative 1e-12)                                                                                                          |
-| `src/lib/statistics/cross-table.ts`       | Tableau croisé : totaux, fréquences, fréquences conditionnelles                                                                                                                            |
-| `src/lib/statistics/fit.ts`               | `fitAffine` : moindres carrés en flottants, paires complètes (atelier, `.linreg`)                                                                                                          |
-| `src/lib/statistics/bivariate.ts`         | Deux variables en fractions EXACTES : point moyen, droite, r, prévisions                                                                                                                   |
-| `src/lib/statistics/variable-change.ts`   | `z = ln(y)`, `t = x²`… : lecture, domaine, ajustement décimal, relation retrouvée                                                                                                          |
-| `src/lib/statistics/fraction.ts`          | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `div`, `sqrt` exacte                                                                                            |
-| `src/lib/statistics/exact-summary.ts`     | Les indicateurs et le tableau d'une série, en fractions (`exactSummary`), pour les valeurs pleines de `.stats`                                                                             |
-| `src/lib/statistics/random-variable.ts`   | Variable aléatoire finie : contrôle de la loi, E, V (König-Huygens), σ                                                                                                                     |
-| `src/lib/statistics/binomial.ts`          | B(n ; p) exacte, intervalle de fluctuation, seuil                                                                                                                                          |
-| `src/lib/statistics/geometric.ts`         | G(p) exacte : P(a ⩽ X ⩽ b), conditionnelle sans mémoire, moments, seuil                                                                                                                    |
-| `src/lib/statistics/uniform.ts`           | U(a ; b) discrète, exacte                                                                                                                                                                  |
-| `src/lib/statistics/density.ts`           | Lois à densité : uniforme U([a ; b]) exacte, exponentielle E(λ) et normale N(μ ; σ²)                                                                                                       |
-| `src/lib/statistics/threshold.ts`         | `findThreshold` : recherche dichotomique du seuil k, commune binomiale / géométrique                                                                                                       |
-| `src/lib/statistics/special-functions.ts` | ln Γ, gamma et bêta incomplètes régularisées, probabilités de Poisson et binomiale « brutes » (point-selle)                                                                                |
-| `src/lib/statistics/tails.ts`             | Queues (`TailPair`), P(a ⩽ X ⩽ b) sans perte, quantiles des lois en flottants (continues et discrètes)                                                                                     |
-| `src/lib/statistics/poisson.ts`           | P(λ) en flottants : P(X = k), queues, encadrement, quantile                                                                                                                                |
-| `src/lib/statistics/student.ts`           | T(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                  |
-| `src/lib/statistics/chi-squared.ts`       | χ²(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                 |
-| `src/lib/statistics/binomial-float.ts`    | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                                                                                                  |
-| `src/lib/statistics/law-events.ts`        | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue                                                                                    |
-| `src/lib/statistics/probability-text.ts`  | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ; `scientificNumberText` : tout nombre non nul, « 1,0 × 10⁻²² », « −2,7 × 10²² » |
-| `src/lib/statistics/law-sum.ts`           | Loi de X + Y (X, Y finies, indépendantes) par toutes les paires, sur dénominateurs communs (`finiteLawSum`)                                                                                |
-| `src/lib/statistics/law-quantile.ts`      | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher                                                                                |
-| `src/lib/statistics/approximation.ts`     | Approcher une loi : N et P choisies (mêmes moments), queues des deux lois, correction de continuité                                                                                        |
-| `src/lib/statistics/quantile-text.ts`     | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »                                                                                       |
-| `src/lib/statistics/sample.ts`            | Un échantillon pour l'inférence : n, x̄ et **s** (division par n − 1, D1) ; différences appariées                                                                                           |
-| `src/lib/statistics/hypothesis-tests.ts`  | Tests : proportion(s), moyenne z, Student (un, deux, apparié), khi-deux ; p-valeur, valeur critique                                                                                        |
-| `src/lib/statistics/confidence.ts`        | Intervalles de confiance d'une proportion (f ± z√(f(1 − f)/n)) et d'une moyenne (t ou z)                                                                                                   |
-| `src/lib/statistics/simulation.ts`        | Échantillonneurs (`LawSampler`) et simulations à graine                                                                                                                                    |
-| `src/lib/statistics/format.ts`            | Mise en forme française : `= 15,75` / `≈ 14,44`, lignes d'indicateurs, E/V/σ                                                                                                               |
-| `src/lib/statistics/rounding.ts`          | **L'arrondi d'affichage, une seule règle** : `roundExact`, `roundFraction` (exacts), `roundNumber` (flottants)                                                                             |
-| `src/lib/statistics/read-value.ts`        | Lire `12,5`, `1/6`, `−3` (virgule décimale, vrai signe moins)                                                                                                                              |
-| `src/lib/statistics/outcome.ts`           | `Outcome<T>` : une valeur ou un message français situé — jamais d'exception sur une saisie                                                                                                 |
-| `src/lib/statistics/limits.ts`            | `STATISTICS_LIMITS.maxValues` = 10 000 (plafond commun)                                                                                                                                    |
+| Fichier                                         | Rôle                                                                                                                                                                                                                |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/statistics/describe.ts`                | Série brute / à effectifs : `Summary`, tableau d'effectifs, fréquences de catégories                                                                                                                                |
+| `src/lib/statistics/more-indicators.ts`         | Mode, quartiles des deux moitiés (comparaison avec certaines calculatrices), coefficient de variation : `.stats` seulement                                                                                          |
+| `src/lib/statistics/classes.ts`                 | Série en classes `[a ; b[` : moyenne aux centres, médiane et quantiles interpolés                                                                                                                                   |
+| `src/lib/statistics/grouping.ts`                | Regrouper une liste brute en classes (pas et début, ou bornes écrites) ; largeur de départ ronde : `.classes` et l'histogramme réglable (L3b)                                                                       |
+| `src/lib/statistics/cumulative.ts`              | `reaches` / `isExactly` : comparer un cumul à un seuil (tolérance relative 1e-12)                                                                                                                                   |
+| `src/lib/statistics/cross-table.ts`             | Tableau croisé : totaux, fréquences, fréquences conditionnelles                                                                                                                                                     |
+| `src/lib/statistics/fit.ts`                     | `fitAffine` : moindres carrés en flottants, paires complètes (atelier)                                                                                                                                              |
+| `src/lib/statistics/bivariate.ts`               | Deux variables en fractions EXACTES : point moyen, droite, r, covariance, prévisions                                                                                                                                |
+| `src/lib/statistics/variable-change.ts`         | `z = ln(y)`, `t = x²`… : lecture, domaine, ajustement décimal, relation retrouvée                                                                                                                                   |
+| `src/lib/statistics/fraction.ts`                | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `div`, `sqrt` exacte                                                                                                                     |
+| `src/lib/statistics/exact-summary.ts`           | Les indicateurs et le tableau d'une série, en fractions (`exactSummary`), pour les valeurs pleines de `.stats`                                                                                                      |
+| `src/lib/statistics/random-variable.ts`         | Variable aléatoire finie : contrôle de la loi, E, V (König-Huygens), σ                                                                                                                                              |
+| `src/lib/statistics/binomial.ts`                | B(n ; p) exacte, intervalle de fluctuation, seuil                                                                                                                                                                   |
+| `src/lib/statistics/geometric.ts`               | G(p) exacte : P(a ⩽ X ⩽ b), conditionnelle sans mémoire, moments, seuil                                                                                                                                             |
+| `src/lib/statistics/uniform.ts`                 | U(a ; b) discrète, exacte                                                                                                                                                                                           |
+| `src/lib/statistics/density.ts`                 | Lois à densité : uniforme U([a ; b]) exacte, exponentielle E(λ) et normale N(μ ; σ²)                                                                                                                                |
+| `src/lib/statistics/threshold.ts`               | `findThreshold` : recherche dichotomique du seuil k, commune binomiale / géométrique                                                                                                                                |
+| `src/lib/statistics/special-functions.ts`       | ln Γ, gamma et bêta incomplètes régularisées, probabilités de Poisson et binomiale « brutes » (point-selle)                                                                                                         |
+| `src/lib/statistics/tails.ts`                   | Queues (`TailPair`), P(a ⩽ X ⩽ b) sans perte, quantiles des lois en flottants (continues et discrètes)                                                                                                              |
+| `src/lib/statistics/poisson.ts`                 | P(λ) en flottants : P(X = k), queues, encadrement, quantile                                                                                                                                                         |
+| `src/lib/statistics/student.ts`                 | T(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                                           |
+| `src/lib/statistics/chi-squared.ts`             | χ²(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                                          |
+| `src/lib/statistics/fisher.ts`                  | F(d₁ ; d₂), d₁, d₂ réels > 0 : densité, queues, encadrement, quantile ; la cote d'une loi bêta mise à l'échelle (L4a)                                                                                               |
+| `src/lib/statistics/gamma.ts`                   | Γ(k ; λ), forme k et **intensité** λ (Γ(1 ; λ) = E(λ), Γ(ν/2 ; 1/2) = χ²(ν)) : densité, queues, encadrement, quantile (L4a)                                                                                         |
+| `src/lib/statistics/beta.ts`                    | Bêta(a ; b) sur [0 ; 1] : densité, queues, encadrement, quantile cherché sur la cote x/(1 − x) ; fonctions « de la cote » reprises par Fisher (L4a)                                                                 |
+| `src/lib/statistics/two-parameter-densities.ts` | Fisher, gamma, bêta derrière une seule porte (L4b) : densité, queues, quantile, support, moments exacts (E de F pour d₂ > 2, V pour d₂ > 4), lois du cours qu'elles sont aussi (`twoParameterAlias`), bords infinis |
+| `src/lib/statistics/hypergeometric.ts`          | H(N ; K ; n) exacte (n tirages sans remise parmi N dont K succès, N ⩽ 1000) : P(X = k) sur le dénominateur C(N, n), tableau, E, V, refus des paramètres (L4a) ; queues en flottants (L4b-H)                         |
+| `src/lib/statistics/binomial-float.ts`          | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                                                                                                                           |
+| `src/lib/statistics/law-events.ts`              | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue                                                                                                             |
+| `src/lib/statistics/probability-text.ts`        | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ; `scientificNumberText` : tout nombre non nul, « 1,0 × 10⁻²² », « −2,7 × 10²² »                          |
+| `src/lib/statistics/law-sum.ts`                 | Loi de X + Y (X, Y finies, indépendantes) par toutes les paires, sur dénominateurs communs (`finiteLawSum`)                                                                                                         |
+| `src/lib/statistics/law-quantile.ts`            | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher                                                                                                         |
+| `src/lib/statistics/approximation.ts`           | Approcher une loi : N et P choisies (mêmes moments), B(n ; K/N) pour H (L4b-H), queues des deux lois, correction de continuité                                                                                      |
+| `src/lib/statistics/quantile-text.ts`           | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »                                                                                                                |
+| `src/lib/statistics/sample.ts`                  | Un échantillon pour l'inférence : n, x̄ et **s** (division par n − 1, D1) ; différences appariées                                                                                                                    |
+| `src/lib/statistics/hypothesis-tests.ts`        | Tests : proportion(s), moyenne z, Student (un, deux, apparié), khi-deux ; p-valeur, valeur critique                                                                                                                 |
+| `src/lib/statistics/confidence.ts`              | Intervalles de confiance d'une proportion (f ± z√(f(1 − f)/n)) et d'une moyenne (t ou z)                                                                                                                            |
+| `src/lib/statistics/confidence-simulation.ts`   | Cent intervalles tirés (L2h) : `drawProportionIntervals`, `drawMeanIntervals` (Student), valeur critique calculée une fois, s'ils contiennent la vraie valeur                                                       |
+| `src/lib/statistics/simulation.ts`              | Échantillonneurs (`LawSampler`) et simulations à graine                                                                                                                                                             |
+| `src/lib/statistics/format.ts`                  | Mise en forme française : `= 15,75` / `≈ 14,44`, lignes d'indicateurs, E/V/σ                                                                                                                                        |
+| `src/lib/statistics/rounding.ts`                | **L'arrondi d'affichage, une seule règle** : `roundExact`, `roundFraction` (exacts), `roundNumber` (flottants)                                                                                                      |
+| `src/lib/statistics/read-value.ts`              | Lire `12,5`, `1/6`, `−3` (virgule décimale, vrai signe moins)                                                                                                                                                       |
+| `src/lib/statistics/outcome.ts`                 | `Outcome<T>` : une valeur ou un message français situé — jamais d'exception sur une saisie                                                                                                                          |
+| `src/lib/statistics/limits.ts`                  | `STATISTICS_LIMITS.maxValues` = 10 000 (plafond commun)                                                                                                                                                             |
 
-Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin relatif).
+Imports hors du module, par chemins relatifs : `RandomSource` de `src/lib/utils/random.ts`
+(`simulation.ts`, `confidence-simulation.ts`) et `groupNumberText` de
+`src/lib/mathAST/digit-grouping.ts` (`simulation.ts`, messages).
+
+_Vérifié le 2026-12-08._
 
 ## Ce que le module calcule
 
@@ -84,27 +99,45 @@ Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin
   version sans message (`Summary | null`) ; le bloc ` ```boite-a-moustaches ` l'appelle pour sa
   boîte `données:` (min, `q1`, `median`, `q3`, max), sans autre calcul de quartile — l'attendu
   d'une boîte à construire avec `données:` aussi.
-- `summarizeTable(values, counts)` → `Outcome<FrequencyTable>` : lignes triées et **fusionnées**
+- `summarizeTable(values, counts)` → `Outcome<FrequencyTable> | null` : lignes triées et **fusionnées**
   par valeur (fréquence, effectif cumulé, fréquences cumulées croissante et décroissante) + le
   `Summary`. Les effectifs peuvent être des pourcentages (seules les proportions comptent).
 - `categoryFrequencies(counts)` : fréquences d'une variable qualitative, dans l'ordre donné.
-- `summarizeClasses(classes)` → `ClassSummary` : par classe amplitude, **densité**
+- `summarizeClasses(classes)` → `Outcome<ClassSummary> | null` : par classe amplitude, **densité**
   (effectif / amplitude = hauteur d'histogramme), fréquences cumulées ; moyenne aux centres,
   indice de la classe médiane, médiane estimée par interpolation linéaire.
   `estimateClassQuantile(classes, percent)` : même interpolation pour un quantile quelconque.
+- `more-indicators.ts` (lois-post-bac, L3a ; D8), sur les lignes fusionnées de `summarizeTable`
+  (une série à effectifs n'est jamais dépliée) : `modeOf` (toutes les valeurs ex aequo),
+  `halvesQuartiles` (Q1 et Q3 par la méthode des deux moitiés, la médiane exclue si n est impair :
+  celle de TI « 1-Var Stats » et de Casio réglé sur « Std » ; null pour un effectif total de 1),
+  `variationCoefficient` (σ / moyenne en %, null si la moyenne n'est pas strictement positive,
+  Q-L3-2). **Les quartiles de l'Atelier restent ceux du programme** : `.stats` n'écrit les deux
+  moitiés qu'à côté, et seulement quand ils diffèrent. Ni la vue Données ni les blocs ne les écrivent.
+- `grouping.ts` (lois-post-bac, L3b ; D6, D8) : `groupIntoClasses(values, spec)` regroupe une
+  liste brute, par un pas (`{ kind: 'step', width, start? }`, la première classe au multiple du
+  pas au-dessous du minimum sans `start`) ou des bornes (`{ kind: 'bounds', bounds }`). Une valeur
+  sur une borne va dans la classe qui commence là ; le maximum sur la dernière borne va dans la
+  dernière classe, alors **fermée** (`lastClosed`). Refus : pas nul ou négatif, bornes non
+  croissantes, valeurs hors des classes (« 3 valeurs sont hors des classes : 2, 25, 31. », dix
+  citées au plus), plus de 50 classes (`MAX_GROUPED_CLASSES`). Les bornes passent par
+  `cleanDecimal` (12 chiffres significatifs : 0,1 × 3 = 0,3). `defaultClassWidth` : la plus petite
+  largeur 1, 2 ou 5 × 10ᵏ qui donne au plus 12 classes (1 si toutes les valeurs sont égales).
 - `crossTable(counts, mode)` : modes `effectifs`, `fréquences`, `fréquences par ligne`,
   `fréquences par colonne` (`CrossTableMode`) ; `null` dans une case quand le total de sa ligne
   ou colonne est nul.
+
+_Vérifié le 2026-12-08._
 
 ### Deux variables (`fit.ts`, `bivariate.ts`, `variable-change.ts`)
 
 Trois ajustements affines coexistent, chacun pour un usage :
 
-| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                      |
-| -------------- | ------------------- | ------------------------------------------------ | ------------------------------------------------ |
-| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`), `.linreg`            |
-| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement`        |
-| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels) |
+| Fonction       | Arithmétique        | Rend                                                                                                                      | Utilisé par                                           |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées                                                                                 | atelier (`desk.svelte.ts`)                            |
+| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), covariance (division par n, écrite par `.ajustement` seulement, Q-L3-3), min/max x | bloc ` ```nuage `, atelier, `.ajustement` / `.linreg` |
+| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                                                                                            | changement de variable (ln, log, √ irrationnels)      |
 
 - Prévisions exactes : `predictY`, `predictX` (null si pente nulle), `isInterpolation`
   (x dans l'étendue observée, bornes comprises). Leurs lignes (`exactPredictionLines`,
@@ -119,7 +152,9 @@ Trois ajustements affines coexistent, chacun pour un usage :
   1/√ ajoutés pour le BO de Tle techno, outil 42) ; `changeDomainProblem`
   situe la valeur interdite ; `transformValue`, `squaredSign` (branche de ± √ pour un carré) ;
   `relationY`, `relationX`, `relationPole` donnent la relation retrouvée entre x et y, avec
-  `'overflow'` au-delà de `MAX_COMPUTED_VALUE` (1e15).
+  `'overflow'` au-delà de `MAX_COMPUTED_VALUE` (1e15) pour `relationY` et `relationX`.
+
+_Vérifié le 2026-12-08._
 
 ### Lois (`random-variable.ts`, `binomial.ts`, `geometric.ts`, `uniform.ts`, `density.ts`)
 
@@ -139,20 +174,47 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   `normalProbability`, `normalDensity`, `normalMoments` ; quantiles `normalQuantileOf`,
   `exponentialQuantile`.
 - **Poisson, Student, khi-deux, binomiale au-delà de n = 1000** (chantier
-  [lois-post-bac](../wip/lois-post-bac-progress.md), PR L1a, 2026-12-06) : flottants, mêmes
+  [lois-post-bac](../archive/wip/lois-post-bac/lois-post-bac-progress.md), PR L1a, 2026-12-06) : flottants, mêmes
   quatre fonctions pour chaque loi — masse ou densité, queues (`…Tails` : P(X ⩽ x) et
   P(X > x)), encadrement (`…Probability`, `null` : pas de borne), quantile (`…Quantile`,
   `Tail` = `lower` | `upper`). Plafonds `POISSON_MAX_LAMBDA`, `STUDENT_MAX_DF`,
-  `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶). Lois discrètes : une borne non entière
+  `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶) ; les trois premiers ne sont lus par aucun
+  code : le parseur du bloc borne λ et ν par sa propre constante `POST_BAC_MAX_PARAMETER` (10⁶).
+  Lois discrètes : une borne non entière
   est ramenée aux entiers qu'elle encadre (P(X ⩽ 2,5) = P(X ⩽ 2), P(X ⩾ 2,5) = P(X ⩾ 3)). Au bloc
   ```loi et dans l'Atelier depuis la PR L1b (2026-12-06) : `X ~ P(λ)`, `T ~ T(ν)`,
-  `K ~ χ²(ν)`, `X ~ B(n ; p)` jusqu'à n = 10⁶ — voir § Conventions, point 11.
+  `K ~ χ²(ν)`, `X ~ B(n ; p)` jusqu'à n = 10⁶ — voir § Conventions, points 10 et 13.
+- **Fisher, gamma, bêta** (lot 4, PR L4a pour le calcul, L4b pour le bloc et l'Atelier,
+  2026-12-08) : `fisher.ts`, `gamma.ts`, `beta.ts`, servis au bloc par
+  `two-parameter-densities.ts` (`TwoParameterLaw` : `first`, `second` en fractions). Au bloc
+  ```loi : `F ~ F(d₁ ; d₂)`, `G ~ Γ(k ; λ)` (intensité λ, Q-L4-2), `Y ~ Bêta(a ; b)`, paramètres
+  réels dans ]0 ; 10⁶] ; E, V, σ exacts, probabilités par les queues. Γ(1 ; λ) se dit
+  « c’est-à-dire E(λ) », Γ(ν/2 ; 1/2) « c’est-à-dire χ²(ν) », Bêta(1 ; 1) « c’est-à-dire loi
+  uniforme sur [0 ; 1] ». Une courbe qui part de l'infini (d₁ < 2, k < 1, a < 1, b < 1) est
+  coupée au haut du cadre, par le bord où elle monte. Pas de tirage ni de loi d'une somme (E et
+  V seulement), Q-L4-4 ; `.approcher G par N` marche (même E et même V).
+- **Hypergéométrique** (lot 4, PR L4a pour le calcul, L4b-H pour le bloc et l'Atelier,
+  2026-12-09) : `hypergeometric.ts`, exacte (BigInt sur C(N, n)) ; `hypergeometricTails` donne
+  les queues en flottants, chacune sommée à part (approximation, curseur de F, quantiles). Au
+  bloc ```loi : `X ~ H(N ; K ; n)` ou `Hypergéométrique(…)`, N, K, n entiers, K ⩽ N, n ⩽ N,
+  N ⩽ 1 000 ; valeurs de max(0, n − (N − K)) à min(n, K), tableau et bâtons comme la loi
+  binomiale (`LawData.hypergeometric`) ; une seule valeur possible : « X = 5 à coup sûr » dans
+  le titre. Loi finie à part entière : somme `S = X + Y`, tirages (`.confiance X`,
+  `.échantillons X`), `.test adéquation ; L ; X`. Approchée par B(n ; K/N) (`approximation: B`,
+  `chooseBinomial`, Q-L4-3 (a)) : bâtons hachurés de 0 à n, et la condition usuelle n ⩽ N/10
+  rappelée dans l'annonce, « non remplie » quand elle ne l'est pas ; N et P l'approchent aussi.
+  Exception à la règle « un événement impossible ou certain n'a pas d'approximation » (David,
+  2026-12-09, L4b-H-bis) : sous H approchée par B seulement, P(X ⩽ 2) = 0 de H(10 ; 8 ; 5) garde
+  sa ligne « avec B(5 ; 0,8) : ≈ 0,058 », sauf si B le dit impossible (ou certain) aussi.
 - **Somme de deux lois finies** (`law-sum.ts`, PR L1e, 2026-12-06) : `finiteLawSum(x, y,
 maxValues)` additionne chaque paire de valeurs, garde les numérateurs sur un dénominateur commun
-  et ne réduit qu'une fois par valeur de S (`Fraction.sum`) ; au-delà de `maxValues` valeurs
-  distinctes, il rend leur nombre sans calculer. `randomVariable` passe aussi par `Fraction.sum`
-  (B(500 ; 0,3) + B(499 ; 0,5) : 2,2 s → 0,34 s). Les familles (B + B, P + P…) sont reconnues
-  plus haut, dans `ubumark/utils/law-sum.ts`.
+  et ne réduit qu'une fois par valeur de S ; au-delà de `maxValues` valeurs distinctes, il rend
+  leur nombre (compté avant tout calcul pour des valeurs entières). `randomVariable` réduit lui
+  aussi une seule fois, par `Fraction.sum` (B(500 ; 0,3) + B(499 ; 0,5) : 2,2 s → 0,34 s, non
+  vérifié le 2026-12-08). Les familles (B + B, P + P…) sont reconnues plus haut, dans
+  `ubumark/utils/law-sum.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Seuils (`threshold.ts`)
 
@@ -161,6 +223,8 @@ maxValues)` additionne chaque paire de valeurs, garde les numérateurs sur un d�
 de l'événement : décroissante pour `>` / `⩾`, croissante pour `<` / `⩽`. Recherche
 dichotomique, comparaisons en entiers (`atMost`, `atLeast`). `open` (géométrique : le support
 continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus grand k ».
+
+_Vérifié le 2026-12-08._
 
 ### Simulation et échantillonnage (`simulation.ts`)
 
@@ -178,11 +242,14 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   fréquence observée de l'application Hasard de la calculatrice, qui n'affiche aucune
   probabilité théorique, [calculatrice.md](calculatrice.md)),
   `simulateSamples` / `simulateLawSamples` (N échantillons de taille n, nombre de moyennes à
-  au plus 2σ/√n de μ). Bornes : `SIMULATION_LIMITS` (100 000 tirages, 10 000 pour la moyenne
+  au plus 2σ/√n de μ ; leur boucle, `drawSampleMeans`, sert aussi la loi retenue d'une variable
+  et le curseur n du théorème central limite, L3g ; `checkSampleCounts` dit les bornes). Bornes : `SIMULATION_LIMITS` (100 000 tirages, 10 000 pour la moyenne
   courante, 1 000 × 1 000 pour les échantillons). Les nombres des messages sont groupés par
   trois dès 5 chiffres (`100 000`, mais `1000`, règle du BIPM, `mathAST/digit-grouping.ts`).
 - Le hasard vient d'une `RandomSource` : avec une graine (`createRandomSource(seed)`), les
   mêmes tirages à chaque fois (un atelier partagé montre ce qu'a vu l'élève).
+
+_Vérifié le 2026-12-08._
 
 ### Lecture et mise en forme (`read-value.ts`, `fraction.ts`, `format.ts`)
 
@@ -202,6 +269,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   rend à la virgule ; les blocs et la vue Données écrivent dans la langue du document. `formatSummary`,
   `formatStatNumber`, `formatApproxValue` et les fonctions de `scatter-lines.ts` la reçoivent
   (`writingLocale` : la langue des phrases ; `withDecimalMark` : le séparateur).
+
+_Vérifié le 2026-12-08._
 
 ## Conventions mathématiques non évidentes
 
@@ -262,11 +331,14 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     `tails.ts`) : chaque queue est calculée directement quand elle est petite, jamais
     « 1 − l'autre » (P(T > 100) pour T(5) juste à 10 chiffres) ; P(X = k) par le point-selle de
     Loader (erreur de Stirling δ et déviance bd0), pas par une différence de ln Γ qui perdrait
-    ~ 10⁻⁹ pour n = 10⁶ ; P(a ⩽ X ⩽ b) par la différence de deux queues du même côté. Gamma et
+    ~ 10⁻⁹ pour n = 10⁶ ; P(a ⩽ X ⩽ b) par la différence de deux queues du même côté quand les
+    deux bornes sont dans la même moitié de la loi, sinon 1 moins les deux queues extérieures
+    (`betweenTails`). Gamma et
     bêta incomplètes : série, ou fraction continue de DLMF 8.9.2 et 8.17.22 évaluée par un seul
     algorithme de Lentz modifié (Thompson et Barnett, 1986). Réécrit depuis les formules, aucun
     code repris (décision de David du 2026-12-06). Limite connue : χ² à ν < 10⁻³, la queue haute
-    sous x < ν/2 + 1 vient de 1 − P (écart ~ 10⁻⁹ pour ν = 10⁻⁶), hors des usages scolaires.
+    sous x < ν + 2 (x/2 < ν/2 + 1 pour la gamma) vient de 1 − P (écart relatif ~ 10⁻⁹ pour
+    ν = 10⁻⁶), hors des usages scolaires.
 14. **Quantiles** (`tails.ts`) : loi à densité, x tel que P(X ⩽ x) = p (`lower`) ou
     P(X > x) = p (`upper`), Newton sur ln(queue) dans un encadrement, sur ln x pour un support
     [0 ; +∞[ (χ² près de 0) ; loi discrète, le plus petit k tel que P(X ⩽ k) ⩾ p ou
@@ -279,7 +351,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     Q-L1-3) : `law-quantile.ts` pour les lois discrètes (binomiale exacte ou en flottants,
     géométrique, Poisson, uniforme, loi donnée par un tableau). Règles : `⩽` → le plus petit k
     tel que P(X ⩽ k) ⩾ p ; `<` → P(X < k) ⩾ p ; `>` → P(X > k) ⩽ p ; `⩾` → P(X ⩾ k) ⩽ p ;
-    deux « ? » → la règle de `intervalle:` (a le plus petit avec P(X < a) ⩽ α/2, b le plus petit
+    deux « ? » → la règle de `intervalle:` (a le plus grand avec P(X < a) ⩽ α/2, b le plus petit
     avec P(X > b) ⩽ α/2) ; écrits avec `<`, a et b sont décalés d'un cran vers l'extérieur
     (a − 1 et b + 1, point d'avant et d'après pour un tableau, une unité plus loin hors du
     tableau) pour que P(a < X < b) soit vrai. k hors du support (B(2 ; 0,5), `P(X ⩾ ?) = 0,2`)
@@ -295,8 +367,10 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     `seuil:` de la binomiale au-delà de n = 1000, même recherche que `findThreshold`.
 16. **Approximations annoncées** (`approximation: N`, `.approcher X par N`, PR L1d, 2026-12-06,
     phase 0 § 4, Q-L1-5 (a)) : `approximation.ts`. N : la loi normale de même espérance et même
-    variance (refusée pour une loi déjà normale, T(ν) avec ν ⩽ 2, une loi d'une seule valeur) ;
+    variance (refusée pour une loi déjà normale, T(ν) avec ν ⩽ 2, F(d₁ ; d₂) avec d₂ ⩽ 4, une loi d'une seule valeur) ;
     P : la loi de Poisson de même espérance (lois à valeurs entières seulement, espérance > 0).
+    B (PR L4b-H) : B(n ; K/N) pour H(N ; K ; n) seulement, les mêmes tirages avec remise, la
+    condition n ⩽ N/10 dite ; la binomiale qui approche se dessine en bâtons hachurés, comme P.
     Pas de règle « valable si n ⩾ 30 » : l'écart est affiché, à deux chiffres significatifs, lu
     sur les événements contraires quand la probabilité dépasse ½ (P(X ⩽ 60) pour B(100 ; 0,3) :
     1,4 × 10⁻¹⁰ contre 2,9 × 10⁻¹¹, sans soustraction à 1). D'une loi à valeurs entières vers
@@ -309,7 +383,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     absent (plus de 60 valeurs) : une mention dessous le dit, avec la probabilité des valeurs
     non représentées (L1d-bis ; détail dans [ubumark.md](ubumark.md)).
 17. **Tests d'hypothèse et intervalles de confiance** (PR L2a, 2026-12-07, phase 0 du lot 2,
-    `docs/wip/lois-post-bac-phase0-lot2.md`) : `hypothesis-tests.ts` calcule la statistique, sa loi
+    `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`) : `hypothesis-tests.ts` calcule la statistique, sa loi
     sous H₀ (`NullLaw` : N(0 ; 1), T(ν), χ²(ν)), la p-valeur (`pValueOf`, par les queues précises du
     lot 1 : bilatérale = 2 × P(S > |s|), jamais 1 − l'autre queue) et la valeur critique d'un seuil
     (`criticalValue`) ; **il ne conclut jamais** (D2 : la phrase « on rejette H₀ » est à l'appelant).
@@ -322,7 +396,12 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     sans refuser. Khi-deux : tableau observé / attendu / contributions, cases attendues < 5
     signalées (`smallExpected`), jamais regroupées en silence (Q-L2-4). Intervalles
     (`confidence.ts`) : proportion f ± z √(f(1 − f)/n), bornes ramenées dans [0 ; 1] (`clamped`,
-    Q-L2-5) ; moyenne x̄ ± t s/√n (T(n − 1)) ou x̄ ± z σ/√n. **s** (`sample.ts`) en deux passes
+    Q-L2-5) ; moyenne x̄ ± t s/√n (T(n − 1)) ou x̄ ± z σ/√n. **Branchés à l'Atelier** par `.confiance` (PR L2g,
+    `atelier/confidence-command.ts`, syntaxe dans `atelier-syntaxe.md`) : bornes arrondies vers
+    l'extérieur, lecture sur les intervalles, jamais sur p. Cent intervalles (PR L2h,
+    `confidence-simulation.ts`) : `count` échantillons tirés à graine (10 à 1000, n ⩽ 1000), un
+    tirage du hasard par épreuve de Bernoulli ou par valeur d'une loi (inversion,
+    `atelier/law-draw.ts`) ; un échantillon sans dispersion donne un intervalle réduit à un point. **s** (`sample.ts`) en deux passes
     corrigées (juste pour 10⁹ + 0,1 ; 10⁹ + 0,2…). Welch : erreur-type et ν calculés sur des rapports à la plus grande
     valeur (`Math.hypot`, poids w₁ et w₂), aucun carré qui déborde ou s'annule pour s = 10⁻²⁰⁰ ou 10¹⁵⁵.
     Résumé impossible (moyenne ou s non fini, s < 0, valeur non finie) : `RangeError`, jamais le
@@ -330,7 +409,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     58 sur 40, seuil, niveau) : `RangeError` ; données qui rendent la statistique indéfinie
     (s = 0, aucune réussite des deux côtés, ligne vide d'un tableau croisé) : `Outcome` en échec,
     message en français. **Branché à l'Atelier** par `.test` (PR L2b, `atelier/test-command.ts`) :
-    une proportion, deux proportions, une moyenne à σ connu ; la phrase de décision (« on rejette
+    une proportion, deux proportions, une moyenne à σ connu, puis Student (un échantillon, deux
+    échantillons, apparié ; PR L2c) et le khi-deux (ci-dessous) ; la phrase de décision (« on rejette
     H₀ », « on ne rejette pas H₀ », jamais « on accepte ») ou, sans seuil, une lecture de la
     p-valeur ; une proportion aux conditions non remplies : avertissement en tête, p-valeur de z
     dite « approximation peu fiable ici », et **la p-valeur exacte décide seule** (lecture ou
@@ -357,17 +437,91 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     `.croiser`, `crossCounts`) ; calcul `goodnessOfFitTest` / `independenceTest` (L2a). Effectif
     attendu < 5 : le test se fait, l'avertissement en tête nomme les effectifs (Q-L2-4). Sous la
     réponse, le tableau observé / attendu / contributions, puis le dessin de χ²(ν) ; « Ouvrir la
-    loi » écrit `.khideux K 2 P(K ⩾ 3,04)`. **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
+    loi » écrit `.khideux K 2 P(K ⩾ 3,04)`. **Mosaïque** (PR L2f, Q-L2-7) : sous `.croiser L M`, le
+    bouton « Mosaïque » ; sous `.test indépendance`, d'office après le dessin de χ²(ν). Une colonne
+    par modalité de M, de largeur proportionnelle à son effectif, découpée selon les fréquences
+    conditionnelles de L (`mosaic-scene.ts`). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
-    (`formatSummary` inchangé).
+    (`formatSummary` inchangé) ; ce s est recalculé là de la variance (√(V × n/(n − 1))), pas
+    par `sample.ts`. **Indicateurs de D8** (PR L3a, phase 0 du lot 3 § 1 et § 2 ;
+    `withMoreIndicators`, `web-repl-engine.ts`) : dans `.stats`, « Mode : 15 (3 fois) » après la
+    médiane (ex aequo nommés jusqu'à 5, « (effectif 8) » pour une série à effectifs, « aucune
+    valeur ne revient »), « (méthode des deux moitiés, celle de certaines calculatrices : Q1 = … ;
+    Q3 = …) » après Q3 quand ils diffèrent du programme, « Coefficient de variation ≈ 26,67 %
+    (σ / moyenne) » en dernier (espace insécable avant %) ; dans `.ajustement` / `.linreg`, sans
+    changement de variable, « Covariance cov(x ; y) = … (division par n) » après r. Le bloc
+    ` ```nuage `, la vue Données et l'action « Ajustement affine » ne changent pas (Q-L3-3).
+    **Nuage aux points qu'on déplace** (PR L3e, phase 0 du lot 3 § 6, Q-L3-5 (a)) : sans
+    changement de variable et jusqu'à 50 points, le moteur rend les valeurs lues (`cloud`) et
+    l'Atelier dessine le nuage sous la ligne (`atelier/scatter-drag.ts`, dessin de départ par le
+    parseur du bloc ` ```nuage `, axes nommés comme les listes de `.ajustement L : M`). Un point
+    glissé (souris, doigt, flèches du clavier) est aimanté à la précision des données, jamais plus
+    fin qu'un dixième de graduation arrondi à une puissance de dix, et reste dans le cadre ; la
+    droite (coupée au cadre), G et r se recalculent en fractions exactes (`bivariateFit`), mêmes
+    textes que le bloc. Abscisses toutes égales : « Les abscisses sont toutes égales : pas de
+    droite des moindres carrés. », les points restent. La ligne et les listes ne changent pas :
+    « Revenir » remet les points, « Écrire » ajoute `.ajustement` avec les valeurs du dessin et les
+    prévisions de la ligne. `pnpm math` garde le texte seul.
+    **Carrés des écarts et droite à la main** (PR L3f, § 6, Q-L3-6 (a)) : deux boutons sous le
+    dessin. « Carrés des écarts » dessine, pour chaque point, le carré dont le côté est l'écart
+    vertical à la droite (à droite du point, à gauche s'il sortirait du cadre ; coupé au cadre) et
+    écrit « Somme des carrés des écarts : S ≈ … », exacte en fractions. « Droite à la main » pose
+    une droite horizontale à la hauteur de G, à deux poignées aux abscisses fixes (à un cinquième
+    du cadre de chaque bord), qu'on monte ou descend, aimantées comme les points ; s'écrivent « Ta
+    droite : y = … », sa somme, puis celle des moindres carrés « (la plus petite) » (« : ta droite
+    est celle-ci » si elles sont égales). Les carrés dessinés sont alors ceux de la droite à la
+    main. Abscisses toutes égales : ni carré ni somme des moindres carrés, la droite à la main
+    garde les siens. « Écrire » n'écrit que les points.
+    **Clavier du nuage** (décidé le 2026-12-08, PR L3f) : un seul arrêt de Tab pour tout le
+    nuage ; flèches pour déplacer (Maj : dix crans), Tab / Maj + Tab d'un point à l'autre puis aux
+    deux poignées, en boucle ; Échap rend la main (le Tab suivant sort, un second Échap remonte à
+    la console) ; la zone lue (`aria-live`) dit le point, la droite, G et r une demi-seconde après
+    le dernier cran (`SPOKEN_DELAY_MS`), le texte visible n'est pas relu à chaque cran.
+    **Regrouper en classes** (PR L3b, phase 0 du lot 3 § 3, Q-L3-1 (a)) : `.classes`
+    (`atelier/classes-command.ts`, syntaxe dans [atelier-syntaxe.md](atelier-syntaxe.md)) et
+    l'action « Histogramme » de la carte d'une liste de nombres (vue Données,
+    `components/atelier/ListHistogram.svelte`). Le dessin passe par le parseur du bloc
+    ` ```histogramme ` ; au-delà de ses 20 classes, des classes de même largeur gardent leur dessin
+    (le bloc est lu sur ses 20 premières, puis reçoit toutes les classes), et `boundTicks`
+    (`stat-chart-scene.ts`) n'écrit qu'une étiquette de borne sur `stride` (11 au plus). Le bloc,
+    à 20 classes au plus, ne change pas. Classes inégales au-delà de 20 : le tableau, et
+    « Histogramme impossible : … » à la place du dessin.
+    **Diagramme en points** (PR L3c, phase 0 du lot 3 § 4, Q-L3-4 (a)) : l'action « Diagramme en
+    points » de la carte d'une liste de nombres (vue Données) dessine un point par individu, empilé
+    au-dessus de sa valeur EXACTE (12,1 et 12,15 restent deux colonnes), sur un axe à pas rond
+    (1, 2 ou 5 × 10ᵏ) ; moyenne (▲) et médiane du programme (△) sous l'axe, nommées dans une
+    légende. Calcul dans `atelier/dot-plot.ts` (`dotPlotOf`, `listDotPlot`), dessin SVG propre
+    dans `components/atelier/ListDotPlot.svelte` (aucun bloc de document). Au-delà de 100
+    individus ou de 40 valeurs distinctes (`DOT_PLOT_LIMITS`) : refus, « Prends l'histogramme. »
+    et un bouton « Voir l'histogramme ».
+    **Théorème central limite** (PR L3g, phase 0 du lot 3 § 7, Q-L3-7 (a)) : `.échantillons X 1000
+30` tire N échantillons de taille n de la **loi retenue** de X (`atelier/law-draw.ts`, mêmes
+    lois et mêmes refus que `.confiance X` : Student, khi-deux, Fisher, gamma, bêta, somme refusés ; H(N ; K ; n) tirée par ses probabilités exactes ; `LawDraw` porte
+    V(X)) ; « μ = E(X) = 2 » (ou « ≈ » au millième), σ, 2σ/√n et la phrase de `.échantillons L M N
+n`, gardée. Sous l'histogramme des deux écritures (`atelier/sample-means.ts`,
+    `components/atelier/SampleMeansView.svelte`) : « Courbe N(μ ; σ²/n) » ramène l'histogramme à
+    une aire de 1 (axe « Densité », `withNormalCurve` de `simulation-scene.ts`) et superpose la
+    densité normale, coupée au cadre (absente si σ = 0) ; un curseur n de 1 à 100 (jusqu'au n tapé
+    s'il est plus grand) retire les N échantillons à la même graine, classes de μ ± k·σ/√n comme la
+    ligne, la phrase « n = 7 : … » dessous ; « Revenir » remet le n tapé, « Écrire » ajoute la même
+    commande au n du curseur. Au n tapé, le dessin est celui de la ligne (même tirage).
+    **Centrer-réduire et tirer** (PR L3h, phase 0 du lot 3 § 8, Q-L3-8 (c), Q-L3-9 (a)) :
+    `.centrer L` et `.tirer L 5` (`atelier/center-draw.ts`, syntaxe dans
+    [atelier-syntaxe.md](atelier-syntaxe.md)) créent une liste. z = (x − x̄) / σ au millième, σ
+    tiré de `sampleSummary` (s × √((n − 1)/n)), s avec `avec s` ; le tirage passe par
+    `createRandomSource(graine)` : `shuffled` sans remise, `randomIndex` avec remise.
+
+_Vérifié le 2026-12-08._
 
 ## Qui l'utilise
 
 - **Atelier** : `src/lib/atelier/desk.svelte.ts` (indicateurs, `fitAffine`, `bivariateFit`,
   `randomVariable`), `src/lib/atelier/simulate.ts` (`.simuler`, `.fréquence`, `.échantillons`),
+  `src/lib/atelier/sample-means.ts` (le curseur n et la courbe N(μ ; σ²/n) sous `.échantillons`, L3g),
   `src/lib/atelier/parse.ts` (`readListValue`), `src/lib/atelier/chart.ts`,
-  `src/lib/atelier/compare.ts`, `src/lib/atelier/filter.ts`,
+  `src/lib/atelier/compare.ts` (`.comparer`, de 2 à 5 séries : `summarizeList` pour le tableau et
+  les cinq valeurs de chaque boîte, quartiles du programme, L3d), `src/lib/atelier/filter.ts`,
   `src/lib/mathAST/cli/core/law-commands.ts` (les commandes de lois, au REGISTRE depuis la PR
   C8b de `registre-reference`, 2026-12-03 : `lawCommand`, `lawEvent`, `lawQuantities` ; `E(X)`,
   `V(X)`, `σ(X)` et plusieurs questions séparées par « ; » tapées seules, `lawMoment` et
@@ -390,6 +544,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `src/lib/components/atelier/DataView.svelte` (la grille :
   aperçu des listes par `summarizeList` ; une case ordinaire se lit par `readListValue`, via
   `plainValue` de `src/lib/atelier/formula.ts`).
+  Les autres lecteurs de `readListValue` dans l'atelier : `grid.ts`, `grid-functions.ts`,
+  `tabulate.ts`, `from-python.ts` ; les tests et intervalles : `test-command.ts`,
+  `chi-squared-test.ts`, `confidence-command.ts`, `law-draw.ts`.
   Détails : [atelier.md](atelier.md).
 - **Moteur web** : `src/lib/mathAST/cli/web/web-repl-engine.ts` (`.stats`, `.ajustement`,
   `.linreg`), par **chemins relatifs**.
@@ -421,6 +578,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   construire dessinées en vert (`spec.solvedBars`, plus de `toPlace` : `findBarsToPlace` le saute),
   échelle à choisir remplacée par la juste (`adaptedScale`) — [ubumark.md](ubumark.md).
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 1. **Aucun import `#lib`** dans `src/lib/statistics/` : `mathAST` l'importe par chemin relatif
@@ -428,13 +587,18 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 2. **Une seule source** : un indicateur, une loi, un texte d'indicateurs ne se recalculent pas
    ailleurs ; l'atelier et les fiches montrent les mêmes nombres.
 3. **Une saisie invalide n'est jamais une exception** : `Outcome` avec un message français
-   situé (« La valeur n° 3… »), et `null` pour une absence (série vide). Exception : le
-   constructeur de `Fraction` lève sur un dénominateur nul (erreur de programmation).
+   situé (« La valeur n° 3… »), et `null` pour une absence (série vide). Exceptions (erreurs de
+   programmation) : le constructeur de `Fraction` lève sur un dénominateur nul ; les modules
+   post-bac (`hypothesis-tests.ts`, `confidence.ts`, `confidence-simulation.ts`, `sample.ts`,
+   `tails.ts`, `probability-text.ts`) lèvent une `RangeError` sur un paramètre impossible que
+   l'appelant a déjà refusé à l'élève.
 4. **Plafonds partout** : `STATISTICS_LIMITS`, `BINOMIAL_MAX_N`, `GEOMETRIC_MAX_K`,
    `UNIFORM_MAX_VALUES`, `SIMULATION_LIMITS`, `MAX_WRITTEN_DENOMINATOR` — chaque calcul reste
    instantané dans un onglet. Les appelants peuvent fixer plus bas, jamais plus haut.
 5. **Aléa injecté** : aucune fonction n'appelle `Math.random` ; la graine fait la
    reproductibilité.
+
+_Vérifié le 2026-12-08._
 
 ## Comment étendre
 
@@ -448,35 +612,70 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   fractions ; `exact-summary.test.ts` vérifie l'accord avec `describe` sur des séries tirées au sort.
 - Tests d'abord, dans `src/lib/statistics/__tests__/`, avec un exemple chiffré du programme.
 
+_Vérifié le 2026-12-08._
+
 ## Tests
 
-`pnpm test:server src/lib/statistics/__tests__/` (20 fichiers) :
+`pnpm test:server src/lib/statistics/__tests__/` (21 fichiers) :
 
-| Fichier                                         | Couvre                                                                                                              |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `summary.test.ts`                               | quartiles du programme, effectifs, pourcentages, refus situés                                                       |
-| `describe-and-fit.test.ts`                      | `describeList`, `fitAffine`                                                                                         |
-| `classes.test.ts`                               | classes, interpolation, contiguïté                                                                                  |
-| `categories.test.ts`, `cross-table.test.ts`     | qualitatives, tableau croisé                                                                                        |
-| `bivariate.test.ts`, `variable-change.test.ts`  | deux variables exactes, changements de variable                                                                     |
-| `random-variable.test.ts`                       | loi finie, `Fraction`                                                                                               |
-| `simulation.test.ts`, `simulation-laws.test.ts` | simulations, échantillonneurs par inversion                                                                         |
-| `simulation-golden.test.ts`                     | non-régression « or » : tirages exacts figés pour une graine                                                        |
-| `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                                          |
-| `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10            |
-| `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières |
-| `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`     |
-| `tests-reference.test.ts`                       | tests et intervalles face aux valeurs de référence (mpmath, SciPy), écart relatif 1e-10                             |
-| `tests-bords.test.ts`                           | refus, données dégénérées, conditions, cases attendues < 5, bornes ramenées dans [0 ; 1]                            |
+| Fichier                                         | Couvre                                                                                                                                                                               |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `summary.test.ts`                               | quartiles du programme, effectifs, pourcentages, refus situés                                                                                                                        |
+| `describe-and-fit.test.ts`                      | `describeList`, `fitAffine`                                                                                                                                                          |
+| `classes.test.ts`                               | classes, interpolation, contiguïté                                                                                                                                                   |
+| `grouping.test.ts`                              | regrouper une liste : pas, début, bornes, valeur sur une borne, dernière classe fermée, refus, largeur de départ                                                                     |
+| `categories.test.ts`, `cross-table.test.ts`     | qualitatives, tableau croisé                                                                                                                                                         |
+| `bivariate.test.ts`, `variable-change.test.ts`  | deux variables exactes, changements de variable                                                                                                                                      |
+| `random-variable.test.ts`                       | loi finie, `Fraction`                                                                                                                                                                |
+| `simulation.test.ts`, `simulation-laws.test.ts` | simulations, échantillonneurs par inversion                                                                                                                                          |
+| `simulation-golden.test.ts`                     | non-régression « or » : tirages exacts figés pour une graine                                                                                                                         |
+| `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                                                                                                           |
+| `arrondi-unique.test.ts`                        | la règle d'arrondi unique de `rounding.ts`                                                                                                                                           |
+| `exact-summary.test.ts`                         | `exactSummary` d'accord avec `describe` sur des séries tirées au sort                                                                                                                |
+| `simulation-normale.test.ts`                    | tirage de la loi normale par inversion                                                                                                                                               |
+| `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10                                                                             |
+| `lois-lot4.test.ts`                             | Fisher, gamma, bêta face aux valeurs de référence (1e-10) ; hypergéométrique exacte face aux fractions de Python ; liens Γ(1 ; λ) = E(λ), Γ(ν/2 ; 1/2) = χ²(ν), Bêta(1 ; 1) uniforme |
+| `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières                                                                  |
+| `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`                                                                      |
+| `tests-reference.test.ts`                       | tests et intervalles face aux valeurs de référence (mpmath, SciPy), écart relatif 1e-10                                                                                              |
+| `indicateurs-reference.test.ts`                 | mode, quartiles des deux moitiés, coefficient de variation, covariance, droite (exacte et flottante) face à R, écart relatif 1e-10                                                   |
+| `tests-bords.test.ts`                           | refus, données dégénérées, conditions, cases attendues < 5, bornes ramenées dans [0 ; 1]                                                                                             |
 
 Valeurs de référence : `tests/fixtures/lois/scipy-reference.json`, produit par
 `scripts/lois/valeurs-de-reference.py` (mpmath à 50 chiffres et SciPy, dans un venv **hors du
-projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script ; pour les tests et les
+projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script ; `valeurs-de-reference.py fisher gamma`
+ne recalcule que les lois nommées et reprend les autres du fichier (une seule exécution à la fois : deux
+exécutions parallèles s'écrasent) ; pour les tests et les
 intervalles : `tests/fixtures/lois/tests-reference.json`, produit par `scripts/lois/valeurs-tests.py`
 (même venv ; il part des flottants que reçoit le code, pas de leur écriture décimale).
 
-⚠️ **Binomiale, géométrique, uniforme, densités et seuils** n'ont pas de test dans le module :
-ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/binomial.test.ts`,
+**Contre-vérification par R** (R de base, `brew install r`, aucun paquet ; Python sans
+dépendance) :
+
+- `scripts/lois/comparer-avec-r.py` rejoue avec R les deux fichiers ci-dessus (lois, tests,
+  intervalles ; près de 3 000 valeurs) et rapporte les écarts sans rien écrire. mpmath reste la
+  référence : pour un quantile continu en écart, le script tranche en appliquant la répartition
+  de R aux deux valeurs (celle qui redonne p a raison). Mesuré le 2026-12-09 (R 4.6.2) : tout
+  à moins de 1e-10, sauf 42 quantiles extrêmes de Fisher et de Student (p = 10⁻³⁰⁰, 10⁻¹⁰⁰,
+  ν < 1, F(2·10⁶ ; 2·10⁶)), tous faux côté R (`qf(1e-300, 2, 10)` = 0 ; médiane de
+  F(2·10⁶ ; 2·10⁶) à 0,99999967 au lieu de 1).
+- Les indicateurs du lot 3 n'ont pas de référence mpmath : `tests/fixtures/lois/indicateurs-reference.json`
+  est produit par R, `scripts/lois/valeurs-indicateurs.py`. R n'a pas la méthode des deux
+  moitiés (`fivenum` garde la médiane dans chaque moitié quand n est impair) : elle y est écrite
+  avec `median`. La droite de `lm` est juste à ~2 × 10⁻¹³ près, même sur des années (mesuré
+  face aux fractions de Python) ; une référence nulle à l'arrondi près se compare en absolu.
+- La somme S = X + Y n'a pas non plus de référence mpmath : `tests/fixtures/lois/somme-reference.json`
+  est produit par R, `scripts/lois/valeurs-somme.py`, par convolution (toutes les paires pour deux
+  lois finies, sommes de masses pour B + B et P + P, `integrate` pour N + N et χ² + χ²) ; le test,
+  `src/lib/ubumark/__tests__/stat-chart/somme-reference.test.ts`, lit X et Y comme le bloc et
+  vérifie que la loi nommée par `resolveLawSum` est bien la convolution. Les lois finies se
+  comparent en logarithmes : en flottants ordinaires, R perdrait les 46 valeurs extrêmes de
+  B(500 ; 0,3) + B(499 ; 0,5) (10⁻⁴¹¹), que nos fractions exactes gardent. Les valeurs d'un
+  tableau (0,1 ; 1/3) sont mises sur un dénominateur commun avant d'être additionnées par R.
+
+⚠️ **Binomiale exacte, géométrique, uniforme, densités (hors Φ, Φ⁻¹ et quantiles normal et
+exponentiel, testés dans le module), seuils, somme de lois et cent intervalles** n'ont pas de test
+dans le module : ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/binomial.test.ts`,
 `geometric.test.ts`, `geometric-threshold.test.ts`, `uniform.test.ts`, `density.test.ts`) et la
 loi normale par `src/lib/atelier/__tests__/loi-normale.test.ts`. Les lois post-bac au bloc :
 `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`, les quantiles :
@@ -490,7 +689,12 @@ chaque position, écrit comme `P(X ⩽ x)` tapé, par les queues de chaque loi �
 réécrit, sa probabilité — `ubumark/utils/law-handles.ts`) : `src/lib/atelier/__tests__/poignees-aire.test.ts`,
 la loi qui suit le curseur de ses paramètres (le cadre imposé `LawData.frame`, posé par le code
 seulement : la densité refaite sur lui, le haut des bâtons qui ne descend pas pendant un glissé) :
-`src/lib/atelier/__tests__/parametres-au-curseur.test.ts`.
+`src/lib/atelier/__tests__/parametres-au-curseur.test.ts`, la somme de deux lois :
+`src/lib/ubumark/__tests__/stat-chart/law-sums.test.ts` (et face à R :
+`somme-reference.test.ts`), les cent intervalles :
+`src/lib/atelier/__tests__/cent-intervalles.test.ts`.
+
+_Vérifié le 2026-12-09._
 
 ## Décisions
 
@@ -500,7 +704,7 @@ médiane jamais « Q2 », arrondis d'affichage Q13, vocabulaire, boîte à moust
 périmètre — dessinée depuis par le bloc ` ```boite-a-moustaches `, chantier
 [boite-a-moustaches](../archive/wip/boite-a-moustaches-progress.md), 2026-11-01), [v2](../archive/wip/outils-statistiques-v2-progress.md) (simulation à graine,
 fractions de liste), [loi binomiale](../archive/wip/loi-binomiale-progress.md) (calcul exact,
-intervalle Q140, pas de liste créée par une loi — Q142),
+intervalle Q140 (non vérifié le 2026-12-08), pas de liste créée par une loi — Q142),
 [lois discrètes](../archive/wip/lois-discretes-progress.md),
 [lois à densité](../archive/wip/lois-densite-progress.md),
 [simulation des lois](../archive/wip/simulation-lois-progress.md),
@@ -509,14 +713,45 @@ intervalle Q140, pas de liste créée par une loi — Q142),
 [changement de variable](../archive/wip/nuage-changement-variable-progress.md) (coefficients
 exacts, jamais les arrondis affichés). Variance de population : 2026-09-16.
 
+Chantier [lois-post-bac](../archive/wip/lois-post-bac/lois-post-bac-progress.md) (2026-12-06 →
+2026-12-09, #3708 → #3797 ; phases 0 des lots 1 à 4 dans le même dossier) :
+
+- **σ et s** (D1) : l'écart type du programme (division par n) reste celui de l'Atelier ; s
+  (division par n − 1) est donné en plus, comme sur les calculatrices.
+- **Un test ne conclut jamais sur le monde réel** (D2) : sans seuil, la p-valeur et sa lecture ;
+  avec un seuil donné, la règle de décision (« on rejette H₀ » / « on ne rejette pas H₀ », jamais
+  « on accepte ») ; aucune phrase du type « donc le traitement est efficace ».
+- **Quartiles** (D8) : ceux du programme font foi ; la méthode des deux moitiés est affichée en
+  plus, nommée par la méthode et non par une marque.
+- **Proportion aux conditions non remplies** : la p-valeur exacte (binomiale) décide seule ; celle
+  de z reste écrite « (approximation peu fiable ici) ».
+- **Références des tests** : mpmath à 50 chiffres, SciPy en départ ; R de base en contre-épreuve
+  (2026-12-09 : tout d'accord à 1e-10 sauf 42 quantiles extrêmes, faux côté R).
+- **On ne copie ni ne traduit aucun code** (R, SciPy, stdlib-js, jStat…), même sous licence
+  permissive : on s'inspire et on réimplémente ([extern/repos.md](../../extern/repos.md)).
+- **Hors champ** (D5) : modèles linéaires complets, séries temporelles, classification ; écartés
+  (D6, D8) : courbe de densité lissée, matrice de corrélations, corrections pour tests multiples.
+- **Plus tard** (listes D6 et D8 du journal) : ANOVA, test F, test sur la pente, tests sans
+  hypothèse de normalité et tests de normalité, test exact de Fisher, McNemar, puissance et taille
+  d'échantillon, taille d'effet, loi d'un couple, lois de Pascal, Weibull, log-normale, Cauchy,
+  asymétrie et aplatissement, corrélation de rang, rééchantillonnage, test par permutation,
+  Bayes, diagramme quantile-quantile, courbe des fréquences cumulées dans l'Atelier, loi
+  construite en tirant les barres, jeux de données d'exemple.
+
+_Vérifié le 2026-12-09._
+
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
+
+_Vérifié le 2026-12-08._
 
 ### À savoir (voulu)
 
 - La binomiale n'a pas d'échantillonneur propre : la scène la tire comme loi finie, avec les
   probabilités exactes de `binomialDistribution`.
+
+_Vérifié le 2026-12-08._
 
 ### Points non vérifiés
 
@@ -527,4 +762,4 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - `atMost` et `findThreshold` ne servent qu'à l'intérieur du module (`binomial.ts`, `geometric.ts`),
   bien qu'exportés ; `MAX_COMPUTED_VALUE` n'est plus exporté.
 
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08._

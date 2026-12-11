@@ -37,6 +37,7 @@ import type {
 	HintReferenceNode,
 	LineBreakNode,
 	InternalLinkNode,
+	CurriculumPointNode,
 	InternalLinkReferenceType
 } from '../types';
 import {
@@ -428,6 +429,7 @@ const VALID_INTERNAL_LINK_TYPES: InternalLinkReferenceType[] = [
 	'document',
 	'exercise',
 	'assessment',
+	'series',
 	'question',
 	'worksheet',
 	'worksheet_exercise',
@@ -528,8 +530,44 @@ export function parseMarkdown(markdown: string, options: ParseOptions = {}): Doc
 
 	return {
 		type: 'document',
-		children: blocks
+		// Parcours seulement s'il peut y avoir une pastille (presque jamais hors du cahier)
+		children:
+			options.curriculumPoints || !/\[\[point:/i.test(markdown)
+				? blocks
+				: (pointsAsText(blocks) as BlockNode[])
 	};
+}
+
+/**
+ * Hors du cahier de texte, une pastille `[[point:…|…]]` redevient le texte tapé.
+ *
+ * Elle ne rend rien (invisible pour l'élève) : interprétée partout, elle
+ * permettrait de CACHER du texte au prof qui modère un chat (audit de la PR 3).
+ * Parcours générique : une pastille peut se trouver dans n'importe quel nœud
+ * qui porte du texte (paragraphe, titre, cellule, élément de liste…).
+ */
+function pointsAsText(value: unknown): unknown {
+	if (Array.isArray(value)) {
+		const mapped = value.map(pointsAsText);
+		return mapped.some((v, i) => v !== value[i]) ? mapped : value;
+	}
+	// Objets ordinaires seulement : un nœud peut porter une `Map`, une instance…
+	// qu'une copie champ par champ casserait (tableaux de variations).
+	if (value === null || typeof value !== 'object') return value;
+	if (Object.getPrototypeOf(value) !== Object.prototype) return value;
+	const node = value as Record<string, unknown>;
+	if (node.type === 'curriculum-point') {
+		const point = node as unknown as CurriculumPointNode;
+		const text: TextNode = { type: 'text', content: `[[point:${point.uuid}|${point.label}]]` };
+		return text;
+	}
+	let changed = false;
+	const out: Record<string, unknown> = {};
+	for (const [key, child] of Object.entries(node)) {
+		out[key] = pointsAsText(child);
+		if (out[key] !== child) changed = true;
+	}
+	return changed ? out : value;
 }
 
 // ============================================================================
@@ -895,9 +933,11 @@ function parseBlocks(
 			const blockquoteLines = lines.slice(start, end + 1);
 			// Extract content without > markers
 			// Encadré typé `> [!rappel]` : marqueur retiré du contenu (ADR 0017)
-			const { callout, lines: contentLines } = extractCalloutMarker(
-				extractBlockquoteContent(blockquoteLines)
-			);
+			const {
+				callout,
+				activity,
+				lines: contentLines
+			} = extractCalloutMarker(extractBlockquoteContent(blockquoteLines), options);
 			// Parse the extracted content recursively
 			const children = parseBlocks(contentLines, placeholders, options);
 
@@ -905,7 +945,8 @@ function parseBlocks(
 			const processedBlockquote: BlockquoteNode = {
 				type: 'blockquote',
 				children,
-				...(callout && { callout })
+				...(callout && { callout }),
+				...(activity && { activity })
 			};
 			blocks.push(processedBlockquote);
 			i = end + 1;
@@ -1442,10 +1483,12 @@ function parseTextForHints(text: string): (string | HintReferenceNode)[] {
  * @param text - Text possibly containing [[type:uuid|label]] syntax
  * @returns Array of strings (text segments) and InternalLinkNodes
  */
-function parseTextForInternalLinks(text: string): (string | InternalLinkNode)[] {
+function parseTextForInternalLinks(
+	text: string
+): (string | InternalLinkNode | CurriculumPointNode)[] {
 	if (!text) return [];
 
-	const results: (string | InternalLinkNode)[] = [];
+	const results: (string | InternalLinkNode | CurriculumPointNode)[] = [];
 	let position = 0;
 
 	// Reset regex state for global matching
@@ -1458,6 +1501,17 @@ function parseTextForInternalLinks(text: string): (string | InternalLinkNode)[] 
 		// Sélection d'exercices d'une fiche (`#3,5-7`), sans son `#`.
 		const selection = match[3] ? match[3].slice(1) : undefined;
 		const label = match[4];
+
+		// Pastille de point du programme (cahier de texte) : même grammaire, autre nœud.
+		if (referenceType === 'point' && !selection && label.trim().length > 0) {
+			if (match.index > position) {
+				results.push(text.substring(position, match.index));
+			}
+			const pointNode: CurriculumPointNode = { type: 'curriculum-point', uuid, label };
+			results.push(pointNode);
+			position = match.index + match[0].length;
+			continue;
+		}
 
 		// Only parse if type is valid and label is not empty
 		if (
@@ -2415,9 +2469,11 @@ function parseContentWithBlockquote(
 			}
 
 			// Extract content without > markers (returns string[])
-			const { callout, lines: quoteContentLines } = extractCalloutMarker(
-				extractBlockquoteContent(quoteLines)
-			);
+			const {
+				callout,
+				activity,
+				lines: quoteContentLines
+			} = extractCalloutMarker(extractBlockquoteContent(quoteLines), options);
 
 			// For roundtrip fidelity: treat each line as a separate paragraph
 			// within the blockquote (NOT CommonMark's default soft-break behavior)
@@ -2443,7 +2499,8 @@ function parseContentWithBlockquote(
 			blocks.push({
 				type: 'blockquote',
 				children: quoteChildren,
-				...(callout && { callout })
+				...(callout && { callout }),
+				...(activity && { activity })
 			});
 		} else if (line.trim()) {
 			// Non-empty, non-blockquote line - collect as paragraph

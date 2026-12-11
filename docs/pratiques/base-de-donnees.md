@@ -1,9 +1,12 @@
 ---
 couvre:
   - src/lib/server/read-all-rows.ts
+verifie: 2026-12-08
 ---
 
 # Database (Supabase)
+
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 Référence synthétique pour Claude : **workflow migrations**, **règle des types**, **RLS mono-professeur**, **tests d'intégration**. Détail schéma : [docs/systeme/base-de-donnees.md](../systeme/base-de-donnees.md) · règles condensées dans [CLAUDE.md](../../CLAUDE.md).
 
@@ -14,6 +17,8 @@ Référence synthétique pour Claude : **workflow migrations**, **règle des typ
 - **Postgres 17** (`supabase/config.toml` → `major_version = 17`), hébergé **EU / eu-west-3** (RGPD : vraies données d'**élèves mineurs**).
 - Project ref prod : **`cnevnzsvixxpnurautls`** (cible de `db:migrate` et du MCP read-only ; `db:types` ne lit plus la prod). ⚠️ `config.toml` porte `project_id = "ubumaths"` — c'est le **nom local** du stack, **pas** le ref prod.
 - Vercel déploie en `cdg1`. Bascule historique **us-east-2 → eu-west-3** (RGPD mineurs + latence).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -28,7 +33,7 @@ Référence synthétique pour Claude : **workflow migrations**, **règle des typ
 | 5. Régénérer types  | **`pnpm db:types`**, dans la même PR que la migration, avant d'écrire le code qui l'appelle → réécrit `src/lib/types/database.ts` et la doc des tables depuis les migrations de la branche (§Types générés). Commit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 6. Documenter       | Mettre à jour [docs/systeme/base-de-donnees.md](../systeme/base-de-donnees.md) si cluster de tables feature-level.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
-**CLI Supabase** : devDependency du projet, version **exacte** dans `package.json` (2.118.0 depuis #512) — la même sur chaque poste et en CI (`nightly-integration.yml`). Aucune CLI globale (Homebrew désinstallée le 2026-09-29). Les scripts `pnpm db:*` la trouvent via `node_modules/.bin` ; pour une commande à la main : `pnpm exec supabase <commande>`, **sauf `start`, `stop` et `db reset`** : toujours `pnpm db:start`, `db:stop`, `db:reset`, qui cachent à la CLI les versions de la prod écrites dans le dossier `.temp` de `supabase/` (`scripts/pile-de-dev.sh`, cf. [environnement-de-dev.md](environnement-de-dev.md)).
+**CLI Supabase** : devDependency du projet, version **exacte** dans `package.json` (2.120.0) — la même sur chaque poste et en CI (`nightly-integration.yml`). Aucune CLI globale. Les scripts `pnpm db:*` la trouvent via `node_modules/.bin` ; pour une commande à la main : `pnpm exec supabase <commande>`, **sauf `start`, `stop` et `db reset`** : toujours `pnpm db:start`, `db:stop`, `db:reset`, qui cachent à la CLI les versions de la prod écrites dans le dossier `.temp` de `supabase/` (`scripts/pile-de-dev.sh`, cf. [environnement-de-dev.md](environnement-de-dev.md)).
 
 ```bash
 pnpm db:start      # supabase start (pile de dev, Docker requis), versions de la CI
@@ -67,6 +72,8 @@ pnpm db:status     # diagnostic : profiles manquants vs auth.users
 - **PL/pgSQL n'évalue pas un `and` dans l'ordre** (aucun court-circuit garanti) : dans
   `if tg_table_name = 'x' and v_row.colonne is null`, le second membre peut être évalué même quand
   le premier est faux, et échouer si `v_row` n'a pas ce champ. Imbriquer deux `if`, ou un `case`.
+
+_Vérifié le 2026-12-08._
 
 ## Règle des types (non négociable)
 
@@ -148,6 +155,8 @@ les compare au `database.ts` du dossier, ou d'un commit (`--commit <sha>`).
   tables) et `scripts/db-seed-riche/regles.ts` (`lireSchema`). Leurs tests rougissent si le format
   change.
 
+_Vérifié le 2026-12-08._
+
 ## Lire « toutes » les lignes : le plafond de 1 000
 
 PostgREST rend **1 000 lignes au plus** par requête (`max_rows`), et tronque **en silence** : ni erreur, ni avertissement. Une lecture sans filtre borné (tous les modèles publiés, toutes les catégories…) passe donc par `readAllRows` (`src/lib/server/read-all-rows.ts`), qui lit page par page et lève une erreur si une page échoue, jamais de liste partielle.
@@ -169,6 +178,8 @@ const rows = await readAllRows(
 - Cas vécu (2026-11-04) : 1 912 modèles publiés, la page de test et le panier n'en voyaient que 1 000 ; des séries sautaient des catégories (« Série : aucun modèle pour … »).
 - D'anciennes boucles recopiées à la main subsistent (`template-review`, `curriculum-coverage`, `dictionary`, `mathoux`…) : elles sont justes, à migrer vers `readAllRows` lors d'un ménage.
 
+_Vérifié le 2026-12-08._
+
 ## RLS — modèle mono-professeur (Option B)
 
 > Refactor « professeur unique » : mergé (PR #11). Doc : `docs/archive/wip/single-teacher-refactor.md`.
@@ -177,7 +188,7 @@ const rows = await readAllRows(
 - **L'école (`profiles.school_id`) = frontière sociale / safeguarding** ; la classe = sous-groupe d'organisation. Les classements de jeux, le social, etc. sont **bornés par l'école** (défense en profondeur — `p.school_id = public.my_school()`).
 - Source de vérité des inscriptions : **`class_members`** (PAS un tableau `class_ids`).
 
-**Helpers `SECURITY DEFINER` pivots** (référencés par les ~13 policies de lecture prof) :
+**Helpers `SECURITY DEFINER` pivots** (référencés par les policies de lecture prof) :
 
 | Fonction                      | Rôle                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------ |
@@ -194,6 +205,8 @@ seule `using (true)` annule toutes les autres.
 **Bonnes pratiques policies** : RLS activé sur **toute** table ; une policy **par opération** (SELECT/INSERT/UPDATE/DELETE) ; `auth.uid()` pour l'identité ; `SECURITY DEFINER` pour l'autorisation complexe ; commenter l'intention (`COMMENT ON FUNCTION/POLICY`).
 
 **Visiteur non connecté (`anon`) : aucun droit par défaut** (depuis `20261001120000`). Une nouvelle table ou séquence de `public` ne donne rien à `anon` ; une page publique qui doit la lire sans connexion demande, dans sa migration, un GRANT explicite **et** une policy : `grant select on table public.ma_table to anon;` + `create policy "ma_table_select_anon" on public.ma_table for select to anon using (…);`. Idem pour les **fonctions** neuves (défaut global : plus d'EXECUTE pour PUBLIC) : une fonction appelée par `anon` (page publique, ou policy évaluée pour `anon`) demande `grant execute on function public.ma_fonction(…) to anon;` explicite. `authenticated` et `service_role` gardent EXECUTE dans `public`. ⚠️ `supabase_auth_admin` et `supabase_storage_admin` perdent aussi l'EXECUTE qu'ils tenaient de PUBLIC : un futur trigger sur `auth.*` / `storage.*` appelant une nouvelle fonction de `public`, ou un futur hook Auth, doit être `SECURITY DEFINER` ou recevoir `grant execute on function public.ma_fonction(…) to supabase_auth_admin;` (ou `supabase_storage_admin`), sinon l'inscription casse. `handle_new_user` (SECURITY DEFINER, existante) n'est pas concernée.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -212,7 +225,9 @@ Pas de `pnpm db:start` ni de `db:reset` avant : la pile de test se met seule d'a
 - Tests dans `tests/integration/` (ex. `single-teacher-rls.test.ts`, `kanban-rls.test.ts`, `game-leaderboards.test.ts`), helpers dans `tests/helpers/database/`.
 - Pattern : **vrais clients authentifiés** (`createAuthenticatedClient(email)`) → RLS réellement appliqué, pas un client service-role qui bypasse tout.
 - ⚠️ **JAMAIS valider une fonction `SECURITY DEFINER` par un smoke-test avec `auth.uid()` NULL** : la quasi-totalité de nos RPC ouvrent sur `IF auth.uid() IS NULL THEN RETURN error` → le garde **sort avant la vraie requête** → **faux positif** (a déjà laissé partir une RPC cassée en prod). Tester avec un contexte authentifié réel.
-- La suite a déjà attrapé des bugs prod (ex. `ORDER BY rank` → `rk` dans `game_leaderboard`, 0A000). ~190 fichiers de tests d'intégration.
+- La suite a déjà attrapé des bugs prod (ex. `ORDER BY rank` → `rk` dans `game_leaderboard`, 0A000). Plus de 650 fichiers de tests d'intégration.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -223,6 +238,8 @@ Pas de `pnpm db:start` ni de `db:reset` avant : la pile de test se met seule d'a
 - ⚠️ **Edge case import élève** : login **avant** import → insertion directe dans `class_members` (l'auto-enrollment ne s'est pas déclenché). Toujours considérer les deux flux (import→login vs login→import).
 - ⚠️ **Safari/WebKit TDZ** : pas d'import statique lourd dans `+layout.ts` ; `@supabase/ssr` en `await import()` dynamique (chunk root layout < 100 KB). Doc : [docs/pratiques/safari-webkit-tdz.md](safari-webkit-tdz.md).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Interroger la prod
@@ -230,8 +247,8 @@ Pas de `pnpm db:start` ni de `db:reset` avant : la pile de test se met seule d'a
 - **MCP Supabase read-only** (EU, `--read-only --project-ref=cnevnzsvixxpnurautls` dans `.mcp.json`) : lecture seule pour inspecter le schéma/les données prod (`list_tables`, `execute_sql` SELECT, `get_advisors`, `query_logs`).
 - ⛔ **Ne JAMAIS appeler un outil MCP d'écriture** (`apply_migration`, `execute_sql` mutant, `create_branch`…). Toute écriture passe par une migration `.sql` + `db:migrate`.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 > Voir aussi : [quality-standards.md](qualite.md) · [best-practices.md](svelte-typescript.md) · [git-workflow.md](git-workflow.md) · schéma : [database-schema.md](../systeme/base-de-donnees.md).
-
-Vérifié contre le code le 2026-10-10.

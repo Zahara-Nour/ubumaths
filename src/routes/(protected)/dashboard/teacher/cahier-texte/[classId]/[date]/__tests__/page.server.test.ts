@@ -10,6 +10,11 @@
  *   - un point archivé déjà coché reste affiché pour pouvoir le décocher ; non
  *     coché, il reste masqué (Q1).
  *
+ * Chantier `cahier-de-texte`, PR 3 (David, 2026-12-08) : plus de case à cocher.
+ * Le bilan vient du texte (pastilles `[[point:…]]` et ressources citées), avec
+ * l'origine de chaque point ; un point archivé cité en pastille reste dans
+ * l'arbre pour que l'éditeur nomme sa pastille.
+ *
  * Outil 108 (David, 2026-11-30) : la liste d'automatismes du niveau de la classe
  * (points d'autres niveaux compris) et les séries du niveau ; plus de question
  * ajoutée une par une.
@@ -38,14 +43,28 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 }));
 vi.mock('#lib/server/journal-homework.ts', () => ({
 	getHomeworkForEntry: async () => [],
+	getHomeworkCompletionCounts: async () => ({}),
 	prepareHomeworkForEntry: async () => ({ items: [], rejected: [] }),
 	setHomeworkForEntry: async () => ({ error: null })
 }));
 vi.mock('#lib/server/class-sessions.ts', () => ({
 	getUpcomingSessionDates: async () => ({ dates: [], hasSchedule: false })
 }));
+const coverageMock = vi.hoisted(() => ({
+	origins: new Map<string, { kind: 'pastille' }[]>(),
+	failing: false
+}));
 vi.mock('#lib/server/curriculum-coverage.ts', () => ({
-	reconcileAutoCoverage: async () => ({ introuvables: [] })
+	reconcileCoverage: async () => ({ numerosIntrouvables: [] }),
+	computeEntryCoverage: async () => {
+		if (coverageMock.failing) throw new Error('panne');
+		return {
+			origins: coverageMock.origins,
+			pointsByReference: new Map<string, string[]>(),
+			numerosIntrouvables: []
+		};
+	},
+	chapterCurriculumPoints: async () => ({})
 }));
 vi.mock('#lib/server/journal.ts', () => ({
 	createJournalEntry: async () => ({ data: { id: '22222222-2222-4222-8222-222222222222' } }),
@@ -68,22 +87,20 @@ type CreateEvent = Parameters<(typeof actions)['create']>[0];
 
 interface FakeOptions {
 	pointsUnreadable?: boolean;
-	questionTemplates?: Record<string, unknown>[];
 	/** Lignes `curriculum_point_automatismes` (toutes listes confondues). */
 	automatismes?: { point_id: string; grade: string }[];
 	automatismesUnreadable?: boolean;
 	series?: { id: string; title: string; grade: string }[];
-	activities?: Record<string, unknown>[];
+	lessonContent?: string | null;
 }
 
 function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOptions = {}) {
 	const {
 		pointsUnreadable = false,
-		questionTemplates = [],
 		automatismes = [],
 		automatismesUnreadable = false,
 		series = [],
-		activities = []
+		lessonContent = null
 	} = options;
 	return createFakeSupabase((table, calls) => {
 		if (pointsUnreadable && table === 'curriculum_points') {
@@ -100,7 +117,7 @@ function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOp
 						id: ENTRY_ID,
 						class_id: CLASS_ID,
 						entry_date: DATE,
-						lesson_content: null,
+						lesson_content: lessonContent,
 						is_published: false,
 						created_at: '',
 						updated_at: ''
@@ -110,8 +127,6 @@ function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOp
 				return {
 					data: coveredPointIds.map((point_id) => ({ point_id, source: 'manual' }))
 				};
-			case 'question_templates':
-				return { data: questionTemplates };
 			case 'curriculum_point_automatismes': {
 				if (automatismesUnreadable) return { data: null, error: { message: 'panne' } };
 				const wanted = calls.find((c) => c.method === 'eq' && c.args[0] === 'grade')?.args[1];
@@ -124,11 +139,6 @@ function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOp
 				if (ids) return { data: series.filter((x) => ids.includes(x.id)) };
 				return { data: series.filter((x) => x.grade === wanted) };
 			}
-			case 'journal_entry_activities':
-				return { data: activities };
-			case 'exercises':
-			case 'evaluations':
-				return { data: [] };
 			default:
 				throw new Error(`Table inattendue : ${table}`);
 		}
@@ -141,6 +151,10 @@ async function loadWith(
 	options: FakeOptions = {}
 ) {
 	const fake = fakeDb(grade, coveredPointIds, options);
+	coverageMock.origins = new Map(
+		coveredPointIds.map((id) => [id, [{ kind: 'pastille' as const }]])
+	);
+	coverageMock.failing = false;
 	const event = {
 		locals: { supabase: fake.client },
 		params: { classId: CLASS_ID, date: DATE }
@@ -169,8 +183,10 @@ describe('cahier de texte — programme travaillé (C5, B2)', () => {
 		expect(pointIdsOf(result.curriculumTree)).not.toContain(P_QUATRIEME);
 	});
 
-	it('un point archivé déjà coché reste affiché, marqué archivé', async () => {
-		const { result } = await loadWith('5', [P_TRIANGLE_ARCHIVE]);
+	it('un point archivé cité en pastille reste dans l’arbre, marqué archivé', async () => {
+		const { result } = await loadWith('5', [], {
+			lessonContent: `Cours [[point:${P_TRIANGLE_ARCHIVE}|Triangle]]`
+		});
 		const geometrie = result.curriculumTree.find((b) => b.name === 'Géométrie');
 		expect(geometrie?.notions[0].points.map((p) => p.id)).toEqual([P_TRIANGLE_ARCHIVE]);
 		expect(geometrie?.notions[0].points[0].archived_at).not.toBeNull();
@@ -187,55 +203,24 @@ describe('cahier de texte — programme travaillé (C5, B2)', () => {
 	});
 });
 
-describe('cahier de texte — questions déjà notées (ADR 0035, outil 108)', () => {
-	it('une question notée avant l’outil 108 garde son libellé : titre et niveau', async () => {
-		const { result } = await loadWith('5', [], {
-			activities: [{ id: 'a1', kind: 'question', question_template_id: 'q1' }],
-			questionTemplates: [{ id: 'q1', title: 'Additionner', level: 2 }]
-		});
-		expect(result.questionLabels).toEqual([{ value: 'q1', label: 'Additionner (niv. 2)' }]);
-	});
-
-	it('plus de liste de questions à ajouter une par une : aucun modèle lu sans question notée', async () => {
-		const { fake } = await loadWith('5', [], {
-			questionTemplates: [{ id: 'q1', title: 'Additionner', level: 2 }]
-		});
-		expect(fake.on('question_templates')).toHaveLength(0);
-	});
-});
-
-describe('cahier de texte — séries du niveau (outil 108)', () => {
-	it('propose les séries du niveau de la classe, par titre', async () => {
-		const { result } = await loadWith('5', [], {
-			series: [
-				{ id: 's2', title: 'Puissances', grade: '5' },
-				{ id: 's1', title: 'Fractions', grade: '5' },
-				{ id: 's3', title: 'Équations', grade: '4' }
-			]
-		});
-		expect(result.seriesOptions).toEqual([
-			{ value: 's1', label: 'Fractions' },
-			{ value: 's2', label: 'Puissances' }
-		]);
-	});
-
-	it('une série déjà notée mais sortie du menu garde son titre', async () => {
-		const { result } = await loadWith('5', [], {
-			series: [
-				{ id: 's1', title: 'Fractions', grade: '5' },
-				{ id: 's9', title: 'Ancienne série de 4e', grade: '4' }
-			],
-			activities: [{ id: 'a1', kind: 'series', series_id: 's9', question_template_id: null }]
-		});
-		expect(result.seriesOptions.map((o) => o.value)).toEqual(['s1']);
-		expect(result.seriesLabels).toContainEqual({ value: 's9', label: 'Ancienne série de 4e' });
-	});
-
-	it('classe sans niveau : aucune série', async () => {
-		const { result } = await loadWith(null, [], {
+describe('cahier de texte — menus « Activités » retirés (PR 6)', () => {
+	it('ne lit pas les listes d’exercices, de séries et de contrôles', async () => {
+		const { result, fake } = await loadWith('5', [], {
 			series: [{ id: 's1', title: 'Fractions', grade: '5' }]
 		});
-		expect(result.seriesOptions).toEqual([]);
+		for (const table of ['exercises', 'evaluations', 'question_templates', 'series']) {
+			expect(fake.on(table)).toHaveLength(0);
+		}
+		for (const key of [
+			'activities',
+			'exerciseOptions',
+			'seriesOptions',
+			'seriesLabels',
+			'questionLabels',
+			'evaluationOptions'
+		]) {
+			expect(result).not.toHaveProperty(key);
+		}
 	});
 });
 
@@ -261,7 +246,10 @@ describe('cahier de texte — automatismes du niveau (outil 108)', () => {
 		const masque = await loadWith('4', [], { automatismes });
 		expect(pointIdsOf(masque.result.automatismesTree)).toEqual([P_FRACTION]);
 
-		const coche = await loadWith('4', [P_TRIANGLE_ARCHIVE], { automatismes });
+		const coche = await loadWith('4', [], {
+			automatismes,
+			lessonContent: `[[point:${P_TRIANGLE_ARCHIVE}|Triangle]]`
+		});
 		expect(pointIdsOf(coche.result.automatismesTree)).toContain(P_TRIANGLE_ARCHIVE);
 	});
 
@@ -280,29 +268,30 @@ describe('cahier de texte — automatismes du niveau (outil 108)', () => {
 	});
 });
 
-describe('création d’une séance — points cochés avant enregistrement (Q2)', () => {
-	it('écrit les points actifs, jamais un archivé', async () => {
-		const fake = fakeDb('5', []);
-		const formData = new FormData();
-		formData.set('coveredPointIds', [P_FRACTION, P_TRIANGLE_ARCHIVE].join(','));
-		const event = {
-			locals: { supabase: fake.client, user: { id: USER_ID } },
-			params: { classId: CLASS_ID, date: DATE },
-			request: { formData: async () => formData }
-		} as unknown as CreateEvent;
-
-		await actions.create(event);
-
-		const insert = fake
-			.on('journal_entry_points')
-			.flatMap((q) => q.calls)
-			.find((c) => c.method === 'insert');
-		const rows = insert?.args[0] as { point_id: string }[];
-		expect(rows.map((r) => r.point_id)).toEqual([P_FRACTION]);
+describe('cahier de texte — bilan « Programme travaillé » (PR 3)', () => {
+	it('rend chaque point avec ses origines', async () => {
+		const { result } = await loadWith('5', [P_FRACTION]);
+		expect(result.coverage).toEqual([{ pointId: P_FRACTION, origins: [{ kind: 'pastille' }] }]);
+		expect(result.coverageFailed).toBe(false);
 	});
 
-	it('lecture des points en panne : séance créée, avertie, aucun point écrit', async () => {
-		const fake = fakeDb('5', [], { pointsUnreadable: true });
+	it('calcul en échec : la page s’ouvre, le bilan se dit non à jour', async () => {
+		const fake = fakeDb('5', []);
+		coverageMock.failing = true;
+		const event = {
+			locals: { supabase: fake.client },
+			params: { classId: CLASS_ID, date: DATE }
+		} as unknown as LoadEvent;
+		const result = (await load(event)) as PageServerData;
+		expect(result.coverage).toEqual([]);
+		expect(result.coverageFailed).toBe(true);
+		coverageMock.failing = false;
+	});
+});
+
+describe('création d’une séance — plus de case cochée (PR 3)', () => {
+	it('un champ `coveredPointIds` envoyé à la main n’écrit rien', async () => {
+		const fake = fakeDb('5', []);
 		const formData = new FormData();
 		formData.set('coveredPointIds', P_FRACTION);
 		const event = {
@@ -311,10 +300,9 @@ describe('création d’une séance — points cochés avant enregistrement (Q2)
 			request: { formData: async () => formData }
 		} as unknown as CreateEvent;
 
-		const result = (await actions.create(event)) as { success?: boolean; warning?: string };
+		const result = (await actions.create(event)) as { success?: boolean };
 
 		expect(result.success).toBe(true);
-		expect(result.warning).toMatch(/points du programme/);
 		const inserts = fake
 			.on('journal_entry_points')
 			.filter((q) => q.calls.some((c) => c.method === 'insert'));

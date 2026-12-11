@@ -199,6 +199,13 @@ describe('« Quitter » un test d’automatismes', () => {
 		).toBe('/automaths');
 	});
 
+	it('série lancée depuis « Mes séries » : retour à « Mes séries »', () => {
+		expect(practiceReturn(params('mode=display&depuis=series'))).toEqual({
+			href: '/dashboard/teacher/series',
+			label: 'Retour à mes séries'
+		});
+	});
+
 	it('sans origine, ou origine inconnue : le panier, « Retour à ma série »', () => {
 		const cart = { href: '/automaths/panier', label: 'Retour à ma série' };
 		expect(practiceReturn(params('mode=typing'))).toEqual(cart);

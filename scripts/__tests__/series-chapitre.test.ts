@@ -69,6 +69,43 @@ describe('lireChapitre', () => {
 		).toThrow(/interactive attendue/);
 	});
 
+	it('refuse dans un bilan un modèle d’une série Algorithmes ou Démonstrations', () => {
+		const bilan = (items: unknown[]) =>
+			serie({
+				title: '1ère Spé · Probas · Bilan',
+				series_type: 'review',
+				form: 'interactive',
+				items
+			});
+		const algo = serie({
+			title: '1ère Spé · Espérance · Algorithmes',
+			series_type: 'algorithms',
+			form: 'typing',
+			items: [{ modele: 'Python', templateId: M3, quantity: 1, delay: 0 }]
+		});
+		const demo = serie({
+			title: '1ère Spé · Espérance · Démonstrations',
+			series_type: 'proofs',
+			form: 'typing',
+			items: [{ modele: 'Linéarité', templateId: M2, quantity: 1, delay: 0 }]
+		});
+		const formule = { modele: 'Formule', templateId: M1, quantity: 1, delay: 0 };
+		// Un bilan sans eux passe
+		expect(() => lireChapitre(fichier(chapitre([algo, demo, bilan([formule])])))).not.toThrow();
+		expect(() =>
+			lireChapitre(
+				fichier(
+					chapitre([algo, bilan([formule, { ...formule, modele: 'Python', templateId: M3 }])])
+				)
+			)
+		).toThrow(/bilan : « Python » vient de la série Algorithmes/);
+		expect(() =>
+			lireChapitre(
+				fichier(chapitre([demo, bilan([{ ...formule, modele: 'Linéarité', templateId: M2 }])]))
+			)
+		).toThrow(/bilan : « Linéarité » vient de la série Démonstrations/);
+	});
+
 	it('refuse une série sans type, un titre en double, un modèle en double', () => {
 		expect(() => lireChapitre(fichier(chapitre([serie({ series_type: null })])))).toThrow(
 			/type de série requis/

@@ -43,8 +43,7 @@ const CATEGORIES = [{ category: 'entiers/1', quantity: 2, delay: 20 }];
 const DROPPED_RELATIONS = ['assessments', 'assessment_assignments', 'assessment_results'];
 const DROPPED_COLUMNS: [table: string, column: string][] = [
 	['test_sessions', 'assignment_id'],
-	['evaluation_tasks', 'assessment_id'],
-	['journal_entry_activities', 'assessment_id']
+	['evaluation_tasks', 'assessment_id']
 ];
 const DROPPED_FUNCTIONS = [
 	'get_assessment_results_for_admin',
@@ -184,7 +183,7 @@ describe('suppression des anciennes tables assessments (20260930150000)', () => 
 			const pg = await getPostgresClient();
 			const { rows } = await pg.query(
 				`select conname, pg_get_constraintdef(oid) as def from pg_constraint
-				 where conname in ('chk_evaluation_task_source', 'journal_entry_activities_kind_shape',
+				 where conname in ('chk_evaluation_task_source',
 				                   'test_sessions_flash_sans_assignation', 'test_sessions_flash_sans_evaluation')
 				 order by conname`
 			);
@@ -193,15 +192,11 @@ describe('suppression des anciennes tables assessments (20260930150000)', () => 
 			);
 			expect(Object.keys(defs).sort()).toEqual([
 				'chk_evaluation_task_source',
-				'journal_entry_activities_kind_shape',
 				'test_sessions_flash_sans_evaluation'
 			]);
 			expect(defs.chk_evaluation_task_source).toMatch(/evaluation_id IS NOT NULL/);
 			expect(defs.chk_evaluation_task_source).toMatch(/exercise_id IS NOT NULL/);
 			expect(defs.chk_evaluation_task_source).toMatch(/worksheet_id IS NOT NULL/);
-			expect(defs.journal_entry_activities_kind_shape).toMatch(
-				/kind = 'assessment'::text\) AND \(evaluation_id IS NOT NULL\)/
-			);
 			for (const def of Object.values(defs)) {
 				expect(def).not.toMatch(/assessment_id|assignment_id/);
 			}

@@ -1,255 +1,27 @@
 <script lang="ts">
-	import { lore } from '#lib/config/lore.ts';
-	import { goto } from '$app/navigation';
-	import { Input } from '#lib/components/ui/input/index.ts';
-	import { Button } from '#lib/components/ui/button/index.ts';
-	import { addHeaderIds } from '#lib/utils/markdown.ts';
+	import DocArticle from './DocArticle.svelte';
 
 	let { data } = $props();
 
-	// Snapshot for $state inits and one-shot HTML build below.
-	// svelte-ignore state_referenced_locally
-	const initialData = data;
-
-	let searchQuery = $state(initialData.searchQuery || '');
-	// Une recherche ouvre toutes les rubriques qui ont un résultat ; recalculé à
-	// chaque navigation (nouvelle recherche), un clic l'ajuste sur place
-	let expandedCategories = $derived<Set<string>>(
-		new Set(data.searchQuery ? data.categories.map((c) => c.path) : ['systeme', 'pratiques'])
-	);
-
-	function toggleCategory(categoryPath: string) {
-		if (expandedCategories.has(categoryPath)) {
-			expandedCategories.delete(categoryPath);
-		} else {
-			expandedCategories.add(categoryPath);
-		}
-		expandedCategories = new Set(expandedCategories);
-	}
-
-	function handleSearch() {
-		if (searchQuery.trim()) {
-			goto(`/dashboard/admin/docs?q=${encodeURIComponent(searchQuery)}`);
-		} else {
-			goto('/dashboard/admin/docs').then(() => {});
-		}
-	}
-
-	function getDocUrl(categoryPath: string, docPath: string) {
-		return `/dashboard/admin/docs/${categoryPath}/${docPath.replace('.md', '')}`;
-	}
-
-	// Add IDs to headers for anchor links
-	const htmlWithIds = initialData.defaultDoc ? addHeaderIds(initialData.defaultDoc.html) : '';
+	const resultCount = $derived(data.categories.reduce((n, c) => n + c.docs.length, 0));
 </script>
 
 <svelte:head>
 	<title>Documentation - Admin | Chiphre</title>
-	<!-- Highlight.js theme -->
-	<link
-		rel="stylesheet"
-		href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
-	/>
 </svelte:head>
 
-<div class="container mx-auto p-6">
-	<div class="mb-6">
-		<h1 class="text-3xl font-bold">📚 Documentation</h1>
-		<p class="mt-2 text-muted-foreground">
-			Documentation complète d'Chiphre - Architecture, guides, et références
+{#if data.searchQuery}
+	<div class="mb-6 flex flex-wrap items-center gap-3 rounded-md border p-3 text-sm">
+		<p class="text-muted-foreground">
+			Recherche : <strong>{data.searchQuery}</strong>
+			{#if resultCount === 0}
+				— aucune doc dont le titre ou le chemin contient ce texte.
+			{:else}
+				— {resultCount} doc{resultCount > 1 ? 's' : ''} dans la navigation.
+			{/if}
 		</p>
+		<a href="/dashboard/admin/docs" class="text-primary hover:underline">Effacer</a>
 	</div>
+{/if}
 
-	<!-- Search -->
-	<div class="mb-6 flex gap-2">
-		<Input
-			type="search"
-			placeholder="Rechercher un titre ou un chemin…"
-			maxlength={100}
-			bind:value={searchQuery}
-			onkeydown={(e) => e.key === 'Enter' && handleSearch()}
-			class="flex-1"
-		/>
-		<Button onclick={handleSearch}>{lore.actions.search}</Button>
-	</div>
-
-	<div class="grid grid-cols-1 gap-6 lg:grid-cols-4">
-		<!-- Sidebar -->
-		<aside class="lg:col-span-1">
-			<div class="sticky top-6 space-y-4">
-				<div class="space-y-2">
-					<h2 class="text-lg font-semibold">Navigation</h2>
-					<div class="mb-4 h-px bg-border"></div>
-
-					{#each data.categories as category (category.name)}
-						<div>
-							<button
-								onclick={() => toggleCategory(category.path)}
-								class="flex w-full items-center justify-between rounded-md p-2 text-left hover:bg-accent"
-							>
-								<span class="flex items-center gap-2">
-									<span>{category.icon}</span>
-									<span class="font-medium">{category.name}</span>
-								</span>
-								<span class="text-sm text-muted-foreground">
-									{expandedCategories.has(category.path) ? '▼' : '▶'}
-								</span>
-							</button>
-
-							{#if expandedCategories.has(category.path)}
-								<div class="mt-1 ml-4 space-y-0.5">
-									{#each category.docs as doc (doc.path)}
-										{@const depth = (doc.path.match(/\//g) || []).length}
-										{@const isReadme = doc.path.endsWith('README.md')}
-										<a
-											href={getDocUrl(category.path, doc.path)}
-											style="padding-left: {depth * 0.75 + 0.5}rem"
-											class="block rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-accent {data.currentPath ===
-											`${category.path}/${doc.path}`
-												? 'bg-accent font-medium text-foreground'
-												: 'text-muted-foreground hover:text-foreground'} {isReadme
-												? 'font-semibold'
-												: ''}"
-										>
-											<span class="flex items-center gap-2">
-												{#if isReadme}
-													<span class="text-xs">📄</span>
-												{/if}
-												<span class="truncate">{doc.title}</span>
-											</span>
-										</a>
-									{/each}
-								</div>
-							{/if}
-						</div>
-					{/each}
-				</div>
-			</div>
-		</aside>
-
-		<!-- Main content -->
-		<main class="lg:col-span-3">
-			<div class="rounded-lg border bg-card p-6">
-				{#if data.searchQuery}
-					<div class="mb-4">
-						<p class="text-sm text-muted-foreground">
-							Recherche : <strong>{data.searchQuery}</strong>
-							{#if data.categories.length === 0}
-								— aucune doc dont le titre ou le chemin contient ce texte.
-							{:else}
-								— {data.categories.reduce((n, c) => n + c.docs.length, 0)} doc(s) dans la navigation.
-							{/if}
-						</p>
-						<Button
-							variant="outline"
-							size="sm"
-							onclick={() => goto('/dashboard/admin/docs').then(() => {})}
-						>
-							Effacer
-						</Button>
-					</div>
-				{/if}
-
-				<!-- Table of Contents -->
-				{#if data.defaultDoc && data.defaultDoc.toc.length > 0}
-					<details class="mb-6 rounded-md border p-4" open>
-						<summary class="cursor-pointer font-semibold">📋 Table des matières</summary>
-						<ul class="mt-2 space-y-1">
-							{#each data.defaultDoc.toc as item (item.id)}
-								<li style="margin-left: {(item.level - 2) * 1}rem">
-									<a href="#{item.id}" class="text-sm text-primary hover:underline">
-										{item.text}
-									</a>
-								</li>
-							{/each}
-						</ul>
-					</details>
-				{/if}
-
-				<!-- Rendered markdown -->
-				<article class="prose max-w-none prose-slate dark:prose-invert">
-					{@html htmlWithIds}
-				</article>
-			</div>
-		</main>
-	</div>
-</div>
-
-<style>
-	/* Custom styles for markdown content */
-	:global(.prose) {
-		--tw-prose-body: var(--color-foreground);
-		--tw-prose-headings: var(--color-foreground);
-		--tw-prose-links: var(--color-primary);
-		--tw-prose-bold: var(--color-foreground);
-		--tw-prose-code: var(--color-foreground);
-		--tw-prose-pre-bg: var(--color-muted);
-		--tw-prose-th-borders: var(--color-border);
-		--tw-prose-td-borders: var(--color-border);
-	}
-
-	:global(.prose code) {
-		background-color: var(--color-muted);
-		padding: 0.2rem 0.4rem;
-		border-radius: 0.25rem;
-		font-size: 0.875em;
-	}
-
-	:global(.prose pre) {
-		background-color: #0d1117 !important;
-		border: 1px solid var(--color-border);
-	}
-
-	:global(.prose pre code) {
-		background-color: transparent;
-		padding: 0;
-	}
-
-	:global(.prose a) {
-		color: var(--color-primary);
-		text-decoration: none;
-	}
-
-	:global(.prose a:hover) {
-		text-decoration: underline;
-	}
-
-	:global(.prose table) {
-		width: 100%;
-		border-collapse: collapse;
-		margin: 1rem 0;
-	}
-
-	:global(.prose th),
-	:global(.prose td) {
-		border: 1px solid var(--color-border);
-		padding: 0.5rem;
-		text-align: left;
-	}
-
-	:global(.prose th) {
-		background-color: var(--color-muted);
-		font-weight: 600;
-	}
-
-	:global(.prose img) {
-		border-radius: 0.5rem;
-		border: 1px solid var(--color-border);
-	}
-
-	:global(.prose blockquote) {
-		border-left: 4px solid var(--color-primary);
-		padding-left: 1rem;
-		font-style: italic;
-		color: var(--color-muted-foreground);
-	}
-
-	/* Syntax highlighting adjustments */
-	:global(.hljs) {
-		background: #0d1117 !important;
-		color: #c9d1d9 !important;
-		padding: 1rem !important;
-		border-radius: 0.5rem;
-		overflow-x: auto;
-	}
-</style>
+<DocArticle doc={data.doc} />

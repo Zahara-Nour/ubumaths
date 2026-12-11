@@ -19,7 +19,9 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-_Rien à faire (2026-12-07, après #3754)._
+| #   | Outil / geste                                                                                                              | Points                                                                     | Où c'est écrit                                                                                       | État                                                                        |
+| --- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 120 | Constructions : remplir une zone bordée d'arcs (rosace, triangle de Reuleaux, ogive) ; le moteur ne remplit qu'un polygone | bibliothèque `/constructions`, lot 4 (I1–I4, I7), aucun point du programme | [constructions-bibliotheque-progress.md](../archive/wip/constructions-bibliotheque-progress.md) § 14 | lot `remplir-arcs` (David, 2026-12-11) ; lot 4 en traits seuls en attendant |
 
 ## 2. Transformations géométriques
 
@@ -69,6 +71,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Opération posée, placer les nombres (ancien n° 119 : ` ```operation ` avec `placer: oui`, addition et soustraction à remplir ; nombres collés à gauche, l'élève décale chaque ligne avec ◀ ▶ puis calcule et pose la virgule ; juste si bien placés et résultat juste ; ligne mal placée surlignée ; PDF : calcul en ligne au-dessus d'un quadrillage vide) — #3838, 2026-12-10, lot `operation-placer` ; modèles : 8 « Place les nombres, puis calcule » (CE1 → 6e, addition et soustraction) publiés le 2026-12-10 (#3839, #3841, chantier [`questions-operation-placer`](../archive/wip/questions-operation-placer-progress.md), clos)
 
 Probabilité sans déclarer X (ancien n° 118 : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3), de même `géométrique(…)`, `géométriquecumul(…)` ; un nombre dans un calcul, calculatrice et Atelier) — #3754, 2026-12-07, lot `lois-ecriture`
 
@@ -289,3 +293,5 @@ utilisé par `ce2-7c/08` (CE2-082) ; aucun modèle n'utilise encore les contrôl
 `bissectrice`, ni le patron `designer:` / `completer:`, ni la trotteuse — **recommandé** (2026-11-09) : un modèle témoin par contrôle (6e : médiatrice, bissectrice 6-172, angle, mesure), seul moyen de les exercer de bout en bout ; **ordre décidé par David le 2026-11-09** : ces témoins d'abord (lot 11 de `questions-6`, [journal § 25](../archive/wip/questions-6-progress.md)), puis le n° 24 du § 1 ; `ce2-11/04`, `05` sans `spacesFromFourDigits` (01, 02, 03, 06 l'ont) ; CM2-082 à 084, 153 attendent leurs modèles (1SPE-306 : fait, `questions-1spe-analyse`). Point au tiers d'une arête (` ```solide ` `M tel que AM = 1/3 AB`, `graduer: AB 3`, ancien n° 65) : une variation « au tiers » du modèle N3 de TSPE-332 (`idees-tle-geometrie-espace`, s'arrête aux quarts).
 
 **Base locale, emploi du temps du prof** (2026-11-24, chantier `verifs-auto`) : le prof local (`teacher@local.test`) n'a pas d'école à emploi du temps (« Aucun emploi du temps n'est configuré pour votre école » sur la page Classes), donc ajouter ou supprimer un créneau ne se joue pas en local. Manque : des périodes pour son école dans `pnpm db:seed-riche`. Le test attend, sauté en le disant : `e2e/verifs/creneau-paquet9.spec.ts` (#2825).
+
+**Cahier de texte, séance ancienne dont le contenu est rattaché au programme plus tard** (2026-12-09, chantier `cahier-de-texte`, Q3 de la PR 4) : Avancement et « vu en classe » lisent la couverture enregistrée (`journal_entry_points`) ; une séance qui cite un exercice, un modèle ou une série rattaché au programme après coup ne s'y allume qu'une fois réenregistrée. Choix (a) de David : on laisse ainsi. Suite notée : (b) au rattachement d'un contenu (tags de modèle, exercices de fiche, composition de série), réconcilier les séances qui le citent — tous les chemins de rattachement à brancher, avec tests.

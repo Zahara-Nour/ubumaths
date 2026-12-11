@@ -1,6 +1,6 @@
 /**
  * Le bloc ```loi des lois post-bac (chantier lois-post-bac, PR L1b ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 1 et 3) : P(λ), T(ν), χ²(ν), la
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 1 et 3) : P(λ), T(ν), χ²(ν), la
  * loi binomiale jusqu'à n = 1 000 000, les probabilités loin du centre
  * (« ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ ») et « ≈ 1 » (Q-L1-4).
  *
@@ -189,7 +189,7 @@ describe('loi du khi-deux : K ~ χ²(ν)', () => {
 	it('refus : ν négatif ; pas de simulation', () => {
 		expect(refusal('K ~ χ²(-1)')).toBe('Ligne 1 : χ²(ν) : ν est un nombre strictement positif');
 		expect(parseStatChartContent('simulation', 'K ~ χ²(3)').errors[0]?.message).toBe(
-			'Ligne 1 : pas encore de simulation pour les lois P(λ), T(ν) et χ²(ν)'
+			'Ligne 1 : pas encore de simulation pour les lois P(λ), H(N ; K ; n), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ) et Bêta(a ; b)'
 		);
 	});
 });

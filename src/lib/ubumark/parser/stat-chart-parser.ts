@@ -103,8 +103,15 @@ import {
 import { BINOMIAL_MAX_N } from '#lib/statistics/binomial.ts';
 import { BINOMIAL_FLOAT_MAX_N } from '#lib/statistics/binomial-float.ts';
 import { chiSquaredQuantile } from '#lib/statistics/chi-squared.ts';
+import {
+	hasTwoParameters,
+	TWO_PARAMETER_NAMES,
+	twoParameterFrameHigh,
+	type TwoParameterFamily
+} from '#lib/statistics/two-parameter-densities.ts';
 import { GEOMETRIC_MAX_K } from '#lib/statistics/geometric.ts';
 import { UNIFORM_MAX_VALUES } from '#lib/statistics/uniform.ts';
+import { hypergeometricParameterError } from '#lib/statistics/hypergeometric.ts';
 import { carreauGrid, usesCarreaux } from '../utils/stat-chart-carreaux';
 import { adaptedScale, largestChosenAxis, scaleAxis, scaleSnap } from '../utils/barres-placer';
 import { isMaskedValue } from '../utils/masked-value';
@@ -215,7 +222,20 @@ type NamedLawLine =
 	| { family: 'poisson'; name: string; lambda: string; line: number }
 	| { family: 'student'; name: string; nu: string; line: number }
 	| { family: 'chi-squared'; name: string; nu: string; line: number }
+	/** Lois à densité à deux paramètres (L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) */
+	| TwoParameterLine
+	/** H(N ; K ; n) (L4b-H), paramètres tels qu'écrits */
+	| { family: 'hypergeometric'; name: string; N: string; K: string; n: string; line: number }
 	| null;
+
+/** `F ~ F(3 ; 20)`, `G ~ Γ(2 ; 3)`, `Y ~ Bêta(2 ; 5)` (L4b), paramètres tels qu'écrits */
+interface TwoParameterLine {
+	family: TwoParameterFamily;
+	name: string;
+	first: string;
+	second: string;
+	line: number;
+}
 
 /** Une ligne de données d'un tableau croisé, avant le contrôle d'ensemble */
 interface TableRow {
@@ -427,11 +447,11 @@ const EXPONENTIAL_REGEX = /^([A-Z])\s*(?:~|suit)\s*(?:E|Exp)\s*\(\s*(.+?)\s*\)$/
 const NORMAL_REGEX = /^([A-Z])\s*(?:~|suit)\s*N\s*\(\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*\)$/;
 
 const DENSITY_CDF_ONLY =
-	'seulement avec une loi à densité (X ~ U([a ; b]), E(λ), N(μ ; σ²), T(ν) ou χ²(ν))';
+	'seulement avec une loi à densité (X ~ U([a ; b]), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ) ou Bêta(a ; b))';
 
 /** `répartition:` (L1f) : les lois qui se dessinent */
 const CDF_LAWS_ONLY =
-	'seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν)) ou la loi d’une somme';
+	'seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b)) ou la loi d’une somme';
 
 /** `X ~ P(3)`, `X ~ Poisson(3)` (L1b) */
 const POISSON_REGEX = /^([A-Z])\s*(?:~|suit)\s*(?:P|Poisson)\s*\(\s*(.+?)\s*\)$/;
@@ -443,11 +463,35 @@ const STUDENT_REGEX = /^([A-Z])\s*(?:~|suit)\s*(?:T|Student)\s*\(\s*(.+?)\s*\)$/
 const CHI_SQUARED_REGEX =
 	/^([A-Z])\s*(?:~|suit)\s*(?:χ\s*[²2]|[kK]hi\s*(?:2|²|-?deux))\s*\(\s*(.+?)\s*\)$/;
 
+/**
+ * Les lois à densité à deux paramètres (L4b) : `F ~ F(3 ; 20)`, `F ~ Fisher(3 ; 20)`,
+ * `G ~ Γ(2 ; 3)`, `G ~ gamma(2 ; 3)`, `Y ~ Bêta(2 ; 5)`, `Y ~ beta(2 ; 5)` ;
+ * « , » suivie d'une espace sépare aussi (comme N(0, 1))
+ */
+const TWO_PARAMETER_REGEXES: ReadonlyArray<readonly [TwoParameterFamily, RegExp]> = (
+	[
+		['fisher', '(?:F|Fisher|fisher)'],
+		['gamma', '(?:Γ|Gamma|gamma)'],
+		['beta', '(?:Bêta|Beta|bêta|beta)']
+	] as const
+).map(([family, name]) => [
+	family,
+	new RegExp(String.raw`^([A-Z])\s*(?:~|suit)\s*${name}\s*\(\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*\)$`)
+]);
+
+/**
+ * `X ~ H(32 ; 4 ; 5)`, `X ~ Hypergéométrique(32 ; 4 ; 5)` (L4b-H) : la variable,
+ * N, K, n ; « , » suivie d'une espace sépare aussi
+ */
+const HYPERGEOMETRIC_REGEX =
+	/^([A-Z])\s*(?:~|suit)\s*(?:H|[Hh]yperg[ée]om[ée]trique)\s*\(\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*\)$/;
+
 /** λ et ν au plus (phase 0, § 1 ; n de la loi binomiale : § 3) */
 const POST_BAC_MAX_PARAMETER = 1_000_000;
 
 /** Une simulation ne tire pas encore ces lois (hors du lot 1) */
-const NOT_SIMULATED = 'pas encore de simulation pour les lois P(λ), T(ν) et χ²(ν)';
+const NOT_SIMULATED =
+	'pas encore de simulation pour les lois P(λ), H(N ; K ; n), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ) et Bêta(a ; b)';
 
 /** Tableau d'une loi géométrique : k = 1 à 10 par défaut, puis « … » */
 const GEOMETRIC_TABLE_VALUES = 10;
@@ -2516,6 +2560,36 @@ function positiveParameter(written: string, law: string): Fraction | string {
 }
 
 /**
+ * Les paramètres d'une loi à densité à deux paramètres (L4b ; phase 0 lot 4,
+ * § 1) : strictement positifs, au plus 10⁶ ; le refus en français, sinon null.
+ * `drawn` : avec `diagramme: oui`, une loi toute collée à 0 (paramètre
+ * minuscule, comme χ²(ν)) n'a pas de courbe à dessiner.
+ */
+function checkTwoParameter(line: TwoParameterLine, drawn: boolean): string | null {
+	const { law: name, parameters } = TWO_PARAMETER_NAMES[line.family];
+	const values = [line.first, line.second].map((written) => Fraction.parse(written));
+	if (values.some((value) => value === null || value.isNegative() || value.equals(Fraction.ZERO))) {
+		return `${name} : ${parameters} sont des nombres strictement positifs`;
+	}
+	const max = new Fraction(BigInt(POST_BAC_MAX_PARAMETER));
+	if (values.some((value) => value!.greaterThan(max)))
+		return `${name} : ${parameters} au plus 1 000 000`;
+	if (!drawn || line.family === 'beta') return null;
+	// Le bord droit du cadre (quantile 99,9 %, Fisher coupée à 20 × médiane), ramené à
+	// l'échelle de la loi (λ = 1 pour Γ) : sous 0,5, toute la masse est collée à 0 (même
+	// seuil que χ²(ν) = 2 Γ(ν/2 ; 1) : quantile ⩾ 1)
+	const law = {
+		family: line.family,
+		first: values[0]!,
+		second: line.family === 'gamma' ? Fraction.ONE : values[1]!
+	};
+	if (!(twoParameterFrameHigh(law) >= 0.5)) {
+		return `diagramme : ${name} avec ${line.family === 'gamma' ? 'k' : 'd₁'} si petit est collée à 0, pas de courbe à dessiner`;
+	}
+	return null;
+}
+
+/**
  * Une loi de Poisson `X ~ P(λ)` (L1b) : λ dans ]0 ; 10⁶] ; tableau de 0 à
  * `jusqu'à:` (par défaut max(10, ⌈λ + 4√λ⌉) : au-delà, P(X = k) < 10⁻⁴),
  * caché au-delà de 30 valeurs, comme la loi binomiale ; `probabilités:` en
@@ -2707,6 +2781,84 @@ function checkUniform(
 }
 
 /**
+ * Une loi hypergéométrique `X ~ H(N ; K ; n)` (L4b-H, phase 0 du lot 4 § 1) :
+ * N, K, n entiers, K ⩽ N, n ⩽ N, N au plus 1 000 ; valeurs de
+ * max(0, n − (N − K)) à min(n, K) ; le reste comme la loi uniforme discrète
+ * (tableau, bâtons, `probabilités:` exactes, `P(A | B)`, `masquer:`).
+ */
+function checkHypergeometric(
+	hyper: { name: string; N: string; K: string; n: string; line: number },
+	options: Options,
+	optionLines: Partial<Record<OptionKey, number>>
+): { law: LawData; warnings: StatChartIssue[] } | { error: StatChartIssue } {
+	const at = (line: number, message: string) => ({
+		error: { message: `Ligne ${line} : ${message}`, line }
+	});
+	const integer = (raw: string) => (/^\d{1,9}$/.test(raw) ? Number(raw) : NaN);
+	const [population, successes, draws] = [integer(hyper.N), integer(hyper.K), integer(hyper.n)];
+	const problem = hypergeometricParameterError(population, successes, draws);
+	// La phrase du module finit par un point ; celles du bloc, non
+	if (problem !== null) return at(hyper.line, problem.replace(/\.$/, ''));
+	const lowest = Math.max(0, draws - (population - successes));
+	const highest = Math.min(draws, successes);
+	const count = highest - lowest + 1;
+	if (options.lawMasked.length > 0 && count > STAT_CHART_LIMITS.binomialTableValues) {
+		return at(
+			optionLines.masquer ?? 0,
+			`masquer : pas de tableau au-delà de ${STAT_CHART_LIMITS.binomialTableValues} valeurs`
+		);
+	}
+	const masked = maskedIndices(options, lowest, highest, 'n’est pas une valeur possible');
+	if (typeof masked === 'string') return at(optionLines.masquer ?? 0, masked);
+
+	const queriesLine = optionLines.probabilites ?? 0;
+	const queries: QueryInterval[] = [];
+	const written = (options.binomialQueries ?? '')
+		.split(';')
+		.map((q) => q.trim())
+		.filter((q) => q !== '');
+	// P(B) > 0 : B rencontre les valeurs possibles
+	const support = { low: lowest, high: highest };
+	for (const raw of written) {
+		const absolute = absoluteQuery(raw, hyper.name);
+		if (typeof absolute === 'string') return at(queriesLine, absolute);
+		const conditional =
+			absolute === null ? conditionalQuery(raw, hyper.name, 0, draws, support) : null;
+		if (typeof conditional === 'string') return at(queriesLine, conditional);
+		if (conditional !== null) {
+			queries.push(conditional);
+			continue;
+		}
+		const query = parseQuery(absolute?.inner ?? raw, hyper.name, 0, draws);
+		if (typeof query === 'string') return at(queriesLine, query);
+		queries.push(withAbsolute(query, absolute));
+	}
+
+	return {
+		law: {
+			variable: hyper.name,
+			values: Array.from({ length: count }, (_, i) => String(lowest + i)),
+			probabilities: [],
+			masked,
+			indicators: optionLines.indicateurs !== undefined ? options.lawIndicators : ['esperance'],
+			binomial: null,
+			geometric: null,
+			hypergeometric: {
+				population,
+				successes,
+				draws,
+				places: options.places ?? 3,
+				queries,
+				chart: options.binomialChart
+			},
+			uniform: null,
+			density: null
+		},
+		warnings: []
+	};
+}
+
+/**
  * Une probabilité d'une loi à densité (PR b) : bornes TELLES QU'ÉCRITES ; les
  * contrôles de forme et de variable sont ceux de `parseQuery`.
  */
@@ -2770,7 +2922,8 @@ function checkDensity(
 		| { family: 'exponential'; name: string; lambda: string; line: number }
 		| { family: 'normal'; name: string; mu: string; variance: string; line: number }
 		| { family: 'student'; name: string; nu: string; line: number }
-		| { family: 'chi-squared'; name: string; nu: string; line: number },
+		| { family: 'chi-squared'; name: string; nu: string; line: number }
+		| TwoParameterLine,
 	options: Options,
 	optionLines: Partial<Record<OptionKey, number>>
 ): { law: LawData; warnings: StatChartIssue[] } | { error: StatChartIssue } {
@@ -2803,6 +2956,19 @@ function checkDensity(
 		}
 		law = { family: 'normal', mu: density.mu, variance: density.variance };
 		support = { low: -Infinity, high: Infinity, text: 'dans ℝ' };
+	} else if (hasTwoParameters(density)) {
+		const checked = checkTwoParameter(density, options.binomialChart);
+		if (typeof checked === 'string') {
+			return at(
+				checked.startsWith('diagramme') ? (optionLines.diagramme ?? density.line) : density.line,
+				checked
+			);
+		}
+		law = { family: density.family, first: density.first, second: density.second };
+		support =
+			density.family === 'beta'
+				? { low: 0, high: 1, text: 'dans [0 ; 1]' }
+				: { low: 0, high: Infinity, text: 'à partir de 0' };
 	} else if (density.family === 'student' || density.family === 'chi-squared') {
 		const shown = density.family === 'student' ? 'T(ν) : ν' : 'χ²(ν) : ν';
 		const nu = positiveParameter(density.nu, shown);
@@ -2921,7 +3087,13 @@ function checkSimulatedNamedLaw(
 		sampleSize: options.sampleSize,
 		binomial: null
 	};
-	if (named.family === 'poisson' || named.family === 'student' || named.family === 'chi-squared') {
+	if (
+		named.family === 'poisson' ||
+		named.family === 'hypergeometric' ||
+		named.family === 'student' ||
+		named.family === 'chi-squared' ||
+		hasTwoParameters(named)
+	) {
 		return { error: { message: `Ligne ${named.line} : ${NOT_SIMULATED}`, line: named.line } };
 	}
 	if (named.family === 'geometric') {
@@ -4182,6 +4354,17 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 							if (student) return { family: 'student', name: student[1], nu: student[2], line };
 							const chi = CHI_SQUARED_REGEX.exec(content);
 							if (chi) return { family: 'chi-squared', name: chi[1], nu: chi[2], line };
+							// H(N ; K ; n) (L4b-H)
+							const hyper = HYPERGEOMETRIC_REGEX.exec(content);
+							if (hyper) {
+								const [, name, N, K, n] = hyper;
+								return { family: 'hypergeometric', name, N, K, n, line };
+							}
+							// F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b)
+							for (const [family, regex] of TWO_PARAMETER_REGEXES) {
+								const two = regex.exec(content);
+								if (two) return { family, name: two[1], first: two[2], second: two[3], line };
+							}
 							return null;
 						})();
 				if (postBac !== null) {
@@ -4564,7 +4747,8 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		lawNamed?.family === 'exponential' ||
 		lawNamed?.family === 'normal' ||
 		lawNamed?.family === 'student' ||
-		lawNamed?.family === 'chi-squared';
+		lawNamed?.family === 'chi-squared' ||
+		(lawNamed != null && hasTwoParameters(lawNamed));
 	if (errors.length === 0 && seenOptions.has('aire') && !isDensity) {
 		const line = optionLines.aire ?? 0;
 		errors.push({ message: `Ligne ${line} : aire : ${DENSITY_CDF_ONLY}`, line });
@@ -4711,15 +4895,18 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 				? checkGeometric(lawNamed, options, optionLines)
 				: lawNamed.family === 'poisson'
 					? checkPoisson(lawNamed, options, optionLines)
-					: lawNamed.family === 'uniform'
-						? checkUniform(lawNamed, options, optionLines)
-						: checkDensity(lawNamed, options, optionLines);
+					: lawNamed.family === 'hypergeometric'
+						? checkHypergeometric(lawNamed, options, optionLines)
+						: lawNamed.family === 'uniform'
+							? checkUniform(lawNamed, options, optionLines)
+							: checkDensity(lawNamed, options, optionLines);
 		if ('error' in checked) errors.push(checked.error);
 		else {
 			law = checked.law;
 			warnings.push(...checked.warnings);
 			const count = checked.law.values.length;
-			if (lawNamed.family === 'uniform' && count > STAT_CHART_LIMITS.binomialTableValues) {
+			const finite = lawNamed.family === 'uniform' || lawNamed.family === 'hypergeometric';
+			if (finite && count > STAT_CHART_LIMITS.binomialTableValues) {
 				warnings.push({
 					message: `Ligne ${lawNamed.line} : ${count} valeurs : tableau non affiché (au plus ${STAT_CHART_LIMITS.binomialTableValues})${options.binomialChart ? ', diagramme non plus' : ''} ; les probabilités demandées restent données`,
 					line: lawNamed.line

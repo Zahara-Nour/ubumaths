@@ -8,11 +8,12 @@ couvre:
   - src/routes/+layout.server.ts
   - src/routes/+layout.ts
   - 'src/routes/(protected)/+layout.server.ts'
+verifie: 2026-12-08
 ---
 
 # Architecture générale
 
-> Vérifié contre le code le 2026-10-10.
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -28,7 +29,7 @@ document n'en redécrit aucun. Vocabulaire : [CONTEXT.md](../../CONTEXT.md). Rè
 src/
 ├── hooks.server.ts     # handle = sequence(...) : peuple event.locals, une fois par requête
 ├── hooks.client.ts     # surveillance d'erreurs, Web Vitals, détection de gel, lecture des formules (navigateur)
-├── app.d.ts            # App.Locals : supabase, safeGetSession, user, profile, requestId, adminSupabase… ; App.Error.detail
+├── app.d.ts            # App.Locals : supabase, safeGetSession, user, profile, requestId, adminSupabase… ; App.Error.detail, App.Error.connexionPerdue
 ├── routes/
 │   ├── +error.svelte       # page d'erreur de tout le site, préchargée partout (cf. page-erreur.md)
 │   ├── +layout.server.ts   # racine serveur : renvoie user/profile (lus dans locals), cookies sb-*
@@ -171,8 +172,7 @@ réservé aux effets de bord ([svelte-typescript.md](../pratiques/svelte-typescr
 
 ## Serveur de développement
 
-`pnpm dev --port 5175 --strictPort` — **5175** toujours ; 5173 est celui de David. Les autres
-commandes : [commandes.md](../pratiques/commandes.md).
+Jamais dans le dépôt principal : dans un worktree, `pnpm dev --port 5176 --strictPort` (5176 et suivants ; 5173 est celui de David, jamais). Règles et autres commandes : [CLAUDE.md](../../CLAUDE.md), [commandes.md](../pratiques/commandes.md).
 
 ## Décisions
 

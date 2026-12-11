@@ -1,0 +1,334 @@
+{
+	"id": "62694d9b-38a2-459c-95df-a13027e241ad",
+	"title": "Énigmes de puissances",
+	"description": "Énigmes sur les puissances : exposant d'une somme de deux puissances égales, signe de (−1) puissance n + p selon la parité de n, mise en facteur dans b^(n+c) − b^n.",
+	"grades": ["2"],
+	"level": 13,
+	"delay": 45,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Écris $4$ comme une puissance de $2$, puis additionne les deux termes égaux : deux fois la même quantité, c'est $2\\times$ cette quantité.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((k)-1)/2}}",
+					"expectedErrors": [
+						{
+							"label": "4ⁿ + 4ⁿ = 8ⁿ",
+							"answer": "{{eval:(k)/3}}",
+							"message": "Tu as additionné $4^n + 4^n$ en $8^n$ : on n'additionne pas les bases, deux termes égaux font deux fois le terme."
+						},
+						{
+							"label": "4ⁿ = 2ⁿ⁺²",
+							"answer": "{{eval:(k)-3}}",
+							"message": "Tu as écrit $4^n = 2^{n + 2}$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$."
+						},
+						{
+							"label": "4ⁿ pris pour 2ⁿ",
+							"answer": "{{eval:(k)-1}}",
+							"message": "Tu as pris $4^n$ pour $2^n$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$."
+						}
+					]
+				}
+			],
+			"statement": "On sait que $4^{n}+4^{n}=2^{ {{k}} }$, où $n$ est un entier.\n\nDétermine $n$.\n\n$n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "9|15|21|27"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On écrit $4=2^2$, donc $4^{n}=2^{2n}$.",
+					"Deux termes égaux font le double : $4^{n}+4^{n}=2\\times2^{2n}=2^{2n+1}$.",
+					"$2n+1={{k}}$, donc $n=\\textcolor{{{color:primary.0}}}{{{eval:((k)-1)/2}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Regarde la parité de l'exposant $n+{{p}}$ en entier : pair + pair, pair + impair, impair + impair.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}"
+				}
+			],
+			"statement": "On sait que $n$ est un entier {{if:s==1|pair|impair}}. Quelle est la valeur de $(-1)^{n+ {{p}} }$ ?\n\n```choix\n- $1$\n- $-1$\n- $0$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:((s)+(p)-1)-2*floor((((s)+(p)-1))/2)"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$(-1)^{m}$ vaut $1$ si $m$ est pair et $-1$ si $m$ est impair.",
+					"Ici $n+{{p}}$ est {{if:q==0|pair|impair}}, donc $(-1)^{n+ {{p}} }=\\textcolor{{{color:primary.0}}}{{{if:q==0|1|-1}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Mets $b^{n}$ en facteur : $b^{n+c}=b^{n}\\times b^{c}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"label": "Le « − 1 » oublié",
+							"answer": "{{eval:(b)^(c)}}",
+							"message": "Tu as oublié de retirer un $b^n$ : après avoir mis en facteur, il reste une différence."
+						},
+						{
+							"label": "Exposant lu comme coefficient",
+							"answer": "{{c}}",
+							"message": "Tu as lu l'exposant de l'écart comme un coefficient : la puissance n'est pas multipliée par cet écart, c'est son exposant qui augmente."
+						},
+						{
+							"label": "Puissance prise pour un produit",
+							"answer": "{{eval:(b)*(c)-1}}",
+							"message": "Tu as pris une puissance pour un produit : $b^c$ est un produit de $c$ facteurs égaux à $b$."
+						}
+					]
+				}
+			],
+			"statement": "Pour tout entier $n$ : $ {{b}}^{n+ {{c}} }-{{b}}^{n}=?\\times{{b}}^{n}$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "c",
+					"expression": "2|3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(b)^(c)-1"
+				}
+			],
+			"conditions": ["b*c != 4"],
+			"correction": {
+				"steps": [
+					"On met $ {{b}}^{n} $ en facteur : $ {{b}}^{n+ {{c}} }={{b}}^{n}\\times{{b}}^{ {{c}} }$.",
+					"$$ {{b}}^{n+ {{c}} }-{{b}}^{n}={{b}}^{n}\\times({{b}}^{ {{c}} }-1)={{b}}^{n}\\times\\textcolor{{{color:primary.0}}}{{{k}}} $$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "9"
+			},
+			"description": "4^n + 4^n = 2^9 → n = 4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "21"
+			},
+			"description": "4^n + 4^n = 2^21 → n = 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné $4^n + 4^n$ en $8^n$ : on n'additionne pas les bases, deux termes égaux font deux fois le terme."
+			},
+			"variables": {
+				"k": "9"
+			},
+			"description": "Erreur : 2^9 : 8^n",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit $4^n = 2^{n + 2}$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$."
+			},
+			"variables": {
+				"k": "9"
+			},
+			"description": "Erreur : 2^9 : 2^(n+2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $4^n$ pour $2^n$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$."
+			},
+			"variables": {
+				"k": "9"
+			},
+			"description": "Erreur : 2^9 : 4^n pris pour 2^n",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1"
+			},
+			"description": "s = 1, p = 3 : réponse -1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "0",
+				"s": "2"
+			},
+			"description": "s = 2, p = 3 : réponse 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "4",
+				"q": "0",
+				"s": "1"
+			},
+			"description": "s = 1, p = 4 : réponse 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1"
+			},
+			"description": "Erreur : valeur de signe contraire",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1"
+			},
+			"description": "Erreur : zéro",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1"
+			},
+			"description": "Erreur : « on ne peut pas savoir »",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"k": "8"
+			},
+			"description": "3^(n+2) − 3^n = 8 × 3^n",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "2",
+				"c": "3",
+				"k": "7"
+			},
+			"description": "2^(n+3) − 2^n = 7 × 2^n",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer un $b^n$ : après avoir mis en facteur, il reste une différence."
+			},
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"k": "8"
+			},
+			"description": "Erreur : 3^(n+2) − 3^n : − 1 oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'exposant de l'écart comme un coefficient : la puissance n'est pas multipliée par cet écart, c'est son exposant qui augmente."
+			},
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"k": "8"
+			},
+			"description": "Erreur : 3^(n+2) − 3^n : exposant lu comme coefficient",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une puissance pour un produit : $b^c$ est un produit de $c$ facteurs égaux à $b$."
+			},
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"k": "8"
+			},
+			"description": "Erreur : 3^(n+2) − 3^n : puissance prise pour un produit",
+			"variationIndex": 2
+		}
+	]
+}

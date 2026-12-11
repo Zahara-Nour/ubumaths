@@ -1,18 +1,21 @@
 ---
 couvre:
   - 'scripts/fiches/**'
+verifie: 2026-12-08
 ---
 
 # Créer des fiches d'exercices — démarche, choix et pièges
 
 > Une **évaluation** (sujets A/B, type `assessment`) se crée par un dossier et `pnpm evaluation:creer` : [evaluations.md](evaluations.md).
 
-> Rédigé le 2026-09-26, après les 18 fiches de 1re spécialité (8 thèmes + géométrie repérée).
-> Outillage : `scripts/fiches/` (#453). Scripts de création : `scripts/create-*-1spe.ts`.
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Rédigé le 2026-09-26, après les 18 fiches de 1re spécialité (8 thèmes + géométrie repérée).
+> Outillage : `scripts/fiches/` (#453). Scripts de création : `scripts/create-*.ts` (`-1spe`, `-2nde`, `-tcomp`, `-tspe`).
 
 Une fiche se fabrique **hors de l'application** : les exercices sont rédigés en fichiers `.md`
 (ubumark), vérifiés (calculs, rendu écran, PDF de production), puis écrits en base par un script
 gardé. On ne passe par l'éditeur qu'ensuite, pour retoucher.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -44,6 +47,8 @@ modèle plus petit la décision d'un contenu mathématique.
 
 **Sessions courtes** : une session par fiche ou par phase, avec le document de progression dans
 `docs/wip/` (crash-recovery), pour reprendre sans relire tout l'historique.
+
+_Vérifié le 2026-12-08._ (agent `pedagogy-expert` en Opus confronté ; règles de modèle = règle de David, inchangées.)
 
 ## 1. Ce qui existe (1re spécialité, brouillons FR + EN)
 
@@ -106,9 +111,10 @@ sous `docs/`, le prettier du pre-commit réécrit les listes ubumark (« 1. a. �
 `git add -f data/fiches/<sujet>/…` (sorties de `fiche:verifier` exclues par un `.gitignore` dans le
 dossier : `*.typ`, `*.pdf`, `fiche-*.png`, `corrige-*.png`, `virtual/`, cf. `data/fiches/fonctions-affines-2nde/`).
 
-Restent (priorité) : automatismes transverses (lectures graphiques,
-statistiques), listes Python injectées dans les thèmes, logique et ensembles, démonstrations
+Restent (priorité) : listes Python injectées dans les thèmes, logique et ensembles, démonstrations
 manquantes.
+
+_Vérifié le 2026-12-08._ (§ 1 : chemins de scripts et dossiers `data/fiches/` confrontés ; identifiants de fiches et chiffres en base : non vérifié le 2026-12-08.)
 
 ---
 
@@ -243,6 +249,8 @@ Puis versionner le script de création (branche → PR), et mettre à jour ce do
    base ne contient le défaut, « 0 changement » ne prouve rien : c'est le test qui prouve.
 4. Recompiler les fiches existantes les plus exposées (`regen-depuis-base.ts`).
 
+_Vérifié le 2026-12-08 (§ 2.1 à 2.7 : scripts, options, garde-fous, ADR 0011/0019/0041/0044, fonctions citées confrontés au code)._
+
 ---
 
 ## 2 bis. Fiches d'automatismes : séries figées de questions (ADR 0011)
@@ -273,6 +281,8 @@ toute la classe.
 
 Un exercice figé ne suit plus son modèle : corriger un modèle ne corrige pas une fiche déjà créée.
 
+_Vérifié le 2026-12-08 (commandes, options, `buildSerie`, `create-questions.ts`)._
+
 ### Rattacher un modèle aux points du programme
 
 Dans la **page d'édition admin du modèle** (un choix par programme, parmi les points du nœud où le
@@ -284,6 +294,8 @@ notions, étape 3) : `create-questions.ts` et `question:specs` refusent un fichi
 `link-template-points.ts` a été retiré. `create-questions.ts --mettre-a-jour` réécrit toujours le
 contenu, la description, le délai et les `grades` d'un **brouillon** (comparés comme un ensemble) ; un modèle publié n'est
 jamais touché.
+
+_Vérifié le 2026-12-08 (page admin, refus de `points`)._
 
 ### Déclarer des fonctions dans un modèle (`shared.genericFunctions`)
 
@@ -300,15 +312,15 @@ fonction ; différence avec `generic_functions` d'un exercice, qui les remplace)
 (`P'`, `P''`) et réciproque (`P^{-1}`) comprises. Une lettre par nom, ni `e` ni `i`, au plus 10.
 Vaut pour tout le modèle : énoncé, choix, réponses attendues, correction (y compris les étapes
 générées), réponse de l'élève, barème serveur, `testSpecs`, et la question figée dans une série
-(depuis le 2026-10-03, `buildSerie` convertit ses `~…~` en LaTeX avec la liste DE SON modèle : `P`
-déclaré par un modèle reste un produit dans `P(1+t)` d'une autre question de la série ; avant, la
-série recevait `generic_functions` = union des modèles — les deux séries « Évolutions » déjà
-créées n'ont aucune `~…~` ni liste, rien à reprendre). Un motif `requiredForm` les lit aussi : `a:integer*C(b:integer)`
-reconnaît `3C(2)` (le motif était illisible, jamais reconnu).
+(`buildSerie` convertit ses `~…~` en LaTeX avec la liste DE SON modèle : `P` déclaré par un
+modèle reste un produit dans `P(1+t)` d'une autre question de la série ; la série ne porte aucune
+liste). Un motif `requiredForm` les lit aussi : `a:integer*C(b:integer)` reconnaît `3C(2)`.
 
 Le contrôle de forme relit aussi la réponse avec ces fonctions : `P'(2)` tapé (ou saisi
 `P'\left(2\right)` par MathLive) est juste sans `form: "off"` ; `P'(1+1)` a la bonne valeur
 mais pas la forme attendue, comme pour toute autre réponse.
+
+_Vérifié le 2026-12-08._
 
 ### Nettoyer les coefficients tirés (`shared.cleanCoefficients`)
 
@@ -321,7 +333,8 @@ selon le tirage. Plutôt que d'exclure ±1 et 0 des tirages :
 
 (éditeur : case **Nettoyer les coefficients (1x → x, +0)**). Après le tirage, chaque formule
 `$…$` / `$$…$$` en syntaxe maison de l'énoncé, de la correction (étapes, feedback), des choix de
-QCM, et la réponse attendue des cases mathématiques (sans unité ni intervalles) passent par 4
+QCM, et la réponse attendue des cases mathématiques (sans unité ; ni `intervalles`, ni vecteur,
+ni matrice ; une droite paramétrique ligne par ligne) passent par 4
 étapes du contrôle de forme : 0·x → 0, x + 0 → x, signes (`(-1)y` → `-y`, `- (-3)` → `+ 3`),
 1·x → x. `1x+(-1)y+0=0` s'affiche `x - y = 0`, et la réponse attendue devient `x-y=0` (la
 réponse juste de l'élève le reste ; aucun verdict ne change).
@@ -331,40 +344,40 @@ ou un × (`C(1)`, `x×(-7)`, `97,6×1` : seul le nombre écrit DEVANT un terme e
 signe d'un numérateur (`\dfrac{-10}{10}`), un + écrit (`+\infty`), une chaîne de calcul
 (`r = -1 - (-4) = 3`), une relation qui deviendrait `x + 3 = x + 3`, une formule LaTeX d'auteur
 illisible en syntaxe maison (`\begin{…}`, `f\left(1\right)`, et aussi `\ln(x)`, `\int`, `\mapsto`,
-`\big[…\big]` : constaté le 2026-10-04 sur les cartes d'intégration de terminale — y construire les
-coefficients avec `{{if:…}}`, ou écrire `ln(x)` en syntaxe maison) et le DSL des blocs `courbe / `figure.
+`\big[…\big]` : y construire les coefficients avec `{{if:…}}`, ou écrire `ln(x)` en syntaxe
+maison) et le DSL des blocs `courbe / `figure.
 Absente ou `false` : rien ne change. Les étapes générées (`generatedSteps`) partent de la formule
 nettoyée (`x = 5`, pas `1x + 0 = 5`) ; une parenthèse devenue inutile disparaît (`(x+0)^2` →
 `x^2`, `2(x+0)` → `2x` ; `C(x)` et `2(3)` restent) ; une réponse attendue écrite en LaTeX
 (`x^2+{{b}}x\leqslant 2`) est nettoyée et reste en LaTeX (`x^2 + x \leqslant 2`).
-Autour d'une exponentielle aussi (2026-10-04) : `{{k}}e^{{{a}}x}{{b;+}}` tiré avec k = 1, a = −1,
-b = −3 donne `e^{-x}-3` (l'attendue nettoyée écrivait `\euler`, illisible pour le validateur :
-la bonne réponse était jugée fausse). Plus besoin de `{{if:k==1|…}}` pour éviter `1e^{…}`. Une
-puissance nulle n'est pas réduite : `e^{0x}` devient `e^0`, comme `x^0` reste `x^0`.
+Autour d'une exponentielle aussi : `{{k}}e^{{{a}}x}{{b;+}}` tiré avec k = 1, a = −1, b = −3
+donne `e^{-x}-3`, et la bonne réponse de l'élève est juste. Plus besoin de `{{if:k==1|…}}` pour
+éviter `1e^{…}`. Une puissance nulle n'est pas réduite : `e^{0x}` devient `e^0`, comme `x^0`
+reste `x^0`.
 
-Nom devant la formule (2026-10-04) : `$\mathcal{P} : {{a}}x+({{b}})y+({{c}})z+({{d}})=0$`, et de
-même `P :`, `(P) :`, `(E) :`, `d :`, `\Delta :`, `\mathcal{P}\colon`, garde le nom tel qu'écrit et
-nettoie la formule qui suit (`\mathcal{P} : -x + z = 0`) ; avant, `P : -1 x…` restait, `(P)`
-perdait ses parenthèses et `\mathcal{P}` n'était pas nettoyé du tout. Plus besoin d'écrire le nom
-hors de la formule (`$\mathcal{P}$ : $…$`). Seule une relation (`=`, `<`…) après le nom est
-concernée ; mesure : 0 formule réelle changée (dépôt + 920 modèles de prod), 42 synthétiques.
+Nom devant la formule : `$\mathcal{P} : {{a}}x+({{b}})y+({{c}})z+({{d}})=0$`, et de même `P :`,
+`(P) :`, `(E) :`, `d :`, `\Delta :`, `\mathcal{P}\colon`, garde le nom tel qu'écrit et nettoie la
+formule qui suit (`\mathcal{P} : -x + z = 0`). Plus besoin d'écrire le nom hors de la formule
+(`$\mathcal{P}$ : $…$`). Seule une relation (`=`, `<`…) après le nom est concernée.
 
-⚠️ `{{c;+}}` avec c = 0 écrit `0` sans `+` (« 1y0 », lu comme un produit) : l'option ne le
-répare pas. Écrire `+{{c}}` (ou `+({{c}})`), que l'option nettoie.
+Corrigé (#701) : `{{c;+}}` avec c = 0 écrit désormais `+0` (plus « 1y0 », lu comme un produit),
+que l'option retire ; `+{{c}}` et `+({{c}})` sont nettoyés de même.
+
+_Vérifié le 2026-12-08._
 
 ### Pièges de l'écriture d'un modèle (relevés pendant les chantiers suites et exponentielle, 2026-10)
 
 **Variable qui peut être négative, citée sans parenthèses** : `{{a}}` est remplacé par sa valeur
-telle quelle (voulu : `{{a}}x{{b}}` avec b toujours négatif donne `2x-3`). Avec a = −3, `x-{{a}}`
-s'affiche `x--3`, `5\times{{a}}` → `5\times-3`, `2^{{a}}` → `2^-3`, `{{a}}^2` → `-3^2` (lu −(3²)),
-et `2{{a}}` → `2-3` (produit lu comme une soustraction). Écrire `{{a;()}}` (parenthèses si
+telle quelle (voulu : `{{a}}x{{b}}` avec b toujours négatif donne `2x-3`). Avec a = −3,
+`{{a}}^2` → `-3^2` (lu −(3²)) et `2{{a}}` → `2-3` (produit lu comme une soustraction) ; dans une
+formule LaTeX que la syntaxe maison ne relit pas, le texte reste tel quel (`5\times{{a}}` →
+`5\times-3`, `x-{{a}}` → `x--3`). Relue en syntaxe maison, `x-{{a}}` s'affiche `x - (-3)` et
+`2^{{a}}` `2^{-3}`. Écrire `{{a;()}}` (parenthèses si
 négatif) ou `{{eval:…}}` ; terme signé : `{{a;+}}`. `pnpm question:specs` **avertit**
 (« Avertissement : … », exemple de rendu sur un tirage réel) sans changer le verdict : formules
 seulement (`$…$`, `~…~`, réponses attendues, formats), variable négative sur au moins un tirage ;
 le produit implicite (collé à un chiffre, une lettre, `)`) n'est signalé que si la variable prend
-aussi des valeurs positives. Mesure du 2026-10-03 : 0 avertissement sur les 209 JSON du dépôt et
-les 815 modèles de production (2424 citations de variables négatives examinées ; les 32 contextes
-suspects hors formules sont dans des blocs ` ```courbe `, lus par le parseur : `x--2` = x + 2).
+aussi des valeurs positives.
 
 Corrigés dans le moteur le 2026-10-02 (#616 et la PR `fix/pieges-generation`), ne plus
 contourner : réponse attendue réduite à `e` ou `i` ; `{{eval:…}}` contenant e (rendu
@@ -424,12 +437,12 @@ l'exige ; `{{eval:…}}` reste nécessaire pour un NOMBRE) ; raccourci `{{b;();d
 syntaxe, variable non déclarée) : la génération échoue au premier tirage avec son message, au
 lieu de 100 relances ; une division par zéro ou un `arccos` hors domaine restent relancés ;
 `cleanCoefficients` (étapes générées, `\leqslant` en réponse, `(x+0)`) et `genericFunctions`
-(motifs `requiredForm`, séries de plus de 10 fonctions) : voir les deux sections ci-dessus.
+(motifs `requiredForm`) : voir les deux sections ci-dessus.
 
 Corrigés dans le moteur le 2026-10-03 (branche `fix/figures-pdf`), ne plus contourner :
 `\iff\ &` (et tout `\ ` avant un `&`, en fin de ligne, suivi d'un retour à la ligne, ou dans un
 `cases`) ne fait plus échouer la fiche ; nom de point ou d'objet en lettre grecque (`Ω`, `α`…`ω`,
-`Α`…`Ω` ; `π` est un nom ordinaire, la constante reste `\pi`) ; `texte(…, "n⃗")` (flèche
+`Α`…`Ω` ; `π` seul est la constante, comme `\pi`, et n'est jamais un nom) ; `texte(…, "n⃗")` (flèche
 combinante U+20D7, aussi ←⃖, ↔⃡) dessine la lettre en italique surmontée de la flèche, à l'écran
 comme au PDF ; `forme="croix"` / `"cercle"` / `"carre"` dessinés à l'écran comme au PDF (une forme
 inconnue est une erreur) ; au PDF, un objet qui dépasse de la `fenetre:` (cercle, droite, segment,
@@ -447,7 +460,7 @@ Corrigés dans le moteur le 2026-10-03 (branche `feat/trous-dans-tableau`), ne p
 un trou dans une cellule de tableau (`| $P(X=x_k)$ | $0{,}2$ | $?$ |`, ou `{{blank:N}}` en texte)
 est saisissable comme dans un paragraphe : numéroté dans l'ordre d'écriture (cellules de gauche à
 droite, ligne après ligne, puis la suite de l'énoncé ; un tableau `:table-h` s'affiche transposé
-mais garde cette numérotation), Tab passe à la case suivante, états juste /
+mais garde cette numérotation), Tab passe à la case suivante dans l'ordre affiché, états juste /
 faux par case, case « ? » en flash, réponse affichée en correction ; sur téléphone le tableau défile
 dans son cadre. Au PDF, la cellule montre « …… » et le corrigé la réponse en gras.
 
@@ -456,11 +469,12 @@ contourner : **puissance d'une fraction à exposant calculé** — `{{eval:(2/3)
 `{{eval:(1-1/q)^(n-1)}}`, `{{eval:((n-1)/n)^(n-1)}}` sortaient non calculés
 (`\left(\dfrac{2}{3}\right)^{4-3}`) ; ils rendent la fraction exacte (`\dfrac{8}{27}`), un
 exposant négatif aussi (`(1/2)^(1-n)` → `8`). Plus besoin d'une variable d'exposant (`h = n-k`).
-Un exposant non entier reste tel quel (`(2/3)^(1/2)` → `\sqrt{\dfrac{2}{3}}`). **`factorial(n)`
+Un exposant non entier donne la racine simplifiée (`(2/3)^(1/2)` → `\dfrac{\sqrt{6}}{3}`). **`factorial(n)`
 et `binom(n, k)`** dans `eval` et dans une condition (noms anglais, comme `gcd`, `mod`, `sign`) :
 `{{eval:factorial(5)}}` = 120, `{{eval:binom(n,k)*(2/3)^k*(1/3)^(n-k)}}` = `\dfrac{8}{81}`
 (n = 4, k = 1) — plus de chaîne de `{{if}}` pour un coefficient binomial. `n` entier naturel
-(sinon le tirage est relancé, puis échec explicite) ; `binom(n, k)` vaut 0 hors de 0 ⩽ k ⩽ n ;
+(sinon, dans une variable `eval:`, le tirage est relancé, puis échec explicite ; dans un
+`{{eval:…}}` d'énoncé ou de réponse, la génération échoue aussitôt) ; `binom(n, k)` vaut 0 hors de 0 ⩽ k ⩽ n ;
 résultat limité aux entiers exacts (≤ 2⁵³ − 1 : `factorial(18)` au plus, `binom(50,25)` passe,
 `binom(60,30)` est refusé). Dans l'énoncé, `\binom{ {{n}} }{ {{k}} }` reste l'écriture LaTeX.
 Depuis le 2026-10-05, `n!` et `\binom{n}{k}` se lisent aussi dans une réponse d'élève ou une
@@ -472,9 +486,9 @@ Détail : `docs/systeme/mathast/convention-equivalence.md` (§ Notation combinat
 
 Toujours vrai :
 
-- **`{{eval:…}}` ne calcule que des NOMBRES** : une expression en x (`{{eval:a*cos(x)}}`) sort en
-  texte brut (`-cos(x)+2sin(x)`) et les bonnes réponses sont refusées. Écrire l'expression avec
-  des coefficients tirés, ou une variation par valeur.
+- **`{{eval:…}}` ne calcule que des NOMBRES** : une expression en x (`{{eval:a*cos(x)}}`) fait
+  échouer la génération (« Cannot evaluate: free variables: x »). Écrire l'expression avec des
+  coefficients tirés, ou une variation par valeur.
 - **π s'écrit `\pi` dans un calcul** (`{{eval:cos(p*\pi/d)}}`, `conditions`, variable `eval:…`) :
   `pi` nu se lirait p × i, il est refusé (« écris \pi »). `pnpm tsx scripts/inventaire-pi-nu.ts
 <dossier>` les repère dans des modèles JSON.
@@ -498,7 +512,9 @@ Toujours vrai :
   centième. » s'affiche sous la case. Une troncature au bon nombre de décimales (`1,13`) est
   « incorrect », sans ce message. Même règle avec `orderIndependent` (une réponse exacte est
   appariée avant une réponse trop précise).
-- **Un modèle ne mélange pas QCM et cases** (« fill_in_blanks requires blanks[] ») : un modèle par type.
+- **QCM et cases dans un même modèle** : corrigé par la case choix (bloc ` ```choix `, chantier
+  figure-et-choix) — toute question est à cases, un choix est une case comme une autre
+  (`blanks[i]`) et voisine avec des cases mathématiques.
 - **Bloc ```figure** : repère avec `axes: oui` et `grille: oui` dans l'en-tête (pas 1 ;
   `grille: 2`, `graduations: 2`, `graduations: non` — voir `docs/systeme/geometrie/dsl-builtins.md`) ;
   sans ces clés, ni axes ni grille. `O = point(0, 0)` remplace le « O » de l'origine. Nom d'un point : `etiquette="bas-gauche"` (8
@@ -523,18 +539,20 @@ Toujours vrai :
   ne connaît pas `\vec` : la formule est rendue statique — mesuré le 2026-10-03, test
   `FillBlanksInput-vector-keyboard`). Mettre la case seule dans sa formule :
   `un vecteur normal $\vec{n}$ : $?$`.
-- **QCM et réponse « intervalles »** : un modèle ne mélange pas QCM et cases ; `shuffleChoices`
-  vaut pour tout le modèle → faire tourner les choix avec une variable pour placer la bonne
-  réponse.
+- **QCM et réponse « intervalles »** : corrigé par la case choix — un bloc ` ```choix ` voisine
+  avec une case `answerKind: "intervalles"`, et le mélange se règle par bloc (`melanger: oui|non`),
+  plus pour tout le modèle.
+
+_Vérifié le 2026-12-08 (pièges jusqu'à « Règles d'écriture qui évitent un défaut » exclu)._
 
 Règles d'écriture qui évitent un défaut :
 
-- Indice variable dans un **corrigé** : `u_{ {{a}} }`, jamais `u_{{a}}` (rendu « u₁0 » pour 10 ;
-  l'énoncé, lui, est renormalisé).
+- Indice variable dans un **corrigé** : `u_{ {{a}} }`, jamais `u_{{a}}` (énoncé comme corrigé, une
+  formule `$…$` simple est renormalisée en `u_{10}`, mais une formule que le moteur ne relit pas,
+  `$\displaystyle u_{{a}}$` par exemple, garde `u_10`, rendu « u₁0 » pour 10).
 - Une spec `bad_form` / `unoptimal_form` liste ses `constraintViolations`, sinon elle est rouge.
 - Case de l'énoncé : `$x=?$` (le `?` devient la case).
-- Décimal exact accepté (3,5 pour 7/2) : option de case `acceptDecimal` (pas d'équivalent dans
-  TinyMath). Probabilité ou coefficient où la fraction est aussi légitime que le décimal :
+- Décimal exact accepté (3,5 pour 7/2) : option de case `acceptDecimal`. Probabilité ou coefficient où la fraction est aussi légitime que le décimal :
   attendue écrite EXACTE (`\frac{2}{5}`, jamais `0.4`) + `acceptDecimal` → fraction et décimal
   exact justes, arrondi faux ; aucune règle ne rend une fraction juste pour un décimal attendu
   (cartes `graphes-matrices-expertes/` B-12 à B-14). Ensemble de solutions : case `answerKind: "intervalles"`. Intervalle de croissance,
@@ -555,21 +573,24 @@ Règles d'écriture qui évitent un défaut :
   `rulesSuffice: true` + règle (`{ "type": "custom", "expression": "answer^2 <= answer" }`).
   Réponse juste dans un ensemble (« donne un k tel que f(x) = k ait exactement 2 solutions ») :
   `{ "type": "ensemble", "ensemble": "]-1;0[ \\cup ]2;3[" }`, variables en `{{m}}`, valeurs exclues
-  par `\\setminus \\{…\\}` ; `description` = message de l'élève (sinon « Cette valeur ne convient
-  pas. », jamais les bornes). Une réponse en racine reste refusée (forme) en `rulesSuffice`.
+  par `\\setminus \\{…\\}` ; `description` = message de l'élève (sans elle, en `rulesSuffice`, le
+  retour ordinaire d'une réponse fausse ; « Cette valeur ne convient pas. » seulement pour une
+  règle qui n'est qu'une condition préalable ; jamais les bornes). Une réponse en racine reste
+  refusée (forme) en `rulesSuffice`.
   `isPrime(expr)` y vaut 1 si expr est un entier premier, 0 sinon (non entier, < 2) : contre-exemple
   à « n² + n + 41 est toujours premier » → `"isPrime(answer^2+answer+41) == 0"` ; seul,
-  `"isPrime(answer)"` (non nul = vrai). Au-delà de 10^12, règle non évaluable (réponse fausse,
-  « Impossible de vérifier ta réponse. »). Règles seulement : pas dans `{{eval:…}}` ni dans une
+  `"isPrime(answer)"` (non nul = vrai). Au-delà de 10^12, règle non évaluable : réponse fausse
+  (« Impossible de vérifier ta réponse. » affiché seulement hors `rulesSuffice`). Règles seulement : pas dans `{{eval:…}}` ni dans une
   condition (autre évaluateur). Un
   nombre simple OU une fraction (`\frac{1}{2}`, `-\frac{3}{4}`) y est accepté, valeur exacte jugée
   par les règles ; fraction à simplifier (`\frac{2}{4}`, `\frac{-3}{4}`) → `unoptimal_form`
   (`reducedFractions`), calcul non effectué (`1-1`) → `bad_form` (décision du 2026-10-03). Avec
   `precision`, seul un nombre simple reste admis.
 - Racine simplifiable (`\sqrt{12}` pour `2\sqrt{3}`, `\sqrt{49}` pour 7) : `unoptimal_form`
-  (½, contrainte `reducedRadicals`, « La racine peut être simplifiée. », décision du 2026-10-04 ;
-  avant : `bad_form` / `form`). Spec : `constraintViolations: ["reducedRadicals"]`. Exercice dont
-  l'objet est de réduire ou de trouver la racine : `"constraints": { "reducedRadicals": "strict" }`.
+  (½, contrainte `reducedRadicals`, « La racine peut être simplifiée. », décision du 2026-10-04).
+  Spec : `constraintViolations: ["reducedRadicals"]`. Exercice dont l'objet est de réduire ou de
+  trouver la racine : `"constraints": { "reducedRadicals": "strict" }` dans `options` du modèle
+  (`bad_form`, violations `reducedRadicals` et `form`).
 - Commande LaTeX suivie de `e` : laisser l'espace (`\geqslant e^{…}`) ; collé, `\geqslante` fait
   échouer tout le PDF.
 - Titre de modèle = texte brut : pas de `e^(kx)`, écrire en mots ou en exposants Unicode (`eᵏˣ`).
@@ -659,8 +680,7 @@ exactement (fractions, racines) ; option `vectorMode` (case ou `blankDefaults` ;
 - attendue illisible, non rectangulaire, de dimension > 6 ou à coefficient non défini → specs
   rouges. Règle complète : `docs/systeme/mathast/convention-equivalence.md` (§ Réponse « matrice »).
 - **Matrice à trous dans un énoncé** (`$A^2=\begin{pmatrix}?&?\\?&?\end{pmatrix}$`) : une case
-  par coefficient, affichées depuis le 2026-10-05 (avant, aucune case n'apparaissait dès que la
-  matrice avait plusieurs colonnes ou pas de `\vec` devant).
+  par coefficient, affichées même quand la matrice a plusieurs colonnes ou pas de `\vec` devant.
 
 **Cases « primitive » et « solution-ed » (2026-10-04).** Une primitive, ou une solution d'équation
 différentielle, dans UNE case, jugée par le calcul et jamais par comparaison au texte attendu ;
@@ -707,6 +727,8 @@ besoin de `form: "warn"` pour eux (2026-10-04 ; `\frac{e^3}{e^5}` / `e^{-2}` res
 cellules `{{…}}` dans un énoncé, `\dots`, bloc de code sous « 10. » (#609) ; courbe, tableau, code
 et liste dans l'énoncé d'une question à trous (#607).
 
+_Vérifié le 2026-12-08 (de « Règles d'écriture qui évitent un défaut » à la fin des pièges)._
+
 ## 3. Choix faits avec David
 
 - **Fiches les plus complètes possible** : elles incluent les exercices existants du thème, sans
@@ -726,16 +748,19 @@ repérée`…). Les titres d'exercices sont uniques par thème (« Bilan techniq
   (2026-10-18 ; a) 1) i) du 2026-09-23 au 2026-10-18 : les renvois « question b) 2) » écrits
   dans cette période se lisent désormais « question 2) b) »).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 4. Notation : ce qui marche (vérifié à l'écran et dans le PDF)
 
 - `~…~` (notation maison) pour les calculs ; `$…$` (LaTeX) pour le reste : vecteurs
   (`$\overrightarrow{AB}$`, `$\vec{n}\begin{pmatrix}a\\b\end{pmatrix}$`), points
-  (`$A(2\,;-1)$`), ensembles, intervalles, primes sur une autre lettre que f, g, h.
-- `~…~` refuse : grec **sans** antislash (`~alpha~` = a·l·p·h·a), grec majuscule (`\Delta`,
-  `\Omega`), `\neq`, `\geq`, `\mapsto`, les primes hors f/g/h (sauf fonctions déclarées : §
-  2 bis, `genericFunctions`), `k<-3` (écrire `k< -3`).
+  (`$A(2\,;-1)$`), ensembles, intervalles, primes sur une autre lettre que f, g, h, u, v, w, F, G, H.
+- `~…~` refuse : grec **sans** antislash (`~alpha~` = a·l·p·h·a), `\neq`, `\geq` (`>=` passe),
+  `\mapsto`, les primes hors f, g, h, u, v, w, F, G, H (sauf fonctions déclarées : § 2 bis,
+  `genericFunctions`), `k<-3` (écrire `k< -3`). Grec majuscule (`\Delta`, `\Omega`) : corrigé,
+  accepté depuis #942.
 - **Décimaux : toujours avec un point** (`~0.3~`, `$0.3$`), dans les deux langues. Jamais `0{,}3`
   (resterait une virgule en anglais).
 - Jamais de crochet `[` `]` dans le texte brut (segment : `$[AB]$`, et pas dans un titre).
@@ -755,7 +780,8 @@ repérée`…). Les titres d'exercices sont uniques par thème (« Bilan techniq
   qui en donne une va au corrigé. Diagrammes et courbes : blocs natifs ` ```barres `,
   ` ```courbe `, ` ```simulation ` (pas d'image). Variable aléatoire : lettre parlante (S somme,
   G gain), jamais P, E ou V.
-- **Couleurs** des blocs ` ```figure `, ` ```courbe `, ` ```stat-chart `, ` ```line ` (droite
+- **Couleurs** des blocs ` ```figure `, ` ```courbe `, des diagrammes (` ```barres `,
+  ` ```histogramme `, ` ```frequences-cumulees `, option `couleur:`), ` ```line ` (droite
   graduée : `points: A=2 bleu`, `segments: [1, 3] vert`) et ` ```trig ` (`color: rouge`) : écrire un
   **nom** de la palette commune (bleu, rouge, vert, orange, violet, jaune, cyan, marron, rose,
   gris, noir, blanc), ou son nom anglais (`blue`, `red`, `green`, `purple`, `yellow`, `brown`,
@@ -774,42 +800,49 @@ repérée`…). Les titres d'exercices sont uniques par thème (« Bilan techniq
   distinguer aussi par le trait (`pointillé`) ou par une étiquette, jamais par la couleur seule.
   Éviter d'opposer rouge et vert, ou bleu et violet, sans autre indice.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 5. Pièges techniques rencontrés (et corrigés)
 
 **Le PDF est compilé dans le navigateur par typst.ts 0.6.1-rc5** : une seule erreur Typst fait
-échouer tout le PDF de la fiche, sans message à l'enseignant. Le Typst CLI local (0.14) n'est pas
-un témoin : il échoue sur cetz 0.3.0 et accepte ce que 0.6.1-rc5 refuse. D'où `compile-prod.mjs`.
+échouer tout le PDF de la fiche ; l'enseignant ne voit qu'un message générique (« Erreur lors de
+la generation du PDF »), sans la cause. Le Typst CLI local (0.14) n'est pas un témoin : il échoue
+sur cetz 0.3.0 et accepte ce que 0.6.1-rc5 refuse (non vérifié le 2026-12-08 : pas de Typst CLI
+sur la machine). D'où `scripts/fiches/compile-prod.mjs`, qui compile avec le compilateur de la
+production.
 
-| Symptôme dans le PDF                                        | Cause                                              | PR                                 |
-| ----------------------------------------------------------- | -------------------------------------------------- | ---------------------------------- |
-| fiche entière en échec après un vecteur `AB` suivi d'un nom | nom lu comme fonction                              | #437                               |
-| fractions minuscules dans le texte                          | Typst réduit toute fraction en ligne               | #436                               |
-| décimaux d'un arbre en `0″,″3` ; issue sur l'étiquette      | guillemets repassés en primes                      | #443                               |
-| arbre de 3 épreuves débordant sur la colonne voisine        | largeur non ajustée                                | #444                               |
-| `0,0 484` au lieu de `0,048 4` (écran aussi)                | décimales après `{,}` groupées comme un entier     | #445                               |
-| issue `RR` affichée ℝ                                       | `RR`, `NN`, `ZZ`, `QQ`, `CC` = ensembles en Typst  | #446                               |
-| « 0,8 » dans les fiches anglaises                           | formatage français quelle que soit la langue       | #448                               |
-| « 0,3 » d'un `texte` de figure en anglais (écran, PDF)      | texte de figure jamais localisé                    | feat/moteur-regles-fraction-figure |
-| `3p = 0,45` affiché « = 0,45 » dans un `align*`             | seule la 1re ligne gardait son membre de gauche    | #449                               |
-| fiche entière en échec avec `Ω(1 ; 2)`                      | `Omega(` lu comme appel de fonction, `;` = tableau | #451                               |
-| coordonnées de vecteur en colonne minuscules                | matrice en ligne composée en taille d'indice       | #451                               |
+| Symptôme dans le PDF                                        | Cause                                              | PR   |
+| ----------------------------------------------------------- | -------------------------------------------------- | ---- |
+| fiche entière en échec après un vecteur `AB` suivi d'un nom | nom lu comme fonction                              | #437 |
+| fractions minuscules dans le texte                          | Typst réduit toute fraction en ligne               | #436 |
+| décimaux d'un arbre en `0″,″3` ; issue sur l'étiquette      | guillemets repassés en primes                      | #443 |
+| arbre de 3 épreuves débordant sur la colonne voisine        | largeur non ajustée                                | #444 |
+| `0,0 484` au lieu de `0,048 4` (écran aussi)                | décimales après `{,}` groupées comme un entier     | #445 |
+| issue `RR` affichée ℝ                                       | `RR`, `NN`, `ZZ`, `QQ`, `CC` = ensembles en Typst  | #446 |
+| « 0,8 » dans les fiches anglaises                           | formatage français quelle que soit la langue       | #448 |
+| « 0,3 » d'un `texte` de figure en anglais (écran, PDF)      | texte de figure jamais localisé                    | #864 |
+| `3p = 0,45` affiché « = 0,45 » dans un `align*`             | seule la 1re ligne gardait son membre de gauche    | #449 |
+| fiche entière en échec avec `Ω(1 ; 2)`                      | `Omega(` lu comme appel de fonction, `;` = tableau | #451 |
+| coordonnées de vecteur en colonne minuscules                | matrice en ligne composée en taille d'indice       | #451 |
 
 Autres leçons :
 
 - Un détecteur qui ne trouve rien doit prouver qu'il a regardé : l'ancien détecteur de débords
   attendait un dossier et, appelé sur des fichiers, affichait « 0 débord » sans rien analyser.
-  `debord.py` refuse désormais de conclure sans PDF, et se valide sur un témoin fautif.
+  `scripts/fiches/debord.py` refuse désormais de conclure sans PDF (code de sortie 2), et se valide
+  sur un témoin fautif (non vérifié le 2026-12-08 : aucun témoin dans le dépôt).
 - Les tracés (arbres cetz) ne sont pas du texte : un détecteur de texte ne voit pas leurs débords.
+  Corrigé : `debord.py` lit aussi les tracés vectoriels (`page.get_drawings()`).
 - `jsonb` réordonne les clés : relire une ligne écrite en comparant `JSON.stringify` échoue dès
   qu'une clé est ajoutée — comparer avec des clés triées.
-- `worksheet_sections` a une contrainte d'unicité sur la position : réordonner via une position
-  temporaire. Même chose pour `worksheet_exercises`, unique par **(fiche, section, position)** :
-  ranger une fiche existante en sections demande d'abord de passer TOUS ses exercices à des
-  positions provisoires (sinon un ajout heurte un exercice qui n'a pas encore bougé — vu le
-  2026-10-12, défait automatiquement par le script).
+- `worksheet_sections` a une contrainte d'unicité sur la position dans une version de la fiche
+  (`worksheet_version_id`, position) : réordonner via une position temporaire. Même chose pour
+  `worksheet_exercises`, unique par **(version de la fiche, section, position)** : ranger une
+  fiche existante en sections demande d'abord de passer TOUS ses exercices à des positions
+  provisoires (sinon un ajout heurte un exercice qui n'a pas encore bougé).
 - Un sous-agent qui dit avoir « tué » un test peut laisser un `vitest` orphelin à 100 % CPU :
   `ps -axo pid,ppid,etime,%cpu,command | grep "node .*ubumaths-wt-"`.
 
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08._

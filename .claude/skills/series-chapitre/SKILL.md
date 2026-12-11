@@ -24,6 +24,13 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   après avoir lu **les variations** des modèles retenus : un modèle à 4 variations peut donner plusieurs questions
   différentes (`quantity` > 1, le tirage ne répète pas). Un **Bilan** par partie : au moins une
   question par notion, coupé en `Bilan 1`, `Bilan 2` au-delà de ~30 questions.
+- **Un Bilan ne contient ni algorithme ni démonstration** (David, 2026-12-09) : aucun modèle des séries
+  Algorithmes ou Démonstrations, ni aucun autre modèle qui demande de lire, compléter ou écrire un programme
+  (Python, Blockly) ou de rédiger une démonstration du BO. Le script refuse un bilan qui reprend un modèle
+  d'une série `algorithms` ou `proofs` du fichier ; les autres (modèle à code rangé ailleurs), c'est à moi de
+  les écarter en composant le bilan. Une question de Cours ou de Méthodes qui *parle* d'une démarche
+  (« démontrer qu'une suite est arithmétique : ranger les étapes », « seuil : par le calcul ou par un
+  algorithme ? ») reste permise : elle ne demande ni programme ni démonstration.
 - **Types**, dans cet ordre : Cours (`course`), Méthodes (`methods`), Démonstrations (`proofs`),
   Algorithmes (`algorithms`, Python ou Blockly), Applications (`applications`), Problèmes (`problems`),
   Bilan (`review`).
@@ -83,6 +90,7 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 - Page à cocher **par série** : `scripts/questions/page-a-cocher.ts` sur les modèles retenus, puis
   réarrangée par série (script jetable, dans le scratchpad). Publiée en artefact.
 - Mes recommandations, écrites dans la page et dans le journal :
+  - chaque bilan relu modèle par modèle : aucun programme, aucune démonstration (règle ci-dessus) ;
   - deux modèles qui se ressemblent ne sont pas forcément des doublons : « faire tourner un programme »
     puis « l'écrire » forment une progression, et on garde les deux ;
   - un « À savoir » à choix ou à phrase ↔ notation va en **Cours**, pas en Applications ;

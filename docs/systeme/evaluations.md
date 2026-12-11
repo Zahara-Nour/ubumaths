@@ -12,7 +12,7 @@ couvre:
   - 'src/lib/server/validation/{evaluations,tests,parody-evaluations,chapter-series}.ts'
   - 'src/lib/types/{evaluation,evaluation-attempt,evaluation-breakdown,duration-signals,test,skills}.ts'
   - src/lib/validation/series-type.ts
-  - 'src/lib/utils/{test-launch,test-score,duration-signals}.ts'
+  - 'src/lib/utils/{test-launch,test-score,duration-signals,browser-fullscreen}.ts'
 verifie: 2026-12-08
 ---
 
@@ -55,7 +55,7 @@ par les séances dans [srs.md](srs.md).
 | `src/lib/types/test.ts`                           | `TestMode` (`display` en classe, `flash`, `typing` saisie, `interactive` contrôle blanc, `course`), `ClassroomItem`, `TestResult`.                                                                                                                                                                                                                                                                                                                   |
 | `src/lib/utils/test-launch.ts`                    | `resolveTestLaunch` : que faire d'une URL `/automaths/test?…` (assignation, panier, démarrage, erreur).                                                                                                                                                                                                                                                                                                                                              |
 | `src/lib/utils/test-score.ts`                     | `computeTestScore` : score sur 10 d'une séance libre, cartes de cours hors score.                                                                                                                                                                                                                                                                                                                                                                    |
-| `src/lib/components/test/`                        | Une forme = un composant : `ClassroomSeries`, `FlashSeries`, `TypingSeries`, `TestInteractive`, `TestCourse` ; `TestResults`, `EvaluationResults`, `TestTimer`, `TestModeDialog`.                                                                                                                                                                                                                                                                    |
+| `src/lib/components/test/`                        | Une forme = un composant : `ClassroomSeries`, `FlashSeries`, `TypingSeries`, `TestInteractive`, `TestCourse` ; `TestResults`, `EvaluationResults`, `TestTimer`, `TestModeDialog` (sa carte « Grand Prix », prop `onGrandPrix`, n'apparaît que sur « Mes séries » du prof : [grand-prix.md](grand-prix.md)).                                                                                                                                          |
 | `src/lib/components/series/`                      | `SaveSeriesDialog` (panier → série), `SeriesPlacementFields` (type de série, notion, nom du groupe et partie, dans `SaveSeriesDialog` et l'éditeur de série), `SeriesLinkShare` (lien de série, avec ou sans forme ; son QR par lien court, [qr-codes.md](qr-codes.md)), `MySeriesPreview` / `MySeriesDock` (aperçu du panier dans le catalogue, [questions.md](questions.md)). À l'écran, le panier s'appelle « Ma série » (« Retour à ma série »). |
 | `src/lib/types/evaluation.ts`                     | `EvaluationForm`, bornes de la course (`COURSE_TIME_LIMIT_*`), statuts, `getStudentStatus`, `formatGrade`.                                                                                                                                                                                                                                                                                                                                           |
 | `src/lib/types/evaluation-attempt.ts`             | Ce qu'échangent navigateur et serveur : `EvaluationStartResponse`, `EvaluationSubmitResponse`, `CorrectedQuestion`.                                                                                                                                                                                                                                                                                                                                  |
@@ -175,6 +175,16 @@ chantier `automaths-arbre`.
 | Contrôle blanc (`interactive`) | `TestInteractive` | **non**             | Par question ; à 0, ce qui est saisi est validé, rien = faux ; pas de chrono global                             | Navigateur (ADR 0001), score sur 10 (`computeTestScore`)                                                        | Trace `auto` par question, SRS, XP en fin |
 | Course aux nombres (`course`)  | `TestCourse`      | **non**             | Global, toutes les questions à l'écran ; 1 à 60 min (5 min proposées)                                           | Navigateur, score sur 10                                                                                        | Comme le Contrôle blanc                   |
 
+**Plein écran** (chantier `panier-test-ux`, décision 3) : la page `test` pose, pour toutes les formes
+(contrôle compris), un calque fixe par-dessus l'en-tête et le menu du site (`.series-fullscreen`,
+z-index 50 comme l'Atelier en plein écran ; la série défile dedans, marges de l'encoche respectées).
+Le plein écran du navigateur (`src/lib/utils/browser-fullscreen.ts`) n'est demandé que dans un clic :
+« Commencer » du panier (toutes les formes sauf En classe, qui a le sien), « C'est parti ! » du
+Contrôle blanc, de la Course et d'un contrôle ; quitter la page en sort. Un lien ouvert directement
+n'y entre pas tout seul ; sur iPhone (pas d'API pour une page), le calque seul. Les cases de réponse
+sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks`,
+[questions.md](questions.md)). _Vérifié le 2026-12-09._
+
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
 « Coup de pouce » sous l'énoncé quand la variation a un indice (`FlashCard`, `showHint`) ; indice
 ouvert → trace « avec indice » (`with_help`), réussite = « Difficile » pour la révision espacée
@@ -182,6 +192,8 @@ ouvert → trace « avec indice » (`with_help`), réussite = « Difficile » po
 nombres ni en contrôle.
 
 **En classe : page d'attente et réglages** (chantier `diaporama-reglages`). La forme s'ouvre sur une page d'attente (`SeriesStartScreen`, cadre commun prévu pour les autres formes) : résumé (« 10 questions · environ 4 min »), réglages, indications clavier, bouton « C'est parti ! » (geste qui débloque le son et le plein écran). Les réglages (`classroomSettings`, gardés dans le navigateur sous `classroomSettings`, rien en base) se changent aussi pendant la série (⚙, diaporama en pause tant que le panneau est ouvert) : plein écran au lancement (allumé par défaut), correction après chaque question (verso de la carte, 5 à 60 s, 10 s par défaut ; une diapositive de correction suit chaque question, cartes de cours comprises), pause à la fin du temps (`holdOnExpire` du Deck : Espace passe à la suite), son entre deux questions (`src/lib/utils/chime.ts`, Web Audio, pas pour une correction). Changer la correction en cours de route remonte le Deck sur la question affichée. Pièges : un `onkeydown` Svelte est délégué à la racine, donc pour arrêter une touche avant le `Deck` (panneau ⚙ ouvert), il faut un écouteur natif (action `settingsPanel`) ; `Slide` prend son index par ordre de montage (`claimNextH`), donc changer la liste des diapositives oblige à remonter le `Deck`.
+
+**En classe : multivue** (chantier `multivue`, idée 2 du chantier `inspiration`, phase 0 validée le 2026-12-10). Réglage « Multivue : 1 / 2 / 3 » (`views` de `classroomSettings`, 1 par défaut) : chaque diapositive montre 2 ou 3 cases côte à côte, lettres A / B / C en tête (pas la couleur seule), la même question avec d'autres nombres, une version par rangée d'élèves. La page tire d'avance deux autres versions de chaque question en forme En classe (`otherViews` de `buildSeriesItems`, `drawOtherViews` de `src/lib/questions/series-views.ts` : même modèle, même variation, jamais un doublon, graines tirées de celle de la question A, donc « Mêmes nombres pour tous » redonne aussi B et C) ; le réglage change donc pendant la série sans retirage ni remontage du `Deck` (même nombre de diapositives). Question sans assez de versions (carte de cours, question sans tirage, modèle presque vide) : une seule fois, pleine largeur, sans lettre (= pour toute la classe). La correction après chaque question est coupée de la même façon ; grilles de fin : une ligne par question, ses versions côte à côte. Texte des cases : `--font-scale` 1,6 (2 vues) ou 1,3 (3 vues), au lieu de 2.
 
 **Contrôle blanc et Course aux nombres : page d'attente** (même chantier, PR 2a). En entraînement libre, ces deux formes s'ouvrent aussi sur `SeriesStartScreen`, sans réglages ni indications : « 10 questions · environ 4 min » (somme des chronos, Contrôle blanc) ou « 20 questions · 5 min » (temps imparti exact, Course aux nombres ; il reste choisi dans la fenêtre de choix de la forme ou porté par le lien). Rien ne démarre avant « C'est parti ! » : chrono, durée tracée et temps passé partent du clic (le composant prévient la page par `onStart`, qui y remet `startTime` : la durée de série envoyée à `/api/tests/save` part aussi du clic). « Recommencer » ramène à la page d'attente (composant remonté, ou remise à zéro sur place pour une course sans `onRestart`). Résumé : `src/lib/components/test/series-summary.ts`, commun aux trois formes. Contrôle assigné (PR 2b) : la page `automaths/test` lit d'abord `GET /api/evaluations/assignments/[id]` (lecture seule, aucune séance créée) et affiche `SeriesStartScreen` : titre du contrôle, puis « Course aux nombres · 15 questions · 10 min » ou « Contrôle blanc · 10 questions · environ 4 min » (`evaluationSummary`) ; tentative déjà commencée → « Tu reprends ton contrôle : il te reste 6 min » (Course) ou « … : 10 questions, réponses à retaper » (Contrôle blanc), bouton « Reprendre ». Un refus (date limite, tentatives épuisées, non destinataire) s'affiche dès cette page. Le clic seul appelle `POST …/start` (bouton désactivé pendant l'appel : pas de double démarrage ; un échec revient à la page d'attente avec un message, le bouton réessaie) ; le chrono d'une Course part donc du clic. Les composants `TestInteractive` / `TestCourse` n'ont pas de page d'attente en contrôle. Flash-cards et Saisie, sans chrono : pas de page d'attente.
 
@@ -210,7 +222,9 @@ Pas de confirmation en Contrôle blanc libre ni dans l'aperçu du prof. « En cl
 en contrôle) quittent vers le panier. Les boutons de l'écran de fin gardent `onBack`. Une série lancée par le
 **travail libre** (`?depuis=travail-libre`, chantier `travail-libre`) : Saisie, Flash-cards et Contrôle blanc
 quittent vers `/automaths`, et le bouton de fin dit « Choisir un autre thème » au lieu de « Retour à ma série »
-(`practiceReturn`, prop `practice` des formes, `backLabel` de `TestResults`).
+(`practiceReturn`, prop `practice` des formes, `backLabel` de `TestResults`). Une série lancée depuis **« Mes séries »**
+du prof (`?depuis=series`, chantier `series-tuiles`) : toutes les formes, « En classe » et Course aux nombres
+comprises, quittent vers `/dashboard/teacher/series` et le bouton de fin dit « Retour à mes séries ».
 
 **Traces d'une série libre** (ADR 0038, chantier `formes-de-serie`, PR 4) : chaque question laisse
 sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesTrace` et
@@ -366,6 +380,7 @@ d'attente).
    écoulé → la durée allouée) **déclarées par la page** (`endReason`, `timeSpent`, envoyés même pour
    une question vide) ; fin absente (laissée par « Terminer », ancien onglet) → ni durée ni fin. Ni
    graine (D18), ni réponse ni verdict par case (dans `test_answers`). Copie en retard : aucune trace.
+   Le type commun `ServerTraceColumns` sert aussi au Grand Prix (lieu `grand_prix`, sans durée).
 
 `EvaluationResults` affiche la réponse telle quelle : rien n'est recalculé dans le navigateur.
 

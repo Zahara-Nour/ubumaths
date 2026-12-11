@@ -10,6 +10,8 @@
  */
 
 import { fetchStaffDirectory, soleTeacher } from '#lib/server/staff-directory.ts';
+import { contentForReader, homeworkForReader } from '#lib/resources/references.ts';
+import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -99,13 +101,20 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// aucune de ces cases. Un `.from('profiles')` rendrait `null` en silence.
 	const teacher = soleTeacher(await fetchStaffDirectory(locals.supabase));
 
+	// Sujets d'évaluation encore cachés : retirés avant l'envoi (ni lien, ni nom)
+	const hide = await assessmentMaskFor(locals.supabase, [
+		entry.lesson_content,
+		...entry.journal_entry_homework.map((h) => h.content)
+	]);
+
 	return {
 		entry: {
 			id: entry.id,
 			entryDate: entry.entry_date,
-			lessonContent: entry.lesson_content,
+			// Pastilles de points retirées avant l'envoi (invisibles pour l'élève)
+			lessonContent: contentForReader(entry.lesson_content, hide),
 			// Un travail par échéance, dans l'ordre voulu par le professeur.
-			homework: [...entry.journal_entry_homework]
+			homework: homeworkForReader(entry.journal_entry_homework, hide)
 				.sort((a, b) => a.display_order - b.display_order)
 				.map((h) => ({ id: h.id, content: h.content, dueDate: h.due_date })),
 			isPublished: entry.is_published,

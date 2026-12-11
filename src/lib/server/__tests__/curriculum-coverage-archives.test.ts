@@ -9,10 +9,12 @@
  * suivante (les cochés manuels restent).
  */
 import { describe, it, expect } from 'vitest';
-import { reconcileAutoCoverage } from '../curriculum-coverage';
-import { createFakeSupabase, type Call } from './helpers/fake-supabase';
+import { reconcileCoverage } from '../curriculum-coverage';
+import { createFakeSupabase, type Call, journalEntryPointsResponse } from './helpers/fake-supabase';
 
 const ENTRY = 'entry-1';
+const T1 = '11111111-1111-4111-8111-111111111111';
+const E1 = '22222222-2222-4222-8222-222222222222';
 const STAMP = '2026-10-01T00:00:00Z';
 
 /** Points en base : deux actifs, deux archivés. */
@@ -30,47 +32,40 @@ function inIds(calls: Call[]): string[] {
 async function reconcile(existing: { point_id: string; source: string }[] = []) {
 	const fake = createFakeSupabase((table, calls) => {
 		switch (table) {
-			case 'journal_entry_activities':
-				return {
-					data: [
-						{
-							kind: 'question',
-							exercise_id: null,
-							question_template_id: 't-1',
-							evaluation_id: null
-						},
-						{
-							kind: 'exercise',
-							exercise_id: 'e-1',
-							question_template_id: null,
-							evaluation_id: null
-						}
-					]
-				};
 			case 'class_journal_entries':
-				return { data: { lesson_content: null, classes: { grade: '5' } } };
+				return {
+					data: {
+						lesson_content: `[[question:${T1}|Modèle]] puis [[exercise:${E1}|Exercice]]`,
+						classes: { grade: '5' }
+					}
+				};
 			case 'journal_entry_homework':
 			case 'curriculum_point_automatismes':
 				return { data: [] };
 			case 'question_template_points':
 				return {
 					data: ['p-modele', 'p-modele-archive'].map((point_id) => ({
-						template_id: 't-1',
+						template_id: T1,
 						point_id,
 						curriculum_points: { grade: '5' }
 					}))
 				};
 			case 'exercise_curriculum_points':
-				return { data: [{ point_id: 'p-exercice' }, { point_id: 'p-exercice-archive' }] };
+				return {
+					data: [
+						{ exercise_id: E1, point_id: 'p-exercice' },
+						{ exercise_id: E1, point_id: 'p-exercice-archive' }
+					]
+				};
 			case 'curriculum_points':
 				return { data: POINTS.filter((p) => inIds(calls).includes(p.id)) };
 			case 'journal_entry_points':
-				return { data: calls.some((c) => c.method === 'select') ? existing : [] };
+				return journalEntryPointsResponse(calls, existing);
 			default:
 				throw new Error(`Table inattendue : ${table}`);
 		}
 	});
-	await reconcileAutoCoverage(fake.client as never, ENTRY);
+	await reconcileCoverage(fake.client as never, ENTRY);
 	return fake;
 }
 
@@ -81,19 +76,21 @@ function callsOf(fake: Awaited<ReturnType<typeof reconcile>>, method: string) {
 		.filter((c) => c.method === method);
 }
 
-describe('reconcileAutoCoverage — points archivés (B3)', () => {
+describe('reconcileCoverage — points archivés (B3)', () => {
 	it('ne coche que les points non archivés, quelle que soit la source', async () => {
 		const fake = await reconcile();
 		const rows = (callsOf(fake, 'upsert')[0]?.args[0] ?? []) as { point_id: string }[];
 		expect(rows.map((r) => r.point_id).sort()).toEqual(['p-exercice', 'p-modele']);
 	});
 
-	it('une ligne auto sur un point devenu archivé est retirée ; un coché manuel reste', async () => {
+	// Décision 3 (cahier-de-texte) : plus de case cochée ; une ancienne ligne
+	// manuelle sans pastille dans le texte part comme une ligne auto.
+	it('une ligne sur un point devenu archivé est retirée, quelle que soit sa source', async () => {
 		const fake = await reconcile([
 			{ point_id: 'p-modele-archive', source: 'auto' },
 			{ point_id: 'p-exercice-archive', source: 'manual' }
 		]);
 		const removed = callsOf(fake, 'in').find((c) => c.args[0] === 'point_id')?.args[1];
-		expect(removed).toEqual(['p-modele-archive']);
+		expect(removed).toEqual(['p-modele-archive', 'p-exercice-archive']);
 	});
 });

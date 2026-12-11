@@ -1,0 +1,43 @@
+{
+	"id": "ba77e306-c810-4150-98a8-c9649423c4cc",
+	"title": "Cours : tend vers +∞, converge vers ℓ",
+	"description": "Carte de cours : le sens de « tend vers +∞ » et de « converge vers ℓ ».",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"courseCard": true,
+		"courseQuestion": true
+	},
+	"variations": [
+		{
+			"hint": "Pense à ce que deviennent les termes quand $n$ devient très grand.",
+			"statement": "Que signifie : « la suite $(u_n)$ tend vers $+\\infty$ » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les termes $u_n$ deviennent aussi grands qu'on veut, et le restent, dès que $n$ est assez grand.",
+					"On note $\\lim\\limits_{n\\to+\\infty}u_n=+\\infty$. Exemple : $u_n=n^2$."
+				]
+			}
+		},
+		{
+			"hint": "Pense à la distance entre $u_n$ et $\\ell$ quand $n$ devient très grand.",
+			"statement": "Que signifie : « la suite $(u_n)$ converge vers le réel $\\ell$ » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les termes $u_n$ se rapprochent autant qu'on veut de $\\ell$, et en restent proches, dès que $n$ est assez grand.",
+					"On note $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$. Exemple : $u_n=\\dfrac{1}{n+1}$ converge vers $0$."
+				]
+			}
+		}
+	],
+	"testSpecs": [],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-203"]
+	}
+}

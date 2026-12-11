@@ -18,6 +18,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/contenu/notebooks/**'
   - 'src/routes/api/python-*/**'
   - 'src/routes/api/profile/python-settings/**'
+verifie: 2026-12-08
 ---
 
 # Python Ecosystem — UbuMaths
@@ -39,6 +40,8 @@ L'ensemble fonctionne **100% client-side** via Pyodide (CPython 3.12 compilé en
 | [Examples Library](#5-examples-library) | _(dans Playground)_ | 100 exemples curés en 10 catégories                                | ✅     |
 | [Cloud Files](#6-cloud-files)           | _(dans Playground)_ | Sauvegarde DB + assignation enseignant→classe                      | ✅     |
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Stack commune
@@ -47,7 +50,7 @@ L'ensemble fonctionne **100% client-side** via Pyodide (CPython 3.12 compilé en
 | -------------- | -------- | ----------------------------------- |
 | Pyodide        | v0.26.2  | Python 3.12 en WebAssembly          |
 | CodeMirror     | v6.x     | Éditeur de code (12 thèmes)         |
-| MathLive       | v0.109.1 | Rendu LaTeX (SymPy)                 |
+| MathLive       | ^0.111.4 | Rendu LaTeX (SymPy)                 |
 | Plotly.js      | v2.27.0  | Graphes interactifs (CDN, lazy)     |
 | LZ-String      | v1.5.0   | Compression URL pour partage        |
 | Web Worker     | natif    | Isolation thread d'exécution        |
@@ -60,7 +63,11 @@ L'ensemble fonctionne **100% client-side** via Pyodide (CPython 3.12 compilé en
 - **NumPy** — calcul numérique (à l'import)
 - **Matplotlib** — visualisation, backend AGG (à l'import)
 - **SymPy** — calcul symbolique + LaTeX (à l'import)
-- **Plotly** — graphes interactifs (CDN à l'usage)
+- **Plotly** — paquet Python chargé à l'import ; Plotly.js (CDN `cdn.plot.ly`, v2.27.0) chargé à l'affichage par `PythonOutput`
+
+Le chargement passe par `loadPackagesFromImports` dans `pyodide.worker.ts` (aucun paquet préchargé : `INITIAL_PACKAGES` est vide).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -84,7 +91,7 @@ Un seul Pyodide chargé, **namespaces isolés par `contextId`**. Le playground e
 
 ### Sécurité commune
 
-- Web Worker isolé (pas de FS, pas de network depuis Python)
+- Web Worker isolé (pas de FS ni de réseau côté Python : propriété de Pyodide, non vérifiée le 2026-12-08)
 - Timeout 30 secondes par exécution
 - 100% Zod validation sur les messages worker ↔ main
 - 100% Zod validation sur les API REST
@@ -95,6 +102,8 @@ Un seul Pyodide chargé, **namespaces isolés par `contextId`**. Le playground e
 ### Bug critique résolu — Safari/WebKit TDZ
 
 L'import statique de `@supabase/ssr` dans `+layout.ts` cassait sur iPad. Solution : import dynamique dans le `load()`. → Voir `docs/pratiques/safari-webkit-tdz.md`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -135,6 +144,8 @@ REPL Python complet en navigateur avec éditeur CodeMirror, sortie multi-format,
 - [progress/python-autocomplete-progress.md](../../archive/python-progress/python-autocomplete-progress.md)
 - [progress/python-lazy-loading-plan.md](../../archive/python-progress/python-lazy-loading-plan.md)
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 2. Notebook
@@ -143,29 +154,31 @@ REPL Python complet en navigateur avec éditeur CodeMirror, sortie multi-format,
 
 Interface Jupyter/Colab-like avec cellules code+markdown+checkpoint, exécution séquentielle, partage classe, export PDF, templates clonables, mode présentation plein écran.
 
-| Fonctionnalité        | Détails                                                                          |
-| --------------------- | -------------------------------------------------------------------------------- |
-| Cellules              | Code (CodeMirror) + Markdown (`MarkdownEditor` split-view) + Checkpoint          |
-| Exécution             | File d'attente séquentielle, contexte persistant (`notebook_${id}`)              |
-| Raccourcis            | Shift+Enter, Ctrl+Enter, Alt+Enter, Ctrl+S, Escape                               |
-| Statuts               | `[In ]`, `[In *]`, `[In N]` style Jupyter                                        |
-| Outputs               | stream / error+traceback / display_data / execute_result + PNG matplotlib        |
-| Reset kernel          | Vide le namespace Python (avec confirmation)                                     |
-| Autosave              | Debounce 5s, defer pendant exécution, undo toast sur delete (5s)                 |
-| Multi-tab sync        | BroadcastChannel — édition d'un même notebook dans 2 onglets reste cohérente     |
-| Partage               | `ShareNotebookDialog` enseignant→classes, toggle readonly                        |
-| Mode readonly         | Étudiants : lecture seule (mais exécution OK)                                    |
-| Import/Export         | Format `.ipynb` Jupyter natif, 59 tests round-trip                               |
-| **PDF export**        | Pipeline Typst (LaTeX + custom math + outputs + checkpoints), 4 options          |
-| **Mode présentation** | Plein écran cellule-par-cellule via UbuSlides (`scaleContent:false`)             |
-| **Templates**         | Gallery + clone + save-as (notebooks marqués `is_template`)                      |
-| **Vue élève prof**    | Toggle `previewMode` — le prof teste sans polluer les résultats                  |
-| **Sommaire**          | Outline auto à partir des headings markdown, navigation rapide                   |
-| **Drag-and-drop**     | Réordonnance des cellules par glisser-déposer (`svelte-dnd-action`)              |
-| **Dirty indicator**   | Point bleu dans la gouttière à côté de `[In N]` après édition post-exécution     |
-| **Timer**             | Badge "Exécution… Ns" pour les cellules de plus de 2s                            |
-| **Output fold**       | Sorties >20 lignes pliées (head+tail), bouton "Afficher N lignes masquées"       |
-| Limites               | 200 cellules/notebook, 100 outputs/cellule, 50 notebooks/user (templates inclus) |
+| Fonctionnalité                 | Détails                                                                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Cellules                       | Code (CodeMirror) + Markdown (`MarkdownEditor` split-view) + Checkpoint                                                 |
+| Exécution                      | File d'attente séquentielle, contexte persistant (`notebook_${id}`)                                                     |
+| Raccourcis                     | Maj+Entrée, Ctrl/Cmd+Entrée, Alt+Entrée, Ctrl/Cmd+S ; Échap quitte l'édition d'une cellule markdown                     |
+| Statuts                        | `In [ ]`, `In [*]`, `In [N]` style Jupyter                                                                              |
+| Outputs                        | stream / error+traceback / display_data / execute_result + PNG matplotlib                                               |
+| Reset kernel                   | Vide le namespace Python (bouton « Réinitialiser », sans confirmation)                                                  |
+| Autosave                       | Debounce 5s, defer pendant exécution, undo toast sur delete (8s)                                                        |
+| Partage                        | `ShareNotebookDialog` enseignant→classes, toggle readonly                                                               |
+| Mode readonly                  | Seul l'auteur édite ; tout lecteur non auteur est en lecture seule (cellules, « Tout exécuter », « Vérifier » inactifs) |
+| Carnet d'élève lu par un autre | Rendu restreint, exécution et export PDF refusés (`isForeignStudentNotebook`, `notebook-foreign-content.ts`)            |
+| Import/Export                  | Format `.ipynb` Jupyter natif (tests d'import et d'export)                                                              |
+| **PDF export**                 | Pipeline Typst (LaTeX + custom math + outputs + checkpoints), 4 options                                                 |
+| **Mode présentation**          | Plein écran cellule-par-cellule via UbuSlides (`scaleContent:false`)                                                    |
+| **Templates**                  | Gallery + clone + save-as (notebooks marqués `is_template`)                                                             |
+| **Vue élève prof**             | Toggle `previewMode` — le prof teste sans polluer les résultats                                                         |
+| **Sommaire**                   | Outline auto à partir des headings markdown, navigation rapide                                                          |
+| **Drag-and-drop**              | Réordonnance des cellules par glisser-déposer (`svelte-dnd-action`)                                                     |
+| **Dirty indicator**            | Point bleu dans la gouttière à côté de `[In N]` après édition post-exécution                                            |
+| **Timer**                      | Badge "Exécution… Ns" pour les cellules de plus de 2s                                                                   |
+| **Output fold**                | Sorties >20 lignes pliées (head+tail), bouton "Afficher N lignes masquées"                                              |
+| Limites                        | 200 cellules/notebook, 100 outputs/cellule, 50 notebooks/user (templates inclus)                                        |
+
+_Vérifié le 2026-12-08._
 
 ### V2 — Checkpoint cells (2026-06)
 
@@ -182,6 +195,8 @@ Le worker réutilise `validateExercise(code, config, contextId)` côté Notebook
 **Hint feature** : optional `hint?: string` sur la cellule, révélé après **2 échecs** de Vérifier (compteur `checkpointFailedAttempts` en mémoire, reset au reload). Le prof écrit l'indice dans un textarea dédié de `CheckpointEditor`. Côté élève, bouton Lightbulb + panneau ambré. Défense en profondeur : le PDF locked pour les étudiants (cf. PDF export).
 
 **Sécurité du verdict** : compteur in-memory volontairement (un reload = nouvelle chance — matche le framing « gagner l'indice »). Les essais persistés (passed/failed) n'incluent pas le compteur.
+
+_Vérifié le 2026-12-08._
 
 ### V2 — Export PDF via Typst (2026-06)
 
@@ -200,11 +215,15 @@ Bouton **PDF** dans la toolbar → modal d'options → téléchargement.
 
 **4 options dialog** : `includeOutputs`, `includeCheckpoints`, `includeHints`, `includeCoverPage`.
 
-**Sécurité hints** : la checkbox `includeHints` est **disabled pour les non-teachers** (UI), ET le générateur force `includeHints && canRevealHints` (defense in depth — un étudiant ne peut pas extraire l'indice via DevTools).
+**Sécurité hints** : la checkbox `includeHints` n'existe que si `canRevealHints` (prof, hors `previewMode`), ET `NotebookPdfDialog` force `includeHints && canRevealHints` à l'export (defense in depth — un étudiant ne peut pas extraire l'indice via DevTools).
+
+**Carnet d'élève lu par un autre** : `generateNotebookPdf` refuse avant toute préparation (`foreignStudentNotebook`, message `FOREIGN_NOTEBOOK_PDF_ERROR`).
 
 **Sécurité injection Typst** : `escapeTypstBrackets` sur toute valeur interpolée dans un bloc `[...]` (titre, hint, error name/value, label code) → bloque le breakout via `]`.
 
 **Filename** : `{title_sanitized}_{YYYY-MM-DD}.pdf` avec NFD + strip diacritiques.
+
+_Vérifié le 2026-12-08._
 
 ### V2 — Mode présentation via UbuSlides (2026-06)
 
@@ -220,7 +239,9 @@ Route `/python-notebook/[id]/present` → plein écran cellule-par-cellule via `
 
 **Pyodide isolé** : nouvelle `NotebookStore` au mount de la présentation → contexte Pyodide neuf (l'onglet éditeur, s'il est ouvert, n'est pas perturbé). `previewMode = true` → pas de POST des essais checkpoint (RLS refuserait de toute façon pour le prof sur son propre notebook).
 
-**Navigation** : ←/→ ou swipe pour cellules, Esc pour quitter (avec guard `e.defaultPrevented` pour ne pas conflicter avec le Deck overview), Space pour exécuter, `o` pour overview, `f` pour fullscreen, URL hash `#/N` deep-linkable (1-indexed via `hashOneBasedIndex: true`).
+**Navigation** : ←/→ ou swipe pour cellules, Espace = suivant (raccourcis du Deck), Esc pour quitter (avec guard `e.defaultPrevented` pour ne pas conflicter avec le Deck overview), `o` pour overview, `f` pour fullscreen, URL hash `#/N` deep-linkable (1-indexed via `hashOneBasedIndex: true`). L'exécution d'une cellule code se fait par le bouton ▶.
+
+_Vérifié le 2026-12-08._
 
 ### V2 — Tentatives élève sur dashboard Résultats (2026-06)
 
@@ -254,6 +275,8 @@ Le dashboard `/python-notebook/[id]/results` distingue maintenant « réussi du 
 
 → Voir `docs/archive/wip/notebook-attempts-dashboard-progress.md` (archivé).
 
+_Vérifié le 2026-12-08._
+
 ### V2 — Templates (2026-06)
 
 Notebooks marqués `is_template = true` — réutilisables via clonage.
@@ -264,7 +287,7 @@ Notebooks marqués `is_template = true` — réutilisables via clonage.
 | Clone            | `POST /api/python-notebooks/from-template/[templateId]`             |
 | Save as template | `POST /api/python-notebooks/[id]/save-as-template` (création copie) |
 
-**Gallery** : `/dashboard/teacher/contenu/notebooks/templates` avec 3 sections (Mes templates / Templates partagés / Templates UbuMaths — vide en V1). `TemplateCard` avec bouton « Utiliser » → POST + redirect vers l'éditeur du clone.
+**Gallery** : `/dashboard/teacher/contenu/notebooks/templates` avec 2 sections affichées quand elles ne sont pas vides (Mes templates / Templates partagés) ; une 3e « système » est réservée dans un commentaire, jamais rendue. `TemplateCard` avec bouton « Utiliser » → POST + redirect vers l'éditeur du clone.
 
 **Schema** : ajout `is_template boolean NOT NULL DEFAULT false` + `template_category text` + index partiel sur `is_template = true`. RLS existante (own + public+teacher) couvre les accès templates sans nouvelle policy.
 
@@ -273,10 +296,12 @@ Notebooks marqués `is_template = true` — réutilisables via clonage.
 **Défense en profondeur** :
 
 - Étudiants → 403 sur tous les endpoints templates
-- Gallery query narrower than RLS (`.or(own | public)`)
+- Gallery query narrower than RLS (`.or(own | public)`) et `filterGalleryTemplates` : un template partagé n'y figure que si son auteur est prof ou admin (`notebook-template-gallery.ts`)
 - Clone défaut `is_public = false` (sharing opt-in)
 - `/share` refuse d'assigner un template à une classe (cloner d'abord)
 - « Save as template » = COPIE, pas conversion (le notebook source reste utilisable)
+
+_Vérifié le 2026-12-08._
 
 ### V2 — MarkdownEditor upgrade (2026-06)
 
@@ -289,15 +314,19 @@ Notebooks marqués `is_template = true` — réutilisables via clonage.
 - Double-clic pour entrer en édition, Escape pour sortir
 - V1 sans upload image bucket — les `![alt](url)` avec URL hébergées fonctionnent natively via le transpiler
 
+_Vérifié le 2026-12-08._
+
 ### Composants (`src/lib/components/notebook/`)
 
 **Base** : `NotebookView`, `NotebookToolbar`, `NotebookStatusBar`, `NotebookCell`, `CodeCell`, `MarkdownCell`, `CellGutter`, `CellOutputs`, `KeyboardShortcutsHelp`, `NotebookOutline`, `ShareNotebookDialog`, `NotebookPdfDialog`.
 
 **Checkpoints** : `CheckpointCell` (vue élève + bouton Vérifier + reveal indice), `CheckpointEditor` (édition prof avec 3 modes + textarea indice).
 
-**Présentation** (`presentation/`) : `NotebookCodeSlide`, `NotebookCheckpointSlide`.
+**Présentation** (`presentation/`) : `NotebookPresentation` (le `Deck`), `NotebookCodeSlide`, `NotebookCheckpointSlide`.
 
 **Templates** (`templates/`) : `TemplateGallery`, `TemplateCard`, `SaveAsTemplateDialog`.
+
+_Vérifié le 2026-12-08._
 
 ### Progression
 
@@ -323,6 +352,8 @@ Notebooks marqués `is_template = true` — réutilisables via clonage.
 - [../../wip/notebook-templates-progress.md](../../archive/wip/notebook-templates-progress.md) — templates V1
 - [../../wip/notebook-ui-references.md](../../wip/notebook-ui-references.md) — benchmark Colab/Deepnote/Marimo + backlog UX
 - [../../wip/checkform-unified-progress.md](../../archive/wip/checkform-unified-progress.md) — cosmetic AST transformers (réutilisé par les checkpoints)
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -357,7 +388,7 @@ dans la trace (avant/arrière) via un scrubber.
 
 ### Composants (`src/lib/components/python/debug/`)
 
-`DebugToolbar`, `DebugPanel`, `VariablesPanel`, `VariablesHistory`, `CallStackPanel`, `LoopIndicator` (inutilisé — `loops` vide en settrace V1), `MemoryDiagramView` (rendu **elkjs** : `diagram-graph.ts` + `diagram-layout.ts`, cartes `FrameCard`/`HeapCard`), `FramesPanel`/`HeapPanel` (désormais le fallback 2 colonnes), `RecursionTreeView` (onglet « Arbre d'appels » : `call-tree.ts` + `call-tree-layout.ts` elkjs mrtree, `f(args)→retour`, construction progressive au scrub, sous-problèmes dupliqués teintés).
+`DebugToolbar`, `DebugPanel`, `VariablesPanel`, `VariablesHistory`, `CallStackPanel`, `LoopIndicator` (rendu par `DebugPanel`, mais `loops` reste vide en settrace V1), `MemoryDiagramView` (rendu **elkjs** : `diagram-graph.ts` + `diagram-layout.ts`, cartes `FrameCard`/`HeapCard`), `FramesPanel`/`HeapPanel` (désormais le fallback 2 colonnes), `RecursionTreeView` (onglet « Arbre d'appels » : `call-tree.ts` + `call-tree-layout.ts` elkjs mrtree, `f(args)→retour`, construction progressive au scrub, sous-problèmes dupliqués teintés).
 
 ### Progression
 
@@ -368,8 +399,9 @@ dans la trace (avant/arrière) via un scrubber.
 ### Dette / suites (settrace V1)
 
 - **Indicateur de boucle** (`LoopIndicator`) : `loops` vide depuis le passage à `sys.settrace` — à réimplémenter si besoin.
-- **Code mort** : l'ancien interpréteur AST (`_chiphre_debug_generator` legacy, après `return`) — à retirer.
-- **Perf** : record-then-replay pilote ~1000 aller-retours `postMessage` — optimisable en un message `debug-record`.
+- **Perf** : record-then-replay pilote ~1000 aller-retours `postMessage` (un `debug-step` par pas, `PlaygroundExecutor.recordDebugSession`) — optimisable en un message `debug-record`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -379,7 +411,7 @@ dans la trace (avant/arrière) via un scrubber.
 
 Système d'exercices Python complet : création teacher, soumission élève (assignée + libre), validation côté client via Pyodide isolé, persistance des tentatives, mastery sticky, dashboards prof (résultats par exo, drill-down soumissions, vue par élève cross-exos) et dashboard élève ("Ma progression").
 
-> **État (2026-05-09)** : module pédagogiquement complet. Les éléments de la section TODO sont du backlog low-priority à reprendre après feedback prof réel — pas de nouvelle pédagogie à débloquer.
+> **État** : module pédagogiquement complet. Les éléments du backlog ci-dessous sont low-priority, à reprendre après feedback prof réel.
 
 ### Validation V2 — couches orthogonales (refactor 2026-05-10)
 
@@ -398,7 +430,7 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
      - dict ↔ dict (clés + valeurs récursives)
      - numérique : tolérance configurable via le champ optionnel `tolerance: { eps_abs, eps_rel }` (compare avec `|a-b| ≤ max(eps_abs, eps_rel * max(|a|, |b|))`). Indispensable pour les algorithmes utilisant des transcendantales (`math.exp`, `math.log`) qui ne sont **pas** mandatées correctly-rounded par IEEE 754 — Pyodide et l'environnement de référence peuvent diverger de quelques ULP.
      - sinon `==` strict (string, bool, None)
-   - **`'variable_check'`** — vérifie la valeur de variables du namespace après exécution du code de l'élève, sans imposer `print(...)`. Le teacher déclare `expected_vars: { x: 6, y: 7 }`, l'élève écrit `x = 2 * 3; y = x + 1` et c'est tout. Comparateur JS pur récursif (`validation/variable-compare.ts`) avec tolérance numérique, types stricts pour scalaires (`True ≠ 1`), tuple ≡ list au niveau JSON. Surface volontairement minimaliste : pas de stdin, pas de `setup_vars`, pas de `test_cases` multiples (utiliser `unit_test` pour ça). 42 tests unit + 13 tests Pyodide réels.
+   - **`'variable_check'`** — vérifie la valeur de variables du namespace après exécution du code de l'élève, sans imposer `print(...)`. Le teacher déclare `expected_vars: { x: 6, y: 7 }`, l'élève écrit `x = 2 * 3; y = x + 1` et c'est tout. Comparateur JS pur récursif (`validation/variable-compare.ts`) avec tolérance numérique, types stricts pour scalaires (`True ≠ 1`), tuple ≡ list au niveau JSON. Surface volontairement minimaliste : pas de stdin, pas de `setup_vars`, pas de `test_cases` multiples (utiliser `unit_test` pour ça). 42 tests unitaires + 14 tests Pyodide réels.
    - **`'reference_solution'`** — test différentiel : le teacher fournit une solution de référence cachée (`reference_code`), et le worker compare la fonction de l'élève contre elle sur un mix de **cas fixes** (sentinelles teacher-curated, `expected` hardcodé) et de **cas générés aléatoirement** (couverture large, reproductible via `seed`). Au moins un des deux doit être présent. Cas fixes : toutes les erreurs remontées. Cas générés : stop au 1er échec (focus contre-exemple style Hypothesis). Args deep-copiés via `copy.deepcopy` avant chaque appel pour ne pas que reference et student se contaminent mutuellement. Pour chaque cas généré, la graine (`seed + i`) est refixée juste avant l'appel de la référence et juste avant celui de l'élève : une fonction qui tire au hasard (`randint`) voit les mêmes nombres des deux côtés (même ordre de tirage exigé). Les cas fixes ne refixent pas la graine. 13 tests Pyodide réels.
 
 **Pipeline** : si AST échoue → on s'arrête (`failed_layer: 'ast'`) ; sinon on exécute le behavior (`failed_layer: 'behavior'` ou `null` si tout passe). `ValidationResult.behavior_kind` indique quel kind a tourné (`'output' | 'unit_test' | 'variable_check' | 'reference_solution'`).
@@ -411,16 +443,16 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
 
 **Ajouté 2026-05-13**. Mode d'édition où le teacher déclare des marqueurs `{{id | "default"}}` dans `starter_code` ; l'éditeur élève (`LockedPythonEditor.svelte` basé sur CodeMirror 6) rend ces zones surlignées + éditables, et **verrouille tout le reste** via `EditorState.transactionFilter`. Anti-triche paresseuse type `return 7` sur les exos `seuil()` parameterless.
 
-| Élément                          | Description                                                                                                             |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Parser (`utils/locked-zones.ts`) | `parseTemplate`, `reconstructCode`, `renderDefaults` — utilitaires purs, 38 tests                                       |
-| Composant élève                  | `LockedPythonEditor.svelte` — read-only outside zones, undo/redo passthrough, toast sur paste rejeté, bouton ↺ par zone |
-| Composant teacher                | Preview live dans `ExerciseForm.svelte` (debounce 500ms), aide à la syntaxe, banner rouge si marqueurs malformés        |
-| Server gate                      | `superRefine` sur `createExerciseSchema` + `updateExerciseSchema` — refuse les marqueurs malformés au save              |
-| Stockage                         | Marqueurs inline dans `starter_code` (TEXT) — aucun schéma DB additionnel                                               |
-| Single-line uniquement (V1)      | Le `transactionFilter` rejette les inserts contenant `\n`. Couvre 100% des `# à compléter` actuels du corpus Bac.       |
-| Anti-bypass                      | UI uniquement (free-tier Vercel : pas de validation serveur). Acceptable car aucun résultat n'a de poids académique.    |
-| Compatibilité                    | Orthogonal aux 5 stratégies. Exo sans marqueurs = `PythonEditor` classique (rétro-compat).                              |
+| Élément                          | Description                                                                                                                                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Parser (`utils/locked-zones.ts`) | `parseTemplate`, `reconstructCode`, `renderDefaults` — utilitaires purs, 38 tests                                                                                       |
+| Composant élève                  | `LockedPythonEditor.svelte` — read-only outside zones, undo/redo passthrough, toast sur paste rejeté, bouton ↺ par zone                                                 |
+| Composant teacher                | Preview live dans `ExerciseForm.svelte` (debounce 500ms), aide à la syntaxe, banner rouge si marqueurs malformés                                                        |
+| Server gate                      | `superRefine` sur `createExerciseSchema` + `updateExerciseSchema` — refuse les marqueurs malformés au save                                                              |
+| Stockage                         | Marqueurs inline dans `starter_code` (TEXT) — aucun schéma DB additionnel                                                                                               |
+| Single-line uniquement (V1)      | Le `transactionFilter` rejette les inserts contenant `\n`. Couvre 100% des `# à compléter` actuels du corpus Bac.                                                       |
+| Anti-bypass                      | UI uniquement (free-tier Vercel : pas de validation serveur). Acceptable car aucun résultat n'a de poids académique (« free-tier Vercel » : non vérifié le 2026-12-08). |
+| Compatibilité                    | Orthogonal aux 5 stratégies. Exo sans marqueurs = `PythonEditor` classique (rétro-compat).                                                                              |
 
 → Voir [../../wip/python-locked-zones-progress.md](../../archive/wip/python-locked-zones-progress.md)
 
@@ -428,7 +460,7 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
 
 ### Tests cachés
 
-Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire).
+Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et l'éventuel `error` (`redactIfHidden`, `validation-core/runners.ts`). Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
 
 ### Soumissions
 
@@ -437,21 +469,23 @@ Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. 
 - **Anonyme** : bouton "Soumettre" grisé avec tooltip _"Connecte-toi pour suivre tes progrès"_. Bouton "Vérifier" reste actif (Pyodide local, pas de trace).
 - **Teacher** : bouton "Soumettre" caché ; testing via "Vérifier".
 
-Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de l'élève (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code").
+Le verdict est calculé **côté navigateur** (Pyodide) : il n'est pas re-vérifié côté serveur (la re-vérification, phase 1b, a été abandonnée et ses objets SQL supprimés par `20261016103000_python_recheck_supprime.sql`).
+
+Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de l'élève (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code", absent en mode zones verrouillées).
 
 ### Mastery automatique (Bloc B)
 
-Statut sticky `mastered` (au moins 1 soumission correcte) ou `needs_review` (a essayé sans réussir), absence de row = `not_worked`. Auto-dérivé via trigger DB sur INSERT dans `python_exercise_submissions` (UPSERT `ON CONFLICT DO UPDATE WHERE status != 'mastered'` — sticky-mastered : une fois acquis, jamais reverti). Endpoints `GET /mastery` (global) et `GET /[id]/mastery` (par exo). Badge "Maîtrisé" / "À retravailler" sur la page consultation.
+Statut sticky `mastered` (au moins 1 soumission correcte) ou `needs_review` (a essayé sans réussir), absence de row = `not_worked`. Auto-dérivé via le trigger `update_python_mastery_on_submission` sur INSERT dans `python_exercise_submissions` (UPSERT `ON CONFLICT DO UPDATE WHERE status != 'mastered'` — sticky-mastered : une fois acquis, jamais reverti). Le trigger est SECURITY DEFINER (migration `20261209224228`, garde : `NEW.student_id = auth.uid()` pour un élève) et la table n'a **aucune policy d'écriture** : un élève ne se déclare pas « maîtrisé » sans rendre une soumission (l'exactitude de la soumission reste celle que calcule le client, sans revérification serveur : [ADR 0010](../../adr/0010-pas-de-reverification-serveur-python.md)). Jusque-là (trigger INVOKER), toute soumission échouait en 42501. Endpoints `GET /mastery` (global) et `GET /[id]/mastery` (par exo). Badge "Maîtrisé" / "À retravailler" sur la page consultation.
 
 ### Page résultats prof (Bloc C)
 
-Route `/python-exercises/[id]/results` accessible aux profs auteur **OU** ayant assigné cet exo (le `eq('assigned_by', user.id)` est le seul gate authz côté load). Compose 4 sources DB en `StudentRow[]` : assignments + class_members + submissions + mastery. UI : 4 cards stats (élèves concernés / mastered / needs_review / not_started + % maîtrise), filtre par classe (MySelect, visible si >1 classe), table sortable par nom / tentatives / dernière activité, badges colorés.
+Route `/python-exercises/[id]/results` accessible aux profs auteur **OU** ayant assigné cet exo (pour un non-auteur, le `eq('assigned_by', user.id)` est le seul gate authz côté load). Compose 4 sources DB en `StudentRow[]` : assignments + class_members + submissions + mastery. UI : 4 cards stats (élèves concernés / mastered / needs_review / not_started + % maîtrise), filtre par classe (MySelect, visible si >1 classe), table sortable par nom / tentatives / dernière activité, badges colorés.
 
 Mapping mastery à 3 valeurs alignées sur la DB : `mastered` (sticky DB) / `needs_review` ("À retravailler", DB row OR submissions sans row) / `not_started` (rien). Mêmes mots et mêmes couleurs côté élève (page consultation) que côté prof. Bouton "Voir les résultats" sur la page consultation, visible uniquement aux profs avec accès (`canViewResults` calculé au load).
 
-### Tags normalisation (math + Python)
+### Tags
 
-Les colonnes `tags TEXT[]` ont été remplacées par des tables de jonction N-N : `exercise_tags(exercise_id, tag_id)` et `python_exercise_tags(...)`. Catalogues `tags` et `python_tags` deviennent référentiels (FK CASCADE/RESTRICT). Le contrat API reste `tags: string[]` (résolution serveur via `tags-resolution.ts`). Auto-create silencieux des tags absents du catalogue à l'INSERT/UPDATE. Échec de sync junction → rollback INSERT (math + Python POST) ou 500 sur UPDATE (PUT).
+Les tags d'un exercice Python vivent dans la jonction unifiée `resource_tags` (`src/lib/server/resource-tags.ts`) et le catalogue commun `tags` (`/api/tags`) ; `python_tags`, `exercise_tags` et `python_exercise_tags` ont été supprimées (`20260908180000_drop_legacy_tag_shapes.sql`). Le contrat API reste `tags: string[]` (résolution serveur).
 
 ### Endpoints
 
@@ -466,7 +500,6 @@ Les colonnes `tags TEXT[]` ont été remplacées par des tables de jonction N-N 
 | `GET /api/python-exercises/[id]/results`        | Résultats agrégés (teacher)                                                       |
 | `GET /api/python-exercises/mastery`             | Mastery globale de l'élève sur tous les exos                                      |
 | `GET /api/python-exercises/[id]/mastery`        | Mastery de l'élève sur un exo                                                     |
-| `GET/POST /api/python-tags`                     | Vocabulaire des tags Python (séparé des math `tags`)                              |
 
 ### Sécurité
 
@@ -474,7 +507,7 @@ Les colonnes `tags TEXT[]` ont été remplacées par des tables de jonction N-N 
 - Submissions immutables (no UPDATE)
 - Étudiants ne voient jamais `solution_code` (RLS + strip API)
 - Validation 100% Zod (UUID, output comparison discriminated union, hidden refine "au moins 1 visible")
-- Isolation namespace Pyodide : chaque validation tourne dans un dict Python neuf (commit `4d39ceaf5`)
+- Isolation namespace Pyodide : chaque validation tourne dans un dict Python neuf
 - Tests cachés : redaction côté worker avant `postMessage` (les fields ne traversent pas la frontière)
 
 ### Composants UI
@@ -511,19 +544,13 @@ pnpm tsx scripts/test-exercise-round-trip.ts          # tous les exos
 pnpm tsx scripts/test-exercise-round-trip.ts <UUID>   # un seul
 ```
 
-Une diff vide garantit qu'éditer-puis-sauvegarder-sans-changement ne mute pas la DB. Cas surface attrapé par cette protection : un `.trim() || null` qui grignotait les `\n` finaux du `starter_code` (commit `77235b4a7`).
+Une diff vide garantit qu'éditer-puis-sauvegarder-sans-changement ne mute pas la DB. Cas surface attrapé par cette protection : un `.trim() || null` qui grignotait les `\n` finaux du `starter_code`.
 
 ### Corpus seedé
 
-À ce jour, **30+ exercices Bac** sont seedés en DB via les migrations `20260510*_seed_*.sql` — couvre les principales académies françaises (Métropole, Polynésie, Asie, Centres étrangers, Amérique du Nord/Sud, Madagascar, Nouvelle Calédonie) sur 2021-2025. Type d'algorithmes couverts : suites arithmético-géométriques, suites quadratiques, sommes partielles, séries, intégrales, suites entrelacées, modèles compartimentaux. Tous les exos passent le round-trip test.
+Des exercices Bac (2021-2025, académies françaises) ont été seedés en base par des migrations de données, aujourd'hui repliées dans la baseline (`20260616220000_baseline_schema.sql` ne contient aucun seed) : leur nombre et leur contenu en prod ne se vérifient pas dans le dépôt (non vérifié le 2026-12-08). Leurs stratégies ont été converties vers `variable_check`, `reference_solution` et des marqueurs de zones verrouillées.
 
-**Migrations de stratégies (2026-05-12 → 2026-05-13)** :
-
-- `20260512234300_convert_bac_output_to_variable_check.sql` puis correctif `20260512235348_restore_tuple_exos_to_unit_test.sql` — convertit `panneaux` (script module-level) vers `variable_check`, restaure `ln(2)` et `termes` en `unit_test` (un overshoot du premier coup).
-- `20260513112515_convert_bac_strong_to_reference_solution.sql` — convertit les 19 Bac avec fonction-à-paramètres de `unit_test` vers `reference_solution` (fixed cases conservés en sentinelles + generator adapté au domaine).
-- `20260513215211_add_locked_zones_to_bac.sql` — wrap automatique des `# à compléter` de 27 Bac avec des marqueurs `{{id | "default"}}` (5 patterns regex : `while`, `var =`, `return`, `for ... in range()`, `...` orphelin).
-
-**Scripts d'audit utilisables** :
+**Scripts d'audit conservés** :
 
 - `scripts/audit-bac-exercises-for-reference-solution.ts` — classifie chaque Bac en STRONG/WEAK/NO candidate pour `reference_solution`.
 - `scripts/audit-bac-locked-zones-candidates.ts` — détecte les exos avec `# à compléter` dans leur starter (candidats locked-zones).
@@ -552,6 +579,8 @@ Une diff vide garantit qu'éditer-puis-sauvegarder-sans-changement ne mute pas l
 - [ ] **Tests API filtres GET list** (`tags`/`is_public`/`author_id`/`level`) — qualité technique pure, à traiter si bug remonte
 - [ ] **Custom comparator V2** — étendre `custom` à `unit_test`, server-side validation pour tests vraiment cachés. Niche : profs Python avancés avec besoin custom (logique non-equality)
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ### Usage hors des exercices — case « programme Python » des modèles de questions (outil 49, 2026-11-28)
@@ -572,6 +601,8 @@ runtime le détruit et en crée un autre (`onStuck`). Pas d'autocomplétion dans
 Jamais côté serveur : la case n'entre dans aucun contrôle noté. Test avec le vrai Pyodide :
 `src/lib/questions/python/__tests__/judge-python-case-real.svelte.test.ts` (motif `*-real`, hors CI
 ordinaire).
+
+_Vérifié le 2026-12-08._
 
 ## 5. Examples Library
 
@@ -611,6 +642,8 @@ ordinaire).
 
 - [progress/python-examples-library-progress.md](../../archive/python-progress/python-examples-library-progress.md) — 7 commits, 25 tests
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 6. Cloud Files
@@ -626,17 +659,19 @@ Stockage Supabase des fichiers Python avec assignation enseignant→classe.
 
 ### Endpoints
 
-| Endpoint                         | Action                                |
-| -------------------------------- | ------------------------------------- |
-| `POST /api/python-files`         | Créer fichier                         |
-| `GET /api/python-files`          | Lister (mes fichiers + assignés)      |
-| `GET/PUT/DELETE /[id]`           | CRUD                                  |
-| `POST /[id]/assign`              | Assigner à des classes                |
-| `GET /api/python-files/students` | Vue enseignant des fichiers étudiants |
+| Endpoint                         | Action                                  |
+| -------------------------------- | --------------------------------------- |
+| `POST /api/python-files`         | Créer fichier                           |
+| `GET /api/python-files`          | Lister (mes fichiers + assignés)        |
+| `GET/PUT/DELETE /[id]`           | CRUD                                    |
+| `POST/DELETE/GET /[id]/assign`   | Assigner à des classes, retirer, lister |
+| `GET /api/python-files/students` | Vue enseignant des fichiers étudiants   |
+
+Aucune interface n'appelle `/assign` ni `/students` aujourd'hui (API seule) : seule l'interface élève des fichiers assignés (`PythonFileManager`) existe.
 
 ### UI
 
-- `PythonFileManager` — dialog avec onglets Mes fichiers / Assignés / Bibliothèque
+- `PythonFileManager` — dialog avec onglets Mes fichiers / Fichiers assignés (élèves seulement) / Bibliothèque
 - `PythonSaveDialog` — sauvegarde/mise à jour
 - `PythonMigrationPrompt` — migration localStorage → cloud (au login)
 
@@ -644,63 +679,29 @@ Stockage Supabase des fichiers Python avec assignation enseignant→classe.
 
 - [progress/python-files-progress.md](../../archive/python-progress/python-files-progress.md) — DB + API + UI
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Schémas DB
 
-### Migrations structurelles (DDL + RLS + RPC)
+Les migrations antérieures au 2026-06-16 sont repliées dans `supabase/migrations/20260616220000_baseline_schema.sql` (tables, triggers, RPC, policies de ce chapitre comprises). Schéma de référence : [base-de-donnees.md](../base-de-donnees.md).
 
-| Migration                                                           | Tables / changes                                                                                                                                                                         |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `20251205100000_create_python_files.sql`                            | `python_files`, `python_file_assignments`                                                                                                                                                |
-| `20251205160000_add_python_settings_to_profiles.sql`                | `profiles.python_settings` (JSONB)                                                                                                                                                       |
-| `20251206010000_create_python_exercises.sql`                        | `python_exercises`, `python_exercise_assignments`, `python_exercise_submissions` (avec triggers)                                                                                         |
-| `20251206020000_create_python_notebooks.sql`                        | `python_notebooks`, `python_notebook_assignments`                                                                                                                                        |
-| `20260508114655_add_python_exercise_assignment_unique.sql`          | Unique constraints sur assignments (class XOR student)                                                                                                                                   |
-| `20260508125858_python_exercises_public_anon.sql`                   | RLS : anon peut lire les exos `is_public: true`                                                                                                                                          |
-| `20260508154124_drop_python_exercises_difficulty.sql`               | Drop colonne `difficulty`                                                                                                                                                                |
-| `20260508155447_add_python_exercises_level.sql`                     | Ajout `level` (college/lycee/nsi/etudiant) — remplace `difficulty`                                                                                                                       |
-| `20260508162152_create_python_tags.sql`                             | `python_tags` (vocabulaire Python séparé des math `tags`)                                                                                                                                |
-| `20260509002840_allow_public_python_submissions.sql`                | RLS : élève peut soumettre librement sur exos publics (sans assignment)                                                                                                                  |
-| `20260509091440_create_python_exercise_mastery.sql`                 | `python_exercise_mastery` (sticky `mastered`/`needs_review`) + trigger UPSERT auto sur INSERT                                                                                            |
-| `20260509094828_normalize_exercise_tags.sql`                        | Jonctions `exercise_tags` + `python_exercise_tags` (drop `tags TEXT[]` des deux tables d'exos)                                                                                           |
-| `20260509104544_fix_exercise_functions_after_tag_normalization.sql` | Reconstruction des 4 RPC `get_*_exercise[s_assignments]` (refs `e.tags` + `e.difficulty`)                                                                                                |
-| `20260510093300_add_source_to_python_exercises.sql`                 | Colonne `source TEXT` (max 200, nullable) — origine de l'exercice                                                                                                                        |
-| `20260510130000_refactor_python_validation_config.sql`              | **Refactor V2** : convertit `validation_config` legacy (`{type: 'ast'\|'output'\|'unit_test'}`) vers la forme orthogonale `{ast_requirements, behavior}` via CASE/WHEN. 12 rows migrées. |
-| `20260510211427_demote_python_exercise_instruction_headings.sql`    | Nettoyage instructions seedées (headings markdown rétrogradés)                                                                                                                           |
+| Table / objet                                     | Rôle                                                                                                                                                        |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python_files`, `python_file_assignments`         | Fichiers du playground (limite 50 par utilisateur, trigger `python_files_limit_trigger`) et assignations                                                    |
+| `profiles.python_settings` (JSONB)                | Réglages du playground                                                                                                                                      |
+| `python_exercises`, `python_exercise_assignments` | Exercices (`level` : college/lycee/nsi/etudiant, `source` ≤ 200 car., `validation_config` V2 `{ast_requirements, behavior}`)                                |
+| `python_exercise_submissions`                     | Soumissions immuables ; triggers `auto_submission_attempt_number`, `enforce_max_attempts`, `submission_rate_limit`                                          |
+| `python_exercise_mastery`                         | Maîtrise sticky `mastered` / `needs_review`, alimentée par `update_python_mastery_on_submission`                                                            |
+| `python_notebooks`, `python_notebook_assignments` | Carnets (`is_template`, `template_category`, index partiel `idx_python_notebooks_is_template`) et assignations                                              |
+| `python_notebook_checkpoint_runs`                 | Verdicts des checkpoints (PK `notebook_id, user_id, cell_id`, 4 policies) ; RPC `upsert_checkpoint_run`, `mark_checkpoint_hint_revealed` (SECURITY INVOKER) |
 
-### Migrations de conversions de stratégies (post-refactor V2)
-
-| Migration                                                           | Action                                                                                                                                                                                                            |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `20260510210004_migrate_tuple_exos_to_unit_test.sql`                | Migre les exos retournant des tuples de `output` vers `unit_test`                                                                                                                                                 |
-| `20260510214434_add_unit_test_tolerance_to_transcendental_exos.sql` | Ajoute `tolerance` aux exos utilisant `math.exp`/`math.log` (divergences ULP entre Pyodide et ref)                                                                                                                |
-| `20260512234300_convert_bac_output_to_variable_check.sql`           | Convertit les scripts module-level (`print(...)`) vers `variable_check` (anti-print boilerplate)                                                                                                                  |
-| `20260512235348_restore_tuple_exos_to_unit_test.sql`                | Correctif : restaure `ln(2)` et `termes` en `unit_test` (overshoot de la migration précédente)                                                                                                                    |
-| `20260513112515_convert_bac_strong_to_reference_solution.sql`       | Convertit 19 Bac avec fonction-à-paramètres de `unit_test` vers `reference_solution` (fixed + generator)                                                                                                          |
-| `20260513215211_add_locked_zones_to_bac.sql`                        | Wrap les `# à compléter` de 27 Bac avec marqueurs `{{id \| "default"}}` (5 patterns regex)                                                                                                                        |
-| `20260514010325_fix_locked_zones_while_default.sql`                 | Correctif default des marqueurs dans les `while ...:`                                                                                                                                                             |
-| `20260514011041_restore_locked_zones_while_ellipsis_default.sql`    | Restaure le default `...` pour les marqueurs `while`                                                                                                                                                              |
-| `20260603103958_create_notebook_checkpoint_runs.sql`                | **Notebook V2** : `python_notebook_checkpoint_runs` (PK notebook+user+cell, status passed/failed, latest only via UPSERT) + 4 policies RLS                                                                        |
-| `20260604080553_python_notebook_templates.sql`                      | **Notebook V2** : `python_notebooks` += `is_template boolean NOT NULL DEFAULT false` + `template_category text` + index partiel sur `is_template = true`                                                          |
-| `20260604085002_notebook_checkpoint_runs_attempts.sql`              | **Notebook V2** : `python_notebook_checkpoint_runs` += `attempt_count`, `first_attempted_at`, `succeeded_at`, `hint_revealed` + 2 RPC SECURITY INVOKER (`upsert_checkpoint_run`, `mark_checkpoint_hint_revealed`) |
-
-### Seeds (data only)
-
-| Migration                                                                   | Contenu                                                                                                        |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `20260508163407_seed_python_exercises_samples.sql`                          | 5 exos seed (1 par stratégie + `ast+output_tests`)                                                             |
-| `20260510071340_seed_terminale_seuil_exercises.sql`                         | 3 exos seuil terminale spé (arithmético-géométrique, géométrique, ζ(2))                                        |
-| `20260510073029_seed_pyramide_bac_polynesie_2024_exercise.sql`              | Bac Polynésie 09/2024 (somme des carrés via boucle `for`)                                                      |
-| `20260510093301_backfill_source_seeded_exercises.sql`                       | Backfill `source` sur les 4 exos déjà seedés                                                                   |
-| `20260510094757_seed_croisement_populations_bac_centres_etrangers_2025.sql` | Bac Centres étrangers 06/2025                                                                                  |
-| `20260510095758_seed_posidonie_bac_metropole_2025.sql`                      | Bac Métropole 06/2025 (algo de seuil)                                                                          |
-| `20260510130100_seed_briggs_bac_amerique_nord_2025.sql`                     | Bac Amérique du Nord 05/2025 (premier exo nativement V2)                                                       |
-| `20260510134313` → `20260510162003` (22 migrations)                         | 22 Bac 2021-2024 (Métropole, Polynésie, Asie, Centres étrangers, Amérique N/S, Madagascar, Nouvelle Calédonie) |
-
-→ Total : **28 exos Bac** seedés en DB. Liste complète : `ls supabase/migrations/2026051*seed*.sql`.
+Migrations postérieures à la baseline qui touchent ces tables : tags unifiés (`20260908130000`, `20260908160000`, `20260908180000`), retrait de l'accès des membres archivés (`20260912170000_archived_members_lose_python_access.sql`), suppression de la re-vérification serveur (`20261016103000_python_recheck_supprime.sql`).
 
 Helpers `SECURITY DEFINER` partagés : `is_teacher_of_student`, `is_student_in_class`, `is_teacher_of_class`, `is_admin`, `is_file_assigned_to_student`, `is_notebook_assigned_to_student`, `count_user_python_files`, `count_user_notebooks`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -708,52 +709,49 @@ Helpers `SECURITY DEFINER` partagés : `is_teacher_of_student`, `is_student_in_c
 
 → Voir [progress/INDEX.md](../../archive/python-progress/INDEX.md) pour le récap chronologique de tous les jalons (~100+ commits, 2025-12-04 → 2026-05-09).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Tests
 
 ```bash
-# Store playground (61 tests)
-pnpm test:client src/lib/stores/pythonPlayground.svelte.test.ts
+# Store playground, composant de sortie
+pnpm test:client src/lib/stores/__tests__/pythonPlayground.svelte.test.ts
+pnpm test:client src/lib/components/python/__tests__/PythonOutput.svelte.test.ts
 
-# Output component (36 tests)
-pnpm test:client src/lib/components/python/PythonOutput.svelte.test.ts
+# Debugger
+pnpm test:server src/lib/shared/python/debug/__tests__/types.test.ts
+pnpm test:server src/lib/shared/python/worker/__tests__/messages.debug.test.ts
+pnpm test:client src/lib/components/python/debug/__tests__/heap-utils.test.ts
 
-# Debugger (137 tests : 43 types + 70 protocole + 24 heap-utils)
-pnpm test:server src/lib/shared/python/debug/types.test.ts
-pnpm test:server src/lib/shared/python/worker/messages.debug.test.ts
-pnpm test:client src/lib/components/python/debug/heap-utils.test.ts
-
-# Examples library (25 tests : 4 index + 21 utils)
+# Bibliothèque d'exemples
 pnpm test:server src/lib/data/python-examples/
 
-# Notebook import/export (59 tests round-trip : 37 import + 22 export)
-pnpm test:server src/lib/utils/notebook-import.test.ts
-pnpm test:server src/lib/utils/notebook-export.test.ts
+# Notebook : import/export .ipynb, checkpoints, PDF
+pnpm test:server src/lib/utils/__tests__/notebook-import.test.ts
+pnpm test:server src/lib/utils/__tests__/notebook-export.test.ts
+pnpm test:client src/lib/components/notebook/__tests__/CheckpointCell.svelte.test.ts
+pnpm test:server src/lib/server/validation/__tests__/notebooks.test.ts
+pnpm test:server src/lib/typst/generators/__tests__/notebook-generator.test.ts
+pnpm test:server src/lib/typst/__tests__/notebook-pdf.test.ts
+pnpm test:server src/lib/mathAST/__tests__/cosmetic-transforms.test.ts
 
-# Notebook V2 (2026-06)
-# CheckpointCell rendering + status + button + hint reveal (20 tests)
-pnpm test:client src/lib/components/notebook/CheckpointCell.svelte.test.ts
-# Zod schemas notebook content + checkpoint config + hint (14 tests)
-pnpm test:server src/lib/server/validation/notebooks.test.ts
-# Typst NotebookGenerator (markdown/code/checkpoint/outputs/security) (38 tests)
-pnpm test:server src/lib/typst/generators/notebook-generator.test.ts
-# PDF filename sanitization + date suffix (7 tests)
-pnpm test:server src/lib/typst/notebook-pdf.test.ts
-# Cosmetic AST transformers reused by checkpoint validation (47 tests)
-pnpm test:server src/lib/mathAST/cosmetic-transforms.test.ts
-
-# Executor + validation (138 tests : 14 base + 57 Pyodide réel + 50 output + 42 variable + 38 locked-zones)
-pnpm test:client src/lib/shared/python/execution/base-executor.svelte.test.ts
-pnpm test:client src/lib/shared/python/execution/exercise-validation-real.svelte.test.ts
-pnpm test:server src/lib/shared/python/validation/output-compare.test.ts
-pnpm test:server src/lib/shared/python/validation/variable-compare.test.ts
-pnpm test:server src/lib/utils/locked-zones.test.ts
+# Executor + validation
+pnpm test:client src/lib/shared/python/execution/__tests__/base-executor.svelte.test.ts
+pnpm test:client src/lib/shared/python/execution/__tests__/exercise-validation-real.svelte.test.ts
+pnpm test:server src/lib/shared/python/validation/__tests__/output-compare.test.ts
+pnpm test:server src/lib/shared/python/validation/__tests__/variable-compare.test.ts
+pnpm test:server src/lib/utils/__tests__/locked-zones.test.ts
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
 ## Performance
+
+_(Mesures non vérifiées le 2026-12-08.)_
 
 | Scénario             | Initial (MB) | Temps | Notes                       |
 | -------------------- | ------------ | ----- | --------------------------- |
@@ -764,18 +762,21 @@ pnpm test:server src/lib/utils/locked-zones.test.ts
 
 **Avant lazy loading** : ~26MB / 5-10s (tous packages préchargés).
 
-Service Worker active : 0 réseau au 2e chargement.
+Service Worker active : 0 réseau au 2e chargement (cache-first sur `cdn.jsdelivr.net` et `cdn.plot.ly`, `static/service-worker.js`).
+
+_Vérifié le 2026-12-08 (mesures de taille et de durée exceptées)._
 
 ---
 
 ## Lacunes connues / TODO
 
-- [ ] Breakpoints gutter CodeMirror (clic pour toggle, F9 raccourci)
 - [ ] Exercices : export CSV, realtime, custom comparator V2
-- [ ] a11y SVG canvas debug : 25 warnings supprimés via `svelte-ignore`, vraie accessibilité clavier/screen-reader pas implémentée — voir `docs/pratiques/warning-svelte.md`
-- [ ] Tests composants notebook (CheckpointCell ✅ ; les autres `.svelte` non testés, manuels)
+- [ ] a11y des SVG du debugger : seul un `aria-label` sur le diagramme mémoire (`MemoryDiagramView`), pas de navigation clavier ni lecteur d'écran dans les cartes et les flèches — voir `docs/pratiques/warning-svelte.md`
+- [ ] Tests composants notebook (`CheckpointCell`, carnet d'élève lu par autrui, sorties MIME restreintes, glisser-déposer ✅ ; les autres `.svelte` non testés, manuels)
 - [ ] Variable inspector sidebar dans notebook
 - [ ] Notebook search (find in cells)
+- [ ] Soumission par requête directe à la base (sans passer par l'API, relevé le 2026-12-09, #3823) : `is_correct` vient du client (ADR 0010, assumé), et le **consentement parental** n'est pas vérifié par la base — aucune policy du projet ne le lit (sujet transversal, futur chantier)
+- [ ] `max_attempts` contournable : la soumission sans distribution (`assignment_id` nul) échappe à `check_max_attempts` ; à corriger quand un prof utilisera la limite (aucune distribution en prod au 2026-12-09)
 
 ### Backlog Notebook V2 (post-V1 features 2026-06)
 
@@ -784,7 +785,7 @@ Service Worker active : 0 réseau au 2e chargement.
 - [ ] « Run all above » sur les slides checkpoint (équivalent Jupyter)
 - [ ] Reset kernel button dans le header présentation
 - [ ] Refactor type union discriminée propre sur `NotebookCell` (élimine le cast `as CheckpointCell`)
-- [x] **Affichage tentatives élève sur le dashboard Résultats** (livré 2026-06-04 commit `b636e4df0` — compteur hybride DB + in-memory)
+- [x] **Affichage tentatives élève sur le dashboard Résultats** (livré — compteur hybride DB + in-memory)
 
 **Templates V2** :
 
@@ -806,3 +807,5 @@ Service Worker active : 0 réseau au 2e chargement.
 
 - [ ] Upload image vers bucket `notebook-images` (bucket dédié + RLS + service)
 - [ ] Système de variables (paramétrisation par élève, comme exos)
+
+_Vérifié le 2026-12-08._

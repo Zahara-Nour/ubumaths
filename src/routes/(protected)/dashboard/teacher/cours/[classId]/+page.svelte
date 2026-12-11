@@ -12,7 +12,9 @@
 	 * - Toggle visibility
 	 */
 
-	import { deserialize, enhance } from '$app/forms';
+	import { deserialize } from '$app/forms';
+
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { dndzone, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
 	import { flip } from 'svelte/animate';
 	import { invalidateAll, refreshAll } from '$app/navigation';

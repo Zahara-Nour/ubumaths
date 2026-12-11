@@ -11,18 +11,21 @@ couvre:
   - 'src/routes/(public)/legal/**'
   - 'supabase/migrations/*_security_rgpd_erasure.sql'
   - 'supabase/migrations/*_suppression_compte_art17.sql'
+verifie: 2026-12-08
 ---
 
 # Audit de Conformite RGPD - UbuMaths
 
-> ⚠️ **DOCUMENT HISTORIQUE (2026-01-16), partiellement daté.** État **actuel** et écarts confrontés au
-> code dans [`README.md`](README.md). Drifts connus : hébergement US→**UE (eu-west-3)** ; emails
-> consentement Gmail→**Brevo** ; grâce **30 j glissants** (date fixe retirée) ; rétention **pédagogique retirée
-> du cron** ; `audit_logs` 730 j→**60 j** ; IA **Groq actif** + **HuggingFace** à documenter.
+> ⚠️ **DOCUMENT HISTORIQUE (2026-01-16).** Revérifiée en entier le 2026-12-08 (`verifie:`) contre
+> le code et les migrations : les affirmations fausses sont corrigées sur place, les scores, le plan
+> d'action et les modèles de documents restent ceux de janvier. État **actuel** et écarts : [`README.md`](README.md).
+> Drifts connus : hébergement US→**UE (eu-west-3)** ; emails consentement Gmail→**Brevo** ; grâce
+> **30 j glissants** ; `audit_logs` 730 j→**60 j** ; IA **Groq actif** ; cookies de session `sb-*`
+> **non `httpOnly`** ; Google Classroom **désactivé** (`GOOGLE_CLASSROOM_ENABLED = false`).
 
 > **Date d'audit** : 2026-01-16
 > **Version** : 1.12
-> **Statut global** : CONFORME (9/10)
+> **Statut global** : CONFORME (9/10) — appréciation de janvier 2026, non refaite.
 
 ---
 
@@ -44,6 +47,8 @@ couvre:
 
 ### Etat de conformite par categorie
 
+Scores attribués par l'audit de janvier 2026 (appréciation, pas une mesure du code).
+
 | Categorie                       | Score    | Statut           |
 | ------------------------------- | -------- | ---------------- |
 | Authentification & Autorisation | 9/10     | Excellent        |
@@ -64,16 +69,26 @@ couvre:
 
 ### Points forts actuels
 
-- Chiffrement AES-256-GCM des tokens Google
-- Row-Level Security (RLS) sur toutes les tables Supabase
-- Cookies httpOnly/secure/sameSite
-- Validation Zod sur tous les endpoints API
-- Authentification OAuth PKCE securisee
+- Chiffrement AES-256-GCM des tokens Google (`src/lib/server/google/encryption.ts`)
+- Row-Level Security (RLS) activée sur toutes les tables de `public` (la RLS dit seulement que les
+  policies s'appliquent, pas qu'elles sont justes)
+- Cookies de session Supabase `sb-*` : `sameSite=lax`, durée plafonnée à 30 jours
+  (`src/lib/utils/session-cookies.ts`) — **pas `httpOnly`** : `@supabase/ssr` les écrit avec
+  `httpOnly: false` et le client du navigateur les lit et les réécrit (`document.cookie`). Seuls les
+  cookies du flux OAuth Google (`google_oauth_state`, `google_code_verifier`) sont `httpOnly`.
+- Validation Zod des entrées des endpoints API (règle du projet ; « tous » non vérifié le 2026-12-08)
+- Connexion Google Classroom (professeur) par OAuth avec PKCE et `state` anti-CSRF ; fonction
+  désactivée (`GOOGLE_CLASSROOM_ENABLED = false`, `src/lib/config/google-classroom.ts`)
 - **Minimisation des donnees** : champ `gender` supprime (v1.1)
+
+_Vérifié le 2026-12-08._
 
 ---
 
 ## 2. Donnees personnelles collectees
+
+Colonnes « Sensibilité » et « Base légale » : appréciation de l'audit de janvier ; les champs sont
+confrontés au schéma.
 
 ### 2.1 Donnees de profil (`profiles`)
 
@@ -88,9 +103,14 @@ couvre:
 | `role` (student/teacher/admin)     | Basse          | Contrat                   | Oui          |
 | `gidouilles`, `bonus`, `vip_cards` | Basse          | Contrat                   | Oui          |
 
+Autres colonnes depuis : consentement (`consent_required`, `consent_granted_at`,
+`consent_grace_period_ends`, `consent_rule_pending`), déclaration d'âge (`age_declaration`,
+`age_declared_at`), `google_avatar_url`, `worn_avatar`, `school_id`, `class_ids`, `status`.
+
 ### 2.2 Donnees Google OAuth (`google_integrations`)
 
-> **Enseignants uniquement**
+> **Enseignants uniquement** — Google Classroom est désactivé (`GOOGLE_CLASSROOM_ENABLED = false`) :
+> toute route `/api/google/**` refuse, sauf `auth/disconnect` et `auth/status`.
 
 | Champ           | Sensibilite    | Chiffrement |
 | --------------- | -------------- | ----------- |
@@ -99,13 +119,16 @@ couvre:
 | `google_email`  | **Tres haute** | Non         |
 | `scopes`        | Moyenne        | Non         |
 
-**Scopes collectes** :
+**Scopes demandes** (`src/lib/server/google/oauth.ts`) :
 
 - `openid`, `email`, `profile` - Identite
 - `classroom.courses.readonly` - Cours Google Classroom
+- `classroom.topics.readonly` - Rubriques
 - `classroom.coursework.students.readonly` - Notes et travaux
-- `drive.file` - Fichiers Google Drive
-- `gmail.send` - Envoi emails bienvenue eleves (necessaire pour emails scolaires)
+- `classroom.courseworkmaterials` - Supports non notés (lecture/écriture)
+- `drive.file` - Fichiers Google Drive créés par l'application
+- `gmail.send` - Envoi emails bienvenue eleves (`src/lib/server/google/gmail.ts` ; aucun code
+  n'appelle ce module)
 
 ### 2.3 Donnees pre-enregistrees (`pending_students`)
 
@@ -115,35 +138,37 @@ couvre:
 | `firstname`, `lastname` | Moyenne        |                                          |
 | ~~`gender`~~            | ~~Haute~~      | **SUPPRIME** (2026-01-15) - Art. 5(1)(c) |
 | `grade`                 | Moyenne        |                                          |
+| `parent_email`          | **Tres haute** | Ajouté depuis l'audit                    |
+
+La ligne est supprimée à l'activation du compte (trigger, `20260902100000_security_rgpd_erasure.sql`),
+et une pré-inscription jamais activée l'est au bout d'un an (`run_retention_c11`, § 5.1).
 
 ### 2.4 Donnees pedagogiques
 
-#### `student_attempts` - Historique des exercices
+`student_attempts`, `student_progress` et `assignment_submissions` (audit de janvier) n'existent
+plus. Tables actuelles principales :
+
+#### `skill_attempts` - Traces des questions
 
 ```
 student_id        -> Identite eleve
-submitted_answer  -> Reponse donnee (peut contenir texte libre)
-is_correct        -> Performance
-time_spent_seconds -> Temps passe
-hints_used        -> Comportement d'apprentissage
+success, grade    -> Performance
+answer_parts      -> Reponse tapee case par case (purgee apres l'annee scolaire, § 5.1)
+part_verdicts     -> Verdict par case (idem)
+response_ms, allotted_ms, place, seed, with_help, answered_as_choice -> Contexte de la reponse
 ```
 
-#### `student_progress` - Statistiques agregees
-
-```
-student_id        -> Identite eleve
-mastery_level     -> Niveau de maitrise (0.00-1.00)
-exercises_completed -> Volume d'activite
-total_points      -> Accumulation de points
-```
-
-#### `assignment_submissions` - Travaux remis
+#### `exercise_completions` / `student_exercise_mastery` - Activite sur les exercices
 
 ```
 student_id        -> Identite eleve
-completion_percentage -> Performance
-submitted_at      -> Horodatage activite
+exercise_id       -> Exercice
+completed_at, view_count, last_viewed_at -> Activite (completions)
+status            -> Maitrise (mastery)
 ```
+
+Autres : `student_point_state`, `student_competence_level`, `student_observable_state`,
+`test_sessions` / `test_answers`, `srs_decks` (liste exportée au § 7.3).
 
 ### 2.5 Donnees de communication
 
@@ -155,14 +180,18 @@ content           -> Contenu du message (TipTap JSON)
 plain_text        -> Texte brut (pour recherche)
 ```
 
-> **Attention** : Les messages supprimes sont en "soft delete" - le contenu reste accessible aux enseignants.
+> **Attention** : Les messages supprimes sont en "soft delete" (`messages.deleted_at` posé par la
+> modération ; `private_messages.deleted_by_sender` et `message_inbox.deleted` pour la messagerie
+> privée) : le contenu reste en base jusqu'à la purge à 3 ans (§ 5.1). Pour `messages`, la policy de
+> lecture exige `deleted_at IS NULL` : seul le code serveur au client service le lit encore.
 
 #### `friendships` - Reseau social
 
 ```
 requester_id      -> Identite demandeur
 addressee_id      -> Identite destinataire
-status            -> pending/accepted/rejected
+status            -> pending/accepted/rejected (refusées purgées après 2 ans)
+friendship_type   -> Type de lien
 ```
 
 #### `user_presence` - Tracking temps reel
@@ -170,7 +199,7 @@ status            -> pending/accepted/rejected
 ```
 user_id           -> Identite utilisateur
 status            -> online/offline
-last_heartbeat    -> Derniere activite
+last_heartbeat    -> Derniere activite (ligne purgee 30 jours apres sa derniere mise a jour)
 ```
 
 ### 2.6 Donnees de gamification
@@ -191,6 +220,8 @@ student_id        -> Identite eleve (supprimee avec le profil, ON DELETE CASCADE
 last_visit_date   -> Jour UTC de la derniere page vue (hors API), remplace chaque jour de presence
 welcome_back_on   -> Jour du retour apres 21 jours d'absence, efface des que le Palotin l'a salue,
                      ou au plus tard au premier passage apres 7 jours
+week_celebrated_on -> Lundi de la derniere semaine active fetee par le Palotin
+                     (src/lib/server/buddy-weeks.ts, 2026-11-12)
 ```
 
 Lisible par le serveur seul (RLS sans policy, droits retires a anon et authenticated) ; le navigateur
@@ -207,65 +238,73 @@ user_agent        -> Navigateur/OS
 browser_name, os_name -> Empreinte technique
 ```
 
-> **Probleme** : Les `request_body` peuvent contenir des donnees personnelles non sanitisees.
+> ~~**Probleme** : Les `request_body` peuvent contenir des donnees personnelles non sanitisees.~~
+> Traité : `sanitizeErrorData` assainit avant écriture et la table est purgée à 30 jours (§ 5.9).
+
+_Vérifié le 2026-12-08._
 
 ---
 
 ## 3. Flux de donnees
 
-### 3.1 Authentification Google OAuth
+Les flux Google (§ 3.1, § 3.2) sont désactivés : `assertGoogleClassroomEnabled()` refuse (403) tant
+que `GOOGLE_CLASSROOM_ENABLED = false`.
+
+### 3.1 Connexion Google Classroom (OAuth, professeur)
 
 ```
-Client -> POST /api/google/auth/connect
-       <- URL Google + cookies CSRF/PKCE (httpOnly, 10 min)
+Professeur -> POST /api/google/auth/connect
+           <- URL Google + cookies state/PKCE (httpOnly, secure, 10 min)
 
-Client -> Google OAuth
-       <- Consentement utilisateur
+Professeur -> Google OAuth
+           <- Consentement utilisateur
 
 Google -> GET /api/google/auth/callback
-       -> Validation CSRF
+       -> Validation du state (CSRF) et du code verifier (PKCE)
        -> Echange code -> tokens
        -> Chiffrement AES-256-GCM
-       -> Stockage google_integrations
-       -> Creation session Supabase
+       -> Stockage google_integrations (le professeur est deja connecte : pas de nouvelle session)
 ```
 
 ### 3.2 Sync Google Classroom
 
 ```
-Enseignant -> POST /api/google/classroom/sync
+Professeur -> POST /api/google/sync
            -> Decryptage access_token
            -> Refresh si expire
-           -> GET Google Classroom API
-              - /courses
-              - /coursework
-              - /submissions (contient emails eleves!)
-           -> Stockage dans BD UbuMaths
+           -> GET Google Classroom API : cours, rubriques, devoirs, supports
+           -> Stockage google_classroom_courses / _topics / _coursework / _materials
 ```
 
-> **Risque** : Les emails des eleves Google Classroom sont importes sans consentement explicite des eleves/parents.
+> ~~**Risque** : Les emails des eleves Google Classroom sont importes sans consentement explicite.~~
+> La synchronisation (`src/lib/server/google/sync.ts`) ne lit ni les rendus ni les adresses des élèves.
 
 ### 3.3 Messagerie
 
 ```
-Eleve -> POST /api/messages/private/send
-      -> Validation sender = auth.uid()
+Eleve -> POST /api/messages/send (requireConsent)
+      -> RPC send_private_message : refus si l'expediteur n'est pas auth.uid() (sauf admin)
       -> Creation private_messages
       -> Creation message_inbox (1 par destinataire)
-      -> Realtime broadcast aux participants
 ```
+
+`private_messages` et `message_inbox` ne sont pas dans la publication Realtime (seuls `messages`,
+`notifications`, `student_achievements` et deux tables du démineur multijoueur y sont,
+`20260914140000_republish_realtime_tables.sql`).
 
 ### 3.4 Error logging
 
 ```
-Erreur client -> POST /api/error-logs
-             -> Collecte: user_id, url, stack_trace, request_body
-             -> Hash signature SHA-256
-             -> Stockage error_logs
-             -> Deduplication error_occurrences
+Erreur client -> POST /api/errors/log (Zod, 20 / minute / IP)
+             -> logError : sanitizeErrorData (secrets, courriels)
+             -> Stockage error_logs (user_id, url, stack_trace, request_body...)
+             -> Signature SHA-256 (trigger set_error_signature)
+             -> Deduplication error_occurrences (trigger update_error_occurrence)
 ```
 
-> **Probleme** : Pas de sanitization des PII dans request_body.
+> ~~**Probleme** : Pas de sanitization des PII dans request_body.~~ Traité (§ 5.9).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -273,25 +312,31 @@ Erreur client -> POST /api/error-logs
 
 ### Points positifs
 
-| Mecanisme          | Implementation                 | Evaluation |
-| ------------------ | ------------------------------ | ---------- |
-| Chiffrement tokens | AES-256-GCM                    | Excellent  |
-| Cookies            | httpOnly, secure, sameSite     | Excellent  |
-| Authentication     | Google OAuth PKCE + CSRF       | Excellent  |
-| JWT                | Signe, expiry 1h, refresh auto | Bon        |
-| Validation inputs  | Zod sur tous endpoints         | Bon        |
-| RLS Supabase       | Active sur toutes tables       | Bon        |
-| Rate limiting      | Configurable (15 min window)   | Bon        |
+Colonne « Evaluation » : appréciation de janvier 2026.
+
+| Mecanisme          | Implementation                                                                                                   | Evaluation    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------- |
+| Chiffrement tokens | AES-256-GCM                                                                                                      | Excellent     |
+| Cookies            | Session `sb-*` : `sameSite=lax`, 30 j max, **pas `httpOnly`** ; OAuth Google : `httpOnly`, `secure`              | ~~Excellent~~ |
+| Authentication     | Google OAuth PKCE + `state` (Classroom, désactivé)                                                               | Excellent     |
+| JWT                | Signe, expiry 1h (`jwt_expiry = 3600` de `supabase/config.toml` ; prod non vérifiée le 2026-12-08), refresh auto | Bon           |
+| Validation inputs  | Zod (« sur tous endpoints » non vérifié le 2026-12-08)                                                           | Bon           |
+| RLS Supabase       | Activée sur toutes les tables de `public`                                                                        | Bon           |
+| Rate limiting      | Table `rate_limits` (`src/lib/server/rateLimiter.ts`), fenêtre par usage (connexion : 15 min)                    | Bon           |
+| CSRF               | Contrôle d'origine (`src/lib/server/csrfHandle.ts`)                                                              | —             |
 
 ### Variables d'environnement protegees
 
 ```
 GOOGLE_TOKEN_ENCRYPTION_KEY   # Cle AES-256
 SUPABASE_SERVICE_ROLE_KEY     # Cle admin Supabase
-SESSION_SECRET                # Secret session
-CSRF_SECRET                   # Secret CSRF
 CRON_SECRET                   # Secret taches planifiees
 ```
+
+`SESSION_SECRET` et `CSRF_SECRET` sont déclarées (optionnelles) dans `src/lib/server/env.ts` mais
+aucun code ne les lit.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -328,9 +373,10 @@ CRON_SECRET                   # Secret taches planifiees
 
 **Situation actuelle** (historique, 2026-01) :
 
-- ~~`profiles` : Conservation indefinie~~ Profils actifs conserves, donnees nettoyees apres inactivite
-- ~~`student_attempts` : Conservation indefinie~~ **5 ans + user inactif 2 ans**
-- ~~`student_progress` : Conservation indefinie~~ **5 ans + user inactif 2 ans**
+- ~~`profiles` : Conservation indefinie~~ Comptes **élèves** sans activité depuis 5 ans supprimés
+  (`run_retention_c11`) ; comptes prof et admin non purgés
+- ~~`student_attempts` / `student_progress`~~ : tables disparues ; la pédagogie part avec le compte
+  (suppression ou purge à 5 ans), seules réponse et verdict par case des traces sont effacés plus tôt (L6)
 - ~~`messages` : Conservation indefinie~~ **3 ans (HARD delete)**
 - ~~`private_messages` : Soft delete uniquement~~ **3 ans (HARD delete)**
 - `user_presence` : **30 jours**
@@ -339,6 +385,16 @@ CRON_SECRET                   # Secret taches planifiees
 - `rate_limits` : clés de limites de débit, dont des **IP** (connexion, inscription, OAuth, `error-log` ; `web-vitals` : empreinte SHA-256 de l'IP, pas l'IP en clair) et des **e-mails** (connexion, reset) ; ligne gardée le temps de sa fenêtre (≤ 24 h), purgée chaque jour par `run_cleanup_all` (job `cleanup-all`, 2 h). Lue et écrite par `service_role` seul.
 
 > **Amelioration 2026-01-15** : Implementation de la politique de retention via pg_cron. Job hebdomadaire `rgpd-retention-cleanup` (dimanche 03:00 UTC) nettoie automatiquement les donnees expirees. Audit complet dans `background_job_runs` avec compteurs par table pour preuve de conformite. Messages en HARD delete (pas soft delete) conformement a l'Art. 17.
+>
+> Limites de cette preuve (code actuel, `20261121205833_mesures_web_vitals.sql`) : le passage
+> `retention_cleanup` compte les huit purges de tables (journaux d'erreurs, présence, amitiés,
+> messages, messages privés, `audit_logs`, `error_occurrences`, `background_job_runs`) et se note
+> `success` dès qu'**une** d'elles réussit ; `run_retention_c11`, `purge_trace_answers` et
+> `purge_web_vital_samples` ont chacune leur propre ligne (`retention_c11`, `trace_answers_purge`,
+> `web_vital_samples_purge`). Et `background_job_runs` est lui-même purgé à **7 jours** : la preuve
+> ne dure qu'une semaine.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -349,16 +405,20 @@ CRON_SECRET                   # Secret taches planifiees
 **Situation actuelle** :
 
 - ~~Aucune API pour supprimer un compte utilisateur~~ **API implementee** (`DELETE /api/account/delete`)
-- ~~Aucune interface utilisateur pour demander la suppression~~ **UI implementee** (menu utilisateur)
-- ~~Soft deletes sur les messages (contenu reste accessible)~~ **Hard delete avec anonymisation des audits**
+- ~~Aucune interface utilisateur pour demander la suppression~~ **UI implementee** (page profil
+  `/dashboard/profile`, élèves seulement)
+- ~~Soft deletes sur les messages (contenu reste accessible)~~ **Hard delete** des messages de
+  l'élève ; ce qui reste (dont `audit_logs`, non anonymisé) : § 7.2
 
-> **Amelioration 2026-01-15** : Implementation complete de la suppression de compte conforme RGPD Art. 17. Comprend : API avec rate limiting (1/24h), table d'audit, fonction SQL d'anonymisation, et interface utilisateur avec confirmation en deux etapes. Accessible via le menu utilisateur dans le dashboard.
+> **Amelioration 2026-01-15** : Implementation complete de la suppression de compte conforme RGPD Art. 17. Comprend : API avec rate limiting (1/24h), table d'audit, fonction SQL d'anonymisation, et interface utilisateur avec confirmation en deux etapes (avertissement, puis phrase à taper). Accessible depuis la page profil.
 
 > ⚠️ **Correction 2026-10-10** : la suppression **échouait pour tout le monde** depuis la refonte
 > des tables (la fonction écrivait dans des tables disparues et passait à NULL des colonnes
 > obligatoires ; mesuré en prod, aucune tentative jamais enregistrée). Réparée par la migration
 > `20261014100000_suppression_compte_art17`, prouvée par
 > `tests/integration/suppression-compte-art17.test.ts`. Ce qui part, ce qui reste : §7.2.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -379,16 +439,22 @@ CRON_SECRET                   # Secret taches planifiees
 
 > **Amelioration 2026-01-16** : Implementation complete du systeme de consentement parental :
 >
-> - **Detection automatique** : Eleves en 6eme-2nde (grades '6','5','4','3','2') necessitent consentement
+> - **Detection automatique** : ~~Eleves en 6eme-2nde~~ aujourd'hui tout niveau sauf 1re et terminale
+>   (trigger `apply_consent_rule_by_grade`, `GRADES_EXEMPT_FROM_CONSENT` de `src/lib/utils/consent.ts`)
 > - **Mode lecture seule** : Sans consentement, eleves peuvent consulter mais pas soumettre/jouer/acheter
-> - **Periode de grace** : 30 jours pour les eleves existants
+>   (`requireConsent` sur 22 routes, § 7.4)
+> - **Periode de grace** : 30 jours glissants (création du compte, passage dans un niveau soumis,
+>   retour en classe d'un compte `consent_rule_pending`)
 > - **Workflow enseignant** : Dashboard `/dashboard/teacher/consent` pour gerer les emails parents
 > - **Verification par email** : Token unique, expiration 7 jours, limite 5 emails/eleve
 > - **Page de consentement** : `/consent/[token]` publique pour parents (sans authentification)
 > - **Audit** : IP et user-agent enregistres lors du consentement
 >
 > **Tables creees** : `parental_consents` avec RLS
-> **Champs ajoutes** : `profiles.consent_required`, `profiles.consent_granted_at`, `profiles.consent_grace_period_ends` > **Fonctions SQL** : `get_consent_info()`, `grant_parental_consent()` (SECURITY DEFINER)
+> **Champs ajoutes** : `profiles.consent_required`, `profiles.consent_granted_at`, `profiles.consent_grace_period_ends`
+> **Fonctions SQL** : `get_consent_info()`, `grant_parental_consent()` (SECURITY DEFINER)
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -401,9 +467,12 @@ CRON_SECRET                   # Secret taches planifiees
 - ~~Aucun document de politique de confidentialite~~ **Cree** (`/legal/confidentialite`)
 - ~~Aucunes mentions legales~~ **Cree** (`/legal/mentions-legales`)
 - ~~Aucunes CGU~~ **Cree** (`/legal/cgu`)
-- Aucun bandeau de consentement cookies (a implementer si cookies non-essentiels)
+- Aucun bandeau de consentement cookies (a implementer si cookies non-essentiels) — toujours aucun
+  dans `src/` ; Vercel Analytics et Speed Insights sont actifs sans cookie (README § 7)
 
 > **Amelioration 2026-01-15** : Creation de la documentation legale complete accessible via le footer : Politique de Confidentialite (Art. 13-14), Conditions Generales d'Utilisation, et Mentions Legales. Documents sources dans docs/legal/ (supprimé ; pages publiques aujourd'hui dans `src/routes/(public)/legal/`).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -414,9 +483,12 @@ CRON_SECRET                   # Secret taches planifiees
 **Situation actuelle** :
 
 - ~~Aucune API pour exporter ses donnees~~ **API implementee** (`GET /api/account/export`)
-- ~~Interface utilisateur a implementer~~ **UI implementee** (menu utilisateur > "Exporter mes donnees")
+- ~~Interface utilisateur a implementer~~ **UI implementee** (page profil `/dashboard/profile` >
+  "Exporter mes donnees", tous les rôles)
 
-> **Amelioration 2026-01-15** : Implementation complete de l'export de donnees conforme RGPD Art. 20. L'endpoint exporte toutes les donnees personnelles en JSON structure : profil, donnees pedagogiques (tentatives, progression, soumissions, flashcards), communications (messages, notifications), donnees sociales (amities), gaming, recompenses, et appartenance aux classes. Rate limiting (1/heure), headers de telechargement, et exclusion des tokens OAuth sensibles. UI accessible via le menu utilisateur dans le dashboard.
+> **Amelioration 2026-01-15** : Implementation complete de l'export de donnees conforme RGPD Art. 20. L'endpoint exporte les donnees personnelles en JSON structure (categories actuelles : § 7.3). Rate limiting (1/heure), headers de telechargement, et exclusion des tokens OAuth sensibles.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -431,16 +503,25 @@ CRON_SECRET                   # Secret taches planifiees
 - "Qui a accede aux donnees de mon enfant ?" — **reponse partielle seulement** (realigne le
   2026-10-11, decision de David, constat C9) : `audit_logs` trace les **modifications** (pas les
   lectures), conservees **60 jours** ; il n'existe pas de role parent dans l'application. Un parent
-  adresse sa demande au professeur, qui extrait les modifications des 60 derniers jours. Les acces
-  en lecture ne sont pas journalises.
+  adresse sa demande au professeur, qui extrait les modifications des 60 derniers jours (aucun
+  écran ni code de `src/` ne lit `audit_logs` : extraction hors application, non vérifié le
+  2026-12-08). Les acces en lecture ne sont pas journalises.
 
 > **Amelioration 2026-01-16** : Implementation complete de l'audit trail RGPD via migration `supabase/migrations_archive/20260116100000_create_audit_trail.sql`. Comprend :
 >
 > - **Table `audit_logs`** : Capture user_id, action, table_name, record_id, old/new values, timestamps
-> - **Triggers automatiques** : Sur `profiles`, `student_attempts`, `student_progress`
-> - **RLS granulaire** : Admins voient tout, users voient leurs propres logs, enseignants voient logs de leurs eleves
-> - **Fonction de retention** : `cleanup_old_audit_logs(days)` pour nettoyage (defaut 2 ans)
-> - **Documentation** : `docs/systeme/conformite/audit-trail.md`
+> - **Triggers automatiques** : Sur `profiles`, ~~`student_attempts`, `student_progress`~~
+>   `exercise_completions`, `student_exercise_mastery`
+> - **RLS** : admins voient tout, users voient leurs propres logs ; la policy « enseignants voient
+>   logs de leurs eleves » est en réalité `is_teacher_or_admin()` : tout prof ou admin lit **tout**
+>   le journal (modèle mono-professeur)
+> - **Fonction de retention** : `cleanup_old_audit_logs(days)` pour nettoyage ponctuel (defaut 730 j,
+>   `service_role` seul) ; la purge réelle est à 60 jours (§ 5.1)
+> - **Minimisation** (`20260902107000_security_audit_trigger_minimize.sql`) : UPDATE = clés modifiées
+>   seulement, DELETE = aucun instantané ; INSERT garde la ligne entière
+> - **Documentation** : [audit-trail.md](audit-trail.md)
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -450,11 +531,14 @@ CRON_SECRET                   # Secret taches planifiees
 
 **Sous-traitants identifies et documentes** :
 
-- Google (OAuth, Classroom, Drive, Gmail) - DPA disponible
+- Google (OAuth, Classroom, Drive, Gmail) - DPA disponible (Classroom désactivé dans le code)
 - Supabase (hebergement, BDD) - DPA disponible, region UE
-- Groq (LLM API) - A verifier
+- Groq (LLM API) - ~~A verifier~~ actif (tuteur, `/api/chat`)
 - Vercel (deploiement) - DPA disponible
-- Sentry (monitoring) - Optionnel, non utilise
+- Sentry (monitoring) - Optionnel, non utilise (aucune dépendance Sentry)
+
+Liste de janvier ; liste et état des DPA à jour : [registre-sous-traitants.md](registre-sous-traitants.md)
+(Brevo et Vercel Analytics y sont aussi). « DPA disponible » : non vérifiable dans le code.
 
 > **Amelioration 2026-01-16** : Creation du registre des sous-traitants `docs/systeme/conformite/registre-sous-traitants.md` conformement a l'Art. 28. Documente tous les sous-traitants, leurs DPAs, les donnees traitees, et les mecanismes de transfert hors UE (SCCs).
 >
@@ -464,6 +548,8 @@ CRON_SECRET                   # Secret taches planifiees
 > - Verifier politique zero-retention de Groq
 > - Configurer regions UE pour Vercel si possible
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ### 5.8 ~~MOYEN - Scopes Google trop larges~~ **CORRIGE** (2026-01-16)
@@ -472,7 +558,9 @@ CRON_SECRET                   # Secret taches planifiees
 
 **Situation actuelle** :
 
-- Scope `gmail.send` conserve pour emails de bienvenue aux eleves (emails scolaires)
+- Scope `gmail.send` conserve pour emails de bienvenue aux eleves (emails scolaires) — demandé
+  seulement à la connexion Google Classroom, désactivée ; aucun code n'appelle
+  `src/lib/server/google/gmail.ts`
 - Emails de consentement parental envoyes via Brevo (emails personnels parents)
 
 > **Amelioration 2026-01-16** : Strategie hybride pour l'envoi d'emails.
@@ -480,7 +568,8 @@ CRON_SECRET                   # Secret taches planifiees
 > - **Brevo** (service francais RGPD natif) pour emails consentement parental
 >   - Variables : `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`
 >   - Implementation : `src/lib/server/email/brevo.ts`
-> - **Gmail API** (scope `gmail.send`) pour emails bienvenue eleves
+> - **Gmail API** (scope `gmail.send`) pour emails bienvenue eleves — `sendWelcomeEmail` existe
+>   (`src/lib/server/google/gmail.ts`) mais n'a aucun appelant : rien ne part par Gmail aujourd'hui
 >   - Necessaire car emails scolaires (@ecole.fr) bloquent expediteurs externes
 >   - Email envoye depuis le compte du professeur (meilleure delivrabilite)
 >
@@ -503,7 +592,7 @@ CRON_SECRET                   # Secret taches planifiees
 > `grant_parental_consent`) ; un second courriel Brevo (`sendPrivateLessonWelcomeEmail`) redit
 > l'identifiant au parent. Prénom et adresse du parent sont gardés dans `private_lesson_invitations`,
 > effacés 30 jours après la fin de l'invitation (cron quotidien) ; la politique de confidentialité
-> le dit depuis sa v1.5 (2026-11-25, décision 9 de David). Le jeton du lien ne sort pas : pas de
+> le dit (version de l'ajout, v1.5, non vérifiée le 2026-12-08 ; la page est en v1.6). Le jeton du lien ne sort pas : pas de
 > referer, chemin masqué dans l'analytique et le journal des erreurs.
 > Le courriel d'inscription dit aussi comment réinitialiser le mot de passe (PR 3). « Mot de passe
 > oublié » avec l'identifiant envoie un second courriel Brevo (`sendChildPasswordResetEmail`) à
@@ -531,6 +620,8 @@ CRON_SECRET                   # Secret taches planifiees
 > envoyer quand même. Au moindre doute (adresse absente, Vercel), envoi réel : une capture en prod
 > avalerait les courriels des parents. Voir `src/lib/server/email/capture.ts`.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ### 5.9 ~~MOYEN - Error logs avec PII~~ **TRAITE** (verifie le 2026-10-13)
@@ -538,16 +629,22 @@ CRON_SECRET                   # Secret taches planifiees
 `logError` (`src/lib/server/errorMonitoring.ts`, `sanitizeErrorData`) assainit avant ecriture :
 cles sensibles (`password`, `token`, `secret`, `auth`, `session`, `cookie`, `bearer`…) remplacees
 par `[REDACTED]` dans les en-tetes, le corps et le contexte ; adresses courriel masquees dans
-toutes les valeurs texte, l'URL, le message et la pile. Purge a 30 jours.
+toutes les valeurs texte, l'URL, le message et la pile ; jetons des liens personnels (carnet,
+invitation) masqués dans le contexte. Purge a 30 jours.
 
-Mesure en prod (2026-10-13, lecture seule) : 934 lignes, `request_body` jamais renseigne (0),
+Mesure en prod (2026-10-13, lecture seule, non refaite le 2026-12-08) : 934 lignes, `request_body` jamais renseigne (0),
 aucune adresse courriel dans un corps, une seule URL a parametre (recherche du glossaire), plus
 ancienne ligne au 2026-09-11 (purge effective). Restent, assumes : `user_id` (pseudonyme,
 necessaire au diagnostic) et les identifiants techniques dans les chemins d'URL.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 6. Plan d'action
+
+Plan de janvier 2026, gardé pour l'historique (efforts estimés alors). État de chaque action : les
+sections 5.1 à 5.9 ; reste ouvert le bandeau cookies (aucun cookie d'analytique, § 5.4).
 
 ### Phase 1 - URGENT (1-2 semaines)
 
@@ -578,64 +675,27 @@ necessaire au diagnostic) et les identifiants techniques dans les chemins d'URL.
 | Jobs de cleanup automatiques | MOYENNE     | 3 jours     | Art. 5(1)(e)                 |
 | DPIA (Analyse d'impact)      | MOYENNE     | 5 jours     | Art. 35                      |
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 7. Implementation technique
 
 ### 7.1 Politique de retention
 
-**Implementation** : `supabase/migrations_archive/20260115100000_pg_cron_rgpd_retention_cleanup.sql`
+**Implementation** : `run_cleanup_expired_data()` (créée par
+`supabase/migrations_archive/20260115100000_pg_cron_rgpd_retention_cleanup.sql`, dernière
+définition : `supabase/migrations/20261121205833_mesures_web_vitals.sql`), lancée par le job
+pg_cron `rgpd-retention-cleanup` (`0 3 * * 0`, dimanche 03:00 UTC). L'extrait SQL de janvier
+(rétention pédagogique « 5 ans + inactif 2 ans », `student_attempts`, `student_progress`) ne
+correspond plus au code et a été retiré. Ordre actuel :
 
-```sql
--- Fonction principale de nettoyage RGPD (implementee)
-CREATE OR REPLACE FUNCTION public.run_cleanup_expired_data()
-RETURNS void
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-    v_run_id UUID;
-    -- Compteurs pour audit trail
-    v_error_logs_deleted INTEGER := 0;
-    v_presence_deleted INTEGER := 0;
-    v_friendships_deleted INTEGER := 0;
-    v_messages_deleted INTEGER := 0;
-    v_private_messages_deleted INTEGER := 0;
-    v_attempts_deleted INTEGER := 0;
-    v_progress_deleted INTEGER := 0;
-BEGIN
-    v_run_id := start_job_run('retention_cleanup', jsonb_build_object(
-        'retention_periods', jsonb_build_object(
-            'error_logs_days', 90,
-            'presence_days', 30,
-            'friendships_years', 2,
-            'messages_years', 3,
-            'pedagogical_years', 5,
-            'inactive_threshold_years', 2
-        )
-    ));
-
-    -- 1. Error logs (historique : 90 jours ; réel aujourd'hui : 30 jours, tous)
-    -- 2. User presence (30 jours)
-    -- 3. Friendships rejected (2 ans)
-    -- 4. Messages chat (3 ans) - HARD delete
-    -- 5. Private messages (3 ans) - CASCADE inbox/attachments
-    -- 6. Student attempts (5 ans + user inactif 2 ans)
-    -- 7. Student progress (5 ans + user inactif 2 ans)
-
-    -- Complete job avec metadata audit
-    PERFORM complete_job_run(v_run_id, 'success', NULL, jsonb_build_object(
-        'total_deleted', v_total_deleted,
-        'rgpd_compliance', 'Art. 5(1)(e) - Storage limitation'
-    ));
-END;
-$$;
-
--- Job pg_cron schedule (dimanche 03:00 UTC)
--- Nom: 'rgpd-retention-cleanup'
--- Cron: '0 3 * * 0'
-```
+1. `run_retention_c11()`, `purge_trace_answers()`, `purge_web_vital_samples()` (chacune isolée :
+   son échec n'arrête pas la suite) ;
+2. `error_logs` 30 j (toutes) ; `user_presence` 30 j ; `friendships` refusées 2 ans ; `messages`
+   3 ans et `private_messages` 3 ans (HARD delete) ; `audit_logs` 60 j ; `error_occurrences` 30 j ;
+   `background_job_runs` 7 j ;
+3. compteurs par table dans `background_job_runs` (job `retention_cleanup`).
 
 **Verification** :
 
@@ -647,6 +707,8 @@ SELECT * FROM cron.job WHERE jobname = 'rgpd-retention-cleanup';
 SELECT job_name, status, metadata FROM background_job_runs
 WHERE job_name = 'retention_cleanup' ORDER BY started_at DESC LIMIT 1;
 ```
+
+_Vérifié le 2026-12-08._
 
 ### 7.2 Droit a l'oubli
 
@@ -706,7 +768,8 @@ navigateur jusqu'à la prochaine page ouverte par un autre compte ou un visiteur
   est journalisé en erreur, il n'interrompt pas la suppression ; le cron du dimanche reprend).
   Le retrait se fait par tranches de 1000 noms au plus (`src/lib/server/deleted-account-files.ts`).
   Pour `message-attachments`, dont l'élève écrit lui-même le chemin, seul un chemin rangé chez
-  lui est rendu (`messages/<son message>/…`, aucun segment `..`) : sinon il ferait retirer le
+  lui est rendu (pièce jointe qu'il a déposée sur un message qu'il a envoyé,
+  `messages/<son message>/…`, aucun segment `..`) : sinon il ferait retirer le
   fichier d'un camarade (`20261016101200`). Pour `bug-report-screenshots`, c'est **tout son
   dossier `<son id>/`**, lu dans `storage.objects`, fichiers qu'aucun rapport ne nomme compris
   (`20261128162608`, écart T34) ; seul l'élève (ou l'admin) écrit dans ce dossier.
@@ -721,10 +784,14 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
 - sans identifiant, les lignes dont la clé étrangère est en `SET NULL` (`error_logs.user_id`,
   `audit_logs.user_id`, `message_moderation_logs.student_id`…) — mais `error_logs.request_body`,
   `message_moderation_logs.reason` gardent leur texte ;
-- **`audit_logs` garde des copies du profil** (`new_values` des INSERT/UPDATE sur `profiles` : e-mail,
-  nom, prénom) sous `record_id` = l'identifiant de l'élève, sans clé étrangère, jusqu'à la purge ;
+- **`audit_logs` garde des copies du profil** (`new_values` : la ligne entière à l'INSERT — e-mail,
+  nom, prénom —, les seules clés modifiées aux UPDATE) sous `record_id` = l'identifiant de l'élève,
+  sans clé étrangère, jusqu'à la purge à 60 jours : `delete_user_account` n'y touche pas ;
 - `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail, IP, navigateur, sans durée de
-  conservation.
+  conservation appliquée (`cleanup_account_deletion_audit()`, 1 an, existe mais aucune purge ni
+  migration ne l'appelle ; job pg_cron éventuel non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
 
 ### 7.3 Export de donnees
 
@@ -739,17 +806,17 @@ Fonctionnalites implementees :
 
 **Categories exportees** (format `1.4`, reecrit le 2026-10-11 contre le code — C12) :
 
-| Categorie        | Tables                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `profile`        | `profiles` (identite, niveau, gidouilles, **consentement parental**, **declaration d'age**, avatar porté `worn_avatar` et photo Google `google_avatar_url` depuis le 2026-11-11)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `evaluation`     | `student_point_state`, `student_competence_level`, `skill_attempts` (lieu, durées, graine, réponse tapée et verdict par case depuis le 2026-11-11, ADR 0038 ; « répondu en QCM » depuis le 2026-11-22), `student_observable_state`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `activite`       | `exercise_completions`, `student_exercise_mastery`, `srs_decks`, `test_sessions` (+ reponses)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `communications` | `messages`, `private_messages`, `notifications`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `social`         | `friendships`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `gaming`         | `game_players`, `student_mathoux` (sieste `asleep` comprise depuis le 2026-10-21, décoration portée `decoration` depuis le 2026-10-24, collier porté `collar` depuis le 2026-10-25, lunettes `glasses` et chapeau `hat` portés depuis le 2026-10-26), `student_mathou_decorations` (décorations, colliers, lunettes et chapeaux achetés, sous `mathou_decorations`, 2026-10-24) et `student_buddies` (**ajoutées le 2026-10-18**) ; `student_avatars` (avatars achetés, sous `avatars`, 2026-11-11) ; `student_last_visits` (`dernier_passage`, `retour_a_feter`, 2026-10-22) ; La Descente de la Vistule sous `descente` : `student_beasts` (Bêtes et carnet, lues par pages) et `student_combat_moves` (coups gagnés), 2026-11-18 |
-| `rewards`        | `reward_events`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `classes`        | `class_members`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `tuteur`         | `tutor_conversations` + `tutor_messages` (**ajoute le 2026-10-11**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Categorie        | Tables                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profile`        | `profiles` (identite, niveau, gidouilles, **consentement parental**, **declaration d'age**, avatar porté `worn_avatar` et photo Google `google_avatar_url` depuis le 2026-11-11)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `evaluation`     | `student_point_state`, `student_competence_level`, `skill_attempts` (lieu, durées, graine, réponse tapée et verdict par case depuis le 2026-11-11, ADR 0038 ; « répondu en QCM » depuis le 2026-11-22), `student_observable_state`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `activite`       | `exercise_completions`, `student_exercise_mastery`, `srs_decks`, `test_sessions` (+ reponses)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `communications` | `messages`, `private_messages`, `notifications`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `social`         | `friendships`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `gaming`         | `game_players`, `student_mathoux` (sieste `asleep` comprise depuis le 2026-10-21, décoration portée `decoration` depuis le 2026-10-24, collier porté `collar` depuis le 2026-10-25, lunettes `glasses` et chapeau `hat` portés depuis le 2026-10-26), `student_mathou_decorations` (décorations, colliers, lunettes et chapeaux achetés, sous `mathou_decorations`, 2026-10-24) et `student_buddies` (**ajoutées le 2026-10-18** ; dates `chosen_at` et `choice_reminder_dismissed_at` depuis le 2026-12-08) ; `student_avatars` (avatars achetés, sous `avatars`, 2026-11-11) ; `student_last_visits` (`dernier_passage`, `retour_a_feter`, 2026-10-22 ; `semaine_fetee`) ; La Descente de la Vistule sous `descente` : `student_beasts` (Bêtes et carnet, lues par pages) et `student_combat_moves` (coups gagnés), 2026-11-18 |
+| `rewards`        | `reward_events`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `classes`        | `class_members`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `tuteur`         | `tutor_conversations` + `tutor_messages` (**ajoute le 2026-10-11**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 **Metadata incluses** :
 
@@ -759,12 +826,25 @@ Fonctionnalites implementees :
 		"exported_at": "ISO timestamp",
 		"user_id": "UUID",
 		"format_version": "1.4",
-		"gdpr_article": "Article 20 - Droit a la portabilite"
+		"gdpr_article": "Article 20 - Droit a la portabilite",
+		"categories": [
+			"profile",
+			"evaluation",
+			"activite",
+			"communications",
+			"social",
+			"gaming",
+			"rewards",
+			"classes",
+			"tuteur"
+		]
 	}
 }
 ```
 
-**UI** : Menu utilisateur > "Exporter mes donnees"
+**UI** : page profil (`/dashboard/profile`) > "Exporter mes donnees"
+
+_Vérifié le 2026-12-08._
 
 ### 7.4 Consentement parental
 
@@ -790,18 +870,22 @@ CREATE TABLE parental_consents (
     consent_given_at TIMESTAMPTZ,
     consent_ip INET,
     consent_user_agent TEXT,
-    email_count INTEGER DEFAULT 0, -- Max 5 emails par eleve
+    email_count INTEGER DEFAULT 0, -- CHECK email_count <= 5 (max 5 emails par demande)
     last_email_sent_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ DEFAULT NOW()
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Fonctions SECURITY DEFINER pour acces anonyme des parents
-CREATE FUNCTION get_consent_info(p_token UUID)
-RETURNS TABLE(student_name TEXT, grade TEXT, school_name TEXT, teacher_name TEXT, status TEXT);
+-- Fonctions SECURITY DEFINER pour acces anonyme des parents (rendent du JSONB)
+CREATE FUNCTION get_consent_info(p_token UUID) RETURNS JSONB;
 
-CREATE FUNCTION grant_parental_consent(p_token UUID, p_ip INET, p_user_agent TEXT)
-RETURNS BOOLEAN;
+CREATE FUNCTION grant_parental_consent(p_token UUID, p_ip INET DEFAULT NULL, p_user_agent TEXT DEFAULT NULL)
+RETURNS JSONB; -- statut 'granted', IP et navigateur ; profiles.consent_granted_at = NOW(), grâce effacée
 ```
+
+Schéma résumé ; définition exacte dans le baseline (`20260616220000_baseline_schema.sql`).
+`profiles.consent_rule_pending` s'y est ajouté depuis (§ 5.3). La route d'envoi plafonne aussi à
+5 courriels par élève, toutes demandes confondues (`MAX_EMAILS_PER_STUDENT`).
 
 #### Fichiers implementes
 
@@ -811,7 +895,7 @@ RETURNS BOOLEAN;
 | `src/lib/server/middleware/consent.ts`                          | Middleware: `requireConsent()` pour endpoints API                                   |
 | `src/routes/(public)/consent/[token]/+page.svelte`              | Page publique de consentement parent                                                |
 | `src/routes/(protected)/dashboard/teacher/consent/+page.svelte` | Dashboard enseignant                                                                |
-| `src/routes/api/consent/send-email/+server.ts`                  | API envoi email via Gmail                                                           |
+| `src/routes/api/consent/send-email/+server.ts`                  | API envoi email via Brevo (`sendConsentEmail` de `src/lib/server/email/brevo.ts`)   |
 | `src/lib/email-templates/parental-consent.ts`                   | Template email HTML/texte                                                           |
 | `src/lib/components/ConsentBanner.svelte`                       | Banniere d'avertissement eleve                                                      |
 | `src/lib/components/ConsentButton.svelte`                       | Bouton desactive si pas de consentement                                             |
@@ -819,102 +903,76 @@ RETURNS BOOLEAN;
 
 #### Endpoints proteges par `requireConsent()`
 
+22 routes (`git grep -l "requireConsent(" -- src/routes`) :
+
 - `/api/exercises/[id]/complete` - Soumission exercices
-- `/api/student/chapters/[id]/quiz/submit` - Soumission quiz
 - `/api/python-exercises/[id]/submit` - Exercices Python
 - `/api/riddles/[id]/submit` - Enigmes
-- `/api/srs/review/submit` - Flashcards
+- `/api/srs/review/submit`, `/api/srs/chapters/[chapterId]/submit` - Flashcards
 - `/api/chat` - Messages IA
-- `/api/messages/send` - Messagerie
-- `/api/games/2048/scores` - Scores jeux
+- `/api/messages/send`, `/api/messages/[id]/attachments` - Messagerie
+- `/api/games/2048/scores`, `/api/games/2048/use-power`, `/api/games/mathemo/scores`,
+  `/api/games/mathemo/use-power` - Scores et pouvoirs des jeux
 - `/api/games/minesweeper/start` - Demarrage jeux
-- `/api/vip-cards/*` - Cartes VIP (achat, utilisation)
+- `/api/vip-cards/{choose,purchase,request-activation,sell,use-card}` - Cartes VIP
 - `/api/rewards/draw-vip-cards` - Tirage cartes
 - `/api/marketplace/trades` - Marketplace
+- `/api/student/avatars/buy`, `/api/student/mathoux/decorations/buy` - Achats
+
+(`/api/student/chapters/[id]/quiz/submit`, de la liste de janvier, n'existe plus.)
 
 #### Workflow
 
 ```
-1. Enseignant importe eleves (CSV ou manuel)
+1. Admin importe eleves (CSV, /dashboard/admin/import-students) ou l'eleve s'inscrit
    ↓
-2. Systeme detecte grade ∈ ['6','5','4','3','2'] → consent_required = TRUE
+2. Trigger apply_consent_rule_by_grade : tout niveau sauf 1re/Tle (inconnu compris)
+   → consent_required = TRUE, 30 jours de grâce
    ↓
-3. Eleve se connecte → Mode lecture seule + banniere d'avertissement
+3. Eleve se connecte → banniere d'avertissement ; lecture seule a la fin de la grace
    ↓
 4. Enseignant va sur /dashboard/teacher/consent
    ↓
-5. Enseignant ajoute email parent + envoie demande
+5. Enseignant ajoute email parent + envoie demande (Brevo)
    ↓
-6. Parent recoit email avec lien /consent/[token]
+6. Parent recoit email avec lien /consent/[token] (7 jours)
    ↓
 7. Parent clique "J'autorise" → consent_granted_at = NOW()
    ↓
 8. Eleve a acces complet
 ```
 
+Autres entrées depuis l'audit : inscription par le parent (`/auth/register/parent`), invitation de
+cours particulier (`/auth/register/invitation/[token]`) — § 5.8.
+
+_Vérifié le 2026-12-08._
+
 ### 7.5 Audit trail
 
-```sql
--- Migration: add_audit_trail.sql
+L'extrait SQL de janvier (« add_audit_trail.sql ») ne correspond plus au code et a été retiré :
+triggers sur `student_attempts` / `student_progress` (disparues), index absents du baseline, ligne
+entière copiée à chaque écriture. Code actuel :
 
-CREATE TABLE audit_logs (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID REFERENCES auth.users(id),
-    action TEXT NOT NULL,
-    table_name TEXT NOT NULL,
-    record_id UUID,
-    old_values JSONB,
-    new_values JSONB,
-    ip_address TEXT,
-    user_agent TEXT,
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
+- table `audit_logs` (`supabase/migrations/20260616220000_baseline_schema.sql`, créée par
+  `supabase/migrations_archive/20260116100000_create_audit_trail.sql`), clé primaire seule ;
+- `audit_trigger_func()` (`20260902107000_security_audit_trigger_minimize.sql`) : INSERT = ligne
+  entière, UPDATE = clés modifiées, DELETE = aucun instantané ;
+- triggers `audit_profiles`, `audit_exercise_completions`, `audit_student_exercise_mastery`
+  (`AFTER INSERT OR UPDATE OR DELETE`) ;
+- purge à 60 jours (§ 7.1).
 
--- Index pour recherche
-CREATE INDEX idx_audit_logs_user ON audit_logs(user_id);
-CREATE INDEX idx_audit_logs_table ON audit_logs(table_name);
-CREATE INDEX idx_audit_logs_created ON audit_logs(created_at);
+Détail : [audit-trail.md](audit-trail.md).
 
--- Fonction trigger generique
-CREATE OR REPLACE FUNCTION audit_trigger_func()
-RETURNS TRIGGER AS $$
-BEGIN
-    INSERT INTO audit_logs (
-        user_id,
-        action,
-        table_name,
-        record_id,
-        old_values,
-        new_values
-    ) VALUES (
-        auth.uid(),
-        TG_OP,
-        TG_TABLE_NAME,
-        COALESCE(NEW.id, OLD.id),
-        CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) END,
-        CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN to_jsonb(NEW) END
-    );
-    RETURN COALESCE(NEW, OLD);
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-
--- Appliquer sur tables sensibles
-CREATE TRIGGER audit_profiles
-AFTER INSERT OR UPDATE OR DELETE ON profiles
-FOR EACH ROW EXECUTE FUNCTION audit_trigger_func();
-
-CREATE TRIGGER audit_student_attempts
-AFTER INSERT OR UPDATE OR DELETE ON student_attempts
-FOR EACH ROW EXECUTE FUNCTION audit_trigger_func();
-
-CREATE TRIGGER audit_student_progress
-AFTER INSERT OR UPDATE OR DELETE ON student_progress
-FOR EACH ROW EXECUTE FUNCTION audit_trigger_func();
-```
+_Vérifié le 2026-12-08._
 
 ---
 
 ## 8. Documents legaux a creer
+
+Recommandations de janvier 2026, gardées comme modèles. Ce qui existe : les pages publiques
+`src/routes/(public)/legal/{confidentialite,cgu,mentions-legales}/+page.svelte` (FR seulement) ;
+le registre des traitements et celui des sous-traitants dans ce dossier. Le dossier docs/legal/ n'existe
+pas (ni version anglaise, ni dossier `dpa/`).
 
 ### 8.1 Structure recommandee
 
@@ -1050,6 +1108,8 @@ docs/legal/
 - Tribunaux competents
 ```
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 9. Checklist de conformite
@@ -1060,23 +1120,29 @@ docs/legal/
 - [x] CGU publiees et acceptees lors de l'inscription (v1.2)
 - [x] Mentions legales publiees (v1.2)
 - [x] Mecanisme de consentement parental operationnel (v1.8)
-- [x] API de suppression de compte fonctionnelle (v1.3)
+- [x] API de suppression de compte fonctionnelle (v1.3) — élèves seulement ; cassée de la refonte
+      des tables jusqu'au 2026-10-14 (§ 5.2)
 - [x] API d'export de donnees fonctionnelle (v1.4)
 
 ### Obligations continues
 
-- [x] Registre des traitements a jour (v1.11 - registre-traitements.md)
-- [x] DPA documentes avec sous-traitants (v1.10 - registre-sous-traitants.md)
-- [x] Jobs de cleanup automatiques actifs (v1.5 - pg_cron rgpd-retention-cleanup)
-- [x] Audit trail operationnel (v1.9 - audit_logs avec triggers)
-- [ ] Formation des equipes (sensibilisation RGPD)
+- [x] Registre des traitements a jour (v1.11 - [registre-traitements.md](registre-traitements.md))
+- [x] DPA documentes avec sous-traitants (v1.10 - [registre-sous-traitants.md](registre-sous-traitants.md))
+- [x] Jobs de cleanup automatiques actifs (v1.5 - pg_cron rgpd-retention-cleanup ; présence du job en
+      prod non vérifiée par ce lot)
+- [x] Audit trail operationnel (v1.9 - audit_logs avec triggers ; écritures seulement)
+- [ ] Formation des equipes (sensibilisation RGPD) (non vérifié le 2026-12-08)
 
 ### En cas de violation de donnees (Art. 33-34)
+
+Procédure détaillée : [violation-de-donnees.md](violation-de-donnees.md).
 
 1. **Notification CNIL** : 72h maximum
 2. **Notification utilisateurs** : Si risque eleve pour droits
 3. **Documentation** : Registre des violations
 4. **Mesures correctives** : Rapport d'incident
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -1117,6 +1183,11 @@ docs/legal/
 | 2026-01-15 | 1.2     | API suppression compte (Art. 17), Documentation legale (Art. 13-14, CGU, ML) |
 | 2026-01-15 | 1.1     | Suppression champ `gender` (Art. 5(1)(c) - minimisation)                     |
 | 2026-01-15 | 1.0     | Audit initial                                                                |
+
+Historique de janvier ; depuis, les corrections sont datées dans le corps du document (Gmail :
+module présent mais sans appelant, § 5.8).
+
+_Vérifié le 2026-12-08._
 
 ---
 

@@ -1,0 +1,293 @@
+{
+	"id": "857e8a44-8cb0-43b7-a301-ef53de360bdf",
+	"title": "Dichotomie : combien d'étapes pour une précision donnée ?",
+	"description": "Nombre minimal d'étapes de dichotomie pour une amplitude inférieure ou égale à 10⁻ᵖ, à partir de [a ; b], et lecture d'une fonction Python qui le calcule.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"hint": "Après $n$ étapes, l'amplitude de l'intervalle a été divisée par $2^n$ : cherche le plus petit $n$ qui la rend assez petite.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{nb}}",
+					"expectedErrors": [
+						{
+							"label": "Division par 10",
+							"answer": "{{p}}",
+							"message": "Une étape divise l'amplitude par $2$, pas par $10$."
+						},
+						{
+							"label": "Une étape de moins",
+							"answer": "{{eval:nb-1}}",
+							"message": "Avec une étape de moins, l'amplitude est encore trop grande : vérifie la précision obtenue."
+						}
+					]
+				}
+			],
+			"statement": "On applique la méthode de dichotomie à une fonction continue et strictement monotone, en partant de l'intervalle $\\left[{{a}}\\,;{{eval:a+1}}\\right]$. À chaque étape, on coupe l'intervalle en deux et on garde la moitié qui contient la solution.\n\nCombien d'étapes faut-il au minimum pour obtenir un encadrement d'amplitude inférieure ou égale à $10^{-{{p}}}$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "L",
+					"expression": "{{eval:1}}"
+				},
+				{
+					"name": "nb",
+					"expression": "{{eval:ceil(ln(L*10^p)/ln(2))}}"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Au départ, l'amplitude vaut $1$ ; après $n$ étapes, elle vaut $\\dfrac{1}{2^n}$.",
+					"On cherche le plus petit $n$ tel que $\\dfrac{1}{2^n}\\leqslant10^{-{{p}}}$, c'est-à-dire $2^n\\geqslant{{eval:10^p}}$.",
+					"$2^{ {{eval:nb-1}} }={{eval:2^(nb-1)}}<{{eval:10^p}}$ et $2^{ {{nb}} }={{eval:2^nb}}\\geqslant{{eval:10^p}}$ : il faut $\\textcolor{{{color:primary.0}}}{ {{nb}} }$ étapes."
+				]
+			}
+		},
+		{
+			"hint": "Après $n$ étapes, l'amplitude de l'intervalle a été divisée par $2^n$ : cherche le plus petit $n$ qui la rend assez petite.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{nb}}",
+					"expectedErrors": [
+						{
+							"label": "Division par 10",
+							"answer": "{{p}}",
+							"message": "Une étape divise l'amplitude par $2$, pas par $10$."
+						},
+						{
+							"label": "Une étape de moins",
+							"answer": "{{eval:nb-1}}",
+							"message": "Avec une étape de moins, l'amplitude est encore trop grande : vérifie la précision obtenue."
+						},
+						{
+							"label": "Amplitude de départ oubliée",
+							"answer": "{{nb0}}",
+							"message": "L'intervalle de départ a pour amplitude ${{L}}$, pas $1$."
+						}
+					]
+				}
+			],
+			"statement": "On applique la méthode de dichotomie à une fonction continue et strictement monotone, en partant de l'intervalle $\\left[{{a}}\\,;{{eval:a+L}}\\right]$. À chaque étape, on coupe l'intervalle en deux et on garde la moitié qui contient la solution.\n\nCombien d'étapes faut-il au minimum pour obtenir un encadrement d'amplitude inférieure ou égale à $10^{-{{p}}}$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "L",
+					"expression": "3..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "nb",
+					"expression": "{{eval:ceil(ln(L*10^p)/ln(2))}}"
+				},
+				{
+					"name": "nb0",
+					"expression": "{{eval:ceil(ln(10^p)/ln(2))}}"
+				}
+			],
+			"conditions": ["nb - 1 != nb0"],
+			"correction": {
+				"steps": [
+					"Au départ, l'amplitude vaut ${{L}}$ ; après $n$ étapes, elle vaut $\\dfrac{ {{L}} }{2^n}$.",
+					"On cherche le plus petit $n$ tel que $\\dfrac{ {{L}} }{2^n}\\leqslant10^{-{{p}}}$, c'est-à-dire $2^n\\geqslant{{eval:L*10^p}}$.",
+					"$2^{ {{eval:nb-1}} }={{eval:2^(nb-1)}}<{{eval:L*10^p}}$ et $2^{ {{nb}} }={{eval:2^nb}}\\geqslant{{eval:L*10^p}}$ : il faut $\\textcolor{{{color:primary.0}}}{ {{nb}} }$ étapes."
+				]
+			}
+		},
+		{
+			"hint": "Fais tourner la boucle à la main en notant `L` et `n`, ou cherche le plus petit $n$ tel que `L` divisé par $2^n$ ne dépasse plus la précision.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{nb}}",
+					"expectedErrors": [
+						{
+							"label": "Division par 10",
+							"answer": "{{p}}",
+							"message": "Une étape divise l'amplitude par $2$, pas par $10$."
+						},
+						{
+							"label": "Dernier tour oublié",
+							"answer": "{{eval:nb-1}}",
+							"message": "La boucle s'arrête seulement quand `L` est inférieur ou égal à la précision : compte le dernier tour."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef etapes(L, p):\n    n = 0\n    while L > 10**(-p):\n        L = L / 2\n        n = n + 1\n    return n\n```\n\nDans la méthode de dichotomie, `L` est l'amplitude de l'intervalle de départ. Que renvoie l'appel `etapes({{L}}, {{p}})` ?\n\n$?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "nb",
+					"expression": "{{eval:ceil(ln(L*10^p)/ln(2))}}"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La boucle divise `L` par $2$ tant que `L` est strictement plus grand que $10^{-{{p}}}$, et compte les tours dans `n`.",
+					"Après $n$ tours, `L` vaut $\\dfrac{ {{L}} }{2^n}$ : la boucle s'arrête au premier $n$ tel que $2^n\\geqslant{{eval:L*10^p}}$.",
+					"$2^{ {{eval:nb-1}} }={{eval:2^(nb-1)}}<{{eval:L*10^p}}$ et $2^{ {{nb}} }={{eval:2^nb}}\\geqslant{{eval:L*10^p}}$ : la fonction renvoie $\\textcolor{{{color:primary.0}}}{ {{nb}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"p": "2"
+			},
+			"description": "[a ; a+1], 10⁻² : 7 étapes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une étape divise l'amplitude par $2$, pas par $10$."
+			},
+			"variables": {
+				"a": "1",
+				"p": "2"
+			},
+			"description": "Erreur : division par 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une étape de moins, l'amplitude est encore trop grande : vérifie la précision obtenue."
+			},
+			"variables": {
+				"a": "1",
+				"p": "2"
+			},
+			"description": "Erreur : une étape de moins",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"p": "3"
+			},
+			"description": "10⁻³ : 10 étapes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"L": "3",
+				"a": "1",
+				"p": "2"
+			},
+			"description": "Amplitude 3, 10⁻² : 9 étapes",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle de départ a pour amplitude $3$, pas $1$."
+			},
+			"variables": {
+				"L": "3",
+				"a": "1",
+				"p": "2"
+			},
+			"description": "Erreur : amplitude de départ oubliée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une étape de moins, l'amplitude est encore trop grande : vérifie la précision obtenue."
+			},
+			"variables": {
+				"L": "3",
+				"a": "1",
+				"p": "2"
+			},
+			"description": "Erreur : une étape de moins",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"L": "2",
+				"p": "2"
+			},
+			"description": "etapes(2, 2) = 8",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête seulement quand `L` est inférieur ou égal à la précision : compte le dernier tour."
+			},
+			"variables": {
+				"L": "2",
+				"p": "2"
+			},
+			"description": "Erreur : dernier tour oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une étape divise l'amplitude par $2$, pas par $10$."
+			},
+			"variables": {
+				"L": "2",
+				"p": "2"
+			},
+			"description": "Erreur : division par 10",
+			"variationIndex": 2
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-348"]
+	}
+}

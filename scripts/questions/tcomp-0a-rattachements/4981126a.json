@@ -1,0 +1,67 @@
+{
+	"id": "4981126a-1c72-44a3-913b-5c3c5698c2b1",
+	"title": "Programmer un seuil pour une suite convergente en Python",
+	"description": "Écrire en Python le premier rang où une suite convergente est proche de sa limite à 10^(-p) ou eps près",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "La condition du `while` est le contraire de la condition d'arrêt $|u_n - 6| < 10^{-p}$.",
+			"statement": "La suite $(u_n)$ est définie par $u_0 = {{u}}$ et, pour tout entier naturel $n$, $u_{n+1} = 0{,}5\\,u_n + 3$. Elle converge vers $6$.\n\nÉcris la fonction `seuil(p)` qui renvoie le premier rang $n$ tel que $|u_n - 6| < 10^{-p}$. En Python, $|y|$ s'écrit `abs(y)`. $10^{-p}$ s'écrit `10**(-p)`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  def seuil(p):\n      n = 0\n      u = {{u}}\n      while ...:\n          ...\n      return n\nsolution: |\n  def seuil(p):\n      n = 0\n      u = {{u}}\n      while abs(u - 6) >= 10**(-p):\n          u = 0.5 * u + 3\n          n = n + 1\n      return n\nessais: seuil(0) ; seuil(1) ; seuil(3) ; seuil(8)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0|1|2|3|4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle tourne tant que l'écart à la limite n'est pas assez petit : `while abs(u - 6) >= 10**(-p)`. À chaque tour, on calcule le terme suivant (`u = 0.5 * u + 3`) et on augmente le rang (`n = n + 1`).",
+					"Quand la boucle s'arrête, $|u_n - 6| < 10^{-p}$ pour la première fois : on renvoie `n`."
+				]
+			}
+		},
+		{
+			"hint": "Écris d'abord la condition d'arrêt $|u_n - 2| <$ `eps`, puis son contraire pour le `while`.",
+			"statement": "La suite $(u_n)$ est définie par $u_0 = {{u}}$ et, pour tout entier naturel $n$, $u_{n+1} = \\sqrt{u_n + 2}$. Elle converge vers $2$.\n\nÉcris la fonction `seuil(eps)` qui renvoie le premier rang $n$ tel que $|u_n - 2| <$ `eps`. En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  from math import sqrt\n\n  def seuil(eps):\n      n = 0\n      u = {{u}}\n      while ...:\n          ...\n      return n\nsolution: |\n  from math import sqrt\n\n  def seuil(eps):\n      n = 0\n      u = {{u}}\n      while abs(u - 2) >= eps:\n          u = sqrt(u + 2)\n          n = n + 1\n      return n\nessais: seuil(0.5) ; seuil(0.01) ; seuil(0.000001) ; seuil(0.0000000001)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-2|-1|0|1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On répète le calcul du terme suivant, `u = sqrt(u + 2)`, et on augmente le rang, tant que `abs(u - 2) >= eps`.",
+					"La boucle s'arrête au premier rang où $|u_n - 2| <$ `eps` : on renvoie `n`."
+				]
+			}
+		},
+		{
+			"hint": "Pour passer de $\\left(\\dfrac{1}{ {{d}} }\\right)^n$ au terme suivant, on divise par ${{d}}$.",
+			"statement": "Pour tout entier naturel $n$, on pose $S_n = 1 + \\dfrac{1}{ {{d}} } + \\left(\\dfrac{1}{ {{d}} }\\right)^2 + \\ldots + \\left(\\dfrac{1}{ {{d}} }\\right)^n$. La suite $(S_n)$ est croissante et converge vers $\\ell = \\dfrac{ {{d}} }{ {{dm}} }$.\n\nComplète la fonction `seuil(p)` pour qu'elle renvoie le premier rang $n$ tel que $\\ell - S_n < 10^{-p}$. Dans le programme, `t` est le dernier terme ajouté $\\left(\\dfrac{1}{ {{d}} }\\right)^n$ et `s` la somme $S_n$. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  def seuil(p):\n      l = {{d}} / {{dm}}\n      n = 0\n      t = 1\n      s = 1\n      while ...:\n          ...\n      return n\nsolution: |\n  def seuil(p):\n      l = {{d}} / {{dm}}\n      n = 0\n      t = 1\n      s = 1\n      while l - s >= 10**(-p):\n          n = n + 1\n          t = t / {{d}}\n          s = s + t\n      return n\nessais: seuil(0) ; seuil(1) ; seuil(3) ; seuil(6)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|4|5|6|10"
+				},
+				{
+					"name": "dm",
+					"expression": "eval:d-1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque tour, on passe au rang suivant (`n = n + 1`), on calcule le nouveau terme (`t = t / {{d}}`) et on l'ajoute à la somme (`s = s + t`).",
+					"La boucle tourne tant que `l - s >= 10**(-p)` ; $S_n$ reste sous $\\ell$ car la suite est croissante, donc la valeur absolue n'est pas nécessaire."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-216"]
+	}
+}

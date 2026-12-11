@@ -11,10 +11,21 @@ export const CONSTRUCTION_AUTHOR_ROLES: UserRole[] = ['teacher'];
 
 /** Colonnes d'une construction rendues au navigateur (`author_id` n'en fait plus partie). */
 export const CONSTRUCTION_COLUMNS =
-	'id, title, description, format, script, dsl_script, is_public, created_at, updated_at';
+	'id, title, description, format, script, dsl_script, is_public, grade, group_label, rank, created_at, updated_at';
 
 export function canAuthorConstructions(role: string | null | undefined): boolean {
 	return CONSTRUCTION_AUTHOR_ROLES.some((allowed) => allowed === role);
+}
+
+/**
+ * Même règle pour les pages ouvertes à tous (`(public)/constructions`), qui ne passent
+ * pas par la garde du layout `(protected)` : un compte prof non approuvé (`pending`,
+ * `rejected`) y est un lecteur comme un autre, comme il l'était hors de ces pages.
+ */
+export function canAuthorConstructionsFrom(
+	profile: { role?: string | null; status?: string | null } | null | undefined
+): boolean {
+	return profile?.status === 'approved' && canAuthorConstructions(profile.role);
 }
 
 /**

@@ -1,12 +1,13 @@
 ---
 couvre:
   - 'scripts/corrections/**'
+verifie: 2026-12-08
 ---
 
 # Rédiger une correction (mode A) — style maison et couleurs
 
 Une correction en mode A est une liste `correction.steps` de chaînes markdown, rendues dans l'ordre.
-Style relevé sur les 176 corrections relues (`data/relecture/**/*.json`) :
+Style relevé sur les 176 corrections relues (`data/relecture/**/*.json` ; nombre du relevé, non revérifié le 2026-12-08) :
 
 - **le calcul** dans un bloc aligné, une égalité par ligne, alignement sur `&=` :
   `$$\begin{align} A &= B \\ &= C \\ &= {{solution}} \end{align}$$` ;
@@ -16,7 +17,7 @@ Style relevé sur les 176 corrections relues (`data/relecture/**/*.json`) :
 - un choix selon les nombres tirés : `{{if:condition|alors|sinon}}` (résolu à la génération ; une
   condition qui ne porte pas sur les variables reste au navigateur).
 
-Pièges vérifiés le 2026-09-29 : `{{expression1}}` rend l'expression **brute** (`(-3)*2`), pas du
+Pièges relevés le 2026-09-29 (comportement du moteur et de MathLive, non rejoués le 2026-12-08) : `{{expression1}}` rend l'expression **brute** (`(-3)*2`), pas du
 LaTeX — écrire le calcul à la main ; un `{{eval}}` ne s'imbrique pas dans un autre ; `mod(a*10+7,10)`
 échoue (la virgule est lue comme décimale) → `mod((a*10+7),10)`. Une variable `e` est la constante
 d'Euler dans un `{{if:…}}` (même écrite `{{e}}`) ; une condition qui nomme une variable
@@ -111,7 +112,9 @@ réponse`, et la valeur trouvée vérifie l'égalité posée ; plusieurs cases :
   `n-decomp.ts` et `n-fracdec.ts`, N-DECOMP, N-FRACDEC :
   tableau de numération, chiffre et valeur en orange, zéros ajoutés en bleu).
 - Stratégies générées : `R-PASS` (`lib/r-pass.ts`), `R-INV` (`lib/r-inv.ts` : `a + ? = s → ? = s − a`,
-  `a × ? = s → ? = s : a`, `? : a = s → ? = s × a`…).
+  `a × ? = s → ? = s : a`, `? : a = s → ? = s × a`…), et les stratégies de calcul réfléchi de
+  `lib/r-mental.ts` (`R-COMPL`, `R-ECART`, `R-POSE`, `R-RANGPARRANG`, `R-RANG`, `R-DISTRIB`, `R-XDIZ`,
+  `R-DIV-DIZ`, `R-PETIT-DIV`).
 - Retouches ponctuelles hors lots : `pnpm corrections:retouches` (`lib/retouches.ts`) ; autre liste par
   `--lot texte-colore` (`lib/retouches-texte-colore.ts` : `\textcolor` hors formule réécrit en `[…]{.nom}`,
   ADR 0042) ; une retouche hors des classes du vérificateur peut le sauter en donnant sa raison
@@ -122,4 +125,4 @@ réponse`, et la valeur trouvée vérifie l'égalité posée ; plusieurs cases :
   prod courante). Les deux : simulation par défaut, `checkTemplate` vert, sauvegarde, garde
   `updated_at`, relecture, refus du lot entier au premier échec.
 
-Vérifié contre le code le 2026-10-10.
+Revérifiée en entier le 2026-12-08 (`verifie:`) : l'outil, les commandes et les couleurs sont confrontés au code ; les pièges du moteur sont des relevés datés.

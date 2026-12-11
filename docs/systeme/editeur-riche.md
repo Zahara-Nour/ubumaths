@@ -13,11 +13,12 @@ couvre:
   - src/lib/utils/sanitize-configs.ts
   - src/lib/utils/html-escape.ts
   - 'src/routes/(protected)/dev/editeur-riche/*.svelte'
+verifie: 2026-12-08
 ---
 
 # Éditeur riche (TipTap) et affichage sûr du contenu écrit
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte aussi sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 > Voisins, non recopiés ici : l'usage de `RichTextEditor` et `RichTextDisplay` est dans
 > [composants-ui.md](../pratiques/composants-ui.md) ; la conversion TipTap ↔ markdown
 > (`markdown-import.ts`, `markdown-export.ts`) et les extensions de `src/lib/extensions/` sont
@@ -44,17 +45,71 @@ et la façon d'**afficher** sans risque un contenu écrit par quelqu'un d'autre.
   `EMOJI_CATEGORIES`, modèles de formules `MATH_TEMPLATES_FULL` (9) et `MATH_TEMPLATES_BASIC`
   (4), et `EDITOR_PRESETS`. Un preset choisit les sections de la barre d'outils et le jeu de
   modèles ; `RichTextEditor` prend `preset = 'full'` par défaut, une prop `toolbar` explicite
-  l'emporte. Appelants : `minimal` (tableau blanc), `standard` (cahier de textes, kanban),
+  l'emporte. Appelants : `minimal` (tableau blanc), `standard` (cahier de textes, cartes du kanban),
   `full` (exercices).
 - `editor-config.ts` : `createEditorExtensions({ headingLevels })` construit la liste des
   extensions TipTap (StarterKit, listes, colonnes, code, liens, couleurs, alignement,
   indices, tâches, tableaux, images, vidéo, formules, variables de modèle, liens de ressource,
   tableaux de variations, droites graduées, arbres de probabilité, cercles trigonométriques,
-  `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v30`) : les extensions
+  encadrés `ActivityCallout`, pastilles `CurriculumPoint`, pastilles automatiques `ReferencePoints`, `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v33`) : les extensions
   qui portent un plugin ProseMirror ne doivent exister qu'une fois, sinon deux éditeurs sur la
   même page lèvent « duplicate keyed plugin ». `getEditorProps({ minHeight })` donne les classes
-  `prose` de la zone d'édition. Appelants : `RichTextEditor`, `RichTextDisplay`,
-  `src/lib/extensions/resource-link-extension.ts`.
+  `prose` de la zone d'édition. Appelants : `RichTextEditor` (les deux fonctions) et `RichTextDisplay` (`createEditorExtensions`).
+
+### Encadrés (`src/lib/extensions/activity-callout-extension.ts`)
+
+Extension `ActivityCallout`, sans nœud propre : deux attributs (`callout`, `activity`) sur la
+citation de StarterKit et une vue de citation (étiquette non éditable en tête). Dans **tous** les
+éditeurs, un encadré `> [!rappel|méthode|attention]` garde son type et montre son étiquette.
+Dans le texte de la séance du cahier seulement (`activityCallouts` de `RichTextEditor`, écrit
+dans `storage.activityCallout.enabled` : extensions partagées entre les éditeurs de la page) :
+
+- `/` **en début de ligne**, hors d'une citation → menu des 5 types (Cours, Exercices,
+  Évaluation, Automatismes, Correction), filtré à la frappe sans accent (`activityItemsForQuery`) ;
+  Entrée : la ligne devient l'encadré. Au milieu d'une phrase, `/` reste un `/`.
+- bouton « Activité ▾ » de la barre → commande `setActivityCallout` : sélection → ses paragraphes
+  passent dans l'encadré ; ligne vide → elle devient l'encadré ; ligne écrite → encadré vide
+  inséré après ; dans une citation → son type change (pas d'encadré dans un encadré). Le menu
+  rend le focus à l'éditeur en se fermant (sinon la première lettre tapée se perdait).
+- clic sur l'étiquette d'un encadré d'activité → changer de type, ou « Retirer l'encadré » (le
+  contenu reste, en texte normal).
+- **aucun raccourci clavier** (décision de David du 2026-12-08).
+
+Tests : `src/lib/extensions/__tests__/activity-callout-extension.svelte.test.ts` ; à l'écran,
+`e2e/verifs/cahier-encadres.spec.ts`.
+
+### Pastilles de points (`src/lib/extensions/curriculum-point-extension.ts`)
+
+Nœud `curriculumPoint` en ligne, **atomique** (on l'efface d'un bloc), attributs `id` et `label` ;
+markdown `[[point:<uuid>|<repère>]]` ([ubumark.md](ubumark.md)). Registré dans **tous** les
+éditeurs : un markdown qui en contient doit s'importer partout. La page de la séance passe le
+catalogue des points (prop `pointCatalog` de `RichTextEditor`, écrit dans
+`storage.curriculumPoint.catalog` et `storage.resourceLink.points`) : la pastille montre alors
+l'intitulé **actuel** du point (`describePastille`) coupé à 40 caractères, complet au survol,
+« · archivé » ou barrée si le point est archivé ou introuvable ; les vues se redessinent quand le
+catalogue change (`storage.curriculumPoint.refresh`). Sans catalogue, le repère écrit. `[[` propose
+« Point du programme » seulement avec un catalogue, et `[[point:` cherche dans celui-ci, sans
+réseau ([cours-et-chapitres.md](cours-et-chapitres.md#couverture-du-programme)). Styles :
+`.curriculum-point` dans `src/app.css`.
+
+Tests : `src/lib/extensions/__tests__/curriculum-point-extension.svelte.test.ts`,
+`src/lib/components/rich-text/__tests__/curriculum-point-roundtrip.test.ts` ; à l'écran,
+`e2e/verifs/cahier-pastilles.spec.ts`.
+
+### Pastilles automatiques (`src/lib/extensions/reference-points-extension.ts`)
+
+Extension `ReferencePoints`, sans nœud : un plugin ProseMirror pose, après chaque référence
+`[[type:uuid|…]]` du texte (`referencePositions`), une **décoration** avec les points qu'elle
+apporte (`describeAutoPoints`) : rien n'est écrit dans le document, le markdown est inchangé. Les
+points viennent de `storage.referencePoints.pointsByReference` (prop `referencePoints` de
+`RichTextEditor`, dernier calcul du serveur) et leurs intitulés de `storage.referencePoints.catalog`
+(le `pointCatalog`) ; `refreshReferencePoints(editor)` redessine après un changement. Sans calcul
+ou sans catalogue (tout éditeur hors du cahier) : rien. Deux pastilles au plus
+(`AUTO_POINTS_SHOWN`), puis « +N » (survol, ou un appui au toucher, déplie) ; liste vide :
+« aucun point ». Styles : `.reference-points`, `.curriculum-point--auto` dans `src/app.css`.
+
+Tests : `src/lib/extensions/__tests__/reference-points-extension.svelte.test.ts` ; à l'écran,
+`e2e/verifs/cahier-pastilles-auto.spec.ts`.
 
 ### Coller du markdown (`markdown-paste-extension.ts`, `markdown-detection.ts`)
 
@@ -69,7 +124,9 @@ Extension TipTap `MarkdownPaste`, branchée par `editor-config.ts`. Au collage :
    forme d'un traitement de texte ou d'une page web ; une simple enveloppe (`<pre>`, couleurs et
    police d'un éditeur de code, classes seules) laisse lire le texte comme du markdown ;
 3. `normalizeMarkdownIndentation` retire l'indentation commune ;
-4. `markdownToTipTap` (ubumark) convertit, puis `editor.commands.insertContent`.
+4. `markdownToTipTap` (ubumark) convertit, puis `editor.commands.insertContent` ; les encadrés
+   d'activité (`> [!cours]`…) ne sont lus que si l'éditeur les active
+   (`editor.storage.activityCallout.enabled`, le texte de la séance du cahier).
 
 Si le texte n'est pas jugé markdown, ou si la conversion est vide, le collage natif de TipTap
 s'applique.
@@ -78,9 +135,9 @@ s'applique.
 
 Fenêtre qui montre les images déjà téléversées (`GalleryImageInfo[]`) et propose d'en choisir
 une ou d'en téléverser une nouvelle. Montée par `RichTextEditor` seulement si l'appelant fournit
-`imageUpload` (`ImageUploadConfig` : `uploadFn`, `listExistingImages` facultatif). Fournisseurs :
-`src/lib/components/exercises/ExerciseRichTextEditor.svelte` et
-`src/lib/components/markdown/MarkdownEditor.svelte`.
+`imageUpload` (`ImageUploadConfig` : `uploadFn`, `listExistingImages` facultatif). Fournisseur :
+`src/lib/components/exercises/ExerciseRichTextEditor.svelte` (`MarkdownEditor.svelte` a sa propre
+prop `imageUpload`, mais ne monte pas cette fenêtre).
 
 ### Mode markdown brut : `CodeEditor.svelte` (`language="markdown"`)
 
@@ -91,23 +148,23 @@ sert à `/dev/latex-vers-ubumark` ([utilitaires-et-demos.md](utilitaires-et-demo
 
 ### Afficher un contenu écrit par un autre : `RestrictedRichText.svelte`
 
-Pour un texte écrit par un **élève** et lu par d'autres (messagerie, signalements de fiches,
-sorties de notebook). `RichTextDisplay` monte l'éditeur complet en lecture seule : vidéo et
+Pour un texte écrit par un **élève** et lu par d'autres (messagerie, signalements de fiches). `RichTextDisplay` monte l'éditeur complet en lecture seule : vidéo et
 image externes, `\htmlStyle`, couleur de texte y passaient (audit du 2026-10-03).
 `RestrictedRichText` convertit le JSON TipTap en markdown (`tipTapToMarkdown`) et le rend par
 `MarkdownRenderer` en mode `restricted`. Un ancien contenu HTML est réduit à son **texte**, lu
 dans un document inerte (`DOMParser`). Un JSON malformé s'affiche `[contenu illisible]` au lieu
-de planter. 8 appelants (messages, signalements de fiches, notebook).
+de planter. 8 appelants (messagerie, signalements de fiches, page `/demo/editeur`). Le chat n'y passe pas :
+`ChatMessageList.svelte` appelle `MarkdownRenderer` en mode `restricted` après `tipTapToMarkdown`.
 
 ### Nettoyer du HTML : `sanitize.ts`, `sanitize-url.ts`, `sanitize-configs.ts`, `html-escape.ts`
 
-| Fonction                          | Ce qu'elle fait                                                                 | Appelants                                                                                                          |
-| --------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `sanitizeHtml`                    | DOMPurify (`isomorphic-dompurify`), liste blanche de balises et d'attributs     | notebook, aperçu de variante                                                                                       |
-| `sanitizePlainText`               | retire toute balise, garde le texte                                             | `ReportErrorDialog.svelte`                                                                                         |
-| `sanitizeUrl` (`sanitize-url.ts`) | lien inchangé si schéma `http`, `https`, `mailto` ou relatif ; sinon `'#'`      | rendu markdown : `InlineRenderer`, `ParagraphNode`, `HeadingNode`, `HintReference`, `ImageDisplay`, `VideoDisplay` |
-| `NOTIFICATION_SANITIZE_CONFIG`    | 13 balises, aucun attribut : config partagée serveur / client des notifications | `server/sanitization.ts`, `utils/sanitize-notification.ts`                                                         |
-| `escapeHtml` (`html-escape.ts`)   | échappe `< > & " '` ; `null`/`undefined` → `''`                                 | `server/notifications.ts`, `auto-notifications.ts`, marché, rendu markdown, courriel de consentement, géométrie    |
+| Fonction                          | Ce qu'elle fait                                                                 | Appelants                                                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sanitizeHtml`                    | DOMPurify (`isomorphic-dompurify`), liste blanche de balises et d'attributs     | `CellOutputs.svelte` (sorties HTML du notebook)                                                                                                |
+| `sanitizePlainText`               | retire toute balise, garde le texte                                             | `ReportErrorDialog.svelte`                                                                                                                     |
+| `sanitizeUrl` (`sanitize-url.ts`) | lien inchangé si schéma `http`, `https`, `mailto` ou relatif ; sinon `'#'`      | rendu markdown : `InlineRenderer`, `ParagraphNode`, `HeadingNode`, `HintReference`, `ImageDisplay`, `VideoDisplay`, `utils/errorMonitoring.ts` |
+| `NOTIFICATION_SANITIZE_CONFIG`    | 13 balises, aucun attribut : config partagée serveur / client des notifications | `server/sanitization.ts`, `utils/sanitize-notification.ts`                                                                                     |
+| `escapeHtml` (`html-escape.ts`)   | échappe `< > & " '` ; `null`/`undefined` → `''`                                 | `server/notifications.ts`, `auto-notifications.ts`, marché, rendu markdown, courriel de consentement, géométrie                                |
 
 `sanitizeUrl` décide sur la forme que lira le **navigateur** : espaces et caractères de contrôle
 de tête retirés, tabulations et retours à la ligne supprimés partout (`java\nscript:` devient
@@ -134,7 +191,7 @@ statiques de `MarkdownRenderer.svelte` et échoue si l'un mène à `isomorphic-d
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
 
-### Points non vérifiés
+### Historique utile
 
 - **`transformMathHtml`, `sanitizeHtmlWithMath`, `linkifyResourceReferences` — retirés le
   2026-11-08** : le HTML du cahier de texte (TipTap → `<math-field read-only>`, références en
@@ -160,12 +217,12 @@ est {{score}}.</p>` → `<p> .</p>` ; `$\sqrt{\frac{1}{2}}$ fin` → `$ fin` (ap
     du carnet) n'en produit (grep), et la prod n'en contenait pas au
     2026-11-08 (0 carnet sur 2, 0 modèle de message). Garde : `describeSansMathLive`
     (`sanitize-attack-vectors.ts`).
-  - `\href` de MathLive (0.111.1, mesuré dans son code) : au rendu, une adresse autre que `http:`
+  - `\href` de MathLive (0.111.4, mesuré dans son code le 2026-12-08) : au rendu, une adresse autre que `http:`
     ou `https:` lève une erreur (`javascript:` ne passe pas) ; au clic dans un `math-field`,
     `openUrl` n'ouvre que `http:`, `https:`, `file:`. Reste un lien externe : seuls des auteurs
     de confiance (prof, admin) écrivent des formules rendues en mode normal. Tout contenu d'élève
     lu par un autre passe par une liste blanche ou le rendu restreint, qui refuse `\href` et les
-    commandes à attributs : chat (`RestrictedRichText`), signalements d'erreur (description),
+    commandes à attributs : chat (`MarkdownRenderer` restreint), signalements d'erreur (description),
     carnet d'élève lu par un autre (`isForeignStudentNotebook`), réponses d'élèves
     (`student-answer-safety.ts`), Atelier (`safe-latex.ts`).
 - **Énigmes : HTML enregistré, lu comme du markdown — corrigé le 2026-11-08** (vu le

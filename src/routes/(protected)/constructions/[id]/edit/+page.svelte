@@ -8,6 +8,9 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { goto } from '$app/navigation';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
+	import LibraryFields from '#lib/constructions-library/LibraryFields.svelte';
+	import { libraryFieldsToBody } from '#lib/constructions-library/library.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -25,6 +28,9 @@
 	let title = $state(initialData.construction.title);
 	let description = $state(initialData.construction.description ?? '');
 	let isPublic = $state(initialData.construction.is_public ?? false);
+	let grade = $state(initialData.construction.grade ?? '');
+	let groupLabel = $state(initialData.construction.group_label ?? '');
+	let rank = $state<number | null | undefined>(initialData.construction.rank);
 	let isSaving = $state(false);
 	let script = $state(initialData.construction.dsl_script ?? '');
 
@@ -41,7 +47,8 @@
 			const body: Record<string, unknown> = {
 				title: title.trim(),
 				description: description.trim() || undefined,
-				is_public: isPublic
+				is_public: isPublic,
+				...libraryFieldsToBody({ grade, groupLabel, rank })
 			};
 
 			if (isDsl) {
@@ -90,9 +97,10 @@
 		</div>
 	</div>
 
-	<div class="mb-4 flex items-center gap-2">
-		<input type="checkbox" id="public" bind:checked={isPublic} class="rounded" />
-		<Label for="public">Rendre publique</Label>
+	<LibraryFields bind:grade bind:groupLabel bind:rank />
+
+	<div class="mb-4">
+		<MyCheckbox bind:checked={isPublic} label="Rendre publique" />
 	</div>
 
 	<!-- Script editor (DSL only) -->

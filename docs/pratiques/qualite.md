@@ -1,3 +1,7 @@
+---
+verifie: 2026-12-08
+---
+
 # Quality Standards
 
 Référence synthétique pour Claude : **linting/checks**, **validation Zod**, **tests**. Détail : [docs/pratiques/tests.md](tests.md) · règles condensées dans [CLAUDE.md](../../CLAUDE.md).
@@ -17,7 +21,7 @@ Référence synthétique pour Claude : **linting/checks**, **validation Zod**, *
 
 - Le hook pre-commit est **léger** → `--no-verify` **n'est plus nécessaire**.
 - eslint complet en local : `pnpm lint` en arrière-plan (530 s) ; en ciblé : `npx eslint <fichiers>`.
-- `pnpm format "src/**/*.{ts,svelte}"` = `prettier --write`.
+- `pnpm format <ses fichiers>` = `prettier --write` (jamais de glob ni `format:all` : il reformaterait le travail des autres sessions).
 
 ---
 
@@ -27,7 +31,7 @@ Référence synthétique pour Claude : **linting/checks**, **validation Zod**, *
 
 **Application automatique** : la règle eslint custom **`custom/require-zod-validation`** est en **`error`** sur `src/routes/api/**/*.ts` (`eslint.config.js`). Une route API sans validation **casse la CI** (et `eslint-rules/require-zod-validation.js` a ses propres tests : `pnpm test:lint-rules`).
 
-**Lib** : `src/lib/server/validation/` — ~77 fichiers **par domaine** (`worksheets.ts`, `classes.ts`, `auth.ts`, …) + `common.ts` (schémas partagés : `uuidSchema`, `paginationSchema`, `roleSchema`…) + `response-utils.ts` + `__tests__/`. **Messages d'erreur en français.**
+**Lib** : `src/lib/server/validation/` — ~80 fichiers **par domaine** (`worksheets.ts`, `classes.ts`, `auth.ts`, …) + `common.ts` (schémas partagés : `uuidSchema`, `paginationSchema`, `roleSchema`…) + `response-utils.ts` + `__tests__/`. **Messages d'erreur en français.**
 
 **Pattern canonique** (`safeParse` → `error(400)`, jamais `.parse()` qui throw brut) :
 
@@ -67,10 +71,10 @@ Rappel non négociable : RLS / `SECURITY DEFINER` / triggers / policies → test
 ## État qualité (repères)
 
 - `pnpm check` (CI, scope `tsconfig.check.json`) : **0 erreur** exigée.
-- Svelte : 0 erreur ; 56 `svelte-ignore a11y_*` dans `src/` au 2026-10-10 (dette connue → [docs/pratiques/warning-svelte.md](warning-svelte.md)).
+- Svelte : 0 erreur ; 72 `svelte-ignore a11y_*` dans `src/` au 2026-12-08 (dette connue → [docs/pratiques/warning-svelte.md](warning-svelte.md)).
 
 ---
 
-> Voir aussi : [best-practices.md](svelte-typescript.md) · [database.md](base-de-donnees.md) · [git-workflow.md](git-workflow.md).
+> Voir aussi : [svelte-typescript.md](svelte-typescript.md) · [base-de-donnees.md](base-de-donnees.md) · [git-workflow.md](git-workflow.md).
 
-Vérifié contre le code le 2026-10-10.
+Revérifiée en entier le 2026-12-08 (`verifie:`).

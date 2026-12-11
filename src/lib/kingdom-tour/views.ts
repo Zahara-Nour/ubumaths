@@ -18,7 +18,15 @@ import { PLACES, type PlaceId, type TourLink } from './tour';
 
 /** L'icône d'un élément, choisie par la page (lucide) */
 export type ViewIcon =
-	PlaceId | 'cabinet' | 'tutor' | 'review' | 'rewards' | 'steps' | 'words' | 'printable';
+	| PlaceId
+	| 'cabinet'
+	| 'tutor'
+	| 'review'
+	| 'rewards'
+	| 'steps'
+	| 'words'
+	| 'printable'
+	| 'averages';
 
 export interface ViewItem {
 	icon: ViewIcon;
@@ -88,7 +96,18 @@ export const STUDENT_VIEW: AudienceView = {
 		{
 			id: 'sans-compte',
 			title: 'Sans compte, tout de suite',
-			items: [place('automaths'), place('atelier'), place('cabinet-noir'), place('games')],
+			items: [
+				place('automaths'),
+				place('atelier'),
+				place('cabinet-noir'),
+				place('games'),
+				{
+					icon: 'averages',
+					title: 'Simulateur de moyennes',
+					text: 'Sur 20, au total des points, avec coefficients : vois ce que changerait ta prochaine note.',
+					href: '/moyennes'
+				}
+			],
 			links: [DEMO]
 		},
 		{

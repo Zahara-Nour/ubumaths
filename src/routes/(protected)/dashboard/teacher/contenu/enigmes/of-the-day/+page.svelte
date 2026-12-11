@@ -25,7 +25,7 @@
 	import { Sparkles, Calendar, History, Trash2, Plus } from '@lucide/svelte';
 	import { format } from 'date-fns';
 	import { fr } from 'date-fns/locale';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 
 	let { data }: { data: PageData } = $props();
 

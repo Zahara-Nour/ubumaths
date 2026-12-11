@@ -1,3 +1,10 @@
+---
+couvre:
+  - scripts/check-incremental.sh
+  - scripts/gros-process.sh
+verifie: 2026-12-08
+---
+
 # Étape 5 — lever les contraintes « 8 Go » sur le Mac mini, progression
 
 > Ouvert le 2026-09-29. Le poste de dev est passé d'un laptop M1 **8 Go** à un
@@ -5,6 +12,10 @@
 > Toutes les règles « OOM » de `CLAUDE.md` ont été calibrées sur 8 Go.
 > **À exécuter SUR LE MAC MINI** : c'est sa mémoire qu'on mesure, et c'est son
 > `~/.claude` qui porte la mémoire à jour.
+>
+> Revérifiée en entier le 2026-12-08 (`verifie:`). **Protocole joué le 2026-09-29, décisions appliquées**
+> (voir le Journal) : les commandes et règles ci-dessous sont celles de l'époque, gardées comme méthode
+> pour remesurer ; le Journal en bas porte les chiffres.
 
 ## Principe
 
@@ -16,10 +27,12 @@
 
 ## Phase 1 — mesures
 
+> Commandes telles que jouées : `ALLOW_DB=1` et la garde 2 de `check-incremental.sh` n'existent plus (retirées le 2026-09-29, décision 7), et `pnpm dev` n'est plus lancé dans le dépôt principal (port 5176+ en worktree).
+
 ### Décor, à noter une fois
 
 - `sysctl -n hw.memsize` (octets), puce (`sysctl -n machdep.cpu.brand_string`),
-  `node -v`, `pnpm -v` (doit être 10.23.0 dans le projet).
+  `node -v`, `pnpm -v` (10.23.0 le 2026-09-29 ; le projet est maintenant à pnpm 12.6.0).
 - Mémoire allouée à OrbStack (réglages OrbStack, ou `orb config show`).
 
 ### Pour CHAQUE mesure, relever
@@ -82,7 +95,7 @@ avant/après · verdict. Puis, **pour chaque règle ci-dessous**, une
 recommandation (garder / assouplir / retirer) avec la mesure qui la fonde.
 **Attendre sa décision.**
 
-Règles à passer en revue (dépôt) :
+Règles à passer en revue (dépôt), liste de l'époque : `check:safe`, la garde 2 et le plafond `8192` de `build` n'existent plus ; `check` et `check:watch` gardent `--max-old-space-size=8192`, `check-incremental.sh` plafonne à 4096 Mio :
 
 - `CLAUDE.md` § « Contrainte mémoire (OOM) » : liste des commandes interdites,
   `lint:fast` comme substitut, « eslint complet CI-only », « ~10 min après une
@@ -103,7 +116,7 @@ Ce qui **ne dépend pas** de la RAM et reste, quoi qu'on mesure :
 
 - les verrous `typecheck` et `supabase` (une ressource partagée, pas la
   mémoire) ;
-- les ports (5175 Claude, 5173 David) ;
+- les ports (5173 David ; Claude hors de 5173, depuis 5176 en worktree) ;
 - le typecheck hors hook (décision du 2026-09-08) ;
 - les tâches tuées par le harness de Claude Code malgré de la mémoire libre
   (limite de l'outil, pas de la machine).
@@ -116,7 +129,7 @@ Mémoire de Claude **du Mac mini** à revoir (section « Machine 8 Go » de
 ## Phase 3 — appliquer les décisions de David
 
 - Doc pure (`CLAUDE.md`, `docs/**`) → **commit direct sur `main`** (test
-  mécanique `git diff --cached --name-only | grep -v -E '^docs/|\.md$'`).
+  mécanique de CLAUDE.md § Git Workflow).
 - Scripts, `package.json`, configs → **branche + PR + CI verte + merge**.
 - Chaque règle modifiée garde son **origine chiffrée** : « mesuré le <date>
   sur Mac mini <puce> 24 Go : <commande> = <durée>, pic <n> Go, swap +0 ».
@@ -164,3 +177,5 @@ Mémoire de Claude **du Mac mini** à revoir (section « Machine 8 Go » de
   `format` aux agents précisé dans `CLAUDE.md` : un reformatage de l'arbre
   entier noie le vrai changement ; le pre-commit formate déjà les fichiers
   modifiés.
+
+_Vérifié le 2026-12-08 : fichiers et scripts cités existent, ou sont signalés retirés ; chiffres du Journal non remesurés ; PR #509 et #511 et mémoire du Mac mini non vérifiables ici._

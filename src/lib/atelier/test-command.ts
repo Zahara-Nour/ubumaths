@@ -1,7 +1,7 @@
 /**
  * Atelier — `.test`, un test d'hypothèse écrit par son hypothèse alternative H₁
  *
- * Chantier lois-post-bac, PR L2b (phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * Chantier lois-post-bac, PR L2b (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 1). L'élève écrit H₁ avec son signe (Q-L2-1) : `≠` bilatéral, `>` ou `<`
  * unilatéral ; H₀ s'en déduit, toujours avec « = ». Les données suivent après
  * un `;`, le seuil est facultatif et peut être écrit n'importe où (`au seuil 5 %`).
@@ -52,6 +52,7 @@ import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
 import { scientificNumberText, smallProbabilityText } from '#lib/statistics/probability-text.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
 import type { ChiSquaredTableScene, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import type { MosaicScene } from '#lib/ubumark/utils/mosaic-scene.ts';
 import { buildExactBinomialTestScene, buildTestScene } from '#lib/ubumark/utils/test-scene.ts';
 
 // =============================================================================
@@ -62,13 +63,13 @@ export type TestCommandResult =
 	| { readonly ok: true; readonly text: string; readonly chart?: StatChartScene }
 	| { readonly ok: false; readonly message: string };
 
-type Refusal = { readonly ok: false; readonly message: string };
+export type Refusal = { readonly ok: false; readonly message: string };
 
 /** Ce que teste H₁ : un paramètre, ou la comparaison de deux */
 type Parameter = 'p' | 'μ' | 'p1' | 'μ1';
 
 /** Un nombre lu dans la ligne, avec son écriture pour la réponse (`1/6`, `0,5`) */
-interface ReadNumber {
+export interface ReadNumber {
 	readonly value: number;
 	readonly written: string;
 }
@@ -102,6 +103,8 @@ interface WrittenTest {
 	};
 	/** Un khi-deux (L2e) : son tableau observé / attendu / contributions, sous le dessin */
 	readonly chiTable?: ChiSquaredTableScene;
+	/** Un khi-deux d'indépendance (L2f) : la mosaïque, sous le dessin */
+	readonly mosaic?: MosaicScene;
 }
 
 // =============================================================================
@@ -142,7 +145,7 @@ const MAX_SHOWN_DIFFERENCES = 20;
 
 const ONE_LEVEL = 'Écris un seul seuil, par exemple au seuil 5 %.';
 
-const TOO_LARGE =
+export const TOO_LARGE =
 	'Ces données sont hors de portée du calcul : des nombres plus raisonnables, s’il te plaît (au plus 10¹² en valeur, 10⁹ tirages).';
 
 /** Au-delà, une donnée n'est pas celle d'un élève et les flottants n'écrivent plus juste (revue) */
@@ -199,7 +202,7 @@ const PARAMETERS: Readonly<Record<string, Parameter | 'p2' | 'μ2'>> = {
 // =============================================================================
 
 /** Accents retirés, en minuscules : `adéquation` → `adequation` */
-function plainLower(text: string): string {
+export function plainLower(text: string): string {
 	return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
@@ -210,7 +213,7 @@ function parameterOf(text: string): Parameter | 'p2' | 'μ2' | undefined {
 }
 
 /** `0,5`, `−3,2`, `1/6`, `12` ; null si ce n'est pas un nombre */
-function readNumber(text: string): ReadNumber | null {
+export function readNumber(text: string): ReadNumber | null {
 	const clean = text.trim().replace(/−/g, '-').replace(/\s+/g, '');
 	const fraction = /^(-?\d+)\/(\d+)$/.exec(clean);
 	if (fraction !== null) {
@@ -224,12 +227,12 @@ function readNumber(text: string): ReadNumber | null {
 }
 
 /** Un nombre lu au-delà de `MAX_MAGNITUDE` : refusé avant tout calcul */
-function tooLarge(value: number): boolean {
+export function tooLarge(value: number): boolean {
 	return Math.abs(value) > MAX_MAGNITUDE;
 }
 
 /** Un nombre écrit à la française, vrai signe moins */
-function written(value: number): string {
+export function written(value: number): string {
 	return formatStatNumber(value, 'fr');
 }
 
@@ -275,7 +278,7 @@ function readHypothesis(text: string): Hypothesis | Refusal {
 }
 
 /** `58 sur 100`, `1 200 sur 6 000` */
-function readCount(text: string): { successes: number; trials: number } | null {
+export function readCount(text: string): { successes: number; trials: number } | null {
 	const match = /^([\d\s]+?)\s*sur\s*([\d\s]+)$/.exec(text.trim());
 	if (match === null) return null;
 	const successes = Number(match[1].replace(/\s/g, ''));
@@ -286,7 +289,7 @@ function readCount(text: string): { successes: number; trials: number } | null {
 }
 
 /** `58 sur 40`, `0 sur 0` : le refus, ou null si les nombres vont */
-function countProblem(count: { successes: number; trials: number }): string | null {
+export function countProblem(count: { successes: number; trials: number }): string | null {
 	if (count.trials < 1) return 'Il faut au moins un tirage : par exemple 58 sur 100.';
 	if (count.trials > MAX_TRIALS) return TOO_LARGE;
 	if (count.successes > count.trials) {
@@ -303,7 +306,7 @@ function countProblem(count: { successes: number; trials: number }): string | nu
  * Une grandeur intermédiaire, à 3 chiffres significatifs et au moins 2
  * décimales : `= 0,05`, `≈ 0,0494`, `≈ 12,43`
  */
-function quantity(value: number): string {
+export function quantity(value: number): string {
 	if (value === 0) return '= 0';
 	// Minuscule (s = 10⁻²² écrit dans un résumé, revue) : en écriture scientifique, jamais « = 0 »
 	if (Math.abs(value) < 1e-6) {
@@ -317,7 +320,7 @@ function quantity(value: number): string {
 }
 
 /** Une valeur critique à 3 décimales : `1,645`, `1,96`, `−2,045` */
-function critical(value: number): string {
+export function critical(value: number): string {
 	return written(roundNumber(value, 3));
 }
 
@@ -358,7 +361,7 @@ function frequencyText(p: number): string {
 }
 
 /** `n = 100 ⩾ 30`, `n × p₀ = 2 < 5`, `n₁ × f ≈ 49,05 ⩾ 5` */
-function conditionText(condition: TestCondition): string {
+export function conditionText(condition: TestCondition): string {
 	return `${condition.label} ${formatApproxValue(condition.value, 'fr')} ${condition.met ? '⩾' : '<'} ${condition.minimum}`;
 }
 
@@ -482,7 +485,8 @@ function answerOf(
 		lawName: lawName(result.law),
 		variable: letter.variable,
 		openLine: openLine(result.law, result.alternative, large ? null : shown.slice(2)),
-		...(test.chiTable !== undefined && { chiTable: test.chiTable })
+		...(test.chiTable !== undefined && { chiTable: test.chiTable }),
+		...(test.mosaic !== undefined && { mosaic: test.mosaic })
 	});
 	return { text, chart };
 }
@@ -496,7 +500,7 @@ function statisticText(statistic: number): string {
 }
 
 /** `5 %`, `1 %`, `0,5 %` */
-function percentText(alpha: number): string {
+export function percentText(alpha: number): string {
 	return `${written(roundNumber(alpha * 100, 6))} %`;
 }
 
@@ -626,7 +630,7 @@ function twoProportions(hypothesis: Hypothesis, data: readonly string[]): Writte
 }
 
 /** Une moyenne lue : d'une liste (s calculé) ou d'un résumé (s ou σ écrits) */
-interface MeanData {
+export interface MeanData {
 	/** Le nom de la liste, null pour un résumé */
 	readonly listName: string | null;
 	readonly summary: SampleSummary;
@@ -636,7 +640,11 @@ interface MeanData {
 }
 
 /** La liste numérique de ce nom, ou le refus qui dit pourquoi elle ne va pas */
-function numericList(atelier: CalcHolder, name: string): ListObject | Refusal {
+export function numericList(
+	atelier: CalcHolder,
+	name: string,
+	purpose = 'un test de moyenne demande'
+): ListObject | Refusal {
 	const object = atelier.get(name);
 	if (object === undefined || !isList(object)) {
 		return { ok: false, message: `« ${name} » n’est pas une liste de l’atelier.` };
@@ -644,7 +652,7 @@ function numericList(atelier: CalcHolder, name: string): ListObject | Refusal {
 	if (isQualitative(object)) {
 		return {
 			ok: false,
-			message: `${object.name} est une liste qualitative : un test de moyenne demande des nombres. Deux listes de mots se croisent : .croiser L M.`
+			message: `${object.name} est une liste qualitative : ${purpose} des nombres. Deux listes de mots se croisent : .croiser L M.`
 		};
 	}
 	if (object.status !== 'ok') {
@@ -660,8 +668,27 @@ function numericList(atelier: CalcHolder, name: string): ListObject | Refusal {
 	return object;
 }
 
-/** Les données d'un test de moyenne : une liste, ou un résumé ; σ ou s */
-function meanData(atelier: CalcHolder, data: readonly string[]): MeanData | Refusal {
+/** Ce que disent les refus de `meanData`, propres à la commande (`.test`, `.confiance`) */
+export interface MeanWording {
+	readonly usage: string;
+	/** Une liste écrite avec s : la commande à écrire à la place */
+	readonly listAlone: (name: string) => string;
+	/** « un test de moyenne demande », pour une liste qualitative */
+	readonly purpose: string;
+}
+
+const TEST_WORDING: MeanWording = {
+	usage: MEAN_USAGE,
+	listAlone: (name) => `.test μ ≠ 12 ; ${name}`,
+	purpose: 'un test de moyenne demande'
+};
+
+/** Les données d'une moyenne : une liste, ou un résumé ; σ ou s */
+export function meanData(
+	atelier: CalcHolder,
+	data: readonly string[],
+	wording: MeanWording = TEST_WORDING
+): MeanData | Refusal {
 	let listName: string | null = null;
 	let mean: number | null = null;
 	let count: number | null = null;
@@ -673,7 +700,7 @@ function meanData(atelier: CalcHolder, data: readonly string[]): MeanData | Refu
 		if (keyed !== null) {
 			const key = keyed[1].toLowerCase();
 			const number = readNumber(keyed[2]);
-			if (number === null) return { ok: false, message: MEAN_USAGE };
+			if (number === null) return { ok: false, message: wording.usage };
 			if (tooLarge(number.value)) return { ok: false, message: TOO_LARGE };
 			const name = key === 'sigma' ? 'σ' : key;
 			if (seen.has(name)) return { ok: false, message: `${name} est écrit deux fois.` };
@@ -684,24 +711,24 @@ function meanData(atelier: CalcHolder, data: readonly string[]): MeanData | Refu
 			else sigma = number;
 			continue;
 		}
-		if (listName !== null || /\s/.test(part)) return { ok: false, message: MEAN_USAGE };
+		if (listName !== null || /\s/.test(part)) return { ok: false, message: wording.usage };
 		listName = part;
 	}
 	if (s !== null && sigma !== null) return { ok: false, message: S_OR_SIGMA };
 
 	if (listName !== null) {
-		if (mean !== null || count !== null) return { ok: false, message: MEAN_USAGE };
-		const list = numericList(atelier, listName);
+		if (mean !== null || count !== null) return { ok: false, message: wording.usage };
+		const list = numericList(atelier, listName, wording.purpose);
 		if ('ok' in list) return list;
 		if (s !== null) {
 			return {
 				ok: false,
-				message: `${list.name} donne déjà s : écris la liste seule (.test μ ≠ 12 ; ${list.name}) ou un résumé (moyenne ; s ; n).`
+				message: `${list.name} donne déjà s : écris la liste seule (${wording.listAlone(list.name)}) ou un résumé (moyenne ; s ; n).`
 			};
 		}
 		return { listName: list.name, summary: sampleSummary(list.values), sigma, s: null };
 	}
-	if (mean === null || count === null) return { ok: false, message: MEAN_USAGE };
+	if (mean === null || count === null) return { ok: false, message: wording.usage };
 	if (!(Number.isInteger(count) && count >= 1)) {
 		return { ok: false, message: `n = ${written(count)} : l’effectif est un entier ⩾ 1.` };
 	}
@@ -709,12 +736,12 @@ function meanData(atelier: CalcHolder, data: readonly string[]): MeanData | Refu
 }
 
 /** « 8 valeurs », « 1 valeur » */
-function valuesText(count: number, noun = 'valeur'): string {
+export function valuesText(count: number, noun = 'valeur'): string {
 	return `${written(count)} ${noun}${count === 1 ? '' : 's'}`;
 }
 
 /** Les conditions d'un test de moyenne : la normalité rappelée sous n = 30 */
-function meanConditions(count: number, counted: string, normality: string): string {
+export function meanConditions(count: number, counted: string, normality: string): string {
 	return count >= MIN_TRIALS
 		? `Conditions : ${counted}.`
 		: `Conditions : ${counted} ; ${normality}`;
@@ -1022,7 +1049,8 @@ function runChiSquared(
 			result: read.result,
 			extra: [],
 			exactPValue: null,
-			chiTable: read.table
+			chiTable: read.table,
+			...(read.mosaic && { mosaic: read.mosaic })
 		};
 		return { ok: true, ...answerOf(test, alpha) };
 	} catch (thrown) {

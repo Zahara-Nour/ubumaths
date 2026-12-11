@@ -21,7 +21,7 @@
 	@module components/cours/teacher/PublicationToggle
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Eye, EyeOff } from '@lucide/svelte';

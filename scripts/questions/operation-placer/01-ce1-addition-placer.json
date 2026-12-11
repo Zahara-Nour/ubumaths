@@ -1,0 +1,204 @@
+{
+	"id": "8b254533-63da-46d7-82d3-c7edd48b0461",
+	"title": "Place les nombres et calcule une addition",
+	"description": "Addition posée où l’élève place lui-même les nombres : 345 + 27 ; 408 + 6 ; 125 + 46 + 8",
+	"grades": ["CE1"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{a}} + {{b}}\nplacer: oui\nretenues: oui\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["a + b <= 999"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la même colonne.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la colonne des unités.",
+					"On calcule colonne par colonne, en partant de la droite.",
+					"```operation\ncalcul: {{a}} + {{b}}\nretenues: oui\ncases: aucune\n```",
+					"$${{a}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a + b}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{a}} + {{b}}\nplacer: oui\nretenues: oui\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a + b <= 999"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la même colonne.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la colonne des unités.",
+					"On calcule colonne par colonne, en partant de la droite.",
+					"```operation\ncalcul: {{a}} + {{b}}\nretenues: oui\ncases: aucune\n```",
+					"$${{a}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a + b}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{a}} + {{b}} + {{c}}\nplacer: oui\nretenues: oui\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "11..99"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a + b + c <= 999"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la même colonne.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la colonne des unités.",
+					"On calcule colonne par colonne, en partant de la droite.",
+					"```operation\ncalcul: {{a}} + {{b}} + {{c}}\nretenues: oui\ncases: aucune\n```",
+					"$${{a}} + {{b}} + {{c}} = \\textcolor{{{color:primary.0}}}{{{eval:a + b + c}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "345 + 27 = 372, bien placés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["372"]
+		},
+		{
+			"description": "345 + 27 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["372@0;-1"]
+		},
+		{
+			"description": "345 + 27 : bien placés, résultat faux (373)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["373"]
+		},
+		{
+			"description": "408 + 6 = 414, bien placés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "408",
+				"b": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["414"]
+		},
+		{
+			"description": "408 + 6 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "408",
+				"b": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["414@0;-1"]
+		},
+		{
+			"description": "408 + 6 : bien placés, résultat faux (415)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "408",
+				"b": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["415"]
+		},
+		{
+			"description": "125 + 46 + 8 = 179, bien placés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "125",
+				"b": "46",
+				"c": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["179"]
+		},
+		{
+			"description": "125 + 46 + 8 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "125",
+				"b": "46",
+				"c": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["179@0;0;-1"]
+		},
+		{
+			"description": "125 + 46 + 8 : bien placés, résultat faux (180)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "125",
+				"b": "46",
+				"c": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["180"]
+		}
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : addition et soustraction > calcul posé",
+		"point": "CE1-022"
+	}
+}

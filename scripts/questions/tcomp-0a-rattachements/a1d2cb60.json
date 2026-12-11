@@ -1,0 +1,63 @@
+{
+	"id": "a1d2cb60-8303-45b8-acee-8d5710413c50",
+	"title": "Programmer l'algorithme de Briggs pour le logarithme en Python",
+	"description": "Écrire en Python l'algorithme de Briggs : n racines carrées, précision eps, liste des approximations de ln x",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "On peut réutiliser la variable `x` pour ranger chaque nouvelle racine carrée.",
+			"statement": "Pour $x > 0$, en prenant $n$ fois de suite la racine carrée de $x$, on obtient un nombre $y$ proche de $1$, et $\\ln x = 2^n \\ln y \\approx 2^n (y - 1)$ (algorithme de Briggs).\n\nÉcris la fonction `briggs(x, n)` qui prend $n$ fois la racine carrée de `x`, puis renvoie $2^n(y - 1)$. En Python, $2^n$ s'écrit `2**n`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: briggs\ndepart: |\n  from math import sqrt\n\n  def briggs(x, n):\n      for k in range(...):\n          ...\n      return ...\nsolution: |\n  from math import sqrt\n\n  def briggs(x, n):\n      for k in range(n):\n          x = sqrt(x)\n      return 2**n * (x - 1)\nessais: briggs(2, 1) ; briggs({{a}}, 5) ; briggs({{a}}, 15) ; briggs(0.5, 10)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle tourne $n$ fois (`range(n)`) et remplace à chaque tour `x` par sa racine carrée : `x = sqrt(x)`.",
+					"À la sortie de la boucle, `x` contient $y$ : on renvoie `2**n * (x - 1)`."
+				]
+			}
+		},
+		{
+			"hint": "Pour $x < 1$, $x - 1$ est négatif : il faut la valeur absolue.",
+			"statement": "Pour $x > 0$, en prenant $n$ fois de suite la racine carrée de $x$, on obtient un nombre $y$ proche de $1$, et $\\ln x = 2^n \\ln y \\approx 2^n (y - 1)$ (algorithme de Briggs).\n\nÉcris la fonction `briggs(x, eps)` qui prend des racines carrées successives de `x` tant que $|x - 1| \\geqslant$ `eps`, en comptant leur nombre $n$, puis renvoie $2^n(x - 1)$. En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: briggs\ndepart: |\n  from math import sqrt\n\n  def briggs(x, eps):\n      n = 0\n      while ...:\n          ...\n      return 2**n * (x - 1)\nsolution: |\n  from math import sqrt\n\n  def briggs(x, eps):\n      n = 0\n      while abs(x - 1) >= eps:\n          x = sqrt(x)\n          n = n + 1\n      return 2**n * (x - 1)\nessais: briggs(2, 0.1) ; briggs({{a}}, 0.001) ; briggs(0.5, 0.0001) ; briggs({{a}}, 0.0000001)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle tourne tant que `x` n'est pas assez proche de $1$ : `while abs(x - 1) >= eps`.",
+					"À chaque tour, on prend la racine carrée (`x = sqrt(x)`) et on en compte une de plus (`n = n + 1`), car le résultat dépend de $n$."
+				]
+			}
+		},
+		{
+			"hint": "Le facteur $2^k$ change à chaque tour : il dépend de `k`, pas de `n`.",
+			"statement": "Pour $x > 0$, en prenant $n$ fois de suite la racine carrée de $x$, on obtient un nombre $y$ proche de $1$, et $\\ln x = 2^n \\ln y \\approx 2^n (y - 1)$ (algorithme de Briggs).\n\nÉcris la fonction `approximations(x, n)` qui renvoie la liste des $n + 1$ valeurs $2^k(y_k - 1)$ pour $k$ allant de $0$ à $n$, où $y_k$ est le nombre obtenu après $k$ racines carrées de $x$ (ainsi $y_0 = x$). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: approximations\ndepart: |\n  from math import sqrt\n\n  def approximations(x, n):\n      L = [x - 1]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  from math import sqrt\n\n  def approximations(x, n):\n      L = [x - 1]\n      for k in range(1, n + 1):\n          x = sqrt(x)\n          L.append(2**k * (x - 1))\n      return L\nessais: approximations(2, 1) ; approximations({{a}}, 4) ; approximations(0.5, 8)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`k` va de $1$ à $n$ : `range(1, n + 1)` (la valeur pour $k = 0$ est déjà dans la liste).",
+					"À chaque tour : `x = sqrt(x)` donne $y_k$, puis on ajoute `2**k * (x - 1)` à la liste."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-244"]
+	}
+}

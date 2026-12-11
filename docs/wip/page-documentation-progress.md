@@ -2,13 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, découpage validé, PR 1 et vague 1 des lots lancées._
+_Mis à jour le 2026-12-08, après #3777 (PR 2, tri en prod : mergée, pas encore en prod)._
 
-- **État** : décisions prises (sections « Réponses de David » et « Décisions du 2026-12-08 (suite) ») ;
-  revérification par lots : [page-documentation-lots.md](page-documentation-lots.md) (suivi en bas).
-  · **Prochaine action** : PR 1 (lecture) dans le worktree ; vagues de lots suivantes
-  · **En attente de David** : rien · **Pièges** : PR 2 (tri) en prod seulement quand les lots de
-  `systeme/` sont finis · **Worktree / branche** : `ubumaths-wt-page-documentation` / `fix/page-documentation-lecture`.
+- **État** : PR 1 (#3770) et PR 2 (#3777) mergées, pas en prod. En prod au prochain `deploy:prod` :
+  seules la carte, `systeme/` et `pratiques/` revérifiées (`verifie:`) et `adr/` ; date sous le titre ;
+  `virtual:docs-index` (titres au build). Hors liste : `systeme/programmes/*`, `base-de-donnees-tables.md`.
+  · **Prochaine action** : PR 3 — navigation : recherche dans le texte côté serveur (titre + phrase
+  trouvée, Q3) ; au téléphone, texte d'abord + bouton « Sommaire » par-dessus (Q4). Worktree neuf.
+  · **En attente de David** : programmes (L21) : méthode, ou hors prod ? `base-de-donnees-tables`
+  affichée d'office ? `couvre:` pour les pratiques qui n'ont que `verifie:` ? Spec des Palotins (L09) ?
+  `db:neuf` ? D47 ? D49 (IP des élèves, services absents du registre) ? V264 (confidentialité : cookies
+  httpOnly, âge 11-18 ans) ? V265 (carnet assigné en lecture seule) ? L174 (tout prof lit tout
+  `audit_logs`) ? Retrait des worktrees `…-lots` à `…-lots4` (liste `ask`).
+  · **Pièges** : `stash@{0}` « lint-staged automatic backup » pas à moi, laissé tel quel.
 
 ## Demande de David (2026-12-08)
 
@@ -142,3 +148,20 @@ dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent t
 - **Q3** : recherche dans le texte, côté serveur, résultat = titre + phrase trouvée (PR 3).
 - **Q4** : au téléphone, texte d'abord, bouton « Sommaire » qui ouvre la liste par-dessus.
 - **Découpage** : validé, avec les lots EN PARALLÈLE de la PR 1 ; PR 2 en prod après les lots de `systeme/`.
+
+## PR 2 — tri en prod (2026-12-08, branche `feat/page-documentation-tri`)
+
+- Docs publiées = la carte, `systeme/`, `pratiques/` (avec `verifie:`) et `adr/` (toutes) :
+  `src/lib/server/doc-index.ts` (règle, sans dépendance) ; plugin Vite `scripts/docs-index/plugin.ts`
+  → `virtual:docs-index` (index chemin/titre/date + un `import()` `?raw` par doc publiée). Plus de
+  `import.meta.glob` : seules les docs publiées partent dans la fonction serveur ; titres lus au build.
+- Une doc non publiée répond 404 ; un lien vers elle (ou vers un dossier sans doc publiée) mène sur GitHub.
+- Date sous le titre : « Revérifiée contre le code le 8 décembre 2026 » (`DocArticle.svelte`).
+- Rubriques : `wip` et `archive` retirées de `CATEGORY_CONFIG`.
+- Corrigé en passant : le sélecteur de variante U+FE0F d'un pictogramme (🏗️) restait devant les titres.
+- Gardes « bouton signaler » / « comptes fictifs » (#3766) revues : toujours utiles (6 docs de
+  `pratiques/` et `systeme/` publiées parlent de ces outils) ; seul leur commentaire change.
+- Vérifié : build vert (155 docs embarquées, ni `wip/`, ni archives, ni `programmes/`), gardes
+  « signaler » / « comptes fictifs » vertes sur le build ; `pnpm voir` : doc datée sous son titre,
+  doc de `wip/` en 404, accueil sans erreur. Revue `code-reviewer` : tests qui dépendaient de docs
+  précises réécrits, date invalide (`2026-13-45`) non affichée.

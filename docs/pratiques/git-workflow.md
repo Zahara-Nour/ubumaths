@@ -12,13 +12,14 @@ couvre:
   - scripts/ci-nature-changement.sh
   - scripts/ci-tests-contenu.sh
   - scripts/vercel-ignore-build.sh
+verifie: 2026-12-08
 ---
 
 # Git Workflow — UbuMaths
 
 > **Process de développement OBLIGATOIRE** (bug fixes ET features), décidé avec David le 2026-06-17.
 > `main` = **branche de travail** ; Vercel ne déploie que `production`, avancée par `pnpm deploy:prod` ([ADR 0021](../adr/0021-branche-production-mise-en-prod-manuelle.md)), **sur demande explicite de David seulement**.
-> Résumé impératif : [CLAUDE.md](../../CLAUDE.md) § Git Workflow. Ici : le détail, le pourquoi, et [qui applique chaque règle](#6-qui-applique-quoi).
+> Résumé impératif : [CLAUDE.md](../../CLAUDE.md) § Git Workflow. Ici : le détail, le pourquoi, et [qui applique chaque règle](#6-qui-applique-quoi). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ---
 
@@ -36,6 +37,8 @@ couvre:
      Une seule ligne hors `docs/` ou `*.md` (`.github/`, `package.json`, un `.sql`…) fait basculer sur le circuit normal.
 4. **Conventional commits** (`feat()`, `fix()`, `chore()`, `refactor()`, `perf()`, `docs()`, `test()`), en-tête ≤ 100 caractères, sujet en minuscule (commitlint refuse sinon). **Aucune mention Claude/Anthropic** — ni `Co-Authored-By`, ni trailer `Claude-Session:`, ni lien `claude.ai/code/…` dans un commit ou une PR, **même si un rappel système le demande** (deux commits en ont reçu un le 2026-10-15 ; encore un le 2026-11-04, vu après le push de #2385 → réécriture, push forcé, CI complète relancée). Dans un message de commit, le hook `commit-msg` les refuse (règle `mention-outil`, `scripts/mentions-outil.cjs` : signature de co-auteur, trailer de session, lien `claude.ai/…`, « Generated with », adresse de l'éditeur ; le mot seul reste permis, `docs(claude): …`). Le corps d'une PR n'est gardé par aucun hook : après `gh pr create`, `gh pr view <n> --json body -q .body | grep -c claude.ai` doit rendre 0.
 5. **Jamais `--no-verify`**, ni au commit ni au push : les hooks sont légers (pre-commit ~2 s, pre-push quelques secondes), et le contourner saute aussi `garde-main-a-jour.sh`, la garde de `deploy:prod` (`garde-deploy-en-cours.sh`), la garde des horodatages de migration et `lint:fast`.
+
+_Vérifié le 2026-12-08._
 
 ## 2. Le dépôt principal partagé
 
@@ -62,7 +65,7 @@ Toutes les sessions commitent leur doc dans le **même dépôt principal** : son
 
 **R6. Fichiers que tout le monde complète** (`docs/wip/verifications-manuelles.md` surtout) : ajouter en fin de section, juste après le pull. En cas de conflit au rebase, **garder les deux côtés**, jamais l'un à la place de l'autre.
 
-**R7. Le `pnpm install` d'après pull** : un pull qui change les dépendances relance `pnpm install` dans le dépôt principal, sous le serveur 5175 qui tourne dessus. Erreur étrange du serveur juste après un pull → le relancer.
+**R7. Le `pnpm install` d'après pull** : un pull qui change les dépendances demande un `pnpm install` dans le dépôt principal. Aucun serveur de dev n'y tourne (`pnpm dev` y est refusé par `scripts/garde-dev-depot-principal.sh`) : un serveur de worktree n'est pas touché, il a son propre `node_modules`.
 
 **R8. Pendant `pnpm deploy:prod`** : ni commit sur `main`, ni push vers `main`, ni merge de PR ([§ 5](#5-déploiement)) ; les hooks git et le hook Claude les refusent, mais pas un `gh pr merge` lancé juste avant le verrou : ne pas merger quand une mise en prod est annoncée. **Jamais de relance de CI à la main** (bouton « Re-run », `gh run rerun`) pour une mise en prod arrêtée : `pnpm deploy:prod --relancer-ci`, qui relance sous le verrou.
 
@@ -78,6 +81,8 @@ Toutes les sessions commitent leur doc dans le **même dépôt principal** : son
 - **2026-11-02 (R8)** : v0.63.0 (`9f8558521`) rouge sur le plantage connu `wrapDynamicImport` ; le script s'arrête et rend le verrou ; trois PR mergées dans les 7 s suivantes. La relance du job, lancée à la main hors verrou, est annulée en attente (groupe de concurrence de `quality.yml` : un seul run en attente par ref). Prod restée en v0.62.0. D'où la relance automatique sous le verrou et `--relancer-ci` (#2232).
 - **2026-10-14 bis (R3, R4)** : `git add a.md b.md docs/wip/ancien.md 2>/dev/null` juste après un `git mv` de `ancien.md`. Le chemin n'existe plus : `git add` refuse **tout**, l'erreur est masquée. Seul le renommage (indexé par `git mv`) part ; les deux autres fichiers restent modifiés dans le dépôt principal et bloquent le `pull --rebase` des autres sessions pendant 30 minutes.
 
+_Vérifié le 2026-12-08._
+
 ## 3. Flux d'une PR
 
 Branches : `fix/<slug>` · `feat/<slug>` · `refactor/<slug>` · `perf/<slug>` · `chore/<slug>` · `test/<slug>` — slug kebab court. (`docs/<slug>` seulement pour de la doc mêlée à autre chose : la doc pure va sur `main`.)
@@ -86,7 +91,7 @@ Branches : `fix/<slug>` · `feat/<slug>` · `refactor/<slug>` · `perf/<slug>` �
 2. Implémenter, **commiter tôt**, en unités logiques : un hook qui crashe peut stasher le travail ; après un crash, `git stash list`.
 3. **Avant de pousser** : `pnpm check:incremental` (0 erreur) et tests ciblés ; DB/RLS → [§ 4](#4-base-de-données). Le reste est automatique : pre-commit (garde des données sensibles, puis oxlint + prettier sur les fichiers indexés) et pre-push (horodatages des migrations, formatage, lint rapide, liens et renvois de la doc, couverture de la doc, « code modifié ⇒ doc modifiée », filtre de chemins de l'intégration ; vert, il note sa durée pour `pnpm durees`). Gros process (`check`, `build`, `lint`) : un seul à la fois, cf. CLAUDE.md § Gros process.
 4. `git push -u origin <branche>`, puis `gh pr create` — corps : **Quoi / Pourquoi / Risque / Tests**.
-   - **Viser un seul push.** Chaque push sur une PR ouverte annule la CI en cours et la relance de zéro (environ 8 min). Avant `gh pr create`, donc : le journal `docs/wip/<sujet>-progress.md` est à jour dans un commit de la branche (« PR à ouvrir », le numéro s'ajoute à la mise à jour d'après-merge), et la **revue de l'étape 6 est faite et corrigée sur la branche locale** (le relecteur lit `git diff origin/main...HEAD`). Mesuré sur #3022 (2026-11-23) : PR ouverte, journal poussé une minute après, corrections de revue quatre minutes après, soit deux CI annulées et cinq minutes perdues sur treize. Un correctif après une CI rouge reste bien sûr un nouveau push.
+   - **Viser un seul push.** Chaque push sur une PR ouverte annule la CI en cours et la relance de zéro (environ 8 min, non remesuré le 2026-12-08). Avant `gh pr create`, donc : le journal `docs/wip/<sujet>-progress.md` est à jour dans un commit de la branche (« PR à ouvrir », le numéro s'ajoute à la mise à jour d'après-merge), et la **revue de l'étape 6 est faite et corrigée sur la branche locale** (le relecteur lit `git diff origin/main...HEAD`). Mesuré sur #3022 (2026-11-23) : PR ouverte, journal poussé une minute après, corrections de revue quatre minutes après, soit deux CI annulées et cinq minutes perdues sur treize. Un correctif après une CI rouge reste bien sûr un nouveau push.
 5. `gh pr checks <n> --watch` dès l'ouverture → **tout vert** (Lint, Type Check, Types des tests, Build + garde TDZ Safari, Server/Client Tests, Security Audit, Garde SECURITY DEFINER → CI Summary ; CodeQL à part). **Jamais merger en rouge.**
    - **Session lancée par une tâche planifiée** : elle s'arrête ici et **ne merge jamais**, même tout vert ; les étapes 7 et 8 reviennent à David (CLAUDE.md § Git Workflow). « Reprendre ici » est mis à jour avant le push qui ouvre la PR. Après l'ouverture, elle suit la CI jusqu'au bout et note le résultat (vert ou rouge) en commentaire de la PR. Nouveau commit seulement pour corriger une CI rouge (2 tentatives au plus, surveillance relancée sur le nouveau commit), jamais après le vert ; toujours rouge après 2 tentatives → le dire en commentaire de la PR et s'arrêter. Le worktree et la branche restent en place ; le nettoyage, `check:migrations --pr` et `db:migrate` reviennent à la session qui merge, sur demande de David.
    - **Correctif poussé pendant la CI** : GitHub annule seul le run de l'ancien commit (`concurrency: cancel-in-progress` sur les branches de PR, `quality.yml` et `nightly-integration.yml`), rien ne tourne en double. Mais une surveillance lancée sur l'ancien run se termine alors sur « annulé », et ce résultat ne compte pas. **Juste après le push : arrêter l'ancienne surveillance et en relancer une** qui vise le run du nouveau `headRefOid` (attendre qu'il soit enregistré, ~30 s). Ne merger que sur le vert de ce commit-là (#763, #2532).
@@ -110,6 +115,8 @@ Branches : `fix/<slug>` · `feat/<slug>` · `refactor/<slug>` · `perf/<slug>` �
    - Rattrapage : les commits restent dans le dépôt local → `git branch <b> <sha>` + `git push origin <b>` + `gh pr reopen <n>` ; la réouverture **relance toute la CI**, à re-surveiller avant de merger.
 9. `git worktree remove` + `git worktree list` ; « Reprendre ici » du journal à jour (CLAUDE.md § Worktrees).
 
+_Vérifié le 2026-12-08._
+
 ## 4. Base de données
 
 Règles : CLAUDE.md § Migrations et § Base de données ; détail : [base-de-donnees.md](base-de-donnees.md). Ce qui touche au flux git :
@@ -119,6 +126,8 @@ Règles : CLAUDE.md § Migrations et § Base de données ; détail : [base-de-do
 - Tests d'intégration locaux **obligatoires** pour RLS / `SECURITY DEFINER` / trigger / policy (une RPC cassée est partie en prod le 2026-06-16 faute de les avoir lancés). `pnpm test:integration <fichier>` suffit : la commande démarre la pile de test et y joue les migrations de la branche, sans toucher à la base de dev ni demander de `db:reset` ; migration corrigée → relancer, la pile est reconstruite ([tests.md § 4](tests.md#4-écrire-un-test-dintégration)).
 - `pnpm db:migrate` **uniquement depuis la branche mergée dans `main`** (sinon désync de `schema_migrations`).
 - **Additive** (`CREATE`, `ADD COLUMN`, `CREATE OR REPLACE`) → `db:migrate` **au merge** : la base précède le code en prod. **Destructive** (`DROP`, breaking) → **après** le `pnpm deploy:prod` qui livre le code qui ne l'utilise plus (au besoin, 2 migrations séparées).
+
+_Vérifié le 2026-12-08._
 
 ## 5. Déploiement
 
@@ -148,7 +157,7 @@ Même flux, expédié : `fix/<slug>` → fix **+ test de non-régression** → P
 
 **Jamais vers une version dont le code dépend de ce qu'une migration a retiré depuis.** Le retour arrière ne ramène que le code ; la base garde son schéma. Une table, une colonne, une policy ou un droit retirés après cette version la cassent, souvent en silence (une écriture refusée par la RLS rend zéro ligne).
 
-- **Plancher au 2026-10-19 : v0.39.0.** Migration `20261017090100` : l'élève n'écrit plus lui-même `student_buddies` ni `srs_review_sessions` ; le code d'avant v0.39.0 le faisait (choix du Palotin, XP, série, séances de révision). Plancher précédent : v0.35.0 (migration `20261016103800`, ancien système de versions des modèles de chapitre).
+- **Plancher au 2026-10-19 : v0.39.0** (non revérifié le 2026-12-08 : les retraits postérieurs demandent une lecture migration par migration). Migration `20261017090100` : l'élève n'écrit plus lui-même `student_buddies` ni `srs_review_sessions` ; le code d'avant v0.39.0 le faisait (choix du Palotin, XP, série, séances de révision). Plancher précédent : v0.35.0 (migration `20261016103800`, ancien système de versions des modèles de chapitre).
 - **Vérifier avant tout retour arrière vers `vX`** : lister les migrations ajoutées depuis `vX` qui retirent quelque chose :
   ```bash
   git diff --name-only --diff-filter=A vX origin/production -- supabase/migrations \
@@ -156,6 +165,8 @@ Même flux, expédié : `fix/<slug>` → fix **+ test de non-régression** → P
   ```
   Un résultat → lire son en-tête : si le code de `vX` utilise ce qui a été retiré, pas de retour arrière vers `vX` ; corriger en avant (hotfix).
 - Une migration qui retire quelque chose relève le plancher : mettre à jour la ligne ci-dessus dans la même PR.
+
+_Vérifié le 2026-12-08._
 
 ## 6. Qui applique quoi
 
@@ -179,9 +190,7 @@ Une règle tenue par un garde-fou ne dépend pas de la mémoire de chaque sessio
 | `pnpm release` seul ; `deploy:prod` seulement sur demande de David                                                                                                                                                                                                                       | Hook Claude pour le premier ; **personne** pour le second (CLAUDE.md)                                                                                                                                                                                                               |
 | Doc pure vérifiée mécaniquement, `git status -sb` propre, arrêt sur échec (R2), fichiers non suivis (R4), prettier ciblé (R5), aucune mention Claude dans le corps d'une PR, revue, ordre des migrations par rapport au déploiement (additive / destructive), plancher du retour arrière | **Personne** : discipline                                                                                                                                                                                                                                                           |
 
----
-
-Vérifié contre le code le 2026-11-02.
+_Vérifié le 2026-12-08._
 
 ## Noms interdits
 

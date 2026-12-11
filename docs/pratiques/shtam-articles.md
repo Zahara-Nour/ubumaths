@@ -1,3 +1,7 @@
+---
+verifie: 2026-12-08
+---
+
 # Écrire un article du Shtam
 
 Charte (voix, qui parodier, rien du Collège) : Compendium §IX « Le Shtam » (`docs/Chiphres/lore-pataphysique.md`).
@@ -46,6 +50,6 @@ Un article mal formé fait échouer la CI, jamais la production.
 
 Sujets pas encore écrits. Un sujet écrit sort de la liste.
 
-_Vide : les seize idées du 2026-10-05 ont été rédigées (#843, parution du 3 décembre au 25 janvier)._
+_Vide : les idées en réserve ont toutes été rédigées._
 
-Vérifié contre le code le 2026-10-10.
+Revérifiée en entier le 2026-12-08 (`verifie:`).

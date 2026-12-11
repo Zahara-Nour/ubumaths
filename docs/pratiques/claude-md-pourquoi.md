@@ -1,10 +1,14 @@
+---
+verifie: 2026-12-08
+---
+
 # CLAUDE.md — le pourquoi des règles
 
 > [CLAUDE.md](../../CLAUDE.md) ne garde que les règles : il est rechargé à chaque session et par chaque agent (~12 k tokens avant l'allègement du 2026-10-19). Ici : les mesures, les incidents et les raisons qui les justifient, repris tels quels de l'ancienne version. Ils ne s'appliquent pas moins ; ils se lisent quand on doute d'une règle ou qu'on veut la changer.
 
 ## Contexte
 
-- Commentaires en français, identifiants en anglais : tranché le 2026-09-12 — le dépôt compte ~4700 lignes de commentaires français dans 713 fichiers.
+- Commentaires en français, identifiants en anglais : tranché le 2026-09-12 — le dépôt comptait alors ~4700 lignes de commentaires français dans 713 fichiers (chiffre daté, non revérifié le 2026-12-08).
 
 ## Gros process : un seul à la fois
 
@@ -24,7 +28,7 @@ Machine : **Mac mini Apple M6, 24 Go**. Mesuré le 2026-09-29, **swap +0 partout
 
 ## Git
 
-- **Commit direct sur `main` pour un changement 100 % documentaire** : sur `pull_request` la CI n'a pas de `paths-ignore`, donc une PR pour du markdown relance les 12 jobs pour rien ; sur `push`, le filtre `paths` de `quality.yml` exclut `**/*.md` et `docs/**` (mais réinclut `src/**`, `static/**` et `data/**`). Plafond de 2 fichiers levé le 2026-09-14 : le raisonnement est le même à 2 qu'à 20.
+- **Commit direct sur `main` pour un changement 100 % documentaire** : sur `pull_request` la CI n'a pas de `paths-ignore`, donc une PR pour du markdown relance tous les jobs pour rien ; sur `push`, le filtre `paths` de `quality.yml` exclut `**/*.md` et `docs/**` (mais réinclut `src/**`, `static/**` et `data/**`). Plafond de 2 fichiers levé le 2026-09-14 : le raisonnement est le même à 2 qu'à 20.
 - **Une session lancée par une tâche planifiée ne merge jamais** : les tâches planifiées disaient « ne merge pas », `CLAUDE.md` disait « CI verte → merger, sans exception inventée ». Le 2026-11-09, un run a dû trancher seul, deux fois, si la consigne de sa tâche était cette « exception inventée » ; il aurait pu merger sans relecture humaine. D'où la phrase « elle est écrite ici », à ne pas reformuler. Elle corrige une CI rouge (2 tentatives) parce qu'une PR rouge rendue à David lui coûte une session, alors que le geste risqué est le merge, pas un commit sur sa branche. Pas de phase 0 tranchée seule : elle ne peut pas attendre la réponse.
 - **Jamais republier ses commits par un autre chemin** en laissant les originaux en local : le 2026-10-13, divergence, `deploy:prod` bloqué.
 - **Aucun test ne lit `docs/`** : le 2026-10-08, un commit de doc a passé le JSON de l'arbre (`docs/archive/wip/arbre-notions/arbre-notions.json`, alors sous `docs/wip/`) en .15 sans CI, et le test du seed a cassé sur toutes les PR suivantes.
@@ -49,3 +53,5 @@ Les quatre conséquences du silence de la RLS ont toutes été payées le 2026-0
 ## BackLink
 
 - Règle tranchée le 2026-10-11 → [composants-ui.md](composants-ui.md#backlink--bouton-retour-obligatoire).
+
+Revérifiée en entier le 2026-12-08 (`verifie:`) : commandes, scripts, gardes de CI et de hooks confrontés au code ; mesures et incidents datés = récits, gardés tels quels.

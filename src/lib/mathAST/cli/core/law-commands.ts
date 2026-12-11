@@ -103,6 +103,10 @@ const DISTRIBUTION_EXAMPLE = '.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3';
 const POISSON_EXAMPLE = '.poisson X 3';
 const STUDENT_EXAMPLE = '.student T 10';
 const CHI_SQUARED_EXAMPLE = '.khideux K 4';
+const FISHER_EXAMPLE = '.fisher F 3 20';
+const GAMMA_EXAMPLE = '.gamma G 2 3';
+const BETA_EXAMPLE = '.bêta Y 2 5';
+const HYPERGEOMETRIC_EXAMPLE = '.hypergéométrique X 32 4 5';
 const APPROXIMATE_EXAMPLE = '.approcher X par N';
 
 /** `X par N`, `T par Z` (L1d) */
@@ -121,6 +125,8 @@ const WRITTEN_PARAMETER = /^[-−+]?\d+(?:[.,]\d+)?(?:\/\d+)?%?$/;
 const ONE_PARAMETER = /^([A-Z])\s+(\S+)(?:\s+(.*))?$/;
 /** `X 1 6` puis les options */
 const TWO_PARAMETERS = /^([A-Z])\s+(\S+)\s+(\S+)(?:\s+(.*))?$/;
+/** `X 32 4 5` puis les options (H(N ; K ; n), L4b-H) */
+const THREE_PARAMETERS = /^([A-Z])\s+(\S+)\s+(\S+)\s+(\S+)(?:\s+(.*))?$/;
 /** `X [0 ; 10]` puis les options : l'intervalle contient un « ; » */
 const INTERVAL = /^([A-Z])\s+\[([^\]\n\r]*)\](?:\s*(.*))?$/;
 
@@ -543,6 +549,74 @@ function degreesCommand(
 }
 
 /**
+ * `.fisher F 3 20`, `.gamma G 2 3`, `.bêta Y 2 5` [P(F > 3,1)] (lot 4, L4b) : une
+ * loi à densité à deux paramètres, la courbe sous la ligne. `head` : la ligne
+ * de tête du bloc pour les deux paramètres (`F(3 ; 20)`, `Γ(2 ; 3)`, `Bêta(2 ; 5)`).
+ */
+function twoParametersCommand(
+	argument: string,
+	valueOf: ParameterValue,
+	head: (first: string, second: string) => string,
+	example: string
+): LawCommandResult {
+	const written = normalizeLawArgument(argument);
+	if (written === null) return { ok: false, message: SINGLE_LINE };
+	const match = TWO_PARAMETERS.exec(written);
+	if (!match) return lawUsageError(written, example);
+	const [, variable, writtenFirst, writtenSecond, rest] = match;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
+	const first = parameter(writtenFirst, valueOf);
+	const second = parameter(writtenSecond, valueOf);
+	const lines = [`${variable} ~ ${head(first, second)}`, INDICATORS, 'diagramme: oui'];
+	const queries: string[] = [];
+	for (const option of lawOptions(rest)) {
+		if (!query(option)) {
+			return { ok: false, message: `« ${option} » : écrire P(${variable} ⩽ 2)` };
+		}
+		queries.push(option);
+	}
+	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
+	return runLawBlock(lines, variable, null, example);
+}
+
+/**
+ * `.hypergéométrique X 32 4 5` [P(X ⩽ 1)] (lot 4, L4b-H) : H(N ; K ; n), n
+ * tirages sans remise parmi N individus dont K succès ; le tableau et les
+ * bâtons sous la ligne, comme `.binomiale`.
+ */
+function hypergeometricCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
+	const written = normalizeLawArgument(argument);
+	if (written === null) return { ok: false, message: SINGLE_LINE };
+	const match = THREE_PARAMETERS.exec(written);
+	if (!match) return lawUsageError(written, HYPERGEOMETRIC_EXAMPLE);
+	const [, variable, writtenN, writtenK, writtenDraws, rest] = match;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
+	const [N, K, n] = [writtenN, writtenK, writtenDraws].map((p) => parameter(p, valueOf));
+	const head = `${variable} ~ H(${N} ; ${K} ; ${n})`;
+	const lines = [head, INDICATORS, 'diagramme: oui'];
+	const queries: string[] = [];
+	for (const option of lawOptions(rest)) {
+		if (!query(option)) {
+			return { ok: false, message: `« ${option} » : écrire P(${variable} ⩽ 2)` };
+		}
+		queries.push(option);
+	}
+	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
+	const result = runLawBlock(lines, variable, null, HYPERGEOMETRIC_EXAMPLE);
+	if (!result.ok) return result;
+	// La phrase de la phase 0 (§ 1) ; une seule valeur possible : dite à la fin
+	const plural = (count: string, word: string) => `${count} ${word}${Number(count) > 1 ? 's' : ''}`;
+	const certain = /, ([A-Z] = \d+ à coup sûr)$/.exec(result.chart.accessibleTitle);
+	const text =
+		`${variable} suit H(${N} ; ${K} ; ${n}) : ${plural(n, 'tirage')} sans remise parmi ` +
+		`${plural(N, 'individu')} dont ${K} succès ; ${variable} compte les succès` +
+		(certain === null ? '' : ` (${certain[1]})`);
+	return { ...result, text };
+}
+
+/**
  * σ² écrit pour le bloc : décimal exact (`0,25`), sinon fraction (`1/9`) ;
  * `N(μ ; σ²)` est la notation du programme, la calculatrice demande σ
  */
@@ -682,19 +756,20 @@ function approximateCommand(argument: string, lawOf: LawOf): LawCommandResult {
 		};
 	}
 	let option: string;
-	if (target === 'N' || target === 'P') option = target;
+	// `B` : une loi hypergéométrique par la binomiale (L4b-H) ; le bloc refuse les autres
+	if (target === 'N' || target === 'P' || target === 'B') option = target;
 	else if (/^[A-Z]$/.test(target)) {
 		const other = lawOf(target)?.split('\n')[0];
 		if (other === undefined) {
 			return {
 				ok: false,
-				message: `${target} n’a pas de loi : approche ${variable} par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
+				message: `${target} n’a pas de loi : approche ${variable} par N (loi normale), P (loi de Poisson), B (loi binomiale, pour une loi hypergéométrique) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
 			};
 		}
 		if (!APPROXIMATING_HEAD.test(other)) {
 			return {
 				ok: false,
-				message: `${lawHeadSentence(other)} : approche par une loi normale, de Poisson, de Student ou du khi-deux`
+				message: `${lawHeadSentence(other)} : approche par une loi normale, de Poisson, de Student ou du khi-deux (une loi hypergéométrique : par B)`
 			};
 		}
 		option = other;
@@ -702,7 +777,7 @@ function approximateCommand(argument: string, lawOf: LawOf): LawCommandResult {
 		// `par Poisson`, `par normale` : la liste des choix (phase 0, § 4)
 		return {
 			ok: false,
-			message: `approche ${variable} par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
+			message: `approche ${variable} par N (loi normale), P (loi de Poisson), B (loi binomiale, pour une loi hypergéométrique) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
 		};
 	}
 	// La loi de X sans son approximation précédente, puis la nouvelle
@@ -822,6 +897,13 @@ const COMMANDS: Readonly<
 		degreesCommand(argument, valueOf, (nu) => `T(${nu})`, STUDENT_EXAMPLE),
 	chisquared: (argument, valueOf) =>
 		degreesCommand(argument, valueOf, (nu) => `χ²(${nu})`, CHI_SQUARED_EXAMPLE),
+	fisher: (argument, valueOf) =>
+		twoParametersCommand(argument, valueOf, (d1, d2) => `F(${d1} ; ${d2})`, FISHER_EXAMPLE),
+	gamma: (argument, valueOf) =>
+		twoParametersCommand(argument, valueOf, (k, lambda) => `Γ(${k} ; ${lambda})`, GAMMA_EXAMPLE),
+	beta: (argument, valueOf) =>
+		twoParametersCommand(argument, valueOf, (a, b) => `Bêta(${a} ; ${b})`, BETA_EXAMPLE),
+	hypergeometric: hypergeometricCommand,
 	approximate: (argument, _valueOf, lawOf) => approximateCommand(argument, lawOf)
 };
 
@@ -974,7 +1056,7 @@ function quantileLineCount(event: string): number {
 
 /** Le refus d'une question sur une variable sans loi retenue */
 function noLawMessage(variable: string): string {
-	return `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .loi), par exemple .normale ${variable} 0 1`;
+	return `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .fisher, .gamma, .bêta, .hypergéométrique, .loi), par exemple .normale ${variable} 0 1`;
 }
 
 /** L'indicateur du bloc ```loi de chaque grandeur tapée seule */

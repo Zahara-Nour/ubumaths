@@ -1,51 +1,83 @@
-import type { DocumentMetadata } from './markdown-parser';
-import { createServerLogger } from '#lib/utils/logger.ts';
+import { posix } from 'node:path';
+import { DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
+import type { DocIndexEntry } from './doc-index.ts';
 
-const logger = createServerLogger('server/docs-scanner');
+// Types
+
+/** Une doc de la navigation : chemin dans sa rubrique, titre. */
+export interface DocEntry {
+	path: string;
+	title: string;
+}
 
 export interface DocCategory {
 	name: string;
 	icon: string;
 	path: string;
-	docs: DocumentMetadata[];
+	docs: DocEntry[];
 }
 
-/**
- * Les `.md` de `docs/`, embarqués dans le code serveur et chargés à la demande.
- * Pas de lecture sur le disque : un chemin `join(process.cwd(), 'docs')` faisait
- * embarquer TOUT `docs/` dans la fonction Vercel (images, JSON, scripts : ~135 Mo
- * inutiles), qui a dépassé 250 Mo à la v0.133.0 (2026-12-08).
- */
-const DOC_FILES = import.meta.glob<string>('/docs/**/*.md', {
-	query: '?raw',
-	import: 'default'
-});
+/** Ce qu'une adresse de la page désigne : une doc, ou un dossier sans README. */
+export type ResolvedDocPath =
+	{ kind: 'doc'; file: string } | { kind: 'dossier'; dir: string; files: string[] };
 
-const DOCS_PREFIX = '/docs/';
+// Constantes
 
 /**
- * Le texte d'un `.md` de `docs/` (`systeme/atelier.md`, `README.md`), ou `null`.
- * Seuls les fichiers embarqués se lisent : un chemin avec `..` n'en est pas un
- * (finding M7, lecture hors de `docs/`).
+ * Les docs publiées (chemins sous `docs/` : `systeme/atelier.md`), lues au build par
+ * `scripts/docs-index/plugin.ts` : la carte, `systeme/`, `pratiques/` (revérifiées) et `adr/`.
+ * Pas de lecture sur le disque : un chemin `join(process.cwd(), 'docs')` faisait embarquer
+ * TOUT `docs/` dans la fonction Vercel (> 250 Mo à la v0.133.0, 2026-12-08).
  */
-export async function readDocFile(relativePath: string): Promise<string | null> {
-	const load = DOC_FILES[DOCS_PREFIX + relativePath];
-	return load === undefined ? null : await load();
-}
+export const PUBLISHED_DOCS: ReadonlySet<string> = new Set(DOC_INDEX.map((entry) => entry.key));
 
-/**
- * Rubriques connues : les dossiers de `docs/` (README de `docs/`), dans
- * l'ordre de la barre de navigation. Un autre dossier vient après, sous son nom.
- */
+/** Date de revérification de chaque doc publiée qui en porte une. */
+const VERIFIED_ON: ReadonlyMap<string, string> = new Map(
+	DOC_INDEX.flatMap((entry) => (entry.verifie ? [[entry.key, entry.verifie] as const] : []))
+);
+
+/** Rubriques : les dossiers embarqués de `docs/`, dans l'ordre de la barre de navigation. */
 const CATEGORY_CONFIG: Record<string, { name: string; icon: string; order: number }> = {
 	systeme: { name: 'Système', icon: '🏗️', order: 1 },
 	pratiques: { name: 'Pratiques', icon: '🛠️', order: 2 },
-	adr: { name: 'Décisions (ADR)', icon: '📜', order: 3 },
-	wip: { name: 'Chantiers en cours', icon: '🚧', order: 4 },
-	archive: { name: 'Archives', icon: '📦', order: 5 }
+	adr: { name: 'Décisions (ADR)', icon: '📜', order: 3 }
 };
 
 const DEFAULT_CATEGORY_ORDER = 99;
+
+// Functions
+
+/**
+ * Le texte d'une doc publiée (`systeme/atelier.md`, `README.md`), ou `null`. Seules les docs
+ * publiées se lisent : un chemin avec `..` n'en est pas une (finding M7, lecture hors de `docs/`).
+ */
+export async function readDocFile(relativePath: string): Promise<string | null> {
+	const load = Object.hasOwn(DOC_LOADERS, relativePath) ? DOC_LOADERS[relativePath] : undefined;
+	return load === undefined ? null : await load();
+}
+
+/** Date de revérification d'une doc publiée (`2026-12-08`), ou `null` (carte, ADR). */
+export function docVerifiedOn(relativePath: string): string | null {
+	return VERIFIED_ON.get(relativePath) ?? null;
+}
+
+/**
+ * Ce que désigne une adresse de la page (`systeme/auth`, `systeme/python/`) parmi les
+ * docs `keys` : la doc (`.md` ajouté), le README d'un dossier, ou la liste d'un dossier
+ * qui n'en a pas. La racine (`''`) est l'accueil de la page, pas une doc.
+ */
+export function resolveDocPath(path: string, keys: readonly string[]): ResolvedDocPath | null {
+	const clean = posix.normalize(path).replace(/\/$/, '');
+	if (clean === '' || clean === '.' || clean.startsWith('..')) return null;
+
+	const asDoc = clean.endsWith('.md') ? clean : `${clean}.md`;
+	if (keys.includes(asDoc)) return { kind: 'doc', file: asDoc };
+	const readme = `${clean}/README.md`;
+	if (keys.includes(readme)) return { kind: 'doc', file: readme };
+
+	const files = keys.filter((key) => key.startsWith(`${clean}/`)).sort();
+	return files.length > 0 ? { kind: 'dossier', dir: clean, files } : null;
+}
 
 /** Nom affiché d'une rubrique, d'après son dossier. */
 export function docCategoryName(dirName: string): string {
@@ -89,23 +121,18 @@ export function filterDocCategories(
 		.filter((category) => category.docs.length > 0);
 }
 
-/** Les docs embarquées, rangées par rubrique (premier dossier de `docs/`). */
-export async function scanDocumentation(): Promise<DocCategory[]> {
-	const byCategory = new Map<string, DocumentMetadata[]>();
-
-	for (const [key, load] of Object.entries(DOC_FILES)) {
-		const [categoryName, ...rest] = key.slice(DOCS_PREFIX.length).split('/');
-		// Les fichiers à la racine de `docs/` (README.md) ne sont dans aucune rubrique.
+/**
+ * Les docs publiées `index`, rangées par rubrique (premier dossier de `docs/`). La carte,
+ * à la racine, n'est dans aucune rubrique : elle est l'accueil de la page.
+ */
+export function docCategories(index: readonly DocIndexEntry[] = DOC_INDEX): DocCategory[] {
+	const byCategory = new Map<string, DocEntry[]>();
+	for (const { key, title } of index) {
+		const [categoryName, ...rest] = key.split('/');
 		if (rest.length === 0) continue;
-		const docPath = rest.join('/');
-		try {
-			const content = await load();
-			const docs = byCategory.get(categoryName) ?? [];
-			docs.push(extractQuickMetadata(content, categoryName, docPath));
-			byCategory.set(categoryName, docs);
-		} catch (error) {
-			logger.error(`Error reading ${key}:`, error);
-		}
+		const docs = byCategory.get(categoryName) ?? [];
+		docs.push({ path: rest.join('/'), title });
+		byCategory.set(categoryName, docs);
 	}
 
 	const categories = [...byCategory].map(([categoryName, docs]) => ({
@@ -118,7 +145,7 @@ export async function scanDocumentation(): Promise<DocCategory[]> {
 }
 
 /** README d'abord, puis les moins profonds, puis par titre. */
-function sortDocs(docs: DocumentMetadata[]): DocumentMetadata[] {
+function sortDocs(docs: DocEntry[]): DocEntry[] {
 	return docs.sort((a, b) => {
 		const aIsReadme = a.path.endsWith('README.md');
 		const bIsReadme = b.path.endsWith('README.md');
@@ -131,45 +158,4 @@ function sortDocs(docs: DocumentMetadata[]): DocumentMetadata[] {
 
 		return a.title.localeCompare(b.title);
 	});
-}
-
-/**
- * Quick metadata extraction without full parsing
- */
-function extractQuickMetadata(content: string, category: string, path: string): DocumentMetadata {
-	// Extract title - prefer ## heading over # if first is a filename
-	const h1Match = content.match(/^#\s+(.+)$/m);
-	const h1Title = h1Match ? h1Match[1].replace(/\p{Emoji}/gu, '').trim() : null;
-
-	// If H1 looks like a filename (contains .md or _), try to find a better H2
-	let title = h1Title || path.replace('.md', '');
-	if (h1Title && (h1Title.includes('.md') || h1Title.includes('_'))) {
-		const h2Match = content.match(/^##\s+(.+)$/m);
-		if (h2Match) {
-			title = h2Match[1].replace(/\p{Emoji}/gu, '').trim();
-		}
-	}
-
-	// Extract status
-	const statusMatch = content.match(/\*\*Status\*\*\s*:\s*(.+)/);
-	const status = statusMatch ? statusMatch[1].trim() : undefined;
-
-	// Extract last updated
-	const dateMatch = content.match(/\*\*(?:Last Updated|Dernière mise à jour)\*\*\s*:\s*(.+)/i);
-	const lastUpdated = dateMatch ? dateMatch[1].trim() : undefined;
-
-	return {
-		path,
-		title,
-		category: category.charAt(0).toUpperCase() + category.slice(1),
-		status,
-		lastUpdated
-	};
-}
-
-/** Le texte d'une doc d'une rubrique ; erreur si elle n'est pas embarquée. */
-export async function getDocumentContent(categoryPath: string, docPath: string): Promise<string> {
-	const content = await readDocFile(`${categoryPath}/${docPath}`);
-	if (content === null) throw new Error(`Document not found: ${categoryPath}/${docPath}`);
-	return content;
 }

@@ -1,0 +1,92 @@
+/**
+ * Catalogue des pastilles `[[point:` — chantier `cahier-de-texte`, PR 3 (2026-12-08)
+ *
+ * N1 : chapitres cités d'abord, puis le niveau, puis les automatismes ; L1 : un
+ * point déjà apporté par une ressource est marqué ; L2 : un archivé n'est pas
+ * proposé ; N2 : intitulé coupé à 40 caractères.
+ */
+import { describe, it, expect } from 'vitest';
+import { pointSuggestions, shortPointLabel, type PointCatalog } from '../point-catalog';
+
+const P_TANGENTE = '11111111-1111-4111-8111-111111111111';
+const P_DERIVEE = '22222222-2222-4222-8222-222222222222';
+const P_ARCHIVE = '33333333-3333-4333-8333-333333333333';
+const P_CALCUL = '44444444-4444-4444-8444-444444444444';
+const CHAPITRE = '55555555-5555-4555-8555-555555555555';
+
+const CATALOG: PointCatalog = {
+	points: [
+		{
+			id: P_DERIVEE,
+			name: 'Nombre dérivé',
+			archived: false,
+			group: 'niveau',
+			notion: 'Dérivation'
+		},
+		{
+			id: P_TANGENTE,
+			name: 'Équation de la tangente',
+			archived: false,
+			group: 'niveau',
+			notion: 'Dérivation'
+		},
+		{ id: P_ARCHIVE, name: 'Tangente ancienne', archived: true, group: 'niveau', notion: 'X' },
+		{ id: P_CALCUL, name: 'Calcul littéral', archived: false, group: 'automatismes', notion: 'Y' },
+		// Même point aux deux endroits : proposé une fois
+		{ id: P_DERIVEE, name: 'Nombre dérivé', archived: false, group: 'automatismes', notion: 'Y' }
+	],
+	chapterPoints: { [CHAPITRE]: [P_TANGENTE] },
+	autoPointIds: [P_DERIVEE]
+};
+
+describe('pointSuggestions', () => {
+	it('chapitres cités d’abord, puis programme, puis automatismes, sans doublon ni archivé', () => {
+		const items = pointSuggestions(CATALOG, '', [CHAPITRE]);
+		expect(items.map((i) => [i.group, i.label])).toEqual([
+			['Chapitres cités', 'Équation de la tangente'],
+			['Programme', 'Nombre dérivé'],
+			['Automatismes', 'Calcul littéral']
+		]);
+	});
+
+	it('sans chapitre cité : programme puis automatismes', () => {
+		expect(pointSuggestions(CATALOG, '', []).map((i) => i.group)).toEqual([
+			'Programme',
+			'Programme',
+			'Automatismes'
+		]);
+	});
+
+	it('filtre sur l’intitulé, accents et casse ignorés', () => {
+		expect(pointSuggestions(CATALOG, 'EQUA', []).map((i) => i.label)).toEqual([
+			'Équation de la tangente'
+		]);
+	});
+
+	it('un point déjà apporté par une ressource est marqué (L1)', () => {
+		const derivee = pointSuggestions(CATALOG, 'dérivé', []).find(
+			(i) => i.label === 'Nombre dérivé'
+		);
+		expect(derivee?.description).toBe('Déjà vu par une ressource citée');
+	});
+
+	it('insère la pastille complète : identifiant et repère sans `]` ni `|`', () => {
+		const catalog: PointCatalog = {
+			...CATALOG,
+			points: [{ id: P_CALCUL, name: 'f|g [x]', archived: false, group: 'niveau', notion: '' }]
+		};
+		expect(pointSuggestions(catalog, '', [])[0].id).toBe(`[[point:${P_CALCUL}|f g x]]`);
+	});
+});
+
+describe('shortPointLabel', () => {
+	it('court : inchangé', () => {
+		expect(shortPointLabel('Nombre dérivé')).toBe('Nombre dérivé');
+	});
+
+	it('long : coupé à 40 caractères avec « … »', () => {
+		const label = shortPointLabel('Déterminer une équation réduite de la tangente à une courbe');
+		expect(label).toHaveLength(40);
+		expect(label.endsWith('…')).toBe(true);
+	});
+});

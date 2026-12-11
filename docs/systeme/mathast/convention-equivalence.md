@@ -5,15 +5,21 @@ couvre:
   - src/lib/mathAST/assumptions.ts
   - src/lib/mathAST/decimal-comma.ts
   - src/lib/mathAST/domain/validation/parse-student-domain.ts
-  - 'src/lib/questions/{intervals,equations,vectors,matrices,calculus}/**'
+  - 'src/lib/questions/{intervals,equations,vectors,matrices,calculus,resolution}/**'
   - src/lib/questions/angle-modulo.ts
   - src/lib/questions/complex-forms.ts
+verifie: 2026-12-08
 ---
 
 # Ce que `areEquivalent` veut dire
 
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
+>
 > Écrit le 2026-09-20, après une journée où la même question s'est reposée
 > quatre fois de suite sous quatre déguisements différents.
+>
+> Les paragraphes « Mesure » donnent l'effet mesuré le jour de chaque décision, sur le corpus
+> d'alors (dépôt, prod lue) : non refaits le 2026-12-08.
 
 ## La règle, en une phrase
 
@@ -22,6 +28,8 @@ tout point où elles sont TOUTES DEUX définies.**
 
 Le domaine n'entre pas dans la comparaison. Ce qui se passe là où l'une des deux
 n'existe pas ne compte pas.
+
+_Vérifié le 2026-12-08._
 
 ## Ce que ça tranche, sans avoir à en rediscuter
 
@@ -37,6 +45,8 @@ n'existe pas ne compte pas.
 La ligne 4 est la seule qui rende `faux`, et c'est la seule où les deux membres
 **existent** au même endroit en y prenant des valeurs différentes.
 
+_Vérifié le 2026-12-08._
+
 ## Pourquoi cette convention et pas l'autre
 
 C'est celle de l'algèbre des fractions rationnelles, et c'est celle qu'attend un
@@ -47,6 +57,8 @@ pédagogiquement.
 
 Décision de David, prise le 2026-09-20 sur les quotients multivariés, et
 étendue aux racines le même jour.
+
+_Vérifié le 2026-12-08._
 
 ## Ce que la convention NE dit pas
 
@@ -66,6 +78,8 @@ identité, comme `√a·√a → a`, reposent sur la justesse de leur condition 
 cette condition-là a déjà été trop large une fois, en s'appliquant aux racines
 n-ièmes. **Ne pas lire cette section comme une garantie.**
 
+_Vérifié le 2026-12-08._
+
 ## Conséquence pratique quand on ajoute une règle
 
 Avant d'écrire une réduction, se poser la question dans cet ordre :
@@ -80,20 +94,23 @@ Avant d'écrire une réduction, se poser la question dans cet ordre :
 3. **Le restreint-elle ?** Alors la règle est probablement fausse : la
    convention compare sur l'intersection, pas sur le plus petit domaine.
 
+_Vérifié le 2026-12-08._
+
 ## Ce que le moteur ne sait pas faire, et qui n'est pas un bug
 
 Le décideur ne porte **aucune information de domaine**. Il ne sait pas que
 `x ≥ 0` dans `√x·√x`, il le sait seulement parce que la règle qui fusionne les
 radicaux en tient compte au moment où elle s'applique. Un mécanisme général de
 contraintes sur les variables existe (`numtype/VariableAssumption`,
-`domain/computeDomain`), mais il n'est branché ni sur `normalize` ni sur
-`areEquivalent`.
+`domain/computeDomain`) ; il n'atteint `normalize` et `areEquivalent` que par les
+**hypothèses déclarées** d'une question (ADR 0012, section « Hypothèses de l'énoncé »), et
+par la positivité d'une longueur `AB` (section « Longueurs de segments ») — jamais par défaut.
 
-Le brancher rendrait le décideur **plus strict**, alors que cette convention le
-veut **large**. Les deux tirent en sens inverse. Ce n'est pas un chantier à
-ouvrir sans avoir d'abord un besoin pédagogique concret, par exemple un exercice
-qui porte explicitement sur les domaines — auquel cas le bon outil serait une
-option par question, pas un changement du décideur.
+Le brancher d'office rendrait le décideur **plus strict**, alors que cette convention le
+veut **large**. Les deux tirent en sens inverse : un exercice qui porte sur les domaines
+passe par l'option de la question, pas par un changement du décideur.
+
+_Vérifié le 2026-12-08._
 
 ## Conséquence connue et assumée
 
@@ -101,6 +118,8 @@ option par question, pas un changement du décideur.
 seul domaine où le membre de gauche existe. Le décideur compare `x` à `|x|` et
 les sépare, faute de porter le domaine. Faux négatif, assumé : `√x·√x ≡ x` est
 ce qu'un élève écrit, `√x·√x ≡ |x|` est exotique.
+
+_Vérifié le 2026-12-08._
 
 ### `\ln(x^2)` et `2\ln x` (décision de David du 2026-10-08)
 
@@ -123,6 +142,8 @@ vraie (`\ln(x^2y) ≡ 2\ln x+\ln y` aussi). Non traités, même famille (domaine
 `ln(uv) → ln u + ln v` et `ln(u/v) → ln u − ln v` (`expandLogProduct`, `expandLogDivision`),
 laissés tels quels — `\ln(xy) ≡ \ln x+\ln y` reste vrai.
 
+_Vérifié le 2026-12-08._
+
 ## Virgule nue : décimale ou séparateur (#520)
 
 MathLive n'a pas de `decimalSeparator` réglé : une virgule tapée au clavier physique arrive **nue**
@@ -141,6 +162,8 @@ MathLive n'a pas de `decimalSeparator` réglé : une virgule tapée au clavier p
 3,5 entre parenthèses. Écrire un décimal avec `{,}` ou un point (`3{,}5`, `3.5`), jamais une
 virgule nue entre délimiteurs. Aucun des 640 modèles n'était concerné au 2026-09-29.
 
+_Vérifié le 2026-12-08._
+
 ## Signes superflus : le `+` devant l'infini n'en est pas un
 
 La contrainte `signs` (`removeSignsAST`, pipeline de `checkForm`) signale un `+` unaire : `+3`,
@@ -148,8 +171,10 @@ La contrainte `signs` (`removeSignsAST`, pipeline de `checkForm`) signale un `+`
 l'écriture standard au lycée. `+\infty` et `\infty` sont une seule notation
 (`unifyInfinityNotationAST`, sans pénalité), qu'on attende l'une ou l'autre ; `-\infty` reste
 distinct. Seul le `+` collé à `\infty` est absorbé : `++\infty` garde un `+` signalé. Les cases
-`intervalles` ne passent pas par ce pipeline. Défaut de la sonde du 2026-10-04 ; plus besoin de
-`constraints.signs: "off"` dans une carte pour accepter `+\infty`.
+`intervalles` ne passent pas par ce pipeline. Pas besoin de `constraints.signs: "off"` dans une
+carte pour accepter `+\infty`.
+
+_Vérifié le 2026-12-08._
 
 ## Racine simplifiable : forme perfectible (contrainte `reducedRadicals`)
 
@@ -172,6 +197,8 @@ jour ; 23 en prod dont 6 sur 4 modèles PUBLIÉS : « Réduire une racine carré
 racine carrée », « Trouver un nombre positif de carré donné », « Réduire une expression avec des
 racines carrées »), 18 synthétiques. Aucune attendue réelle ne change de verdict.
 
+_Vérifié le 2026-12-08._
+
 ## Même racine, indice différent (V137, 2026-12-05)
 
 La forme normale garde un radical à **indice minimal** (`reduceRadicalIndex`, `normal/radical.ts`) :
@@ -180,6 +207,8 @@ La forme normale garde un radical à **indice minimal** (`reduceRadicalIndex`, `
 puissance (`√2` pour `4^{1/4}`) est donc reconnue : « bonne valeur, pas la forme demandée »
 (`bad_form`), comme `2` pour `8^{1/3}` (décision de David du 2026-12-05). Les radicandes
 fractionnaires ne sont pas traités (V199).
+
+_Vérifié le 2026-12-08._
 
 ## Racine d'une fraction numérique : même valeur que sa forme rationalisée
 
@@ -191,6 +220,8 @@ n'était égale qu'à elle-même. Verdict du juge, mesuré : `√(1/3)` pour `�
 reste `incorrect`. Effet d'écriture : une valeur exacte calculée s'affiche rationalisée,
 `{{eval:(2/3)^(1/2)}}` → `√6/3` (au lieu de `√(2/3)`). 1 008 modèles de prod × 8 tirages : aucune
 différence. Reste opaque : une racine de monôme à coefficient fractionnaire (`√(x/2)`).
+
+_Vérifié le 2026-12-08._
 
 ## Valeur absolue de deux opposés : |u| = |−u| (outil n° 79, 2026-11-28)
 
@@ -207,13 +238,15 @@ Deux endroits, il faut les deux :
   chacun pour soi (`|(3 − x)/(1 − x)|` = `|(x − 3)/(x − 1)|`). Sans elle, `|3 − x|` restait refusé
   « pas écrite sous la forme demandée ».
 
-Effet d'écriture : une valeur absolue simplifiée s'affiche orientée, sans étape ajoutée
-(`{{simplify:|3-x|}}` → `|x − 3|`, `|1 − x²|` → `|x² − 1|`) ; une primitive en `ln|…|` aussi,
+Effet d'écriture : une valeur absolue simplifiée (`simplify`) s'affiche orientée, sans étape
+ajoutée (`|3 − x|` → `|x − 3|`, `|1 − x²|` → `|x² − 1|`) ; une primitive en `ln|…|` aussi,
 `∫ 1/(1 − x) = −ln|x − 1|` (au lieu de `−ln|−x + 1|`), `∫ −3/(4 − 2x) = 3/2 ln|x − 2|` (comme
 `∫ 1/(2x − 4)` déjà). Hors de la règle d'écriture (équivalence juste, forme refusée, aucun cas
 d'élève) : un coefficient négatif sans moins écrit (`|(√2 − 1)x + 1|` pour `|(1 − √2)x − 1|`),
 `|−(x − 3)|`, un facteur sorti des barres (`2|x − 3|` pour `|2x − 6|`, refusé même en
 équivalence) ; `cos(3 − x)` n'est pas retourné.
+
+_Vérifié le 2026-12-08._
 
 ## Inégalité et encadrement lus de droite à gauche (outil n° 81, 2026-12-01)
 
@@ -233,6 +266,8 @@ Seules les chaînes de comparaisons (`<`, `>`, `⩽`, `⩾`) sont lues à plat :
 ou d'implications (`x=2 ⟹ y=3` contre `2=x ⟹ y=3`, `a=b=c` contre `b=a=c`) garde la comparaison
 maillon par maillon, chaque maillon pouvant être échangé.
 
+_Vérifié le 2026-12-08._
+
 ## Factorisation : facteurs écrits avec l'autre signe (V156, 2026-12-05)
 
 La comparaison d'écriture (`checkForm`) accepte un produit dont les facteurs sont ceux de
@@ -243,6 +278,8 @@ attendu ou à son opposé écrit terme à terme (`x − 3` → `−x + 3`) : un 
 (`5x + 4 − 1`) ou non décomposé (`(2x − 6)(5x + 3)` pour `2(x − 3)(5x + 3)`) reste « pas écrit
 sous la forme demandée » (`sameFactorsUpToSign`, `cosmetic-transforms.ts`). Décision de David du
 2026-12-05 : toute factorisation complète et juste est juste.
+
+_Vérifié le 2026-12-08._
 
 ## Décimal attendu, fraction légitime : attendue EXACTE + `acceptDecimal`
 
@@ -266,6 +303,8 @@ nombre simple seulement (`\frac{25}{2}` n'y a pas droit), ni précision, ni unit
 plusieurs cases, message générique, comme pour un attendu en pourcentage). Éditeur : « Accepter
 le pourcentage d’une proportion (12,5 % pour 1/8) ». Tests :
 `answer-validator-accept-percent.test.ts`, `accept-percent-template.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## Notation combinatoire : `n!`, `\binom{n}{k}` (option `acceptCombinatorialNotation`)
 
@@ -300,8 +339,10 @@ factorielle ou un coefficient binomial (`\binom{4}{2}\times\binom{28}{3}`,
 `\binom{32}{5}-\binom{28}{5}`) ; `10\times9\times8` garde son statut, une valeur fausse reste
 fausse. ⚠️ Ne pas poser l'option quand la consigne demande de calculer un coefficient
 (« Calcule $\binom{n}{2}$ ») : la recopie serait juste. Éditeur : « Accepter la notation
-combinatoire » (paramètres partagés). Clavier virtuel : `!` n'est qu'en Maj sur la touche `|` de la
-couche « symboles » de MathLive (clavier physique : `!`) ; **aucune touche `\binom`**.
+combinatoire (n!, coefficient binomial) » (paramètres partagés). Clavier virtuel : une carte de
+Terminale reçoit un onglet « n! » (touches `n!` et `\binom{}{}`,
+`questions/combinatorics/keyboard-combinatorics.ts`) ; ailleurs, `!` n'est qu'en Maj sur la touche
+`|` de la couche « symboles » de MathLive (non vérifié le 2026-12-08 ; clavier physique : `!`).
 
 Mesure (dépôt + `REAL_TEMPLATES` + prod du 2026-10-05 en lecture, 1 271 modèles ; specs, rendu
 et attendue sur 8 tirages par variation, variantes `k!` / `\binom{n}{k}` de même valeur) :
@@ -309,6 +350,8 @@ et attendue sur 8 tirages par variation, variantes `k!` / `\binom{n}{k}` de mêm
 `bad_form[form]` 2 536, → `unoptimal_form[form]` 6, → `correct` 4 sur des cases de calcul
 intégral / primitive, où `3\times5` est déjà `correct`). 0 spec, 0 attendue, 0 rendu changé —
 dont 1 480 rendus contenant `!` (ponctuation, images, `{{k}}!` des corrigés) dans 25 modèles.
+
+_Vérifié le 2026-12-08._
 
 ## Exposants littéraux (#521)
 
@@ -327,7 +370,10 @@ Plutôt que de la changer (800-1 200 lignes, écarté le 2026-09-29), trois règ
   reconnu quand le modèle déclare l'**hypothèse de l'énoncé** x > 0 (section suivante).
 
 Faux négatifs connus : `(-2)^n/(-2)^m ≢ (-2)^{n-m}`, `(-2)^n(-3)^n ≢ 6^n`, `(-8)^{x/3} ≢ (-2)^x`,
-`(√2)^x ≢ 2^{x/2}`, `(2^x+4^x)/2^x ≢ 1+2^x`, `0^x ≢ 0`. Revue adverse : 7 729 paires, 0 faux positif.
+`(√2)^x ≢ 2^{x/2}`, `0^x ≢ 0`. Revue adverse : 7 729 paires, 0 faux positif.
+Reconnu en revanche : `(2^x+4^x)/2^x ≡ 1+2^x`.
+
+_Vérifié le 2026-12-08._
 
 ## Hypothèses de l'énoncé (ADR 0012)
 
@@ -354,8 +400,10 @@ ordinaire lit `|u|` comme `u` (`absoluteUnderAssumptionsAST`, `cosmetic-transfor
 oracle et même garde « algèbre simple » que `areEquivalent`). `\ln|x|+2` pour `\ln(x)+2` avec
 x > 0 est **juste**, sans remarque (avant : juste en valeur, puis « pas sous la forme demandée ») ;
 `2\left|x+1\right|` pour `2(x+1)` aussi. Sans hypothèse, `\ln|x|` pour `\ln(x)` reste faux
-(les deux existent en x = −1 et y diffèrent). Limite connue, hors hypothèses : `3|x|` nu ne se
-lit pas dans le parseur LaTeX (`3\left|x\right|` se lit).
+(les deux existent en x = −1 et y diffèrent). L'hypothèse se déclare dans
+`options.answerAssumptions` du modèle.
+
+_Vérifié le 2026-12-08._
 
 ## Logarithmes de base quelconque
 
@@ -408,11 +456,14 @@ d'exponentielles (`\frac{e^3}{e^5}` / `e^{-2}` : un calcul non fait, deux formes
 produit (`\frac{1}{2e^3}`), exposant somme (`\frac{1}{e^{x+1}}` / `e^{-x-1}`) ou déjà négatif ;
 une forme imposée (`requiredForm`, ex. `{ "pattern": "e^u" }`) distingue toujours. Valeur et
 `simplify` inchangés. ⚠️ Un énoncé qui demande « sous la forme $e^{\cdots}$ » SANS `requiredForm`
-accepte désormais `\frac{1}{e^3}` (carte `exponentielle-1spe/A-02-produit`, en attente d'arbitrage).
+accepte désormais `\frac{1}{e^3}` (carte `exponentielle-1spe/A-02-produit` : son énoncé est devenu
+« Simplifie $A$ en réduisant l'exposant », les deux écritures justes).
 Mesure : 27 395 verdicts sur 1 797 modèles (dépôt + prod du 2026-10-04 en lecture + synthétiques ;
 specs, attendue sur tirages, variantes `\frac{k}{e^a}` ↔ `ke^{-a}`), 30 changements, tous dans la
 classe et vers `correct` : 10 synthétiques, 10 dans le dépôt (cartes C-03, B-06, A-02), 10 sur
 leurs copies en brouillon en prod ; aucun modèle publié touché.
+
+_Vérifié le 2026-12-08._
 
 ## Nombres complexes (décisions de David du 2026-10-05)
 
@@ -455,7 +506,7 @@ expertes (`scripts/questions/complexes-expertes/`), corrigées point par point :
   « pas sous la forme demandée » (et l'inverse), comme la forme trigonométrique ; `\frac{i\pi}{3}`,
   `i\frac{\pi}{3}`, `\frac{\pi}{3}i` dans l'exposant sont une seule forme. Nouvelles formes
   exigeables (`requiredForm`, `questions/complex-forms.ts`, éditeur : « Complexe : forme
-  exponentielle / algébrique ») : `exponentielle` = `re^{iθ}`, r > 0 constant, θ réel constant,
+  exponentielle (re^{iθ}, r > 0) », « Complexe : forme algébrique (a + ib) ») : `exponentielle` = `re^{iθ}`, r > 0 constant, θ réel constant,
   argument LIBRE (`2e^{i\frac{7\pi}{3}}` juste pour `2e^{i\frac{\pi}{3}}`) ; refusées :
   `-2e^{i\frac{4\pi}{3}}`, forme trigonométrique ou algébrique. `algebrique` = `a+ib`
   (`\frac{1-i}{2}` compris) ; refusées : exponentielle, trigonométrique, `\frac{1}{1+i}`.
@@ -467,7 +518,7 @@ expertes (`scripts/questions/complexes-expertes/`), corrigées point par point :
   forme, spec mise à jour) ; 2 lignes de description renommée (A-02) ; aucun modèle publié.
 
 - **Argument modulo 2π** (option de case `angleModulo: "2pi"`, case ou `blankDefaults`,
-  éditeur : « Angle juste à 2π près ») : une réponse qui diffère de l'attendue d'un multiple
+  éditeur : « Angle juste à 2π près (un argument) ») : une réponse qui diffère de l'attendue d'un multiple
   entier NON NUL de 2π est juste (`questions/angle-modulo.ts` : multiple estimé numériquement,
   égalité `réponse = attendue + 2kπ` prouvée par l'équivalence exacte). `-\frac{7\pi}{4}`,
   `\frac{9\pi}{4}` pour `\frac{\pi}{4}` : juste ; `\frac{5\pi}{4}` : faux ; écriture jugée seule
@@ -487,6 +538,8 @@ expertes (`scripts/questions/complexes-expertes/`), corrigées point par point :
   (seule la base indicée `e_1` passe encore, écart connu) : `i` y est `complex(0, 1)`, `i_1` une
   variable refusée. Jamais d'intervalle complexe. Ensembles réels inchangés. Mesure (même corpus) : 37 973 verdicts, 15 changés, tous synthétiques
   (ensembles de complexes) ; 0 sur les cases intervalles réelles.
+
+_Vérifié le 2026-12-08._
 
 ## Longueurs de segments (`AB`), en mode `capitalPairs: 'length'`
 
@@ -524,13 +577,15 @@ notations `\overline{AB}`, `\widehat{ABC}`, vecteurs, `(AB)`, `[AB]` — aucune 
 base ne les utilise, et l'affichage passe par MathLive ; la déclaration du sens lettre par lettre
 dans l'éditeur de modèle.
 
+_Vérifié le 2026-12-08._
+
 ## Réponse « intervalles » : bornes ouvrables (option `openableBounds`)
 
 Une case `answerKind: "intervalles"` juge l'ENSEMBLE (`questions/intervals/interval-answer.ts`) :
 `]2;+\infty[` pour `[2;+\infty[` est faux, ce qui est juste pour l'ensemble de solutions d'une
 inéquation. Pour un intervalle de croissance ou de convexité, la borne fermée n'est qu'une
 convention : option de case `openableBounds: true` (case ou `blankDefaults` ; éditeur : « Intervalles :
-une borne fermée peut être ouverte »), spécification de David du 2026-10-04.
+une borne fermée peut être ouverte (pas pour une inéquation) »), spécification de David du 2026-10-04.
 
 | Attendue                   | Réponse                    | Verdict                                                 |
 | -------------------------- | -------------------------- | ------------------------------------------------------- |
@@ -546,6 +601,8 @@ Appariement : sur les composantes connexes de l'ensemble attendu (rangées), mê
 d'intervalles, mêmes valeurs de bornes, chaque borne de l'élève ouverte dès que l'attendue l'est.
 ℝ et ∅ n'ont rien à ouvrir. Sans l'option, rien ne change (mesure du 2026-10-04 : 0 verdict
 changé sur 1 711 modèles, dont 418 réponses « bornes ouvertes » sur des cases intervalles réelles).
+
+_Vérifié le 2026-12-08._
 
 ### Ensemble fini : séparateur et fractions (décision de David, 2026-10-05)
 
@@ -584,6 +641,8 @@ de toutes les cases intervalles du dépôt inchangées ; en prod, une seule atte
 Limites connues : `\sqrt{1}` et `\sqrt{0}` restent justes (la règle part de √4) ; un point exclu
 `\mathbb{R}\setminus\{\sqrt{12}\}` n'est pas contrôlé, comme `\mathbb{R}\setminus\{\frac42\}`.
 
+_Vérifié le 2026-12-08._
+
 ### Constante e dans une borne
 
 Une borne est un **nombre**, jamais une expression en x : la lettre `e` y est **toujours** la
@@ -594,15 +653,15 @@ constante d'Euler, et `\exp(u)` s'y lit `e^{u}` (`withEulerConstant` dans
 (`\ln 4` = `2\ln 2`) se comparent de même. Le corrigé affiché d'un intervalle écrit `e`, pas
 `\exponentialE` (`boundLatex`, `questions/intervals/interval-answer.ts`).
 
-Défaut de la sonde du 2026-10-04 (corrigé ; depuis le 2026-10-10 les deux parseurs lisent `e`
-comme la constante, et `withEulerConstant` ne fait plus que lire `\exp(u)` en `e^{u}`) : le parseur
-LaTeX lisait alors `e` comme une variable (`\frac{1}{e}`), le parseur maison (borne sans `\`,
-`e^{-1}`) comme la constante, et `\exp(2) - e^{2}` n'était nul qu'au flottant près : `[\frac{1}{e};+\infty[` pour
-`[e^{-1};+\infty[` était **faux**. Mesure (dépôt + `REAL_TEMPLATES` + 880 modèles de prod en
+Les deux parseurs lisent `e` comme la constante ; `withEulerConstant` ne fait que lire `\exp(u)` en
+`e^{u}` (`\exp(2) - e^{2}` n'est nul qu'au flottant près). Avant ce correctif (sonde du
+2026-10-04), `[\frac{1}{e};+\infty[` pour `[e^{-1};+\infty[` était **faux**. Mesure (dépôt + `REAL_TEMPLATES` + 880 modèles de prod en
 lecture, 1 778 modèles, 29 002 verdicts dont 608 sur une borne en e) : 0 verdict changé sur les
 specs et les réponses attendues ; 57 réponses « autre écriture de e » passées de faux à juste
 (46 synthétiques, 5 sur la carte C-04 de `feat/cartes-fonctions-terminale`, 6 sur deux brouillons
 de prod).
+
+_Vérifié le 2026-12-08._
 
 ## Réponse « équation » : même ensemble de points (case `answerKind: "equation"`)
 
@@ -647,6 +706,8 @@ synthétiques ; 212 messages ajoutés sur la variante `+z` (fausse avant comme a
 faux → juste / ½ / mauvaise forme ; une case ORDINAIRE `requiredForm: "centre-rayon"` reçoit
 désormais une sphère centre-rayon comme bien formée).
 
+_Vérifié le 2026-12-08._
+
 ## Réponse « vecteur » : coordonnées exactes, ou colinéaire (case `answerKind: "vecteur"`)
 
 `areEquivalent` ne lit pas un couple `(2;-3)`. Une case marquée `answerKind: "vecteur"`
@@ -676,6 +737,8 @@ désormais une sphère centre-rayon comme bien formée).
 Colinéarité : tous les déterminants 2×2 a_i·e_j − a_j·e_i nuls (calcul exact), réponse non nulle.
 Une attendue illisible, de dimension autre que 2 ou 3, ou nulle en mode `colineaire` fait échouer
 les specs du modèle. Sans `answerKind`, rien ne change.
+
+_Vérifié le 2026-12-08._
 
 ## Réponse « matrice » : dimensions, puis coefficients par valeur (case `answerKind: "matrice"`)
 
@@ -710,6 +773,8 @@ par `questions/matrices/matrix-answer.ts`, sur le modèle de la case « vecteur 
 Une attendue illisible, non rectangulaire, de dimension > 6 ou à coefficient non défini fait
 échouer les specs du modèle. Sans `answerKind`, rien ne change.
 
+_Vérifié le 2026-12-08._
+
 ## Réponse « primitive » / « solution-ed » : par le calcul (cases `answerKind: "primitive"` / `"solution-ed"`)
 
 Comparer `x^3+C` à l'attendue `x^3` avec `areEquivalent` dirait « faux ». Ces deux cases
@@ -717,10 +782,11 @@ Comparer `x^3+C` à l'attendue `x^3` avec `areEquivalent` dirait « faux ». Ces
 mathAST (`parseLatexSafe`, `differentiate`, `areEquivalent` sous budget de 300 ms par
 comparaison, `computeNumericValue`) — aucun calcul formel propre :
 
-- toute lettre libre autre que la variable (défaut `x`), sauf `i`, est une CONSTANTE (`e` et `π`
-  sont lus comme des constantes par le parseur ; `e` reste exclu par `RESERVED_NAMES`) ;
+- toute lettre libre autre que la variable (défaut `x`) est une CONSTANTE (`e`, `i` et `π` n'en
+  sont pas : le parseur les lit en constantes) ;
 - **primitive** : juste ⇔ `areEquivalent(d(réponse)/dx, integrand)` ; avec `interval`, la réponse
-  doit en plus avoir une valeur réelle finie en 5 points de chaque intervalle (constantes à 0,7) ;
+  doit en plus avoir une valeur réelle finie en 5 points de chaque intervalle (6 sur ℝ ;
+  constantes à 0,7) ;
 - **solution-ed** : `y` ← réponse, `y'` ← sa dérivée, puis `areEquivalent(membre gauche, membre
 droit)` (identité en x) ; chaque constante est remplacée par 2, −1 puis 3 et la réponse doit
   être solution les trois fois ; en mode `generale`, les trois fonctions obtenues doivent être
@@ -747,6 +813,8 @@ Limites connues : un `areEquivalent` qui ne sait pas conclure (budget dépassé)
 fausse ; l'intervalle n'est vérifié qu'en des points d'essai (une réponse indéfinie en un point
 isolé de l'intervalle passe). Sans `answerKind`, rien ne change.
 
+_Vérifié le 2026-12-08._
+
 ## Réponse « résolution » : ligne par ligne (case `answerKind: "resolution"`)
 
 L'élève résout une équation en écrivant les équations successives (outil 55, spécification de
@@ -756,8 +824,9 @@ mathAST (`solveEquation`) — aucune comparaison d'écriture entre les lignes :
 - deux lignes sont équivalentes ⇔ même statut du solveur (une solution, plusieurs, aucune,
   toutes) et mêmes solutions (`areEquivalent` deux à deux) ; la première ligne est comparée à
   `equation`, chaque suivante à la précédente ;
-- une ligne illisible, sans `=`, avec plusieurs `=` (« une seule égalité par ligne »), avec une
-  autre lettre que l'inconnue, ou que le solveur ne sait pas résoudre : marquée illisible ;
+- une ligne illisible, sans relation, avec plusieurs `=` (« une seule égalité par ligne »), avec une
+  autre lettre que l'inconnue, ou que le solveur ne sait pas résoudre : marquée illisible ; au-delà
+  de 20 lignes (`RESOLUTION_MAX_LINES`), rien n'est lu ;
 - garde de coût, AVANT le solveur : chaque exposant est un entier écrit d'au plus 10, et le degré
   écrit de la ligne (produit : somme, puissance : multiple) ne dépasse pas 20 ; sinon illisible
   (`(x+1)^{999}=…` coûtait des secondes, `((x+1)^{10})^{10}…` épuisait la mémoire) ;
@@ -781,3 +850,14 @@ mathAST (`solveEquation`) — aucune comparaison d'écriture entre les lignes :
 | 3x − 5 = 7 | `3x=12`                   | faux, « Termine ta résolution par « x = … ». »    |
 | 3x − 5 = 7 | `0=0`                     | faux (toutes les valeurs ≠ une solution)          |
 | 4/x = 5/3  | `12=5x`, `x=\frac{12}{5}` | juste                                             |
+
+**Inéquation et produit nul** (outil 89, phase 0 du 2026-12-01). L'énoncé peut être une
+**inéquation** : les lignes sont des inégalités, comparées par leurs ensembles de solutions
+(`solveInequality`), la dernière s'écrit `x ⩽ valeur` (x à gauche ; `-3 ⩾ x` reçoit « Écris x à
+gauche ») ; une ligne qui garde le sens alors qu'il fallait le changer (`-2x ⩾ 6` puis `x ⩾ -3`)
+reçoit « en multipliant ou en divisant par un nombre négatif, on change le sens ». Ou un **produit
+nul** : une ligne `x-1=0 \text{ ou } x+2=0` réunit les solutions de ses morceaux (quatre au plus),
+la dernière est `x = 1 ou x = -2`, dans n'importe quel ordre ; « et » à la place de « ou » reçoit
+« écris « ou » entre les solutions ».
+
+_Vérifié le 2026-12-08._

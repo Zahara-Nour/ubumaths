@@ -2,14 +2,17 @@
  * Integration Tests: Curriculum tracking — alimentation & coverage (Phase 1, brique 2)
  * ====================================================================================
  *
- * Exercises the tagging + cahier-de-texte alimentation endpoints:
+ * Exercises the tagging + cahier-de-texte coverage endpoints:
  *   - /api/teacher/curriculum/exercise-tags             (GET, POST, DELETE)
- *   - /api/teacher/curriculum/activities                (GET, POST)
- *   - /api/teacher/curriculum/activities/[activityId]   (DELETE)
- *   - /api/teacher/curriculum/coverage                  (GET, POST, DELETE)
+ *   - /api/teacher/curriculum/coverage                  (GET : bilan, lecture seule)
+ *   - /api/teacher/curriculum/coverage/preview          (POST : calcul à blanc, PR 4)
  *
- * Core behaviour: AUTO coverage is materialized from tagged exercise activities
- * (reconcileAutoCoverage) and coexists with the teacher's MANUAL checks.
+ * Core behaviour: AUTO coverage is materialized from the resources cited in the
+ * session text and homework (reconcileCoverage). Les anciennes « activités »
+ * (routes supprimées en PR 6, table `journal_entry_activities` supprimée le
+ * 2026-12-09) n'existent plus. Depuis la PR 3 du chantier
+ * `cahier-de-texte` (2026-12-08), la couche MANUELLE vient des pastilles
+ * `[[point:…]]` du texte : plus de case cochée.
  *
  * Requires local Supabase (`pnpm db:start` + `pnpm db:reset`).
  *
@@ -26,18 +29,14 @@ import {
 	POST as tagsPOST,
 	DELETE as tagsDELETE
 } from '../../src/routes/api/teacher/curriculum/exercise-tags/+server';
-import {
-	GET as actGET,
-	POST as actPOST
-} from '../../src/routes/api/teacher/curriculum/activities/+server';
-import { DELETE as actDELETE } from '../../src/routes/api/teacher/curriculum/activities/[activityId]/+server';
-import {
-	GET as covGET,
-	POST as covPOST,
-	DELETE as covDELETE
-} from '../../src/routes/api/teacher/curriculum/coverage/+server';
+import { GET as covGET } from '../../src/routes/api/teacher/curriculum/coverage/+server';
+import { POST as previewPOST } from '../../src/routes/api/teacher/curriculum/coverage/preview/+server';
 
-import { reconcileAutoCoverage } from '#lib/server/curriculum-coverage.ts';
+import {
+	computeEntryCoverage,
+	EntryNotReadableError,
+	reconcileCoverage
+} from '#lib/server/curriculum-coverage.ts';
 import { fetchWorksheetCitations } from '#lib/server/worksheets/citations.ts';
 import { latestTestVersionId } from '../helpers/database/trigger-test-helpers';
 import {
@@ -326,41 +325,63 @@ function urlWith(query: Record<string, string>): URL {
 	return u;
 }
 
-/** Read the coverage of an entry as Map<point_id, source>. */
+/** Lignes de couverture écrites pour la séance, en Map<point_id, source>. */
 async function coverageMap(ctx: Ctx): Promise<Map<string, string>> {
-	const res = await covGET({
-		url: urlWith({ entry_id: ctx.entryId }),
-		locals: buildLocals(ctx.teacherUser)
-	} as never);
-	const data = await res.json();
-	return new Map(
-		(data.coverage as { point_id: string; source: string }[]).map((c) => [c.point_id, c.source])
-	);
+	const { data, error } = await service
+		.from('journal_entry_points')
+		.select('point_id, source')
+		.eq('entry_id', ctx.entryId);
+	if (error) throw new Error(`lecture de la couverture : ${error.message}`);
+	return new Map((data ?? []).map((c) => [c.point_id, c.source]));
 }
 
-async function addExerciseActivity(ctx: Ctx, exerciseId: string): Promise<string> {
-	const res = await actPOST({
-		request: req({ entry_id: ctx.entryId, kind: 'exercise', exercise_id: exerciseId }),
-		locals: buildLocals(ctx.teacherUser)
-	} as never);
-	const data = await res.json();
-	return data.activity.id as string;
+/**
+ * Donne à la classe de la séance le niveau des points de test : une pastille
+ * ne compte que pour un point du programme de la classe (ou de sa liste
+ * d'automatismes), et une classe sans niveau n'en a pas (revue F10 de la PR 3).
+ */
+async function setClassGrade(ctx: Ctx): Promise<void> {
+	const { error } = await service
+		.from('classes')
+		.update({ grade: TEST_GRADE })
+		.eq('id', ctx.classId);
+	if (error) throw new Error(`niveau de la classe : ${error.message}`);
 }
 
-/** Ajoute une activité d'un type quelconque et renvoie la réponse brute. */
-async function addActivity(ctx: Ctx, body: Record<string, unknown>): Promise<Response> {
-	return actPOST({
-		request: req({ entry_id: ctx.entryId, ...body }),
-		locals: buildLocals(ctx.teacherUser)
-	} as never);
+/**
+ * Ajoute une pastille `[[point:…]]` au texte de la séance, puis réconcilie comme
+ * l'enregistrement (la couche manuelle depuis la PR 3 du chantier cahier-de-texte).
+ */
+async function addPastille(ctx: Ctx, pointId: string): Promise<void> {
+	await setClassGrade(ctx);
+	const { data, error } = await service
+		.from('class_journal_entries')
+		.select('lesson_content')
+		.eq('id', ctx.entryId)
+		.single();
+	if (error) throw new Error(`lecture du contenu : ${error.message}`);
+	const content = `${data.lesson_content ?? ''} [[point:${pointId}|Point]]`;
+	const { error: upErr } = await service
+		.from('class_journal_entries')
+		.update({ lesson_content: content })
+		.eq('id', ctx.entryId);
+	if (upErr) throw new Error(`écriture du contenu : ${upErr.message}`);
+	await reconcileCoverage(service, ctx.entryId);
 }
 
-/** Idem, mais renvoie directement l'identifiant de l'activité créée. */
-async function addActivityId(ctx: Ctx, body: Record<string, unknown>): Promise<string> {
-	const res = await addActivity(ctx, body);
-	const data = await res.json();
-	if (res.status !== 201) throw new Error(`activité refusée (${res.status}) : ${data.error}`);
-	return data.activity.id as string;
+/** Écrit le contenu de la séance, sans réconcilier (comme le fait l'enregistrement avant le calcul). */
+async function setLesson(ctx: Ctx, html: string): Promise<void> {
+	const { error } = await service
+		.from('class_journal_entries' as never)
+		.update({ lesson_content: html } as never)
+		.eq('id', ctx.entryId);
+	if (error) throw new Error(`écriture du contenu : ${error.message}`);
+}
+
+/** Écrit le contenu de la séance, puis réconcilie comme le fait l'action de sauvegarde. */
+async function writeLesson(ctx: Ctx, html: string): Promise<void> {
+	await setLesson(ctx, html);
+	await reconcileCoverage(service, ctx.entryId);
 }
 
 // ============================================================================
@@ -448,97 +469,11 @@ describe('Exercise tagging', () => {
 });
 
 // ============================================================================
-// 2. Activities
-// ============================================================================
-
-describe('Journal entry activities', () => {
-	it('adds an exercise activity (201)', async () => {
-		expect.assertions(2);
-		const ctx = await setup();
-		const exId = await makeTaggedExercise(ctx.teacher.id, []);
-		const res = await actPOST({
-			request: req({ entry_id: ctx.entryId, kind: 'exercise', exercise_id: exId }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(res.status).toBe(201);
-		expect((await res.json()).activity).toMatchObject({ kind: 'exercise', exercise_id: exId });
-	});
-
-	it('adds a course activity with a free label (201)', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const res = await actPOST({
-			request: req({ entry_id: ctx.entryId, kind: 'course', label: 'Définition d’une fraction' }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(res.status).toBe(201);
-	});
-
-	it('returns 400 for a course activity without chapter nor label', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const res = await actPOST({
-			request: req({ entry_id: ctx.entryId, kind: 'course' }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(res.status).toBe(400);
-	});
-
-	it('adds a textbook activity with a reference (201)', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const res = await actPOST({
-			request: req({
-				entry_id: ctx.entryId,
-				kind: 'textbook',
-				textbook_ref: { label: 'Sésamath 6e p.42 n°12', page: '42', numero: '12' }
-			}),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(res.status).toBe(201);
-	});
-
-	it('returns 400 for a textbook activity without a reference', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const res = await actPOST({
-			request: req({ entry_id: ctx.entryId, kind: 'textbook' }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(res.status).toBe(400);
-	});
-
-	it('lists activities of an entry', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		await actPOST({
-			request: req({ entry_id: ctx.entryId, kind: 'course', label: 'A' }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		const res = await actGET({
-			url: urlWith({ entry_id: ctx.entryId }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect((await res.json()).activities).toHaveLength(1);
-	});
-
-	it('returns 404 when deleting a missing activity', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const res = await actDELETE({
-			locals: buildLocals(ctx.teacherUser),
-			params: { activityId: crypto.randomUUID() }
-		} as never);
-		expect(res.status).toBe(404);
-	});
-});
-
-// ============================================================================
-// 3. Auto coverage reconciliation (the core)
+// 2. Réconciliation de la couverture auto (le cœur)
 // ============================================================================
 
 describe('Auto coverage reconciliation', () => {
-	it('materializes auto coverage from tagged exercises and reconciles on add/remove', async () => {
+	it('matérialise la couverture auto des exercices cités et la réconcilie à chaque ajout/retrait', async () => {
 		expect.assertions(8);
 		const ctx = await setup();
 		const notion = await makeNotion();
@@ -551,42 +486,32 @@ describe('Auto coverage reconciliation', () => {
 
 		const e1 = await makeTaggedExercise(ctx.teacher.id, [p1, p2]);
 		const e2 = await makeTaggedExercise(ctx.teacher.id, [p2, p3]);
+		const ref1 = `[[exercise:${e1}|E1]]`;
+		const ref2 = `[[exercise:${e2}|E2]]`;
 
-		// Add E1 → coverage {P1, P2} auto
-		const a1 = await addExerciseActivity(ctx, e1);
+		// Cite E1 → couverture {P1, P2} auto
+		await writeLesson(ctx, `<p>${ref1}</p>`);
 		let cov = await coverageMap(ctx);
 		expect(cov.size).toBe(2);
 		expect(cov.get(p1)).toBe('auto');
 		expect(cov.get(p2)).toBe('auto');
 
-		// Add E2 → coverage {P1, P2, P3} (P2 deduped)
-		await addExerciseActivity(ctx, e2);
+		// Cite aussi E2 → {P1, P2, P3} (P2 dédoublonné)
+		await writeLesson(ctx, `<p>${ref1} ${ref2}</p>`);
 		cov = await coverageMap(ctx);
 		expect(cov.size).toBe(3);
 		expect(cov.get(p3)).toBe('auto');
 
-		// Remove E1 → P1 dropped (no longer backed), P2 kept (E2), P3 kept
-		await actDELETE({ locals: buildLocals(ctx.teacherUser), params: { activityId: a1 } } as never);
+		// Retire E1 → P1 part (plus rien ne le porte), P2 reste (E2), P3 aussi
+		await writeLesson(ctx, `<p>${ref2}</p>`);
 		cov = await coverageMap(ctx);
 		expect(cov.has(p1)).toBe(false);
 		expect(cov.size).toBe(2);
 
-		// Manual P4 + remove E2 → only P4 (manual) remains
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: p4 }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		const acts = await actGET({
-			url: urlWith({ entry_id: ctx.entryId }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		const e2act = (await acts.json()).activities.find(
-			(a: { exercise_id: string | null; id: string }) => a.exercise_id === e2
-		);
-		await actDELETE({
-			locals: buildLocals(ctx.teacherUser),
-			params: { activityId: e2act.id }
-		} as never);
+		// Pastille P4 + retrait de E2 → seul P4 (manual) reste
+		await writeLesson(ctx, `<p>${ref2}</p>`);
+		await addPastille(ctx, p4);
+		await writeLesson(ctx, `<p>[[point:${p4}|Point]]</p>`);
 		cov = await coverageMap(ctx);
 		expect([...cov.entries()]).toEqual([[p4, 'manual']]);
 	});
@@ -605,16 +530,6 @@ describe('Auto coverage reconciliation', () => {
  * à faire remonter les points travaillés.
  */
 describe('Références dans le contenu de la séance', () => {
-	/** Écrit le contenu de la séance, puis réconcilie comme le fait l'action de sauvegarde. */
-	async function writeLesson(ctx: Ctx, html: string): Promise<void> {
-		const { error } = await service
-			.from('class_journal_entries' as never)
-			.update({ lesson_content: html } as never)
-			.eq('id', ctx.entryId);
-		if (error) throw new Error(`écriture du contenu : ${error.message}`);
-		await reconcileAutoCoverage(service, ctx.entryId);
-	}
-
 	/** Une fiche vide, prête à recevoir des exercices. */
 	async function makeWorksheet(teacherId: string): Promise<string> {
 		const { data, error } = await service
@@ -708,7 +623,7 @@ describe('Références dans le contenu de la séance', () => {
 		} as never);
 		expect(error).toBeNull();
 
-		await reconcileAutoCoverage(service, ctx.entryId);
+		await reconcileCoverage(service, ctx.entryId);
 
 		const cov = await coverageMap(ctx);
 		expect(cov.has(point)).toBe(true);
@@ -734,14 +649,14 @@ describe('Références dans le contenu de la séance', () => {
 			} as never)
 			.select('id')
 			.single();
-		await reconcileAutoCoverage(service, ctx.entryId);
+		await reconcileCoverage(service, ctx.entryId);
 		expect((await coverageMap(ctx)).get(point)).toBe('auto');
 
 		await service
 			.from('journal_entry_homework' as never)
 			.delete()
 			.eq('id', present(travail, 'devoir inséré').id);
-		await reconcileAutoCoverage(service, ctx.entryId);
+		await reconcileCoverage(service, ctx.entryId);
 
 		expect((await coverageMap(ctx)).has(point)).toBe(false);
 	});
@@ -831,7 +746,7 @@ describe('Références dans le contenu de la séance', () => {
 			.from('class_journal_entries' as never)
 			.update({ lesson_content: `<p>[[worksheet:${fiche}#1,7|Fiche]]</p>` } as never)
 			.eq('id', ctx.entryId);
-		const rapport = await reconcileAutoCoverage(service, ctx.entryId);
+		const rapport = await reconcileCoverage(service, ctx.entryId);
 
 		// Le numéro valide compte quand même : une coquille ne doit pas tout perdre.
 		expect((await coverageMap(ctx)).has(point)).toBe(true);
@@ -855,31 +770,25 @@ describe('Références dans le contenu de la séance', () => {
 		expect((await coverageMap(ctx)).has(point)).toBe(false);
 	});
 
-	it('ne touche jamais un point coché à la main', async () => {
+	it('le texte fait foi : une pastille effacée du texte retire son point', async () => {
 		expect.assertions(2);
 		const ctx = await setup();
-		const manual = await svcNewPoint(await makeNotion(), 'P-manuel');
+		const point = await svcNewPoint(await makeNotion(), 'P-pastille');
 
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: manual }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
+		await addPastille(ctx, point);
+		expect((await coverageMap(ctx)).get(point)).toBe('manual');
 
 		await writeLesson(ctx, '<p>Aucune citation ici.</p>');
-
-		const cov = await coverageMap(ctx);
-		expect(cov.get(manual)).toBe('manual');
-		expect(cov.size).toBe(1);
+		expect((await coverageMap(ctx)).size).toBe(0);
 	});
 
-	it('dédoublonne un exercice cité deux fois, et cité en plus comme activité', async () => {
+	it('dédoublonne un exercice cité deux fois', async () => {
 		expect.assertions(1);
 		const ctx = await setup();
 		const notion = await makeNotion();
 		const point = await svcNewPoint(notion, 'P-doublon');
 		const exercise = await makeTaggedExercise(ctx.teacher.id, [point]);
 
-		await addExerciseActivity(ctx, exercise);
 		await writeLesson(
 			ctx,
 			`<p>[[exercise:${exercise}|Une fois]] puis [[exercise:${exercise}|deux fois]]</p>`
@@ -895,74 +804,234 @@ describe('Références dans le contenu de la séance', () => {
 // 4. Manual coverage
 // ============================================================================
 
-describe('Manual coverage', () => {
-	it('checks a point manually (201, source manual) and is idempotent', async () => {
+describe('Pastilles de points (chantier cahier-de-texte, PR 3)', () => {
+	it('une pastille écrit son point en manual, une fois même citée deux fois', async () => {
+		expect.assertions(2);
+		const ctx = await setup();
+		const point = await svcNewPoint(await makeNotion(), 'P');
+
+		await addPastille(ctx, point);
+		await addPastille(ctx, point);
+		const cov = await coverageMap(ctx);
+		expect(cov.get(point)).toBe('manual');
+		expect(cov.size).toBe(1);
+	});
+
+	it('pastille sur un point cité : manual, et survit au retrait de la citation', async () => {
+		expect.assertions(2);
+		const ctx = await setup();
+		await setClassGrade(ctx);
+		const p1 = await svcNewPoint(await makeNotion(), 'P1');
+		const e1 = await makeTaggedExercise(ctx.teacher.id, [p1]);
+		const pastille = `[[point:${p1}|Point]]`;
+
+		await writeLesson(ctx, `<p>[[exercise:${e1}|Exercice]] ${pastille}</p>`);
+		expect((await coverageMap(ctx)).get(p1)).toBe('manual');
+
+		await writeLesson(ctx, `<p>${pastille}</p>`);
+		expect((await coverageMap(ctx)).get(p1)).toBe('manual');
+	});
+
+	it('une pastille de point archivé ne compte pas', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const point = await svcNewPoint(await makeNotion(), 'P-archive');
+		const { error } = await service
+			.from('curriculum_points')
+			.update({ archived_at: new Date().toISOString() })
+			.eq('id', point);
+		if (error) throw new Error(`archivage : ${error.message}`);
+
+		await addPastille(ctx, point);
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	it('une ancienne case cochée sans pastille part à la réconciliation', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const point = await svcNewPoint(await makeNotion(), 'P-coche');
+		const { error } = await service
+			.from('journal_entry_points')
+			.insert({ entry_id: ctx.entryId, point_id: point, source: 'manual' });
+		if (error) throw new Error(`case cochée : ${error.message}`);
+
+		await reconcileCoverage(service, ctx.entryId);
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	it('GET rend le bilan : chaque point avec ses origines', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const point = await svcNewPoint(await makeNotion(), 'P-origine');
+		const exercise = await makeTaggedExercise(ctx.teacher.id, [point]);
+		await writeLesson(ctx, `<p>[[exercise:${exercise}|Exercice]]</p>`);
+		await addPastille(ctx, point);
+
+		const res = await covGET({
+			url: urlWith({ entry_id: ctx.entryId }),
+			locals: buildLocals(ctx.teacherUser)
+		} as never);
+		expect(await res.json()).toEqual({
+			coverage: [
+				{
+					pointId: point,
+					origins: [{ kind: 'pastille' }, { kind: 'reference', label: 'Exercice' }]
+				}
+			]
+		});
+	});
+
+	it('une pastille d’un point d’un autre niveau que la classe ne compte pas (revue F10)', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const ailleurs = await svcNewPoint(await makeNotion(), 'P-ailleurs', '6');
+		await addPastille(ctx, ailleurs);
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	/** Audit de sécurité de la PR 3 : le chemin sous la RLS, pas en service-role. */
+	describe('sous la RLS (comptes réels)', () => {
+		async function clientOf(email: string): Promise<App.Locals['supabase']> {
+			return (await createAuthenticatedClient(email)) as unknown as App.Locals['supabase'];
+		}
+
+		async function writeAs(client: App.Locals['supabase'], ctx: Ctx, content: string) {
+			const { data, error } = await client
+				.from('class_journal_entries')
+				.update({ lesson_content: content })
+				.eq('id', ctx.entryId)
+				.select('id');
+			if (error) throw new Error(`écriture du contenu : ${error.message}`);
+			if ((data ?? []).length !== 1) throw new Error('écriture du contenu refusée (RLS)');
+		}
+
+		it('le prof : pastille écrite puis effacée, la couverture suit ; GET la rend', async () => {
+			expect.assertions(4);
+			const ctx = await setup();
+			await setClassGrade(ctx);
+			const point = await svcNewPoint(await makeNotion(), 'P-rls');
+			const prof = await clientOf(ctx.teacher.email);
+
+			await writeAs(prof, ctx, `Tangente [[point:${point}|Tangente]]`);
+			await reconcileCoverage(prof, ctx.entryId);
+			expect((await coverageMap(ctx)).get(point)).toBe('manual');
+
+			const res = await covGET({
+				url: urlWith({ entry_id: ctx.entryId }),
+				locals: { ...buildLocals(ctx.teacherUser), supabase: prof } as App.Locals
+			} as never);
+			expect(res.status).toBe(200);
+			expect(await res.json()).toEqual({
+				coverage: [{ pointId: point, origins: [{ kind: 'pastille' }] }]
+			});
+
+			await writeAs(prof, ctx, 'Plus de pastille.');
+			await reconcileCoverage(prof, ctx.entryId);
+			expect((await coverageMap(ctx)).size).toBe(0);
+		});
+
+		it('un élève : la séance lui est illisible, rien n’est calculé ni effacé (revue F3)', async () => {
+			expect.assertions(3);
+			const ctx = await setup();
+			await setClassGrade(ctx);
+			const point = await svcNewPoint(await makeNotion(), 'P-eleve');
+			await addPastille(ctx, point);
+			expect((await coverageMap(ctx)).get(point)).toBe('manual');
+
+			const student = await TestData.profile().withRole('student').create();
+			const eleve = await clientOf(student.email);
+			await expect(computeEntryCoverage(eleve, ctx.entryId)).rejects.toBeInstanceOf(
+				EntryNotReadableError
+			);
+			await expect(reconcileCoverage(eleve, ctx.entryId)).rejects.toBeInstanceOf(
+				EntryNotReadableError
+			);
+		});
+
+		it('un élève : GET du bilan refusé (403), rien effacé', async () => {
+			expect.assertions(2);
+			const ctx = await setup();
+			const point = await svcNewPoint(await makeNotion(), 'P-eleve-get');
+			await addPastille(ctx, point);
+
+			const student = await TestData.profile().withRole('student').create();
+			await expect(
+				covGET({
+					url: urlWith({ entry_id: ctx.entryId }),
+					locals: {
+						...buildLocals({ id: student.id } as User),
+						supabase: await clientOf(student.email)
+					} as App.Locals
+				} as never)
+			).rejects.toMatchObject({ status: 403 });
+			expect((await coverageMap(ctx)).get(point)).toBe('manual');
+		});
+	});
+});
+
+describe('Calcul à blanc (chantier cahier-de-texte, PR 4)', () => {
+	async function clientOf(email: string): Promise<App.Locals['supabase']> {
+		return (await createAuthenticatedClient(email)) as unknown as App.Locals['supabase'];
+	}
+
+	function previewRequest(body: unknown): Request {
+		return new Request('http://localhost/api/teacher/curriculum/coverage/preview', {
+			method: 'POST',
+			body: JSON.stringify(body)
+		});
+	}
+
+	it('le prof : texte NON enregistré → bilan et points de la référence, rien d’écrit', async () => {
 		expect.assertions(3);
 		const ctx = await setup();
-		const point = await svcNewPoint(await makeNotion(), 'P');
+		await setClassGrade(ctx);
+		const point = await svcNewPoint(await makeNotion(), 'P-blanc');
+		const exercise = await makeTaggedExercise(ctx.teacher.id, [point]);
+		const prof = await clientOf(ctx.teacher.email);
 
-		const r1 = await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
+		const res = await previewPOST({
+			request: previewRequest({
+				class_id: ctx.classId,
+				entry_id: ctx.entryId,
+				contents: [`Exercice [[exercise:${exercise}|Dériver]]`]
+			}),
+			locals: { ...buildLocals(ctx.teacherUser), supabase: prof } as App.Locals
 		} as never);
-		expect(r1.status).toBe(201);
-		expect((await r1.json()).coverage.source).toBe('manual');
-
-		const r2 = await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect(r2.status).toBe(200); // already covered
+		expect(res.status).toBe(200);
+		expect(await res.json()).toEqual({
+			coverage: [{ pointId: point, origins: [{ kind: 'reference', label: 'Dériver' }] }],
+			pointsByReference: { [`exercise:${exercise}`]: [point] }
+		});
+		// A3 : rien n'est écrit avant « Enregistrer »
+		expect((await coverageMap(ctx)).size).toBe(0);
 	});
 
-	it('unchecks a point', async () => {
+	it('séance d’une autre classe : 404, ses points ne fuient pas', async () => {
 		expect.assertions(1);
 		const ctx = await setup();
-		const point = await svcNewPoint(await makeNotion(), 'P');
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		await covDELETE({
-			url: urlWith({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		const cov = await coverageMap(ctx);
-		expect(cov.size).toBe(0);
-	});
+		const autre = await TestData.class().create();
+		const prof = await clientOf(ctx.teacher.email);
 
-	it('décocher un point non coché : 404, pas un faux succès', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const point = await svcNewPoint(await makeNotion(), 'P');
-		const res = await covDELETE({
-			url: urlWith({ entry_id: ctx.entryId, point_id: point }),
-			locals: buildLocals(ctx.teacherUser)
+		const res = await previewPOST({
+			request: previewRequest({ class_id: autre.id, entry_id: ctx.entryId, contents: [''] }),
+			locals: { ...buildLocals(ctx.teacherUser), supabase: prof } as App.Locals
 		} as never);
 		expect(res.status).toBe(404);
 	});
 
-	it('promotes an auto point to manual when checked, so it survives reconcile', async () => {
-		expect.assertions(3);
+	it('un élève : refusé (403)', async () => {
+		expect.assertions(1);
 		const ctx = await setup();
-		const p1 = await svcNewPoint(await makeNotion(), 'P1');
-		const e1 = await makeTaggedExercise(ctx.teacher.id, [p1]);
-
-		const a1 = await addExerciseActivity(ctx, e1);
-		let cov = await coverageMap(ctx);
-		expect(cov.get(p1)).toBe('auto');
-
-		// Teacher manually checks the same point → promoted to manual.
-		const res = await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: p1 }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		expect((await res.json()).coverage.source).toBe('manual');
-
-		// Removing the backing exercise must NOT drop the now-manual point.
-		await actDELETE({ locals: buildLocals(ctx.teacherUser), params: { activityId: a1 } } as never);
-		cov = await coverageMap(ctx);
-		expect(cov.get(p1)).toBe('manual');
+		const student = await TestData.profile().withRole('student').create();
+		await expect(
+			previewPOST({
+				request: previewRequest({ class_id: ctx.classId, entry_id: null, contents: [''] }),
+				locals: {
+					...buildLocals({ id: student.id } as User),
+					supabase: await clientOf(student.email)
+				} as App.Locals
+			} as never)
+		).rejects.toMatchObject({ status: 403 });
 	});
 });
 
@@ -997,14 +1066,11 @@ describe('RLS & constraints', () => {
 		expect(error?.code).toBe('42501');
 	});
 
-	it('rejects an activity with an inconsistent kind shape (CHECK)', async () => {
+	// Table des anciennes activités supprimée (2026-12-09, après la PR 6)
+	it('la table des anciennes activités n’existe plus', async () => {
 		expect.assertions(1);
-		const ctx = await setup();
-		// kind='exercise' but no exercise_id → kind_shape CHECK violation
-		const { error } = await service
-			.from('journal_entry_activities' as never)
-			.insert({ entry_id: ctx.entryId, kind: 'exercise', exercise_id: null } as never);
-		expect(error?.code).toBe('23514');
+		const { error } = await service.from('journal_entry_activities' as never).select('id');
+		expect(error?.code).toBe('PGRST205');
 	});
 
 	it('rejects an invalid coverage source (CHECK)', async () => {
@@ -1019,55 +1085,50 @@ describe('RLS & constraints', () => {
 });
 
 // ============================================================================
-// 6. Questions comme activités
+// 6. Questions citées dans le contenu
 // ============================================================================
 
-describe('Question activities', () => {
-	it('materializes the question’s points and drops them on removal', async () => {
+describe('Questions citées dans le contenu', () => {
+	it('apporte les points de la question, et les retire avec la citation', async () => {
 		expect.assertions(6);
 		const ctx = await setup();
 		const notion = await makeNotion();
 		const [p1, p2] = [await svcNewPoint(notion, 'P1', '5'), await svcNewPoint(notion, 'P2', '4')];
 		const { id: template } = await makeTaggedTemplate([p1, p2], { notionId: notion });
 
-		const activity = await addActivityId(ctx, {
-			kind: 'question',
-			question_template_id: template
-		});
+		await writeLesson(ctx, `<p>[[question:${template}|Question]]</p>`);
 		let cov = await coverageMap(ctx);
 		expect(cov.size).toBe(2);
 		expect(cov.get(p1)).toBe('auto');
 		expect(cov.get(p2)).toBe('auto');
 
-		await actDELETE({
-			locals: buildLocals(ctx.teacherUser),
-			params: { activityId: activity }
-		} as never);
+		await writeLesson(ctx, '<p>Plus de question.</p>');
 		cov = await coverageMap(ctx);
 		expect(cov.size).toBe(0);
 		expect(cov.has(p1)).toBe(false);
 		expect(cov.has(p2)).toBe(false);
 	});
 
-	it('accepts an untagged question without covering anything', async () => {
-		expect.assertions(2);
+	it('une question sans point n’apporte rien', async () => {
+		expect.assertions(1);
 		const ctx = await setup();
 		const { id: template } = await makeTaggedTemplate([]);
 
-		const res = await addActivity(ctx, { kind: 'question', question_template_id: template });
-		expect(res.status).toBe(201);
+		await writeLesson(ctx, `<p>[[question:${template}|Question]]</p>`);
 		expect((await coverageMap(ctx)).size).toBe(0);
 	});
 
-	it('counts a point once when the same question is added twice', async () => {
+	it('compte un point une seule fois quand la même question est citée deux fois', async () => {
 		expect.assertions(2);
 		const ctx = await setup();
 		const notion = await makeNotion();
 		const point = await svcNewPoint(notion, 'P-unique');
 		const { id: template } = await makeTaggedTemplate([point], { notionId: notion });
 
-		await addActivityId(ctx, { kind: 'question', question_template_id: template });
-		await addActivityId(ctx, { kind: 'question', question_template_id: template });
+		await writeLesson(
+			ctx,
+			`<p>[[question:${template}|Une fois]] puis [[question:${template}|deux fois]]</p>`
+		);
 
 		const cov = await coverageMap(ctx);
 		expect(cov.size).toBe(1);
@@ -1075,9 +1136,9 @@ describe('Question activities', () => {
 	});
 
 	// Décision de spécification : on stocke tous les points tagués, y compris ceux
-	// d'un autre niveau que la classe. L'information est vraie ; c'est l'arbre
-	// affiché qui filtre, pas l'écriture.
-	it('stores points from another referential than the class grade', async () => {
+	// d'un autre niveau que la classe (classe sans niveau ici). L'information est
+	// vraie ; c'est l'arbre affiché qui filtre, pas l'écriture.
+	it('stocke les points d’un autre programme que le niveau de la classe', async () => {
 		expect.assertions(2);
 		const ctx = await setup();
 		const notion = await makeNotion();
@@ -1085,40 +1146,27 @@ describe('Question activities', () => {
 		const foreign = await svcNewPoint(notion, 'Autre programme', '4');
 
 		const { id: template } = await makeTaggedTemplate([own, foreign], { notionId: notion });
-		await addActivityId(ctx, { kind: 'question', question_template_id: template });
+		await writeLesson(ctx, `<p>[[question:${template}|Question]]</p>`);
 
 		const cov = await coverageMap(ctx);
 		expect(cov.size).toBe(2);
 		expect(cov.get(foreign)).toBe('auto');
 	});
 
-	it('rejects an unknown question template (400)', async () => {
-		expect.assertions(2);
-		const ctx = await setup();
-		const res = await addActivity(ctx, {
-			kind: 'question',
-			question_template_id: crypto.randomUUID()
-		});
-		expect(res.status).toBe(400);
-		expect((await coverageMap(ctx)).size).toBe(0);
-	});
-
-	it('rejects kind=question without a template, at the database level (CHECK)', async () => {
+	it('une question inconnue n’apporte rien et ne casse pas l’enregistrement', async () => {
 		expect.assertions(1);
 		const ctx = await setup();
-		const { error } = await service
-			.from('journal_entry_activities' as never)
-			.insert({ entry_id: ctx.entryId, kind: 'question', question_template_id: null } as never);
-		expect(error?.code).toBe('23514');
+		await writeLesson(ctx, `<p>[[question:${crypto.randomUUID()}|Fantôme]]</p>`);
+		expect((await coverageMap(ctx)).size).toBe(0);
 	});
 });
 
 // ============================================================================
-// 7. Évaluations comme activités
+// 7. Évaluations citées dans le contenu
 // ============================================================================
 
-describe('Assessment activities', () => {
-	it('unions the points of every question its categories designate', async () => {
+describe('Évaluations citées dans le contenu', () => {
+	it('réunit les points de chaque question que sa série désigne', async () => {
 		expect.assertions(5);
 		const ctx = await setup();
 		const notion = await makeNotion();
@@ -1132,25 +1180,21 @@ describe('Assessment activities', () => {
 		const t2 = await makeTaggedTemplate([p2, p3], { notionId: notion });
 		const assessment = await makeAssessment(ctx.teacher.id, [t1.id, t2.id]);
 
-		const activity = await addActivityId(ctx, { kind: 'assessment', evaluation_id: assessment });
+		await writeLesson(ctx, `<p>[[assessment:${assessment}|Contrôle]]</p>`);
 		let cov = await coverageMap(ctx);
 		expect(cov.size).toBe(3);
 		expect(cov.get(p1)).toBe('auto');
 		expect(cov.get(p3)).toBe('auto');
 
-		await actDELETE({
-			locals: buildLocals(ctx.teacherUser),
-			params: { activityId: activity }
-		} as never);
+		await writeLesson(ctx, '<p>Contrôle reporté.</p>');
 		cov = await coverageMap(ctx);
 		expect(cov.size).toBe(0);
 		expect(cov.has(p2)).toBe(false);
 	});
 
-	// Une catégorie ne désigne un template que par le quadruplet
-	// (thème, domaine, sous-domaine, niveau) et seulement s'il est publié. Une
-	// catégorie devenue muette ne doit pas emporter les autres avec elle.
-	it('ignores a category matching no published template', async () => {
+	// Une catégorie ne désigne un template que s'il est publié. Un modèle devenu
+	// muet ne doit pas emporter les autres avec lui.
+	it('ignore un modèle non publié de la série', async () => {
 		expect.assertions(2);
 		const ctx = await setup();
 		const notion = await makeNotion();
@@ -1159,32 +1203,25 @@ describe('Assessment activities', () => {
 		const draft = await makeTaggedTemplate([p2], { status: 'draft', notionId: notion });
 		const assessment = await makeAssessment(ctx.teacher.id, [live.id, draft.id]);
 
-		await addActivityId(ctx, { kind: 'assessment', evaluation_id: assessment });
+		await writeLesson(ctx, `<p>[[assessment:${assessment}|Contrôle]]</p>`);
 		const cov = await coverageMap(ctx);
 		expect(cov.size).toBe(1);
 		expect(cov.get(p1)).toBe('auto');
 	});
-
-	it('rejects an unknown assessment (400)', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const res = await addActivity(ctx, { kind: 'assessment', evaluation_id: crypto.randomUUID() });
-		expect(res.status).toBe(400);
-	});
 });
 
 // ============================================================================
-// 7bis. Séries comme activités (outil 108)
+// 7bis. Séries citées dans le contenu (outil 108)
 // ============================================================================
 
 /**
  * David, 2026-11-30 : dans le cahier de texte, on note une SÉRIE travaillée
  * (jamais les questions une par une). Ses modèles publiés apportent leurs
  * points, y compris ceux d'un autre niveau que la classe (automatismes de 2de
- * travaillés en 1re).
+ * travaillés en 1re). Depuis la PR 6, la série est CITÉE dans le texte.
  */
-describe('Series activities', () => {
-	it('apporte les points des modèles publiés de la série, et les retire avec elle', async () => {
+describe('Séries citées dans le contenu', () => {
+	it('apporte les points des modèles publiés de la série, et les retire avec la citation', async () => {
 		expect.assertions(5);
 		const ctx = await setup();
 		const notion = await makeNotion();
@@ -1196,16 +1233,13 @@ describe('Series activities', () => {
 		const t2 = await makeTaggedTemplate([older], { notionId: notion });
 		const series = await makeSeries(ctx.teacher.id, [t1.id, t2.id]);
 
-		const activity = await addActivityId(ctx, { kind: 'series', series_id: series });
+		await writeLesson(ctx, `<p>[[series:${series}|Série]]</p>`);
 		let cov = await coverageMap(ctx);
 		expect(cov.size).toBe(2);
 		expect(cov.get(own)).toBe('auto');
 		expect(cov.get(older)).toBe('auto');
 
-		await actDELETE({
-			locals: buildLocals(ctx.teacherUser),
-			params: { activityId: activity }
-		} as never);
+		await writeLesson(ctx, '<p>Série retirée.</p>');
 		cov = await coverageMap(ctx);
 		expect(cov.size).toBe(0);
 		expect(cov.has(older)).toBe(false);
@@ -1220,39 +1254,21 @@ describe('Series activities', () => {
 		const draft = await makeTaggedTemplate([p2], { status: 'draft', notionId: notion });
 		const series = await makeSeries(ctx.teacher.id, [live.id, draft.id]);
 
-		await addActivityId(ctx, { kind: 'series', series_id: series });
+		await writeLesson(ctx, `<p>[[series:${series}|Série]]</p>`);
 		const cov = await coverageMap(ctx);
 		expect(cov.size).toBe(1);
 		expect(cov.get(p1)).toBe('auto');
 	});
 
-	it('la liste des activités rend la série', async () => {
-		expect.assertions(2);
-		const ctx = await setup();
-		// Une série ne peut pas être vide (CHECK `series_items_non_empty`)
-		const { id: template } = await makeTaggedTemplate([]);
-		const series = await makeSeries(ctx.teacher.id, [template]);
-		await addActivityId(ctx, { kind: 'series', series_id: series });
-
-		const res = await actGET({
-			url: urlWith({ entry_id: ctx.entryId }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
-		const { activities } = (await res.json()) as {
-			activities: { kind: string; series_id: string | null }[];
-		};
-		expect(activities).toHaveLength(1);
-		expect(activities[0]).toMatchObject({ kind: 'series', series_id: series });
-	});
-
-	it('série supprimée : sa ligne part du cahier, et ses points avec elle', async () => {
+	it('série supprimée : ses points partent à la réconciliation suivante', async () => {
 		expect.assertions(2);
 		const ctx = await setup();
 		const notion = await makeNotion();
 		const point = await svcNewPoint(notion, 'P');
 		const template = await makeTaggedTemplate([point], { notionId: notion });
 		const series = await makeSeries(ctx.teacher.id, [template.id]);
-		await addActivityId(ctx, { kind: 'series', series_id: series });
+		await writeLesson(ctx, `<p>[[series:${series}|Série]]</p>`);
+		expect((await coverageMap(ctx)).get(point)).toBe('auto');
 
 		const { error } = await service
 			.from('series' as never)
@@ -1260,21 +1276,9 @@ describe('Series activities', () => {
 			.eq('id', series);
 		if (error) throw new Error(`suppression de la série : ${error.message}`);
 
-		const { data } = await service
-			.from('journal_entry_activities')
-			.select('id')
-			.eq('entry_id', ctx.entryId);
-		expect(data ?? []).toHaveLength(0);
 		// La couverture se recalcule au prochain enregistrement de la séance
-		await reconcileAutoCoverage(service as unknown as App.Locals['supabase'], ctx.entryId);
+		await reconcileCoverage(service as unknown as App.Locals['supabase'], ctx.entryId);
 		expect((await coverageMap(ctx)).size).toBe(0);
-	});
-
-	it('refuse une série inconnue (400)', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const res = await addActivity(ctx, { kind: 'series', series_id: crypto.randomUUID() });
-		expect(res.status).toBe(400);
 	});
 
 	/**
@@ -1286,10 +1290,7 @@ describe('Series activities', () => {
 	it('garde le point d’un autre niveau quand il est dans la liste d’automatismes de la classe', async () => {
 		expect.assertions(3);
 		const ctx = await setup();
-		await service
-			.from('classes' as never)
-			.update({ grade: TEST_GRADE } as never)
-			.eq('id', ctx.classId);
+		await setClassGrade(ctx);
 		const notion = await makeNotion();
 		const [own, listed, foreign] = [
 			await svcNewPoint(notion, 'Niveau de la classe', TEST_GRADE),
@@ -1303,7 +1304,7 @@ describe('Series activities', () => {
 		const template = await makeTaggedTemplate([own, listed, foreign], { notionId: notion });
 		const series = await makeSeries(ctx.teacher.id, [template.id]);
 
-		await addActivityId(ctx, { kind: 'series', series_id: series });
+		await writeLesson(ctx, `<p>[[series:${series}|Série]]</p>`);
 		const cov = await coverageMap(ctx);
 		expect(cov.get(own)).toBe('auto');
 		expect(cov.get(listed)).toBe('auto');
@@ -1313,87 +1314,52 @@ describe('Series activities', () => {
 
 	/** Audit de sécurité (2026-12-01) : prouver le chemin sous la RLS, pas en service-role. */
 	describe('sous la RLS (comptes réels)', () => {
-		async function asUser(email: string, id: string): Promise<App.Locals> {
-			const client = await createAuthenticatedClient(email);
-			return {
-				supabase: client as unknown as App.Locals['supabase'],
-				safeGetSession: vi.fn().mockResolvedValue({ user: { id } }),
-				user: { id } as User,
-				profile: null,
-				requestId: crypto.randomUUID()
-			} as unknown as App.Locals;
-		}
-
 		it('le prof propriétaire de la série obtient ses points', async () => {
-			expect.assertions(2);
+			expect.assertions(1);
 			const ctx = await setup();
 			const notion = await makeNotion();
 			const point = await svcNewPoint(notion, 'P');
 			const template = await makeTaggedTemplate([point], { notionId: notion });
 			const series = await makeSeries(ctx.teacher.id, [template.id]);
+			await setLesson(ctx, `<p>[[series:${series}|Série]]</p>`);
 
-			const res = await actPOST({
-				request: req({ entry_id: ctx.entryId, kind: 'series', series_id: series }),
-				locals: await asUser(ctx.teacher.email, ctx.teacher.id)
-			} as never);
-			expect(res.status).toBe(201);
+			const prof = (await createAuthenticatedClient(
+				ctx.teacher.email
+			)) as unknown as App.Locals['supabase'];
+			await reconcileCoverage(prof, ctx.entryId);
 			expect((await coverageMap(ctx)).get(point)).toBe('auto');
 		});
 
 		// Mono-professeur : un seul compte prof existe ; la série d'un AUTRE compte est
 		// donc celle d'un admin, que le prof ne lit pas (`series_select_owner`).
-		it('une série que le prof ne peut pas lire est refusée (400) et n’apporte rien', async () => {
-			expect.assertions(2);
+		it('une série que le prof ne peut pas lire n’apporte rien', async () => {
+			expect.assertions(1);
 			const ctx = await setup();
 			const other = await TestData.profile().withRole('admin').create();
 			const notion = await makeNotion();
 			const point = await svcNewPoint(notion, 'P');
 			const template = await makeTaggedTemplate([point], { notionId: notion });
 			const series = await makeSeries(other.id, [template.id]);
+			await setLesson(ctx, `<p>[[series:${series}|Série]]</p>`);
 
-			const res = await actPOST({
-				request: req({ entry_id: ctx.entryId, kind: 'series', series_id: series }),
-				locals: await asUser(ctx.teacher.email, ctx.teacher.id)
-			} as never);
-			expect(res.status).toBe(400);
+			const prof = (await createAuthenticatedClient(
+				ctx.teacher.email
+			)) as unknown as App.Locals['supabase'];
+			await reconcileCoverage(prof, ctx.entryId);
 			expect((await coverageMap(ctx)).size).toBe(0);
 		});
-
-		it('un élève ne peut pas noter une série dans une séance (RLS 42501)', async () => {
-			expect.assertions(1);
-			const ctx = await setup();
-			const template = await makeTaggedTemplate([]);
-			const series = await makeSeries(ctx.teacher.id, [template.id]);
-			const student = await TestData.profile().withRole('student').create();
-			const client = (await createAuthenticatedClient(
-				student.email
-			)) as unknown as SupabaseClient<Database>;
-			const { error } = await client
-				.from('journal_entry_activities' as never)
-				.insert({ entry_id: ctx.entryId, kind: 'series', series_id: series } as never);
-			expect(error?.code).toBe('42501');
-		});
-	});
-
-	it('refuse kind=series sans série, en base (CHECK)', async () => {
-		expect.assertions(1);
-		const ctx = await setup();
-		const { error } = await service
-			.from('journal_entry_activities' as never)
-			.insert({ entry_id: ctx.entryId, kind: 'series' } as never);
-		expect(error?.code).toBe('23514');
 	});
 });
 
 // ============================================================================
-// 8. Les trois sources cohabitent
+// 8. Les sources cohabitent
 // ============================================================================
 
 describe('Mixed sources', () => {
-	it('unions exercise, question and assessment, and keeps the manual layer', async () => {
+	it('réunit exercice, question et évaluation cités, et garde la couche des pastilles', async () => {
 		expect.assertions(6);
 		const ctx = await setup();
-		// Exercice et coche manuelle : points neufs (Q2, B2 ; B3 : la couverture auto les filtre aussi).
+		// Exercice et pastille : points neufs (Q2, B2 ; B3 : la couverture auto les filtre aussi).
 		const [pe, pm] = [
 			await svcNewPoint(await makeNotion(), 'Exercice'),
 			await svcNewPoint(await makeNotion(), 'Manuel')
@@ -1410,28 +1376,25 @@ describe('Mixed sources', () => {
 		const inAssessment = await makeTaggedTemplate([pa, pq], { notionId: notion });
 		const assessment = await makeAssessment(ctx.teacher.id, [inAssessment.id]);
 
-		await addExerciseActivity(ctx, exercise);
-		const qAct = await addActivityId(ctx, {
-			kind: 'question',
-			question_template_id: question.id
-		});
-		await addActivityId(ctx, { kind: 'assessment', evaluation_id: assessment });
-		await covPOST({
-			request: req({ entry_id: ctx.entryId, point_id: pm }),
-			locals: buildLocals(ctx.teacherUser)
-		} as never);
+		const exerciseRef = `[[exercise:${exercise}|Exercice]]`;
+		const assessmentRef = `[[assessment:${assessment}|Contrôle]]`;
+		await setLesson(
+			ctx,
+			`<p>${exerciseRef} [[question:${question.id}|Question]] ${assessmentRef}</p>`
+		);
+		// La pastille donne à la classe le niveau des points (5) : le modèle de
+		// l'évaluation, qui porte un point de 5 et un de 4, ne garde que celui de 5
+		// (`keepLinksOfGrade`). Restent pe, pq, pm.
+		await addPastille(ctx, pm);
 
 		let cov = await coverageMap(ctx);
-		expect(cov.size).toBe(4);
+		expect(cov.size).toBe(3);
 		expect(cov.get(pm)).toBe('manual');
 
-		// La question part, mais son point reste : l'évaluation le porte aussi.
-		await actDELETE({
-			locals: buildLocals(ctx.teacherUser),
-			params: { activityId: qAct }
-		} as never);
+		// La question n'est plus citée, mais son point reste : l'évaluation le porte aussi.
+		await writeLesson(ctx, `<p>${exerciseRef} ${assessmentRef} [[point:${pm}|Point]]</p>`);
 		cov = await coverageMap(ctx);
-		expect(cov.size).toBe(4);
+		expect(cov.size).toBe(3);
 		expect(cov.get(pq)).toBe('auto');
 		expect(cov.get(pe)).toBe('auto');
 		expect(cov.get(pm)).toBe('manual');

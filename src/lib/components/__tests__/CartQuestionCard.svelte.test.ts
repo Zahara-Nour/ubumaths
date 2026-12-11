@@ -59,6 +59,26 @@ async function renderCard(
 }
 
 describe('CartQuestionCard', () => {
+	it('0 répétition : la tuile reste, « 0 question : ignorée », « − » indisponible, corbeille présente', async () => {
+		const screen = await renderCard({ item: { ...ITEM, quantity: 0 } });
+
+		await expect.element(screen.getByText('0 question : ignorée')).toBeVisible();
+		await expect
+			.element(screen.getByRole('button', { name: 'Diminuer le nombre de répétitions' }))
+			.toBeDisabled();
+		await expect
+			.element(screen.getByRole('button', { name: 'Augmenter le nombre de répétitions' }))
+			.toBeEnabled();
+		await expect
+			.element(screen.getByRole('button', { name: 'Retirer de ma série' }))
+			.toBeInTheDocument();
+	});
+
+	it('au moins une répétition : pas de mention « ignorée »', async () => {
+		const screen = await renderCard();
+		await expect.element(screen.getByText('0 question : ignorée')).not.toBeInTheDocument();
+	});
+
 	it('affiche le titre du modèle au-dessus de la flash-card', async () => {
 		const screen = await renderCard();
 

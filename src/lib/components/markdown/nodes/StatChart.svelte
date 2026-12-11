@@ -29,10 +29,12 @@
 		type BarScene,
 		type BoxPlotScene,
 		type SceneLayer,
+		type ScatterTarget,
 		type ScenePoint,
 		type StatChartScene
 	} from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import { BAR_LABEL_CHAR_PX, fitBarScene } from '#lib/ubumark/utils/stat-chart-fit.ts';
+	import { boxPlotSceneOf } from '#lib/ubumark/utils/boxplot-scene.ts';
 	import { readContentLocale } from '../content-locale';
 	import { STAT_TEXT } from '#lib/ubumark/utils/stat-chart-text.ts';
 	import StatChart from './StatChart.svelte';
@@ -73,6 +75,16 @@
 			focused: HandleMark['role'] | null;
 			grab: (role: HandleMark['role'], x: number) => void;
 		};
+		/**
+		 * Les points d'un nuage qu'on déplace (L3e, Atelier seulement, sous
+		 * `.ajustement`) et les poignées de la droite à la main (L3f) : celui qui a
+		 * le focus du clavier, et le geste — `grab(cible, x, y)` à chaque mouvement
+		 * d'un point ou d'une poignée pris, dans l'unité des axes
+		 */
+		points?: {
+			focused: ScatterTarget | null;
+			grab: (target: ScatterTarget, x: number, y: number) => void;
+		};
 	}
 
 	let {
@@ -82,7 +94,8 @@
 		class: className = '',
 		pick,
 		sticks = false,
-		handles
+		handles,
+		points
 	}: Props = $props();
 
 	/** Marges autour d'un cadre, en px (celles des barres : `stat-chart-fit.ts`) */
@@ -250,6 +263,11 @@
 		return built?.kind === 'boite-a-moustaches' ? built : boxPlot!;
 	}
 
+	/** Les boîtes de `.comparer`, redessinées à la largeur de l'écran (L3d) */
+	function rebuildComparisonBoxes(width: number): BoxPlotScene {
+		return boxPlotSceneOf(comparison!.boxes!.boxes, locale(), width);
+	}
+
 	/** Abscisse d'écran d'une position en catégories */
 	function sx(x: number): number {
 		return barFit ? barFit.padLeft + (x / barFit.scene.labels.length) * barFit.plotWidth : 0;
@@ -283,7 +301,94 @@
 	/** Une poignée se prend à moins de cette distance, en pixels d'écran (un carré de 44 px) */
 	const HANDLE_REACH_PX = 22;
 	/** Le dessin se saisit-il (curseur ou poignées) ? */
-	let seizable = $derived(pick !== undefined || (handles?.marks.length ?? 0) > 0);
+	let seizable = $derived(
+		pick !== undefined || (handles?.marks.length ?? 0) > 0 || (points !== undefined && !!scatter)
+	);
+	/** Le point du nuage ou la poignée de la droite à la main pris (L3e, L3f), ou null */
+	let grabbedPoint = $state<ScatterTarget | null>(null);
+	/** Le cadre du nuage, où les carrés des écarts sont coupés (L3f) */
+	const frameClipId = `${uid}-cadre`;
+
+	/** Ce point ou cette poignée est-il actif (focus du clavier, ou pris) ? */
+	function isActive(kind: ScatterTarget['kind'], index: number): boolean {
+		const on = (t: ScatterTarget | null | undefined) => t?.kind === kind && t.index === index;
+		return on(points?.focused) || on(grabbedPoint);
+	}
+
+	/**
+	 * Le carré d'un écart (L3f), en pixels : côté = l'écart vertical à l'écran,
+	 * à droite du point, à gauche s'il sortirait du cadre
+	 */
+	function squareRect(square: { x: number; y: number; fitted: number }) {
+		const px = cx(square.x);
+		const top = Math.min(cy(square.y), cy(square.fitted));
+		const side = Math.abs(cy(square.y) - cy(square.fitted));
+		const right = classPadLeft + plotWidth;
+		return { x: px + side > right ? px - side : px, y: top, side };
+	}
+
+	/** Un point de l'écran en unités du dessin (x et y), et la portée d'une prise */
+	function viewXY(
+		svg: SVGSVGElement,
+		clientX: number,
+		clientY: number
+	): { x: number; y: number; reach: number } | null {
+		const rect = svg.getBoundingClientRect();
+		const viewWidth = svg.viewBox.baseVal.width;
+		if (rect.width === 0 || viewWidth === 0) return null;
+		const scale = viewWidth / rect.width;
+		return {
+			x: (clientX - rect.left) * scale,
+			y: (clientY - rect.top) * scale,
+			reach: HANDLE_REACH_PX * scale
+		};
+	}
+
+	/**
+	 * Le point du nuage ou la poignée de la droite à la main (L3f) le plus proche
+	 * de ce point de l'écran, s'il est à portée (L3e)
+	 */
+	function pointAt(svg: SVGSVGElement, clientX: number, clientY: number): ScatterTarget | null {
+		const view = viewXY(svg, clientX, clientY);
+		if (view === null || !scatter) return null;
+		let best: { target: ScatterTarget; distance: number } | null = null;
+		const consider = (target: ScatterTarget, p: ScenePoint) => {
+			const distance = Math.hypot(cx(p.x) - view.x, cy(p.y) - view.y);
+			if (distance <= view.reach && (best === null || distance < best.distance)) {
+				best = { target, distance };
+			}
+		};
+		scatter.points.forEach((p, index) => consider({ kind: 'point', index }, p));
+		scatter.hand?.handles.forEach((p, index) => consider({ kind: 'hand', index }, p));
+		return (best as { target: ScatterTarget } | null)?.target ?? null;
+	}
+
+	/**
+	 * Un doigt posé sur un point du nuage ne fait pas défiler la page (L3e) :
+	 * `touch-action` n'est pas lu sur un cercle SVG (mesuré dans Chrome), il faut
+	 * un `touchstart` non passif — ailleurs sur le dessin, la page défile
+	 */
+	function holdPointsStill(svg: SVGSVGElement) {
+		// Lu ici : l'attache se rejoue si `points` arrive ; aucun écouteur sur les autres dessins
+		if (!points) return;
+		const listener = (event: TouchEvent) => {
+			if (!points || !scatter || event.touches.length !== 1) return;
+			const touch = event.touches[0];
+			if (pointAt(svg, touch.clientX, touch.clientY) !== null) event.preventDefault();
+		};
+		svg.addEventListener('touchstart', listener, { passive: false });
+		return () => svg.removeEventListener('touchstart', listener);
+	}
+
+	/** Le pointeur dans l'unité des axes du nuage */
+	function scatterXY(event: PointerEvent): { x: number; y: number } | null {
+		const view = viewXY(event.currentTarget as SVGSVGElement, event.clientX, event.clientY);
+		if (view === null || !scatter) return null;
+		return {
+			x: scatter.xMin + ((view.x - classPadLeft) / plotWidth) * (scatter.xMax - scatter.xMin),
+			y: scatter.yMin + (1 - (view.y - PAD_TOP) / plotHeight) * (scatter.yMax - scatter.yMin)
+		};
+	}
 
 	/** L'abscisse d'écran d'une poignée : sur l'axe continu, ou au centre de son bâton */
 	function handleScreenX(x: number): number | null {
@@ -343,6 +448,15 @@
 	}
 
 	function pointerDown(event: PointerEvent) {
+		// Un point du nuage (L3e) : il se prend ; ailleurs, rien
+		if (points && scatter) {
+			grabbedPoint = pointAt(event.currentTarget as SVGSVGElement, event.clientX, event.clientY);
+			if (grabbedPoint === null) return;
+			event.preventDefault();
+			picking = true;
+			(event.currentTarget as SVGSVGElement).setPointerCapture?.(event.pointerId);
+			return;
+		}
 		// Près d'une poignée : elle se prend ; ailleurs, le curseur (L1g, § 6g)
 		grabbed = handleUnder(event);
 		if (grabbed === null && !pick) return;
@@ -354,6 +468,11 @@
 
 	function pointerMove(event: PointerEvent) {
 		if (!picking) return;
+		if (grabbedPoint !== null) {
+			const at = scatterXY(event);
+			if (at !== null) points?.grab(grabbedPoint, at.x, at.y);
+			return;
+		}
 		const x = pickedX(event);
 		if (x === null) return;
 		if (grabbed !== null) handles?.grab(grabbed, x);
@@ -363,6 +482,7 @@
 	function pointerUp() {
 		picking = false;
 		grabbed = null;
+		grabbedPoint = null;
 	}
 
 	let pieRadius = $derived(plotWidth / 2);
@@ -503,13 +623,25 @@
 							<tr class:stat-groupe={row.groupStart}>
 								<th scope="row">{row.header}</th>
 								{#each row.cells as value, j (j)}
-									<td>{value}</td>
+									<td class="whitespace-nowrap">{value}</td>
 								{/each}
 							</tr>
 						{/each}
 					</tbody>
 				</table>
 			</div>
+			{#if comparison.boxes}
+				<!-- `.comparer` (lois-post-bac L3d) : les boîtes des séries sur un même
+				     axe, sous le tableau ; toujours aucune phrase de conclusion (Q112) -->
+				<div class="stat-comparaison-boites">
+					<BoxPlotChart
+						scene={comparison.boxes}
+						rebuild={rebuildComparisonBoxes}
+						{titleId}
+						{descId}
+					/>
+				</div>
+			{/if}
 		{:else if simulation}
 			<!-- Simulation (v2, lot 3) : une ligne par valeur ; le titre de l'auteur
 			     et la légende des tirages dans <caption> -->
@@ -1032,6 +1164,7 @@
 				onpointermove={seizable ? pointerMove : undefined}
 				onpointerup={seizable ? pointerUp : undefined}
 				onpointercancel={seizable ? pointerUp : undefined}
+				{@attach holdPointsStill}
 			>
 				<title id={titleId}>{scene.accessibleTitle}</title>
 				<desc id={descId}>{scene.description}</desc>
@@ -1482,6 +1615,20 @@
 							style:stroke={COLOR_VAR[scatter.color]}
 						/>
 					{/each}
+					{#if scatter.squares}
+						<!-- Carrés des écarts (L3f) : un par point, coupés au cadre -->
+						<defs>
+							<clipPath id={frameClipId}>
+								<rect x={classPadLeft} y={PAD_TOP} width={plotWidth} height={plotHeight} />
+							</clipPath>
+						</defs>
+						<g class="stat-carres" clip-path="url(#{frameClipId})" aria-hidden="true">
+							{#each scatter.squares as square, i (i)}
+								{@const r = squareRect(square)}
+								<rect class="stat-carre" x={r.x} y={r.y} width={r.side} height={r.side} />
+							{/each}
+						</g>
+					{/if}
 					{#if scatter.line}
 						<line
 							class="stat-droite"
@@ -1498,6 +1645,41 @@
 							<line x1={cx(p.x) - 3.5} y1={cy(p.y) + 3.5} x2={cx(p.x) + 3.5} y2={cy(p.y) - 3.5} />
 						</g>
 					{/each}
+					{#if points}
+						<!-- Les prises des points (L3e) : invisibles, un halo au focus du clavier
+						     ou sous le doigt ; le geste ne fait pas défiler la page -->
+						<g class="stat-nuage-prises" aria-hidden="true">
+							{#each scatter.points as p, i (i)}
+								<circle
+									class="stat-nuage-prise"
+									class:stat-nuage-prise-active={isActive('point', i)}
+									cx={cx(p.x)}
+									cy={cy(p.y)}
+									r="9"
+								/>
+							{/each}
+						</g>
+					{/if}
+					{#if scatter.hand}
+						<!-- Droite à la main (L3f) : en pointillés d'accent, deux poignées qu'on monte ou descend -->
+						{#if scatter.hand.line}
+							<line
+								class="stat-droite-main"
+								x1={cx(scatter.hand.line[0].x)}
+								y1={cy(scatter.hand.line[0].y)}
+								x2={cx(scatter.hand.line[1].x)}
+								y2={cy(scatter.hand.line[1].y)}
+							/>
+						{/if}
+						<g aria-hidden="true">
+							{#each scatter.hand.handles as handle, i (i)}
+								<g class="stat-poignee-main" class:stat-poignee-focus={isActive('hand', i)}>
+									<circle class="stat-poignee-halo" cx={cx(handle.x)} cy={cy(handle.y)} r="10" />
+									<circle cx={cx(handle.x)} cy={cy(handle.y)} r="5" />
+								</g>
+							{/each}
+						</g>
+					{/if}
 					{#if scatter.mean}
 						<g class="stat-point-moyen">
 							<circle cx={cx(scatter.mean.x)} cy={cy(scatter.mean.y)} r="3.5" />
@@ -1778,11 +1960,46 @@
 		cursor: ew-resize;
 	}
 
+	/* Les points qu'on déplace (L3e) : la prise, un halo d'accent quand elle est active */
+	.stat-nuage-prise {
+		fill: transparent;
+		stroke: none;
+		cursor: grab;
+	}
+
+	.stat-nuage-prise-active {
+		stroke: var(--color-primary);
+		stroke-width: 2;
+		cursor: grabbing;
+	}
+
+	/* Carrés des écarts et droite à la main (L3f) : la couleur d'accent, légère */
+	.stat-carre {
+		fill: color-mix(in oklab, var(--color-primary) 14%, transparent);
+		stroke: color-mix(in oklab, var(--color-primary) 55%, transparent);
+		stroke-width: 1;
+	}
+
+	.stat-droite-main {
+		stroke: var(--color-primary);
+		stroke-width: 2;
+		stroke-dasharray: 6 4;
+	}
+
+	.stat-poignee-main circle {
+		fill: var(--color-primary);
+		stroke: var(--color-background);
+		stroke-width: 2;
+		cursor: ns-resize;
+	}
+
+	.stat-poignee-main .stat-poignee-halo,
 	.stat-poignee .stat-poignee-halo {
 		fill: transparent;
 		stroke: none;
 	}
 
+	.stat-poignee-main.stat-poignee-focus .stat-poignee-halo,
 	.stat-poignee-focus .stat-poignee-halo {
 		stroke: var(--color-primary);
 		stroke-width: 2;
@@ -1906,6 +2123,11 @@
 	   couleur au moins à 3:1 dans les deux thèmes (audit a11y) */
 	.stat-tableau-defilement {
 		overflow-x: auto;
+	}
+
+	/* Les boîtes de `.comparer`, détachées du tableau */
+	.stat-comparaison-boites {
+		margin-top: 0.75rem;
 	}
 
 	.stat-tableau-defilement:focus-visible {

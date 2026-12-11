@@ -4,9 +4,9 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-235 tables · 24 vues · 365 fonctions. Colonne suivie de `?` : peut être nulle.
+245 tables · 24 vues · 389 fonctions. Colonne suivie de `?` : peut être nulle.
 
-## Établissement et personnes (27)
+## Établissement et personnes (29)
 
 ### `academic_periods`
 
@@ -23,6 +23,18 @@ Liens : `school_year_id` → `school_years`
 `class_id` · `enabled` · `evaluation_missed_alert` · `inactivity_days` · `overdue_reviews_days` · `quarterly_message` · `updated_at` · `updated_by?`
 
 Liens : `class_id` → `classes` · `updated_by` → `profiles`
+
+### `class_group_members`
+
+`class_id` · `created_at` · `group_id` · `student_id`
+
+Liens : `group_id, class_id` → `class_groups` · `student_id` → `profiles`
+
+### `class_groups`
+
+`class_id` · `created_at` · `id` · `name` · `updated_at`
+
+Liens : `class_id` → `classes`
 
 ### `class_members`
 
@@ -400,7 +412,7 @@ Liens : `class_id` → `classes` · `created_by` → `profiles`
 
 ### `class_journal_entries`
 
-`class_id` · `created_at` · `entry_date` · `id` · `is_published` · `lesson_content?` · `updated_at`
+`assessment_worksheet_ids` · `class_id` · `created_at` · `entry_date` · `id` · `is_published` · `lesson_content?` · `updated_at`
 
 Liens : `class_id` → `classes`
 
@@ -409,12 +421,6 @@ Liens : `class_id` → `classes`
 `access_count` · `class_id` · `created_at` · `created_by?` · `expires_at?` · `id` · `is_active` · `last_accessed_at?` · `token`
 
 Liens : `class_id` → `classes` · `created_by` → `profiles`
-
-### `journal_entry_activities`
-
-`chapter_id?` · `created_at` · `display_order` · `entry_id` · `evaluation_id?` · `exercise_id?` · `id` · `kind` · `label?` · `question_template_id?` · `series_id?` · `textbook_ref?`
-
-Liens : `chapter_id` → `class_chapters` · `entry_id` → `class_journal_entries` · `evaluation_id` → `evaluations` · `exercise_id` → `exercises` · `question_template_id` → `question_templates` · `series_id` → `series`
 
 ### `journal_entry_homework`
 
@@ -427,6 +433,12 @@ Liens : `entry_id` → `class_journal_entries`
 `created_at` · `entry_id` · `id` · `point_id` · `source`
 
 Liens : `entry_id` → `class_journal_entries` · `point_id` → `curriculum_points`
+
+### `journal_homework_completions`
+
+`completed_at` · `homework_id` · `student_id`
+
+Liens : `homework_id` → `journal_entry_homework` · `student_id` → `profiles`
 
 ### `student_checklist_progress`
 
@@ -700,6 +712,32 @@ Liens : `notebook_id` → `python_notebooks` · `user_id` → `profiles`
 
 Liens : `author_id` → `profiles`
 
+## Blocs (exercices de programmation) (4)
+
+### `blockly_exercise_assignments`
+
+`assigned_by` · `class_id?` · `created_at` · `due_date?` · `exercise_id` · `id` · `max_attempts?` · `student_id?`
+
+Liens : `assigned_by` → `profiles` · `class_id` → `classes` · `exercise_id` → `blockly_exercises` · `student_id` → `profiles`
+
+### `blockly_exercise_attempts`
+
+`assignment_id?` · `attempt_number` · `created_at` · `exercise_id` · `exercise_updated_at` · `id` · `is_correct` · `is_late` · `program` · `student_id` · `verdict`
+
+Liens : `assignment_id` → `blockly_exercise_assignments` · `exercise_id` → `blockly_exercises` · `student_id` → `profiles`
+
+### `blockly_exercise_solutions`
+
+`configuration` · `exercise_id` · `solution` · `updated_at`
+
+Liens : `exercise_id` → `blockly_exercises`
+
+### `blockly_exercises`
+
+`archived_at?` · `author_id` · `created_at` · `id` · `instructions` · `is_public` · `level` · `starter` · `title` · `updated_at`
+
+Liens : `author_id` → `profiles`
+
 ## Messagerie, notifications, modération (15)
 
 ### `conversation_participants`
@@ -842,7 +880,7 @@ Liens : `offered_by` → `profiles` · `trade_id` → `marketplace_trades`
 
 Liens : `initiator_id` → `profiles` · `last_offer_by` → `profiles` · `listing_id` → `marketplace_listings` · `partner_id` → `profiles` · `proposal_id` → `marketplace_proposals`
 
-## Jeux, défis et récompenses (56)
+## Jeux, défis et récompenses (60)
 
 ### `achievement_events`
 
@@ -968,6 +1006,30 @@ Liens : `class_id` → `classes`
 
 Liens : `class_id` → `classes` · `created_by` → `profiles` · `student_id` → `profiles`
 
+### `grand_prix_questions`
+
+`category_key` · `correct_count` · `instance?` · `position` · `race_id` · `seed` · `template_id` · `wrong_count`
+
+Liens : `race_id` → `grand_prix_races` · `template_id` → `question_templates`
+
+### `grand_prix_races`
+
+`class_id` · `created_at` · `finished_at?` · `format` · `id` · `join_code` · `question_count` · `series_id?` · `started_at?` · `status` · `strides_per_rider` · `stumble_seconds` · `teacher_id` · `team_count` · `title` · `winner_team?`
+
+Liens : `class_id` → `classes` · `series_id` → `series` · `teacher_id` → `profiles`
+
+### `grand_prix_riders`
+
+`correct_count` · `joined_at` · `next_position` · `race_id` · `race_name` · `student_id` · `stumbled_until?` · `teacher_id` · `team_index` · `wrong_count`
+
+Liens : `race_id, teacher_id` → `grand_prix_races` · `race_id, team_index` → `grand_prix_teams` · `student_id` → `profiles`
+
+### `grand_prix_teams`
+
+`finish_line?` · `race_id` · `strides` · `teacher_id` · `team_index`
+
+Liens : `race_id, teacher_id` → `grand_prix_races`
+
 ### `mathemo_scores`
 
 `best_word_length` · `created_at` · `first_try_count` · `games_played` · `games_won` · `id` · `total_score` · `updated_at` · `user_id`
@@ -1092,7 +1154,7 @@ Liens : `point_id` → `curriculum_points` · `student_id` → `profiles`
 
 ### `student_buddies`
 
-`change_count` · `constance_days_this_week` · `constance_week_start?` · `created_at` · `current_streak` · `equipped_skin_id?` · `last_activity_date?` · `last_xp_date?` · `level` · `longest_streak` · `palotin_type` · `student_id` · `themes_explored` · `updated_at` · `xp` · `xp_earned_today`
+`change_count` · `choice_reminder_dismissed_at?` · `chosen_at?` · `constance_days_this_week` · `constance_week_start?` · `created_at` · `current_streak` · `equipped_skin_id?` · `last_activity_date?` · `last_xp_date?` · `level` · `longest_streak` · `palotin_type` · `student_id` · `themes_explored` · `updated_at` · `xp` · `xp_earned_today`
 
 Liens : `equipped_skin_id` → `buddy_skins` · `student_id` → `profiles`
 
@@ -1224,7 +1286,7 @@ Liens : `author_id` → `profiles`
 
 ### `constructions`
 
-`created_at?` · `description?` · `dsl_script?` · `format` · `id` · `is_public?` · `script` · `title` · `updated_at?`
+`created_at?` · `description?` · `dsl_script?` · `format` · `grade?` · `group_label?` · `id` · `is_public?` · `rank?` · `script` · `title` · `updated_at?`
 
 ### `geometry_figures`
 
@@ -1384,6 +1446,6 @@ Liens : `teacher_id` → `profiles`
 
 `active_student_warnings` · `admin_content_stats` · `admin_error_stats_24h` · `admin_job_failures` · `admin_job_status` · `admin_online_users` · `admin_pg_cron_jobs` · `admin_user_activity` · `deck_stats_view` · `game_scores_unified` · `minesweeper_achievements_compat` · `minesweeper_leaderboard` · `minesweeper_multiplayer_leaderboard` · `minesweeper_student_achievement_progress` · `minesweeper_student_achievements_compat` · `minesweeper_tournament_standings` · `resources` · `riddle_progress` · `riddle_stats` · `riddle_student_history` · `student_achievement_stats` · `student_coursework_view` · `student_point_state_v` · `user_conversations_view`
 
-## Fonctions (365)
+## Fonctions (389)
 
-`abandon_multiplayer_match` · `abandon_tournament_game` · `accept_proposal_atomic` · `active_student_ids` · `add_buddy_xp` · `add_student_gidouilles` · `add_warning` · `add_warnings_bulk` · `admin_compose_class` · `app_is_anti_fraud_enabled` · `approve_vip_card` · `are_classmates` · `assert_can_read_student` · `assert_teacher_or_admin` · `auto_accept_exact_proposal` · `auto_activate_scheduled_tournaments` · `auto_complete_ended_tournaments` · `auto_expire_listings` · `award_achievement_manual` · `award_random_vip_card` · `award_vip_card_no_cost` · `award_vip_cards_with_filters` · `award_weekly_best_bonuses` · `backfill_tournament_scores` · `buy_avatar` · `buy_mathou_decoration` · `calculate_3bv` · `calculate_elo_change` · `calculate_minesweeper_gidouilles` · `calculate_minesweeper_points` · `calculate_riddle_gidouilles` · `calculate_tournament_score` · `calculate_week_boundaries` · `calculate_worksheet_total_points` · `can_access_assignment` · `can_access_kanban_board` · `can_access_kanban_column` · `can_assign_kanban_card` · `can_grant_kanban_card_assignment` · `can_manage_kanban_card_tag` · `can_moderate_message` · `can_participate_in_tournament` · `can_read_assignment` · `can_view_student_profile` · `carnet_contact_by_token` · `carnet_current_exceptions` · `carnet_erase_old_notifications` · `carnet_erase_orphan_contacts` · `carnet_exception_plan` · `carnet_is_holiday` · `carnet_payload` · `carnet_quarterly_plan` · `carnet_school_year` · `carnet_student_is_shared` · `carnet_sync_exception_episodes` · `check_achievement_prerequisites` · `check_and_increment_rate_limit` · `check_and_unlock_achievements` · `check_daily_trade_limit` · `check_expired_items` · `check_gidouilles_balance` · `check_marketplace_enabled` · `check_match_status` · `check_profanity_simple` · `class_regularity_weeks` · `class_template_success` · `cleanup_abandoned_minesweeper_games` · `cleanup_account_deletion_audit` · `cleanup_expired_cache` · `cleanup_expired_rate_limits` · `cleanup_old_audit_logs` · `cleanup_old_errors` · `cleanup_old_job_runs` · `cleanup_stale_presence` · `cleanup_stale_queue_entries` · `cleanup_stale_trades` · `cleanup_stuck_job_runs` · `close_school_year` · `complete_job_run` · `complete_minesweeper_game` · `complete_multiplayer_match` · `complete_tournament_game` · `compute_calculer_level` · `compute_chercher_level` · `compute_communiquer_level` · `compute_competence_level` · `compute_daily_summary` · `compute_modeliser_level` · `compute_raisonner_level` · `compute_representer_level` · `confirm_parent_contact` · `count_student_active_cards` · `count_user_notebooks` · `count_user_python_files` · `create_1on1_chat` · `create_exercise_version` · `create_short_link` · `create_tournament` · `create_worksheet_version` · `current_school_year` · `curriculum_point_reference_counts` · `delete_all_resolved_errors` · `delete_attachment` · `delete_user_account` · `dictionary_slugify` · `discard_vip_cards` · `draw_multiple_vip_cards` · `ensure_player_stats_exist` · `execute_trade` · `exercise_has_valid_share_token` · `exercises_search_vector` · `extract_plain_text_from_tiptap` · `finalize_tournament` · `game_leaderboard` · `generate_error_signature` · `generate_join_code` · `generate_reward_event_description` · `generate_share_token` · `generate_variant_seed` · `get_accessible_kanban_boards` · `get_achievement_leaderboard` · `get_allowed_recipients` · `get_assignment_completion_stats` · `get_carnet_by_token` · `get_class_course_by_share_token` · `get_class_journal_by_share_token` · `get_classes_by_user_grade` · `get_consent_info` · `get_conversation_participants` · `get_course_document_by_share_token` · `get_course_worksheet_by_share_token` · `get_cycle_for_grade` · `get_database_stats` · `get_deck_stats` · `get_due_cards_for_deck` · `get_error_stats` · `get_exercise_by_share_token` · `get_exercise_completion_stats` · `get_flagged_messages_for_teacher` · `get_friend_ids` · `get_match_state` · `get_mathemo_user_rank` · `get_message_attachments` · `get_message_context_for_moderation` · `get_message_details` · `get_message_reaction_counts` · `get_message_thread` · `get_messages_paginated` · `get_minesweeper_reference_time` · `get_my_carnet` · `get_my_error_reports` · `get_next_export_counter` · `get_next_riddle_attempt_number` · `get_pending_reports_count` · `get_private_lesson_invitation` · `get_private_messages_unread_count` · `get_reaction_users` · `get_reports_for_moderation` · `get_riddle_of_the_day` · `get_shop_item_detail` · `get_shop_items` · `get_staff_directory` · `get_student_exercises` · `get_student_week_best` · `get_students_in_class` · `get_students_in_class_by_grade` · `get_teacher_assignment_stats` · `get_teacher_classes_for_messaging` · `get_teacher_classes_with_data` · `get_teacher_classes_with_students` · `get_tournament_details` · `get_unread_count` · `get_user_conversations` · `get_user_inbox` · `get_user_moderation_history` · `get_user_sent_messages` · `get_user_status` · `get_whiteboard_templates` · `get_worksheet_by_share_token` · `grade_ancestors` · `grant_parental_consent` · `grant_specific_vip_card` · `grant_vip_cards_after_action` · `had_class_access_to_assignment` · `has_full_access` · `has_individual_assignment` · `has_pending_request_from` · `has_proposal_on_listing` · `increment_rate_limit` · `initialize_default_categories` · `insert_tutor_messages` · `is_admin` · `is_assignment_creator` · `is_class_member` · `is_class_student` · `is_class_teacher` · `is_classmate` · `is_conversation_participant` · `is_evaluation_owner` · `is_exercise_parameterized` · `is_file_assigned_to_student` · `is_friend` · `is_in_assigned_class` · `is_kanban_board_member` · `is_my_student` · `is_notebook_assigned_to_student` · `is_riddle_assigned_to_student` · `is_riddle_of_the_day` · `is_series_owner` · `is_student` · `is_student_in_class` · `is_teacher` · `is_teacher_for_shared_coursework` · `is_teacher_of_class` · `is_teacher_of_student` · `is_teacher_or_admin` · `is_user_restricted` · `is_valid_grade_array` · `issue_parent_carnet_link` · `join_multiplayer_queue` · `latest_exercise_versions` · `latest_ready_worksheet_version` · `leave_multiplayer_queue` · `link_chapter_to_template` · `list_orphan_message_attachment_files` · `lock_cards` · `log_moderation_action` · `mark_checkpoint_hint_revealed` · `mark_conversation_read` · `mark_message_as_read` · `marketplace_hidden_creators` · `mathou_decoration_catalog` · `mathou_decoration_slot` · `messagerie_dans_une_conversation` · `messagerie_nom_affiche` · `minesweeper_scoped_leaderboard` · `move_message_to_folder` · `my_school` · `next_curriculum_point_code` · `normalize_grade_array` · `normalize_grade_value` · `pay_mathou_milestones` · `process_achievement_event` · `promote_user_to_admin` · `purchase_vip_card` · `purge_trace_answers` · `purge_web_vital_samples` · `rag_hybrid_search` · `recalculate_minesweeper_reference_times` · `record_beast_victory` · `record_game_reward` · `record_listing_view` · `record_listing_views_batch` · `record_minesweeper_loss` · `record_student_visit` · `redistribute_tournament_rewards` · `refresh_achievement_stats` · `refresh_achievement_stats_if_needed` · `refuse_parent_contact` · `reject_vip_card` · `remove_student_vip_card` · `remove_vip_card` · `remove_warnings_bulk` · `reopen_school_year` · `reorder_worksheet_exercises` · `reorder_worksheet_sections` · `report_message` · `request_vip_card_activation` · `resolve_card_instances` · `resolve_error` · `resolve_error_by_signature` · `resolve_marketplace_participants` · `resolve_open_class_by_code` · `resolve_short_link` · `resolve_tag_ids` · `restore_vip_card_instance` · `review_report` · `riddle_school_leaderboard` · `run_cleanup_all` · `run_cleanup_expired_data` · `run_daily_summaries` · `run_recalculate_minesweeper_ref_times` · `run_retention_c11` · `run_weekly_best_bonuses` · `run_weekly_rewards` · `same_school` · `save_evaluation_task_grid` · `save_exercise_with_version` · `save_worksheet_classification` · `search_private_messages` · `search_resources` · `search_users_unaccent` · `sell_vip_card` · `send_private_message` · `set_journal_entry_homework` · `set_mathou_collar` · `set_mathou_decoration` · `set_mathou_glasses` · `set_mathou_hat` · `set_parent_emails_stopped` · `set_riddle_of_the_day` · `set_worn_avatar` · `shared_coursework_is_restricted` · `shares_tournament` · `soft_delete_message` · `soft_delete_warning` · `start_job_run` · `start_match` · `start_tournament_game` · `student_assignment_view` · `student_assignment_views` · `student_can_read_evaluation` · `student_can_read_series` · `student_can_report_worksheet_line` · `student_former_departures` · `student_has_exercise_access` · `student_has_worksheet_access` · `student_has_worksheet_line_access` · `student_has_worksheet_section_access` · `student_has_worksheet_version_access` · `student_reaches_worksheet_assignment` · `student_worksheet_line_labels` · `student_worksheet_version_total_points` · `submit_riddle_attempt` · `tag_slug` · `teacher_owns_riddle` · `toggle_message_star` · `toggle_reaction` · `trace_answer_parts_valid` · `trace_answers_cutoff` · `unaccent` · `unlock_cards` · `unlock_specific_cards` · `update_achievement_progress` · `update_class_gidouilles` · `update_game_state` · `update_message_status` · `update_student_bonus` · `update_student_competence_level` · `update_student_gidouilles` · `update_student_observable_state` · `update_student_point_state` · `update_tutor_conversation_stats` · `upsert_2048_score` · `upsert_checkpoint_run` · `upsert_error_occurrence` · `upsert_mathemo_score` · `upsert_user_presence` · `use_2048_power` · `use_detector` · `use_hint` · `use_item` · `use_mathemo_power` · `use_minesweeper_undo` · `use_vip_card` · `validate_1on1_chat_creation` · `validate_attachment_upload` · `validate_class_message_recipients` · `validate_message_recipients` · `validate_minesweeper_win` · `validate_riddle_attempt` · `worksheet_line_version_editable` · `worksheet_track_line_labels` · `worksheet_version_editable` · `worksheet_version_starts_in_main`
+`abandon_multiplayer_match` · `abandon_tournament_game` · `accept_proposal_atomic` · `active_student_ids` · `add_buddy_xp` · `add_student_gidouilles` · `add_warning` · `add_warnings_bulk` · `admin_compose_class` · `app_is_anti_fraud_enabled` · `approve_vip_card` · `are_classmates` · `assert_can_read_student` · `assert_teacher_or_admin` · `assessment_release_at` · `auto_accept_exact_proposal` · `auto_activate_scheduled_tournaments` · `auto_complete_ended_tournaments` · `auto_expire_listings` · `award_achievement_manual` · `award_random_vip_card` · `award_vip_card_no_cost` · `award_vip_cards_with_filters` · `award_weekly_best_bonuses` · `backfill_tournament_scores` · `blockly_exercise_attempt_totals` · `buy_avatar` · `buy_mathou_decoration` · `calculate_3bv` · `calculate_elo_change` · `calculate_minesweeper_gidouilles` · `calculate_minesweeper_points` · `calculate_riddle_gidouilles` · `calculate_tournament_score` · `calculate_week_boundaries` · `calculate_worksheet_total_points` · `can_access_assignment` · `can_access_kanban_board` · `can_access_kanban_column` · `can_assign_kanban_card` · `can_grant_kanban_card_assignment` · `can_manage_kanban_card_tag` · `can_moderate_message` · `can_participate_in_tournament` · `can_read_assignment` · `can_view_student_profile` · `carnet_contact_by_token` · `carnet_current_exceptions` · `carnet_erase_old_notifications` · `carnet_erase_orphan_contacts` · `carnet_exception_plan` · `carnet_is_holiday` · `carnet_payload` · `carnet_quarterly_plan` · `carnet_school_year` · `carnet_student_is_shared` · `carnet_sync_exception_episodes` · `check_achievement_prerequisites` · `check_and_increment_rate_limit` · `check_and_unlock_achievements` · `check_daily_trade_limit` · `check_expired_items` · `check_gidouilles_balance` · `check_marketplace_enabled` · `check_match_status` · `check_profanity_simple` · `cited_worksheet_ids` · `class_regularity_weeks` · `class_template_success` · `cleanup_abandoned_minesweeper_games` · `cleanup_account_deletion_audit` · `cleanup_expired_cache` · `cleanup_expired_rate_limits` · `cleanup_old_audit_logs` · `cleanup_old_errors` · `cleanup_old_job_runs` · `cleanup_stale_presence` · `cleanup_stale_queue_entries` · `cleanup_stale_trades` · `cleanup_stuck_job_runs` · `close_school_year` · `complete_job_run` · `complete_minesweeper_game` · `complete_multiplayer_match` · `complete_tournament_game` · `compute_calculer_level` · `compute_chercher_level` · `compute_communiquer_level` · `compute_competence_level` · `compute_daily_summary` · `compute_modeliser_level` · `compute_raisonner_level` · `compute_representer_level` · `confirm_parent_contact` · `count_student_active_cards` · `count_user_notebooks` · `count_user_python_files` · `create_1on1_chat` · `create_exercise_version` · `create_short_link` · `create_tournament` · `create_worksheet_version` · `current_school_year` · `curriculum_point_reference_counts` · `delete_all_resolved_errors` · `delete_attachment` · `delete_user_account` · `dictionary_slugify` · `discard_vip_cards` · `draw_multiple_vip_cards` · `ensure_player_stats_exist` · `execute_trade` · `exercise_has_valid_share_token` · `exercises_search_vector` · `extract_plain_text_from_tiptap` · `finalize_tournament` · `game_leaderboard` · `generate_error_signature` · `generate_join_code` · `generate_reward_event_description` · `generate_share_token` · `generate_variant_seed` · `get_accessible_kanban_boards` · `get_achievement_leaderboard` · `get_allowed_recipients` · `get_assessment_worksheet_for_student` · `get_assignment_completion_stats` · `get_carnet_by_token` · `get_class_course_by_share_token` · `get_class_journal_by_share_token` · `get_classes_by_user_grade` · `get_consent_info` · `get_conversation_participants` · `get_course_document_by_share_token` · `get_course_worksheet_by_share_token` · `get_cycle_for_grade` · `get_database_stats` · `get_deck_stats` · `get_due_cards_for_deck` · `get_error_stats` · `get_exercise_by_share_token` · `get_exercise_completion_stats` · `get_flagged_messages_for_teacher` · `get_friend_ids` · `get_journal_homework_completion_counts` · `get_match_state` · `get_mathemo_user_rank` · `get_message_attachments` · `get_message_context_for_moderation` · `get_message_details` · `get_message_reaction_counts` · `get_message_thread` · `get_messages_paginated` · `get_minesweeper_reference_time` · `get_my_carnet` · `get_my_error_reports` · `get_my_journal_homework` · `get_next_export_counter` · `get_next_riddle_attempt_number` · `get_pending_reports_count` · `get_private_lesson_invitation` · `get_private_messages_unread_count` · `get_public_construction` · `get_public_constructions` · `get_reaction_users` · `get_reports_for_moderation` · `get_riddle_of_the_day` · `get_series_items_for_launch` · `get_shop_item_detail` · `get_shop_items` · `get_staff_directory` · `get_student_exercises` · `get_student_week_best` · `get_students_in_class` · `get_students_in_class_by_grade` · `get_teacher_assignment_stats` · `get_teacher_classes_for_messaging` · `get_teacher_classes_with_data` · `get_teacher_classes_with_students` · `get_tournament_details` · `get_unread_count` · `get_user_conversations` · `get_user_inbox` · `get_user_moderation_history` · `get_user_sent_messages` · `get_user_status` · `get_whiteboard_templates` · `get_worksheet_by_share_token` · `grade_ancestors` · `grand_prix_answer` · `grand_prix_join` · `grand_prix_start` · `grand_prix_stop` · `grant_parental_consent` · `grant_specific_vip_card` · `grant_vip_cards_after_action` · `had_class_access_to_assignment` · `has_full_access` · `has_individual_assignment` · `has_pending_request_from` · `has_proposal_on_listing` · `hidden_assessment_worksheets` · `increment_rate_limit` · `initialize_default_categories` · `insert_tutor_messages` · `is_admin` · `is_assignment_creator` · `is_blockly_exercise_assigned_to_me` · `is_class_member` · `is_class_student` · `is_class_teacher` · `is_classmate` · `is_conversation_participant` · `is_evaluation_owner` · `is_exercise_parameterized` · `is_file_assigned_to_student` · `is_friend` · `is_in_assigned_class` · `is_kanban_board_member` · `is_my_student` · `is_notebook_assigned_to_student` · `is_riddle_assigned_to_student` · `is_riddle_of_the_day` · `is_series_owner` · `is_student` · `is_student_in_class` · `is_teacher` · `is_teacher_for_shared_coursework` · `is_teacher_of_class` · `is_teacher_of_student` · `is_teacher_or_admin` · `is_user_restricted` · `is_valid_grade_array` · `issue_parent_carnet_link` · `join_multiplayer_queue` · `journal_session_end_at` · `latest_exercise_versions` · `latest_ready_worksheet_version` · `leave_multiplayer_queue` · `link_chapter_to_template` · `list_orphan_message_attachment_files` · `lock_cards` · `log_moderation_action` · `mark_checkpoint_hint_revealed` · `mark_conversation_read` · `mark_message_as_read` · `marketplace_hidden_creators` · `mathou_decoration_catalog` · `mathou_decoration_slot` · `messagerie_dans_une_conversation` · `messagerie_nom_affiche` · `minesweeper_scoped_leaderboard` · `move_message_to_folder` · `my_school` · `next_curriculum_point_code` · `normalize_grade_array` · `normalize_grade_value` · `pay_mathou_milestones` · `process_achievement_event` · `promote_user_to_admin` · `purchase_vip_card` · `purge_grand_prix_races` · `purge_trace_answers` · `purge_web_vital_samples` · `rag_hybrid_search` · `recalculate_minesweeper_reference_times` · `record_beast_victory` · `record_game_reward` · `record_listing_view` · `record_listing_views_batch` · `record_minesweeper_loss` · `record_student_visit` · `redistribute_tournament_rewards` · `refresh_achievement_stats` · `refresh_achievement_stats_if_needed` · `refuse_parent_contact` · `reject_vip_card` · `remove_student_vip_card` · `remove_vip_card` · `remove_warnings_bulk` · `reopen_school_year` · `reorder_worksheet_exercises` · `reorder_worksheet_sections` · `report_message` · `request_vip_card_activation` · `resolve_card_instances` · `resolve_error` · `resolve_error_by_signature` · `resolve_marketplace_participants` · `resolve_open_class_by_code` · `resolve_short_link` · `resolve_tag_ids` · `restore_vip_card_instance` · `review_report` · `riddle_school_leaderboard` · `run_cleanup_all` · `run_cleanup_expired_data` · `run_daily_summaries` · `run_recalculate_minesweeper_ref_times` · `run_retention_c11` · `run_weekly_best_bonuses` · `run_weekly_rewards` · `safe_time_zone` · `same_school` · `save_blockly_exercise` · `save_evaluation_task_grid` · `save_exercise_with_version` · `save_worksheet_classification` · `search_private_messages` · `search_resources` · `search_users_unaccent` · `sell_vip_card` · `send_private_message` · `set_class_group_members` · `set_journal_entry_homework` · `set_mathou_collar` · `set_mathou_decoration` · `set_mathou_glasses` · `set_mathou_hat` · `set_parent_emails_stopped` · `set_riddle_of_the_day` · `set_worn_avatar` · `shared_coursework_is_restricted` · `shares_tournament` · `soft_delete_message` · `soft_delete_warning` · `start_job_run` · `start_match` · `start_tournament_game` · `strip_worksheet_references` · `student_assignment_view` · `student_assignment_views` · `student_can_check_journal_homework` · `student_can_read_evaluation` · `student_can_read_series` · `student_can_report_worksheet_line` · `student_former_departures` · `student_has_exercise_access` · `student_has_worksheet_access` · `student_has_worksheet_line_access` · `student_has_worksheet_section_access` · `student_has_worksheet_version_access` · `student_reaches_worksheet_assignment` · `student_worksheet_line_labels` · `student_worksheet_version_total_points` · `submit_riddle_attempt` · `tag_slug` · `teacher_owns_riddle` · `toggle_message_star` · `toggle_reaction` · `trace_answer_parts_valid` · `trace_answers_cutoff` · `unaccent` · `unlock_cards` · `unlock_specific_cards` · `unreleased_assessment_worksheets` · `update_achievement_progress` · `update_class_gidouilles` · `update_game_state` · `update_message_status` · `update_student_bonus` · `update_student_competence_level` · `update_student_gidouilles` · `update_student_observable_state` · `update_student_point_state` · `update_tutor_conversation_stats` · `upsert_2048_score` · `upsert_checkpoint_run` · `upsert_error_occurrence` · `upsert_mathemo_score` · `upsert_user_presence` · `use_2048_power` · `use_detector` · `use_hint` · `use_item` · `use_mathemo_power` · `use_minesweeper_undo` · `use_vip_card` · `validate_1on1_chat_creation` · `validate_attachment_upload` · `validate_class_message_recipients` · `validate_message_recipients` · `validate_minesweeper_win` · `validate_riddle_attempt` · `worksheet_line_version_editable` · `worksheet_reader_payload` · `worksheet_track_line_labels` · `worksheet_version_editable` · `worksheet_version_starts_in_main`

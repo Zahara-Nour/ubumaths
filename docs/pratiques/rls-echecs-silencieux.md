@@ -1,4 +1,10 @@
+---
+verifie: 2026-12-08
+---
+
 # Les échecs silencieux de la RLS
+
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 > Écrit le 2026-09-15, après une session où **une seule cause** a produit une
 > dizaine de bugs apparemment sans rapport. À lire avant d'écrire du code qui
@@ -19,6 +25,8 @@ if (error) throw new Error(error.message); // jamais atteint
 
 Une absence ressemble à un vide légitime. Un bug qui crie se corrige le jour
 même ; un bug qui chuchote survit des mois.
+
+_Vérifié le 2026-12-08._
 
 ## Les quatre formes, toutes rencontrées le même jour
 
@@ -87,6 +95,8 @@ service-role la contourne. Un helper qui reçoit `supabase` en paramètre peut
 **Comment s'en protéger** : dire dans le commentaire de la fonction lequel des
 deux elle attend, et pourquoi.
 
+_Vérifié le 2026-12-08._
+
 ## Le corollaire : une garde centralisée ne protège que ce qui passe par elle
 
 `is_class_member()` était correcte. Trois endroits ne l'appelaient pas — ils
@@ -98,6 +108,8 @@ Deux en SQL (`is_kanban_board_member`), un en TypeScript (`fetchBoardMembers`).
 **Avant de faire confiance à une garde** : chercher les endroits qui refont sa
 requête, pas ceux qui l'appellent. `grep "from('<table>')"` en plus de
 `grep <nom_de_la_garde>`.
+
+_Vérifié le 2026-12-08._
 
 ## Le corollaire n° 2 : un changement de SENS ne se propage pas
 
@@ -112,6 +124,8 @@ lui survivent (cf. `worksheets.tags`, 2026-09-09 — 500 sur trois routes).
 **Quand tu changes le sens d'une donnée** : inventorier ses lecteurs le jour
 même. Le tri de `class_members` est dans
 [docs/archive/wip/tri-adhesions-archivees.md](../archive/wip/tri-adhesions-archivees.md).
+
+_Vérifié le 2026-12-08._
 
 ## Le corollaire n° 3 : une policy ne borne pas les colonnes
 
@@ -140,6 +154,8 @@ Cinq écarts de ce motif ont été fermés en novembre 2026 (T29 à T33, chantie
   migration ; asserter l'erreur ET la ligne intacte.
 
 Le motif peut exister sur d'autres tables d'élèves : il n'a été cherché que sur ces trois-là.
+
+_Vérifié le 2026-12-08._
 
 ## Retirer une policy : la checklist
 
@@ -177,8 +193,8 @@ En OU, la stricte est sans effet — ce qui ressemble à un trou. **Ne pas retir
 large** : elle est la seule qui autorise deux usages légitimes (mesuré) :
 
 1. `ensureProgrammeDeckCard` (`src/lib/server/srs/programme-deck.ts`) ajoute la
-   carte au paquet Programme **avec le client de l'élève** — appelé par
-   `/api/tests/save`, `/api/skill-attempts` et `/api/srs/review/submit` ;
+   carte au paquet Programme **avec le client de l'élève** — appelé notamment par
+   `/api/skill-attempts` (via `record-attempt.ts`) et `/api/srs/review/submit` ;
 2. l'assignation de paquets (`/api/srs/decks/[id]/assign`) crée les cartes dans
    les paquets des élèves **avec le client du prof**.
 
@@ -199,6 +215,8 @@ paquet assigné passe déjà par le client service). La séquence a suivi l'ordr
 ci-dessus : code déployé, PUIS migration. Preuve :
 `tests/integration/paquet-programme-rempli-par-le-serveur.test.ts`.
 
+_Vérifié le 2026-12-08._
+
 ## Les types suivent les migrations de la branche, plus la prod
 
 `pnpm db:types` génère `database.ts` depuis une base locale qui porte exactement
@@ -217,13 +235,15 @@ fonctionne, mais **compter les fichiers avant et après** : un oubli de
 restauration ne serait signalé par rien. Et les migrations suivantes hériteront
 d'un ordre non chronologique, ce qui exige `--include-all`.
 
+_Vérifié le 2026-12-08._
+
 ## Ce qui a réellement empêché la récidive
 
 Deux gardes valent plus que les correctifs qu'elles remplacent :
 
 - **`pnpm check:barrels`** — un ré-export de baril est invisible à oxlint,
   eslint et svelte-check. Deux composants morts (694 lignes) y ont survécu des
-  mois. Cf. [reference dans CLAUDE.md](../../CLAUDE.md).
+  mois. Code : `scripts/check-barrel-exports.ts`.
 - **`cleanupAllTestData` lit désormais son erreur.** Elle purgeait les classes
   par un DELETE massif bloqué par une clé étrangère en `NO ACTION` : 668 classes
   accumulées, l'erreur avalée par un `try/catch` qui ne pouvait rien voir
@@ -231,14 +251,15 @@ Deux gardes valent plus que les correctifs qu'elles remplacent :
 
 La leçon générale : **ce qui n'a pas de signal ne se corrige jamais tout seul.**
 
+_Vérifié le 2026-12-08._
+
 ## Nouvelle fonction SECURITY DEFINER : le garde-fou Q145
 
 Une fonction SECURITY DEFINER ignore la RLS : si un élève peut l'appeler, seule une garde dans son corps protège le compte des autres. `tests/integration/garde-fonctions-security-definer.test.ts` échoue donc dès qu'une fonction de `public` exécutable par `authenticated`/`anon` manque à `tests/integration/fixtures/fonctions-definer-verifiees.ts`, qu'une entrée de cette liste est périmée, ou qu'un `search_path` ne finit pas par `pg_temp`.
 **Que faire :** lire le corps ; s'il ne contrôle pas l'appelant (`auth.uid() = p_user_id`, `is_teacher_or_admin()`, `assert_*`, jeton…), ajouter la garde ou révoquer EXECUTE — jamais l'inverse. S'il le contrôle, ajouter l'entrée avec une justification VRAIE d'une ligne (et `anon: true` seulement pour une page publique).
 Entrée périmée → la retirer. `search_path` → `SET search_path = public, pg_temp`.
-Les fonctions laissées hors liste exprès (en attente de décision) sont nommées en tête du fichier de liste.
-**Bloquant en CI (Q162 b)** : job `Garde SECURITY DEFINER` de `quality.yml`, sur toutes les PR, compté dans « CI Summary » (check obligatoire) — un rouge empêche le merge.
+**Bloquant en CI (Q162 b)** : job `Garde SECURITY DEFINER` de `quality.yml`, sur les PR (hors PR de contenu seul), compté dans « CI Summary » (check obligatoire) — un rouge empêche le merge.
 Il ne démarre que Postgres (`supabase db start`, migrations appliquées), sans la suite d'intégration ; config `vitest.definer-guard.config.ts`.
-En local : `pnpm test:definer-guard` (pile de test démarrée et mise à jour par la commande, verrou `supabase-test`, < 1 s une fois la pile à jour).
+En local : `pnpm test:definer-guard` (pile de test démarrée et mise à jour par la commande, verrou `supabase-test` ; « < 1 s une fois la pile à jour » : non vérifié le 2026-12-08).
 
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08._

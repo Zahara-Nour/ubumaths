@@ -1,8 +1,9 @@
 /**
  * Les approximations du bloc ```loi (chantier lois-post-bac, PR L1d ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 4, § 6d, Q-L1-5 (a)) :
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 4, § 6d, Q-L1-5 (a)) :
  *
- * - `approximation: N` / `P` (paramètres choisis), `N(30 ; 21)` (écrits),
+ * - `approximation: N` / `P` (paramètres choisis), `B` pour une loi
+ *   hypergéométrique (L4b-H), `N(30 ; 21)` (écrits),
  *   `Z ~ N(0 ; 1)` (la loi d'une variable de l'élève, `.approcher T par Z`) ;
  * - sous chaque probabilité, sa valeur avec la loi qui approche et l'écart ;
  *   d'une loi à valeurs entières vers une loi à densité, sans PUIS avec la
@@ -19,6 +20,7 @@
 
 import {
 	approximatingTailLaw,
+	chooseBinomial,
 	chooseNormal,
 	choosePoisson,
 	continuousEvent,
@@ -92,6 +94,10 @@ export function sourceOfLaw(law: LawData): SourceLaw | null {
 	}
 	if (law.geometric !== null) return { family: 'geometric', p: read(law.geometric.p) };
 	if (law.poisson != null) return { family: 'poisson', lambda: read(law.poisson.lambda) };
+	if (law.hypergeometric != null) {
+		const { population, successes, draws } = law.hypergeometric;
+		return { family: 'hypergeometric', population, successes, draws };
+	}
 	if (law.uniform !== null) return { family: 'uniform', a: law.uniform.a, b: law.uniform.b };
 	if (law.density === null) return null;
 	const density = law.density.law;
@@ -106,6 +112,10 @@ export function sourceOfLaw(law: LawData): SourceLaw | null {
 			return { family: 'student', nu: read(density.nu) };
 		case 'chi-squared':
 			return { family: 'chi-squared', nu: read(density.nu) };
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return { family: density.family, first: read(density.first), second: read(density.second) };
 	}
 }
 
@@ -218,6 +228,17 @@ export function parseApproximation(
 			drawn
 		};
 	}
+	if (text === 'B') {
+		const chosen = chooseBinomial(source, variable);
+		if (!chosen.ok) return chosen.message;
+		return {
+			// p = K/N en décimal quand il tombe juste (0,125), sinon en fraction (4/30 → 2/15)
+			law: { family: 'binomial', n: chosen.law.n, p: parameterText(chosen.law.p, true) },
+			variable: null,
+			chosen: 'with-replacement',
+			drawn
+		};
+	}
 	const match = WRITTEN_LAW.exec(text);
 	if (match === null) return FORM;
 	const [, name, family, first, second] = match;
@@ -237,6 +258,8 @@ export function approximatingOf(approximation: LawApproximation): ApproximatingL
 			return { family: 'normal', mu: read(law.mu), variance: read(law.variance) };
 		case 'poisson':
 			return { family: 'poisson', lambda: read(law.lambda) };
+		case 'binomial':
+			return { family: 'binomial', n: law.n, p: read(law.p) };
 		case 'student':
 			return { family: 'student', nu: read(law.nu) };
 		case 'chi-squared':
@@ -253,9 +276,13 @@ export function approximationName(approximation: LawApproximation, locale: Conte
 			? `N(${w(law.mu)} ; ${w(law.variance)})`
 			: law.family === 'poisson'
 				? `P(${w(law.lambda)})`
-				: law.family === 'student'
-					? `T(${w(law.nu)})`
-					: `χ²(${w(law.nu)})`;
+				: law.family === 'binomial'
+					? locale === 'en'
+						? `B(${law.n}, ${w(law.p)})`
+						: `B(${law.n} ; ${w(law.p)})`
+					: law.family === 'student'
+						? `T(${w(law.nu)})`
+						: `χ²(${w(law.nu)})`;
 	return approximation.variable === null ? name : `${approximation.variable} ~ ${name}`;
 }
 
@@ -360,6 +387,7 @@ function queriesOf(law: LawData): { display: string; event: LawEvent | null }[] 
 		law.binomialFloat?.queries ??
 		law.geometric?.queries ??
 		law.poisson?.queries ??
+		law.hypergeometric?.queries ??
 		law.uniform?.queries;
 	if (discrete !== undefined) {
 		return discrete.map((query) => ({ display: query.display, event: discreteEvent(query) }));
@@ -384,32 +412,59 @@ function gapText(exact: FloatProbability, approximate: FloatProbability, locale:
 	return locale === 'en' ? `difference ${text}` : `écart ${text}`;
 }
 
+/**
+ * La condition usuelle de l'approximation de H(N ; K ; n) par B(n ; K/N),
+ * n ⩽ N/10 (phase 0 du lot 4, § 1) : rappelée, et dite non remplie
+ */
+function withReplacementCondition(law: LawData, locale: ContentLocale): string {
+	const { population, draws } = law.hypergeometric!;
+	const tenth = asWritten(parameterText(new Fraction(BigInt(population), 10n), true), locale);
+	const met = draws * 10 <= population;
+	if (locale === 'en') {
+		return met
+			? ` (n ⩽ N/10: ${draws} ⩽ ${tenth})`
+			: `; usual condition n ⩽ N/10 not met (${draws} > ${tenth})`;
+	}
+	return met
+		? ` (n ⩽ N/10 : ${draws} ⩽ ${tenth})`
+		: ` ; condition usuelle n ⩽ N/10 non remplie (${draws} > ${tenth})`;
+}
+
 /** L'annonce : « Approximation : N(30 ; 21), même espérance et même variance que X » */
-function headerText(approximation: LawApproximation, variable: string, locale: ContentLocale) {
+function headerText(law: LawData, locale: ContentLocale) {
+	const approximation = law.approximation!;
+	const variable = law.variable;
 	const name = approximationName(approximation, locale);
+	const condition =
+		approximation.chosen === 'with-replacement' ? withReplacementCondition(law, locale) : '';
 	if (locale === 'en') {
 		const why =
 			approximation.chosen === 'moments'
 				? `, same mean and variance as ${variable}`
 				: approximation.chosen === 'expectation'
 					? `, same mean as ${variable}`
-					: '';
-		return `Approximation: ${name}${why}`;
+					: approximation.chosen === 'with-replacement'
+						? ', the same draws with replacement'
+						: '';
+		return `Approximation: ${name}${why}${condition}`;
 	}
 	const why =
 		approximation.chosen === 'moments'
 			? `, même espérance et même variance que ${variable}`
 			: approximation.chosen === 'expectation'
 				? `, même espérance que ${variable}`
-				: '';
-	return `Approximation : ${name}${why}`;
+				: approximation.chosen === 'with-replacement'
+					? ', les mêmes tirages avec remise'
+					: '';
+	return `Approximation : ${name}${why}${condition}`;
 }
 
 /**
  * Les lignes d'une approximation : l'annonce, et sous chaque probabilité sa
  * valeur avec la loi qui approche (et l'écart) ; d'une loi à valeurs entières
  * vers une loi à densité, la même avec la correction de continuité (Q-L1-5 (a)).
- * Un événement impossible ou certain n'en a pas (rien à approcher).
+ * Un événement impossible ou certain n'en a pas (rien à approcher), sauf sous H
+ * approchée par B quand B ne le dit pas aussi (L4b-H-bis).
  */
 export function approximationLines(law: LawData, locale: ContentLocale): ApproximationLines {
 	const approximation = law.approximation!;
@@ -424,15 +479,27 @@ export function approximationLines(law: LawData, locale: ContentLocale): Approxi
 		law.binomialFloat?.places ??
 		law.geometric?.places ??
 		law.poisson?.places ??
+		law.hypergeometric?.places ??
 		law.uniform?.places ??
 		law.density?.places ??
 		3;
 	const en = locale === 'en';
 	const continuous = exactLaw.discrete && !approxLaw.discrete;
+	const withoutReplacement =
+		source.family === 'hypergeometric' && approximating.family === 'binomial';
 	const perQuery = queriesOf(law).map(({ display, event }) => {
 		if (event === null) return [];
 		const exact = eventProbability(exactLaw, event);
-		if (!exact.possible || !exact.complementPossible || exact.conditionTooSmall === true) return [];
+		if (exact.conditionTooSmall === true) return [];
+		// Un événement impossible ou certain n'a rien à approcher — sauf H par B (David,
+		// 2026-12-09) : P(X ⩽ 2) = 0 sous H(10 ; 8 ; 5), ≈ 0,058 sous B(5 ; 0,8), c'est ce
+		// que les tirages avec remise changent ; sauf aussi quand B le dit aussi (P(X > 5))
+		if (!exact.possible || !exact.complementPossible) {
+			if (!withoutReplacement) return [];
+			const approximate = eventProbability(approxLaw, event);
+			const same = exact.possible ? !approximate.complementPossible : !approximate.possible;
+			if (same) return [];
+		}
 		const valued = (target: LawEvent) => {
 			const approximate = eventProbability(approxLaw, target);
 			if (approximate.conditionTooSmall === true) {
@@ -457,7 +524,7 @@ export function approximationLines(law: LawData, locale: ContentLocale): Approxi
 			`${en ? 'with' : 'avec'} ${name} ${en ? 'and the continuity correction:' : 'et la correction de continuité :'} ${eventText(variable, fixed, locale)} ${valued(fixed)}`
 		];
 	});
-	return { header: headerText(approximation, variable, locale), perQuery };
+	return { header: headerText(law, locale), perQuery };
 }
 
 // =============================================================================
@@ -489,10 +556,23 @@ export function approximationWindow(law: LawData): ApproximationWindow {
 		);
 		spans.push([mu - 4 * sigma, mu + 4 * sigma]);
 	}
-	// La loi de Poisson qui approche commence à 0, même quand la loi exacte commence à 1 (G)
-	const low = approximating.family === 'poisson' ? Math.min(support.low, 0) : support.low;
+	if (approximating.family === 'binomial') {
+		const p = approximating.p.toNumber();
+		const mu = approximating.n * p;
+		const sigma = Math.sqrt(mu * (1 - p));
+		spans.push([Math.max(0, mu - 4 * sigma), Math.min(approximating.n, mu + 4 * sigma)]);
+	}
+	// La loi de Poisson ou binomiale qui approche commence à 0, même quand la loi
+	// exacte commence plus haut (G ; H(10 ; 8 ; 5) commence à 3)
+	const low =
+		approximating.family === 'poisson' || approximating.family === 'binomial'
+			? Math.min(support.low, 0)
+			: support.low;
+	// …et B(n ; K/N) va jusqu'à n, quand H(N ; K ; n) s'arrête à K
+	const high =
+		approximating.family === 'binomial' ? Math.max(support.high, approximating.n) : support.high;
 	const first = Math.max(low, Math.floor(Math.min(...spans.map(([low]) => low))));
-	const last = Math.min(support.high, Math.ceil(Math.max(...spans.map(([, high]) => high))));
+	const last = Math.min(high, Math.ceil(Math.max(...spans.map(([, top]) => top))));
 	const count = last - first + 1;
 	if (!Number.isFinite(count) || count < 1) return { drawn: false, count: null };
 	if (count > MAX_BARS) return { drawn: false, count };

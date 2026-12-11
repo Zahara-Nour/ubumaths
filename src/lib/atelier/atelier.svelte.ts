@@ -1435,10 +1435,15 @@ export class Atelier {
 	chartOf(name: string): ListChartState | undefined {
 		const chart = this.charts.get(name);
 		if (chart?.kind === undefined) return chart;
-		// Une liste redevenue numérique n'a que des bâtons : un « circulaire »
-		// resté collé faisait mentir le bouton (revue)
+		// Une liste redevenue numérique n'a pas de « circulaire » : resté collé, il
+		// faisait mentir le bouton (revue). Une liste devenue qualitative n'a pas
+		// d'histogramme (L3b) : aucun de ses boutons ne le retirerait ; il revient
+		// si elle redevient numérique. Le diagramme en points pareil (L3c)
 		const list = this.get(name);
 		const qualitative = list !== undefined && isList(list) && list.categories !== undefined;
+		if (chart.kind === 'histogramme' || chart.kind === 'points') {
+			return qualitative ? undefined : chart;
+		}
 		return qualitative ? chart : { partner: chart.partner };
 	}
 

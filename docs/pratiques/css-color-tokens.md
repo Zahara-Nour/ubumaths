@@ -9,6 +9,7 @@ couvre:
   - 'src/lib/theme/**'
   - scripts/check-css-tokens.sh
   - scripts/css-tokens-baseline.txt
+verifie: 2026-12-08
 ---
 
 # Tokens de couleur CSS
@@ -43,6 +44,8 @@ Ici, `--border` (sans préfixe `--color-`) **n'existe nulle part**. Le `var()` n
 résout rien, `hsl()` reçoit une valeur vide, la déclaration est invalide — et le
 navigateur la **jette silencieusement**.
 
+_Vérifié le 2026-12-08._
+
 ## Pourquoi ça a échappé si longtemps
 
 Parce que l'échec est muet, et que la propriété retombe sur sa valeur héritée :
@@ -58,6 +61,8 @@ Le cas qui a levé le lièvre : la droite `y = x` du diagramme en escalier des
 suites, tracée avec `stroke: hsl(var(--muted-foreground))`, ne s'affichait pas
 du tout. Sans elle l'escalier est illisible — et aucun test ne pouvait l'attraper,
 puisque l'élément SVG était bien présent dans le DOM.
+
+_Vérifié le 2026-12-08._
 
 ## La conversion
 
@@ -116,6 +121,8 @@ de **bibliothèque** garde son nom, seule sa valeur change : `--caret-color` (Ma
 En pratique, une classe Tailwind (`bg-card`, `text-muted-foreground`, `border`)
 est souvent préférable à une règle CSS écrite à la main.
 
+_Vérifié le 2026-12-08._
+
 ## Clair / sombre : un seul signal, le choix de l'utilisateur
 
 `<ModeWatcher track={true} defaultMode="system" />` (`src/routes/+layout.svelte`) pose sur `<html>`
@@ -130,8 +137,8 @@ vaut le réglage de l'OS tant qu'il n'a rien choisi). Trois mécanismes en dépe
 
 ¹ Grâce à `@custom-variant dark (&:where(.dark, .dark *));` en tête de `src/app.css`
 (#684). **Sans cette ligne, Tailwind 4 branche `dark:` sur `prefers-color-scheme`**,
-c'est-à-dire l'OS : les tokens basculaient au choix de l'utilisateur, les 1 105
-classes `dark:` non → pastilles claires sur fond sombre dès que choix ≠ OS. Invisible
+c'est-à-dire l'OS : les tokens basculaient au choix de l'utilisateur, les
+plus de 1 200 occurrences de `dark:` (dans `src`) non → pastilles claires sur fond sombre dès que choix ≠ OS. Invisible
 tant que les deux coïncident, ce qui est le cas par défaut.
 
 Règles :
@@ -144,13 +151,15 @@ Règles :
 - Pour tester : les **deux cas mixtes** (OS clair + choix sombre, et l'inverse).
   Playwright : `newContext({ colorScheme: os })` + `localStorage['mode-watcher-mode'] = choix`.
 
+_Vérifié le 2026-12-08._
+
 ## ⚠️ `@theme` élague les variables qu'il ne voit pas utilisées
 
 Tailwind 4 n'émet une variable de `@theme` que si une **classe** l'utilise
 (`bg-info` → `--color-info`). Une variable lue seulement par `var(--color-x)` dans
 du code — surtout une chaîne **construite** en TypeScript, `` `var(--color-${id})` `` —
 est retirée du CSS, sans erreur : la propriété retombe sur son initiale (noir pour
-`stroke`/`fill`). Mesuré sur 4.2.2 :
+`stroke`/`fill`). Mesuré sur 4.2.2 (non re-mesuré sur la 4.3.5 actuelle) :
 
 ```css
 @theme {
@@ -164,6 +173,8 @@ est retirée du CSS, sans erreur : la propriété retombe sur son initiale (noir
 → Une couleur appelée depuis du code va dans un bloc **`@theme static`** (cf. le
 bloc du grapheur dans `src/app.css`). Le tester sur la couleur **rendue**
 (`getComputedStyle(el).stroke`) dans un test navigateur, jamais sur l'attribut.
+
+_Vérifié le 2026-12-08._
 
 ## Couleurs des courbes du grapheur
 
@@ -182,6 +193,8 @@ teinte vit dans `src/app.css` (`--color-curve-N`, en `light-dark()`), et
 - **Export** (`grapheur/export.ts`) : toujours en clair, styles calculés figés
   dans le fichier — un SVG exporté ne connaît pas `app.css`.
 - Décisions et mesures : `docs/archive/wip/grapheur-couleurs-theme-progress.md`.
+
+_Vérifié le 2026-12-08._
 
 ## Couleurs nommées des figures (`couleur: rouge`)
 
@@ -218,6 +231,8 @@ couleur sous `:global(.dark)` quand un token `light-dark()` existe : il bascule 
 geometry-core conserve le **nom canonique** jusqu'au rendu (`resolveStyle().color === 'rouge'`) ;
 `resolvePrintStyle()` le traduit pour les exports. Décisions : `docs/archive/wip/palette-figures-progress.md`.
 
+_Vérifié le 2026-12-08._
+
 ## La garde CI
 
 `scripts/check-css-tokens.sh`, appelée par le job **Lint** de
@@ -237,48 +252,19 @@ puisse atterrir sans passer la CI au rouge. Elle échoue si :
 - un fichier **descend** sous sa référence — c'est un progrès, mais la baseline
   doit être resserrée et committée, sinon la dette pourrait remonter en douce.
 
+_Vérifié le 2026-12-08._
+
 ## Dette résiduelle
 
-**2026-10-04 : dette soldée, 0 occurrence.** Les 17 derniers fichiers (écrans prof / admin /
-outils, et la messagerie, vue aussi par les élèves) ont été convertis (branche
-`fix/couleurs-dette`) ; la baseline `scripts/css-tokens-baseline.txt` est vide et
-`block-css-vars.test.ts` n'a plus de liste d'exceptions : **tout** fichier de `src/lib` ou
-`src/routes` qui lit une variable inexistante ou un `hsl(var(--x))` fait échouer le test.
-Effet visible réparé dans la messagerie : l'anneau de focus clavier des messages
-(`outline: 2px solid hsl(var(--primary))`) était absent (`outline-style: none`).
+**Aucune : 0 occurrence** (dette soldée le 2026-10-04). La baseline `scripts/css-tokens-baseline.txt`
+est vide et `block-css-vars.test.ts` n'a plus de liste d'exceptions : **tout** fichier de `src/lib`
+ou `src/routes` qui lit une variable inexistante ou un `hsl(var(--x))` fait échouer le test.
 
-**Plus tôt le 2026-10-04 (restes du lot 3)** : 66 occurrences dans 17 fichiers.
-Éditeurs de blocs, saisies élève, blocs Markdown, corrections, cartes SRS : convertis.
+Pourquoi la garde existe : sur les 88 déclarations `background` / `box-shadow` d'une passe
+antérieure, 87 n'avaient aucun filet (une seule était rattrapée par une classe Tailwind `bg-*`) :
+fonds de boutons « retourner » des cartes, poignée de redimensionnement, fonds des réponses
+d'exercice, pouces d'ascenseur, anneau de focus clavier des messages, tous réellement absents.
 
-### État au 2026-09-04, après la passe « fonds »
+_Vérifié le 2026-12-08._
 
-**147 occurrences dans 38 fichiers.** Les 88 déclarations `background` /
-`box-shadow` — les seules réellement visibles — ont été converties ; il ne reste
-que la dérive cosmétique.
-
-| Catégorie                                | Nombre | Gravité                   |
-| ---------------------------------------- | ------ | ------------------------- |
-| `background`, `box-shadow`               | 0      | ✅ traité                 |
-| `color`, `border*`, `outline*`           | 126    | Dérive cosmétique         |
-| dont syntaxe `/ alpha` (→ `color-mix()`) | 4      | Conversion au cas par cas |
-
-Le reliquat (21 occurrences) vit dans des propriétés diverses (`fill` de
-`::-webkit-scrollbar`, variables intermédiaires, etc.).
-
-Les plus chargés, tous à 14 : les deux pages admin `docs`,
-`whiteboard/AnnotationToolbar`, `extensions/VariationTableNodeView`,
-`extensions/NumberLineNodeView`.
-
-### Ce que la passe « fonds » a réparé
-
-Contrairement à ce qu'on pouvait espérer, **87 des 88 n'avaient aucun filet** :
-une seule était rattrapée par une classe Tailwind `bg-*`. C'étaient donc de
-vrais fonds absents, par exemple :
-
-- `.flip-button` (`FlashCard`, `CorrectionCard`, `CustomFlashCard`) : le bouton
-  circulaire « retourner » était transparent, seule son ombre le dessinait ;
-- `.splitter` (`PythonSplitter`) : poignée de redimensionnement invisible ;
-- `.choice-button`, `.ordering-item` : fonds des réponses d'exercice absents ;
-- les pouces d'ascenseur `::-webkit-scrollbar-thumb`, invisibles.
-
-Vérifié contre le code le 2026-10-12.
+Revérifiée en entier le 2026-12-08 (`verifie:`).

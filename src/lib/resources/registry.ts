@@ -35,6 +35,7 @@ import {
 	Compass,
 	FileText,
 	HelpCircle,
+	Layers,
 	NotebookPen,
 	PencilRuler,
 	Terminal
@@ -150,6 +151,14 @@ function publicWorksheetPath(token: string, worksheetId: string): string {
 	return resolve('/(public)/cahier/[token]/fiche/[id]', { token, id: worksheetId });
 }
 
+/**
+ * Lien d'une série : la page relit la série en base et lance la Saisie.
+ * Extrait pour la même raison que `teacherChapterPath`.
+ */
+function seriesLaunchPath(seriesId: string): string {
+	return resolve('/(public)/automaths/serie/[id]', { id: seriesId });
+}
+
 // ============================================================================
 // REGISTRY
 // ============================================================================
@@ -201,6 +210,19 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			student: (id) => resolve('/(protected)/dashboard/student/assessments/[id]/results', { id }),
 			admin: null,
 			public: null
+		}
+	},
+	series: {
+		label: 'Série',
+		icon: Layers,
+		routes: {
+			teacher: (id) => resolve('/(protected)/dashboard/teacher/series/[id]/edit', { id }),
+			// Toute série se lance par son lien, d'où qu'elle vienne (décision 17
+			// du chantier cahier-de-texte) : la page relit la série au clic et
+			// lance l'entraînement en Saisie. Aucun jeton requis.
+			student: (id) => seriesLaunchPath(id),
+			admin: null,
+			public: (id) => seriesLaunchPath(id)
 		}
 	},
 	chapter: {
@@ -258,10 +280,11 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		label: 'Construction',
 		icon: Compass,
 		routes: {
-			teacher: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			student: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			admin: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			public: null
+			teacher: (id) => resolve('/(public)/constructions/[id]', { id }),
+			student: (id) => resolve('/(public)/constructions/[id]', { id }),
+			admin: (id) => resolve('/(public)/constructions/[id]', { id }),
+			// Page ouverte à tous ; un brouillon y rend 404 (chantier constructions-publiques).
+			public: (id) => resolve('/(public)/constructions/[id]', { id })
 		}
 	},
 	worksheet_exercise: {

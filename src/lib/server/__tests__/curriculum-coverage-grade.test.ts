@@ -10,8 +10,8 @@
  * Un tag dont le point est illisible (absent de la jointure) ne compte jamais.
  */
 import { describe, it, expect } from 'vitest';
-import { evaluationCurriculumPoints, reconcileAutoCoverage } from '../curriculum-coverage';
-import { createFakeSupabase, type Call } from './helpers/fake-supabase';
+import { evaluationCurriculumPoints, reconcileCoverage } from '../curriculum-coverage';
+import { createFakeSupabase, type Call, journalEntryPointsResponse } from './helpers/fake-supabase';
 
 const ENTRY = 'entry-1';
 const EVALUATION = '55555555-5555-4555-8555-555555555555';
@@ -54,25 +54,13 @@ function tagsFor(calls: Call[]) {
 async function reconcile(classGrade: string | null) {
 	const fake = createFakeSupabase((table, calls) => {
 		switch (table) {
-			case 'journal_entry_activities':
-				return {
-					data: [
-						{
-							kind: 'question',
-							exercise_id: null,
-							question_template_id: T_PARTAGEE,
-							evaluation_id: null
-						},
-						{
-							kind: 'question',
-							exercise_id: null,
-							question_template_id: T_SEULE,
-							evaluation_id: null
-						}
-					]
-				};
 			case 'class_journal_entries':
-				return { data: { lesson_content: null, classes: { grade: classGrade } } };
+				return {
+					data: {
+						lesson_content: `[[question:${T_PARTAGEE}|Partagée]] [[question:${T_SEULE}|Seule]]`,
+						classes: { grade: classGrade }
+					}
+				};
 			case 'journal_entry_homework':
 			case 'curriculum_point_automatismes':
 				return { data: [] };
@@ -83,13 +71,13 @@ async function reconcile(classGrade: string | null) {
 				return { data: ids.map((id) => ({ id, archived_at: null })) };
 			}
 			case 'journal_entry_points':
-				return { data: [] };
+				return journalEntryPointsResponse(calls);
 			default:
 				throw new Error(`Table inattendue : ${table}`);
 		}
 	});
 
-	await reconcileAutoCoverage(fake.client as never, ENTRY);
+	await reconcileCoverage(fake.client as never, ENTRY);
 	return fake;
 }
 
@@ -106,7 +94,7 @@ async function reconciledPoints(classGrade: string | null): Promise<string[]> {
 
 // Comparaisons INTÉGRALES : chaque carte porte aussi un point illisible (TAGS), que la
 // couverture écarte. Sans ce filtre, « sans niveau » gagnerait les points illisibles.
-describe('reconcileAutoCoverage — niveau de la classe', () => {
+describe('reconcileCoverage — niveau de la classe', () => {
 	it('classe de T_SPE : la carte partagée ne couvre que son point T_SPE', async () => {
 		expect(await reconciledPoints('T_SPE')).toEqual(['p-comp-seul', 'p-spe']);
 	});

@@ -39,6 +39,9 @@ import type { CatalogueProgrammePoint } from '#lib/questions/catalogue-programme
 /** Liste publique des modèles publiés (gardée 5 min par Vercel) */
 const TEMPLATES_URL = '/api/questions/templates/all';
 
+/** Modèles publiés d'une série seulement (`?ids=…`, 50 au plus) */
+const SERIES_TEMPLATES_URL = '/api/questions/templates/series';
+
 /**
  * Cache storage structure
  */
@@ -217,6 +220,38 @@ class QuestionTemplatesStore {
 		} finally {
 			this.cache.isLoading = false;
 		}
+	}
+
+	/**
+	 * Modèles publiés d'une série (page de test), sans lire tout le catalogue :
+	 *
+	 * - Liste complète déjà lue (venue du catalogue ou du panier) : pris dedans,
+	 *   aucune lecture.
+	 * - Sinon (lien ouvert directement) : lit ces modèles seulement
+	 *   (`/api/questions/templates/series`), identifiants triés sans doublon
+	 *   (même série, même adresse, même entrée du cache de Vercel). La liste
+	 *   complète n'est pas marquée lue : le catalogue la lira entière.
+	 * - Après `invalidate()` : adresse distincte (`&frais=…`), comme `fetchTemplates`.
+	 * - Échec : rejette (la page le dit).
+	 *
+	 * Un identifiant inconnu ou non publié est absent du résultat.
+	 */
+	async fetchSeriesTemplates(ids: readonly string[]): Promise<CatalogueTemplate[]> {
+		const wanted = [...new Set(ids)].sort();
+		if (wanted.length === 0) return [];
+
+		if (this.isLoaded && !this.stale) {
+			const set = new Set(wanted);
+			return this.cache.templates.filter((template) => set.has(template.id));
+		}
+
+		const base = `${SERIES_TEMPLATES_URL}?ids=${wanted.join(',')}`;
+		const response = await fetch(this.stale ? `${base}&frais=${Date.now()}` : base);
+		if (!response.ok) {
+			throw new Error('Impossible de charger les modèles');
+		}
+		const data = (await response.json()) as { templates?: Record<string, unknown>[] };
+		return (data.templates ?? []).map(mapDbTemplateToForm);
 	}
 
 	/**

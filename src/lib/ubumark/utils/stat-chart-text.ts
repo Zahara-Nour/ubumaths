@@ -102,8 +102,21 @@ interface StatText {
 		poisson: (lambda: string) => string;
 		student: (nu: string) => string;
 		chiSquared: (nu: string) => string;
-		/** « E(T) n’existe pas pour ν ⩽ 1 » : `moment` déjà écrit (`E(T)`) */
-		noMoment: (moment: string, bound: string) => string;
+		/** Lois à densité à deux paramètres (L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) */
+		fisher: (d1: string, d2: string) => string;
+		gamma: (k: string, lambda: string) => string;
+		beta: (a: string, b: string) => string;
+		/** H(N ; K ; n) (L4b-H) */
+		hypergeometric: (population: number, successes: number, draws: number) => string;
+		/** « X = 0 à coup sûr » : une seule valeur possible (L4b-H) */
+		certain: (variable: string, value: number) => string;
+		/** « Γ(1 ; 3), c’est-à-dire E(3) » (L4b) */
+		alias: (name: string, alias: string) => string;
+		/**
+		 * « E(T) n’existe pas pour ν ⩽ 1 » : `moment` déjà écrit (`E(T)`) ;
+		 * `parameter` : ν par défaut, d₂ pour Fisher (L4b)
+		 */
+		noMoment: (moment: string, bound: string, parameter?: string) => string;
 		/** Sous la courbe du khi-deux pour ν < 2 : elle part de l'infini */
 		curveCut: string;
 
@@ -261,7 +274,14 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			poisson: (lambda) => `P(${lambda})`,
 			student: (nu) => `T(${nu})`,
 			chiSquared: (nu) => `χ²(${nu})`,
-			noMoment: (moment, bound) => `${moment} n’existe pas pour ν ⩽ ${bound}`,
+			fisher: (d1, d2) => `F(${d1} ; ${d2})`,
+			gamma: (k, lambda) => `Γ(${k} ; ${lambda})`,
+			beta: (a, b) => `Bêta(${a} ; ${b})`,
+			hypergeometric: (N, K, n) => `H(${N} ; ${K} ; ${n})`,
+			certain: (variable, value) => `${variable} = ${value} à coup sûr`,
+			alias: (name, alias) => `${name}, c’est-à-dire ${alias}`,
+			noMoment: (moment, bound, parameter = 'ν') =>
+				`${moment} n’existe pas pour ${parameter} ⩽ ${bound}`,
 			curveCut: 'la courbe monte au-delà du cadre',
 			pointZero: (variable) => `loi à densité : P(${variable} = x) = 0`,
 			density: 'Densité',
@@ -393,7 +413,14 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			poisson: (lambda) => `Pois(${lambda})`,
 			student: (nu) => `t(${nu})`,
 			chiSquared: (nu) => `χ²(${nu})`,
-			noMoment: (moment, bound) => `${moment} does not exist for ν ⩽ ${bound}`,
+			fisher: (d1, d2) => `F(${d1}, ${d2})`,
+			gamma: (k, lambda) => `Gamma(${k}, ${lambda})`,
+			beta: (a, b) => `Beta(${a}, ${b})`,
+			hypergeometric: (N, K, n) => `Hypergeometric(${N}, ${K}, ${n})`,
+			certain: (variable, value) => `${variable} = ${value} for certain`,
+			alias: (name, alias) => `${name}, i.e. ${alias}`,
+			noMoment: (moment, bound, parameter = 'ν') =>
+				`${moment} does not exist for ${parameter} ⩽ ${bound}`,
 			curveCut: 'the curve rises above the frame',
 			pointZero: (variable) => `continuous distribution: P(${variable} = x) = 0`,
 			density: 'Density',

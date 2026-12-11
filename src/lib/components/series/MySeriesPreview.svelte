@@ -58,8 +58,14 @@
 		(next ?? document.getElementById(EMPTY_ID))?.focus();
 	}
 
+	// Les lignes à 0 répétition restent listées (« ×0 », estompées) mais ne comptent pas
+	let ignoredCount = $derived(lines.length - questionCart.activeItems.length);
 	let summary = $derived(
-		`${seriesQuestionCount(lines.length)} · environ ${formatSeriesDuration(seriesTotalSeconds(questionCart.allItems))}`
+		[
+			seriesQuestionCount(questionCart.activeItems.length),
+			`environ ${formatSeriesDuration(seriesTotalSeconds(questionCart.activeItems))}`,
+			...(ignoredCount > 0 ? [`${ignoredCount} à 0`] : [])
+		].join(' · ')
 	);
 </script>
 
@@ -78,7 +84,7 @@
 		<ul bind:this={list} class="divide-y divide-border rounded-md border border-border">
 			{#each lines as { item, template }, index (item.templateId)}
 				{@const title = template?.title ?? 'Question indisponible'}
-				<li class="flex items-start gap-2 px-3 py-2">
+				<li class={['flex items-start gap-2 px-3 py-2', item.quantity === 0 && 'opacity-60']}>
 					<div class="series-line-title min-w-0 flex-1">
 						<MarkdownRenderer content={convertLegacyLatexToMarkdown(title)} />
 						{#if template?.description}

@@ -1,7 +1,7 @@
 /**
  * `.test` — tests d'une proportion, de deux proportions, d'une moyenne à σ
  * connu (chantier lois-post-bac, PR L2b) et de Student (PR L2c ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot2.md` § 1, Q-L2-1 et Q-L2-3), et s dans
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 1, Q-L2-1 et Q-L2-3), et s dans
  * `.stats` (§ 7, Q-L2-8).
  *
  * Valeurs de référence : SciPy (`norm.sf`, `binom.sf`), calculées à part.
@@ -541,8 +541,9 @@ describe('erreurs : le message dit quoi taper', () => {
 describe('.stats écrit σ puis s', () => {
 	it('σ (division par n) puis s (division par n − 1)', () => {
 		const lines = answer('.stats 1 ; 2 ; 3 ; 4 ; 5 ; 6').split('\n');
-		expect(lines.at(-2)).toBe('Écart type σ ≈ 1,71 (division par n)');
-		expect(lines.at(-1)).toBe('Écart type d’échantillon s ≈ 1,87 (division par n − 1)');
+		// Le coefficient de variation vient après (lois-post-bac, L3a)
+		expect(lines.at(-3)).toBe('Écart type σ ≈ 1,71 (division par n)');
+		expect(lines.at(-2)).toBe('Écart type d’échantillon s ≈ 1,87 (division par n − 1)');
 	});
 
 	it('une seule valeur : pas de s', () => {

@@ -72,7 +72,7 @@
 	const ROW_DIVIDEND = 0;
 
 	let scene = $derived<DivisionScene>(buildDivisionScene(node.spec!));
-	let interactive = $derived(answer !== undefined && node.spec?.cells !== 'aucune');
+	let interactive = $derived(answer !== undefined && node.spec?.cells === 'résultat');
 
 	/** Potence résolue, montrée à côté d'une réponse fausse */
 	let solvedNode = $derived<OperationNode>({

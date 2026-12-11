@@ -94,6 +94,11 @@ export interface UpcomingHomework {
 	id: string;
 	/** Séance qui porte ce travail — c'est vers elle que la carte navigue. */
 	entryId: string;
+	/**
+	 * Séance publiée : la carte mène à la séance. Non publiée (ADR 0053) : le
+	 * travail est montré, la séance reste illisible, la carte n'est pas un lien.
+	 */
+	entryPublished: boolean;
 	classId: string;
 	className: string;
 	classGrade: string | null;

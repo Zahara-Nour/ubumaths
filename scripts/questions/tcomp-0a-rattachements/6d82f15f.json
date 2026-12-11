@@ -1,0 +1,58 @@
+{
+	"id": "6d82f15f-ba0a-4dae-a00b-e7a453dd4e13",
+	"title": "Programmer la méthode des trapèzes en Python",
+	"description": "Écrire en Python la méthode des trapèzes : trapèze par trapèze, formule regroupée, images calculées une seule fois",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Les deux bornes de $[x_k\\,;\\,x_{k+1}]$ sont $a + kh$ et $a + (k + 1)h$.",
+			"statement": "On découpe $[a\\,;\\,b]$ en $n$ intervalles de même longueur $h = \\dfrac{b - a}{n}$ ; leurs bornes sont $x_k = a + kh$, pour $k$ allant de $0$ à $n$. La méthode des trapèzes remplace l'aire sous la courbe sur $[x_k\\,;\\,x_{k+1}]$ par celle du trapèze d'aire $\\dfrac{f(x_k) + f(x_{k+1})}{2} \\times h$.\n\nAvec $f(x) = x^3 - {{c}}x$, écris la fonction `trapezes(a, b, n)` qui renvoie la somme des aires des $n$ trapèzes. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: trapezes\ndepart: |\n  def f(x):\n      return x**3 - {{c}} * x\n\n  def trapezes(a, b, n):\n      h = (b - a) / n\n      s = 0\n      for k in range(...):\n          ...\n      return s * h\nsolution: |\n  def f(x):\n      return x**3 - {{c}} * x\n\n  def trapezes(a, b, n):\n      h = (b - a) / n\n      s = 0\n      for k in range(n):\n          s = s + (f(a + k * h) + f(a + (k + 1) * h)) / 2\n      return s * h\nessais: trapezes(0, 1, 1) ; trapezes(0, 2, 4) ; trapezes(-1, 3, 10) ; trapezes(1, 2, 50)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour `k` dans `range(n)`, on ajoute la moyenne des images des deux bornes : `(f(a + k * h) + f(a + (k + 1) * h)) / 2`.",
+					"Les parenthèses comptent : sans elles, seule $f(x_{k+1})$ serait divisée par $2$."
+				]
+			}
+		},
+		{
+			"hint": "$f(a)$ et $f(b)$ sont déjà dans `s` au départ.",
+			"statement": "On découpe $[a\\,;\\,b]$ en $n$ intervalles de même longueur $h = \\dfrac{b - a}{n}$ ; leurs bornes sont $x_k = a + kh$, pour $k$ allant de $0$ à $n$. La méthode des trapèzes remplace l'aire sous la courbe sur $[x_k\\,;\\,x_{k+1}]$ par celle du trapèze d'aire $\\dfrac{f(x_k) + f(x_{k+1})}{2} \\times h$. En regroupant, chaque image intérieure est comptée deux fois :\n\n$T = h\\left(\\dfrac{f(a) + f(b)}{2} + f(x_1) + f(x_2) + \\ldots + f(x_{n-1})\\right)$.\n\nAvec $f(x) = \\text{e}^{-x^2}$ (en Python, `exp(-x**2)`), complète la fonction `trapezes(a, b, n)` qui renvoie $T$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: trapezes\ndepart: |\n  from math import exp\n\n  def f(x):\n      return exp(-x**2)\n\n  def trapezes(a, b, n):\n      h = (b - a) / n\n      s = (f(a) + f(b)) / 2\n      for k in range(...):\n          ...\n      return s * h\nsolution: |\n  from math import exp\n\n  def f(x):\n      return exp(-x**2)\n\n  def trapezes(a, b, n):\n      h = (b - a) / n\n      s = (f(a) + f(b)) / 2\n      for k in range(1, n):\n          s = s + f(a + k * h)\n      return s * h\nessais: trapezes(0, 1, 1) ; trapezes(0, 1, 4) ; trapezes(-1, 2, 10) ; trapezes(0, 3, 100)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les images intérieures sont $f(x_1), \\ldots, f(x_{n-1})$ : `k` parcourt `range(1, n)` et on ajoute `f(a + k * h)`.",
+					"Pour $n = 1$, `range(1, 1)` est vide : il ne reste que $\\dfrac{f(a) + f(b)}{2}\\times h$."
+				]
+			}
+		},
+		{
+			"hint": "L'image de droite d'un trapèze est l'image de gauche du suivant.",
+			"statement": "On découpe $[a\\,;\\,b]$ en $n$ intervalles de même longueur $h = \\dfrac{b - a}{n}$ ; leurs bornes sont $x_k = a + kh$, pour $k$ allant de $0$ à $n$. La méthode des trapèzes remplace l'aire sous la courbe sur $[x_k\\,;\\,x_{k+1}]$ par celle du trapèze d'aire $\\dfrac{f(x_k) + f(x_{k+1})}{2} \\times h$. Chaque image $f(x_k)$ sert à deux trapèzes : pour ne la calculer qu'une fois, la variable `y` garde l'image de la borne de gauche du trapèze en cours.\n\nAvec $f(x) = \\dfrac{1}{x}$ (et $0 < a < b$), complète la fonction `trapezes(a, b, n)` : à chaque tour, on avance `x` à la borne de droite, on calcule `z = f(x)`, on ajoute l'aire du trapèze à `s`, puis `z` devient l'image de gauche du trapèze suivant. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: trapezes\ndepart: |\n  def f(x):\n      return 1 / x\n\n  def trapezes(a, b, n):\n      h = (b - a) / n\n      s = 0\n      x = a\n      y = f(a)\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def f(x):\n      return 1 / x\n\n  def trapezes(a, b, n):\n      h = (b - a) / n\n      s = 0\n      x = a\n      y = f(a)\n      for k in range(n):\n          x = x + h\n          z = f(x)\n          s = s + (y + z) / 2 * h\n          y = z\n      return s\nessais: trapezes(1, 2, 1) ; trapezes(1, 2, 10) ; trapezes(1, {{c}}, 100) ; trapezes(2, 4, 7)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la boucle : `x = x + h`, `z = f(x)`, `s = s + (y + z) / 2 * h`, puis `y = z`.",
+					"Sans `y = z`, `y` resterait égal à $f(a)$ pour tous les trapèzes."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-356"]
+	}
+}

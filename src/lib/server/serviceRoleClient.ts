@@ -85,6 +85,11 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'lib/server/descente/combat.ts',
 	// Question d'âge en 2nde : la base refuse à l'élève l'écriture de sa réponse
 	'/api/student/age-declaration',
+	// Exercices Blocs : solution et cas cachés (auteur seul en base) lus pour vérifier ou pour
+	// les cas visibles, APRÈS la lecture de l'exercice sous la RLS de la personne ; un cas
+	// caché ne sort jamais (`configurationPublique`, `verifierExercice`)
+	'/api/blockly-exercises/[id]/+server',
+	'/api/blockly-exercises/[id]/verifier/+server',
 	// GDPR account deletion (requires auth.admin.deleteUser)
 	'/api/account/delete',
 	// Export RGPD : jour du dernier passage (table sans policy), filtré sur l'identité de la session
@@ -100,6 +105,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/api/tests/save',
 	// Évaluation notée (ADR 0015) : séance, graines, réponses et note écrites par le serveur
 	'/api/evaluations/',
+	// Grand Prix (ADR 0052) : tables écrites par le serveur seul, fonctions
+	// `grand_prix_*` réservées à service_role, après vérification de l'utilisateur
+	'lib/server/grand-prix/',
 	'evaluation-attempts.ts',
 	// Marché : auto-acceptation vérifiée en base (serveur seul) et resoumission d'une
 	// proposition, que la RLS ne permet plus au proposant que de retirer (Q147)

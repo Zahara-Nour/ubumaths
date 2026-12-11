@@ -30,7 +30,22 @@ import {
 	type SuggestionItem
 } from '#lib/extensions/suggestion-renderer.ts';
 import { RESOURCE_KINDS, isResourceKind, type ResourceKind } from '#lib/resources/kinds.ts';
-import { parseResourceQuery, prefixHint } from '#lib/resources/prefixes.ts';
+import {
+	parseResourceQuery,
+	prefixHint,
+	matchingTypeChoices,
+	withoutAccents
+} from '#lib/resources/prefixes.ts';
+import {
+	citedChapterIds,
+	referenceKey,
+	type ResourceSuggestions
+} from '#lib/resources/suggestions.ts';
+import {
+	POINT_QUERY_PREFIX,
+	pointSuggestions,
+	type PointCatalog
+} from '#lib/curriculum/point-catalog.ts';
 import {
 	parseExerciseSelection,
 	formatExerciseSelection,
@@ -64,7 +79,8 @@ const KIND_LABELS: Record<ResourceKind, string> = {
 	worksheet: 'Fiche d’exercices',
 	worksheet_exercise: 'Exercice de fiche',
 	question: 'Question',
-	assessment: 'Série de questions',
+	assessment: 'Contrôle',
+	series: 'Série',
 	chapter: 'Chapitre',
 	python_exercise: 'Exercice Python',
 	python_notebook: 'Notebook Python',
@@ -98,12 +114,12 @@ const KIND_LABELS: Record<ResourceKind, string> = {
  * tableau parallèle — `groupByKind` réordonne, donc des index alignés seraient
  * un piège silencieux.
  */
-interface SearchEntry {
+export interface SearchEntry {
 	item: SuggestionItem;
 	row: SearchResult;
 }
 
-interface SearchOutcome {
+export interface SearchOutcome {
 	entries: SearchEntry[];
 	failed: boolean;
 }
@@ -272,6 +288,119 @@ function withSelection(entry: SearchEntry, selection: string): SuggestionItem {
 	};
 }
 
+/**
+ * La liste cliquable des types, filtrée par les lettres déjà tapées.
+ *
+ * L'`id` est le préfixe à écrire, SANS `]]` : l'insérer laisse `[[fiche:` dans
+ * le texte, que TipTap reconnaît encore — la popup reste ouverte, restreinte à
+ * ce type. Aucun cas particulier dans la commande, qui insère `id` tel quel.
+ */
+export function typeChoiceItems(typed: string, withPoints = false): SuggestionItem[] {
+	// « Point » en tête, mais seulement là où la page fournit les points (séance
+	// du cahier) : ailleurs, une pastille ne voudrait rien dire.
+	const choices = [
+		...(withPoints ? matchingPointChoice(typed) : []),
+		...matchingTypeChoices(typed)
+	];
+	return choices.map((choice) => ({
+		id: `[[${choice.prefix}:`,
+		label: choice.label,
+		description: `${choice.prefix}:`,
+		group: 'Types'
+	}));
+}
+
+/** Le type « Point » si les lettres tapées le désignent (`[[po` → Point). */
+function matchingPointChoice(typed: string): { label: string; prefix: string }[] {
+	const wanted = withoutAccents(typed.trim().toLowerCase());
+	return 'point'.startsWith(wanted) ? [{ label: 'Point du programme', prefix: 'point' }] : [];
+}
+
+/** Au-delà, un chapitre noierait les autres groupes : le reste se cherche. */
+const MAX_PER_CHAPTER = 10;
+
+/**
+ * Ce que la popup propose AVANT toute recherche, sous la liste des types.
+ *
+ * - Aucun chapitre cité dans le texte → les chapitres de la classe : la séance
+ *   commence par citer le sien (David, 2026-12-08).
+ * - Des chapitres cités → le contenu de chacun, sous son titre, dans l'ordre
+ *   du texte.
+ * - Puis les ressources citées dans les dernières séances, sans répéter ce qui
+ *   est déjà proposé au-dessus. Une fiche citée avec une sélection garde sa
+ *   sélection : c'est une autre référence que la fiche seule.
+ *
+ * `kind` (préfixe tapé) ne garde que ce type ; `[[chapitre:` liste toujours les
+ * chapitres de la classe. `typed` filtre sur le titre, accents ignorés.
+ * `suggestions` vaut `null` hors d'une séance (éditeur d'exercices, chat…).
+ */
+export function suggestionItemsBeforeTyping(
+	suggestions: ResourceSuggestions | null,
+	editorText: string,
+	kind: ResourceKind | null,
+	typed: string
+): SuggestionItem[] {
+	if (!suggestions) return [];
+
+	const wanted = withoutAccents(typed.trim().toLowerCase());
+	const matches = (title: string) => withoutAccents(title.toLowerCase()).includes(wanted);
+	const keeps = (itemKind: ResourceKind, title: string) =>
+		(kind === null || itemKind === kind) && matches(title);
+
+	const items: SuggestionItem[] = [];
+	const shown = new Set<string>();
+
+	const cited = new Set(citedChapterIds(editorText));
+	const citedChapters = suggestions.chapters.filter((chapter) => cited.has(chapter.chapterId));
+
+	if (citedChapters.length === 0 || kind === 'chapter') {
+		for (const chapter of suggestions.chapters) {
+			if (!keeps('chapter', chapter.title)) continue;
+			shown.add(`chapter:${chapter.chapterId}`);
+			items.push({
+				...toSuggestionItem({
+					kind: 'chapter',
+					id: chapter.chapterId,
+					title: chapter.title,
+					subtitle: null
+				}),
+				group: 'Chapitres de la classe'
+			});
+		}
+	}
+
+	if (kind !== 'chapter') {
+		// Ordre du texte, pas celui du cours : le premier chapitre cité est celui
+		// de la séance.
+		const ordered = citedChapterIds(editorText)
+			.map((id) => citedChapters.find((chapter) => chapter.chapterId === id))
+			.filter((chapter) => chapter !== undefined);
+		for (const chapter of ordered) {
+			const own = chapter.items.filter((row) => keeps(row.kind, row.title));
+			for (const row of own.slice(0, MAX_PER_CHAPTER)) {
+				shown.add(`${row.kind}:${row.id}`);
+				items.push({ ...toSuggestionItem(row), group: `Chapitre : ${chapter.title}` });
+			}
+		}
+	}
+
+	for (const reference of suggestions.recent) {
+		const key = referenceKey(reference);
+		if (shown.has(key) || !keeps(reference.kind, reference.label)) continue;
+		shown.add(key);
+		const label = sanitiseLabel(reference.label);
+		const selection = reference.selection ? `#${reference.selection}` : '';
+		items.push({
+			id: `[[${reference.kind}:${reference.id}${selection}|${label}]]`,
+			label,
+			description: KIND_LABELS[reference.kind],
+			group: 'Cités récemment'
+		});
+	}
+
+	return items;
+}
+
 function sanitiseLabel(raw: string): string {
 	return raw.replaceAll(']', '').replace(/\s+/g, ' ').trim() || 'Sans titre';
 }
@@ -291,6 +420,91 @@ function insertedLabel(row: SearchResult, kind: ResourceKind): string {
 	return row.title;
 }
 
+/** Ce dont la popup a besoin pour répondre à une requête, hors de TipTap. */
+export interface ResourceQueryContext {
+	search: (
+		query: string,
+		limit: number,
+		grades: string[] | null,
+		kind: ResourceKind | null
+	) => Promise<SearchOutcome>;
+	maxSuggestions: number;
+	minQueryLength: number;
+	grades: string[] | null;
+	suggestions: ResourceSuggestions | null;
+	/** Texte où chercher les chapitres cités. */
+	editorText: string;
+	/** Points du programme de la séance (pastilles `[[point:`), `null` ailleurs. */
+	points?: PointCatalog | null;
+}
+
+/**
+ * Les lignes de la popup pour la requête tapée après `[[`.
+ *
+ * - Sous le seuil de recherche : avec un préfixe, les suggestions de ce type
+ *   filtrées par les lettres tapées ; sans préfixe, les types dont le nom
+ *   commence par ces lettres, et, pour `[[` seul, les suggestions sous les types.
+ * - Au-delà : la recherche réseau ; sans préfixe, les TYPES qui commencent par
+ *   le texte passent devant (`[[co` → Contrôle, Construction, puis les titres
+ *   qui contiennent « co ») : taper le début d'un type doit le proposer, quel
+ *   que soit le seuil de la recherche.
+ */
+export async function resourceItemsForQuery(
+	query: string,
+	context: ResourceQueryContext
+): Promise<{ items: SuggestionItem[]; failed: boolean }> {
+	// `exos:derivees#3` → type, texte, numéro. Le seuil porte sur le TEXTE :
+	// `exos:` seul ne doit pas déclencher de requête.
+	const { suggestions, editorText } = context;
+	const points = context.points ?? null;
+
+	// `[[point:tang` : pastille de point, cherchée dans le catalogue de la page,
+	// sans réseau. Hors d'une séance (pas de catalogue), `point:` reste du texte.
+	if (points && query.toLowerCase().startsWith(POINT_QUERY_PREFIX)) {
+		const text = query.slice(POINT_QUERY_PREFIX.length);
+		return {
+			items: pointSuggestions(points, text, citedChapterIds(editorText)),
+			failed: false
+		};
+	}
+
+	const parsed = parseResourceQuery(query);
+
+	if (parsed.text.length < context.minQueryLength) {
+		if (parsed.kind) {
+			return {
+				items: suggestionItemsBeforeTyping(suggestions, editorText, parsed.kind, parsed.text),
+				failed: false
+			};
+		}
+		const types = typeChoiceItems(parsed.text, points !== null);
+		if (parsed.text.length > 0) return { items: types, failed: false };
+		return {
+			items: [...types, ...suggestionItemsBeforeTyping(suggestions, editorText, null, '')],
+			failed: false
+		};
+	}
+
+	const outcome = await context.search(
+		parsed.text,
+		context.maxSuggestions,
+		context.grades,
+		parsed.kind
+	);
+
+	// Une sélection ne veut rien dire pour autre chose qu'une FICHE : les autres
+	// résultats restent tels quels.
+	const selection = parsed.selection;
+	const found =
+		selection === null
+			? outcome.entries.map((entry) => entry.item)
+			: outcome.entries.map((entry) =>
+					entry.row.kind === 'worksheet' ? withSelection(entry, selection) : entry.item
+				);
+	const types = parsed.kind ? [] : typeChoiceItems(parsed.text, points !== null);
+	return { items: [...types, ...found], failed: outcome.failed };
+}
+
 // ============================================================================
 // EXTENSION
 // ============================================================================
@@ -307,6 +521,19 @@ export interface ResourceLinkStorage {
 	 * est propre à chaque instance d'éditeur.
 	 */
 	grades: string[] | null;
+	/**
+	 * Suggestions avant toute frappe (chapitres de la classe, ressources citées
+	 * récemment), fournies par la page de la séance ; `null` ailleurs. Dans le
+	 * stockage pour la même raison que `grades`.
+	 */
+	suggestions: ResourceSuggestions | null;
+	/**
+	 * Texte de CONTEXTE lu à chaque requête, ou `null` : pour un travail à faire,
+	 * le contenu de la séance, où le chapitre est cité.
+	 */
+	context: (() => string) | null;
+	/** Points du programme de la séance (pastilles `[[point:`), `null` ailleurs. */
+	points: PointCatalog | null;
 }
 
 /**
@@ -325,7 +552,7 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 	name: 'resourceLink',
 
 	addStorage() {
-		return { grades: null };
+		return { grades: null, suggestions: null, context: null, points: null };
 	},
 
 	addOptions() {
@@ -367,33 +594,40 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 				startOfLine: false,
 
 				items: async ({ query }) => {
-					// `exos:derivees#3` → type, texte, numéro. Le seuil porte sur le
-					// TEXTE : `exos:` seul ne doit pas déclencher de requête.
-					const parsed = parseResourceQuery(query);
-					if (parsed.text.length < minQueryLength) {
-						lastSearchFailed = false;
-						return [];
-					}
-					const outcome = await search(
-						parsed.text,
+					const { grades, suggestions, context, points } = editor.storage.resourceLink;
+					const outcome = await resourceItemsForQuery(query, {
+						search,
 						maxSuggestions,
-						editor.storage.resourceLink.grades,
-						parsed.kind
-					);
+						minQueryLength,
+						grades,
+						suggestions,
+						// Le texte de l'éditeur, plus celui que la page désigne comme
+						// contexte (la séance, pour un travail à faire) : c'est là que le
+						// chapitre est cité.
+						editorText: `${editor.getText()}\n${context?.() ?? ''}`,
+						points
+					});
 					lastSearchFailed = outcome.failed;
-
-					// Une sélection ne veut rien dire pour autre chose qu'une FICHE : les
-					// autres résultats restent tels quels.
-					const selection = parsed.selection;
-					if (selection === null) return outcome.entries.map((entry) => entry.item);
-
-					return outcome.entries.map((entry) =>
-						entry.row.kind === 'worksheet' ? withSelection(entry, selection) : entry.item
-					);
+					return outcome.items;
 				},
 
 				command: ({ editor, range, props }) => {
-					// `props.id` is already the full `[[kind:uuid|label]]` markup.
+					// `props.id` is already the full `[[kind:uuid|label]]` markup — or a
+					// type prefix (`[[fiche:`), which keeps the suggestion open.
+					// Une pastille de point devient un nœud atomique (effacée d'un bloc).
+					const point = /^\[\[point:([0-9a-f-]{36})\|([^\]]+)\]\]$/i.exec(props.id);
+					if (point) {
+						editor
+							.chain()
+							.focus()
+							.deleteRange(range)
+							.insertContent([
+								{ type: 'curriculumPoint', attrs: { id: point[1].toLowerCase(), label: point[2] } },
+								{ type: 'text', text: ' ' }
+							])
+							.run();
+						return;
+					}
 					editor.chain().focus().deleteRange(range).insertContent(props.id).run();
 				},
 

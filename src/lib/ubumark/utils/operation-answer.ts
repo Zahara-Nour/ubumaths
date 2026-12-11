@@ -13,7 +13,13 @@
  * l'élève pose (multiplication, Q3) — `comma` = la case à droite de laquelle
  * elle est, null sans virgule.
  *
- * Phase 0 : `docs/archive/wip/operations-posees-progress.md` § 9 et § 11.
+ * Placer (outil 119) : la valeur porte aussi la place des nombres — le résultat
+ * seul quand tous sont bien placés (juge ordinaire), sinon suivi du décalage de
+ * chaque ligne (`1\,332@0;-2`), jugé faux (`misplacedLines`). Virgule posée par
+ * l'élève quand l'opération a des décimales.
+ *
+ * Phase 0 : `docs/archive/wip/operations-posees-progress.md` § 9 et § 11 ;
+ * placer : `docs/wip/outil-operation-placer-progress.md`.
  *
  * @module ubumark/utils/operation-answer
  */
@@ -108,15 +114,19 @@ export function splitAnswer(value: string): [string, string] | null {
 	return match ? [match[1], match[2] ?? ''] : null;
 }
 
-/** Décimales remises dans la grille : celles de la grille, ou celles de la réponse quand l'élève pose la virgule */
+/**
+ * Décimales remises dans la grille : celles de la grille, ou celles de la réponse quand
+ * l'élève pose la virgule (multiplication, placer) ; une grille sans virgule d'entiers
+ * n'a jamais de réponse décimale
+ */
 function restoredDecimals(scene: OperationScene, decimal: string): number {
-	return gridComma(scene) === null && scene.operator === '×' ? decimal.length : scene.decimals;
+	return gridComma(scene) === null ? decimal.length : scene.decimals;
 }
 
 /**
  * La réponse déjà saisie remise dans les cases (retour sur la question) :
  * chiffres alignés à droite autour de la virgule de la grille ;
- * multiplication : autour de la virgule de la réponse (`commaFromAnswer`).
+ * multiplication, placer : autour de la virgule de la réponse (`commaFromAnswer`).
  */
 export function digitsFromAnswer(scene: OperationScene, value: string): string[] {
 	const empty = Array<string>(scene.columns).fill('');
@@ -130,7 +140,7 @@ export function digitsFromAnswer(scene: OperationScene, value: string): string[]
 	return [...integer.padStart(integerColumns, ' '), ...decimal].map((d) => (d === ' ' ? '' : d));
 }
 
-/** Multiplication : la virgule de la réponse déjà saisie, remise dans la grille (null : nombre entier) */
+/** Multiplication, placer : la virgule de la réponse déjà saisie, remise dans la grille (null : nombre entier) */
 export function commaFromAnswer(scene: OperationScene, value: string): number | null {
 	const parts = splitAnswer(value);
 	if (!parts || parts[1] === '' || digitsFromAnswer(scene, value).every((d) => d === '')) {
@@ -175,4 +185,52 @@ export function wrongComma(
 	const expected = scene.decimals === 0 ? null : scene.columns - scene.decimals - 1;
 	if (placed === expected) return null;
 	return placed === null ? 'absente' : 'mal placée';
+}
+
+// ============================================================================
+// PLACER (outil 119)
+// ============================================================================
+
+/** Sépare le résultat des décalages dans la valeur d'une opération à placer */
+export const PLACEMENT_MARK = '@';
+
+/** `0;-2` → [0, -2] ; null si ce ne sont pas des entiers */
+function parseShifts(text: string): number[] | null {
+	const parts = text.split(';');
+	return parts.every((p) => /^-?\d{1,2}$/.test(p)) ? parts.map(Number) : null;
+}
+
+/**
+ * La valeur de la case : `result` (LaTeX lu dans les cases) et le décalage de chaque
+ * ligne par rapport à sa bonne place. Tous nuls avec un résultat : le résultat seul ;
+ * rien saisi et nombres à leur place de départ (`atStart`) : '' (case vide) ; sinon
+ * le résultat suivi des décalages (`1\,332@0;-2`, `@0;0`).
+ */
+export function placedAnswer(result: string, shifts: readonly number[], atStart: boolean): string {
+	if (result === '' && atStart) return '';
+	if (result !== '' && shifts.every((s) => s === 0)) return result;
+	return `${result}${PLACEMENT_MARK}${shifts.join(';')}`;
+}
+
+/** Le résultat et les décalages d'une valeur (null : pas de décalage écrit, bien placés) */
+export function readPlacedAnswer(value: string): { result: string; shifts: number[] | null } {
+	const at = value.lastIndexOf(PLACEMENT_MARK);
+	if (at === -1) return { result: value, shifts: null };
+	return { result: value.slice(0, at), shifts: parseShifts(value.slice(at + 1)) };
+}
+
+/** Lignes mal placées d'une valeur ([] : aucun décalage écrit, tous bien placés) */
+export function misplacedLines(value: string): boolean[] {
+	return (readPlacedAnswer(value).shifts ?? []).map((s) => s !== 0);
+}
+
+/**
+ * Juge d'une valeur qui porte des décalages (`hasPlacement`) : toujours fausse —
+ * un nombre mal placé, ou bien placés sans résultat. null : pas de décalage, juge
+ * ordinaire.
+ */
+export function placementVerdict(value: string): { misplaced: boolean } | null {
+	if (!value.includes(PLACEMENT_MARK)) return null;
+	const shifts = readPlacedAnswer(value).shifts;
+	return { misplaced: shifts === null || shifts.some((s) => s !== 0) };
 }

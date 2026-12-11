@@ -16,6 +16,9 @@
  * Glossaire : une page par terme visible (`/glossaire/<slug>`), datée de la dernière
  * modification de l'entrée ; les renvois nus, qui redirigent, n'y sont pas.
  *
+ * Constructions : les publiées (`/constructions/<id>`), lues avec un client ANONYME par
+ * `get_public_constructions`, datées de leur dernière modification ; une panne les retire.
+ *
  * Exercices : seuls ceux que leur auteur a cochés « Afficher sur Google »
  * (`is_public AND search_indexed`), lus avec un client ANONYME. Une panne de la
  * base sert le plan sans eux, jamais une 500.
@@ -33,6 +36,7 @@ import { todayIsoInParis } from '#lib/server/shtam/present.ts';
 import { createAnonymousSupabase } from '#lib/server/anonymous-supabase.ts';
 import { fetchIndexedExercises } from '#lib/server/sitemap-exercises.ts';
 import { fetchGlossaryPages } from '#lib/server/sitemap-glossary.ts';
+import { fetchPublicConstructionPages } from '#lib/server/sitemap-constructions.ts';
 import type { RequestHandler } from './$types';
 
 interface Entry {
@@ -75,6 +79,16 @@ export const GET: RequestHandler = async () => {
 		lastmod: g.lastmod
 	}));
 
+	// Constructions publiées ; liste vide en cas de panne
+	const constructions: Entry[] = (
+		await fetchPublicConstructionPages(createAnonymousSupabase())
+	).map((c) => ({
+		path: c.path,
+		priority: 0.5,
+		changefreq: 'monthly',
+		lastmod: c.lastmod
+	}));
+
 	// Villes du Royaume : liste fixe, dans le code
 	const cities: Entry[] = CITIES.map((c) => ({
 		path: cityPath(c.slug),
@@ -84,7 +98,7 @@ export const GET: RequestHandler = async () => {
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...SITEMAP_PAGES, ...cities, ...articles, ...glossary, ...exercises].map(toXml).join('\n')}
+${[...SITEMAP_PAGES, ...cities, ...articles, ...glossary, ...constructions, ...exercises].map(toXml).join('\n')}
 </urlset>
 `;
 

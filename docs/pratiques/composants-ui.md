@@ -1,17 +1,20 @@
 ---
 couvre:
   - 'src/lib/components/ui/**'
-  - 'src/lib/components/{MySelect,MyCheckbox,UserAvatar}.svelte'
+  - 'src/lib/components/{MySelect,MyCheckbox,UserAvatar,IconActionButton}.svelte'
   - 'src/lib/components/navigation/BackLink.svelte'
   - 'src/lib/navigation/return-links.ts'
   - 'src/lib/components/rich-text/{RichTextEditor,RichTextDisplay}.svelte'
   - 'src/lib/stores/{toaster,theme,fontSize}.svelte.ts'
   - src/lib/components/AppToaster.svelte
+verifie: 2026-12-08
 ---
 
 # UI Components
 
 Référence synthétique pour Claude : **composants UI obligatoires**, imports Shadcn-svelte, conventions Tailwind 4. Règles non négociables : [CLAUDE.md](../../CLAUDE.md#règles-de-code-non-négociables).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -23,18 +26,20 @@ Référence synthétique pour Claude : **composants UI obligatoires**, imports S
 
 ### Props
 
-| Prop                                                                         | Type                                                     | Défaut        | Notes                                    |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------- | ------------- | ---------------------------------------- |
-| `type`                                                                       | `'single' \| 'multiple'`                                 | `'single'`    | Discriminant obligatoire pour `multiple` |
-| `value`                                                                      | `string` (single) \| `string[]` (multiple)               | `$bindable`   | Bind ou callback                         |
-| `items`                                                                      | `{ value: string; label: string; disabled?: boolean }[]` | —             | Requis                                   |
-| `placeholder`                                                                | `string`                                                 | `'Select...'` |                                          |
-| `variant`                                                                    | `'default' \| 'invisible'`                               | `'default'`   | `invisible` = sans bordure visible       |
-| `fitContent`                                                                 | `boolean`                                                | `false`       | Largeur du trigger = label le plus large |
-| `triggerClass`                                                               | `string`                                                 | —             | Remplace la classe calculée              |
-| `onValueChange`                                                              | `(value) => void`                                        | —             | Callback à préférer                      |
-| `onchange`                                                                   | `(value) => void`                                        | —             | Alias rétro-compatible                   |
-| `disabled`, `required`, `name`, `id`, `open`, `onOpenChange`, `contentProps` | —                                                        | —             | Passés à Bits UI                         |
+| Prop                                                                         | Type                                                     | Défaut        | Notes                                           |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------- | ------------- | ----------------------------------------------- |
+| `type`                                                                       | `'single' \| 'multiple'`                                 | `'single'`    | Discriminant obligatoire pour `multiple`        |
+| `value`                                                                      | `string` (single) \| `string[]` (multiple)               | `$bindable`   | Bind ou callback                                |
+| `items`                                                                      | `{ value: string; label: string; disabled?: boolean }[]` | —             | Requis                                          |
+| `placeholder`                                                                | `string`                                                 | `'Select...'` |                                                 |
+| `variant`                                                                    | `'default' \| 'invisible'`                               | `'default'`   | `invisible` = sans bordure visible              |
+| `fitContent`                                                                 | `boolean`                                                | `false`       | Largeur du trigger = label le plus large        |
+| `triggerClass`                                                               | `string`                                                 | —             | Remplace la classe calculée                     |
+| `triggerAriaLabel`                                                           | `string`                                                 | `placeholder` | Nom accessible du déclencheur (voir ci-dessous) |
+| `class`                                                                      | `string`                                                 | —             |                                                 |
+| `onValueChange`                                                              | `(value) => void`                                        | —             | Callback à préférer                             |
+| `onchange`                                                                   | `(value) => void`                                        | —             | Alias rétro-compatible                          |
+| `disabled`, `required`, `name`, `id`, `open`, `onOpenChange`, `contentProps` | —                                                        | —             | Passés à Bits UI                                |
 
 **Nom accessible et tests.** Le déclencheur a le rôle `combobox` (Bits UI ≥ 2.20) : son nom ne vient
 jamais de son contenu. Il vaut `triggerAriaLabel`, sinon `placeholder`, sinon la valeur affichée.
@@ -67,6 +72,8 @@ l'annonce pas. Dans un test : `page.getByRole('combobox', { name: … })`, jamai
 
 Exemples réels : `ScheduleEntryModal.svelte` (single + triggerClass), `WorksheetAssignmentForm.svelte` (multiple), `src/routes/(protected)/dashboard/admin/users/+page.svelte` (variant invisible).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## MyCheckbox — cases à cocher (OBLIGATOIRE)
@@ -77,17 +84,18 @@ Exemples réels : `ScheduleEntryModal.svelte` (single + triggerClass), `Workshee
 
 ### Props
 
-| Prop                      | Type                                      | Défaut             | Notes                                     |
-| ------------------------- | ----------------------------------------- | ------------------ | ----------------------------------------- |
-| `checked`                 | `boolean`                                 | `$bindable(false)` | Bind                                      |
-| `label`                   | `string`                                  | —                  | Texte du label (sinon snippet `children`) |
-| `labelClass`              | `string`                                  | `''`               | Classes supplémentaires pour le Label     |
-| `disabled`                | `boolean`                                 | `false`            |                                           |
-| `required`                | `boolean`                                 | `false`            |                                           |
-| `onCheckedChange`         | `(v: boolean \| 'indeterminate') => void` | —                  | Callback complet                          |
-| `onchange`                | `(v: boolean) => void`                    | —                  | Alias simplifié (booléen seulement)       |
-| `checkboxRef`, `labelRef` | `$bindable`                               | —                  | Refs DOM optionnelles                     |
-| `children`                | snippet                                   | —                  | Rendu personnalisé du label               |
+| Prop                      | Type                                      | Défaut             | Notes                                                       |
+| ------------------------- | ----------------------------------------- | ------------------ | ----------------------------------------------------------- |
+| `checked`                 | `boolean`                                 | `$bindable(false)` | Bind                                                        |
+| `label`                   | `string`                                  | —                  | Texte du label (sinon snippet `children`)                   |
+| `labelClass`              | `string`                                  | `''`               | Classes supplémentaires pour le Label                       |
+| `disabled`                | `boolean`                                 | `false`            |                                                             |
+| `required`                | `boolean`                                 | `false`            |                                                             |
+| `onCheckedChange`         | `(v: boolean \| 'indeterminate') => void` | —                  | Callback complet                                            |
+| `onchange`                | `(v: boolean) => void`                    | —                  | Alias simplifié (booléen seulement)                         |
+| `checkboxRef`, `labelRef` | `$bindable`                               | —                  | Refs DOM optionnelles                                       |
+| `id`, `class`, autres     | —                                         | `useId()`          | `id` généré par défaut ; le reste passe au Checkbox Bits UI |
+| `children`                | snippet                                   | —                  | Rendu personnalisé du label                                 |
 
 ### Usages canoniques
 
@@ -109,6 +117,8 @@ Exemples réels : `ScheduleEntryModal.svelte` (single + triggerClass), `Workshee
 
 Exemples réels : `DisplayOptionsEditor.svelte` (série de checkboxes), `ChecklistSection.svelte` (onCheckedChange sans bind), `PomodoroSettings.svelte` (onchange alias).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## BackLink — bouton retour (OBLIGATOIRE)
@@ -122,12 +132,12 @@ Règle tranchée par David le 2026-10-11. **Fichier** : `src/lib/components/navi
 - **Page-carrefour** (une liste, un outil, une rubrique) : **pas de bouton retour**, même quand on y arrive par une carte de l'accueil ou du tableau de bord admin — c'est un point d'entrée. Le retour est pour ses sous-pages.
 - **Page où l'élève est en pleine activité** (test, révision, fiche en cours, combat) : `kind="quit"`, libellé « Quitter ». Le mot dit qu'on interrompt l'activité ; la destination reste la page parente.
 - **Fil d'Ariane** : seulement pour les arborescences de plus de deux niveaux (migration admin), et **jamais** avec un `BackLink` sur la même page.
-- **Hors règle** : les boutons de fin de parcours (« Retour au panier » sur l'écran de résultats, « Retour au menu » après une partie) sont des actions, pas des boutons retour — ils restent où ils sont. La page d'erreur garde « Page précédente » : elle n'a pas de page parente connue.
+- **Hors règle** : les boutons de fin de parcours (« Retour au panier » sur l'écran de résultats, « Retour au menu » après une partie) sont des actions, pas des boutons retour — ils restent où ils sont. La page d'erreur garde « Page précédente » (proposée seulement si elle ramène sur Chiphre) : elle n'a pas de page parente connue.
 - **Rubriques éditoriales** (le Shtam, le Cabinet Noir de Turingrad) : leur lien de retour typographié (« ← Le Shtam ») est gardé. Il respecte le fond de la règle — vrai lien vers la page parente, au-dessus du titre, qui dit où il mène ; seul le style diffère, par choix.
 
 **Où** : en haut de la page, **au-dessus du `h1`**, sur sa propre ligne. Le titre reste aligné avec le contenu et rien ne déborde sur mobile.
 
-**Où il mène** : à la **page parente, lue dans l'adresse de la page** — jamais `history.back()`, jamais `goto()` dans un `onclick`. Une page qui a deux parents possibles le dit dans son adresse : un exercice ouvert depuis une fiche porte `?fiche=<uuid>` (`worksheetReturnHref`, `src/lib/worksheets/exercise-edit-link.ts`) ; le journal d'un élève ouvert depuis l'accueil porte `?depuis=accueil`, depuis son suivi `?depuis=suivi`, le suivi d'un élève ouvert depuis l'analytique `?depuis=analytique&classe=<uuid>`, les résultats d'un contrôle ouverts depuis ce suivi `?depuis=suivi&eleve=<uuid>`, une session de révision lancée depuis le Programme `?depuis=programme`, la page d'une notion ouverte depuis le deck « Programme » aussi, l'aperçu « vue élève » d'une affectation ouvert depuis un signalement `?depuis=signalement&signalement=<uuid>`, les copies par élève d'une affectation ouvertes depuis son aperçu `?depuis=apercu`, l'exercice hors fiche d'un élève ouvert depuis un chapitre de cours `?depuis=cours&chapitre=<uuid>`, l'exercice, la fiche ou la série d'un professeur ouverts depuis l'aperçu d'un modèle de chapitre `?depuis=apercu-modele&modele=<uuid>` (retour à l'aperçu), une série d'Automaths lancée par le travail libre `?depuis=travail-libre` (« Quitter » mène alors à `/automaths`, pas au panier) (`src/lib/navigation/return-links.ts`, qui écrit le lien et le relit).
+**Où il mène** : à la **page parente, lue dans l'adresse de la page** — jamais `history.back()`, jamais `goto()` dans un `onclick`. Une page qui a deux parents possibles le dit dans son adresse : un exercice ouvert depuis une fiche porte `?fiche=<uuid>` (`worksheetReturnHref`, `src/lib/worksheets/exercise-edit-link.ts`) ; le journal d'un élève ouvert depuis l'accueil porte `?depuis=accueil`, depuis son suivi `?depuis=suivi`, le suivi d'un élève ouvert depuis l'analytique `?depuis=analytique&classe=<uuid>`, les résultats d'un contrôle ouverts depuis ce suivi `?depuis=suivi&eleve=<uuid>`, une session de révision lancée depuis le Programme `?depuis=programme`, la page d'une notion ouverte depuis le deck « Programme » aussi, l'aperçu « vue élève » d'une affectation ouvert depuis un signalement `?depuis=signalement&signalement=<uuid>`, les copies par élève d'une affectation ouvertes depuis son aperçu `?depuis=apercu`, l'exercice hors fiche d'un élève ouvert depuis un chapitre de cours `?depuis=cours&chapitre=<uuid>`, l'exercice, la fiche ou la série d'un professeur ouverts depuis l'aperçu d'un modèle de chapitre `?depuis=apercu-modele&modele=<uuid>` (retour à l'aperçu), une série d'Automaths lancée par le travail libre `?depuis=travail-libre` (« Quitter » mène alors à `/automaths`, pas au panier), une série lancée depuis « Mes séries » du prof `?depuis=series` (« Quitter » et le bouton de fin mènent à `/dashboard/teacher/series`) (`src/lib/navigation/return-links.ts`, qui écrit le lien et le relit).
 
 Pourquoi : la destination écrite dans le lien est la même après un lien partagé, dans un nouvel onglet ou après un rechargement, et le libellé peut l'annoncer avant le clic. Revenir là où on était, c'est le rôle du bouton retour du navigateur, que ce lien ne double pas.
 
@@ -153,6 +163,8 @@ Pourquoi : la destination écrite dans le lien est la même après un lien parta
 	confirmLeave={hasChanges ? 'Vous avez des modifications non sauvegardées. Quitter ?' : undefined}
 />
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -208,13 +220,13 @@ import * as Avatar from '#lib/components/ui/avatar/index.ts'; import * as Accord
 ```
 
 Les croix de `Dialog.Content` et de `Sheet.Content` sont nommées **« Fermer »** pour les lecteurs
-d'écran (« Close » jusqu'au 2026-10-14, relevé par la revue a11y des réglages de l'atelier).
+d'écran (avant, « Close » : relevé par la revue a11y).
 La croix de `Sheet.Content` (menu du site au téléphone) se touche sur 44 × 44 px, l'icône de
-16 px au même endroit (écart E22, 2026-11-24 : 16 px, sous le minimum de 24 px de WCAG 2.5.8).
+16 px au même endroit (écart E22 : 16 px était sous le minimum de 24 px de WCAG 2.5.8).
 
 ### ConfirmDialog (composant custom)
 
-Boîte de confirmation réutilisable (titre + description + variante destructive).
+Boîte de confirmation réutilisable (titre + description + variante destructive). Props : `open` (`$bindable`), `title`, `description`, `onConfirm` (obligatoires) ; `variant` (`'destructive'` par défaut, ou `'default'`), `confirmLabel` / `cancelLabel` (libellés de `lore.actions` par défaut), `onCancel`, `onCloseAutoFocus` (où rendre le focus à la fermeture). `onConfirm` ou `onCancel` appelé, la boîte se ferme.
 
 ```svelte
 import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte'; // ou : import {ConfirmDialog}
@@ -229,7 +241,18 @@ from '#lib/components/ui/confirm-dialog/index.ts';
 />
 ```
 
+_Vérifié le 2026-12-08._
+
 ---
+
+## IconActionButton — bouton d'action en icône seule
+
+Barre d'actions où chaque bouton n'est qu'une icône (page « Ma série », 2026-12-09) :
+`<IconActionButton label="Partager" description="Lien ou QR code de la série" icon={Share2} onclick={…} />`.
+Le nom est l'`aria-label` ; nom et description s'affichent en infobulle (bits-ui, `Tooltip.Provider`
+inclus). `disabledReason` (chaîne) rend le bouton indisponible sans le retirer du focus
+(`aria-disabled`) et remplace la description dans l'infobulle. `variant="default"` pour l'action
+principale (couleur d'accent), `ghost` par défaut.
 
 ## UserAvatar — avatars utilisateurs
 
@@ -248,7 +271,9 @@ import UserAvatar from '#lib/components/UserAvatar.svelte';
 />
 ```
 
-`loading="lazy"` par défaut (évite les batchs 429 sur l'API Google avatars quand de nombreux avatars sont montés en même temps).
+Props : `avatar_url`, `role` (`'student'` par défaut), `firstname`, `lastname`, `class` (`h-10 w-10` par défaut), `decorative`, `loading`. `loading="lazy"` par défaut (`'eager'` possible pour un avatar toujours visible ; évite les batchs 429 sur l'API Google avatars quand de nombreux avatars sont montés en même temps).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -268,12 +293,16 @@ let content = $state('');
 ```
 
 Props clés : `preset` (`'full'` par défaut), `toolbar`, `minHeight`, `maxHeight`, `disabled`, `imageUpload`, `onchange`.  
+`resourceGrades` / `resourceSuggestions` : niveau et suggestions du sélecteur `[[` (séance du cahier de texte seulement ; écrits dans le stockage de l'extension, propre à chaque éditeur — voir [ubumark § Ressources](../systeme/ubumark.md)).  
+`activityCallouts` : encadrés d'activité (menu `/` en début de ligne, bouton « Activité ▾ ») — texte de la séance du cahier seulement, pas les travaux à faire (voir [editeur-riche § Encadrés](../systeme/editeur-riche.md)).  
 `bind:jsonValue` (mode form) : le document de l'éditeur, à envoyer à un serveur qui attend du jsonb (messagerie). L'initialiser à `null`, pas à `undefined` : il suit alors chaque frappe, et il est aussi rempli quand le contenu vient de `htmlValue` sans frappe (brouillon repris). Ne jamais envoyer `htmlValue` à sa place.  
 Section « Insertion » de la barre : droite graduée, tableau de variation, arbre de probabilité, cercle trigonométrique, QR code (bloc ubumark ` ```qr ` prérempli, sans nœud TipTap dédié).  
 Section « Formule » : formule en ligne, modèles, bloc `$$...$$`, et **« Calcul aligné »** (calcul centré `array{rcl}` d'une ligne, curseur dedans ; Cmd+Entrée y ajoute une ligne — voir [ubumark § Formules](../systeme/ubumark.md#formules)).  
 Création : l'éditeur TipTap naît dans `onMount`, après `await import('mathlive')` (le créer dès le montage changeait le moment où il apparaît : essayé et retiré, #2423) ; d’ici là la barre (et le bouton markdown) est inerte et « Chargement de l’éditeur… » s’affiche, annoncé par une région `role="status"` toujours présente. Import NU de MathLive en tête (`import 'mathlive'`, jamais d’import nommé) : côté serveur `mathlive` résout vers `mathlive-ssr`, sans `MathfieldElement` — garde : `__tests__/mathlive-imports-ssr.test.ts`. Si la création lève, la barre reste inerte et « L'éditeur n'a pas pu se charger » propose de recharger la page (`role="alert"`) au lieu d'un éditeur muet.  
 Lire le contenu à l'envoi (`bind:this`, puis `getMarkdown()`) : vérifier d'abord `isReady()`. Tant que l'éditeur n'est pas créé (chargement en cours, ou échec), `getMarkdown()` rend `''` — l'enregistrer effacerait le contenu ; garder alors le contenu chargé (cahier de texte, `editorText`).  
 Pour l'affichage seul : `RichTextDisplay.svelte` (pas d'éditeur).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -287,6 +316,8 @@ cours…'); toaster.message('Message neutre'); // sans icône de statut
 
 Wrapper sur `svelte-sonner`. Le Toaster est monté dans le layout racine (`AppToaster.svelte`) : cinq annonces visibles au plus sur ordinateur, une seule (la plus récente) au téléphone.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Thème & taille de police
@@ -299,6 +330,8 @@ theme.toggle(); // bascule clair/sombre (via mode-watcher) theme.dark; // boolea
 ```
 
 La variable CSS `--font-scale` est appliquée sur `<html>`. Le scaling n'affecte que `<main>` via des règles `calc()` dans `app.css`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -317,8 +350,10 @@ import {cn} from '#lib/utils.ts';
 - **`prettier-plugin-tailwindcss`** est configuré : les classes sont triées automatiquement au `prettier --write`. Ne pas trier manuellement.
 - Touch targets : les wrappers `MySelect` / `MyCheckbox` appliquent `min-height: 44px` via `@media (pointer: coarse)` — ne pas écraser cette règle.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 > Voir aussi : [best-practices.md](svelte-typescript.md) · [quality-standards.md](qualite.md) · [architecture.md](../systeme/architecture-generale.md).
 
-Vérifié contre le code le 2026-10-10 ; retour de la page d’une notion le 2026-10-21 ; bouton « Calcul aligné » le 2026-11-05 ; chargement et échec de création de l’éditeur le 2026-11-06 ; `isReady()` le 2026-11-06.
+Revérifiée en entier le 2026-12-08 (`verifie:`).

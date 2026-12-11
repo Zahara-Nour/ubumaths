@@ -20,12 +20,18 @@
 	  suivantes du même modèle), minimum 5 s, sans remise à zéro du compte.
 	- Espace = pause / reprise (au lieu de « suivante » dans UbuSlides).
 	- Fin : grille des questions, puis grille des corrections (aller-retour).
+	- Réglage « Multivue » (chantier `multivue`) : 2 ou 3 cases côte à côte,
+	  lettres A / B / C, la même question avec d'autres nombres (`otherViews`
+	  des items). Question sans assez de versions (carte de cours, sans tirage) :
+	  une seule fois, pleine largeur, sans lettre. Grilles de fin : une ligne par
+	  question, ses versions côte à côte.
 -->
 
 <script lang="ts">
 	import type { ActionReturn } from 'svelte/action';
 	import { tick } from 'svelte';
 	import type { ClassroomItem } from '#lib/types/test.ts';
+	import type { QuestionInstance } from '#lib/questions/types.ts';
 	import type { DeckContext, SlideChangedEvent } from '#lib/slides/core/types.ts';
 	import Deck from '#lib/slides/core/Deck.svelte';
 	import Slide from '#lib/slides/core/Slide.svelte';
@@ -34,6 +40,7 @@
 	import { TILE_CARD_HEIGHT } from '#lib/components/questions/tile-card.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import SeriesStartScreen, { type StartHint } from './SeriesStartScreen.svelte';
 	import { seriesSummary } from './series-summary.ts';
 	import ClassroomSettingsPanel from './ClassroomSettingsPanel.svelte';
@@ -63,6 +70,8 @@
 		items: ClassroomItem[];
 		onBack: () => void;
 		onRestart: () => void;
+		/** Page d'origine (panier par défaut, « Mes séries ») et libellé du retour */
+		practice?: ReturnLink;
 	}
 
 	type Phase = 'ready' | 'slides' | 'questions' | 'corrections';
@@ -80,7 +89,10 @@
 	const DELAY_STEP_SECONDS = 5;
 	// Sous ce seuil (s), le temps restant passe en couleur d'alerte
 	const WARNING_SECONDS = 3;
-	const QUIT_HREF = '/automaths/panier';
+	const VIEW_LETTERS = ['A', 'B', 'C'];
+	// Multivue : agrandissement du texte dans chaque case, selon le nombre de cases
+	// (une seule question : celui de la projection, 2)
+	const VIEW_FONT_SCALE: Record<number, number> = { 2: 1.6, 3: 1.3 };
 	const START_HINTS: StartHint[] = [
 		{ key: 'Espace', label: 'pause' },
 		{ key: 'F', label: 'plein écran' },
@@ -89,7 +101,7 @@
 	];
 
 	// Props
-	let { items, onBack, onRestart }: Props = $props();
+	let { items, onBack, onRestart, practice = CART_RETURN }: Props = $props();
 
 	// Variables
 	let phase = $state<Phase>('ready');
@@ -131,6 +143,17 @@
 		return seriesSummary(items.length, questionsSeconds + correctionsSeconds, {
 			approximate: true
 		});
+	}
+
+	/**
+	 * Versions montrées pour cette question : A, B, C… selon le réglage ; une
+	 * seule (la question, pour toute la classe) s'il en manque
+	 */
+	function viewsOf(item: ClassroomItem): QuestionInstance[] {
+		const others = item.otherViews ?? [];
+		const wanted = activeSettings.views - 1;
+		if (wanted <= 0 || others.length < wanted) return [item.instance];
+		return [item.instance, ...others.slice(0, wanted)];
 	}
 
 	function delayOf(item: ClassroomItem): number {
@@ -345,7 +368,7 @@
 		title="En classe"
 		{summary}
 		hints={START_HINTS}
-		quitHref={QUIT_HREF}
+		quitHref={practice.href}
 		onstart={handleStart}
 	>
 		{#snippet settings()}
@@ -353,9 +376,10 @@
 		{/snippet}
 	</SeriesStartScreen>
 {:else if phase === 'slides'}
-	<!-- Projection : texte agrandi (--font-scale, relu par app.css et la FlashCard) -->
+	<!-- Projection : texte agrandi (--font-scale, relu par app.css et la FlashCard) ; hauteur :
+	     l'écran moins les marges de la page de test (calque plein écran, sans en-tête du site) -->
 	<div
-		class="classroom-projection h-[calc(100dvh-8rem)] min-h-96 w-full"
+		class="classroom-projection h-[calc(100dvh-4rem)] min-h-96 w-full"
 		style:--font-scale="2"
 		onkeydowncapture={handleKeydownCapture}
 	>
@@ -381,16 +405,51 @@
 					>
 						{#each steps as step, index (index)}
 							<Slide autoSlide={durationOf(step) * 1000}>
-								<div class="flex h-full w-full items-center justify-center px-4">
-									<!-- Correction : verso de la carte (réponse + correction concise) -->
-									<FlashCard
-										instance={step.item.instance}
-										interactive={false}
-										size="lg"
-										flippable={false}
-										startFlipped={step.kind === 'correction'}
-									/>
-								</div>
+								{@const views = viewsOf(step.item)}
+								{#if views.length === 1}
+									<div class="flex h-full w-full items-center justify-center px-4">
+										<!-- Correction : verso de la carte (réponse + correction concise) -->
+										<FlashCard
+											instance={step.item.instance}
+											interactive={false}
+											size="lg"
+											flippable={false}
+											startFlipped={step.kind === 'correction'}
+										/>
+									</div>
+								{:else}
+									<!-- Multivue : une case par version, lettre en tête (pas la couleur seule) -->
+									<div
+										class={cn(
+											'grid h-full w-full items-center gap-3 px-3 pt-16',
+											views.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+										)}
+										style:--font-scale={VIEW_FONT_SCALE[views.length]}
+										data-testid="classroom-views"
+									>
+										{#each views as view, viewIndex (viewIndex)}
+											<!-- La lettre colle à sa carte : loin des messages du haut (pause) -->
+											<section
+												class="flex h-full min-w-0 flex-col items-center justify-center gap-2 border-border not-first:border-l not-first:pl-3"
+												aria-label="Version {VIEW_LETTERS[viewIndex]}"
+											>
+												<span
+													class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-3xl font-bold text-primary-foreground"
+													aria-hidden="true">{VIEW_LETTERS[viewIndex]}</span
+												>
+												<div class="w-full min-w-0">
+													<FlashCard
+														instance={view}
+														interactive={false}
+														size="lg"
+														flippable={false}
+														startFlipped={step.kind === 'correction'}
+													/>
+												</div>
+											</section>
+										{/each}
+									</div>
+								{/if}
 							</Slide>
 						{/each}
 
@@ -408,8 +467,8 @@
 								<div
 									class="pointer-events-auto flex items-center gap-2 rounded-lg bg-background/85 p-1.5 pr-3 shadow-sm backdrop-blur"
 								>
-									<!-- La forme « En classe » ne s'ouvre que depuis le panier -->
-									<BackLink href={QUIT_HREF} label="Quitter" kind="quit" class="mb-0 ml-0" />
+									<!-- « Quitter » : la page d'où la série a été lancée (panier, « Mes séries ») -->
+									<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0 ml-0" />
 									<span class="text-lg font-semibold" data-testid="classroom-position">
 										{positionLabel(step)}
 									</span>
@@ -557,6 +616,17 @@
 	</div>
 {:else}
 	<div class="space-y-6">
+		{#snippet tile(instance: QuestionInstance)}
+			<FlashCard
+				{instance}
+				interactive={false}
+				size="sm"
+				flippable={false}
+				startFlipped={phase === 'corrections'}
+				height={TILE_CARD_HEIGHT}
+			/>
+		{/snippet}
+
 		<div class="flex flex-wrap items-center justify-between gap-4">
 			<div>
 				<h1 class="text-2xl font-bold">
@@ -586,50 +656,49 @@
 				</Button>
 				<Button variant="outline" onclick={onBack}>
 					<ArrowLeft class="mr-2 h-4 w-4" />
-					Retour à ma série
+					{practice.label}
 				</Button>
 			</div>
 		</div>
 
-		{#if phase === 'questions'}
+		<!-- Recto ou verso : `startFlipped` ne vaut qu'au montage, la grille est refaite -->
+		{#key phase}
 			<ol
-				class="grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3"
-				data-testid="classroom-questions-grid"
+				class={cn(
+					'grid list-none gap-4 p-0',
+					activeSettings.views === 1 && 'sm:grid-cols-2 xl:grid-cols-3'
+				)}
+				data-testid={phase === 'questions'
+					? 'classroom-questions-grid'
+					: 'classroom-corrections-grid'}
 			>
 				{#each items as item, index (index)}
+					{@const views = viewsOf(item)}
 					<li class="min-w-0">
 						<h2 class="mb-2 text-lg font-semibold">Question {index + 1}</h2>
-						<FlashCard
-							instance={item.instance}
-							interactive={false}
-							size="sm"
-							flippable={false}
-							height={TILE_CARD_HEIGHT}
-						/>
+						{#if views.length === 1}
+							<!-- Corrections : verso de la flash-card (réponse, en grand si une seule case, + explication) -->
+							{@render tile(item.instance)}
+						{:else}
+							<!-- Multivue : les versions de la question côte à côte -->
+							<div
+								class={cn(
+									'grid gap-4',
+									views.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
+								)}
+							>
+								{#each views as view, viewIndex (viewIndex)}
+									<div class="min-w-0">
+										<p class="mb-1 text-sm font-bold">Version {VIEW_LETTERS[viewIndex]}</p>
+										{@render tile(view)}
+									</div>
+								{/each}
+							</div>
+						{/if}
 					</li>
 				{/each}
 			</ol>
-		{:else}
-			<ol
-				class="grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3"
-				data-testid="classroom-corrections-grid"
-			>
-				{#each items as item, index (index)}
-					<li class="min-w-0">
-						<h2 class="mb-2 text-lg font-semibold">Question {index + 1}</h2>
-						<!-- Verso de la flash-card : réponse (en grand si une seule case) + explication -->
-						<FlashCard
-							instance={item.instance}
-							interactive={false}
-							size="sm"
-							flippable={false}
-							startFlipped
-							height={TILE_CARD_HEIGHT}
-						/>
-					</li>
-				{/each}
-			</ol>
-		{/if}
+		{/key}
 	</div>
 {/if}
 

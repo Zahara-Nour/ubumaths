@@ -3,7 +3,8 @@
  * ============================
  *
  * GET: Fetch the student's buddy state
- * POST: Create a new buddy after quiz selection
+ * POST: Choose the buddy (quiz, or the dashboard reminder) : creates it, or replaces the
+ *       palotin drawn at random at account creation while not yet chosen
  *
  * AUTH: Student only
  */
@@ -11,7 +12,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
-import { getStudentBuddy, createStudentBuddy } from '#lib/server/buddy-queries.ts';
+import { getStudentBuddy, chooseStudentPalotin } from '#lib/server/buddy-queries.ts';
 import { chooseBuddySchema } from '#lib/server/validation/buddy.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -48,18 +49,15 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	const { palotinType } = validation.data;
 
 	try {
-		// Check if buddy already exists
-		const existing = await getStudentBuddy(locals.supabase, user.id);
-		if (existing) {
-			throw error(409, 'Un Palotin a deja ete choisi');
-		}
-
-		// Écriture au client service, identité de la session
-		const buddy = await createStudentBuddy(user.id, palotinType);
-		if (!buddy) {
-			throw error(409, 'Un Palotin a deja ete choisi');
-		}
-		return Response.json({ buddy }, { status: 201 });
+		// Écriture au client service, identité de la session. Un Palotin tiré au hasard et pas
+		// encore choisi est remplacé, gratuitement (chantier `palotin-par-defaut`).
+		const result = await chooseStudentPalotin(user.id, palotinType);
+		if (result.status === 'already') throw error(409, 'Un Palotin a deja ete choisi');
+		if (result.status === 'conflict') throw error(409, 'Choix en cours ailleurs, reessayer');
+		return Response.json(
+			{ buddy: result.buddy },
+			{ status: result.status === 'created' ? 201 : 200 }
+		);
 	} catch (err) {
 		if (err && typeof err === 'object' && 'status' in err) throw err;
 		logger.error('❌ [API] POST /api/student/buddy:', err);

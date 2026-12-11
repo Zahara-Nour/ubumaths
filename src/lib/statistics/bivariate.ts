@@ -27,6 +27,11 @@ export interface BivariateFit {
 	slope: Fraction;
 	/** b dans y = ax + b */
 	intercept: Fraction;
+	/**
+	 * Covariance cov(x ; y), division par n comme σ (lois-post-bac, L3a ; D8) : écrite
+	 * par `.ajustement` seulement, pas par le bloc ```nuage (Q-L3-3)
+	 */
+	covariance: Fraction;
 	/** Coefficient de corrélation ; null si les ordonnées sont toutes égales */
 	correlation: { value: number; exact: Fraction | null } | null;
 	/** Étendue des abscisses observées (interpolation / extrapolation) */
@@ -160,7 +165,16 @@ export function bivariateFit(
 		if (minX.greaterThan(x)) minX = x;
 		if (x.greaterThan(maxX)) maxX = x;
 	}
-	return { meanX, meanY, slope, intercept, correlation, minX, maxX };
+	return {
+		meanX,
+		meanY,
+		slope,
+		intercept,
+		covariance: divide(covariance, n),
+		correlation,
+		minX,
+		maxX
+	};
 }
 
 /** ŷ = ax + b */

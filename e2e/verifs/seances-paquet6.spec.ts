@@ -3,6 +3,7 @@ import { buildSeriesLink, type SeriesItem } from '../../src/lib/validation/serie
 import { buddyMessages } from '../../src/lib/config/buddy-messages';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock, refreshLock } from './helpers/verrou';
+import { openCartShare, startCart } from './helpers/panier';
 
 /**
  * Séances de l'élève — paquet 6 du tri — base LOCALE
@@ -33,7 +34,7 @@ const E16 = { email: 'eleve16@local.test', id: '5eed0000-0000-4000-8000-00000000
 const E17 = { email: 'eleve17@local.test', id: '5eed0000-0000-4000-8000-000000000017' }; // 1re spé, Pile
 const E18 = { email: 'eleve18@local.test', id: '5eed0000-0000-4000-8000-000000000018' }; // 1re spé, Giron
 const E19 = { email: 'eleve19@local.test', id: '5eed0000-0000-4000-8000-000000000019' }; // 2de, Giron
-const E20 = { email: 'eleve20@local.test', id: '5eed0000-0000-4000-8000-000000000020' }; // 6e, sans Palotin
+const E20 = { email: 'eleve20@local.test', id: '5eed0000-0000-4000-8000-000000000020' }; // 6e, Palotin tiré au hasard (pas choisi)
 const ALL_IDS = [E16, E17, E18, E19, E20].map((e) => e.id);
 const PREFIXE = 'Verifs6 seances';
 const SHOTS = '.captures/verifs/seances6';
@@ -495,13 +496,16 @@ test('#2554 — « Contrôle blanc » partout : choix de la forme, page d’atte
 	await page.waitForLoadState('networkidle');
 
 	// Lien de partage : la forme se choisit dans une liste qui dit « Contrôle blanc »
-	await page.getByRole('combobox', { name: /forme/i }).first().click();
+	const share = await openCartShare(page);
+	await share.getByRole('combobox', { name: /forme/i }).first().click();
 	await expect(page.getByRole('option', { name: 'Contrôle blanc' })).toBeVisible();
 	await expect(page.getByRole('option', { name: /Entraînement/ })).toHaveCount(0);
 	await page.keyboard.press('Escape');
+	await page.keyboard.press('Escape');
+	await expect(share).toHaveCount(0);
 
 	// Choix de la forme : « Contrôle blanc », jamais « Entraînement »
-	await page.getByRole('button', { name: /Commencer un test/ }).click();
+	await startCart(page);
 	const dialog = page.getByRole('dialog');
 	await expect(dialog.getByText('Contrôle blanc', { exact: true })).toBeVisible();
 	await expect(dialog.getByText(/Entraînement/)).toHaveCount(0);
@@ -1389,20 +1393,28 @@ test('#2544 — « Réduire les animations » du système : le Palotin apparaît
 	expect(await animationsOnEntry(), 'animations d’entrée avec « Réduire les animations »').toBe(0);
 });
 
-test('#2544 — élève sans Palotin : le quiz « Choisis ton Palotin ! » sur l’accueil seulement, ni quiz ni écusson ailleurs', async ({
+test('#2544 — Palotin tiré au hasard, pas encore choisi : le bandeau « Choisis celui qui te ressemble » sur l’accueil seulement', async ({
 	page
 }) => {
+	// Depuis f1798661fd (décision de David du 2026-12-08), l'élève sans Palotin en reçoit un au
+	// hasard ; le quiz qui l'arrêtait à l'accueil devient un bandeau qu'il peut fermer. Le test
+	// ne ferme ni ne choisit rien : la fermeture est retenue en base, pour tous les appareils.
 	test.setTimeout(240_000);
 	await loginAs(page, E20);
-	await expect(page.getByRole('heading', { name: 'Choisis ton Palotin !' })).toBeVisible({
-		timeout: 20_000
-	});
+	// Le nom du Palotin est en gras dans la phrase : chercher le paragraphe, puis son texte
+	const reminder = page.locator('p', { hasText: "Ton Palotin, c'est" });
+	await expect(reminder).toBeVisible({ timeout: 20_000 });
+	await expect(reminder).toContainText(
+		/c'est (Giron|Pile|Cotice)\. Choisis celui qui\s+te ressemble/
+	);
+	await expect(page.getByRole('button', { name: 'Choisir', exact: true })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Fermer le rappel' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Choisis ton Palotin !' })).toHaveCount(0);
 	for (const path of ['/dashboard/student/cours', '/dashboard/revisions']) {
 		await openStudentPage(page, path);
 		await page.waitForTimeout(2500);
+		await expect(reminder, path).toHaveCount(0);
 		await expect(page.getByRole('heading', { name: 'Choisis ton Palotin !' }), path).toHaveCount(0);
-		await expect(badgeOf(page), path).toHaveCount(0);
-		await expect(page.getByTestId('palotin-presence'), path).toHaveCount(0);
 	}
 });
 
@@ -1675,6 +1687,9 @@ test('#2565 — clavier MathLive au téléphone, forme Saisie : toucher la case 
 		field.evaluate((el) => (el as HTMLElement & { value: string }).value);
 	for (let attempt = 1; attempt <= 3 && !(await typed()).includes('{7}'); attempt++) {
 		await field.tap();
+		// Frapper avant que le champ ait le focus (clavier pas encore rouvert) perd la frappe sous
+		// Chromium mobile (nuit du 2026-12-11, quatre fois sur quatre) : attendre le clavier d'abord.
+		await expect.poll(keyboardVisible).toBe(true);
 		await page.keyboard.type('7', { delay: 80 });
 	}
 	expect(await typed()).toContain('{7}');

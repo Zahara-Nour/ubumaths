@@ -5,9 +5,12 @@ couvre:
   - src/lib/typst/notebook-pdf.ts
   - src/lib/typst/generators/notebook-generator.ts
   - 'src/routes/(protected)/python-notebook/**'
+verifie: 2026-12-08
 ---
 
 # Python Ecosystem - Architecture
+
+_Revérifiée en entier le 2026-12-08 (`verifie:`)._
 
 Detailed architecture documentation for the Python ecosystem (Playground, Notebook, Debugger).
 
@@ -21,11 +24,13 @@ Detailed architecture documentation for the Python ecosystem (Playground, Notebo
 2. **Type safety**: Full TypeScript with Zod validation for worker messages
 3. **Reactive state**: Svelte 5 runes for automatic UI updates
 4. **Progressive enhancement**: Fallback textarea if CodeMirror fails to load
-5. **Offline-capable**: Pyodide cached by browser after first load (Service Worker)
+5. **Offline-capable**: Pyodide (CDN) mis en cache après le premier chargement par le Service Worker `static/service-worker.js`, enregistré par la page `/python`
 6. **Single Pyodide, multiple namespaces**: Multi-context worker partage un seul Pyodide entre playground et notebooks
 7. **Reusable executor**: Pattern `BasePythonExecutor` permet de réutiliser la logique d'exécution dans différents contextes (playground vs notebook)
 
-## Executor Pattern (refactor 2025-12-06)
+_Vérifié le 2026-12-08._
+
+## Executor Pattern
 
 Pour mutualiser la logique entre Playground et Notebook (et pouvoir greffer le Debugger), un pattern d'executor a été extrait :
 
@@ -52,11 +57,11 @@ Pour mutualiser la logique entre Playground et Notebook (et pouvoir greffer le D
     │  PlaygroundExecutor   │         │   NotebookExecutor    │
     │                       │         │                       │
     │ contextId: undefined  │         │ contextId:            │
-    │ (reset entre exec)    │         │   notebook_${id}      │
-    │                       │         │ (variables persistent)│
+    │ (espace global de     │         │   notebook_${id}      │
+    │  Pyodide, partagé)    │         │ (variables persistent)│
     │                       │         │                       │
     │ onDebugSnapshot →     │         │ resetKernel() vide    │
-    │   debugStore.push()   │         │   le namespace        │
+    │ debugStore.pushSnap…  │         │   le namespace        │
     └───────────────────────┘         └───────────────────────┘
 ```
 
@@ -68,41 +73,48 @@ Pour mutualiser la logique entre Playground et Notebook (et pouvoir greffer le D
 
 → Voir [executor-pattern.md](executor-pattern.md) (référence à jour) · [progress/python-executor-pattern.md](../../archive/python-progress/python-executor-pattern.md) (refactor d'origine)
 
+_Vérifié le 2026-12-08._
+
 ## Multi-Context Worker
 
-Un seul Pyodide est chargé en mémoire. Chaque "contexte" (playground, notebook A, notebook B) a son propre **namespace Python isolé** :
+Un seul Pyodide est chargé en mémoire. Chaque notebook a son propre **namespace Python isolé** (contexte `notebook_<id>`) ; le playground, lui, n'a **pas** de contexte et s'exécute dans l'espace global de Pyodide (ses variables survivent d'une exécution à la suivante tant que le worker vit) :
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                      pyodide.worker.ts                      │
 │                                                             │
-│   Pyodide instance (~10MB initial, +5-8MB par package)      │
+│   Pyodide instance (~10MB initial, +5-8MB par package)¹     │
 │                                                             │
-│   contexts: Map<contextId, PyDict>                          │
-│   ├─ undefined          → playground namespace              │
-│   ├─ notebook_abc-123   → cellules notebook abc-123         │
-│   └─ notebook_def-456   → cellules notebook def-456         │
+│   contexts: Map<contextId, ExecutionContext>                │
+│   ├─ notebook_abc-123   → namespace (dict) du notebook      │
+│   └─ notebook_def-456   → namespace (dict) du notebook      │
+│   (au plus MAX_CONTEXTS = 10 ; inactif > 30 min → détruit)  │
 │                                                             │
 │   execute(code, contextId) :                                │
-│     ns = contexts.get(contextId) || createNew()             │
-│     pyodide.runPython(code, { globals: ns })                │
+│     ns = getContextNamespace(contextId)  // null si absent  │
+│     ns ? exec(code, ns, ns)              // notebook        │
+│        : exec(code)                      // global Pyodide  │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+¹ Ordres de grandeur, non vérifiés le 2026-12-08.
 
 **Avantages** :
 
 - 1 seule init Pyodide, peu importe le nombre de notebooks ouverts
 - Variables persistent entre cellules d'un même notebook
 - Cancel/timeout par execution, pas par contexte
-- `resetKernel(contextId)` recrée juste le namespace, pas Pyodide
+- `resetKernel()` (côté `NotebookExecutor`, message `reset-context`) recrée juste le namespace, pas Pyodide
 
 → Voir [progress/python-worker-multicontext.md](../../archive/python-progress/python-worker-multicontext.md)
 
 ### Technology Choices
 
+> Les listes « Why … » ci-dessous sont des justifications de conception, non confrontables au code (non vérifié le 2026-12-08).
+
 #### Why Pyodide?
 
-- **Full CPython**: Real Python 3.12+, not a subset
+- **Full CPython**: Real Python 3.12 (Pyodide 0.26.2, `PYODIDE_CONFIG.CDN_URL`), not a subset
 - **Scientific stack**: NumPy, Matplotlib, SymPy work out of the box
 - **No server**: Everything runs client-side
 - **WebAssembly**: Near-native performance for computation
@@ -110,7 +122,7 @@ Un seul Pyodide est chargé en mémoire. Chaque "contexte" (playground, notebook
 #### Why Web Worker?
 
 - **Non-blocking**: Python execution doesn't freeze the UI
-- **Timeout handling**: Can interrupt runaway code
+- **Timeout handling**: l'interface reprend la main au bout du délai (30 s ; le worker n'est pas tué, une boucle infinie y continue jusqu'à la fermeture de la page)
 - **Memory isolation**: Python memory separate from main thread
 - **Clean messaging**: Structured postMessage communication
 
@@ -120,6 +132,8 @@ Un seul Pyodide est chargé en mémoire. Chaque "contexte" (playground, notebook
 - **Excellent Python support**: Syntax highlighting, indentation
 - **Extensible**: Custom autocompletion integration
 - **Performance**: Virtual rendering for large files
+
+_Vérifié le 2026-12-08._
 
 ## Data Flow
 
@@ -131,7 +145,7 @@ Un seul Pyodide est chargé en mémoire. Chaque "contexte" (playground, notebook
 │                                                                 │
 │  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────┐  │
 │  │   Editor    │◄──►│   Store     │◄──►│      Output         │  │
-│  │ (CodeMirror)│    │  (pythonStore)   │   (Results)         │  │
+│  │ (CodeMirror)│    │ (pythonStore)│    │   (Results)         │  │
 │  └─────────────┘    └──────┬──────┘    └─────────────────────┘  │
 │                            │                                    │
 │                            │ postMessage                        │
@@ -147,11 +161,13 @@ Un seul Pyodide est chargé en mémoire. Chaque "contexte" (playground, notebook
 │                                                                 │
 │  ┌─────────────────────────▼─────────────────────────────────┐  │
 │  │                   Message Handler                          │  │
+│  │   toWorkerMessageSchema.safeParse(event.data)              │  │
 │  │   switch(message.type) {                                   │  │
 │  │     case 'init': initializePyodide()                       │  │
 │  │     case 'execute': executeCode()                          │  │
 │  │     case 'cancel': cancelExecution()                       │  │
 │  │     case 'autocomplete': handleAutocomplete()              │  │
+│  │     ... contextes, validation, debugger                    │  │
 │  │   }                                                        │  │
 │  └─────────────────────────┬─────────────────────────────────┘  │
 │                            │                                    │
@@ -167,7 +183,7 @@ Un seul Pyodide est chargé en mémoire. Chaque "contexte" (playground, notebook
 
 ### Message Types
 
-> Définitions complètes dans `src/lib/shared/python/types.ts`. Tableau récapitulatif et détails dans [`worker.md § Protocole de messages`](worker.md#protocole-de-messages).
+> Définitions complètes dans `src/lib/shared/python/types.ts` (schémas Zod dans `src/lib/shared/python/worker/messages.ts`). Tableau récapitulatif et détails dans [`worker.md § Protocole de messages`](worker.md#protocole-de-messages).
 
 #### Main Thread → Worker
 
@@ -225,11 +241,11 @@ type FromWorkerMessage =
 	| { type: 'debug-finished'; id: string; duration: number };
 ```
 
-Total : **13 types entrants**, **21 types sortants** — discriminés par `type`, validés Zod aux deux extrémités (`fromWorkerMessageSchema`, `toWorkerMessageSchema`).
+Total : **12 types entrants**, **22 types sortants** — discriminés par `type`, validés Zod aux deux extrémités (`toWorkerMessageSchema` dans le worker, `fromWorkerMessageSchema` dans `BasePythonExecutor`). Un message invalide est ignoré (`console.error` / `console.warn`).
 
 ### Execution ID System
 
-Every execution has a unique ID to prevent race conditions:
+Every execution has a unique ID (généré par `BasePythonExecutor.execute`) to prevent race conditions:
 
 ```typescript
 const executionId = `exec-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -237,35 +253,42 @@ const executionId = `exec-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 This ensures:
 
-- Messages from old executions are ignored
+- Messages from old executions are ignored (`message.id === currentExecutionId`)
 - Cancellation targets the correct execution
 - Timeout handling is precise
+
+_Vérifié le 2026-12-08._
 
 ## Component Architecture
 
 ### Hierarchy
 
 ```
-+page.svelte
+src/routes/(public)/python/+page.svelte
 │
 └── PythonPlayground.svelte (container)
     │
     ├── PythonToolbar.svelte
     │   └── Action buttons with event handlers
     │
+    ├── DebugToolbar + DebugPanel (components/python/debug/, en mode debug)
+    │
     ├── PythonEditor.svelte
-    │   ├── CodeMirror 6 instance
+    │   ├── CodeMirror 6 instance (textarea de repli si le chargement échoue)
     │   ├── Error line highlighting
     │   └── Autocompletion integration
     │
     ├── PythonSplitter.svelte (desktop only)
     │   └── Draggable resize handle
     │
-    └── PythonOutput.svelte
-        ├── stdout display
-        ├── stderr display (with pedagogic messages)
-        ├── Plot display (with download)
-        └── LaTeX display (MathLive)
+    ├── PythonOutput.svelte
+    │   ├── stdout display
+    │   ├── stderr display (with pedagogic messages)
+    │   ├── Plot display (matplotlib PNG, with download) + Plotly
+    │   └── LaTeX display (MathLive)
+    │
+    ├── PythonToAtelier.svelte (« Ouvrir dans l'atelier »)
+    └── dialogues : PythonSaveDialog, PythonFileManager, PythonMigrationPrompt, PythonSettings
 ```
 
 ### Props Flow
@@ -282,31 +305,33 @@ This ensures:
     │ canExecute   │ │ value    │ │ stdout     │
     │ isExecuting  │ │ errorLine│ │ stderr     │
     │ isModified   │ │ fontSize │ │ plotData   │
-    │ fontSize     │ │          │ │ latexOutput│
+    │ fontSize     │ │ theme    │ │ latexOutput│
     └──────────────┘ └──────────┘ └────────────┘
+    (extrait : chaque composant reçoit aussi d'autres props)
 ```
+
+_Vérifié le 2026-12-08._
 
 ## State Management
 
 ### Store Class (Svelte 5 Runes)
 
+`PythonPlaygroundStore` (`src/lib/stores/pythonPlayground.svelte.ts`) **enveloppe** un `PlaygroundExecutor` : l'état d'exécution (`state`, `stdout`, `stderr`, `plotData`, `latexOutput`, `errorLine`, `isReady`, `isExecuting`, `isLoading`, `hasOutput`…) est porté par `BasePythonExecutor` (runes) et relayé par des getters ; le store ajoute `code`, `fontSize`, `editorTheme`, la sauvegarde locale / cloud et le partage par URL (détail dans [store.md](store.md)).
+
 ```typescript
 class PythonPlaygroundStore {
-	// Reactive state
-	state = $state<PlaygroundState>('initial');
-	code = $state(DEFAULT_CODE);
-	stdout = $state('');
-	stderr = $state('');
-	plotData = $state<string | null>(null);
-	latexOutput = $state<string | null>(null);
-	fontSize = $state(14);
-	errorLine = $state<number | null>(null);
+	private _executor = new PlaygroundExecutor();
 
-	// Derived state
-	isReady = $derived(this.state === 'ready');
-	isExecuting = $derived(this.state === 'executing');
-	isLoading = $derived(this.state === 'loading-pyodide' || this.state === 'loading-packages');
-	hasOutput = $derived(this.stdout.length > 0 || this.stderr.length > 0 || this.plotData !== null);
+	// État d'exécution relayé par getters (state, stdout, stderr, plotData, errorLine…)
+	get state() {
+		return this._executor.state;
+	}
+
+	// État propre au playground
+	code = $state(DEFAULT_CODE);
+	fontSize = $state(DEFAULT_FONT_SIZE);
+	editorTheme = $state<EditorTheme>(DEFAULT_THEME);
+	isModified = $derived(this.code !== this._lastSavedCode);
 }
 
 export const pythonStore = new PythonPlaygroundStore();
@@ -321,19 +346,25 @@ initial ──initPyodide()──► loading-pyodide
                          loading-packages
                                │
                                ▼
-ready ◄─────complete/error/timeout──── executing
+ready ◄─────complete/error/timeout/cancel── executing
   │                                        ▲
   └────────────execute()───────────────────┘
 ```
+
+Les six états (`ExecutorState`) : `initial | loading-pyodide | loading-packages | ready | executing | error`. `error` vient d'un échec de chargement ou d'une erreur du worker (`onerror`) ; `loading-packages` est posé par `loading-progress` entre 20 % et 100 %.
+
+_Vérifié le 2026-12-08._
 
 ## Error Handling
 
 ### Layer 1: Worker Errors
 
 ```typescript
+// BasePythonExecutor.initPyodide()
 this.worker.onerror = (event: ErrorEvent) => {
 	this.state = 'error';
 	this.stderr = `Erreur du worker: ${event.message}`;
+	// + nettoyage du timeout et de l'exécution courante
 };
 ```
 
@@ -342,26 +373,32 @@ this.worker.onerror = (event: ErrorEvent) => {
 ```python
 def _chiphre_reformat_exception():
     """Extract concise error message from Python traceback."""
-    # Returns: "File '<exec>', line 5\nNameError: name 'x' is not defined"
+    # Returns: File "<exec>", line 5 (retour à la ligne) NameError: name 'x' is not defined
 ```
+
+Le worker en tire aussi le numéro de ligne (`extractLineNumber`) envoyé dans le message `error`.
 
 ### Layer 3: Timeout Protection
 
 ```typescript
-// Main thread timeout (backup)
+// Main thread timeout (backup), BasePythonExecutor.execute()
 this.executionTimeout = setTimeout(() => {
-	this.stderr = "Délai d'exécution dépassé (30 secondes)";
+	this.stderr = "Delai d'execution depasse (30 secondes)";
 	this.state = 'ready';
 	this.postToWorker({ type: 'cancel', id: executionId });
-}, PYODIDE_CONFIG.TIMEOUT_MS + TIMEOUT_BUFFER_MS);
+}, PYODIDE_CONFIG.TIMEOUT_MS + TIMEOUT_BUFFER_MS); // 30 s + 5 s
 
-// Worker timeout (primary)
+// Worker timeout (primary), executeCode()
 executionTimeout = setTimeout(() => {
 	postMessage({ type: 'timeout', id });
 }, PYODIDE_CONFIG.TIMEOUT_MS);
 ```
 
+Le `setTimeout` du worker ne peut pas se déclencher tant que le Python exécuté bloque le worker (boucle infinie) : c'est alors le délai de repli du thread principal qui rend la main à l'interface. Aucun des deux ne tue le worker.
+
 ### Layer 4: Pedagogic Messages
+
+Dans `PythonOutput.svelte` (affichés si `showPedagogicErrors`) :
 
 ```typescript
 const ERROR_TRANSLATIONS = {
@@ -377,11 +414,13 @@ const ERROR_TRANSLATIONS = {
 };
 ```
 
+_Vérifié le 2026-12-08._
+
 ## URL Sharing System
 
 ### Compression
 
-Uses LZ-String for efficient URL-safe compression:
+Uses LZ-String for efficient URL-safe compression (`PythonPlaygroundStore`) :
 
 ```typescript
 import LZString from 'lz-string';
@@ -399,18 +438,23 @@ generateShareUrl(): string {
 loadFromUrl(url: URL): boolean {
   const codeParam = url.searchParams.get('code');
   const decompressed = LZString.decompressFromEncodedURIComponent(codeParam);
+  // refuse (return false) un résultat vide ; sinon fixe `code` et `_lastSavedCode`
   this.code = decompressed;
   return true;
 }
 ```
 
+La page `/python` lit `?code=` (et `?file=` pour un fichier du cloud) au montage ; si l'élève a déjà du code à lui (`hasOwnCode()`), elle lui demande avant de le remplacer.
+
 ### URL Structure
 
 ```
-https://ubumaths.fr/python?code=NobwRAxg9gJgpmAXGA9CgBAFQBYEsDO...
+https://chiph.re/python?code=NobwRAxg9gJgpmAXGA9CgBAFQBYEsDO...
                           └─────────────────────────────────────┘
                                LZ-String compressed Python code
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Autocompletion System
 
@@ -419,19 +463,20 @@ https://ubumaths.fr/python?code=NobwRAxg9gJgpmAXGA9CgBAFQBYEsDO...
 ```
 1. User types in editor
        │
-2. CodeMirror calls pythonCompletions()
+2. CodeMirror calls pythonCompletions() (aucune complétion après un « # » de la ligne)
        │
 3. Match word before cursor: /[\w.]+/
        │
-4. Debounce 150ms
+4. Debounce 150ms (BasePythonExecutor.requestCompletion)
        │
-5. Send to worker: { type: 'autocomplete', code, cursor }
+5. Send to worker: { type: 'autocomplete', code, cursor, id, contextId? }
+   (sans réponse sous 500 ms : liste vide)
        │
-6. Worker: Python introspection
+6. Worker: Python introspection (_chiphre_get_completions)
    - For "np.": dir(np) + getattr() for types
-   - For "pri": globals() + builtins + keywords
+   - For "pri": namespace (contexte du notebook, sinon globals()) + builtins + keywords
        │
-7. Return completions with types
+7. Return completions with types (50 au plus, noms en « _ » exclus)
        │
 8. Map to CodeMirror format
 ```
@@ -443,22 +488,27 @@ def _chiphre_get_completions(code, cursor_pos):
     """Get completions at cursor position."""
 
     # For "np.lin" → complete np attributes starting with "lin"
+    # (navigation par getattr depuis le namespace : jamais d'eval)
     if '.' in word:
-        obj = eval(base_path)
+        obj = ns.get(parts[0])
+        for part in parts[1:-1]:
+            obj = getattr(obj, part)
         return [
             {'label': attr, 'type': get_type(getattr(obj, attr))}
             for attr in dir(obj)
-            if attr.startswith(prefix)
-        ]
+            if attr.startswith(prefix) and not attr.startswith('_')
+        ][:MAX_COMPLETIONS]
 
-    # For "prin" → complete from globals + builtins + keywords
+    # For "prin" → complete from namespace + builtins + keywords
     else:
         return [
-            {'label': name, 'type': get_type(globals().get(name))}
+            {'label': name, 'type': get_type(ns.get(name))}
             for name in all_names
-            if name.startswith(prefix)
-        ]
+            if name.startswith(prefix) and not name.startswith('_')
+        ][:MAX_COMPLETIONS]  # + mots-clés
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Responsive Design
 
@@ -482,39 +532,49 @@ const MAX_WIDTH = 80; // Left panel maximum 80%
 const DEFAULT_WIDTH = 50;
 ```
 
+_Vérifié le 2026-12-08._
+
 ## Memory Management
 
 ### Worker Cleanup
 
 ```python
-def _chiphre_cleanup():
-    """Clean up after execution."""
+def _chiphre_cleanup_matplotlib():
+    """Clean up matplotlib figures."""
     plt.close('all')  # Close matplotlib figures
-    gc.collect()      # Force garbage collection
+
+# puis, dans executeCode (succès comme erreur) : gc.collect()  # Force garbage collection
 ```
+
+Le `_chiphre_cleanup_matplotlib()` n'est appelé que si matplotlib a été chargé.
 
 ### Main Thread Cleanup
 
 ```typescript
+// BasePythonExecutor
 destroy(): void {
   this.worker?.terminate();
   this.clearExecutionTimeout();
-  // Reject pending autocomplete requests
-  for (const pending of this.pendingCompletions.values()) {
+  // Reject pending autocomplete requests (idem pour les validations d'exercice)
+  for (const [, pending] of this.pendingCompletions) {
     pending.reject(new Error('Worker destroyed'));
   }
+  // + état remis à 'initial', session de debug oubliée
 }
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Loading Stages
 
 ### Initial Pyodide Load
 
 ```typescript
+// src/lib/shared/python/config.ts
 const LOADING_STAGES = [
 	{ percent: 0, stage: 'Initialisation...' },
-	{ percent: 20, stage: 'Téléchargement de Python...' },
-	{ percent: 100, stage: 'Prêt !' }
+	{ percent: 50, stage: 'Telechargement de Python...' },
+	{ percent: 100, stage: 'Pret !' }
 ];
 ```
 
@@ -523,45 +583,49 @@ const LOADING_STAGES = [
 When code imports numpy, matplotlib, or sympy:
 
 ```typescript
-// Sent to main thread
-{ type: 'packages-loading', packages: ['numpy'] }
+// Sent to main thread (avec l'id de l'exécution)
+{ type: 'packages-loading', packages: ['numpy'], id }
 // After loading
-{ type: 'packages-loaded', packages: ['numpy'] }
+{ type: 'packages-loaded', packages: ['numpy'], id }
 ```
 
-Packages are cached after first load (no re-download on subsequent executions).
+Le worker détecte les imports (`find_imports`), écarte la bibliothèque standard et les paquets déjà chargés (`loadedPackages`), puis `loadPackagesFromImports`. Packages are cached after first load (no re-download on subsequent executions).
 
 ### Plotly Loading
 
-Plotly.js is loaded from CDN on-demand when `plotlyData` message is received:
+Plotly.js is loaded from CDN on-demand when a `plotly` message sets `plotlyData` (`PythonOutput.svelte`, et `CellOutputs.svelte` pour le notebook) :
 
 ```typescript
-const PLOTLY_CDN = 'https://cdn.plot.ly/plotly-2.27.0.min.js';
+const PLOTLY_CDN = 'https://cdn.plot.ly/plotly-2.27.0.min.js'; // URL en dur dans le composant
 
 // Loaded and cached in browser
 // No additional messages - renders directly in component
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Zod Validation
 
 All messages are validated with Zod schemas:
 
 ```typescript
-// Worker → Main validation
+// Worker → Main validation (src/lib/shared/python/worker/messages.ts)
 const fromWorkerMessageSchema = z.discriminatedUnion('type', [
-	z.object({ type: z.literal('loading-progress'), percent: z.number(), stage: z.string() }),
-	z.object({ type: z.literal('pyodide-ready') }),
-	z.object({ type: z.literal('stdout'), data: z.string(), id: z.string() })
+	loadingProgressMessageSchema,
+	pyodideReadyMessageSchema,
+	stdoutMessageSchema
 	// ... more message types
 ]);
 
-// In message handler
+// In message handler (BasePythonExecutor)
 const validation = fromWorkerMessageSchema.safeParse(event.data);
 if (!validation.success) {
-	console.error('Invalid worker message:', validation.error.issues);
+	console.warn('[BasePythonExecutor] Invalid worker message:', event.data, validation.error.issues);
 	return;
 }
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Locked Zones (exercices "fill-in-the-blanks")
 
@@ -582,29 +646,31 @@ Mode d'édition d'exercice où le teacher déclare des marqueurs `{{id | "defaul
 
 ### Composants
 
-| Pièce                                       | Rôle                                                                                             |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `src/lib/utils/locked-zones.ts`             | `parseTemplate`, `reconstructCode`, `renderDefaults` — utilitaires purs (38 tests)               |
-| `LockedPythonEditor.svelte`                 | CodeMirror 6 + `EditorState.transactionFilter` qui rejette tout insert hors zones (et tout `\n`) |
-| `ExerciseForm.svelte` (preview)             | Rendu live côté teacher (debounce 500 ms) + banner rouge si marqueurs malformés                  |
-| `createExerciseSchema.superRefine` côté Zod | Server gate qui refuse les marqueurs malformés au save                                           |
+| Pièce                                                                                     | Rôle                                                                                                             |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `src/lib/utils/locked-zones.ts`                                                           | `parseTemplate`, `reconstructCode`, `renderDefaults` — utilitaires purs (38 tests)                               |
+| `LockedPythonEditor.svelte`                                                               | CodeMirror 6 + `EditorState.transactionFilter` qui rejette tout insert hors zones (et tout `\n`), sauf undo/redo |
+| `ExerciseForm.svelte` (preview)                                                           | Rendu live côté teacher (debounce 500 ms) + banner rouge si marqueurs malformés                                  |
+| `createExerciseSchema` / `updateExerciseSchema` (`server/validation/python-exercises.ts`) | Server gate qui refuse les marqueurs malformés au save                                                           |
 
 ### Contraintes V1
 
-- **Single-line uniquement** : `\n` rejeté par le filter (couvre 100 % des `# à compléter` actuels du corpus Bac).
-- **Anti-bypass UI-only** : free-tier Vercel pas de validation serveur de la zone modifiée. Acceptable car aucun résultat n'a de poids académique.
+- **Single-line uniquement** : `\n` rejeté par le filter (couvre 100 % des `# à compléter` actuels du corpus Bac : non vérifié le 2026-12-08).
+- **Anti-bypass UI-only** : pas de validation serveur de la zone modifiée (le verdict d'un exercice Python n'est de toute façon pas re-vérifié côté serveur, [ADR 0010](../../adr/0010-pas-de-reverification-serveur-python.md)).
 - **Stockage inline** : marqueurs dans `starter_code` (TEXT), aucun schéma DB additionnel.
-- **Compatibilité** : exo sans marqueurs = `PythonEditor` classique (rétro-compat).
+- **Compatibilité** : exo sans marqueurs = `PythonEditor` classique (rétro-compat) ; marqueurs mal formés = édition libre côté élève (`python-exercises/[id]/+page.svelte`, mode dégradé).
 
 ### Hooks dans le worker
 
 Le worker n'a **rien à savoir** des locked zones : il reçoit le code reconstruit (`reconstructCode(template, currentZones)`) exactement comme un code normal. Toute la logique est côté main thread.
 
+_Vérifié le 2026-12-08._
+
 ---
 
-## Notebook V2 (2026-06)
+## Notebook V2
 
-Trois pipelines additionnels ont été greffés sur le notebook ; aucun ne touche au worker Pyodide ni à l'executor pattern.
+Cinq ajouts ont été greffés sur le notebook (export PDF, présentation, modèles, checkpoints, tentatives) ; seuls les checkpoints passent par le worker Pyodide (`validate-exercise` avec `contextId`), aucun ne change l'executor pattern.
 
 ### Pipeline export PDF (Typst)
 
@@ -612,8 +678,11 @@ Trois pipelines additionnels ont été greffés sur le notebook ; aucun ne touch
 notebook.content.cells[]
        │
        ▼
+generateNotebookPdf() refuse d'emblée un carnet d'ÉLÈVE ouvert par autrui (foreignStudentNotebook)
+       │
+       ▼
 NotebookGenerator (src/lib/typst/generators/notebook-generator.ts)
-       │   ├─ markdown cell → parseMarkdown(source) + generateTypst(ast)  (UbuMark)
+       │   ├─ markdown cell → parseMarkdown(source) + generateTypst(ast, { includeSetup: false })  (UbuMark)
        │   ├─ code cell     → #raw(block:true, lang:"python", "<escaped>")
        │   ├─ output stream → #raw block coloré (gray/red)
        │   ├─ output PNG    → #image("/notebook/cell-X/output-Y.png")
@@ -627,22 +696,26 @@ service.mapShadowBatch(map)
        │
        ▼
 generatePdfFromTypst(() => typstContent)
-       │   ├─ getTypstService().compile(typst, { format: 'pdf' })
-       │   ├─ Typst WASM compile (queue + cache)
+       │   ├─ images externes du markdown téléchargées puis mappées
+       │   ├─ service.compileWithPriority(typst, { format: 'pdf' })  (file du service Typst WASM)
        │   └─ resetShadow() au cleanup
        ▼
 Uint8Array PDF → Blob + download
 ```
 
+**Carnet d'élève lu par autrui** : l'export est refusé (`FOREIGN_NOTEBOOK_PDF_ERROR`) — son markdown passerait par Typst et ses images externes seraient téléchargées par le navigateur du lecteur.
+
 **Sécurité d'injection** : `escapeTypstBrackets` sur tout contenu utilisateur interpolé dans un bloc `[...]` (titres, hints, error names). Code source dans `#raw(...)` plutôt qu'un fence markdown → pas de breakout via ` ``` `. `escapeRawTypst` escape `\` et `"` pour les string literals Typst.
 
-**Math** : `markdownToTypst` gère les 4 syntaxes UbuMark (`$..$`, `$$..$$`, `~..~`, `~~..~~`) via la branche `node.syntax === 'custom' ? expressionToLatex(...) : toFrenchDecimal(...)` puis `convertLatexToTypstMath` — partagé avec le pipeline worksheet, **0 duplication**.
+**Math** : le markdown passe par `parseMarkdown` + `generateTypst` d'UbuMark, qui gèrent les 4 syntaxes (`$..$`, `$$..$$`, `~..~`, `~~..~~` ; branche `node.syntax === 'custom'` du générateur Typst, sinon LaTeX via `convertLatexToTypstMath`) — partagé avec le pipeline worksheet, **0 duplication**.
 
-→ Voir `src/lib/typst/notebook-pdf.ts` (wrapper) + `src/lib/typst/generators/notebook-generator.ts` (générateur) + `docs/archive/wip/notebook-pdf-export-progress.md`.
+→ Voir `src/lib/typst/notebook-pdf.ts` (wrapper) + `src/lib/typst/generators/notebook-generator.ts` (générateur) + [notebook-pdf-export-progress.md](../../archive/wip/notebook-pdf-export-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ### Mode présentation (UbuSlides)
 
-Route `/python-notebook/[id]/present` → mount d'une nouvelle `NotebookStore` (Pyodide isolé) + boucle sur cells qui mappe chaque type vers une slide.
+Route `/python-notebook/[id]/present` (composant `NotebookPresentation.svelte`, sous `{#key notebookId}`) → mount d'une nouvelle `NotebookStore` (Pyodide isolé) + boucle sur cells qui mappe chaque type vers une slide.
 
 ```
 <Deck config={{ scaleContent: false, ... }}>
@@ -659,47 +732,56 @@ Route `/python-notebook/[id]/present` → mount d'une nouvelle `NotebookStore` (
 
 `notebook.previewMode = true` → skip du POST `/checkpoint-runs` (sinon RLS refuse pour le prof sur son propre notebook + on ne veut pas polluer le dashboard avec des essais de démo en classe).
 
+Carnet d'ÉLÈVE ouvert par un autre (`foreignStudentNotebook`) : rendu restreint du markdown et des sorties, et `notebook.lockExecution()` avant le chargement — aucune exécution, aucun worker.
+
 Navigation : `Deck` route ←/→ via `actions/keyboard.ts`, hash URL `#/N` via `navigation/hash.ts` (avec `replaceState` depuis `$app/navigation` pour ne pas faire warner SvelteKit), Esc remonté au `<svelte:window>` de la page (avec `e.defaultPrevented` guard pour ne pas conflicter avec le Deck overview).
 
-→ Voir `docs/archive/wip/notebook-presentation-progress.md`.
+→ Voir [notebook-presentation-progress.md](../../archive/wip/notebook-presentation-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ### Templates (clone + save-as)
 
-Schéma : `python_notebooks += is_template boolean NOT NULL DEFAULT false + template_category text` + index partiel `WHERE is_template = true`. Les policies RLS existantes (own + public+teacher + assigned) couvrent tout — aucune nouvelle policy.
+Schéma : `python_notebooks += is_template boolean NOT NULL DEFAULT false + template_category text` (≤ 50 caractères) + index partiel `WHERE is_template = true`. Les policies RLS de lecture existantes couvrent tout, sans policy de lecture nouvelle ; seule une policy RESTRICTIVE `python_notebooks_public_par_le_prof_*` (migration `20261004213000_carnets_srs_acces.sql`) interdit à un élève de poser `is_template` (ou `is_public`) à `true`.
 
 3 endpoints :
 
 | Endpoint                                                | Action                                             |
 | ------------------------------------------------------- | -------------------------------------------------- |
-| `GET /api/python-notebook-templates`                    | Liste own + public, 403 students                   |
+| `GET /api/python-notebook-templates`                    | Liste les modèles visibles (RLS), 403 students     |
 | `POST /api/python-notebooks/from-template/[templateId]` | Clone, régénère cell IDs, défaut `is_public=false` |
 | `POST /api/python-notebooks/[id]/save-as-template`      | CRÉE une copie marquée template (source intact)    |
 
-Régénération des cell IDs au clone via le même pattern `cell-${Date.now()}-${rand}` que le store. Outputs/execution_count/state wipés ; metadata `last_executed_source` strippé (sinon faux « modified » dot dans la gouttière).
+Régénération des cell IDs au clone (et au save-as-template) via le même pattern `cell-${Date.now()}-${rand}` que le store. Outputs/execution_count/state wipés ; metadata `last_executed_source` strippé (sinon faux « modified » dot dans la gouttière). Le clone et le save-as-template sont limités à 50 carnets par auteur.
 
 Défense en profondeur :
 
-- Gallery query `narrower than RLS` (`.or(own | public)`) — pas de path roundabout via assignments
+- La liste des modèles filtre `is_template = true` et laisse la RLS décider de la visibilité (le commentaire de l'endpoint parle d'un `.or(own | public)` qui n'existe pas dans la requête)
 - `/api/python-notebooks/[id]/share` refuse `is_template = true` (cloner d'abord)
 - `GET /api/python-notebooks` filtre `is_template = false` (templates n'apparaissent pas dans la liste classique)
+- Le clone n'est possible que pour un modèle (`is_template`), jamais pour un carnet ordinaire (400)
 
-→ Voir `docs/archive/wip/notebook-templates-progress.md`.
+→ Voir [notebook-templates-progress.md](../../archive/wip/notebook-templates-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ### Checkpoint cells
 
-Cellules de vérification d'exercice intégrées au flux notebook. Réutilisent `validateExercise(code, config, contextId)` côté NotebookExecutor (la même brique que les exercices Python). 3 modes : `assert`, `unit_test`, `variable_check` — `CheckpointConfig` est un discriminated union.
+Cellules de vérification d'exercice intégrées au flux notebook. `NotebookStore.runCheckpoint` appelle `validateExercise('', config, contextId)` de `BasePythonExecutor` (la même brique que les exercices Python). 3 modes : `assert`, `unit_test`, `variable_check` — `CheckpointConfig` est un discriminated union.
 
-Persistance via `python_notebook_checkpoint_runs` (PK `(notebook_id, user_id, cell_id)`, latest only, UPSERT `ON CONFLICT DO UPDATE`).
+Persistance via `python_notebook_checkpoint_runs` (PK `(notebook_id, user_id, cell_id)`, latest only, UPSERT `ON CONFLICT DO UPDATE`) ; un élève n'y écrit que sur un carnet qui lui est ASSIGNÉ (policies RESTRICTIVE `checkpoint_runs_carnet_assigne_*`).
 
-**Hint feature** : champ optionnel `hint?: string` sur la cellule (pas dans `checkpoint`, pour ne pas alourdir le payload de validation). Le compteur d'échecs `notebook.checkpointFailedAttempts: Record<cellId, number>` est volontairement **in-memory** — un reload remet à 0, matche le framing « gagner l'indice ».
+**Hint feature** : champ optionnel `hint?: string` sur la cellule (pas dans `checkpoint`, pour ne pas alourdir le payload de validation). Le compteur d'échecs `notebook.checkpointFailedAttempts: Record<cellId, number>` est volontairement **in-memory** — un reload remet à 0 (une réussite aussi), matche le framing « gagner l'indice ». L'indice apparaît à partir de 2 échecs (`HINT_THRESHOLD` de `CheckpointCell.svelte`).
 
-**Bug postMessage important** : `cell.checkpoint.test_cases` / `expected_vars` sont des proxies `$state` Svelte 5. Le structured clone du Worker refuse les Proxy → `$state.snapshot(...)` est appliqué dans `checkpointConfigToValidationConfig` avant le post au worker. Toucher les deux endpoints (clone notebook + save-as-template) sans ce fix produit `[object Array] could not be cloned`.
+**Bug postMessage important** : `cell.checkpoint.test_cases` / `expected_vars` sont des proxies `$state` Svelte 5. Le structured clone du Worker refuse les Proxy → `$state.snapshot(...)` est appliqué dans `checkpointConfigToValidationConfig` (`notebookStore.svelte.ts`) avant le post au worker. Sans ce fix : `[object Array] could not be cloned`.
 
-→ Voir `docs/archive/wip/notebook-checkpoints-progress.md`.
+→ Voir [notebook-checkpoints-progress.md](../../archive/wip/notebook-checkpoints-progress.md).
+
+_Vérifié le 2026-12-08._
 
 ### Pipeline tentatives élève dashboard
 
-Une fois les checkpoints utilisés en classe, le prof a besoin de distinguer « réussi du 1er coup » vs « 12 essais avec indice révélé ». Le pipeline ajoute 4 colonnes sticky à `python_notebook_checkpoint_runs` + 2 fonctions SQL.
+Une fois les checkpoints utilisés en classe, le prof a besoin de distinguer « réussi du 1er coup » vs « 12 essais avec indice révélé ». Le pipeline ajoute 4 colonnes sticky à `python_notebook_checkpoint_runs` (`attempt_count`, `first_attempted_at`, `succeeded_at`, `hint_revealed`) + 2 fonctions SQL.
 
 ```
 runCheckpoint()                               handleRevealHint()
@@ -720,7 +802,7 @@ INSERT INTO ... ON CONFLICT DO UPDATE SET
   first_attempted_at = COALESCE(r.first_attempted_at, EXCLUDED.first_attempted_at)
 ```
 
-**Pourquoi RPC plutôt que `.upsert()`** : PostgREST `.upsert()` ne peut pas exprimer `attempt_count = attempt_count + 1` dans la clause de résolution de conflit (l'arithmétique n'a de sens que côté SQL). Les fonctions sont `SECURITY INVOKER` → la session du caller reste utilisée, les policies RLS existantes (`Students can upsert own checkpoint runs`) couvrent l'INSERT atomique.
+**Pourquoi RPC plutôt que `.upsert()`** : PostgREST `.upsert()` ne peut pas exprimer `attempt_count = attempt_count + 1` dans la clause de résolution de conflit (l'arithmétique n'a de sens que côté SQL). Les fonctions sont `SECURITY INVOKER` → la session du caller reste utilisée, les policies RLS (`Students can upsert own checkpoint runs`, plus les `checkpoint_runs_carnet_assigne_*`) couvrent l'INSERT atomique.
 
 **Compteur hybride** :
 
@@ -736,7 +818,9 @@ INSERT INTO ... ON CONFLICT DO UPDATE SET
 - **% Indices révélés** sur l'ensemble des runs
 - Filtre **« Voir uniquement ceux qui ont galéré » > 5 essais**
 
-→ Voir `docs/archive/wip/notebook-attempts-dashboard-progress.md`.
+→ Voir [notebook-attempts-dashboard-progress.md](../../archive/wip/notebook-attempts-dashboard-progress.md) ; le tableau de bord est `src/routes/(protected)/python-notebook/[id]/results/+page.svelte`.
+
+_Vérifié le 2026-12-08._
 
 ---
 

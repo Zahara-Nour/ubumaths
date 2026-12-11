@@ -202,12 +202,23 @@ export const FROM_FREE_PRACTICE = 'travail-libre';
 export const CART_RETURN: ReturnLink = { href: '/automaths/panier', label: 'Retour à ma série' };
 const FREE_PRACTICE_RETURN: ReturnLink = { href: '/automaths', label: 'Choisir un autre thème' };
 
+/** Origine d'une série lancée par la page « Mes séries » du prof (`?depuis=series`) */
+export const FROM_SERIES = 'series';
+const SERIES_RETURN: ReturnLink = {
+	href: '/dashboard/teacher/series',
+	label: 'Retour à mes séries'
+};
+
 /**
  * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
- * `travail-libre`), le panier sinon (série composée dans le catalogue).
+ * `travail-libre`), « Mes séries » si le prof l'y a lancée (chantier
+ * `series-tuiles`), le panier sinon (série composée dans le catalogue).
  */
 export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLink {
-	return searchParams.get(FROM_PARAM) === FROM_FREE_PRACTICE ? FREE_PRACTICE_RETURN : CART_RETURN;
+	const from = searchParams.get(FROM_PARAM);
+	if (from === FROM_FREE_PRACTICE) return FREE_PRACTICE_RETURN;
+	if (from === FROM_SERIES) return SERIES_RETURN;
+	return CART_RETURN;
 }
 
 /**

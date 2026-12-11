@@ -1,3 +1,9 @@
+---
+couvre:
+  - '.claude/skills/**'
+verifie: 2026-12-08
+---
+
 # Skills et commandes — mode d'emploi
 
 Ce que tu peux taper dans Claude Code sur ce projet, et quand. Les fichiers eux-mêmes sont des
@@ -59,7 +65,7 @@ parce que… ») ; c'est toi qui rouvres ou non.
 
 - `CONTEXT.md` : c'est **ton** glossaire. Une définition fausse → le dire, tu fais foi.
 - Les fiches de `docs/adr/` : les dix premières (0001 à 0010) ont été reconstruites à partir des
-  mémoires de Claude le 2026-09-28 — une date ou une nuance peut être à corriger.
+  mémoires de Claude le 2026-09-28 — une date ou une nuance peut être à corriger (non vérifié le 2026-12-08).
 
 ---
 
@@ -178,7 +184,7 @@ les écarts du registre, E des vérifications à l'écran compris. Elle lit
 elle **range** d'abord les écarts neufs (ouverts au registre, absents du fichier), puis prend le
 premier lot libre, le **réserve** par un commit poussé avant tout travail et ouvre son chantier
 (`ecarts-<lot>` : worktree, branche, journal). `/prendre-lot <nom>` pour choisir toi-même. Elle
-refuse de prendre un lot quand quatre sont déjà en cours, ou un deuxième lot mathAST. À la fin du
+refuse de prendre un lot quand six sont déjà en cours, ou un deuxième lot mathAST. À la fin du
 lot elle l'écrit « fait » et te propose `/clear` puis `/prendre-lot` pour le suivant ; un lot
 interrompu se reprend par `/reprendre ecarts-<lot>`. Créée le 2026-11-28, seule porte depuis le
 2026-12-04.
@@ -192,6 +198,24 @@ rouge de charge, question), corrige les tests sans changer l'attendu, inscrit le
 registre, écrit la section de la nuit dans `docs/wip/trier-nuit-progress.md`, ouvre la PR et te
 prévient. **Elle ne merge jamais** (tâche planifiée). `/trier-nuit` à la main trie la dernière nuit.
 Créée le 2026-12-06 ; doc : [tache-de-nuit.md](tache-de-nuit.md) § « Tri du matin ».
+
+## `prendre-outil` — un lot d'outils manquants
+
+`/prendre-outil <lot>` (ou « prends un lot d'outils » ; `pnpm outils lancer` ouvre la session d'elle-même) :
+comme `prendre-lot`, mais pour les outils « À faire » de [`docs/wip/outils-manquants.md`](../wip/outils-manquants.md).
+Elle lit [`outils-lots.md`](../wip/outils-lots.md), réserve le lot s'il ne l'est pas (`pnpm outils reserver <lot>`,
+réservation poussée avant tout travail), ouvre le chantier `outil-<lot>` (worktree, branche `feat/outil-<lot>`,
+journal) et mène les outils un par un : phase 0, tests, PR.
+
+## `exporter-session` — la conversation en Markdown
+
+`/exporter-session` (ou « exporte la session ») : relit la transcription de la session en cours
+(`~/.claude/projects/<dossier>/<session>.jsonl`) et en écrit une version Markdown lisible dans
+un dossier `session-transcripts` sous `docs` : tes messages et les réponses de Claude, sans sorties de commandes ni
+rapports d'agents. Elle tourne en **Haiku** et prend l'identifiant de la session en cours, jamais « la
+transcription la plus récente » (une autre session parallèle l'emporterait).
+
+---
 
 ## Les commandes du projet : retirées le 2026-10-10
 
@@ -243,4 +267,4 @@ Installé le 2026-10-21 depuis [aiwithremy/claude-skills-llm-council](https://gi
 
 ---
 
-Vérifié contre le code le 2026-10-22.
+Revérifiée en entier le 2026-12-08 (`verifie:`).

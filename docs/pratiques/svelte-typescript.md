@@ -1,6 +1,8 @@
 ---
 couvre:
   - src/lib/utils/enhance-stay-on-page.ts
+  - src/lib/utils/enhance.ts
+verifie: 2026-12-08
 ---
 
 # Best Practices
@@ -132,6 +134,8 @@ Exemple réel — `(protected)/+layout.svelte` :
 {@render children?.()}
 ```
 
+(Extrait réduit : le vrai layout alimente aussi le magasin `consent` par un `$effect`.)
+
 ### Module-level state partagé
 
 Pour du state partagé entre toutes les instances d'un composant, utiliser `<script module>` avec `SvelteSet` / `SvelteMap` (pas des primitives JS nues) — exemple réel `UserAvatar.svelte` :
@@ -159,6 +163,8 @@ Pour du state partagé entre toutes les instances d'un composant, utiliser `<scr
 <!-- ❌ svelte:component inutile en Svelte 5 -->
 <svelte:component this={MyComp} /> // → <MyComp />
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -205,6 +211,8 @@ export type ProfileRole = 'teacher' | 'student' | 'admin';
 import type { Profile } from '#lib/types/database-helpers.ts';
 ```
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Organisation d'un fichier
@@ -250,6 +258,8 @@ Ordre **obligatoire** dans tout fichier `.ts` ou `<script lang="ts">` :
 <button onclick={handleToggle}>…</button>
 ```
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Supabase — clients SSR-compatibles
@@ -270,8 +280,9 @@ event.locals.supabase = createServerClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_
 	cookies: {
 		getAll: () => event.cookies.getAll(),
 		setAll: (cookiesToSet) => {
+			// capSessionCookieOptions plafonne la durée de vie du cookie à 30 jours
 			cookiesToSet.forEach(({ name, value, options }) =>
-				event.cookies.set(name, value, { ...options, path: '/' })
+				event.cookies.set(name, value, { ...capSessionCookieOptions(options), path: '/' })
 			);
 		}
 	}
@@ -282,6 +293,8 @@ event.locals.supabase = createServerClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_
 
 Import **dynamique** obligatoire pour éviter le bug WebKit TDZ (voir [docs/pratiques/safari-webkit-tdz.md](safari-webkit-tdz.md)) :
 
+Extrait réduit (le vrai fichier ajoute des options de cookies côté navigateur et l'écoute des changements de session) :
+
 ```typescript
 // src/routes/+layout.ts
 export const load: LayoutLoad = async ({ data, depends, fetch }) => {
@@ -291,13 +304,20 @@ export const load: LayoutLoad = async ({ data, depends, fetch }) => {
 	const { createBrowserClient, createServerClient, isBrowser } = await import('@supabase/ssr');
 
 	const supabase = isBrowser()
-		? createBrowserClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY, { global: { fetch } })
+		? createBrowserClient(browserSupabaseUrl(location.origin), PUBLIC_SUPABASE_ANON_KEY, {
+				global: { fetch }
+			})
 		: createServerClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY, {
 				global: { fetch },
 				cookies: { getAll: () => data.cookies }
 			});
 
-	return { supabase, user: data.user, profile: data.profile };
+	return {
+		supabase,
+		user: data.user,
+		profile: data.profile,
+		vipCardTemplates: data.vipCardTemplates
+	};
 };
 ```
 
@@ -309,7 +329,7 @@ export const load: LayoutLoad = async ({ data, depends, fetch }) => {
 // src/routes/(protected)/python-notebook/+page.server.ts
 export const load: PageServerLoad = async ({ locals }) => {
 	const { user, profile } = locals; // déjà vérifiés par le hook
-	if (!user || !profile) throw error(401, 'Non autorisé');
+	if (!user || !profile) throw error(401, 'Non autorisé - Authentification requise');
 
 	const { data, error: dbErr } = await locals.supabase
 		.from('python_notebooks')
@@ -323,6 +343,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 `(protected)/+layout.server.ts` appelle `requireUserOrRedirect(user)` puis renvoie `{ user, profile, consentStatus }` — les routes enfants héritent via `parent()` **ou** via `locals` directement.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Toaster (notifications)
@@ -335,6 +357,8 @@ toaster.error('Erreur lors de la sauvegarde');
 toaster.warning('Session bientôt expirée');
 toaster.info('Mise à jour disponible');
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -354,6 +378,8 @@ toaster.info('Mise à jour disponible');
 
 Composants : `src/lib/components/MySelect.svelte` · `src/lib/components/MyCheckbox.svelte`.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Contexte Svelte
@@ -361,13 +387,15 @@ Composants : `src/lib/components/MySelect.svelte` · `src/lib/components/MyCheck
 Passer le contexte via **fonctions** (pas de valeur nue — la valeur nue ne réagit pas aux mises à jour) :
 
 ```typescript
-// ✅ Producteur — fonctions getter
-setContext('deck', { getStore: () => deckStore });
+// ✅ Producteur — fonctions getter (clé : un Symbol, ex. DECK_CONTEXT_KEY dans slides/core/context.ts)
+setContext(DECK_CONTEXT_KEY, { getStore: () => deckStore });
 
 // ✅ Consommateur
-const { getStore } = getContext<{ getStore: () => DeckStore }>('deck');
+const { getStore } = getContext<{ getStore: () => DeckStore }>(DECK_CONTEXT_KEY);
 const store = getStore();
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -375,7 +403,7 @@ const store = getStore();
 
 ```svelte
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 </script>
 
 <form
@@ -392,6 +420,8 @@ const store = getStore();
 </form>
 ```
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## SvelteKit 3 — ce qui a changé chez nous
@@ -399,17 +429,20 @@ const store = getStore();
 Passage de kit 2 à kit 3.2.0 le 2026-11-18 (#2825). Ce que le guide de migration ne dit pas, ou ce qui nous a coûté :
 
 - **`goto`** : `keepFocus` et `noScroll` sont retirés (erreur en dev) → `reset: false`. Une route inconnue fait **rejeter** `goto` (kit 2 affichait une 404) : pour un lien venu des données (notification), passer par `gotoNotification`, qui retombe sur `location.assign`.
-- **`data-sveltekit-noscroll` / `keepfocus`** sont ignorés → `data-sveltekit-reset="false"`.
+- **`data-sveltekit-noscroll` / `keepfocus`** sont ignorés → `data-sveltekit-reset="false"`. (non vérifié le 2026-12-08)
 - **`resolve('/x')`** attend un id de route ; un chemin s'écrit sans `/` (`resolve('shtam')`). Chemin porté par une variable → `resolvePath` (`#lib/navigation/resolve-path.ts`).
 - **`pushState` / `replaceState` gardés** malgré la dépréciation : leur remplaçant `goto(url, { state, shallow: true })` déclenche les hooks de navigation (barre de chargement à chaque frappe de la recherche du catalogue, rechargement complet si une nouvelle version est en ligne). À rouvrir seulement si kit 4 les retire. **`replaceState` est asynchrone** et rejette quand le routeur n'est pas démarré : un `try/catch` synchrone ne voit pas l'échec → `.catch`.
-- **`invalidateAll` → `refreshAll`**, **`json()` de kit → `Response.json`** (attention : `Response.json(undefined)` lève une `TypeError`, `json(undefined)` rendait un corps vide). Deux caches ont aussi une méthode `invalidateAll` (`teacherDashboardCache`, `studentDashboardCache`) : ce ne sont pas celles de kit.
+- **`invalidateAll` → `refreshAll`** (kit ; `cours/[classId]/+page.svelte` importe encore les deux), **`json()` de kit → `Response.json`** (attention : `Response.json(undefined)` lève une `TypeError`, `json(undefined)` rendait un corps vide). Deux caches ont aussi une méthode `invalidateAll` (`teacherDashboardCache`, `studentDashboardCache`) : ce ne sont pas celles de kit.
 - **`$env/*`** ne rend plus que les variables déclarées dans `src/env.ts` → on importe `$app/env/public` / `$app/env/private`. `$app/stores` → `$app/state`, `$app/environment` → `$app/env`.
 - **`redirect()` vers une autre origine** exige `{ external }` : seule la connexion Google sort du site (liste blanche = origine Supabase).
-- **`fail()` répond avec son vrai statut** (plus de 200) : lire le corps, pas `response.ok`.
+- **`fail()` répond avec son vrai statut** (plus de 200) : lire le corps, pas `response.ok`. (non vérifié le 2026-12-08)
 - **`handleError` client** reçoit aussi les `error(...)` voulus, avec `kind` (`app`/`framework`/`unknown`) : ils ne sont pas journalisés.
-- **CSRF** : un POST/PUT/PATCH/DELETE d'une autre origine **sans `Content-Type`** est refusé (nos crons Vercel sont en GET).
-- **`page.url`** est en lecture seule : `new URL(page.url.href)` pour la modifier.
-- **`use:enhance` : `update()` navigue** (succès comme échec) vers l'adresse de l'action privée de `?/save` ; sur une page dont l'adresse porte une recherche (`?class=…&week=…`, `?serie=…`, un jeton `?u=…&t=…`), cette recherche est **perdue**. Formulaire `action="?/…"` → `use:enhance={stayOnPage}` (`#lib/utils/enhance-stay-on-page.ts`) au lieu d'un `use:enhance` nu, ou `await update({ navigate: false })` dans un callback. Relevé des 91 formulaires et correctif du 2026-11-20 (5 pages cassées : verdict de `/dev/modeles`, cahier de texte, modèles de fiches, mot de passe, mot de passe parent).
+- **CSRF** : un POST/PUT/PATCH/DELETE d'une autre origine **sans `Content-Type`** est refusé (nos crons Vercel sont en GET). (non vérifié le 2026-12-08)
+- **`page.url`** est en lecture seule : `new URL(page.url.href)` pour la modifier. (non vérifié le 2026-12-08)
+- **`enhance` et `applyAction` viennent de `#lib/utils/enhance.ts`, jamais de `$app/forms`** (garde `no-restricted-imports` dans `eslint.config.js`). Même signature que celui de SvelteKit ; seule différence : sur une coupure réseau, le formulaire reste sur la page avec sa saisie et un toast dit « Connexion perdue », au lieu de la page d'erreur « 500 ». Le callback du formulaire est toujours appelé (il remet `isSubmitting` à `false`) ; seul son `update()` devient le toast. Un callback qui traite `result.type === 'error'` lui-même teste d'abord `isConnexionPerdueResult(result)`, pour ne pas dire « impossible » quand la demande est peut-être partie. Voir [page-erreur.md](../systeme/page-erreur.md#connexion-perdue).
+- **`use:enhance` : `update()` navigue** (succès comme échec) vers l'adresse de l'action privée de `?/save` ; sur une page dont l'adresse porte une recherche (`?class=…&week=…`, `?serie=…`, un jeton `?u=…&t=…`), cette recherche est **perdue**. Formulaire `action="?/…"` → `use:enhance={stayOnPage}` (`#lib/utils/enhance-stay-on-page.ts`) au lieu d'un `use:enhance` nu, ou `await update({ navigate: false })` dans un callback. Un relevé de tous les formulaires (2026-11-20) a trouvé 5 pages cassées : verdict de `/dev/modeles`, cahier de texte, modèles de fiches, mot de passe, mot de passe parent.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -426,8 +459,10 @@ Passage de kit 2 à kit 3.2.0 le 2026-11-18 (#2825). Ce que le guide de migratio
 | `data: any`                                         | `data: unknown` + type guard                            |
 | `<select>` / `<input type="checkbox">`              | `<MySelect>` / `<MyCheckbox>`                           |
 
+_Vérifié le 2026-12-08._
+
 ---
 
 > Voir aussi : [quality-standards.md](qualite.md) · [database.md](base-de-donnees.md) · [architecture.md](../systeme/architecture-generale.md) · [ui-components.md](composants-ui.md).
 
-Vérifié contre le code le 2026-10-10.
+Revérifiée en entier le 2026-12-08 (`verifie:`).

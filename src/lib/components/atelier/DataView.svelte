@@ -43,6 +43,8 @@
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { ConfirmDialog } from '#lib/components/ui/confirm-dialog/index.ts';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
+	import ListHistogram from './ListHistogram.svelte';
+	import ListDotPlot from './ListDotPlot.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { AlignCenter, AlignLeft, AlignRight, Bold, Eraser, Italic } from '@lucide/svelte';
 	import type { Component } from 'svelte';
@@ -134,9 +136,11 @@
 		 * lue à la création seulement — le conteneur recrée la vue pour en changer.
 		 */
 		initialZone?: { left: number; right: number; top: number; bottom: number } | null;
+		/** Écrire une ligne dans la console (« Écrire » de l'histogramme, L3b) ; vrai si elle a réussi */
+		write?: (line: string) => boolean;
 	}
 
-	let { initialZone = null }: Props = $props();
+	let { initialZone = null, write }: Props = $props();
 	const uid = $props.id();
 
 	const atelier = useAtelier();
@@ -1370,7 +1374,17 @@
 	     validation, parce qu'ils relisent la liste au lieu d'en garder une copie -->
 		{#each lists as list (list.name)}
 			{@const shown = atelier.chartOf(list.name)}
-			{#if shown}
+			{#if shown?.kind === 'histogramme'}
+				<!-- L'histogramme réglable (lois-post-bac, L3b) : ses curseurs ne changent que le dessin -->
+				<section class="diagramme" data-diagramme={list.name}>
+					<ListHistogram name={list.name} {write} />
+				</section>
+			{:else if shown?.kind === 'points'}
+				<!-- Le diagramme en points (lois-post-bac, L3c) : un point par individu -->
+				<section class="diagramme" data-diagramme={list.name}>
+					<ListDotPlot name={list.name} />
+				</section>
+			{:else if shown}
 				{@const chart = listChart(atelier, list.name, shown.partner, shown.kind)}
 				<section class="diagramme" data-diagramme={list.name}>
 					{#if chart.ok}
