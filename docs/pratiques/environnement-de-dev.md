@@ -121,7 +121,9 @@ les PR restaurent (`main` ne lance pas le Lint sur push). Sur le commit de versi
 importeurs (`CI_LINT_BASE=origin/production`), sans jamais repasser à tout l'arbre pour une config ou
 une dépendance changée : la PR qui les a changées a déjà tout relu. Le 2026-12-11, une config ESLint
 changée le midi avait invalidé le cache ; tout l'arbre a dépassé 45 min et fait abandonner la mise en
-prod de la v0.145.0.
+prod de la v0.145.0. Le cache d'une PR n'y était pour rien : GitHub ne laisse jamais un run de
+`main` lire le cache d'une PR (portée par branche), et tous les caches ESLint couvrent l'arbre
+entier (~0,5 Mo chacun) ; restaurer sans enregistrer sur les PR n'aurait rien changé.
 
 **Cache Prettier** : `prettier --check .` revérifie tout l'arbre en ~270 s sans cache, ~30 s avec. Une
 PR ne restaure que son propre cache ou celui de `main`, et `main` ne lance pas le Lint sur push :

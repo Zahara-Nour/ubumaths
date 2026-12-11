@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après la v0.147.0._
+_Mis à jour le 2026-12-11 : chantier CLOS._
 
-- **État** : les trois points sont réglés et en prod (v0.147.0, avec #3875). Première mise en prod avec l'alerte : CI de version 10 min 49, Lint 1 min 36, aucun job au-delà de 3 × sa référence, aucune alerte (attendu) · **Prochaine action** : clore le chantier (versement dans `docs/systeme/` ou `docs/pratiques/`, archivage du journal) si David le veut · **En attente de David** : clôture du chantier · **Pièges en cours** : remise à zéro des alertes après une relance de la CI non testée ; pas de délai maximum sur `gh` · **Worktree / branche** : aucun
+- **État** : clos le 2026-12-11 à la demande de David. Points 1 et 3 en prod (v0.146.0, v0.147.0), point 2 abandonné. Le durable est versé dans `docs/pratiques/environnement-de-dev.md` (ESLint en CI, durées : alerte en direct) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : remise à zéro des alertes après relance non testée ; pas de délai maximum sur `gh` · **Worktree / branche** : aucun
 
 ---
 
