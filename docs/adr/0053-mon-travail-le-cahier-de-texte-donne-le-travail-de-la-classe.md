@@ -60,13 +60,16 @@ travail »**.
 | Travaux déjà donnés (Q6)                 | Les affectations de classe existantes **restent** jusqu'à leur échéance ; les fiches distribuées d'office par la publication **quittent « Mon travail »** et restent ouvertes dans leur chapitre. Aucune conversion en lignes du cahier.                                              |
 | Quoi faire aujourd'hui (Q4)              | **Hors de cette décision** : « Aujourd'hui » (dû au prochain cours, cartes de révision, automatisme, préparer le contrôle) est un chantier suivant, bâti sur ce socle ; « Mon travail » l'accueillera.                                                                                |
 
-### Reste à trancher (phase 0 de la PR 2)
+### Fiche citée (tranché le 2026-12-11)
 
-- « L'ouvrir à la classe » depuis l'éditeur du cahier : publier la fiche dans un chapitre, ou la
-  distribuer à la classe hors chapitre ?
-- Plusieurs distributions de la même fiche pour une classe : laquelle la ligne cite-t-elle ?
-- Le « fait » d'une fiche citée, et d'une ligne mixte (texte et contenu cité).
-- Ce que voit l'élève quand une ligne cite un contenu qui ne lui est pas (encore) ouvert.
+| Sujet                                   | Décision                                                                                                                                                                                                         |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| « L'ouvrir à la classe »                | Crée **la distribution seule**, avec les réglages de la publication (dernière version prête, déclinaison principale, sans groupe) ; **ne publie pas** dans un chapitre, qui reste un geste de rangement du prof. |
+| Plusieurs distributions de la fiche     | **La ligne retient sa distribution** : prise d'office s'il n'y en a qu'une, sinon le prof choisit (la plus récente proposée). Redistribuer plus tard ne change pas le lien.                                      |
+| « Fait » d'une ligne qui cite seulement | **Automatique** : tous les exercices de la fiche **de l'élève** (sa déclinaison) positionnés, comme pour une fiche dans « Mon travail ».                                                                         |
+| « Fait » d'une ligne mixte              | **L'élève coche** ; la carte montre en plus l'avancement de la fiche (« 4 / 7 exercices »).                                                                                                                      |
+| Élève sans accès au contenu cité        | La carte apparaît quand même (texte, échéance), **sans lien**, avec « Pas encore ouverte par ton professeur ».                                                                                                   |
+| Autres types de contenu                 | « Publier = ouvrir » vaut comme principe ; chaque type est confirmé à son tour en phase 0 (Blocs à regarder de près).                                                                                            |
 
 ## Écarté
 
