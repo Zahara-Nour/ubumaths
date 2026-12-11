@@ -7,9 +7,8 @@ _Mis à jour le 2026-12-11, 41 modèles publiés, fichier des séries prêt._
 - **État** : 41 modèles publiés par David. Fichier `scripts/series/chapitres/1_SPE-derivation.json` (34 séries,
   302 questions) généré par `docs/wip/questions/series-1spe-derivation-fichier.py` ; simulation prod : 34 prêtes,
   0 refus ; essai local fait.
-- **Prochaine action** : après l'écriture en prod par David, vérifier en prod (34 séries, 34 rattachements, 0
-  publication puisque 0 chapitre lié), commiter les ids, PR, merge, versement du journal.
-- **En attente de David** : `creer-series-chapitre --publier` (commande dans « Fichier des séries »).
+- **Prochaine action** : merge de la PR du fichier, puis versement du journal (archive) : chantier fini.
+- **En attente de David** : lier un chapitre de classe au modèle « La dérivation » quand il le voudra (les séries s'y diffuseront).
 - **Pièges en cours** : aucun chapitre de classe lié au modèle « La dérivation » : les séries ne seront publiées
   dans aucune classe tant qu'un chapitre n'y est pas lié.
 - **Worktree / branche** : `../ubumaths-wt-series-1spe-derivation`, `feat/series-1spe-derivation-fichier`.
@@ -277,3 +276,6 @@ ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès 
   groupes, bilans en fin de partie, tableau du bloc, 0 erreur de console.
 - **Commande pour David** :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/series/chapitres/1_SPE-derivation.json --publier`
+- 2026-12-11 : David a lancé `creer-series-chapitre --publier` ; ids et `base` écrits dans le fichier de la branche
+  (dépôt principal propre). Vérifié en prod : 34 séries, 34 rattachements actifs au modèle `ce84363c`, 0 publication
+  (0 chapitre lié), 0 série sans partie, 1 sans notion (Bilan de la partie 3, voulu).

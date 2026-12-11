@@ -5,8 +5,10 @@
 	},
 	"grade": "1_SPE",
 	"niveauxAcceptes": ["1_TECHNO"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "427350fa-c68b-4930-aef2-4d17b9857481",
 			"title": "1ère Spé · Taux de variation · Cours",
 			"series_type": "course",
 			"notion": "taux de variation",
@@ -36,6 +38,7 @@
 			]
 		},
 		{
+			"id": "5effd985-9c00-4048-a573-676df2cf31c1",
 			"title": "1ère Spé · Taux de variation · Applications",
 			"series_type": "applications",
 			"notion": "taux de variation",
@@ -71,6 +74,7 @@
 			]
 		},
 		{
+			"id": "19d231e1-2a44-4fb3-8261-46cc97ff4bc8",
 			"title": "1ère Spé · Taux de variation · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "taux de variation",
@@ -94,6 +98,7 @@
 			]
 		},
 		{
+			"id": "08e07e66-e4da-47b2-9847-821d706c1783",
 			"title": "1ère Spé · Nombre dérivé · Cours",
 			"series_type": "course",
 			"notion": "Dérivation",
@@ -129,6 +134,7 @@
 			]
 		},
 		{
+			"id": "7257afa9-4a0c-41ff-95d2-e5e5bcecb13d",
 			"title": "1ère Spé · Nombre dérivé · Méthodes",
 			"series_type": "methods",
 			"notion": "nombre dérivé",
@@ -158,6 +164,7 @@
 			]
 		},
 		{
+			"id": "074f4498-76e0-4c42-a863-2b19e5f2b206",
 			"title": "1ère Spé · Nombre dérivé · Applications",
 			"series_type": "applications",
 			"notion": "nombre dérivé",
@@ -187,6 +194,7 @@
 			]
 		},
 		{
+			"id": "5956dc57-74a8-4f67-ae9f-a19909f2d2c1",
 			"title": "1ère Spé · Nombre dérivé · Problèmes",
 			"series_type": "problems",
 			"notion": "nombre dérivé",
@@ -216,6 +224,7 @@
 			]
 		},
 		{
+			"id": "d4a65373-2613-48e0-b5ac-1007486145b9",
 			"title": "1ère Spé · Dérivabilité en un point · Cours",
 			"series_type": "course",
 			"notion": "dérivabilité en un point",
@@ -239,6 +248,7 @@
 			]
 		},
 		{
+			"id": "624ccc9b-adf5-4154-aabf-08afe2ce466a",
 			"title": "1ère Spé · Dérivabilité en un point · Démonstrations",
 			"series_type": "proofs",
 			"notion": "dérivabilité en un point",
@@ -256,6 +266,7 @@
 			]
 		},
 		{
+			"id": "6c352ffe-12dc-4df9-826d-493124da1c1d",
 			"title": "1ère Spé · Nombre dérivé · Bilan 1",
 			"series_type": "review",
 			"notion": "Dérivation",
@@ -387,6 +398,7 @@
 			]
 		},
 		{
+			"id": "12ffd297-bee8-49a8-b718-5bffb793ab69",
 			"title": "1ère Spé · Tangente · Cours",
 			"series_type": "course",
 			"notion": "tangente",
@@ -416,6 +428,7 @@
 			]
 		},
 		{
+			"id": "624b8084-a83f-402e-8ba2-144b4e7301be",
 			"title": "1ère Spé · Tangente · Méthodes",
 			"series_type": "methods",
 			"notion": "tangente",
@@ -451,6 +464,7 @@
 			]
 		},
 		{
+			"id": "981ff3e1-4b88-401f-9691-97b238051b1b",
 			"title": "1ère Spé · Tangente · Applications",
 			"series_type": "applications",
 			"notion": "tangente",
@@ -492,6 +506,7 @@
 			]
 		},
 		{
+			"id": "70ac7ed2-e451-401c-8921-5b4917dcd2ce",
 			"title": "1ère Spé · Tangente · Démonstrations",
 			"series_type": "proofs",
 			"notion": "tangente",
@@ -509,6 +524,7 @@
 			]
 		},
 		{
+			"id": "5b9934b7-3162-4594-934a-7b92fb067ffa",
 			"title": "1ère Spé · Approximation affine · Cours",
 			"series_type": "course",
 			"notion": "approximation affine",
@@ -532,6 +548,7 @@
 			]
 		},
 		{
+			"id": "3f8bac67-26c7-4a09-9a7a-b786c584b201",
 			"title": "1ère Spé · Approximation affine · Applications",
 			"series_type": "applications",
 			"notion": "approximation affine",
@@ -561,6 +578,7 @@
 			]
 		},
 		{
+			"id": "46b4c015-900d-4d74-bfe3-5bd7384f7524",
 			"title": "1ère Spé · Nombre dérivé · Bilan 2",
 			"series_type": "review",
 			"notion": "Dérivation",
@@ -662,6 +680,7 @@
 			]
 		},
 		{
+			"id": "d42f01f2-f7e9-447d-a9aa-e18a2dd24488",
 			"title": "1ère Spé · Dérivées des fonctions usuelles · Cours",
 			"series_type": "course",
 			"notion": "fonctions dérivées",
@@ -721,6 +740,7 @@
 			]
 		},
 		{
+			"id": "16b1062a-17d1-42cc-a05d-2639beb5edc9",
 			"title": "1ère Spé · Dérivées des fonctions usuelles · Applications",
 			"series_type": "applications",
 			"notion": "fonctions dérivées",
@@ -744,6 +764,7 @@
 			]
 		},
 		{
+			"id": "0d330e70-be48-452d-b572-cee5d1c71c2d",
 			"title": "1ère Spé · Dérivées des fonctions usuelles · Démonstrations",
 			"series_type": "proofs",
 			"notion": "fonctions dérivées",
@@ -767,6 +788,7 @@
 			]
 		},
 		{
+			"id": "f92faf83-a1ea-4503-9433-439741f047ca",
 			"title": "1ère Spé · Opérations sur les dérivées · Cours",
 			"series_type": "course",
 			"notion": "opérations sur les dérivées",
@@ -808,6 +830,7 @@
 			]
 		},
 		{
+			"id": "918819a0-6f33-4120-9821-f87e427a1037",
 			"title": "1ère Spé · Opérations sur les dérivées · Méthodes",
 			"series_type": "methods",
 			"notion": "opérations sur les dérivées",
@@ -837,6 +860,7 @@
 			]
 		},
 		{
+			"id": "f37a0be0-1871-4f7a-95ef-f015a6d817ae",
 			"title": "1ère Spé · Opérations sur les dérivées · Applications",
 			"series_type": "applications",
 			"notion": "opérations sur les dérivées",
@@ -890,6 +914,7 @@
 			]
 		},
 		{
+			"id": "a513a09c-dbd4-4dc4-b84b-2812f9b3f905",
 			"title": "1ère Spé · Opérations sur les dérivées · Démonstrations",
 			"series_type": "proofs",
 			"notion": "opérations sur les dérivées",
@@ -907,6 +932,7 @@
 			]
 		},
 		{
+			"id": "4c91c793-4f03-4bea-b2bf-de93e4204960",
 			"title": "1ère Spé · Fonction dérivée · Bilan",
 			"series_type": "review",
 			"notion": "Dérivation",
@@ -1056,6 +1082,7 @@
 			]
 		},
 		{
+			"id": "b1714f45-c663-49fe-bef2-62ab4a916eb9",
 			"title": "1ère Spé · Variations et extremums · Cours",
 			"series_type": "course",
 			"notion": "variations et extremums",
@@ -1109,6 +1136,7 @@
 			]
 		},
 		{
+			"id": "9e09c432-2e13-48b6-b418-a6dce3e3fdef",
 			"title": "1ère Spé · Variations et extremums · Méthodes",
 			"series_type": "methods",
 			"notion": "variations et extremums",
@@ -1138,6 +1166,7 @@
 			]
 		},
 		{
+			"id": "beb6dcd7-73b7-4201-8545-fe02265f930e",
 			"title": "1ère Spé · Variations et extremums · Applications",
 			"series_type": "applications",
 			"notion": "variations et extremums",
@@ -1197,6 +1226,7 @@
 			]
 		},
 		{
+			"id": "5fee2b96-63d5-4198-8666-9313e2ccd67e",
 			"title": "1ère Spé · Optimisation · Problèmes",
 			"series_type": "problems",
 			"notion": "variations et extremums",
@@ -1226,6 +1256,7 @@
 			]
 		},
 		{
+			"id": "94fb3aa6-f96b-45af-9bca-48ab10767347",
 			"title": "1ère Spé · Inégalités et position de deux courbes · Méthodes",
 			"series_type": "methods",
 			"notion": "Dérivation",
@@ -1249,6 +1280,7 @@
 			]
 		},
 		{
+			"id": "02e0be7a-f9a8-4985-8b78-16b258bc1067",
 			"title": "1ère Spé · Inégalités et position de deux courbes · Applications",
 			"series_type": "applications",
 			"notion": "Dérivation",
@@ -1272,6 +1304,7 @@
 			]
 		},
 		{
+			"id": "79410020-fa5e-40fc-9aa1-dab656bbbb38",
 			"title": "1ère Spé · Second degré et dérivation · Applications",
 			"series_type": "applications",
 			"notion": "Second degré",
@@ -1307,6 +1340,7 @@
 			]
 		},
 		{
+			"id": "2bd6ed39-f20f-443f-a71c-8b1277805fa7",
 			"title": "1ère Spé · Méthode de Newton · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "tangente",
@@ -1330,6 +1364,7 @@
 			]
 		},
 		{
+			"id": "d7809d6a-7b5d-4cb5-9207-b1fc9da67604",
 			"title": "1ère Spé · Variations et extremums · Bilan",
 			"series_type": "review",
 			"notion_node_id": null,
