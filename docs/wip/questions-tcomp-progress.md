@@ -6,18 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3866._
+_Mis à jour le 2026-12-11, lot 2 rangé en prod._
 
-- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10) : 7 brouillons en
-  prod (ca158850…c7aa6bcf), migration de rangement `20261211131124_…` mergée (#3866), **pas encore jouée**.
-- **Prochaine action** : `db:migrate` depuis le dépôt principal, puis relecture en prod (7 modèles sur leur nœud,
-  un point chacun) et adresse de relecture `/dev/modeles` à David ; puis `publier-lot.ts`.
-- **En attente de David** : le feu vert pour `db:migrate`. Deux autres migrations attendent aussi en prod
-  (`20261211125342_groupes_de_la_distribution`, `20261211134700_questions_1spe_series_derivation_…`) :
-  `db:migrate` les pousserait toutes ; à vérifier par `migration list --linked` avant.
+- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10) : 7 brouillons
+  en prod, rangés (#3866, migration jouée), en relecture.
+- **Prochaine action** : compter les verdicts en base (`question_template_reviews`), corriger les « À revoir », puis
+  `publier-lot.ts --dir scripts/questions/tcomp-2-limites` en simulation ; David lance `--publier`.
+- **En attente de David** : la relecture dans
+  `/dev/modeles?noeud=T_COMP~e6e7e3e3-bf3c-482c-8e47-275a639b9bfe&statut=draft`.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
   `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -309,3 +308,9 @@ PR des fichiers mergée (#3864). Brouillons créés en prod par David le 2026-12
 nœud ni point). Migration générée `20261211131124_questions_tcomp_2_limites_rangement_tags.sql` et sa fixture : aucun
 refus ; `migrations-rangement-tags` vert (419), **rouge sans la migration** (5 tests du lot). Question d'accès :
 celle de la phase 0 (aucun accès gagné ni perdu).
+
+Mergé (#3866). `db:migrate` : les trois migrations en attente (dont celle-ci) avaient déjà été jouées par une autre
+session ; `migration list --linked` vide le 2026-12-11. Relu en prod : les 7 brouillons sur leur nœud (6 sur « limites
+usuelles », c7aa6bcf sur « Limites de fonctions »), un point chacun. Relecture :
+`/dev/modeles?noeud=T_COMP~e6e7e3e3-bf3c-482c-8e47-275a639b9bfe&statut=draft` (notion « Limites de fonctions » de
+Tle compl., brouillons : exactement les 7 du lot).

@@ -12,7 +12,7 @@
  *
  * CONFIGURATION:
  * - Login attempts: 100 per 15 minutes per IP (shared school networks)
- * - Login attempts: 3 per 15 minutes per email (stricter)
+ * - Login attempts: 3 per 15 minutes per email (stricter), reset on success
  * - Signup attempts: 3 per hour per IP
  * - OAuth attempts: 100 per 15 minutes per IP (high limit for shared school networks)
  * - Chatbot requests: 5 per 15 minutes per user
@@ -453,6 +453,29 @@ export async function checkLoginRateLimitByEmail(email: string): Promise<RateLim
 	}
 
 	return result;
+}
+
+/**
+ * Remet à zéro le compteur de connexion d'une adresse, après une connexion réussie.
+ *
+ * Ainsi seuls les échecs CONSÉCUTIFS comptent : un élève qui se connecte plusieurs fois sans
+ * se tromper n'est jamais bloqué (2026-12-11 : des élèves l'étaient au 4e essai en 15 min).
+ * Trois échecs de suite bloquent toujours l'adresse 15 min. Le compteur par IP n'est pas
+ * touché. Ne lève jamais : la connexion a déjà réussi, une panne ne doit pas la faire échouer.
+ */
+export async function clearLoginRateLimitByEmail(email: string): Promise<void> {
+	if (!email) return;
+	const key = `ratelimit:login:email:${email.toLowerCase().trim()}`;
+	try {
+		const { error } = await getServiceRoleClient()
+			.from('rate_limits')
+			.delete()
+			.eq('key', key)
+			.select('key');
+		if (error) logger.error('Login rate limit reset failed', { email: maskKey(key) });
+	} catch (error) {
+		logger.error('Login rate limit reset error:', error);
+	}
 }
 
 /**

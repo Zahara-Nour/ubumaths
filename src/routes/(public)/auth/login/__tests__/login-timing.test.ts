@@ -38,7 +38,8 @@ vi.mock('#lib/utils/logger.ts', () => ({
 vi.mock('#lib/server/rateLimiter.ts', () => ({
 	checkLoginRateLimitByIP: vi.fn().mockResolvedValue({ allowed: true }),
 	checkLoginRateLimitByEmail: vi.fn().mockResolvedValue({ allowed: true }),
-	checkOAuthRateLimitByIP: vi.fn().mockResolvedValue({ allowed: true })
+	checkOAuthRateLimitByIP: vi.fn().mockResolvedValue({ allowed: true }),
+	clearLoginRateLimitByEmail: vi.fn(async () => undefined)
 }));
 
 // ============================================================================

@@ -45,7 +45,8 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import {
 	checkLoginRateLimitByIP,
 	checkLoginRateLimitByEmail,
-	checkOAuthRateLimitByIP
+	checkOAuthRateLimitByIP,
+	clearLoginRateLimitByEmail
 } from '#lib/server/rateLimiter.ts';
 import { skipsLoginRateLimit } from '#lib/server/local-login-rate-limit.ts';
 import { validateFormData, loginFormSchema } from '#lib/server/validation/index.ts';
@@ -179,6 +180,9 @@ export const actions = {
 		}
 
 		logger.info('Email/password login successful for:', email);
+
+		// Seuls les échecs consécutifs comptent pour la limite par adresse.
+		await clearLoginRateLimitByEmail(email);
 
 		// Success! Cookies are now set.
 		// Redirect to dashboard - the layout will detect the auth change

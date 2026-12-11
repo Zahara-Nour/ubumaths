@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3869._
+_Mis à jour le 2026-12-11, après #3869 et son `db:migrate`._
 
-- **État** : 41 brouillons en prod ; #3869 mergée (lot + migration de rangement
-  `20261211134700_questions_1spe_series_derivation_rangement_tags.sql`), **pas encore appliquée en prod**.
-- **Prochaine action** : après le `db:migrate`, vérifier en prod nœud + tag des 41 ; relecture par David dans
-  `/dev/modeles?titre=…` ou `?point=1SPE-…` ; publication (`publier-lot`, David) ; puis le fichier des séries
-  `scripts/series/chapitres/1_SPE-derivation.json` (nouveau worktree, autre PR).
-- **En attente de David** : `db:migrate`. Deux autres migrations attendent aussi (`20261211125342_groupes_de_la_distribution`,
-  `20261211131124_questions_tcomp_2_limites_rangement_tags`) : un `db:migrate` pousserait les trois.
+- **État** : 41 brouillons en prod, rangés et tagués (migration appliquée, vérifiée : 41/41 nœud + tag).
+- **Prochaine action** : relecture par David dans `/dev/modeles` (série de relecture, filtre titre ou point
+  1SPE-259…401) ; corrections éventuelles (`create-questions --mettre-a-jour`) ; publication (`publier-lot`, David) ;
+  puis le fichier des séries `scripts/series/chapitres/1_SPE-derivation.json` (nouveau worktree, autre PR).
+- **En attente de David** : la relecture des 41 modèles (page à cocher : https://claude.ai/artifact/SMHB5dKVvbdiVA4JoqrySC).
 - **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre « La dérivation ».
 - **Worktree / branche** : aucun (retiré après #3869).
 
@@ -257,3 +255,5 @@ ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès 
 - `security-auditor` (2026-12-11) : aucun finding bloquant (additive, 41 ids seulement, gardes tout-ou-rien, rollback
   écrit). Non bloquant : le statut brouillon n'est pas gardé ; `migration list --linked` à relancer avant
   `db:migrate`.
+- `db:migrate` lancé par David (2026-12-11), avec les deux autres migrations en attente (#3866, #3867). Vérifié en
+  prod : 3 migrations appliquées, 41 modèles en brouillon, 41 rangés, 41 tagués.
