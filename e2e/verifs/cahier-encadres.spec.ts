@@ -24,9 +24,14 @@ const SHOTS = 'cahier-encadres';
 
 /** Une séance de la base locale (toutes les classes locales sont au prof fictif). */
 async function anyLessonUrl(): Promise<string> {
+	// Séance sans travaux à faire : un essai à la main en laisse avec une échéance hors des jours
+	// de cours, et le serveur refuse alors tout enregistrement (nuit du 2026-12-11).
 	const rows = await sql<{ class_id: string; entry_date: string }>(
-		`select class_id, to_char(entry_date, 'YYYY-MM-DD') as entry_date
-		   from class_journal_entries order by entry_date desc limit 1`
+		`select e.class_id, to_char(e.entry_date, 'YYYY-MM-DD') as entry_date
+		   from class_journal_entries e join classes c on c.id = e.class_id
+		  -- hors 1re spé : ses séances sont à cahier-pastilles et cahier-pastilles-auto
+		  where c.grade <> '1_SPE' and not exists (select 1 from journal_entry_homework h where h.entry_id = e.id)
+		  order by e.entry_date desc, e.id limit 1`
 	);
 	test.skip(rows.length === 0, 'aucune séance dans la base locale');
 	return `/dashboard/teacher/cahier-texte/${rows[0].class_id}/${rows[0].entry_date}`;

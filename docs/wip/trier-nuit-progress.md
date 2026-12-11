@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3837._
+_Mis à jour le 2026-12-11, nuit du 2026-12-11 triée (PR `test/verifs-nuit-2026-12-11`, à merger par David)._
 
-- **État** : nuit du 2026-12-10 triée (tests remis sur les changements voulus du 9, mergés) ; E102 et E103 inscrits ; seuil de 15 retiré (#3833), la nuit prochaine ouvre le tri quel que soit le nombre de rouges.
-- **Prochaine action** : aucune ; la nuit suivante dira si les rouges iPhone hors E102 (#2297, menu `/`) restent.
-- **En attente de David** : rien ; la lecture facilitée inaccessible en plein écran est inscrite en E103 (David, 2026-12-10), #2898 reste rouge jusqu'au correctif.
-- **Pièges en cours** : WebKit interdit de jour ; les rouges iPhone des cases de réponse viennent d'E102 (Valider sous le clavier MathLive).
-- **Worktree / branche** : aucun.
+- **État** : nuit du 2026-12-11 triée : 7 tests, tous des défauts du test (2 périmés par un changement voulu, 1 décor, 3 courses ou artefacts), 1 rouge de charge ; aucun vrai défaut.
+- **Prochaine action** : la nuit suivante dira si `cahier-pastilles-auto` sur iPhone (rouge WebKit, non rejouable de jour) suit la séance séparée.
+- **En attente de David** : merge de la PR ; une question (échéance d'un travail devenue hors des jours de cours, ci-dessous).
+- **Pièges en cours** : WebKit interdit de jour ; rejouer Chrome et Android en même temps fait se croiser les décors (`programme`, `constructions-droits`) : un projet à la fois.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-11`, `test/verifs-nuit-2026-12-11`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,48 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-11
+
+_Main joué : ff0cbfc9ab. 20 rouges nouveaux (7 tests), 0 preuve cassée. Rejoués sur ff0cbfc9ab
+(Chrome, Firefox, Android ; WebKit jamais de jour), PR `test/verifs-nuit-2026-12-11`._
+
+- **constructions-droits › #1615 prof : créer** (Chrome, Firefox, Android, Safari, iPhone) :
+  **défaut du test, périmé par un changement voulu**. 44299f8856 (2026-12-10) retire le
+  convertisseur XML et le lien « Importer XML » : le test l'attend désormais absent pour le prof aussi.
+- **programme › #1583 point archivé** (Chrome, Firefox, Android, Safari, iPhone ; sauté les 9 et 10
+  derrière #1581) : **défaut du test, périmé par un changement voulu**. f91b38efce (2026-12-08)
+  retire les cases à cocher du cahier et la liste d'exercices « du système » : le texte fait foi.
+  Réécrit : pastille du point dans le texte, puis point archivé → la pastille dit « archivé », le
+  bilan ne le montre pas, l'Avancement inchangé (« archivé », pas de ratio) ; à l'enregistrement,
+  ni la pastille ni l'exercice cité (`[[exercise:`) du point archivé ne comptent, l'exercice du
+  point actif compte (`auto`). « Pas recochable » = `[[point:` ne propose pas un point archivé,
+  couvert par `point-catalog.test.ts`. Titre changé.
+- **cahier-pastilles › `[[point:`** (Chrome, Firefox, Android, Safari, iPhone),
+  **cahier-pastilles-auto** (iPhone ; instable ailleurs depuis le 9), **cahier-encadres › `/` au
+  milieu** (Android) : **défaut du test, décor**. Les trois prenaient « la dernière séance » de la
+  base locale : un essai à la main du chantier `mon-travail` (2026-12-10, 1SPE 1) a laissé un
+  brouillon dont un travail à faire tombe un vendredi, jour sans cours ; le serveur refuse alors tout
+  enregistrement de la séance (400, `prepareHomework`), la pastille posée disparaît au rechargement.
+  Les trois prennent une séance sans travaux à faire, et chacun la sienne (pastilles et
+  pastilles-auto se partageaient la même séance en parallèle : l'instabilité du 9 et du 10).
+  Attendus inchangés.
+- **seances-paquet6 › #2565 clavier MathLive** (Android ; sauté les 9 et 10) : **défaut du test,
+  course**. Rouge quatre fois sur quatre seul. Le test tape au clavier de l'appareil aussitôt après
+  avoir touché la case : sous Chromium mobile la frappe se perd. Après l'ouverture du clavier MathLive,
+  elle entre dans la case. Un élève ne frappe pas avant que le clavier soit ouvert. Le test attend
+  donc le clavier avant de taper ; attendu inchangé ; vert quatre fois sur quatre.
+- **base-locale-paquet9 › #3011 Modération** (Firefox) : **défaut du test, artefact du navigateur**.
+  « downloadable font: download failed … status=2152398850 » (NS_BINDING_ABORTED) : police coupée
+  par la navigation vers la page suivante, rejoué rouge 1 fois sur 3. Ajouté au bruit de navigation
+  de Firefox (`isNavigationAbortNoise`, `helpers/pages.ts`) ; vert trois fois sur trois.
+- **blockly-paquet8 › #2716 créer `x` puis `résultat`** (Android) : **rouge de charge**. Vert
+  quatre fois sur quatre seul, vert toutes les nuits d'avant ; rien changé.
+- **Question (non tranchée)** : un travail à faire dont l'échéance n'est plus un jour de cours
+  (emploi du temps changé après coup, ou ligne posée à la main) bloque tout enregistrement de sa
+  séance, même pour corriger une faute dans le texte. Le message nomme la date. Le commentaire de
+  `resolveHomeworkItems` dit pourtant « a stored date keeps its meaning when the timetable later
+  changes ». Est-ce voulu, ou faut-il garder telle quelle une échéance déjà enregistrée ?
 
 ## Nuit du 2026-12-10
 

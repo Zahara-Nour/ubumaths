@@ -27,10 +27,13 @@ const MANUELLE = '.curriculum-point[data-point-id]';
 
 /** Une séance d'une classe de 1re spé de la base locale. */
 async function lessonUrl(): Promise<string> {
+	// Séance sans travaux à faire : un essai à la main en laisse avec une échéance hors des jours
+	// de cours, et le serveur refuse alors tout enregistrement (nuit du 2026-12-11).
 	const rows = await sql<{ class_id: string; entry_date: string }>(
 		`select e.class_id, to_char(e.entry_date, 'YYYY-MM-DD') as entry_date
 		   from class_journal_entries e join classes c on c.id = e.class_id
-		  where c.grade = '1_SPE' order by e.entry_date desc limit 1`
+		  where c.grade = '1_SPE' and not exists (select 1 from journal_entry_homework h where h.entry_id = e.id)
+		  order by e.entry_date desc, e.id limit 1`
 	);
 	test.skip(rows.length === 0, 'aucune séance de 1re spé dans la base locale');
 	return `/dashboard/teacher/cahier-texte/${rows[0].class_id}/${rows[0].entry_date}`;

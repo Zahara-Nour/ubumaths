@@ -526,62 +526,16 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 // #1583 — bascule B3
 // ============================================================================
 
-test('#1583 — point de 5e archivé déjà coché : « archivé » au cahier, décochable, pas recochable ; « archivé » à l’Avancement sans compter dans « vus / total » ; notion sans autre point : pas de ratio ; exercice tagué sur ce point : pas coché automatiquement', async ({
+test('#1583 — point de 5e archivé cité en pastille : « archivé » dans le texte, absent du bilan, plus compté à l’enregistrement ; « archivé » à l’Avancement sans compter dans « vus / total » ; notion sans autre point : pas de ratio ; exercice cité tagué sur ce point : pas compté', async ({
 	page
 }) => {
 	test.setTimeout(180_000);
+	// Cases à cocher retirées le 2026-12-08 (f91b38efce) : le texte fait foi. « Décochable, pas
+	// recochable » devient : la pastille d'un point archivé reste, marquée « archivé », et ne compte
+	// plus à l'enregistrement (B3, curriculum-coverage.ts). `[[point:` ne propose pas un point
+	// archivé : src/lib/curriculum/__tests__/point-catalog.test.ts. Les exercices se citent dans le
+	// texte (`[[exercise:`), plus par la liste « du système ».
 	await login(page, TEACHER.email, TEACHER.password);
-	// Une séance où le point seul de sa notion est déjà coché, puis archivé
-	const entry = await entryId(DATES.archived);
-	await sql(
-		`insert into journal_entry_points (entry_id, point_id, source) values ($1, $2, 'manual')`,
-		[entry, lonePoint.id]
-	);
-	await sql(`update curriculum_points set archived_at = now() where id = $1`, [lonePoint.id]);
-	archivedByUs.push(lonePoint.id);
-
-	await open(page, cahierUrl(DATES.archived));
-	await page
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(lonePoint.branch)}`) })
-		.click();
-	await page
-		.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(lonePoint.notion)}\\s*\\(\\d+/\\d+\\)`)
-		})
-		.click();
-	const box = checkboxOf(page, lonePoint);
-	await expect(box).toBeChecked();
-	await expect(page.locator('div.checkbox-wrapper', { has: box })).toContainText('archivé');
-	await page.screenshot({ path: `${SHOTS}/1583-cahier-archive.png`, fullPage: true });
-
-	// Avancement : « archivé », notion sans ratio (son seul point est archivé)
-	const advancement = await page.context().newPage();
-	await open(advancement, `/dashboard/teacher/avancement?class=${classId}`);
-	await advancement
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(lonePoint.branch)}`) })
-		.click();
-	const notionButton = advancement.getByRole('button', {
-		name: new RegExp(`^${escapeRegExp(lonePoint.notion)}`)
-	});
-	await expect(notionButton).toBeVisible();
-	await expect(notionButton).not.toContainText(/\d+\/\d+/);
-	await notionButton.click();
-	await expect(
-		advancement.locator('div.flex.items-center.gap-2', { hasText: lonePoint.name }).last()
-	).toContainText('archivé');
-	await advancement.screenshot({ path: `${SHOTS}/1583-avancement-archive.png`, fullPage: true });
-	await advancement.close();
-
-	// Décocher : permis ; recocher : refusé (rien en base, la case revient décochée)
-	await box.click();
-	await expect(box).not.toBeChecked();
-	await expect.poll(async () => (await coveredRows(DATES.archived, lonePoint.id)).length).toBe(0);
-	await box.click();
-	await page.waitForTimeout(1500);
-	expect(await coveredRows(DATES.archived, lonePoint.id)).toHaveLength(0);
-	await expect(box).not.toBeChecked();
-
-	// Un exercice tagué sur ce point (archivé) et un autre sur 5-045 (actif) : seul le second allume son point
 	const make = async (title: string, nodeId: string, pointId: string) => {
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
@@ -605,27 +559,77 @@ test('#1583 — point de 5e archivé déjà coché : « archivé » au cahier, d
 			rows[0].id,
 			pointId
 		]);
+		return rows[0].id;
 	};
-	await make('Verifs2 exercice du point archivé', lonePoint.node_id, lonePoint.id);
-	await make('Verifs2 exercice du point actif', equationPoint.node_id, equationPoint.id);
+	// Un exercice tagué sur le point qui sera archivé, un autre sur 5-045 (actif)
+	const archivedExercise = await make(
+		'Verifs2 exercice du point archivé',
+		lonePoint.node_id,
+		lonePoint.id
+	);
+	const activeExercise = await make(
+		'Verifs2 exercice du point actif',
+		equationPoint.node_id,
+		equationPoint.id
+	);
+	// Une séance qui cite le point seul de sa notion (déjà compté), puis le point est archivé
+	const entry = await entryId(DATES.archived);
+	await sql(
+		`update class_journal_entries set lesson_content = coalesce(lesson_content, '') || $2 where id = $1`,
+		[
+			entry,
+			`\n\n[[point:${lonePoint.id}|${lonePoint.name}]]` +
+				`\n\n[[exercise:${archivedExercise}|Verifs2 exercice du point archivé]]` +
+				`\n\n[[exercise:${activeExercise}|Verifs2 exercice du point actif]]`
+		]
+	);
+	await sql(
+		`insert into journal_entry_points (entry_id, point_id, source) values ($1, $2, 'manual')`,
+		[entry, lonePoint.id]
+	);
+	await sql(`update curriculum_points set archived_at = now() where id = $1`, [lonePoint.id]);
+	archivedByUs.push(lonePoint.id);
+
+	// Cahier : la pastille reste, marquée « archivé » ; le bilan ne la compte pas
 	await open(page, cahierUrl(DATES.archived));
-	for (const title of ['Verifs2 exercice du point actif', 'Verifs2 exercice du point archivé']) {
-		await page
-			.getByRole('combobox', { name: /du système/ })
-			.first()
-			.click();
-		await page.getByRole('listbox').getByRole('option', { name: title }).click();
-		await page
-			.locator('div.flex.gap-2', { has: page.getByRole('combobox', { name: /du système/ }) })
-			.first()
-			.getByRole('button')
-			.click();
-		await expect(page.locator('li', { hasText: title })).toBeVisible();
-	}
+	const pastille = page
+		.locator('.ProseMirror')
+		.first()
+		.locator(`.curriculum-point[data-point-id="${lonePoint.id}"]`);
+	await expect(pastille).toHaveCount(1);
+	await expect(pastille).toContainText('archivé');
+	const bilan = page.locator('[data-slot="card"]', { hasText: 'Programme travaillé' });
+	await expect(bilan).toBeVisible();
+	await expect(bilan.locator('li', { hasText: lonePoint.name })).toHaveCount(0);
+	await page.screenshot({ path: `${SHOTS}/1583-cahier-archive.png`, fullPage: true });
+
+	// Avancement : « archivé », notion sans ratio (son seul point est archivé)
+	const advancement = await page.context().newPage();
+	await open(advancement, `/dashboard/teacher/avancement?class=${classId}`);
+	await advancement
+		.getByRole('button', { name: new RegExp(`^${escapeRegExp(lonePoint.branch)}`) })
+		.click();
+	const notionButton = advancement.getByRole('button', {
+		name: new RegExp(`^${escapeRegExp(lonePoint.notion)}`)
+	});
+	await expect(notionButton).toBeVisible();
+	await expect(notionButton).not.toContainText(/\d+\/\d+/);
+	await notionButton.click();
+	await expect(
+		advancement.locator('div.flex.items-center.gap-2', { hasText: lonePoint.name }).last()
+	).toContainText('archivé');
+	await advancement.screenshot({ path: `${SHOTS}/1583-avancement-archive.png`, fullPage: true });
+	await advancement.close();
+
+	// Enregistrer : le point archivé ne compte plus (ni par sa pastille, ni par son exercice) ;
+	// l'exercice du point actif l'apporte
+	await page.getByRole('button', { name: 'Enregistrer' }).click();
+	await page.waitForLoadState('networkidle');
 	await expect
 		.poll(async () => (await coveredRows(DATES.archived, equationPoint.id)).map((r) => r.source))
 		.toEqual(['auto']);
 	expect(await coveredRows(DATES.archived, lonePoint.id)).toHaveLength(0);
+	await expect(pastille).toContainText('archivé');
 });
 
 // ============================================================================
