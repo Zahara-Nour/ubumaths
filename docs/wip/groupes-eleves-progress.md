@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-11, après l'ADR 0054._
 
 - **État** : décisions toutes tranchées (Q1 à Q7, voie B) et consignées : ADR 0054, terme « Groupe » de CONTEXT.md. Rien de codé.
 - **Prochaine action** : validation de la phase 0 (§ 6) par David, puis worktree et PR 1.
-- **En attente de David** : validation de la phase 0 (§ 6), Q8 à Q10, question d'accès.
+- **En attente de David** : validation de la phase 0 (§ 6, corrigée : aucun groupe par défaut), Q8 à Q11, question d'accès.
 - **Pièges en cours** : nom de groupe jamais visible d'un élève ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct par ses routes ; ligne « Distribuer » de CONTEXT.md à réécrire avec l'ADR 0053 (`mon-travail`).
 - **Worktree / branche** : aucun.
 
@@ -20,7 +20,7 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 
 1. **Groupes de référence** rattachés à une classe (« Autonomes », « Besoin d'aide »), créés, renommés, modifiés à volonté. Plus tard, des groupes créés **automatiquement** d'après les résultats (séries, contrôles…) rempliront les mêmes groupes.
 2. **Une distribution se règle groupe par groupe** : déclinaison et guidage par groupe ; les élèves hors groupe = « le reste de la classe », réglages par défaut ; un élève peut être déplacé d'un groupe à l'autre **dans cette distribution seulement**. Une distribution, une page « Progression ».
-3. **La distribution recopie les groupes à sa création** : modifier un groupe de référence ne change pas les distributions passées.
+3. **La distribution recopie les groupes** : modifier un groupe de référence ne change pas les distributions passées. ⚠️ **Précisé par David (2026-12-11, après la phase 0)** : la recopie se **demande** ; par défaut, une distribution n'a **pas** de groupe.
 4. Un élève n'est que dans **un** groupe par distribution ; un élève arrivé ensuite tombe dans « le reste de la classe » ; **le nom d'un groupe n'est jamais visible par un élève** (ni écran, ni PDF, ni adresse, ni réponse d'API).
 5. Chantier à part, **avant la PR 2 de `mon-travail`**. Groupes automatiques : plus tard, sur ce socle.
 
@@ -86,10 +86,10 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 ### B. Distribuer une fiche (formulaire)
 
 - **Deux modes** : « À une classe » (une ou plusieurs cochées) ou « À des élèves choisis » ; jamais les deux.
-- **Une classe cochée** : réglages par défaut (version, déclinaison, guidage) pour « le reste de la classe », puis une ligne par groupe de la classe avec sa déclinaison et son guidage (par défaut : ceux du reste).
-- **Plusieurs classes cochées** : une distribution par classe, mêmes réglages ; les groupes de chaque classe recopiés avec les réglages par défaut ; le prof les ajuste ensuite distribution par distribution. Message : « 3 distributions créées (4eA, 4eB, 4eC) ».
+- **Une classe cochée** : un seul réglage (version, déclinaison, guidage) pour toute la classe, **aucun groupe par défaut**. Bouton « Différencier par groupes » : recopie les groupes de la classe ; chaque groupe a alors sa ligne (déclinaison, guidage ; par défaut ceux du reste de la classe), le prof les ajuste. _(Corrigé après la remarque de David, 2026-12-11.)_
+- **Plusieurs classes cochées** : une distribution par classe, mêmes réglages, sans groupe. Message : « 3 distributions créées (4eA, 4eB, 4eC) ». Pour différencier, le prof ouvre une distribution et recopie les groupes.
 - **Élèves choisis** : un seul réglage, pas de groupes.
-- **Publication dans un chapitre** : crée la distribution de la classe comme aujourd'hui, groupes recopiés, tous aux réglages par défaut.
+- **Publication dans un chapitre** : crée la distribution de la classe comme aujourd'hui, **sans groupe**.
 - **Modifier une distribution** : changer le réglage d'un groupe, déplacer un élève d'un groupe à l'autre (ou vers le reste). Si un élève concerné a déjà commencé : confirmation « 3 élèves ont commencé ; les exercices absents de leur nouvelle fiche disparaîtront pour eux ».
 - **Erreur** : déclinaison d'une autre fiche, groupe d'une autre distribution, élève hors de la classe → 400.
 
@@ -109,7 +109,8 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 
 - **Q8. Ancien élève** : il garde la fiche de son groupe au jour de son départ, même si le prof change ensuite le réglage de ce groupe. Proposition : oui (même règle qu'aujourd'hui pour la version).
 - **Q9. « Tous les groupes » à l'impression** : un PDF par groupe, le nom du groupe seulement dans le nom du fichier (jamais sur la feuille, que l'élève reçoit). Proposition : oui.
-- **Q10. Distribution créée avant les groupes** (ex. publiée dans un chapitre avant que tu fasses tes groupes) : un bouton « Reprendre les groupes actuels de la classe » dans la distribution, avec confirmation. Proposition : oui.
+- **Q10. Recopier plus tard** : dans une distribution déjà créée, le bouton « Différencier par groupes » recopie les groupes actuels de la classe ; s'il y a déjà des groupes dans la distribution, il les remplace (confirmation). « Ne plus différencier » retire les groupes (tous les élèves au réglage du reste, confirmation si des élèves ont commencé). Proposition : oui.
+- **Q11. Ajuster dans la distribution** : en plus de déplacer un élève et de régler chaque groupe, le prof peut-il **créer**, renommer ou supprimer un groupe dans la distribution seulement ? Proposition : oui (ajuster sans toucher aux groupes de la classe).
 - **Question d'accès** : qui pourra lire quoi qu'il ne pouvait pas lire avant ? Proposition : **personne**. Les groupes (noms, membres) sont lus par le prof et l'admin seulement ; un élève ne lit aucune ligne de groupe ; il lit les exercices de sa déclinaison, qu'il recevrait aussi par une distribution à part aujourd'hui.
 
 ### Découpage proposé

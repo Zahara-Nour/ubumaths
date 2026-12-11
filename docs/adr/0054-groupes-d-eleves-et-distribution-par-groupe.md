@@ -42,9 +42,13 @@ ou un élève par ligne.
 
 ### Réglage par groupe
 
-6. Une distribution à une classe **recopie les groupes** de la classe à sa création. Modifier un
-   groupe de référence ensuite ne change pas les distributions existantes.
-7. Elle se règle **groupe par groupe** : déclinaison et niveau de guidage. Les élèves sans groupe
+6. **Par défaut, une distribution n'a pas de groupe** : un seul réglage pour toute la classe. Les
+   groupes de la classe sont des **références** : le prof les **recopie** dans une distribution
+   quand il veut la différencier (au formulaire ou plus tard), puis les ajuste dans cette
+   distribution. Modifier un groupe de la classe ensuite ne change pas les distributions qui l'ont
+   recopié. (Précisé par David le 2026-12-11, le jour même : « par défaut, il n'y a pas de groupe
+   dans une distribution » ; la première rédaction recopiait les groupes à la création.)
+7. Une distribution qui a des groupes se règle **groupe par groupe** : déclinaison et niveau de guidage. Les élèves sans groupe
    forment **le reste de la classe**, avec les réglages par défaut de la distribution. Un élève
    arrivé dans la classe après la création tombe dans le reste de la classe.
 8. Un élève est dans **un seul** groupe par distribution. Le prof peut le **déplacer** d'un groupe à
@@ -84,5 +88,7 @@ ou un élève par ligne.
   et de liens que de groupes ; c'est ce que David veut quitter.
 - **Groupes de référence vivants dans les distributions** (un groupe modifié change les
   distributions passées) : David veut que la distribution recopie (point 6).
+- **Groupes recopiés d'office dans toute distribution** : David ne veut pas de groupes partout ;
+  la recopie se demande (point 6).
 - **Un élève dans plusieurs groupes d'une classe** : il faudrait une règle pour choisir son groupe
   dans chaque distribution.
