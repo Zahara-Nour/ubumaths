@@ -6,16 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après le relevé (aucune PR encore)._
+_Mis à jour le 2026-12-11, lot 0a en PR._
 
-- **État** : relevé fait, existant vérifié, points sans modèle classés (§ 1 à 3). **Aucune** ligne de code ni de
-  migration.
-- **En attente de David** : les 26 questions du § 4 (recommandations données). Rien ne s'écrit avant ses réponses.
-- **Prochaine action** : après les réponses, lot 0 = une migration de tags (modèles existants rattachés) + les
-  retouches tranchées, puis les lots de modèles neufs (§ 5).
-- **Pièges en cours** : un modèle rattaché à T_COMP l'est pour TOUTES ses variations (bornes T_COMP, ex. raison
-  positive, pas de cos/sin) ; un seul point TCOMP par modèle ; point sur le nœud du modèle ou sur sa notion.
-- **Worktree / branche** : aucun pour l'instant (journal commité sur `main`).
+- **État** : relevé, vérification, questions tranchées (§ 4, toutes les recommandations validées par David le
+  2026-12-11, F2 / F6 / P5 compris). Lot 0a (73 rattachements de modèles publiés, 44 points) : migration générée,
+  test d'intégration vert, PR en cours.
+- **Prochaine action** : après le merge de 0a, `db:migrate` (vérifier `migration list --linked` avant), relire en prod ;
+  puis lot 0b (à la main : déplacements de points S4 / I1, retags 81ff485d → 213 et 7a0b795c → 355, a6b6db45, dd0ee69a)
+  et lot 0c (contenu : variations corrigées, scission de 50feeefd), puis les modèles neufs (§ 5).
+- **En attente de David** : rien.
+- **Pièges en cours** : une variation ne se retire pas d'un modèle publié (refus du générateur) : on la corrige en place.
+- **Worktree / branche** : `../ubumaths-wt-questions-tcomp`, `feat/questions-tcomp-lot0a`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -109,9 +110,31 @@ Recommandation entre crochets. Le détail et les exemples sont dans le rapport d
 - P5 Bayes en T_COMP : 69a05f98 suffit, ou modèle « test médical » (sensibilité, spécificité). [à trancher]
 - P6 Déciles : série brute et lecture graphique (classes) dans un même modèle. [oui, une variation chacune]
 
+### Décisions (David, 2026-12-11)
+
+« je valide » : toutes les recommandations ci-dessus. Puis « je te suis » sur les trois restantes :
+
+- **F2** : les variations 2ˣ = 49 / 8ˣ = 16 de d3301f2d et 14036c68 sont corrigées en place avec une exponentielle
+  (e^{2x} = 49) ; les deux modèles restent au niveau.
+- **F6** : 928de202 n'est pas rattaché (222 a trois modèles plus sûrs).
+- **P5** : 69a05f98 rattaché à 302 (lot 0a) ; lire a9c71276 « Test de dépistage » (T_SPE) : rattaché s'il tient, sinon
+  modèle neuf « test médical » (sensibilité et spécificité définies dans l'énoncé).
+- **Question d'accès du lot 0a** approuvée : les classes de Tle compl. voient les modèles rattachés ; personne ne perd rien.
+
 ## 5. Suite prévue (après les réponses)
 
 1. **Lot 0** : migration de tags (≈ 43 points couverts sans écrire de modèle) + retouches de variations tranchées
    (§ 7 de la démarche : instantané d'abord) + déplacements de points (S4, I1) s'ils sont acceptés.
 2. **Lots de modèles neufs**, un thème par lot, 3 à 10 modèles : suites et limites ; ln et dérivées ;
    intégration ; lois discrètes ; lois à densité ; statistique à deux variables ; démonstrations ; algorithmes.
+
+## 6. Lot 0a : rattachements tels quels (2026-12-11)
+
+`scripts/questions/tcomp-0a-rattachements/` : 73 modèles publiés exportés de la prod, champ `rangement`
+(`niveauxAjoutes: T_COMP` sauf a80a780f, déjà au niveau ; un `pointsAjoutes` TCOMP chacun). Migration générée
+`20261211095355_questions_tcomp_0a_rattachements_rangement_tags.sql` et sa fixture : aucun refus ; test
+`migrations-rangement-tags` vert (409). Points couverts en plus : 203, 216, 222, 226, 227, 241, 244, 246, 248, 256,
+257, 258, 260, 261, 262, 263, 274, 275, 282, 283, 284, 286, 289, 292, 296, 303, 317, 318, 319, 320, 324, 325, 330,
+333, 339, 341, 348, 349, 352, 356, 358, 377, 379 (+ 302 au niveau, bonus 249 et 251).
+Réserves retenues (dans la borne) : eeb72d3a (261), 04e65a91 (296), 43f277b2 (203, exemple qui oscille, S1).
+Écarté : dc5ae580, 303aeac2 (réserves), 928de202 (F6), 85a3aec6 (F7).

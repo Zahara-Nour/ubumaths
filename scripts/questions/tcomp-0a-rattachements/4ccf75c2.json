@@ -1,0 +1,184 @@
+{
+	"id": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
+	"title": "Espérance d'une loi de Bernoulli",
+	"description": "E(X) = p pour une loi de Bernoulli : formule, paramètre donné, en contexte, d'après le tableau de la loi",
+	"grades": ["1_TECHNO"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La variable aléatoire $X$ suit la loi de Bernoulli de paramètre $p$.\n\nSon espérance est…\n\n```choix\n- $E(X)=p$\n- $E(X)=1-p$\n- $E(X)=\\dfrac{1}{2}$\n- $E(X)=1$\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ suit la loi de Bernoulli de paramètre $p$, alors $E(X)=0\\times(1-p)+1\\times p=p$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{E(X)=p}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/100}}"
+				}
+			],
+			"statement": "La variable aléatoire $X$ suit la loi de Bernoulli de paramètre $p={{eval:a/100;d}}$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..95"
+				}
+			],
+			"conditions": ["a != 50"],
+			"correction": {
+				"steps": [
+					"Si $X$ suit la loi de Bernoulli de paramètre $p$, alors $E(X)=0\\times(1-p)+1\\times p=p$.",
+					"$E(X)=\\textcolor{{{color:primary.0}}}{{{eval:a/100;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/100}}"
+				}
+			],
+			"statement": "Dans une production, ${{t}}\\,\\%$ des pièces sont défectueuses. On prélève une pièce au hasard ; $X$ vaut $1$ si la pièce est défectueuse, $0$ sinon.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..15"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi de Bernoulli de paramètre $p={{eval:t/100;d}}$ (probabilité que la pièce soit défectueuse).",
+					"Si $X$ suit la loi de Bernoulli de paramètre $p$, alors $E(X)=0\\times(1-p)+1\\times p=p$.",
+					"$E(X)=\\textcolor{{{color:primary.0}}}{{{eval:t/100;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100-q)/100}}"
+				}
+			],
+			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée ci-dessous.\n\n| $x_k$ | $0$ | $1$ |\n|---|---|---|\n| $P(X=x_k)$ | ${{eval:q/100;d}}$ | ${{eval:(100-q)/100;d}}$ |\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "5..95"
+				}
+			],
+			"conditions": ["q != 50"],
+			"correction": {
+				"steps": [
+					"$E(X)=0\\times{{eval:q/100;d}}+1\\times{{eval:(100-q)/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(100-q)/100;d}}}$.",
+					"C'est le paramètre $p=P(X=1)$ de cette loi de Bernoulli."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "E(X) = p",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 1 − p",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,42"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "42"
+			},
+			"description": "Paramètre donné",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,58"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "42"
+			},
+			"description": "Erreur : 1 − p",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,06"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "6"
+			},
+			"description": "Contexte",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "6"
+			},
+			"description": "Erreur : pourcentage brut",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0,8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"q": "20"
+			},
+			"description": "Tableau",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0,2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"q": "20"
+			},
+			"description": "Erreur : P(X = 0)",
+			"variationIndex": 3
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-358"]
+	}
+}
