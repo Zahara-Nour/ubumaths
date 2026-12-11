@@ -439,3 +439,9 @@ réponse). Essai en base locale (copie hors du dossier du lot) : 5 brouillons cr
 voir chaque dessin ; aperçu admin vu à l'écran (`pnpm voir --chrome`) : R2 (choix des trois courbes, droites
 réciproques, courbe à tracer), R3 (eˣ = k, carré et cube), R4 (tableau de variation, choix ∅), R5 (Python à écrire,
 sortie du balayage) : 0 erreur de console.
+
+PR des fichiers mergée (#3879). Brouillons créés en prod par David le 2026-12-11 : b52763c5 (R1), 0e517a6b (R2),
+04f3fc54 (R3), 7defafb9 (R4), 575ce0cf (R5), relus en base (draft, T_COMP, sans nœud ni point). Migration générée
+`20261211223749_questions_tcomp_4_fonctions_rangement_tags.sql` et sa fixture : aucun refus ;
+`migrations-rangement-tags` vert (434), **rouge sans la migration** (4 tests du lot). Question d'accès : celle de la
+phase 0 (aucun accès gagné ni perdu).
