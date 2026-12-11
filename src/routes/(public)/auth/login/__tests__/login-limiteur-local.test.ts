@@ -22,7 +22,8 @@ vi.mock('#lib/server/rateLimiter.ts', () => ({
 		allowed: false,
 		message: 'Trop de tentatives.'
 	})),
-	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true }))
+	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true })),
+	clearLoginRateLimitByEmail: vi.fn(async () => undefined)
 }));
 
 const { actions } = await import('../+page.server');

@@ -39,6 +39,7 @@ import {
 	checkLoginRateLimitByIP,
 	LOGIN_IP_LIMIT,
 	checkLoginRateLimitByEmail,
+	clearLoginRateLimitByEmail,
 	checkSignupRateLimitByIP,
 	checkSignupRateLimitByEmail,
 	checkOAuthRateLimitByIP,
@@ -135,6 +136,26 @@ function createMockSupabase() {
 	};
 
 	const mockSupabase = {
+		// Seul usage : `from('rate_limits').delete().eq('key', k).select('key')`
+		// (remise à zéro du compteur par adresse après une connexion réussie).
+		from: (table: string) => {
+			if (table !== 'rate_limits') throw new Error(`Unexpected table: ${table}`);
+			return {
+				delete: () => ({
+					eq: (column: string, value: string) => ({
+						select: () => {
+							if (rpcFailure === 'throw') return Promise.reject(new Error('panne simulée'));
+							if (rpcFailure === 'error') {
+								return Promise.resolve({ data: null, error: { message: 'panne simulée' } });
+							}
+							if (column !== 'key') throw new Error(`Unexpected column: ${column}`);
+							const existed = rateLimits.delete(value);
+							return Promise.resolve({ data: existed ? [{ key: value }] : [], error: null });
+						}
+					})
+				})
+			};
+		},
 		rpc: (fn: string, args: Args) => {
 			if (fn !== 'check_and_increment_rate_limit') {
 				throw new Error(`Unexpected RPC: ${fn}`);
@@ -327,6 +348,58 @@ describe('Rate Limiter (Database-backed)', () => {
 			// IP should still work (different rate limit key)
 			const ipResult = await checkLoginRateLimitByIP('192.168.1.999');
 			expect(ipResult.allowed).toBe(true);
+		});
+	});
+
+	describe('Connexion réussie : le compteur par adresse repart de zéro', () => {
+		// 2026-12-11 : des élèves qui se connectaient sans se tromper étaient bloqués au 4e
+		// essai en 15 min. Seuls les échecs consécutifs doivent compter.
+		it('un élève qui se connecte souvent sans se tromper n’est jamais bloqué', async () => {
+			const email = 'eleve.assidu@exemple.fr';
+			for (let i = 0; i < 10; i++) {
+				const result = await checkLoginRateLimitByEmail(email);
+				expect(result.allowed).toBe(true);
+				await clearLoginRateLimitByEmail(email);
+			}
+		});
+
+		it('remet à zéro le compteur de l’adresse normalisée', async () => {
+			const email = 'eleve.distrait@exemple.fr';
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail(email);
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(false);
+
+			await clearLoginRateLimitByEmail('  Eleve.Distrait@Exemple.fr ');
+
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(true);
+		});
+
+		it('trois échecs de suite bloquent toujours', async () => {
+			const email = 'cible@exemple.fr';
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail(email);
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(false);
+		});
+
+		it('ne touche ni le compteur par IP ni celui d’une autre adresse', async () => {
+			const ip = '192.168.1.105';
+			await checkLoginRateLimitByIP(ip);
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail('autre@exemple.fr');
+
+			await clearLoginRateLimitByEmail('eleve@exemple.fr');
+
+			expect(rateLimits.get(`ratelimit:login:ip:${ip}`)?.count).toBe(1);
+			expect(rateLimits.get('ratelimit:login:email:autre@exemple.fr')?.count).toBe(3);
+		});
+
+		it.each(['error', 'throw'] as const)(
+			'base en panne (%s) : ne lève pas, la connexion déjà réussie n’échoue pas',
+			async (mode) => {
+				rpcFailure = mode;
+				await expect(clearLoginRateLimitByEmail('eleve@exemple.fr')).resolves.toBeUndefined();
+			}
+		);
+
+		it('adresse vide : ne fait rien', async () => {
+			await expect(clearLoginRateLimitByEmail('')).resolves.toBeUndefined();
 		});
 	});
 
