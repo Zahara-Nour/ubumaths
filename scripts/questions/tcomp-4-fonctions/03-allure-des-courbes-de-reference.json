@@ -1,0 +1,456 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "TCOMP-232"
+	},
+	"title": "Problème : utiliser l'allure des courbes de référence",
+	"description": "Courbe de référence dessinée : nombre de solutions de eˣ = k, ln x = k, x² = k, x³ = k ; ranger x, x², x³ sur ]0 ; 1[ ; aire d'un carré x² < k² ; 1/x < k",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici l'allure de la courbe de la fonction exponentielle.\n\n```courbe\nx: -4 ; 3\ny: -7 ; 8\ngrille: 1 ; 1\nf(x) = exp(x)   bleu\ntaille: petite\ndescription: Courbe de la fonction exponentielle, au-dessus de l'axe des abscisses, croissante.\n```\n\nCombien de solutions l'équation $e^{x}={{k}}$ a-t-elle dans $\\mathbb{R}$ ?\n\n$?$ solution(s)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..7;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|0|1}}",
+							"message": "Sur sa courbe, $x\\mapsto e^{x}$ est strictement croissante et ne prend que des valeurs strictement positives : chaque valeur positive est atteinte une seule fois, une valeur négative jamais.",
+							"label": "Signe de k mal lu"
+						},
+						{
+							"answer": "2",
+							"message": "Sur sa courbe, $x\\mapsto e^{x}$ est strictement croissante et ne prend que des valeurs strictement positives : chaque valeur positive est atteinte une seule fois, une valeur négative jamais.",
+							"label": "Deux solutions"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe de $\\exp$ est au-dessus de l'axe des abscisses et monte de gauche à droite : $e^{x}$ prend chaque valeur strictement positive une seule fois, et aucune valeur négative ou nulle.",
+					"{{if:k>0|${{k}}>0$ : la droite $y={{k}}$ coupe la courbe une fois, il y a $\\textcolor{{{color:primary.0}}}{1}$ solution.|${{k}}<0$ : la droite $y={{k}}$ ne coupe pas la courbe, il y a $\\textcolor{{{color:primary.0}}}{0}$ solution.}}"
+				]
+			},
+			"hint": "Trace en pensée la droite horizontale $y={{k}}$ : combien de fois coupe-t-elle la courbe ?"
+		},
+		{
+			"statement": "Voici l'allure de la courbe de la fonction logarithme népérien.\n\n```courbe\nx: -1 ; 8\ny: -4 ; 3\ngrille: 1 ; 1\nf(x) = ln(x) sur ]0 ; 8]   bleu\ntaille: petite\ndescription: Courbe de la fonction ln, définie pour x > 0, croissante, qui descend vers −∞ près de 0.\n```\n\nCombien de solutions l'équation $\\ln x={{k}}$ a-t-elle dans $\\left]0\\,;+\\infty\\right[$ ?\n\n$?$ solution(s)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "La courbe de $\\ln$ monte sans cesse et prend toutes les valeurs réelles, négatives comprises : toute droite horizontale la coupe exactement une fois.",
+							"label": "Pas de solution"
+						},
+						{
+							"answer": "2",
+							"message": "La courbe de $\\ln$ monte sans cesse et prend toutes les valeurs réelles, négatives comprises : toute droite horizontale la coupe exactement une fois.",
+							"label": "Deux solutions"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction $\\ln$ est strictement croissante sur $\\left]0\\,;+\\infty\\right[$ et prend toutes les valeurs réelles (elle tend vers $-\\infty$ en $0$ et vers $+\\infty$ en $+\\infty$).",
+					"La droite $y={{k}}$ coupe la courbe une seule fois : $\\textcolor{{{color:primary.0}}}{1}$ solution, $x=e^{ {{k}} }$."
+				]
+			},
+			"hint": "La courbe de $\\ln$ descend-elle sous l'axe des abscisses ? Combien de fois croise-t-elle une droite horizontale ?"
+		},
+		{
+			"statement": "Voici l'allure des courbes des fonctions carré (en bleu) et cube (en rouge).\n\n```courbe\nx: -3 ; 3\ny: -10 ; 10\ngrille: 1 ; 2\nf(x) = x^2   bleu\ng(x) = x^3   rouge\ntaille: petite\ndescription: Parabole y = x² en bleu, symétrique par rapport à l'axe des ordonnées, et courbe y = x³ en rouge, croissante, qui passe par l'origine.\n```\n\nDans $\\mathbb{R}$, l'équation $x^2={{k}}$ a $?$ solution(s) et l'équation $x^3={{k}}$ a $?$ solution(s).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|2|0}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Sur $\\mathbb{R}$, la parabole est symétrique par rapport à l'axe des ordonnées : une valeur strictement positive est atteinte deux fois, une valeur négative jamais.",
+							"label": "Carré : une solution"
+						},
+						{
+							"answer": "{{if:k>0|0|2}}",
+							"message": "Sur $\\mathbb{R}$, la parabole est symétrique par rapport à l'axe des ordonnées : une valeur strictement positive est atteinte deux fois, une valeur négative jamais.",
+							"label": "Carré : signe de k mal lu"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|2|0}}",
+							"message": "La fonction cube est strictement croissante sur $\\mathbb{R}$ et prend toutes les valeurs réelles, négatives comprises : une seule solution.",
+							"label": "Cube comme carré"
+						},
+						{
+							"answer": "{{if:k>0|0|2}}",
+							"message": "La fonction cube est strictement croissante sur $\\mathbb{R}$ et prend toutes les valeurs réelles, négatives comprises : une seule solution.",
+							"label": "Cube : signe mal lu"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:k>0|${{k}}>0$ : la droite $y={{k}}$ coupe la parabole deux fois, $x^2={{k}}$ a $\\textcolor{{{color:primary.0}}}{2}$ solutions.|${{k}}<0$ : la parabole est au-dessus de l'axe des abscisses, $x^2={{k}}$ a $\\textcolor{{{color:primary.0}}}{0}$ solution.}}",
+					"La courbe de la fonction cube monte sans cesse et prend toutes les valeurs : $x^3={{k}}$ a $\\textcolor{{{color:primary.0}}}{1}$ solution."
+				]
+			},
+			"hint": "Pour chaque courbe, combien de fois la droite horizontale $y={{k}}$ la coupe-t-elle ?"
+		},
+		{
+			"statement": "Voici l'allure des courbes des fonctions $x\\mapsto x$, $x\\mapsto x^2$ et $x\\mapsto x^3$ sur $\\left[0\\,;1{,}5\\right]$ : $y=x$ en gris, $y=x^2$ en bleu, $y=x^3$ en rouge.\n\n```courbe\nx: 0 ; 1,5\ny: 0 ; 2\ngrille: 0,5 ; 0,5\nf(x) = x   gris\ng(x) = x^2   bleu\nh(x) = x^3   rouge\ntaille: moyenne\ndescription: Les courbes y = x (grise), y = x² (bleue) et y = x³ (rouge) sur [0 ; 1,5] ; elles se croisent en (1 ; 1).\n```\n\nPour $x$ dans $\\left]0\\,;1\\right[$, comment sont rangés $x$, $x^2$ et $x^3$ ?\n\n```choix\n- $x^3<x^2<x$\n- $x<x^2<x^3$\n- $x^2<x^3<x$\n- $x^2<x<x^3$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left]0\\,;1\\right[$, la courbe rouge ($y=x^3$) est sous la bleue ($y=x^2$), elle-même sous la grise ($y=x$). Par exemple pour $x=0{,}5$ : $0{,}125<0{,}25<0{,}5$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{x^3<x^2<x}$ ; l'ordre s'inverse après $1$."
+				]
+			},
+			"hint": "Sur $\\left]0\\,;1\\right[$, laquelle des trois courbes est la plus basse ?"
+		},
+		{
+			"statement": "Un carré a pour côté $x$ cm, avec $x\\geqslant 0$ ; son aire vaut $x^2~\\unit{cm^2}$. Voici l'allure de la courbe de $x\\mapsto x^2$ sur $\\left[0\\,;+\\infty\\right[$.\n\n```courbe\nx: 0 ; 12\ny: 0 ; 150\ngrille: 1 ; 10\nf(x) = x^2   bleu\ntaille: petite\naxes: x = Côté (cm) ; y = Aire (cm²)\ndescription: Courbe de la fonction carré sur [0 ; 12], croissante.\n```\n\nPour quelles valeurs de $x$ l'aire est-elle strictement inférieure à ${{eval:k^2}}~\\unit{cm^2}$ ? Donne un intervalle.\n\n$x\\in ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..11"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{k}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-{{k}};{{k}}[",
+							"message": "Ici $x$ est une longueur : $x\\geqslant 0$, les nombres négatifs ne conviennent pas.",
+							"label": "Valeurs négatives gardées"
+						},
+						{
+							"answer": "[0;{{k}}]",
+							"message": "L'inégalité est stricte : pour $x={{k}}$, l'aire vaut exactement ${{eval:k^2}}$, ce n'est pas moins.",
+							"label": "Borne k incluse"
+						},
+						{
+							"answer": "[0;{{eval:k^2}}[",
+							"message": "Tu as donné les valeurs de l'aire : on cherche la longueur $x$ du côté, avec $x^2<{{eval:k^2}}$.",
+							"label": "Intervalle de l'aire"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[0\\,;+\\infty\\right[$, la fonction carré est strictement croissante et ${{k}}^2={{eval:k^2}}$.",
+					"Donc $x^2<{{eval:k^2}}$ pour $0\\leqslant x<{{k}}$ : $x\\in\\textcolor{{{color:primary.0}}}{\\left[0\\,;{{k}}\\right[}$."
+				]
+			},
+			"hint": "Pour quelle longueur l'aire vaut-elle exactement ${{eval:k^2}}$ ? La courbe monte-t-elle ou descend-elle ?"
+		},
+		{
+			"statement": "Voici l'allure de la courbe de la fonction inverse sur $\\left]0\\,;+\\infty\\right[$.\n\n```courbe\nx: 0 ; 4\ny: 0 ; 6\ngrille: 0,5 ; 1\nf(x) = 1/x sur ]0 ; 4]   bleu\ntaille: petite\ndescription: Courbe de la fonction inverse pour x > 0, décroissante, qui monte vers +∞ près de 0.\n```\n\nRésous dans $\\left]0\\,;+\\infty\\right[$ l'inéquation $\\dfrac{1}{x}<{{k}}$. Donne un intervalle.\n\n$x\\in ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "]\\frac{1}{{{k}}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]0;\\frac{1}{{{k}}}[",
+							"message": "La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : $\\dfrac{1}{x}$ est petit quand $x$ est grand.",
+							"label": "Sens de variation inversé"
+						},
+						{
+							"answer": "]{{k}};+\\infty[",
+							"message": "$\\dfrac{1}{x}={{k}}$ pour $x=\\dfrac{1}{ {{k}} }$, pas pour $x={{k}}$.",
+							"label": "Borne k au lieu de 1/k"
+						},
+						{
+							"answer": "[\\frac{1}{{{k}}};+\\infty[",
+							"message": "L'inégalité est stricte : pour $x=\\dfrac{1}{ {{k}} }$, $\\dfrac{1}{x}$ vaut exactement ${{k}}$.",
+							"label": "Borne 1/k incluse"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{x}={{k}}$ pour $x=\\dfrac{1}{ {{k}} }$, et la fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$.",
+					"Donc $\\dfrac{1}{x}<{{k}}$ pour $x>\\dfrac{1}{ {{k}} }$ : $x\\in\\textcolor{{{color:primary.0}}}{\\left]\\dfrac{1}{ {{k}} }\\,;+\\infty\\right[}$."
+				]
+			},
+			"hint": "Pour quel $x$ a-t-on $\\dfrac{1}{x}={{k}}$ ? La courbe monte-t-elle ou descend-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "e^x = 3 : 1 solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "e^x = −3 : 0 solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : e^x = −3, une solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur sa courbe, $x\\mapsto e^{x}$ est strictement croissante et ne prend que des valeurs strictement positives : chaque valeur positive est atteinte une seule fois, une valeur négative jamais."
+			}
+		},
+		{
+			"description": "Erreur : deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur sa courbe, $x\\mapsto e^{x}$ est strictement croissante et ne prend que des valeurs strictement positives : chaque valeur positive est atteinte une seule fois, une valeur négative jamais."
+			}
+		},
+		{
+			"description": "ln x = −2 : 1 solution",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pas de solution",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de $\\ln$ monte sans cesse et prend toutes les valeurs réelles, négatives comprises : toute droite horizontale la coupe exactement une fois."
+			}
+		},
+		{
+			"description": "k = 4 : 2 et 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = −4 : 0 et 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : carré, une solution",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur $\\mathbb{R}$, la parabole est symétrique par rapport à l'axe des ordonnées : une valeur strictement positive est atteinte deux fois, une valeur négative jamais."
+			}
+		},
+		{
+			"description": "Erreur : cube comme carré",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction cube est strictement croissante sur $\\mathbb{R}$ et prend toutes les valeurs réelles, négatives comprises : une seule solution."
+			}
+		},
+		{
+			"description": "Choix : x³ < x² < x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : ordre inversé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Aire < 25 : [0 ; 5[",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[0;5["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : négatifs",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-5;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici $x$ est une longueur : $x\\geqslant 0$, les nombres négatifs ne conviennent pas."
+			}
+		},
+		{
+			"description": "Erreur : 5 inclus",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[0;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : pour $x = 5$, l'aire vaut exactement $25$, ce n'est pas moins."
+			}
+		},
+		{
+			"description": "Erreur : intervalle de l'aire",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[0;25["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les valeurs de l'aire : on cherche la longueur $x$ du côté, avec $x^2 < 25$."
+			}
+		},
+		{
+			"description": "1/x < 4",
+			"variationIndex": 5,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]\\frac{1}{4};+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens",
+			"variationIndex": 5,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]0;\\frac{1}{4}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : $\\dfrac{1}{x}$ est petit quand $x$ est grand."
+			}
+		},
+		{
+			"description": "Erreur : borne 4",
+			"variationIndex": 5,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{x}=4$ pour $x = \\dfrac{1}{4}$, pas pour $x = 4$."
+			}
+		},
+		{
+			"description": "Erreur : 1/4 inclus",
+			"variationIndex": 5,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["[\\frac{1}{4};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : pour $x = \\dfrac{1}{4}$, $\\dfrac{1}{x}$ vaut exactement $4$."
+			}
+		}
+	]
+}

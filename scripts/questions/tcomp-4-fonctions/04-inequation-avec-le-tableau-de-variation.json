@@ -1,0 +1,493 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "TCOMP-234"
+	},
+	"title": "Résoudre f(x) ⩽ k avec le tableau de variation",
+	"description": "Tableau de variation donné, f(α) = f(β) = k : f(x) ⩽ k, f(x) ⩾ k, f(x) < k (intervalles) ; k au-dessus du maximum (choix : ∅) ; four, fonction croissante (intervalle)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true,
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variation d'une fonction $f$ continue sur $\\left[0\\,;{{eval:p+d}}\\right]$.\n\n```variation\nvariable: x\ndomain: 0, {{p}}, {{eval:p+d}}\n\nvariation: f(x)\n  0: -{{m}}, bottom\n  {{p}}: {{M}}, top\n  {{eval:p+d}}: -{{r}}, bottom\n```\n\nOn sait de plus que $f({{eval:p-2}})={{k}}$ et $f({{eval:p+2}})={{k}}$.\n\nRésous l'inéquation $f(x)\\leqslant {{k}}$ sur $\\left[0\\,;{{eval:p+d}}\\right]$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "0..3"
+				},
+				{
+					"name": "M",
+					"expression": "4..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:p-2}}]\\cup[{{eval:p+2}};{{eval:p+d}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:p-2}};{{eval:p+2}}]",
+							"message": "Tu as donné les $x$ où $f(x)\\geqslant {{k}}$ : la courbe passe sous la hauteur ${{k}}$ près des bornes, de part et d'autre du maximum.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "[0;{{eval:p-2}}]",
+							"message": "Il manque un morceau : après le maximum, $f$ redescend et repasse sous ${{k}}$ à partir de $x={{eval:p+2}}$.",
+							"label": "Morceau oublié"
+						},
+						{
+							"answer": "[0;{{eval:p-2}}[\\cup]{{eval:p+2}};{{eval:p+d}}]",
+							"message": "L'inégalité est large : $f({{eval:p-2}})={{k}}$ et $f({{eval:p+2}})={{k}}$, ces deux nombres sont solutions.",
+							"label": "Crochets ouverts"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[0\\,;{{p}}\\right]$, $f$ croît de $-{{m}}$ à ${{M}}$ et $f({{eval:p-2}})={{k}}$ : $f(x)\\leqslant {{k}}$ pour $0\\leqslant x\\leqslant {{eval:p-2}}$.",
+					"Sur $\\left[{{p}}\\,;{{eval:p+d}}\\right]$, $f$ décroît de ${{M}}$ à $-{{r}}$ et $f({{eval:p+2}})={{k}}$ : $f(x)\\leqslant {{k}}$ pour ${{eval:p+2}}\\leqslant x\\leqslant {{eval:p+d}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left[0\\,;{{eval:p-2}}\\right]\\cup\\left[{{eval:p+2}}\\,;{{eval:p+d}}\\right]}$."
+				]
+			},
+			"hint": "Sur chaque intervalle où $f$ est monotone, repère où $f$ vaut ${{k}}$ et de quel côté elle est plus petite."
+		},
+		{
+			"statement": "Voici le tableau de variation d'une fonction $f$ continue sur $\\left[0\\,;{{eval:p+d}}\\right]$.\n\n```variation\nvariable: x\ndomain: 0, {{p}}, {{eval:p+d}}\n\nvariation: f(x)\n  0: -{{m}}, bottom\n  {{p}}: {{M}}, top\n  {{eval:p+d}}: -{{r}}, bottom\n```\n\nOn sait de plus que $f({{eval:p-2}})={{k}}$ et $f({{eval:p+2}})={{k}}$.\n\nRésous l'inéquation $f(x)\\geqslant {{k}}$ sur $\\left[0\\,;{{eval:p+d}}\\right]$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "0..3"
+				},
+				{
+					"name": "M",
+					"expression": "4..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:p-2}};{{eval:p+2}}]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{eval:p-2}}]\\cup[{{eval:p+2}};{{eval:p+d}}]",
+							"message": "Tu as donné les $x$ où $f(x)\\leqslant {{k}}$ : $f$ dépasse ${{k}}$ autour de son maximum, entre ${{eval:p-2}}$ et ${{eval:p+2}}$.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "]{{eval:p-2}};{{eval:p+2}}[",
+							"message": "L'inégalité est large : $f({{eval:p-2}})={{k}}$, donc ${{eval:p-2}}$ est solution, et de même ${{eval:p+2}}$.",
+							"label": "Crochets ouverts"
+						},
+						{
+							"answer": "[{{eval:p-2}};{{p}}]",
+							"message": "Il manque un morceau : après le maximum en $x={{p}}$, $f$ reste au-dessus de ${{k}}$ jusqu'à $x={{eval:p+2}}$.",
+							"label": "Morceau oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[0\\,;{{p}}\\right]$, $f$ croît et $f({{eval:p-2}})={{k}}$ : $f(x)\\geqslant {{k}}$ pour ${{eval:p-2}}\\leqslant x\\leqslant {{p}}$.",
+					"Sur $\\left[{{p}}\\,;{{eval:p+d}}\\right]$, $f$ décroît et $f({{eval:p+2}})={{k}}$ : $f(x)\\geqslant {{k}}$ pour ${{p}}\\leqslant x\\leqslant {{eval:p+2}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left[{{eval:p-2}}\\,;{{eval:p+2}}\\right]}$."
+				]
+			},
+			"hint": "Autour du maximum, $f$ est au-dessus de ${{k}}$ : entre quelles valeurs de $x$ ?"
+		},
+		{
+			"statement": "Voici le tableau de variation d'une fonction $f$ continue sur $\\left[0\\,;{{eval:p+d}}\\right]$.\n\n```variation\nvariable: x\ndomain: 0, {{p}}, {{eval:p+d}}\n\nvariation: f(x)\n  0: -{{m}}, bottom\n  {{p}}: {{M}}, top\n  {{eval:p+d}}: -{{r}}, bottom\n```\n\nOn sait de plus que $f({{eval:p-2}})={{k}}$ et $f({{eval:p+2}})={{k}}$.\n\nRésous l'inéquation $f(x)<{{k}}$ sur $\\left[0\\,;{{eval:p+d}}\\right]$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "0..3"
+				},
+				{
+					"name": "M",
+					"expression": "4..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:p-2}}[\\cup]{{eval:p+2}};{{eval:p+d}}]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{eval:p-2}}]\\cup[{{eval:p+2}};{{eval:p+d}}]",
+							"message": "L'inégalité est stricte : $f({{eval:p-2}})={{k}}$ n'est pas strictement inférieur à ${{k}}$, donc ${{eval:p-2}}$ et ${{eval:p+2}}$ sont exclus.",
+							"label": "Crochets fermés"
+						},
+						{
+							"answer": "]{{eval:p-2}};{{eval:p+2}}[",
+							"message": "Tu as donné les $x$ où $f(x)>{{k}}$ : la courbe est sous la hauteur ${{k}}$ près des bornes, pas autour du maximum.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "[0;{{eval:p-2}}[",
+							"message": "Il manque un morceau : après le maximum, $f$ redescend et repasse sous ${{k}}$ à partir de $x={{eval:p+2}}$.",
+							"label": "Morceau oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)<{{k}}$ pour $0\\leqslant x<{{eval:p-2}}$ (partie croissante) et pour ${{eval:p+2}}<x\\leqslant {{eval:p+d}}$ (partie décroissante) ; en ${{eval:p-2}}$ et ${{eval:p+2}}$, $f$ vaut exactement ${{k}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left[0\\,;{{eval:p-2}}\\right[\\cup\\left]{{eval:p+2}}\\,;{{eval:p+d}}\\right]}$."
+				]
+			},
+			"hint": "Les nombres où $f$ vaut exactement ${{k}}$ sont-ils solutions d'une inégalité stricte ?"
+		},
+		{
+			"statement": "Voici le tableau de variation d'une fonction $f$ continue sur $\\left[0\\,;{{eval:p+d}}\\right]$.\n\n```variation\nvariable: x\ndomain: 0, {{p}}, {{eval:p+d}}\n\nvariation: f(x)\n  0: -{{m}}, bottom\n  {{p}}: {{M}}, top\n  {{eval:p+d}}: -{{r}}, bottom\n```\n\nQuel est l'ensemble des solutions de l'inéquation $f(x)\\geqslant {{eval:M+c}}$ sur $\\left[0\\,;{{eval:p+d}}\\right]$ ?\n\n```choix\n- L'ensemble vide : l'inéquation n'a aucune solution.\n- $\\left[0\\,;{{eval:p+d}}\\right]$, l'intervalle entier.\n- $\\left\\{ {{p}}\\right\\}$, là où $f$ atteint son maximum.\n- $\\left[{{p}}\\,;{{eval:p+d}}\\right]$, où $f$ décroît.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "0..3"
+				},
+				{
+					"name": "M",
+					"expression": "4..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum de $f$ sur $\\left[0\\,;{{eval:p+d}}\\right]$ est ${{M}}$, atteint en $x={{p}}$ : pour tout $x$, $f(x)\\leqslant {{M}}<{{eval:M+c}}$.",
+					"Aucun $x$ ne vérifie $f(x)\\geqslant {{eval:M+c}}$ : $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$."
+				]
+			},
+			"hint": "Quelle est la plus grande valeur prise par $f$ ?"
+		},
+		{
+			"statement": "On allume un four à $t=0$. Sa température $T(t)$, en °C, au bout de $t$ minutes, est donnée sur $\\left[0\\,;60\\right]$ par ce tableau de variation.\n\n```variation\nvariable: t\ndomain: 0, 60\n\nvariation: T(t)\n  0: 20, bottom\n  60: {{eval:k+40}}, top\n```\n\nOn sait de plus que $T({{a}})={{k}}$. Pendant quelle période la température est-elle inférieure ou égale à ${{k}}$ °C ? Donne un intervalle de temps (en minutes).\n\n$t\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..18"
+				},
+				{
+					"name": "k",
+					"expression": "eval:10*n"
+				},
+				{
+					"name": "a",
+					"expression": "5..40"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{a}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};60]",
+							"message": "La température monte avec le temps : elle est sous ${{k}}$ °C au début du chauffage, avant ${{a}}$ min.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "[0;{{a}}[",
+							"message": "L'inégalité est large : à $t={{a}}$, la température vaut exactement ${{k}}$ °C, cet instant convient.",
+							"label": "Crochet ouvert"
+						},
+						{
+							"answer": "[0;{{k}}]",
+							"message": "Tu as pris la température comme borne : on cherche des durées $t$, et $T(t)={{k}}$ pour $t={{a}}$.",
+							"label": "Température comme borne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T$ est croissante sur $\\left[0\\,;60\\right]$ et $T({{a}})={{k}}$.",
+					"Donc $T(t)\\leqslant {{k}}$ pour $0\\leqslant t\\leqslant {{a}}$ : $t\\in\\textcolor{{{color:primary.0}}}{\\left[0\\,;{{a}}\\right]}$."
+				]
+			},
+			"hint": "La température monte-t-elle ou descend-elle ? À quel instant vaut-elle ${{k}}$ °C ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f ⩽ 2 (p = 4, d = 4)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[0;2]\\cup[6;8]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[2;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les $x$ où $f(x)\\geqslant 2$ : la courbe passe sous la hauteur $2$ près des bornes, de part et d'autre du maximum."
+			}
+		},
+		{
+			"description": "Erreur : morceau oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[0;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un morceau : après le maximum, $f$ redescend et repasse sous $2$ à partir de $x = 6$."
+			}
+		},
+		{
+			"description": "Erreur : crochets ouverts",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[0;2[\\cup]6;8]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : $f\\left( 2 \\right) = 2$ et $f\\left( 6 \\right) = 2$, ces deux nombres sont solutions."
+			}
+		},
+		{
+			"description": "f ⩾ 2",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[2;6]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens inversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[0;2]\\cup[6;8]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f < 2",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[0;2[\\cup]6;8]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : crochets fermés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2"
+			},
+			"answers": ["[0;2]\\cup[6;8]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : vide",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : intervalle entier",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"d": "4",
+				"m": "2",
+				"r": "1",
+				"M": "6",
+				"k": "2",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Four : [0 ; 25]",
+			"variationIndex": 4,
+			"variables": {
+				"n": "15",
+				"k": "150",
+				"a": "25"
+			},
+			"answers": ["[0;25]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens",
+			"variationIndex": 4,
+			"variables": {
+				"n": "15",
+				"k": "150",
+				"a": "25"
+			},
+			"answers": ["[25;60]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : borne température",
+			"variationIndex": 4,
+			"variables": {
+				"n": "15",
+				"k": "150",
+				"a": "25"
+			},
+			"answers": ["[0;150]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
