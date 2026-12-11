@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3873._
+_Chantier CLOS le 2026-12-11, après #3873._
 
-- **État** : PR 1 (#3858), 2 (#3861), 3 (#3867), 4 (#3873) mergées ; migrations en prod ; PR 4 sans migration. Code pas déployé (`deploy:prod` = David).
-- **Prochaine action** : selon la réponse de David à la question ci-dessous : grille élève × exercice (PR à part, nouveau worktree), sinon clore le chantier (versement dans `docs/systeme/` déjà fait pour la PR 4 ; journal à archiver).
-- **En attente de David** : Q5 de la phase 0 (« colonnes = exercices, cases grisées ») : la page « Avancement » n'a pas de colonnes par exercice ; faut-il une grille élève × exercice ? (§ 9)
-- **Pièges en cours** : nom de groupe jamais visible d'un élève (mais présent dans le nom des PDF du prof, Q9) ; base de DEV locale : distribution « Essai titre » retouchée pour les essais (exclusion posée hors garde, groupe « Besoin d'aide » en autonome).
-- **Worktree / branche** : aucun.
+- **État** : PR 1 (#3858), 2 (#3861), 3 (#3867), 4 (#3873) mergées ; migrations en prod ; code à livrer par le prochain `deploy:prod` (David). Doc durable : `docs/systeme/fiches-et-pdf.md` (« Différencier par groupes », « Suivre et imprimer par groupe »), `docs/systeme/base-de-donnees.md`, ADR 0054.
+- **Q5 tranchée par David (2026-12-11)** : pas de grille élève × exercice dans ce chantier ; idée rangée dans les futurs chantiers (elle vaut aussi sans groupes).
+- **Base de DEV locale** : distribution « Essai titre » laissée retouchée (décor d'essai des groupes).
 
 ## 1. Origine
 

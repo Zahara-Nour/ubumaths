@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-11, après la remise à plat des fiches (aucune PR depuis #3848)._
 
 - **État** : PR 1 (#3847) en prod (0.143.0). Phase 0 de la PR 2 **remplacée** par une remise à plat des fiches avec David (§ 5, « Remise à plat ») : séparer « ouvrir » (distribution) et « mettre dans Mon travail » (travail à faire) ; flux 1 ; lien d'une fiche citée → **distribution** (option A) ; groupes validés.
-- **Prochaine action** : **attendre le chantier `groupes-eleves`** (`docs/wip/groupes-eleves-progress.md`), préalable à la PR 2. Puis : réécrire l'ADR 0053 (Q1 « publier = ranger » remplacé, flux 1, lien → distribution), puis phase 0 de la PR 2 refaite sur ces bases, puis les autres types de contenu un par un.
+- **Prochaine action** : **attendre le chantier `groupes-eleves`** (`docs/archive/wip/groupes-eleves-progress.md`, clos le 2026-12-11), préalable à la PR 2. Puis : réécrire l'ADR 0053 (Q1 « publier = ranger » remplacé, flux 1, lien → distribution), puis phase 0 de la PR 2 refaite sur ces bases, puis les autres types de contenu un par un.
 - **En attente de David** : rien (5 points sur les groupes validés le 2026-12-11).
 - **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; type de fiche ≠ forme (PDF) ; mode corrigé `after_due` déclaré mais non traité ; lien élève `[[assessment:…]]` probablement cassé (non testé).
 - **Worktree / branche** : aucun.
