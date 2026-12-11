@@ -23,6 +23,8 @@ import {
 	LOT_2_CONTEXT,
 	LOT_3_CONTEXT,
 	LOT_4_CONTEXT,
+	RETOUCH_LOT_4_CONTEXT,
+	RETOUCH_LOT_4_SUFFIX,
 	RETOUCH_SUFFIX,
 	ROTATION_ARRIVAL_RANK,
 	ROTATION_ID,
@@ -30,6 +32,7 @@ import {
 	buildRetouchMigration,
 	committedMigrations,
 	lot2AsArrived,
+	lot4AsArrived,
 	pendingRetouches,
 	scriptsAfterMigrations
 } from '../constructions-bibliotheque/migration-contenu';
@@ -42,7 +45,8 @@ const ALL_SUFFIXES = [
 	ARRIVAL_LOT_2_SUFFIX,
 	ARRIVAL_LOT_3_SUFFIX,
 	ARRIVAL_LOT_4_SUFFIX,
-	RETOUCH_SUFFIX
+	RETOUCH_SUFFIX,
+	RETOUCH_LOT_4_SUFFIX
 ];
 const PUBLICATION_LOT_3_SUFFIX = '_constructions_bibliotheque_publication_lot3.sql';
 const PUBLICATION_LOT_4_SUFFIX = '_constructions_bibliotheque_publication_lot4.sql';
@@ -63,6 +67,15 @@ const RETOUCHED_IDS = [
 	'604633bf-8a22-4d1e-a03b-145e7018c6a4' // Symétrique d’un point par rapport à un point
 ];
 const SQUARE_ID = RETOUCHED_IDS[1];
+
+/** Les 5 pages du lot 4 coloriées par `zone(…)` (journal constructions-lot4-couleurs). */
+const RETOUCHED_LOT_4_IDS = [
+	'aa8b0631-44d4-48f7-930e-fb70e2ef0cd9', // Rosace à six pétales
+	'5ef5f17e-afa3-4f7c-bf33-c7a158f66b51', // Ogive (arc brisé équilatéral)
+	'faa9449e-b5e8-48bb-8ef0-217e3d62d723', // Rosace trilobée
+	'e6cb88ce-ed68-4737-bc5c-35954de0059f', // Triangle de Reuleaux
+	'd160231d-45d9-4791-a80c-43d567326482' // Entrelacs de rosaces hexagonales
+];
 
 // Functions
 
@@ -119,7 +132,8 @@ describe('migrations des constructions classiques', () => {
 
 	it('l’arrivée du lot 4 est celle que génère le script, hors programme sans niveau', () => {
 		const sql = file(ARRIVAL_LOT_4_SUFFIX);
-		expect(sql).toBe(buildMigration(LOT_4_CONSTRUCTIONS, LOT_4_CONTEXT));
+		// Scripts figés à l'arrivée (retouchés depuis) ; le reste vient de la source.
+		expect(sql).toBe(buildMigration(lot4AsArrived(sql), LOT_4_CONTEXT));
 		const withoutGrade = LOT_4_CONSTRUCTIONS.filter((c) => c.grade === null);
 		expect(withoutGrade.length).toBeGreaterThan(0);
 		for (const c of withoutGrade) {
@@ -171,6 +185,26 @@ describe('migrations des constructions classiques', () => {
 		const retouches = pendingRetouches(LOT_1_CONSTRUCTIONS, lot1);
 		expect(retouches.map((r) => r.id).sort()).toEqual([...RETOUCHED_IDS].sort());
 		expect(file(RETOUCH_SUFFIX)).toBe(buildRetouchMigration(retouches));
+	});
+
+	it('la retouche du lot 4 est celle que génère le script, et touche les 5 pages coloriées', () => {
+		const before = scriptsAfterMigrations(
+			committedMigrations(MIGRATIONS, [
+				ARRIVAL_LOT_1_SUFFIX,
+				ARRIVAL_LOT_2_SUFFIX,
+				ARRIVAL_LOT_3_SUFFIX,
+				ARRIVAL_LOT_4_SUFFIX,
+				RETOUCH_SUFFIX
+			])
+		);
+		const retouches = pendingRetouches(LOT_4_CONSTRUCTIONS, before);
+		expect(retouches.map((r) => r.id).sort()).toEqual([...RETOUCHED_LOT_4_IDS].sort());
+		const sql = file(RETOUCH_LOT_4_SUFFIX);
+		expect(sql).toBe(buildRetouchMigration(retouches, RETOUCH_LOT_4_CONTEXT));
+		const run = executed(sql);
+		expect(run).not.toMatch(/\b(insert|delete|drop|truncate|is_public|title)\b/i);
+		expect(run.match(/^update public\.constructions$/gm)).toHaveLength(5);
+		expect(run.match(/^\tand dsl_script = ;$/gm)).toHaveLength(5);
 	});
 
 	it('plus aucun script ne prend un écartement par un arc de 1°', () => {
