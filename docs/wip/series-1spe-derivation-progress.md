@@ -253,3 +253,6 @@ ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès 
   branche ; dépôt principal propre.
 - `migration-rangement.ts` : 41 « rangé » (nœud + tag, un point de 1re spé chacun). Test
   `migrations-rangement-tags.test.ts` vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- `security-auditor` (2026-12-11) : aucun finding bloquant (additive, 41 ids seulement, gardes tout-ou-rien, rollback
+  écrit). Non bloquant : le statut brouillon n'est pas gardé ; `migration list --linked` à relancer avant
+  `db:migrate`.
