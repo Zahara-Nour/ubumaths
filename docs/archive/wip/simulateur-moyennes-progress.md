@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, avant la PR._
+_Mis à jour le 2026-12-11, après #3853. Chantier **clos**, journal archivé._
 
-- **État** : la page est codée, testée (calculs, rendu), vérifiée à l'écran par `pnpm voir`, et relue par `code-reviewer` (8 findings, tous corrigés). La PR est ouverte.
-- **Prochaine action** : CI verte, puis merge.
-- **En attente de David** : rien.
-- **Pièges en cours** : `main p, main li` impose 1rem en `!important` (`app.css`). Un grand nombre ne va donc pas dans un `<p>`. Le `Slider` de bits-ui réécrit sa valeur liée quand `max` change, et sa poignée n'a pas de nom accessible : on utilise un curseur natif à sa place.
-- **Worktree / branche** : `../ubumaths-wt-simulateur-moyennes` · `feat/simulateur-moyennes`.
+- **État** : la page `/moyennes` est mergée (#3853). Doc durable : `docs/systeme/simulateur-moyennes.md`.
+- **Prochaine action** : aucune. La page sera en ligne au prochain `pnpm deploy:prod`, lancé sur demande de David.
+- **En attente de David** : la mise en prod, quand il le voudra.
+- **Pièges** : `main p, main li` impose 1rem en `!important`. Le `Slider` de bits-ui réécrit sa valeur liée quand `max` change, et sa poignée n'a pas de nom accessible.
+- **Worktree / branche** : retirés.
 
 ## Phase 0 (validée par David le 2026-12-11)
 
