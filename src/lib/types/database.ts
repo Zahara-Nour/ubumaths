@@ -1887,6 +1887,90 @@ export type Database = {
 					}
 				];
 			};
+			class_group_members: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					group_id: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					group_id: string;
+					student_id: string;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					group_id?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'class_group_members_group';
+						columns: ['group_id', 'class_id'];
+						isOneToOne: false;
+						referencedRelation: 'class_groups';
+						referencedColumns: ['id', 'class_id'];
+					},
+					{
+						foreignKeyName: 'class_group_members_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'class_group_members_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'class_group_members_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			class_groups: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					id: string;
+					name: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					id?: string;
+					name: string;
+					updated_at?: string;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					id?: string;
+					name?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'class_groups_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			class_journal_entries: {
 				Row: {
 					assessment_worksheet_ids: string[];
@@ -17661,6 +17745,13 @@ export type Database = {
 					p_subject: string;
 				};
 				Returns: string;
+			};
+			set_class_group_members: {
+				Args: { p_group_id: string; p_student_ids: string[] };
+				Returns: {
+					moved_student_id: string;
+					previous_group_name: string;
+				}[];
 			};
 			set_journal_entry_homework: {
 				Args: { p_entry_id: string; p_items: Json };

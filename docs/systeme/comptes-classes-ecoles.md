@@ -15,7 +15,8 @@ couvre:
   - src/routes/api/cron/invitations-cours-particulier/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors}.ts'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups}.ts'
+  - 'src/lib/components/classes/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/lib/components/admin/**'
   - 'src/lib/server/admin/**'
@@ -25,7 +26,7 @@ couvre:
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
-verifie: 2026-12-08
+verifie: 2026-12-11
 ---
 
 # Comptes, classes et écoles (admin et prof)
@@ -332,6 +333,15 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   « Copier le lien » (lien d'inscription `/auth/register?code=…`, `classSignupPath`), « QR code »
   de ce lien et « Nouveau code » (`newJoinCode`, toujours après une fenêtre de confirmation ;
   [auth.md § Inscription autonome](auth.md#inscription-autonome-authregister)).
+- **Groupes de la classe** (ADR 0054) : carte « Groupes » de chaque onglet de classe
+  (`src/lib/components/classes/ClassGroupsCard.svelte`). Créer, renommer, supprimer (confirmation)
+  un groupe, cocher ses élèves ; un élève coché alors qu'il est dans un autre groupe en change
+  (« Léa passe de Besoin d'aide à Autonomes »), son groupe actuel est écrit à côté de son nom ; les
+  élèves sans groupe forment « le reste de la classe ». Actions `createGroup`, `renameGroup`,
+  `deleteGroup`, `setGroupMembers` (élèves en une chaîne `id,id`) ; schémas, lecture et refus
+  traduits dans `src/lib/server/class-groups.ts`. Les comptes masqués par le mode test restent dans
+  leur groupe quand le prof enregistre. Règles et accès :
+  [base-de-donnees.md § Établissement et personnes](base-de-donnees.md#établissement-et-personnes).
 - Aides de lecture : `src/lib/server/students.ts`. `getTeacherClassesWithCounts` (fonction SQL
   `get_teacher_classes_with_data`), `getTeacherClassesWithStudents` (fonction SQL
   `get_teacher_classes_with_students` : seuls les élèves encore dans la classe, `status = 'active'`,

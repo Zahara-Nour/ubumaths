@@ -68,6 +68,8 @@ export const DOMAINS: Domain[] = [
 			'academic_periods',
 			'classes',
 			'class_members',
+			'class_groups',
+			'class_group_members',
 			'class_schedules',
 			'profiles',
 			'pending_students',

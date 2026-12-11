@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3858._
+_Mis à jour le 2026-12-11, PR #3861 ouverte (CI rouge corrigée en local)._
 
-- **État** : PR 1 mergée (#3858) : une distribution = une classe ou des élèves choisis ; formulaire à deux modes (une distribution par classe cochée). Migration `20261211111719` passée en prod (`db:migrate`, index + 2 déclencheurs vérifiés, fonction en INVOKER). **Pas encore déployée** (`deploy:prod` = David).
-- **Prochaine action** : PR 2 — groupes de la classe (tables, RLS, carte « Groupes » de la page Classes, § 6 A) : tests d'intégration RLS d'abord ; nouveau worktree `ubumaths-wt-groupes-eleves-classe`.
+- **État** : PR 1 mergée (#3858), migration `20261211111719` en prod, **pas encore déployée** (`deploy:prod` = David). PR 2 (groupes de la classe, § 7) : migration `20261211115426`, carte « Groupes », tests verts, rendu vu à l'écran, revues faites (aucun bloquant) ; PR #3861 ouverte. 1re CI rouge (suppression de compte cassée, cf. § 7) → corrigée par la migration `20261211121641`.
+- **Prochaine action** : correctif `20261211121641` commité sur la branche, **pas encore poussé** : lancer `pnpm test:integration` complet (vérifier 0 rouge), `pnpm db:types` (doit être inchangé), pousser, `pnpm pr:merger 3861`, puis `db:migrate` depuis `main` (`migration list --linked` d'abord ; 2 migrations du chantier). Ensuite PR 3.
 - **En attente de David** : rien.
 - **Pièges en cours** : nom de groupe jamais visible d'un élève ; la pile de test garde une migration modifiée comme jouée → `pnpm db:test:reset` ; le sélecteur d'élèves ne propose que les élèves des classes du prof (pas les hors-classe, limite antérieure) ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct (PR 3).
-- **Worktree / branche** : aucun (celui de la PR 1 retiré).
+- **Worktree / branche** : `ubumaths-wt-groupes-eleves-classe` · `feat/groupes-eleves-classe` (serveur de dev 5176).
 
 ## 1. Origine
 
@@ -121,3 +121,12 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 4. **PR 4** : « Progression », aperçu, impression et corrigé par groupe.
 
 **Phase 0 validée par David (2026-12-11)** : tout le § 6 corrigé (aucun groupe par défaut), Q8 à Q11 oui, question d'accès : personne ne lit rien de nouveau (un élève ne lit aucune ligne de groupe). Découpage en 4 PR validé.
+
+## 7. PR 2 — groupes de la classe (2026-12-11)
+
+- **Base** (`20261211115426_groupes_de_la_classe.sql`) : `class_groups` + `class_group_members`, RLS prof/admin seuls (`is_teacher_or_admin`), élève et `anon` : aucune ligne. Règles en base : nom 1-40 sans espace en bord, unique casse ignorée (23505), 12 groupes au plus (GR001, verrou consultatif), un groupe par élève et par classe (clé primaire), élève actif seulement (GR002), départ de la classe (archivé, déplacé, retiré) = sortie des groupes. `set_class_group_members` (INVOKER) fixe la liste d'un groupe et rend les déplacés avec le nom du groupe quitté. Aucune fonction DEFINER.
+- **Preuve rouge** : `tests/integration/groupes-de-la-classe.test.ts` sans la migration → 14 échecs (table absente) ; avec → 19/19.
+- **Écran** : carte « Groupes » sous la liste des élèves de chaque onglet de classe (`ClassGroupsCard.svelte`), actions `createGroup` / `renameGroup` / `deleteGroup` / `setGroupMembers` (`src/lib/server/class-groups.ts`, tests unitaires). Vu dans Chromium (script Playwright, base locale) : création, doublon refusé (« Un groupe de ce nom existe déjà dans la classe. »), cocher, élève d'un autre groupe marqué « (Besoin d'aide) », déplacement (« Élève 06 passe de Besoin d'aide à Autonomes »), renommage, suppression avec confirmation, « Reste de la classe : N élèves ».
+- **Choix sans question** : comptes masqués par le mode test gardés dans leur groupe quand le prof enregistre ; erreurs 400 des doublons visibles comme « Failed to load resource » dans la console (normal pour un `fail(400)`).
+- **Revues (2026-12-11)** : `security-auditor` (Opus) — aucun finding bloquant ; notes : policies sur `is_teacher_or_admin` (plus larges que `is_class_teacher` si un 2e prof arrivait un jour ; prod : 1 prof + 1 admin), GR002 avant la RLS sans fuite (l'élève lit déjà ces adhésions), nettoyage INVOKER sans chemin silencieux (vérifié en prod). Tests ajoutés : archivage par le client de l'admin, élève qui s'ajoute par la fonction ou par écriture directe → refusé, rien écrit (22/22). `code-reviewer` (Sonnet) — aucun bloquant ; corrigés : la lecture des groupes n'en rend que les élèves **actifs** (une ligne orpheline d'une course départ/ajout aurait fait refuser tout le groupe en GR002) ; lecture des groupes illisible = carte masquée, plus d'erreur 500 sur toute la page. Laissés : plafond de 1000 lignes de PostgREST sur les membres (même limite que la liste des élèves de la page) ; compteurs sur les seuls comptes visibles en mode test (voulu).
+- **CI rouge (#3861, 1er passage)** : `series-evaluations`, `saisie-observations-reecriture`, `invitations-cours-particuliers-orphelins` — « Database error deleting user ». Supprimer un compte (auth.users) efface ses adhésions en cascade sous le rôle `supabase_auth_admin`, sans droit sur `class_group_members` : le déclencheur INVOKER `class_member_quitte_ses_groupes` levait « permission denied ». Correction : seconde migration `20261211121641_groupes_depart_en_definer.sql` (fonction en DEFINER, propriétaire postgres, EXECUTE retiré ; pas de garde d'appelant, comme `cleanup_kanban_assignees_on_move`) plutôt que réécrire la première déjà jouée en local. Test ajouté (compte supprimé → sort du groupe), vu rouge puis vert. **Piège durable** : un déclencheur sur `class_members` (ou toute table effacée en cascade depuis `profiles`) tourne aussi sous `supabase_auth_admin`.
