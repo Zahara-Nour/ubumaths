@@ -6,14 +6,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3878._
+_Mis à jour le 2026-12-11, après #3878, relecture du lot 3 validée._
 
 - **État** : lots 0a-0c, 1 « suites », 2 « limites » en prod et publiés (**137 / 179 points**). Lot 3 « ln et
   dérivées » (§ 11, 7 modèles) : brouillons en prod, rangés (#3878, `db:migrate` joué).
-- **Prochaine action** : après la relecture, `publier-lot.ts` en simulation, puis publication par David.
+- **Prochaine action** : après la publication, relire le statut en base et compter les points couverts.
   Ensuite lot 4 (223, 340, 232, 234, 243).
-- **En attente de David** : relecture dans
-  `/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (les 7 brouillons du lot 3).
+- **En attente de David** : relecture validée ; publier :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-3-ln-derivees --publier`.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces ; `\textcolor` de `\text{}` entre `$` ;
   `-{{k}}x` avec k = 1 non nettoyé ; réponse d'un ` ```ranger ` = ordre affiché. Modèle partagé corrigé en place =
   Tle spé / 1re spé touchées.
@@ -380,3 +380,5 @@ Mergé (#3878), `db:migrate` joué le 2026-12-11 (seule migration en attente), r
 nœud (5 sur « fonctions composées », 2 sur « propriétés algébriques »), un point chacun. Relecture :
 `/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (branche « Fonctions » de Tle compl.,
 brouillons : exactement les 7 du lot).
+Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun verdict en base ; `publier-lot.ts` en
+simulation : 7 brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
