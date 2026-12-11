@@ -1,0 +1,341 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TCOMP-378"
+	},
+	"title": "Limites en contexte : le comportement à long terme",
+	"description": "Limite en +∞ d'un modèle (case) et son interprétation (choix) : refroidissement, coût moyen, concentration d'un médicament, population",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une tasse de café est posée dans une pièce. Sa température, en degrés Celsius, au bout de $t$ minutes est $T(t)={{a}}+{{d}}\\mathrm{e}^{-{{eval:k/100;d}}t}$.\n\nDétermine la limite de $T$ en $+\\infty$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}T(t)=?$\n\nQue signifie ce résultat ?\n\n```choix\n- À long terme, le café est à la température de la pièce, ${{a}}~\\unit{°C}$.\n- Le café finit par refroidir jusqu'à $0~\\unit{°C}$.\n- Le café refroidit sans jamais s'arrêter.\n- Le café garde sa température de départ.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "18..22"
+				},
+				{
+					"name": "d",
+					"expression": "50|55|60|65|70"
+				},
+				{
+					"name": "k",
+					"expression": "5|10|20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+d}}",
+							"message": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand.",
+							"label": "Valeur au départ"
+						},
+						{
+							"answer": "0",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$, mais l'autre terme reste : la limite n'est pas $0$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$ : la quantité se stabilise, elle ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $t$ tend vers $+\\infty$, $-{{eval:k/100;d}}t$ tend vers $-\\infty$, donc $\\mathrm{e}^{-{{eval:k/100;d}}t}$ tend vers $0$.",
+					"$\\displaystyle\\lim_{t\\to+\\infty}T(t)={{a}}+{{d}}\\times0=\\textcolor{{{color:primary.0}}}{{{a}}}$ : à long terme, le café est à la température de la pièce, ${{a}}~\\unit{°C}$."
+				]
+			},
+			"hint": "Que devient $\\mathrm{e}^{-{{eval:k/100;d}}t}$ quand $t$ devient très grand ?"
+		},
+		{
+			"statement": "Une entreprise fabrique $x$ objets ($x>0$). Le coût total, en euros, est $C(x)={{a}}x+{{b}}$. Le coût moyen d'un objet est $M(x)=\\dfrac{C(x)}{x}={{a}}+\\dfrac{ {{b}} }{x}$.\n\nDétermine la limite de $M$ en $+\\infty$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}M(x)=?$\n\nQue signifie ce résultat ?\n\n```choix\n- Quand on fabrique beaucoup d'objets, le coût moyen se rapproche de ${{a}}$ euros.\n- Quand on fabrique beaucoup d'objets, chaque objet finit par ne plus rien coûter.\n- Plus on fabrique d'objets, plus le coût moyen augmente, sans limite.\n- Quand on fabrique beaucoup d'objets, le coût moyen se rapproche de ${{b}}$ euros.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "200|300|500|800|1000"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$\\dfrac{ {{b}} }{x}$ tend vers $0$, mais le coût ${{a}}$ de chaque objet reste.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "${{b}}$ euros sont les frais fixes, partagés entre tous les objets : leur part tend vers $0$.",
+							"label": "Frais fixes pris pour la limite"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le coût moyen diminue quand on produit plus : il ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{ {{b}} }{x}=0$.",
+					"$\\displaystyle\\lim_{x\\to+\\infty}M(x)=\\textcolor{{{color:primary.0}}}{{{a}}}$ : quand on fabrique beaucoup d'objets, les frais fixes se partagent, et le coût moyen se rapproche de ${{a}}$ euros."
+				]
+			},
+			"hint": "Que devient $\\dfrac{ {{b}} }{x}$ quand $x$ devient très grand ?"
+		},
+		{
+			"statement": "Un patient reçoit un médicament en perfusion continue. La concentration du médicament dans le sang, en milligrammes par litre, au bout de $t$ heures est $C(t)={{c}}\\left(1-\\mathrm{e}^{-{{eval:k/10;d}}t}\\right)$.\n\nDétermine la limite de $C$ en $+\\infty$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}C(t)=?$\n\nQue signifie ce résultat ?\n\n```choix\n- La concentration se stabilise autour de ${{c}}~\\unit{mg/L}$.\n- La concentration augmente sans limite.\n- Le médicament finit par disparaître du sang.\n- La concentration reste égale à $0$.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "L'exponentielle tend vers $0$, donc la parenthèse tend vers $1$, pas vers $0$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "1",
+							"message": "La parenthèse tend vers $1$ : multiplie par ${{c}}$.",
+							"label": "Facteur oublié"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$ : la quantité se stabilise, elle ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-{{eval:k/10;d}}t}$ tend vers $0$, donc $1-\\mathrm{e}^{-{{eval:k/10;d}}t}$ tend vers $1$.",
+					"$\\displaystyle\\lim_{t\\to+\\infty}C(t)={{c}}\\times1=\\textcolor{{{color:primary.0}}}{{{c}}}$ : la concentration se stabilise autour de ${{c}}~\\unit{mg/L}$."
+				]
+			},
+			"hint": "Que devient $\\mathrm{e}^{-{{eval:k/10;d}}t}$ quand $t$ devient très grand ?"
+		},
+		{
+			"statement": "Dans une réserve, on réintroduit une espèce d'oiseaux. Le nombre d'oiseaux au bout de $t$ années est modélisé par $P(t)={{n}}-{{d}}\\mathrm{e}^{-{{eval:k/100;d}}t}$.\n\nDétermine la limite de $P$ en $+\\infty$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}P(t)=?$\n\nQue signifie ce résultat ?\n\n```choix\n- La population se rapproche de ${{n}}$ oiseaux sans les dépasser.\n- La population finit par disparaître.\n- La population augmente sans limite.\n- La population reste égale à sa valeur de départ.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "800|1000|1200|1500"
+				},
+				{
+					"name": "d",
+					"expression": "500|600|700"
+				},
+				{
+					"name": "k",
+					"expression": "5|10|20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-d}}",
+							"message": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand.",
+							"label": "Valeur au départ"
+						},
+						{
+							"answer": "0",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$, mais l'autre terme reste : la limite n'est pas $0$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$ : la quantité se stabilise, elle ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-{{eval:k/100;d}}t}$ tend vers $0$ quand $t$ tend vers $+\\infty$.",
+					"$\\displaystyle\\lim_{t\\to+\\infty}P(t)={{n}}-{{d}}\\times0=\\textcolor{{{color:primary.0}}}{{{n}}}$ : la population se rapproche de ${{n}}$ oiseaux."
+				]
+			},
+			"hint": "Que devient $\\mathrm{e}^{-{{eval:k/100;d}}t}$ quand $t$ devient très grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Café : 20",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "60",
+				"k": "10"
+			},
+			"answers": ["20", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur au départ",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "60",
+				"k": "10"
+			},
+			"answers": ["80", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand."
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "60",
+				"k": "10"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$, mais l'autre terme reste : la limite n'est pas $0$."
+			}
+		},
+		{
+			"description": "Erreur : interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "60",
+				"k": "10"
+			},
+			"answers": ["20", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Coût moyen : 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "500"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : frais fixes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "500"
+			},
+			"answers": ["500", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$500$ euros sont les frais fixes, partagés entre tous les objets : leur part tend vers $0$."
+			}
+		},
+		{
+			"description": "Concentration : 8",
+			"variationIndex": 2,
+			"variables": {
+				"c": "8",
+				"k": "3"
+			},
+			"answers": ["8", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 2,
+			"variables": {
+				"c": "8",
+				"k": "3"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse tend vers $1$ : multiplie par $8$."
+			}
+		},
+		{
+			"description": "Population : 1000",
+			"variationIndex": 3,
+			"variables": {
+				"n": "1000",
+				"d": "600",
+				"k": "5"
+			},
+			"answers": ["1000", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur au départ",
+			"variationIndex": 3,
+			"variables": {
+				"n": "1000",
+				"d": "600",
+				"k": "5"
+			},
+			"answers": ["400", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand."
+			}
+		}
+	]
+}

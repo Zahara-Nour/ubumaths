@@ -1,0 +1,303 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TCOMP-336"
+	},
+	"title": "Cours : limites de la fonction inverse",
+	"description": "Limites de 1/x en +∞ et −∞ (0), en 0 à droite et à gauche (case), asymptotes de l'hyperbole (choix), limite de a + b/x",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Détermine la limite de la fonction inverse en ${{if:c==0|+\\infty|-\\infty}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}\\dfrac{1}{x}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:c==0|+\\infty|-\\infty}}",
+							"message": "Quand $x$ devient très grand en valeur absolue, $\\dfrac{1}{x}$ devient très petit : $\\dfrac{1}{1000}=0{,}001$.",
+							"label": "Limite infinie"
+						},
+						{
+							"answer": "1",
+							"message": "$\\dfrac{1}{x}$ vaut $1$ pour $x = 1$ seulement ; quand $x$ grandit, il se rapproche de $0$.",
+							"label": "Limite 1"
+						},
+						{
+							"answer": "{{if:c==0|-\\infty|+\\infty}}",
+							"message": "Quand $x$ devient très grand en valeur absolue, $\\dfrac{1}{x}$ devient très petit : $\\dfrac{1}{1000}=0{,}001$.",
+							"label": "Limite infinie de signe opposé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{{{if:c==0|1000|-1000}}}={{if:c==0|0{,}001|-0{,}001}}$ : quand $x$ tend vers ${{if:c==0|+\\infty|-\\infty}}$, $\\dfrac{1}{x}$ se rapproche de $0$.",
+					"$$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}\\dfrac{1}{x}=\\textcolor{{{color:primary.0}}}{0}$$"
+				]
+			},
+			"hint": "Calcule $\\dfrac{1}{x}$ pour $x={{if:c==0|1000|-1000}}$."
+		},
+		{
+			"statement": "Détermine la limite de la fonction inverse en $0$, avec ${{if:c==0|x>0|x<0}}$.\n\n$\\displaystyle\\lim_{x\\to0}\\dfrac{1}{x}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:c==0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:c==0|-\\infty|+\\infty}}",
+							"message": "Regarde le signe de $x$ : $\\dfrac{1}{x}$ a le même signe que $x$.",
+							"label": "Signe de la limite"
+						},
+						{
+							"answer": "0",
+							"message": "Quand $x$ se rapproche de $0$, $\\dfrac{1}{x}$ devient très grand en valeur absolue : $\\dfrac{1}{0{,}001}=1000$.",
+							"label": "Limite 0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{{{if:c==0|0{,}001|-0{,}001}}}={{if:c==0|1000|-1000}}$ : quand $x$ se rapproche de $0$, $\\dfrac{1}{x}$ devient très grand en valeur absolue, du signe de $x$.",
+					"$$\\displaystyle\\lim_{x\\to0}\\dfrac{1}{x}=\\textcolor{{{color:primary.0}}}{{{if:c==0|+\\infty|-\\infty}}}\\quad(\\text{avec }{{if:c==0|x>0|x<0}})$$"
+				]
+			},
+			"hint": "Calcule $\\dfrac{1}{x}$ pour $x={{if:c==0|0{,}001|-0{,}001}}$."
+		},
+		{
+			"statement": "On a tracé la courbe de la fonction inverse.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ntaille: moyenne\ndescription: Hyperbole en deux branches, l'une dans le quart en haut à droite, l'autre dans le quart en bas à gauche.\n```\n\nQuelles droites sont des asymptotes à cette courbe ?\n\n```choix\n- L'axe des abscisses et l'axe des ordonnées\n- L'axe des abscisses seulement\n- L'axe des ordonnées seulement\n- La droite d'équation $y=x$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $+\\infty$ et en $-\\infty$, $\\dfrac{1}{x}$ tend vers $0$ : la courbe se rapproche de l'axe des abscisses ($y=0$).",
+					"En $0$, $\\dfrac{1}{x}$ tend vers $+\\infty$ ou $-\\infty$ : la courbe longe l'axe des ordonnées ($x=0$).",
+					"Les asymptotes sont $\\textcolor{{{color:primary.0}}}{\\text{les deux axes}}$."
+				]
+			},
+			"hint": "Regarde ce que fait la courbe loin à droite, puis tout près de l'axe des ordonnées."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)={{a}}{{if:s==0|+|-}}\\dfrac{ {{b}} }{x}$.\n\nDétermine la limite de $f$ en ${{if:c==0|+\\infty|-\\infty}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "c",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Le quotient $\\dfrac{ {{b}} }{x}$ tend vers $0$, mais la constante ${{a}}$ reste.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "{{eval:a+b*(1-2*s)}}",
+							"message": "Ce n'est pas $x$ qui vaut $1$ : $\\dfrac{1}{x}$ tend vers $0$.",
+							"label": "Remplacement par 1/x = 1"
+						},
+						{
+							"answer": "{{if:c==0|+\\infty|-\\infty}}",
+							"message": "Quand $x$ devient très grand en valeur absolue, $\\dfrac{1}{x}$ devient très petit : $\\dfrac{1}{1000}=0{,}001$.",
+							"label": "Limite infinie"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}\\dfrac{1}{x}=0$, donc $\\dfrac{ {{b}} }{x}$ tend aussi vers $0$.",
+					"$$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}f(x)={{a}}+0=\\textcolor{{{color:primary.0}}}{{{a}}}$$"
+				]
+			},
+			"hint": "Quelle est la limite de $\\dfrac{1}{x}$ en ${{if:c==0|+\\infty|-\\infty}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0 en +∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ devient très grand en valeur absolue, $\\dfrac{1}{x}$ devient très petit : $\\dfrac{1}{1000}=0{,}001$."
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{x}$ vaut $1$ pour $x = 1$ seulement ; quand $x$ grandit, il se rapproche de $0$."
+			}
+		},
+		{
+			"description": "0⁺ : +∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0⁻ : −∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +∞ en 0⁻",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $x$ : $\\dfrac{1}{x}$ a le même signe que $x$."
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ se rapproche de $0$, $\\dfrac{1}{x}$ devient très grand en valeur absolue : $\\dfrac{1}{0{,}001}=1000$."
+			}
+		},
+		{
+			"description": "Asymptotes : les deux axes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Asymptotes : y = x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 − 2/x en −∞ : 3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"s": "1",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"s": "1",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient $\\dfrac{ 2 }{x}$ tend vers $0$, mais la constante $3$ reste."
+			}
+		},
+		{
+			"description": "Erreur : a − b",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"s": "1",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas $x$ qui vaut $1$ : $\\dfrac{1}{x}$ tend vers $0$."
+			}
+		}
+	]
+}

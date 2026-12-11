@@ -1,0 +1,245 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TCOMP-221"
+	},
+	"title": "Cours : limites de la fonction carré",
+	"description": "Limites de x² en +∞ et en −∞ (case), lues sur la parabole (choix), limite de a + b x² (signe de b)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Détermine la limite de la fonction carré en ${{if:c==0|+\\infty|-\\infty}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}x^2=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"message": "Un carré est toujours positif : $x^2$ ne peut pas tendre vers $-\\infty$.",
+							"label": "Limite −∞"
+						},
+						{
+							"answer": "0",
+							"message": "Quand $x$ s'éloigne de $0$, $x^2$ devient de plus en plus grand.",
+							"label": "Limite 0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:c==0|Quand $x$ devient très grand, $x^2$ aussi.|Quand $x$ tend vers $-\\infty$, $x^2=(-x)^2$ devient très grand, et reste positif.}}",
+					"$$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}x^2=\\textcolor{{{color:primary.0}}}{+\\infty}$$"
+				]
+			},
+			"hint": "Calcule $x^2$ pour $x={{if:c==0|1000|-1000}}$."
+		},
+		{
+			"statement": "On a tracé la courbe de la fonction carré.\n\n```courbe\nx: -4 ; 4\ny: -1 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole de sommet l'origine, tournée vers le haut.\n```\n\nQuand $x$ tend vers ${{if:c==0|+\\infty|-\\infty}}$, $x^2$…\n\n```choix\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux branches de la parabole montent sans fin, à gauche comme à droite.",
+					"Donc $\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}x^2=\\textcolor{{{color:primary.0}}}{+\\infty}$."
+				]
+			},
+			"hint": "Suis la branche de la courbe {{if:c==0|vers la droite|vers la gauche}} : monte-t-elle ou descend-elle ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}{{b;+}}x^2$.\n\nDétermine la limite de $f$ en ${{if:c==0|+\\infty|-\\infty}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:b>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b>0|-\\infty|+\\infty}}",
+							"message": "Le coefficient ${{b}}$ est {{if:b>0|positif : il garde|négatif : il change}} le signe de la limite.",
+							"label": "Signe du coefficient b"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "La constante ${{a}}$ ne change pas une limite infinie : regarde le terme qui grandit.",
+							"label": "Constante prise pour la limite"
+						},
+						{
+							"answer": "0",
+							"message": "Le terme $x^2$ ne tend pas vers $0$ : relis la limite du cours.",
+							"label": "Limite 0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction carré tend vers $+\\infty$ en $+\\infty$ et en $-\\infty$.",
+					"On multiplie par ${{b}}$ : {{if:b>0|le signe ne change pas|le signe change}} ; ajouter ${{a}}$ ne change pas une limite infinie.",
+					"$$\\displaystyle\\lim_{x\\to{{if:c==0|+\\infty|-\\infty}}}f(x)=\\textcolor{{{color:primary.0}}}{{{if:b>0|+\\infty|-\\infty}}}$$"
+				]
+			},
+			"hint": "Quelle est la limite de $x^2$ ? Que change le coefficient ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "+∞ en +∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "+∞ en −∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −∞ en −∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré est toujours positif : $x^2$ ne peut pas tendre vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ s'éloigne de $0$, $x^2$ devient de plus en plus grand."
+			}
+		},
+		{
+			"description": "Courbe : +∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Courbe : −∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 − 2x² en −∞ : −∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $-2$ est négatif : il change le signe de la limite."
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $3$ ne change pas une limite infinie : regarde le terme qui grandit."
+			}
+		},
+		{
+			"description": "−4 + 5x² en +∞ : +∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "0"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

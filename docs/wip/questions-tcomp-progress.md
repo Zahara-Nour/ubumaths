@@ -6,17 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après la publication du lot 1._
+_Mis à jour le 2026-12-11, PR des fichiers du lot 2 ouverte._
 
-- **État** : lots 0a, 0b, 0c et lot 1 « suites » (§ 9, 9 modèles neufs) en prod et **publiés** : **130 / 179 points**
-  couverts (relu en base le 2026-12-11).
-- **Prochaine action** : phase 0 du lot 2 « limites de fonctions » (221, 334-338, 378 ; 338 sans a6b6db45, Q8),
-  puis les autres thèmes du § 5 (ln et dérivées avec 228 / 342 / 343, intégration avec 269, lois discrètes avec 359…).
-- **En attente de David** : rien.
-- **Pièges en cours** : messages d'erreurs prévues réécrits avec espaces (`$q > 1$`) ; réponse d'un ` ```ranger ` =
-  ordre affiché (5 étapes : `4 0 1 2 3`) ; `-t` de vitest sur ce test = nom du fichier de migration. Toujours :
-  modèle partagé corrigé en place = Tle spé / 1re spé touchées ; points déplacés = anciens tests de migration.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10, 7 modèles,
+  points 221, 334-338, 378) écrit, simulation verte, essayé en local : PR des fichiers ouverte.
+- **Prochaine action** : merge de la PR des fichiers, puis **David** lance `create-questions --dir
+<chemin absolu du worktree>/scripts/questions/tcomp-2-limites --publier` ; puis migration de rangement générée.
+- **En attente de David** : la création des brouillons en prod après le merge.
+- **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
+  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé. Toujours : modèle partagé corrigé en place
+  = Tle spé / 1re spé touchées.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot2`, `feat/questions-tcomp-lot2`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -290,3 +290,14 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
   (pas de somme de deux fonctions de référence, pas de produit). [oui : la combinaison relève de 230, déjà couvert]
 - L7 « Racine carrée en −∞ » et « ln en −∞ » : variation-piège « la question n'a pas de sens » (QCM). [oui]
 - L8 N7 : les quatre contextes ci-dessus, sans croissance comparée (tous de la forme a + b e^{−kt} ou a + b/x). [oui]
+
+**Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations L5-L8.
+
+Écrit : `docs/wip/questions/lot-tcomp-2-limites.py` → `scripts/questions/tcomp-2-limites/` (7 fichiers, champ
+`rangement`). Simulation `create-questions` toute verte (73 specs), `sonde-courbes` 0 problème. Pièges vus : messages
+d'erreurs prévues réécrits avec espaces (`$x = 1$`, `$0 < x < 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` d'un
+`\text{…}` à mettre entre `$` ; `e^{-1x}` non nettoyé dans l'énoncé (k ⩾ 2) ; `lim −5eˣ` sans parenthèses → phrase
+« tend aussi vers 0 ». Essai en base locale (copie des fichiers hors du dossier du lot) : 7 brouillons créés ; aperçu
+admin vu à l'écran (`pnpm voir --chrome`) pour N2, N4 (hyperbole et choix des asymptotes, 1/x en 0⁻), N6, N7
+(décimaux `0,2` bien rendus) : 0 erreur de console (hors une coupure réseau passagère). Doublon « (avec x < 0) »
+derrière la case retiré de N4 et N6.
