@@ -1,0 +1,182 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-347"
+	},
+	"title": "Démontrer la dérivée de x ↦ e^(u(x))",
+	"description": "Démonstration à trous par le taux d'accroissement : écriture en produit (choix), limite de (eᵏ − 1)/k (case), conclusion (choix) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 5,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $u$ une fonction dérivable sur un intervalle $I$ et $f$ la fonction définie sur $I$ par $f(x)=e^{u(x)}$. On démontre que $f'(x)=u'(x)\\,e^{u(x)}$.\n\nOn fixe $x$ dans $I$ ; pour $h\\neq0$, on pose $k=u(x+h)-u(x)$, et on admet que $k\\neq0$ quand $h$ est assez petit.\n\nLe taux d'accroissement $\\dfrac{f(x+h)-f(x)}{h}$ s'écrit :\n\n```choix\n- $e^{u(x)}\\times\\dfrac{e^{k}-1}{k}\\times\\dfrac{u(x+h)-u(x)}{h}$\n- $e^{u(x+h)}\\times\\dfrac{e^{k}-1}{k}\\times\\dfrac{u(x+h)-u(x)}{h}$\n- $e^{u(x)}\\times\\dfrac{e^{k}-1}{h}\\times\\dfrac{u(x+h)-u(x)}{k}$\n- $\\dfrac{e^{k}-1}{k}\\times\\dfrac{u(x+h)-u(x)}{h}$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x+h)-f(x)=e^{u(x)+k}-e^{u(x)}=e^{u(x)}\\left(e^{k}-1\\right)$, car $e^{a+b}=e^{a}e^{b}$.",
+					"On divise par $h$, en multipliant et divisant par $k\\neq0$ : $\\dfrac{f(x+h)-f(x)}{h}=\\textcolor{{{color:primary.0}}}{e^{u(x)}\\times\\dfrac{e^{k}-1}{k}\\times\\dfrac{u(x+h)-u(x)}{h}}$."
+				]
+			},
+			"hint": "Écris $u(x+h)=u(x)+k$, puis $e^{u(x)+k}=e^{u(x)}\\times e^{k}$."
+		},
+		{
+			"statement": "Soit $u$ une fonction dérivable sur un intervalle $I$ et $f$ la fonction définie sur $I$ par $f(x)=e^{u(x)}$. On démontre que $f'(x)=u'(x)\\,e^{u(x)}$.\n\nOn fixe $x$ dans $I$ ; pour $h\\neq0$, on pose $k=u(x+h)-u(x)$, et on admet que $k\\neq0$ quand $h$ est assez petit.\n\nQuand $h$ tend vers $0$, $k$ tend vers $0$ ($u$ est dérivable, donc continue). La fonction $\\exp$ est dérivable en $0$ et $\\exp'=\\exp$.\n\nComplète.\n\n$\\displaystyle\\lim_{k\\to0}\\dfrac{e^{k}-1}{k}=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$\\dfrac{e^{k}-1}{k}$ est le taux d'accroissement de $\\exp$ en $0$ : sa limite est le nombre dérivé $\\exp'(0)$, pas $0$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "e",
+							"message": "$\\exp'(0)=\\mathrm{e}^{0}$, et $\\mathrm{e}^{0}=1$.",
+							"label": "Limite e"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le numérateur $e^{k} - 1$ tend aussi vers $0$ : le quotient a une limite finie, $\\exp'(0)$.",
+							"label": "Limite +∞"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{e^{k}-1}{k}=\\dfrac{e^{0+k}-e^{0}}{k}$ est le taux d'accroissement de $\\exp$ entre $0$ et $k$.",
+					"Sa limite est $\\exp'(0)=e^{0}=\\textcolor{{{color:primary.0}}}{1}$."
+				]
+			},
+			"hint": "Écris $1=e^{0}$ : de quelle fonction, et en quel point, reconnais-tu un taux d'accroissement ?"
+		},
+		{
+			"statement": "Soit $u$ une fonction dérivable sur un intervalle $I$ et $f$ la fonction définie sur $I$ par $f(x)=e^{u(x)}$. On démontre que $f'(x)=u'(x)\\,e^{u(x)}$.\n\nOn fixe $x$ dans $I$ ; pour $h\\neq0$, on pose $k=u(x+h)-u(x)$, et on admet que $k\\neq0$ quand $h$ est assez petit.\n\nOn a $\\dfrac{f(x+h)-f(x)}{h}=e^{u(x)}\\times\\dfrac{e^{k}-1}{k}\\times\\dfrac{u(x+h)-u(x)}{h}$ et $\\displaystyle\\lim_{k\\to0}\\dfrac{e^{k}-1}{k}=1$.\n\nQuand $h$ tend vers $0$, $\\dfrac{u(x+h)-u(x)}{h}$ tend vers :\n\n```choix\n- $u'(x)$, donc $f'(x)=u'(x)\\,e^{u(x)}$.\n- $u(x)$, donc $f'(x)=u(x)\\,e^{u(x)}$.\n- $0$, donc $f'(x)=0$.\n- $1$, donc $f'(x)=e^{u(x)}$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{u(x+h)-u(x)}{h}$ est le taux d'accroissement de $u$ en $x$ : il tend vers $u'(x)$, car $u$ est dérivable.",
+					"Le produit tend vers $e^{u(x)}\\times1\\times u'(x)$ : $\\textcolor{{{color:primary.0}}}{f'(x)=u'(x)\\,e^{u(x)}}$."
+				]
+			},
+			"hint": "Reconnais un taux d'accroissement : de quelle fonction, en quel point ?"
+		},
+		{
+			"statement": "Soit $u$ une fonction dérivable sur un intervalle $I$ et $f$ la fonction définie sur $I$ par $f(x)=e^{u(x)}$. On démontre que $f'(x)=u'(x)\\,e^{u(x)}$.\n\nOn fixe $x$ dans $I$ ; pour $h\\neq0$, on pose $k=u(x+h)-u(x)$, et on admet que $k\\neq0$ quand $h$ est assez petit.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit $f(x+h)-f(x)=e^{u(x)+k}-e^{u(x)}=e^{u(x)}\\left(e^{k}-1\\right)$.\n- On en déduit $\\dfrac{f(x+h)-f(x)}{h}=e^{u(x)}\\times\\dfrac{e^{k}-1}{k}\\times\\dfrac{u(x+h)-u(x)}{h}$.\n- Quand $h$ tend vers $0$, $k$ tend vers $0$, donc $\\dfrac{e^{k}-1}{k}$ tend vers $\\exp'(0)=1$.\n- Et $\\dfrac{u(x+h)-u(x)}{h}$ tend vers $u'(x)$.\n- Donc $f'(x)=u'(x)\\,e^{u(x)}$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On transforme d'abord la différence $f(x+h)-f(x)$, puis on écrit le taux d'accroissement comme un produit.",
+					"On passe ensuite à la limite, facteur par facteur."
+				]
+			},
+			"hint": "Avant de passer à la limite, il faut écrire le taux d'accroissement comme un produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : e^(u(x+h))",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Limite 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{e^{k}-1}{k}$ est le taux d'accroissement de $\\exp$ en $0$ : sa limite est le nombre dérivé $\\exp'(0)$, pas $0$."
+			}
+		},
+		{
+			"description": "Erreur : e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["e"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\exp'(0)=\\mathrm{e}^{0}$, et $\\mathrm{e}^{0}=1$."
+			}
+		},
+		{
+			"description": "Choix : u′(x)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : u(x)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : limite avant le produit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,374 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-342"
+	},
+	"title": "Dériver x ↦ ln(u(x))",
+	"description": "Dérivée de ln(ax+b), ln(x²+c), ln(x²+bx+c), ln(eˣ+a) (case) ; ensemble de définition de ln(ax+b) (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]{{eval:-b/a}}\\,;+\\infty\\right[$ par $f(x)=\\ln\\left({{eval:a*x+b}}\\right)$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{a}}}{{{eval:a*x+b}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{{{eval:a*x+b}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : il manque $u'$ au numérateur.",
+							"label": "1/u"
+						},
+						{
+							"answer": "\\dfrac{1}{{{a}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$, pas $\\dfrac{1}{u'}$.",
+							"label": "1/u′"
+						},
+						{
+							"answer": "\\dfrac{{{eval:a*x+b}}}{{{a}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : $u'$ au numérateur, $u$ au dénominateur.",
+							"label": "u/u′"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur l'intervalle, ${{eval:a*x+b}}>0$ : $f=\\ln u$ avec $u(x)={{eval:a*x+b}}$, donc $f'=\\dfrac{u'}{u}$.",
+					"$u'(x)={{a}}$, d'où $f'(x)=\\textcolor{{{color:primary.0}}}{\\dfrac{{{a}}}{{{eval:a*x+b}}}}$."
+				]
+			},
+			"hint": "Pose $u(x)={{eval:a*x+b}}$ : que vaut $u'(x)$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left({{eval:x^2+c}}\\right)$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{2x}{{{eval:x^2+c}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{{{eval:x^2+c}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : il manque $u'$ au numérateur.",
+							"label": "1/u"
+						},
+						{
+							"answer": "\\dfrac{1}{2x}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$, pas $\\dfrac{1}{u'}$.",
+							"label": "1/u′"
+						},
+						{
+							"answer": "\\dfrac{{{eval:x^2+c}}}{2x}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : $u'$ au numérateur, $u$ au dénominateur.",
+							"label": "u/u′"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:x^2+c}}>0$ pour tout réel $x$ : $f=\\ln u$ avec $u(x)={{eval:x^2+c}}$, donc $f'=\\dfrac{u'}{u}$.",
+					"$u'(x)=2x$, d'où $f'(x)=\\textcolor{{{color:primary.0}}}{\\dfrac{2x}{{{eval:x^2+c}}}}$."
+				]
+			},
+			"hint": "Quelle est la dérivée de $\\ln u$ ? Commence par $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left({{eval:x^2+b*x+c}}\\right)$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:2*x+b}}}{{{eval:x^2+b*x+c}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{{{eval:x^2+b*x+c}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : il manque $u'$ au numérateur.",
+							"label": "1/u"
+						},
+						{
+							"answer": "\\dfrac{1}{{{eval:2*x+b}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$, pas $\\dfrac{1}{u'}$.",
+							"label": "1/u′"
+						},
+						{
+							"answer": "\\dfrac{{{eval:x^2+b*x+c}}}{{{eval:2*x+b}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : $u'$ au numérateur, $u$ au dénominateur.",
+							"label": "u/u′"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:x^2+b*x+c}}>0$ pour tout réel $x$ (son discriminant ${{eval:b^2-4*c}}$ est négatif) : $f=\\ln u$ avec $u(x)={{eval:x^2+b*x+c}}$, donc $f'=\\dfrac{u'}{u}$.",
+					"$u'(x)={{eval:2*x+b}}$, d'où $f'(x)=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:2*x+b}}}{{{eval:x^2+b*x+c}}}}$."
+				]
+			},
+			"hint": "Reconnais la forme $\\ln u$ : quelle est la dérivée de $\\ln u$ ?",
+			"conditions": ["b^2-4*c < 0"]
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left(e^{x}+{{a}}\\right)$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{e^{x}}{e^{x}+{{a}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{e^{x}+{{a}}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : il manque $u'$ au numérateur.",
+							"label": "1/u"
+						},
+						{
+							"answer": "\\dfrac{1}{e^{x}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$, pas $\\dfrac{1}{u'}$.",
+							"label": "1/u′"
+						},
+						{
+							"answer": "\\dfrac{e^{x}+{{a}}}{e^{x}}",
+							"message": "$(\\ln u)'=\\dfrac{u'}{u}$ : $u'$ au numérateur, $u$ au dénominateur.",
+							"label": "u/u′"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$e^{x}+{{a}}>0$ pour tout réel $x$ : $f=\\ln u$ avec $u(x)=e^{x}+{{a}}$, donc $f'=\\dfrac{u'}{u}$.",
+					"$u'(x)=e^{x}$, d'où $f'(x)=\\textcolor{{{color:primary.0}}}{\\dfrac{e^{x}}{e^{x}+{{a}}}}$."
+				]
+			},
+			"hint": "Pose $u(x)=e^{x}+{{a}}$ : que vaut $u'(x)$ ?"
+		},
+		{
+			"statement": "On considère la fonction $f:x\\mapsto\\ln\\left({{eval:a*x+b}}\\right)$.\n\nSur quel intervalle $f$ est-elle définie ?\n\n```choix\n- ${{if:a>0|\\left]{{eval:-b/a}}\\,;+\\infty\\right[|\\left]-\\infty\\,;{{eval:-b/a}}\\right[}}$\n- ${{if:a>0|\\left]-\\infty\\,;{{eval:-b/a}}\\right[|\\left]{{eval:-b/a}}\\,;+\\infty\\right[}}$\n- $\\left]0\\,;+\\infty\\right[$\n- $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln u$ n'existe que si $u>0$ : il faut ${{eval:a*x+b}}>0$.",
+					"On isole $x$ : {{if:a>0|$x>{{eval:-b/a}}$ (on divise par ${{a}}>0$, le sens ne change pas)|$x<{{eval:-b/a}}$ (on divise par ${{a}}<0$, le sens change)}}.",
+					"$f$ est définie sur $\\textcolor{{{color:primary.0}}}{{{if:a>0|\\left]{{eval:-b/a}}\\,;+\\infty\\right[|\\left]-\\infty\\,;{{eval:-b/a}}\\right[}}}$."
+				]
+			},
+			"hint": "Le logarithme n'existe que pour un nombre strictement positif : résous ${{eval:a*x+b}}>0$."
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"testSpecs": [
+		{
+			"description": "ln(3x+6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{3}{3x+6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln(3x+6), simplifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{x+2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/u",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{3x+6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$(\\ln u)'=\\dfrac{u'}{u}$ : il manque $u'$ au numérateur."
+			}
+		},
+		{
+			"description": "ln(x²+4)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["\\frac{2x}{x^2+4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/u′",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{2x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$(\\ln u)'=\\dfrac{u'}{u}$, pas $\\dfrac{1}{u'}$."
+			}
+		},
+		{
+			"description": "ln(x²−2x+5)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["\\frac{2x-2}{x^2-2x+5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u/u′",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["\\frac{x^2-2x+5}{2x-2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$(\\ln u)'=\\dfrac{u'}{u}$ : $u'$ au numérateur, $u$ au dénominateur."
+			}
+		},
+		{
+			"description": "ln(eˣ+3)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{e^{x}}{e^{x}+3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/u",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{1}{e^{x}+3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$(\\ln u)'=\\dfrac{u'}{u}$ : il manque $u'$ au numérateur."
+			}
+		},
+		{
+			"description": "Définition, a > 0",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Définition, a < 0",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-2",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mauvais côté",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-2",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

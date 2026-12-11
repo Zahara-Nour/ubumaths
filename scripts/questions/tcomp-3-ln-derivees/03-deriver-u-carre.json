@@ -1,0 +1,321 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-343"
+	},
+	"title": "Dériver x ↦ u(x)²",
+	"description": "Dérivée de (ax+b)², (x²+b)², (eˣ+a)², (ln x+a)² (case), réponse développée ou factorisée",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{eval:a*x+b}}\\right)^{2}$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}\\left({{eval:a*x+b}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left({{eval:a*x+b}}\\right)",
+							"message": "Tu as oublié $u'$ : $(u^{2})'=2u'u$.",
+							"label": "2u (u′ oublié)"
+						},
+						{
+							"answer": "{{a}}\\left({{eval:a*x+b}}\\right)",
+							"message": "Il manque le facteur $2$ : $(u^{2})'=2u'u$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"message": "Tu as dérivé $u$ seulement : $(u^{2})'=2u'u$, le facteur $u$ reste.",
+							"label": "2u′ (u oublié)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{2}$ avec $u(x)={{eval:a*x+b}}$, donc $f'=2u'u$.",
+					"$u'(x)={{a}}$, d'où $f'(x)=2\\times{{a;()}}\\times\\left({{eval:a*x+b}}\\right)=\\textcolor{{{color:primary.0}}}{{{eval:2*a}}\\left({{eval:a*x+b}}\\right)}$."
+				]
+			},
+			"hint": "Pose $u(x)={{eval:a*x+b}}$ et applique la formule de la dérivée de $u^{2}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{eval:x^2+b}}\\right)^{2}$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "4x\\left({{eval:x^2+b}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left({{eval:x^2+b}}\\right)",
+							"message": "Tu as oublié $u'$ : $(u^{2})'=2u'u$.",
+							"label": "2u (u′ oublié)"
+						},
+						{
+							"answer": "2x\\left({{eval:x^2+b}}\\right)",
+							"message": "Il manque le facteur $2$ : $(u^{2})'=2u'u$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "4x",
+							"message": "Tu as dérivé $u$ seulement : $(u^{2})'=2u'u$, le facteur $u$ reste.",
+							"label": "2u′ (u oublié)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{2}$ avec $u(x)={{eval:x^2+b}}$, donc $f'=2u'u$.",
+					"$u'(x)=2x$, d'où $f'(x)=2\\times2x\\times\\left({{eval:x^2+b}}\\right)=\\textcolor{{{color:primary.0}}}{4x\\left({{eval:x^2+b}}\\right)}$."
+				]
+			},
+			"hint": "Pose $u(x)={{eval:x^2+b}}$ : que vaut $u'(x)$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(e^{x}{{a;+}}\\right)^{2}$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "2e^{x}\\left(e^{x}{{a;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left(e^{x}{{a;+}}\\right)",
+							"message": "Tu as oublié $u'$ : $(u^{2})'=2u'u$.",
+							"label": "2u (u′ oublié)"
+						},
+						{
+							"answer": "e^{x}\\left(e^{x}{{a;+}}\\right)",
+							"message": "Il manque le facteur $2$ : $(u^{2})'=2u'u$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "2e^{x}",
+							"message": "Tu as dérivé $u$ seulement : $(u^{2})'=2u'u$, le facteur $u$ reste.",
+							"label": "2u′ (u oublié)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{2}$ avec $u(x)=e^{x}{{a;+}}$, donc $f'=2u'u$.",
+					"$u'(x)=e^{x}$, d'où $f'(x)=2\\times e^{x}\\times\\left(e^{x}{{a;+}}\\right)=\\textcolor{{{color:primary.0}}}{2e^{x}\\left(e^{x}{{a;+}}\\right)}$.\n\nAutre chemin : on développe $f(x)=e^{2x}{{eval:2*a;+}}e^{x}+{{eval:a^2}}$ (car $\\left(e^{x}\\right)^{2}=e^{2x}$), puis $f'(x)=2e^{2x}{{eval:2*a;+}}e^{x}$ : c'est la même fonction."
+				]
+			},
+			"hint": "Pose $u(x)=e^{x}{{a;+}}$ : que vaut $u'(x)$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\left(\\ln x{{a;+}}\\right)^{2}$.\n\nDétermine sa fonction dérivée.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{2\\left(\\ln x{{a;+}}\\right)}{x}",
+					"expectedErrors": [
+						{
+							"answer": "2\\left(\\ln x{{a;+}}\\right)",
+							"message": "Tu as oublié $u'$ : $(u^{2})'=2u'u$.",
+							"label": "2u (u′ oublié)"
+						},
+						{
+							"answer": "\\dfrac{\\ln x{{a;+}}}{x}",
+							"message": "Il manque le facteur $2$ : $(u^{2})'=2u'u$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "\\dfrac{2}{x}",
+							"message": "Tu as dérivé $u$ seulement : $(u^{2})'=2u'u$, le facteur $u$ reste.",
+							"label": "2u′ (u oublié)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{2}$ avec $u(x)=\\ln x{{a;+}}$, donc $f'=2u'u$.",
+					"$u'(x)=\\dfrac{1}{x}$, d'où $f'(x)=2\\times\\dfrac{1}{x}\\times\\left(\\ln x{{a;+}}\\right)=\\textcolor{{{color:primary.0}}}{\\dfrac{2\\left(\\ln x{{a;+}}\\right)}{x}}$."
+				]
+			},
+			"hint": "Pose $u(x)=\\ln x{{a;+}}$ : que vaut $u'(x)$ ?"
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"testSpecs": [
+		{
+			"description": "(3x−2)²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["6(3x-2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "(3x−2)², développée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["18x-12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2u",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["2(3x-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $u'$ : $(u^{2})'=2u'u$."
+			}
+		},
+		{
+			"description": "Erreur : 2u′",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé $u$ seulement : $(u^{2})'=2u'u$, le facteur $u$ reste."
+			}
+		},
+		{
+			"description": "(x²−5)²",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-5"
+			},
+			"answers": ["4x(x^2-5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : facteur 2",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-5"
+			},
+			"answers": ["2x(x^2-5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $2$ : $(u^{2})'=2u'u$."
+			}
+		},
+		{
+			"description": "(eˣ+3)²",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2e^{x}(e^{x}+3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "(eˣ+3)², développée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2e^{2x}+6e^{x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2u",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2(e^{x}+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $u'$ : $(u^{2})'=2u'u$."
+			}
+		},
+		{
+			"description": "(ln x − 2)²",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["\\frac{2(\\ln x-2)}{x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2u′",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["\\frac{2}{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé $u$ seulement : $(u^{2})'=2u'u$, le facteur $u$ reste."
+			}
+		}
+	]
+}

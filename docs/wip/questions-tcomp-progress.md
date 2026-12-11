@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, phase 0 du lot 3 écrite (§ 11)._
+_Mis à jour le 2026-12-11, lot 3 écrit (§ 11), PR pas encore ouverte._
 
 - **État** : lots 0a-0c, lot 1 « suites » (§ 9) et lot 2 « limites de fonctions » (§ 10, 7 modèles) en prod et
   **publiés** : **137 / 179 points** couverts (relu en base le 2026-12-11).
-- **Prochaine action** : après les réponses, écrire le lot 3 « ln et dérivées » (§ 11 : 7 modèles, 228, 342, 343,
-  démonstrations 347, 242, 240, 346), puis lot 4 (223, 340, 232, 234, 243).
-- **En attente de David** : questions L9-L12 du § 11.
+- **Prochaine action** : ouvrir la PR des fichiers du lot 3 « ln et dérivées » (§ 11 : 7 modèles, écrits, commités
+  sur la branche, simulation verte, vus à l'écran ; revue : aucune, contenu), CI, merge ; puis brouillons en prod par
+  David, migration de rangement, relecture, publication. Ensuite lot 4 (223, 340, 232, 234, 243).
+- **En attente de David** : rien (L9-L12 validées).
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
   `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé ; réponse d'un ` ```ranger ` = ordre affiché.
   Toujours : modèle partagé corrigé en place = Tle spé / 1re spé touchées.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-3`, `feat/questions-tcomp-lot3`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -355,3 +356,16 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 - L11 D1 et D2 : une variation de lecture (signe de f′, ensemble de définition) en plus des dérivées pures, pour ne
   pas refaire 50feeefd. [oui]
 - L12 D3 : u² seulement, jamais uⁿ (n ⩾ 3), même pour (eˣ)² = e^{2x}, que le corrigé signale comme second chemin. [oui]
+
+**Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations L9-L12.
+
+Écrit : `docs/wip/questions/lot-tcomp-3-ln-derivees.py` → `scripts/questions/tcomp-3-ln-derivees/` (7 fichiers, champ
+`rangement`). Simulation `create-questions` toute verte (71 specs) ; 621 formules des aperçus passées à
+`validateLatex` + accolades : 0 problème. D1-D3 en `options.constraints.form: off` (dérivée juste sous toute forme,
+développée comprise : sans cela `bad_form`). Écart à la phase 0 : dans D5, « e^{f(x)} = u(x) » et « f′ = u′/u » en
+**choix** plutôt qu'en case (une réponse « u(x) » saisie se lit mal), comme D4 pour u′(x). Pièges vus : un message
+d'erreur prévue réécrit `u'(x)` en `u'\left( x \right)` et `e^{0}=1` en `\exponentialE^0 = 1` → messages écrits
+avec `u'`, `\mathrm{e}` ; specs sans la variable `x` (`x|x`) ; réponse du ` ```ranger ` lue par
+`generateInstanceWithFixedVariables` (`3 0 1 2` à 4 étapes, `4 0 1 2 3` à 5). Essai en base locale (copie hors du
+dossier du lot) : 7 brouillons créés ; aperçu admin vu à l'écran (`pnpm voir --chrome`) pour D1, D2, D4 (étapes à
+ranger, deux tirages), D7 (choix) : 0 erreur de console.
