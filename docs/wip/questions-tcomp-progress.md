@@ -6,18 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, brouillons du lot 2 en prod._
+_Mis à jour le 2026-12-11, après #3866._
 
-- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10, 7 modèles,
-  points 221, 334-338, 378) : fichiers mergés (#3864), brouillons créés en prod.
-- **Prochaine action** : brouillons en prod (ca158850…c7aa6bcf) ; migration de rangement commitée sur la branche,
-  test vert et rouge sans elle. `security-auditor` sans finding bloquant. Reste : PR, CI, merge,
-  `db:migrate`, relecture dans `/dev/modeles`, puis `publier-lot.ts`.
-- **En attente de David** : la relecture du lot 2 dans `/dev/modeles`, après le `db:migrate`.
+- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10) : 7 brouillons en
+  prod (ca158850…c7aa6bcf), migration de rangement `20261211131124_…` mergée (#3866), **pas encore jouée**.
+- **Prochaine action** : `db:migrate` depuis le dépôt principal, puis relecture en prod (7 modèles sur leur nœud,
+  un point chacun) et adresse de relecture `/dev/modeles` à David ; puis `publier-lot.ts`.
+- **En attente de David** : le feu vert pour `db:migrate`. Deux autres migrations attendent aussi en prod
+  (`20261211125342_groupes_de_la_distribution`, `20261211134700_questions_1spe_series_derivation_…`) :
+  `db:migrate` les pousserait toutes ; à vérifier par `migration list --linked` avant.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
-  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé. Toujours : modèle partagé corrigé en place
-  = Tle spé / 1re spé touchées.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot2-rangement`, `feat/questions-tcomp-lot2-rangement`.
+  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
