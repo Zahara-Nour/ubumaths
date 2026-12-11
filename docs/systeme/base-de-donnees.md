@@ -172,6 +172,27 @@ Une invitation finie (utilisée, annulée, expirée) est **effacée 30 jours apr
 cron Vercel quotidien `api/cron/invitations-cours-particulier` (décision 8) ; écrans et écritures du
 serveur : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 
+**Groupes de la classe** (ADR 0054, migration `20261211115426`, chantier `groupes-eleves`) :
+`class_groups` (nom de 1 à 40 caractères sans espace en bord, unique dans la classe casse
+ignorée, 12 au plus par classe → `GR001`) et `class_group_members` (clé primaire
+`(class_id, student_id)` : **un groupe au plus par élève et par classe** ; clé composite
+`(group_id, class_id)` vers le groupe, qui interdit un groupe d'une classe avec la classe d'une
+autre). Seul un élève **actif** de la classe entre dans un groupe (`GR002`, déclencheur
+`class_group_members_eleve_actif`) ; un élève archivé, déplacé ou retiré de la classe **sort de ses
+groupes** (déclencheurs `class_members_quitte_ses_groupes` et `…_supprime_…` sur `class_members`).
+`set_class_group_members(p_group_id, p_student_ids)` fixe d'un geste les élèves d'un groupe : ceux
+d'un autre groupe de la classe en changent ; la fonction rend les déplacés et le nom du groupe
+quitté (tout ou rien ; `GR003` groupe introuvable, `GR004` plus de 200 élèves). Tout en
+`security invoker`, **sauf** le nettoyage au départ (`class_member_quitte_ses_groupes`, DEFINER
+depuis `20261211121641`) : la suppression d'un compte efface ses adhésions en cascade sous le rôle
+`supabase_auth_admin`, sans droit sur les groupes ; en INVOKER, toute suppression de compte d'un
+élève en groupe échouait. Accès : **professeur et admin seulement** (`is_teacher_or_admin`) ; **un élève
+ne lit aucune ligne**, pas même la sienne (le nom d'un groupe ne lui est jamais visible) ; `anon`
+rien. Écran : carte « Groupes » de la page Classes
+([comptes-classes-ecoles.md § Professeur](comptes-classes-ecoles.md#professeur)). Test :
+`tests/integration/groupes-de-la-classe.test.ts`. La recopie dans une distribution de fiche vient
+ensuite (PR 3 du chantier).
+
 **Import d'élèves** : deux ordres possibles, à toujours considérer. Import puis connexion : la ligne
 `pending_students` est activée à la première connexion (`handle_new_user` crée profil et
 adhésions), puis effacée par le trigger `purge_pending_student_on_activation_trg`. Connexion avant import : il faut insérer
@@ -641,6 +662,11 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   `tests/integration/enregistrer-notions-fiche-d-un-coup.test.ts`.
 - `worksheet_assignments` (distribution) → `worksheet_assignment_classes`,
   `worksheet_assignment_students`, `worksheet_assignment_exercise_settings`.
+  **Une classe ou des élèves choisis** (ADR 0054, `20261211111719`) : index unique
+  `worksheet_assignment_classes_une_classe` (une classe au plus par distribution, 23505) et
+  déclencheur `worksheet_assignment_classe_ou_eleves` (SECURITY INVOKER : un élève qui écrit lui-même n'apprend rien, verrou sur la
+  distribution, `DG001` si une classe et des élèves se rencontrent). Test :
+  `tests/integration/distribution-une-classe.test.ts`. _Vérifié le 2026-12-11._
   Créer une affectation : l'auteur de la fiche ou l'admin seulement (policy INSERT, écart L146,
   `20261205104313`). La policy UPDATE laisse l'auteur changer `worksheet_id` : la clé étrangère
   composite (version de la même fiche) et la garde de version `VF006` ferment ce chemin.

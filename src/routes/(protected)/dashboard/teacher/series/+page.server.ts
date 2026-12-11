@@ -13,8 +13,7 @@ import {
 	getTeacherSeries,
 	SeriesError
 } from '#lib/server/series.ts';
-import { getTeacherClassesWithCounts } from '#lib/server/students.ts';
-import type { LaunchClass } from '#lib/grand-prix/display.ts';
+import { loadGrandPrixClasses } from '#lib/server/grand-prix/launch-classes.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
@@ -30,21 +29,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 		throw e;
 	}
 };
-
-/** Classes du prof pour le Grand Prix : nom et élèves ; en échec, la carte disparaît */
-async function loadGrandPrixClasses(
-	locals: App.Locals,
-	userId: string
-): Promise<LaunchClass[] | null> {
-	try {
-		const classes = await getTeacherClassesWithCounts(userId, locals.supabase);
-		return classes
-			.filter((c) => c.is_active)
-			.map((c) => ({ id: c.id, name: c.name, studentCount: c.student_count }));
-	} catch {
-		return null;
-	}
-}
 
 /** Identifiant de série lu dans le formulaire */
 function readSeriesId(formData: FormData): string | null {

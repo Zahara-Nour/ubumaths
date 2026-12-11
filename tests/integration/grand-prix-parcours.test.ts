@@ -65,6 +65,8 @@ interface Annonce {
 
 const service = createServiceRoleClient();
 const FILL_ID = '0a11f0e0-0000-4000-8000-00000000f701';
+/** Brouillon : ne part jamais chez les élèves (garde `status = 'published'`) */
+const DRAFT_ID = '0a11f0e0-0000-4000-8000-00000000f7b0';
 /** Clés qui, présentes dans ce que reçoit l'élève avant de répondre, laisseraient tricher */
 const FORBIDDEN_KEYS = [
 	'expectedAnswer',
@@ -251,6 +253,80 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 				)
 			).status
 		).toBe(404);
+	});
+
+	it('lancer depuis le panier : sans série liée, nommée « Ma série »', async () => {
+		const classePanier = (await TestData.class().withName('Classe Grand Prix panier').create()).id;
+		const lance = await launchRace(actors(prof), {
+			items: [{ templateId: FILL_ID, quantity: 3, delay: 20 }],
+			classId: classePanier,
+			format: 'solo',
+			teamCount: 2,
+			length: 'short'
+		});
+		expect(lance.existing).toBe(false);
+		const { data: race } = await service
+			.from('grand_prix_races')
+			.select('series_id, title, question_count, team_count')
+			.eq('id', lance.raceId)
+			.single();
+		expect(race).toMatchObject({ series_id: null, title: 'Ma série', team_count: 8 });
+		expect(race?.question_count).toBeGreaterThanOrEqual(MIN_RACE_QUESTIONS);
+		// Aucune série créée pour le prof
+		const { count } = await service
+			.from('series')
+			.select('*', { count: 'exact', head: true })
+			.eq('created_by', prof.id);
+		expect(count).toBe(1);
+		await service.from('grand_prix_races').delete().eq('id', lance.raceId);
+	});
+
+	it('lancer depuis le panier : brouillon ou modèle inconnu écartés → 409, rien de créé', async () => {
+		// Un vrai brouillon (même contenu que le modèle publié) : seule la garde
+		// `status = 'published'` l'empêche de partir chez les élèves
+		await service.from('question_templates').delete().eq('id', DRAFT_ID);
+		const { data: publie } = await service
+			.from('question_templates')
+			.select('variations')
+			.eq('id', FILL_ID)
+			.single();
+		const brouillon = await service.from('question_templates').insert({
+			id: DRAFT_ID,
+			type: 'fill_in_blanks',
+			title: 'Brouillon ZZ Grand Prix',
+			level: 1,
+			grades: ['6'],
+			status: 'draft',
+			variations: publie?.variations ?? []
+		});
+		expect(brouillon.error, 'décor : brouillon').toBeNull();
+		try {
+			const classeVide = (await TestData.class().withName('Classe Grand Prix brouillon').create())
+				.id;
+			for (const templateId of [DRAFT_ID, '00000000-0000-4000-8000-0000000000f9']) {
+				expect(
+					(
+						await erreur(
+							launchRace(actors(prof), {
+								items: [{ templateId, quantity: 3, delay: 20 }],
+								classId: classeVide,
+								format: 'teams',
+								teamCount: 2,
+								length: 'short'
+							})
+						)
+					).status,
+					templateId
+				).toBe(409);
+			}
+			const { count } = await service
+				.from('grand_prix_races')
+				.select('*', { count: 'exact', head: true })
+				.eq('class_id', classeVide);
+			expect(count).toBe(0);
+		} finally {
+			await service.from('question_templates').delete().eq('id', DRAFT_ID);
+		}
 	});
 
 	it('rejoindre : membres seulement, annonce sans identifiant', async () => {

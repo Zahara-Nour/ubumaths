@@ -1,0 +1,129 @@
+{
+	"id": "37192c60-bcfc-4177-945f-a47c958ed4e7",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > escalier",
+		"point": "TCOMP-211"
+	},
+	"title": "uₙ₊₁ = f(uₙ) : construire l'escalier",
+	"description": "Placer u₁, u₂, u₃ sur l'axe en construisant l'escalier (outil construire N) : racine, affine, spirale avec 6/(x + 1)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, où $f(x)=\\sqrt{ {{a}}x+{{eval:a+1}} }$.\n\nOn a tracé la courbe $\\mathcal{C}_f$ et la droite d'équation $y=x$.\n\nConstruis l'escalier : place $u_1$, $u_2$ et $u_3$ sur l'axe des abscisses.\n\n```courbe\nx: -0.5 ; {{eval:a+2}}\ny: -0.5 ; {{eval:a+2}}\nu(0) = 0 ; u(n+1) = sqrt({{a}}*u(n)+{{eval:a+1}}) pour n de 0 à 3 construire 3 nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x ; u_0 = 0 est marqué sur l'axe des abscisses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"De $u_0$, on monte (ou on descend) verticalement jusqu'à $\\mathcal{C}_f$ : l'ordonnée du point atteint est $u_1=f(u_0)$.",
+					"On va horizontalement jusqu'à la droite $y=x$, puis verticalement jusqu'à l'axe : on y lit $u_1$. On recommence à partir de $u_1$ pour $u_2$, puis $u_3$.",
+					"On obtient $u_1=\\sqrt{ {{eval:a+1}} }$, puis des termes qui se rapprochent de $\\textcolor{{{color:primary.0}}}{{{eval:a+1}}}$, abscisse du point d'intersection de $\\mathcal{C}_f$ et de la droite."
+				]
+			},
+			"hint": "De $u_0$, va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$ : tu es au-dessus de $u_1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, où $f(x)=0{,}5x+{{c}}$.\n\nOn a tracé la courbe $\\mathcal{C}_f$ et la droite d'équation $y=x$.\n\nConstruis l'escalier : place $u_1$, $u_2$ et $u_3$ sur l'axe des abscisses.\n\n```courbe\nx: -0.5 ; {{eval:2*c+1}}\ny: -0.5 ; {{eval:2*c+1}}\nu(0) = 0 ; u(n+1) = 0.5*u(n)+{{c}} pour n de 0 à 3 construire 3 nom=C_f\ntaille: moyenne\ndescription: Droite représentant la fonction f et droite d'équation y = x ; u_0 = 0 est marqué sur l'axe des abscisses.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..3"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"De $u_0$, on monte (ou on descend) verticalement jusqu'à $\\mathcal{C}_f$ : l'ordonnée du point atteint est $u_1=f(u_0)$.",
+					"On va horizontalement jusqu'à la droite $y=x$, puis verticalement jusqu'à l'axe : on y lit $u_1$. On recommence à partir de $u_1$ pour $u_2$, puis $u_3$.",
+					"On obtient $u_1={{c}}$, $u_2={{eval:1.5*c;d}}$, $u_3={{eval:1.75*c;d}}$ : les termes se rapprochent de $\\textcolor{{{color:primary.0}}}{{{eval:2*c}}}$."
+				]
+			},
+			"hint": "De $u_0$, va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$ : tu es au-dessus de $u_1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{6}{x+1}$.\n\nOn a tracé la courbe $\\mathcal{C}_f$ et la droite d'équation $y=x$.\n\nConstruis l'escalier : place $u_1$, $u_2$ et $u_3$ sur l'axe des abscisses.\n\n```courbe\nx: -0.5 ; 4\ny: -0.5 ; 4\nu(0) = 1 ; u(n+1) = 6/(u(n)+1) pour n de 0 à 3 construire 3 nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x ; u_0 = 1 est marqué sur l'axe des abscisses.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"De $u_0$, on monte (ou on descend) verticalement jusqu'à $\\mathcal{C}_f$ : l'ordonnée du point atteint est $u_1=f(u_0)$.",
+					"On va horizontalement jusqu'à la droite $y=x$, puis verticalement jusqu'à l'axe : on y lit $u_1$. On recommence à partir de $u_1$ pour $u_2$, puis $u_3$.",
+					"On obtient $u_1=3$, $u_2=1{,}5$, $u_3=2{,}4$ : $f$ est décroissante, l'escalier tourne en spirale autour de $\\textcolor{{{color:primary.0}}}{2}$."
+				]
+			},
+			"hint": "De $u_0$, va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$ : tu es au-dessus de $u_1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "√(2x + 3) : 1,73 ; 2,54 ; 2,84",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1.73", "1.73;2.54", "1.73;2.54;2.84"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : termes posés à la limite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3", "3;3", "3;3;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,5x + 2 : 2 ; 3 ; 3,5",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2", "2;3", "2;3;3.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u₁ = u₀",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0", "0;2", "0;2;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "6/(x + 1) : 3 ; 1,5 ; 2,4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3;1.5", "3;1.5;2.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : escalier croissant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3;3.5", "3;3.5;3.8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

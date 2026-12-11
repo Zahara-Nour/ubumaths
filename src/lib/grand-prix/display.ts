@@ -8,6 +8,7 @@
  * (docs/wip/course-chevaux-progress.md § Phase 0 de la PR 3).
  */
 
+import type { SeriesItem } from '#lib/validation/series.ts';
 import {
 	MAX_SOLO_RIDERS,
 	TEAMS,
@@ -36,6 +37,13 @@ export interface LaunchClass {
 	name: string;
 	studentCount: number;
 }
+
+/**
+ * D'où part la course : une série enregistrée (« Mes séries »), ou la composition
+ * du panier, non enregistrée (« Ma série », chantier `grand-prix-panier`)
+ */
+export type LaunchSource =
+	{ kind: 'series'; id: string; title: string } | { kind: 'cart'; items: SeriesItem[] };
 
 /** Une question de la course, vue par le prof après l'arrivée */
 export interface QuestionScore {

@@ -43,7 +43,12 @@ function supabase(writtenRow: Record<string, unknown> | null = null): TableMock 
 		classes: { data: [{ id: CLASSE, name: '6e A', is_active: true }], error: null },
 		worksheet_versions: { data: { id: VERSION_PRETE, status: 'ready' }, error: null },
 		worksheet_tracks: { data: { id: PRINCIPALE }, error: null },
-		worksheet_assignments: { data: rendered, error: null },
+		// Une ligne à la fois (`single`) ; en liste pour l'activation des brouillons (ADR 0054)
+		worksheet_assignments: {
+			data: [rendered],
+			error: null,
+			single: { data: rendered, error: null }
+		},
 		worksheet_assignment_classes: { data: [], error: null }
 	});
 }

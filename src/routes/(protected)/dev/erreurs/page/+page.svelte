@@ -144,6 +144,12 @@
 									'Exception inattendue : message + début de pile sous « Détails techniques »'
 							},
 							{
+								href: '/dev/erreurs/page/plantage?coupure',
+								label: 'Coupure réseau (navigation dans le site)',
+								expected:
+									'« Connexion perdue », sans « Erreur 500 » ni phrase sur π, avec Réessayer'
+							},
+							{
 								href: '/dev/erreurs/page/plantage',
 								label: 'Plantage (chargement complet)',
 								expected: 'Rendu serveur : 500 sans pile',

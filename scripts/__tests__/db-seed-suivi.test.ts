@@ -78,8 +78,18 @@ function contexte(): ContexteSuivi {
 		// Un modèle sur quatre ne se génère pas : la trace devient une carte retournée.
 		attendues: (modele, graine) => (modele.endsWith('4') ? null : [`${graine % 7}`]),
 		assignations: [
-			{ id: 'assignation-1', classe: 'classe-a', exercicesDeFiche: ['we-1', 'we-2', 'we-3'] },
-			{ id: 'assignation-2', classe: 'classe-b', exercicesDeFiche: ['we-4'] }
+			{
+				id: 'assignation-1',
+				worksheetId: 'fiche-1',
+				classe: 'classe-a',
+				exercicesDeFiche: ['we-1', 'we-2', 'we-3']
+			},
+			{
+				id: 'assignation-2',
+				worksheetId: 'fiche-2',
+				classe: 'classe-b',
+				exercicesDeFiche: ['we-4']
+			}
 		],
 		exercices: ['ex-1', 'ex-2', 'ex-3', 'ex-4'],
 		python: {
@@ -509,6 +519,13 @@ describe('planSuivi — fiches et exercices', () => {
 	it('une fiche atteint un élève d’une autre classe par son nom ; corrigé réglé par exercice', () => {
 		const p = planSuivi(contexte());
 		expect(p.fichesEleves.map((f) => f.student_id).sort()).toEqual([eleve(4), HORS_CLASSE].sort());
+		// Une distribution vise UNE classe OU des élèves choisis (ADR 0054) : les élèves nommés
+		// ont leur propre distribution de la même fiche, jamais celle de la classe.
+		expect(p.distributionsNominales).toHaveLength(1);
+		const nominale = p.distributionsNominales[0];
+		expect(nominale.id).not.toBe('assignation-1');
+		expect(nominale.worksheet_id).toBe('fiche-1');
+		for (const f of p.fichesEleves) expect(f.assignment_id).toBe(nominale.id);
 		expect(p.reglagesCorrige).toMatchObject([
 			{ assignment_id: 'assignation-1', worksheet_exercise_id: 'we-1', show_correction: false },
 			{ assignment_id: 'assignation-1', worksheet_exercise_id: 'we-2', show_correction: true }
@@ -538,6 +555,7 @@ describe('planSuivi — fiches et exercices', () => {
 	it('sans fiche assignée : ni élève nommé, ni signalement', () => {
 		const p = planSuivi({ ...contexte(), assignations: [] });
 		expect(p.fichesEleves).toHaveLength(0);
+		expect(p.distributionsNominales).toHaveLength(0);
 		expect(p.signalements).toHaveLength(0);
 		expect(p.reglagesCorrige).toHaveLength(0);
 	});
@@ -618,7 +636,8 @@ describe('ECRITURE_SUIVI — où va le plan', () => {
 			['srs_decks', 'srs_deck_assignments'],
 			['srs_decks', 'srs_review_sessions'],
 			['python_exercise_assignments', 'python_exercise_submissions'],
-			['exercise_assignments', 'exercise_completions']
+			['exercise_assignments', 'exercise_completions'],
+			['worksheet_assignments', 'worksheet_assignment_students']
 		];
 		for (const [parent, enfant] of avant) expect(rang(parent), enfant).toBeLessThan(rang(enfant));
 	});

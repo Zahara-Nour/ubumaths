@@ -1,0 +1,256 @@
+{
+	"id": "22d00398-796e-4cf7-9a84-065eb509c72d",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-206"
+	},
+	"title": "Cours : limite de qⁿ, raison positive",
+	"description": "Limite de la suite géométrique qⁿ selon q ⩾ 0 : q > 1, 0 ⩽ q < 1, q = 1 ; question de cours en choix",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $(u_n)$ la suite définie pour tout entier naturel $n$ par $u_n={{eval:k/10;d}}^{n}$.\n\nDétermine la limite de la suite $(u_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "11|12|15|20|25|30"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Pour $q > 1$, les puissances $q^n$ grandissent sans limite : elles ne tendent pas vers $0$.",
+							"label": "Limite 0 pour une raison plus grande que 1"
+						},
+						{
+							"answer": "-\\infty",
+							"message": "Pour $q > 1$, les puissances $q^n$ sont positives et grandissent : la limite est $+\\infty$.",
+							"label": "Signe de la limite"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(u_n)$ est la suite géométrique $q^n$ de raison $q={{eval:k/10;d}}$, et $q>1$.",
+					"Pour $q>1$, $\\displaystyle\\lim_{n\\to+\\infty}q^n=+\\infty$.",
+					"$$\\displaystyle\\lim_{n\\to+\\infty}u_n=\\textcolor{{{color:primary.0}}}{+\\infty}$$"
+				]
+			},
+			"hint": "Compare la raison $q$ à $1$."
+		},
+		{
+			"statement": "Soit $(u_n)$ la suite définie pour tout entier naturel $n$ par $u_n={{eval:k/10;d}}^{n}$.\n\nDétermine la limite de la suite $(u_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"message": "Pour $0 < q < 1$, multiplier par $q$ rend le nombre plus petit : $q^n$ se rapproche de $0$.",
+							"label": "Limite +∞ pour une raison entre 0 et 1"
+						},
+						{
+							"answer": "1",
+							"message": "Tous les termes sont plus petits que $1$ et diminuent : ils se rapprochent de $0$.",
+							"label": "Limite 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(u_n)$ est la suite géométrique $q^n$ de raison $q={{eval:k/10;d}}$, et $0\\leqslant q<1$.",
+					"Pour $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}q^n=0$.",
+					"$$\\displaystyle\\lim_{n\\to+\\infty}u_n=\\textcolor{{{color:primary.0}}}{0}$$"
+				]
+			},
+			"hint": "Compare la raison $q$ à $1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est géométrique de raison $1$ et de premier terme $u_0={{a}}$.\n\nDétermine la limite de la suite $(u_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"message": "Avec une raison égale à $1$, chaque terme est égal au précédent : la suite ne grandit pas.",
+							"label": "Limite +∞ pour une raison égale à 1"
+						},
+						{
+							"answer": "0",
+							"message": "Avec une raison égale à $1$, chaque terme est égal au précédent : la suite ne diminue pas.",
+							"label": "Limite 0 pour une raison égale à 1"
+						},
+						{
+							"answer": "1",
+							"message": "C'est la raison qui vaut $1$ ; les termes, eux, sont tous égaux à $u_0$.",
+							"label": "Confusion entre la raison et les termes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout $n$, $u_n=u_0\\times1^n=u_0={{a}}$ : la suite est constante.",
+					"$$\\displaystyle\\lim_{n\\to+\\infty}u_n=\\textcolor{{{color:primary.0}}}{{{a}}}$$"
+				]
+			},
+			"hint": "Écris $u_n$ en fonction de $u_0$ et de la raison."
+		},
+		{
+			"statement": "Soit $q$ un réel positif ou nul. Pour quelles valeurs de $q$ la suite $(q^n)$ converge-t-elle vers $0$ ?\n\n```choix\n- $0\\leqslant q<1$\n- $q>1$\n- $q=1$\n- $q\\leqslant1$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}q^n=0$ ; pour $q=1$, la suite est constante égale à $1$ ; pour $q>1$, elle tend vers $+\\infty$.",
+					"La bonne réponse est donc $\\textcolor{{{color:primary.0}}}{0\\leqslant q<1}$, sans $q=1$."
+				]
+			},
+			"hint": "Que vaut $1^n$ ? Que fait $2^n$ quand $n$ grandit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "q = 1,5 : +∞",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $q > 1$, les puissances $q^n$ grandissent sans limite : elles ne tendent pas vers $0$."
+			}
+		},
+		{
+			"description": "Erreur : −∞",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $q > 1$, les puissances $q^n$ sont positives et grandissent : la limite est $+\\infty$."
+			}
+		},
+		{
+			"description": "q = 0,8 : 0",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $0 < q < 1$, multiplier par $q$ rend le nombre plus petit : $q^n$ se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont plus petits que $1$ et diminuent : ils se rapprochent de $0$."
+			}
+		},
+		{
+			"description": "u₀ = 5 : 5",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la raison qui vaut $1$ ; les termes, eux, sont tous égaux à $u_0$."
+			}
+		},
+		{
+			"description": "Choix : 0 ⩽ q < 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : q ⩽ 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

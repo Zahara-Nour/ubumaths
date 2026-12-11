@@ -1,0 +1,189 @@
+{
+	"id": "3207b0f8-92cb-4315-aa8b-cd4307802677",
+	"title": "Méthode : montrer qu'une équation a au moins une solution",
+	"description": "Choisir la démarche sans calculer : continuité et k entre f(a) et f(b) (TVI).",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"hint": "Rappelle-toi les deux hypothèses du théorème des valeurs intermédiaires : une sur la fonction, une sur le réel cherché.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Pour montrer que l'équation $f(x)=k$ admet **au moins une** solution dans $\\left[a\\,;b\\right]$, il faut vérifier :\n\n```choix\n- que $f$ est continue sur $\\left[a\\,;b\\right]$ et que $k$ est compris entre $f(a)$ et $f(b)$\n- que $f$ est strictement croissante sur $\\left[a\\,;b\\right]$\n- que $f$ est continue sur $\\left[a\\,;b\\right]$ et que $k$ est compris entre $a$ et $b$\n- que $f(a)=k$ ou $f(b)=k$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On applique le théorème des valeurs intermédiaires : $f$ continue sur $\\left[a\\,;b\\right]$ et $k$ compris entre $f(a)$ et $f(b)$."
+				]
+			}
+		},
+		{
+			"hint": "On ne demande pas la solution, seulement son existence : quel théorème le permet ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On veut montrer que l'équation $x^3+x={{k}}$ admet au moins une solution dans $\\left[1\\,;2\\right]$. Sans faire le calcul, quelle démarche choisir ?\n\n```choix\n- Justifier que $x\\mapsto x^3+x$ est continue, calculer ses valeurs en $1$ et en $2$, et vérifier que ${{k}}$ est compris entre elles\n- Résoudre l'équation $x^3+x={{k}}$ par le calcul\n- Vérifier que ${{k}}$ est compris entre $1$ et $2$\n- Calculer la dérivée de $x\\mapsto x^3+x$ et vérifier qu'elle est positive\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On ne sait pas résoudre cette équation de degré $3$ : on applique le théorème des valeurs intermédiaires à $g:x\\mapsto x^3+x$, continue (c'est un polynôme).",
+					"$g(1)=2$ et $g(2)=10$ : ${{k}}$ est compris entre $g(1)$ et $g(2)$, donc l'équation a au moins une solution dans $\\left[1\\,;2\\right]$."
+				]
+			}
+		},
+		{
+			"hint": "Ici, le réel $k$ du théorème vaut $0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Pour montrer qu'une fonction $f$ **s'annule** au moins une fois sur $\\left[a\\,;b\\right]$, il faut vérifier :\n\n```choix\n- que $f$ est continue sur $\\left[a\\,;b\\right]$ et que $f(a)$ et $f(b)$ sont de signes contraires\n- que $f$ est continue sur $\\left[a\\,;b\\right]$ et que $f(a)$ et $f(b)$ sont de même signe\n- que $f$ est strictement monotone sur $\\left[a\\,;b\\right]$\n- que $f(a)+f(b)=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"S'annuler, c'est résoudre $f(x)=0$ : on applique le théorème des valeurs intermédiaires avec $k=0$.",
+					"$0$ est compris entre $f(a)$ et $f(b)$ exactement quand $f(a)$ et $f(b)$ sont de signes contraires."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "Bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-222"]
+	}
+}

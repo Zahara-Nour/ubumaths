@@ -40,6 +40,7 @@ import { toQuestionTemplate, type QuestionTemplateRow } from '#lib/types/questio
 import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
 import { detailOfCorrected } from '#lib/server/corrected-detail.ts';
 import { parseStoredSeries } from '#lib/server/series-lines.ts';
+import type { SeriesItem } from '#lib/validation/series.ts';
 import { recordSeriesReviews } from '#lib/server/srs/record-series-reviews.ts';
 import {
 	JOIN_CODE_ALPHABET,
@@ -77,8 +78,14 @@ export interface RaceActors {
 	randomInt?: (max: number) => number;
 }
 
-export interface LaunchInput {
-	seriesId: string;
+/**
+ * Lancer : une série enregistrée, ou la composition du panier (« Ma série »,
+ * non enregistrée, validée par `savedSeriesItemsSchema`) ; jamais les deux.
+ */
+export type LaunchInput = LaunchOptions &
+	({ seriesId: string; items?: undefined } | { items: SeriesItem[]; seriesId?: undefined });
+
+interface LaunchOptions {
 	classId: string;
 	format: RaceFormat;
 	/** Écuries seulement (2 à 6) ; ignoré en individuelle */
@@ -436,6 +443,36 @@ function existingResult(
 	return { raceId: open.id, joinCode: open.join_code, existing: true };
 }
 
+/** Titre d'une course lancée du panier (série non enregistrée) */
+export const CART_RACE_TITLE = 'Ma série';
+
+/**
+ * Composition de la course : la série enregistrée, relue sous RLS par le prof,
+ * ou le panier tel qu'envoyé (déjà borné par Zod). Les modèles sont relus
+ * ensuite sous RLS dans les deux cas (`loadTemplates`).
+ */
+async function launchComposition(
+	userClient: Db,
+	input: LaunchInput
+): Promise<{ seriesId: string | null; title: string; items: SeriesItem[] }> {
+	if (input.items) return { seriesId: null, title: CART_RACE_TITLE, items: input.items };
+	const { data: series, error: seriesError } = await userClient
+		.from('series')
+		.select('id, title, items')
+		.eq('id', input.seriesId)
+		.maybeSingle();
+	if (seriesError) {
+		logger.error('[grand-prix] Série illisible :', seriesError);
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	if (!series) throw new GrandPrixError(404, 'Série introuvable');
+	return {
+		seriesId: series.id,
+		title: series.title.slice(0, 200) || 'Grand Prix',
+		items: parseStoredSeries(series.id, series.items) ?? []
+	};
+}
+
 export async function launchRace(actors: RaceActors, input: LaunchInput): Promise<LaunchResult> {
 	const { userClient, service, userId } = actors;
 	const randomInt = randomOf(actors);
@@ -457,17 +494,7 @@ export async function launchRace(actors: RaceActors, input: LaunchInput): Promis
 	const open = await openRaceOfClass(service, input.classId);
 	if (open) return existingResult(actors, open);
 
-	const { data: series, error: seriesError } = await userClient
-		.from('series')
-		.select('id, title, items')
-		.eq('id', input.seriesId)
-		.maybeSingle();
-	if (seriesError) {
-		logger.error('[grand-prix] Série illisible :', seriesError);
-		throw new GrandPrixError(500, UNAVAILABLE);
-	}
-	if (!series) throw new GrandPrixError(404, 'Série introuvable');
-	const items = parseStoredSeries(series.id, series.items) ?? [];
+	const { seriesId, title, items } = await launchComposition(userClient, input);
 	const templates = await loadTemplates(userClient, [
 		...new Set(items.map((item) => item.templateId))
 	]);
@@ -484,8 +511,8 @@ export async function launchRace(actors: RaceActors, input: LaunchInput): Promis
 			.insert({
 				teacher_id: userId,
 				class_id: input.classId,
-				series_id: series.id,
-				title: series.title.slice(0, 200) || 'Grand Prix',
+				series_id: seriesId,
+				title,
 				join_code: code,
 				format: input.format,
 				team_count: teamCount,

@@ -1,0 +1,59 @@
+{
+	"id": "a48f550e-a30a-40ea-9318-e2bb6966dc1c",
+	"title": "Programmer la méthode de dichotomie en Python",
+	"description": "Écrire en Python la dichotomie jusqu'à une précision eps, et le nombre d'étapes nécessaires",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "À chaque tour, l'intervalle $[a\\,;\\,b]$ est coupé en deux : laquelle des deux moitiés contient la solution ?",
+			"statement": "La fonction $f : x \\mapsto x^3 + x - {{c}}$ est continue et strictement croissante sur $\\mathbb{R}$ ; l'équation $f(x) = 0$ a une unique solution $\\alpha$.\n\nÉcris la fonction `dichotomie(a, b, eps)`, où $f(a) < 0 < f(b)$ : tant que $b - a \\geqslant$ `eps`, on calcule le milieu $m$ de $[a\\,;\\,b]$ ; si $f(a) \\times f(m) \\leqslant 0$, on remplace $b$ par $m$, sinon on remplace $a$ par $m$. La fonction renvoie la liste `[a, b]` des bornes du dernier intervalle. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: dichotomie\ndepart: |\n  def f(x):\n      return x**3 + x - {{c}}\n\n  def dichotomie(a, b, eps):\n      while ...:\n          m = (a + b) / 2\n          ...\n      return [a, b]\nsolution: |\n  def f(x):\n      return x**3 + x - {{c}}\n\n  def dichotomie(a, b, eps):\n      while b - a >= eps:\n          m = (a + b) / 2\n          if f(a) * f(m) <= 0:\n              b = m\n          else:\n              a = m\n      return [a, b]\nessais: dichotomie(0, 3, 0.1) ; dichotomie(1, 3, 0.001) ; dichotomie(-1, 3, 0.000001) ; dichotomie(0, 4, 0.01)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|7|11"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle tourne tant que l'intervalle est trop long : `while b - a >= eps`. On calcule le milieu `m`, puis on garde la moitié où $f$ change de signe.",
+					"Si $f(a)$ et $f(m)$ sont de signes contraires (`f(a) * f(m) <= 0`), la solution est dans $[a\\,;\\,m]$ : `b = m` ; sinon elle est dans $[m\\,;\\,b]$ : `a = m`."
+				]
+			}
+		},
+		{
+			"hint": "Il suffit de suivre la longueur de l'intervalle : la fonction $f$ n'intervient pas.",
+			"statement": "À chaque étape de la méthode de dichotomie, la longueur de l'intervalle est divisée par $2$.\n\nÉcris la fonction `etapes(a, b, eps)` qui renvoie le nombre d'étapes nécessaires pour passer de l'intervalle $[a\\,;\\,b]$ à un intervalle de longueur strictement inférieure à `eps`. Par exemple, `etapes(0, 1, 0.1)` renvoie $4$ (longueurs $0{,}5$ ; $0{,}25$ ; $0{,}125$ ; $0{,}0625$). Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: etapes\ndepart: |\n  def etapes(a, b, eps):\n      L = b - a\n      n = 0\n      while ...:\n          ...\n      return n\nsolution: |\n  def etapes(a, b, eps):\n      L = b - a\n      n = 0\n      while L >= eps:\n          L = L / 2\n          n = n + 1\n      return n\nessais: etapes(0, 1, 0.1) ; etapes(2, 3, 0.001) ; etapes(0, 5, 0.01) ; etapes(-1, 1, 0.000001)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Tant que la longueur `L` est trop grande (`while L >= eps`), on la divise par $2$ et on compte une étape de plus.",
+					"Pour `etapes(0, 1, 0.1)` : $1 \\to 0{,}5 \\to 0{,}25 \\to 0{,}125 \\to 0{,}0625$, soit $4$ étapes."
+				]
+			}
+		},
+		{
+			"hint": "Le produit $f(a) \\times f(m)$ est négatif quand $f(a)$ et $f(m)$ sont de signes contraires.",
+			"statement": "La fonction $f : x \\mapsto \\text{e}^{-x} - \\dfrac{x}{ {{c}} }$ est continue et strictement **décroissante** sur $\\mathbb{R}$ ; l'équation $f(x) = 0$ a une unique solution.\n\nÉcris la fonction `dichotomie(a, b, eps)`, où $f(a)$ et $f(b)$ sont de signes contraires : tant que $b - a \\geqslant$ `eps`, on calcule le milieu $m$ de $[a\\,;\\,b]$ et on garde la moitié où $f$ change de signe (teste le signe de $f(a) \\times f(m)$). La fonction renvoie la liste `[a, b]`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: dichotomie\ndepart: |\n  from math import exp\n\n  def f(x):\n      return exp(-x) - x / {{c}}\n\n  def dichotomie(a, b, eps):\n      while ...:\n          m = (a + b) / 2\n          ...\n      return [a, b]\nsolution: |\n  from math import exp\n\n  def f(x):\n      return exp(-x) - x / {{c}}\n\n  def dichotomie(a, b, eps):\n      while b - a >= eps:\n          m = (a + b) / 2\n          if f(a) * f(m) <= 0:\n              b = m\n          else:\n              a = m\n      return [a, b]\nessais: dichotomie(0, 2, 0.1) ; dichotomie(0, 4, 0.001) ; dichotomie(-1, 3, 0.000001) ; dichotomie(0, 2, 0.01)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|4|5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle tourne tant que l'intervalle est trop long : `while b - a >= eps`. On calcule le milieu `m`, puis on garde la moitié où $f$ change de signe.",
+					"Si $f(a)$ et $f(m)$ sont de signes contraires (`f(a) * f(m) <= 0`), la solution est dans $[a\\,;\\,m]$ : `b = m` ; sinon elle est dans $[m\\,;\\,b]$ : `a = m`.",
+					"Ici $f$ est décroissante : le test « $f(m) > 0$ donc `b = m` » d'une fonction croissante se tromperait de moitié ; le produit marche dans tous les cas."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-348"]
+	}
+}

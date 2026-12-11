@@ -23,10 +23,13 @@
 	import { enterBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
 	import CartQuestionCard from '#lib/components/CartQuestionCard.svelte';
 	import TestModeDialog from '#lib/components/test/TestModeDialog.svelte';
+	import GrandPrixLaunchDialog from '#lib/components/grand-prix/GrandPrixLaunchDialog.svelte';
+	import { isCourseCard } from '#lib/questions/course-card.ts';
 	import SaveSeriesDialog from '#lib/components/series/SaveSeriesDialog.svelte';
 	import SeriesLinkShare from '#lib/components/series/SeriesLinkShare.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
+		MAX_SERIES_QUESTIONS,
 		SERIES_LINK_PARAM,
 		deleteSeriesLink,
 		encodeSeriesParam,
@@ -81,6 +84,23 @@
 	let noQuestionReason = $derived(
 		activeItems.length === 0 ? 'Toutes les questions sont à 0 répétition' : null
 	);
+	/**
+	 * Grand Prix : les cartes de cours en sont retirées ; s'il ne reste rien, la carte
+	 * est indisponible ; de même au-delà de 500 questions (borne d'une série enregistrée).
+	 * Modèle absent du cache : on laisse le serveur trancher.
+	 */
+	let grandPrixDisabledReason = $derived.by(() => {
+		if (totalInstances > MAX_SERIES_QUESTIONS) {
+			return `Trop de questions pour une course : ${MAX_SERIES_QUESTIONS} au plus`;
+		}
+		const onlyCourseCards =
+			activeItems.length > 0 &&
+			activeItems.every((item) => {
+				const template = questionTemplatesCache.templates.find((t) => t.id === item.templateId);
+				return template !== undefined && isCourseCard(template);
+			});
+		return onlyCourseCards ? 'Que des cartes de cours : elles ne se corrigent pas' : null;
+	});
 
 	// Durées trop courtes (chantier `durees-trop-courtes`) et durées observées
 	// (chantier `durees-ajustees`) chez les élèves du prof
@@ -109,6 +129,8 @@
 
 	// Test dialog state
 	let testDialogOpen = $state(false);
+	/** Fenêtre du Grand Prix (prof seulement, chantier `grand-prix-panier`) */
+	let grandPrixOpen = $state(false);
 	let saveSeriesDialogOpen = $state(false);
 	let shareDialogOpen = $state(false);
 
@@ -204,6 +226,11 @@
 	 */
 	function handleStartTest() {
 		testDialogOpen = true;
+	}
+
+	function handleGrandPrix() {
+		testDialogOpen = false;
+		grandPrixOpen = true;
 	}
 
 	/**
@@ -479,7 +506,20 @@
 </Dialog.Root>
 
 <!-- Test Mode Dialog -->
-<TestModeDialog bind:open={testDialogOpen} onSelect={handleTestModeSelect} />
+<TestModeDialog
+	bind:open={testDialogOpen}
+	onSelect={handleTestModeSelect}
+	onGrandPrix={data.grandPrixClasses ? handleGrandPrix : undefined}
+	{grandPrixDisabledReason}
+/>
+
+{#if data.grandPrixClasses}
+	<GrandPrixLaunchDialog
+		bind:open={grandPrixOpen}
+		source={{ kind: 'cart', items: activeItems }}
+		classes={data.grandPrixClasses}
+	/>
+{/if}
 
 {#if isTeacher}
 	<SaveSeriesDialog

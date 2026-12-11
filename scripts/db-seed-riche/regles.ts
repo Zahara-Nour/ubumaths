@@ -123,6 +123,9 @@ export const INVENTE: readonly string[] = [
 	// Comptes
 	'profiles',
 	'class_members',
+	// Groupes de la classe (ADR 0054) : noms et membres, jamais copiés
+	'class_groups',
+	'class_group_members',
 	// Fiches et exercices assignés
 	'worksheet_assignments',
 	'worksheet_assignment_classes',

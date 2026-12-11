@@ -1,0 +1,303 @@
+# Chantier « questions-tcomp » : couvrir les maths complémentaires de Terminale
+
+> Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
+> Niveau : `T_COMP`, option mathématiques complémentaires de Terminale générale.
+> Bornes : `docs/systeme/programmes/bornes/lycee/tcomp.json` → `["T_COMP"]`, lecture et décisions ltc-N dans `tcomp.md`.
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-11, PR des fichiers du lot 2 ouverte._
+
+- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10, 7 modèles,
+  points 221, 334-338, 378) écrit, simulation verte, essayé en local : PR des fichiers ouverte.
+- **Prochaine action** : merge de la PR des fichiers, puis **David** lance `create-questions --dir
+<chemin absolu du worktree>/scripts/questions/tcomp-2-limites --publier` ; puis migration de rangement générée.
+- **En attente de David** : la création des brouillons en prod après le merge.
+- **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
+  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé. Toujours : modèle partagé corrigé en place
+  = Tle spé / 1re spé touchées.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot2`, `feat/questions-tcomp-lot2`.
+
+## 1. Relevé (prod, lecture seule, 2026-12-11)
+
+- **178 points** `T_COMP` actifs (90 connaissances, 61 savoir-faire, 15 démonstrations, 13 algorithmes ; un point en
+  plus dans le décompte par rubrique). **78** ont au moins un modèle publié (44 savoir-faire, 34 connaissances,
+  **0 démonstration, 0 algorithme**), **101** aucun. Spécialité pour comparaison : 299 sur 326.
+- **96 modèles** `'T_COMP' = any(grades)`, tous publiés, presque tous partagés avec la Tle spé. 4 n'ont aucun point
+  TCOMP : 50feeefd (dérivées eᵘ, ln u, u²), a6b6db45 (limite de ln en 0), dd0ee69a (encadrer une intégrale),
+  a80a780f (caractérisations de la convexité).
+- 5 modèles de 2de portent TCOMP-302 sans le niveau T_COMP : permis (point d'un niveau suivant).
+- Aucun chantier antérieur sur ce niveau en modèles de questions ; deux fiches d'exercices (loi binomiale, loi
+  géométrique, octobre 2026). La plateforme d'idées n'a presque pas d'exercices `TCA` : `/idees-rubrique` n'y
+  apporte rien.
+
+## 2. L'existant contre les bornes
+
+Vérifié par quatre lectures parallèles (variations tirées, plages, corrigés). Détail par modèle :
+[suites et limites](questions-tcomp/verif-suites-limites.md) ·
+[fonctions, ln, convexité](questions-tcomp/verif-fonctions.md) ·
+[primitives, intégration](questions-tcomp/verif-integration.md) ·
+[probabilités et statistique](questions-tcomp/verif-probas-stats.md).
+
+| Rubrique              | Modèles T_COMP lus | OK  | Réserve | Partiel / à retoucher                             |
+| --------------------- | ------------------ | --- | ------- | ------------------------------------------------- |
+| Suites et limites     | 13                 | 8   | 4       | a6b6db45 : bon contenu, règle du nœud (Q4 suites) |
+| Fonctions, ln, convex | 23                 | 17  | 4       | d3301f2d, 14036c68 var. 4-5 (aˣ, x réel)          |
+| Primitives, intégrale | 27                 | 24  | 1       | dd0ee69a : nœud (Q1 intégration)                  |
+| Probas, statistique   | 36                 | 33  | 3       | —                                                 |
+
+Écarts d'affichage relevés (à corriger dans le lot 0 ou à inscrire au registre) : 04ec9518 v4 « −1x − 2 » ;
+b52c53d8 v3 `ln` sans antislash ; d3301f2d v6 `ln(4x+0)` ; 560effd0 v2 `1-1e^{…}`.
+
+## 3. Points sans modèle : bilan
+
+| Rubrique              | Sans modèle | Couverts par un tag (tel quel) | Restent | Classes   |
+| --------------------- | ----------- | ------------------------------ | ------- | --------- |
+| Suites et limites     | 23          | 5 (+2 avec réserve)            | 16      | 13 A, 3 B |
+| Fonctions, ln, convex | 27          | 16                             | 11      | A et B    |
+| Primitives, intégrale | 17          | 11                             | 6       | A (4) + Q |
+| Probas, statistique   | 37          | 11 (+2 avec réserve)           | 24      | A et B    |
+
+- **Aucun point en classe C ni D** : pas d'outil neuf à créer. Outils servis : `courbe` (dont `aire:`), `probtree`,
+  `loi`, `frequences-cumulees`, `python-a-ecrire`, `ranger`, geste `construire` (outil 48, escalier de 211).
+- Démonstrations et algorithmes : format de la Tle spé (« Démontrer… » à trous + `ranger`, « Programmer… en
+  Python ») ; démonstrations T_COMP par calcul direct (pas de somme de variables aléatoires).
+- Après la migration de tags, il resterait **environ 57 points** à couvrir par des modèles neufs (chiffre à recompter
+  après les réponses du § 4, qui en déplacent quelques-uns).
+
+## 4. Questions à David (2026-12-11)
+
+Recommandation entre crochets. Le détail et les exemples sont dans le rapport de la rubrique.
+
+**Suites et limites**
+
+- S1 (−1)ⁿ comme exemple de suite sans limite dans les conjectures, alors que seule la raison positive est au
+  programme. [oui pour l'exemple qui oscille ; retirer (−1/5)ⁿ → 0, 849aabbc v8]
+- S2 Arithmético-géométrique avec a < 0 (9f14d672 v3, 667a3618 v4). [garder la spirale ; 9f14d672 v3 → a ∈ {2…5}]
+- S3 « Forme indéterminée » : la reconnaître oui, la lever non ? [oui ; retirer 98ba277c v3]
+- S4 Points 221, 334-338 (limites des fonctions de référence) rangés sur « opérations », les modèles sur « limites
+  usuelles ». [déplacer les six points sur « limites usuelles » ; a6b6db45 → « limites usuelles », tag 338]
+- S5 81ff485d fait surtout 213 (solution constante). [le retaguer 213, modèle neuf pour 208]
+- S6 Factorielles pour approcher e (96b59ee9 v0, b7fd4743 v2). [retirer ces variations, taguer 218]
+- S7 Seuil sans algorithme pour le point « algorithme » 216. [non : modèles Python seulement]
+- S8 x ↦ 1,4ˣ (x réel) hors borne. [hors borne ; sans effet]
+
+**Fonctions, ln, convexité**
+
+- F1 50feeefd couvre trois points (eᵘ, ln u, u²). [le scinder en trois modèles]
+- F2 2ˣ = 49 avec x réel dans d3301f2d et 14036c68. [à trancher ; même calcul que n ln q]
+- F3 Tag T_COMP de modèles de 1re spé (exponentielle, point 379), comme pour la 1re générale. [oui]
+- F4 Courbe tracée avec un sinus, jamais affiché (37ce7759, 98f9d4b2). [admis]
+- F5 Allure des courbes (232) : modèles de 2de sans exp ni ln, ou modèle neuf avec exp et ln. [modèle neuf]
+- F6 « TVI sans continuité » (928de202). [à trancher]
+- F7 Newton « racine cubique » (85a3aec6), notation ∛2. [ne pas le taguer, f8d3aff1 suffit]
+
+**Primitives et intégration**
+
+- I1 Point 354 (encadrer une intégrale) sur « aire algébrique », les modèles sur « positivité et inégalités ».
+  [déplacer le point]
+- I2 90ddb100 (équations différentielles « autres ») : deux variations hors borne. [modèle neuf T_COMP pour 245]
+- I3 7a0b795c sur 269 ou 355. [le passer sur 355, QCM de cours neuf pour 269]
+- I4 Chasles avec intégrales négatives et bornes inversées (3b396d9c). [garder en T_COMP]
+- I5 Toutes les rattaches en une seule migration, avec la correction d'affichage de b52c53d8. [oui]
+
+**Probabilités et statistique**
+
+- P1 1043c29e calcule la variance de Bernoulli, le point dit écart type. [remplacer par σ]
+- P2 Démontrer E(X) = np pour n ⩽ 3 par le calcul direct (modèle neuf). [oui]
+- P3 Droite de régression « par calcul », formules données dans l'énoncé. [dans le point]
+- P4 Ajustement au jugé et méthode de Mayer hors programme : 3fec6b41 non tagué, modèle neuf pour 327. [oui]
+- P5 Bayes en T_COMP : 69a05f98 suffit, ou modèle « test médical » (sensibilité, spécificité). [à trancher]
+- P6 Déciles : série brute et lecture graphique (classes) dans un même modèle. [oui, une variation chacune]
+
+### Décisions (David, 2026-12-11)
+
+« je valide » : toutes les recommandations ci-dessus. Puis « je te suis » sur les trois restantes :
+
+- **F2** : les variations 2ˣ = 49 / 8ˣ = 16 de d3301f2d et 14036c68 sont corrigées en place avec une exponentielle
+  (e^{2x} = 49) ; les deux modèles restent au niveau.
+- **F6** : 928de202 n'est pas rattaché (222 a trois modèles plus sûrs).
+- **P5** : 69a05f98 rattaché à 302 (lot 0a) ; lire a9c71276 « Test de dépistage » (T_SPE) : rattaché s'il tient, sinon
+  modèle neuf « test médical » (sensibilité et spécificité définies dans l'énoncé).
+- **Question d'accès du lot 0a** approuvée : les classes de Tle compl. voient les modèles rattachés ; personne ne perd rien.
+
+## 5. Suite prévue (après les réponses)
+
+1. **Lot 0** : migration de tags (≈ 43 points couverts sans écrire de modèle) + retouches de variations tranchées
+   (§ 7 de la démarche : instantané d'abord) + déplacements de points (S4, I1) s'ils sont acceptés.
+2. **Lots de modèles neufs**, un thème par lot, 3 à 10 modèles : suites et limites ; ln et dérivées ;
+   intégration ; lois discrètes ; lois à densité ; statistique à deux variables ; démonstrations ; algorithmes.
+
+## 6. Lot 0a : rattachements tels quels (2026-12-11)
+
+`scripts/questions/tcomp-0a-rattachements/` : 73 modèles publiés exportés de la prod, champ `rangement`
+(`niveauxAjoutes: T_COMP` sauf a80a780f, déjà au niveau ; un `pointsAjoutes` TCOMP chacun). Migration générée
+`20261211095355_questions_tcomp_0a_rattachements_rangement_tags.sql` et sa fixture : aucun refus ; test
+`migrations-rangement-tags` vert (409). Points couverts en plus : 203, 216, 222, 226, 227, 241, 244, 246, 248, 256,
+257, 258, 260, 261, 262, 263, 274, 275, 282, 283, 284, 286, 289, 292, 296, 303, 317, 318, 319, 320, 324, 325, 330,
+333, 339, 341, 348, 349, 352, 356, 358, 377, 379 (+ 302 au niveau, bonus 249 et 251).
+Réserves retenues (dans la borne) : eeb72d3a (261), 04e65a91 (296), 43f277b2 (203, exemple qui oscille, S1).
+Mergé (#3855), `db:migrate` joué le 2026-12-11, relu en prod : 121 / 179 points couverts, 0 modèle T_COMP non
+publié, trigger `updated_at` à `O`. Écarté : dc5ae580, 303aeac2 (réserves), 928de202 (F6), 85a3aec6 (F7).
+
+## 7. Lot 0b : déplacements de points et retags (2026-12-11)
+
+Worktree `ubumaths-wt-questions-tcomp-lot0b`, branche `feat/questions-tcomp-lot0b`. Relevé MCP (prod, lecture seule) :
+
+- Points 221, 334-338 sur « Limites de fonctions › opérations », **354** sur « Intégrale et aire › aire algébrique » :
+  aucun tag (ni modèle ni exercice), le déplacement ne casse rien. Cibles actives : « limites usuelles »
+  (`d4b6eedb`), « Calcul d'intégrales › positivité et inégalités » (`0cc8d703`).
+- 81ff485d (sous-notion « solution constante », tag TCOMP-208) → 213, sur ce nœud : accepté par la règle.
+- 7a0b795c (notion « Valeur moyenne », TCOMP-269 + TSPE-609) → 355, même notion : accepté.
+- dd0ee69a (« positivité et inégalités », TSPE-489) + TCOMP-354 après le déplacement : accepté.
+- a9c71276 « Test de dépistage » : niveaux **{1_SPE, T_TECHNO}** (pas T_SPE), sous-notion « probabilités totales »,
+  tags 1SPE-340, TTECHNO-056 ; + T_COMP et TCOMP-302 (sur la notion) : accepté.
+- ⚠️ **a6b6db45** porte **TSPE-441** (« Limites en 0 et en +∞ » du ln), posé sur « Logarithmes › courbe ». Le
+  déplacer sur « limites usuelles » casse ce tag (règle du nœud) : la recommandation S4 ne l'avait pas vu.
+  Q8 posée à David. (TSPE-441 a un autre modèle, 99326dee.)
+
+**Décisions (David, 2026-12-11)** : Q8 = (a), a6b6db45 n'est pas déplacé (garde TSPE-441) ; 338 aura un modèle neuf
+dans le lot « limites ». Question d'accès : personne ne gagne d'accès (modèles déjà publiés), seul a9c71276 apparaît
+en plus au niveau Tle compl. ; personne ne perd de lecture.
+
+Migration à la main `20261211102140_questions_tcomp_0b_points_et_retags.sql` (gardes : 7 points sur leur nœud
+d'origine et sans tag, 4 modèles publiés aux niveaux et tags exacts du relevé, tout ou rien ; rollback gardé) ; test
+`tests/integration/questions-tcomp-0b-points-et-retags.test.ts` : 12 verts, rouges sans la migration.
+
+Mergé (#3856) après un premier passage rouge de la CI (anciens tests de migration : `seed-curriculum-points-tcomp`,
+`questions-tspe-lot2`, ceux de `later-migrations.ts`), corrigé dans la PR. `db:migrate` joué le 2026-12-11 (seule
+migration en attente), relu en prod : 122 / 179 points couverts.
+
+## 8. Lot 0c : contenu corrigé en place (2026-12-11)
+
+Worktree `ubumaths-wt-questions-tcomp-0c`, branche `feat/questions-tcomp-lot0c`. Dossier
+`scripts/questions/tcomp-0c-contenu/` : modèles exportés de la prod, corrigés par `corriger.py` (rejouable sur un
+export neuf ; chaque correction vérifie l'état de départ). ⚠️ Les rapports `verif-*.md` numérotent les variations
+**à partir de 1**, les fichiers à partir de 0.
+
+Corrigés, specs vertes, rendu relu au tirage (`question:specs --apercu 80`) :
+
+- **F2** d3301f2d v3 `e^{ax} = b` (x = ln b / a), v4 `(eˣ)^u = e^v` ; 14036c68 v3 `e^{ax} <|⩾ b`, v4 `e^{−ax} <|⩾ b`
+  (sens qui change). Les deux modèles gardent leurs niveaux (T_SPE, T_COMP).
+- **S2** 9f14d672 v3 : a ∈ {2, 3, 4, 5} (spec a = −3 remplacée par a = 3).
+- **S3** 98ba277c v3 : encadrement `L − a·0,5ⁿ ⩽ uₙ ⩽ L + b/n`, plus de forme indéterminée à lever.
+- **Affichage** : 04ec9518 v4 `−x + 3` ; 560effd0 v1 `1 − e^{?}` et v0 (corrigé) `e^{2x+x}` ; b52c53d8 v2 `\ln` ;
+  d3301f2d v5 `ln(4x + 0)` (b, d ≠ 0) et `1x = −9` du corrigé.
+
+**Décisions (David, 2026-12-11, « je te suis »)** : ces modèles servent aussi la Tle spé ou la 1re spé, où le
+contenu visé est au programme ; on n'y touche pas.
+
+- **S1** : 849aabbc (1_SPE seul, jamais rattaché ; 203 déjà couvert) reste tel quel.
+- **S6** : 96b59ee9 et b7fd4743 (T_SPE seul, factorielles au programme) restent tels quels ; modèle Python neuf pour
+  218 dans le lot « suites et limites ».
+- **P1** : 1043c29e (« variance », titre non modifiable par migration) reste tel quel ; modèle neuf « Loi de
+  Bernoulli : écart type » pour 359, et 359 retiré de 1043c29e (migration à la main) quand il sera publié.
+- **F1** : 50feeefd reste tel quel ; trois modèles neufs (228, 342, 343) dans le lot « ln et dérivées ».
+
+Migration générée `20261211110424_questions_tcomp_0c_contenu_contenu.sql` (7 modèles, 11 variations corrigées, aucun
+refus) et sa fixture ; `migrations-contenu-publie` vert (695). Question d'accès : aucune (modèles déjà publiés, mêmes
+niveaux et tags).
+
+Mergé (#3857), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 7 modèles
+publiés, aux mêmes niveaux, portent le contenu corrigé, plus aucune trace de l'ancien.
+
+## 9. Lot 1 « suites » : phase 0 (2026-12-11)
+
+Relevé prod (lecture seule) : **57 points** T_COMP sans modèle publié. Le thème « suites et limites » en compte 15,
+coupé en deux lots : **lot 1 « suites »** (206, 207, 208, 211, 215, 217, 218, 332), puis **lot 2 « limites de
+fonctions »** (221, 334-338, 378). Bornes : `tcomp.json` (206 q ⩾ 0 ; 207 0 ⩽ q < 1 ; 208 a ⩾ 0 pour la limite ;
+215, 217, 218 sans borne propre ; 332 admis, sans démonstration).
+
+| #   | Point | Sous-notion (nœud)                             | Modèle                                                    | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                       |
+| --- | ----- | ---------------------------------------------- | --------------------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1  | 206   | Limites de suites › suites géométriques        | Cours : limite de qⁿ, raison positive                     | 1    | q > 1 (1,2 ; 1,5 ; 2 ; 3) → +∞ ; 0 < q < 1 (0,3 ; 0,5 ; 0,8 ; 0,95) → 0 ; q = 1 → 1 (case) ; « pour quels q ⩾ 0 qⁿ → 0 ? » (choix : 0 ⩽ q < 1, q > 1, q = 1, q ⩽ 1)                                                                                 |
+| M2  | 207   | Limites de suites › suites géométriques        | Cours : limite de 1 + q + … + qⁿ, 0 ⩽ q < 1               | 2    | q fraction (2/3, 3/4, 4/5) → 1/(1 − q) ; q décimal (0,2 ; 0,5 ; 0,6 ; 0,8) ; formule du cours en choix (1/(1 − q), 1/(1 + q), q/(1 − q), +∞). Distinct de 708f8a08 (1/r) et de 1ebd1c86                                                             |
+| M3  | 208   | Suites arithmético-géométriques › limite       | Suite arithmético-géométrique : la reconnaître, sa limite | 3    | laquelle est arithmético-géométrique (choix : uₙ₊₁ = 0,8uₙ + 3 / 0,8uₙ + 3n / uₙ² + 3 / uₙ = 0,8n + 3) ; modéliser (« 20 % partent, 300 arrivent » → a = 0,8, b = 300, deux cases) ; 0 < a < 1 → ℓ ; a > 1 → +∞ ou −∞ selon u₀ face à ℓ, u₀ = ℓ → ℓ |
+| M4  | 211   | Suites récurrentes › escalier                  | uₙ₊₁ = f(uₙ) : construire l'escalier                      | 3    | `construire 3` (outil 48, premier modèle publié à s'en servir) : f(x) = √(x + 2) ; f(x) = 0,5x + 2 ; f(x) = 6/(x + 1) (escalier en spirale). Une case par terme                                                                                     |
+| M5  | 215   | Limites de suites › suites géométriques        | Démontrer la limite de 1 + q + … + qⁿ (0 ⩽ q < 1)         | 5    | format Tle spé : Sₙ − qSₙ = 1 − qⁿ⁺¹ (case) ; Sₙ = (1 − qⁿ⁺¹)/(1 − q) (case) ; pourquoi qⁿ⁺¹ → 0 (choix) ; étapes à ranger (` ```ranger `)                                                                                                          |
+| M6  | 217   | Suites récurrentes (notion)                    | Termes successifs : lire un programme Python              | 3    | fonction `u(n)` à boucle `for` ; « que renvoie `u(3)` ? » : uₙ₊₁ = 3uₙ − 2, uₙ₊₁ = uₙ² − 1, uₙ₊₁ = 0,5uₙ + 3 (case, entiers ou décimaux exacts)                                                                                                     |
+| M7  | 217   | Suites récurrentes (notion)                    | Programmer les termes successifs en Python                | 4    | ` ```python-a-ecrire ` : `u(n)` renvoie uₙ ; `termes(n)` renvoie [u₀, …, uₙ]                                                                                                                                                                        |
+| M8  | 218   | Limites de suites (notion, comme 96b59ee9)     | Valeurs approchées de √2, ln 2 et π en Python             | 5    | Héron pour √2 (uₙ₊₁ = (uₙ + 2/uₙ)/2) ; ln 2 = 1 − 1/2 + 1/3 − … ; π = 4(1 − 1/3 + 1/5 − …) (Leibniz) ; chacune à écrire. Sans factorielle (S6)                                                                                                      |
+| M9  | 332   | Limites de suites › comparaison et encadrement | Passage à la limite dans une inégalité                    | 2    | uₙ ⩽ 3 et uₙ → ℓ : ℓ ⩽ 3 (choix) ; piège uₙ < 3 ⇒ ℓ ⩽ 3 seulement (uₙ = 3 − 1/(n + 1)) ; 2 ⩽ uₙ ⩽ 5 ⇒ 2 ⩽ ℓ ⩽ 5 ; contexte (température toujours ⩾ 18 °C)                                                                                           |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : M3 sur la sous-notion « limite » (vide aujourd'hui), le point 208 étant sur la notion ; M6, M7 sur la
+notion « Suites récurrentes » (point 217 sur la notion) ; M8 sur la notion « Limites de suites ».
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L1 Découpage : lot 1 « suites » (9 modèles ci-dessus), puis lot 2 « limites de fonctions ». [oui]
+- L2 Point 217 : deux modèles (lire, puis écrire), comme la Tle spé. [oui]
+- L3 Point 218, π : somme de Leibniz (déterministe, se vérifie) plutôt que Monte-Carlo (hasard). [Leibniz]
+- L4 M3 : variation a > 1 (la suite part vers +∞ ou −∞), dans la borne a ⩾ 0. [oui]
+
+**Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations.
+
+Écrit : `docs/wip/questions/lot-tcomp-1-suites.py` → `scripts/questions/tcomp-1-suites/` (9 fichiers, champ
+`rangement`). Simulation `create-questions` toute verte (70 specs), `sonde-courbes` 0 problème (escalier de M4).
+Pièges vus : les messages des erreurs prévues sont réécrits avec des espaces (`$q > 1$`), à écrire ainsi dans les
+specs ; la réponse d'un ` ```ranger ` à 5 étapes dans l'ordre est `4 0 1 2 3` (mélange tiré par le générateur).
+Essai en base locale (copie des fichiers, ids locaux hors du dossier du lot) : 9 brouillons créés ; aperçu admin
+vu à l'écran (`pnpm voir --chrome`) pour M4 (escalier, cases u₁ u₂ u₃), M5 (étapes à ranger), M6, M8 : 0 erreur de console.
+
+PR des fichiers mergée (#3859). Brouillons créés en prod par David le 2026-12-11 : 22d00398 (M1), 9105f61f (M2),
+ba3ddc52 (M3), 37192c60 (M4), bb6dedba (M5), bd1cb5fb (M6), 3fc4d098 (M7), 4c1a5c19 (M8), f8b8ca36 (M9), relus en
+base (draft, T_COMP, sans nœud). Migration générée `20261211122917_questions_tcomp_1_suites_rangement_tags.sql` et sa
+fixture : aucun refus ; `migrations-rangement-tags` vert (414), **rouge sans la migration** (4 tests du lot) ;
+`security-auditor` : aucun finding bloquant. Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
+
+Mergé (#3862), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 9 brouillons sur leur
+nœud, chacun avec son point. Relecture : `/dev/modeles?noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542&statut=draft`
+(branche « Suites » de Tle compl., brouillons : exactement les 9 du lot).
+Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun verdict en base ; `publier-lot.ts` en
+simulation : 9 brouillons passent le contrôle.
+Publié par David le 2026-12-11 (`publier-lot.ts --publier`) : 9/9 `published`, relu en base ; 130 / 179 points couverts.
+
+## 10. Lot 2 « limites de fonctions » : phase 0 (2026-12-11)
+
+Relevé prod (lecture seule) : les points 221, 334-338 (sous-notion « Limites de fonctions › limites usuelles ») et
+378 (notion « Limites de fonctions ») n'ont **aucun modèle**. La sous-notion « limites usuelles » n'a qu'un modèle,
+6d611634 (k xⁿ, k/xⁿ, k√x : Tle spé, déjà tagué TCOMP-333 ; un seul point TCOMP par modèle, donc pas retaguable).
+Les modèles de limites avec ln ou exp de la Tle spé sont rangés ailleurs (« Logarithmes › courbe »,
+« croissances comparées ») : la règle du nœud interdit de les taguer. a6b6db45 garde TSPE-441 (Q8).
+Bornes : `tcomp.md` (limites de référence, opérations admises, composition et comparaison « en contexte »,
+**pas de croissances comparées** ; ltc-1 : données par l'énoncé si besoin).
+
+| #   | Point | Sous-notion (nœud)                      | Modèle                                             | Niv. | Variations (forme de réponse)                                                                                                                                                                                                         |
+| --- | ----- | --------------------------------------- | -------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| N1  | 221   | Limites de fonctions › limites usuelles | Cours : limites de la fonction carré               | 1    | lim x² en +∞ / en −∞ (case) ; lire sur la courbe (` ```courbe `, choix +∞ / −∞ / 0) ; a + b x² (b ≠ 0, signe de b) en ±∞ (case)                                                                                                       |
+| N2  | 334   | idem                                    | Cours : limites de la fonction cube                | 1    | lim x³ en +∞ / −∞ (case) ; piège « en −∞ » (−∞, pas +∞) ; courbe ; a + b x³ en ±∞ (case)                                                                                                                                              |
+| N3  | 335   | idem                                    | Cours : limite de la fonction racine carrée        | 1    | lim √x en +∞ (case) ; « en −∞ ? » → non définie (choix) ; a + b√x en +∞ (case)                                                                                                                                                        |
+| N4  | 336   | idem                                    | Cours : limites de la fonction inverse             | 1    | 1/x en +∞, −∞ (0) ; en 0 à droite (+∞), à gauche (−∞) (case) ; courbe et asymptotes (choix) ; a + b/x en ±∞ et en 0⁺ / 0⁻ (case)                                                                                                      |
+| N5  | 337   | idem                                    | Cours : limites de la fonction exponentielle       | 1    | eˣ en +∞ (+∞), en −∞ (0) (case) ; courbe (choix) ; a + b eˣ en ±∞ (case) ; e^{−x} en +∞ (0) : composition f(ax + b) du programme                                                                                                      |
+| N6  | 338   | idem                                    | Cours : limites de la fonction logarithme          | 1    | ln x en +∞ (+∞), en 0 à droite (−∞) (case) ; « en −∞ ? » → non définie (choix) ; courbe (choix) ; a + b ln x en +∞ (case). Distinct de a6b6db45 (b + a ln x en 0 seulement)                                                           |
+| N7  | 378   | Limites de fonctions (notion)           | Limites en contexte : le comportement à long terme | 3    | température T(t) = 20 + 60 e^{−0,1t} → 20 °C ; coût moyen C(x)/x = a + b/x → a ; concentration C(t) = c(1 − e^{−kt}) → c ; population P(t) = 1000 − 800 e^{−0,05t} ; une case pour la limite, une phrase à choisir pour l'interpréter |
+
+Chaque modèle : erreurs prévues (trois par case : signe de b oublié, limite de la fonction voisine, 0 à la place de
+±∞…), un coup de pouce par variation (« quelle est la limite de x³ en −∞ ? »), `testSpecs` justes et fausses.
+Rangement : N1-N6 sur « limites usuelles », N7 sur la notion « Limites de fonctions ».
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L5 Découpage : un modèle par fonction de référence (6) + un modèle « en contexte » pour 378, soit 7 modèles. [oui]
+- L6 Dans les modèles de cours, aller jusqu'à « a + b·f(x) » (opérations admises, un seul pas) mais pas plus loin
+  (pas de somme de deux fonctions de référence, pas de produit). [oui : la combinaison relève de 230, déjà couvert]
+- L7 « Racine carrée en −∞ » et « ln en −∞ » : variation-piège « la question n'a pas de sens » (QCM). [oui]
+- L8 N7 : les quatre contextes ci-dessus, sans croissance comparée (tous de la forme a + b e^{−kt} ou a + b/x). [oui]
+
+**Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations L5-L8.
+
+Écrit : `docs/wip/questions/lot-tcomp-2-limites.py` → `scripts/questions/tcomp-2-limites/` (7 fichiers, champ
+`rangement`). Simulation `create-questions` toute verte (73 specs), `sonde-courbes` 0 problème. Pièges vus : messages
+d'erreurs prévues réécrits avec espaces (`$x = 1$`, `$0 < x < 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` d'un
+`\text{…}` à mettre entre `$` ; `e^{-1x}` non nettoyé dans l'énoncé (k ⩾ 2) ; `lim −5eˣ` sans parenthèses → phrase
+« tend aussi vers 0 ». Essai en base locale (copie des fichiers hors du dossier du lot) : 7 brouillons créés ; aperçu
+admin vu à l'écran (`pnpm voir --chrome`) pour N2, N4 (hyperbole et choix des asymptotes, 1/x en 0⁻), N6, N7
+(décimaux `0,2` bien rendus) : 0 erreur de console (hors une coupure réseau passagère). Doublon « (avec x < 0) »
+derrière la case retiré de N4 et N6.

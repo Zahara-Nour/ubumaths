@@ -9,7 +9,7 @@
 	- Typing (« Saisie ») : l'élève tape, la carte se retourne après « Valider », sans chrono
 	- Course aux nombres: All questions at once with time limit
 	- Flash (« Flash-cards ») : l'élève retourne chaque carte et s'auto-évalue, sans chrono
-	- Grand Prix de Phynances (prof, « Mes séries » seulement, `onGrandPrix`) : course de
+	- Grand Prix de Phynances (prof, « Mes séries » et panier, `onGrandPrix`) : course de
 	  chevaux en classe, réglée dans sa propre fenêtre (ADR 0051)
 
 	Un clic sur une carte lance la série, sauf la Course aux nombres : elle
@@ -19,6 +19,7 @@
 	- open: boolean - Dialog open state
 	- onSelect: (mode: TestMode, timeLimit?: number) => void - Callback when mode selected
 	- onGrandPrix?: () => void - présent : carte « Grand Prix » (prof), qui ouvre sa fenêtre
+	- grandPrixDisabledReason?: string | null - présent : carte « Grand Prix » indisponible, et pourquoi
 -->
 
 <script lang="ts">
@@ -37,9 +38,16 @@
 		onSelect: (mode: TestMode, timeLimit?: number) => void;
 		/** Carte « Grand Prix » (prof) : ouvre sa fenêtre de réglages */
 		onGrandPrix?: () => void;
+		/** Carte « Grand Prix » indisponible (que des cartes de cours) : la raison montrée */
+		grandPrixDisabledReason?: string | null;
 	}
 
-	let { open = $bindable(), onSelect, onGrandPrix }: Props = $props();
+	let {
+		open = $bindable(),
+		onSelect,
+		onGrandPrix,
+		grandPrixDisabledReason = null
+	}: Props = $props();
 
 	// State
 	let selectedMode = $state<TestMode | null>(null);
@@ -190,9 +198,17 @@
 				</button>
 			{/each}
 			{#if onGrandPrix}
-				<button type="button" onclick={onGrandPrix} class="text-left transition-all">
+				<button
+					type="button"
+					onclick={onGrandPrix}
+					disabled={grandPrixDisabledReason !== null}
+					aria-describedby={grandPrixDisabledReason ? 'grand-prix-indisponible' : undefined}
+					class="text-left transition-all disabled:cursor-not-allowed disabled:opacity-60"
+				>
 					<Card.Root
-						class="h-full cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg"
+						class={grandPrixDisabledReason
+							? 'h-full'
+							: 'h-full cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg'}
 					>
 						<Card.Header>
 							<div class="flex items-center gap-3">
@@ -206,6 +222,11 @@
 							<p class="mb-3 text-sm text-muted-foreground">
 								Course de chevaux en classe : chaque bonne réponse fait avancer un cheval.
 							</p>
+							{#if grandPrixDisabledReason}
+								<p id="grand-prix-indisponible" class="mb-3 text-sm font-medium">
+									{grandPrixDisabledReason}
+								</p>
+							{/if}
 							<ul class="space-y-1 text-xs text-muted-foreground">
 								{#each GRAND_PRIX_FEATURES as feature (feature)}
 									<li class="flex items-center gap-2">

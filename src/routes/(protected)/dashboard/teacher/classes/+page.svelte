@@ -55,6 +55,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import ClassStatsCard from '#lib/components/ClassStatsCard.svelte';
+	import ClassGroupsCard from '#lib/components/classes/ClassGroupsCard.svelte';
 	import ClassScheduleGrid from '#lib/components/ClassScheduleGrid.svelte';
 	import ScheduleEntryModal from '#lib/components/ScheduleEntryModal.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
@@ -62,7 +63,7 @@
 	import QrCodeButton from '#lib/components/qr/QrCodeButton.svelte';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import { classSignupPath } from '#lib/utils/class-signup-link.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { submitAction, refreshPageData } from '#lib/utils/form-action.ts';
 	import { teacherCache } from '#lib/stores/teacherDashboardCache.svelte.ts';
 	import {
@@ -814,6 +815,16 @@
 							{/if}
 						</Card.Content>
 					</Card.Root>
+
+					<!-- Groupes de la classe (ADR 0054) -->
+					{#if data.classGroupsMap}
+						<ClassGroupsCard
+							classId={classItem.id}
+							className={classItem.name}
+							students={students.map((s) => ({ id: s.id, name: getStudentDisplayName(s) }))}
+							groups={data.classGroupsMap[classItem.id] ?? []}
+						/>
+					{/if}
 				</Tabs.Content>
 			{/each}
 		</Tabs.Root>
