@@ -6,14 +6,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, lot 2 rangé en prod._
+_Mis à jour le 2026-12-11, lot 2 relu, publication à lancer._
 
 - **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10) : 7 brouillons
   en prod, rangés (#3866, migration jouée), en relecture.
-- **Prochaine action** : compter les verdicts en base (`question_template_reviews`), corriger les « À revoir », puis
-  `publier-lot.ts --dir scripts/questions/tcomp-2-limites` en simulation ; David lance `--publier`.
-- **En attente de David** : la relecture dans
-  `/dev/modeles?noeud=T_COMP~e6e7e3e3-bf3c-482c-8e47-275a639b9bfe&statut=draft`.
+- **Prochaine action** : après la publication, relire `published` en base, recompter les points couverts, puis
+  phase 0 du lot suivant (« ln et dérivées » : 228, 342, 343…).
+- **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-2-limites
+--publier` (relecture validée, simulation verte).
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
   `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé.
 - **Worktree / branche** : aucun.
@@ -314,3 +314,5 @@ session ; `migration list --linked` vide le 2026-12-11. Relu en prod : les 7 bro
 usuelles », c7aa6bcf sur « Limites de fonctions »), un point chacun. Relecture :
 `/dev/modeles?noeud=T_COMP~e6e7e3e3-bf3c-482c-8e47-275a639b9bfe&statut=draft` (notion « Limites de fonctions » de
 Tle compl., brouillons : exactement les 7 du lot).
+Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun verdict en base ; `publier-lot.ts` en
+simulation : 7 brouillons passent le contrôle.
