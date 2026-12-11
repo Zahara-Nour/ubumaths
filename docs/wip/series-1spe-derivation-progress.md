@@ -5,13 +5,14 @@
 _Mis à jour le 2026-12-11, phase 0 du lot validée._
 
 - **État** : découpage, composition (page https://claude.ai/artifact/TQZtrHRUFNnfyzr63jp6vY) et phase 0 du lot
-  (41 modèles) validés. Lot en écriture : →
-  .
-- **Prochaine action** : écrire le lot, simulation, essai local, page à cocher, puis brouillons créés en prod par David.
+  (41 modèles) validés. Lot en écriture : `docs/wip/questions/series-1spe-derivation.py` →
+  `scripts/questions/1spe-series-derivation/`.
+- **Prochaine action** : écrire le lot, simulation, essai local, page à cocher, puis brouillons créés en prod par
+  David.
 - **En attente de David** : rien.
-- **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre ; journal tenu sur la branche (main
-  verrouillé par un le 2026-12-11).
-- **Worktree / branche** : , .
+- **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre ; journal tenu sur la branche (`main`
+  verrouillé par un `deploy:prod` le 2026-12-11).
+- **Worktree / branche** : `../ubumaths-wt-series-1spe-derivation`, `feat/series-1spe-derivation`.
 
 ## Chapitre (prod, lecture seule, 2026-12-11)
 
@@ -83,7 +84,7 @@ rangée sous « Généralités sur les fonctions ».
 ## Composition (validation 2)
 
 Page à cocher par série : https://claude.ai/artifact/TQZtrHRUFNnfyzr63jp6vY (export de la prod en lecture seule,
-, puis rangement par série ; capacité pour les verdicts). = . **33 séries,
+`page-a-cocher.ts`, puis rangement par série ; capacité `db` pour les verdicts). `×n` = `quantity`. **33 séries,
 193 questions tirées de l'existant, 41 modèles à écrire.**
 
 | #   | Série                                                                           | Modèles (× quantité) (questions)                                                                                                                                                                                                        | À écrire                                                                                                                                                                                                                                                                   |
@@ -124,12 +125,12 @@ Page à cocher par série : https://claude.ai/artifact/TQZtrHRUFNnfyzr63jp6vY (e
 
 Recommandations, **validées par David le 2026-12-11 (« je valide »)** :
 
-1. **Exponentielle écartée** : , , , , , , ,
-   , , → chapitre « Fonction exponentielle ».
-2. **** pour 3 modèles de cours : , , . Doublons de 1re
-   techno écartés : , , , , .
-3. gardé ×2, sa variation eˣ ≥ 1 + x comprise.
-4. écarté (forme canonique, sans dérivation).
+1. **Exponentielle écartée** : `2f0add65`, `496f958d`, `4c5c5839`, `cffdd283`, `9765d776`, `15d3aaa0`, `a86fc757`,
+   `9a04eb9f`, `c7b5130d`, `f61ddbbb` → chapitre « Fonction exponentielle ».
+2. **`niveauxAcceptes: 1_TECHNO`** pour 3 modèles de cours : `5643abd0`, `382171b6`, `9b89e676`. Doublons de 1re
+   techno écartés : `06bee149`, `14b60caa`, `77a599ef`, `8efb084c`, `531a7080`.
+3. `3fa3af6c` gardé ×2, sa variation eˣ ≥ 1 + x comprise.
+4. `6ea9ece7` écarté (forme canonique, sans dérivation).
 5. Séries longues gardées : Usuelles · Cours (13, 6 petits choix), Variations · Applications (14, 8 démarches) ;
    Opérations · Applications ramenée à 11.
 6. Bilans : un exemplaire de chaque modèle évaluable de la partie (ni algorithme, ni démonstration, ni carte) + les
@@ -138,8 +139,8 @@ Recommandations, **validées par David le 2026-12-11 (« je valide »)** :
 
 ## Lot des modèles : phase 0 (validation 3, validée par David le 2026-12-11, « je valide »)
 
-**41 modèles neufs**, en brouillon, , un point de 1re spé par modèle. Marqueur « question de
-cours » sur les Cours et les Méthodes ; **6 cartes** (, modèles à part, jamais en bilan). Chaque
+**41 modèles neufs**, en brouillon, `grades: ['1_SPE']`, un point de 1re spé par modèle. Marqueur « question de
+cours » sur les Cours et les Méthodes ; **6 cartes** (`courseCard`, modèles à part, jamais en bilan). Chaque
 variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreurs prévues. Méthodes : choix simple
 ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès : personne ne lit rien de neuf
 (brouillons, visibles des seuls admin et prof).
