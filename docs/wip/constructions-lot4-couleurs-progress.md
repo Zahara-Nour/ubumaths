@@ -1,22 +1,20 @@
 ---
 title: Colorier les pages du lot 4 de /constructions avec zone — journal
 date: 2026-12-11
-status: mergé (#3876), db:migrate après deploy:prod
+status: livré en prod, avis de David attendu sur un écart
 ---
 
 # Colorier les pages du lot 4 de `/constructions` (`zone`)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3876 (mergée, sans `db:migrate`)._
+_Mis à jour le 2026-12-11, après #3876 et le `db:migrate`._
 
-- **État** : scripts coloriés et migration `20261211154811` sur `main` ; migration jouée en LOCAL
-  seulement, PAS en prod. Worktree retiré.
-- **Prochaine action** : `zone` est en prod (v0.147.0, 2026-12-11 16:51) ; garde revérifiée (md5 des
-  5 scripts = « avant ») ; seule `20261211154811` en attente. `pnpm db:migrate` refusé à Claude par
-  le classifieur → **David lance `! cd ~/Coding/js/ubumaths && pnpm db:migrate`**, puis Claude
-  vérifie md5 en prod = source.
-- **En attente de David** : ce `db:migrate` ; avis sur « zones d'un coup » (§ 4, écart 1).
+- **État** : LIVRÉ. #3876 mergée, `zone` en prod (v0.147.0), `db:migrate` lancé par David le
+  2026-12-11 ; md5 des 5 scripts en prod = source (lecture seule). Les 5 pages finissent coloriées.
+- **Prochaine action** : selon la réponse de David sur l'écart 1 (§ 4) : rien (clore et archiver
+  le journal) ou une retouche « vraiment d'un coup » (une zone par rosace, ou moteur).
+- **En attente de David** : avis sur « zones d'un coup » (§ 4, écart 1).
 - **Pièges en cours** : ne jamais `db:migrate` avant le deploy (pages publiées) ; commande
   `retouches-lot4`, pas `retouches`.
 - **Worktree / branche** : aucun (travail suivant depuis le dépôt principal).
