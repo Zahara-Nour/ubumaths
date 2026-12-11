@@ -24,6 +24,19 @@ import { capSessionCookieOptions } from '#lib/utils/session-cookies.ts';
 
 const logger = createServerLogger('server/supabase.ts');
 
+/**
+ * Erreur de `auth.getUser()` qui ne dit rien de la session :
+ * - `AuthRetryableFetchError` : réseau coupé ou passerelle en échec ;
+ * - `AuthUnknownError` : réponse illisible (page d'erreur d'un proxy) ;
+ * - `AuthApiError` en 5xx : serveur d'authentification en panne.
+ * Les autres (`AuthSessionMissingError`, `AuthInvalidJwtError`, 4xx, et
+ * `AuthInvalidTokenResponseError` malgré son code 500) disent « pas de session valide ».
+ */
+export function isAuthServerUnavailable(error: { name?: string; status?: number }): boolean {
+	if (error.name === 'AuthRetryableFetchError' || error.name === 'AuthUnknownError') return true;
+	return error.name === 'AuthApiError' && (error.status ?? 0) >= 500;
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
 	logger.trace('Creating server client for URL:', PUBLIC_SUPABASE_URL);
 
@@ -66,11 +79,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 	 * - We only need the verified user object for authorization checks
 	 * - The client-side Supabase client handles session management automatically
 	 *
-	 * PERFORMANCE OPTIMIZATION:
-	 * - Added 15-second timeout to prevent hanging on slow Supabase connections
-	 * - Falls back to no user if timeout is reached
+	 * DÉLAI ET PANNES (2026-12-11) :
+	 * - 15 s au plus pour le serveur d'authentification ;
+	 * - délai dépassé, erreur réseau ou erreur 5xx → `{ user: null, unavailable: true }` :
+	 *   la session n'est PAS jugée invalide, le hook répond 503 (réessayer) sans déconnecter ;
+	 * - jeton refusé (4xx) ou absent → `{ user: null }` : visiteur non connecté.
 	 *
-	 * @returns {Object} { user } - Verified user object (or null if not authenticated)
+	 * @returns {Object} { user, unavailable? }
 	 */
 	event.locals.safeGetSession = async () => {
 		logger.trace('Verifying user with Supabase auth server...');
@@ -93,18 +108,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 				error
 			} = await withTimeout(event.locals.supabase.auth.getUser(), 15000);
 
-			// If verification fails, return null (user not authenticated)
-			if (error || !user) {
-				// No logging needed - unauthenticated state is normal and expected
-				return { user: null };
+			if (error && isAuthServerUnavailable(error)) {
+				logger.error('Auth server unavailable in safeGetSession:', error.message);
+				return { user: null, unavailable: true };
 			}
+			// Jeton refusé ou absent : visiteur non connecté (cas normal, pas de journal)
+			if (error || !user) return { user: null };
 
-			// User verified successfully (no need to log on every request)
 			return { user };
 		} catch (error) {
-			// Timeout or other error - log and return no user
+			// Délai dépassé ou exception : on ne sait pas si la session est valide
 			logger.error('Error in safeGetSession:', error);
-			return { user: null };
+			return { user: null, unavailable: true };
 		}
 	};
 

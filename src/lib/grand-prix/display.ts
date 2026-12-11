@@ -238,3 +238,30 @@ export function scoreLabel(q: QuestionScore): string {
 	const total = q.correctCount + q.wrongCount;
 	return `${q.correctCount} juste${q.correctCount > 1 ? 's' : ''} sur ${total}`;
 }
+
+/** Qui lit le message : l'élève (tutoiement) ou le prof (infinitif, comme le reste de son écran) */
+export type RaceVoice = 'eleve' | 'prof';
+
+const SIGNED_OUT: Record<RaceVoice, string> = {
+	eleve: 'Tu as été déconnecté : reconnecte-toi, puis rouvre la course.',
+	prof: 'Session expirée : se reconnecter, puis rouvrir la course.'
+};
+const RACE_UNAVAILABLE: Record<RaceVoice, string> = {
+	eleve: 'Le Grand Prix est indisponible, réessaie dans un instant.',
+	prof: 'Le Grand Prix est indisponible, réessayer dans un instant'
+};
+
+/**
+ * Message d'une requête refusée par une API du Grand Prix.
+ *
+ * Un 401 (session perdue) disait « indisponible » : le prof réessayait en vain
+ * d'arrêter la course (2026-12-11). Le corps `{ error }` du serveur prime (503 « le serveur
+ * est lent », 409, 400…) ; sinon, message par défaut.
+ */
+export function raceFailureMessage(status: number, body: unknown, voice: RaceVoice): string {
+	if (status === 401) return SIGNED_OUT[voice];
+	if (body && typeof body === 'object' && 'error' in body && typeof body.error === 'string') {
+		return body.error;
+	}
+	return RACE_UNAVAILABLE[voice];
+}

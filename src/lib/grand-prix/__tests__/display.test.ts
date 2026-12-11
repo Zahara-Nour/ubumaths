@@ -11,7 +11,8 @@ import {
 	scoreLabel,
 	silkOf,
 	SILKS,
-	withStrides
+	withStrides,
+	raceFailureMessage
 } from '../display';
 import { MAX_SOLO_RIDERS } from '../rules';
 
@@ -78,5 +79,31 @@ describe('Grand Prix : écrans', () => {
 		expect(unranked.map((q) => q.position)).toEqual([2, 4]);
 		expect(scoreLabel({ position: 1, correctCount: 4, wrongCount: 7 })).toBe('4 justes sur 11');
 		expect(scoreLabel({ position: 1, correctCount: 1, wrongCount: 0 })).toBe('1 juste sur 1');
+	});
+});
+
+describe('Grand Prix : message d’une requête refusée', () => {
+	it('401 : session perdue, même si le corps porte un message (2026-12-11)', () => {
+		expect(raceFailureMessage(401, { message: 'Non autorisé' }, 'prof')).toBe(
+			'Session expirée : se reconnecter, puis rouvrir la course.'
+		);
+		expect(raceFailureMessage(401, null, 'eleve')).toBe(
+			'Tu as été déconnecté : reconnecte-toi, puis rouvre la course.'
+		);
+	});
+
+	it('le message du serveur prime (503 « lent », 409…)', () => {
+		expect(
+			raceFailureMessage(503, { error: 'Le serveur est lent, réessaie dans un instant' }, 'eleve')
+		).toBe('Le serveur est lent, réessaie dans un instant');
+	});
+
+	it('sans message : « indisponible », au registre du lecteur', () => {
+		expect(raceFailureMessage(500, null, 'prof')).toBe(
+			'Le Grand Prix est indisponible, réessayer dans un instant'
+		);
+		expect(raceFailureMessage(502, 'html', 'eleve')).toBe(
+			'Le Grand Prix est indisponible, réessaie dans un instant.'
+		);
 	});
 });

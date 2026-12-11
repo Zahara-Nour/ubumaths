@@ -39,69 +39,54 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/auth.ts');
 
+/** Ce que rend la lecture du profil : trouvé, absent, ou base indisponible */
+export type ProfileLookup =
+	| { status: 'found'; profile: Profile }
+	| { status: 'missing' }
+	| { status: 'unavailable'; reason: string };
+
+/** Au-delà, la lecture du profil compte comme « base indisponible » */
+export const PROFILE_TIMEOUT_MS = 10_000;
+
 /**
- * Get the user's profile from the database
+ * Lit le profil (et son rôle) d'un utilisateur authentifié.
  *
- * Fetches the complete profile record for an authenticated user, including their role.
- * This is the PRIMARY source of truth for user roles in the application.
- *
- * ROLE-BASED DASHBOARD PATTERN:
- * The profile contains the 'role' field ('student' | 'teacher' | 'admin') which
- * determines what dashboard view and features the user has access to.
- *
- * @param supabase - The Supabase client instance (from event.locals.supabase)
- * @param userId - The authenticated user's ID (from session.user.id)
- * @returns Profile object with role, or null if not found
- *
- * @example
- * ```typescript
- * // In +layout.server.ts or +page.server.ts
- * const { user } = await safeGetSession();
- * const profile = await getUserProfile(supabase, user.id);
- *
- * // Profile contains:
- * // - id: string
- * // - email: string
- * // - full_name: string | null
- * // - role: 'student' | 'teacher' | 'admin'  <- Used for dashboard routing
- * // - created_at, updated_at: timestamps
- * ```
+ * Trois issues, à ne jamais confondre (2026-12-11 : une base lente pendant un Grand
+ * Prix comptait comme « profil absent », et le hook DÉCONNECTAIT dix élèves) :
+ * - `found` : le profil existe ;
+ * - `missing` : la base a répondu, aucune ligne — seul cas qui justifie une déconnexion ;
+ * - `unavailable` : délai dépassé, erreur réseau ou erreur de la base — on réessaie, on ne
+ *   déconnecte personne.
  */
-export async function getUserProfile(
+export async function loadUserProfile(
 	supabase: SupabaseClient<Database>,
-	userId: string
-): Promise<Profile | null> {
+	userId: string,
+	timeoutMs: number = PROFILE_TIMEOUT_MS
+): Promise<ProfileLookup> {
+	let timer: ReturnType<typeof setTimeout> | undefined;
 	try {
-		// Add 10-second timeout to prevent hanging on slow database queries
-		const profilePromise = supabase.from('profiles').select('*').eq('id', userId).single();
-
-		const timeoutPromise = new Promise<never>((_, reject) =>
-			setTimeout(() => reject(new Error('Profile fetch timeout')), 10000)
-		);
-
-		// Query the profiles table for this user's record (with timeout)
+		const profilePromise = supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+		const timeoutPromise = new Promise<never>((_, reject) => {
+			timer = setTimeout(() => reject(new Error('Profile fetch timeout')), timeoutMs);
+		});
 		const { data, error: err } = await Promise.race([profilePromise, timeoutPromise]);
 
 		if (err) {
-			// Log detailed error info for debugging
 			logger.error('Error fetching user profile:', {
 				userId,
 				errorCode: err.code,
-				errorMessage: err.message,
-				errorDetails: err.details,
-				errorHint: err.hint
+				errorMessage: err.message
 			});
-			return null;
+			return { status: 'unavailable', reason: err.message };
 		}
-
-		// Return the profile with role information
-		return data;
-	} catch (error) {
-		logger.error('Timeout or error fetching user profile:', {
-			userId,
-			error: error instanceof Error ? error.message : String(error)
-		});
-		return null;
+		if (!data) return { status: 'missing' };
+		return { status: 'found', profile: data };
+	} catch (e) {
+		const reason = e instanceof Error ? e.message : String(e);
+		logger.error('Timeout or error fetching user profile:', { userId, error: reason });
+		return { status: 'unavailable', reason };
+	} finally {
+		clearTimeout(timer);
 	}
 }
 

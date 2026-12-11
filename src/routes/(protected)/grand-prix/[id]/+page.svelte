@@ -16,7 +16,7 @@
 	import Horse from '#lib/components/grand-prix/Horse.svelte';
 	import SilkBadge from '#lib/components/grand-prix/SilkBadge.svelte';
 	import '#lib/components/grand-prix/grand-prix.css';
-	import { laneLetter, placeLabel } from '#lib/grand-prix/display.ts';
+	import { laneLetter, placeLabel, raceFailureMessage } from '#lib/grand-prix/display.ts';
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
 	import { STUMBLE_SECONDS, TEAMS } from '#lib/grand-prix/rules.ts';
 	import { toDisplayInstance } from '#lib/questions/public-question.ts';
@@ -44,6 +44,8 @@
 	let lastCorrect = $state(false);
 	let sending = $state(false);
 	let abandoned = $state(false);
+	/** Session perdue déjà signalée : un seul toast, pas un par relecture */
+	let signedOutWarned = false;
 	let stumbleTimer: ReturnType<typeof setInterval> | null = null;
 	/** Change à chaque envoi refusé : la carte de question est remontée, de nouveau répondable */
 	let attempt = $state(0);
@@ -78,6 +80,12 @@
 		const response = await fetch(`/api/grand-prix/${rider.raceId}/me`);
 		if (response.status === 404) {
 			abandoned = true;
+			return;
+		}
+		if (response.status === 401) {
+			// Session perdue : la relecture silencieuse laisserait l'écran figé sans rien dire
+			if (!signedOutWarned) toaster.error(raceFailureMessage(401, null, 'eleve'));
+			signedOutWarned = true;
 			return;
 		}
 		if (!response.ok) return;
@@ -124,7 +132,8 @@
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok) {
 				// Course finie, pas la bonne question, trébuchement : l'état du serveur fait foi
-				if (response.status !== 409) toaster.error(bodyField(body, 'error') ?? UNAVAILABLE);
+				if (response.status !== 409)
+					toaster.error(raceFailureMessage(response.status, body, 'eleve'));
 				const stumbledUntil = bodyField(body, 'stumbledUntil');
 				if (response.status === 409 && stumbledUntil) startStumble(stumbledUntil);
 				attempt += 1;

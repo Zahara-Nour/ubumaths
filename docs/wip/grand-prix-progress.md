@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-11, ouverture du chantier._
 
-- **État** : diagnostic fait, phase 0 écrite (ci-dessous), aucun code.
-- **Prochaine action** : réponse de David à la phase 0, puis tests rouges de la PR 1 (hook).
-- **En attente de David** : validation des comportements A et B, et des questions B1 à B3.
+- **État** : phase 0 validée (A, B, B1 oui, B2 oui, B3 répondu) ; PR 1 (hook) en cours.
+- **Prochaine action** : tests rouges de la PR 1, puis PR 2 (signalement) en reproduisant B3 en local.
+- **En attente de David** : rien.
 - **Pièges en cours** : la course du 2026-12-11 à 16 h 50 ne dit rien des questions « qui plantent » (élèves déconnectés à 16 h 52, pas bloqués par la question).
 - **Worktree / branche** : `../ubumaths-wt-grand-prix` · `fix/grand-prix-deconnexion`.
 
@@ -58,3 +58,21 @@ Questions :
 - **B3** : « bloqués », c'est quoi exactement : la question **ne s'affiche pas**, le **clavier ne
   répond plus**, ou la réponse est **refusée alors qu'elle est juste** ? (Le rapport capte les trois
   cas, mais la cause ne sera pas la même.)
+
+### Décisions de David (2026-12-11)
+
+- A et B validés. **B1 : oui** (la question signalée est sautée, ni juste ni fausse). **B2 : oui**
+  (compteur discret sur l'écran prof).
+- **B3** : « l'élève validait, puis sa réponse disparaissait » (la question restait).
+
+### Piste B3 (à reproduire en local, PR 2)
+
+- Côté élève (`src/routes/(protected)/grand-prix/[id]/+page.svelte`, `submit`), un refus **409**
+  vide la réponse (`attempt += 1`) **sans aucun message** : c'est exactement « la réponse disparaît ».
+  Un 401/500 la vide aussi, avec un toast.
+- Suspect n° 1 : « Dresser le tableau de signes d'une fonction lu sur sa courbe » (`5397c20f…`,
+  7 à 10 cases) : course `294d2dc6…`, **4 cavaliers arrêtés au rang 7, une seule réponse
+  enregistrée** sur ce rang. Autres arrêts groupés : « Signe d'une fonction lu sur sa courbe »
+  (`33dffa7a…`, 3), « Seuil … logarithme » (`f1963ef2…`, 2 + 2).
+- Journaux Vercel de l'après-midi illisibles le soir même (la CLI ne rend plus rien au-delà d'environ 1 h) :
+  pour une prochaine fois, les lire pendant la course.

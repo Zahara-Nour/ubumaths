@@ -24,7 +24,8 @@ declare global {
 		}
 		interface Locals {
 			supabase: SupabaseClient<Database>;
-			safeGetSession: () => Promise<{ user: User | null }>;
+			/** `unavailable` : serveur d'authentification injoignable, la session n'est pas jugée */
+			safeGetSession: () => Promise<{ user: User | null; unavailable?: boolean }>;
 			user: User | null;
 			profile: Profile | null;
 			requestId: string;
