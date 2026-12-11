@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, phase 0 du lot validée._
+_Mis à jour le 2026-12-11, lot écrit et essayé en local._
 
-- **État** : découpage, composition (page https://claude.ai/artifact/TQZtrHRUFNnfyzr63jp6vY) et phase 0 du lot
-  (41 modèles) validés. Lot en écriture : `docs/wip/questions/series-1spe-derivation.py` →
-  `scripts/questions/1spe-series-derivation/`.
-- **Prochaine action** : écrire le lot, simulation, essai local, page à cocher, puis brouillons créés en prod par
-  David.
-- **En attente de David** : rien.
+- **État** : 41 modèles écrits (`docs/wip/questions/series-1spe-derivation.py` →
+  `scripts/questions/1spe-series-derivation/`), specs vertes, simulation prod verte (41 à créer, aucun titre en
+  double), essai local fait. Page à cocher : https://claude.ai/artifact/SMHB5dKVvbdiVA4JoqrySC
+- **Prochaine action** : après la création des brouillons en prod, commiter les ids, générer la migration de
+  rangement, PR (`security-auditor`), puis relecture dans `/dev/modeles`.
+- **En attente de David** : lancer la création des brouillons en prod (commande dans « Lot : essai »).
 - **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre ; journal tenu sur la branche (`main`
   verrouillé par un `deploy:prod` le 2026-12-11).
 - **Worktree / branche** : `../ubumaths-wt-series-1spe-derivation`, `feat/series-1spe-derivation`.
@@ -233,3 +233,17 @@ ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès 
 
 1. Établir f(x) ≥ g(x) : étudier les variations de f − g, étapes à ranger — 1SPE-285
 2. Position relative de deux courbes : signe de f − g → au-dessus / au-dessous (choix) — 1SPE-286
+
+## Lot : essai (2026-12-11)
+
+- `question:specs` : 41 modèles importables. Corrigé en route : messages d'erreur réécrits à la résolution
+  (`d(4)` → en mots ; formes `2 x`, `q = 5` recopiées dans les specs) ; J1 demande « sous la forme d'un quotient »,
+  `kx⁻ⁿ` refusé en `bad_form` (`constraintViolations: ['form']`).
+- `create-questions` en simulation contre la prod : 41 « à créer ». Aucun des 41 titres n'existe en prod.
+- `sonde-courbes` : 0 problème (D2, courbe distance-temps et tangente).
+- Base locale : 41 brouillons créés ; page à cocher tirée de la base locale, publiée
+  (https://claude.ai/artifact/SMHB5dKVvbdiVA4JoqrySC, capacité `db`) ; ids locaux retirés des fichiers
+  (diff = 41 lignes `"id"`, puis `git restore`). `/dev/modeles` (serveur du worktree, admin) : 0 erreur de console.
+- Les alertes « sans point · sans nœud » de la page sont attendues : le rangement vient de la migration.
+- **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/questions/1spe-series-derivation --publier`
