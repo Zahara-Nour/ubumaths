@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3870._
+_Mis à jour le 2026-12-11, après la mise en prod de la v0.146.0._
 
-- **État** : point 1 livré sur main (#3870, mergée 14 h 22) ; la v0.145.0 ne sera pas livrée (`deploy:prod` repart toujours de main) · **Prochaine action** : `pnpm deploy:prod` (nouvelle version, Lint court) dès que les 3 migrations des autres sessions (groupes de la distribution, tcomp 2 limites, 1spe dérivation) sont jouées en prod ; vérifier la durée du Lint de cette version · **En attente de David** : points 2 et 3 (non tranchés) · **Pièges en cours** : ne pas jouer soi-même les migrations des autres sessions (`db:migrate` pousse tout) · **Worktree / branche** : retirés par `pr:merger`
+- **État** : point 1 livré (#3870) et mesuré : v0.146.0 en prod le 2026-12-11, Lint de la version 2 min 41 s (contre > 45 min pour la v0.145.0), CI de version 10 min · **Prochaine action** : aucune, sauf si David retient le point 2 (cache ESLint en lecture seule sur les PR) ou le point 3 (alerte de durée pendant la CI de version) · **En attente de David** : points 2 et 3 · **Pièges en cours** : aucun · **Worktree / branche** : aucun
 
 ---
 
@@ -50,3 +50,6 @@ le lint de nuit le plus lent), l'arrêter, faire le point 1, puis relancer `depl
   Revue (`code-reviewer`) : le premier correctif retombait sur tout l'arbre dans ce cas précis →
   au commit de version, ni config, ni dépendances, ni nombre de fichiers ne font relire tout
   l'arbre (la PR qui les change a tout relu ; filet : lint de nuit). Filtre de package.json retiré.
+- 2026-12-11 — Migrations des autres sessions jouées (par elles), `deploy:prod` relancé : v0.146.0
+  en ligne. Lint de la version 14 h 35 → 14 h 37 min 44 (2 min 41 s), CI de version 10 min, Vercel
+  3 min 30. La v0.145.0 n'a jamais été livrée (dépassée par la 0.146.0).
