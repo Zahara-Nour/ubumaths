@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, point 3 codé, PR à ouvrir._
+_Mis à jour le 2026-12-11, après #3875._
 
-- **État** : point 1 livré (v0.146.0) ; point 2 **abandonné** (go de David le 2026-12-11 : « je suis tes recos ») ; point 3 **codé** : seuil 3 ×, une ligne dans la sortie de `deploy:prod`, sans notification (recos suivies) · **Prochaine action** : revue, PR, merge ; l'alerte se verra au prochain `deploy:prod` · **En attente de David** : rien · **Pièges en cours** : le bouchon `gh` de deploy-prod.test.ts compte les `run list` ; l'alerte en ajoute un par attente (`LECTURES_EN_COURS`) · **Worktree / branche** : `ubumaths-wt-lint-version`, `fix/lint-cache-alerte`
+- **État** : les trois points sont réglés. Point 1 livré (v0.146.0) ; point 2 abandonné (sans objet, mesuré) ; point 3 mergé (#3875 : alerte en direct dans `deploy:prod`, job en cours > 3 × sa référence), pas encore en prod · **Prochaine action** : voir l'alerte au prochain `deploy:prod` (rien ne doit sonner sur une CI normale), puis clore le chantier (versement dans `docs/systeme/`, archivage du journal) si David le veut · **En attente de David** : clôture du chantier · **Pièges en cours** : remise à zéro des alertes après une relance de la CI non testée ; pas de délai maximum sur `gh` · **Worktree / branche** : aucun
 
 ---
 
