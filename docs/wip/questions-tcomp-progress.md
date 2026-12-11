@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3877._
+_Mis à jour le 2026-12-11, après #3878._
 
 - **État** : lots 0a-0c, 1 « suites », 2 « limites » en prod et publiés (**137 / 179 points**). Lot 3 « ln et
-  dérivées » (§ 11, 7 modèles) : brouillons en prod, migration de rangement écrite (PR à suivre).
-- **Prochaine action** : PR de rangement, CI, merge, `db:migrate`, relecture `/dev/modeles`, publication par David.
+  dérivées » (§ 11, 7 modèles) : brouillons en prod, rangés (#3878, `db:migrate` joué).
+- **Prochaine action** : après la relecture, `publier-lot.ts` en simulation, puis publication par David.
   Ensuite lot 4 (223, 340, 232, 234, 243).
-- **En attente de David** : rien.
+- **En attente de David** : relecture dans
+  `/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (les 7 brouillons du lot 3).
 - **Pièges en cours** : messages d'erreurs prévues avec espaces ; `\textcolor` de `\text{}` entre `$` ;
   `-{{k}}x` avec k = 1 non nettoyé ; réponse d'un ` ```ranger ` = ordre affiché. Modèle partagé corrigé en place =
   Tle spé / 1re spé touchées.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-3r`, `feat/questions-tcomp-lot3-rangement`.
+- **Worktree / branche** : aucun (retiré après #3878) ; le lot 4 ouvrira le sien.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -374,3 +375,8 @@ PR des fichiers mergée (#3877). Brouillons créés en prod par David le 2026-12
 Migration générée `20261211163628_questions_tcomp_3_ln_derivees_rangement_tags.sql` et sa fixture : aucun refus ;
 `migrations-rangement-tags` vert (429), **rouge sans la migration** (5 tests du lot). Question d'accès : celle de la
 phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding.
+
+Mergé (#3878), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 7 brouillons sur leur
+nœud (5 sur « fonctions composées », 2 sur « propriétés algébriques »), un point chacun. Relecture :
+`/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (branche « Fonctions » de Tle compl.,
+brouillons : exactement les 7 du lot).
