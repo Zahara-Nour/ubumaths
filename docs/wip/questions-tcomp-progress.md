@@ -10,11 +10,12 @@ _Mis à jour le 2026-12-11, après #3862._
 
 - **État** : lots 0a, 0b, 0c en prod (122 / 179 points). Lot 1 « suites » (§ 9) : 9 modèles neufs (206, 207, 208, 211,
   215, 217 × 2, 218, 332) créés en **brouillon** en prod, rangés et tagués (#3859, #3862, `db:migrate` joué).
-- **Prochaine action** : compter les verdicts de David dans `question_template_reviews` (9 modèles du § 9), corriger
-  les « À revoir », puis `publier-lot.ts --dir scripts/questions/tcomp-1-suites` en simulation, publication par David.
-  Ensuite lot 2 « limites de fonctions » (221, 334-338, 378), puis les autres thèmes du § 5.
-- **En attente de David** : relecture du lot 1 dans
-  `/dev/modeles?noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542&statut=draft`.
+- **Prochaine action** : si les 9 ne sont pas encore publiés (`status`), redonner à David la commande
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-1-suites --publier` (simulation verte le
+  2026-12-11), puis vérifier `published` en base. Ensuite lot 2 « limites de fonctions » (221, 334-338, 378), puis les
+  autres thèmes du § 5.
+- **En attente de David** : la publication du lot 1 (relecture validée par David le 2026-12-11, « je valide la
+  relecture », sans verdict enregistré en base).
 - **Pièges en cours** : messages d'erreurs prévues réécrits avec espaces (`$q > 1$`) ; réponse d'un ` ```ranger ` =
   ordre affiché (5 étapes : `4 0 1 2 3`) ; `-t` de vitest sur ce test = nom du fichier de migration. Toujours :
   modèle partagé corrigé en place = Tle spé / 1re spé touchées ; points déplacés = anciens tests de migration.
@@ -254,3 +255,5 @@ fixture : aucun refus ; `migrations-rangement-tags` vert (414), **rouge sans la 
 Mergé (#3862), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 9 brouillons sur leur
 nœud, chacun avec son point. Relecture : `/dev/modeles?noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542&statut=draft`
 (branche « Suites » de Tle compl., brouillons : exactement les 9 du lot).
+Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun verdict en base ; `publier-lot.ts` en
+simulation : 9 brouillons passent le contrôle.
