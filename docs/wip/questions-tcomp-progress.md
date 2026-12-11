@@ -6,16 +6,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, lot 2 relu, publication à lancer._
+_Mis à jour le 2026-12-11, après la publication du lot 2._
 
-- **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10) : 7 brouillons
-  en prod, rangés (#3866, migration jouée), en relecture.
-- **Prochaine action** : après la publication, relire `published` en base, recompter les points couverts, puis
-  phase 0 du lot suivant (« ln et dérivées » : 228, 342, 343…).
-- **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-2-limites
---publier` (relecture validée, simulation verte).
+- **État** : lots 0a-0c, lot 1 « suites » (§ 9) et lot 2 « limites de fonctions » (§ 10, 7 modèles) en prod et
+  **publiés** : **137 / 179 points** couverts (relu en base le 2026-12-11).
+- **Prochaine action** : phase 0 du lot 3 « ln et dérivées » (228, 342, 343 : trois modèles neufs, F1), puis les
+  autres thèmes du § 5 (intégration avec 269, lois discrètes avec 359…).
+- **En attente de David** : rien.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
-  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé.
+  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé ; réponse d'un ` ```ranger ` = ordre affiché.
+  Toujours : modèle partagé corrigé en place = Tle spé / 1re spé touchées.
 - **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
@@ -316,3 +316,5 @@ usuelles », c7aa6bcf sur « Limites de fonctions »), un point chacun. Relectur
 Tle compl., brouillons : exactement les 7 du lot).
 Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun verdict en base ; `publier-lot.ts` en
 simulation : 7 brouillons passent le contrôle.
+Publié par David le 2026-12-11 (`publier-lot.ts --publier`) : 7/7 `published`, relu en base ; **137 / 179 points**
+couverts.
