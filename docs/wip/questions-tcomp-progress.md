@@ -243,3 +243,9 @@ Pièges vus : les messages des erreurs prévues sont réécrits avec des espaces
 specs ; la réponse d'un ` ```ranger ` à 5 étapes dans l'ordre est `4 0 1 2 3` (mélange tiré par le générateur).
 Essai en base locale (copie des fichiers, ids locaux hors du dossier du lot) : 9 brouillons créés ; aperçu admin
 vu à l'écran (`pnpm voir --chrome`) pour M4 (escalier, cases u₁ u₂ u₃), M5 (étapes à ranger), M6, M8 : 0 erreur de console.
+
+PR des fichiers mergée (#3859). Brouillons créés en prod par David le 2026-12-11 : 22d00398 (M1), 9105f61f (M2),
+ba3ddc52 (M3), 37192c60 (M4), bb6dedba (M5), bd1cb5fb (M6), 3fc4d098 (M7), 4c1a5c19 (M8), f8b8ca36 (M9), relus en
+base (draft, T_COMP, sans nœud). Migration générée `20261211122917_questions_tcomp_1_suites_rangement_tags.sql` et sa
+fixture : aucun refus ; `migrations-rangement-tags` vert (414), **rouge sans la migration** (4 tests du lot) ;
+`security-auditor` : aucun finding bloquant. Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
