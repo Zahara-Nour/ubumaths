@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, ouverture du chantier._
+_Mis à jour le 2026-12-11, après l'état des lieux (§ 3)._
 
-- **État** : chantier ouvert depuis `mon-travail` (préalable à sa PR 2). Rien de codé.
-- **Prochaine action** : état des lieux dans le code (`worksheet_assignments`, `worksheet_assignment_students`, déclinaisons `worksheet_tracks`, guidage, page « Progression »), puis ADR (groupes + modulation par distribution), puis phase 0 (comportements en français, question d'accès) AVANT tout code.
-- **En attente de David** : rien.
-- **Pièges en cours** : nom de groupe jamais visible d'un élève (mineurs) ; ne pas décider seul ; décisions D3 de `versions-fiches` (archive) et ADR 0050.
+- **État** : état des lieux fait (§ 3). Rien de codé.
+- **Prochaine action** : réponses de David aux questions Q1 à Q6 (§ 4), puis ADR, puis phase 0 (comportements, question d'accès).
+- **En attente de David** : Q1 à Q6 (§ 4) ; une ou plusieurs classes par distribution (§ 5).
+- **Pièges en cours** : nom de groupe jamais visible d'un élève (mineurs) ; tout ce que voit l'élève passe par `student_assignment_view` (une seule déclinaison par distribution aujourd'hui) ; ne pas décider seul.
 - **Worktree / branche** : aucun.
 
 ## 1. Origine
@@ -23,3 +23,45 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 3. **La distribution recopie les groupes à sa création** : modifier un groupe de référence ne change pas les distributions passées.
 4. Un élève n'est que dans **un** groupe par distribution ; un élève arrivé ensuite tombe dans « le reste de la classe » ; **le nom d'un groupe n'est jamais visible par un élève** (ni écran, ni PDF, ni adresse, ni réponse d'API).
 5. Chantier à part, **avant la PR 2 de `mon-travail`**. Groupes automatiques : plus tard, sur ce socle.
+
+## 3. État des lieux du code (2026-12-11)
+
+- **Aucune table de groupes** aujourd'hui (ni groupe, ni étiquette d'élève). Tout est à créer.
+- **Distribution d'une fiche** = `worksheet_assignments` : UNE version (`worksheet_version_id`), UNE déclinaison (`worksheet_track_id`), UN niveau de guidage (`guidance_level`), `individualized`, dates, consignes, corrigés. Destinataires : classes (`worksheet_assignment_classes`) et/ou élèves nommés (`worksheet_assignment_students`). Réglages par exercice : `worksheet_assignment_exercise_settings` (corrigé visible).
+- **Historique** : `worksheet_assignment_history` (trigger) garde version + déclinaison successives ; un **ancien membre** lit celles du jour de son départ (ADR 0050, Q30). Le guidage n'est pas historisé.
+- **Ce que lit l'élève** : tout passe par `student_assignment_view(s)` (SECURITY DEFINER, migration `20261204230956`), qui rend version + déclinaison ; les fonctions d'accès aux lignes (`student_has_worksheet_line_access`, `_section_access`, `student_can_report_worksheet_line`, `student_worksheet_line_labels`) s'appuient dessus. **C'est le point unique à faire dépendre de l'élève.** Le guidage, lui, est lu directement dans `worksheet_assignments` par les routes de l'élève (`api/student/worksheets/[assignmentId]`, `…/report`).
+- **Côté prof, une seule déclinaison supposée** : page « Progression » (`…/assignments/[assignmentId]/progress`, colonnes = lignes de LA déclinaison), corrigés (`…/corrections`), aperçu « vue élève » (`…/preview`), numéros d'exercice (`display-number.ts`, déjà prêt pour plusieurs déclinaisons), publication dans un chapitre (`chapters-publication.ts`, crée une distribution sur la déclinaison principale), formulaire `WorksheetAssignmentForm.svelte`.
+- **Les autres distributions** (exercice seul, contrôle, Python, Blocs) n'ont ni déclinaison ni guidage : rien à moduler par groupe.
+
+## 4. Questions à David (2026-12-11)
+
+- **Q1. Pour quels contenus ?** Les groupes de référence appartiennent à la classe, donc servent partout ; mais le réglage par groupe (déclinaison, guidage) n'existe que pour les **fiches**. Proposition : régler par groupe les fiches seulement ; pour les autres contenus, plus tard, « donner à un groupe » = cocher ses élèves.
+- **Q2. Un élève dans plusieurs groupes de référence ?** Ex. « Besoin d'aide » et « Tiers-temps ». Proposition : non, un élève = un groupe de référence au plus par classe (sinon il faut une règle pour choisir son groupe dans la distribution).
+- **Q3. Distribution à deux classes** (4eA et 4eB) : chaque classe apporte ses groupes ; « le reste » est-il un seul groupe commun aux deux classes ? Proposition : oui, un seul « reste ».
+- **Q4. Élève déplacé d'un groupe à l'autre en cours de travail** : sa fiche change (les exercices absents de sa nouvelle déclinaison disparaissent pour lui, comme un changement de version, ADR 0050 point 5), avec confirmation. Proposition : oui.
+- **Q5. Page « Progression »** : un seul tableau, colonnes = tous les exercices de toutes les déclinaisons ; une case grisée quand l'exercice n'est pas dans la fiche de l'élève ; un filtre par groupe. Proposition : oui.
+- **Q6. Impression et corrigé** : une distribution à trois groupes imprime trois fiches (une par groupe) et trois corrigés. Proposition : oui, au choix du prof (un groupe ou tous).
+
+## 5. Étude : une ou plusieurs classes par distribution (2026-12-11, demandée par David)
+
+**Faits**
+
+- Prod (lecture seule, 2026-12-11) : 12 distributions de fiches, **toutes à une seule classe**, aucune avec des élèves nommés. Les distributions à plusieurs classes, possibles depuis le 2025-12-12 (`worksheet_assignment_classes`), n'ont jamais servi.
+- Les fiches sont le **seul** contenu qui accepte plusieurs classes : les sept autres distributions (`exercise_`, `evaluation_`, `python_exercise_`, `python_file_`, `python_notebook_`, `blockly_exercise_`, `riddle_assignments`) ont une colonne `class_id` (une classe ou un élève par ligne).
+- La publication dans un chapitre crée **une distribution par classe** (`ensureWorksheetDistributed`, le chapitre appartient à une classe) ; le cahier de texte est celui d'une classe ; l'option A de `mon-travail` fait pointer le lien d'une fiche citée vers une distribution.
+- Plusieurs classes touchent 13 fichiers de `src` (jonction), dont la page « Progression » (titre « 4eA, 4eB »), le PATCH (`class_ids`, 50 au plus), l'accès élève.
+
+**Voie A — plusieurs classes par distribution (aujourd'hui)**
+
+- Pour : un seul réglage et une seule page « Progression » pour une fiche donnée à trois classes ; comparaison des classes sur une page.
+- Contre : les groupes de deux classes dans la même distribution ; « le reste » ambigu (Q3) ; une classe ajoutée après coup apporte ses groupes à ce moment-là (règle à écrire) ; le lien du cahier de la 4eA pointe vers une distribution que partage la 4eB : un réglage changé pour la 4eB change ce que voit la 4eA ; deux formes coexistent (publication de chapitre = une classe, formulaire = plusieurs) ; « Progression » demande un filtre par classe en plus du filtre par groupe.
+
+**Voie B — une classe par distribution (+ élèves nommés hors classe)**
+
+- Pour : les groupes sont ceux de LA classe, « le reste de la classe » dit vrai, Q3 disparaît ; même forme que le cahier de texte, les chapitres et les sept autres contenus ; une classe changée de réglage ne touche jamais une autre ; aucune donnée à reprendre (prod déjà à une classe).
+- Contre : une fiche pour trois classes = trois distributions, trois pages « Progression » ; changer un réglage commun = le faire trois fois. Parade : le formulaire garde la case « plusieurs classes » et crée **une distribution par classe cochée**, mêmes réglages au départ ; ensuite chacune vit sa vie.
+- Coût : contrainte d'unicité sur `worksheet_assignment_classes.assignment_id` (restriction, rien de perdu en prod), PATCH à un seul `class_id`, formulaire.
+
+**Voie C — plusieurs classes, groupes seulement à une classe** : écartée en recommandation, deux règles à expliquer pour un cas jamais utilisé.
+
+**Recommandation de Claude** : voie B avec la parade (formulaire à plusieurs classes → une distribution par classe). Décision à David.
