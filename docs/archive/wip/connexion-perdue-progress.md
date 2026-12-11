@@ -2,9 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, ouverture du chantier._
+_Mis à jour le 2026-12-11, après #3860._
 
-- **État** : phase 0 écrite, rien de codé · **Prochaine action** : coder selon les réponses de David · **En attente de David** : questions Q1 à Q3 ci-dessous · **Pièges en cours** : le message du navigateur diffère selon le navigateur (Chrome « Failed to fetch », Safari « Load failed », Firefox « NetworkError when attempting to fetch resource ») · **Worktree / branche** : `../ubumaths-wt-connexion-perdue`, `fix/connexion-perdue`
+- **État** : chantier CLOS, #3860 mergée (pas encore en prod : `deploy:prod` sur demande de David) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
+- Le durable est versé dans `docs/systeme/page-erreur.md` § Connexion perdue et `docs/pratiques/svelte-typescript.md`.
 
 ## Origine
 
@@ -56,3 +57,15 @@ gestion de la coupure réseau ; une seule page d'erreur, `src/routes/+error.svel
   avoir lieu, et réessayer ferait un doublon. Autre texte possible : « Connexion
   perdue : l'enregistrement n'a peut-être pas eu lieu. Vérifie avant de
   réessayer. »
+
+### Réponses de David (2026-12-11)
+
+- **Q1** : (b), « je te suis » à la recommandation : garder la page et la saisie, et la page d'erreur dit « Connexion perdue ».
+- **Q2** : les 103 usages d'un coup, par un `enhance` commun (seul l'import change) et une garde de lint (« oui »).
+- **Q3** : le texte prudent, « Connexion perdue : ta demande n'a peut-être pas abouti. Vérifie ta connexion, puis réessaie. » (« oui »).
+
+## Historique
+
+- **#3860** (mergée le 2026-12-11) : `isNetworkError` + marque `connexionPerdue` dans `handleError` (journalisée en avertissement) ; `enhance` et `applyAction` du projet (`#lib/utils/enhance.ts`), 45 fichiers passés dessus, `no-restricted-imports` sur ceux de `$app/forms` ; page d'erreur « Connexion perdue » ; démo `/dev/erreurs/page/plantage?coupure`. La relecture (Sonnet) a trouvé quatre callbacks qui contournaient `update()`, tous corrigés, dont « Faire un modèle » d'un chapitre (`applyAction` direct).
+- Vu à l'écran : un **lien** cliqué hors ligne ne montre pas la page d'erreur. SvelteKit laisse le navigateur charger la page, qui affiche sa page « Aucune connexion Internet ». La page « Connexion perdue » sert aux `load` du navigateur.
+- Hors champ : les `fetch` écrits à la main (`form-action.ts`, `fetch('?/…')` de `navadra/combat/[combatId]`) gardent leur propre gestion d'erreur.
