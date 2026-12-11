@@ -161,7 +161,7 @@ async function exclueDe(ligne: string): Promise<string[]> {
 	).map((r) => r.track_id);
 }
 
-async function classeAffectee(fiche: Fiche, track: string, nom: string): Promise<void> {
+async function classeAffectee(fiche: Fiche, track: string, nom: string): Promise<string> {
 	const classe = await un<{ id: string }>(
 		`insert into public.classes (name, join_code) values ($1, $2) returning id`,
 		[nom, `T${Math.random().toString(36).slice(2, 8).toUpperCase()}`]
@@ -175,6 +175,7 @@ async function classeAffectee(fiche: Fiche, track: string, nom: string): Promise
 		`insert into public.worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)`,
 		[affectation.id, classe.id]
 	);
+	return affectation.id;
 }
 
 // ============================================================================
@@ -268,6 +269,26 @@ describe('supprimer une déclinaison', () => {
 			reason: 'in_use',
 			assignments: [`${RUN} 2de 3`]
 		});
+	});
+
+	it('employée par un groupe d’une distribution (ADR 0054) : refusé, le refus nomme le groupe', async () => {
+		const fiche = await nouvelleFiche();
+		const affectation = await classeAffectee(fiche, fiche.principale, `${RUN} 2de 4`);
+		await sql(
+			`insert into public.worksheet_assignment_groups
+			 (assignment_id, name, worksheet_track_id, guidance_level, position)
+			 values ($1, 'Soutien', $2, 'guided', 0)`,
+			[affectation, fiche.autonomes]
+		);
+		const enUsage = [`${RUN} 2de 4 (groupe Soutien)`];
+		expect(await deleteWorksheetTrack(prof, fiche.id, fiche.autonomes)).toEqual({
+			ok: false,
+			reason: 'in_use',
+			assignments: enUsage
+		});
+		// La carte « Déclinaisons » la dit distribuée, plus « Pas encore distribuée »
+		const vue = await listWorksheetTracks(prof, fiche.id, fiche.version);
+		expect(vue.tracks.find((t) => t.id === fiche.autonomes)?.assignments).toEqual(enUsage);
 	});
 
 	it('un exercice n’est que dans elle : refusé', async () => {

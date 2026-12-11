@@ -11,8 +11,9 @@
  * - studentId (optional): UUID of a student to simulate their view —
  *   EXACTEMENT sa copie, la même que celle de l'API élève (ADR 0023).
  *   Absent : la copie de la classe (sans élève), au niveau de l'affectation.
- *   ⚠️ Distribution différenciée par groupes (ADR 0054) : l'aperçu prend encore la déclinaison et
- *   le guidage de la distribution, pas ceux du groupe de l'élève (PR 4 du chantier groupes-eleves).
+ * - group (optional): UUID d'un groupe de la distribution (ADR 0054) : vue prof de la fiche de ce
+ *   groupe ; absent, celle du reste de la classe. Ignoré avec `studentId` : l'élève lit la fiche de
+ *   SON groupe (déclinaison et guidage), comme dans l'API élève. Groupe inconnu : 400.
  *
  * RESPONSE:
  * Same format as /api/student/worksheets/[assignmentId]:
@@ -77,6 +78,12 @@ import type {
 	WorksheetType
 } from '#lib/types/worksheets.ts';
 import { isStudentOfAssignment } from '#lib/server/worksheets/assignment-recipients.ts';
+import {
+	findGroup,
+	groupOfStudent,
+	readAssignmentGroups,
+	withGroupSetting
+} from '#lib/server/worksheets/assignment-groups.ts';
 import { loadWorksheetClassifications } from '#lib/server/worksheets/worksheet-classification.ts';
 import { isWorksheetCategory } from '#lib/worksheets/worksheet-title.ts';
 import { loadAuthorStyleTemplate } from '#lib/server/worksheets/worksheet-styles.ts';
@@ -100,7 +107,9 @@ const previewQuerySchema = z.object({
 	 * Vue prof d'une affectation dont chaque élève a sa version (D6) : l'élève
 	 * dont la copie sert de référence (corrections toutes visibles, nom non servi)
 	 */
-	copyOf: z.string().uuid('Identifiant d’élève invalide').optional()
+	copyOf: z.string().uuid('Identifiant d’élève invalide').optional(),
+	/** Vue prof : la fiche de ce groupe de la distribution (ADR 0054) ; absent, le reste de la classe */
+	group: z.string().uuid('Identifiant de groupe invalide').optional()
 });
 
 const assignmentParamSchema = z.object({
@@ -184,14 +193,15 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const studentIdParam = url.searchParams.get('studentId');
 	const queryValidation = previewQuerySchema.safeParse({
 		studentId: studentIdParam || undefined,
-		copyOf: url.searchParams.get('copyOf') || undefined
+		copyOf: url.searchParams.get('copyOf') || undefined,
+		group: url.searchParams.get('group') || undefined
 	});
 
 	if (!queryValidation.success) {
 		throw error(400, queryValidation.error.issues[0].message);
 	}
 
-	const { studentId, copyOf } = queryValidation.data;
+	const { studentId, copyOf, group: groupId } = queryValidation.data;
 
 	try {
 		// Verify teacher access
@@ -271,6 +281,17 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 
 		const getFirstOrSelf = <T>(val: T | T[]): T => (Array.isArray(val) ? val[0] : val);
 
+		// Distribution différenciée (ADR 0054) : la fiche du groupe de l'élève, ou du groupe demandé
+		// par le prof ; sans groupe, celle du reste de la classe (le réglage de la distribution)
+		const groups = await readAssignmentGroups(locals.supabase, assignmentId).catch(() => {
+			throw error(500, 'Impossible de charger les groupes de la distribution');
+		});
+		const group = studentId ? groupOfStudent(groups, studentId) : findGroup(groups, groupId);
+		if (group === undefined) {
+			throw error(400, 'Ce groupe n’est pas un groupe de la distribution');
+		}
+		const setting = withGroupSetting(fullAssignment, group);
+
 		const worksheet = getFirstOrSelf(
 			fullAssignment.worksheets as unknown as {
 				id: string;
@@ -329,7 +350,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 		}
 		// Les lignes de la déclinaison de l'affectation, avec leur numéro (« 3+ », trous ; ADR 0050
 		// point 10) : la copie que voit l'élève
-		const trackLabels = await fetchTrackLabels(locals.supabase, fullAssignment);
+		const trackLabels = await fetchTrackLabels(locals.supabase, setting);
 		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière
 		const worksheetExercises = keepTrackLines(worksheetLines ?? [], trackLabels).map((line) =>
 			withLineVersion(line)
@@ -361,7 +382,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				...worksheet,
 				worksheet_exercises: worksheetExercises ?? []
 			} as unknown as WorksheetForCopy,
-			assignmentCopyScope(fullAssignment)
+			assignmentCopyScope(setting)
 		);
 		const referenceStudentId = isTeacherMode && perStudentCopies ? copyOf : undefined;
 		if (
@@ -373,7 +394,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 
 		// La copie de l'élève choisi (ou de l'élève de référence), sinon celle de
 		// la classe : le même calcul que l'API élève (ADR 0023)
-		const copyScope = assignmentCopyScope(fullAssignment, {
+		const copyScope = assignmentCopyScope(setting, {
 			studentId: studentId ?? referenceStudentId,
 			locale
 		});

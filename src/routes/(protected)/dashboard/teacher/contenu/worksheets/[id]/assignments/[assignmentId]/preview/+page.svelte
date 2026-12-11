@@ -19,6 +19,7 @@
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import * as Tabs from '#lib/components/ui/tabs/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import TextSizeSelect from '#lib/components/worksheets/TextSizeSelect.svelte';
 	import EasyReadingPdfCheckbox from '#lib/components/worksheets/EasyReadingPdfCheckbox.svelte';
 	import { textSizeOf, type TextSize } from '#lib/typst/text-size.ts';
@@ -109,6 +110,31 @@
 	let isPdfLoading = $state(false);
 	let showPdfDialog = $state(false);
 
+	// Distribution différenciée par groupes (ADR 0054) : la vue prof montre la fiche du reste de la
+	// classe (`''`) ou d'un groupe ; l'impression peut sortir un PDF par groupe (Q9). Le nom du
+	// groupe n'est que dans le nom du fichier, jamais sur la feuille.
+	const REST_LABEL = 'Reste de la classe';
+	let selectedGroupId = $state('');
+	let printAllGroups = $state(false);
+	let hasGroups = $derived(data.groups.length > 0);
+	let groupNameOf = $derived(
+		new Map(data.groups.flatMap((g) => g.student_ids.map((id) => [id, g.name])))
+	);
+	let groupOptions = $derived([
+		{ value: '', label: REST_LABEL },
+		...data.groups.map((g) => ({ value: g.id, label: g.name }))
+	]);
+	/** Les élèves de la fiche montrée en vue prof : ceux du groupe, ou ceux sans groupe */
+	function membersOf(groupId: string): Set<string> {
+		const group = data.groups.find((g) => g.id === groupId);
+		if (group) return new Set(group.student_ids);
+		return new Set(data.students.map((s) => s.id).filter((id) => !groupNameOf.has(id)));
+	}
+	/** Le nom de la fiche montrée, pour le nom du fichier (vue prof d'une distribution par groupes) */
+	let viewedGroupLabel = $derived(
+		data.groups.find((g) => g.id === selectedGroupId)?.name ?? REST_LABEL
+	);
+
 	// Build student options for selector (sorted alphabetically)
 	let studentOptions = $derived([
 		{ value: '', label: `Vue ${lore.entities.teacher} (corrections visibles)` },
@@ -116,13 +142,27 @@
 			.map((s) => ({
 				value: s.id,
 				label: [s.first_name, s.last_name].filter(Boolean).join(' ') || 'Élève sans nom',
-				description: s.class_name || undefined
+				// Classe, et groupe de la distribution (vue prof seulement)
+				description: [s.class_name, groupNameOf.get(s.id)].filter(Boolean).join(' · ') || undefined
 			}))
 			.sort((a, b) => a.label.localeCompare(b.label, 'fr'))
 	]);
 
-	// Les élèves dont la copie peut servir de vue prof (déjà triés par nom)
-	let referenceStudentItems = $derived(studentOptions.filter((option) => option.value !== ''));
+	// Les élèves dont la copie peut servir de vue prof (déjà triés par nom) : ceux de la fiche
+	// montrée, quand la distribution a des groupes
+	let referenceStudentItems = $derived.by(() => {
+		const all = studentOptions.filter((option) => option.value !== '');
+		if (!hasGroups) return all;
+		const members = membersOf(selectedGroupId);
+		return all.filter((option) => members.has(option.value));
+	});
+
+	function handleGroupChange(value: string) {
+		selectedGroupId = value;
+		// La copie de référence est prise dans le nouveau groupe
+		referenceStudentId = undefined;
+		fetchPreview();
+	}
 
 	/** La vue prof montre la copie d'un élève : avertissement à l'écran et dans le PDF */
 	let showsIndividualCopy = $derived(previewMode === 'teacher' && perStudentCopies);
@@ -144,8 +184,9 @@
 			);
 			if (selectedStudentId) {
 				url.searchParams.set('studentId', selectedStudentId);
-			} else if (referenceStudentId) {
-				url.searchParams.set('copyOf', referenceStudentId);
+			} else {
+				if (referenceStudentId) url.searchParams.set('copyOf', referenceStudentId);
+				if (selectedGroupId) url.searchParams.set('group', selectedGroupId);
 			}
 
 			const response = await fetch(url.toString());
@@ -284,7 +325,8 @@
 
 	// PDF download functions
 	function handlePdfClick() {
-		if (worksheet?.show_corrections) {
+		// Distribution par groupes, vue prof : le choix « tous les groupes » est dans la fenêtre
+		if (worksheet?.show_corrections || (hasGroups && !selectedStudentId)) {
 			showPdfDialog = true;
 		} else {
 			downloadPdf('none');
@@ -294,6 +336,10 @@
 	async function downloadPdf(ending: StudentPdfEnding) {
 		if (!worksheet) return;
 		showPdfDialog = false;
+		if (printAllGroups && hasGroups && !selectedStudentId) {
+			await downloadAllGroups(ending);
+			return;
+		}
 		isPdfLoading = true;
 
 		// Capture worksheet in a local const so the closure doesn't see the reactive null state
@@ -301,7 +347,9 @@
 		const filename = worksheetPdfFileName(
 			capturedWorksheet.title,
 			ending === 'none' ? 'worksheet' : ending,
-			previewStudentName || undefined
+			// Vue prof d'une distribution par groupes : le nom de la fiche montrée, dans le nom du
+			// fichier seulement (Q9)
+			previewStudentName || (hasGroups ? viewedGroupLabel : undefined)
 		);
 
 		// Copie d'un élève servant de vue prof : avertissement imprimé en tête (D6)
@@ -324,6 +372,65 @@
 		}
 
 		isPdfLoading = false;
+	}
+
+	/**
+	 * Un PDF par fiche de la distribution (Q9) : le reste de la classe, puis chaque groupe ; une fiche
+	 * sans élève n'est pas imprimée. Chaque élève a sa version : la copie du premier élève du groupe
+	 * (par nom), avec l'avertissement imprimé en tête (D6).
+	 */
+	async function downloadAllGroups(ending: StudentPdfEnding) {
+		isPdfLoading = true;
+		// Les fiches qui ont des élèves : les seules imprimées
+		const targets = [{ id: '', name: REST_LABEL }, ...data.groups].filter(
+			(target) => membersOf(target.id).size > 0
+		);
+		let printed = 0;
+		try {
+			for (const target of targets) {
+				const members = membersOf(target.id);
+				const url = new URL(
+					`/api/worksheets/assignments/${data.assignmentId}/preview`,
+					window.location.origin
+				);
+				if (target.id) url.searchParams.set('group', target.id);
+				let response = await fetch(url.toString());
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				let view = await response.json();
+				if (view.per_student_copies === true) {
+					const first = studentOptions.find((option) => members.has(option.value))?.value;
+					if (first) {
+						url.searchParams.set('copyOf', first);
+						response = await fetch(url.toString());
+						if (!response.ok) throw new Error(`HTTP ${response.status}`);
+						view = await response.json();
+					}
+				}
+				const sheet = view as StudentWorksheetView;
+				const result = await generateAndDownloadPdf(
+					() =>
+						generateStudentWorksheetTypst(sheet, ending, {
+							individualCopyNotice: view.per_student_copies === true,
+							textSize,
+							easyReading
+						}),
+					worksheetPdfFileName(sheet.title, ending === 'none' ? 'worksheet' : ending, target.name)
+				);
+				if (!result.success) throw new Error(result.error || 'PDF');
+				if (result.fallbackError) toaster.warning(fallbackWarning(result.fallbackError));
+				printed += 1;
+			}
+			toaster.success(printed > 1 ? `${printed} PDF téléchargés` : 'PDF téléchargé');
+		} catch (err) {
+			console.error('Impression par groupe :', err);
+			toaster.error(
+				printed > 0
+					? `Seuls ${printed} PDF sur ${targets.length} ont été produits`
+					: 'Erreur lors de la génération des PDF'
+			);
+		} finally {
+			isPdfLoading = false;
+		}
 	}
 
 	// Type helpers
@@ -576,6 +683,31 @@
 						</Button>
 					{/if}
 				</div>
+				{#if hasGroups && !selectedStudentId}
+					<!-- Distribution par groupes : la fiche de quel groupe (ADR 0054) -->
+					<div class="mt-3 flex flex-col gap-3 border-t pt-3 sm:flex-row sm:items-center">
+						<div class="shrink-0 text-sm font-medium">Fiche de :</div>
+						<MySelect
+							type="single"
+							value={selectedGroupId}
+							onchange={handleGroupChange}
+							items={groupOptions}
+							triggerAriaLabel="Fiche de"
+							fitContent
+						/>
+					</div>
+				{:else if hasGroups && selectedStudentId}
+					<p class="mt-2 text-xs text-muted-foreground">
+						Fiche de son groupe : {groupNameOf.get(selectedStudentId) ?? REST_LABEL}
+					</p>
+				{/if}
+				{#if data.groupsUnreadable}
+					<p class="mt-2 flex items-center gap-1.5 text-xs text-destructive">
+						<Info class="h-3.5 w-3.5" />
+						Les groupes de cette distribution n’ont pas pu être lus : la vue prof montre la fiche du reste
+						de la classe.
+					</p>
+				{/if}
 				{#if showsIndividualCopy}
 					<!-- Chaque élève a sa version : la vue prof est la copie d'un élève (D6) -->
 					<div class="mt-3 flex flex-col gap-3 border-t pt-3 sm:flex-row sm:items-center">
@@ -974,6 +1106,10 @@
 				Ajouter à la fin les réponses seules, ou le corrigé détaillé ?
 			</Dialog.Description>
 		</Dialog.Header>
+		{#if hasGroups && !selectedStudentId}
+			<!-- Un PDF par groupe ; le nom du groupe n'est que dans le nom du fichier (Q9) -->
+			<MyCheckbox bind:checked={printAllGroups} label="Tous les groupes (un PDF par groupe)" />
+		{/if}
 		<Dialog.Footer class="flex-col gap-2 sm:flex-row">
 			<Button variant="outline" onclick={() => downloadPdf('none')}>Sans corrections</Button>
 			<Button variant="outline" onclick={() => downloadPdf('answers')}>Avec réponses</Button>

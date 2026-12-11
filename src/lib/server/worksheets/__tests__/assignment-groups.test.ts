@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
 	assignmentGroupsSchema,
+	findGroup,
+	groupOfStudent,
 	startedMessage,
+	withGroupSetting,
 	studentsChangingTrack,
 	type AssignmentGroup
 } from '../assignment-groups.ts';
@@ -74,5 +77,42 @@ describe('groupes d’une distribution (serveur)', () => {
 			{ name: 'A', worksheet_track_id: ID(1), guidance_level: 'expert', student_ids: [] }
 		]);
 		expect(inconnu.success).toBe(false);
+	});
+});
+
+describe('réglage de la copie selon le groupe (PR 4)', () => {
+	const distribution = {
+		id: 'd',
+		worksheet_track_id: 'principale',
+		guidance_level: 'autonomous' as string | null
+	};
+	const soutien = { ...groupe('Soutien', 'soutien', ['lea']), id: 'g1' };
+	const experts = {
+		...groupe('Experts', 'approfondie', ['tom']),
+		guidance_level: 'autonomous' as const,
+		id: 'g2'
+	};
+	const groupes = [soutien, experts];
+
+	it('un élève lit le groupe où il est ; sans groupe, le reste de la classe', () => {
+		expect(groupOfStudent(groupes, 'lea')).toBe(soutien);
+		expect(groupOfStudent(groupes, 'zoe')).toBeNull();
+		expect(groupOfStudent([], 'lea')).toBeNull();
+	});
+
+	it('le groupe remplace déclinaison et guidage, et seulement eux', () => {
+		expect(withGroupSetting(distribution, soutien)).toEqual({
+			id: 'd',
+			worksheet_track_id: 'soutien',
+			guidance_level: 'guided'
+		});
+		// Reste de la classe : la distribution telle quelle
+		expect(withGroupSetting(distribution, null)).toBe(distribution);
+	});
+
+	it('un groupe demandé par son identifiant ; inconnu : undefined (refus de l’appelant)', () => {
+		expect(findGroup(groupes, 'g2')).toBe(experts);
+		expect(findGroup(groupes, undefined)).toBeNull();
+		expect(findGroup(groupes, 'g9')).toBeUndefined();
 	});
 });
