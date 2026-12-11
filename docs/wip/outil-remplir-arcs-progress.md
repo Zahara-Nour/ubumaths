@@ -10,8 +10,8 @@ status: phase 0 validée, code en cours
 
 _Mis à jour le 2026-12-11, à l'ouverture du lot._
 
-- **État** : code écrit, vu à l'écran, gardes vertes ; revue `code-reviewer` (Opus) en cours.
-- **Prochaine action** : corriger les findings de la revue → PR → `pr:merger` → ligne 120 au § 4 « Livré ».
+- **État** : outil 120 écrit, revu, vu à l'écran (constructions et bloc figure) ; PR ouverte.
+- **Prochaine action** : `pr:merger` → ligne 120 au § 4 « Livré » d'`outils-manquants.md` → clore le lot (skill § 4).
 - **En attente de David** : rien.
 - **Pièges en cours** : `droite` est un mot réservé du DSL (§ 3).
 - **Worktree / branche** : `../ubumaths-wt-outil-remplir-arcs` · `feat/outil-remplir-arcs`.
@@ -94,3 +94,8 @@ construction, canvas client).
   > plancher 10⁻⁹), erreur « deux coins confondus », indice de la demi-droite [OB).
 - **David (2026-12-11, « je te suis »)** : `zone` acceptée dans le bloc ` ```figure ` (cours,
   fiches), dans cette PR : rendu écran ajouté à `figure-svg.ts`, refus retiré de `figure-scene.ts`.
+- **Bloc figure** : `zone` dessinée par `figure-svg.ts` (passe 0, sous les traits) et
+  `FigureBlockView.svelte` ; PDF déjà par `exportToTypst`. Couleur par défaut d'une zone = bleu
+  même dans le bloc figure (noir par défaut) : `createZone` ne prend plus la couleur par défaut de
+  la figure. **Vu à l'écran** : `/aide-ecriture/blocs/figure`, zone « Essayer », ogive bleue.
+- Tests : 48 serveur + 4 client verts ; `check:incremental` 0 erreur ; `docs:check-a-jour` vert.
