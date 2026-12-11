@@ -12,10 +12,11 @@ _Mis à jour le 2026-12-11, après #3876 (mergée, sans `db:migrate`)._
 
 - **État** : scripts coloriés et migration `20261211154811` sur `main` ; migration jouée en LOCAL
   seulement, PAS en prod. Worktree retiré.
-- **Prochaine action** : après le `deploy:prod` de David, § 3 étape 3 : `git grep handleZone
-origin/production`, revérifier les md5 des 5 scripts en prod (§ 4), `migration list --linked`
-  (celle-ci seule en attente), `db:migrate`, puis md5 en prod = source.
-- **En attente de David** : son `pnpm deploy:prod` ; avis sur « zones d'un coup » (§ 4, écart 1).
+- **Prochaine action** : `zone` est en prod (v0.147.0, 2026-12-11 16:51) ; garde revérifiée (md5 des
+  5 scripts = « avant ») ; seule `20261211154811` en attente. `pnpm db:migrate` refusé à Claude par
+  le classifieur → **David lance `! cd ~/Coding/js/ubumaths && pnpm db:migrate`**, puis Claude
+  vérifie md5 en prod = source.
+- **En attente de David** : ce `db:migrate` ; avis sur « zones d'un coup » (§ 4, écart 1).
 - **Pièges en cours** : ne jamais `db:migrate` avant le deploy (pages publiées) ; commande
   `retouches-lot4`, pas `retouches`.
 - **Worktree / branche** : aucun (travail suivant depuis le dépôt principal).
