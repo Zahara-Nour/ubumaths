@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, brouillons créés en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-11, après #3869._
 
-- **État** : 41 brouillons créés en prod par David (ids commités) ; migration de rangement
-  `20261211134700_questions_1spe_series_derivation_rangement_tags.sql` + fixture, test d'intégration vert.
-- **Prochaine action** : `security-auditor`, PR, merge, `db:migrate` (David), puis relecture dans `/dev/modeles`
-  (`?point=` ou `?titre=`), publication par David, fichier des séries.
-- **En attente de David** : rien pour l'instant.
-- **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre ; `db:migrate` pousse toutes les
-  migrations en attente : `migration list --linked` d'abord.
-- **Worktree / branche** : `../ubumaths-wt-series-1spe-derivation`, `feat/series-1spe-derivation`.
+- **État** : 41 brouillons en prod ; #3869 mergée (lot + migration de rangement
+  `20261211134700_questions_1spe_series_derivation_rangement_tags.sql`), **pas encore appliquée en prod**.
+- **Prochaine action** : après le `db:migrate`, vérifier en prod nœud + tag des 41 ; relecture par David dans
+  `/dev/modeles?titre=…` ou `?point=1SPE-…` ; publication (`publier-lot`, David) ; puis le fichier des séries
+  `scripts/series/chapitres/1_SPE-derivation.json` (nouveau worktree, autre PR).
+- **En attente de David** : `db:migrate`. Deux autres migrations attendent aussi (`20261211125342_groupes_de_la_distribution`,
+  `20261211131124_questions_tcomp_2_limites_rangement_tags`) : un `db:migrate` pousserait les trois.
+- **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre « La dérivation ».
+- **Worktree / branche** : aucun (retiré après #3869).
 
 ## Chapitre (prod, lecture seule, 2026-12-11)
 
