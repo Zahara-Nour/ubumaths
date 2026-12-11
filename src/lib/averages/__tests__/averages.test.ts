@@ -1,7 +1,7 @@
 /**
  * Simulateur de moyennes (`/moyennes`) : les trois façons de calculer, l'effet d'une nouvelle
  * note et la note nécessaire (phase 0 validée le 2026-12-11, journal
- * `docs/wip/simulateur-moyennes-progress.md`).
+ * `docs/archive/wip/simulateur-moyennes-progress.md`).
  */
 import { describe, expect, it } from 'vitest';
 import {

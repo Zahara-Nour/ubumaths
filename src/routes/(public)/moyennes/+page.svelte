@@ -1,6 +1,6 @@
 <!--
 	`/moyennes` : le simulateur de moyennes, pour les élèves, sans compte (phase 0 validée le
-	2026-12-11, journal `docs/wip/simulateur-moyennes-progress.md`).
+	2026-12-11, journal `docs/archive/wip/simulateur-moyennes-progress.md`).
 -->
 <script lang="ts">
 	import SeoHead from '#lib/seo/SeoHead.svelte';

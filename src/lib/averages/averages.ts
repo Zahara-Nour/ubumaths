@@ -2,7 +2,7 @@
  * Simulateur de moyennes (`/moyennes`) : les calculs, sans rien d'affiché.
  *
  * Trois façons de calculer une moyenne (phase 0 validée le 2026-12-11, journal
- * `docs/wip/simulateur-moyennes-progress.md`) :
+ * `docs/archive/wip/simulateur-moyennes-progress.md`) :
  * - A, `scaled` : chaque note ramenée sur 20, puis moyenne simple (coefficients ignorés) ;
  * - B, `weighted` : chaque note ramenée sur 20, puis moyenne pondérée par les coefficients ;
  * - C, `points` : total des points obtenus ÷ total des points possibles × 20, chaque note
