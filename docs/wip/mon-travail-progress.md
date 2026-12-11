@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-11, après la réécriture de l'ADR 0053 (aucune PR depuis #3848)._
 
 - **État** : PR 1 (#3847) en prod (0.143.0). `groupes-eleves` clos (ADR 0054, code à livrer par le prochain `deploy:prod`). **ADR 0053 réécrit** d'après la remise à plat (§ 5) : deux gestes, « ouvrir » et « mettre dans Mon travail » ; publier = ouvrir ; flux 1 ; lien d'une fiche citée → distribution. ADR 0005 (« Publier une fiche la distribue », « deux gardes » de nouveau en vigueur), CONTEXT.md et index des ADR suivis.
-- **Prochaine action** : phase 0 de la PR 2 (comportements de la fiche citée, ADR 0053 « Fiche citée »), découpage révisé à faire valider ; puis les autres types de contenu un par un.
+- **Prochaine action** : PR 2 « fiche citée » (comportements 1–15 validés), worktree `ubumaths-wt-mon-travail-fiche-citee` ; question d'accès à poser avant le SQL.
 - **En attente de David** : rien (ADR 0053 réécrit et recommandations validés le 2026-12-11).
 - **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; type de fiche ≠ forme (PDF) ; mode corrigé `after_due` déclaré mais non traité ; lien élève `[[assessment:…]]` probablement cassé (non testé) ; « Mon travail » lit aujourd'hui toutes les distributions : il faudra distinguer celles nées d'une publication.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `../ubumaths-wt-mon-travail-fiche-citee`, `feat/mon-travail-fiche-citee`.
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
 ## 1. Origine
@@ -145,3 +145,5 @@ Erreurs :
 **Comportements proposés** : nominal 1–7, limites 8–13, erreurs 14–15 (message à David du 2026-12-11).
 
 **Questions** : Q13 les distributions à une classe quittent-elles « Mon travail » dès la PR 2 (les 12 de prod, sans échéance, y resteraient sinon pour toujours) ; Q14 exercice d'une fiche cité (« exercice 3 de la fiche ») : « fait » = cet exercice positionné ; Q15 découpage révisé.
+
+**Validé par David (2026-12-11)** : comportements 1–15 ; Q13 → oui, les distributions à une classe quittent « Mon travail » dès la PR 2 et restent ouvertes ; Q14 → « fait » = l'exercice cité positionné ; Q15 → découpage : PR 2 = fiche citée (dont « fait » par déclinaison), PR 3 = raccourci « Ajouter au cahier de texte » + « Donner » aux élèves choisis, puis les autres types un par un.
