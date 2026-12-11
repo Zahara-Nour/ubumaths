@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, après #3848._
+_Mis à jour le 2026-12-11, après la remise à plat des fiches (aucune PR depuis #3848)._
 
-- **État** : **PR 1 mergée (#3847)**, migration `20261210150845` jouée en prod (`db:migrate`, vérifiée en lecture seule). **En prod** (version 0.143.0, `deploy:prod` de David du 2026-12-10). #3848 (texte « provisoire » retiré) mergée, pas encore en prod, sans effet. PR 2 à 4 restent (§ 5).
-- **Prochaine action** : PR 2 (une ligne qui cite un contenu donne l'accès aux élèves de la classe et suit le « fait », ADR 0053 Q7) : phase 0 (comportements en français, question d'accès, lignes mixtes texte + contenu) AVANT tout code.
-- **En attente de David** : rien.
-- **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde désormais les id (coches) : ne jamais revenir à DELETE + INSERT ; lire aussi `docs/wip/outils-organisation-idees.md` (pistes « Ma semaine » et « Préparer mon contrôle »).
-- **Worktree / branche** : aucun (worktree de la PR 1 retiré) ; la PR 2 aura `ubumaths-wt-mon-travail-acces`.
-- **Débloque** : `blockly-suites` (c) : un exercice Blocs publié est seulement rangé dans le chapitre (ADR 0053).
+- **État** : PR 1 (#3847) en prod (0.143.0). Phase 0 de la PR 2 **remplacée** par une remise à plat des fiches avec David (§ 5, « Remise à plat ») : séparer « ouvrir » (distribution) et « mettre dans Mon travail » (travail à faire) ; flux 1 ; lien d'une fiche citée → **distribution** (option A) ; groupes validés.
+- **Prochaine action** : **attendre le chantier `groupes-eleves`** (`docs/wip/groupes-eleves-progress.md`), préalable à la PR 2. Puis : réécrire l'ADR 0053 (Q1 « publier = ranger » remplacé, flux 1, lien → distribution), puis phase 0 de la PR 2 refaite sur ces bases, puis les autres types de contenu un par un.
+- **En attente de David** : rien (5 points sur les groupes validés le 2026-12-11).
+- **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; type de fiche ≠ forme (PDF) ; mode corrigé `after_due` déclaré mais non traité ; lien élève `[[assessment:…]]` probablement cassé (non testé).
+- **Worktree / branche** : aucun.
+- **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
 ## 1. Origine
 
@@ -134,3 +134,4 @@ Erreurs :
 - Échéance d'une fiche : ne ferme pas l'accès, n'ouvre pas le corrigé (mode `after_due` déclaré mais non traité par `correction-release.ts`) ; sert au rangement de « Mon travail ».
 - **Demande de David : une seule distribution pour une fiche différenciée** (groupes avec réglages différents). Vérifié : impossible aujourd'hui, une distribution = une version + une déclinaison ; « groupes d'élèves » = autre chantier (D3 de `versions-fiches`, 2026-12-03). Question en cours : lien vers la distribution ou vers la fiche.
 - **Décision de David (2026-12-11) : option A, le lien d'une fiche citée pointe vers la DISTRIBUTION** (pas vers la fiche). Groupes : David veut des **groupes de référence** (non figés) **modulés par distribution** ; plus tard, groupes créés automatiquement d'après les résultats (séries, contrôles). Recommandation de Claude posée, sans réponse.
+- **Groupes validés par David (2026-12-11)** : (1) groupes de référence rattachés à une classe, modifiables, remplis plus tard aussi automatiquement ; (2) une distribution se règle groupe par groupe (déclinaison, guidage), « reste de la classe » = défaut, élève déplaçable dans cette distribution seulement ; (3) la distribution recopie les groupes à sa création ; (4) un élève = un groupe par distribution, arrivant = reste de la classe, nom de groupe jamais visible des élèves ; (5) chantier à part `groupes-eleves`, avant la PR 2.
