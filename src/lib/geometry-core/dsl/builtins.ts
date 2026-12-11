@@ -4831,6 +4831,30 @@ function handleZone(ctx: BuiltinCtx): BuiltinResult {
 			line
 		);
 	}
+	// Deux coins qui se suivent (le dernier suivi du premier compris) au même endroit
+	for (let i = 0; i < cornerIds.length; i++) {
+		const j = (i + 1) % cornerIds.length;
+		const p = figure.getPosition(cornerIds[i]);
+		const q = figure.getPosition(cornerIds[j]);
+		const same =
+			cornerIds[i] === cornerIds[j] ||
+			(p !== null &&
+				q !== null &&
+				Math.hypot(geoToNumber(p.x) - geoToNumber(q.x), geoToNumber(p.y) - geoToNumber(q.y)) <
+					1e-9);
+		if (same) {
+			const a = zoneArgName(figure, cornerIds[i], argIndex.get(cornerIds[i]) ?? 0);
+			const b = zoneArgName(figure, cornerIds[j], argIndex.get(cornerIds[j]) ?? 0);
+			throw new DslRuntimeError(
+				{
+					summary: `\`zone()\` : deux coins confondus (${a === b ? a : `${a} et ${b}`}).`,
+					hint: 'Deux coins qui se suivent dans le tour doivent être distincts ; le tour se referme seul sur le premier coin, inutile de le répéter.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+	}
 	// Coins sur leurs arcs : vérifié AVANT de créer l'objet (rien n'est laissé dans la figure)
 	const result = computeZoneContour(
 		{
@@ -4849,10 +4873,18 @@ function handleZone(ctx: BuiltinCtx): BuiltinResult {
 		const kind = curve && isCircle(curve) ? 'le cercle' : 'l’arc';
 		const corner = zoneArgName(figure, result.cornerId, argIndex.get(result.cornerId) ?? 0);
 		const curveName = zoneArgName(figure, result.curveId, argIndex.get(result.curveId) ?? 0);
+		// `arc(A, O, B)` : l'arc a le rayon OA et s'arrête sur la demi-droite [OB), pas en B
+		let hint =
+			'Chaque arc cité relie les deux coins écrits autour de lui : ils doivent être sur cet arc.';
+		if (curve && isArcByPoints(curve) && curve.endId === result.cornerId) {
+			const o = figure.getElementById(curve.centerId)?.label ?? 'O';
+			const a = figure.getElementById(curve.startId)?.label ?? 'A';
+			hint = `L’arc ${curveName} a le rayon ${o}${a} : il s’arrête sur la demi-droite [${o}${corner}), pas en ${corner}, car ${o}${corner} ≠ ${o}${a}. Prendre comme coin le point où l’arc coupe [${o}${corner}).`;
+		}
 		throw new DslRuntimeError(
 			{
 				summary: `\`zone()\` : le point ${corner} n’est pas sur ${kind} ${curveName}.`,
-				hint: 'Chaque arc cité relie les deux coins écrits autour de lui : ils doivent être sur cet arc.',
+				hint,
 				forms: ZONE_FORMS
 			},
 			line

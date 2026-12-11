@@ -10,10 +10,10 @@ status: phase 0 validée, code en cours
 
 _Mis à jour le 2026-12-11, à l'ouverture du lot._
 
-- **État** : phase 0 validée (§ 2, Décisions) ; code en cours (agent `geometry-expert`).
-- **Prochaine action** : tests rouges → builtin `zone` → rendu écran, rough, Typst, SVG → PR.
+- **État** : code écrit, vu à l'écran, gardes vertes ; revue `code-reviewer` (Opus) en cours.
+- **Prochaine action** : corriger les findings de la revue → PR → `pr:merger` → ligne 120 au § 4 « Livré ».
 - **En attente de David** : rien.
-- **Pièges en cours** : aucun.
+- **Pièges en cours** : `droite` est un mot réservé du DSL (§ 3).
 - **Worktree / branche** : `../ubumaths-wt-outil-remplir-arcs` · `feat/outil-remplir-arcs`.
 
 ## 1. Vérification : l'outil manque (2026-12-11)
@@ -72,3 +72,20 @@ pas de bord : les arcs déjà tracés le dessinent.
 2. Dans les constructions animées, la zone apparaît d'un coup (comme un polygone rempli).
 3. Sans `remplissage=` : bleu clair à 30 % d'opacité, comme les aires.
 4. Remplir les 5 pages du lot 4 : PR de contenu à part, hors du lot.
+
+## 3. Code (2026-12-11)
+
+Écrit par `geometry-expert`. Élément `GeoZone` (`cornerIds`, `edgeCurveIds`), contour calculé par
+`graph/zone-contour.ts` (`computeZoneContour`, pure) ; rendus écran (SVG, commande `A`), croquis,
+export SVG, TikZ (arcs natifs), Typst (arcs échantillonnés tous les 2°). 34 tests (dsl, rendu,
+construction, canvas client).
+
+- **Piège** : `droite` est un mot réservé du DSL (builtin) : l'exemple de la phase 0
+  `droite = arc(…)` ne s'analyse pas ; prendre un autre nom.
+- **Choix de l'agent** : `couleur=` colore aussi la zone (comme `integrale`) ; `remplissage=` seul
+  garde 30 % (comme `secteur`) ; tolérance « coin sur l'arc » 10⁻³ × max(1, r) ; demi-cercle exact
+  sur un cercle → sens trigo ; arc plein → cercle ; `zone` refusée dans le bloc ` ```figure `
+  (`figure-svg.ts` ne la dessine pas) ; non sérialisée (comme secteur, couronne).
+- **Vu à l'écran** (Chrome, `/constructions/essais`, port 5177) : ogive, Reuleaux, pétale justes,
+  sous les traits ; « Jouer » jusqu'à l'étape 22/22 ; aucune erreur de console.
+- `check:incremental` 0 erreur ; `types:cliquet` tenu ; `docs:check-a-jour` vert.

@@ -79,11 +79,14 @@ interface CurveGeometry {
 const TWO_PI = 2 * Math.PI;
 
 /**
- * Écart toléré entre un coin et sa courbe, relatif au rayon (au moins 1) :
- * 10⁻³ laisse passer un coin écrit à la main avec 3 ou 4 décimales
- * (`point(0, 5.196)`), invisible au dessin.
+ * Écart toléré entre un coin et sa courbe, relatif au rayon : 10⁻³ × r laisse
+ * passer un coin écrit à la main avec 3 ou 4 décimales (`point(0, 5.196)` sur
+ * un rayon 6), invisible au dessin, et reste juste sur un petit cercle.
  */
 export const ZONE_ON_CURVE_TOLERANCE = 1e-3;
+
+/** Plancher absolu de la tolérance (rayons minuscules). */
+const ZONE_ON_CURVE_TOLERANCE_FLOOR = 1e-9;
 
 /** Pas angulaire maximal de l'échantillonnage d'un arc (exports en polygone). */
 const SAMPLE_STEP = Math.PI / 90;
@@ -152,7 +155,7 @@ function curveGeometry(src: ZoneContourSource, el: GeoElement): CurveGeometry | 
  * un arc, l'angle polaire pour un cercle ; `null` si le coin n'est pas dessus.
  */
 function locateOnCurve(g: CurveGeometry, p: ZonePoint): { theta: number; u: number } | null {
-	const tol = ZONE_ON_CURVE_TOLERANCE * Math.max(1, g.r);
+	const tol = Math.max(ZONE_ON_CURVE_TOLERANCE * g.r, ZONE_ON_CURVE_TOLERANCE_FLOOR);
 	const d = Math.hypot(p.x - g.cx, p.y - g.cy);
 	if (Math.abs(d - g.r) > tol) return null;
 	const theta = Math.atan2(p.y - g.cy, p.x - g.cx);

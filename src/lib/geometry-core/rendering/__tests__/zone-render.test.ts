@@ -136,3 +136,27 @@ describe('exportToTikZ — zone', () => {
 		expect(out).toContain(`\\definecolor{${colorName}}`);
 	});
 });
+
+describe('zoneToSVG — morceau de plus de 180°', () => {
+	const base = [
+		'O = point(0, 0)',
+		`P = point(1, ${SQRT3})`,
+		`Q = point(1, ${-SQRT3})`,
+		'ar = arc(O, rayon=2, debut=420, fin=300)'
+	].join('\n');
+
+	it('balayage 240° en sens trigo : grand arc (1), drapeau de sens 0', () => {
+		const { figure, id } = zoneId(`${base}\nz = zone(O, P, ar, Q)`);
+		const arcs = zoneToSVG(id, figure, transformer)!.path.match(/A [^A-Z]+/g) ?? [];
+		expect(arcs).toHaveLength(1);
+		// rayon 2 × 40 px/unité
+		expect(arcs[0]).toMatch(/^A 80 80 0 1 0 /);
+	});
+
+	it('le même morceau parcouru à l’envers : grand arc (1), drapeau de sens 1', () => {
+		const { figure, id } = zoneId(`${base}\nz = zone(O, Q, ar, P)`);
+		const arcs = zoneToSVG(id, figure, transformer)!.path.match(/A [^A-Z]+/g) ?? [];
+		expect(arcs).toHaveLength(1);
+		expect(arcs[0]).toMatch(/^A 80 80 0 1 1 /);
+	});
+});

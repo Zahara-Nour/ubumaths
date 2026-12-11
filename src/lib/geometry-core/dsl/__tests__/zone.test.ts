@@ -278,3 +278,135 @@ describe('zone() — erreurs', () => {
 		expect(errorOf(`${OGIVE}\nz = zone(A, B, 3, C)`)).toMatch(/ni un point ni un arc/);
 	});
 });
+
+// =============================================================================
+// Angles d'arc : passage par 0°, négatifs, > 360°, arc par points, arc plein
+// =============================================================================
+
+/** Balayage signé du morceau d'arc n° `k` du tour de `z`. */
+function sweepOf(contour: ZoneContour, k: number): number {
+	const piece = contour.pieces[k];
+	if (piece.kind !== 'arc') throw new Error(`morceau ${k} : pas un arc`);
+	return piece.sweep;
+}
+
+/** Points du cercle de centre O, rayon 2, à 60° et à 300° (= −60°). */
+const P60 = `point(1, ${SQRT3})`;
+const P300 = `point(1, ${-SQRT3})`;
+
+describe('zone() — angles des arcs', () => {
+	it('arc qui passe par 0° (debut=300, fin=60), dans les deux sens', () => {
+		const base = `O = point(0, 0)\nP = ${P300}\nQ = ${P60}\nar = arc(O, rayon=2, debut=300, fin=60)`;
+		const aller = runDsl(`${base}\nz = zone(P, ar, Q)`);
+		const c1 = contourOf(aller.figure, aller.symbols, 'z');
+		expect(sweepOf(c1, 0)).toBeCloseTo((2 * Math.PI) / 3);
+		// Segment circulaire d'angle 120° : r²/2 (θ − sin θ)
+		expect(areaOf(c1)).toBeCloseTo((4 * Math.PI) / 3 - SQRT3, 3);
+		const retour = runDsl(`${base}\nz = zone(Q, ar, P)`);
+		const c2 = contourOf(retour.figure, retour.symbols, 'z');
+		expect(sweepOf(c2, 0)).toBeCloseTo((-2 * Math.PI) / 3);
+		expect(areaOf(c2)).toBeCloseTo((4 * Math.PI) / 3 - SQRT3, 3);
+	});
+
+	it('angle négatif (debut=-60, fin=60) : même arc', () => {
+		const { figure, symbols } = runDsl(
+			`O = point(0, 0)\nP = ${P300}\nQ = ${P60}\nar = arc(O, rayon=2, debut=-60, fin=60)\nz = zone(O, P, ar, Q)`
+		);
+		const c = contourOf(figure, symbols, 'z');
+		expect(sweepOf(c, 1)).toBeCloseTo((2 * Math.PI) / 3);
+		// Secteur de 120° : r² θ / 2
+		expect(areaOf(c)).toBeCloseTo((4 * Math.PI) / 3, 3);
+	});
+
+	it('angles > 360° (debut=420, fin=300) : balayage 240°, dans les deux sens', () => {
+		const base = `O = point(0, 0)\nP = ${P60}\nQ = ${P300}\nar = arc(O, rayon=2, debut=420, fin=300)`;
+		const aller = runDsl(`${base}\nz = zone(O, P, ar, Q)`);
+		const c1 = contourOf(aller.figure, aller.symbols, 'z');
+		expect(sweepOf(c1, 1)).toBeCloseTo((4 * Math.PI) / 3);
+		expect(areaOf(c1)).toBeCloseTo((8 * Math.PI) / 3, 3);
+		const retour = runDsl(`${base}\nz = zone(O, Q, ar, P)`);
+		const c2 = contourOf(retour.figure, retour.symbols, 'z');
+		expect(sweepOf(c2, 1)).toBeCloseTo((-4 * Math.PI) / 3);
+		expect(areaOf(c2)).toBeCloseTo((8 * Math.PI) / 3, 3);
+	});
+
+	it('arc par points arc(A, O, B) : quart de cercle, secteur d’aire π', () => {
+		const { figure, symbols } = runDsl(
+			'O = point(0, 0)\nA = point(2, 0)\nB = point(0, 2)\nar = arc(A, O, B)\nz = zone(O, A, ar, B)'
+		);
+		const c = contourOf(figure, symbols, 'z');
+		expect(sweepOf(c, 1)).toBeCloseTo(Math.PI / 2);
+		expect(areaOf(c)).toBeCloseTo(Math.PI, 3);
+	});
+
+	it('arc plein arc(O, rayon=2) : lu comme un cercle (petit arc), dans les deux sens', () => {
+		const base = 'O = point(0, 0)\nP = point(2, 0)\nQ = point(0, 2)\nar = arc(O, rayon=2)';
+		const aller = runDsl(`${base}\nz = zone(P, ar, Q)`);
+		expect(sweepOf(contourOf(aller.figure, aller.symbols, 'z'), 0)).toBeCloseTo(Math.PI / 2);
+		const retour = runDsl(`${base}\nz = zone(Q, ar, P)`);
+		expect(sweepOf(contourOf(retour.figure, retour.symbols, 'z'), 0)).toBeCloseTo(-Math.PI / 2);
+	});
+
+	it('coin juste avant le début de l’arc (dans la tolérance) : pris au début', () => {
+		const t = ((30 - 0.01) * Math.PI) / 180;
+		const { figure, symbols } = runDsl(
+			`O = point(0, 0)\nP = point(${2 * Math.cos(t)}, ${2 * Math.sin(t)})\nQ = point(0, 2)\nar = arc(O, rayon=2, debut=30, fin=90)\nz = zone(O, P, ar, Q)`
+		);
+		// u ramené à 0 : balayage = toute l'ouverture de l'arc (60°), pas ≈ 360°
+		expect(sweepOf(contourOf(figure, symbols, 'z'), 1)).toBeCloseTo(Math.PI / 3, 4);
+	});
+
+	it('coin nettement avant le début de l’arc : refusé', () => {
+		const t = (29 * Math.PI) / 180;
+		expect(() =>
+			runDsl(
+				`O = point(0, 0)\nP = point(${2 * Math.cos(t)}, ${2 * Math.sin(t)})\nQ = point(0, 2)\nar = arc(O, rayon=2, debut=30, fin=90)\nz = zone(O, P, ar, Q)`
+			)
+		).toThrow(/le point P n’est pas sur l’arc ar/);
+	});
+});
+
+// =============================================================================
+// Tolérance, coins confondus, arc par points mal bouclé
+// =============================================================================
+
+describe('zone() — tolérance et erreurs fines', () => {
+	it('tolérance relative au rayon : petit cercle, coin à 5 % du rayon refusé', () => {
+		const base = 'O = point(0, 0)\nP = point(0.01, 0)\nc = cercle(O, rayon=0.01)';
+		expect(() => runDsl(`${base}\nQ = point(0, 0.0105)\nz = zone(P, c, Q)`)).toThrow(
+			/le point Q n’est pas sur le cercle c/
+		);
+		expect(() => runDsl(`${base}\nQ = point(0, 0.01)\nz = zone(P, c, Q)`)).not.toThrow();
+	});
+
+	it('un coin tapé avec 3 décimales sur un rayon 6 reste accepté', () => {
+		const script = OGIVE.replace(`C = point(0, ${3 * SQRT3})`, 'C = point(0, 5.196)');
+		expect(script).toContain('point(0, 5.196)');
+		const { figure, symbols } = runDsl(`${script}\nz = zone(A, B, gauche, C, adroite)`);
+		expect(figure.getZoneContour(idOf(symbols, 'z'))).not.toBeNull();
+	});
+
+	it('deux coins confondus : même point répété, ou même position', () => {
+		expect(() =>
+			runDsl('A = point(2, 0)\nO = point(0, 0)\nc = cercle(O, rayon=2)\nz = zone(A, c, A)')
+		).toThrow(/deux coins confondus/);
+		expect(() => runDsl(`${OGIVE}\nz = zone(A, B, gauche, C, C)`)).toThrow(/deux coins confondus/);
+		// Le dernier coin au même endroit que le premier (le tour se referme seul)
+		expect(() =>
+			runDsl(`${OGIVE}\nD = point(-3, 0)\nz = zone(A, B, gauche, C, adroite, D)`)
+		).toThrow(/deux coins confondus \(D et A\)/);
+	});
+
+	it('arc(A, O, B) avec OB ≠ OA : B refusé, avec l’indice de la demi-droite [OB)', () => {
+		let message = '';
+		try {
+			runDsl(
+				'O = point(0, 0)\nA = point(2, 0)\nB = point(0, 3)\nar = arc(A, O, B)\nz = zone(O, A, ar, B)'
+			);
+		} catch (e) {
+			message = e instanceof Error ? e.message : '';
+		}
+		expect(message).toMatch(/le point B n’est pas sur l’arc ar/);
+		expect(message).toMatch(/demi-droite \[OB\), pas en B/);
+	});
+});

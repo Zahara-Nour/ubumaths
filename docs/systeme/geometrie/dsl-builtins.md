@@ -169,9 +169,11 @@ des coins) ; sur un cercle, le **petit** arc (demi-cercle exact : sens trigo). E
 `zone(O, arcA, B, arcC, remplissage="rose")`. Pas de bord (les arcs déjà tracés le dessinent) ;
 sans `remplissage=`, la couleur de l'objet (celle des aires : bleu) à 30 % ; `remplissage=` seul
 garde 30 %, `opacite_fond=` la change ; `motif=` avec `rendu="croquis"`. Erreurs à la ligne : moins
-de deux coins, deux coins sans arc, tour qui commence par un arc, deux arcs de suite, argument ni
+de deux coins, deux coins sans arc, tour qui commence par un arc, deux arcs de suite, deux coins consécutifs confondus (le dernier
+suivi du premier compris), argument ni
 point ni arc / cercle, coin hors de l'arc cité à côté de lui (« le point D n'est pas sur l'arc
-gauche », tolérance 10⁻³ × max(1, rayon)). Un coin qui quitte son arc en bougeant rend la zone
+gauche », tolérance 10⁻³ × rayon, plancher 10⁻⁹ ; pour `arc(A, O, B)` cité avec B comme
+coin alors que OB ≠ OA, l'indice dit que l'arc s'arrête sur la demi-droite [OB), pas en B). Un coin qui quitte son arc en bougeant rend la zone
 indéfinie (non dessinée). Élément `GeoZone` (`cornerIds`, `edgeCurveIds`), tour calculé par
 `graph/zone-contour.ts` (`figure.getZoneContour`) ; écran et export SVG en `A` natif, TikZ en
 `arc[…]`, Typst en polygone (arcs échantillonnés tous les 2°) ; toujours dessinée sous les traits.
