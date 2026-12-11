@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-11, PR 1 ouverte._
 
 - **État** : PR 1 (une distribution = une classe ou des élèves choisis ; formulaire à deux modes, une distribution par classe cochée) revue (code + sécurité, corrections faites), ouverte, CI en cours.
-- **Prochaine action** : merge de la PR 1 à la CI verte, `db:migrate` (migration additive `20261211110147`, 4 conditions réunies), puis PR 2 : groupes de la classe (tables, RLS, carte « Groupes » de la page Classes) — tests d'intégration RLS d'abord.
+- **Prochaine action** : merge de la PR 1 à la CI verte, `db:migrate` (migration additive `20261211111719`, 4 conditions réunies), puis PR 2 : groupes de la classe (tables, RLS, carte « Groupes » de la page Classes) — tests d'intégration RLS d'abord.
 - **En attente de David** : rien.
 - **Pièges en cours** : la pile de test garde une migration modifiée comme jouée → `pnpm db:test:reset` ; le sélecteur d'élèves du formulaire ne propose que les élèves des classes du prof (pas les hors-classe) — limite existante, notée ; déclencheur en SECURITY INVOKER (audit) ; tests adaptés : `worksheet-seconde-classe` et `worksheet-report-bonus` ne prouvent plus le défaut historique de la colonne `class_id` (devenu impossible).
 - **Worktree / branche** : `ubumaths-wt-groupes-eleves` · `feat/groupes-eleves`.

@@ -258,7 +258,7 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   [base-de-donnees.md](base-de-donnees.md) § Fiches.
 - **Une classe ou des élèves choisis** ([ADR 0054](../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md),
   points 4-5) : une distribution vise une classe **ou** des élèves choisis, jamais les deux (la base
-  le refuse, `20261211110147`). Le formulaire (`WorksheetAssignmentForm`, deux modes « À un
+  le refuse, `20261211111719`). Le formulaire (`WorksheetAssignmentForm`, deux modes « À un
   Bataillon » / « À des élèves choisis ») coche plusieurs classes ; `POST
 /api/worksheets/[id]/assignments` crée alors **une distribution par classe**, mêmes réglages,
   toutes en brouillon puis activées ensemble (un échec supprime les brouillons : la policy DELETE

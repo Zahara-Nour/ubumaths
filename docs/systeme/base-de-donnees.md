@@ -641,7 +641,7 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   `tests/integration/enregistrer-notions-fiche-d-un-coup.test.ts`.
 - `worksheet_assignments` (distribution) → `worksheet_assignment_classes`,
   `worksheet_assignment_students`, `worksheet_assignment_exercise_settings`.
-  **Une classe ou des élèves choisis** (ADR 0054, `20261211110147`) : index unique
+  **Une classe ou des élèves choisis** (ADR 0054, `20261211111719`) : index unique
   `worksheet_assignment_classes_une_classe` (une classe au plus par distribution, 23505) et
   déclencheur `worksheet_assignment_classe_ou_eleves` (SECURITY INVOKER : un élève qui écrit lui-même n'apprend rien, verrou sur la
   distribution, `DG001` si une classe et des élèves se rencontrent). Test :

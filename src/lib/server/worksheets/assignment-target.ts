@@ -4,7 +4,7 @@
  *
  * Une distribution vise UNE classe, ou des élèves choisis, jamais les deux. Le formulaire coche
  * plusieurs classes : la route crée une distribution par classe. La base refuse le reste
- * (migration `20261211110147_distribution_une_classe_ou_des_eleves.sql`) : index unique sur la
+ * (migration `20261211111719_distribution_une_classe_ou_des_eleves.sql`) : index unique sur la
  * classe (23505), déclencheur DG001 pour une classe plus des élèves.
  *
  * @module server/worksheets/assignment-target
