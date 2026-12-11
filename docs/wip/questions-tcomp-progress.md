@@ -201,3 +201,36 @@ niveaux et tags).
 
 Mergé (#3857), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 7 modèles
 publiés, aux mêmes niveaux, portent le contenu corrigé, plus aucune trace de l'ancien.
+
+## 9. Lot 1 « suites » : phase 0 (2026-12-11)
+
+Relevé prod (lecture seule) : **57 points** T_COMP sans modèle publié. Le thème « suites et limites » en compte 15,
+coupé en deux lots : **lot 1 « suites »** (206, 207, 208, 211, 215, 217, 218, 332), puis **lot 2 « limites de
+fonctions »** (221, 334-338, 378). Bornes : `tcomp.json` (206 q ⩾ 0 ; 207 0 ⩽ q < 1 ; 208 a ⩾ 0 pour la limite ;
+215, 217, 218 sans borne propre ; 332 admis, sans démonstration).
+
+| #   | Point | Sous-notion (nœud)                             | Modèle                                                    | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                       |
+| --- | ----- | ---------------------------------------------- | --------------------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1  | 206   | Limites de suites › suites géométriques        | Cours : limite de qⁿ, raison positive                     | 1    | q > 1 (1,2 ; 1,5 ; 2 ; 3) → +∞ ; 0 < q < 1 (0,3 ; 0,5 ; 0,8 ; 0,95) → 0 ; q = 1 → 1 (case) ; « pour quels q ⩾ 0 qⁿ → 0 ? » (choix : 0 ⩽ q < 1, q > 1, q = 1, q ⩽ 1)                                                                                 |
+| M2  | 207   | Limites de suites › suites géométriques        | Cours : limite de 1 + q + … + qⁿ, 0 ⩽ q < 1               | 2    | q fraction (2/3, 3/4, 4/5) → 1/(1 − q) ; q décimal (0,2 ; 0,5 ; 0,6 ; 0,8) ; formule du cours en choix (1/(1 − q), 1/(1 + q), q/(1 − q), +∞). Distinct de 708f8a08 (1/r) et de 1ebd1c86                                                             |
+| M3  | 208   | Suites arithmético-géométriques › limite       | Suite arithmético-géométrique : la reconnaître, sa limite | 3    | laquelle est arithmético-géométrique (choix : uₙ₊₁ = 0,8uₙ + 3 / 0,8uₙ + 3n / uₙ² + 3 / uₙ = 0,8n + 3) ; modéliser (« 20 % partent, 300 arrivent » → a = 0,8, b = 300, deux cases) ; 0 < a < 1 → ℓ ; a > 1 → +∞ ou −∞ selon u₀ face à ℓ, u₀ = ℓ → ℓ |
+| M4  | 211   | Suites récurrentes › escalier                  | uₙ₊₁ = f(uₙ) : construire l'escalier                      | 3    | `construire 3` (outil 48, premier modèle publié à s'en servir) : f(x) = √(x + 2) ; f(x) = 0,5x + 2 ; f(x) = 6/(x + 1) (escalier en spirale). Une case par terme                                                                                     |
+| M5  | 215   | Limites de suites › suites géométriques        | Démontrer la limite de 1 + q + … + qⁿ (0 ⩽ q < 1)         | 5    | format Tle spé : Sₙ − qSₙ = 1 − qⁿ⁺¹ (case) ; Sₙ = (1 − qⁿ⁺¹)/(1 − q) (case) ; pourquoi qⁿ⁺¹ → 0 (choix) ; étapes à ranger (` ```ranger `)                                                                                                          |
+| M6  | 217   | Suites récurrentes (notion)                    | Termes successifs : lire un programme Python              | 3    | fonction `u(n)` à boucle `for` ; « que renvoie `u(3)` ? » : uₙ₊₁ = 3uₙ − 2, uₙ₊₁ = uₙ² − 1, uₙ₊₁ = 0,5uₙ + 3 (case, entiers ou décimaux exacts)                                                                                                     |
+| M7  | 217   | Suites récurrentes (notion)                    | Programmer les termes successifs en Python                | 4    | ` ```python-a-ecrire ` : `u(n)` renvoie uₙ ; `termes(n)` renvoie [u₀, …, uₙ]                                                                                                                                                                        |
+| M8  | 218   | Limites de suites (notion, comme 96b59ee9)     | Valeurs approchées de √2, ln 2 et π en Python             | 5    | Héron pour √2 (uₙ₊₁ = (uₙ + 2/uₙ)/2) ; ln 2 = 1 − 1/2 + 1/3 − … ; π = 4(1 − 1/3 + 1/5 − …) (Leibniz) ; chacune à écrire. Sans factorielle (S6)                                                                                                      |
+| M9  | 332   | Limites de suites › comparaison et encadrement | Passage à la limite dans une inégalité                    | 2    | uₙ ⩽ 3 et uₙ → ℓ : ℓ ⩽ 3 (choix) ; piège uₙ < 3 ⇒ ℓ ⩽ 3 seulement (uₙ = 3 − 1/(n + 1)) ; 2 ⩽ uₙ ⩽ 5 ⇒ 2 ⩽ ℓ ⩽ 5 ; contexte (température toujours ⩾ 18 °C)                                                                                           |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : M3 sur la sous-notion « limite » (vide aujourd'hui), le point 208 étant sur la notion ; M6, M7 sur la
+notion « Suites récurrentes » (point 217 sur la notion) ; M8 sur la notion « Limites de suites ».
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L1 Découpage : lot 1 « suites » (9 modèles ci-dessus), puis lot 2 « limites de fonctions ». [oui]
+- L2 Point 217 : deux modèles (lire, puis écrire), comme la Tle spé. [oui]
+- L3 Point 218, π : somme de Leibniz (déterministe, se vérifie) plutôt que Monte-Carlo (hasard). [Leibniz]
+- L4 M3 : variation a > 1 (la suite part vers +∞ ou −∞), dans la borne a ⩾ 0. [oui]
