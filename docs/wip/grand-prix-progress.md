@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, ouverture du chantier._
+_Mis à jour le 2026-12-11 (23 h 55), PR A commitée, pas encore de PR ouverte._
 
-- **État** : phase 0 validée (A, B, B1 oui, B2 oui, B3 répondu) ; PR 1 (hook) en cours.
-- **Prochaine action** : tests rouges de la PR 1, puis PR 2 (signalement) en reproduisant B3 en local.
+- **État** : PR A (hook : 503 sans déconnexion + messages 401 du Grand Prix) commitée sur la branche (`1a26371c1e`) ; tests verts, preuve rouge faite, typecheck 0, `auth.md` à jour. Relecture `code-reviewer` + `security-auditor` (Opus) lancées dans la session précédente : **si leurs findings ne sont pas notés ci-dessous, les relancer** sur `git diff origin/main...HEAD`.
+- **Prochaine action** : traiter les findings → ouvrir la PR A → `pnpm pr:merger <n>`. Puis PR B (bouton « Signaler cette question », B1 question sautée, B2 compteur prof) en reproduisant B3 dans le navigateur.
 - **En attente de David** : rien.
-- **Pièges en cours** : la course du 2026-12-11 à 16 h 50 ne dit rien des questions « qui plantent » (élèves déconnectés à 16 h 52, pas bloqués par la question).
+- **Pièges en cours** : B3 n'est PAS la correction serveur (rejouée, saine) : chercher le refus 409/400 ou l'envoi du tableau de signes par `QuestionCard collectOnly`. Rendu des messages 503/401 pas encore vu à l'écran.
 - **Worktree / branche** : `../ubumaths-wt-grand-prix` · `fix/grand-prix-deconnexion`.
 
 ## Diagnostic (2026-12-11, course `ad7417aa…`, 10 élèves)
@@ -76,3 +76,9 @@ Questions :
   (`33dffa7a…`, 3), « Seuil … logarithme » (`f1963ef2…`, 2 + 2).
 - Journaux Vercel de l'après-midi illisibles le soir même (la CLI ne rend plus rien au-delà d'environ 1 h) :
   pour une prochaine fois, les lire pendant la course.
+- **Correction serveur innocentée pour le suspect n° 1** (2026-12-11) : l'instance exacte
+  (course `294d2dc6…`, rang 7) rejouée par `toOriginalChoiceValues` + `gradeQuestion` +
+  `detailOfCorrected` avec 7 réponses (juste, « 0 » pour les marques, fausses, vides, partielles) :
+  bons verdicts, aucune exception, < 5 ms. Le blocage est donc en amont : refus 409/400 du
+  serveur, ou réponse mal formée / jamais envoyée par le navigateur → **reproduire dans le
+  navigateur** (serveur local, course avec ce modèle, Claude dans Chrome).
