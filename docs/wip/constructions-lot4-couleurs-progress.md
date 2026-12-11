@@ -66,3 +66,7 @@ prod (mémoire « retouche d'un modèle publié avec un outil neuf »). Donc :
 - **Écart 1 (à dire à David)** : le moteur fait un pas par `zone(…)` ; « d'un coup » est approché
   par `@vitesse(5)`, 100 ms par zone (0,6 s rosace, 2,4 s entrelacs). Un vrai « d'un coup »
   demanderait une zone par rosace passant plusieurs fois par le centre, ou une évolution du moteur.
+- Revue (`code-reviewer`, Sonnet) : aucun bug ; migration commitée = celle que génère le script
+  (octet pour octet). Garde vérifiée en prod (lecture seule, 2026-12-11) : md5 des 5 `dsl_script`
+  = md5 des scripts « d'avant » de la migration, donc les 5 `update` toucheront leurs lignes.
+  À refaire juste avant `db:migrate` (un prof peut avoir retouché une page entre-temps).
