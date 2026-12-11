@@ -1,0 +1,32 @@
+{
+	"id": "9f07bee9-4a01-4cd8-b79b-de92c422976c",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > approximation affine",
+		"point": "1SPE-262"
+	},
+	"title": "Cours : fonction affine tangente",
+	"description": "Carte de cours : fonction affine tangente et approximation de f(a + h).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Fonction affine tangente à $f$ en $a$ ; approximation de $f(a+h)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction affine tangente est $x\\mapsto f(a)+f'(a)(x-a)$ : sa droite est la tangente en $a$.",
+					"Pour $h$ proche de $0$ : $f(a+h)\\approx f(a)+f'(a)h$. Exemple : $\\sqrt{1+h}\\approx1+\\dfrac{h}{2}$."
+				]
+			},
+			"hint": "Pense à la tangente au point d'abscisse $a$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

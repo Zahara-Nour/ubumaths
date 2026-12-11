@@ -1,0 +1,31 @@
+{
+	"id": "41b6bf9f-86aa-41d3-a7c6-3c422c8ac209",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-265"
+	},
+	"title": "Cours : formules des opérations sur les dérivées",
+	"description": "Carte de cours : dérivée d'une somme, de ku, d'un produit, de 1/v, d'un quotient.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Formules de dérivation : somme, $ku$, produit, inverse, quotient ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"- $(u+v)'=u'+v'$\n- $(ku)'=ku'$ ($k$ réel)\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{1}{v}\\right)'=-\\dfrac{v'}{v^2}$ ($v$ ne s'annule pas)\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$ ($v$ ne s'annule pas)"
+				]
+			},
+			"hint": "Cinq formules : deux faciles, trois à savoir par cœur."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

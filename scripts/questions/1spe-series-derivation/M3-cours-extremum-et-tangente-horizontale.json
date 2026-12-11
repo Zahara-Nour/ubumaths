@@ -1,0 +1,123 @@
+{
+	"id": "fafe3bc9-a749-4e8e-bffe-a0631da7c216",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-282"
+	},
+	"title": "Cours : extremum et tangente horizontale",
+	"description": "En un extremum intérieur, f′(a) = 0 et la tangente est horizontale.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est dérivable sur un intervalle ouvert $I$ et admet un maximum en $a$, un réel de $I$. Alors :\n\n```choix\n- $f'(a)=0$\n- $f(a)=0$\n- $f'(a)>0$\n- $f'(a)<0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["En un extremum situé à l'intérieur de l'intervalle, le nombre dérivé est nul."]
+			},
+			"hint": "Juste avant $a$, $f$ croît ; juste après, elle décroît. Et en $a$ ?"
+		},
+		{
+			"statement": "$f$ est dérivable sur un intervalle ouvert $I$ et admet un minimum en $a$, un réel de $I$. La tangente à la courbe de $f$ au point d'abscisse $a$ est :\n\n```choix\n- parallèle à l'axe des abscisses\n- parallèle à l'axe des ordonnées\n- la droite d'équation $y=x$\n- une droite qui passe par l'origine\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $a$, $f'(a)=0$ : la tangente a pour coefficient directeur $0$, elle est horizontale."
+				]
+			},
+			"hint": "Que vaut $f'(a)$ en un extremum ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

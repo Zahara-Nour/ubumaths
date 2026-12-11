@@ -1,0 +1,156 @@
+{
+	"id": "2c2a22a9-0fa3-4c1c-ae2f-3d88a589d1ea",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-260"
+	},
+	"title": "Cours : le nombre dérivé, limite du taux de variation",
+	"description": "f′(a) est la limite du taux de variation entre a et a + h quand h tend vers 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction dérivable en $a$. Son nombre dérivé $f'(a)$ est :\n\n```choix\n- la limite de $\\dfrac{f(a+h)-f(a)}{h}$ quand $h$ tend vers $0$\n- la valeur de $\\dfrac{f(a+h)-f(a)}{h}$ pour $h=0$\n- la limite de $f(a+h)$ quand $h$ tend vers $0$\n- la valeur de $\\dfrac{f(a+1)-f(a)}{1}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut pas prendre $h=0$ : le quotient n'aurait pas de sens.",
+					"$f'(a)$ est la **limite** du taux de variation $\\dfrac{f(a+h)-f(a)}{h}$ quand $h$ tend vers $0$."
+				]
+			},
+			"hint": "Peut-on diviser par $h$ quand $h=0$ ?"
+		},
+		{
+			"statement": "Pour tout réel $h\\neq0$, le taux de variation d'une fonction $f$ entre ${{a}}$ et ${{a}}+h$ vaut ${{m}}+{{k}}h$. Que vaut $f'({{a}})$ ?\n\n```choix\n- ${{m}}$\n- ${{eval:m+k}}$\n- ${{k}}$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["m != k", "m + k != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'({{a}})$ est la limite du taux de variation quand $h$ tend vers $0$.",
+					"Quand $h$ tend vers $0$, ${{m}}+{{k}}h$ tend vers ${{m}}$ : $f'({{a}})={{m}}$."
+				]
+			},
+			"hint": "Que devient ${{k}}h$ quand $h$ tend vers $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "7",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
