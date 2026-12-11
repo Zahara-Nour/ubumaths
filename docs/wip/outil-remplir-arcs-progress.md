@@ -89,3 +89,8 @@ construction, canvas client).
 - **Vu à l'écran** (Chrome, `/constructions/essais`, port 5177) : ogive, Reuleaux, pétale justes,
   sous les traits ; « Jouer » jusqu'à l'étape 22/22 ; aucune erreur de console.
 - `check:incremental` 0 erreur ; `types:cliquet` tenu ; `docs:check-a-jour` vert.
+- **Revue `code-reviewer` (Opus)** : aucun bloquant ; corrigés : tests des arcs difficiles (0°,
+  > 360°, par points, plein, drapeaux SVG large-arc), tolérance relative au rayon (10⁻³ × r,
+  > plancher 10⁻⁹), erreur « deux coins confondus », indice de la demi-droite [OB).
+- **David (2026-12-11, « je te suis »)** : `zone` acceptée dans le bloc ` ```figure ` (cours,
+  fiches), dans cette PR : rendu écran ajouté à `figure-svg.ts`, refus retiré de `figure-scene.ts`.
