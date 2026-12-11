@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-11, découpage proposé._
 
 - **État** : découpage proposé (validation 1), rien d'écrit hors de ce journal.
 - **Prochaine action** : après validation, inventaire des modèles publiés (tous niveaux) série par série.
-- **En attente de David** : validation du découpage, et les 3 questions de la section « Questions ».
+- **En attente de David** : validation du découpage (un seul chapitre tranché ; Newton et dérivabilité à confirmer).
 - **Pièges en cours** : le modèle de chapitre n'a encore aucun chapitre de classe lié : les séries n'iront
   dans une classe qu'après ce lien.
 - **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`, `../ubumaths-wt-series-1spe-derivation`).
@@ -43,31 +43,31 @@ l'inverse ; dérivée d'un produit. Algorithmes : liste des pentes des sécantes
 
 ## Découpage proposé (validation 1)
 
-| Partie                  | Groupe                                         | Rangement                               | Types                                                                   |
-| ----------------------- | ---------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------- |
-| Nombre dérivé           | Taux de variation (sécantes)                   | sous-notion taux de variation           | Cours · Applications · Algorithmes (liste des pentes)                   |
-| Nombre dérivé           | Nombre dérivé                                  | sous-notion nombre dérivé               | Cours · Méthodes · Applications · Problèmes (vitesse, coût marginal)    |
-| Nombre dérivé           | Tangente                                       | sous-notion tangente                    | Cours · Méthodes · Applications · Démonstrations · Algorithmes (Newton) |
-| Nombre dérivé           | Approximation affine                           | sous-notion approximation affine        | Cours · Applications                                                    |
-| Nombre dérivé           | Dérivabilité en un point (                     | x                                       | , √x en 0)                                                              | sous-notion dérivabilité en un point | Cours · Démonstrations |
-| Nombre dérivé           | Bilan                                          | —                                       | Bilan                                                                   |
-| Fonction dérivée        | Dérivées des fonctions usuelles                | sous-notion fonctions dérivées          | Cours · Applications · Démonstrations (carré, inverse)                  |
-| Fonction dérivée        | Opérations sur les dérivées                    | sous-notion opérations sur les dérivées | Cours · Méthodes · Applications · Démonstrations (produit)              |
-| Fonction dérivée        | Bilan                                          | —                                       | Bilan                                                                   |
-| Variations et extremums | Variations et extremums                        | sous-notion variations et extremums     | Cours · Méthodes · Applications                                         |
-| Variations et extremums | Optimisation (groupe nommé)                    | sous-notion variations et extremums     | Problèmes                                                               |
-| Variations et extremums | Inégalités et position de deux courbes (nommé) | notion Dérivation                       | Méthodes · Applications                                                 |
-| Variations et extremums | Second degré et dérivation (nommé)             | notion Second degré                     | Applications                                                            |
-| Variations et extremums | Bilan                                          | —                                       | Bilan                                                                   |
+| Partie                  | Groupe                                         | Rangement                               | Types                                                                |
+| ----------------------- | ---------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------- |
+| Nombre dérivé           | Taux de variation (sécantes)                   | sous-notion taux de variation           | Cours · Applications · Algorithmes (liste des pentes)                |
+| Nombre dérivé           | Nombre dérivé                                  | sous-notion nombre dérivé               | Cours · Méthodes · Applications · Problèmes (vitesse, coût marginal) |
+| Nombre dérivé           | Dérivabilité en un point (valeur absolue, √x)  | sous-notion dérivabilité en un point    | Cours · Démonstrations                                               |
+| Nombre dérivé           | Tangente                                       | sous-notion tangente                    | Cours · Méthodes · Applications · Démonstrations                     |
+| Nombre dérivé           | Approximation affine                           | sous-notion approximation affine        | Cours · Applications                                                 |
+| Nombre dérivé           | Bilan                                          | —                                       | Bilan                                                                |
+| Fonction dérivée        | Dérivées des fonctions usuelles                | sous-notion fonctions dérivées          | Cours · Applications · Démonstrations (carré, inverse)               |
+| Fonction dérivée        | Opérations sur les dérivées                    | sous-notion opérations sur les dérivées | Cours · Méthodes · Applications · Démonstrations (produit)           |
+| Fonction dérivée        | Bilan                                          | —                                       | Bilan                                                                |
+| Variations et extremums | Variations et extremums                        | sous-notion variations et extremums     | Cours · Méthodes · Applications                                      |
+| Variations et extremums | Optimisation (groupe nommé)                    | sous-notion variations et extremums     | Problèmes                                                            |
+| Variations et extremums | Inégalités et position de deux courbes (nommé) | notion Dérivation                       | Méthodes · Applications                                              |
+| Variations et extremums | Second degré et dérivation (nommé)             | notion Second degré                     | Applications                                                         |
+| Variations et extremums | Méthode de Newton (nommé)                      | sous-notion tangente                    | Algorithmes                                                          |
+| Variations et extremums | Bilan                                          | —                                       | Bilan                                                                |
 
-≈ 33 séries. Les Démonstrations n'ont que 1 ou 2 questions (une par [D]). Pas de Méthodes là où il n'y a
+33 séries. Les Démonstrations n'ont que 1 ou 2 questions (une par [D]). Pas de Méthodes là où il n'y a
 qu'une démarche (taux, approximation, fonctions usuelles, second degré). Parité (280, 399) laissée : elle est
 rangée sous « Généralités sur les fonctions ».
 
-## Questions (2026-12-11)
+## Réponses de David (2026-12-11)
 
-1. La partie **Variations et extremums** (BO « Variations et courbes représentatives ») est-elle dans ce
-   chapitre, ou fera-t-elle un modèle de chapitre à part ?
-2. **Newton** : en Algorithmes du groupe Tangente (partie 1), ou dans la partie Variations, où le BO le place ?
-3. **Dérivabilité en un point** (|x|, √x) : dans la partie Nombre dérivé (c'est un point de vue local),
-   alors que le BO la range dans le point de vue global ?
+- **Un seul chapitre** : la partie Variations et extremums y est.
+- Recommandations à confirmer (proposées le 2026-12-11, sans réponse encore) : **Newton** dans la partie
+  Variations, comme le BO (il demande f′ calculée par les formules de la partie 2) ; **dérivabilité en un
+  point** dans la partie Nombre dérivé, juste après le groupe Nombre dérivé (taux de variation, aucune formule).
