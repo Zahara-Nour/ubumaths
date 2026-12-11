@@ -2,16 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, 41 modèles publiés, fichier des séries prêt._
+_Mis à jour le 2026-12-11, après #3874 : chantier clos, journal versé aux archives._
 
-- **État** : 41 modèles publiés par David. Fichier `scripts/series/chapitres/1_SPE-derivation.json` (34 séries,
-  302 questions) généré par `docs/wip/questions/series-1spe-derivation-fichier.py` ; simulation prod : 34 prêtes,
-  0 refus ; essai local fait.
-- **Prochaine action** : merge de la PR du fichier, puis versement du journal (archive) : chantier fini.
-- **En attente de David** : lier un chapitre de classe au modèle « La dérivation » quand il le voudra (les séries s'y diffuseront).
-- **Pièges en cours** : aucun chapitre de classe lié au modèle « La dérivation » : les séries ne seront publiées
-  dans aucune classe tant qu'un chapitre n'y est pas lié.
-- **Worktree / branche** : `../ubumaths-wt-series-1spe-derivation`, `feat/series-1spe-derivation-fichier`.
+- **État** : 41 modèles publiés (#3869), 34 séries écrites en prod et rattachées au modèle « La dérivation »
+  (#3874). Rien de neuf pour `docs/systeme/` ; pièges ajoutés au skill `series-chapitre`.
+- **En attente de David** : lier un chapitre de classe au modèle (aucun aujourd'hui) pour que les séries s'y diffusent.
 
 ## Chapitre (prod, lecture seule, 2026-12-11)
 
