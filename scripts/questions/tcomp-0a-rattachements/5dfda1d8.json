@@ -1,0 +1,67 @@
+{
+	"id": "5dfda1d8-34e6-40d1-8e3c-4d62049d9814",
+	"title": "Programmer la méthode d'Euler en Python",
+	"description": "Écrire en Python la méthode d'Euler pour y' = ay + b, y' = f(x), et la liste des valeurs approchées",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Ici $y' = {{a}}\\,y + {{b}}$ : la dérivée se calcule avec la valeur actuelle de `y`.",
+			"statement": "La méthode d'Euler de pas $h$ construit des valeurs approchées $y_k$ de $f(kh)$, où $f$ est la solution de l'équation différentielle telle que $f(0) = y_0$ : on passe de $y_k$ à $y_{k+1}$ en ajoutant $h \\times y'$, la dérivée étant calculée avec $y_k$.\n\nPour l'équation $y' = {{a}}\\,y + {{b}}$, écris la fonction `euler(y, h, n)` qui part de $y_0 =$ `y`, applique $n$ pas de la méthode d'Euler et renvoie $y_n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: euler\ndepart: |\n  def euler(y, h, n):\n      for k in range(...):\n          ...\n      return y\nsolution: |\n  def euler(y, h, n):\n      for k in range(n):\n          y = y + h * ({{a}} * y + {{b}})\n      return y\nessais: euler(1, 0.1, 1) ; euler(0, 0.5, 4) ; euler(2, 0.01, 100) ; euler(-1, 0.2, 10)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3|-2|2|3"
+				},
+				{
+					"name": "b",
+					"expression": "1|4|5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pas de la méthode : $y_{k+1} = y_k + h \\times ({{a}}\\,y_k + {{b}})$, soit `y = y + h * ({{a}} * y + {{b}})`.",
+					"On répète ce pas $n$ fois : `for k in range(n)`."
+				]
+			}
+		},
+		{
+			"hint": "Deux lignes dans la boucle : le nouveau $y$, puis le nouveau $x$. L'ordre compte.",
+			"statement": "Pour l'équation différentielle $y' = f(x)$, avec $f(x) = x^2 - {{c}}x$, la méthode d'Euler de pas $h$ part d'un point $(x\\,;\\,y)$ et, à chaque pas, remplace $y$ par $y + h \\times f(x)$, puis $x$ par $x + h$.\n\nÉcris la fonction `euler(x, y, h, n)` qui applique $n$ pas et renvoie la dernière valeur de $y$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: euler\ndepart: |\n  def f(x):\n      return x**2 - {{c}} * x\n\n  def euler(x, y, h, n):\n      for k in range(...):\n          ...\n      return y\nsolution: |\n  def f(x):\n      return x**2 - {{c}} * x\n\n  def euler(x, y, h, n):\n      for k in range(n):\n          y = y + h * f(x)\n          x = x + h\n      return y\nessais: euler(0, 1, 0.5, 2) ; euler(1, 0, 0.1, 10) ; euler(-1, 2, 0.01, 200)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la boucle, d'abord `y = y + h * f(x)` avec l'abscisse actuelle, puis on avance : `x = x + h`.",
+					"Si on avance `x` avant de calculer `y`, la dérivée est prise au mauvais point."
+				]
+			}
+		},
+		{
+			"hint": "On calcule d'abord la nouvelle valeur, puis on l'ajoute à la liste.",
+			"statement": "La méthode d'Euler de pas $h$ construit des valeurs approchées $y_k$ de $f(kh)$, où $f$ est la solution de l'équation différentielle telle que $f(0) = y_0$ : on passe de $y_k$ à $y_{k+1}$ en ajoutant $h \\times y'$, la dérivée étant calculée avec $y_k$.\n\nPour l'équation $y' = {{a}}\\,y$ avec $y_0 = 1$, écris la fonction `ordonnees(h, n)` qui renvoie la liste $[y_0, y_1, \\ldots, y_n]$ des $n + 1$ valeurs calculées. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: ordonnees\ndepart: |\n  def ordonnees(h, n):\n      y = 1\n      L = [y]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def ordonnees(h, n):\n      y = 1\n      L = [y]\n      for k in range(n):\n          y = y + h * {{a}} * y\n          L.append(y)\n      return L\nessais: ordonnees(0.5, 1) ; ordonnees(0.1, 5) ; ordonnees(0.01, 30)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2|2|3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque tour : un pas de la méthode, `y = y + h * {{a}} * y`, puis on range la nouvelle valeur : `L.append(y)`.",
+					"La liste contient déjà $y_0$ : $n$ tours (`range(n)`) donnent bien $n + 1$ valeurs."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-258"]
+	}
+}

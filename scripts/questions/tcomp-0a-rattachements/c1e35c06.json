@@ -1,0 +1,48 @@
+{
+	"id": "c1e35c06-bcf1-4764-9f3e-bb201d3fcdd7",
+	"title": "Programmer la simulation d'un échantillon en Python",
+	"description": "Écrire en Python un échantillon d'une variable aléatoire, sa moyenne et la simulation d'une loi à trois valeurs",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Chaque appel `X()` donne une nouvelle valeur de $X$.",
+			"statement": "Une variable aléatoire $X$ prend la valeur $2$ avec la probabilité $0{,}3$, et la valeur $-1$ sinon ; la fonction `X()` ci-dessous la simule. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$.\n\nÉcris la fonction `echantillon(n)` qui renvoie la liste des valeurs d'un échantillon de taille $n$ de $X$. Utilise une boucle `for`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: echantillon\ndepart: |\n  from random import random\n\n  def X():\n      if random() < 0.3:\n          return 2\n      return -1\n\n  def echantillon(n):\n      L = []\n      ...\n      return L\nsolution: |\n  from random import random\n\n  def X():\n      if random() < 0.3:\n          return 2\n      return -1\n\n  def echantillon(n):\n      L = []\n      for k in range(n):\n          L.append(X())\n      return L\nessais: echantillon(1) ; echantillon(5) ; echantillon(20) ; echantillon(100)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un tour de boucle par valeur : `for k in range(n):`.",
+					"À chaque tour, on simule $X$ et on ajoute la valeur obtenue à la liste : `L.append(X())`."
+				]
+			}
+		},
+		{
+			"hint": "Garde la somme des valeurs au fil de la boucle.",
+			"statement": "On lance un dé équilibré à six faces ; $X$ est le numéro obtenu. La fonction `X()` ci-dessous le simule : `randint(1, 6)` renvoie un entier au hasard entre $1$ et $6$.\n\nÉcris la fonction `moyenne(n)` qui simule un échantillon de taille $n$ de $X$ et renvoie la moyenne des $n$ valeurs. Utilise une boucle `for`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: moyenne\ndepart: |\n  from random import randint\n\n  def X():\n      return randint(1, 6)\n\n  def moyenne(n):\n      S = 0\n      for k in range(...):\n          ...\n      return ...\nsolution: |\n  from random import randint\n\n  def X():\n      return randint(1, 6)\n\n  def moyenne(n):\n      S = 0\n      for k in range(n):\n          S = S + X()\n      return S / n\nessais: moyenne(1) ; moyenne(4) ; moyenne(30) ; moyenne(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On additionne les $n$ valeurs dans `S` : `for k in range(n):` puis `S = S + X()`.",
+					"La moyenne est la somme divisée par l'effectif : `return S / n`."
+				]
+			}
+		},
+		{
+			"hint": "Les seuils se cumulent : le deuxième intervalle commence à $0{,}2$ et a pour longueur $0{,}5$.",
+			"statement": "Une variable aléatoire $X$ prend la valeur $1$ avec la probabilité $0{,}2$, la valeur $2$ avec la probabilité $0{,}5$ et la valeur $5$ avec la probabilité $0{,}3$. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$. Un nombre $u$ tiré ainsi tombe dans $[0\\,;\\,0{,}2[$ avec la probabilité $0{,}2$.\n\nComplète la fonction `echantillon(n)` pour qu'elle renvoie la liste des valeurs d'un échantillon de taille $n$ de $X$ : à chaque tour, la valeur de $X$ se lit sur le seul nombre `u` tiré au hasard, en découpant $[0\\,;\\,1[$ dans l'ordre des valeurs : d'abord l'intervalle de la valeur $1$, puis celui de $2$, puis celui de $5$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: echantillon\ndepart: |\n  from random import random\n\n  def echantillon(n):\n      L = []\n      for k in range(n):\n          u = random()\n          ...\n      return L\nsolution: |\n  from random import random\n\n  def echantillon(n):\n      L = []\n      for k in range(n):\n          u = random()\n          if u < 0.2:\n              L.append(1)\n          elif u < 0.7:\n              L.append(2)\n          else:\n              L.append(5)\n      return L\nessais: echantillon(1) ; echantillon(10) ; echantillon(50) ; echantillon(200)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On découpe $[0\\,;\\,1[$ en $[0\\,;\\,0{,}2[$ (valeur $1$), $[0{,}2\\,;\\,0{,}7[$ (valeur $2$, longueur $0{,}5$) et $[0{,}7\\,;\\,1[$ (valeur $5$, longueur $0{,}3$).",
+					"D'où `if u < 0.2:` → `L.append(1)`, `elif u < 0.7:` → `L.append(2)`, `else:` → `L.append(5)`."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-318"]
+	}
+}
