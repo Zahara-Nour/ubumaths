@@ -9,6 +9,8 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { createClient } from '@supabase/supabase-js';
+import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import {
 	cleanupAllTestData,
 	createServiceRoleClient
@@ -39,6 +41,7 @@ describe('une distribution de fiche : une classe ou des élèves choisis', () =>
 	let classeA: string;
 	let classeB: string;
 	let eleve: string;
+	let eleveEmail: string;
 
 	beforeAll(async () => {
 		await cleanupAllTestData();
@@ -46,7 +49,9 @@ describe('une distribution de fiche : une classe ou des élèves choisis', () =>
 		profId = prof.id;
 		classeA = (await TestData.class().withName('4e A une classe ZZ').create()).id;
 		classeB = (await TestData.class().withName('4e B une classe ZZ').create()).id;
-		eleve = (await TestData.profile().withRole('student').create()).id;
+		const profilEleve = await TestData.profile().withRole('student').create();
+		eleve = profilEleve.id;
+		eleveEmail = profilEleve.email;
 
 		const { data, error } = await service
 			.from('worksheets')
@@ -157,5 +162,28 @@ describe('une distribution de fiche : une classe ou des élèves choisis', () =>
 			.from('worksheet_assignment_classes')
 			.insert({ assignment_id: id, class_id: classeA });
 		expect(error).toBeNull();
+	});
+
+	it('un élève qui s’inscrit lui-même : refusé par la RLS, sans rien apprendre (pas DG001)', async () => {
+		const id = await nouvelleDistribution(worksheetId, profId);
+		await service
+			.from('worksheet_assignment_classes')
+			.insert({ assignment_id: id, class_id: classeA });
+		const client = createClient(
+			process.env.SUPABASE_TEST_URL || 'http://localhost:54321',
+			process.env.SUPABASE_TEST_ANON_KEY ||
+				'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0',
+			{ auth: { persistSession: false, autoRefreshToken: false } }
+		);
+		const { error: connexion } = await client.auth.signInWithPassword({
+			email: eleveEmail,
+			password: DEFAULT_TEST_PASSWORD
+		});
+		expect(connexion).toBeNull();
+		const { error } = await client
+			.from('worksheet_assignment_students')
+			.insert({ assignment_id: id, student_id: eleve });
+		expect(error).not.toBeNull();
+		expect(error?.code).not.toBe(CODE_CLASSE_OU_ELEVES);
 	});
 });

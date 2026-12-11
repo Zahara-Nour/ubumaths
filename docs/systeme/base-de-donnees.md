@@ -643,7 +643,7 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   `worksheet_assignment_students`, `worksheet_assignment_exercise_settings`.
   **Une classe ou des élèves choisis** (ADR 0054, `20261211110147`) : index unique
   `worksheet_assignment_classes_une_classe` (une classe au plus par distribution, 23505) et
-  déclencheur `worksheet_assignment_classe_ou_eleves` (SECURITY DEFINER, verrou sur la
+  déclencheur `worksheet_assignment_classe_ou_eleves` (SECURITY INVOKER : un élève qui écrit lui-même n'apprend rien, verrou sur la
   distribution, `DG001` si une classe et des élèves se rencontrent). Test :
   `tests/integration/distribution-une-classe.test.ts`. _Vérifié le 2026-12-11._
   Créer une affectation : l'auteur de la fiche ou l'admin seulement (policy INSERT, écart L146,

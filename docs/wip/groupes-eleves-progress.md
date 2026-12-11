@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, PR 1 en cours._
+_Mis à jour le 2026-12-11, PR 1 ouverte._
 
-- **État** : PR 1 en cours sur `feat/groupes-eleves` : migration `20261211110147_distribution_une_classe_ou_des_eleves.sql` (index unique + déclencheur DG001) et `tests/integration/distribution-une-classe.test.ts` (rouge sans, vert avec).
-- **Prochaine action** : adapter les tests qui mettent deux classes ou classe + élèves sur une distribution (7 intégration, `e2e/verifs/fiches-paquet9.spec.ts:1036`, `scripts/db-seed-riche/suivi.ts:789`), puis API POST (une distribution par classe, brouillon puis activation), PATCH (≤ 1 classe, retraits avant ajouts), ajout d'élèves refusé sur une distribution à une classe, formulaire (deux modes).
+- **État** : PR 1 (une distribution = une classe ou des élèves choisis ; formulaire à deux modes, une distribution par classe cochée) revue (code + sécurité, corrections faites), ouverte, CI en cours.
+- **Prochaine action** : merge de la PR 1 à la CI verte, `db:migrate` (migration additive `20261211110147`, 4 conditions réunies), puis PR 2 : groupes de la classe (tables, RLS, carte « Groupes » de la page Classes) — tests d'intégration RLS d'abord.
 - **En attente de David** : rien.
-- **Pièges en cours** : la pile de test garde une migration vidée comme jouée → `pnpm db:test:reset` ; le POST actuel « supprime » une distribution active en cas d'échec (la policy ne laisse supprimer que les brouillons : no-op silencieux).
+- **Pièges en cours** : la pile de test garde une migration modifiée comme jouée → `pnpm db:test:reset` ; le sélecteur d'élèves du formulaire ne propose que les élèves des classes du prof (pas les hors-classe) — limite existante, notée ; déclencheur en SECURITY INVOKER (audit) ; tests adaptés : `worksheet-seconde-classe` et `worksheet-report-bonus` ne prouvent plus le défaut historique de la colonne `class_id` (devenu impossible).
 - **Worktree / branche** : `ubumaths-wt-groupes-eleves` · `feat/groupes-eleves`.
 
 ## 1. Origine

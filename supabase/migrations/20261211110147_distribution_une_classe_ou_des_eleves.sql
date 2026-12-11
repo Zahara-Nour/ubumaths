@@ -21,10 +21,16 @@ create unique index worksheet_assignment_classes_une_classe
 -- Une classe OU des élèves choisis. Le verrou sur la distribution sérialise deux écritures
 -- concurrentes (une classe et un élève ajoutés en même temps passeraient chacune la vérification).
 -- Message sans accent : PostgREST rend un 500 sans code sur un message accentué.
+--
+-- SECURITY INVOKER (audit du 2026-12-11) : un déclencheur BEFORE tourne avant le WITH CHECK de la
+-- RLS ; en DEFINER, un élève qui insère lui-même dans une jonction apprendrait si une distribution
+-- vise une classe (DG001) et poserait un verrou dessus. En INVOKER, il ne voit ni ne verrouille rien
+-- (la RLS refuse ensuite) ; le créateur et l'admin voient toutes les lignes de jonction et ont
+-- l'UPDATE qu'exige `for update` ; le service_role contourne la RLS.
 create function public.worksheet_assignment_classe_ou_eleves()
 returns trigger
 language plpgsql
-security definer
+security invoker
 set search_path = public, pg_temp
 as $$
 begin

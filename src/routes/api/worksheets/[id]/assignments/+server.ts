@@ -298,9 +298,8 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 	const data = validation.data;
 
 	// Merge legacy class_id into class_ids array (deduplicate)
-	const classIds = data.class_id
-		? [...new Set([data.class_id, ...data.class_ids])]
-		: data.class_ids;
+	// Sans doublon : une classe cochée deux fois ne reçoit pas deux distributions
+	const classIds = [...new Set([...(data.class_id ? [data.class_id] : []), ...data.class_ids])];
 	const studentIds = data.student_ids;
 
 	try {
@@ -415,6 +414,13 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 		const createdIds: string[] = [];
 		const undo = async (): Promise<void> => {
 			if (createdIds.length === 0) return;
+			// Une activation partielle a pu en passer en actif : retour au brouillon, seul supprimable
+			const { error: draftError } = await locals.supabase
+				.from('worksheet_assignments')
+				.update({ status: 'draft' })
+				.in('id', createdIds)
+				.neq('status', 'draft');
+			if (draftError) logger.error('Retour au brouillon impossible :', draftError, createdIds);
 			const { data: removed, error: undoError } = await locals.supabase
 				.from('worksheet_assignments')
 				.delete()
@@ -526,7 +532,8 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 			return Response.json({
 				success: true,
 				message: createdMessage(createdIds.length),
-				assignments: createdIds.map((id) => ({ id }))
+				assignments: createdIds.map((id) => ({ id })),
+				assignment: { id: createdIds[0] }
 			});
 		}
 

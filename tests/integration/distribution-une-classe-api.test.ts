@@ -61,6 +61,7 @@ let classeA: string;
 let classeB: string;
 let classeC: string;
 let eleveHorsClasse: string;
+let classeFermee: string;
 
 // ============================================================================
 // FONCTIONS
@@ -155,6 +156,9 @@ beforeAll(async () => {
 	classeB = ((await TestData.class().withName('4e B api ZZ').create()) as { id: string }).id;
 	classeC = ((await TestData.class().withName('4e C api ZZ').create()) as { id: string }).id;
 	eleveHorsClasse = (await TestData.profile().withRole('student').create()).id;
+	classeFermee = (
+		(await TestData.class().withName('4e D fermée ZZ').archived().create()) as { id: string }
+	).id;
 
 	const [fiche] = await sql<{ id: string }>(
 		`insert into public.worksheets (title, type, status, created_by)
@@ -234,6 +238,33 @@ describe('POST : distribuer', () => {
 	});
 });
 
+describe('POST : cas limites', () => {
+	it('une classe cochée deux fois → une seule distribution', async () => {
+		await viderDistributions();
+		const r = await appel(postAssignment, { id: ficheId }, { class_ids: [classeA, classeA] });
+		expect(r.status).toBe(200);
+		expect([...(await distributions()).values()].map((d) => d.classes)).toEqual([[classeA]]);
+	});
+
+	it('statut brouillon demandé → deux brouillons, aucun activé', async () => {
+		await viderDistributions();
+		const r = await appel(
+			postAssignment,
+			{ id: ficheId },
+			{
+				class_ids: [classeA, classeB],
+				status: 'draft'
+			}
+		);
+		expect(r.status).toBe(200);
+		const statuts = await sql<{ status: string }>(
+			'select status from public.worksheet_assignments where worksheet_id = $1',
+			[ficheId]
+		);
+		expect(statuts.map((l) => l.status)).toEqual(['draft', 'draft']);
+	});
+});
+
 describe('PATCH : modifier les destinataires', () => {
 	it('deux classes → 400', async () => {
 		await viderDistributions();
@@ -261,6 +292,20 @@ describe('PATCH : modifier les destinataires', () => {
 		);
 		expect(r.status).toBe(400);
 		expect((await distributions()).get(id)).toMatchObject({ classes: [classeA], eleves: [] });
+	});
+
+	it('vers une classe fermée → 400, comme au POST', async () => {
+		await viderDistributions();
+		await appel(postAssignment, { id: ficheId }, { class_ids: [classeA] });
+		const [id] = [...(await distributions()).keys()];
+		const r = await appel(
+			patchAssignment,
+			{ assignmentId: id },
+			{ class_ids: [classeFermee] },
+			'PATCH'
+		);
+		expect(r.status).toBe(400);
+		expect((await distributions()).get(id)?.classes).toEqual([classeA]);
 	});
 
 	it('changer de classe', async () => {

@@ -206,6 +206,38 @@ async function recipientsDiff(
 	};
 }
 
+/**
+ * Retire ces classes (ou ces élèves) de la distribution ; rend ce qui a été retiré. Moins de
+ * lignes que demandé (refus RLS silencieux) : 500, rien n'est laissé à moitié sans le dire.
+ */
+async function removeRecipients(
+	supabase: App.Locals['supabase'],
+	table: 'worksheet_assignment_classes' | 'worksheet_assignment_students',
+	assignmentId: string,
+	ids: readonly string[]
+): Promise<string[]> {
+	if (ids.length === 0) return [];
+	const { data, error: deleteError } =
+		table === 'worksheet_assignment_classes'
+			? await supabase
+					.from(table)
+					.delete()
+					.eq('assignment_id', assignmentId)
+					.in('class_id', [...ids])
+					.select('id')
+			: await supabase
+					.from(table)
+					.delete()
+					.eq('assignment_id', assignmentId)
+					.in('student_id', [...ids])
+					.select('id');
+	if (deleteError || (data ?? []).length !== ids.length) {
+		logger.error('Retrait incomplet :', deleteError, table, assignmentId);
+		throw error(500, 'Impossible de modifier les destinataires');
+	}
+	return [...ids];
+}
+
 // ============================================================================
 // PATCH HANDLER - Update assignment settings (supports class_ids/student_ids)
 // ============================================================================
@@ -313,7 +345,7 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 			// La classe existe et est lisible par le prof
 			const { data: classesData, error: classesError } = await locals.supabase
 				.from('classes')
-				.select('id')
+				.select('id, name, is_active')
 				.in('id', class_ids);
 			if (classesError) {
 				logger.error('Error fetching classes:', classesError);
@@ -321,6 +353,15 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 			}
 			if ((classesData ?? []).length !== class_ids.length) {
 				throw error(404, 'Classe introuvable');
+			}
+			// Une classe fermée ne reçoit plus rien (même garde que le POST) : elle élargirait la
+			// relecture rétroactive de ses anciens membres
+			const closed = (classesData ?? []).filter((c) => !c.is_active);
+			if (closed.length > 0) {
+				throw error(
+					400,
+					`Classe fermée : ${closed.map((c) => c.name).join(', ')} ne peut plus recevoir de fiche`
+				);
 			}
 		}
 
@@ -342,38 +383,52 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 			}
 		}
 
-		// Retraits
-		if (classDiff && classDiff.toRemove.length > 0) {
-			const { error: deleteError } = await locals.supabase
-				.from('worksheet_assignment_classes')
-				.delete()
-				.eq('assignment_id', assignmentId)
-				.in('class_id', classDiff.toRemove);
-			if (deleteError) {
-				logger.error('Error removing class assignments:', deleteError);
-				throw error(500, 'Impossible de modifier les classes');
+		// Retraits, vérifiés ligne à ligne (un refus RLS rend zéro ligne, sans erreur)
+		const removedClasses = classDiff
+			? await removeRecipients(
+					locals.supabase,
+					'worksheet_assignment_classes',
+					assignmentId,
+					classDiff.toRemove
+				)
+			: [];
+		const removedStudents = studentDiff
+			? await removeRecipients(
+					locals.supabase,
+					'worksheet_assignment_students',
+					assignmentId,
+					studentDiff.toRemove
+				)
+			: [];
+
+		// Un ajout refusé remet ce qui a été retiré : la distribution ne reste jamais sans
+		// destinataires (passage d'une classe à des élèves choisis qui échoue, par exemple)
+		const restore = async (): Promise<void> => {
+			if (removedClasses.length > 0) {
+				const { error: restoreError } = await locals.supabase
+					.from('worksheet_assignment_classes')
+					.insert(removedClasses.map((class_id) => ({ assignment_id: assignmentId, class_id })));
+				if (restoreError) logger.error('Classes non remises :', restoreError, assignmentId);
 			}
-		}
-		if (studentDiff && studentDiff.toRemove.length > 0) {
-			const { error: deleteError } = await locals.supabase
-				.from('worksheet_assignment_students')
-				.delete()
-				.eq('assignment_id', assignmentId)
-				.in('student_id', studentDiff.toRemove);
-			if (deleteError) {
-				logger.error('Error removing student assignments:', deleteError);
-				throw error(500, 'Impossible de modifier les élèves');
+			if (removedStudents.length > 0) {
+				const { error: restoreError } = await locals.supabase
+					.from('worksheet_assignment_students')
+					.insert(
+						removedStudents.map((student_id) => ({ assignment_id: assignmentId, student_id }))
+					);
+				if (restoreError) logger.error('Élèves non remis :', restoreError, assignmentId);
 			}
-		}
+		};
 
 		// Ajouts : la base refuse une seconde classe ou un mélange classe + élèves → 400
 		if (classDiff && classDiff.toAdd.length > 0) {
 			const { error: insertError } = await locals.supabase
 				.from('worksheet_assignment_classes')
 				.insert(classDiff.toAdd.map((class_id) => ({ assignment_id: assignmentId, class_id })));
-			if (isClassOrStudentsViolation(insertError)) throw error(400, CLASS_OR_STUDENTS_MESSAGE);
-			if (isOneClassViolation(insertError)) throw error(400, ONE_CLASS_MESSAGE);
 			if (insertError) {
+				await restore();
+				if (isClassOrStudentsViolation(insertError)) throw error(400, CLASS_OR_STUDENTS_MESSAGE);
+				if (isOneClassViolation(insertError)) throw error(400, ONE_CLASS_MESSAGE);
 				logger.error('Error adding class assignments:', insertError);
 				throw error(500, 'Impossible de modifier les classes');
 			}
@@ -384,10 +439,11 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 				.insert(
 					studentDiff.toAdd.map((student_id) => ({ assignment_id: assignmentId, student_id }))
 				);
-			if (isClassOrStudentsViolation(insertError)) {
-				throw error(400, CLASS_ASSIGNMENT_STUDENTS_MESSAGE);
-			}
 			if (insertError) {
+				await restore();
+				if (isClassOrStudentsViolation(insertError)) {
+					throw error(400, CLASS_ASSIGNMENT_STUDENTS_MESSAGE);
+				}
 				logger.error('Error adding student assignments:', insertError);
 				throw error(500, 'Impossible de modifier les élèves');
 			}
