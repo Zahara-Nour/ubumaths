@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, PR des fichiers du lot 2 ouverte._
+_Mis à jour le 2026-12-11, après #3864._
 
 - **État** : lots 0a-0c et lot 1 publiés (130 / 179 points). Lot 2 « limites de fonctions » (§ 10, 7 modèles,
-  points 221, 334-338, 378) écrit, simulation verte, essayé en local : PR des fichiers ouverte.
-- **Prochaine action** : merge de la PR des fichiers, puis **David** lance `create-questions --dir
-<chemin absolu du worktree>/scripts/questions/tcomp-2-limites --publier` ; puis migration de rangement générée.
-- **En attente de David** : la création des brouillons en prod après le merge.
+  points 221, 334-338, 378) : fichiers mergés (#3864), pas encore en base.
+- **Prochaine action** : après la création des brouillons par David, commiter les `id`, générer la migration de
+  rangement (`migration-rangement.ts`), PR, `security-auditor`, merge, `db:migrate`, relecture dans `/dev/modeles`.
+- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir
+/Users/david/Coding/js/ubumaths-wt-questions-tcomp-lot2-rangement/scripts/questions/tcomp-2-limites --publier`.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
   `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé. Toujours : modèle partagé corrigé en place
   = Tle spé / 1re spé touchées.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot2`, `feat/questions-tcomp-lot2`.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot2-rangement`, `feat/questions-tcomp-lot2-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
