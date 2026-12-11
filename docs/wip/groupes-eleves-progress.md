@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après l'ADR 0054._
+_Mis à jour le 2026-12-11, PR 1 en cours._
 
-- **État** : décisions toutes tranchées (Q1 à Q7, voie B) et consignées : ADR 0054, terme « Groupe » de CONTEXT.md. Rien de codé.
-- **Prochaine action** : PR 1 (une distribution = une classe ou des élèves choisis ; formulaire = une distribution par classe cochée), worktree `ubumaths-wt-groupes-eleves`.
-- **En attente de David** : rien (phase 0 validée).
-- **Pièges en cours** : nom de groupe jamais visible d'un élève ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct par ses routes ; ligne « Distribuer » de CONTEXT.md à réécrire avec l'ADR 0053 (`mon-travail`).
-- **Worktree / branche** : aucun.
+- **État** : PR 1 en cours sur `feat/groupes-eleves` : migration `20261211110147_distribution_une_classe_ou_des_eleves.sql` (index unique + déclencheur DG001) et `tests/integration/distribution-une-classe.test.ts` (rouge sans, vert avec).
+- **Prochaine action** : adapter les tests qui mettent deux classes ou classe + élèves sur une distribution (7 intégration, `e2e/verifs/fiches-paquet9.spec.ts:1036`, `scripts/db-seed-riche/suivi.ts:789`), puis API POST (une distribution par classe, brouillon puis activation), PATCH (≤ 1 classe, retraits avant ajouts), ajout d'élèves refusé sur une distribution à une classe, formulaire (deux modes).
+- **En attente de David** : rien.
+- **Pièges en cours** : la pile de test garde une migration vidée comme jouée → `pnpm db:test:reset` ; le POST actuel « supprime » une distribution active en cas d'échec (la policy ne laisse supprimer que les brouillons : no-op silencieux).
+- **Worktree / branche** : `ubumaths-wt-groupes-eleves` · `feat/groupes-eleves`.
 
 ## 1. Origine
 
