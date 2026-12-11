@@ -272,6 +272,15 @@ describe('groupes de la classe', () => {
 			expect(await membresDe(groupe)).toEqual([]);
 		});
 
+		it('compte supprimé (cascade depuis auth.users, rôle supabase_auth_admin)', async () => {
+			const eleve = await nouvelEleve(classeA);
+			const groupe = await nouveauGroupe(classeA, 'Départ compte supprimé');
+			await prof.rpc('set_class_group_members', { p_group_id: groupe, p_student_ids: [eleve.id] });
+			const { error } = await service.auth.admin.deleteUser(eleve.id);
+			expect(error).toBeNull();
+			expect(await membresDe(groupe)).toEqual([]);
+		});
+
 		it('archivé par l’admin, avec son propre client (chemin de remove-from-class)', async () => {
 			const profilAdmin = await TestData.profile().withRole('admin').create();
 			const admin = await createAuthenticatedClient(profilAdmin.email);

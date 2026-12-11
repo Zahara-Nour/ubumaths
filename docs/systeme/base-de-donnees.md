@@ -183,7 +183,10 @@ groupes** (déclencheurs `class_members_quitte_ses_groupes` et `…_supprime_…
 `set_class_group_members(p_group_id, p_student_ids)` fixe d'un geste les élèves d'un groupe : ceux
 d'un autre groupe de la classe en changent ; la fonction rend les déplacés et le nom du groupe
 quitté (tout ou rien ; `GR003` groupe introuvable, `GR004` plus de 200 élèves). Tout en
-`security invoker`. Accès : **professeur et admin seulement** (`is_teacher_or_admin`) ; **un élève
+`security invoker`, **sauf** le nettoyage au départ (`class_member_quitte_ses_groupes`, DEFINER
+depuis `20261211121641`) : la suppression d'un compte efface ses adhésions en cascade sous le rôle
+`supabase_auth_admin`, sans droit sur les groupes ; en INVOKER, toute suppression de compte d'un
+élève en groupe échouait. Accès : **professeur et admin seulement** (`is_teacher_or_admin`) ; **un élève
 ne lit aucune ligne**, pas même la sienne (le nom d'un groupe ne lui est jamais visible) ; `anon`
 rien. Écran : carte « Groupes » de la page Classes
 ([comptes-classes-ecoles.md § Professeur](comptes-classes-ecoles.md#professeur)). Test :
