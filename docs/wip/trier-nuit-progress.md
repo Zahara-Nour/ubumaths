@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, nuit du 2026-12-11 triée (PR `test/verifs-nuit-2026-12-11`, à merger par David)._
+_Mis à jour le 2026-12-11, après #3851._
 
-- **État** : nuit du 2026-12-11 triée : 7 tests, tous des défauts du test (2 périmés par un changement voulu, 1 décor, 3 courses ou artefacts), 1 rouge de charge ; aucun vrai défaut.
+- **État** : nuit du 2026-12-11 triée et mergée (#3851) : 7 tests, tous des défauts du test (2 périmés par un changement voulu, 1 décor, 3 courses ou artefacts), 1 rouge de charge ; aucun vrai défaut.
 - **Prochaine action** : la nuit suivante dira si `cahier-pastilles-auto` sur iPhone (rouge WebKit, non rejouable de jour) suit la séance séparée.
-- **En attente de David** : merge de la PR ; une question (échéance d'un travail devenue hors des jours de cours, ci-dessous).
+- **En attente de David** : la question de l'échéance devenue hors des jours de cours (ci-dessous) ; David revoit tout le travail à faire, réponse plus tard.
 - **Pièges en cours** : WebKit interdit de jour ; rejouer Chrome et Android en même temps fait se croiser les décors (`programme`, `constructions-droits`) : un projet à la fois.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-11`, `test/verifs-nuit-2026-12-11`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
