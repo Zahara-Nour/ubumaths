@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, PR #3861 ouverte (CI rouge corrigée en local)._
+_Mis à jour le 2026-12-11, après #3861._
 
-- **État** : PR 1 mergée (#3858), migration `20261211111719` en prod, **pas encore déployée** (`deploy:prod` = David). PR 2 (groupes de la classe, § 7) : migration `20261211115426`, carte « Groupes », tests verts, rendu vu à l'écran, revues faites (aucun bloquant) ; PR #3861 ouverte. 1re CI rouge (suppression de compte cassée, cf. § 7) → corrigée par la migration `20261211121641`.
-- **Prochaine action** : correctif `20261211121641` commité sur la branche, **pas encore poussé** : lancer `pnpm test:integration` complet (vérifier 0 rouge), `pnpm db:types` (doit être inchangé), pousser, `pnpm pr:merger 3861`, puis `db:migrate` depuis `main` (`migration list --linked` d'abord ; 2 migrations du chantier). Ensuite PR 3.
+- **État** : PR 1 (#3858) et PR 2 (#3861, groupes de la classe, § 7) mergées ; migrations `20261211111719`, `20261211115426`, `20261211121641` en prod (`db push --include-all` : une migration d'une autre session était passée avant). Code **pas encore déployé** (`deploy:prod` = David). Intégration complète verte avant le push (9671 passés, 0 rouge).
+- **Prochaine action** : PR 3 (§ 6, point 3) — groupes dans la distribution (recopie, réglage par groupe, déplacement), lecture de l'élève par groupe (base + routes), ancien élève. Nouveau worktree `ubumaths-wt-groupes-eleves-distribution`.
 - **En attente de David** : rien.
 - **Pièges en cours** : nom de groupe jamais visible d'un élève ; la pile de test garde une migration modifiée comme jouée → `pnpm db:test:reset` ; le sélecteur d'élèves ne propose que les élèves des classes du prof (pas les hors-classe, limite antérieure) ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct (PR 3).
-- **Worktree / branche** : `ubumaths-wt-groupes-eleves-classe` · `feat/groupes-eleves-classe` (serveur de dev 5176).
+- **Worktree / branche** : aucun (celui de la PR 2 retiré).
 
 ## 1. Origine
 
