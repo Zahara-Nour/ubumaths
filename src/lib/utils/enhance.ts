@@ -9,7 +9,9 @@
  *
  * Même signature que celui de SvelteKit : seul l'import change,
  * `import { enhance } from '#lib/utils/enhance.ts'`. Une règle de lint
- * (`eslint.config.js`) interdit l'`enhance` de `$app/forms` ailleurs qu'ici.
+ * (`eslint.config.js`) interdit l'`enhance` et l'`applyAction` de `$app/forms`
+ * ailleurs qu'ici : un callback qui appelle `applyAction(result)` au lieu de
+ * `update()` afficherait sinon la page d'erreur sur une coupure.
  *
  * Le callback du formulaire est toujours appelé (il remet par exemple
  * « Création… » en bouton cliquable) ; seul son `update()` devient un toast,
@@ -18,7 +20,7 @@
  * @module utils/enhance
  */
 
-import { enhance as kitEnhance } from '$app/forms';
+import { applyAction as kitApplyAction, enhance as kitEnhance } from '$app/forms';
 import type { ActionResult, SubmitFunction } from '$app/forms';
 import { toaster } from '#lib/stores/toaster.svelte.ts';
 import { CONNEXION_PERDUE_MESSAGE, isConnexionPerdue } from '#lib/utils/connexion-perdue.ts';
@@ -77,3 +79,15 @@ export const enhance: typeof kitEnhance = (form, submit) =>
 		const callback = submit ? await submit(input) : undefined;
 		return afterSubmit(callback);
 	});
+
+/**
+ * `applyAction` de SvelteKit, sauf sur une coupure réseau : un toast au lieu de
+ * la page d'erreur, comme `update()` dans `enhance`.
+ */
+export const applyAction: typeof kitApplyAction = async (result) => {
+	if (isConnexionPerdueResult(result)) {
+		toaster.error(CONNEXION_PERDUE_MESSAGE);
+		return;
+	}
+	await kitApplyAction(result);
+};

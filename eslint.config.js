@@ -111,9 +111,9 @@ export default defineConfig(
 					paths: [
 						{
 							name: '$app/forms',
-							importNames: ['enhance'],
+							importNames: ['enhance', 'applyAction'],
 							message:
-								"Importer `enhance` depuis '#lib/utils/enhance.ts' : il garde la page et la saisie quand la connexion est perdue."
+								"Importer `enhance` et `applyAction` depuis '#lib/utils/enhance.ts' : ils gardent la page et la saisie quand la connexion est perdue."
 						}
 					]
 				}

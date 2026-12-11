@@ -86,9 +86,11 @@ chapitre pendant une coupure, alors que la demande n'était jamais partie, et la
 perdue.
 
 - `handleError` (`src/hooks.client.ts`) reconnaît la coupure (`isNetworkError`,
-  `src/lib/utils/connexion-perdue.ts`), ne la journalise pas, et rend
+  `src/lib/utils/connexion-perdue.ts`), la journalise en avertissement (vraie coupure : l'envoi
+  échoue sans bruit ; `fetch` bloqué par CORS ou un bloqueur sous le même message : le journal le
+  garde), et rend
   `{ message: 'Connexion perdue', connexionPerdue: true }`.
-- **Formulaire** (`use:enhance`, toujours celui de `#lib/utils/enhance.ts`) : il reste sur la
+- **Formulaire** (`use:enhance` et `applyAction`, toujours ceux de `#lib/utils/enhance.ts`) : il reste sur la
   page, la saisie est gardée, le bouton redevient cliquable, et un toast dit « Connexion perdue :
   ta demande n'a peut-être pas abouti. Vérifie ta connexion, puis réessaie. »
 - **Page d'erreur** : titre « Connexion perdue », la même phrase dessous, bouton « Réessayer » ;
@@ -104,21 +106,21 @@ perdue.
 
 ## Carte du code
 
-| Fichier                                         | Rôle                                                                                                                                                                                              |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/routes/+error.svelte`                      | La page                                                                                                                                                                                           |
-| `src/lib/error-page/error-copy.ts`              | Titre, phrase sur π (`piVerb`, `piTwist`), actions, détail technique                                                                                                                              |
-| `src/lib/error-page/pi-status.ts`               | Table code → première apparition dans π (rang, chiffres voisins)                                                                                                                                  |
-| `src/lib/error-page/pi-decimals.ts`             | 1 800 premières décimales, pour la spirale                                                                                                                                                        |
-| `src/lib/error-page/pi-spiral.ts`               | Géométrie de la spirale (pure, testée)                                                                                                                                                            |
-| `src/lib/error-page/suggestions.ts`             | « Tu cherchais peut-être… »                                                                                                                                                                       |
-| `src/lib/components/error-page/PiSpiral.svelte` | Rendu SVG de la spirale                                                                                                                                                                           |
-| `src/lib/error-page/pi-spiral-svg.ts`           | La même spirale en texte SVG, pour la page de maintenance                                                                                                                                         |
-| `src/lib/server/maintenance.ts`                 | Page de maintenance (HTML autonome, même famille)                                                                                                                                                 |
-| `src/routes/(protected)/dev/erreurs/page/`      | Démo : tous les cas, vraie erreur par code                                                                                                                                                        |
-| `src/hooks.client.ts` (`handleError`)           | Selon `kind` : `unknown` (exception) → `detail` + erreur journalisée, sauf coupure réseau → `connexionPerdue` ; `framework` 404 → journalisé en avertissement ; `app` (`error(...)` voulu) → rien |
-| `src/lib/utils/connexion-perdue.ts`             | Reconnaître une coupure réseau ; textes « Connexion perdue »                                                                                                                                      |
-| `src/lib/seo/sitemap-pages.ts`                  | Pages candidates aux suggestions (leur `title` est le texte du lien)                                                                                                                              |
+| Fichier                                         | Rôle                                                                                                                                                                                                              |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes/+error.svelte`                      | La page                                                                                                                                                                                                           |
+| `src/lib/error-page/error-copy.ts`              | Titre, phrase sur π (`piVerb`, `piTwist`), actions, détail technique                                                                                                                                              |
+| `src/lib/error-page/pi-status.ts`               | Table code → première apparition dans π (rang, chiffres voisins)                                                                                                                                                  |
+| `src/lib/error-page/pi-decimals.ts`             | 1 800 premières décimales, pour la spirale                                                                                                                                                                        |
+| `src/lib/error-page/pi-spiral.ts`               | Géométrie de la spirale (pure, testée)                                                                                                                                                                            |
+| `src/lib/error-page/suggestions.ts`             | « Tu cherchais peut-être… »                                                                                                                                                                                       |
+| `src/lib/components/error-page/PiSpiral.svelte` | Rendu SVG de la spirale                                                                                                                                                                                           |
+| `src/lib/error-page/pi-spiral-svg.ts`           | La même spirale en texte SVG, pour la page de maintenance                                                                                                                                                         |
+| `src/lib/server/maintenance.ts`                 | Page de maintenance (HTML autonome, même famille)                                                                                                                                                                 |
+| `src/routes/(protected)/dev/erreurs/page/`      | Démo : tous les cas, vraie erreur par code                                                                                                                                                                        |
+| `src/hooks.client.ts` (`handleError`)           | Selon `kind` : `unknown` (exception) → `detail` + erreur journalisée, sauf coupure réseau → `connexionPerdue` + avertissement ; `framework` 404 → journalisé en avertissement ; `app` (`error(...)` voulu) → rien |
+| `src/lib/utils/connexion-perdue.ts`             | Reconnaître une coupure réseau ; textes « Connexion perdue »                                                                                                                                                      |
+| `src/lib/seo/sitemap-pages.ts`                  | Pages candidates aux suggestions (leur `title` est le texte du lien)                                                                                                                                              |
 
 ## Invariants
 
@@ -200,9 +202,10 @@ serveur sans pile. `/dev/erreurs/page/plantage?coupure` lève la `TypeError` d'u
 - `src/lib/server/__tests__/maintenance.test.ts` : page de maintenance (503 coloré dans la
   spirale, image intégrée, aucune ressource externe) et comportement du mode.
 - `src/__tests__/hooks-client-erreurs.test.ts` : message affiché sans pile, `detail`, 404 en
-  avertissement, coupure réseau marquée et non journalisée.
+  avertissement, coupure réseau marquée et journalisée en avertissement.
 - `src/lib/utils/__tests__/connexion-perdue.test.ts` et `enhance.test.ts` : la coupure reconnue
-  sous chaque navigateur (et pas un bogue du code), le formulaire qui garde la page.
+  sous chaque navigateur (et pas un bogue du code), le formulaire et `applyAction` qui gardent la
+  page.
 - `src/lib/__tests__/messages-erreur-en-francais.test.ts` : messages 4xx en français (garde).
 
 ## Écarts connus

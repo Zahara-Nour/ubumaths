@@ -12,11 +12,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ActionResult } from '$app/forms';
 
-const { toastError } = vi.hoisted(() => ({ toastError: vi.fn() }));
+const { toastError, kitApplyAction } = vi.hoisted(() => ({
+	toastError: vi.fn(),
+	kitApplyAction: vi.fn(async () => undefined)
+}));
 vi.mock('#lib/stores/toaster.svelte.ts', () => ({ toaster: { error: toastError } }));
-vi.mock('$app/forms', () => ({ enhance: vi.fn() }));
+vi.mock('$app/forms', () => ({ enhance: vi.fn(), applyAction: kitApplyAction }));
 
-const { afterSubmit } = await import('#lib/utils/enhance.ts');
+const { afterSubmit, applyAction } = await import('#lib/utils/enhance.ts');
 const { CONNEXION_PERDUE_MESSAGE } = await import('#lib/utils/connexion-perdue.ts');
 
 // Types
@@ -55,6 +58,7 @@ function inputFor(result: ActionResult) {
 
 afterEach(() => {
 	toastError.mockClear();
+	kitApplyAction.mockClear();
 });
 
 describe('afterSubmit — coupure réseau', () => {
@@ -102,6 +106,22 @@ describe('afterSubmit — tout le reste passe tel quel', () => {
 		await afterSubmit(callback)(input);
 
 		expect(update).toHaveBeenCalledOnce();
+		expect(toastError).not.toHaveBeenCalled();
+	});
+});
+
+describe('applyAction', () => {
+	it('coupure : un toast, pas la page d’erreur de SvelteKit', async () => {
+		await applyAction(COUPURE);
+
+		expect(kitApplyAction).not.toHaveBeenCalled();
+		expect(toastError).toHaveBeenCalledExactlyOnceWith(CONNEXION_PERDUE_MESSAGE);
+	});
+
+	it('panne du serveur : l’applyAction de SvelteKit, inchangé', async () => {
+		await applyAction(PANNE_SERVEUR);
+
+		expect(kitApplyAction).toHaveBeenCalledExactlyOnceWith(PANNE_SERVEUR);
 		expect(toastError).not.toHaveBeenCalled();
 	});
 });

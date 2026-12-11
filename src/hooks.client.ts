@@ -58,21 +58,18 @@ if (browser && import.meta.env.DEV) {
  * - `unknown` : une exception — journalisée en erreur ; le détail technique part
  *   dans `detail`, que la page d'erreur replie sous « Détails techniques », et le
  *   message reste celui de SvelteKit (« Internal Error »). Sauf la coupure réseau
- *   (`fetch` sans réponse) : rien n'est journalisé, l'erreur est marquée
- *   `connexionPerdue` (`#lib/utils/connexion-perdue.ts`).
+ *   (`fetch` sans réponse) : journalisée en avertissement, et l'erreur est
+ *   marquée `connexionPerdue` (`#lib/utils/connexion-perdue.ts`).
  * Ne rien rendre garde le statut et le message par défaut.
  */
 export const handleError: HandleClientError = async ({ kind, error, event }) => {
 	if (kind === 'app') return;
 
-	// Coupure réseau : rien à journaliser (le journal passe lui aussi par le réseau),
-	// et ni la page d'erreur ni le formulaire ne doivent parler de « 500 ».
-	if (kind === 'unknown' && isNetworkError(error)) {
-		console.warn('[SvelteKit Client] Connexion perdue :', event.url.href);
-		return { message: 'Connexion perdue', connexionPerdue: true };
-	}
-
 	const notFound = kind === 'framework' && error.status === 404;
+	// Coupure réseau : ni la page d'erreur ni le formulaire ne doivent parler de « 500 ».
+	// Journalisée en avertissement : vraie coupure, l'envoi échoue sans bruit ; `fetch`
+	// bloqué (CORS, bloqueur de pub) sous le même message, le journal le garde.
+	const connexionPerdue = kind === 'unknown' && isNetworkError(error);
 	const err =
 		kind === 'unknown'
 			? error instanceof Error
@@ -104,7 +101,7 @@ export const handleError: HandleClientError = async ({ kind, error, event }) => 
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
 				error_type: 'client_js',
-				severity: notFound ? 'warning' : 'error',
+				severity: notFound || connexionPerdue ? 'warning' : 'error',
 				message: notFound
 					? `[SvelteKit handleError] Page introuvable : ${event.url.pathname}`
 					: `[SvelteKit handleError] ${kind}: ${err.message}`,
@@ -123,6 +120,7 @@ export const handleError: HandleClientError = async ({ kind, error, event }) => 
 		// Ignore logging failures
 	}
 
+	if (connexionPerdue) return { message: 'Connexion perdue', connexionPerdue: true };
 	if (kind !== 'unknown') return;
 	return {
 		detail: `${err.message} | ${err.stack?.split('\n').slice(0, 3).join(' | ') || 'no stack'}`

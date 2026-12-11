@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	import type { PageData } from './$types';
-	import { enhance } from '#lib/utils/enhance.ts';
+	import { enhance, isConnexionPerdueResult } from '#lib/utils/enhance.ts';
+	import { CONNEXION_PERDUE_MESSAGE } from '#lib/utils/connexion-perdue.ts';
 	import { refreshAll } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
@@ -283,6 +284,8 @@
 																		await refreshAll();
 																	} else if (result.type === 'failure') {
 																		toaster.error(String(result.data?.error || 'Erreur'));
+																	} else if (isConnexionPerdueResult(result)) {
+																		toaster.error(CONNEXION_PERDUE_MESSAGE);
 																	} else if (result.type === 'error') {
 																		toaster.error("Erreur lors de l'annulation de la déclaration");
 																	}

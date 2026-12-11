@@ -9,7 +9,7 @@
 	en toast.
 -->
 <script lang="ts">
-	import { enhance } from '#lib/utils/enhance.ts';
+	import { enhance, isConnexionPerdueResult } from '#lib/utils/enhance.ts';
 	import type { SubmitFunction } from '$app/forms';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
@@ -59,7 +59,8 @@
 					if (result.type === 'success') toaster.success(message);
 					else toaster.error(message);
 				}
-			} else if (result.type === 'error') {
+			} else if (result.type === 'error' && !isConnexionPerdueResult(result)) {
+				// Coupure : `update()` ci-dessous montre déjà « Connexion perdue »
 				toaster.error(result.error?.message ?? 'Une erreur est survenue.');
 			}
 			await update({ reset: clears && result.type === 'success' });
