@@ -6,18 +6,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, lot 3 écrit (§ 11), PR pas encore ouverte._
+_Mis à jour le 2026-12-11, après #3877._
 
-- **État** : lots 0a-0c, lot 1 « suites » (§ 9) et lot 2 « limites de fonctions » (§ 10, 7 modèles) en prod et
-  **publiés** : **137 / 179 points** couverts (relu en base le 2026-12-11).
-- **Prochaine action** : ouvrir la PR des fichiers du lot 3 « ln et dérivées » (§ 11 : 7 modèles, écrits, commités
-  sur la branche, simulation verte, vus à l'écran ; revue : aucune, contenu), CI, merge ; puis brouillons en prod par
-  David, migration de rangement, relecture, publication. Ensuite lot 4 (223, 340, 232, 234, 243).
-- **En attente de David** : rien (L9-L12 validées).
-- **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
-  `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé ; réponse d'un ` ```ranger ` = ordre affiché.
-  Toujours : modèle partagé corrigé en place = Tle spé / 1re spé touchées.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-3`, `feat/questions-tcomp-lot3`.
+- **État** : lots 0a-0c, 1 « suites », 2 « limites » en prod et publiés (**137 / 179 points**). Lot 3 « ln et
+  dérivées » (§ 11, 7 modèles) : fichiers mergés (#3877), **brouillons pas encore créés en prod**.
+- **Prochaine action** : après les brouillons, commiter les ids écrits dans les fichiers, générer la migration de
+  rangement (`migration-rangement.ts`), PR, merge, `db:migrate`, relecture `/dev/modeles`, publication par David.
+  Ensuite lot 4 (223, 340, 232, 234, 243).
+- **En attente de David** : lancer
+  `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-questions-tcomp-3r/scripts/questions/tcomp-3-ln-derivees --publier`.
+- **Pièges en cours** : messages d'erreurs prévues avec espaces ; `\textcolor` de `\text{}` entre `$` ;
+  `-{{k}}x` avec k = 1 non nettoyé ; réponse d'un ` ```ranger ` = ordre affiché. Modèle partagé corrigé en place =
+  Tle spé / 1re spé touchées.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-3r`, `feat/questions-tcomp-lot3-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -369,3 +370,5 @@ avec `u'`, `\mathrm{e}` ; specs sans la variable `x` (`x|x`) ; réponse du ` ```
 `generateInstanceWithFixedVariables` (`3 0 1 2` à 4 étapes, `4 0 1 2 3` à 5). Essai en base locale (copie hors du
 dossier du lot) : 7 brouillons créés ; aperçu admin vu à l'écran (`pnpm voir --chrome`) pour D1, D2, D4 (étapes à
 ranger, deux tirages), D7 (choix) : 0 erreur de console.
+
+PR des fichiers mergée (#3877).
