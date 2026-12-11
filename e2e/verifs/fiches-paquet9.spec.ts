@@ -1032,9 +1032,19 @@ test.describe('lecture facilitée des PDF et fiches des élèves', () => {
 			`insert into chapter_worksheets (chapter_id, worksheet_id, published_at) values ($1, $2, now() - interval '1 minute')`,
 			[chapter, id]
 		);
+		// Une distribution vise UNE classe OU des élèves choisis (ADR 0054) : la classe a la sienne,
+		// l'élève nommé garde celle de plus haut.
+		const classAssignment = (
+			await sql<{ id: string }>(
+				`insert into worksheet_assignments
+				   (worksheet_id, title, individualized, status, created_by, show_corrections, correction_release_mode)
+				 values ($1, 'Verifs9 affectation reprise (classe)', false, 'active', $2, true, 'immediate') returning id`,
+				[id, TEACHER_ID]
+			)
+		)[0].id;
 		await sql(
 			`insert into worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)`,
-			[assignment, classId]
+			[classAssignment, classId]
 		);
 		const existing = await sql<{ token: string }>(
 			`select token from class_course_share_tokens where class_id = $1 and is_active and (expires_at is null or expires_at > now()) limit 1`,

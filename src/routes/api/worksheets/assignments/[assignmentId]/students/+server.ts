@@ -19,6 +19,10 @@ import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	CLASS_ASSIGNMENT_STUDENTS_MESSAGE,
+	isClassOrStudentsViolation
+} from '#lib/server/worksheets/assignment-target.ts';
 
 const logger = createServerLogger('api/worksheets/assignments/[assignmentId]/students/+server');
 
@@ -348,6 +352,10 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 			.upsert(insertData, { onConflict: 'assignment_id,student_id', ignoreDuplicates: true })
 			.select('id');
 
+		// Une distribution qui vise une classe n'a pas d'élèves choisis (ADR 0054)
+		if (isClassOrStudentsViolation(insertError)) {
+			throw error(400, CLASS_ASSIGNMENT_STUDENTS_MESSAGE);
+		}
 		if (insertError) {
 			logger.error('Error adding students to assignment:', insertError);
 			throw error(500, 'Impossible d’ajouter les élèves');

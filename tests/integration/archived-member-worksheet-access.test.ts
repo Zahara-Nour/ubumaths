@@ -78,7 +78,12 @@ describe('archived class members and worksheet access', () => {
 	let schoolId: string;
 	let worksheetId: string;
 	let exerciseId: string;
+	/** Distribution de la classe A. */
 	let assignmentId: string;
+	/** Distribution de la classe B (une classe par distribution, ADR 0054). */
+	let assignmentIdB: string;
+	/** Distribution qui nomme un élève (jamais mêlée à une classe, ADR 0054). */
+	let assignmentIdNamed: string;
 	let classA: string;
 	let classB: string;
 
@@ -179,16 +184,27 @@ describe('archived class members and worksheet access', () => {
 			created_by: teacherId
 		});
 
-		// The assignment targets BOTH classes, and names one student explicitly.
+		// One distribution per class, plus one naming a student explicitly (a distribution
+		// targets one class OR chosen students, ADR 0054).
+		const distribute = () =>
+			insert('worksheet_assignments', {
+				worksheet_id: worksheetId,
+				status: 'active',
+				available_from: new Date(Date.now() - 86_400_000).toISOString(),
+				created_by: teacherId
+			});
+		assignmentIdB = await distribute();
+		assignmentIdNamed = await distribute();
+
 		const { error: junctionError } = await service.from('worksheet_assignment_classes').insert([
 			{ assignment_id: assignmentId, class_id: classA },
-			{ assignment_id: assignmentId, class_id: classB }
+			{ assignment_id: assignmentIdB, class_id: classB }
 		]);
 		expect(junctionError).toBeNull();
 
 		const { error: namedError } = await service
 			.from('worksheet_assignment_students')
-			.insert({ assignment_id: assignmentId, student_id: named.id });
+			.insert({ assignment_id: assignmentIdNamed, student_id: named.id });
 		expect(namedError).toBeNull();
 	});
 
@@ -205,9 +221,12 @@ describe('archived class members and worksheet access', () => {
 		return data === true;
 	}
 
-	async function canAccessAssignment(client: SupabaseClient<Database>): Promise<boolean> {
+	async function canAccessAssignment(
+		client: SupabaseClient<Database>,
+		id: string = assignmentId
+	): Promise<boolean> {
 		const { data, error } = await client.rpc('can_access_assignment', {
-			p_assignment_id: assignmentId
+			p_assignment_id: id
 		});
 		expect(error).toBeNull();
 		return data === true;
@@ -276,12 +295,14 @@ describe('archived class members and worksheet access', () => {
 			// Naming a student does not go through any class: this is exactly how an
 			// out-of-class student is reached, and archiving must not break it.
 			expect(await hasWorksheetAccess(archivedButNamed)).toBe(true);
-			expect(await canAccessAssignment(archivedButNamed)).toBe(true);
+			expect(await canAccessAssignment(archivedButNamed, assignmentIdNamed)).toBe(true);
 		});
 
 		it('a student still active in another targeted class keeps access', async () => {
 			expect(await hasWorksheetAccess(archivedElsewhereActive)).toBe(true);
-			expect(await canAccessAssignment(archivedElsewhereActive)).toBe(true);
+			// Archived in A (distribution A closed), active in B (distribution B open).
+			expect(await canAccessAssignment(archivedElsewhereActive, assignmentId)).toBe(false);
+			expect(await canAccessAssignment(archivedElsewhereActive, assignmentIdB)).toBe(true);
 		});
 	});
 

@@ -4,14 +4,16 @@
  *
  * Une fiche atteint un élève par deux chemins :
  *
- *   par la CLASSE — `worksheet_assignment_classes`, la jonction, qui porte
- *            toutes les classes visées ;
+ *   par la CLASSE — `worksheet_assignment_classes`, la jonction : une
+ *            distribution vise UNE classe (ADR 0054), une autre distribution
+ *            vise la seconde classe ;
  *   par le NOM   — `worksheet_assignment_students`, l'élève désigné
  *            nommément, sans condition de classe : c'est le cas de l'élève
  *            hors classe.
  *
  * Il y en avait une troisième, `worksheet_assignments.class_id`, une colonne
- * historique qui ne dupliquait que la PREMIÈRE classe de la jonction. Elle a
+ * historique qui ne dupliquait que la PREMIÈRE classe de la jonction (à
+ * l'époque où une distribution pouvait en porter plusieurs). Elle a
  * été supprimée le 2026-09-12 après qu'un test de ce fichier eut prouvé
  * qu'elle ne portait rien que la jonction n'ait déjà.
  *
@@ -71,7 +73,8 @@ async function insert(table: string, row: Record<string, unknown>): Promise<stri
 describe('les deux voies de distribution', () => {
 	let worksheetId: string;
 	let exerciseId: string;
-	let assignmentId: string;
+	/** Une distribution par classe, plus une pour l'élève nommé. */
+	let assignmentIds: string[];
 	let classePremiere: string;
 	let classeSeconde: string;
 
@@ -128,24 +131,30 @@ describe('les deux voies de distribution', () => {
 			position: 1
 		});
 
-		// UNE affectation, visant les deux classes ET un élève nommément désigné —
-		// exactement ce que produit l'API de distribution.
-		assignmentId = await insert('worksheet_assignments', {
-			worksheet_id: worksheetId,
-			status: 'active',
-			available_from: new Date(Date.now() - 86_400_000).toISOString(),
-			created_by: prof.id
-		});
+		// Trois distributions, comme l'API en crée : une par classe visée et une pour l'élève
+		// nommément désigné (une distribution vise UNE classe OU des élèves choisis, ADR 0054).
+		async function distribuer(): Promise<string> {
+			return insert('worksheet_assignments', {
+				worksheet_id: worksheetId,
+				status: 'active',
+				available_from: new Date(Date.now() - 86_400_000).toISOString(),
+				created_by: prof.id
+			});
+		}
+		const distributionPremiere = await distribuer();
+		const distributionSeconde = await distribuer();
+		const distributionNominale = await distribuer();
+		assignmentIds = [distributionPremiere, distributionSeconde, distributionNominale];
 
 		const { error: jonctionError } = await service.from('worksheet_assignment_classes').insert([
-			{ assignment_id: assignmentId, class_id: classePremiere },
-			{ assignment_id: assignmentId, class_id: classeSeconde }
+			{ assignment_id: distributionPremiere, class_id: classePremiere },
+			{ assignment_id: distributionSeconde, class_id: classeSeconde }
 		]);
 		expect(jonctionError).toBeNull();
 
 		const { error: designeError } = await service
 			.from('worksheet_assignment_students')
-			.insert({ assignment_id: assignmentId, student_id: p3.id });
+			.insert({ assignment_id: distributionNominale, student_id: p3.id });
 		expect(designeError).toBeNull();
 	});
 
@@ -178,7 +187,7 @@ describe('les deux voies de distribution', () => {
 	// Le défaut — ces deux-là doivent être ROUGES avant correction
 	// ========================================================================
 
-	it('par la classe — l’élève de la SECONDE classe lit la fiche', async () => {
+	it('par la classe — l’élève de la SECONDE classe (autre distribution) lit la fiche', async () => {
 		// Déjà corrigé le 2026-09-08 : c'est le témoin qui montre que seule la
 		// lecture des EXERCICES manque.
 		expect(await litLaFiche(eleveSeconde)).toBe(true);
@@ -214,7 +223,7 @@ describe('les deux voies de distribution', () => {
 		const { error: desactiveeError } = await service
 			.from('worksheet_assignments')
 			.update({ status: 'cancelled' })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(desactiveeError).toBeNull();
 
 		expect(await litLaFiche(elevePremiere)).toBe(false);
@@ -225,7 +234,7 @@ describe('les deux voies de distribution', () => {
 		const { error: retourError } = await service
 			.from('worksheet_assignments')
 			.update({ status: 'active' })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(retourError).toBeNull();
 	});
 
@@ -233,7 +242,7 @@ describe('les deux voies de distribution', () => {
 		const { error: futureError } = await service
 			.from('worksheet_assignments')
 			.update({ available_from: new Date(Date.now() + 7 * 86_400_000).toISOString() })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(futureError).toBeNull();
 
 		expect(await litLaFiche(elevePremiere)).toBe(false);
@@ -242,7 +251,7 @@ describe('les deux voies de distribution', () => {
 		const { error: retourError } = await service
 			.from('worksheet_assignments')
 			.update({ available_from: new Date(Date.now() - 86_400_000).toISOString() })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(retourError).toBeNull();
 	});
 
@@ -276,7 +285,7 @@ describe('les deux voies de distribution', () => {
 		const { error: futureError } = await service
 			.from('worksheet_assignments')
 			.update({ available_from: new Date(Date.now() + 7 * 86_400_000).toISOString() })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(futureError).toBeNull();
 
 		expect(await litLaFiche(elevePremiere)).toBe(false);
@@ -285,7 +294,7 @@ describe('les deux voies de distribution', () => {
 		const { error: retourError } = await service
 			.from('worksheet_assignments')
 			.update({ available_from: new Date(Date.now() - 86_400_000).toISOString() })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(retourError).toBeNull();
 	});
 

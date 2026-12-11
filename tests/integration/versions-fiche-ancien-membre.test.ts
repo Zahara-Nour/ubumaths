@@ -677,47 +677,36 @@ describe('autres dates de départ', () => {
 		]);
 	});
 
-	it('deux départs, l’un daté, l’autre inconnu : le départ daté compte', async () => {
-		const d = await decor();
-		await leaPartie(`now() - interval '1 hour'`);
-		await passerEnV2Soutien(d, `now() - interval '1 day'`);
-		// Une seconde classe visée par l'affectation, quittée à une date inconnue
-		const autre = ((await TestData.class().create()) as { id: string }).id;
-		await sql(
-			'update public.classes set school_year_id = (select school_year_id from public.classes where id = $1) where id = $2',
-			[classeId, autre]
-		);
-		await sql(
-			`insert into public.class_members (class_id, student_id, status, joined_at)
-			 values ($1, $2, 'archived', now() - interval '10 days')`,
-			[autre, comptes.lea.id]
-		);
-		await sql(
-			'update public.class_members set left_at = null where class_id = $1 and student_id = $2',
-			[autre, comptes.lea.id]
-		);
-		await sql(
-			'insert into public.worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)',
-			[d.affectation, autre]
-		);
-		// Départ daté après le changement : la v2 (le départ inconnu donnerait la v1)
-		expect(await vues(lea, [d.affectation])).toEqual([
-			{ assignment_id: d.affectation, worksheet_version_id: d.v2, worksheet_track_id: d.soutien }
-		]);
-		await sql('delete from public.class_members where class_id = $1', [autre]);
-	});
-
-	it('ancienne membre ET élève nommée : la version actuelle', async () => {
+	it('ancienne membre ET élève nommée (distribution à part) : la version actuelle', async () => {
+		// Une distribution vise UNE classe OU des élèves choisis (ADR 0054) : la nomination
+		// de Léa passe par une seconde distribution, que sa sortie de la classe ne touche pas.
 		const d = await decor();
 		await leaPartie(`now() - interval '1 day'`);
 		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+		const nominale = (
+			await un<{ id: string }>(
+				`insert into public.worksheet_assignments (worksheet_id, worksheet_version_id, worksheet_track_id, created_by, status, available_from)
+				 values ($1, $2, $3, (select created_by from public.worksheet_assignments where id = $4), 'active', now() - interval '2 days') returning id`,
+				[d.fiche, d.v2, d.soutien, d.affectation]
+			)
+		).id;
 		await sql(
 			'insert into public.worksheet_assignment_students (assignment_id, student_id) values ($1, $2)',
-			[d.affectation, comptes.lea.id]
+			[nominale, comptes.lea.id]
 		);
-		expect(await vues(lea, [d.affectation])).toEqual([
-			{ assignment_id: d.affectation, worksheet_version_id: d.v2, worksheet_track_id: d.soutien }
+		expect(await vues(lea, [nominale])).toEqual([
+			{ assignment_id: nominale, worksheet_version_id: d.v2, worksheet_track_id: d.soutien }
 		]);
+	});
+
+	it('nommer une élève sur la distribution d’une classe : écriture refusée (DG001)', async () => {
+		const d = await decor();
+		await expect(
+			sql(
+				'insert into public.worksheet_assignment_students (assignment_id, student_id) values ($1, $2)',
+				[d.affectation, comptes.lea.id]
+			)
+		).rejects.toMatchObject({ code: 'DG001' });
 	});
 
 	it('déclinaison du départ supprimée ensuite : plus rien, jamais celle d’après le départ', async () => {

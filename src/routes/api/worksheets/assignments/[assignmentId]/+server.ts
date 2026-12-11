@@ -27,6 +27,14 @@ import { guidanceLevelSchema } from '#lib/server/validation/worksheets.ts';
 import { assertAssignableWorksheetVersion } from '#lib/server/worksheets/worksheet-version.ts';
 import { assertAssignableWorksheetTrack } from '#lib/server/worksheets/worksheet-track.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	CLASS_ASSIGNMENT_STUDENTS_MESSAGE,
+	CLASS_OR_STUDENTS_MESSAGE,
+	ONE_CLASS_MESSAGE,
+	isClassOrStudentsViolation,
+	isOneClassViolation,
+	targetError
+} from '#lib/server/worksheets/assignment-target.ts';
 
 const logger = createServerLogger('api/worksheets/assignments/[assignmentId]/+server');
 
@@ -53,9 +61,9 @@ const updateAssignmentSchema = z.object({
 	worksheet_version_id: z.string().uuid().optional(),
 	// Changer de déclinaison (ADR 0050, point 11, Q31) : une déclinaison de la même fiche (B14)
 	worksheet_track_id: z.string().uuid().optional(),
-	// Multi-class support: update assigned classes
-	class_ids: z.array(z.string().uuid()).max(50, '50 classes au maximum par affectation').optional(),
-	// Individual students support
+	// La classe visée (une au plus, ADR 0054) ; tableau pour l'ancien format
+	class_ids: z.array(z.string().uuid()).max(1, ONE_CLASS_MESSAGE).optional(),
+	// Les élèves choisis (jamais avec une classe)
 	student_ids: z
 		.array(z.string().uuid())
 		.max(500, '500 élèves au maximum par affectation')
@@ -170,6 +178,66 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 	}
 };
 
+/**
+ * Ce qu'il faut ajouter et retirer pour que la distribution ait exactement `wanted` comme classes
+ * (ou comme élèves). L'état courant illisible lève un 500 : vide par accident, l'écart conclurait
+ * « rien n'existe encore » et réécrirait tout.
+ */
+async function recipientsDiff(
+	supabase: App.Locals['supabase'],
+	table: 'worksheet_assignment_classes' | 'worksheet_assignment_students',
+	assignmentId: string,
+	wanted: readonly string[]
+): Promise<{ toAdd: string[]; toRemove: string[] }> {
+	const column = table === 'worksheet_assignment_classes' ? 'class_id' : 'student_id';
+	const { data, error: readError } =
+		table === 'worksheet_assignment_classes'
+			? await supabase.from(table).select('class_id').eq('assignment_id', assignmentId)
+			: await supabase.from(table).select('student_id').eq('assignment_id', assignmentId);
+	if (readError) {
+		logger.error('Affectations courantes illisibles :', readError);
+		throw error(500, 'Impossible de lire les affectations existantes');
+	}
+	const current = new Set((data ?? []).map((row) => (row as Record<string, string>)[column]));
+	const wantedSet = new Set(wanted);
+	return {
+		toAdd: [...wantedSet].filter((id) => !current.has(id)),
+		toRemove: [...current].filter((id) => !wantedSet.has(id))
+	};
+}
+
+/**
+ * Retire ces classes (ou ces élèves) de la distribution ; rend ce qui a été retiré. Moins de
+ * lignes que demandé (refus RLS silencieux) : 500, rien n'est laissé à moitié sans le dire.
+ */
+async function removeRecipients(
+	supabase: App.Locals['supabase'],
+	table: 'worksheet_assignment_classes' | 'worksheet_assignment_students',
+	assignmentId: string,
+	ids: readonly string[]
+): Promise<string[]> {
+	if (ids.length === 0) return [];
+	const { data, error: deleteError } =
+		table === 'worksheet_assignment_classes'
+			? await supabase
+					.from(table)
+					.delete()
+					.eq('assignment_id', assignmentId)
+					.in('class_id', [...ids])
+					.select('id')
+			: await supabase
+					.from(table)
+					.delete()
+					.eq('assignment_id', assignmentId)
+					.in('student_id', [...ids])
+					.select('id');
+	if (deleteError || (data ?? []).length !== ids.length) {
+		logger.error('Retrait incomplet :', deleteError, table, assignmentId);
+		throw error(500, 'Impossible de modifier les destinataires');
+	}
+	return [...ids];
+}
+
 // ============================================================================
 // PATCH HANDLER - Update assignment settings (supports class_ids/student_ids)
 // ============================================================================
@@ -206,6 +274,12 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 	}
 
 	const { class_ids, student_ids, ...assignmentUpdates } = validation.data;
+
+	// Une classe au plus, et pas de classe avec des élèves (ADR 0054)
+	const targetMessage = targetError(class_ids ?? [], student_ids ?? []);
+	if (targetMessage) {
+		throw error(400, targetMessage);
+	}
 
 	// Typé, pas `Record<string, unknown>` : ce dernier désactive la vérification
 	// des colonnes, et son seul motif — glisser `class_id` hors du schéma validé —
@@ -245,153 +319,133 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 			);
 		}
 
-		// Handle class_ids update if provided
-		if (class_ids !== undefined) {
-			// Verify all classes exist and user has access
-			if (class_ids.length > 0) {
-				const { data: classesData, error: classesError } = await locals.supabase
-					.from('classes')
-					.select('id, name')
-					.in('id', class_ids);
+		// Destinataires (ADR 0054, points 4-5) : une classe au plus, jamais avec des élèves choisis.
+		// Les retraits passent AVANT les ajouts : passer d'une classe à des élèves choisis (ou
+		// l'inverse) n'a jamais les deux à la fois en base, ce que la base refuserait.
+		const classDiff =
+			class_ids !== undefined
+				? await recipientsDiff(
+						locals.supabase,
+						'worksheet_assignment_classes',
+						assignmentId,
+						class_ids
+					)
+				: null;
+		const studentDiff =
+			student_ids !== undefined
+				? await recipientsDiff(
+						locals.supabase,
+						'worksheet_assignment_students',
+						assignmentId,
+						student_ids
+					)
+				: null;
 
-				if (classesError) {
-					logger.error('Error fetching classes:', classesError);
-					throw error(500, 'Impossible de vérifier les classes');
-				}
-
-				// Verify all classes were found
-				const foundIds = new Set(classesData?.map((c) => c.id) || []);
-				const missingIds = class_ids.filter((id) => !foundIds.has(id));
-				if (missingIds.length > 0) {
-					throw error(404, `Classes introuvables : ${missingIds.length}`);
-				}
+		if (class_ids !== undefined && class_ids.length > 0) {
+			// La classe existe et est lisible par le prof
+			const { data: classesData, error: classesError } = await locals.supabase
+				.from('classes')
+				.select('id, name, is_active')
+				.in('id', class_ids);
+			if (classesError) {
+				logger.error('Error fetching classes:', classesError);
+				throw error(500, 'Impossible de vérifier les classes');
 			}
-
-			// Get current class assignments
-			const { data: currentClasses, error: currentClassesError } = await locals.supabase
-				.from('worksheet_assignment_classes')
-				.select('class_id')
-				.eq('assignment_id', assignmentId);
-
-			// Cet ensemble sert à CALCULER un écart (ce qu'il faut ajouter, ce qu'il faut
-			// retirer). Vide par accident, l'écart conclut « rien n'existe encore » et
-			// réaffecte tout ce qui l'était déjà.
-			if (currentClassesError) {
-				logger.error('Affectations courantes illisibles :', currentClassesError);
-				throw error(500, 'Impossible de lire les affectations existantes');
+			if ((classesData ?? []).length !== class_ids.length) {
+				throw error(404, 'Classe introuvable');
 			}
-
-			const currentClassIds = new Set(currentClasses?.map((c) => c.class_id) || []);
-			const newClassIds = new Set(class_ids);
-
-			// Compute diff
-			const toAdd = class_ids.filter((id) => !currentClassIds.has(id));
-			const toRemove = [...currentClassIds].filter((id) => !newClassIds.has(id));
-
-			// Remove classes no longer assigned
-			if (toRemove.length > 0) {
-				const { error: deleteError } = await locals.supabase
-					.from('worksheet_assignment_classes')
-					.delete()
-					.eq('assignment_id', assignmentId)
-					.in('class_id', toRemove);
-
-				if (deleteError) {
-					logger.error('Error removing class assignments:', deleteError);
-					throw error(500, 'Impossible de modifier les classes');
-				}
-			}
-
-			// Add new class assignments
-			if (toAdd.length > 0) {
-				const classInserts = toAdd.map((class_id) => ({
-					assignment_id: assignmentId,
-					class_id
-				}));
-
-				const { error: insertError } = await locals.supabase
-					.from('worksheet_assignment_classes')
-					.insert(classInserts);
-
-				if (insertError) {
-					logger.error('Error adding class assignments:', insertError);
-					throw error(500, 'Impossible de modifier les classes');
-				}
+			// Une classe fermée ne reçoit plus rien (même garde que le POST) : elle élargirait la
+			// relecture rétroactive de ses anciens membres
+			const closed = (classesData ?? []).filter((c) => !c.is_active);
+			if (closed.length > 0) {
+				throw error(
+					400,
+					`Classe fermée : ${closed.map((c) => c.name).join(', ')} ne peut plus recevoir de fiche`
+				);
 			}
 		}
 
-		// Handle student_ids update if provided
-		if (student_ids !== undefined) {
-			// Verify all students exist and are students
-			if (student_ids.length > 0) {
-				const { data: studentsData, error: studentsError } = await locals.supabase
-					.from('profiles')
-					.select('id')
-					.in('id', student_ids)
-					.eq('role', 'student');
-
-				if (studentsError) {
-					logger.error('Error fetching students:', studentsError);
-					throw error(500, 'Impossible de vérifier les élèves');
-				}
-
-				const foundStudentIds = new Set(studentsData?.map((s) => s.id) || []);
-				const invalidStudentIds = student_ids.filter((id) => !foundStudentIds.has(id));
-				if (invalidStudentIds.length > 0) {
-					throw error(400, `Élèves introuvables : ${invalidStudentIds.length}`);
-				}
+		if (student_ids !== undefined && student_ids.length > 0) {
+			// Des élèves, vraiment
+			const { data: studentsData, error: studentsError } = await locals.supabase
+				.from('profiles')
+				.select('id')
+				.in('id', student_ids)
+				.eq('role', 'student');
+			if (studentsError) {
+				logger.error('Error fetching students:', studentsError);
+				throw error(500, 'Impossible de vérifier les élèves');
 			}
+			const foundStudentIds = new Set(studentsData?.map((s) => s.id) || []);
+			const invalidStudentIds = student_ids.filter((id) => !foundStudentIds.has(id));
+			if (invalidStudentIds.length > 0) {
+				throw error(400, `Élèves introuvables : ${invalidStudentIds.length}`);
+			}
+		}
 
-			// Get current student assignments
-			const { data: currentStudents, error: currentStudentsError } = await locals.supabase
+		// Retraits, vérifiés ligne à ligne (un refus RLS rend zéro ligne, sans erreur)
+		const removedClasses = classDiff
+			? await removeRecipients(
+					locals.supabase,
+					'worksheet_assignment_classes',
+					assignmentId,
+					classDiff.toRemove
+				)
+			: [];
+		const removedStudents = studentDiff
+			? await removeRecipients(
+					locals.supabase,
+					'worksheet_assignment_students',
+					assignmentId,
+					studentDiff.toRemove
+				)
+			: [];
+
+		// Un ajout refusé remet ce qui a été retiré : la distribution ne reste jamais sans
+		// destinataires (passage d'une classe à des élèves choisis qui échoue, par exemple)
+		const restore = async (): Promise<void> => {
+			if (removedClasses.length > 0) {
+				const { error: restoreError } = await locals.supabase
+					.from('worksheet_assignment_classes')
+					.insert(removedClasses.map((class_id) => ({ assignment_id: assignmentId, class_id })));
+				if (restoreError) logger.error('Classes non remises :', restoreError, assignmentId);
+			}
+			if (removedStudents.length > 0) {
+				const { error: restoreError } = await locals.supabase
+					.from('worksheet_assignment_students')
+					.insert(
+						removedStudents.map((student_id) => ({ assignment_id: assignmentId, student_id }))
+					);
+				if (restoreError) logger.error('Élèves non remis :', restoreError, assignmentId);
+			}
+		};
+
+		// Ajouts : la base refuse une seconde classe ou un mélange classe + élèves → 400
+		if (classDiff && classDiff.toAdd.length > 0) {
+			const { error: insertError } = await locals.supabase
+				.from('worksheet_assignment_classes')
+				.insert(classDiff.toAdd.map((class_id) => ({ assignment_id: assignmentId, class_id })));
+			if (insertError) {
+				await restore();
+				if (isClassOrStudentsViolation(insertError)) throw error(400, CLASS_OR_STUDENTS_MESSAGE);
+				if (isOneClassViolation(insertError)) throw error(400, ONE_CLASS_MESSAGE);
+				logger.error('Error adding class assignments:', insertError);
+				throw error(500, 'Impossible de modifier les classes');
+			}
+		}
+		if (studentDiff && studentDiff.toAdd.length > 0) {
+			const { error: insertError } = await locals.supabase
 				.from('worksheet_assignment_students')
-				.select('student_id')
-				.eq('assignment_id', assignmentId);
-
-			// Cet ensemble sert à CALCULER un écart (ce qu'il faut ajouter, ce qu'il faut
-			// retirer). Vide par accident, l'écart conclut « rien n'existe encore » et
-			// réaffecte tout ce qui l'était déjà.
-			if (currentStudentsError) {
-				logger.error('Affectations courantes illisibles :', currentStudentsError);
-				throw error(500, 'Impossible de lire les affectations existantes');
-			}
-
-			const currentStudentIds = new Set(currentStudents?.map((s) => s.student_id) || []);
-			const newStudentIds = new Set(student_ids);
-
-			// Compute diff
-			const toAddStudents = student_ids.filter((id) => !currentStudentIds.has(id));
-			const toRemoveStudents = [...currentStudentIds].filter((id) => !newStudentIds.has(id));
-
-			// Remove students no longer assigned
-			if (toRemoveStudents.length > 0) {
-				const { error: deleteError } = await locals.supabase
-					.from('worksheet_assignment_students')
-					.delete()
-					.eq('assignment_id', assignmentId)
-					.in('student_id', toRemoveStudents);
-
-				if (deleteError) {
-					logger.error('Error removing student assignments:', deleteError);
-					throw error(500, 'Impossible de modifier les élèves');
+				.insert(
+					studentDiff.toAdd.map((student_id) => ({ assignment_id: assignmentId, student_id }))
+				);
+			if (insertError) {
+				await restore();
+				if (isClassOrStudentsViolation(insertError)) {
+					throw error(400, CLASS_ASSIGNMENT_STUDENTS_MESSAGE);
 				}
-			}
-
-			// Add new student assignments
-			if (toAddStudents.length > 0) {
-				const studentInserts = toAddStudents.map((student_id) => ({
-					assignment_id: assignmentId,
-					student_id
-				}));
-
-				const { error: insertError } = await locals.supabase
-					.from('worksheet_assignment_students')
-					.insert(studentInserts);
-
-				if (insertError) {
-					logger.error('Error adding student assignments:', insertError);
-					throw error(500, 'Impossible de modifier les élèves');
-				}
+				logger.error('Error adding student assignments:', insertError);
+				throw error(500, 'Impossible de modifier les élèves');
 			}
 		}
 
