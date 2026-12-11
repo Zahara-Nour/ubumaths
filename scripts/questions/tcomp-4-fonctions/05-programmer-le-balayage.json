@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TCOMP-243"
+	},
+	"title": "Programmer la méthode de balayage en Python",
+	"description": "Balayage d'une fonction croissante : écrire balayage(a, pas) pour x³ + x − c et eˣ − c (Python à écrire), condition du while (choix), sortie de balayage(1, 0.1) pour x² − c (cases)",
+	"grades": ["T_COMP"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f : x\\mapsto x^3+x-{{c}}$ est continue et strictement croissante sur $\\mathbb{R}$ ; l'équation $f(x)=0$ a une unique solution $\\alpha$.\n\nÉcris la fonction `balayage(a, pas)`, où $f(a)<0$ : en partant de `x = a`, tant que $f(x+\\text{pas})$ est strictement négatif, on avance `x` d'un pas. La fonction renvoie la liste `[x, x + pas]`, qui encadre la solution. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: balayage\ndepart: |\n  def f(x):\n      return x**3 + x - {{c}}\n\n  def balayage(a, pas):\n      x = a\n      while ...:\n          ...\n      return [x, x + pas]\nsolution: |\n  def f(x):\n      return x**3 + x - {{c}}\n\n  def balayage(a, pas):\n      x = a\n      while f(x + pas) < 0:\n          x = x + pas\n      return [x, x + pas]\nessais: balayage(0, 0.1) ; balayage(1, 0.01) ; balayage(-1, 0.5) ; balayage(0, 0.001)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|7|11"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"La boucle tourne tant que $f$ est encore négative au point suivant : `while f(x + pas) < 0`, et on avance d'un pas : `x = x + pas`.",
+					"À la sortie, $f(x)<0\\leqslant f(x+\\text{pas})$ : $f$ change de signe entre `x` et `x + pas`, donc $\\alpha$ est dans $\\left[x\\,;x+\\text{pas}\\right]$."
+				]
+			},
+			"hint": "La boucle doit s'arrêter dès que $f$ devient positive ou nulle au point suivant."
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto e^{x}-{{c}}$ est continue et strictement croissante sur $\\mathbb{R}$ ; l'équation $f(x)=0$ a une unique solution $\\alpha$.\n\nÉcris la fonction `balayage(a, pas)`, où $f(a)<0$ : en partant de `x = a`, tant que $f(x+\\text{pas})$ est strictement négatif, on avance `x` d'un pas. La fonction renvoie la liste `[x, x + pas]`, qui encadre la solution. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: balayage\ndepart: |\n  from math import exp\n\n  def f(x):\n      return exp(x) - {{c}}\n\n  def balayage(a, pas):\n      x = a\n      while ...:\n          ...\n      return [x, x + pas]\nsolution: |\n  from math import exp\n\n  def f(x):\n      return exp(x) - {{c}}\n\n  def balayage(a, pas):\n      x = a\n      while f(x + pas) < 0:\n          x = x + pas\n      return [x, x + pas]\nessais: balayage(0, 0.1) ; balayage(0, 0.01) ; balayage(-1, 0.5) ; balayage(0, 0.001)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|10"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"Tant que `f(x + pas) < 0`, la solution est plus loin : `x = x + pas`.",
+					"À la sortie, $f$ change de signe entre `x` et `x + pas` : la liste `[x, x + pas]` encadre $\\alpha=\\ln {{c}}$."
+				]
+			},
+			"hint": "Que doit-on tester pour savoir si la solution est encore plus loin que `x + pas` ?"
+		},
+		{
+			"statement": "La fonction $f$ est continue et strictement croissante sur $\\mathbb{R}$, et $f(a)<0$. On veut un encadrement d'amplitude `pas` de la solution de $f(x)=0$ par balayage.\n\n```python\ndef balayage(a, pas):\n    x = a\n    while .........:\n        x = x + pas\n    return [x, x + pas]\n```\n\nQuelle condition faut-il écrire après `while` ?\n\n```choix\n- `f(x + pas) < 0`\n- `f(x) > 0`\n- `f(x + pas) > 0`\n- `x < pas`\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On avance tant que la solution est plus loin que `x + pas`, c'est-à-dire tant que $f(x+\\text{pas})<0$ : $f$ est croissante et négative avant la solution.",
+					"La condition est `f(x + pas) < 0` ; avec `f(x) > 0`, la boucle ne tournerait jamais, car $f(a)<0$."
+				]
+			},
+			"hint": "Avant la solution, $f$ est négative ; la boucle doit continuer tant que le point suivant est encore avant la solution."
+		},
+		{
+			"statement": "On considère la fonction $f : x\\mapsto x^2-{{c}}$, croissante sur $\\left[0\\,;+\\infty\\right[$, et ce programme.\n\n```python\ndef f(x):\n    return x**2 - {{c}}\n\ndef balayage(a, pas):\n    x = a\n    while f(x + pas) < 0:\n        x = x + pas\n    return [x, x + pas]\n```\n\nQue renvoie `balayage(1, 0.1)` ? (On ne tient pas compte des arrondis de l'ordinateur.)\n\nLe programme renvoie la liste `[x, x + pas]` avec $x=?$ et $x+0{,}1=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(10*sqrt(c))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(10*sqrt(c))+1)/10;d}}",
+							"message": "La boucle s'arrête dès que $f(x+0{,}1)\\geqslant 0$ : `x` est la dernière valeur où $f$ est encore négative, pas la première où elle est positive.",
+							"label": "Décalé d'un pas"
+						},
+						{
+							"answer": "{{eval:floor(100*sqrt(c))/100;d}}",
+							"message": "Le pas vaut $0{,}1$ : `x` avance de $0{,}1$ en $0{,}1$, les bornes ont un seul chiffre après la virgule.",
+							"label": "Pas de 0,01"
+						},
+						{
+							"answer": "{{eval:floor(sqrt(c));d}}",
+							"message": "Le pas vaut $0{,}1$, pas $1$ : `x` avance de dixième en dixième.",
+							"label": "Partie entière"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(floor(10*sqrt(c))+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(floor(10*sqrt(c))+2)/10;d}}",
+							"message": "La boucle s'arrête dès que $f(x+0{,}1)\\geqslant 0$ : `x` est la dernière valeur où $f$ est encore négative, pas la première où elle est positive.",
+							"label": "Décalé d'un pas"
+						},
+						{
+							"answer": "{{eval:(floor(100*sqrt(c))+1)/100;d}}",
+							"message": "Le pas vaut $0{,}1$ : `x` avance de $0{,}1$ en $0{,}1$, les bornes ont un seul chiffre après la virgule.",
+							"label": "Pas de 0,01"
+						},
+						{
+							"answer": "{{eval:floor(sqrt(c))+1;d}}",
+							"message": "Le pas vaut $0{,}1$, pas $1$ : `x` avance de dixième en dixième.",
+							"label": "Partie entière"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution positive de $x^2={{c}}$ est $\\sqrt{ {{c}} }\\approx {{eval:floor(1000*sqrt(c))/1000;d}}$.",
+					"En partant de $1$ au pas de $0{,}1$, la boucle s'arrête au dernier `x` tel que $f(x+0{,}1)$ est positif : le programme renvoie $\\textcolor{{{color:primary.0}}}{\\left[{{eval:floor(10*sqrt(c))/10;d}}\\,;{{eval:(floor(10*sqrt(c))+1)/10;d}}\\right]}$."
+				]
+			},
+			"hint": "La boucle s'arrête juste avant que $x+0{,}1$ ne dépasse la solution $\\sqrt{ {{c}} }$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Programme Python (compté juste d'office)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": [""],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Programme Python (compté juste d'office)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": [""],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : f(x + pas) < 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : f(x) > 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "c = 3 : [1,7 ; 1,8]",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1{,}7", "1{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décalé",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1{,}8", "1{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête dès que $f(x+0{,}1)\\geqslant 0$ : `x` est la dernière valeur où $f$ est encore négative, pas la première où elle est positive."
+			}
+		},
+		{
+			"description": "Erreur : pas 0,01",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1{,}73", "1{,}74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pas vaut $0{,}1$ : `x` avance de $0{,}1$ en $0{,}1$, les bornes ont un seul chiffre après la virgule."
+			}
+		},
+		{
+			"description": "Erreur : entiers",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pas vaut $0{,}1$, pas $1$ : `x` avance de dixième en dixième."
+			}
+		}
+	]
+}

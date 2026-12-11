@@ -1,0 +1,171 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > fonction réciproque",
+		"point": "TCOMP-340"
+	},
+	"title": "Courbe de la réciproque : symétrie par rapport à y = x",
+	"description": "Reconnaître la courbe de la réciproque (choix parmi trois courbes), point (a ; b) → (b ; a), transformation, tracer la courbe de √x point par point",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a tracé la courbe $\\mathcal{C}_f$ de la fonction racine carrée $f : x\\mapsto\\sqrt{x}$ sur $\\left[0\\,;+\\infty\\right[$, la droite d'équation $y=x$ en pointillés, et trois autres courbes.\n\n```courbe\nx: -5 ; 5\ny: -3 ; 5\ngrille: 1 ; 1\nf(x) = sqrt(x) sur [0 ; 5]   bleu   nom=C_f\ng(x) = x^2 sur [0 ; 3]   rouge   nom=C_{{k}}\nh(x) = sqrt(-x) sur [-5 ; 0]   rouge   nom=C_{{eval:k+1-3*floor(k/3)}}\np(x) = -sqrt(x) sur [0 ; 5]   rouge   nom=C_{{eval:k+2-3*floor((k+1)/3)}}\nq(x) = x   gris pointillé\ntaille: moyenne\ndescription: Courbe de la racine carrée en bleu, droite y = x en pointillés, et trois courbes rouges nommées C_1, C_2, C_3 : la parabole x² pour x positif, la courbe de racine de −x pour x négatif, et la courbe de −√x.\n```\n\nQuelle courbe représente la fonction réciproque de $f$ ?\n\n```choix\n- La courbe $C_{{{k}}}$.\n- La courbe $C_{{{eval:k+1-3*floor(k/3)}}}$.\n- La courbe $C_{{{eval:k+2-3*floor((k+1)/3)}}}$.\n- Aucune de ces trois courbes.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe de la réciproque est la symétrique de $\\mathcal{C}_f$ par rapport à la droite d'équation $y=x$ : le point $(a\\,;b)$ devient $(b\\,;a)$.",
+					"Les points $(1\\,;1)$ et $(4\\,;2)$ de $\\mathcal{C}_f$ deviennent $(1\\,;1)$ et $(2\\,;4)$ : c'est la parabole sur $\\left[0\\,;+\\infty\\right[$, la courbe $\\textcolor{{{color:primary.0}}}{C_{{{k}}}}$."
+				]
+			},
+			"hint": "Cherche la courbe symétrique de $\\mathcal{C}_f$ par rapport à la droite $y=x$ : elle passe par $(2\\,;4)$ si $\\mathcal{C}_f$ passe par $(4\\,;2)$."
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto x^2$ est continue et strictement croissante sur $\\left[0\\,;+\\infty\\right[$ ; $g$ est sa fonction réciproque. Le point $A\\left({{a}}\\,;{{eval:a^2}}\\right)$ appartient à la courbe de $f$.\n\nQuel point appartient à la courbe de $g$ ?\n\n```choix\n- $\\left({{eval:a^2}}\\,;{{a}}\\right)$\n- $\\left(-{{a}}\\,;{{eval:a^2}}\\right)$\n- $\\left({{a}}\\,;-{{eval:a^2}}\\right)$\n- $\\left({{eval:a^2}}\\,;-{{a}}\\right)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{a}})={{eval:a^2}}$, donc $g({{eval:a^2}})={{a}}$ : la courbe de $g$ passe par le point d'abscisse ${{eval:a^2}}$ et d'ordonnée ${{a}}$.",
+					"C'est le symétrique de $A$ par rapport à la droite $y=x$ : $\\textcolor{{{color:primary.0}}}{\\left({{eval:a^2}}\\,;{{a}}\\right)}$."
+				]
+			},
+			"hint": "Si $f({{a}})={{eval:a^2}}$, que vaut $g({{eval:a^2}})$ ?"
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto 2x+1$ est continue et strictement croissante sur $\\mathbb{R}$ ; on note $g$ sa fonction réciproque. On a tracé leurs courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$.\n\n```courbe\nx: -4 ; 4\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = 2*x + 1   bleu   nom=C_f\ng(x) = (x - 1)/2   rouge   nom=C_g\ntaille: moyenne\ndescription: Droite C_f d'équation y = 2x + 1 en bleu et droite C_g d'équation y = (x − 1)/2 en rouge.\n```\n\nPar quelle transformation passe-t-on de $\\mathcal{C}_f$ à $\\mathcal{C}_g$ ?\n\n```choix\n- La symétrie par rapport à la droite d'équation $y=x$.\n- La symétrie par rapport à l'axe des ordonnées.\n- La symétrie par rapport à l'axe des abscisses.\n- La symétrie par rapport à l'origine du repère.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g$ est la réciproque de $f$ : le point $(a\\,;b)$ est sur $\\mathcal{C}_f$ si et seulement si $(b\\,;a)$ est sur $\\mathcal{C}_g$. Par exemple $(1\\,;3)$ et $(3\\,;1)$.",
+					"Échanger abscisse et ordonnée, c'est la $\\textcolor{{{color:primary.0}}}{\\text{symétrie par rapport à la droite d'équation }y=x}$."
+				]
+			},
+			"hint": "Lis un point de $\\mathcal{C}_f$, par exemple $(1\\,;3)$ : où est le point qui lui correspond sur $\\mathcal{C}_g$ ?"
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto x^2$ est continue et strictement croissante sur $\\left[0\\,;3\\right]$ ; sa fonction réciproque $g$ est définie sur $\\left[0\\,;9\\right]$. On a tracé $\\mathcal{C}_f$ et la droite d'équation $y=x$.\n\nTrace la courbe de $g$ en plaçant les symétriques par rapport à la droite $y=x$ des points de $\\mathcal{C}_f$ d'abscisse $0$, $1$, $2$ et $3$.\n\n```courbe\nx: -1 ; 10\ny: -1 ; 10\ngrille: 1 ; 1\nf(x) = x^2 sur [0 ; 3]   bleu   nom=C_f\nh(x) = x   gris pointillé\ntracer: courbe g(x) = sqrt(x) sur [0 ; 9] avec 4 points\ndescription: Parabole C_f de x² sur [0 ; 3] en bleu et droite y = x en pointillés.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"Les points de $\\mathcal{C}_f$ d'abscisse $0$, $1$, $2$, $3$ sont $(0\\,;0)$, $(1\\,;1)$, $(2\\,;4)$, $(3\\,;9)$.",
+					"Leurs symétriques par rapport à $y=x$ échangent les coordonnées : $\\textcolor{{{color:primary.0}}}{(0\\,;0)}$, $\\textcolor{{{color:primary.0}}}{(1\\,;1)}$, $\\textcolor{{{color:primary.0}}}{(4\\,;2)}$, $\\textcolor{{{color:primary.0}}}{(9\\,;3)}$ ; ce sont des points de la courbe de $g=\\sqrt{\\phantom{x}}$."
+				]
+			},
+			"hint": "Le symétrique du point $(a\\,;b)$ par rapport à la droite $y=x$ est le point $(b\\,;a)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : la parabole",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : symétrique par l'axe des ordonnées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : (a² ; a)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : (−a ; a²)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : y = x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : axe des ordonnées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Courbe de √x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;0/1;1/4;2/9;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : points de f recopiés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;0/1;1/2;4/3;9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

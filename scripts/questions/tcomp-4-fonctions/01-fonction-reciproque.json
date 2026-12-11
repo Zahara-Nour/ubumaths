@@ -1,0 +1,403 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > fonction réciproque",
+		"point": "TCOMP-223"
+	},
+	"title": "Cours : la fonction réciproque",
+	"description": "Réciproque d'une fonction continue strictement monotone : g(y) pour x², exp et une fonction affine (case), réciproque de exp et de x² (choix), pas de réciproque de x² sur ℝ (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f : x\\mapsto x^2$ est continue et strictement croissante sur $\\left[0\\,;+\\infty\\right[$. On note $g$ sa fonction réciproque : pour $y\\geqslant 0$, $g(y)$ est le nombre $x\\geqslant 0$ tel que $x^2=y$.\n\nCalcule $g\\left({{eval:b^2}}\\right)$.\n\n$g\\left({{eval:b^2}}\\right)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..12"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^4}}",
+							"message": "Tu as calculé l'image par $f$ : $g$ fait le chemin inverse, $g\\left( y \\right)$ est le nombre $x$ tel que $f\\left( x \\right) = y$.",
+							"label": "Image par f au lieu de g"
+						},
+						{
+							"answer": "{{eval:b^2/2}}",
+							"message": "La réciproque de $x\\mapsto x^2$ ne divise pas par $2$ : cherche le nombre positif dont le carré vaut ce nombre.",
+							"label": "Moitié au lieu de racine"
+						},
+						{
+							"answer": "-{{b}}",
+							"message": "Ce nombre a bien le bon carré, mais $g$ prend ses valeurs dans $\\left[0\\,;+\\infty\\right[$ : la réponse est positive.",
+							"label": "Racine négative"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g\\left({{eval:b^2}}\\right)$ est le nombre $x\\geqslant 0$ tel que $x^2={{eval:b^2}}$.",
+					"Comme ${{b}}^2={{eval:b^2}}$ et ${{b}}\\geqslant 0$ : $g\\left({{eval:b^2}}\\right)=\\textcolor{{{color:primary.0}}}{{{b}}}$."
+				]
+			},
+			"hint": "Cherche le nombre positif dont le carré vaut ${{eval:b^2}}$."
+		},
+		{
+			"statement": "La fonction $\\exp$ est continue et strictement croissante sur $\\mathbb{R}$, à valeurs dans $\\left]0\\,;+\\infty\\right[$. On note $g$ sa fonction réciproque : pour $y>0$, $g(y)$ est le réel $x$ tel que $e^{x}=y$.\n\nCalcule $g\\left(e^{ {{a}} }\\right)$.\n\n$g\\left(e^{ {{a}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "e^{{{a}}}",
+							"message": "Tu as recopié le nombre de départ : $g$ fait le chemin inverse de $\\exp$, il rend le réel dont l'exponentielle vaut ce nombre.",
+							"label": "Nombre de départ recopié"
+						},
+						{
+							"answer": "\\ln({{a}})",
+							"message": "On ne prend pas le logarithme de l'exposant : le réel dont l'exponentielle vaut $\\mathrm{e}^{a}$, c'est l'exposant $a$ lui-même.",
+							"label": "ln de l'exposant"
+						},
+						{
+							"answer": "e^{-{{a}}}",
+							"message": "La réciproque de $\\exp$ n'est pas l'inverse $\\dfrac{1}{\\exp}$ : cherche le réel dont l'exponentielle vaut ce nombre.",
+							"label": "Inverse au lieu de réciproque"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g\\left(e^{ {{a}} }\\right)$ est le réel $x$ tel que $e^{x}=e^{ {{a}} }$.",
+					"Ce réel est l'exposant : $g\\left(e^{ {{a}} }\\right)=\\textcolor{{{color:primary.0}}}{{{a}}}$."
+				]
+			},
+			"hint": "Quel réel $x$ vérifie $e^{x}=e^{ {{a}} }$ ?"
+		},
+		{
+			"statement": "La fonction $\\exp$ est continue et strictement croissante sur $\\mathbb{R}$, à valeurs dans $\\left]0\\,;+\\infty\\right[$. Quelle est sa fonction réciproque ?\n\n```choix\n- La fonction $\\ln$, définie sur $\\left]0\\,;+\\infty\\right[$.\n- La fonction $x\\mapsto\\dfrac{1}{e^{x}}$, définie sur $\\mathbb{R}$.\n- La fonction $x\\mapsto -e^{x}$, définie sur $\\mathbb{R}$.\n- La fonction $x\\mapsto e^{-x}$, définie sur $\\mathbb{R}$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réciproque de $\\exp$ associe à chaque $y>0$ le réel $x$ tel que $e^{x}=y$.",
+					"C'est la fonction $\\textcolor{{{color:primary.0}}}{\\ln}$, définie sur $\\left]0\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "La réciproque « défait » ce que fait $\\exp$ : elle part d'un nombre $y>0$ et rend le réel dont l'exponentielle vaut $y$."
+		},
+		{
+			"statement": "La fonction $x\\mapsto x^2$ est continue et strictement croissante sur $\\left[0\\,;+\\infty\\right[$. Quelle est sa fonction réciproque ?\n\n```choix\n- La fonction racine carrée $x\\mapsto\\sqrt{x}$.\n- La fonction $x\\mapsto\\dfrac{1}{x^2}$.\n- La fonction $x\\mapsto -x^2$.\n- La fonction $x\\mapsto\\dfrac{x}{2}$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $y\\geqslant 0$, le nombre $x\\geqslant 0$ tel que $x^2=y$ est $\\sqrt{y}$.",
+					"La réciproque est la fonction $\\textcolor{{{color:primary.0}}}{x\\mapsto\\sqrt{x}}$."
+				]
+			},
+			"hint": "Pour $y\\geqslant 0$, quel nombre positif a pour carré $y$ ?"
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto {{a}}x+{{b}}$ est continue et strictement croissante sur $\\mathbb{R}$. On note $g$ sa fonction réciproque : $g(y)$ est le réel $x$ tel que $f(x)=y$.\n\nCalcule $g({{eval:a*c+b}})$.\n\n$g({{eval:a*c+b}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..8"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(a*c+b)+b}}",
+							"message": "Tu as calculé l'image par $f$ : $g$ fait le chemin inverse, cherche $x$ tel que $f\\left( x \\right)$ vaut ce nombre.",
+							"label": "Image par f au lieu de g"
+						},
+						{
+							"answer": "{{eval:(a*c+b)/a}}",
+							"message": "Pour revenir en arrière, on retire d'abord ${{b}}$, puis on divise par ${{a}}$.",
+							"label": "b oublié"
+						},
+						{
+							"answer": "{{eval:(a*c+2*b)/a}}",
+							"message": "Pour défaire « $+{{b}}$ », on retire ${{b}}$ : on ne l'ajoute pas une seconde fois.",
+							"label": "b ajouté au lieu de retiré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $f(x)={{eval:a*c+b}}$ : ${{a}}x+{{b}}={{eval:a*c+b}}$, soit ${{a}}x={{eval:a*c}}$.",
+					"Donc $x={{c}}$ et $g({{eval:a*c+b}})=\\textcolor{{{color:primary.0}}}{{{c}}}$."
+				]
+			},
+			"hint": "Résous l'équation $f(x)={{eval:a*c+b}}$."
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto x^2$, définie sur $\\mathbb{R}$ tout entier, a-t-elle une fonction réciproque sur $\\mathbb{R}$ ?\n\n```choix\n- Non : elle n'est pas strictement monotone sur $\\mathbb{R}$ ; par exemple $f(-{{n}})=f({{n}})={{eval:n^2}}$.\n- Oui : c'est la fonction racine carrée $x\\mapsto\\sqrt{x}$.\n- Oui : c'est la fonction $x\\mapsto -\\sqrt{x}$.\n- Non : elle n'est pas continue sur $\\mathbb{R}$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction continue a une réciproque sur un intervalle si elle y est strictement monotone : chaque valeur est alors atteinte une seule fois.",
+					"Sur $\\mathbb{R}$, $f(-{{n}})=f({{n}})={{eval:n^2}}$ : la valeur ${{eval:n^2}}$ est atteinte deux fois, on ne sait pas laquelle rendre. $\\textcolor{{{color:primary.0}}}{\\text{Pas de réciproque sur }\\mathbb{R}}$ ; il en faut une restriction, à $\\left[0\\,;+\\infty\\right[$ par exemple."
+				]
+			},
+			"hint": "Une réciproque rend, pour chaque valeur $y$, le seul $x$ tel que $f(x)=y$. Y en a-t-il toujours un seul ici ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "g(49) = 7",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : image par f",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["2401"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image par $f$ : $g$ fait le chemin inverse, $g\\left( y \\right)$ est le nombre $x$ tel que $f\\left( x \\right) = y$."
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["\\frac{49}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque de $x\\mapsto x^2$ ne divise pas par $2$ : cherche le nombre positif dont le carré vaut ce nombre."
+			}
+		},
+		{
+			"description": "Erreur : racine négative",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre a bien le bon carré, mais $g$ prend ses valeurs dans $\\left[0\\,;+\\infty\\right[$ : la réponse est positive."
+			}
+		},
+		{
+			"description": "g(e^3) = 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : e^3 recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["e^{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de départ : $g$ fait le chemin inverse de $\\exp$, il rend le réel dont l'exponentielle vaut ce nombre."
+			}
+		},
+		{
+			"description": "Erreur : ln 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\ln(3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne prend pas le logarithme de l'exposant : le réel dont l'exponentielle vaut $\\mathrm{e}^{a}$, c'est l'exposant $a$ lui-même."
+			}
+		},
+		{
+			"description": "Erreur : inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["e^{-3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque de $\\exp$ n'est pas l'inverse $\\dfrac{1}{\\exp}$ : cherche le réel dont l'exponentielle vaut ce nombre."
+			}
+		},
+		{
+			"description": "Choix : ln",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1/exp",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : racine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1/x²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "g(17) = 4 (f(x) = 3x + 5)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : image par f",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image par $f$ : $g$ fait le chemin inverse, cherche $x$ tel que $f\\left( x \\right)$ vaut ce nombre."
+			}
+		},
+		{
+			"description": "Erreur : b oublié",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{17}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir en arrière, on retire d'abord $5$, puis on divise par $3$."
+			}
+		},
+		{
+			"description": "Erreur : b ajouté",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{22}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour défaire « $+5$ », on retire $5$ : on ne l'ajoute pas une seconde fois."
+			}
+		},
+		{
+			"description": "Choix : pas monotone",
+			"variationIndex": 5,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : racine",
+			"variationIndex": 5,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

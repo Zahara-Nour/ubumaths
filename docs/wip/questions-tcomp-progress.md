@@ -423,3 +423,18 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
   problème long en contexte (378 et 233 sont déjà couverts). [oui]
 - L17 R5 : balayage pour une fonction **croissante** seulement (f(a) < 0), comme le BO l'illustre ; pas de cas
   décroissant. [oui]
+
+**Décisions (David, 2026-12-11)** : « je valide », les cinq recommandations L13-L17.
+
+Écrit : `docs/wip/questions/lot-tcomp-4-fonctions.py` → `scripts/questions/tcomp-4-fonctions/` (5 fichiers, champ
+`rangement`). Simulation `create-questions` toute verte (67 specs), `sonde-courbes` 0 problème, 468 formules
+distinctes des aperçus passées à `validateLatex` + accolades : 0 problème (hors `\unit`, macro maison). Pièges vus :
+`answerKind: intervalles` dans `shared` rend illisibles les cases « nombre de solutions » → posé case par case (R3) ;
+nom de courbe `nom=y=e^x` refusé (seulement `C_…`) ; borne décimale `sur [0 ; 2,2]` refusée dans une ligne de
+fonction ; variation `python-a-ecrire` sans spec « correct » refusée → spec « compté juste d'office » (réponse vide) ;
+messages réécrits (`f(x)` → `f\left( x \right)`, `e^{a}` → `\exponentialE^a` : `\mathrm{e}` ou phrase sans formule).
+R2 : les trois courbes candidates sont rouges, noms `C_1`-`C_3` tournés par `k` (une couleur fixe donnerait la
+réponse). Essai en base locale (copie hors du dossier du lot) : 5 brouillons créés, plus 7 copies à une variation pour
+voir chaque dessin ; aperçu admin vu à l'écran (`pnpm voir --chrome`) : R2 (choix des trois courbes, droites
+réciproques, courbe à tracer), R3 (eˣ = k, carré et cube), R4 (tableau de variation, choix ∅), R5 (Python à écrire,
+sortie du balayage) : 0 erreur de console.
