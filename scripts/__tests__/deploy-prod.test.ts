@@ -20,6 +20,9 @@
  * - avant toute création aussi : le schéma de la prod doit être celui du `database.ts`
  *   du commit à livrer (« prod = dépôt ») ; sauté avec `--migration-apres` ou
  *   `--sans-controle-types` ;
+ * - pendant l'attente de la CI de la version : un job anormalement long est
+ *   signalé, une seule fois, sans rien arrêter ; l'outil qui les cherche illisible
+ *   → aucune alerte, l'attente continue ;
  * - après la mise en prod : construction de Vercel attendue, puis le site doit
  *   servir la nouvelle construction et ses pages publiques répondre ; un échec
  *   sort en erreur sans rien défaire ; `--verifier` rejoue ce contrôle seul.
@@ -83,6 +86,8 @@ function env(): NodeJS.ProcessEnv {
 		DEPLOY_PROD_TYPES_PROD: `bash ${join(racine, 'bin/types-prod')}`,
 		TYPES_PROD_APPELS: join(racine, 'types-prod-appels'),
 		DEPLOY_PROD_SANTE: `bash ${join(racine, 'bin/sante')}`,
+		DEPLOY_PROD_JOBS_LENTS: `bash ${join(racine, 'bin/jobs-lents')}`,
+		JOBS_LENTS_APPELS: join(racine, 'jobs-lents-appels'),
 		DEPLOY_PROD_SITE: 'https://site.test',
 		MIGRATIONS_JOUEES: join(racine, 'migrations-prod'),
 		GITHUB_NU: github,
@@ -148,7 +153,7 @@ beforeEach(() => {
 	// Bouchon de `gh` : l'état de la CI de chaque commit est lu dans $ETATS_CI
 	// (dernière ligne pour ce SHA). Le n° de run d'un commit est son SHA.
 	// « running » : la CI tourne, donc « CI Summary » n'existe pas encore ;
-	// « running-then-success » : deux lectures en cours, puis vert ;
+	// « running-then-success » : deux lectures en cours ($LECTURES_EN_COURS), puis vert ;
 	// « plantage » : rouge sur le plantage connu des tests navigateur ;
 	// « client-rouge » : vrai test client rouge, wrapDynamicImport au log mais
 	// navigateur resté ouvert ;
@@ -180,7 +185,7 @@ etat=$(grep "^$sha " "$ETATS_CI" | tail -1 | cut -d' ' -f2)
 if [ "$etat" = running-then-success ]; then
 	n=$(cat "$ETATS_CI.$sha" 2>/dev/null || echo 0)
 	[ "$1 $2" = "run list" ] && echo $((n + 1)) > "$ETATS_CI.$sha"
-	[ "$n" -lt 2 ] && etat=running || etat=success
+	[ "$n" -lt "\${LECTURES_EN_COURS:-2}" ] && etat=running || etat=success
 fi
 case "$1 $2" in
 "run view")
@@ -304,6 +309,16 @@ git tag "v0.$n.0"
 echo "$(git rev-parse HEAD) $CI_VERSION" >> "$ETATS_CI"
 `
 	);
+	// Bouchon de scripts/durees/jobs-lents.ts : note le n° de run reçu, écrit
+	// $JOBS_LENTS_SORTIE (« <job>\t<message> » par ligne), sort en $JOBS_LENTS_CODE.
+	writeFileSync(
+		join(racine, 'bin/jobs-lents'),
+		`#!/bin/bash
+echo "$1" >> "$JOBS_LENTS_APPELS"
+[ -n "\${JOBS_LENTS_SORTIE:-}" ] && printf '%b\\n' "$JOBS_LENTS_SORTIE"
+exit "\${JOBS_LENTS_CODE:-0}"
+`
+	);
 	git(github, 'init', '-q', '--bare');
 	git(github, 'symbolic-ref', 'HEAD', 'refs/heads/main');
 	git(local, 'init', '-q');
@@ -423,6 +438,54 @@ describe('deploy-prod.sh — attendre la CI', () => {
 		const sortie = `${r.stdout}${r.stderr}`;
 		expect(r.status, sortie).toBe(0);
 		expect(sortie).toContain('⏳ CI de la version : pending…');
+		expect(production()).toBe(version().sha);
+	});
+});
+
+describe('deploy-prod.sh — alerte sur un job anormalement long', () => {
+	function attendreLaVersion() {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'running-then-success';
+		const r = spawnSync('bash', [SCRIPT], {
+			cwd: dansLeBac(local),
+			env: { ...env(), DEPLOY_PROD_ATTENTE_MAX: '60', DEPLOY_PROD_PAUSE: '0' },
+			encoding: 'utf8'
+		});
+		return { status: r.status, sortie: `${r.stdout}${r.stderr}` };
+	}
+
+	it('un job signalé à chaque lecture n’est écrit qu’une fois, et la mise en prod se fait', () => {
+		decor = {
+			// Chaque attente lit `run list` deux fois (état, puis n° du run) : 3 attentes.
+			LECTURES_EN_COURS: '6',
+			JOBS_LENTS_SORTIE: 'Lint\\t⚠️  Lint tourne depuis 10 min : anormal. https://github.test/job/1'
+		};
+		const r = attendreLaVersion();
+		expect(r.status, r.sortie).toBe(0);
+		const alertes = r.sortie.split('\n').filter((l) => l.startsWith('⚠️  Lint tourne'));
+		expect(alertes).toEqual(['⚠️  Lint tourne depuis 10 min : anormal. https://github.test/job/1']);
+		// Interrogé à chaque lecture « en cours », sur le run du commit de version.
+		const appels = readFileSync(join(racine, 'jobs-lents-appels'), 'utf8').trim().split('\n');
+		expect(appels.length).toBeGreaterThanOrEqual(2);
+		expect(new Set(appels)).toEqual(new Set([version().sha]));
+		expect(production()).toBe(version().sha);
+	});
+
+	it('deux jobs lents : chacun a sa ligne', () => {
+		decor = { JOBS_LENTS_SORTIE: 'Lint\\tLint lent\\nBuild\\tBuild lent' };
+		const r = attendreLaVersion();
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie.split('\n').filter((l) => l === 'Lint lent' || l === 'Build lent')).toEqual([
+			'Lint lent',
+			'Build lent'
+		]);
+	});
+
+	it('outil illisible : aucune alerte, l’attente continue et la mise en prod se fait', () => {
+		decor = { JOBS_LENTS_SORTIE: 'Lint\\tLint lent', JOBS_LENTS_CODE: '1' };
+		const r = attendreLaVersion();
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).not.toContain('Lint lent');
 		expect(production()).toBe(version().sha);
 	});
 });

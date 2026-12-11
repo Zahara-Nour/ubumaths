@@ -54,6 +54,16 @@ export type Job = {
 	started_at: string | null;
 	completed_at: string | null;
 	steps?: Etape[];
+	/** Page du job sur GitHub (lue par `jobsLents`). */
+	html_url?: string;
+	/** `queued`, `in_progress`, `completed`… (lu par `jobsLents`). */
+	status?: string;
+};
+
+/** Un job de la CI de version qui tourne anormalement longtemps (`jobsLents`). */
+export type JobLent = {
+	nom: string;
+	message: string;
 };
 
 export type PrMergee = {
@@ -105,6 +115,13 @@ export type Ligne = {
 
 /** Tranché par David le 2026-11-23 : médiane d'au moins 1,5 fois la référence… */
 export const SEUIL = 1.5;
+/**
+ * Seuil de l'alerte EN DIRECT de `pnpm deploy:prod`, tranché par David le 2026-12-11 :
+ * à 1,5, elle aurait sonné à tort sur la v0.146.0 (Lint 161 s pour 92 s de référence,
+ * Client Tests 615 s pour 392 s) ; à 3, aucune fausse alerte sur les v0.144.0 et
+ * v0.146.0, et le Lint bloqué de la v0.145.0 était signalé après 4 min 36 au lieu de 34 min.
+ */
+export const SEUIL_EN_DIRECT = 3;
 /** … sur au moins 5 mesures. Une seule PR lente ne déclenche rien. */
 export const MESURES_MIN = 5;
 /** Sous 20 s, une phase n'entre pas dans la référence : 4 s contre 6 s n'est que du bruit. */
@@ -200,6 +217,34 @@ export function formaterDuree(secondes: number): string {
 	const reste = secondes % 60;
 	const minutes = Math.floor(secondes / 60);
 	return reste === 0 ? `${minutes} min` : `${minutes} min ${String(reste).padStart(2, '0')}`;
+}
+
+/**
+ * Les jobs encore en cours depuis plus de SEUIL_EN_DIRECT fois leur référence
+ * (`job:<nom>`). Un job fini, pas commencé ou sans référence n'est jamais signalé :
+ * `pnpm durees` voit les jobs finis la nuit.
+ */
+export function jobsLents(
+	jobs: Pick<Job, 'name' | 'started_at' | 'completed_at' | 'status' | 'html_url'>[],
+	reference: Reference,
+	maintenant: Date
+): JobLent[] {
+	const lents: JobLent[] = [];
+	for (const job of jobs) {
+		// Un job en file d'attente a déjà un `started_at` : attendre un runner n'est pas tourner.
+		if (job.completed_at || !job.started_at) continue;
+		if (job.status !== undefined && job.status !== 'in_progress') continue;
+		const ref = reference.phases[`job:${job.name}`];
+		if (ref === undefined) continue;
+		const ecoule = Math.round((maintenant.getTime() - Date.parse(job.started_at)) / 1000);
+		if (!(ecoule > SEUIL_EN_DIRECT * ref)) continue;
+		const lien = job.html_url ? ` ${job.html_url}` : '';
+		lents.push({
+			nom: job.name,
+			message: `⚠️  ${job.name} tourne depuis ${formaterDuree(ecoule)}, plus de ${SEUIL_EN_DIRECT} × sa référence (${formaterDuree(ref)}) : anormal.${lien}`
+		});
+	}
+	return lents;
 }
 
 /** Vrai pour une phase mesurée au plus une fois par jour : mise en prod, suite de la nuit. */

@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, point 2 mesuré, phase 0 du point 3 posée._
+_Mis à jour le 2026-12-11, point 3 codé, PR à ouvrir._
 
-- **État** : point 1 livré (v0.146.0) ; **point 2 mesuré : sans objet** (GitHub ne laisse jamais un run de `main` lire le cache d'une PR, cf. section « Point 2 ») → abandon proposé ; **point 3 : phase 0 écrite** (section « Point 3 — phase 0 »), rien codé · **Prochaine action** : après le go de David, worktree `fix/lint-cache-alerte`, tests rouges puis code dans `scripts/deploy-prod.sh` · **En attente de David** : abandon du point 2 ; questions A et B de la phase 0 du point 3 · **Pièges en cours** : seuil de 1,5 × trop serré en direct (aurait sonné à tort sur la v0.146.0) · **Worktree / branche** : aucun
+- **État** : point 1 livré (v0.146.0) ; point 2 **abandonné** (go de David le 2026-12-11 : « je suis tes recos ») ; point 3 **codé** : seuil 3 ×, une ligne dans la sortie de `deploy:prod`, sans notification (recos suivies) · **Prochaine action** : revue, PR, merge ; l'alerte se verra au prochain `deploy:prod` · **En attente de David** : rien · **Pièges en cours** : le bouchon `gh` de deploy-prod.test.ts compte les `run list` ; l'alerte en ajoute un par attente (`LECTURES_EN_COURS`) · **Worktree / branche** : `ubumaths-wt-lint-version`, `fix/lint-cache-alerte`
 
 ---
 
@@ -89,6 +89,11 @@ Questions pour David :
   Revue (`code-reviewer`) : le premier correctif retombait sur tout l'arbre dans ce cas précis →
   au commit de version, ni config, ni dépendances, ni nombre de fichiers ne font relire tout
   l'arbre (la PR qui les change a tout relu ; filet : lint de nuit). Filtre de package.json retiré.
+- 2026-12-11 — Point 2 mesuré (sans objet, abandonné), phase 0 du point 3 validée (3 ×, sortie de
+  `deploy:prod` seule). Point 3 codé : `jobsLents` (logique.ts, 4 tests), `jobs-lents.ts` (lu sur un
+  vrai run fini et un en cours : rien à signaler, code 0), `signaler_jobs_lents` dans
+  `deploy-prod.sh` (3 tests : une alerte par job malgré plusieurs attentes, deux jobs, outil
+  illisible). Doc : environnement-de-dev.md § durées.
 - 2026-12-11 — Migrations des autres sessions jouées (par elles), `deploy:prod` relancé : v0.146.0
   en ligne. Lint de la version 14 h 35 → 14 h 37 min 44 (2 min 41 s), CI de version 10 min, Vercel
   3 min 30. La v0.145.0 n'a jamais été livrée (dépassée par la 0.146.0).
