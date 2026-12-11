@@ -27,6 +27,11 @@
  * écriture, juste après son jumeau logarithme → 179 points ; fixture transformée par
  * docs/archive/wip/passe-lycee/generer-libelles-points.py.
  *
+ * Puis le lot 0b du chantier questions-tcomp (migration
+ * `20261211102140_questions_tcomp_0b_points_et_retags`, décidée le 2026-12-11) : TCOMP-221, 334-338
+ * passent sur « limites usuelles », TCOMP-354 sur « Calcul d'intégrales > positivité et
+ * inégalités » ; fixture corrigée à la main (sept chemins).
+ *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll } from 'vitest';

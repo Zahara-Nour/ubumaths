@@ -6,19 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3855._
+_Mis à jour le 2026-12-11, lot 0b en PR._
 
-- **État** : lot 0a mergé (#3855) et joué en prod (`db:migrate` du 2026-12-11) : **121 points sur 179** ont un modèle
-  publié (78 avant). Toutes les questions du § 4 sont tranchées.
-- **Prochaine action** : lot 0b, migration à la main (§ 7 de la démarche, gabarit
-  `20261130180239_questions_automatismes_lycee_calcul_niveaux_et_retags.sql`) : déplacer les points 221, 334-338 sur
-  « limites usuelles » (S4) et 354 sur « positivité et inégalités » (I1) ; retags 81ff485d 208 → 213 (S5) et
-  7a0b795c 269 → 355 (I3) ; a6b6db45 déplacé + tag 338 ; dd0ee69a tag 354 ; a9c71276 (T_SPE « Test de dépistage »,
-  lu : dans la borne) + T_COMP et tag 302. Puis lot 0c (contenu corrigé en place : S1, S2, S3, S6, F2, P1, écarts
-  d'affichage, scission de 50feeefd = F1), puis les modèles neufs (§ 5).
+- **État** : lot 0a mergé (#3855) et joué en prod : **121 points sur 179** couverts. Lot 0b (migration à la main
+  `20261211102140_questions_tcomp_0b_points_et_retags.sql`, § 7) : PR ouverte, test d'intégration vert (rouge
+  vérifié sans la migration).
+- **Prochaine action** : merger le lot 0b, `db:migrate` depuis le dépôt principal, relire en prod (7 points
+  déplacés, 4 modèles retagués). Puis lot 0c (contenu corrigé en place : S1, S2, S3, S6, F2, P1, écarts
+  d'affichage, scission de 50feeefd = F1), puis les modèles neufs (§ 5 ; 338 compris, Q8).
 - **En attente de David** : rien.
-- **Pièges en cours** : une variation ne se retire pas d'un modèle publié (refus du générateur) : on la corrige en place.
-- **Worktree / branche** : aucun (celui du lot 0a retiré par `pr:merger`).
+- **Pièges en cours** : une variation ne se retire pas d'un modèle publié : on la corrige en place. Un modèle qui
+  change de nœud perd les tags d'autres programmes posés ailleurs (règle du nœud) : relever TOUS ses tags (Q8).
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot0b`, `feat/questions-tcomp-lot0b`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -141,3 +140,27 @@ Recommandation entre crochets. Le détail et les exemples sont dans le rapport d
 Réserves retenues (dans la borne) : eeb72d3a (261), 04e65a91 (296), 43f277b2 (203, exemple qui oscille, S1).
 Mergé (#3855), `db:migrate` joué le 2026-12-11, relu en prod : 121 / 179 points couverts, 0 modèle T_COMP non
 publié, trigger `updated_at` à `O`. Écarté : dc5ae580, 303aeac2 (réserves), 928de202 (F6), 85a3aec6 (F7).
+
+## 7. Lot 0b : déplacements de points et retags (2026-12-11)
+
+Worktree `ubumaths-wt-questions-tcomp-lot0b`, branche `feat/questions-tcomp-lot0b`. Relevé MCP (prod, lecture seule) :
+
+- Points 221, 334-338 sur « Limites de fonctions › opérations », **354** sur « Intégrale et aire › aire algébrique » :
+  aucun tag (ni modèle ni exercice), le déplacement ne casse rien. Cibles actives : « limites usuelles »
+  (`d4b6eedb`), « Calcul d'intégrales › positivité et inégalités » (`0cc8d703`).
+- 81ff485d (sous-notion « solution constante », tag TCOMP-208) → 213, sur ce nœud : accepté par la règle.
+- 7a0b795c (notion « Valeur moyenne », TCOMP-269 + TSPE-609) → 355, même notion : accepté.
+- dd0ee69a (« positivité et inégalités », TSPE-489) + TCOMP-354 après le déplacement : accepté.
+- a9c71276 « Test de dépistage » : niveaux **{1_SPE, T_TECHNO}** (pas T_SPE), sous-notion « probabilités totales »,
+  tags 1SPE-340, TTECHNO-056 ; + T_COMP et TCOMP-302 (sur la notion) : accepté.
+- ⚠️ **a6b6db45** porte **TSPE-441** (« Limites en 0 et en +∞ » du ln), posé sur « Logarithmes › courbe ». Le
+  déplacer sur « limites usuelles » casse ce tag (règle du nœud) : la recommandation S4 ne l'avait pas vu.
+  Q8 posée à David. (TSPE-441 a un autre modèle, 99326dee.)
+
+**Décisions (David, 2026-12-11)** : Q8 = (a), a6b6db45 n'est pas déplacé (garde TSPE-441) ; 338 aura un modèle neuf
+dans le lot « limites ». Question d'accès : personne ne gagne d'accès (modèles déjà publiés), seul a9c71276 apparaît
+en plus au niveau Tle compl. ; personne ne perd de lecture.
+
+Migration à la main `20261211102140_questions_tcomp_0b_points_et_retags.sql` (gardes : 7 points sur leur nœud
+d'origine et sans tag, 4 modèles publiés aux niveaux et tags exacts du relevé, tout ou rien ; rollback gardé) ; test
+`tests/integration/questions-tcomp-0b-points-et-retags.test.ts` : 12 verts, rouges sans la migration.

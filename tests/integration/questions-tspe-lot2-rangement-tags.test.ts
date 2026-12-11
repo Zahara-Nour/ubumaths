@@ -27,6 +27,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
+import { QUESTIONS_TCOMP_0B } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -94,9 +95,13 @@ async function cheminsActifs(pg: Client): Promise<Map<string, string>> {
 /**
  * La base de la CI (et une base locale à jour) porte déjà cette migration : les sous-notions
  * existent. On retrouve l'état d'avant par son rollback (sans les modèles, il ne touche qu'elles).
+ * Le lot 0b de questions-tcomp a posé depuis six points sur « limites usuelles » : son rollback
+ * (sans les modèles, il ne touche que ses points) passe d'abord, sinon celui-ci refuse.
  */
 async function defaireSiAppliquee(pg: Client): Promise<void> {
-	if ((await cheminsActifs(pg)).has(NEUVES[0])) await pg.query(extractRollback(MIGRATION));
+	if (!(await cheminsActifs(pg)).has(NEUVES[0])) return;
+	await pg.query(extractRollback(QUESTIONS_TCOMP_0B));
+	await pg.query(extractRollback(MIGRATION));
 }
 
 /** Pose l'état de la prod : les copies des modèles, en [T_SPE], sans nœud ni tag. */
