@@ -74,6 +74,8 @@
 		disabled?: boolean;
 		/** Classes visées dépliées au chargement (repliées quand on les montre toutes) */
 		openClasses?: boolean;
+		/** Titre de la liste */
+		label?: string;
 	}
 
 	let {
@@ -81,7 +83,8 @@
 		selectedStudentIds = $bindable([]),
 		allTeacherClasses,
 		disabled = false,
-		openClasses = true
+		openClasses = true,
+		label = 'Eleves individuels (optionnel)'
 	}: Props = $props();
 
 	// ============================================================================
@@ -297,7 +300,7 @@
 	<div class="flex items-center justify-between">
 		<div class="flex items-center gap-2 text-sm text-muted-foreground">
 			<UserPlus class="h-4 w-4" />
-			<span>Eleves individuels (optionnel)</span>
+			<span>{label}</span>
 		</div>
 		{#if totalSelectedCount > 0}
 			<span class="text-sm font-medium text-primary">
