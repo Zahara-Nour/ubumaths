@@ -458,7 +458,7 @@ export async function checkLoginRateLimitByEmail(email: string): Promise<RateLim
 /**
  * Check admin-elevation rate limit by IP address
  *
- * Mirrors {@link checkLoginRateLimitByIP} (same 5 / 15 min threshold) but uses a
+ * Mirrors {@link checkLoginRateLimitByIP} (threshold kept at 5 / 15 min) but uses a
  * DISTINCT bucket (`ratelimit:elevate:ip:*`) so that failed admin-elevation
  * attempts never consume the `/auth/login` budget. Sharing the login bucket
  * would let a fat-fingered admin password lock the admin out of the real login
