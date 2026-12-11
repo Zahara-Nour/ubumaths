@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après l'état des lieux (§ 3)._
+_Mis à jour le 2026-12-11, après l'ADR 0054._
 
-- **État** : état des lieux fait (§ 3). Rien de codé.
-- **Prochaine action** : réponses de David aux questions restantes (§ 4), puis ADR, puis phase 0 (comportements, question d'accès).
-- **En attente de David** : Q7 (§ 5, distribution à des élèves choisis). Q1 à Q6 tranchées.
-- **Pièges en cours** : nom de groupe jamais visible d'un élève (mineurs) ; tout ce que voit l'élève passe par `student_assignment_view` (une seule déclinaison par distribution aujourd'hui) ; ne pas décider seul.
+- **État** : décisions toutes tranchées (Q1 à Q7, voie B) et consignées : ADR 0054, terme « Groupe » de CONTEXT.md. Rien de codé.
+- **Prochaine action** : phase 0 — comportements en français (nominal / limite / erreur) et question d'accès, découpage en PR ; attendre la validation de David avant tout code.
+- **En attente de David** : rien.
+- **Pièges en cours** : nom de groupe jamais visible d'un élève ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct par ses routes ; ligne « Distribuer » de CONTEXT.md à réécrire avec l'ADR 0053 (`mon-travail`).
 - **Worktree / branche** : aucun.
 
 ## 1. Origine
@@ -71,3 +71,5 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 **Décisions de David (2026-12-11)** : **oui** à Q1 (réglage par groupe pour les fiches seulement), Q2 (un élève = un groupe de référence au plus dans sa classe), Q4 (changement de groupe en cours = la fiche change, avec confirmation), Q5 (un tableau « Progression », cases grisées, filtre par groupe), Q6 (impression et corrigé : un groupe ou tous). **Une distribution vise UNE classe, jamais « une classe + des élèves nommés »** (David : des élèves de la classe y sont déjà ; d'autres élèves n'ont rien à y faire).
 
 - **Q7 (posée)** : la distribution à des **élèves choisis**, sans classe (« Donner », CONTEXT.md ; ex. un élève hors classe, ou deux élèves de la 4eA seulement), reste-t-elle, à part ? Proposition : oui, une distribution = une classe **ou** des élèves choisis, jamais les deux ; sans groupes (un seul réglage).
+
+**Q7 tranchée (David, 2026-12-11)** : une distribution = une classe **ou** des élèves choisis, jamais les deux ; à des élèves choisis, pas de groupes. Tout est consigné dans l'**[ADR 0054](../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md)** et le terme **Groupe** de CONTEXT.md.

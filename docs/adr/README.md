@@ -62,6 +62,7 @@ contourner en silence.
 | 0051 | [Le Grand Prix de Phynances, sixième forme de série](0051-grand-prix-sixieme-forme-de-serie.md)                                                           | 2026-12-10 |
 | 0052 | [Grand Prix : réponses corrigées par le serveur, course effacée après coup](0052-grand-prix-correction-serveur-course-ephemere.md)                        | 2026-12-10 |
 | 0053 | [« Mon travail » : le cahier de texte donne le travail de la classe, publier range](0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md) | 2026-12-10 |
+| 0054 | [Groupes d'élèves d'une classe ; une distribution vise une classe et se règle par groupe](0054-groupes-d-eleves-et-distribution-par-groupe.md)            | 2026-12-11 |
 
 ## Écrire un ADR
 
