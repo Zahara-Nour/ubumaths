@@ -266,7 +266,7 @@ corriger dans les commandes ; deux points de mise en route :
 Sous `pnpm dev`, une connexion venue de `127.0.0.1` ne compte pas (`skipsLoginRateLimit`,
 `docs/systeme/auth.md`). Le tunnel SSH et Serve arrivent en `127.0.0.1` : ils contournent le
 limiteur. C'est acceptable parce qu'ils restent privés : **jamais de tunnel public** (ngrok,
-`tailscale funnel`…). Depuis une autre IP (`--host`), le limiteur s'applique : 5 essais par IP
+`tailscale funnel`…). Depuis une autre IP (`--host`), le limiteur s'applique : 100 essais par IP
 en 15 min.
 
 _Vérifié le 2026-12-08 contre `scripts/lien`, `scripts/relais`, `src/lib/dev` et `src/lib/utils/supabase-address.ts` ; les adresses et réglages du tailnet et de Tailscale sont hors dépôt (non vérifiés)._

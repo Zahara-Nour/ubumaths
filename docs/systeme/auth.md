@@ -249,8 +249,10 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   `import.meta.env.DEV`, absents du build (garde de CI « Comptes fictifs absents du build ») ; ni
   route ni chemin d'authentification nouveau →
   [tester-sur-un-autre-appareil.md](../pratiques/tester-sur-un-autre-appareil.md#se-connecter-sans-rien-taper).
-- **E-mail + mot de passe** (`/auth/login`, action `login`) : Zod → limite par IP **et** par
-  e-mail → `signInWithPassword` côté serveur (les cookies sont posés par le handle). Les deux
+- **E-mail + mot de passe** (`/auth/login`, action `login`) : Zod → limite par IP (100 essais
+  / 15 min : une classe et son prof se connectent depuis le même réseau d'établissement ; 5
+  bloquait le prof devant sa classe le 2026-12-11) **et** par e-mail (3 / 15 min) →
+  `signInWithPassword` côté serveur (les cookies sont posés par le handle). Les deux
   limites sont **levées sous `pnpm dev` depuis la boucle locale** (`127.0.0.1`, `::1`,
   `::ffff:127.0.0.1`, formes exactes) : `skipsLoginRateLimit(dev, ip)`
   (`local-login-rate-limit.ts`). `dev` n'est vrai dans aucun build, donc la prod garde la
