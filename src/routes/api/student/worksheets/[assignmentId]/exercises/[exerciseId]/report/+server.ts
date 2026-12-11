@@ -119,7 +119,6 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 				`
 				id,
 				worksheet_id,
-				guidance_level,
 				individualized,
 				worksheets!inner (
 					id,
@@ -168,7 +167,11 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		// Step 4: La version et la graine de la copie de l'élève (ADR 0023), par
 		// le même calcul que l'API élève : la page du prof montre ce qu'il a vu
-		const copyScope = assignmentCopyScope(assignment, { studentId: user.id });
+		const copyScope = assignmentCopyScope(
+			// Le guidage de SON groupe (ADR 0054), pas celui de l'affectation
+			{ ...assignment, guidance_level: view.guidance_level },
+			{ studentId: user.id }
+		);
 		const exerciseContent = worksheetExercise.exercise as unknown as ExerciseContentRow | null;
 		const variationIndex = exerciseContent
 			? resolveWorksheetExerciseCopy(
