@@ -6,13 +6,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après la publication du lot 2._
+_Mis à jour le 2026-12-11, phase 0 du lot 3 écrite (§ 11)._
 
 - **État** : lots 0a-0c, lot 1 « suites » (§ 9) et lot 2 « limites de fonctions » (§ 10, 7 modèles) en prod et
   **publiés** : **137 / 179 points** couverts (relu en base le 2026-12-11).
-- **Prochaine action** : phase 0 du lot 3 « ln et dérivées » (228, 342, 343 : trois modèles neufs, F1), puis les
-  autres thèmes du § 5 (intégration avec 269, lois discrètes avec 359…).
-- **En attente de David** : rien.
+- **Prochaine action** : après les réponses, écrire le lot 3 « ln et dérivées » (§ 11 : 7 modèles, 228, 342, 343,
+  démonstrations 347, 242, 240, 346), puis lot 4 (223, 340, 232, 234, 243).
+- **En attente de David** : questions L9-L12 du § 11.
 - **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` de
   `\text{}` entre `$` ; `-{{k}}x` avec k = 1 non nettoyé dans l'énoncé ; réponse d'un ` ```ranger ` = ordre affiché.
   Toujours : modèle partagé corrigé en place = Tle spé / 1re spé touchées.
@@ -318,3 +318,40 @@ Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun
 simulation : 7 brouillons passent le contrôle.
 Publié par David le 2026-12-11 (`publier-lot.ts --publier`) : 7/7 `published`, relu en base ; **137 / 179 points**
 couverts.
+
+## 11. Lot 3 « ln et dérivées » : phase 0 (2026-12-11)
+
+Relevé prod (lecture seule) : **42 points** T_COMP sans modèle publié. Le thème « fonctions » en compte 12, coupé en
+deux lots : **lot 3 « ln et dérivées »** (228, 342, 343 ; démonstrations 242, 347, 240, 346), puis **lot 4
+« fonctions : réciproque, allure, balayage »** (223, 340, 232, 234, 243). Aucun modèle de démonstration existant
+(tous niveaux) pour ln(ab), ln(1/a), (ln u)′, (eᵘ)′ : 2d8d1efd (ln′ = 1/x, déjà TCOMP-241) sert de gabarit.
+Bornes : `tcomp.json` (228 (eᵘ)′ = u′eᵘ ; 342 (ln u)′ = u′/u, u > 0, pas de ln |u| ; 343 (u²)′ = 2uu′, pas de
+uⁿ pour n ⩾ 3 ; compositions limitées à f(ax + b), eᵘ, ln u, u² ; démonstrations sans borne propre).
+50feeefd reste tel quel (F1) : ses variations inspirent les trois modèles, réparties chacune sous sa formule.
+
+| #   | Point | Sous-notion (nœud)                   | Modèle                               | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                      |
+| --- | ----- | ------------------------------------ | ------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | 228   | Dérivation › fonctions composées     | Dériver x ↦ e^{u(x)}                 | 2    | e^{ax+b} (rappel) ; e^{ax²+b} ; e^{ax²+bx+c} ; e^{a/x} sur ]0 ; +∞[ ; f(t) = 5e^{−0,2t²} et signe de f′(t) (choix : f croissante sur ]−∞ ; 0], décroissante après). Case MathLive ; erreurs prévues : eᵘ seul, exposant dérivé, u′ seul                                            |
+| D2  | 342   | idem                                 | Dériver x ↦ ln u(x)                  | 2    | ln(ax + b) sur ]−b/a ; +∞[ ; ln(x² + c) ; ln(x² + bx + c) à Δ < 0 ; ln(eˣ + 1) ; « sur quel intervalle ln(ax + b) est-elle définie ? » (choix). Erreurs : 1/u, 1/u′, ln(u′). Toujours u > 0 dit dans l'énoncé                                                                      |
+| D3  | 343   | idem                                 | Dériver x ↦ u(x)²                    | 2    | (ax + b)² ; (x² + b)² ; (eˣ + a)² → 2eˣ(eˣ + a) ; (ln x + a)² → 2(ln x + a)/x. Erreurs : 2u (u′ oublié), u′², 2u′. Réponse acceptée développée ou factorisée                                                                                                                       |
+| D4  | 347   | idem                                 | Démontrer la dérivée de x ↦ e^{u(x)} | 5    | format 2d8d1efd : taux d'accroissement écrit eᵘ⁽ˣ⁾ · (eᵏ − 1)/k · (u(x+h) − u(x))/h avec k = u(x+h) − u(x) (choix) ; lim (eᵏ − 1)/k = exp′(0) = ? (case : 1) ; limite du dernier facteur (case : u′(x)) ; étapes à ranger. « On admet que k ≠ 0 pour h petit » écrit dans l'énoncé |
+| D5  | 242   | idem                                 | Démontrer la dérivée de x ↦ ln u(x)  | 4    | même chemin que 2d8d1efd : f = ln u, e^{f(x)} = u(x) (case) ; dérivée de e^{f} (choix : f′e^{f}…) ; f′(x) · u(x) = u′(x) ; f′ = u′/u (case) ; étapes à ranger. Dérivabilité de f admise                                                                                            |
+| D6  | 240   | Logarithmes › propriétés algébriques | Démontrer ln(ab) = ln a + ln b       | 3    | e^{ln a + ln b} = e^{ln a} × e^{ln b} = ? (case : ab) ; propriété de exp utilisée (choix : e^{x+y} = eˣe^{y}…) ; conclure (choix : exp strictement croissante, donc deux réels de même exponentielle sont égaux) ; étapes à ranger                                                 |
+| D7  | 346   | idem                                 | Démontrer ln(1/a) = −ln a            | 3    | ln(1/a) + ln a = ln( ? ) (case : 1) ; ln 1 = ? (case : 0) ; conclure (choix) ; étapes à ranger. S'appuie sur ln(ab) = ln a + ln b                                                                                                                                                  |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses ;
+démonstrations au format de la Tle spé (cases, choix, ` ```ranger `). Rangement : D1-D5 sur « fonctions composées »,
+D6-D7 sur « propriétés algébriques » (les points y sont).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L9 Découpage : lot 3 (7 modèles ci-dessus), puis lot 4 « réciproque, allure, inéquation f(x) ⩽ k, balayage ». [oui]
+- L10 D4 (eᵘ)′ : la formule générale (v∘u)′ n'est pas au programme de Tle compl. Démonstration par le taux
+  d'accroissement (eᵏ − 1)/k → 1, « k ≠ 0 » admis. [oui ; l'autre voie serait d'admettre la formule, il n'y aurait
+  alors rien à démontrer]
+- L11 D1 et D2 : une variation de lecture (signe de f′, ensemble de définition) en plus des dérivées pures, pour ne
+  pas refaire 50feeefd. [oui]
+- L12 D3 : u² seulement, jamais uⁿ (n ⩾ 3), même pour (eˣ)² = e^{2x}, que le corrigé signale comme second chemin. [oui]
