@@ -2,6 +2,54 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.146.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.145.0...v0.146.0) (2026-12-11)
+
+### ✨ Features
+
+- **fiches:** differencier une distribution par groupes (API et formulaire) ([3059e3c](https://github.com/Zahara-Nour/ubumaths/commit/3059e3c16b502d38c988b56df4fadab3b609ab22))
+- **fiches:** groupes d'une distribution en base, l'eleve lit le reglage de son groupe ([6431f56](https://github.com/Zahara-Nour/ubumaths/commit/6431f56f5dcc9f5ac834c4f27de91cb6b694970c))
+- **geometrie:** builtin zone, surface bordee de segments et d'arcs (outil 120) ([bbac860](https://github.com/Zahara-Nour/ubumaths/commit/bbac8600e4cb7f622e7ad6ec0b2bca53785a2129))
+- **questions:** series-1spe-derivation, lot de 41 modeles (cours, methodes, problemes) ([0be6ccf](https://github.com/Zahara-Nour/ubumaths/commit/0be6ccf7baf4bec15a7abfd3b2f7c36e3e6bd04d))
+- **questions:** series-1spe-derivation, migration de rangement des 41 brouillons ([1080a64](https://github.com/Zahara-Nour/ubumaths/commit/1080a64c65a987a7bac462a13d59de3f9a5e8232))
+- **questions:** tcomp lot 2, rangement et tags des sept modeles de limites ([cb1dccf](https://github.com/Zahara-Nour/ubumaths/commit/cb1dccf8669b4e9bd701c02310dbc6d81b032a2f))
+- **ubumark:** zone dessinee dans le bloc figure (ecran et PDF) ([d830719](https://github.com/Zahara-Nour/ubumaths/commit/d8307191c18f33544f9ef8034b91d41ba58491fa))
+
+### 🐛 Bug Fixes
+
+- **auth:** limite de connexion par IP portee a 100 / 15 min pour les reseaux d'etablissement ([e9861ca](https://github.com/Zahara-Nour/ubumaths/commit/e9861ca43daf0045d0bc78a5db1f8d6300cceced))
+- **ci:** au commit de version, une config changee ne fait plus relire tout l'arbre ([c8b16f1](https://github.com/Zahara-Nour/ubumaths/commit/c8b16f1685b9f8d74d7516c384d1ec1b0508dc96))
+- **ci:** expression CI_LINT_BASE entre guillemets (YAML) ([abfba3d](https://github.com/Zahara-Nour/ubumaths/commit/abfba3d8fc0d441161c25aadf21b839f40628a77))
+- **ci:** le commit de version ne lint que ce qui a change depuis la prod ([15ee263](https://github.com/Zahara-Nour/ubumaths/commit/15ee2632375205f221fed76c5b09c92d46550a64))
+- **fiches:** groupes verifies avant toute ecriture, retrait de la classe par suppression ([8132af1](https://github.com/Zahara-Nour/ubumaths/commit/8132af1763da165430443d6d239ba16fe77dadcd))
+- **geometrie:** zone, tolerance relative au rayon, coins confondus, tests des arcs ([21d74d4](https://github.com/Zahara-Nour/ubumaths/commit/21d74d497b04907f4c4301f59d21a320bc675622))
+- **seed:** classer les tables des groupes d'une distribution (inventees) ([c6e1627](https://github.com/Zahara-Nour/ubumaths/commit/c6e162725ddbbc3a766b0d606ba82d2533c1d637))
+
+### 📚 Documentation
+
+- **auth:** textes qui citaient encore 5 connexions par IP ([8e6994e](https://github.com/Zahara-Nour/ubumaths/commit/8e6994e89a968569c079abb7b012c1b5215b1436))
+- **serveur:** limite de connexion par IP et par adresse ([2c68575](https://github.com/Zahara-Nour/ubumaths/commit/2c685758787cdd0a6f608e57bdcee75063f3f5b3))
+- **systeme:** groupes d'une distribution de fiche ([91acb9d](https://github.com/Zahara-Nour/ubumaths/commit/91acb9d6b4de582d1e01ff550c653522f77ca2b5))
+- **wip:** groupes-eleves, PR 3 mergee ([#3867](https://github.com/Zahara-Nour/ubumaths/issues/3867)), migration en attente ([30d9acf](https://github.com/Zahara-Nour/ubumaths/commit/30d9acfbad8cfc5d3939c8d7a1d9385288599662))
+- **wip:** groupes-eleves, PR 3 revues corrigees ([b78bd8b](https://github.com/Zahara-Nour/ubumaths/commit/b78bd8b122c64c884259367ca9dfb0bbe2f13150))
+- **wip:** limite-connexion-reseau apres [#3871](https://github.com/Zahara-Nour/ubumaths/issues/3871) ([077a097](https://github.com/Zahara-Nour/ubumaths/commit/077a0973354d637ff1c05a2bded62509b07a9e5f))
+- **wip:** lint-version, analyse du Lint trop long a la mise en prod ([6cc9d12](https://github.com/Zahara-Nour/ubumaths/commit/6cc9d1233402d9623446a6f0afe43c8c816be013))
+- **wip:** lint-version, reprendre ici apres [#3870](https://github.com/Zahara-Nour/ubumaths/issues/3870) ([39eb13c](https://github.com/Zahara-Nour/ubumaths/commit/39eb13ce22c765b65d1f7a321ed411be760b97aa))
+- **wip:** lot remplir-arcs fait ([#3868](https://github.com/Zahara-Nour/ubumaths/issues/3868)), outil 120 livre, journal archive ([5e7c13e](https://github.com/Zahara-Nour/ubumaths/commit/5e7c13ee61f71ce105201359557e466bc879cb86))
+- **wip:** outil-remplir-arcs, bloc figure vu, PR ([5e48570](https://github.com/Zahara-Nour/ubumaths/commit/5e48570fa2719d49a452b13320831ddb2702f39d))
+- **wip:** outil-remplir-arcs, journal et phase 0 ([2d0dc59](https://github.com/Zahara-Nour/ubumaths/commit/2d0dc59e0a6717624ead9538c71e8b5aa9450ccb))
+- **wip:** outil-remplir-arcs, phase 0 validee ([3b8f701](https://github.com/Zahara-Nour/ubumaths/commit/3b8f7010fe43ac0a5f3028ec7dcabb016ae074d8))
+- **wip:** outil-remplir-arcs, zone dans le bloc figure ([2241025](https://github.com/Zahara-Nour/ubumaths/commit/2241025f10f67f57ee7d6a6a0a3b1dbc4f152105))
+- **wip:** questions-tcomp, audit de la migration du lot 2 ([a65b973](https://github.com/Zahara-Nour/ubumaths/commit/a65b973bd0a21482ccfe7e14737833697ac0e455))
+- **wip:** questions-tcomp, brouillons du lot 2 en prod, migration de rangement ([07d1a39](https://github.com/Zahara-Nour/ubumaths/commit/07d1a3940abf64614984490a8a56aad59a86c401))
+- **wip:** questions-tcomp, lot 2 apres [#3866](https://github.com/Zahara-Nour/ubumaths/issues/3866), db:migrate en attente ([b6fe9af](https://github.com/Zahara-Nour/ubumaths/commit/b6fe9af964970d5bd6c3a8668609a32518d6b4b4))
+- **wip:** questions-tcomp, reprendre ici apres [#3864](https://github.com/Zahara-Nour/ubumaths/issues/3864) ([0de8a95](https://github.com/Zahara-Nour/ubumaths/commit/0de8a95a50d813109e07a3a65c9ad82b346f647a))
+- **wip:** series-1spe-derivation apres [#3869](https://github.com/Zahara-Nour/ubumaths/issues/3869) ([ac60911](https://github.com/Zahara-Nour/ubumaths/commit/ac609113edc301646f4c86a921119cdc289b7ec8))
+- **wip:** series-1spe-derivation, audit de la migration ([4573174](https://github.com/Zahara-Nour/ubumaths/commit/457317494cdaf0fbc4ab6d5dfe72f0cbcf1ce324))
+- **wip:** series-1spe-derivation, brouillons en prod et rangement ([1059acc](https://github.com/Zahara-Nour/ubumaths/commit/1059acc7af38536ee0c4d4b578268ad47de9a376))
+- **wip:** series-1spe-derivation, composition et phase 0 validees ([ff1ecf7](https://github.com/Zahara-Nour/ubumaths/commit/ff1ecf7ef2afae59daf77076f4c0d92c6f81452f))
+- **wip:** series-1spe-derivation, journal reecrit (passages entre backticks) ([34a2dfe](https://github.com/Zahara-Nour/ubumaths/commit/34a2dfe9a369f929a92a7b98bfa69975cc8fb25e))
+- **wip:** series-1spe-derivation, lot essaye en local ([645d3b9](https://github.com/Zahara-Nour/ubumaths/commit/645d3b921384a44b0bbf572e31a377cfd53c72f9))
+
 ## [0.145.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.144.0...v0.145.0) (2026-12-11)
 
 ### ✨ Features
