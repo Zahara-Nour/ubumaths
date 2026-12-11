@@ -169,7 +169,6 @@ const REFUSED_CALLS: ReadonlyMap<string, string> = new Map([
 	['curseur', 'les curseurs ne sont pas pris en charge (la figure est statique)'],
 	['secteur', 'les secteurs ne sont pas pris en charge dans une figure (pas d’export PDF)'],
 	['couronne', 'les couronnes ne sont pas prises en charge dans une figure (pas d’export PDF)'],
-	['zone', 'les zones remplies ne sont pas prises en charge dans une figure'],
 	['mtexte', 'les textes mathématiques ne sont pas pris en charge : utiliser texte()'],
 	['rtexte', 'les textes enrichis ne sont pas pris en charge : utiliser texte()'],
 	[
@@ -206,6 +205,7 @@ const DRAWABLE_TYPES: ReadonlySet<string> = new Set([
 	'arcByAngles',
 	'arcByPoints',
 	'polygon',
+	'zone',
 	'angle',
 	'segmentMark',
 	'text'

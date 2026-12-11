@@ -2100,7 +2100,7 @@ export class Figure {
 	 * Zone bordée de segments et de morceaux d'arcs (DSL `zone(...)`). Aucune
 	 * vérification géométrique ici : `getZoneContourResult` dit si les coins
 	 * sont sur leurs arcs. Sans style : remplie de sa couleur (celle des aires,
-	 * le bleu par défaut) à 30 %, sans bord.
+	 * le bleu, quelle que soit la couleur par défaut de la figure) à 30 %, sans bord.
 	 */
 	createZone(
 		cornerIds: readonly string[],
@@ -2128,7 +2128,9 @@ export class Figure {
 			id,
 			cornerIds: [...cornerIds],
 			edgeCurveIds: [...edgeCurveIds],
-			color: this.resolveColor(options),
+			// Le bleu des aires, même si la figure a une autre couleur par défaut
+			// (noir du bloc ```figure) : une zone n'a pas de trait à accorder
+			color: options?.color ?? DEFAULT_COLOR,
 			visible: true,
 			label: options?.label,
 			labelOffset: options?.labelOffset,
