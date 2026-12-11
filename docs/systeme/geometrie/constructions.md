@@ -474,10 +474,12 @@ inventaire numéroté A1…J8 dans `docs/archive/wip/constructions-bibliotheque-
 avec un filtre par niveau ; une page par manière, groupées côte à côte ; niveau = premier niveau
 où le programme cite la construction, prolongements possibles compris (ogive, Reuleaux, droite
 d'Euler en 5e). Écartées : J7 (trisection à la règle marquée, un instrument neuf pour une page) et
-F1 (symétrique sur quadrillage, fond quadrillé). Rosaces, Reuleaux et ogive en traits seuls ;
-le remplissage entre arcs existe depuis l'outil n° 120 (`zone(…)`, `dsl-builtins.md` § 3 : la zone
-apparaît d'un coup, en un pas sans instrument, sous les traits), pages à remplir dans une PR de
-contenu à part. Le retrait du
+F1 (symétrique sur quadrillage, fond quadrillé). Rosaces, trilobe, Reuleaux, ogive et entrelacs
+du lot 4 finissent **coloriés** (outil n° 120, `zone(…)`, `dsl-builtins.md` § 3 : chaque zone
+apparaît d'un coup, en un pas sans instrument, sous les traits) : une dernière étape « On colorie … »,
+après tous les gestes au compas, couleur par défaut, `@vitesse(5)` pour que les zones se suivent vite
+(100 ms chacune) ; pétales et lobes seulement (trous de l'entrelacs et triangle du trilobe blancs).
+Test : `classiques-lot4-zones.test.ts`. Le retrait du
 convertisseur XML InstrumenPoche (`/constructions/conversion`, `converter.ts`) est fait le
 2026-12-10 : toutes les pages sont écrites de zéro, il ne servait plus.
 
@@ -511,7 +513,11 @@ passe la Rotation du rang 260 au rang 400 (garde `and rank = 260`).
   prof dans l'éditeur n'est pas écrasé ; rejouée, la migration ne fait rien). Le script d'avant est
   lu dans les migrations commitées (`scriptsAfterMigrations`). Première retouche : `20261210054756`,
   5 pages du lot 1 refaites avec G1 et G3. Un script qui utilise un geste neuf ne se joue en prod
-  qu'une fois le moteur livré par `deploy:prod`.
+  qu'une fois le moteur livré par `deploy:prod`. Retouche du lot 4 (zones coloriées) :
+  `migration-contenu.ts retouches-lot4 <fichier.sql>` (suffixe `_retouches_lot4.sql`, script d'avant
+  = état après les arrivées et la retouche du lot 1 ; l'arrivée du lot 4 se régénère avec ses scripts
+  d'origine, `lot4AsArrived`), `20261211154811`. Une retouche d'un autre lot = une commande et un
+  suffixe à elle (`RetouchContext` pour l'en-tête).
 - Tests : `src/lib/constructions-library/__tests__/classiques.test.ts` (chaque script joué
   jusqu'au bout, points finis, voies de chorégraphie attendues réellement jouées, rangs dans
   l'ordre des niveaux, hors programme en dernier) ; `classiques-lot3-geometrie.test.ts` et

@@ -15,6 +15,8 @@
  *   celui que les migrations commitées ont mis en base (`scriptsAfterMigrations`).
  *
  * L'arrivée du lot 1 (`20261209175744`) est en prod : figée, elle n'est plus régénérée.
+ * Celle du lot 4 se régénère avec les scripts qu'elle portait (`lot4AsArrived`) : ses
+ * scripts ont changé depuis, par la retouche du lot 4 (zones coloriées).
  * Celle du lot 2 se régénère avec le rang qu'elle portait (la Rotation a changé de rang
  * depuis, par la migration de publication du lot 3).
  *
@@ -23,6 +25,7 @@
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot3 <fichier.sql>
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts lot4 <fichier.sql>
  *   tsx scripts/constructions-bibliotheque/migration-contenu.ts retouches <fichier.sql>
+ *   tsx scripts/constructions-bibliotheque/migration-contenu.ts retouches-lot4 <fichier.sql>
  *   (sans fichier : affiche)
  *
  * `scripts/__tests__/constructions-bibliotheque-migration.test.ts` vérifie que les
@@ -54,6 +57,18 @@ export interface ArrivalContext {
 	warning: readonly string[];
 }
 
+/** En-tête d'une migration de retouche : titre, d'où elle vient, ce qu'elle demande. */
+export interface RetouchContext {
+	/** Titre, sans le nombre de scripts qui le précède. */
+	headline: string;
+	/** Lignes qui disent d'où vient la retouche (chantier, journal, décision), sans « -- ». */
+	origin: readonly string[];
+	/** Fichier source, sous src/lib/constructions-library/. */
+	source: string;
+	/** Avertissement de livraison (lignes sans « -- »). */
+	warning: readonly string[];
+}
+
 /** Un script en prod à remplacer : celui d'avant (garde) et celui d'après. */
 export interface Retouch {
 	id: string;
@@ -74,6 +89,7 @@ export const ARRIVAL_LOT_2_SUFFIX = '_constructions_bibliotheque_lot2.sql';
 export const ARRIVAL_LOT_3_SUFFIX = '_constructions_bibliotheque_lot3.sql';
 export const ARRIVAL_LOT_4_SUFFIX = '_constructions_bibliotheque_lot4.sql';
 export const RETOUCH_SUFFIX = '_constructions_bibliotheque_retouches.sql';
+export const RETOUCH_LOT_4_SUFFIX = '_constructions_bibliotheque_retouches_lot4.sql';
 
 /** Rotation (lot 2) : rang 260 à son arrivée, 400 depuis la publication du lot 3. */
 export const ROTATION_ID = '36652b8a-f24d-4fe0-bd90-445763bc4199';
@@ -115,6 +131,39 @@ export const LOT_4_CONTEXT: ArrivalContext = {
 	]
 };
 
+/** Retouche du lot 1 (PR C du lot 2) : le texte de la migration commitée `20261210054756`. */
+export const RETOUCH_LOT_1_CONTEXT: RetouchContext = {
+	headline: 'scripts du lot 1 refaits avec les gestes du lot 2',
+	origin: [
+		'Chantier constructions-bibliotheque, PR C du lot 2 (journal',
+		'docs/wip/constructions-bibliotheque-progress.md § 8 et § 11) : décision de David',
+		'(2026-12-10) de refaire le carré, le rectangle et les pages qui prenaient un',
+		'écartement de compas par un « arc de 1° », avec la règle graduée (G1) et le report',
+		'au compas (G3).'
+	],
+	source: 'classiques.ts',
+	warning: [
+		'⚠️ Ces constructions sont PUBLIÉES et les nouveaux scripts utilisent les gestes',
+		'G1 à G4 (#3832) : à jouer en prod seulement quand ce code y est (deploy:prod).'
+	]
+};
+
+/** Retouche du lot 4 : zones coloriées par `zone(…)` (outil n° 120, #3868). */
+export const RETOUCH_LOT_4_CONTEXT: RetouchContext = {
+	headline: 'scripts du lot 4 avec des zones coloriées',
+	origin: [
+		'Chantier constructions-lot4-couleurs (journal docs/wip/constructions-lot4-couleurs-progress.md) :',
+		'décision de David de colorier, à la fin de la construction et dans la couleur par',
+		'défaut, les pétales des rosaces et de l’entrelacs, les lobes du trilobe, le',
+		'triangle de Reuleaux et l’ogive.'
+	],
+	source: 'classiques-lot4.ts',
+	warning: [
+		'⚠️ Ces constructions sont PUBLIÉES et les nouveaux scripts utilisent `zone(…)`',
+		'(#3868) : à jouer en prod seulement quand ce code y est (deploy:prod).'
+	]
+};
+
 /** Une ligne de `values` d'une migration d'arrivée : identifiant, puis script entre dollars. */
 const ARRIVAL_ROW = /^\t\('([0-9a-f-]{36})',[\s\S]*?\$dsl\$([\s\S]*?)\$dsl\$/gm;
 
@@ -153,6 +202,19 @@ export function lot2AsArrived(): ClassicConstruction[] {
 	return LOT_2_CONSTRUCTIONS.map((c) =>
 		c.id === ROTATION_ID ? { ...c, rank: ROTATION_ARRIVAL_RANK } : c
 	);
+}
+
+/**
+ * Le lot 4 tel qu'il est arrivé en base : les scripts de sa migration d'arrivée
+ * (`arrivalSql`), le reste (titre, rang, niveau…) de la source.
+ */
+export function lot4AsArrived(arrivalSql: string): ClassicConstruction[] {
+	const arrived = scriptsAfterMigrations([arrivalSql]);
+	return LOT_4_CONSTRUCTIONS.map((c) => {
+		const dsl = arrived.get(c.id);
+		if (dsl === undefined) throw new Error(`Lot 4 : ${c.title} absente de son arrivée`);
+		return { ...c, dsl };
+	});
 }
 
 /** Le texte complet d'une migration d'arrivée (lot 2 par défaut). */
@@ -210,23 +272,20 @@ function retouchUpdate(r: Retouch): string {
 }
 
 /** Le texte complet d'une migration de retouche de scripts déjà en prod. */
-export function buildRetouchMigration(retouches: readonly Retouch[]): string {
+export function buildRetouchMigration(
+	retouches: readonly Retouch[],
+	context: RetouchContext = RETOUCH_LOT_1_CONTEXT
+): string {
+	const comment = (lines: readonly string[]) => lines.map((l) => `-- ${l}\n`).join('');
 	const summary = retouches.map((r) => `--   « ${r.title} »`).join('\n');
 	return `-- ============================================================================
--- Bibliothèque de constructions : ${retouches.length} scripts du lot 1 refaits avec les gestes du lot 2
+-- Bibliothèque de constructions : ${retouches.length} ${context.headline}
 -- ============================================================================
--- Chantier constructions-bibliotheque, PR C du lot 2 (journal
--- docs/wip/constructions-bibliotheque-progress.md § 8 et § 11) : décision de David
--- (2026-12-10) de refaire le carré, le rectangle et les pages qui prenaient un
--- écartement de compas par un « arc de 1° », avec la règle graduée (G1) et le report
--- au compas (G3).
---
+${comment(context.origin)}--
 -- Fichier GÉNÉRÉ par scripts/constructions-bibliotheque/migration-contenu.ts depuis
--- src/lib/constructions-library/classiques.ts — ne pas éditer à la main.
+-- src/lib/constructions-library/${context.source} — ne pas éditer à la main.
 --
--- ⚠️ Ces constructions sont PUBLIÉES et les nouveaux scripts utilisent les gestes
--- G1 à G4 (#3832) : à jouer en prod seulement quand ce code y est (deploy:prod).
---
+${comment(context.warning)}--
 -- Constructions retouchées :
 ${summary}
 --
@@ -297,15 +356,36 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	} else if (kind === 'lot3') {
 		sql = buildMigration(LOT_3_CONSTRUCTIONS, LOT_3_CONTEXT);
 	} else if (kind === 'lot4') {
-		sql = buildMigration(LOT_4_CONSTRUCTIONS, LOT_4_CONTEXT);
+		// Scripts figés : ceux de l'arrivée commitée (retouchés depuis).
+		const [arrival] = committedMigrations(join(process.cwd(), 'supabase/migrations'), [
+			ARRIVAL_LOT_4_SUFFIX
+		]);
+		sql = buildMigration(lot4AsArrived(arrival), LOT_4_CONTEXT);
 	} else if (kind === 'retouches') {
 		// État de la base avant la retouche : arrivée du lot 1 seule.
 		const before = scriptsAfterMigrations(
 			committedMigrations(join(process.cwd(), 'supabase/migrations'), [ARRIVAL_LOT_1_SUFFIX])
 		);
 		sql = buildRetouchMigration(pendingRetouches(LOT_1_CONSTRUCTIONS, before));
+	} else if (kind === 'retouches-lot4') {
+		// État de la base avant cette retouche : arrivées et retouche du lot 1.
+		const before = scriptsAfterMigrations(
+			committedMigrations(join(process.cwd(), 'supabase/migrations'), [
+				ARRIVAL_LOT_1_SUFFIX,
+				ARRIVAL_LOT_2_SUFFIX,
+				ARRIVAL_LOT_3_SUFFIX,
+				ARRIVAL_LOT_4_SUFFIX,
+				RETOUCH_SUFFIX
+			])
+		);
+		sql = buildRetouchMigration(
+			pendingRetouches(LOT_4_CONSTRUCTIONS, before),
+			RETOUCH_LOT_4_CONTEXT
+		);
 	} else {
-		console.error('Usage : migration-contenu.ts lot2|lot3|lot4|retouches [fichier.sql]');
+		console.error(
+			'Usage : migration-contenu.ts lot2|lot3|lot4|retouches|retouches-lot4 [fichier.sql]'
+		);
 		process.exit(1);
 	}
 	if (target) {

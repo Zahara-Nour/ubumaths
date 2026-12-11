@@ -1167,6 +1167,9 @@ DEFINER`, publiées seules, ni `format` ni `is_public`, `20261209141211` ; la li
   Lot 2 : 13 constructions en brouillon (`20261210054755`), retouche du script de 5 constructions
   du lot 1 (`20261210054756`, `update` gardé par le script d'avant : un script modifié par le prof
   n'est pas écrasé) et publication des 13 (`20261210054757`) ; aucune policy changée.
+  Lot 4 : retouche du script de ses 5 pages à arcs (rosace, ogive, trilobe, Reuleaux, entrelacs),
+  zones coloriées (`20261211154811`, même garde ; à jouer après le `deploy:prod` qui livre `zone`) ;
+  aucune policy changée.
   `whiteboard_templates` : modèles publics (système compris), ou de leur auteur ; le prof gère
   ses modèles non système, l'admin tous.
 - **Figures géométriques** (ADR 0027) : `geometry_figures`, scripts du DSL `geometry-core`, distinctes
