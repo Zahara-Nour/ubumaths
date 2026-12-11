@@ -2,6 +2,41 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.147.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.146.0...v0.147.0) (2026-12-11)
+
+### ✨ Features
+
+- **deploy:** signaler un job anormalement long pendant la CI de version ([99e268f](https://github.com/Zahara-Nour/ubumaths/commit/99e268f0937a19e1a04f8c9963a07fb217e8c479))
+- **fiches:** avancement, apercu, impression et corrige par groupe (PR 4 groupes-eleves) ([b83b466](https://github.com/Zahara-Nour/ubumaths/commit/b83b4660280dccc0c6568fde2f00166be2a6a95f))
+- **series:** 1_SPE-derivation, fichier des 34 series du chapitre ([21d35cd](https://github.com/Zahara-Nour/ubumaths/commit/21d35cd3b90de90e1938b2d1f8c77d58415f3041))
+
+### 🐛 Bug Fixes
+
+- **auth:** une connexion reussie remet a zero le compteur de l'adresse ([df70bd3](https://github.com/Zahara-Nour/ubumaths/commit/df70bd33b54e66ab6e3fa8ed0913ddac5ce5136b))
+- **fiches:** corrige de classe par groupe, avancement et impression apres revue ([a841407](https://github.com/Zahara-Nour/ubumaths/commit/a8414073efa4bbfc281f0cf989976451a8732dab))
+- **fiches:** declinaison employee par un groupe nommee, choix du corrige resserre ([58e81d8](https://github.com/Zahara-Nour/ubumaths/commit/58e81d8ec7a442799075a13e04d2c96837b020bd))
+
+### 📚 Documentation
+
+- **adr:** 0053 reecrit, publier ouvre, citer met dans Mon travail ([d7ebf69](https://github.com/Zahara-Nour/ubumaths/commit/d7ebf693c6e2aca83edd945edd7dd9505d61c3df))
+- clore le chantier groupes-eleves (journal archive) ([d2347d8](https://github.com/Zahara-Nour/ubumaths/commit/d2347d842d50ed5ea0c4de784e907183f2b3e114))
+- **fiches:** suivre et imprimer par groupe ([49881d0](https://github.com/Zahara-Nour/ubumaths/commit/49881d07fb7c472ac13a001426b9de99af1cf3db))
+- lien du journal archive groupes-eleves ([55ac21a](https://github.com/Zahara-Nour/ubumaths/commit/55ac21abcc5cd7d50f971a26b1abeacdf9656a27))
+- series-1spe-derivation clos, journal archive, pieges au skill ([eff04c2](https://github.com/Zahara-Nour/ubumaths/commit/eff04c2860524df163e117fb218ddacc94e06896))
+- **wip:** groupes-eleves apres [#3873](https://github.com/Zahara-Nour/ubumaths/issues/3873) ([f51f117](https://github.com/Zahara-Nour/ubumaths/commit/f51f117edd5157babcc57a8aad5bd38072b0a572))
+- **wip:** groupes-eleves, PR 4 en cours ([ff10b61](https://github.com/Zahara-Nour/ubumaths/commit/ff10b61d73ef4f28445d48e8d3cf4a3f916d0aa8))
+- **wip:** limite-connexion-reseau apres [#3872](https://github.com/Zahara-Nour/ubumaths/issues/3872) ([a3cdd2c](https://github.com/Zahara-Nour/ubumaths/commit/a3cdd2c0cde92bd67b22d825f58daad9b2b684da))
+- **wip:** lint-version, point 2 mesure, phase 0 du point 3 ([f281493](https://github.com/Zahara-Nour/ubumaths/commit/f281493b18e0f791aa3481f7b0222a688f6ae112))
+- **wip:** lint-version, points 2 et 3 acceptes par David ([7ef6263](https://github.com/Zahara-Nour/ubumaths/commit/7ef62639b6f48945dd7dd693220fd7b07a94f0b1))
+- **wip:** lint-version, reprendre ici apres [#3875](https://github.com/Zahara-Nour/ubumaths/issues/3875) ([e88fdb2](https://github.com/Zahara-Nour/ubumaths/commit/e88fdb2a54776b991f88465d6990892c7336a776))
+- **wip:** lint-version, v0.146.0 en prod, Lint de version mesure ([cc5ae62](https://github.com/Zahara-Nour/ubumaths/commit/cc5ae6253ee363376969d06541a5cfa3aad364ce))
+- **wip:** questions-tcomp, lot 2 publie ([edc20db](https://github.com/Zahara-Nour/ubumaths/commit/edc20db66754619139277ff766fd0fa0e0031bac))
+- **wip:** questions-tcomp, lot 2 range en prod, relecture ([76bb813](https://github.com/Zahara-Nour/ubumaths/commit/76bb81340db21f263d39c46dd3828574221a62f7))
+- **wip:** questions-tcomp, lot 2 relu, publication a lancer ([82d086f](https://github.com/Zahara-Nour/ubumaths/commit/82d086fad9cc2f25b10dd848254895eae55a4e85))
+- **wip:** questions-tcomp, phase 0 du lot 3 ln et derivees ([ff56eb6](https://github.com/Zahara-Nour/ubumaths/commit/ff56eb64da4c8048db0c4b874f6ca3c7d96a5d6d))
+- **wip:** series-1spe-derivation, rangement applique en prod ([d8ecb33](https://github.com/Zahara-Nour/ubumaths/commit/d8ecb33d3fe37a038a49099641e8c0dbb24c0070))
+- **wip:** series-1spe-derivation, relecture validee ([d026c02](https://github.com/Zahara-Nour/ubumaths/commit/d026c0276bb8c91197f06da301d5a43bddb91caa))
+
 ## [0.146.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.145.0...v0.146.0) (2026-12-11)
 
 ### ✨ Features
