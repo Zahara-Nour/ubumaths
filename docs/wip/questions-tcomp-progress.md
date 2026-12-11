@@ -6,18 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3878, relecture du lot 3 validée._
+_Mis à jour le 2026-12-11, lot 3 publié._
 
-- **État** : lots 0a-0c, 1 « suites », 2 « limites » en prod et publiés (**137 / 179 points**). Lot 3 « ln et
-  dérivées » (§ 11, 7 modèles) : brouillons en prod, rangés (#3878, `db:migrate` joué).
-- **Prochaine action** : après la publication, relire le statut en base et compter les points couverts.
-  Ensuite lot 4 (223, 340, 232, 234, 243).
-- **En attente de David** : relecture validée ; publier :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-3-ln-derivees --publier`.
-- **Pièges en cours** : messages d'erreurs prévues avec espaces ; `\textcolor` de `\text{}` entre `$` ;
-  `-{{k}}x` avec k = 1 non nettoyé ; réponse d'un ` ```ranger ` = ordre affiché. Modèle partagé corrigé en place =
-  Tle spé / 1re spé touchées.
-- **Worktree / branche** : aucun (retiré après #3878) ; le lot 4 ouvrira le sien.
+- **État** : lots 0a-0c, 1 « suites », 2 « limites », 3 « ln et dérivées » en prod et **publiés** : **144 / 179
+  points** couverts (relu en base le 2026-12-11).
+- **Prochaine action** : phase 0 du lot 4 « fonctions : réciproque, allure, inéquation f(x) ⩽ k, balayage »
+  (223, 340, 232, 234, 243 ; § 11, L9), dans un worktree neuf ; puis les 30 autres points sans modèle (relevé § 11).
+- **En attente de David** : rien.
+- **Pièges en cours** : messages d'erreurs prévues avec espaces (`$x = 1$`) ; `u'(x)` réécrit `u'\left( x \right)`
+  et `e^{0}` réécrit `\exponentialE^0` dans les messages ; `\textcolor` de `\text{}` entre `$` ; `-{{k}}x` avec k = 1
+  non nettoyé ; réponse d'un ` ```ranger ` = ordre affiché. Modèle partagé corrigé en place = Tle spé / 1re spé touchées.
+- **Worktree / branche** : aucun ; le lot 4 ouvrira le sien.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -382,3 +381,5 @@ nœud (5 sur « fonctions composées », 2 sur « propriétés algébriques »),
 brouillons : exactement les 7 du lot).
 Relecture validée par David le 2026-12-11 (« je valide la relecture »), aucun verdict en base ; `publier-lot.ts` en
 simulation : 7 brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
+Publié par David le 2026-12-11 (`publier-lot.ts --publier`) : 7/7 `published`, relu en base ; **144 / 179 points**
+couverts.
