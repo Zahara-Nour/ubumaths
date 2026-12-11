@@ -1,7 +1,7 @@
 ---
 title: Lot d'outils remplir-arcs (n° 120) — journal
 date: 2026-12-11
-status: phase 0 écrite, en attente de David
+status: phase 0 validée, code en cours
 ---
 
 # Lot `remplir-arcs` — remplir une zone bordée d'arcs
@@ -10,10 +10,9 @@ status: phase 0 écrite, en attente de David
 
 _Mis à jour le 2026-12-11, à l'ouverture du lot._
 
-- **État** : lot réservé (poussé sur `main`) ; outil 120 vérifié manquant ; phase 0 ci-dessous.
-- **Prochaine action** : attendre les réponses de David aux questions de la phase 0, puis tests
-  rouges (agent `geometry-expert`).
-- **En attente de David** : les 4 questions du § 2.
+- **État** : phase 0 validée (§ 2, Décisions) ; code en cours (agent `geometry-expert`).
+- **Prochaine action** : tests rouges → builtin `zone` → rendu écran, rough, Typst, SVG → PR.
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-outil-remplir-arcs` · `feat/outil-remplir-arcs`.
 
@@ -66,3 +65,10 @@ pas de bord : les arcs déjà tracés le dessinent.
 3. Couleur par défaut sans `remplissage=` : bleu clair à 30 % d'opacité, comme les aires (reco) ?
 4. Remplir ensuite les 5 pages du lot 4 n'est pas dans le lot (règle 5) : d'accord pour le laisser
    à une PR de contenu à part ?
+
+### Décisions (David, « oui », 2026-12-11)
+
+1. Syntaxe `zone(coin, [arc], coin, [arc], …)`, nom `zone`.
+2. Dans les constructions animées, la zone apparaît d'un coup (comme un polygone rempli).
+3. Sans `remplissage=` : bleu clair à 30 % d'opacité, comme les aires.
+4. Remplir les 5 pages du lot 4 : PR de contenu à part, hors du lot.
