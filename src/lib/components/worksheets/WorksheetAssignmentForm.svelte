@@ -3,10 +3,11 @@
 	===================================
 
 	Form for creating and editing worksheet assignments.
-	Supports multi-class assignment and individual student selection.
+	Une distribution vise UNE classe ou des élèves choisis, jamais les deux (ADR 0054).
 
 	Features:
-	- Multi-class selection with MySelect (type="multiple")
+	- Deux modes : « À une classe » / « À des élèves choisis »
+	- Création : plusieurs classes cochées = une distribution par classe ; modification : une classe
 	- Individual student selection with MultiClassStudentSelector
 	- Create and Edit modes
 	- Availability dates configuration
@@ -70,6 +71,9 @@
 		name: string;
 	}
 
+	/** Ce que vise une distribution (ADR 0054) */
+	type Target = 'class' | 'students';
+
 	// ============================================================================
 	// PROPS
 	// ============================================================================
@@ -130,11 +134,28 @@
 	// sur `class_id` n'en rendait qu'une : rouvrir une affectation multi-classes
 	// puis enregistrer aurait effacé les autres.
 	let selectedClassIds = $state<string[]>(initialAssignment?.classes?.map((c) => c.id) ?? []);
+	// Modification : une classe au plus, choisie dans un menu simple
+	let editClassId = $state<string>(initialAssignment?.classes?.[0]?.id ?? '');
+
+	// Ce que vise la distribution (ADR 0054) : une classe, ou des élèves choisis
+	let target = $state<Target>(
+		initialAssignment &&
+			(initialAssignment.classes ?? []).length === 0 &&
+			(initialAssignment.assigned_students ?? []).length > 0
+			? 'students'
+			: 'class'
+	);
 
 	// Individual student selection - extract student IDs from assignment
 	let selectedStudentIds = $state<string[]>(
 		initialAssignment?.assigned_students?.map((s) => s.id) || []
 	);
+
+	// Les classes visées, selon le mode (création : plusieurs ; modification : une)
+	let targetClassIds = $derived(
+		target !== 'class' ? [] : isEditMode ? (editClassId ? [editClassId] : []) : selectedClassIds
+	);
+	let targetStudentIds = $derived(target === 'students' ? selectedStudentIds : []);
 
 	// Availability dates
 	let availableFrom = $state<string>(
@@ -201,11 +222,11 @@
 		)
 	]);
 	let alreadyServedWarning = $derived(
-		alreadyServedMessage(alreadyServedStudents(selectedStudentIds, otherAssignments, classStudents))
+		alreadyServedMessage(alreadyServedStudents(targetStudentIds, otherAssignments, classStudents))
 	);
 
-	// Validation: at least one class or one student must be selected
-	let isValid = $derived(selectedClassIds.length > 0 || selectedStudentIds.length > 0);
+	// Validation : une classe au moins, ou un élève au moins, selon le mode
+	let isValid = $derived(targetClassIds.length > 0 || targetStudentIds.length > 0);
 
 	// ============================================================================
 	// HANDLERS
@@ -213,7 +234,7 @@
 
 	// Lit les élèves des classes déjà servies dès qu'un élève est nommé (Q33)
 	$effect(() => {
-		if (selectedStudentIds.length === 0) return;
+		if (targetStudentIds.length === 0) return;
 		for (const classId of servingClassIds) {
 			if (requestedClassIds.has(classId)) continue;
 			requestedClassIds.add(classId);
@@ -254,14 +275,12 @@
 
 		try {
 			if (isEditMode && assignment) {
-				// PATCH existing assignment
 				await updateAssignment();
+				toaster.success('Assignation mise a jour');
 			} else {
-				// POST new assignment
-				await createAssignment();
+				const count = await createAssignment();
+				toaster.success(createdMessage(count));
 			}
-
-			toaster.success(isEditMode ? 'Assignation mise a jour' : 'Assignation creee avec succes');
 			onSuccess?.();
 		} catch (err) {
 			console.error('Error saving assignment:', err);
@@ -271,11 +290,21 @@
 		}
 	}
 
-	async function createAssignment(): Promise<void> {
+	/** « Distribution créée », ou « 3 distributions créées (4eA, 4eB, 4eC) » */
+	function createdMessage(count: number): string {
+		if (count <= 1) return 'Distribution créée';
+		const names = targetClassIds
+			.map((id) => classes.find((c) => c.id === id)?.name)
+			.filter((name): name is string => !!name);
+		return `${count} distributions créées (${names.join(', ')})`;
+	}
+
+	/** Crée la ou les distributions ; rend leur nombre (une par classe cochée) */
+	async function createAssignment(): Promise<number> {
 		const assignmentData: WorksheetAssignmentInsert = {
 			worksheet_id: worksheetId,
-			class_ids: selectedClassIds,
-			student_ids: selectedStudentIds,
+			class_ids: targetClassIds,
+			student_ids: targetStudentIds,
 			title: title || null,
 			instructions: instructions || null,
 			individualized,
@@ -305,6 +334,7 @@
 		if (!response.ok) {
 			throw new Error(data.message || "Erreur lors de la creation de l'assignation");
 		}
+		return Array.isArray(data.assignments) ? data.assignments.length : 1;
 	}
 
 	async function updateAssignment(): Promise<void> {
@@ -312,9 +342,10 @@
 
 		// Note: correction_release_mode and correction_release_at are managed
 		// via CorrectionManager, not this form
+		// Les deux listes, toujours : passer d'un mode à l'autre retire l'ancienne cible
 		const updateData = {
-			class_ids: selectedClassIds,
-			student_ids: selectedStudentIds,
+			class_ids: targetClassIds,
+			student_ids: targetStudentIds,
 			title: title || null,
 			instructions: instructions || null,
 			guidance_level: readGuidanceLevel(guidanceLevel),
@@ -344,44 +375,83 @@
 		<Card.Header>
 			<Card.Title class="flex items-center gap-2">
 				<Users class="h-5 w-5" />
-				{isEditMode ? "Modifier l'assignation" : `Assigner a des ${lore.entities.class}s`}
+				{isEditMode ? "Modifier l'assignation" : 'Distribuer la fiche'}
 			</Card.Title>
 			<Card.Description>
 				{isEditMode
 					? `Modifier l'assignation de "${worksheetTitle}"`
-					: `Assigner "${worksheetTitle}" a un ou plusieurs ${lore.entities.class}s`}
+					: `Assigner "${worksheetTitle}" a un ${lore.entities.class} ou a des eleves choisis`}
 			</Card.Description>
 		</Card.Header>
 		<Card.Content class="space-y-6">
-			<!-- Multi-class selection -->
+			<!-- Ce que vise la distribution (ADR 0054) -->
 			<div class="space-y-2">
-				<Label for="class-select">{lore.entities.class}s *</Label>
-				{#if classes.length === 0}
-					<p class="text-sm text-muted-foreground">
-						Aucun {lore.entities.class} disponible. Creez d'abord un {lore.entities.class}.
-					</p>
-				{:else}
-					<MySelect
-						type="multiple"
-						bind:value={selectedClassIds}
-						items={classItems}
-						placeholder="Selectionnez un ou plusieurs {lore.entities.class}s"
-					/>
-					<p class="text-xs text-muted-foreground">
-						{selectedClassIds.length} classe(s) selectionnee(s)
-					</p>
-				{/if}
+				<Label>Distribuer</Label>
+				<div class="flex flex-wrap gap-2" role="group" aria-label="Distribuer">
+					<Button
+						type="button"
+						variant={target === 'class' ? 'default' : 'outline'}
+						size="sm"
+						aria-pressed={target === 'class'}
+						onclick={() => (target = 'class')}
+						disabled={isSubmitting}
+					>
+						À un {lore.entities.class}
+					</Button>
+					<Button
+						type="button"
+						variant={target === 'students' ? 'default' : 'outline'}
+						size="sm"
+						aria-pressed={target === 'students'}
+						onclick={() => (target = 'students')}
+						disabled={isSubmitting}
+					>
+						À des élèves choisis
+					</Button>
+				</div>
 			</div>
 
-			<!-- Individual student selection -->
-			<div class="space-y-2">
-				<MultiClassStudentSelector
-					classIds={selectedClassIds}
-					bind:selectedStudentIds
-					allTeacherClasses={classes}
-					disabled={isSubmitting}
-				/>
-			</div>
+			{#if target === 'class'}
+				<div class="space-y-2">
+					<Label>{isEditMode ? lore.entities.class : `${lore.entities.class}s`} *</Label>
+					{#if classes.length === 0}
+						<p class="text-sm text-muted-foreground">
+							Aucun {lore.entities.class} disponible. Creez d'abord un {lore.entities.class}.
+						</p>
+					{:else if isEditMode}
+						<MySelect
+							type="single"
+							bind:value={editClassId}
+							items={classItems}
+							placeholder="Choisissez un {lore.entities.class}"
+							triggerAriaLabel={lore.entities.class}
+						/>
+					{:else}
+						<MySelect
+							type="multiple"
+							bind:value={selectedClassIds}
+							items={classItems}
+							placeholder="Selectionnez un ou plusieurs {lore.entities.class}s"
+						/>
+						<p class="text-xs text-muted-foreground">
+							{selectedClassIds.length > 1
+								? `Une distribution par ${lore.entities.class} : ${selectedClassIds.length} distributions, mêmes réglages au départ, modifiables ensuite une à une.`
+								: `${selectedClassIds.length} ${lore.entities.class} sélectionné`}
+						</p>
+					{/if}
+				</div>
+			{:else}
+				<div class="space-y-2">
+					<MultiClassStudentSelector
+						classIds={classes.map((c) => c.id)}
+						bind:selectedStudentIds
+						allTeacherClasses={classes}
+						disabled={isSubmitting}
+						openClasses={false}
+						label="Élèves choisis *"
+					/>
+				</div>
+			{/if}
 
 			<!-- Élève nommé que sa classe sert déjà (Q33) -->
 			{#if alreadyServedWarning}
@@ -392,9 +462,11 @@
 			{/if}
 
 			<!-- Validation message -->
-			{#if selectedClassIds.length === 0 && selectedStudentIds.length === 0}
+			{#if !isValid}
 				<p class="text-sm text-destructive">
-					Selectionnez au moins un {lore.entities.class} ou un eleve.
+					{target === 'class'
+						? `Selectionnez au moins un ${lore.entities.class}.`
+						: 'Selectionnez au moins un eleve.'}
 				</p>
 			{/if}
 
