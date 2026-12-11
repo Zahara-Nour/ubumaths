@@ -2,6 +2,81 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.145.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.144.0...v0.145.0) (2026-12-11)
+
+### ✨ Features
+
+- **classes:** groupes d'eleves de la classe, carte Groupes ([28fa62c](https://github.com/Zahara-Nour/ubumaths/commit/28fa62cbec2795793301ef380c76d62e6913b664))
+- **fiches:** formulaire de distribution, une classe ou des eleves choisis ([65096e9](https://github.com/Zahara-Nour/ubumaths/commit/65096e9eb545ccf60c58fb7706f63f191b46f9e7))
+- **fiches:** une distribution par classe cochee, jamais classe et eleves ([edd2bea](https://github.com/Zahara-Nour/ubumaths/commit/edd2beaceb0b54200dbd72c1fe79cd678350e730))
+- **fiches:** une distribution vise une classe ou des eleves choisis (base) ([376c41d](https://github.com/Zahara-Nour/ubumaths/commit/376c41dda140f75ac29bb117ef313d496bbcfaf0))
+- **grand-prix:** lancer une course depuis le panier, sans enregistrer la serie ([ec8a243](https://github.com/Zahara-Nour/ubumaths/commit/ec8a24392835a0372a5be2c206dec91e18e5616e))
+- **moyennes:** simulateur de moyennes pour les eleves (/moyennes) ([bbf3db8](https://github.com/Zahara-Nour/ubumaths/commit/bbf3db83b9b7319e0e993fe825f9dd56af0ef5b5))
+- **questions:** tcomp lot 0a, 73 modeles publies rattaches a la Tle complementaire ([d0bbb5e](https://github.com/Zahara-Nour/ubumaths/commit/d0bbb5ef042f7a1a36489f954de45584e2afaa88))
+- **questions:** tcomp lot 0b, sept points deplaces et quatre modeles retagues ([93b19da](https://github.com/Zahara-Nour/ubumaths/commit/93b19da6282851eda5fe899c1a3c5082e6885335))
+- **questions:** tcomp lot 0c, contenu corrige en place (F2, S2, S3, affichage) ([cda095b](https://github.com/Zahara-Nour/ubumaths/commit/cda095b077139cf570e1221bc86d38d49e3ef38c))
+- **questions:** tcomp lot 0c, migration de contenu des 7 modeles corriges ([fe2ff13](https://github.com/Zahara-Nour/ubumaths/commit/fe2ff132b56cc1790131f7ef8014af6b03bd1b4e))
+- **questions:** tcomp lot 1, migration de rangement et tags ([b7ffd74](https://github.com/Zahara-Nour/ubumaths/commit/b7ffd74a249d9e20508728caa24be10e4493f5af))
+- **questions:** tcomp lot 1, neuf modeles neufs sur les suites ([3451719](https://github.com/Zahara-Nour/ubumaths/commit/34517199a46d3092bb265ab318779fc39165d719))
+- **questions:** tcomp lot 2, sept modeles neufs sur les limites de fonctions ([1c5d08b](https://github.com/Zahara-Nour/ubumaths/commit/1c5d08b9782ae17444e190dcaf7f1572a271735e))
+
+### 🐛 Bug Fixes
+
+- **atelier:** .évaluer en tapé seul et .évaluer en x=2 ; y=1 après une expression (V250, V251) ([b346dfe](https://github.com/Zahara-Nour/ubumaths/commit/b346dfe31e95c9275656428b4285cf8778270c7b))
+- **classes:** groupes, eleves actifs seulement et carte masquee si illisible ([28c2bb4](https://github.com/Zahara-Nour/ubumaths/commit/28c2bb4ecfe5a5988f89b887311b1eab31a1d309))
+- **classes:** suppression d'un compte en groupe, nettoyage en definer ([5785b1a](https://github.com/Zahara-Nour/ubumaths/commit/5785b1aa1dd8bacadf955367f853b4f7dc115892))
+- **fiches:** revue de la distribution a une classe (doublons, retraits verifies, invoker) ([e399a4f](https://github.com/Zahara-Nour/ubumaths/commit/e399a4f8f851a0c4831752dc2eb8838ae60687b5))
+- **formulaires:** applyAction protege, coupure journalisee en avertissement ([ae3a921](https://github.com/Zahara-Nour/ubumaths/commit/ae3a92170e3fc9d4bb3b22ce2009d32596f54053))
+- **formulaires:** connexion perdue, la page et la saisie restent ([e1cdf99](https://github.com/Zahara-Nour/ubumaths/commit/e1cdf99339e8605ec030fcb958617fc87aef92fb))
+- **grand-prix:** suites des revues (brouillon teste, 500 questions, message) ([fe06465](https://github.com/Zahara-Nour/ubumaths/commit/fe064653ffe3f2738048fa6127afe35dd83b932e))
+- **moyennes:** corrections de la revue (curseur natif, cases bornees, effacer) ([2b4a5fe](https://github.com/Zahara-Nour/ubumaths/commit/2b4a5fed086664cc8895749d729979de205dbb72))
+
+### 📚 Documentation
+
+- **adr:** 0054 groupes d'eleves et distribution par groupe ([c499268](https://github.com/Zahara-Nour/ubumaths/commit/c49926848e3ed3bcd5396730df4cde50c1b5df86))
+- **adr:** 0054, aucun groupe par defaut dans une distribution ([02d65cc](https://github.com/Zahara-Nour/ubumaths/commit/02d65cce5e157f265b71d311552beae33e46ebe9))
+- **architecture:** champ connexionPerdue de App.Error ([3e3ecac](https://github.com/Zahara-Nour/ubumaths/commit/3e3ecac25fbd904593af7a07fb92dcd5ed693bdb))
+- **grand-prix:** carte Grand Prix du panier dans questions et evaluations ([3feafee](https://github.com/Zahara-Nour/ubumaths/commit/3feafee3df4bfcb706441b0424b51528e2e0aa7f))
+- **moyennes:** chemin du journal archive dans les commentaires ([32f1ecd](https://github.com/Zahara-Nour/ubumaths/commit/32f1ecd9da11932893bb8aea50c8d602e5fac5ba))
+- **systeme:** une distribution vise une classe ou des eleves choisis ([43f94ab](https://github.com/Zahara-Nour/ubumaths/commit/43f94ab17995f16cabf00e57de2306d11dd775c9))
+- **wip:** connexion-perdue clos apres [#3860](https://github.com/Zahara-Nour/ubumaths/issues/3860), journal archive ([ab8542b](https://github.com/Zahara-Nour/ubumaths/commit/ab8542b989d3c1c9f2bbe4f3ee0587b7424a1d9a))
+- **wip:** connexion-perdue, phase 0 ([45f0087](https://github.com/Zahara-Nour/ubumaths/commit/45f00879fae97f2a1a25bf05ba952e4322a0764e))
+- **wip:** ecarts-lots, lot mathast-commandes-4 fini ([#3865](https://github.com/Zahara-Nour/ubumaths/issues/3865)) ([285d3f2](https://github.com/Zahara-Nour/ubumaths/commit/285d3f2017af1291d5eb770b32ba1bdf2917c6fe))
+- **wip:** ecarts-mathast-commandes-4, correctif et revue ([3788a7e](https://github.com/Zahara-Nour/ubumaths/commit/3788a7ee184767ccb356bcf90980e1528aca224b))
+- **wip:** grand-prix-panier clos apres [#3863](https://github.com/Zahara-Nour/ubumaths/issues/3863), journal archive ([1b6ffeb](https://github.com/Zahara-Nour/ubumaths/commit/1b6ffebc9a3d825646b324a7e7c7753ebcc3725f))
+- **wip:** grand-prix-panier, phase 0 du lancement depuis le panier ([16b7123](https://github.com/Zahara-Nour/ubumaths/commit/16b7123ab3471071d633e0159473955d7871cd91))
+- **wip:** groupes-eleves apres [#3861](https://github.com/Zahara-Nour/ubumaths/issues/3861), migrations en prod ([9086d06](https://github.com/Zahara-Nour/ubumaths/commit/9086d0671fd7c8d1e786e796d24f66c13a996ad5))
+- **wip:** groupes-eleves ouvert, mon-travail en attente ([5690b54](https://github.com/Zahara-Nour/ubumaths/commit/5690b5401986979012b0bde9fc6a74795063d650))
+- **wip:** groupes-eleves, etat des lieux et questions ([0ab99ee](https://github.com/Zahara-Nour/ubumaths/commit/0ab99eeb5f210b40fbb0445ac8faa3bfd0a0f393))
+- **wip:** groupes-eleves, etude une ou plusieurs classes ([b0b57c9](https://github.com/Zahara-Nour/ubumaths/commit/b0b57c96d51ccb8e34bd0f031bfedd2e201ccfa2))
+- **wip:** groupes-eleves, phase 0 ([77dd591](https://github.com/Zahara-Nour/ubumaths/commit/77dd5914a0d53620e8c585b4d8040433eca3cc25))
+- **wip:** groupes-eleves, phase 0 validee ([93f5ef5](https://github.com/Zahara-Nour/ubumaths/commit/93f5ef55bb4583a09514603b2b2164fd92935777))
+- **wip:** groupes-eleves, reponses de David Q1 a Q6 ([a6560aa](https://github.com/Zahara-Nour/ubumaths/commit/a6560aab94b7f4bf8eb76505d30e1d5908523bac))
+- **wip:** groupes-eleves, reprendre ici apres [#3858](https://github.com/Zahara-Nour/ubumaths/issues/3858) ([7f525a5](https://github.com/Zahara-Nour/ubumaths/commit/7f525a523d022e6fe46d497f98030d32e2b6cfd0))
+- **wip:** groupes-eleves, une classe par distribution ([ff5612c](https://github.com/Zahara-Nour/ubumaths/commit/ff5612c2596a3b70670aa86a0b68b958baf10eac))
+- **wip:** journal du lot ecarts-mathast-commandes-4 ([373cf43](https://github.com/Zahara-Nour/ubumaths/commit/373cf43b55070a4504ce3ee49ec5931c95588de8))
+- **wip:** mon-travail, fiches remises a plat, flux 1 ([8c40c30](https://github.com/Zahara-Nour/ubumaths/commit/8c40c306fbd61980e8fdb06967290503f28d4d68))
+- **wip:** mon-travail, lien vers la distribution (option A) ([aff1848](https://github.com/Zahara-Nour/ubumaths/commit/aff1848251fe00d14fd324783ab7b834beab599e))
+- **wip:** outils-lots, lot remplir-arcs ouvert pour l'outil 120 ([a187cd9](https://github.com/Zahara-Nour/ubumaths/commit/a187cd9030d25941f27180b586b66e7b16046c06))
+- **wip:** outils-lots, lot remplir-arcs pris ([341f8f6](https://github.com/Zahara-Nour/ubumaths/commit/341f8f6b0736b146629ccf9113511da0f40130cd))
+- **wip:** questions-tcomp, lot 0c joue en prod ([7957465](https://github.com/Zahara-Nour/ubumaths/commit/7957465c69ed56218c8ca162cd18d2f972f740ab))
+- **wip:** questions-tcomp, lot 1 essaye en local ([87c5148](https://github.com/Zahara-Nour/ubumaths/commit/87c514895a974c0fedab448a87cd5559453e3ceb))
+- **wip:** questions-tcomp, lot 1 publie ([0b9485a](https://github.com/Zahara-Nour/ubumaths/commit/0b9485a136d8598fdac99758815d259d70ffedf9))
+- **wip:** questions-tcomp, lot 1 relu, publication a lancer ([cc04f94](https://github.com/Zahara-Nour/ubumaths/commit/cc04f94e5acfe0f217d8e50da778236bda0d25a4))
+- **wip:** questions-tcomp, migration du lot 1 prouvee ([bb7ed81](https://github.com/Zahara-Nour/ubumaths/commit/bb7ed817e05dd995c9a732f39e85eb01b22960ba))
+- **wip:** questions-tcomp, phase 0 du lot 1 suites ([3e05601](https://github.com/Zahara-Nour/ubumaths/commit/3e05601b4b050f0cf20108b9e2c2c4ef970eb518))
+- **wip:** questions-tcomp, phase 0 du lot 2 limites de fonctions ([17f419a](https://github.com/Zahara-Nour/ubumaths/commit/17f419af6c9502172454bcfb9e1265dc486bdab3))
+- **wip:** questions-tcomp, releve du lot 0b et question Q8 ([f91cd46](https://github.com/Zahara-Nour/ubumaths/commit/f91cd4682c5a7a91859ab6cad9d576c1e26b5db1))
+- **wip:** questions-tcomp, releve et verification de l'existant ([bbc62de](https://github.com/Zahara-Nour/ubumaths/commit/bbc62de61b6d68e0886788e618c05e25c2f328c6))
+- **wip:** questions-tcomp, reprendre ici apres [#3855](https://github.com/Zahara-Nour/ubumaths/issues/3855) ([b4f1ad1](https://github.com/Zahara-Nour/ubumaths/commit/b4f1ad1442aded41abe20f73139c77315157970e))
+- **wip:** questions-tcomp, reprendre ici apres [#3856](https://github.com/Zahara-Nour/ubumaths/issues/3856) ([d10f5ed](https://github.com/Zahara-Nour/ubumaths/commit/d10f5ed1123ecce8437e136c59b168bdcf190d7c))
+- **wip:** questions-tcomp, reprendre ici apres [#3857](https://github.com/Zahara-Nour/ubumaths/issues/3857) ([a793f7c](https://github.com/Zahara-Nour/ubumaths/commit/a793f7c850110b15c403d219b9ee6557be7760cd))
+- **wip:** questions-tcomp, reprendre ici apres [#3862](https://github.com/Zahara-Nour/ubumaths/issues/3862) ([e8e914e](https://github.com/Zahara-Nour/ubumaths/commit/e8e914ea84d882c524e5b8931ede6445deeee9be))
+- **wip:** series-1spe-derivation, decoupage propose ([f10110d](https://github.com/Zahara-Nour/ubumaths/commit/f10110d2313c6ed041ee2228bfc68b418de73e7f))
+- **wip:** series-1spe-derivation, un seul chapitre ([07bb0c9](https://github.com/Zahara-Nour/ubumaths/commit/07bb0c9cbda51dc332a85c35b4557865403138ad))
+- **wip:** simulateur-moyennes clos apres [#3853](https://github.com/Zahara-Nour/ubumaths/issues/3853), journal archive ([7256617](https://github.com/Zahara-Nour/ubumaths/commit/7256617a11179c83800e795665b970fedfab7090))
+- **wip:** trier-nuit, reprendre ici apres [#3851](https://github.com/Zahara-Nour/ubumaths/issues/3851) ([b764106](https://github.com/Zahara-Nour/ubumaths/commit/b7641066b0e2898442501a4ad3092b141f890935))
+
 ## [0.144.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.143.0...v0.144.0) (2026-12-10)
 
 ### ✨ Features
