@@ -282,6 +282,12 @@ pour voir une phase devenue nettement plus lente que la normale.
 - **tâche de nuit** : chaque nuit à 2 h, launchd lance `pnpm nuit --lancer` (même installation) :
   preuves des écarts, `test:verifs:tout`, gardes de doc, dans son propre worktree →
   [tache-de-nuit.md](tache-de-nuit.md) ;
+- **alerte en direct, mise en prod** : pendant qu'il attend la CI de la version, `pnpm deploy:prod`
+  signale une fois chaque job encore en cours depuis plus de **3 fois** sa référence (`job:<nom>`),
+  avec son lien (`scripts/durees/jobs-lents.ts`, règle `jobsLents`) ; il n'arrête rien, et GitHub
+  illisible ne fait que taire l'alerte. 3 et non 1,5 : en direct, une seule mesure compte, et 1,5
+  aurait sonné à tort sur la v0.146.0 (Lint 161 s pour 92 s) ; à 3, le Lint de 34 min de la
+  v0.145.0 aurait été signalé après 4 min 36 ;
 - **alerte** : chaque matin à 6 h 40, launchd lance `pnpm durees --releve` depuis le dépôt principal
   (installé par `pnpm surveillance:installer`, journal `~/.local/state/durees/launchd.log`).
   Médiane du jour d'au moins 1,5 fois la référence sur au moins 5 mesures → notification par le
