@@ -1,8 +1,8 @@
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après la mise en prod de la v0.146.0._
+_Mis à jour le 2026-12-11, go de David pour les points 2 et 3._
 
-- **État** : point 1 livré (#3870) et mesuré : v0.146.0 en prod le 2026-12-11, Lint de la version 2 min 41 s (contre > 45 min pour la v0.145.0), CI de version 10 min · **Prochaine action** : aucune, sauf si David retient le point 2 (cache ESLint en lecture seule sur les PR) ou le point 3 (alerte de durée pendant la CI de version) · **En attente de David** : points 2 et 3 · **Pièges en cours** : aucun · **Worktree / branche** : aucun
+- **État** : point 1 livré et mesuré (v0.146.0, Lint de version 2 min 41 s) ; **points 2 et 3 acceptés par David le 2026-12-11** (« Ok pour les améliorations »), rien codé · **Prochaine action** : worktree `fix/lint-cache-alerte` ; point 2 : MESURER d'abord (taille et contenu des caches `eslint-content-*` d'une PR et du lint de nuit, `gh api …/actions/caches`), puis PR en lecture seule (`actions/cache/restore`) si un cache de PR remplace bien celui de la nuit ; point 3 : phase 0 à écrire (quand alerter, par quel canal : `pnpm prevenir` ? message de `deploy:prod` ?) et à faire valider avant de coder · **En attente de David** : phase 0 du point 3 · **Pièges en cours** : aucun · **Worktree / branche** : aucun
 
 ---
 
