@@ -141,3 +141,20 @@ Recommandation entre crochets. Le détail et les exemples sont dans le rapport d
 Réserves retenues (dans la borne) : eeb72d3a (261), 04e65a91 (296), 43f277b2 (203, exemple qui oscille, S1).
 Mergé (#3855), `db:migrate` joué le 2026-12-11, relu en prod : 121 / 179 points couverts, 0 modèle T_COMP non
 publié, trigger `updated_at` à `O`. Écarté : dc5ae580, 303aeac2 (réserves), 928de202 (F6), 85a3aec6 (F7).
+
+## 7. Lot 0b : déplacements de points et retags (2026-12-11)
+
+Worktree `ubumaths-wt-questions-tcomp-lot0b`, branche `feat/questions-tcomp-lot0b`. Relevé MCP (prod, lecture seule) :
+
+- Points 221, 334-338 sur « Limites de fonctions › opérations », **354** sur « Intégrale et aire › aire algébrique » :
+  aucun tag (ni modèle ni exercice), le déplacement ne casse rien. Cibles actives : « limites usuelles »
+  (`d4b6eedb`), « Calcul d'intégrales › positivité et inégalités » (`0cc8d703`).
+- 81ff485d (sous-notion « solution constante », tag TCOMP-208) → 213, sur ce nœud : accepté par la règle.
+- 7a0b795c (notion « Valeur moyenne », TCOMP-269 + TSPE-609) → 355, même notion : accepté.
+- dd0ee69a (« positivité et inégalités », TSPE-489) + TCOMP-354 après le déplacement : accepté.
+- a9c71276 « Test de dépistage » : niveaux **{1_SPE, T_TECHNO}** (pas T_SPE), sous-notion « probabilités totales »,
+  tags 1SPE-340, TTECHNO-056 ; + T_COMP et TCOMP-302 (sur la notion) : accepté.
+- ⚠️ **a6b6db45** porte **TSPE-441** (« Limites en 0 et en +∞ » du ln), posé sur « Logarithmes › courbe ». Le
+  déplacer sur « limites usuelles » casse ce tag (règle du nœud) : la recommandation S4 ne l'avait pas vu.
+  Question Q8 posée à David. (TSPE-441 a un autre modèle, 99326dee.)
+- Question d'accès du lot 0b posée à David avant le SQL.
