@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, lot écrit et essayé en local._
+_Mis à jour le 2026-12-11, brouillons créés en prod, migration de rangement écrite._
 
-- **État** : 41 modèles écrits (`docs/wip/questions/series-1spe-derivation.py` →
-  `scripts/questions/1spe-series-derivation/`), specs vertes, simulation prod verte (41 à créer, aucun titre en
-  double), essai local fait. Page à cocher : https://claude.ai/artifact/SMHB5dKVvbdiVA4JoqrySC
-- **Prochaine action** : après la création des brouillons en prod, commiter les ids, générer la migration de
-  rangement, PR (`security-auditor`), puis relecture dans `/dev/modeles`.
-- **En attente de David** : lancer la création des brouillons en prod (commande dans « Lot : essai »).
-- **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre ; journal tenu sur la branche (`main`
-  verrouillé par un `deploy:prod` le 2026-12-11).
+- **État** : 41 brouillons créés en prod par David (ids commités) ; migration de rangement
+  `20261211134700_questions_1spe_series_derivation_rangement_tags.sql` + fixture, test d'intégration vert.
+- **Prochaine action** : `security-auditor`, PR, merge, `db:migrate` (David), puis relecture dans `/dev/modeles`
+  (`?point=` ou `?titre=`), publication par David, fichier des séries.
+- **En attente de David** : rien pour l'instant.
+- **Pièges en cours** : aucun chapitre de classe lié au modèle de chapitre ; `db:migrate` pousse toutes les
+  migrations en attente : `migration list --linked` d'abord.
 - **Worktree / branche** : `../ubumaths-wt-series-1spe-derivation`, `feat/series-1spe-derivation`.
 
 ## Chapitre (prod, lecture seule, 2026-12-11)
@@ -247,3 +246,10 @@ ou étapes à ranger, jamais de calcul. Aucune exponentielle. Question d'accès 
 - Les alertes « sans point · sans nœud » de la page sont attendues : le rangement vient de la migration.
 - **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-derivation/scripts/questions/1spe-series-derivation --publier`
+
+## Brouillons en prod et rangement (2026-12-11)
+
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 41 créés en brouillon, ids écrits sur la
+  branche ; dépôt principal propre.
+- `migration-rangement.ts` : 41 « rangé » (nœud + tag, un point de 1re spé chacun). Test
+  `migrations-rangement-tags.test.ts` vert (pile de test). Question d'accès : personne ne lit rien de neuf.
