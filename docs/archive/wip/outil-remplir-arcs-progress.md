@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils remplir-arcs (n° 120) — journal
 date: 2026-12-11
-status: phase 0 validée, code en cours
+status: lot fait (#3868, 2026-12-11), journal archivé
 ---
 
 # Lot `remplir-arcs` — remplir une zone bordée d'arcs
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, à l'ouverture du lot._
+_Mis à jour le 2026-12-11, après #3868._
 
-- **État** : outil 120 écrit, revu, vu à l'écran (constructions et bloc figure) ; PR ouverte.
-- **Prochaine action** : `pr:merger` → ligne 120 au § 4 « Livré » d'`outils-manquants.md` → clore le lot (skill § 4).
+- **État** : lot fait ; outil 120 livré (#3868, mergée le 2026-12-11), passé au § 4 d'`outils-manquants.md`.
+- **Prochaine action** : aucune dans ce lot. Hors lot : remplir les 5 pages du lot 4 de `/constructions` (rosace, trilobe, Reuleaux, ogive, entrelacs) avec `zone`, PR de contenu à part.
 - **En attente de David** : rien.
 - **Pièges en cours** : `droite` est un mot réservé du DSL (§ 3).
-- **Worktree / branche** : `../ubumaths-wt-outil-remplir-arcs` · `feat/outil-remplir-arcs`.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## 1. Vérification : l'outil manque (2026-12-11)
 
@@ -99,3 +99,4 @@ construction, canvas client).
   même dans le bloc figure (noir par défaut) : `createZone` ne prend plus la couleur par défaut de
   la figure. **Vu à l'écran** : `/aide-ecriture/blocs/figure`, zone « Essayer », ogive bleue.
 - Tests : 48 serveur + 4 client verts ; `check:incremental` 0 erreur ; `docs:check-a-jour` vert.
+- **#3868 mergée le 2026-12-11** (CI verte, `pr:merger` relancé une fois : base modifiée pendant une mise en prod).

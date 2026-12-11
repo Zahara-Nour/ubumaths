@@ -17,11 +17,12 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 ## 1. À faire
 
+_2026-12-11 : n° 120 passé au § 4 ; aucun outil à faire._
+
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                              | Points                                                                     | Où c'est écrit                                                                                       | État                                                                        |
-| --- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| 120 | Constructions : remplir une zone bordée d'arcs (rosace, triangle de Reuleaux, ogive) ; le moteur ne remplit qu'un polygone | bibliothèque `/constructions`, lot 4 (I1–I4, I7), aucun point du programme | [constructions-bibliotheque-progress.md](../archive/wip/constructions-bibliotheque-progress.md) § 14 | lot `remplir-arcs` (David, 2026-12-11) ; lot 4 en traits seuls en attendant |
+| #   | Outil / geste | Points | Où c'est écrit | État |
+| --- | ------------- | ------ | -------------- | ---- |
 
 ## 2. Transformations géométriques
 
@@ -71,6 +72,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Remplir une zone bordée d'arcs (ancien n° 120 : `zone(coin, [arc], coin, [arc], …)`, entre deux coins tout droit ou le long de l'arc cité, petit arc sur un cercle ; sans bord, sous les traits, bleu 30 % par défaut ; constructions animées et bloc ` ```figure ` (écran et PDF) ; rosace, Reuleaux, ogive du lot 4 de `/constructions` à remplir dans une PR de contenu à part) — #3868, 2026-12-11.
 
 Opération posée, placer les nombres (ancien n° 119 : ` ```operation ` avec `placer: oui`, addition et soustraction à remplir ; nombres collés à gauche, l'élève décale chaque ligne avec ◀ ▶ puis calcule et pose la virgule ; juste si bien placés et résultat juste ; ligne mal placée surlignée ; PDF : calcul en ligne au-dessus d'un quadrillage vide) — #3838, 2026-12-10, lot `operation-placer` ; modèles : 8 « Place les nombres, puis calcule » (CE1 → 6e, addition et soustraction) publiés le 2026-12-10 (#3839, #3841, chantier [`questions-operation-placer`](../archive/wip/questions-operation-placer-progress.md), clos)
 
