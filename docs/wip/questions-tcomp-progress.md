@@ -241,3 +241,5 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 `rangement`). Simulation `create-questions` toute verte (70 specs), `sonde-courbes` 0 problème (escalier de M4).
 Pièges vus : les messages des erreurs prévues sont réécrits avec des espaces (`$q > 1$`), à écrire ainsi dans les
 specs ; la réponse d'un ` ```ranger ` à 5 étapes dans l'ordre est `4 0 1 2 3` (mélange tiré par le générateur).
+Essai en base locale (copie des fichiers, ids locaux hors du dossier du lot) : 9 brouillons créés ; aperçu admin
+vu à l'écran (`pnpm voir --chrome`) pour M4 (escalier, cases u₁ u₂ u₃), M5 (étapes à ranger), M6, M8 : 0 erreur de console.
