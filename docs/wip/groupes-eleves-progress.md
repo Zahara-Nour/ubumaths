@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, PR 1 ouverte._
+_Mis à jour le 2026-12-11, après #3858._
 
-- **État** : PR 1 (une distribution = une classe ou des élèves choisis ; formulaire à deux modes, une distribution par classe cochée) revue (code + sécurité, corrections faites), ouverte, CI en cours.
-- **Prochaine action** : merge de la PR 1 à la CI verte, `db:migrate` (migration additive `20261211111719`, 4 conditions réunies), puis PR 2 : groupes de la classe (tables, RLS, carte « Groupes » de la page Classes) — tests d'intégration RLS d'abord.
+- **État** : PR 1 mergée (#3858) : une distribution = une classe ou des élèves choisis ; formulaire à deux modes (une distribution par classe cochée). Migration `20261211111719` passée en prod (`db:migrate`, index + 2 déclencheurs vérifiés, fonction en INVOKER). **Pas encore déployée** (`deploy:prod` = David).
+- **Prochaine action** : PR 2 — groupes de la classe (tables, RLS, carte « Groupes » de la page Classes, § 6 A) : tests d'intégration RLS d'abord ; nouveau worktree `ubumaths-wt-groupes-eleves-classe`.
 - **En attente de David** : rien.
-- **Pièges en cours** : la pile de test garde une migration modifiée comme jouée → `pnpm db:test:reset` ; le sélecteur d'élèves du formulaire ne propose que les élèves des classes du prof (pas les hors-classe) — limite existante, notée ; déclencheur en SECURITY INVOKER (audit) ; tests adaptés : `worksheet-seconde-classe` et `worksheet-report-bonus` ne prouvent plus le défaut historique de la colonne `class_id` (devenu impossible).
-- **Worktree / branche** : `ubumaths-wt-groupes-eleves` · `feat/groupes-eleves`.
+- **Pièges en cours** : nom de groupe jamais visible d'un élève ; la pile de test garde une migration modifiée comme jouée → `pnpm db:test:reset` ; le sélecteur d'élèves ne propose que les élèves des classes du prof (pas les hors-classe, limite antérieure) ; tout ce que lit l'élève passe par `student_assignment_view(s)` + `guidance_level` lu en direct (PR 3).
+- **Worktree / branche** : aucun (celui de la PR 1 retiré).
 
 ## 1. Origine
 
