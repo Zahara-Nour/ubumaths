@@ -1,6 +1,6 @@
 # 0005 — Publication par élément, accès hérité de la classe
 
-- **Statut** : acceptée (mise en service le 2026-09-14) · ligne « Modèles de chapitre » remplacée par [0029](0029-le-modele-possede-son-contenu-le-chapitre-le-relie.md) · lignes « Publier une fiche », « deux gardes » et exception du cahier de texte (pour ses travaux à faire) remplacées par [0053](0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)
+- **Statut** : acceptée (mise en service le 2026-09-14) · ligne « Modèles de chapitre » remplacée par [0029](0029-le-modele-possede-son-contenu-le-chapitre-le-relie.md) · exception du cahier de texte (pour ses travaux à faire) remplacée par [0053](0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)
 - **Date** : 2026-09-13 · **Décidée par** : David
 
 ## Contexte
@@ -13,7 +13,7 @@
 | Sujet                     | Décision                                                                               |
 | ------------------------- | -------------------------------------------------------------------------------------- |
 | Publication               | **Par élément** (`<contenu>.published_at`), pas par rubrique                           |
-| Publier une fiche         | La **distribue** à la classe, un clic, sans confirmation                               |
+| Publier une fiche         | La **distribue** à la classe (l'ouvre, sans la mettre dans « Mon travail », ADR 0053)  |
 | Dépublier une fiche       | Retire du chapitre, **laisse l'affectation** (l'élève garde son travail)               |
 | Accès élève               | **Hérité de la classe**, résolu à la volée (même seed) — pas matérialisé par élève     |
 | Sortie de classe          | L'élève est **archivé** : relit ce qu'il a reçu, ne reçoit plus rien                   |

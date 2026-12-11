@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après la remise à plat des fiches (aucune PR depuis #3848)._
+_Mis à jour le 2026-12-11, après la réécriture de l'ADR 0053 (aucune PR depuis #3848)._
 
-- **État** : PR 1 (#3847) en prod (0.143.0). Phase 0 de la PR 2 **remplacée** par une remise à plat des fiches avec David (§ 5, « Remise à plat ») : séparer « ouvrir » (distribution) et « mettre dans Mon travail » (travail à faire) ; flux 1 ; lien d'une fiche citée → **distribution** (option A) ; groupes validés.
-- **Prochaine action** : **attendre le chantier `groupes-eleves`** (`docs/archive/wip/groupes-eleves-progress.md`, clos le 2026-12-11), préalable à la PR 2. Puis : réécrire l'ADR 0053 (Q1 « publier = ranger » remplacé, flux 1, lien → distribution), puis phase 0 de la PR 2 refaite sur ces bases, puis les autres types de contenu un par un.
-- **En attente de David** : rien (5 points sur les groupes validés le 2026-12-11).
-- **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; type de fiche ≠ forme (PDF) ; mode corrigé `after_due` déclaré mais non traité ; lien élève `[[assessment:…]]` probablement cassé (non testé).
+- **État** : PR 1 (#3847) en prod (0.143.0). `groupes-eleves` clos (ADR 0054, code à livrer par le prochain `deploy:prod`). **ADR 0053 réécrit** d'après la remise à plat (§ 5) : deux gestes, « ouvrir » et « mettre dans Mon travail » ; publier = ouvrir ; flux 1 ; lien d'une fiche citée → distribution. ADR 0005 (« Publier une fiche la distribue », « deux gardes » de nouveau en vigueur), CONTEXT.md et index des ADR suivis.
+- **Prochaine action** : **David relit l'ADR 0053 réécrit**, puis phase 0 de la PR 2 sur ces bases, en commençant par les 4 points « Reste à trancher » de l'ADR ; puis les autres types de contenu un par un.
+- **En attente de David** : relecture de l'ADR 0053 (je n'ai rien décidé de neuf, sauf la généralisation « publier = ouvrir » aux autres types, posée comme principe à revoir type par type).
+- **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; type de fiche ≠ forme (PDF) ; mode corrigé `after_due` déclaré mais non traité ; lien élève `[[assessment:…]]` probablement cassé (non testé) ; « Mon travail » lit aujourd'hui toutes les distributions : il faudra distinguer celles nées d'une publication.
 - **Worktree / branche** : aucun.
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
@@ -135,3 +135,4 @@ Erreurs :
 - **Demande de David : une seule distribution pour une fiche différenciée** (groupes avec réglages différents). Vérifié : impossible aujourd'hui, une distribution = une version + une déclinaison ; « groupes d'élèves » = autre chantier (D3 de `versions-fiches`, 2026-12-03). Question en cours : lien vers la distribution ou vers la fiche.
 - **Décision de David (2026-12-11) : option A, le lien d'une fiche citée pointe vers la DISTRIBUTION** (pas vers la fiche). Groupes : David veut des **groupes de référence** (non figés) **modulés par distribution** ; plus tard, groupes créés automatiquement d'après les résultats (séries, contrôles). Recommandation de Claude posée, sans réponse.
 - **Groupes validés par David (2026-12-11)** : (1) groupes de référence rattachés à une classe, modifiables, remplis plus tard aussi automatiquement ; (2) une distribution se règle groupe par groupe (déclinaison, guidage), « reste de la classe » = défaut, élève déplaçable dans cette distribution seulement ; (3) la distribution recopie les groupes à sa création ; (4) un élève = un groupe par distribution, arrivant = reste de la classe, nom de groupe jamais visible des élèves ; (5) chantier à part `groupes-eleves`, avant la PR 2.
+- **ADR 0053 réécrit le 2026-12-11** d'après cette remise à plat (titre : « … publier ouvre ») ; ADR 0005, CONTEXT.md et index suivis.

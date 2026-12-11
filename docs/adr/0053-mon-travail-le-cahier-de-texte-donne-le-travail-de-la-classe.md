@@ -1,7 +1,10 @@
-# 0053 — « Mon travail » : le cahier de texte donne le travail de la classe, publier range
+# 0053 — « Mon travail » : le cahier de texte donne le travail de la classe, publier ouvre
 
-- **Statut** : acceptée
-- **Date** : 2026-12-10 · **Décidée par** : David (chantier `mon-travail`, questions Q1 à Q7 du journal)
+- **Statut** : acceptée, **révisée le 2026-12-11** (remise à plat des fiches : Q1 et Q7 remplacées,
+  flux 1, lien vers la distribution)
+- **Date** : 2026-12-10, révision 2026-12-11 · **Décidée par** : David (chantier `mon-travail`,
+  questions Q1 à Q7 et « Remise à plat des fiches » du journal
+  [`docs/wip/mon-travail-progress.md`](../wip/mon-travail-progress.md))
 
 ## Contexte
 
@@ -17,28 +20,64 @@ chercher dans le cahier de texte, où « tout est dispersé ».
   du cahier de texte, et seulement si la séance était publiée. Ils ne créaient aucune affectation et
   n'avaient pas de « fait ».
 - « Publier » ne voulait pas dire la même chose selon le contenu : une fiche publiée dans un chapitre
-  était aussi **distribuée** à la classe (ADR 0005), alors qu'une série, un exercice ou un document
-  était seulement rangé dans le chapitre.
+  était aussi **distribuée** à la classe (ADR 0005) et arrivait dans « Mon travail », alors qu'une
+  série, un exercice ou un document était seulement rangé dans le chapitre.
+
+Première rédaction (2026-12-10) : « publier = ranger » et « la ligne du cahier donne l'accès ». En
+préparant la PR 2, la remise à plat des fiches (2026-12-10/11) a montré qu'une fiche s'ouvre à
+l'élève **par une distribution**, qui porte sa version, sa déclinaison et, depuis l'ADR 0054, ses
+groupes. David a alors séparé deux gestes : **ouvrir** un contenu, et le **mettre dans « Mon
+travail »**.
 
 ## Décision
 
-| Sujet                                    | Décision                                                                                                                                                                                                                                                                                |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publier dans un chapitre (Q1)            | **Ranger**, rien de plus, pour tous les contenus. Faire faire est un second geste.                                                                                                                                                                                                      |
-| Travail donné à toute la classe (Q2)     | **Uniquement par un travail à faire du cahier de texte.** La ligne fait foi : la modifier ou l'effacer change « Mon travail ».                                                                                                                                                          |
-| Travail donné à certains élèves (Q2)     | Par **« Donner »** (affectation), **sans ligne au cahier de texte** : il ne concerne pas toute la classe.                                                                                                                                                                               |
-| Référence de l'élève (Q2)                | **« Mon travail »**, qui réunit les travaux à faire de ses classes et ses affectations.                                                                                                                                                                                                 |
-| Ligne qui cite un contenu suivi (Q2)     | Apparaît dans « Mon travail » avec un « fait » donné par le site (résultats, rendu).                                                                                                                                                                                                    |
-| Ligne en texte libre (Q3)                | Apparaît aussi, rangée comme les autres ; **l'élève coche lui-même « fait »**. Coche non vérifiée : elle sert à s'organiser, pas à noter.                                                                                                                                               |
-| « Donner » à la classe d'avant (Q5)      | Devient **« Ajouter au cahier de texte »** : classe et échéance, la ligne s'écrit seule.                                                                                                                                                                                                |
-| Séance de la ligne du raccourci (Q5 bis) | **La séance du jour**, modifiable ; pas cours ce jour → la dernière séance passée ; séance absente → créée. C'est une ligne ordinaire de la séance : le prof la retrouve en remplissant la séance.                                                                                      |
-| Visibilité (Q5 bis)                      | **Les travaux à faire sont visibles même si leur séance n'est pas publiée**, dans « Mon travail » et dans le cahier de texte. Le contenu de la séance attend toujours la publication. Le masque des sujets d'évaluation cachés (`journal-assessments.ts`) s'applique toujours.          |
-| Accès au contenu cité (Q7)               | **La ligne donne l'accès** : tout élève de la classe (arrivé après compris) ouvre le contenu cité, même non publié ni donné. Ligne effacée → le contenu quitte « Mon travail », l'élève garde son travail et ses résultats. Ni une autre classe ni le lien de consultation n'y gagnent. |
-| Travaux déjà donnés (Q6)                 | Les affectations de classe existantes **restent** jusqu'à leur échéance ; les fiches distribuées d'office par la publication **quittent « Mon travail »** et restent dans leur chapitre. Aucune conversion en lignes du cahier.                                                         |
-| Quoi faire aujourd'hui (Q4)              | **Hors de cette décision** : « Aujourd'hui » (dû au prochain cours, cartes de révision, automatisme, préparer le contrôle) est un chantier suivant, bâti sur ce socle ; « Mon travail » l'accueillera.                                                                                  |
+### Deux gestes séparés
+
+| Geste                           | Ce qu'il fait                                                                             | Par quoi                                                                                         |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Ouvrir**                      | L'élève **peut** ouvrir le contenu. Rien n'arrive dans « Mon travail ».                   | Publier dans un chapitre ; pour une fiche, la distribution que crée la publication (ADR 0005)    |
+| **Mettre dans « Mon travail »** | Le contenu devient **un travail à faire**, avec son échéance, rangé dans « Mon travail ». | Pour la classe : un **travail à faire** du cahier de texte. Pour des élèves choisis : « Donner » |
+
+« Donner » à des élèves choisis fait **les deux** : il ouvre et met dans « Mon travail ».
+
+### Le détail
+
+| Sujet                                    | Décision                                                                                                                                                                                                                                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Publier dans un chapitre (révisé)        | **Ouvrir**, jamais mettre dans « Mon travail ». Une fiche publiée est distribuée à la classe (ADR 0005), mais cette distribution **ne la met pas** dans « Mon travail ». Les autres types de contenu sont revus **un par un** (phase 0 chacun), sur ce principe.                      |
+| Travail donné à toute la classe (Q2)     | **Uniquement par un travail à faire du cahier de texte.** La ligne fait foi : la modifier ou l'effacer change « Mon travail ».                                                                                                                                                        |
+| Travail donné à certains élèves (Q2)     | Par **« Donner »** (affectation), **sans ligne au cahier de texte** : il ne concerne pas toute la classe.                                                                                                                                                                             |
+| Référence de l'élève (Q2)                | **« Mon travail »**, qui réunit les travaux à faire de ses classes et ce qu'on lui a donné.                                                                                                                                                                                           |
+| Ligne qui cite un contenu (Q2)           | Met le contenu dans « Mon travail » avec l'échéance de la ligne, et un « fait » donné par le site (résultats, rendu) ; le « fait » de chaque type se tranche avec ce type.                                                                                                            |
+| La citation n'ouvre pas (flux 1, révisé) | **Citer ne crée jamais de distribution ni d'accès.** L'éditeur du cahier signale les élèves de la classe qui n'ont pas accès au contenu cité et propose **« l'ouvrir à la classe »**, en un clic. Même chose pour le raccourci « Ajouter au cahier de texte ».                        |
+| Lien d'une fiche citée (révisé)          | Il mène à la **distribution** de la fiche pour la classe, pas à la fiche : chaque élève y trouve sa version, sa déclinaison et son guidage, réglés par groupe (ADR 0054).                                                                                                             |
+| Échéance d'une fiche                     | Elle **range** « Mon travail ». Elle ne ferme pas l'accès et n'ouvre pas le corrigé.                                                                                                                                                                                                  |
+| Ligne en texte libre (Q3)                | Apparaît aussi, rangée comme les autres ; **l'élève coche lui-même « fait »**. Coche non vérifiée : elle sert à s'organiser, pas à noter. Non cochée : « en retard » 7 jours (30 pour les affectations) ; sans échéance, elle part 14 jours après sa séance.                          |
+| Coches vues par le prof                  | Le **nombre** d'élèves qui ont coché une ligne (« 18 / 27 »), **pas les noms**, pour commencer.                                                                                                                                                                                       |
+| « Donner » à la classe d'avant (Q5)      | Devient **« Ajouter au cahier de texte »** : classe et échéance, la ligne s'écrit seule.                                                                                                                                                                                              |
+| Séance de la ligne du raccourci (Q5 bis) | **La séance du jour**, modifiable ; pas cours ce jour → la dernière séance passée ; séance absente → créée. C'est une ligne ordinaire de la séance : le prof la retrouve en remplissant la séance.                                                                                    |
+| Visibilité (Q5 bis)                      | **Les travaux à faire sont visibles même si leur séance n'est pas publiée**, dans « Mon travail » et dans le cahier de texte, à partir de la date de la séance. Le contenu de la séance attend toujours la publication. Le masque des sujets d'évaluation cachés s'applique toujours. |
+| Travaux déjà donnés (Q6)                 | Les affectations de classe existantes **restent** jusqu'à leur échéance ; les fiches distribuées d'office par la publication **quittent « Mon travail »** et restent ouvertes dans leur chapitre. Aucune conversion en lignes du cahier.                                              |
+| Quoi faire aujourd'hui (Q4)              | **Hors de cette décision** : « Aujourd'hui » (dû au prochain cours, cartes de révision, automatisme, préparer le contrôle) est un chantier suivant, bâti sur ce socle ; « Mon travail » l'accueillera.                                                                                |
+
+### Reste à trancher (phase 0 de la PR 2)
+
+- « L'ouvrir à la classe » depuis l'éditeur du cahier : publier la fiche dans un chapitre, ou la
+  distribuer à la classe hors chapitre ?
+- Plusieurs distributions de la même fiche pour une classe : laquelle la ligne cite-t-elle ?
+- Le « fait » d'une fiche citée, et d'une ligne mixte (texte et contenu cité).
+- Ce que voit l'élève quand une ligne cite un contenu qui ne lui est pas (encore) ouvert.
 
 ## Écarté
 
+- **Publier = ranger, rien de plus** (Q1 A, choisie le 2026-12-10, remplacée le 2026-12-11) : une
+  fiche ne s'ouvre que par une distribution ; David veut que la publication l'ouvre, sans la mettre
+  dans « Mon travail ».
+- **La ligne donne l'accès au contenu cité** (Q7 A, choisie le 2026-12-10, remplacée par le flux 1
+  le 2026-12-11) : la fiche s'ouvre par une distribution, qui porte version, déclinaison et groupes ;
+  une distribution créée en silence par une citation ne serait réglée par personne.
+- **Le lien d'une fiche citée mène à la fiche** (option B du 2026-12-11) : il ne dirait pas quelle
+  version, quelle déclinaison, quel groupe.
 - **Publier = donner, pour tous les contenus** (Q1 B) ; **cas par cas, comme avant** (Q1 C).
 - **Deux chemins sans lien** pour la classe, « Donner » et cahier de texte (Q2 B) : le cahier ne
   serait plus complet.
@@ -51,20 +90,22 @@ chercher dans le cahier de texte, où « tout est dispersé ».
 - **Le raccourci publie la séance** (Q5 bis A) : il dévoile une séance pas prête ; **rien n'est
   visible avant la publication** (Q5 bis B) : un oubli fait découvrir un contrôle trop tard.
 - **Conversion des affectations de classe existantes en lignes du cahier** (Q6 B).
-- **La ligne ne donne pas l'accès, il faut aussi publier** (Q7 B) : deux gestes, et un lien qui ne
-  s'ouvre pas.
 
 ## Conséquences
 
-- **Remplace dans l'[ADR 0005](0005-publication-par-element-acces-herite-de-la-classe.md)** :
-  « Publier une fiche la distribue », « une fiche publiée cumule deux gardes », et, pour les seuls
-  travaux à faire, l'« exception voulue, le cahier de texte » (publication de la séance). Le reste de
-  l'ADR 0005 tient, dont l'accès hérité de la classe et résolu à la volée.
-- Un exercice Blocs publié dans un chapitre y est seulement rangé (débloque `blockly-suites` (c)).
-- Nouvelle donnée d'élève : la coche « fait » d'une ligne en texte libre. Restent à trancher avant
-  le code : si le prof voit qui a coché, et combien de temps une ligne non cochée reste « en retard »
-  (30 jours pour les affectations).
-- Nouvel accès en lecture : les élèves d'une classe lisent un contenu cité dans un travail à faire de
-  la classe. Policies et tests d'intégration à écrire (RLS), revue `security-auditor`.
-- « Mon travail » lit désormais aussi les travaux à faire du cahier de texte, avec leur échéance
+- **[ADR 0005](0005-publication-par-element-acces-herite-de-la-classe.md)** : « Publier une fiche la
+  distribue » et « deux gardes » **tiennent** (la première rédaction de cet ADR les remplaçait) ; la
+  distribution née de la publication ouvre la fiche sans la mettre dans « Mon travail ». Reste
+  remplacée, pour les seuls travaux à faire, l'« exception voulue, le cahier de texte » (publication
+  de la séance). Le reste de l'ADR 0005 tient, dont l'accès hérité de la classe et résolu à la volée.
+- « Mon travail » ne lit plus toutes les distributions : celles à des élèves choisis et les anciennes
+  affectations de classe (Q6) y restent, celles nées d'une publication n'y sont plus. La distinction
+  est à porter en base (PR 2).
+- Un exercice Blocs publié dans un chapitre y est ouvert, pas mis dans « Mon travail » (débloque
+  `blockly-suites` (c), à revoir avec ces deux gestes).
+- Nouvelle donnée d'élève : la coche « fait » d'une ligne (PR 1, #3847, migration
+  `20261210150845_mon_travail_coches_cahier.sql`).
+- Aucun accès nouveau par la citation : les policies d'ouverture des contenus ne changent pas pour
+  le cahier de texte.
+- « Mon travail » lit aussi les travaux à faire du cahier de texte, avec leur échéance
   (`resolveHomeworkItems`).
