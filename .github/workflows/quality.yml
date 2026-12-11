@@ -242,7 +242,7 @@ jobs:
         if: needs.version.outputs.contenu != 'true'
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-          CI_LINT_BASE: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): ') && 'origin/production' || '' }}
+          CI_LINT_BASE: "${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): ') && 'origin/production' || '' }}"
         run: |
           bash scripts/ci-lint-fichiers.sh > "$RUNNER_TEMP/eslint-fichiers.txt"
           if [ ! -s "$RUNNER_TEMP/eslint-fichiers.txt" ]; then
