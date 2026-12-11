@@ -6,19 +6,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3856._
+_Mis à jour le 2026-12-11, lot 0c en PR._
 
-- **État** : lots 0a (#3855) et 0b (#3856) mergés et joués en prod : **122 points sur 179** couverts (relu en
-  prod : 7 points déplacés, 4 modèles retagués). 208 et 269 ont perdu leur seul modèle (S5, I3) : modèles neufs.
-- **Prochaine action** : lot 0c, contenu corrigé en place par migration générée (§ 7 de la démarche :
-  `migration-contenu.ts`) : S1, S2, S3, S6, F2, P1, écarts d'affichage du § 2, scission de 50feeefd (F1). Puis
-  les modèles neufs (§ 5 ; 208, 269, 338 compris).
+- **État** : lots 0a (#3855) et 0b (#3856) en prod, **122 / 179 points**. Lot 0c (contenu corrigé en place, 7
+  modèles, § 8) : migration générée `20261211110424_questions_tcomp_0c_contenu_contenu.sql`, test vert, PR ouverte.
+- **Prochaine action** : merge du lot 0c, puis `db:migrate` (seule migration en attente : `migration list --linked`).
+  Ensuite les modèles neufs (§ 5), un thème par lot, avec en plus : 208, 269, 338 ; 218 en Python (S6) ; σ de Bernoulli
+  pour 359 (P1, retirer 359 de 1043c29e par migration à la main) ; scission de 50feeefd en trois modèles 228 / 342 /
+  343 (F1, lot « ln et dérivées »).
 - **En attente de David** : rien.
-- **Pièges en cours** : une variation ne se retire pas d'un modèle publié : on la corrige en place. Un modèle qui
-  change de nœud perd les tags d'autres programmes posés ailleurs : relever TOUS ses tags (Q8). Une migration
-  qui déplace des points casse les anciens tests de migration : `later-migrations.ts` (LATER) + fixture
-  `seed-*-points.json` dans la même PR (vécu sur #3856, CI rouge au premier passage).
-- **Worktree / branche** : aucun (celui du lot 0b retiré par `pr:merger`).
+- **Pièges en cours** : corriger en place un modèle partagé change aussi la Tle spé / 1re spé : vérifier ses niveaux
+  (§ 8). Une variation ne se retire pas d'un publié. Un modèle qui change de nœud perd ses tags d'autres programmes
+  (Q8). Déplacer des points casse les anciens tests de migration (`later-migrations.ts` + fixture `seed-*-points.json`).
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-0c`, `feat/questions-tcomp-lot0c`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -186,4 +186,16 @@ Corrigés, specs vertes, rendu relu au tirage (`question:specs --apercu 80`) :
 - **Affichage** : 04ec9518 v4 `−x + 3` ; 560effd0 v1 `1 − e^{?}` et v0 (corrigé) `e^{2x+x}` ; b52c53d8 v2 `\ln` ;
   d3301f2d v5 `ln(4x + 0)` (b, d ≠ 0) et `1x = −9` du corrigé.
 
-Questions à David (portée hors T_COMP, non vue au § 4) : voir le message du 2026-12-11 (S1, S6, P1, F1).
+**Décisions (David, 2026-12-11, « je te suis »)** : ces modèles servent aussi la Tle spé ou la 1re spé, où le
+contenu visé est au programme ; on n'y touche pas.
+
+- **S1** : 849aabbc (1_SPE seul, jamais rattaché ; 203 déjà couvert) reste tel quel.
+- **S6** : 96b59ee9 et b7fd4743 (T_SPE seul, factorielles au programme) restent tels quels ; modèle Python neuf pour
+  218 dans le lot « suites et limites ».
+- **P1** : 1043c29e (« variance », titre non modifiable par migration) reste tel quel ; modèle neuf « Loi de
+  Bernoulli : écart type » pour 359, et 359 retiré de 1043c29e (migration à la main) quand il sera publié.
+- **F1** : 50feeefd reste tel quel ; trois modèles neufs (228, 342, 343) dans le lot « ln et dérivées ».
+
+Migration générée `20261211110424_questions_tcomp_0c_contenu_contenu.sql` (7 modèles, 11 variations corrigées, aucun
+refus) et sa fixture ; `migrations-contenu-publie` vert (695). Question d'accès : aucune (modèles déjà publiés, mêmes
+niveaux et tags).
