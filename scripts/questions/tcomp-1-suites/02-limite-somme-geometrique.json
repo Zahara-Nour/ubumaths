@@ -1,0 +1,303 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-207"
+	},
+	"title": "Cours : limite de 1 + q + … + qⁿ, raison entre 0 et 1",
+	"description": "Limite de la somme des termes d'une suite géométrique de raison 0 ⩽ q < 1 : raison fraction, décimale, premier terme différent de 1 ; formule du cours en choix",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $S_n=1+\\dfrac{ {{p}} }{ {{r}} }+\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^{2}+\\cdots+\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^{n}$.\n\nDétermine la limite de la suite $(S_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..5"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/(r-p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/(r+p)}}",
+							"message": "La limite de $1+q+\\cdots+q^n$ est $\\dfrac{1}{1-q}$, avec un signe moins au dénominateur.",
+							"label": "Formule 1/(1 + q)"
+						},
+						{
+							"answer": "{{eval:(r-p)/r}}",
+							"message": "Tu as calculé $1 - q$ : la limite est son inverse, $\\dfrac{1}{1-q}$.",
+							"label": "Formule 1 − q"
+						},
+						{
+							"answer": "{{eval:p/(r-p)}}",
+							"message": "La somme commence par $1 = q^0$ : sa limite est $\\dfrac{1}{1-q}$, pas $\\dfrac{q}{1-q}$.",
+							"label": "Formule q/(1 − q)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n$ est la somme des termes de la suite géométrique de raison $q=\\dfrac{ {{p}} }{ {{r}} }$, et $0\\leqslant q<1$.",
+					"Pour $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}\\left(1+q+q^2+\\cdots+q^n\\right)=\\dfrac{1}{1-q}$.",
+					"$1-q=\\dfrac{ {{eval:r-p}} }{ {{r}} }$, donc $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\textcolor{{{color:primary.0}}}{{{eval:r/(r-p)}}}$."
+				]
+			},
+			"hint": "Repère la raison $q$, puis utilise la limite du cours.",
+			"conditions": ["p < r", "p*2 != r"]
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $S_n=1+{{eval:k/10;d}}+{{eval:k/10;d}}^{2}+\\cdots+{{eval:k/10;d}}^{n}$.\n\nDétermine la limite de la suite $(S_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|4|5|6|8"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10/(10-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10/(10+k)}}",
+							"message": "La limite de $1+q+\\cdots+q^n$ est $\\dfrac{1}{1-q}$, avec un signe moins au dénominateur.",
+							"label": "Formule 1/(1 + q)"
+						},
+						{
+							"answer": "{{eval:(10-k)/10;d}}",
+							"message": "Tu as calculé $1 - q$ : la limite est son inverse, $\\dfrac{1}{1-q}$.",
+							"label": "Formule 1 − q"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Les termes ajoutés deviennent très petits : pour $0\\leqslant q<1$, la somme a une limite finie.",
+							"label": "Limite +∞"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n$ est la somme des termes de la suite géométrique de raison $q={{eval:k/10;d}}$, et $0\\leqslant q<1$.",
+					"Pour $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}\\left(1+q+q^2+\\cdots+q^n\\right)=\\dfrac{1}{1-q}$.",
+					"$1-q={{eval:(10-k)/10;d}}$, donc $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac{1}{ {{eval:(10-k)/10;d}} }=\\textcolor{{{color:primary.0}}}{{{eval:10/(10-k)}}}$."
+				]
+			},
+			"hint": "Repère la raison $q$, puis utilise la limite du cours."
+		},
+		{
+			"statement": "Soit $q$ un réel tel que $0\\leqslant q<1$. Quelle est la limite de la suite $(S_n)$ définie par $S_n=1+q+q^2+\\cdots+q^n$ ?\n\n```choix\n- $\\dfrac{1}{1-q}$\n- $\\dfrac{1}{1+q}$\n- $\\dfrac{q}{1-q}$\n- $+\\infty$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n=\\dfrac{1-q^{n+1}}{1-q}$ et, comme $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}q^{n+1}=0$.",
+					"Donc $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{1-q}}$."
+				]
+			},
+			"hint": "Essaie avec $q=0$ : que vaut $S_n$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est géométrique de premier terme $u_0={{a}}$ et de raison ${{eval:k/10;d}}$. Pour tout entier naturel $n$, on pose $S_n=u_0+u_1+\\cdots+u_n$.\n\nDétermine la limite de la suite $(S_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2|5|6|8"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*a/(10-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10/(10-k)}}",
+							"message": "Chaque terme est $u_0$ fois une puissance de $q$ : multiplie aussi la limite par $u_0$.",
+							"label": "Premier terme oublié"
+						},
+						{
+							"answer": "{{eval:10*a/(10+k)}}",
+							"message": "La limite de $1+q+\\cdots+q^n$ est $\\dfrac{1}{1-q}$, avec un signe moins au dénominateur.",
+							"label": "Formule 1/(1 + q)"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Les termes ajoutés deviennent très petits : pour $0\\leqslant q<1$, la somme a une limite finie.",
+							"label": "Limite +∞"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n={{a}}\\left(1+q+\\cdots+q^n\\right)$ avec $q={{eval:k/10;d}}$, et $0\\leqslant q<1$.",
+					"Pour $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}\\left(1+q+q^2+\\cdots+q^n\\right)=\\dfrac{1}{1-q}$.",
+					"Donc $\\displaystyle\\lim_{n\\to+\\infty}S_n={{a}}\\times\\dfrac{1}{ {{eval:(10-k)/10;d}} }=\\textcolor{{{color:primary.0}}}{{{eval:10*a/(10-k)}}}$."
+				]
+			},
+			"hint": "Mets $u_0$ en facteur dans $S_n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "q = 3/4 : 4",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"p": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/(1 + q) = 4/7",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite de $1+q+\\cdots+q^n$ est $\\dfrac{1}{1-q}$, avec un signe moins au dénominateur."
+			}
+		},
+		{
+			"description": "Erreur : 1 − q = 1/4",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $1 - q$ : la limite est son inverse, $\\dfrac{1}{1-q}$."
+			}
+		},
+		{
+			"description": "Erreur : q/(1 − q) = 3",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"p": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme commence par $1 = q^0$ : sa limite est $\\dfrac{1}{1-q}$, pas $\\dfrac{q}{1-q}$."
+			}
+		},
+		{
+			"description": "q = 0,8 : 5",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "q = 0,2 : 1,25",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1,25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "q = 0,2 : 5/4",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{5}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ajoutés deviennent très petits : pour $0\\leqslant q<1$, la somme a une limite finie."
+			}
+		},
+		{
+			"description": "Choix : 1/(1 − q)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : +∞",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u₀ = 3, q = 0,5 : 6",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"k": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier terme oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque terme est $u_0$ fois une puissance de $q$ : multiplie aussi la limite par $u_0$."
+			}
+		}
+	]
+}

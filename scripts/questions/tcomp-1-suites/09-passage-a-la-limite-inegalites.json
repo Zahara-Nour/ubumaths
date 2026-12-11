@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TCOMP-332"
+	},
+	"title": "Passage à la limite dans une inégalité",
+	"description": "Inégalité large, stricte (qui devient large), encadrement, contexte : que dire de la limite ℓ ? (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, $u_n\\leqslant{{m}}$.\n\nQue peut-on affirmer ?\n\n```choix\n- $\\ell\\leqslant{{m}}$\n- $\\ell={{m}}$\n- $\\ell\\geqslant{{m}}$\n- $\\ell<{{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une inégalité large vérifiée par tous les termes passe à la limite.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\ell\\leqslant{{m}}}$. On ne peut pas dire mieux : la suite constante égale à ${{m}}$ vérifie $u_n\\leqslant{{m}}$ et sa limite est ${{m}}$ ; la suite constante égale à $0$ la vérifie aussi, et sa limite est $0$."
+				]
+			},
+			"hint": "Les termes ne dépassent jamais ${{m}}$ : leur limite peut-elle dépasser ${{m}}$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, $u_n<{{m}}$.\n\nQue peut-on affirmer ?\n\n```choix\n- $\\ell\\leqslant{{m}}$\n- $\\ell<{{m}}$\n- $\\ell={{m}}$\n- On ne peut rien dire sur $\\ell$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par passage à la limite, l'inégalité **devient large** : $\\ell\\leqslant{{m}}$.",
+					"On ne peut pas garder « $<$ » : $u_n={{m}}-\\dfrac{1}{n+1}$ vérifie $u_n<{{m}}$ pour tout $n$, et pourtant $\\displaystyle\\lim_{n\\to+\\infty}u_n={{m}}$.",
+					"La bonne réponse : $\\textcolor{{{color:primary.0}}}{\\ell\\leqslant{{m}}}$."
+				]
+			},
+			"hint": "Pense à $u_n={{m}}-\\dfrac{1}{n+1}$ : tous ses termes sont plus petits que ${{m}}$. Vers quoi tend-elle ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, ${{a}}\\leqslant u_n\\leqslant{{b}}$.\n\nQue peut-on affirmer ?\n\n```choix\n- ${{a}}\\leqslant\\ell\\leqslant{{b}}$\n- ${{a}}<\\ell<{{b}}$\n- $\\ell={{eval:(a+b)/2;d}}$\n- $\\ell={{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "7..12"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux inégalités larges passent à la limite : $\\ell\\geqslant{{a}}$ et $\\ell\\leqslant{{b}}$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{{{a}}\\leqslant\\ell\\leqslant{{b}}}$ ; l'encadrement ne dit pas quelle est la valeur exacte de $\\ell$."
+				]
+			},
+			"hint": "Passe à la limite dans chacune des deux inégalités."
+		},
+		{
+			"statement": "On relève chaque heure la température d'une pièce chauffée. On note $T_n$ la température, en degrés Celsius, au bout de $n$ heures. Elle reste toujours supérieure à ${{m}}~\\unit{°C}$, et la suite $(T_n)$ converge vers un réel $\\ell$.\n\nQue peut-on affirmer ?\n\n```choix\n- $\\ell\\geqslant{{m}}$\n- $\\ell>{{m}}$\n- $\\ell={{m}}$\n- $\\ell\\leqslant{{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "16..20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout $n$, $T_n>{{m}}$ ; par passage à la limite, l'inégalité devient large.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\ell\\geqslant{{m}}}$ : la température finale peut être égale à ${{m}}~\\unit{°C}$."
+				]
+			},
+			"hint": "Une inégalité stricte vérifiée par tous les termes reste-t-elle stricte à la limite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Majorant : ℓ ⩽ m",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ℓ = m",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Strict : ℓ ⩽ m",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ℓ < m",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Encadrement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : strict",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Contexte : ℓ ⩾ m",
+			"variationIndex": 3,
+			"variables": {
+				"m": "18"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ℓ > m",
+			"variationIndex": 3,
+			"variables": {
+				"m": "18"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

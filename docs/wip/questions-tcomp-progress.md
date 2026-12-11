@@ -234,3 +234,10 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 - L2 Point 217 : deux modèles (lire, puis écrire), comme la Tle spé. [oui]
 - L3 Point 218, π : somme de Leibniz (déterministe, se vérifie) plutôt que Monte-Carlo (hasard). [Leibniz]
 - L4 M3 : variation a > 1 (la suite part vers +∞ ou −∞), dans la borne a ⩾ 0. [oui]
+
+**Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations.
+
+Écrit : `docs/wip/questions/lot-tcomp-1-suites.py` → `scripts/questions/tcomp-1-suites/` (9 fichiers, champ
+`rangement`). Simulation `create-questions` toute verte (70 specs), `sonde-courbes` 0 problème (escalier de M4).
+Pièges vus : les messages des erreurs prévues sont réécrits avec des espaces (`$q > 1$`), à écrire ainsi dans les
+specs ; la réponse d'un ` ```ranger ` à 5 étapes dans l'ordre est `4 0 1 2 3` (mélange tiré par le générateur).
