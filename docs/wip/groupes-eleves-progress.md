@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-11, après l'état des lieux (§ 3)._
 
 - **État** : état des lieux fait (§ 3). Rien de codé.
 - **Prochaine action** : réponses de David aux questions restantes (§ 4), puis ADR, puis phase 0 (comportements, question d'accès).
-- **En attente de David** : Q1, Q2, Q4, Q5, Q6 (§ 4) ; Q3 tombée (voie B, § 5).
+- **En attente de David** : Q7 (§ 5, distribution à des élèves choisis). Q1 à Q6 tranchées.
 - **Pièges en cours** : nom de groupe jamais visible d'un élève (mineurs) ; tout ce que voit l'élève passe par `student_assignment_view` (une seule déclinaison par distribution aujourd'hui) ; ne pas décider seul.
 - **Worktree / branche** : aucun.
 
@@ -67,3 +67,7 @@ Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une dis
 **Recommandation de Claude** : voie B avec la parade (formulaire à plusieurs classes → une distribution par classe). Décision à David.
 
 **Décision de David (2026-12-11) : voie B**, avec le formulaire qui crée **une distribution par classe cochée** (mêmes réglages au départ, puis chacune vit sa vie). Q3 tombe.
+
+**Décisions de David (2026-12-11)** : **oui** à Q1 (réglage par groupe pour les fiches seulement), Q2 (un élève = un groupe de référence au plus dans sa classe), Q4 (changement de groupe en cours = la fiche change, avec confirmation), Q5 (un tableau « Progression », cases grisées, filtre par groupe), Q6 (impression et corrigé : un groupe ou tous). **Une distribution vise UNE classe, jamais « une classe + des élèves nommés »** (David : des élèves de la classe y sont déjà ; d'autres élèves n'ont rien à y faire).
+
+- **Q7 (posée)** : la distribution à des **élèves choisis**, sans classe (« Donner », CONTEXT.md ; ex. un élève hors classe, ou deux élèves de la 4eA seulement), reste-t-elle, à part ? Proposition : oui, une distribution = une classe **ou** des élèves choisis, jamais les deux ; sans groupes (un seul réglage).
