@@ -1,6 +1,6 @@
 <!--
 	Simulateur de moyennes (`/moyennes`, phase 0 validée le 2026-12-11, journal
-	`docs/wip/simulateur-moyennes-progress.md`) : les notes, trois façons de calculer côte à
+	`docs/archive/wip/simulateur-moyennes-progress.md`) : les notes, trois façons de calculer côte à
 	côte, l'effet d'une nouvelle note, la note qu'il faut pour viser une moyenne ou gagner des
 	points, et des scénarios. Les notes restent sur l'appareil (localStorage) : rien ne part au
 	serveur.
