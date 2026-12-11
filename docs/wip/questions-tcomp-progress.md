@@ -6,18 +6,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3857._
+_Mis à jour le 2026-12-11, après #3862._
 
-- **État** : lots 0a (#3855) et 0b (#3856) en prod, **122 / 179 points**. Lot 0c (contenu corrigé en place, 7
-  modèles, § 8) : `20261211110424_questions_tcomp_0c_contenu_contenu.sql` mergé (#3857), `db:migrate` joué et relu en prod le 2026-12-11.
-- **Prochaine action** : les modèles neufs (§ 5), un thème par lot, avec en plus : 208, 269, 338 ; 218 en Python (S6) ; σ de Bernoulli
-  pour 359 (P1, retirer 359 de 1043c29e par migration à la main) ; scission de 50feeefd en trois modèles 228 / 342 /
-  343 (F1, lot « ln et dérivées »).
-- **En attente de David** : rien.
-- **Pièges en cours** : corriger en place un modèle partagé change aussi la Tle spé / 1re spé : vérifier ses niveaux
-  (§ 8). Une variation ne se retire pas d'un publié. Un modèle qui change de nœud perd ses tags d'autres programmes
-  (Q8). Déplacer des points casse les anciens tests de migration (`later-migrations.ts` + fixture `seed-*-points.json`).
-- **Worktree / branche** : aucun (celui du lot 0c retiré par `pr:merger`).
+- **État** : lots 0a, 0b, 0c en prod (122 / 179 points). Lot 1 « suites » (§ 9) : 9 modèles neufs (206, 207, 208, 211,
+  215, 217 × 2, 218, 332) créés en **brouillon** en prod, rangés et tagués (#3859, #3862, `db:migrate` joué).
+- **Prochaine action** : compter les verdicts de David dans `question_template_reviews` (9 modèles du § 9), corriger
+  les « À revoir », puis `publier-lot.ts --dir scripts/questions/tcomp-1-suites` en simulation, publication par David.
+  Ensuite lot 2 « limites de fonctions » (221, 334-338, 378), puis les autres thèmes du § 5.
+- **En attente de David** : relecture du lot 1 dans
+  `/dev/modeles?noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542&statut=draft`.
+- **Pièges en cours** : messages d'erreurs prévues réécrits avec espaces (`$q > 1$`) ; réponse d'un ` ```ranger ` =
+  ordre affiché (5 étapes : `4 0 1 2 3`) ; `-t` de vitest sur ce test = nom du fichier de migration. Toujours :
+  modèle partagé corrigé en place = Tle spé / 1re spé touchées ; points déplacés = anciens tests de migration.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -249,3 +250,7 @@ ba3ddc52 (M3), 37192c60 (M4), bb6dedba (M5), bd1cb5fb (M6), 3fc4d098 (M7), 4c1a5
 base (draft, T_COMP, sans nœud). Migration générée `20261211122917_questions_tcomp_1_suites_rangement_tags.sql` et sa
 fixture : aucun refus ; `migrations-rangement-tags` vert (414), **rouge sans la migration** (4 tests du lot) ;
 `security-auditor` : aucun finding bloquant. Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
+
+Mergé (#3862), `db:migrate` joué le 2026-12-11 (seule migration en attente), relu en prod : les 9 brouillons sur leur
+nœud, chacun avec son point. Relecture : `/dev/modeles?noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542&statut=draft`
+(branche « Suites » de Tle compl., brouillons : exactement les 9 du lot).
