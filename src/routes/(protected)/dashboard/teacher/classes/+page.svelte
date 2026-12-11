@@ -62,7 +62,7 @@
 	import QrCodeButton from '#lib/components/qr/QrCodeButton.svelte';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import { classSignupPath } from '#lib/utils/class-signup-link.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { submitAction, refreshPageData } from '#lib/utils/form-action.ts';
 	import { teacherCache } from '#lib/stores/teacherDashboardCache.svelte.ts';
 	import {

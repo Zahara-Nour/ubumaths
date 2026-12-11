@@ -18,7 +18,7 @@
 	 */
 
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Tabs from '#lib/components/ui/tabs/index.ts';

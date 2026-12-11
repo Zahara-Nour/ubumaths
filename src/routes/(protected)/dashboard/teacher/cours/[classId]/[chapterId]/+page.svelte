@@ -26,7 +26,7 @@
 	 * copie ce contenu dans le chapitre, après confirmation.
 	 */
 
-	import { applyAction, enhance } from '$app/forms';
+	import { applyAction, enhance } from '#lib/utils/enhance.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import { navigating } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';

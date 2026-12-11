@@ -16,7 +16,7 @@
 		type SchoolPeriod
 	} from '#lib/utils/timetable.ts';
 	import { Plus, Pencil, Trash2, MoveUp, MoveDown, Calendar, Copy, Check } from '@lucide/svelte';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import TypedConfirmDialog from '#lib/components/admin/TypedConfirmDialog.svelte';
 
