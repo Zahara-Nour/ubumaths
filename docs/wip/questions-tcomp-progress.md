@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot 6 écrit (PR des fichiers)._
+_Mis à jour le 2026-12-12, après #3891 (fichiers du lot 6)._
 
-- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 « Bernoulli et géométrique » (§ 14, 7 modèles) validé et
-  écrit ; PR des fichiers ouverte.
-- **Prochaine action** : merge de la PR des fichiers, puis David crée les brouillons en prod (`create-questions
---publier`, `--dir` absolu du worktree de la suite), puis migration de rangement, relecture, publication.
-- **En attente de David** : rien avant le merge.
+- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 « Bernoulli et géométrique » (§ 14, 7 modèles) : fichiers
+  mergés (#3891).
+- **Prochaine action** : après les brouillons en prod, relire les 7 `id` en base, générer la migration de rangement
+  (`migration-rangement.ts`), PR, `db:migrate`, relecture dans `/dev/modeles`, publication.
+- **En attente de David** : `create-questions --publier` avec `--dir
+/Users/david/Coding/js/ubumaths-wt-questions-tcomp/scripts/questions/tcomp-6-bernoulli-geometrique`.
 - **Pièges en cours** : décimal d'une variable affiché `0.2` dans un message → pas de valeur décimale dans les
   messages ; bonne réponse d'un choix reconnaissable à sa forme → choix parallèles ; reste ensuite : démonstrations,
   densité, statistique.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp` · `feat/questions-tcomp-lot-6`.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp` · `feat/questions-tcomp-lot-6-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -591,3 +592,5 @@ exposant `2^{ {{n}} }` est réécrit `2^6`, `$np$` → `$n p$`, `\dfrac{ {{n}} }
 de G5 (lecture de p, deux diagrammes), case d'expression de G4, choix de G3 et G7, 0 erreur de console. Corrigé
 après l'écran : la bonne réponse de G3 et de G7 se repérait à sa forme (chemin écrit, chiffres) → choix parallèles,
 méthode sûre de G7 tirée au sort ; axe du diagramme de Y nommé « P(Y = k) ».
+
+PR des fichiers mergée (#3891).
