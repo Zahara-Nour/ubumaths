@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3914._
+_Mis à jour le 2026-12-12, après #3914 et `db:migrate`._
 
-- **État** : 14 modèles `3` en prod ; migration de répartition mergée (#3914), pas encore jouée en prod ·
-  **Prochaine action** : après le `db:migrate` de David, vérifier en prod 66 points reliés, 0 sans modèle ; puis
-  `/series-chapitre 3` (ch. 1) · **En attente de David** : `db:migrate` (3 autres migrations en attente :
-  Seconde, T_COMP, second degré 1re spé) · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 14 modèles `3` en prod, 66 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine action** :
+  `/series-chapitre 3` (ch. 1, fractions) · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -111,7 +110,8 @@ Question d'accès tranchée par David : personne ne gagne ni ne perd de lecture.
 `20261212202849_chapter_template_points_3e.sql` : simulée en prod (lecture seule, 66 points, 0 sans chapitre),
 jouée en local dans une transaction annulée (rien à relier), `security-auditor` sans finding bloquant (mise en
 garde du rollback rétablie). PR #3914 mergée ; un lot d'intégration rouge pour une panne réseau Docker de la CI,
-relancé vert. `db:migrate` : par David (autres migrations en attente).
+relancé vert. `db:migrate` passé par David le 2026-12-12 ; vérifié en prod : 66 points reliés, 0 sans modèle
+(3 · 5 · 4 · 7 · 3 · 6 · 10 · 5 · 4 · 4 · 2 · 5 · 4 · 4).
 
 Rubriques entières → chapitre : Nombres rationnels → 1 · Multiples et diviseurs (aut.) → 1 · Puissances → 2 ·
 Calcul littéral (aut.) → 4 · Statistiques → 6 · Proportionnalité et ses automatismes → 7 · Translations et
