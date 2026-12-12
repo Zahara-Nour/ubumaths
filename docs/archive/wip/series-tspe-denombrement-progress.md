@@ -35,7 +35,7 @@ T_SPE), `04e65a91`, `98ce1795` (T_COMP / T_TECHNO, écartés), `ff3a3a15`, `1534
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-12)
 
-Données : [`questions/series-tspe-denombrement-composition.py`](questions/series-tspe-denombrement-composition.py)
+Données : [`questions/series-tspe-denombrement-composition.py`](../../wip/questions/series-tspe-denombrement-composition.py)
 (19 séries + 2 de Préparation, modèles × quantité, à écrire, notes). Page à cocher, une fiche par série :
 https://claude.ai/artifact/Jc4mBFM86X8rwYEVRxPmbj (capacité `db`, export de 45 modèles par
 `export-question-templates.ts`, page brute de `page-a-cocher.ts` regroupée par série, script jetable dans le
