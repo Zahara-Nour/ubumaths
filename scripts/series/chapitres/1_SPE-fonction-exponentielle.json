@@ -1,0 +1,1069 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser un phénomène explosif : la fonction exponentielle",
+		"id": "e1405a47-2aeb-46a5-891f-9cdf6a6a209c"
+	},
+	"grade": "1_SPE",
+	"niveauxAcceptes": ["1_GEN"],
+	"series": [
+		{
+			"title": "1ère Spé · Définition et nombre e · Cours",
+			"series_type": "course",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
+			"group_name": "Définition et nombre e",
+			"part_name": "Définition et propriétés",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Valeur de e⁰",
+					"templateId": "ac3e6395-2d00-4ef5-a23e-50819afd7e50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur approchée du nombre e",
+					"templateId": "09432575-000f-41be-b50a-99b9e938d136",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition de la fonction exponentielle",
+					"templateId": "cd2d71f1-ec22-452c-b360-60da430f40e3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le nombre e et la notation e^x",
+					"templateId": "24fe1a42-9d3f-4d3f-a43b-01c712387ab6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : définition de exp et nombre e",
+					"templateId": "0728bdb7-d2e4-4674-be8b-370f120b4365",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Définition et nombre e · Démonstrations",
+			"series_type": "proofs",
+			"notion": "dérivée",
+			"notion_node_id": "c7ec7e0c-9204-4371-8e51-c42cc5f2d160",
+			"group_name": "Définition et nombre e",
+			"part_name": "Définition et propriétés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer l'unicité de l'exponentielle",
+					"templateId": "57e21851-913c-430d-ae8c-b18b45abe38c",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Propriétés algébriques · Cours",
+			"series_type": "course",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"group_name": "Propriétés algébriques",
+			"part_name": "Définition et propriétés",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Exponentielle d'une somme",
+					"templateId": "c24d21e1-1441-4f0a-90fd-12a0288a234a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Exponentielle de l'opposé",
+					"templateId": "56ec6a7c-dc66-4729-bc2c-6d1ba3e41851",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quotient, puissance et inverse d'exponentielles",
+					"templateId": "e36e6b45-7f05-45f9-bd23-824d90b21db2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : propriétés algébriques de l'exponentielle",
+					"templateId": "60bd15bb-67a7-4a54-b25e-94744d921b26",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : propriétés algébriques de l'exponentielle",
+					"templateId": "895aad2a-a0f1-469a-a299-83b066be11b4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Propriétés algébriques · Méthodes",
+			"series_type": "methods",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"group_name": "Propriétés algébriques",
+			"part_name": "Définition et propriétés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle propriété pour écrire sous la forme e^…",
+					"templateId": "a2b4c1dc-7d1d-4771-89c0-53f11113f9be",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : simplifier un quotient d'exponentielles, étapes",
+					"templateId": "05b7d9fe-8917-4278-8c73-39fff898fc4a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : développer (e^x + a)²",
+					"templateId": "1bad8cdb-00ad-426a-adbc-8f9e6720e57a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Propriétés algébriques · Applications",
+			"series_type": "applications",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"group_name": "Propriétés algébriques",
+			"part_name": "Définition et propriétés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Produit d'exponentielles",
+					"templateId": "e6b429b4-e6b4-41a1-b25b-57b66c989ce4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Quotient d'exponentielles",
+					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance et inverse d'une exponentielle",
+					"templateId": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une expression exponentielle",
+					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer avec des exponentielles",
+					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Propriétés algébriques · Démonstrations",
+			"series_type": "proofs",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"group_name": "Propriétés algébriques",
+			"part_name": "Définition et propriétés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que exp(x + y) = exp(x) exp(y)",
+					"templateId": "98acee83-c7a5-4cd3-b79f-bebfc45b0cff",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Valeur approchée de e · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
+			"group_name": "Valeur approchée de e",
+			"part_name": "Définition et propriétés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeur approchée de e avec Python",
+					"templateId": "3762e1e9-c6fa-4c6f-a422-690f8d1c8dff",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Approcher e avec la suite (1 + 1/n)^n en Python",
+					"templateId": "39028797-99c5-44b9-bda7-6a2bca3f2857",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Définition et propriétés · Bilan",
+			"series_type": "review",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
+			"group_name": null,
+			"part_name": "Définition et propriétés",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Valeur de e⁰",
+					"templateId": "ac3e6395-2d00-4ef5-a23e-50819afd7e50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur approchée du nombre e",
+					"templateId": "09432575-000f-41be-b50a-99b9e938d136",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition de la fonction exponentielle",
+					"templateId": "cd2d71f1-ec22-452c-b360-60da430f40e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le nombre e et la notation e^x",
+					"templateId": "24fe1a42-9d3f-4d3f-a43b-01c712387ab6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exponentielle d'une somme",
+					"templateId": "c24d21e1-1441-4f0a-90fd-12a0288a234a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exponentielle de l'opposé",
+					"templateId": "56ec6a7c-dc66-4729-bc2c-6d1ba3e41851",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quotient, puissance et inverse d'exponentielles",
+					"templateId": "e36e6b45-7f05-45f9-bd23-824d90b21db2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : propriétés algébriques de l'exponentielle",
+					"templateId": "60bd15bb-67a7-4a54-b25e-94744d921b26",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété pour écrire sous la forme e^…",
+					"templateId": "a2b4c1dc-7d1d-4771-89c0-53f11113f9be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : simplifier un quotient d'exponentielles, étapes",
+					"templateId": "05b7d9fe-8917-4278-8c73-39fff898fc4a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : développer (e^x + a)²",
+					"templateId": "1bad8cdb-00ad-426a-adbc-8f9e6720e57a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit d'exponentielles",
+					"templateId": "e6b429b4-e6b4-41a1-b25b-57b66c989ce4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quotient d'exponentielles",
+					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance et inverse d'une exponentielle",
+					"templateId": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une expression exponentielle",
+					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer avec des exponentielles",
+					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Signe et variations · Cours",
+			"series_type": "course",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
+			"group_name": "Signe et variations",
+			"part_name": "Étude et modélisation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Signe de l'exponentielle",
+					"templateId": "68166a11-b481-44cc-b881-07252a6fb98f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe et sens de variation de exp",
+					"templateId": "49e4a5eb-0d99-4958-b12c-7a983acacf56",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : comparer deux exponentielles",
+					"templateId": "d4c6df76-e982-4ab1-8b24-41332f61caed",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : signe et variations de exp",
+					"templateId": "5e1c0c60-42eb-4e7d-baea-87bc5f832e1b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Signe et variations · Applications",
+			"series_type": "applications",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
+			"group_name": "Signe et variations",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᶜ",
+					"templateId": "6fe11613-789b-43c1-a38b-0d72bcb0d44e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᵛ",
+					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre e^(ax+b) = 1",
+					"templateId": "e572933c-bf5c-42fb-a3e5-412f53531acf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ < eᶜ",
+					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ ≤ eᵛ",
+					"templateId": "d73d7929-fd39-4234-963c-80038c22f5a3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équations particulières avec l'exponentielle",
+					"templateId": "9a4592bf-5e79-4a4a-bb1a-698a715a4a34",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équation produit nul avec une exponentielle",
+					"templateId": "a90f018e-74cd-43df-b584-c174c95c5878",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Inéquation produit avec une exponentielle",
+					"templateId": "b72f757b-0113-4908-aa08-c6db1018412a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Signe et variations · Démonstrations",
+			"series_type": "proofs",
+			"notion": "variations",
+			"notion_node_id": "c65b77e2-5643-4dc4-9494-03dde1351033",
+			"group_name": "Signe et variations",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que exp est strictement positive et croissante",
+					"templateId": "14e1838e-7acc-4c7b-9d2b-888820e0555a",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Courbe · Cours",
+			"series_type": "course",
+			"notion": "courbe",
+			"notion_node_id": "1695224c-39c5-46cb-9727-c53d04d364ee",
+			"group_name": "Courbe",
+			"part_name": "Étude et modélisation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la courbe de la fonction exponentielle",
+					"templateId": "3eb2a96c-98d4-4b35-b06c-232339ccdbe5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les fonctions t ↦ e^(kt) et t ↦ e^(−kt)",
+					"templateId": "7f2c33db-23d5-49e6-937d-3b2083078c7c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : courbes de t ↦ e^(kt) et t ↦ e^(−kt)",
+					"templateId": "88373d01-f769-45fc-aa36-0c7949d9619c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Courbe · Applications",
+			"series_type": "applications",
+			"notion_node_id": null,
+			"group_name": "Courbe",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Courbe de t ↦ e^(kt)",
+					"templateId": "a2852ea5-ce64-4010-805b-d00874605510",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Courbe de t ↦ e^(−kt)",
+					"templateId": "5a132ffc-86bd-4db2-9e06-954e49da0da3",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la courbe d'une fonction exponentielle",
+					"templateId": "f40e8a4a-bddc-43aa-8c2c-ccf7cb5d4ae6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Tangente à la courbe de exp en 0",
+					"templateId": "9765d776-cc70-4472-95e9-1c0d05396584",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Étude et modélisation · Bilan 1",
+			"series_type": "review",
+			"notion_node_id": null,
+			"group_name": null,
+			"part_name": "Étude et modélisation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Signe de l'exponentielle",
+					"templateId": "68166a11-b481-44cc-b881-07252a6fb98f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe et sens de variation de exp",
+					"templateId": "49e4a5eb-0d99-4958-b12c-7a983acacf56",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : comparer deux exponentielles",
+					"templateId": "d4c6df76-e982-4ab1-8b24-41332f61caed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᶜ",
+					"templateId": "6fe11613-789b-43c1-a38b-0d72bcb0d44e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᵛ",
+					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre e^(ax+b) = 1",
+					"templateId": "e572933c-bf5c-42fb-a3e5-412f53531acf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ < eᶜ",
+					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ ≤ eᵛ",
+					"templateId": "d73d7929-fd39-4234-963c-80038c22f5a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équations particulières avec l'exponentielle",
+					"templateId": "9a4592bf-5e79-4a4a-bb1a-698a715a4a34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation produit nul avec une exponentielle",
+					"templateId": "a90f018e-74cd-43df-b584-c174c95c5878",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Inéquation produit avec une exponentielle",
+					"templateId": "b72f757b-0113-4908-aa08-c6db1018412a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la courbe de la fonction exponentielle",
+					"templateId": "3eb2a96c-98d4-4b35-b06c-232339ccdbe5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les fonctions t ↦ e^(kt) et t ↦ e^(−kt)",
+					"templateId": "7f2c33db-23d5-49e6-937d-3b2083078c7c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Courbe de t ↦ e^(kt)",
+					"templateId": "a2852ea5-ce64-4010-805b-d00874605510",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Courbe de t ↦ e^(−kt)",
+					"templateId": "5a132ffc-86bd-4db2-9e06-954e49da0da3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la courbe d'une fonction exponentielle",
+					"templateId": "f40e8a4a-bddc-43aa-8c2c-ccf7cb5d4ae6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tangente à la courbe de exp en 0",
+					"templateId": "9765d776-cc70-4472-95e9-1c0d05396584",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivée · Cours",
+			"series_type": "course",
+			"notion": "dérivée",
+			"notion_node_id": "c7ec7e0c-9204-4371-8e51-c42cc5f2d160",
+			"group_name": "Dérivée",
+			"part_name": "Étude et modélisation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : dérivée de t ↦ e^(at)",
+					"templateId": "6c51aaaa-c669-456c-8f2b-abfedeab2e28",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : dériver une exponentielle",
+					"templateId": "ce9ffeb7-6c68-446a-9501-7781b690c23c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : dérivées de exp et de t ↦ e^(at)",
+					"templateId": "0433a959-3bdb-4ab0-b26c-4017b5281e6f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivée · Méthodes",
+			"series_type": "methods",
+			"notion": "dérivée",
+			"notion_node_id": "c7ec7e0c-9204-4371-8e51-c42cc5f2d160",
+			"group_name": "Dérivée",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle formule pour dériver une fonction avec exponentielle",
+					"templateId": "602c9bb6-c90e-4f38-a759-353486bd8081",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : variations de (ax + b)e^x, étapes",
+					"templateId": "7697d86b-0d08-403d-bce2-b4bebff6beea",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : signe de f'(x) = (ax + b)e^(kx)",
+					"templateId": "6fc3554f-241d-44ee-9454-b4c4b8694566",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Dérivée · Applications",
+			"series_type": "applications",
+			"notion_node_id": null,
+			"group_name": "Dérivée",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dériver une exponentielle de fonction affine",
+					"templateId": "227f2c9c-3494-412d-bf88-e9b2c48c01a6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver une somme d'exponentielle et de polynôme",
+					"templateId": "cffdd283-49ee-4292-b8ca-b6096b8b1ae2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit de fonction affine et d'exponentielle",
+					"templateId": "496f958d-4733-45a2-be3c-243dc9f7dd66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit avec une exponentielle",
+					"templateId": "2f0add65-4ac6-4f63-87a6-fc8ba0e6bce6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un quotient avec une exponentielle",
+					"templateId": "4c5c5839-73e4-4966-b40d-9ff2f77be5ce",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tangente à la courbe de exp en un point",
+					"templateId": "15d3aaa0-5eef-4c08-a38c-5b5c8d5ed6e1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intervalle où f est croissante, f′ de la forme (ax + b)eˣ",
+					"templateId": "9a04eb9f-18f7-413e-97b7-7ce41a899747",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une fonction exponentielle de paramètre k",
+					"templateId": "c7b5130d-15f7-4b80-b678-34c3c13dff40",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de variations d'une fonction avec exponentielle",
+					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Extremum de x ↦ (x + a)eˣ",
+					"templateId": "a86fc757-1639-4b22-84bd-af5abcf2b9e0",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Méthode d'Euler · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
+			"group_name": "Méthode d'Euler",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode d'Euler pour l'exponentielle en Python",
+					"templateId": "a6d5ec1e-4683-4001-8366-fc9898a6546f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode d'Euler pour l'exponentielle en Python",
+					"templateId": "3907ac69-1528-4be0-8c81-328271db631b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Croissance et décroissance exponentielles · Cours",
+			"series_type": "course",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Croissance et décroissance exponentielles",
+			"part_name": "Étude et modélisation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : croissance ou décroissance exponentielle selon k",
+					"templateId": "73da0dc4-73f1-4859-b047-9819065fe68e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la suite (e^(kn)) est géométrique",
+					"templateId": "11b3ff17-832d-4790-964e-75980f3df9a3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : croissance exponentielle, discret et continu",
+					"templateId": "364eecd8-8014-4a0e-be6d-0be0fe39af77",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Croissance et décroissance exponentielles · Méthodes",
+			"series_type": "methods",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Croissance et décroissance exponentielles",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : suite géométrique ou fonction exponentielle ?",
+					"templateId": "8135e1b0-3715-4ab4-830a-78805db36624",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : facteur multiplicatif sur une durée",
+					"templateId": "23ba48a4-c115-4a7d-85e9-4e5330e0aca3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : évolution à taux fixe, suite géométrique, étapes",
+					"templateId": "6473806d-671a-4a3b-a226-dc5315c96340",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Croissance et décroissance exponentielles · Applications",
+			"series_type": "applications",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Croissance et décroissance exponentielles",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Suite géométrique de raison exponentielle",
+					"templateId": "ca8f40c2-bcb9-4f1d-8647-53e84a04ed79",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution exponentielle et suite géométrique",
+					"templateId": "22141fa4-f1b9-43d8-88c2-ff2637d0a8a1",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Décroissance exponentielle",
+					"templateId": "245b4eb1-11fc-497a-b4cd-0a8934719d2c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une évolution exponentielle",
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ordre de grandeur d'une évolution exponentielle",
+					"templateId": "33098914-4128-4c9d-8ef8-36b2eef5c61e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Croissance et décroissance exponentielles · Problèmes",
+			"series_type": "problems",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Croissance et décroissance exponentielles",
+			"part_name": "Étude et modélisation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : décroissance radioactive m0 e^(−kt)",
+					"templateId": "5eba6a4c-34ea-4e27-a2f3-2c025037ba31",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : capital à intérêts composés et modèle continu",
+					"templateId": "5b1133d4-c6e3-41a3-818e-249830e4c9b0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : concentration d'un médicament C0 e^(−kt)",
+					"templateId": "05c03d0f-40a3-4bca-ac25-db9464631327",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Étude et modélisation · Bilan 2",
+			"series_type": "review",
+			"notion_node_id": null,
+			"group_name": null,
+			"part_name": "Étude et modélisation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : dérivée de t ↦ e^(at)",
+					"templateId": "6c51aaaa-c669-456c-8f2b-abfedeab2e28",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : dériver une exponentielle",
+					"templateId": "ce9ffeb7-6c68-446a-9501-7781b690c23c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle formule pour dériver une fonction avec exponentielle",
+					"templateId": "602c9bb6-c90e-4f38-a759-353486bd8081",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : variations de (ax + b)e^x, étapes",
+					"templateId": "7697d86b-0d08-403d-bce2-b4bebff6beea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : signe de f'(x) = (ax + b)e^(kx)",
+					"templateId": "6fc3554f-241d-44ee-9454-b4c4b8694566",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver une exponentielle de fonction affine",
+					"templateId": "227f2c9c-3494-412d-bf88-e9b2c48c01a6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver une somme d'exponentielle et de polynôme",
+					"templateId": "cffdd283-49ee-4292-b8ca-b6096b8b1ae2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit de fonction affine et d'exponentielle",
+					"templateId": "496f958d-4733-45a2-be3c-243dc9f7dd66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit avec une exponentielle",
+					"templateId": "2f0add65-4ac6-4f63-87a6-fc8ba0e6bce6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un quotient avec une exponentielle",
+					"templateId": "4c5c5839-73e4-4966-b40d-9ff2f77be5ce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tangente à la courbe de exp en un point",
+					"templateId": "15d3aaa0-5eef-4c08-a38c-5b5c8d5ed6e1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intervalle où f est croissante, f′ de la forme (ax + b)eˣ",
+					"templateId": "9a04eb9f-18f7-413e-97b7-7ce41a899747",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une fonction exponentielle de paramètre k",
+					"templateId": "c7b5130d-15f7-4b80-b678-34c3c13dff40",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de variations d'une fonction avec exponentielle",
+					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Extremum de x ↦ (x + a)eˣ",
+					"templateId": "a86fc757-1639-4b22-84bd-af5abcf2b9e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance ou décroissance exponentielle selon k",
+					"templateId": "73da0dc4-73f1-4859-b047-9819065fe68e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la suite (e^(kn)) est géométrique",
+					"templateId": "11b3ff17-832d-4790-964e-75980f3df9a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : suite géométrique ou fonction exponentielle ?",
+					"templateId": "8135e1b0-3715-4ab4-830a-78805db36624",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : facteur multiplicatif sur une durée",
+					"templateId": "23ba48a4-c115-4a7d-85e9-4e5330e0aca3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : évolution à taux fixe, suite géométrique, étapes",
+					"templateId": "6473806d-671a-4a3b-a226-dc5315c96340",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite géométrique de raison exponentielle",
+					"templateId": "ca8f40c2-bcb9-4f1d-8647-53e84a04ed79",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution exponentielle et suite géométrique",
+					"templateId": "22141fa4-f1b9-43d8-88c2-ff2637d0a8a1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Décroissance exponentielle",
+					"templateId": "245b4eb1-11fc-497a-b4cd-0a8934719d2c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une évolution exponentielle",
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ordre de grandeur d'une évolution exponentielle",
+					"templateId": "33098914-4128-4c9d-8ef8-36b2eef5c61e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : décroissance radioactive m0 e^(−kt)",
+					"templateId": "5eba6a4c-34ea-4e27-a2f3-2c025037ba31",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : capital à intérêts composés et modèle continu",
+					"templateId": "5b1133d4-c6e3-41a3-818e-249830e4c9b0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : concentration d'un médicament C0 e^(−kt)",
+					"templateId": "05c03d0f-40a3-4bca-ac25-db9464631327",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

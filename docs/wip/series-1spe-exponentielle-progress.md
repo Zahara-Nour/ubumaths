@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, 30 modèles publiés._
+_Mis à jour le 2026-12-12, fichier des séries prêt._
 
-- **État** : les 30 modèles neufs sont **publiés** en prod (`publier-lot --publier` par David, 30/30) ·
-  **Prochaine action** : worktree `series-1spe-exponentielle` (sujet + `-fichier` si besoin), générateur du fichier des
-  23 séries sur le modèle de `docs/wip/questions/series-1spe-derivation-fichier.py` (composition validée ; ids des
-  publiés relevés en prod, des neufs dans leurs fichiers), `niveauxAcceptes: ["1_GEN"]`, simulation prod, essai local,
-  commande d'écriture pour David (skill § 5) · **En attente de David** : rien · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre de classe lié (la simulation listera 0 chapitre) · **Worktree / branche** : aucun.
-  Page à cocher : https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
+- **État** : `scripts/series/chapitres/1_SPE-fonction-exponentielle.json` généré (23 séries, 202 q.), simulation
+  prod (23 prêtes, 0 refus) et essai local verts · **En attente de David** : la question des notions (§ « Fichier
+  des séries ») ; puis il lance la commande d'écriture (même §) · **Prochaine action** : après l'écriture,
+  vérifier en prod (23 séries, 23 rattachements), commiter le fichier avec ses ids, PR, merge · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre lié (0 publication attendue) · **Worktree / branche** :
+  `ubumaths-wt-series-1spe-exponentielle`, `feat/series-1spe-exponentielle-fichier`.
 
 ---
 
@@ -280,3 +279,22 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
 - Relecture validée par David (2026-12-12, « je valide la relecture »). `publier-lot` en simulation contre la prod :
   30 brouillons passent le contrôle, aucune alerte de niveau.
 - 2026-12-12 : David a lancé `publier-lot --publier` : 30/30 publiés (statut relu en base).
+
+## Fichier des séries (2026-12-12)
+
+- Générateur `docs/wip/questions/series-1spe-exponentielle-fichier.py` (ids et titres des 44 publiés relevés en
+  prod, tous `published` ; neufs lus dans leurs fichiers) → 23 séries, 202 questions. Neufs : `quantity` = 2
+  (1 pour une carte). Bilans : un exemplaire de chaque modèle évaluable de la tranche → partie 1 : 16 q. ;
+  Bilan 1 (signe, variations, courbe) : 17 q. ; Bilan 2 (dérivée, croissance) : 28 q. (la composition disait
+  ≈ 25 : 16 publiés et non 15, `6c83bcee` et `33098914` compris).
+- Notion = plus petit nœud commun aux modèles (règle du skill, comme la Dérivation). **4 écarts au rangement
+  du découpage** : « Définition et nombre e · Démonstrations » → **dérivée** (`57e21851` y est rangé) ;
+  « Signe et variations · Démonstrations » → variations ; **aucune notion** pour « Courbe · Applications »
+  (`9765d776` est sous Dérivation > tangente), « Dérivée · Applications » (8 modèles sous Dérivation),
+  « Étude et modélisation · Bilan 1 » et « Bilan 2 ».
+- Simulation prod : 23 prêtes, 0 refus, 0 chapitre lié. Essai local (copie sans les 2 modèles Python absents en
+  local, 36 brouillons locaux publiés, modèle d'essai `923f827b` lié à « Fonction exponentielle (essai) » de
+  1SPE 1) : 23 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu (`pnpm voir --ordi --chrome`,
+  prof) : 2 parties, groupes, bilans en fin de partie, tableau du bloc, 0 erreur de console.
+- **Commande pour David** :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/series/chapitres/1_SPE-fonction-exponentielle.json --publier`
