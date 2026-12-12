@@ -5,8 +5,10 @@
 	},
 	"grade": "1_SPE",
 	"niveauxAcceptes": ["1_GEN"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "2e60343d-dcd5-4e40-8938-b81f64813945",
 			"title": "1ère Spé · Définition et nombre e · Cours",
 			"series_type": "course",
 			"notion": "Fonction exponentielle",
@@ -48,6 +50,7 @@
 			]
 		},
 		{
+			"id": "d6cde7e9-96f3-4084-9dc4-a68aaadbe7e5",
 			"title": "1ère Spé · Définition et nombre e · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Fonction exponentielle",
@@ -65,6 +68,7 @@
 			]
 		},
 		{
+			"id": "e0fdbff5-eb1c-45c6-9f87-68f9a3a06192",
 			"title": "1ère Spé · Propriétés algébriques · Cours",
 			"series_type": "course",
 			"notion": "propriétés algébriques",
@@ -106,6 +110,7 @@
 			]
 		},
 		{
+			"id": "48a6867e-1886-435b-ad02-f139f9d70886",
 			"title": "1ère Spé · Propriétés algébriques · Méthodes",
 			"series_type": "methods",
 			"notion": "propriétés algébriques",
@@ -135,6 +140,7 @@
 			]
 		},
 		{
+			"id": "578b3d86-8034-445a-ae04-64e18df386b1",
 			"title": "1ère Spé · Propriétés algébriques · Applications",
 			"series_type": "applications",
 			"notion": "propriétés algébriques",
@@ -176,6 +182,7 @@
 			]
 		},
 		{
+			"id": "e8f8d41c-758e-4a04-ac64-3671f3309ebc",
 			"title": "1ère Spé · Propriétés algébriques · Démonstrations",
 			"series_type": "proofs",
 			"notion": "propriétés algébriques",
@@ -193,6 +200,7 @@
 			]
 		},
 		{
+			"id": "56679002-1911-444a-b262-b6126f2ef56d",
 			"title": "1ère Spé · Valeur approchée de e · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Fonction exponentielle",
@@ -216,6 +224,7 @@
 			]
 		},
 		{
+			"id": "2c97d08e-883a-4829-8cd6-0d7821464a2d",
 			"title": "1ère Spé · Définition et propriétés · Bilan",
 			"series_type": "review",
 			"notion": "Fonction exponentielle",
@@ -323,6 +332,7 @@
 			]
 		},
 		{
+			"id": "ab69a89c-52ee-43a8-ba67-ddf9f8ec163a",
 			"title": "1ère Spé · Signe et variations · Cours",
 			"series_type": "course",
 			"notion": "Fonction exponentielle",
@@ -358,6 +368,7 @@
 			]
 		},
 		{
+			"id": "eb01850d-c0e4-474a-a7be-2c7c18a2c407",
 			"title": "1ère Spé · Signe et variations · Applications",
 			"series_type": "applications",
 			"notion": "Fonction exponentielle",
@@ -417,6 +428,7 @@
 			]
 		},
 		{
+			"id": "1be6ad70-c511-4cbd-99e7-a713b1026cfc",
 			"title": "1ère Spé · Signe et variations · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Fonction exponentielle",
@@ -434,6 +446,7 @@
 			]
 		},
 		{
+			"id": "bd992779-37f4-483e-af10-dc0acb1994fd",
 			"title": "1ère Spé · Courbe · Cours",
 			"series_type": "course",
 			"notion": "courbe",
@@ -463,6 +476,7 @@
 			]
 		},
 		{
+			"id": "fd8ebcdc-d65a-4664-b3ce-1d5c92e36d5b",
 			"title": "1ère Spé · Courbe · Applications",
 			"series_type": "applications",
 			"notion": "courbe",
@@ -498,6 +512,7 @@
 			]
 		},
 		{
+			"id": "75472d63-f1fc-4498-b15b-8a76bdf6256f",
 			"title": "1ère Spé · Étude et modélisation · Bilan 1",
 			"series_type": "review",
 			"notion": "Fonction exponentielle",
@@ -611,6 +626,7 @@
 			]
 		},
 		{
+			"id": "fff7b4d6-bf54-4ae8-af84-4e3ebe78329d",
 			"title": "1ère Spé · Dérivée · Cours",
 			"series_type": "course",
 			"notion": "dérivée",
@@ -640,6 +656,7 @@
 			]
 		},
 		{
+			"id": "639f2c0d-d934-4098-8256-279e94b55794",
 			"title": "1ère Spé · Dérivée · Méthodes",
 			"series_type": "methods",
 			"notion": "dérivée",
@@ -669,6 +686,7 @@
 			]
 		},
 		{
+			"id": "49df4616-059d-4d62-b507-8951737be152",
 			"title": "1ère Spé · Dérivée · Applications",
 			"series_type": "applications",
 			"notion": "dérivée",
@@ -740,6 +758,7 @@
 			]
 		},
 		{
+			"id": "44fd1427-5d64-4989-847c-7efb17a48c39",
 			"title": "1ère Spé · Méthode d'Euler · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Fonction exponentielle",
@@ -763,6 +782,7 @@
 			]
 		},
 		{
+			"id": "01b4a074-1bbe-49f3-876b-81d7e949e6a0",
 			"title": "1ère Spé · Croissance et décroissance exponentielles · Cours",
 			"series_type": "course",
 			"notion": "croissance et décroissance exponentielles",
@@ -792,6 +812,7 @@
 			]
 		},
 		{
+			"id": "9e103e93-a9ff-46a6-93cf-831de47edb9e",
 			"title": "1ère Spé · Croissance et décroissance exponentielles · Méthodes",
 			"series_type": "methods",
 			"notion": "croissance et décroissance exponentielles",
@@ -821,6 +842,7 @@
 			]
 		},
 		{
+			"id": "107b3222-237b-46c6-a934-7f2a31c96b96",
 			"title": "1ère Spé · Croissance et décroissance exponentielles · Applications",
 			"series_type": "applications",
 			"notion": "croissance et décroissance exponentielles",
@@ -862,6 +884,7 @@
 			]
 		},
 		{
+			"id": "61926b15-154d-436b-b6b8-a4877d12798f",
 			"title": "1ère Spé · Croissance et décroissance exponentielles · Problèmes",
 			"series_type": "problems",
 			"notion": "croissance et décroissance exponentielles",
@@ -891,6 +914,7 @@
 			]
 		},
 		{
+			"id": "ae105187-141d-40b5-a50e-12326a7a00f4",
 			"title": "1ère Spé · Étude et modélisation · Bilan 2",
 			"series_type": "review",
 			"notion": "Fonction exponentielle",
