@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après la réécriture de l'ADR 0053 (aucune PR depuis #3848)._
+_Mis à jour le 2026-12-12, PR 2 prête à ouvrir (branche `feat/mon-travail-fiche-citee`)._
 
-- **État** : PR 1 (#3847) en prod (0.143.0). `groupes-eleves` clos (ADR 0054, code à livrer par le prochain `deploy:prod`). **ADR 0053 réécrit** d'après la remise à plat (§ 5) : deux gestes, « ouvrir » et « mettre dans Mon travail » ; publier = ouvrir ; flux 1 ; lien d'une fiche citée → distribution. ADR 0005 (« Publier une fiche la distribue », « deux gardes » de nouveau en vigueur), CONTEXT.md et index des ADR suivis.
-- **Prochaine action** : PR 2 « fiche citée » (comportements 1–15 validés), worktree `ubumaths-wt-mon-travail-fiche-citee` ; question d'accès à poser avant le SQL.
-- **En attente de David** : rien (ADR 0053 réécrit et recommandations validés le 2026-12-11).
-- **Pièges en cours** : ne pas décider seul ; phase 0 validée avant chaque PR ; `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; type de fiche ≠ forme (PDF) ; mode corrigé `after_due` déclaré mais non traité ; lien élève `[[assessment:…]]` probablement cassé (non testé) ; « Mon travail » lit aujourd'hui toutes les distributions : il faudra distinguer celles nées d'une publication.
+- **État** : PR 2 « fiche citée » écrite, revue (`code-reviewer` + `security-auditor` : aucun bloquant, suites corrigées), tests verts, rendu vu à l'écran (éditeur prof, « Mon travail » élève, bouton « L'ouvrir à la classe »). Détail : § « PR 2 — fait ».
+- **Prochaine action** : ouvrir la PR, CI, `pnpm pr:merger` ; puis `db:migrate` de `20261212071817` (4 conditions réunies : accès validé le 2026-12-11, rouge sans migration vu, audit sans bloquant, additive avec rollback) après `migration list --linked` ; puis PR 3 (raccourci « Ajouter au cahier de texte », « Donner » aux élèves choisis seulement).
+- **En attente de David** : rien.
+- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; fiches citées lues dans le TEXTE de la ligne (lignes d'avant la PR 2 sans lien) ; repli = plus récente distribution déjà ouverte de la classe ; le repli ignore les groupes (une distribution réservée à un groupe peut être retenue : « pas ouverte » pour les autres) ; copie vide (déclinaison sans exercice) → ligne jamais faite, sans case ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
 - **Worktree / branche** : `../ubumaths-wt-mon-travail-fiche-citee`, `feat/mon-travail-fiche-citee`.
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
@@ -159,3 +159,11 @@ Erreurs :
 - « Fait » : exercices de SA fiche (version + déclinaison de son groupe), ou exercices désignés qui y sont ; tous positionnés. « Mon travail » : les distributions à une classe n'y entrent plus (Q13) ; celles aux élèves choisis comptent par déclinaison (défaut corrigé).
 - Lien : `?ligne=<id>` sur la route élève d'une fiche citée ; la route prend la distribution de la ligne ; sinon « Pas encore ouverte par ton professeur ».
 - Prof : compte « fait » des lignes automatiques calculé par le serveur (membres actifs arrivés au plus tard à l'échéance, groupes de la distribution), logique de la page « Progression » extraite et partagée. Éditeur : état de chaque fiche citée (ouverte / choix de la distribution / « L'ouvrir à la classe »), point d'API qui distribue à la classe (logique de `ensureWorksheetDistributed`, sans chapitre).
+
+### PR 2 — fait (2026-12-12)
+
+- Migration `20261212071817_mon_travail_fiche_citee.sql` : table `journal_homework_worksheets`, garde `journal_homework_worksheets_garde`, `set_journal_entry_homework` (clé `worksheets`), `get_my_journal_homework_worksheets` (DEFINER). Écarts au plan : les fiches citées viennent du **texte** de la ligne (une ligne d'avant la migration n'a pas de lien, vu à l'écran) ; la distribution retenue n'est rendue que si elle vise encore la classe ; le repli ne prend jamais une distribution future (audit). Preuves rouges : 17/17 sans migration ; 2 rouges sans le correctif du repli ; 1 rouge sans la condition des sujets cachés.
+- Lien élève : pas de `?ligne=`, le lecteur ubumark porte `worksheetLinks` (adresse de la distribution retenue, ou `null` = texte). Compte du prof : calculé dans `countAutoDoneStudents` (pas d'extraction de la page « Progression »), lecture des positionnements par pages de 1 000.
+- À l'enregistrement, une ligne sans choix envoyé garde la distribution déjà retenue (revue : lecture en échec au chargement).
+- Non fait, signalé : repli sans les groupes ; copie vide ; `open-worksheet` ne refuse pas un sujet d'évaluation (pouvoir déjà donné par la publication, bouton seulement sous un travail à faire).
+- Docs : `base-de-donnees.md`, `cours-et-chapitres.md` (+ `couvre:` des routes `api/teacher/journal`), `messagerie-et-moderation.md`, `ubumark.md`.
