@@ -138,7 +138,7 @@
 		"@asteasolutions/zod-to-openapi": "^8.5.0",
 		"@commitlint/cli": "^21.2.4",
 		"@commitlint/config-conventional": "^21.2.4",
-		"@eslint/compat": "^1.4.1",
+		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^9.39.4",
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.70.0",
