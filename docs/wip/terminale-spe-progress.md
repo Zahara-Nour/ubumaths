@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-12, modèles créés en prod._
 
-- **État** : 14 modèles de chapitre `T_SPE` en prod (13 brouillons neufs + « Continuité » renommée, publiée), plan
-  Préparation · Le cours · Les exercices · Méthodes · Résumé · Bilan, contenu vide · **Prochaine action** : remplir
-  les chapitres un par un (skill `series-chapitre` pour le bloc « Je vérifie que j'ai compris ») · **En attente de
-  David** : choix du premier chapitre à remplir · **Pièges en cours** : aucun · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : 14 modèles de chapitre `T_SPE` en prod (vides, sauf les 13 séries de « Continuité ») ; répartition
+  des points du programme proposée ; skill `series-chapitre` amendé (journal d'année, approfondissements,
+  Préparation, validations 1 et 2 réunies à l'essai) · **Prochaine action** : nouvelle session,
+  `/series-chapitre T_SPE` (chapitre 1) · **En attente de David** : validation de la répartition des points ;
+  manière de baliser les modèles de chapitre avec leurs points · **Pièges en cours** : le script des séries ne
+  range pas une série dans la section Préparation · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -62,3 +63,62 @@ Script SQL passé par David dans l'éditeur de Supabase (une transaction) : reno
 (`361aad6a`, publié, 0 chapitre lié) et 13 modèles `draft`, `grades = {T_SPE}`, auteur = celui des modèles de
 1re spé, `created_at` décalé d'une seconde par chapitre pour l'ordre de l'année, 6 sections chacun. Relu en
 lecture seule : 14 modèles, 6 sections chacun.
+
+## Chapitres de l'année (suivi pour `/series-chapitre`)
+
+Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
+
+| #   | Modèle de chapitre (titre court) | Séries                                                                                                           | Chantier                       |
+| --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| 1   | Récurrence et limites de suites  | à faire                                                                                                          | `series-tspe-suites`           |
+| 2   | Dénombrement                     | à faire                                                                                                          | `series-tspe-denombrement`     |
+| 3   | Limites de fonctions             | à faire                                                                                                          | `series-tspe-limites`          |
+| 4   | Vecteurs de l'espace             | à faire                                                                                                          | `series-tspe-vecteurs`         |
+| 5   | Convexité                        | à faire                                                                                                          | `series-tspe-convexite`        |
+| 6   | Continuité                       | ✅ 13 séries (`scripts/series/chapitres/T_SPE-continuite.json`, titre du modèle à mettre à jour dans ce fichier) | —                              |
+| 7   | Logarithme                       | à faire                                                                                                          | `series-tspe-logarithme`       |
+| 8   | Produit scalaire                 | à faire                                                                                                          | `series-tspe-produit-scalaire` |
+| 9   | Loi binomiale                    | à faire                                                                                                          | `series-tspe-binomiale`        |
+| 10  | Équations de l'espace            | à faire                                                                                                          | `series-tspe-equations-espace` |
+| 11  | Sinus et cosinus                 | à faire                                                                                                          | `series-tspe-trigo`            |
+| 12  | Équations différentielles        | à faire                                                                                                          | `series-tspe-equa-diff`        |
+| 13  | Calcul intégral                  | à faire                                                                                                          | `series-tspe-integrales`       |
+| 14  | Loi des grands nombres           | à faire                                                                                                          | `series-tspe-grands-nombres`   |
+
+## Répartition des points du programme entre les chapitres (proposée le 2026-12-12)
+
+326 points `T_SPE` en prod. **Règle par défaut : la rubrique du BO donne le chapitre** (un chapitre = une
+rubrique, sauf la géométrie dans l'espace, déjà calée sur les trois rubriques du BO). Exceptions :
+
+| Point                                                         | Rubrique du BO | Chapitre | Raison                                                            |
+| ------------------------------------------------------------- | -------------- | -------- | ----------------------------------------------------------------- |
+| TSPE-391 [D] limites de exp en ±∞                             | Suites         | 3        | limite de fonction ; la démonstration utilise le ch. 1, déjà fait |
+| TSPE-304 démontrer par récurrence                             | Vocabulaire    | 1        |                                                                   |
+| TSPE-302 négation avec quantificateurs                        | Vocabulaire    | 1        | définitions des limites de suites                                 |
+| TSPE-301 n-uplets · TSPE-540 produit cartésien                | Vocabulaire    | 2        |                                                                   |
+| TSPE-303 raisonner par équivalence, propriété caractéristique | Vocabulaire    | 7        | résolution d'équations et d'inéquations (exp, ln)                 |
+
+Points laissés dans leur rubrique malgré un lien avec un autre chapitre (à citer, pas à recompter) :
+limites de **suites** par croissances comparées (TSPE-402, 576-579, rubrique Limites) → ch. 3, après le ch. 1 ;
+espérance et variance de la binomiale (TSPE-522, 621, 528, 623, rubrique Sommes) → ch. 14, comme le BO (il faut
+la linéarité) ; projeté orthogonal : définition et démonstration au ch. 8, coordonnées (TSPE-369, 370) au ch. 10 ;
+méthode de Newton (TSPE-396 Suites, TSPE-434 Continuité) : chacune dans son chapitre.
+
+## Décisions pour le skill `series-chapitre` (David, 2026-12-12)
+
+1. Répartition des points ci-dessus, faite une fois pour l'année ; les points doivent aussi **baliser** les
+   modèles de chapitre (comment : question ouverte, voir plus bas).
+2. Le skill suit l'ordre de l'année : il prend le premier chapitre non coché du tableau ci-dessus.
+3. Approfondissements possibles (hors exemples d'algorithme, qui ont déjà leur type) : une série à part par
+   partie, hors bilan.
+4. Section **Préparation** : à remplir avec les prérequis des niveaux antérieurs, mais ces niveaux ne sont pas
+   complets → chaque Préparation se note ci-dessous pour être reprise et vérifiée plus tard.
+5. Chantiers nommés `series-tspe-<chapitre court>`.
+6. Validations 1 (découpage) et 2 (composition) réunies sur une seule page : à essayer sur le chapitre 1.
+
+## Préparations à revoir
+
+Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
+
+| Chapitre | Prérequis mis en Préparation | À revoir quand |
+| -------- | ---------------------------- | -------------- |
