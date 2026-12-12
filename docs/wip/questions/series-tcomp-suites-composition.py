@@ -20,7 +20,8 @@ S = [
   note="4 questions : encadrement donné, (−1)ⁿ/n, quotient avec (−1)ⁿ, encadrement par 0,5ⁿ. Pas de minimum : rien à écrire."),
  dict(p=P1, g='Suites géométriques', r='suites géométriques', t='Cours', m=[('22d00398', 2), ('9105f61f', 1)], ecrire=[
   "Carte : limite de qⁿ selon q ⩾ 0 (q > 1, q = 1, 0 ⩽ q < 1) et de 1 + q + … + qⁿ pour 0 ⩽ q < 1 — TCOMP-206",
-  "Vrai ou faux : « 0,99ⁿ tend vers 0 », « 1,01ⁿ reste proche de 1 », « une somme de termes positifs qui augmente tend forcément vers +∞ » (3 var.) ×2 — TCOMP-207"],
+  "Vrai ou faux sur qⁿ : « 0,99ⁿ tend vers 0 », « 1,01ⁿ reste proche de 1 », « 1ⁿ tend vers +∞ » (3 var.) ×1 — TCOMP-206",
+  "Vrai ou faux sur la somme : « une somme de termes positifs qui augmente tend forcément vers +∞ », « 1 + 0,5 + 0,25 + … finit par dépasser 2 » (2 var.) ×1 — TCOMP-207"],
   note="~6 questions. La carte de Tle spé (14b0dac7) parle des q négatifs, hors programme : une carte propre."),
  dict(p=P1, g='Suites géométriques', r='suites géométriques', t='Applications', m=[('1ebd1c86', 4), ('708f8a08', 3)], ecrire=[],
   note="7 questions : a·qⁿ + b (q > 1, 0 < q < 1, fraction, taux), limite de la somme (1/r, k/10, premier terme ≠ 1)."),
@@ -45,7 +46,7 @@ S = [
   note="10 questions : reconnaître et modéliser, solution constante et limite (5 var.), expression de uₙ (4 var.)."),
  dict(p=P2, g='Modéliser une évolution', r='Suites', t='Méthodes', m=[('37c78d5e', 3), ('54a012bf', 2)], ecrire=[],
   note="5 questions : la forme que donne l'énoncé (récurrence ou explicite), les étapes de la modélisation. Rangement : la branche Suites (modèles rangés sous « explicite ou par récurrence » et « Modèles d'évolution »)."),
- dict(p=P2, g='Modéliser une évolution', r='Suites', t='Problèmes', m=[('45da9678', 4), ('651907b3', 3), ('2be2fa38', 2), ('71cf9063', 1), ('77a5b60b', 1)], ecrire=[
+ dict(p=P2, g='Modéliser une évolution', r='Suites', t='Problèmes', m=[('45da9678', 2), ('651907b3', 3), ('2be2fa38', 2), ('71cf9063', 1), ('77a5b60b', 1)], ecrire=[
   "Loi de refroidissement de Newton (modèle discret) : Tₙ₊₁ − 20 = k(Tₙ − 20) → relation uₙ₊₁ = a·uₙ + b, température d'équilibre, interprétation (cases, 3 var.) — TCOMP-377",
   "Amortissement d'une dette : Dₙ₊₁ = (1 + t)Dₙ − m ; relation, premiers termes, et ce que devient la dette si la mensualité est trop petite (solution constante) (cases, 3 var.) — TCOMP-377",
   "Modèle de Verhulst discret Nₙ₊₁ = Nₙ + r·Nₙ(K − Nₙ) : calculer des termes, conjecturer la limite (effectif d'équilibre K) (cases, 2 var.) — TCOMP-212"],
