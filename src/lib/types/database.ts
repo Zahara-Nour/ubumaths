@@ -5981,6 +5981,53 @@ export type Database = {
 					}
 				];
 			};
+			journal_homework_worksheets: {
+				Row: {
+					assignment_id: string | null;
+					created_at: string;
+					exercise_ids: string[] | null;
+					homework_id: string;
+					worksheet_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id?: string | null;
+					created_at?: string;
+					exercise_ids?: string[] | null;
+					homework_id: string;
+					worksheet_id: string;
+				};
+				Update: {
+					assignment_id?: string | null;
+					created_at?: string;
+					exercise_ids?: string[] | null;
+					homework_id?: string;
+					worksheet_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'journal_homework_worksheets_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'journal_homework_worksheets_homework_id_fkey';
+						columns: ['homework_id'];
+						isOneToOne: false;
+						referencedRelation: 'journal_entry_homework';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'journal_homework_worksheets_worksheet_id_fkey';
+						columns: ['worksheet_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheets';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			kanban_boards: {
 				Row: {
 					class_id: string | null;
@@ -17033,6 +17080,15 @@ export type Database = {
 					entry_id: string;
 					entry_published: boolean;
 					homework_id: string;
+				}[];
+			};
+			get_my_journal_homework_worksheets: {
+				Args: { p_homework_ids: string[] };
+				Returns: {
+					assignment_id: string;
+					exercise_ids: string[];
+					homework_id: string;
+					worksheet_id: string;
 				}[];
 			};
 			get_next_export_counter: {
