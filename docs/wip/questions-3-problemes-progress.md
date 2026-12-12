@@ -6,10 +6,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 écrite._
+_Mis à jour le 2026-12-12, phase 0 validée._
 
-- **État** : phase 0 écrite (§ 3), rien de codé · **Prochaine action** : réponses de David aux questions du § 4 ·
-  **En attente de David** : validation de la phase 0 · **Pièges en cours** : aucun ·
+- **État** : phase 0 validée (§ 5) · **Prochaine action** : écrire le lot (script + JSON), simulation, base locale ·
+  **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : aucun (à ouvrir après validation : `../ubumaths-wt-questions-3-problemes`).
 
 ## 1. Pourquoi ce lot
@@ -152,3 +152,13 @@ publiés.
    d'aucun outil.
 5. **À côté du lot** : le point 3-002 « Rendre irréductible une fraction » (0 modèle) dit la même chose
    que 3-001 (3 modèles). Le laisser vide, ou y étiqueter les mêmes modèles ?
+
+## 5. Décisions de David (2026-12-12 : « ok pour tes recos »)
+
+1. Dix **modèles neufs** ; les trois modèles publiés ne bougent pas.
+2. Les dix, **sans F1 v3** (doublon de la variation « argent de poche » publiée) : F1 garde deux variations.
+3. Notation scientifique : **une seule case**, forme exigée et annoncée dans la consigne — à condition que
+   le juge refuse `34×10^22` ; sinon deux cases, et le dire à David.
+4. R1 en **texte seul**, sans figure (géométrie en refonte).
+5. 3-002 **laissé vide** (même contenu que 3-001 ; ADR 0020 : un point par programme sur un modèle) ;
+   le noter comme doublon dans les bornes.
