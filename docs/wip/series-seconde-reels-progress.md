@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3926._
+_Mis à jour le 2026-12-13, après `db:migrate`._
 
-- **État** : 19 brouillons créés en prod par David ; migration de rangement
-  `20261212231453_questions_2_series_reels_rangement_tags.sql` mergée (#3926 ; test rouge sans, vert avec ;
-  `security-auditor` sans finding bloquant) · **Prochaine action** : après `db:migrate`, vérifier en prod (19 nœuds,
-  19 tags), puis relecture dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate` ; ⚠️ une autre migration
-  attend aussi (`20261212231424_questions_tcomp_series_suites_rangement_tags.sql`, chantier `series-tcomp-suites`) :
-  `db:migrate` jouera les deux · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ·
-  **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : 19 brouillons rangés en prod (19 nœuds, 19 tags, vérifié en lecture seule) · **Prochaine action** : lire
+  les verdicts (`question_template_reviews`, les compter), corriger les « À revoir » (`--mettre-a-jour`), puis
+  `publier-lot.ts --dir …` en simulation · **En attente de David** : relecture dans
+  `https://chiph.re/dev/modeles?noeud=2&statut=draft` (les 19 brouillons de Seconde, rien d'autre) · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -164,3 +162,4 @@ partie 3 → 13, 15, 16, 17, 18, 19.
   PR #3922.
 - 2026-12-13 : #3922 mergée ; worktree de rangement ouvert ; création des brouillons en prod demandée à David.
 - 2026-12-13 : 19 brouillons créés en prod (David) ; migration de rangement mergée (#3926) ; `db:migrate` en attente, avec celle de `series-tcomp-suites`.
+- 2026-12-13 : `db:migrate` joué par David (avec la migration de `series-tcomp-suites`) ; 19 modèles rangés et tagués, vérifiés en prod ; relecture demandée.
