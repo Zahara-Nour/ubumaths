@@ -8,13 +8,27 @@ status: phase 0 proposée, en attente de David
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 version 2 proposée._
+_Mis à jour le 2026-12-12, avant la PR._
 
-- **État** : phase 0 écrite ci-dessous, rien codé · **Prochaine action** : coder selon la réponse de David
-  (tests rouges d'abord) · **En attente de David** : phase 0 version 2 (forme de lancement) · **Pièges en cours** :
-  une série TYPÉE quitte sa section pour le bloc « Je vérifie que j'ai compris » (`splitCheckSeries`,
-  `chapter-check-block.ts`) ; MCP Supabase non autorisé dans cette session (lecture prod par script) ·
-  **Worktree / branche** : `../ubumaths-wt-outil-121`, `feat/outil-121`.
+- **État** : phase 0 version 2 validée (Saisie par défaut, forme écrite dans le fichier) ; outil codé, tests
+  verts, essai local en écriture fait (série rangée en Préparation du modèle et du chapitre lié, visible à
+  l'écran côté prof) · **Prochaine action** : revue, PR, merge, puis ligne 121 au § 4 « Livré » ·
+  **En attente de David** : rien · **Pièges en cours** : les modèles d'essai locaux n'ont pas de section
+  « Préparation » (ceux de la prod en ont six, skill `chapitres-niveau`) ; la liste de Préparation du ch. 1
+  de Tle spé est à recomposer en séries neuves (`/series-chapitre`) · **Worktree / branche** :
+  `../ubumaths-wt-outil-121`, `feat/outil-121`.
+
+## Réalisation (2026-12-12)
+
+- `scripts/lib/series-chapitre.ts` : `section: "Préparation"` (série sans type, notion, groupe ni partie),
+  `form` facultative pour elle seule (`formeDe` → Saisie), `niveauxPreparation` (`niveauxAcceptesDe`),
+  `sectionPreparation` (zéro ou deux sections → refus).
+- `creer-series-chapitre.ts` : rattachement avec `section_id` de la Préparation du modèle et `section_order`
+  suivant (max des cinq tables de contenu) ; relance : déjà rattachée → sautée, rangée ailleurs → signalée.
+- Essai local (copie du fichier, modèle « Récurrence et limites de suites (essai) », section Préparation
+  ajoutée à la main) : refus sans section, puis écriture, relance sans effet ; la diffusion range la série
+  dans la Préparation du chapitre de classe lié ; capture prof : série en Préparation, Saisie, hors du bloc.
+- Skill `series-chapitre` § Préparation réécrite (séries neuves, syntaxe du fichier).
 
 ## Outil
 
