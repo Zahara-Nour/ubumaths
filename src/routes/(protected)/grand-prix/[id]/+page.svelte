@@ -16,7 +16,12 @@
 	import Horse from '#lib/components/grand-prix/Horse.svelte';
 	import SilkBadge from '#lib/components/grand-prix/SilkBadge.svelte';
 	import '#lib/components/grand-prix/grand-prix.css';
-	import { laneLetter, placeLabel, raceFailureMessage } from '#lib/grand-prix/display.ts';
+	import {
+		laneLetter,
+		placeLabel,
+		raceFailureMessage,
+		refreshedRider
+	} from '#lib/grand-prix/display.ts';
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
 	import { STUMBLE_SECONDS, TEAMS } from '#lib/grand-prix/rules.ts';
 	import { toDisplayInstance } from '#lib/questions/public-question.ts';
@@ -31,7 +36,6 @@
 	const UNAVAILABLE = 'Le Grand Prix est indisponible, réessaie dans un instant.';
 	/** Relecture de l'état pendant l'attente et la course : une annonce perdue se rattrape */
 	const REFRESH_MS = 12_000;
-	const STATUS_RANK = { lobby: 0, running: 1, finished: 2 } as const;
 
 	let { data }: { data: PageData } = $props();
 
@@ -89,21 +93,18 @@
 			return;
 		}
 		if (!response.ok) return;
-		const fresh = (await response.json()) as RiderState;
-		// Réponse en retard (annonce ou réponse arrivée entre-temps) : ne jamais reculer
-		if (STATUS_RANK[fresh.status] < STATUS_RANK[rider.status]) return;
-		if (
-			fresh.status === 'running' &&
-			rider.status === 'running' &&
-			fresh.question &&
-			rider.question &&
-			fresh.question.position < rider.question.position
-		) {
-			return;
+		// Réponse en retard : ne jamais reculer ; même question : l'objet affiché reste,
+		// sinon la carte viderait la réponse en cours de saisie (B3)
+		const next = refreshedRider(rider, (await response.json()) as RiderState);
+		if (!next) return;
+		if (next.question === rider.question) {
+			// Champ par champ : réaffecter `rider` recalculerait `displayed` (objet neuf)
+			const { question: _same, ...rest } = next;
+			Object.assign(rider, rest);
+		} else {
+			rider = next;
 		}
-		// Même question : la carte n'est pas remontée (la réponse en cours de saisie reste)
-		rider = fresh;
-		if (fresh.status !== 'running') missed = null;
+		if (next.status !== 'running') missed = null;
 	}
 
 	/** Mêmes bornes que les autres formes (`submission.ts`) : le serveur refuserait au-delà */

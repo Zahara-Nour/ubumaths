@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3881._
+_Mis à jour le 2026-12-12, PR B3 (correctif) en cours._
 
-- **État** : PR A mergée (#3881) : une base lente répond 503 sans déconnecter ; pas encore en prod (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR B (bouton « Signaler », décisions B1 et B2 ci-dessous ; B3 à reproduire dans le navigateur, serveur local + Claude dans Chrome) ; worktree neuf depuis `origin/main`.
-- **En attente de David** : rien (la mise en prod de #3881 se fait sur sa demande).
-- **Pièges en cours** : B3 n'est PAS la correction serveur (rejouée, saine). Limite connue de #3881 : un rafraîchissement du jeton qui dépasse 15 s perd son cookie (auth.md).
-- **Worktree / branche** : aucun (celui de la PR A est retiré).
+- **État** : PR A mergée (#3881), pas encore en prod. **B3 trouvé et corrigé** (branche `fix/grand-prix-reponse-effacee`) : la relecture de l'état toutes les 12 s remettait à zéro la réponse en cours (section « B3 : cause » ci-dessous).
+- **Prochaine action** : PR B3 (revue `code-reviewer` faite, sans bloquant) à merger ; ensuite la PR du bouton « Signaler » (B, B1, B2 validés ; migration : poser d'abord à David la question d'accès).
+- **En attente de David** : mise en prod de #3881 et de la PR B3, sur sa demande.
+- **Pièges en cours** : limite connue de #3881 : un rafraîchissement du jeton qui dépasse 15 s perd son cookie (auth.md). Réaffecter `rider` en entier suffit à vider la carte (le `$derived` `displayed` recalcule) : mise à jour champ par champ.
+- **Worktree / branche** : `ubumaths-wt-grand-prix-signaler` · `fix/grand-prix-reponse-effacee`.
 
 ## Relectures de la PR A (2026-12-11)
 
@@ -112,3 +112,18 @@ Questions :
   bons verdicts, aucune exception, < 5 ms. Le blocage est donc en amont : refus 409/400 du
   serveur, ou réponse mal formée / jamais envoyée par le navigateur → **reproduire dans le
   navigateur** (serveur local, course avec ce modèle, Claude dans Chrome).
+
+### B3 : cause (2026-12-12, reproduite en local)
+
+- Reproduit par `e2e/verifs/grand-prix-b3.spec.ts` (vrai modèle `5397c20f…`, base locale) : tableau
+  rempli, 14 s d'attente, **les 5 à 7 cases de signes se vident** et « Valider » se grise ; les
+  valeurs de x restent affichées mais sont vidées dans l'état de la carte.
+- Cause : `refresh()` de la page élève (toutes les 12 s, au départ, au retour au premier plan)
+  réaffectait `rider` ; `displayed = toDisplayInstance(rider.question)` rendait un objet neuf, et
+  l'`$effect` d'initialisation de `QuestionCard` remettait les réponses à zéro. Le commentaire
+  promettait l'inverse. Toute question est touchée si la relecture tombe en pleine saisie ; un
+  tableau de 7 à 10 cases ne pouvait plus être fini en 12 s : d'où les cavaliers arrêtés au rang 7.
+- Correctif : `refreshedRider` (`display.ts`, testé) garde la question affichée si le rang n'a pas
+  changé, et la page met à jour les autres champs sur place. Test à l'écran rouge sans le correctif
+  (7 cases vidées), vert avec ; `grand-prix.spec.ts` toujours vert.
+- Le bouton « Signaler » reste utile (questions vraiment fautives) : PR suivante.

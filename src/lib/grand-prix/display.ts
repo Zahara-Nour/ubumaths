@@ -14,7 +14,8 @@ import {
 	TEAMS,
 	rankStandings,
 	type RaceFormat,
-	type RaceStanding
+	type RaceStanding,
+	type RaceStatus
 } from './rules.ts';
 
 // Types
@@ -264,4 +265,30 @@ export function raceFailureMessage(status: number, body: unknown, voice: RaceVoi
 		return body.error;
 	}
 	return RACE_UNAVAILABLE[voice];
+}
+
+/** Ordre des statuts : une relecture ne fait jamais reculer l'écran */
+const STATUS_RANK: Record<RaceStatus, number> = { lobby: 0, running: 1, finished: 2 };
+
+/**
+ * État du cavalier relu (`/me`, toutes les 12 s et au retour au premier plan) :
+ * `null` si la relecture est en retard (statut ou question plus anciens), sinon
+ * l'état à afficher.
+ *
+ * Même question : l'objet déjà affiché est GARDÉ (et la page met à jour les autres
+ * champs sur place, sans réaffecter l'état entier, qui recalculerait l'instance
+ * affichée). Un objet neuf, même identique, remet à zéro les réponses de
+ * `QuestionCard` : un tableau de signes de 7 à 10
+ * cases, plus long à remplir que 12 s, se vidait sans cesse et l'élève ne
+ * pouvait plus répondre (B3, chantier grand-prix, 2026-12-11).
+ */
+export function refreshedRider<
+	T extends { status: RaceStatus; question: { position: number } | null }
+>(current: T, fresh: T): T | null {
+	if (STATUS_RANK[fresh.status] < STATUS_RANK[current.status]) return null;
+	if (fresh.status !== 'running' || current.status !== 'running') return fresh;
+	if (!fresh.question || !current.question) return fresh;
+	if (fresh.question.position < current.question.position) return null;
+	if (fresh.question.position > current.question.position) return fresh;
+	return { ...fresh, question: current.question };
 }
