@@ -17,7 +17,7 @@ par lot (worktree + Claude avec Remote Control, dans tmux) ; chaque session suit
 
 **2026-11-30** : David veut faire **tous** les outils restants, y compris ceux marqués « Plus tard », « Pas maintenant » ou « le jour où un modèle en a besoin » dans `outils-manquants.md` : cette décision l'emporte sur l'« État » de leur ligne. Les lots ouverts ce jour-là suivent l'ordre du programme (école et collège d'abord).
 
-**2026-12-10 : tous les lots sont faits.** **2026-12-11** : David ouvre le lot `remplir-arcs` pour le n° 120 (noté « non prévu » la veille), en bas du tableau. Un outil ajouté plus tard au § 1 d'`outils-manquants.md` prend ici un lot neuf, en bas du tableau.
+**2026-12-10 : tous les lots sont faits.** **2026-12-11** : David ouvre le lot `remplir-arcs` pour le n° 120 (noté « non prévu » la veille), en bas du tableau. Un outil ajouté plus tard au § 1 d'`outils-manquants.md` prend ici un lot neuf, en bas du tableau. **2026-12-12** : c'est automatique — `pnpm outils` signale les outils « à faire » qu'aucun lot ne cite, et `pnpm outils lancer` (ou `reserver`) leur crée un lot chacun, nommé par leur numéro, module « à préciser en phase 0 », dans le commit de la réservation.
 
 ## Règles
 

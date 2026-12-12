@@ -85,7 +85,7 @@ ignoré par git ; depuis un worktree, on y accède par ce chemin absolu.
 - **Hors programme** : la fiche est gardée, le modèle est rangé **sans point**, si David le veut.
   Pour le Seconde, il l'a voulu le 2026-11-20.
 - Un outil manque ? Le proposer, et l'ajouter à `docs/wip/outils-manquants.md` (jamais une liste à
-  part).
+  part). Une ligne au § 1 « À faire » suffit : `pnpm outils` la signale « à ranger » et `pnpm outils lancer` lui crée son lot (nommé par son numéro) ; ne rien écrire à la main dans `outils-lots.md`.
 - **Question d'accès** de la migration (en général : personne, on range des modèles).
 - Une question sans réponse n'est pas tranchée. Tout consigner dans le journal.
 

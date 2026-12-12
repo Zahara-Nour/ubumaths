@@ -101,7 +101,7 @@ Chaque modèle de chapitre a une section « Préparation » : les prérequis des
 modèles (David, 2026-12-12) : proposer ce qui existe (modèles publiés, séries déjà faites), puis noter dans le
 journal d'année (« Préparations à revoir ») les prérequis retenus et ceux qui manquent, pour y revenir.
 ⚠️ `creer-series-chapitre.ts` ne range pas une série dans une section : le bloc « Je vérifie… » seul. Ranger une
-série en Préparation demande un outil (au premier chapitre qui en a besoin : `docs/wip/outils-manquants.md`).
+série en Préparation demande l'outil n° 121 de `docs/wip/outils-manquants.md` (noté au chapitre 1 de Tle spé, 2026-12-12). Une ligne au § 1 « À faire » suffit : `pnpm outils` la signale « à ranger » et `pnpm outils lancer` lui crée son lot (nommé par son numéro) ; ne rien écrire à la main dans `outils-lots.md`.
 
 ## 2. Inventaire des modèles existants
 
