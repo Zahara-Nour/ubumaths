@@ -14,9 +14,32 @@ import type { RequestEvent } from '@sveltejs/kit';
 
 vi.mock('#lib/server/errorMonitoring.ts', () => ({ logError: vi.fn() }));
 
+/** Options de cookies reçues par le client Supabase du handle (`setAll` compris) */
+const ssr = vi.hoisted(() => ({
+	cookies: null as null | {
+		setAll: (c: { name: string; value: string; options: object }[]) => void;
+	},
+	client: null as unknown
+}));
+vi.mock('@supabase/ssr', () => ({
+	createServerClient: (_url: string, _key: string, opts: { cookies: typeof ssr.cookies }) => {
+		ssr.cookies = opts.cookies;
+		return ssr.client;
+	}
+}));
+
+import {
+	AuthApiError,
+	AuthInvalidJwtError,
+	AuthInvalidTokenResponseError,
+	AuthRetryableFetchError,
+	AuthSessionMissingError,
+	AuthUnknownError
+} from '@supabase/supabase-js';
 import { userProfileHandle, SERVICE_SLOW_MESSAGE } from '../userProfileHandle';
 import { loadUserProfile } from '../auth';
-import { isAuthServerUnavailable } from '../supabase';
+import { handle as supabaseHandle, isAuthServerUnavailable } from '../supabase';
+import { requireAuth } from '../middleware/auth';
 
 // ============================================================================
 // HELPERS
@@ -130,18 +153,34 @@ describe('userProfileHandle', () => {
 			await vi.advanceTimersByTimeAsync(10_001);
 			const r = await pending;
 			expect(r.status).toBe(503);
+			expect(r.resolved).toBe(false);
 			expect(signOut).not.toHaveBeenCalled();
 		});
 
-		it('lecture du profil trop lente (page) : erreur 503, pas de redirection vers la connexion', async () => {
+		it('lecture du profil trop lente (page) : page 503 « Réessayer », pas de redirection vers la connexion', async () => {
 			const { event, signOut } = evenement('/grand-prix/x', { user: { id: 'compte-1' } }, never);
 			const pending = lance(event);
 			await vi.advanceTimersByTimeAsync(10_001);
 			const r = await pending;
 			expect(r.status).toBe(503);
-			expect(r.thrown?.location).toBeUndefined();
+			expect(r.resolved).toBe(false);
+			expect(r.thrown).toBeUndefined();
+			expect(r.response?.headers.get('Content-Type')).toContain('text/html');
+			expect(r.response?.headers.get('Cache-Control')).toBe('no-store');
+			const page = await r.response?.text();
+			expect(page).toContain('Réessayer');
+			expect(page).toContain('Tu es toujours connecté');
 			expect(signOut).not.toHaveBeenCalled();
 		});
+	});
+
+	it('navigation client (`__data.json`) : 503 JSON lisible par SvelteKit', async () => {
+		const { event } = evenement('/grand-prix/x', { user: { id: 'compte-1' } }, dbError);
+		Object.assign(event, { isDataRequest: true });
+		const r = await lance(event);
+		expect(r.status).toBe(503);
+		expect(r.response?.headers.get('Content-Type')).toContain('application/json');
+		expect((await r.response?.json())?.message).toBe(SERVICE_SLOW_MESSAGE);
 	});
 
 	it('serveur d’authentification injoignable : 503, aucune déconnexion', async () => {
@@ -165,6 +204,77 @@ describe('userProfileHandle', () => {
 	});
 });
 
+describe('503 et jeton rafraîchi pendant la requête', () => {
+	// `getUser()` a rafraîchi le jeton (refresh token consommé côté serveur), puis la base
+	// ne répond pas : sans les nouveaux cookies, le navigateur rejouerait l'ancien refresh
+	// token (« Already Used ») et la session serait révoquée.
+	it('le 503 porte les Set-Cookie posés par le rafraîchissement', async () => {
+		ssr.client = {
+			from: () => fakeSupabase(dbError).client.from(),
+			auth: {
+				signOut: vi.fn(),
+				getUser: async () => {
+					ssr.cookies?.setAll([
+						{ name: 'sb-test-auth-token', value: 'ancien', options: { maxAge: 100 } },
+						{ name: 'sb-test-auth-token', value: 'neuf', options: { maxAge: 100 } }
+					]);
+					return { data: { user: { id: 'compte-1' } }, error: null };
+				}
+			}
+		};
+		const set = vi.fn();
+		const event = {
+			url: new URL('http://localhost/api/grand-prix/x/answer'),
+			request: new Request('http://localhost/api/grand-prix/x/answer'),
+			isDataRequest: false,
+			cookies: {
+				getAll: () => [],
+				set,
+				serialize: (name: string, value: string) => `${name}=${value}; Path=/; HttpOnly`
+			},
+			locals: { requestId: 'req' }
+		} as unknown as RequestEvent;
+
+		const response = await supabaseHandle({
+			event,
+			resolve: async (e) => userProfileHandle({ event: e, resolve: async () => new Response('ok') })
+		});
+
+		expect(response.status).toBe(503);
+		expect(set).toHaveBeenCalledTimes(2);
+		// Un seul cookie par nom : le dernier posé
+		expect(response.headers.getSetCookie()).toEqual(['sb-test-auth-token=neuf; Path=/; HttpOnly']);
+	});
+});
+
+describe('requireAuth', () => {
+	it('serveur d’authentification injoignable : 503, pas 401 (« déconnecté »)', async () => {
+		const locals = {
+			user: null,
+			profile: null,
+			safeGetSession: () => Promise.resolve({ user: null, unavailable: true })
+		} as unknown as App.Locals;
+		await expect(requireAuth(locals)).rejects.toMatchObject({ status: 503 });
+	});
+
+	it('lecture du profil en panne : 503, pas 403 ni 401', async () => {
+		const locals = {
+			supabase: fakeSupabase(dbError).client,
+			safeGetSession: () => Promise.resolve({ user: { id: 'compte-1' } })
+		} as unknown as App.Locals;
+		await expect(requireAuth(locals)).rejects.toMatchObject({ status: 503 });
+	});
+
+	it('sans session : 401', async () => {
+		const locals = {
+			user: null,
+			profile: null,
+			safeGetSession: () => Promise.resolve({ user: null })
+		} as unknown as App.Locals;
+		await expect(requireAuth(locals)).rejects.toMatchObject({ status: 401 });
+	});
+});
+
 describe('loadUserProfile', () => {
 	it('trois issues : trouvé, absent, indisponible', async () => {
 		const run = (q: ProfileQuery) =>
@@ -181,18 +291,18 @@ describe('loadUserProfile', () => {
 
 describe('isAuthServerUnavailable', () => {
 	it('réseau, réponse illisible, 5xx de l’API : indisponible', () => {
-		expect(isAuthServerUnavailable({ name: 'AuthRetryableFetchError', status: 0 })).toBe(true);
-		expect(isAuthServerUnavailable({ name: 'AuthUnknownError' })).toBe(true);
-		expect(isAuthServerUnavailable({ name: 'AuthApiError', status: 503 })).toBe(true);
+		expect(isAuthServerUnavailable(new AuthRetryableFetchError('fetch failed', 0))).toBe(true);
+		expect(isAuthServerUnavailable(new AuthUnknownError('<html>', null))).toBe(true);
+		expect(isAuthServerUnavailable(new AuthApiError('down', 503, undefined))).toBe(true);
 	});
 
 	it('jeton refusé, session absente : pas de session (le visiteur n’est pas connecté)', () => {
-		expect(isAuthServerUnavailable({ name: 'AuthSessionMissingError', status: 400 })).toBe(false);
-		expect(isAuthServerUnavailable({ name: 'AuthInvalidJwtError', status: 400 })).toBe(false);
-		expect(isAuthServerUnavailable({ name: 'AuthApiError', status: 403 })).toBe(false);
+		expect(isAuthServerUnavailable(new AuthSessionMissingError())).toBe(false);
+		expect(isAuthServerUnavailable(new AuthInvalidJwtError('bad jwt'))).toBe(false);
+		expect(isAuthServerUnavailable(new AuthApiError('forbidden', 403, undefined))).toBe(false);
 		// Code 500, mais le sens est « session ou utilisateur absent »
-		expect(isAuthServerUnavailable({ name: 'AuthInvalidTokenResponseError', status: 500 })).toBe(
-			false
-		);
+		expect(isAuthServerUnavailable(new AuthInvalidTokenResponseError())).toBe(false);
+		// Un objet qui n'est pas une erreur d'auth-js ne compte pas
+		expect(isAuthServerUnavailable({ name: 'AuthRetryableFetchError', status: 0 })).toBe(false);
 	});
 });

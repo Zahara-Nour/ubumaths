@@ -16,11 +16,12 @@
  *
  * Doc : docs/systeme/auth.md
  */
-import { error, json, redirect } from '@sveltejs/kit';
+import { json, redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { loadUserProfile } from '#lib/server/auth.ts';
 import { logError } from '#lib/server/errorMonitoring.ts';
+import { pendingAuthCookieHeaders } from '#lib/server/supabase.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // Constantes
@@ -51,23 +52,53 @@ async function logProfileIssue(
 	}
 }
 
+/** Page rendue à une navigation pendant une panne : sans script (aucune CSP à satisfaire) */
+const SERVICE_SLOW_PAGE = `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serveur lent</title>
+<style>
+body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:1rem;text-align:center}
+a{display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;border-radius:.5rem;background:#2563eb;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<p>${SERVICE_SLOW_MESSAGE}.</p>
+<p>Tu es toujours connecté.</p>
+<a href="">Réessayer</a>
+</main>
+</body>
+</html>`;
+
 /**
- * 503 sans déconnexion. Une API reçoit du JSON (`error` lu par les pages, `message` par
- * SvelteKit) ; une page, la page d'erreur « réessaie ».
+ * 503 sans déconnexion, rendu ici (sans `resolve`) :
+ * - API et `__data.json` : JSON (`error` lu par les pages, `message` par SvelteKit) ;
+ * - navigation : page « Réessayer ».
+ * Les cookies de session rafraîchis pendant la requête sont recopiés : SvelteKit ne les
+ * ajoute qu'aux réponses de `resolve`, et les perdre révoquerait la session.
  */
 function serviceUnavailable(event: RequestEvent): Response {
-	if (event.url.pathname.startsWith('/api/')) {
+	const headers = new Headers({
+		'Retry-After': RETRY_AFTER_SECONDS,
+		// Part avant securityHeadersHandle : jamais en cache (CDN compris)
+		'Cache-Control': 'no-store',
+		// securityHeadersHandle ne passe pas sur cette réponse
+		'X-Frame-Options': 'SAMEORIGIN',
+		'X-Content-Type-Options': 'nosniff'
+	});
+	for (const cookie of pendingAuthCookieHeaders(event)) headers.append('Set-Cookie', cookie);
+
+	if (event.url.pathname.startsWith('/api/') || event.isDataRequest) {
 		return json(
 			{ error: SERVICE_SLOW_MESSAGE, message: SERVICE_SLOW_MESSAGE },
-			{
-				status: 503,
-				// Part avant securityHeadersHandle : jamais en cache (CDN compris)
-				headers: { 'Retry-After': RETRY_AFTER_SECONDS, 'Cache-Control': 'no-store' }
-			}
+			{ status: 503, headers }
 		);
 	}
-	event.setHeaders({ 'Cache-Control': 'no-store' });
-	error(503, SERVICE_SLOW_MESSAGE);
+	headers.set('Content-Type', 'text/html; charset=utf-8');
+	return new Response(SERVICE_SLOW_PAGE, { status: 503, headers });
 }
 
 export const userProfileHandle: Handle = async ({ event, resolve }) => {

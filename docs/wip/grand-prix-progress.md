@@ -2,15 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12 (minuit), relectures de la PR A reçues, PR pas encore ouverte._
+_Mis à jour le 2026-12-12 (matin), R1-R4 corrigés, PR A ouverte._
 
-- **État** : PR A commitée et poussée sur la branche ; audit sécurité **sans bloquant** ; relecture du code **à corriger** (findings R1-R4 ci-dessous). Déjà faits : journal de `profile_unavailable` non attendu, `Cache-Control: no-store` sur le 503, docs `grand-prix.md` / `serveur.md` / `architecture-generale.md` à jour.
-- **Prochaine action** : corriger R1 (bloquant) et R2, puis R3-R4 ; tests ; ouvrir la PR A → `pnpm pr:merger <n>`. Ensuite PR B (bouton « Signaler », B1, B2, B3 à reproduire dans le navigateur).
-- **En attente de David** : rien.
-- **Pièges en cours** : R1 (cookies) ; B3 n'est PAS la correction serveur (rejouée, saine).
-- **Worktree / branche** : `../ubumaths-wt-grand-prix` · `fix/grand-prix-deconnexion`.
+- **État** : PR A (503 sans déconnexion) prête : R1-R4 corrigés, relue (code-reviewer + security-auditor, aucun bloquant). Merge par `pnpm pr:merger`.
+- **Prochaine action** : après le merge de la PR A → PR B (bouton « Signaler », décisions B1 et B2 ci-dessous ; B3 à reproduire dans le navigateur, serveur local + Claude dans Chrome).
+- **En attente de David** : rien (la mise en prod de la PR A se fait sur sa demande).
+- **Pièges en cours** : B3 n'est PAS la correction serveur (rejouée, saine). Limite connue de la PR A : un rafraîchissement du jeton qui dépasse 15 s perd son cookie (auth.md).
+- **Worktree / branche** : `../ubumaths-wt-grand-prix` · `fix/grand-prix-deconnexion` (PR B : nouveau worktree depuis `origin/main`).
 
 ## Relectures de la PR A (2026-12-11)
+
+**Suites (2026-12-12)** : R1 → le 503 est toujours rendu par le hook et recopie les cookies
+posés par `setAll` (`pendingAuthCookieHeaders`, test rouge sans la recopie) ; R2 → `requireAuth`
+rend 503 sur `unavailable` et sur panne du profil (le raccourci par `locals.profile` cassait 30
+tests à file de réponses : écarté) ; R3 → page HTML « Réessayer » sans script, JSON pour
+`__data.json` ; R4 → commentaires, gardes d'auth-js, vraies classes dans les tests. 2e relecture :
+aucun bloquant ; limite (rafraîchissement > 15 s) et form actions (HTML au lieu d'`ActionResult`)
+notées dans auth.md. Hors PR : les ~100 autres `safeGetSession` des pages.
 
 - **R1 — BLOQUANT (code-reviewer)** : le 503 rendu sans `resolve()` (JSON) ou levé (`error(503)`)
   **perd les `Set-Cookie`** posés par le `setAll` de `supabase.ts` si `getUser()` a rafraîchi le

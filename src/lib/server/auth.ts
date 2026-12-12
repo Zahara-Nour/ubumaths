@@ -139,7 +139,7 @@ export function requireUserOrRedirect(user: { id: string } | null) {
  * NOTE: The main /dashboard route doesn't use this - it renders different views
  * based on role instead of blocking access.
  *
- * @param profile - User's profile from getUserProfile() (contains role)
+ * @param profile - User's profile, `locals.profile` (loaded by userProfileHandle; contains role)
  * @param allowedRoles - Single role or array of roles that are allowed
  * @throws {error} 403 Forbidden - Thrown in two cases:
  *   - "Access denied: No profile found" if profile is null (user not properly initialized)
