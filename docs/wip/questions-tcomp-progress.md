@@ -6,18 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3897 et `db:migrate`._
+_Mis à jour le 2026-12-12, après la publication du lot 7._
 
-- **État** : lots 0a-6 publiés (161 / 179 points). Lot 7 « démonstrations » (§ 15) : 6 brouillons en prod, rangés
-  et tagués (#3897, `db:migrate` joué), en relecture par David.
-- **Prochaine action** : après le « je valide » de David, `publier-lot.ts` (simulation, puis `--publier` lancé par
-  David), relire en base, puis phase 0 du lot suivant (lois à densité, 8 points ; puis statistique, 4 points).
-- **En attente de David** : relecture dans `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft`
-  (Probabilités : DM1-DM5) et `/dev/modeles?noeud=T_COMP~e00fbb8a-3363-4fdf-9881-420651325080&statut=draft`
-  (Statistiques : DM6).
+- **État** : lots 0a-7 publiés (167 / 179 points). Lot 7 « démonstrations » (§ 15) relu par David et publié le
+  2026-12-12.
+- **Prochaine action** : phase 0 du lot 8 « lois à densité » (308, 309, 310, 371, 311, 374, 312, 375), après
+  recomptage en prod des points sans modèle publié ; puis statistique (201, 202, 331, 327).
+- **En attente de David** : rien.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
-  `form` stricte par défaut ; écart V281 (`q^{k−1} − q^k` jugé faux).
-- **Worktree / branche** : aucun (retiré par `pr:merger` ; le prochain lot en ouvrira un).
+  `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
+  sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
+- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -683,5 +682,5 @@ leur nœud, un point chacun. Relecture : `/dev/modeles?noeud=T_COMP~99d61abc-f36
 (branche « Probabilités » : DM1-DM5) et `/dev/modeles?noeud=T_COMP~e00fbb8a-3363-4fdf-9881-420651325080&statut=draft`
 (branche « Statistiques » : DM6).
 
-Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 6/6 ; `--publier`
-à lancer par David.
+Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 6/6, puis `--publier`
+lancé par David ; relu en base : 6 modèles `published`. Reste 12 points sans modèle publié (167 / 179).
