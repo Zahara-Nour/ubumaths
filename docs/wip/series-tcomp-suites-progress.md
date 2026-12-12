@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-13, après #3921._
 
 - **État** : 18 brouillons créés en prod par David ; migration de rangement
-  `20261212231424_questions_tcomp_series_suites_rangement_tags.sql` écrite, test vert ; `security-auditor` lancé, à relancer si son résultat manque au journal · **Prochaine action** : PR de
+  `20261212231424_questions_tcomp_series_suites_rangement_tags.sql` écrite, test vert ; `security-auditor` sans finding bloquant · **Prochaine action** : PR de
   la migration mergée → `db:migrate` par David → relecture dans `/dev/modeles` · **En attente de David** :
   `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ;
   écart V282 (barre oblique dans 32 modèles publiés, 3 de nos séries) · **Worktree / branche** :
@@ -194,6 +194,10 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
 - PR #3921 (lot) mergée. David a créé les 18 brouillons en prod (`create-questions --publier`, chemin absolu du
   worktree de rangement) : 18 créés, 0 mis à jour ; dépôt principal resté propre.
 - `migration-rangement.ts` : 18 modèles « rangé », aucun refus. Test `migrations-rangement-tags.test.ts` vert.
+- `security-auditor` : aucun finding bloquant (additive, même structure que la migration de l'exponentielle déjà
+  jouée, gardes tout ou rien, rollback écrit) ; 2 faibles : le SQL ne vérifie pas `status = draft` (18 brouillons
+  en prod aujourd'hui), bref verrou du `disable trigger`. Question d'accès : personne ne gagne ni ne perd d'accès
+  (brouillons, visibles des seuls admin et prof).
 
 ## Journal
 
