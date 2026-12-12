@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR 2 ouverte._
+_Mis à jour le 2026-12-12, après #3899._
 
-- **État** : PR 2 (Q2 + formulaires) ouverte sur `fix/base-lente-renouvellement`, revues faites
-  (détail : section « PR 2 »). PR 1 (#3893) mergée. Rien en prod (`deploy:prod` = David).
-- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis mettre ce bloc à jour sur `main`.
-  Ensuite le chantier n'a plus que la cause première (point 1), qui attend une nouvelle lenteur
-  (lire les journaux Vercel PENDANT l'incident).
-- **En attente de David** : forfait Pro + Micro (25 $/mois), reporté le 2026-12-12 ; machine
-  Nano confirmée ; `deploy:prod` des PR 1 et 2 quand il le voudra.
-- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Commit de
-  fusion : ≤ 100 caractères par ligne. Le test des formulaires appelle `init_transport({})`.
-- **Worktree / branche** : `ubumaths-wt-base-lente-renouvellement` · `fix/base-lente-renouvellement`.
+- **État** : PR 1 (#3893) et PR 2 (#3899) mergées : une vérification de session par requête,
+  journal des requêtes lentes bridé, renouvellement du jeton attendu jusqu'à 25 s, formulaires en
+  échec lisible sur un 503. Rien en prod (`deploy:prod` = David).
+- **Prochaine action** : aucune en code. Reste la cause première (point 1) : à la prochaine
+  lenteur, lire les journaux Vercel PENDANT l'incident ; puis clore le chantier (versement).
+- **En attente de David** : `deploy:prod` des PR 1 et 2 ; forfait Pro + Micro (25 $/mois),
+  reporté le 2026-12-12 ; machine Nano confirmée.
+- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici.
+- **Worktree / branche** : aucun.
 
 ## Les trois limites à traiter
 
