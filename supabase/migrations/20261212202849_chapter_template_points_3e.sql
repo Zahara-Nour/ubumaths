@@ -17,7 +17,8 @@
 -- Accès : aucune policy changée ; les liens ne sont lisibles que par l'auteur
 -- des modèles et l'admin, comme avant.
 --
--- Additive. Rollback :
+-- Additive. Rollback (à jouer avant toute retouche manuelle des points de ces modèles,
+-- sinon il effacerait aussi ces retouches) :
 --   delete from public.chapter_template_points where template_id in (<les 14 identifiants ci-dessous>);
 
 do $$
