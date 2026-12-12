@@ -672,3 +672,8 @@ probabilité conditionnelle et réciproque de DM5, Σ et ȳ − a x̄ de DM6, tr
 ranger ; 0 erreur de console (une capture prise trop tôt montrait des formules vides, refaite).
 
 PR des fichiers mergée (#3896). Écart `q^{k−1} − q^k` inscrit au registre (V281).
+Brouillons créés en prod par David le 2026-12-12 : 02f4f4db (DM1), 582bece8 (DM2), f311cebd (DM3), fb3803b5 (DM4),
+d3b10d41 (DM5), 582f94b1 (DM6), relus en base (draft, T_COMP, sans nœud ni point, niveaux 3-4-3-4-5-5). Migration
+générée `20261212142819_questions_tcomp_7_demonstrations_rangement_tags.sql` et sa fixture : aucun refus ;
+`migrations-rangement-tags` vert (454), **rouge sans la migration** (5 tests du lot). Question d'accès : celle de la
+phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding bloquant (diff structurel identique au lot 6).
