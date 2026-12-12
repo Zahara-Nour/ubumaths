@@ -1,0 +1,43 @@
+{
+	"id": "5359e896-4499-42f9-86fe-3b881bacec0b",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > opérations",
+		"point": "TSPE-382"
+	},
+	"title": "Cours : énoncer les formes indéterminées",
+	"description": "Carte de cours : les quatre formes indéterminées",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les quatre formes indéterminées ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les **formes indéterminées** sont les cas où les règles d\\'opération ne permettent pas de conclure directement :\n\n$$\\infty-\\infty,\\qquad 0\\times\\infty,\\qquad \\frac{\\infty}{\\infty},\\qquad \\frac{0}{0}.$$",
+					"Pour « lever l\\'indétermination », on transforme l\\'écriture : par exemple, factoriser par le terme prépondérant."
+				]
+			},
+			"hint": "Une pour la somme, une pour le produit, deux pour le quotient."
+		},
+		{
+			"statement": "Qu\\'appelle-t-on une forme indéterminée, pour une limite de suite ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les **formes indéterminées** sont les cas où les règles d\\'opération ne permettent pas de conclure directement :\n\n$$\\infty-\\infty,\\qquad 0\\times\\infty,\\qquad \\frac{\\infty}{\\infty},\\qquad \\frac{0}{0}.$$",
+					"Pour « lever l\\'indétermination », on transforme l\\'écriture : par exemple, factoriser par le terme prépondérant."
+				]
+			},
+			"hint": "Pense à $n^2-n$ : chaque terme tend vers $+\\infty$."
+		}
+	],
+	"testSpecs": []
+}

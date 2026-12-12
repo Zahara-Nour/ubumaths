@@ -1,0 +1,127 @@
+{
+	"id": "a761613b-09c0-4960-9fcc-e1a54e362526",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > définition",
+		"point": "TSPE-378"
+	},
+	"title": "Cours : reconnaître la définition d'une limite infinie",
+	"description": "Question de cours : la définition de « tend vers +∞ » (ou −∞) parmi des pièges",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Laquelle de ces phrases est la définition de « la suite $(u_n)$ tend vers $+\\infty$ » ?\n\n```choix\n- tout intervalle $[A\\,;+\\infty[$ contient tous les termes $u_n$ à partir d\\'un certain rang\n- tout intervalle $[A\\,;+\\infty[$ contient au moins un terme $u_n$\n- tout intervalle $[A\\,;+\\infty[$ contient tous les termes $u_n$, dès $u_0$\n- il existe un intervalle $[A\\,;+\\infty[$ qui contient tous les termes $u_n$ à partir d'un certain rang\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aussi grand que soit $A$, les termes finissent par être tous au-dessus de $A$ : **tout** intervalle $[A\\,;+\\infty[$, **tous** les termes, **à partir d\\'un certain rang** (qui dépend de $A$).",
+					"« Au moins un terme » ne suffit pas : $u_n=n$ pour $n$ pair et $u_n=0$ sinon ne tend pas vers $+\\infty$."
+				]
+			},
+			"hint": "Deux mots comptent : « tout » intervalle, et « tous les termes à partir d'un certain rang »."
+		},
+		{
+			"statement": "Laquelle de ces phrases est la définition de « la suite $(u_n)$ tend vers $-\\infty$ » ?\n\n```choix\n- tout intervalle $]-\\infty\\,;A]$ contient tous les termes $u_n$ à partir d\\'un certain rang\n- tout intervalle $]-\\infty\\,;A]$ contient au moins un terme $u_n$\n- tout intervalle $]-\\infty\\,;A]$ contient tous les termes $u_n$, dès $u_0$\n- il existe un intervalle $]-\\infty\\,;A]$ qui contient tous les termes $u_n$ à partir d'un certain rang\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aussi petit que soit $A$, les termes finissent par être tous au-dessous de $A$ : **tout** intervalle $]-\\infty\\,;A]$, **tous** les termes, **à partir d\\'un certain rang**.",
+					"« Il existe un intervalle » dit seulement que la suite est majorée à partir d\\'un certain rang."
+				]
+			},
+			"hint": "Deux mots comptent : « tout » intervalle, et « tous les termes à partir d'un certain rang »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "définition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au moins un terme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dès u₀",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : il existe un intervalle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "définition",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au moins un terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dès u₀",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : il existe un intervalle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

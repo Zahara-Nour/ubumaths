@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 du lot proposée._
+_Mis à jour le 2026-12-12, lot des 24 modèles publié._
 
-- **État** : découpage + composition **validés** ; phase 0 du lot des 24 modèles **proposée** (section ci-dessous) ·
-  **Prochaine action** : après le go, worktree `series-tspe-suites`, gros lot (fichier `questions/`), simulation,
-  essai local, brouillons créés en prod par David · **En attente de David** : validation 3 (phase 0 du lot) ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; Préparation : outil manquant n° 121 ;
-  `niveauxAcceptes: ["T_COMP"]` · **Worktree / branche** : aucun (journal sur `main`).
-  Page : https://claude.ai/artifact/DoTBfV6UCWu3NEY3zQdQm4
+- **État** : 24 modèles neufs **publiés** en prod par David (statut relu en base : 24/24) · **Prochaine action** :
+  fichier de séries `scripts/series/chapitres/T_SPE-….json` (21 séries de la composition validée,
+  `niveauxAcceptes: ["T_COMP"]` pour `22d00398`, `9105f61f`, `f8b8ca36`), simulation, essai local, écriture en prod
+  par David · **En attente de David** : rien · **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ;
+  Préparation : attend l'outil n° 121 · **Worktree / branche** : à créer, `ubumaths-wt-series-tspe-suites-fichier`,
+  `feat/series-tspe-suites-fichier`.
 
 ---
 
@@ -157,9 +157,37 @@ des seuls admin et prof).
 
 Bilans : chaque neuf évaluable (toutes les cartes exclues) y entre une fois, comme prévu dans la composition.
 
+## Lot des modèles : écriture (2026-12-12)
+
+- Phase 0 validée par David (« je valide »).
+- Générateur `docs/wip/questions/series-tspe-suites.py` → `scripts/questions/tspe-series-suites/` : **24** modèles,
+  tous `T_SPE`, brouillons. Titres vérifiés absents de la prod.
+- Écarts à la phase 0 : A3 a une 4e variation **vraie** (le principe lui-même), sinon les trois « Faux » se
+  devinent ; A2 v2 initialise à $n\geqslant 3$ avec $2^n\geqslant 2n+1$ (fausse au rang 2, ce qui justifie le
+  rang) ; C1 : les trois bases deviennent une variable $a\in[3;9]$, plus une 2e variation (factoriser pour conclure) ;
+  B2 et J2 ont 2 variations chacun (J2 : croissante majorée, décroissante minorée) ; K1 : 2 variations choix
+  (extinction, croissance) et 1 case (stabilisation).
+- Rangement : nœuds relevés dans l'arbre ; D5 sous « Logique > Quantificateurs et négation > négation d'une
+  proposition » (seul nœud de TSPE-302) ; E1 sous « opérations » (nœud de TSPE-382) ; K1, K2 sous « Modèles
+  d'évolution » (nœud de TSPE-387).
+- Vérifié : `question:specs` 24/24 importables, 0 avertissement ; `create-questions` en simulation : 24 à créer ;
+  créés en base locale (copie des fichiers, scratchpad) ; aperçu admin des 24 (`pnpm voir --chrome`) : 0 erreur de
+  console (seule requête en échec : script d'analyse Vercel) ; vus : carte, étapes à ranger, deux cases, virgule
+  décimale.
+- Pièges : `\dots` refusé par MathLive → `\cdots` ; messages d'erreurs prévues écrits sous leur forme réécrite
+  (`k + 1`, `2 n - 1`, `1 - q`, `3 q`) ; listes de valeurs tirées en `a|b|c`, pas de pas `;500`.
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, points relevés, inventaire (47 modèles exportés et lus variation par variation),
   découpage et composition publiés sur une seule page.
 - 2026-12-12 : découpage et composition validés par David en une fois.
 - 2026-12-12 : phase 0 du lot des 24 modèles proposée (validation 3).
+- 2026-12-12 : phase 0 validée ; 24 modèles écrits, simulés, essayés en local.
+
+## Brouillons en prod et migration de rangement (2026-12-12)
+
+- David a créé les 24 brouillons en prod (`create-questions --publier`) : 24 créés, 0 mis à jour.
+- `migration-rangement.ts` : 24 modèles « rangé », aucun refus. Test `migrations-rangement-tags.test.ts` vert.
+- `db:migrate` par David ; 24/24 rangés et tagués. Relecture validée par David (« je valide »).
+- `publier-lot --publier` par David : 24/24 publiés (relu en base).

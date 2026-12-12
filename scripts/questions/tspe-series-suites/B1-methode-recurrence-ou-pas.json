@@ -1,0 +1,175 @@
+{
+	"id": "495d24d5-c054-4848-9f5e-db86cdc1257b",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Méthode : récurrence ou calcul direct ?",
+	"description": "Choisir la démarche sans calculer : récurrence, calcul direct ou exemple",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\\sqrt{u_n+6}$. On veut montrer que, pour tout entier naturel $n$, $0\\leqslant u_n\\leqslant 3$. Sans faire de calcul : quelle démarche est la plus adaptée ?\n\n```choix\n- un raisonnement par récurrence\n- un calcul direct de $u_n$ en fonction de $n$\n- calculer $u_0$, $u_1$ et $u_2$ et constater\n- donner un exemple d\\'entier $n$ qui convient\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque terme se calcule à partir du précédent, et la propriété est annoncée pour tout $n$ : on la fait passer d\\'un rang au suivant, par récurrence."
+				]
+			},
+			"hint": "Demande-toi d'abord : la propriété est-elle annoncée pour tout entier ? Et les termes sont-ils donnés en fonction de $n$ ou à partir du terme précédent ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n=3-\\dfrac{2}{n+1}$. On veut montrer que, pour tout entier naturel $n$, $u_n<3$. Sans faire de calcul : quelle démarche est la plus adaptée ?\n\n```choix\n- un calcul direct : étudier le signe de $\\dfrac{2}{n+1}$\n- un raisonnement par récurrence\n- calculer $u_0$, $u_1$ et $u_2$ et constater\n- donner un exemple d\\'entier $n$ qui convient\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n$ est donné en fonction de $n$ : on raisonne directement. Pour tout $n$, $\\dfrac{2}{n+1}>0$, donc $u_n<3$. Une récurrence serait possible, mais inutile."
+				]
+			},
+			"hint": "Demande-toi d'abord : la propriété est-elle annoncée pour tout entier ? Et les termes sont-ils donnés en fonction de $n$ ou à partir du terme précédent ?"
+		},
+		{
+			"statement": "On veut montrer qu\\'il existe un entier naturel $n$ tel que $2^n>1000$. Sans faire de calcul : quelle démarche est la plus adaptée ?\n\n```choix\n- donner un entier qui convient\n- un raisonnement par récurrence\n- démontrer que $2^n>1000$ pour tout entier naturel $n$\n- vérifier que $2^0>1000$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Il existe » : un seul exemple suffit. $2^{10}=1024>1000$.",
+					"Démontrer « pour tout $n$ » serait faux ici ($2^0=1$)."
+				]
+			},
+			"hint": "Une propriété « il existe » ne se démontre pas comme une propriété « pour tout »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "récurrence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : calcul direct",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constater",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exemple",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "calcul direct",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : récurrence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constater",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exemple",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un exemple",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : récurrence",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pour tout n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rang 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

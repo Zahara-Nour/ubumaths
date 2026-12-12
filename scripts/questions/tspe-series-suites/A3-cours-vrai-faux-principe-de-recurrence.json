@@ -1,0 +1,157 @@
+{
+	"id": "11afe257-e053-4c34-9aa2-410ddd788dc4",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Cours : vrai ou faux sur le principe de récurrence",
+	"description": "Question de cours : l'hérédité seule ne suffit pas, quelques cas non plus ; ce que l'on suppose dans l'hérédité",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour démontrer par récurrence que $P(n)$ est vraie pour tout entier naturel $n$, il suffit de démontrer l\\'hérédité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : sans initialisation, rien ne démarre. Exemple : $P(n)$ : « $10^n+1$ est un multiple de $9$ » est héréditaire, car $10^{k+1}+1=10(10^k+1)-9$, mais elle n\\'est vraie pour aucun $n$ ($10^0+1=2$)."
+				]
+			},
+			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."
+		},
+		{
+			"statement": "Si $P(0)$, $P(1)$ et $P(2)$ sont vraies, alors $P(n)$ est vraie pour tout entier naturel $n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : quelques cas vérifiés ne prouvent rien pour les suivants. Exemple : $P(n)$ : « $n<3$ » est vraie pour $n=0$, $1$ et $2$, et fausse pour $n=3$."
+				]
+			},
+			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."
+		},
+		{
+			"statement": "Dans l\\'hérédité, on suppose que $P(n)$ est vraie pour tout entier naturel $n$, puis on démontre $P(n+1)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : supposer $P(n)$ vraie pour tout $n$, c\\'est supposer ce que l\\'on veut démontrer. On fixe **un** entier $k$ tel que $P(k)$ est vraie, et on démontre $P(k+1)$."
+				]
+			},
+			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."
+		},
+		{
+			"statement": "Si $P(n_0)$ est vraie et si, pour tout entier $k\\geqslant n_0$, $P(k)$ vraie entraîne $P(k+1)$ vraie, alors $P(n)$ est vraie pour tout entier $n\\geqslant n_0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : c\\'est exactement le principe de récurrence (initialisation au rang $n_0$, hérédité, conclusion)."
+				]
+			},
+			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

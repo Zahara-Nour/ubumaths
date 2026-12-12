@@ -1,0 +1,213 @@
+{
+	"id": "2e08ee45-65d0-4fe1-a4b5-d9e9bd0f1205",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Récurrence : hérédité d'une divisibilité",
+	"description": "Hérédité de « aⁿ − 1 est un multiple de a − 1 » : terme ajouté, puis factorisation",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-1$ est un multiple de ${{eval:a-1}}$. Pour l\\'hérédité, on suppose que ${{a}}^k-1$ est un multiple de ${{eval:a-1}}$ pour un entier naturel $k$.\n\nComplète l'égalité :\n\n${{a}}^{k+1}-1={{a}}\\left({{a}}^k-1\\right)+?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Le développement donne ${{a}}^{k + 1} - {{a}}$, pas ${{a}}^{k + 1}$ : il faut encore ajouter quelque chose.",
+							"label": "Le −1 oublié"
+						},
+						{
+							"answer": "{{eval:1-a}}",
+							"message": "Vérifie le signe : on ajoute ce qu'il faut pour passer de $-{{a}}$ à $-1$.",
+							"label": "Erreur de signe"
+						},
+						{
+							"answer": "-1",
+							"message": "Développe ${{a}}\\left({{a}}^k-1\\right)$ : le $-1$ est lui aussi multiplié par ${{a}}$.",
+							"label": "Le −1 non multiplié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\left({{a}}^k-1\\right)={{a}}^{k+1}-{{a}}$.",
+					"Pour obtenir ${{a}}^{k+1}-1$, il faut ajouter ${{a}}-1={{eval:a-1}}$ : ${{a}}^{k+1}-1={{a}}\\left({{a}}^k-1\\right)+\\textcolor{{{color:primary.0}}}{ {{eval:a-1}} }$.",
+					"Les deux termes sont des multiples de ${{eval:a-1}}$ : leur somme aussi."
+				]
+			},
+			"hint": "Développe ${{a}}\\left({{a}}^k-1\\right)$ et compare le résultat à ${{a}}^{k+1}-1$ : il manque un nombre."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-1$ est un multiple de ${{eval:a-1}}$. Pour l\\'hérédité, on suppose que ${{a}}^k-1$ est un multiple de ${{eval:a-1}}$ pour un entier naturel $k$. On écrit ${{a}}^k-1={{eval:a-1}}q$, avec $q$ entier.\n\nOn a ${{a}}^{k+1}-1={{a}}\\left({{a}}^k-1\\right)+{{eval:a-1}}$. Complète :\n\n${{a}}^{k+1}-1={{eval:a-1}}\\left(?\\right)$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}q+1",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}q",
+							"message": "Le ${{eval:a-1}}$ ajouté se factorise aussi : ${{eval:a-1}}={{eval:a-1}}\\times 1$.",
+							"label": "Le terme ajouté oublié"
+						},
+						{
+							"answer": "q+1",
+							"message": "Le facteur ${{a}}$ ne porte que sur ${{eval:a-1}} q$, pas sur le terme ajouté.",
+							"label": "Le facteur a oublié"
+						},
+						{
+							"answer": "{{a}}q+{{eval:a-1}}",
+							"message": "Factorise tout par ${{eval:a-1}}$ : il ne doit plus rester de ${{eval:a-1}}$ à part.",
+							"label": "Terme ajouté non factorisé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^{k+1}-1={{a}}\\times{{eval:a-1}}q+{{eval:a-1}}={{eval:a-1}}\\left(\\textcolor{{{color:primary.0}}}{ {{a}}q+1 }\\right)$.",
+					"${{a}}q+1$ est un entier : ${{a}}^{k+1}-1$ est un multiple de ${{eval:a-1}}$, la propriété est héréditaire."
+				]
+			},
+			"hint": "Remplace ${{a}}^k-1$ par ${{eval:a-1}}q$, puis mets ${{eval:a-1}}$ en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : a = 4 → 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le −1 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le développement donne $4^{k + 1} - 4$, pas $4^{k + 1}$ : il faut encore ajouter quelque chose."
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on ajoute ce qu'il faut pour passer de $-4$ à $-1$."
+			}
+		},
+		{
+			"description": "Erreur : −1 non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe $4\\left(4^k-1\\right)$ : le $-1$ est lui aussi multiplié par $4$."
+			}
+		},
+		{
+			"description": "v0 : a = 7 → 6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : a = 4 → 4q + 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4q+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : 1 + 4q accepté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1+4q"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : terme ajouté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4q"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $3$ ajouté se factorise aussi : $3=3\\times 1$."
+			}
+		},
+		{
+			"description": "Erreur : facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["q+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $4$ ne porte que sur $3 q$, pas sur le terme ajouté."
+			}
+		},
+		{
+			"description": "Erreur : non factorisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4q+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Factorise tout par $3$ : il ne doit plus rester de $3$ à part."
+			}
+		}
+	]
+}

@@ -1,0 +1,180 @@
+{
+	"id": "77137730-6914-4644-a097-3726446302ac",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Cours : selon q, la suite qⁿ converge, tend vers 0 ou n'a pas de limite",
+	"description": "Question de cours : valeurs de q pour lesquelles qⁿ converge, tend vers 0, n'a pas de limite (q négatif compris)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour quelles valeurs du réel $q$ la suite $(q^n)$ converge-t-elle ?\n\n```choix\n- $-1<q\\leqslant 1$\n- $-1<q<1$\n- $q<1$\n- $0<q\\leqslant 1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $-1<q<1$, $q^n$ tend vers $0$ ; si $q=1$, la suite est constante égale à $1$ : elle converge aussi.",
+					"Si $q\\leqslant -1$, elle n\\'a pas de limite ; si $q>1$, elle tend vers $+\\infty$."
+				]
+			},
+			"hint": "Teste quelques valeurs : $q=2$, $q=1$, $q=0{,}5$, $q=-0{,}5$, $q=-1$, $q=-2$."
+		},
+		{
+			"statement": "Pour quelles valeurs du réel $q$ la suite $(q^n)$ tend-elle vers $0$ ?\n\n```choix\n- $-1<q<1$\n- $0<q<1$\n- $q<1$\n- $-1\\leqslant q\\leqslant 1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $-1<q<1$, $q^n$ tend vers $0$, y compris pour $q$ négatif : les termes changent de signe mais se rapprochent de $0$.",
+					"Pour $q=-1$, la suite vaut $1$, $-1$, $1$… et pour $q=1$, elle vaut $1$."
+				]
+			},
+			"hint": "Teste quelques valeurs : $q=2$, $q=1$, $q=0{,}5$, $q=-0{,}5$, $q=-1$, $q=-2$."
+		},
+		{
+			"statement": "Pour quelles valeurs du réel $q$ la suite $(q^n)$ n\\'a-t-elle pas de limite ?\n\n```choix\n- $q\\leqslant -1$\n- $q<-1$\n- $q<0$\n- $q>1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $q\\leqslant -1$, les termes changent de signe sans se rapprocher de $0$ : pas de limite. C\\'est vrai aussi pour $q=-1$ ($1$, $-1$, $1$…).",
+					"Pour $q>1$, la suite a une limite : $+\\infty$."
+				]
+			},
+			"hint": "Teste quelques valeurs : $q=2$, $q=1$, $q=0{,}5$, $q=-0{,}5$, $q=-1$, $q=-2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "−1 < q ⩽ 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : q = 1 oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q < 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q positif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−1 < q < 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : q positif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q < 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bornes comprises",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "q ⩽ −1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −1 oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q < 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q > 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

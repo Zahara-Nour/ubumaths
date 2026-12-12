@@ -1,0 +1,127 @@
+{
+	"id": "510a040c-c3df-4d4d-ac0c-f804a50421c3",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > définition",
+		"point": "TSPE-380"
+	},
+	"title": "Cours : reconnaître la définition d'une suite convergente",
+	"description": "Question de cours : la définition de « converge vers ℓ » parmi des pièges",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Laquelle de ces phrases est la définition de « la suite $(u_n)$ converge vers le réel $\\ell$ » ?\n\n```choix\n- tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$ à partir d'un certain rang\n- l\\'intervalle $[\\ell-1\\,;\\ell+1]$ contient tous les termes $u_n$ à partir d\\'un certain rang\n- tout intervalle ouvert contenant $\\ell$ contient au moins un terme $u_n$\n- tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$, dès $u_0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aussi petit que soit l\\'intervalle ouvert autour de $\\ell$, les termes finissent par y être tous : **tout** intervalle, **tous** les termes, **à partir d\\'un certain rang**.",
+					"Un seul intervalle fixé comme $[\\ell-1\\,;\\ell+1]$ ne suffit pas : la suite constante $u_n=\\ell+0{,}5$ y reste sans tendre vers $\\ell$."
+				]
+			},
+			"hint": "La définition parle de **tout** intervalle ouvert contenant la limite, aussi petit soit-il, et de tous les termes à partir d'un certain rang."
+		},
+		{
+			"statement": "Laquelle de ces phrases dit que la suite $(u_n)$ converge vers $2$ ?\n\n```choix\n- pour tout réel $r>0$, l\\'intervalle $]2-r\\,;2+r[$ contient tous les termes $u_n$ à partir d'un certain rang\n- l\\'intervalle $]1\\,;3[$ contient tous les termes $u_n$ à partir d\\'un certain rang\n- pour tout réel $r>0$, l\\'intervalle $]2-r\\,;2+r[$ contient au moins un terme $u_n$\n- les termes $u_n$ se rapprochent de $2$ en restant tous inférieurs à $2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les intervalles $]2-r\\,;2+r[$, pour tous les $r>0$, sont des intervalles ouverts contenant $2$, aussi petits que l\\'on veut : c\\'est la définition.",
+					"$]1\\,;3[$ seul ne suffit pas ($u_n=2{,}5$ y reste), et une suite convergente peut avoir des termes au-dessus de sa limite."
+				]
+			},
+			"hint": "La définition parle de **tout** intervalle ouvert contenant la limite, aussi petit soit-il, et de tous les termes à partir d'un certain rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "définition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intervalle fixé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au moins un terme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dès u₀",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pour tout r",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intervalle fixé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au moins un terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : termes inférieurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
