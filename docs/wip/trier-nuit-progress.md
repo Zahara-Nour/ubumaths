@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, nuit du 2026-12-12 triée (PR `test/verifs-nuit-2026-12-12`)._
+_Mis à jour le 2026-12-12, après #3890._
 
-- **État** : nuit du 2026-12-12 triée : 3 défauts du test (1 périmé par edd2beaceb, 1 décor laissé par `programme.spec`, 1 course Blockly), 1 vrai défaut (E104, compteur des notifications), 2 à surveiller (`cahier-encadres` Android, `#1394` iPhone).
-- **Prochaine action** : David merge la PR (`pnpm pr:merger <n>`, la skill ne merge jamais) ; la nuit suivante dira si `cahier-encadres` Android et `#1394` iPhone reviennent.
+- **État** : nuit du 2026-12-12 triée et mergée (#3890) : 3 défauts du test (1 périmé par edd2beaceb, 1 décor laissé par `programme.spec`, 1 course Blockly), 1 vrai défaut (E104, compteur des notifications), 2 à surveiller.
+- **Prochaine action** : la nuit suivante dira si `cahier-encadres` « Activité ▾ » (Android) et `chapitres #1394` (iPhone) reviennent.
 - **En attente de David** : la question de l'échéance devenue hors des jours de cours (nuit du 11) ; David revoit tout le travail à faire, réponse plus tard.
 - **Pièges en cours** : WebKit interdit de jour ; un projet à la fois pour rejouer (`programme`, `constructions-droits`) ; `programme.spec` prend maintenant le niveau d'origine dans la classe de l'élève.
-- **Worktree / branche** : `ubumaths-wt-trier-nuit-2026-12-12` · `test/verifs-nuit-2026-12-12`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
