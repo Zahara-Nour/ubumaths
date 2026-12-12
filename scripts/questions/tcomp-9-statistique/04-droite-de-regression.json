@@ -1,0 +1,357 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-327"
+	},
+	"title": "Déterminer une droite de régression",
+	"description": "Calculatrice : coefficients arrondis au centième (cases), tableur DROITEREG (cases), par calcul avec les formules données : moyennes, a, b (cases), b par le point moyen (cases)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour une série statistique à deux variables, la calculatrice affiche les coefficients de la droite des moindres carrés $y=ax+b$ :\n\n$a={{eval:A/10000;d}}$ et $b={{eval:B/10000;d}}$.\n\nDonne l'équation de cette droite, coefficients arrondis au centième.\n\n$y=?\\,x+?$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "15001..49999"
+				},
+				{
+					"name": "B",
+					"expression": "50001..199999"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(A/100)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(A/100)/100;d}}",
+							"message": "Tu as tronqué : pour arrondir au centième, regarde le chiffre des millièmes.",
+							"label": "Troncature"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:round(B/100)/100;d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La calculatrice fait le calcul des moindres carrés : il reste à arrondir.",
+					"Au centième, on regarde le chiffre des millièmes : $a\\approx{{eval:round(A/100)/100;d}}$ et $b\\approx{{eval:round(B/100)/100;d}}$.",
+					"La droite des moindres carrés est $\\textcolor{{{color:primary.0}}}{y={{eval:round(A/100)/100;d}}x+{{eval:round(B/100)/100;d}}}$."
+				]
+			},
+			"hint": "Arrondir au centième : deux chiffres après la virgule, en regardant le troisième.",
+			"conditions": ["mod(A, 100) > 50", "mod(B, 100) < 50", "mod(B, 100) > 0"]
+		},
+		{
+			"statement": "Dans un tableur, la fonction DROITEREG appliquée à une série à deux variables renvoie, **dans cet ordre**, la pente puis l'ordonnée à l'origine de la droite des moindres carrés :\n\n| | A | B |\n|---|---|---|\n| 1 | ${{eval:P/10;d}}$ | ${{eval:O/10;d}}$ |\n\nDonne l'équation de cette droite.\n\n$y=?\\,x+?$",
+			"variables": [
+				{
+					"name": "P",
+					"expression": "11..49"
+				},
+				{
+					"name": "O",
+					"expression": "51..199"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:P/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:O/10;d}}",
+							"message": "La fonction renvoie d'abord la pente : c'est le coefficient de x.",
+							"label": "Inversion"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:O/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:P/10;d}}",
+							"message": "La fonction renvoie l'ordonnée à l'origine en second : c'est le terme constant.",
+							"label": "Inversion"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est le coefficient $a$ de $x$, l'ordonnée à l'origine le terme constant $b$.",
+					"La droite des moindres carrés est $\\textcolor{{{color:primary.0}}}{y={{eval:P/10;d}}x+{{eval:O/10;d}}}$."
+				]
+			},
+			"hint": "Dans $y=ax+b$, lequel des deux nombres est la pente ?",
+			"conditions": ["mod(P, 10) > 0", "mod(O, 10) > 0"]
+		},
+		{
+			"statement": "On considère la série statistique à deux variables suivante.\n\n| $x_i$ | ${{eval:x0+0*h}}$ | ${{eval:x0+1*h}}$ | ${{eval:x0+2*h}}$ | ${{eval:x0+3*h}}$ | ${{eval:x0+4*h}}$ |\n|---|---|---|---|---|---|\n| $y_i$ | ${{eval:a0*(x0+0*h)+b0+s*(1)}}$ | ${{eval:a0*(x0+1*h)+b0+s*(-2)}}$ | ${{eval:a0*(x0+2*h)+b0+s*(0)}}$ | ${{eval:a0*(x0+3*h)+b0+s*(2)}}$ | ${{eval:a0*(x0+4*h)+b0+s*(-1)}}$ |\n\nLa droite des moindres carrés a pour équation $y=ax+b$, avec $a=\\dfrac{\\sum (x_i-\\overline{x})(y_i-\\overline{y})}{\\sum (x_i-\\overline{x})^2}$ et $b=\\overline{y}-a\\,\\overline{x}$.\n\nCalcule $\\overline{x}$, $\\overline{y}$, puis $a$ et $b$.\n\n$\\overline{x}=?$, $\\overline{y}=?$, $a=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "1..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				},
+				{
+					"name": "a0",
+					"expression": "2..6"
+				},
+				{
+					"name": "b0",
+					"expression": "5..15"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0+2*h}}"
+				},
+				{
+					"expectedAnswer": "{{eval:a0*(x0+2*h)+b0}}"
+				},
+				{
+					"expectedAnswer": "{{a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*h^2*a0}}",
+							"message": "Tu as donné le numérateur : divise-le par la somme des carrés des écarts des x à leur moyenne.",
+							"label": "Numérateur"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a0*(x0+2*h)+b0}}",
+							"message": "b = ȳ − a x̄ : on retranche le produit a x̄ à la moyenne des y.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{x}={{eval:x0+2*h}}$ et $\\overline{y}={{eval:a0*(x0+2*h)+b0}}$.",
+					"Écarts $x_i-\\overline{x}$ : ${{eval:-2*h}} ; {{eval:-1*h}} ; {{eval:0*h}} ; {{eval:1*h}} ; {{eval:2*h}}$ ; écarts $y_i-\\overline{y}$ : ${{eval:a0*-2*h+s*(1)}} ; {{eval:a0*-1*h+s*(-2)}} ; {{eval:a0*0*h+s*(0)}} ; {{eval:a0*1*h+s*(2)}} ; {{eval:a0*2*h+s*(-1)}}$.",
+					"$\\sum (x_i-\\overline{x})(y_i-\\overline{y})={{eval:10*h^2*a0}}$ et $\\sum (x_i-\\overline{x})^2={{eval:10*h^2}}$, donc $a=\\textcolor{{{color:primary.0}}}{{{a0}}}$.",
+					"$b={{eval:a0*(x0+2*h)+b0}}-{{a0}}\\times{{eval:x0+2*h}}=\\textcolor{{{color:primary.0}}}{{{b0}}}$ : la droite est $y={{a0}}x+{{b0}}$."
+				]
+			},
+			"hint": "Commence par les moyennes, puis écris les écarts à la moyenne de chaque valeur."
+		},
+		{
+			"statement": "On considère la série statistique à deux variables suivante.\n\n| $x_i$ | ${{eval:10*x0+10}}$ | ${{eval:10*x0+20}}$ | ${{eval:10*x0+30}}$ | ${{eval:10*x0+40}}$ | ${{eval:10*x0+50}}$ |\n|---|---|---|---|---|---|\n| $y_i$ | ${{eval:A*(x0+1)+b0+s*(1)}}$ | ${{eval:A*(x0+2)+b0+s*(-2)}}$ | ${{eval:A*(x0+3)+b0+s*(0)}}$ | ${{eval:A*(x0+4)+b0+s*(2)}}$ | ${{eval:A*(x0+5)+b0+s*(-1)}}$ |\n\nLa calculatrice donne le coefficient directeur de la droite des moindres carrés : $a={{eval:A/10;d}}$.\n\nCalcule les coordonnées du point moyen $G\\left(\\overline{x}\\,;\\overline{y}\\right)$, puis $b$, sachant que la droite passe par $G$.\n\n$\\overline{x}=?$, $\\overline{y}=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0..2"
+				},
+				{
+					"name": "A",
+					"expression": "11..29"
+				},
+				{
+					"name": "b0",
+					"expression": "5..30"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*x0+30}}"
+				},
+				{
+					"expectedAnswer": "{{eval:A*(x0+3)+b0}}"
+				},
+				{
+					"expectedAnswer": "{{b0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*A*(x0+3)+b0}}",
+							"message": "b = ȳ − a x̄ : on retranche le produit a x̄ à la moyenne des y.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:A*(x0+3)+b0-10*x0-30}}",
+							"message": "La droite passe par G : ȳ = a x̄ + b, donc b = ȳ − a x̄ ; tu as oublié le facteur a.",
+							"label": "Facteur a oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{x}={{eval:10*x0+30}}$ et $\\overline{y}={{eval:A*(x0+3)+b0}}$.",
+					"La droite passe par $G$ : $\\overline{y}=a\\,\\overline{x}+b$, donc $b=\\overline{y}-a\\,\\overline{x}$.",
+					"$b={{eval:A*(x0+3)+b0}}-{{eval:A/10;d}}\\times{{eval:10*x0+30}}=\\textcolor{{{color:primary.0}}}{{{b0}}}$."
+				]
+			},
+			"hint": "La droite des moindres carrés passe par le point moyen : remplace $x$ et $y$ par $\\overline{x}$ et $\\overline{y}$ dans $y=ax+b$.",
+			"conditions": ["mod(A, 10) > 0"]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a = 2,3471 → 2,35 ; b = 15,0823 → 15,08",
+			"variationIndex": 0,
+			"variables": {
+				"A": "23471",
+				"B": "150823"
+			},
+			"answers": ["2,35", "15,08"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : troncature (2,34)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "23471",
+				"B": "150823"
+			},
+			"answers": ["2,34", "15,08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tronqué : pour arrondir au centième, regarde le chiffre des millièmes."
+			}
+		},
+		{
+			"description": "Tableur : 2,4 et 15,3",
+			"variationIndex": 1,
+			"variables": {
+				"P": "24",
+				"O": "153"
+			},
+			"answers": ["2,4", "15,3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : inversion",
+			"variationIndex": 1,
+			"variables": {
+				"P": "24",
+				"O": "153"
+			},
+			"answers": ["15,3", "2,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction renvoie d'abord la pente : c'est le coefficient de x."
+			}
+		},
+		{
+			"description": "Calcul : 4, 19, 3, 7",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "2",
+				"h": "1",
+				"a0": "3",
+				"b0": "7",
+				"s": "1"
+			},
+			"answers": ["4", "19", "3", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : numérateur 30",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "2",
+				"h": "1",
+				"a0": "3",
+				"b0": "7",
+				"s": "1"
+			},
+			"answers": ["4", "19", "30", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le numérateur : divise-le par la somme des carrés des écarts des x à leur moyenne."
+			}
+		},
+		{
+			"description": "Erreur : b = ȳ + a x̄",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "2",
+				"h": "1",
+				"a0": "3",
+				"b0": "7",
+				"s": "1"
+			},
+			"answers": ["4", "19", "3", "31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "b = ȳ − a x̄ : on retranche le produit a x̄ à la moyenne des y."
+			}
+		},
+		{
+			"description": "Point moyen : 40, 104, 12",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "1",
+				"A": "23",
+				"b0": "12",
+				"s": "2"
+			},
+			"answers": ["40", "104", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe (196)",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "1",
+				"A": "23",
+				"b0": "12",
+				"s": "2"
+			},
+			"answers": ["40", "104", "196"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "b = ȳ − a x̄ : on retranche le produit a x̄ à la moyenne des y."
+			}
+		},
+		{
+			"description": "Erreur : facteur a oublié (64)",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "1",
+				"A": "23",
+				"b0": "12",
+				"s": "2"
+			},
+			"answers": ["40", "104", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par G : ȳ = a x̄ + b, donc b = ȳ − a x̄ ; tu as oublié le facteur a."
+			}
+		}
+	]
+}

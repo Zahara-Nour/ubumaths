@@ -1,0 +1,1241 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > déciles et rapport interdécile",
+		"point": "TCOMP-202"
+	},
+	"title": "Déterminer les déciles D1 et D9",
+	"description": "Définition (choix), 20 valeurs rangées (cases), 25 valeurs non rangées, rang 3 et 23 (cases), tableau d'effectifs cumulés (cases), lecture sur le polygone des fréquences cumulées (cases), interpréter D9 (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le **premier décile** $D_1$ d'une série statistique est :\n\n```choix\n- la plus petite valeur de la série telle qu'au moins $10\\,\\%$ des valeurs lui soient inférieures ou égales ;\n- la moyenne des $10\\,\\%$ plus petites valeurs ;\n- la plus petite valeur telle qu'au moins $10\\,\\%$ des valeurs lui soient supérieures ou égales ;\n- $10\\,\\%$ de la plus grande valeur de la série.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On range la série dans l'ordre croissant, comme pour la médiane et les quartiles.",
+					"$D_1$ est $\\textcolor{{{color:primary.0}}}{\\text{la plus petite valeur dépassée ou atteinte par au moins }10\\,\\%}$ des valeurs ; de même, $D_9$ est la plus petite valeur telle qu'au moins $90\\,\\%$ des valeurs lui soient inférieures ou égales."
+				]
+			},
+			"hint": "Le premier quartile se définit avec $25\\,\\%$ : remplace $25\\,\\%$ par $10\\,\\%$."
+		},
+		{
+			"statement": "Voici les revenus annuels, en milliers d'euros, de $20$ personnes, rangés dans l'ordre croissant :\n\n${{v1}}$ ; ${{v2}}$ ; ${{v3}}$ ; ${{v4}}$ ; ${{v5}}$ ; ${{v6}}$ ; ${{v7}}$ ; ${{v8}}$ ; ${{v9}}$ ; ${{v10}}$ ; ${{v11}}$ ; ${{v12}}$ ; ${{v13}}$ ; ${{v14}}$ ; ${{v15}}$ ; ${{v16}}$ ; ${{v17}}$ ; ${{v18}}$ ; ${{v19}}$ ; ${{v20}}$.\n\nDétermine le premier décile $D_1$ et le neuvième décile $D_9$.\n\n$D_1=?~\\text{k€}$ et $D_9=?~\\text{k€}$",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "10..14"
+				},
+				{
+					"name": "d1",
+					"expression": "1..4"
+				},
+				{
+					"name": "d2",
+					"expression": "1..4"
+				},
+				{
+					"name": "d3",
+					"expression": "1..4"
+				},
+				{
+					"name": "d4",
+					"expression": "1..4"
+				},
+				{
+					"name": "d5",
+					"expression": "1..4"
+				},
+				{
+					"name": "d6",
+					"expression": "1..4"
+				},
+				{
+					"name": "d7",
+					"expression": "1..4"
+				},
+				{
+					"name": "d8",
+					"expression": "1..4"
+				},
+				{
+					"name": "d9",
+					"expression": "1..4"
+				},
+				{
+					"name": "d10",
+					"expression": "1..4"
+				},
+				{
+					"name": "d11",
+					"expression": "1..4"
+				},
+				{
+					"name": "d12",
+					"expression": "1..4"
+				},
+				{
+					"name": "d13",
+					"expression": "1..4"
+				},
+				{
+					"name": "d14",
+					"expression": "1..4"
+				},
+				{
+					"name": "d15",
+					"expression": "1..4"
+				},
+				{
+					"name": "d16",
+					"expression": "1..4"
+				},
+				{
+					"name": "d17",
+					"expression": "1..4"
+				},
+				{
+					"name": "d18",
+					"expression": "1..4"
+				},
+				{
+					"name": "d19",
+					"expression": "1..4"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:v1+d1"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:v2+d2"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:v3+d3"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:v4+d4"
+				},
+				{
+					"name": "v6",
+					"expression": "eval:v5+d5"
+				},
+				{
+					"name": "v7",
+					"expression": "eval:v6+d6"
+				},
+				{
+					"name": "v8",
+					"expression": "eval:v7+d7"
+				},
+				{
+					"name": "v9",
+					"expression": "eval:v8+d8"
+				},
+				{
+					"name": "v10",
+					"expression": "eval:v9+d9"
+				},
+				{
+					"name": "v11",
+					"expression": "eval:v10+d10"
+				},
+				{
+					"name": "v12",
+					"expression": "eval:v11+d11"
+				},
+				{
+					"name": "v13",
+					"expression": "eval:v12+d12"
+				},
+				{
+					"name": "v14",
+					"expression": "eval:v13+d13"
+				},
+				{
+					"name": "v15",
+					"expression": "eval:v14+d14"
+				},
+				{
+					"name": "v16",
+					"expression": "eval:v15+d15"
+				},
+				{
+					"name": "v17",
+					"expression": "eval:v16+d16"
+				},
+				{
+					"name": "v18",
+					"expression": "eval:v17+d17"
+				},
+				{
+					"name": "v19",
+					"expression": "eval:v18+d18"
+				},
+				{
+					"name": "v20",
+					"expression": "eval:v19+d19"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v2}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"message": "Tu as donné le rang : le décile est la valeur placée à ce rang dans la série rangée.",
+							"label": "Rang"
+						},
+						{
+							"answer": "{{v1}}",
+							"message": "C'est la plus petite valeur : elle ne regroupe pas encore 10 % des valeurs de la série.",
+							"label": "Première valeur"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{v18}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v19}}",
+							"message": "Le rang de D9 se compte depuis la plus petite valeur : c'est 90 % de l'effectif total.",
+							"label": "Compté depuis le haut"
+						},
+						{
+							"answer": "18",
+							"message": "Tu as donné le rang : le décile D9 est la valeur placée à ce rang dans la série rangée.",
+							"label": "Rang"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10\\,\\%$ de $20$ font $2$ : $D_1$ est la $2^\\text{e}$ valeur. $90\\,\\%$ de $20$ font $18$ : $D_9$ est la $18^\\text{e}$ valeur.",
+					"$D_1=\\textcolor{{{color:primary.0}}}{{{v2}}}~\\text{k€}$ et $D_9=\\textcolor{{{color:primary.0}}}{{{v18}}}~\\text{k€}$."
+				]
+			},
+			"hint": "Calcule $10\\,\\%$ et $90\\,\\%$ de l'effectif : ce sont les rangs des deux déciles."
+		},
+		{
+			"statement": "Voici les salaires annuels, en milliers d'euros, des $25$ salariés d'une entreprise :\n\n${{v14}}$ ; ${{v3}}$ ; ${{v21}}$ ; ${{v7}}$ ; ${{v25}}$ ; ${{v1}}$ ; ${{v18}}$ ; ${{v10}}$ ; ${{v23}}$ ; ${{v5}}$ ; ${{v16}}$ ; ${{v12}}$ ; ${{v2}}$ ; ${{v20}}$ ; ${{v9}}$ ; ${{v24}}$ ; ${{v6}}$ ; ${{v13}}$ ; ${{v22}}$ ; ${{v4}}$ ; ${{v17}}$ ; ${{v11}}$ ; ${{v19}}$ ; ${{v8}}$ ; ${{v15}}$.\n\nDétermine le premier décile $D_1$ et le neuvième décile $D_9$.\n\n$D_1=?~\\text{k€}$ et $D_9=?~\\text{k€}$",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "16..20"
+				},
+				{
+					"name": "d1",
+					"expression": "1..3"
+				},
+				{
+					"name": "d2",
+					"expression": "1..3"
+				},
+				{
+					"name": "d3",
+					"expression": "1..3"
+				},
+				{
+					"name": "d4",
+					"expression": "1..3"
+				},
+				{
+					"name": "d5",
+					"expression": "1..3"
+				},
+				{
+					"name": "d6",
+					"expression": "1..3"
+				},
+				{
+					"name": "d7",
+					"expression": "1..3"
+				},
+				{
+					"name": "d8",
+					"expression": "1..3"
+				},
+				{
+					"name": "d9",
+					"expression": "1..3"
+				},
+				{
+					"name": "d10",
+					"expression": "1..3"
+				},
+				{
+					"name": "d11",
+					"expression": "1..3"
+				},
+				{
+					"name": "d12",
+					"expression": "1..3"
+				},
+				{
+					"name": "d13",
+					"expression": "1..3"
+				},
+				{
+					"name": "d14",
+					"expression": "1..3"
+				},
+				{
+					"name": "d15",
+					"expression": "1..3"
+				},
+				{
+					"name": "d16",
+					"expression": "1..3"
+				},
+				{
+					"name": "d17",
+					"expression": "1..3"
+				},
+				{
+					"name": "d18",
+					"expression": "1..3"
+				},
+				{
+					"name": "d19",
+					"expression": "1..3"
+				},
+				{
+					"name": "d20",
+					"expression": "1..3"
+				},
+				{
+					"name": "d21",
+					"expression": "1..3"
+				},
+				{
+					"name": "d22",
+					"expression": "1..3"
+				},
+				{
+					"name": "d23",
+					"expression": "1..3"
+				},
+				{
+					"name": "d24",
+					"expression": "1..3"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:v1+d1"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:v2+d2"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:v3+d3"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:v4+d4"
+				},
+				{
+					"name": "v6",
+					"expression": "eval:v5+d5"
+				},
+				{
+					"name": "v7",
+					"expression": "eval:v6+d6"
+				},
+				{
+					"name": "v8",
+					"expression": "eval:v7+d7"
+				},
+				{
+					"name": "v9",
+					"expression": "eval:v8+d8"
+				},
+				{
+					"name": "v10",
+					"expression": "eval:v9+d9"
+				},
+				{
+					"name": "v11",
+					"expression": "eval:v10+d10"
+				},
+				{
+					"name": "v12",
+					"expression": "eval:v11+d11"
+				},
+				{
+					"name": "v13",
+					"expression": "eval:v12+d12"
+				},
+				{
+					"name": "v14",
+					"expression": "eval:v13+d13"
+				},
+				{
+					"name": "v15",
+					"expression": "eval:v14+d14"
+				},
+				{
+					"name": "v16",
+					"expression": "eval:v15+d15"
+				},
+				{
+					"name": "v17",
+					"expression": "eval:v16+d16"
+				},
+				{
+					"name": "v18",
+					"expression": "eval:v17+d17"
+				},
+				{
+					"name": "v19",
+					"expression": "eval:v18+d18"
+				},
+				{
+					"name": "v20",
+					"expression": "eval:v19+d19"
+				},
+				{
+					"name": "v21",
+					"expression": "eval:v20+d20"
+				},
+				{
+					"name": "v22",
+					"expression": "eval:v21+d21"
+				},
+				{
+					"name": "v23",
+					"expression": "eval:v22+d22"
+				},
+				{
+					"name": "v24",
+					"expression": "eval:v23+d23"
+				},
+				{
+					"name": "v25",
+					"expression": "eval:v24+d24"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v2}}",
+							"message": "10 % de 25 ne tombe pas juste : on prend le rang entier suivant, pour atteindre au moins 10 %.",
+							"label": "Rang 2"
+						},
+						{
+							"answer": "{{v21}}",
+							"message": "Range d'abord la série dans l'ordre croissant : le rang se compte dans la série rangée.",
+							"label": "Série non rangée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{v23}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v22}}",
+							"message": "90 % de 25 ne tombe pas juste : on prend le rang entier suivant, pour atteindre au moins 90 %.",
+							"label": "Rang 22"
+						},
+						{
+							"answer": "{{v19}}",
+							"message": "Range d'abord la série dans l'ordre croissant : le rang se compte dans la série rangée.",
+							"label": "Série non rangée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On range la série : ${{v1}}$ ; ${{v2}}$ ; ${{v3}}$ ; ${{v4}}$ ; ${{v5}}$ ; ${{v6}}$ ; ${{v7}}$ ; ${{v8}}$ ; ${{v9}}$ ; ${{v10}}$ ; ${{v11}}$ ; ${{v12}}$ ; ${{v13}}$ ; ${{v14}}$ ; ${{v15}}$ ; ${{v16}}$ ; ${{v17}}$ ; ${{v18}}$ ; ${{v19}}$ ; ${{v20}}$ ; ${{v21}}$ ; ${{v22}}$ ; ${{v23}}$ ; ${{v24}}$ ; ${{v25}}$.",
+					"$10\\,\\%$ de $25$ font $2{,}5$ : on prend la $3^\\text{e}$ valeur. $90\\,\\%$ de $25$ font $22{,}5$ : on prend la $23^\\text{e}$ valeur.",
+					"$D_1=\\textcolor{{{color:primary.0}}}{{{v3}}}~\\text{k€}$ et $D_9=\\textcolor{{{color:primary.0}}}{{{v23}}}~\\text{k€}$."
+				]
+			},
+			"hint": "Range d'abord la série. $10\\,\\%$ de $25$ ne tombe pas juste : faut-il arrondir au rang inférieur ou supérieur pour atteindre au moins $10\\,\\%$ ?"
+		},
+		{
+			"statement": "Dans une entreprise de $50$ salariés, on a relevé le salaire annuel, en milliers d'euros.\n\n| Salaire (k€) | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ | ${{x4}}$ | ${{x5}}$ | ${{x6}}$ |\n|---|---|---|---|---|---|---|\n| Effectif | ${{n1}}$ | ${{n2}}$ | ${{n3}}$ | ${{n4}}$ | ${{n5}}$ | ${{n6}}$ |\n| Effectif cumulé croissant | ${{n1}}$ | ${{eval:n1+n2}}$ | ${{eval:n1+n2+n3}}$ | ${{eval:50-n5-n6}}$ | ${{eval:50-n6}}$ | $50$ |\n\nDétermine le premier décile $D_1$ et le neuvième décile $D_9$ des salaires.\n\n$D_1=?~\\text{k€}$ et $D_9=?~\\text{k€}$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "18..22"
+				},
+				{
+					"name": "p2",
+					"expression": "2..4"
+				},
+				{
+					"name": "p3",
+					"expression": "2..4"
+				},
+				{
+					"name": "p4",
+					"expression": "3..6"
+				},
+				{
+					"name": "p5",
+					"expression": "4..8"
+				},
+				{
+					"name": "p6",
+					"expression": "8..15"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+p2"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+p3"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+p4"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+p5"
+				},
+				{
+					"name": "x6",
+					"expression": "eval:x5+p6"
+				},
+				{
+					"name": "n1",
+					"expression": "2..4"
+				},
+				{
+					"name": "n2",
+					"expression": "5..9"
+				},
+				{
+					"name": "n5",
+					"expression": "4..8"
+				},
+				{
+					"name": "n6",
+					"expression": "2..4"
+				},
+				{
+					"name": "n3",
+					"expression": "12..18"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:50-n1-n2-n3-n5-n6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x2}}",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "Tu as donné un effectif : le décile est une valeur du caractère, lue sur la première ligne.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{x1}}",
+							"message": "L'effectif cumulé de cette valeur n'atteint pas encore 10 % des 50 salariés.",
+							"label": "Première valeur"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{x5}}",
+					"expectedErrors": [
+						{
+							"answer": "45",
+							"message": "Tu as donné un effectif : le décile est une valeur du caractère, lue sur la première ligne.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{x6}}",
+							"message": "Cherche la plus petite valeur dont l'effectif cumulé atteint 90 % de 50, soit 45.",
+							"label": "Dernière valeur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10\\,\\%$ de $50$ font $5$ : $D_1$ est la première valeur dont l'effectif cumulé atteint $5$ ; $90\\,\\%$ de $50$ font $45$ : $D_9$ est la première valeur dont l'effectif cumulé atteint $45$.",
+					"Effectifs cumulés : ${{n1}}<5\\leqslant {{eval:n1+n2}}$, donc $D_1=\\textcolor{{{color:primary.0}}}{{{x2}}}~\\text{k€}$ ; ${{eval:50-n5-n6}}<45\\leqslant {{eval:50-n6}}$, donc $D_9=\\textcolor{{{color:primary.0}}}{{{x5}}}~\\text{k€}$."
+				]
+			},
+			"hint": "Calcule $10\\,\\%$ et $90\\,\\%$ de $50$, puis cherche-les dans la ligne des effectifs cumulés.",
+			"conditions": ["n4 >= 8", "x5 != 45", "x6 != 45"]
+		},
+		{
+			"statement": "On a relevé le revenu annuel, en milliers d'euros, de $100$ ménages. Voici le polygone des fréquences cumulées croissantes.\n\n```frequences-cumulees\naxes: Revenu annuel (k€) ; Fréquence cumulée\n[{{eval:x0+0*h}} ; {{eval:x0+1*h}}[ = {{c1}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{eval:c2-c1}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{eval:c3-c2}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{eval:c4-c3}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{eval:c5-c4}}\n[{{eval:x0+5*h}} ; {{eval:x0+6*h}}[ = {{eval:100-c5}}\ndescription: Polygone des fréquences cumulées croissantes de six classes de revenus.\n```\n\nLis le premier décile $D_1$ et le neuvième décile $D_9$ des revenus.\n\n$D_1=?~\\text{k€}$ et $D_9=?~\\text{k€}$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "10..14"
+				},
+				{
+					"name": "h",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "u",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "6..14"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:10*(2-p)+a*(p-1)"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:10+5*u*(2-p)"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:90-5*w*(2-q)"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:90+b*(q-1)"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:5*m"
+				},
+				{
+					"name": "dun",
+					"expression": "eval:x0+p*h"
+				},
+				{
+					"name": "dneuf",
+					"expression": "eval:x0+(6-q)*h"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{dun}}",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"message": "Tu as donné une fréquence : le décile se lit en abscisse, sous le point d'ordonnée 10 %.",
+							"label": "Fréquence"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{dneuf}}",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"message": "Tu as donné une fréquence : le décile se lit en abscisse, sous le point d'ordonnée 90 %.",
+							"label": "Fréquence"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D_1$ est l'abscisse du point du polygone d'ordonnée $10\\,\\%$, $D_9$ celle du point d'ordonnée $90\\,\\%$.",
+					"Ici ces points sont des sommets du polygone : $D_1=\\textcolor{{{color:primary.0}}}{{{dun}}}~\\text{k€}$ et $D_9=\\textcolor{{{color:primary.0}}}{{{dneuf}}}~\\text{k€}$."
+				]
+			},
+			"hint": "Repère sur l'axe vertical $10\\,\\%$ et $90\\,\\%$, puis descends jusqu'à l'axe horizontal.",
+			"conditions": ["c3 > c2", "c4 > c3"]
+		},
+		{
+			"statement": "Dans une région, le neuvième décile des revenus annuels des ménages est $D_9={{d}}~\\text{k€}$.\n\nQue signifie ce nombre ?\n\n```choix\n- Au moins $90\\,\\%$ des ménages ont un revenu inférieur ou égal à ${{d}}~\\text{k€}$.\n- Au moins $90\\,\\%$ des ménages ont un revenu supérieur ou égal à ${{d}}~\\text{k€}$.\n- Le revenu moyen des ménages est ${{d}}~\\text{k€}$.\n- Au moins $10\\,\\%$ des ménages ont un revenu inférieur ou égal à ${{d}}~\\text{k€}$.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "45..80"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D_9$ est la plus petite valeur telle qu'au moins $90\\,\\%$ des valeurs lui soient inférieures ou égales.",
+					"Donc au moins $90\\,\\%$ des ménages ont un revenu d'au plus $\\textcolor{{{color:primary.0}}}{{{d}}}~\\text{k€}$ ; les $10\\,\\%$ les plus aisés ont au moins ${{d}}~\\text{k€}$."
+				]
+			},
+			"hint": "$D_9$ : « 9 » comme $90\\,\\%$ des valeurs, en dessous ou au niveau de $D_9$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : définition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : moyenne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "20 valeurs : D1 = v2, D9 = v18",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "11",
+				"d1": "2",
+				"d2": "1",
+				"d3": "3",
+				"d4": "2",
+				"d5": "2",
+				"d6": "1",
+				"d7": "3",
+				"d8": "2",
+				"d9": "2",
+				"d10": "1",
+				"d11": "3",
+				"d12": "2",
+				"d13": "2",
+				"d14": "1",
+				"d15": "3",
+				"d16": "2",
+				"d17": "2",
+				"d18": "1",
+				"d19": "3",
+				"v2": "13",
+				"v3": "14",
+				"v4": "17",
+				"v5": "19",
+				"v6": "21",
+				"v7": "22",
+				"v8": "25",
+				"v9": "27",
+				"v10": "29",
+				"v11": "30",
+				"v12": "33",
+				"v13": "35",
+				"v14": "37",
+				"v15": "38",
+				"v16": "41",
+				"v17": "43",
+				"v18": "45",
+				"v19": "46",
+				"v20": "49"
+			},
+			"answers": ["13", "45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rang 2",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "11",
+				"d1": "2",
+				"d2": "1",
+				"d3": "3",
+				"d4": "2",
+				"d5": "2",
+				"d6": "1",
+				"d7": "3",
+				"d8": "2",
+				"d9": "2",
+				"d10": "1",
+				"d11": "3",
+				"d12": "2",
+				"d13": "2",
+				"d14": "1",
+				"d15": "3",
+				"d16": "2",
+				"d17": "2",
+				"d18": "1",
+				"d19": "3",
+				"v2": "13",
+				"v3": "14",
+				"v4": "17",
+				"v5": "19",
+				"v6": "21",
+				"v7": "22",
+				"v8": "25",
+				"v9": "27",
+				"v10": "29",
+				"v11": "30",
+				"v12": "33",
+				"v13": "35",
+				"v14": "37",
+				"v15": "38",
+				"v16": "41",
+				"v17": "43",
+				"v18": "45",
+				"v19": "46",
+				"v20": "49"
+			},
+			"answers": ["2", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang : le décile est la valeur placée à ce rang dans la série rangée."
+			}
+		},
+		{
+			"description": "Erreur : D9 compté depuis le haut",
+			"variationIndex": 1,
+			"variables": {
+				"v1": "11",
+				"d1": "2",
+				"d2": "1",
+				"d3": "3",
+				"d4": "2",
+				"d5": "2",
+				"d6": "1",
+				"d7": "3",
+				"d8": "2",
+				"d9": "2",
+				"d10": "1",
+				"d11": "3",
+				"d12": "2",
+				"d13": "2",
+				"d14": "1",
+				"d15": "3",
+				"d16": "2",
+				"d17": "2",
+				"d18": "1",
+				"d19": "3",
+				"v2": "13",
+				"v3": "14",
+				"v4": "17",
+				"v5": "19",
+				"v6": "21",
+				"v7": "22",
+				"v8": "25",
+				"v9": "27",
+				"v10": "29",
+				"v11": "30",
+				"v12": "33",
+				"v13": "35",
+				"v14": "37",
+				"v15": "38",
+				"v16": "41",
+				"v17": "43",
+				"v18": "45",
+				"v19": "46",
+				"v20": "49"
+			},
+			"answers": ["13", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang de D9 se compte depuis la plus petite valeur : c'est 90 % de l'effectif total."
+			}
+		},
+		{
+			"description": "25 valeurs : D1 = v3, D9 = v23",
+			"variationIndex": 2,
+			"variables": {
+				"v1": "17",
+				"d1": "1",
+				"d2": "2",
+				"d3": "3",
+				"d4": "1",
+				"d5": "2",
+				"d6": "3",
+				"d7": "1",
+				"d8": "2",
+				"d9": "3",
+				"d10": "1",
+				"d11": "2",
+				"d12": "3",
+				"d13": "1",
+				"d14": "2",
+				"d15": "3",
+				"d16": "1",
+				"d17": "2",
+				"d18": "3",
+				"d19": "1",
+				"d20": "2",
+				"d21": "3",
+				"d22": "1",
+				"d23": "2",
+				"d24": "3",
+				"v2": "18",
+				"v3": "20",
+				"v4": "23",
+				"v5": "24",
+				"v6": "26",
+				"v7": "29",
+				"v8": "30",
+				"v9": "32",
+				"v10": "35",
+				"v11": "36",
+				"v12": "38",
+				"v13": "41",
+				"v14": "42",
+				"v15": "44",
+				"v16": "47",
+				"v17": "48",
+				"v18": "50",
+				"v19": "53",
+				"v20": "54",
+				"v21": "56",
+				"v22": "59",
+				"v23": "60",
+				"v24": "62",
+				"v25": "65"
+			},
+			"answers": ["20", "60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rang 2 (2,5 tronqué)",
+			"variationIndex": 2,
+			"variables": {
+				"v1": "17",
+				"d1": "1",
+				"d2": "2",
+				"d3": "3",
+				"d4": "1",
+				"d5": "2",
+				"d6": "3",
+				"d7": "1",
+				"d8": "2",
+				"d9": "3",
+				"d10": "1",
+				"d11": "2",
+				"d12": "3",
+				"d13": "1",
+				"d14": "2",
+				"d15": "3",
+				"d16": "1",
+				"d17": "2",
+				"d18": "3",
+				"d19": "1",
+				"d20": "2",
+				"d21": "3",
+				"d22": "1",
+				"d23": "2",
+				"d24": "3",
+				"v2": "18",
+				"v3": "20",
+				"v4": "23",
+				"v5": "24",
+				"v6": "26",
+				"v7": "29",
+				"v8": "30",
+				"v9": "32",
+				"v10": "35",
+				"v11": "36",
+				"v12": "38",
+				"v13": "41",
+				"v14": "42",
+				"v15": "44",
+				"v16": "47",
+				"v17": "48",
+				"v18": "50",
+				"v19": "53",
+				"v20": "54",
+				"v21": "56",
+				"v22": "59",
+				"v23": "60",
+				"v24": "62",
+				"v25": "65"
+			},
+			"answers": ["18", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "10 % de 25 ne tombe pas juste : on prend le rang entier suivant, pour atteindre au moins 10 %."
+			}
+		},
+		{
+			"description": "Erreur : série non rangée",
+			"variationIndex": 2,
+			"variables": {
+				"v1": "17",
+				"d1": "1",
+				"d2": "2",
+				"d3": "3",
+				"d4": "1",
+				"d5": "2",
+				"d6": "3",
+				"d7": "1",
+				"d8": "2",
+				"d9": "3",
+				"d10": "1",
+				"d11": "2",
+				"d12": "3",
+				"d13": "1",
+				"d14": "2",
+				"d15": "3",
+				"d16": "1",
+				"d17": "2",
+				"d18": "3",
+				"d19": "1",
+				"d20": "2",
+				"d21": "3",
+				"d22": "1",
+				"d23": "2",
+				"d24": "3",
+				"v2": "18",
+				"v3": "20",
+				"v4": "23",
+				"v5": "24",
+				"v6": "26",
+				"v7": "29",
+				"v8": "30",
+				"v9": "32",
+				"v10": "35",
+				"v11": "36",
+				"v12": "38",
+				"v13": "41",
+				"v14": "42",
+				"v15": "44",
+				"v16": "47",
+				"v17": "48",
+				"v18": "50",
+				"v19": "53",
+				"v20": "54",
+				"v21": "56",
+				"v22": "59",
+				"v23": "60",
+				"v24": "62",
+				"v25": "65"
+			},
+			"answers": ["56", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range d'abord la série dans l'ordre croissant : le rang se compte dans la série rangée."
+			}
+		},
+		{
+			"description": "Tableau : D1 = 23, D9 = 35",
+			"variationIndex": 3,
+			"variables": {
+				"x1": "20",
+				"p2": "3",
+				"p3": "2",
+				"p4": "4",
+				"p5": "6",
+				"p6": "11",
+				"x2": "23",
+				"x3": "25",
+				"x4": "29",
+				"x5": "35",
+				"x6": "46",
+				"n1": "3",
+				"n2": "6",
+				"n5": "6",
+				"n6": "3",
+				"n3": "15",
+				"n4": "17"
+			},
+			"answers": ["23", "35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : effectif 5",
+			"variationIndex": 3,
+			"variables": {
+				"x1": "20",
+				"p2": "3",
+				"p3": "2",
+				"p4": "4",
+				"p5": "6",
+				"p6": "11",
+				"x2": "23",
+				"x3": "25",
+				"x4": "29",
+				"x5": "35",
+				"x6": "46",
+				"n1": "3",
+				"n2": "6",
+				"n5": "6",
+				"n6": "3",
+				"n3": "15",
+				"n4": "17"
+			},
+			"answers": ["5", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un effectif : le décile est une valeur du caractère, lue sur la première ligne."
+			}
+		},
+		{
+			"description": "Erreur : dernière valeur",
+			"variationIndex": 3,
+			"variables": {
+				"x1": "20",
+				"p2": "3",
+				"p3": "2",
+				"p4": "4",
+				"p5": "6",
+				"p6": "11",
+				"x2": "23",
+				"x3": "25",
+				"x4": "29",
+				"x5": "35",
+				"x6": "46",
+				"n1": "3",
+				"n2": "6",
+				"n5": "6",
+				"n6": "3",
+				"n3": "15",
+				"n4": "17"
+			},
+			"answers": ["23", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la plus petite valeur dont l'effectif cumulé atteint 90 % de 50, soit 45."
+			}
+		},
+		{
+			"description": "Polygone : D1 = 20, D9 = 32",
+			"variationIndex": 4,
+			"variables": {
+				"x0": "12",
+				"h": "4",
+				"p": "2",
+				"q": "1",
+				"a": "4",
+				"b": "5",
+				"u": "3",
+				"w": "3",
+				"m": "10",
+				"c1": "4",
+				"c2": "10",
+				"c4": "75",
+				"c5": "90",
+				"c3": "50",
+				"dun": "20",
+				"dneuf": "32"
+			},
+			"answers": ["20", "32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Polygone : D1 = 16, D9 = 31",
+			"variationIndex": 4,
+			"variables": {
+				"x0": "11",
+				"h": "5",
+				"p": "1",
+				"q": "2",
+				"a": "4",
+				"b": "5",
+				"u": "3",
+				"w": "3",
+				"m": "10",
+				"c1": "10",
+				"c2": "25",
+				"c4": "90",
+				"c5": "95",
+				"c3": "50",
+				"dun": "16",
+				"dneuf": "31"
+			},
+			"answers": ["16", "31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : fréquence 10",
+			"variationIndex": 4,
+			"variables": {
+				"x0": "12",
+				"h": "4",
+				"p": "2",
+				"q": "1",
+				"a": "4",
+				"b": "5",
+				"u": "3",
+				"w": "3",
+				"m": "10",
+				"c1": "4",
+				"c2": "10",
+				"c4": "75",
+				"c5": "90",
+				"c3": "50",
+				"dun": "20",
+				"dneuf": "32"
+			},
+			"answers": ["10", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une fréquence : le décile se lit en abscisse, sous le point d'ordonnée 10 %."
+			}
+		},
+		{
+			"description": "Choix : au plus D9 pour 90 %",
+			"variationIndex": 5,
+			"variables": {
+				"d": "52"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : au moins D9",
+			"variationIndex": 5,
+			"variables": {
+				"d": "52"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,443 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > déciles et rapport interdécile",
+		"point": "TCOMP-331"
+	},
+	"title": "Le rapport interdécile D9 / D1",
+	"description": "Définition (choix), D9 / D1 calculé (case), interpréter le rapport (choix), deux pays comparés (choix), déciles lus sur un polygone puis rapport (cases)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le **rapport interdécile** d'une série statistique est :\n\n```choix\n- $\\dfrac{D_9}{D_1}$\n- $D_9-D_1$\n- $\\dfrac{D_1}{D_9}$\n- $\\dfrac{Q_3}{Q_1}$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rapport interdécile compare le haut et le bas de la série par un **quotient**.",
+					"C'est $\\textcolor{{{color:primary.0}}}{\\dfrac{D_9}{D_1}}$, toujours supérieur ou égal à $1$. La différence $D_9-D_1$ est l'écart interdécile."
+				]
+			},
+			"hint": "« Rapport » : on divise. Lequel des deux déciles est le plus grand ?"
+		},
+		{
+			"statement": "Dans un pays, les revenus annuels des ménages ont pour premier décile $D_1={{d1}}~\\text{k€}$ et pour neuvième décile $D_9={{d9}}~\\text{k€}$.\n\nCalcule le rapport interdécile.\n\n$?$",
+			"variables": [
+				{
+					"name": "d1",
+					"expression": "10|12|14|16|18"
+				},
+				{
+					"name": "r",
+					"expression": "25|30|35|40|45"
+				},
+				{
+					"name": "d9",
+					"expression": "eval:d1*r/10"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d9-d1}}",
+							"message": "Tu as calculé l'écart D9 − D1 : le rapport interdécile est le quotient D9 / D1.",
+							"label": "Écart"
+						},
+						{
+							"answer": "{{eval:d1/d9;d}}",
+							"message": "Tu as calculé D1 / D9 : le rapport interdécile met D9 au numérateur, il est supérieur à 1.",
+							"label": "Inverse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rapport interdécile est $\\dfrac{D_9}{D_1}$.",
+					"$\\dfrac{ {{d9}} }{ {{d1}} }=\\textcolor{{{color:primary.0}}}{{{eval:r/10;d}}}$ : le seuil des $10\\,\\%$ les plus aisés est ${{eval:r/10;d}}$ fois celui des $10\\,\\%$ les plus modestes."
+				]
+			},
+			"hint": "Divise $D_9$ par $D_1$."
+		},
+		{
+			"statement": "Dans une ville, le rapport interdécile des revenus des ménages vaut ${{r}}$.\n\nQue signifie-t-il ?\n\n```choix\n- Le revenu à partir duquel on fait partie des $10\\,\\%$ les plus aisés est ${{r}}$ fois le revenu jusqu'auquel on fait partie des $10\\,\\%$ les plus modestes.\n- Les $10\\,\\%$ les plus aisés gagnent en moyenne ${{r}}$ fois plus que la moyenne de la ville.\n- L'écart entre $D_9$ et $D_1$ est de ${{r}}~\\text{k€}$.\n- $90\\,\\%$ des ménages gagnent ${{r}}$ fois plus que les $10\\,\\%$ restants.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{D_9}{D_1}={{r}}$ signifie $D_9={{r}}\\times D_1$.",
+					"$D_1$ est le plus haut revenu des $10\\,\\%$ les plus modestes, $D_9$ le seuil des $10\\,\\%$ les plus aisés : $\\textcolor{{{color:primary.0}}}{D_9={{r}}\\times D_1}$. Il ne dit rien des moyennes."
+				]
+			},
+			"hint": "Écris l'égalité $\\dfrac{D_9}{D_1}={{r}}$ autrement, puis rappelle-toi ce que sont $D_1$ et $D_9$."
+		},
+		{
+			"statement": "On compare les revenus annuels des ménages de deux pays, en milliers d'euros.\n\n| | $D_1$ | $D_9$ |\n|---|---|---|\n| Pays A | ${{if:s==0|{{a}}|{{b}}}}$ | ${{if:s==0|{{eval:ru*a}}|{{eval:3*b}}}}$ |\n| Pays B | ${{if:s==0|{{b}}|{{a}}}}$ | ${{if:s==0|{{eval:3*b}}|{{eval:ru*a}}}}$ |\n\nAu sens du rapport interdécile, quel pays a les revenus les plus inégalement répartis ?\n\n```choix\n- {{if:s==0|Le pays A|Le pays B}}\n- {{if:s==0|Le pays B|Le pays A}}\n- Les deux pays, autant l'un que l'autre.\n- On ne peut pas comparer sans les moyennes.\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "ru",
+					"expression": "4..5"
+				},
+				{
+					"name": "a",
+					"expression": "8..12"
+				},
+				{
+					"name": "g",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor((ru-1)*a/2)+g"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule le rapport $\\dfrac{D_9}{D_1}$ de chaque pays.",
+					"Un pays a un rapport de ${{ru}}$, l'autre de $3$ : le plus inégalitaire est $\\textcolor{{{color:primary.0}}}{\\text{{{if:s==0|le pays A|le pays B}}}}$, même si son écart $D_9-D_1$ est le plus petit."
+				]
+			},
+			"hint": "Calcule $\\dfrac{D_9}{D_1}$ pour chaque pays et compare."
+		},
+		{
+			"statement": "On a relevé le revenu annuel, en milliers d'euros, de $100$ ménages. Voici le polygone des fréquences cumulées croissantes.\n\n```frequences-cumulees\naxes: Revenu annuel (k€) ; Fréquence cumulée\n[{{eval:x0+0*h}} ; {{eval:x0+1*h}}[ = {{c1}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{eval:c2-c1}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{eval:c3-c2}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{eval:c4-c3}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{eval:c5-c4}}\n[{{eval:x0+5*h}} ; {{eval:x0+6*h}}[ = {{eval:100-c5}}\ndescription: Polygone des fréquences cumulées croissantes de six classes de revenus.\n```\n\nLis $D_1$ et $D_9$, puis calcule le rapport interdécile, arrondi au dixième.\n\n$D_1=?~\\text{k€}$, $D_9=?~\\text{k€}$ et $\\dfrac{D_9}{D_1}\\approx ?$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "10..14"
+				},
+				{
+					"name": "h",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "u",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "6..14"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:10*(2-p)+a*(p-1)"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:10+5*u*(2-p)"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:90-5*w*(2-q)"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:90+b*(q-1)"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:5*m"
+				},
+				{
+					"name": "dun",
+					"expression": "eval:x0+p*h"
+				},
+				{
+					"name": "dneuf",
+					"expression": "eval:x0+(6-q)*h"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{dun}}",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"message": "Tu as donné une fréquence : le décile se lit en abscisse, sous le point d'ordonnée 10 %.",
+							"label": "Fréquence"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{dneuf}}"
+				},
+				{
+					"expectedAnswer": "{{eval:round(10*dneuf/dun)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dneuf-dun}}",
+							"message": "Tu as calculé l'écart D9 − D1 : le rapport interdécile est le quotient D9 / D1.",
+							"label": "Écart"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D_1$ et $D_9$ sont les abscisses des sommets d'ordonnées $10\\,\\%$ et $90\\,\\%$ : $D_1={{dun}}~\\text{k€}$ et $D_9={{dneuf}}~\\text{k€}$.",
+					"$\\dfrac{D_9}{D_1}=\\dfrac{ {{dneuf}} }{ {{dun}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(10*dneuf/dun)/10;d}}}$."
+				]
+			},
+			"hint": "Lis d'abord les deux déciles sur le polygone, puis divise $D_9$ par $D_1$.",
+			"conditions": ["c3 > c2", "c4 > c3", "mod(20*dneuf, 2*dun) != dun"]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : D9 / D1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : D9 − D1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "14 et 49 : 3,5",
+			"variationIndex": 1,
+			"variables": {
+				"d1": "14",
+				"r": "35",
+				"d9": "49"
+			},
+			"answers": ["3,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écart 35",
+			"variationIndex": 1,
+			"variables": {
+				"d1": "14",
+				"r": "35",
+				"d9": "49"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'écart D9 − D1 : le rapport interdécile est le quotient D9 / D1."
+			}
+		},
+		{
+			"description": "Erreur : inverse",
+			"variationIndex": 1,
+			"variables": {
+				"d1": "10",
+				"r": "25",
+				"d9": "25"
+			},
+			"answers": ["0,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé D1 / D9 : le rapport interdécile met D9 au numérateur, il est supérieur à 1."
+			}
+		},
+		{
+			"description": "Choix : seuils",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : moyennes",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : pays au rapport 4 (s = 0)",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"ru": "4",
+				"a": "10",
+				"g": "2",
+				"b": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : pays au plus grand écart",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"ru": "4",
+				"a": "10",
+				"g": "2",
+				"b": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : s = 1",
+			"variationIndex": 3,
+			"variables": {
+				"s": "1",
+				"ru": "4",
+				"a": "10",
+				"g": "2",
+				"b": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Polygone : 20, 32, 1,6",
+			"variationIndex": 4,
+			"variables": {
+				"x0": "12",
+				"h": "4",
+				"p": "2",
+				"q": "1",
+				"a": "4",
+				"b": "5",
+				"u": "3",
+				"w": "3",
+				"m": "10",
+				"c1": "4",
+				"c2": "10",
+				"c4": "75",
+				"c5": "90",
+				"c3": "50",
+				"dun": "20",
+				"dneuf": "32"
+			},
+			"answers": ["20", "32", "1,6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écart 12",
+			"variationIndex": 4,
+			"variables": {
+				"x0": "12",
+				"h": "4",
+				"p": "2",
+				"q": "1",
+				"a": "4",
+				"b": "5",
+				"u": "3",
+				"w": "3",
+				"m": "10",
+				"c1": "4",
+				"c2": "10",
+				"c4": "75",
+				"c5": "90",
+				"c3": "50",
+				"dun": "20",
+				"dneuf": "32"
+			},
+			"answers": ["20", "32", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'écart D9 − D1 : le rapport interdécile est le quotient D9 / D1."
+			}
+		},
+		{
+			"description": "Polygone : 16, 31, 1,9",
+			"variationIndex": 4,
+			"variables": {
+				"x0": "11",
+				"h": "5",
+				"p": "1",
+				"q": "2",
+				"a": "4",
+				"b": "5",
+				"u": "3",
+				"w": "3",
+				"m": "10",
+				"c1": "10",
+				"c2": "25",
+				"c4": "90",
+				"c5": "95",
+				"c3": "50",
+				"dun": "16",
+				"dneuf": "31"
+			},
+			"answers": ["16", "31", "1,9"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

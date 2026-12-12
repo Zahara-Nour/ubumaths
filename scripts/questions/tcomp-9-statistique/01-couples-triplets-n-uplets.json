@@ -1,0 +1,434 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Cardinal et produit cartésien > produit cartésien",
+		"point": "TCOMP-201"
+	},
+	"title": "Couples, triplets, n-uplets",
+	"description": "Nombre de composantes (case), k-ième composante (case), l'ordre compte (choix), n-uplet et ensemble (choix), triplet d'une situation (choix), couple, triplet ou 4-uplet (choix)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Combien de composantes compte le n-uplet ${{if:t==0|({{a}}\\,;{{b}}\\,;{{a}})|{{if:t==1|({{a}}\\,;{{b}}\\,;{{b}}\\,;{{c}})|({{a}}\\,;{{b}}\\,;{{c}}\\,;{{a}}\\,;{{b}})}}}}$ ?\n\n$?$ composantes",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t+3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2+min(t,1)}}",
+							"message": "Tu as compté les valeurs différentes : dans un n-uplet, chaque composante compte, même répétée.",
+							"label": "Valeurs distinctes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les composantes se comptent une à une, dans l'ordre, même quand une valeur revient.",
+					"${{if:t==0|({{a}}\\,;{{b}}\\,;{{a}})|{{if:t==1|({{a}}\\,;{{b}}\\,;{{b}}\\,;{{c}})|({{a}}\\,;{{b}}\\,;{{c}}\\,;{{a}}\\,;{{b}})}}}}$ a $\\textcolor{{{color:primary.0}}}{{{eval:t+3}}}$ composantes : c'est un{{if:t==0| triplet.|{{if:t==1| 4-uplet.| 5-uplet.}}}}"
+				]
+			},
+			"hint": "Compte les nombres écrits entre les parenthèses, y compris ceux qui se répètent.",
+			"conditions": ["a != b", "b != c", "a != c"]
+		},
+		{
+			"statement": "On considère le 4-uplet $({{a}}\\,;{{b}}\\,;{{c}}\\,;{{d}})$.\n\nQuelle est sa {{if:k==0|première|{{if:k==1|deuxième|{{if:k==2|troisième|quatrième}}}}}} composante ?\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(1-min(abs(k-0),1))+b*(1-min(abs(k-1),1))+c*(1-min(abs(k-2),1))+d*(1-min(abs(k-3),1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*(1-min(abs(k-0),1))+c*(1-min(abs(k-1),1))+b*(1-min(abs(k-2),1))+a*(1-min(abs(k-3),1))}}",
+							"message": "Compte les composantes à partir de la gauche : la première est celle écrite juste après la parenthèse.",
+							"label": "Compté de la droite"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les composantes d'un n-uplet sont rangées dans l'ordre, de gauche à droite.",
+					"La {{if:k==0|première|{{if:k==1|deuxième|{{if:k==2|troisième|quatrième}}}}}} composante est $\\textcolor{{{color:primary.0}}}{{{eval:a*(1-min(abs(k-0),1))+b*(1-min(abs(k-1),1))+c*(1-min(abs(k-2),1))+d*(1-min(abs(k-3),1))}}}$."
+				]
+			},
+			"hint": "Lis les composantes de gauche à droite et compte-les.",
+			"conditions": ["a != b", "a != c", "a != d", "b != c", "b != d", "c != d"]
+		},
+		{
+			"statement": "Les couples $({{a}}\\,;{{b}})$ et $({{b}}\\,;{{a}})$ sont-ils égaux ?\n\n```choix\n- Non : dans un couple, l'ordre des composantes compte.\n- Oui : ils contiennent les mêmes nombres.\n- Oui, car ${{a}}+{{b}}={{b}}+{{a}}$.\n- On ne peut pas le savoir.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux couples sont égaux lorsqu'ils ont la même première composante **et** la même deuxième composante.",
+					"Ici, les premières composantes sont ${{a}}$ et ${{b}}$, différentes : les couples sont $\\textcolor{{{color:primary.0}}}{\\text{différents}}$. C'est ce qui distingue un couple d'un ensemble à deux éléments."
+				]
+			},
+			"hint": "Compare les premières composantes des deux couples.",
+			"conditions": ["a != b"]
+		},
+		{
+			"statement": "Que peut-on dire du triplet $({{a}}\\,;{{a}}\\,;{{b}})$ et de l'ensemble $\\{ {{a}}\\,;{{b}} \\}$ ?\n\n```choix\n- Le triplet a trois composantes, l'ensemble a deux éléments : ce n'est pas le même objet.\n- Ils sont égaux : ils contiennent les mêmes nombres.\n- Le triplet est mal écrit : une valeur ne peut pas se répéter.\n- L'ensemble est mal écrit : il faut répéter ${{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un n-uplet, une valeur peut se répéter et l'ordre compte ; dans un ensemble, chaque élément n'est écrit qu'une fois et l'ordre ne compte pas.",
+					"$({{a}}\\,;{{a}}\\,;{{b}})$ a $\\textcolor{{{color:primary.0}}}{3}$ composantes, $\\{ {{a}}\\,;{{b}} \\}$ a $2$ éléments."
+				]
+			},
+			"hint": "Un ensemble peut-il contenir deux fois le même élément ? Et un n-uplet ?",
+			"conditions": ["a != b"]
+		},
+		{
+			"statement": "On lance un dé trois fois de suite. On obtient ${{a}}$, puis ${{b}}$, puis ${{c}}$.\n\nQuel objet décrit ce résultat ?\n\n```choix\n- Le triplet $({{a}}\\,;{{b}}\\,;{{c}})$\n- Le triplet $({{c}}\\,;{{b}}\\,;{{a}})$\n- L'ensemble $\\{ {{a}}\\,;{{b}}\\,;{{c}} \\}$\n- Le nombre ${{eval:a+b+c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le résultat garde l'ordre des lancers : premier lancer, deuxième, troisième.",
+					"C'est le triplet $\\textcolor{{{color:primary.0}}}{({{a}}\\,;{{b}}\\,;{{c}})}$. Un ensemble perdrait l'ordre, une somme perdrait les résultats."
+				]
+			},
+			"hint": "Faut-il garder l'ordre des lancers ?",
+			"conditions": ["a != b", "b != c", "a != c"]
+		},
+		{
+			"statement": "Comment appelle-t-on ${{if:n==0|({{a}}\\,;{{b}})|{{if:n==1|({{a}}\\,;{{b}}\\,;{{c}})|({{a}}\\,;{{b}}\\,;{{c}}\\,;{{d}})}}}}$ ?\n\n```choix\n- {{if:n==0|un couple|{{if:n==1|un triplet|un 4-uplet (ou quadruplet)}}}}\n- {{if:n==0|un triplet|{{if:n==1|un 4-uplet (ou quadruplet)|un couple}}}}\n- {{if:n==0|un 4-uplet (ou quadruplet)|{{if:n==1|un couple|un triplet}}}}\n- un intervalle\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un n-uplet à $2$ composantes est un couple, à $3$ un triplet, à $4$ un 4-uplet (quadruplet).",
+					"Ici il y a ${{eval:n+2}}$ composantes : c'est $\\textcolor{{{color:primary.0}}}{\\text{{{if:n==0|un couple|{{if:n==1|un triplet|un 4-uplet (ou quadruplet)}}}}}}$."
+				]
+			},
+			"hint": "Compte les composantes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Triplet (3 ; 5 ; 3) : 3",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeurs distinctes (2)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les valeurs différentes : dans un n-uplet, chaque composante compte, même répétée."
+			}
+		},
+		{
+			"description": "5-uplet : 5",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 5-uplet, valeurs distinctes (3)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les valeurs différentes : dans un n-uplet, chaque composante compte, même répétée."
+			}
+		},
+		{
+			"description": "Troisième composante de (2 ; 7 ; 4 ; 9) : 4",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "2",
+				"b": "7",
+				"c": "4",
+				"d": "9"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : comptée de la droite (7)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "2",
+				"b": "7",
+				"c": "4",
+				"d": "9"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les composantes à partir de la gauche : la première est celle écrite juste après la parenthèse."
+			}
+		},
+		{
+			"description": "Première composante : 2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"a": "2",
+				"b": "7",
+				"c": "4",
+				"d": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : l'ordre compte",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : mêmes nombres",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : pas le même objet",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : égaux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : triplet dans l'ordre",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : ensemble",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : triplet (n = 1)",
+			"variationIndex": 5,
+			"variables": {
+				"n": "1",
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 4-uplet pour un triplet",
+			"variationIndex": 5,
+			"variables": {
+				"n": "1",
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
