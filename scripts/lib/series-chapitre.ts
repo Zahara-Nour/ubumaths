@@ -119,6 +119,7 @@ export const chapitreFichierSchema = z
 					message: 'forme requise (seule une série de Préparation peut s’en passer)',
 					path: ['series', i, 'form']
 				});
+				continue;
 			}
 			if (!serie.series_type) {
 				ctx.addIssue({

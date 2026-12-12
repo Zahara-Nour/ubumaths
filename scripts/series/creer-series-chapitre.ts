@@ -18,6 +18,8 @@
  * est rattachée au modèle rangée dans sa section « Préparation », après ce qui y est déjà ; ses
  * modèles peuvent être des niveaux de `niveauxPreparation` (niveaux antérieurs). Les autres séries,
  * typées, vont au bloc « Je vérifie que j'ai compris » (sans section), comme avant.
+ * Une série de Préparation déjà rattachée mais rangée ailleurs (déplacée dans l'appli) est signalée
+ * à chaque relance et laissée où elle est.
  *
  * Chaque étape déjà faite est sautée : une relance après une panne reprend où elle s'était
  * arrêtée, sans doublon. Une série déjà enregistrée n'est jamais modifiée : un écart entre le
@@ -76,7 +78,10 @@ interface ChapitreLie {
 
 // Constantes
 
-/** Les cinq tables qu'une section range (miroir de `CONTENT_TABLES`, `server/chapter-sections.ts`) */
+/**
+ * Les cinq tables qu'une section range (miroir de `CONTENT_TABLES`, `server/chapter-sections.ts`).
+ * `chapter_decks` a aussi un `section_order` mais n'est pas rangeable par l'appli : hors liste, comme là-bas.
+ */
 const TABLES_DE_SECTION = [
 	'chapter_documents',
 	'chapter_exercises',

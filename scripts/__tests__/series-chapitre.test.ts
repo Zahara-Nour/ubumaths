@@ -301,6 +301,7 @@ describe('séries de Préparation (outil n° 121)', () => {
 		expect(() => lireChapitre(fichier(chapitre([prepa({ section: 'Le cours' })])))).toThrow();
 		const { form: _form, ...sansForme } = serie();
 		expect(() => lireChapitre(fichier(chapitre([sansForme])))).toThrow(/forme requise/);
+		expect(() => lireChapitre(fichier(chapitre([sansForme])))).not.toThrow(/forme undefined/);
 	});
 
 	it('niveaux acceptés : niveauxPreparation pour la Préparation, niveauxAcceptes pour le bloc', () => {
