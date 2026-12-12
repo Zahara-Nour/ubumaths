@@ -5,6 +5,7 @@
 	},
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["T_COMP"],
+	"niveauxPreparation": ["1_SPE"],
 	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
@@ -910,6 +911,197 @@
 					"modele": "Démontrer la convergence de la méthode de Héron",
 					"templateId": "87044276-1eac-49b9-9b39-96b38b540e08",
 					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "65d96ef3-3819-49fd-bcf5-79b3ad9a9969",
+			"title": "Term Spé · Préparation · Notations et calcul de termes",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : notations uₙ₊₁, uₙ + 1, (uₙ)",
+					"templateId": "a6932b68-3701-49e3-8e92-838051e48110",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer le terme suivant",
+					"templateId": "158ecaa4-7fa7-4313-a6be-bf60fc538ab6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme",
+					"templateId": "7703e625-8a3e-48bd-b4d3-245201766457",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme",
+					"templateId": "1239554b-d442-4be6-8867-d9dc38311999",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un terme éloigné d'une suite",
+					"templateId": "9e029e35-4f9a-4f0d-99a3-9c64839a749f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "99daf704-78bd-4269-a120-14da551ad4a7",
+			"title": "Term Spé · Préparation · Sens de variation",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : définition d'une suite croissante, décroissante",
+					"templateId": "2b9ee139-76cc-41c5-a696-bce1d08aa07e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : étudier le sens de variation (étapes)",
+					"templateId": "9371f836-a871-4e6a-9c6e-aecb38696229",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la différence de deux termes consécutifs",
+					"templateId": "1bbfa5f2-1c32-4a81-92cf-b9e7c5996977",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation à partir du signe de u(n+1) − u(n)",
+					"templateId": "ecba8a9e-bedb-478d-a324-a4f3fbdb3967",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation par le quotient u(n+1)/u(n)",
+					"templateId": "cdb5a1cf-f8df-4ab1-9305-4d1b5b790711",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite par la fonction associée",
+					"templateId": "97ef3367-7ad6-4955-8e6e-979722e34c89",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "78a7b46c-eb1d-467a-bf45-afdf129a525f",
+			"title": "Term Spé · Préparation · Suites géométriques",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : définition d'une suite géométrique",
+					"templateId": "20ecab00-054c-4b8a-a68e-55755edafc03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à partir de sa relation de récurrence",
+					"templateId": "cea65372-59a4-48b7-adeb-ffd56d6cf8d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du terme général d'une suite géométrique",
+					"templateId": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite géométrique",
+					"templateId": "e67b1cbd-3a00-4379-bb4c-5a39ddff360f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite géométrique, quelle que soit sa raison",
+					"templateId": "2938b16b-952e-4700-95eb-628bf1260c64",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule de 1 + q + ⋯ + qⁿ",
+					"templateId": "53facec2-c6a6-4d77-8880-74ca4d3d43df",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes consécutifs d'une suite géométrique",
+					"templateId": "b72fae4a-f8c1-4758-a4d7-9a7523cda877",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0f670db3-878d-4e6b-8330-943924348e21",
+			"title": "Term Spé · Préparation · Notion de limite",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : tend vers +∞, converge vers ℓ",
+					"templateId": "ba77e306-c810-4150-98a8-c9649423c4cc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite d'une suite",
+					"templateId": "958f5f05-e87d-443c-a976-da2072563c34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite",
+					"templateId": "849aabbc-4576-4644-a5c6-5b840b4dbbb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite d'après des valeurs",
+					"templateId": "494426b8-f625-45d4-bac6-972a78a3e758",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comportement d'une suite sur l'escalier",
+					"templateId": "146a7c79-ad5c-443c-85a1-c8d0014c2ad8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e58ddcc4-6b9d-478e-9c28-9b3efcc6c001",
+			"title": "Term Spé · Préparation · Seuil",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs",
+					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur renvoyée par une fonction Python de seuil",
+					"templateId": "19961e67-88c4-43bf-a76b-6a2af61dedf3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un algorithme de seuil en Python",
+					"templateId": "44196bc2-c1f7-4c66-8727-fb31d3a61dc4",
+					"quantity": 1,
 					"delay": 0
 				}
 			]
