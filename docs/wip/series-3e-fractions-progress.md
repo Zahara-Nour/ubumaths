@@ -154,4 +154,4 @@ C7, M4, M5, M6, A1, M7, M8, M9.
 - 2026-12-13 : 17 brouillons créés en prod par David (A1 `c8b439d7` … M9 `92d75bb7`, ids dans les fichiers).
   Migration de rangement générée (3-010 → « décomposition en facteurs premiers », 3-001 → « simplification »,
   3-003 → « Fractions : calculs ») ; `migrations-rangement-tags.test.ts` vert avec (489 passés), rouge sans
-  (5 échecs) ; `security-auditor` lancé.
+  (5 échecs) ; `security-auditor` : rien de bloquant (2 remarques faibles, déjà connues des migrations sœurs).
