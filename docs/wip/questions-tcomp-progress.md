@@ -496,3 +496,5 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
   (xe^{−x}, x ln x − x), comme pour ltc-1 et ltc-3. Trouver F, c'est 276. [oui]
 - L21 I2 (268) : « approche numérique » lue comme la moyenne de valeurs prises à pas régulier. [oui]
 - L22 I5 (278) : réponse exacte (e − 1, ln) comptée juste, valeur approchée refusée. Une variation en cm². [oui]
+
+**Décisions (David, 2026-12-12)** : « oui », les cinq recommandations L18-L22.
