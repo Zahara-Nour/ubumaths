@@ -258,14 +258,19 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   [base-de-donnees.md](base-de-donnees.md) § Fiches.
 - **Une classe ou des élèves choisis** ([ADR 0054](../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md),
   points 4-5) : une distribution vise une classe **ou** des élèves choisis, jamais les deux (la base
-  le refuse, `20261211111719`). Le formulaire (`WorksheetAssignmentForm`, deux modes « À un
-  Bataillon » / « À des élèves choisis ») coche plusieurs classes ; `POST
+  le refuse, `20261211111719`). Le formulaire (`WorksheetAssignmentForm`, deux modes « Ouvrir à un
+  Bataillon » : la fiche s'ouvre sans arriver dans « Mon travail » / « Donner à des élèves
+  choisis » : elle s'ouvre et arrive dans leur « Mon travail », [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md))
+  coche plusieurs classes ; `POST
 /api/worksheets/[id]/assignments` crée alors **une distribution par classe**, mêmes réglages,
   toutes en brouillon puis activées ensemble (un échec supprime les brouillons : la policy DELETE
   n'en laisse pas supprimer d'autres) ; réponse `assignments` (toutes) et `assignment` (la
   première). Le PATCH accepte une classe au plus et retire avant d'ajouter : passer d'une classe à
   des élèves choisis, ou l'inverse, est permis. Tests :
   `tests/integration/distribution-une-classe.test.ts`, `distribution-une-classe-api.test.ts`.
+- **Travail à faire de la classe** : le bouton « Ajouter au cahier de texte » de l'en-tête de la
+  page d'une fiche publiée (ni sujet ni examen) écrit la ligne du cahier qui la cite, et peut
+  l'ouvrir à la classe ; voir [cours-et-chapitres.md](cours-et-chapitres.md) § cahier de texte.
   _Vérifié le 2026-12-11._
 - **Différencier par groupes** ([ADR 0054](../adr/0054-groupes-d-eleves-et-distribution-par-groupe.md),
   points 6-9) : une distribution à **une** classe n'a aucun groupe par défaut. Dans le formulaire,
