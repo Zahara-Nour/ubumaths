@@ -32,7 +32,7 @@ _Vérifié le 2026-12-08._
 
 ## 1. Conventions d'un endpoint et d'une action
 
-Avant tout handler, `src/hooks.server.ts` a déjà tourné : `handle = sequence(requestIdHandle, maintenanceHandle, supabaseHandle, redirectHandle, userProfileHandle, accountStatusHandle, passwordChangeHandle, studentPresenceHandle, adminElevationHandle, reservedAreasHandle, csrfHandle, securityHeadersHandle, errorMonitoringHandle)`. Le détail de la chaîne est dans [auth.md § La chaîne de handles](auth.md#la-chaîne-de-handles) ; un endpoint reçoit `locals.user`, `locals.profile`, `locals.supabase` (et `locals.adminSupabase` si élévation).
+Avant tout handler, `src/hooks.server.ts` a déjà tourné : `handle = sequence(requestIdHandle, maintenanceHandle, supabaseHandle, redirectHandle, userProfileHandle, accountStatusHandle, passwordChangeHandle, studentPresenceHandle, adminElevationHandle, reservedAreasHandle, csrfHandle, securityHeadersHandle, errorMonitoringHandle)`. Le détail de la chaîne est dans [auth.md § La chaîne de handles](auth.md#la-chaîne-de-handles) (dont le **503 « Le serveur est lent »** sans déconnexion quand la base ou le serveur d'auth ne répond pas, `userProfileHandle`) ; un endpoint reçoit `locals.user`, `locals.profile`, `locals.supabase` (et `locals.adminSupabase` si élévation).
 
 Ordre d'un handler, tel que le code le pratique (exemple réel : `src/routes/api/admin/cron/trigger/+server.ts`) :
 

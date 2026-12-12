@@ -22,6 +22,7 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 		type RaceFormat,
 		type RaceLength
 	} from '#lib/grand-prix/rules.ts';
+	import { raceFailureMessage } from '#lib/grand-prix/display.ts';
 	import type { LaunchClass, LaunchSource } from '#lib/grand-prix/display.ts';
 	import { totalQuestions } from '#lib/validation/series.ts';
 	import SilkBadge from './SilkBadge.svelte';
@@ -102,11 +103,7 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 			});
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok || !body || typeof body !== 'object' || !('raceId' in body)) {
-				const message =
-					body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
-						? body.error
-						: 'Le Grand Prix est indisponible, réessayer dans un instant';
-				toaster.error(message);
+				toaster.error(raceFailureMessage(response.status, body, 'prof'));
 				return;
 			}
 			if ('existing' in body && body.existing === true) {

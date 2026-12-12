@@ -12,7 +12,8 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/grand-prix/**'
   - 'src/routes/(public)/automaths/panier/__tests__/panier-grand-prix.svelte.test.ts'
   - e2e/verifs/grand-prix.spec.ts
-verifie: 2026-12-11
+  - e2e/verifs/grand-prix-b3.spec.ts
+verifie: 2026-12-12
 ---
 
 # Le Grand Prix de Phynances — course de chevaux en classe
@@ -89,6 +90,18 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   serveur), « +1 foulée », trébuchement (cheval qui trébuche, correction en flash-card retournée,
   compte à rebours, puis « Repartir »), bilan de fin (place, foulées, bonnes réponses). Ni piste ni
   rang pendant la course. Course abandonnée : « Course annulée par ton prof ».
+- **Relecture de l'état** de l'élève (`/me`, toutes les 12 s, au départ, à l'arrivée, au retour au
+  premier plan) : jamais en arrière (`refreshedRider`, `display.ts`). Si la question n'a pas changé, la
+  page met à jour les autres champs **sur place** et garde l'objet question affiché : un objet neuf,
+  même identique, remet à zéro les réponses de `QuestionCard`. Avant le 2026-12-12, un tableau de
+  signes de 7 à 10 cases, plus long à remplir que 12 s, se vidait sans cesse et l'élève ne pouvait
+  plus répondre (B3 du chantier `grand-prix`).
+
+**Requête refusée** (`raceFailureMessage`, `src/lib/grand-prix/display.ts`) : le `{ error }` du
+serveur prime (409, 400, 503 « Le serveur est lent ») ; un **401** dit « session perdue,
+reconnecte-toi » (élève) ou « Session expirée » (prof), une seule fois même pendant les
+relectures ; sinon « indisponible ». Avant le 2026-12-11, un 401 disait « indisponible » et le
+prof réessayait en vain d'arrêter une course.
 
 ## Annonces
 
@@ -134,4 +147,5 @@ suite.
 `grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits, échec visible) ;
 unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
 l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
-écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`).
+écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`) ; `e2e/verifs/grand-prix-b3.spec.ts` : un tableau de signes rempli
+survit à une relecture de l'état, puis part juste (vrai modèle publié de la base locale).

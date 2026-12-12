@@ -14,7 +14,8 @@ import {
 	TEAMS,
 	rankStandings,
 	type RaceFormat,
-	type RaceStanding
+	type RaceStanding,
+	type RaceStatus
 } from './rules.ts';
 
 // Types
@@ -237,4 +238,57 @@ export function hardestFirst<T extends QuestionScore>(
 export function scoreLabel(q: QuestionScore): string {
 	const total = q.correctCount + q.wrongCount;
 	return `${q.correctCount} juste${q.correctCount > 1 ? 's' : ''} sur ${total}`;
+}
+
+/** Qui lit le message : l'élève (tutoiement) ou le prof (infinitif, comme le reste de son écran) */
+export type RaceVoice = 'eleve' | 'prof';
+
+const SIGNED_OUT: Record<RaceVoice, string> = {
+	eleve: 'Tu as été déconnecté : reconnecte-toi, puis rouvre la course.',
+	prof: 'Session expirée : se reconnecter, puis rouvrir la course.'
+};
+const RACE_UNAVAILABLE: Record<RaceVoice, string> = {
+	eleve: 'Le Grand Prix est indisponible, réessaie dans un instant.',
+	prof: 'Le Grand Prix est indisponible, réessayer dans un instant'
+};
+
+/**
+ * Message d'une requête refusée par une API du Grand Prix.
+ *
+ * Un 401 (session perdue) disait « indisponible » : le prof réessayait en vain
+ * d'arrêter la course (2026-12-11). Le corps `{ error }` du serveur prime (503 « le serveur
+ * est lent », 409, 400…) ; sinon, message par défaut.
+ */
+export function raceFailureMessage(status: number, body: unknown, voice: RaceVoice): string {
+	if (status === 401) return SIGNED_OUT[voice];
+	if (body && typeof body === 'object' && 'error' in body && typeof body.error === 'string') {
+		return body.error;
+	}
+	return RACE_UNAVAILABLE[voice];
+}
+
+/** Ordre des statuts : une relecture ne fait jamais reculer l'écran */
+const STATUS_RANK: Record<RaceStatus, number> = { lobby: 0, running: 1, finished: 2 };
+
+/**
+ * État du cavalier relu (`/me`, toutes les 12 s et au retour au premier plan) :
+ * `null` si la relecture est en retard (statut ou question plus anciens), sinon
+ * l'état à afficher.
+ *
+ * Même question : l'objet déjà affiché est GARDÉ (et la page met à jour les autres
+ * champs sur place, sans réaffecter l'état entier, qui recalculerait l'instance
+ * affichée). Un objet neuf, même identique, remet à zéro les réponses de
+ * `QuestionCard` : un tableau de signes de 7 à 10
+ * cases, plus long à remplir que 12 s, se vidait sans cesse et l'élève ne
+ * pouvait plus répondre (B3, chantier grand-prix, 2026-12-11).
+ */
+export function refreshedRider<
+	T extends { status: RaceStatus; question: { position: number } | null }
+>(current: T, fresh: T): T | null {
+	if (STATUS_RANK[fresh.status] < STATUS_RANK[current.status]) return null;
+	if (fresh.status !== 'running' || current.status !== 'running') return fresh;
+	if (!fresh.question || !current.question) return fresh;
+	if (fresh.question.position < current.question.position) return null;
+	if (fresh.question.position > current.question.position) return fresh;
+	return { ...fresh, question: current.question };
 }

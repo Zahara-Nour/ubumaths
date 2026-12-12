@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TCOMP-269"
+	},
+	"title": "Cours : la valeur moyenne est entre le minimum et le maximum",
+	"description": "m ⩽ f ⩽ M donne m ⩽ μ ⩽ M : valeur possible de μ (choix), encadrement lu sur une courbe (choix), f ⩾ 0 donne μ ⩾ 0 (choix), μ = v donne f(x) ⩾ v quelque part (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est continue sur $\\left[0\\,;5\\right]$ et, pour tout $x$ de cet intervalle, ${{m}}\\leqslant f(x)\\leqslant {{eval:m+d}}$.\n\nParmi ces nombres, lequel peut être la valeur moyenne $\\mu$ de $f$ sur $\\left[0\\,;5\\right]$ ?\n\n```choix\n- ${{eval:m+1}}$\n- ${{eval:m-1}}$\n- ${{eval:m+d+1}}$\n- ${{eval:2*m+d}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $m\\leqslant f(x)\\leqslant M$ sur $\\left[a\\,;b\\right]$, alors $m\\leqslant\\mu\\leqslant M$.",
+					"Ici ${{m}}\\leqslant\\mu\\leqslant {{eval:m+d}}$ : seul $\\textcolor{{{color:primary.0}}}{{{eval:m+1}}}$ convient."
+				]
+			},
+			"hint": "La valeur moyenne d'une fonction peut-elle être plus grande que toutes ses valeurs ?"
+		},
+		{
+			"statement": "La fonction $f$ est continue sur $\\left[0\\,;4\\right]$ ; sa courbe est tracée ci-dessous.\n\n```courbe\nx: -1 ; 5\ny: -1 ; {{eval:c+3}}\ngrille: 1 ; 1\nf(x) = {{c}}+0.5*(x-2)^2 sur [0 ; 4]   bleu   nom=C_f\npoints: A(2 ; {{c}}), B(0 ; {{eval:c+2}}), D(4 ; {{eval:c+2}})\ntaille: moyenne\ndescription: Courbe en forme de cuvette sur [0 ; 4], qui descend du point B(0 ; c+2) au point le plus bas A(2 ; c) puis remonte jusqu'au point D(4 ; c+2).\n```\n\nQue peut-on dire de la valeur moyenne $\\mu$ de $f$ sur $\\left[0\\,;4\\right]$, sans la calculer ?\n\n```choix\n- ${{c}}\\leqslant\\mu\\leqslant {{eval:c+2}}$\n- $0\\leqslant\\mu\\leqslant 4$\n- $\\mu\\geqslant {{eval:c+2}}$\n- $\\mu\\leqslant {{c}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit le minimum et le maximum de $f$ sur $\\left[0\\,;4\\right]$ : ${{c}}\\leqslant f(x)\\leqslant {{eval:c+2}}$.",
+					"La valeur moyenne est entre le minimum et le maximum : $\\textcolor{{{color:primary.0}}}{{{c}}\\leqslant\\mu\\leqslant {{eval:c+2}}}$."
+				]
+			},
+			"hint": "Lis sur la courbe la plus petite et la plus grande valeur de $f(x)$ (en ordonnée)."
+		},
+		{
+			"statement": "La fonction $f$ est continue sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$ et $f(x)\\geqslant 0$ pour tout $x$ de cet intervalle.\n\nQue peut-on dire de sa valeur moyenne $\\mu$ sur cet intervalle ?\n\n```choix\n- $\\mu\\geqslant 0$\n- $\\mu\\leqslant 0$\n- $\\mu=0$\n- On ne peut rien dire du signe de $\\mu$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "L",
+					"expression": "2..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici $0\\leqslant f(x)$ : le nombre $0$ minore $f$ sur l'intervalle.",
+					"La valeur moyenne est au-dessus de tout minorant de $f$, donc $\\textcolor{{{color:primary.0}}}{\\mu\\geqslant 0}$."
+				]
+			},
+			"hint": "La propriété « $m\\leqslant f\\leqslant M$ donne $m\\leqslant\\mu\\leqslant M$ » marche aussi avec un seul côté."
+		},
+		{
+			"statement": "La fonction $f$ est continue sur $\\left[0\\,;4\\right]$ et sa valeur moyenne sur cet intervalle vaut $\\mu={{v}}$.\n\nQue peut-on affirmer ?\n\n```choix\n- $f(x)\\geqslant {{v}}$ pour au moins un $x$ de $\\left[0\\,;4\\right]$.\n- $f(x)\\leqslant {{v}}$ pour tout $x$ de $\\left[0\\,;4\\right]$.\n- $f(x)={{v}}$ pour tout $x$ de $\\left[0\\,;4\\right]$.\n- $f(2)={{v}}$.\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si l'on avait $f(x)<{{v}}$ pour tout $x$, le maximum $M$ de $f$ serait plus petit que ${{v}}$, et $\\mu\\leqslant M<{{v}}$ : impossible.",
+					"Donc $\\textcolor{{{color:primary.0}}}{f(x)\\geqslant {{v}}\\text{ pour au moins un }x}$. En revanche $f$ peut dépasser ${{v}}$ par endroits et rester en dessous ailleurs : les autres affirmations ne sont pas sûres."
+				]
+			},
+			"hint": "Si $f$ restait partout strictement en dessous de ${{v}}$, que dirait la propriété de $\\mu$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : m + 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : m − 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : c ⩽ μ ⩽ c + 2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 0 ⩽ μ ⩽ 4",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : μ ⩾ 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"L": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : rien",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"L": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : au moins un x",
+			"variationIndex": 3,
+			"variables": {
+				"v": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : f ⩽ v partout",
+			"variationIndex": 3,
+			"variables": {
+				"v": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

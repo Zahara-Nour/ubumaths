@@ -12,6 +12,7 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import Horse from '#lib/components/grand-prix/Horse.svelte';
 	import '#lib/components/grand-prix/grand-prix.css';
+	import { raceFailureMessage } from '#lib/grand-prix/display.ts';
 	import { JOIN_CODE_LENGTH } from '#lib/grand-prix/rules.ts';
 
 	// Variables
@@ -38,9 +39,7 @@
 				failure =
 					response.status === 404
 						? 'Code inconnu : vérifie le code affiché au tableau.'
-						: body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
-							? body.error
-							: 'Le Grand Prix est indisponible, réessaie dans un instant.';
+						: raceFailureMessage(response.status, body, 'eleve');
 				return;
 			}
 			await goto(`/grand-prix/${String(body.raceId)}`);

@@ -16,7 +16,12 @@
 	import Horse from '#lib/components/grand-prix/Horse.svelte';
 	import SilkBadge from '#lib/components/grand-prix/SilkBadge.svelte';
 	import '#lib/components/grand-prix/grand-prix.css';
-	import { laneLetter, placeLabel } from '#lib/grand-prix/display.ts';
+	import {
+		laneLetter,
+		placeLabel,
+		raceFailureMessage,
+		refreshedRider
+	} from '#lib/grand-prix/display.ts';
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
 	import { STUMBLE_SECONDS, TEAMS } from '#lib/grand-prix/rules.ts';
 	import { toDisplayInstance } from '#lib/questions/public-question.ts';
@@ -31,7 +36,6 @@
 	const UNAVAILABLE = 'Le Grand Prix est indisponible, réessaie dans un instant.';
 	/** Relecture de l'état pendant l'attente et la course : une annonce perdue se rattrape */
 	const REFRESH_MS = 12_000;
-	const STATUS_RANK = { lobby: 0, running: 1, finished: 2 } as const;
 
 	let { data }: { data: PageData } = $props();
 
@@ -44,6 +48,8 @@
 	let lastCorrect = $state(false);
 	let sending = $state(false);
 	let abandoned = $state(false);
+	/** Session perdue déjà signalée : un seul toast, pas un par relecture */
+	let signedOutWarned = false;
 	let stumbleTimer: ReturnType<typeof setInterval> | null = null;
 	/** Change à chaque envoi refusé : la carte de question est remontée, de nouveau répondable */
 	let attempt = $state(0);
@@ -80,22 +86,25 @@
 			abandoned = true;
 			return;
 		}
-		if (!response.ok) return;
-		const fresh = (await response.json()) as RiderState;
-		// Réponse en retard (annonce ou réponse arrivée entre-temps) : ne jamais reculer
-		if (STATUS_RANK[fresh.status] < STATUS_RANK[rider.status]) return;
-		if (
-			fresh.status === 'running' &&
-			rider.status === 'running' &&
-			fresh.question &&
-			rider.question &&
-			fresh.question.position < rider.question.position
-		) {
+		if (response.status === 401) {
+			// Session perdue : la relecture silencieuse laisserait l'écran figé sans rien dire
+			if (!signedOutWarned) toaster.error(raceFailureMessage(401, null, 'eleve'));
+			signedOutWarned = true;
 			return;
 		}
-		// Même question : la carte n'est pas remontée (la réponse en cours de saisie reste)
-		rider = fresh;
-		if (fresh.status !== 'running') missed = null;
+		if (!response.ok) return;
+		// Réponse en retard : ne jamais reculer ; même question : l'objet affiché reste,
+		// sinon la carte viderait la réponse en cours de saisie (B3)
+		const next = refreshedRider(rider, (await response.json()) as RiderState);
+		if (!next) return;
+		if (next.question === rider.question) {
+			// Champ par champ : réaffecter `rider` recalculerait `displayed` (objet neuf)
+			const { question: _same, ...rest } = next;
+			Object.assign(rider, rest);
+		} else {
+			rider = next;
+		}
+		if (next.status !== 'running') missed = null;
 	}
 
 	/** Mêmes bornes que les autres formes (`submission.ts`) : le serveur refuserait au-delà */
@@ -124,7 +133,8 @@
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok) {
 				// Course finie, pas la bonne question, trébuchement : l'état du serveur fait foi
-				if (response.status !== 409) toaster.error(bodyField(body, 'error') ?? UNAVAILABLE);
+				if (response.status !== 409)
+					toaster.error(raceFailureMessage(response.status, body, 'eleve'));
 				const stumbledUntil = bodyField(body, 'stumbledUntil');
 				if (response.status === 409 && stumbledUntil) startStumble(stumbledUntil);
 				attempt += 1;
