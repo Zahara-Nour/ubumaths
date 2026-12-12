@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, chapitre 1 fait (#3901)._
+_Mis à jour le 2026-12-12, Préparation du chapitre 1 faite (#3912)._
 
 - **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`)
-  **fait** : 21 séries rattachées au modèle (`scripts/series/chapitres/T_SPE-suites.json`, journal archivé) ;
+  **fait** : 21 séries rattachées au modèle et 5 séries de Préparation (`scripts/series/chapitres/T_SPE-suites.json`, journaux archivés) ;
   chapitre 6 (Continuité) fait · **Prochaine action** : `/series-chapitre T_SPE` → chapitre 2, Dénombrement
-  (`series-tspe-denombrement`) · **En attente de David** : rien · **Pièges en cours** : aucun outil ne range une
-  série en Préparation (outils manquants n° 121) ; modèles de chapitre en `draft`, sans chapitre de classe lié : les
+  (`series-tspe-denombrement`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
   séries rattachées ne sont publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
   (journal sur `main`).
 
@@ -123,6 +122,6 @@ méthode de Newton (TSPE-396 Suites, TSPE-434 Continuité) : chacune dans son ch
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre                           | Prérequis mis en Préparation                                                                                                                                                                                                                                    | À revoir quand                                                                                                                                                                                                                                 |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Récurrence et limites de suites | Séries de 1re spé : Sens de variation · Applications ; Notion de limite · Cours ; Géométriques · Terme général · Applications ; Géométriques · Somme des termes · Applications ; Seuil · Algorithmes (validées par David le 2026-12-12), **pas encore rangées** | Outil n° 121 livré (#3907, 2026-12-12) : **à recomposer en séries NEUVES**, courtes, adaptées au chapitre, de modèles de 1re spé (David, 2026-12-12 : pas les séries de 1re rattachées telles quelles) ; skill `series-chapitre` § Préparation |
+| Chapitre                           | Prérequis mis en Préparation                                                                                                                                                                                 | À revoir quand                                                                                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Récurrence et limites de suites | 5 séries neuves de modèles de 1re spé, rangées en Préparation (#3912, validées par David le 2026-12-12) : notations et calcul de termes ; sens de variation ; suites géométriques ; notion de limite ; seuil | 1re spé encore incomplète en modèles : y revenir quand elle le sera (récurrence de la forme uₙ₊₁ = f(uₙ), suites arithmético-géométriques) |

@@ -1,18 +1,16 @@
 ---
-status: en cours depuis le 2026-12-12
+status: clos le 2026-12-12 (#3912)
 ---
 
 # Chantier `series-tspe-suites-preparation` — Préparation du chapitre 1 de Tle spé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR ouverte._
+_Mis à jour le 2026-12-12, clos après #3912._
 
 - **État** : 5 séries de Préparation écrites en prod par David (5 enregistrées, 5 rattachées à la section
   « Préparation » du modèle, vérifié en lecture), fichier `scripts/series/chapitres/T_SPE-suites.json` commité
-  avec leurs ids · **Prochaine action** : merge de la PR, journal archivé, journal d'année mis à jour ·
-  **En attente de David** : rien · **Worktree / branche** : `ubumaths-wt-series-tspe-suites-preparation`,
-  `feat/series-tspe-suites-preparation`.
+  avec leurs ids · **Prochaine action** : aucune, chantier clos (#3912 mergée, journal archivé) · **Worktree / branche** : retirés.
 
 ---
 
