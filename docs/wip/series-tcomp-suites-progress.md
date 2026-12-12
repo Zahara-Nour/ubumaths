@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, séries écrites en prod._
 
-- **État** : 18 modèles publiés par David ; fichier `scripts/series/chapitres/T_COMP-suites.json` (23 séries,
-  170 questions) : simulation prod 23 prêtes, essai local vert · **Prochaine action** : après l'écriture en prod
-  par David, vérifier (23 séries, 23 rattachements, 0 publication : aucun chapitre lié), commiter le fichier avec
-  ses ids, PR, merge, puis journal d'année · **En attente de David** : `creer-series-chapitre.ts --publier` sur le
-  fichier du worktree (chemins absolus) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ;
-  V282 · **Worktree / branche** : `ubumaths-wt-series-tcomp-suites-fichier`, `data/series-tcomp-suites-fichier`.
+- **État** : 23 séries écrites en prod par David, vérifiées (23 rattachées au modèle, 22 typées avec notion et
+  partie, 1 en section Préparation ; 0 publication : aucun chapitre lié) ; PR du fichier avec ses ids ·
+  **Prochaine action** : PR mergée → journal d'année (chapitre 1 coché, ligne « Préparations à revoir »),
+  versement de ce journal · **En attente de David** : rien · **Pièges en cours** : V282 · **Worktree /
+  branche** : `ubumaths-wt-series-tcomp-suites-fichier`, `data/series-tcomp-suites-fichier`.
 
 ---
 
@@ -225,3 +224,4 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
 - 2026-12-13 : `db:migrate` par David ; 18/18 rangés et tagués (relu en prod) ; relecture demandée.
 - 2026-12-13 : relecture validée par David ; `publier-lot` simulé (18/18), publication demandée.
 - 2026-12-13 : 18 modèles publiés par David ; fichier des séries généré, simulé, essayé en local.
+- 2026-12-13 : 23 séries écrites en prod par David (`--publier`), vérifiées en lecture seule.

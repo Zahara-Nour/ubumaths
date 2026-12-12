@@ -6,8 +6,10 @@
 	"grade": "T_COMP",
 	"niveauxAcceptes": ["1_SPE", "T_SPE"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "a2bdf7c6-7b91-44b5-beda-7f521612737b",
 			"title": "Term Comp · Notion de limite · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "42b9ff57-8f94-437e-b1a0-3e56d0788461",
 			"title": "Term Comp · Notion de limite · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -60,6 +63,7 @@
 			]
 		},
 		{
+			"id": "09f53b89-b81b-4d51-976e-a2422a754677",
 			"title": "Term Comp · Opérations sur les limites · Cours",
 			"series_type": "course",
 			"notion": "opérations",
@@ -83,6 +87,7 @@
 			]
 		},
 		{
+			"id": "c996e40c-3857-4d0e-88cd-d44d9d962e3e",
 			"title": "Term Comp · Opérations sur les limites · Applications",
 			"series_type": "applications",
 			"notion": "opérations",
@@ -100,6 +105,7 @@
 			]
 		},
 		{
+			"id": "afd04318-b082-41ca-8b88-aba26db52452",
 			"title": "Term Comp · Inégalités et gendarmes · Cours",
 			"series_type": "course",
 			"notion": "comparaison et encadrement",
@@ -129,6 +135,7 @@
 			]
 		},
 		{
+			"id": "dd17ff3e-ca9f-47a4-ab2e-c6f8e5265f3b",
 			"title": "Term Comp · Inégalités et gendarmes · Applications",
 			"series_type": "applications",
 			"notion": "comparaison et encadrement",
@@ -146,6 +153,7 @@
 			]
 		},
 		{
+			"id": "ecd1567b-4c7d-4f92-a9ed-a25edc9494da",
 			"title": "Term Comp · Suites géométriques · Cours",
 			"series_type": "course",
 			"notion": "suites géométriques",
@@ -187,6 +195,7 @@
 			]
 		},
 		{
+			"id": "9598ee16-7bed-47b4-943a-85c0536d2dd8",
 			"title": "Term Comp · Suites géométriques · Applications",
 			"series_type": "applications",
 			"notion": "suites géométriques",
@@ -210,6 +219,7 @@
 			]
 		},
 		{
+			"id": "a8c68791-3d60-4e4a-aeb7-f63d29d0af01",
 			"title": "Term Comp · Choisir une méthode · Méthodes",
 			"series_type": "methods",
 			"notion": "Limites de suites",
@@ -233,6 +243,7 @@
 			]
 		},
 		{
+			"id": "886b8afb-741a-4e7c-817a-71a699f69177",
 			"title": "Term Comp · Somme géométrique · Démonstrations",
 			"series_type": "proofs",
 			"notion": "suites géométriques",
@@ -250,6 +261,7 @@
 			]
 		},
 		{
+			"id": "af0a105c-8dee-4fe2-b1e8-978f761a8f25",
 			"title": "Term Comp · Limites de suites · Bilan",
 			"series_type": "review",
 			"notion": "Limites de suites",
@@ -363,6 +375,7 @@
 			]
 		},
 		{
+			"id": "ac44e978-4e8e-474c-830d-36e08325ca10",
 			"title": "Term Comp · Suites arithmético-géométriques · Cours",
 			"series_type": "course",
 			"notion": "Suites arithmético-géométriques",
@@ -386,6 +399,7 @@
 			]
 		},
 		{
+			"id": "a35682d0-79bf-48c2-800b-b3ab8828ab51",
 			"title": "Term Comp · Suites arithmético-géométriques · Méthodes",
 			"series_type": "methods",
 			"notion": "Suites arithmético-géométriques",
@@ -415,6 +429,7 @@
 			]
 		},
 		{
+			"id": "3d54421f-5a91-446c-b169-3657944ba6ff",
 			"title": "Term Comp · Suites arithmético-géométriques · Applications",
 			"series_type": "applications",
 			"notion": "Suites arithmético-géométriques",
@@ -444,6 +459,7 @@
 			]
 		},
 		{
+			"id": "8ed7a231-bd41-4b63-b6e6-bc34f9cc45fb",
 			"title": "Term Comp · Modéliser une évolution · Méthodes",
 			"series_type": "methods",
 			"notion": "Suites",
@@ -467,6 +483,7 @@
 			]
 		},
 		{
+			"id": "6735f4a6-47a0-452a-a28e-c9c79eb4b666",
 			"title": "Term Comp · Modéliser une évolution · Problèmes",
 			"series_type": "problems",
 			"notion": "Suites",
@@ -526,6 +543,7 @@
 			]
 		},
 		{
+			"id": "7edbaf87-9530-4ed1-acd7-216cd02cb49a",
 			"title": "Term Comp · Suites arithmético-géométriques · Bilan",
 			"series_type": "review",
 			"notion": "Suites",
@@ -639,6 +657,7 @@
 			]
 		},
 		{
+			"id": "96a55483-7602-439d-ba67-d50902f61d20",
 			"title": "Term Comp · Représenter et conjecturer · Cours",
 			"series_type": "course",
 			"notion": "escalier",
@@ -662,6 +681,7 @@
 			]
 		},
 		{
+			"id": "e37217d5-5589-42ec-85c6-d72165f60474",
 			"title": "Term Comp · Représenter et conjecturer · Méthodes",
 			"series_type": "methods",
 			"notion": "escalier",
@@ -685,6 +705,7 @@
 			]
 		},
 		{
+			"id": "5753c06b-abfd-4bec-a10c-ffa469493abc",
 			"title": "Term Comp · Représenter et conjecturer · Applications",
 			"series_type": "applications",
 			"notion": "escalier",
@@ -714,6 +735,7 @@
 			]
 		},
 		{
+			"id": "f8d10aae-3703-42d8-b42f-60ab2a169b3e",
 			"title": "Term Comp · Seuils, termes et constantes · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Suites",
@@ -773,6 +795,7 @@
 			]
 		},
 		{
+			"id": "1cf7341d-d75e-4b0f-967e-27d171df646c",
 			"title": "Term Comp · Suites récurrentes · Bilan",
 			"series_type": "review",
 			"notion": "Suites",
@@ -820,6 +843,7 @@
 			]
 		},
 		{
+			"id": "f8729b66-33db-401e-9e22-04eeded26892",
 			"title": "Term Comp · Préparation · Suites géométriques (rappels de 1re)",
 			"section": "Préparation",
 			"items": [
