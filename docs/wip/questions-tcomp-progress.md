@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-12, brouillons du lot 9 en prod, migration de rangement 
 
 - **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17) : fichiers mergés (#3908), 4
   brouillons en prod, migration de rangement générée (vert / rouge sans elle).
-- **Prochaine action** : retour du `security-auditor` (lancé, à relancer si perdu) → noter son verdict ici → push + PR de la migration → `check:migrations --pr` → merge → `db:migrate` → relecture par David.
+- **Prochaine action** : merge de la PR de la migration (`pr:merger`, `check:migrations --pr` avant) → `migration list --linked` → `db:migrate` → relecture par David.
 - **En attente de David** : rien avant la relecture.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
@@ -827,3 +827,5 @@ base (draft, T_COMP, sans nœud ni point, niveaux 1-2-2-3). Migration générée
 `20261212165012_questions_tcomp_9_statistique_rangement_tags.sql` et sa fixture : aucun refus ;
 `migrations-rangement-tags` vert (469), **rouge sans la migration** (5 tests du lot). Question d'accès : celle de la
 phase 0 (aucun accès gagné ni perdu).
+`security-auditor` : aucun finding bloquant (diff identique au lot 8 hors identifiants, chemins, codes et compte de la
+garde ; gardes mesurées en prod en lecture seule : elles passeront). Avant `db:migrate` : `migration list --linked`.
