@@ -309,3 +309,6 @@ série restant rangée selon son groupe.
   27 tagués, 27 en brouillon.
 - Relecture : `creer-serie.ts` refuse un modèle non publié, donc pas de série de relecture pour des brouillons ;
   adresse `/dev/modeles?noeud=1_SPE&statut=draft` (30 brouillons de 1re spé, dont 3 d'autres chantiers).
+- Relecture validée par David (2026-12-12, « je valide »). `publier-lot` en simulation contre la prod : 27 brouillons
+  passent le contrôle, aucune alerte de niveau. Commande pour David :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-second-degre --publier`
