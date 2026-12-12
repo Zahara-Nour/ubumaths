@@ -243,6 +243,7 @@ describe('series-1spe-second-degre : les branches d’échec de la migration', (
 		await enTransaction(async () => {
 			await poserEtatProd(pg, auteur);
 			await pg.query(readFileSync(MIGRATION, 'utf-8'));
+			await pg.query(`delete from public.question_template_points where template_id = $1`, [ID]);
 			await pg.query(
 				`insert into public.question_template_points (template_id, point_id)
 				 select $1, p.id from public.curriculum_points p
