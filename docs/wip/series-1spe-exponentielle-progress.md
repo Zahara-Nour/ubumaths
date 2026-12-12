@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3884 et `db:migrate`._
+_Mis à jour le 2026-12-12, relecture validée._
 
-- **État** : lot de 30 modèles mergé (#3884) et rangé en prod (`db:migrate` par David : 30 rangés, 30 tagués,
-  30 en brouillon) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`, postérieurs au
-  2026-12-12), corriger les « À revoir » (`--mettre-a-jour`), `publier-lot` en simulation, puis le fichier des séries
-  (skill § 5) · **En attente de David** : relecture des 30 brouillons dans `/dev/modeles?point=1SPE-…` (points 289 à
-  297, 405 à 407) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree /
-  branche** : aucun ; prochain worktree au fichier des séries. Page à cocher :
-  https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
+- **État** : 30 modèles rangés en prod, relecture validée par David ; `publier-lot` en simulation : 30 passent le
+  contrôle · **Prochaine action** : après la publication, worktree `series-1spe-exponentielle`, générer le fichier des
+  23 séries (`scripts/series/chapitres/1_SPE-exponentielle.json`, skill § 5), simulation, essai local · **En attente
+  de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-exponentielle --publier`
+  depuis le dépôt principal · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ·
+  **Worktree / branche** : aucun. Page à cocher : https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
 
 ---
 
@@ -277,3 +276,5 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
 - `db:migrate` lancé par David (2026-12-12) : a appliqué la nôtre et `20261212081152_questions_tcomp_5_integration_rangement_tags`
   (chantier `questions-tcomp`, mergée entre ma vérification et le lancement). Vérifié en prod : 30 modèles, 30 rangés,
   30 tagués, 30 en brouillon.
+- Relecture validée par David (2026-12-12, « je valide la relecture »). `publier-lot` en simulation contre la prod :
+  30 brouillons passent le contrôle, aucune alerte de niveau.
