@@ -1,0 +1,199 @@
+{
+	"id": "40851736-3cd6-43e3-8c50-88a16d4cba33",
+	"rangement": {
+		"noeud": "Logique > Raisonnements > par contraposée",
+		"point": "1SPE-205"
+	},
+	"title": "Méthode : contraposée de « si Δ < 0, pas de solution »",
+	"description": "Choix : contraposée, déduction sur Δ par contraposée, démontrer par la contraposée.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On sait que « si $\\Delta<0$, alors l'équation $ax^2+bx+c=0$ n'a pas de solution réelle ». Sa contraposée est :\n\n```choix\n- si l'équation a au moins une solution réelle, alors $\\Delta\\geqslant0$\n- si $\\Delta\\geqslant0$, alors l'équation a au moins une solution réelle\n- si l'équation n'a pas de solution réelle, alors $\\Delta<0$\n- si $\\Delta>0$, alors l'équation a deux solutions\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ ».",
+					"Ici : si l'équation a au moins une solution réelle, alors $\\Delta\\geqslant0$. Elle est vraie, comme la proposition de départ."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		},
+		{
+			"statement": "On vérifie que ${{r}}$ est solution de $x^2-{{eval:r+s}}x+{{eval:r*s}}=0$. Sans calculer le discriminant $\\Delta$, que peut-on en déduire ?\n\n```choix\n- $\\Delta\\geqslant0$\n- $\\Delta<0$\n- $\\Delta=0$\n- rien sur $\\Delta$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On sait que « si $\\Delta<0$, alors l'équation $ax^2+bx+c=0$ n'a pas de solution réelle » ; par contraposée, une équation qui a une solution a $\\Delta\\geqslant0$."
+				]
+			},
+			"hint": "Si $\\Delta$ était strictement négatif, l'équation pourrait-elle avoir une solution ?"
+		},
+		{
+			"statement": "Pour démontrer « si l'équation $ax^2+bx+c=0$ a une solution réelle, alors $\\Delta\\geqslant0$ », il suffit de démontrer :\n\n```choix\n- si $\\Delta<0$, l'équation n'a pas de solution réelle\n- si $\\Delta\\geqslant0$, l'équation a une solution réelle\n- si l'équation n'a pas de solution réelle, alors $\\Delta<0$\n- si $\\Delta>0$, l'équation a deux solutions\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une proposition et sa contraposée sont vraies ou fausses en même temps : on démontre « si $\\Delta<0$, pas de solution réelle », sa contraposée."
+				]
+			},
+			"hint": "Écris la contraposée de la proposition à démontrer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"s": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"s": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"s": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"s": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

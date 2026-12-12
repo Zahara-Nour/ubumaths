@@ -1,0 +1,33 @@
+{
+	"id": "8cd7d55d-1762-4e02-a436-7f86f2b225fe",
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-244"
+	},
+	"title": "Carte : racines, forme factorisée, somme et produit",
+	"description": "Carte : r racine ⟺ f(r) = 0 ; a(x − x1)(x − x2) ; x1 + x2 = −b/a, x1·x2 = c/a.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Racines d'une fonction du second degré ? Forme factorisée ? Somme et produit ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$r$ est une racine de $f$ si $f(r)=0$.",
+					"Si $f(x)=ax^2+bx+c$ a deux racines $x_1$ et $x_2$ : $f(x)=a(x-x_1)(x-x_2)$.",
+					"Somme et produit : $x_1+x_2=-\\dfrac{b}{a}$ et $x_1x_2=\\dfrac{c}{a}$."
+				]
+			},
+			"hint": "Une définition, une factorisation, deux formules."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

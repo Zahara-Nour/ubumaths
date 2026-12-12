@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-12, brouillons en prod, migration de rangement écrite._
 
-- **État** : découpage et composition validés ; phase 0 du lot (27 modèles) proposée · **Prochaine action** :
-  worktree `../ubumaths-wt-series-1spe-second-degre`, écrire le lot après validation 3 · **En attente de David** :
-  validation 3 (phase 0) ; tag 1SPE-244 sur `f8ccc8b6` dans la page du modèle · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 27 brouillons en prod (ids sur la branche) ; migration de rangement
+  `20261212202939_questions_1spe_series_second_degre_rangement_tags.sql`, test vert · **Prochaine action** : PR,
+  merge, puis `db:migrate` par David, relecture dans `/dev/modeles` · **En attente de David** : `db:migrate` après
+  le merge ; tag 1SPE-244 sur `f8ccc8b6` · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-1spe-second-degre`, `feat/series-1spe-second-degre`.
 
 ---
 
@@ -271,3 +272,31 @@ visibles des seuls admin et prof).
 
 Rangement (migration) : chaque modèle sous le nœud de son point ; le n° 19 sous « par contraposée » (Logique), sa
 série restant rangée selon son groupe.
+
+## Lot : essai (2026-12-12)
+
+- Phase 0 validée par David (2026-12-12, « je valide »). Générateur `docs/wip/questions/series-1spe-second-degre.py`
+  → 27 fichiers dans `scripts/questions/1spe-series-second-degre/`. Écart à la phase 0 : G4 v3 demande « que
+  démontrer » (contraposée) au lieu de la condition nécessaire ou suffisante, que `e5205176` couvre déjà.
+- `question:specs` : 27 importables. Corrigé en route : messages d'erreur avec `h(t)`, `A(x)`, `B(x)`, `a=-1<0`
+  (réécrits à la résolution) remplacés par des mots ; tirages resserrés pour des fractions irréductibles (D1 v4 :
+  a ∈ {2 ; 4}, b impair ; G1 v2 : b ∈ {7 ; 11 ; 13}) et sans « 1 x » (J2 v2 : q ⩾ 2). Les chaînes brutes `r"…"`
+  du générateur gardaient `\n\n` littéral : converti à l'écriture (fonction `sauts`).
+- Titres : aucun des 27 n'existe en prod (MCP, lecture seule).
+- Base locale : 27 brouillons créés ; page à cocher tirée de la base locale, publiée
+  (https://claude.ai/artifact/7dsYGHKDJbKpmJ1MZnYpTp, capacité `db`) ; ids locaux retirés des fichiers (fichiers
+  régénérés identiques). `/dev/modeles` (serveur du worktree, admin) : 0 erreur de console, 0 requête en échec ;
+  les alertes « sans point · sans nœud » sont attendues, le rangement vient de la migration.
+- **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-second-degre/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-second-degre/scripts/questions/1spe-series-second-degre --publier`
+
+## Brouillons en prod et rangement (2026-12-12)
+
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 27 créés en brouillon, ids écrits sur la
+  branche ; dépôt principal propre.
+- `migration-rangement.ts` : 27 « rangé » (nœud + tag, un point de 1re spé chacun),
+  `20261212202939_questions_1spe_series_second_degre_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- `security-auditor` (2026-12-12) : aucun finding bloquant (forme identique à la migration sœur, 27 ids seulement,
+  gardes tout-ou-rien, aucun rangement écrasé, rollback juste ; prod mesurée : 27 brouillons sans nœud ni tag).
+  Faible : la migration ne vérifie pas le statut brouillon (sans effet sur les accès).

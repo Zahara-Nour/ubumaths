@@ -1,0 +1,175 @@
+{
+	"id": "38085177-4a1f-486b-b3b8-bb5d9b933ccf",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1SPE-249"
+	},
+	"title": "Cours : signe d'une fonction du second degré",
+	"description": "Choix : signe de a à l'extérieur des racines ; Δ < 0 signe de a ; Δ = 0 nul en x0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $ax^2+bx+c$ a deux racines $x_1<x_2$, alors $ax^2+bx+c$ est :\n\n```choix\n- du signe de $a$ à l'extérieur des racines, du signe contraire entre elles\n- du signe de $a$ entre les racines, du signe contraire à l'extérieur\n- toujours du signe de $a$\n- positif à l'extérieur des racines, négatif entre elles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ax^2+bx+c=a(x-x_1)(x-x_2)$, et $(x-x_1)(x-x_2)$ est positif à l'extérieur des racines, négatif entre elles : $ax^2+bx+c$ est du signe de $a$ à l'extérieur des racines."
+				]
+			},
+			"hint": "Pense à la parabole : si $a>0$, où est-elle au-dessus de l'axe des abscisses ?"
+		},
+		{
+			"statement": "Si $\\Delta<0$, alors pour tout réel $x$, $ax^2+bx+c$ est :\n\n```choix\n- du signe de $a$\n- du signe de $-a$\n- positif\n- du signe de $b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $\\Delta<0$, $ax^2+bx+c$ ne s'annule pas : il garde le signe de $a$ pour tout réel $x$."
+				]
+			},
+			"hint": "Pense à la parabole : coupe-t-elle l'axe des abscisses ?"
+		},
+		{
+			"statement": "Si $\\Delta=0$, de racine $x_0$, alors $ax^2+bx+c$ est :\n\n```choix\n- du signe de $a$, et nul seulement en $x_0$\n- du signe de $-a$, et nul seulement en $x_0$\n- nul pour tout réel $x$\n- positif pour tout réel $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$ax^2+bx+c=a(x-x_0)^2$ : du signe de $a$, nul seulement en $x_0$."]
+			},
+			"hint": "Écris $ax^2+bx+c$ sous forme factorisée quand $\\Delta=0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

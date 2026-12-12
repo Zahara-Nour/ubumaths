@@ -1,0 +1,33 @@
+{
+	"id": "c6480426-1570-4216-b236-6589a55f438f",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-384"
+	},
+	"title": "Carte : parabole, sommet, axe, orientation",
+	"description": "Carte : sommet (α ; β), axe x = α, orientation et extremum selon le signe de a.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Parabole qui représente $f(x)=ax^2+bx+c$ : sommet, axe, orientation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Sommet $S(\\alpha\\,;\\beta)$, avec $\\alpha=-\\dfrac{b}{2a}$ et $\\beta=f(\\alpha)$ : c'est la forme canonique $f(x)=a(x-\\alpha)^2+\\beta$.",
+					"Axe de symétrie : la droite d'équation $x=\\alpha$.",
+					"Si $a>0$ : tournée vers le haut, minimum $\\beta$ en $\\alpha$. Si $a<0$ : tournée vers le bas, maximum $\\beta$ en $\\alpha$."
+				]
+			},
+			"hint": "Le sommet se lit sur la forme canonique."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

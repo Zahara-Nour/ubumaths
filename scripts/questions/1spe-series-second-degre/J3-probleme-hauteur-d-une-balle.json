@@ -1,0 +1,203 @@
+{
+	"id": "5ca0aac5-b087-4988-8ec0-90eddb7f5802",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-254"
+	},
+	"title": "Problème : hauteur d'une balle lancée",
+	"description": "Hauteur h(t) du second degré : hauteur maximale ou instant du maximum, instant où la balle touche le sol.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une balle est lancée vers le haut depuis le toit d'un abri. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t)=-5t^2+{{eval:5*(b-a)}}t+{{eval:5*a*b}}$, tant qu'elle n'a pas touché le sol.\n\n1. Quelle est la hauteur maximale atteinte par la balle ?\n\n$?~\\unit{m}$\n\n2. Au bout de combien de secondes touche-t-elle le sol ?\n\n$t=?~\\unit{s}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*(a+b)^2/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*a*b}}",
+							"message": "C'est la hauteur au départ, à l'instant $0$ : la hauteur maximale est atteinte au sommet de la parabole.",
+							"label": "Hauteur de départ"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Une durée est positive : garde la solution positive.",
+							"label": "Solution négative"
+						},
+						{
+							"answer": "{{eval:(b-a)/2}}",
+							"message": "C'est l'instant où la hauteur est maximale ; la balle touche le sol quand sa hauteur est nulle.",
+							"label": "Instant du maximum"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=-5<0$ : maximum au sommet, en $t=-\\dfrac{ {{eval:5*(b-a)}} }{-10}={{eval:(b-a)/2}}$ ; $h\\left({{eval:(b-a)/2}}\\right)=\\mathbf{ {{eval:5*(a+b)^2/4}} }$ m.",
+					"$h(t)=-5(t+{{a}})(t-{{b}})$ : les solutions de $h(t)=0$ sont $-{{a}}$ et ${{b}}$ ; une durée est positive, la balle touche le sol à $t=\\mathbf{ {{b}} }$ s."
+				]
+			},
+			"hint": "La hauteur maximale est au sommet de la parabole ; le sol, c'est $h(t)=0$."
+		},
+		{
+			"statement": "Une balle est lancée vers le haut depuis le toit d'un abri. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t)=-5t^2+{{eval:5*(b-a)}}t+{{eval:5*a*b}}$, tant qu'elle n'a pas touché le sol.\n\n1. À quel instant la balle est-elle au plus haut ?\n\n$t=?~\\unit{s}$\n\n2. Au bout de combien de secondes touche-t-elle le sol ?\n\n$t=?~\\unit{s}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-a)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "C'est l'instant où la balle touche le sol ; la hauteur est maximale au sommet.",
+							"label": "Instant du sol"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Une durée est positive : garde la solution positive.",
+							"label": "Solution négative"
+						},
+						{
+							"answer": "{{eval:(b-a)/2}}",
+							"message": "C'est l'instant où la hauteur est maximale ; la balle touche le sol quand sa hauteur est nulle.",
+							"label": "Instant du maximum"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=-5<0$ : la balle est au plus haut au sommet, en $t=-\\dfrac{ {{eval:5*(b-a)}} }{-10}=\\mathbf{ {{eval:(b-a)/2}} }$ s.",
+					"$\\Delta={{eval:25*(b-a)^2}}+{{eval:100*a*b}}={{eval:25*(a+b)^2}}$ : les solutions de $h(t)=0$ sont $-{{a}}$ et ${{b}}$ ; la balle touche le sol à $t=\\mathbf{ {{b}} }$ s."
+				]
+			},
+			"hint": "L'instant du maximum est l'abscisse du sommet ; le sol, c'est $h(t)=0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a 1, b 5 : 45 m, 5 s",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["45", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hauteur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["25", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur au départ, à l'instant $0$ : la hauteur maximale est atteinte au sommet de la parabole."
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["45", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : garde la solution positive."
+			}
+		},
+		{
+			"description": "Instant du maximum",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["45", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant où la hauteur est maximale ; la balle touche le sol quand sa hauteur est nulle."
+			}
+		},
+		{
+			"description": "a 2, b 6 : 2 s, 6 s",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["2", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Instant du sol",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant où la balle touche le sol ; la hauteur est maximale au sommet."
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une durée est positive : garde la solution positive."
+			}
+		}
+	]
+}
