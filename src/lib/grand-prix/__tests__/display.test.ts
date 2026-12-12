@@ -12,9 +12,10 @@ import {
 	silkOf,
 	SILKS,
 	withStrides,
-	raceFailureMessage
+	raceFailureMessage,
+	refreshedRider
 } from '../display';
-import { MAX_SOLO_RIDERS } from '../rules';
+import { MAX_SOLO_RIDERS, type RaceStatus } from '../rules';
 
 describe('Grand Prix : écrans', () => {
 	it('une casaque par couloir, 8 en individuelle', () => {
@@ -105,5 +106,51 @@ describe('Grand Prix : message d’une requête refusée', () => {
 		expect(raceFailureMessage(502, 'html', 'eleve')).toBe(
 			'Le Grand Prix est indisponible, réessaie dans un instant.'
 		);
+	});
+
+	describe('relecture de l’état du cavalier', () => {
+		interface Rider {
+			status: RaceStatus;
+			question: { position: number; statement: string } | null;
+			stumbledUntil: string | null;
+		}
+		const question = (position: number) => ({ position, statement: `Q${position}` });
+		const running = (position: number): Rider => ({
+			status: 'running',
+			question: question(position),
+			stumbledUntil: null as string | null
+		});
+
+		it('même question : l’objet affiché est gardé, sinon la carte vide la réponse en cours (B3)', () => {
+			const current = running(7);
+			const fresh = { ...running(7), stumbledUntil: '2026-12-11T15:00:00Z' };
+			const merged = refreshedRider(current, fresh);
+			expect(merged?.question).toBe(current.question);
+			// Le reste de l’état relu passe
+			expect(merged?.stumbledUntil).toBe('2026-12-11T15:00:00Z');
+		});
+
+		it('question suivante : la nouvelle question remplace l’ancienne', () => {
+			const fresh = running(8);
+			expect(refreshedRider(running(7), fresh)?.question).toBe(fresh.question);
+		});
+
+		it('réponse en retard : jamais reculer (question ou statut plus anciens)', () => {
+			expect(refreshedRider(running(8), running(7))).toBeNull();
+			expect(
+				refreshedRider<Rider>(
+					{ status: 'finished', question: null, stumbledUntil: null },
+					running(7)
+				)
+			).toBeNull();
+		});
+
+		it('départ et arrivée : l’état relu passe', () => {
+			const lobby: Rider = { status: 'lobby', question: null, stumbledUntil: null };
+			const started = running(0);
+			expect(refreshedRider(lobby, started)).toBe(started);
+			const finished: Rider = { status: 'finished', question: null, stumbledUntil: null };
+			expect(refreshedRider(running(7), finished)).toBe(finished);
+		});
 	});
 });
