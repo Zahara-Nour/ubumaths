@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-13, PR de rangement._
 
-- **État** : phase 0 validée (« oui ») ; 17 modèles écrits (`scripts/questions/3-series-fractions/`, générateur
-  `docs/wip/questions/series-3e-fractions.py`), specs vertes, tirages sans échec, simulation contre la prod sans
-  homonyme, essai en base locale et aperçu vus · **Prochaine action** : PR du lot mergée → worktree de rangement
-  sur `origin/main`, commande `create-questions --publier` (chemin absolu) pour David, puis migration de
-  rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`,
-  0 chapitre de classe lié ; les modèles de 3-010 se rangent sous « décomposition en facteurs premiers » ·
-  **Worktree / branche** : `ubumaths-wt-series-3e-fractions`, `data/series-3e-fractions`.
+- **État** : 17 brouillons créés en prod par David (ids commités) ; migration de rangement
+  `20261212230810_questions_3_series_fractions_rangement_tags.sql` générée, test vert avec, rouge sans,
+  `security-auditor` passé · **Prochaine action** : PR mergée → `db:migrate` (David), puis relecture des 17
+  brouillons dans `/dev/modeles` (`?point=3-001`, `3-003`, `3-010`) · **En attente de David** : `db:migrate` après le
+  merge, puis la relecture · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ·
+  **Worktree / branche** : `ubumaths-wt-series-3e-fractions`, `data/series-3e-fractions-rangement`.
 
 ---
 
@@ -148,3 +147,11 @@ C7, M4, M5, M6, A1, M7, M8, M9.
   construites (p divise a et d, q divise c et b), les conditions seules échouaient 1 tirage sur 9. Specs vertes
   (17 fichiers), 300 tirages de A1 sans échec ; simulation contre la prod : 17 à créer, 0 homonyme ; essai en base
   locale (copie du lot) : 17 brouillons créés, aperçu de C3, M3, A1 vu à 390 px, 0 erreur de console.
+- 2026-12-13 : #3920 mergée (lot des 17 modèles). Worktree de rangement ouvert sur `origin/main`
+  (`data/series-3e-fractions-rangement`), simulation contre la prod refaite : 17 à créer. Commande pour David :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-fractions/scripts/create-questions.ts --dir
+/Users/david/Coding/js/ubumaths-wt-series-3e-fractions/scripts/questions/3-series-fractions --publier`.
+- 2026-12-13 : 17 brouillons créés en prod par David (A1 `c8b439d7` … M9 `92d75bb7`, ids dans les fichiers).
+  Migration de rangement générée (3-010 → « décomposition en facteurs premiers », 3-001 → « simplification »,
+  3-003 → « Fractions : calculs ») ; `migrations-rangement-tags.test.ts` vert avec (489 passés), rouge sans
+  (5 échecs) ; `security-auditor` : rien de bloquant (2 remarques faibles, déjà connues des migrations sœurs).

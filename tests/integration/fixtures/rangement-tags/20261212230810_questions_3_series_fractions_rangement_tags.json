@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261212230810_questions_3_series_fractions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c8b439d7-795f-42d0-adb4-6418d92cfae1",
+			"title": "Calculer avec des fractions et donner un résultat irréductible",
+			"fichier": "A1-calculer-puis-rendre-irreductible.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "2a76a576-97d9-4c58-af41-1f05705f17e4",
+			"title": "Cours : qu'est-ce qu'un nombre premier ?",
+			"fichier": "C1-cours-carte-nombre-premier.json",
+			"branche": "Arithmétique",
+			"notion": "Nombres premiers",
+			"sousNotion": "décomposition en facteurs premiers",
+			"points": ["3-010"]
+		},
+		{
+			"id": "50d8ef8d-6dd3-457c-9b33-5a10727380aa",
+			"title": "Cours : la décomposition en produit de facteurs premiers",
+			"fichier": "C2-cours-carte-decomposition-facteurs-premiers.json",
+			"branche": "Arithmétique",
+			"notion": "Nombres premiers",
+			"sousNotion": "décomposition en facteurs premiers",
+			"points": ["3-010"]
+		},
+		{
+			"id": "5ea75b83-a3d7-45de-b700-c20a705b519c",
+			"title": "Cours : vrai ou faux sur les nombres premiers",
+			"fichier": "C3-cours-vrai-faux-nombre-premier.json",
+			"branche": "Arithmétique",
+			"notion": "Nombres premiers",
+			"sousNotion": "décomposition en facteurs premiers",
+			"points": ["3-010"]
+		},
+		{
+			"id": "17511ccd-b412-4ca3-b266-530c71d7b208",
+			"title": "Cours : reconnaître une décomposition en facteurs premiers",
+			"fichier": "C4-cours-vrai-faux-decomposition.json",
+			"branche": "Arithmétique",
+			"notion": "Nombres premiers",
+			"sousNotion": "décomposition en facteurs premiers",
+			"points": ["3-010"]
+		},
+		{
+			"id": "2e1902bf-18a8-4c6b-8a1c-922fc165b9fc",
+			"title": "Cours : simplifier une fraction, fraction irréductible",
+			"fichier": "C5-cours-carte-fraction-irreductible.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "37ffa268-c00c-4c29-b8c1-1fd52f01ebfd",
+			"title": "Cours : cette fraction est-elle irréductible ?",
+			"fichier": "C6-cours-vrai-faux-fraction-irreductible.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "47e9210d-d7b4-4ba2-8e41-dfe7d2924086",
+			"title": "Cours : la bonne façon de simplifier une fraction",
+			"fichier": "C7-cours-comment-simplifier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "2539c3fc-d6ec-4130-8f36-adff5447cb39",
+			"title": "Méthode : jusqu'où chercher un diviseur pour savoir si un nombre est premier",
+			"fichier": "M1-methode-jusqu-ou-chercher-un-diviseur.json",
+			"branche": "Arithmétique",
+			"notion": "Nombres premiers",
+			"sousNotion": "décomposition en facteurs premiers",
+			"points": ["3-010"]
+		},
+		{
+			"id": "afe95ea0-f236-4a46-b0fe-c385e2633233",
+			"title": "Méthode : par quoi commencer une décomposition en facteurs premiers",
+			"fichier": "M2-methode-commencer-une-decomposition.json",
+			"branche": "Arithmétique",
+			"notion": "Nombres premiers",
+			"sousNotion": "décomposition en facteurs premiers",
+			"points": ["3-010"]
+		},
+		{
+			"id": "6458af89-eee0-494c-bcc7-25bbd267aaaf",
+			"title": "Méthode : décomposer 360 par divisions successives",
+			"fichier": "M3-methode-ranger-decomposition-360.json",
+			"branche": "Arithmétique",
+			"notion": "Nombres premiers",
+			"sousNotion": "décomposition en facteurs premiers",
+			"points": ["3-010"]
+		},
+		{
+			"id": "cd02a2c3-d737-4cfa-a32e-558c2f08e6f7",
+			"title": "Méthode : rendre une fraction irréductible avec les décompositions",
+			"fichier": "M4-methode-irreductible-avec-les-decompositions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "f15363a0-4a14-4e49-99e0-b4b68c8878bf",
+			"title": "Méthode : vérifier qu'une fraction est irréductible",
+			"fichier": "M5-methode-verifier-qu-une-fraction-est-irreductible.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "9ffa1a39-edda-44a7-9fa7-08912c1e8303",
+			"title": "Méthode : rendre 84/126 irréductible, étape par étape",
+			"fichier": "M6-methode-ranger-rendre-84-126-irreductible.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["3-001"]
+		},
+		{
+			"id": "13c81b90-0035-4fa5-9160-76acd583e991",
+			"title": "Méthode : quelle opération pour un problème de fractions",
+			"fichier": "M7-methode-quelle-operation-avec-une-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "845e4c44-55cf-441e-8ebb-c68eee11846d",
+			"title": "Méthode : prendre une fraction du reste",
+			"fichier": "M8-methode-une-fraction-du-reste.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		},
+		{
+			"id": "92d75bb7-6025-46bf-bc75-77cf5b933c18",
+			"title": "Méthode : la fraction qui reste pour « les autres »",
+			"fichier": "M9-methode-la-part-des-autres.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["3-003"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
