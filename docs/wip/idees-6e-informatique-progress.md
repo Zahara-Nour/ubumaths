@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 publiée._
+_Mis à jour le 2026-12-13, phase 0 validée._
 
-- **État** : relevé fait ([idees-6e-informatique-releve.md](idees-6e-informatique-releve.md)), phase 0 sur la page à cocher · **Prochaine action** : lire les verdicts (collection `verdicts`), réserver a8ec4c14 et 94d75415, écrire le gros lot · **En attente de David** : les 7 fiches, et deux questions (F1 : 6-195 ou 6-194 ; F5 : tableur sans point en 6e ou rien) · **Pièges en cours** : case texte sans erreurs prévues (outil n° 103), donc des cases choix · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique`, `docs/idees-6e-informatique` (rien dessus encore)
+- **État** : phase 0 VALIDÉE par David le 2026-12-13 (« je valide » puis « oui » : toutes les recos, F1 sur 6-195, F5 en modèle sans point) ; a8ec4c14 et 94d75415 réservés · **Prochaine action** : écrire le gros lot (F1, F2, F5 neufs ; F3, F4 variations des publiés) avec les outils n° 104 (`robot` + `executer:`) et n° 105 (` ```tableur `), livrés depuis · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : à recréer sur `origin/main` (l'ancien `../ubumaths-wt-idees-6e-informatique` n'a rien porté)
 
 Page à cocher : https://claude.ai/artifact/4oxwtva7FgL8Fn1rzphoTP (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -26,6 +26,17 @@ F5, sans point en 6e ou idée en attente pour la 5e / 4e. F3 : la session `idees
 proposé 5-106 pour 6I1B-6 ; je propose 6-196.
 
 Question d'accès de la migration : personne ne gagne d'accès, on range des modèles.
+
+## Décisions (2026-12-13)
+
+- David valide la phase 0 : les 7 fiches selon mes recommandations ; **F1 sur 6-195** ; **F5 en modèle
+  neuf sans point** (sous-notion d'informatique de 6e). Aucun verdict n'a été enregistré sur la page à
+  cocher : la validation est dans la conversation.
+- Les outils proposés en F6 et F7 sont livrés depuis la phase 0 : n° 104 (`executer:` et `couleurs:` du
+  bloc ` ```robot `, l'élève touche la case d'arrivée, #3463) et n° 105 (bloc ` ```tableur `, formule
+  jugée en la recalculant, #3490). Comme la phase 0 le prévoyait, ils remplacent les figures A à D
+  (F1 v1, v2, v4 ; F3 v4) et les choix de formules (F5 v2 à v4). Le n° 103 (erreurs prévues sur une case
+  texte, #3444) est livré aussi.
 
 ## Historique
 

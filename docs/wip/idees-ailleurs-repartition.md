@@ -164,8 +164,10 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                                   | Session                 | Depuis     | Idées laissées par d'autres sessions |
+| ---------------------------------------------------------- | ----------------------- | ---------- | ------------------------------------ |
+| a8ec4c14 « Répéter à la main une séquence d'instructions » | `idees-6e-informatique` | 2026-12-13 |                                      |
+| 94d75415 « Programmer un chemin sur quadrillage »          | `idees-6e-informatique` | 2026-12-13 |                                      |
 
 ## Idées en attente
 
