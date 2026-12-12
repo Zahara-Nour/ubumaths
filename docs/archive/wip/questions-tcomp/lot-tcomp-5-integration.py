@@ -2,7 +2,7 @@
 Terminale dans scripts/questions/tcomp-5-integration/.
 
 Phase 0 validée par David le 2026-12-12 (« oui », § 13 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                          | Niveau |
 | I1 | TCOMP-245 | Équations différentielles > Généralités > notion de solution   | 2      |
@@ -22,7 +22,7 @@ b52c53d8 (276), 6ed907d7 (266).
 I1 : les trois courbes de solutions ont la même couleur et un nom tourné par `k` (le nom C_c de la courbe
 C·e^{x/2} donnerait la réponse).
 
-    python3 docs/wip/questions/lot-tcomp-5-integration.py scripts/questions/tcomp-5-integration
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-5-integration.py scripts/questions/tcomp-5-integration
 """
 import json
 import os

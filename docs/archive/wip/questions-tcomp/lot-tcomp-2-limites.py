@@ -2,7 +2,7 @@
 scripts/questions/tcomp-2-limites/.
 
 Phase 0 validée par David le 2026-12-11 (« je valide », § 10 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                   | Niveau |
 | N1 | TCOMP-221 | Fonctions > Limites de fonctions > limites usuelles    | 1      |
@@ -18,7 +18,7 @@ pas plus loin (230 couvert ailleurs) ; L7 piège « √x, ln x en −∞ : la qu
 L8 contextes température, coût moyen, concentration, population, sans croissance comparée.
 Voisins à ne pas répéter : 6d611634 (k xⁿ, k/xⁿ, k√x, TCOMP-333), a6b6db45 (b + a ln x en 0).
 
-    python3 docs/wip/questions/lot-tcomp-2-limites.py scripts/questions/tcomp-2-limites
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-2-limites.py scripts/questions/tcomp-2-limites
 """
 import json
 import os

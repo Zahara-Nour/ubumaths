@@ -2,7 +2,7 @@
 scripts/questions/tcomp-3-ln-derivees/.
 
 Phase 0 validée par David le 2026-12-11 (« je valide », § 11 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                  | Niveau |
 | D1 | TCOMP-228 | Fonctions > Dérivation > fonctions composées          | 2      |
@@ -20,7 +20,7 @@ Bornes `lycee/tcomp.json` : compositions f(ax + b), eᵘ, ln u, u² seulement ; 
 ln |u|. Voisins à ne pas répéter : 50feeefd (les trois formules mêlées, TSPE-413), 2d8d1efd (ln′ = 1/x,
 TCOMP-241, gabarit des démonstrations).
 
-    python3 docs/wip/questions/lot-tcomp-3-ln-derivees.py scripts/questions/tcomp-3-ln-derivees
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-3-ln-derivees.py scripts/questions/tcomp-3-ln-derivees
 """
 import json
 import os

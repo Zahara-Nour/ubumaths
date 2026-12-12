@@ -1,22 +1,18 @@
 # Chantier « questions-tcomp » : couvrir les maths complémentaires de Terminale
 
-> Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
+> Démarche : [couvrir-un-niveau.md](../../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
 > Niveau : `T_COMP`, option mathématiques complémentaires de Terminale générale.
 > Bornes : `docs/systeme/programmes/bornes/lycee/tcomp.json` → `["T_COMP"]`, lecture et décisions ltc-N dans `tcomp.md`.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot 9 publié : niveau couvert (179 / 179)._
+_Mis à jour le 2026-12-12 : chantier clos._
 
-- **État** : **les 179 points T_COMP ont un modèle publié** (lots 0a-9 ; 230 modèles publiés au niveau, 0 brouillon).
-  Lot 9 « statistique » relu par David et publié le 2026-12-12 (§ 18).
-- **Prochaine action** : clôture du chantier si David la confirme : versement du durable dans `docs/systeme/`,
-  journal archivé.
-- **En attente de David** : son accord pour clore (versement + archivage).
-- **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
-  `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
-  sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : clos. Les 179 points T_COMP ont chacun au moins un modèle publié (lots 0a-9 ; 230 modèles publiés au
+  niveau, 0 brouillon) ; bilan versé dans `docs/systeme/programmes/bornes/lycee/tcomp.md` § « Couverture ».
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -236,7 +232,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations.
 
-Écrit : `docs/wip/questions/lot-tcomp-1-suites.py` → `scripts/questions/tcomp-1-suites/` (9 fichiers, champ
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-1-suites.py` → `scripts/questions/tcomp-1-suites/` (9 fichiers, champ
 `rangement`). Simulation `create-questions` toute verte (70 specs), `sonde-courbes` 0 problème (escalier de M4).
 Pièges vus : les messages des erreurs prévues sont réécrits avec des espaces (`$q > 1$`), à écrire ainsi dans les
 specs ; la réponse d'un ` ```ranger ` à 5 étapes dans l'ordre est `4 0 1 2 3` (mélange tiré par le générateur).
@@ -294,7 +290,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations L5-L8.
 
-Écrit : `docs/wip/questions/lot-tcomp-2-limites.py` → `scripts/questions/tcomp-2-limites/` (7 fichiers, champ
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-2-limites.py` → `scripts/questions/tcomp-2-limites/` (7 fichiers, champ
 `rangement`). Simulation `create-questions` toute verte (73 specs), `sonde-courbes` 0 problème. Pièges vus : messages
 d'erreurs prévues réécrits avec espaces (`$x = 1$`, `$0 < x < 1$`, `$\dfrac{ 2 }{x}$`) ; `\textcolor` d'un
 `\text{…}` à mettre entre `$` ; `e^{-1x}` non nettoyé dans l'énoncé (k ⩾ 2) ; `lim −5eˣ` sans parenthèses → phrase
@@ -358,7 +354,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-11)** : « je valide », les quatre recommandations L9-L12.
 
-Écrit : `docs/wip/questions/lot-tcomp-3-ln-derivees.py` → `scripts/questions/tcomp-3-ln-derivees/` (7 fichiers, champ
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-3-ln-derivees.py` → `scripts/questions/tcomp-3-ln-derivees/` (7 fichiers, champ
 `rangement`). Simulation `create-questions` toute verte (71 specs) ; 621 formules des aperçus passées à
 `validateLatex` + accolades : 0 problème. D1-D3 en `options.constraints.form: off` (dérivée juste sous toute forme,
 développée comprise : sans cela `bad_form`). Écart à la phase 0 : dans D5, « e^{f(x)} = u(x) » et « f′ = u′/u » en
@@ -426,7 +422,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-11)** : « je valide », les cinq recommandations L13-L17.
 
-Écrit : `docs/wip/questions/lot-tcomp-4-fonctions.py` → `scripts/questions/tcomp-4-fonctions/` (5 fichiers, champ
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-4-fonctions.py` → `scripts/questions/tcomp-4-fonctions/` (5 fichiers, champ
 `rangement`). Simulation `create-questions` toute verte (67 specs), `sonde-courbes` 0 problème, 468 formules
 distinctes des aperçus passées à `validateLatex` + accolades : 0 problème (hors `\unit`, macro maison). Pièges vus :
 `answerKind: intervalles` dans `shared` rend illisibles les cases « nombre de solutions » → posé case par case (R3) ;
@@ -501,7 +497,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-12)** : « oui », les cinq recommandations L18-L22.
 
-Écrit : `docs/wip/questions/lot-tcomp-5-integration.py` → `scripts/questions/tcomp-5-integration/` (5 fichiers,
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-5-integration.py` → `scripts/questions/tcomp-5-integration/` (5 fichiers,
 champ `rangement`). Simulation `create-questions` toute verte (70 specs), `sonde-courbes` 0 problème, 386 formules
 distinctes des aperçus passées à `validateLatex` + accolades : 0 problème. Pièges vus : messages réécrits encore
 (`F(0)` → `F\left( 0 \right)`, `f'=0` → `f' = 0`, `3x^2+1` → `3 x^2 + 1`, `3 \times 2` → `3\times2`) ; une liste de
@@ -579,7 +575,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-12)** : « je valide », les cinq recommandations L23-L27.
 
-Écrit : `docs/wip/questions/lot-tcomp-6-bernoulli-geometrique.py` → `scripts/questions/tcomp-6-bernoulli-geometrique/`
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-6-bernoulli-geometrique.py` → `scripts/questions/tcomp-6-bernoulli-geometrique/`
 (7 fichiers, champ `rangement`). Simulation `create-questions` toute verte (74 specs) ; 452 formules distinctes des
 aperçus passées à `validateLatex` + accolades : 0 problème (hors `\unit{€}`, macro de l'appli). Pièges vus : `{{p}}`
 d'une variable décimale s'affiche `0.2` dans un message (même `{{eval:p;d}}`) → message sans valeur décimale ; un
@@ -658,7 +654,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-12)** : « je valide », les six recommandations L28-L33.
 
-Écrit : `docs/wip/questions/lot-tcomp-7-demonstrations.py` → `scripts/questions/tcomp-7-demonstrations/` (6 fichiers,
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-7-demonstrations.py` → `scripts/questions/tcomp-7-demonstrations/` (6 fichiers,
 champ `rangement`, niveaux 3-4-3-4-5-5). Simulation `create-questions` toute verte (74 specs) ; 282 formules distinctes
 des aperçus passées à `validateLatex` + accolades : 0 problème. Pièges vus : messages réécrits encore
 (`X=1` → `X = 1`, `(1-p)` → `\left( 1 - p \right)`) ; `(n² + n)/2` jugé `bad_form` (contrainte `form`, stricte par
@@ -734,7 +730,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-12)** : « je valide », les cinq recommandations L34-L38.
 
-Écrit : `docs/wip/questions/lot-tcomp-8-lois-a-densite.py` → `scripts/questions/tcomp-8-lois-a-densite/` (8 fichiers,
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-8-lois-a-densite.py` → `scripts/questions/tcomp-8-lois-a-densite/` (8 fichiers,
 champ `rangement`, niveaux 1-2-2-3-1-2-2-3). Simulation `create-questions` toute verte (93 specs) ; `sonde-courbes` :
 0 problème ; 483 formules distinctes des aperçus passées à `validateLatex` + accolades : 0 problème. Pièges vus : messages
 réécrits encore (`F(t)` → `F\left( t \right)`, sauf dans `P(s < X \leqslant t)`) ; `x × 3x²` jugé `bad_form` puis
@@ -810,7 +806,7 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 
 **Décisions (David, 2026-12-12)** : « je valide », les cinq recommandations L39-L43.
 
-Écrit : `docs/wip/questions/lot-tcomp-9-statistique.py` → `scripts/questions/tcomp-9-statistique/` (4 fichiers,
+Écrit : `docs/archive/wip/questions-tcomp/lot-tcomp-9-statistique.py` → `scripts/questions/tcomp-9-statistique/` (4 fichiers,
 champ `rangement`, niveaux 1-2-2-3). Simulation `create-questions` toute verte (54 specs) ; 491 formules distinctes des
 aperçus (`question:specs --apercu 40`) passées à `validateLatex` + accolades : 0 problème. Pièges vus : dans le
 tableau de S2, un salaire tiré à 45 k€ se confondait avec l'effectif cumulé 45 (erreur prévue « effectif ») →

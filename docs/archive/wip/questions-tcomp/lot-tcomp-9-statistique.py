@@ -2,7 +2,7 @@
 scripts/questions/tcomp-9-statistique/.
 
 Phase 0 validée par David le 2026-12-12 (« je valide », § 17 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                              | Niveau |
 | S1 | TCOMP-201 | Ensembles > Cardinal et produit cartésien > produit cartésien     | 1      |
@@ -17,7 +17,7 @@ interprété, distracteur D9 − D1, deux séries comparées ; L43 S4 = calculat
 formules en Σ données (sans « covariance »), b par le point moyen ; ni Mayer ni jugé, r jamais calculé.
 Aucune valeur décimale dans les messages d'erreur (piège du lot 6).
 
-    python3 docs/wip/questions/lot-tcomp-9-statistique.py scripts/questions/tcomp-9-statistique
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-9-statistique.py scripts/questions/tcomp-9-statistique
 """
 import json
 import os

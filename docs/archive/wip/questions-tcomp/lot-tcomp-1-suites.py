@@ -2,7 +2,7 @@
 scripts/questions/tcomp-1-suites/.
 
 Phase 0 validée par David le 2026-12-11 (« je valide », § 9 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                   | Niveau |
 | M1 | TCOMP-206 | Suites > Limites de suites > suites géométriques       | 1      |
@@ -22,7 +22,7 @@ Voisins à ne pas répéter : 1ebd1c86 (a·qⁿ + b, 209), 708f8a08 (somme en 1/
 (solution constante, 213), 9f14d672 (expression de uₙ, 214), 667a3618 (escalier tracé, 212).
 S6 : aucune factorielle dans M8.
 
-    python3 docs/wip/questions/lot-tcomp-1-suites.py scripts/questions/tcomp-1-suites
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-1-suites.py scripts/questions/tcomp-1-suites
 """
 import json
 import os
