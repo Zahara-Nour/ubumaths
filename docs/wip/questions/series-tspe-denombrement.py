@@ -1,7 +1,7 @@
 """Écrit les 21 modèles neufs du chantier series-tspe-denombrement (Terminale spécialité,
 « Dénombrement ») dans scripts/questions/tspe-series-denombrement/.
 
-Phase 0 validée par David le 2026-12-12 : docs/wip/series-tspe-denombrement-progress.md, section
+Phase 0 validée par David le 2026-12-12 : docs/archive/wip/series-tspe-denombrement-progress.md, section
 « Lot des modèles : phase 0 », groupes A à H.
 
 Formes (comme les lots series-tspe-continuite et series-tspe-suites) :

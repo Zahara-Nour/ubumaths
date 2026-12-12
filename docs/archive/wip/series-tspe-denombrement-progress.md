@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée._
+_Mis à jour le 2026-12-13, chantier clos._
 
-- **État** : relecture des 21 validée par David ; fichier des séries écrit, simulé contre la prod (seuls refus :
-  brouillons non publiés), essayé en local (21 séries, relance = 0 écriture, page du chapitre vue côté prof) ;
-  commité sur la branche sans être poussé · **Prochaine action** : après la publication, resimuler contre la prod,
-  puis écriture des séries en prod par David · **En attente de David** : `publier-lot --publier` · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; série « Pour aller plus loin » titrée avec sa
-  partie (le titre court existe déjà, chapitre des Suites) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-denombrement`, `data/series-tspe-denombrement` (fichier des séries à pousser).
+- **État** : clos. 21 modèles neufs publiés ; 21 séries écrites en prod et rattachées au modèle de chapitre
+  (19 typées, 2 de Préparation) ; chapitre 2 coché dans `terminale-spe-progress.md` · **Prochaine action** :
+  aucune (chapitre suivant : `/series-chapitre T_SPE`) · **En attente de David** : rien · **Pièges en cours** :
+  modèle de chapitre en `draft`, 0 chapitre de classe lié (les séries seront diffusées au premier lien) ·
+  **Worktree / branche** : retirés au merge.
 
 ---
 
@@ -198,6 +196,14 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
   copie : `71a12f45`, `42ff780b`, `176ccc33`, `dd401ba7`, `c3f70ab6`, `52796a6c`, `6ddd7dfc`) : 21 enregistrées,
   rattachées, publiées ; relance = 0 écriture ; vu côté prof (`pnpm voir --compte prof --chrome`, téléphone et
   ordi) : Préparation (2 séries), trois parties, groupes, bilans en fin de partie, 0 erreur de console.
+- Publication du lot par David (`publier-lot --publier`) : 21/21 publiés. Simulation relancée : 21 séries prêtes,
+  0 refus.
+- Écriture en prod par David (`creer-series-chapitre --publier`) : 21 enregistrées, 21 rattachées, 0 publication
+  (0 chapitre lié). Vérifié en prod (lecture seule) : 21 rattachements ; 19 séries typées (Cours ×5,
+  Applications ×6, Méthodes, Démonstrations, Algorithmes, Problèmes ×2, Bilan ×3), toutes avec notion et partie ;
+  2 séries de Préparation dans leur section.
+- Clôture : skill `series-chapitre` (titre des « Pour aller plus loin » avec la partie), journal d'année (chapitre 2
+  coché, ligne « Préparations à revoir »), journal archivé.
 
 ## Journal
 
@@ -209,3 +215,4 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
 - 2026-12-12 : PR #3918 mergée (CI verte) ; fichier des séries généré, simulé (seuls refus : brouillons non publiés).
 - 2026-12-12 : migration jouée par David, 21/21 rangés et tagués ; relecture demandée.
 - 2026-12-13 : relecture validée ; fichier des séries simulé et essayé en local ; publication du lot demandée.
+- 2026-12-13 : lot publié, 21 séries écrites et vérifiées en prod ; chantier clos.

@@ -58,6 +58,8 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   (ou Applications), nom de groupe « Pour aller plus loin », placée en fin de partie, **hors bilan** (le script ne
   le vérifie pas : c'est à moi de ne pas les mettre dans le bilan). Les « Exemples d'algorithme », rangés eux
   aussi en `approfondissement` dans l'arbre, vont dans la série Algorithmes comme avant.
+  Titre : `<nom court> · <partie> · Pour aller plus loin · <type>` — le titre sans partie existe déjà dans un autre
+  chapitre du niveau, et le script refuse un titre déjà en base (Dénombrement, 2026-12-13).
 - On peut prendre des modèles **des années antérieures** s'ils conviennent. Un modèle peut aller dans
   plusieurs séries (sa maîtrise compte partout).
 

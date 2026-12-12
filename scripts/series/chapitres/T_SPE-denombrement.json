@@ -6,8 +6,10 @@
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["T_COMP"],
 	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "a01e5d08-3c6d-4a16-94d7-4a192d0edbe6",
 			"title": "Term Spé · Principes additif et multiplicatif · Cours",
 			"series_type": "course",
 			"notion": "principes additif et multiplicatif",
@@ -43,6 +45,7 @@
 			]
 		},
 		{
+			"id": "a0cd1985-d0f3-49f3-bc56-1b6fd2d2d96c",
 			"title": "Term Spé · Principes additif et multiplicatif · Applications",
 			"series_type": "applications",
 			"notion": "principes additif et multiplicatif",
@@ -72,6 +75,7 @@
 			]
 		},
 		{
+			"id": "0c9445dc-4048-4b64-9bb9-26afc206bd53",
 			"title": "Term Spé · k-uplets et parties d'un ensemble · Cours",
 			"series_type": "course",
 			"notion": "Principes de dénombrement",
@@ -101,6 +105,7 @@
 			]
 		},
 		{
+			"id": "b6103d4a-7b3c-4b26-b44f-b427ccc8cff7",
 			"title": "Term Spé · k-uplets et parties d'un ensemble · Applications",
 			"series_type": "applications",
 			"notion": "Principes de dénombrement",
@@ -136,6 +141,7 @@
 			]
 		},
 		{
+			"id": "0588a4cd-6d7e-4e17-b2f1-eee1294d7c2e",
 			"title": "Term Spé · Principes de dénombrement · Bilan",
 			"series_type": "review",
 			"notion": "Principes de dénombrement",
@@ -219,6 +225,7 @@
 			]
 		},
 		{
+			"id": "97aa29a8-ad85-4844-a942-7b4f5261e757",
 			"title": "Term Spé · Arrangements et permutations · Cours",
 			"series_type": "course",
 			"notion": "Arrangements et permutations",
@@ -248,6 +255,7 @@
 			]
 		},
 		{
+			"id": "0ee6bbd1-2326-4976-a368-a5457221829e",
 			"title": "Term Spé · Arrangements et permutations · Applications",
 			"series_type": "applications",
 			"notion": "Arrangements et permutations",
@@ -283,6 +291,7 @@
 			]
 		},
 		{
+			"id": "e289294f-f5bf-4215-83af-8bc1cb8f8fb2",
 			"title": "Term Spé · Combinaisons · Cours",
 			"series_type": "course",
 			"notion": "combinaisons",
@@ -312,6 +321,7 @@
 			]
 		},
 		{
+			"id": "505e2a7e-7e90-4138-92e1-1a049e89e314",
 			"title": "Term Spé · Combinaisons · Applications",
 			"series_type": "applications",
 			"notion": "combinaisons",
@@ -347,6 +357,7 @@
 			]
 		},
 		{
+			"id": "1b659963-133e-4a87-a436-52eda2f77226",
 			"title": "Term Spé · Coefficients binomiaux et triangle de Pascal · Cours",
 			"series_type": "course",
 			"notion": "Combinaisons",
@@ -382,6 +393,7 @@
 			]
 		},
 		{
+			"id": "93433043-b719-4926-a8a0-d33c1f22bb59",
 			"title": "Term Spé · Coefficients binomiaux et triangle de Pascal · Applications",
 			"series_type": "applications",
 			"notion": "Combinaisons",
@@ -417,6 +429,7 @@
 			]
 		},
 		{
+			"id": "9dcd4f2e-6ebe-415b-9bb3-f5093ae40056",
 			"title": "Term Spé · Démonstrations du cours · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Dénombrement",
@@ -446,6 +459,7 @@
 			]
 		},
 		{
+			"id": "5a134fef-0f3b-4127-9b5e-e58eda70ddac",
 			"title": "Term Spé · Générer et compter avec Python · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Dénombrement",
@@ -493,6 +507,7 @@
 			]
 		},
 		{
+			"id": "99af365f-4e2a-4084-91bd-8223d6b81d51",
 			"title": "Term Spé · Arrangements et combinaisons · Bilan",
 			"series_type": "review",
 			"notion": "Dénombrement",
@@ -618,6 +633,7 @@
 			]
 		},
 		{
+			"id": "5409d46e-8fca-4d97-aa20-03dd36f93524",
 			"title": "Term Spé · Arrangements et combinaisons · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "combinaisons",
@@ -635,6 +651,7 @@
 			]
 		},
 		{
+			"id": "369886a8-f59d-46d7-bb4c-bd0ccdefe173",
 			"title": "Term Spé · Reconnaître les objets à dénombrer · Méthodes",
 			"series_type": "methods",
 			"notion": "Problèmes de dénombrement",
@@ -670,6 +687,7 @@
 			]
 		},
 		{
+			"id": "547d2590-2f93-42a7-9b33-fef3aa41c9d2",
 			"title": "Term Spé · Tirages et dénombrements · Applications",
 			"series_type": "applications",
 			"notion": "Problèmes de dénombrement",
@@ -699,6 +717,7 @@
 			]
 		},
 		{
+			"id": "a25fab7d-4ee5-4b6f-a0f0-146c10b033c3",
 			"title": "Term Spé · Dénombrer en situation · Problèmes",
 			"series_type": "problems",
 			"notion": "Problèmes de dénombrement",
@@ -734,6 +753,7 @@
 			]
 		},
 		{
+			"id": "db84b01c-e894-42f7-8eda-125957ec2f43",
 			"title": "Term Spé · Problèmes de dénombrement · Bilan",
 			"series_type": "review",
 			"notion": "Problèmes de dénombrement",
@@ -811,6 +831,7 @@
 			]
 		},
 		{
+			"id": "7a263fea-b7e0-4619-bacf-dd61ea3815de",
 			"title": "Term Spé · Préparation · Ensembles",
 			"section": "Préparation",
 			"items": [
@@ -853,6 +874,7 @@
 			]
 		},
 		{
+			"id": "73bc3ba5-5dc6-4e90-95d0-39059ba68aa0",
 			"title": "Term Spé · Préparation · Arbres et tirages",
 			"section": "Préparation",
 			"items": [
