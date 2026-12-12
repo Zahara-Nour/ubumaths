@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > Généralités > notion de solution",
+		"point": "TCOMP-245"
+	},
+	"title": "Cours : qu'est-ce qu'une solution d'une équation différentielle ?",
+	"description": "Une solution est une fonction (choix), une infinité de solutions Ce^{ax} (choix), une seule avec f(0) = k (choix), courbe de la solution qui vérifie f(0) = c (choix), solutions de y' = 0 (case)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle $y'={{a}}y$, d'inconnue $y$.\n\nQu'est-ce qu'une solution de cette équation ?\n\n```choix\n- Une fonction $f$ dérivable sur $\\mathbb{R}$ telle que $f'(x)={{a}}f(x)$ pour tout réel $x$.\n- Un nombre réel $y$ tel que $y={{a}}y$.\n- Le nombre ${{a}}$.\n- Un nombre réel $x$ tel que $f'(x)={{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans une équation différentielle, l'inconnue $y$ est une **fonction** : l'équation relie la fonction et sa dérivée.",
+					"Une solution est donc $\\textcolor{{{color:primary.0}}}{\\text{une fonction }f\\text{ telle que }f'(x)={{a}}f(x)}$ pour tout réel $x$, par exemple $x\\mapsto e^{ {{a}}x}$."
+				]
+			},
+			"hint": "Dans $y'={{a}}y$, que désigne $y'$ ? Peut-on dériver un nombre ?"
+		},
+		{
+			"statement": "On admet que les solutions de l'équation différentielle $y'={{a}}y$ sont les fonctions $x\\mapsto Ce^{ {{a}}x}$, où $C$ est un réel quelconque.\n\nCombien l'équation $y'={{a}}y$ a-t-elle de solutions ?\n\n```choix\n- Une infinité : une pour chaque valeur de $C$.\n- Une seule : la fonction $x\\mapsto e^{ {{a}}x}$.\n- Deux : $x\\mapsto e^{ {{a}}x}$ et $x\\mapsto -e^{ {{a}}x}$.\n- Aucune, car $C$ n'est pas connu.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque réel $C$ donne une solution : $x\\mapsto e^{ {{a}}x}$ ($C=1$), $x\\mapsto 3e^{ {{a}}x}$ ($C=3$), $x\\mapsto 0$ ($C=0$)…",
+					"L'équation a donc $\\textcolor{{{color:primary.0}}}{\\text{une infinité de solutions}}$."
+				]
+			},
+			"hint": "Combien de valeurs différentes le réel $C$ peut-il prendre ?"
+		},
+		{
+			"statement": "On admet que les solutions de l'équation différentielle $y'={{a}}y$ sont les fonctions $x\\mapsto Ce^{ {{a}}x}$, où $C$ est un réel quelconque.\n\nCombien de solutions $f$ vérifient en plus la condition $f(0)={{k}}$ ?\n\n```choix\n- Une seule.\n- Une infinité.\n- Aucune.\n- Deux.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $f(x)=Ce^{ {{a}}x}$, on a $f(0)=Ce^{0}=C$.",
+					"La condition $f(0)={{k}}$ impose $C={{k}}$ : il y a $\\textcolor{{{color:primary.0}}}{\\text{une seule solution}}$, la fonction $x\\mapsto {{k}}e^{ {{a}}x}$."
+				]
+			},
+			"hint": "Que vaut $f(0)$ quand $f(x)=Ce^{ {{a}}x}$ ? Combien de valeurs de $C$ conviennent ?"
+		},
+		{
+			"statement": "On admet que les solutions de l'équation différentielle $y'=0{,}5y$ sont les fonctions $x\\mapsto Ce^{0{,}5x}$, $C$ réel. On a tracé trois d'entre elles.\n\n```courbe\nx: -4 ; 2\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = exp(0.5*x)   bleu   nom=C_{{eval:1+k-3*floor((1+k)/3)+1}}\ng(x) = 2*exp(0.5*x)   bleu   nom=C_{{eval:2+k-3*floor((2+k)/3)+1}}\nh(x) = 3*exp(0.5*x)   bleu   nom=C_{{eval:3+k-3*floor((3+k)/3)+1}}\ntaille: moyenne\ndescription: Trois courbes croissantes de la forme y = C e^(0,5x), nommées C_1, C_2, C_3, qui coupent l'axe des ordonnées en 1, 2 et 3.\n```\n\nQuelle courbe représente la solution $f$ qui vérifie $f(0)={{c}}$ ?\n\n```choix\n- La courbe $C_{{{eval:c+k-3*floor((c+k)/3)+1}}}$.\n- La courbe $C_{{{eval:c+k+1-3*floor((c+k+1)/3)+1}}}$.\n- La courbe $C_{{{eval:c+k+2-3*floor((c+k+2)/3)+1}}}$.\n- Aucune de ces trois courbes.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)$ est l'ordonnée du point de la courbe d'abscisse $0$ : on lit où chaque courbe coupe l'axe des ordonnées.",
+					"Une seule courbe passe par le point $(0\\,;{{c}})$ : c'est $\\textcolor{{{color:primary.0}}}{C_{{{eval:c+k-3*floor((c+k)/3)+1}}}}$, celle de $x\\mapsto {{c}}e^{0{,}5x}$. La condition $f(0)={{c}}$ choisit une solution parmi toutes."
+				]
+			},
+			"hint": "$f(0)={{c}}$ veut dire que la courbe passe par le point $(0\\,;{{c}})$ : où est-il ?"
+		},
+		{
+			"statement": "On admet que les solutions de l'équation différentielle $y'=0$ sont les fonctions constantes sur $\\mathbb{R}$.\n\nLa fonction $f$ est une solution de $y'=0$ et $f(1)={{k}}$. Calcule $f(5)$.\n\n$f(5)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$f' = 0$ veut dire que $f$ ne change pas de valeur, pas que $f$ est nulle : $f$ garde la valeur qu'elle a en $1$.",
+							"label": "Constante nulle"
+						},
+						{
+							"answer": "{{eval:5*k}}",
+							"message": "$f$ n'est pas proportionnelle à $x$ : sa dérivée est nulle, elle garde la même valeur partout.",
+							"label": "Proportionnalité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est une solution de $y'=0$, donc $f$ est constante : elle prend la même valeur en tout réel.",
+					"Comme $f(1)={{k}}$, $f(5)=\\textcolor{{{color:primary.0}}}{{{k}}}$."
+				]
+			},
+			"hint": "Une fonction constante prend-elle des valeurs différentes en $1$ et en $5$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : une fonction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : un nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : une infinité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : une seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : une seule avec f(0) = 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : une infinité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : la bonne courbe",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : une autre courbe",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(5) = 7",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : nulle",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f' = 0$ veut dire que $f$ ne change pas de valeur, pas que $f$ est nulle : $f$ garde la valeur qu'elle a en $1$."
+			}
+		},
+		{
+			"description": "Erreur : 5k",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : sa dérivée est nulle, elle garde la même valeur partout."
+			}
+		}
+	]
+}

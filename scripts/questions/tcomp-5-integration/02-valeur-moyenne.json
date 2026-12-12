@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TCOMP-268"
+	},
+	"title": "Cours : la valeur moyenne d'une fonction",
+	"description": "Formule de la valeur moyenne (choix), hauteur du rectangle de même aire (case), approche numérique par la moyenne de cinq valeurs (case), moyenne des bornes ≠ valeur moyenne (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction continue sur un intervalle $\\left[a\\,;b\\right]$, avec $a<b$.\n\nQuelle est la valeur moyenne $\\mu$ de $f$ sur $\\left[a\\,;b\\right]$ ?\n\n```choix\n- $\\mu=\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n- $\\mu=\\dfrac{1}{a+b}\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n- $\\mu=\\dfrac{f(a)+f(b)}{2}$\n- $\\mu=\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La valeur moyenne est l'intégrale divisée par la **longueur** de l'intervalle, $b-a$.",
+					"$\\textcolor{{{color:primary.0}}}{\\mu=\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x}$"
+				]
+			},
+			"hint": "Pense à la moyenne de notes : on additionne, puis on divise. Ici, par quoi divise-t-on l'intégrale ?"
+		},
+		{
+			"statement": "La fonction $f$ est continue et positive sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$ ; l'aire sous sa courbe est coloriée ci-dessous (repère orthonormé).\n\n```courbe\nx: -1 ; {{eval:a+L+1}}\ny: -1 ; {{eval:mu+L}}\ngrille: 1 ; 1\nf(x) = {{mu}}+({{s}})*0.5*(x-{{a}}-{{L}}/2) sur [{{a}} ; {{eval:a+L}}]   bleu   nom=C_f\naire: f ; {{a}} ; {{eval:a+L}}\ntaille: moyenne\ndescription: Segment de droite C_f au-dessus de l'axe des abscisses, aire coloriée entre la courbe et l'axe des abscisses.\n```\n\nOn donne $\\displaystyle\\int_{ {{a}} }^{ {{eval:a+L}} }f(x)\\,\\mathrm{d}x={{eval:mu*L}}$. Le rectangle de base $\\left[{{a}}\\,;{{eval:a+L}}\\right]$ qui a la même aire a pour hauteur la valeur moyenne $\\mu$ de $f$.\n\nCalcule $\\mu$.\n\n$\\mu=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "L",
+					"expression": "2..4"
+				},
+				{
+					"name": "mu",
+					"expression": "2..5"
+				},
+				{
+					"name": "s",
+					"expression": "-1|1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{mu}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mu*L}}",
+							"message": "Tu as donné l'intégrale, c'est-à-dire l'aire : la hauteur du rectangle s'obtient en divisant cette aire par la largeur $b - a$.",
+							"label": "Intégrale au lieu de la moyenne"
+						},
+						{
+							"answer": "{{eval:mu*L/(2*a+L)}}",
+							"message": "On divise par la longueur de l'intervalle, $b - a$, pas par $a + b$.",
+							"label": "Divisé par a + b"
+						},
+						{
+							"answer": "{{eval:mu*L/(a+L)}}",
+							"message": "La largeur du rectangle est $b - a$, pas $b$ : l'intervalle ne commence pas en $0$.",
+							"label": "Divisé par b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du rectangle = largeur × hauteur, et sa largeur est ${{eval:a+L}}-{{a}}={{L}}$.",
+					"Donc ${{L}}\\times\\mu={{eval:mu*L}}$, soit $\\mu=\\dfrac{ {{eval:mu*L}} }{ {{L}} }=\\textcolor{{{color:primary.0}}}{{{mu}}}$."
+				]
+			},
+			"hint": "L'aire d'un rectangle vaut largeur × hauteur. Quelle est la largeur de ce rectangle ?"
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto x^2+{{c}}$ est continue sur $\\left[0\\,;4\\right]$. Pour approcher sa valeur moyenne sur $\\left[0\\,;4\\right]$, on calcule la moyenne de ses valeurs en $x=0$, $1$, $2$, $3$ et $4$.\n\n| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | ${{c}}$ | ${{eval:1+c}}$ | ${{eval:4+c}}$ | ${{eval:9+c}}$ | ${{eval:16+c}}$ |\n\nCalcule cette moyenne.\n\nMoyenne $=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..6!2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:30+5*c}}",
+							"message": "Tu as donné la somme des cinq valeurs : la moyenne, c'est cette somme divisée par $5$.",
+							"label": "Somme sans division"
+						},
+						{
+							"answer": "{{eval:(30+5*c)/4}}",
+							"message": "On a cinq valeurs (en $0$, $1$, $2$, $3$ et $4$) : on divise leur somme par $5$, pas par $4$.",
+							"label": "Divisé par 4"
+						},
+						{
+							"answer": "{{eval:8+c}}",
+							"message": "Tu as fait la moyenne des deux valeurs aux bornes seulement : il faut les cinq valeurs.",
+							"label": "Moyenne des bornes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des cinq valeurs : ${{c}}+{{eval:1+c}}+{{eval:4+c}}+{{eval:9+c}}+{{eval:16+c}}={{eval:30+5*c}}$.",
+					"Moyenne : $\\dfrac{ {{eval:30+5*c}} }{5}=\\textcolor{{{color:primary.0}}}{{{eval:6+c}}}$. La valeur moyenne exacte vaut $\\dfrac{16}{3}+{{c}}=\\dfrac{ {{eval:16+3*c}} }{3}$ : plus on prend de valeurs, plus la moyenne s'en approche."
+				]
+			},
+			"hint": "Additionne les cinq valeurs du tableau, puis divise par le nombre de valeurs."
+		},
+		{
+			"statement": "Un élève affirme : « La valeur moyenne de $f : x\\mapsto e^{x}$ sur $\\left[0\\,;1\\right]$ vaut $\\dfrac{f(0)+f(1)}{2}$. » On donne $\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x=e-1$.\n\nQu'en penses-tu ?\n\n```choix\n- Il a tort : $\\mu=e-1\\approx 1{,}72$, alors que $\\dfrac{f(0)+f(1)}{2}=\\dfrac{1+e}{2}\\approx 1{,}86$.\n- Il a raison : la valeur moyenne est toujours la moyenne des valeurs aux bornes.\n- Il a raison, car $f$ est croissante sur $\\left[0\\,;1\\right]$.\n- Il a tort : $\\mu=\\dfrac{e-1}{2}$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle a pour longueur $1-0=1$, donc $\\mu=\\dfrac{1}{1}\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x=e-1\\approx 1{,}72$.",
+					"Or $\\dfrac{1+e}{2}\\approx 1{,}86$ : $\\textcolor{{{color:primary.0}}}{\\text{il a tort}}$. La valeur moyenne tient compte de toutes les valeurs de $f$, pas seulement de celles aux bornes."
+				]
+			},
+			"hint": "Calcule la valeur moyenne avec la formule, puis compare avec $\\dfrac{f(0)+f(1)}{2}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : 1/(b − a)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1/(a + b)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "μ = 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"L": "4",
+				"mu": "3",
+				"s": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intégrale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"L": "4",
+				"mu": "3",
+				"s": "1"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intégrale, c'est-à-dire l'aire : la hauteur du rectangle s'obtient en divisant cette aire par la largeur $b - a$."
+			}
+		},
+		{
+			"description": "Erreur : a + b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"L": "4",
+				"mu": "3",
+				"s": "1"
+			},
+			"answers": ["\\frac{12}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par la longueur de l'intervalle, $b - a$, pas par $a + b$."
+			}
+		},
+		{
+			"description": "Erreur : divisé par b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"L": "4",
+				"mu": "3",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La largeur du rectangle est $b - a$, pas $b$ : l'intervalle ne commence pas en $0$."
+			}
+		},
+		{
+			"description": "Moyenne = 9",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des cinq valeurs : la moyenne, c'est cette somme divisée par $5$."
+			}
+		},
+		{
+			"description": "Erreur : divisé par 4",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["11{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a cinq valeurs (en $0$, $1$, $2$, $3$ et $4$) : on divise leur somme par $5$, pas par $4$."
+			}
+		},
+		{
+			"description": "Erreur : bornes",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des deux valeurs aux bornes seulement : il faut les cinq valeurs."
+			}
+		},
+		{
+			"description": "Choix : il a tort",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : toujours",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
