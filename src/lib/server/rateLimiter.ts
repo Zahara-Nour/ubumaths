@@ -561,6 +561,9 @@ export async function checkElevationRateLimitByEmail(email: string): Promise<Rat
 	return result;
 }
 
+/** Inscriptions permises par adresse IP et par heure (classe de 35 élèves et ses essais ratés). */
+export const SIGNUP_IP_LIMIT = 100;
+
 /**
  * Check signup rate limit by IP address
  *
@@ -612,12 +615,13 @@ export async function checkSignupRateLimitByIP(ip: string): Promise<RateLimitRes
 	}
 
 	const key = `ratelimit:signup:${ip}`;
-	// A whole class typically self-registers together from ONE shared school IP, so the
-	// per-IP cap is generous (a class-sized burst). Abuse is bounded further by the
-	// per-email limit (checkSignupRateLimitByEmail) and by GoTrue's native signup limit.
+	// Toute une classe (jusqu'à 35 élèves) s'inscrit en même temps depuis UNE adresse IP
+	// d'établissement, avec des envois ratés (code de classe mal tapé, nouvel essai) : la
+	// limite par IP est large. L'abus reste borné par la limite par adresse
+	// (checkSignupRateLimitByEmail) et par celle de GoTrue.
 	const result = await checkRateLimitWithMessage(
 		key,
-		40,
+		SIGNUP_IP_LIMIT,
 		3600, // 1 hour
 		"Trop d'inscriptions depuis ce réseau. Réessayer dans 1 heure."
 	);
