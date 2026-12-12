@@ -326,14 +326,12 @@ describe('Grand Prix : signaler une question', { timeout: 120_000 }, () => {
 		// Deuxième élève, même question
 		const r = await signaler(id, eleves[1], 0);
 		expect(r).toMatchObject({ new: true, question_flags: 2, race_flags: 2 });
-		// Le premier, au tour suivant (rang 3 = question 0) : compté une fois
-		await repondre(id, eleves[0], 1, true);
-		await repondre(id, eleves[0], 2, true);
-		const encore = await signaler(id, eleves[0], 3);
+		// Le premier, sur la question passée : compté une fois
+		const encore = await signaler(id, eleves[0], 0);
 		expect(encore).toMatchObject({
 			outcome: 'flagged',
 			new: false,
-			skipped: true,
+			skipped: false,
 			question_flags: 2
 		});
 
@@ -393,20 +391,26 @@ describe('Grand Prix : signaler une question', { timeout: 120_000 }, () => {
 		expect(apres?.status).toBe('resolved');
 	});
 
-	it('tour bouclé : la même question tirée, signalée de nouveau, sautée sans nouveau signalement', async () => {
+	it('tour bouclé : une question déjà signalée par l’élève ne se saute plus (décision du 2026-12-12)', async () => {
 		const id = await coursePartie(2);
 		await signaler(id, eleves[0], 0);
 		await repondre(id, eleves[0], 1, true);
 		await repondre(id, eleves[0], 2, true);
-		// Rang 3 = question 0 au tour suivant
+		// Rang 3 = question 0 au tour suivant : refus, rien d'écrit
 		const r = await signaler(id, eleves[0], 3);
-		expect(r).toMatchObject({
+		expect(r).toMatchObject({ outcome: 'already_flagged', next_position: 3 });
+		expect(await cavalier(id, eleves[0])).toMatchObject({ next_position: 3, wrong_count: 0 });
+		// Il y répond normalement
+		expect((await repondre(id, eleves[0], 3, false)).outcome).toBe('recorded');
+		// Un autre élève, lui, la saute encore (premier signalement de sa part)
+		await repondre(id, eleves[1], 0, true);
+		await repondre(id, eleves[1], 1, true);
+		await repondre(id, eleves[1], 2, true);
+		expect(await signaler(id, eleves[1], 3)).toMatchObject({
 			outcome: 'flagged',
-			new: false,
+			new: true,
 			skipped: true,
-			next_position: 4,
-			question_flags: 1,
-			race_flags: 1
+			question_flags: 2
 		});
 	});
 

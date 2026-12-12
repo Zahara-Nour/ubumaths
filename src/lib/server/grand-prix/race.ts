@@ -985,7 +985,8 @@ const FLAG_REFUSALS: Record<string, [number, string]> = {
 	not_started: [409, "La course n'est pas encore partie"],
 	finished: [409, 'Course terminée'],
 	wrong_position: [400, "Cette question n'est pas encore la tienne"],
-	stumbling: [409, 'Ton cheval se relève…']
+	stumbling: [409, 'Ton cheval se relève…'],
+	already_flagged: [409, 'Tu as déjà signalé cette question : cette fois, réponds-y']
 };
 
 /**

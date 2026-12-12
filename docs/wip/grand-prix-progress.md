@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-12, PR B (bouton « Signaler ») en cours._
 
-- **État** : #3881 et #3883 mergées, **ni l'une ni l'autre en prod**. PR B (bouton « Signaler ») codée sur la branche, tests verts (intégration, unitaires, `test:verifs` ordi-chrome), revues code + sécurité faites (aucun bloquant) ; **PR pas encore ouverte**.
-- **Prochaine action** : appliquer la réponse de David sur le saut illimité (ci-dessous), puis ouvrir la PR, merger, `db:migrate`.
-- **En attente de David** : mise en prod de #3881 et #3883 ; **saut illimité** (audit de sécurité C1) : un élève peut sauter, sans trébucher, toute question qu'il ne sait pas faire, et de nouveau au tour suivant sans que le compteur bouge. Proposé : sauter seulement au premier signalement de cette question par cet élève.
+- **État** : #3881 et #3883 mergées, **ni l'une ni l'autre en prod**. PR B (bouton « Signaler ») ouverte : tests verts, revues code + sécurité faites ; saut limité au premier signalement de l'élève (audit C1, recommandation suivie par David le 2026-12-12).
+- **Prochaine action** : merger la PR B à CI verte, puis `db:migrate` (additive) depuis le dépôt principal.
+- **En attente de David** : mise en prod de #3881, #3883 et de la PR B.
 - **Pièges en cours** : réaffecter `rider` en entier dans la page élève vide la carte (le `$derived` `displayed` recalcule) : mise à jour champ par champ. Limite de #3881 : un rafraîchissement du jeton au-delà de 15 s perd son cookie (auth.md).
 - **Worktree / branche** : `ubumaths-wt-grand-prix-signaler` · `feat/grand-prix-signaler`.
 
@@ -105,6 +105,10 @@ Questions :
 - **Deux places du bouton** : sous la question en cours (signalée ET sautée, B1) ; sous la
   correction montrée pendant un trébuchement (signalée, rien de sauté).
 - Un rapport par **question tirée** (le tour suivant reprend la même ligne : il compte sur elle).
+- **Saut limité (2026-12-12, audit C1, recommandation suivie par David)** : une question ne se saute
+  qu'au premier signalement de l'élève ; au tour suivant, 409 « déjà signalée », il y répond.
+- Rapport déjà traité (pas `pending`) : un nouveau signalement ne le réécrit pas (revue de code).
+- La réponse de l'élève n'est pas dans le rapport (le serveur ne la garde pas).
 - Pas de page qui ouvre un modèle sur une graine : le rapport donne le lien du modèle, graine et
   variation en texte.
 

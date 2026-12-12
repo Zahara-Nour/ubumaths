@@ -5,7 +5,7 @@
 -- Phase 0 validée par David le 2026-12-11 (docs/wip/grand-prix-progress.md § B) :
 -- sous la question, « Signaler cette question » envoie un rapport de bug sans
 -- texte à écrire ; la question en cours est alors sautée, ni juste ni fausse
--- (B1) ; le prof voit un compteur discret (B2). Sous la correction montrée après
+-- (B1), au premier signalement de l'élève seulement ; le prof voit un compteur discret (B2). Sous la correction montrée après
 -- un trébuchement, le même bouton signale sans rien sauter (2026-12-12).
 -- Un seul rapport par question de la course, avec le nombre d'élèves.
 --
@@ -93,8 +93,10 @@ create index idx_grand_prix_questions_bug_report on public.grand_prix_questions 
 --     = next_position → la question en cours est signalée ET sautée ;
 --     < next_position → une question passée est signalée, rien n'est sauté ;
 --     > next_position → refus.
---   outcome : flagged | wrong_position | stumbling | not_rider | not_started |
---             finished | not_found
+--   outcome : flagged | already_flagged | wrong_position | stumbling | not_rider |
+--             not_started | finished | not_found
+--   already_flagged : question en cours déjà signalée par cet élève (tour
+--             précédent) : ni sautée, ni rien d'écrit ; il doit y répondre.
 --   flagged : { new, skipped, next_position, question_flags, race_flags }
 
 create function public.grand_prix_flag(
@@ -154,6 +156,13 @@ begin
 	values (p_race_id, v_race.teacher_id, v_question, p_student_id)
 	on conflict do nothing;
 	v_new := found;
+
+	-- Une question ne se saute qu'au premier signalement de l'élève (décision du
+	-- 2026-12-12, audit C1) : sinon il sauterait sans trébucher, à chaque tour,
+	-- toute question qu'il ne sait pas faire, sans que le compteur bouge.
+	if v_skip and not v_new then
+		return jsonb_build_object('outcome', 'already_flagged', 'next_position', v_rider.next_position);
+	end if;
 
 	if v_skip then
 		-- Sautée : ni juste ni fausse, ni foulée ni trébuchement

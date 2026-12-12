@@ -69,7 +69,7 @@ tirée, variation, variables, énoncé, réponse attendue, course et rang) et `g
 **Un rapport par question tirée** (un tour suivant compte sur le même), catégorie « Erreur de
 contenu », **auteur : le prof de la course** (l'élève relirait graine et réponse attendue dans « Mes
 rapports ») ; un élève compte une fois par question ; titre « … (N élèves) », jamais un nom. Rang
-= question en cours → **sautée**, ni juste ni fausse ; rang passé → signalée seulement ; rang non
+= question en cours → **sautée**, ni juste ni fausse, **au premier signalement de l'élève seulement** (au tour suivant, déjà signalée : 409, il y répond ; audit C1, décision du 2026-12-12) ; rang passé → signalée seulement ; rang non
 atteint → 400 ; pendant un trébuchement, la question en cours ne se saute pas (409). La réponse de
 l'élève n'est pas dans le rapport : le serveur ne la garde pas. Aucune page ne rejoue une graine :
 le rapport donne le lien de l'éditeur, la graine en texte.

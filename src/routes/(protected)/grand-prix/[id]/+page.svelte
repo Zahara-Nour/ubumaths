@@ -60,6 +60,8 @@
 	let flagging = $state(false);
 	/** La correction montrée a déjà été signalée : le bouton disparaît */
 	let missedFlagged = $state(false);
+	/** Rang dont le signalement a été refusé (déjà signalée à un tour précédent) : plus de bouton */
+	let unflaggable = $state<number | null>(null);
 	let abandoned = $state(false);
 	/** Session perdue déjà signalée : un seul toast, pas un par relecture */
 	let signedOutWarned = false;
@@ -196,10 +198,14 @@
 			});
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok) {
-				if (response.status !== 409)
-					toaster.error(raceFailureMessage(response.status, body, 'eleve'));
 				const stumbledUntil = bodyField(body, 'stumbledUntil');
-				if (response.status === 409 && stumbledUntil) startStumble(stumbledUntil);
+				if (response.status === 409 && stumbledUntil) {
+					startStumble(stumbledUntil);
+				} else {
+					// Dont « déjà signalée » : une question ne se saute qu'une fois par élève
+					toaster.error(raceFailureMessage(response.status, body, 'eleve'));
+					if (response.status === 409) unflaggable = position;
+				}
 				await refresh();
 				return;
 			}
@@ -389,18 +395,20 @@
 					/>
 				</div>
 			{/key}
-			<div class="text-center">
-				<Button
-					variant="ghost"
-					size="sm"
-					class="text-muted-foreground"
-					disabled={flagging || sending}
-					onclick={() => rider.question && flag(rider.question.position)}
-				>
-					<Flag class="size-4" aria-hidden="true" />
-					Signaler cette question
-				</Button>
-			</div>
+			{#if rider.question.position !== unflaggable}
+				<div class="text-center">
+					<Button
+						variant="ghost"
+						size="sm"
+						class="text-muted-foreground"
+						disabled={flagging || sending}
+						onclick={() => rider.question && flag(rider.question.position)}
+					>
+						<Flag class="size-4" aria-hidden="true" />
+						Signaler cette question
+					</Button>
+				</div>
+			{/if}
 		</section>
 	{:else}
 		<p class="text-center text-muted-foreground" aria-busy="true">Chargement de la course…</p>

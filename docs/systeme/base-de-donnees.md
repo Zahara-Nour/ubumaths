@@ -1138,7 +1138,7 @@ Signalements (chantier `grand-prix`, PR B, migration `20261212081440`, test
 `tests/integration/grand-prix-signalements.test.ts`) : `grand_prix_flags` (course, question tirée,
 élève) dit qui a signalé quelle question, **service_role seul**, effacée avec la course.
 `grand_prix_flag` (service_role seul, verrou de la course) l'écrit, saute la question en cours
-(ni juste ni fausse) et tient **un rapport `bug_reports` par question tirée**
+(ni juste ni fausse ; au premier signalement de l'élève seulement) et tient **un rapport `bug_reports` par question tirée**
 (`grand_prix_questions.bug_report_id`, `on delete set null`), catégorie `content`, dont l'**auteur
 est le prof de la course**, jamais l'élève : le rapport porte graine et réponse attendue d'une
 question qui revient au tour suivant, et l'auteur relit ses rapports. Aucun élève nommé : le titre
