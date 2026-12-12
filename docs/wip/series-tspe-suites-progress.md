@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, brouillons créés en prod, migration de rangement en PR._
+_Mis à jour le 2026-12-12, après #3898._
 
-- **État** : 24 brouillons créés en prod par David (ids commités) ; migration
-  `20261212143034_questions_tspe_series_suites_rangement_tags.sql` + fixture, test d'intégration vert ·
-  **Prochaine action** : PR mergée → `db:migrate` par David (après `migration list --linked`), puis relecture dans
-  `/dev/modeles`, `publier-lot --publier` par David, puis fichier de séries · **En attente de David** : `db:migrate` ·
+- **État** : 24 brouillons en prod ; migration de rangement mergée (#3898), seule en attente en prod (vérifié par
+  `migration list --linked`) · **Prochaine action** : `db:migrate` par David, puis relecture dans `/dev/modeles`,
+  `publier-lot --publier` par David, puis fichier de séries (nouvelle branche) · **En attente de David** : `db:migrate` ·
   **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ; Préparation : outil n° 121 ; `niveauxAcceptes: ["T_COMP"]` ·
-  **Worktree / branche** : `ubumaths-wt-series-tspe-suites`, `feat/series-tspe-suites`.
+  **Worktree / branche** : aucun (retiré par `pr:merger`) ; le prochain : `feat/series-tspe-suites-fichier`.
 
 ---
 
