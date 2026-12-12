@@ -6,17 +6,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3892 (migration du lot 6 jouée)._
+_Mis à jour le 2026-12-12, après la publication du lot 6._
 
-- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 (§ 14, 7 modèles) : brouillons en prod, rangés et tagués
-  (#3892, `db:migrate` joué et relu).
-- **Prochaine action** : relecture de David dans `/dev/modeles` (adresse en fin de § 14), puis compter les verdicts
-  en base, `publier-lot.ts` en simulation, `--publier` lancé par David.
-- **En attente de David** : la relecture du lot 6.
+- **État** : lots 0a-6 publiés (161 / 179 points). Lot 6 (§ 14) relu par David et publié le 2026-12-12.
+- **Prochaine action** : phase 0 du lot suivant (démonstrations : 304, 369, 305, 306, 307, 329), après recomptage en
+  prod des points sans modèle publié.
+- **En attente de David** : rien.
 - **Pièges en cours** : décimal d'une variable affiché `0.2` dans un message → pas de valeur décimale dans les
   messages ; bonne réponse d'un choix reconnaissable à sa forme → choix parallèles ; reste ensuite : démonstrations,
-  densité, statistique.
-- **Worktree / branche** : aucun (la publication se lance depuis le dépôt principal).
+  densité, statistique (§ 14).
+- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -604,3 +603,6 @@ transaction implicite de `db push`, verrou bref de `disable trigger`).
 Mergé (#3892). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; relu en prod : les 7 brouillons sur
 leur nœud, un point chacun. Relecture :
 `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft` (branche « Probabilités »).
+
+Relu par David (« je valide la relecture », 2026-12-12), aucun verdict « À revoir » en base. `publier-lot.ts` :
+simulation 7/7, puis `--publier` lancé par David ; relu en base : 7 modèles `published`.
