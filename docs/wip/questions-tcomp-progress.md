@@ -682,3 +682,6 @@ Mergé (#3897). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; 
 leur nœud, un point chacun. Relecture : `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft`
 (branche « Probabilités » : DM1-DM5) et `/dev/modeles?noeud=T_COMP~e00fbb8a-3363-4fdf-9881-420651325080&statut=draft`
 (branche « Statistiques » : DM6).
+
+Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 6/6 ; `--publier`
+à lancer par David.
