@@ -6,13 +6,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3885 (rangement du lot 5, migration jouée)._
+_Mis à jour le 2026-12-12, après la publication du lot 5._
 
-- **État** : lots 0a-4 publiés (149 / 179 points). Lot 5 « intégration et notion de solution » (§ 13) : 5 brouillons
-  en prod, rangés et tagués (245, 268, 269, 273, 278).
-- **Prochaine action** : relecture par David dans `/dev/modeles` (adresses en fin de § 13), compter les verdicts en
-  base, puis `publier-lot.ts` (simulation, puis David `--publier`).
-- **En attente de David** : la relecture des 5 brouillons.
+- **État** : lots 0a-5 publiés (154 / 179 points). Lot 5 (§ 13) relu par David et publié le 2026-12-12.
+- **Prochaine action** : phase 0 du lot suivant (Bernoulli et géométrique : 287, 360, 293, 364, 366, 294, 300),
+  après recomptage en prod des points sans modèle publié.
+- **En attente de David** : rien.
 - **Pièges en cours** : messages d'erreurs prévues réécrits (`F(0)` → `F\left( 0 \right)`, espaces autour de `=`,
   `+`) ; liste de valeurs `-1|1` ; e¹ écrit `e` ; reste ensuite : Bernoulli et géométrique, démonstrations, densité,
   statistique (§ 13).
@@ -524,3 +523,6 @@ Mergé (#3885). `db:migrate` joué le 2026-12-12 par la session `series-1spe-exp
 Relecture : `/dev/modeles?noeud=T_COMP~e27a4755-c362-4e46-b5e1-3ee2581dabe3&statut=draft` (branche « Intégration » :
 I2-I5) et `/dev/modeles?noeud=T_COMP~aa4502ec-8825-4779-aaad-9911829c204f&statut=draft` (branche « Équations
 différentielles » : I1).
+
+Relu par David (« je valide la relecture », 2026-12-12), aucun verdict « À revoir » en base. `publier-lot.ts` :
+simulation 5/5, puis `--publier` lancé par David ; relu en base : 5 modèles `published`.
