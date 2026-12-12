@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Nombres premiers > décomposition en facteurs premiers",
+		"point": "3-010"
+	},
+	"title": "Méthode : jusqu'où chercher un diviseur pour savoir si un nombre est premier",
+	"description": "Savoir si un nombre est premier : chercher un diviseur premier p tant que p × p ne dépasse pas le nombre (91, 97, 143)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si $91$ est premier, on cherche un diviseur de $91$ autre que $1$ et $91$. Jusqu'où suffit-il de chercher ?\n\n```choix\n- jusqu'à $9$, car $10\\times10=100$ dépasse $91$\n- il faut essayer tous les nombres jusqu'à $90$\n- il faut aller jusqu'à $45$, la moitié de $91$\n- jusqu'à $5$ : si $2$, $3$ et $5$ ne divisent pas $91$, il est premier\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $91=a\\times b$ avec $a\\leqslant b$, alors $a\\times a\\leqslant91$, donc $a\\leqslant9$.",
+					"Il suffit d'essayer les nombres premiers $2$, $3$, $5$ et $7$. Ici, $91=7\\times13$ : $91$ n'est pas premier."
+				]
+			},
+			"hint": "Si $N=a\\times b$ avec $a\\leqslant b$, alors $a\\times a\\leqslant N$ : le plus petit des deux facteurs ne peut pas être très grand."
+		},
+		{
+			"statement": "Pour savoir si $97$ est premier, on cherche un diviseur de $97$ autre que $1$ et $97$. Jusqu'où suffit-il de chercher ?\n\n```choix\n- jusqu'à $9$, car $10\\times10=100$ dépasse $97$\n- il faut essayer tous les nombres jusqu'à $96$\n- il faut aller jusqu'à $48$, la moitié de $97$\n- jusqu'à $5$ : si $2$, $3$ et $5$ ne divisent pas $97$, il est premier\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $97=a\\times b$ avec $a\\leqslant b$, alors $a\\times a\\leqslant97$, donc $a\\leqslant9$.",
+					"Ni $2$, ni $3$, ni $5$, ni $7$ ne divise $97$ : $97$ est premier."
+				]
+			},
+			"hint": "Si $N=a\\times b$ avec $a\\leqslant b$, alors $a\\times a\\leqslant N$ : le plus petit des deux facteurs ne peut pas être très grand."
+		},
+		{
+			"statement": "Pour savoir si $143$ est premier, on cherche un diviseur de $143$ autre que $1$ et $143$. Jusqu'où suffit-il de chercher ?\n\n```choix\n- jusqu'à $11$, car $12\\times12=144$ dépasse $143$\n- il faut essayer tous les nombres jusqu'à $142$\n- il faut aller jusqu'à $71$, environ la moitié de $143$\n- jusqu'à $7$ : si $2$, $3$, $5$ et $7$ ne divisent pas $143$, il est premier\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $143=a\\times b$ avec $a\\leqslant b$, alors $a\\times a\\leqslant143$, donc $a\\leqslant11$.",
+					"$2$, $3$, $5$ et $7$ ne divisent pas $143$, mais $143=11\\times13$ : $143$ n'est pas premier."
+				]
+			},
+			"hint": "Si $N=a\\times b$ avec $a\\leqslant b$, alors $a\\times a\\leqslant N$ : le plus petit des deux facteurs ne peut pas être très grand."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "jusqu'à 9",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : jusqu'à 90",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2, 3, 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "jusqu'à 9",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : jusqu'à 96",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2, 3, 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "jusqu'à 11",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : jusqu'à 142",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jusqu'à 7",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
