@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-12, PR 1 en cours._
 
 - **État** : phase 0 validée (Q1 à Q4 : les recommandations). PR 1 (Q1 une seule vérification de
-  session par requête + Q3 porte du journal des requêtes lentes) codée, tests verts, en revue.
+  session par requête + Q3 porte du journal des requêtes lentes) codée, tests verts, revue faite (`code-reviewer` + `security-auditor` : aucun point bloquant).
 - **Prochaine action** : PR 1 ouverte → CI → merge ; puis PR 2 (Q2 attendre un renouvellement de
   jeton en cours, jusqu'à 25 s + 503 en `ActionResult` pour les formulaires).
 - **En attente de David** : le graphique « Database » de Supabase du 2026-12-11 vers 16 h 50
@@ -149,3 +149,12 @@ Ce que les journaux permettent : voir la section « Incident du 2026-12-11 » ci
 - Vérifié : 249 fichiers de tests serveur (`src/lib/server`, routes d'auth, garde des classes)
   verts ; `check:incremental` 0 erreur ; `types:cliquet` tenu. Pas de vérification à l'écran : une
   lenteur de Supabase ne se provoque pas en local, et rien ne change à l'écran hors lenteur.
+- Revues (2026-12-12) : `code-reviewer` (Sonnet) et `security-auditor` (Opus), aucun point
+  bloquant. Suites appliquées : tests « deux appels simultanés » et « serveur injoignable gardé
+  pour toute la requête » ; ligne de `auth.md` « après un changement de session, rediriger ».
+  Remarques laissées : la porte ne garde que la première adresse de chaque fenêtre de 10 s (le
+  compte des autres suffit, Vercel garde tout) ; sur un `/auth/logout` lent, le journal des
+  requêtes lentes voit l'ancien compte (c'est bien l'auteur de la requête).
+- Écart inscrit pendant la lecture des journaux : L187 (abonnement Realtime des notifications
+  sur une colonne absente). Les `duplicate key … uq_srs_cards_deck_template` sont voulus
+  (`programme-deck.ts` traite le 23505 comme « carte déjà là ») : pas un écart.

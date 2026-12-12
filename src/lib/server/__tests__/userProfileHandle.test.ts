@@ -357,6 +357,26 @@ describe('une seule vérification de session par requête', () => {
 		expect(page.unavailable).toBeUndefined();
 	});
 
+	it('deux appels simultanés ne déclenchent qu’une vérification', async () => {
+		const getUser = vi.fn().mockResolvedValue({ data: { user: { id: 'compte-1' } }, error: null });
+		const locals = await requete(getUser);
+
+		const [a, b] = await Promise.all([locals.safeGetSession(), locals.safeGetSession()]);
+
+		expect(getUser).toHaveBeenCalledOnce();
+		expect(a).toEqual(b);
+	});
+
+	it('serveur injoignable : la réponse reste « indisponible » pour toute la requête', async () => {
+		// Le hook répond 503 sur cette réponse : on ne retente pas dans la même requête
+		const getUser = vi.fn().mockRejectedValue(new Error('Supabase timeout'));
+		const locals = await requete(getUser);
+
+		expect(await locals.safeGetSession()).toEqual({ user: null, unavailable: true });
+		expect(await locals.safeGetSession()).toEqual({ user: null, unavailable: true });
+		expect(getUser).toHaveBeenCalledOnce();
+	});
+
 	it('deux requêtes différentes vérifient chacune leur session', async () => {
 		const getUser = vi
 			.fn()

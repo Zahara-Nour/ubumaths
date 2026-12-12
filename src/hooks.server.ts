@@ -71,13 +71,13 @@ const requestIdHandle: Handle = async ({ event, resolve }) => {
 	return response;
 };
 
+/** Au plus une ligne « Slow request » toutes les 10 s par serveur (base lente, 2026-12-11) */
+const slowRequestGate = createSlowRequestGate();
+
 /**
  * Error monitoring handle
  * Captures unhandled server errors and slow requests
  */
-/** Au plus une ligne « Slow request » toutes les 10 s par serveur (base lente, 2026-12-11) */
-const slowRequestGate = createSlowRequestGate();
-
 const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
 	const startTime = Date.now();
 

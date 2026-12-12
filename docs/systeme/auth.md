@@ -242,7 +242,8 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   rendue à tous les appels suivants de la même requête (pages, layouts, `requireAuth`, journal
   des erreurs), jamais d'une requête à l'autre. Avant le 2026-12-12, chaque appel redemandait au
   serveur d'auth ; un second appel pendant une lenteur rendait « pas connecté » et la page
-  renvoyait vers la connexion.
+  renvoyait vers la connexion. Conséquence : après un changement de session (connexion, déconnexion,
+  nouveau mot de passe), **rediriger** ; ne jamais relire `safeGetSession()` dans la même requête.
 - `userProfileHandle` (`src/lib/server/userProfileHandle.ts`) charge le profil par
   `loadUserProfile` (`select('*')` sur `profiles`, délai max 10 s), qui distingue trois issues :
   - **trouvé** → `locals.profile` ;
