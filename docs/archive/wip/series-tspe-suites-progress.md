@@ -23,7 +23,7 @@ _Mis à jour le 2026-12-12, chantier clos après #3901 (journal archivé)._
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-12)
 
-Données : [`questions/series-tspe-suites-composition.py`](questions/series-tspe-suites-composition.py) (21 séries,
+Données : [`questions/series-tspe-suites-composition.py`](../../wip/questions/series-tspe-suites-composition.py) (21 séries,
 modèles × quantité, à écrire, notes). Page à cocher (fiches de la prod rangées par série, capacité `db`) :
 https://claude.ai/artifact/DoTBfV6UCWu3NEY3zQdQm4. Script d'assemblage jetable dans le scratchpad (page brute de
 `page-a-cocher.ts` sur l'export de 47 modèles, fiches réordonnées et retitrées « S*n* groupe · type ×*q* »).
