@@ -6,17 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, migration du lot 6 écrite (avant sa PR)._
+_Mis à jour le 2026-12-12, après #3892 (migration du lot 6 jouée)._
 
-- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 (§ 14, 7 modèles) : fichiers mergés (#3891), 7 brouillons
-  en prod, migration de rangement commitée (vert avec, rouge sans), `security-auditor` sans finding bloquant ; PR ouverte.
-- **Prochaine action** : CI de la PR de la migration, `check:migrations --pr`, merge, `db:migrate` depuis le dépôt principal (`migration list --linked` avant), relecture `/dev/modeles`,
-  publication.
-- **En attente de David** : rien.
+- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 (§ 14, 7 modèles) : brouillons en prod, rangés et tagués
+  (#3892, `db:migrate` joué et relu).
+- **Prochaine action** : relecture de David dans `/dev/modeles` (adresse en fin de § 14), puis compter les verdicts
+  en base, `publier-lot.ts` en simulation, `--publier` lancé par David.
+- **En attente de David** : la relecture du lot 6.
 - **Pièges en cours** : décimal d'une variable affiché `0.2` dans un message → pas de valeur décimale dans les
   messages ; bonne réponse d'un choix reconnaissable à sa forme → choix parallèles ; reste ensuite : démonstrations,
   densité, statistique.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp` · `feat/questions-tcomp-lot-6-rangement`.
+- **Worktree / branche** : aucun (la publication se lance depuis le dépôt principal).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -600,3 +600,7 @@ fixture : aucun refus ; `migrations-rangement-tags` vert (449), **rouge sans la 
 Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
 `security-auditor` : aucun finding bloquant (logique SQL identique au lot 5 ; non bloquants déjà admis au lot 5 :
 transaction implicite de `db push`, verrou bref de `disable trigger`).
+
+Mergé (#3892). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; relu en prod : les 7 brouillons sur
+leur nœud, un point chacun. Relecture :
+`/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft` (branche « Probabilités »).
