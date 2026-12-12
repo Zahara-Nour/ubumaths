@@ -684,3 +684,50 @@ leur nœud, un point chacun. Relecture : `/dev/modeles?noeud=T_COMP~99d61abc-f36
 
 Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 6/6, puis `--publier`
 lancé par David ; relu en base : 6 modèles `published`. Reste 12 points sans modèle publié (167 / 179).
+
+## 16. Lot 8 « lois à densité » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **12 points** sans modèle publié (167 / 179) : lois à densité (308, 309, 310, 371, 311,
+374, 312, 375), statistique (201, 202, 331, 327). Lot 8 = lois à densité. Aucun brouillon en attente sur ces points.
+
+Candidats relus sur les nœuds des huit points (« densité et aire », « fonction de répartition », « espérance et
+variance », « loi uniforme continue », « loi exponentielle »), tous écartés : chacun porte déjà un point T_COMP (un seul
+par programme) : 6b26aba3 (370, P = aire calculée), 3cfcc718 (314, constante k), c6b5894c et 89e16891 (315,
+probabilités), df88eea9 (316, E calculée), d9ac0141 (372, F de l'uniforme), 441d7ed2 (373), 63ee5d66 (376, E = 1/λ),
+88202a40 (313). Aucun modèle d'un autre niveau (la Tle spé n'a pas de lois à densité). Points voisins à ne pas
+refaire : 370, 314, 315, 316, 372, 373, 376, 313.
+
+Bornes : `tcomp.json`. 308 « à partir d'exemples » ; 309 F(x) = P(X ⩽ x) ; 310 et 371 expression sous forme
+d'intégrale (ltc-3 : sur [0 ; +∞[, limite de ∫₀ˣ) ; 311 densité 1 sur [0 ; 1] puis 1/(b − a) ; 374 V = (b − a)²/12 ;
+312 λe^{−λx} sur [0 ; +∞[, λ > 0 ; 375 F(x) = 1 − e^{−λx} ; pas de variance de la loi exponentielle.
+Outils (classe B, aucun neuf) : ` ```courbe ` avec `sur [a ; b]` et `aire:` (comme 6b26aba3, d9ac0141), case choix,
+case nombre, case expression en x.
+
+| #   | Point | Sous-notion (nœud)      | Modèle                                               | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                                          |
+| --- | ----- | ----------------------- | ---------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | 308   | densité et aire         | Cours : qu'est-ce qu'une loi à densité ?             | 1    | grandeur continue ou discrète (durée d'attente, nombre de clients… : choix) ; une densité est… (choix : positive, aire totale sous la courbe égale à 1) ; P(X = a) pour une loi à densité (choix : 0) ; trois courbes dessinées (rectangle, triangle) : laquelle est une densité ? (choix, aire = 1 lue sur la grille, sans intégrale) |
+| D2  | 309   | fonction de répartition | La fonction de répartition F(x) = P(X ⩽ x)           | 2    | F(x) = … (choix : P(X ⩽ x) ; P(X = x), P(X ⩾ x)) ; aire coloriée à gauche de x : c'est F(x) (choix) ; F(a) et F(b) donnés → P(a ⩽ X ⩽ b) = F(b) − F(a) (case) ; F(x) donné → P(X > x) = 1 − F(x) (case) ; F croissante, de 0 à 1 (choix)                                                                                               |
+| D3  | 310   | espérance et variance   | L'espérance d'une loi à densité s'écrit ∫ x f(x) dx  | 2    | densité f sur [a ; b] : E(X) = ? (choix : ∫ₐᵇ x f(x) dx ; ∫ₐᵇ f(x) dx, ∫ₐᵇ x dx, (a + b)/2 toujours) ; bornes de l'intégrale à compléter (case) ; analogie avec Σ xᵢ pᵢ (choix) ; densité sur [0 ; +∞[ : E(X) = lim ∫₀ˣ t f(t) dt (choix, ltc-3) ; aucune valeur à calculer (316)                                                      |
+| D4  | 371   | espérance et variance   | La variance d'une loi à densité s'écrit ∫ (x − E)² f | 3    | V(X) = ? (choix : ∫ₐᵇ (x − E(X))² f(x) dx ; sans le carré, sans f, (∫ x f)²) ; E donnée, f donnée : compléter l'intégrale (case, expression en x) ; σ = √V (case) ; analogie avec Σ pᵢ(xᵢ − E)² (choix)                                                                                                                                |
+| D5  | 311   | loi uniforme continue   | La densité de la loi uniforme                        | 1    | uniforme sur [0 ; 1] : f(x) = ? (case : 1) ; uniforme sur [a ; b] tiré : hauteur de la densité (case : 1/(b − a)) ; densité dessinée, hauteur lue : quel intervalle ? (case b) ; trois courbes : laquelle est la densité de la loi uniforme sur [a ; b] ? (choix) ; pourquoi 1/(b − a) (choix : aire du rectangle = 1)                 |
+| D6  | 374   | loi uniforme continue   | La variance de la loi uniforme                       | 2    | V(X) = ? (choix : (b − a)²/12 ; (b − a)/12, (b − a)²/2, (a + b)/2) ; [a ; b] tiré : V (case, fraction exacte) ; σ (case exacte) ; uniforme sur [0 ; 1] : V = ∫₀¹ (x − 1/2)² dx = 1/12 (case, primitive d'un polynôme)                                                                                                                  |
+| D7  | 312   | loi exponentielle       | La densité de la loi exponentielle                   | 2    | f(x) = ? (choix : λe^{−λx} ; e^{−λx}, λe^{λx}, 1 − e^{−λx}) ; f donnée (f(x) = 3e^{−3x}…) : λ = ? (case) ; λ donné : f(0) = ? (case : λ) ; courbe dessinée : lire λ sur f(0) (case) ; densité sur [0 ; +∞[ : ∫₀ˣ λe^{−λt} dt = 1 − e^{−λx} → 1 (choix, ltc-3)                                                                          |
+| D8  | 375   | loi exponentielle       | La fonction de répartition de la loi exponentielle   | 3    | F(x) = ? (choix : 1 − e^{−λx} ; e^{−λx}, λe^{−λx}, 1 + e^{−λx}) ; λ donné : F(x) en fonction de x (case expression) ; F obtenue par ∫₀ˣ λe^{−λt} dt (étapes à compléter) ; F(t) exacte (case) ; P(X > t) = e^{−λt} (case) ; les probabilités plus loin restent à 315                                                                   |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L34 Découpage : un modèle par point, 8 modèles dans un seul lot. [oui]
+- L35 D1 (308) : le cours (positive, aire totale 1, P(X = a) = 0) et le choix d'une densité parmi des courbes à aires
+  lisibles sur la grille, sans intégrale ni constante k (déjà 314, 3cfcc718). [oui]
+- L36 D3 et D4 (310, 371) : on écrit l'intégrale, on ne la calcule pas (le calcul est 316, df88eea9). Variance par la
+  définition ∫ (x − E)² f(x) dx, pas par ∫ x² f(x) dx − E² (comme L33). [oui]
+- L37 D6 (374) : V = (b − a)²/12 utilisée, plus une variation qui la retrouve sur [0 ; 1] par ∫₀¹ (x − 1/2)² dx. [oui]
+- L38 D7 et D8 (312, 375) : λ entier ou décimal à un chiffre dans les énoncés, aucun décimal dans les messages
+  (piège du lot 6) ; F(x) = 1 − e^{−λx} obtenue par l'intégrale, et P(X > t) = e^{−λt} ; les autres probabilités restent à
+  315 (c6b5894c). [oui]
