@@ -606,3 +606,51 @@ leur nœud, un point chacun. Relecture :
 
 Relu par David (« je valide la relecture », 2026-12-12), aucun verdict « À revoir » en base. `publier-lot.ts` :
 simulation 7/7, puis `--publier` lancé par David ; relu en base : 7 modèles `published`.
+
+## 15. Lot 7 « démonstrations » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **18 points** sans modèle publié (161 / 179), en trois groupes : démonstrations (304,
+369, 305, 306, 307, 329), lois à densité (308-312, 371, 374, 375), statistique (201, 202, 331, 327). Lot 7 =
+démonstrations, suivant l'ordre du § 5. Aucun brouillon en attente sur ces points.
+
+Candidats relus sur les nœuds des six points, tous écartés : 4ccf75c2 (358, E = p sans démonstration), 1043c29e
+(359, σ calculé), b71b4874 (357, E de l'uniforme utilisée), dbee4649 (291), c8e91340 (294) et 7d3632bb (301) (absence
+de mémoire énoncée ou utilisée, pas démontrée). 040b57c3 et 3e797f0a (Tle spé) démontrent par la somme de variables
+de Bernoulli et la linéarité, ce que P2 exclut pour T_COMP. f88cc70d et 43f1fd84 (T_TECHNO) explorent la somme des
+carrés sur des nombres, sans démonstration.
+
+Bornes : `tcomp.json`, aucune borne propre (« démonstration possible » du BO) sauf 306 : n ⩽ 3. Lecture du BO
+(p. 11) : E et σ de Bernoulli, E de l'uniforme, E de la binomiale pour n ⩽ 3 par le calcul direct (P2), absence de
+mémoire de la loi géométrique (« caractérisation »), droite des moindres carrés (p. 12). Savoirs de 1re spé mobilisés :
+définition de la variance, somme 1 + 2 + … + n, minimum d'un trinôme en −b/(2a), suites géométriques.
+Format (§ 3 et lot 3) : celui de 040b57c3 : étapes à compléter (case), justification (choix), exemple chiffré
+(case), étapes à ranger (` ```ranger `). Outils (classe B, aucun neuf).
+
+| #   | Point | Sous-notion (nœud)    | Modèle                                                 | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                              |
+| --- | ----- | --------------------- | ------------------------------------------------------ | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DM1 | 304   | schéma de Bernoulli   | Démontrer l'espérance d'une loi de Bernoulli           | 3    | valeurs de X et leurs probabilités (choix : 1 avec p, 0 avec 1 − p) ; E(X) = 1 × p + 0 × (1 − p) = ? (case : p) ; pourquoi le terme 0 × (1 − p) disparaît (choix) ; étapes à ranger                                                                                                                                        |
+| DM2 | 369   | schéma de Bernoulli   | Démontrer l'écart type d'une loi de Bernoulli          | 4    | V(X) = p(1 − p)² + (1 − p)(0 − p)² (choix parmi des écritures fausses) ; mise en facteur p(1 − p)[(1 − p) + p] = ? (case : p(1 − p)) ; σ = ? (case : √(p(1 − p))) ; exemple p tiré (case, σ exacte) ; étapes à ranger                                                                                                      |
+| DM3 | 305   | loi uniforme discrète | Démontrer l'espérance de la loi uniforme sur {1, …, n} | 3    | E(X) = (1/n)(1 + 2 + … + n) (choix : pourquoi le facteur 1/n) ; 1 + … + n = ? (case : n(n + 1)/2, rappel de 1re dans le coup de pouce) ; E(X) = ? (case : (n + 1)/2) ; exemple n tiré (dé à n faces, case) ; étapes à ranger                                                                                               |
+| DM4 | 306   | espérance et variance | Démontrer l'espérance de la loi binomiale (n ⩽ 3)      | 4    | n = 2 : loi de X (coefficients 1, 2, 1 lus dans le triangle de Pascal, choix) ; E(X) = 0 × (1 − p)² + 1 × 2p(1 − p) + 2 × p² = ? (case : 2p) ; n = 3 : E(X) = 3p(1 − p)² + 6p²(1 − p) + 3p³ = 3p[(1 − p)² + 2p(1 − p) + p²] (case : 3p, avec (a + b)² où a + b = 1) ; conclure E = np pour n ⩽ 3 (choix) ; étapes à ranger |
+| DM5 | 307   | absence de mémoire    | Démontrer que la loi géométrique est sans mémoire      | 5    | P(X > n) = (1 − p)ⁿ (choix : n échecs de suite) ; P_{X > m}(X > m + n) = P(X > m + n) / P(X > m) (choix : l'événement X > m + n est inclus dans X > m) ; quotient (1 − p)^{m+n} / (1 − p)^m = ? (case) ; étapes à ranger ; réciproque (L30) : P(X > n + 1) = P(X > n) × q, suite géométrique, P(X = k) = q^{k−1}(1 − q)    |
+| DM6 | 329   | ajustement affine     | Démontrer la droite des moindres carrés                | 5    | S(b) = Σ(yᵢ − axᵢ − b)², trinôme en b (choix : son coefficient de b² est n) ; minimum en b = ȳ − a x̄ (case) ; donc la droite passe par le point moyen G (choix) ; puis, sur un nuage de 3 points tiré, S(a) trinôme en a : minimum en a = ? (case) ; étapes à ranger                                                       |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L28 Découpage : un modèle par point, 6 modèles dans un seul lot. [oui]
+- L29 Format de la Tle spé (040b57c3) : on complète et on range les étapes, on ne rédige pas la démonstration en
+  entier. [oui]
+- L30 DM5 (307) : le BO dit « caractérisation ». Sens direct (géométrique ⇒ sans mémoire) seul, ou aussi la
+  réciproque (sans mémoire ⇒ géométrique, par la suite géométrique P(X > n) = qⁿ) ? [les deux : sens direct dans
+  quatre variations, réciproque dans deux variations à trous]
+- L31 DM6 (329) : la minimisation en b est faite en général (avec Σ, la droite passe par G) ; celle en a seulement
+  sur un nuage de 3 points chiffré, pour ne pas écrire de covariance (ltc-4 : pas de calcul de corrélation). [oui]
+- L32 DM4 (306) : calcul direct pour n = 2 et n = 3 (P2), coefficients lus dans le triangle de Pascal ; pour n = 3, la
+  factorisation par 3p est donnée et l'élève reconnaît (1 − p + p)² = 1. [oui]
+- L33 DM2 (369) : variance par sa définition V = Σ pᵢ(xᵢ − E)² (1re spé), pas par E(X²) − E(X)². [oui]

@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, modèles créés en prod._
+_Mis à jour le 2026-12-12, composition du chapitre 1 validée._
 
-- **État** : 14 modèles de chapitre `T_SPE` en prod (vides, sauf les 13 séries de « Continuité ») ; répartition
-  des points **validée** (2026-12-12) ; skill `series-chapitre` amendé ; balisage des modèles par leurs points :
-  option (a) choisie, un vrai lien modèle de chapitre ↔ points dans l'appli · **Prochaine action** : deux
-  sessions indépendantes : `/series-chapitre T_SPE` (chapitre 1) et le chantier `points-modele-chapitre`
-  (phase 0, ADR, question d'accès, migration) · **En attente de David** : rien · **Pièges en cours** : le script des
-  séries ne range pas une série dans la section Préparation · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`) :
+  découpage + composition **validés en une fois** par David (essai réussi : 21 séries, 24 modèles à écrire) ·
+  **Prochaine action** : `/reprendre series-tspe-suites` → phase 0 du lot des 24 modèles ; en parallèle, le chantier
+  `points-modele-chapitre` (phase 0, ADR, question d'accès, migration) · **En attente de David** : rien ·
+  **Pièges en cours** : aucun outil ne range une série en Préparation (outils manquants n° 121) ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -70,7 +70,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 
 | #   | Modèle de chapitre (titre court) | Séries                                                                                                           | Chantier                       |
 | --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| 1   | Récurrence et limites de suites  | à faire                                                                                                          | `series-tspe-suites`           |
+| 1   | Récurrence et limites de suites  | en cours                                                                                                         | `series-tspe-suites`           |
 | 2   | Dénombrement                     | à faire                                                                                                          | `series-tspe-denombrement`     |
 | 3   | Limites de fonctions             | à faire                                                                                                          | `series-tspe-limites`          |
 | 4   | Vecteurs de l'espace             | à faire                                                                                                          | `series-tspe-vecteurs`         |

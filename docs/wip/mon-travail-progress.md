@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-12, après #3886._
 
 - **État** : PR 2 « fiche citée » mergée (#3886) ; migration `20261212071817` jouée en prod le 2026-12-12 (vérifiée : RLS, 1 policy, trigger, fonction DEFINER exécutable par `authenticated` seul). Code en prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 2 — fait ».
 - **Prochaine action** : PR 3 — raccourci « Ajouter au cahier de texte » et « Donner » aux élèves choisis seulement (phase 0 à écrire et faire valider) ; puis les autres types de contenu un par un.
-- **En attente de David** : rien.
+- **En attente de David** : validation de la phase 0 de la PR 3 (comportements 1–14, Q16–Q18), § « PR 3 — phase 0 ».
 - **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; fiches citées lues dans le TEXTE de la ligne ; repli = plus récente distribution déjà ouverte de la classe, sans tenir compte des groupes ; copie vide → ligne jamais faite, sans case ; une table neuve se classe dans `scripts/db-seed-riche/regles.ts` ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
 - **Worktree / branche** : aucun (PR 3 : `ubumaths-wt-mon-travail-<sujet>` à créer).
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
@@ -167,3 +167,36 @@ Erreurs :
 - À l'enregistrement, une ligne sans choix envoyé garde la distribution déjà retenue (revue : lecture en échec au chargement).
 - Non fait, signalé : repli sans les groupes ; copie vide ; `open-worksheet` ne refuse pas un sujet d'évaluation (pouvoir déjà donné par la publication, bouton seulement sous un travail à faire).
 - Docs : `base-de-donnees.md`, `cours-et-chapitres.md` (+ `couvre:` des routes `api/teacher/journal`), `messagerie-et-moderation.md`, `ubumark.md`.
+
+### PR 3 — phase 0 (posée le 2026-12-12)
+
+**Faits vérifiés** : la page d'une fiche (`/dashboard/teacher/contenu/worksheets/[id]`, onglet « Assignations », `WorksheetAssignmentForm`) distribue « À une classe » ou « À des élèves choisis ». Depuis la PR 2, la distribution à une classe **ouvre** la fiche sans la mettre dans « Mon travail » ; celle aux élèves choisis fait les deux. Le champ « Visible jusqu'au » (`closes_at`) sert d'échéance dans « Mon travail ». Les autres contenus (Blocs, Python, exercices, contrôles) n'ont pas encore de « fait » par le cahier : ils viendront un par un.
+
+**Comportements proposés** :
+
+Nominal :
+
+1. Sur la page d'une fiche prête (pas un brouillon), un bouton « Ajouter au cahier de texte » ouvre un petit formulaire : classe, échéance, séance, texte de la ligne.
+2. Séance : celle du jour par défaut (pas cours ce jour d'après l'emploi du temps → dernier cours passé ; classe sans emploi du temps → aujourd'hui), modifiable. Séance absente → créée, non publiée, vide.
+3. Échéance : prochain cours par défaut ; avec emploi du temps, seulement un jour de cours (règle du cahier).
+4. Texte : prérempli avec la fiche seule (« fait » automatique). Le prof peut ajouter du texte (« faire les ex. 1 à 3 ») : la ligne devient mixte (case à cocher + avancement), comme dans le cahier.
+5. La ligne s'ajoute **à la fin** des travaux à faire de la séance ; les lignes déjà écrites ne bougent pas (coches gardées).
+6. Distribution : la classe en a une → prise d'office ; plusieurs → choix, la plus récente proposée ; aucune → case « L'ouvrir à la classe » cochée d'office (distribution seule, réglages de la publication).
+7. Après l'ajout : message « Ajouté au cahier de texte du 12/12 (3e B) » avec un lien vers la séance.
+8. Le formulaire de distribution renomme ses deux modes : « Ouvrir à une classe » (la fiche s'ouvre, rien dans « Mon travail », renvoi vers « Ajouter au cahier de texte ») et « Donner à des élèves choisis ».
+
+Limites :
+
+9. Fiche déjà citée dans un travail à faire de cette classe dont l'échéance n'est pas passée : avertissement (« déjà au cahier pour le 15/12 »), l'ajout reste possible.
+10. Séance choisie dans le futur : la ligne n'apparaît aux élèves qu'à cette date (règle de la PR 1).
+11. Classe sans emploi du temps : échéance obligatoire (pas de « prochain cours » à calculer).
+12. Sujet d'évaluation : pas de bouton (il ne se donne pas en travail à faire).
+
+Erreurs :
+
+13. Échec de l'écriture : « La ligne n'a pas été ajoutée », rien n'est écrit (ni séance créée, ni distribution).
+14. Échéance qui n'est pas un jour de cours, classe qui n'est pas au prof (requête forgée) : refus, rien n'est écrit.
+
+**Questions** : Q16 la PR 3 ne couvre que les fiches (reco : oui ; les autres types avec leur propre « fait ») ; Q17 le point 8, renommer les deux modes sans rien retirer (reco : oui ; la distribution à une classe reste l'outil des versions, déclinaisons et groupes) ; Q18 le point 13, « rien n'est écrit » même la distribution (reco : oui, tout ou rien).
+
+**Question d'accès** : aucun accès nouveau. Le prof écrit dans le cahier de SA classe et ouvre une fiche à SA classe, deux pouvoirs qu'il a déjà ; l'élève voit la ligne comme toute ligne du cahier (PR 1 et 2).

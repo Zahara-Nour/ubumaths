@@ -128,8 +128,15 @@ test.beforeAll(async () => {
 	await cleanup();
 	await pickPoints();
 	for (const email of Object.values(STUDENTS)) {
+		// Niveau d'origine = celui de sa classe du décor (db:seed-riche), pas le niveau lu : un
+		// passage interrompu, ou deux projets joués en même temps, laissaient le niveau posé ici,
+		// relu ensuite comme « d'origine » (E19 resté en 1re générale, nuit du 2026-12-12)
 		const rows = await sql<{ grade: string | null }>(
-			`select grade from profiles where email = $1`,
+			`select coalesce(
+			          (select c.grade from class_members m join classes c on c.id = m.class_id
+			            where m.student_id = p.id order by c.name limit 1),
+			          p.grade) as grade
+			   from profiles p where p.email = $1`,
 			[email]
 		);
 		if (rows.length !== 1)
