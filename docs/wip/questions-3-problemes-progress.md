@@ -6,13 +6,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot écrit, PR des fichiers ouverte._
+_Mis à jour le 2026-12-12, après #3910._
 
-- **État** : 10 modèles écrits (`scripts/questions/3-problemes/`, script `docs/wip/questions/lot-3-problemes.py`),
-  simulation verte, joués en base locale (§ 6) · **Prochaine action** : merge de la PR des fichiers, puis
-  **David** crée les brouillons en prod (§ 6, commande), puis migration de rangement ·
-  **En attente de David** : `create-questions --publier` en prod après le merge · **Pièges en cours** : § 6 ·
-  **Worktree / branche** : `../ubumaths-wt-questions-3-problemes`, `feat/questions-3-problemes`.
+- **État** : 10 modèles écrits et mergés (#3910, `scripts/questions/3-problemes/`), pas encore en prod ·
+  **Prochaine action** : après le `create-questions --publier` de David, commiter les `id` écrits dans les fichiers,
+  puis migration de rangement (`migration-rangement.ts --dir scripts/questions/3-problemes`), relecture
+  `/dev/modeles`, publication · **En attente de David** : la commande du § 6 (brouillons en prod) ·
+  **Pièges en cours** : § 6 · **Worktree / branche** : aucun (retiré au merge) ; en rouvrir un pour la migration.
 
 ## 1. Pourquoi ce lot
 
