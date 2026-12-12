@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR B (bouton « Signaler ») en cours._
+_Mis à jour le 2026-12-12, après #3888._
 
-- **État** : #3881 et #3883 mergées, **ni l'une ni l'autre en prod**. PR B (bouton « Signaler ») ouverte : tests verts, revues code + sécurité faites ; saut limité au premier signalement de l'élève (audit C1, recommandation suivie par David le 2026-12-12).
-- **Prochaine action** : merger la PR B à CI verte, puis `db:migrate` (additive) depuis le dépôt principal.
-- **En attente de David** : mise en prod de #3881, #3883 et de la PR B.
+- **État** : A (#3881), B3 (#3883) et B « Signaler » (#3888) mergées ; migration `20261212081440_grand_prix_signalements` **appliquée en prod** (`db:migrate`, vérifiée : RLS sans policy, aucun droit client). **Code des trois PR pas encore en prod.**
+- **Prochaine action** : aucune dans le découpage A / B / B3 ; à la demande de David, `deploy:prod`, puis clore le chantier (versement : le durable est déjà dans `docs/systeme/grand-prix.md`, archiver ce journal).
+- **En attente de David** : mise en prod de #3881, #3883 et #3888.
 - **Pièges en cours** : réaffecter `rider` en entier dans la page élève vide la carte (le `$derived` `displayed` recalcule) : mise à jour champ par champ. Limite de #3881 : un rafraîchissement du jeton au-delà de 15 s perd son cookie (auth.md).
-- **Worktree / branche** : `ubumaths-wt-grand-prix-signaler` · `feat/grand-prix-signaler`.
+- **Worktree / branche** : aucun (retiré par `pr:merger`). Base de dev locale : jouée avec une version antérieure de la migration (saut non limité) ; `pnpm db:neuf` ou rejouer la fonction pour l'aligner.
 
 ## Relectures de la PR A (2026-12-11)
 
