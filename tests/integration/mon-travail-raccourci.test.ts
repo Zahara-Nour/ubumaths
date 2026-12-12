@@ -48,6 +48,7 @@ let pg: Client;
 let profId: string;
 let prof: SupabaseClient<Database>;
 let eleveId: string;
+let eleve: SupabaseClient<Database>;
 
 /** Classe sans emploi du temps */
 let classeId: string;
@@ -224,6 +225,7 @@ beforeAll(async () => {
 	);
 
 	prof = await connecte(p.email);
+	eleve = await connecte(e.email);
 });
 
 afterAll(async () => {
@@ -530,6 +532,14 @@ describe('Erreurs : tout ou rien (points 13, 14, Q18)', () => {
 		expect(lignes.map((l) => l.id)).toEqual([ancienne.id]);
 		expect(await liensDe(ancienne.id)).toEqual([{ worksheet_id: autre, assignment_id: distAutre }]);
 		expect(await seancesDe(classeId)).toHaveLength(1);
+	});
+
+	it('un élève qui appelle le module : rien n’est écrit', async () => {
+		const fiche = await nouvelleFiche();
+		await distribuer(fiche, classeId, 2);
+		const result = await addWorksheetToJournal(eleve, eleveId, entree({ worksheetId: fiche }));
+		expect(result.ok).toBe(false);
+		expect(await seancesDe(classeId)).toEqual([]);
 	});
 
 	it('classe inactive : 404 ; distribution d’une autre classe : refusée', async () => {

@@ -49,7 +49,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 	try {
 		return Response.json(await readAddWorksheetForm(locals.supabase, parsed.data));
 	} catch (e) {
-		logger.error('[raccourci] formulaire illisible :', e);
+		logger.error('[raccourci] formulaire illisible :', e instanceof Error ? e.message : String(e));
 		return Response.json({ error: 'Le cahier de cette classe est illisible' }, { status: 500 });
 	}
 };

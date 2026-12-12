@@ -355,7 +355,10 @@ export async function addWorksheetToJournal(
 	try {
 		await reconcileCoverage(supabase, entry.id);
 	} catch (e) {
-		logger.error('[raccourci] Couverture non mise à jour :', e);
+		logger.error(
+			'[raccourci] Couverture non mise à jour :',
+			e instanceof Error ? e.message : String(e)
+		);
 		warning = 'Ligne ajoutée, mais le bilan du programme n’a pas pu être mis à jour.';
 	}
 
