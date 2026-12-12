@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 du lot proposée._
+_Mis à jour le 2026-12-12, brouillons en prod, migration de rangement écrite._
 
-- **État** : découpage et composition validés (23 séries, `niveauxAcceptes: 1_GEN`) ; phase 0 du lot des 30 modèles
-  proposée (validation 3) · **Prochaine action** : après la validation, worktree `series-1spe-exponentielle`, écrire le
-  lot, `question:specs`, essai local, page à cocher · **En attente de David** : validation de la phase 0 ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun
-  (journal sur `main`). Session nommée « exponentielle ». Page de composition :
-  https://claude.ai/artifact/XogUT4NmYPaXkhReaZF77o
+- **État** : 30 brouillons créés en prod par David (ids commités) ; migration de rangement `20261212081116_…`
+  commitée, test d'intégration vert ; `security-auditor` lancé (relancer s'il n'a pas rendu) ; PR pas encore ouverte ·
+  **Prochaine action** : rapport d'audit → ouvrir la PR → CI verte → merge, puis `db:migrate` (4 conditions,
+  `migration list --linked` d'abord), relecture dans `/dev/modeles` · **En attente de David** : accord pour supprimer
+  la copie en double, non suivie, `20261212081123_…` (migration et fixture), écrite par erreur · **Pièges en cours** :
+  ne jamais commiter `081123` ; modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-1spe-exponentielle`, `feat/series-1spe-exponentielle`. Page à cocher :
+  https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
 
 ---
 
@@ -240,3 +242,32 @@ variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreur
 
 Évaluables pour les bilans : tous sauf les 6 cartes (24) ; partie 1 : A1, A2, B1, B2, C1-C3 (7) ; Bilan 1 de la
 partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (13).
+
+## Lot : essai (2026-12-12)
+
+- Phase 0 validée par David (2026-12-12, « je valide. go »). Générateur
+  `docs/wip/questions/series-1spe-exponentielle.py` → 30 fichiers. Écarts à la phase 0 : J2 et J3 ont **2 variations**
+  (et non 3) ; la troisième aurait répété les deux autres. J1 garde ses 3 variations (masse initiale et masse
+  restante ; masse restante et demi-vie ; pourcentage disparu et demi-vie). D1 : sens de variation et signe
+  (eˣ > 0) ; G3 v2 : (5 − 2x)e^(−3x), exposant négatif.
+- `question:specs` : 30 importables. Corrigé en route : `\dots` refusé (→ `\ldots`) ; `log` des `{{eval}}` est le
+  logarithme **décimal**, `ln` le népérien (encadrement de la demi-vie faux avec `log`) ; `precision` ajoutée aux
+  cases arrondies (`;aN`) ; messages d'erreur réécrits (`t = 0`, `1.03`, `0.03t`) recopiés dans les specs, et
+  `m(0)` / `C(0)` remplacés par des mots. Tableaux de valeurs verticaux (5 lignes) : vérifié que la valeur arrondie
+  encadre bien la moitié (ou le quart) pour tous les tirages.
+- `sonde-courbes` : 0 problème (E3 : noms de courbes `C_f`, `C_g`, le LaTeX `t\mapsto…` y est refusé).
+- Titres : aucun des 30 n'existe en prod (MCP, lecture seule).
+- Base locale : 30 brouillons créés ; page à cocher tirée de la base locale, publiée
+  (https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw, capacité `db`) ; ids locaux retirés des fichiers (diff = 30
+  lignes `"id"`, puis `git restore`). `/dev/modeles` (serveur du worktree, admin) : 0 erreur de console ; les
+  alertes « sans point · sans nœud » sont attendues, le rangement vient de la migration.
+- **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/questions/1spe-series-exponentielle --publier`
+
+## Brouillons en prod et rangement (2026-12-12)
+
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 30 créés en brouillon, ids écrits sur la
+  branche ; dépôt principal propre.
+- `migration-rangement.ts` : 30 « rangé » (nœud + tag, un point de 1re spé chacun),
+  `20261212081116_questions_1spe_series_exponentielle_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert (pile de test). Question d'accès : personne ne lit rien de neuf.

@@ -1,0 +1,176 @@
+{
+	"id": "3eb2a96c-98d4-4b35-b06c-232339ccdbe5",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > courbe",
+		"point": "1SPE-406"
+	},
+	"title": "Cours : la courbe de la fonction exponentielle",
+	"description": "Choix : passe par (0 ; 1), au-dessus de l'axe des abscisses, tangente y = x + 1 en 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La courbe de la fonction exponentielle passe par le point :\n\n```choix\n- $(0\\,;1)$\n- $(0\\,;0)$\n- $(1\\,;0)$\n- $(1\\,;1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\\,;1)$."]
+			},
+			"hint": "Calcule l'image de $0$."
+		},
+		{
+			"statement": "La courbe de la fonction exponentielle est :\n\n```choix\n- entièrement au-dessus de l'axe des abscisses\n- au-dessus de l'axe des abscisses pour $x>0$ seulement\n- au-dessous de l'axe des abscisses pour $x<0$\n- sécante à l'axe des abscisses en $x=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $\\mathrm{e}^{x}>0$ : la courbe est entièrement au-dessus de l'axe des abscisses, sans jamais le toucher."
+				]
+			},
+			"hint": "Quel est le signe de $\\mathrm{e}^{x}$ ?"
+		},
+		{
+			"statement": "La tangente à la courbe de la fonction exponentielle au point d'abscisse $0$ a pour équation :\n\n```choix\n- $y=x+1$\n- $y=x$\n- $y=1$\n- $y=\\mathrm{e}x+1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $0$ a pour équation $y=\\exp'(0)(x-0)+\\exp(0)$.",
+					"Or $\\exp'(0)=\\exp(0)=1$ : $y=x+1$."
+				]
+			},
+			"hint": "Il te faut $\\exp(0)$ et $\\exp'(0)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

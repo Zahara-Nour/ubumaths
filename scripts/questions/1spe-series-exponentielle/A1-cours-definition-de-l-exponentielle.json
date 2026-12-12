@@ -1,0 +1,175 @@
+{
+	"id": "cd2d71f1-ec22-452c-b360-60da430f40e3",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle",
+		"point": "1SPE-289"
+	},
+	"title": "Cours : définition de la fonction exponentielle",
+	"description": "Choix : exp est l'unique fonction dérivable sur R telle que f' = f et f(0) = 1.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction exponentielle est l'unique fonction $f$ dérivable sur $\\mathbb{R}$ telle que :\n\n```choix\n- $f'=f$ et $f(0)=1$\n- $f'=f$ et $f(0)=0$\n- $f'=1$ et $f(0)=1$\n- $f'=-f$ et $f(0)=1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction exponentielle est l'unique fonction $f$ dérivable sur $\\mathbb{R}$ telle que $f'=f$ et $f(0)=1$ : elle est égale à sa dérivée et vaut $1$ en $0$."
+				]
+			},
+			"hint": "Deux conditions : l'une porte sur la dérivée, l'autre sur la valeur en $0$."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\exp'(x)=$\n\n```choix\n- $\\exp(x)$\n- $x\\exp(x)$\n- $1$\n- $x\\exp(x-1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, la fonction exponentielle est égale à sa dérivée : $\\exp'(x)=\\exp(x)$."
+				]
+			},
+			"hint": "Que dit la définition de la fonction exponentielle sur sa dérivée ?"
+		},
+		{
+			"statement": "$\\exp(0)=$\n\n```choix\n- $1$\n- $0$\n- $\\mathrm{e}$\n- $-1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Par définition, $\\exp(0)=1$."]
+			},
+			"hint": "La définition donne la valeur de $\\exp$ en un seul point : lequel ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
