@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, répartition validée, migration en PR._
+_Mis à jour le 2026-12-12, après #3906._
 
-- **État** : 8 modèles `1_SPE` en prod ; répartition des points validée ; migration de données sur
-  `feat/premiere-spe-points` · **Prochaine action** : merge, puis `db:migrate`, vérifier 238 points reliés ;
-  ensuite `/series-chapitre 1_SPE` → ch. 1, Second degré (`series-1spe-second-degre`) · **En attente de
-  David** : rien · **Pièges en cours** : aucun outil ne range une série en Préparation (outils manquants
-  n° 121) · **Worktree / branche** : `ubumaths-wt-premiere-spe`, `feat/premiere-spe-points`.
+- **État** : 8 modèles `1_SPE` en prod ; répartition des points validée ; migration
+  `20261212161212_chapter_template_points_1spe` mergée (#3906), seule en attente en prod · **Prochaine action** :
+  `pnpm db:migrate` (David), puis vérifier en prod 238 points reliés (28 · 55 · 48 · 41 · 11 · 18 · 23 · 14) ;
+  ensuite `/series-chapitre 1_SPE` → ch. 1, Second degré (`series-1spe-second-degre`) · **En attente de David** :
+  `db:migrate` · **Pièges en cours** : aucun outil ne range une série en Préparation (outils manquants n° 121) ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
