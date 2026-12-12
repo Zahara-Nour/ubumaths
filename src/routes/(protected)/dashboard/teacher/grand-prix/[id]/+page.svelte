@@ -24,6 +24,7 @@
 		laneName,
 		leaderOf,
 		progressOf,
+		raceFailureMessage,
 		withStrides
 	} from '#lib/grand-prix/display.ts';
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
@@ -52,6 +53,8 @@
 	let busy = $state(false);
 	let confirming = $state<'stop' | 'abandon' | null>(null);
 	let abandoned = $state(false);
+	/** Session perdue déjà signalée : un seul toast, pas un par relecture */
+	let signedOutWarned = false;
 	let boardElement = $state<HTMLElement>();
 	const galloping = new SvelteSet<number>();
 	/** Annonces déjà faites (dernière ligne droite) */
@@ -149,6 +152,11 @@
 			abandoned = true;
 			return;
 		}
+		if (response.status === 401) {
+			if (!signedOutWarned) toaster.error(raceFailureMessage(401, null, 'prof'));
+			signedOutWarned = true;
+			return;
+		}
 		if (!response.ok) return;
 		const fresh = (await response.json()) as RaceBoard;
 		// Réponse en retard (une annonce est arrivée entre-temps) : ne jamais reculer
@@ -176,11 +184,7 @@
 			const response = await fetch(`/api/grand-prix/${board.raceId}${path}`, { method });
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok) {
-				const message =
-					body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
-						? body.error
-						: 'Le Grand Prix est indisponible, réessayer dans un instant';
-				toaster.error(message);
+				toaster.error(raceFailureMessage(response.status, body, 'prof'));
 				await refresh();
 				return null;
 			}

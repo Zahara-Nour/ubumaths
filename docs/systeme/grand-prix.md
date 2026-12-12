@@ -90,6 +90,12 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   compte à rebours, puis « Repartir »), bilan de fin (place, foulées, bonnes réponses). Ni piste ni
   rang pendant la course. Course abandonnée : « Course annulée par ton prof ».
 
+**Requête refusée** (`raceFailureMessage`, `src/lib/grand-prix/display.ts`) : le `{ error }` du
+serveur prime (409, 400, 503 « Le serveur est lent ») ; un **401** dit « session perdue,
+reconnecte-toi » (élève) ou « Session expirée » (prof), une seule fois même pendant les
+relectures ; sinon « indisponible ». Avant le 2026-12-11, un 401 disait « indisponible » et le
+prof réessayait en vain d'arrêter une course.
+
 ## Annonces
 
 `announce.ts` diffuse sur le canal privé `grand-prix:<id>` (REST Realtime, `private: true`) :
