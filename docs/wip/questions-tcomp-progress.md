@@ -512,3 +512,9 @@ du lot) : 5 brouillons, plus 8 copies à une variation pour voir chaque dessin ;
 (`pnpm voir --chrome`) : I1 (trois courbes de solutions, noms tournés), I2 (rectangle de même aire), I3 (cuvette,
 min et max), I5 (3x² + 1, 1/x, x² en cm²), 0 erreur de console. Une capture prise trop tôt montre des formules vides
 sous une courbe : refaite, elles s'affichent.
+
+PR des fichiers mergée (#3882). Brouillons créés en prod par David le 2026-12-12 : 399689df (I1), c537dba8 (I2),
+3e7d47c6 (I3), cbf68747 (I4), 2c643669 (I5), relus en base (draft, T_COMP, sans nœud ni point, niveaux 2-2-2-2-3).
+Migration générée `20261212081152_questions_tcomp_5_integration_rangement_tags.sql` et sa fixture : aucun refus ;
+`migrations-rangement-tags` vert (439), **rouge sans la migration** (4 tests du lot). Question d'accès : celle de la
+phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding bloquant (logique SQL identique au lot 4).
