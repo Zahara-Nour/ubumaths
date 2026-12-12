@@ -160,6 +160,9 @@
 		Object.fromEntries(homeworkItems.map((h) => [h.key, h.content]))
 	);
 
+	/** Fiches déjà demandées : une lecture en échec n'est pas relancée à chaque frappe. */
+	const requestedWorksheets = new Set<string>();
+
 	/** Lit les distributions des fiches citées qu'on ne connaît pas encore. */
 	async function refreshDistributions() {
 		const unknown = [
@@ -168,18 +171,21 @@
 					citedWorksheets(text).map((c) => c.worksheetId)
 				)
 			)
-		].filter((id) => !(id in distributions));
+		]
+			.filter((id) => !(id in distributions) && !requestedWorksheets.has(id))
+			.slice(0, 50);
 		if (unknown.length === 0) return;
+		for (const id of unknown) requestedWorksheets.add(id);
 		try {
 			const res = await fetch('/api/teacher/journal/cited-worksheets', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ classId: data.classData.id, worksheetIds: unknown.slice(0, 50) })
+				body: JSON.stringify({ classId: data.classData.id, worksheetIds: unknown })
 			});
 			if (!res.ok) return;
 			const body = (await res.json()) as { distributions: Record<string, ClassDistribution[]> };
 			const next = { ...distributions };
-			for (const id of unknown.slice(0, 50)) next[id] = body.distributions[id] ?? [];
+			for (const id of unknown) next[id] = body.distributions[id] ?? [];
 			distributions = next;
 		} catch {
 			// Information d'appoint : l'enregistrement retiendra la plus récente

@@ -79,6 +79,7 @@ let seanceFutureId: string;
 let seanceAutreId: string;
 
 let fiche: string;
+let ficheVersion: string;
 let autreFiche: string;
 let exoA: string;
 let exoEtranger: string;
@@ -291,6 +292,7 @@ beforeAll(async () => {
 	const f = await nouvelleFiche([a, b]);
 	const g = await nouvelleFiche([c]);
 	fiche = f.id;
+	ficheVersion = f.version;
 	autreFiche = g.id;
 	distAncienne = await distribuer(f, classeId, 20);
 	distRecente = await distribuer(f, classeId, 2);
@@ -499,6 +501,52 @@ describe('Ce que l’élève apprend des fiches citées (points 3, 10, 11)', () 
 		const ligne = await poserLigne(seanceId, fiche, distRecente);
 		expect(await fichesCitees(lea, [ligne])).toHaveLength(1);
 		expect(await fichesCitees(arrive, [ligne])).toEqual([]);
+	});
+
+	it('repli : jamais une distribution future', async () => {
+		const future = await distribuer({ id: fiche, version: ficheVersion }, classeId, -5);
+		try {
+			const ligne = await poserLigne(seanceId, fiche, null);
+			expect((await fichesCitees(lea, [ligne]))[0].assignment_id).toBe(distRecente);
+		} finally {
+			await sql('delete from public.worksheet_assignments where id = $1', [future]);
+		}
+	});
+
+	it('distribution retenue qui ne vise plus la classe : le repli, pas son identifiant', async () => {
+		const sortie = await distribuer({ id: fiche, version: ficheVersion }, classeId, 1);
+		try {
+			const ligne = await poserLigne(seanceId, fiche, sortie);
+			await sql('delete from public.worksheet_assignment_classes where assignment_id = $1', [
+				sortie
+			]);
+			expect((await fichesCitees(lea, [ligne]))[0].assignment_id).toBe(distRecente);
+		} finally {
+			await sql('delete from public.worksheet_assignments where id = $1', [sortie]);
+		}
+	});
+
+	it('sujet d’évaluation encore caché : rien, ni fiche ni distribution', async () => {
+		// Le sujet est évalué dans la séance FUTURE de la classe : caché jusqu'à elle.
+		await sql(
+			'update public.class_journal_entries set assessment_worksheet_ids = $2 where id = $1',
+			[seanceFutureId, [fiche]]
+		);
+		try {
+			const ligne = await poserLigne(seanceId, fiche, distRecente);
+			expect(await fichesCitees(lea, [ligne])).toEqual([]);
+		} finally {
+			await sql(
+				"update public.class_journal_entries set assessment_worksheet_ids = '{}' where id = $1",
+				[seanceFutureId]
+			);
+		}
+	});
+
+	it('plus de 500 lignes demandées : refus', async () => {
+		const ids = Array.from({ length: 501 }, () => crypto.randomUUID());
+		const { error } = await lea.rpc('get_my_journal_homework_worksheets', { p_homework_ids: ids });
+		expect(error?.code).toBe(DONNEE_REFUSEE);
 	});
 
 	it('rien pour un anonyme', async () => {

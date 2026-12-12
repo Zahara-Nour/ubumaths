@@ -31,6 +31,9 @@ import { groupOfStudent, readAssignmentGroups } from '#lib/server/worksheets/ass
 import { createServerLogger } from '#lib/utils/logger.ts';
 import type { ClassDistribution } from '#lib/types/journal.ts';
 
+/** Taille d'une page de lecture des positionnements (plafond de PostgREST). */
+const MASTERY_PAGE = 1000;
+
 const logger = createServerLogger('server/journal-homework-worksheets');
 
 type Sb = App.Locals['supabase'];
@@ -133,29 +136,42 @@ export async function readClassDistributions(
 export async function buildHomeworkWorksheets(
 	supabase: Sb,
 	classId: string,
-	items: readonly { content: string; choices?: Readonly<Record<string, string>> }[]
+	items: readonly {
+		id?: string | null;
+		content: string;
+		choices?: Readonly<Record<string, string>>;
+	}[]
 ): Promise<HomeworkWorksheetPayload[][]> {
 	const cited = items.map((item) => citedWorksheets(item.content));
-	const distributions = await readClassDistributions(
-		supabase,
-		classId,
-		cited.flatMap((list) => list.map((c) => c.worksheetId))
-	);
+	const lineIds = items.map((item) => item.id).filter((id): id is string => Boolean(id));
+	const [distributions, stored] = await Promise.all([
+		readClassDistributions(
+			supabase,
+			classId,
+			cited.flatMap((list) => list.map((c) => c.worksheetId))
+		),
+		readStoredChoices(supabase, lineIds)
+	]);
 
 	const out: HomeworkWorksheetPayload[][] = [];
 	for (const [index, list] of cited.entries()) {
-		const choices = items[index].choices ?? {};
+		// Sans choix envoyé (page chargée sans ses liens), la distribution déjà retenue reste
+		const lineId = items[index].id;
+		const choices = { ...(lineId ? stored.get(lineId) : undefined), ...items[index].choices };
 		const payloads: HomeworkWorksheetPayload[] = [];
-		for (const { worksheetId, numbers } of list) {
+		const resolvedNumbers = await Promise.all(
+			list.map(({ worksheetId, numbers }) =>
+				numbers ? resolveExercisesAtDisplayNumbers(supabase, worksheetId, numbers) : null
+			)
+		);
+		for (const [position, { worksheetId }] of list.entries()) {
 			const offered = distributions.get(worksheetId) ?? [];
 			const chosen = choices[worksheetId];
 			const assignmentId =
 				(chosen && offered.some((d) => d.id === chosen) ? chosen : offered[0]?.id) ?? null;
-			let exerciseIds: string[] | null = null;
-			if (numbers) {
-				const resolved = await resolveExercisesAtDisplayNumbers(supabase, worksheetId, numbers);
-				exerciseIds = resolved.exerciseIds.length > 0 ? [...new Set(resolved.exerciseIds)] : null;
-			}
+			const resolved = resolvedNumbers[position];
+			const exerciseIds =
+				resolved && resolved.exerciseIds.length > 0 ? [...new Set(resolved.exerciseIds)] : null;
 			payloads.push({
 				worksheet_id: worksheetId,
 				assignment_id: assignmentId,
@@ -163,6 +179,28 @@ export async function buildHomeworkWorksheets(
 			});
 		}
 		out.push(payloads);
+	}
+	return out;
+}
+
+/** Distribution retenue par ligne et par fiche (enregistrement : échec → exception). */
+async function readStoredChoices(
+	supabase: Sb,
+	homeworkIds: readonly string[]
+): Promise<Map<string, Record<string, string>>> {
+	const out = new Map<string, Record<string, string>>();
+	if (homeworkIds.length === 0) return out;
+	const { data, error } = await supabase
+		.from('journal_homework_worksheets')
+		.select('homework_id, worksheet_id, assignment_id')
+		.in('homework_id', [...homeworkIds]);
+	if (error) throw new Error(error.message);
+	for (const row of data ?? []) {
+		if (!row.assignment_id) continue;
+		out.set(row.homework_id, {
+			...out.get(row.homework_id),
+			[row.worksheet_id.toLowerCase()]: row.assignment_id
+		});
 	}
 	return out;
 }
@@ -390,45 +428,56 @@ export async function countAutoDoneStudents(
 			...new Set(links.map((l) => l.assignmentId).filter((id): id is string => id !== null))
 		];
 		const allExercises = new Set<string>();
-		for (const assignmentId of assignmentIds) {
-			const { data: assignment, error: assignmentError } = await supabase
-				.from('worksheet_assignments')
-				.select('worksheet_version_id, worksheet_track_id')
-				.eq('id', assignmentId)
-				.single();
-			if (assignmentError) throw new Error(assignmentError.message);
-			const groups = await readAssignmentGroups(supabase, assignmentId);
-			const [labelsByTrack, { data: versionLines, error: linesError }] = await Promise.all([
-				fetchDistributionTrackLabels(supabase, assignment, groups),
-				supabase
-					.from('worksheet_exercises')
-					.select('id, exercise_id')
-					.eq('worksheet_version_id', assignment.worksheet_version_id)
-			]);
-			if (linesError) throw new Error(linesError.message);
-			const byTrack = new Map(
-				[...labelsByTrack].map(([trackId, labels]) => [
-					trackId,
-					new Set(keepTrackLines(versionLines ?? [], labels).map((l) => l.exercise_id))
-				])
-			);
-			for (const set of byTrack.values()) for (const id of set) allExercises.add(id);
-			copies.set(assignmentId, (studentId) => {
-				const group = groupOfStudent(groups, studentId);
-				return byTrack.get(group?.worksheet_track_id ?? assignment.worksheet_track_id) ?? new Set();
-			});
-		}
+		await Promise.all(
+			assignmentIds.map(async (assignmentId) => {
+				const { data: assignment, error: assignmentError } = await supabase
+					.from('worksheet_assignments')
+					.select('worksheet_version_id, worksheet_track_id')
+					.eq('id', assignmentId)
+					.single();
+				if (assignmentError) throw new Error(assignmentError.message);
+				const groups = await readAssignmentGroups(supabase, assignmentId);
+				const [labelsByTrack, { data: versionLines, error: linesError }] = await Promise.all([
+					fetchDistributionTrackLabels(supabase, assignment, groups),
+					supabase
+						.from('worksheet_exercises')
+						.select('id, exercise_id')
+						.eq('worksheet_version_id', assignment.worksheet_version_id)
+				]);
+				if (linesError) throw new Error(linesError.message);
+				const byTrack = new Map(
+					[...labelsByTrack].map(([trackId, labels]) => [
+						trackId,
+						new Set(keepTrackLines(versionLines ?? [], labels).map((l) => l.exercise_id))
+					])
+				);
+				for (const set of byTrack.values()) for (const id of set) allExercises.add(id);
+				copies.set(assignmentId, (studentId) => {
+					const group = groupOfStudent(groups, studentId);
+					return (
+						byTrack.get(group?.worksheet_track_id ?? assignment.worksheet_track_id) ?? new Set()
+					);
+				});
+			})
+		);
 
 		const studentIds = (members ?? []).map((m) => m.student_id);
 		const positioned = new Set<string>();
 		if (studentIds.length > 0 && allExercises.size > 0) {
-			const { data: mastery, error: masteryError } = await supabase
-				.from('student_exercise_mastery')
-				.select('student_id, exercise_id')
-				.in('student_id', studentIds)
-				.in('exercise_id', [...allExercises]);
-			if (masteryError) throw new Error(masteryError.message);
-			for (const m of mastery ?? []) positioned.add(`${m.student_id}:${m.exercise_id}`);
+			// Par pages : PostgREST rend 1 000 lignes au plus (30 élèves × 40 exercices les dépassent)
+			for (let from = 0; ; from += MASTERY_PAGE) {
+				const { data: mastery, error: masteryError } = await supabase
+					.from('student_exercise_mastery')
+					.select('student_id, exercise_id')
+					.in('student_id', studentIds)
+					.in('exercise_id', [...allExercises])
+					.order('student_id')
+					.order('exercise_id')
+					.range(from, from + MASTERY_PAGE - 1);
+				if (masteryError) throw new Error(masteryError.message);
+				for (const m of mastery ?? []) positioned.add(`${m.student_id}:${m.exercise_id}`);
+				if ((mastery ?? []).length < MASTERY_PAGE) break;
+			}
 		}
 
 		for (const line of autoLines) {

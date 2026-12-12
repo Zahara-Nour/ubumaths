@@ -40,7 +40,7 @@ function supabaseWith(tables: Record<string, unknown[]>) {
 	const from = vi.fn((table: string) => {
 		const result = { data: queues.get(table)?.shift() ?? [], error: null };
 		const chain: Record<string, unknown> = {};
-		for (const m of ['select', 'eq', 'in', 'or', 'order']) chain[m] = vi.fn(() => chain);
+		for (const m of ['select', 'eq', 'in', 'or', 'order', 'range']) chain[m] = vi.fn(() => chain);
 		chain.single = vi.fn(() => Promise.resolve(result));
 		chain.then = (resolve: (v: unknown) => unknown) => Promise.resolve(resolve(result));
 		return chain;
@@ -89,6 +89,19 @@ describe('buildHomeworkWorksheets (points 1, 2, 11)', () => {
 		const supabase = supabaseWith({ worksheet_assignments: [[ANCIENNE, RECENTE]] });
 		const [line] = await buildHomeworkWorksheets(supabase, CLASSE, [
 			{ content: cite(F1), choices: { [F1]: 'd-ancienne' } }
+		]);
+		expect(line[0].assignment_id).toBe('d-ancienne');
+	});
+
+	it('sans choix envoyé, la distribution déjà retenue par la ligne reste', async () => {
+		const supabase = supabaseWith({
+			worksheet_assignments: [[ANCIENNE, RECENTE]],
+			journal_homework_worksheets: [
+				[{ homework_id: 'hw-1', worksheet_id: F1, assignment_id: 'd-ancienne' }]
+			]
+		});
+		const [line] = await buildHomeworkWorksheets(supabase, CLASSE, [
+			{ id: 'hw-1', content: cite(F1) }
 		]);
 		expect(line[0].assignment_id).toBe('d-ancienne');
 	});

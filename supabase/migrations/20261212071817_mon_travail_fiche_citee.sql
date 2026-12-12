@@ -320,8 +320,17 @@ begin
 	select
 		h.id,
 		c.worksheet_id,
+		-- Retenue : seulement si elle vise encore la classe de la séance (le
+		-- trigger ne le vérifie qu'à l'écriture). Repli : la plus récente déjà
+		-- ouverte à la classe, jamais une distribution future.
 		coalesce(
-			l.assignment_id,
+			(
+				select wa.id
+				from public.worksheet_assignments wa
+				join public.worksheet_assignment_classes wac on wac.assignment_id = wa.id
+				where wa.id = l.assignment_id
+					and wac.class_id = e.class_id
+			),
 			(
 				select wa.id
 				from public.worksheet_assignments wa
@@ -329,6 +338,7 @@ begin
 				where wa.worksheet_id = c.worksheet_id
 					and wac.class_id = e.class_id
 					and wa.status = 'active'
+					and (wa.available_from is null or wa.available_from <= now())
 				order by wa.available_from desc nulls last, wa.assigned_at desc
 				limit 1
 			)
