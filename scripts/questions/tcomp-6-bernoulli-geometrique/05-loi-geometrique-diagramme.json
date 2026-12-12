@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-366"
+	},
+	"title": "Le diagramme en bâtons d'une loi géométrique",
+	"description": "Lire p sur le premier bâton (case), allure décroissante (choix), comparer les paramètres de deux diagrammes (choix), bâton le plus haut en k = 1 (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit une loi géométrique de paramètre $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, de $k=1$ à $k=8$).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/20))^0*(a/20))/10;d}} %\n2 = {{eval:round(1000*(1-(a/20))^1*(a/20))/10;d}} %\n3 = {{eval:round(1000*(1-(a/20))^2*(a/20))/10;d}} %\n4 = {{eval:round(1000*(1-(a/20))^3*(a/20))/10;d}} %\n5 = {{eval:round(1000*(1-(a/20))^4*(a/20))/10;d}} %\n6 = {{eval:round(1000*(1-(a/20))^5*(a/20))/10;d}} %\n7 = {{eval:round(1000*(1-(a/20))^6*(a/20))/10;d}} %\n8 = {{eval:round(1000*(1-(a/20))^7*(a/20))/10;d}} %\ntaille: petite\n```\n\nDéduis-en $p$, sous forme décimale.\n\n$p=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..8"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/20;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*a}}",
+							"message": "Tu as donné le pourcentage : écris $p$ sous forme décimale (par exemple $25~\\%$ s'écrit $0{,}25$).",
+							"label": "Pourcentage"
+						},
+						{
+							"answer": "{{eval:1-a/20;d}}",
+							"message": "Le premier bâton est la hauteur de $P\\left( X = 1 \\right) = p$, pas celle de $1 - p$.",
+							"label": "1 − p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=1)=(1-p)^{0}\\,p=p$ : le premier bâton a pour hauteur $p$.",
+					"Il mesure ${{eval:5*a}}~\\%$, donc $p=\\textcolor{{{color:primary.0}}}{{{eval:a/20;d}}}$."
+				]
+			},
+			"hint": "Que vaut $P(X=1)$ pour une loi géométrique ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi géométrique de paramètre $p={{eval:a/10;d}}$.\n\nQuelle est l'allure de son diagramme en bâtons ?\n\n```choix\n- Des bâtons de plus en plus petits, le premier de hauteur $p$.\n- Des bâtons en cloche, le plus haut au milieu.\n- Des bâtons tous de la même hauteur.\n- Des bâtons de plus en plus grands.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=k+1)=(1-p)\\times P(X=k)$ et $0<1-p<1$ : chaque bâton est plus petit que le précédent.",
+					"Le premier vaut $P(X=1)=p$ : $\\textcolor{{{color:primary.0}}}{\\text{bâtons décroissants, le premier de hauteur }p}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on $P(X=k)$ pour obtenir $P(X=k+1)$ ?"
+		},
+		{
+			"statement": "Les variables aléatoires $X$ et $Y$ suivent des lois géométriques. Voici leurs diagrammes en bâtons (probabilités en pourcentage).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^0*((1-r)*a/10+r*b/10))/10;d}} %\n2 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^1*((1-r)*a/10+r*b/10))/10;d}} %\n3 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^2*((1-r)*a/10+r*b/10))/10;d}} %\n4 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^3*((1-r)*a/10+r*b/10))/10;d}} %\n5 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^4*((1-r)*a/10+r*b/10))/10;d}} %\n6 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^5*((1-r)*a/10+r*b/10))/10;d}} %\n7 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^6*((1-r)*a/10+r*b/10))/10;d}} %\n8 = {{eval:round(1000*(1-((1-r)*a/10+r*b/10))^7*((1-r)*a/10+r*b/10))/10;d}} %\ntaille: petite\n```\n\n```barres\ntitre: Loi de Y\naxes: k ; P(Y = k) en %\n1 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^0*(r*a/10+(1-r)*b/10))/10;d}} %\n2 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^1*(r*a/10+(1-r)*b/10))/10;d}} %\n3 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^2*(r*a/10+(1-r)*b/10))/10;d}} %\n4 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^3*(r*a/10+(1-r)*b/10))/10;d}} %\n5 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^4*(r*a/10+(1-r)*b/10))/10;d}} %\n6 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^5*(r*a/10+(1-r)*b/10))/10;d}} %\n7 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^6*(r*a/10+(1-r)*b/10))/10;d}} %\n8 = {{eval:round(1000*(1-(r*a/10+(1-r)*b/10))^7*(r*a/10+(1-r)*b/10))/10;d}} %\ntaille: petite\n```\n\nLaquelle a le plus grand paramètre $p$ ?\n\n```choix\n- {{if:r==0|$X$|$Y$}}\n- {{if:r==0|$Y$|$X$}}\n- Elles ont le même paramètre.\n- On ne peut pas le savoir sur les diagrammes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le paramètre $p$ est la hauteur du premier bâton, $P(X=1)=p$.",
+					"Le premier bâton de {{if:r==0|$X$|$Y$}} est le plus haut : $\\textcolor{{{color:primary.0}}}{{{if:r==0|X|Y}}}$ a le plus grand paramètre, et ses bâtons décroissent plus vite."
+				]
+			},
+			"hint": "Compare les premiers bâtons des deux diagrammes."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi géométrique de paramètre $p={{eval:a/10;d}}$.\n\nPour quelle valeur de $k$ le bâton de $P(X=k)$ est-il le plus haut ?\n\n```choix\n- $k=1$\n- $k={{eval:round(10/a)}}$, autour de $\\dfrac{1}{p}$\n- Le plus haut dépend de $p$, au milieu du diagramme.\n- Tous les bâtons ont la même hauteur.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les bâtons décroissent : $P(X=k+1)=(1-p)\\,P(X=k)<P(X=k)$.",
+					"Le plus haut est donc toujours le premier : $\\textcolor{{{color:primary.0}}}{k=1}$, quel que soit $p$. La valeur la plus probable n'est pas l'espérance $\\dfrac{1}{p}$."
+				]
+			},
+			"hint": "Les bâtons d'une loi géométrique montent-ils ou descendent-ils ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "p = 0,3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : écris $p$ sous forme décimale (par exemple $25~\\%$ s'écrit $0{,}25$)."
+			}
+		},
+		{
+			"description": "Erreur : 1 − p",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier bâton est la hauteur de $P\\left( X = 1 \\right) = p$, pas celle de $1 - p$."
+			}
+		},
+		{
+			"description": "Choix : décroissants",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : cloche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : X (r = 0)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"r": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : Y (r = 0)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"r": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : k = 1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1/p",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

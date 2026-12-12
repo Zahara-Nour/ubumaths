@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TCOMP-287"
+	},
+	"title": "Cours : qu'est-ce qu'un schéma de Bernoulli ?",
+	"description": "Définition (choix), tirages avec ou sans remise (choix), probabilité de succès qui change (choix), taille n d'un schéma (case)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Qu'appelle-t-on un **schéma de Bernoulli** de taille $n$ ?\n\n```choix\n- La répétition de $n$ épreuves de Bernoulli identiques et indépendantes.\n- La répétition de $n$ épreuves de Bernoulli qui dépendent chacune de la précédente.\n- La répétition de $n$ épreuves de Bernoulli de probabilités de succès différentes.\n- Une seule épreuve qui a $n$ issues possibles.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une épreuve de Bernoulli a deux issues : succès ou échec.",
+					"Un schéma de Bernoulli de taille $n$, c'est $\\textcolor{{{color:primary.0}}}{n\\text{ épreuves de Bernoulli identiques et indépendantes}}$ : même probabilité de succès $p$ à chaque fois, et le résultat d'une épreuve n'influe pas sur les autres."
+				]
+			},
+			"hint": "Deux mots caractérisent les épreuves répétées : elles sont toutes pareilles, et…"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{eval:10-r}}$ boules noires. On tire successivement trois boules **{{if:t==1|avec|sans}} remise**, et on appelle succès « obtenir une boule rouge ».\n\nCette expérience est-elle un schéma de Bernoulli ?\n\n```choix\n- {{if:t==1|Oui : la composition de l'urne ne change pas, les tirages sont identiques et indépendants.|Non : la composition de l'urne change à chaque tirage, les tirages ne sont pas indépendants.}}\n- {{if:t==1|Non : la composition de l'urne change à chaque tirage, les tirages ne sont pas indépendants.|Oui : la composition de l'urne ne change pas, les tirages sont identiques et indépendants.}}\n- Non : il faudrait autant de boules rouges que de noires.\n- Oui : il y a deux issues à chaque tirage, cela suffit.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..8"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:t==1|Avec remise, l'urne est la même à chaque tirage : la probabilité d'obtenir une rouge vaut toujours $\\dfrac{ {{r}} }{10}$.|Sans remise, l'urne change : la probabilité d'obtenir une rouge au 2e tirage dépend du résultat du 1er.}}",
+					"{{if:t==1|Les trois tirages sont identiques et indépendants : c'est un schéma de Bernoulli de taille $3$.|Les tirages ne sont pas indépendants : ce n'est pas un schéma de Bernoulli.}} Deux issues ne suffisent pas : il faut aussi des épreuves identiques et indépendantes."
+				]
+			},
+			"hint": "Après un tirage {{if:t==1|avec|sans}} remise, l'urne est-elle la même qu'au départ ?"
+		},
+		{
+			"statement": "Un joueur de fléchettes lance ${{n}}$ fléchettes. Il prend de l'assurance : sa probabilité de toucher le centre passe de $0{,}{{a}}$ au premier lancer à $0{,}{{eval:a+1}}$ au deuxième, et ainsi de suite.\n\nCes ${{n}}$ lancers forment-ils un schéma de Bernoulli ?\n\n```choix\n- Non : la probabilité de succès n'est pas la même à chaque lancer.\n- Oui : chaque lancer a deux issues, touché ou non.\n- Oui, car les lancers sont successifs.\n- Non, car il faudrait au moins $10$ lancers.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un schéma de Bernoulli, les épreuves sont **identiques** : la probabilité de succès $p$ est la même à chaque fois.",
+					"Ici elle augmente d'un lancer à l'autre : $\\textcolor{{{color:primary.0}}}{\\text{ce n'est pas un schéma de Bernoulli}}$."
+				]
+			},
+			"hint": "Compare la probabilité de succès au premier et au deuxième lancer."
+		},
+		{
+			"statement": "On lance ${{n}}$ fois de suite une pièce équilibrée, et on appelle succès « obtenir pile ». Les lancers sont identiques et indépendants.\n\nQuelle est la taille $n$ de ce schéma de Bernoulli ?\n\n$n=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..60"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"message": "Chaque lancer est une épreuve : on ne compte pas les issues (pile, face), on compte les lancers.",
+							"label": "Deux issues"
+						},
+						{
+							"answer": "{{eval:2^n}}",
+							"message": "Tu as compté les chemins de l'arbre ($2^n$) : la taille du schéma, c'est le nombre d'épreuves répétées.",
+							"label": "2 puissance n"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La taille d'un schéma de Bernoulli est le nombre d'épreuves répétées.",
+					"On répète ${{n}}$ fois le lancer : $n=\\textcolor{{{color:primary.0}}}{{{n}}}$, et la probabilité de succès vaut $p=0{,}5$."
+				]
+			},
+			"hint": "Combien de fois répète-t-on l'épreuve « lancer la pièce » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : identiques et indépendantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : dépendantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Avec remise : oui",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"t": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise : non",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"t": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Sans remise : non",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"t": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans remise : deux issues suffisent",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"t": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : p change",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : deux issues",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n = 50",
+			"variationIndex": 3,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2",
+			"variationIndex": 3,
+			"variables": {
+				"n": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque lancer est une épreuve : on ne compte pas les issues (pile, face), on compte les lancers."
+			}
+		}
+	]
+}

@@ -1,0 +1,166 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-293"
+	},
+	"title": "Cours : la loi géométrique, rang du premier succès",
+	"description": "X = rang du premier succès (choix), valeurs k ⩾ 1 (choix), sens de X = k (choix), lancers d'un dé jusqu'au 6 (choix)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On répète une épreuve de Bernoulli de probabilité de succès $p$ (avec $0<p<1$), de façon identique et indépendante, jusqu'au premier succès. La variable aléatoire $X$ suit la loi géométrique de paramètre $p$.\n\nQue compte $X$ ?\n\n```choix\n- Le rang du premier succès.\n- Le nombre de succès.\n- Le nombre total d'échecs de l'expérience.\n- La probabilité du premier succès.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi géométrique de paramètre $p$ est la loi du **rang du premier succès** dans la répétition d'épreuves de Bernoulli identiques et indépendantes.",
+					"$X=k$ signifie que le premier succès arrive à la $k$-ième épreuve : $X$ compte $\\textcolor{{{color:primary.0}}}{\\text{le rang du premier succès}}$."
+				]
+			},
+			"hint": "On s'arrête au premier succès : que reste-t-il à compter ?"
+		},
+		{
+			"statement": "On répète une épreuve de Bernoulli de probabilité de succès $p$ (avec $0<p<1$), de façon identique et indépendante, jusqu'au premier succès. On note $X$ le rang du premier succès.\n\nQuelles sont les valeurs possibles de $X$ ?\n\n```choix\n- $1$, $2$, $3$, … : tous les entiers à partir de $1$.\n- $0$, $1$, $2$, … : tous les entiers à partir de $0$.\n- $1$, $2$, …, $n$, où $n$ est le nombre d'épreuves.\n- $0$ et $1$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier succès arrive au plus tôt à la première épreuve : $X\\geqslant 1$, la valeur $0$ est impossible.",
+					"Il n'y a pas de nombre maximal d'épreuves : $X$ prend $\\textcolor{{{color:primary.0}}}{\\text{toutes les valeurs entières à partir de }1}$."
+				]
+			},
+			"hint": "Le premier succès peut-il arriver « à l'épreuve numéro $0$ » ? Y a-t-il un nombre maximal d'épreuves ?"
+		},
+		{
+			"statement": "On répète une épreuve de Bernoulli de probabilité de succès $p$ (avec $0<p<1$), de façon identique et indépendante, jusqu'au premier succès. On note $S$ le succès, $\\overline{S}$ l'échec, et $X$ le rang du premier succès.\n\nL'évènement $\\{X={{k}}\\}$ correspond à :\n\n```choix\n- ${{eval:k-1}}$ échec{{if:k==2||s}}, puis un succès.\n- ${{k}}$ succès.\n- ${{k}}$ échecs, puis un succès.\n- ${{eval:k-1}}$ succès, puis un échec.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X={{k}}$ : le premier succès arrive à la ${{k}}$-ième épreuve.",
+					"Les ${{eval:k-1}}$ épreuves d'avant sont donc des échecs : $\\textcolor{{{color:primary.0}}}{{{eval:k-1}}\\text{ échec(s), puis un succès}}$, soit le chemin {{if:k==2|$\\overline{S}\\,S$|{{if:k==3|$\\overline{S}\\,\\overline{S}\\,S$|$\\overline{S}\\,\\overline{S}\\,\\overline{S}\\,S$}}}}."
+				]
+			},
+			"hint": "Si le premier succès est à l'épreuve ${{k}}$, que s'est-il passé aux épreuves d'avant ?"
+		},
+		{
+			"statement": "On lance un dé équilibré à six faces jusqu'à obtenir un $6$. On note $X$ le nombre de lancers effectués.\n\nQue signifie l'évènement $\\{X=1\\}$ ?\n\n```choix\n- Le $6$ sort dès le premier lancer.\n- On n'obtient jamais de $6$.\n- On obtient un seul échec avant le $6$.\n- On obtient exactement un $6$ en six lancers.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est le rang du premier succès (« obtenir $6$ ») : $X$ suit la loi géométrique de paramètre $\\dfrac{1}{6}$.",
+					"$X=1$ : $\\textcolor{{{color:primary.0}}}{\\text{le }6\\text{ sort dès le premier lancer}}$, sans aucun échec avant."
+				]
+			},
+			"hint": "Si l'on s'arrête après un seul lancer, qu'a donné ce lancer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : rang",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : nombre de succès",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : k ⩾ 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : k ⩾ 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : k − 1 échecs puis succès",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : k échecs",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : dès le premier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : un échec avant",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

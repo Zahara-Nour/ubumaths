@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-364"
+	},
+	"title": "L'expression de P(X = k) pour une loi géométrique",
+	"description": "Formule (1 − p)^{k−1} p (choix), P(X = k) en fonction de k (case), P(X = 1) = p (case), quotient P(X = k + 1)/P(X = k) = 1 − p (case)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi géométrique de paramètre $p$ (rang du premier succès). Pour tout entier $k\\geqslant 1$, $P(X=k)$ vaut :\n\n```choix\n- $(1-p)^{k-1}\\,p$\n- $(1-p)^{k}\\,p$\n- $p^{k-1}\\,(1-p)$\n- $\\dbinom{n}{k}p^{k}(1-p)^{n-k}$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X=k$ : $k-1$ échecs, chacun de probabilité $1-p$, puis un succès de probabilité $p$.",
+					"Les épreuves sont indépendantes, on multiplie : $P(X=k)=\\textcolor{{{color:primary.0}}}{(1-p)^{k-1}\\,p}$."
+				]
+			},
+			"hint": "Combien d'échecs avant le premier succès quand $X=k$ ? Quelle est la probabilité d'un échec ?"
+		},
+		{
+			"statement": "$X$ suit la loi géométrique de paramètre $p={{eval:p;d}}$.\n\nÉcris $P(X=k)$ en fonction de l'entier $k\\geqslant 1$.\n\n$P(X=k)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0.1|0.2|0.3|0.4|0.6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-p;d}}^{k-1}\\times{{eval:p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p;d}}^{k}\\times{{eval:p;d}}",
+							"message": "Avant le premier succès au rang $k$, il y a $k - 1$ échecs, pas $k$ : l'exposant est $k - 1$.",
+							"label": "Exposant k"
+						},
+						{
+							"answer": "{{eval:p;d}}^{k-1}\\times{{eval:1-p;d}}",
+							"message": "Tu as échangé succès et échec : on a $k - 1$ échecs, de probabilité $1 - p$, puis un succès, de probabilité $p$.",
+							"label": "Succès et échec échangés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=k)=(1-p)^{k-1}\\,p$ avec $p={{eval:p;d}}$, donc $1-p={{eval:1-p;d}}$.",
+					"$P(X=k)=\\textcolor{{{color:primary.0}}}{{{eval:1-p;d}}^{k-1}\\times{{eval:p;d}}}$."
+				]
+			},
+			"hint": "Utilise $P(X=k)=(1-p)^{k-1}\\,p$ : que vaut $1-p$ ici ?"
+		},
+		{
+			"statement": "$X$ suit la loi géométrique de paramètre $p={{eval:p;d}}$.\n\nCalcule $P(X=1)$.\n\n$P(X=1)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0.1|0.2|0.3|0.4|0.6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p;d}}",
+							"message": "Au rang $1$, il n'y a aucun échec avant : $P\\left( X = 1 \\right) = p$, pas $1 - p$.",
+							"label": "1 − p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=1)=(1-p)^{0}\\,p=1\\times p$.",
+					"$P(X=1)=\\textcolor{{{color:primary.0}}}{{{eval:p;d}}}$ : c'est la probabilité que la première épreuve soit un succès."
+				]
+			},
+			"hint": "Que vaut $(1-p)^{0}$ ?"
+		},
+		{
+			"statement": "$X$ suit la loi géométrique de paramètre $p={{eval:p;d}}$.\n\nCalcule le quotient $\\dfrac{P(X=k+1)}{P(X=k)}$ pour un entier $k\\geqslant 1$.\n\n$\\dfrac{P(X=k+1)}{P(X=k)}=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0.1|0.2|0.3|0.4|0.6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p;d}}",
+							"message": "Le quotient $\\dfrac{\\left( 1 - p \\right)^{k} p}{\\left( 1 - p \\right)^{k - 1} p}$ se simplifie en $1 - p$, pas en $p$.",
+							"label": "p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{P(X=k+1)}{P(X=k)}=\\dfrac{(1-p)^{k}\\,p}{(1-p)^{k-1}\\,p}=1-p$.",
+					"Le quotient vaut $\\textcolor{{{color:primary.0}}}{{{eval:1-p;d}}}$ : les nombres $P(X=k)$ forment une suite géométrique de raison $1-p$, d'où le nom de la loi."
+				]
+			},
+			"hint": "Écris $P(X=k+1)$ et $P(X=k)$ avec la formule, puis simplifie."
+		}
+	],
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"testSpecs": [
+		{
+			"description": "Choix : (1 − p)^{k−1} p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : (1 − p)^k p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,8^{k−1} × 0,2",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0.2"
+			},
+			"answers": ["0{,}8^{k-1}\\times0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0,2 × 0,8^{k−1}",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0.2"
+			},
+			"answers": ["0{,}2\\times0{,}8^{k-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : exposant k",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0.2"
+			},
+			"answers": ["0{,}8^{k}\\times0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant le premier succès au rang $k$, il y a $k - 1$ échecs, pas $k$ : l'exposant est $k - 1$."
+			}
+		},
+		{
+			"description": "Erreur : échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0.2"
+			},
+			"answers": ["0{,}2^{k-1}\\times0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé succès et échec : on a $k - 1$ échecs, de probabilité $1 - p$, puis un succès, de probabilité $p$."
+			}
+		},
+		{
+			"description": "P(X = 1) = 0,3",
+			"variationIndex": 2,
+			"variables": {
+				"p": "0.3"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0,7",
+			"variationIndex": 2,
+			"variables": {
+				"p": "0.3"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au rang $1$, il n'y a aucun échec avant : $P\\left( X = 1 \\right) = p$, pas $1 - p$."
+			}
+		},
+		{
+			"description": "Quotient 0,6",
+			"variationIndex": 3,
+			"variables": {
+				"p": "0.4"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p",
+			"variationIndex": 3,
+			"variables": {
+				"p": "0.4"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient $\\dfrac{\\left( 1 - p \\right)^{k} p}{\\left( 1 - p \\right)^{k - 1} p}$ se simplifie en $1 - p$, pas en $p$."
+			}
+		}
+	]
+}

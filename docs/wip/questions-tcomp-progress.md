@@ -6,16 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après la publication du lot 5._
+_Mis à jour le 2026-12-12, lot 6 écrit (PR des fichiers)._
 
-- **État** : lots 0a-5 publiés (154 / 179 points). Lot 5 (§ 13) relu par David et publié le 2026-12-12.
-- **Prochaine action** : phase 0 du lot suivant (Bernoulli et géométrique : 287, 360, 293, 364, 366, 294, 300),
-  après recomptage en prod des points sans modèle publié.
-- **En attente de David** : rien.
-- **Pièges en cours** : messages d'erreurs prévues réécrits (`F(0)` → `F\left( 0 \right)`, espaces autour de `=`,
-  `+`) ; liste de valeurs `-1|1` ; e¹ écrit `e` ; reste ensuite : Bernoulli et géométrique, démonstrations, densité,
-  statistique (§ 13).
-- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
+- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 « Bernoulli et géométrique » (§ 14, 7 modèles) validé et
+  écrit ; PR des fichiers ouverte.
+- **Prochaine action** : merge de la PR des fichiers, puis David crée les brouillons en prod (`create-questions
+--publier`, `--dir` absolu du worktree de la suite), puis migration de rangement, relecture, publication.
+- **En attente de David** : rien avant le merge.
+- **Pièges en cours** : décimal d'une variable affiché `0.2` dans un message → pas de valeur décimale dans les
+  messages ; bonne réponse d'un choix reconnaissable à sa forme → choix parallèles ; reste ensuite : démonstrations,
+  densité, statistique.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp` · `feat/questions-tcomp-lot-6`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -575,3 +576,18 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
   pour donner du sens à l'énoncé. [oui]
 - L27 G7 (300) : E(B(n ; p)) = np et E(G(p)) = 1/p utilisées sans les redémontrer (admises au BO) ; une seule loi
   par variation sauf la comparaison de deux stratégies. [oui]
+
+**Décisions (David, 2026-12-12)** : « je valide », les cinq recommandations L23-L27.
+
+Écrit : `docs/wip/questions/lot-tcomp-6-bernoulli-geometrique.py` → `scripts/questions/tcomp-6-bernoulli-geometrique/`
+(7 fichiers, champ `rangement`). Simulation `create-questions` toute verte (74 specs) ; 452 formules distinctes des
+aperçus passées à `validateLatex` + accolades : 0 problème (hors `\unit{€}`, macro de l'appli). Pièges vus : `{{p}}`
+d'une variable décimale s'affiche `0.2` dans un message (même `{{eval:p;d}}`) → message sans valeur décimale ; un
+exposant `2^{ {{n}} }` est réécrit `2^6`, `$np$` → `$n p$`, `\dfrac{ {{n}} }{2}` → `\dfrac{6}{2}` dans les messages ;
+`0,8^{k−1} × 0,2` jugé « forme non optimale » (ordre des facteurs) → `constraints.products: off` sur G4 ; `2ⁿ` et
+`n²` égaux pour n = 4 → condition `n != 4`. Diagramme de G5 en ` ```barres ` (valeurs cachées, axe gradué), pas en
+` ```loi ` (le tableau donnerait p). Essai en base locale (copie hors du dossier du lot) : 7 brouillons, plus 5 copies
+à une variation ; aperçu admin vu à l'écran (`pnpm voir --chrome --ordi`) : arbre de G2 (virgules décimales), bâtons
+de G5 (lecture de p, deux diagrammes), case d'expression de G4, choix de G3 et G7, 0 erreur de console. Corrigé
+après l'écran : la bonne réponse de G3 et de G7 se repérait à sa forme (chemin écrit, chiffres) → choix parallèles,
+méthode sûre de G7 tirée au sort ; axe du diagramme de Y nommé « P(Y = k) ».
