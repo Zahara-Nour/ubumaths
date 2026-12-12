@@ -99,18 +99,18 @@ modèles dans l'ordre, 6 sections chacun, titres exacts.
 
 Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
 
-| #   | Modèle de chapitre (titre court) | Séries  | Chantier                   |
-| --- | -------------------------------- | ------- | -------------------------- |
-| 1   | Suites                           | à faire | `series-tcomp-suites`      |
-| 2   | Continuité et variations         | à faire | `series-tcomp-continuite`  |
-| 3   | Loi binomiale                    | à faire | `series-tcomp-binomiale`   |
-| 4   | Logarithme                       | à faire | `series-tcomp-logarithme`  |
-| 5   | Ajustement                       | à faire | `series-tcomp-ajustement`  |
-| 6   | Convexité                        | à faire | `series-tcomp-convexite`   |
-| 7   | Loi géométrique                  | à faire | `series-tcomp-geometrique` |
-| 8   | Primitives et équa. diff.        | à faire | `series-tcomp-equa-diff`   |
-| 9   | Intégration                      | à faire | `series-tcomp-integration` |
-| 10  | Lois à densité                   | à faire | `series-tcomp-densite`     |
+| #   | Modèle de chapitre (titre court) | Séries   | Chantier                   |
+| --- | -------------------------------- | -------- | -------------------------- |
+| 1   | Suites                           | en cours | `series-tcomp-suites`      |
+| 2   | Continuité et variations         | à faire  | `series-tcomp-continuite`  |
+| 3   | Loi binomiale                    | à faire  | `series-tcomp-binomiale`   |
+| 4   | Logarithme                       | à faire  | `series-tcomp-logarithme`  |
+| 5   | Ajustement                       | à faire  | `series-tcomp-ajustement`  |
+| 6   | Convexité                        | à faire  | `series-tcomp-convexite`   |
+| 7   | Loi géométrique                  | à faire  | `series-tcomp-geometrique` |
+| 8   | Primitives et équa. diff.        | à faire  | `series-tcomp-equa-diff`   |
+| 9   | Intégration                      | à faire  | `series-tcomp-integration` |
+| 10  | Lois à densité                   | à faire  | `series-tcomp-densite`     |
 
 ## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
 

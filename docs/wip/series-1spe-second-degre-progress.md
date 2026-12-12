@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3915 et `db:migrate`._
+_Mis à jour le 2026-12-12, 27 modèles publiés, fichier des séries écrit._
 
-- **État** : 27 brouillons en prod, rangés et tagués (migration jouée, vérifié) · **Prochaine action** : relecture
-  par David dans `/dev/modeles?noeud=1_SPE&statut=draft` (30 brouillons : nos 27 + 3 d'autres chantiers, « Angles
-  associés » ×2 et « Calculer un terme »), puis simulation `publier-lot`, `--publier` par David, fichier des séries
-  · **En attente de David** : la relecture ; tag 1SPE-244 sur `f8ccc8b6` · **Pièges en cours** : une série de
-  relecture n'accepte que des modèles publiés → relecture des brouillons par le filtre nœud + statut · **Worktree /
-  branche** : aucun ; le prochain pour le fichier des séries.
+- **État** : 27 modèles publiés ; `scripts/series/chapitres/1_SPE-second-degre.json` (25 séries) commité sur la
+  branche, simulé contre la prod (25 prêtes) et essayé en local · **Prochaine action** : après l'écriture par
+  David, vérifier en prod (25 séries, 25 rattachements, 4 en Préparation), commiter les ids, PR, merge, finir
+  (journal d'année, skill) · **En attente de David** : `creer-series-chapitre --publier` (commande en bas) ; tag
+  1SPE-244 sur `f8ccc8b6` · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-1spe-second-degre`, `data/series-1spe-second-degre`.
 
 ---
 
@@ -312,3 +312,22 @@ série restant rangée selon son groupe.
 - Relecture validée par David (2026-12-12, « je valide »). `publier-lot` en simulation contre la prod : 27 brouillons
   passent le contrôle, aucune alerte de niveau. Commande pour David :
   `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-second-degre --publier`
+- 2026-12-12 : David a lancé `publier-lot --publier` : 27/27 publiés (statut relu en base).
+
+## Fichier des séries (2026-12-12)
+
+- Généré (script du scratchpad) depuis la composition validée et les ids lus en prod : 25 séries (4 de Préparation,
+  `niveauxPreparation: ["2"]`, `niveauxAcceptes: ["1_GEN", "1_TECHNO"]`). Modèles neufs ×2 (carte ×1), Cours :
+  neufs, puis publiés, carte en dernier. Notion = rangement du groupe (découpage) ; bilans sous Second degré ;
+  « Pour aller plus loin » : Second degré (partie 1), Équations polynomiales (partie 2).
+- Bilans : les neufs évaluables « à choix » (comme dit la composition, sans les étapes à ranger ni les cartes) →
+  Formes et racines : 24 + 7 (A1, B1, C1, C2, D1, E1, E2) = **31 q.** ; Équations et signe : 18 + 10 (F1, F2, G1,
+  G4, H1, I2, J1–J4) = **28 q.** Pas coupés (≈ 30).
+- Simulation prod : 25 prêtes, 0 refus, 0 chapitre lié. Essai local (copie sans 2 modèles absents en local,
+  27 brouillons locaux publiés, modèle d'essai `5ecd0d00…01` lié à « Le second degré (essai) » de 1SPE 1) :
+  25 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu (`pnpm voir --ordi --chrome`, prof) :
+  Préparation dans sa section, 2 parties, groupes, bilans en fin de partie, tableau du bloc, 0 erreur de console.
+  Piège d'essai : un lien modèle → chapitre posé à la main en SQL ne recopie pas les sections du modèle (l'appli
+  le fait) → section liée posée à la main dans le chapitre d'essai.
+- **Commande pour David** :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-second-degre/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-second-degre/scripts/series/chapitres/1_SPE-second-degre.json --publier`
