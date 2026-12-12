@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-308"
+	},
+	"title": "Cours : qu'est-ce qu'une loi à densité ?",
+	"description": "Grandeur continue (choix), définition d'une densité (choix), P(X = c) = 0 (choix), quelle courbe est une densité ? aires lues sur la grille (choix)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Laquelle de ces variables aléatoires se modélise par une **loi à densité** ?\n\n```choix\n- {{if:t==1|La durée d'attente à un guichet, en minutes.|La taille d'un nouveau-né, en centimètres.}}\n- Le nombre de clients qui attendent au guichet.\n- Le nombre de $6$ obtenus en dix lancers d'un dé.\n- Le rang du premier pile quand on lance une pièce.\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une loi à densité modélise une grandeur qui peut prendre **toutes les valeurs** d'un intervalle : une durée, une longueur, une masse.",
+					"Les trois autres variables comptent quelque chose (valeurs entières) : leurs lois sont discrètes. La bonne réponse est $\\textcolor{{{color:primary.0}}}{\\text{{{if:t==1|la durée d'attente|la taille}}}}$."
+				]
+			},
+			"hint": "Quelle variable peut prendre n'importe quelle valeur d'un intervalle, et pas seulement des entiers ?"
+		},
+		{
+			"statement": "Une fonction $f$ définie sur un intervalle $[a\\,;b]$ est une **densité de probabilité** sur $[a\\,;b]$ lorsque :\n\n```choix\n- $f$ est continue et positive sur $[a\\,;b]$, et l'aire sous sa courbe entre $a$ et $b$ vaut $1$.\n- $f$ est croissante sur $[a\\,;b]$ et $f(b)=1$.\n- $f$ prend toutes ses valeurs entre $0$ et $1$.\n- L'aire entre sa courbe et l'axe des abscisses vaut $1$, même si $f$ prend des valeurs négatives.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est positive et la probabilité totale vaut $1$.",
+					"D'où la définition : $\\textcolor{{{color:primary.0}}}{f\\text{ continue, positive, d'aire totale }1}$ sur $[a\\,;b]$. Une densité peut dépasser $1$ : seule l'aire compte."
+				]
+			},
+			"hint": "Une probabilité peut-elle être négative ? Que vaut la probabilité de l'univers tout entier ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité sur $[0\\,;{{b}}]$.\n\nQue vaut $P(X={{c}})$ ?\n\n```choix\n- $0$\n- $f({{c}})$, la valeur de la densité en ${{c}}$.\n- $\\dfrac{1}{ {{b}} }$\n- On ne peut pas le savoir sans la densité.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X={{c}})=P({{c}}\\leqslant X\\leqslant {{c}})$ : c'est l'aire sous la courbe entre ${{c}}$ et ${{c}}$.",
+					"Un domaine de largeur nulle a une aire nulle : $P(X={{c}})=\\textcolor{{{color:primary.0}}}{0}$. Pour une loi à densité, la probabilité d'une valeur isolée est toujours nulle."
+				]
+			},
+			"hint": "Avec une densité, une probabilité est une aire. Quelle est l'aire d'un domaine de largeur nulle ?"
+		},
+		{
+			"statement": "Voici trois fonctions, chacune nulle en dehors de l'intervalle où elle est tracée.\n\n```courbe\nx: -0.5 ; 5\ny: -0.1 ; 1.1\ngrille: 1 ; 0.25\nf(x) = {{if:r==0|0.5 sur [0 ; 2]|{{if:r==1|0.25*x sur [0 ; 2]|0.5 sur [0 ; 3]}}}}   bleu   nom=C_1\ntaille: petite\ndescription: Courbe C_1, rectangle ou triangle.\n```\n\n```courbe\nx: -0.5 ; 5\ny: -0.1 ; 1.1\ngrille: 1 ; 0.25\ng(x) = {{if:r==0|0.5 sur [0 ; 3]|{{if:r==1|0.5 sur [0 ; 2]|0.25*x sur [0 ; 2]}}}}   rouge   nom=C_2\ntaille: petite\ndescription: Courbe C_2, rectangle ou triangle.\n```\n\n```courbe\nx: -0.5 ; 5\ny: -0.1 ; 1.1\ngrille: 1 ; 0.25\nh(x) = {{if:r==0|0.25*x sur [0 ; 2]|{{if:r==1|0.5 sur [0 ; 3]|0.5 sur [0 ; 2]}}}}   vert   nom=C_3\ntaille: petite\ndescription: Courbe C_3, rectangle ou triangle.\n```\n\nLaquelle est une densité de probabilité ?\n\n```choix\n- $C_{ {{eval:r+1}} }$\n- {{if:r==0|$C_2$|{{if:r==1|$C_3$|$C_1$}}}}\n- {{if:r==0|$C_3$|{{if:r==1|$C_1$|$C_2$}}}}\n- Aucune des trois.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois fonctions sont positives : on compare les aires sous les courbes.",
+					"Rectangle $2\\times0{,}5=1$ ; rectangle $3\\times0{,}5=1{,}5$ ; triangle $\\dfrac{2\\times0{,}5}{2}=0{,}5$. Seule $\\textcolor{{{color:primary.0}}}{C_{ {{eval:r+1}} }}$, le rectangle de largeur $2$, a une aire égale à $1$."
+				]
+			},
+			"hint": "Calcule l'aire sous chaque courbe : rectangle (largeur × hauteur) ou triangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : durée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : nombre de clients",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : définition",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : valeurs entre 0 et 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : 0",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : f(c)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : bonne courbe (r = 0)",
+			"variationIndex": 3,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : bonne courbe (r = 2)",
+			"variationIndex": 3,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : autre courbe (r = 1)",
+			"variationIndex": 3,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

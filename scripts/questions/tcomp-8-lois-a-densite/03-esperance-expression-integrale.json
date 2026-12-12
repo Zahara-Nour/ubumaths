@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > espérance et variance",
+		"point": "TCOMP-310"
+	},
+	"title": "L'espérance d'une loi à densité s'écrit ∫ x f(x) dx",
+	"description": "Formule (choix), intégrande x f(x) à écrire (case), analogie avec Σ xᵢ pᵢ (choix), densité sur [0 ; +∞[ : limite de ∫₀ˣ t f(t) dt (choix) ; aucun calcul",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité une fonction $f$ sur $[a\\,;b]$. Son espérance est :\n\n```choix\n- $E(X)=\\displaystyle\\int_a^b x\\,f(x)\\,\\mathrm{d}x$\n- $E(X)=\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n- $E(X)=\\displaystyle\\int_a^b x\\,\\mathrm{d}x$\n- $E(X)=\\dfrac{a+b}{2}$, quelle que soit la densité\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une loi discrète, $E(X)=\\sum x_i\\,p_i$ : chaque valeur est pondérée par sa probabilité.",
+					"Pour une loi à densité, la somme devient une intégrale et $p_i$ devient $f(x)\\,\\mathrm{d}x$ : $E(X)=\\textcolor{{{color:primary.0}}}{\\displaystyle\\int_a^b x\\,f(x)\\,\\mathrm{d}x}$. L'intégrale de $f$ seule vaut $1$."
+				]
+			},
+			"hint": "Pense à la formule $E(X)=\\sum x_i\\,p_i$ d'une loi discrète : par quoi remplace-t-on $p_i$ ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;1]$ par $f(x)={{eval:n+1}}x^{ {{n}} }$.\n\nComplète l'écriture de son espérance (on ne demande pas de la calculer).\n\n$E(X)=\\displaystyle\\int_0^1\\,?\\,\\mathrm{d}x$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+1}}x^{ {{eval:n+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}x^{ {{n}} }",
+							"message": "Tu as écrit la densité seule : dans l'espérance, on intègre $x f\\left( x \\right)$, il manque le facteur $x$.",
+							"label": "f seule"
+						},
+						{
+							"answer": "x",
+							"message": "Tu as oublié la densité : on intègre $x f\\left( x \\right)$, pas $x$ seul.",
+							"label": "x seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=\\displaystyle\\int_0^1 x\\,f(x)\\,\\mathrm{d}x$, avec $x\\,f(x)=x\\times{{eval:n+1}}x^{ {{n}} }$.",
+					"$E(X)=\\displaystyle\\int_0^1 \\textcolor{{{color:primary.0}}}{{{eval:n+1}}x^{ {{eval:n+1}} }}\\,\\mathrm{d}x$."
+				]
+			},
+			"hint": "Que faut-il intégrer pour obtenir l'espérance : $f(x)$, ou autre chose ?"
+		},
+		{
+			"statement": "Dans la formule $E(X)=\\displaystyle\\int_a^b x\\,f(x)\\,\\mathrm{d}x$ d'une loi à densité, on retrouve celle d'une loi discrète de valeurs $x_i$ et de probabilités $p_i$. Laquelle ?\n\n```choix\n- $E(X)=\\sum x_i\\,p_i$\n- $\\sum p_i=1$\n- $E(X)=\\dfrac{\\sum x_i}{n}$\n- $V(X)=\\sum p_i\\,(x_i-E(X))^2$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs $x_i$ deviennent la variable $x$, les probabilités $p_i$ deviennent $f(x)\\,\\mathrm{d}x$.",
+					"La somme devient une intégrale : on retrouve $\\textcolor{{{color:primary.0}}}{E(X)=\\sum x_i\\,p_i}$."
+				]
+			},
+			"hint": "Dans les deux formules, chaque valeur est multipliée par… ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité une fonction $f$ définie sur $[0\\,;+\\infty[$.\n\nComment s'écrit son espérance ?\n\n```choix\n- $E(X)=\\lim\\limits_{x\\to+\\infty}\\displaystyle\\int_0^x t\\,f(t)\\,\\mathrm{d}t$\n- $E(X)=\\displaystyle\\int_0^1 t\\,f(t)\\,\\mathrm{d}t$\n- $E(X)=\\lim\\limits_{x\\to+\\infty}x\\,f(x)$\n- $E(X)=\\lim\\limits_{x\\to+\\infty}\\displaystyle\\int_0^x f(t)\\,\\mathrm{d}t$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $[0\\,;x]$, l'espérance s'écrirait $\\displaystyle\\int_0^x t\\,f(t)\\,\\mathrm{d}t$.",
+					"Sur $[0\\,;+\\infty[$, on fait tendre $x$ vers $+\\infty$ : $E(X)=\\textcolor{{{color:primary.0}}}{\\lim\\limits_{x\\to+\\infty}\\displaystyle\\int_0^x t\\,f(t)\\,\\mathrm{d}t}$. La limite de $\\displaystyle\\int_0^x f(t)\\,\\mathrm{d}t$ vaut $1$, ce n'est pas l'espérance."
+				]
+			},
+			"hint": "On ne sait intégrer que sur un segment $[0\\,;x]$ : que fait-on ensuite de $x$ ?"
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"testSpecs": [
+		{
+			"description": "Choix : ∫ x f(x) dx",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : ∫ f(x) dx",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n = 2 : 3x³",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["3x^3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n = 2 : x × 3x²",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["x\\times3x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f seule",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["3x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la densité seule : dans l'espérance, on intègre $x f\\left( x \\right)$, il manque le facteur $x$."
+			}
+		},
+		{
+			"description": "Erreur : x seul",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : on intègre $x f\\left( x \\right)$, pas $x$ seul."
+			}
+		},
+		{
+			"description": "Choix : Σ xᵢ pᵢ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : Σ pᵢ = 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : limite de ∫ t f(t)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : limite de ∫ f(t)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

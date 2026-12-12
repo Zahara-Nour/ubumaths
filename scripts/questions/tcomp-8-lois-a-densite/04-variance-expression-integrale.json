@@ -1,0 +1,253 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > espérance et variance",
+		"point": "TCOMP-371"
+	},
+	"title": "La variance d'une loi à densité s'écrit ∫ (x − E)² f(x) dx",
+	"description": "Formule (choix), intégrande (x − E)² f(x) à écrire (case), écart type = √V (case), analogie avec Σ pᵢ(xᵢ − E)² (choix) ; aucun calcul d'intégrale",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité une fonction $f$ sur $[a\\,;b]$, et pour espérance $E(X)$. Sa variance est :\n\n```choix\n- $V(X)=\\displaystyle\\int_a^b \\left(x-E(X)\\right)^2 f(x)\\,\\mathrm{d}x$\n- $V(X)=\\displaystyle\\int_a^b \\left(x-E(X)\\right) f(x)\\,\\mathrm{d}x$\n- $V(X)=\\displaystyle\\int_a^b \\left(x-E(X)\\right)^2\\,\\mathrm{d}x$\n- $V(X)=\\left(\\displaystyle\\int_a^b x\\,f(x)\\,\\mathrm{d}x\\right)^2$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La variance est la moyenne des carrés des écarts à l'espérance, $(x-E(X))^2$, pondérés par la densité.",
+					"$V(X)=\\textcolor{{{color:primary.0}}}{\\displaystyle\\int_a^b \\left(x-E(X)\\right)^2 f(x)\\,\\mathrm{d}x}$. Sans le carré, l'intégrale vaut $0$."
+				]
+			},
+			"hint": "Pour une loi discrète, $V(X)=\\sum p_i\\,(x_i-E(X))^2$. Que deviennent $p_i$ et la somme ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{a}}]$ par $f(x)=\\dfrac{2x}{ {{eval:a^2}} }$, et son espérance vaut $E(X)={{eval:2*a/3}}$.\n\nComplète l'écriture de sa variance (on ne demande pas de la calculer).\n\n$V(X)=\\displaystyle\\int_0^{ {{a}} }\\,?\\,\\mathrm{d}x$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left(x-{{eval:2*a/3}}\\right)^2\\times\\dfrac{2x}{ {{eval:a^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\left(x-{{eval:2*a/3}}\\right)\\times\\dfrac{2x}{ {{eval:a^2}} }",
+							"message": "Il manque le carré : la variance mesure les écarts $\\left( x - E\\left( X \\right) \\right)^2$, toujours positifs.",
+							"label": "Sans carré"
+						},
+						{
+							"answer": "\\left(x-{{eval:2*a/3}}\\right)^2",
+							"message": "Tu as oublié la densité : chaque écart au carré est pondéré par $f\\left( x \\right)$.",
+							"label": "Sans densité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(X)=\\displaystyle\\int_0^{ {{a}} } \\left(x-E(X)\\right)^2 f(x)\\,\\mathrm{d}x$ avec $E(X)={{eval:2*a/3}}$.",
+					"$V(X)=\\displaystyle\\int_0^{ {{a}} } \\textcolor{{{color:primary.0}}}{\\left(x-{{eval:2*a/3}}\\right)^2\\times\\dfrac{2x}{ {{eval:a^2}} }}\\,\\mathrm{d}x$."
+				]
+			},
+			"hint": "La variance intègre l'écart à l'espérance, élevé au carré, multiplié par… ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité, de variance $V(X)={{m}}$.\n\nDonne la valeur exacte de son écart type $\\sigma(X)$.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7|10|11|13"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m^2}}",
+							"message": "Tu as élevé la variance au carré : l'écart type est sa racine carrée, $\\sigma = \\sqrt{V}$.",
+							"label": "V²"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "Tu as donné la variance : l'écart type est sa racine carrée.",
+							"label": "V"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart type est la racine carrée de la variance : $\\sigma(X)=\\sqrt{V(X)}$.",
+					"$\\sigma(X)=\\textcolor{{{color:primary.0}}}{\\sqrt{ {{m}} }}$."
+				]
+			},
+			"hint": "Quel lien y a-t-il entre l'écart type et la variance ?"
+		},
+		{
+			"statement": "Dans la formule $V(X)=\\displaystyle\\int_a^b \\left(x-E(X)\\right)^2 f(x)\\,\\mathrm{d}x$ d'une loi à densité, on retrouve celle d'une loi discrète de valeurs $x_i$ et de probabilités $p_i$. Laquelle ?\n\n```choix\n- $V(X)=\\sum p_i\\,(x_i-E(X))^2$\n- $V(X)=\\sum p_i\\,(x_i-E(X))$\n- $E(X)=\\sum x_i\\,p_i$\n- $V(X)=\\sum (x_i-E(X))^2$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs $x_i$ deviennent $x$, les probabilités $p_i$ deviennent $f(x)\\,\\mathrm{d}x$, la somme devient une intégrale.",
+					"On retrouve $\\textcolor{{{color:primary.0}}}{V(X)=\\sum p_i\\,(x_i-E(X))^2}$ : la moyenne des carrés des écarts."
+				]
+			},
+			"hint": "Cherche une formule de variance où chaque écart au carré est pondéré par sa probabilité."
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"testSpecs": [
+		{
+			"description": "Choix : définition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : sans carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a = 3 : (x − 2)² × 2x/9",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\left(x-2\\right)^2\\times\\dfrac{2x}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a = 3 : 2x/9 × (x − 2)²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\dfrac{2x}{9}\\left(x-2\\right)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a = 6 : (x − 4)² × x/18",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\left(x-4\\right)^2\\times\\dfrac{x}{18}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\left(x-2\\right)\\times\\dfrac{2x}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré : la variance mesure les écarts $\\left( x - E\\left( X \\right) \\right)^2$, toujours positifs."
+			}
+		},
+		{
+			"description": "Erreur : sans densité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\left(x-2\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la densité : chaque écart au carré est pondéré par $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "σ = √5",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 25",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé la variance au carré : l'écart type est sa racine carrée, $\\sigma = \\sqrt{V}$."
+			}
+		},
+		{
+			"description": "Erreur : 5",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Choix : Σ pᵢ (xᵢ − E)²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : sans pᵢ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

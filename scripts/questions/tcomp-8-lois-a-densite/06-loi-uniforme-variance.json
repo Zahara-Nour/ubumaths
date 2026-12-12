@@ -1,0 +1,279 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-374"
+	},
+	"title": "La variance de la loi uniforme",
+	"description": "Formule (b − a)²/12 (choix), variance sur [a ; b] (case), écart type exact (case), V = ∫₀¹ (x − 1/2)² dx = 1/12 (case)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $[a\\,;b]$. Sa variance est :\n\n```choix\n- $V(X)=\\dfrac{(b-a)^2}{12}$\n- $V(X)=\\dfrac{b-a}{12}$\n- $V(X)=\\dfrac{(b-a)^2}{2}$\n- $V(X)=\\dfrac{a+b}{2}$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour la loi uniforme sur $[a\\,;b]$ : $E(X)=\\dfrac{a+b}{2}$ et $V(X)=\\dfrac{(b-a)^2}{12}$.",
+					"La variance est $\\textcolor{{{color:primary.0}}}{\\dfrac{(b-a)^2}{12}}$ : elle dépend de la longueur de l'intervalle, au carré. $\\dfrac{a+b}{2}$ est l'espérance."
+				]
+			},
+			"hint": "Une variance s'exprime dans l'unité au carré : la longueur $b-a$ doit y être élevée au carré."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$.\n\nCalcule la valeur exacte de sa variance.\n\n$V(X)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "l",
+					"expression": "2|3|4|6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l^2/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l/12}}",
+							"message": "Il manque le carré : $V\\left( X \\right) = \\dfrac{\\left( b - a \\right)^2}{12}$.",
+							"label": "Sans carré"
+						},
+						{
+							"answer": "{{eval:(2*a+l)/2}}",
+							"message": "Tu as calculé l'espérance $\\dfrac{a + b}{2}$ : on demande la variance, $\\dfrac{\\left( b - a \\right)^2}{12}$.",
+							"label": "Espérance"
+						},
+						{
+							"answer": "{{eval:(a+l)^2/12}}",
+							"message": "La formule utilise la longueur $b - a$ de l'intervalle, pas la borne $b$ seule.",
+							"label": "b²/12"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(X)=\\dfrac{(b-a)^2}{12}$ avec $b-a={{eval:a+l}}-{{a}}={{l}}$.",
+					"$V(X)=\\dfrac{ {{l}}^2}{12}=\\dfrac{ {{eval:l^2}} }{12}=\\textcolor{{{color:primary.0}}}{{{eval:l^2/12}}}$."
+				]
+			},
+			"hint": "Commence par calculer la longueur $b-a$ de l'intervalle."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $[0\\,;{{eval:6*k}}]$.\n\nCalcule la valeur exacte de son écart type $\\sigma(X)$.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==1|\\sqrt{3}|2\\sqrt{3}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*k^2}}",
+							"message": "Tu as donné la variance : l'écart type est sa racine carrée.",
+							"label": "Variance"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(X)=\\dfrac{ {{eval:6*k}}^2}{12}=\\dfrac{ {{eval:36*k^2}} }{12}={{eval:3*k^2}}$.",
+					"$\\sigma(X)=\\sqrt{ {{eval:3*k^2}} }=\\textcolor{{{color:primary.0}}}{{{if:k==1|\\sqrt{3}|2\\sqrt{3}}}}$."
+				]
+			},
+			"hint": "Calcule d'abord la variance $\\dfrac{(b-a)^2}{12}$, puis prends sa racine carrée."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $[0\\,;1]$ : sa densité vaut $1$ et $E(X)=\\dfrac{1}{2}$.\n\nCalcule $V(X)=\\displaystyle\\int_0^1 \\left(x-\\dfrac{1}{2}\\right)^2\\,\\mathrm{d}x$.\n\n$V(X)=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{12}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{24}",
+							"message": "Tu as oublié la borne $0$ : en $0$, la primitive $\\dfrac{\\left( x - \\frac{1}{2} \\right)^3}{3}$ vaut $-\\dfrac{1}{24}$, et on la retranche.",
+							"label": "Une seule borne"
+						},
+						{
+							"answer": "\\frac{1}{3}",
+							"message": "Tu as intégré $x^2$ : on intègre l'écart à l'espérance, $\\left( x - \\frac{1}{2} \\right)^2$.",
+							"label": "x²"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $\\left(x-\\dfrac{1}{2}\\right)^2$ est $\\dfrac{1}{3}\\left(x-\\dfrac{1}{2}\\right)^3$.",
+					"$V(X)=\\dfrac{1}{3}\\left(\\dfrac{1}{8}-\\left(-\\dfrac{1}{8}\\right)\\right)=\\dfrac{1}{3}\\times\\dfrac{1}{4}=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{12}}$ : c'est bien $\\dfrac{(1-0)^2}{12}$."
+				]
+			},
+			"hint": "Une primitive de $(x-c)^2$ est $\\dfrac{(x-c)^3}{3}$. N'oublie pas sa valeur en $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : (b − a)²/12",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : (b − a)/12",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "[2 ; 6] : 4/3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"l": "4"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"l": "4"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le carré : $V\\left( X \\right) = \\dfrac{\\left( b - a \\right)^2}{12}$."
+			}
+		},
+		{
+			"description": "Erreur : espérance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"l": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'espérance $\\dfrac{a + b}{2}$ : on demande la variance, $\\dfrac{\\left( b - a \\right)^2}{12}$."
+			}
+		},
+		{
+			"description": "Erreur : b²/12",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"l": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule utilise la longueur $b - a$ de l'intervalle, pas la borne $b$ seule."
+			}
+		},
+		{
+			"description": "[1 ; 7] : 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"l": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "[0 ; 6] : √3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "[0 ; 12] : 2√3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : variance",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "1/12",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{1}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/24",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{1}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la borne $0$ : en $0$, la primitive $\\dfrac{\\left( x - \\frac{1}{2} \\right)^3}{3}$ vaut $-\\dfrac{1}{24}$, et on la retranche."
+			}
+		},
+		{
+			"description": "Erreur : 1/3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré $x^2$ : on intègre l'écart à l'espérance, $\\left( x - \\frac{1}{2} \\right)^2$."
+			}
+		}
+	]
+}

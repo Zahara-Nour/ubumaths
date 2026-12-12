@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "La densité de la loi exponentielle",
+	"description": "Formule λe^{−λx} (choix), λ lu sur l'expression (case), f(0) = λ (case), λ lu sur la courbe (case), pourquoi c'est une densité : limite de ∫₀ˣ (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit la loi exponentielle de paramètre $\\lambda>0$. Sa densité est la fonction $f$ définie sur $[0\\,;+\\infty[$ par :\n\n```choix\n- $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$\n- $f(x)=\\mathrm{e}^{-\\lambda x}$\n- $f(x)=\\lambda\\mathrm{e}^{\\lambda x}$\n- $f(x)=1-\\mathrm{e}^{-\\lambda x}$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité de la loi exponentielle de paramètre $\\lambda$ est $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$ sur $[0\\,;+\\infty[$.",
+					"C'est $\\textcolor{{{color:primary.0}}}{\\lambda\\mathrm{e}^{-\\lambda x}}$ : sans le facteur $\\lambda$, l'aire ne vaudrait pas $1$ ; $1-\\mathrm{e}^{-\\lambda x}$ est la fonction de répartition."
+				]
+			},
+			"hint": "La densité doit décroître vers $0$, et son aire totale doit valoir $1$."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)={{eval:k/10;d}}\\mathrm{e}^{-{{eval:k/10;d}}x}$.\n\nQuelle loi exponentielle suit $X$ ? Donne son paramètre.\n\n$\\lambda=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|4|5|15|20|25|30"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:k/10;d}}",
+							"message": "Le paramètre $\\lambda$ est strictement positif : le signe moins fait partie de l'exposant $-\\lambda x$.",
+							"label": "Négatif"
+						},
+						{
+							"answer": "{{eval:10/k}}",
+							"message": "Tu as donné l'inverse de $\\lambda$, qui est l'espérance : $\\lambda$ est le facteur devant l'exponentielle.",
+							"label": "Inverse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité de la loi exponentielle de paramètre $\\lambda$ s'écrit $\\lambda\\mathrm{e}^{-\\lambda x}$.",
+					"On lit $\\lambda=\\textcolor{{{color:primary.0}}}{{{eval:k/10;d}}}$ (devant l'exponentielle, et dans l'exposant)."
+				]
+			},
+			"hint": "Compare avec $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$.",
+			"conditions": ["k != 10"]
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$, de densité $f$.\n\nCalcule $f(0)$.\n\n$f(0)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|4|5|15|20|25|30"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "On a bien $\\mathrm{e}^{0} = 1$, mais il reste le facteur $\\lambda$ : $f\\left( 0 \\right) = \\lambda \\times 1$.",
+							"label": "1"
+						},
+						{
+							"answer": "0",
+							"message": "On a $\\mathrm{e}^{0} = 1$, pas $0$ : la densité ne s'annule pas en $0$.",
+							"label": "0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=\\lambda\\mathrm{e}^{-\\lambda x}$, donc $f(0)=\\lambda\\mathrm{e}^{0}=\\lambda$.",
+					"$f(0)=\\textcolor{{{color:primary.0}}}{{{eval:k/10;d}}}$ : la courbe de la densité coupe l'axe des ordonnées à la hauteur $\\lambda$."
+				]
+			},
+			"hint": "Que vaut $\\mathrm{e}^{0}$ ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi exponentielle ; sa densité est représentée ci-dessous.\n\n```courbe\nx: -0.5 ; 6\ny: -0.2 ; {{eval:k/2+0.5;d}}\ngrille: 1 ; 0.5\nf(x) = {{eval:k/2;d}}*exp(-{{eval:k/2;d}}*x) sur [0 ; 6]   bleu   nom=C_f\ntaille: moyenne\ndescription: Densité décroissante de la loi exponentielle, qui part de la hauteur {{eval:k/2;d}} en 0.\n```\n\nLis le paramètre $\\lambda$ de cette loi sur le graphique.\n\n$\\lambda=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2/k}}",
+							"message": "Tu as donné l'inverse : la courbe coupe l'axe des ordonnées à la hauteur $f\\left( 0 \\right) = \\lambda$.",
+							"label": "Inverse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\lambda\\mathrm{e}^{0}=\\lambda$ : le paramètre se lit à l'ordonnée du point de départ de la courbe.",
+					"La courbe part de la hauteur ${{eval:k/2;d}}$ : $\\lambda=\\textcolor{{{color:primary.0}}}{{{eval:k/2;d}}}$."
+				]
+			},
+			"hint": "Que vaut $f(0)$ pour la densité $\\lambda\\mathrm{e}^{-\\lambda x}$ ? Lis-le sur l'axe des ordonnées.",
+			"conditions": ["k != 2"]
+		},
+		{
+			"statement": "Pourquoi la fonction $f:x\\mapsto\\lambda\\mathrm{e}^{-\\lambda x}$ (avec $\\lambda>0$) est-elle une densité de probabilité sur $[0\\,;+\\infty[$ ?\n\n```choix\n- Elle est continue et positive, et $\\displaystyle\\int_0^x \\lambda\\mathrm{e}^{-\\lambda t}\\,\\mathrm{d}t=1-\\mathrm{e}^{-\\lambda x}$ tend vers $1$ quand $x$ tend vers $+\\infty$.\n- Parce que $f(0)=\\lambda$.\n- Parce que $\\displaystyle\\int_0^x \\lambda\\mathrm{e}^{-\\lambda t}\\,\\mathrm{d}t=1$ pour tout $x>0$.\n- Parce que $f(x)$ tend vers $0$ quand $x$ tend vers $+\\infty$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est continue et positive. Sur $[0\\,;x]$, $\\displaystyle\\int_0^x \\lambda\\mathrm{e}^{-\\lambda t}\\,\\mathrm{d}t=\\left[-\\mathrm{e}^{-\\lambda t}\\right]_0^x=1-\\mathrm{e}^{-\\lambda x}$.",
+					"Quand $x\\to+\\infty$, $\\mathrm{e}^{-\\lambda x}\\to0$ : l'aire totale vaut $\\textcolor{{{color:primary.0}}}{1}$. Que $f$ tende vers $0$ ne suffit pas."
+				]
+			},
+			"hint": "Une densité a une aire totale égale à $1$. Sur $[0\\,;+\\infty[$, on calcule l'aire sur $[0\\,;x]$, puis on fait tendre $x$ vers $+\\infty$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : λe^{−λx}",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1 − e^{−λx}",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "λ = 0,3",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "λ = 2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : négatif",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le paramètre $\\lambda$ est strictement positif : le signe moins fait partie de l'exposant $-\\lambda x$."
+			}
+		},
+		{
+			"description": "Erreur : inverse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse de $\\lambda$, qui est l'espérance : $\\lambda$ est le facteur devant l'exponentielle."
+			}
+		},
+		{
+			"description": "f(0) = 0,5",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a bien $\\mathrm{e}^{0} = 1$, mais il reste le facteur $\\lambda$ : $f\\left( 0 \\right) = \\lambda \\times 1$."
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a $\\mathrm{e}^{0} = 1$, pas $0$ : la densité ne s'annule pas en $0$."
+			}
+		},
+		{
+			"description": "Courbe : 1,5",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : inverse",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'inverse : la courbe coupe l'axe des ordonnées à la hauteur $f\\left( 0 \\right) = \\lambda$."
+			}
+		},
+		{
+			"description": "Choix : limite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : f tend vers 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

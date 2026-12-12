@@ -1,0 +1,253 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-311"
+	},
+	"title": "La densité de la loi uniforme",
+	"description": "Densité 1 sur [0 ; 1] (case), 1/(b − a) sur [a ; b] (case), b lu sur la courbe puis densité (case), pourquoi 1/(b − a) : aire du rectangle (choix)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $[0\\,;1]$, de densité $f$ constante sur $[0\\,;1]$.\n\nQue vaut $f(x)$ pour $x$ dans $[0\\,;1]$ ?\n\n$f(x)=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"message": "Un demi est l'espérance de la loi uniforme sur $\\left[ 0 ; 1 \\right]$ : la densité, elle, est constante, de hauteur telle que l'aire du carré vaut $1$.",
+							"label": "1/2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire sous la densité vaut $1$ : c'est un rectangle de largeur $1$ et de hauteur $f(x)$.",
+					"$1\\times f(x)=1$, donc $f(x)=\\textcolor{{{color:primary.0}}}{1}$ sur $[0\\,;1]$."
+				]
+			},
+			"hint": "L'aire sous la densité est un rectangle de largeur $1$ : quelle hauteur lui donne une aire égale à $1$ ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $[{{a}}\\,;{{eval:a+l}}]$.\n\nQue vaut sa densité $f(x)$ pour $x$ dans $[{{a}}\\,;{{eval:a+l}}]$ ?\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "l",
+					"expression": "2|4|5|8|10"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{ {{l}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{l}}",
+							"message": "Tu as donné la longueur de l'intervalle : la hauteur du rectangle est son inverse, pour que l'aire vaille $1$.",
+							"label": "Longueur"
+						},
+						{
+							"answer": "\\frac{1}{ {{eval:a+l}} }",
+							"message": "La largeur du rectangle est la longueur de l'intervalle, $b - a$, pas $b$ seul.",
+							"label": "1/b"
+						},
+						{
+							"answer": "\\frac{1}{ {{eval:2*a+l}} }",
+							"message": "La largeur du rectangle est $b - a$, la différence des bornes, pas leur somme.",
+							"label": "1/(a + b)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité de la loi uniforme sur $[a\\,;b]$ est constante, égale à $\\dfrac{1}{b-a}$.",
+					"Ici $b-a={{eval:a+l}}-{{a}}={{l}}$, donc $f(x)=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{ {{l}} }}$."
+				]
+			},
+			"hint": "L'aire sous la densité est un rectangle de largeur $b-a$ et d'aire $1$ : quelle est sa hauteur ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $[0\\,;b]$ ; sa densité est représentée ci-dessous.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.1 ; {{eval:1/b+0.2;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 1/{{b}} sur [0 ; {{b}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Densité constante de la loi uniforme sur [0 ; {{b}}].\n```\n\nLis $b$ sur le graphique, puis donne la valeur de la densité $f(x)$ sur $[0\\,;b]$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|4|5|8|10"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Tu as donné la borne $b$ : la hauteur de la densité est son inverse, $\\dfrac{1}{b}$.",
+							"label": "b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité est tracée de $0$ à ${{b}}$ : $b={{b}}$.",
+					"La densité de la loi uniforme sur $[0\\,;{{b}}]$ vaut $f(x)=\\dfrac{1}{ {{b}}-0}=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{ {{b}} }}$ : le rectangle a pour aire ${{b}}\\times\\dfrac{1}{ {{b}} }=1$."
+				]
+			},
+			"hint": "Où s'arrête la courbe ? La hauteur doit donner au rectangle une aire égale à $1$."
+		},
+		{
+			"statement": "La densité de la loi uniforme sur $[a\\,;b]$ vaut $\\dfrac{1}{b-a}$. Pourquoi ?\n\n```choix\n- Parce que l'aire du rectangle de largeur $b-a$ sous la densité doit valoir $1$.\n- Parce qu'une densité est toujours plus petite que $1$.\n- Parce que l'espérance vaut $\\dfrac{a+b}{2}$.\n- Parce que la densité est nulle en $a$ et en $b$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité est constante, égale à $k$ : le domaine sous la courbe est un rectangle d'aire $(b-a)\\times k$.",
+					"Une densité a une aire totale égale à $1$ : $(b-a)\\,k=1$, donc $k=\\dfrac{1}{b-a}$. C'est $\\textcolor{{{color:primary.0}}}{\\text{l'aire du rectangle égale à }1}$."
+				]
+			},
+			"hint": "Quelle propriété toute densité doit-elle vérifier ? Calcule l'aire du rectangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un demi est l'espérance de la loi uniforme sur $\\left[ 0 ; 1 \\right]$ : la densité, elle, est constante, de hauteur telle que l'aire du carré vaut $1$."
+			}
+		},
+		{
+			"description": "[3 ; 7] : 1/4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "4"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "[3 ; 7] : 0,25",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "4"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : la hauteur du rectangle est son inverse, pour que l'aire vaille $1$."
+			}
+		},
+		{
+			"description": "Erreur : 1/7",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "4"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La largeur du rectangle est la longueur de l'intervalle, $b - a$, pas $b$ seul."
+			}
+		},
+		{
+			"description": "Erreur : 1/10",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "4"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La largeur du rectangle est $b - a$, la différence des bornes, pas leur somme."
+			}
+		},
+		{
+			"description": "b = 5 : 1/5",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 5",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la borne $b$ : la hauteur de la densité est son inverse, $\\dfrac{1}{b}$."
+			}
+		},
+		{
+			"description": "Choix : aire 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : plus petite que 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
