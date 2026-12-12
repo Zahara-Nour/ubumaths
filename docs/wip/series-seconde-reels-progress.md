@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR #3922 ouverte._
+_Mis à jour le 2026-12-13, après #3922._
 
-- **État** : phase 0 validée (« oui ») ; lot des 19 modèles écrit (`docs/wip/questions/series-seconde-reels.py` →
-  `scripts/questions/2-series-reels/`), 147 specs vertes, essayé en base locale ; PR #3922 (fichiers) ouverte,
-  `pr:merger` lancé · **Prochaine action** : après le merge, worktree de rangement sur `origin/main`, puis commande
-  `create-questions --publier` (chemin absolu) pour David · **En attente de David** : rien avant le merge ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
-  `ubumaths-wt-series-seconde-reels`, `data/series-seconde-reels`.
+- **État** : lot des 19 modèles mergé (#3922) · **Prochaine action** : après la création des brouillons en prod,
+  commiter les ids, générer la migration de rangement (`migration-rangement.ts`), `security-auditor`, PR ·
+  **En attente de David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-rangement/scripts/create-questions.ts
+--dir /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-rangement/scripts/questions/2-series-reels --publier`
+  · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-seconde-reels-rangement`, `data/series-seconde-reels-rangement`.
 
 ---
 
@@ -161,3 +161,4 @@ partie 3 → 13, 15, 16, 17, 18, 19.
 - 2026-12-13 : lot des 19 modèles écrit ; `question:specs` 19/19 importables (147 specs vertes) ; essai local (19
   créés, page à cocher : seule alerte « sans point · sans nœud », attendue avant le rangement ; rendu vérifié à 390 px) ;
   PR #3922.
+- 2026-12-13 : #3922 mergée ; worktree de rangement ouvert ; création des brouillons en prod demandée à David.
