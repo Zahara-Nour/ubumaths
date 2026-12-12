@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, 14 modèles en prod._
+_Mis à jour le 2026-12-12, après #3914._
 
-- **État** : 14 modèles `3` créés en prod et relus · **Prochaine action** : migration de répartition (skill
-  `chapitres-niveau` § 4) · **En attente de David** : validation 2 (répartition proposée) + question d'accès ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 14 modèles `3` en prod ; migration de répartition mergée (#3914), pas encore jouée en prod ·
+  **Prochaine action** : après le `db:migrate` de David, vérifier en prod 66 points reliés, 0 sans modèle ; puis
+  `/series-chapitre 3` (ch. 1) · **En attente de David** : `db:migrate` (3 autres migrations en attente :
+  Seconde, T_COMP, second degré 1re spé) · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -104,7 +105,13 @@ porté par `created_at` (2026-12-12 21:00:01 → 21:00:14 UTC), six sections cha
 Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
 n'est pas liée.
 
-## Répartition des points (proposée, validation 2 en attente)
+## Répartition des points (validée le 2026-12-12)
+
+Question d'accès tranchée par David : personne ne gagne ni ne perd de lecture. Migration
+`20261212202849_chapter_template_points_3e.sql` : simulée en prod (lecture seule, 66 points, 0 sans chapitre),
+jouée en local dans une transaction annulée (rien à relier), `security-auditor` sans finding bloquant (mise en
+garde du rollback rétablie). PR #3914 mergée ; un lot d'intégration rouge pour une panne réseau Docker de la CI,
+relancé vert. `db:migrate` : par David (autres migrations en attente).
 
 Rubriques entières → chapitre : Nombres rationnels → 1 · Multiples et diviseurs (aut.) → 1 · Puissances → 2 ·
 Calcul littéral (aut.) → 4 · Statistiques → 6 · Proportionnalité et ses automatismes → 7 · Translations et
@@ -132,3 +139,27 @@ Laissés dans leur rubrique malgré un lien : 3-037 (proportionnalité ↔ Thal�
 graphique linéaire, ch. 7) ; 3-057 (ax ⩾ b graphique, ch. 8) ; 3-053 (x² = a graphique, ch. 12).
 
 Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 5 + 4 + 4 = 66 points.
+
+## Chapitres de l'année
+
+| #   | Chapitre                        | Séries  | Chantier                        |
+| --- | ------------------------------- | ------- | ------------------------------- |
+| 1   | Fractions                       | à faire | `series-3e-fractions`           |
+| 2   | Puissances                      | à faire | `series-3e-puissances`          |
+| 3   | Théorème de Thalès              | à faire | `series-3e-thales`              |
+| 4   | Développer et factoriser        | à faire | `series-3e-calcul-litteral`     |
+| 5   | Notion de fonction              | à faire | `series-3e-fonctions`           |
+| 6   | Médiane et quartiles            | à faire | `series-3e-statistiques`        |
+| 7   | Fonctions linéaires             | à faire | `series-3e-fonctions-lineaires` |
+| 8   | Équations et inéquations        | à faire | `series-3e-equations`           |
+| 9   | Translations et vecteurs        | à faire | `series-3e-vecteurs`            |
+| 10  | Fonctions affines               | à faire | `series-3e-fonctions-affines`   |
+| 11  | Trigonométrie                   | à faire | `series-3e-trigonometrie`       |
+| 12  | Racine carrée et fonction carré | à faire | `series-3e-racine-carree`       |
+| 13  | Probabilités                    | à faire | `series-3e-probabilites`        |
+| 14  | Sphère et sections              | à faire | `series-3e-espace`              |
+
+## Préparations à revoir
+
+| Chapitre | Préparation | Ce qui est à revoir |
+| -------- | ----------- | ------------------- |
