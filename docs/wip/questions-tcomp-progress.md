@@ -6,16 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après la publication du lot 6._
+_Mis à jour le 2026-12-12, phase 0 du lot 7 validée, fichiers écrits._
 
-- **État** : lots 0a-6 publiés (161 / 179 points). Lot 6 (§ 14) relu par David et publié le 2026-12-12.
-- **Prochaine action** : phase 0 du lot suivant (démonstrations : 304, 369, 305, 306, 307, 329), après recomptage en
-  prod des points sans modèle publié.
-- **En attente de David** : rien.
-- **Pièges en cours** : décimal d'une variable affiché `0.2` dans un message → pas de valeur décimale dans les
-  messages ; bonne réponse d'un choix reconnaissable à sa forme → choix parallèles ; reste ensuite : démonstrations,
-  densité, statistique (§ 14).
-- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
+- **État** : lots 0a-6 publiés (161 / 179 points). Lot 7 « démonstrations » (§ 15, 6 modèles, 304, 369, 305,
+  306, 307, 329) : fichiers écrits et vérifiés, PR des fichiers ouverte.
+- **Prochaine action** : merger la PR des fichiers (après le `deploy:prod` en cours), puis David crée les
+  brouillons en prod (`create-questions --dir <chemin absolu du worktree>/scripts/questions/tcomp-7-demonstrations
+--publier`), migration de rangement, relecture, publication. Inscrire au registre l'écart `q^{k−1} − q^k` (§ 15).
+- **En attente de David** : rien pour l'instant.
+- **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
+  `form` stricte par défaut (forme développée = `bad_form`) ; reste ensuite : densité, statistique.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot-7` · `feat/questions-tcomp-lot-7-demonstrations`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -654,3 +655,17 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 - L32 DM4 (306) : calcul direct pour n = 2 et n = 3 (P2), coefficients lus dans le triangle de Pascal ; pour n = 3, la
   factorisation par 3p est donnée et l'élève reconnaît (1 − p + p)² = 1. [oui]
 - L33 DM2 (369) : variance par sa définition V = Σ pᵢ(xᵢ − E)² (1re spé), pas par E(X²) − E(X)². [oui]
+
+**Décisions (David, 2026-12-12)** : « je valide », les six recommandations L28-L33.
+
+Écrit : `docs/wip/questions/lot-tcomp-7-demonstrations.py` → `scripts/questions/tcomp-7-demonstrations/` (6 fichiers,
+champ `rangement`, niveaux 3-4-3-4-5-5). Simulation `create-questions` toute verte (74 specs) ; 282 formules distinctes
+des aperçus passées à `validateLatex` + accolades : 0 problème. Pièges vus : messages réécrits encore
+(`X=1` → `X = 1`, `(1-p)` → `\left( 1 - p \right)`) ; `(n² + n)/2` jugé `bad_form` (contrainte `form`, stricte par
+défaut) face à n(n + 1)/2 → consigne « sous la forme d'un produit divisé par 2 » et spec `bad_form` ; **`q^{k−1} − q^k`
+jugé faux** (pas `bad_form`) face à `q^{k−1}(1 − q)`, alors que `(1 − q)q^{k−1}` est juste : égalité non vue avec un
+exposant variable ; la consigne demande la forme factorisée, écart à inscrire au registre (V, mathAST) après le
+`deploy:prod` en cours. Essai en base locale (copie hors du dossier du lot) : 6 brouillons, plus 7 copies à une
+variation ; aperçu admin vu à l'écran (`pnpm voir --chrome --ordi`) : choix de DM1, σ exacte de DM2, n = 3 de DM4,
+probabilité conditionnelle et réciproque de DM5, Σ et ȳ − a x̄ de DM6, trinôme en a sur trois points, étapes à
+ranger ; 0 erreur de console (une capture prise trop tôt montrait des formules vides, refaite).

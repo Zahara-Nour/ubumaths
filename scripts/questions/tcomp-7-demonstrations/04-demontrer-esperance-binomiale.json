@@ -1,0 +1,240 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TCOMP-306"
+	},
+	"title": "Démontrer l'espérance de la loi binomiale (n ⩽ 3)",
+	"description": "Démonstration par le calcul direct : loi pour n = 2 (choix), E = 2p (case), n = 3 avec (a + b)² = 1 (case), conclusion E = np pour n ⩽ 3 (choix) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 4,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;p)$, avec $n\\leqslant3$. On démontre par le calcul que $E(X)=np$.\n\nPour $n=2$, les coefficients binomiaux lus dans le triangle de Pascal sont $1$, $2$, $1$. Quelle est la loi de $X$ ?\n\n```choix\n- $P(X=0)=(1-p)^2$, $P(X=1)=2p(1-p)$, $P(X=2)=p^2$\n- $P(X=0)=(1-p)^2$, $P(X=1)=p(1-p)$, $P(X=2)=p^2$\n- $P(X=0)=p^2$, $P(X=1)=2p(1-p)$, $P(X=2)=(1-p)^2$\n- $P(X=0)=1-p$, $P(X=1)=2p$, $P(X=2)=p^2$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X=k$ : $k$ succès et $2-k$ échecs, et le coefficient compte les chemins de l'arbre qui y mènent.",
+					"Un seul chemin pour $0$ ou $2$ succès, deux pour $1$ succès : $\\textcolor{{{color:primary.0}}}{P(X=1)=2p(1-p)}$."
+				]
+			},
+			"hint": "Combien de chemins de l'arbre à deux épreuves mènent à exactement un succès ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;p)$, avec $n\\leqslant3$. On démontre par le calcul que $E(X)=np$.\n\nPour $n=2$ : $P(X=0)=(1-p)^2$, $P(X=1)=2p(1-p)$, $P(X=2)=p^2$. Calcule et simplifie.\n\n$E(X)=0\\times(1-p)^2+1\\times2p(1-p)+2\\times p^2=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2p",
+					"expectedErrors": [
+						{
+							"answer": "2p(1-p)",
+							"message": "Tu as oublié le terme $2\\times p^2$ : la somme a trois termes, dont le premier est nul.",
+							"label": "Dernier terme oublié"
+						},
+						{
+							"answer": "2p^2",
+							"message": "Développe $2p(1-p)=2p-2p^2$, puis ajoute $2p^2$ : les termes en $p^2$ s'annulent.",
+							"label": "2p²"
+						},
+						{
+							"answer": "p",
+							"message": "Pour $n=2$, on trouve $2p$, soit $np$ : vérifie le développement de $2p(1-p)$.",
+							"label": "p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=0+2p(1-p)+2p^2=2p-2p^2+2p^2$.",
+					"Les termes en $p^2$ s'annulent : $E(X)=\\textcolor{{{color:primary.0}}}{2p}$, c'est bien $np$ pour $n=2$."
+				]
+			},
+			"hint": "Développe $2p(1-p)$ et regroupe les termes en $p^2$."
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;p)$, avec $n\\leqslant3$. On démontre par le calcul que $E(X)=np$.\n\nPour $n=3$ (coefficients $1$, $3$, $3$, $1$), on a :\n\n$E(X)=1\\times3p(1-p)^2+2\\times3p^2(1-p)+3\\times p^3=3p\\left[(1-p)^2+2p(1-p)+p^2\\right]$.\n\nLa parenthèse est de la forme $a^2+2ab+b^2$ avec $a+b=1$. Complète.\n\n$E(X)=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3p",
+					"expectedErrors": [
+						{
+							"answer": "3p^3",
+							"message": "La parenthèse vaut $\\left((1-p)+p\\right)^2=1$ : il reste $3p$, pas une puissance de $p$.",
+							"label": "3p³"
+						},
+						{
+							"answer": "p",
+							"message": "Tu as oublié le facteur $3$ mis en évidence : $E(X)=3p\\times1$.",
+							"label": "p"
+						},
+						{
+							"answer": "3",
+							"message": "La parenthèse vaut $1$, mais le facteur devant est $3p$, pas $3$.",
+							"label": "3"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $a=1-p$ et $b=p$ : $(1-p)^2+2p(1-p)+p^2=\\left((1-p)+p\\right)^2=1^2=1$.",
+					"Donc $E(X)=3p\\times1=\\textcolor{{{color:primary.0}}}{3p}$, c'est bien $np$ pour $n=3$."
+				]
+			},
+			"hint": "Que vaut $a^2+2ab+b^2$ quand $a+b=1$ ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;p)$, avec $n\\leqslant3$. On démontre par le calcul que $E(X)=np$.\n\nLe calcul donne $E(X)=p$ pour $n=1$ (loi de Bernoulli), $E(X)=2p$ pour $n=2$ et $E(X)=3p$ pour $n=3$. Que peut-on conclure ?\n\n```choix\n- $E(X)=np$ pour $n\\leqslant3$ : la formule est démontrée pour ces valeurs de $n$.\n- $E(X)=p^n$ pour $n\\leqslant3$ : la formule est démontrée pour ces valeurs de $n$.\n- $E(X)=n+p$ pour $n\\leqslant3$ : la formule est démontrée pour ces valeurs de $n$.\n- $E(X)=np$ pour tout entier $n$ : trois cas suffisent à le démontrer.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$p=1\\times p$, $2p=2\\times p$, $3p=3\\times p$ : chaque fois $E(X)=n\\times p$.",
+					"$\\textcolor{{{color:primary.0}}}{E(X)=np}$ est démontrée pour $n\\leqslant3$ ; pour $n$ quelconque, la formule est admise."
+				]
+			},
+			"hint": "Écris $p$, $2p$ et $3p$ en fonction de $n$ et $p$. Trois cas suffisent-ils pour tous les $n$ ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;p)$, avec $n\\leqslant3$. On démontre par le calcul que $E(X)=np$.\n\nPour $n=3$, remets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- Le triangle de Pascal donne les coefficients $1$, $3$, $3$, $1$ pour $n=3$.\n- Donc $P(X=1)=3p(1-p)^2$, $P(X=2)=3p^2(1-p)$ et $P(X=3)=p^3$.\n- On calcule $E(X)=3p(1-p)^2+6p^2(1-p)+3p^3=3p\\left[(1-p)^2+2p(1-p)+p^2\\right]$.\n- La parenthèse vaut $\\left((1-p)+p\\right)^2=1$, donc $E(X)=3p$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On lit les coefficients, on écrit la loi, puis on calcule l'espérance.",
+					"Conclusion : $\\textcolor{{{color:primary.0}}}{E(X)=3p=np}$ pour $n=3$."
+				]
+			},
+			"hint": "Avant d'écrire la loi de $X$, il faut les coefficients binomiaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : loi juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : coefficient oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2p"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2p(1 − p)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2p(1-p)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme $2\\times p^2$ : la somme a trois termes, dont le premier est nul."
+			}
+		},
+		{
+			"description": "Erreur : p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["p"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3p",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3p"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 3p³",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3p^3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : np pour n ⩽ 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : pour tout n",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
