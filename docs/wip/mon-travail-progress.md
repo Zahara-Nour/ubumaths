@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3886._
+_Mis à jour le 2026-12-12, PR 3 ouverte (raccourci « Ajouter au cahier de texte »)._
 
-- **État** : PR 2 « fiche citée » mergée (#3886) ; migration `20261212071817` jouée en prod le 2026-12-12 (vérifiée : RLS, 1 policy, trigger, fonction DEFINER exécutable par `authenticated` seul). Code en prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 2 — fait ».
-- **Prochaine action** : PR 3 — raccourci « Ajouter au cahier de texte » et « Donner » aux élèves choisis seulement (phase 0 à écrire et faire valider) ; puis les autres types de contenu un par un.
-- **En attente de David** : validation de la phase 0 de la PR 3 (comportements 1–14, Q16–Q18), § « PR 3 — phase 0 ».
-- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; fiches citées lues dans le TEXTE de la ligne ; repli = plus récente distribution déjà ouverte de la classe, sans tenir compte des groupes ; copie vide → ligne jamais faite, sans case ; une table neuve se classe dans `scripts/db-seed-riche/regles.ts` ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
-- **Worktree / branche** : aucun (PR 3 : `ubumaths-wt-mon-travail-<sujet>` à créer).
+- **État** : PR 3 sur `feat/mon-travail-raccourci` : bouton « Ajouter au cahier de texte » de la page d'une fiche, modes de distribution renommés (« Ouvrir à un Bataillon » / « Donner à des élèves choisis »). Pas de migration. Revue + audit faits, aucun bloquant. Détail : § « PR 3 — fait ».
+- **Prochaine action** : merger la PR 3 si CI verte ; puis les autres types de contenu un par un (phase 0 chacun : Blocs d'abord, « publier = ouvrir » à confirmer par type).
+- **En attente de David** : rien.
+- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; le raccourci relit puis réécrit la liste entière (fenêtre d'écrasement si la séance est enregistrée au même instant, accepté, mono-prof) ; une distribution activée ne s'efface plus par l'API (elle vient en dernier) ; L188 : un sujet désigné par un encadré Évaluation reste ouvrable à une autre classe ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
+- **Worktree / branche** : `ubumaths-wt-mon-travail-raccourci` · `feat/mon-travail-raccourci`.
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
 ## 1. Origine
@@ -200,3 +200,26 @@ Erreurs :
 **Questions** : Q16 la PR 3 ne couvre que les fiches (reco : oui ; les autres types avec leur propre « fait ») ; Q17 le point 8, renommer les deux modes sans rien retirer (reco : oui ; la distribution à une classe reste l'outil des versions, déclinaisons et groupes) ; Q18 le point 13, « rien n'est écrit » même la distribution (reco : oui, tout ou rien).
 
 **Question d'accès** : aucun accès nouveau. Le prof écrit dans le cahier de SA classe et ouvre une fiche à SA classe, deux pouvoirs qu'il a déjà ; l'élève voit la ligne comme toute ligne du cahier (PR 1 et 2).
+
+**Validé par David (2026-12-12)** : comportements 1–14 ; Q16 → fiches seulement ; Q17 → les deux modes renommés, rien retiré ; Q18 → tout ou rien, distribution comprise.
+
+### PR 3 — plan technique (2026-12-12, choix de Claude dans le cadre validé)
+
+- Pas de migration : le prof écrit par `set_journal_entry_homework` (liste entière, id gardés) et distribue par `distributeWorksheetToClass`, deux chemins existants.
+- `src/lib/server/journal-add-worksheet.ts` : `readAddWorksheetForm` (séance par défaut, échéances proposées, distributions de la classe, lignes non échues qui citent déjà la fiche) et `addWorksheetToJournal` (écriture).
+- Séance par défaut : fonction pure `lastSessionOnOrBefore` (`utils/class-sessions.ts`) : aujourd'hui si jour de cours hors vacances, sinon le dernier jour de cours des 30 jours passés ; sans emploi du temps, aujourd'hui.
+- Texte : `<p>[[worksheet:<id>|<titre>]]</p>` + `<p>texte en plus</p>` échappé (titre débarrassé de `[`, `]`, `|`).
+- Échéance jugée par `resolveHomeworkItems` sur la seule ligne neuve (les anciennes ne sont pas rejugées : un emploi du temps changé ne doit pas bloquer l'ajout) ; vide sans emploi du temps → refus (point 11).
+- Ordre, pour le tout ou rien (une distribution activée ne se supprime plus par l'API) : séance (créée si absente) → liste réécrite, ligne neuve à la fin → distribution si « L'ouvrir à la classe » → réécriture pour retenir la distribution neuve. Échec de la liste : séance créée effacée. Échec de la distribution : liste d'avant remise, séance créée effacée. Échec de la dernière réécriture : rien d'annulé (le repli de lecture prend la distribution neuve), journalisé.
+- API `api/teacher/journal/add-worksheet` : GET (formulaire) et POST (écriture), Zod, prof/admin, classe active relue sous RLS ; fiche brouillon, `assessment` ou `exam` → refus.
+- UI : bouton « Ajouter au cahier de texte » dans l'en-tête de la page de la fiche (prête, ni `assessment` ni `exam`), dialogue `AddWorksheetToJournalDialog` ; modes du formulaire de distribution renommés.
+- Tests : intégration (`tests/integration/mon-travail-raccourci.test.ts`, client prof connecté) pour nominal, tout ou rien, refus ; unitaires pour les fonctions pures.
+
+### PR 3 — fait (2026-12-12)
+
+- `src/lib/server/journal-add-worksheet.ts` (`readAddWorksheetForm`, `addWorksheetToJournal`), API `api/teacher/journal/add-worksheet` (GET/POST), dialogue `AddWorksheetToJournalDialog` (porte son bouton, pas de `$effect`), texte `src/lib/journal/worksheet-line.ts` (ubumark, pas HTML : `<p>` compterait comme du texte pour `isCitationOnly`), `lastSessionOnOrBefore`. Seule une fiche **publiée** a le bouton (ni `assessment` ni `exam`).
+- Correctif partagé (revue) : `distributeWorksheetToClass` supprime son brouillon si l'activation échoue (avant : brouillon laissé, rattaché à la classe). Double échec (distribution puis remise de la liste) : message qui dit que la ligne est écrite.
+- Accepté, non traité : écrasement concurrent de la liste (lecture puis réécriture) ; ligne visible un instant sur une séance publiée avant l'échec de la distribution.
+- Audit : A1 → **L188** au registre (sujet d'un encadré Évaluation ouvrable à une autre classe, chemin déjà ouvert par `open-worksheet`, migration nécessaire, 0 cas en prod).
+- Preuves : 16 tests d'intégration (`tests/integration/mon-travail-raccourci.test.ts`) ; tout ou rien rouge sans le retour arrière (2) et sans le correctif du brouillon (1). Rendu vu à l'écran (Chromium, base locale) : dialogue, séance proposée (jeudi pour un samedi), ajout en fin de séance, « Ouverte à la classe », modes renommés.
+- Docs : `cours-et-chapitres.md`, `fiches-et-pdf.md`.

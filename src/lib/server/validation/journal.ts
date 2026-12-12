@@ -10,6 +10,7 @@
 
 import { z } from 'zod';
 import { uuidSchema, paginationSchema } from './common';
+import { MAX_EXTRA_TEXT } from '#lib/journal/worksheet-line.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -391,4 +392,29 @@ export const citedWorksheetsSchema = z.object({
 export const openWorksheetSchema = z.object({
 	classId: uuidSchema,
 	worksheetId: uuidSchema
+});
+
+/**
+ * « Ajouter au cahier de texte » depuis la page d'une fiche (ADR 0053, Q5) : ce que le
+ * dialogue demande pour une classe (`entryDate` absent : la séance par défaut).
+ */
+export const addWorksheetFormSchema = z.object({
+	classId: uuidSchema,
+	worksheetId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » : la ligne à écrire. */
+export const addWorksheetSchema = z.object({
+	classId: uuidSchema,
+	worksheetId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	assignmentId: uuidSchema.nullable().default(null),
+	openToClass: z.boolean().default(false)
 });

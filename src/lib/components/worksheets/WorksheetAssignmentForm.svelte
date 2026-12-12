@@ -6,7 +6,8 @@
 	Une distribution vise UNE classe ou des élèves choisis, jamais les deux (ADR 0054).
 
 	Features:
-	- Deux modes : « À une classe » / « À des élèves choisis »
+	- Deux modes : « Ouvrir à une classe » (rien dans « Mon travail », ADR 0053) /
+	  « Donner à des élèves choisis » (ouvre et met dans « Mon travail »)
 	- Création : plusieurs classes cochées = une distribution par classe ; modification : une classe
 	- Une classe : « Différencier par groupes » (ADR 0054, points 6 à 8), groupes recopiés de la
 	  classe puis ajustés pour cette distribution ; aucun groupe par défaut
@@ -515,7 +516,7 @@
 						onclick={() => (target = 'class')}
 						disabled={isSubmitting}
 					>
-						À un {lore.entities.class}
+						Ouvrir à un {lore.entities.class}
 					</Button>
 					<Button
 						type="button"
@@ -525,9 +526,15 @@
 						onclick={() => (target = 'students')}
 						disabled={isSubmitting}
 					>
-						À des élèves choisis
+						Donner à des élèves choisis
 					</Button>
 				</div>
+				<!-- Ouvrir ≠ mettre dans « Mon travail » (ADR 0053) -->
+				<p class="text-xs text-muted-foreground">
+					{target === 'class'
+						? 'La fiche s’ouvre aux élèves sans arriver dans « Mon travail ». Pour en faire un travail à faire, utilisez « Ajouter au cahier de texte ».'
+						: 'La fiche s’ouvre à ces élèves et arrive dans leur « Mon travail ».'}
+				</p>
 			</div>
 
 			{#if target === 'class'}

@@ -216,7 +216,10 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 (`journalContentPreview`) ; fiches citées d'une ligne : `src/lib/journal/homework-citations.ts`
 (`citedWorksheets`, `isCitationOnly`). API de l'éditeur : `api/teacher/journal/cited-worksheets`
 (distributions des fiches citées) et `api/teacher/journal/open-worksheet` (« L'ouvrir à la classe »,
-`distributeWorksheetToClass` de `chapters-publication.ts`).
+`distributeWorksheetToClass` de `chapters-publication.ts`). Raccourci depuis la page d'une fiche :
+`api/teacher/journal/add-worksheet` (GET : formulaire ; POST : écriture),
+`src/lib/server/journal-add-worksheet.ts`, dialogue `AddWorksheetToJournalDialog`, texte de la ligne
+`src/lib/journal/worksheet-line.ts`.
 
 _Vérifié le 2026-12-12._
 
@@ -573,6 +576,20 @@ citer** des fiches (`isCitationOnly`) est « faite » quand tous les exercices d
 (version et déclinaison de son groupe, restreints aux exercices désignés) sont positionnés : pas de
 case, et le prof voit ce compte à la place des coches. Une ligne mixte garde la case, avec
 l'avancement « 4 / 7 exercices ».
+
+**« Ajouter au cahier de texte »** (ADR 0053 Q5 et Q5 bis, mon-travail PR 3). Bouton de la page
+d'une fiche publiée (ni `assessment` ni `exam`) : le prof choisit la classe ; le serveur propose la
+**séance** (ce jour s'il y a cours, sinon le dernier cours passé des 30 jours, `lastSessionOnOrBefore` ;
+sans emploi du temps, ce jour ; modifiable), l'**échéance** (prochain cours, jours de cours
+seulement ; obligatoire sans emploi du temps), les distributions de la fiche à la classe (une →
+d'office, plusieurs → menu) et les lignes non échues qui la citent déjà (avertissement, l'ajout
+reste possible). La ligne = `[[worksheet:<id>|<titre>]]` (« fait » automatique), plus le texte du
+prof à la ligne (ligne mixte). Elle s'ajoute **à la fin** des travaux de la séance (créée non
+publiée et vide si absente) par `set_journal_entry_homework` : les autres lignes gardent leur id et
+leurs coches, leur échéance n'est pas rejugée. « L'ouvrir à la classe » (fiche pas encore
+distribuée) vient **en dernier**, une distribution activée ne s'effaçant plus : en cas d'échec, la
+liste d'avant est remise et la séance créée effacée (tout ou rien). Tests :
+`tests/integration/mon-travail-raccourci.test.ts`.
 
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
 scolaire de l'école (`getClassSessionCalendar`).
