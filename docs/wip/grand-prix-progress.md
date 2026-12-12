@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-12, PR B (bouton « Signaler ») en cours._
 
-- **État** : #3881 et #3883 mergées, **ni l'une ni l'autre en prod**. PR B en cours : migration `grand_prix_signalements`, question d'accès tranchée (§ « B : accès et détails »).
-- **Prochaine action** : finir la PR B (serveur, route, écrans élève et prof, tests, revue code + sécurité), puis `db:migrate` au merge.
-- **En attente de David** : mise en prod de #3881 et #3883.
+- **État** : #3881 et #3883 mergées, **ni l'une ni l'autre en prod**. PR B (bouton « Signaler ») codée sur la branche, tests verts (intégration, unitaires, `test:verifs` ordi-chrome), revues code + sécurité faites (aucun bloquant) ; **PR pas encore ouverte**.
+- **Prochaine action** : appliquer la réponse de David sur le saut illimité (ci-dessous), puis ouvrir la PR, merger, `db:migrate`.
+- **En attente de David** : mise en prod de #3881 et #3883 ; **saut illimité** (audit de sécurité C1) : un élève peut sauter, sans trébucher, toute question qu'il ne sait pas faire, et de nouveau au tour suivant sans que le compteur bouge. Proposé : sauter seulement au premier signalement de cette question par cet élève.
 - **Pièges en cours** : réaffecter `rider` en entier dans la page élève vide la carte (le `$derived` `displayed` recalcule) : mise à jour champ par champ. Limite de #3881 : un rafraîchissement du jeton au-delà de 15 s perd son cookie (auth.md).
 - **Worktree / branche** : `ubumaths-wt-grand-prix-signaler` · `feat/grand-prix-signaler`.
 

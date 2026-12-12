@@ -210,6 +210,9 @@
 				lastCorrect = false;
 				// Question neuve : la carte est remontée (clé de rang)
 				rider.question = result.next;
+			} else if (position === rider.question?.position) {
+				// Question déjà répondue ou sautée ailleurs (autre onglet) : l'état du serveur fait foi
+				await refresh();
 			} else {
 				missedFlagged = true;
 			}

@@ -382,6 +382,34 @@ describe('Grand Prix : signaler une question', { timeout: 120_000 }, () => {
 		expect(reste.data).toHaveLength(1);
 	});
 
+	it('rapport déjà pris en charge : un nouveau signalement ne le réécrit pas', async () => {
+		const id = await coursePartie(2);
+		await signaler(id, eleves[0], 0);
+		const rapport = await rapportDe(id, 0);
+		await service.from('bug_reports').update({ status: 'resolved' }).eq('id', rapport!.id);
+		expect((await signaler(id, eleves[1], 0)).question_flags).toBe(2);
+		const apres = await rapportDe(id, 0);
+		expect(apres?.title).toBe(`${RAPPORT.p_title} (1 élève)`);
+		expect(apres?.status).toBe('resolved');
+	});
+
+	it('tour bouclé : la même question tirée, signalée de nouveau, sautée sans nouveau signalement', async () => {
+		const id = await coursePartie(2);
+		await signaler(id, eleves[0], 0);
+		await repondre(id, eleves[0], 1, true);
+		await repondre(id, eleves[0], 2, true);
+		// Rang 3 = question 0 au tour suivant
+		const r = await signaler(id, eleves[0], 3);
+		expect(r).toMatchObject({
+			outcome: 'flagged',
+			new: false,
+			skipped: true,
+			next_position: 4,
+			question_flags: 1,
+			race_flags: 1
+		});
+	});
+
 	it('rapport supprimé par l’admin : le signalement suivant en écrit un neuf', async () => {
 		const id = await coursePartie(2);
 		await signaler(id, eleves[0], 0);

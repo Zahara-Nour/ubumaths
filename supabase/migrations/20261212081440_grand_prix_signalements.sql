@@ -18,8 +18,9 @@
 --      porte la graine et la réponse attendue d'une question qui revient au tour
 --      suivant. Le rapport ne nomme aucun élève : il dit combien l'ont signalée.
 --      Lecteurs : le prof de la course et l'admin (comme tout rapport).
---   3. Le compteur du prof passe par le canal privé de la course : un nombre,
---      sans rang ni nom.
+--   3. Le compteur du prof passe par le canal privé de la course, que les
+--      cavaliers écoutent aussi (leur page l'ignore) : un nombre, sans rang ni
+--      nom. Accepté tel quel par David.
 --   Les élèves, les autres profs, anon : rien de plus.
 --
 -- Le rapport survit à l'effacement de la course : aucun lien de clé vers elle,
@@ -186,11 +187,12 @@ begin
 			update public.grand_prix_questions set bug_report_id = v_report
 			where race_id = p_race_id and position = v_question;
 		else
+			-- Rapport déjà pris en charge (titre corrigé, résolu…) : laissé tel quel
 			update public.bug_reports
 			set title = v_title,
 				session_context = coalesce(session_context, '{}'::jsonb)
 					|| jsonb_build_object('flagCount', v_question_flags)
-			where id = v_report;
+			where id = v_report and status = 'pending';
 		end if;
 	end if;
 
