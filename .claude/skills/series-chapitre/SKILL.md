@@ -62,7 +62,7 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 
 1. **Journal d'année** (`docs/wip/<niveau>-progress.md`, ex. `terminale-spe-progress.md`) : s'il existe, il
    fixe l'ordre des chapitres (section « Chapitres de l'année ») et la **répartition des points du programme**
-   entre eux. Sans chapitre donné, prendre le premier non coché ; ne jamais redécider la répartition (une
+   entre eux (reportée dans l'appli : les points reliés au modèle font foi, cf. § 1). Sans chapitre donné, prendre le premier non coché ; ne jamais redécider la répartition (une
    remarque sur elle se propose à David et se note dans ce journal).
    Sans niveau, ou sans chapitre et sans journal d'année : demander. Retrouver le **modèle de chapitre** en prod (MCP en lecture
    seule) : titre, id, chapitres de classe liés (`chapter_template_instantiations`, `is_detached = false`).
@@ -76,7 +76,11 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 
 ## 1. Découpage (validation 1)
 
-- Les points du chapitre : ceux que la répartition du journal d'année lui donne, sinon ceux de sa rubrique du BO.
+- Les points du chapitre : ceux **reliés au modèle de chapitre** dans l'appli (`chapter_template_points`,
+  ADR 0055 ; bloc « Points du programme » de la page du modèle), lus en prod (MCP en lecture seule) :
+  `select p.code, p.name from chapter_template_points ctp join curriculum_points p on p.id = ctp.point_id
+  where ctp.template_id = '<id>' order by p.display_order, p.code`. Modèle sans point relié : la
+  répartition du journal d'année, sinon sa rubrique du BO, et proposer à David de les relier.
 - Lire les points du chapitre dans le BO (`src/lib/server/programmes/transcriptions/`, points de l'arbre en
   prod) et le plan du modèle de chapitre.
 - Proposer, sous forme de liste : **parties** → **groupes** (un groupe = ce qu'un élève révise d'un coup)

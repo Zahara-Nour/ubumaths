@@ -1556,6 +1556,40 @@ export type Database = {
 					}
 				];
 			};
+			chapter_template_points: {
+				Row: {
+					created_at: string;
+					point_id: string;
+					template_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					point_id: string;
+					template_id: string;
+				};
+				Update: {
+					created_at?: string;
+					point_id?: string;
+					template_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'chapter_template_points_point_id_fkey';
+						columns: ['point_id'];
+						isOneToOne: false;
+						referencedRelation: 'curriculum_points';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'chapter_template_points_template_id_fkey';
+						columns: ['template_id'];
+						isOneToOne: false;
+						referencedRelation: 'chapter_templates';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			chapter_templates: {
 				Row: {
 					color: string | null;

@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-250 tables · 24 vues · 392 fonctions. Colonne suivie de `?` : peut être nulle.
+251 tables · 24 vues · 392 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (29)
 
@@ -342,7 +342,7 @@ Liens : `created_by` → `profiles` · `notion_node_id` → `classification_node
 
 Liens : `exercise_id` → `exercises` · `student_id` → `profiles`
 
-## Chapitres et cahier de texte (18)
+## Chapitres et cahier de texte (19)
 
 ### `chapter_checklist_items`
 
@@ -385,6 +385,12 @@ Liens : `chapter_id` → `class_chapters` · `section_id, chapter_id` → `chapt
 `chapter_id` · `id` · `instantiated_at` · `is_detached` · `template_id?`
 
 Liens : `chapter_id` → `class_chapters` · `template_id` → `chapter_templates`
+
+### `chapter_template_points`
+
+`created_at` · `point_id` · `template_id`
+
+Liens : `point_id` → `curriculum_points` · `template_id` → `chapter_templates`
 
 ### `chapter_templates`
 
