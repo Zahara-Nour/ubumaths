@@ -72,7 +72,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ |
 | 1   | Récurrence et limites de suites  | ✅ 21 séries (`scripts/series/chapitres/T_SPE-suites.json`)                                                      | —                              |
 | 2   | Dénombrement                     | ✅ 21 séries (`scripts/series/chapitres/T_SPE-denombrement.json`)                                                | —                              |
-| 3   | Limites de fonctions             | à faire                                                                                                          | `series-tspe-limites`          |
+| 3   | Limites de fonctions             | en cours                                                                                                         | `series-tspe-limites`          |
 | 4   | Vecteurs de l'espace             | à faire                                                                                                          | `series-tspe-vecteurs`         |
 | 5   | Convexité                        | à faire                                                                                                          | `series-tspe-convexite`        |
 | 6   | Continuité                       | ✅ 13 séries (`scripts/series/chapitres/T_SPE-continuite.json`, titre du modèle à mettre à jour dans ce fichier) | —                              |
