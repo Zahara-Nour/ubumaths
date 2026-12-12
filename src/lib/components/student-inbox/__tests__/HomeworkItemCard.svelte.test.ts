@@ -137,3 +137,69 @@ describe('HomeworkItemCard', () => {
 		await expect.element(caseFait).toBeChecked();
 	});
 });
+
+describe('HomeworkItemCard — fiche citée (ADR 0053, PR 2)', () => {
+	const FICHE = '11111111-1111-4111-8111-111111111111';
+	const cite = `[[worksheet:${FICHE}|Dérivées 2]]`;
+
+	it('ligne qui ne fait que citer : pas de case, lien vers la distribution retenue (points 3, 4)', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					citedWorksheets: {
+						automatic: true,
+						links: { [FICHE]: '/dashboard/student/worksheets/wa-1' },
+						notOpen: false,
+						progress: { done: 1, total: 2 }
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('link', { name: /Dérivées 2/ }))
+			.toHaveAttribute('href', '/dashboard/student/worksheets/wa-1');
+		await expect.element(page.getByText('1 / 2 exercices')).toBeVisible();
+	});
+
+	it('ligne mixte : la case reste, avec l’avancement (point 5)', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: `Finir ${cite}`,
+					citedWorksheets: {
+						automatic: false,
+						links: { [FICHE]: '/dashboard/student/worksheets/wa-1' },
+						notOpen: false,
+						progress: { done: 4, total: 7 }
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+		await expect.element(page.getByText('4 / 7 exercices')).toBeVisible();
+	});
+
+	it('fiche pas encore ouverte : sans lien, « Pas encore ouverte par ton professeur » (point 10)', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					citedWorksheets: {
+						automatic: true,
+						links: { [FICHE]: null },
+						notOpen: true,
+						progress: { done: 0, total: 0 }
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByText('Pas encore ouverte par ton professeur')).toBeVisible();
+		await expect.element(page.getByText('Dérivées 2')).toBeVisible();
+		await expect.element(page.getByRole('link', { name: /Dérivées 2/ })).not.toBeInTheDocument();
+	});
+});

@@ -235,6 +235,7 @@ export const INVENTE: readonly string[] = [
 	'journal_entry_homework',
 	'journal_entry_points',
 	'journal_homework_completions',
+	'journal_homework_worksheets',
 	// Liens de partage : de faux liens pour ouvrir les pages publiques
 	'class_course_share_tokens',
 	'class_journal_share_tokens',
@@ -276,6 +277,7 @@ export const JAMAIS: readonly string[] = [
 	'grand_prix_teams',
 	'grand_prix_riders',
 	'grand_prix_questions',
+	'grand_prix_flags',
 	'srs_anti_fraud_flags',
 	'short_links',
 	// Clôtures d'année : la ligne garde les identifiants des inscriptions d'élèves, sans clé

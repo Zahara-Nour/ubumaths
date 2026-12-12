@@ -83,6 +83,26 @@ export interface WorkItem {
 	 * case « Fait »).
 	 */
 	content?: string;
+	/**
+	 * Travail du cahier de texte qui cite des fiches (ADR 0053, « Fiche citée »).
+	 * Absent pour une ligne sans fiche citée.
+	 */
+	citedWorksheets?: HomeworkCitedWorksheets;
+}
+
+/** Ce que la carte d'un travail à faire sait des fiches qu'il cite. */
+export interface HomeworkCitedWorksheets {
+	/**
+	 * La ligne ne fait que citer des fiches : « fait » automatique, pas de case
+	 * à cocher (point 4). Sinon : l'élève coche, la carte montre l'avancement.
+	 */
+	automatic: boolean;
+	/** Où mène chaque fiche citée (id en minuscules) ; `null` : pas encore ouverte. */
+	links: Record<string, string | null>;
+	/** Une fiche citée au moins n'est pas encore ouverte à l'élève (point 10). */
+	notOpen: boolean;
+	/** Exercices positionnés / demandés, fiches ouvertes réunies. */
+	progress: { done: number; total: number };
 }
 
 /**

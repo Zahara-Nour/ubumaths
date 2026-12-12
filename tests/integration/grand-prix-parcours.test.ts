@@ -16,7 +16,9 @@
  *   - les annonces ne portent jamais un identifiant d'élève ;
  *   - le tableau du prof ne porte jamais un identifiant d'élève (PR 3) ;
  *   - la réussite de chaque question (justes / fausses, sans nom) est comptée,
- *     tours compris, et montrée au seul prof de la course FINIE (PR 3).
+ *     tours compris, et montrée au seul prof de la course FINIE (PR 3) ;
+ *   - signaler (chantier grand-prix, PR B) : rapport composé par le serveur au
+ *     nom du prof, question en cours sautée, compteur annoncé sans identifiant.
  *
  * @vitest-environment node
  */
@@ -34,6 +36,7 @@ import type { QuestionInstance } from '#lib/questions/types.ts';
 import {
 	abandonRace,
 	answerQuestion,
+	flagQuestion,
 	GrandPrixError,
 	joinRace,
 	launchRace,
@@ -452,6 +455,62 @@ describe('Grand Prix : parcours du module serveur', { timeout: 180_000 }, () => 
 			values: await rightValues(raceId, 0)
 		});
 		expect(r).toMatchObject({ outcome: 'recorded', isCorrect: true });
+	});
+
+	it('signaler : rapport du serveur au nom du prof, question en cours sautée', async () => {
+		const { data: cavalier } = await service
+			.from('grand_prix_riders')
+			.select('next_position')
+			.eq('race_id', raceId)
+			.eq('student_id', b.id)
+			.single();
+		const courant = cavalier?.next_position ?? 0;
+		const avant = annonces.length;
+
+		// Question passée (rang courant - 1 = question 0) : signalée, rien de sauté
+		const passee = await flagQuestion(actors(b), raceId, courant - 1);
+		expect(passee).toEqual({ skipped: false, next: null });
+		// Question en cours : signalée et sautée, la suivante sans réponse attendue
+		const sautee = await flagQuestion(actors(b), raceId, courant);
+		expect(sautee.skipped).toBe(true);
+		expect(sautee.next?.position).toBe(courant + 1);
+		expect(forbiddenKeysIn(sautee.next)).toEqual([]);
+		expect((await readRiderState(actors(b), raceId)).question?.position).toBe(courant + 1);
+
+		// Rang non atteint : 400 ; pas cavalier : 404
+		expect((await erreur(flagQuestion(actors(b), raceId, courant + 5))).status).toBe(400);
+		expect((await erreur(flagQuestion(actors(horsClasse), raceId, 0))).status).toBe(404);
+
+		// Annonces : un compteur, jamais un identifiant ni un rang
+		const signalements = annonces.slice(avant).filter((x) => x.event === 'flagged');
+		expect(signalements.map((x) => x.payload)).toEqual([{ flagCount: 1 }, { flagCount: 2 }]);
+		expect(JSON.stringify(signalements)).not.toContain(b.id);
+		expect((await readRaceBoard(actors(prof), raceId)).flagCount).toBe(2);
+
+		// Le rapport de la question 0 : auteur le prof, graine de la ligne tirée
+		const { data: ligne } = await service
+			.from('grand_prix_questions')
+			.select('seed, bug_report_id')
+			.eq('race_id', raceId)
+			.eq('position', 0)
+			.single();
+		const { data: rapport } = await service
+			.from('bug_reports')
+			.select('user_id, category, title, description, session_context')
+			.eq('id', ligne?.bug_report_id ?? '')
+			.single();
+		expect(rapport?.user_id).toBe(prof.id);
+		expect(rapport?.category).toBe('content');
+		expect(rapport?.title).toMatch(/\(1 élève\)$/);
+		expect(rapport?.description).toContain(`Graine : ${ligne?.seed}`);
+		expect(rapport?.description).not.toContain(b.id);
+		expect(rapport?.session_context).toMatchObject({ seed: ligne?.seed, flagCount: 1 });
+		// L'élève ne lit pas le rapport
+		const lu = await b.client
+			.from('bug_reports')
+			.select('id')
+			.eq('id', ligne?.bug_report_id ?? '');
+		expect(lu.data).toEqual([]);
 	});
 
 	it('arrivée : bilan du vainqueur, réponses refusées ensuite, bilan des autres', async () => {

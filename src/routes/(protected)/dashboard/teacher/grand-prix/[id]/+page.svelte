@@ -71,6 +71,9 @@
 	});
 
 	// Functions
+	const flagLabel = $derived(
+		`${board.flagCount} signalement${board.flagCount > 1 ? 's' : ''} de question`
+	);
 	const nameOf = (index: number) => laneName(board.format, index, board.riders);
 
 	function later(action: () => void, ms: number) {
@@ -168,6 +171,7 @@
 		board = {
 			...fresh,
 			riders,
+			flagCount: Math.max(fresh.flagCount, board.flagCount),
 			teams: fresh.teams.map((t) => ({
 				...t,
 				strides: Math.max(
@@ -237,7 +241,9 @@
 			started: (p) => applyStart(p.teams),
 			strides: onStrides,
 			finished: (p) => applyFinish(p.winnerTeam, p.standings),
-			abandoned: () => (abandoned = true)
+			abandoned: () => (abandoned = true),
+			// Compteur discret (B2) : jamais en arrière (annonces dans le désordre)
+			flagged: (p) => (board.flagCount = Math.max(board.flagCount, p.flagCount))
 		})
 			.then((close) => {
 				if (closed) close();
@@ -283,6 +289,9 @@
 			Grand Prix de Phynances
 			<span class="block text-base font-normal text-muted-foreground">
 				{board.title} · {board.className}
+				{#if board.flagCount > 0}
+					· <span title="Détail dans la page des rapports de bug">{flagLabel}</span>
+				{/if}
 			</span>
 		</h1>
 		<Button variant="outline" onclick={toggleFullscreen}>Plein écran</Button>

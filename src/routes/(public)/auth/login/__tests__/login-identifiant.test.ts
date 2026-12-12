@@ -54,7 +54,13 @@ describe('/auth/login — identifiant de l’enfant', () => {
 
 	it('rend le même message d’échec unique', async () => {
 		const { res } = await login('noelie42');
-		expect(res).toMatchObject({ status: 400, data: { error: 'Identifiants invalides.' } });
+		expect(res).toMatchObject({
+			status: 400,
+			data: {
+				error:
+					"Identifiants invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail."
+			}
+		});
 	});
 
 	it('réaffiche ce que l’enfant a tapé, pas l’adresse fictive', async () => {

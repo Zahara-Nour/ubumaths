@@ -435,6 +435,18 @@ _Vérifié le 2026-12-08._
   membre actif, dû depuis son arrivée, sujets cachés retirés du texte).
   `set_journal_entry_homework` garde les identifiants : `id` d'une ligne de la séance → mise à jour
   (coches gardées), sans `id` ou `id` étranger → ligne neuve, ligne absente → supprimée.
+- `journal_homework_worksheets` (`20261212071817`, mon-travail PR 2) : pour une ligne et une fiche
+  que son texte cite, la **distribution retenue** (`assignment_id`, une distribution de la classe de
+  la séance, `null` si la fiche n'est pas encore ouverte ou si la distribution est supprimée) et les
+  **exercices désignés** (`exercise_ids`, `null` = toute la fiche). Écrite par
+  `set_journal_entry_homework` (clé `worksheets` de chaque ligne, 20 au plus) ; garde
+  `journal_homework_worksheets_garde` : appelant prof/admin, fiche citée par le texte, distribution
+  de cette fiche et de cette classe, exercices de cette fiche (sinon `22023`). Policy prof/admin
+  seule : l'élève ne la lit pas. Il passe par `get_my_journal_homework_worksheets(ids[])` (DEFINER,
+  500 au plus, même visibilité que la coche) : pour chaque fiche citée par le **texte** de ses
+  lignes (une ligne écrite avant la migration n'a pas de lien), la distribution retenue, à défaut la
+  plus récente distribution active de sa classe, et les exercices désignés ; sujets cachés retirés.
+  Test : `tests/integration/mon-travail-fiche-citee.test.ts`.
 - `class_journal_entries.assessment_worksheet_ids` (`20261209000829`) : fiches citées dans un
   encadré Évaluation (sujets), 50 au plus, écrites par l'application avec le texte. Fonctions
   internes, sans droit pour `anon` ni `authenticated` : `journal_session_end_at` (fin du cours),
@@ -515,7 +527,7 @@ navigateur au storage, le serveur choisit le chemin. Test : `tests/integration/c
 Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-templates.ts`, `journal.ts`),
 `src/routes/api/teacher`. Tests : `chapter-publication-rls`, `chapter-worksheet-publish-distributes`.
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-12._
 
 ### Fiches
 
@@ -637,10 +649,10 @@ _Vérifié le 2026-12-09._
   **dernier départ** (`left_at`) ; départ inconnu : les premières. Les prédicats élève (`student_has_worksheet_version_access`, `_line_access`,
   `_section_access`, `student_can_report_worksheet_line`, `student_worksheet_line_labels`) passent par
   elle ; les routes élève lisent la version par `student_assignment_views(affectations[])` (500 au
-  plus) ; seules la boîte « Mon travail » (`src/lib/server/student-inbox.ts`, pour les
-  affectations de ses classes ou nominatives : version actuelle, la même) et la création d'une
-  conversation du tuteur (`POST /api/tutor/conversations`, ancien membre compris) lisent
-  `worksheet_assignments.worksheet_version_id`. Une version ou une déclinaison
+  plus) ; seule la création d'une
+  conversation du tuteur (`POST /api/tutor/conversations`, ancien membre compris) lit
+  `worksheet_assignments.worksheet_version_id` ; « Mon travail » passe par `student_assignment_views`
+  (version et déclinaison de l'élève, mon-travail PR 2, 2026-12-12). Une version ou une déclinaison
   supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
   Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
@@ -666,7 +678,7 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   `worksheet_assignment_classes_une_classe` (une classe au plus par distribution, 23505) et
   déclencheur `worksheet_assignment_classe_ou_eleves` (SECURITY INVOKER : un élève qui écrit lui-même n'apprend rien, verrou sur la
   distribution, `DG001` si une classe et des élèves se rencontrent). Test :
-  `tests/integration/distribution-une-classe.test.ts`. _Vérifié le 2026-12-11._
+  `tests/integration/distribution-une-classe.test.ts`. _Vérifié le 2026-12-12._
   Créer une affectation : l'auteur de la fiche ou l'admin seulement (policy INSERT, écart L146,
   `20261205104313`). La policy UPDATE laisse l'auteur changer `worksheet_id` : la clé étrangère
   composite (version de la même fiche) et la garde de version `VF006` ferment ce chemin.
@@ -1133,6 +1145,17 @@ sans nom ; `grand_prix_answer` les incrémente sous le même verrou. La table re
 seul : le serveur les montre au seul prof de la course finie (« questions difficiles »). Question
 d'accès tranchée par David le 2026-12-10 : le prof lit des nombres par question, jamais qui a
 répondu quoi ; effacés avec la course.
+
+Signalements (chantier `grand-prix`, PR B, migration `20261212081440`, test
+`tests/integration/grand-prix-signalements.test.ts`) : `grand_prix_flags` (course, question tirée,
+élève) dit qui a signalé quelle question, **service_role seul**, effacée avec la course.
+`grand_prix_flag` (service_role seul, verrou de la course) l'écrit, saute la question en cours
+(ni juste ni fausse ; au premier signalement de l'élève seulement) et tient **un rapport `bug_reports` par question tirée**
+(`grand_prix_questions.bug_report_id`, `on delete set null`), catégorie `content`, dont l'**auteur
+est le prof de la course**, jamais l'élève : le rapport porte graine et réponse attendue d'une
+question qui revient au tour suivant, et l'auteur relit ses rapports. Aucun élève nommé : le titre
+et `session_context.flagCount` disent combien l'ont signalée. Le rapport survit à l'effacement de
+la course (aucune clé vers elle). Question d'accès tranchée par David le 2026-12-12.
 
 _Vérifié le 2026-12-08._
 

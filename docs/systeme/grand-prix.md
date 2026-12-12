@@ -50,6 +50,7 @@ de la session, erreurs) :
 | `GET /api/grand-prix/[id]/me`        | cavalier          | Son état : écurie, nom de course, question en cours, trébuchement, bilan de fin                                                                                                                          |
 | `POST /api/grand-prix/[id]/start`    | prof de la course | Départ : écuries vides retirées, lignes figées                                                                                                                                                           |
 | `POST /api/grand-prix/[id]/answer`   | cavalier          | Réponse corrigée par le serveur : foulée, ou trébuchement et correction montrée                                                                                                                          |
+| `POST /api/grand-prix/[id]/flag`     | cavalier          | Signale une question (`{ position }` seul) : rapport de bug composé par le serveur (`flag-report.ts`) au nom du prof ; question en cours sautée, question passée signalée seulement                      |
 | `POST /api/grand-prix/[id]/stop`     | prof de la course | Arrête : gagne la plus grande part de piste parcourue                                                                                                                                                    |
 | `GET /api/grand-prix/[id]`           | prof de la course | Tableau : état, code, écuries, cavaliers (écurie et nom de course, jamais un identifiant d'élève)                                                                                                        |
 | `GET /api/grand-prix/[id]/questions` | prof de la course | Course finie : questions répondues, correction, réussite (justes / fausses, sans nom) ; sinon 409                                                                                                        |
@@ -60,6 +61,18 @@ laisse une trace `skill_attempts` au lieu `grand_prix` et une révision (FSRS), 
 formes de série ; aucune séance `test_sessions` (réservées aux évaluations ; écart avec la phase 0
 de la PR 2 accepté par David le 2026-12-10). Ni gidouille ni XP. Chaque réponse compte aussi dans
 la réussite de sa question (`grand_prix_questions.correct_count` / `wrong_count`, sans nom).
+
+**Signaler une question** (chantier `grand-prix`, PR B, phase 0 validée par David le 2026-12-11,
+accès le 2026-12-12) : le navigateur n'envoie que le rang ; le serveur compose le rapport
+(`src/lib/server/grand-prix/flag-report.ts` : modèle et lien de son éditeur, graine de la ligne
+tirée, variation, variables, énoncé, réponse attendue, course et rang) et `grand_prix_flag` l'écrit.
+**Un rapport par question tirée** (un tour suivant compte sur le même), catégorie « Erreur de
+contenu », **auteur : le prof de la course** (l'élève relirait graine et réponse attendue dans « Mes
+rapports ») ; un élève compte une fois par question ; titre « … (N élèves) », jamais un nom. Rang
+= question en cours → **sautée**, ni juste ni fausse, **au premier signalement de l'élève seulement** (au tour suivant, déjà signalée : 409, il y répond ; audit C1, décision du 2026-12-12) ; rang passé → signalée seulement ; rang non
+atteint → 400 ; pendant un trébuchement, la question en cours ne se saute pas (409). La réponse de
+l'élève n'est pas dans le rapport : le serveur ne la garde pas. Aucune page ne rejoue une graine :
+le rapport donne le lien de l'éditeur, la graine en texte.
 
 ## Les écrans
 
@@ -89,7 +102,12 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   : nom de course et écurie, « Attends le départ… », la question (`QuestionCard`, réponse envoyée au
   serveur), « +1 foulée », trébuchement (cheval qui trébuche, correction en flash-card retournée,
   compte à rebours, puis « Repartir »), bilan de fin (place, foulées, bonnes réponses). Ni piste ni
-  rang pendant la course. Course abandonnée : « Course annulée par ton prof ».
+  rang pendant la course. Course abandonnée : « Course annulée par ton prof ». « Signaler cette
+  question » sous la question (signalée et sautée, question suivante aussitôt) et sous la
+  correction d'un trébuchement (signalée, le bouton disparaît) ; toast « Question signalée, merci ».
+- **Compteur du prof** : « N signalements de question » à côté du titre du tableau, dès le premier
+  (annonce `flagged`, relu avec le tableau, `RaceBoard.flagCount`) ; le détail est dans la page des
+  rapports de bug.
 - **Relecture de l'état** de l'élève (`/me`, toutes les 12 s, au départ, à l'arrivée, au retour au
   premier plan) : jamais en arrière (`refreshedRider`, `display.ts`). Si la question n'a pas changé, la
   page met à jour les autres champs **sur place** et garde l'objet question affiché : un objet neuf,
@@ -106,7 +124,8 @@ prof réessayait en vain d'arrêter une course.
 ## Annonces
 
 `announce.ts` diffuse sur le canal privé `grand-prix:<id>` (REST Realtime, `private: true`) :
-`rider_joined`, `started`, `strides`, `finished`, `abandoned` — jamais un identifiant d'élève ni une
+`rider_joined`, `started`, `strides`, `finished`, `abandoned`, `flagged` (nombre de signalements
+de la course, sans rang) — jamais un identifiant d'élève ni une
 réponse. Non bloquantes ; elles peuvent arriver dans le désordre : un écran garde le **maximum** des
 foulées reçues.
 
@@ -144,7 +163,8 @@ suite.
 
 `tests/integration/grand-prix-base.test.ts` (droits, canal), `grand-prix-serveur.test.ts`
 (fonctions), `grand-prix-parcours.test.ts` (parcours complet, tableau, réussite par question),
-`grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits, échec visible) ;
+`grand-prix-signalements.test.ts` (signaler : saut, rapport unique au nom du prof, droits,
+effacement), `grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits, échec visible) ;
 unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
 l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
 écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`) ; `e2e/verifs/grand-prix-b3.spec.ts` : un tableau de signes rempli

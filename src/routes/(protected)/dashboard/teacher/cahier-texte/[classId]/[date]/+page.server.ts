@@ -35,6 +35,13 @@ import {
 	setHomeworkForEntry,
 	type HomeworkItemInput
 } from '#lib/server/journal-homework.ts';
+import {
+	buildHomeworkWorksheets,
+	countAutoDoneStudents,
+	readClassDistributions
+} from '#lib/server/journal-homework-worksheets.ts';
+import { citedWorksheets } from '#lib/journal/homework-citations.ts';
+import type { ClassDistribution } from '#lib/types/journal.ts';
 import { getUpcomingSessionDates } from '#lib/server/class-sessions.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -136,7 +143,37 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const homework = entry ? await getHomeworkForEntry(locals.supabase, entry.id) : [];
 	// « 18 / 27 » à côté de chaque ligne enregistrée : un nombre, jamais un nom
 	// (ADR 0053). Illisible → la page s'ouvre sans les comptes.
-	const homeworkCounts = entry ? await getHomeworkCompletionCounts(locals.supabase, entry.id) : {};
+	const checkCounts = entry ? await getHomeworkCompletionCounts(locals.supabase, entry.id) : {};
+	// Ligne qui ne fait que citer des fiches : le compte est celui des élèves
+	// dont la fiche est faite, pas des coches (point 6).
+	const autoCounts = entry
+		? await countAutoDoneStudents(
+				locals.supabase,
+				{ classId, entryDate: entry.entryDate },
+				homework
+			)
+		: {};
+	// Distributions à la classe des fiches citées : l'éditeur montre sous chaque
+	// ligne si la fiche est ouverte, et laquelle la ligne retient (ADR 0053).
+	let citedDistributions: Record<string, ClassDistribution[]> = {};
+	try {
+		citedDistributions = Object.fromEntries(
+			await readClassDistributions(
+				locals.supabase,
+				classId,
+				homework.flatMap((h) => citedWorksheets(h.content).map((c) => c.worksheetId))
+			)
+		);
+	} catch (e) {
+		logger.error('Distributions des fiches citées illisibles :', e);
+	}
+
+	const homeworkCounts = Object.fromEntries(
+		Object.entries(checkCounts).map(([id, count]) => [
+			id,
+			id in autoCounts ? { ...count, done: autoCounts[id], automatic: true } : count
+		])
+	);
 
 	// Programme travaillé — arbre du niveau de la classe. Un point archivé cité
 	// en pastille y reste : l'éditeur doit pouvoir nommer sa pastille (L2).
@@ -199,6 +236,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		entryDate: date,
 		homework,
 		homeworkCounts,
+		citedDistributions,
 		sessionDates,
 		hasSchedule,
 		curriculumTree,
@@ -253,7 +291,16 @@ async function prepareHomework(
 		};
 	}
 
-	return { items };
+	// Fiches citées : distribution retenue et exercices désignés (ADR 0053). Une
+	// lecture impossible fait échouer l'enregistrement plutôt que de retenir au
+	// hasard.
+	try {
+		const worksheets = await buildHomeworkWorksheets(locals.supabase, classId, items);
+		return { items: items.map((item, i) => ({ ...item, worksheets: worksheets[i] })) };
+	} catch (e) {
+		logger.error('Fiches citées illisibles :', e);
+		return { error: 'Les fiches citées n’ont pas pu être lues. Réessayez.' };
+	}
 }
 
 /**

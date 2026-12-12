@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3883._
+_Mis à jour le 2026-12-12, après #3888 et la mise en prod v0.148.0._
 
-- **État** : PR A (#3881, base lente → 503 sans déconnexion) et PR B3 (#3883, la relecture de l'état ne vide plus la réponse en cours) mergées ; **ni l'une ni l'autre en prod** (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR du bouton « Signaler » (B, B1, B2 validés, section Phase 0) ; worktree neuf depuis `origin/main` ; migration : poser d'abord à David la question d'accès.
-- **En attente de David** : mise en prod de #3881 et #3883.
+- **État** : A (#3881), B3 (#3883) et B « Signaler » (#3888) mergées ; migration `20261212081440_grand_prix_signalements` **appliquée en prod** (`db:migrate`, vérifiée : RLS sans policy, aucun droit client). **Les trois PR sont en prod (v0.148.0, `deploy:prod` du 2026-12-12).**
+- **Prochaine action** : aucune dans le découpage A / B / B3 ; à la demande de David, clore le chantier (versement : le durable est déjà dans `docs/systeme/grand-prix.md`, archiver ce journal).
+- **En attente de David** : son go pour clore le chantier.
 - **Pièges en cours** : réaffecter `rider` en entier dans la page élève vide la carte (le `$derived` `displayed` recalcule) : mise à jour champ par champ. Limite de #3881 : un rafraîchissement du jeton au-delà de 15 s perd son cookie (auth.md).
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : aucun (retiré par `pr:merger`). Base de dev locale : jouée avec une version antérieure de la migration (saut non limité) ; `pnpm db:neuf` ou rejouer la fonction pour l'aligner.
 
 ## Relectures de la PR A (2026-12-11)
 
@@ -94,6 +94,23 @@ Questions :
 - A et B validés. **B1 : oui** (la question signalée est sautée, ni juste ni fausse). **B2 : oui**
   (compteur discret sur l'écran prof).
 - **B3** : « l'élève validait, puis sa réponse disparaissait » (la question restait).
+
+### B : accès et détails (tranchés par David le 2026-12-12)
+
+- **Qui a signalé quelle question** : table `grand_prix_flags`, serveur seul, effacée avec la course.
+- **Auteur du rapport = le prof de la course**, jamais l'élève : l'auteur relit son rapport (« Mes
+  rapports ») et le rapport porte graine et réponse attendue d'une question qui revient au tour
+  suivant. Aucun élève nommé : « (3 élèves) » dans le titre, `flagCount` dans le contexte.
+- **Compteur du prof** : par le canal privé de la course, un nombre sans rang ni nom.
+- **Deux places du bouton** : sous la question en cours (signalée ET sautée, B1) ; sous la
+  correction montrée pendant un trébuchement (signalée, rien de sauté).
+- Un rapport par **question tirée** (le tour suivant reprend la même ligne : il compte sur elle).
+- **Saut limité (2026-12-12, audit C1, recommandation suivie par David)** : une question ne se saute
+  qu'au premier signalement de l'élève ; au tour suivant, 409 « déjà signalée », il y répond.
+- Rapport déjà traité (pas `pending`) : un nouveau signalement ne le réécrit pas (revue de code).
+- La réponse de l'élève n'est pas dans le rapport (le serveur ne la garde pas).
+- Pas de page qui ouvre un modèle sur une graine : le rapport donne le lien du modèle, graine et
+  variation en texte.
 
 ### Piste B3 (à reproduire en local, PR 2)
 

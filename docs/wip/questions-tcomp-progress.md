@@ -6,17 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3882 (fichiers du lot 5)._
+_Mis à jour le 2026-12-12, après #3885 (rangement du lot 5, migration jouée)._
 
-- **État** : lots 0a-4 publiés (149 / 179 points). Lot 5 « intégration et notion de solution » (§ 13) : fichiers
-  mergés (#3882), 5 modèles pour 245, 268, 269, 273, 278.
-- **Prochaine action** : brouillons en prod (David, `create-questions --publier --dir` en chemin absolu du worktree
-  ci-dessous), puis migration de rangement générée, PR, `db:migrate`, relecture, publication.
-- **En attente de David** : la commande de création des brouillons en prod.
+- **État** : lots 0a-4 publiés (149 / 179 points). Lot 5 « intégration et notion de solution » (§ 13) : 5 brouillons
+  en prod, rangés et tagués (245, 268, 269, 273, 278).
+- **Prochaine action** : relecture par David dans `/dev/modeles` (adresses en fin de § 13), compter les verdicts en
+  base, puis `publier-lot.ts` (simulation, puis David `--publier`).
+- **En attente de David** : la relecture des 5 brouillons.
 - **Pièges en cours** : messages d'erreurs prévues réécrits (`F(0)` → `F\left( 0 \right)`, espaces autour de `=`,
   `+`) ; liste de valeurs `-1|1` ; e¹ écrit `e` ; reste ensuite : Bernoulli et géométrique, démonstrations, densité,
   statistique (§ 13).
-- **Worktree / branche** : `../ubumaths-wt-questions-tcomp`, `feat/questions-tcomp-lot5-rangement`.
+- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -518,3 +518,9 @@ PR des fichiers mergée (#3882). Brouillons créés en prod par David le 2026-12
 Migration générée `20261212081152_questions_tcomp_5_integration_rangement_tags.sql` et sa fixture : aucun refus ;
 `migrations-rangement-tags` vert (439), **rouge sans la migration** (4 tests du lot). Question d'accès : celle de la
 phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding bloquant (logique SQL identique au lot 4).
+
+Mergé (#3885). `db:migrate` joué le 2026-12-12 par la session `series-1spe-exponentielle` (sa migration et la nôtre
+étaient en attente ensemble ; je n'ai rien lancé). Relu en prod : les 5 brouillons sur leur nœud, un point chacun.
+Relecture : `/dev/modeles?noeud=T_COMP~e27a4755-c362-4e46-b5e1-3ee2581dabe3&statut=draft` (branche « Intégration » :
+I2-I5) et `/dev/modeles?noeud=T_COMP~aa4502ec-8825-4779-aaad-9911829c204f&statut=draft` (branche « Équations
+différentielles » : I1).

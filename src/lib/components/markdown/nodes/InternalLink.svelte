@@ -69,7 +69,8 @@
 			label,
 			context: {
 				classId: rawClassId && UUID.test(rawClassId) ? rawClassId : undefined,
-				shareToken: shareToken ?? fromContext.shareToken
+				shareToken: shareToken ?? fromContext.shareToken,
+				worksheetLinks: fromContext.worksheetLinks
 			}
 		});
 	});
