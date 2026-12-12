@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3886._
+_Mis à jour le 2026-12-12, après #3895._
 
-- **État** : PR 2 « fiche citée » mergée (#3886) ; migration `20261212071817` jouée en prod le 2026-12-12 (vérifiée : RLS, 1 policy, trigger, fonction DEFINER exécutable par `authenticated` seul). Code en prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 2 — fait ».
-- **Prochaine action** : PR 3 — raccourci « Ajouter au cahier de texte » et « Donner » aux élèves choisis seulement (phase 0 à écrire et faire valider) ; puis les autres types de contenu un par un.
+- **État** : PR 3 mergée (#3895) : raccourci « Ajouter au cahier de texte » sur la page d'une fiche, modes de distribution renommés, brouillon de distribution supprimé si l'activation échoue. Pas de migration. En prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 3 — fait ».
+- **Prochaine action** : les autres types de contenu un par un (phase 0 chacun ; Blocs d'abord, « publier = ouvrir » à confirmer par type).
 - **En attente de David** : rien.
-- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; fiches citées lues dans le TEXTE de la ligne ; repli = plus récente distribution déjà ouverte de la classe, sans tenir compte des groupes ; copie vide → ligne jamais faite, sans case ; une table neuve se classe dans `scripts/db-seed-riche/regles.ts` ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
-- **Worktree / branche** : aucun (PR 3 : `ubumaths-wt-mon-travail-<sujet>` à créer).
+- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; le raccourci relit puis réécrit la liste entière (écrasement possible si la séance est enregistrée au même instant, accepté) ; une distribution activée ne s'efface plus par l'API ; L188 (sujet d'un encadré Évaluation ouvrable à une autre classe) ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
+- **Worktree / branche** : aucun (prochaine PR : `ubumaths-wt-mon-travail-<sujet>` à créer).
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
 ## 1. Origine
@@ -167,3 +167,72 @@ Erreurs :
 - À l'enregistrement, une ligne sans choix envoyé garde la distribution déjà retenue (revue : lecture en échec au chargement).
 - Non fait, signalé : repli sans les groupes ; copie vide ; `open-worksheet` ne refuse pas un sujet d'évaluation (pouvoir déjà donné par la publication, bouton seulement sous un travail à faire).
 - Docs : `base-de-donnees.md`, `cours-et-chapitres.md` (+ `couvre:` des routes `api/teacher/journal`), `messagerie-et-moderation.md`, `ubumark.md`.
+
+### PR 3 — phase 0 (posée le 2026-12-12)
+
+**Faits vérifiés** : la page d'une fiche (`/dashboard/teacher/contenu/worksheets/[id]`, onglet « Assignations », `WorksheetAssignmentForm`) distribue « À une classe » ou « À des élèves choisis ». Depuis la PR 2, la distribution à une classe **ouvre** la fiche sans la mettre dans « Mon travail » ; celle aux élèves choisis fait les deux. Le champ « Visible jusqu'au » (`closes_at`) sert d'échéance dans « Mon travail ». Les autres contenus (Blocs, Python, exercices, contrôles) n'ont pas encore de « fait » par le cahier : ils viendront un par un.
+
+**Comportements proposés** :
+
+Nominal :
+
+1. Sur la page d'une fiche prête (pas un brouillon), un bouton « Ajouter au cahier de texte » ouvre un petit formulaire : classe, échéance, séance, texte de la ligne.
+2. Séance : celle du jour par défaut (pas cours ce jour d'après l'emploi du temps → dernier cours passé ; classe sans emploi du temps → aujourd'hui), modifiable. Séance absente → créée, non publiée, vide.
+3. Échéance : prochain cours par défaut ; avec emploi du temps, seulement un jour de cours (règle du cahier).
+4. Texte : prérempli avec la fiche seule (« fait » automatique). Le prof peut ajouter du texte (« faire les ex. 1 à 3 ») : la ligne devient mixte (case à cocher + avancement), comme dans le cahier.
+5. La ligne s'ajoute **à la fin** des travaux à faire de la séance ; les lignes déjà écrites ne bougent pas (coches gardées).
+6. Distribution : la classe en a une → prise d'office ; plusieurs → choix, la plus récente proposée ; aucune → case « L'ouvrir à la classe » cochée d'office (distribution seule, réglages de la publication).
+7. Après l'ajout : message « Ajouté au cahier de texte du 12/12 (3e B) » avec un lien vers la séance.
+8. Le formulaire de distribution renomme ses deux modes : « Ouvrir à une classe » (la fiche s'ouvre, rien dans « Mon travail », renvoi vers « Ajouter au cahier de texte ») et « Donner à des élèves choisis ».
+
+Limites :
+
+9. Fiche déjà citée dans un travail à faire de cette classe dont l'échéance n'est pas passée : avertissement (« déjà au cahier pour le 15/12 »), l'ajout reste possible.
+10. Séance choisie dans le futur : la ligne n'apparaît aux élèves qu'à cette date (règle de la PR 1).
+11. Classe sans emploi du temps : échéance obligatoire (pas de « prochain cours » à calculer).
+12. Sujet d'évaluation : pas de bouton (il ne se donne pas en travail à faire).
+
+Erreurs :
+
+13. Échec de l'écriture : « La ligne n'a pas été ajoutée », rien n'est écrit (ni séance créée, ni distribution).
+14. Échéance qui n'est pas un jour de cours, classe qui n'est pas au prof (requête forgée) : refus, rien n'est écrit.
+
+**Questions** : Q16 la PR 3 ne couvre que les fiches (reco : oui ; les autres types avec leur propre « fait ») ; Q17 le point 8, renommer les deux modes sans rien retirer (reco : oui ; la distribution à une classe reste l'outil des versions, déclinaisons et groupes) ; Q18 le point 13, « rien n'est écrit » même la distribution (reco : oui, tout ou rien).
+
+**Question d'accès** : aucun accès nouveau. Le prof écrit dans le cahier de SA classe et ouvre une fiche à SA classe, deux pouvoirs qu'il a déjà ; l'élève voit la ligne comme toute ligne du cahier (PR 1 et 2).
+
+**Validé par David (2026-12-12)** : comportements 1–14 ; Q16 → fiches seulement ; Q17 → les deux modes renommés, rien retiré ; Q18 → tout ou rien, distribution comprise.
+
+### PR 3 — plan technique (2026-12-12, choix de Claude dans le cadre validé)
+
+- Pas de migration : le prof écrit par `set_journal_entry_homework` (liste entière, id gardés) et distribue par `distributeWorksheetToClass`, deux chemins existants.
+- `src/lib/server/journal-add-worksheet.ts` : `readAddWorksheetForm` (séance par défaut, échéances proposées, distributions de la classe, lignes non échues qui citent déjà la fiche) et `addWorksheetToJournal` (écriture).
+- Séance par défaut : fonction pure `lastSessionOnOrBefore` (`utils/class-sessions.ts`) : aujourd'hui si jour de cours hors vacances, sinon le dernier jour de cours des 30 jours passés ; sans emploi du temps, aujourd'hui.
+- Texte : `<p>[[worksheet:<id>|<titre>]]</p>` + `<p>texte en plus</p>` échappé (titre débarrassé de `[`, `]`, `|`).
+- Échéance jugée par `resolveHomeworkItems` sur la seule ligne neuve (les anciennes ne sont pas rejugées : un emploi du temps changé ne doit pas bloquer l'ajout) ; vide sans emploi du temps → refus (point 11).
+- Ordre, pour le tout ou rien (une distribution activée ne se supprime plus par l'API) : séance (créée si absente) → liste réécrite, ligne neuve à la fin → distribution si « L'ouvrir à la classe » → réécriture pour retenir la distribution neuve. Échec de la liste : séance créée effacée. Échec de la distribution : liste d'avant remise, séance créée effacée. Échec de la dernière réécriture : rien d'annulé (le repli de lecture prend la distribution neuve), journalisé.
+- API `api/teacher/journal/add-worksheet` : GET (formulaire) et POST (écriture), Zod, prof/admin, classe active relue sous RLS ; fiche brouillon, `assessment` ou `exam` → refus.
+- UI : bouton « Ajouter au cahier de texte » dans l'en-tête de la page de la fiche (prête, ni `assessment` ni `exam`), dialogue `AddWorksheetToJournalDialog` ; modes du formulaire de distribution renommés.
+- Tests : intégration (`tests/integration/mon-travail-raccourci.test.ts`, client prof connecté) pour nominal, tout ou rien, refus ; unitaires pour les fonctions pures.
+
+### PR 3 — fait (2026-12-12)
+
+- `src/lib/server/journal-add-worksheet.ts` (`readAddWorksheetForm`, `addWorksheetToJournal`), API `api/teacher/journal/add-worksheet` (GET/POST), dialogue `AddWorksheetToJournalDialog` (porte son bouton, pas de `$effect`), texte `src/lib/journal/worksheet-line.ts` (ubumark, pas HTML : `<p>` compterait comme du texte pour `isCitationOnly`), `lastSessionOnOrBefore`. Seule une fiche **publiée** a le bouton (ni `assessment` ni `exam`).
+- Correctif partagé (revue) : `distributeWorksheetToClass` supprime son brouillon si l'activation échoue (avant : brouillon laissé, rattaché à la classe). Double échec (distribution puis remise de la liste) : message qui dit que la ligne est écrite.
+- Accepté, non traité : écrasement concurrent de la liste (lecture puis réécriture) ; ligne visible un instant sur une séance publiée avant l'échec de la distribution.
+- Audit : A1 → **L188** au registre (sujet d'un encadré Évaluation ouvrable à une autre classe, chemin déjà ouvert par `open-worksheet`, migration nécessaire, 0 cas en prod).
+- Preuves : 16 tests d'intégration (`tests/integration/mon-travail-raccourci.test.ts`) ; tout ou rien rouge sans le retour arrière (2) et sans le correctif du brouillon (1). Rendu vu à l'écran (Chromium, base locale) : dialogue, séance proposée (jeudi pour un samedi), ajout en fin de séance, « Ouverte à la classe », modes renommés.
+- Docs : `cours-et-chapitres.md`, `fiches-et-pdf.md`.
+
+### PR 4 (Blocs) — phase 0 (posée le 2026-12-12)
+
+**Faits vérifiés** :
+
+- Un exercice Blocs ne se **cite pas** dans le cahier de texte (aucun type `blockly` dans `RESOURCE_KINDS`) et ne se **publie pas** dans un chapitre (`ChapterContentType` sans Blocs ; c'est le (c) en pause de `blockly-suites`).
+- Il s'ouvre à l'élève s'il est **public** (tout le monde, sans compte) ou **donné** (affectation à une classe ou à un élève, une seule par classe ou par élève). Pas de version ni de déclinaison : le lien est toujours `/blocs/exercices/<id>`.
+- « Fait » = un essai réussi, acquis pour de bon. **Un essai n'est enregistré que sur un exercice donné** : un exercice public cité sans affectation ne serait jamais « fait » et le prof n'en verrait aucun résultat.
+- L'affectation porte une date limite (marque les essais « en retard ») et un nombre d'essais, comptés par affectation.
+- « Mon travail » montre aujourd'hui toutes les affectations Blocs, à la classe comme aux élèves.
+- Prod : 0 exercice, 0 affectation, 0 essai : aucune transition à prévoir.
+
+**Questions** (message à David du 2026-12-12) : Q19 ouvrir à la classe = affectation à la classe, même pour un exercice public ; Q20 l'affectation à une classe quitte « Mon travail » (comme les fiches) ; Q21 date limite seulement pour « Donner à des élèves choisis » ; Q22 publier dans un chapitre = ouvrir (reprend (c) de `blockly-suites`, PR à part) ; Q23 découpage.

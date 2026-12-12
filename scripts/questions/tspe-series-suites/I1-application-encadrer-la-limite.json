@@ -1,0 +1,219 @@
+{
+	"id": "89832f0d-66de-4782-9c80-e4c5b7cd5e5c",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Convergence monotone : encadrer la limite",
+	"description": "Encadrer la limite d'une suite monotone et bornée : u₀ et la borne (croissante majorée, décroissante minorée, encadrement par récurrence)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est croissante, $u_0={{a}}$, et $u_n\\leqslant {{m}}$ pour tout entier naturel $n$. Elle converge donc vers un réel $\\ell$.\n\nComplète l'encadrement de $\\ell$ que l'on peut en déduire :\n\n$?\\leqslant\\ell\\leqslant ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..5"
+				},
+				{
+					"name": "m",
+					"expression": "6..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Cette borne vient de la majoration : elle va de l'autre côté de $\\ell$.",
+							"label": "Bornes échangées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "La suite part de $u_0$ et monte : sa limite est au-dessus de $u_0$, pas au-dessous.",
+							"label": "Bornes échangées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(u_n)$ est croissante : $u_n\\geqslant u_0={{a}}$ pour tout $n$. Elle est majorée par ${{m}}$ : $u_n\\leqslant {{m}}$.",
+					"Ces inégalités larges passent à la limite : $\\textcolor{{{color:primary.0}}}{ {{a}} }\\leqslant\\ell\\leqslant\\textcolor{{{color:primary.0}}}{ {{m}} }$."
+				]
+			},
+			"hint": "Une inégalité large vraie pour tous les termes reste vraie à la limite. Cherche ce que le sens de variation dit de chaque terme par rapport à $u_0$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est décroissante, $u_0={{a}}$, et $u_n\\geqslant {{m}}$ pour tout entier naturel $n$. Elle converge donc vers un réel $\\ell$.\n\nComplète l'encadrement de $\\ell$ que l'on peut en déduire :\n\n$?\\leqslant\\ell\\leqslant ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..15"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "La suite part de $u_0$ et descend : sa limite est au-dessous de $u_0$, pas au-dessus.",
+							"label": "Bornes échangées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Cette borne vient de la minoration : elle va de l'autre côté de $\\ell$.",
+							"label": "Bornes échangées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(u_n)$ est décroissante : $u_n\\leqslant u_0={{a}}$ pour tout $n$. Elle est minorée par ${{m}}$ : $u_n\\geqslant {{m}}$.",
+					"Ces inégalités larges passent à la limite : $\\textcolor{{{color:primary.0}}}{ {{m}} }\\leqslant\\ell\\leqslant\\textcolor{{{color:primary.0}}}{ {{a}} }$."
+				]
+			},
+			"hint": "Une inégalité large vraie pour tous les termes reste vraie à la limite. Cherche ce que le sens de variation dit de chaque terme par rapport à $u_0$."
+		},
+		{
+			"statement": "On a démontré par récurrence que, pour tout entier naturel $n$, ${{m}}\\leqslant u_n\\leqslant u_{n+1}\\leqslant {{a}}$.\n\nLa suite $(u_n)$ converge vers un réel $\\ell$. Complète l'encadrement de $\\ell$ que l'on peut en déduire :\n\n$?\\leqslant\\ell\\leqslant ?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..3"
+				},
+				{
+					"name": "a",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Cette borne vient de la majoration : elle va de l'autre côté de $\\ell$.",
+							"label": "Bornes échangées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Cette borne vient de la minoration : elle va de l'autre côté de $\\ell$.",
+							"label": "Bornes échangées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n\\leqslant u_{n+1}$ : la suite est croissante ; $u_n\\leqslant {{a}}$ : elle est majorée. Elle converge donc (convergence monotone).",
+					"${{m}}\\leqslant u_n\\leqslant {{a}}$ pour tout $n$ passe à la limite : $\\textcolor{{{color:primary.0}}}{ {{m}} }\\leqslant\\ell\\leqslant\\textcolor{{{color:primary.0}}}{ {{a}} }$."
+				]
+			},
+			"hint": "Une inégalité large vraie pour tous les termes reste vraie à la limite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : a = 2, m = 10",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "10"
+			},
+			"answers": ["2", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "10"
+			},
+			"answers": ["10", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : m = 1, a = 8",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "1"
+			},
+			"answers": ["1", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "1"
+			},
+			"answers": ["8", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v2 : m = 2, a = 5",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"a": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bornes échangées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"a": "5"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

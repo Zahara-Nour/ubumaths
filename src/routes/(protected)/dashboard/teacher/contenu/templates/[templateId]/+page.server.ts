@@ -18,6 +18,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { requireOwnedTemplate } from '#lib/server/template-guard.ts';
+import { loadTemplateProgramme } from '#lib/server/chapter-template-points.ts';
 import {
 	listTemplateContent,
 	retireTemplateElement,
@@ -331,6 +332,16 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		throw error(500, 'Impossible de charger le contenu du modèle');
 	}
 
+	// Points du programme que le modèle traite (ADR 0055). Une panne ne doit pas
+	// s'afficher « aucun point relié ».
+	let programme: Awaited<ReturnType<typeof loadTemplateProgramme>>;
+	try {
+		programme = await loadTemplateProgramme(locals.supabase, templateId, template.grades);
+	} catch (e) {
+		logger.error('Points du programme du modèle illisibles :', e);
+		throw error(500, 'Impossible de charger les points du programme du modèle');
+	}
+
 	// Chapitres liés à ce modèle (non détachés) : ils reçoivent aussitôt chaque
 	// correction faite ici, la page les nomme.
 	const { data: linkedChapters, error: linkedError } = await locals.supabase
@@ -361,6 +372,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		content,
 		...enrichissement.data,
 		classes: classes || [],
+		programme,
 		linkedChapters: (linkedChapters ?? []).flatMap((row) => {
 			const chapter = row.class_chapters;
 			if (!chapter) return [];

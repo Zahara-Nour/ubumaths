@@ -1,0 +1,255 @@
+{
+	"id": "582bece8-95e8-49d4-858c-dff1ce21d7b6",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TCOMP-369"
+	},
+	"title": "Démontrer l'écart type d'une loi de Bernoulli",
+	"description": "Démonstration à trous : écriture de V(X) (choix), mise en facteur p(1 − p) (case), σ = √(p(1 − p)) (case), exemple d'un dé (case exacte) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 4,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : $P(X=1)=p$, $P(X=0)=1-p$ et $E(X)=p$. On démontre que $\\sigma(X)=\\sqrt{p(1-p)}$.\n\nOn rappelle : $V(X)=\\sum P(X=x_i)\\left(x_i-E(X)\\right)^2$ et $\\sigma(X)=\\sqrt{V(X)}$.\n\nQuelle écriture de $V(X)$ est juste ?\n\n```choix\n- $V(X)=p(1-p)^2+(1-p)(0-p)^2$\n- $V(X)=p(1-p)+(1-p)(0-p)$\n- $V(X)=p\\times1^2+(1-p)\\times0^2$\n- $V(X)=(1-p)^2+(0-p)^2$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeur $1$, de probabilité $p$, d'écart à la moyenne $1-p$ ; valeur $0$, de probabilité $1-p$, d'écart $0-p$.",
+					"On multiplie chaque écart **au carré** par sa probabilité : $\\textcolor{{{color:primary.0}}}{V(X)=p(1-p)^2+(1-p)(0-p)^2}$."
+				]
+			},
+			"hint": "Pour chaque valeur $x_i$ : sa probabilité, fois le carré de l'écart $x_i-E(X)$."
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : $P(X=1)=p$, $P(X=0)=1-p$ et $E(X)=p$. On démontre que $\\sigma(X)=\\sqrt{p(1-p)}$.\n\nOn rappelle : $V(X)=\\sum P(X=x_i)\\left(x_i-E(X)\\right)^2$ et $\\sigma(X)=\\sqrt{V(X)}$.\n\nOn a $V(X)=p(1-p)^2+(1-p)p^2$. Mets $p(1-p)$ en facteur et simplifie.\n\n$V(X)=p(1-p)\\left[(1-p)+p\\right]=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "p(1-p)",
+					"expectedErrors": [
+						{
+							"answer": "p^2(1-p)^2",
+							"message": "Tu as multiplié les deux termes : on met $p(1-p)$ en facteur, il reste $(1-p)+p$.",
+							"label": "Produit des termes"
+						},
+						{
+							"answer": "p",
+							"message": "La parenthèse $\\left( 1 - p \\right) + p$ vaut $1$ : il reste le facteur commun $p \\left( 1 - p \\right)$, pas $p$ seul.",
+							"label": "p"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as gardé la seule parenthèse $(1-p)+p=1$ : n'oublie pas le facteur commun $p(1-p)$.",
+							"label": "1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(0-p)^2=p^2$, et le facteur commun aux deux termes est $p(1-p)$.",
+					"$(1-p)+p=1$, donc $V(X)=\\textcolor{{{color:primary.0}}}{p(1-p)}$."
+				]
+			},
+			"hint": "Que vaut $(1-p)+p$ ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : $P(X=1)=p$, $P(X=0)=1-p$ et $E(X)=p$. On démontre que $\\sigma(X)=\\sqrt{p(1-p)}$.\n\nOn rappelle : $V(X)=\\sum P(X=x_i)\\left(x_i-E(X)\\right)^2$ et $\\sigma(X)=\\sqrt{V(X)}$.\n\nOn a démontré que $V(X)=p(1-p)$. Complète.\n\n$\\sigma(X)=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{p(1-p)}",
+					"expectedErrors": [
+						{
+							"answer": "p(1-p)",
+							"message": "Tu as donné la variance : l'écart type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "\\sqrt{p}",
+							"message": "La racine d'un produit n'est pas le produit des racines retirées : $\\sigma(X)=\\sqrt{V(X)}$ tout entier.",
+							"label": "Racine de p"
+						},
+						{
+							"answer": "p",
+							"message": "La racine d'un produit n'est pas le produit des racines retirées : $\\sigma(X)=\\sqrt{V(X)}$ tout entier.",
+							"label": "p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart type est la racine carrée de la variance.",
+					"$\\sigma(X)=\\sqrt{V(X)}=\\textcolor{{{color:primary.0}}}{\\sqrt{p(1-p)}}$."
+				]
+			},
+			"hint": "Comment passe-t-on de la variance à l'écart type ?"
+		},
+		{
+			"statement": "On lance un dé équilibré à ${{d}}$ faces, et $X$ vaut $1$ si on obtient ${{d}}$, $0$ sinon : $X$ suit la loi de Bernoulli de paramètre $p=\\dfrac{1}{ {{d}} }$.\n\nEn utilisant $\\sigma(X)=\\sqrt{p(1-p)}$, donne la valeur exacte de $\\sigma(X)$.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|4|6|7|8"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\sqrt{ {{eval:d-1}} }}{ {{d}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:d-1}} }{ {{eval:d*d}} }",
+							"message": "Tu as donné la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "\\frac{1}{\\sqrt{ {{d}} }}",
+							"message": "Tu as pris la racine de $p$ seul : $\\sigma(X)=\\sqrt{p(1-p)}$.",
+							"label": "Racine de p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$p(1-p)=\\dfrac{1}{ {{d}} }\\times\\dfrac{ {{eval:d-1}} }{ {{d}} }=\\dfrac{ {{eval:d-1}} }{ {{eval:d*d}} }$.",
+					"$\\sigma(X)=\\sqrt{\\dfrac{ {{eval:d-1}} }{ {{eval:d*d}} }}=\\textcolor{{{color:primary.0}}}{\\dfrac{\\sqrt{ {{eval:d-1}} }}{ {{d}} }}$."
+				]
+			},
+			"hint": "Calcule d'abord $p(1-p)$, puis prends la racine carrée."
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : $P(X=1)=p$, $P(X=0)=1-p$ et $E(X)=p$. On démontre que $\\sigma(X)=\\sqrt{p(1-p)}$.\n\nOn rappelle : $V(X)=\\sum P(X=x_i)\\left(x_i-E(X)\\right)^2$ et $\\sigma(X)=\\sqrt{V(X)}$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- $X$ prend la valeur $1$ avec la probabilité $p$, la valeur $0$ avec la probabilité $1-p$, et $E(X)=p$.\n- Par définition, $V(X)=p(1-p)^2+(1-p)(0-p)^2=p(1-p)^2+(1-p)p^2$.\n- On met $p(1-p)$ en facteur : $V(X)=p(1-p)\\left[(1-p)+p\\right]=p(1-p)$.\n- L'écart type est la racine de la variance : $\\sigma(X)=\\sqrt{p(1-p)}$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On part de la loi de $X$ et de son espérance, puis on calcule la variance.",
+					"Conclusion : $\\textcolor{{{color:primary.0}}}{\\sigma(X)=\\sqrt{p(1-p)}}$."
+				]
+			},
+			"hint": "Avant la variance, il faut connaître la loi de $X$ et son espérance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : écriture juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : sans carrés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "p(1 − p)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["p(1-p)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "(1 − p)p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1-p)p"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["p"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse $\\left( 1 - p \\right) + p$ vaut $1$ : il reste le facteur commun $p \\left( 1 - p \\right)$, pas $p$ seul."
+			}
+		},
+		{
+			"description": "√(p(1 − p))",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{p(1-p)}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : variance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["p(1-p)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "d = 6 : √5/6",
+			"variationIndex": 3,
+			"variables": {
+				"d": "6"
+			},
+			"answers": ["\\frac{\\sqrt{5}}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 5/36",
+			"variationIndex": 3,
+			"variables": {
+				"d": "6"
+			},
+			"answers": ["\\frac{5}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

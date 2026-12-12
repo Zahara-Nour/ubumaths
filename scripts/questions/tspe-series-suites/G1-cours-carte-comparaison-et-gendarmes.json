@@ -1,0 +1,43 @@
+{
+	"id": "2ed8e810-b514-45b4-8765-5a5adf129c4b",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TSPE-381"
+	},
+	"title": "Cours : énoncer les théorèmes de comparaison et des gendarmes",
+	"description": "Carte de cours : théorèmes de comparaison et théorème des gendarmes",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce les théorèmes de comparaison pour les limites infinies de suites.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $(u_n)$, $(v_n)$ et $(w_n)$ trois suites.\n\n- Si $u_n\\leqslant v_n$ à partir d\\'un certain rang et si $\\lim\\limits_{n\\to+\\infty}u_n=+\\infty$, alors $\\lim\\limits_{n\\to+\\infty}v_n=+\\infty$.\n- Si $u_n\\leqslant v_n$ à partir d\\'un certain rang et si $\\lim\\limits_{n\\to+\\infty}v_n=-\\infty$, alors $\\lim\\limits_{n\\to+\\infty}u_n=-\\infty$.",
+					"**Théorème des gendarmes** : si $v_n\\leqslant u_n\\leqslant w_n$ à partir d\\'un certain rang et si $(v_n)$ et $(w_n)$ convergent vers le même réel $\\ell$, alors $(u_n)$ converge vers $\\ell$."
+				]
+			},
+			"hint": "Une suite plus grande qu\\'une suite qui tend vers $+\\infty$…"
+		},
+		{
+			"statement": "Énonce le théorème des gendarmes pour les suites.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $(u_n)$, $(v_n)$ et $(w_n)$ trois suites.\n\n- Si $u_n\\leqslant v_n$ à partir d\\'un certain rang et si $\\lim\\limits_{n\\to+\\infty}u_n=+\\infty$, alors $\\lim\\limits_{n\\to+\\infty}v_n=+\\infty$.\n- Si $u_n\\leqslant v_n$ à partir d\\'un certain rang et si $\\lim\\limits_{n\\to+\\infty}v_n=-\\infty$, alors $\\lim\\limits_{n\\to+\\infty}u_n=-\\infty$.",
+					"**Théorème des gendarmes** : si $v_n\\leqslant u_n\\leqslant w_n$ à partir d\\'un certain rang et si $(v_n)$ et $(w_n)$ convergent vers le même réel $\\ell$, alors $(u_n)$ converge vers $\\ell$."
+				]
+			},
+			"hint": "Deux suites qui encadrent la troisième et qui ont la même limite."
+		}
+	],
+	"testSpecs": []
+}

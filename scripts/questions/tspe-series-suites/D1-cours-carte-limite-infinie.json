@@ -1,0 +1,43 @@
+{
+	"id": "3352c46f-099b-4529-aff5-25092637dd9b",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > définition",
+		"point": "TSPE-378"
+	},
+	"title": "Cours : énoncer la définition d'une suite qui tend vers l'infini",
+	"description": "Carte de cours : définition de la limite +∞ (et −∞) d'une suite",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la définition de « la suite $(u_n)$ tend vers $+\\infty$ ».",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La suite $(u_n)$ **tend vers $+\\infty$** si tout intervalle de la forme $[A\\,;+\\infty[$ contient tous les termes $u_n$ à partir d\\'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=+\\infty$.",
+					"Elle **tend vers $-\\infty$** si tout intervalle de la forme $]-\\infty\\,;A]$ contient tous les termes $u_n$ à partir d\\'un certain rang."
+				]
+			},
+			"hint": "Pense à un intervalle $[A\\,;+\\infty[$, aussi loin que l\\'on veut."
+		},
+		{
+			"statement": "Énonce la définition de « la suite $(u_n)$ tend vers $-\\infty$ ».",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La suite $(u_n)$ **tend vers $+\\infty$** si tout intervalle de la forme $[A\\,;+\\infty[$ contient tous les termes $u_n$ à partir d\\'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=+\\infty$.",
+					"Elle **tend vers $-\\infty$** si tout intervalle de la forme $]-\\infty\\,;A]$ contient tous les termes $u_n$ à partir d\\'un certain rang."
+				]
+			},
+			"hint": "Pense à un intervalle $]-\\infty\\,;A]$, aussi loin que l\\'on veut."
+		}
+	],
+	"testSpecs": []
+}

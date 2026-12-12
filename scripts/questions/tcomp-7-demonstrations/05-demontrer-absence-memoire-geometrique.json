@@ -1,0 +1,312 @@
+{
+	"id": "d3b10d41-5fa7-4b2c-8856-9bb34b4cb24e",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-307"
+	},
+	"title": "Démontrer que la loi géométrique est sans mémoire",
+	"description": "Sens direct : P(X > n) = (1 − p)ⁿ (choix), probabilité conditionnelle (choix), quotient (case), étapes à ranger ; réciproque : P(X > n) = qⁿ (case), P(X = k) = q^(k−1)(1 − q) (case)",
+	"grades": ["T_COMP"],
+	"level": 5,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi géométrique de paramètre $p$ : $X$ est le rang du premier succès dans une répétition d'épreuves de Bernoulli indépendantes de paramètre $p$. On démontre que, pour tous entiers naturels $m$ et $n$, $P_{X>m}(X>m+n)=P(X>n)$.\n\nPourquoi a-t-on $P(X>n)=(1-p)^n$ ?\n\n```choix\n- Parce que $X>n$ signifie que les $n$ premières épreuves sont des échecs, indépendants, de probabilité $1-p$ chacun.\n- Parce que $X>n$ signifie que les $n$ premières épreuves sont des succès, indépendants, de probabilité $1-p$ chacun.\n- Parce que $X>n$ signifie que la $n$-ième épreuve est un échec, de probabilité $1-p$, à la puissance $n$.\n- Parce que $X>n$ signifie qu'il y a $n$ échecs en tout, de probabilité $1-p$ chacun.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier succès arrive après le rang $n$ : aucune des $n$ premières épreuves n'est un succès.",
+					"Ces $n$ échecs sont indépendants, de probabilité $1-p$ : $\\textcolor{{{color:primary.0}}}{P(X>n)=(1-p)^n}$."
+				]
+			},
+			"hint": "Si le premier succès arrive après le rang $n$, que s'est-il passé aux $n$ premières épreuves ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi géométrique de paramètre $p$ : $X$ est le rang du premier succès dans une répétition d'épreuves de Bernoulli indépendantes de paramètre $p$. On démontre que, pour tous entiers naturels $m$ et $n$, $P_{X>m}(X>m+n)=P(X>n)$.\n\nOn écrit $P_{X>m}(X>m+n)=\\dfrac{P(X>m+n)}{P(X>m)}$. Pourquoi le numérateur est-il $P(X>m+n)$ ?\n\n```choix\n- Parce que l'événement $X>m+n$ est inclus dans $X>m$ : leur intersection est $X>m+n$.\n- Parce que les événements $X>m+n$ et $X>m$ sont indépendants : leur intersection est $X>m+n$.\n- Parce que les événements $X>m+n$ et $X>m$ sont incompatibles : leur intersection est $X>m+n$.\n- Parce que l'événement $X>m$ est inclus dans $X>m+n$ : leur intersection est $X>m+n$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_{X>m}(X>m+n)=\\dfrac{P\\left((X>m+n)\\cap(X>m)\\right)}{P(X>m)}$.",
+					"Si $X>m+n$, alors $X>m$ : $\\textcolor{{{color:primary.0}}}{(X>m+n)\\cap(X>m)=(X>m+n)}$."
+				]
+			},
+			"hint": "Si $X>m+n$, a-t-on forcément $X>m$ ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi géométrique de paramètre $p$ : $X$ est le rang du premier succès dans une répétition d'épreuves de Bernoulli indépendantes de paramètre $p$. On démontre que, pour tous entiers naturels $m$ et $n$, $P_{X>m}(X>m+n)=P(X>n)$.\n\nOn a $P(X>k)=(1-p)^k$ pour tout entier naturel $k$. Complète.\n\n$P_{X>m}(X>m+n)=\\dfrac{(1-p)^{m+n}}{(1-p)^m}=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(1-p)^n",
+					"expectedErrors": [
+						{
+							"answer": "(1-p)^{2m+n}",
+							"message": "On divise des puissances de même base : on soustrait les exposants, $(m+n)-m=n$.",
+							"label": "Exposants additionnés"
+						},
+						{
+							"answer": "(1-p)^m",
+							"message": "Tu as soustrait dans le mauvais sens : $\\left( m + n \\right) - m = n$.",
+							"label": "(1 − p)^m"
+						},
+						{
+							"answer": "1",
+							"message": "Le quotient vaut $1$ seulement si $n=0$ : soustrais les exposants, $(m+n)-m$.",
+							"label": "1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quotient de deux puissances de même base : $\\dfrac{a^{m+n}}{a^m}=a^{(m+n)-m}=a^n$.",
+					"$P_{X>m}(X>m+n)=\\textcolor{{{color:primary.0}}}{(1-p)^n}=P(X>n)$ : la loi géométrique est sans mémoire."
+				]
+			},
+			"hint": "Comment simplifie-t-on $\\dfrac{a^{m+n}}{a^m}$ ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi géométrique de paramètre $p$ : $X$ est le rang du premier succès dans une répétition d'épreuves de Bernoulli indépendantes de paramètre $p$. On démontre que, pour tous entiers naturels $m$ et $n$, $P_{X>m}(X>m+n)=P(X>n)$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- $X>k$ signifie $k$ échecs de suite, donc $P(X>k)=(1-p)^k$ pour tout entier naturel $k$.\n- Comme $X>m+n$ entraîne $X>m$, $P_{X>m}(X>m+n)=\\dfrac{P(X>m+n)}{P(X>m)}$.\n- Donc $P_{X>m}(X>m+n)=\\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n$.\n- On reconnaît $P(X>n)$ : la loi géométrique est sans mémoire.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On calcule $P(X>k)$, puis la probabilité conditionnelle.",
+					"Conclusion : $\\textcolor{{{color:primary.0}}}{P_{X>m}(X>m+n)=P(X>n)}$."
+				]
+			},
+			"hint": "La démonstration commence par le calcul de $P(X>k)$."
+		},
+		{
+			"statement": "Réciproque. Soit $X$ une variable aléatoire à valeurs dans $\\{1, 2, 3, \\ldots\\}$, **sans mémoire** : $P_{X>m}(X>m+n)=P(X>n)$ pour tous entiers naturels $m$ et $n$. On pose $u_n=P(X>n)$ et $q=P(X>1)$, avec $0<q<1$. On démontre que $X$ suit une loi géométrique.\n\nAvec $m=n$ et un pas de $1$, l'absence de mémoire donne $P(X>n+1)=P(X>n)\\times P(X>1)$, soit $u_{n+1}=q\\,u_n$. De plus $u_0=P(X>0)=1$. Complète.\n\n$u_n=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "q^n",
+					"expectedErrors": [
+						{
+							"answer": "q^{n+1}",
+							"message": "Vérifie $n=0$ : $u_0=P(X>0)=1$, et $q^{0+1}=q$ ne vaut pas $1$.",
+							"label": "q^(n+1)"
+						},
+						{
+							"answer": "nq",
+							"message": "La suite est géométrique ($u_{n+1}=q\\,u_n$), pas arithmétique : son terme général est une puissance.",
+							"label": "nq"
+						},
+						{
+							"answer": "q^{n-1}",
+							"message": "Vérifie $n=1$ : $u_1=P(X>1)=q$, et $q^{1-1}=1$ ne vaut pas $q$.",
+							"label": "q^(n−1)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(u_n)$ est géométrique de raison $q$ et de premier terme $u_0=1$.",
+					"Donc $u_n=u_0\\times q^n=\\textcolor{{{color:primary.0}}}{q^n}$, soit $P(X>n)=q^n$."
+				]
+			},
+			"hint": "Quelle est la nature de la suite $(u_n)$ si $u_{n+1}=q\\,u_n$ ?"
+		},
+		{
+			"statement": "Réciproque. Soit $X$ une variable aléatoire à valeurs dans $\\{1, 2, 3, \\ldots\\}$, **sans mémoire** : $P_{X>m}(X>m+n)=P(X>n)$ pour tous entiers naturels $m$ et $n$. On pose $u_n=P(X>n)$ et $q=P(X>1)$, avec $0<q<1$. On démontre que $X$ suit une loi géométrique.\n\nOn a démontré que $P(X>n)=q^n$ pour tout entier naturel $n$. Pour $k\\geqslant1$, $P(X=k)=P(X>k-1)-P(X>k)$. Complète, en mettant $q^{k-1}$ en facteur.\n\n$P(X=k)=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "q^{k-1}(1-q)",
+					"expectedErrors": [
+						{
+							"answer": "q^k(1-q)",
+							"message": "Tu as pris $q^k$ au lieu de $q^{k - 1}$ : $P \\left( X > k - 1 \\right) - P \\left( X > k \\right) = q^{k - 1} - q^k = q^{k - 1} \\left( 1 - q \\right)$.",
+							"label": "q^k(1 − q)"
+						},
+						{
+							"answer": "q^{-1}",
+							"message": "On ne soustrait pas les exposants : on met $q^{k-1}$ en facteur, $q^{k-1}-q^k=q^{k-1}(1-q)$.",
+							"label": "Exposants soustraits"
+						},
+						{
+							"answer": "1-q",
+							"message": "Tu as oublié le facteur $q^{k-1}$ : $q^{k-1}-q^k=q^{k-1}(1-q)$.",
+							"label": "1 − q"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=k)=q^{k-1}-q^k=q^{k-1}(1-q)$.",
+					"Avec $p=1-q$ : $P(X=k)=\\textcolor{{{color:primary.0}}}{(1-p)^{k-1}p}$ : $X$ suit la loi géométrique de paramètre $p=1-q$."
+				]
+			},
+			"hint": "Écris $q^k=q^{k-1}\\times q$, puis factorise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : n échecs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : n succès",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : inclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : indépendance",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(1 − p)^n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(1-p)^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (1 − p)^m",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(1-p)^m"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait dans le mauvais sens : $\\left( m + n \\right) - m = n$."
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "q^n",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["q^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : q^(n+1)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["q^{n+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nq",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["nq"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est géométrique ($u_{n+1}=q\\,u_n$), pas arithmétique : son terme général est une puissance."
+			}
+		},
+		{
+			"description": "q^(k−1)(1 − q)",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["q^{k-1}(1-q)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "(1 − q)q^(k−1)",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(1-q)q^{k-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : q^k(1 − q)",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["q^k(1-q)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $q^k$ au lieu de $q^{k - 1}$ : $P \\left( X > k - 1 \\right) - P \\left( X > k \\right) = q^{k - 1} - q^k = q^{k - 1} \\left( 1 - q \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : 1 − q",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1-q"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

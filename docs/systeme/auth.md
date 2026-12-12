@@ -219,7 +219,10 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
 10. `reservedAreasHandle` (`src/lib/server/reservedAreasHandle.ts`) — espaces réservés, par identifiant de route : `/dev` admin seul (vrai compte admin ou prof élevé ; prof non élevé → `/dashboard/elevate?redirect=…`), `/aide-ecriture` prof seul (un vrai compte admin reçoit 403) ; visiteur → `/auth/login` (401 en écriture), sinon 403. Dans le hook et non dans un layout : ni les loads de page parallèles ni les actions n'y échappent. ⚠️ En navigation côté client, le hook ne tourne que si le navigateur demande `__data.json` : chaque espace a donc son `+layout.server.ts`, qui force cette requête et refait le contrôle (`checkReservedArea`). Un load universel (`+page.ts`) ou une requête Supabase faite dans le navigateur n'y passent pas : **aucune donnée sensible par là sous `/dev`**.
 11. `csrfHandle` — `Origin` doit correspondre à `Host` pour POST/PUT/PATCH/DELETE. Un appel sans `Origin` ni `Host` (appel interne) passe, de même le webhook `/api/webhooks/brevo` sans `Origin` (serveur à serveur, gardé par son secret ; `SERVER_WEBHOOK_PATHS`). **Les deux protections CSRF sont gardées, c'est voulu** (décision de David du 2026-11-03, écart T9) : le contrôle `csrf` de SvelteKit (options de `sveltekit()`, `vite.config.ts`) ne vérifie que les corps de formulaire (`application/x-www-form-urlencoded`, `multipart/form-data`, `text/plain`) et, depuis SvelteKit 3, les requêtes **sans `Content-Type`** — une mutation d'une autre origine, ou sans `Origin`, est alors refusée (403) ; `csrfHandle` couvre en plus les requêtes JSON des routes d'API. Ne pas retirer l'un en le croyant redondant.
 12. `securityHeadersHandle` — CSP, HSTS (prod), `X-Frame-Options`, `Referrer-Policy` (`strict-origin-when-cross-origin`, mais `strict-origin` sur les pages dont l'adresse porte un jeton : carnet, invitation, cours particulier, cahier, consentement parental ; liste dans `src/lib/server/referrer-policy.ts`, écart L148), `Cache-Control: private, no-store` si connecté ou cookie posé, consignes des caches de CDN (`CDN-Cache-Control`, `Vercel-CDN-Cache-Control`, qui passent avant `Cache-Control`) retirées (`makePrivate`). **`'unsafe-eval'` reste dans `script-src`, c'est voulu** (décision de David du 2026-11-03, écart T6, mesuré en local) : le WASM du compilateur Typst (wasm-bindgen) appelle `new Function` (`return 0`, `return true`, `path ⟂ return path`…) et `'wasm-unsafe-eval'` seul le casse (`EvalError`). Le limiter aux pages PDF ne tient pas : la CSP est fixée au premier chargement du document, et la navigation côté client garde celle de la page de départ (12 routes chargent Typst). Le gain serait d'ailleurs faible tant que `'unsafe-inline'` reste : un script injecté n'a pas besoin d'`eval`. Le vrai levier serait des nonces à la place de `'unsafe-inline'` (futur chantier, non ouvert). Autres appels à `eval` repérés, à corriger si l'on retire un jour `'unsafe-eval'` : les défis navadra (`challenge-variables.ts`) et Plotly (prendre `plotly-strict`). Le worker Pyodide n'est pas soumis à la CSP de la page (le bac à sable JavaScript de Blockly, retiré le 2026-11-16, l'était aussi ; ADR 0039).
-13. `errorMonitoringHandle` — erreurs et requêtes lentes (> 3 s) vers `error_logs`.
+13. `errorMonitoringHandle` — erreurs et requêtes lentes (> 3 s) vers `error_logs` ; au plus une
+    ligne de requête lente toutes les 10 s par serveur, qui compte les autres
+    (`skipped_since_last`, `slowRequestGate.ts`) : une écriture par requête lente aggravait une
+    base déjà lente (2026-12-11).
 
 ### Session et cookies SSR
 
@@ -235,6 +238,12 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   délai max 15 s). Jeton refusé ou absent → `{ user: null }` ; délai dépassé, réseau coupé ou
   serveur d'auth en 5xx (`isAuthServerUnavailable`) → `{ user: null, unavailable: true }`.
   **Jamais `getSession()`** : elle lit le cookie sans le vérifier.
+  **Une seule vérification par requête** : la première réponse (celle du hook) est gardée et
+  rendue à tous les appels suivants de la même requête (pages, layouts, `requireAuth`, journal
+  des erreurs), jamais d'une requête à l'autre. Avant le 2026-12-12, chaque appel redemandait au
+  serveur d'auth ; un second appel pendant une lenteur rendait « pas connecté » et la page
+  renvoyait vers la connexion. Conséquence : après un changement de session (connexion, déconnexion,
+  nouveau mot de passe), **rediriger** ; ne jamais relire `safeGetSession()` dans la même requête.
 - `userProfileHandle` (`src/lib/server/userProfileHandle.ts`) charge le profil par
   `loadUserProfile` (`select('*')` sur `profiles`, délai max 10 s), qui distingue trois issues :
   - **trouvé** → `locals.profile` ;

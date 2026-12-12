@@ -6,16 +6,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3885 (rangement du lot 5, migration jouée)._
+_Mis à jour le 2026-12-12, après la publication du lot 7._
 
-- **État** : lots 0a-4 publiés (149 / 179 points). Lot 5 « intégration et notion de solution » (§ 13) : 5 brouillons
-  en prod, rangés et tagués (245, 268, 269, 273, 278).
-- **Prochaine action** : relecture par David dans `/dev/modeles` (adresses en fin de § 13), compter les verdicts en
-  base, puis `publier-lot.ts` (simulation, puis David `--publier`).
-- **En attente de David** : la relecture des 5 brouillons.
-- **Pièges en cours** : messages d'erreurs prévues réécrits (`F(0)` → `F\left( 0 \right)`, espaces autour de `=`,
-  `+`) ; liste de valeurs `-1|1` ; e¹ écrit `e` ; reste ensuite : Bernoulli et géométrique, démonstrations, densité,
-  statistique (§ 13).
+- **État** : lots 0a-7 publiés (167 / 179 points). Lot 7 « démonstrations » (§ 15) relu par David et publié le
+  2026-12-12.
+- **Prochaine action** : phase 0 du lot 8 « lois à densité » (308, 309, 310, 371, 311, 374, 312, 375), après
+  recomptage en prod des points sans modèle publié ; puis statistique (201, 202, 331, 327).
+- **En attente de David** : rien.
+- **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
+  `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
+  sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
 - **Worktree / branche** : aucun (le prochain lot en ouvrira un).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
@@ -524,3 +524,210 @@ Mergé (#3885). `db:migrate` joué le 2026-12-12 par la session `series-1spe-exp
 Relecture : `/dev/modeles?noeud=T_COMP~e27a4755-c362-4e46-b5e1-3ee2581dabe3&statut=draft` (branche « Intégration » :
 I2-I5) et `/dev/modeles?noeud=T_COMP~aa4502ec-8825-4779-aaad-9911829c204f&statut=draft` (branche « Équations
 différentielles » : I1).
+
+Relu par David (« je valide la relecture », 2026-12-12), aucun verdict « À revoir » en base. `publier-lot.ts` :
+simulation 5/5, puis `--publier` lancé par David ; relu en base : 5 modèles `published`.
+
+## 14. Lot 6 « Bernoulli et loi géométrique » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **25 points** sans modèle publié (154 / 179), en quatre groupes : Bernoulli et loi
+géométrique (287, 360, 293, 364, 366, 294, 300), démonstrations (304, 369, 305, 306, 307, 329), lois à densité
+(308-312, 371, 374, 375), statistique (201, 202, 331, 327). Lot 6 = Bernoulli et géométrique.
+
+Candidats relus sur les nœuds des sept points (« schéma de Bernoulli », « loi géométrique », « absence de mémoire »,
+« espérance »), tous écartés : chacun porte déjà un point T_COMP (un seul par programme) : ef34cc66 (286), 4ccf75c2
+(358), 1043c29e (359), 77498f1b (295), bacd052e (292), 9fa1b0e9 (289), 4ff9d049 (367), ea8d7ae6 (368), 76b4061b
+(365), 13e2d419 (298), 7d3632bb (301). Galton (a29488bc, 36248788) et ae383e7c : simulation, pas le point. Les 20
+modèles de 1re spé du nœud « espérance » : loi donnée par un tableau (§ 2, ne correspondent pas à 300). 42bb2d66
+(arbre de trois épreuves, pondérations à compléter) porte 303. Points voisins à ne pas refaire : 286 (épreuve de
+Bernoulli), 295 et 368 (identifier la loi), 298 (calculer P(X = k)), 301 (utiliser l'absence de mémoire en
+situation), 303 (probabilités sur l'arbre), 365 (E = 1/p seule).
+
+Bornes : `tcomp.json`. 287 : n quelconque (lecture déduite). 293 : rang du premier succès, k ⩾ 1. 364 :
+P(X = k) = (1 − p)ᵏ⁻¹ p. 294 : P_{X > m}(X > m + n) = P(X > n). 300 : espérances des seules lois uniforme, Bernoulli,
+binomiale (np admise), géométrique (1/p admise).
+Outils (classe B, aucun neuf) : ` ```probtree `, ` ```loi ` avec `X ~ G(p)` (parseur : tableau k = 1 à 10 puis « … »,
+diagramme à vérifier au rendu), case choix, case nombre, case expression en k.
+
+| #   | Point | Sous-notion (nœud)  | Modèle                                             | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                                                              |
+| --- | ----- | ------------------- | -------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1  | 287   | schéma de Bernoulli | Cours : qu'est-ce qu'un schéma de Bernoulli ?      | 1    | définition (choix : n épreuves de Bernoulli identiques et indépendantes ; distracteurs : « qui s'enchaînent », « de probabilités différentes », « une seule épreuve ») ; tirages avec / sans remise : schéma de Bernoulli ? (choix, avec la raison) ; p qui change d'un essai à l'autre (choix : non) ; n grand (50 lancers) : combien d'épreuves ? (case) |
+| G2  | 360   | schéma de Bernoulli | L'arbre d'un schéma de Bernoulli                   | 2    | arbre n = 3 dessiné : combien de chemins ? (8) ; combien de chemins à exactement k succès ? (case, lu sur l'arbre) ; probabilité d'un chemin donné (S, S̄, S) = p²(1 − p) (case exacte) ; pourquoi les mêmes pondérations à chaque niveau ? (choix : épreuves identiques et indépendantes) ; sans dessin, n = 4 à 10 : nombre de chemins 2ⁿ (case)          |
+| G3  | 293   | loi géométrique     | Cours : la loi géométrique, rang du premier succès | 1    | X compte… (choix : le rang du premier succès ; le nombre de succès, le nombre d'échecs) ; valeurs possibles (choix : {1 ; 2 ; 3 ; …}, {0 ; 1 ; 2 ; …}, {1 ; … ; n}) ; « X = 3 signifie… » (choix : échec, échec, succès) ; situation (lancer un dé jusqu'au 6) : « X = 1 » veut dire… (choix)                                                              |
+| G4  | 364   | loi géométrique     | L'expression de P(X = k) pour une loi géométrique  | 2    | formule (choix : (1 − p)ᵏ⁻¹ p ; (1 − p)ᵏ p, pᵏ⁻¹(1 − p), coefficient binomial) ; p donné (0,2 ; 1/6…) : écrire P(X = k) en fonction de k (case expression) ; P(X = 1) = p (case) ; P(X = k + 1) / P(X = k) (case : 1 − p, suite géométrique de raison 1 − p)                                                                                               |
+| G5  | 366   | loi géométrique     | Le diagramme en bâtons d'une loi géométrique       | 2    | ` ```loi ` `X ~ G(p)` dessiné : lire p (hauteur du premier bâton, case) ; allure (choix : bâtons qui décroissent, premier = p ; distracteurs : en cloche, constants) ; deux diagrammes G(p₁), G(p₂) : lequel a le plus grand p ? (choix) ; bâton le plus haut (choix : k = 1 toujours)                                                                     |
+| G6  | 294   | absence de mémoire  | Cours : la loi géométrique est sans mémoire        | 2    | énoncé (choix : P_{X > m}(X > m + n) = P(X > n) ; distracteurs P(X > m + n), P(X > m), P(X = n)) ; phrase (choix : avoir échoué m fois ne change pas les chances pour la suite) ; « après 10 échecs, le succès devient plus probable » (choix : faux) ; P(X > n) donné → P_{X > m}(X > m + n) (case, même nombre)                                          |
+| G7  | 300   | espérance           | Utiliser l'espérance d'une loi dans un problème    | 3    | jeu : X ~ B(n ; p), gain par succès g, mise m : gain moyen (case) puis favorable ? (choix) ; nombre moyen d'essais 1/p × coût d'un essai (case) ; dé à n faces, gain = le numéro : E = (n + 1)/2, mise équitable (case) ; deux stratégies (binomiale contre géométrique, ou deux p) : laquelle choisir en moyenne ? (choix)                                |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L23 Découpage : un modèle par point, 7 modèles dans un seul lot. [oui]
+- L24 G2 (360) ne fait **pas** compléter les pondérations (déjà fait par 42bb2d66, qui porte 303) : il compte les
+  chemins, lit un chemin et le calcule. Arbre dessiné pour n ⩽ 3 seulement ; au-delà, 2ⁿ sans dessin. [oui]
+- L25 G4 (364) : réponse « P(X = k) en fonction de k » dans une case d'expression (0,8ᵏ⁻¹ × 0,2 et ses formes
+  égales comptées justes). Les valeurs numériques restent à 298. [oui]
+- L26 G6 (294) : la variation « après 10 échecs, le succès devient plus probable » (l'erreur du joueur au casino),
+  pour donner du sens à l'énoncé. [oui]
+- L27 G7 (300) : E(B(n ; p)) = np et E(G(p)) = 1/p utilisées sans les redémontrer (admises au BO) ; une seule loi
+  par variation sauf la comparaison de deux stratégies. [oui]
+
+**Décisions (David, 2026-12-12)** : « je valide », les cinq recommandations L23-L27.
+
+Écrit : `docs/wip/questions/lot-tcomp-6-bernoulli-geometrique.py` → `scripts/questions/tcomp-6-bernoulli-geometrique/`
+(7 fichiers, champ `rangement`). Simulation `create-questions` toute verte (74 specs) ; 452 formules distinctes des
+aperçus passées à `validateLatex` + accolades : 0 problème (hors `\unit{€}`, macro de l'appli). Pièges vus : `{{p}}`
+d'une variable décimale s'affiche `0.2` dans un message (même `{{eval:p;d}}`) → message sans valeur décimale ; un
+exposant `2^{ {{n}} }` est réécrit `2^6`, `$np$` → `$n p$`, `\dfrac{ {{n}} }{2}` → `\dfrac{6}{2}` dans les messages ;
+`0,8^{k−1} × 0,2` jugé « forme non optimale » (ordre des facteurs) → `constraints.products: off` sur G4 ; `2ⁿ` et
+`n²` égaux pour n = 4 → condition `n != 4`. Diagramme de G5 en ` ```barres ` (valeurs cachées, axe gradué), pas en
+` ```loi ` (le tableau donnerait p). Essai en base locale (copie hors du dossier du lot) : 7 brouillons, plus 5 copies
+à une variation ; aperçu admin vu à l'écran (`pnpm voir --chrome --ordi`) : arbre de G2 (virgules décimales), bâtons
+de G5 (lecture de p, deux diagrammes), case d'expression de G4, choix de G3 et G7, 0 erreur de console. Corrigé
+après l'écran : la bonne réponse de G3 et de G7 se repérait à sa forme (chemin écrit, chiffres) → choix parallèles,
+méthode sûre de G7 tirée au sort ; axe du diagramme de Y nommé « P(Y = k) ».
+
+PR des fichiers mergée (#3891).
+Brouillons créés en prod par David le 2026-12-12 : c9413261 (G1), 4d0ee639 (G2), 592249c4 (G3), 6ed30b1a (G4),
+162adccd (G5), c8e91340 (G6), fea56448 (G7), relus en base (draft, T_COMP, sans nœud ni point, niveaux
+1-2-1-2-2-2-3). Migration générée `20261212115847_questions_tcomp_6_bernoulli_geometrique_rangement_tags.sql` et sa
+fixture : aucun refus ; `migrations-rangement-tags` vert (449), **rouge sans la migration** (5 tests du lot).
+Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
+`security-auditor` : aucun finding bloquant (logique SQL identique au lot 5 ; non bloquants déjà admis au lot 5 :
+transaction implicite de `db push`, verrou bref de `disable trigger`).
+
+Mergé (#3892). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; relu en prod : les 7 brouillons sur
+leur nœud, un point chacun. Relecture :
+`/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft` (branche « Probabilités »).
+
+Relu par David (« je valide la relecture », 2026-12-12), aucun verdict « À revoir » en base. `publier-lot.ts` :
+simulation 7/7, puis `--publier` lancé par David ; relu en base : 7 modèles `published`.
+
+## 15. Lot 7 « démonstrations » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **18 points** sans modèle publié (161 / 179), en trois groupes : démonstrations (304,
+369, 305, 306, 307, 329), lois à densité (308-312, 371, 374, 375), statistique (201, 202, 331, 327). Lot 7 =
+démonstrations, suivant l'ordre du § 5. Aucun brouillon en attente sur ces points.
+
+Candidats relus sur les nœuds des six points, tous écartés : 4ccf75c2 (358, E = p sans démonstration), 1043c29e
+(359, σ calculé), b71b4874 (357, E de l'uniforme utilisée), dbee4649 (291), c8e91340 (294) et 7d3632bb (301) (absence
+de mémoire énoncée ou utilisée, pas démontrée). 040b57c3 et 3e797f0a (Tle spé) démontrent par la somme de variables
+de Bernoulli et la linéarité, ce que P2 exclut pour T_COMP. f88cc70d et 43f1fd84 (T_TECHNO) explorent la somme des
+carrés sur des nombres, sans démonstration.
+
+Bornes : `tcomp.json`, aucune borne propre (« démonstration possible » du BO) sauf 306 : n ⩽ 3. Lecture du BO
+(p. 11) : E et σ de Bernoulli, E de l'uniforme, E de la binomiale pour n ⩽ 3 par le calcul direct (P2), absence de
+mémoire de la loi géométrique (« caractérisation »), droite des moindres carrés (p. 12). Savoirs de 1re spé mobilisés :
+définition de la variance, somme 1 + 2 + … + n, minimum d'un trinôme en −b/(2a), suites géométriques.
+Format (§ 3 et lot 3) : celui de 040b57c3 : étapes à compléter (case), justification (choix), exemple chiffré
+(case), étapes à ranger (` ```ranger `). Outils (classe B, aucun neuf).
+
+| #   | Point | Sous-notion (nœud)    | Modèle                                                 | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                              |
+| --- | ----- | --------------------- | ------------------------------------------------------ | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DM1 | 304   | schéma de Bernoulli   | Démontrer l'espérance d'une loi de Bernoulli           | 3    | valeurs de X et leurs probabilités (choix : 1 avec p, 0 avec 1 − p) ; E(X) = 1 × p + 0 × (1 − p) = ? (case : p) ; pourquoi le terme 0 × (1 − p) disparaît (choix) ; étapes à ranger                                                                                                                                        |
+| DM2 | 369   | schéma de Bernoulli   | Démontrer l'écart type d'une loi de Bernoulli          | 4    | V(X) = p(1 − p)² + (1 − p)(0 − p)² (choix parmi des écritures fausses) ; mise en facteur p(1 − p)[(1 − p) + p] = ? (case : p(1 − p)) ; σ = ? (case : √(p(1 − p))) ; exemple p tiré (case, σ exacte) ; étapes à ranger                                                                                                      |
+| DM3 | 305   | loi uniforme discrète | Démontrer l'espérance de la loi uniforme sur {1, …, n} | 3    | E(X) = (1/n)(1 + 2 + … + n) (choix : pourquoi le facteur 1/n) ; 1 + … + n = ? (case : n(n + 1)/2, rappel de 1re dans le coup de pouce) ; E(X) = ? (case : (n + 1)/2) ; exemple n tiré (dé à n faces, case) ; étapes à ranger                                                                                               |
+| DM4 | 306   | espérance et variance | Démontrer l'espérance de la loi binomiale (n ⩽ 3)      | 4    | n = 2 : loi de X (coefficients 1, 2, 1 lus dans le triangle de Pascal, choix) ; E(X) = 0 × (1 − p)² + 1 × 2p(1 − p) + 2 × p² = ? (case : 2p) ; n = 3 : E(X) = 3p(1 − p)² + 6p²(1 − p) + 3p³ = 3p[(1 − p)² + 2p(1 − p) + p²] (case : 3p, avec (a + b)² où a + b = 1) ; conclure E = np pour n ⩽ 3 (choix) ; étapes à ranger |
+| DM5 | 307   | absence de mémoire    | Démontrer que la loi géométrique est sans mémoire      | 5    | P(X > n) = (1 − p)ⁿ (choix : n échecs de suite) ; P_{X > m}(X > m + n) = P(X > m + n) / P(X > m) (choix : l'événement X > m + n est inclus dans X > m) ; quotient (1 − p)^{m+n} / (1 − p)^m = ? (case) ; étapes à ranger ; réciproque (L30) : P(X > n + 1) = P(X > n) × q, suite géométrique, P(X = k) = q^{k−1}(1 − q)    |
+| DM6 | 329   | ajustement affine     | Démontrer la droite des moindres carrés                | 5    | S(b) = Σ(yᵢ − axᵢ − b)², trinôme en b (choix : son coefficient de b² est n) ; minimum en b = ȳ − a x̄ (case) ; donc la droite passe par le point moyen G (choix) ; puis, sur un nuage de 3 points tiré, S(a) trinôme en a : minimum en a = ? (case) ; étapes à ranger                                                       |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L28 Découpage : un modèle par point, 6 modèles dans un seul lot. [oui]
+- L29 Format de la Tle spé (040b57c3) : on complète et on range les étapes, on ne rédige pas la démonstration en
+  entier. [oui]
+- L30 DM5 (307) : le BO dit « caractérisation ». Sens direct (géométrique ⇒ sans mémoire) seul, ou aussi la
+  réciproque (sans mémoire ⇒ géométrique, par la suite géométrique P(X > n) = qⁿ) ? [les deux : sens direct dans
+  quatre variations, réciproque dans deux variations à trous]
+- L31 DM6 (329) : la minimisation en b est faite en général (avec Σ, la droite passe par G) ; celle en a seulement
+  sur un nuage de 3 points chiffré, pour ne pas écrire de covariance (ltc-4 : pas de calcul de corrélation). [oui]
+- L32 DM4 (306) : calcul direct pour n = 2 et n = 3 (P2), coefficients lus dans le triangle de Pascal ; pour n = 3, la
+  factorisation par 3p est donnée et l'élève reconnaît (1 − p + p)² = 1. [oui]
+- L33 DM2 (369) : variance par sa définition V = Σ pᵢ(xᵢ − E)² (1re spé), pas par E(X²) − E(X)². [oui]
+
+**Décisions (David, 2026-12-12)** : « je valide », les six recommandations L28-L33.
+
+Écrit : `docs/wip/questions/lot-tcomp-7-demonstrations.py` → `scripts/questions/tcomp-7-demonstrations/` (6 fichiers,
+champ `rangement`, niveaux 3-4-3-4-5-5). Simulation `create-questions` toute verte (74 specs) ; 282 formules distinctes
+des aperçus passées à `validateLatex` + accolades : 0 problème. Pièges vus : messages réécrits encore
+(`X=1` → `X = 1`, `(1-p)` → `\left( 1 - p \right)`) ; `(n² + n)/2` jugé `bad_form` (contrainte `form`, stricte par
+défaut) face à n(n + 1)/2 → consigne « sous la forme d'un produit divisé par 2 » et spec `bad_form` ; **`q^{k−1} − q^k`
+jugé faux** (pas `bad_form`) face à `q^{k−1}(1 − q)`, alors que `(1 − q)q^{k−1}` est juste : égalité non vue avec un
+exposant variable ; la consigne demande la forme factorisée, écart à inscrire au registre (V, mathAST) après le
+`deploy:prod` en cours. Essai en base locale (copie hors du dossier du lot) : 6 brouillons, plus 7 copies à une
+variation ; aperçu admin vu à l'écran (`pnpm voir --chrome --ordi`) : choix de DM1, σ exacte de DM2, n = 3 de DM4,
+probabilité conditionnelle et réciproque de DM5, Σ et ȳ − a x̄ de DM6, trinôme en a sur trois points, étapes à
+ranger ; 0 erreur de console (une capture prise trop tôt montrait des formules vides, refaite).
+
+PR des fichiers mergée (#3896). Écart `q^{k−1} − q^k` inscrit au registre (V281).
+Brouillons créés en prod par David le 2026-12-12 : 02f4f4db (DM1), 582bece8 (DM2), f311cebd (DM3), fb3803b5 (DM4),
+d3b10d41 (DM5), 582f94b1 (DM6), relus en base (draft, T_COMP, sans nœud ni point, niveaux 3-4-3-4-5-5). Migration
+générée `20261212142819_questions_tcomp_7_demonstrations_rangement_tags.sql` et sa fixture : aucun refus ;
+`migrations-rangement-tags` vert (454), **rouge sans la migration** (5 tests du lot). Question d'accès : celle de la
+phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding bloquant (diff structurel identique au lot 6).
+
+Mergé (#3897). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; relu en prod : les 6 brouillons sur
+leur nœud, un point chacun. Relecture : `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft`
+(branche « Probabilités » : DM1-DM5) et `/dev/modeles?noeud=T_COMP~e00fbb8a-3363-4fdf-9881-420651325080&statut=draft`
+(branche « Statistiques » : DM6).
+
+Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 6/6, puis `--publier`
+lancé par David ; relu en base : 6 modèles `published`. Reste 12 points sans modèle publié (167 / 179).
+
+## 16. Lot 8 « lois à densité » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **12 points** sans modèle publié (167 / 179) : lois à densité (308, 309, 310, 371, 311,
+374, 312, 375), statistique (201, 202, 331, 327). Lot 8 = lois à densité. Aucun brouillon en attente sur ces points.
+
+Candidats relus sur les nœuds des huit points (« densité et aire », « fonction de répartition », « espérance et
+variance », « loi uniforme continue », « loi exponentielle »), tous écartés : chacun porte déjà un point T_COMP (un seul
+par programme) : 6b26aba3 (370, P = aire calculée), 3cfcc718 (314, constante k), c6b5894c et 89e16891 (315,
+probabilités), df88eea9 (316, E calculée), d9ac0141 (372, F de l'uniforme), 441d7ed2 (373), 63ee5d66 (376, E = 1/λ),
+88202a40 (313). Aucun modèle d'un autre niveau (la Tle spé n'a pas de lois à densité). Points voisins à ne pas
+refaire : 370, 314, 315, 316, 372, 373, 376, 313.
+
+Bornes : `tcomp.json`. 308 « à partir d'exemples » ; 309 F(x) = P(X ⩽ x) ; 310 et 371 expression sous forme
+d'intégrale (ltc-3 : sur [0 ; +∞[, limite de ∫₀ˣ) ; 311 densité 1 sur [0 ; 1] puis 1/(b − a) ; 374 V = (b − a)²/12 ;
+312 λe^{−λx} sur [0 ; +∞[, λ > 0 ; 375 F(x) = 1 − e^{−λx} ; pas de variance de la loi exponentielle.
+Outils (classe B, aucun neuf) : ` ```courbe ` avec `sur [a ; b]` et `aire:` (comme 6b26aba3, d9ac0141), case choix,
+case nombre, case expression en x.
+
+| #   | Point | Sous-notion (nœud)      | Modèle                                               | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                                          |
+| --- | ----- | ----------------------- | ---------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | 308   | densité et aire         | Cours : qu'est-ce qu'une loi à densité ?             | 1    | grandeur continue ou discrète (durée d'attente, nombre de clients… : choix) ; une densité est… (choix : positive, aire totale sous la courbe égale à 1) ; P(X = a) pour une loi à densité (choix : 0) ; trois courbes dessinées (rectangle, triangle) : laquelle est une densité ? (choix, aire = 1 lue sur la grille, sans intégrale) |
+| D2  | 309   | fonction de répartition | La fonction de répartition F(x) = P(X ⩽ x)           | 2    | F(x) = … (choix : P(X ⩽ x) ; P(X = x), P(X ⩾ x)) ; aire coloriée à gauche de x : c'est F(x) (choix) ; F(a) et F(b) donnés → P(a ⩽ X ⩽ b) = F(b) − F(a) (case) ; F(x) donné → P(X > x) = 1 − F(x) (case) ; F croissante, de 0 à 1 (choix)                                                                                               |
+| D3  | 310   | espérance et variance   | L'espérance d'une loi à densité s'écrit ∫ x f(x) dx  | 2    | densité f sur [a ; b] : E(X) = ? (choix : ∫ₐᵇ x f(x) dx ; ∫ₐᵇ f(x) dx, ∫ₐᵇ x dx, (a + b)/2 toujours) ; bornes de l'intégrale à compléter (case) ; analogie avec Σ xᵢ pᵢ (choix) ; densité sur [0 ; +∞[ : E(X) = lim ∫₀ˣ t f(t) dt (choix, ltc-3) ; aucune valeur à calculer (316)                                                      |
+| D4  | 371   | espérance et variance   | La variance d'une loi à densité s'écrit ∫ (x − E)² f | 3    | V(X) = ? (choix : ∫ₐᵇ (x − E(X))² f(x) dx ; sans le carré, sans f, (∫ x f)²) ; E donnée, f donnée : compléter l'intégrale (case, expression en x) ; σ = √V (case) ; analogie avec Σ pᵢ(xᵢ − E)² (choix)                                                                                                                                |
+| D5  | 311   | loi uniforme continue   | La densité de la loi uniforme                        | 1    | uniforme sur [0 ; 1] : f(x) = ? (case : 1) ; uniforme sur [a ; b] tiré : hauteur de la densité (case : 1/(b − a)) ; densité dessinée, hauteur lue : quel intervalle ? (case b) ; trois courbes : laquelle est la densité de la loi uniforme sur [a ; b] ? (choix) ; pourquoi 1/(b − a) (choix : aire du rectangle = 1)                 |
+| D6  | 374   | loi uniforme continue   | La variance de la loi uniforme                       | 2    | V(X) = ? (choix : (b − a)²/12 ; (b − a)/12, (b − a)²/2, (a + b)/2) ; [a ; b] tiré : V (case, fraction exacte) ; σ (case exacte) ; uniforme sur [0 ; 1] : V = ∫₀¹ (x − 1/2)² dx = 1/12 (case, primitive d'un polynôme)                                                                                                                  |
+| D7  | 312   | loi exponentielle       | La densité de la loi exponentielle                   | 2    | f(x) = ? (choix : λe^{−λx} ; e^{−λx}, λe^{λx}, 1 − e^{−λx}) ; f donnée (f(x) = 3e^{−3x}…) : λ = ? (case) ; λ donné : f(0) = ? (case : λ) ; courbe dessinée : lire λ sur f(0) (case) ; densité sur [0 ; +∞[ : ∫₀ˣ λe^{−λt} dt = 1 − e^{−λx} → 1 (choix, ltc-3)                                                                          |
+| D8  | 375   | loi exponentielle       | La fonction de répartition de la loi exponentielle   | 3    | F(x) = ? (choix : 1 − e^{−λx} ; e^{−λx}, λe^{−λx}, 1 + e^{−λx}) ; λ donné : F(x) en fonction de x (case expression) ; F obtenue par ∫₀ˣ λe^{−λt} dt (étapes à compléter) ; F(t) exacte (case) ; P(X > t) = e^{−λt} (case) ; les probabilités plus loin restent à 315                                                                   |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L34 Découpage : un modèle par point, 8 modèles dans un seul lot. [oui]
+- L35 D1 (308) : le cours (positive, aire totale 1, P(X = a) = 0) et le choix d'une densité parmi des courbes à aires
+  lisibles sur la grille, sans intégrale ni constante k (déjà 314, 3cfcc718). [oui]
+- L36 D3 et D4 (310, 371) : on écrit l'intégrale, on ne la calcule pas (le calcul est 316, df88eea9). Variance par la
+  définition ∫ (x − E)² f(x) dx, pas par ∫ x² f(x) dx − E² (comme L33). [oui]
+- L37 D6 (374) : V = (b − a)²/12 utilisée, plus une variation qui la retrouve sur [0 ; 1] par ∫₀¹ (x − 1/2)² dx. [oui]
+- L38 D7 et D8 (312, 375) : λ entier ou décimal à un chiffre dans les énoncés, aucun décimal dans les messages
+  (piège du lot 6) ; F(x) = 1 − e^{−λx} obtenue par l'intégrale, et P(X > t) = e^{−λt} ; les autres probabilités restent à
+  315 (c6b5894c). [oui]

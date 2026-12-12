@@ -1,0 +1,96 @@
+{
+	"id": "ed95b1fe-a663-4c33-9c57-3ce3cada846f",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Méthode : montrer qu'une suite récurrente converge (étapes)",
+	"description": "Remettre dans l'ordre : récurrence (monotone et bornée), théorème de convergence monotone, conclusion",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=\\sqrt{u_n+2}$. On veut montrer qu'elle converge. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Démontrer par récurrence que, pour tout $n$, $0\\leqslant u_n\\leqslant u_{n+1}\\leqslant 2$.\n- En déduire que $(u_n)$ est croissante et majorée par $2$.\n- Appliquer le théorème de convergence monotone.\n- Conclure : $(u_n)$ converge vers un réel $\\ell$ tel que $0\\leqslant\\ell\\leqslant 2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La récurrence établit en une fois la monotonie et la majoration.",
+					"Ces deux propriétés sont les hypothèses du théorème, qui donne la convergence."
+				]
+			},
+			"hint": "Le théorème de convergence monotone a deux hypothèses : il faut les avoir établies avant de l'appliquer."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=5$ et $u_{n+1}=0{,}5u_n+1$. On veut montrer qu'elle converge. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Démontrer par récurrence que, pour tout $n$, $2\\leqslant u_{n+1}\\leqslant u_n\\leqslant 5$.\n- En déduire que $(u_n)$ est décroissante et minorée par $2$.\n- Appliquer le théorème de convergence monotone.\n- Conclure : $(u_n)$ converge vers un réel $\\ell$ tel que $2\\leqslant\\ell\\leqslant 5$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La récurrence établit en une fois la monotonie et la minoration.",
+					"Ces deux propriétés sont les hypothèses du théorème, qui donne la convergence."
+				]
+			},
+			"hint": "Le théorème de convergence monotone a deux hypothèses : il faut les avoir établies avant de l'appliquer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

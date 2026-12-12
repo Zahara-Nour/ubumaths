@@ -80,21 +80,22 @@ _Vérifié le 2026-12-08._
 
 ### Mon cours — serveur (`src/lib/server/`)
 
-| Fichier                    | Rôle                                                                                                                                                                                                                                                                                                      |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `chapters.ts`              | CRUD des chapitres et de leurs contenus (documents, objectifs, exercices, fiches) ; ordre des chapitres `nextChapterDisplayOrder`, `reorderChapters` ; lectures élève `getChapterWithContent`, `toggleChecklistItem`.                                                                                     |
-| `chapters-publication.ts`  | `setContentPublication` : écrit `published_at` sur un contenu, via la table de correspondance **fermée** `TABLES` (type de contenu → table) ; `listDistributedWorksheetIds`.                                                                                                                              |
-| `chapter-sections.ts`      | Sections : `listSections`, `createSection`, `renameSection`, `deleteSection`, `reorderSections`, `assignToSection`, `placeInSection`.                                                                                                                                                                     |
-| `chapter-series.ts`        | Séries rattachées : `linkSeries`, `setSeriesForm`, `unlinkSeries`, `listChapterSeries`, `listAvailableSeries` ; erreurs typées `ChapterSeriesError` (→ 404 / 409 / 500).                                                                                                                                  |
-| `chapter-plan.ts`          | `buildChapterPlan` : le plan du chapitre **tel que l'élève le voit** (sections dans l'ordre, `UNASSIGNED_SECTION_ID` pour le non-classé).                                                                                                                                                                 |
-| `chapter-check-table.ts`   | Tableau du prof du bloc « Je vérifie que j'ai compris » : `publishedCheckSeries`, `buildCheckTable`, `loadCheckTable` (élèves × séries publiées, maîtrise par `readClassMastery`).                                                                                                                        |
-| `course-share-tokens.ts`   | Lien du cours (ADR 0025) : `getActiveCourseShareToken`, `rotateCourseShareToken`, `revokeCourseShareToken` (rend le nombre de lignes relues), `resolveCourse{ShareToken,WorksheetByShareToken,DocumentByShareToken}` (charges validées par Zod), `buildPublicCourseView`.                                 |
-| `chapter-templates.ts`     | Modèles : CRUD, `publishTemplate`, `archiveTemplate`, `instantiateTemplate` (lien), `detachChapterFromTemplate` (copie puis délie), `createTemplateFromChapter` (copie puis adoption), `deleteChapterTemplate` (refus si relié), `getInstantiationWithStatus` (rattachement affiché, `null` sans modèle). |
-| `chapter-template-copy.ts` | Aides de « Faire un modèle » : `readChapterContent`, `copyContentToTemplate` (lignes et fichiers copiés chez le modèle), `adoptMappedRows` (le chapitre adopte ses copies), `LINKED_TABLES_SECTIONS_LAST`. Sans module virtuel SvelteKit : importable par `tsx`.                                          |
-| `template-content.ts`      | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                   |
-| `content-owner.ts`         | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                            |
-| `template-preview.ts`      | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                  |
-| `template-guard.ts`        | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403 ; 500 si la lecture échoue), pour les routes et actions du contenu d'un modèle.                                                                                                                              |
+| Fichier                      | Rôle                                                                                                                                                                                                                                                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chapters.ts`                | CRUD des chapitres et de leurs contenus (documents, objectifs, exercices, fiches) ; ordre des chapitres `nextChapterDisplayOrder`, `reorderChapters` ; lectures élève `getChapterWithContent`, `toggleChecklistItem`.                                                                                     |
+| `chapters-publication.ts`    | `setContentPublication` : écrit `published_at` sur un contenu, via la table de correspondance **fermée** `TABLES` (type de contenu → table) ; `listDistributedWorksheetIds`.                                                                                                                              |
+| `chapter-sections.ts`        | Sections : `listSections`, `createSection`, `renameSection`, `deleteSection`, `reorderSections`, `assignToSection`, `placeInSection`.                                                                                                                                                                     |
+| `chapter-series.ts`          | Séries rattachées : `linkSeries`, `setSeriesForm`, `unlinkSeries`, `listChapterSeries`, `listAvailableSeries` ; erreurs typées `ChapterSeriesError` (→ 404 / 409 / 500).                                                                                                                                  |
+| `chapter-plan.ts`            | `buildChapterPlan` : le plan du chapitre **tel que l'élève le voit** (sections dans l'ordre, `UNASSIGNED_SECTION_ID` pour le non-classé).                                                                                                                                                                 |
+| `chapter-check-table.ts`     | Tableau du prof du bloc « Je vérifie que j'ai compris » : `publishedCheckSeries`, `buildCheckTable`, `loadCheckTable` (élèves × séries publiées, maîtrise par `readClassMastery`).                                                                                                                        |
+| `course-share-tokens.ts`     | Lien du cours (ADR 0025) : `getActiveCourseShareToken`, `rotateCourseShareToken`, `revokeCourseShareToken` (rend le nombre de lignes relues), `resolveCourse{ShareToken,WorksheetByShareToken,DocumentByShareToken}` (charges validées par Zod), `buildPublicCourseView`.                                 |
+| `chapter-templates.ts`       | Modèles : CRUD, `publishTemplate`, `archiveTemplate`, `instantiateTemplate` (lien), `detachChapterFromTemplate` (copie puis délie), `createTemplateFromChapter` (copie puis adoption), `deleteChapterTemplate` (refus si relié), `getInstantiationWithStatus` (rattachement affiché, `null` sans modèle). |
+| `chapter-template-copy.ts`   | Aides de « Faire un modèle » : `readChapterContent`, `copyContentToTemplate` (lignes et fichiers copiés chez le modèle), `adoptMappedRows` (le chapitre adopte ses copies), `LINKED_TABLES_SECTIONS_LAST`. Sans module virtuel SvelteKit : importable par `tsx`.                                          |
+| `template-content.ts`        | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                   |
+| `content-owner.ts`           | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                            |
+| `template-preview.ts`        | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                  |
+| `template-guard.ts`          | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403 ; 500 si la lecture échoue), pour les routes et actions du contenu d'un modèle.                                                                                                                              |
+| `chapter-template-points.ts` | Points du programme d'un modèle (ADR 0055) : `loadTemplateProgramme` (arbre des niveaux du modèle, ou de tous les niveaux s'il n'en a pas, archivés reliés gardés ; points reliés ; autres modèles du prof qui relient chaque point).                                                                     |
 
 Validation Zod : `src/lib/server/validation/{chapters,chapter-sections,chapter-series,chapter-templates,chapter-documents}.ts`
 (`chapter-documents` : types MIME, plafond 25 Mo, `isPathInFolder` pour un dépôt de modèle).
@@ -172,13 +173,19 @@ _Vérifié le 2026-12-08._
   (`hiddenSection`, 409) — réordonner son contenu déjà masqué reste permis ; `setLinkedElementHidden`
   refuse de réafficher seul un élément d'une section masquée (`sectionHidden`, 409 « réaffichez la
   section d'abord »). Test : `tests/integration/sections-masquees-serveur.test.ts`.
+- **Points du programme d'un modèle** (ADR 0055) : bloc `TemplatePointsCard` de la page du modèle,
+  arbre branche > notion > point à cocher (compte « reliés / total » par branche et par notion,
+  « Aussi dans : … » pour un point relié à un autre modèle du prof). Table `chapter_template_points`
+  (auteur du modèle et admin seulement). Balisage : rien n'est coché dans le suivi du programme, et
+  le chapitre de classe lié ne les affiche pas. Test :
+  `tests/integration/chapter-template-points.test.ts`.
 - Un chapitre caché (`is_visible` faux) se dit « Invisible des élèves » ; « Masqué » est réservé
   à ce qu'une classe écarte de son plan.
 - API appelées par l'interface : `api/teacher/chapters/[id]/sections/**` (éditeur de sections),
   `api/teacher/chapters/[id]/document-upload-url` et `…/documents` (dépôt d'un fichier), et leur
   miroir pour un modèle : `api/teacher/chapter-templates/[id]/sections/**`,
-  `…/document-upload-url`, `…/documents` (seules routes restantes sous
-  `api/teacher/chapter-templates/`). Ce sont aussi les seules sous `api/teacher/chapters/` :
+  `…/document-upload-url`, `…/documents`, plus `…/points` (GET, POST, DELETE : points du programme
+  du modèle, ADR 0055) — seules routes restantes sous `api/teacher/chapter-templates/`. Ce sont aussi les seules sous `api/teacher/chapters/` :
   le reste du travail passe par les actions de formulaire des pages (les routes sans appelant ont
   été retirées le 2026-11-28).
 
@@ -209,7 +216,10 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 (`journalContentPreview`) ; fiches citées d'une ligne : `src/lib/journal/homework-citations.ts`
 (`citedWorksheets`, `isCitationOnly`). API de l'éditeur : `api/teacher/journal/cited-worksheets`
 (distributions des fiches citées) et `api/teacher/journal/open-worksheet` (« L'ouvrir à la classe »,
-`distributeWorksheetToClass` de `chapters-publication.ts`).
+`distributeWorksheetToClass` de `chapters-publication.ts`). Raccourci depuis la page d'une fiche :
+`api/teacher/journal/add-worksheet` (GET : formulaire ; POST : écriture),
+`src/lib/server/journal-add-worksheet.ts`, dialogue `AddWorksheetToJournalDialog`, texte de la ligne
+`src/lib/journal/worksheet-line.ts`.
 
 _Vérifié le 2026-12-12._
 
@@ -566,6 +576,20 @@ citer** des fiches (`isCitationOnly`) est « faite » quand tous les exercices d
 (version et déclinaison de son groupe, restreints aux exercices désignés) sont positionnés : pas de
 case, et le prof voit ce compte à la place des coches. Une ligne mixte garde la case, avec
 l'avancement « 4 / 7 exercices ».
+
+**« Ajouter au cahier de texte »** (ADR 0053 Q5 et Q5 bis, mon-travail PR 3). Bouton de la page
+d'une fiche publiée (ni `assessment` ni `exam`) : le prof choisit la classe ; le serveur propose la
+**séance** (ce jour s'il y a cours, sinon le dernier cours passé des 30 jours, `lastSessionOnOrBefore` ;
+sans emploi du temps, ce jour ; modifiable), l'**échéance** (prochain cours, jours de cours
+seulement ; obligatoire sans emploi du temps), les distributions de la fiche à la classe (une →
+d'office, plusieurs → menu) et les lignes non échues qui la citent déjà (avertissement, l'ajout
+reste possible). La ligne = `[[worksheet:<id>|<titre>]]` (« fait » automatique), plus le texte du
+prof à la ligne (ligne mixte). Elle s'ajoute **à la fin** des travaux de la séance (créée non
+publiée et vide si absente) par `set_journal_entry_homework` : les autres lignes gardent leur id et
+leurs coches, leur échéance n'est pas rejugée. « L'ouvrir à la classe » (fiche pas encore
+distribuée) vient **en dernier**, une distribution activée ne s'effaçant plus : en cas d'échec, la
+liste d'avant est remise et la séance créée effacée (tout ou rien). Tests :
+`tests/integration/mon-travail-raccourci.test.ts`.
 
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
 scolaire de l'école (`getClassSessionCalendar`).

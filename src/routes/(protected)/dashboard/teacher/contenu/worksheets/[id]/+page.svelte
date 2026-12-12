@@ -15,6 +15,7 @@
 	import PdfPreview from '#lib/components/worksheets/PdfPreview.svelte';
 	import CorrectionManager from '#lib/components/worksheets/CorrectionManager.svelte';
 	import WorksheetAssignmentForm from '#lib/components/worksheets/WorksheetAssignmentForm.svelte';
+	import AddWorksheetToJournalDialog from '#lib/components/journal/AddWorksheetToJournalDialog.svelte';
 	import MetadataCards from '#lib/components/worksheets/MetadataCards.svelte';
 	import ErrorReportsPanel from '#lib/components/worksheets/teacher/ErrorReportsPanel.svelte';
 	import {
@@ -552,7 +553,11 @@
 		</div>
 
 		<!-- Actions -->
-		<div class="flex gap-1">
+		<div class="flex items-center gap-1">
+			<!-- Travail à faire de la classe (ADR 0053, Q5) ; pas un sujet d'évaluation -->
+			{#if worksheet.status === 'published' && worksheet.type !== 'assessment' && worksheet.type !== 'exam'}
+				<AddWorksheetToJournalDialog worksheetId={worksheet.id} />
+			{/if}
 			{#if worksheet.status === 'draft'}
 				<Button
 					variant="default"

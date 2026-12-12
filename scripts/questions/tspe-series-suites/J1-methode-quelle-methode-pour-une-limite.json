@@ -1,0 +1,330 @@
+{
+	"id": "bf6f2cb4-e52e-4c4a-ab97-4056ec04e5a5",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Méthode : choisir comment étudier la limite d'une suite",
+	"description": "Choisir la démarche sans calculer : opérations, terme prépondérant, gendarmes, comparaison, qⁿ ou convergence monotone",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_n=n^2+\\sqrt{n}$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- les opérations sur les limites, directement\n- factoriser par le terme prépondérant (forme indéterminée)\n- un encadrement et le théorème des gendarmes\n- montrer que la suite est monotone et bornée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n^2$ et $\\sqrt{n}$ tendent tous les deux vers $+\\infty$ : leur somme aussi. Pas de forme indéterminée, les opérations suffisent."
+				]
+			},
+			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_n=n^2-5n$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- factoriser par le terme prépondérant (forme indéterminée)\n- les opérations sur les limites, directement\n- un encadrement et le théorème des gendarmes\n- la limite de $q^n$ (suite géométrique)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n^2\\to+\\infty$ et $-5n\\to-\\infty$ : forme « $\\infty-\\infty$ ». On factorise par $n^2$ : $u_n=n^2\\left(1-\\dfrac{5}{n}\\right)$."
+				]
+			},
+			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie pour $n\\geqslant 1$ par $u_n=\\dfrac{(-1)^n}{n}$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- un encadrement et le théorème des gendarmes\n- les opérations sur les limites, directement\n- une minoration et un théorème de comparaison\n- montrer que la suite est monotone et bornée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-1)^n$ n\\'a pas de limite, mais $-\\dfrac{1}{n}\\leqslant u_n\\leqslant\\dfrac{1}{n}$, et les deux bornes tendent vers $0$ : on conclut par les gendarmes."
+				]
+			},
+			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_n=n+\\cos n$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- une minoration et un théorème de comparaison\n- les opérations sur les limites, directement\n- factoriser par le terme prépondérant (forme indéterminée)\n- montrer que la suite est monotone et bornée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos n$ n\\'a pas de limite, mais $\\cos n\\geqslant -1$, donc $u_n\\geqslant n-1$, qui tend vers $+\\infty$ : par comparaison, $u_n$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_n=5\\times0{,}8^n+2$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- la limite de $q^n$ (suite géométrique)\n- factoriser par le terme prépondérant (forme indéterminée)\n- un encadrement et le théorème des gendarmes\n- montrer que la suite est monotone et bornée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-1<0{,}8<1$, donc $0{,}8^n$ tend vers $0$, puis $u_n$ tend vers $2$ par opérations."
+				]
+			},
+			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et $u_{n+1}=\\sqrt{u_n+2}$. On n\\'a pas d\\'expression de $u_n$ en fonction de $n$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- montrer que la suite est monotone et bornée\n- les opérations sur les limites, directement\n- factoriser par le terme prépondérant (forme indéterminée)\n- la limite de $q^n$ (suite géométrique)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans forme explicite, on montre (par récurrence) que la suite est croissante et majorée : elle converge par le théorème de convergence monotone."
+				]
+			},
+			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "opérations",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : monotone",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factoriser",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : qⁿ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "gendarmes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : comparaison",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : monotone",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "comparaison",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : monotone",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "qⁿ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : monotone",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "monotone et bornée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : qⁿ",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,55 @@
+/**
+ * La ligne qu'écrit « Ajouter au cahier de texte » depuis la page d'une fiche
+ * ===========================================================================
+ *
+ * ADR 0053 (Q5) ; mon-travail PR 3, point 4. La ligne cite la fiche seule (« fait »
+ * automatique) ; le texte en plus du prof la rend mixte (l'élève coche).
+ *
+ * Le texte d'une ligne est de l'ubumark (texte, références `[[…]]`, formules), pas du HTML :
+ * le lecteur ubumark l'échappe à l'affichage.
+ *
+ * Fonctions pures, sans base, lues par le dialogue comme par le serveur.
+ *
+ * @module journal/worksheet-line
+ */
+
+// ============================================================================
+// CONSTANTS
+// ============================================================================
+
+/** Ce qu'une référence `[[worksheet:…|libellé]]` ne supporte pas dans son libellé. */
+const LABEL_BREAKERS = /[[\]|]/g;
+
+/** Libellé d'une fiche sans titre. */
+const UNTITLED = 'Fiche';
+
+/** Longueur maximale du texte en plus (même ordre que les lignes du cahier). */
+export const MAX_EXTRA_TEXT = 1000;
+
+// ============================================================================
+// FUNCTIONS
+// ============================================================================
+
+/** Le libellé de la référence : le titre de la fiche, sans ce qui casserait la référence. */
+export function worksheetReferenceLabel(title: string | null | undefined): string {
+	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
+	return label || UNTITLED;
+}
+
+/**
+ * Le texte de la ligne : la référence de la fiche, puis, à la ligne, le texte en plus du
+ * prof (lignes vides et espaces de bord retirés).
+ */
+export function worksheetLineContent(
+	worksheetId: string,
+	title: string | null | undefined,
+	extraText = ''
+): string {
+	const reference = `[[worksheet:${worksheetId.toLowerCase()}|${worksheetReferenceLabel(title)}]]`;
+	const extra = extraText
+		.split(/\r?\n/)
+		.map((line) => line.trim())
+		.filter((line) => line !== '')
+		.join('\n');
+	return extra ? `${reference}\n${extra}` : reference;
+}

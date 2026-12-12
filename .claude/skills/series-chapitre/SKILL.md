@@ -51,22 +51,36 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   court vient de `shortName` dans `src/lib/types/grades.ts` (« 1ère Spé », pas « 1re spé »).
   Un même groupe dans deux parties (« Terme général » des arithmétiques et des géométriques) donnerait deux
   titres identiques, que le script refuse : `<nom court> · <partie courte> · <groupe> · <type>` (Suites, 2026-12-05).
+- **Approfondissements possibles** du BO (David, 2026-12-12) : une série à part par partie, de type Problèmes
+  (ou Applications), nom de groupe « Pour aller plus loin », placée en fin de partie, **hors bilan** (le script ne
+  le vérifie pas : c'est à moi de ne pas les mettre dans le bilan). Les « Exemples d'algorithme », rangés eux
+  aussi en `approfondissement` dans l'arbre, vont dans la série Algorithmes comme avant.
 - On peut prendre des modèles **des années antérieures** s'ils conviennent. Un modèle peut aller dans
   plusieurs séries (sa maîtrise compte partout).
 
 ## 0. Prendre le chapitre
 
-1. Sans niveau ou sans chapitre : demander. Retrouver le **modèle de chapitre** en prod (MCP en lecture
+1. **Journal d'année** (`docs/wip/<niveau>-progress.md`, ex. `terminale-spe-progress.md`) : s'il existe, il
+   fixe l'ordre des chapitres (section « Chapitres de l'année ») et la **répartition des points du programme**
+   entre eux (reportée dans l'appli : les points reliés au modèle font foi, cf. § 1). Sans chapitre donné, prendre le premier non coché ; ne jamais redécider la répartition (une
+   remarque sur elle se propose à David et se note dans ce journal).
+   Sans niveau, ou sans chapitre et sans journal d'année : demander. Retrouver le **modèle de chapitre** en prod (MCP en lecture
    seule) : titre, id, chapitres de classe liés (`chapter_template_instantiations`, `is_detached = false`).
 2. Vérifier qu'il n'est pas déjà fait : `ls scripts/series/chapitres/`, `ls docs/wip/*-progress.md`, et les
    séries typées déjà rattachées au modèle en prod.
-3. Sujet = `series-<niveau>-<chapitre court>` (ex. `series-1spe-suites`). Il nomme le worktree, le journal
+3. Sujet = `series-<niveau>-<chapitre court>` (ex. `series-1spe-suites`, `series-tspe-suites` ; le nom est
+   prévu dans le journal d'année quand il existe). Il nomme le worktree, le journal
    `docs/wip/<sujet>-progress.md` (bloc « Reprendre ici ») et la session.
 4. Le découpage, l'inventaire et la composition se commitent dans le journal, directement sur `main`.
    On ouvre le worktree au premier fichier hors `docs/` (lot de modèles ou fichier des séries).
 
 ## 1. Découpage (validation 1)
 
+- Les points du chapitre : ceux **reliés au modèle de chapitre** dans l'appli (`chapter_template_points`,
+  ADR 0055 ; bloc « Points du programme » de la page du modèle), lus en prod (MCP en lecture seule) :
+  `select p.code, p.name from chapter_template_points ctp join curriculum_points p on p.id = ctp.point_id
+  where ctp.template_id = '<id>' order by p.display_order, p.code`. Modèle sans point relié : la
+  répartition du journal d'année, sinon sa rubrique du BO, et proposer à David de les relier.
 - Lire les points du chapitre dans le BO (`src/lib/server/programmes/transcriptions/`, points de l'arbre en
   prod) et le plan du modèle de chapitre.
 - Proposer, sous forme de liste : **parties** → **groupes** (un groupe = ce qu'un élève révise d'un coup)
@@ -76,6 +90,18 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 - Ne pas mettre partout tous les types. Pas de Méthodes là où il n'y a pas de démarche à choisir ;
   pas d'Algorithmes sans point du BO qui en parle.
 - Attendre la validation. Une question sans réponse n'est pas tranchée.
+
+- **Essai (Terminale spé, chapitre 1)** : présenter découpage et composition sur **une seule page**, validés en
+  une fois (validations 1 et 2 réunies). Après le chapitre 1, noter ici si on garde.
+
+### Section « Préparation »
+
+Chaque modèle de chapitre a une section « Préparation » : les prérequis des niveaux antérieurs (ex. les suites de
+1re spé avant le chapitre de récurrence de Terminale). Les niveaux antérieurs ne sont pas encore complets en
+modèles (David, 2026-12-12) : proposer ce qui existe (modèles publiés, séries déjà faites), puis noter dans le
+journal d'année (« Préparations à revoir ») les prérequis retenus et ceux qui manquent, pour y revenir.
+⚠️ `creer-series-chapitre.ts` ne range pas une série dans une section : le bloc « Je vérifie… » seul. Ranger une
+série en Préparation demande un outil (au premier chapitre qui en a besoin : `docs/wip/outils-manquants.md`).
 
 ## 2. Inventaire des modèles existants
 
@@ -177,3 +203,5 @@ par le script : une différence entre le fichier et la base est signalée, et se
   bloc est décrit une fois pour toutes ; un piège neuf va dans ce skill).
 - Ce que la démarche a appris qui vaudra pour le chapitre suivant : l'ajouter ici, dans les règles ou
   les pièges.
+- Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir »,
+  puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».
