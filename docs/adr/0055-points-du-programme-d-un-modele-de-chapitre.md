@@ -1,7 +1,7 @@
 # 0055 — Un modèle de chapitre est balisé par ses points du programme
 
 - **Statut** : acceptée — chantier `points-modele-chapitre` (journal
-  [`docs/wip/points-modele-chapitre-progress.md`](../wip/points-modele-chapitre-progress.md), phase 0)
+  [`docs/archive/wip/points-modele-chapitre-progress.md`](../archive/wip/points-modele-chapitre-progress.md), phase 0)
 - **Date** : 2026-12-12 · **Décidée par** : David (option (a) du chantier `terminale-spe`, réponses aux
   questions Q1 à Q6)
 - **Complète l'[ADR 0029](0029-le-modele-possede-son-contenu-le-chapitre-le-relie.md)** : le modèle

@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR ouverte._
+_Mis à jour le 2026-12-12, après #3894. Chantier clos, journal archivé._
 
-- **État** : tout codé dans une seule PR (table + RLS, API, bloc de la page du modèle, remplissage T_SPE,
-  skill, doc) · **Prochaine action** : CI verte → merge → `db:migrate` (2 migrations additives : la
-  seconde relie les 326 points T_SPE aux 14 modèles en prod) · **En attente de David** : rien ·
-  **Pièges en cours** : le remplissage vise les 14 modèles par leur identifiant de prod ; en local et sur
-  la pile de test il ne fait rien · **Worktree / branche** : `../ubumaths-wt-points-modele-chapitre`,
-  `feat/points-modele-chapitre`.
+- **État** : livré. #3894 mergée ; `db:migrate` joué (2 migrations) ; en prod, les 14 modèles T_SPE ont
+  leurs 326 points (14, 23, 31, 24, 22, 25, 21, 32, 26, 19, 13, 20, 30, 26) · **Prochaine action** :
+  aucune ; rien à déployer pour la table, mais le bloc de la page du modèle n'arrive qu'au prochain
+  `deploy:prod` (demandé par David) · **En attente de David** : rien · **Pièges en cours** : garde
+  d'appelant de `curriculum_point_reference_counts` (hors chantier, cf. revues) · **Worktree / branche** :
+  retirés.
 
 ---
 
