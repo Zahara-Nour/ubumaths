@@ -9,8 +9,8 @@ import { login, sql, TEACHER } from './helpers/carnet';
  * Une fiche publiée du prof local, une déclinaison « Soutien », et une affectation active à une
  * classe A, posées par SQL puis effacées. Le test joue les gestes de l'onglet « Assignations » :
  * 1. La carte de l'affectation sur la Principale n'a pas de badge de déclinaison (Q32).
- * 2. « Nouvelle assignation » : menu « Déclinaison », Principale par défaut (Q31) ; classe B,
- *    puis un élève de A nommé → avertissement (Q33) ; Soutien choisie, la carte neuve porte
+ * 2. « Nouvelle assignation » : menu « Déclinaison », Principale par défaut (Q31) ; « À des élèves
+ *    choisis », un élève de A nommé → avertissement (Q33) ; Soutien choisie, la carte neuve porte
  *    « Soutien » (Q32).
  * 3. Modifier l'affectation de A : Soutien → une seule confirmation « Changer la déclinaison ? »
  *    (Q31) ; sa carte porte « Soutien ».
@@ -25,7 +25,6 @@ const TITLE = `Verifs affectation déclinaison ${Date.now().toString(36)}`;
 
 let worksheetId: string;
 let classA: { id: string; name: string };
-let classB: { id: string; name: string };
 let studentA: string;
 
 test.describe.configure({ mode: 'serial' });
@@ -41,14 +40,14 @@ test.beforeAll(async () => {
 		  where e.created_by = $1 order by e.created_at limit 1`,
 		[teacher.id]
 	);
-	// Deux classes actives qui ont des élèves (les noms du décor local, jamais de vrais noms)
+	// Une classe active qui a des élèves (les noms du décor local, jamais de vrais noms)
 	const classes = await sql<{ id: string; name: string }>(
 		`select c.id, c.name from classes c
 		  where c.is_active and exists (select 1 from class_members m where m.class_id = c.id)
-		  order by c.name limit 2`
+		  order by c.name limit 1`
 	);
-	expect(classes).toHaveLength(2);
-	[classA, classB] = classes;
+	expect(classes).toHaveLength(1);
+	[classA] = classes;
 	const [student] = await sql<{ name: string }>(
 		`select trim(p.firstname || ' ' || coalesce(p.lastname, '')) as name
 		   from class_members m join profiles p on p.id = m.student_id
@@ -116,11 +115,9 @@ test('affectation : menu Déclinaison, avertissement, badge, confirmation unique
 	const trackMenu = page.getByLabel('Déclinaison', { exact: true });
 	await expect(trackMenu).toHaveText(/Principale/);
 
-	await page.getByText(/Selectionnez un ou plusieurs/).click();
-	await page.getByRole('option', { name: classB.name, exact: true }).click();
-	await page.keyboard.press('Escape');
-
-	// Un élève de la classe A, déjà servie par l'autre affectation
+	// Une distribution vise une classe OU des élèves choisis, jamais les deux (ADR 0054,
+	// edd2beaceb) : un élève de la classe A, déjà servie par l'autre affectation
+	await page.getByRole('button', { name: 'À des élèves choisis' }).click();
 	await page.getByRole('button', { name: new RegExp(classA.name) }).click();
 	await page
 		.locator('div.gap-3', { has: page.getByText(studentA, { exact: true }) })
