@@ -2,11 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR à ouvrir._
+_Mis à jour le 2026-12-12, chantier clos après #3904 (journal archivé)._
 
-- **État** : code, tests et skills prêts sur la branche · **Prochaine action** : PR, CI, merge ; puis
-  `pnpm outils lancer 121` crée et ouvre le lot de l'outil n° 121 · **En attente de David** : rien · **Pièges en
-  cours** : aucun · **Worktree / branche** : `ubumaths-wt-outils-a-ranger`, `feat/outils-a-ranger`.
+- **État** : clos. `pnpm outils lancer 121` crée le lot de l'outil n° 121 et ouvre sa session.
 
 ---
 
