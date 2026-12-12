@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3903 (brouillons du lot 8 en prod)._
+_Mis à jour le 2026-12-12, après #3905 (lot 8 rangé en prod)._
 
-- **État** : lots 0a-7 publiés (167 / 179 points). Lot 8 « lois à densité » (§ 16, 8 modèles) : brouillons en
-  prod, PR de la migration de rangement ouverte (audit sans finding bloquant).
-- **Prochaine action** : CI de la PR de rangement, merge, `db:migrate` depuis le dépôt principal, relecture par David dans
-  `/dev/modeles`, publication ; ensuite statistique (201, 202, 331, 327).
-- **En attente de David** : rien.
+- **État** : lots 0a-7 publiés (167 / 179 points). Lot 8 « lois à densité » (§ 16, 8 modèles) : brouillons rangés
+  en prod (#3905, `db:migrate` joué), relecture par David.
+- **Prochaine action** : lire les verdicts en base, puis `publier-lot.ts` (simulation, puis `--publier` par David) ;
+  ensuite statistique (201, 202, 331, 327).
+- **En attente de David** : relecture du lot 8 dans
+  `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft`.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
-- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-8-rangement`, `feat/questions-tcomp-8-rangement`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -753,3 +754,7 @@ fixture : aucun refus ; `migrations-rangement-tags` vert (464), **rouge sans la 
 d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
 `security-auditor` : aucun finding bloquant (diff structurel identique au lot 7 à deux modèles près ; non bloquants
 déjà admis : transaction implicite de `db push`, verrou bref de `disable trigger`).
+
+Mergé (#3905). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; relu en prod : les 8 brouillons sur
+leur nœud (notion « Autres lois »), un point chacun. Relecture :
+`/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft` (branche « Probabilités »).
