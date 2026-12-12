@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, fichier des séries prêt, écriture en prod à lancer par David._
+_Mis à jour le 2026-12-12, 21 séries écrites en prod._
 
-- **État** : `scripts/series/chapitres/T_SPE-suites.json` généré (21 séries, 172 questions), simulation contre la
-  prod 21/21 prêtes, essai local vu · **Prochaine action** : David lance l'écriture en prod (commande dans
-  « Fichier des séries ») ; puis vérifier en prod, commiter les ids, PR, merge · **En attente de David** :
-  l'écriture en prod · **Pièges en cours** : 0 chapitre de classe lié au modèle (statut `draft`) : séries
-  enregistrées et rattachées, aucune publication ; D5 rangé sous Logique ; Préparation attend l'outil n° 121 ·
-  **Worktree / branche** : `ubumaths-wt-series-tspe-suites-fichier`, `feat/series-tspe-suites-fichier`.
+- **État** : 21 séries enregistrées en prod et rattachées au modèle de chapitre (0 publication : aucun chapitre de
+  classe lié, modèle en `draft`) ; ids commités ; PR du fichier ouverte · **Prochaine action** : après le merge,
+  versement du journal et coche du chapitre dans `terminale-spe-progress.md` (skill `series-chapitre` § 6) ·
+  **En attente de David** : rien · **Pièges en cours** : Préparation attend l'outil n° 121 ; D5 rangé sous
+  Logique · **Worktree / branche** : `ubumaths-wt-series-tspe-suites-fichier`, `feat/series-tspe-suites-fichier`.
 
 ---
 
@@ -206,3 +205,6 @@ Bilans : chaque neuf évaluable (toutes les cartes exclues) y entre une fois, co
   bloc affiche les bilans après « Pour aller plus loin » (bilans toujours en fin de partie).
 - Écriture en prod (David) :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-suites-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tspe-suites-fichier/scripts/series/chapitres/T_SPE-suites.json --publier`
+- Écriture lancée par David : 21 enregistrées, 21 rattachées, 0 publication (0 chapitre lié). Vérifié en prod
+  (lecture seule) : 21 séries rattachées, 7 types, toutes avec une partie ; 5 sans notion, comme prévu
+  (Algorithmes, Problèmes ×2, Bilan 1, Bilan 2).

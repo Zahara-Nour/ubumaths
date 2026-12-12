@@ -5,8 +5,10 @@
 	},
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["T_COMP"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "beb77d20-01e9-4600-8be3-ffe62f126b2b",
 			"title": "Term Spé · Principe de récurrence · Cours",
 			"series_type": "course",
 			"notion": "structure d'une récurrence",
@@ -42,6 +44,7 @@
 			]
 		},
 		{
+			"id": "cade76e0-dafa-4bc5-8d26-7654ce03c849",
 			"title": "Term Spé · Principe de récurrence · Méthodes",
 			"series_type": "methods",
 			"notion": "structure d'une récurrence",
@@ -71,6 +74,7 @@
 			]
 		},
 		{
+			"id": "968316e4-11c3-47cc-be51-b3d4d634bff8",
 			"title": "Term Spé · Récurrence et suites · Applications",
 			"series_type": "applications",
 			"notion": "structure d'une récurrence",
@@ -106,6 +110,7 @@
 			]
 		},
 		{
+			"id": "8b881099-b494-4917-a514-f5c007b7ee62",
 			"title": "Term Spé · Raisonnement par récurrence · Bilan",
 			"series_type": "review",
 			"notion": "structure d'une récurrence",
@@ -177,6 +182,7 @@
 			]
 		},
 		{
+			"id": "450627f1-5065-4586-919e-dc56fbd2ee6f",
 			"title": "Term Spé · Définition d'une limite · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -224,6 +230,7 @@
 			]
 		},
 		{
+			"id": "47753081-2da9-4acc-b58b-1a08e44784eb",
 			"title": "Term Spé · Définition d'une limite · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -253,6 +260,7 @@
 			]
 		},
 		{
+			"id": "875e3cc1-f493-441f-988d-5d6db35e7c07",
 			"title": "Term Spé · Opérations · Cours",
 			"series_type": "course",
 			"notion": "opérations",
@@ -276,6 +284,7 @@
 			]
 		},
 		{
+			"id": "54cf0585-7995-41aa-bf13-0157f55e2171",
 			"title": "Term Spé · Opérations · Applications",
 			"series_type": "applications",
 			"notion": "opérations",
@@ -305,6 +314,7 @@
 			]
 		},
 		{
+			"id": "490a0583-517e-416c-96fe-515d0be081e3",
 			"title": "Term Spé · Suites géométriques · Cours",
 			"series_type": "course",
 			"notion": "suites géométriques",
@@ -340,6 +350,7 @@
 			]
 		},
 		{
+			"id": "12e376e4-863a-4943-b101-47fe93ec5b6e",
 			"title": "Term Spé · Suites géométriques · Applications",
 			"series_type": "applications",
 			"notion": "suites géométriques",
@@ -375,6 +386,7 @@
 			]
 		},
 		{
+			"id": "90b1d840-0f32-4cb2-9642-d78cb9c5bc72",
 			"title": "Term Spé · Comparaison et encadrement · Cours",
 			"series_type": "course",
 			"notion": "comparaison et encadrement",
@@ -410,6 +422,7 @@
 			]
 		},
 		{
+			"id": "2dc015b3-3018-4ef0-91e7-cac66f5e5ba3",
 			"title": "Term Spé · Comparaison et encadrement · Applications",
 			"series_type": "applications",
 			"notion": "comparaison et encadrement",
@@ -439,6 +452,7 @@
 			]
 		},
 		{
+			"id": "3a864ddd-6888-4a9e-a93f-0916a0449f64",
 			"title": "Term Spé · Convergence monotone · Cours",
 			"series_type": "course",
 			"notion": "convergence monotone",
@@ -468,6 +482,7 @@
 			]
 		},
 		{
+			"id": "b52e5625-e87a-4bc6-93fa-3a08ff814e08",
 			"title": "Term Spé · Convergence monotone · Applications",
 			"series_type": "applications",
 			"notion": "convergence monotone",
@@ -497,6 +512,7 @@
 			]
 		},
 		{
+			"id": "91d41dc4-9c7d-45c1-bba2-510c59311b3b",
 			"title": "Term Spé · Choisir une méthode · Méthodes",
 			"series_type": "methods",
 			"notion": "Limites de suites",
@@ -532,6 +548,7 @@
 			]
 		},
 		{
+			"id": "e5c7be4f-2832-4cd2-a96b-4f1a6d38ef77",
 			"title": "Term Spé · Limites de suites · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Limites de suites",
@@ -561,6 +578,7 @@
 			]
 		},
 		{
+			"id": "7a021323-1c19-405e-bf04-0ec878360666",
 			"title": "Term Spé · Seuils et valeurs approchées · Algorithmes",
 			"series_type": "algorithms",
 			"notion_node_id": null,
@@ -595,6 +613,7 @@
 			]
 		},
 		{
+			"id": "cb34c9a0-da81-4303-ac1d-fb0a97800be5",
 			"title": "Term Spé · Phénomènes d'évolution · Problèmes",
 			"series_type": "problems",
 			"notion_node_id": null,
@@ -635,6 +654,7 @@
 			]
 		},
 		{
+			"id": "cc48b3a6-81e7-4617-a59d-d404d9d84dfd",
 			"title": "Term Spé · Limites de suites · Bilan 1",
 			"series_type": "review",
 			"notion_node_id": null,
@@ -735,6 +755,7 @@
 			]
 		},
 		{
+			"id": "7845623c-b814-49ed-aadc-5f2a4aa0b401",
 			"title": "Term Spé · Limites de suites · Bilan 2",
 			"series_type": "review",
 			"notion_node_id": null,
@@ -859,6 +880,7 @@
 			]
 		},
 		{
+			"id": "0c0734a2-c8a2-45f9-a077-7ed81cc956ac",
 			"title": "Term Spé · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion_node_id": null,
