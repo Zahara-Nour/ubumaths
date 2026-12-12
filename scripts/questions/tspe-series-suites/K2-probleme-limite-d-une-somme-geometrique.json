@@ -1,0 +1,243 @@
+{
+	"id": "71cf9063-e0dc-40d1-a926-e9fe6b344848",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Somme géométrique en situation : limite de la somme",
+	"description": "Limite d'une somme géométrique en situation : distance d'une balle qui rebondit, total de versements qui diminuent",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lâche une balle d\\'une hauteur de ${{h}}~\\unit{m}$. Après chaque rebond, elle remonte à ${{r}}~\\%$ de la hauteur précédente. On note $S_n$ la somme des longueurs des $n+1$ premières descentes : $S_n={{h}}+{{h}}\\times{{eval:r/100;d}}+\\cdots+{{h}}\\times{{eval:r/100;d}}^n$.\n\nQuelle est la limite de $S_n$ (en mètres) ?\n\n$?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "20|60|75|80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/(1-r/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}",
+							"message": "C'est seulement le premier terme : les suivants s'y ajoutent.",
+							"label": "Premier terme"
+						},
+						{
+							"answer": "{{eval:h/(r/100)}}",
+							"message": "Dans $\\dfrac{1-q^{n+1}}{1-q}$, on divise par $1 - q$, pas par $q$.",
+							"label": "Division par q"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Une somme d'une infinité de termes positifs peut rester finie : regarde la limite de $q^{n + 1}$.",
+							"label": "Somme infinie"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n={{h}}\\times\\dfrac{1-{{eval:r/100;d}}^{n+1}}{1-{{eval:r/100;d}}}$.",
+					"$0<{{eval:r/100;d}}<1$, donc ${{eval:r/100;d}}^{n+1}$ tend vers $0$ : $S_n$ tend vers $\\dfrac{ {{h}} }{ {{eval:1-r/100;d}} }=\\textcolor{{{color:primary.0}}}{ {{eval:h/(1-r/100)}} }$."
+				]
+			},
+			"hint": "Écris la somme des $n+1$ premiers termes d'une suite géométrique, puis cherche la limite de $q^{n+1}$."
+		},
+		{
+			"statement": "Lina fait un premier versement de ${{v}}~\\unit{€}$ sur un compte, puis chaque mois un versement inférieur de ${{p}}~\\%$ au précédent. On note $S_n$ le total versé après $n+1$ versements : $S_n={{v}}+{{v}}\\times{{eval:1-p/100;d}}+\\cdots+{{v}}\\times{{eval:1-p/100;d}}^n$.\n\nVers quel montant total (en euros) $S_n$ tend-il ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "v",
+					"expression": "{{eval:100*a}}"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v/(p/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"message": "C'est seulement le premier terme : les suivants s'y ajoutent.",
+							"label": "Premier terme"
+						},
+						{
+							"answer": "{{eval:v/(1-p/100)}}",
+							"message": "Dans $\\dfrac{1-q^{n+1}}{1-q}$, on divise par $1 - q$, pas par $q$.",
+							"label": "Division par q"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Une somme d'une infinité de termes positifs peut rester finie : regarde la limite de $q^{n + 1}$.",
+							"label": "Somme infinie"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n={{v}}\\times\\dfrac{1-{{eval:1-p/100;d}}^{n+1}}{1-{{eval:1-p/100;d}}}$.",
+					"$0<{{eval:1-p/100;d}}<1$, donc ${{eval:1-p/100;d}}^{n+1}$ tend vers $0$ : $S_n$ tend vers $\\dfrac{ {{v}} }{ {{eval:p/100;d}} }=\\textcolor{{{color:primary.0}}}{ {{eval:v/(p/100)}} }$."
+				]
+			},
+			"hint": "Écris la somme des $n+1$ premiers termes d'une suite géométrique, puis cherche la limite de $q^{n+1}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : h = 2, r = 75 → 8",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"r": "75"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"r": "75"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement le premier terme : les suivants s'y ajoutent."
+			}
+		},
+		{
+			"description": "Erreur : division par q (r = 75)",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"r": "75"
+			},
+			"answers": ["\\frac{8}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{1-q^{n+1}}{1-q}$, on divise par $1 - q$, pas par $q$."
+			}
+		},
+		{
+			"description": "v0 : h = 3, r = 60 → 7,5",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"r": "60"
+			},
+			"answers": ["7{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : division par q (r = 60)",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"r": "60"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{1-q^{n+1}}{1-q}$, on divise par $1 - q$, pas par $q$."
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"r": "60"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme d'une infinité de termes positifs peut rester finie : regarde la limite de $q^{n + 1}$."
+			}
+		},
+		{
+			"description": "v1 : v = 200, p = 10 → 2000",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"v": "200",
+				"p": "10"
+			},
+			"answers": ["2000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"v": "200",
+				"p": "10"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement le premier terme : les suivants s'y ajoutent."
+			}
+		},
+		{
+			"description": "Erreur : division par q",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"v": "200",
+				"p": "10"
+			},
+			"answers": ["\\frac{2000}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{1-q^{n+1}}{1-q}$, on divise par $1 - q$, pas par $q$."
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"v": "200",
+				"p": "10"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme d'une infinité de termes positifs peut rester finie : regarde la limite de $q^{n + 1}$."
+			}
+		}
+	]
+}

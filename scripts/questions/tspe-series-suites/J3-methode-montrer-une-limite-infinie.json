@@ -1,0 +1,176 @@
+{
+	"id": "94ed5e96-9186-45e1-9677-c7da3aaa5cd6",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Méthode : montrer qu'une suite tend vers +∞",
+	"description": "Choisir la démarche sans calculer pour une limite +∞ : minoration, croissante non majorée, qⁿ avec q > 1",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_n=n^2+(-1)^n$. On veut montrer qu\\'elle tend vers $+\\infty$. Sans faire de calcul : que faut-il chercher ?\n\n```choix\n- une minoration de $u_n$ par une suite qui tend vers $+\\infty$\n- une majoration de $u_n$ par une suite qui tend vers $+\\infty$\n- le sens de variation de $(-1)^n$\n- un encadrement de $u_n$ par deux suites qui convergent\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-1)^n\\geqslant -1$, donc $u_n\\geqslant n^2-1$, qui tend vers $+\\infty$ : par comparaison, $u_n$ tend vers $+\\infty$.",
+					"Une majoration par une suite qui tend vers $+\\infty$ ne permet pas de conclure."
+				]
+			},
+			"hint": "Pour une limite $+\\infty$, il faut une suite qui « pousse » $u_n$ vers le haut, ou un théorème sur le sens de variation."
+		},
+		{
+			"statement": "La suite $(u_n)$ est croissante. On veut montrer qu\\'elle tend vers $+\\infty$. Sans faire de calcul : que faut-il montrer de plus ?\n\n```choix\n- qu'elle n'est pas majorée\n- qu\\'elle est minorée par $u_0$\n- qu'elle est majorée\n- rien : une suite croissante tend toujours vers $+\\infty$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une suite croissante non majorée tend vers $+\\infty$. Si elle était majorée, elle convergerait.",
+					"Exemple : $u_n=1-\\dfrac{1}{n+1}$ est croissante et converge vers $1$."
+				]
+			},
+			"hint": "Pour une limite $+\\infty$, il faut une suite qui « pousse » $u_n$ vers le haut, ou un théorème sur le sens de variation."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_n=3\\times1{,}2^n$. On veut montrer qu\\'elle tend vers $+\\infty$. Sans faire de calcul : que faut-il utiliser ?\n\n```choix\n- la limite de $q^n$ avec $q=1{,}2>1$\n- un encadrement de $u_n$ par deux suites qui convergent\n- une majoration de $u_n$\n- une factorisation par le terme prépondérant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1{,}2>1$, donc $1{,}2^n$ tend vers $+\\infty$ ; multiplié par $3>0$, $u_n$ aussi."
+				]
+			},
+			"hint": "Pour une limite $+\\infty$, il faut une suite qui « pousse » $u_n$ vers le haut, ou un théorème sur le sens de variation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "minoration",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : majoration",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : variation de (−1)ⁿ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non majorée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : minorée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : majorée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "qⁿ avec q > 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : majoration",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : factoriser",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
