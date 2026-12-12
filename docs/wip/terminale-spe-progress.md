@@ -70,7 +70,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 
 | #   | Modèle de chapitre (titre court) | Séries                                                                                                           | Chantier                       |
 | --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| 1   | Récurrence et limites de suites  | à faire                                                                                                          | `series-tspe-suites`           |
+| 1   | Récurrence et limites de suites  | en cours                                                                                                         | `series-tspe-suites`           |
 | 2   | Dénombrement                     | à faire                                                                                                          | `series-tspe-denombrement`     |
 | 3   | Limites de fonctions             | à faire                                                                                                          | `series-tspe-limites`          |
 | 4   | Vecteurs de l'espace             | à faire                                                                                                          | `series-tspe-vecteurs`         |
