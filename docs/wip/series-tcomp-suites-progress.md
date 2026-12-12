@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit._
+_Mis à jour le 2026-12-13, après #3921._
 
-- **État** : phase 0 validée (« oui ») ; 18 modèles écrits, specs vertes, essayés en base locale ; PR du lot ouverte
-  · **Prochaine action** : PR mergée → worktree de rangement, commande `create-questions --publier` (brouillons en
-  prod) à donner à David, puis migration de rangement · **En attente de David** : rien avant le merge · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
-  `ubumaths-wt-series-tcomp-suites`, `data/series-tcomp-suites`.
+- **État** : 18 brouillons créés en prod par David ; migration de rangement
+  `20261212231424_questions_tcomp_series_suites_rangement_tags.sql` écrite, test vert ; `security-auditor` lancé, à relancer si son résultat manque au journal · **Prochaine action** : PR de
+  la migration mergée → `db:migrate` par David → relecture dans `/dev/modeles` · **En attente de David** :
+  `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ;
+  écart V282 (barre oblique dans 32 modèles publiés, 3 de nos séries) · **Worktree / branche** :
+  `ubumaths-wt-series-tcomp-suites-rangement`, `data/series-tcomp-suites-rangement`.
 
 ---
 
@@ -188,9 +189,16 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
   `5359e896` de nos séries) : écart à inscrire au registre. Un `{{eval:…;d}}` dans un message d'erreur prévue sort
   « 0.8 » (point) : messages écrits sans calcul.
 
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- PR #3921 (lot) mergée. David a créé les 18 brouillons en prod (`create-questions --publier`, chemin absolu du
+  worktree de rangement) : 18 créés, 0 mis à jour ; dépôt principal resté propre.
+- `migration-rangement.ts` : 18 modèles « rangé », aucun refus. Test `migrations-rangement-tags.test.ts` vert.
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, 18 points, 59 modèles exportés et lus ; découpage et composition publiés sur
   une seule page.
 - 2026-12-12 : découpage et composition validés (« oui ») ; phase 0 du lot des 18 modèles proposée.
 - 2026-12-13 : phase 0 validée ; 18 modèles écrits, vérifiés, essayés en local ; PR du lot.
+- 2026-12-13 : #3921 mergée ; 18 brouillons créés en prod par David ; migration de rangement écrite.
