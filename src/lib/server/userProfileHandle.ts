@@ -82,7 +82,10 @@ function isFormActionJsonRequest(event: RequestEvent): boolean {
 	const { method, headers } = event.request;
 	if (method !== 'POST') return false;
 	if (headers.get('x-sveltekit-action') === 'true') return true;
-	return !(headers.get('accept') ?? '').includes('text/html');
+	// Comme `is_action_json_request` de SvelteKit : sans `accept`, ou `*/*`, ou JSON demandé
+	const accept = headers.get('accept') ?? '*/*';
+	if (accept.includes('text/html')) return false;
+	return accept.includes('application/json') || accept.includes('*/*');
 }
 
 /**
@@ -122,7 +125,7 @@ function serviceUnavailable(event: RequestEvent): Response {
 			{ status: 503, headers }
 		);
 	}
-	if (!event.url.pathname.startsWith('/api/') && isFormActionJsonRequest(event)) {
+	if (isFormActionJsonRequest(event)) {
 		headers.set('Content-Type', 'application/json');
 		return new Response(FORM_ACTION_SLOW_BODY, { status: 503, headers });
 	}

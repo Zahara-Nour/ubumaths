@@ -50,10 +50,20 @@ const SESSION_CHECK_TIMEOUT_MS = 15_000;
 const TOKEN_REFRESH_EXTRA_MS = 10_000;
 const TIMED_OUT = Symbol('timed-out');
 
-/** Appel de renouvellement du jeton (`POST /auth/v1/token?grant_type=refresh_token`) */
+/**
+ * Appel de renouvellement du jeton (`POST /auth/v1/token?grant_type=refresh_token`).
+ * Chemin et paramètre lus exactement : une requête PostgREST dont un filtre contiendrait ces
+ * chaînes ne compte pas (revue de sécurité).
+ */
 function isTokenRefreshRequest(input: RequestInfo | URL): boolean {
-	const url = input instanceof Request ? input.url : String(input);
-	return url.includes('/auth/v1/token') && url.includes('grant_type=refresh_token');
+	try {
+		const url = new URL(input instanceof Request ? input.url : String(input));
+		return (
+			url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'refresh_token'
+		);
+	} catch {
+		return false;
+	}
 }
 
 /** La promesse, ou `TIMED_OUT` si elle n'a pas répondu en `ms` millisecondes */

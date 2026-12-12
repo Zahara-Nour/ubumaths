@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR 2 commitée sur sa branche, pas encore poussée._
+_Mis à jour le 2026-12-12, PR 2 ouverte._
 
-- **État** : PR 2 (Q2 + formulaires) codée, tests verts, vérifiée à l'écran, commitée sur
-  `fix/base-lente-renouvellement` (détail : section « PR 2 »). Pas encore poussée ni ouverte.
-  PR 1 (#3893) mergée, pas en prod (`deploy:prod` = David).
-- **Prochaine action** : lire les revues `code-reviewer` + `security-auditor` lancées sur le
-  commit (si leurs résultats sont perdus au `/clear`, les relancer sur `git show HEAD~1`),
-  corriger, puis un seul push, PR, `pnpm pr:merger`.
+- **État** : PR 2 (Q2 + formulaires) ouverte sur `fix/base-lente-renouvellement`, revues faites
+  (détail : section « PR 2 »). PR 1 (#3893) mergée. Rien en prod (`deploy:prod` = David).
+- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis mettre ce bloc à jour sur `main`.
+  Ensuite le chantier n'a plus que la cause première (point 1), qui attend une nouvelle lenteur
+  (lire les journaux Vercel PENDANT l'incident).
 - **En attente de David** : forfait Pro + Micro (25 $/mois), reporté le 2026-12-12 ; machine
-  Nano confirmée.
+  Nano confirmée ; `deploy:prod` des PR 1 et 2 quand il le voudra.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Commit de
   fusion : ≤ 100 caractères par ligne. Le test des formulaires appelle `init_transport({})`.
 - **Worktree / branche** : `ubumaths-wt-base-lente-renouvellement` · `fix/base-lente-renouvellement`.
@@ -180,6 +179,12 @@ Worktree `ubumaths-wt-base-lente-renouvellement`, branche `fix/base-lente-renouv
   tenu. **À l'écran** (Chrome, serveur 5177, réponse du formulaire remplacée par le corps exact
   du 503) : « Nouveau template » affiche le toast « Le serveur est lent, réessaie dans un
   instant », titre et description restent saisis.
+- Revues (2026-12-12) : `code-reviewer` (Sonnet) et `security-auditor` (Opus), aucun point
+  bloquant. Suites : renouvellement reconnu par chemin et paramètre exacts (une requête PostgREST
+  au filtre piégé ne rallonge plus l'attente, test ajouté) ; condition `accept` alignée sur
+  SvelteKit (`*/*` ou JSON, jamais `text/html`) ; test « fetch sans accept » complété. Laissé :
+  la détection suppose l'URL d'auth-js 2.119 (changement → retour silencieux à 15 s ; le
+  `logger.warn` « Token refresh still running » est le signal en prod).
 - Limite écrite dans `auth.md` : une page qui n'affiche ni `form.error` ni `form.message` (ni
   `result.data` dans son `enhance`) reçoit l'échec sans le montrer ; la saisie reste.
 

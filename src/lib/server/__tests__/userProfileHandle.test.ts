@@ -510,6 +510,23 @@ describe('jeton en cours de renouvellement pendant une lenteur', () => {
 		expect(await v.promesse).toEqual({ user: null, unavailable: true });
 	});
 
+	it('requête PostgREST dont le filtre contient les mots du renouvellement : 15 s', async () => {
+		serveurAuth({});
+		const { locals } = await requete(async () => {
+			await ssr.fetch!(
+				'https://projet.supabase.co/rest/v1/riddles?title=eq./auth/v1/token&q=grant_type=refresh_token'
+			).catch(() => {});
+			await ssr.fetch!(USER_URL);
+			return { data: { user: { id: 'compte-1' } }, error: null };
+		});
+
+		const v = verifie(locals);
+		await vi.advanceTimersByTimeAsync(15_001);
+
+		expect(v.faite()).toBe(true);
+		expect(await v.promesse).toEqual({ user: null, unavailable: true });
+	});
+
 	it('renouvellement déjà fini, `/user` lent : 15 s, le nouveau cookie est déjà posé', async () => {
 		serveurAuth({ token: 100 });
 		const { locals, set } = await requete(getUserAvecRenouvellement());
@@ -577,7 +594,12 @@ describe('formulaire envoyé pendant une lenteur', () => {
 		const { event } = formulaire({ 'x-sveltekit-action': 'true' });
 		const r = await lance(event);
 
-		expect(deserialize(await r.response!.text()).type).toBe('failure');
+		expect(r.status).toBe(503);
+		expect(deserialize(await r.response!.text())).toEqual({
+			type: 'failure',
+			status: 503,
+			data: { error: SERVICE_SLOW_MESSAGE, message: SERVICE_SLOW_MESSAGE }
+		});
 	});
 
 	it('formulaire sans JavaScript : la page « Réessayer » d’aujourd’hui', async () => {
