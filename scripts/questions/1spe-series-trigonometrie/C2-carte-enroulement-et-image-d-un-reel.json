@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-304"
+	},
+	"title": "Carte : enroulement et image d'un réel",
+	"description": "Carte : enroulement de la droite sur le cercle, image d'un réel, même image à 2π près, mesure principale.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Enrouler la droite des réels sur le cercle trigonométrique : comment ? Image d'un réel ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On enroule la droite des réels sur le cercle trigonométrique en plaçant $0$ sur le point $I(1\\,;0)$ : les réels positifs dans le sens direct, les négatifs dans le sens indirect.",
+					"Chaque réel $x$ vient sur un point $M$ du cercle : l'**image** de $x$.",
+					"$x$ et $x+2k\\pi$ ($k$ entier) ont la même image. La **mesure principale** est celui de ces réels qui est dans $\\left]-\\pi\\,;\\pi\\right]$."
+				]
+			},
+			"hint": "Un point de départ, deux sens, un tour de $2\\pi$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

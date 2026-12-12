@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > angles associés",
+		"point": "1SPE-307"
+	},
+	"title": "Carte : angles associés sur le cercle",
+	"description": "Carte : −x, π − x, π + x et les trois symétries du cercle, illustrés sur x = π/6.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Angles associés : où sont les points associés à $-x$, $\\pi-x$, $\\pi+x$ ? Exemple avec $x=\\dfrac{\\pi}{6}$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$-x$ : symétrique par rapport à l'axe des abscisses (même cosinus, sinus opposé) ; $\\pi-x$ : symétrique par rapport à l'axe des ordonnées (cosinus opposé, même sinus) ; $\\pi+x$ : symétrique par rapport à $O$ (cosinus et sinus opposés).",
+					"```trig\npreset: custom\npoints: A = pi/6, B = -pi/6, C = 5*pi/6, D = 7*pi/6\n```",
+					"Avec $x=\\dfrac{\\pi}{6}$ : $A\\left(\\dfrac{\\sqrt{3}}{2}\\,;\\dfrac{1}{2}\\right)$, $B\\left(\\dfrac{\\sqrt{3}}{2}\\,;-\\dfrac{1}{2}\\right)$ pour $-\\dfrac{\\pi}{6}$, $C\\left(-\\dfrac{\\sqrt{3}}{2}\\,;\\dfrac{1}{2}\\right)$ pour $\\dfrac{5\\pi}{6}$, $D\\left(-\\dfrac{\\sqrt{3}}{2}\\,;-\\dfrac{1}{2}\\right)$ pour $\\dfrac{7\\pi}{6}$."
+				]
+			},
+			"hint": "Trois symétries : un axe, l'autre axe, le centre."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

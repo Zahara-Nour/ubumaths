@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Méthode : convertir entre degrés et radians",
+	"description": "Choix de la démarche, sans calcul : multiplier par π/180 (vers les radians) ou par 180/π (vers les degrés) ; la correspondance 180° ↔ π rad.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour convertir en radians un angle de ${{d}}^\\circ$, on :\n\n```choix\n- multiplie ${{d}}$ par $\\dfrac{\\pi}{180}$\n- multiplie ${{d}}$ par $\\dfrac{180}{\\pi}$\n- divise ${{d}}$ par $180$\n- multiplie ${{d}}$ par $\\pi$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "20|36|135|150"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$180^\\circ$ correspondent à $\\pi$ rad : $1^\\circ$ correspond à $\\dfrac{\\pi}{180}$ rad.",
+					"On multiplie donc la mesure en degrés par $\\dfrac{\\pi}{180}$ : ${{d}}^\\circ=\\dfrac{ {{d}}\\pi}{180}$ rad."
+				]
+			},
+			"hint": "Combien de radians vaut $1^\\circ$ ?"
+		},
+		{
+			"statement": "Pour convertir en degrés un angle de $\\dfrac{5\\pi}{9}$ radians, on :\n\n```choix\n- multiplie par $\\dfrac{180}{\\pi}$, c'est-à-dire qu'on remplace $\\pi$ par $180$\n- multiplie par $\\dfrac{\\pi}{180}$\n- remplace $\\pi$ par $3{,}14$\n- divise par $\\pi$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi$ rad correspondent à $180^\\circ$ : on multiplie par $\\dfrac{180}{\\pi}$, ce qui revient à remplacer $\\pi$ par $180$.",
+					"$\\dfrac{5\\pi}{9}$ rad $=\\dfrac{5\\times180}{9}=100^\\circ$."
+				]
+			},
+			"hint": "Combien de degrés vaut $\\pi$ radians ?"
+		},
+		{
+			"statement": "Pour convertir un angle des degrés aux radians, quelle correspondance utilise-t-on ?\n\n```choix\n- $180^\\circ$ correspondent à $\\pi$ rad\n- $360^\\circ$ correspondent à $\\pi$ rad\n- $1^\\circ$ correspond à $1$ rad\n- $90^\\circ$ correspondent à $\\pi$ rad\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les mesures en degrés et en radians sont proportionnelles : un demi-tour mesure $180^\\circ$, et $\\pi$ rad (la moitié de la longueur $2\\pi$ du cercle trigonométrique)."
+				]
+			},
+			"hint": "Un demi-tour : combien de degrés, combien de radians ?"
+		},
+		{
+			"statement": "Pour convertir $60^\\circ$ en radians, quelle écriture est juste ?\n\n```choix\n- $\\dfrac{60\\times\\pi}{180}$\n- $\\dfrac{60\\times180}{\\pi}$\n- $\\dfrac{60}{180}$\n- $60\\times\\pi$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $\\dfrac{\\pi}{180}$ : $60^\\circ=\\dfrac{60\\times\\pi}{180}=$ $\\dfrac{\\pi}{3}$ rad."
+				]
+			},
+			"hint": "Le résultat doit contenir $\\pi$, et $180^\\circ$ doit donner $\\pi$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"d": "135"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"d": "135"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"d": "135"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"d": "135"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

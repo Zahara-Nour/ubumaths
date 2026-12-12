@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Problème : les aiguilles d'une horloge",
+	"description": "Angle balayé en radians par l'aiguille des minutes ; longueur parcourue par la pointe des minutes, puis des heures.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'aiguille des minutes d'une horloge fait un tour complet en une heure. De quel angle tourne-t-elle en ${{m}}$ minutes ? Donne la valeur exacte en radians.\n\n$?~\\unit{rad}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "\\frac{\\pi}{3}|\\frac{\\pi}{2}|\\frac{2\\pi}{3}|\\frac{4\\pi}{3}|\\frac{3\\pi}{2}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:30*r/\\pi"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*m}}",
+							"message": "C'est l'angle en degrés : la réponse est demandée en radians.",
+							"label": "Degrés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $60$ minutes, l'aiguille tourne de $2\\pi$ rad ; en ${{m}}$ minutes, de $\\dfrac{ {{m}} }{60}\\times2\\pi=\\mathbf{ {{r}} }$ rad."
+				]
+			},
+			"hint": "Quelle fraction d'heure représentent ${{m}}$ minutes ?"
+		},
+		{
+			"statement": "L'aiguille des minutes d'une horloge mesure ${{l}}~\\unit{cm}$. Quelle longueur parcourt sa pointe en ${{m}}$ minutes ? Arrondis au dixième.\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "8..15"
+				},
+				{
+					"name": "m",
+					"expression": "10|15|20|40|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l*m*\\pi/30;a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*\\pi/30;a1}}",
+							"message": "C'est l'angle : la longueur parcourue est $\\ell\\times\\theta$.",
+							"label": "Angle seul"
+						},
+						{
+							"answer": "{{eval:l*6*m}}",
+							"message": "L'angle doit être en radians dans $\\ell=r\\times\\theta$.",
+							"label": "Angle en degrés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{m}}$ minutes, l'aiguille tourne de $\\dfrac{ {{m}} }{60}\\times2\\pi=\\dfrac{ {{m}}\\pi}{30}$ rad.",
+					"La pointe parcourt $\\ell=r\\times\\theta={{l}}\\times\\dfrac{ {{m}}\\pi}{30}\\approx\\mathbf{ {{eval:l*m*\\pi/30;a1}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Trouve d'abord l'angle en radians, puis la longueur de l'arc."
+		},
+		{
+			"statement": "L'aiguille des heures d'une horloge mesure ${{l}}~\\unit{cm}$ et fait un tour en $12$ heures. Quelle longueur parcourt sa pointe en ${{h}}$ heures ? Arrondis au dixième.\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "5..9"
+				},
+				{
+					"name": "h",
+					"expression": "2|3|4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l*h*\\pi/6;a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l*2*\\pi*h;a1}}",
+							"message": "C'est l'aiguille des heures : elle fait un tour en $12$ heures, pas en une heure.",
+							"label": "Un tour par heure"
+						},
+						{
+							"answer": "{{eval:h*\\pi/6;a1}}",
+							"message": "C'est l'angle : la longueur parcourue est $\\ell\\times\\theta$.",
+							"label": "Angle seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{h}}$ heures, l'aiguille tourne de $\\dfrac{ {{h}} }{12}\\times2\\pi=\\dfrac{ {{h}}\\pi}{6}$ rad.",
+					"La pointe parcourt $\\ell={{l}}\\times\\dfrac{ {{h}}\\pi}{6}\\approx\\mathbf{ {{eval:l*h*\\pi/6;a1}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Quelle fraction de tour l'aiguille fait-elle en ${{h}}$ heures ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "20 min : 2π/3",
+			"variationIndex": 0,
+			"variables": {
+				"r": "\\frac{2\\pi}{3}"
+			},
+			"answers": ["\\frac{2\\pi}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degrés",
+			"variationIndex": 0,
+			"variables": {
+				"r": "\\frac{2\\pi}{3}"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle en degrés : la réponse est demandée en radians."
+			}
+		},
+		{
+			"description": "l 12, m 20",
+			"variationIndex": 1,
+			"variables": {
+				"l": "12",
+				"m": "20"
+			},
+			"answers": ["25.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle seul",
+			"variationIndex": 1,
+			"variables": {
+				"l": "12",
+				"m": "20"
+			},
+			"answers": ["2.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle : la longueur parcourue est $\\ell\\times\\theta$."
+			}
+		},
+		{
+			"description": "l 6, h 4",
+			"variationIndex": 2,
+			"variables": {
+				"l": "6",
+				"h": "4"
+			},
+			"answers": ["12.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour par heure",
+			"variationIndex": 2,
+			"variables": {
+				"l": "6",
+				"h": "4"
+			},
+			"answers": ["150.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aiguille des heures : elle fait un tour en $12$ heures, pas en une heure."
+			}
+		}
+	]
+}

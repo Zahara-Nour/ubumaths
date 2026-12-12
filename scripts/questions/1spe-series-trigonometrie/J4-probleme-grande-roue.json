@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Problème : la hauteur d'une nacelle de grande roue",
+	"description": "Grande roue de rayon R, axe à R m du sol : hauteur exacte d'une nacelle repérée par un réel remarquable (π/6, 3π/4, −π/3), h = R + R sin θ.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une grande roue a un rayon de ${{R}}~\\unit{m}$ et son axe est à ${{R}}~\\unit{m}$ du sol. On repère ses nacelles comme les points d'un cercle trigonométrique centré sur l'axe, de rayon ${{R}}$ : le réel $0$ correspond à la nacelle à droite, à hauteur de l'axe, et le sens direct est celui de la rotation.\n\nUne nacelle est au point associé au réel $\\dfrac{\\pi}{6}$. À quelle hauteur du sol est-elle ? Donne la valeur exacte.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*R/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{R}}+{{eval:R/2}}\\sqrt{3}",
+							"message": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus.",
+							"label": "Cosinus"
+						},
+						{
+							"answer": "{{eval:R/2}}",
+							"message": "Tu as la hauteur au-dessus de l'axe : l'axe est lui-même à ${{R}}$ m du sol.",
+							"label": "Axe oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au-dessus de l'axe, la nacelle est à ${{R}}\\times\\sin\\left(\\dfrac{\\pi}{6}\\right)={{R}}\\times\\dfrac{1}{2}$ m.",
+					"Hauteur du sol : $h={{R}}+{{R}}\\times\\dfrac{1}{2}=\\mathbf{{{eval:3*R/2}}}$ m."
+				]
+			},
+			"hint": "La hauteur de la nacelle au-dessus de l'axe est ${{R}}$ fois l'ordonnée du point du cercle trigonométrique associé au même réel."
+		},
+		{
+			"statement": "Une grande roue a un rayon de ${{R}}~\\unit{m}$ et son axe est à ${{R}}~\\unit{m}$ du sol. On repère ses nacelles comme les points d'un cercle trigonométrique centré sur l'axe, de rayon ${{R}}$ : le réel $0$ correspond à la nacelle à droite, à hauteur de l'axe, et le sens direct est celui de la rotation.\n\nUne nacelle est au point associé au réel $\\dfrac{3\\pi}{4}$. À quelle hauteur du sol est-elle ? Donne la valeur exacte.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}+{{eval:R/2}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{R}}-{{eval:R/2}}\\sqrt{2}",
+							"message": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus.",
+							"label": "Cosinus"
+						},
+						{
+							"answer": "{{eval:R/2}}\\sqrt{2}",
+							"message": "Tu as la hauteur au-dessus de l'axe : l'axe est lui-même à ${{R}}$ m du sol.",
+							"label": "Axe oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au-dessus de l'axe, la nacelle est à ${{R}}\\times\\sin\\left(\\dfrac{3\\pi}{4}\\right)={{R}}\\times\\dfrac{\\sqrt{2}}{2}$ m.",
+					"Hauteur du sol : $h={{R}}+{{R}}\\times\\dfrac{\\sqrt{2}}{2}=\\mathbf{{{R}}+{{eval:R/2}}\\sqrt{2}}$ m."
+				]
+			},
+			"hint": "La hauteur de la nacelle au-dessus de l'axe est ${{R}}$ fois l'ordonnée du point du cercle trigonométrique associé au même réel."
+		},
+		{
+			"statement": "Une grande roue a un rayon de ${{R}}~\\unit{m}$ et son axe est à ${{R}}~\\unit{m}$ du sol. On repère ses nacelles comme les points d'un cercle trigonométrique centré sur l'axe, de rayon ${{R}}$ : le réel $0$ correspond à la nacelle à droite, à hauteur de l'axe, et le sens direct est celui de la rotation.\n\nUne nacelle est au point associé au réel $-\\dfrac{\\pi}{3}$. À quelle hauteur du sol est-elle ? Donne la valeur exacte.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}-{{eval:R/2}}\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*R/2}}",
+							"message": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus.",
+							"label": "Cosinus"
+						},
+						{
+							"answer": "-{{eval:R/2}}\\sqrt{3}",
+							"message": "Tu as la hauteur au-dessus de l'axe : l'axe est lui-même à ${{R}}$ m du sol.",
+							"label": "Axe oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au-dessus de l'axe, la nacelle est à ${{R}}\\times\\sin\\left(-\\dfrac{\\pi}{3}\\right)={{R}}\\times\\left(-\\dfrac{\\sqrt{3}}{2}\\right)$ m.",
+					"Hauteur du sol : $h={{R}}+{{R}}\\times\\left(-\\dfrac{\\sqrt{3}}{2}\\right)=\\mathbf{{{R}}-{{eval:R/2}}\\sqrt{3}}$ m."
+				]
+			},
+			"hint": "La hauteur de la nacelle au-dessus de l'axe est ${{R}}$ fois l'ordonnée du point du cercle trigonométrique associé au même réel."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "R 40, π/6 : 60",
+			"variationIndex": 0,
+			"variables": {
+				"R": "40"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"R": "40"
+			},
+			"answers": ["40+20\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+			}
+		},
+		{
+			"description": "Axe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"R": "40"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "R 30, 3π/4",
+			"variationIndex": 1,
+			"variables": {
+				"R": "30"
+			},
+			"answers": ["30+15\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"R": "30"
+			},
+			"answers": ["30-15\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+			}
+		},
+		{
+			"description": "R 50, −π/3",
+			"variationIndex": 2,
+			"variables": {
+				"R": "50"
+			},
+			"answers": ["50-25\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 2,
+			"variables": {
+				"R": "50"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+			}
+		}
+	]
+}

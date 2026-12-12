@@ -1,0 +1,31 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-410"
+	},
+	"title": "Carte : cosinus, sinus et valeurs remarquables",
+	"description": "Carte : définition de cos x et sin x, encadrement, cos² + sin² = 1, tableau des valeurs remarquables.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Cosinus et sinus d'un réel ? Valeurs remarquables ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\cos x$ et $\\sin x$ sont l'abscisse et l'ordonnée du point du cercle trigonométrique associé à $x$ : $-1\\leqslant\\cos x\\leqslant1$, $-1\\leqslant\\sin x\\leqslant1$, $\\cos^{2}x+\\sin^{2}x=1$.",
+					"| $x$ | $0$ | $\\dfrac{\\pi}{6}$ | $\\dfrac{\\pi}{4}$ | $\\dfrac{\\pi}{3}$ | $\\dfrac{\\pi}{2}$ |\n|---|---|---|---|---|---|\n| $\\cos x$ | $1$ | $\\dfrac{\\sqrt{3}}{2}$ | $\\dfrac{\\sqrt{2}}{2}$ | $\\dfrac{1}{2}$ | $0$ |\n| $\\sin x$ | $0$ | $\\dfrac{1}{2}$ | $\\dfrac{\\sqrt{2}}{2}$ | $\\dfrac{\\sqrt{3}}{2}$ | $1$ |"
+				]
+			},
+			"hint": "Abscisse, ordonnée ; cinq réels de $0$ à $\\dfrac{\\pi}{2}$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

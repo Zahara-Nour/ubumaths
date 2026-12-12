@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-304"
+	},
+	"title": "Cours : image d'un réel sur le cercle",
+	"description": "Choix : x et x + 2π ont la même image ; image de π ; la mesure principale est dans ]−π ; π].",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les réels $x$ et $x+2\\pi$ sont associés :\n\n```choix\n- au même point du cercle trigonométrique\n- à deux points symétriques par rapport à l'axe des abscisses\n- à deux points diamétralement opposés\n- à deux points symétriques par rapport à l'axe des ordonnées\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2\\pi$ est la longueur du cercle trigonométrique : ajouter $2\\pi$, c'est faire un tour complet, qui ramène au même point.",
+					"Plus généralement, $x$ et $x+2k\\pi$ ($k$ entier) ont la même image."
+				]
+			},
+			"hint": "Quelle est la longueur du cercle trigonométrique ?"
+		},
+		{
+			"statement": "Le réel $\\pi$ est associé au point du cercle trigonométrique de coordonnées :\n\n```choix\n- $(-1\\,;0)$\n- $(0\\,;1)$\n- $(1\\,;0)$\n- $(0\\,;-1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi$ est la moitié de la longueur $2\\pi$ du cercle : en partant de $I(1\\,;0)$, on fait un demi-tour et on arrive au point $(-1\\,;0)$."
+				]
+			},
+			"hint": "Le réel $\\pi$ correspond à quelle fraction de tour ?"
+		},
+		{
+			"statement": "La mesure principale d'un réel est le réel associé au même point qui appartient à :\n\n```choix\n- $\\left]-\\pi\\,;\\pi\\right]$\n- $\\left[0\\,;\\pi\\right]$\n- $\\left[-2\\pi\\,;2\\pi\\right]$\n- $\\left]-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque point du cercle est associé à un seul réel de $\\left]-\\pi\\,;\\pi\\right]$ : c'est la mesure principale.",
+					"L'intervalle a pour longueur $2\\pi$, un tour : il contient un réel de chaque point, et un seul."
+				]
+			},
+			"hint": "L'intervalle doit contenir un réel pour chaque point du cercle, et un seul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

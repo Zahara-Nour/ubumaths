@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > angles associés",
+		"point": "1SPE-307"
+	},
+	"title": "Cours : angles associés et symétries du cercle",
+	"description": "Choix : −x, π − x et π + x sont associés aux symétriques du point de x par rapport à l'axe des abscisses, à l'axe des ordonnées, à O.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur le cercle trigonométrique, les points associés à $x$ et à $-x$ sont symétriques par rapport :\n\n```choix\n- à l'axe des abscisses\n- à l'axe des ordonnées\n- à l'origine $O$\n- à la droite d'équation $y=x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller à $-x$, on parcourt la même longueur que pour $x$, dans l'autre sens : les deux points ont la même abscisse et des ordonnées opposées. Ils sont symétriques par rapport à l'axe des abscisses."
+				]
+			},
+			"hint": "Place $x=\\dfrac{\\pi}{6}$ et $-\\dfrac{\\pi}{6}$ : qu'ont en commun les deux points ?"
+		},
+		{
+			"statement": "Sur le cercle trigonométrique, les points associés à $x$ et à $\\pi-x$ sont symétriques par rapport :\n\n```choix\n- à l'axe des ordonnées\n- à l'axe des abscisses\n- à l'origine $O$\n- à la droite d'équation $y=x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point associé à $\\pi-x$ s'arrête à $x$ avant le point associé à $\\pi$ : il a la même ordonnée que celui de $x$ et une abscisse opposée. Ils sont symétriques par rapport à l'axe des ordonnées."
+				]
+			},
+			"hint": "Place $x=\\dfrac{\\pi}{6}$ et $\\dfrac{5\\pi}{6}$ : qu'ont en commun les deux points ?"
+		},
+		{
+			"statement": "Sur le cercle trigonométrique, les points associés à $x$ et à $\\pi+x$ sont symétriques par rapport :\n\n```choix\n- à l'origine $O$\n- à l'axe des abscisses\n- à l'axe des ordonnées\n- à la droite d'équation $y=x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ajouter $\\pi$, c'est faire un demi-tour : on arrive au point diamétralement opposé, aux deux coordonnées opposées. Les points sont symétriques par rapport à l'origine $O$."
+				]
+			},
+			"hint": "Ajouter $\\pi$, c'est faire quelle fraction de tour ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
