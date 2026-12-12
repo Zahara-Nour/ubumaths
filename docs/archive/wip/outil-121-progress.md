@@ -1,22 +1,18 @@
 ---
 title: Lot d'outils 121 — ranger une série en Préparation d'un modèle de chapitre
 date: 2026-12-12
-status: phase 0 proposée, en attente de David
+status: clos le 2026-12-12 (#3907)
 ---
 
 # Lot `121` : ranger une série en Préparation
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, avant la PR._
+_Mis à jour le 2026-12-12, après #3907._
 
-- **État** : phase 0 version 2 validée (Saisie par défaut, forme écrite dans le fichier) ; outil codé, tests
-  verts, essai local en écriture fait (série rangée en Préparation du modèle et du chapitre lié, visible à
-  l'écran côté prof) · **Prochaine action** : revue, PR, merge, puis ligne 121 au § 4 « Livré » ·
-  **En attente de David** : rien · **Pièges en cours** : les modèles d'essai locaux n'ont pas de section
-  « Préparation » (ceux de la prod en ont six, skill `chapitres-niveau`) ; la liste de Préparation du ch. 1
-  de Tle spé est à recomposer en séries neuves (`/series-chapitre`) · **Worktree / branche** :
-  `../ubumaths-wt-outil-121`, `feat/outil-121`.
+- **État** : lot clos, outil n° 121 livré (#3907) · **Prochaine action** : aucune ; la Préparation du ch. 1 de
+  Tle spé est à recomposer en séries neuves (`/series-chapitre`, noté dans `terminale-spe-progress.md`) ·
+  **En attente de David** : rien · **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## Réalisation (2026-12-12)
 
