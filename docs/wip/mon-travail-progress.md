@@ -223,3 +223,16 @@ Erreurs :
 - Audit : A1 → **L188** au registre (sujet d'un encadré Évaluation ouvrable à une autre classe, chemin déjà ouvert par `open-worksheet`, migration nécessaire, 0 cas en prod).
 - Preuves : 16 tests d'intégration (`tests/integration/mon-travail-raccourci.test.ts`) ; tout ou rien rouge sans le retour arrière (2) et sans le correctif du brouillon (1). Rendu vu à l'écran (Chromium, base locale) : dialogue, séance proposée (jeudi pour un samedi), ajout en fin de séance, « Ouverte à la classe », modes renommés.
 - Docs : `cours-et-chapitres.md`, `fiches-et-pdf.md`.
+
+### PR 4 (Blocs) — phase 0 (posée le 2026-12-12)
+
+**Faits vérifiés** :
+
+- Un exercice Blocs ne se **cite pas** dans le cahier de texte (aucun type `blockly` dans `RESOURCE_KINDS`) et ne se **publie pas** dans un chapitre (`ChapterContentType` sans Blocs ; c'est le (c) en pause de `blockly-suites`).
+- Il s'ouvre à l'élève s'il est **public** (tout le monde, sans compte) ou **donné** (affectation à une classe ou à un élève, une seule par classe ou par élève). Pas de version ni de déclinaison : le lien est toujours `/blocs/exercices/<id>`.
+- « Fait » = un essai réussi, acquis pour de bon. **Un essai n'est enregistré que sur un exercice donné** : un exercice public cité sans affectation ne serait jamais « fait » et le prof n'en verrait aucun résultat.
+- L'affectation porte une date limite (marque les essais « en retard ») et un nombre d'essais, comptés par affectation.
+- « Mon travail » montre aujourd'hui toutes les affectations Blocs, à la classe comme aux élèves.
+- Prod : 0 exercice, 0 affectation, 0 essai : aucune transition à prévoir.
+
+**Questions** (message à David du 2026-12-12) : Q19 ouvrir à la classe = affectation à la classe, même pour un exercice public ; Q20 l'affectation à une classe quitte « Mon travail » (comme les fiches) ; Q21 date limite seulement pour « Donner à des élèves choisis » ; Q22 publier dans un chapitre = ouvrir (reprend (c) de `blockly-suites`, PR à part) ; Q23 découpage.
