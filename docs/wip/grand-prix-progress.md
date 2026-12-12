@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12 (matin), R1-R4 corrigés, PR A ouverte._
+_Mis à jour le 2026-12-12, après #3881._
 
-- **État** : PR A (503 sans déconnexion) prête : R1-R4 corrigés, relue (code-reviewer + security-auditor, aucun bloquant). Merge par `pnpm pr:merger`.
-- **Prochaine action** : après le merge de la PR A → PR B (bouton « Signaler », décisions B1 et B2 ci-dessous ; B3 à reproduire dans le navigateur, serveur local + Claude dans Chrome).
-- **En attente de David** : rien (la mise en prod de la PR A se fait sur sa demande).
-- **Pièges en cours** : B3 n'est PAS la correction serveur (rejouée, saine). Limite connue de la PR A : un rafraîchissement du jeton qui dépasse 15 s perd son cookie (auth.md).
-- **Worktree / branche** : `../ubumaths-wt-grand-prix` · `fix/grand-prix-deconnexion` (PR B : nouveau worktree depuis `origin/main`).
+- **État** : PR A mergée (#3881) : une base lente répond 503 sans déconnecter ; pas encore en prod (`deploy:prod` sur demande de David).
+- **Prochaine action** : PR B (bouton « Signaler », décisions B1 et B2 ci-dessous ; B3 à reproduire dans le navigateur, serveur local + Claude dans Chrome) ; worktree neuf depuis `origin/main`.
+- **En attente de David** : rien (la mise en prod de #3881 se fait sur sa demande).
+- **Pièges en cours** : B3 n'est PAS la correction serveur (rejouée, saine). Limite connue de #3881 : un rafraîchissement du jeton qui dépasse 15 s perd son cookie (auth.md).
+- **Worktree / branche** : aucun (celui de la PR A est retiré).
 
 ## Relectures de la PR A (2026-12-11)
 
