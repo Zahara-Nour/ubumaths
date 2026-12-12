@@ -6,12 +6,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après la publication du lot 8._
+_Mis à jour le 2026-12-12, phase 0 du lot 9 écrite (§ 17)._
 
 - **État** : lots 0a-8 publiés (175 / 179 points). Lot 8 « lois à densité » (§ 16) relu par David et publié le
   2026-12-12.
-- **Prochaine action** : phase 0 du lot 9 « statistique » (201, 202, 331, 327), le dernier, après recomptage en prod.
-- **En attente de David** : rien.
+- **Prochaine action** : écrire le lot 9 « statistique » (S1-S4, § 17) une fois L39-L43 tranchées.
+- **En attente de David** : questions L39-L43 du § 17 (phase 0 du lot 9, le dernier).
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
@@ -760,3 +760,49 @@ leur nœud (notion « Autres lois »), un point chacun. Relecture :
 Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 8/8, puis `--publier`
 lancé par David ; relu en base : 8 modèles `published`. Reste 4 points sans modèle publié (175 / 179) : 201, 202, 331,
 327 (statistique).
+
+## 17. Lot 9 « statistique » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **4 points** sans modèle publié (175 / 179) : 201, 202, 331, 327. Aucun brouillon en
+attente sur ces points. Lot 9 = les quatre, le dernier lot du niveau.
+
+Candidats relus (sous-notions des quatre points et leurs notions, plus une recherche « décile, régression, moindres
+carrés, triplet, n-uplet » dans tous les modèles, tous niveaux), tous écartés :
+
+- 201 (sous-notion « produit cartésien ») : db8b5dc8 porte déjà 330 (un seul point par programme) ; les modèles de
+  k-uplets de Tle spé (67b349ab, 0965c56c, bd9b293f) dénombrent (ltc-9 : notion seulement) et sont sur d'autres nœuds.
+- 202, 331 (sous-notion « déciles et rapport interdécile ») : **aucun modèle de déciles**, à aucun niveau.
+- 327 (sous-notion « ajustement affine ») : 3fec6b41 écarté (P4 : Mayer et jugé) ; a573d517 (328), 49fac266 (321),
+  582f94b1 (329) portent déjà leur point ; 43f1fd84 et f88cc70d sont de Tle techno (moindres carrés cherchés, pas la
+  droite déterminée).
+
+Bornes : `tcomp.json`. 201 : notion seulement (ltc-9), pas de dénombrement ; 202 : convention des quartiles (ltc-5),
+lecture graphique pour des données en classes ; 331 : rapport = D9 / D1 (quotient, pas l'écart D9 − D1) ; 327 :
+calculatrice, logiciel ou calcul (P3 : formules données dans l'énoncé), r jamais calculé (ltc-4).
+Outils (classe B, aucun neuf) : tableau markdown, ` ```frequences-cumulees ` (comme 2de-classes-c/02), case choix, case
+nombre.
+
+| #   | Point | Sous-notion (nœud)             | Modèle                              | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                                                                                              |
+| --- | ----- | ------------------------------ | ----------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| S1  | 201   | produit cartésien              | Couples, triplets, n-uplets         | 1    | nombre de composantes de (2 ; 7 ; 7 ; 1) (case : 4) ; k-ième composante (case) ; (1 ; 2) = (2 ; 1) ? (choix : non, l'ordre compte) ; (3 ; 3 ; 1) et {3 ; 1} (choix : un n-uplet peut répéter, un ensemble non) ; trois lancers P, F, P : quel triplet ? (choix parmi (P ; F ; P), (F ; P ; P), {P ; F}) ; nom : couple, triplet, 4-uplet (choix)                                           |
+| S2  | 202   | déciles et rapport interdécile | Déterminer les déciles D1 et D9     | 2    | définition (choix : au moins 10 % des valeurs ⩽ D1) ; 20 salaires rangés : D1 = 2e, D9 = 18e (case) ; 25 valeurs non rangées : D1 = 3e, D9 = 23e (case, 10 % de 25 = 2,5 → rang 3) ; tableau d'effectifs cumulés : D1, D9 (case) ; polygone des fréquences cumulées (classes) : D1, D9 lus (case, 10 % et 90 % tombent sur un sommet) ; interpréter D9 = 3 200 € (choix)                   |
+| S3  | 331   | déciles et rapport interdécile | Le rapport interdécile D9 / D1      | 2    | définition (choix : D9 / D1 ; D9 − D1, D1 / D9, Q3 / Q1) ; D1, D9 donnés : rapport (case, entier ou décimal à un chiffre) ; interpréter « rapport = 3 » (choix : les 10 % les plus aisés gagnent au moins 3 fois ce que gagnent au plus les 10 % les moins aisés) ; deux pays ou deux années : lequel est le plus inégalitaire ? (choix) ; D1, D9 lus sur un polygone, puis rapport (case) |
+| S4  | 327   | ajustement affine              | Déterminer une droite de régression | 3    | écran de calculatrice (a, b à quatre décimales) : équation arrondie au centième (cases a, b) ; sortie d'un tableur « pente ; ordonnée à l'origine » : y = ? (cases) ; par calcul, 5 points, formules a = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)² et b = ȳ − a x̄ données (cases x̄, ȳ, a, b ; données choisies pour a et b exacts) ; a donné et G calculé : b (case, la droite passe par G)           |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L39 Découpage : un modèle par point, 4 modèles dans un seul lot (le dernier). [oui]
+- L40 S1 (201) : la notion seule (composantes, ordre, répétitions, écrire le n-uplet d'une situation), sans
+  dénombrement (ltc-9) ni « appartient à A × B » (330, db8b5dc8). [oui]
+- L41 S2 (202) : convention des quartiles (ltc-5), avec un effectif où 10 % ne tombe pas juste (25 → rang 3) ; pour
+  des classes, lecture sur le polygone seulement quand 10 % et 90 % tombent sur un sommet (pas d'interpolation). [oui]
+- L42 S3 (331) : rapport D9 / D1 calculé et interprété (« au moins … fois »), distracteur écart D9 − D1 ; une
+  variation qui compare deux séries. [oui]
+- L43 S4 (327) : trois voies du BO, calculatrice, tableur et calcul (formules en Σ données, sans le mot
+  « covariance »), plus b retrouvé par le point moyen ; ni Mayer ni jugé (P4), r non calculé (ltc-4). [oui]
