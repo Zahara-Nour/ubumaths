@@ -39,7 +39,7 @@
 		openedAt: string;
 	}
 
-	interface FormData {
+	interface AddForm {
 		entryDate: string;
 		hasSchedule: boolean;
 		dueDates: string[];
@@ -67,7 +67,9 @@
 	let classes = $state<ClassOption[]>([]);
 	let classesLoaded = $state(false);
 	let classId = $state('');
-	let form = $state<FormData | null>(null);
+	let form = $state<AddForm | null>(null);
+	/** Numéro de la dernière lecture demandée : une réponse plus ancienne est ignorée */
+	let formRequest = 0;
 	let loadingForm = $state(false);
 	let formError = $state<string | null>(null);
 
@@ -85,7 +87,7 @@
 	let distributionItems = $derived(
 		(form?.distributions ?? []).map((d, i) => ({
 			value: d.id,
-			label: `${d.title || 'Distribution'} — ouverte le ${formatDate(d.openedAt.slice(0, 10))}${i === 0 ? ' (la plus récente)' : ''}`
+			label: `${d.title || 'Distribution'} — ouverte le ${new Date(d.openedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}${i === 0 ? ' (la plus récente)' : ''}`
 		}))
 	);
 	let canSubmit = $derived(
@@ -120,6 +122,8 @@
 	}
 
 	function reset(): void {
+		formRequest++;
+		loadingForm = false;
 		classId = '';
 		form = null;
 		formError = null;
@@ -148,13 +152,15 @@
 	/** Lit ce que le serveur propose ; `wantedEntryDate` : une séance choisie par le prof. */
 	async function loadForm(wantedEntryDate?: string): Promise<void> {
 		if (!classId) return;
+		const request = ++formRequest;
 		loadingForm = true;
 		formError = null;
 		const params = new URLSearchParams({ classId, worksheetId, today: localToday() });
 		if (wantedEntryDate) params.set('entryDate', wantedEntryDate);
 		try {
 			const response = await fetch(`/api/teacher/journal/add-worksheet?${params}`);
-			const body = (await response.json()) as FormData & { error?: string };
+			const body = (await response.json()) as AddForm & { error?: string };
+			if (request !== formRequest) return;
 			if (!response.ok) throw new Error(body.error ?? 'Lecture impossible');
 			form = body;
 			entryDate = body.entryDate;
@@ -166,10 +172,11 @@
 			}
 			assignmentId = body.distributions[0]?.id ?? '';
 		} catch (e) {
+			if (request !== formRequest) return;
 			form = null;
 			formError = e instanceof Error ? e.message : 'Lecture impossible';
 		} finally {
-			loadingForm = false;
+			if (request === formRequest) loadingForm = false;
 		}
 	}
 
@@ -197,7 +204,6 @@
 				body: JSON.stringify({
 					classId,
 					worksheetId,
-					today: localToday(),
 					entryDate,
 					dueDate,
 					extraText,

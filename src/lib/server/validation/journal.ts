@@ -409,7 +409,6 @@ export const addWorksheetFormSchema = z.object({
 export const addWorksheetSchema = z.object({
 	classId: uuidSchema,
 	worksheetId: uuidSchema,
-	today: dateSchema,
 	entryDate: dateSchema,
 	dueDate: homeworkDueDateSchema,
 	extraText: z

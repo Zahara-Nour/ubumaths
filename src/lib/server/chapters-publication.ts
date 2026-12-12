@@ -345,8 +345,18 @@ export async function distributeWorksheetToClass(
 		.eq('id', affectation.id);
 
 	if (activationError) {
-		logger.error('[ensureWorksheetDistributed] Activation impossible :', activationError);
-		// Le brouillon reste, invisible aux élèves, et supprimable.
+		logger.error('[ensureWorksheetDistributed] Activation impossible :', activationError.message);
+		// Le brouillon est supprimé (son lien à la classe part avec lui) : un échec ne laisse
+		// rien derrière lui (« Ajouter au cahier de texte », tout ou rien). `.select()` : un
+		// refus RLS rendrait zéro ligne sans erreur.
+		const { data: menage, error: menageError } = await supabase
+			.from('worksheet_assignments')
+			.delete()
+			.eq('id', affectation.id)
+			.select('id');
+		if (menageError || (menage ?? []).length !== 1) {
+			logger.error('[ensureWorksheetDistributed] Brouillon non supprimé :', affectation.id);
+		}
 		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 

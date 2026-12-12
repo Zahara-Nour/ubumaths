@@ -191,7 +191,6 @@ function entree(
 		extraText: '',
 		assignmentId: null,
 		openToClass: false,
-		today,
 		...overrides
 	};
 }
@@ -471,6 +470,31 @@ describe('Erreurs : tout ou rien (points 13, 14, Q18)', () => {
 		expect(result).toMatchObject({ ok: false, status: 500 });
 		expect(await seancesDe(classeId)).toEqual([]);
 		expect(await distributionsDe(fiche, classeId)).toEqual([]);
+	});
+
+	it('activation refusée : le brouillon de distribution ne reste pas non plus', async () => {
+		const fiche = await nouvelleFiche();
+		// Trigger de test : l'activation de CETTE fiche échoue, après l'insertion du brouillon
+		await sql(`create or replace function public.itest_refuse_activation() returns trigger
+			language plpgsql as $$ begin raise exception 'activation refusee (test)'; end $$`);
+		await sql(`create trigger itest_refuse_activation before update on public.worksheet_assignments
+			for each row when (new.status = 'active' and new.worksheet_id = '${fiche}'::uuid)
+			execute function public.itest_refuse_activation()`);
+		try {
+			const result = await addWorksheetToJournal(
+				prof,
+				profId,
+				entree({ worksheetId: fiche, openToClass: true })
+			);
+			expect(result).toMatchObject({ ok: false, status: 500 });
+		} finally {
+			await sql('drop trigger if exists itest_refuse_activation on public.worksheet_assignments');
+			await sql('drop function if exists public.itest_refuse_activation()');
+		}
+		expect(await seancesDe(classeId)).toEqual([]);
+		expect(
+			await sql('select id from public.worksheet_assignments where worksheet_id = $1', [fiche])
+		).toEqual([]);
 	});
 
 	it('ouverture impossible sur une séance existante : sa liste est remise telle quelle', async () => {

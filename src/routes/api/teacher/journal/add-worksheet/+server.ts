@@ -4,10 +4,10 @@
  * GET  /api/teacher/journal/add-worksheet?classId&worksheetId&today[&entryDate]
  *      → AddWorksheetForm (séance proposée, échéances, distributions, lignes qui citent déjà)
  * POST /api/teacher/journal/add-worksheet
- *      { classId, worksheetId, today, entryDate, dueDate, extraText, assignmentId, openToClass }
+ *      { classId, worksheetId, entryDate, dueDate, extraText, assignmentId, openToClass }
  *      → { entryId, entryDate, dueDate, opened, warning? }
  *
- * `today` : la date du jour chez le prof (le serveur est en UTC). Tout ou rien : un échec
+ * `today` (GET) : la date du jour chez le prof (le serveur est en UTC). Tout ou rien : un échec
  * n'écrit ni séance, ni ligne, ni distribution (mon-travail PR 3, point 13).
  *
  * Professeur ou admin ; classe et fiche relues sous RLS (`server/journal-add-worksheet`).

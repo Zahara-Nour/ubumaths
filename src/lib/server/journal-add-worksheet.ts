@@ -80,8 +80,6 @@ export interface AddWorksheetInput {
 	assignmentId: string | null;
 	/** « L'ouvrir à la classe » (sans effet si la fiche l'est déjà). */
 	openToClass: boolean;
-	/** Ce jour, chez le prof : borne de « échéance non passée ». */
-	today: string;
 }
 
 export type AddWorksheetResult =
@@ -331,7 +329,13 @@ export async function addWorksheetToJournal(
 				written.payloads.slice(0, before.length)
 			);
 			if (!restored.ok) {
+				// La ligne reste écrite : le dire, sinon le prof réessaie et la double
 				logger.error('[raccourci] Liste de la séance non remise après échec :', entry.id);
+				return {
+					ok: false,
+					status: 500,
+					error: `La ligne a été écrite dans la séance du ${entryDate}, mais la fiche n’a pas pu être ouverte à la classe : vérifiez la séance.`
+				};
 			}
 			await undoEntry(supabase, entry);
 			return {
@@ -384,6 +388,14 @@ async function findOrCreateEntry(
 		isPublished: false
 	});
 	if (createError || !created) {
+		// Créée entre-temps (« Une entree existe deja ») : la relire
+		const { data: again } = await supabase
+			.from('class_journal_entries')
+			.select('id')
+			.eq('class_id', classId)
+			.eq('entry_date', entryDate)
+			.maybeSingle();
+		if (again) return { id: again.id, created: false };
 		logger.error('[raccourci] Séance non créée :', createError?.message);
 		return null;
 	}
