@@ -6,15 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après la publication du lot 4 (#3880)._
+_Mis à jour le 2026-12-12, après #3882 (fichiers du lot 5)._
 
-- **État** : lots 0a-0c, 1, 2, 3, 4 publiés : **149 / 179 points** (compté en prod le 2026-12-12).
-- **Prochaine action** : phase 0 du lot 5, pris parmi les ~30 points restants (relevé § 11, à recompter en prod).
-- **En attente de David** : rien.
-- **Pièges en cours** : messages d'erreurs prévues réécrits (`f(x)` → `f\left( x \right)`, `e^{a}` →
-  `\exponentialE^a`) ; `answerKind: intervalles` case par case quand un modèle mêle nombres et intervalles ;
-  `nom=` de courbe = `C_…` seulement ; variation `python-a-ecrire` = spec « compté juste d'office ».
-- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
+- **État** : lots 0a-4 publiés (149 / 179 points). Lot 5 « intégration et notion de solution » (§ 13) : fichiers
+  mergés (#3882), 5 modèles pour 245, 268, 269, 273, 278.
+- **Prochaine action** : brouillons en prod (David, `create-questions --publier --dir` en chemin absolu du worktree
+  ci-dessous), puis migration de rangement générée, PR, `db:migrate`, relecture, publication.
+- **En attente de David** : la commande de création des brouillons en prod.
+- **Pièges en cours** : messages d'erreurs prévues réécrits (`F(0)` → `F\left( 0 \right)`, espaces autour de `=`,
+  `+`) ; liste de valeurs `-1|1` ; e¹ écrit `e` ; reste ensuite : Bernoulli et géométrique, démonstrations, densité,
+  statistique (§ 13).
+- **Worktree / branche** : `../ubumaths-wt-questions-tcomp`, `feat/questions-tcomp-lot5-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -510,3 +512,9 @@ du lot) : 5 brouillons, plus 8 copies à une variation pour voir chaque dessin ;
 (`pnpm voir --chrome`) : I1 (trois courbes de solutions, noms tournés), I2 (rectangle de même aire), I3 (cuvette,
 min et max), I5 (3x² + 1, 1/x, x² en cm²), 0 erreur de console. Une capture prise trop tôt montre des formules vides
 sous une courbe : refaite, elles s'affichent.
+
+PR des fichiers mergée (#3882). Brouillons créés en prod par David le 2026-12-12 : 399689df (I1), c537dba8 (I2),
+3e7d47c6 (I3), cbf68747 (I4), 2c643669 (I5), relus en base (draft, T_COMP, sans nœud ni point, niveaux 2-2-2-2-3).
+Migration générée `20261212081152_questions_tcomp_5_integration_rangement_tags.sql` et sa fixture : aucun refus ;
+`migrations-rangement-tags` vert (439), **rouge sans la migration** (4 tests du lot). Question d'accès : celle de la
+phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding bloquant (logique SQL identique au lot 4).
