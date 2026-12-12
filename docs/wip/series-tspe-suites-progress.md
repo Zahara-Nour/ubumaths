@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, relecture validée par David._
+_Mis à jour le 2026-12-12, lot des 24 modèles publié._
 
-- **État** : 24 brouillons rangés et tagués en prod ; relecture **validée** par David (« je valide », sans verdict en base) ;
-  `publier-lot` en simulation : 24 brouillons passent le contrôle · **Prochaine action** : David publie
-  (`pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tspe-series-suites --publier`, depuis le dépôt
-  principal), je vérifie `published` en base, puis fichier de séries (nouvelle branche) ·
-  **En attente de David** : la publication · **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ;
-  Préparation : outil n° 121 ; `niveauxAcceptes: ["T_COMP"]` ·
-  **Worktree / branche** : aucun ; le prochain : `feat/series-tspe-suites-fichier`.
+- **État** : 24 modèles neufs **publiés** en prod par David (statut relu en base : 24/24) · **Prochaine action** :
+  fichier de séries `scripts/series/chapitres/T_SPE-….json` (21 séries de la composition validée,
+  `niveauxAcceptes: ["T_COMP"]` pour `22d00398`, `9105f61f`, `f8b8ca36`), simulation, essai local, écriture en prod
+  par David · **En attente de David** : rien · **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ;
+  Préparation : attend l'outil n° 121 · **Worktree / branche** : à créer, `ubumaths-wt-series-tspe-suites-fichier`,
+  `feat/series-tspe-suites-fichier`.
 
 ---
 
@@ -190,3 +189,5 @@ Bilans : chaque neuf évaluable (toutes les cartes exclues) y entre une fois, co
 
 - David a créé les 24 brouillons en prod (`create-questions --publier`) : 24 créés, 0 mis à jour.
 - `migration-rangement.ts` : 24 modèles « rangé », aucun refus. Test `migrations-rangement-tags.test.ts` vert.
+- `db:migrate` par David ; 24/24 rangés et tagués. Relecture validée par David (« je valide »).
+- `publier-lot --publier` par David : 24/24 publiés (relu en base).
