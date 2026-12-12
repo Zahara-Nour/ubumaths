@@ -526,3 +526,52 @@ différentielles » : I1).
 
 Relu par David (« je valide la relecture », 2026-12-12), aucun verdict « À revoir » en base. `publier-lot.ts` :
 simulation 5/5, puis `--publier` lancé par David ; relu en base : 5 modèles `published`.
+
+## 14. Lot 6 « Bernoulli et loi géométrique » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **25 points** sans modèle publié (154 / 179), en quatre groupes : Bernoulli et loi
+géométrique (287, 360, 293, 364, 366, 294, 300), démonstrations (304, 369, 305, 306, 307, 329), lois à densité
+(308-312, 371, 374, 375), statistique (201, 202, 331, 327). Lot 6 = Bernoulli et géométrique.
+
+Candidats relus sur les nœuds des sept points (« schéma de Bernoulli », « loi géométrique », « absence de mémoire »,
+« espérance »), tous écartés : chacun porte déjà un point T_COMP (un seul par programme) : ef34cc66 (286), 4ccf75c2
+(358), 1043c29e (359), 77498f1b (295), bacd052e (292), 9fa1b0e9 (289), 4ff9d049 (367), ea8d7ae6 (368), 76b4061b
+(365), 13e2d419 (298), 7d3632bb (301). Galton (a29488bc, 36248788) et ae383e7c : simulation, pas le point. Les 20
+modèles de 1re spé du nœud « espérance » : loi donnée par un tableau (§ 2, ne correspondent pas à 300). 42bb2d66
+(arbre de trois épreuves, pondérations à compléter) porte 303. Points voisins à ne pas refaire : 286 (épreuve de
+Bernoulli), 295 et 368 (identifier la loi), 298 (calculer P(X = k)), 301 (utiliser l'absence de mémoire en
+situation), 303 (probabilités sur l'arbre), 365 (E = 1/p seule).
+
+Bornes : `tcomp.json`. 287 : n quelconque (lecture déduite). 293 : rang du premier succès, k ⩾ 1. 364 :
+P(X = k) = (1 − p)ᵏ⁻¹ p. 294 : P_{X > m}(X > m + n) = P(X > n). 300 : espérances des seules lois uniforme, Bernoulli,
+binomiale (np admise), géométrique (1/p admise).
+Outils (classe B, aucun neuf) : ` ```probtree `, ` ```loi ` avec `X ~ G(p)` (parseur : tableau k = 1 à 10 puis « … »,
+diagramme à vérifier au rendu), case choix, case nombre, case expression en k.
+
+| #   | Point | Sous-notion (nœud)  | Modèle                                             | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                                                              |
+| --- | ----- | ------------------- | -------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1  | 287   | schéma de Bernoulli | Cours : qu'est-ce qu'un schéma de Bernoulli ?      | 1    | définition (choix : n épreuves de Bernoulli identiques et indépendantes ; distracteurs : « qui s'enchaînent », « de probabilités différentes », « une seule épreuve ») ; tirages avec / sans remise : schéma de Bernoulli ? (choix, avec la raison) ; p qui change d'un essai à l'autre (choix : non) ; n grand (50 lancers) : combien d'épreuves ? (case) |
+| G2  | 360   | schéma de Bernoulli | L'arbre d'un schéma de Bernoulli                   | 2    | arbre n = 3 dessiné : combien de chemins ? (8) ; combien de chemins à exactement k succès ? (case, lu sur l'arbre) ; probabilité d'un chemin donné (S, S̄, S) = p²(1 − p) (case exacte) ; pourquoi les mêmes pondérations à chaque niveau ? (choix : épreuves identiques et indépendantes) ; sans dessin, n = 4 à 10 : nombre de chemins 2ⁿ (case)          |
+| G3  | 293   | loi géométrique     | Cours : la loi géométrique, rang du premier succès | 1    | X compte… (choix : le rang du premier succès ; le nombre de succès, le nombre d'échecs) ; valeurs possibles (choix : {1 ; 2 ; 3 ; …}, {0 ; 1 ; 2 ; …}, {1 ; … ; n}) ; « X = 3 signifie… » (choix : échec, échec, succès) ; situation (lancer un dé jusqu'au 6) : « X = 1 » veut dire… (choix)                                                              |
+| G4  | 364   | loi géométrique     | L'expression de P(X = k) pour une loi géométrique  | 2    | formule (choix : (1 − p)ᵏ⁻¹ p ; (1 − p)ᵏ p, pᵏ⁻¹(1 − p), coefficient binomial) ; p donné (0,2 ; 1/6…) : écrire P(X = k) en fonction de k (case expression) ; P(X = 1) = p (case) ; P(X = k + 1) / P(X = k) (case : 1 − p, suite géométrique de raison 1 − p)                                                                                               |
+| G5  | 366   | loi géométrique     | Le diagramme en bâtons d'une loi géométrique       | 2    | ` ```loi ` `X ~ G(p)` dessiné : lire p (hauteur du premier bâton, case) ; allure (choix : bâtons qui décroissent, premier = p ; distracteurs : en cloche, constants) ; deux diagrammes G(p₁), G(p₂) : lequel a le plus grand p ? (choix) ; bâton le plus haut (choix : k = 1 toujours)                                                                     |
+| G6  | 294   | absence de mémoire  | Cours : la loi géométrique est sans mémoire        | 2    | énoncé (choix : P_{X > m}(X > m + n) = P(X > n) ; distracteurs P(X > m + n), P(X > m), P(X = n)) ; phrase (choix : avoir échoué m fois ne change pas les chances pour la suite) ; « après 10 échecs, le succès devient plus probable » (choix : faux) ; P(X > n) donné → P_{X > m}(X > m + n) (case, même nombre)                                          |
+| G7  | 300   | espérance           | Utiliser l'espérance d'une loi dans un problème    | 3    | jeu : X ~ B(n ; p), gain par succès g, mise m : gain moyen (case) puis favorable ? (choix) ; nombre moyen d'essais 1/p × coût d'un essai (case) ; dé à n faces, gain = le numéro : E = (n + 1)/2, mise équitable (case) ; deux stratégies (binomiale contre géométrique, ou deux p) : laquelle choisir en moyenne ? (choix)                                |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L23 Découpage : un modèle par point, 7 modèles dans un seul lot. [oui]
+- L24 G2 (360) ne fait **pas** compléter les pondérations (déjà fait par 42bb2d66, qui porte 303) : il compte les
+  chemins, lit un chemin et le calcule. Arbre dessiné pour n ⩽ 3 seulement ; au-delà, 2ⁿ sans dessin. [oui]
+- L25 G4 (364) : réponse « P(X = k) en fonction de k » dans une case d'expression (0,8ᵏ⁻¹ × 0,2 et ses formes
+  égales comptées justes). Les valeurs numériques restent à 298. [oui]
+- L26 G6 (294) : la variation « après 10 échecs, le succès devient plus probable » (l'erreur du joueur au casino),
+  pour donner du sens à l'énoncé. [oui]
+- L27 G7 (300) : E(B(n ; p)) = np et E(G(p)) = 1/p utilisées sans les redémontrer (admises au BO) ; une seule loi
+  par variation sauf la comparaison de deux stratégies. [oui]
