@@ -6,16 +6,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot 9 écrit (§ 17), PR des fichiers à ouvrir._
+_Mis à jour le 2026-12-12, après #3908 (fichiers du lot 9)._
 
-- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17, S1-S4) validé par David et écrit :
-  simulation verte, rendu vu dans `/dev/modeles` en base locale.
-- **Prochaine action** : PR des fichiers du lot 9 → merge → David crée les brouillons en prod → migration de rangement.
-- **En attente de David** : rien avant le merge ; ensuite `create-questions --publier` (brouillons en prod).
+- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17, S1-S4) : fichiers mergés (#3908).
+- **Prochaine action** : brouillons en prod (David), puis migration de rangement générée, PR, `db:migrate`, relecture.
+- **En attente de David** : `create-questions --publier` avec `--dir` dans le worktree `-rangement` (§ 17).
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
-- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-9`, `feat/questions-tcomp-9`.
+- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-9-rangement`, `feat/questions-tcomp-9-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -820,3 +819,5 @@ dossier du lot) : 4 brouillons ; les copies à une variation n'ont pas été cr�
 rendu vu à la place dans `/dev/modeles` déplié (Playwright connecté en admin local) : n-uplets, listes de 20 et 25
 valeurs, tableau d'effectifs cumulés, polygone (10 % et 90 % sur des sommets), tableau des deux pays, écran de
 calculatrice, cellules du tableur, tableaux de la régression, virgules décimales ; 0 erreur de console.
+
+PR des fichiers mergée (#3908).
