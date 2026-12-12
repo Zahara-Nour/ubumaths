@@ -1,0 +1,323 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-375"
+	},
+	"title": "La fonction de répartition de la loi exponentielle",
+	"description": "Formule 1 − e^{−λx} (choix), F(x) en fonction de x (case), primitive de λe^{−λt} pour obtenir F (case), F(t) exacte (case), P(X > t) = e^{−λt} (case)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit la loi exponentielle de paramètre $\\lambda>0$. Sa fonction de répartition est, pour $x\\geqslant 0$ :\n\n```choix\n- $F(x)=1-\\mathrm{e}^{-\\lambda x}$\n- $F(x)=\\mathrm{e}^{-\\lambda x}$\n- $F(x)=\\lambda\\mathrm{e}^{-\\lambda x}$\n- $F(x)=1+\\mathrm{e}^{-\\lambda x}$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F(x)=P(X\\leqslant x)=\\displaystyle\\int_0^x \\lambda\\mathrm{e}^{-\\lambda t}\\,\\mathrm{d}t=\\left[-\\mathrm{e}^{-\\lambda t}\\right]_0^x$.",
+					"$F(x)=\\textcolor{{{color:primary.0}}}{1-\\mathrm{e}^{-\\lambda x}}$ : elle vaut $0$ en $0$ et tend vers $1$. $\\mathrm{e}^{-\\lambda x}$ est $P(X>x)$, $\\lambda\\mathrm{e}^{-\\lambda x}$ la densité."
+				]
+			},
+			"hint": "Une fonction de répartition vaut $0$ en $0$ et croît vers $1$ : laquelle de ces fonctions le fait ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi exponentielle de paramètre $\\lambda={{l}}$.\n\nÉcris sa fonction de répartition $F(x)$ en fonction de $x\\geqslant 0$.\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1-\\mathrm{e}^{-{{l}}x}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{-{{l}}x}",
+							"message": "Tu as écrit $P\\left( X > x \\right)$ : la fonction de répartition est $P\\left( X \\leqslant x \\right) = 1 - \\mathrm{e}^{-\\lambda x}$.",
+							"label": "P(X > x)"
+						},
+						{
+							"answer": "{{l}}\\mathrm{e}^{-{{l}}x}",
+							"message": "Tu as écrit la densité : la fonction de répartition est l'aire sous la densité, $1 - \\mathrm{e}^{-\\lambda x}$.",
+							"label": "Densité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour la loi exponentielle de paramètre $\\lambda$ : $F(x)=1-\\mathrm{e}^{-\\lambda x}$.",
+					"Avec $\\lambda={{l}}$ : $F(x)=\\textcolor{{{color:primary.0}}}{1-\\mathrm{e}^{-{{l}}x}}$."
+				]
+			},
+			"hint": "Remplace $\\lambda$ par ${{l}}$ dans $F(x)=1-\\mathrm{e}^{-\\lambda x}$."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi exponentielle de paramètre $\\lambda={{l}}$. Pour $x\\geqslant 0$, $F(x)=\\displaystyle\\int_0^x {{l}}\\mathrm{e}^{-{{l}}t}\\,\\mathrm{d}t$.\n\nDonne une primitive $G(t)$ de $t\\mapsto {{l}}\\mathrm{e}^{-{{l}}t}$, pour écrire $F(x)=G(x)-G(0)$.\n\n$G(t)=?$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\mathrm{e}^{-{{l}}t}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{-{{l}}t}",
+							"message": "Dérive ta réponse : la dérivée de $\\mathrm{e}^{-\\lambda t}$ est $-\\lambda \\mathrm{e}^{-\\lambda t}$, il faut donc un signe moins devant.",
+							"label": "Signe"
+						},
+						{
+							"answer": "-{{l}}\\mathrm{e}^{-{{l}}t}",
+							"message": "Dérive ta réponse : on trouve $\\lambda^2 \\mathrm{e}^{-\\lambda t}$ ; le facteur $\\lambda$ est en trop.",
+							"label": "Facteur λ"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $-\\mathrm{e}^{-{{l}}t}$ est $-(-{{l}})\\mathrm{e}^{-{{l}}t}={{l}}\\mathrm{e}^{-{{l}}t}$.",
+					"$G(t)=\\textcolor{{{color:primary.0}}}{-\\mathrm{e}^{-{{l}}t}}$, d'où $F(x)=-\\mathrm{e}^{-{{l}}x}-(-1)=1-\\mathrm{e}^{-{{l}}x}$."
+				]
+			},
+			"hint": "La dérivée de $\\mathrm{e}^{u}$ est $u'\\mathrm{e}^{u}$ : quel nombre faut-il mettre devant $\\mathrm{e}^{-{{l}}t}$ ?"
+		},
+		{
+			"statement": "La durée de vie $X$, en heures, d'un composant suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$, de fonction de répartition $F$.\n\nCalcule la valeur exacte de $F({{t}})$.\n\n$F({{t}})=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "10|20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1-\\mathrm{e}^{-{{eval:k*t/10}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{-{{eval:k*t/10}}}",
+							"message": "Tu as calculé $P\\left( X > t \\right)$ : $F\\left( t \\right) = P\\left( X \\leqslant t \\right) = 1 - \\mathrm{e}^{-\\lambda t}$.",
+							"label": "P(X > t)"
+						},
+						{
+							"answer": "1-\\mathrm{e}^{ {{eval:k*t/10}} }",
+							"message": "L'exposant est négatif : $F\\left( t \\right) = 1 - \\mathrm{e}^{-\\lambda t}$.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F(t)=1-\\mathrm{e}^{-\\lambda t}$ avec $\\lambda t={{eval:k/10;d}}\\times{{t}}={{eval:k*t/10}}$.",
+					"$F({{t}})=\\textcolor{{{color:primary.0}}}{1-\\mathrm{e}^{-{{eval:k*t/10}}}}$."
+				]
+			},
+			"hint": "Calcule d'abord le produit $\\lambda\\times{{t}}$."
+		},
+		{
+			"statement": "La durée de vie $X$, en années, d'un appareil suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$.\n\nDonne la valeur exacte de la probabilité que l'appareil fonctionne encore au bout de ${{t}}$ ans, $P(X>{{t}})$.\n\n$P(X>{{t}})=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "10|20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{-{{eval:k*t/10}}}",
+					"expectedErrors": [
+						{
+							"answer": "1-\\mathrm{e}^{-{{eval:k*t/10}}}",
+							"message": "Tu as calculé $F\\left( t \\right) = P\\left( X \\leqslant t \\right)$ : $P\\left( X > t \\right) = 1 - F\\left( t \\right) = \\mathrm{e}^{-\\lambda t}$.",
+							"label": "F(t)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X>t)=1-F(t)=1-\\left(1-\\mathrm{e}^{-\\lambda t}\\right)=\\mathrm{e}^{-\\lambda t}$.",
+					"Avec $\\lambda t={{eval:k/10;d}}\\times{{t}}={{eval:k*t/10}}$ : $P(X>{{t}})=\\textcolor{{{color:primary.0}}}{\\mathrm{e}^{-{{eval:k*t/10}}}}$."
+				]
+			},
+			"hint": "$\\{X>{{t}}\\}$ est le contraire de $\\{X\\leqslant {{t}}\\}$, dont la probabilité est $F({{t}})$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : 1 − e^{−λx}",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : e^{−λx}",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "λ = 3 : 1 − e^{−3x}",
+			"variationIndex": 1,
+			"variables": {
+				"l": "3"
+			},
+			"answers": ["1-\\mathrm{e}^{-3x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(X > x)",
+			"variationIndex": 1,
+			"variables": {
+				"l": "3"
+			},
+			"answers": ["\\mathrm{e}^{-3x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit $P\\left( X > x \\right)$ : la fonction de répartition est $P\\left( X \\leqslant x \\right) = 1 - \\mathrm{e}^{-\\lambda x}$."
+			}
+		},
+		{
+			"description": "Erreur : densité",
+			"variationIndex": 1,
+			"variables": {
+				"l": "3"
+			},
+			"answers": ["3\\mathrm{e}^{-3x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la densité : la fonction de répartition est l'aire sous la densité, $1 - \\mathrm{e}^{-\\lambda x}$."
+			}
+		},
+		{
+			"description": "Primitive : −e^{−3t}",
+			"variationIndex": 2,
+			"variables": {
+				"l": "3"
+			},
+			"answers": ["-\\mathrm{e}^{-3t}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 2,
+			"variables": {
+				"l": "3"
+			},
+			"answers": ["\\mathrm{e}^{-3t}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta réponse : la dérivée de $\\mathrm{e}^{-\\lambda t}$ est $-\\lambda \\mathrm{e}^{-\\lambda t}$, il faut donc un signe moins devant."
+			}
+		},
+		{
+			"description": "Erreur : facteur",
+			"variationIndex": 2,
+			"variables": {
+				"l": "3"
+			},
+			"answers": ["-3\\mathrm{e}^{-3t}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta réponse : on trouve $\\lambda^2 \\mathrm{e}^{-\\lambda t}$ ; le facteur $\\lambda$ est en trop."
+			}
+		},
+		{
+			"description": "F(20), λ = 0,2 : 1 − e^{−4}",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"t": "20"
+			},
+			"answers": ["1-\\mathrm{e}^{-4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(X > t)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"t": "20"
+			},
+			"answers": ["\\mathrm{e}^{-4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $P\\left( X > t \\right)$ : $F\\left( t \\right) = P\\left( X \\leqslant t \\right) = 1 - \\mathrm{e}^{-\\lambda t}$."
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"t": "20"
+			},
+			"answers": ["1-\\mathrm{e}^{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : $F\\left( t \\right) = 1 - \\mathrm{e}^{-\\lambda t}$."
+			}
+		},
+		{
+			"description": "P(X > 10), λ = 0,3 : e^{−3}",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3",
+				"t": "10"
+			},
+			"answers": ["\\mathrm{e}^{-3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : F(t)",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3",
+				"t": "10"
+			},
+			"answers": ["1-\\mathrm{e}^{-3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $F\\left( t \\right) = P\\left( X \\leqslant t \\right)$ : $P\\left( X > t \\right) = 1 - F\\left( t \\right) = \\mathrm{e}^{-\\lambda t}$."
+			}
+		}
+	]
+}

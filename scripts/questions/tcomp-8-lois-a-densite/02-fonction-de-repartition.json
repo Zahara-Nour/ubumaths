@@ -1,0 +1,306 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > fonction de répartition",
+		"point": "TCOMP-309"
+	},
+	"title": "La fonction de répartition F(x) = P(X ⩽ x)",
+	"description": "Définition (choix), aire coloriée = F(t) (choix), P(s < X ⩽ t) = F(t) − F(s) (case), P(X > t) = 1 − F(t) (case), F croît de 0 à 1 (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité. Sa **fonction de répartition** $F$ est définie, pour tout réel $x$, par :\n\n```choix\n- $F(x)=P(X\\leqslant x)$\n- $F(x)=P(X=x)$\n- $F(x)=P(X\\geqslant x)$\n- $F(x)=f(x)$, la densité en $x$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction de répartition « cumule » la probabilité jusqu'à $x$.",
+					"$F(x)=\\textcolor{{{color:primary.0}}}{P(X\\leqslant x)}$ : c'est l'aire sous la densité, à gauche de $x$."
+				]
+			},
+			"hint": "« Répartition » : quelle part de la probabilité se trouve avant $x$ ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;{{a}}]$ par $f(x)=\\dfrac{2x}{ {{eval:a^2}} }$, représentée ci-dessous. On note $F$ sa fonction de répartition.\n\n```courbe\nx: -0.5 ; {{eval:a+1}}\ny: -0.1 ; {{eval:2/a+0.2;d}}\ngrille: 1 ; {{eval:1/(2*a);d}}\nf(x) = 2*x/{{eval:a^2}} sur [0 ; {{a}}]   bleu   nom=C_f\naire: f ; 0 ; {{t}}\ntaille: moyenne\ndescription: Densité triangulaire croissante sur [0 ; {{a}}], aire coloriée entre 0 et {{t}}.\n```\n\nQue représente l'aire coloriée ?\n\n```choix\n- $F({{t}})$\n- $P(X\\geqslant {{t}})$\n- $f({{t}})$\n- $P(X={{t}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire sous la densité entre $0$ et ${{t}}$ vaut $P(0\\leqslant X\\leqslant {{t}})=P(X\\leqslant {{t}})$, car $X$ ne prend pas de valeur négative.",
+					"C'est donc $\\textcolor{{{color:primary.0}}}{F({{t}})}$, la fonction de répartition en ${{t}}$."
+				]
+			},
+			"hint": "L'aire coloriée est-elle à gauche ou à droite de ${{t}}$ ?",
+			"conditions": ["t < a"]
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité, de fonction de répartition $F$. On sait que $F({{s}})={{eval:u/100;d}}$ et $F({{t}})={{eval:v/100;d}}$.\n\nCalcule $P({{s}}<X\\leqslant {{t}})$.\n\n$P({{s}}<X\\leqslant {{t}})=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..4"
+				},
+				{
+					"name": "t",
+					"expression": "eval:s+3"
+				},
+				{
+					"name": "u",
+					"expression": "10..40"
+				},
+				{
+					"name": "v",
+					"expression": "55..90"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v-u)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v+u)/100;d}}",
+							"message": "On ne fait pas la somme : $P(s < X \\leqslant t)$ est l'aire entre les deux, c'est-à-dire la différence $F\\left( t \\right) - F\\left( s \\right)$.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:v/100;d}}",
+							"message": "Tu as donné une seule valeur de $F$ : $P(s < X \\leqslant t)$ s'obtient par la différence $F\\left( t \\right) - F\\left( s \\right)$.",
+							"label": "F(t) seul"
+						},
+						{
+							"answer": "{{eval:(u-v)/100;d}}",
+							"message": "Une probabilité est positive : c'est $F\\left( t \\right) - F\\left( s \\right)$, la plus grande valeur moins la plus petite.",
+							"label": "F(s) − F(t)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{s}}<X\\leqslant {{t}})=P(X\\leqslant {{t}})-P(X\\leqslant {{s}})=F({{t}})-F({{s}})$.",
+					"$P({{s}}<X\\leqslant {{t}})={{eval:v/100;d}}-{{eval:u/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(v-u)/100;d}}}$."
+				]
+			},
+			"hint": "L'aire entre ${{s}}$ et ${{t}}$, c'est l'aire à gauche de ${{t}}$ moins l'aire à gauche de ${{s}}$."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité, de fonction de répartition $F$, avec $F({{t}})={{eval:u/100;d}}$.\n\nCalcule $P(X>{{t}})$.\n\n$P(X>{{t}})=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "15..85"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-u/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u/100;d}}",
+							"message": "Tu as donné $F(t) = P(X \\leqslant t)$ : on cherche l'évènement contraire, $P \\left( X > t \\right) = 1 - F\\left( t \\right)$.",
+							"label": "F(t)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\{X>{{t}}\\}$ est l'évènement contraire de $\\{X\\leqslant {{t}}\\}$.",
+					"$P(X>{{t}})=1-F({{t}})=1-{{eval:u/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:1-u/100;d}}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire de $\\{X>{{t}}\\}$ ?",
+			"conditions": ["u != 50"]
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit une loi à densité sur $[a\\,;b]$, de fonction de répartition $F$.\n\nQue peut-on dire de $F$ sur $[a\\,;b]$ ?\n\n```choix\n- $F$ est croissante, de $F(a)=0$ à $F(b)=1$.\n- $F$ est décroissante, de $F(a)=1$ à $F(b)=0$.\n- $F$ peut dépasser $1$ si la densité dépasse $1$.\n- $F$ a les mêmes variations que la densité $f$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ augmente, l'aire à gauche de $x$ augmente : $F$ est croissante.",
+					"À gauche de $a$, aucune aire : $F(a)=0$ ; jusqu'à $b$, toute l'aire : $F(b)=1$. Donc $\\textcolor{{{color:primary.0}}}{F\\text{ croît de }0\\text{ à }1}$, et une probabilité ne dépasse jamais $1$."
+				]
+			},
+			"hint": "Que devient l'aire à gauche de $x$ quand $x$ avance vers $b$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : P(X ⩽ x)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : P(X = x)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : F(t)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"t": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : P(X ⩾ t)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"t": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,8 − 0,25 = 0,55",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2",
+				"t": "5",
+				"u": "25",
+				"v": "80"
+			},
+			"answers": ["0{,}55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2",
+				"t": "5",
+				"u": "25",
+				"v": "80"
+			},
+			"answers": ["1{,}05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne fait pas la somme : $P(s < X \\leqslant t)$ est l'aire entre les deux, c'est-à-dire la différence $F\\left( t \\right) - F\\left( s \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : F(t) seul",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2",
+				"t": "5",
+				"u": "25",
+				"v": "80"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une seule valeur de $F$ : $P(s < X \\leqslant t)$ s'obtient par la différence $F\\left( t \\right) - F\\left( s \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : négatif",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2",
+				"t": "5",
+				"u": "25",
+				"v": "80"
+			},
+			"answers": ["-0{,}55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est positive : c'est $F\\left( t \\right) - F\\left( s \\right)$, la plus grande valeur moins la plus petite."
+			}
+		},
+		{
+			"description": "1 − 0,3 = 0,7",
+			"variationIndex": 3,
+			"variables": {
+				"t": "4",
+				"u": "30"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : F(t)",
+			"variationIndex": 3,
+			"variables": {
+				"t": "4",
+				"u": "30"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $F(t) = P(X \\leqslant t)$ : on cherche l'évènement contraire, $P \\left( X > t \\right) = 1 - F\\left( t \\right)$."
+			}
+		},
+		{
+			"description": "Choix : croissante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : décroissante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

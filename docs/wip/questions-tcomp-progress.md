@@ -6,17 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après la publication du lot 7._
+_Mis à jour le 2026-12-12, lot 8 écrit (PR des fichiers)._
 
-- **État** : lots 0a-7 publiés (167 / 179 points). Lot 7 « démonstrations » (§ 15) relu par David et publié le
-  2026-12-12.
-- **Prochaine action** : phase 0 du lot 8 « lois à densité » (308, 309, 310, 371, 311, 374, 312, 375), après
-  recomptage en prod des points sans modèle publié ; puis statistique (201, 202, 331, 327).
+- **État** : lots 0a-7 publiés (167 / 179 points). Lot 8 « lois à densité » (§ 16, 8 modèles) validé et écrit,
+  PR des fichiers en cours.
+- **Prochaine action** : merger la PR des fichiers, puis David lance `create-questions --publier` (brouillons en
+  prod), migration de rangement, relecture, publication ; ensuite statistique (201, 202, 331, 327).
 - **En attente de David** : rien.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
-- **Worktree / branche** : aucun (le prochain lot en ouvrira un).
+- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-8`, `feat/questions-tcomp-8`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -731,3 +731,16 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 - L38 D7 et D8 (312, 375) : λ entier ou décimal à un chiffre dans les énoncés, aucun décimal dans les messages
   (piège du lot 6) ; F(x) = 1 − e^{−λx} obtenue par l'intégrale, et P(X > t) = e^{−λt} ; les autres probabilités restent à
   315 (c6b5894c). [oui]
+
+**Décisions (David, 2026-12-12)** : « je valide », les cinq recommandations L34-L38.
+
+Écrit : `docs/wip/questions/lot-tcomp-8-lois-a-densite.py` → `scripts/questions/tcomp-8-lois-a-densite/` (8 fichiers,
+champ `rangement`, niveaux 1-2-2-3-1-2-2-3). Simulation `create-questions` toute verte (93 specs) ; `sonde-courbes` :
+0 problème ; 483 formules distinctes des aperçus passées à `validateLatex` + accolades : 0 problème. Pièges vus : messages
+réécrits encore (`F(t)` → `F\left( t \right)`, sauf dans `P(s < X \leqslant t)`) ; `x × 3x²` jugé `bad_form` puis
+`unoptimal_form` face à `3x³` → `constraints` `form` et `products` à `off` sur D3 et D4 (une intégrande s'écrit
+naturellement en produit) ; la bonne courbe de D1 était toujours C₁ → elle tourne entre les trois emplacements. Essai en
+base locale (copie hors du dossier du lot) : 8 brouillons, plus 8 copies à une variation ; aperçu admin vu à l'écran
+(`pnpm voir --chrome --ordi`) : trois courbes de D1, aire coloriée de D2, intégrales à trous de D3 et D4, densité
+uniforme lue (D5), densité exponentielle lue (D7), primitive de D8, virgules décimales ; 0 erreur de console (une capture
+prise trop tôt montrait les choix vides, refaite).
