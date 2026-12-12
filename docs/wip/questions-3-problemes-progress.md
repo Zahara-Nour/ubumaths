@@ -182,3 +182,12 @@ publiés.
   même valeur sur un tirage (2(r − d) = h) → triplets choisis pour l'éviter.
 - Prod, à lancer par **David** après le merge (depuis le dépôt principal à jour, chemin absolu) :
   `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths/scripts/questions/3-problemes --publier`
+
+## 7. Brouillons en prod et rangement (2026-12-12)
+
+- `create-questions --publier` lancé par David : 10 créés en brouillon. Identifiants : 01 `1764d709`,
+  02 `ac63bdae`, 03 `eede19fb`, 04 `d95b5eff`, 05 `f0ad3ff0`, 06 `3a27da01`, 07 `65d05984`,
+  08 `9fa43ab4`, 09 `b14419e7`, 10 `d9eb247d`.
+- Migration générée : `supabase/migrations/20261212194451_questions_3_problemes_rangement_tags.sql`
+  (+ fixture `rangement-tags/`), branche `feat/questions-3-problemes-rangement`, avec les `id` des
+  fichiers. Accès : personne ne gagne ni ne perd d'accès (aucune règle ne change, brouillons seulement).
