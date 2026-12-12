@@ -140,6 +140,15 @@ le bloc « calcul numérique et algébrique » : 2de, 1re et Tle d'un coup, rele
 questions de structure et phase 0 avec toi, points ⚙ et renvois, un gros lot, relecture dans
 `/dev/modeles`, publication. Elle ne s'arrête que là où il te faut trancher ou écrire en prod.
 
+## `chapitres-niveau` — les modèles de chapitre d'une année
+
+`/chapitres-niveau <niveau>` (ou « crée les modèles de chapitre de la 1re spé ») : la session refait pour un
+autre niveau ce qui a été fait pour la Terminale spécialité. Elle relève les modèles de chapitre et les points
+du programme en prod, puis te soumet deux choses à valider : le découpage de l'année (ordre, titres, durées,
+renommages) et la répartition des points entre les chapitres (la rubrique du BO, plus des exceptions). Elle
+écrit le SQL qui crée les modèles, que tu passes toi-même dans Supabase, puis la migration qui relie les points
+aux modèles. Elle finit par le journal d'année, où `/series-chapitre` prend ensuite les chapitres dans l'ordre.
+
 ## `series-chapitre` — le bloc « Je vérifie que j'ai compris » d'un chapitre
 
 `/series-chapitre <niveau> <chapitre>` (ou « fais les séries du chapitre X ») : la session refait pour un

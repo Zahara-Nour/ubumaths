@@ -67,6 +67,7 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
    fixe l'ordre des chapitres (section « Chapitres de l'année ») et la **répartition des points du programme**
    entre eux (reportée dans l'appli : les points reliés au modèle font foi, cf. § 1). Sans chapitre donné, prendre le premier non coché ; ne jamais redécider la répartition (une
    remarque sur elle se propose à David et se note dans ce journal).
+   Pas de journal d'année pour le niveau : proposer d'abord `/chapitres-niveau <niveau>`.
    Sans niveau, ou sans chapitre et sans journal d'année : demander. Retrouver le **modèle de chapitre** en prod (MCP en lecture
    seule) : titre, id, chapitres de classe liés (`chapter_template_instantiations`, `is_detached = false`).
 2. Vérifier qu'il n'est pas déjà fait : `ls scripts/series/chapitres/`, `ls docs/wip/*-progress.md`, et les
