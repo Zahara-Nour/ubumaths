@@ -23,6 +23,10 @@ import {
 	type ClassSessionCalendar
 } from './class-sessions';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	readStoredHomeworkWorksheets,
+	type HomeworkWorksheetPayload
+} from './journal-homework-worksheets.ts';
 
 const logger = createServerLogger('server/journal-homework');
 
@@ -39,12 +43,21 @@ export interface HomeworkItemInput {
 	id?: string | null;
 	content: string;
 	dueDate: string | null;
+	/**
+	 * Distribution choisie par le prof pour chaque fiche citée (id de fiche → id de
+	 * distribution). Le serveur la vérifie et complète (`buildHomeworkWorksheets`).
+	 */
+	choices?: Record<string, string>;
+	/** Fiches citées, prêtes pour la base : calculées par le serveur, jamais reçues. */
+	worksheets?: HomeworkWorksheetPayload[];
 }
 
 /** Compte des coches d'une ligne, pour le prof : « 18 / 27 », sans noms. */
 export interface HomeworkCompletionCount {
 	done: number;
 	students: number;
+	/** Ligne qui ne fait que citer des fiches : `done` = élèves dont la fiche est faite. */
+	automatic?: boolean;
 }
 
 /** Un travail à faire tel que « Mon travail » de l'élève le reçoit. */
@@ -148,8 +161,12 @@ export function resolveHomeworkItems(
 
 		const demandee = item.dueDate?.trim() || null;
 
-		// L'identifiant suit la ligne : c'est lui qui garde les coches.
-		const id = item.id ? { id: item.id } : {};
+		// L'identifiant suit la ligne : c'est lui qui garde les coches ; les choix
+		// de distribution la suivent aussi.
+		const id = {
+			...(item.id ? { id: item.id } : {}),
+			...(item.choices ? { choices: item.choices } : {})
+		};
 
 		if (demandee === null) {
 			resolus.push({ ...id, content: item.content, dueDate: prochainCours });
@@ -201,10 +218,20 @@ export async function getHomeworkForEntry(
 		throw new Error(error.message);
 	}
 
+	const stored = await readStoredHomeworkWorksheets(
+		supabase,
+		(data ?? []).map((row) => row.id)
+	);
+
 	return (data ?? []).map((row) => ({
 		id: row.id,
 		content: row.content,
-		dueDate: row.due_date
+		dueDate: row.due_date,
+		worksheetChoices: Object.fromEntries(
+			(stored[row.id] ?? [])
+				.filter((w) => w.assignmentId !== null)
+				.map((w) => [w.worksheetId, w.assignmentId as string])
+		)
 	}));
 }
 
@@ -225,7 +252,8 @@ export async function setHomeworkForEntry(
 		p_items: items.map((item) => ({
 			...(item.id ? { id: item.id } : {}),
 			content: item.content,
-			due_date: item.dueDate ?? ''
+			due_date: item.dueDate ?? '',
+			worksheets: item.worksheets ?? []
 		}))
 	});
 

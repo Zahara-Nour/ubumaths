@@ -21,6 +21,11 @@ import { getStudentJournalHomework } from '#lib/server/journal-homework.ts';
 import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
 import { contentForReader } from '#lib/resources/references.ts';
 import { journalContentPreview } from '#lib/journal/content.ts';
+import { isCitationOnly } from '#lib/journal/homework-citations.ts';
+import {
+	fetchStudentCopies,
+	readStudentHomeworkWorksheets
+} from '#lib/server/journal-homework-worksheets.ts';
 
 const logger = createServerLogger('server/student-inbox');
 
@@ -86,12 +91,12 @@ export async function getStudentWorkInbox(
 	] = await Promise.all([
 		fetchAssessmentItems(supabase, userId, classIds),
 		fetchExerciseItems(supabase, userId, classIds),
-		fetchWorksheetItems(supabase, userId, classIds),
+		fetchWorksheetItems(supabase, userId),
 		fetchPythonItems(supabase, userId, classIds),
 		fetchPythonNotebookItems(supabase, userId, classIds),
 		fetchPythonFileItems(supabase, userId, classIds),
 		fetchBlocklyItems(supabase, userId, classIds),
-		fetchHomeworkItems(supabase)
+		fetchHomeworkItems(supabase, userId)
 	]);
 
 	const all = [
@@ -445,8 +450,7 @@ type WorksheetAssignmentRow = Tables<'worksheet_assignments'>;
  */
 async function fetchWorksheetItems(
 	supabase: TypedSupabaseClient,
-	userId: string,
-	classIds: string[]
+	userId: string
 ): Promise<WorkItem[]> {
 	// `now` évalué par Postgres, pas l'heure de Node : la RLS compare
 	// `available_from <= now()` avec l'horloge de la base. Une heure de Node en
@@ -454,44 +458,10 @@ async function fetchWorksheetItems(
 	// tout juste distribuée, dont `available_from` vaut le `now()` de la base.
 	const availabilityClause = 'available_from.is.null,available_from.lte.now';
 
-	// Les affectations visant l'une des classes de l'élève, lues dans la JONCTION.
-	//
-	// `worksheet_assignments.class_id` ne porte que la PREMIÈRE classe : filtrer
-	// dessus faisait disparaître de « Mon travail » toute fiche distribuée à
-	// l'élève par une seconde classe. Il y avait accès, mais elle n'apparaissait
-	// nulle part — donc il ne la faisait pas.
-	const { data: classLinkRaw, error: classLinkErr } =
-		classIds.length > 0
-			? await supabase
-					.from('worksheet_assignment_classes')
-					.select('assignment_id, class_id')
-					.in('class_id', classIds)
-			: { data: [] as { assignment_id: string; class_id: string }[], error: null };
-	logError('worksheet.classLinks', classLinkErr);
-
-	const classAssignmentIds = [...new Set((classLinkRaw ?? []).map((row) => row.assignment_id))];
-
-	// La classe affichée vient désormais de la JONCTION, et c'est celle de
-	// l'élève : `classLinkRaw` est déjà restreint à ses propres classes. La
-	// colonne `worksheet_assignments.class_id` nommait la PREMIÈRE classe de
-	// l'affectation, dont il pouvait n'être pas membre.
-	const classByAssignment = new Map<string, string>();
-	for (const row of classLinkRaw ?? []) {
-		if (!classByAssignment.has(row.assignment_id)) {
-			classByAssignment.set(row.assignment_id, row.class_id);
-		}
-	}
-
-	const classAssignmentsRes =
-		classAssignmentIds.length > 0
-			? await supabase
-					.from('worksheet_assignments')
-					.select('*')
-					.eq('status', 'active')
-					.or(availabilityClause)
-					.in('id', classAssignmentIds)
-			: { data: [] as WorksheetAssignmentRow[], error: null };
-
+	// Seules les fiches données à l'élève LUI-MÊME (« Donner » à des élèves
+	// choisis) entrent dans « Mon travail ». Une distribution à une CLASSE ouvre
+	// la fiche sans l'y mettre : le travail de la classe passe par le cahier de
+	// texte (ADR 0053, révisée le 2026-12-11 ; Q13 de la PR 2).
 	const { data: directLinkRaw, error: directLinkErr } = await supabase
 		.from('worksheet_assignment_students')
 		.select('assignment_id')
@@ -499,73 +469,56 @@ async function fetchWorksheetItems(
 	logError('worksheet.directLinks', directLinkErr);
 
 	const directAssignmentIds = (directLinkRaw ?? []).map((row) => row.assignment_id);
+	if (directAssignmentIds.length === 0) return [];
 
-	const directAssignmentsRes =
-		directAssignmentIds.length > 0
-			? await supabase
-					.from('worksheet_assignments')
-					.select('*')
-					.eq('status', 'active')
-					.or(availabilityClause)
-					.in('id', directAssignmentIds)
-			: { data: [] as WorksheetAssignmentRow[], error: null };
+	const { data: assignmentsRaw, error: assignmentsErr } = await supabase
+		.from('worksheet_assignments')
+		.select('*')
+		.eq('status', 'active')
+		.or(availabilityClause)
+		.in('id', directAssignmentIds);
+	logError('worksheet.directAssignments', assignmentsErr);
 
-	logError('worksheet.classAssignments', classAssignmentsRes.error);
-	logError('worksheet.directAssignments', directAssignmentsRes.error);
-
-	const classAssignments = classAssignmentsRes.data ?? [];
-	const directAssignments = directAssignmentsRes.data ?? [];
-
-	const assignments: WorksheetAssignmentRow[] = [...classAssignments, ...directAssignments];
+	const assignments: WorksheetAssignmentRow[] = assignmentsRaw ?? [];
 	if (assignments.length === 0) return [];
 
 	const worksheetIds = Array.from(new Set(assignments.map((a) => a.worksheet_id)));
-	// Chaque affectation désigne une version de sa fiche (ADR 0050) : ce sont SES exercices
-	const versionIds = Array.from(new Set(assignments.map((a) => a.worksheet_version_id)));
-	const referencedClassIds = Array.from(new Set(classByAssignment.values()));
 
-	const [worksheetsRes, classNames, exercisesRes] = await Promise.all([
+	// « Fait » : tous les exercices de SA copie positionnés — la version que la
+	// base lui fait lire et la déclinaison de son groupe (ADR 0050, 0054), jamais
+	// `worksheet_assignments.worksheet_version_id` lu directement. Les fiches
+	// sont en consultation seule : l'auto-évaluation est le seul signal.
+	let copyOf = new Map<string, Set<string>>();
+	try {
+		copyOf = await fetchStudentCopies(
+			supabase,
+			assignments.map((a) => a.id)
+		);
+	} catch (cause) {
+		logger.error('[student-inbox] copies illisibles :', cause);
+	}
+
+	const allExerciseIds = Array.from(new Set([...copyOf.values()].flatMap((set) => [...set])));
+
+	const [worksheetsRes, masteryRes] = await Promise.all([
 		supabase.from('worksheets').select('id, title').in('id', worksheetIds),
-		fetchClassNames(supabase, referencedClassIds),
-		supabase
-			.from('worksheet_exercises')
-			.select('worksheet_version_id, exercise_id')
-			.in('worksheet_version_id', versionIds)
+		allExerciseIds.length > 0
+			? supabase
+					.from('student_exercise_mastery')
+					.select('exercise_id, updated_at')
+					.eq('student_id', userId)
+					.in('exercise_id', allExerciseIds)
+			: Promise.resolve({ data: [] as { exercise_id: string; updated_at: string }[], error: null })
 	]);
 	logError('worksheet.worksheets', worksheetsRes.error);
-	logError('worksheet.exercises', exercisesRes.error);
-
-	// Complétion d'une fiche : les fiches sont en consultation seule (pas de rendu,
-	// pas d'échéance), donc le seul signal disponible est l'auto-évaluation que
-	// l'élève pose exercice par exercice dans la vue fiche. Une fiche est « faite »
-	// quand il a positionné TOUS ses exercices (maîtrisé / à retravailler / non
-	// travaillé). Avant ce correctif, une fiche assignée restait indéfiniment
-	// « à faire ».
-	const exerciseIdsByVersion = new Map<string, Set<string>>();
-	for (const row of exercisesRes.data ?? []) {
-		const set = exerciseIdsByVersion.get(row.worksheet_version_id) ?? new Set<string>();
-		set.add(row.exercise_id);
-		exerciseIdsByVersion.set(row.worksheet_version_id, set);
-	}
-
-	const allExerciseIds = Array.from(
-		new Set([...exerciseIdsByVersion.values()].flatMap((set) => [...set]))
-	);
+	logError('worksheet.mastery', masteryRes.error);
 
 	const masteryByExercise = new Map<string, string>();
-	if (allExerciseIds.length > 0) {
-		const { data: masteryRows, error: masteryErr } = await supabase
-			.from('student_exercise_mastery')
-			.select('exercise_id, updated_at')
-			.eq('student_id', userId)
-			.in('exercise_id', allExerciseIds);
-		logError('worksheet.mastery', masteryErr);
-		for (const row of masteryRows ?? []) masteryByExercise.set(row.exercise_id, row.updated_at);
-	}
+	for (const row of masteryRes.data ?? []) masteryByExercise.set(row.exercise_id, row.updated_at);
 
-	/** Dernière auto-évaluation si la fiche est entièrement positionnée, sinon null. */
-	function worksheetDoneAt(versionId: string): string | null {
-		const exerciseIds = exerciseIdsByVersion.get(versionId);
+	/** Dernière auto-évaluation si la copie est entièrement positionnée, sinon null. */
+	function worksheetDoneAt(assignmentId: string): string | null {
+		const exerciseIds = copyOf.get(assignmentId);
 		if (!exerciseIds || exerciseIds.size === 0) return null;
 		let latest: string | null = null;
 		for (const id of exerciseIds) {
@@ -578,24 +531,17 @@ async function fetchWorksheetItems(
 
 	const worksheetById = new Map((worksheetsRes.data ?? []).map((row) => [row.id, row]));
 
-	function toItem(assignment: WorksheetAssignmentRow, viaClass: boolean): WorkItem {
+	return assignments.map((assignment) => {
 		const worksheet = worksheetById.get(assignment.worksheet_id);
-		const doneAt = worksheetDoneAt(assignment.worksheet_version_id);
-		// La classe sert à AFFICHER, `via` à départager. Une affectation atteinte à
-		// la fois par la classe et nominalement produit deux items : le direct
-		// gagne, et il garde sa puce de classe, puisque l'affectation vise bien la
-		// classe de l'élève. Confondre les deux — faire porter le départage à
-		// `classId` — effaçait cette puce, et cassait en silence le jour où l'on
-		// voudrait afficher une classe sur un item direct.
-		const classId = classByAssignment.get(assignment.id) ?? null;
+		const doneAt = worksheetDoneAt(assignment.id);
 		return {
 			source: 'worksheet' satisfies WorkSource,
 			itemId: assignment.worksheet_id,
 			assignmentId: assignment.id,
 			title: assignment.title ?? worksheet?.title ?? '',
-			classId,
-			className: classId ? (classNames.get(classId) ?? null) : null,
-			via: viaClass ? 'class' : 'direct',
+			classId: null,
+			className: null,
+			via: 'direct',
 			dueAt: assignment.closes_at,
 			status: doneAt ? 'done' : 'todo',
 			viewed: masteryByExercise.size > 0,
@@ -603,12 +549,7 @@ async function fetchWorksheetItems(
 			href: `/dashboard/student/worksheets/${assignment.id}`,
 			assignedAt: assignment.assigned_at
 		};
-	}
-
-	return [
-		...classAssignments.map((a) => toItem(a, true)),
-		...directAssignments.map((a) => toItem(a, false))
-	];
+	});
 }
 
 // ============================================================================
@@ -947,7 +888,10 @@ export function homeworkDueAt(dueDate: string | null): string | null {
  * du serveur, et pastilles de programme retirées ; une ligne faite seulement
  * de pastilles n'a rien à montrer et n'apparaît pas.
  */
-async function fetchHomeworkItems(supabase: TypedSupabaseClient): Promise<WorkItem[]> {
+async function fetchHomeworkItems(
+	supabase: TypedSupabaseClient,
+	userId: string
+): Promise<WorkItem[]> {
 	const since = new Date(Date.now() - HOMEWORK_LOOKBACK_DAYS * DAY_MS).toISOString().slice(0, 10);
 	const { data: rows, error } = await getStudentJournalHomework(supabase, since);
 	if (error) {
@@ -956,16 +900,39 @@ async function fetchHomeworkItems(supabase: TypedSupabaseClient): Promise<WorkIt
 	}
 	if (rows.length === 0) return [];
 
-	const hide = await assessmentMaskFor(
-		supabase,
-		rows.map((row) => row.content)
-	);
+	const [hide, cited] = await Promise.all([
+		assessmentMaskFor(
+			supabase,
+			rows.map((row) => row.content)
+		),
+		// Fiches citées : où elles mènent, et leur avancement (ADR 0053, PR 2)
+		readStudentHomeworkWorksheets(
+			supabase,
+			userId,
+			rows.map((row) => row.homeworkId)
+		)
+	]);
 
 	return rows.flatMap((row) => {
 		const content = contentForReader(row.content, hide);
 		if (content === null) return [];
+		const worksheets = cited.get(row.homeworkId);
+		// Ligne qui ne fait que citer des fiches : « fait » quand les fiches le
+		// sont, la coche de l'élève ne compte pas (point 4). Sinon, sa coche.
+		const automatic = worksheets !== undefined && isCitationOnly(row.content);
+		const doneAt = automatic ? worksheets.doneAt : row.doneAt;
 		return [
 			{
+				...(worksheets
+					? {
+							citedWorksheets: {
+								automatic,
+								links: worksheets.links,
+								notOpen: worksheets.notOpen,
+								progress: worksheets.progress
+							}
+						}
+					: {}),
 				source: 'homework' satisfies WorkSource,
 				itemId: row.homeworkId,
 				assignmentId: row.homeworkId,
@@ -975,9 +942,9 @@ async function fetchHomeworkItems(supabase: TypedSupabaseClient): Promise<WorkIt
 				className: row.className,
 				via: 'class',
 				dueAt: homeworkDueAt(row.dueDate),
-				status: row.doneAt ? 'done' : 'todo',
+				status: doneAt ? 'done' : 'todo',
 				viewed: false,
-				doneAt: row.doneAt,
+				doneAt,
 				href: '',
 				assignedAt: `${row.entryDate}T00:00:00.000Z`
 			}

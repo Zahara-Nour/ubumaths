@@ -235,18 +235,45 @@ async function ensureWorksheetDistributed(
 		return { error: new Error('Chapitre sans classe') };
 	}
 
+	const { error } = await distributeWorksheetToClass(
+		lien.worksheet_id,
+		classId,
+		teacherId,
+		supabase
+	);
+	return { error };
+}
+
+/**
+ * Distribue une fiche à une classe, si elle ne l'est pas déjà : ce que fait la
+ * publication dans un chapitre (ADR 0005), et « L'ouvrir à la classe » depuis le
+ * cahier de texte (ADR 0053), sans chapitre. Dernière version prête,
+ * déclinaison principale, sans groupe.
+ *
+ * Idempotent : une classe qui a déjà une affectation active (et ouverte) n'en
+ * reçoit pas une seconde.
+ *
+ * `distributed` : la distribution vient d'être créée ; faux si la fiche l'était
+ * déjà.
+ */
+export async function distributeWorksheetToClass(
+	worksheetId: string,
+	classId: string,
+	teacherId: string,
+	supabase: SupabaseClient<Database>
+): Promise<{ distributed: boolean; error: Error | null }> {
 	const { data: dejaDistribuees, error: lectureError } = await listDistributedWorksheetIds(
-		[lien.worksheet_id],
+		[worksheetId],
 		classId,
 		supabase
 	);
 
 	if (lectureError) {
-		return { error: lectureError };
+		return { distributed: false, error: lectureError };
 	}
 
-	if (dejaDistribuees!.has(lien.worksheet_id)) {
-		return { error: null };
+	if (dejaDistribuees!.has(worksheetId)) {
+		return { distributed: false, error: null };
 	}
 
 	// Créée en BROUILLON d'abord, activée en dernier.
@@ -261,25 +288,22 @@ async function ensureWorksheetDistributed(
 	// Et tant qu'elle est en brouillon, elle n'atteint personne :
 	// `student_has_worksheet_access` exige `status = 'active'`.
 	// La version distribuée : la dernière prête au moment de publier (ADR 0050, Q7)
-	const versionId = await latestReadyWorksheetVersionId(supabase, lien.worksheet_id);
+	const versionId = await latestReadyWorksheetVersionId(supabase, worksheetId);
 	if (!versionId) {
-		logger.error('[ensureWorksheetDistributed] Aucune version prête :', lien.worksheet_id);
-		return { error: new Error('Distribution impossible') };
+		logger.error('[ensureWorksheetDistributed] Aucune version prête :', worksheetId);
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 	// La déclinaison distribuée : la principale (ADR 0050)
-	const trackId = await mainWorksheetTrackId(supabase, lien.worksheet_id);
+	const trackId = await mainWorksheetTrackId(supabase, worksheetId);
 	if (!trackId) {
-		logger.error(
-			'[ensureWorksheetDistributed] Déclinaison principale illisible :',
-			lien.worksheet_id
-		);
-		return { error: new Error('Distribution impossible') };
+		logger.error('[ensureWorksheetDistributed] Déclinaison principale illisible :', worksheetId);
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 
 	const { data: affectation, error: affectationError } = await supabase
 		.from('worksheet_assignments')
 		.insert({
-			worksheet_id: lien.worksheet_id,
+			worksheet_id: worksheetId,
 			worksheet_version_id: versionId,
 			worksheet_track_id: trackId,
 			status: 'draft',
@@ -290,7 +314,7 @@ async function ensureWorksheetDistributed(
 
 	if (affectationError || !affectation) {
 		logger.error('[ensureWorksheetDistributed] Affectation impossible :', affectationError);
-		return { error: new Error('Distribution impossible') };
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 
 	const { error: lienClasseError } = await supabase
@@ -310,7 +334,7 @@ async function ensureWorksheetDistributed(
 		if (menageError) {
 			logger.error('[ensureWorksheetDistributed] Ménage impossible :', menageError);
 		}
-		return { error: new Error('Distribution impossible') };
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 
 	// Activation en dernier : à cet instant seulement, et pas avant, la fiche
@@ -323,10 +347,10 @@ async function ensureWorksheetDistributed(
 	if (activationError) {
 		logger.error('[ensureWorksheetDistributed] Activation impossible :', activationError);
 		// Le brouillon reste, invisible aux élèves, et supprimable.
-		return { error: new Error('Distribution impossible') };
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 
-	return { error: null };
+	return { distributed: true, error: null };
 }
 
 /**

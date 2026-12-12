@@ -317,20 +317,29 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
   l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
-  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Une fiche est « faite »
-  quand l'élève a positionné tous les exercices de la version de la fiche que désigne son affectation
-  ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
+  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Seules les fiches
+  données à l'élève **lui-même** y entrent : une distribution à la classe ouvre la fiche sans la
+  mettre dans « Mon travail » (ADR 0053, Q13). Une fiche est « faite » quand l'élève a positionné
+  tous les exercices de **sa** copie : version et déclinaison de son groupe
+  (`fetchStudentCopies` de `journal-homework-worksheets.ts`,
+  [ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
   de texte** y arrivent aussi (source `homework`, [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)) :
   dès la date de leur séance, publiée ou non ; échéance = fin du jour (UTC) ; « en retard » 7 jours
   (`HOMEWORK_LATE_ARCHIVE_MS`) ; sans échéance gardée `NO_DEADLINE_KEEP_DAYS` (14, décision de David du 2026-12-10)
   après la séance ; carte `HomeworkItemCard` (texte rendu, classe, case `MyCheckbox` « Fait »,
-  pas de lien), coche par `POST /api/student/journal-homework/done`. Rien à voir avec les messages.
+  pas de lien vers la séance), coche par `POST /api/student/journal-homework/done`. Une fiche citée
+  par la ligne (`citedWorksheets` de l'élément, `readStudentHomeworkWorksheets`) mène à la
+  distribution retenue, ou reste du texte avec « Pas encore ouverte par ton professeur » ; ligne qui
+  ne fait que citer → « fait » automatique, sans case ; ligne mixte → case et avancement
+  (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.
 - `src/lib/stores/hashtags.svelte.ts` alimente l'extension `#` de l'éditeur riche
   (`src/lib/components/rich-text/editor-config.ts`). Taper `@` n'y propose personne : la liste
   n'avait que des personnes inventées (V106, retirée le 2026-11-28) ; le nœud `mention` affiche
   seulement les mentions déjà écrites.
+
+_Vérifié le 2026-12-12._
 
 ## Invariants
 

@@ -12,6 +12,12 @@
 	un lien serait du HTML invalide. Le texte peut contenir ses propres liens
 	(fiches citées).
 
+	Fiches citées (ADR 0053, « Fiche citée ») : leur lien mène à la distribution
+	que retient la ligne ; une fiche pas encore ouverte reste du texte, avec
+	« Pas encore ouverte par ton professeur ». Une ligne qui ne fait que citer
+	des fiches n'a pas de case : elle est « faite » quand les fiches le sont.
+	Sinon la case reste, avec l'avancement des fiches (« 4 / 7 exercices »).
+
 	Coche : la case change tout de suite ; le serveur enregistre ; en cas
 	d'échec, message « La coche n'a pas été enregistrée » et retour à l'état
 	précédent. En cas de succès, la page se recharge pour ranger la carte
@@ -37,6 +43,13 @@
 	let { item }: Props = $props();
 
 	const SAVE_ERROR = 'La coche n’a pas été enregistrée';
+
+	const cited = $derived(item.citedWorksheets);
+	const progressLabel = $derived(
+		cited && cited.progress.total > 0
+			? `${cited.progress.done} / ${cited.progress.total} exercice${cited.progress.total > 1 ? 's' : ''}`
+			: null
+	);
 
 	// État affiché de la case : suit le serveur, sauf pendant un enregistrement.
 	// svelte-ignore state_referenced_locally
@@ -98,14 +111,33 @@
 	</div>
 
 	<div class="min-w-0 text-sm" class:text-muted-foreground={item.status === 'done'}>
-		<JournalContent content={item.content} links={{ role: 'student' }} />
+		<JournalContent
+			content={item.content}
+			links={{ role: 'student', worksheetLinks: cited?.links }}
+		/>
 	</div>
+
+	{#if cited?.notOpen}
+		<p class="text-xs text-muted-foreground" data-testid="homework-not-open">
+			Pas encore ouverte par ton professeur
+		</p>
+	{/if}
 
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<p class="flex items-center gap-1 text-xs text-muted-foreground">
 			<Clock class="h-3 w-3 flex-shrink-0" />
 			<span>{dateLabel}</span>
 		</p>
-		<MyCheckbox bind:checked label="Fait" disabled={saving} onchange={saveDone} />
+		<div class="flex items-center gap-3">
+			{#if progressLabel}
+				<span class="text-xs text-muted-foreground" data-testid="homework-progress">
+					{progressLabel}
+				</span>
+			{/if}
+			<!-- Ligne qui ne fait que citer : pas de case, « Fait il y a … » le dit -->
+			{#if !cited?.automatic}
+				<MyCheckbox bind:checked label="Fait" disabled={saving} onchange={saveDone} />
+			{/if}
+		</div>
 	</div>
 </Card.Root>

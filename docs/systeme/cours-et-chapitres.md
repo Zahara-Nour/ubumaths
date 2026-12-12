@@ -23,6 +23,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/student/{cours,cahier-texte,progression,notions}/**'
   - 'src/routes/(public)/cahier/*/+page.{server.ts,svelte}'
   - 'src/routes/api/student/journal-homework/**'
+  - 'src/routes/api/teacher/journal/**'
   - 'src/routes/(public)/cours/**'
 verifie: 2026-12-08
 ---
@@ -189,6 +190,7 @@ _Vérifié le 2026-12-08._
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `journal.ts`                      | Séances : `createJournalEntry`, `updateJournalEntry`, `deleteJournalEntry`, `getJournalEntriesForWeek` (vue semaine prof), `getUpcomingHomework` (élève).                                                                                                                                                                                                                          |
 | `journal-homework.ts`             | Travaux à faire : `resolveHomeworkItems` (règle des échéances), `prepareHomeworkForEntry`, `setHomeworkForEntry` (RPC `set_journal_entry_homework`).                                                                                                                                                                                                                               |
+| `journal-homework-worksheets.ts`  | Fiches citées par les travaux : `readClassDistributions`, `buildHomeworkWorksheets` (distribution retenue à l'enregistrement), `readStudentHomeworkWorksheets` (liens et avancement de l'élève), `countAutoDoneStudents` (compte du prof).                                                                                                                                         |
 | `journal-share-tokens.ts`         | Lien de partage : `rotateShareToken`, `revokeShareToken`, `getActiveShareToken`, `resolveShareToken`, `resolveWorksheetByShareToken`.                                                                                                                                                                                                                                              |
 | `journal-resource-suggestions.ts` | Sélecteur `[[` d'une séance : `loadJournalResourceSuggestions` (chapitres de la classe et leur contenu, références récentes), `buildChapterSuggestions`.                                                                                                                                                                                                                           |
 | `school-year.ts`                  | Année scolaire, **une règle** (L38) : `currentSchoolYear` (dates de l'école par la fonction SQL `current_school_year`, sinon 1er sept. → 31 août ; page Avancement), `schoolYearExpiry` / `classSchoolYearExpiry` (expiration des liens : dernier jour de cette même année, 23:59:59 UTC ; une fin d'année à plus de 18 mois du jour d'émission retombe sur le 31 août qui vient). |
@@ -203,10 +205,13 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 `delete`, `publish`) ; `src/routes/(protected)/dashboard/student/cahier-texte/` et
 `[entryId]/` ; `src/routes/(public)/cahier/[token]/` (sans compte). Composants :
 `src/lib/components/journal/` (`JournalWeekGrid`, `JournalEntryCard`, `HomeworkCard`,
-`JournalDatePicker`, `JournalContent`). Format du texte : `src/lib/journal/content.ts`
-(`journalContentPreview`).
+`JournalDatePicker`, `JournalContent`, `CitedWorksheets`). Format du texte : `src/lib/journal/content.ts`
+(`journalContentPreview`) ; fiches citées d'une ligne : `src/lib/journal/homework-citations.ts`
+(`citedWorksheets`, `isCitationOnly`). API de l'éditeur : `api/teacher/journal/cited-worksheets`
+(distributions des fiches citées) et `api/teacher/journal/open-worksheet` (« L'ouvrir à la classe »,
+`distributeWorksheetToClass` de `chapters-publication.ts`).
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-12._
 
 ### Programme, couverture, progression
 
@@ -548,6 +553,20 @@ noms). Côté élève, les travaux des séances **non publiées** du jour ou pas
 « Mon travail » et dans l'encadré « Travail à faire » du cahier, **sans lien** vers la séance
 (`getStudentJournalHomework` → RPC `get_my_journal_homework` ; [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
 
+**Fiche citée** (ADR 0053 § « Fiche citée », mon-travail PR 2). Citer une fiche n'ouvre rien.
+Sous chaque travail, `CitedWorksheets` dit l'état de chaque fiche citée pour la classe : « Fiche pas
+encore ouverte à la classe » et le bouton « L'ouvrir à la classe » (distribution à la classe,
+dernière version prête, déclinaison principale, sans groupe ni chapitre) ; une distribution →
+« Ouverte à la classe » ; plusieurs → menu, la plus récente proposée. À l'enregistrement,
+`buildHomeworkWorksheets` retient le choix s'il est une distribution de la classe, sinon la plus
+récente, et traduit `#3,5-7` en exercices (`resolveExercisesAtDisplayNumbers`). Côté élève, la fiche
+mène à la distribution retenue (`worksheetLinks` du lecteur, voir [ubumark.md](ubumark.md)) ; sans
+accès, pas de lien et « Pas encore ouverte par ton professeur ». Une ligne qui **ne fait que
+citer** des fiches (`isCitationOnly`) est « faite » quand tous les exercices de **sa** copie
+(version et déclinaison de son groupe, restreints aux exercices désignés) sont positionnés : pas de
+case, et le prof voit ce compte à la place des coches. Une ligne mixte garde la case, avec
+l'avancement « 4 / 7 exercices ».
+
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
 scolaire de l'école (`getClassSessionCalendar`).
 
@@ -603,7 +622,7 @@ publiée et passée de sa classe qui cite la fiche ; un sujet n'est jamais distr
 ses séances par l'API, sous la RLS, verrait encore le nom d'un sujet caché (pas la fiche). Tests :
 `tests/integration/cahier-sujets-evaluation.test.ts`, `assessment-subjects.test.ts`.
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-12._
 
 **Suggestions du sélecteur `[[`** : la page de séance charge `loadJournalResourceSuggestions`
 (`src/lib/server/journal-resource-suggestions.ts`, aux droits du prof) — chapitres de la classe

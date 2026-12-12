@@ -142,7 +142,10 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   `teacher`, `student`, `admin`, `public`, ou `null`) et `resolveResource` → `url` ou `null`.
   Routes construites par `resolve()` de SvelteKit : une route disparue est une erreur de type.
   Appelants : `InternalLink.svelte` (rendu ubumark ; lecteur pris dans `internal-link-context.ts`,
-  une prop explicite l'emporte), la page `/dashboard/teacher/recherche`.
+  une prop explicite l'emporte), la page `/dashboard/teacher/recherche`. Le lecteur peut porter
+  `worksheetLinks` (identifiant de fiche en minuscules → adresse, ou `null`) : une fiche présente
+  mène là, ou nulle part si `null` (« Mon travail » : distribution retenue par la ligne, ou fiche pas
+  encore ouverte) ; absente, la route de l'élève par défaut.
 - `references.ts` : `REFERENCE_REGEX` (même grammaire que le parser, `markdown-parser.ts`),
   `extractResourceReferences` (dédoublonnées, sélection comprise), `referenceKey` (clé d'une
   référence, sélection comprise : lue par le serveur et par les pastilles automatiques de
@@ -181,7 +184,7 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
 - Tests : `src/lib/resources/__tests__/` ; `registry.test.ts` parcourt `src/routes` et vérifie
   que chaque route déclarée existe.
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-12._
 
 ## La syntaxe
 

@@ -847,6 +847,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'auth.uid() seul (NULL → rien) : travaux des séances du jour ou passées des classes actives dont il est membre actif, sa seule coche, sujets cachés retirés du texte, jamais le contenu de séance (mon-travail PR 1)'
 	},
+	'get_my_journal_homework_worksheets(p_homework_ids uuid[])': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() seul (NULL → rien), 500 ids au plus : fiches citées par les seules lignes que l’appelant voit (student_can_check_journal_homework), sujets cachés exclus ; rend des identifiants (distribution retenue, à défaut la plus récente active de SA classe), n’ouvre aucune fiche (mon-travail PR 2)'
+	},
 	'get_journal_homework_completion_counts(p_entry_id uuid)': {
 		categorie: 'prof',
 		justification:

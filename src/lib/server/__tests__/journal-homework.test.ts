@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { isContentEmpty, resolveHomeworkItems } from '../journal-homework';
+import { isContentEmpty, resolveHomeworkItems, type HomeworkItemInput } from '../journal-homework';
 import type { ClassSessionCalendar } from '../class-sessions';
 
 const SESSION_DATE = '2026-09-10';
@@ -27,10 +27,7 @@ const sansEmploiDuTemps: ClassSessionCalendar = {
 	hasSchedule: false
 };
 
-function resolve_(
-	items: { id?: string | null; content: string; dueDate: string | null }[],
-	calendar = avecEmploiDuTemps
-) {
+function resolve_(items: HomeworkItemInput[], calendar = avecEmploiDuTemps) {
 	return resolveHomeworkItems(items, { entryDate: SESSION_DATE, calendar });
 }
 
@@ -100,6 +97,13 @@ describe('resolveHomeworkItems — identifiant de ligne (ADR 0053)', () => {
 		const { items } = resolve_([{ id, content: '<p>Exercice 12</p>', dueDate: null }]);
 
 		expect(items).toEqual([{ id, content: '<p>Exercice 12</p>', dueDate: PROCHAIN_COURS }]);
+	});
+
+	it('garde le choix de distribution des fiches citées (ADR 0053, PR 2)', () => {
+		const choices = { '11111111-1111-4111-8111-111111111111': 'd-1' };
+		const { items } = resolve_([{ id: null, content: '<p>Fiche</p>', dueDate: null, choices }]);
+
+		expect(items[0].choices).toEqual(choices);
 	});
 
 	it('une ligne neuve part sans identifiant', () => {

@@ -67,10 +67,23 @@ export interface ClassJournalEntry {
  * deadline to: a class whose timetable was never entered — the common case —
  * or a session written so late in the year that none is left before it ends.
  */
+/** Une distribution d'une fiche à la classe, telle que l'éditeur du cahier la propose (ADR 0053). */
+export interface ClassDistribution {
+	id: string;
+	title: string | null;
+	/** Ouverture (ISO) ; à défaut, date de création. */
+	openedAt: string;
+}
+
 export interface JournalHomeworkItem {
 	id: string;
 	content: string;
 	dueDate: string | null; // DATE format YYYY-MM-DD
+	/**
+	 * Distribution retenue par la ligne pour chaque fiche citée (id de fiche → id de
+	 * distribution) ; une fiche pas encore ouverte à la classe n'y est pas (ADR 0053).
+	 */
+	worksheetChoices: Record<string, string>;
 }
 
 /**
