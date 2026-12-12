@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3918._
+_Mis à jour le 2026-12-13, relecture validée._
 
-- **État** : `db:migrate` joué par David ; 21/21 rangés et tagués en prod, toujours brouillons ; `publier-lot` en
-  simulation : 21 passent le contrôle ; fichier des séries écrit et simulé, commité sur la branche sans être poussé ·
-  **Prochaine action** : après la relecture, `publier-lot --publier` par David, puis essai local et écriture du
-  fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; série « Pour aller plus loin »
-  titrée avec sa partie (le titre court existe déjà, chapitre des Suites) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-denombrement`, `data/series-tspe-denombrement` (gardé : fichier des séries à pousser).
+- **État** : relecture des 21 validée par David ; fichier des séries écrit, simulé contre la prod (seuls refus :
+  brouillons non publiés), essayé en local (21 séries, relance = 0 écriture, page du chapitre vue côté prof) ;
+  commité sur la branche sans être poussé · **Prochaine action** : après la publication, resimuler contre la prod,
+  puis écriture des séries en prod par David · **En attente de David** : `publier-lot --publier` · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; série « Pour aller plus loin » titrée avec sa
+  partie (le titre court existe déjà, chapitre des Suites) · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-denombrement`, `data/series-tspe-denombrement` (fichier des séries à pousser).
 
 ---
 
@@ -182,6 +182,22 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
   aucun accès changé, rollback juste).
 - `db:migrate` par David (2026-12-12) : seule notre migration appliquée. Vérifié en prod : 21 modèles, 21 rangés,
   21 tagués, 21 en brouillon. `publier-lot` en simulation : 21 passent le contrôle.
+- Relecture validée par David (2026-12-13, « je valide »).
+
+## Fichier des séries (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tspe-denombrement-fichier.py` (composition + ids lus en prod, MCP lecture
+  seule) → `scripts/series/chapitres/T_SPE-denombrement.json` : 21 séries (dont 2 de Préparation), 162 questions,
+  `niveauxAcceptes: ["T_COMP"]`, `niveauxPreparation: ["2"]`. Le script vérifie qu'aucun bilan ne reprend un modèle
+  d'une série Algorithmes ou Démonstrations.
+- « Term Spé · Pour aller plus loin · Problèmes » existe déjà en prod (chapitre des Suites) : la nôtre s'appelle
+  « Term Spé · Arrangements et combinaisons · Pour aller plus loin · Problèmes ».
+- Simulation contre la prod : seuls refus, les 21 neufs encore en brouillon.
+- Essai local (copie sans ids ; modèle « Dénombrement (essai) » `98e999ca…`, avec sa section Préparation, lié à un
+  chapitre de la classe locale de Tle spé ; 21 brouillons locaux publiés ; 7 modèles absents en local retirés de la
+  copie : `71a12f45`, `42ff780b`, `176ccc33`, `dd401ba7`, `c3f70ab6`, `52796a6c`, `6ddd7dfc`) : 21 enregistrées,
+  rattachées, publiées ; relance = 0 écriture ; vu côté prof (`pnpm voir --compte prof --chrome`, téléphone et
+  ordi) : Préparation (2 séries), trois parties, groupes, bilans en fin de partie, 0 erreur de console.
 
 ## Journal
 
@@ -192,3 +208,4 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
 - 2026-12-12 : 21 brouillons créés en prod par David ; migration de rangement écrite, test vert.
 - 2026-12-12 : PR #3918 mergée (CI verte) ; fichier des séries généré, simulé (seuls refus : brouillons non publiés).
 - 2026-12-12 : migration jouée par David, 21/21 rangés et tagués ; relecture demandée.
+- 2026-12-13 : relecture validée ; fichier des séries simulé et essayé en local ; publication du lot demandée.
