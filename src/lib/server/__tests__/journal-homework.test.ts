@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { isContentEmpty, resolveHomeworkItems } from '../journal-homework';
+import { isContentEmpty, resolveHomeworkItems, type HomeworkItemInput } from '../journal-homework';
 import type { ClassSessionCalendar } from '../class-sessions';
 
 const SESSION_DATE = '2026-09-10';
@@ -27,10 +27,7 @@ const sansEmploiDuTemps: ClassSessionCalendar = {
 	hasSchedule: false
 };
 
-function resolve_(
-	items: { id?: string | null; content: string; dueDate: string | null }[],
-	calendar = avecEmploiDuTemps
-) {
+function resolve_(items: HomeworkItemInput[], calendar = avecEmploiDuTemps) {
 	return resolveHomeworkItems(items, { entryDate: SESSION_DATE, calendar });
 }
 
