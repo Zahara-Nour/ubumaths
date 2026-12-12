@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, 30 modèles publiés._
+_Mis à jour le 2026-12-12, migration des dix modèles écrite._
 
-- **État** : les 30 modèles neufs sont **publiés** en prod (`publier-lot --publier` par David, 30/30) ·
-  **Prochaine action** : worktree `series-1spe-exponentielle` (sujet + `-fichier` si besoin), générateur du fichier des
-  23 séries sur le modèle de `docs/wip/questions/series-1spe-derivation-fichier.py` (composition validée ; ids des
-  publiés relevés en prod, des neufs dans leurs fichiers), `niveauxAcceptes: ["1_GEN"]`, simulation prod, essai local,
-  commande d'écriture pour David (skill § 5) · **En attente de David** : rien · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre de classe lié (la simulation listera 0 chapitre) · **Worktree / branche** : aucun.
-  Page à cocher : https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
+- **État** : 23 séries écrites en prod par David (ids dans le fichier, vérifié : 23 rattachements actifs,
+  0 sans notion ni partie, 0 publication) ; migration
+  `20261212144314_questions_1spe_exponentielle_deplacer_dix_modeles` (10 modèles Dérivation → Fonction
+  exponentielle) écrite, test 11/11 (rouge sans elle), base locale à jour · **En attente de David** : rien ·
+  **Prochaine action** : PR (séries + migration), merge, puis `db:migrate` (4 conditions réunies,
+  `security-auditor` sans bloquant) · **Pièges** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
+  `ubumaths-wt-series-1spe-exponentielle`, `feat/series-1spe-exponentielle-fichier`.
 
 ---
 
@@ -280,3 +280,43 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
 - Relecture validée par David (2026-12-12, « je valide la relecture »). `publier-lot` en simulation contre la prod :
   30 brouillons passent le contrôle, aucune alerte de niveau.
 - 2026-12-12 : David a lancé `publier-lot --publier` : 30/30 publiés (statut relu en base).
+
+## Fichier des séries (2026-12-12)
+
+- Générateur `docs/wip/questions/series-1spe-exponentielle-fichier.py` (ids et titres des 44 publiés relevés en
+  prod, tous `published` ; neufs lus dans leurs fichiers) → 23 séries, 202 questions. Neufs : `quantity` = 2
+  (1 pour une carte). Bilans : un exemplaire de chaque modèle évaluable de la tranche → partie 1 : 16 q. ;
+  Bilan 1 (signe, variations, courbe) : 17 q. ; Bilan 2 (dérivée, croissance) : 28 q. (la composition disait
+  ≈ 25 : 16 publiés et non 15, `6c83bcee` et `33098914` compris).
+- Notion = plus petit nœud commun aux modèles (règle du skill, comme la Dérivation). **4 écarts au rangement
+  du découpage** : « Définition et nombre e · Démonstrations » → **dérivée** (`57e21851` y est rangé) ;
+  « Signe et variations · Démonstrations » → variations ; **aucune notion** pour « Courbe · Applications »
+  (`9765d776` est sous Dérivation > tangente), « Dérivée · Applications » (8 modèles sous Dérivation),
+  « Étude et modélisation · Bilan 1 » et « Bilan 2 ».
+- Simulation prod : 23 prêtes, 0 refus, 0 chapitre lié. Essai local (copie sans les 2 modèles Python absents en
+  local, 36 brouillons locaux publiés, modèle d'essai `923f827b` lié à « Fonction exponentielle (essai) » de
+  1SPE 1) : 23 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu (`pnpm voir --ordi --chrome`,
+  prof) : 2 parties, groupes, bilans en fin de partie, tableau du bloc, 0 erreur de console.
+- **Commande pour David** :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/series/chapitres/1_SPE-fonction-exponentielle.json --publier`
+- **Décision de David (2026-12-12)** : « l'exponentielle est vue après la dérivation, il faudrait que ces questions
+  apparaissent dans ce chapitre » → notion de chaque série = **rangement de son groupe** dans le découpage (bilan :
+  nœud commun aux groupes) ; plus aucune série sans notion. Fichier régénéré, simulation prod : 23 prêtes.
+
+## Dix modèles déplacés vers la Fonction exponentielle (2026-12-12)
+
+- David : « l'exponentielle est vue après la dérivation, il faudrait que ces questions apparaissent dans ce
+  chapitre sur l'exponentielle » → les 10 modèles d'exponentielle rangés sous Dérivation (laissés par la
+  Dérivation, absents de ses séries) passent sous Fonction exponentielle : 8 → dérivée (1SPE-295), 2 tangentes →
+  courbe (1SPE-406) ; **ancien point de la Dérivation retiré** (recommandations suivies, « je suis tes recos »).
+  Chaque point retiré garde ≥ 2 modèles.
+- Question d'accès tranchée par David (2026-12-12, « je suis d'accord ») : personne ne gagne ni ne perd de lecture.
+- Migration écrite à la main (l'outil `migration-rangement` refuse un modèle déjà rangé), sur le modèle de
+  `questions_tcomp_0b`. **Pas de « tout ou rien »** : la base locale porte 7 des 10 modèles ; chaque modèle présent
+  doit être dans l'état relevé. Ordre imposé par les triggers : tag retiré → nœud → tag posé.
+- Test `questions-1spe-exponentielle-deplacer-dix-modeles.test.ts` : rouge sans la migration (5 échecs + suite
+  principale cassée), 11/11 avec. `db:a-jour` : base locale à jour, 7 modèles déplacés.- `security-auditor` (2026-12-12) : aucun finding bloquant ; vérifié en prod : 0 donnée d'élève sur ces 10
+  modèles, gardes passantes ; mineurs sans correction (verrou bref de la table pendant `disable trigger`).
+- 2026-12-12 : David a lancé `creer-series-chapitre --publier` : 23 séries enregistrées et rattachées, ids et
+  `base` écrits dans le fichier de la branche (dépôt principal propre). Vérifié en prod (MCP) : 23 rattachements
+  actifs au modèle `e1405a47`, 0 série sans notion ni partie, 0 publication (0 chapitre lié).
