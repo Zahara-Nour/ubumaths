@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage proposé._
+_Mis à jour le 2026-12-13, composition proposée._
 
-- **État** : découpage proposé (validation 1) · **Prochaine action** : réponse de David au découpage, puis
-  inventaire détaillé et composition · **En attente de David** : validation 1 (questions Q1 à Q4) · **Pièges en
-  cours** : 2 brouillons d'angles associés « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3, à ne pas
-  reprendre · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage validé ; composition proposée (validation 2), page à cocher publiée · **Prochaine action** :
+  réponse de David à la composition, puis phase 0 du lot (21 modèles) · **En attente de David** : validation 2
+  (questions Q5 à Q7) · **Pièges en cours** : 2 brouillons d'angles associés « littéraux » (`174e202b`, `dc4b8d08`)
+  écartés par l1s-3, à ne pas reprendre · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -70,7 +70,7 @@ longueur exacte avec un angle remarquable ; 6e, périmètre du disque (`ccb4f5e5
 | Cosinus et sinus          | Trigonométrie en situation (Q3) | notion Fonctions trigonométriques | oui           | Problèmes                                     |
 | Cosinus et sinus          | Bilan                           | notion Fonctions trigonométriques | —             | Bilan                                         |
 
-**14 séries** (13 sans Q3), plus la Préparation. Choix faits :
+**16 séries** (15 sans Q3), plus 2 de Préparation (compte corrigé à la composition : 14 annoncé à tort). Choix faits :
 
 - Méthodes des Radians : convertir degrés ↔ radians par proportionnalité (180° ↔ π) ; longueur d'arc ℓ = r × θ,
   θ en radians seulement — quelle formule, quelle unité.
@@ -103,3 +103,64 @@ longueur exacte avec un angle remarquable ; 6e, périmètre du disque (`ccb4f5e5
 4. **Préparation** : les deux séries ci-dessus, avec des modèles de 6e pour le périmètre du cercle
    (`niveauxPreparation: ["2", "3", "6"]`) ? Aucun modèle de Cours de 3e sur la trigonométrie (même manque qu'au
    chapitre 1).
+
+## Réponse de David (validation 1, 2026-12-13)
+
+« Je valide » : découpage validé tel que proposé — deux parties (Q1), deux groupes Radians et Image d'un réel (Q2),
+la série de Problèmes « Trigonométrie en situation » dans le bilan 2 (Q3), les deux séries de Préparation avec les
+modèles de 6e, `niveauxPreparation: ["2", "3", "6"]` (Q4).
+
+## Inventaire (prod, publiés, 2026-12-13)
+
+22 modèles exportés (`export-question-templates.ts`, scratchpad) et lus variation par variation : les 15 publiés
+de 1re spé du chapitre et les 7 de la Préparation (cf. « Existant » ci-dessus). Aucun modèle de **Cours** hormis
+`aae5c0fc` (cercle) et `5a89b292` (valeurs remarquables) ; **aucune Méthode** ; aucun **Problème** en contexte.
+Applications couvertes : conversions, longueur d'arc, placer et lire un point, ramener un réel, cos x connaissant
+sin x, angles associés.
+
+## Composition (validation 2)
+
+Page à cocher par série : https://claude.ai/artifact/RXBier89f6wZYzgsyzRpLw (22 fiches, export de la prod en
+lecture seule, `page-a-cocher.ts`, fiches dans l'ordre des séries, étiquetées de leur première série ; capacité
+`db`). Données : [`questions/series-1spe-trigonometrie-composition.py`](questions/series-1spe-trigonometrie-composition.py).
+`×n` = `quantity`. **18 séries (dont 2 de Préparation), 21 modèles à écrire.**
+
+| #   | Série                                                     | Modèles publiés (× quantité) (questions)                                               | À écrire                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| --- | --------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Préparation · Cosinus et sinus dans un triangle rectangle | `dbd5debf` ×2, `1e018c93`, `57c73be1` ×2, `b30c4428` ×2 (7)                            | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 2   | Préparation · Périmètre du cercle et arcs                 | `ccb4f5e5` ×2, `cfb4c692` ×2, `4343af4c`, `8ac28cf5` (6)                               | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 3   | Radians et longueur d'arc · Cours                         | `aae5c0fc` ×3 (3)                                                                      | A1 · Radian : un angle au centre de 1 rad intercepte un arc de longueur le rayon ; π rad = 180° ; sur le cercle trigonométrique, l'arc de x rad mesure x ; A2 · Carte : cercle trigonométrique                                                                                                                                                                                                                                                        |
+| 4   | Radians et longueur d'arc · Méthodes                      | — (0)                                                                                  | B1 · Convertir : quelle opération ? degrés → radians : multiplier par π/180 ; radians → degrés : remplacer π par 180 ; pièges 180/π, oubli de π ; B2 · Longueur d'un arc d'angle donné en degrés sur un cercle de rayon r : étapes à ranger                                                                                                                                                                                                           |
+| 5   | Radians et longueur d'arc · Applications                  | `4b3c1d88` ×4, `ac9b1868` ×4 (8)                                                       | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 6   | Radians et longueur d'arc · Algorithmes                   | `4b607cdd` ×3 (3)                                                                      | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 7   | Image d'un réel sur le cercle · Cours                     | — (0)                                                                                  | C1 · Enroulement : x et x + 2kπ ont la même image ; images de π, π/2, −π/2 ; mesure principale dans ]−π ; π] ; C2 · Carte : enroulement de la droite, image d'un réel, même point à 2π près                                                                                                                                                                                                                                                           |
+| 8   | Image d'un réel sur le cercle · Méthodes                  | — (0)                                                                                  | D1 · Placer l'image de 17π/6 : étapes à ranger ; D2 · Deux réels ont-ils la même image ? Calculer leur différence et regarder si c'est un multiple de 2π                                                                                                                                                                                                                                                                                              |
+| 9   | Image d'un réel sur le cercle · Applications              | `558c31a7` ×2, `aad6c700` ×3, `f7194c9d` ×3, `6a461989` ×2 (10)                        | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 10  | Le cercle trigonométrique · Bilan                         | `aae5c0fc`, `4b3c1d88`, `ac9b1868`, `558c31a7`, `aad6c700`, `f7194c9d`, `6a461989` (7) | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 11  | cosinus et sinus d'un réel · Cours                        | `5a89b292` ×3 (3)                                                                      | E1 · Définition : cos x abscisse, sin x ordonnée du point image ; −1 ⩽ cos x ⩽ 1 ; cos²x + sin²x = 1 ; E2 · Lien avec le triangle rectangle : pour x dans ]0 ; π/2[, dans le triangle OHM, cos x = OH/OM = côté adjacent / hypoténuse ; E3 · Signe de cos x et de sin x selon le quart de cercle où est le point ; E4 · Carte : cos et sin d'un réel, valeurs remarquables                                                                            |
+| 12  | cosinus et sinus d'un réel · Applications                 | `ee4e2ac6` ×4, `7dba5a1d` ×3 (7)                                                       | F1 · Cosinus et sinus des réels repérés sur les axes                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 13  | cosinus et sinus d'un réel · Démonstrations               | `66ecbb33` ×4, `0931c87e` ×4 (8)                                                       | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 14  | angles associés · Cours                                   | — (0)                                                                                  | G1 · Symétries du cercle : l'image de −x est la symétrique par rapport à l'axe des abscisses ; π − x, par rapport à l'axe des ordonnées ; π + x, par rapport à O ; G2 · Carte : les angles associés sur le cercle, cos et sin de −x, π − x, π + x                                                                                                                                                                                                     |
+| 15  | angles associés · Méthodes                                | — (0)                                                                                  | H1 · Pour calculer cos(5π/6) : quel réel remarquable et quelle symétrie ? ; H2 · Calculer cos(−2π/3) et sin(−2π/3) : étapes à ranger                                                                                                                                                                                                                                                                                                                  |
+| 16  | angles associés · Applications                            | `679a2e3e` ×5 (5)                                                                      | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 17  | Trigonométrie en situation · Problèmes                    | — (0)                                                                                  | J1 · Roue de vélo de rayon r : distance parcourue en n tours, puis pour un angle donné en radians ; J2 · Arc sur la Terre : deux villes du même méridien, latitudes en degrés, distance le long du méridien ; J3 · Aiguille d'horloge de longueur ℓ : angle balayé en radians en m minutes, longueur parcourue par la pointe ; J4 · Grande roue de rayon R, axe à hauteur R : hauteur de la nacelle repérée par un angle remarquable, h = R + R sin θ |
+| 18  | Cosinus et sinus · Bilan                                  | `5a89b292`, `ee4e2ac6`, `7dba5a1d`, `679a2e3e` (4)                                     | —                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+
+Recommandations (à valider) :
+
+1. **`5a89b292` (valeurs remarquables) en Cours**, pas en Applications : c'est un « à savoir » du BO (410).
+2. **Bilans** : partie 1, 7 existants + 4 neufs à choix (A1, B1, C1, D2) ≈ **11 q.** ; partie 2, 4 existants + 10
+   neufs (E1, E2, E3, F1, G1, H1, J1–J4) ≈ **14 q.** Sans Archimède, démonstrations, cartes ni étapes à ranger.
+   Courts, comme le chapitre : pas de minimum.
+3. **Séries courtes** acceptées : Algorithmes (3 q., Archimède seul), Angles associés · Applications (5 q., les 5
+   variations de `679a2e3e`).
+4. **Séries au-delà d'une dizaine** : Image d'un réel · Applications (10 q., quatre gestes distincts) ; Cos et sin ·
+   Cours (≈ 10 q. : définition, lien avec le triangle, signes, valeurs remarquables, carte).
+5. **Écartés** : `174e202b`, `dc4b8d08` (simplification littérale, l1s-3).
+6. `b30c4428` (2de, Préparation) n'a pas de point : signalé, rien à faire ici.
+
+### Questions (validation 2)
+
+- **Q5** : les 21 modèles à écrire, tels que listés (A à J) ?
+- **Q6** : E2 (lien avec le triangle rectangle) en Cours, ou le laisser à la Préparation de 3e ?
+- **Q7** : J2 (distance entre deux villes du même méridien, R = 6 400 km) : contexte gardé, ou trop loin du BO ?

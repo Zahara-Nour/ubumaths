@@ -2,13 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après `db:migrate`._
+_Mis à jour le 2026-12-13, après la publication du lot._
 
-- **État** : 19 brouillons rangés en prod (19 nœuds, 19 tags, vérifié en lecture seule) · **Prochaine action** : lire
-  les verdicts (`question_template_reviews`, les compter), corriger les « À revoir » (`--mettre-a-jour`), puis
-  `publier-lot.ts --dir …` en simulation · **En attente de David** : relecture dans
-  `https://chiph.re/dev/modeles?noeud=2&statut=draft` (les 19 brouillons de Seconde, rien d'autre) · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : 19 modèles publiés (David) ; fichier `scripts/series/chapitres/2-nombres-reels.json` (26 séries, dont 3 de
+  Préparation) généré par `docs/wip/questions/series-seconde-reels-fichier.py`, commité sur la branche ; simulation
+  prod : 26 prêtes ; essai local OK · **Prochaine action** : après l'écriture, vérifier en prod (26 séries, 26
+  rattachements, 3 dans la section Préparation), commiter les ids, PR, merge ; puis cocher le ch. 1 dans
+  `seconde-progress.md` · **En attente de David** :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-series/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-series/scripts/series/chapitres/2-nombres-reels.json --publier`
+  · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié (0 publication attendue) · **Worktree /
+  branche** : `ubumaths-wt-series-seconde-reels-series` · `data/series-seconde-reels-series`.
 
 ---
 
@@ -163,3 +166,10 @@ partie 3 → 13, 15, 16, 17, 18, 19.
 - 2026-12-13 : #3922 mergée ; worktree de rangement ouvert ; création des brouillons en prod demandée à David.
 - 2026-12-13 : 19 brouillons créés en prod (David) ; migration de rangement mergée (#3926) ; `db:migrate` en attente, avec celle de `series-tcomp-suites`.
 - 2026-12-13 : `db:migrate` joué par David (avec la migration de `series-tcomp-suites`) ; 19 modèles rangés et tagués, vérifiés en prod ; relecture demandée.
+- 2026-12-13 : lot publié par David (19/19), validé sans verdict saisi dans `/dev/modeles` (« je valide »).
+- 2026-12-13 : fichier des séries (26) ; simulation prod OK ; essai local (modèle « Nombres réels (essai) »
+  `2ee1ce00…`, classe Seconde Locale ; `76fad8ba`, `c1efaedb` absents en local, retirés de la copie) : 26
+  enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof, téléphone et ordi, 0 erreur de console.
+  Piège d'essai : un modèle de chapitre local créé en SQL ne recopie pas sa section « Préparation » dans le chapitre
+  lié (l'appli le fait) → séries de Préparation en « Non classé » ; corrigé à la main (`source_id`). Groupe sans nom
+  (« arrondis et ordres de grandeur ») affiché en minuscules → nom de groupe posé, avec la majuscule.

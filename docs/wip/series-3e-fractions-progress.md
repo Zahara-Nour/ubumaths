@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après `db:migrate`._
+_Mis à jour le 2026-12-13, relecture validée._
 
-- **État** : 17 brouillons en prod, rangés et tagués (vérifié en prod) · **Prochaine action** : lire les verdicts de
-  la relecture (`question_template_reviews`), corriger les « À revoir » (`create-questions --publier
---mettre-a-jour`), puis `publier-lot.ts` en simulation et David le lance ; ensuite le fichier des séries (§ 5 du
-  skill) · **En attente de David** : relecture des 17 brouillons dans `/dev/modeles` (`?point=3-001`, `3-003`,
-  `3-010`) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
-  aucun ; le prochain : `series-3e-fractions` (corrections, puis fichier des séries).
+- **État** : relecture validée par David (« je valide », en bloc, 0 verdict en base) ; `publier-lot` en simulation :
+  17 brouillons passent · **Prochaine action** : après la publication, worktree `series-3e-fractions`, générer le
+  fichier des séries `scripts/series/chapitres/3-fractions.json` (§ 5 du skill), simulation, essai local · **En
+  attente de David** : `publier-lot.ts --publier` · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre
+  de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -160,3 +159,5 @@ C7, M4, M5, M6, A1, M7, M8, M9.
 - 2026-12-13 : `db:migrate` passé par David ; vérifié en prod : 17 brouillons rangés et tagués (7 sous
   « décomposition en facteurs premiers » / 3-010, 7 sous « simplification » / 3-001, 3 sous « Fractions : calculs »
   / 3-003). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »), sans verdict par modèle en base. `publier-lot` en
+  simulation : 17 brouillons passent le contrôle.

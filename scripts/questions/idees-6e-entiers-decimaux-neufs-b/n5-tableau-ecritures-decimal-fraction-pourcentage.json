@@ -1,6 +1,6 @@
 {
 	"id": "c178356b-4366-4d0e-ad9b-c286269f1ab4",
-	"title": "Compléter un tableau d'écritures : décimal, fraction, pourcentage",
+	"title": "Écrire un nombre en décimal, en fraction et en pourcentage",
 	"description": "Égalités à compléter, une écriture donnée par ligne : écriture décimale, fraction, pourcentage (0,25 = 1/4 = 25 %) ; fractions usuelles (toute fraction égale acceptée) ou centièmes (fraction sur 100 exigée) (pièges : pourcentage recopié, un rang de trop ou de moins, trait de fraction lu comme une virgule, 0,5 = 1/5)",
 	"grades": ["6"],
 	"level": 2,
