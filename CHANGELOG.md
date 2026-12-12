@@ -2,6 +2,60 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.149.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.148.0...v0.149.0) (2026-12-12)
+
+### ✨ Features
+
+- **modeles:** points du programme d'un modele de chapitre (ADR 0055) ([137dc20](https://github.com/Zahara-Nour/ubumaths/commit/137dc2069b18f87f6ead2f0b3e5591725f5d182b))
+- **mon-travail:** raccourci Ajouter au cahier de texte depuis la page d'une fiche ([348b60e](https://github.com/Zahara-Nour/ubumaths/commit/348b60e4c4341bf2bbbbe221938cd46b2d8bebc7))
+- **questions:** tcomp lot 6, migration de rangement et tags ([7e00b1d](https://github.com/Zahara-Nour/ubumaths/commit/7e00b1daf0b26b4441be0c544a47a6b6290746f0))
+- **questions:** tcomp lot 6, sept modeles Bernoulli et loi geometrique ([fc44b81](https://github.com/Zahara-Nour/ubumaths/commit/fc44b81c1f9b14ba76816175999c86b086af1fda))
+
+### 🐛 Bug Fixes
+
+- **auth:** une seule verification de session par requete, journal des requetes lentes borne ([0b82595](https://github.com/Zahara-Nour/ubumaths/commit/0b82595f7e21f857d9c783ab502088c1ed49fe35))
+- **modeles:** suites des revues des points d'un modele de chapitre ([1f65988](https://github.com/Zahara-Nour/ubumaths/commit/1f65988760858ae785db188c2389e4e5b2ed2e89))
+- **mon-travail:** brouillon de distribution supprime si l'activation echoue, retours de revue ([3e0d409](https://github.com/Zahara-Nour/ubumaths/commit/3e0d409654986a369747c3de1f171351bf581f85))
+- **mon-travail:** erreur de relecture de la seance journalisee ([3693722](https://github.com/Zahara-Nour/ubumaths/commit/3693722216b9629e529a7c056f4c6fc4d0ff230f))
+- **seed:** classer chapter_template_points dans les tables copiees ([96f435e](https://github.com/Zahara-Nour/ubumaths/commit/96f435e4ab1fa55df49156748722b2c361e81c2e))
+
+### 📚 Documentation
+
+- **adr:** 0055, points du programme d'un modele de chapitre ([f15a6c9](https://github.com/Zahara-Nour/ubumaths/commit/f15a6c924ea8ab9ab18620024f8370815570f3ec))
+- **archive:** journal message-connexion, chantier clos (v0.148.0) ([6d9cdb5](https://github.com/Zahara-Nour/ubumaths/commit/6d9cdb5befba8094721aa0023737a68f015c681e))
+- **base-lente:** graphiques de Supabase, memoire pleine et swap ([877069f](https://github.com/Zahara-Nour/ubumaths/commit/877069f9157e846baa540c2d62cce79abe1e1266))
+- **base-lente:** journaux de l'incident du 2026-12-11 et phase 0 ([4d40a62](https://github.com/Zahara-Nour/ubumaths/commit/4d40a62c9db7fb31012310df433b60ae96c4af59))
+- **base-lente:** reprendre ici apres [#3893](https://github.com/Zahara-Nour/ubumaths/issues/3893) ([bbb18c5](https://github.com/Zahara-Nour/ubumaths/commit/bbb18c5b3828c1e0bb203c44d28f45346dea49f7))
+- **bdd:** table chapter_template_points ([65bbd98](https://github.com/Zahara-Nour/ubumaths/commit/65bbd988bb4bf1520beafc1e94efa1ce1dcd3811))
+- **ecarts:** ajout de E104 (compteur des notifications remis a 0) ([3d3b848](https://github.com/Zahara-Nour/ubumaths/commit/3d3b84816ba2721b565cd6b9811af7b042cd8162))
+- **ecarts:** ajout de L187 (abonnement Realtime des notifications sur une colonne absente) ([cf6f18c](https://github.com/Zahara-Nour/ubumaths/commit/cf6f18c1dd62c37a5c649f9574cd5ecbdd78c913))
+- **ecarts:** ajout de L188 (sujet d'evaluation ouvrable a une autre classe) ([169a647](https://github.com/Zahara-Nour/ubumaths/commit/169a647dd72104a21cf954601bd0843e0355896f))
+- grand-prix clos, journal archive, limites reprises par base-lente ([0065937](https://github.com/Zahara-Nour/ubumaths/commit/0065937765777af95dc130610894899d9921ca15))
+- **mon-travail:** phase 0 de la PR 3 validee, plan technique ([4e666fa](https://github.com/Zahara-Nour/ubumaths/commit/4e666faf717c3bd8ec0b6de78d9fc45de9ee04a2))
+- **mon-travail:** phase 0 de la PR 3, raccourci Ajouter au cahier de texte ([0011f9b](https://github.com/Zahara-Nour/ubumaths/commit/0011f9bb89d87b58bf0d0e979487c15f5038c109))
+- **mon-travail:** raccourci Ajouter au cahier de texte et modes de distribution renommes ([9d48397](https://github.com/Zahara-Nour/ubumaths/commit/9d48397b6a40ed2defdfe235f0160540adcaadc8))
+- **mon-travail:** reprendre ici apres [#3895](https://github.com/Zahara-Nour/ubumaths/issues/3895) ([9ccdf23](https://github.com/Zahara-Nour/ubumaths/commit/9ccdf23d4eececee6787e159c124be379d451957))
+- **series-chapitre:** journal d'annee, approfondissements, preparation ; repartition T_SPE ([9cfc3ce](https://github.com/Zahara-Nour/ubumaths/commit/9cfc3ce0377489051919c45b63d848cbcd4caa9d))
+- **series-tspe-suites:** composition validee, reprise a jour ([7f5cdf6](https://github.com/Zahara-Nour/ubumaths/commit/7f5cdf62ae67bc9bb2f5babd5acec26ae8d2bbf5))
+- **series-tspe-suites:** decoupage et composition proposes, outil Preparation ([badcab5](https://github.com/Zahara-Nour/ubumaths/commit/badcab5efe8e23056ae995bb51fede7628a153fd))
+- **series-tspe-suites:** phase 0 du lot des 24 modeles proposee ([70412f7](https://github.com/Zahara-Nour/ubumaths/commit/70412f7925ccc6b6c68a5068b5c8f5f37405900a))
+- **wip:** grand-prix, en prod en v0.148.0 ([8402d6b](https://github.com/Zahara-Nour/ubumaths/commit/8402d6bf6f084f89f2231b94a0f2d9e85369b970))
+- **wip:** points-modele-chapitre clos, journal archive ([afcc792](https://github.com/Zahara-Nour/ubumaths/commit/afcc7928479767f4682100b926c8532d7e1596b2))
+- **wip:** points-modele-chapitre, journal du code ([dec3d8a](https://github.com/Zahara-Nour/ubumaths/commit/dec3d8a291c8d7539abddf1bad2d6eef227407f0))
+- **wip:** points-modele-chapitre, phase 0 ([04e0e1b](https://github.com/Zahara-Nour/ubumaths/commit/04e0e1bf42f40b1743ead16bcd7e60e621ea852f))
+- **wip:** questions-tcomp, audit du lot 6 ([76bce2c](https://github.com/Zahara-Nour/ubumaths/commit/76bce2cac8bd47d23221f3a6bba68ab166eca4b5))
+- **wip:** questions-tcomp, lot 5 publie ([c442b8c](https://github.com/Zahara-Nour/ubumaths/commit/c442b8c178ace97f8f481f6ecfe8d2fbae665727))
+- **wip:** questions-tcomp, lot 6 migration ecrite ([e0dc330](https://github.com/Zahara-Nour/ubumaths/commit/e0dc330428073fcf41c3f0151a92cb4b6800318a))
+- **wip:** questions-tcomp, lot 6 publie ([6dd9c7a](https://github.com/Zahara-Nour/ubumaths/commit/6dd9c7a807baa52fab21bfc07b3898450628d5cf))
+- **wip:** questions-tcomp, lot 6 range en prod ([31b6227](https://github.com/Zahara-Nour/ubumaths/commit/31b622790ad8490cfa81430917b933ac41077577))
+- **wip:** questions-tcomp, lot 7 phase 0 ([a3329b3](https://github.com/Zahara-Nour/ubumaths/commit/a3329b3484b52c7554ed61c4634d3528976d3dce))
+- **wip:** questions-tcomp, phase 0 du lot 6 (Bernoulli et geometrique) ([4cf68fe](https://github.com/Zahara-Nour/ubumaths/commit/4cf68fec7f60923393db97fbf24333300ceea0ec))
+- **wip:** questions-tcomp, reprendre ici apres [#3891](https://github.com/Zahara-Nour/ubumaths/issues/3891) ([e1f57e0](https://github.com/Zahara-Nour/ubumaths/commit/e1f57e0133144f014824fca2fa389b0d2edca807))
+- **wip:** terminale-spe, 14 modeles de chapitre crees en prod ([663cf09](https://github.com/Zahara-Nour/ubumaths/commit/663cf09706192871686827dd842fee5ed6568783))
+- **wip:** terminale-spe, decoupage de l'annee et titres valides ([f404400](https://github.com/Zahara-Nour/ubumaths/commit/f40440091f44ca634c7715b33487a16240b505b1))
+- **wip:** terminale-spe, repartition validee, balisage par un lien dans l'appli ([b12b753](https://github.com/Zahara-Nour/ubumaths/commit/b12b753a00d5c5c103bfb93ef2f8ef78930c8179))
+- **wip:** trier-nuit, reprendre ici apres [#3890](https://github.com/Zahara-Nour/ubumaths/issues/3890) ([b34530d](https://github.com/Zahara-Nour/ubumaths/commit/b34530d1f0f20a392a13d8d3da1f97197faf329e))
+
 ## [0.148.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.147.0...v0.148.0) (2026-12-12)
 
 ### ✨ Features
