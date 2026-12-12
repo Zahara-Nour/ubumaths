@@ -18,6 +18,7 @@ import { userProfileHandle } from '#lib/server/userProfileHandle.ts';
 import { enforcePrivacy } from '#lib/server/private-response.ts';
 import { referrerPolicyFor } from '#lib/server/referrer-policy.ts';
 import { csrfHandle } from '#lib/server/csrfHandle.ts';
+import { createSlowRequestGate, type SlowRequestDecision } from '#lib/server/slowRequestGate.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('hooks.server');
@@ -74,6 +75,9 @@ const requestIdHandle: Handle = async ({ event, resolve }) => {
  * Error monitoring handle
  * Captures unhandled server errors and slow requests
  */
+/** Au plus une ligne « Slow request » toutes les 10 s par serveur (base lente, 2026-12-11) */
+const slowRequestGate = createSlowRequestGate();
+
 const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
 	const startTime = Date.now();
 
@@ -93,7 +97,11 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
 			event.url.pathname.endsWith('.svg');
 
 		// Log slow requests (> 3 seconds) - but non-blocking
-		if (responseTime > 3000 && !isStaticAsset) {
+		// Base lente : une écriture par requête lente l'aggravait ; les autres sont comptées
+		const slowDecision: SlowRequestDecision =
+			responseTime > 3000 && !isStaticAsset ? slowRequestGate(Date.now()) : { write: false };
+		if (slowDecision.write) {
+			const skippedBefore = slowDecision.skippedBefore;
 			// Fire-and-forget to prevent blocking the response
 			// Use Promise without awaiting to avoid slowing down the response
 			Promise.resolve().then(async () => {
@@ -124,7 +132,11 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
 						response_time: responseTime,
 						status_code: response.status,
 						...(userContext as Record<string, unknown>),
-						context: { request_id: event.locals.requestId || 'unknown' },
+						context: {
+							request_id: event.locals.requestId || 'unknown',
+							// Requêtes lentes non écrites depuis la ligne précédente
+							skipped_since_last: skippedBefore
+						},
 						tags: ['slow_request']
 					});
 				} catch (error) {

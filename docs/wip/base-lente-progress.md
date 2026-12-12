@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 écrite._
+_Mis à jour le 2026-12-12, PR 1 en cours._
 
-- **État** : journaux de Supabase de l'incident lus le 2026-12-12 (avant leur effacement à 24 h) ;
-  phase 0 écrite ci-dessous. Rien de codé.
-- **Prochaine action** : après validation, worktree `ubumaths-wt-base-lente`, tests rouges, PR.
-- **En attente de David** : les questions Q1 à Q4 de la phase 0 ; le graphique CPU / disque de
-  Supabase du 2026-12-11 vers 16 h 50 (seul David peut l'ouvrir).
+- **État** : phase 0 validée (Q1 à Q4 : les recommandations). PR 1 (Q1 une seule vérification de
+  session par requête + Q3 porte du journal des requêtes lentes) codée, tests verts, en revue.
+- **Prochaine action** : PR 1 ouverte → CI → merge ; puis PR 2 (Q2 attendre un renouvellement de
+  jeton en cours, jusqu'à 25 s + 503 en `ActionResult` pour les formulaires).
+- **En attente de David** : le graphique « Database » de Supabase du 2026-12-11 vers 16 h 50
+  (cause première du point 1).
 - **Pièges en cours** : les journaux de Supabase contiennent des adresses réelles d'élèves, à ne
   jamais recopier ici.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-base-lente` · `fix/base-lente-une-verification`.
 
 ## Les trois limites à traiter
 
@@ -126,3 +127,25 @@ Ce que les journaux permettent : voir la section « Incident du 2026-12-11 » ci
   serveur ?
 - **Q4** : tout dans une seule PR (même zone, `hooks.server.ts` et `supabase.ts`), ou une PR par
   point ?
+
+### Décisions de David (2026-12-12)
+
+« Tes recos ? » puis « je te suis » :
+
+- **Q1** : oui, une seule vérification de session par requête (dans `supabase.ts`).
+- **Q2** : oui, mais seulement quand un renouvellement est réellement en cours (jeton expiré
+  avant la vérification) ; sinon le délai reste 15 s.
+- **Q3** : oui, une écriture toutes les 10 s par serveur, les autres comptées.
+- **Q4** : deux PR. PR 1 = Q1 + Q3 ; PR 2 = Q2 + formulaires (503 en `ActionResult`).
+
+## PR 1 — une vérification par requête, journal des requêtes lentes bridé
+
+- `safeGetSession` garde la promesse de la première vérification dans la closure de la requête
+  (`supabase.ts`) ; tests dans `userProfileHandle.test.ts` (« une seule vérification de session
+  par requête ») : 2 rouges sans le correctif (second appel qui redemande ; page qui conclut « pas
+  connecté » pendant une lenteur), 1 garde verte (deux requêtes ne partagent rien).
+- `slowRequestGate.ts` + `slowRequestGate.test.ts` (4 tests) ; branché dans
+  `errorMonitoringHandle`, `context.skipped_since_last`.
+- Vérifié : 249 fichiers de tests serveur (`src/lib/server`, routes d'auth, garde des classes)
+  verts ; `check:incremental` 0 erreur ; `types:cliquet` tenu. Pas de vérification à l'écran : une
+  lenteur de Supabase ne se provoque pas en local, et rien ne change à l'écran hors lenteur.

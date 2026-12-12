@@ -306,3 +306,68 @@ describe('isAuthServerUnavailable', () => {
 		expect(isAuthServerUnavailable({ name: 'AuthRetryableFetchError', status: 0 })).toBe(false);
 	});
 });
+
+describe('une seule vérification de session par requête', () => {
+	// 2026-12-12 (chantier base-lente, décision de David) : le hook vérifie la session, puis
+	// pages, layouts et `requireAuth` la redemandaient au serveur d'authentification. Un
+	// second appel qui tombait pendant une lenteur rendait « pas connecté » et la page
+	// renvoyait l'élève vers la connexion. La première réponse sert désormais à toute la
+	// requête.
+
+	/** Requête passée par le handle Supabase ; rend son `locals` */
+	async function requete(getUser: () => Promise<unknown>) {
+		ssr.client = { from: () => fakeSupabase(found).client.from(), auth: { getUser } };
+		const event = {
+			url: new URL('http://localhost/series'),
+			request: new Request('http://localhost/series'),
+			cookies: { getAll: () => [], set: vi.fn(), serialize: () => '' },
+			locals: { requestId: 'req' }
+		} as unknown as RequestEvent;
+		await supabaseHandle({ event, resolve: async () => new Response('ok') });
+		return event.locals;
+	}
+
+	it('le second appel réutilise la première réponse, sans redemander', async () => {
+		const getUser = vi.fn().mockResolvedValue({ data: { user: { id: 'compte-1' } }, error: null });
+		const locals = await requete(getUser);
+
+		const premier = await locals.safeGetSession();
+		const second = await locals.safeGetSession();
+
+		expect(getUser).toHaveBeenCalledOnce();
+		expect(second).toEqual(premier);
+		expect(second.user?.id).toBe('compte-1');
+	});
+
+	it('une page appelée pendant une lenteur ne conclut pas « pas connecté »', async () => {
+		// Le hook a eu sa réponse ; ensuite le serveur d'authentification ne répond plus
+		const getUser = vi
+			.fn()
+			.mockResolvedValueOnce({ data: { user: { id: 'compte-1' } }, error: null })
+			.mockResolvedValue({
+				data: { user: null },
+				error: new AuthRetryableFetchError('fetch failed', 0)
+			});
+		const locals = await requete(getUser);
+
+		await locals.safeGetSession(); // le hook
+		const page = await locals.safeGetSession(); // la page
+
+		expect(page.user?.id).toBe('compte-1');
+		expect(page.unavailable).toBeUndefined();
+	});
+
+	it('deux requêtes différentes vérifient chacune leur session', async () => {
+		const getUser = vi
+			.fn()
+			.mockResolvedValueOnce({ data: { user: { id: 'compte-1' } }, error: null })
+			.mockResolvedValueOnce({ data: { user: null }, error: new AuthSessionMissingError() });
+
+		const a = await requete(getUser);
+		const b = await requete(getUser);
+
+		expect((await a.safeGetSession()).user?.id).toBe('compte-1');
+		expect((await b.safeGetSession()).user).toBeNull();
+		expect(getUser).toHaveBeenCalledTimes(2);
+	});
+});
