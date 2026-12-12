@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et composition proposés sur une seule page._
+_Mis à jour le 2026-12-12, découpage et composition validés._
 
-- **État** : découpage + composition publiés ensemble (essai du skill : validations 1 et 2 réunies) ·
-  **Prochaine action** : après la réponse de David, phase 0 du lot des 24 modèles à écrire, puis worktree
-  `series-tspe-suites` · **En attente de David** : validation de la page et 3 questions (modèles tagués ch. 3,
-  niveau `T_COMP`, Préparation) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; aucun outil
-  ne range une série en Préparation (outils manquants n° 121) · **Worktree / branche** : aucun (journal sur `main`).
-  Page : https://claude.ai/artifact/DoTBfV6UCWu3NEY3zQdQm4
+- **État** : découpage + composition **validés** par David (« je valide », validations 1 et 2 réunies) ·
+  **Prochaine action** : phase 0 du lot des 24 modèles (une ligne par modèle : ce qu'il demande, forme, un point),
+  à faire valider ; puis worktree `series-tspe-suites` · **En attente de David** : rien · **Pièges en cours** : modèle
+  de chapitre en `draft`, 0 chapitre lié ; Préparation : outil manquant n° 121 ; `niveauxAcceptes: ["T_COMP"]` ·
+  **Worktree / branche** : aucun (journal sur `main`). Page : https://claude.ai/artifact/DoTBfV6UCWu3NEY3zQdQm4
 
 ---
 
@@ -62,6 +61,12 @@ Applications ; Géométriques · Somme des termes · Applications ; Seuil · Alg
 2. `niveauxAcceptes: T_COMP` pour `22d00398`, `9105f61f`, `f8b8ca36` ? Recommandation : oui.
 3. La liste de Préparation convient-elle ?
 
+### Réponse de David (2026-12-12)
+
+« Je valide », en réponse à la question qui reprenait les trois recommandations : **1. oui** (modèles tagués ch. 3
+pris aussi en S8, S12, répartition inchangée) ; **2. oui** (`niveauxAcceptes: ["T_COMP"]`) ; **3. Préparation
+telle que proposée** (en attente de l'outil n° 121).
+
 ### Écartés
 
 `f1963ef2` (ln, ch. 7), `0fb97bb9` (croissances comparées, ch. 3), `2e10cd76` (moyenne d'une suite
@@ -72,3 +77,4 @@ limite), modèles de 1re spé (Préparation), `ba3ddc52` (redondant), suites u�
 
 - 2026-12-12 : chapitre retrouvé, points relevés, inventaire (47 modèles exportés et lus variation par variation),
   découpage et composition publiés sur une seule page.
+- 2026-12-12 : découpage et composition validés par David en une fois.
