@@ -173,8 +173,11 @@ export const actions = {
 			// SECURITY (finding M24): never surface the raw GoTrue message. It returns
 			// "Email not confirmed" only when the account EXISTS but is unverified,
 			// disclosing registered emails (enumeration). Return a fixed generic string.
+			// Le rappel du lien vaut pour TOUT échec (même texte, aucune énumération) : en classe,
+			// des élèves venaient se connecter avant d'avoir cliqué le lien de confirmation.
 			return fail(400, {
-				error: 'Identifiants invalides.',
+				error:
+					"Identifiants invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail.",
 				email: typedIdentifier // Preserve what was typed for convenience
 			});
 		}
