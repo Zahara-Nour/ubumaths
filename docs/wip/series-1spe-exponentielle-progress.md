@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, composition proposée._
+_Mis à jour le 2026-12-12, phase 0 du lot proposée._
 
-- **État** : découpage validé (+ Démonstrations) ; composition proposée (validation 2), page à cocher
-  https://claude.ai/artifact/XogUT4NmYPaXkhReaZF77o · **Prochaine action** : après la validation, phase 0 du lot des
-  30 modèles à écrire · **En attente de David** : validation de la composition, sens de « non tagués », niveau 1re gén.
-  · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun
-  (journal sur `main`). Session nommée « exponentielle ».
+- **État** : découpage et composition validés (23 séries, `niveauxAcceptes: 1_GEN`) ; phase 0 du lot des 30 modèles
+  proposée (validation 3) · **Prochaine action** : après la validation, worktree `series-1spe-exponentielle`, écrire le
+  lot, `question:specs`, essai local, page à cocher · **En attente de David** : validation de la phase 0 ·
+  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun
+  (journal sur `main`). Session nommée « exponentielle ». Page de composition :
+  https://claude.ai/artifact/XogUT4NmYPaXkhReaZF77o
 
 ---
 
@@ -148,3 +149,94 @@ Recommandations (à valider) :
    questions, 8 démarches distinctes.
 6. Bilans : un exemplaire de chaque modèle évaluable de la partie (ni algorithme, ni démonstration, ni carte) + les
    neufs évaluables ; partie 2 coupée en Bilan 1 / Bilan 2.
+
+## Réponses de David sur la composition (2026-12-12)
+
+1. Démonstrations : **on laisse les 3 modèles rattachés** aux points d'approfondissement (300, 301, 302).
+2. **1re gén. accepté** : `niveauxAcceptes: ["1_GEN"]` (`6c83bcee`, `33098914`).
+3. **Composition validée** telle quelle.
+
+## Lot des modèles : phase 0 (validation 3)
+
+**30 modèles neufs**, en brouillon, `grades: ['1_SPE']`, un point de 1re spé par modèle. Marqueur « question de
+cours » sur les Cours et les Méthodes ; **6 cartes** (`courseCard`, modèles à part, jamais en bilan). Chaque
+variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreurs prévues. Méthodes : choix simple ou
+étapes à ranger, jamais de calcul. Pas de variable `e` (Euler). Question d'accès : personne ne lit rien de neuf
+(brouillons, visibles des seuls admin et prof).
+
+**A. Définition et nombre e · Cours** (3)
+
+1. Définition : exp est l'unique fonction dérivable sur ℝ telle que f′ = f et f(0) = 1 — choix, 3 var. (quelle
+   condition définit exp ; exp′ = ? ; exp(0) = ?) — 1SPE-289
+2. Notation : exp(x) = eˣ, e = exp(1) ≈ 2,718, e¹ et e⁰ — choix, 3 var. — 1SPE-291
+3. Carte : définition de exp, nombre e, notation eˣ — 1SPE-289
+
+**B. Propriétés algébriques · Cours** (3)
+
+1. e^(a−b) = eᵃ / eᵇ, (eᵃ)ⁿ = e^(na), 1/eᵃ = e^(−a) — choix, 3 var. — 1SPE-290
+2. Vrai ou faux : e^(a+b) = eᵃ + eᵇ (faux) ; e^(2x) = (eˣ)² (vrai) ; e^(−x) = −eˣ (faux) ; e^(x²) = (eˣ)² (faux) —
+   4 var. — 1SPE-294
+3. Carte : les propriétés algébriques (somme, opposé, différence, puissance) — 1SPE-290
+
+**C. Propriétés algébriques · Méthodes** (3)
+
+1. Pour écrire A sous la forme e^…, quelle propriété ? produit → somme des exposants ; quotient → différence ;
+   puissance → produit ; inverse → opposé — choix, 4 var. — 1SPE-294
+2. Simplifier un quotient de produits d'exponentielles : étapes à ranger (puissances en produits d'exposants,
+   produits du numérateur, quotient, réduire l'exposant) — 1SPE-294
+3. Développer (eˣ + a)² : identité remarquable, puis eˣ × eˣ = e^(2x) ; quel résultat ? (choix, pièges e^(x²),
+   2eˣ) — 1SPE-294
+
+**D. Signe et variations · Cours** (3)
+
+1. Sens de variation : exp strictement croissante sur ℝ ; tableau de variations — choix, 2 var. — 1SPE-405
+2. Vrai ou faux : eᵃ < eᵇ ⟺ a < b ; eᵃ = eᵇ ⟺ a = b ; eᵃ < eᵇ ⟺ a > b (faux) — 3 var. — 1SPE-405
+3. Carte : signe (eˣ > 0), variations, conséquences eᵃ = eᵇ ⟺ a = b et eᵃ < eᵇ ⟺ a < b — 1SPE-405
+
+**E. Courbe · Cours** (3)
+
+1. Courbe de exp : passe par (0 ; 1), au-dessus de l'axe des abscisses, tangente y = x + 1 en 0 — choix, 3 var. —
+   1SPE-406
+2. t ↦ e^(kt) croissante, t ↦ e^(−kt) décroissante (k > 0) ; plus k est grand, plus la variation est rapide —
+   choix, 3 var. — 1SPE-407
+3. Carte : allure des courbes de e^(kt) et e^(−kt) (deux courbes tracées) — 1SPE-406
+
+**F. Dérivée · Cours** (3)
+
+1. exp′ = exp ; (e^(at))′ = a·e^(at) — choix, 3 var. (e^(3t), e^(−t), e^(−kt)) — 1SPE-295
+2. Vrai ou faux : (e^(2x))′ = e^(2x) (faux) ; (eˣ)′ = x·e^(x−1) (faux) ; (e^(−x))′ = −e^(−x) (vrai) — 3 var. —
+   1SPE-295
+3. Carte : dérivées de exp et de t ↦ e^(at) — 1SPE-295
+
+**G. Dérivée · Méthodes** (3)
+
+1. Reconnaître la forme : k·e^(at), somme, produit u·e^(at), quotient → quelle formule — choix, 4 var. — 1SPE-295
+2. Variations de x ↦ (ax + b)eˣ : étapes à ranger (f′ par la dérivée d'un produit, factoriser par eˣ, eˣ > 0, signe
+   du facteur affine, tableau) — 1SPE-295
+3. f′(x) = (ax + b)e^(kx) : son signe est celui de… (ax + b) — choix, 2 var. — 1SPE-295
+
+**H. Croissance et décroissance exponentielles · Cours** (3)
+
+1. t ↦ C·e^(kt) (C > 0) : croissance si k > 0, décroissance si k < 0 — choix, 3 var. — 1SPE-297
+2. La suite (e^(kn)) est géométrique de raison eᵏ — choix, 2 var. — 1SPE-293
+3. Carte : temps discret (suite géométrique, raison q) ↔ temps continu (t ↦ C·e^(kt)) — 1SPE-293
+
+**I. Croissance et décroissance exponentielles · Méthodes** (3)
+
+1. Mesure à chaque année entière ou à tout instant : suite géométrique ou fonction e^(kt) ? — choix, 3 var. —
+   1SPE-297
+2. Sur une durée d, la quantité C·e^(kt) est multipliée par… e^(kd) — choix, 2 var. — 1SPE-293
+3. Évolution à taux fixe de t % : coefficient multiplicateur 1 + t/100, suite géométrique, terme général — étapes à
+   ranger — 1SPE-297
+
+**J. Croissance et décroissance exponentielles · Problèmes** (3)
+
+1. Radioactivité m(t) = m₀e^(−kt) : masse initiale, masse restante au bout de t ans (arrondi), durée où la masse
+   passe sous la moitié, entre deux années entières (tableau de valeurs vertical) — 3 var. — 1SPE-297
+2. Capital : intérêts composés à t % (suite géométrique), puis modèle continu C(t) = C₀e^(kt) ; capital au bout de n
+   ans, taux annuel équivalent eᵏ − 1 (en %, arrondi) — 3 var. — 1SPE-297
+3. Dilution : concentration C(t) = C₀e^(−kt) ; concentration au bout de t heures, seuil franchi entre deux heures
+   entières (tableau de valeurs vertical) — 3 var. — 1SPE-297
+
+Évaluables pour les bilans : tous sauf les 6 cartes (24) ; partie 1 : A1, A2, B1, B2, C1-C3 (7) ; Bilan 1 de la
+partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (13).
