@@ -1,7 +1,7 @@
 ---
 title: Outils manquants — lots pour des sessions en parallèle
 date: 2026-11-28
-status: lots écrits le 2026-11-28, tous les outils restants rangés le 2026-11-30, 111 et 112 le 2026-12-01, 113 à 116 le 2026-12-02 ; remplir-arcs fait le 2026-12-11 (#3868)
+status: lots écrits le 2026-11-28, tous les outils restants rangés le 2026-11-30, 111 et 112 le 2026-12-01, 113 à 116 le 2026-12-02 ; en cours : 121
 ---
 
 # Outils manquants : lots pour des sessions en parallèle
@@ -104,3 +104,4 @@ par lot (worktree + Claude avec Remote Control, dans tmux) ; chaque session suit
 | `lois-ecriture`               | 117, puis 118                       | conduite (`src/lib/mathAST/cli/core/law-lines.ts`, `law-commands.ts`), calculatrice (`calculs.ts`)                                      | fait (#3751, #3754, 2026-12-07)        | Écritures tranchées par David le 2026-12-07 (journal `ecarts-calc-saisie`, Q-S-4a et Q-S-4b) ; phase 0 des cas limites seulement. Après le lot `calc-saisie` (même fichier `calculs.ts`) : `merge origin/main` avant la PR                                                                        |
 | `operation-placer`            | 119                                 | ` ```operation ` (`operation-scene.ts`, `Operation.svelte`, `operation-answer.ts`)                                                      | fait (#3838, 2026-12-10)               | Après le chantier `operation-alignement` (réglage `alignement:` pour les QCM, même bloc) : `merge origin/main` avant la PR                                                                                                                                                                        |
 | `remplir-arcs`                | 120                                 | geometry-core (rendu : `svg-primitives.ts`, `rough-geometry.ts`, `export-typst.ts`) et `constructions-v2` (`ConstructionCanvas.svelte`) | fait (#3868, 2026-12-11)               | Ouvert par David le 2026-12-11 ; aucun point du programme : bibliothèque `/constructions`, lot 4 (I1–I4, I7 : rosaces, triangle de Reuleaux, ogive, aujourd'hui en traits seuls). Lot géométrie : agent `geometry-expert`. Remplir les pages du lot 4 ensuite ne fait pas partie du lot (règle 5) |
+| `121`                         | 121                                 | à préciser en phase 0                                                                                                                   | outil-121 (2026-12-12)                 | rangé par `pnpm outils` le 2026-12-12 : Ranger une série dans la section **Préparation** d'un modèle de chapitre (`creer-series-chapitre.ts` ne range qu'au blo…                                                                                                                                  |
