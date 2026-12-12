@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1SPE-249"
+	},
+	"title": "Carte : signe d'une fonction du second degré",
+	"description": "Carte : signe de ax² + bx + c selon Δ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Signe de $ax^2+bx+c$ selon le discriminant ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $\\Delta>0$, de racines $x_1<x_2$ : du signe de $a$ à l'extérieur des racines, du signe contraire entre elles.",
+					"Si $\\Delta=0$, de racine $x_0$ : du signe de $a$, nul en $x_0$.",
+					"Si $\\Delta<0$ : du signe de $a$ pour tout réel $x$."
+				]
+			},
+			"hint": "Toujours le signe de $a$, sauf entre les racines."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

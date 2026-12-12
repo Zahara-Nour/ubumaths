@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-247"
+	},
+	"title": "Cours : sommet et axe de symétrie de la parabole",
+	"description": "Choix : sommet S(α ; β), axe x = α, α = −b/(2a).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La parabole qui représente $f(x)=a(x-\\alpha)^2+\\beta$ a pour sommet :\n\n```choix\n- $S(\\alpha\\,;\\beta)$\n- $S(-\\alpha\\,;\\beta)$\n- $S(\\beta\\,;\\alpha)$\n- $S(\\alpha\\,;-\\beta)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(\\alpha)=\\beta$, et $f(x)-\\beta=a(x-\\alpha)^2$ garde le signe de $a$ : le sommet est $S(\\alpha\\,;\\beta)$."
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ le carré $(x-\\alpha)^2$ est-il nul ?"
+		},
+		{
+			"statement": "La parabole qui représente $f(x)=a(x-\\alpha)^2+\\beta$ a pour axe de symétrie la droite d'équation :\n\n```choix\n- $x=\\alpha$\n- $x=-\\alpha$\n- $y=\\beta$\n- $y=\\alpha$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'axe de symétrie est la droite verticale qui passe par le sommet $S(\\alpha\\,;\\beta)$ : $x=\\alpha$."
+				]
+			},
+			"hint": "L'axe passe par le sommet, et il est vertical."
+		},
+		{
+			"statement": "Le sommet de la parabole qui représente $f(x)=ax^2+bx+c$ a pour abscisse :\n\n```choix\n- $-\\dfrac{b}{2a}$\n- $\\dfrac{b}{2a}$\n- $-\\dfrac{b}{a}$\n- $-\\dfrac{c}{2a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'abscisse du sommet est $\\alpha=-\\dfrac{b}{2a}$, et son ordonnée est $f(\\alpha)$."
+				]
+			},
+			"hint": "C'est le $\\alpha$ de la forme canonique."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,115 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-246"
+	},
+	"title": "Méthode : forme canonique par complétion du carré, étapes",
+	"description": "Ranger : début du carré, x² + 2ax = (x + a)² − a², remplacer, réduire.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut écrire $f(x)=x^2+6x+5$ sous forme canonique. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On reconnaît dans $x^2+6x$ le début du carré $(x+3)^2=x^2+6x+9$.\n- On en déduit $x^2+6x=(x+3)^2-9$.\n- On remplace dans $f(x)$ : $f(x)=(x+3)^2-9+5$.\n- On réduit : $f(x)=(x+3)^2-4$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Complétion du carré : $x^2+2ax=(x+a)^2-a^2$, ici avec $a=3$, puis on réduit.",
+					"$f(x)=(x+3)^2-4$."
+				]
+			},
+			"hint": "Commence par le carré dont le développement commence par $x^2+6x$."
+		},
+		{
+			"statement": "On veut écrire $f(x)=x^2-{{eval:2*k}}x+{{c}}$ sous forme canonique. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On reconnaît dans $x^2-{{eval:2*k}}x$ le début du carré $(x-{{k}})^2=x^2-{{eval:2*k}}x+{{eval:k^2}}$.\n- On en déduit $x^2-{{eval:2*k}}x=(x-{{k}})^2-{{eval:k^2}}$.\n- On remplace dans $f(x)$ : $f(x)=(x-{{k}})^2-{{eval:k^2}}+{{c}}$.\n- On réduit : $f(x)=(x-{{k}})^2{{eval:c-k^2;+}}$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Complétion du carré : $x^2-2ax=(x-a)^2-a^2$, ici avec $a={{k}}$, puis on réduit."
+				]
+			},
+			"hint": "Commence par le carré dont le développement commence par $x^2-{{eval:2*k}}x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

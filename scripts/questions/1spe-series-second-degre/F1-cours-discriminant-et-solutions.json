@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Cours : discriminant et solutions de l'équation",
+	"description": "Choix : Δ = b² − 4ac ; Δ > 0 : (−b ± √Δ)/(2a) ; Δ = 0 : x0 = −b/(2a).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le discriminant de $ax^2+bx+c$ est :\n\n```choix\n- $\\Delta=b^2-4ac$\n- $\\Delta=b^2+4ac$\n- $\\Delta=b-4ac$\n- $\\Delta=4ac-b^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\Delta=b^2-4ac$."]
+			},
+			"hint": "Il fait intervenir le carré de $b$."
+		},
+		{
+			"statement": "Si $\\Delta>0$, les solutions de l'équation $ax^2+bx+c=0$ sont :\n\n```choix\n- $x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$\n- $x=\\dfrac{b\\pm\\sqrt{\\Delta}}{2a}$\n- $x=\\dfrac{-b\\pm\\Delta}{2a}$\n- $x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $\\Delta>0$ : $x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$ et $x_2=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$."
+				]
+			},
+			"hint": "Trois pièges : le signe devant $b$, la racine carrée, le $2$ du dénominateur."
+		},
+		{
+			"statement": "Si $\\Delta=0$, l'équation $ax^2+bx+c=0$ a :\n\n```choix\n- une seule solution, $x_0=-\\dfrac{b}{2a}$\n- aucune solution réelle\n- une seule solution, $x_0=\\dfrac{b}{2a}$\n- deux solutions opposées\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $\\Delta=0$ : une seule solution, $x_0=-\\dfrac{b}{2a}$ (l'abscisse du sommet)."
+				]
+			},
+			"hint": "Que donne la formule $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ quand $\\Delta=0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-254"
+	},
+	"title": "Problème : aire maximale d'un enclos",
+	"description": "Aire A(x) d'un enclos ou d'un rectangle de périmètre fixé : valeur de x et aire maximale.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un jardinier dispose de ${{L}}$ m de grillage pour clôturer un enclos rectangulaire le long d'un mur : le mur forme un côté, le grillage les trois autres. On note $x$ la longueur, en mètres, des deux côtés perpendiculaires au mur ; l'aire de l'enclos est alors $A(x)=x({{L}}-2x)$.\n\n1. Pour quelle valeur de $x$ l'aire est-elle maximale ?\n\n$x=?$\n\n2. Quelle est l'aire maximale ?\n\n$?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "20|24|40|60|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L/2}}",
+							"message": "Pour cette valeur, l'aire est nulle : le maximum est atteint au sommet de la parabole, à mi-chemin entre les racines.",
+							"label": "Racine de A"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:L^2/8}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L^2/4}}",
+							"message": "Calcule l'aire pour la valeur de $x$ trouvée, avec l'expression de l'aire donnée dans l'énoncé.",
+							"label": "Aire de x(L − x)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)=-2x^2+{{L}}x$ : $a=-2<0$, l'aire est maximale au sommet, en $x=-\\dfrac{b}{2a}=\\dfrac{ {{L}} }{4}=\\mathbf{ {{eval:L/4}} }$.",
+					"$A\\left({{eval:L/4}}\\right)={{eval:L/4}}\\times{{eval:L/2}}=\\mathbf{ {{eval:L^2/8}} }~\\unit{m^2}$."
+				]
+			},
+			"hint": "Développe $A(x)$ : c'est une fonction du second degré ; où atteint-elle son maximum ?"
+		},
+		{
+			"statement": "Avec ${{P}}$ cm de ficelle, on forme un rectangle. On note $x$ la longueur, en cm, d'un de ses côtés ; son aire est alors $A(x)=x\\left({{eval:P/2}}-x\\right)$.\n\n1. Pour quelle valeur de $x$ l'aire est-elle maximale ?\n\n$x=?$\n\n2. Quelle est l'aire maximale ?\n\n$?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "P",
+					"expression": "20|24|40|48"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:P/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:P/2}}",
+							"message": "Pour cette valeur, l'aire est nulle : le maximum est atteint au sommet de la parabole, à mi-chemin entre les racines.",
+							"label": "Racine de A"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:P^2/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:P^2/4}}",
+							"message": "Calcule l'aire pour la valeur de $x$ trouvée, avec l'expression de l'aire donnée dans l'énoncé.",
+							"label": "Aire mal calculée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les racines de $A$ sont $0$ et ${{eval:P/2}}$ ; $a=-1<0$, le maximum est au sommet, à mi-chemin : $x=\\mathbf{ {{eval:P/4}} }$ (le rectangle est un carré).",
+					"$A\\left({{eval:P/4}}\\right)={{eval:P/4}}\\times{{eval:P/4}}=\\mathbf{ {{eval:P^2/16}} }~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Quelles sont les racines de $A$ ? Le sommet est à mi-chemin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "L 40 : x = 10, A = 200",
+			"variationIndex": 0,
+			"variables": {
+				"L": "40"
+			},
+			"answers": ["10", "200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine de A",
+			"variationIndex": 0,
+			"variables": {
+				"L": "40"
+			},
+			"answers": ["20", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur, l'aire est nulle : le maximum est atteint au sommet de la parabole, à mi-chemin entre les racines."
+			}
+		},
+		{
+			"description": "Aire de x(L − x)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "40"
+			},
+			"answers": ["10", "400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'aire pour la valeur de $x$ trouvée, avec l'expression de l'aire donnée dans l'énoncé."
+			}
+		},
+		{
+			"description": "P 24 : x = 6, A = 36",
+			"variationIndex": 1,
+			"variables": {
+				"P": "24"
+			},
+			"answers": ["6", "36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine de A",
+			"variationIndex": 1,
+			"variables": {
+				"P": "24"
+			},
+			"answers": ["12", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur, l'aire est nulle : le maximum est atteint au sommet de la parabole, à mi-chemin entre les racines."
+			}
+		},
+		{
+			"description": "Aire mal calculée",
+			"variationIndex": 1,
+			"variables": {
+				"P": "24"
+			},
+			"answers": ["6", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'aire pour la valeur de $x$ trouvée, avec l'expression de l'aire donnée dans l'énoncé."
+			}
+		}
+	]
+}

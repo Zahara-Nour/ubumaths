@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-248"
+	},
+	"title": "Carte : discriminant et les trois cas",
+	"description": "Carte : Δ = b² − 4ac ; deux solutions, une, aucune, selon le signe de Δ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Résoudre $ax^2+bx+c=0$ ($a\\neq0$) : le discriminant et les trois cas ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\Delta=b^2-4ac$.",
+					"Si $\\Delta>0$ : deux solutions, $x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$ et $x_2=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$.",
+					"Si $\\Delta=0$ : une solution, $x_0=-\\dfrac{b}{2a}$.",
+					"Si $\\Delta<0$ : aucune solution réelle."
+				]
+			},
+			"hint": "Une formule, trois cas selon le signe de $\\Delta$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}
