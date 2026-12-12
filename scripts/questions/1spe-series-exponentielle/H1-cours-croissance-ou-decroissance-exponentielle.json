@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Cours : croissance ou décroissance exponentielle selon k",
+	"description": "Choix : t ↦ C e^(kt) (C > 0) croissante si k > 0, décroissante si k < 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $C>0$ et $k$ un réel non nul. La fonction $t\\mapsto C\\,\\mathrm{e}^{kt}$ est croissante lorsque :\n\n```choix\n- $k>0$\n- $k<0$\n- $C>1$\n- $k>1$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sa dérivée est $t\\mapsto Ck\\,\\mathrm{e}^{kt}$, du signe de $k$ car $C>0$ et $\\mathrm{e}^{kt}>0$.",
+					"Elle est croissante si $k>0$, décroissante si $k<0$."
+				]
+			},
+			"hint": "Quel est le signe de la dérivée $t\\mapsto Ck\\,\\mathrm{e}^{kt}$ ?"
+		},
+		{
+			"statement": "La quantité $Q(t)=500\\,\\mathrm{e}^{-0{,}2t}$ modélise :\n\n```choix\n- une décroissance exponentielle\n- une croissance exponentielle\n- une décroissance linéaire\n- une croissance linéaire\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Q(t)=C\\,\\mathrm{e}^{kt}$ avec $C=500>0$ et $k=-0{,}2<0$ : c'est une décroissance exponentielle."
+				]
+			},
+			"hint": "Repère le coefficient $k$ de l'exposant et son signe."
+		},
+		{
+			"statement": "La quantité $Q(t)=200\\,\\mathrm{e}^{0{,}03t}$ modélise :\n\n```choix\n- une croissance exponentielle\n- une décroissance exponentielle\n- une croissance linéaire\n- une décroissance linéaire\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Q(t)=C\\,\\mathrm{e}^{kt}$ avec $C=200>0$ et $k=0{,}03>0$ : c'est une croissance exponentielle."
+				]
+			},
+			"hint": "Repère le coefficient $k$ de l'exposant et son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

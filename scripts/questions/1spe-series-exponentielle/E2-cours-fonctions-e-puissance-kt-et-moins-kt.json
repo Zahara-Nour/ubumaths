@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > courbe",
+		"point": "1SPE-407"
+	},
+	"title": "Cours : les fonctions t ↦ e^(kt) et t ↦ e^(−kt)",
+	"description": "Choix : e^(kt) croissante, e^(−kt) décroissante (k > 0) ; plus k est grand, plus c'est rapide.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $k>0$. La fonction $t\\mapsto\\mathrm{e}^{kt}$ est, sur $\\mathbb{R}$ :\n\n```choix\n- strictement croissante\n- strictement décroissante\n- constante\n- négative\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sa dérivée $t\\mapsto k\\,\\mathrm{e}^{kt}$ est strictement positive, car $k>0$ : la fonction est strictement croissante."
+				]
+			},
+			"hint": "Quel est le signe de sa dérivée $t\\mapsto k\\,\\mathrm{e}^{kt}$ ?"
+		},
+		{
+			"statement": "Soit $k>0$. La fonction $t\\mapsto\\mathrm{e}^{-kt}$ est, sur $\\mathbb{R}$ :\n\n```choix\n- strictement décroissante\n- strictement croissante\n- constante\n- négative\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sa dérivée $t\\mapsto -k\\,\\mathrm{e}^{-kt}$ est strictement négative, car $k>0$ : la fonction est strictement décroissante."
+				]
+			},
+			"hint": "Quel est le signe de sa dérivée $t\\mapsto -k\\,\\mathrm{e}^{-kt}$ ?"
+		},
+		{
+			"statement": "Pour $t>0$, laquelle de ces fonctions croît le plus vite ?\n\n```choix\n- $t\\mapsto\\mathrm{e}^{2t}$\n- $t\\mapsto\\mathrm{e}^{0{,}5t}$\n- elles croissent aussi vite l'une que l'autre\n- aucune des deux n'est croissante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux sont de la forme $t\\mapsto\\mathrm{e}^{kt}$ avec $k>0$, donc croissantes.",
+					"Plus $k$ est grand, plus la croissance est rapide : $t\\mapsto\\mathrm{e}^{2t}$ croît le plus vite."
+				]
+			},
+			"hint": "Compare les deux exposants pour $t=1$ et pour $t=2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

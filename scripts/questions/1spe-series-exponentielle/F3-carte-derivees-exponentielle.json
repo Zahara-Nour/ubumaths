@@ -1,0 +1,31 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Carte : dérivées de exp et de t ↦ e^(at)",
+	"description": "Carte : exp' = exp ; (e^(at))' = a e^(at).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dérivées de $\\exp$ et de $t\\mapsto\\mathrm{e}^{at}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\exp'=\\exp$ : pour tout réel $x$, $\\left(\\mathrm{e}^{x}\\right)'=\\mathrm{e}^{x}$.",
+					"Pour tout réel $a$ : $\\left(\\mathrm{e}^{at}\\right)'=a\\,\\mathrm{e}^{at}$."
+				]
+			},
+			"hint": "La première découle de la définition."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

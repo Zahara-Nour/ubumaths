@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Cours : dérivée de t ↦ e^(at)",
+	"description": "Choix : (e^(at))' = a e^(at), avec a = 3, −1, −k.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La dérivée de la fonction $t\\mapsto\\mathrm{e}^{3t}$ est :\n\n```choix\n- $t\\mapsto3\\mathrm{e}^{3t}$\n- $t\\mapsto\\mathrm{e}^{3t}$\n- $t\\mapsto3t\\,\\mathrm{e}^{3t-1}$\n- $t\\mapsto3\\mathrm{e}^{t}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $t\\mapsto\\mathrm{e}^{at}$ est $t\\mapsto a\\,\\mathrm{e}^{at}$.",
+					"Ici $a=3$ : $t\\mapsto3\\mathrm{e}^{3t}$."
+				]
+			},
+			"hint": "Applique $\\left(\\mathrm{e}^{at}\\right)'=a\\,\\mathrm{e}^{at}$ : que vaut $a$ ?"
+		},
+		{
+			"statement": "La dérivée de la fonction $t\\mapsto\\mathrm{e}^{-t}$ est :\n\n```choix\n- $t\\mapsto-\\mathrm{e}^{-t}$\n- $t\\mapsto\\mathrm{e}^{-t}$\n- $t\\mapsto-t\\,\\mathrm{e}^{-t-1}$\n- $t\\mapsto\\mathrm{e}^{t}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $t\\mapsto\\mathrm{e}^{at}$ est $t\\mapsto a\\,\\mathrm{e}^{at}$.",
+					"Ici $a=-1$ : $t\\mapsto-\\mathrm{e}^{-t}$."
+				]
+			},
+			"hint": "Écris $\\mathrm{e}^{-t}=\\mathrm{e}^{at}$ : que vaut $a$ ?"
+		},
+		{
+			"statement": "Soit $k$ un réel. La dérivée de la fonction $t\\mapsto\\mathrm{e}^{-kt}$ est :\n\n```choix\n- $t\\mapsto-k\\,\\mathrm{e}^{-kt}$\n- $t\\mapsto k\\,\\mathrm{e}^{-kt}$\n- $t\\mapsto\\mathrm{e}^{-kt}$\n- $t\\mapsto-kt\\,\\mathrm{e}^{-kt-1}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $t\\mapsto\\mathrm{e}^{at}$ est $t\\mapsto a\\,\\mathrm{e}^{at}$.",
+					"Ici $a=-k$ : $t\\mapsto-k\\,\\mathrm{e}^{-kt}$."
+				]
+			},
+			"hint": "Écris $\\mathrm{e}^{-kt}=\\mathrm{e}^{at}$ : que vaut $a$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

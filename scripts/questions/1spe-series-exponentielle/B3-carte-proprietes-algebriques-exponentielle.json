@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-290"
+	},
+	"title": "Carte : propriétés algébriques de l'exponentielle",
+	"description": "Carte : e^(a+b), e^(−a), e^(a−b), (e^a)^n.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Propriétés algébriques de l'exponentielle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tous réels $a$ et $b$ et tout entier $n$ :",
+					"$\\mathrm{e}^{a+b}=\\mathrm{e}^{a}\\times\\mathrm{e}^{b}$ ; $\\mathrm{e}^{a}\\times\\mathrm{e}^{-a}=1$, donc $\\mathrm{e}^{-a}=\\dfrac{1}{\\mathrm{e}^{a}}$ ;",
+					"$\\mathrm{e}^{a-b}=\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}$ ; $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+				]
+			},
+			"hint": "Somme, opposé, différence, puissance."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

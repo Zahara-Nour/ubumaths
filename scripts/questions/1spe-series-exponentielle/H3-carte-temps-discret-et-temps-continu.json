@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-293"
+	},
+	"title": "Carte : croissance exponentielle, discret et continu",
+	"description": "Carte : suite géométrique u0 q^n (temps discret) ↔ t ↦ C e^(kt) (temps continu).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Croissance exponentielle : temps discret ou temps continu ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Temps discret** (une mesure par année, par heure…) : la quantité est multipliée par le même nombre $q$ à chaque étape. On la modélise par une suite géométrique $u_n=u_0\\,q^{n}$.",
+					"**Temps continu** (à tout instant $t$) : on la modélise par $t\\mapsto C\\,\\mathrm{e}^{kt}$, croissante si $k>0$, décroissante si $k<0$.",
+					"Lien : $\\mathrm{e}^{kn}=\\left(\\mathrm{e}^{k}\\right)^{n}$, la suite $(\\mathrm{e}^{kn})$ est géométrique de raison $q=\\mathrm{e}^{k}$."
+				]
+			},
+			"hint": "Une suite pour les instants entiers, une fonction pour tous les instants."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

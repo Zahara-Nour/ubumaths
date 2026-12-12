@@ -1,0 +1,119 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Vrai ou faux : dériver une exponentielle",
+	"description": "Vrai ou faux : (e^(2x))' = e^(2x) ; (e^x)' = x e^(x−1) ; (e^(−x))' = −e^(−x).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La dérivée de $x\\mapsto\\mathrm{e}^{2x}$ est $x\\mapsto\\mathrm{e}^{2x}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : la dérivée de $x\\mapsto\\mathrm{e}^{2x}$ est $x\\mapsto2\\mathrm{e}^{2x}$. Seule $x\\mapsto\\mathrm{e}^{x}$ est égale à sa dérivée."
+				]
+			},
+			"hint": "Rappelle-toi la dérivée de $x\\mapsto\\mathrm{e}^{ax}$."
+		},
+		{
+			"statement": "La dérivée de $x\\mapsto\\mathrm{e}^{x}$ est $x\\mapsto x\\,\\mathrm{e}^{x-1}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : $\\mathrm{e}^{x}$ n'est pas une puissance $x^{n}$. La dérivée de $x\\mapsto\\mathrm{e}^{x}$ est $x\\mapsto\\mathrm{e}^{x}$."
+				]
+			},
+			"hint": "La formule $\\left(x^{n}\\right)'=nx^{n-1}$ vaut-elle quand $x$ est à l'exposant ?"
+		},
+		{
+			"statement": "La dérivée de $x\\mapsto\\mathrm{e}^{-x}$ est $x\\mapsto-\\mathrm{e}^{-x}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : $\\left(\\mathrm{e}^{ax}\\right)'=a\\,\\mathrm{e}^{ax}$ avec $a=-1$."
+				]
+			},
+			"hint": "Écris $\\mathrm{e}^{-x}=\\mathrm{e}^{ax}$ : que vaut $a$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle",
+		"point": "1SPE-289"
+	},
+	"title": "Carte : définition de exp et nombre e",
+	"description": "Carte : exp unique fonction dérivable avec f' = f et f(0) = 1 ; e = exp(1) ; notation e^x.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Définition de la fonction exponentielle ? Le nombre $\\mathrm{e}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction exponentielle est l'unique fonction $f$ dérivable sur $\\mathbb{R}$ telle que $f'=f$ et $f(0)=1$. On la note $\\exp$.",
+					"$\\mathrm{e}=\\exp(1)\\approx2{,}718$, et on note $\\exp(x)=\\mathrm{e}^{x}$ : $\\mathrm{e}^{0}=1$, $\\mathrm{e}^{1}=\\mathrm{e}$."
+				]
+			},
+			"hint": "Une condition sur la dérivée, une condition en $0$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

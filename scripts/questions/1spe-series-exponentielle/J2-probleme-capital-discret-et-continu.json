@@ -1,0 +1,280 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Problème : capital à intérêts composés et modèle continu",
+	"description": "Capital à t % (suite géométrique) et modèle continu C0 e^(kt) : capital au bout de n ans, taux annuel équivalent e^k − 1.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On place ${{c0}}$ € à intérêts composés, au taux de ${{tx}}~\\%$ par an. On note $u_n$ le capital, en euros, au bout de $n$ années.\n\n1. Quel est le capital au bout de ${{n}}$ ans, arrondi au centime ?\n\n$u_{ {{n}} }\\approx?$\n\nUn second placement est modélisé en temps continu : son capital au bout de $t$ années est $C(t)={{c0}}\\,\\mathrm{e}^{ {{kd}}t }$.\n\n2. Quel est ce capital au bout de ${{n}}$ ans, arrondi au centime ?\n\n$C({{n}})\\approx?$",
+			"variables": [
+				{
+					"name": "c0",
+					"expression": "1000|2000|5000"
+				},
+				{
+					"name": "tx",
+					"expression": "2..5"
+				},
+				{
+					"name": "kd",
+					"expression": "{{eval:tx/100;d}}"
+				},
+				{
+					"name": "n",
+					"expression": "5|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c0*(1+tx/100)^n;a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c0*(1+tx*n/100);a2}}",
+							"message": "Ce sont des intérêts simples : à intérêts composés, le capital est multiplié par ${{eval:1+tx/100;d}}$ chaque année, donc par ${{eval:1+tx/100;d}}^{ {{n}} }$.",
+							"label": "Intérêts simples"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c0*exp(tx*n/100);a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c0*(1+tx/100)^n;a2}}",
+							"message": "C'est le capital du premier placement : le second est $C(t)={{c0}}\\,\\mathrm{e}^{ {{kd}}t }$.",
+							"label": "Placement discret"
+						},
+						{
+							"answer": "{{eval:c0*exp(tx/100);a2}}",
+							"message": "Tu as calculé le capital au bout d'une année : remplace $t$ par ${{n}}$.",
+							"label": "Une seule année"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque année, le capital est multiplié par $1+\\dfrac{ {{tx}} }{100}={{eval:1+tx/100;d}}$ : $(u_n)$ est géométrique de raison ${{eval:1+tx/100;d}}$, et $u_n={{c0}}\\times{{eval:1+tx/100;d}}^{n}$.",
+					"$u_{ {{n}} }={{c0}}\\times{{eval:1+tx/100;d}}^{ {{n}} }\\approx\\mathbf{ {{eval:c0*(1+tx/100)^n;a2}} }$ €.",
+					"$C({{n}})={{c0}}\\,\\mathrm{e}^{ {{kd}}\\times{{n}} }\\approx\\mathbf{ {{eval:c0*exp(tx*n/100);a2}} }$ €."
+				]
+			},
+			"hint": "Augmenter de ${{tx}}~\\%$ par an, c'est multiplier par quel nombre chaque année ?"
+		},
+		{
+			"statement": "Un capital placé en temps continu vaut $C(t)={{c0}}\\,\\mathrm{e}^{ {{kd}}t }$ euros au bout de $t$ années.\n\n1. Quel est le capital au bout de ${{n}}$ ans, arrondi au centime ?\n\n$C({{n}})\\approx?$\n\n2. D'une année à la suivante, le capital est multiplié par $\\mathrm{e}^{ {{kd}} }$. Quel est le taux annuel d'évolution équivalent, en pourcentage, arrondi au centième ?\n\n$?~\\%$",
+			"variables": [
+				{
+					"name": "c0",
+					"expression": "1000|2000|5000"
+				},
+				{
+					"name": "tx",
+					"expression": "2..5"
+				},
+				{
+					"name": "kd",
+					"expression": "{{eval:tx/100;d}}"
+				},
+				{
+					"name": "n",
+					"expression": "5|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c0*exp(tx*n/100);a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c0*exp(tx/100);a2}}",
+							"message": "Tu as calculé le capital au bout d'une année : remplace $t$ par ${{n}}$.",
+							"label": "Une seule année"
+						},
+						{
+							"answer": "{{eval:c0*(1+tx/100)^n;a2}}",
+							"message": "C'est un placement à intérêts composés : ici, calcule ${{c0}}\\,\\mathrm{e}^{ {{kd}}\\times{{n}} }$.",
+							"label": "Placement discret"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(exp(tx/100)-1)*100;a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{tx}}",
+							"message": "C'est le coefficient $k$ écrit en pourcentage : en un an, le capital est multiplié par $\\mathrm{e}^{ {{kd}} }$.",
+							"label": "k en pourcentage"
+						},
+						{
+							"answer": "{{eval:exp(tx/100)*100;a2}}",
+							"message": "C'est le coefficient multiplicateur, en pourcentage : le taux d'évolution est $\\mathrm{e}^{ {{kd}} }-1$.",
+							"label": "Coefficient"
+						},
+						{
+							"answer": "{{eval:exp(tx/100)-1;a2}}",
+							"message": "Le taux est demandé en pourcentage : multiplie par $100$.",
+							"label": "Pas en pourcentage"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C({{n}})={{c0}}\\,\\mathrm{e}^{ {{kd}}\\times{{n}} }\\approx\\mathbf{ {{eval:c0*exp(tx*n/100);a2}} }$ €.",
+					"Le coefficient multiplicateur annuel est $\\mathrm{e}^{ {{kd}} }\\approx{{eval:exp(tx/100);a4}}$ : le taux d'évolution est $\\mathrm{e}^{ {{kd}} }-1\\approx{{eval:exp(tx/100)-1;a4}}$, soit $\\mathbf{ {{eval:(exp(tx/100)-1)*100;a2}} }~\\%$."
+				]
+			},
+			"hint": "Un coefficient multiplicateur $q$ correspond à un taux d'évolution $q-1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "c0 2000, 3 %, 10 ans",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "2000",
+				"tx": "3",
+				"n": "10"
+			},
+			"answers": ["2687.83", "2699.72"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intérêts simples",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "2000",
+				"tx": "3",
+				"n": "10"
+			},
+			"answers": ["2600", "2699.72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des intérêts simples : à intérêts composés, le capital est multiplié par $1.03$ chaque année, donc par $1.03^{10}$."
+			}
+		},
+		{
+			"description": "Placement discret",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "2000",
+				"tx": "3",
+				"n": "10"
+			},
+			"answers": ["2687.83", "2687.83"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le capital du premier placement : le second est $C(t)=2000\\,\\mathrm{e}^{ 0.03t }$."
+			}
+		},
+		{
+			"description": "Une seule année",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "2000",
+				"tx": "3",
+				"n": "10"
+			},
+			"answers": ["2687.83", "2060.91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le capital au bout d'une année : remplace $t$ par $10$."
+			}
+		},
+		{
+			"description": "c0 1000, 4 %, 8 ans",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "1000",
+				"tx": "4",
+				"n": "8"
+			},
+			"answers": ["1377.13", "4.08"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule année",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "1000",
+				"tx": "4",
+				"n": "8"
+			},
+			"answers": ["1040.81", "4.08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le capital au bout d'une année : remplace $t$ par $8$."
+			}
+		},
+		{
+			"description": "k en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "1000",
+				"tx": "4",
+				"n": "8"
+			},
+			"answers": ["1377.13", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient $k$ écrit en pourcentage : en un an, le capital est multiplié par $\\mathrm{e}^{ 0.04 }$."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "1000",
+				"tx": "4",
+				"n": "8"
+			},
+			"answers": ["1377.13", "104.08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient multiplicateur, en pourcentage : le taux d'évolution est $\\mathrm{e}^{ 0.04 }-1$."
+			}
+		},
+		{
+			"description": "Pas en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "1000",
+				"tx": "4",
+				"n": "8"
+			},
+			"answers": ["1377.13", "0.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le taux est demandé en pourcentage : multiplie par $100$."
+			}
+		}
+	]
+}

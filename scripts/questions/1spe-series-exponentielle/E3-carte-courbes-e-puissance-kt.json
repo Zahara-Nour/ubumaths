@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > courbe",
+		"point": "1SPE-406"
+	},
+	"title": "Carte : courbes de t ↦ e^(kt) et t ↦ e^(−kt)",
+	"description": "Carte : deux courbes tracées, croissante et décroissante, par (0 ; 1).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Allure des courbes de $t\\mapsto\\mathrm{e}^{kt}$ et de $t\\mapsto\\mathrm{e}^{-kt}$ ($k>0$) ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$t\\mapsto\\mathrm{e}^{kt}$ est strictement croissante, $t\\mapsto\\mathrm{e}^{-kt}$ strictement décroissante ; les deux courbes passent par $(0\\,;1)$ et restent au-dessus de l'axe des abscisses. Ici, $k=1$ : $C_f$ est la courbe de $t\\mapsto\\mathrm{e}^{t}$, $C_g$ celle de $t\\mapsto\\mathrm{e}^{-t}$.",
+					"```courbe\nx: -3 ; 3\ny: 0 ; 6\ngrille: 1 ; 1\nf(x) = exp(x)   bleu   nom=C_f\ng(x) = exp(-x)   rouge   nom=C_g\npoints: A(0 ; 1)\ntaille: moyenne\ndescription: Courbes de t ↦ e^t, croissante, et de t ↦ e^(−t), décroissante, qui se coupent au point (0 ; 1).\n```",
+					"Plus $k$ est grand, plus la courbe monte (ou descend) vite."
+				]
+			},
+			"hint": "Le signe de l'exposant décide du sens de variation."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

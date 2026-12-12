@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Vrai ou faux : propriétés algébriques de l'exponentielle",
+	"description": "Vrai ou faux : e^(a+b) = e^a + e^b ; e^(2x) = (e^x)² ; e^(−x) = −e^x ; e^(x²) = (e^x)².",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous réels $a$ et $b$, $\\mathrm{e}^{a+b}=\\mathrm{e}^{a}+\\mathrm{e}^{b}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : $\\mathrm{e}^{a+b}=\\mathrm{e}^{a}\\times\\mathrm{e}^{b}$. Par exemple, avec $a=b=0$ : $\\mathrm{e}^{0}=1$, alors que $\\mathrm{e}^{0}+\\mathrm{e}^{0}=2$."
+				]
+			},
+			"hint": "Essaie avec $a=b=0$."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\mathrm{e}^{2x}=\\left(\\mathrm{e}^{x}\\right)^{2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : $\\left(\\mathrm{e}^{x}\\right)^{2}=\\mathrm{e}^{x}\\times\\mathrm{e}^{x}=\\mathrm{e}^{x+x}=\\mathrm{e}^{2x}$."
+				]
+			},
+			"hint": "Écris $\\left(\\mathrm{e}^{x}\\right)^{2}$ comme un produit."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\mathrm{e}^{-x}=-\\mathrm{e}^{x}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : $\\mathrm{e}^{-x}=\\dfrac{1}{\\mathrm{e}^{x}}$, qui est strictement positif, alors que $-\\mathrm{e}^{x}$ est strictement négatif."
+				]
+			},
+			"hint": "Quel est le signe de chacun des deux membres ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\mathrm{e}^{x^{2}}=\\left(\\mathrm{e}^{x}\\right)^{2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : $\\left(\\mathrm{e}^{x}\\right)^{2}=\\mathrm{e}^{2x}$, et $2x\\neq x^{2}$ en général. Par exemple, pour $x=1$ : $\\mathrm{e}^{1}\\neq\\mathrm{e}^{2}$."
+				]
+			},
+			"hint": "Essaie avec $x=1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

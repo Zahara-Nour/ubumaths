@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Méthode : développer (e^x + a)²",
+	"description": "Choix : identité remarquable, puis (e^x)² = e^(2x) ; pièges e^(x²) et double produit oublié.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, $\\left(\\mathrm{e}^{x}+{{a}}\\right)^{2}=$\n\n```choix\n- $\\mathrm{e}^{2x}+{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$\n- $\\mathrm{e}^{x^{2}}+{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$\n- $\\mathrm{e}^{2x}+{{eval:a^2}}$\n- $2\\mathrm{e}^{x}+{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Identité remarquable : $\\left(\\mathrm{e}^{x}+{{a}}\\right)^{2}=\\left(\\mathrm{e}^{x}\\right)^{2}+2\\times{{a}}\\times\\mathrm{e}^{x}+{{a}}^{2}$.",
+					"Et $\\left(\\mathrm{e}^{x}\\right)^{2}=\\mathrm{e}^{x}\\times\\mathrm{e}^{x}=\\mathrm{e}^{2x}$ : le résultat est $\\mathrm{e}^{2x}+{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$."
+				]
+			},
+			"hint": "Utilise $(A+B)^{2}=A^{2}+2AB+B^{2}$ avec $A=\\mathrm{e}^{x}$, puis simplifie $\\left(\\mathrm{e}^{x}\\right)^{2}$."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\left(\\mathrm{e}^{x}-{{a}}\\right)^{2}=$\n\n```choix\n- $\\mathrm{e}^{2x}-{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$\n- $\\mathrm{e}^{x^{2}}-{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$\n- $\\mathrm{e}^{2x}-{{eval:a^2}}$\n- $\\mathrm{e}^{2x}+{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Identité remarquable : $\\left(\\mathrm{e}^{x}-{{a}}\\right)^{2}=\\left(\\mathrm{e}^{x}\\right)^{2}-2\\times{{a}}\\times\\mathrm{e}^{x}+{{a}}^{2}$.",
+					"Et $\\left(\\mathrm{e}^{x}\\right)^{2}=\\mathrm{e}^{2x}$ : le résultat est $\\mathrm{e}^{2x}-{{eval:2*a}}\\mathrm{e}^{x}+{{eval:a^2}}$."
+				]
+			},
+			"hint": "Utilise $(A-B)^{2}=A^{2}-2AB+B^{2}$ avec $A=\\mathrm{e}^{x}$, puis simplifie $\\left(\\mathrm{e}^{x}\\right)^{2}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

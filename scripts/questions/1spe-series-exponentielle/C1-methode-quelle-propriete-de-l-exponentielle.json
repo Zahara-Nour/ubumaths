@@ -1,0 +1,220 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Méthode : quelle propriété pour écrire sous la forme e^…",
+	"description": "Choix : produit → somme des exposants ; quotient → différence ; puissance → produit ; inverse → opposé.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut écrire $A=\\mathrm{e}^{2x}\\times\\mathrm{e}^{x+1}$ sous la forme $\\mathrm{e}^{\\ldots}$. Quelle propriété utilise-t-on ?\n\n```choix\n- $\\mathrm{e}^{a}\\times\\mathrm{e}^{b}=\\mathrm{e}^{a+b}$\n- $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$\n- $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$\n- $\\dfrac{1}{\\mathrm{e}^{a}}=\\mathrm{e}^{-a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$A$ est un produit : $A=\\mathrm{e}^{2x+x+1}=\\mathrm{e}^{3x+1}$."]
+			},
+			"hint": "Quelle est l'opération principale de $A$ : un produit, un quotient, une puissance, un inverse ?"
+		},
+		{
+			"statement": "On veut écrire $A=\\dfrac{\\mathrm{e}^{3x}}{\\mathrm{e}^{x-2}}$ sous la forme $\\mathrm{e}^{\\ldots}$. Quelle propriété utilise-t-on ?\n\n```choix\n- $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$\n- $\\mathrm{e}^{a}\\times\\mathrm{e}^{b}=\\mathrm{e}^{a+b}$\n- $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$\n- $\\dfrac{1}{\\mathrm{e}^{a}}=\\mathrm{e}^{-a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$A$ est un quotient : $A=\\mathrm{e}^{3x-(x-2)}=\\mathrm{e}^{2x+2}$."]
+			},
+			"hint": "Quelle est l'opération principale de $A$ : un produit, un quotient, une puissance, un inverse ?"
+		},
+		{
+			"statement": "On veut écrire $A=\\left(\\mathrm{e}^{x}\\right)^{5}$ sous la forme $\\mathrm{e}^{\\ldots}$. Quelle propriété utilise-t-on ?\n\n```choix\n- $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$\n- $\\mathrm{e}^{a}\\times\\mathrm{e}^{b}=\\mathrm{e}^{a+b}$\n- $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$\n- $\\dfrac{1}{\\mathrm{e}^{a}}=\\mathrm{e}^{-a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$A$ est une puissance : $A=\\mathrm{e}^{5x}$."]
+			},
+			"hint": "Quelle est l'opération principale de $A$ : un produit, un quotient, une puissance, un inverse ?"
+		},
+		{
+			"statement": "On veut écrire $A=\\dfrac{1}{\\mathrm{e}^{2x}}$ sous la forme $\\mathrm{e}^{\\ldots}$. Quelle propriété utilise-t-on ?\n\n```choix\n- $\\dfrac{1}{\\mathrm{e}^{a}}=\\mathrm{e}^{-a}$\n- $\\mathrm{e}^{a}\\times\\mathrm{e}^{b}=\\mathrm{e}^{a+b}$\n- $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$\n- $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$A$ est un inverse : $A=\\mathrm{e}^{-2x}$."]
+			},
+			"hint": "Quelle est l'opération principale de $A$ : un produit, un quotient, une puissance, un inverse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

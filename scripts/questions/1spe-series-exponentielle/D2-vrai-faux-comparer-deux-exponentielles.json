@@ -1,0 +1,119 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Vrai ou faux : comparer deux exponentielles",
+	"description": "Vrai ou faux : e^a < e^b ⟺ a < b ; e^a = e^b ⟺ a = b ; piège e^a < e^b ⟺ a > b.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous réels $a$ et $b$ : $\\mathrm{e}^{a}<\\mathrm{e}^{b}$ équivaut à $a<b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : la fonction exponentielle est strictement croissante sur $\\mathbb{R}$, elle conserve l'ordre."
+				]
+			},
+			"hint": "Pense au sens de variation de la fonction exponentielle."
+		},
+		{
+			"statement": "Pour tous réels $a$ et $b$ : $\\mathrm{e}^{a}=\\mathrm{e}^{b}$ équivaut à $a=b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : la fonction exponentielle est strictement croissante, donc deux réels distincts ont des images distinctes."
+				]
+			},
+			"hint": "Deux réels différents peuvent-ils avoir la même exponentielle ?"
+		},
+		{
+			"statement": "Pour tous réels $a$ et $b$ : $\\mathrm{e}^{a}<\\mathrm{e}^{b}$ équivaut à $a>b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : la fonction exponentielle est strictement croissante, donc $\\mathrm{e}^{a}<\\mathrm{e}^{b}$ équivaut à $a<b$. Par exemple $\\mathrm{e}^{1}<\\mathrm{e}^{2}$ et $1<2$."
+				]
+			},
+			"hint": "Essaie avec $a=1$ et $b=2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

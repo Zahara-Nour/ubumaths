@@ -1,0 +1,260 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Problème : concentration d'un médicament C0 e^(−kt)",
+	"description": "Concentration C(t) = C0 e^(−kt) : valeur au bout de t heures, seuil franchi entre deux heures (tableau de valeurs vertical), baisse horaire en pourcentage.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On injecte un médicament dans le sang d'un patient. Sa concentration, en mg/L, $t$ heures après l'injection, est $C(t)={{c0}}\\,\\mathrm{e}^{-{{kd}}t}$.\n\nVoici quelques valeurs de $C(t)$, arrondies au centième.\n\n| $t$ | $C(t)$ |\n|---|---|\n| ${{eval:j-2}}$ | ${{eval:c0*exp(-r*(j-2)/100);a2}}$ |\n| ${{eval:j-1}}$ | ${{eval:c0*exp(-r*(j-1)/100);a2}}$ |\n| ${{eval:j}}$ | ${{eval:c0*exp(-r*(j)/100);a2}}$ |\n| ${{eval:j+1}}$ | ${{eval:c0*exp(-r*(j+1)/100);a2}}$ |\n| ${{eval:j+2}}$ | ${{eval:c0*exp(-r*(j+2)/100);a2}}$ |\n\n1. Quelle est la concentration au bout de ${{t1}}$ heures, arrondie au centième ?\n\n$C({{t1}})\\approx?~\\unit{mg/L}$\n\n2. Le médicament n'agit plus quand la concentration passe sous ${{s}}$ mg/L. On note $T$ cet instant. Encadre $T$ entre deux nombres entiers consécutifs d'heures.\n\n$?<T<?$",
+			"variables": [
+				{
+					"name": "c0",
+					"expression": "20|40|60"
+				},
+				{
+					"name": "r",
+					"expression": "15|20|25|30"
+				},
+				{
+					"name": "kd",
+					"expression": "{{eval:r/100;d}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{eval:c0/4}}"
+				},
+				{
+					"name": "t1",
+					"expression": "2..4"
+				},
+				{
+					"name": "j",
+					"expression": "{{eval:floor(ln(4)*100/r)}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c0*exp(-r*t1/100);a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c0*exp(r*t1/100);a2}}",
+							"message": "L'exposant est négatif : la concentration diminue.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "{{eval:c0*exp(-r/100);a2}}",
+							"message": "Tu as calculé la concentration au bout d'une heure : remplace $t$ par ${{t1}}$.",
+							"label": "Une seule heure"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j+1}}",
+							"message": "À cette heure-là, la concentration est déjà sous le seuil : l'encadrement commence une heure plus tôt.",
+							"label": "Encadrement décalé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:j+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j+2}}",
+							"message": "La borne de droite est la première heure du tableau où la concentration est sous le seuil.",
+							"label": "Encadrement décalé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C({{t1}})={{c0}}\\,\\mathrm{e}^{-{{kd}}\\times{{t1}}}\\approx\\mathbf{ {{eval:c0*exp(-r*t1/100);a2}} }$ mg/L.",
+					"$C$ est strictement décroissante, et d'après le tableau $C({{j}})>{{s}}>C({{eval:j+1}})$ : $\\mathbf{ {{j}}<T<{{eval:j+1}} }$."
+				]
+			},
+			"hint": "Pour l'encadrement, cherche dans le tableau les deux heures entre lesquelles la concentration passe sous ${{s}}$ mg/L."
+		},
+		{
+			"statement": "On injecte un médicament dans le sang d'un patient. Sa concentration, en mg/L, $t$ heures après l'injection, est $C(t)={{c0}}\\,\\mathrm{e}^{-{{kd}}t}$.\n\n1. Quelle est la concentration juste après l'injection ?\n\n$C(0)=?~\\unit{mg/L}$\n\n2. En une heure, la concentration est multipliée par $\\mathrm{e}^{-{{kd}}}$. De quel pourcentage baisse-t-elle chaque heure ? Arrondis au dixième.\n\n$?~\\%$",
+			"variables": [
+				{
+					"name": "c0",
+					"expression": "20|40|60"
+				},
+				{
+					"name": "r",
+					"expression": "15|20|25|30"
+				},
+				{
+					"name": "kd",
+					"expression": "{{eval:r/100;d}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c0}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Pour $t = 0$, $\\mathrm{e}^{0}=1$ : la concentration initiale est celle de l'instant $0$.",
+							"label": "e^0 = 0"
+						},
+						{
+							"answer": "{{eval:c0*exp(-r/100);a2}}",
+							"message": "Pour $t = 0$, $\\mathrm{e}^{0}=1$ : la concentration initiale est celle de l'instant $0$.",
+							"label": "C(1)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(1-exp(-r/100))*100;a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"message": "$k$ n'est pas le taux d'évolution : en une heure, la concentration est multipliée par $\\mathrm{e}^{-{{kd}}}$.",
+							"label": "k en pourcentage"
+						},
+						{
+							"answer": "{{eval:exp(-r/100)*100;a1}}",
+							"message": "C'est le pourcentage qui reste au bout d'une heure : on demande la baisse.",
+							"label": "Pourcentage restant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C(0)={{c0}}\\,\\mathrm{e}^{0}=\\mathbf{ {{c0}} }$ mg/L.",
+					"$\\mathrm{e}^{-{{kd}}}\\approx{{eval:exp(-r/100);a4}}$ : chaque heure, il reste environ ${{eval:exp(-r/100)*100;a1}}~\\%$ de la concentration, elle baisse donc de $\\mathbf{ {{eval:(1-exp(-r/100))*100;a1}} }~\\%$."
+				]
+			},
+			"hint": "Un coefficient multiplicateur $q<1$ correspond à une baisse de $(1-q)\\times100~\\%$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "c0 40, r 20, t1 3 : 6 < T < 7",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "40",
+				"r": "20",
+				"t1": "3"
+			},
+			"answers": ["21.95", "6", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "40",
+				"r": "20",
+				"t1": "3"
+			},
+			"answers": ["72.88", "6", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : la concentration diminue."
+			}
+		},
+		{
+			"description": "Une seule heure",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "40",
+				"r": "20",
+				"t1": "3"
+			},
+			"answers": ["32.75", "6", "7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Encadrement décalé",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "40",
+				"r": "20",
+				"t1": "3"
+			},
+			"answers": ["21.95", "7", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cette heure-là, la concentration est déjà sous le seuil : l'encadrement commence une heure plus tôt."
+			}
+		},
+		{
+			"description": "c0 60, r 25",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "60",
+				"r": "25"
+			},
+			"answers": ["60", "22.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "e^0 = 0",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "60",
+				"r": "25"
+			},
+			"answers": ["0", "22.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 0$, $\\mathrm{e}^{0}=1$ : la concentration initiale est celle de l'instant $0$."
+			}
+		},
+		{
+			"description": "k en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "60",
+				"r": "25"
+			},
+			"answers": ["60", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Pourcentage restant",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "60",
+				"r": "25"
+			},
+			"answers": ["60", "77.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage qui reste au bout d'une heure : on demande la baisse."
+			}
+		}
+	]
+}

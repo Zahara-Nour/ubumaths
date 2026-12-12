@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Méthode : signe de f'(x) = (ax + b)e^(kx)",
+	"description": "Choix : e^(kx) > 0, donc f'(x) a le signe du facteur affine.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a calculé $f'(x)=({{a}}x-{{b}})\\,\\mathrm{e}^{ {{k}}x }$. Pour tout réel $x$, le signe de $f'(x)$ est celui de :\n\n```choix\n- ${{a}}x-{{b}}$\n- $\\mathrm{e}^{ {{k}}x }$\n- ${{k}}x$\n- $({{a}}x-{{b}})\\times\\mathrm{e}^{ {{k}}x }$, qu'on ne peut étudier qu'à la calculatrice\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $\\mathrm{e}^{ {{k}}x }>0$ : ce facteur ne change pas le signe.",
+					"$f'(x)$ a donc le signe de ${{a}}x-{{b}}$, qui s'annule en $x=\\dfrac{ {{b}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Un des deux facteurs est toujours strictement positif : lequel ?"
+		},
+		{
+			"statement": "On a calculé $f'(x)=(5-2x)\\,\\mathrm{e}^{-3x}$. Pour tout réel $x$, le signe de $f'(x)$ est celui de :\n\n```choix\n- $5-2x$\n- $\\mathrm{e}^{-3x}$\n- $-3x$\n- $-(5-2x)$, à cause du signe moins de l'exposant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $\\mathrm{e}^{-3x}>0$, même si l'exposant est négatif : ce facteur ne change pas le signe.",
+					"$f'(x)$ a donc le signe de $5-2x$."
+				]
+			},
+			"hint": "Une exponentielle peut-elle être négative ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
