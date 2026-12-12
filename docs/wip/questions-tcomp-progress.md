@@ -6,13 +6,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3909 (migration du lot 9 jouée en prod)._
+_Mis à jour le 2026-12-12, lot 9 publié : niveau couvert (179 / 179)._
 
-- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17) : 4 brouillons en prod, rangés et
-  tagués (#3908, #3909, `db:migrate` joué).
-- **Prochaine action** : relecture de David dans `/dev/modeles` (adresses en fin de § 17), compter les verdicts en
-  base, puis `publier-lot.ts` en simulation et `--publier` par David ; puis recompte de clôture (179 / 179).
-- **En attente de David** : la relecture des 4 brouillons du lot 9.
+- **État** : **les 179 points T_COMP ont un modèle publié** (lots 0a-9 ; 230 modèles publiés au niveau, 0 brouillon).
+  Lot 9 « statistique » relu par David et publié le 2026-12-12 (§ 18).
+- **Prochaine action** : clôture du chantier si David la confirme : versement du durable dans `docs/systeme/`,
+  journal archivé.
+- **En attente de David** : son accord pour clore (versement + archivage).
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
@@ -836,3 +836,13 @@ les 4 brouillons sur leur nœud, un point chacun. Relecture :
 `/dev/modeles?noeud=T_COMP~93d0747b-f8df-4478-b98f-d8c51a1b4cfa&statut=draft` (n-uplets),
 `/dev/modeles?noeud=T_COMP~22819fae-c673-4631-86be-20272ae1e654&statut=draft` (déciles et rapport interdécile),
 `/dev/modeles?noeud=T_COMP~61aaeaa9-33cf-4147-bc08-ce66e50c5ec4&statut=draft` (droite de régression).
+
+Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 4/4, puis `--publier`
+lancé par David ; relu en base : 4 modèles `published`.
+
+## 18. Clôture du niveau : recompte (2026-12-12)
+
+Recompte prod (lecture seule) après le lot 9 : **179 / 179** points T_COMP actifs ont au moins un modèle publié au
+niveau ; 230 modèles publiés `T_COMP`, **0 brouillon**. Deux modèles publiés au niveau n'ont aucun point T_COMP, par
+décision : a6b6db45 (garde TSPE-441, Q8 du lot 0b) et 50feeefd (laissé tel quel, F1 ; trois modèles neufs 228, 342,
+343 au lot 3).
