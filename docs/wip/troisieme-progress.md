@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage validé._
+_Mis à jour le 2026-12-12, 14 modèles en prod._
 
-- **État** : découpage validé (ordre et structure) ; script de création prêt (titres recommandés) · **Prochaine
-  action** : David passe le script, puis relecture en lecture seule et ids notés ici · **En attente de David** :
-  confirmer que « je valide » vaut aussi pour les titres recommandés, puis passer le script · **Pièges en cours** :
-  `created_by` pris sur les modèles de Seconde (aucun modèle `3` avant) · **Worktree / branche** : aucun.
+- **État** : 14 modèles `3` créés en prod et relus · **Prochaine action** : migration de répartition (skill
+  `chapitres-niveau` § 4) · **En attente de David** : validation 2 (répartition proposée) + question d'accès ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -43,7 +42,7 @@ proportionnalité au théorème de Thalès.
 
 ## Découpage validé (2026-12-12)
 
-Ordre et structure validés par David (« je valide »). Titres : les recommandations ci-dessous, à confirmer.
+Ordre et structure validés par David (« je valide »). Titres : les recommandations, passées en prod par David.
 
 | #   | Chapitre (titre recommandé)                                | Contenu du BO                                           | Sem. |
 | --- | ---------------------------------------------------------- | ------------------------------------------------------- | ---- |
@@ -79,3 +78,57 @@ probabilité) ; x² = a (ch. 12) après le produit nul et les fonctions ; géom�
   Racine carrée + fonction carré (ch. 12 ; résolution graphique de x² = a).
 - La pensée informatique : pas de chapitre, points répartis (§ 4). Automatismes isolés : 3-010 → ch. 1,
   3-011 → ch. 4.
+
+## Création en prod (2026-12-12)
+
+Script passé par David (une transaction) ; relu en lecture seule : 14 modèles `draft`, `grades = {3}`, ordre
+porté par `created_at` (2026-12-12 21:00:01 → 21:00:14 UTC), six sections chacun.
+
+| #   | id                                     | Titre                                                      |
+| --- | -------------------------------------- | ---------------------------------------------------------- |
+| 1   | `87b2f192-2acb-4780-93b8-39d086e98fbe` | Simplifier pour mieux calculer : les fractions             |
+| 2   | `b2604d73-b9ca-4269-9411-52d42af5529d` | Écrire l'infiniment grand et petit : les puissances        |
+| 3   | `983853af-9be7-4f33-9a36-ed038654229c` | Calculer une longueur inaccessible : le théorème de Thalès |
+| 4   | `c2d943de-210c-49bc-9565-bb0b4ef21d4c` | Choisir la bonne écriture : développer et factoriser       |
+| 5   | `c6382096-af98-4b72-8ddb-8f1befe9dd31` | Décrire une dépendance : la notion de fonction             |
+| 6   | `927de39e-4f5e-49e4-b068-3fa9a315002d` | Résumer une série : médiane et quartiles                   |
+| 7   | `71427326-b72f-4693-9f11-c5a1740d8049` | Modéliser la proportionnalité : les fonctions linéaires    |
+| 8   | `d5d46267-e9a6-4f60-97fe-01a31003d692` | Trouver toutes les solutions : équations et inéquations    |
+| 9   | `8a50c265-45bf-4a78-830b-c321b00a7e70` | Décrire un glissement : translations et vecteurs           |
+| 10  | `112d8ebb-68c8-4ca2-b96a-d6f2903632fd` | Lire une droite : les fonctions affines                    |
+| 11  | `79ca9a2d-f16c-4677-926a-4f0f1ef474fd` | Relier angles et longueurs : la trigonométrie              |
+| 12  | `4cdc72a5-0938-48ea-93f0-d570232dfb8b` | Résoudre x² = a : racine carrée et fonction carré          |
+| 13  | `6ea00eac-5232-417d-8c4e-86231fa6843c` | Simuler pour prévoir : les probabilités                    |
+| 14  | `6bb6a024-982b-4a1d-9e96-0790bbdb29e3` | Couper un solide : la sphère et les sections               |
+
+Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
+n'est pas liée.
+
+## Répartition des points (proposée, validation 2 en attente)
+
+Rubriques entières → chapitre : Nombres rationnels → 1 · Multiples et diviseurs (aut.) → 1 · Puissances → 2 ·
+Calcul littéral (aut.) → 4 · Statistiques → 6 · Proportionnalité et ses automatismes → 7 · Translations et
+vecteurs → 9 · Probabilités → 13 · Représentation de l'espace → 14.
+
+Rubriques coupées (point par point) :
+
+- Triangles : 3-022, 3-059, 3-060, 3-055 → 3 ; 3-023, 3-061 → 11.
+- Calcul littéral : 3-012, 3-013, 3-054, 3-016, 3-058 → 4 ; 3-014, 3-057, 3-015, 3-017 → 8.
+- Fonctions : 3-039, 3-040 → 5 ; 3-041, 3-064, 3-042, 3-065, 3-043 → 7 ; 3-044, 3-066, 3-045, 3-067 → 10 ;
+  3-046 → 12.
+- Racine carrée → 12.
+
+Pensée informatique (transversale) :
+
+| Point | Contenu                              | Ch. | Raison                                                |
+| ----- | ------------------------------------ | --- | ----------------------------------------------------- |
+| 3-047 | Approfondir la notion de variable    | 4   | variable informatique ↔ lettre d'une expression       |
+| 3-050 | Structurer des programmes            | 5   | bloc / sous-programme ↔ fonction (entrée → sortie)    |
+| 3-048 | Conditions composées                 | 8   | tester « x ⩾ 2 et x < 5 », encadrements               |
+| 3-049 | Boucle conditionnelle                | 12  | approcher √a « tant que x² < a » (prolongement du BO) |
+| 3-051 | Écrire un programme pour un problème | 13  | simuler une expérience aléatoire                      |
+
+Laissés dans leur rubrique malgré un lien : 3-037 (proportionnalité ↔ Thalès, ch. 7) ; 3-042, 3-065 (résolution
+graphique linéaire, ch. 7) ; 3-057 (ax ⩾ b graphique, ch. 8) ; 3-053 (x² = a graphique, ch. 12).
+
+Contrôle : 3 + 5 + 4 + 7 + 2 + 6 + 10 + 5 + 4 + 4 + 2 + 5 + 4 + 4 = 65 + 5 informatique = 70 points.
