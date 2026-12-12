@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Récurrence : écrire la somme au rang k + 1",
+	"description": "Hérédité d'une formule de somme : le terme ajouté au rang k + 1 (impairs, entiers)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $1+3+\\cdots+(2n-1)=n^2$. Pour l\\'hérédité, on suppose que $1+3+\\cdots+(2k-1)=k^2$ pour un entier $k\\geqslant 1$.\n\nComplète :\n\n$1+3+\\cdots+(2k-1)+\\big(2(k+1)-1\\big)=k^2+?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2k+1",
+					"expectedErrors": [
+						{
+							"answer": "2k-1",
+							"message": "C'est le dernier terme de la somme au rang $k$ : au rang $k + 1$, on ajoute le terme suivant.",
+							"label": "Dernier terme du rang k"
+						},
+						{
+							"answer": "(k+1)^2",
+							"message": "Tu as écrit ce que l'on veut obtenir : ici, on cherche seulement le terme ajouté.",
+							"label": "Le résultat visé"
+						},
+						{
+							"answer": "2k+2",
+							"message": "Le terme ajouté est un nombre impair : remplace $n$ par $k + 1$ dans $2 n - 1$.",
+							"label": "Le −1 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace la somme des $k$ premiers termes par $k^2$ (hypothèse de récurrence) ; le terme ajouté est $2(k+1)-1=\\textcolor{{{color:primary.0}}}{2k+1}$.",
+					"$k^2+2k+1=(k+1)^2$ : la propriété est vraie au rang $k+1$."
+				]
+			},
+			"hint": "Écris le terme de rang $k+1$ de la somme : remplace $n$ par $k + 1$ dans $2 n - 1$."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}$. Pour l\\'hérédité, on suppose que $1+2+\\cdots+k=\\dfrac{k(k+1)}{2}$ pour un entier $k\\geqslant 1$.\n\nComplète :\n\n$1+2+\\cdots+k+(k+1)=\\dfrac{k(k+1)}{2}+?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "k+1",
+					"expectedErrors": [
+						{
+							"answer": "k",
+							"message": "C'est le dernier terme de la somme au rang $k$ : au rang $k + 1$, on ajoute le terme suivant.",
+							"label": "Dernier terme du rang k"
+						},
+						{
+							"answer": "\\frac{(k+1)(k+2)}{2}",
+							"message": "Tu as écrit ce que l'on veut obtenir : ici, on cherche seulement le terme ajouté.",
+							"label": "Le résultat visé"
+						},
+						{
+							"answer": "k+2",
+							"message": "Le terme ajouté est celui de rang $k + 1$ : c'est $k + 1$ lui-même.",
+							"label": "Un rang de trop"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme jusqu\\'à $k$ vaut $\\dfrac{k(k+1)}{2}$ (hypothèse de récurrence) ; on ajoute le terme $\\textcolor{{{color:primary.0}}}{k+1}$.",
+					"$\\dfrac{k(k+1)}{2}+(k+1)=\\dfrac{(k+1)(k+2)}{2}$ : la propriété est vraie au rang $k+1$."
+				]
+			},
+			"hint": "Regarde ce qui sépare la somme au rang $k$ de la somme au rang $k+1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 2k + 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2k+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : 1 + 2k accepté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1+2k"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier terme du rang k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2k-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme de la somme au rang $k$ : au rang $k + 1$, on ajoute le terme suivant."
+			}
+		},
+		{
+			"description": "Erreur : résultat visé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(k+1)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit ce que l'on veut obtenir : ici, on cherche seulement le terme ajouté."
+			}
+		},
+		{
+			"description": "Erreur : −1 oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2k+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme ajouté est un nombre impair : remplace $n$ par $k + 1$ dans $2 n - 1$."
+			}
+		},
+		{
+			"description": "v1 : k + 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["k+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier terme du rang k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme de la somme au rang $k$ : au rang $k + 1$, on ajoute le terme suivant."
+			}
+		},
+		{
+			"description": "Erreur : résultat visé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{(k+1)(k+2)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit ce que l'on veut obtenir : ici, on cherche seulement le terme ajouté."
+			}
+		},
+		{
+			"description": "Erreur : un rang de trop",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["k+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme ajouté est celui de rang $k + 1$ : c'est $k + 1$ lui-même."
+			}
+		}
+	]
+}

@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Évolution d'une population : interpréter une limite",
+	"description": "Interpréter la limite d'une population : extinction, croissance sans limite, stabilisation",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une population de poissons compte ${{p}}$ individus en 2025 et diminue de ${{t}}~\\%$ chaque année. On note $u_n$ le nombre de poissons en $2025+n$ : $u_n={{p}}\\times{{eval:1-t/100;d}}^n$. Que devient la population à long terme ?\n\n```choix\n- elle tend vers $0$ : l'espèce disparaît\n- elle se stabilise autour de ${{p}}$\n- elle augmente sans limite\n- elle se stabilise autour de ${{eval:p*(1-t/100)}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..18"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:500*a}}"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0<{{eval:1-t/100;d}}<1$, donc ${{eval:1-t/100;d}}^n$ tend vers $0$, et $u_n$ aussi.",
+					"À long terme, la population s'éteint (en pratique, dès qu'elle passe sous $1$)."
+				]
+			},
+			"hint": "Écris la limite de la suite, puis traduis-la dans la situation : que devient la population au bout d'un très grand nombre d'années ?"
+		},
+		{
+			"statement": "Une population de bactéries compte ${{p}}$ individus et augmente de ${{t}}~\\%$ par heure. On note $u_n$ le nombre de bactéries au bout de $n$ heures : $u_n={{p}}\\times{{eval:1+t/100;d}}^n$. Que devient la population à long terme ?\n\n```choix\n- elle augmente sans limite : $\\displaystyle\\lim_{n\\to+\\infty}u_n=+\\infty$\n- elle se stabilise autour de ${{p}}$\n- elle tend vers $0$\n- elle se stabilise autour de ${{eval:p*(1+t/100)}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:100*a}}"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1+t/100;d}}>1$, donc ${{eval:1+t/100;d}}^n$ tend vers $+\\infty$ ; multiplié par ${{p}}>0$, $u_n$ aussi.",
+					"Le modèle ne vaut que tant que la place et la nourriture ne manquent pas."
+				]
+			},
+			"hint": "Écris la limite de la suite, puis traduis-la dans la situation : que devient la population au bout d'un très grand nombre d'années ?"
+		},
+		{
+			"statement": "Une réserve compte un troupeau. Chaque année, $20~\\%$ des animaux quittent la réserve et ${{b}}$ animaux y sont introduits. On montre que le nombre d\\'animaux au bout de $n$ années est $u_n={{c}}\\times0{,}8^n+{{eval:5*b}}$.\n\nVers quel nombre d'animaux le troupeau tend-il à long terme ?\n\n$?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "10|20|30|40|50|60"
+				},
+				{
+					"name": "c",
+					"expression": "-200|-100|-50|50|100|200|300|400"
+				}
+			],
+			"conditions": ["c+5*b > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Le terme ${{c}}\\times0{,}8^n$ tend vers $0$, mais le nombre ajouté, lui, reste.",
+							"label": "Tout tend vers 0"
+						},
+						{
+							"answer": "{{eval:c+5*b}}",
+							"message": "C'est la population de départ : à long terme, elle change.",
+							"label": "Population de départ"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Une puissance d'un nombre entre $0$ et $1$ tend vers $0$ : la population ne grandit pas sans limite.",
+							"label": "Croissance sans limite"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-1<0{,}8<1$, donc $0{,}8^n$ tend vers $0$ et ${{c}}\\times0{,}8^n$ aussi.",
+					"Donc $u_n$ tend vers $\\textcolor{{{color:primary.0}}}{ {{eval:5*b}} }$ : le troupeau se stabilise autour de ${{eval:5*b}}$ animaux."
+				]
+			},
+			"hint": "Cherche la limite de $0{,}8^n$, puis celle de $u_n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "disparaît",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5000",
+				"t": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : stable à p",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5000",
+				"t": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5000",
+				"t": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : stable à u₁",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"p": "5000",
+				"t": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "+∞",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "300",
+				"t": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : stable à p",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "300",
+				"t": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "300",
+				"t": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : stable à u₁",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "300",
+				"t": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v2 : 150",
+			"variationIndex": 2,
+			"variables": {
+				"b": "30",
+				"c": "100"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout tend vers 0",
+			"variationIndex": 2,
+			"variables": {
+				"b": "30",
+				"c": "100"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme $100\\times0{,}8^n$ tend vers $0$, mais le nombre ajouté, lui, reste."
+			}
+		},
+		{
+			"description": "Erreur : population de départ",
+			"variationIndex": 2,
+			"variables": {
+				"b": "30",
+				"c": "100"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la population de départ : à long terme, elle change."
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 2,
+			"variables": {
+				"b": "30",
+				"c": "100"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance d'un nombre entre $0$ et $1$ tend vers $0$ : la population ne grandit pas sans limite."
+			}
+		}
+	]
+}

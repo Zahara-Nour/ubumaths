@@ -1,0 +1,40 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Cours : énoncer la limite de qⁿ selon q",
+	"description": "Carte de cours : limite de qⁿ selon le réel q",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce le comportement de la suite $(q^n)$ selon les valeurs du réel $q$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $q$ un réel. Pour la suite $(q^n)$ :\n\n- si $q>1$, $\\lim\\limits_{n\\to+\\infty}q^n=+\\infty$ ;\n- si $q=1$, la suite est constante, égale à $1$ ;\n- si $-1<q<1$, $\\lim\\limits_{n\\to+\\infty}q^n=0$ ;\n- si $q\\leqslant -1$, la suite n\\'a pas de limite."
+				]
+			},
+			"hint": "Il y a quatre cas : au-delà de $1$, égal à $1$, entre $-1$ et $1$, et au-dessous."
+		},
+		{
+			"statement": "Pour quelles valeurs du réel $q$ la suite $(q^n)$ converge-t-elle, et vers quoi ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $q$ un réel. Pour la suite $(q^n)$ :\n\n- si $q>1$, $\\lim\\limits_{n\\to+\\infty}q^n=+\\infty$ ;\n- si $q=1$, la suite est constante, égale à $1$ ;\n- si $-1<q<1$, $\\lim\\limits_{n\\to+\\infty}q^n=0$ ;\n- si $q\\leqslant -1$, la suite n\\'a pas de limite."
+				]
+			},
+			"hint": "Essaie $q=2$, $q=0{,}5$, $q=-0{,}5$ et $q=-2$."
+		}
+	],
+	"testSpecs": []
+}

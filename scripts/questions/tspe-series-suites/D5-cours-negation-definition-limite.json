@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
+		"point": "TSPE-302"
+	},
+	"title": "Cours : nier la définition d'une limite de suite",
+	"description": "Question de cours : négation de « tend vers +∞ » et de « converge vers ℓ »",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ tend vers $+\\infty$ lorsque : pour tout réel $A$, il existe un rang $N$ tel que, pour tout $n\\geqslant N$, $u_n\\geqslant A$. Que signifie « $(u_n)$ ne tend pas vers $+\\infty$ » ?\n\n```choix\n- il existe un réel $A$ tel que, pour tout rang $N$, il y a un entier $n\\geqslant N$ avec $u_n<A$\n- pour tout réel $A$ et pour tout entier $n$, $u_n<A$\n- $(u_n)$ tend vers $-\\infty$\n- il existe un réel $A$ tel que, pour tout entier $n$, $u_n<A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On échange « pour tout » et « il existe », et on nie $u_n\\geqslant A$ en $u_n<A$ : il existe $A$ tel que, pour tout $N$, il existe $n\\geqslant N$ avec $u_n<A$.",
+					"« $u_n<A$ pour tout $n$ » (suite majorée) entraîne la négation, mais dit plus : $u_n=n$ pour $n$ pair, $0$ sinon, ne tend pas vers $+\\infty$ sans être majorée."
+				]
+			},
+			"hint": "Pour nier, on échange « tout » et « il existe », et on nie la fin de la phrase."
+		},
+		{
+			"statement": "La suite $(u_n)$ converge vers $\\ell$ lorsque : tout intervalle ouvert $I$ contenant $\\ell$ contient tous les termes $u_n$ à partir d\\'un certain rang. Que signifie « $(u_n)$ ne converge pas vers $\\ell$ » ?\n\n```choix\n- il existe un intervalle ouvert $I$ contenant $\\ell$ tel que, pour tout rang $N$, il y a un entier $n\\geqslant N$ avec $u_n$ hors de $I$\n- aucun terme $u_n$ n\\'appartient à un intervalle ouvert contenant $\\ell$\n- $(u_n)$ tend vers $+\\infty$\n- pour tout intervalle ouvert $I$ contenant $\\ell$, aucun terme $u_n$ n\\'est dans $I$ à partir d'un certain rang\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Tout intervalle » devient « il existe un intervalle », et « tous les termes à partir d\\'un certain rang » devient « quel que soit le rang, un terme plus loin sort de $I$ ».",
+					"Tendre vers $+\\infty$ est une façon, parmi d\\'autres, de ne pas converger vers $\\ell$."
+				]
+			},
+			"hint": "Pour nier, on échange « tout » et « il existe », et on nie la fin de la phrase."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "négation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun terme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −∞",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : majorée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "négation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pour tout I",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

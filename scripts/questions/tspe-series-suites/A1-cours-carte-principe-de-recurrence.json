@@ -1,0 +1,40 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Cours : énoncer le principe de récurrence",
+	"description": "Carte de cours : initialisation, hérédité, conclusion",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce le principe de récurrence.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $P(n)$ une propriété qui dépend d\\'un entier naturel $n$, et $n_0$ un entier naturel.\n\n- **Initialisation** : $P(n_0)$ est vraie ;\n- **Hérédité** : pour tout entier $k\\geqslant n_0$, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\n**Conclusion** : alors $P(n)$ est vraie pour tout entier $n\\geqslant n_0$."
+				]
+			},
+			"hint": "Il y a deux hypothèses à vérifier, puis une conclusion."
+		},
+		{
+			"statement": "Quelles sont les étapes d'une démonstration par récurrence ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $P(n)$ une propriété qui dépend d\\'un entier naturel $n$, et $n_0$ un entier naturel.\n\n- **Initialisation** : $P(n_0)$ est vraie ;\n- **Hérédité** : pour tout entier $k\\geqslant n_0$, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\n**Conclusion** : alors $P(n)$ est vraie pour tout entier $n\\geqslant n_0$."
+				]
+			},
+			"hint": "Pense à une rangée de dominos : le premier tombe, et chacun fait tomber le suivant."
+		}
+	],
+	"testSpecs": []
+}

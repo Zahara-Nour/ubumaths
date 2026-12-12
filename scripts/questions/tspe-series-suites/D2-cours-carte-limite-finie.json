@@ -1,0 +1,42 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > définition",
+		"point": "TSPE-380"
+	},
+	"title": "Cours : énoncer la définition d'une suite convergente",
+	"description": "Carte de cours : définition d'une suite convergente vers ℓ",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la définition de « la suite $(u_n)$ converge vers le réel $\\ell$ ».",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La suite $(u_n)$ **converge vers le réel $\\ell$** si tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$ à partir d\\'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$.",
+					"Cette limite est unique. Une suite qui ne converge pas est dite **divergente**."
+				]
+			},
+			"hint": "Pense à un intervalle ouvert autour de $\\ell$, aussi petit que l\\'on veut."
+		},
+		{
+			"statement": "Que signifie « la suite $(u_n)$ est divergente » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La suite $(u_n)$ **converge vers le réel $\\ell$** si tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$ à partir d\\'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$.",
+					"Cette limite est unique. Une suite qui ne converge pas est dite **divergente**."
+				]
+			},
+			"hint": "Commence par la définition d'une suite convergente."
+		}
+	],
+	"testSpecs": []
+}

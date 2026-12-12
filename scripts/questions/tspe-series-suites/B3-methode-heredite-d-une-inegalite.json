@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Méthode : hérédité d'une inégalité sur une suite récurrente",
+	"description": "Choisir la démarche sans calculer : dans l'hérédité, partir de P(k) et appliquer f croissante (ou les règles des inégalités)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et $u_{n+1}=f(u_n)$, avec $f(x)=\\sqrt{x+2}$, croissante sur $[0\\,;+\\infty[$. On démontre par récurrence que $0\\leqslant u_n\\leqslant 2$ pour tout $n$. Sans faire de calcul : comment mener l'hérédité ?\n\n```choix\n- partir de $0\\leqslant u_k\\leqslant 2$ et appliquer $f$, croissante : $f(0)\\leqslant u_{k+1}\\leqslant f(2)$, puis comparer $f(0)$ à $0$ et $f(2)$ à $2$\n- partir de l'inégalité au rang $k+1$ et en déduire celle au rang $k$\n- calculer $u_1$, $u_2$ et $u_3$ et constater que l\\'inégalité reste vraie\n- appliquer $f$ en changeant le sens des inégalités\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de l\\'hypothèse $0\\leqslant u_k\\leqslant 2$. Comme $f$ est croissante sur $[0\\,;+\\infty[$, elle conserve l\\'ordre : $f(0)\\leqslant f(u_k)\\leqslant f(2)$, soit $\\sqrt{2}\\leqslant u_{k+1}\\leqslant 2$, donc $0\\leqslant u_{k+1}\\leqslant 2$."
+				]
+			},
+			"hint": "Dans l'hérédité, on ne connaît que $P(k)$ : c'est de là qu'il faut partir, pour arriver à $P(k+1)$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=0{,}5u_n+1$. On démontre par récurrence que $u_n\\leqslant u_{n+1}$ pour tout $n$. Sans faire de calcul : comment mener l'hérédité ?\n\n```choix\n- partir de $u_k\\leqslant u_{k+1}$, multiplier par $0{,}5>0$ puis ajouter $1$ : on obtient $u_{k+1}\\leqslant u_{k+2}$\n- partir de l'inégalité au rang $k+1$ et en déduire celle au rang $k$\n- calculer $u_1$, $u_2$ et $u_3$ et constater que l\\'inégalité reste vraie\n- partir de $u_k\\leqslant u_{k+1}$ et multiplier par $0{,}5$ en changeant le sens de l'inégalité\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $u_k\\leqslant u_{k+1}$. Multiplier par $0{,}5$, qui est positif, conserve l\\'ordre ; ajouter $1$ aussi : $0{,}5u_k+1\\leqslant 0{,}5u_{k+1}+1$, soit $u_{k+1}\\leqslant u_{k+2}$."
+				]
+			},
+			"hint": "Dans l'hérédité, on ne connaît que $P(k)$ : c'est de là qu'il faut partir, pour arriver à $P(k+1)$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et $u_{n+1}=f(u_n)$, avec $f(x)=\\sqrt{2x+3}$, croissante sur $[0\\,;+\\infty[$. On démontre par récurrence que $1\\leqslant u_n\\leqslant 3$ pour tout $n$. Sans faire de calcul : comment mener l'hérédité ?\n\n```choix\n- partir de $1\\leqslant u_k\\leqslant 3$ et appliquer $f$, croissante : $f(1)\\leqslant u_{k+1}\\leqslant f(3)$, puis comparer $f(1)$ à $1$ et $f(3)$ à $3$\n- partir de l'inégalité au rang $k+1$ et en déduire celle au rang $k$\n- calculer $u_1$, $u_2$ et $u_3$ et constater que l\\'inégalité reste vraie\n- montrer que $f(x)\\leqslant 3$ pour tout réel $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $1\\leqslant u_k\\leqslant 3$ ; $f$ croissante conserve l\\'ordre : $f(1)\\leqslant u_{k+1}\\leqslant f(3)$, soit $\\sqrt{5}\\leqslant u_{k+1}\\leqslant 3$. Comme $\\sqrt{5}\\geqslant 1$, on a $1\\leqslant u_{k+1}\\leqslant 3$.",
+					"$f(x)\\leqslant 3$ est faux pour $x>3$ : seul l\\'intervalle $[1\\,;3]$ compte."
+				]
+			},
+			"hint": "Dans l'hérédité, on ne connaît que $P(k)$ : c'est de là qu'il faut partir, pour arriver à $P(k+1)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "appliquer f croissante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : remonter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constater",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : changer le sens",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier par 0,5 puis ajouter 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : remonter",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constater",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : changer le sens",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "appliquer f croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : remonter",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constater",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : majorer f partout",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
