@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": ["4", "5"],
 	"niveauxPreparation": ["4", "5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "2f353a8d-5c8c-457f-9e51-7a8c37934a8f",
 			"title": "3e · Nombres premiers et décomposition · Cours",
 			"series_type": "course",
 			"notion": "Nombres premiers",
@@ -43,6 +45,7 @@
 			]
 		},
 		{
+			"id": "05bfbce4-d5c1-4f81-b6af-dd544b083e5f",
 			"title": "3e · Nombres premiers et décomposition · Méthodes",
 			"series_type": "methods",
 			"notion": "Nombres premiers",
@@ -72,6 +75,7 @@
 			]
 		},
 		{
+			"id": "38698fa9-f1af-4cea-aa80-3f0f5e5fddd6",
 			"title": "3e · Nombres premiers et décomposition · Applications",
 			"series_type": "applications",
 			"notion": "Nombres premiers",
@@ -113,6 +117,7 @@
 			]
 		},
 		{
+			"id": "b5ab9328-be7c-4788-9afc-4adc7a4b1377",
 			"title": "3e · Partages et rencontres · Problèmes",
 			"series_type": "problems",
 			"notion": "multiples et diviseurs",
@@ -136,6 +141,7 @@
 			]
 		},
 		{
+			"id": "849422e3-6f42-4193-86dd-44bbf8bfe336",
 			"title": "3e · Nombres premiers · Bilan",
 			"series_type": "review",
 			"notion": "Arithmétique",
@@ -219,6 +225,7 @@
 			]
 		},
 		{
+			"id": "89bf1a5a-3f84-4790-85f6-c8be78e0f5d8",
 			"title": "3e · Fraction irréductible · Cours",
 			"series_type": "course",
 			"notion": "simplification",
@@ -248,6 +255,7 @@
 			]
 		},
 		{
+			"id": "cdb29e0c-78b9-4c79-9d84-4f7e3b4cf6e1",
 			"title": "3e · Fraction irréductible · Méthodes",
 			"series_type": "methods",
 			"notion": "simplification",
@@ -277,6 +285,7 @@
 			]
 		},
 		{
+			"id": "3dee3717-c714-448b-b6c9-bab96683ef38",
 			"title": "3e · Fraction irréductible · Applications",
 			"series_type": "applications",
 			"notion": "simplification",
@@ -312,6 +321,7 @@
 			]
 		},
 		{
+			"id": "8ba85b5f-949e-4523-adc1-ec116b7728b1",
 			"title": "3e · Calculer avec des fractions · Applications",
 			"series_type": "applications",
 			"notion": "Fractions : calculs",
@@ -383,6 +393,7 @@
 			]
 		},
 		{
+			"id": "c6833543-6cda-4308-8146-40a28e074362",
 			"title": "3e · Problèmes avec des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "Fractions : calculs",
@@ -412,6 +423,7 @@
 			]
 		},
 		{
+			"id": "8503ee90-aa8d-4b17-903e-de5107e7e9be",
 			"title": "3e · Problèmes avec des fractions · Problèmes",
 			"series_type": "problems",
 			"notion": "Fractions : calculs",
@@ -447,6 +459,7 @@
 			]
 		},
 		{
+			"id": "17eb4f11-3060-40fe-ba2c-bf3ec115509b",
 			"title": "3e · Fractions · Bilan",
 			"series_type": "review",
 			"notion": "Nombres et calculs",
@@ -572,6 +585,7 @@
 			]
 		},
 		{
+			"id": "c90db1d7-c9d1-42d0-aae3-1638129f942a",
 			"title": "3e · Préparation · Multiples et diviseurs",
 			"section": "Préparation",
 			"items": [
@@ -596,6 +610,7 @@
 			]
 		},
 		{
+			"id": "23964ef6-1005-4fd9-95bd-07977181166b",
 			"title": "3e · Préparation · Fractions égales",
 			"section": "Préparation",
 			"items": [
