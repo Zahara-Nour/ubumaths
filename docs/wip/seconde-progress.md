@@ -2,11 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, 14 modèles en prod._
+_Mis à jour le 2026-12-12, PR #3913 ouverte._
 
-- **État** : 14 modèles `2` créés en prod et relus · **Prochaine action** : migration de répartition (skill
-  `chapitres-niveau` § 4) · **En attente de David** : validation 2 (répartition proposée) + question d'accès ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 14 modèles `2` en prod ; répartition des 300 points validée ; migration
+  `20261212201826_chapter_template_points_seconde.sql` en PR #3913 (`pnpm pr:merger 3913` lancé) · **Prochaine
+  action** : si #3913 n'est pas mergée, `pnpm pr:merger 3913` ; après le merge, `migration list --linked`, puis
+  `db:migrate` par David ; vérifier en prod 300 points reliés, 0 sans modèle ; puis `/series-chapitre 2` · **En
+  attente de David** : `db:migrate` après le merge · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-seconde`, `feat/seconde-chapitres` (retirés par `pr:merger`).
 
 ---
 
@@ -105,7 +108,7 @@ l'ordre, six sections chacun, titres exacts.
 | 13  | `2bd7ed41-9e2d-4a0f-af85-c648ecf52208` |
 | 14  | `bdd185ce-4efd-42dd-8d02-ee05c68b4548` |
 
-## Répartition des points proposée (validation 2, en attente)
+## Répartition des points (validée le 2026-12-12)
 
 Rubrique entière → chapitre : Nombres réels → 1 · Arithmétique → 3 · Vecteurs → 6 · Variations → 8 (sauf
 exceptions) · Droites → 11 · Croisement → 13 · Probabilités → 14.
@@ -135,3 +138,43 @@ Transversales :
   6 = 2-401 · ch. 9 = 2-402 · ch. 14 = 2-497 à 500.
 
 Points par chapitre : 33 · 19 · 21 · 23 · 21 · 33 · 17 · 20 · 16 · 34 · 21 · 10 · 9 · 23 = 300.
+
+Points laissés dans leur rubrique malgré un lien avec un autre chapitre : signe d'une fonction affine (2-328) → ch.
+12 et lien sens de variation / signe / droite (2-352) → ch. 8 ; déterminant et alignement → ch. 6 (resservent au
+ch. 11) ; construire un tableau croisé (2-394) → ch. 14.
+
+Question d'accès (David, 2026-12-12) : les liens se lisent par les policies de `chapter_template_points` (prof
+auteur, admin) ; personne ne gagne ni ne perd de lecture.
+
+Migration `20261212201826_chapter_template_points_seconde.sql` : simulée contre la prod en lecture seule (300
+points, 0 sans chapitre, 0 code ni rubrique inconnus, répartition ci-dessus) ; jouée en local (rien à relier,
+modèles absents) ; `security-auditor` sans finding bloquant. PR #3913. `db:migrate` : par David après le merge.
+
+## Chapitres de l'année
+
+`/series-chapitre 2` prend le premier non coché. Les modèles sont en `draft` et liés à aucune classe : leurs séries
+ne seront publiées nulle part tant qu'une classe n'est pas liée.
+
+| #   | Chapitre                     | Séries  | Chantier                          |
+| --- | ---------------------------- | ------- | --------------------------------- |
+| 1   | Nombres réels                | à faire | `series-seconde-reels`            |
+| 2   | Notion de fonction           | à faire | `series-seconde-fonctions`        |
+| 3   | Multiples et diviseurs       | à faire | `series-seconde-arithmetique`     |
+| 4   | Calcul algébrique            | à faire | `series-seconde-calcul`           |
+| 5   | Information chiffrée         | à faire | `series-seconde-information`      |
+| 6   | Vecteurs                     | à faire | `series-seconde-vecteurs`         |
+| 7   | Équations et inéquations     | à faire | `series-seconde-equations`        |
+| 8   | Variations et extrémums      | à faire | `series-seconde-variations`       |
+| 9   | Statistiques                 | à faire | `series-seconde-statistiques`     |
+| 10  | Fonctions de référence       | à faire | `series-seconde-reference`        |
+| 11  | Équations de droites         | à faire | `series-seconde-droites`          |
+| 12  | Tableaux de signes           | à faire | `series-seconde-signe`            |
+| 13  | Tableaux croisés             | à faire | `series-seconde-tableaux-croises` |
+| 14  | Probabilités conditionnelles | à faire | `series-seconde-probabilites`     |
+
+## Préparations à revoir
+
+Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
+
+| Chapitre | Prérequis mis en Préparation | À revoir quand |
+| -------- | ---------------------------- | -------------- |
