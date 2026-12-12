@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR 2 prête à ouvrir (branche `feat/mon-travail-fiche-citee`)._
+_Mis à jour le 2026-12-12, après #3886._
 
-- **État** : PR 2 « fiche citée » écrite, revue (`code-reviewer` + `security-auditor` : aucun bloquant, suites corrigées), tests verts, rendu vu à l'écran (éditeur prof, « Mon travail » élève, bouton « L'ouvrir à la classe »). Détail : § « PR 2 — fait ».
-- **Prochaine action** : ouvrir la PR, CI, `pnpm pr:merger` ; puis `db:migrate` de `20261212071817` (4 conditions réunies : accès validé le 2026-12-11, rouge sans migration vu, audit sans bloquant, additive avec rollback) après `migration list --linked` ; puis PR 3 (raccourci « Ajouter au cahier de texte », « Donner » aux élèves choisis seulement).
+- **État** : PR 2 « fiche citée » mergée (#3886) ; migration `20261212071817` jouée en prod le 2026-12-12 (vérifiée : RLS, 1 policy, trigger, fonction DEFINER exécutable par `authenticated` seul). Code en prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 2 — fait ».
+- **Prochaine action** : PR 3 — raccourci « Ajouter au cahier de texte » et « Donner » aux élèves choisis seulement (phase 0 à écrire et faire valider) ; puis les autres types de contenu un par un.
 - **En attente de David** : rien.
-- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; fiches citées lues dans le TEXTE de la ligne (lignes d'avant la PR 2 sans lien) ; repli = plus récente distribution déjà ouverte de la classe ; le repli ignore les groupes (une distribution réservée à un groupe peut être retenue : « pas ouverte » pour les autres) ; copie vide (déclinaison sans exercice) → ligne jamais faite, sans case ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
-- **Worktree / branche** : `../ubumaths-wt-mon-travail-fiche-citee`, `feat/mon-travail-fiche-citee`.
+- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; fiches citées lues dans le TEXTE de la ligne ; repli = plus récente distribution déjà ouverte de la classe, sans tenir compte des groupes ; copie vide → ligne jamais faite, sans case ; une table neuve se classe dans `scripts/db-seed-riche/regles.ts` ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
+- **Worktree / branche** : aucun (PR 3 : `ubumaths-wt-mon-travail-<sujet>` à créer).
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
 ## 1. Origine
