@@ -74,5 +74,21 @@ fois dans `series` et dans `preparation`.
 **Question 2 — forme de lancement** : flash-cards (forme par défaut des séries de chapitre), ou celle écrite
 dans le fichier pour chaque série ? Recommandation : flash-cards par défaut, `form` facultatif par ligne.
 
+### Réponse de David (2026-12-12)
+
+Question 1 : **(a)**, reformulée en mots simples et validée (« oui ») : « une série de 1re dans un chapitre de
+Tle reste là où on l'a rangée (donc en Préparation) et ne va pas dans « Je vérifie » : dans le bloc d'un
+chapitre ne vont que les séries du niveau de ce chapitre. » Question 2 : sans réponse, reposée.
+
+### Où la règle s'applique (relevé du 2026-12-12)
+
+Quatre lectures décident « bloc ou section » par `seriesType !== null` : `listChapterSeries`
+(élève, prof, tableau élèves × séries), `loadTemplatePreview` (aperçu du modèle), page
+`contenu/templates/[templateId]` (éditeur du plan du modèle), lien de consultation sans compte
+(`course-share-tokens.ts`, fonction SQL de `20261201152640_lien_cours_bloc_du_chapitre.sql`). Niveau du
+chapitre : `classes.grade` (nullable) ou `chapter_templates.grades`. Niveau absent → règle d'aujourd'hui.
+⚠️ La fonction SQL du lien sans compte ne rend pas le niveau de la série : y appliquer la règle demande une
+migration (question 3 posée à David).
+
 Question d'accès : personne ne lit rien de neuf — les séries de 1re sont déjà publiées, le rattachement les
 montre aux élèves des classes liées au modèle de Tle (aujourd'hui aucune).
