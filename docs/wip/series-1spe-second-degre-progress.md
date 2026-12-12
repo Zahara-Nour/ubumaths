@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, composition proposée._
+_Mis à jour le 2026-12-12, composition validée, phase 0 du lot proposée._
 
-- **État** : découpage validé ; composition proposée (validation 2), page à cocher publiée · **Prochaine action** :
-  phase 0 du lot des modèles à écrire, après la réponse de David · **En attente de David** : composition, Q1
-  (logique), 1re gén. / 1re techno, 2de en Préparation (section « Composition ») · **Pièges en cours** : aucun ·
+- **État** : découpage et composition validés ; phase 0 du lot (27 modèles) proposée · **Prochaine action** :
+  worktree `../ubumaths-wt-series-1spe-second-degre`, écrire le lot après validation 3 · **En attente de David** :
+  validation 3 (phase 0) ; tag 1SPE-244 sur `f8ccc8b6` dans la page du modèle · **Pièges en cours** : aucun ·
   **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -178,3 +178,96 @@ Recommandations (à valider) :
   Équations · Cours ; `ab663da7` en Équations · Applications — ou (b) une série « Vocabulaire et logique » à part ?
 - **Q5** : 1re gén. et 1re techno acceptés pour les 5 modèles de la recommandation 1 ?
 - **Q6** : la Préparation de 2de telle que proposée (4 séries de 6 questions) ?
+
+## Réponses de David sur la composition (2026-12-12)
+
+Recommandations demandées, puis « je valide » :
+
+1. **Logique répartie** : `536c01bb`, `fb3b536c` en Formes · Cours ; `e5205176` en Équations · Cours (×2) ; tous
+   trois dans les bilans. **`ab663da7` écarté** (contraposée sur la parité, hors second degré), remplacé par un
+   modèle neuf en Équations · Méthodes (contraposée de « si Δ < 0, pas de racine »).
+2. **`niveauxAcceptes: ["1_GEN", "1_TECHNO"]`** : `9adefa88`, `f81b8735`, `493adeb4`, `7efa9e79`, `82e40d16`.
+3. **Préparation validée**, `niveauxPreparation: ["2"]` ; dans « Fonction carré », `8bc8159f` remplacé par
+   `37f39db3` (antécédents).
+4. `f8ccc8b6` : tag 1SPE-244 à poser par David dans la page du modèle.
+
+Composition validée : 25 séries, **27 modèles à écrire**.
+
+## Lot des modèles : phase 0 (validation 3)
+
+**27 modèles neufs**, en brouillon, `grades: ['1_SPE']`, un point de 1re spé par modèle. Marqueur « question de
+cours » sur les Cours et les Méthodes ; **5 cartes** (`courseCard`, modèles à part, jamais en bilan). Chaque
+variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreurs prévues. Méthodes : choix simple ou
+étapes à ranger, jamais de calcul. Pas de variable `e`. Question d'accès : personne ne lit rien de neuf (brouillons,
+visibles des seuls admin et prof).
+
+**A. Formes d'un trinôme · Cours** (2)
+
+1. Les trois formes : reconnaître développée, canonique a(x − α)² + β (α = −b/(2a)), factorisée a(x − x₁)(x − x₂) ;
+   que vaut α — choix, 3 var. — 1SPE-246
+2. Carte : les trois formes et ce qu'on lit sur chacune (c = f(0), sommet, racines) — 1SPE-254
+
+**B. Formes d'un trinôme · Méthodes** (2)
+
+3. Quelle forme utiliser pour : les racines, le sommet, l'extremum, f(0), le signe ? — choix simple, 5 var. —
+   1SPE-254
+4. Forme canonique par complétion du carré, x² + 2ax = (x + a)² − a² : étapes à ranger — 1SPE-246
+
+**C. Racines et factorisation · Cours** (3)
+
+5. Racine : r racine ⟺ P(r) = 0 ; deux racines x₁, x₂ ⟺ P(x) = a(x − x₁)(x − x₂) — choix, 3 var. — 1SPE-244
+6. Somme et produit : x₁ + x₂ = −b/a, x₁x₂ = c/a — choix, 2 var. — 1SPE-245
+7. Carte : racines, forme factorisée, somme et produit — 1SPE-244
+
+**D. Racines et factorisation · Méthodes** (2)
+
+8. Factoriser : quelle stratégie ? racine apparente, b = 0 (identité ou x² = k), c = 0 (facteur x), racines
+   entières par somme et produit, sinon discriminant — choix simple, 5 var. — 1SPE-253
+9. Une racine connue, trouver l'autre par le produit : étapes à ranger — 1SPE-383
+
+**E. Parabole · Cours** (3)
+
+10. Sommet S(α ; β) de a(x − α)² + β, axe x = α — choix, 3 var. — 1SPE-247
+11. Orientation selon le signe de a ; le sommet est un minimum si a > 0, un maximum si a < 0 — vrai ou faux, 3 var.
+    — 1SPE-247
+12. Carte : parabole, sommet, axe, orientation — 1SPE-384
+
+**F. Équations du second degré · Cours** (3)
+
+13. Discriminant Δ = b² − 4ac ; selon son signe, nombre de solutions et formules — choix, 3 var. — 1SPE-386
+14. Vrai ou faux : Δ < 0 ⇒ aucune solution ; Δ = 0 ⇒ x₀ = −b/(2a) ; a et c de signes contraires ⇒ deux solutions —
+    3 var. — 1SPE-248
+15. Carte : discriminant, les trois cas, formules — 1SPE-248
+
+**G. Équations du second degré · Méthodes** (4)
+
+16. Résoudre sans Δ ou avec ? b = 0, c = 0, forme factorisée, identité remarquable, sinon Δ — choix simple, 5 var.
+    — 1SPE-386
+17. Résoudre P(x) = k ou P(x) = Q(x) : ramener à un membre nul d'abord — étapes à ranger — 1SPE-386
+18. Résoudre ax² + bx + c = 0 avec Δ — étapes à ranger — 1SPE-386
+19. Contraposée de « si Δ < 0, l'équation n'a pas de solution » ; « Δ ⩾ 0 » condition nécessaire, suffisante ? —
+    choix, 3 var. — 1SPE-205
+
+**H. Signe d'un trinôme · Cours** (2)
+
+20. Signe de ax² + bx + c : du signe de a sauf entre les racines ; Δ < 0 : du signe de a partout ; Δ = 0 — choix,
+    3 var. — 1SPE-249
+21. Carte : signe selon Δ, les trois tableaux de signes — 1SPE-249
+
+**I. Inéquations · Méthodes** (2)
+
+22. Résoudre une inéquation du second degré : étapes à ranger (un membre nul, racines, signe de a, lire
+    l'ensemble) — 1SPE-250
+23. Solutions entre les racines ou à l'extérieur ? selon le signe de a et le sens de l'inégalité — choix, 4 var. —
+    1SPE-250
+
+**J. Choisir une forme pour résoudre · Problèmes** (4, Saisie, en contexte)
+
+24. Enclos de périmètre fixé contre un mur : aire A(x), aire maximale par la forme canonique — 1SPE-254
+25. Bénéfice B(x) = R(x) − C(x) : pour quelles quantités est-il positif ? (inéquation) — 1SPE-250
+26. Projectile h(t) = −5t² + v₀t + h₀ : hauteur maximale (forme canonique), instant où il touche le sol (Δ) —
+    1SPE-254
+27. Géométrie : longueur x pour qu'une aire vaille une valeur donnée (équation du second degré) — 1SPE-386
+
+Rangement (migration) : chaque modèle sous le nœud de son point ; le n° 19 sous « par contraposée » (Logique), sa
+série restant rangée selon son groupe.
