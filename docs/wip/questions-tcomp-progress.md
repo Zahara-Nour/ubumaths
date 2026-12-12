@@ -6,15 +6,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3880._
+_Mis à jour le 2026-12-12, après la publication du lot 4 (#3880)._
 
-- **État** : lots 0a-0c, 1, 2, 3 publiés : **144 / 179 points**. Lot 4 « réciproque, allure, f(x) ⩽ k, balayage »
-  (5 modèles, § 12) : brouillons en prod, rangés et tagués (#3880, `db:migrate` joué, relu en prod).
-- **Prochaine action** : après la relecture de David, lire les verdicts en base (`question_template_reviews`),
-  `publier-lot.ts --dir scripts/questions/tcomp-4-fonctions` en simulation, David publie ; puis les ~30 points
-  restants (relevé § 11).
-- **En attente de David** : relecture dans
-  `/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (branche « Fonctions »).
+- **État** : lots 0a-0c, 1, 2, 3, 4 publiés : **149 / 179 points** (compté en prod le 2026-12-12).
+- **Prochaine action** : phase 0 du lot 5, pris parmi les ~30 points restants (relevé § 11, à recompter en prod).
+- **En attente de David** : rien.
 - **Pièges en cours** : messages d'erreurs prévues réécrits (`f(x)` → `f\left( x \right)`, `e^{a}` →
   `\exponentialE^a`) ; `answerKind: intervalles` case par case quand un modèle mêle nombres et intervalles ;
   `nom=` de courbe = `C_…` seulement ; variation `python-a-ecrire` = spec « compté juste d'office ».
@@ -453,3 +449,6 @@ Mergé (#3880), `db:migrate` joué le 2026-12-11 (seule migration en attente), r
 nœud (2 sur « fonction réciproque », 1 sur « Généralités sur les fonctions », 1 sur « variations », 1 sur
 « encadrement d'une solution »), un point chacun. Relecture :
 `/dev/modeles?noeud=T_COMP~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (branche « Fonctions »).
+
+Relecture validée par David le 2026-12-12 (« je valide la relecture », aucun verdict « À revoir » en base).
+`publier-lot.ts` simulé puis lancé par David : 5/5 publiés, relu en base. T_COMP : **149 / 179 points** couverts.
