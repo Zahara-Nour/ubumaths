@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Comparer de très petites masses",
+	"description": "Comparer des masses écrites avec des puissances de 10 : électron, proton, neutron ; le proton est environ 1836 fois plus lourd que l'électron",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Voici les masses de trois particules.\n\n- électron : $0{,}0091094 \\times 10^{-28}~\\unit{kg}$\n- proton : $1672{,}6 \\times 10^{-30}~\\unit{kg}$\n- neutron : $1{,}6749 \\times 10^{-27}~\\unit{kg}$\n\nQuelle est la particule la plus lourde ?\n\n```choix\n- le neutron\n- le proton\n- l'électron\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En notation scientifique : électron $9{,}1094 \\times 10^{-31}~\\unit{kg}$ ; proton $1{,}6726 \\times 10^{-27}~\\unit{kg}$ ; neutron $1{,}6749 \\times 10^{-27}~\\unit{kg}$.",
+					"L'électron a le plus petit exposant : c'est le plus léger. Proton et neutron ont le même exposant : $1{,}6749 > 1{,}6726$, donc $\\textcolor{{{color:primary.0}}}{\\text{le neutron}}$ est le plus lourd."
+				]
+			},
+			"hint": "Écris d'abord les trois masses en notation scientifique, puis compare les exposants."
+		},
+		{
+			"statement": "La masse d'un électron est $0{,}0091094 \\times 10^{-28}~\\unit{kg}$. La masse d'un proton est $1672{,}6 \\times 10^{-30}~\\unit{kg}$.\n\nCombien de fois le proton est-il plus lourd que l'électron ? Arrondis à l'unité.\n\n$?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1836",
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En notation scientifique : électron $9{,}1094 \\times 10^{-31}~\\unit{kg}$ ; proton $1{,}6726 \\times 10^{-27}~\\unit{kg}$.",
+					"$\\dfrac{1{,}6726 \\times 10^{-27}}{9{,}1094 \\times 10^{-31}} = \\dfrac{1{,}6726}{9{,}1094} \\times 10^{4} \\approx \\textcolor{{{color:primary.0}}}{1836}$."
+				]
+			},
+			"hint": "Combien de fois plus lourd : divise la plus grande masse par la plus petite."
+		},
+		{
+			"statement": "Une poussière A a une masse de ${{a}} \\times 10^{-{{f}}}~\\unit{kg}$. Une poussière B a une masse de ${{eval:a*k}} \\times 10^{-{{eval:f-j}}}~\\unit{kg}$.\n\nCombien de fois B est-elle plus lourde que A ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "f",
+					"expression": "8..12"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*10^j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/10^j;d}}",
+							"message": "Attention au signe des exposants : $10^{-{{eval:f-j}}} \\div 10^{-{{f}}} = 10^{{{j}}}$.",
+							"label": "Exposants soustraits dans le mauvais sens"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Tu as comparé les nombres devant les puissances de $10$, sans les exposants.",
+							"label": "Exposants oubliés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:a*k}} \\times 10^{-{{eval:f-j}}}}{ {{a}} \\times 10^{-{{f}}}} = \\dfrac{ {{eval:a*k}}}{ {{a}}} \\times 10^{-{{eval:f-j}}-(-{{f}})} = {{k}} \\times 10^{{{j}}}$.",
+					"B est $\\textcolor{{{color:primary.0}}}{{{eval:k*10^j}}}$ fois plus lourde que A."
+				]
+			},
+			"hint": "Divise la masse de B par celle de A : nombres devant d'un côté, puissances de $10$ de l'autre.",
+			"conditions": ["k*a>=10"]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Le neutron",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le proton",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Rapport 1836",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1836"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1835",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1835"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 × 10⁻¹⁰ et 12 × 10⁻⁸ : 400",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"j": "2",
+				"f": "10"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0,04",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"j": "2",
+				"f": "10"
+			},
+			"answers": ["0,04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe des exposants : $10^{-8} \\div 10^{-10} = 10^{2}$."
+			}
+		},
+		{
+			"description": "Erreur : 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"j": "2",
+				"f": "10"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé les nombres devant les puissances de $10$, sans les exposants."
+			}
+		}
+	]
+}

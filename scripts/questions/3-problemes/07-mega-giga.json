@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Méga, giga : clés USB et téléchargements",
+	"description": "Préfixes méga, giga, kilo en informatique : 16 Go de photos de 4 Mo → 4 000 photos ; fichiers en ko ; durée d'un téléchargement",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une clé USB a une capacité de ${{G}}~\\text{Go}$. Une photo occupe ${{P}}~\\text{Mo}$. On rappelle que $1~\\text{Go} = 1\\,000~\\text{Mo}$.\n\nCombien de photos peut-on mettre sur la clé ?\n\n$?$ photos",
+			"variables": [
+				{
+					"name": "G",
+					"expression": "8|16|32|64"
+				},
+				{
+					"name": "P",
+					"expression": "2|4|5|8"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:G*1000/P}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:G*100/P}}",
+							"message": "$1~\\text{Go} = 1\\,000~\\text{Mo}$, pas $100$.",
+							"label": "1 Go = 100 Mo"
+						},
+						{
+							"answer": "{{eval:G*1024/P;d}}",
+							"message": "L'énoncé fixe $1~\\text{Go} = 1\\,000~\\text{Mo}$.",
+							"label": "1 Go = 1 024 Mo"
+						},
+						{
+							"answer": "{{eval:G/P;d}}",
+							"message": "Convertis d'abord la capacité de la clé en Mo.",
+							"label": "Go non convertis"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{G}}~\\text{Go} = {{eval:G*1000}}~\\text{Mo}$.",
+					"${{eval:G*1000}} \\div {{P}} = \\textcolor{{{color:primary.0}}}{{{eval:G*1000/P}}}$ photos."
+				]
+			},
+			"hint": "Exprime la capacité de la clé et la taille d'une photo dans la même unité."
+		},
+		{
+			"statement": "Un disque dur a une capacité de ${{G}}~\\text{Go}$. Un fichier texte occupe ${{K}}~\\text{ko}$. On rappelle que $1~\\text{Go} = 10^{9}$ octets et $1~\\text{ko} = 10^{3}$ octets.\n\nCombien de fichiers texte peut-on mettre sur le disque ?\n\n$?$ fichiers",
+			"variables": [
+				{
+					"name": "G",
+					"expression": "2..8"
+				},
+				{
+					"name": "K",
+					"expression": "20|25|40|50"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:G*10^6/K}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:G*1000/K}}",
+							"message": "$1~\\text{Go} = 10^{6}~\\text{ko}$ : $10^{9} \\div 10^{3} = 10^{6}$.",
+							"label": "Go = 1 000 ko"
+						},
+						{
+							"answer": "{{eval:G*10^9/K}}",
+							"message": "Les ko n'ont pas été convertis en octets : $1~\\text{ko} = 10^{3}$ octets.",
+							"label": "ko non convertis"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\text{Go} = \\dfrac{10^{9}}{10^{3}}~\\text{ko} = 10^{6}~\\text{ko}$, donc ${{G}}~\\text{Go} = {{G}} \\times 10^{6}~\\text{ko}$.",
+					"$\\dfrac{ {{G}} \\times 10^{6}}{ {{K}}} = \\textcolor{{{color:primary.0}}}{{{eval:G*10^6/K}}}$ fichiers."
+				]
+			},
+			"hint": "Exprime les deux tailles en octets, ou cherche combien de ko il y a dans $1~\\text{Go}$."
+		},
+		{
+			"statement": "On télécharge un film de ${{F}}~\\text{Go}$ à la vitesse de ${{V}}~\\text{Mo}$ par seconde. On rappelle que $1~\\text{Go} = 1\\,000~\\text{Mo}$.\n\nCombien de secondes dure le téléchargement ?\n\n$?~\\unit{s}$",
+			"variables": [
+				{
+					"name": "F",
+					"expression": "1..9"
+				},
+				{
+					"name": "V",
+					"expression": "20|25|40|50"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:F*1000/V}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:F/V;d}}",
+							"message": "Convertis d'abord la taille du film en Mo.",
+							"label": "Go non convertis"
+						},
+						{
+							"answer": "{{eval:F*1000*V}}",
+							"message": "Durée = taille ÷ vitesse, pas taille × vitesse.",
+							"label": "Multiplié au lieu de divisé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{F}}~\\text{Go} = {{eval:F*1000}}~\\text{Mo}$.",
+					"${{eval:F*1000}} \\div {{V}} = \\textcolor{{{color:primary.0}}}{{{eval:F*1000/V}}}~\\unit{s}$."
+				]
+			},
+			"hint": "Durée = taille du fichier ÷ vitesse, les deux en Mo."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "16 Go, photos de 4 Mo : 4 000",
+			"variationIndex": 0,
+			"variables": {
+				"G": "16",
+				"P": "4"
+			},
+			"answers": ["4\\,000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 400",
+			"variationIndex": 0,
+			"variables": {
+				"G": "16",
+				"P": "4"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\text{Go} = 1\\,000~\\text{Mo}$, pas $100$."
+			}
+		},
+		{
+			"description": "Erreur : 4 096",
+			"variationIndex": 0,
+			"variables": {
+				"G": "16",
+				"P": "4"
+			},
+			"answers": ["4\\,096"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé fixe $1~\\text{Go} = 1\\,000~\\text{Mo}$."
+			}
+		},
+		{
+			"description": "Erreur : 4",
+			"variationIndex": 0,
+			"variables": {
+				"G": "16",
+				"P": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convertis d'abord la capacité de la clé en Mo."
+			}
+		},
+		{
+			"description": "2 Go, fichiers de 25 ko : 80 000",
+			"variationIndex": 1,
+			"variables": {
+				"G": "2",
+				"K": "25"
+			},
+			"answers": ["80\\,000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 80",
+			"variationIndex": 1,
+			"variables": {
+				"G": "2",
+				"K": "25"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\text{Go} = 10^{6}~\\text{ko}$ : $10^{9} \\div 10^{3} = 10^{6}$."
+			}
+		},
+		{
+			"description": "3 Go à 40 Mo/s : 75 s",
+			"variationIndex": 2,
+			"variables": {
+				"F": "3",
+				"V": "40"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 120 000",
+			"variationIndex": 2,
+			"variables": {
+				"F": "3",
+				"V": "40"
+			},
+			"answers": ["120\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Durée = taille ÷ vitesse, pas taille × vitesse."
+			}
+		}
+	]
+}

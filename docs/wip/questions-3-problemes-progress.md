@@ -6,11 +6,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 validée._
+_Mis à jour le 2026-12-12, lot écrit, PR des fichiers ouverte._
 
-- **État** : phase 0 validée (§ 5) · **Prochaine action** : écrire le lot (script + JSON), simulation, base locale ·
-  **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (à ouvrir après validation : `../ubumaths-wt-questions-3-problemes`).
+- **État** : 10 modèles écrits (`scripts/questions/3-problemes/`, script `docs/wip/questions/lot-3-problemes.py`),
+  simulation verte, joués en base locale (§ 6) · **Prochaine action** : merge de la PR des fichiers, puis
+  **David** crée les brouillons en prod (§ 6, commande), puis migration de rangement ·
+  **En attente de David** : `create-questions --publier` en prod après le merge · **Pièges en cours** : § 6 ·
+  **Worktree / branche** : `../ubumaths-wt-questions-3-problemes`, `feat/questions-3-problemes`.
 
 ## 1. Pourquoi ce lot
 
@@ -162,3 +164,21 @@ publiés.
 4. R1 en **texte seul**, sans figure (géométrie en refonte).
 5. 3-002 **laissé vide** (même contenu que 3-001 ; ADR 0020 : un point par programme sur un modèle) ;
    le noter comme doublon dans les bornes.
+
+## 6. Lot écrit (2026-12-12)
+
+- Script `docs/wip/questions/lot-3-problemes.py` → 10 fichiers `scripts/questions/3-problemes/`, 30 variations,
+  88 specs, chaque variation avec un coup de pouce ; erreurs prévues sur toutes les cases non arrondies.
+- `create-questions` (simulation) : 10/10 verts ; 15 tirages par modèle relus ; 529 formules passées à
+  `validateLatex` (MathLive) + accolades : 0 problème (`\unit` exclu, commande de l'appli).
+- Base locale : créés puis mis à jour depuis une copie (les `id` locaux ne vont pas dans les fichiers du lot) ;
+  aperçus admin capturés (`pnpm voir --compte admin --chrome`) de R1, N3 et F2 : rendu juste, 0 erreur de console.
+- Décision 3 vérifiée : motif `a:number & gte(1) & lt(10) * 10^n:integer`, message « Écris le résultat en notation
+  scientifique… » ; `3,4×10^23` juste, `34×10^22`, `0,34×10^24`, `340000` refusés (forme).
+- Pièges rencontrés : variable `e` réservée (Euler) et `i` (imaginaire) → `f`, `w` ; messages d'erreur prévue
+  réécrits par le juge (`10^3` → `10^{3}`, `[AB]` → `\left[ AB \right]`, `-(-10)` → `\left( -10 \right)`, décimal
+  écrit avec un point) : écrire le message sous sa forme réécrite, sans décimal ; une spec de forme déclare
+  `constraintViolations: ['form']` ; `1 × 10^23` est jugé perfectible (mantisse 1 écartée) ; deux erreurs prévues de
+  même valeur sur un tirage (2(r − d) = h) → triplets choisis pour l'éviter.
+- Prod, à lancer par **David** après le merge (depuis le dépôt principal à jour, chemin absolu) :
+  `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths/scripts/questions/3-problemes --publier`
