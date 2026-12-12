@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3893._
+_Mis à jour le 2026-12-12, après #3899._
 
-- **État** : PR 1 mergée (#3893) : une seule vérification de session par requête, journal des
-  requêtes lentes bridé à une ligne / 10 s. Pas encore en prod (`deploy:prod` = David).
-- **Prochaine action** : PR 2, nouveau worktree : Q2 (renouvellement du jeton en cours → attendre
-  jusqu'à 25 s en tout, seulement si le jeton a expiré avant la vérification) + formulaires (503
-  rendu en `ActionResult`, saisie gardée). Tests rouges d'abord ; revue `code-reviewer` +
-  `security-auditor`.
-- **En attente de David** : forfait Pro + Micro (25 $/mois), reporté par David le 2026-12-12
-  (« on verra plus tard ») ; machine Nano confirmée (voir « Graphiques de Supabase »).
-- **Pièges en cours** : les journaux de Supabase contiennent des adresses réelles d'élèves, à ne
-  jamais recopier ici. Commit de fusion : corps ≤ 100 caractères par ligne (commitlint).
-- **Worktree / branche** : aucun (celui de la PR 1 est retiré).
+- **État** : PR 1 (#3893) et PR 2 (#3899) mergées : une vérification de session par requête,
+  journal des requêtes lentes bridé, renouvellement du jeton attendu jusqu'à 25 s, formulaires en
+  échec lisible sur un 503. Rien en prod (`deploy:prod` = David).
+- **Prochaine action** : aucune en code. Reste la cause première (point 1) : à la prochaine
+  lenteur, lire les journaux Vercel PENDANT l'incident ; puis clore le chantier (versement).
+- **En attente de David** : `deploy:prod` des PR 1 et 2 ; forfait Pro + Micro (25 $/mois),
+  reporté le 2026-12-12 ; machine Nano confirmée.
+- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici.
+- **Worktree / branche** : aucun.
 
 ## Les trois limites à traiter
 
@@ -160,6 +158,34 @@ Ce que les journaux permettent : voir la section « Incident du 2026-12-11 » ci
 - Écart inscrit pendant la lecture des journaux : L187 (abonnement Realtime des notifications
   sur une colonne absente). Les `duplicate key … uq_srs_cards_deck_template` sont voulus
   (`programme-deck.ts` traite le 23505 comme « carte déjà là ») : pas un écart.
+
+## PR 2 — renouvellement du jeton attendu, formulaires en échec lisible
+
+Worktree `ubumaths-wt-base-lente-renouvellement`, branche `fix/base-lente-renouvellement`.
+
+- **Q2** (`supabase.ts`) : le client reçoit un `global.fetch` qui note le départ de
+  `/auth/v1/token?grant_type=refresh_token` (auth-js n'annonce rien avant d'avoir fini) ; à 15 s,
+  si ce renouvellement est parti et que son cookie n'est pas encore posé (`setAll`), on attend
+  jusqu'à 25 s en tout. Renouvellement fini mais `/user` lent : 503 à 15 s, le cookie part déjà.
+- **Formulaires** (`userProfileHandle.ts`) : POST avec `x-sveltekit-action: true`, ou `accept`
+  sans `text/html` (SvelteKit choisit alors le JSON) → `{ type: 'failure', status: 503, data }`,
+  `data` = `{ error, message }` en devalue écrit à la main. Sans JavaScript : page « Réessayer ».
+- Tests (`userProfileHandle.test.ts`) : 4 du renouvellement (2 rouges sans l'attente : réponse à
+  15 s ; 2 gardes vertes : sans renouvellement, renouvellement déjà fini) ; 3 des formulaires
+  (2 rouges sans le correctif : page HTML), décodés par le vrai `deserialize` de SvelteKit
+  (`init_transport({})` posé dans le test).
+- Vérifié : 229 fichiers de tests serveur verts ; `check:incremental` 0 erreur ; `types:cliquet`
+  tenu. **À l'écran** (Chrome, serveur 5177, réponse du formulaire remplacée par le corps exact
+  du 503) : « Nouveau template » affiche le toast « Le serveur est lent, réessaie dans un
+  instant », titre et description restent saisis.
+- Revues (2026-12-12) : `code-reviewer` (Sonnet) et `security-auditor` (Opus), aucun point
+  bloquant. Suites : renouvellement reconnu par chemin et paramètre exacts (une requête PostgREST
+  au filtre piégé ne rallonge plus l'attente, test ajouté) ; condition `accept` alignée sur
+  SvelteKit (`*/*` ou JSON, jamais `text/html`) ; test « fetch sans accept » complété. Laissé :
+  la détection suppose l'URL d'auth-js 2.119 (changement → retour silencieux à 15 s ; le
+  `logger.warn` « Token refresh still running » est le signal en prod).
+- Limite écrite dans `auth.md` : une page qui n'affiche ni `form.error` ni `form.message` (ni
+  `result.data` dans son `enhance`) reçoit l'échec sans le montrer ; la saisie reste.
 
 ## Graphiques de Supabase du 2026-12-11, 16 h 30 – 17 h 15 (heure de Paris, captures de David)
 
