@@ -1,0 +1,450 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TCOMP-278"
+	},
+	"title": "Calculer l'aire sous une courbe",
+	"description": "Aire sous la courbe d'une fonction positive par une primitive du programme : 3x² + 1, eˣ, 1/x, 2x + 1 (valeur exacte, u.a.), puis x² en cm²",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f : x\\mapsto 3x^2+1$ est continue et positive sur $\\left[0\\,;{{b}}\\right]$. Le domaine sous sa courbe est colorié ci-dessous.\n\n```courbe\nx: -1 ; {{eval:b+1}}\ny: -1 ; {{eval:3*b^2+2}}\ngrille: 1 ; {{b}}\nf(x) = 3*x^2+1 sur [0 ; {{b}}]   bleu   nom=C_f\naire: f ; 0 ; {{b}}\ntaille: moyenne\ndescription: Arc de parabole croissant au-dessus de l'axe des abscisses, domaine colorié entre la courbe, l'axe des abscisses et les droites x = 0 et x = b.\n```\n\nCalcule l'aire de ce domaine, en unités d'aire.\n\nAire $=?$ u.a.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b^3+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(b^3+b)}}",
+							"message": "Une aire est positive : tu as calculé $F\\left( a \\right) - F\\left( b \\right)$ au lieu de $F\\left( b \\right) - F\\left( a \\right)$.",
+							"label": "F(a) − F(b)"
+						},
+						{
+							"answer": "{{eval:3*b^2}}",
+							"message": "Tu as utilisé $f$ au lieu d'une primitive : l'aire vaut $F\\left( b \\right) - F\\left( a \\right)$, avec $F' = f$.",
+							"label": "f au lieu de F"
+						},
+						{
+							"answer": "{{eval:b^3}}",
+							"message": "Une primitive de $3 x^2 + 1$ est $x^3 + x$ : tu as oublié la primitive du terme $1$, qui est $x$.",
+							"label": "Primitive de 1 oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive sur $\\left[0\\,;{{b}}\\right]$, donc l'aire vaut $\\displaystyle\\int_0^{ {{b}} }(3x^2+1)\\,\\mathrm{d}x$. Une primitive de $f$ est $F : x\\mapsto x^3+x$.",
+					"Aire $=F({{b}})-F(0)={{eval:b^3+b}}-0=\\textcolor{{{color:primary.0}}}{{{eval:b^3+b}}}$ u.a."
+				]
+			},
+			"hint": "L'aire sous la courbe d'une fonction positive est une intégrale : cherche une primitive de $3x^2+1$."
+		},
+		{
+			"statement": "Le domaine sous la courbe de la fonction exponentielle, entre $x=0$ et $x={{b}}$, est colorié ci-dessous.\n\n```courbe\nx: -1 ; 3\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = exp(x) sur [-1 ; {{eval:b+1}}]   bleu   nom=C_f\naire: f ; 0 ; {{b}}\ntaille: moyenne\ndescription: Courbe de la fonction exponentielle, domaine colorié entre la courbe, l'axe des abscisses et les droites x = 0 et x = b.\n```\n\nCalcule la valeur exacte de l'aire de ce domaine, en unités d'aire.\n\nAire $=?$ u.a.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:b==1|e|e^{ {{b}} }}}-1",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b==1|e|e^{ {{b}} }}}",
+							"message": "Tu as oublié de retrancher $F\\left( 0 \\right)$, qui vaut $1$ et non $0$.",
+							"label": "F(0) oublié"
+						},
+						{
+							"answer": "1-{{if:b==1|e|e^{ {{b}} }}}",
+							"message": "Une aire est positive : tu as calculé $F\\left( 0 \\right) - F\\left( {{b}} \\right)$ au lieu de $F\\left( {{b}} \\right) - F\\left( 0 \\right)$.",
+							"label": "F(0) − F(b)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\exp$ est positive, donc l'aire vaut $\\displaystyle\\int_0^{ {{b}} } e^{x}\\,\\mathrm{d}x$ ; une primitive de $\\exp$ est $\\exp$.",
+					"Aire $={{if:b==1|e|e^{ {{b}} }}}-e^{0}=\\textcolor{{{color:primary.0}}}{{{if:b==1|e|e^{ {{b}} }}}-1}$ u.a."
+				]
+			},
+			"hint": "Une primitive de $\\exp$ est $\\exp$ ; n'oublie pas que $e^{0}=1$."
+		},
+		{
+			"statement": "Le domaine sous la courbe de $f : x\\mapsto\\dfrac{1}{x}$, entre $x=1$ et $x={{a}}$, est colorié ci-dessous.\n\n```courbe\nx: -0,5 ; {{eval:a+1}}\ny: -0,5 ; 2\ngrille: 1 ; 0,5\nf(x) = 1/x sur ]0 ; {{eval:a+1}}]   bleu   nom=C_f\naire: f ; 1 ; {{a}}\ntaille: moyenne\ndescription: Courbe de la fonction inverse pour x > 0, domaine colorié entre la courbe, l'axe des abscisses et les droites x = 1 et x = a.\n```\n\nCalcule la valeur exacte de l'aire de ce domaine, en unités d'aire.\n\nAire $=?$ u.a.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\ln({{a}})",
+					"expectedErrors": [
+						{
+							"answer": "-\\ln({{a}})",
+							"message": "Une aire est positive : tu as calculé $F\\left( 1 \\right) - F\\left( {{a}} \\right)$ au lieu de $F\\left( {{a}} \\right) - F\\left( 1 \\right)$.",
+							"label": "F(1) − F(a)"
+						},
+						{
+							"answer": "\\frac{1}{ {{a}} }-1",
+							"message": "Tu as utilisé $f$ au lieu d'une primitive : une primitive de $x\\mapsto\\dfrac{1}{x}$ est $\\ln$.",
+							"label": "f au lieu de F"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive sur $\\left[1\\,;{{a}}\\right]$ ; une primitive de $x\\mapsto\\dfrac{1}{x}$ sur $\\left]0\\,;+\\infty\\right[$ est $\\ln$.",
+					"Aire $=\\ln {{a}}-\\ln 1=\\textcolor{{{color:primary.0}}}{\\ln {{a}}}$ u.a., car $\\ln 1=0$."
+				]
+			},
+			"hint": "Quelle fonction a pour dérivée $x\\mapsto\\dfrac{1}{x}$ sur $\\left]0\\,;+\\infty\\right[$ ?"
+		},
+		{
+			"statement": "La fonction $f : x\\mapsto 2x+1$ est continue et positive sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$. Le domaine sous sa courbe est colorié ci-dessous.\n\n```courbe\nx: -1 ; {{eval:a+L+1}}\ny: -1 ; {{eval:2*a+2*L+2}}\ngrille: 1 ; 1\nf(x) = 2*x+1 sur [{{a}} ; {{eval:a+L}}]   bleu   nom=C_f\naire: f ; {{a}} ; {{eval:a+L}}\ntaille: moyenne\ndescription: Segment de droite croissant au-dessus de l'axe des abscisses, domaine colorié entre le segment, l'axe des abscisses et les droites x = a et x = b.\n```\n\nCalcule l'aire de ce domaine, en unités d'aire.\n\nAire $=?$ u.a.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "L",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+L)^2+(a+L)-a^2-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+L)^2+(a+L)}}",
+							"message": "Tu as donné $F\\left( {{eval:a+L}} \\right)$ seul : il faut retrancher $F\\left( {{a}} \\right)$.",
+							"label": "F(a) oublié"
+						},
+						{
+							"answer": "{{eval:2*L}}",
+							"message": "Tu as calculé $f\\left( b \\right) - f\\left( a \\right)$ : il faut une primitive, $F\\left( x \\right) = x^2 + x$.",
+							"label": "f au lieu de F"
+						},
+						{
+							"answer": "{{eval:-((a+L)^2+(a+L)-a^2-a)}}",
+							"message": "Une aire est positive : tu as calculé $F\\left( a \\right) - F\\left( b \\right)$ au lieu de $F\\left( b \\right) - F\\left( a \\right)$.",
+							"label": "F(a) − F(b)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $f$ est $F : x\\mapsto x^2+x$.",
+					"Aire $=F({{eval:a+L}})-F({{a}})={{eval:(a+L)^2+(a+L)}}-{{eval:a^2+a}}=\\textcolor{{{color:primary.0}}}{{{eval:(a+L)^2+(a+L)-a^2-a}}}$ u.a."
+				]
+			},
+			"hint": "L'aire est l'intégrale de $f$ entre ${{a}}$ et ${{eval:a+L}}$ : cherche une primitive de $2x+1$."
+		},
+		{
+			"statement": "Dans le repère ci-dessous, une unité mesure ${{u}}$ cm en abscisse et ${{v}}$ cm en ordonnée. Le domaine sous la courbe de $f : x\\mapsto x^2$, entre $x=0$ et $x=3$, est colorié.\n\n```courbe\nx: -1 ; 4\ny: -1 ; 10\ngrille: 1 ; 1\nf(x) = x^2 sur [0 ; 3]   bleu   nom=C_f\naire: f ; 0 ; 3\ntaille: moyenne\ndescription: Arc de parabole au-dessus de l'axe des abscisses, domaine colorié entre la courbe, l'axe des abscisses et la droite x = 3.\n```\n\nCalcule l'aire de ce domaine en $\\text{cm}^2$.\n\nAire $=?$ $\\text{cm}^2$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:9*u*v}}",
+					"expectedErrors": [
+						{
+							"answer": "9",
+							"message": "Tu as donné l'aire en unités d'aire : convertis-la en $\\text{cm}^2$, une unité d'aire vaut ${{u}}\\times{{v}}$ $\\text{cm}^2$.",
+							"label": "Unités d'aire non converties"
+						},
+						{
+							"answer": "{{eval:9*(u+v)}}",
+							"message": "L'unité d'aire est un rectangle de ${{u}}$ cm sur ${{v}}$ cm : son aire est ${{u}}\\times{{v}}$ $\\text{cm}^2$, pas ${{u}}+{{v}}$.",
+							"label": "u + v au lieu de u × v"
+						},
+						{
+							"answer": "{{eval:9*u}}",
+							"message": "Une unité d'aire est un rectangle de ${{u}}$ cm sur ${{v}}$ cm : tiens compte des deux unités.",
+							"label": "Une seule unité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $x^2$ est $\\dfrac{x^3}{3}$ : l'aire vaut $\\dfrac{27}{3}-0=9$ u.a.",
+					"Une unité d'aire est un rectangle de ${{u}}$ cm sur ${{v}}$ cm, soit ${{eval:u*v}}~\\text{cm}^2$ : l'aire vaut $9\\times{{eval:u*v}}=\\textcolor{{{color:primary.0}}}{{{eval:9*u*v}}}~\\text{cm}^2$."
+				]
+			},
+			"hint": "Calcule d'abord l'aire en unités d'aire, puis l'aire en $\\text{cm}^2$ d'une unité d'aire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "b = 2 : 10",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire est positive : tu as calculé $F\\left( a \\right) - F\\left( b \\right)$ au lieu de $F\\left( b \\right) - F\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : f(b)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé $f$ au lieu d'une primitive : l'aire vaut $F\\left( b \\right) - F\\left( a \\right)$, avec $F' = f$."
+			}
+		},
+		{
+			"description": "Erreur : x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $3 x^2 + 1$ est $x^3 + x$ : tu as oublié la primitive du terme $1$, qui est $x$."
+			}
+		},
+		{
+			"description": "e² − 1",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["e^{2}-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "e − 1, écrit e − 1",
+			"variationIndex": 1,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["e-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : F(0) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["e"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher $F\\left( 0 \\right)$, qui vaut $1$ et non $0$."
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["1-e"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire est positive : tu as calculé $F\\left( 0 \\right) - F\\left( 1 \\right)$ au lieu de $F\\left( 1 \\right) - F\\left( 0 \\right)$."
+			}
+		},
+		{
+			"description": "Valeur approchée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["1{,}72"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ln 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\ln(4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-\\ln(4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire est positive : tu as calculé $F\\left( 1 \\right) - F\\left( 4 \\right)$ au lieu de $F\\left( 4 \\right) - F\\left( 1 \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : f",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé $f$ au lieu d'une primitive : une primitive de $x\\mapsto\\dfrac{1}{x}$ est $\\ln$."
+			}
+		},
+		{
+			"description": "a = 1, L = 2 : 10",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"L": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : F(a) oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"L": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $F\\left( 3 \\right)$ seul : il faut retrancher $F\\left( 1 \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : f",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"L": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $f\\left( b \\right) - f\\left( a \\right)$ : il faut une primitive, $F\\left( x \\right) = x^2 + x$."
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"L": "2"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire est positive : tu as calculé $F\\left( a \\right) - F\\left( b \\right)$ au lieu de $F\\left( b \\right) - F\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "u = 3, v = 2 : 54",
+			"variationIndex": 4,
+			"variables": {
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u.a.",
+			"variationIndex": 4,
+			"variables": {
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire en unités d'aire : convertis-la en $\\text{cm}^2$, une unité d'aire vaut $3\\times2$ $\\text{cm}^2$."
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 4,
+			"variables": {
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité d'aire est un rectangle de $3$ cm sur $2$ cm : son aire est $3\\times2$ $\\text{cm}^2$, pas $3 + 2$."
+			}
+		},
+		{
+			"description": "Erreur : une unité",
+			"variationIndex": 4,
+			"variables": {
+				"u": "3",
+				"v": "2"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une unité d'aire est un rectangle de $3$ cm sur $2$ cm : tiens compte des deux unités."
+			}
+		}
+	]
+}
