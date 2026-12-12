@@ -16,7 +16,7 @@ Skill `chapitres-niveau`, niveau `3` (clé de `src/lib/types/grades.ts`).
 
 Aucun modèle de chapitre `3`. Aucun fichier `scripts/series/chapitres/3-*.json`.
 
-70 points `3` non archivés :
+66 points `3` non archivés :
 
 | Rubrique                                              | Points | Premier code |
 | ----------------------------------------------------- | ------ | ------------ |
@@ -131,4 +131,4 @@ Pensée informatique (transversale) :
 Laissés dans leur rubrique malgré un lien : 3-037 (proportionnalité ↔ Thalès, ch. 7) ; 3-042, 3-065 (résolution
 graphique linéaire, ch. 7) ; 3-057 (ax ⩾ b graphique, ch. 8) ; 3-053 (x² = a graphique, ch. 12).
 
-Contrôle : 3 + 5 + 4 + 7 + 2 + 6 + 10 + 5 + 4 + 4 + 2 + 5 + 4 + 4 = 65 + 5 informatique = 70 points.
+Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 5 + 4 + 4 = 66 points.
