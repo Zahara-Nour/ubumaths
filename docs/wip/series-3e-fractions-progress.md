@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3923._
+_Mis à jour le 2026-12-13, après `db:migrate`._
 
-- **État** : 17 brouillons en prod, migration de rangement mergée (#3923), seule migration en attente en prod ·
-  **Prochaine action** : après `db:migrate`, vérifier en prod (17 modèles rangés et tagués), puis relecture des 17
-  brouillons dans `/dev/modeles` (`?point=3-001`, `3-003`, `3-010`), corrections, `publier-lot.ts` (David), puis le
-  fichier des séries (§ 5 du skill) · **En attente de David** : `pnpm db:migrate` (depuis le dépôt principal), puis
-  la relecture · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree /
-  branche** : aucun (retiré par `pr:merger`) ; le prochain : `series-3e-fractions` pour le fichier des séries.
+- **État** : 17 brouillons en prod, rangés et tagués (vérifié en prod) · **Prochaine action** : lire les verdicts de
+  la relecture (`question_template_reviews`), corriger les « À revoir » (`create-questions --publier
+--mettre-a-jour`), puis `publier-lot.ts` en simulation et David le lance ; ensuite le fichier des séries (§ 5 du
+  skill) · **En attente de David** : relecture des 17 brouillons dans `/dev/modeles` (`?point=3-001`, `3-003`,
+  `3-010`) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
+  aucun ; le prochain : `series-3e-fractions` (corrections, puis fichier des séries).
 
 ---
 
@@ -157,3 +157,6 @@ C7, M4, M5, M6, A1, M7, M8, M9.
   (5 échecs) ; `security-auditor` : rien de bloquant (2 remarques faibles, déjà connues des migrations sœurs).
 - 2026-12-13 : #3923 mergée (migration de rangement, `security-auditor` sans finding bloquant). `migration list
 --linked` : seule `20261212230810` en attente. `db:migrate` demandé à David.
+- 2026-12-13 : `db:migrate` passé par David ; vérifié en prod : 17 brouillons rangés et tagués (7 sous
+  « décomposition en facteurs premiers » / 3-010, 7 sous « simplification » / 3-001, 3 sous « Fractions : calculs »
+  / 3-003). Relecture demandée.
