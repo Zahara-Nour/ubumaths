@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 écrite._
+_Mis à jour le 2026-12-12, PR ouverte._
 
-- **État** : phase 0 écrite, rien de codé · **Prochaine action** : réponses de David aux questions Q1 à Q6
-  ci-dessous, puis worktree `../ubumaths-wt-points-modele-chapitre`, tests rouges, migration · **En attente de
-  David** : Q1 (question d'accès) à Q6 · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal
-  sur `main`).
+- **État** : tout codé dans une seule PR (table + RLS, API, bloc de la page du modèle, remplissage T_SPE,
+  skill, doc) · **Prochaine action** : CI verte → merge → `db:migrate` (2 migrations additives : la
+  seconde relie les 326 points T_SPE aux 14 modèles en prod) · **En attente de David** : rien ·
+  **Pièges en cours** : le remplissage vise les 14 modèles par leur identifiant de prod ; en local et sur
+  la pile de test il ne fait rien · **Worktree / branche** : `../ubumaths-wt-points-modele-chapitre`,
+  `feat/points-modele-chapitre`.
 
 ---
 
@@ -81,6 +83,12 @@ table ? Recommandation : **oui, même PR** (sinon le skill n'a rien à lire).
 **Q6 — Ordre affiché** : ordre du programme (code TSPE-xxx, rubrique) ou ordre choisi par le prof (glisser) ?
 Recommandation : **ordre du programme**, sans glisser.
 
+## Décisions de David (2026-12-12)
+
+« Je te suis. OK pour le reste » : Q1 personne ne gagne d'accès (auteur du modèle et admin seulement) ;
+Q2 rien sur le chapitre de classe ; Q3 aucun effet sur le suivi ; Q4 plusieurs modèles permis, avec la
+mention ; Q5 remplissage T_SPE dans la même PR ; Q6 ordre du programme. → ADR 0055.
+
 ## Plan (après validation)
 
 | Étape | Contenu                                                                                     | Qui                            |
@@ -92,3 +100,32 @@ Recommandation : **ordre du programme**, sans glisser.
 | 5     | Bloc « Points du programme » de la page du modèle                                           | `frontend-developer` (sonnet)  |
 | 6     | Migration de données : 326 liens T_SPE ; mise à jour du skill `series-chapitre`, CONTEXT.md | session                        |
 | 7     | Revue `code-reviewer` + `security-auditor` (RLS, API) ; rendu vu à l'écran                  | agents (opus pour la sécurité) |
+
+## Journal
+
+### 2026-12-12 — code, une PR
+
+- **Preuve rouge** : tests d'intégration sans la migration → 11 rouges sur 14 (« Could not find the table
+  public.chapter_template_points ») ; les 3 verts sont les refus de l'API (point inconnu, autre auteur,
+  élève), qui ne lisent pas la table. Avec la migration : 14 verts.
+- **Remplissage T_SPE** : répartition rejouée en lecture seule sur la prod (14 chapitres, 326 points,
+  aucun sans chapitre), puis migration rejouée sur la pile de test avec 14 faux modèles aux bons
+  identifiants, dans une transaction annulée : « 326 points relies aux 14 modeles ».
+- **À l'écran** (`pnpm voir --compte prof`, puis script Playwright jetable) : bloc « Points du
+  programme » sous « Informations », compte par branche et par notion (totaux = 326), code TSPE,
+  « Aussi dans : … », clic → point relié et gardé au rechargement ; 0 erreur de console.
+- Modèle sans niveau (1 sur 20 en prod) : tous les niveaux sont proposés (comportement 7).
+- Garde de suppression : `curriculum_point_reference_counts` compte aussi `chapter_templates` (la
+  fonction n'a plus d'appelant dans l'appli ; tenue à jour quand même).
+
+### 2026-12-12 — revues
+
+- `code-reviewer` : aucun bloquant. Corrigé : retrait d'un lien déjà absent = 200 `removed: false` (un
+  404 se confondait avec « modèle introuvable ») ; clic ignoré pendant la requête du même point ; la
+  migration de données cite les points sans chapitre si elle échoue. Admin : pas d'écran (comme tout le
+  contenu d'un modèle, `requireOwnedTemplate`), sa policy sert aux écritures par la base.
+- `security-auditor` (Opus) : aucun bloquant, question d'accès tenue. Corrigé : `revoke update` (les
+  droits par défaut le donnaient), tests anon et UPDATE ajoutés (17 verts). **Reste, hors PR** :
+  `curriculum_point_reference_counts` (SECURITY DEFINER, déjà sur `main`) n'a pas de garde d'appelant ;
+  un élève peut lire des compteurs anonymes (aucune identité, aucun titre) → garde `is_teacher_or_admin()`
+  possible dans un autre chantier.

@@ -38,6 +38,7 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import { ChapterAddDialogs, ChapterSectionsEditor } from '#lib/components/cours/teacher/index.ts';
+	import TemplatePointsCard from '#lib/components/cours/teacher/TemplatePointsCard.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
 		FileText,
@@ -355,6 +356,14 @@
 			</div>
 		</CardContent>
 	</Card>
+
+	<!-- Points du programme que le modèle traite (ADR 0055). -->
+	<TemplatePointsCard
+		templateId={data.template.id}
+		linkedPointIds={data.programme.linkedPointIds}
+		grades={data.programme.grades}
+		otherTemplatesByPoint={data.programme.otherTemplatesByPoint}
+	/>
 
 	<!-- Créer un chapitre lié -->
 	{#if data.template.status === 'published' && data.classes.length > 0}

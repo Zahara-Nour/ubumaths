@@ -108,7 +108,8 @@ méthode de Newton (TSPE-396 Suites, TSPE-434 Continuité) : chacune dans son ch
 
 1. Répartition des points ci-dessus, faite une fois pour l'année ; les points doivent aussi **baliser** les
    modèles de chapitre : **(a) un vrai lien modèle de chapitre ↔ points du programme dans l'appli** (code,
-   migration, ADR), chantier `points-modele-chapitre`. En attendant, la répartition de ce journal fait foi.
+   migration, ADR), chantier `points-modele-chapitre` (ADR 0055) : la répartition ci-dessus est reportée dans
+   l'appli par une migration de données ; **les points reliés à chaque modèle font foi** désormais.
 2. Le skill suit l'ordre de l'année : il prend le premier chapitre non coché du tableau ci-dessus.
 3. Approfondissements possibles (hors exemples d'algorithme, qui ont déjà leur type) : une série à part par
    partie, hors bilan.
