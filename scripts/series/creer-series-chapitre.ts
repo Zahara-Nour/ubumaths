@@ -14,6 +14,11 @@
  *      d'être rattachée dans cette exécution : une relance ne republie jamais une série que le
  *      professeur a dépubliée ou masquée.
  *
+ * Préparation (outil n° 121) : une série du fichier marquée `"section": "Préparation"` (sans type)
+ * est rattachée au modèle rangée dans sa section « Préparation », après ce qui y est déjà ; ses
+ * modèles peuvent être des niveaux de `niveauxPreparation` (niveaux antérieurs). Les autres séries,
+ * typées, vont au bloc « Je vérifie que j'ai compris » (sans section), comme avant.
+ *
  * Chaque étape déjà faite est sautée : une relance après une panne reprend où elle s'était
  * arrêtée, sans doublon. Une série déjà enregistrée n'est jamais modifiée : un écart entre le
  * fichier et la base est signalé, à corriger dans l'appli. Une série du professeur qui porte le
@@ -48,9 +53,13 @@ import {
 	ecartsSerie,
 	ecrireIdSerieChapitre,
 	estFichierDuDepot,
+	formeDe,
 	lireChapitre,
+	niveauxAcceptesDe,
 	refusBase,
 	remplacerParTitre,
+	SECTION_PREPARATION,
+	sectionPreparation,
 	type SerieChapitre
 } from '../lib/series-chapitre';
 import { toJson } from '../../src/lib/types/database-helpers';
@@ -64,6 +73,17 @@ interface ChapitreLie {
 	title: string;
 	classe: string;
 }
+
+// Constantes
+
+/** Les cinq tables qu'une section range (miroir de `CONTENT_TABLES`, `server/chapter-sections.ts`) */
+const TABLES_DE_SECTION = [
+	'chapter_documents',
+	'chapter_exercises',
+	'chapter_checklist_items',
+	'chapter_worksheets',
+	'chapter_series'
+] as const;
 
 // Functions
 
@@ -94,15 +114,44 @@ async function lienModele(
 	supabase: Client,
 	modeleId: string,
 	serieId: string
-): Promise<{ id: string; form: string; retired_at: string | null } | null> {
+): Promise<{
+	id: string;
+	form: string;
+	retired_at: string | null;
+	section_id: string | null;
+} | null> {
 	const { data, error } = await supabase
 		.from('chapter_series')
-		.select('id, form, retired_at')
+		.select('id, form, retired_at, section_id')
 		.eq('template_id', modeleId)
 		.eq('series_id', serieId);
 	if (error) throw new Error(`lecture du rattachement impossible — ${error.message}`);
 	if ((data ?? []).length > 1) throw new Error(`série ${serieId} rattachée deux fois au modèle`);
 	return data?.[0] ?? null;
+}
+
+/**
+ * Rang suivant dans une section du modèle : `section_order` est partagé par les cinq types de
+ * contenu, le dernier rang se cherche donc dans les cinq tables.
+ */
+async function rangSuivantDansSection(
+	supabase: Client,
+	modeleId: string,
+	sectionId: string
+): Promise<number> {
+	let max = -1;
+	for (const table of TABLES_DE_SECTION) {
+		const { data, error } = await supabase
+			.from(table)
+			.select('section_order')
+			.eq('template_id', modeleId)
+			.eq('section_id', sectionId)
+			.order('section_order', { ascending: false })
+			.limit(1);
+		if (error) throw new Error(`rang de la section illisible (${table}) — ${error.message}`);
+		for (const l of data ?? []) max = Math.max(max, l.section_order);
+	}
+	return max + 1;
 }
 
 async function main(): Promise<number> {
@@ -191,7 +240,7 @@ async function main(): Promise<number> {
 		controlerModeles(
 			{ grade: chapitre.grade, items: s.items },
 			modeles,
-			chapitre.niveauxAcceptes
+			niveauxAcceptesDe(chapitre, s)
 		).map((r) => `${s.title} — ${r}`)
 	);
 
@@ -228,6 +277,21 @@ async function main(): Promise<number> {
 			`modèle de chapitre « ${modele.title} », le fichier attend « ${chapitre.modeleDeChapitre.titre} »`
 		);
 	}
+	// La section Préparation du modèle, si le fichier a des séries à y ranger
+	let preparationId: string | null = null;
+	if (chapitre.series.some((s) => s.section === SECTION_PREPARATION)) {
+		const { data, error } = await supabase
+			.from('chapter_sections')
+			.select('id, title')
+			.eq('template_id', modele.id);
+		if (error) throw new Error(`lecture des sections du modèle impossible — ${error.message}`);
+		const trouvee = sectionPreparation(data ?? []);
+		if ('refus' in trouvee) refus.push(trouvee.refus);
+		else preparationId = trouvee.id;
+	}
+	const sectionDe = (s: SerieChapitre) =>
+		s.section === SECTION_PREPARATION ? preparationId : null;
+
 	const chapitres = await chapitresLies(supabase, modele.id);
 	console.log(`Modèle de chapitre « ${modele.title} » — ${chapitres.length} chapitre(s) lié(s) :`);
 	for (const c of chapitres) console.log(`  - ${c.classe} · « ${c.title} »`);
@@ -314,11 +378,22 @@ async function main(): Promise<number> {
 				const lien = await lienModele(supabase, modele.id, s.id);
 				if (lien?.retired_at) {
 					refus.push(`${s.title} — retirée du modèle de chapitre : la remettre dans l'appli`);
-				} else if (lien) etat = 'enregistrée, rattachée';
+				} else if (lien) {
+					etat = 'enregistrée, rattachée';
+					if (s.section === SECTION_PREPARATION && lien.section_id !== preparationId) {
+						console.warn(
+							`⚠️  ${s.title} : rangée hors de « Préparation » dans le modèle, laissée où elle est`
+						);
+					}
+				}
 			}
 		}
+		const place =
+			s.section === SECTION_PREPARATION
+				? `section « ${SECTION_PREPARATION} »`
+				: `partie « ${s.part_name ?? '—'} »`;
 		console.log(
-			`${String(i + 1).padStart(2)}. ${s.title} — ${n} q., ${s.form}, partie « ${s.part_name ?? '—'} » · ${etat}`
+			`${String(i + 1).padStart(2)}. ${s.title} — ${n} q., ${formeDe(s)}, ${place} · ${etat}`
 		);
 	}
 	console.log('');
@@ -343,6 +418,9 @@ async function main(): Promise<number> {
 		.maybeSingle();
 	if (ordreError) throw new Error(`rang suivant illisible — ${ordreError.message}`);
 	let rang = (dernier?.display_order ?? -1) + 1;
+	let rangPreparation = preparationId
+		? await rangSuivantDansSection(supabase, modele.id, preparationId)
+		: 0;
 
 	let creees = 0;
 	let rattachees = 0;
@@ -382,17 +460,27 @@ async function main(): Promise<number> {
 			throw new Error(`${s.title} : retirée du modèle de chapitre, à remettre dans l'appli`);
 		}
 		if (!lien) {
+			const sectionId = sectionDe(s);
 			const { data, error } = await supabase
 				.from('chapter_series')
-				.insert({ template_id: modele.id, series_id: serieId, form: s.form, display_order: rang++ })
-				.select('id, form');
+				.insert({
+					template_id: modele.id,
+					series_id: serieId,
+					form: formeDe(s),
+					display_order: rang++,
+					// Préparation : rangée à la suite de la section ; sinon le bloc « Je vérifie »
+					...(sectionId ? { section_id: sectionId, section_order: rangPreparation++ } : {})
+				})
+				.select('id, form, section_id');
 			if (error) throw new Error(`${s.title} : rattachement impossible — ${error.message}`);
 			if (!data || data.length !== 1) throw new Error(`${s.title} : rattachement refusé`);
 			lien = { ...data[0], retired_at: null };
 			rattacheeIci = true;
 			rattachees++;
-		} else if (lien.form !== s.form) {
-			console.warn(`⚠️  ${s.title} : forme ${lien.form} dans le modèle, ${s.form} dans le fichier`);
+		} else if (lien.form !== formeDe(s)) {
+			console.warn(
+				`⚠️  ${s.title} : forme ${lien.form} dans le modèle, ${formeDe(s)} dans le fichier`
+			);
 		}
 
 		// 3. Publier dans chaque chapitre lié
