@@ -1,0 +1,234 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TCOMP-212"
+	},
+	"title": "Population de lapins : modèle de Verhulst discret",
+	"description": "Modèle de Verhulst discret : conjecturer l'effectif d'équilibre d'après un tableau de valeurs (départ sous ou au-dessus), calculer N₁",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Sur une île, une population de lapins est modélisée par la relation $N_{n+1}=N_n+0{,}001\\,N_n(500-N_n)$ (modèle de Verhulst), où $N_n$ est l'effectif au bout de $n$ années. On a $N_0=100$ ; un tableur donne les termes suivants, arrondis au dixième.\n\n| $n$ | $N_n$ |\n|---|---|\n| $0$ | $100$ |\n| $1$ | $140$ |\n| $2$ | $190{,}4$ |\n| $5$ | $311{,}8$ |\n| $10$ | $493{,}0$ |\n| $15$ | $499{,}8$ |\n\nQuelle limite peut-on conjecturer pour $(N_n)$ ?\n\n$?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "500",
+					"expectedErrors": [
+						{
+							"answer": "499{,}8",
+							"message": "C'est un terme arrondi : les termes suivants s'en rapprochent encore.",
+							"label": "Dernier terme"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Les termes augmentent, mais de moins en moins : ils ne dépassent pas une valeur.",
+							"label": "Croissance sans limite"
+						},
+						{
+							"answer": "100",
+							"message": "C'est l'effectif de départ : la population change.",
+							"label": "Effectif de départ"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les termes augmentent de moins en moins et se rapprochent de $\\textcolor{{{color:primary.0}}}{500}$.",
+					"$500$ est l'effectif d'équilibre : si $N_n=500$, alors $500-N_n=0$ et $N_{n+1}=500$."
+				]
+			},
+			"hint": "De quel nombre les termes se rapprochent-ils ?"
+		},
+		{
+			"statement": "Sur une île, une population de lapins est modélisée par la relation $N_{n+1}=N_n+0{,}001\\,N_n(500-N_n)$ (modèle de Verhulst), où $N_n$ est l'effectif au bout de $n$ années. On a $N_0=700$ ; un tableur donne les termes suivants, arrondis au dixième.\n\n| $n$ | $N_n$ |\n|---|---|\n| $0$ | $700$ |\n| $1$ | $560$ |\n| $2$ | $526{,}4$ |\n| $4$ | $506{,}1$ |\n| $6$ | $501{,}5$ |\n| $8$ | $500{,}4$ |\n\nQuelle limite peut-on conjecturer pour $(N_n)$ ?\n\n$?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "500",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "La population diminue, mais les termes ne descendent pas en dessous d'une valeur.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "700",
+							"message": "C'est l'effectif de départ : la population change.",
+							"label": "Effectif de départ"
+						},
+						{
+							"answer": "500{,}4",
+							"message": "C'est un terme arrondi : les termes suivants s'en rapprochent encore.",
+							"label": "Dernier terme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les termes diminuent de moins en moins et se rapprochent de $\\textcolor{{{color:primary.0}}}{500}$ : trop nombreux, les lapins manquent de nourriture, et la population redescend vers l'équilibre."
+				]
+			},
+			"hint": "De quel nombre les termes se rapprochent-ils ?"
+		},
+		{
+			"statement": "Sur une île, une population de lapins est modélisée par la relation $N_{n+1}=N_n+0{,}001\\,N_n(500-N_n)$ (modèle de Verhulst), où $N_n$ est l'effectif au bout de $n$ années. On a $N_0={{p}}$.\n\nCalcule $N_1$.\n\n$N_1=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "100|200|300"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+p*(500-p)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+(500-p)/1000}}",
+							"message": "Tu as oublié le facteur $N_n$ dans $0{,}001\\,N_n(500-N_n)$.",
+							"label": "Oubli de N₀"
+						},
+						{
+							"answer": "{{eval:p*(500-p)/1000}}",
+							"message": "C'est seulement l'accroissement : ajoute-le à $N_0$.",
+							"label": "Accroissement seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N_1={{p}}+0{,}001\\times{{p}}\\times(500-{{p}})={{p}}+{{eval:p*(500-p)/1000}}=\\textcolor{{{color:primary.0}}}{ {{eval:p+p*(500-p)/1000}} }$."
+				]
+			},
+			"hint": "Remplace $N_n$ par $N_0$ partout dans la relation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 500",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier terme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["499{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un terme arrondi : les termes suivants s'en rapprochent encore."
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes augmentent, mais de moins en moins : ils ne dépassent pas une valeur."
+			}
+		},
+		{
+			"description": "Erreur : N₀",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif de départ : la population change."
+			}
+		},
+		{
+			"description": "v1 : 500",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La population diminue, mais les termes ne descendent pas en dessous d'une valeur."
+			}
+		},
+		{
+			"description": "Erreur : N₀",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif de départ : la population change."
+			}
+		},
+		{
+			"description": "Erreur : dernier terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["500{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un terme arrondi : les termes suivants s'en rapprochent encore."
+			}
+		},
+		{
+			"description": "v2 : p = 100 → 140",
+			"variationIndex": 2,
+			"variables": {
+				"p": "100"
+			},
+			"answers": ["140"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oubli de N₀",
+			"variationIndex": 2,
+			"variables": {
+				"p": "100"
+			},
+			"answers": ["100{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le facteur $N_n$ dans $0{,}001\\,N_n(500-N_n)$."
+			}
+		},
+		{
+			"description": "Erreur : accroissement seul",
+			"variationIndex": 2,
+			"variables": {
+				"p": "100"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement l'accroissement : ajoute-le à $N_0$."
+			}
+		}
+	]
+}

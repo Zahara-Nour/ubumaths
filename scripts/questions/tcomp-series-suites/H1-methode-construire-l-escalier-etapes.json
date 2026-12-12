@@ -1,0 +1,55 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > escalier",
+		"point": "TCOMP-211"
+	},
+	"title": "Méthode : construire l'escalier d'une suite récurrente (étapes)",
+	"description": "Remettre dans l'ordre la construction de u₁ et u₂ sur l'escalier",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0$ et $u_{n+1}=f(u_n)$. On a tracé $\\mathcal{C}_f$ et la droite d'équation $y=x$. Remets dans l'ordre les étapes pour placer $u_1$ puis $u_2$ sur l'axe des abscisses.\n\n```ranger\nsigne: aucun\n- Placer $u_0$ sur l'axe des abscisses.\n- Monter verticalement jusqu'à $\\mathcal{C}_f$ : l'ordonnée du point atteint est $u_1$.\n- Aller horizontalement jusqu'à la droite $y=x$.\n- Redescendre verticalement sur l'axe des abscisses : on y lit $u_1$.\n- Recommencer à partir de $u_1$ pour obtenir $u_2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La courbe donne le terme suivant en ordonnée ; la droite $y=x$ le ramène en abscisse."
+				]
+			},
+			"hint": "On lit chaque nouveau terme d'abord sur $\\mathcal{C}_f$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

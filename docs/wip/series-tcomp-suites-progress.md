@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et composition validés._
+_Mis à jour le 2026-12-13, lot écrit._
 
-- **État** : découpage et composition validés (« oui », les 3 recommandations comprises) ; phase 0 du lot des
-  18 modèles proposée · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree
-  `series-tcomp-suites`, écrire le générateur `docs/wip/questions/series-tcomp-suites.py` · **En attente de
-  David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe
-  lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; 18 modèles écrits, specs vertes, essayés en base locale ; PR du lot ouverte
+  · **Prochaine action** : PR mergée → worktree de rangement, commande `create-questions --publier` (brouillons en
+  prod) à donner à David, puis migration de rangement · **En attente de David** : rien avant le merge · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-tcomp-suites`, `data/series-tcomp-suites`.
 
 ---
 
@@ -169,8 +169,28 @@ des seuls admin et prof).
 Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → B2, B3, C1, C2 ; partie 2 → D2,
 E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
 
+## Lot des modèles : écriture (2026-12-13)
+
+- Phase 0 validée par David (« oui »).
+- Générateur `docs/wip/questions/series-tcomp-suites.py` → `scripts/questions/tcomp-series-suites/` : **18**
+  modèles, tous `T_COMP`, brouillons. Titres vérifiés absents de la prod.
+- Écarts à la phase 0 : F3 a 3 variations (deux tableaux, départ sous et au-dessus de 500, plus le calcul de N₁) ;
+  C1 est rangé sous « opérations » (nœud de TCOMP-204), pas sur la notion.
+- Rangement : B1, B2, B3, C2 sous « suites géométriques » ; A1 sous « comparaison et encadrement » ; D1, D2, E3
+  sous « Suites arithmético-géométriques » ; E1 « suite auxiliaire », E2 « solution constante » ; F1, F2 sous
+  « explicite ou par récurrence » (TCOMP-377) ; F3, H2 sous « Suites récurrentes » ; G1, G2, H1 sous « escalier ».
+- Vérifié : `question:specs` 18/18 importables ; `create-questions` en simulation : 18 à créer ; créés en base
+  locale (copie, scratchpad) ; 7 fiches regardées dans `/dev/modeles` (script Playwright jetable, la fiche ne se
+  déplie pas avec `pnpm voir`) : 0 erreur de console ; vus : cartes, choix, étapes à ranger, tableau vertical,
+  virgule décimale.
+- Pièges : une chaîne brute Python `r'…d\'un…'` garde la barre oblique, que l'élève **voit** (« l\'écart ») :
+  le générateur la retire à l'écriture. **32 modèles publiés en prod l'affichent** (dont `71cf9063`, `2be2fa38`,
+  `5359e896` de nos séries) : écart à inscrire au registre. Un `{{eval:…;d}}` dans un message d'erreur prévue sort
+  « 0.8 » (point) : messages écrits sans calcul.
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, 18 points, 59 modèles exportés et lus ; découpage et composition publiés sur
   une seule page.
 - 2026-12-12 : découpage et composition validés (« oui ») ; phase 0 du lot des 18 modèles proposée.
+- 2026-12-13 : phase 0 validée ; 18 modèles écrits, vérifiés, essayés en local ; PR du lot.

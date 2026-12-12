@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > escalier",
+		"point": "TCOMP-211"
+	},
+	"title": "Cours : lire la construction en escalier",
+	"description": "Question de cours : rôle de la droite y = x, lecture de u₁, où se lit la limite conjecturée",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans la construction en escalier d'une suite $u_{n+1}=f(u_n)$, à quoi sert la droite d'équation $y=x$ ?\n\n```choix\n- à reporter $u_{n+1}$, lu en ordonnée, sur l'axe des abscisses\n- à lire la limite de $f$\n- à tracer la courbe de $f$\n- à vérifier que la suite est croissante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la droite $y=x$ d'ordonnée $u_{n+1}$ a pour abscisse $u_{n+1}$ : on peut repartir de l'axe des abscisses."
+				]
+			},
+			"hint": "Sur l'escalier, chaque terme se lit d'abord en ordonnée, sur $\\mathcal{C}_f$."
+		},
+		{
+			"statement": "On place $u_0$ sur l'axe des abscisses et on monte verticalement jusqu'à $\\mathcal{C}_f$. Que vaut l'ordonnée du point atteint ?\n\n```choix\n- $u_1=f(u_0)$\n- $u_0$\n- $u_2$\n- $f(u_1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Le point de $\\mathcal{C}_f$ d'abscisse $u_0$ a pour ordonnée $f(u_0)=u_1$."]
+			},
+			"hint": "Sur l'escalier, chaque terme se lit d'abord en ordonnée, sur $\\mathcal{C}_f$."
+		},
+		{
+			"statement": "Sur l'escalier d'une suite $u_{n+1}=f(u_n)$, les marches se resserrent. Où chercher la limite conjecturée ?\n\n```choix\n- à l'abscisse d'un point d'intersection de $\\mathcal{C}_f$ et de la droite $y=x$\n- à l'ordonnée du point de $\\mathcal{C}_f$ d'abscisse $u_0$\n- à l'abscisse du point le plus haut de $\\mathcal{C}_f$\n- à l'intersection de $\\mathcal{C}_f$ avec l'axe des abscisses\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les marches se resserrent vers un point où $f(x)=x$ : un point commun à $\\mathcal{C}_f$ et à la droite $y=x$."
+				]
+			},
+			"hint": "Sur l'escalier, chaque terme se lit d'abord en ordonnée, sur $\\mathcal{C}_f$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "reporter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : limite de f",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tracer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u₁",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u₀",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u₂",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(u₁)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "intersection avec y = x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordonnée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : maximum",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

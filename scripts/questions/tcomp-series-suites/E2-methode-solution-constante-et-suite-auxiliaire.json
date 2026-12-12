@@ -1,0 +1,121 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques > solution constante",
+		"point": "TCOMP-213"
+	},
+	"title": "Méthode : à quoi sert la solution constante ?",
+	"description": "Choisir la suite auxiliaire vₙ = uₙ − ℓ et dire pourquoi on cherche la solution constante",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie $u_{n+1}=0{,}6u_n+8$ pour tout $n$, et $\\ell=20$ vérifie $\\ell=0{,}6\\ell+8$. Pour exprimer $u_n$ en fonction de $n$, quelle suite étudier ?\n\n```choix\n- $v_n=u_n-20$\n- $v_n=u_n+20$\n- $v_n=u_n-8$\n- $v_n=\\dfrac{u_n}{20}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v_{n+1}=u_{n+1}-20=0{,}6u_n+8-20=0{,}6(u_n-20)=0{,}6v_n$ : $(v_n)$ est géométrique de raison $0{,}6$."
+				]
+			},
+			"hint": "Que devient la relation $u_{n+1}=0{,}6u_n+8$ si on retranche $\\ell$ des deux côtés ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie $u_{n+1}=0{,}6u_n+8$ pour tout $n$. Pourquoi cherche-t-on le réel $\\ell$ tel que $\\ell=0{,}6\\ell+8$ ?\n\n```choix\n- la suite constante égale à $\\ell$ vérifie la même relation, et $u_n-\\ell$ est alors géométrique de raison $0{,}6$\n- $\\ell$ est le premier terme de la suite $(u_n)$\n- $\\ell$ est la raison de la suite $(u_n)$\n- $\\ell$ est la valeur de $u_1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En retranchant $\\ell=0{,}6\\ell+8$ à $u_{n+1}=0{,}6u_n+8$ : $u_{n+1}-\\ell=0{,}6(u_n-\\ell)$. Ici $\\ell=20$."
+				]
+			},
+			"hint": "Que devient la relation $u_{n+1}=0{,}6u_n+8$ si on retranche $\\ell$ des deux côtés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "uₙ − ℓ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : uₙ + ℓ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : uₙ − b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : uₙ / ℓ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même relation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : raison",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u₁",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
