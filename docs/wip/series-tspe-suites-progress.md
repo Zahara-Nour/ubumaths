@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot des 24 modèles écrit et essayé en local._
+_Mis à jour le 2026-12-12, brouillons créés en prod, migration de rangement en PR._
 
-- **État** : phase 0 du lot **validée** ; 24 modèles écrits (`scripts/questions/tspe-series-suites/`), specs vertes,
-  simulation OK, essai local (aperçus, 0 erreur de console) · **Prochaine action** : David crée les 24 brouillons en
-  prod (commande avec le chemin absolu du worktree) ; puis migration de rangement, PR, `db:migrate` par David,
-  relecture dans `/dev/modeles` · **En attente de David** : la commande de création des brouillons ·
+- **État** : 24 brouillons créés en prod par David (ids commités) ; migration
+  `20261212143034_questions_tspe_series_suites_rangement_tags.sql` + fixture, test d'intégration vert ·
+  **Prochaine action** : PR mergée → `db:migrate` par David (après `migration list --linked`), puis relecture dans
+  `/dev/modeles`, `publier-lot --publier` par David, puis fichier de séries · **En attente de David** : `db:migrate` ·
   **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ; Préparation : outil n° 121 ; `niveauxAcceptes: ["T_COMP"]` ·
   **Worktree / branche** : `ubumaths-wt-series-tspe-suites`, `feat/series-tspe-suites`.
 
@@ -184,3 +184,8 @@ Bilans : chaque neuf évaluable (toutes les cartes exclues) y entre une fois, co
 - 2026-12-12 : découpage et composition validés par David en une fois.
 - 2026-12-12 : phase 0 du lot des 24 modèles proposée (validation 3).
 - 2026-12-12 : phase 0 validée ; 24 modèles écrits, simulés, essayés en local.
+
+## Brouillons en prod et migration de rangement (2026-12-12)
+
+- David a créé les 24 brouillons en prod (`create-questions --publier`) : 24 créés, 0 mis à jour.
+- `migration-rangement.ts` : 24 modèles « rangé », aucun refus. Test `migrations-rangement-tags.test.ts` vert.
