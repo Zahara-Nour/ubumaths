@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Cours : opérations sur les limites et formes indéterminées",
+	"description": "Carte de cours : limites d'une somme, d'un produit, d'un quotient ; les quatre formes indéterminées",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les quatre formes indéterminées ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Somme** : $\\ell+\\ell'$ ; une limite finie plus $+\\infty$ donne $+\\infty$ ; $+\\infty+(+\\infty)=+\\infty$ ; « $+\\infty-\\infty$ » est une forme indéterminée.",
+					"**Produit** : $\\ell\\times\\ell'$ ; $\\ell\\neq0$ fois $\\pm\\infty$ donne $\\pm\\infty$ (règle des signes) ; $\\infty\\times\\infty=\\infty$ ; « $0\\times\\infty$ » est une forme indéterminée.",
+					"**Quotient** : $\\dfrac{\\ell}{\\ell'}$ si $\\ell'\\neq0$ ; $\\dfrac{\\ell}{\\pm\\infty}=0$ ; $\\dfrac{\\ell\\neq0}{0}$ donne $\\pm\\infty$ (signe du dénominateur) ; « $\\dfrac{\\infty}{\\infty}$ » et « $\\dfrac{0}{0}$ » sont des formes indéterminées.",
+					"Forme indéterminée : les opérations ne concluent pas, il faut transformer l'écriture."
+				]
+			},
+			"hint": "Une dans la somme, une dans le produit, deux dans le quotient."
+		},
+		{
+			"statement": "Limite d'une somme, d'un produit, d'un quotient : que retenir ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Somme** : $\\ell+\\ell'$ ; une limite finie plus $+\\infty$ donne $+\\infty$ ; $+\\infty+(+\\infty)=+\\infty$ ; « $+\\infty-\\infty$ » est une forme indéterminée.",
+					"**Produit** : $\\ell\\times\\ell'$ ; $\\ell\\neq0$ fois $\\pm\\infty$ donne $\\pm\\infty$ (règle des signes) ; $\\infty\\times\\infty=\\infty$ ; « $0\\times\\infty$ » est une forme indéterminée.",
+					"**Quotient** : $\\dfrac{\\ell}{\\ell'}$ si $\\ell'\\neq0$ ; $\\dfrac{\\ell}{\\pm\\infty}=0$ ; $\\dfrac{\\ell\\neq0}{0}$ donne $\\pm\\infty$ (signe du dénominateur) ; « $\\dfrac{\\infty}{\\infty}$ » et « $\\dfrac{0}{0}$ » sont des formes indéterminées.",
+					"Forme indéterminée : les opérations ne concluent pas, il faut transformer l'écriture."
+				]
+			},
+			"hint": "L'infini l'emporte sur une limite finie, sauf dans les formes indéterminées."
+		}
+	],
+	"testSpecs": []
+}

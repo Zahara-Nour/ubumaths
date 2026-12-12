@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-398"
+	},
+	"title": "Cours : quelle asymptote donne cette limite",
+	"description": "Une limite infinie en un point donne une asymptote verticale, une limite finie en l'infini une asymptote horizontale",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On sait que $\\displaystyle\\lim_{\\substack{x\\to{{a}}\\\\x>{{a}}}}f(x)=+\\infty$. Que peut-on dire de la courbe de $f$ ?\n\n```choix\n- La droite d'équation $x={{a}}$ est asymptote verticale.\n- La droite d'équation $y={{a}}$ est asymptote horizontale.\n- La droite d'équation $y=x$ est asymptote.\n- La courbe n'a pas d'asymptote : la limite est infinie.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["a!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite est infinie quand $x$ tend vers le **nombre** ${{a}}$.",
+					"La droite d'équation $\\textcolor{{{color:primary.0}}}{x={{a}}}$ est asymptote verticale à la courbe."
+				]
+			},
+			"hint": "La limite est-elle prise en un point ou en l'infini ? Est-elle finie ou infinie ?"
+		},
+		{
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{b}}$. Que peut-on dire de la courbe de $f$ ?\n\n```choix\n- La droite d'équation $y={{b}}$ est asymptote horizontale.\n- La droite d'équation $x={{b}}$ est asymptote verticale.\n- La courbe n'a pas d'asymptote : la limite est finie.\n- La droite d'équation $y={{b}}x$ est asymptote.\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "+|-"
+				},
+				{
+					"name": "b",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["b!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite est **finie**, égale à ${{b}}$, quand $x$ tend vers l'infini.",
+					"La droite d'équation $\\textcolor{{{color:primary.0}}}{y={{b}}}$ est asymptote horizontale à la courbe."
+				]
+			},
+			"hint": "La limite est-elle prise en un point ou en l'infini ? Est-elle finie ou infinie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x = a verticale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : y = a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : y = x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas d'asymptote",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "y = b horizontale",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x = b",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas d'asymptote",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : y = bx",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,196 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-581"
+	},
+	"title": "Limite en contexte : vitesse limite et charge d'un condensateur",
+	"description": "Limite en +∞ d'une grandeur qui se stabilise (vitesse limite, charge d'un condensateur) et ce que dit l'asymptote",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lâche une bille sans vitesse dans un tube rempli d'huile. Sa vitesse, en centimètres par seconde, $t$ secondes plus tard est $v(t)={{V}}\\left(1-\\mathrm{e}^{-{{eval:k/10;d}}t}\\right)$.\n\nDétermine la limite de $v$ en $+\\infty$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}v(t)=?$\n\nQue dit l'asymptote d'équation $y={{V}}$ à la courbe de $v$ ?\n\n```choix\n- La vitesse se rapproche de ${{V}}~\\unit{cm/s}$ : c'est la vitesse limite de la chute.\n- La vitesse atteint ${{V}}~\\unit{cm/s}$ au bout de ${{V}}$ secondes.\n- La vitesse dépasse ${{V}}~\\unit{cm/s}$ puis redescend.\n- La vitesse augmente sans limite.\n```",
+			"variables": [
+				{
+					"name": "V",
+					"expression": "4..7"
+				},
+				{
+					"name": "k",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{V}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand.",
+							"label": "Valeur au départ"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$ : la grandeur se stabilise, elle ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						},
+						{
+							"answer": "{{eval:V*k/10}}",
+							"message": "$k$ dit à quelle vitesse on s'approche de la limite, pas la limite elle-même : $1-\\mathrm{e}^{-kt}$ tend vers $1$.",
+							"label": "Produit par k"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $t\\to+\\infty$, $\\mathrm{e}^{-{{eval:k/10;d}}t}\\to0$, donc $1-\\mathrm{e}^{-{{eval:k/10;d}}t}\\to1$.",
+					"$\\displaystyle\\lim_{t\\to+\\infty}v(t)=\\textcolor{{{color:primary.0}}}{ {{V}} }$ : la vitesse se rapproche de ${{V}}~\\unit{cm/s}$ sans l'atteindre ; la droite $y={{V}}$ est asymptote à la courbe."
+				]
+			},
+			"hint": "Que devient $\\mathrm{e}^{-kt}$ quand $t$ devient très grand ?"
+		},
+		{
+			"statement": "Un condensateur se charge à travers une résistance. La tension à ses bornes, en volts, au bout de $t$ millisecondes est $u(t)={{E}}\\left(1-\\mathrm{e}^{-{{eval:k/10;d}}t}\\right)$.\n\nDétermine la limite de $u$ en $+\\infty$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}u(t)=?$\n\nQue dit l'asymptote d'équation $y={{E}}$ à la courbe de $u$ ?\n\n```choix\n- La tension se rapproche de ${{E}}~\\unit{V}$ : le condensateur est presque chargé au bout d'un long moment.\n- La tension vaut ${{E}}~\\unit{V}$ dès le début de la charge.\n- La tension dépasse ${{E}}~\\unit{V}$ puis redescend.\n- La tension augmente sans limite.\n```",
+			"variables": [
+				{
+					"name": "E",
+					"expression": "5|6|9|12"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{E}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand.",
+							"label": "Valeur au départ"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$ : la grandeur se stabilise, elle ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						},
+						{
+							"answer": "{{eval:E*k/10}}",
+							"message": "$k$ dit à quelle vitesse on s'approche de la limite, pas la limite elle-même : $1-\\mathrm{e}^{-kt}$ tend vers $1$.",
+							"label": "Produit par k"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $t\\to+\\infty$, $\\mathrm{e}^{-{{eval:k/10;d}}t}\\to0$, donc $1-\\mathrm{e}^{-{{eval:k/10;d}}t}\\to1$.",
+					"$\\displaystyle\\lim_{t\\to+\\infty}u(t)=\\textcolor{{{color:primary.0}}}{ {{E}} }$ : la tension se rapproche de ${{E}}~\\unit{V}$ ; la droite $y={{E}}$ est asymptote à la courbe."
+				]
+			},
+			"hint": "Que devient $\\mathrm{e}^{-kt}$ quand $t$ devient très grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : V = 5 → 5",
+			"variationIndex": 0,
+			"variables": {
+				"V": "5",
+				"k": "6"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur au départ",
+			"variationIndex": 0,
+			"variables": {
+				"V": "5",
+				"k": "6"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand."
+			}
+		},
+		{
+			"description": "Erreur : limite +∞",
+			"variationIndex": 0,
+			"variables": {
+				"V": "5",
+				"k": "6"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$ : la grandeur se stabilise, elle ne grandit pas sans fin."
+			}
+		},
+		{
+			"description": "Erreur : sens faux",
+			"variationIndex": 0,
+			"variables": {
+				"V": "5",
+				"k": "6"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : E = 12 → 12",
+			"variationIndex": 1,
+			"variables": {
+				"E": "12",
+				"k": "5"
+			},
+			"answers": ["12", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit par k",
+			"variationIndex": 1,
+			"variables": {
+				"E": "12",
+				"k": "5"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$k$ dit à quelle vitesse on s'approche de la limite, pas la limite elle-même : $1-\\mathrm{e}^{-kt}$ tend vers $1$."
+			}
+		},
+		{
+			"description": "Erreur : sens faux",
+			"variationIndex": 1,
+			"variables": {
+				"E": "12",
+				"k": "5"
+			},
+			"answers": ["12", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

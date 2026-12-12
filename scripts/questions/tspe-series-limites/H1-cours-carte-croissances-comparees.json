@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-405"
+	},
+	"title": "Cours : croissances comparées de l'exponentielle et des puissances",
+	"description": "Carte de cours : croissances comparées de l'exponentielle et des puissances en plus et moins l'infini",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Donne $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\mathrm{e}^x}{x^n}$, $\\displaystyle\\lim_{x\\to+\\infty}x^n\\mathrm{e}^{-x}$ et $\\displaystyle\\lim_{x\\to-\\infty}x^n\\mathrm{e}^x$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout entier $n\\geqslant1$ :",
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\mathrm{e}^x}{x^n}=+\\infty$ ; $\\displaystyle\\lim_{x\\to+\\infty}x^n\\mathrm{e}^{-x}=0$ ; $\\displaystyle\\lim_{x\\to-\\infty}x^n\\mathrm{e}^x=0$.",
+					"En $+\\infty$, l'exponentielle **l'emporte** sur toute puissance de $x$ : elle lève les formes indéterminées « $\\dfrac{\\infty}{\\infty}$ » et « $0\\times\\infty$ » de ces écritures."
+				]
+			},
+			"hint": "Qui l'emporte, l'exponentielle ou la puissance ?"
+		},
+		{
+			"statement": "Que veut dire « l'exponentielle l'emporte sur les puissances » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout entier $n\\geqslant1$ :",
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\mathrm{e}^x}{x^n}=+\\infty$ ; $\\displaystyle\\lim_{x\\to+\\infty}x^n\\mathrm{e}^{-x}=0$ ; $\\displaystyle\\lim_{x\\to-\\infty}x^n\\mathrm{e}^x=0$.",
+					"En $+\\infty$, l'exponentielle **l'emporte** sur toute puissance de $x$ : elle lève les formes indéterminées « $\\dfrac{\\infty}{\\infty}$ » et « $0\\times\\infty$ » de ces écritures."
+				]
+			},
+			"hint": "Compare $\\mathrm{e}^x$ et $x^{10}$ pour $x$ très grand."
+		}
+	],
+	"testSpecs": []
+}
