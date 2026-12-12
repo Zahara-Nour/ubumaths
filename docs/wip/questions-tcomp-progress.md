@@ -6,14 +6,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3905 (lot 8 rangé en prod)._
+_Mis à jour le 2026-12-12, lot 8 relu, publication à lancer._
 
 - **État** : lots 0a-7 publiés (167 / 179 points). Lot 8 « lois à densité » (§ 16, 8 modèles) : brouillons rangés
-  en prod (#3905, `db:migrate` joué), relecture par David.
-- **Prochaine action** : lire les verdicts en base, puis `publier-lot.ts` (simulation, puis `--publier` par David) ;
+  en prod (#3905), relus par David, simulation de publication 8/8.
+- **Prochaine action** : relire en base les 8 modèles `published` après le `--publier` de David ;
   ensuite statistique (201, 202, 331, 327).
-- **En attente de David** : relecture du lot 8 dans
-  `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft`.
+- **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
+/Users/david/Coding/js/ubumaths/scripts/questions/tcomp-8-lois-a-densite --publier`.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
@@ -758,3 +758,6 @@ déjà admis : transaction implicite de `db push`, verrou bref de `disable trigg
 Mergé (#3905). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; relu en prod : les 8 brouillons sur
 leur nœud (notion « Autres lois »), un point chacun. Relecture :
 `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft` (branche « Probabilités »).
+
+Relu par David (« je valide », 2026-12-12), aucun verdict en base. `publier-lot.ts` : simulation 8/8 ; `--publier` à
+lancer par David.
