@@ -276,6 +276,7 @@ export const JAMAIS: readonly string[] = [
 	'grand_prix_teams',
 	'grand_prix_riders',
 	'grand_prix_questions',
+	'grand_prix_flags',
 	'srs_anti_fraud_flags',
 	'short_links',
 	// Clôtures d'année : la ligne garde les identifiants des inscriptions d'élèves, sans clé
