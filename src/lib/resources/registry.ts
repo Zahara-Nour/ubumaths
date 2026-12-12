@@ -79,6 +79,14 @@ export interface ResourceRouteContext {
 	 * rend la référence inerte — le bon comportement hors du cahier partagé.
 	 */
 	shareToken?: string;
+	/**
+	 * Où mène chaque fiche citée, quand le lecteur le sait mieux que la route
+	 * générique : la carte d'un travail à faire de « Mon travail » mène à la
+	 * DISTRIBUTION que retient la ligne (ADR 0053), `null` quand la fiche n'est
+	 * pas encore ouverte à l'élève (référence inerte). Clé : id de la fiche, en
+	 * minuscules. Fiche absente de la table : route générique.
+	 */
+	worksheetLinks?: Readonly<Record<string, string | null>>;
 }
 
 /**
@@ -244,7 +252,10 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/contenu/worksheets/[id]', { id }),
 			// L'élève n'atteint pas une fiche mais la DISTRIBUTION qui le concerne :
 			// cette route fait la traduction et redirige.
-			student: (id) => resolve('/(protected)/dashboard/student/worksheets/fiche/[id]', { id }),
+			student: (id, { worksheetLinks }) =>
+				worksheetLinks && id.toLowerCase() in worksheetLinks
+					? worksheetLinks[id.toLowerCase()]
+					: resolve('/(protected)/dashboard/student/worksheets/fiche/[id]', { id }),
 			admin: null,
 			// Lisible SANS COMPTE, mais seulement par le lien de consultation du
 			// cahier — et seulement si la fiche y est CITÉE, ce que la base vérifie.

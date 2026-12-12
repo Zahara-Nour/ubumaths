@@ -23,6 +23,8 @@ export interface InternalLinkReader {
 	classId?: string;
 	/** Jeton du cahier partagé, quand la lecture se fait par ce lien. */
 	shareToken?: string;
+	/** Où mène chaque fiche citée (`ResourceRouteContext.worksheetLinks`). */
+	worksheetLinks?: Readonly<Record<string, string | null>>;
 }
 
 const INTERNAL_LINK_KEY = Symbol('markdown-internal-links');
