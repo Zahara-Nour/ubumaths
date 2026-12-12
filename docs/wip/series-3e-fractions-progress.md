@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : relecture validée par David (« je valide », en bloc, 0 verdict en base) ; `publier-lot` en simulation :
-  17 brouillons passent · **Prochaine action** : après la publication, worktree `series-3e-fractions`, générer le
-  fichier des séries `scripts/series/chapitres/3-fractions.json` (§ 5 du skill), simulation, essai local · **En
-  attente de David** : `publier-lot.ts --publier` · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre
-  de classe lié · **Worktree / branche** : aucun.
+- **État** : 17 modèles publiés (`publier-lot --publier`, David) ; fichier `scripts/series/chapitres/3-fractions.json`
+  (14 séries, 108 questions) commité sur la branche ; simulation prod : 14 prêtes, 0 refus ; essai local fait ·
+  **Prochaine action** : après l'écriture par David, vérifier en prod (14 séries, 14 rattachements, 0
+  publication : 0 chapitre lié), commiter les ids, PR, merge, puis § 6 (journal d'année, versement) · **En attente
+  de David** : `creer-series-chapitre --publier` (chemins absolus du worktree) · **Pièges en cours** : 0 chapitre de
+  classe lié · **Worktree / branche** : `ubumaths-wt-series-3e-fractions`, `data/series-3e-fractions-fichier`.
 
 ---
 
@@ -161,3 +162,11 @@ C7, M4, M5, M6, A1, M7, M8, M9.
   / 3-003). Relecture demandée.
 - 2026-12-13 : relecture validée par David (« je valide »), sans verdict par modèle en base. `publier-lot` en
   simulation : 17 brouillons passent le contrôle.
+- 2026-12-13 : 17/17 publiés par David. Fichier des séries généré
+  (`docs/wip/questions/series-3e-fractions-fichier.py`) : 14 séries, 108 questions. Simulation prod : 14 prêtes,
+  0 refus. Essai local (classe « 3e (essai) » et modèle « Fractions 3e (essai) » créés en local, 17 brouillons
+  locaux publiés, 10 modèles absents en local retirés de la copie, série « Partages et rencontres » vide donc
+  ôtée) : 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof (`pnpm voir --compte prof`) :
+  Préparation (2 séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+  Piège de l'essai : la section « Préparation » du chapitre de classe doit avoir `source_id` = celle du modèle,
+  sinon « absente du chapitre (diffusion ratée) » ; à mettre dans le skill au § 6.
