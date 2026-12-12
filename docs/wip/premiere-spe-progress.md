@@ -5,8 +5,7 @@
 _Mis à jour le 2026-12-12, chapitre 1 fait (#3915, #3917)._
 
 - **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1, 2, 3, 4, 6 · **Prochaine action** :
-  `/series-chapitre 1_SPE` → ch. 5, Trigonométrie (`series-1spe-trigonometrie`) · **En attente de David** : tag
-  1SPE-244 sur `f8ccc8b6` (vrai ou faux du second degré, sans point) · **Pièges en cours** : modèles de chapitre
+  `/series-chapitre 1_SPE` → ch. 5, Trigonométrie (`series-1spe-trigonometrie`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre
   sans chapitre de classe lié (les séries y arriveront au lien) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
