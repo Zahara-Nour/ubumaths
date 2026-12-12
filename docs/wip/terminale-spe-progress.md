@@ -5,11 +5,11 @@
 _Mis à jour le 2026-12-12, modèles créés en prod._
 
 - **État** : 14 modèles de chapitre `T_SPE` en prod (vides, sauf les 13 séries de « Continuité ») ; répartition
-  des points du programme proposée ; skill `series-chapitre` amendé (journal d'année, approfondissements,
-  Préparation, validations 1 et 2 réunies à l'essai) · **Prochaine action** : nouvelle session,
-  `/series-chapitre T_SPE` (chapitre 1) · **En attente de David** : validation de la répartition des points ;
-  manière de baliser les modèles de chapitre avec leurs points · **Pièges en cours** : le script des séries ne
-  range pas une série dans la section Préparation · **Worktree / branche** : aucun (journal sur `main`).
+  des points **validée** (2026-12-12) ; skill `series-chapitre` amendé ; balisage des modèles par leurs points :
+  option (a) choisie, un vrai lien modèle de chapitre ↔ points dans l'appli · **Prochaine action** : deux
+  sessions indépendantes : `/series-chapitre T_SPE` (chapitre 1) et le chantier `points-modele-chapitre`
+  (phase 0, ADR, question d'accès, migration) · **En attente de David** : rien · **Pièges en cours** : le script des
+  séries ne range pas une série dans la section Préparation · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -85,7 +85,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 13  | Calcul intégral                  | à faire                                                                                                          | `series-tspe-integrales`       |
 | 14  | Loi des grands nombres           | à faire                                                                                                          | `series-tspe-grands-nombres`   |
 
-## Répartition des points du programme entre les chapitres (proposée le 2026-12-12)
+## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
 
 326 points `T_SPE` en prod. **Règle par défaut : la rubrique du BO donne le chapitre** (un chapitre = une
 rubrique, sauf la géométrie dans l'espace, déjà calée sur les trois rubriques du BO). Exceptions :
@@ -107,7 +107,8 @@ méthode de Newton (TSPE-396 Suites, TSPE-434 Continuité) : chacune dans son ch
 ## Décisions pour le skill `series-chapitre` (David, 2026-12-12)
 
 1. Répartition des points ci-dessus, faite une fois pour l'année ; les points doivent aussi **baliser** les
-   modèles de chapitre (comment : question ouverte, voir plus bas).
+   modèles de chapitre : **(a) un vrai lien modèle de chapitre ↔ points du programme dans l'appli** (code,
+   migration, ADR), chantier `points-modele-chapitre`. En attendant, la répartition de ce journal fait foi.
 2. Le skill suit l'ordre de l'année : il prend le premier chapitre non coché du tableau ci-dessus.
 3. Approfondissements possibles (hors exemples d'algorithme, qui ont déjà leur type) : une série à part par
    partie, hors bilan.
