@@ -1,0 +1,340 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "3-003"
+	},
+	"title": "Ce qui reste de la tarte",
+	"description": "Additionner et soustraire des fractions dans un partage : Paul 2/5, Léa 3/8 → il reste 9/40 ; de combien Paul a-t-il mangé de plus",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Paul mange les $\\dfrac{{{a}}}{{{b}}}$ d'une tarte, et Léa les $\\dfrac{{{c}}}{{{d}}}$.\n\nQuelle fraction de la tarte reste-t-il ? Donne une fraction irréductible.\n\n$?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..14"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:(b*d-a*d-c*b)/gcd(b*d-a*d-c*b,b*d)}}}{{{eval:(b*d)/gcd(b*d-a*d-c*b,b*d)}}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{eval:a*d+c*b}}}{{{eval:b*d}}}",
+							"message": "C'est la part mangée : la question demande ce qui reste.",
+							"label": "Part mangée au lieu du reste"
+						},
+						{
+							"answer": "\\dfrac{{{eval:b+d-a-c}}}{{{eval:b+d}}}",
+							"message": "On n'additionne pas les dénominateurs : mets d'abord les fractions au même dénominateur.",
+							"label": "Numérateurs et dénominateurs additionnés"
+						},
+						{
+							"answer": "\\dfrac{{{eval:b-a}}}{{{b}}}",
+							"message": "Tu as oublié la part de Léa.",
+							"label": "Part de Léa oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ensemble, ils mangent $\\dfrac{{{a}}}{{{b}}}+\\dfrac{{{c}}}{{{d}}}=\\dfrac{{{eval:a*d}}}{{{eval:b*d}}}+\\dfrac{{{eval:c*b}}}{{{eval:b*d}}}=\\dfrac{{{eval:a*d+c*b}}}{{{eval:b*d}}}$ de la tarte.",
+					"Il reste $1-\\dfrac{{{eval:a*d+c*b}}}{{{eval:b*d}}}{{if:gcd(b*d-a*d-c*b,b*d)==1|=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:b*d-a*d-c*b}}}{{{eval:b*d}}}}|=\\dfrac{{{eval:b*d-a*d-c*b}}}{{{eval:b*d}}}=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:(b*d-a*d-c*b)/gcd(b*d-a*d-c*b,b*d)}}}{{{eval:(b*d)/gcd(b*d-a*d-c*b,b*d)}}}}}}$ de la tarte."
+				]
+			},
+			"hint": "La tarte entière, c'est $1$. Pour additionner deux fractions, mets-les d'abord au même dénominateur.",
+			"conditions": ["a<b", "c<d", "gcd(a,b)==1", "gcd(c,d)==1", "a*d+c*b<b*d"]
+		},
+		{
+			"statement": "Paul mange les $\\dfrac{{{a}}}{{{b}}}$ d'une tarte, et Léa les $\\dfrac{{{c}}}{{{d}}}$.\n\nQuelle fraction de la tarte reste-t-il ? Donne une fraction irréductible.\n\n$?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "d",
+					"expression": "4..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:(b*d-a*d-c*b)/gcd(b*d-a*d-c*b,b*d)}}}{{{eval:(b*d)/gcd(b*d-a*d-c*b,b*d)}}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{eval:a*d+c*b}}}{{{eval:b*d}}}",
+							"message": "C'est la part mangée : la question demande ce qui reste.",
+							"label": "Part mangée au lieu du reste"
+						},
+						{
+							"answer": "\\dfrac{{{eval:b+d-a-c}}}{{{eval:b+d}}}",
+							"message": "On n'additionne pas les dénominateurs : mets d'abord les fractions au même dénominateur.",
+							"label": "Numérateurs et dénominateurs additionnés"
+						},
+						{
+							"answer": "\\dfrac{{{eval:b-a}}}{{{b}}}",
+							"message": "Tu as oublié la part de Léa.",
+							"label": "Part de Léa oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ensemble, ils mangent $\\dfrac{{{a}}}{{{b}}}+\\dfrac{{{c}}}{{{d}}}=\\dfrac{{{eval:a*d}}}{{{eval:b*d}}}+\\dfrac{{{eval:c*b}}}{{{eval:b*d}}}=\\dfrac{{{eval:a*d+c*b}}}{{{eval:b*d}}}$ de la tarte.",
+					"Il reste $1-\\dfrac{{{eval:a*d+c*b}}}{{{eval:b*d}}}{{if:gcd(b*d-a*d-c*b,b*d)==1|=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:b*d-a*d-c*b}}}{{{eval:b*d}}}}|=\\dfrac{{{eval:b*d-a*d-c*b}}}{{{eval:b*d}}}=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:(b*d-a*d-c*b)/gcd(b*d-a*d-c*b,b*d)}}}{{{eval:(b*d)/gcd(b*d-a*d-c*b,b*d)}}}}}}$ de la tarte."
+				]
+			},
+			"hint": "La tarte entière, c'est $1$. Pour additionner deux fractions, mets-les d'abord au même dénominateur.",
+			"conditions": [
+				"b<d",
+				"gcd(b,d)==1",
+				"a<b",
+				"c<d",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d+c*b<b*d"
+			]
+		},
+		{
+			"statement": "Paul mange les $\\dfrac{{{a}}}{{{b}}}$ d'une tarte, et Léa les $\\dfrac{{{c}}}{{{d}}}$.\n\nQuelle fraction de la tarte Paul a-t-il mangée de plus que Léa ? Donne une fraction irréductible.\n\n$?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "d",
+					"expression": "4..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:(a*d-c*b)/gcd(a*d-c*b,b*d)}}}{{{eval:(b*d)/gcd(a*d-c*b,b*d)}}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{eval:a-c}}}{{{eval:b-d}}}",
+							"message": "On ne soustrait pas les dénominateurs : mets d'abord les fractions au même dénominateur.",
+							"label": "Numérateurs et dénominateurs soustraits"
+						},
+						{
+							"answer": "\\dfrac{{{eval:a*d+c*b}}}{{{eval:b*d}}}",
+							"message": "Tu as additionné les deux parts : la question demande l'écart entre elles.",
+							"label": "Somme au lieu de différence"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au même dénominateur : $\\dfrac{{{a}}}{{{b}}}=\\dfrac{{{eval:a*d}}}{{{eval:b*d}}}$ et $\\dfrac{{{c}}}{{{d}}}=\\dfrac{{{eval:c*b}}}{{{eval:b*d}}}$.",
+					"Paul a mangé $\\dfrac{{{eval:a*d}}}{{{eval:b*d}}}-\\dfrac{{{eval:c*b}}}{{{eval:b*d}}}{{if:gcd(a*d-c*b,b*d)==1|=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*d-c*b}}}{{{eval:b*d}}}}|=\\dfrac{{{eval:a*d-c*b}}}{{{eval:b*d}}}=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:(a*d-c*b)/gcd(a*d-c*b,b*d)}}}{{{eval:(b*d)/gcd(a*d-c*b,b*d)}}}}}}$ de la tarte de plus que Léa."
+				]
+			},
+			"hint": "« De plus que » : c'est une soustraction. Mets d'abord les deux fractions au même dénominateur.",
+			"conditions": [
+				"b<d",
+				"gcd(b,d)==1",
+				"a<b",
+				"c<d",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d>c*b",
+				"a*d+c*b<=b*d",
+				"a!=c"
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1/3 et 1/6 : il reste 1/2",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["\\dfrac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : part mangée 5/8 au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"m": "2",
+				"d": "8",
+				"a": "1",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part mangée : la question demande ce qui reste."
+			}
+		},
+		{
+			"description": "1/4 et 3/8 : il reste 3/8",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"m": "2",
+				"d": "8",
+				"a": "1",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (4+8−1−3)/(4+8) = 8/12",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"m": "2",
+				"d": "8",
+				"a": "1",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{8}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les dénominateurs : mets d'abord les fractions au même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur : part de Léa oubliée, 3/4",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"m": "2",
+				"d": "8",
+				"a": "1",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la part de Léa."
+			}
+		},
+		{
+			"description": "2/5 et 3/8 : il reste 9/40",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"d": "8",
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{9}{40}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 31/40 mangés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"d": "8",
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{31}{40}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part mangée : la question demande ce qui reste."
+			}
+		},
+		{
+			"description": "2/5 − 1/8 = 11/40",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"d": "8",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\dfrac{11}{40}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (2−1)/(5−8)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"d": "8",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\dfrac{1}{-3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les dénominateurs : mets d'abord les fractions au même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur : somme 21/40",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"d": "8",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\dfrac{21}{40}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux parts : la question demande l'écart entre elles."
+			}
+		}
+	]
+}

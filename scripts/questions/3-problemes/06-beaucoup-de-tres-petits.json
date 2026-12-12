@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Beaucoup de très petits",
+	"description": "Produits en notation scientifique : molécules dans 200 gouttes d'eau → 3,4 × 10²³ ; renormaliser ; masse de 5 × 10²² molécules",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une goutte d'eau contient environ ${{eval:m/10;d}} \\times 10^{21}$ molécules d'eau.\n\nCombien de molécules y a-t-il dans ${{eval:c*10^p}}$ gouttes ? Donne le résultat en notation scientifique.\n\n$?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "11..49!m(10)"
+				},
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*c/10;d}}\\times10^{{{eval:21+p}}}",
+					"requiredForm": {
+						"pattern": "a:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "Écris le résultat en notation scientifique : $a \\times 10^{n}$ avec $1 \\leqslant a < 10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*c/10;d}}\\times10^{21}",
+							"message": "Tu as oublié la puissance de $10$ du nombre de gouttes : ${{eval:c*10^p}} = {{c}} \\times 10^{{{p}}}$.",
+							"label": "Puissance de 10 des gouttes oubliée"
+						},
+						{
+							"answer": "{{eval:m*c/10;d}}\\times10^{{{eval:21*p}}}",
+							"message": "On additionne les exposants : $10^{21} \\times 10^{{{p}}} = 10^{21 + {{p}}}$.",
+							"label": "Exposants multipliés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:c*10^p}} = {{c}} \\times 10^{{{p}}}$.",
+					"${{eval:m/10;d}} \\times 10^{21} \\times {{c}} \\times 10^{{{p}}} = {{eval:m*c/10;d}} \\times 10^{21 + {{p}}} = \\textcolor{{{color:primary.0}}}{{{eval:m*c/10;d}} \\times 10^{{{eval:21+p}}}}$."
+				]
+			},
+			"hint": "Écris le nombre de gouttes avec une puissance de $10$, puis multiplie les nombres entre eux et les puissances de $10$ entre elles.",
+			"conditions": ["m*c<100"]
+		},
+		{
+			"statement": "Une goutte d'eau contient environ ${{eval:m/10;d}} \\times 10^{21}$ molécules d'eau.\n\nCombien de molécules y a-t-il dans ${{eval:c*10^p}}$ gouttes ? Donne le résultat en notation scientifique.\n\n$?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "15..49!m(10)"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*c/100;d}}\\times10^{{{eval:22+p}}}",
+					"requiredForm": {
+						"pattern": "a:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "Écris le résultat en notation scientifique : $a \\times 10^{n}$ avec $1 \\leqslant a < 10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*c/100;d}}\\times10^{{{eval:20+p}}}",
+							"message": "En divisant le premier nombre par $10$, on multiplie la puissance de $10$ par $10$ : l'exposant augmente de $1$, il ne diminue pas.",
+							"label": "Exposant corrigé dans le mauvais sens"
+						},
+						{
+							"answer": "{{eval:m*c/100;d}}\\times10^{22}",
+							"message": "Tu as oublié la puissance de $10$ du nombre de gouttes : ${{eval:c*10^p}} = {{c}} \\times 10^{{{p}}}$.",
+							"label": "Puissance de 10 des gouttes oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:m/10;d}} \\times 10^{21} \\times {{c}} \\times 10^{{{p}}} = {{eval:m*c/10;d}} \\times 10^{{{eval:21+p}}}$.",
+					"${{eval:m*c/10;d}}$ n'est pas entre $1$ et $10$ : ${{eval:m*c/10;d}} = {{eval:m*c/100;d}} \\times 10$.",
+					"Donc le résultat est $\\textcolor{{{color:primary.0}}}{{{eval:m*c/100;d}} \\times 10^{{{eval:22+p}}}}$."
+				]
+			},
+			"hint": "Multiplie les nombres entre eux et les puissances de $10$ entre elles ; vérifie ensuite que le premier nombre est entre $1$ et $10$.",
+			"conditions": ["m*c>=100", "mod(m*c,100)!=0"]
+		},
+		{
+			"statement": "Une molécule d'eau a une masse d'environ $3 \\times 10^{-26}~\\unit{kg}$.\n\nQuelle est la masse de ${{c}} \\times 10^{{{p}}}$ molécules d'eau ? Donne le résultat en notation scientifique.\n\n$?~\\unit{kg}$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..9"
+				},
+				{
+					"name": "p",
+					"expression": "20..25"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*c/10;d}}\\times10^{{{eval:p-25}}}",
+					"requiredForm": {
+						"pattern": "a:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "Écris le résultat en notation scientifique : $a \\times 10^{n}$ avec $1 \\leqslant a < 10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*c/10;d}}\\times10^{{{eval:p-26}}}",
+							"message": "${{eval:3*c}}$ n'est pas entre $1$ et $10$ : en le divisant par $10$, l'exposant augmente de $1$.",
+							"label": "Exposant pas corrigé"
+						},
+						{
+							"answer": "{{eval:3*c/10;d}}\\times10^{{{eval:p+27}}}",
+							"message": "$10^{-26} \\times 10^{{{p}}} = 10^{-26 + {{p}}}$ : attention au signe moins.",
+							"label": "Signe moins oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3 \\times 10^{-26} \\times {{c}} \\times 10^{{{p}}} = {{eval:3*c}} \\times 10^{{{eval:p-26}}}$.",
+					"${{eval:3*c}} = {{eval:3*c/10;d}} \\times 10$, donc la masse est $\\textcolor{{{color:primary.0}}}{{{eval:3*c/10;d}} \\times 10^{{{eval:p-25}}}}~\\unit{kg}$."
+				]
+			},
+			"hint": "Masse totale = masse d'une molécule × nombre de molécules."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1,7 × 10²¹ × 200 = 3,4 × 10²³",
+			"variationIndex": 0,
+			"variables": {
+				"m": "17",
+				"c": "2",
+				"p": "2"
+			},
+			"answers": ["3,4\\times10^{23}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme : 34 × 10²² refusé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "17",
+				"c": "2",
+				"p": "2"
+			},
+			"answers": ["34\\times10^{22}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : 3,4 × 10²¹",
+			"variationIndex": 0,
+			"variables": {
+				"m": "17",
+				"c": "2",
+				"p": "2"
+			},
+			"answers": ["3,4\\times10^{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la puissance de $10$ du nombre de gouttes : $200 = 2 \\times 10^{2}$."
+			}
+		},
+		{
+			"description": "Erreur : 3,4 × 10⁴²",
+			"variationIndex": 0,
+			"variables": {
+				"m": "17",
+				"c": "2",
+				"p": "2"
+			},
+			"answers": ["3,4\\times10^{42}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On additionne les exposants : $10^{21} \\times 10^{2} = 10^{21 + 2}$."
+			}
+		},
+		{
+			"description": "2,5 × 10²¹ × 50 = 1,25 × 10²³",
+			"variationIndex": 1,
+			"variables": {
+				"m": "25",
+				"c": "5",
+				"p": "1"
+			},
+			"answers": ["1,25\\times10^{23}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "3,5 × 10²¹ × 600 = 2,1 × 10²⁴",
+			"variationIndex": 1,
+			"variables": {
+				"m": "35",
+				"c": "6",
+				"p": "2"
+			},
+			"answers": ["2,1\\times10^{24}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2,1 × 10²²",
+			"variationIndex": 1,
+			"variables": {
+				"m": "35",
+				"c": "6",
+				"p": "2"
+			},
+			"answers": ["2,1\\times10^{22}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En divisant le premier nombre par $10$, on multiplie la puissance de $10$ par $10$ : l'exposant augmente de $1$, il ne diminue pas."
+			}
+		},
+		{
+			"description": "5 × 10²² molécules : 1,5 × 10⁻³ kg",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"p": "22"
+			},
+			"answers": ["1,5\\times10^{-3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1,5 × 10⁻⁴",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"p": "22"
+			},
+			"answers": ["1,5\\times10^{-4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$15$ n'est pas entre $1$ et $10$ : en le divisant par $10$, l'exposant augmente de $1$."
+			}
+		},
+		{
+			"description": "Erreur : 1,5 × 10⁴⁹",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5",
+				"p": "22"
+			},
+			"answers": ["1,5\\times10^{49}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10^{-26} \\times 10^{22} = 10^{-26 + 22}$ : attention au signe moins."
+			}
+		}
+	]
+}

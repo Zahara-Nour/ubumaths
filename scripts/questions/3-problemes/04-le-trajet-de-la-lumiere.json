@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Le trajet de la lumière",
+	"description": "Durée et distance parcourues par la lumière : 150 millions de km à 3 × 10⁸ m/s → 500 s ; distance en notation scientifique à partir d'une durée",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La lumière parcourt $3 \\times 10^{8}~\\unit{m}$ par seconde. Une sonde spatiale se trouve à ${{D}}$ millions de kilomètres de la Terre.\n\nCombien de secondes met un signal lumineux pour aller de la Terre à la sonde ?\n\n$?~\\unit{s}$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10..90"
+				},
+				{
+					"name": "D",
+					"expression": "eval:3*k"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/100;d}}",
+							"message": "Les kilomètres n'ont pas été convertis en mètres : $1~\\unit{km} = 10^{3}~\\unit{m}$.",
+							"label": "Kilomètres non convertis"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance en mètres : ${{D}}$ millions de km $= {{D}} \\times 10^{6} \\times 10^{3}~\\unit{m} = {{D}} \\times 10^{9}~\\unit{m}$.",
+					"Durée $=$ distance $\\div$ vitesse : $\\dfrac{ {{D}} \\times 10^{9}}{3 \\times 10^{8}} = {{k}} \\times 10^{1} = \\textcolor{{{color:primary.0}}}{{{eval:10*k}}}~\\unit{s}$."
+				]
+			},
+			"hint": "Durée = distance ÷ vitesse, avec la distance et la vitesse dans la même unité de longueur."
+		},
+		{
+			"statement": "La lumière parcourt $3 \\times 10^{8}~\\unit{m}$ par seconde. Une planète se trouve à ${{eval:m/10;d}} \\times 10^{8}~\\unit{km}$ du Soleil.\n\nCombien de temps met la lumière du Soleil pour l'atteindre ? Arrondis à la seconde.\n\n$?~\\unit{s}$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "11..99!m(3)"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*m/3)}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En mètres : ${{eval:m/10;d}} \\times 10^{8}~\\unit{km} = {{eval:m/10;d}} \\times 10^{11}~\\unit{m}$.",
+					"Durée : $\\dfrac{ {{eval:m/10;d}} \\times 10^{11}}{3 \\times 10^{8}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:round(100*m/3)}}}~\\unit{s}$."
+				]
+			},
+			"hint": "Durée = distance ÷ vitesse. Convertis d'abord les kilomètres en mètres."
+		},
+		{
+			"statement": "La lumière parcourt $3 \\times 10^{5}~\\unit{km}$ par seconde. Un signal radio, qui va à la même vitesse, met ${{m}}$ minutes pour aller de la Terre à une sonde.\n\nÀ quelle distance de la Terre est la sonde ? Donne le résultat en kilomètres, en notation scientifique.\n\n$?~\\unit{km}$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:18*m/10;d}}\\times10^{7}",
+					"requiredForm": {
+						"pattern": "a:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "Écris le résultat en notation scientifique : $a \\times 10^{n}$ avec $1 \\leqslant a < 10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*m}}\\times10^{5}",
+							"message": "La vitesse est donnée par seconde : convertis les minutes en secondes.",
+							"label": "Minutes non converties"
+						},
+						{
+							"answer": "{{eval:18*m/10;d}}\\times10^{10}",
+							"message": "La vitesse est en kilomètres par seconde : le résultat est déjà en kilomètres.",
+							"label": "Conversion en mètres en trop"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ minutes $= {{eval:60*m}}$ secondes.",
+					"Distance $=$ vitesse $\\times$ durée : $3 \\times 10^{5} \\times {{eval:60*m}} = {{eval:180*m}} \\times 10^{5} = \\textcolor{{{color:primary.0}}}{{{eval:18*m/10;d}} \\times 10^{7}}~\\unit{km}$."
+				]
+			},
+			"hint": "Distance = vitesse × durée, avec la durée en secondes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Soleil, 150 millions de km : 500 s",
+			"variationIndex": 0,
+			"variables": {
+				"k": "50",
+				"D": "150"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : km non convertis, 0,5",
+			"variationIndex": 0,
+			"variables": {
+				"k": "50",
+				"D": "150"
+			},
+			"answers": ["0,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les kilomètres n'ont pas été convertis en mètres : $1~\\unit{km} = 10^{3}~\\unit{m}$."
+			}
+		},
+		{
+			"description": "1,6 × 10⁸ km : ≈ 533 s",
+			"variationIndex": 1,
+			"variables": {
+				"m": "16"
+			},
+			"answers": ["533"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2,2 × 10⁸ km : ≈ 733 s",
+			"variationIndex": 1,
+			"variables": {
+				"m": "22"
+			},
+			"answers": ["733"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 734",
+			"variationIndex": 1,
+			"variables": {
+				"m": "22"
+			},
+			"answers": ["734"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 minutes : 5,4 × 10⁷ km",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["5,4\\times10^{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme : 54 × 10⁶ refusé",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["54\\times10^{6}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : 9 × 10⁵ (minutes)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["9\\times10^{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La vitesse est donnée par seconde : convertis les minutes en secondes."
+			}
+		},
+		{
+			"description": "Erreur : 5,4 × 10¹⁰ (en m)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["5,4\\times10^{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La vitesse est en kilomètres par seconde : le résultat est déjà en kilomètres."
+			}
+		}
+	]
+}

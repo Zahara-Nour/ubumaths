@@ -1,0 +1,286 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "3-003"
+	},
+	"title": "Une partie, puis une partie du reste",
+	"description": "Fraction d'une quantité en deux temps : 80 bouquets, les 3/4 le matin, les 2/5 du reste l'après-midi → 8 bouquets, soit 1/10 du départ",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un fleuriste a ${{N}}$ bouquets. Il en vend les $\\dfrac{{{a}}}{{{b}}}$ le matin, puis les $\\dfrac{{{c}}}{{{d}}}$ du reste l'après-midi.\n\nCombien de bouquets a-t-il vendus l'après-midi ?\n\n$?$ bouquets",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*b*d"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(b-a)*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*b*c}}",
+							"message": "Les $\\dfrac{{{c}}}{{{d}}}$ portent sur le reste, pas sur tous les bouquets.",
+							"label": "Fraction prise du total au lieu du reste"
+						},
+						{
+							"answer": "{{eval:k*(b-a)*d}}",
+							"message": "C'est ce qui reste après le matin : il faut encore en prendre les $\\dfrac{{{c}}}{{{d}}}$.",
+							"label": "Reste du matin donné"
+						},
+						{
+							"answer": "{{eval:k*(b-a)*(d-c)}}",
+							"message": "C'est ce qui reste le soir, pas ce qui est vendu l'après-midi.",
+							"label": "Reste du soir donné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le matin, il reste $1-\\dfrac{{{a}}}{{{b}}}=\\dfrac{{{eval:b-a}}}{{{b}}}$ des bouquets, soit $\\dfrac{{{eval:b-a}}}{{{b}}}\\times {{N}} = {{eval:k*(b-a)*d}}$ bouquets.",
+					"L'après-midi, il vend les $\\dfrac{{{c}}}{{{d}}}$ de ce reste : $\\dfrac{{{c}}}{{{d}}}\\times {{eval:k*(b-a)*d}} = \\textcolor{{{color:primary.0}}}{{{eval:k*(b-a)*c}}}$ bouquets."
+				]
+			},
+			"hint": "Cherche d'abord combien de bouquets il reste après le matin : l'après-midi, la fraction porte sur ce reste.",
+			"conditions": ["a<b", "c<d", "gcd(a,b)==1", "gcd(c,d)==1", "N>=24", "N<=200"]
+		},
+		{
+			"statement": "Un fleuriste a ${{N}}$ bouquets. Il en vend les $\\dfrac{{{a}}}{{{b}}}$ le matin, puis les $\\dfrac{{{c}}}{{{d}}}$ du reste l'après-midi.\n\nQuelle fraction du nombre de bouquets de départ a-t-il vendue l'après-midi ? Donne une fraction irréductible.\n\n$?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "N",
+					"expression": "eval:k*b*d"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:((b-a)*c)/gcd((b-a)*c,b*d)}}}{{{eval:(b*d)/gcd((b-a)*c,b*d)}}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{c}}}{{{d}}}",
+							"message": "Les $\\dfrac{{{c}}}{{{d}}}$ portent sur le reste, pas sur tous les bouquets.",
+							"label": "Fraction prise du total au lieu du reste"
+						},
+						{
+							"answer": "\\dfrac{{{eval:b-a}}}{{{b}}}",
+							"message": "C'est la part qui reste après le matin, pas celle vendue l'après-midi.",
+							"label": "Reste du matin donné"
+						},
+						{
+							"answer": "\\dfrac{{{eval:(b-a)*(d-c)}}}{{{eval:b*d}}}",
+							"message": "C'est la part qui reste le soir, pas celle vendue l'après-midi.",
+							"label": "Reste du soir donné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après le matin, il reste $\\dfrac{{{eval:b-a}}}{{{b}}}$ des bouquets.",
+					"L'après-midi, il vend les $\\dfrac{{{c}}}{{{d}}}$ de ce reste : $\\dfrac{{{c}}}{{{d}}}\\times\\dfrac{{{eval:b-a}}}{{{b}}}{{if:gcd((b-a)*c,b*d)==1|=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:(b-a)*c}}}{{{eval:b*d}}}}|=\\dfrac{{{eval:(b-a)*c}}}{{{eval:b*d}}}=\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:((b-a)*c)/gcd((b-a)*c,b*d)}}}{{{eval:(b*d)/gcd((b-a)*c,b*d)}}}}}}$."
+				]
+			},
+			"hint": "Prendre les $\\dfrac{{{c}}}{{{d}}}$ d'une part, c'est multiplier cette part par $\\dfrac{{{c}}}{{{d}}}$.",
+			"conditions": ["a<b", "c<d", "gcd(a,b)==1", "gcd(c,d)==1", "N>=24", "N<=200"]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "80 bouquets, 3/4 puis 2/5 du reste : 8",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2/5 de 80 = 32",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $\\dfrac{2}{5}$ portent sur le reste, pas sur tous les bouquets."
+			}
+		},
+		{
+			"description": "Erreur : reste du matin, 20",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui reste après le matin : il faut encore en prendre les $\\dfrac{2}{5}$."
+			}
+		},
+		{
+			"description": "Erreur : reste du soir, 12",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui reste le soir, pas ce qui est vendu l'après-midi."
+			}
+		},
+		{
+			"description": "Fraction : 1/10",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["\\dfrac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction non réduite 2/20 : forme",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["\\dfrac{2}{20}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : 2/5",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["\\dfrac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $\\dfrac{2}{5}$ portent sur le reste, pas sur tous les bouquets."
+			}
+		},
+		{
+			"description": "Erreur : 1/4",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["\\dfrac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part qui reste après le matin, pas celle vendue l'après-midi."
+			}
+		},
+		{
+			"description": "Erreur : 3/20",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2",
+				"k": "4",
+				"N": "80"
+			},
+			"answers": ["\\dfrac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part qui reste le soir, pas celle vendue l'après-midi."
+			}
+		}
+	]
+}

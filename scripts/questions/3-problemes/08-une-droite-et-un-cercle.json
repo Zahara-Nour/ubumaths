@@ -1,0 +1,300 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Une droite et un cercle",
+	"description": "Position d'une droite et d'un cercle selon la distance au centre ; longueur de la corde par Pythagore : r = 5, d = 3 → AB = 8 ; valeur exacte 2√21",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un cercle a pour centre $O$ et pour rayon ${{r}}~\\unit{cm}$. Une droite passe à ${{d}}~\\unit{cm}$ du point $O$.\n\nCombien la droite et le cercle ont-ils de points communs ?\n\n```choix\n- deux\n- un seul\n- aucun\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "d",
+					"expression": "eval:r+(t-1)*u"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare la distance de $O$ à la droite (${{d}}~\\unit{cm}$) au rayon (${{r}}~\\unit{cm}$).",
+					"{{if:t==0|La distance est plus petite que le rayon : la droite coupe le cercle en $\\textcolor{{{color:primary.0}}}{\\text{deux points}}$.|{{if:t==1|La distance est égale au rayon : la droite touche le cercle en $\\textcolor{{{color:primary.0}}}{\\text{un seul point}}$ (elle est tangente).|La distance est plus grande que le rayon : la droite et le cercle n'ont $\\textcolor{{{color:primary.0}}}{\\text{aucun point commun}}$.}}}}"
+				]
+			},
+			"hint": "Compare la distance du centre à la droite avec le rayon du cercle."
+		},
+		{
+			"statement": "Un cercle a pour centre $O$ et pour rayon ${{r}}~\\unit{cm}$. Une droite passe à ${{d}}~\\unit{cm}$ du point $O$.\n\nLa droite coupe le cercle en deux points $A$ et $B$. Quelle est la longueur $AB$ ?\n\n$AB = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:5*(1-min(abs(w-0),1))+13*(1-min(abs(w-1),1))+13*(1-min(abs(w-2),1))+10*(1-min(abs(w-3),1))+17*(1-min(abs(w-4),1))+25*(1-min(abs(w-5),1))"
+				},
+				{
+					"name": "d",
+					"expression": "eval:4*(1-min(abs(w-0),1))+5*(1-min(abs(w-1),1))+12*(1-min(abs(w-2),1))+8*(1-min(abs(w-3),1))+8*(1-min(abs(w-4),1))+7*(1-min(abs(w-5),1))"
+				},
+				{
+					"name": "h",
+					"expression": "eval:3*(1-min(abs(w-0),1))+12*(1-min(abs(w-1),1))+5*(1-min(abs(w-2),1))+6*(1-min(abs(w-3),1))+15*(1-min(abs(w-4),1))+24*(1-min(abs(w-5),1))"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}",
+							"message": "C'est la moitié de $AB$ : le pied $H$ de la perpendiculaire est le milieu de la corde.",
+							"label": "Oubli du × 2"
+						},
+						{
+							"answer": "{{eval:2*(r-d)}}",
+							"message": "Utilise le triangle rectangle $OHA$ et le théorème de Pythagore.",
+							"label": "Différence des longueurs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Soit $H$ le pied de la perpendiculaire à la droite passant par $O$ : $OH = {{d}}$ et $H$ est le milieu de $[AB]$.",
+					"Dans le triangle $OHA$ rectangle en $H$ : $HA^{2} = OA^{2} - OH^{2} = {{eval:r*r}} - {{eval:d*d}} = {{eval:h*h}}$, donc $HA = \\sqrt{ {{eval:h*h}}} = {{h}}$.",
+					"$AB = 2 \\times {{h}} = \\textcolor{{{color:primary.0}}}{{{eval:2*h}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Trace le rayon $[OA]$ et la perpendiculaire à la droite passant par $O$ : tu obtiens un triangle rectangle."
+		},
+		{
+			"statement": "Un cercle a pour centre $O$ et pour rayon ${{r}}~\\unit{cm}$. Une droite passe à ${{d}}~\\unit{cm}$ du point $O$.\n\nLa droite coupe le cercle en deux points $A$ et $B$. Quelle est la valeur exacte de la longueur $AB$ ?\n\n$AB = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:r*r-d*d"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{ {{N}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{N}} }",
+							"message": "C'est la moitié de $AB$ : le pied $H$ de la perpendiculaire est le milieu de la corde.",
+							"label": "Oubli du × 2"
+						},
+						{
+							"answer": "2\\sqrt{ {{eval:r*r+d*d}} }",
+							"message": "Dans le triangle rectangle, $OA$ est l'hypoténuse : $HA^{2} = OA^{2} - OH^{2}$.",
+							"label": "Carrés additionnés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Soit $H$ le pied de la perpendiculaire à la droite passant par $O$ : $OH = {{d}}$ et $H$ est le milieu de $[AB]$.",
+					"Dans le triangle $OHA$ rectangle en $H$ : $HA^{2} = {{eval:r*r}} - {{eval:d*d}} = {{N}}$, donc $HA = \\sqrt{ {{N}} }$.",
+					"$AB = \\textcolor{{{color:primary.0}}}{2\\sqrt{ {{N}} }}~\\unit{cm}$."
+				]
+			},
+			"hint": "Trace le rayon $[OA]$ et la perpendiculaire à la droite passant par $O$ : tu obtiens un triangle rectangle.",
+			"conditions": [
+				"d<r",
+				"mod(N,4)!=0",
+				"mod(N,9)!=0",
+				"mod(N,25)!=0",
+				"mod(N,49)!=0",
+				"floor(sqrt(N))^2!=N"
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "r = 5, d = 3 : deux points",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"u": "2",
+				"t": "0",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "r = 5, d = 3 : « aucun » faux",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"u": "2",
+				"t": "0",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "r = 5, d = 5 : un seul point",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"u": "2",
+				"t": "1",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "r = 5, d = 7 : aucun",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"u": "2",
+				"t": "2",
+				"d": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "r = 5, d = 4 : AB = 6",
+			"variationIndex": 1,
+			"variables": {
+				"w": "0",
+				"r": "5",
+				"d": "4",
+				"h": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 3",
+			"variationIndex": 1,
+			"variables": {
+				"w": "0",
+				"r": "5",
+				"d": "4",
+				"h": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de $AB$ : le pied $H$ de la perpendiculaire est le milieu de la corde."
+			}
+		},
+		{
+			"description": "r = 13, d = 5 : AB = 24",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "13",
+				"d": "5",
+				"h": "12"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2 × (13 − 5) = 16",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "13",
+				"d": "5",
+				"h": "12"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise le triangle rectangle $OHA$ et le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "r = 5, d = 2 : 2√21",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"d": "2",
+				"N": "21"
+			},
+			"answers": ["2\\sqrt{21}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : √21",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"d": "2",
+				"N": "21"
+			},
+			"answers": ["\\sqrt{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de $AB$ : le pied $H$ de la perpendiculaire est le milieu de la corde."
+			}
+		},
+		{
+			"description": "Erreur : 2√29",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"d": "2",
+				"N": "21"
+			},
+			"answers": ["2\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le triangle rectangle, $OA$ est l'hypoténuse : $HA^2 = OA^2 - OH^2$."
+			}
+		}
+	]
+}

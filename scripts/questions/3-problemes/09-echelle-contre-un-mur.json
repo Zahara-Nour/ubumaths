@@ -1,0 +1,227 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Échelle contre un mur",
+	"description": "Racine carrée et Pythagore en situation : échelle de 5 m, pied à 1,5 m → 4,77 m ; hauteur d'un écran",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une échelle de ${{eval:L;d}}~\\unit{m}$ est posée contre un mur vertical. Son pied est à ${{eval:a;d}}~\\unit{m}$ du mur.\n\nÀ quelle hauteur le haut de l'échelle touche-t-il le mur ?\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..5"
+				},
+				{
+					"name": "L",
+					"expression": "eval:(50*(1-min(abs(w-0),1))+50*(1-min(abs(w-1),1))+25*(1-min(abs(w-2),1))+25*(1-min(abs(w-3),1))+65*(1-min(abs(w-4),1))+30*(1-min(abs(w-5),1)))/10"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(30*(1-min(abs(w-0),1))+40*(1-min(abs(w-1),1))+15*(1-min(abs(w-2),1))+7*(1-min(abs(w-3),1))+25*(1-min(abs(w-4),1))+18*(1-min(abs(w-5),1)))/10"
+				},
+				{
+					"name": "h",
+					"expression": "eval:(40*(1-min(abs(w-0),1))+30*(1-min(abs(w-1),1))+20*(1-min(abs(w-2),1))+24*(1-min(abs(w-3),1))+60*(1-min(abs(w-4),1))+24*(1-min(abs(w-5),1)))/10"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*L-a*a;d}}",
+							"message": "C'est le carré de la hauteur : prends sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:L-a;d}}",
+							"message": "Utilise le théorème de Pythagore dans le triangle rectangle.",
+							"label": "Différence des longueurs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'échelle, le mur et le sol forment un triangle rectangle ; l'échelle en est l'hypoténuse.",
+					"$h^{2} = {{eval:L;d}}^{2} - {{eval:a;d}}^{2} = {{eval:L*L;d}} - {{eval:a*a;d}} = {{eval:L*L-a*a;d}}$, donc $h = \\sqrt{ {{eval:L*L-a*a;d}}} = \\textcolor{{{color:primary.0}}}{{{eval:h;d}}}~\\unit{m}$."
+				]
+			},
+			"hint": "L'échelle, le mur et le sol forment un triangle rectangle : lequel de ses côtés est l'hypoténuse ?"
+		},
+		{
+			"statement": "Une échelle de ${{eval:l/2;d}}~\\unit{m}$ est posée contre un mur vertical. Son pied est à ${{eval:q/10;d}}~\\unit{m}$ du mur.\n\nÀ quelle hauteur le haut de l'échelle touche-t-il le mur ? Arrondis au centimètre.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "6..12"
+				},
+				{
+					"name": "q",
+					"expression": "8..20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*sqrt(l*l/4-q*q/100))/100;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'échelle, le mur et le sol forment un triangle rectangle ; l'échelle en est l'hypoténuse.",
+					"$h^{2} = {{eval:l/2;d}}^{2} - {{eval:q/10;d}}^{2} = {{eval:l*l/4-q*q/100;d}}$, donc $h = \\sqrt{ {{eval:l*l/4-q*q/100;d}}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:round(100*sqrt(l*l/4-q*q/100))/100;d}}}~\\unit{m}$."
+				]
+			},
+			"hint": "L'échelle, le mur et le sol forment un triangle rectangle : lequel de ses côtés est l'hypoténuse ?",
+			"conditions": ["q*5<l*10", "floor(sqrt(25*l*l-q*q))^2!=25*l*l-q*q"]
+		},
+		{
+			"statement": "Un écran rectangulaire a une diagonale de ${{D}}~\\unit{cm}$ et une largeur de ${{W}}~\\unit{cm}$.\n\nQuelle est sa hauteur ? Arrondis au millimètre.\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "50..120"
+				},
+				{
+					"name": "W",
+					"expression": "eval:round(87*D/100)"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*sqrt(D*D-W*W))/10;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"La diagonale, la largeur et la hauteur forment un triangle rectangle ; la diagonale en est l'hypoténuse.",
+					"$h^{2} = {{D}}^{2} - {{W}}^{2} = {{eval:D*D-W*W}}$, donc $h = \\sqrt{ {{eval:D*D-W*W}}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:round(10*sqrt(D*D-W*W))/10;d}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "La diagonale coupe l'écran en deux triangles rectangles.",
+			"conditions": ["floor(sqrt(D*D-W*W))^2!=D*D-W*W"]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "5 m, pied à 3 m : 4 m",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0",
+				"L": "5",
+				"a": "3",
+				"h": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 16",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0",
+				"L": "5",
+				"a": "3",
+				"h": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la hauteur : prends sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : 2",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0",
+				"L": "5",
+				"a": "3",
+				"h": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise le théorème de Pythagore dans le triangle rectangle."
+			}
+		},
+		{
+			"description": "2,5 m, pied à 0,7 m : 2,4 m",
+			"variationIndex": 0,
+			"variables": {
+				"w": "3",
+				"L": "2.5",
+				"a": "0.7",
+				"h": "2.4"
+			},
+			"answers": ["2,4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "5 m, pied à 1,5 m : 4,77 m",
+			"variationIndex": 1,
+			"variables": {
+				"l": "10",
+				"q": "15"
+			},
+			"answers": ["4,77"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur d'arrondi : 4,76",
+			"variationIndex": 1,
+			"variables": {
+				"l": "10",
+				"q": "15"
+			},
+			"answers": ["4,76"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Écran 100 cm, largeur 87 cm : 49,3 cm",
+			"variationIndex": 2,
+			"variables": {
+				"D": "100",
+				"W": "87"
+			},
+			"answers": ["49,3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 13",
+			"variationIndex": 2,
+			"variables": {
+				"D": "100",
+				"W": "87"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

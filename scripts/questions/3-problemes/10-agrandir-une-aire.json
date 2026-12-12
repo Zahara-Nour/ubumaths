@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Agrandir une aire",
+	"description": "Racine carrée et aires : aire × 9 → côté × 3 ; aire doublée → côté × √2 (6√2) ; rayon d'un disque d'aire donnée",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un carré a un côté de ${{c}}~\\unit{cm}$. On construit un autre carré dont l'aire est ${{eval:k*k}}$ fois plus grande.\n\nQuel est le côté du nouveau carré ?\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*k*c}}",
+							"message": "Si le côté était multiplié par ${{eval:k*k}}$, l'aire serait multipliée par ${{eval:k*k*k*k}}$.",
+							"label": "Côté multiplié comme l'aire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire du premier carré : ${{c}}^{2} = {{eval:c*c}}~\\unit{cm^2}$. Celle du nouveau : ${{eval:k*k}} \\times {{eval:c*c}} = {{eval:k*k*c*c}}~\\unit{cm^2}$.",
+					"Son côté : $\\sqrt{ {{eval:k*k*c*c}}} = \\textcolor{{{color:primary.0}}}{{{eval:k*c}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Calcule l'aire du nouveau carré, puis cherche le nombre dont le carré vaut cette aire."
+		},
+		{
+			"statement": "Un carré a un côté de ${{c}}~\\unit{cm}$. On construit un autre carré dont l'aire est le double.\n\nQuelle est la valeur exacte du côté du nouveau carré ?\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..12"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*c}}",
+							"message": "Si le côté doublait, l'aire serait multipliée par $4$.",
+							"label": "Côté doublé"
+						},
+						{
+							"answer": "\\sqrt{ {{eval:2*c}} }",
+							"message": "L'aire du premier carré est ${{c}}^{2}$, pas ${{c}}$ : le double est $2 \\times {{eval:c*c}}$.",
+							"label": "Aire confondue avec le côté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire du premier carré : ${{c}}^{2} = {{eval:c*c}}~\\unit{cm^2}$ ; le double : ${{eval:2*c*c}}~\\unit{cm^2}$.",
+					"Le côté du nouveau carré : $\\sqrt{ {{eval:2*c*c}}} = \\sqrt{ {{eval:c*c}} \\times 2} = \\textcolor{{{color:primary.0}}}{{{c}}\\sqrt{2}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Calcule l'aire du nouveau carré, puis sa racine carrée ; $\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$."
+		},
+		{
+			"statement": "Un disque a une aire de ${{A}}~\\unit{cm^2}$.\n\nQuel est son rayon ? Arrondis au millimètre.\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "20..300"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*sqrt(A/\\pi))/10;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un disque de rayon $r$ est $\\pi r^{2}$ : $\\pi r^{2} = {{A}}$, donc $r^{2} = \\dfrac{ {{A}}}{\\pi}$.",
+					"$r = \\sqrt{\\dfrac{ {{A}}}{\\pi}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:round(10*sqrt(A/\\pi))/10;d}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "L'aire d'un disque de rayon $r$ est $\\pi \\times r^{2}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Côté 5, aire × 9 : 15",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"k": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 45",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"k": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si le côté était multiplié par $9$, l'aire serait multipliée par $81$."
+			}
+		},
+		{
+			"description": "Côté 6, aire double : 6√2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["6\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 12",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si le côté doublait, l'aire serait multipliée par $4$."
+			}
+		},
+		{
+			"description": "Erreur : √12",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["\\sqrt{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire du premier carré est $6^2$, pas $6$ : le double est $2 \\times 36$."
+			}
+		},
+		{
+			"description": "Disque de 100 cm² : 5,6 cm",
+			"variationIndex": 2,
+			"variables": {
+				"A": "100"
+			},
+			"answers": ["5,6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 10 (racine sans π)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "100"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
