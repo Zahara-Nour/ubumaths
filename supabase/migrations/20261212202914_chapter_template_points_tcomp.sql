@@ -13,7 +13,7 @@
 -- Garde : quand les modèles existent, chaque point T_COMP non archivé doit être
 -- relié à exactement un des 10 modèles ; sinon la migration échoue entière.
 --
--- Additive. Rollback :
+-- Additive. Rollback (exact tant qu'aucun lien n'a été ajouté à la main sur ces modèles) :
 --   delete from public.chapter_template_points where template_id in (<les 10 identifiants ci-dessous>);
 
 do $$
