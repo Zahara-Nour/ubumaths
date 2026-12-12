@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, 8 modèles en prod._
+_Mis à jour le 2026-12-12, répartition validée, migration en PR._
 
-- **État** : 8 modèles de chapitre `1_SPE` en prod, dans l'ordre, six sections chacun (4 neufs, 2 renommés) ·
-  **Prochaine action** : répartition des points (validation 2), puis migration de données (skill
-  `chapitres-niveau` § 4) · **En attente de David** : répartition proposée + question d'accès · **Pièges en
-  cours** : Probabilités et Suites publiés, liés à 2 chapitres de classe chacun · **Worktree / branche** : aucun.
+- **État** : 8 modèles `1_SPE` en prod ; répartition des points validée ; migration de données sur
+  `feat/premiere-spe-points` · **Prochaine action** : merge, puis `db:migrate`, vérifier 238 points reliés ;
+  ensuite `/series-chapitre 1_SPE` → ch. 1, Second degré (`series-1spe-second-degre`) · **En attente de
+  David** : rien · **Pièges en cours** : aucun outil ne range une série en Préparation (outils manquants
+  n° 121) · **Worktree / branche** : `ubumaths-wt-premiere-spe`, `feat/premiere-spe-points`.
 
 ---
 
@@ -69,3 +70,54 @@ Passé par David le 2026-12-12. Relu en lecture seule : 8 modèles dans l'ordre,
 | 6   | `e1405a47-2aeb-46a5-891f-9cdf6a6a209c` |
 | 7   | `62cbc583-86ab-46a9-8d85-83194574a28c` |
 | 8   | `aa4c302c-bfd1-4ba3-b970-f155074f486f` |
+
+## Chapitres de l'année (suivi pour `/series-chapitre`)
+
+Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
+
+| #   | Modèle de chapitre (titre court) | Séries                                                                      | Chantier                        |
+| --- | -------------------------------- | --------------------------------------------------------------------------- | ------------------------------- |
+| 1   | Second degré                     | à faire                                                                     | `series-1spe-second-degre`      |
+| 2   | Suites                           | ✅ 36 séries (`scripts/series/chapitres/1_SPE-suites.json`)                 | —                               |
+| 3   | Dérivation                       | ✅ 34 séries (`scripts/series/chapitres/1_SPE-derivation.json`)             | —                               |
+| 4   | Probabilités                     | ✅ 22 séries (`scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`)   | —                               |
+| 5   | Trigonométrie                    | à faire                                                                     | `series-1spe-trigonometrie`     |
+| 6   | Fonction exponentielle           | ✅ 23 séries (`scripts/series/chapitres/1_SPE-fonction-exponentielle.json`) | —                               |
+| 7   | Produit scalaire                 | à faire                                                                     | `series-1spe-produit-scalaire`  |
+| 8   | Géométrie repérée                | à faire                                                                     | `series-1spe-geometrie-reperee` |
+
+Les chapitres 2, 3, 4 et 6 ont été faits avant ce journal : pas de Préparation, titres de modèle à jour dans leurs
+fichiers de séries seulement si on les rouvre.
+
+## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
+
+238 points `1_SPE` en prod. **Règle : la rubrique du BO donne le chapitre** — second degré → 1 ; suites et listes →
+2 ; dérivation et variations → 3 ; probabilités conditionnelles, variables aléatoires et expérimentations → 4 ;
+trigonométrie → 5 ; exponentielle → 6 ; produit scalaire → 7 ; géométrie repérée → 8. Rubriques partagées point
+par point :
+
+| Point                                                                | Rubrique     | Chapitre | Raison                                        |
+| -------------------------------------------------------------------- | ------------ | -------- | --------------------------------------------- |
+| 1SPE-202 statut des égalités · 1SPE-366 statut des lettres           | Vocabulaire  | 1        | trinôme à paramètre, identité ou équation     |
+| 1SPE-201 condition nécessaire / suffisante · 1SPE-205 contraposée    | Vocabulaire  | 1        | « si Δ < 0, pas de racine » et sa contraposée |
+| 1SPE-203 quantifications implicites · 1SPE-204 négation              | Vocabulaire  | 2        | « pour tout n » : croissante, majorée         |
+| 1SPE-438 développer, factoriser · 1SPE-432 signe lu sur un graphique | Automatismes | 1        | formes d'un trinôme, signe d'une parabole     |
+| 1SPE-433 tracer une droite · 1SPE-434 coefficient directeur          | Automatismes | 3        | tangentes, sécantes                           |
+
+Points laissés dans leur rubrique malgré un lien avec un autre chapitre : variations d'un trinôme par la dérivée
+(1SPE-287, 402, 403) → ch. 3 ; E((X − x)²) fonction du second degré (1SPE-361) → ch. 4 ; intersection parabole
+et droite (1SPE-420) → ch. 8 ; pentes des sécantes en Python (1SPE-279) → ch. 3 ; exponentielle et suites
+géométriques (1SPE-293, 374) → ch. 6.
+
+Question d'accès (David, 2026-12-12) : les liens se lisent par les policies de `chapter_template_points` (prof
+auteur, admin) ; personne ne gagne ni ne perd de lecture.
+
+Migration `20261212161212_chapter_template_points_1spe.sql` : simulée contre la prod en lecture seule (238 points,
+0 sans chapitre : 28 · 55 · 48 · 41 · 11 · 18 · 23 · 14) ; jouée en local (rien à relier, modèles absents).
+
+## Préparations à revoir
+
+Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
+
+| Chapitre | Prérequis mis en Préparation | À revoir quand |
+| -------- | ---------------------------- | -------------- |
