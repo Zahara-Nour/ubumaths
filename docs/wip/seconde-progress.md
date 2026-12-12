@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR #3913 ouverte._
+_Mis à jour le 2026-12-12, après #3913._
 
-- **État** : 14 modèles `2` en prod ; répartition des 300 points validée ; migration
-  `20261212201826_chapter_template_points_seconde.sql` en PR #3913 (`pnpm pr:merger 3913` lancé) · **Prochaine
-  action** : si #3913 n'est pas mergée, `pnpm pr:merger 3913` ; après le merge, `migration list --linked`, puis
-  `db:migrate` par David ; vérifier en prod 300 points reliés, 0 sans modèle ; puis `/series-chapitre 2` · **En
-  attente de David** : `db:migrate` après le merge · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-seconde`, `feat/seconde-chapitres` (retirés par `pr:merger`).
+- **État** : 14 modèles `2` en prod ; migration de répartition mergée (#3913), seule en attente en prod ·
+  **Prochaine action** : après le `db:migrate`, vérifier en prod 300 points reliés, 0 sans modèle (répartition
+  33 · 19 · 21 · 23 · 21 · 33 · 17 · 20 · 16 · 34 · 21 · 10 · 9 · 23) ; puis `/series-chapitre 2` · **En attente
+  de David** : `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : aucun · **Worktree / branche**
+  : aucun.
 
 ---
 
@@ -148,7 +147,7 @@ auteur, admin) ; personne ne gagne ni ne perd de lecture.
 
 Migration `20261212201826_chapter_template_points_seconde.sql` : simulée contre la prod en lecture seule (300
 points, 0 sans chapitre, 0 code ni rubrique inconnus, répartition ci-dessus) ; jouée en local (rien à relier,
-modèles absents) ; `security-auditor` sans finding bloquant. PR #3913. `db:migrate` : par David après le merge.
+modèles absents) ; `security-auditor` sans finding bloquant. Mergée (#3913, un lot d'intégration relancé : port 54322 occupé sur la machine de CI, aucun test joué). `db:migrate` : par David.
 
 ## Chapitres de l'année
 
