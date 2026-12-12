@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 écrite._
+_Mis à jour le 2026-12-12, phase 0 validée._
 
-- **État** : phase 0 écrite, rien de codé · **Prochaine action** : réponses de David aux questions Q1 à Q6
-  ci-dessous, puis worktree `../ubumaths-wt-points-modele-chapitre`, tests rouges, migration · **En attente de
-  David** : Q1 (question d'accès) à Q6 · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal
-  sur `main`).
+- **État** : phase 0 validée (Q1 à Q6, recommandations retenues), ADR 0055 écrite ; code en cours dans une
+  seule PR · **Prochaine action** : tests rouges, migration, API, bloc de la page, migration de données ·
+  **En attente de David** : rien · **Pièges en cours** : les 14 modèles T_SPE n'existent qu'en prod (créés à
+  la main) : la migration de données les vise par leur identifiant, sans effet en local · **Worktree /
+  branche** : `../ubumaths-wt-points-modele-chapitre`, `feat/points-modele-chapitre`.
 
 ---
 
@@ -80,6 +81,12 @@ table ? Recommandation : **oui, même PR** (sinon le skill n'a rien à lire).
 
 **Q6 — Ordre affiché** : ordre du programme (code TSPE-xxx, rubrique) ou ordre choisi par le prof (glisser) ?
 Recommandation : **ordre du programme**, sans glisser.
+
+## Décisions de David (2026-12-12)
+
+« Je te suis. OK pour le reste » : Q1 personne ne gagne d'accès (auteur du modèle et admin seulement) ;
+Q2 rien sur le chapitre de classe ; Q3 aucun effet sur le suivi ; Q4 plusieurs modèles permis, avec la
+mention ; Q5 remplissage T_SPE dans la même PR ; Q6 ordre du programme. → ADR 0055.
 
 ## Plan (après validation)
 

@@ -63,6 +63,7 @@ contourner en silence.
 | 0052 | [Grand Prix : réponses corrigées par le serveur, course effacée après coup](0052-grand-prix-correction-serveur-course-ephemere.md)                        | 2026-12-10 |
 | 0053 | [« Mon travail » : le cahier de texte donne le travail de la classe, publier ouvre](0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md) | 2026-12-10 |
 | 0054 | [Groupes d'élèves d'une classe ; une distribution vise une classe et se règle par groupe](0054-groupes-d-eleves-et-distribution-par-groupe.md)            | 2026-12-11 |
+| 0055 | [Un modèle de chapitre est balisé par ses points du programme](0055-points-du-programme-d-un-modele-de-chapitre.md)                                       | 2026-12-12 |
 
 ## Écrire un ADR
 
