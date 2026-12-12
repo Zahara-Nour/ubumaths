@@ -1,0 +1,253 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TCOMP-304"
+	},
+	"title": "Démontrer l'espérance d'une loi de Bernoulli",
+	"description": "Démonstration à trous : loi de X (choix), E(X) = 1 × p + 0 × (1 − p) (case), terme nul (choix), exemple d'une urne (case) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : elle vaut $1$ en cas de succès et $0$ en cas d'échec. On démontre que $E(X)=p$.\n\nQuelle est la loi de $X$ ?\n\n```choix\n- $P(X=1)=p$ et $P(X=0)=1-p$\n- $P(X=1)=1-p$ et $P(X=0)=p$\n- $P(X=1)=p$ et $P(X=0)=p$\n- $P(X=1)=\\dfrac{1}{2}$ et $P(X=0)=\\dfrac{1}{2}$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X=1$ correspond au succès, de probabilité $p$ ; $X=0$ à l'échec, de probabilité $1-p$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{P(X=1)=p\\text{ et }P(X=0)=1-p}$ : les deux probabilités ont pour somme $1$."
+				]
+			},
+			"hint": "Quelle valeur prend $X$ en cas de succès ? Quelle est la probabilité du succès ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : elle vaut $1$ en cas de succès et $0$ en cas d'échec. On démontre que $E(X)=p$.\n\nOn a $P(X=1)=p$ et $P(X=0)=1-p$. Complète.\n\n$E(X)=1\\times p+0\\times(1-p)=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "p",
+					"expectedErrors": [
+						{
+							"answer": "1-p",
+							"message": "Tu as pris la probabilité de l'échec : $X = 1$ correspond au succès, de probabilité $p$.",
+							"label": "1 − p"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as additionné les probabilités $p+(1-p)=1$ : il faut multiplier chaque valeur de $X$ par sa probabilité.",
+							"label": "Somme des probabilités"
+						},
+						{
+							"answer": "2p-1",
+							"message": "On multiplie chaque valeur par sa probabilité : $1\\times p$, pas $1$.",
+							"label": "2p − 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'espérance est la somme des valeurs de $X$ multipliées par leurs probabilités.",
+					"$E(X)=1\\times p+0\\times(1-p)=p+0=\\textcolor{{{color:primary.0}}}{p}$."
+				]
+			},
+			"hint": "Que vaut $0\\times(1-p)$ ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : elle vaut $1$ en cas de succès et $0$ en cas d'échec. On démontre que $E(X)=p$.\n\nDans le calcul $E(X)=1\\times p+0\\times(1-p)$, pourquoi le terme $0\\times(1-p)$ ne compte-t-il pas ?\n\n```choix\n- Parce que la valeur $0$ multiplie la probabilité : le produit est nul.\n- Parce que la probabilité $1-p$ est toujours nulle.\n- Parce que l'échec ne fait pas partie de la loi de $X$.\n- Parce que $p$ et $1-p$ ont pour somme $1$.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de l'échec est la valeur $0$ multipliée par sa probabilité $1-p$.",
+					"$\\textcolor{{{color:primary.0}}}{0\\times(1-p)=0}$, quelle que soit la probabilité de l'échec : il ne reste que $1\\times p=p$."
+				]
+			},
+			"hint": "Que vaut un produit dont un facteur est nul ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{eval:t-r}}$ boules noires. On tire une boule au hasard, et $X$ vaut $1$ si elle est rouge, $0$ sinon.\n\nEn utilisant $E(X)=p$, donne $E(X)$ sous forme de fraction.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|7|9|11|13"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{r}} }{ {{t}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:t-r}} }{ {{t}} }",
+							"message": "Tu as donné la probabilité de l'échec : le succès est « obtenir une boule rouge ».",
+							"label": "Probabilité de l'échec"
+						},
+						{
+							"answer": "{{r}}",
+							"message": "Tu as donné le nombre de boules rouges : $E(X)=p$ est une probabilité, entre $0$ et $1$.",
+							"label": "Nombre de boules rouges"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi de Bernoulli de paramètre $p=P(\\text{rouge})=\\dfrac{ {{r}} }{ {{t}} }$.",
+					"Donc $E(X)=p=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{r}} }{ {{t}} }}$."
+				]
+			},
+			"hint": "Quelle est la probabilité de tirer une boule rouge ?"
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ : elle vaut $1$ en cas de succès et $0$ en cas d'échec. On démontre que $E(X)=p$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- $X$ prend la valeur $1$ avec la probabilité $p$ et la valeur $0$ avec la probabilité $1-p$.\n- Par définition de l'espérance, $E(X)=1\\times P(X=1)+0\\times P(X=0)$.\n- On remplace : $E(X)=1\\times p+0\\times(1-p)$.\n- Le second terme est nul, donc $E(X)=p$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On écrit la loi de $X$, puis la définition de l'espérance.",
+					"Conclusion : $\\textcolor{{{color:primary.0}}}{E(X)=p}$."
+				]
+			},
+			"hint": "La démonstration commence par la loi de $X$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : loi juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : loi inversée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["p"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1 − p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1-p"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la probabilité de l'échec : $X = 1$ correspond au succès, de probabilité $p$."
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : produit nul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1 − p nulle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3/7",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7",
+				"r": "3"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 4/7",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7",
+				"r": "3"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7",
+				"r": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

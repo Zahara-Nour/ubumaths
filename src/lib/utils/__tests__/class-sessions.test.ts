@@ -11,6 +11,7 @@ import {
 	computeSessionDates,
 	isSessionDate,
 	isWithinHoliday,
+	lastSessionOnOrBefore,
 	parseIsoDate,
 	toIsoDate,
 	type HolidayPeriod
@@ -213,5 +214,33 @@ describe('isSessionDate', () => {
 		expect(verdict).toBe(true);
 		// Détecte une explosion, ne chronomètre pas : large marge pour les machines lentes (CI).
 		expect(performance.now() - debut).toBeLessThan(1000);
+	});
+});
+
+describe('lastSessionOnOrBefore (séance du raccourci, ADR 0053 Q5 bis)', () => {
+	const options = { weekdays: [JEUDI, JEUDI, LUNDI], holidays: [TOUSSAINT] };
+
+	it('un jour de cours : ce jour', () => {
+		expect(lastSessionOnOrBefore('2026-12-10', options)).toBe('2026-12-10');
+	});
+
+	it('pas cours ce jour : le dernier cours passé', () => {
+		// Samedi 12 décembre 2026 → jeudi 10
+		expect(lastSessionOnOrBefore('2026-12-12', options)).toBe('2026-12-10');
+		// Mercredi 9 → lundi 7
+		expect(lastSessionOnOrBefore('2026-12-09', options)).toBe('2026-12-07');
+	});
+
+	it('saute les vacances', () => {
+		// Lundi 2 novembre, rentrée : jour de cours
+		expect(lastSessionOnOrBefore('2026-11-02', options)).toBe('2026-11-02');
+		// Samedi 31 octobre, en vacances → jeudi 15 octobre
+		expect(lastSessionOnOrBefore('2026-10-31', options)).toBe('2026-10-15');
+	});
+
+	it('sans emploi du temps, ou trop loin : null', () => {
+		expect(lastSessionOnOrBefore('2026-12-12', { weekdays: [] })).toBeNull();
+		expect(lastSessionOnOrBefore('2026-10-31', options, 10)).toBeNull();
+		expect(lastSessionOnOrBefore('2026-02-30', options)).toBeNull();
 	});
 });

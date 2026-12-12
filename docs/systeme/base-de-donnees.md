@@ -403,6 +403,12 @@ _Vérifié le 2026-12-08._
 - `chapter_templates` (+ `chapter_template_instantiations`) : modèles réutilisables. L'ancien
   système « snapshot + versions » (`chapter_template_versions`, `content_snapshot`, numéros de
   version) est supprimé depuis `20261016103800` (ADR 0029, étape 5B).
+- `chapter_template_points` ([ADR 0055](../adr/0055-points-du-programme-d-un-modele-de-chapitre.md),
+  `20261212122048`) : points du programme qu'un modèle de chapitre traite (clé `(template_id,
+point_id)`, CASCADE des deux côtés). RLS : l'auteur du modèle et l'admin ; ni élève, ni anonyme ; pas
+  d'UPDATE (retirer puis recréer). Balisage seulement, rien dans le suivi du programme. Compté par
+  `curriculum_point_reference_counts` (clé `chapter_templates`). Les 14 modèles de Terminale spé sont
+  remplis par `20261212122229` (répartition validée, 326 points).
 - **Contenu possédé par un modèle** ([ADR 0029](../adr/0029-le-modele-possede-son-contenu-le-chapitre-le-relie.md),
   migration `20261016103300`) : `chapter_sections` et les cinq tables de contenu
   ci-dessus (sauf `chapter_decks`) acceptent une ligne de **modèle** (`template_id`, `chapter_id`

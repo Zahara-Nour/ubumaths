@@ -117,7 +117,7 @@ test('affectation : menu Déclinaison, avertissement, badge, confirmation unique
 
 	// Une distribution vise une classe OU des élèves choisis, jamais les deux (ADR 0054,
 	// edd2beaceb) : un élève de la classe A, déjà servie par l'autre affectation
-	await page.getByRole('button', { name: 'À des élèves choisis' }).click();
+	await page.getByRole('button', { name: 'Donner à des élèves choisis' }).click();
 	await page.getByRole('button', { name: new RegExp(classA.name) }).click();
 	await page
 		.locator('div.gap-3', { has: page.getByText(studentA, { exact: true }) })

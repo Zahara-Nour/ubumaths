@@ -242,6 +242,7 @@ on:
       - 'src/routes/api/documents/*/*server.ts'
       - 'src/routes/api/teacher/chapter-templates/*/document-upload-url/*server.ts'
       - 'src/routes/api/teacher/chapter-templates/*/documents/*server.ts'
+      - 'src/routes/api/teacher/chapter-templates/*/points/*server.ts'
       - 'src/routes/api/worksheets/*/*server.ts'
       - 'src/routes/api/worksheets/*/assignments/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/*server.ts'

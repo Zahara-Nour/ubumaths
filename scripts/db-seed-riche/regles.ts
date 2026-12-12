@@ -58,6 +58,7 @@ export const COPIE: readonly string[] = [
 	// Chapitres
 	'chapter_templates',
 	'chapter_template_instantiations',
+	'chapter_template_points',
 	'class_chapters',
 	'chapter_sections',
 	'chapter_series',
