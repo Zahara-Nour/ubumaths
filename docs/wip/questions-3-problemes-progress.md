@@ -6,13 +6,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3910._
+_Mis à jour le 2026-12-12, après #3911._
 
-- **État** : 10 modèles écrits et mergés (#3910, `scripts/questions/3-problemes/`), pas encore en prod ·
-  **Prochaine action** : après le `create-questions --publier` de David, commiter les `id` écrits dans les fichiers,
-  puis migration de rangement (`migration-rangement.ts --dir scripts/questions/3-problemes`), relecture
-  `/dev/modeles`, publication · **En attente de David** : la commande du § 6 (brouillons en prod) ·
-  **Pièges en cours** : § 6 · **Worktree / branche** : aucun (retiré au merge) ; en rouvrir un pour la migration.
+- **État** : 10 brouillons en prod, rangés (nœud + point, migration `20261212194451` jouée et vérifiée
+  en prod) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`, `reviewed_at`
+  postérieur au 2026-12-12 19:40), corriger les « À revoir », puis `publier-lot.ts --dir
+scripts/questions/3-problemes` en simulation · **En attente de David** : relecture dans
+  `/dev/modeles?point=3-003`, `?point=3-007`, `?point=3-009` (les 10 brouillons du lot y sont, à côté des
+  modèles déjà publiés) · **Pièges en cours** : § 6 · **Worktree / branche** : aucun (retiré au merge).
 
 ## 1. Pourquoi ce lot
 
@@ -191,3 +192,5 @@ publiés.
 - Migration générée : `supabase/migrations/20261212194451_questions_3_problemes_rangement_tags.sql`
   (+ fixture `rangement-tags/`), branche `feat/questions-3-problemes-rangement`, avec les `id` des
   fichiers. Accès : personne ne gagne ni ne perd d'accès (aucune règle ne change, brouillons seulement).
+- #3911 mergée ; `db:migrate` le 2026-12-12 (seule migration en attente) ; relevé prod : les 10
+  brouillons sur leur nœud, avec leur point (3-003 ×3, 3-007 ×4, 3-009 ×3).
