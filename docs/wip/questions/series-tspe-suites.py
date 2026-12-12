@@ -1,7 +1,7 @@
 """Écrit les 24 modèles neufs du chantier series-tspe-suites (Terminale spécialité, « Prouver pas à
 pas, prédire à l'infini : récurrence et limites de suites ») dans scripts/questions/tspe-series-suites/.
 
-Phase 0 validée par David le 2026-12-12 : docs/wip/series-tspe-suites-progress.md, section « Lot
+Phase 0 validée par David le 2026-12-12 : docs/archive/wip/series-tspe-suites-progress.md, section « Lot
 des modèles : phase 0 », groupes A à K.
 
 Formes (comme le lot series-tspe-continuite) :

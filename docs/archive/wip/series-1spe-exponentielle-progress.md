@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3900._
+_Mis à jour le 2026-12-12, après #3900 et `db:migrate` : chantier clos, journal versé aux archives._
 
-- **État** : 23 séries écrites en prod (rattachées au modèle `e1405a47`, 0 chapitre lié) ; #3900 mergée (fichier
-  des séries + migration des 10 modèles Dérivation → Fonction exponentielle) · **En attente de David** :
-  `pnpm db:migrate` (seule `20261212144314` en attente, 4 conditions réunies ; refusée au classifieur pour moi) ·
-  **Prochaine action** : après `db:migrate`, vérifier en prod les 10 modèles (nœud, point), puis clore le
-  chantier (versement, skill `series-chapitre` § 6) · **Pièges** : modèle de chapitre en `draft` ·
-  **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : clos. 23 séries en prod, rattachées au modèle « Modéliser un phénomène explosif : la fonction
+  exponentielle » (`e1405a47`, `draft`) ; 10 modèles déplacés de la Dérivation sous la Fonction exponentielle
+  (migration `20261212144314`, jouée). Rien de neuf pour `docs/systeme/` ; règle « notion = rangement du groupe »
+  et piège « modèles rangés sous un chapitre antérieur » ajoutés au skill `series-chapitre`.
+- **En attente de David** : lier un chapitre de classe au modèle (aucun aujourd'hui) pour que les séries s'y diffusent.
 
 ---
 
@@ -320,3 +319,5 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
   `base` écrits dans le fichier de la branche (dépôt principal propre). Vérifié en prod (MCP) : 23 rattachements
   actifs au modèle `e1405a47`, 0 série sans notion ni partie, 0 publication (0 chapitre lié).
 - #3900 mergée (CI verte, `pr:merger`), worktree et branche retirés.
+- 2026-12-12 : `db:migrate` lancé (autorisé par David) : seule `20261212144314` jouée. Vérifié en prod (MCP) :
+  8 modèles sous Fonction exponentielle > dérivée (1SPE-295), 2 sous courbe (1SPE-406), tous publiés.

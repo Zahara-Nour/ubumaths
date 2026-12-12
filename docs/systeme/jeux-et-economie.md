@@ -76,7 +76,8 @@ _Vérifié le 2026-12-08._
 ### Les jeux branchés
 
 Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur, 2048 ; Navadra
-commenté).
+commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
+lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
 | Jeu                  | Page                                                            | API / logique                                                                                                                         | Gidouilles                                    |
 | -------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |

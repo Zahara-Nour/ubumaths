@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, composition du chapitre 1 validée._
+_Mis à jour le 2026-12-12, chapitre 1 fait (#3901)._
 
-- **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`) :
-  découpage + composition **validés en une fois** par David (essai réussi : 21 séries, 24 modèles à écrire) ·
-  **Prochaine action** : `/reprendre series-tspe-suites` → phase 0 du lot des 24 modèles ; en parallèle, le chantier
-  `points-modele-chapitre` (phase 0, ADR, question d'accès, migration) · **En attente de David** : rien ·
-  **Pièges en cours** : aucun outil ne range une série en Préparation (outils manquants n° 121) ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`)
+  **fait** : 21 séries rattachées au modèle (`scripts/series/chapitres/T_SPE-suites.json`, journal archivé) ;
+  chapitre 6 (Continuité) fait · **Prochaine action** : `/series-chapitre T_SPE` → chapitre 2, Dénombrement
+  (`series-tspe-denombrement`) · **En attente de David** : rien · **Pièges en cours** : aucun outil ne range une
+  série en Préparation (outils manquants n° 121) ; modèles de chapitre en `draft`, sans chapitre de classe lié : les
+  séries rattachées ne sont publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
+  (journal sur `main`).
 
 ---
 
@@ -70,7 +71,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 
 | #   | Modèle de chapitre (titre court) | Séries                                                                                                           | Chantier                       |
 | --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| 1   | Récurrence et limites de suites  | en cours                                                                                                         | `series-tspe-suites`           |
+| 1   | Récurrence et limites de suites  | ✅ 21 séries (`scripts/series/chapitres/T_SPE-suites.json`)                                                      | —                              |
 | 2   | Dénombrement                     | à faire                                                                                                          | `series-tspe-denombrement`     |
 | 3   | Limites de fonctions             | à faire                                                                                                          | `series-tspe-limites`          |
 | 4   | Vecteurs de l'espace             | à faire                                                                                                          | `series-tspe-vecteurs`         |
@@ -122,5 +123,6 @@ méthode de Newton (TSPE-396 Suites, TSPE-434 Continuité) : chacune dans son ch
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre | Prérequis mis en Préparation | À revoir quand |
-| -------- | ---------------------------- | -------------- |
+| Chapitre                           | Prérequis mis en Préparation                                                                                                                                                                                                                                    | À revoir quand                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 1. Récurrence et limites de suites | Séries de 1re spé : Sens de variation · Applications ; Notion de limite · Cours ; Géométriques · Terme général · Applications ; Géométriques · Somme des termes · Applications ; Seuil · Algorithmes (validées par David le 2026-12-12), **pas encore rangées** | Quand l'outil n° 121 (ranger une série en Préparation) existera ; 2026-12-12 |
