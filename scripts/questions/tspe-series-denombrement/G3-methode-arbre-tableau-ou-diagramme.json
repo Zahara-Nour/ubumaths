@@ -1,0 +1,177 @@
+{
+	"id": "ded7cf3a-0385-4858-818d-8a32a0bca68b",
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-317"
+	},
+	"title": "Méthode : choisir un arbre, un tableau ou un diagramme",
+	"description": "Choisir la représentation : arbre (choix successifs), tableau (deux critères), diagramme (ensembles qui se chevauchent)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un menu propose $3$ entrées, $4$ plats et $2$ desserts. On veut représenter tous les repas possibles (une entrée, puis un plat, puis un dessert). Quelle représentation choisir ?\n\n```choix\n- un arbre\n- un tableau à double entrée\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois choix **successifs** : un arbre à trois niveaux.",
+					"Il a $3\\times4\\times2=24$ chemins, un par repas."
+				]
+			},
+			"hint": "Combien de choix fait-on, et l'un après l'autre ?"
+		},
+		{
+			"statement": "On répartit les $200$ élèves d'un lycée selon leur niveau (seconde, première, terminale) et selon qu'ils sont demi-pensionnaires ou non. Quelle représentation choisir ?\n\n```choix\n- un tableau à double entrée\n- un arbre\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux **critères** croisés, chacun avec ses modalités : un tableau à double entrée, une ligne par niveau, une colonne par régime.",
+					"Les totaux des lignes et des colonnes s'y lisent."
+				]
+			},
+			"hint": "Combien de critères classent chaque élève ?"
+		},
+		{
+			"statement": "Dans un club, $30$ membres font du tennis, $20$ de la natation, et $8$ font les deux. Quelle représentation choisir pour compter les membres ?\n\n```choix\n- un diagramme de deux ensembles qui se chevauchent\n- un arbre\n- un tableau à double entrée\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux ensembles qui **se chevauchent** : un diagramme, avec la zone commune de $8$.",
+					"On y lit $30+20-8=42$ membres qui font au moins un des deux sports."
+				]
+			},
+			"hint": "Certains membres sont-ils dans les deux groupes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "arbre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tableau",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diagramme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : liste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "tableau",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arbre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diagramme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : liste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diagramme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arbre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tableau",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : liste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

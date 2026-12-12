@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et composition validés._
+_Mis à jour le 2026-12-12, lot des 21 modèles écrit._
 
-- **État** : découpage et composition validés (« je valide », les 3 recommandations comprises) ; phase 0 du lot des
-  21 modèles proposée · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree
-  `series-tspe-denombrement`, écrire le générateur `docs/wip/questions/series-tspe-denombrement.py` · **En attente de
-  David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié
-  · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 21 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement écrite, test vert,
+  PR ouverte · **Prochaine action** : merger la PR, puis `db:migrate` par David, relecture dans `/dev/modeles` ·
+  **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre en `draft`,
+  0 chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tspe-denombrement`,
+  `data/series-tspe-denombrement`.
 
 ---
 
@@ -149,8 +149,38 @@ prévues. Titres choisis distincts des modèles de la prod. Question d'accès : 
 Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, A3, B2 ; partie 2 → C2, C3, D2,
 D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
 
+## Lot des modèles : écriture (2026-12-12)
+
+- Phase 0 validée par David (« je valide »), A3 sur TSPE-540 compris.
+- Générateur `docs/wip/questions/series-tspe-denombrement.py` → `scripts/questions/tspe-series-denombrement/` :
+  **21** modèles, tous `T_SPE`, brouillons. Titres vérifiés absents de la prod.
+- Écarts à la phase 0 : F1 v0 demande la borne de la somme ($\sum_{k=0}^{?}$) au lieu de « nombre de parties à
+  k éléments » : la case $\binom{n}{k}$ refusait l'écriture $\frac{n!}{k!(n-k)!}$ (aucune équivalence symbolique
+  entre les deux), ce qui aurait compté faux une bonne réponse. F1 v2 vérifie l'égalité sur $n=4$.
+  Les Problèmes (H) et F1 ont `espaces : désactivé`, comme les modèles publiés du chapitre ; une puissance non
+  calculée ($2^8$) est refusée en forme (spec `bad_form`), comme `dfb727cd`.
+- Rangement : nœuds des points relevés dans l'arbre en prod ; A3 sous « Ensembles > Cardinal et produit
+  cartésien > produit cartésien » (nœud de TSPE-540), F1 et B2 sous « parties d'un ensemble », G et H sous
+  « Problèmes de dénombrement ».
+- Vérifié : `question:specs` 21/21 verts ; `create-questions` en simulation contre la prod : 21 à créer ; créés en
+  base locale (copie, scratchpad) ; page de relecture lue en entier : seules alertes « sans point · sans nœud »
+  (levées par la migration) et le bloc ranger de F1 non dessiné ; aperçu admin de F1 (`pnpm voir`) : case dans la
+  borne de la somme, 0 erreur de console.
+- Pièges : `0!=1` s'affiche « 0 ≠ 1 » → écrire `0!\,=1` ; `\'` des chaînes brutes affiché tel quel par la page de
+  relecture → remplacé par `'` à l'écriture ; un mot binaire dans `$…$` s'affiche groupé comme un nombre (« 01 010 »)
+  → hors des `$`.
+
+## Brouillons en prod et migration de rangement (2026-12-12)
+
+- David a créé les 21 brouillons en prod (`create-questions --publier`) : 21 créés, 0 mis à jour.
+- `migration-rangement.ts` : 21 modèles « rangé », aucun refus →
+  `20261212223918_questions_tspe_series_denombrement_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert. Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, 31 points relevés, 45 modèles exportés et lus variation par variation ;
   découpage et composition publiés sur une seule page.
 - 2026-12-12 : découpage et composition validés par David en une fois ; phase 0 du lot des 21 modèles proposée.
+- 2026-12-12 : phase 0 validée ; worktree ouvert ; 21 modèles écrits, simulés, essayés en local.
+- 2026-12-12 : 21 brouillons créés en prod par David ; migration de rangement écrite, test vert.
