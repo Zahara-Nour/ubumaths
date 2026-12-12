@@ -6,17 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot 8 écrit (PR des fichiers)._
+_Mis à jour le 2026-12-12, après #3903 (brouillons du lot 8 en prod)._
 
-- **État** : lots 0a-7 publiés (167 / 179 points). Lot 8 « lois à densité » (§ 16, 8 modèles) validé et écrit,
-  PR des fichiers en cours.
-- **Prochaine action** : merger la PR des fichiers, puis David lance `create-questions --publier` (brouillons en
-  prod), migration de rangement, relecture, publication ; ensuite statistique (201, 202, 331, 327).
+- **État** : lots 0a-7 publiés (167 / 179 points). Lot 8 « lois à densité » (§ 16, 8 modèles) : brouillons en
+  prod, PR de la migration de rangement ouverte (audit sans finding bloquant).
+- **Prochaine action** : CI de la PR de rangement, merge, `db:migrate` depuis le dépôt principal, relecture par David dans
+  `/dev/modeles`, publication ; ensuite statistique (201, 202, 331, 327).
 - **En attente de David** : rien.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
-- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-8`, `feat/questions-tcomp-8`.
+- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-8-rangement`, `feat/questions-tcomp-8-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -744,3 +744,12 @@ base locale (copie hors du dossier du lot) : 8 brouillons, plus 8 copies à une 
 (`pnpm voir --chrome --ordi`) : trois courbes de D1, aire coloriée de D2, intégrales à trous de D3 et D4, densité
 uniforme lue (D5), densité exponentielle lue (D7), primitive de D8, virgules décimales ; 0 erreur de console (une capture
 prise trop tôt montrait les choix vides, refaite).
+
+PR des fichiers mergée (#3903).
+Brouillons créés en prod par David le 2026-12-12 : d0082259 (D1), 402235c3 (D2), 00363538 (D3), 85cdeead (D4), dcb2ce9c
+(D5), 7e7533e9 (D6), ee932813 (D7), 970c2469 (D8), relus en base (draft, T_COMP, sans nœud ni point, niveaux
+1-2-2-3-1-2-2-3). Migration générée `20261212154555_questions_tcomp_8_lois_a_densite_rangement_tags.sql` et sa
+fixture : aucun refus ; `migrations-rangement-tags` vert (464), **rouge sans la migration** (4 tests du lot). Question
+d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
+`security-auditor` : aucun finding bloquant (diff structurel identique au lot 7 à deux modèles près ; non bloquants
+déjà admis : transaction implicite de `db push`, verrou bref de `disable trigger`).

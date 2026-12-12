@@ -1,0 +1,79 @@
+{
+	"migration": "supabase/migrations/20261212154555_questions_tcomp_8_lois_a_densite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "d0082259-d845-4264-a7e6-8e974d540fdf",
+			"title": "Cours : qu'est-ce qu'une loi à densité ?",
+			"fichier": "01-notion-de-densite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-308"]
+		},
+		{
+			"id": "402235c3-5517-4375-ba79-3e6a792629ab",
+			"title": "La fonction de répartition F(x) = P(X ⩽ x)",
+			"fichier": "02-fonction-de-repartition.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "fonction de répartition",
+			"points": ["TCOMP-309"]
+		},
+		{
+			"id": "00363538-61ad-4399-a10e-f7cc9156dc6d",
+			"title": "L'espérance d'une loi à densité s'écrit ∫ x f(x) dx",
+			"fichier": "03-esperance-expression-integrale.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-310"]
+		},
+		{
+			"id": "85cdeead-5dfc-45e1-bf5a-18abd018d126",
+			"title": "La variance d'une loi à densité s'écrit ∫ (x − E)² f(x) dx",
+			"fichier": "04-variance-expression-integrale.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-371"]
+		},
+		{
+			"id": "dcb2ce9c-0fcf-4b5c-9794-6ec4e11a182b",
+			"title": "La densité de la loi uniforme",
+			"fichier": "05-loi-uniforme-densite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-311"]
+		},
+		{
+			"id": "7e7533e9-9c12-4626-8310-c6061ab6d907",
+			"title": "La variance de la loi uniforme",
+			"fichier": "06-loi-uniforme-variance.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-374"]
+		},
+		{
+			"id": "ee932813-f9e4-470e-b950-43807b92cfdc",
+			"title": "La densité de la loi exponentielle",
+			"fichier": "07-loi-exponentielle-densite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "970c2469-e0d4-4da5-84f4-a4f9fc547cdf",
+			"title": "La fonction de répartition de la loi exponentielle",
+			"fichier": "08-loi-exponentielle-repartition.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
