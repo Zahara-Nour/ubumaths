@@ -452,3 +452,47 @@ nœud (2 sur « fonction réciproque », 1 sur « Généralités sur les fonctio
 
 Relecture validée par David le 2026-12-12 (« je valide la relecture », aucun verdict « À revoir » en base).
 `publier-lot.ts` simulé puis lancé par David : 5/5 publiés, relu en base. T_COMP : **149 / 179 points** couverts.
+
+## 13. Lot 5 « intégration et notion de solution » : phase 0 (2026-12-12)
+
+Recompte prod (lecture seule) : **30 points** sans modèle publié, en cinq groupes : intégration (245, 268, 269, 273,
+278), Bernoulli et loi géométrique (287, 360, 293, 364, 366, 294, 300), démonstrations (304, 369, 305, 306, 307,
+329), lois à densité (308-312, 371, 374, 375), statistique (201, 202, 331, 327). Lot 5 = intégration, suivant l'ordre
+du § 5.
+
+Candidats relus sur les nœuds des cinq points, tous écartés : chacun porte déjà un point T_COMP (un seul par
+programme) : efb12f4b (250), 76843d15 (277), b9d542d5 (275), 7a0b795c (355), b52c53d8 (276), 6ed907d7 (266),
+affbbde3 (274), a32e6d38 (271), 4cf87b77 (284). Ou bien il sort du programme : 90ddb100 (I2 : modèle neuf), 1093da29
+(cos, sin), dc5ae580. Points voisins à ne pas refaire : 250 (vérifier une solution), 253 (résoudre y' = ay, donc
+trouver C), 266 (aire de figures simples), 275 (estimer μ sur la courbe), 276 (l'élève cherche F), 277 (calculer μ),
+355 (encadrer μ pour f monotone).
+
+Bornes : `tcomp.json`. Pour 245 : sur des exemples, existence et unicité vues, pas démontrées ; premier ordre (ltc-6).
+Pour 268 : graphique et numérique. Pour 269 : m ⩽ f ⩽ M ⇒ m ⩽ μ ⩽ M. Pour 273 et 278 : primitives du programme
+(lecture déduite), et 278 sur f continue positive, en u.a.
+Outils (classe B, aucun neuf) : ` ```courbe ` avec `aire:` et plusieurs courbes `C_…`, case choix, case nombre exacte
+(`\exponentialE`, `\ln`).
+
+| #   | Point | Sous-notion (nœud) | Modèle                                         | Niv. | Variations (forme de réponse)                                                                                                                                                                                                                                                                                                                                                                 |
+| --- | ----- | ------------------ | ---------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I1  | 245   | notion de solution | Cours : qu'est-ce qu'une solution de y' = ay ? | 2    | « une solution de y' = 2y est… » (choix : une fonction, un nombre, une équation) ; f(x) = Ce^{ax} : combien de solutions ? (choix : une infinité, une, aucune) ; combien vérifient f(0) = k ? (choix : une seule…) ; famille de courbes `C_1`-`C_3` de solutions : laquelle vérifie f(0) = k ? (choix, noms tournés) ; y' = 0 : les solutions sont les constantes, f(1) = 4 → f(5) = ? (case) |
+| I2  | 268   | Valeur moyenne     | Cours : la valeur moyenne d'une fonction       | 2    | formule (choix : 1/(b − a)∫, ∫/(a + b), (f(a) + f(b))/2, ∫ seul) ; rectangle de même aire sur la courbe (`aire:`) : ∫ donnée, hauteur μ (case) ; approche numérique : f lue en 5 abscisses régulières, leur moyenne approche μ (case, arrondi) ; « μ = (f(a) + f(b))/2 ? » pour eˣ (choix : non en général)                                                                                   |
+| I3  | 269   | Valeur moyenne     | Cours : μ est entre le minimum et le maximum   | 2    | 1 ⩽ f ⩽ 3 sur [a ; b] : quelle valeur peut être μ ? (choix : 2 ; 0,5, 3,5, 4) ; courbe donnée, min et max lisibles : « μ peut-elle valoir v ? » (choix oui/non) ; f ⩾ 0 ⇒ μ ⩾ 0 (choix) ; μ = 2 : « f ⩽ 2 partout ? » (choix : non, on ne peut pas le dire)                                                                                                                                   |
+| I4  | 273   | par une primitive  | ∫ = F(b) − F(a) avec une primitive donnée      | 2    | formule (choix : F(b) − F(a), F(a) − F(b), f(b) − f(a), F′(b) − F′(a)) ; valeurs F(a), F(b) données → ∫ (case) ; « on admet que F(x) = (−x − 1)e^{−x} est une primitive de xe^{−x} » : ∫₀¹ = 1 − 2/e (case exacte) ; F(x) = x ln x − x primitive de ln : ∫₁^e ln x dx = 1 (case) ; F + 5 au lieu de F : même résultat ? (choix)                                                               |
+| I5  | 278   | aire algébrique    | Calculer l'aire sous une courbe                | 3    | f positive dessinée avec `aire:` ; primitives du programme : polynôme (3x² + 1, x² + x), eˣ sur [0 ; 1] (e − 1, exacte), 1/x sur [1 ; e^k] (k), 2x + 1 ; une variation en cm² (unités du repère données : 1 u.a. = 2 cm × 1,5 cm) ; réponse en u.a., erreurs : F(a) − F(b), f(b) − f(a), unité oubliée                                                                                        |
+
+Chaque modèle : erreurs prévues (trois par case), un coup de pouce par variation, `testSpecs` justes et fausses.
+Rangement : chaque modèle sur le nœud de son point (colonne 3).
+
+**Question d'accès** : modèles neufs au seul niveau T_COMP, publiés après relecture ; les classes de Tle compl. les
+voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
+
+**Questions à David** :
+
+- L18 Découpage : un modèle par point, 5 modèles. [oui]
+- L19 I1 (245) reste sur la **notion** : une fonction, une infinité de solutions, une seule pour une condition
+  initiale. Il ne fait ni chercher C (c'est 253) ni vérifier une solution (c'est 250). [oui]
+- L20 I4 (273) : la primitive est **donnée** par l'énoncé (« on admet que… »), même hors des formes du programme
+  (xe^{−x}, x ln x − x), comme pour ltc-1 et ltc-3. Trouver F, c'est 276. [oui]
+- L21 I2 (268) : « approche numérique » lue comme la moyenne de valeurs prises à pas régulier. [oui]
+- L22 I5 (278) : réponse exacte (e − 1, ln) comptée juste, valeur approchée refusée. Une variation en cm². [oui]
