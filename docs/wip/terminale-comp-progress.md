@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, relevé fait, découpage proposé._
+_Mis à jour le 2026-12-12, découpage validé._
 
-- **État** : relevé fait ; découpage de l'année proposé (10 chapitres), non validé · **Prochaine action** :
-  validation 1 (ordre, puis titres), puis script SQL de création pour David · **En attente de David** : ordre de
-  l'année, choix des titres, rattachement des déciles · **Pièges en cours** : le seul modèle existant (« Le
-  logarithme néperien », coquille dans le titre) est en `draft`, sans chapitre lié · **Worktree / branche** :
-  aucun (journal sur `main`).
+- **État** : découpage de l'année validé (ordre, titres, déciles) ; script SQL de création remis à David
+  · **Prochaine action** : relire la création en prod (10 modèles, 6 sections), puis répartition des points
+  (validation 2) · **En attente de David** : passer le script de création dans l'éditeur SQL de Supabase
+  · **Pièges en cours** : modèles en `draft`, sans chapitre lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -39,6 +38,43 @@ _Mis à jour le 2026-12-12, relevé fait, découpage proposé._
 - BO : 3 h par semaine, neuf thèmes d'étude (au moins six à traiter) qui mettent les contenus en situation ;
   l'ordre est libre.
 
-## Découpage proposé (validation 1 en attente)
+## Choix de structure (validés le 2026-12-12)
 
-Voir le message à David du 2026-12-12 ; reporté ici une fois validé.
+- Rubrique « Fonctions » (45 points) coupée : ch. 2 (limites, continuité, TVI, réciproque, dérivées de
+  f(ax+b), e^u, u², études de fonctions, f(x) = k, équation fonctionnelle de exp) et ch. 4 (ln, ln u, seuil
+  par ln qⁿ, Briggs).
+- Rubrique « Lois discrètes » (36 points) coupée : binomiale (ch. 3 : uniforme, Bernoulli, schéma,
+  coefficients, binomiale, intervalle, conditionnelles) et géométrique (ch. 7), comme les deux fiches déjà
+  faites ; la géométrique vient après ln (seuils) et près de la loi exponentielle (temps d'attente).
+- Thèmes d'étude : pas de chapitre propre, ils donnent les contextes des séries « Problèmes ».
+- Transversaux : n-uplets, produit cartésien → ch. 3 ; déciles, rapport interdécile → ch. 5 (statistique
+  descriptive ; Lorenz et Gini restent un contexte possible de problème au ch. 9, sans y déplacer de point).
+
+## Découpage validé (2026-12-12)
+
+| #   | Période       | Titre                                                                                              | Contenu du BO                                                                                     | Durée    |
+| --- | ------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------- |
+| 1   | Sept. – oct.  | Suivre une évolution jusqu'à l'équilibre : les suites                                              | Limites (intuitives), géométriques et leur somme, arithmético-géométriques, uₙ₊₁ = f(uₙ), seuils  | 4 sem.   |
+| 2   | Oct. – nov.   | Résoudre f(x) = k sans formule : continuité et variations                                          | Limites, asymptotes, TVI, réciproque, dérivées de composées, f(x) = k ; dichotomie, Newton        | 4,5 sem. |
+| 3   | Nov. – déc.   | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | Uniforme, Bernoulli, schéma, coefficients binomiaux, binomiale, intervalle ; n-uplets             | 4 sem.   |
+| 4   | Déc. – janv.  | Résoudre quand l'inconnue est en exposant : le logarithme _(modèle existant, renommé)_             | ln réciproque de exp, propriétés, ln u, limites, équations, seuil ; Briggs                        | 3 sem.   |
+| 5   | Janv. – févr. | Chercher une loi dans un nuage de points : l'ajustement                                            | Nuage, point moyen, moindres carrés, corrélation, changement de variable ; déciles                | 3 sem.   |
+| 6   | Févr.         | Décrire la courbure d'une courbe : la convexité                                                    | Dérivée seconde, convexité, point d'inflexion                                                     | 2 sem.   |
+| 7   | Févr. – mars  | Prévoir l'attente du premier succès : la loi géométrique                                           | Loi géométrique, P(X ≤ k), espérance, absence de mémoire                                          | 1,5 sem. |
+| 8   | Mars          | Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles | Primitives, y′ = ay, y′ = ay + b ; Euler                                                          | 3,5 sem. |
+| 9   | Mars – avr.   | Calculer une aire, une moyenne : l'intégration                                                     | Intégrale et aire, Chasles, valeur moyenne, ∫ₐˣ f, primitives ; rectangles, trapèzes, Monte-Carlo | 4 sem.   |
+| 10  | Avr. – mai    | Modéliser une durée aléatoire : les lois à densité                                                 | Densité, répartition, espérance et variance, uniforme sur [a, b], exponentielle                   | 3,5 sem. |
+
+Environ 33 semaines.
+
+Raisons de l'ordre : suites en ouverture (reprise de 1re spé, modèles d'évolution) ; ch. 2 avant ln (TVI,
+réciproque) ; binomiale intercalée dans l'analyse ; ln avant la statistique (ajustement exponentiel par
+changement de variable) et avant la loi géométrique (seuils) ; statistique en février et pas en fin d'année
+(sinon sacrifiée) ; convexité après les études de fonctions ; primitives avant intégrales, intégrales avant
+lois à densité ; géométrique puis exponentielle (temps d'attente).
+
+Raisons des titres : ch. 1 l'équilibre = limite des arithmético-géométriques, cœur du chapitre ; ch. 2 ce que
+l'élève fait du TVI et des variations (pas un catalogue) ; ch. 3, 6, 8 titres de T_SPE (une notion, un titre) ;
+ch. 4 en complémentaires, ln sert surtout à résoudre (seuils, qⁿ), « l'échelle humaine » est l'angle de la
+spécialité ; ch. 7 écho du ch. 3 ; ch. 9 la valeur moyenne pèse plus qu'en spécialité ; ch. 10 prolonge le
+ch. 7 (durée d'attente → loi exponentielle).
