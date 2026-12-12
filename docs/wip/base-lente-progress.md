@@ -2,17 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR 1 en cours._
+_Mis à jour le 2026-12-12, après #3893._
 
-- **État** : phase 0 validée (Q1 à Q4 : les recommandations). PR 1 (Q1 une seule vérification de
-  session par requête + Q3 porte du journal des requêtes lentes) codée, tests verts, revue faite (`code-reviewer` + `security-auditor` : aucun point bloquant).
-- **Prochaine action** : PR 1 ouverte → CI → merge ; puis PR 2 (Q2 attendre un renouvellement de
-  jeton en cours, jusqu'à 25 s + 503 en `ActionResult` pour les formulaires).
-- **En attente de David** : le graphique « Database » de Supabase du 2026-12-11 vers 16 h 50
-  (cause première du point 1).
+- **État** : PR 1 mergée (#3893) : une seule vérification de session par requête, journal des
+  requêtes lentes bridé à une ligne / 10 s. Pas encore en prod (`deploy:prod` = David).
+- **Prochaine action** : PR 2, nouveau worktree : Q2 (renouvellement du jeton en cours → attendre
+  jusqu'à 25 s en tout, seulement si le jeton a expiré avant la vérification) + formulaires (503
+  rendu en `ActionResult`, saisie gardée). Tests rouges d'abord ; revue `code-reviewer` +
+  `security-auditor`.
+- **En attente de David** : le graphique « Database » de Supabase (Disk IO, CPU, mémoire,
+  connexions) du 2026-12-11, 16 h 30 – 17 h 15, et la taille de la machine ; je lui ai proposé de
+  le lire moi-même dans Chrome, sans réponse encore.
 - **Pièges en cours** : les journaux de Supabase contiennent des adresses réelles d'élèves, à ne
-  jamais recopier ici.
-- **Worktree / branche** : `ubumaths-wt-base-lente` · `fix/base-lente-une-verification`.
+  jamais recopier ici. Commit de fusion : corps ≤ 100 caractères par ligne (commitlint).
+- **Worktree / branche** : aucun (celui de la PR 1 est retiré).
 
 ## Les trois limites à traiter
 
