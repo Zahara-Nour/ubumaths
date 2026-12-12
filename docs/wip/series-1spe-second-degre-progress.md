@@ -297,3 +297,6 @@ série restant rangée selon son groupe.
 - `migration-rangement.ts` : 27 « rangé » (nœud + tag, un point de 1re spé chacun),
   `20261212202939_questions_1spe_series_second_degre_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
   vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- `security-auditor` (2026-12-12) : aucun finding bloquant (forme identique à la migration sœur, 27 ids seulement,
+  gardes tout-ou-rien, aucun rangement écrasé, rollback juste ; prod mesurée : 27 brouillons sans nœud ni tag).
+  Faible : la migration ne vérifie pas le statut brouillon (sans effet sur les accès).
