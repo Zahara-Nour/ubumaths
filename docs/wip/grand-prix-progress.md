@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3883._
+_Mis à jour le 2026-12-12, PR B (bouton « Signaler ») en cours._
 
-- **État** : PR A (#3881, base lente → 503 sans déconnexion) et PR B3 (#3883, la relecture de l'état ne vide plus la réponse en cours) mergées ; **ni l'une ni l'autre en prod** (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR du bouton « Signaler » (B, B1, B2 validés, section Phase 0) ; worktree neuf depuis `origin/main` ; migration : poser d'abord à David la question d'accès.
+- **État** : #3881 et #3883 mergées, **ni l'une ni l'autre en prod**. PR B en cours : migration `grand_prix_signalements`, question d'accès tranchée (§ « B : accès et détails »).
+- **Prochaine action** : finir la PR B (serveur, route, écrans élève et prof, tests, revue code + sécurité), puis `db:migrate` au merge.
 - **En attente de David** : mise en prod de #3881 et #3883.
 - **Pièges en cours** : réaffecter `rider` en entier dans la page élève vide la carte (le `$derived` `displayed` recalcule) : mise à jour champ par champ. Limite de #3881 : un rafraîchissement du jeton au-delà de 15 s perd son cookie (auth.md).
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-grand-prix-signaler` · `feat/grand-prix-signaler`.
 
 ## Relectures de la PR A (2026-12-11)
 
@@ -94,6 +94,19 @@ Questions :
 - A et B validés. **B1 : oui** (la question signalée est sautée, ni juste ni fausse). **B2 : oui**
   (compteur discret sur l'écran prof).
 - **B3** : « l'élève validait, puis sa réponse disparaissait » (la question restait).
+
+### B : accès et détails (tranchés par David le 2026-12-12)
+
+- **Qui a signalé quelle question** : table `grand_prix_flags`, serveur seul, effacée avec la course.
+- **Auteur du rapport = le prof de la course**, jamais l'élève : l'auteur relit son rapport (« Mes
+  rapports ») et le rapport porte graine et réponse attendue d'une question qui revient au tour
+  suivant. Aucun élève nommé : « (3 élèves) » dans le titre, `flagCount` dans le contexte.
+- **Compteur du prof** : par le canal privé de la course, un nombre sans rang ni nom.
+- **Deux places du bouton** : sous la question en cours (signalée ET sautée, B1) ; sous la
+  correction montrée pendant un trébuchement (signalée, rien de sauté).
+- Un rapport par **question tirée** (le tour suivant reprend la même ligne : il compte sur elle).
+- Pas de page qui ouvre un modèle sur une graine : le rapport donne le lien du modèle, graine et
+  variation en texte.
 
 ### Piste B3 (à reproduire en local, PR 2)
 
