@@ -6,18 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3896._
+_Mis à jour le 2026-12-12, après #3897 et `db:migrate`._
 
-- **État** : lots 0a-6 publiés (161 / 179 points). Lot 7 « démonstrations » (§ 15, 6 modèles : 304, 369, 305,
-  306, 307, 329) : fichiers mergés (#3896). Écart du moteur inscrit (V281).
-- **Prochaine action** : après les brouillons en prod, relire leurs ids dans les fichiers du worktree, générer la
-  migration de rangement (`migration-rangement.ts`), tests rouges sans elle, `security-auditor`, PR, `db:migrate`,
-  relecture par David dans `/dev/modeles`, publication.
-- **En attente de David** : créer les brouillons en prod : `pnpm tsx scripts/create-questions.ts --dir
-/Users/david/Coding/js/ubumaths-wt-questions-tcomp-lot-7-rangement/scripts/questions/tcomp-7-demonstrations --publier`.
+- **État** : lots 0a-6 publiés (161 / 179 points). Lot 7 « démonstrations » (§ 15) : 6 brouillons en prod, rangés
+  et tagués (#3897, `db:migrate` joué), en relecture par David.
+- **Prochaine action** : après le « je valide » de David, `publier-lot.ts` (simulation, puis `--publier` lancé par
+  David), relire en base, puis phase 0 du lot suivant (lois à densité, 8 points ; puis statistique, 4 points).
+- **En attente de David** : relecture dans `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft`
+  (Probabilités : DM1-DM5) et `/dev/modeles?noeud=T_COMP~e00fbb8a-3363-4fdf-9881-420651325080&statut=draft`
+  (Statistiques : DM6).
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
-  `form` stricte par défaut ; reste ensuite : densité (8 points), statistique (4 points).
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot-7-rangement` · `feat/questions-tcomp-lot-7-rangement`.
+  `form` stricte par défaut ; écart V281 (`q^{k−1} − q^k` jugé faux).
+- **Worktree / branche** : aucun (retiré par `pr:merger` ; le prochain lot en ouvrira un).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -677,3 +677,8 @@ d3b10d41 (DM5), 582f94b1 (DM6), relus en base (draft, T_COMP, sans nœud ni poin
 générée `20261212142819_questions_tcomp_7_demonstrations_rangement_tags.sql` et sa fixture : aucun refus ;
 `migrations-rangement-tags` vert (454), **rouge sans la migration** (5 tests du lot). Question d'accès : celle de la
 phase 0 (aucun accès gagné ni perdu). `security-auditor` : aucun finding bloquant (diff structurel identique au lot 6).
+
+Mergé (#3897). `db:migrate` joué le 2026-12-12 (seule migration en attente) ; relu en prod : les 6 brouillons sur
+leur nœud, un point chacun. Relecture : `/dev/modeles?noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd&statut=draft`
+(branche « Probabilités » : DM1-DM5) et `/dev/modeles?noeud=T_COMP~e00fbb8a-3363-4fdf-9881-420651325080&statut=draft`
+(branche « Statistiques » : DM6).
