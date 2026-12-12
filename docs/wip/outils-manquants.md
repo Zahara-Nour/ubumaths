@@ -17,13 +17,14 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 ## 1. À faire
 
-_2026-12-11 : n° 120 passé au § 4 ; aucun outil à faire._
+_2026-12-12 : n° 121 passé au § 4 ; aucun outil à faire._
+
+_2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                                                                                                                                        | Points | Où c'est écrit                                                                                                            | État                 |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| 121 | Ranger une série dans la section **Préparation** d'un modèle de chapitre (`creer-series-chapitre.ts` ne range qu'au bloc « Je vérifie que j'ai compris ») : prérequis des niveaux antérieurs, séries déjà publiées d'un autre niveau | —      | [series-tspe-suites](../archive/wip/series-tspe-suites-progress.md) § Préparation ; skill `series-chapitre` § Préparation | à faire (2026-12-12) |
+| #   | Outil / geste | Points | Où c'est écrit | État |
+| --- | ------------- | ------ | -------------- | ---- |
 
 ## 2. Transformations géométriques
 
@@ -73,6 +74,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Séries de Préparation d'un modèle de chapitre (ancien n° 121 : dans le fichier du chapitre, `"section": "Préparation"` sur une série neuve sans type, `niveauxPreparation` pour ses modèles des niveaux antérieurs, forme facultative (Saisie) ; `creer-series-chapitre.ts` la range dans la section « Préparation » du modèle, à la suite ; phase 0 : séries neuves adaptées au chapitre, jamais celles du niveau antérieur rattachées telles quelles) — #3907, 2026-12-12, lot `121`.
 
 Remplir une zone bordée d'arcs (ancien n° 120 : `zone(coin, [arc], coin, [arc], …)`, entre deux coins tout droit ou le long de l'arc cité, petit arc sur un cercle ; sans bord, sous les traits, bleu 30 % par défaut ; constructions animées et bloc ` ```figure ` (écran et PDF) ; rosace, Reuleaux, ogive du lot 4 de `/constructions` à remplir dans une PR de contenu à part) — #3868, 2026-12-11.
 

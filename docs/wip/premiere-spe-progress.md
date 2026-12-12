@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3906._
+_Mis à jour le 2026-12-12, après #3906 et `db:migrate`._
 
-- **État** : 8 modèles `1_SPE` en prod ; répartition des points validée ; migration
-  `20261212161212_chapter_template_points_1spe` mergée (#3906), seule en attente en prod · **Prochaine action** :
-  `pnpm db:migrate` (David), puis vérifier en prod 238 points reliés (28 · 55 · 48 · 41 · 11 · 18 · 23 · 14) ;
-  ensuite `/series-chapitre 1_SPE` → ch. 1, Second degré (`series-1spe-second-degre`) · **En attente de David** :
-  `db:migrate` · **Pièges en cours** : aucun outil ne range une série en Préparation (outils manquants n° 121) ·
+- **État** : 8 modèles `1_SPE` en prod, dans l'ordre ; 238 points reliés (vérifié en prod : 28 · 55 · 48 · 41 ·
+  11 · 18 · 23 · 14, 0 sans chapitre) · **Prochaine action** : `/series-chapitre 1_SPE` → ch. 1, Second degré
+  (`series-1spe-second-degre`) · **En attente de David** : rien · **Pièges en cours** : aucun outil ne range une
+  série en Préparation (outils manquants n° 121) ; modèles neufs en `draft`, sans chapitre de classe lié ·
   **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -114,7 +113,8 @@ Question d'accès (David, 2026-12-12) : les liens se lisent par les policies de 
 auteur, admin) ; personne ne gagne ni ne perd de lecture.
 
 Migration `20261212161212_chapter_template_points_1spe.sql` : simulée contre la prod en lecture seule (238 points,
-0 sans chapitre : 28 · 55 · 48 · 41 · 11 · 18 · 23 · 14) ; jouée en local (rien à relier, modèles absents).
+0 sans chapitre : 28 · 55 · 48 · 41 · 11 · 18 · 23 · 14) ; jouée en local (rien à relier, modèles absents). Mergée (#3906), `db:migrate` passé par David le 2026-12-12 :
+238 points reliés, 0 sans chapitre.
 
 ## Préparations à revoir
 
