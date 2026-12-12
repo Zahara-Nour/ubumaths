@@ -1,0 +1,78 @@
+---
+title: Lot d'outils 121 — ranger une série en Préparation d'un modèle de chapitre
+date: 2026-12-12
+status: phase 0 proposée, en attente de David
+---
+
+# Lot `121` : ranger une série en Préparation
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-12, phase 0 proposée._
+
+- **État** : phase 0 écrite ci-dessous, rien codé · **Prochaine action** : coder selon la réponse de David
+  (tests rouges d'abord) · **En attente de David** : questions 1 et 2 de la phase 0 · **Pièges en cours** :
+  une série TYPÉE quitte sa section pour le bloc « Je vérifie que j'ai compris » (`splitCheckSeries`,
+  `chapter-check-block.ts`) ; MCP Supabase non autorisé dans cette session (lecture prod par script) ·
+  **Worktree / branche** : `../ubumaths-wt-outil-121`, `feat/outil-121`.
+
+## Outil
+
+N° 121 d'`outils-manquants.md` : `scripts/series/creer-series-chapitre.ts` ne range une série qu'au bloc
+« Je vérifie que j'ai compris » ; il faut pouvoir rattacher au modèle de chapitre, dans sa section
+**Préparation**, des séries **déjà publiées d'un autre niveau** (prérequis). Premier usage : chapitre 1 de
+Tle spé (récurrence et limites de suites), cinq séries de 1re spé validées le 2026-12-12
+(`terminale-spe-progress.md` § « Préparations à revoir »).
+
+## Ce que dit le code (2026-12-12)
+
+- Les séries de 1re spé visées sont **typées** (`applications`, `course`, `algorithms`) : rattachées telles
+  quelles, elles seraient sorties de la Préparation et mises dans le bloc « Je vérifie que j'ai compris » du
+  chapitre de Tle, dans le tableau élèves × séries du prof, mêlées aux parties de Tle.
+- La section du modèle suit déjà dans les chapitres liés (trigger de diffusion : `section_id` du modèle →
+  section liée du chapitre). Rien à faire de ce côté.
+- Le script n'écrit aujourd'hui aucune section (`section_id` nul = « Non classé », sans effet pour une série
+  typée, qui part au bloc).
+
+## Phase 0 (proposée le 2026-12-12)
+
+**Nominal.** Dans le fichier du chapitre (`scripts/series/chapitres/T_SPE-suites.json`), une liste à part :
+
+```json
+"preparation": [
+  { "id": "<id de la série>", "titre": "1ère Spé · Sens de variation · Applications" },
+  …
+]
+```
+
+`creer-series-chapitre.ts` (simulation puis `--publier`) : chaque série de la liste est **rattachée au modèle
+de chapitre, rangée dans sa section « Préparation »**, dans l'ordre du fichier, après le reste ; puis publiée
+dans les chapitres liés, comme les autres. La série n'est **ni copiée ni modifiée** : c'est la même que celle
+de 1re (un élève qui l'a faite en 1re la retrouve telle quelle). Exemple d'élève : en Tle, en ouvrant le
+chapitre « Récurrence et limites de suites », Léa voit en haut, sous « Préparation », « 1ère Spé · Seuil ·
+Algorithmes » et peut la lancer ; elle ne la voit pas dans « Je vérifie que j'ai compris ».
+
+**Limite.** Relance : une série déjà rattachée est sautée (comme aujourd'hui). Une série de la liste déjà
+rattachée au modèle **hors** Préparation : signalée, pas déplacée. Le prof a renommé la section
+« Préparation » du modèle : le script la trouve quand même ? → non, il refuse (voir erreurs) ; on renomme
+dans le fichier ou dans l'appli.
+
+**Erreurs (rien n'est écrit).** Id inconnu ; titre du fichier différent de celui de la base ; série non
+publiée par le professeur ; modèle de chapitre sans section « Préparation » (ou deux) ; série présente à la
+fois dans `series` et dans `preparation`.
+
+**Question 1 — que fait l'appli d'une série typée rangée en Préparation ?**
+
+- **(a) recommandé** : une série typée **d'un autre niveau que le chapitre** reste dans sa section (pas de
+  bloc « Je vérifie », pas de colonne dans le tableau élèves × séries). Aucune migration ; la règle se lit
+  dans les données (niveau de la série ≠ niveaux du modèle / de la classe).
+- (b) une série typée rangée **dans une section** reste dans sa section, quel que soit son niveau. Aucune
+  migration, mais change le sens d'un rangement que le prof a peut-être déjà fait (à mesurer en prod).
+- (c) une case par rattachement (« hors du bloc »), écrite par le script : migration additive, la plus
+  explicite.
+
+**Question 2 — forme de lancement** : flash-cards (forme par défaut des séries de chapitre), ou celle écrite
+dans le fichier pour chaque série ? Recommandation : flash-cards par défaut, `form` facultatif par ligne.
+
+Question d'accès : personne ne lit rien de neuf — les séries de 1re sont déjà publiées, le rattachement les
+montre aux élèves des classes liées au modèle de Tle (aujourd'hui aucune).
