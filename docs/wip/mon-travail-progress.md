@@ -200,3 +200,17 @@ Erreurs :
 **Questions** : Q16 la PR 3 ne couvre que les fiches (reco : oui ; les autres types avec leur propre « fait ») ; Q17 le point 8, renommer les deux modes sans rien retirer (reco : oui ; la distribution à une classe reste l'outil des versions, déclinaisons et groupes) ; Q18 le point 13, « rien n'est écrit » même la distribution (reco : oui, tout ou rien).
 
 **Question d'accès** : aucun accès nouveau. Le prof écrit dans le cahier de SA classe et ouvre une fiche à SA classe, deux pouvoirs qu'il a déjà ; l'élève voit la ligne comme toute ligne du cahier (PR 1 et 2).
+
+**Validé par David (2026-12-12)** : comportements 1–14 ; Q16 → fiches seulement ; Q17 → les deux modes renommés, rien retiré ; Q18 → tout ou rien, distribution comprise.
+
+### PR 3 — plan technique (2026-12-12, choix de Claude dans le cadre validé)
+
+- Pas de migration : le prof écrit par `set_journal_entry_homework` (liste entière, id gardés) et distribue par `distributeWorksheetToClass`, deux chemins existants.
+- `src/lib/server/journal-add-worksheet.ts` : `readAddWorksheetForm` (séance par défaut, échéances proposées, distributions de la classe, lignes non échues qui citent déjà la fiche) et `addWorksheetToJournal` (écriture).
+- Séance par défaut : fonction pure `lastSessionOnOrBefore` (`utils/class-sessions.ts`) : aujourd'hui si jour de cours hors vacances, sinon le dernier jour de cours des 30 jours passés ; sans emploi du temps, aujourd'hui.
+- Texte : `<p>[[worksheet:<id>|<titre>]]</p>` + `<p>texte en plus</p>` échappé (titre débarrassé de `[`, `]`, `|`).
+- Échéance jugée par `resolveHomeworkItems` sur la seule ligne neuve (les anciennes ne sont pas rejugées : un emploi du temps changé ne doit pas bloquer l'ajout) ; vide sans emploi du temps → refus (point 11).
+- Ordre, pour le tout ou rien (une distribution activée ne se supprime plus par l'API) : séance (créée si absente) → liste réécrite, ligne neuve à la fin → distribution si « L'ouvrir à la classe » → réécriture pour retenir la distribution neuve. Échec de la liste : séance créée effacée. Échec de la distribution : liste d'avant remise, séance créée effacée. Échec de la dernière réécriture : rien d'annulé (le repli de lecture prend la distribution neuve), journalisé.
+- API `api/teacher/journal/add-worksheet` : GET (formulaire) et POST (écriture), Zod, prof/admin, classe active relue sous RLS ; fiche brouillon, `assessment` ou `exam` → refus.
+- UI : bouton « Ajouter au cahier de texte » dans l'en-tête de la page de la fiche (prête, ni `assessment` ni `exam`), dialogue `AddWorksheetToJournalDialog` ; modes du formulaire de distribution renommés.
+- Tests : intégration (`tests/integration/mon-travail-raccourci.test.ts`, client prof connecté) pour nominal, tout ou rien, refus ; unitaires pour les fonctions pures.
