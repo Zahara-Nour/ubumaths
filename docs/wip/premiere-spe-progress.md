@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et titres validés._
+_Mis à jour le 2026-12-12, 8 modèles en prod._
 
-- **État** : découpage de l'année validé (8 chapitres, dont 4 existants déjà faits) ; SQL de création écrit
-  (scratchpad, collé dans la conversation) · **Prochaine action** : David passe le SQL dans Supabase, puis
-  relecture en lecture seule, puis répartition des points (validation 2, skill `chapitres-niveau` § 4) ·
-  **En attente de David** : le SQL de création · **Pièges en cours** : Probabilités et Suites sont publiés et
-  liés à 2 chapitres de classe chacun ; leur renommage ne touche pas les chapitres de classe · **Worktree /
-  branche** : aucun (journal sur `main`).
+- **État** : 8 modèles de chapitre `1_SPE` en prod, dans l'ordre, six sections chacun (4 neufs, 2 renommés) ·
+  **Prochaine action** : répartition des points (validation 2), puis migration de données (skill
+  `chapitres-niveau` § 4) · **En attente de David** : répartition proposée + question d'accès · **Pièges en
+  cours** : Probabilités et Suites publiés, liés à 2 chapitres de classe chacun · **Worktree / branche** : aucun.
 
 ---
 
@@ -59,3 +57,15 @@ dans tout triangle), plus large que « l'orthogonalité ».
 
 SQL (une transaction) : 4 modèles `draft`, `grades = {1_SPE}`, auteur = celui des modèles existants, six sections
 chacun ; renommages des ch. 3 et 4 ; `created_at` = 2026-12-12 18:00:00 UTC + rang en secondes, pour les 8.
+Passé par David le 2026-12-12. Relu en lecture seule : 8 modèles dans l'ordre, six sections chacun, titres exacts.
+
+| #   | id                                     |
+| --- | -------------------------------------- |
+| 1   | `0be4f7e7-9e33-48b8-857c-417dcc974dae` |
+| 2   | `8a9cb8f3-8f01-467f-ae02-67f90f3bc9e1` |
+| 3   | `ce84363c-18c1-43ac-a4da-fca91a9326c8` |
+| 4   | `c7546180-0422-4526-a2ec-bf0470f3acfe` |
+| 5   | `fe5096cf-8370-41c8-bb80-0e95e7dbdb06` |
+| 6   | `e1405a47-2aeb-46a5-891f-9cdf6a6a209c` |
+| 7   | `62cbc583-86ab-46a9-8d85-83194574a28c` |
+| 8   | `aa4c302c-bfd1-4ba3-b970-f155074f486f` |
