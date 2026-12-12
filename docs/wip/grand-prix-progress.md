@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-12, PR B3 (correctif) en cours._
 
 - **État** : PR A mergée (#3881), pas encore en prod. **B3 trouvé et corrigé** (branche `fix/grand-prix-reponse-effacee`) : la relecture de l'état toutes les 12 s remettait à zéro la réponse en cours (section « B3 : cause » ci-dessous).
-- **Prochaine action** : correctif B3 commité, **pas encore poussé** ; relancer la revue `code-reviewer` (Sonnet) sur la branche (la première a été coupée par le `/clear`), puis push, PR, `pnpm pr:merger` ; ensuite la PR du bouton « Signaler » (B, B1, B2 validés ; migration : poser d'abord à David la question d'accès).
+- **Prochaine action** : PR B3 (revue `code-reviewer` faite, sans bloquant) à merger ; ensuite la PR du bouton « Signaler » (B, B1, B2 validés ; migration : poser d'abord à David la question d'accès).
 - **En attente de David** : mise en prod de #3881 et de la PR B3, sur sa demande.
 - **Pièges en cours** : limite connue de #3881 : un rafraîchissement du jeton qui dépasse 15 s perd son cookie (auth.md). Réaffecter `rider` en entier suffit à vider la carte (le `$derived` `displayed` recalcule) : mise à jour champ par champ.
 - **Worktree / branche** : `ubumaths-wt-grand-prix-signaler` · `fix/grand-prix-reponse-effacee`.

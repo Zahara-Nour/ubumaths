@@ -147,5 +147,5 @@ suite.
 `grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits, échec visible) ;
 unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
 l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
-écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`); `e2e/verifs/grand-prix-b3.spec.ts` : un tableau de signes rempli
+écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`) ; `e2e/verifs/grand-prix-b3.spec.ts` : un tableau de signes rempli
 survit à une relecture de l'état, puis part juste (vrai modèle publié de la base locale).
