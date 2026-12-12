@@ -6,17 +6,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 du lot 7 validée, fichiers écrits._
+_Mis à jour le 2026-12-12, après #3896._
 
-- **État** : lots 0a-6 publiés (161 / 179 points). Lot 7 « démonstrations » (§ 15, 6 modèles, 304, 369, 305,
-  306, 307, 329) : fichiers écrits et vérifiés, PR des fichiers ouverte.
-- **Prochaine action** : merger la PR des fichiers (après le `deploy:prod` en cours), puis David crée les
-  brouillons en prod (`create-questions --dir <chemin absolu du worktree>/scripts/questions/tcomp-7-demonstrations
---publier`), migration de rangement, relecture, publication. Inscrire au registre l'écart `q^{k−1} − q^k` (§ 15).
-- **En attente de David** : rien pour l'instant.
+- **État** : lots 0a-6 publiés (161 / 179 points). Lot 7 « démonstrations » (§ 15, 6 modèles : 304, 369, 305,
+  306, 307, 329) : fichiers mergés (#3896). Écart du moteur inscrit (V281).
+- **Prochaine action** : après les brouillons en prod, relire leurs ids dans les fichiers du worktree, générer la
+  migration de rangement (`migration-rangement.ts`), tests rouges sans elle, `security-auditor`, PR, `db:migrate`,
+  relecture par David dans `/dev/modeles`, publication.
+- **En attente de David** : créer les brouillons en prod : `pnpm tsx scripts/create-questions.ts --dir
+/Users/david/Coding/js/ubumaths-wt-questions-tcomp-lot-7-rangement/scripts/questions/tcomp-7-demonstrations --publier`.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
-  `form` stricte par défaut (forme développée = `bad_form`) ; reste ensuite : densité, statistique.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot-7` · `feat/questions-tcomp-lot-7-demonstrations`.
+  `form` stricte par défaut ; reste ensuite : densité (8 points), statistique (4 points).
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp-lot-7-rangement` · `feat/questions-tcomp-lot-7-rangement`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -669,3 +670,5 @@ exposant variable ; la consigne demande la forme factorisée, écart à inscrire
 variation ; aperçu admin vu à l'écran (`pnpm voir --chrome --ordi`) : choix de DM1, σ exacte de DM2, n = 3 de DM4,
 probabilité conditionnelle et réciproque de DM5, Σ et ȳ − a x̄ de DM6, trinôme en a sur trois points, étapes à
 ranger ; 0 erreur de console (une capture prise trop tôt montrait des formules vides, refaite).
+
+PR des fichiers mergée (#3896). Écart `q^{k−1} − q^k` inscrit au registre (V281).
