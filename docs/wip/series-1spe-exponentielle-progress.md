@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3884._
+_Mis à jour le 2026-12-12, après #3884 et `db:migrate`._
 
-- **État** : lot de 30 modèles mergé (#3884) : brouillons en prod, migration de rangement `20261212081116_…` sur
-  `main`, seule en attente (`migration list --linked`, 2026-12-12) · **Prochaine action** : après `db:migrate`, vérifier
-  en prod (30 rangés, 30 tagués, toujours `draft`), puis relecture dans `/dev/modeles` (verdicts lus dans
-  `question_template_reviews`), `publier-lot` en simulation, puis le fichier des séries (skill § 5) · **En attente de
-  David** : `pnpm db:migrate` depuis le dépôt principal ; relecture des 30 brouillons · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (retiré après #3884) ; prochain
-  worktree au fichier des séries. Page à cocher : https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
+- **État** : lot de 30 modèles mergé (#3884) et rangé en prod (`db:migrate` par David : 30 rangés, 30 tagués,
+  30 en brouillon) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`, postérieurs au
+  2026-12-12), corriger les « À revoir » (`--mettre-a-jour`), `publier-lot` en simulation, puis le fichier des séries
+  (skill § 5) · **En attente de David** : relecture des 30 brouillons dans `/dev/modeles?point=1SPE-…` (points 289 à
+  297, 405 à 407) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree /
+  branche** : aucun ; prochain worktree au fichier des séries. Page à cocher :
+  https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
 
 ---
 
@@ -274,3 +274,6 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
   écrit, personne ne gagne d'accès). Copie en double non suivie (`…081123…`, second passage du générateur) supprimée
   avec l'accord de David.
 - PR #3884 mergée (CI verte, `pr:merger`), worktree et branche retirés.
+- `db:migrate` lancé par David (2026-12-12) : a appliqué la nôtre et `20261212081152_questions_tcomp_5_integration_rangement_tags`
+  (chantier `questions-tcomp`, mergée entre ma vérification et le lancement). Vérifié en prod : 30 modèles, 30 rangés,
+  30 tagués, 30 en brouillon.
