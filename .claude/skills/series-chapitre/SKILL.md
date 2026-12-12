@@ -101,11 +101,17 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 ### Section « Préparation »
 
 Chaque modèle de chapitre a une section « Préparation » : les prérequis des niveaux antérieurs (ex. les suites de
-1re spé avant le chapitre de récurrence de Terminale). Les niveaux antérieurs ne sont pas encore complets en
-modèles (David, 2026-12-12) : proposer ce qui existe (modèles publiés, séries déjà faites), puis noter dans le
-journal d'année (« Préparations à revoir ») les prérequis retenus et ceux qui manquent, pour y revenir.
-⚠️ `creer-series-chapitre.ts` ne range pas une série dans une section : le bloc « Je vérifie… » seul. Ranger une
-série en Préparation demande l'outil n° 121 de `docs/wip/outils-manquants.md` (noté au chapitre 1 de Tle spé, 2026-12-12). Une ligne au § 1 « À faire » suffit : `pnpm outils` la signale « à ranger » et `pnpm outils lancer` lui crée son lot (nommé par son numéro) ; ne rien écrire à la main dans `outils-lots.md`.
+1re spé avant le chapitre de récurrence de Terminale). **Séries neuves, courtes, adaptées au chapitre** — jamais
+les séries du niveau antérieur rattachées telles quelles (David, 2026-12-12) : on ne reprend que ce qui sert
+le chapitre. Composées de modèles **publiés** du niveau antérieur ; les niveaux antérieurs ne sont pas encore
+complets en modèles (David, 2026-12-12) : proposer ce qui existe, puis noter dans le journal d'année
+(« Préparations à revoir ») les prérequis retenus et ceux qui manquent, pour y revenir.
+
+Dans le fichier du chapitre (outil n° 121) : `"niveauxPreparation": ["1_SPE"]` au niveau du fichier, et pour
+chaque série de Préparation `"section": "Préparation"`, **sans** type, notion, groupe ni partie (une série
+typée irait au bloc « Je vérifie… ») ; `form` facultative, Saisie par défaut. `creer-series-chapitre.ts` la
+range dans la section « Préparation » du modèle, à la suite, et refuse un modèle de chapitre qui n'a pas
+cette section (ou en a deux). `niveauxPreparation` ne vaut que pour ces séries.
 
 ## 2. Inventaire des modèles existants
 

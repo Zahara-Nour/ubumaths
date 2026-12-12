@@ -7,7 +7,10 @@ import {
 	ecartsSerie,
 	ecrireIdSerieChapitre,
 	estFichierDuDepot,
+	formeDe,
 	lireChapitre,
+	niveauxAcceptesDe,
+	sectionPreparation,
 	refusBase,
 	remplacerParTitre
 } from '../lib/series-chapitre';
@@ -258,5 +261,68 @@ describe('estFichierDuDepot', () => {
 		expect(estFichierDuDepot('/Users/a/wt/scripts/series/chapitres/1_SPE-x.json')).toBe(true);
 		expect(estFichierDuDepot('/tmp/essai.json')).toBe(false);
 		expect(estFichierDuDepot('scripts/series/1_SPE-x.json')).toBe(false);
+	});
+});
+
+describe('séries de Préparation (outil n° 121)', () => {
+	function prepa(plus: Record<string, unknown> = {}) {
+		return {
+			title: 'Term Spé · Préparation · Ce qu’il faut savoir de 1re',
+			section: 'Préparation',
+			items: [{ modele: 'Seuil', templateId: M3, quantity: 2, delay: 0 }],
+			...plus
+		};
+	}
+
+	it('lit une série de Préparation sans type, en Saisie par défaut', () => {
+		const c = lireChapitre(fichier(chapitre([serie(), prepa()], { niveauxPreparation: ['2'] })));
+		expect(c.series[1].section).toBe('Préparation');
+		expect(formeDe(c.series[1])).toBe('typing');
+		expect(formeDe(c.series[0])).toBe('flash');
+		expect(formeDe(lireChapitre(fichier(chapitre([prepa({ form: 'flash' })]))).series[0])).toBe(
+			'flash'
+		);
+	});
+
+	it('refuse une série de Préparation avec un type, une notion, un groupe ou une partie', () => {
+		for (const plus of [
+			{ series_type: 'course' },
+			{ notion_node_id: NOTION },
+			{ group_name: 'Seuil' },
+			{ part_name: 'Suites' }
+		]) {
+			expect(() => lireChapitre(fichier(chapitre([prepa(plus)])))).toThrow(
+				/Préparation : ni type, ni notion, ni groupe, ni partie/
+			);
+		}
+	});
+
+	it('refuse une autre section, et une série du bloc sans forme', () => {
+		expect(() => lireChapitre(fichier(chapitre([prepa({ section: 'Le cours' })])))).toThrow();
+		const { form: _form, ...sansForme } = serie();
+		expect(() => lireChapitre(fichier(chapitre([sansForme])))).toThrow(/forme requise/);
+		expect(() => lireChapitre(fichier(chapitre([sansForme])))).not.toThrow(/forme undefined/);
+	});
+
+	it('niveaux acceptés : niveauxPreparation pour la Préparation, niveauxAcceptes pour le bloc', () => {
+		const c = lireChapitre(
+			fichier(chapitre([serie(), prepa()], { niveauxAcceptes: ['2'], niveauxPreparation: ['3'] }))
+		);
+		expect(niveauxAcceptesDe(c, c.series[0])).toEqual(['2']);
+		expect(niveauxAcceptesDe(c, c.series[1])).toEqual(['3']);
+	});
+
+	it('trouve la section Préparation du modèle, refuse zéro ou deux', () => {
+		const sections = [
+			{ id: 'a', title: 'Préparation' },
+			{ id: 'b', title: 'Le cours' }
+		];
+		expect(sectionPreparation(sections)).toEqual({ id: 'a' });
+		expect(sectionPreparation(sections.slice(1))).toEqual({
+			refus: 'le modèle de chapitre n’a pas de section « Préparation »'
+		});
+		expect(sectionPreparation([...sections, { id: 'c', title: 'Préparation' }])).toEqual({
+			refus: 'le modèle de chapitre a 2 sections « Préparation »'
+		});
 	});
 });
