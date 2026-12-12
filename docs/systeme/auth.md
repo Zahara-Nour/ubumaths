@@ -235,7 +235,9 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   navigateur, un rafraîchissement de session fait par le navigateur réécrivait le cookie pour
   400 jours (finding A1).
 - `safeGetSession()` appelle **`auth.getUser()`** (vérification auprès du serveur d'auth,
-  délai max 15 s). Jeton refusé ou absent → `{ user: null }` ; délai dépassé, réseau coupé ou
+  délai max 15 s, **25 s quand le jeton est en cours de renouvellement** : appel
+  `/auth/v1/token?grant_type=refresh_token` parti, vu par le `global.fetch` du client, et son
+  cookie pas encore posé). Jeton refusé ou absent → `{ user: null }` ; délai dépassé, réseau coupé ou
   serveur d'auth en 5xx (`isAuthServerUnavailable`) → `{ user: null, unavailable: true }`.
   **Jamais `getSession()`** : elle lit le cookie sans le vérifier.
   **Une seule vérification par requête** : la première réponse (celle du hook) est gardée et
@@ -251,15 +253,19 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
     redirection `/auth/login?error=…` ;
   - **indisponible** (délai, erreur de la base) — ou session `unavailable` → **503
     « Le serveur est lent, réessaie dans un instant », sans déconnexion** (`profile_unavailable`
-    journalisé ; JSON `{ error, message }` sous `/api/` et pour `__data.json`, petite page
-    HTML « Réessayer » sans script ailleurs ; `Retry-After`, `Cache-Control: no-store`). Ce 503
+    journalisé ; JSON `{ error, message }` sous `/api/` et pour `__data.json` ; échec d'action
+    `{ type: 'failure', status: 503, data: { error, message } }` pour un formulaire envoyé par
+    JavaScript (`x-sveltekit-action`, ou `accept` sans `text/html`) : la page affiche le message
+    et **garde la saisie** ; petite page HTML « Réessayer » sans script ailleurs, formulaire sans
+    JavaScript compris ; `Retry-After`, `Cache-Control: no-store`). Ce 503
     est rendu par le hook, sans `resolve` : il **recopie les `Set-Cookie`** que `getUser()` a pu
     poser en rafraîchissant le jeton (`pendingAuthCookieHeaders`, `supabase.ts`) ; sans eux, le
     navigateur rejouerait un refresh token déjà consommé et la session serait révoquée.
-    **Limite connue** : si c'est le rafraîchissement lui-même qui dépasse les 15 s de
-    `safeGetSession`, il finit après la réponse ; SvelteKit refuse alors le cookie
-    (`cookies_set_after_response`) et la session peut être révoquée (déjà vrai avant le 503).
-    Les soumissions de form actions reçoivent la page HTML du 503, pas un `ActionResult`.
+    Un rafraîchissement encore en cours à 15 s est attendu jusqu'à 25 s en tout (2026-12-12) ;
+    **limite connue** : au-delà, il finit après la réponse, SvelteKit refuse son cookie
+    (`cookies_set_after_response`) et la session peut être révoquée (panne longue du serveur
+    d'auth). Un formulaire dont la page n'affiche ni `form.error` ni `form.message` (ni
+    `result.data` dans son `enhance`) reçoit l'échec sans le montrer ; la saisie reste.
     Avant le 2026-12-11, un délai dépassé valait « absent » : une base lente pendant un Grand Prix
     a déconnecté dix élèves et le prof.
 - `+layout.server.ts` (racine) transmet `user`, `profile` et les cookies `sb-*` au client ;

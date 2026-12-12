@@ -9,8 +9,11 @@
  * Décision de David (phase 0, même jour) : délai ou erreur → 503 « réessaie », sans
  * déconnexion ; seul un profil réellement absent déconnecte.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import type { RequestEvent } from '@sveltejs/kit';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { deserialize } from '$app/forms';
 
 vi.mock('#lib/server/errorMonitoring.ts', () => ({ logError: vi.fn() }));
 
@@ -19,11 +22,18 @@ const ssr = vi.hoisted(() => ({
 	cookies: null as null | {
 		setAll: (c: { name: string; value: string; options: object }[]) => void;
 	},
-	client: null as unknown
+	client: null as unknown,
+	/** `global.fetch` passé au client : seul chemin des appels au serveur d'authentification */
+	fetch: null as null | typeof fetch
 }));
 vi.mock('@supabase/ssr', () => ({
-	createServerClient: (_url: string, _key: string, opts: { cookies: typeof ssr.cookies }) => {
+	createServerClient: (
+		_url: string,
+		_key: string,
+		opts: { cookies: typeof ssr.cookies; global?: { fetch?: typeof fetch } }
+	) => {
 		ssr.cookies = opts.cookies;
+		ssr.fetch = opts.global?.fetch ?? null;
 		return ssr.client;
 	}
 }));
@@ -389,5 +399,193 @@ describe('une seule vérification de session par requête', () => {
 		expect((await a.safeGetSession()).user?.id).toBe('compte-1');
 		expect((await b.safeGetSession()).user).toBeNull();
 		expect(getUser).toHaveBeenCalledTimes(2);
+	});
+});
+
+describe('jeton en cours de renouvellement pendant une lenteur', () => {
+	// 2026-12-12 (chantier base-lente, Q2) : `getUser()` renouvelle le jeton expiré. Si ce
+	// renouvellement dépassait 15 s, le 503 partait sans le nouveau cookie ; le renouvellement
+	// finissait après la réponse, l'ancien refresh token était déjà consommé, et la requête
+	// suivante perdait la session. Décision de David : quand un renouvellement est réellement
+	// en cours, attendre jusqu'à 25 s en tout ; sinon le délai reste 15 s.
+
+	const TOKEN_URL = 'https://projet.supabase.co/auth/v1/token?grant_type=refresh_token';
+	const USER_URL = 'https://projet.supabase.co/auth/v1/user';
+
+	beforeEach(() => vi.useFakeTimers());
+	afterEach(() => {
+		vi.useRealTimers();
+		vi.unstubAllGlobals();
+	});
+
+	/** Réponse du serveur d'authentification après `ms` millisecondes (ou jamais) */
+	function serveurAuth(delais: { token?: number; user?: number }) {
+		const apres = (ms: number | undefined) =>
+			ms === undefined
+				? new Promise<Response>(() => {})
+				: new Promise<Response>((r) => setTimeout(() => r(new Response('{}')), ms));
+		vi.stubGlobal(
+			'fetch',
+			vi.fn((input: string) => apres(input.includes('/token') ? delais.token : delais.user))
+		);
+	}
+
+	/** `getUser()` qui renouvelle d'abord le jeton (cookie posé à la fin), puis lit `/user` */
+	function getUserAvecRenouvellement() {
+		return async () => {
+			await ssr.fetch!(TOKEN_URL, { method: 'POST' });
+			ssr.cookies?.setAll([{ name: 'sb-test-auth-token', value: 'neuf', options: {} }]);
+			await ssr.fetch!(USER_URL);
+			return { data: { user: { id: 'compte-1' } }, error: null };
+		};
+	}
+
+	/** `getUser()` avec un jeton encore valide : `/user` seulement */
+	function getUserSansRenouvellement() {
+		return async () => {
+			await ssr.fetch!(USER_URL);
+			return { data: { user: { id: 'compte-1' } }, error: null };
+		};
+	}
+
+	async function requete(getUser: () => Promise<unknown>) {
+		ssr.client = { from: () => fakeSupabase(found).client.from(), auth: { getUser } };
+		const set = vi.fn();
+		const event = {
+			url: new URL('http://localhost/series'),
+			request: new Request('http://localhost/series'),
+			cookies: {
+				getAll: () => [],
+				set,
+				serialize: (name: string, value: string) => `${name}=${value}; Path=/`
+			},
+			locals: { requestId: 'req' }
+		} as unknown as RequestEvent;
+		await supabaseHandle({ event, resolve: async () => new Response('ok') });
+		return { locals: event.locals, set };
+	}
+
+	/** Lance la vérification ; `faite()` dit si elle a déjà répondu */
+	function verifie(locals: App.Locals) {
+		let reponse: Awaited<ReturnType<App.Locals['safeGetSession']>> | undefined;
+		const promesse = locals.safeGetSession().then((r) => (reponse = r));
+		return { promesse, faite: () => reponse !== undefined };
+	}
+
+	it('renouvellement fini en 20 s : on l’attend, la session reste, le nouveau cookie part', async () => {
+		serveurAuth({ token: 20_000, user: 100 });
+		const { locals, set } = await requete(getUserAvecRenouvellement());
+
+		const v = verifie(locals);
+		await vi.advanceTimersByTimeAsync(15_001);
+		expect(v.faite()).toBe(false);
+		await vi.advanceTimersByTimeAsync(5_200);
+
+		const r = await v.promesse;
+		expect(r.user?.id).toBe('compte-1');
+		expect(r.unavailable).toBeUndefined();
+		expect(set).toHaveBeenCalledWith('sb-test-auth-token', 'neuf', expect.anything());
+	});
+
+	it('renouvellement qui ne finit pas : indisponible à 25 s, pas avant', async () => {
+		serveurAuth({});
+		const { locals } = await requete(getUserAvecRenouvellement());
+
+		const v = verifie(locals);
+		await vi.advanceTimersByTimeAsync(24_900);
+		expect(v.faite()).toBe(false);
+		await vi.advanceTimersByTimeAsync(200);
+
+		expect(await v.promesse).toEqual({ user: null, unavailable: true });
+	});
+
+	it('sans renouvellement (jeton valide) : le délai reste 15 s', async () => {
+		serveurAuth({});
+		const { locals } = await requete(getUserSansRenouvellement());
+
+		const v = verifie(locals);
+		await vi.advanceTimersByTimeAsync(15_001);
+
+		expect(v.faite()).toBe(true);
+		expect(await v.promesse).toEqual({ user: null, unavailable: true });
+	});
+
+	it('renouvellement déjà fini, `/user` lent : 15 s, le nouveau cookie est déjà posé', async () => {
+		serveurAuth({ token: 100 });
+		const { locals, set } = await requete(getUserAvecRenouvellement());
+
+		const v = verifie(locals);
+		await vi.advanceTimersByTimeAsync(15_001);
+
+		expect(v.faite()).toBe(true);
+		expect(await v.promesse).toEqual({ user: null, unavailable: true });
+		expect(set).toHaveBeenCalledWith('sb-test-auth-token', 'neuf', expect.anything());
+	});
+});
+
+describe('formulaire envoyé pendant une lenteur', () => {
+	// 2026-12-12 (chantier base-lente) : un formulaire (form action) envoyé pendant la lenteur
+	// recevait la page HTML « Serveur lent » au lieu d'un ActionResult : erreur illisible ou
+	// rien selon la page. Décision : un échec (`failure`) qui porte le message, pour que la
+	// page l'affiche et que la saisie reste dans le formulaire (seul un succès la vide).
+
+	// `deserialize` de SvelteKit, comme dans le navigateur : son décodeur (devalue) est posé
+	// au démarrage de l'appli par `init_transport` (Chiphre n'a aucun transport à lui)
+	beforeAll(async () => {
+		const kit = dirname(createRequire(import.meta.url).resolve('@sveltejs/kit/package.json'));
+		const transport = (await import(
+			/* @vite-ignore */ join(kit, 'src/runtime/app/internal/transport.js')
+		)) as { init_transport: (t: object) => void };
+		transport.init_transport({});
+	});
+
+	function formulaire(headers: Record<string, string>) {
+		const { event, signOut } = evenement(
+			'/dashboard/teacher/riddles/new',
+			{ user: null, unavailable: true },
+			found
+		);
+		const e = event as unknown as { request: Request; isDataRequest: boolean };
+		e.request = new Request('http://localhost/dashboard/teacher/riddles/new?/create', {
+			method: 'POST',
+			headers
+		});
+		e.isDataRequest = false;
+		return { event, signOut };
+	}
+
+	it('formulaire amélioré (`use:enhance`) : échec 503 lisible par SvelteKit, avec le message', async () => {
+		const { event, signOut } = formulaire({
+			accept: 'application/json',
+			'x-sveltekit-action': 'true'
+		});
+		const r = await lance(event);
+
+		expect(r.status).toBe(503);
+		expect(r.resolved).toBe(false);
+		expect(r.response?.headers.get('Content-Type')).toContain('application/json');
+		const result = deserialize(await r.response!.text());
+		expect(result).toEqual({
+			type: 'failure',
+			status: 503,
+			data: { error: SERVICE_SLOW_MESSAGE, message: SERVICE_SLOW_MESSAGE }
+		});
+		expect(signOut).not.toHaveBeenCalled();
+	});
+
+	it('envoi par `fetch` sans `accept` (traité en action JSON par SvelteKit) : même échec', async () => {
+		const { event } = formulaire({ 'x-sveltekit-action': 'true' });
+		const r = await lance(event);
+
+		expect(deserialize(await r.response!.text()).type).toBe('failure');
+	});
+
+	it('formulaire sans JavaScript : la page « Réessayer » d’aujourd’hui', async () => {
+		const { event } = formulaire({ accept: 'text/html,application/xhtml+xml,*/*;q=0.8' });
+		const r = await lance(event);
+
+		expect(r.status).toBe(503);
+		expect(r.response?.headers.get('Content-Type')).toContain('text/html');
+		expect(await r.response?.text()).toContain('Réessayer');
 	});
 });
