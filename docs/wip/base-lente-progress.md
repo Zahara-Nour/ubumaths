@@ -10,9 +10,8 @@ _Mis à jour le 2026-12-12, après #3893._
   jusqu'à 25 s en tout, seulement si le jeton a expiré avant la vérification) + formulaires (503
   rendu en `ActionResult`, saisie gardée). Tests rouges d'abord ; revue `code-reviewer` +
   `security-auditor`.
-- **En attente de David** : le graphique « Database » de Supabase (Disk IO, CPU, mémoire,
-  connexions) du 2026-12-11, 16 h 30 – 17 h 15, et la taille de la machine ; je lui ai proposé de
-  le lire moi-même dans Chrome, sans réponse encore.
+- **En attente de David** : taille de la machine Supabase (Settings → Compute and Disk) et
+  décision d'en changer (Nano probable, mémoire pleine : voir « Graphiques de Supabase »).
 - **Pièges en cours** : les journaux de Supabase contiennent des adresses réelles d'élèves, à ne
   jamais recopier ici. Commit de fusion : corps ≤ 100 caractères par ligne (commitlint).
 - **Worktree / branche** : aucun (celui de la PR 1 est retiré).
@@ -161,3 +160,19 @@ Ce que les journaux permettent : voir la section « Incident du 2026-12-11 » ci
 - Écart inscrit pendant la lecture des journaux : L187 (abonnement Realtime des notifications
   sur une colonne absente). Les `duplicate key … uq_srs_cards_deck_template` sont voulus
   (`programme-deck.ts` traite le 23505 comme « carte déjà là ») : pas un écart.
+
+## Graphiques de Supabase du 2026-12-11, 16 h 30 – 17 h 15 (heure de Paris, captures de David)
+
+Heure vérifiée : le pic réseau (~700 Ko/s sortants) tombe vers 16 h 51, comme 15 h 51 UTC dans
+les journaux ; puis réseau à 0 pendant ~2 min (plus rien ne sort).
+
+- **Écartés** : disque (~6 IOPS sur 3 000), connexions (27 au plus sur 60), espace disque
+  (0,44 Go sur 1,9 Go). Processeur faible hors incident ; **aucune mesure pendant la lenteur**
+  (trou vers 16 h 51).
+- **Mémoire pleine** : machine d'environ **0,45 Go** (pointillé « Total RAM » ; 60 connexions au
+  plus : taille Nano probable). Utilisé + cache ≈ 400 Mo, et **150 à 250 Mo de swap en
+  permanence**. L'attente du disque (IOwait) est la plus grosse part du processeur.
+- **Cause la plus probable (non prouvée)** : pression mémoire et swap sur une machine trop petite ;
+  un service dont la mémoire est sur le disque fait attendre tout le monde, sans erreur aux journaux.
+- Proposé à David : vérifier la taille (Settings → Compute and Disk) ; si Nano, passer à Micro
+  (1 Go) ou Small (2 Go). Décision de coût : David.
