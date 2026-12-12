@@ -498,3 +498,15 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
 - L22 I5 (278) : réponse exacte (e − 1, ln) comptée juste, valeur approchée refusée. Une variation en cm². [oui]
 
 **Décisions (David, 2026-12-12)** : « oui », les cinq recommandations L18-L22.
+
+Écrit : `docs/wip/questions/lot-tcomp-5-integration.py` → `scripts/questions/tcomp-5-integration/` (5 fichiers,
+champ `rangement`). Simulation `create-questions` toute verte (70 specs), `sonde-courbes` 0 problème, 386 formules
+distinctes des aperçus passées à `validateLatex` + accolades : 0 problème. Pièges vus : messages réécrits encore
+(`F(0)` → `F\left( 0 \right)`, `f'=0` → `f' = 0`, `3x^2+1` → `3 x^2 + 1`, `3 \times 2` → `3\times2`) ; une liste de
+valeurs s'écrit `-1|1` (pas `1;-1`) ; borne décimale d'une ligne de fonction évitée (`sur ]0 ; a+1]`) ; e¹ écrit `e`
+(`{{if:b==1|e|e^{ {{b}} }}}`, sinon `e-1` est jugé `bad_form`) ; deux erreurs prévues de même valeur sur un tirage
+(c = 2 en I2, p = −d en I4, u = v ou v = 1 en I5) évitées par les plages. Essai en base locale (copie hors du dossier
+du lot) : 5 brouillons, plus 8 copies à une variation pour voir chaque dessin ; aperçu admin vu à l'écran
+(`pnpm voir --chrome`) : I1 (trois courbes de solutions, noms tournés), I2 (rectangle de même aire), I3 (cuvette,
+min et max), I5 (3x² + 1, 1/x, x² en cm²), 0 erreur de console. Une capture prise trop tôt montre des formules vides
+sous une courbe : refaite, elles s'affichent.

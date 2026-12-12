@@ -1,0 +1,395 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TCOMP-273"
+	},
+	"title": "∫ = F(b) − F(a) avec une primitive donnée",
+	"description": "Formule F(b) − F(a) (choix), intégrale à partir de F(a) et F(b) (case), primitive donnée de xe^{−x} et de ln (cases, valeur exacte), primitive à une constante près (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $F$ est une primitive de la fonction $f$, continue sur $\\left[a\\,;b\\right]$.\n\nQue vaut $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ ?\n\n```choix\n- $F(b)-F(a)$\n- $F(a)-F(b)$\n- $f(b)-f(a)$\n- $F(b)+F(a)$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $F$ est une primitive de $f$ sur $\\left[a\\,;b\\right]$ : $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x=F(b)-F(a)$.",
+					"On prend la primitive (et non $f$), à la borne du haut moins à la borne du bas : $\\textcolor{{{color:primary.0}}}{F(b)-F(a)}$."
+				]
+			},
+			"hint": "Ce sont les valeurs de la primitive qu'on utilise : dans quel ordre ?"
+		},
+		{
+			"statement": "La fonction $F$ est une primitive sur $\\left[1\\,;4\\right]$ d'une fonction continue $f$. On sait que $F(1)={{p}}$ et $F(4)={{eval:p+d}}$.\n\nCalcule $\\displaystyle\\int_1^4 f(x)\\,\\mathrm{d}x$.\n\n$\\displaystyle\\int_1^4 f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "9..14"
+				},
+				{
+					"name": "d",
+					"expression": "1..8;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-d}}",
+							"message": "Tu as fait $F\\left( a \\right) - F\\left( b \\right)$ : on calcule la borne du haut moins la borne du bas, $F\\left( b \\right) - F\\left( a \\right)$.",
+							"label": "F(a) − F(b)"
+						},
+						{
+							"answer": "{{eval:2*p+d}}",
+							"message": "On soustrait les deux valeurs de la primitive, on ne les ajoute pas : $F\\left( b \\right) - F\\left( a \\right)$.",
+							"label": "F(b) + F(a)"
+						},
+						{
+							"answer": "{{eval:d/3}}",
+							"message": "Tu as divisé par la longueur de l'intervalle : c'est la valeur moyenne, pas l'intégrale.",
+							"label": "Divisé par b − a"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_1^4 f(x)\\,\\mathrm{d}x=F(4)-F(1)={{eval:p+d}}-{{p}}$.",
+					"Donc $\\displaystyle\\int_1^4 f(x)\\,\\mathrm{d}x=\\textcolor{{{color:primary.0}}}{{{d}}}$."
+				]
+			},
+			"hint": "Utilise $F(b)-F(a)$ avec les valeurs données."
+		},
+		{
+			"statement": "On admet que la fonction $F : x\\mapsto(-x-1)e^{-x}$ est une primitive de $f : x\\mapsto xe^{-x}$ sur $\\mathbb{R}$.\n\nCalcule la valeur exacte de $\\displaystyle\\int_0^{ {{b}} } xe^{-x}\\,\\mathrm{d}x$.\n\n$\\displaystyle\\int_0^{ {{b}} } xe^{-x}\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1-{{eval:b+1}}e^{-{{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+1}}e^{-{{b}} }-1",
+							"message": "Tu as calculé $F\\left( 0 \\right) - F\\left( {{b}} \\right)$ : c'est $F\\left( {{b}} \\right) - F\\left( 0 \\right)$, la borne du haut moins la borne du bas.",
+							"label": "F(0) − F(b)"
+						},
+						{
+							"answer": "-{{eval:b+1}}e^{-{{b}} }",
+							"message": "Tu as oublié de retrancher $F\\left( 0 \\right)$, qui vaut $-1$ et non $0$.",
+							"label": "F(0) oublié"
+						},
+						{
+							"answer": "{{b}}e^{-{{b}} }",
+							"message": "Tu as utilisé $f$ au lieu de sa primitive $F$ : calcule $F\\left( {{b}} \\right) - F\\left( 0 \\right)$.",
+							"label": "f au lieu de F"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F({{b}})=(-{{b}}-1)e^{-{{b}} }=-{{eval:b+1}}e^{-{{b}} }$ et $F(0)=(-0-1)e^{0}=-1$.",
+					"$\\displaystyle\\int_0^{ {{b}} } xe^{-x}\\,\\mathrm{d}x=F({{b}})-F(0)=-{{eval:b+1}}e^{-{{b}} }+1=\\textcolor{{{color:primary.0}}}{1-{{eval:b+1}}e^{-{{b}} }}$."
+				]
+			},
+			"hint": "Calcule $F({{b}})$ et $F(0)$ séparément, sans oublier que $e^{0}=1$."
+		},
+		{
+			"statement": "On admet que la fonction $F : x\\mapsto x\\ln x-x$ est une primitive de la fonction $\\ln$ sur $\\left]0\\,;+\\infty\\right[$.\n\nCalcule la valeur exacte de $\\displaystyle\\int_1^{ {{a}} }\\ln x\\,\\mathrm{d}x$.\n\n$\\displaystyle\\int_1^{ {{a}} }\\ln x\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\ln({{a}})-{{eval:a-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-1}}-{{a}}\\ln({{a}})",
+							"message": "Tu as calculé $F\\left( 1 \\right) - F\\left( {{a}} \\right)$ : c'est $F\\left( {{a}} \\right) - F\\left( 1 \\right)$, la borne du haut moins la borne du bas.",
+							"label": "F(1) − F(a)"
+						},
+						{
+							"answer": "{{a}}\\ln({{a}})-{{a}}",
+							"message": "Tu as oublié de retrancher $F\\left( 1 \\right)$, qui vaut $-1$ et non $0$.",
+							"label": "F(1) oublié"
+						},
+						{
+							"answer": "\\ln({{a}})",
+							"message": "Tu as utilisé $\\ln$ au lieu de sa primitive $F$ : calcule $F\\left( {{a}} \\right) - F\\left( 1 \\right)$.",
+							"label": "ln au lieu de F"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F({{a}})={{a}}\\ln {{a}}-{{a}}$ et $F(1)=1\\times\\ln 1-1=-1$, car $\\ln 1=0$.",
+					"$\\displaystyle\\int_1^{ {{a}} }\\ln x\\,\\mathrm{d}x=F({{a}})-F(1)={{a}}\\ln {{a}}-{{a}}+1=\\textcolor{{{color:primary.0}}}{{{a}}\\ln {{a}}-{{eval:a-1}}}$."
+				]
+			},
+			"hint": "Calcule $F({{a}})$ et $F(1)$ séparément, sans oublier que $\\ln 1=0$."
+		},
+		{
+			"statement": "Les fonctions $F$ et $G : x\\mapsto F(x)+{{c}}$ sont deux primitives de la même fonction $f$, continue sur $\\left[a\\,;b\\right]$.\n\nSi l'on calcule $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ avec $G$ au lieu de $F$, on trouve :\n\n```choix\n- la même valeur qu'avec $F$.\n- la valeur obtenue avec $F$, plus ${{c}}$.\n- la valeur obtenue avec $F$, plus ${{eval:2*c}}$.\n- la valeur obtenue avec $F$, multipliée par ${{c}}$.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G(b)-G(a)=\\left(F(b)+{{c}}\\right)-\\left(F(a)+{{c}}\\right)=F(b)-F(a)$ : les deux ${{c}}$ s'annulent.",
+					"On trouve $\\textcolor{{{color:primary.0}}}{\\text{la même valeur}}$ : n'importe quelle primitive convient."
+				]
+			},
+			"hint": "Écris $G(b)-G(a)$ en remplaçant $G$ par $F+{{c}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : F(b) − F(a)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : F(a) − F(b)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "∫ = 5",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"d": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"d": "5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait $F\\left( a \\right) - F\\left( b \\right)$ : on calcule la borne du haut moins la borne du bas, $F\\left( b \\right) - F\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"d": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les deux valeurs de la primitive, on ne les ajoute pas : $F\\left( b \\right) - F\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Erreur : divisé par 3",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"d": "5"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la longueur de l'intervalle : c'est la valeur moyenne, pas l'intégrale."
+			}
+		},
+		{
+			"description": "∫ = −4 (d négatif)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"d": "-4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "∫₀¹ = 1 − 2e⁻¹",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["1-2e^{-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "∫₀¹ = 1 − 2/e",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["1-\\frac{2}{e}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["2e^{-1}-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $F\\left( 0 \\right) - F\\left( 1 \\right)$ : c'est $F\\left( 1 \\right) - F\\left( 0 \\right)$, la borne du haut moins la borne du bas."
+			}
+		},
+		{
+			"description": "Erreur : F(0) oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["-2e^{-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher $F\\left( 0 \\right)$, qui vaut $-1$ et non $0$."
+			}
+		},
+		{
+			"description": "Erreur : f au lieu de F",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["e^{-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé $f$ au lieu de sa primitive $F$ : calcule $F\\left( 1 \\right) - F\\left( 0 \\right)$."
+			}
+		},
+		{
+			"description": "Valeur approchée refusée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["0{,}26"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "∫₁³ ln = 3 ln 3 − 2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3\\ln(3)-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2-3\\ln(3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $F\\left( 1 \\right) - F\\left( 3 \\right)$ : c'est $F\\left( 3 \\right) - F\\left( 1 \\right)$, la borne du haut moins la borne du bas."
+			}
+		},
+		{
+			"description": "Erreur : F(1) oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3\\ln(3)-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher $F\\left( 1 \\right)$, qui vaut $-1$ et non $0$."
+			}
+		},
+		{
+			"description": "Erreur : ln au lieu de F",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\ln(3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé $\\ln$ au lieu de sa primitive $F$ : calcule $F\\left( 3 \\right) - F\\left( 1 \\right)$."
+			}
+		},
+		{
+			"description": "Choix : la même valeur",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : plus c",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
