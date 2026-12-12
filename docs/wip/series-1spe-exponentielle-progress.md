@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot de 30 modèles écrit et essayé en local._
+_Mis à jour le 2026-12-12, brouillons en prod, migration de rangement écrite._
 
-- **État** : phase 0 du lot validée (« je valide. go ») ; 30 modèles écrits (`scripts/questions/1spe-series-exponentielle/`),
-  importables, essayés en base locale ; page à cocher https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw ·
-  **Prochaine action** : après `create-questions --publier` en prod par David, commiter les ids, migration de
-  rangement (`migration-rangement.ts`), `security-auditor`, PR · **En attente de David** : la commande
-  `create-questions` ci-dessous (section « Lot : essai ») · **Pièges en cours** : modèle de chapitre en `draft`,
-  0 chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-1spe-exponentielle`,
-  `feat/series-1spe-exponentielle`. Session nommée « exponentielle ». Page de composition :
-  https://claude.ai/artifact/XogUT4NmYPaXkhReaZF77o
+- **État** : 30 brouillons créés en prod par David (ids commités) ; migration de rangement `20261212081116_…`
+  commitée, test d'intégration vert ; `security-auditor` lancé (relancer s'il n'a pas rendu) ; PR pas encore ouverte ·
+  **Prochaine action** : rapport d'audit → ouvrir la PR → CI verte → merge, puis `db:migrate` (4 conditions,
+  `migration list --linked` d'abord), relecture dans `/dev/modeles` · **En attente de David** : accord pour supprimer
+  la copie en double, non suivie, `20261212081123_…` (migration et fixture), écrite par erreur · **Pièges en cours** :
+  ne jamais commiter `081123` ; modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-1spe-exponentielle`, `feat/series-1spe-exponentielle`. Page à cocher :
+  https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
 
 ---
 
@@ -263,3 +263,11 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
   alertes « sans point · sans nœud » sont attendues, le rangement vient de la migration.
 - **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/questions/1spe-series-exponentielle --publier`
+
+## Brouillons en prod et rangement (2026-12-12)
+
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 30 créés en brouillon, ids écrits sur la
+  branche ; dépôt principal propre.
+- `migration-rangement.ts` : 30 « rangé » (nœud + tag, un point de 1re spé chacun),
+  `20261212081116_questions_1spe_series_exponentielle_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert (pile de test). Question d'accès : personne ne lit rien de neuf.
