@@ -1,18 +1,17 @@
 # Chantier `droite-zoom` : droite graduée avec zoom (outil n° 54)
 
-Né du chantier [idees-6e-entiers-decimaux](idees-6e-entiers-decimaux-progress.md) : 6N1H-3 (lire une
+Né du chantier [idees-6e-entiers-decimaux](../idees-6e-entiers-decimaux/idees-6e-entiers-decimaux-progress.md) : 6N1H-3 (lire une
 abscisse au millième par zooms successifs) et 6N1H-4 (grands nombres, zooms sur l'axe) n'avaient pas
-d'outil. Ligne n° 54 de [outils-manquants.md](outils-manquants.md).
+d'outil. Ligne n° 54 de [outils-manquants.md](../../../wip/outils-manquants.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-24, outil n° 53 parti dans son chantier._
+_Mis à jour le 2026-12-13, chantier CLOS, journal versé en archive._
 
 - **État** : outil (#3052) et modèle (#3071) livrés ; 6dba93c8 « Lire une abscisse grâce à des zooms »
-  PUBLIÉ en prod (6-108), validé par David · **Prochaine action** : outil n° 53 → chantier
-  [labyrinthe](../archive/wip/labyrinthe/labyrinthe-progress.md) (PR 1 mergée, #3084) ; reste à verser ce journal et celui
-  d'`idees-6e-entiers-decimaux` en archive · **En attente de David** : renommer N5 (c178356b) dans
-  l'éditeur · **Pièges en cours** : relancer `droite-zoom-modeles.py` efface l'id du JSON
+  PUBLIÉ en prod (6-108), validé par David ; l'outil n° 53 a été fait dans son chantier
+  [labyrinthe](../labyrinthe/labyrinthe-progress.md) (clos, #3114) · **Prochaine action** : aucune ·
+  **Pièges en cours** : relancer `docs/wip/questions/droite-zoom-modeles.py` efface l'id du JSON
   (6dba93c8-b8e6-4888-843b-ac9f821c4a7e) · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-23, validée par David : « je suis tes recos »)
@@ -51,7 +50,7 @@ le précédent, deux pointillés vers le morceau agrandi.
 
 ## PR 2 : les modèles (phase 0, 2026-11-24, validée par David : « je te suis »)
 
-Relevé : lignes 6N1H-3 et 6N1H-4 de [idees-6e-entiers-decimaux-releve.md](idees-6e-entiers-decimaux-releve.md).
+Relevé : lignes 6N1H-3 et 6N1H-4 de [idees-6e-entiers-decimaux-releve.md](../idees-6e-entiers-decimaux/idees-6e-entiers-decimaux-releve.md).
 Chez eux : une droite, puis une ou plusieurs droites agrandies dessous, reliées par des pointillés ;
 l'élève tape l'abscisse au clavier. Chez nous : la même chose avec `zoom:` (outil n° 54), réponse en
 case numérique, comme 8adac6d1 « Repérer un nombre décimal ».

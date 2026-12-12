@@ -1,19 +1,20 @@
 # Chantier `idees-6e-entiers-decimaux` : idées reprises d'ailleurs, rubrique « Nombres entiers et décimaux » de 6e
 
-Skill [`idees-rubrique`](../../.claude/skills/idees-rubrique/SKILL.md). Tableau :
-[idees-ailleurs-repartition.md](idees-ailleurs-repartition.md) (section Sixième, ligne 6N1 prise le
+Skill [`idees-rubrique`](../../../../.claude/skills/idees-rubrique/SKILL.md). Tableau :
+[idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md) (section Sixième, ligne 6N1 prise le
 2026-11-23). Relevé : [idees-6e-entiers-decimaux-releve.md](idees-6e-entiers-decimaux-releve.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-23, outil n° 54 livré (#3052)._
+_Mis à jour le 2026-12-13, chantier CLOS, journal versé en archive._
 
-- **État** : rubrique 6N1 PUBLIÉE (6 neufs, 23 variations sur 13 publiés, relecture validée) · **Prochaine
-  action** : l'outil n° 54 (droite graduée avec zoom) vit dans son chantier
-  [droite-zoom](droite-zoom-progress.md) (outil #3052 ; modèle 6N1H-3 / 6N1H-4 publié, 6dba93c8, #3071) ; puis outil n° 53 (labyrinthe), phase 0 d'abord ; puis verser ce journal en archive ·
-  **En attente de David** : renommer N5 (c178356b) dans l'éditeur en « Écrire un nombre en décimal, en
-  fraction et en pourcentage » (écriture en prod, la sienne) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun.
+- **État** : rubrique 6N1 PUBLIÉE (6 neufs, 23 variations sur 13 publiés, relecture validée) ; outil n° 54
+  (droite graduée avec zoom, [droite-zoom](../droite-zoom/droite-zoom-progress.md), #3052, #3071) et outil
+  n° 53 (labyrinthe, [chantier](../labyrinthe/labyrinthe-progress.md), #3084 à #3112) livrés · **Prochaine
+  action** : aucune · **En attente de David** : renommer N5 (c178356b) dans l'éditeur en « Écrire un
+  nombre en décimal, en fraction et en pourcentage » (écriture en prod, la sienne), si ce n'est pas fait
+  · **Scripts** : restés dans `docs/wip/questions/idees-6e-entiers-decimaux-*.py` · **Worktree /
+  branche** : aucun.
 
 ## Phase 0 (2026-11-23, validée par David le jour même)
 

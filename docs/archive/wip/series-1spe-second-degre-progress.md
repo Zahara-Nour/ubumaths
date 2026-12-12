@@ -5,8 +5,7 @@
 _Mis à jour le 2026-12-12, après #3917 — chantier clos._
 
 - **État** : clos. 27 modèles publiés (#3915), 25 séries écrites et rattachées au modèle de chapitre (#3917) ·
-  **Prochaine action** : aucune ; chapitre suivant `/series-chapitre 1_SPE` (Trigonométrie) · **En attente de
-  David** : tag 1SPE-244 sur `f8ccc8b6` (noté au journal d'année) · **Pièges en cours** : aucun (pièges versés
+  **Prochaine action** : aucune ; chapitre suivant `/series-chapitre 1_SPE` (Trigonométrie) · **En attente de David** : rien · **Pièges en cours** : aucun (pièges versés
   dans le skill `series-chapitre`) · **Worktree / branche** : aucun.
 
 ---
@@ -339,3 +338,17 @@ série restant rangée selon son groupe.
 - Skill `series-chapitre` : quatre pièges ajoutés (relecture des brouillons par `statut=draft`, chaînes brutes
   Python, sections d'un essai local avec Préparation, message de fusion refusé par commitlint).
 - Rien de neuf pour `docs/systeme/`. Journal archivé.
+
+## Point 1SPE-244 sur `f8ccc8b6` (2026-12-12, après clôture)
+
+- David : « oui » à une migration plutôt qu'au clic (question d'accès : personne ne gagne ni ne perd de lecture).
+- Relevé prod : modèle publié, {1_SPE}, sous Fonctions > Second degré, 0 tag ; 1SPE-244 sur le même nœud → un
+  tag ajouté, sans déplacement. Migration écrite à la main
+  `20261212225432_questions_1spe_tag_244_vrai_faux_second_degre.sql` (modèle absent → rien ; gardes ; rollback).
+- Test `questions-1spe-tag-244-vrai-faux-second-degre.test.ts` : 9/9 ; rouge sans la migration (3 échecs, suite
+  principale arrêtée). Piège : un modèle a au plus un point par programme (trigger), le test du rollback remplace
+  le point au lieu d'en ajouter un.
+- `security-auditor` : aucun finding bloquant (une table, un id, gardes sous verrou, rollback gardé ; gardes
+  passantes en prod).
+- PR #3919 mergée (deux rouges de CI sans lien, verts à la relance). `db:migrate` lancé par David (2026-12-13),
+  seule migration en attente. Vérifié en prod : `f8ccc8b6` porte exactement 1SPE-244, `updated_at` inchangé.
