@@ -13,6 +13,9 @@ import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
  * faux à l'écran (trébuchement, bonne réponse montrée), puis les bonnes réponses
  * partent par l'API jusqu'à l'arrivée : photo-finish, podium, questions
  * difficiles (« 1 juste sur 2 »…), bilan de l'élève. Jamais un prénom au tableau.
+ * « Signaler cette question » (chantier grand-prix, PR B) : sous la correction du
+ * trébuchement (signalée seulement), puis sous la question en course individuelle
+ * (signalée et sautée) ; compteur du prof.
  *
  * Décor, base LOCALE seulement : une classe « Grand Prix verifs » (eleve28,
  * eleve29), un modèle publié (copie figée de `tests/fixtures`), une série du prof.
@@ -38,6 +41,15 @@ async function shoot(page: Page, name: string): Promise<void> {
 	await page.screenshot({ path: join(SHOTS, `${name}.png`) });
 }
 
+/** Rapports de bug écrits par les signalements des courses du décor (auteur : le prof) */
+async function removeFlagReports(): Promise<void> {
+	await sql(
+		`delete from bug_reports where session_context->>'raceId' in
+		 (select id::text from grand_prix_races where class_id = $1)`,
+		[CLASS_ID]
+	).catch(() => {});
+}
+
 async function prepareDecor(): Promise<{ studentIds: string[] }> {
 	const [teacher] = await sql<{ id: string }>('select id from profiles where email = $1', [
 		TEACHER.email
@@ -48,6 +60,7 @@ async function prepareDecor(): Promise<{ studentIds: string[] }> {
 	);
 	expect(students, 'décor : eleve28 et eleve29 (pnpm db:neuf)').toHaveLength(2);
 
+	await removeFlagReports();
 	await sql('delete from grand_prix_races where class_id = $1', [CLASS_ID]);
 	await sql(
 		`insert into classes (id, name, grade, join_code, is_active, registration_open)
@@ -200,6 +213,22 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 		// La carte apparaît en fondu
 		await a.waitForTimeout(700);
 		await shoot(a, '07-eleve-trebuche');
+		// Signaler sous la correction : signalée, rien de sauté, le bouton disparaît
+		await a.getByRole('button', { name: 'Signaler cette question' }).click();
+		await expect(a.getByText('Question signalée, merci').first()).toBeVisible();
+		await expect(a.getByRole('button', { name: 'Signaler cette question' })).toHaveCount(0);
+		await shoot(a, '07b-eleve-correction-signalee');
+		await expect(prof.getByText('1 signalement de question')).toBeVisible();
+		const [report] = await sql<{ user_id: string; title: string }>(
+			`select user_id, title from bug_reports where session_context->>'raceId' = $1`,
+			[raceId]
+		);
+		expect(report.title).toMatch(/\(1 élève\)$/);
+		const [{ id: teacherId }] = await sql<{ id: string }>(
+			'select id from profiles where email = $1',
+			[TEACHER.email]
+		);
+		expect(report.user_id).toBe(teacherId);
 		await a.getByRole('button', { name: 'Repartir' }).click({ timeout: 10_000 });
 		await expect(a.getByRole('button', { name: 'Valider' })).toBeVisible();
 
@@ -232,6 +261,7 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 
 		await profContext.close();
 	} finally {
+		await removeFlagReports();
 		await sql('delete from grand_prix_races where class_id = $1', [CLASS_ID]).catch(() => {});
 		releaseLock(LOCK);
 	}
@@ -265,8 +295,10 @@ test('course individuelle : un couloir par cavalier, nommé par son nom de cours
 		);
 
 		const names: string[] = [];
+		const phones: Page[] = [];
 		for (const email of STUDENTS) {
 			const page = await phone(browser, email);
+			phones.push(page);
 			await page.goto(`/grand-prix?code=${code}`);
 			await page.waitForLoadState('networkidle');
 			await page.getByRole('button', { name: 'Monter en selle' }).click();
@@ -285,11 +317,32 @@ test('course individuelle : un couloir par cavalier, nommé par son nom de cours
 		await expect(prof.getByText('0/10').first()).toBeVisible();
 		await shoot(prof, '21-individuelle-course');
 
+		// Signaler la question en cours : sautée, ni juste ni fausse ; compteur du prof
+		const [first] = phones;
+		await expect(first.getByRole('button', { name: 'Valider' })).toBeVisible();
+		await first.getByRole('button', { name: 'Signaler cette question' }).click();
+		await expect(first.getByText('Question signalée, merci').first()).toBeVisible();
+		await expect(first.getByRole('button', { name: 'Valider' })).toBeVisible();
+		await shoot(first, '22-individuelle-question-sautee');
+		const [rider] = await sql<{
+			next_position: number;
+			correct_count: number;
+			wrong_count: number;
+		}>(
+			`select next_position, correct_count, wrong_count from grand_prix_riders
+			 where race_id = $1 and race_name = $2`,
+			[raceId, names[0]]
+		);
+		expect(rider).toEqual({ next_position: 1, correct_count: 0, wrong_count: 0 });
+		await expect(prof.getByText('1 signalement de question')).toBeVisible();
+		await shoot(prof, '23-individuelle-compteur');
+
 		await prof.getByRole('button', { name: 'Abandonner' }).click();
 		await prof.getByRole('button', { name: "Confirmer l'abandon" }).click();
 		await prof.waitForURL(/\/dashboard\/teacher\/series/);
 		await profContext.close();
 	} finally {
+		await removeFlagReports();
 		await sql('delete from grand_prix_races where class_id = $1', [CLASS_ID]).catch(() => {});
 		releaseLock(LOCK);
 	}
@@ -343,6 +396,7 @@ test('depuis le panier : la course part sans série enregistrée, nommée « Ma 
 		await prof.getByRole('button', { name: "Confirmer l'abandon" }).click();
 		await profContext.close();
 	} finally {
+		await removeFlagReports();
 		await sql('delete from grand_prix_races where class_id = $1', [CLASS_ID]).catch(() => {});
 		releaseLock(LOCK);
 	}

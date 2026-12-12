@@ -43,3 +43,8 @@ export const answerRaceSchema = z.object({
 		.max(MAX_ANSWER_PARTS)
 		.optional()
 });
+
+/** Signaler : le rang seulement ; le serveur compose le rapport */
+export const flagRaceSchema = z.object({
+	position: z.number().int().min(0).max(MAX_POSITION)
+});

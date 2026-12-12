@@ -1146,6 +1146,17 @@ seul : le serveur les montre au seul prof de la course finie (« questions diffi
 d'accès tranchée par David le 2026-12-10 : le prof lit des nombres par question, jamais qui a
 répondu quoi ; effacés avec la course.
 
+Signalements (chantier `grand-prix`, PR B, migration `20261212081440`, test
+`tests/integration/grand-prix-signalements.test.ts`) : `grand_prix_flags` (course, question tirée,
+élève) dit qui a signalé quelle question, **service_role seul**, effacée avec la course.
+`grand_prix_flag` (service_role seul, verrou de la course) l'écrit, saute la question en cours
+(ni juste ni fausse ; au premier signalement de l'élève seulement) et tient **un rapport `bug_reports` par question tirée**
+(`grand_prix_questions.bug_report_id`, `on delete set null`), catégorie `content`, dont l'**auteur
+est le prof de la course**, jamais l'élève : le rapport porte graine et réponse attendue d'une
+question qui revient au tour suivant, et l'auteur relit ses rapports. Aucun élève nommé : le titre
+et `session_context.flagCount` disent combien l'ont signalée. Le rapport survit à l'effacement de
+la course (aucune clé vers elle). Question d'accès tranchée par David le 2026-12-12.
+
 _Vérifié le 2026-12-08._
 
 ### Google Classroom

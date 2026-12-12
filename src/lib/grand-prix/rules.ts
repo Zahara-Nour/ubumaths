@@ -30,6 +30,8 @@ export interface RaceEvents {
 	strides: { teamIndex: number; strides: number };
 	finished: { winnerTeam: number | null; stopped: boolean; standings: RaceStanding[] };
 	abandoned: Record<string, never>;
+	/** Une question signalée : le nombre de signalements de la course, sans rang ni nom */
+	flagged: { flagCount: number };
 }
 export type RaceEventName = keyof RaceEvents;
 

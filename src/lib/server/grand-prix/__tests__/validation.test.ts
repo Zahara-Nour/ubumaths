@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	answerRaceSchema,
+	flagRaceSchema,
 	joinRaceSchema,
 	launchRaceSchema
 } from '#lib/server/validation/grand-prix.ts';
@@ -79,5 +80,15 @@ describe('Grand Prix : entrées des routes', () => {
 		expect(answerRaceSchema.safeParse({ position: 0, values: ['x'.repeat(100_000)] }).success).toBe(
 			false
 		);
+	});
+
+	it('signaler : le rang seulement, entier positif borné', () => {
+		expect(flagRaceSchema.safeParse({ position: 3 }).success).toBe(true);
+		for (const position of [-1, 2.5, 100_001, '3']) {
+			expect(flagRaceSchema.safeParse({ position }).success).toBe(false);
+		}
+		// Un rapport composé par le navigateur est ignoré (jamais transmis)
+		const extra = flagRaceSchema.safeParse({ position: 0, title: 'x', seed: 1 });
+		expect(extra.success && extra.data).toEqual({ position: 0 });
 	});
 });

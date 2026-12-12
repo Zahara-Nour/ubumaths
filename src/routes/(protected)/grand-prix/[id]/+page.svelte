@@ -5,9 +5,13 @@
 	et son nom de course, la question, juste ou faux tout de suite ; une erreur
 	fait trébucher le cavalier (bonne réponse montrée, compte à rebours) ; à la
 	fin, son bilan, visible de lui seul. Réponses corrigées par le serveur.
+	« Signaler cette question » (chantier grand-prix, PR B) : sous la question en
+	cours, elle est signalée et sautée ; sous la correction d'un trébuchement,
+	elle est signalée seulement. Le serveur compose le rapport.
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import { Flag } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -28,7 +32,12 @@
 	import { MAX_ANSWER_LENGTH, MAX_ANSWER_PARTS } from '#lib/questions/submission.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { AnswerData } from '#lib/types/question-display.ts';
-	import type { AnswerResult, MissedQuestion, RiderState } from '#lib/server/grand-prix/race.ts';
+	import type {
+		AnswerResult,
+		FlagResult,
+		MissedQuestion,
+		RiderState
+	} from '#lib/server/grand-prix/race.ts';
 	import type { PageData } from './$types';
 
 	// Constantes
@@ -36,6 +45,7 @@
 	const UNAVAILABLE = 'Le Grand Prix est indisponible, réessaie dans un instant.';
 	/** Relecture de l'état pendant l'attente et la course : une annonce perdue se rattrape */
 	const REFRESH_MS = 12_000;
+	const FLAGGED = 'Question signalée, merci';
 
 	let { data }: { data: PageData } = $props();
 
@@ -47,6 +57,11 @@
 	/** La dernière réponse était juste : « +1 foulée » sur la question suivante */
 	let lastCorrect = $state(false);
 	let sending = $state(false);
+	let flagging = $state(false);
+	/** La correction montrée a déjà été signalée : le bouton disparaît */
+	let missedFlagged = $state(false);
+	/** Rang dont le signalement a été refusé (déjà signalée à un tour précédent) : plus de bouton */
+	let unflaggable = $state<number | null>(null);
 	let abandoned = $state(false);
 	/** Session perdue déjà signalée : un seul toast, pas un par relecture */
 	let signedOutWarned = false;
@@ -150,6 +165,7 @@
 			announcement = result.isCorrect ? '+1 foulée' : 'Ton cheval a trébuché !';
 			if (!result.isCorrect) {
 				missed = result.missed;
+				missedFlagged = false;
 				startStumble(null);
 			}
 			if (result.finished) {
@@ -164,6 +180,52 @@
 			attempt += 1;
 		} finally {
 			sending = false;
+		}
+	}
+
+	/**
+	 * Signaler la question de rang `position` : la question en cours est sautée
+	 * (ni juste ni fausse), une question passée est seulement signalée.
+	 */
+	async function flag(position: number) {
+		if (flagging || sending) return;
+		flagging = true;
+		try {
+			const response = await fetch(`/api/grand-prix/${rider.raceId}/flag`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ position })
+			});
+			const body: unknown = await response.json().catch(() => null);
+			if (!response.ok) {
+				const stumbledUntil = bodyField(body, 'stumbledUntil');
+				if (response.status === 409 && stumbledUntil) {
+					startStumble(stumbledUntil);
+				} else {
+					// Dont « déjà signalée » : une question ne se saute qu'une fois par élève
+					toaster.error(raceFailureMessage(response.status, body, 'eleve'));
+					if (response.status === 409) unflaggable = position;
+				}
+				await refresh();
+				return;
+			}
+			const result = body as FlagResult;
+			toaster.success(FLAGGED);
+			announcement = FLAGGED;
+			if (result.skipped) {
+				lastCorrect = false;
+				// Question neuve : la carte est remontée (clé de rang)
+				rider.question = result.next;
+			} else if (position === rider.question?.position) {
+				// Question déjà répondue ou sautée ailleurs (autre onglet) : l'état du serveur fait foi
+				await refresh();
+			} else {
+				missedFlagged = true;
+			}
+		} catch {
+			toaster.error(UNAVAILABLE);
+		} finally {
+			flagging = false;
 		}
 	}
 
@@ -281,6 +343,18 @@
 				startFlipped
 				size="sm"
 			/>
+			{#if !missedFlagged}
+				<Button
+					variant="ghost"
+					size="sm"
+					class="text-muted-foreground"
+					disabled={flagging}
+					onclick={() => missed && flag(missed.position)}
+				>
+					<Flag class="size-4" aria-hidden="true" />
+					Signaler cette question
+				</Button>
+			{/if}
 			{#if stumbleLeft > 0}
 				<div
 					class="gp-display text-5xl text-red-700 dark:text-red-400"
@@ -321,6 +395,20 @@
 					/>
 				</div>
 			{/key}
+			{#if rider.question.position !== unflaggable}
+				<div class="text-center">
+					<Button
+						variant="ghost"
+						size="sm"
+						class="text-muted-foreground"
+						disabled={flagging || sending}
+						onclick={() => rider.question && flag(rider.question.position)}
+					>
+						<Flag class="size-4" aria-hidden="true" />
+						Signaler cette question
+					</Button>
+				</div>
+			{/if}
 		</section>
 	{:else}
 		<p class="text-center text-muted-foreground" aria-busy="true">Chargement de la course…</p>
