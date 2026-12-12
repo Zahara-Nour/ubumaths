@@ -172,6 +172,21 @@ describe('resolveResource', () => {
 		expect(avecJeton.url).toBe(`/cahier/${SENTINEL.shareToken}/fiche/${SENTINEL.id}`);
 	});
 
+	it('élève : une fiche citée mène où le lecteur le dit (distribution retenue, ou aucune)', () => {
+		// « Mon travail » (ADR 0053, PR 2) : la ligne retient une distribution ;
+		// `null` = pas encore ouverte, la référence reste du texte.
+		const id = SENTINEL.id;
+		const vers = (worksheetLinks: Record<string, string | null>) =>
+			resolveResource('worksheet', id, { role: 'student', context: { worksheetLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: '/dashboard/student/worksheets/wa-1' })).toBe(
+			'/dashboard/student/worksheets/wa-1'
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		// Fiche absente de la table : route générique
+		expect(vers({})).toBe(`/dashboard/student/worksheets/fiche/${id}`);
+	});
+
 	it('une série se lance par son lien, pour l’élève comme sans compte, sans jeton', () => {
 		// Décision 17 du chantier cahier-de-texte : d'où qu'elle vienne.
 		for (const role of ['student', 'public'] as const) {

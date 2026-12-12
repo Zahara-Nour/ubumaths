@@ -286,6 +286,9 @@ const homeworkDueDateSchema = z
 	.optional()
 	.transform((value) => value || null);
 
+/** Fiches citées par une ligne : borne de `set_journal_entry_homework`. */
+const MAX_CITED_WORKSHEETS = 20;
+
 /**
  * Un travail à faire. Le contenu n'est PAS `.trim()`é ni jugé vide ici : c'est
  * de l'HTML d'éditeur riche, et `<p></p>` n'est pas une chaîne blanche.
@@ -304,7 +307,18 @@ export const homeworkItemSchema = z.object({
 			MAX_CONTENT_LENGTH,
 			`Le contenu d'un travail est trop long (max ${MAX_CONTENT_LENGTH} caracteres)`
 		),
-	dueDate: homeworkDueDateSchema
+	dueDate: homeworkDueDateSchema,
+	/**
+	 * Distribution choisie pour chaque fiche citée (id de fiche → id de
+	 * distribution). Le serveur la vérifie : seule une distribution active de la
+	 * fiche à la classe est retenue, et la base le revérifie (ADR 0053).
+	 */
+	choices: z
+		.record(uuidSchema, uuidSchema)
+		.refine((r) => Object.keys(r).length <= MAX_CITED_WORKSHEETS, {
+			message: `Trop de fiches citees dans un travail (max ${MAX_CITED_WORKSHEETS})`
+		})
+		.optional()
 });
 
 export const homeworkItemsSchema = z
@@ -362,3 +376,19 @@ export const homeworkDoneSchema = z
 	.strict();
 
 export type HomeworkDoneInput = z.infer<typeof homeworkDoneSchema>;
+
+// ============================================================================
+// FICHES CITÉES PAR UN TRAVAIL À FAIRE (prof, ADR 0053)
+// ============================================================================
+
+/** Distributions à la classe des fiches citées dans l'éditeur du cahier. */
+export const citedWorksheetsSchema = z.object({
+	classId: uuidSchema,
+	worksheetIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « L'ouvrir à la classe » : distribuer une fiche citée à la classe de la séance. */
+export const openWorksheetSchema = z.object({
+	classId: uuidSchema,
+	worksheetId: uuidSchema
+});

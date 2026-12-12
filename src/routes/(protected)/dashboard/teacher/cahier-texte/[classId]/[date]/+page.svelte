@@ -24,6 +24,9 @@
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import RichTextEditor from '#lib/components/rich-text/RichTextEditor.svelte';
+	import CitedWorksheets from '#lib/components/journal/CitedWorksheets.svelte';
+	import { citedWorksheets } from '#lib/journal/homework-citations.ts';
+	import type { ClassDistribution } from '#lib/types/journal.ts';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
@@ -122,6 +125,11 @@
 		id: string | null;
 		content: string;
 		dueDate: string;
+		/**
+		 * Distribution retenue pour chaque fiche citée (id de fiche → id de
+		 * distribution), choisie dans `CitedWorksheets` (ADR 0053).
+		 */
+		choices: Record<string, string>;
 	}
 
 	let compteurCle = 0;
@@ -135,9 +143,54 @@
 			key: nouvelleCle(),
 			id: h.id,
 			content: h.content,
-			dueDate: h.dueDate ?? ''
+			dueDate: h.dueDate ?? '',
+			choices: { ...h.worksheetChoices }
 		}))
 	);
+
+	// --- Fiches citées (ADR 0053, « Fiche citée ») -----------------------------
+	/** Distributions à la classe de chaque fiche citée ; absente : pas encore lue. */
+	let distributions = $state<Record<string, ClassDistribution[]>>({
+		...initialData.citedDistributions
+	});
+	/** Texte courant de chaque travail (clé de ligne → ubumark), relu à la frappe. */
+	// Valeur de départ seulement : `readEditorsText` et `resyncHomework` la tiennent à jour.
+	// svelte-ignore state_referenced_locally
+	let homeworkTexts = $state<Record<string, string>>(
+		Object.fromEntries(homeworkItems.map((h) => [h.key, h.content]))
+	);
+
+	/** Fiches déjà demandées : une lecture en échec n'est pas relancée à chaque frappe. */
+	const requestedWorksheets = new Set<string>();
+
+	/** Lit les distributions des fiches citées qu'on ne connaît pas encore. */
+	async function refreshDistributions() {
+		const unknown = [
+			...new Set(
+				Object.values(homeworkTexts).flatMap((text) =>
+					citedWorksheets(text).map((c) => c.worksheetId)
+				)
+			)
+		]
+			.filter((id) => !(id in distributions) && !requestedWorksheets.has(id))
+			.slice(0, 50);
+		if (unknown.length === 0) return;
+		for (const id of unknown) requestedWorksheets.add(id);
+		try {
+			const res = await fetch('/api/teacher/journal/cited-worksheets', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ classId: data.classData.id, worksheetIds: unknown })
+			});
+			if (!res.ok) return;
+			const body = (await res.json()) as { distributions: Record<string, ClassDistribution[]> };
+			const next = { ...distributions };
+			for (const id of unknown) next[id] = body.distributions[id] ?? [];
+			distributions = next;
+		} catch {
+			// Information d'appoint : l'enregistrement retiendra la plus récente
+		}
+	}
 
 	/**
 	 * Aujourd'hui, en date ISO, pour distinguer une échéance passée.
@@ -214,7 +267,7 @@
 	function addHomework() {
 		homeworkItems = [
 			...homeworkItems,
-			{ key: nouvelleCle(), id: null, content: '', dueDate: defaultDueDate }
+			{ key: nouvelleCle(), id: null, content: '', dueDate: defaultDueDate, choices: {} }
 		];
 	}
 
@@ -236,7 +289,8 @@
 			homeworkItems.map((t) => ({
 				id: t.id,
 				content: editorText(homeworkEditors[t.key], t.content),
-				dueDate: t.dueDate
+				dueDate: t.dueDate,
+				choices: t.choices
 			}))
 		);
 	}
@@ -255,8 +309,11 @@
 			key: nouvelleCle(),
 			id: h.id,
 			content: h.content,
-			dueDate: h.dueDate ?? ''
+			dueDate: h.dueDate ?? '',
+			choices: { ...h.worksheetChoices }
 		}));
+		homeworkTexts = Object.fromEntries(homeworkItems.map((h) => [h.key, h.content]));
+		distributions = { ...distributions, ...data.citedDistributions };
 	}
 
 	// --- Programme travaillé : bilan en lecture seule --------------------------
@@ -288,7 +345,11 @@
 
 	function readEditorsText() {
 		editorsText = editorContents().join('\n');
+		homeworkTexts = Object.fromEntries(
+			homeworkItems.map((h) => [h.key, editorText(homeworkEditors[h.key], h.content)])
+		);
 		scheduleCoverage();
+		void refreshDistributions();
 	}
 
 	// --- Pastilles automatiques et bilan après une pause de frappe (PR 4) -------
@@ -708,7 +769,9 @@
 										<!-- Un nombre, jamais un nom (ADR 0053) -->
 										<span
 											class="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs"
-											title="Élèves de la classe qui ont coché « Fait »"
+											title={compte.automatic
+												? 'Élèves de la classe dont la fiche est faite'
+												: 'Élèves de la classe qui ont coché « Fait »'}
 											data-testid="homework-done-count"
 										>
 											<CheckCircle2 class="h-3 w-3" />
@@ -739,6 +802,15 @@
 								preset="standard"
 								minHeight="120px"
 								maxHeight="300px"
+							/>
+
+							<CitedWorksheets
+								content={homeworkTexts[homework.key] ?? homework.content}
+								classId={data.classData.id}
+								{distributions}
+								bind:choices={homeworkItems[index].choices}
+								onopened={(worksheetId, list) =>
+									(distributions = { ...distributions, [worksheetId]: list })}
 							/>
 
 							<div class="space-y-2">
