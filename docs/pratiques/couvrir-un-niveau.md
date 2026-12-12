@@ -682,6 +682,11 @@ _Vérifié le 2026-12-08._
   bonne écriture (`5,2 × 10⁻⁴`). Un motif de puissance fixe la base du tirage (`(-{{a}})^n:integer`),
   sinon `(−4)²` passe pour une puissance de (−2). Le gras autour d'une formule dans le `message` d'un
   motif (`**plus petite que $1$**`) s'affiche avec ses étoiles : pas de gras dans un message.
+- **Pièges vus en 3e** (problèmes, 2026-12-12) : le juge réécrit aussi les crochets et les parenthèses
+  (`[AB]` → `\left[ AB \right]`, `-(-10)` → `\left( -10 \right)`) et écrit les décimaux avec un point dans
+  les messages d'erreur prévue : tourner le message autrement (« le milieu de la corde »), sans décimal. Une
+  spec `bad_form` déclare `constraintViolations: ['form']`. En notation scientifique, `1 × 10^{23}` est jugé
+  perfectible : exclure la mantisse 1 des tirages (`mod(m*c,100)!=0`).
 - **Modèle commun à deux niveaux qu'un autre chantier couvre** (CM1 + CM2) : `grades` des deux niveaux, tag des deux
   points, et prévenir la session de l'autre niveau (message, plus une ligne dans son journal) pour qu'elle retire
   ces points de ses lots.

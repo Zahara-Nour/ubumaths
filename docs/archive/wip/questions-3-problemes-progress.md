@@ -1,19 +1,16 @@
 # Chantier « questions-3-problemes » — problèmes de 3e (fractions, notation scientifique, racine carrée)
 
-> Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
+> Démarche : [couvrir-un-niveau.md](../../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
 > Chantier `questions-3` clos le 2026-11-17 (`docs/archive/wip/questions-3-progress.md`) ; celui-ci le
 > complète sur trois points seulement.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3911._
+_Mis à jour le 2026-12-12 : chantier CLOS._
 
-- **État** : 10 brouillons en prod, rangés (nœud + point, migration `20261212194451` jouée et vérifiée
-  en prod) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`, `reviewed_at`
-  postérieur au 2026-12-12 19:40), corriger les « À revoir », puis `publier-lot.ts --dir
-scripts/questions/3-problemes` en simulation · **En attente de David** : relecture dans
-  `/dev/modeles?point=3-003`, `?point=3-007`, `?point=3-009` (les 10 brouillons du lot y sont, à côté des
-  modèles déjà publiés) · **Pièges en cours** : § 6 · **Worktree / branche** : aucun (retiré au merge).
+- **État** : 10 modèles publiés (3-003 ×3, 3-007 ×4, 3-009 ×3), relus et validés par David, statut relu en
+  base · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges** : versés dans
+  `docs/pratiques/couvrir-un-niveau.md` (« Pièges vus en 3e ») · **Worktree / branche** : aucun.
 
 ## 1. Pourquoi ce lot
 
@@ -194,3 +191,10 @@ publiés.
   fichiers. Accès : personne ne gagne ni ne perd d'accès (aucune règle ne change, brouillons seulement).
 - #3911 mergée ; `db:migrate` le 2026-12-12 (seule migration en attente) ; relevé prod : les 10
   brouillons sur leur nœud, avec leur point (3-003 ×3, 3-007 ×4, 3-009 ×3).
+
+## 8. Publication et clôture (2026-12-12)
+
+- David valide tout (« je valide ») ; aucun verdict « À revoir » en base. `publier-lot.ts --publier` lancé par
+  David : 10/10 publiés, vérifié en base.
+- Décision 5 (3-002) : déjà faite, le point est archivé en base depuis le 2026-10-17 et signalé comme seul
+  doublon du BO dans `docs/systeme/programmes/arbre-des-notions.md` ; rien à ajouter aux bornes.

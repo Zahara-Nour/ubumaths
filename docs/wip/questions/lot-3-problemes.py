@@ -1,7 +1,7 @@
 """Écrit les 10 modèles du lot « problèmes de 3e » dans scripts/questions/3-problemes/.
 
 Phase 0 validée par David le 2026-12-12 (« ok pour tes recos », § 5 du journal
-docs/wip/questions-3-problemes-progress.md) :
+docs/archive/wip/questions-3-problemes-progress.md) :
 
 | #  | Point | Nœud (Nombres et calculs > …)                         | Niveau |
 | F1 | 3-003 | Fractions : calculs > fraction d'une quantité          | 2      |
