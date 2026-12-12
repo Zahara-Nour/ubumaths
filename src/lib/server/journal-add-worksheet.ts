@@ -392,14 +392,14 @@ async function findOrCreateEntry(
 	});
 	if (createError || !created) {
 		// Créée entre-temps (« Une entree existe deja ») : la relire
-		const { data: again } = await supabase
+		const { data: again, error: againError } = await supabase
 			.from('class_journal_entries')
 			.select('id')
 			.eq('class_id', classId)
 			.eq('entry_date', entryDate)
 			.maybeSingle();
 		if (again) return { id: again.id, created: false };
-		logger.error('[raccourci] Séance non créée :', createError?.message);
+		logger.error('[raccourci] Séance non créée :', createError?.message, againError?.message ?? '');
 		return null;
 	}
 	return { id: created.id, created: true };
