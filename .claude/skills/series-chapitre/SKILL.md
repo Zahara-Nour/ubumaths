@@ -177,6 +177,12 @@ Pièges propres à ces modèles :
   écrire les signes avec des `{{if}}`.
 - Tableau de valeurs de plus de 4 colonnes : sur petit téléphone, le changement de signe sort de l'écran.
   Tableau **vertical** (`| x | f(x) |`, une ligne par valeur), vérifié par `pnpm voir --petit`.
+- Générateur Python : `r'…\'…'` garde la barre oblique, que l'élève voit (« l\'écart ») ; retirer `\'` à
+  l'écriture (32 modèles publiés l'ont, écart V282 ; Tle comp., 2026-12-13). `{{eval:…;d}}` met la virgule dans
+  l'énoncé mais rend « 0.8 » dans un message d'erreur prévu : y écrire le nombre sans `eval`.
+- Essai local d'un niveau sans classe locale (Tle comp.) : modèle de chapitre « (essai) » aux bons `grades`, lié
+  à un chapitre créé dans une classe d'un autre niveau, plus sa section « Préparation » (`chapter_sections`,
+  `template_id`) ; la capture montre alors deux « Préparation » (celle semée par trigger), sans importance.
 - `db:migrate` et `publier-lot --publier` sont des écritures en prod : refusées à Claude, David les lance.
 - **Relecture des brouillons** : `creer-serie.ts` refuse un modèle non publié, donc pas de série de relecture
   avant la publication. Adresse : `/dev/modeles?noeud=<niveau>&statut=draft` (tous les brouillons du niveau ;

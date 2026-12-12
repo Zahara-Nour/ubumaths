@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, séries écrites en prod._
+_Mis à jour le 2026-12-13, après #3929 — chantier clos, journal versé aux archives._
 
-- **État** : 23 séries écrites en prod par David, vérifiées (23 rattachées au modèle, 22 typées avec notion et
-  partie, 1 en section Préparation ; 0 publication : aucun chapitre lié) ; PR du fichier avec ses ids ·
-  **Prochaine action** : PR mergée → journal d'année (chapitre 1 coché, ligne « Préparations à revoir »),
-  versement de ce journal · **En attente de David** : rien · **Pièges en cours** : V282 · **Worktree /
-  branche** : `ubumaths-wt-series-tcomp-suites-fichier`, `data/series-tcomp-suites-fichier`.
+- **État** : clos. 18 modèles neufs publiés (#3921, #3925), 23 séries en prod (#3929), journal d'année coché ·
+  **Suite** : `/series-chapitre T_COMP` (chapitre 2) · **Reste ouvert ailleurs** : écart V282 (barre oblique
+  dans 32 modèles publiés) au registre.
 
 ---
 
@@ -225,3 +223,4 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
 - 2026-12-13 : relecture validée par David ; `publier-lot` simulé (18/18), publication demandée.
 - 2026-12-13 : 18 modèles publiés par David ; fichier des séries généré, simulé, essayé en local.
 - 2026-12-13 : 23 séries écrites en prod par David (`--publier`), vérifiées en lecture seule.
+- 2026-12-13 : #3929 mergée ; journal d'année coché ; journal versé dans `docs/archive/wip/`.
