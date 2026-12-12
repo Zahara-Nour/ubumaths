@@ -1,0 +1,177 @@
+{
+	"id": "e36e6b45-7f05-45f9-bd23-824d90b21db2",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-290"
+	},
+	"title": "Cours : quotient, puissance et inverse d'exponentielles",
+	"description": "Choix : e^a / e^b = e^(a−b) ; (e^a)^n = e^(na) ; 1 / e^a = e^(−a).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous réels $a$ et $b$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=$\n\n```choix\n- $\\mathrm{e}^{a-b}$\n- $\\mathrm{e}^{\\frac{a}{b}}$\n- $\\mathrm{e}^{a+b}$\n- $\\mathrm{e}^{a}-\\mathrm{e}^{b}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tous réels $a$ et $b$ : $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$. Un quotient d'exponentielles devient une différence d'exposants."
+				]
+			},
+			"hint": "Comme pour les puissances : diviser, c'est soustraire les exposants ou les diviser ?"
+		},
+		{
+			"statement": "Pour tout réel $a$ et tout entier $n$, $\\left(\\mathrm{e}^{a}\\right)^{n}=$\n\n```choix\n- $\\mathrm{e}^{na}$\n- $\\mathrm{e}^{a+n}$\n- $\\mathrm{e}^{a^{n}}$\n- $n\\,\\mathrm{e}^{a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $a$ et tout entier $n$ : $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$. Une puissance d'exponentielle devient un produit d'exposants."
+				]
+			},
+			"hint": "Écris $\\left(\\mathrm{e}^{a}\\right)^{3}$ comme un produit de trois facteurs."
+		},
+		{
+			"statement": "Pour tout réel $a$, $\\dfrac{1}{\\mathrm{e}^{a}}=$\n\n```choix\n- $\\mathrm{e}^{-a}$\n- $-\\mathrm{e}^{a}$\n- $\\mathrm{e}^{\\frac{1}{a}}$\n- $\\mathrm{e}^{1-a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Comme $\\mathrm{e}^{a}\\times\\mathrm{e}^{-a}=\\mathrm{e}^{0}=1$, on a $\\dfrac{1}{\\mathrm{e}^{a}}=\\mathrm{e}^{-a}$."
+				]
+			},
+			"hint": "Que vaut $\\mathrm{e}^{a}\\times\\mathrm{e}^{-a}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

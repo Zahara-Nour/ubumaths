@@ -1,0 +1,33 @@
+{
+	"id": "5e1c0c60-42eb-4e7d-baea-87bc5f832e1b",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Carte : signe et variations de exp",
+	"description": "Carte : e^x > 0 ; exp strictement croissante ; e^a = e^b ⟺ a = b ; e^a < e^b ⟺ a < b.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Signe et variations de la fonction exponentielle ? Conséquences ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $\\mathrm{e}^{x}>0$.",
+					"La fonction exponentielle est strictement croissante sur $\\mathbb{R}$.",
+					"Pour tous réels $a$ et $b$ : $\\mathrm{e}^{a}=\\mathrm{e}^{b}\\iff a=b$ et $\\mathrm{e}^{a}<\\mathrm{e}^{b}\\iff a<b$."
+				]
+			},
+			"hint": "Le signe, le sens de variation, puis comparer deux exponentielles."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}
