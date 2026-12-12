@@ -6,11 +6,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3908 (fichiers du lot 9)._
+_Mis à jour le 2026-12-12, brouillons du lot 9 en prod, migration de rangement en PR._
 
-- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17, S1-S4) : fichiers mergés (#3908).
-- **Prochaine action** : brouillons en prod (David), puis migration de rangement générée, PR, `db:migrate`, relecture.
-- **En attente de David** : `create-questions --publier` avec `--dir` dans le worktree `-rangement` (§ 17).
+- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17) : fichiers mergés (#3908), 4
+  brouillons en prod, migration de rangement générée (vert / rouge sans elle).
+- **Prochaine action** : retour du `security-auditor` (lancé, à relancer si perdu) → noter son verdict ici → push + PR de la migration → `check:migrations --pr` → merge → `db:migrate` → relecture par David.
+- **En attente de David** : rien avant la relecture.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
@@ -821,3 +822,8 @@ valeurs, tableau d'effectifs cumulés, polygone (10 % et 90 % sur des sommets), 
 calculatrice, cellules du tableur, tableaux de la régression, virgules décimales ; 0 erreur de console.
 
 PR des fichiers mergée (#3908).
+Brouillons créés en prod par David le 2026-12-12 : 71a12f45 (S1), 337d4c9f (S2), d0970fef (S3), e65efb64 (S4), relus en
+base (draft, T_COMP, sans nœud ni point, niveaux 1-2-2-3). Migration générée
+`20261212165012_questions_tcomp_9_statistique_rangement_tags.sql` et sa fixture : aucun refus ;
+`migrations-rangement-tags` vert (469), **rouge sans la migration** (5 tests du lot). Question d'accès : celle de la
+phase 0 (aucun accès gagné ni perdu).
