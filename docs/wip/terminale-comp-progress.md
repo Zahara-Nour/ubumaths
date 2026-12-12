@@ -4,9 +4,8 @@
 
 _Mis à jour le 2026-12-12, découpage validé._
 
-- **État** : découpage de l'année validé (ordre, titres, déciles) ; script SQL de création remis à David
-  · **Prochaine action** : relire la création en prod (10 modèles, 6 sections), puis répartition des points
-  (validation 2) · **En attente de David** : passer le script de création dans l'éditeur SQL de Supabase
+- **État** : 10 modèles `T_COMP` créés en prod et relus ; répartition des points proposée · **Prochaine
+  action** : migration de répartition (worktree, PR) · **En attente de David** : validation 2 (répartition)
   · **Pièges en cours** : modèles en `draft`, sans chapitre lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -78,3 +77,18 @@ l'élève fait du TVI et des variations (pas un catalogue) ; ch. 3, 6, 8 titres 
 ch. 4 en complémentaires, ln sert surtout à résoudre (seuils, qⁿ), « l'échelle humaine » est l'angle de la
 spécialité ; ch. 7 écho du ch. 3 ; ch. 9 la valeur moyenne pèse plus qu'en spécialité ; ch. 10 prolonge le
 ch. 7 (durée d'attente → loi exponentielle).
+
+## Création en prod (2026-12-12)
+
+Script SQL passé par David dans l'éditeur de Supabase (une transaction) : renommage du modèle « Le logarithme
+néperien » (rang 4) et 9 modèles `draft`, `grades = {T_COMP}`, auteur = celui des modèles de T_SPE,
+`created_at` = 2026-12-12 12:00:00 UTC + rang en secondes, 6 sections chacun. Relu en lecture seule : 10
+modèles dans l'ordre, 6 sections chacun, titres exacts.
+
+| #   | Id         | #   | Id         |
+| --- | ---------- | --- | ---------- |
+| 1   | `86b908f8` | 6   | `303246f0` |
+| 2   | `d6391a1e` | 7   | `d9e62784` |
+| 3   | `3d30a181` | 8   | `2032997d` |
+| 4   | `4d366932` | 9   | `9fc8063d` |
+| 5   | `032b7a56` | 10  | `f8f6c2af` |
