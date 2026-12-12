@@ -6,8 +6,10 @@
 	"grade": "1_SPE",
 	"niveauxAcceptes": ["1_GEN", "1_TECHNO"],
 	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "924a3d79-16d2-4aaf-9e47-c0611c60b35e",
 			"title": "1ère Spé · Préparation · Identités remarquables",
 			"section": "Préparation",
 			"items": [
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "f00bd05c-557b-4c8b-9046-fc648c4193b0",
 			"title": "1ère Spé · Préparation · Équations produit nul et x² = a",
 			"section": "Préparation",
 			"items": [
@@ -56,6 +59,7 @@
 			]
 		},
 		{
+			"id": "cceb0ace-6bd6-42e7-b3a8-d38722815c0f",
 			"title": "1ère Spé · Préparation · Signe d'un produit",
 			"section": "Préparation",
 			"items": [
@@ -80,6 +84,7 @@
 			]
 		},
 		{
+			"id": "dc5e5c2c-daa3-4871-b9fa-fac7365e9fc4",
 			"title": "1ère Spé · Préparation · Fonction carré",
 			"section": "Préparation",
 			"items": [
@@ -110,6 +115,7 @@
 			]
 		},
 		{
+			"id": "6e43a398-c1e6-44d8-b4bc-1795193900b8",
 			"title": "1ère Spé · Formes d'un trinôme · Cours",
 			"series_type": "course",
 			"notion": "formes",
@@ -163,6 +169,7 @@
 			]
 		},
 		{
+			"id": "948c9d79-0ca2-46b1-b902-4923e4a4af4b",
 			"title": "1ère Spé · Formes d'un trinôme · Méthodes",
 			"series_type": "methods",
 			"notion": "formes",
@@ -186,6 +193,7 @@
 			]
 		},
 		{
+			"id": "877d21ee-a48f-4364-827d-4845985798cd",
 			"title": "1ère Spé · Formes d'un trinôme · Applications",
 			"series_type": "applications",
 			"notion": "formes",
@@ -227,6 +235,7 @@
 			]
 		},
 		{
+			"id": "0c785456-9750-49a7-ade7-5980092fc964",
 			"title": "1ère Spé · Racines et factorisation · Cours",
 			"series_type": "course",
 			"notion": "Second degré",
@@ -262,6 +271,7 @@
 			]
 		},
 		{
+			"id": "4e0c800d-1b29-40ab-9ff0-7d4a6abf59a4",
 			"title": "1ère Spé · Racines et factorisation · Méthodes",
 			"series_type": "methods",
 			"notion": "Second degré",
@@ -285,6 +295,7 @@
 			]
 		},
 		{
+			"id": "3e5b1466-92a3-4487-ace7-08cbd620f3a7",
 			"title": "1ère Spé · Racines et factorisation · Applications",
 			"series_type": "applications",
 			"notion": "Second degré",
@@ -350,6 +361,7 @@
 			]
 		},
 		{
+			"id": "15206bb9-07b7-4e44-8d7d-fdb8a5d8abd0",
 			"title": "1ère Spé · Parabole · Cours",
 			"series_type": "course",
 			"notion": "parabole",
@@ -379,6 +391,7 @@
 			]
 		},
 		{
+			"id": "c524d305-bc8e-4466-af52-b13e9ff34a50",
 			"title": "1ère Spé · Parabole · Applications",
 			"series_type": "applications",
 			"notion": "parabole",
@@ -432,6 +445,7 @@
 			]
 		},
 		{
+			"id": "d724a2f2-e442-4333-b86d-ebe1b387fecf",
 			"title": "1ère Spé · Formes et racines · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Second degré",
@@ -455,6 +469,7 @@
 			]
 		},
 		{
+			"id": "1a0cf0bd-66b8-45ac-b8b5-721ecaf99558",
 			"title": "1ère Spé · Formes et racines · Bilan",
 			"series_type": "review",
 			"notion": "Second degré",
@@ -651,6 +666,7 @@
 			]
 		},
 		{
+			"id": "5a39bb46-9dcc-45a0-9795-f424eb97aab0",
 			"title": "1ère Spé · Équations du second degré · Cours",
 			"series_type": "course",
 			"notion": "discriminant",
@@ -692,6 +708,7 @@
 			]
 		},
 		{
+			"id": "f608eea8-e189-4998-b6eb-678590c22ddf",
 			"title": "1ère Spé · Équations du second degré · Méthodes",
 			"series_type": "methods",
 			"notion": "discriminant",
@@ -727,6 +744,7 @@
 			]
 		},
 		{
+			"id": "2aca0076-5d19-4806-89aa-f18957df7db7",
 			"title": "1ère Spé · Équations du second degré · Applications",
 			"series_type": "applications",
 			"notion": "discriminant",
@@ -792,6 +810,7 @@
 			]
 		},
 		{
+			"id": "e121f75f-b0c5-47c5-9492-7f4fa3758c3a",
 			"title": "1ère Spé · Équations du second degré · Démonstrations",
 			"series_type": "proofs",
 			"notion": "discriminant",
@@ -809,6 +828,7 @@
 			]
 		},
 		{
+			"id": "4d93bfd2-5189-41da-b976-84a88995f6dd",
 			"title": "1ère Spé · Signe d'un trinôme · Cours",
 			"series_type": "course",
 			"notion": "signe",
@@ -832,6 +852,7 @@
 			]
 		},
 		{
+			"id": "7d34c9ce-29d7-4adb-b49a-d7935053c2ba",
 			"title": "1ère Spé · Signe d'un trinôme · Applications",
 			"series_type": "applications",
 			"notion": "signe",
@@ -879,6 +900,7 @@
 			]
 		},
 		{
+			"id": "0d26cb9c-f5fd-4cb0-9602-9546b7672092",
 			"title": "1ère Spé · Inéquations · Méthodes",
 			"series_type": "methods",
 			"notion": "Inéquations : second degré",
@@ -902,6 +924,7 @@
 			]
 		},
 		{
+			"id": "eeb991a3-bb2e-4c08-8c1b-f2b7c59aeabb",
 			"title": "1ère Spé · Inéquations · Applications",
 			"series_type": "applications",
 			"notion": "Inéquations : second degré",
@@ -925,6 +948,7 @@
 			]
 		},
 		{
+			"id": "ff255615-52d1-4197-ac5c-06a2e1937f5a",
 			"title": "1ère Spé · Choisir une forme pour résoudre · Problèmes",
 			"series_type": "problems",
 			"notion": "Second degré",
@@ -960,6 +984,7 @@
 			]
 		},
 		{
+			"id": "93be6525-18d9-4805-b0d3-07b63d55e4bb",
 			"title": "1ère Spé · Équations et signe · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Équations polynomiales",
@@ -983,6 +1008,7 @@
 			]
 		},
 		{
+			"id": "d8643911-4a86-4b59-8d17-5784e0328a9f",
 			"title": "1ère Spé · Équations et signe · Bilan",
 			"series_type": "review",
 			"notion": "Second degré",
