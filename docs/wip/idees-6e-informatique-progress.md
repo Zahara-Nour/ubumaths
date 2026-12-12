@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 validée._
+_Mis à jour le 2026-12-13, lot écrit, PR 1 (fichiers du lot) à ouvrir._
 
-- **État** : phase 0 VALIDÉE par David le 2026-12-13 (« je valide » puis « oui » : toutes les recos, F1 sur 6-195, F5 en modèle sans point) ; a8ec4c14 et 94d75415 réservés · **Prochaine action** : écrire le gros lot (F1, F2, F5 neufs ; F3, F4 variations des publiés) avec les outils n° 104 (`robot` + `executer:`) et n° 105 (` ```tableur `), livrés depuis · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : à recréer sur `origin/main` (l'ancien `../ubumaths-wt-idees-6e-informatique` n'a rien porté)
+- **État** : lot écrit et vérifié (3 neufs : F1 « Où arrive le robot ? » 4 var., F2 « Quel tracé fait le lutin ? » 3 var., F5 « Écrire une formule simple dans un tableur » 4 var. sans point ; 3 variations ajoutées à a8ec4c14, 2 à 94d75415) ; specs toutes vertes ; essai local fait et nettoyé · **Prochaine action** : PR 1 (fichiers seuls) mergée → worktree de rangement → David crée les brouillons en prod (`create-questions --publier`, chemin absolu) → migrations de rangement et de contenu générées · **En attente de David** : rien avant le merge de la PR 1 · **Pièges en cours** : un bloc entier (robot, tableur) dans un `{{if:…}}` n'est pas relu comme un bloc, et un `|` de tableur coupe le `{{if}}` : seules des lignes varient · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique`, `data/idees-6e-informatique`
 
 Page à cocher : https://claude.ai/artifact/4oxwtva7FgL8Fn1rzphoTP (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -44,3 +44,16 @@ Question d'accès de la migration : personne ne gagne d'accès, on range des mod
   copie locale ; nos modèles relevés en prod (6-194 à 6-197, 6-210, robots de CM, tableur de 4e et 3e) ;
   blocs ` ```robot `, ` ```scratch `, ` ```choix ` lus dans la doc. Outils n° 104 et 105 notés. Page à
   cocher publiée.
+- 2026-12-13 : phase 0 validée par David (F1 sur 6-195, F5 sans point) ; a8ec4c14 et 94d75415 réservés
+  (1444badaff). Outils n° 103, 104, 105 livrés depuis la phase 0 (#3444, #3463, #3490, tous dans
+  `origin/production`) : F1 v1, v2 en robot à exécuter ; a8ec4c14 v4 sur cases colorées (`couleurs:`) ; F5
+  v2 à v4 en bloc ` ```tableur `. Lot écrit (`docs/wip/questions/idees-6e-informatique-{neufs,publies}.py`) :
+  scènes tirées et vérifiées en Python (robot dans le quadrillage, couloirs sans raccourci, quatre tracés
+  distincts), choisies par une variable `p`. Écarts à la phase 0 : les erreurs prévues ne vont pas sur une
+  case choix (refus de `checkTemplate`) → leurs messages passent dans le corrigé (« Pièges ») ; robot et
+  tableur jugent eux-mêmes (messages du bloc) ; F5 v3 en quatre colonnes (somme de trois prix, volume,
+  prix + livraison) ; F3 v5, v6 à programmes de forme fixe, l'ordre mélangé par la case choix.
+  `question:specs` : 20/20, 9/9, 23/23, 21/21, 20/20 vertes, tous tirages réussis. Essai en base locale :
+  une copie par variation ajoutée (16), `pnpm voir --chrome` : 0 erreur de console, rendus relus (boucle du
+  robot sur cases colorées, programmes Scratch dans un choix, couloir en escalier, tableur à deux
+  cellules) ; F2 corrigé (nom des points de départ masqué, lettres alignées). Copies locales supprimées (21).
