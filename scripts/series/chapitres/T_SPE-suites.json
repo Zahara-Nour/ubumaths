@@ -1,0 +1,896 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prouver pas à pas, prédire à l'infini : récurrence et limites de suites",
+		"id": "fa176f0d-28a1-41d5-afbb-7d201e75b371"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": ["T_COMP"],
+	"series": [
+		{
+			"title": "Term Spé · Principe de récurrence · Cours",
+			"series_type": "course",
+			"notion": "structure d'une récurrence",
+			"notion_node_id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+			"group_name": "Principe de récurrence",
+			"part_name": "Raisonnement par récurrence",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Raisonnement par récurrence : hypothèse, hérédité, initialisation",
+					"templateId": "618d795c-5f19-49ba-be65-9a9ecd491e70",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer le principe de récurrence",
+					"templateId": "f90ca7ce-8a19-4829-a81e-27b4c67b3be9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : initialiser une récurrence au bon rang",
+					"templateId": "9f7a0091-b38f-43ca-a1ab-73ccef4aed16",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le principe de récurrence",
+					"templateId": "11afe257-e053-4c34-9aa2-410ddd788dc4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Principe de récurrence · Méthodes",
+			"series_type": "methods",
+			"notion": "structure d'une récurrence",
+			"notion_node_id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+			"group_name": "Principe de récurrence",
+			"part_name": "Raisonnement par récurrence",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : récurrence ou calcul direct ?",
+					"templateId": "495d24d5-c054-4848-9f5e-db86cdc1257b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger une récurrence (étapes)",
+					"templateId": "15be2464-118d-46ee-be4b-fff205179c5d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : hérédité d'une inégalité sur une suite récurrente",
+					"templateId": "ff120ec5-e876-486f-b5cd-3f458288d225",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Récurrence et suites · Applications",
+			"series_type": "applications",
+			"notion": "structure d'une récurrence",
+			"notion_node_id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+			"group_name": "Récurrence et suites",
+			"part_name": "Raisonnement par récurrence",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer une forme explicite par récurrence : l'hérédité",
+					"templateId": "535f9f8e-989d-4b76-9934-7c180c69269b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Récurrence sur une suite définie par une fonction croissante",
+					"templateId": "d1aee0b9-ccca-4e3b-bbeb-80d4fff6f53d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Récurrence : hérédité d'une divisibilité",
+					"templateId": "2e08ee45-65d0-4fe1-a4b5-d9e9bd0f1205",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Récurrence : écrire la somme au rang k + 1",
+					"templateId": "c9a2bbec-c5d3-41b2-95df-2130c3b841db",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Raisonnement par récurrence · Bilan",
+			"series_type": "review",
+			"notion": "structure d'une récurrence",
+			"notion_node_id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+			"group_name": null,
+			"part_name": "Raisonnement par récurrence",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Raisonnement par récurrence : hypothèse, hérédité, initialisation",
+					"templateId": "618d795c-5f19-49ba-be65-9a9ecd491e70",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer une forme explicite par récurrence : l'hérédité",
+					"templateId": "535f9f8e-989d-4b76-9934-7c180c69269b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Récurrence sur une suite définie par une fonction croissante",
+					"templateId": "d1aee0b9-ccca-4e3b-bbeb-80d4fff6f53d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : initialiser une récurrence au bon rang",
+					"templateId": "9f7a0091-b38f-43ca-a1ab-73ccef4aed16",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le principe de récurrence",
+					"templateId": "11afe257-e053-4c34-9aa2-410ddd788dc4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : récurrence ou calcul direct ?",
+					"templateId": "495d24d5-c054-4848-9f5e-db86cdc1257b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger une récurrence (étapes)",
+					"templateId": "15be2464-118d-46ee-be4b-fff205179c5d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : hérédité d'une inégalité sur une suite récurrente",
+					"templateId": "ff120ec5-e876-486f-b5cd-3f458288d225",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Récurrence : hérédité d'une divisibilité",
+					"templateId": "2e08ee45-65d0-4fe1-a4b5-d9e9bd0f1205",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Récurrence : écrire la somme au rang k + 1",
+					"templateId": "c9a2bbec-c5d3-41b2-95df-2130c3b841db",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Définition d'une limite · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "2ba0557b-7f27-484b-b83a-d1a9f5152000",
+			"group_name": "Définition d'une limite",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Suite croissante non majorée : limite",
+					"templateId": "5063e393-f45e-4701-afa7-fbccbfb2f070",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer la définition d'une suite qui tend vers l'infini",
+					"templateId": "3352c46f-099b-4529-aff5-25092637dd9b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer la définition d'une suite convergente",
+					"templateId": "ccd998ee-f709-40e0-8ffe-664b33034e6c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître la définition d'une limite infinie",
+					"templateId": "a761613b-09c0-4960-9fcc-e1a54e362526",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître la définition d'une suite convergente",
+					"templateId": "510a040c-c3df-4d4d-ac0c-f804a50421c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nier la définition d'une limite de suite",
+					"templateId": "1117fe7a-1ebb-4701-b67a-87ff678d50e3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Définition d'une limite · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "2ba0557b-7f27-484b-b83a-d1a9f5152000",
+			"group_name": "Définition d'une limite",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Définition de la limite : un rang à partir duquel tous les termes conviennent",
+					"templateId": "c0f49b76-fe50-44cf-80b6-3ee8ee5ab9f5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition de la convergence : un rang à partir duquel tous les termes conviennent",
+					"templateId": "ddaa7529-61c0-48cf-93d0-9bd97b88cb2a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite tendant vers −∞ : un rang à partir duquel tous les termes conviennent",
+					"templateId": "edb636bf-514e-4d8e-9893-5edb655f2c44",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Opérations · Cours",
+			"series_type": "course",
+			"notion": "opérations",
+			"notion_node_id": "6f113931-e786-4fc6-b4e6-89a0feed19e8",
+			"group_name": "Opérations",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Opérations sur les limites",
+					"templateId": "07bce646-6a88-4b7c-aaf6-fe07ffa63ed6",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer les formes indéterminées",
+					"templateId": "5359e896-4499-42f9-86fe-3b881bacec0b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Opérations · Applications",
+			"series_type": "applications",
+			"notion": "opérations",
+			"notion_node_id": "6f113931-e786-4fc6-b4e6-89a0feed19e8",
+			"group_name": "Opérations",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite d'une suite par opérations, sans forme indéterminée",
+					"templateId": "94e4d691-ad7e-4e7a-9130-acb805864764",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Limites usuelles d'une suite",
+					"templateId": "3d7d1d25-98eb-47c1-9841-299b2d6666ae",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une suite : lever une forme indéterminée",
+					"templateId": "c611f92b-490e-468f-935a-06ec654fb3de",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Suites géométriques · Cours",
+			"series_type": "course",
+			"notion": "suites géométriques",
+			"notion_node_id": "012c4882-0827-4056-a55a-747aec68ad16",
+			"group_name": "Suites géométriques",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : limite de qⁿ, raison positive",
+					"templateId": "22d00398-796e-4cf7-9a84-065eb509c72d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de 1 + q + … + qⁿ, raison entre 0 et 1",
+					"templateId": "9105f61f-6c17-4131-b75e-3f77a2e4e8e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer la limite de qⁿ selon q",
+					"templateId": "14b0dac7-9685-49b8-8aed-8fffc5b4b449",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : selon q, la suite qⁿ converge, tend vers 0 ou n'a pas de limite",
+					"templateId": "77137730-6914-4644-a097-3726446302ac",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Suites géométriques · Applications",
+			"series_type": "applications",
+			"notion": "suites géométriques",
+			"notion_node_id": "012c4882-0827-4056-a55a-747aec68ad16",
+			"group_name": "Suites géométriques",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite de a × qⁿ + b, raison positive",
+					"templateId": "1ebd1c86-7970-49c9-a373-74ba4d71d9ec",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Limite de qⁿ pour une raison négative",
+					"templateId": "ea9d2de8-70df-4481-a658-d319702d57ab",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une somme de termes d'une suite géométrique",
+					"templateId": "708f8a08-31c0-49f2-85f9-8f9b8a2b4a44",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Limite de la somme 1 + q + … + qⁿ quand q ⩾ 2 ou q ⩽ −1",
+					"templateId": "df02afc2-a3a5-4a11-92aa-6c7880b4952a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Comparaison et encadrement · Cours",
+			"series_type": "course",
+			"notion": "comparaison et encadrement",
+			"notion_node_id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+			"group_name": "Comparaison et encadrement",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Théorèmes de comparaison pour les suites",
+					"templateId": "747d627a-54ed-45f3-9ac3-d10b1d68e2a0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des gendarmes",
+					"templateId": "2b29942c-0947-47cd-9a4d-77e43d34bb58",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Passage à la limite dans une inégalité",
+					"templateId": "f8b8ca36-6b92-44f9-b988-dee01ff5f225",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer les théorèmes de comparaison et des gendarmes",
+					"templateId": "2ed8e810-b514-45b4-8765-5a5adf129c4b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Comparaison et encadrement · Applications",
+			"series_type": "applications",
+			"notion": "comparaison et encadrement",
+			"notion_node_id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+			"group_name": "Comparaison et encadrement",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite infinie par comparaison : minoration, majoration",
+					"templateId": "7063979e-b3b5-4b12-8ff9-e6df2c05b23c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Limite par encadrement : théorème des gendarmes",
+					"templateId": "98ba277c-b99f-4e3f-b33c-8138755eb917",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Limite par encadrement avec cos n ou sin n",
+					"templateId": "ab0f98c4-e01e-4b9b-8bb9-fd38c1c374cc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Convergence monotone · Cours",
+			"series_type": "course",
+			"notion": "convergence monotone",
+			"notion_node_id": "d86c81aa-42e8-40a7-9e89-1de80aff78a9",
+			"group_name": "Convergence monotone",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Suite monotone et bornée : que peut-on conclure ?",
+					"templateId": "2bf6edc7-e12f-450e-951c-cbf2b20b1e19",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Suite majorée, minorée ou bornée",
+					"templateId": "b59fe450-e57a-4dfc-8aa7-29337b3fa28f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer le théorème de convergence monotone",
+					"templateId": "d1e0ea16-dbf5-41f7-89f4-f9ac80151f0c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Convergence monotone · Applications",
+			"series_type": "applications",
+			"notion": "convergence monotone",
+			"notion_node_id": "d86c81aa-42e8-40a7-9e89-1de80aff78a9",
+			"group_name": "Convergence monotone",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Sens de variation d'une suite arithmético-géométrique",
+					"templateId": "7830c983-43e8-4dd5-a2ac-b4a258bbbdaf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Récurrence sur une suite définie par une fonction croissante",
+					"templateId": "d1aee0b9-ccca-4e3b-bbeb-80d4fff6f53d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convergence monotone : encadrer la limite",
+					"templateId": "89832f0d-66de-4782-9c80-e4c5b7cd5e5c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Choisir une méthode · Méthodes",
+			"series_type": "methods",
+			"notion": "Limites de suites",
+			"notion_node_id": "3355b3a5-d66a-4409-b02b-21db0e0ddb31",
+			"group_name": "Choisir une méthode",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Vrai ou faux : propriétés des suites",
+					"templateId": "b408ace2-e2d6-401f-a1ba-bc65977cb53d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir comment étudier la limite d'une suite",
+					"templateId": "bf6f2cb4-e52e-4c4a-ab97-4056ec04e5a5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite récurrente converge (étapes)",
+					"templateId": "ed95b1fe-a663-4c33-9c57-3ce3cada846f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite tend vers +∞",
+					"templateId": "94ed5e96-9186-45e1-9677-c7da3aaa5cd6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites de suites · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Limites de suites",
+			"notion_node_id": "3355b3a5-d66a-4409-b02b-21db0e0ddb31",
+			"group_name": "Limites de suites",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer qu'une suite croissante non majorée tend vers +∞",
+					"templateId": "1b7b322a-18b5-4cd4-a939-883a20403b21",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la limite de qⁿ pour q > 1 avec l'inégalité de Bernoulli",
+					"templateId": "9ca26a84-84e2-4beb-9ff9-8824b4c12776",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer qu'une suite minorée par une suite qui tend vers +∞ tend vers +∞",
+					"templateId": "0a9babf6-665e-43d9-b07d-fe6306f2a592",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Seuils et valeurs approchées · Algorithmes",
+			"series_type": "algorithms",
+			"notion_node_id": null,
+			"group_name": "Seuils et valeurs approchées",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Seuil d'une suite récurrente en Python",
+					"templateId": "aa3cb8e7-1f20-4dd1-b93d-caaca88c6682",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer un seuil pour une suite convergente en Python",
+					"templateId": "4981126a-1c72-44a3-913b-5c3c5698c2b1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Valeurs approchées de √2, du nombre d'or et de e en Python",
+					"templateId": "b7fd4743-790e-4f7b-903b-93dc50ae96d2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer des valeurs approchées de e, du nombre d'or et de ln 2 en Python",
+					"templateId": "96b59ee9-3309-491f-b334-ba6083cbc793",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Phénomènes d'évolution · Problèmes",
+			"series_type": "problems",
+			"notion_node_id": null,
+			"group_name": "Phénomènes d'évolution",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Évolution en pourcentage avec apport constant",
+					"templateId": "651907b3-cb88-498f-92a1-d782b0a3fa1d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : expression de uₙ en fonction de n",
+					"templateId": "9f14d672-e460-4161-a9bf-da2b06f734f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : solution constante et limite",
+					"templateId": "81ff485d-b40a-4778-bb95-43c3c17818f2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution d'une population : interpréter une limite",
+					"templateId": "2be2fa38-5adf-4cf9-bbb6-a73c62ec8f46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme géométrique en situation : limite de la somme",
+					"templateId": "71cf9063-e0dc-40d1-a926-e9fe6b344848",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites de suites · Bilan 1",
+			"series_type": "review",
+			"notion_node_id": null,
+			"group_name": null,
+			"part_name": "Limites de suites",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Suite croissante non majorée : limite",
+					"templateId": "5063e393-f45e-4701-afa7-fbccbfb2f070",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition de la limite : un rang à partir duquel tous les termes conviennent",
+					"templateId": "c0f49b76-fe50-44cf-80b6-3ee8ee5ab9f5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition de la convergence : un rang à partir duquel tous les termes conviennent",
+					"templateId": "ddaa7529-61c0-48cf-93d0-9bd97b88cb2a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Opérations sur les limites",
+					"templateId": "07bce646-6a88-4b7c-aaf6-fe07ffa63ed6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une suite par opérations, sans forme indéterminée",
+					"templateId": "94e4d691-ad7e-4e7a-9130-acb805864764",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limites usuelles d'une suite",
+					"templateId": "3d7d1d25-98eb-47c1-9841-299b2d6666ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une suite : lever une forme indéterminée",
+					"templateId": "c611f92b-490e-468f-935a-06ec654fb3de",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de qⁿ, raison positive",
+					"templateId": "22d00398-796e-4cf7-9a84-065eb509c72d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite de a × qⁿ + b, raison positive",
+					"templateId": "1ebd1c86-7970-49c9-a373-74ba4d71d9ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite de qⁿ pour une raison négative",
+					"templateId": "ea9d2de8-70df-4481-a658-d319702d57ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une somme de termes d'une suite géométrique",
+					"templateId": "708f8a08-31c0-49f2-85f9-8f9b8a2b4a44",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître la définition d'une limite infinie",
+					"templateId": "a761613b-09c0-4960-9fcc-e1a54e362526",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître la définition d'une suite convergente",
+					"templateId": "510a040c-c3df-4d4d-ac0c-f804a50421c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nier la définition d'une limite de suite",
+					"templateId": "1117fe7a-1ebb-4701-b67a-87ff678d50e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : selon q, la suite qⁿ converge, tend vers 0 ou n'a pas de limite",
+					"templateId": "77137730-6914-4644-a097-3726446302ac",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites de suites · Bilan 2",
+			"series_type": "review",
+			"notion_node_id": null,
+			"group_name": null,
+			"part_name": "Limites de suites",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Théorèmes de comparaison pour les suites",
+					"templateId": "747d627a-54ed-45f3-9ac3-d10b1d68e2a0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des gendarmes",
+					"templateId": "2b29942c-0947-47cd-9a4d-77e43d34bb58",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Passage à la limite dans une inégalité",
+					"templateId": "f8b8ca36-6b92-44f9-b988-dee01ff5f225",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite infinie par comparaison : minoration, majoration",
+					"templateId": "7063979e-b3b5-4b12-8ff9-e6df2c05b23c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite par encadrement : théorème des gendarmes",
+					"templateId": "98ba277c-b99f-4e3f-b33c-8138755eb917",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite par encadrement avec cos n ou sin n",
+					"templateId": "ab0f98c4-e01e-4b9b-8bb9-fd38c1c374cc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite monotone et bornée : que peut-on conclure ?",
+					"templateId": "2bf6edc7-e12f-450e-951c-cbf2b20b1e19",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite majorée, minorée ou bornée",
+					"templateId": "b59fe450-e57a-4dfc-8aa7-29337b3fa28f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite arithmético-géométrique",
+					"templateId": "7830c983-43e8-4dd5-a2ac-b4a258bbbdaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : propriétés des suites",
+					"templateId": "b408ace2-e2d6-401f-a1ba-bc65977cb53d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution en pourcentage avec apport constant",
+					"templateId": "651907b3-cb88-498f-92a1-d782b0a3fa1d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : solution constante et limite",
+					"templateId": "81ff485d-b40a-4778-bb95-43c3c17818f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : expression de uₙ en fonction de n",
+					"templateId": "9f14d672-e460-4161-a9bf-da2b06f734f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convergence monotone : encadrer la limite",
+					"templateId": "89832f0d-66de-4782-9c80-e4c5b7cd5e5c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir comment étudier la limite d'une suite",
+					"templateId": "bf6f2cb4-e52e-4c4a-ab97-4056ec04e5a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite récurrente converge (étapes)",
+					"templateId": "ed95b1fe-a663-4c33-9c57-3ce3cada846f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite tend vers +∞",
+					"templateId": "94ed5e96-9186-45e1-9677-c7da3aaa5cd6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution d'une population : interpréter une limite",
+					"templateId": "2be2fa38-5adf-4cf9-bbb6-a73c62ec8f46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme géométrique en situation : limite de la somme",
+					"templateId": "71cf9063-e0dc-40d1-a926-e9fe6b344848",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion_node_id": null,
+			"group_name": "Pour aller plus loin",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Suites adjacentes : définition, propriété, limite commune",
+					"templateId": "5dea92fa-8672-48c8-b7e7-9623103d22e5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Suite récurrente linéaire d'ordre 2 : termes, forme explicite",
+					"templateId": "261a1341-a1bf-4469-8e81-d2249b4645d3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode de Newton : calculer des itérés à la main",
+					"templateId": "f64ab8f3-1caf-4c8a-b337-07ddbfd4dac2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la convergence de la méthode de Héron",
+					"templateId": "87044276-1eac-49b9-9b39-96b38b540e08",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
