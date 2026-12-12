@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-12, après #3918._
 
-- **État** : 21 brouillons en prod ; PR #3918 mergée (modèles + migration de rangement, `security-auditor` : aucun
-  finding bloquant) ; fichier des séries écrit et simulé, commité sur la branche sans être poussé ·
-  **Prochaine action** : `db:migrate` par David, vérifier 21 rangés et tagués, puis relecture dans
-  `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de David** : `db:migrate` depuis le dépôt principal ·
+- **État** : `db:migrate` joué par David ; 21/21 rangés et tagués en prod, toujours brouillons ; `publier-lot` en
+  simulation : 21 passent le contrôle ; fichier des séries écrit et simulé, commité sur la branche sans être poussé ·
+  **Prochaine action** : après la relecture, `publier-lot --publier` par David, puis essai local et écriture du
+  fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` ·
   **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; série « Pour aller plus loin »
   titrée avec sa partie (le titre court existe déjà, chapitre des Suites) · **Worktree / branche** :
   `../ubumaths-wt-series-tspe-denombrement`, `data/series-tspe-denombrement` (gardé : fichier des séries à pousser).
@@ -178,6 +178,10 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
 - `migration-rangement.ts` : 21 modèles « rangé », aucun refus →
   `20261212223918_questions_tspe_series_denombrement_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
   vert. Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- PR #3918 mergée (CI verte). `security-auditor` : aucun finding bloquant (même forme que la migration sœur, 21 ids,
+  aucun accès changé, rollback juste).
+- `db:migrate` par David (2026-12-12) : seule notre migration appliquée. Vérifié en prod : 21 modèles, 21 rangés,
+  21 tagués, 21 en brouillon. `publier-lot` en simulation : 21 passent le contrôle.
 
 ## Journal
 
@@ -187,3 +191,4 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
 - 2026-12-12 : phase 0 validée ; worktree ouvert ; 21 modèles écrits, simulés, essayés en local.
 - 2026-12-12 : 21 brouillons créés en prod par David ; migration de rangement écrite, test vert.
 - 2026-12-12 : PR #3918 mergée (CI verte) ; fichier des séries généré, simulé (seuls refus : brouillons non publiés).
+- 2026-12-12 : migration jouée par David, 21/21 rangés et tagués ; relecture demandée.

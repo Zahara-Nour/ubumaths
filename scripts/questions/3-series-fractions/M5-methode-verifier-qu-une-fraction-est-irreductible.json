@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Méthode : vérifier qu'une fraction est irréductible",
+	"description": "Être sûr qu'une fraction est irréductible : aucun facteur premier commun (piège : s'arrêter à 2, 3 et 5)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment être sûr qu'une fraction $\\dfrac{A}{B}$ est irréductible ?\n\n```choix\n- décomposer $A$ et $B$ en facteurs premiers et vérifier qu'ils n'ont aucun facteur premier commun\n- vérifier que $A$ et $B$ sont impairs\n- vérifier que ni $2$, ni $3$, ni $5$ ne divisent à la fois $A$ et $B$\n- vérifier que $A$ est plus petit que $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fraction est irréductible quand $A$ et $B$ n'ont pas d'autre diviseur commun positif que $1$, donc aucun facteur premier commun.",
+					"Les décompositions les montrent tous, même les « cachés » : $\\dfrac{91}{65}$ a $13$ en commun."
+				]
+			},
+			"hint": "Un diviseur commun peut être un nombre premier « caché », comme $7$, $11$ ou $13$."
+		},
+		{
+			"statement": "Léo dit : « $\\dfrac{91}{65}$ est irréductible, car ni $2$, ni $3$, ni $5$ ne divisent à la fois $91$ et $65$. » A-t-il raison ?\n\n```choix\n- Non : $91=7\\times13$ et $65=5\\times13$ ont $13$ en commun\n- Oui : il a essayé les nombres premiers les plus petits\n- Oui : $91$ et $65$ sont impairs\n- Non : $3$ divise $91$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Essayer $2$, $3$ et $5$ ne suffit pas : il faut chercher **tous** les facteurs premiers communs.",
+					"$\\dfrac{91}{65}=\\dfrac{7\\times13}{5\\times13}=\\dfrac{7}{5}$."
+				]
+			},
+			"hint": "Un diviseur commun peut être un nombre premier « caché », comme $7$, $11$ ou $13$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "aucun facteur premier commun",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : impairs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2, 3, 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A < B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non, 13",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui, petits premiers",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui, impairs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non, 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
