@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3915._
+_Mis à jour le 2026-12-12, après #3915 et `db:migrate`._
 
-- **État** : 27 brouillons en prod ; migration de rangement mergée (#3915), **pas encore jouée** · **Prochaine
-  action** : après `db:migrate`, vérifier en prod (27 rangés, 27 tagués), relecture par David dans `/dev/modeles`,
-  puis `publier-lot`, fichier des séries · **En attente de David** : `db:migrate` — une autre migration est aussi en
-  attente (`20261212201826_chapter_template_points_seconde`, autre chantier) ; tag 1SPE-244 sur `f8ccc8b6` ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun (worktree retiré par `pr:merger`) ; le prochain pour
-  le fichier des séries.
+- **État** : 27 brouillons en prod, rangés et tagués (migration jouée, vérifié) · **Prochaine action** : relecture
+  par David dans `/dev/modeles?noeud=1_SPE&statut=draft` (30 brouillons : nos 27 + 3 d'autres chantiers, « Angles
+  associés » ×2 et « Calculer un terme »), puis simulation `publier-lot`, `--publier` par David, fichier des séries
+  · **En attente de David** : la relecture ; tag 1SPE-244 sur `f8ccc8b6` · **Pièges en cours** : une série de
+  relecture n'accepte que des modèles publiés → relecture des brouillons par le filtre nœud + statut · **Worktree /
+  branche** : aucun ; le prochain pour le fichier des séries.
 
 ---
 
@@ -304,3 +304,8 @@ série restant rangée selon son groupe.
 - PR #3915 mergée (CI verte, `pr:merger`), worktree et branche retirés. `migration list --linked` : deux migrations
   en attente, la nôtre et `20261212201826_chapter_template_points_seconde` (autre chantier) → pas de `db:migrate`
   de ma part, signalé à David.
+- `db:migrate` lancé par David (2026-12-12) : a appliqué la nôtre et trois migrations de points de chapitres
+  (`chapter_template_points_seconde`, `_3e`, `_tcomp`, autres chantiers). Vérifié en prod : 27 modèles, 27 rangés,
+  27 tagués, 27 en brouillon.
+- Relecture : `creer-serie.ts` refuse un modèle non publié, donc pas de série de relecture pour des brouillons ;
+  adresse `/dev/modeles?noeud=1_SPE&statut=draft` (30 brouillons de 1re spé, dont 3 d'autres chantiers).
