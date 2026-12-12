@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après `db:migrate`._
+_Mis à jour le 2026-12-13, relecture validée._
 
-- **État** : 18 brouillons en prod, rangés et tagués (`db:migrate` par David, vérifié en lecture seule) ·
-  **Prochaine action** : lire les verdicts de David (`question_template_reviews`, après le 2026-12-13), corriger
-  les « À revoir », puis `publier-lot.ts` en simulation et `--publier` par David, puis le fichier des séries ·
-  **En attente de David** : relecture dans `https://chiph.re/dev/modeles?noeud=T_COMP&statut=draft` (les 18 seuls
-  brouillons T_COMP) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; écart V282 ·
-  **Worktree / branche** : aucun.
+- **État** : 18 brouillons rangés et tagués ; relecture validée par David (« je valide », 0 « À revoir » en base) ;
+  `publier-lot` en simulation : 18 passent ; garde des niveaux verte · **Prochaine action** : après la publication,
+  générer le fichier des séries `scripts/series/chapitres/T_COMP-suites.json` (§ 5 du skill), worktree
+  `series-tcomp-suites-fichier` · **En attente de David** : `publier-lot --publier` · **Pièges en cours** : modèle
+  de chapitre en `draft`, 0 chapitre de classe lié ; écart V282 · **Worktree / branche** : aucun.
 
 ---
 
@@ -208,3 +207,4 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
 - 2026-12-13 : #3921 mergée ; 18 brouillons créés en prod par David ; migration de rangement écrite.
 - 2026-12-13 : `security-auditor` sans finding bloquant ; #3925 mergée ; `db:migrate` demandé à David.
 - 2026-12-13 : `db:migrate` par David ; 18/18 rangés et tagués (relu en prod) ; relecture demandée.
+- 2026-12-13 : relecture validée par David ; `publier-lot` simulé (18/18), publication demandée.
