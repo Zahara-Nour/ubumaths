@@ -10,8 +10,8 @@ _Mis à jour le 2026-12-12, après #3893._
   jusqu'à 25 s en tout, seulement si le jeton a expiré avant la vérification) + formulaires (503
   rendu en `ActionResult`, saisie gardée). Tests rouges d'abord ; revue `code-reviewer` +
   `security-auditor`.
-- **En attente de David** : taille de la machine Supabase (Settings → Compute and Disk) et
-  décision d'en changer (Nano probable, mémoire pleine : voir « Graphiques de Supabase »).
+- **En attente de David** : forfait Pro + Micro (25 $/mois), reporté par David le 2026-12-12
+  (« on verra plus tard ») ; machine Nano confirmée (voir « Graphiques de Supabase »).
 - **Pièges en cours** : les journaux de Supabase contiennent des adresses réelles d'élèves, à ne
   jamais recopier ici. Commit de fusion : corps ≤ 100 caractères par ligne (commitlint).
 - **Worktree / branche** : aucun (celui de la PR 1 est retiré).
@@ -176,3 +176,15 @@ les journaux ; puis réseau à 0 pendant ~2 min (plus rien ne sort).
   un service dont la mémoire est sur le disque fait attendre tout le monde, sans erreur aux journaux.
 - Proposé à David : vérifier la taille (Settings → Compute and Disk) ; si Nano, passer à Micro
   (1 Go) ou Small (2 Go). Décision de coût : David.
+
+**Suite (2026-12-12)** : machine **Nano confirmée** (capture de David : CPU 3 %, RAM 49 % au
+repos, 6/60 connexions). La moitié de la mémoire au repos est normale : `shared_buffers` = 224 Mo
+réservés en permanence (`effective_cache_size` 384 Mo, `work_mem` ~2 Mo, `max_connections` 60),
+plus le système, PostgREST, l'auth et la surveillance sur la même machine. Base : 130 Mo.
+
+- Forfait gratuit = Nano imposée. Micro passe par Pro (25 $/mois, crédit de 10 $ qui paie une
+  Micro) ; Small ≈ +5 $/mois. Changement de taille : < 2 min de coupure, jamais automatique.
+- Pro apporte aussi : sauvegardes quotidiennes (7 j), pas de mise en pause après une semaine sans
+  activité, limites plus hautes, journaux gardés plus longtemps.
+- **Décision de David (2026-12-12)** : « on verra plus tard pour le forfait pro ». La PR 2 se fait
+  quand même.
