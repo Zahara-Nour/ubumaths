@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3898 et le `db:migrate`._
+_Mis à jour le 2026-12-12, relecture validée par David._
 
-- **État** : 24 brouillons rangés et tagués en prod (vérifié : 24/24) · **Prochaine action** : compter les verdicts de
-  David en base (`question_template_reviews`, `reviewed_at` du 2026-12-12 ou après), corriger les « À revoir », puis
-  `publier-lot` en simulation et `--publier` par David, puis fichier de séries (nouvelle branche) ·
-  **En attente de David** : relecture dans `/dev/modeles?noeud=T_SPE~bfe69202-e5bb-4f9b-9f5e-6ce92f176542&statut=draft`
-  (23 modèles, branche Suites) et `?noeud=T_SPE~06ff2476-e4f4-4aab-9673-fc88c4f7aac1&statut=draft` (D5, Logique) ·
-  **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ; Préparation : outil n° 121 ; `niveauxAcceptes: ["T_COMP"]` ·
+- **État** : 24 brouillons rangés et tagués en prod ; relecture **validée** par David (« je valide », sans verdict en base) ;
+  `publier-lot` en simulation : 24 brouillons passent le contrôle · **Prochaine action** : David publie
+  (`pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tspe-series-suites --publier`, depuis le dépôt
+  principal), je vérifie `published` en base, puis fichier de séries (nouvelle branche) ·
+  **En attente de David** : la publication · **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ;
+  Préparation : outil n° 121 ; `niveauxAcceptes: ["T_COMP"]` ·
   **Worktree / branche** : aucun ; le prochain : `feat/series-tspe-suites-fichier`.
 
 ---
