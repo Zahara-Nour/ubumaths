@@ -8,10 +8,10 @@ status: phase 0 proposée, en attente de David
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 proposée._
+_Mis à jour le 2026-12-12, phase 0 version 2 proposée._
 
 - **État** : phase 0 écrite ci-dessous, rien codé · **Prochaine action** : coder selon la réponse de David
-  (tests rouges d'abord) · **En attente de David** : questions 1 et 2 de la phase 0 · **Pièges en cours** :
+  (tests rouges d'abord) · **En attente de David** : phase 0 version 2 (forme de lancement) · **Pièges en cours** :
   une série TYPÉE quitte sa section pour le bloc « Je vérifie que j'ai compris » (`splitCheckSeries`,
   `chapter-check-block.ts`) ; MCP Supabase non autorisé dans cette session (lecture prod par script) ·
   **Worktree / branche** : `../ubumaths-wt-outil-121`, `feat/outil-121`.
@@ -34,7 +34,43 @@ Tle spé (récurrence et limites de suites), cinq séries de 1re spé validées 
 - Le script n'écrit aujourd'hui aucune section (`section_id` nul = « Non classé », sans effet pour une série
   typée, qui part au bloc).
 
-## Phase 0 (proposée le 2026-12-12)
+## Phase 0, version 2 (proposée le 2026-12-12)
+
+David (2026-12-12) : « pourquoi reprendre des séries faites pour le niveau antérieur ? pourquoi ne pas en
+refaire de nouvelles, non exhaustives, mais adaptées au nouveau chapitre ? » → validé (« oui »). La
+Préparation = **séries neuves du chapitre, sans type**, composées de modèles du niveau antérieur. La
+version 1 (rattacher les séries de 1re, règle « autre niveau → hors du bloc », migration du lien sans
+compte) est **abandonnée** ; la liste de Préparation validée le matin pour le ch. 1 de Tle spé est à
+recomposer.
+
+**Nominal.** Dans le fichier du chapitre, une série porte `"section": "Préparation"`, sans type, sans
+notion, groupe ni partie :
+
+```json
+"niveauxPreparation": ["1_SPE"],
+"series": [
+  { "title": "Term Spé · Préparation · Ce qu'il faut savoir de 1re", "section": "Préparation",
+    "form": "typing", "items": [ … modèles de 1re spé … ] },
+  …
+]
+```
+
+Le script l'enregistre (niveau du chapitre), la rattache au modèle de chapitre **rangée dans sa section
+« Préparation »**, après ce qui y est déjà, puis la publie dans les chapitres liés, comme les autres. Ses
+modèles peuvent être du niveau du chapitre ou d'un niveau de `niveauxPreparation` (ce champ ne vaut que pour
+les séries de Préparation ; les séries du bloc gardent `niveauxAcceptes`).
+
+**Limite.** Relance : série déjà rattachée → sautée. Série déjà rattachée mais rangée ailleurs (le prof l'a
+déplacée dans l'appli) → signalée, laissée où elle est.
+
+**Erreurs (rien n'est écrit).** Série de Préparation avec un type, une notion, un groupe ou une partie ;
+modèle d'un niveau ni du chapitre ni de `niveauxPreparation` ; modèle de chapitre sans section
+« Préparation », ou avec deux ; `section` autre que « Préparation ».
+
+**Question** : forme de lancement des séries de Préparation — écrite dans le fichier, série par série,
+recommandation **Saisie** (comme les Applications) ?
+
+## Phase 0, version 1 (abandonnée)
 
 **Nominal.** Dans le fichier du chapitre (`scripts/series/chapitres/T_SPE-suites.json`), une liste à part :
 
