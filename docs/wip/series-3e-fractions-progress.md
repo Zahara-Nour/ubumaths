@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3920._
+_Mis à jour le 2026-12-13, PR de rangement._
 
-- **État** : lot des 17 modèles mergé (#3920) · **Prochaine action** : quand David a créé les brouillons, commiter
-  les ids, écrire la migration de rangement (`migration-rangement.ts`), `security-auditor`, PR · **En attente de
-  David** : `create-questions --publier` en prod (commande dans le journal ci-dessous) · **Pièges en cours** :
-  modèle de chapitre en `draft`, 0 chapitre de classe lié ; les modèles de 3-010 se rangent sous « décomposition en
-  facteurs premiers » · **Worktree / branche** : `ubumaths-wt-series-3e-fractions`,
-  `data/series-3e-fractions-rangement`.
+- **État** : 17 brouillons créés en prod par David (ids commités) ; migration de rangement
+  `20261212230810_questions_3_series_fractions_rangement_tags.sql` générée, test vert avec, rouge sans,
+  `security-auditor` passé · **Prochaine action** : PR mergée → `db:migrate` (David), puis relecture des 17
+  brouillons dans `/dev/modeles` (`?point=3-001`, `3-003`, `3-010`) · **En attente de David** : `db:migrate` après le
+  merge, puis la relecture · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ·
+  **Worktree / branche** : `ubumaths-wt-series-3e-fractions`, `data/series-3e-fractions-rangement`.
 
 ---
 
@@ -151,3 +151,7 @@ C7, M4, M5, M6, A1, M7, M8, M9.
   (`data/series-3e-fractions-rangement`), simulation contre la prod refaite : 17 à créer. Commande pour David :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-fractions/scripts/create-questions.ts --dir
 /Users/david/Coding/js/ubumaths-wt-series-3e-fractions/scripts/questions/3-series-fractions --publier`.
+- 2026-12-13 : 17 brouillons créés en prod par David (A1 `c8b439d7` … M9 `92d75bb7`, ids dans les fichiers).
+  Migration de rangement générée (3-010 → « décomposition en facteurs premiers », 3-001 → « simplification »,
+  3-003 → « Fractions : calculs ») ; `migrations-rangement-tags.test.ts` vert avec (489 passés), rouge sans
+  (5 échecs) ; `security-auditor` lancé.
