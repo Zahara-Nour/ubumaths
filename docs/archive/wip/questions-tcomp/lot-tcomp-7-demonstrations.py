@@ -2,7 +2,7 @@
 scripts/questions/tcomp-7-demonstrations/.
 
 Phase 0 validée par David le 2026-12-12 (« je valide », § 15 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #   | Point     | Nœud                                                              | Niveau |
 | DM1 | TCOMP-304 | Probabilités > Loi binomiale > schéma de Bernoulli                 | 3      |
@@ -18,7 +18,7 @@ L32 DM4 calcul direct pour n = 2 et n = 3 ; L33 DM2 variance par sa définition.
 Voisins à ne pas répéter : 4ccf75c2 (358), 1043c29e (359), b71b4874 (357), dbee4649 (291),
 c8e91340 (294), 7d3632bb (301), 040b57c3 (Tle spé, par la linéarité).
 
-    python3 docs/wip/questions/lot-tcomp-7-demonstrations.py scripts/questions/tcomp-7-demonstrations
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-7-demonstrations.py scripts/questions/tcomp-7-demonstrations
 """
 import json
 import os

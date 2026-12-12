@@ -2,7 +2,7 @@
 complémentaires de Terminale dans scripts/questions/tcomp-4-fonctions/.
 
 Phase 0 validée par David le 2026-12-11 (« je valide », § 12 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                      | Niveau |
 | R1 | TCOMP-223 | Fonctions > Continuité > fonction réciproque              | 2      |
@@ -24,7 +24,7 @@ du Python à écrire).
 R2 : les trois courbes candidates ont la même couleur et un nom tiré (`C_1`, `C_2`, `C_3` tournent
 avec `k`) : une couleur fixe donnerait la réponse au second tirage.
 
-    python3 docs/wip/questions/lot-tcomp-4-fonctions.py scripts/questions/tcomp-4-fonctions
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-4-fonctions.py scripts/questions/tcomp-4-fonctions
 """
 import json
 import os

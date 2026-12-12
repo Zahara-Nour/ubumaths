@@ -2,7 +2,7 @@
 scripts/questions/tcomp-8-lois-a-densite/.
 
 Phase 0 validée par David le 2026-12-12 (« je valide », § 16 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                   | Niveau |
 | D1 | TCOMP-308 | Probabilités > Autres lois > densité et aire            | 1      |
@@ -21,7 +21,7 @@ messages, F obtenue par l'intégrale, P(X > t) = e^{−λt}, autres probabilité
 Voisins à ne pas répéter : 6b26aba3 (370), 3cfcc718 (314), c6b5894c et 89e16891 (315), df88eea9 (316),
 d9ac0141 (372), 441d7ed2 (373), 63ee5d66 (376), 88202a40 (313).
 
-    python3 docs/wip/questions/lot-tcomp-8-lois-a-densite.py scripts/questions/tcomp-8-lois-a-densite
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-8-lois-a-densite.py scripts/questions/tcomp-8-lois-a-densite
 """
 import json
 import os

@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage proposé._
+_Mis à jour le 2026-12-12, composition proposée._
 
-- **État** : découpage proposé (validation 1) · **Prochaine action** : inventaire et composition après la réponse
-  de David · **En attente de David** : validation du découpage et 4 questions (section « Questions posées ») ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage validé ; composition proposée (validation 2), page à cocher publiée · **Prochaine action** :
+  phase 0 du lot des modèles à écrire, après la réponse de David · **En attente de David** : composition, Q1
+  (logique), 1re gén. / 1re techno, 2de en Préparation (section « Composition ») · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -105,3 +106,75 @@ dérivation »). Ici, le sommet et l'axe se lisent sur la forme canonique, sans 
 3. **Deux parties** (proposé) ou trois (« Parabole » à part avec le signe) ?
 4. **Rangement du bilan de la partie 2** : ses groupes sont sous trois notions (Second degré, Équations : second
    degré, Inéquations : second degré) ; leur nœud commun est la branche. Proposé : notion Second degré.
+
+## Réponse de David (validation 1, 2026-12-12)
+
+« Je valide » : découpage validé tel que proposé (deux parties, un « Pour aller plus loin » par partie, bilan de la
+partie 2 rangé sous la notion Second degré). **Q1 (logique répartie ou série à part) sans réponse explicite** :
+reposée avec la composition.
+
+## Inventaire des modèles existants (prod, publiés, 2026-12-12)
+
+77 modèles exportés (`export-question-templates.ts`, scratchpad) et lus variation par variation : tous les modèles
+publiés des nœuds du chapitre ou tagués d'un de ses points, plus les prérequis de 2de (identités remarquables,
+produit nul, x² = a, tableau de signes, fonction carré). Aucune carte de cours ; il manque les **Cours** (seul un
+vrai ou faux de 12 variations, `f8ccc8b6`, sans point) et **toutes les Méthodes** ; aucun **Problème** en contexte.
+
+## Composition (validation 2)
+
+Page à cocher par série : https://claude.ai/artifact/B4HXGdm5F6b3uPpSyXECPM (65 fiches, export de la prod en
+lecture seule, `page-a-cocher.ts` puis rangement par série, capacité `db`). `×n` = `quantity`. **25 séries (dont 4
+de Préparation), 26 modèles à écrire.**
+
+| #   | Série                                                              | Modèles (× quantité) (questions)                                                                                                                     | À écrire                                                                                                                                                                                                                                                                                     |
+| --- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Préparation · Identités remarquables                               | `85f6e96e`, `6909bfde`, `d1648508` ×3, `9c51a729` (6)                                                                                                | —                                                                                                                                                                                                                                                                                            |
+| 2   | Préparation · Équations produit nul et x² = a                      | `bb3b8e76` ×3, `ac9579d6` ×3 (6)                                                                                                                     | —                                                                                                                                                                                                                                                                                            |
+| 3   | Préparation · Signe d'un produit                                   | `f0163416` ×2, `6bb5ff09` ×2, `71174c9c` ×2 (6)                                                                                                      | —                                                                                                                                                                                                                                                                                            |
+| 4   | Préparation · Fonction carré                                       | `602bd8d7`, `a1cd5403` ×2, `71c7933f` ×2, `8bc8159f` (6)                                                                                             | —                                                                                                                                                                                                                                                                                            |
+| 5   | Formes d'un trinôme · Cours                                        | `2871990c` ×3, `44b58fce` ×3, `64e53490` ×2 (8) ; si Q1 (a) : `536c01bb` ×1 ; si Q1 (a) : `fb3b536c` ×1                                              | 2 : Les trois formes : développée ax² + bx + c, canonique a(x − α)² + β, factorisée a(x − x₁)(x − x₂) ; α = −b/(2a) — choix, 3 var. ; Carte : les trois formes et ce qu'on lit sur chacune                                                                                                   |
+| 6   | Formes d'un trinôme · Méthodes                                     | — (0)                                                                                                                                                | 2 : Quelle forme utiliser pour : racines, sommet, extremum, f(0), signe ? — choix, 5 var. ; Forme canonique par complétion du carré, x² + 2ax = (x + a)² − a² : étapes à ranger                                                                                                              |
+| 7   | Formes d'un trinôme · Applications                                 | `45e47034` ×2, `5d8d9436` ×2, `a9aece33` ×3, `87140df3`, `9e5c79e3` ×2 (10)                                                                          | —                                                                                                                                                                                                                                                                                            |
+| 8   | Racines et factorisation · Cours                                   | `f8ccc8b6` ×4 (4)                                                                                                                                    | 3 : Racine : P(r) = 0 ; racines x₁, x₂ ⟺ P(x) = a(x − x₁)(x − x₂) — choix, 3 var. ; Somme et produit des racines : x₁ + x₂ = −b/a, x₁x₂ = c/a — choix, 2 var. ; Carte : racines, forme factorisée, somme et produit                                                                          |
+| 9   | Racines et factorisation · Méthodes                                | — (0)                                                                                                                                                | 2 : Factoriser : quelle stratégie ? racine apparente, b = 0 (identité ou x² = k), c = 0 (facteur x), racines entières par somme et produit, sinon discriminant — choix, 5 var. ; Une racine connue, trouver l'autre : par le produit (ou la somme) — étapes à ranger                         |
+| 10  | Racines et factorisation · Applications                            | `1b1a6d7b`, `eae2ff6a`, `a0089728`, `2dd2b712`, `aab8e41c` ×2, `9adefa88` ×2, `0dee4515`, `88a4432e`, `f6219e5a` (11)                                | —                                                                                                                                                                                                                                                                                            |
+| 11  | Parabole · Cours                                                   | — (0)                                                                                                                                                | 3 : Sommet S(α ; β) de a(x − α)² + β, axe x = α — choix, 3 var. ; Orientation selon le signe de a, minimum ou maximum — vrai ou faux, 3 var. ; Carte : parabole, sommet, axe, orientation                                                                                                    |
+| 12  | Parabole · Applications                                            | `56b1803f` ×3, `9f00da01`, `f81b8735`, `493adeb4`, `7efa9e79` ×2, `1acb6d47`, `6ea9ece7` (10)                                                        | —                                                                                                                                                                                                                                                                                            |
+| 13  | Formes et racines · Pour aller plus loin · Problèmes (hors bilan)  | `aee1b98f` ×3, `6ace8b95` ×3 (6)                                                                                                                     | —                                                                                                                                                                                                                                                                                            |
+| 14  | Formes et racines · Bilan                                          | les 22 évaluables ×1 (22)                                                                                                                            | 1 : + les neufs évaluables de la partie (≈ 7 : choix des Cours et des Méthodes, sans les cartes)                                                                                                                                                                                             |
+| 15  | Équations du second degré · Cours                                  | `32993a13` ×3 (3) ; si Q1 (a) : `e5205176` ×2                                                                                                        | 3 : Discriminant Δ = b² − 4ac ; selon le signe de Δ, solutions et formules — choix, 3 var. ; Vrai ou faux : Δ < 0 ⇒ aucune solution ; Δ = 0 ⇒ x₀ = −b/(2a) ; a et c de signes contraires ⇒ deux solutions — 3 var. ; Carte : discriminant, les trois cas, formules                           |
+| 16  | Équations du second degré · Méthodes                               | — (0)                                                                                                                                                | 3 : Résoudre sans Δ ou avec ? b = 0, c = 0, forme factorisée, identité remarquable, sinon Δ — choix, 5 var. ; Résoudre ax² + bx + c = k ou P(x) = Q(x) : tout ramener à un membre nul d'abord — étapes à ranger ; Résoudre ax² + bx + c = 0 avec Δ : étapes à ranger                         |
+| 17  | Équations du second degré · Applications                           | `b09c430a`, `f69a6e9e` ×2, `c2e70ba1`, `25a7549a`, `ab2bfc54` ×2, `604f83b7` ×2, `f199b3c7`, `29f4ca68`, `80489c90` (12) ; si Q1 (a) : `ab663da7` ×1 | —                                                                                                                                                                                                                                                                                            |
+| 18  | Équations du second degré · Démonstrations                         | `8865b98c` ×4 (4)                                                                                                                                    | —                                                                                                                                                                                                                                                                                            |
+| 19  | Signe d'un trinôme · Cours                                         | — (0)                                                                                                                                                | 2 : Signe de ax² + bx + c : du signe de a sauf entre les racines ; Δ < 0 : du signe de a partout — choix, 3 var. ; Carte : signe d'un trinôme selon Δ, tableau de signes                                                                                                                     |
+| 20  | Signe d'un trinôme · Applications                                  | `afe51ac4` ×2, `568c7bee` ×2, `b48d72dd` ×2, `82e40d16`, `33dffa7a`, `5397c20f` (9)                                                                  | —                                                                                                                                                                                                                                                                                            |
+| 21  | Inéquations · Méthodes                                             | — (0)                                                                                                                                                | 2 : Résoudre une inéquation du second degré : étapes à ranger (tout dans un membre, racines, signe de a, lire l'ensemble) ; Solutions entre les racines ou à l'extérieur ? selon a et le sens de l'inégalité — choix, 4 var.                                                                 |
+| 22  | Inéquations · Applications                                         | `9e1d084e` ×5, `878d57c5` ×2 (7)                                                                                                                     | —                                                                                                                                                                                                                                                                                            |
+| 23  | Choisir une forme pour résoudre · Problèmes                        | — (0)                                                                                                                                                | 4 : Optimisation : enclos de périmètre fixé, aire maximale (forme canonique) ; Bénéfice R(x) − C(x) : quand est-il positif ? maximal ? ; Projectile : hauteur h(t), quand touche-t-il le sol, hauteur maximale ; Géométrie : longueur x qui donne une aire donnée (équation du second degré) |
+| 24  | Équations et signe · Pour aller plus loin · Problèmes (hors bilan) | `1b062bd5` ×3, `d25bd762` ×3 (6)                                                                                                                     | —                                                                                                                                                                                                                                                                                            |
+| 25  | Équations et signe · Bilan                                         | les 17 évaluables ×1 (17)                                                                                                                            | 1 : + les neufs évaluables de la partie (≈ 12 : choix des Cours et des Méthodes, les 4 Problèmes)                                                                                                                                                                                            |
+
+Recommandations (à valider) :
+
+1. **`niveauxAcceptes` : `1_GEN` et `1_TECHNO`** pour `9adefa88` (factoriser connaissant les racines, 1re techno),
+   `f81b8735`, `493adeb4`, `7efa9e79` (parabole par la symétrie), `82e40d16` (signe d'une forme factorisée) : sans
+   dérivée ni discriminant, ils vont avant l'outil de 1re spé. `niveauxPreparation : ["2"]` pour la Préparation.
+2. **Écartés** : `18e26873` (doublon de `1b1a6d7b`) ; `129067e4`, `8a7e39b7` (allure selon a : dans le Cours à
+   écrire) ; `e539088a`, `f95f05a0` (1re gén., redondants) ; `0113c53d`, `f900ea05` (variations, déjà en Dérivation) ;
+   `610a25fb` (2de, deux formes seulement : les Méthodes à écrire le remplacent) ; `db7bb314` (factorisée à
+   choisir, redondant avec `604f83b7`).
+3. **Racines par le discriminant en partie 2** : `604f83b7` (factoriser, la plupart des variations passent par Δ) va
+   en Équations · Applications ; la partie 1 factorise sans Δ (racines apparentes, somme et produit).
+4. `f8ccc8b6` (vrai ou faux, 12 variations sur tout le chapitre) ×4 en Racines · Cours : ses variations sur la
+   parabole et le signe se répètent dans les Cours de ces groupes ; il est sans point (à tagger 1SPE-244 ?).
+5. Séries au-delà d'une dizaine : Racines · Applications (11, 9 démarches distinctes), Parabole · Applications (10),
+   Équations · Applications (12 : Δ, racines exactes, racine double, ensemble des solutions, factoriser, forme
+   canonique, paramètre, lecture graphique). Bilans : 22 + ≈ 7 neufs et 17 + ≈ 12 neufs, sous 30, pas coupés.
+6. Problèmes « Choisir une forme pour résoudre » : 4 modèles neufs, dans le bilan de la partie 2.
+
+### Questions (validation 2)
+
+- **Q1 (reposée)** : vocabulaire et logique (a) répartis — `536c01bb`, `fb3b536c` en Formes · Cours ; `e5205176` en
+  Équations · Cours ; `ab663da7` en Équations · Applications — ou (b) une série « Vocabulaire et logique » à part ?
+- **Q5** : 1re gén. et 1re techno acceptés pour les 5 modèles de la recommandation 1 ?
+- **Q6** : la Préparation de 2de telle que proposée (4 séries de 6 questions) ?

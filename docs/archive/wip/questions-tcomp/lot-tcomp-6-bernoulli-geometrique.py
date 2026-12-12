@@ -2,7 +2,7 @@
 Terminale dans scripts/questions/tcomp-6-bernoulli-geometrique/.
 
 Phase 0 validée par David le 2026-12-12 (« je valide », § 14 du journal
-« docs/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
+« docs/archive/wip/questions-tcomp-progress.md »), un point par modèle, niveau `T_COMP` seul :
 
 | #  | Point     | Nœud                                                  | Niveau |
 | G1 | TCOMP-287 | Probabilités > Loi binomiale > schéma de Bernoulli     | 1      |
@@ -20,7 +20,7 @@ une loi par variation sauf la comparaison de deux stratégies.
 Voisins à ne pas répéter : ef34cc66 (286), 77498f1b (295), ea8d7ae6 (368), 13e2d419 (298),
 7d3632bb (301), 76b4061b (365), 42bb2d66 (303).
 
-    python3 docs/wip/questions/lot-tcomp-6-bernoulli-geometrique.py scripts/questions/tcomp-6-bernoulli-geometrique
+    python3 docs/archive/wip/questions-tcomp/lot-tcomp-6-bernoulli-geometrique.py scripts/questions/tcomp-6-bernoulli-geometrique
 """
 import json
 import os
