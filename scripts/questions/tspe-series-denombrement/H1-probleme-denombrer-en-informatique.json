@@ -1,0 +1,286 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Dénombrer en informatique : mots binaires et mots de passe",
+	"description": "Dénombrer en informatique : mots binaires, mots de passe, mots de passe avec au moins un chiffre",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un mot binaire est une suite de ${{n}}$ bits, chacun égal à $0$ ou à $1$.\n\nCombien y a-t-il de mots binaires de ${{n}}$ bits ?\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Chaque bit a $2$ valeurs, et ces choix se multiplient : $2\\times2\\times\\cdots$, pas $2+2+\\cdots$.",
+							"label": "Addition"
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"message": "Ce n'est pas le nombre de bits qui est élevé au carré : $2$ choix, autant de fois que de bits.",
+							"label": "n au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un mot binaire est un ${{n}}$-uplet de l'ensemble $\\{0\\,;1\\}$.",
+					"Il y en a $2^{ {{n}} }=\\textcolor{{{color:primary.0}}}{ {{eval:2^n}} }$."
+				]
+			},
+			"hint": "Pour chaque bit, combien de valeurs possibles ?"
+		},
+		{
+			"statement": "Un mot de passe est formé de ${{k}}$ caractères, chacun choisi parmi les $26$ lettres minuscules et les $10$ chiffres ; un caractère peut revenir.\n\nCombien y a-t-il de mots de passe ?\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:36^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:36*k}}",
+							"message": "Les choix de chaque caractère se multiplient : $36\\times36\\times\\cdots$, pas $36+36+\\cdots$.",
+							"label": "Addition"
+						},
+						{
+							"answer": "{{eval:binom(36,k)}}",
+							"message": "L'ordre des caractères compte et un caractère peut revenir : ce sont des $k$-uplets, pas des combinaisons.",
+							"label": "Combinaisons"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$26+10=36$ caractères possibles pour chaque rang (principe additif).",
+					"Un mot de passe est un ${{k}}$-uplet : $36^{ {{k}} }=\\textcolor{{{color:primary.0}}}{ {{eval:36^k}} }$."
+				]
+			},
+			"hint": "Combien de caractères possibles à chaque rang ?"
+		},
+		{
+			"statement": "Un mot de passe est formé de ${{k}}$ caractères, chacun choisi parmi les $26$ lettres minuscules et les $10$ chiffres ; un caractère peut revenir.\n\nCombien de mots de passe contiennent **au moins un chiffre** ?\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:36^k-26^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:26^k}}",
+							"message": "Tu as compté les mots de passe sans aucun chiffre : retire-les du total.",
+							"label": "Sans chiffre"
+						},
+						{
+							"answer": "{{eval:k*10*36^(k-1)}}",
+							"message": "Placer d'abord un chiffre compte plusieurs fois les mots de passe à plusieurs chiffres : passe par le contraire.",
+							"label": "Chiffre placé d'abord"
+						},
+						{
+							"answer": "{{eval:10^k}}",
+							"message": "Il suffit d'un chiffre : les autres caractères peuvent être des lettres.",
+							"label": "Que des chiffres"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $36^{ {{k}} }$ mots de passe, dont $26^{ {{k}} }$ sans aucun chiffre.",
+					"Au moins un chiffre : $36^{ {{k}} }-26^{ {{k}} }=\\textcolor{{{color:primary.0}}}{ {{eval:36^k-26^k}} }$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un chiffre » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : n = 8 → 256",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non calculé : 2^8",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["2^8"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : 2 × 8",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque bit a $2$ valeurs, et ces choix se multiplient : $2\\times2\\times\\cdots$, pas $2+2+\\cdots$."
+			}
+		},
+		{
+			"description": "Erreur : 8²",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le nombre de bits qui est élevé au carré : $2$ choix, autant de fois que de bits."
+			}
+		},
+		{
+			"description": "v1 : k = 3 → 46656",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["46656"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non calculé : 36^3",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["36^3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : 36 × 3",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix de chaque caractère se multiplient : $36\\times36\\times\\cdots$, pas $36+36+\\cdots$."
+			}
+		},
+		{
+			"description": "Erreur : combinaisons",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["7140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre des caractères compte et un caractère peut revenir : ce sont des $k$-uplets, pas des combinaisons."
+			}
+		},
+		{
+			"description": "v2 : k = 3 → 29080",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["29080"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non calculé : 36^3 - 26^3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["36^3-26^3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : sans chiffre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["17576"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les mots de passe sans aucun chiffre : retire-les du total."
+			}
+		},
+		{
+			"description": "Erreur : chiffre placé d'abord",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["38880"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Placer d'abord un chiffre compte plusieurs fois les mots de passe à plusieurs chiffres : passe par le contraire."
+			}
+		},
+		{
+			"description": "Erreur : que des chiffres",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il suffit d'un chiffre : les autres caractères peuvent être des lettres."
+			}
+		}
+	]
+}

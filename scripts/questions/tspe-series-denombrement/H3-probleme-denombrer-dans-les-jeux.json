@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Dénombrer dans les jeux : tournois et mains de cartes",
+	"description": "Dénombrer dans les jeux : matchs aller simple et aller-retour, mains avec exactement deux rois",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{n}}$ équipes disputent un tournoi : chaque équipe rencontre une fois chacune des autres (aller simple).\n\nCombien de matchs sont joués ?\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(n-1)}}",
+							"message": "En aller simple, le match entre deux équipes se joue une fois : l'ordre ne compte pas.",
+							"label": "Ordre compté"
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"message": "Une équipe ne joue pas contre elle-même.",
+							"label": "n au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un match est une paire d'équipes : une partie à $2$ éléments.",
+					"Il y en a $\\dbinom{ {{n}} }{2}=\\dfrac{ {{n}}\\times{{eval:n-1}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:binom(n,2)}} }$."
+				]
+			},
+			"hint": "Le match « A contre B » et le match « B contre A » sont-ils différents ici ?"
+		},
+		{
+			"statement": "${{n}}$ équipes disputent un championnat en aller-retour : chaque équipe reçoit une fois chacune des autres.\n\nCombien de matchs sont joués ?\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,2)}}",
+							"message": "En aller-retour, chaque paire d'équipes joue deux matchs : l'ordre (qui reçoit) compte.",
+							"label": "Aller simple"
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"message": "Une équipe ne joue pas contre elle-même.",
+							"label": "n au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un match est un couple (équipe qui reçoit ; équipe reçue) de deux équipes distinctes.",
+					"Il y en a ${{n}}\\times{{eval:n-1}}=\\textcolor{{{color:primary.0}}}{ {{eval:n*(n-1)}} }$."
+				]
+			},
+			"hint": "Ici, « A reçoit B » et « B reçoit A » sont deux matchs différents."
+		},
+		{
+			"statement": "On tire simultanément $5$ cartes d'un jeu de ${{N}}$ cartes, qui contient $4$ rois.\n\nCombien de mains contiennent **exactement deux rois** ?\n\n$?$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "32|52"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6*binom(N-4,3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6+binom(N-4,3)}}",
+							"message": "Chaque paire de rois va avec chaque choix des $3$ autres cartes : on multiplie, on n'ajoute pas.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:6*binom(N-2,3)}}",
+							"message": "Exactement deux rois : les $3$ autres cartes ne doivent pas être des rois, il faut les prendre parmi les cartes qui ne sont pas des rois.",
+							"label": "Rois parmi les autres"
+						},
+						{
+							"answer": "{{eval:binom(N,5)}}",
+							"message": "Tu as compté toutes les mains : garde seulement celles qui ont exactement deux rois.",
+							"label": "Toutes les mains"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux rois parmi $4$ : $\\dbinom{4}{2}=6$. Trois autres cartes parmi les ${{eval:N-4}}$ qui ne sont pas des rois : $\\dbinom{ {{eval:N-4}} }{3}={{eval:binom(N-4,3)}}$.",
+					"Principe multiplicatif : $6\\times{{eval:binom(N-4,3)}}=\\textcolor{{{color:primary.0}}}{ {{eval:6*binom(N-4,3)}} }$."
+				]
+			},
+			"hint": "Choisis séparément les rois, puis les cartes qui ne sont pas des rois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : n = 8 → 28",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Notation combinatoire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["\\binom{8}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordre compté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En aller simple, le match entre deux équipes se joue une fois : l'ordre ne compte pas."
+			}
+		},
+		{
+			"description": "Erreur : n²",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équipe ne joue pas contre elle-même."
+			}
+		},
+		{
+			"description": "v1 : n = 8 → 56",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aller simple",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En aller-retour, chaque paire d'équipes joue deux matchs : l'ordre (qui reçoit) compte."
+			}
+		},
+		{
+			"description": "Erreur : n²",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équipe ne joue pas contre elle-même."
+			}
+		},
+		{
+			"description": "v2 : N = 32 → 19656",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32"
+			},
+			"answers": ["19656"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Notation combinatoire",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32"
+			},
+			"answers": ["\\binom{4}{2}\\times\\binom{28}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32"
+			},
+			"answers": ["3282"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque paire de rois va avec chaque choix des $3$ autres cartes : on multiplie, on n'ajoute pas."
+			}
+		},
+		{
+			"description": "Erreur : autres cartes parmi 30",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32"
+			},
+			"answers": ["24360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Exactement deux rois : les $3$ autres cartes ne doivent pas être des rois, il faut les prendre parmi les cartes qui ne sont pas des rois."
+			}
+		},
+		{
+			"description": "Erreur : toutes les mains",
+			"variationIndex": 2,
+			"variables": {
+				"N": "32"
+			},
+			"answers": ["201376"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté toutes les mains : garde seulement celles qui ont exactement deux rois."
+			}
+		}
+	]
+}

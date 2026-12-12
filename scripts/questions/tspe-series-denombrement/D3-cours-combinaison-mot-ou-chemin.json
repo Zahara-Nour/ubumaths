@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > combinaisons",
+		"point": "TSPE-545"
+	},
+	"title": "Cours : représenter une combinaison par un mot ou un chemin",
+	"description": "Une combinaison représentée par un mot de deux lettres ou un chemin dans un quadrillage",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$E=\\{1\\,;2\\,;3\\,;4\\,;5\\,;6\\}$. À chaque partie de $E$ à $2$ éléments, on associe un mot de $6$ lettres : la lettre de rang $i$ est $A$ si $i$ est dans la partie, $B$ sinon. Quel mot correspond à la partie $\\{2\\,;5\\}$ ?\n\n```choix\n- $BABBAB$\n- $ABBABB$\n- $AABBBB$\n- $BBABBA$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les rangs $2$ et $5$ portent $A$, les autres $B$ : $BABBAB$.",
+					"Les mots de $6$ lettres qui ont deux $A$ correspondent ainsi aux parties à $2$ éléments : il y en a $\\dbinom{6}{2}=15$."
+				]
+			},
+			"hint": "Écris les rangs de $1$ à $6$, puis mets $A$ sous ceux de la partie."
+		},
+		{
+			"statement": "On va du point $(0\\,;0)$ au point $(4\\,;2)$ d'un quadrillage, par des pas d'une unité vers la droite ou vers le haut. Combien y a-t-il de chemins, et pourquoi ?\n\n```choix\n- $\\dbinom{6}{2}$ : on choisit les rangs des $2$ pas vers le haut parmi les $6$ pas\n- $6!$ : on range les $6$ pas\n- $2^6$ : chaque pas a $2$ directions possibles\n- $4\\times2$ : $4$ pas à droite, $2$ vers le haut\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tout chemin a $6$ pas, dont $2$ vers le haut. Il est connu dès qu'on sait **à quels rangs** sont les pas vers le haut : une partie à $2$ éléments de $\\{1\\,;\\ldots\\,;6\\}$.",
+					"Il y a donc $\\dbinom{6}{2}=15$ chemins. $2^6$ compterait des chemins qui n'arrivent pas en $(4\\,;2)$."
+				]
+			},
+			"hint": "Combien de pas compte chaque chemin, et combien d'entre eux vont vers le haut ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "BABBAB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rangs décalés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux premiers",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autre partie",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "6 parmi 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 6!",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 puissance 6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4 × 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

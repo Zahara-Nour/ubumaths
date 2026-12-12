@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > combinaisons",
+		"point": "TSPE-312"
+	},
+	"title": "Cours : combinaison ou liste ordonnée (vrai ou faux)",
+	"description": "L'ordre compte-t-il ? Ensemble, couple, main de cartes",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour deux éléments $a$ et $b$ : $\\{a\\,;b\\}=\\{b\\,;a\\}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : un ensemble ne tient pas compte de l'ordre. $\\{a\\,;b\\}$ est **une seule** combinaison de $2$ éléments."
+				]
+			},
+			"hint": "Les accolades désignent un ensemble."
+		},
+		{
+			"statement": "Pour deux éléments distincts $a$ et $b$ : $(a\\,;b)=(b\\,;a)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : dans un couple, l'ordre compte. $(a\\,;b)$ et $(b\\,;a)$ sont deux couples différents, mais une seule partie $\\{a\\,;b\\}$."
+				]
+			},
+			"hint": "Les parenthèses désignent une liste ordonnée."
+		},
+		{
+			"statement": "On tire simultanément $5$ cartes d'un jeu de $32$. Une main ainsi obtenue est une combinaison de $5$ éléments de l'ensemble des $32$ cartes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : dans une main, les cartes sont distinctes et leur ordre ne compte pas : c'est une partie à $5$ éléments. Il y en a $\\dbinom{32}{5}$."
+				]
+			},
+			"hint": "Une main change-t-elle si on la tient dans un autre ordre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

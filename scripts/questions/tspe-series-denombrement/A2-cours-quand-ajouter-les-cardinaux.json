@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > principes additif et multiplicatif",
+		"point": "TSPE-305"
+	},
+	"title": "Cours : quand ajouter les cardinaux de deux ensembles",
+	"description": "Le principe additif demande des ensembles disjoints : énoncé, exemple de deux ensembles qui se chevauchent",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux ensembles finis. Dans quel cas a-t-on $\\mathrm{Card}(A\\cup B)=\\mathrm{Card}(A)+\\mathrm{Card}(B)$ ?\n\n```choix\n- quand $A$ et $B$ sont disjoints : $A\\cap B=\\varnothing$\n- toujours\n- quand $A$ et $B$ ont le même nombre d'éléments\n- quand $A$ est inclus dans $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme $\\mathrm{Card}(A)+\\mathrm{Card}(B)$ compte deux fois les éléments de $A\\cap B$.",
+					"Elle est égale à $\\mathrm{Card}(A\\cup B)$ seulement s'il n'y en a aucun : $A$ et $B$ sont **disjoints** (principe additif)."
+				]
+			},
+			"hint": "Un élément qui est à la fois dans $A$ et dans $B$ est-il compté une fois ou deux fois ?"
+		},
+		{
+			"statement": "$A=\\{1\\,;2\\,;3\\,;4\\}$ et $B=\\{3\\,;4\\,;5\\}$, donc $\\mathrm{Card}(A)+\\mathrm{Card}(B)=7$. Combien vaut $\\mathrm{Card}(A\\cup B)$ ?\n\n```choix\n- $5$, car $3$ et $4$ ne se comptent qu'une fois\n- $7$, par le principe additif\n- $2$, le nombre d'éléments communs\n- $12$, par le principe multiplicatif\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\cup B=\\{1\\,;2\\,;3\\,;4\\,;5\\}$ : il a $5$ éléments.",
+					"$A$ et $B$ ne sont pas disjoints ($A\\cap B=\\{3\\,;4\\}$) : la somme $7$ compte $3$ et $4$ deux fois. Le principe additif ne s'applique pas."
+				]
+			},
+			"hint": "Un élément qui est à la fois dans $A$ et dans $B$ est-il compté une fois ou deux fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "disjoints",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : toujours",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même nombre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inclus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 7",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 12",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

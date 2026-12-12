@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > coefficients binomiaux",
+		"point": "TSPE-315"
+	},
+	"title": "Cours : symétrie des coefficients binomiaux",
+	"description": "Symétrie des coefficients binomiaux : la formule et sa raison (complémentaire)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour $0\\leqslant k\\leqslant n$, à quoi est égal $\\dbinom{n}{k}$ ?\n\n```choix\n- $\\dbinom{n}{n-k}$\n- $\\dbinom{k}{n}$\n- $\\dbinom{n-k}{k}$\n- $\\dbinom{n}{k-1}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Exemple : $\\dbinom{5}{2}=10=\\dbinom{5}{3}$.",
+					"C'est la symétrie : chaque ligne du triangle de Pascal se lit dans les deux sens."
+				]
+			},
+			"hint": "Dans une ligne du triangle de Pascal, compare le début et la fin."
+		},
+		{
+			"statement": "Pourquoi a-t-on $\\dbinom{ {{n}} }{ {{k}} }=\\dbinom{ {{n}} }{ {{eval:n-k}} }$ ?\n\n```choix\n- choisir les ${{k}}$ éléments que l'on prend, c'est choisir les ${{eval:n-k}}$ que l'on laisse\n- parce que ${{k}}+{{eval:n-k}}={{n}}$ et que l'ordre ne compte pas\n- par la relation de Pascal\n- parce que ${{k}}!\\,={{eval:n-k}}!$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque partie à ${{k}}$ éléments correspond une seule partie à ${{eval:n-k}}$ éléments : son complémentaire.",
+					"Il y a donc autant des unes que des autres."
+				]
+			},
+			"hint": "Quand on choisit une partie, que reste-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n parmi n-k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : indices inversés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n-k en haut",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k-1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "complémentaire",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pascal",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : factorielles",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

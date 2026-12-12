@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > arrangements",
+		"point": "TSPE-309"
+	},
+	"title": "Cours : k-uplets d'éléments distincts et permutations",
+	"description": "Carte de cours : factorielle, k-uplets d'éléments distincts, permutations",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$E$ a $n$ éléments. Combien y a-t-il de $k$-uplets d'éléments distincts de $E$ ? de permutations de $E$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour un entier naturel $n$ : $n!\\,=1\\times2\\times\\cdots\\times n$ (factorielle), et $0!\\,=1$.",
+					"Soit $E$ un ensemble à $n$ éléments et $1\\leqslant k\\leqslant n$. Le nombre de $k$-uplets d'éléments **distincts** de $E$ est\n\n$$n\\times(n-1)\\times\\cdots\\times(n-k+1)=\\dfrac{n!}{(n-k)!}.$$",
+					"Pour $k=n$, ce sont les **permutations** de $E$ : il y en a $n!$."
+				]
+			},
+			"hint": "Pour le premier terme, $n$ choix ; pour le deuxième, un de moins…"
+		},
+		{
+			"statement": "Que vaut $n!$ ? Et $0!$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour un entier naturel $n$ : $n!\\,=1\\times2\\times\\cdots\\times n$ (factorielle), et $0!\\,=1$.",
+					"Soit $E$ un ensemble à $n$ éléments et $1\\leqslant k\\leqslant n$. Le nombre de $k$-uplets d'éléments **distincts** de $E$ est\n\n$$n\\times(n-1)\\times\\cdots\\times(n-k+1)=\\dfrac{n!}{(n-k)!}.$$",
+					"Pour $k=n$, ce sont les **permutations** de $E$ : il y en a $n!$."
+				]
+			},
+			"hint": "C'est un produit d'entiers consécutifs."
+		}
+	],
+	"testSpecs": []
+}

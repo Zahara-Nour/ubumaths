@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > permutations",
+		"point": "TSPE-311"
+	},
+	"title": "Cours : permutations d'un ensemble et 0!",
+	"description": "Permutation : définition, nombre n!, pourquoi 0! = 1",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$E$ a $n$ éléments. Qu'est-ce qu'une permutation de $E$ ?\n\n```choix\n- un $n$-uplet d'éléments distincts de $E$ : une façon de ranger tous ses éléments\n- une partie de $E$\n- un $n$-uplet d'éléments de $E$, distincts ou non\n- un couple d'éléments de $E$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une permutation prend **tous** les éléments de $E$, chacun une fois, dans un ordre.",
+					"Par exemple, $(c\\,;a\\,;b)$ est une permutation de $\\{a\\,;b\\,;c\\}$."
+				]
+			},
+			"hint": "Pense à toutes les façons d'aligner les éléments de $E$."
+		},
+		{
+			"statement": "Combien y a-t-il de permutations d'un ensemble à ${{n}}$ éléments ?\n\n```choix\n- ${{n}}!$\n- ${{n}}^{ {{n}} }$\n- $2^{ {{n}} }$\n- ${{n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier rang : ${{n}}$ choix, puis ${{eval:n-1}}$, …, puis $1$.",
+					"Il y en a ${{n}}\\times{{eval:n-1}}\\times\\cdots\\times1=\\textcolor{{{color:primary.0}}}{ {{n}}! }={{eval:n!}}$."
+				]
+			},
+			"hint": "Un élément déjà placé ne peut plus servir."
+		},
+		{
+			"statement": "Pourquoi pose-t-on $0!\\,=1$ ?\n\n```choix\n- pour que la formule $\\dfrac{n!}{(n-k)!}$ reste vraie pour $k=n$ : elle donne alors $n!$ permutations\n- parce que $0\\times1=1$\n- parce qu'un produit sans facteur vaut $0$\n- on ne le pose pas : $0!$ vaut $0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $k=n$, la formule donne $\\dfrac{n!}{0!}$, qui doit valoir $n!$ : il faut $0!\\,=1$.",
+					"De même, un produit sans facteur vaut $1$ (comme une somme sans terme vaut $0$)."
+				]
+			},
+			"hint": "Remplace $k$ par $n$ dans la formule des $k$-uplets d'éléments distincts."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n-uplet distinct",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : partie",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : distincts ou non",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : couple",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n!",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n puissance n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 puissance n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "formule pour k = n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0 × 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit vide vaut 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0! = 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

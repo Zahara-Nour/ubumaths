@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Dénombrer en génétique : séquences de bases",
+	"description": "Dénombrer en génétique : séquences de bases, séquences qui commencent par une base imposée",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un brin d'ADN est une suite de bases, chacune choisie parmi $A$, $C$, $G$ et $T$.\n\nCombien y a-t-il de séquences de ${{k}}$ bases ?\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3|5|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "Les choix des bases se multiplient : $4\\times4\\times\\cdots$, pas $4+4+\\cdots$.",
+							"label": "Addition"
+						},
+						{
+							"answer": "{{eval:k^4}}",
+							"message": "C'est $4$ choix par base, autant de fois qu'il y a de bases : $4$ est la base de la puissance.",
+							"label": "Puissance inversée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une séquence est un ${{k}}$-uplet de $\\{A\\,;C\\,;G\\,;T\\}$.",
+					"Il y en a $4^{ {{k}} }=\\textcolor{{{color:primary.0}}}{ {{eval:4^k}} }$."
+				]
+			},
+			"hint": "Pour chaque base de la séquence, combien de choix ?"
+		},
+		{
+			"statement": "Un brin d'ADN est une suite de bases, chacune choisie parmi $A$, $C$, $G$ et $T$.\n\nCombien de séquences de ${{k}}$ bases commencent par $A$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4^(k-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4^k}}",
+							"message": "La première base est imposée : il ne reste à choisir que les autres.",
+							"label": "Première base libre"
+						},
+						{
+							"answer": "{{eval:3^(k-1)}}",
+							"message": "Les autres bases peuvent elles aussi être $A$ : $4$ choix pour chacune.",
+							"label": "A interdit ensuite"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première base est $A$ : $1$ choix. Les ${{eval:k-1}}$ suivantes : $4$ choix chacune.",
+					"$1\\times4^{ {{eval:k-1}} }=\\textcolor{{{color:primary.0}}}{ {{eval:4^(k-1)}} }$."
+				]
+			},
+			"hint": "Combien de choix pour la première base ? et pour chacune des suivantes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : k = 3 → 64",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non calculé : 4^3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["4^3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : 4 × 3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des bases se multiplient : $4\\times4\\times\\cdots$, pas $4+4+\\cdots$."
+			}
+		},
+		{
+			"description": "Erreur : 3⁴",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $4$ choix par base, autant de fois qu'il y a de bases : $4$ est la base de la puissance."
+			}
+		},
+		{
+			"description": "v1 : k = 5 → 256",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : première base libre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1024"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première base est imposée : il ne reste à choisir que les autres."
+			}
+		},
+		{
+			"description": "Erreur : A interdit ensuite",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les autres bases peuvent elles aussi être $A$ : $4$ choix pour chacune."
+			}
+		}
+	]
+}

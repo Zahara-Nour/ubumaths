@@ -1,0 +1,42 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > principes additif et multiplicatif",
+		"point": "TSPE-305"
+	},
+	"title": "Cours : principe additif et principe multiplicatif",
+	"description": "Carte de cours : principe additif (ensembles disjoints) et principe multiplicatif",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce le principe additif et le principe multiplicatif.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Principe additif** : si $A_1$, $A_2$, …, $A_p$ sont des ensembles finis **deux à deux disjoints**, alors\n\n$$\\mathrm{Card}(A_1\\cup A_2\\cup\\cdots\\cup A_p)=\\mathrm{Card}(A_1)+\\mathrm{Card}(A_2)+\\cdots+\\mathrm{Card}(A_p).$$",
+					"**Principe multiplicatif** : si $A$ et $B$ sont des ensembles finis, alors $\\mathrm{Card}(A\\times B)=\\mathrm{Card}(A)\\times \\mathrm{Card}(B)$.\n\nPlus généralement, $\\mathrm{Card}(A_1\\times\\cdots\\times A_p)=\\mathrm{Card}(A_1)\\times\\cdots\\times \\mathrm{Card}(A_p)$."
+				]
+			},
+			"hint": "L'un parle d'une réunion d'ensembles, l'autre d'un produit cartésien."
+		},
+		{
+			"statement": "Comment calculer $\\mathrm{Card}(A\\cup B)$ quand $A$ et $B$ sont disjoints ? Et $\\mathrm{Card}(A\\times B)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Principe additif** : si $A_1$, $A_2$, …, $A_p$ sont des ensembles finis **deux à deux disjoints**, alors\n\n$$\\mathrm{Card}(A_1\\cup A_2\\cup\\cdots\\cup A_p)=\\mathrm{Card}(A_1)+\\mathrm{Card}(A_2)+\\cdots+\\mathrm{Card}(A_p).$$",
+					"**Principe multiplicatif** : si $A$ et $B$ sont des ensembles finis, alors $\\mathrm{Card}(A\\times B)=\\mathrm{Card}(A)\\times \\mathrm{Card}(B)$.\n\nPlus généralement, $\\mathrm{Card}(A_1\\times\\cdots\\times A_p)=\\mathrm{Card}(A_1)\\times\\cdots\\times \\mathrm{Card}(A_p)$."
+				]
+			},
+			"hint": "Réunion : on ajoute ; produit cartésien : on multiplie. Mais à quelle condition ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-318"
+	},
+	"title": "Méthode : dénombrer avec « exactement » dans deux groupes",
+	"description": "Choisir le calcul sans le faire : exactement k dans un groupe = produit de deux combinaisons",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un sac contient $6$ boules rouges et $4$ vertes. On tire simultanément $3$ boules. Quel calcul donne le nombre de tirages avec **exactement $2$ rouges** ?\n\n```choix\n- $\\dbinom{6}{2}\\times\\dbinom{4}{1}$\n- $\\dbinom{6}{2}+\\dbinom{4}{1}$\n- $\\dbinom{10}{3}$\n- $\\dbinom{6}{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Exactement $2$ rouges parmi $3$ boules : $2$ rouges parmi $6$, et $1$ verte parmi $4$.",
+					"Chaque paire de rouges va avec chaque verte : principe multiplicatif, $\\dbinom{6}{2}\\times\\dbinom{4}{1}$."
+				]
+			},
+			"hint": "On choisit séparément dans chaque groupe, et chaque choix d'un groupe va avec chaque choix de l'autre."
+		},
+		{
+			"statement": "Un club compte $8$ filles et $7$ garçons. On forme un bureau de $5$ membres. Quel calcul donne le nombre de bureaux avec **exactement $3$ filles** ?\n\n```choix\n- $\\dbinom{8}{3}\\times\\dbinom{7}{2}$\n- $\\dbinom{8}{3}+\\dbinom{7}{2}$\n- $\\dbinom{15}{5}$\n- $\\dbinom{8}{3}\\times\\dbinom{7}{5}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3$ filles parmi $8$, et donc $5-3=2$ garçons parmi $7$.",
+					"Principe multiplicatif : $\\dbinom{8}{3}\\times\\dbinom{7}{2}$."
+				]
+			},
+			"hint": "On choisit séparément dans chaque groupe, et chaque choix d'un groupe va avec chaque choix de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les tirages",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rouges seules",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les bureaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 5 garçons",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

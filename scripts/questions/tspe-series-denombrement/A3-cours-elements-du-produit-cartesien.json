@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Cardinal et produit cartésien > produit cartésien",
+		"point": "TSPE-540"
+	},
+	"title": "Cours : éléments et cardinal d'un produit cartésien",
+	"description": "Produit cartésien : un élément est un couple dans l'ordre ; cardinal = produit des cardinaux",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A=\\{1\\,;2\\,;3\\}$ et $B=\\{x\\,;y\\}$. Lequel de ces objets est un élément de $A\\times B$ ?\n\n```choix\n- $(2\\,;y)$\n- $(y\\,;2)$\n- $\\{2\\,;y\\}$\n- $(1\\,;2)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\times B$ est l'ensemble des couples $(a\\,;b)$ avec $a\\in A$ et $b\\in B$.",
+					"$(y\\,;2)$ est dans le mauvais ordre, $\\{2\\,;y\\}$ est un ensemble et non un couple, et dans $(1\\,;2)$ le second terme n'est pas dans $B$."
+				]
+			},
+			"hint": "Un élément de $A\\times B$ est un couple : son premier terme vient de $A$, le second de $B$."
+		},
+		{
+			"statement": "$A$ a ${{a}}$ éléments et $B$ en a ${{b}}$. Combien d'éléments a $A\\times B$ ?\n\n```choix\n- ${{eval:a*b}}$\n- ${{eval:a+b}}$\n- ${{a}}^{ {{b}} }$\n- ${{b}}^{ {{a}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour former un couple $(a\\,;b)$, on a ${{a}}$ choix pour $a$, puis ${{b}}$ choix pour $b$.",
+					"$\\mathrm{Card}(A\\times B)=\\mathrm{Card}(A)\\times \\mathrm{Card}(B)={{a}}\\times{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b}} }$."
+				]
+			},
+			"hint": "Un élément de $A\\times B$ est un couple : son premier terme vient de $A$, le second de $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(2 ; y)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordre inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ensemble",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 pas dans B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a puissance b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b puissance a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
