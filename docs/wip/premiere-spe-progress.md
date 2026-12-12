@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3906 et `db:migrate`._
+_Mis à jour le 2026-12-12, chapitre 1 fait (#3915, #3917)._
 
-- **État** : 8 modèles `1_SPE` en prod, dans l'ordre ; 238 points reliés (vérifié en prod : 28 · 55 · 48 · 41 ·
-  11 · 18 · 23 · 14, 0 sans chapitre) · **Prochaine action** : `/series-chapitre 1_SPE` → ch. 1, Second degré
-  (`series-1spe-second-degre`) · **En attente de David** : rien · **Pièges en cours** : aucun outil ne range une
-  série en Préparation (outils manquants n° 121) ; modèles neufs en `draft`, sans chapitre de classe lié ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1, 2, 3, 4, 6 · **Prochaine action** :
+  `/series-chapitre 1_SPE` → ch. 5, Trigonométrie (`series-1spe-trigonometrie`) · **En attente de David** : tag
+  1SPE-244 sur `f8ccc8b6` (vrai ou faux du second degré, sans point) · **Pièges en cours** : modèles de chapitre
+  sans chapitre de classe lié (les séries y arriveront au lien) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -77,7 +76,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 
 | #   | Modèle de chapitre (titre court) | Séries                                                                      | Chantier                        |
 | --- | -------------------------------- | --------------------------------------------------------------------------- | ------------------------------- |
-| 1   | Second degré                     | à faire                                                                     | `series-1spe-second-degre`      |
+| 1   | Second degré                     | ✅ 25 séries (`scripts/series/chapitres/1_SPE-second-degre.json`)           | —                               |
 | 2   | Suites                           | ✅ 36 séries (`scripts/series/chapitres/1_SPE-suites.json`)                 | —                               |
 | 3   | Dérivation                       | ✅ 34 séries (`scripts/series/chapitres/1_SPE-derivation.json`)             | —                               |
 | 4   | Probabilités                     | ✅ 22 séries (`scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`)   | —                               |
@@ -120,5 +119,6 @@ Migration `20261212161212_chapter_template_points_1spe.sql` : simulée contre la
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre | Prérequis mis en Préparation | À revoir quand |
-| -------- | ---------------------------- | -------------- |
+| Chapitre                      | Prérequis mis en Préparation                                                                                                                                                                              | À revoir quand                                                                                    |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1 · Second degré (2026-12-12) | 2de, 4 séries : identités remarquables ; produit nul et x² = a ; signe d'un produit ; fonction carré. Aucun modèle de **Cours** de 2de (définitions, cartes) sur ces notions : seulement des Applications | quand la 2de aura ses Cours (chantier `seconde`) : ajouter un Cours en tête de chaque Préparation |
