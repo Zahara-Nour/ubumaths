@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, brouillons en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-12, après #3884._
 
-- **État** : 30 brouillons créés en prod par David (ids commités) ; migration de rangement `20261212081116_…`
-  commitée, test d'intégration vert ; `security-auditor` lancé (relancer s'il n'a pas rendu) ; PR pas encore ouverte ·
-  **Prochaine action** : rapport d'audit → ouvrir la PR → CI verte → merge, puis `db:migrate` (4 conditions,
-  `migration list --linked` d'abord), relecture dans `/dev/modeles` · **En attente de David** : accord pour supprimer
-  la copie en double, non suivie, `20261212081123_…` (migration et fixture), écrite par erreur · **Pièges en cours** :
-  ne jamais commiter `081123` ; modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
-  `ubumaths-wt-series-1spe-exponentielle`, `feat/series-1spe-exponentielle`. Page à cocher :
-  https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
+- **État** : lot de 30 modèles mergé (#3884) : brouillons en prod, migration de rangement `20261212081116_…` sur
+  `main`, seule en attente (`migration list --linked`, 2026-12-12) · **Prochaine action** : après `db:migrate`, vérifier
+  en prod (30 rangés, 30 tagués, toujours `draft`), puis relecture dans `/dev/modeles` (verdicts lus dans
+  `question_template_reviews`), `publier-lot` en simulation, puis le fichier des séries (skill § 5) · **En attente de
+  David** : `pnpm db:migrate` depuis le dépôt principal ; relecture des 30 brouillons · **Pièges en cours** : modèle de
+  chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (retiré après #3884) ; prochain
+  worktree au fichier des séries. Page à cocher : https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
 
 ---
 
@@ -271,3 +270,7 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
 - `migration-rangement.ts` : 30 « rangé » (nœud + tag, un point de 1re spé chacun),
   `20261212081116_questions_1spe_series_exponentielle_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
   vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- `security-auditor` (2026-12-12) : aucun finding bloquant (additive, 30 ids seulement, gardes tout-ou-rien, rollback
+  écrit, personne ne gagne d'accès). Copie en double non suivie (`…081123…`, second passage du générateur) supprimée
+  avec l'accord de David.
+- PR #3884 mergée (CI verte, `pr:merger`), worktree et branche retirés.
