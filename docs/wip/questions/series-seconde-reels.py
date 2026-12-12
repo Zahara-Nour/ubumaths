@@ -1,7 +1,7 @@
 """Écrit les 19 modèles neufs du chantier series-seconde-reels (Seconde, « Situer et encadrer un
 nombre : les nombres réels ») dans scripts/questions/2-series-reels/.
 
-Phase 0 validée par David le 2026-12-12 : docs/wip/series-seconde-reels-progress.md, section
+Phase 0 validée par David le 2026-12-12 : docs/archive/wip/series-seconde-reels-progress.md, section
 « Lot des modèles : phase 0 », groupes A à I.
 
 Formes (comme le lot series-tspe-denombrement) :
