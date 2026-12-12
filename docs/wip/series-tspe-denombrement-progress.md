@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot des 21 modèles écrit._
+_Mis à jour le 2026-12-12, après #3918._
 
-- **État** : 21 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement écrite, test vert,
-  PR ouverte · **Prochaine action** : merger la PR, puis `db:migrate` par David, relecture dans `/dev/modeles` ·
-  **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre en `draft`,
-  0 chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tspe-denombrement`,
-  `data/series-tspe-denombrement`.
+- **État** : 21 brouillons en prod ; PR #3918 mergée (modèles + migration de rangement, `security-auditor` : aucun
+  finding bloquant) ; fichier des séries écrit et simulé, commité sur la branche sans être poussé ·
+  **Prochaine action** : `db:migrate` par David, vérifier 21 rangés et tagués, puis relecture dans
+  `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de David** : `db:migrate` depuis le dépôt principal ·
+  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; série « Pour aller plus loin »
+  titrée avec sa partie (le titre court existe déjà, chapitre des Suites) · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-denombrement`, `data/series-tspe-denombrement` (gardé : fichier des séries à pousser).
 
 ---
 
@@ -184,3 +186,4 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
 - 2026-12-12 : découpage et composition validés par David en une fois ; phase 0 du lot des 21 modèles proposée.
 - 2026-12-12 : phase 0 validée ; worktree ouvert ; 21 modèles écrits, simulés, essayés en local.
 - 2026-12-12 : 21 brouillons créés en prod par David ; migration de rangement écrite, test vert.
+- 2026-12-12 : PR #3918 mergée (CI verte) ; fichier des séries généré, simulé (seuls refus : brouillons non publiés).
