@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR de rangement._
+_Mis à jour le 2026-12-13, après #3923._
 
-- **État** : 17 brouillons créés en prod par David (ids commités) ; migration de rangement
-  `20261212230810_questions_3_series_fractions_rangement_tags.sql` générée, test vert avec, rouge sans,
-  `security-auditor` passé · **Prochaine action** : PR mergée → `db:migrate` (David), puis relecture des 17
-  brouillons dans `/dev/modeles` (`?point=3-001`, `3-003`, `3-010`) · **En attente de David** : `db:migrate` après le
-  merge, puis la relecture · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ·
-  **Worktree / branche** : `ubumaths-wt-series-3e-fractions`, `data/series-3e-fractions-rangement`.
+- **État** : 17 brouillons en prod, migration de rangement mergée (#3923), seule migration en attente en prod ·
+  **Prochaine action** : après `db:migrate`, vérifier en prod (17 modèles rangés et tagués), puis relecture des 17
+  brouillons dans `/dev/modeles` (`?point=3-001`, `3-003`, `3-010`), corrections, `publier-lot.ts` (David), puis le
+  fichier des séries (§ 5 du skill) · **En attente de David** : `pnpm db:migrate` (depuis le dépôt principal), puis
+  la relecture · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree /
+  branche** : aucun (retiré par `pr:merger`) ; le prochain : `series-3e-fractions` pour le fichier des séries.
 
 ---
 
@@ -155,3 +155,5 @@ C7, M4, M5, M6, A1, M7, M8, M9.
   Migration de rangement générée (3-010 → « décomposition en facteurs premiers », 3-001 → « simplification »,
   3-003 → « Fractions : calculs ») ; `migrations-rangement-tags.test.ts` vert avec (489 passés), rouge sans
   (5 échecs) ; `security-auditor` : rien de bloquant (2 remarques faibles, déjà connues des migrations sœurs).
+- 2026-12-13 : #3923 mergée (migration de rangement, `security-auditor` sans finding bloquant). `migration list
+--linked` : seule `20261212230810` en attente. `db:migrate` demandé à David.
