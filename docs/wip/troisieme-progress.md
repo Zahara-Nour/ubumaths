@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, relevé fait._
+_Mis à jour le 2026-12-12, découpage validé._
 
-- **État** : relevé fait, découpage proposé · **Prochaine action** : création en prod (skill
-  `chapitres-niveau` § 3) une fois le découpage validé · **En attente de David** : validation 1 (ordre, puis
-  titres) · **Pièges en cours** : aucun modèle `3` existant, `created_by` à prendre sur les modèles de Seconde ·
-  **Worktree / branche** : aucun.
+- **État** : découpage validé (ordre et structure) ; script de création prêt (titres recommandés) · **Prochaine
+  action** : David passe le script, puis relecture en lecture seule et ids notés ici · **En attente de David** :
+  confirmer que « je valide » vaut aussi pour les titres recommandés, puis passer le script · **Pièges en cours** :
+  `created_by` pris sur les modèles de Seconde (aucun modèle `3` avant) · **Worktree / branche** : aucun.
 
 ---
 
@@ -41,7 +41,9 @@ Le BO (`src/lib/server/programmes/transcriptions/cycle-4/3-*.md`) ne donne ni du
 fonctions linéaires sous « Proportionnalité » (« Connaitre et utiliser les fonctions linéaires ») et relie la
 proportionnalité au théorème de Thalès.
 
-## Découpage proposé (validation 1, en attente)
+## Découpage validé (2026-12-12)
+
+Ordre et structure validés par David (« je valide »). Titres : les recommandations ci-dessous, à confirmer.
 
 | #   | Chapitre (titre recommandé)                                | Contenu du BO                                           | Sem. |
 | --- | ---------------------------------------------------------- | ------------------------------------------------------- | ---- |
@@ -61,3 +63,19 @@ proportionnalité au théorème de Thalès.
 | 14  | Couper un solide : la sphère et les sections               | Représentation de l'espace                              | 2    |
 
 Total 33 semaines ; juin : révisions et brevet. Tous neufs.
+
+Raisons de l'ordre : fractions d'abord (quotients du calcul littéral, probabilités) ; puissances avant le calcul
+littéral (expressions avec puissances) ; factoriser (ch. 4) avant le produit nul (ch. 8) ; notion de fonction tôt
+(ch. 5) avant linéaires puis affines ; Thalès (ch. 3) avant le lien proportionnalité ↔ Thalès (ch. 7) ;
+linéaires (ch. 7) avant la résolution graphique de ax ⩾ b (ch. 8) ; statistiques avant probabilités (fréquence ↔
+probabilité) ; x² = a (ch. 12) après le produit nul et les fonctions ; géométrie et données intercalées.
+
+## Choix de structure (validés)
+
+- Triangles coupé en deux : Thalès (ch. 3), trigonométrie (ch. 11), notions distinctes, espacées.
+- Calcul littéral coupé en deux : calculer (ch. 4), résoudre (ch. 8), comme en Seconde.
+- Fonctions coupé en quatre : notion (ch. 5), linéaires (ch. 7), affines (ch. 10), fonction carré (ch. 12).
+- Réunions : Proportionnalité + fonctions linéaires (ch. 7 ; le BO range les linéaires sous Proportionnalité) ;
+  Racine carrée + fonction carré (ch. 12 ; résolution graphique de x² = a).
+- La pensée informatique : pas de chapitre, points répartis (§ 4). Automatismes isolés : 3-010 → ch. 1,
+  3-011 → ch. 4.
