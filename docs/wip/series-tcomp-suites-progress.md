@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3925._
+_Mis à jour le 2026-12-13, après `db:migrate`._
 
-- **État** : 18 brouillons en prod ; migration de rangement mergée (#3925), seule migration en attente en prod ·
-  **Prochaine action** : après `db:migrate` de David, vérifier en lecture seule (18 rangés et tagués), puis
-  relecture dans `/dev/modeles` (`?point=TCOMP-…`) · **En attente de David** : `pnpm db:migrate` depuis le dépôt
-  principal · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; écart V282 (barre
-  oblique dans 32 modèles publiés, 3 de nos séries) · **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : 18 brouillons en prod, rangés et tagués (`db:migrate` par David, vérifié en lecture seule) ·
+  **Prochaine action** : lire les verdicts de David (`question_template_reviews`, après le 2026-12-13), corriger
+  les « À revoir », puis `publier-lot.ts` en simulation et `--publier` par David, puis le fichier des séries ·
+  **En attente de David** : relecture dans `https://chiph.re/dev/modeles?noeud=T_COMP&statut=draft` (les 18 seuls
+  brouillons T_COMP) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; écart V282 ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -206,3 +207,4 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
 - 2026-12-13 : phase 0 validée ; 18 modèles écrits, vérifiés, essayés en local ; PR du lot.
 - 2026-12-13 : #3921 mergée ; 18 brouillons créés en prod par David ; migration de rangement écrite.
 - 2026-12-13 : `security-auditor` sans finding bloquant ; #3925 mergée ; `db:migrate` demandé à David.
+- 2026-12-13 : `db:migrate` par David ; 18/18 rangés et tagués (relu en prod) ; relecture demandée.
