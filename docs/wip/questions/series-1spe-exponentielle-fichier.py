@@ -1,5 +1,5 @@
 """Fichier des séries de « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé), tiré de la
-composition validée (journal `docs/wip/series-1spe-exponentielle-progress.md`, validation 2).
+composition validée (journal `docs/archive/wip/series-1spe-exponentielle-progress.md`, validation 2).
 
 Usage : python3 series-1spe-exponentielle-fichier.py <worktree> <sortie.json>
 Modèles publiés : id et titre relevés en prod (MCP, lecture seule, 2026-12-12) ; modèles neufs : leurs fichiers

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3900 et `db:migrate`._
+_Mis à jour le 2026-12-12, après #3900 et `db:migrate` : chantier clos, journal versé aux archives._
 
-- **État** : 23 séries en prod (rattachées au modèle `e1405a47`, 0 chapitre lié) ; 10 modèles déplacés en prod
-  (8 sous dérivée / 1SPE-295, 2 sous courbe / 1SPE-406, publiés) · **En attente de David** : rien ·
-  **Prochaine action** : clore le chantier (versement, skill `series-chapitre` § 6 : piège « modèles d'un
-  chapitre rangés dans un chapitre antérieur → les déplacer ») · **Pièges** : modèle de chapitre en `draft` ·
-  **Worktree / branche** : aucun.
+- **État** : clos. 23 séries en prod, rattachées au modèle « Modéliser un phénomène explosif : la fonction
+  exponentielle » (`e1405a47`, `draft`) ; 10 modèles déplacés de la Dérivation sous la Fonction exponentielle
+  (migration `20261212144314`, jouée). Rien de neuf pour `docs/systeme/` ; règle « notion = rangement du groupe »
+  et piège « modèles rangés sous un chapitre antérieur » ajoutés au skill `series-chapitre`.
+- **En attente de David** : lier un chapitre de classe au modèle (aucun aujourd'hui) pour que les séries s'y diffusent.
 
 ---
 

@@ -47,6 +47,9 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   couvre la série (une sous-notion → elle ; plusieurs sous-notions d'une notion → la notion ; rien de
   commun → aucune) ; **nom de groupe** (facultatif, quand le groupe n'est pas une notion de l'arbre) ;
   **partie** (facultative, vide → la notion de niveau notion).
+  Depuis l'Exponentielle (David, 2026-12-12) : la notion d'une série = **le rangement de son groupe** dans le
+  découpage validé (bilan : le nœud commun aux groupes de sa partie), même si un modèle emprunté est rangé
+  ailleurs ; plus de série sans notion.
 - **Titre** : `<nom court du niveau> · <groupe> · <type>` ; bilan : `<nom court> · <partie> · Bilan`. Le nom
   court vient de `shortName` dans `src/lib/types/grades.ts` (« 1ère Spé », pas « 1re spé »).
   Un même groupe dans deux parties (« Terme général » des arithmétiques et des géométriques) donnerait deux
@@ -110,6 +113,13 @@ série en Préparation demande un outil (au premier chapitre qui en a besoin : `
 - Un tableau dans le journal : série → modèles existants (titre + 8 premiers caractères de l'id) → ce
   qui manque. Gabarit : « Inventaire des modèles existants » du journal modèle.
 - Il manque en général les **Cours** et **toutes les Méthodes**. Les Applications sont souvent couvertes.
+- **Modèles du chapitre rangés sous un chapitre antérieur** (Exponentielle, 2026-12-12 : 10 modèles
+  d'exponentielle laissés sous la Dérivation, absents de ses séries) : les relever dans l'inventaire et proposer
+  à David de les **déplacer** sous le point du chapitre (l'élève les voit là où il les apprend). Le déplacement
+  se fait par une migration **écrite à la main** (`migration-rangement.ts` refuse un modèle déjà rangé), sur le
+  modèle de `questions_tcomp_0b` : ordre imposé par les triggers (tag retiré → nœud → tag posé), pas de « tout
+  ou rien » (la base locale n'a pas tous les modèles de la prod), chaque point retiré garde ≥ 2 modèles. Question
+  d'accès, test rouge sans la migration, `security-auditor`, `db:migrate` par David.
 
 ## 3. Composition (validation 2)
 
