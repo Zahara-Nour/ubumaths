@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "TCOMP-377"
+	},
+	"title": "Remboursement d'un emprunt : relation, solution constante, dette qui grandit",
+	"description": "Emprunt à intérêts mensuels : relation Dₙ₊₁ = a·Dₙ − m, solution constante, dette qui grandit si la mensualité est trop petite",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Léo emprunte ${{d0}}~\\unit{€}$. Chaque mois, la somme due augmente de ${{t}}~\\%$ (intérêts), puis Léo rembourse ${{m}}~\\unit{€}$. On note $D_n$ la somme due, en euros, au bout de $n$ mois : $D_0={{d0}}$.\n\nComplète la relation de récurrence.\n\n$D_{n+1}=?\\times D_n-{{m}}$",
+			"variables": [
+				{
+					"name": "d0",
+					"expression": "5000|8000|10000"
+				},
+				{
+					"name": "t",
+					"expression": "1|2"
+				},
+				{
+					"name": "m",
+					"expression": "100|150|200"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100}}",
+							"message": "Avec ce coefficient, on ne garde que les intérêts : la dette elle-même disparaît.",
+							"label": "Coefficient t/100"
+						},
+						{
+							"answer": "{{eval:1+t/10}}",
+							"message": "Un pourcentage se divise par $100$, pas par $10$.",
+							"label": "Division par 10"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{t}}~\\%$, c'est multiplier par $1+\\dfrac{ {{t}} }{100}={{eval:1+t/100;d}}$ ; puis on retranche ${{m}}$ : $D_{n+1}=\\textcolor{{{color:primary.0}}}{{{eval:1+t/100;d}}}\\,D_n-{{m}}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on une somme qui augmente de quelques pour cent ?"
+		},
+		{
+			"statement": "Léo emprunte ${{d0}}~\\unit{€}$. Chaque mois, la somme due augmente de ${{t}}~\\%$ (intérêts), puis Léo rembourse ${{m}}~\\unit{€}$. On note $D_n$ la somme due, en euros, au bout de $n$ mois : $D_0={{d0}}$. On a $D_{n+1}={{eval:1+t/100;d}}\\,D_n-{{m}}$.\n\nQuelle est la solution constante $\\ell$, telle que $\\ell={{eval:1+t/100;d}}\\,\\ell-{{m}}$ ?\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "d0",
+					"expression": "5000|8000|10000"
+				},
+				{
+					"name": "t",
+					"expression": "1|2"
+				},
+				{
+					"name": "m",
+					"expression": "100|150|200"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/(t/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:m/(t/100)}}",
+							"message": "Vérifie le signe : regroupe les termes en $\\ell$ d'un même côté.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:m/t}}",
+							"message": "Un pourcentage se divise par $100$, pas seulement par le nombre de pour cent.",
+							"label": "Division par t"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{eval:1+t/100;d}}\\,\\ell-{{m}}$ donne ${{eval:t/100;d}}\\,\\ell={{m}}$, soit $\\ell=\\textcolor{{{color:primary.0}}}{ {{eval:m/(t/100)}} }$.",
+					"Si la dette valait ${{eval:m/(t/100)}}~\\unit{€}$, les intérêts du mois seraient exactement égaux à la mensualité : elle ne bougerait plus."
+				]
+			},
+			"hint": "Regroupe les termes en $\\ell$ d'un même côté."
+		},
+		{
+			"statement": "Léo emprunte $20\\,000~\\unit{€}$. Chaque mois, la somme due augmente de $1~\\%$, puis Léo rembourse ${{m}}~\\unit{€}$ : $D_{n+1}=1{,}01\\,D_n-{{m}}$, $D_0=20\\,000$. La solution constante vaut $\\ell={{eval:100*m}}$, et $D_n=(20\\,000-{{eval:100*m}})\\times1{,}01^n+{{eval:100*m}}$. Que devient la dette ?\n\n```choix\n- elle augmente sans limite : la mensualité ne couvre même pas les intérêts\n- elle diminue et finit par être remboursée\n- elle se stabilise autour de ${{eval:100*m}}~\\unit{€}$\n- elle tend vers $0$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "120|150|180"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$20\\,000-{{eval:100*m}}>0$ et $1{,}01>1$ : $1{,}01^n$ tend vers $+\\infty$, et $D_n$ aussi.",
+					"Les intérêts du premier mois ($200~\\unit{€}$) dépassent la mensualité (${{m}}~\\unit{€}$) : la dette grandit chaque mois."
+				]
+			},
+			"hint": "Regarde le signe de $D_0-\\ell$, puis la limite de $1{,}01^n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : t = 1 → 1,01",
+			"variationIndex": 0,
+			"variables": {
+				"d0": "10000",
+				"t": "1",
+				"m": "150"
+			},
+			"answers": ["1{,}01"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : 1.01",
+			"variationIndex": 0,
+			"variables": {
+				"d0": "10000",
+				"t": "1",
+				"m": "150"
+			},
+			"answers": ["1.01"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0,01",
+			"variationIndex": 0,
+			"variables": {
+				"d0": "10000",
+				"t": "1",
+				"m": "150"
+			},
+			"answers": ["0{,}01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce coefficient, on ne garde que les intérêts : la dette elle-même disparaît."
+			}
+		},
+		{
+			"description": "Erreur : 1,1",
+			"variationIndex": 0,
+			"variables": {
+				"d0": "10000",
+				"t": "1",
+				"m": "150"
+			},
+			"answers": ["1{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage se divise par $100$, pas par $10$."
+			}
+		},
+		{
+			"description": "v1 : t = 2, m = 150 → 7500",
+			"variationIndex": 1,
+			"variables": {
+				"d0": "10000",
+				"t": "2",
+				"m": "150"
+			},
+			"answers": ["7500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 1,
+			"variables": {
+				"d0": "10000",
+				"t": "2",
+				"m": "150"
+			},
+			"answers": ["-7500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regroupe les termes en $\\ell$ d'un même côté."
+			}
+		},
+		{
+			"description": "Erreur : division par t",
+			"variationIndex": 1,
+			"variables": {
+				"d0": "10000",
+				"t": "2",
+				"m": "150"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage se divise par $100$, pas seulement par le nombre de pour cent."
+			}
+		},
+		{
+			"description": "augmente",
+			"variationIndex": 2,
+			"variables": {
+				"m": "150"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : remboursée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "150"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : stable",
+			"variationIndex": 2,
+			"variables": {
+				"m": "150"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tend vers 0",
+			"variationIndex": 2,
+			"variables": {
+				"m": "150"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,42 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TCOMP-205"
+	},
+	"title": "Cours : énoncer le passage à la limite et les gendarmes (complémentaires)",
+	"description": "Carte de cours : passage à la limite dans une inégalité, théorème des gendarmes",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce le passage à la limite dans une inégalité, puis le théorème des gendarmes.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Passage à la limite dans une inégalité.** Si $(u_n)$ converge vers $\\ell$ et si $u_n\\leqslant M$ pour tout $n$, alors $\\ell\\leqslant M$. Une inégalité stricte devient large : $u_n<M$ donne seulement $\\ell\\leqslant M$.",
+					"**Théorème des gendarmes.** Si $v_n\\leqslant u_n\\leqslant w_n$ à partir d'un certain rang, et si $(v_n)$ et $(w_n)$ tendent toutes les deux vers le même réel $\\ell$, alors $(u_n)$ tend vers $\\ell$."
+				]
+			},
+			"hint": "Une inégalité vraie pour tous les termes passe à la limite, avec une précaution ; une suite coincée suit ce qui la coince."
+		},
+		{
+			"statement": "Une suite convergente vérifie $u_n<5$ pour tout $n$ : que dire de sa limite ? Et une suite coincée entre deux suites qui ont la même limite ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Passage à la limite dans une inégalité.** Si $(u_n)$ converge vers $\\ell$ et si $u_n\\leqslant M$ pour tout $n$, alors $\\ell\\leqslant M$. Une inégalité stricte devient large : $u_n<M$ donne seulement $\\ell\\leqslant M$.",
+					"**Théorème des gendarmes.** Si $v_n\\leqslant u_n\\leqslant w_n$ à partir d'un certain rang, et si $(v_n)$ et $(w_n)$ tendent toutes les deux vers le même réel $\\ell$, alors $(u_n)$ tend vers $\\ell$."
+				]
+			},
+			"hint": "Attention à l'inégalité stricte."
+		}
+	],
+	"testSpecs": []
+}
