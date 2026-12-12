@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V280 · L186 · M80 · C68 · D52 · T40 · E103
+Derniers numéros : V280 · L186 · M80 · C68 · D52 · T40 · E104
 
 ## Écarts
 
@@ -616,3 +616,4 @@ Derniers numéros : V280 · L186 · M80 · C68 · D52 · T40 · E103
 - L184 · bug latent · constructions · aucun effet visible dans la bibliothèque (contourné), mais perpendiculaire(P, d) @euclide avec P sur d trace sans erreur une droite sans direction : la voie part du symétrique de P, confondu avec P (Q′ = P). Attendu : la perpendiculaire en P, ou un refus clair. Relevé au lot 3 de constructions-bibliotheque (#3843), 2026-12-10 · preuve : à la main · à faire
 - L185 · bug latent · constructions · perpendiculaire(A, t) @equerre, quand t est une demi-droite d'origine A, échoue (« createTranslatedPoint: sourceId, vectorStartId, and vectorEndId must all be distinct »). Attendu : la perpendiculaire en A. Contourné au lot 4 de constructions-bibliotheque par deux points cachés de t, 2026-12-10 · preuve : à la main · à faire
 - L186 · bug latent · constructions · @vitesse(f) raccourcit à peine un arc tracé sans chorégraphie (≈ 3 s à vitesse 1 comme à 5) ni un report G3 (≈ 5 s) : durée minimale de computeSubStepTiming. Une figure de dizaines d'arcs dépasse 3 min (entrelacs du lot 4 de constructions-bibliotheque réduit à 4 rosaces), 2026-12-10 · preuve : à la main · à faire
+- E104 · vérification à l'écran · notifications · Compteur des notifications non lues remis à 0 à tort : activityStore.fetchUnreadCounts (src/lib/stores/activity.svelte.ts) lit notificationsData.unreadCount, alors que /api/notifications/unread-count répond { count } ; appelé au montage du layout du tableau de bord en même temps que notificationStore.fetchUnread, il écrase le bon total quand sa réponse arrive en second (page Notifications : « Toutes les notifications chargées (0 au total) » avec une notification non lue affichée, « 1 / 1 affichées » absent) ; trouvé par la nuit du 2026-12-12 (base-locale-paquet9 › #3011 Notifications, Safari rouge, Firefox instable ; déjà rouge ou instable sous WebKit les 7, 8 et 10), cause lue dans le code · preuve : à la main · à faire

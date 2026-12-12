@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et titres validés._
+_Mis à jour le 2026-12-12, modèles créés en prod._
 
-- **État** : découpage de l'année en 14 chapitres et titres validés par David · **Prochaine action** : créer les
-  modèles de chapitre (brouillons, `T_SPE`) et renommer « Continuité » · **En attente de David** : création des
-  modèles en prod (écriture en prod = David) · **Pièges en cours** : aucun · **Worktree / branche** : aucun
+- **État** : 14 modèles de chapitre `T_SPE` en prod (13 brouillons neufs + « Continuité » renommée, publiée), plan
+  Préparation · Le cours · Les exercices · Méthodes · Résumé · Bilan, contenu vide · **Prochaine action** : remplir
+  les chapitres un par un (skill `series-chapitre` pour le bloc « Je vérifie que j'ai compris ») · **En attente de
+  David** : choix du premier chapitre à remplir · **Pièges en cours** : aucun · **Worktree / branche** : aucun
   (journal sur `main`).
 
 ---
@@ -54,3 +55,10 @@ ch. 9 « nombre de succès », pas « répéter » (la répétition mène aussi 
 variation », pas « variations » (confusion avec le sens de variation) ; ch. 13 deux idées : aire algébrique
 (mesure de la fonction) et variation totale (théorème fondamental) ; ch. 14 l'imprévisible devient régulier
 à grande échelle.
+
+## Création en prod (2026-12-12)
+
+Script SQL passé par David dans l'éditeur de Supabase (une transaction) : renommage de « Continuité »
+(`361aad6a`, publié, 0 chapitre lié) et 13 modèles `draft`, `grades = {T_SPE}`, auteur = celui des modèles de
+1re spé, `created_at` décalé d'une seconde par chapitre pour l'ordre de l'année, 6 sections chacun. Relu en
+lecture seule : 14 modèles, 6 sections chacun.
