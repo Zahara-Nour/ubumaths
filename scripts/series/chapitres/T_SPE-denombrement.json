@@ -1,0 +1,880 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Compter sans tout énumérer : le dénombrement",
+		"id": "7fdfdb25-592f-4fc5-98c9-8ebc574e9f97"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": ["T_COMP"],
+	"niveauxPreparation": ["2"],
+	"series": [
+		{
+			"title": "Term Spé · Principes additif et multiplicatif · Cours",
+			"series_type": "course",
+			"notion": "principes additif et multiplicatif",
+			"notion_node_id": "6674a0eb-a289-46fb-abbf-15b0b27ab724",
+			"group_name": "Principes additif et multiplicatif",
+			"part_name": "Principes de dénombrement",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Couples, triplets, n-uplets",
+					"templateId": "71a12f45-f20a-483d-ae57-539128f5e4d9",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : principe additif et principe multiplicatif",
+					"templateId": "469b3b9b-039b-4b0f-855d-61292672e26c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quand ajouter les cardinaux de deux ensembles",
+					"templateId": "e2467b24-30bc-4a7c-88cb-bed6bd879492",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : éléments et cardinal d'un produit cartésien",
+					"templateId": "21822e75-6946-4fd5-a2df-4b2227f511d6",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Principes additif et multiplicatif · Applications",
+			"series_type": "applications",
+			"notion": "principes additif et multiplicatif",
+			"notion_node_id": "6674a0eb-a289-46fb-abbf-15b0b27ab724",
+			"group_name": "Principes additif et multiplicatif",
+			"part_name": "Principes de dénombrement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Principe additif : « ou », sans compter deux fois",
+					"templateId": "89d49fae-5f08-439d-a531-a0b1966dab99",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Principe multiplicatif : produit cartésien, menus, identifiants",
+					"templateId": "ed01a843-e3ff-4383-8933-fe7593000693",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cardinal d'un produit cartésien",
+					"templateId": "a26e6e50-aa5b-42d0-ac68-1e24a646345c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · k-uplets et parties d'un ensemble · Cours",
+			"series_type": "course",
+			"notion": "Principes de dénombrement",
+			"notion_node_id": "e31afec7-a8fe-4363-8046-974bc89f6c54",
+			"group_name": "k-uplets et parties d'un ensemble",
+			"part_name": "Principes de dénombrement",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Nombre de parties d'un ensemble",
+					"templateId": "3ebbca97-653d-40d9-bec6-77ac67b3f93e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombre de k-uplets et de parties d'un ensemble",
+					"templateId": "bf7c214c-5096-4fe3-9cc7-1b4edac9fd33",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : associer les parties d'un ensemble à des mots binaires",
+					"templateId": "8ea76767-ec2e-466c-8426-7d45dc0e7386",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · k-uplets et parties d'un ensemble · Applications",
+			"series_type": "applications",
+			"notion": "Principes de dénombrement",
+			"notion_node_id": "e31afec7-a8fe-4363-8046-974bc89f6c54",
+			"group_name": "k-uplets et parties d'un ensemble",
+			"part_name": "Principes de dénombrement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "k-uplets (avec répétition) : n puissance k",
+					"templateId": "67b349ab-02c1-4e06-9026-b31d918acd46",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de parties d'un ensemble : 2 puissance n",
+					"templateId": "dfb727cd-c55b-439c-8738-0e20484369c5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de mots binaires de longueur n",
+					"templateId": "c0b45c61-a141-4ef5-8ec6-4a319f7bd75c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de chemins d'un arbre à n niveaux",
+					"templateId": "6a9a3d5b-cc46-4be3-83dd-f3e5490d2794",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Principes de dénombrement · Bilan",
+			"series_type": "review",
+			"notion": "Principes de dénombrement",
+			"notion_node_id": "e31afec7-a8fe-4363-8046-974bc89f6c54",
+			"group_name": null,
+			"part_name": "Principes de dénombrement",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Couples, triplets, n-uplets",
+					"templateId": "71a12f45-f20a-483d-ae57-539128f5e4d9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Principe additif : « ou », sans compter deux fois",
+					"templateId": "89d49fae-5f08-439d-a531-a0b1966dab99",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Principe multiplicatif : produit cartésien, menus, identifiants",
+					"templateId": "ed01a843-e3ff-4383-8933-fe7593000693",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cardinal d'un produit cartésien",
+					"templateId": "a26e6e50-aa5b-42d0-ac68-1e24a646345c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de parties d'un ensemble",
+					"templateId": "3ebbca97-653d-40d9-bec6-77ac67b3f93e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "k-uplets (avec répétition) : n puissance k",
+					"templateId": "67b349ab-02c1-4e06-9026-b31d918acd46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de parties d'un ensemble : 2 puissance n",
+					"templateId": "dfb727cd-c55b-439c-8738-0e20484369c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de mots binaires de longueur n",
+					"templateId": "c0b45c61-a141-4ef5-8ec6-4a319f7bd75c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de chemins d'un arbre à n niveaux",
+					"templateId": "6a9a3d5b-cc46-4be3-83dd-f3e5490d2794",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quand ajouter les cardinaux de deux ensembles",
+					"templateId": "e2467b24-30bc-4a7c-88cb-bed6bd879492",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : éléments et cardinal d'un produit cartésien",
+					"templateId": "21822e75-6946-4fd5-a2df-4b2227f511d6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : associer les parties d'un ensemble à des mots binaires",
+					"templateId": "8ea76767-ec2e-466c-8426-7d45dc0e7386",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Arrangements et permutations · Cours",
+			"series_type": "course",
+			"notion": "Arrangements et permutations",
+			"notion_node_id": "165f30d8-7132-46e5-a194-5fa009b579ae",
+			"group_name": "Arrangements et permutations",
+			"part_name": "Arrangements et combinaisons",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : k-uplets d'éléments distincts et permutations",
+					"templateId": "55847c37-ee59-4744-8584-07daf70c90ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la formule des k-uplets d'éléments distincts",
+					"templateId": "290ace67-1df4-490d-9e21-ee2b81e7a7c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : permutations d'un ensemble et 0!",
+					"templateId": "ec108a57-d8bd-41e9-9c2f-6460063efb05",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Arrangements et permutations · Applications",
+			"series_type": "applications",
+			"notion": "Arrangements et permutations",
+			"notion_node_id": "165f30d8-7132-46e5-a194-5fa009b579ae",
+			"group_name": "Arrangements et permutations",
+			"part_name": "Arrangements et combinaisons",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Factorielle : calculer, simplifier",
+					"templateId": "ecc7bf70-34d1-4ca6-8c14-bdb74b1c39e5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Arrangements : nombre de podiums",
+					"templateId": "e76a43eb-2a92-4480-a596-0fe9a22fa6a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "k-uplets d'éléments distincts : codes, bureaux, places, anagrammes",
+					"templateId": "0965c56c-7808-4698-8c1f-8124d3a6505d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Permutations : ranger n objets",
+					"templateId": "dd23bf2d-2c62-4441-9b3d-fa73c1130107",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Combinaisons · Cours",
+			"series_type": "course",
+			"notion": "combinaisons",
+			"notion_node_id": "45184632-f878-4a46-94a4-cbbf3906a930",
+			"group_name": "Combinaisons",
+			"part_name": "Arrangements et combinaisons",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : combinaisons et formule du coefficient binomial",
+					"templateId": "7d645e1a-2899-44ce-b701-1741a4b8e4cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : combinaison ou liste ordonnée (vrai ou faux)",
+					"templateId": "ff26099d-e693-46bf-a24e-966ee05d0a64",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : représenter une combinaison par un mot ou un chemin",
+					"templateId": "a764137a-2de4-4ff1-b297-084399ee19ad",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Combinaisons · Applications",
+			"series_type": "applications",
+			"notion": "combinaisons",
+			"notion_node_id": "45184632-f878-4a46-94a4-cbbf3906a930",
+			"group_name": "Combinaisons",
+			"part_name": "Arrangements et combinaisons",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Combinaisons en situation : délégués, mains de cartes, loto, poignées de main",
+					"templateId": "3aca54e9-28c7-4ea4-930b-30be6979549b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Mots à deux lettres : combinaisons",
+					"templateId": "74604a26-fd67-45ae-bff7-1d095bea3e0c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Chemins sur un quadrillage : combinaisons",
+					"templateId": "0bde6091-c122-46c0-94d5-a97cdde28d9d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficients binomiaux : chemins à k succès",
+					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Coefficients binomiaux et triangle de Pascal · Cours",
+			"series_type": "course",
+			"notion": "Combinaisons",
+			"notion_node_id": "b0d50484-f7a8-4afd-83e0-c4349028cf7a",
+			"group_name": "Coefficients binomiaux et triangle de Pascal",
+			"part_name": "Arrangements et combinaisons",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Coefficients binomiaux particuliers",
+					"templateId": "4dcbae71-f935-4792-93fe-0357b18e3511",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : valeurs, symétrie et relation de Pascal des coefficients binomiaux",
+					"templateId": "c65d8590-caea-4a3d-b3b2-49c4769d32b9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître la relation de Pascal",
+					"templateId": "9b11c40f-2f6f-4247-afc9-313d489d720a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : symétrie des coefficients binomiaux",
+					"templateId": "cbe5b289-b2f9-495c-9439-fbd5f5642bef",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Coefficients binomiaux et triangle de Pascal · Applications",
+			"series_type": "applications",
+			"notion": "Combinaisons",
+			"notion_node_id": "b0d50484-f7a8-4afd-83e0-c4349028cf7a",
+			"group_name": "Coefficients binomiaux et triangle de Pascal",
+			"part_name": "Arrangements et combinaisons",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Formule des coefficients binomiaux",
+					"templateId": "7d9d9b81-e11f-4572-8221-21e95107112d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Symétrie des coefficients binomiaux",
+					"templateId": "970dab52-4ded-45f7-988f-0ddf6e68c554",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Relation et triangle de Pascal",
+					"templateId": "ef3c495c-632b-40ec-840d-fbbf7bfc879a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des coefficients binomiaux : 2 puissance n",
+					"templateId": "2bae040c-347b-401f-a646-6cd2914b3399",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Démonstrations du cours · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Dénombrement",
+			"notion_node_id": "069f81b0-ec73-461e-85e4-9759baa37bb2",
+			"group_name": "Démonstrations du cours",
+			"part_name": "Arrangements et combinaisons",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la relation de Pascal par le calcul",
+					"templateId": "185496e9-4ba8-4104-a08f-30b59145796c",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la relation de Pascal par dénombrement",
+					"templateId": "3ca56be0-3e9c-48c8-9700-9549832e3697",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer que la somme des coefficients binomiaux vaut 2 puissance n",
+					"templateId": "e3ec30cc-58ee-430e-bb8a-2d2e1dae87dc",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Générer et compter avec Python · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Dénombrement",
+			"notion_node_id": "069f81b0-ec73-461e-85e4-9759baa37bb2",
+			"group_name": "Générer et compter avec Python",
+			"part_name": "Arrangements et combinaisons",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Python : ligne du triangle de Pascal",
+					"templateId": "96be181c-6cd4-43e9-9291-1cd526955408",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire le triangle de Pascal en Python",
+					"templateId": "42ff780b-5f9d-449f-883e-0a61a1f5e658",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Python : générer les paires et les triplets",
+					"templateId": "a69dfde7-44b7-489e-a248-be0a1e5c5117",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire les parties à 2 ou 3 éléments d'une liste en Python",
+					"templateId": "176ccc33-4f64-40fc-ae8c-4c41e967f2be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Permutations en Python : générer, tirer au hasard",
+					"templateId": "0671ee48-8a7a-4da3-8dd4-55c2861c8134",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer des permutations en Python",
+					"templateId": "dd401ba7-6837-4cf0-9e22-445b0f186a1a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Arrangements et combinaisons · Bilan",
+			"series_type": "review",
+			"notion": "Dénombrement",
+			"notion_node_id": "069f81b0-ec73-461e-85e4-9759baa37bb2",
+			"group_name": null,
+			"part_name": "Arrangements et combinaisons",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Factorielle : calculer, simplifier",
+					"templateId": "ecc7bf70-34d1-4ca6-8c14-bdb74b1c39e5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arrangements : nombre de podiums",
+					"templateId": "e76a43eb-2a92-4480-a596-0fe9a22fa6a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "k-uplets d'éléments distincts : codes, bureaux, places, anagrammes",
+					"templateId": "0965c56c-7808-4698-8c1f-8124d3a6505d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Permutations : ranger n objets",
+					"templateId": "dd23bf2d-2c62-4441-9b3d-fa73c1130107",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Combinaisons en situation : délégués, mains de cartes, loto, poignées de main",
+					"templateId": "3aca54e9-28c7-4ea4-930b-30be6979549b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Mots à deux lettres : combinaisons",
+					"templateId": "74604a26-fd67-45ae-bff7-1d095bea3e0c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Chemins sur un quadrillage : combinaisons",
+					"templateId": "0bde6091-c122-46c0-94d5-a97cdde28d9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficients binomiaux : chemins à k succès",
+					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficients binomiaux particuliers",
+					"templateId": "4dcbae71-f935-4792-93fe-0357b18e3511",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formule des coefficients binomiaux",
+					"templateId": "7d9d9b81-e11f-4572-8221-21e95107112d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Symétrie des coefficients binomiaux",
+					"templateId": "970dab52-4ded-45f7-988f-0ddf6e68c554",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Relation et triangle de Pascal",
+					"templateId": "ef3c495c-632b-40ec-840d-fbbf7bfc879a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des coefficients binomiaux : 2 puissance n",
+					"templateId": "2bae040c-347b-401f-a646-6cd2914b3399",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la formule des k-uplets d'éléments distincts",
+					"templateId": "290ace67-1df4-490d-9e21-ee2b81e7a7c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : permutations d'un ensemble et 0!",
+					"templateId": "ec108a57-d8bd-41e9-9c2f-6460063efb05",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : combinaison ou liste ordonnée (vrai ou faux)",
+					"templateId": "ff26099d-e693-46bf-a24e-966ee05d0a64",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : représenter une combinaison par un mot ou un chemin",
+					"templateId": "a764137a-2de4-4ff1-b297-084399ee19ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître la relation de Pascal",
+					"templateId": "9b11c40f-2f6f-4247-afc9-313d489d720a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : symétrie des coefficients binomiaux",
+					"templateId": "cbe5b289-b2f9-495c-9439-fbd5f5642bef",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Arrangements et combinaisons · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "combinaisons",
+			"notion_node_id": "45184632-f878-4a46-94a4-cbbf3906a930",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Arrangements et combinaisons",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Combinaisons avec répétitions : glaces, bonbons, solutions entières",
+					"templateId": "8a6e41cc-264c-40df-b0b7-8a47e779d40d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Reconnaître les objets à dénombrer · Méthodes",
+			"series_type": "methods",
+			"notion": "Problèmes de dénombrement",
+			"notion_node_id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
+			"group_name": "Reconnaître les objets à dénombrer",
+			"part_name": "Problèmes de dénombrement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quel modèle ? k-uplet, k-uplet d'éléments distincts ou combinaison",
+					"templateId": "f796ffc0-d9cc-496b-97a8-9e10f07e6fc8",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dénombrer avec « au moins un »",
+					"templateId": "e2ccbd07-a7b9-4d80-83f5-04eb9f1bf482",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dénombrer avec « exactement » dans deux groupes",
+					"templateId": "c923756d-838e-4614-ba1f-450018e81209",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir un arbre, un tableau ou un diagramme",
+					"templateId": "ded7cf3a-0385-4858-818d-8a32a0bca68b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Tirages et dénombrements · Applications",
+			"series_type": "applications",
+			"notion": "Problèmes de dénombrement",
+			"notion_node_id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
+			"group_name": "Tirages et dénombrements",
+			"part_name": "Problèmes de dénombrement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tirages dans une urne : avec remise, sans remise, simultanés",
+					"templateId": "b500b44e-af29-4a2e-a2bd-67a57ed5ab20",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "« Exactement » : produit de combinaisons",
+					"templateId": "0feeabaf-e90d-45a1-b5f1-997b3da067a7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "« Au moins un » : compter par le complémentaire",
+					"templateId": "4a1deda8-d1a1-4222-8763-453750dc8412",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Dénombrer en situation · Problèmes",
+			"series_type": "problems",
+			"notion": "Problèmes de dénombrement",
+			"notion_node_id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
+			"group_name": "Dénombrer en situation",
+			"part_name": "Problèmes de dénombrement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilité par dénombrement",
+					"templateId": "c3f70ab6-930a-4641-98e6-5eadb0a7d209",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Dénombrer en informatique : mots binaires et mots de passe",
+					"templateId": "6af4b7a4-0e98-4d3b-9b10-cf8976379eaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dénombrer en génétique : séquences de bases",
+					"templateId": "be10397e-5cd9-44b2-bebd-0cefd53a2d76",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dénombrer dans les jeux : tournois et mains de cartes",
+					"templateId": "d3d0a901-15fc-4fea-ac7f-ffdd47d8e13f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Problèmes de dénombrement · Bilan",
+			"series_type": "review",
+			"notion": "Problèmes de dénombrement",
+			"notion_node_id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
+			"group_name": null,
+			"part_name": "Problèmes de dénombrement",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Quel modèle ? k-uplet, k-uplet d'éléments distincts ou combinaison",
+					"templateId": "f796ffc0-d9cc-496b-97a8-9e10f07e6fc8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tirages dans une urne : avec remise, sans remise, simultanés",
+					"templateId": "b500b44e-af29-4a2e-a2bd-67a57ed5ab20",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "« Exactement » : produit de combinaisons",
+					"templateId": "0feeabaf-e90d-45a1-b5f1-997b3da067a7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "« Au moins un » : compter par le complémentaire",
+					"templateId": "4a1deda8-d1a1-4222-8763-453750dc8412",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité par dénombrement",
+					"templateId": "c3f70ab6-930a-4641-98e6-5eadb0a7d209",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dénombrer avec « au moins un »",
+					"templateId": "e2ccbd07-a7b9-4d80-83f5-04eb9f1bf482",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dénombrer avec « exactement » dans deux groupes",
+					"templateId": "c923756d-838e-4614-ba1f-450018e81209",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir un arbre, un tableau ou un diagramme",
+					"templateId": "ded7cf3a-0385-4858-818d-8a32a0bca68b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dénombrer en informatique : mots binaires et mots de passe",
+					"templateId": "6af4b7a4-0e98-4d3b-9b10-cf8976379eaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dénombrer en génétique : séquences de bases",
+					"templateId": "be10397e-5cd9-44b2-bebd-0cefd53a2d76",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dénombrer dans les jeux : tournois et mains de cartes",
+					"templateId": "d3d0a901-15fc-4fea-ac7f-ffdd47d8e13f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Préparation · Ensembles",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "∈, ∉, ⊂ ou ⊄ ?",
+					"templateId": "e41081cc-c3ef-4881-a781-558d86142e2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réunion de deux ensembles finis",
+					"templateId": "9724dc3d-8df6-4c45-b936-439b18ed4c39",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intersection de deux ensembles finis",
+					"templateId": "0598a535-b015-4367-a775-fccf2e9b3151",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'ensemble vide",
+					"templateId": "e7db99fc-d513-4979-8084-e1caa0279735",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cardinal d'une réunion",
+					"templateId": "0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Un couple appartient-il à A × B ?",
+					"templateId": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Préparation · Arbres et tirages",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Arbre de deux épreuves indépendantes",
+					"templateId": "38fe4cd5-90ad-446d-a2cc-936faa2dde13",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Urne numérotée : dénombrer, retrouver un effectif",
+					"templateId": "52796a6c-7be5-49f7-a01b-489c646db95e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Deux tirages sans remise",
+					"templateId": "6ddd7dfc-891d-4173-b33e-b52049325622",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
