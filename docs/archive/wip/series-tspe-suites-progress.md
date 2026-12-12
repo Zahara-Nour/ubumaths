@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, 21 séries écrites en prod._
+_Mis à jour le 2026-12-12, chantier clos après #3901 (journal archivé)._
 
-- **État** : 21 séries enregistrées en prod et rattachées au modèle de chapitre (0 publication : aucun chapitre de
-  classe lié, modèle en `draft`) ; ids commités ; PR du fichier ouverte · **Prochaine action** : après le merge,
-  versement du journal et coche du chapitre dans `terminale-spe-progress.md` (skill `series-chapitre` § 6) ·
-  **En attente de David** : rien · **Pièges en cours** : Préparation attend l'outil n° 121 ; D5 rangé sous
-  Logique · **Worktree / branche** : `ubumaths-wt-series-tspe-suites-fichier`, `feat/series-tspe-suites-fichier`.
+- **État** : clos. 24 modèles publiés ; 21 séries enregistrées en prod et rattachées au modèle de chapitre (0
+  publication tant qu'aucun chapitre de classe n'est lié) ; fichier `scripts/series/chapitres/T_SPE-suites.json`
+  avec ses ids, mergé (#3901) · **Reste** : Préparation, quand l'outil n° 121 existera (noté dans
+  `docs/wip/terminale-spe-progress.md` § « Préparations à revoir »).
 
 ---
 
