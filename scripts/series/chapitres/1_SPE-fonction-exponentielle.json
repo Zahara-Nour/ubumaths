@@ -50,8 +50,8 @@
 		{
 			"title": "1ère Spé · Définition et nombre e · Démonstrations",
 			"series_type": "proofs",
-			"notion": "dérivée",
-			"notion_node_id": "c7ec7e0c-9204-4371-8e51-c42cc5f2d160",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
 			"group_name": "Définition et nombre e",
 			"part_name": "Définition et propriétés",
 			"form": "typing",
@@ -419,8 +419,8 @@
 		{
 			"title": "1ère Spé · Signe et variations · Démonstrations",
 			"series_type": "proofs",
-			"notion": "variations",
-			"notion_node_id": "c65b77e2-5643-4dc4-9494-03dde1351033",
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
 			"group_name": "Signe et variations",
 			"part_name": "Étude et modélisation",
 			"form": "typing",
@@ -465,7 +465,8 @@
 		{
 			"title": "1ère Spé · Courbe · Applications",
 			"series_type": "applications",
-			"notion_node_id": null,
+			"notion": "courbe",
+			"notion_node_id": "1695224c-39c5-46cb-9727-c53d04d364ee",
 			"group_name": "Courbe",
 			"part_name": "Étude et modélisation",
 			"form": "typing",
@@ -499,7 +500,8 @@
 		{
 			"title": "1ère Spé · Étude et modélisation · Bilan 1",
 			"series_type": "review",
-			"notion_node_id": null,
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
 			"group_name": null,
 			"part_name": "Étude et modélisation",
 			"form": "interactive",
@@ -669,7 +671,8 @@
 		{
 			"title": "1ère Spé · Dérivée · Applications",
 			"series_type": "applications",
-			"notion_node_id": null,
+			"notion": "dérivée",
+			"notion_node_id": "c7ec7e0c-9204-4371-8e51-c42cc5f2d160",
 			"group_name": "Dérivée",
 			"part_name": "Étude et modélisation",
 			"form": "typing",
@@ -890,7 +893,8 @@
 		{
 			"title": "1ère Spé · Étude et modélisation · Bilan 2",
 			"series_type": "review",
-			"notion_node_id": null,
+			"notion": "Fonction exponentielle",
+			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
 			"group_name": null,
 			"part_name": "Étude et modélisation",
 			"form": "interactive",

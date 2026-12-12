@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-12, fichier des séries prêt._
 
 - **État** : `scripts/series/chapitres/1_SPE-fonction-exponentielle.json` généré (23 séries, 202 q.), simulation
-  prod (23 prêtes, 0 refus) et essai local verts · **En attente de David** : la question des notions (§ « Fichier
-  des séries ») ; puis il lance la commande d'écriture (même §) · **Prochaine action** : après l'écriture,
+  prod (23 prêtes, 0 refus) et essai local verts · **En attente de David** : la commande d'écriture (§ « Fichier des
+  séries ») · **Prochaine action** : après l'écriture,
   vérifier en prod (23 séries, 23 rattachements), commiter le fichier avec ses ids, PR, merge · **Pièges en
   cours** : modèle de chapitre en `draft`, 0 chapitre lié (0 publication attendue) · **Worktree / branche** :
   `ubumaths-wt-series-1spe-exponentielle`, `feat/series-1spe-exponentielle-fichier`.
@@ -298,3 +298,6 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
   prof) : 2 parties, groupes, bilans en fin de partie, tableau du bloc, 0 erreur de console.
 - **Commande pour David** :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-exponentielle/scripts/series/chapitres/1_SPE-fonction-exponentielle.json --publier`
+- **Décision de David (2026-12-12)** : « l'exponentielle est vue après la dérivation, il faudrait que ces questions
+  apparaissent dans ce chapitre » → notion de chaque série = **rangement de son groupe** dans le découpage (bilan :
+  nœud commun aux groupes) ; plus aucune série sans notion. Fichier régénéré, simulation prod : 23 prêtes.

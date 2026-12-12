@@ -4,8 +4,9 @@ composition validée (journal `docs/wip/series-1spe-exponentielle-progress.md`, 
 Usage : python3 series-1spe-exponentielle-fichier.py <worktree> <sortie.json>
 Modèles publiés : id et titre relevés en prod (MCP, lecture seule, 2026-12-12) ; modèles neufs : leurs fichiers
 (id écrit par create-questions).
-Notion de chaque série (règle du skill `series-chapitre`) : le plus petit nœud commun aux modèles de la série ;
-rien de commun que la branche → aucune.
+Notion de chaque série : le rangement de son groupe dans le découpage (validation 1), et non le plus petit nœud
+commun à ses modèles. Décision de David (2026-12-12) : l'exponentielle vient après la dérivation, les modèles
+d'exponentielle rangés sous Dérivation appartiennent à ce chapitre. Bilan : nœud commun aux groupes de sa tranche.
 """
 import glob
 import json
@@ -100,6 +101,18 @@ TYPES = {'Cours': ('course', 'flash'), 'Méthodes': ('methods', 'typing'), 'Dém
          'Algorithmes': ('algorithms', 'typing'), 'Applications': ('applications', 'typing'),
          'Problèmes': ('problems', 'typing'), 'Bilan': ('review', 'interactive')}
 
+# Rangement de chaque groupe (découpage, validation 1)
+RANGEMENT = {
+    'Définition et nombre e': FE,
+    'Propriétés algébriques': FE + ' > propriétés algébriques',
+    'Valeur approchée de e': FE,
+    'Signe et variations': FE,
+    'Courbe': FE + ' > courbe',
+    'Dérivée': FE + ' > dérivée',
+    "Méthode d'Euler": FE,
+    'Croissance et décroissance exponentielles': FE + ' > croissance et décroissance exponentielles',
+}
+
 # (partie, groupe, type, [(publié, quantité)], [modèles neufs]) ; ('BILAN', partie, titre) ferme une tranche
 SERIES = [
     (P1, 'Définition et nombre e', 'Cours', [('ac3e6395', 1), ('09432575', 1)], ['A1', 'A2', 'A3']),
@@ -166,15 +179,16 @@ for entree in SERIES:
     if entree[0] == 'BILAN':
         _, partie, titre = entree
         # Un exemplaire de chaque modèle évaluable de la tranche (ni algorithme, ni démonstration, ni carte)
-        vus, items = set(), []
-        for typ, its in tranche:
+        vus, items, groupes = set(), [], []
+        for typ, groupe, its in tranche:
+            groupes.append(RANGEMENT[groupe])
             if typ in ('Algorithmes', 'Démonstrations'):
                 continue
             for m, _ in its:
                 if not m['carte'] and m['id'] not in vus:
                     vus.add(m['id'])
                     items.append((m, 1))
-        nom, nid = notion([m['noeud'] for m, _ in items])
+        nom, nid = notion(groupes)
         sortie.append({'title': f'1ère Spé · {partie} · {titre}', 'series_type': 'review', **({'notion': nom} if nom else {}),
                        'notion_node_id': nid, 'group_name': None, 'part_name': partie, 'form': 'interactive',
                        'items': items})
@@ -185,9 +199,9 @@ for entree in SERIES:
     items += [(NEUFS[l], 1 if NEUFS[l]['carte'] else min(2, NEUFS[l]['variations'])) for l in neufs]
     utilises.update(k for k, _ in publies)
     utilises.update(neufs)
-    tranche.append((typ, items))
+    tranche.append((typ, groupe, items))
     st, form = TYPES[typ]
-    nom, nid = notion([m['noeud'] for m, _ in items])
+    nom, nid = notion([RANGEMENT[groupe]])
     sortie.append({'title': f'1ère Spé · {groupe} · {typ}', 'series_type': st, **({'notion': nom} if nom else {}),
                    'notion_node_id': nid, 'group_name': groupe, 'part_name': partie, 'form': form, 'items': items})
 
