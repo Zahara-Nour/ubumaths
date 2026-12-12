@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3913._
+_Mis à jour le 2026-12-12, après #3913 et la migration en prod._
 
-- **État** : 14 modèles `2` en prod ; migration de répartition mergée (#3913), seule en attente en prod ·
-  **Prochaine action** : après le `db:migrate`, vérifier en prod 300 points reliés, 0 sans modèle (répartition
-  33 · 19 · 21 · 23 · 21 · 33 · 17 · 20 · 16 · 34 · 21 · 10 · 9 · 23) ; puis `/series-chapitre 2` · **En attente
-  de David** : `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : aucun · **Worktree / branche**
-  : aucun.
+- **État** : 14 modèles `2` en prod, 300 points reliés (0 sans modèle) · **Prochaine action** : `/series-chapitre
+2` (ch. 1, nombres réels) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à
+  aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -147,7 +145,7 @@ auteur, admin) ; personne ne gagne ni ne perd de lecture.
 
 Migration `20261212201826_chapter_template_points_seconde.sql` : simulée contre la prod en lecture seule (300
 points, 0 sans chapitre, 0 code ni rubrique inconnus, répartition ci-dessus) ; jouée en local (rien à relier,
-modèles absents) ; `security-auditor` sans finding bloquant. Mergée (#3913, un lot d'intégration relancé : port 54322 occupé sur la machine de CI, aucun test joué). `db:migrate` : par David.
+modèles absents) ; `security-auditor` sans finding bloquant. Mergée (#3913, un lot d'intégration relancé : port 54322 occupé sur la machine de CI, aucun test joué). Jouée en prod le 2026-12-12 (par le `db:migrate` d'une autre session, avant celui de David, « à jour ») : 300 points reliés, 0 sans modèle, 33 · 19 · 21 · 23 · 21 · 33 · 17 · 20 · 16 · 34 · 21 · 10 · 9 · 23.
 
 ## Chapitres de l'année
 
