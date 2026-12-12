@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-503"
+	},
+	"title": "Méthode : contrôler un résultat de calculatrice",
+	"description": "Choisir la vérification : ordre de grandeur (virgule, facteur 10) ou signe",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $4{,}8\\times0{,}52$, Lina lit $24{,}96$ sur sa calculatrice. Sans refaire le calcul exact, comment savoir si elle s'est trompée ?\n\n```choix\n- estimer un ordre de grandeur du résultat, de tête\n- refaire le même calcul à la calculatrice\n- arrondir le résultat à l'unité\n- vérifier que le résultat est positif\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ordre de grandeur : $5\\times0{,}5=2{,}5$. Le résultat $24{,}96$ est dix fois trop grand : une virgule a été mal tapée.",
+					"Refaire le même calcul peut répéter la même faute de frappe."
+				]
+			},
+			"hint": "Quelle vérification ne répète pas la même erreur et se fait de tête ?"
+		},
+		{
+			"statement": "Un élève calcule l'aire d'un disque de rayon $3$ cm et trouve $282{,}7$ cm². Sans refaire le calcul exact, comment savoir s'il s'est trompé ?\n\n```choix\n- estimer un ordre de grandeur du résultat, de tête\n- refaire le même calcul à la calculatrice\n- arrondir le résultat à l'unité\n- vérifier que l'unité est en cm²\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ordre de grandeur : $\\pi\\times3^2\\approx3\\times9=27$. Le résultat est dix fois trop grand.",
+					"L'aire exacte est $9\\pi\\approx28{,}27$ cm²."
+				]
+			},
+			"hint": "Quelle vérification ne répète pas la même erreur et se fait de tête ?"
+		},
+		{
+			"statement": "Un élève calcule $-3{,}2\\times4{,}5$ et annonce $14{,}4$. Quelle vérification montre tout de suite que c'est faux ?\n\n```choix\n- regarder le signe du résultat\n- estimer un ordre de grandeur : $3\\times5=15$\n- refaire le même calcul à la calculatrice\n- arrondir le résultat à l'unité\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit d'un nombre négatif par un nombre positif est négatif : le résultat est $-14{,}4$.",
+					"L'ordre de grandeur $15$ ne voit pas l'erreur : $14{,}4$ est bien proche de $15$, c'est le signe qui est faux."
+				]
+			},
+			"hint": "Ici, l'ordre de grandeur du nombre annoncé est le bon. Que reste-t-il à vérifier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ordre de grandeur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même calcul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondi",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ordre de grandeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même calcul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondi",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : unité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordre de grandeur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même calcul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondi",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

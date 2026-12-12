@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-243"
+	},
+	"title": "Cours : les ensembles de nombres ℕ, ℤ, 𝔻, ℚ, ℝ",
+	"description": "Carte de cours : inclusions des ensembles de nombres, décimal, rationnel, irrationnel",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Range $\\mathbb{N}$, $\\mathbb{Z}$, $𝔻$, $\\mathbb{Q}$ et $\\mathbb{R}$ du plus petit au plus grand, et dis ce qu'est un décimal, un rationnel, un irrationnel.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\mathbb{N}\\subset\\mathbb{Z}\\subset 𝔻\\subset\\mathbb{Q}\\subset\\mathbb{R}$ : entiers naturels, entiers relatifs, décimaux, rationnels, réels.",
+					"Un **décimal** s'écrit $\\dfrac{a}{10^n}$, avec $a$ entier relatif et $n$ entier naturel : $3{,}25=\\dfrac{325}{100}$.",
+					"Un **rationnel** s'écrit $\\dfrac{p}{q}$, avec $p$ et $q$ entiers relatifs, $q\\neq0$ : $\\dfrac{1}{3}$ est rationnel, mais pas décimal.",
+					"Un réel qui n'est pas rationnel est **irrationnel** : $\\sqrt{2}$, $\\pi$."
+				]
+			},
+			"hint": "Chaque ensemble contient le précédent. Pense à des écritures en fraction."
+		},
+		{
+			"statement": "Qu'est-ce qu'un nombre décimal ? un rationnel ? un irrationnel ? Donne un exemple de chacun.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\mathbb{N}\\subset\\mathbb{Z}\\subset 𝔻\\subset\\mathbb{Q}\\subset\\mathbb{R}$ : entiers naturels, entiers relatifs, décimaux, rationnels, réels.",
+					"Un **décimal** s'écrit $\\dfrac{a}{10^n}$, avec $a$ entier relatif et $n$ entier naturel : $3{,}25=\\dfrac{325}{100}$.",
+					"Un **rationnel** s'écrit $\\dfrac{p}{q}$, avec $p$ et $q$ entiers relatifs, $q\\neq0$ : $\\dfrac{1}{3}$ est rationnel, mais pas décimal.",
+					"Un réel qui n'est pas rationnel est **irrationnel** : $\\sqrt{2}$, $\\pi$."
+				]
+			},
+			"hint": "Un décimal et un rationnel s'écrivent comme des quotients ; lesquels ?"
+		}
+	],
+	"testSpecs": []
+}

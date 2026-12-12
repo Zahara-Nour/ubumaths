@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Opérations sur les ensembles",
+		"point": "2-404"
+	},
+	"title": "Cours : intersection ou réunion de deux ensembles",
+	"description": "Intersection (« et ») ou réunion (« ou ») : notation, et réunion qui garde les éléments communs",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'ensemble des éléments qui sont dans $A$ **et** dans $B$ se note :\n\n```choix\n- $A\\cap B$\n- $A\\cup B$\n- $A\\subset B$\n- $A\\in B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Être dans $A$ et dans $B$, c'est être dans l'**intersection** $A\\cap B$.",
+					"$A\\cup B$ est la réunion ; $A\\subset B$ et $A\\in B$ ne sont pas des ensembles, ce sont des affirmations."
+				]
+			},
+			"hint": "« Et » : il faut être dans les deux. « Ou » : il suffit d'être dans l'un des deux."
+		},
+		{
+			"statement": "L'ensemble des éléments qui sont dans $A$ **ou** dans $B$ se note :\n\n```choix\n- $A\\cup B$\n- $A\\cap B$\n- $A\\subset B$\n- $B\\subset A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Être dans $A$ ou dans $B$, c'est être dans la **réunion** $A\\cup B$.",
+					"$A\\cap B$ est l'intersection ; $A\\subset B$ et $B\\subset A$ sont des affirmations."
+				]
+			},
+			"hint": "« Et » : il faut être dans les deux. « Ou » : il suffit d'être dans l'un des deux."
+		},
+		{
+			"statement": "$A=\\{1\\,;2\\,;3\\}$ et $B=\\{3\\,;4\\}$. Quel ensemble est $A\\cup B$ ?\n\n```choix\n- $\\{1\\,;2\\,;3\\,;4\\}$\n- $\\{1\\,;2\\,;4\\}$\n- $\\{3\\}$\n- $\\{1\\,;2\\}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\cup B$ contient les éléments qui sont dans $A$ ou dans $B$, **y compris** ceux qui sont dans les deux, comme $3$.",
+					"$A\\cup B=\\textcolor{{{color:primary.0}}}{\\{1\\,;2\\,;3\\,;4\\}}$ ; $\\{3\\}$ est $A\\cap B$."
+				]
+			},
+			"hint": "Un élément qui est à la fois dans $A$ et dans $B$ est-il dans $A\\cup B$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "intersection",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : réunion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : appartenance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "réunion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A inclus dans B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : B inclus dans A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "{1 ; 2 ; 3 ; 4}",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : « ou » exclusif",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A privé de B",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Problème : grandeurs physiques, arrondies selon la précision des mesures",
+	"description": "Vitesse, masse volumique, débit à partir de deux mesures de précisions différentes, arrondis au nombre de chiffres significatifs de la moins précise",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une voiture parcourt ${{if:m==0|128|{{if:m==1|189|{{if:m==2|213|{{if:m==3|95{,}7|164}}}}}}}}$ km en ${{if:m==0|2{,}5|{{if:m==1|2{,}2|{{if:m==2|3{,}4|{{if:m==3|1{,}3|2{,}8}}}}}}}}$ h (mesures à trois et deux chiffres significatifs).\n\nDonne sa vitesse moyenne en km/h, arrondie au nombre de chiffres significatifs adapté.\n\n$$?\\text{ km/h}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|51|{{if:m==1|86|{{if:m==2|63|{{if:m==3|74|59}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|51.2|{{if:m==1|85.9|{{if:m==2|62.6|{{if:m==3|73.6|58.6}}}}}}}}",
+							"message": "Trop de chiffres : la mesure la moins précise n'a que deux chiffres significatifs, le résultat n'en garde pas plus.",
+							"label": "Trop précis"
+						},
+						{
+							"answer": "{{if:m==0|0.020|{{if:m==1|0.012|{{if:m==2|0.016|{{if:m==3|0.014|0.017}}}}}}}}",
+							"message": "Quotient à l'envers : regarde l'unité demandée.",
+							"label": "Quotient inversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v=\\dfrac{ {{if:m==0|128|{{if:m==1|189|{{if:m==2|213|{{if:m==3|95{,}7|164}}}}}}}} }{ {{if:m==0|2{,}5|{{if:m==1|2{,}2|{{if:m==2|3{,}4|{{if:m==3|1{,}3|2{,}8}}}}}}}} }\\approx{{if:m==0|51{,}20|{{if:m==1|85{,}91|{{if:m==2|62{,}65|{{if:m==3|73{,}62|58{,}57}}}}}}}}$",
+					"La mesure la moins précise a **deux** chiffres significatifs : le résultat aussi, $\\textcolor{{{color:primary.0}}}{ {{if:m==0|51|{{if:m==1|86|{{if:m==2|63|{{if:m==3|74|59}}}}}}}} }$ km/h."
+				]
+			},
+			"hint": "Vitesse = distance ÷ durée. Puis : combien de chiffres significatifs a la mesure la moins précise ?"
+		},
+		{
+			"statement": "Un objet a une masse de ${{if:m==0|31{,}6|{{if:m==1|52{,}4|{{if:m==2|19{,}4|{{if:m==3|45{,}2|11{,}3}}}}}}}}$ g et un volume de ${{if:m==0|4{,}3|{{if:m==1|6{,}7|{{if:m==2|7{,}0|{{if:m==3|5{,}8|4{,}2}}}}}}}}$ cm³ (mesures à trois et deux chiffres significatifs).\n\nDonne sa masse volumique en g/cm³, arrondie au nombre de chiffres significatifs adapté.\n\n$$?\\text{ g/cm}^3$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|7.3|{{if:m==1|7.8|{{if:m==2|2.8|{{if:m==3|7.8|2.7}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|7.35|{{if:m==1|7.82|{{if:m==2|2.77|{{if:m==3|7.79|2.69}}}}}}}}",
+							"message": "Trop de chiffres : la mesure la moins précise n'a que deux chiffres significatifs, le résultat n'en garde pas plus.",
+							"label": "Trop précis"
+						},
+						{
+							"answer": "{{if:m==0|0.14|{{if:m==1|0.13|{{if:m==2|0.36|{{if:m==3|0.13|0.37}}}}}}}}",
+							"message": "Quotient à l'envers : regarde l'unité demandée.",
+							"label": "Quotient inversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\rho=\\dfrac{ {{if:m==0|31{,}6|{{if:m==1|52{,}4|{{if:m==2|19{,}4|{{if:m==3|45{,}2|11{,}3}}}}}}}} }{ {{if:m==0|4{,}3|{{if:m==1|6{,}7|{{if:m==2|7{,}0|{{if:m==3|5{,}8|4{,}2}}}}}}}} }\\approx{{if:m==0|7{,}349|{{if:m==1|7{,}821|{{if:m==2|2{,}771|{{if:m==3|7{,}793|2{,}690}}}}}}}}$",
+					"La mesure la moins précise a **deux** chiffres significatifs : le résultat aussi, $\\textcolor{{{color:primary.0}}}{ {{if:m==0|7{,}3|{{if:m==1|7{,}8|{{if:m==2|2{,}8|{{if:m==3|7{,}8|2{,}7}}}}}}}} }$ g/cm³."
+				]
+			},
+			"hint": "Masse volumique = masse ÷ volume. Puis : combien de chiffres significatifs a la mesure la moins précise ?"
+		},
+		{
+			"statement": "Un réservoir de ${{if:m==0|125|{{if:m==1|348|{{if:m==2|209|{{if:m==3|93{,}6|412}}}}}}}}$ L se vide en ${{if:m==0|8{,}5|{{if:m==1|6{,}2|{{if:m==2|4{,}5|{{if:m==3|3{,}2|7{,}4}}}}}}}}$ min (mesures à trois et deux chiffres significatifs).\n\nDonne le débit en L/min, arrondi au nombre de chiffres significatifs adapté.\n\n$$?\\text{ L/min}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|15|{{if:m==1|56|{{if:m==2|46|{{if:m==3|29|56}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|14.7|{{if:m==1|56.1|{{if:m==2|46.4|{{if:m==3|29.2|55.7}}}}}}}}",
+							"message": "Trop de chiffres : la mesure la moins précise n'a que deux chiffres significatifs, le résultat n'en garde pas plus.",
+							"label": "Trop précis"
+						},
+						{
+							"answer": "{{if:m==0|0.068|{{if:m==1|0.018|{{if:m==2|0.022|{{if:m==3|0.034|0.018}}}}}}}}",
+							"message": "Quotient à l'envers : regarde l'unité demandée.",
+							"label": "Quotient inversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Q=\\dfrac{ {{if:m==0|125|{{if:m==1|348|{{if:m==2|209|{{if:m==3|93{,}6|412}}}}}}}} }{ {{if:m==0|8{,}5|{{if:m==1|6{,}2|{{if:m==2|4{,}5|{{if:m==3|3{,}2|7{,}4}}}}}}}} }\\approx{{if:m==0|14{,}71|{{if:m==1|56{,}13|{{if:m==2|46{,}44|{{if:m==3|29{,}25|55{,}68}}}}}}}}$",
+					"La mesure la moins précise a **deux** chiffres significatifs : le résultat aussi, $\\textcolor{{{color:primary.0}}}{ {{if:m==0|15|{{if:m==1|56|{{if:m==2|46|{{if:m==3|29|56}}}}}}}} }$ L/min."
+				]
+			},
+			"hint": "Débit = volume ÷ durée. Puis : combien de chiffres significatifs a la mesure la moins précise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 128 km en 2,5 h → 51",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["51"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop précis",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["51.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trop de chiffres : la mesure la moins précise n'a que deux chiffres significatifs, le résultat n'en garde pas plus."
+			}
+		},
+		{
+			"description": "Erreur : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["0.020"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quotient à l'envers : regarde l'unité demandée."
+			}
+		},
+		{
+			"description": "v1 : 31,6 g, 4,3 cm³ → 7,3",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["7.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : virgule",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["7,3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop précis",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["7.82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trop de chiffres : la mesure la moins précise n'a que deux chiffres significatifs, le résultat n'en garde pas plus."
+			}
+		},
+		{
+			"description": "v2 : 125 L, 8,5 min → 15",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop précis",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["14.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trop de chiffres : la mesure la moins précise n'a que deux chiffres significatifs, le résultat n'en garde pas plus."
+			}
+		}
+	]
+}
