@@ -74,9 +74,37 @@ a{display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;border-radius:.5rem;
 </html>`;
 
 /**
+ * Envoi d'un formulaire (form action) que SvelteKit traite en JSON : `use:enhance`,
+ * `submitAction`, ou `fetch` avec `x-sveltekit-action` (sans `accept`, SvelteKit choisit
+ * aussi le JSON). Un formulaire envoyé sans JavaScript accepte `text/html` : page HTML.
+ */
+function isFormActionJsonRequest(event: RequestEvent): boolean {
+	const { method, headers } = event.request;
+	if (method !== 'POST') return false;
+	if (headers.get('x-sveltekit-action') === 'true') return true;
+	// Comme `is_action_json_request` de SvelteKit : sans `accept`, ou `*/*`, ou JSON demandé
+	const accept = headers.get('accept') ?? '*/*';
+	if (accept.includes('text/html')) return false;
+	return accept.includes('application/json') || accept.includes('*/*');
+}
+
+/**
+ * Échec d'action (`ActionFailure`) tel que SvelteKit l'écrit : `data` est sérialisé par
+ * devalue (`[racine, valeurs…]`, les valeurs désignées par leur indice). Un échec, pas une
+ * erreur : la page reste, affiche le message (`form.error` ou `form.message`) et garde la
+ * saisie ; une erreur afficherait la page d'erreur et perdrait tout.
+ */
+const FORM_ACTION_SLOW_BODY = JSON.stringify({
+	type: 'failure',
+	status: 503,
+	data: JSON.stringify([{ error: 1, message: 1 }, SERVICE_SLOW_MESSAGE])
+});
+
+/**
  * 503 sans déconnexion, rendu ici (sans `resolve`) :
  * - API et `__data.json` : JSON (`error` lu par les pages, `message` par SvelteKit) ;
- * - navigation : page « Réessayer ».
+ * - formulaire envoyé par JavaScript : échec d'action avec le message, saisie gardée ;
+ * - navigation (et formulaire sans JavaScript) : page « Réessayer ».
  * Les cookies de session rafraîchis pendant la requête sont recopiés : SvelteKit ne les
  * ajoute qu'aux réponses de `resolve`, et les perdre révoquerait la session.
  */
@@ -96,6 +124,10 @@ function serviceUnavailable(event: RequestEvent): Response {
 			{ error: SERVICE_SLOW_MESSAGE, message: SERVICE_SLOW_MESSAGE },
 			{ status: 503, headers }
 		);
+	}
+	if (isFormActionJsonRequest(event)) {
+		headers.set('Content-Type', 'application/json');
+		return new Response(FORM_ACTION_SLOW_BODY, { status: 503, headers });
 	}
 	headers.set('Content-Type', 'text/html; charset=utf-8');
 	return new Response(SERVICE_SLOW_PAGE, { status: 503, headers });
