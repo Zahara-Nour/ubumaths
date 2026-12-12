@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3913 et la migration en prod._
+_Mis à jour le 2026-12-13, après #3928 (ch. 1)._
 
-- **État** : 14 modèles `2` en prod, 300 points reliés (0 sans modèle) · **Prochaine action** : `/series-chapitre
-2` (ch. 1, nombres réels) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à
-  aucune classe · **Worktree / branche** : aucun.
+- **État** : 14 modèles `2` en prod ; ch. 1 fait (26 séries) · **Prochaine action** : `/series-chapitre 2` (ch. 2,
+  notion de fonction) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune
+  classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -152,26 +152,27 @@ modèles absents) ; `security-auditor` sans finding bloquant. Mergée (#3913, un
 `/series-chapitre 2` prend le premier non coché. Les modèles sont en `draft` et liés à aucune classe : leurs séries
 ne seront publiées nulle part tant qu'une classe n'est pas liée.
 
-| #   | Chapitre                     | Séries  | Chantier                          |
-| --- | ---------------------------- | ------- | --------------------------------- |
-| 1   | Nombres réels                | à faire | `series-seconde-reels`            |
-| 2   | Notion de fonction           | à faire | `series-seconde-fonctions`        |
-| 3   | Multiples et diviseurs       | à faire | `series-seconde-arithmetique`     |
-| 4   | Calcul algébrique            | à faire | `series-seconde-calcul`           |
-| 5   | Information chiffrée         | à faire | `series-seconde-information`      |
-| 6   | Vecteurs                     | à faire | `series-seconde-vecteurs`         |
-| 7   | Équations et inéquations     | à faire | `series-seconde-equations`        |
-| 8   | Variations et extrémums      | à faire | `series-seconde-variations`       |
-| 9   | Statistiques                 | à faire | `series-seconde-statistiques`     |
-| 10  | Fonctions de référence       | à faire | `series-seconde-reference`        |
-| 11  | Équations de droites         | à faire | `series-seconde-droites`          |
-| 12  | Tableaux de signes           | à faire | `series-seconde-signe`            |
-| 13  | Tableaux croisés             | à faire | `series-seconde-tableaux-croises` |
-| 14  | Probabilités conditionnelles | à faire | `series-seconde-probabilites`     |
+| #   | Chapitre                     | Séries                                                                                | Chantier                          |
+| --- | ---------------------------- | ------------------------------------------------------------------------------------- | --------------------------------- |
+| 1   | Nombres réels                | ✅ 26 (23 + 3 de Préparation), `scripts/series/chapitres/2-nombres-reels.json`, #3928 | `series-seconde-reels`            |
+| 2   | Notion de fonction           | à faire                                                                               | `series-seconde-fonctions`        |
+| 3   | Multiples et diviseurs       | à faire                                                                               | `series-seconde-arithmetique`     |
+| 4   | Calcul algébrique            | à faire                                                                               | `series-seconde-calcul`           |
+| 5   | Information chiffrée         | à faire                                                                               | `series-seconde-information`      |
+| 6   | Vecteurs                     | à faire                                                                               | `series-seconde-vecteurs`         |
+| 7   | Équations et inéquations     | à faire                                                                               | `series-seconde-equations`        |
+| 8   | Variations et extrémums      | à faire                                                                               | `series-seconde-variations`       |
+| 9   | Statistiques                 | à faire                                                                               | `series-seconde-statistiques`     |
+| 10  | Fonctions de référence       | à faire                                                                               | `series-seconde-reference`        |
+| 11  | Équations de droites         | à faire                                                                               | `series-seconde-droites`          |
+| 12  | Tableaux de signes           | à faire                                                                               | `series-seconde-signe`            |
+| 13  | Tableaux croisés             | à faire                                                                               | `series-seconde-tableaux-croises` |
+| 14  | Probabilités conditionnelles | à faire                                                                               | `series-seconde-probabilites`     |
 
 ## Préparations à revoir
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre | Prérequis mis en Préparation | À revoir quand |
-| -------- | ---------------------------- | -------------- |
+| Chapitre                       | Prérequis mis en Préparation                                                                                                                                                               | À revoir quand                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| 1 · Nombres réels (2026-12-13) | collège, 3 séries : droite graduée et comparaison (5e) ; racines carrées et rationnels (4e) ; inéquations ax ⩾ b (3e). Seulement des Applications, aucun modèle de Cours du collège retenu | quand le collège aura des Cours sur ces notions : en ajouter un en tête de chaque Préparation |
