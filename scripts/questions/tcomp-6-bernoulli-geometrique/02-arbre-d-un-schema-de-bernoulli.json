@@ -1,0 +1,362 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TCOMP-360"
+	},
+	"title": "L'arbre d'un schéma de Bernoulli",
+	"description": "Arbre de trois épreuves : nombre de chemins (case), chemins à k succès (case), probabilité d'un chemin (case), mêmes pondérations à chaque niveau (choix) ; 2ⁿ chemins sans dessin (case)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On répète trois fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès $p={{eval:a/10;d}}$. On note $S$ le succès et $\\overline{S}$ l'échec.\n\n```probtree\nS:{{eval:a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n\\overline{S}:{{eval:1-a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n```\n\nCombien cet arbre a-t-il de chemins (de la racine jusqu'au bout) ?\n\nNombre de chemins $=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"message": "Tu as additionné $2 + 2 + 2$ : à chaque épreuve, chaque chemin se sépare en deux, on multiplie.",
+							"label": "2 + 2 + 2"
+						},
+						{
+							"answer": "14",
+							"message": "Tu as compté toutes les branches : un chemin est une suite de trois branches, de la racine au bout.",
+							"label": "Toutes les branches"
+						},
+						{
+							"answer": "2",
+							"message": "Tu as compté les branches d'un seul niveau : un chemin va de la racine jusqu'au bout de l'arbre.",
+							"label": "Un seul niveau"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque épreuve sépare chaque chemin en deux : $2$ chemins après une épreuve, $2\\times2=4$ après deux.",
+					"Après trois épreuves : $2\\times2\\times2=2^3=\\textcolor{{{color:primary.0}}}{8}$ chemins."
+				]
+			},
+			"hint": "Compte les extrémités de l'arbre, tout à droite."
+		},
+		{
+			"statement": "On répète trois fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès $p={{eval:a/10;d}}$. On note $S$ le succès et $\\overline{S}$ l'échec.\n\n```probtree\nS:{{eval:a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n\\overline{S}:{{eval:1-a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n```\n\nCombien de chemins de cet arbre comptent exactement ${{k}}$ succès ?\n\nNombre de chemins $=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "0..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(3,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4-binom(3,k)}}",
+							"message": "Les chemins à {{k}} succès n'ont pas forcément leurs succès au même endroit : relis chaque chemin.",
+							"label": "Mauvais comptage"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit les huit chemins et on compte les $S$ de chacun.",
+					"Exactement ${{k}}$ succès : $\\textcolor{{{color:primary.0}}}{{{eval:binom(3,k)}}}$ chemin{{if:k==0||{{if:k==3||s}}}} (c'est le coefficient binomial $\\dbinom{3}{ {{k}} }$)."
+				]
+			},
+			"hint": "Écris chaque chemin, par exemple $S\\,\\overline{S}\\,S$, et compte ses $S$."
+		},
+		{
+			"statement": "On répète trois fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès $p={{eval:a/10;d}}$. On note $S$ le succès et $\\overline{S}$ l'échec.\n\n```probtree\nS:{{eval:a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n\\overline{S}:{{eval:1-a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n```\n\nCalcule la probabilité du chemin {{if:j==1|$\\overline{S}\\,S\\,\\overline{S}$|$S\\,\\overline{S}\\,S$}}.\n\nRéponds par un nombre décimal exact.\n\nProbabilité $=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a/10)^j*(1-a/10)^(3-j);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j*a/10+(3-j)*(1-a/10);d}}",
+							"message": "On multiplie les probabilités le long d'un chemin, on ne les additionne pas.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:(a/10)^j*(1-a/10)^(2-j);d}}",
+							"message": "Le chemin a trois branches : il manque un facteur.",
+							"label": "Facteur oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité d'un chemin est le **produit** des probabilités de ses branches.",
+					"{{if:j==1|${{eval:1-a/10;d}}\\times{{eval:a/10;d}}\\times{{eval:1-a/10;d}}|${{eval:a/10;d}}\\times{{eval:1-a/10;d}}\\times{{eval:a/10;d}}}}=\\textcolor{{{color:primary.0}}}{{{eval:(a/10)^j*(1-a/10)^(3-j);d}}}$."
+				]
+			},
+			"hint": "Le long d'un chemin, additionne-t-on ou multiplie-t-on les probabilités ?"
+		},
+		{
+			"statement": "On répète trois fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès $p={{eval:a/10;d}}$. On note $S$ le succès et $\\overline{S}$ l'échec.\n\n```probtree\nS:{{eval:a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n\\overline{S}:{{eval:1-a/10;d}}\n  S:{{eval:a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n  \\overline{S}:{{eval:1-a/10;d}}\n    S:{{eval:a/10;d}}\n    \\overline{S}:{{eval:1-a/10;d}}\n```\n\nPourquoi trouve-t-on les mêmes probabilités ${{eval:a/10;d}}$ et ${{eval:1-a/10;d}}$ à chaque niveau de l'arbre ?\n\n```choix\n- Parce que les épreuves sont identiques et indépendantes.\n- Parce que l'arbre a trois niveaux.\n- Parce que ${{eval:a/10;d}}+{{eval:1-a/10;d}}=1$.\n- C'est une convention de dessin, sans raison.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les épreuves sont **identiques** : la probabilité de succès vaut ${{eval:a/10;d}}$ à chaque fois.",
+					"Elles sont **indépendantes** : le résultat d'avant ne la change pas. D'où $\\textcolor{{{color:primary.0}}}{\\text{les mêmes probabilités à chaque niveau}}$. La somme $1$ ne vaut que pour deux branches issues d'un même nœud."
+				]
+			},
+			"hint": "Que veut dire « schéma de Bernoulli » ?"
+		},
+		{
+			"statement": "On représente par un arbre un schéma de Bernoulli de taille ${{n}}$ (on ne le dessine pas : il est trop grand).\n\nCombien cet arbre a-t-il de chemins ?\n\nNombre de chemins $=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..10"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Tu as calculé $2\\times{{n}}$ : à chaque épreuve, le nombre de chemins est multiplié par $2$, il ne gagne pas $2$.",
+							"label": "2n"
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"message": "Tu as calculé ${{n}}^2$ : c'est $2$ multiplié ${{n}}$ fois par lui-même, $2^{ {{n}} }$.",
+							"label": "n²"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque épreuve sépare chaque chemin en deux : le nombre de chemins est multiplié par $2$ à chaque niveau.",
+					"Avec ${{n}}$ épreuves : $2^{ {{n}} }=\\textcolor{{{color:primary.0}}}{{{eval:2^n}}}$ chemins."
+				]
+			},
+			"hint": "Avec une épreuve, $2$ chemins ; avec deux, $4$ ; avec trois, $8$. Et avec ${{n}}$ ?",
+			"conditions": ["n != 4"]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "8 chemins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné $2 + 2 + 2$ : à chaque épreuve, chaque chemin se sépare en deux, on multiplie."
+			}
+		},
+		{
+			"description": "Erreur : 14",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté toutes les branches : un chemin est une suite de trois branches, de la racine au bout."
+			}
+		},
+		{
+			"description": "k = 2 : 3 chemins",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = 0 : 1 chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur k = 2 : 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chemins à 2 succès n'ont pas forcément leurs succès au même endroit : relis chaque chemin."
+			}
+		},
+		{
+			"description": "S S̄ S, p = 0,3 : 0,063",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"j": "2"
+			},
+			"answers": ["0{,}063"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "S̄ S S̄, p = 0,3 : 0,147",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"j": "1"
+			},
+			"answers": ["0{,}147"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"j": "2"
+			},
+			"answers": ["1{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les probabilités le long d'un chemin, on ne les additionne pas."
+			}
+		},
+		{
+			"description": "Erreur : facteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"j": "2"
+			},
+			"answers": ["0{,}09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chemin a trois branches : il manque un facteur."
+			}
+		},
+		{
+			"description": "Choix : identiques et indépendantes",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : somme 1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n = 6 : 64",
+			"variationIndex": 4,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2n",
+			"variationIndex": 4,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $2\\times6$ : à chaque épreuve, le nombre de chemins est multiplié par $2$, il ne gagne pas $2$."
+			}
+		},
+		{
+			"description": "Erreur : n²",
+			"variationIndex": 4,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $6^2$ : c'est $2$ multiplié $6$ fois par lui-même, $2^6$."
+			}
+		}
+	]
+}

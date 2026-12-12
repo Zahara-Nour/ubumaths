@@ -1,0 +1,437 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Utiliser l'espérance d'une loi dans un problème",
+	"description": "Gain moyen d'un jeu binomial (case), coût moyen avec une loi géométrique (case), mise équitable d'un dé, loi uniforme (case), prix équitable d'un billet, loi de Bernoulli (case), comparer deux méthodes géométriques, la plus sûre tirée au sort (choix)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour jouer, on paie ${{m}}~\\unit{€}$ puis on lance ${{n}}$ fois une fléchette ; chaque lancer touche la cible avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. Chaque lancer réussi rapporte ${{g}}~\\unit{€}$.\n\nLe nombre $X$ de lancers réussis suit la loi binomiale $\\mathcal{B}({{n}}\\,;{{eval:a/10;d}})$.\n\nCalcule le gain moyen du joueur (gains moins mise), en euros.\n\nGain moyen $=?$ €",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "5..30"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a*g/10-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a*g/10}}",
+							"message": "Tu as oublié la mise : le gain moyen, c'est le gain moyen des succès moins la mise de ${{m}}~\\unit{€}$.",
+							"label": "Mise oubliée"
+						},
+						{
+							"answer": "{{eval:n*a/10}}",
+							"message": "Tu as donné le nombre moyen de succès $n p$ : chaque succès rapporte ${{g}}~\\unit{€}$, multiplie par ${{g}}$ (puis retire la mise).",
+							"label": "np seul"
+						},
+						{
+							"answer": "{{eval:a*g/10-m;d}}",
+							"message": "Le nombre moyen de succès est $np = {{n}}\\times{{eval:a/10;d}}$, pas $p$ seul.",
+							"label": "p au lieu de np"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=np={{n}}\\times{{eval:a/10;d}}={{eval:n*a/10}}$ : en moyenne, ${{eval:n*a/10}}$ lancers réussis.",
+					"Gain moyen : ${{eval:n*a/10}}\\times{{g}}-{{m}}=\\textcolor{{{color:primary.0}}}{{{eval:n*a*g/10-m}}}$ €."
+				]
+			},
+			"hint": "Combien de lancers réussis en moyenne ($E(X)=np$) ? Que rapportent-ils ?",
+			"conditions": ["n*a*g/10 != m", "n*a/10 != n*a*g/10-m", "a*g/10-m != n*a/10"]
+		},
+		{
+			"statement": "Un laboratoire répète une réaction chimique jusqu'à ce qu'elle réussisse. Chaque essai réussit avec la probabilité $\\dfrac{1}{ {{d}} }$, indépendamment des autres, et coûte ${{c}}~\\unit{€}$.\n\nLe nombre $X$ d'essais suit la loi géométrique de paramètre $\\dfrac{1}{ {{d}} }$.\n\nCalcule le coût moyen, en euros, pour obtenir une réaction réussie.\n\nCoût moyen $=?$ €",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "4|5|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/d}}",
+							"message": "Tu as divisé le coût par ${{d}}$ : le nombre moyen d'essais est $\\dfrac{1}{p} = {{d}}$, on multiplie le coût d'un essai par ${{d}}$.",
+							"label": "Coût divisé"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "Tu as donné le nombre moyen d'essais : chaque essai coûte ${{c}}~\\unit{€}$, multiplie par ce coût.",
+							"label": "Nombre d'essais seul"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Tu as donné le coût d'un seul essai : il en faut ${{d}}$ en moyenne ($\\dfrac{1}{p}$).",
+							"label": "Un seul essai"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une loi géométrique de paramètre $p$, $E(X)=\\dfrac{1}{p}={{d}}$ : en moyenne ${{d}}$ essais.",
+					"Coût moyen : ${{d}}\\times{{c}}=\\textcolor{{{color:primary.0}}}{{{eval:c*d}}}$ €."
+				]
+			},
+			"hint": "Combien d'essais faut-il en moyenne ($E(X)=\\dfrac{1}{p}$) ? Combien coûte chacun ?",
+			"conditions": ["c != d"]
+		},
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces numérotées de $1$ à ${{n}}$, et le joueur gagne en euros le numéro obtenu. Le numéro $X$ suit la loi uniforme sur $\\{1, 2, \\ldots, {{n}}\\}$.\n\nQuelle mise rend ce jeu équitable (gain moyen égal à la mise) ? Réponds en euros.\n\nMise $=?$ €",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12|20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as pris le plus grand numéro : le gain moyen d'un dé à ${{n}}$ faces est $\\dfrac{ {{n}} + 1}{2}$.",
+							"label": "Plus grand numéro"
+						},
+						{
+							"answer": "{{eval:n/2}}",
+							"message": "Le gain moyen est $\\dfrac{1 + 2 + \\ldots + {{n}} }{ {{n}} } = \\dfrac{ {{n}} + 1}{2}$, pas $\\dfrac{ {{n}} }{2}$.",
+							"label": "n/2"
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"message": "Tu as additionné les numéros sans diviser par le nombre de faces, ${{n}}$.",
+							"label": "Somme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour la loi uniforme sur $\\{1, \\ldots, n\\}$ : $E(X)=\\dfrac{n+1}{2}$.",
+					"Ici $E(X)=\\dfrac{ {{n}}+1}{2}={{eval:(n+1)/2;d}}$ : le jeu est équitable pour une mise de $\\textcolor{{{color:primary.0}}}{{{eval:(n+1)/2;d}}}$ €."
+				]
+			},
+			"hint": "Le jeu est équitable quand la mise est égale au gain moyen $E(X)$ : que vaut $E(X)$ pour un dé ?"
+		},
+		{
+			"statement": "Une tombola vend des billets ; chaque billet est gagnant avec la probabilité $\\dfrac{1}{ {{d}} }$ et rapporte alors ${{eval:d*k}}~\\unit{€}$. On note $X$ la variable qui vaut $1$ si le billet est gagnant, $0$ sinon : $X$ suit la loi de Bernoulli de paramètre $\\dfrac{1}{ {{d}} }$.\n\nQuel prix du billet rend ce jeu équitable ? Réponds en euros.\n\nPrix $=?$ €",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "4|5|10|20"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*k}}",
+							"message": "Tu as donné le gain du billet gagnant : en moyenne, un billet rapporte $p\\times{{eval:d*k}}$ €.",
+							"label": "Gain du billet gagnant"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "Tu as donné ${{d}}$ : l'espérance de la loi de Bernoulli est $p = \\dfrac{1}{ {{d}} }$, à multiplier par le gain.",
+							"label": "d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=p=\\dfrac{1}{ {{d}} }$ ; le gain vaut ${{eval:d*k}}X$, de moyenne $\\dfrac{1}{ {{d}} }\\times{{eval:d*k}}={{k}}$ €.",
+					"Le jeu est équitable si le billet coûte le gain moyen : $\\textcolor{{{color:primary.0}}}{{{k}}}$ €."
+				]
+			},
+			"hint": "Que vaut l'espérance d'une loi de Bernoulli de paramètre $p$ ? Que rapporte un billet en moyenne ?",
+			"conditions": ["d != k"]
+		},
+		{
+			"statement": "Pour réparer une machine, on fait des tentatives jusqu'à la première réussite (tentatives indépendantes).\n\n- Avec la méthode A, une tentative coûte ${{ca}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{1}{ {{da}} }$.\n- Avec la méthode B, une tentative coûte ${{cb}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{1}{ {{db}} }$.\n\nQuelle méthode coûte le moins cher en moyenne ?\n\n```choix\n- La méthode {{if:r==0|B|A}}.\n- La méthode {{if:r==0|A|B}}.\n- Les deux coûtent autant en moyenne.\n- On ne peut pas le savoir sans faire l'expérience.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "lent",
+					"expression": "8|10"
+				},
+				{
+					"name": "sur",
+					"expression": "2..3"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				},
+				{
+					"name": "ca",
+					"expression": "eval:c+r*c"
+				},
+				{
+					"name": "cb",
+					"expression": "eval:2*c-r*c"
+				},
+				{
+					"name": "da",
+					"expression": "eval:lent-r*(lent-sur)"
+				},
+				{
+					"name": "db",
+					"expression": "eval:sur+r*(lent-sur)"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de tentatives suit une loi géométrique : en moyenne $\\dfrac{1}{p}$ tentatives, ${{da}}$ pour A et ${{db}}$ pour B.",
+					"Coût moyen : A, ${{da}}\\times{{ca}}={{eval:ca*da}}$ € ; B, ${{db}}\\times{{cb}}={{eval:cb*db}}$ €. $\\textcolor{{{color:primary.0}}}{\\text{La méthode {{if:r==0|B|A}}}}$ est la moins chère en moyenne, bien que chaque tentative coûte plus."
+				]
+			},
+			"hint": "Pour chaque méthode, multiplie le nombre moyen de tentatives $\\dfrac{1}{p}$ par le coût d'une tentative."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Binomiale : 10 × 0,3 × 4 − 5 = 7",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"a": "3",
+				"g": "4",
+				"m": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"a": "3",
+				"g": "4",
+				"m": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la mise : le gain moyen, c'est le gain moyen des succès moins la mise de $5~\\unit{€}$."
+			}
+		},
+		{
+			"description": "Erreur : np",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"a": "3",
+				"g": "4",
+				"m": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre moyen de succès $n p$ : chaque succès rapporte $4~\\unit{€}$, multiplie par $4$ (puis retire la mise)."
+			}
+		},
+		{
+			"description": "Binomiale négative : 10 × 0,1 × 2 − 20 = −18",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"a": "1",
+				"g": "2",
+				"m": "20"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Géométrique : 5 × 3 = 15",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : nombre d'essais",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre moyen d'essais : chaque essai coûte $3~\\unit{€}$, multiplie par ce coût."
+			}
+		},
+		{
+			"description": "Uniforme : dé à 6 faces, 3,5",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 6",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le plus grand numéro : le gain moyen d'un dé à $6$ faces est $\\dfrac{ 6 + 1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le gain moyen est $\\dfrac{1 + 2 + \\ldots + 6 }{ 6 } = \\dfrac{ 6 + 1}{2}$, pas $\\dfrac{6}{2}$."
+			}
+		},
+		{
+			"description": "Bernoulli : 2",
+			"variationIndex": 3,
+			"variables": {
+				"d": "10",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 20",
+			"variationIndex": 3,
+			"variables": {
+				"d": "10",
+				"k": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le gain du billet gagnant : en moyenne, un billet rapporte $p\\times20$ €."
+			}
+		},
+		{
+			"description": "Choix : B (r = 0)",
+			"variationIndex": 4,
+			"variables": {
+				"c": "3",
+				"lent": "10",
+				"sur": "2",
+				"r": "0",
+				"ca": "3",
+				"cb": "6",
+				"da": "10",
+				"db": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : A (r = 0)",
+			"variationIndex": 4,
+			"variables": {
+				"c": "3",
+				"lent": "10",
+				"sur": "2",
+				"r": "0",
+				"ca": "3",
+				"cb": "6",
+				"da": "10",
+				"db": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : A (r = 1)",
+			"variationIndex": 4,
+			"variables": {
+				"c": "3",
+				"lent": "8",
+				"sur": "3",
+				"r": "1",
+				"ca": "6",
+				"cb": "3",
+				"da": "3",
+				"db": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}
