@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, relecture validée._
+_Mis à jour le 2026-12-12, 30 modèles publiés._
 
-- **État** : 30 modèles rangés en prod, relecture validée par David ; `publier-lot` en simulation : 30 passent le
-  contrôle · **Prochaine action** : après la publication, worktree `series-1spe-exponentielle`, générer le fichier des
-  23 séries (`scripts/series/chapitres/1_SPE-exponentielle.json`, skill § 5), simulation, essai local · **En attente
-  de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-exponentielle --publier`
-  depuis le dépôt principal · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ·
-  **Worktree / branche** : aucun. Page à cocher : https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
+- **État** : les 30 modèles neufs sont **publiés** en prod (`publier-lot --publier` par David, 30/30) ·
+  **Prochaine action** : worktree `series-1spe-exponentielle` (sujet + `-fichier` si besoin), générateur du fichier des
+  23 séries sur le modèle de `docs/wip/questions/series-1spe-derivation-fichier.py` (composition validée ; ids des
+  publiés relevés en prod, des neufs dans leurs fichiers), `niveauxAcceptes: ["1_GEN"]`, simulation prod, essai local,
+  commande d'écriture pour David (skill § 5) · **En attente de David** : rien · **Pièges en cours** : modèle de
+  chapitre en `draft`, 0 chapitre de classe lié (la simulation listera 0 chapitre) · **Worktree / branche** : aucun.
+  Page à cocher : https://claude.ai/artifact/6wgU889s5zAwkzowAJLfqw
 
 ---
 
@@ -278,3 +279,4 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
   30 tagués, 30 en brouillon.
 - Relecture validée par David (2026-12-12, « je valide la relecture »). `publier-lot` en simulation contre la prod :
   30 brouillons passent le contrôle, aucune alerte de niveau.
+- 2026-12-12 : David a lancé `publier-lot --publier` : 30/30 publiés (statut relu en base).
