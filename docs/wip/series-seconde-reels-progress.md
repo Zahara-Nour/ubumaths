@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3922._
+_Mis à jour le 2026-12-13, après #3926._
 
-- **État** : lot des 19 modèles mergé (#3922) · **Prochaine action** : après la création des brouillons en prod,
-  commiter les ids, générer la migration de rangement (`migration-rangement.ts`), `security-auditor`, PR ·
-  **En attente de David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-rangement/scripts/create-questions.ts
---dir /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-rangement/scripts/questions/2-series-reels --publier`
-  · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
-  `ubumaths-wt-series-seconde-reels-rangement`, `data/series-seconde-reels-rangement`.
+- **État** : 19 brouillons créés en prod par David ; migration de rangement
+  `20261212231453_questions_2_series_reels_rangement_tags.sql` mergée (#3926 ; test rouge sans, vert avec ;
+  `security-auditor` sans finding bloquant) · **Prochaine action** : après `db:migrate`, vérifier en prod (19 nœuds,
+  19 tags), puis relecture dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate` ; ⚠️ une autre migration
+  attend aussi (`20261212231424_questions_tcomp_series_suites_rangement_tags.sql`, chantier `series-tcomp-suites`) :
+  `db:migrate` jouera les deux · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ·
+  **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ---
 
@@ -162,3 +163,4 @@ partie 3 → 13, 15, 16, 17, 18, 19.
   créés, page à cocher : seule alerte « sans point · sans nœud », attendue avant le rangement ; rendu vérifié à 390 px) ;
   PR #3922.
 - 2026-12-13 : #3922 mergée ; worktree de rangement ouvert ; création des brouillons en prod demandée à David.
+- 2026-12-13 : 19 brouillons créés en prod (David) ; migration de rangement mergée (#3926) ; `db:migrate` en attente, avec celle de `series-tcomp-suites`.
