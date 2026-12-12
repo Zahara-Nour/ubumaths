@@ -91,7 +91,7 @@ jamais moi) :
   existants reçoivent aussi le `created_at` de leur rang ;
 - les renommages validés (`update … set title = …, updated_at = now()`) ;
 - les **six sections** de chaque modèle neuf dans `chapter_sections` (`template_id`, `chapter_id` null,
-  `title`, `display_order`, `created_by`) : 1 Préparation · 2 Le cours · 3 Les exercices · 4 Méthodes ·
+  `title`, `display_order` ; pas de `created_by` dans cette table) : 1 Préparation · 2 Le cours · 3 Les exercices · 4 Méthodes ·
   5 Résumé · 6 Bilan.
 
 Ensuite, relire en lecture seule : N modèles, dans l'ordre, six sections chacun, titres exacts. Noter les ids
