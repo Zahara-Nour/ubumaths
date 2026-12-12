@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, PR 3 ouverte (raccourci « Ajouter au cahier de texte »)._
+_Mis à jour le 2026-12-12, après #3895._
 
-- **État** : PR 3 sur `feat/mon-travail-raccourci` : bouton « Ajouter au cahier de texte » de la page d'une fiche, modes de distribution renommés (« Ouvrir à un Bataillon » / « Donner à des élèves choisis »). Pas de migration. Revue + audit faits, aucun bloquant. Détail : § « PR 3 — fait ».
-- **Prochaine action** : merger la PR 3 si CI verte ; puis les autres types de contenu un par un (phase 0 chacun : Blocs d'abord, « publier = ouvrir » à confirmer par type).
+- **État** : PR 3 mergée (#3895) : raccourci « Ajouter au cahier de texte » sur la page d'une fiche, modes de distribution renommés, brouillon de distribution supprimé si l'activation échoue. Pas de migration. En prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 3 — fait ».
+- **Prochaine action** : les autres types de contenu un par un (phase 0 chacun ; Blocs d'abord, « publier = ouvrir » à confirmer par type).
 - **En attente de David** : rien.
-- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; le raccourci relit puis réécrit la liste entière (fenêtre d'écrasement si la séance est enregistrée au même instant, accepté, mono-prof) ; une distribution activée ne s'efface plus par l'API (elle vient en dernier) ; L188 : un sujet désigné par un encadré Évaluation reste ouvrable à une autre classe ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
-- **Worktree / branche** : `ubumaths-wt-mon-travail-raccourci` · `feat/mon-travail-raccourci`.
+- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; le raccourci relit puis réécrit la liste entière (écrasement possible si la séance est enregistrée au même instant, accepté) ; une distribution activée ne s'efface plus par l'API ; L188 (sujet d'un encadré Évaluation ouvrable à une autre classe) ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
+- **Worktree / branche** : aucun (prochaine PR : `ubumaths-wt-mon-travail-<sujet>` à créer).
 - **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
 
 ## 1. Origine
