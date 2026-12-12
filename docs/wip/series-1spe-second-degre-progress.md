@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, brouillons en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-12, après #3915._
 
-- **État** : 27 brouillons en prod (ids sur la branche) ; migration de rangement
-  `20261212202939_questions_1spe_series_second_degre_rangement_tags.sql`, test vert · **Prochaine action** : PR,
-  merge, puis `db:migrate` par David, relecture dans `/dev/modeles` · **En attente de David** : `db:migrate` après
-  le merge ; tag 1SPE-244 sur `f8ccc8b6` · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-1spe-second-degre`, `feat/series-1spe-second-degre`.
+- **État** : 27 brouillons en prod ; migration de rangement mergée (#3915), **pas encore jouée** · **Prochaine
+  action** : après `db:migrate`, vérifier en prod (27 rangés, 27 tagués), relecture par David dans `/dev/modeles`,
+  puis `publier-lot`, fichier des séries · **En attente de David** : `db:migrate` — une autre migration est aussi en
+  attente (`20261212201826_chapter_template_points_seconde`, autre chantier) ; tag 1SPE-244 sur `f8ccc8b6` ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun (worktree retiré par `pr:merger`) ; le prochain pour
+  le fichier des séries.
 
 ---
 
@@ -300,3 +301,6 @@ série restant rangée selon son groupe.
 - `security-auditor` (2026-12-12) : aucun finding bloquant (forme identique à la migration sœur, 27 ids seulement,
   gardes tout-ou-rien, aucun rangement écrasé, rollback juste ; prod mesurée : 27 brouillons sans nœud ni tag).
   Faible : la migration ne vérifie pas le statut brouillon (sans effet sur les accès).
+- PR #3915 mergée (CI verte, `pr:merger`), worktree et branche retirés. `migration list --linked` : deux migrations
+  en attente, la nôtre et `20261212201826_chapter_template_points_seconde` (autre chantier) → pas de `db:migrate`
+  de ma part, signalé à David.
