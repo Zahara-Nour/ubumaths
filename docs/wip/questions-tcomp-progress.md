@@ -6,16 +6,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 du lot 9 écrite (§ 17)._
+_Mis à jour le 2026-12-12, lot 9 écrit (§ 17), PR des fichiers à ouvrir._
 
-- **État** : lots 0a-8 publiés (175 / 179 points). Lot 8 « lois à densité » (§ 16) relu par David et publié le
-  2026-12-12.
-- **Prochaine action** : écrire le lot 9 « statistique » (S1-S4, § 17) une fois L39-L43 tranchées.
-- **En attente de David** : questions L39-L43 du § 17 (phase 0 du lot 9, le dernier).
+- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17, S1-S4) validé par David et écrit :
+  simulation verte, rendu vu dans `/dev/modeles` en base locale.
+- **Prochaine action** : PR des fichiers du lot 9 → merge → David crée les brouillons en prod → migration de rangement.
+- **En attente de David** : rien avant le merge ; ensuite `create-questions --publier` (brouillons en prod).
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-9`, `feat/questions-tcomp-9`.
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -806,3 +806,17 @@ voient. Personne ne gagne d'accès à une donnée ; personne ne perd rien.
   variation qui compare deux séries. [oui]
 - L43 S4 (327) : trois voies du BO, calculatrice, tableur et calcul (formules en Σ données, sans le mot
   « covariance »), plus b retrouvé par le point moyen ; ni Mayer ni jugé (P4), r non calculé (ltc-4). [oui]
+
+**Décisions (David, 2026-12-12)** : « je valide », les cinq recommandations L39-L43.
+
+Écrit : `docs/wip/questions/lot-tcomp-9-statistique.py` → `scripts/questions/tcomp-9-statistique/` (4 fichiers,
+champ `rangement`, niveaux 1-2-2-3). Simulation `create-questions` toute verte (54 specs) ; 491 formules distinctes des
+aperçus (`question:specs --apercu 40`) passées à `validateLatex` + accolades : 0 problème. Pièges vus : dans le
+tableau de S2, un salaire tiré à 45 k€ se confondait avec l'effectif cumulé 45 (erreur prévue « effectif ») →
+conditions `x5 != 45`, `x6 != 45` ; `\unit{k€}` n'existe pas → `\text{k€}` ; arrondi du rapport de S3 : tirages
+à égalité (…,x5) exclus par `mod(20*dneuf, 2*dun) != dun`. Le polygone n'a pas de lecture tracée des déciles
+(`lecture:` ne connaît que médiane et quartiles) : le corrigé le dit en texte. Essai en base locale (copie hors du
+dossier du lot) : 4 brouillons ; les copies à une variation n'ont pas été créées (refusées par le mode automatique) :
+rendu vu à la place dans `/dev/modeles` déplié (Playwright connecté en admin local) : n-uplets, listes de 20 et 25
+valeurs, tableau d'effectifs cumulés, polygone (10 % et 90 % sur des sommets), tableau des deux pays, écran de
+calculatrice, cellules du tableur, tableaux de la régression, virgules décimales ; 0 erreur de console.
