@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage validé._
+_Mis à jour le 2026-12-12, 14 modèles en prod._
 
-- **État** : découpage validé (14 chapitres neufs) · **Prochaine action** : relire en prod la création, puis
-  répartition des points (validation 2) · **En attente de David** : passage du script SQL de création · **Pièges
-  en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 14 modèles `2` créés en prod et relus · **Prochaine action** : migration de répartition (skill
+  `chapitres-niveau` § 4) · **En attente de David** : validation 2 (répartition proposée) + question d'accès ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -17,7 +17,7 @@ Skill `chapitres-niveau`, niveau `2`.
 Aucun modèle de chapitre `2`. Aucun fichier `scripts/series/chapitres/2-*.json`. (Un modèle sans niveau,
 « Le modèle quadratique - les fonctions polynômes du second degré », `grades = {}` : hors Seconde, pas touché.)
 
-306 points `2` non archivés :
+300 points `2` non archivés :
 
 | Rubrique                                                  | Points | Premier code |
 | --------------------------------------------------------- | ------ | ------------ |
@@ -84,5 +84,54 @@ positifs, situation phare du BO.
 
 ## Création en prod
 
-Script SQL (une transaction, garde 14 modèles / 84 sections) donné à David le 2026-12-12 ; `created_at` =
-2026-12-12 20:00:00 UTC + rang en secondes. En attente de son passage.
+Script SQL (une transaction, garde 14 modèles / 84 sections) passé par David le 2026-12-12 ; `created_at` =
+2026-12-12 20:00:00 UTC + rang en secondes. Relu en lecture seule : 14 modèles `draft`, `grades = {2}`, dans
+l'ordre, six sections chacun, titres exacts.
+
+| #   | id                                     |
+| --- | -------------------------------------- |
+| 1   | `ce0c5746-a661-42fa-9cd2-9e5f38aaec5e` |
+| 2   | `cba078c0-df82-4a8c-bc3f-8be528108081` |
+| 3   | `f7cfea35-469c-49f7-b233-4d374430abf6` |
+| 4   | `b84ee4d9-a6f8-4549-992a-9708bfeb47f4` |
+| 5   | `35bbd2f5-fc0d-48f7-a1df-c6549c407873` |
+| 6   | `9eb23326-de05-4de3-9adf-12c17027565a` |
+| 7   | `4b91988c-8224-46e6-9072-4cc6b6d30bb3` |
+| 8   | `c7424f00-a538-4254-a08b-74c2fdd5f73d` |
+| 9   | `ed666574-7068-4e80-bc6e-d5007aea392a` |
+| 10  | `aef53772-76b8-44d2-a2a4-0bd695ced66c` |
+| 11  | `468e3166-e709-4c7e-b4bb-65d96d25670f` |
+| 12  | `c68283e0-744f-4f6a-8db3-6f38ce7b080f` |
+| 13  | `2bd7ed41-9e2d-4a0f-af85-c648ecf52208` |
+| 14  | `bdd185ce-4efd-42dd-8d02-ee05c68b4548` |
+
+## Répartition des points proposée (validation 2, en attente)
+
+Rubrique entière → chapitre : Nombres réels → 1 · Arithmétique → 3 · Vecteurs → 6 · Variations → 8 (sauf
+exceptions) · Droites → 11 · Croisement → 13 · Probabilités → 14.
+
+Rubriques coupées :
+
+- **Algèbre** (37) : ch. 4 = 2-260, 261, 423, 262, 270, 271, 272, 273, 274, 275, 282, 283, 284, 285 · ch. 5 =
+  comparaisons additive / multiplicative 2-264, 425, 276, 427, 277, 428 · ch. 7 = 2-263, 424, 265, 266, 267, 278,
+  279, 429, 430, 280, 431, 432, 281, 286 · ch. 12 = 2-268, 426, 269.
+- **Représentation des fonctions** (47) : ch. 2 = 2-325, 326, 327, 331, 447, 495, 336, 448, 338, 452, 453, 454 ·
+  ch. 8 = fonction affine f(x) = k 2-339, 455, 456, 457 · ch. 10 = 2-329, 333, 334, 335 et les 20 points « f(x) =
+  k » des fonctions valeur absolue, carré, inverse, racine, cube (2-340 à 344, 458 à 472) · ch. 12 = 2-328, 330,
+  446, 337, 449, 450, 451.
+- **Information chiffrée et statistique** (24) : ch. 5 = 2-364 à 368, 478, 375 à 379 · ch. 9 = 2-369 à 372, 479,
+  480, 380, 481, 381, 482, 382, 483, 484.
+
+Exceptions de Variations (→ ch. 10) : 2-475, 354, 476, 355, 359, 360, 358, 363, 356, 477.
+
+Transversales :
+
+- **Vocabulaire et logique** (27) : ch. 1 = 2-201, 403, 202, 404, 405, 203, 204, 407, 210, 408, 217 · ch. 2 =
+  2-205 · ch. 3 = 2-208, 209, 211, 212, 214, 411, 215, 412, 216 · ch. 7 = 2-213, 409, 410 · ch. 14 = 2-406, 206, 207.
+- **Algorithmique, variables** (14) : ch. 3 = 2-221, 415 · ch. 4 = 2-218, 223, 219, 224, 220, 414, 225 · ch. 5 =
+  2-222, 226 · ch. 8 = 2-413, 227 · ch. 14 = 2-228.
+- **Algorithmique, fonctions** (8) : ch. 2 = 2-229, 231, 416, 232 · ch. 9 = 2-233, 417 · ch. 14 = 2-230, 234.
+- **Automatismes** (14) : ch. 1 = 2-502, 503 · ch. 2 = 2-491, 492 · ch. 4 = 2-489, 496 · ch. 5 = 2-501, 490 · ch.
+  6 = 2-401 · ch. 9 = 2-402 · ch. 14 = 2-497 à 500.
+
+Points par chapitre : 33 · 19 · 21 · 23 · 21 · 33 · 17 · 20 · 16 · 34 · 21 · 10 · 9 · 23 = 300.
