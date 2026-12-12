@@ -92,7 +92,9 @@ export async function readClassDistributions(
 	classId: string,
 	worksheetIds: readonly string[]
 ): Promise<Map<string, ClassDistribution[]>> {
-	const byWorksheet = new Map<string, ClassDistribution[]>();
+	// Chaque fiche demandée a sa liste, vide si elle n'est pas ouverte à la classe :
+	// l'éditeur distingue « pas encore ouverte » de « pas encore lue ».
+	const byWorksheet = new Map<string, ClassDistribution[]>(worksheetIds.map((id) => [id, []]));
 	if (worksheetIds.length === 0) return byWorksheet;
 
 	const { data, error } = await supabase
@@ -360,16 +362,26 @@ export async function countAutoDoneStudents(
 		if (membersError) throw new Error(membersError.message);
 		if (stored.error) throw new Error(stored.error.message);
 
-		// Repli de l'élève : la plus récente distribution active de la classe
-		const fallback = await readClassDistributions(
-			supabase,
-			entry.classId,
-			(stored.data ?? []).filter((r) => !r.assignment_id).map((r) => r.worksheet_id)
+		// Les fiches viennent du TEXTE de la ligne (une ligne écrite avant la PR 2
+		// n'a pas de lien) ; le lien enregistré choisit distribution et exercices,
+		// sinon repli de l'élève : la plus récente distribution active de la classe.
+		const storedBy = new Map(
+			(stored.data ?? []).map((r) => [`${r.homework_id}:${r.worksheet_id.toLowerCase()}`, r])
 		);
-		const links = (stored.data ?? []).map((r) => ({
-			homeworkId: r.homework_id,
-			assignmentId: r.assignment_id ?? fallback.get(r.worksheet_id)?.[0]?.id ?? null,
-			exerciseIds: r.exercise_ids
+		const cited = autoLines.flatMap((line) =>
+			citedWorksheets(line.content).map(({ worksheetId }) => ({
+				homeworkId: line.id,
+				worksheetId,
+				row: storedBy.get(`${line.id}:${worksheetId}`)
+			}))
+		);
+		const fallback = await readClassDistributions(supabase, entry.classId, [
+			...new Set(cited.filter((c) => !c.row?.assignment_id).map((c) => c.worksheetId))
+		]);
+		const links = cited.map((c) => ({
+			homeworkId: c.homeworkId,
+			assignmentId: c.row?.assignment_id ?? fallback.get(c.worksheetId)?.[0]?.id ?? null,
+			exerciseIds: c.row?.exercise_ids ?? null
 		}));
 
 		// Copie de chaque élève, par distribution : exercices de la déclinaison de son groupe

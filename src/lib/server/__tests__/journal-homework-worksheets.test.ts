@@ -6,7 +6,11 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { buildHomeworkWorksheets, countAutoDoneStudents } from '../journal-homework-worksheets.ts';
+import {
+	buildHomeworkWorksheets,
+	countAutoDoneStudents,
+	readClassDistributions
+} from '../journal-homework-worksheets.ts';
 
 // ============================================================================
 // MOCKS
@@ -121,6 +125,13 @@ describe('buildHomeworkWorksheets (points 1, 2, 11)', () => {
 		expect(line[0].exercise_ids).toBeNull();
 	});
 
+	it('readClassDistributions : une liste (vide) pour chaque fiche demandée', async () => {
+		const supabase = supabaseWith({ worksheet_assignments: [[RECENTE]] });
+		const lues = await readClassDistributions(supabase, CLASSE, [F1, F2]);
+		expect(lues.get(F1)?.map((d) => d.id)).toEqual(['d-recente']);
+		expect(lues.get(F2)).toEqual([]);
+	});
+
 	it('ligne sans fiche citée : rien', async () => {
 		const supabase = supabaseWith({ worksheet_assignments: [[]] });
 		expect(
@@ -198,6 +209,25 @@ describe('countAutoDoneStudents (point 6)', () => {
 			{ id: 'hw-1', content: cite(F1), dueDate: '2026-12-15' }
 		]);
 		expect(counts).toEqual({ 'hw-1': 2 });
+	});
+
+	it('ligne sans lien enregistré (écrite avant la PR 2) : la plus récente distribution', async () => {
+		readAssignmentGroups.mockResolvedValue([]);
+		fetchDistributionTrackLabels.mockResolvedValue(new Map([['t-main', new Map([['l-1', '1']])]]));
+		const supabase = supabaseWith({
+			class_members: [membres],
+			journal_homework_worksheets: [[]],
+			worksheet_assignments: [
+				[distribution('d-1', F1, '2026-12-01T00:00:00Z')],
+				{ worksheet_version_id: 'v-1', worksheet_track_id: 't-main' }
+			],
+			worksheet_exercises: [[{ id: 'l-1', exercise_id: 'ex-1' }]],
+			student_exercise_mastery: [[{ student_id: 'tom', exercise_id: 'ex-1' }]]
+		});
+		const counts = await countAutoDoneStudents(supabase, ENTRY, [
+			{ id: 'hw-1', content: cite(F1), dueDate: '2026-12-15' }
+		]);
+		expect(counts).toEqual({ 'hw-1': 1 });
 	});
 
 	it('ligne mixte : pas de compte automatique (les coches comptent)', async () => {

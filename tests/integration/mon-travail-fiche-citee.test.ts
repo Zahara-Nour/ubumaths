@@ -460,6 +460,23 @@ describe('Ce que l’élève apprend des fiches citées (points 3, 10, 11)', () 
 		]);
 	});
 
+	it('ligne sans lien enregistré (écrite avant la PR 2) : fiches lues dans son texte', async () => {
+		const ligne = (
+			await un<{ id: string }>(
+				`insert into public.journal_entry_homework (entry_id, content, due_date, display_order)
+				 values ($1, $2, current_date + 3, 0) returning id`,
+				[seanceId, cite(fiche, 'Finir ') + ' ' + cite(autreFiche)]
+			)
+		).id;
+		const lues = await fichesCitees(lea, [ligne]);
+		expect(lues.sort((a, b) => a.worksheet_id.localeCompare(b.worksheet_id))).toEqual(
+			[
+				{ homework_id: ligne, worksheet_id: fiche, assignment_id: distRecente, exercise_ids: null },
+				{ homework_id: ligne, worksheet_id: autreFiche, assignment_id: null, exercise_ids: null }
+			].sort((a, b) => a.worksheet_id.localeCompare(b.worksheet_id))
+		);
+	});
+
 	it('fiche jamais ouverte à la classe : la ligne, sans distribution', async () => {
 		const ligne = await poserLigne(seanceId, autreFiche, null);
 		expect(await fichesCitees(lea, [ligne])).toEqual([

@@ -285,7 +285,8 @@ grant execute on function public.set_journal_entry_homework(uuid, jsonb) to auth
 -- 4. Ce que l'élève apprend des fiches citées par ses lignes
 -- -----------------------------------------------------------------------------
 -- Pour chacune des lignes données que l'appelant voit (même règle que la
--- coche : `student_can_check_journal_homework`), chaque fiche citée — sauf un
+-- coche : `student_can_check_journal_homework`), chaque fiche citée par son
+-- texte — sauf un
 -- sujet d'évaluation encore caché — avec la distribution qui l'ouvre :
 --   * la distribution retenue par la ligne ;
 --   * à défaut (NULL), la plus récente distribution ACTIVE de la fiche à la
@@ -312,17 +313,20 @@ begin
 		raise exception 'trop de travaux demandes' using errcode = '22023';
 	end if;
 
+	-- Les fiches citées viennent du TEXTE de la ligne (une ligne écrite avant
+	-- cette migration n'a pas de lien) ; le lien enregistré ne fait que choisir
+	-- la distribution et les exercices.
 	return query
 	select
-		l.homework_id,
-		l.worksheet_id,
+		h.id,
+		c.worksheet_id,
 		coalesce(
 			l.assignment_id,
 			(
 				select wa.id
 				from public.worksheet_assignments wa
 				join public.worksheet_assignment_classes wac on wac.assignment_id = wa.id
-				where wa.worksheet_id = l.worksheet_id
+				where wa.worksheet_id = c.worksheet_id
 					and wac.class_id = e.class_id
 					and wa.status = 'active'
 				order by wa.available_from desc nulls last, wa.assigned_at desc
@@ -330,12 +334,15 @@ begin
 			)
 		),
 		l.exercise_ids
-	from public.journal_homework_worksheets l
-	join public.journal_entry_homework h on h.id = l.homework_id
+	from public.journal_entry_homework h
 	join public.class_journal_entries e on e.id = h.entry_id
-	where l.homework_id = any (p_homework_ids)
-		and public.student_can_check_journal_homework(l.homework_id)
-		and not (l.worksheet_id = any (public.unreleased_assessment_worksheets(array[l.worksheet_id])));
+	cross join lateral unnest(public.cited_worksheet_ids(h.content)) as c (worksheet_id)
+	left join public.journal_homework_worksheets l
+		on l.homework_id = h.id
+		and l.worksheet_id = c.worksheet_id
+	where h.id = any (p_homework_ids)
+		and public.student_can_check_journal_homework(h.id)
+		and not (c.worksheet_id = any (public.unreleased_assessment_worksheets(array[c.worksheet_id])));
 end;
 $$;
 
