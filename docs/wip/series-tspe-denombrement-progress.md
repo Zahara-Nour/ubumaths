@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et composition proposés._
+_Mis à jour le 2026-12-12, découpage et composition validés._
 
-- **État** : découpage et composition publiés sur une seule page (validations 1 et 2 réunies) · **Prochaine
-  action** : après la validation, phase 0 du lot des 21 modèles à écrire · **En attente de David** : verdicts de la
-  page https://claude.ai/artifact/Jc4mBFM86X8rwYEVRxPmbj et les 3 questions ci-dessous · **Pièges en cours** :
-  modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« je valide », les 3 recommandations comprises) ; phase 0 du lot des
+  21 modèles proposée · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree
+  `series-tspe-denombrement`, écrire le générateur `docs/wip/questions/series-tspe-denombrement.py` · **En attente de
+  David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié
+  · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -68,7 +69,88 @@ et tirages (3 modèles de 2de).
 2. Démonstrations, Algorithmes et bilan de la partie 2 rangés sur la branche « Dénombrement » ? Recommandation : oui.
 3. Préparation : deux séries de 2de, `niveauxPreparation: ["2"]` ? Recommandation : oui.
 
+### Réponse de David (2026-12-12)
+
+« Je valide », en réponse au message qui reprenait les trois recommandations : **1. oui**
+(`niveauxAcceptes: ["T_COMP"]` pour `71a12f45`) ; **2. oui** (Démonstrations, Algorithmes et bilan de la partie 2
+sur la branche « Dénombrement ») ; **3. oui** (Préparation P1, P2 de 2de, `niveauxPreparation: ["2"]`).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-12)
+
+21 modèles neufs, en brouillon, `grades: T_SPE`, un point par modèle (codes de prod). Formes : **Cours** = choix,
+vrai/faux, et 4 cartes à retourner, chacune un modèle à part (`courseCard`, non évaluable) ; **Méthodes** = choix
+**simple** de la démarche, jamais de calcul ; **Démonstration** = étapes à compléter (cases) + étapes à ranger ;
+**Problèmes** = cases. Chaque variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreurs
+prévues. Titres choisis distincts des modèles de la prod. Question d'accès : personne ne lit rien de neuf
+(brouillons, visibles des seuls admin et prof).
+
+**A. Principes additif et multiplicatif · Cours** (+ `71a12f45` ×3 → 6)
+
+1. Carte « principe additif (réunion d'ensembles deux à deux disjoints) et principe multiplicatif (Card(A × B)) » — TSPE-305
+2. Card(A ∪ B) = Card A + Card B : quand ? (choix ; 2 var. : énoncé général, deux ensembles donnés qui se
+   chevauchent → la somme compte deux fois l'intersection) — TSPE-305
+3. Produit cartésien : quels sont les éléments de A × B (couples (a ; b), a ∈ A, b ∈ B ; pièges : ensembles
+   {a ; b}, couples dans le mauvais ordre) et combien y en a-t-il (choix, 2 var.) — TSPE-540 (rangé sous
+   « produit cartésien », nœud du point)
+
+**B. k-uplets et parties d'un ensemble · Cours** (+ `3ebbca97` ×3 → 5)
+
+1. Carte « nombre de k-uplets d'un ensemble à n éléments : nᵏ ; nombre de parties : 2ⁿ » — TSPE-307
+2. Compter les parties d'un ensemble à n éléments : à quoi les associer ? (choix, 3 var. : mots binaires de
+   longueur n, chemins d'un arbre à n niveaux, issues de n épreuves de Bernoulli) — TSPE-544
+
+**C. Arrangements et permutations · Cours** (3 → ~4)
+
+1. Carte « n! ; k-uplets d'éléments distincts : n(n − 1)…(n − k + 1) = n!/(n − k)! ; permutations : n! » — TSPE-309
+2. Nombre de k-uplets d'éléments distincts d'un ensemble à n éléments : la bonne formule (pièges nᵏ, (n choose k),
+   k!) (choix, 2 var. : forme produit, forme factorielles) — TSPE-309
+3. Permutation : ce qu'elle est, combien il y en a, pourquoi 0! = 1 (choix, 3 var.) ×2 — TSPE-311
+
+**D. Combinaisons · Cours** (3 → ~5)
+
+1. Carte « combinaison de k éléments = partie à k éléments ; (n choose k) = n(n − 1)…(n − k + 1)/k! =
+   n!/((n − k)! k!) » — TSPE-312
+2. Vrai ou faux : l'ordre compte-t-il ? {a ; b} = {b ; a}, (a ; b) ≠ (b ; a), une main de cartes est une
+   combinaison (3 var.) ×2 — TSPE-312
+3. Représenter une combinaison : mot de n lettres avec k lettres A ; chemin du quadrillage avec k pas vers la
+   droite (choix, 2 var.) ×2 — TSPE-545
+
+**E. Coefficients binomiaux et triangle de Pascal · Cours** (+ `4dcbae71` → 4)
+
+1. Carte « (n choose 0), (n choose 1), (n choose 2), symétrie, relation de Pascal, triangle de Pascal » —
+   TSPE-547 (point sans modèle)
+2. Relation de Pascal : laquelle est juste (pièges : produit, indices décalés) ; quelle case du triangle elle
+   donne (choix, 2 var.) — TSPE-316
+3. Symétrie : (n choose k) est égal à… ; pourquoi (choisir k éléments, c'est laisser les n − k autres) (choix,
+   2 var.) — TSPE-315
+
+**F. Démonstrations du cours** (+ `185496e9` ×4, `3ca56be0` ×4 → 12)
+
+1. Démontrer par dénombrement que la somme des (n choose k), k de 0 à n, vaut 2ⁿ : compter les parties de E selon
+   leur nombre d'éléments (3 var. d'étapes à compléter, cases ; 1 var. d'étapes à ranger) ×4 — TSPE-320
+
+**G. Reconnaître les objets à dénombrer · Méthodes** (+ `f796ffc0` ×3 → 9)
+
+1. « Au moins un » : par quoi passer ? (compter le contraire « aucun », le retirer du total) (choix simple,
+   3 var. : comité, code, main) ×2 — TSPE-318
+2. « Exactement k de ceci et le reste de cela » : quel calcul ? produit de deux combinaisons (pièges : somme,
+   une seule combinaison, nᵏ) (choix simple, 2 var.) ×2 — TSPE-318
+3. Quelle représentation pour ce problème ? arbre (choix successifs), tableau à double entrée (deux critères),
+   diagramme (ensembles qui se chevauchent) (choix simple, 3 var.) ×2 — TSPE-317
+
+**H. Dénombrer en situation · Problèmes** (+ `c3f70ab6` ×3 → 6)
+
+1. Informatique : nombre d'octets (2⁸), de mots de passe de k caractères, de ceux qui contiennent au moins un
+   chiffre (case, 3 var.) — TSPE-319
+2. Génétique : codons (4³ = 64), séquences de n bases qui commencent par une base imposée (case, 2 var.) — TSPE-319
+3. Jeux : tournoi à n équipes, matchs aller simple (n choose 2) et aller-retour n(n − 1) ; mains de 5 cartes avec
+   exactement une paire de rois (case, 3 var.) — TSPE-319
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, A3, B2 ; partie 2 → C2, C3, D2,
+D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, 31 points relevés, 45 modèles exportés et lus variation par variation ;
   découpage et composition publiés sur une seule page.
+- 2026-12-12 : découpage et composition validés par David en une fois ; phase 0 du lot des 21 modèles proposée.
