@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la publication du lot._
+_Mis à jour le 2026-12-13, après #3928._
 
-- **État** : 19 modèles publiés (David) ; fichier `scripts/series/chapitres/2-nombres-reels.json` (26 séries, dont 3 de
-  Préparation) généré par `docs/wip/questions/series-seconde-reels-fichier.py`, commité sur la branche ; simulation
-  prod : 26 prêtes ; essai local OK · **Prochaine action** : après l'écriture, vérifier en prod (26 séries, 26
-  rattachements, 3 dans la section Préparation), commiter les ids, PR, merge ; puis cocher le ch. 1 dans
-  `seconde-progress.md` · **En attente de David** :
-  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-series/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-seconde-reels-series/scripts/series/chapitres/2-nombres-reels.json --publier`
-  · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié (0 publication attendue) · **Worktree /
-  branche** : `ubumaths-wt-series-seconde-reels-series` · `data/series-seconde-reels-series`.
+- **État** : chantier fini : 19 modèles publiés, 26 séries en prod (23 + 3 de Préparation), rattachées au modèle de
+  chapitre (vérifié : 3 en Préparation, aucune série typée sans notion ni partie) ; ch. 1 coché dans
+  `seconde-progress.md` · **Prochaine action** : archiver ce journal · **En attente de David** : rien ·
+  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -37,7 +33,7 @@ Préparation : modèles publiés de 5e (droite graduée, comparer), 4e (racines 
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-12)
 
-Données : [`questions/series-seconde-reels-composition.py`](questions/series-seconde-reels-composition.py)
+Données : [`questions/series-seconde-reels-composition.py`](../../wip/questions/series-seconde-reels-composition.py)
 (23 séries + 3 de Préparation, modèles × quantité, à écrire, notes, écartés). Page à cocher, une fiche par série :
 https://claude.ai/artifact/RjhaECxJjUkBaCr9E281sM (capacité `db`, page brute de `page-a-cocher.ts` sur 57 modèles,
 regroupée par série par un script jetable du scratchpad).
@@ -173,3 +169,4 @@ partie 3 → 13, 15, 16, 17, 18, 19.
   Piège d'essai : un modèle de chapitre local créé en SQL ne recopie pas sa section « Préparation » dans le chapitre
   lié (l'appli le fait) → séries de Préparation en « Non classé » ; corrigé à la main (`source_id`). Groupe sans nom
   (« arrondis et ordres de grandeur ») affiché en minuscules → nom de groupe posé, avec la majuscule.
+- 2026-12-13 : séries écrites en prod par David (26 enregistrées, 26 rattachées, 0 publication) ; vérifié en prod ; ids commités, #3928 mergée.

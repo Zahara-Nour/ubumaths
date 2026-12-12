@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition proposée._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : découpage validé ; composition proposée (validation 2), page à cocher publiée · **Prochaine action** :
-  réponse de David à la composition, puis phase 0 du lot (21 modèles) · **En attente de David** : validation 2
-  (questions Q5 à Q7) · **Pièges en cours** : 2 brouillons d'angles associés « littéraux » (`174e202b`, `dc4b8d08`)
-  écartés par l1s-3, à ne pas reprendre · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés ; phase 0 du lot proposée (21 modèles) · **Prochaine action** :
+  réponse de David à la phase 0, puis worktree `series-1spe-trigonometrie`, générateur, essai local ·
+  **En attente de David** : validation 3 (Q6, Q7 reposées) · **Pièges en cours** : 2 brouillons d'angles associés
+  « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3, à ne pas reprendre · **Worktree / branche** : aucun
+  (journal sur `main`).
 
 ---
 
@@ -164,3 +165,91 @@ Recommandations (à valider) :
 - **Q5** : les 21 modèles à écrire, tels que listés (A à J) ?
 - **Q6** : E2 (lien avec le triangle rectangle) en Cours, ou le laisser à la Préparation de 3e ?
 - **Q7** : J2 (distance entre deux villes du même méridien, R = 6 400 km) : contexte gardé, ou trop loin du BO ?
+
+## Réponse de David sur la composition (2026-12-13)
+
+« Je valide » : composition validée telle que listée, 18 séries, 21 modèles à écrire (Q5). Q6 (E2 en Cours) et Q7
+(J2, méridien) **sans réponse explicite** : reposées avec la phase 0 ; ils restent dans le lot tels que listés
+d'ici là.
+
+## Lot des modèles : phase 0 (validation 3)
+
+**21 modèles neufs**, en brouillon, `grades: ['1_SPE']`, un point de 1re spé par modèle, rangés sous le nœud de
+leur point. Marqueur « question de cours » sur les Cours et les Méthodes ; **4 cartes** (`courseCard`, modèles à
+part, jamais en bilan). Chaque variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreurs
+prévues. Méthodes : choix simple ou étapes à ranger, jamais de calcul. Valeurs numériques seulement, aucune
+simplification littérale (l1s-3). Figures du cercle par le bloc `trig` quand l'énoncé en a besoin. Pas de variable
+`e`. Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Radians et longueur d'arc · Cours** (2)
+
+1. Radian : un angle au centre de 1 rad intercepte un arc de longueur égale au rayon ; π rad = 180° ; sur le cercle
+   trigonométrique, l'arc associé à x (0 ⩽ x ⩽ 2π) mesure x — choix, 3 var. — 1SPE-409
+2. Carte : cercle trigonométrique (rayon 1, sens direct, longueur 2π), radian, longueur d'arc ℓ = r × θ — 1SPE-303
+
+**B. Radians et longueur d'arc · Méthodes** (2)
+
+1. Convertir : quelle opération ? degrés → radians, multiplier par π/180 ; radians → degrés, multiplier par 180/π
+   (remplacer π par 180) ; pièges : inverser le rapport, oublier π — choix simple, 4 var. — 1SPE-409
+2. Longueur d'un arc d'angle donné en degrés sur un cercle de rayon r : étapes à ranger (convertir l'angle en
+   radians, écrire ℓ = r × θ, remplacer, calculer) — 1SPE-408
+
+**C. Image d'un réel sur le cercle · Cours** (2)
+
+1. Enroulement : x et x + 2kπ ont la même image ; image de π, de π/2, de −π/2 ; la mesure principale est dans
+   ]−π ; π] — choix, 3 var. — 1SPE-304
+2. Carte : enroulement de la droite sur le cercle, image d'un réel, même point à 2π près — 1SPE-304
+
+**D. Image d'un réel sur le cercle · Méthodes** (2)
+
+1. Placer l'image de 17π/6 (et de −11π/4) : étapes à ranger (retirer des tours de 2π, écrire le reste comme
+   π − π/6 ou autre repère, partir de I dans le bon sens, placer) — 2 var. — 1SPE-306
+2. Deux réels ont-ils la même image ? Démarche : calculer leur différence et regarder si c'est un multiple de 2π ;
+   pièges : comparer les numérateurs, « multiple de π suffit » — choix simple, 3 var. — 1SPE-304
+
+**E. Cosinus et sinus d'un réel · Cours** (4)
+
+1. Définition : cos x est l'abscisse, sin x l'ordonnée du point image ; −1 ⩽ cos x ⩽ 1 ; cos²x + sin²x = 1 — choix,
+   3 var. — 1SPE-305
+2. Lien avec le triangle rectangle (Q6) : pour x dans ]0 ; π/2[, M image de x, H son projeté sur l'axe des
+   abscisses : cos x = OH/OM, côté adjacent sur hypoténuse ; sin x = HM/OM — choix, 2 var. — 1SPE-305
+3. Signe de cos x et de sin x selon le quart de cercle où se trouve le point (x dans ]π/2 ; π[, ]−π/2 ; 0[…) —
+   choix, 4 var. — 1SPE-305
+4. Carte : cos et sin d'un réel, tableau des valeurs remarquables (0, π/6, π/4, π/3, π/2) — 1SPE-410
+
+**F. Cosinus et sinus d'un réel · Applications** (1)
+
+1. Cosinus et sinus des réels dont l'image est sur un axe (π, −π/2, 3π/2, 5π, −3π, 7π/2), lus sur le cercle —
+   deux cases, 4 var. — 1SPE-410
+
+**G. Angles associés · Cours** (2)
+
+1. Symétries du cercle : l'image de −x est la symétrique de celle de x par rapport à l'axe des abscisses ; π − x,
+   par rapport à l'axe des ordonnées ; π + x, par rapport à O — choix, 3 var. — 1SPE-307
+2. Carte : angles associés sur le cercle ; cos et sin de −x, π − x, π + x illustrés sur x = π/6 (valeurs
+   numériques) — 1SPE-307
+
+**H. Angles associés · Méthodes** (2)
+
+1. Pour calculer cos(5π/6) (ou sin(7π/6), cos(−π/3), sin(2π/3)) : quel réel remarquable et quelle symétrie ? —
+   choix simple, 4 var. — 1SPE-307
+2. Calculer cos(−2π/3) et sin(−2π/3) : étapes à ranger (placer le point, repérer le réel remarquable associé π/3,
+   lire les signes selon le quart de cercle, conclure) — 1SPE-307
+
+**J. Trigonométrie en situation · Problèmes** (4, Saisie, en contexte)
+
+1. Roue de vélo de rayon r cm : distance parcourue en n tours, puis pour un angle de rotation donné en radians —
+   case, 3 var. — 1SPE-408
+2. Arc sur la Terre (Q7) : deux villes du même méridien, latitudes en degrés, distance le long du méridien
+   (R = 6 400 km, arrondie au km) — case, 2 var. — 1SPE-409
+3. Aiguille des minutes de longueur ℓ cm : angle balayé en radians en m minutes, longueur parcourue par la pointe —
+   case, 3 var. — 1SPE-409
+4. Grande roue de rayon R, axe à la hauteur R : la nacelle est repérée par un réel remarquable θ (départ en bas
+   pour θ = −π/2), hauteur h = R + R sin θ en valeur exacte — case, 3 var. — 1SPE-305
+
+### Questions (validation 3)
+
+- **Q6 (reposée)** : E2 (cos x = côté adjacent sur hypoténuse dans le triangle OHM) en Cours du chapitre, ou laissé
+  à la Préparation de 3e ?
+- **Q7 (reposée)** : J2 (distance le long d'un méridien) gardé, ou remplacé par un autre contexte de longueur
+  d'arc (piste circulaire d'un stade, par exemple) ?
