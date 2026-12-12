@@ -153,11 +153,12 @@ afterEach(() => {
  *   - exercise_assignments (1x)
  *   - exercises (1x, only when exercise rows exist)
  *   - exercise_completions (1x, only when exercise rows exist)
- *   - worksheet_assignment_classes (1x, seulement si l'élève a des classes)
- *   - worksheet_assignments (up to 2x: class + direct)
- *   - worksheet_assignment_students (1x)
+ *   - worksheet_assignment_students (1x : seules les fiches données à l'élève
+ *     lui-même entrent dans « Mon travail », ADR 0053)
+ *   - worksheet_assignments (1x, only when the student has direct links)
+ *   - rpc student_assignment_views / student_worksheet_line_labels, puis
+ *     worksheet_exercises (sa copie : version et déclinaison de son groupe)
  *   - worksheets (1x, only when worksheet rows exist)
- *   - worksheet_exercises (1x, only when worksheet rows exist)
  *   - student_exercise_mastery (1x, only when the worksheets have exercises)
  *   - python_exercise_assignments (1x)
  *   - python_exercises (1x, only when python rows exist)
@@ -171,12 +172,6 @@ function queueEmptyBaseline(mock: MockSupabase, classIds: string[] = []) {
 	);
 	mock.enqueue('evaluation_assignments', []);
 	mock.enqueue('exercise_assignments', []);
-	// Les affectations de classe passent par la JONCTION : la colonne historique
-	// `worksheet_assignments.class_id` ne portait que la première classe, et une
-	// fiche distribuée par une seconde classe n'apparaissait pas dans « Mon
-	// travail ».
-	mock.enqueue('worksheet_assignment_classes', []);
-	mock.enqueue('worksheet_assignments', []); // class-scoped
 	mock.enqueue('worksheet_assignment_students', []);
 	mock.enqueue('python_exercise_assignments', []);
 }
@@ -186,33 +181,49 @@ function queueEmptyBaseline(mock: MockSupabase, classIds: string[] = []) {
 // ============================================================================
 
 describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', () => {
-	/** Prépare une fiche assignée à la classe, avec 2 exercices. */
-	function queueWorksheetWithTwoExercises(mock: MockSupabase, masteryRows: unknown[]) {
+	/**
+	 * Une fiche donnée à l'élève LUI-MÊME, deux exercices dans la version ; sa
+	 * copie (déclinaison de son groupe) en garde `lignes`.
+	 */
+	function queueDirectWorksheet(
+		mock: MockSupabase,
+		masteryRows: unknown[],
+		lignes: string[] = ['l-1', 'l-2']
+	) {
 		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
 		mock.enqueue('evaluation_assignments', []);
 		mock.enqueue('exercise_assignments', []);
-		// La jonction désigne l'affectation ; la colonne historique ne décide plus.
-		mock.enqueue('worksheet_assignment_classes', [{ assignment_id: 'wa-1', class_id: CLASS_A }]);
+		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-1' }]);
 		mock.enqueue('worksheet_assignments', [
 			{
 				id: 'wa-1',
 				worksheet_id: 'w-1',
-				class_id: CLASS_A,
+				worksheet_version_id: 'v-1',
 				title: 'Fiche fractions',
 				status: 'active',
 				closes_at: null,
 				assigned_at: '2026-01-01T00:00:00Z'
 			}
 		]);
-		mock.enqueue('worksheet_assignment_students', []);
+		mock.enqueueRpc('student_assignment_views', [
+			{
+				assignment_id: 'wa-1',
+				worksheet_version_id: 'v-1',
+				worksheet_track_id: 't-1',
+				guidance_level: 'guided'
+			}
+		]);
+		mock.enqueueRpc(
+			'student_worksheet_line_labels',
+			lignes.map((id, n) => ({ worksheet_exercise_id: id, label: String(n + 1) }))
+		);
+		mock.enqueue('worksheet_exercises', [
+			{ id: 'l-1', exercise_id: 'ex-1', worksheet_version_id: 'v-1' },
+			{ id: 'l-2', exercise_id: 'ex-2', worksheet_version_id: 'v-1' }
+		]);
 		mock.enqueue('python_exercise_assignments', []);
 		mock.enqueue('worksheets', [{ id: 'w-1', title: 'Fiche fractions' }]);
-		mock.enqueue('worksheet_exercises', [
-			{ worksheet_id: 'w-1', exercise_id: 'ex-1' },
-			{ worksheet_id: 'w-1', exercise_id: 'ex-2' }
-		]);
 		mock.enqueue('student_exercise_mastery', masteryRows);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '1re spé' }]);
 	}
 
 	it('marque la fiche « faite » quand tous ses exercices sont auto-évalués', async () => {
@@ -220,7 +231,7 @@ describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', ()
 		const older = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
 		const latest = new Date(Date.now() - 1 * 24 * 3600 * 1000).toISOString();
 		const mock = createMockSupabase();
-		queueWorksheetWithTwoExercises(mock, [
+		queueDirectWorksheet(mock, [
 			{ exercise_id: 'ex-1', updated_at: older },
 			{ exercise_id: 'ex-2', updated_at: latest }
 		]);
@@ -235,9 +246,7 @@ describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', ()
 
 	it('laisse la fiche « à faire » quand un seul exercice reste non positionné', async () => {
 		const mock = createMockSupabase();
-		queueWorksheetWithTwoExercises(mock, [
-			{ exercise_id: 'ex-1', updated_at: new Date().toISOString() }
-		]);
+		queueDirectWorksheet(mock, [{ exercise_id: 'ex-1', updated_at: new Date().toISOString() }]);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 		const all = [...inbox.doneRecently, ...inbox.noDeadline, ...inbox.late];
@@ -247,32 +256,38 @@ describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', ()
 		expect(item?.doneAt).toBeNull();
 	});
 
-	it('laisse la fiche « à faire » quand elle ne contient aucun exercice', async () => {
+	it('compte sur la déclinaison de l’élève : un exercice hors de sa copie n’empêche pas « fait »', async () => {
+		// Défaut corrigé (PR 2) : la version entière était comptée, et un élève
+		// dont la déclinaison a moins d'exercices n'atteignait jamais « fait ».
+		const at = new Date(Date.now() - 1 * 24 * 3600 * 1000).toISOString();
 		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [{ assignment_id: 'wa-1', class_id: CLASS_A }]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-1',
-				worksheet_id: 'w-1',
-				class_id: CLASS_A,
-				title: 'Fiche vide',
-				status: 'active',
-				closes_at: null,
-				assigned_at: '2026-01-01T00:00:00Z'
-			}
-		]);
-		mock.enqueue('worksheet_assignment_students', []);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('worksheets', [{ id: 'w-1', title: 'Fiche vide' }]);
-		mock.enqueue('worksheet_exercises', []);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '1re spé' }]);
+		queueDirectWorksheet(mock, [{ exercise_id: 'ex-1', updated_at: at }], ['l-1']);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+		const item = inbox.doneRecently.find((i) => i.source === 'worksheet');
+		expect(item?.status).toBe('done');
+	});
+
+	it('laisse la fiche « à faire » quand sa copie ne contient aucun exercice', async () => {
+		const mock = createMockSupabase();
+		queueDirectWorksheet(mock, [], []);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 		const all = [...inbox.doneRecently, ...inbox.noDeadline, ...inbox.late];
 		expect(all.find((i) => i.source === 'worksheet')?.status).toBe('todo');
+	});
+
+	it('une fiche distribuée à la CLASSE n’entre pas dans « Mon travail » (Q13)', async () => {
+		// Elle l'ouvre ; seul le cahier de texte la met dans « Mon travail ».
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+		const all = [...inbox.thisWeek, ...inbox.noDeadline, ...inbox.late, ...inbox.later];
+		expect(all.filter((i) => i.source === 'worksheet')).toEqual([]);
+		expect(mock.calls('worksheet_assignment_classes')).toBe(0);
+		// Aucune fiche nommée : la table des affectations n'est même pas lue
+		expect(mock.calls('worksheet_assignments')).toBe(0);
 	});
 });
 
@@ -336,23 +351,8 @@ describe('getStudentWorkInbox — A1 (direct + class fan-out)', () => {
 		mock.enqueue('exercises', [{ id: 'ex-1', title: 'Exo direct' }]);
 		mock.enqueue('exercise_completions', []);
 
-		// Worksheet via class + direct (one of each, different ids)
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-class', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-class',
-				worksheet_id: 'w-1',
-				class_id: CLASS_A,
-				assigned_at: ISO.twoDaysAgo,
-				closes_at: null,
-				status: 'active',
-				title: null,
-				created_by: 'teacher-1',
-				created_at: ISO.twoDaysAgo
-			}
-		]);
+		// Worksheet direct seulement : une fiche distribuée à la classe n'entre
+		// pas dans « Mon travail » (ADR 0053, Q13)
 		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-direct' }]);
 		mock.enqueue('worksheet_assignments', [
 			{
@@ -367,10 +367,7 @@ describe('getStudentWorkInbox — A1 (direct + class fan-out)', () => {
 				created_at: ISO.twoDaysAgo
 			}
 		]);
-		mock.enqueue('worksheets', [
-			{ id: 'w-1', title: 'Fiche classe' },
-			{ id: 'w-2', title: 'Fiche directe' }
-		]);
+		mock.enqueue('worksheets', [{ id: 'w-2', title: 'Fiche directe' }]);
 
 		// Python direct (1 item)
 		mock.enqueue('python_exercise_assignments', [
@@ -398,26 +395,18 @@ describe('getStudentWorkInbox — A1 (direct + class fan-out)', () => {
 			...inbox.doneRecently
 		];
 		const ids = allItems.map((i) => `${i.source}:${i.itemId}`).sort();
-		expect(ids).toEqual([
-			'assessment:a-1',
-			'exercise:ex-1',
-			'python:py-1',
-			'worksheet:w-1',
-			'worksheet:w-2'
-		]);
+		expect(ids).toEqual(['assessment:a-1', 'exercise:ex-1', 'python:py-1', 'worksheet:w-2']);
 
 		// Each source was queried
 		expect(mock.calls('evaluation_assignments')).toBe(1);
 		expect(mock.calls('exercise_assignments')).toBe(1);
-		// Worksheet path always queries class-scoped + direct-by-id (when student has direct links)
-		expect(mock.calls('worksheet_assignments')).toBe(2);
+		// Fiches : seulement celles données à l'élève lui-même
+		expect(mock.calls('worksheet_assignments')).toBe(1);
 		expect(mock.calls('python_exercise_assignments')).toBe(1);
 
-		// Worksheet invariant: aggregator never derives "done"/"viewed" for
-		// worksheets — project decision after `20251212125938_simplify_worksheet_assignments.sql`.
-		// Guards against accidental re-introduction of completion fields.
+		// Aucune auto-évaluation : la fiche reste « à faire »
 		const worksheets = allItems.filter((i) => i.source === 'worksheet');
-		expect(worksheets).toHaveLength(2);
+		expect(worksheets).toHaveLength(1);
 		for (const w of worksheets) {
 			expect(w.status).toBe('todo');
 			expect(w.viewed).toBe(false);
@@ -1018,135 +1007,9 @@ describe('getStudentWorkInbox — dedup precedence (direct over class)', () => {
 		expect(inbox.thisWeek[0].assignmentId).toBe('aa-direct');
 		expect(inbox.thisWeek[0].classId).toBeNull();
 	});
-
-	it('keeps the direct assignment when the same worksheet is reachable via class AND a direct link', async () => {
-		// Two distinct worksheet_assignments rows for the same worksheet:
-		// one class-scoped (matched by class membership), one direct (matched by
-		// worksheet_assignment_students). Dedup keys on (source, worksheet_id),
-		// the direct one (classId === null) must win.
-		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-class', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-class',
-				worksheet_id: 'w-shared',
-				class_id: CLASS_A,
-				assigned_at: ISO.tenDaysAgo,
-				closes_at: ISO.threeDaysFromNow,
-				available_from: null,
-				status: 'active',
-				title: null,
-				created_by: 'teacher-1',
-				created_at: ISO.tenDaysAgo
-			}
-		]);
-		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-direct' }]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-direct',
-				worksheet_id: 'w-shared',
-				class_id: null,
-				assigned_at: ISO.twoDaysAgo,
-				closes_at: ISO.threeDaysFromNow,
-				available_from: null,
-				status: 'active',
-				title: 'Fiche directe',
-				created_by: 'teacher-1',
-				created_at: ISO.twoDaysAgo
-			}
-		]);
-		mock.enqueue('worksheets', [{ id: 'w-shared', title: 'Fiche partagee' }]);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '3eme A' }]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-		expect(inbox.thisWeek).toHaveLength(1);
-		expect(inbox.thisWeek[0].source).toBe('worksheet');
-		expect(inbox.thisWeek[0].itemId).toBe('w-shared');
-		expect(inbox.thisWeek[0].assignmentId).toBe('wa-direct');
-		expect(inbox.thisWeek[0].classId).toBeNull();
-	});
-
-	it('nomme la classe de l’ÉLÈVE sur une fiche distribuée par la classe', async () => {
-		// La classe vient de la jonction, restreinte par la RLS aux classes de
-		// l'élève. La colonne historique `worksheet_assignments.class_id` nommait la
-		// PREMIÈRE classe de l'affectation, dont il pouvait n'être pas membre.
-		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-class', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-class',
-				worksheet_id: 'w-1',
-				assigned_at: ISO.twoDaysAgo,
-				closes_at: ISO.threeDaysFromNow,
-				available_from: null,
-				status: 'active',
-				title: null,
-				created_by: 'teacher-1',
-				created_at: ISO.twoDaysAgo
-			}
-		]);
-		mock.enqueue('worksheet_assignment_students', []);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('worksheets', [{ id: 'w-1', title: 'Fiche classe' }]);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '3eme A' }]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-		expect(inbox.thisWeek).toHaveLength(1);
-		expect(inbox.thisWeek[0].classId).toBe(CLASS_A);
-		expect(inbox.thisWeek[0].className).toBe('3eme A');
-	});
-
-	it('la MÊME affectation atteinte par la classe et nommément reste « directe », puce comprise', async () => {
-		// Une seule row d'affectation, touchée par les deux voies. Le départage
-		// porte sur `via`, pas sur `classId` : faire porter le départage à la
-		// classe affichée donnerait `classId` non nul aux deux candidats, aucune
-		// règle ne se déclencherait, et l'item retenu deviendrait arbitraire.
-		//
-		// La puce de classe, elle, est CONSERVÉE : l'affectation vise bien la
-		// classe de l'élève, et le fait qu'il y soit aussi nommé ne l'efface pas.
-		const row = {
-			id: 'wa-mixte',
-			worksheet_id: 'w-mixte',
-			assigned_at: ISO.twoDaysAgo,
-			closes_at: ISO.threeDaysFromNow,
-			available_from: null,
-			status: 'active',
-			title: null,
-			created_by: 'teacher-1',
-			created_at: ISO.twoDaysAgo
-		};
-		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-mixte', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [row]);
-		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-mixte' }]);
-		mock.enqueue('worksheet_assignments', [row]);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('worksheets', [{ id: 'w-mixte', title: 'Fiche mixte' }]);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '3eme A' }]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-		expect(inbox.thisWeek).toHaveLength(1);
-		expect(inbox.thisWeek[0].assignmentId).toBe('wa-mixte');
-		expect(inbox.thisWeek[0].via).toBe('direct');
-		expect(inbox.thisWeek[0].classId).toBe(CLASS_A);
-		expect(inbox.thisWeek[0].className).toBe('3eme A');
-	});
+	// Fiches : une distribution vise une classe OU des élèves choisis, jamais les
+	// deux (ADR 0054), et seule la seconde entre dans « Mon travail » (ADR 0053,
+	// Q13) : plus de doublon classe / nommé à départager.
 });
 
 describe('getStudentWorkInbox — python notebooks', () => {
@@ -1545,5 +1408,140 @@ describe('getStudentWorkInbox — travaux du cahier de texte', () => {
 
 		expect(inbox.thisWeek[0].content).not.toMatch(/\[\[point:/);
 		expect(inbox.thisWeek[0].content).toMatch(/Exercice 3/);
+	});
+});
+
+describe('getStudentWorkInbox — fiche citée par un travail à faire (ADR 0053, PR 2)', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const FICHE = '11111111-1111-4111-8111-111111111111';
+	const cite = `[[worksheet:${FICHE}|Dérivées 2]]`;
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	function homeworkRow(content: string, doneAt: string | null = null) {
+		return {
+			homework_id: 'hw-1',
+			entry_id: 'entry-1',
+			class_id: CLASS_A,
+			class_name: '3e A',
+			class_grade: '3',
+			entry_date: dateOf(-1),
+			entry_published: true,
+			content,
+			due_date: dateOf(3),
+			display_order: 0,
+			done_at: doneAt
+		};
+	}
+
+	/** Une ligne qui cite la fiche ; distribution `wa-1` ouverte ou non ; exercices positionnés. */
+	async function inboxWith(options: {
+		content: string;
+		open?: boolean;
+		positioned?: string[];
+		checkedAt?: string | null;
+		assignmentId?: string | null;
+	}) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(options.content, options.checkedAt ?? null)
+		]);
+		mock.enqueueRpc('get_my_journal_homework_worksheets', [
+			{
+				homework_id: 'hw-1',
+				worksheet_id: FICHE,
+				assignment_id: options.assignmentId === undefined ? 'wa-1' : options.assignmentId,
+				exercise_ids: null
+			}
+		]);
+		if (options.open !== false) {
+			mock.enqueueRpc('student_assignment_views', [
+				{
+					assignment_id: 'wa-1',
+					worksheet_version_id: 'v-1',
+					worksheet_track_id: 't-1',
+					guidance_level: 'guided'
+				}
+			]);
+			mock.enqueueRpc('student_worksheet_line_labels', [
+				{ worksheet_exercise_id: 'l-1', label: '1' },
+				{ worksheet_exercise_id: 'l-2', label: '2' }
+			]);
+			mock.enqueue('worksheet_exercises', [
+				{ id: 'l-1', exercise_id: 'ex-1', worksheet_version_id: 'v-1' },
+				{ id: 'l-2', exercise_id: 'ex-2', worksheet_version_id: 'v-1' }
+			]);
+			mock.enqueue(
+				'student_exercise_mastery',
+				(options.positioned ?? []).map((exercise_id) => ({
+					exercise_id,
+					updated_at: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+				}))
+			);
+		}
+		return getStudentWorkInbox(mock.client, STUDENT);
+	}
+
+	const every = (inbox: Awaited<ReturnType<typeof inboxWith>>) => [
+		...inbox.late,
+		...inbox.thisWeek,
+		...inbox.later,
+		...inbox.noDeadline,
+		...inbox.doneRecently
+	];
+
+	it('ligne qui ne fait que citer : « fait » automatique quand la fiche est faite (point 4)', async () => {
+		const inbox = await inboxWith({ content: cite, positioned: ['ex-1', 'ex-2'] });
+		expect(inbox.doneRecently.map((i) => i.itemId)).toEqual(['hw-1']);
+		expect(inbox.doneRecently[0].citedWorksheets).toMatchObject({
+			automatic: true,
+			notOpen: false,
+			progress: { done: 2, total: 2 },
+			links: { [FICHE]: '/dashboard/student/worksheets/wa-1' }
+		});
+	});
+
+	it('ligne qui ne fait que citer : la coche de l’élève ne compte pas', async () => {
+		const inbox = await inboxWith({
+			content: cite,
+			positioned: ['ex-1'],
+			checkedAt: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+		});
+		const [item] = every(inbox);
+		expect(item.status).toBe('todo');
+		expect(item.citedWorksheets?.progress).toEqual({ done: 1, total: 2 });
+	});
+
+	it('ligne mixte : l’élève coche, la carte montre l’avancement (points 5, 8)', async () => {
+		const inbox = await inboxWith({
+			content: `Finir ${cite}`,
+			positioned: ['ex-1'],
+			checkedAt: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+		});
+		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0].citedWorksheets).toMatchObject({
+			automatic: false,
+			progress: { done: 1, total: 2 }
+		});
+	});
+
+	it('fiche pas encore ouverte : sans lien, « pas encore ouverte », jamais faite (point 10)', async () => {
+		const inbox = await inboxWith({ content: cite, open: false, assignmentId: null });
+		const [item] = every(inbox);
+		expect(item.status).toBe('todo');
+		expect(item.citedWorksheets).toMatchObject({
+			automatic: true,
+			notOpen: true,
+			links: { [FICHE]: null },
+			progress: { done: 0, total: 0 }
+		});
+	});
+
+	it('distribution retenue qui ne lui est pas ouverte : même chose (point 12)', async () => {
+		const inbox = await inboxWith({ content: cite, open: false });
+		const [item] = every(inbox);
+		expect(item.citedWorksheets?.notOpen).toBe(true);
+		expect(item.citedWorksheets?.links[FICHE]).toBeNull();
 	});
 });

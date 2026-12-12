@@ -102,6 +102,13 @@ describe('resolveHomeworkItems — identifiant de ligne (ADR 0053)', () => {
 		expect(items).toEqual([{ id, content: '<p>Exercice 12</p>', dueDate: PROCHAIN_COURS }]);
 	});
 
+	it('garde le choix de distribution des fiches citées (ADR 0053, PR 2)', () => {
+		const choices = { '11111111-1111-4111-8111-111111111111': 'd-1' };
+		const { items } = resolve_([{ id: null, content: '<p>Fiche</p>', dueDate: null, choices }]);
+
+		expect(items[0].choices).toEqual(choices);
+	});
+
 	it('une ligne neuve part sans identifiant', () => {
 		const { items } = resolve_([{ id: null, content: '<p>Neuve</p>', dueDate: null }]);
 
