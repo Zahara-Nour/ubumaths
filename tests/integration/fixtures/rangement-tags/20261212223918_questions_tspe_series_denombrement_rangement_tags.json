@@ -1,0 +1,196 @@
+{
+	"migration": "supabase/migrations/20261212223918_questions_tspe_series_denombrement_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "469b3b9b-039b-4b0f-855d-61292672e26c",
+			"title": "Cours : principe additif et principe multiplicatif",
+			"fichier": "A1-cours-carte-principes-additif-multiplicatif.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "principes additif et multiplicatif",
+			"points": ["TSPE-305"]
+		},
+		{
+			"id": "e2467b24-30bc-4a7c-88cb-bed6bd879492",
+			"title": "Cours : quand ajouter les cardinaux de deux ensembles",
+			"fichier": "A2-cours-quand-ajouter-les-cardinaux.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "principes additif et multiplicatif",
+			"points": ["TSPE-305"]
+		},
+		{
+			"id": "21822e75-6946-4fd5-a2df-4b2227f511d6",
+			"title": "Cours : éléments et cardinal d'un produit cartésien",
+			"fichier": "A3-cours-elements-du-produit-cartesien.json",
+			"branche": "Ensembles",
+			"notion": "Cardinal et produit cartésien",
+			"sousNotion": "produit cartésien",
+			"points": ["TSPE-540"]
+		},
+		{
+			"id": "bf7c214c-5096-4fe3-9cc7-1b4edac9fd33",
+			"title": "Cours : nombre de k-uplets et de parties d'un ensemble",
+			"fichier": "B1-cours-carte-k-uplets-et-parties.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "k-uplets",
+			"points": ["TSPE-307"]
+		},
+		{
+			"id": "8ea76767-ec2e-466c-8426-7d45dc0e7386",
+			"title": "Cours : associer les parties d'un ensemble à des mots binaires",
+			"fichier": "B2-cours-parties-mots-binaires-chemins.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "parties d'un ensemble",
+			"points": ["TSPE-544"]
+		},
+		{
+			"id": "55847c37-ee59-4744-8584-07daf70c90ec",
+			"title": "Cours : k-uplets d'éléments distincts et permutations",
+			"fichier": "C1-cours-carte-k-uplets-distincts-permutations.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "arrangements",
+			"points": ["TSPE-309"]
+		},
+		{
+			"id": "290ace67-1df4-490d-9e21-ee2b81e7a7c5",
+			"title": "Cours : la formule des k-uplets d'éléments distincts",
+			"fichier": "C2-cours-formule-k-uplets-distincts.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "arrangements",
+			"points": ["TSPE-309"]
+		},
+		{
+			"id": "ec108a57-d8bd-41e9-9c2f-6460063efb05",
+			"title": "Cours : permutations d'un ensemble et 0!",
+			"fichier": "C3-cours-permutations-et-zero-factorielle.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "permutations",
+			"points": ["TSPE-311"]
+		},
+		{
+			"id": "7d645e1a-2899-44ce-b701-1741a4b8e4cf",
+			"title": "Cours : combinaisons et formule du coefficient binomial",
+			"fichier": "D1-cours-carte-combinaisons.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "combinaisons",
+			"points": ["TSPE-312"]
+		},
+		{
+			"id": "ff26099d-e693-46bf-a24e-966ee05d0a64",
+			"title": "Cours : combinaison ou liste ordonnée (vrai ou faux)",
+			"fichier": "D2-cours-vrai-faux-ordre-et-combinaisons.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "combinaisons",
+			"points": ["TSPE-312"]
+		},
+		{
+			"id": "a764137a-2de4-4ff1-b297-084399ee19ad",
+			"title": "Cours : représenter une combinaison par un mot ou un chemin",
+			"fichier": "D3-cours-combinaison-mot-ou-chemin.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "combinaisons",
+			"points": ["TSPE-545"]
+		},
+		{
+			"id": "c65d8590-caea-4a3d-b3b2-49c4769d32b9",
+			"title": "Cours : valeurs, symétrie et relation de Pascal des coefficients binomiaux",
+			"fichier": "E1-cours-carte-coefficients-binomiaux-pascal.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "triangle de Pascal",
+			"points": ["TSPE-547"]
+		},
+		{
+			"id": "9b11c40f-2f6f-4247-afc9-313d489d720a",
+			"title": "Cours : reconnaître la relation de Pascal",
+			"fichier": "E2-cours-relation-de-pascal.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "triangle de Pascal",
+			"points": ["TSPE-316"]
+		},
+		{
+			"id": "cbe5b289-b2f9-495c-9439-fbd5f5642bef",
+			"title": "Cours : symétrie des coefficients binomiaux",
+			"fichier": "E3-cours-symetrie-coefficients-binomiaux.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "coefficients binomiaux",
+			"points": ["TSPE-315"]
+		},
+		{
+			"id": "e3ec30cc-58ee-430e-bb8a-2d2e1dae87dc",
+			"title": "Démontrer que la somme des coefficients binomiaux vaut 2 puissance n",
+			"fichier": "F1-demonstration-somme-des-coefficients-binomiaux.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "parties d'un ensemble",
+			"points": ["TSPE-320"]
+		},
+		{
+			"id": "e2ccbd07-a7b9-4d80-83f5-04eb9f1bf482",
+			"title": "Méthode : dénombrer avec « au moins un »",
+			"fichier": "G1-methode-au-moins-un.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-318"]
+		},
+		{
+			"id": "c923756d-838e-4614-ba1f-450018e81209",
+			"title": "Méthode : dénombrer avec « exactement » dans deux groupes",
+			"fichier": "G2-methode-exactement-k-produit-de-combinaisons.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-318"]
+		},
+		{
+			"id": "ded7cf3a-0385-4858-818d-8a32a0bca68b",
+			"title": "Méthode : choisir un arbre, un tableau ou un diagramme",
+			"fichier": "G3-methode-arbre-tableau-ou-diagramme.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-317"]
+		},
+		{
+			"id": "6af4b7a4-0e98-4d3b-9b10-cf8976379eaf",
+			"title": "Dénombrer en informatique : mots binaires et mots de passe",
+			"fichier": "H1-probleme-denombrer-en-informatique.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "be10397e-5cd9-44b2-bebd-0cefd53a2d76",
+			"title": "Dénombrer en génétique : séquences de bases",
+			"fichier": "H2-probleme-denombrer-en-genetique.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "d3d0a901-15fc-4fea-ac7f-ffdd47d8e13f",
+			"title": "Dénombrer dans les jeux : tournois et mains de cartes",
+			"fichier": "H3-probleme-denombrer-dans-les-jeux.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

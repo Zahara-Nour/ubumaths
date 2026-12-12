@@ -4,10 +4,9 @@
 
 _Mis à jour le 2026-12-12, lot des 21 modèles écrit._
 
-- **État** : phase 0 validée ; 21 modèles écrits (`scripts/questions/tspe-series-denombrement/`), specs vertes,
-  simulés contre la prod (21 à créer), essayés en base locale · **Prochaine action** : après la création des
-  brouillons en prod, migration de rangement (`migration-rangement.ts`) + test, PR · **En attente de David** :
-  `create-questions --publier` sur le dossier du worktree · **Pièges en cours** : modèle de chapitre en `draft`,
+- **État** : 21 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement écrite, test vert,
+  PR ouverte · **Prochaine action** : merger la PR, puis `db:migrate` par David, relecture dans `/dev/modeles` ·
+  **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre en `draft`,
   0 chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tspe-denombrement`,
   `data/series-tspe-denombrement`.
 
@@ -171,9 +170,17 @@ D3, E2, E3 ; partie 3 → G1, G2, G3, H1, H2, H3.
   relecture → remplacé par `'` à l'écriture ; un mot binaire dans `$…$` s'affiche groupé comme un nombre (« 01 010 »)
   → hors des `$`.
 
+## Brouillons en prod et migration de rangement (2026-12-12)
+
+- David a créé les 21 brouillons en prod (`create-questions --publier`) : 21 créés, 0 mis à jour.
+- `migration-rangement.ts` : 21 modèles « rangé », aucun refus →
+  `20261212223918_questions_tspe_series_denombrement_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert. Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, 31 points relevés, 45 modèles exportés et lus variation par variation ;
   découpage et composition publiés sur une seule page.
 - 2026-12-12 : découpage et composition validés par David en une fois ; phase 0 du lot des 21 modèles proposée.
 - 2026-12-12 : phase 0 validée ; worktree ouvert ; 21 modèles écrits, simulés, essayés en local.
+- 2026-12-12 : 21 brouillons créés en prod par David ; migration de rangement écrite, test vert.
