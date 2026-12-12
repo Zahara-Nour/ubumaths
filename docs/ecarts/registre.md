@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V282 · L188 · M80 · C68 · D52 · T40 · E104
+Derniers numéros : V282 · L189 · M80 · C68 · D52 · T40 · E104
 
 ## Écarts
 
@@ -621,3 +621,4 @@ Derniers numéros : V282 · L188 · M80 · C68 · D52 · T40 · E104
 - L188 · bug latent · cahier · une fiche désignée comme sujet par un encadré Évaluation peut être ouverte à une autre classe (« L'ouvrir à la classe » du cahier et du raccourci « Ajouter au cahier de texte ») : ses élèves l'ouvrent avant l'évaluation ; le refus par type (assessment, exam) ne la voit pas ; 0 cas en prod le 2026-12-12 ; correctif : fonction lisible par le prof « sujet pas encore rendu » (migration) et refus dans open-worksheet et add-worksheet (audit mon-travail PR 3) · preuve : à la main · à faire
 - V281 · bug visible · mathAST · q^{k−1} − q^k tapé pour un attendu q^{k−1}(1 − q) est jugé faux (incorrect), alors que (1 − q)q^{k−1} est juste : égalité non vue quand l'exposant contient une variable ; modèle tcomp-7 DM5 (TCOMP-307), dont la consigne demande la forme factorisée · preuve : à la main · à faire
 - V282 · bug visible · modèles de questions · 32 modèles publiés en prod écrivent « d\'un », « l\'équation » (apostrophe échappée par une chaîne brute Python du générateur) : l'élève voit la barre oblique, vu dans l'aperçu de /dev/modeles (2026-12-13) ; liste : select id, title from question_templates where variations::text like '%\\''%' · preuve : à la main · à faire
+- L189 · bug latent · tests d'intégration · aucun effet pour l'élève ; le test du carnet de liaison (tests/integration/carnet-de-liaison.test.ts) échoue s'il tourne dans la première minute après minuit à Paris : la carte « échue aujourd'hui » est posée à Date.now() − 60 s, qui tombe la veille, et compte en retard (overdue 3 au lieu de 2). Vu sur la CI de #3919 (2026-12-12, 00 h 00 à Paris), vert à la relance · preuve : commande `test -f tests/integration/carnet-de-liaison.test.ts && ! grep -q "Date.now() - 60_000" tests/integration/carnet-de-liaison.test.ts` · à faire
