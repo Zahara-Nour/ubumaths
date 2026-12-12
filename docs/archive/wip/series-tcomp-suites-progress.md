@@ -32,7 +32,7 @@ complémentaires (celles de Tle spé parlent de comparaison et de q négatif), d
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-12)
 
-Données : [`questions/series-tcomp-suites-composition.py`](questions/series-tcomp-suites-composition.py)
+Données : [`questions/series-tcomp-suites-composition.py`](../../wip/questions/series-tcomp-suites-composition.py)
 (22 séries + 1 de Préparation, modèles × quantité, à écrire, notes). Page à cocher, une fiche par modèle rangée
 par série : https://claude.ai/artifact/5BxRAEiaQmVmzappzh8ac9 (capacité `db`, page brute de `page-a-cocher.ts`
 regroupée par un script jetable).
