@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, découpage et composition validés._
 
-- **État** : découpage + composition proposés à David sur une seule page (validations 1 et 2) · **Prochaine action** :
-  après sa validation, phase 0 du lot (16 modèles à écrire) · **En attente de David** : validation de la page
-  https://claude.ai/artifact/TuEJYpMCru6PrF7hBty8rG et des 3 questions ci-dessous · **Pièges en cours** : titres de
-  groupe choisis pour ne pas reprendre ceux du ch. 1 (« Opérations », « Comparaison et encadrement »…) ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés par David (3 recommandations comprises) ; phase 0 du lot (16 modèles)
+  proposée · **Prochaine action** : après sa validation, worktree `../ubumaths-wt-series-tspe-limites`, générateur
+  `docs/wip/questions/series-tspe-limites.py` → `scripts/questions/tspe-series-limites/` · **En attente de David** :
+  validation de la phase 0 · **Pièges en cours** : D1 tagué TSPE-403 (TSPE-399 est sur le nœud « opérations ») ;
+  titres de groupe distincts de ceux du ch. 1 · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -71,3 +71,78 @@ Préparation : « Fonctions de référence » (4 modèles de 2de), « Calculer a
 2. « Pour aller plus loin » : `6248e597` (branches infinies) a une variation sur 4 avec ln, vu au ch. 7. Le garder ×2 ?
    Recommandation : oui.
 3. Préparation : deux séries, `niveauxPreparation: ["2", "1_SPE"]` ? Recommandation : oui.
+
+### Réponse de David (2026-12-13)
+
+« oui », en réponse au message qui reprenait les trois recommandations : **1. oui** (`niveauxAcceptes: ["T_COMP"]`
+pour les cinq cours de Tle complémentaire et `c7aa6bcf`) ; **2. oui** (`6248e597` ×2 dans « Pour aller plus loin ») ;
+**3. oui** (Préparation, `niveauxPreparation: ["2", "1_SPE"]`). Découpage et composition validés.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+16 modèles neufs, en brouillon, `grades: T_SPE`, un point par modèle (codes de prod), rangés sous le nœud de leur
+série (le point est sur ce nœud ou sur sa notion). Formes : **Cours** = choix, vrai/faux, et 7 cartes à retourner,
+chacune un modèle à part (`courseCard`, non évaluable) ; **Méthodes** = choix **simple** de la démarche, jamais de
+calcul, ou étapes à ranger ; **Problèmes** = cases. Chaque variation a un coup de pouce ; chaque case d'écriture
+mathématique, ses erreurs prévues. Titres choisis distincts des modèles de la prod. Question d'accès : personne ne lit
+rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Limite en l'infini · Cours** (nœud « Limites de fonctions »)
+
+1. Carte « limite finie ℓ, +∞, −∞ d'une fonction en +∞ et en −∞ (f(x) aussi proche de ℓ, aussi grand qu'on veut,
+   dès que x est assez grand) ; limite ℓ ⇒ asymptote y = ℓ » — TSPE-397
+2. Vrai ou faux (3 var. : une fonction croissante sur ℝ tend forcément vers +∞ — faux ; une fonction peut n'avoir
+   aucune limite en +∞, x ↦ cos x — vrai ; une courbe peut couper son asymptote horizontale — vrai) ×2 — TSPE-572
+
+**B. Limite en un point · Cours** (nœud « limite en un point »)
+
+1. Carte « limite en a, à gauche (x → a, x < a) et à droite (x → a, x > a) ; limite infinie en a ⇒ asymptote
+   x = a » — TSPE-573
+2. Vrai ou faux (3 var. : « x → a, x > a » se lit « à droite » ; limites à gauche et à droite différentes ⇒ pas de
+   limite en a ; 1/x a une limite en 0 — faux) ×2 — TSPE-573
+
+**C. Asymptotes · Cours** (nœud « asymptotes »)
+
+1. Carte « asymptote horizontale y = b ⇔ limite b en +∞ ou −∞ ; asymptote verticale x = a ⇔ limite infinie en a »
+   — TSPE-398
+2. Choix (2 var. : lim f = +∞ quand x → 2 ⇒ asymptote x = 2 ; lim f = 3 en +∞ ⇒ asymptote y = 3 ; pièges : axes
+   inversés, « pas d'asymptote », x = 3) ×2 — TSPE-398
+
+**D. Limites des fonctions de référence · Cours** (nœud « limites usuelles »)
+
+1. Carte « limites de xⁿ (n pair, n impair) en ±∞, de 1/xⁿ en ±∞ et en 0, de √x en +∞, de eˣ en ±∞ » — TSPE-403
+   (TSPE-399 est sur le nœud « opérations » : il refuserait le rangement sous « limites usuelles »)
+
+**E. Opérations sur les limites · Cours** (nœud « opérations »)
+
+1. Carte « limites d'une somme, d'un produit, d'un quotient ; formes indéterminées ∞ − ∞, 0 × ∞, ∞/∞, 0/0 » — TSPE-401
+
+**F. Formes indéterminées · Méthodes** (nœud « formes indéterminées »)
+
+1. « Face à cette limite, quelle méthode ? » opérations directes, factoriser par le terme prépondérant, croissances
+   comparées, encadrement, quantité conjuguée (choix simple, 5 var., une par méthode) ×3 — TSPE-583
+2. « Terme prépondérant : par quoi factoriser ? » polynôme (le plus haut degré), quotient de polynômes (en haut et en
+   bas), somme avec eˣ (eˣ) (choix simple, 3 var.) ×2 — TSPE-583
+3. « Encadrement : ranger les étapes » partir de −1 ≤ cos x ≤ 1 (ou sin x), multiplier ou diviser par une quantité
+   positive, conclure par les gendarmes (étapes à ranger, 2 var.) ×2 — TSPE-582
+
+**G. Limites par comparaison · Cours** (nœud « comparaison et encadrement »)
+
+1. Carte « théorèmes de comparaison (f ≥ g et g → +∞ ⇒ f → +∞ ; f ≤ g et g → −∞ ⇒ f → −∞) et théorème des
+   gendarmes, pour les fonctions » — TSPE-400
+
+**H. Croissances comparées · Cours** (nœud « croissances comparées »)
+
+1. Carte « eˣ/xⁿ → +∞ en +∞ ; xⁿe⁻ˣ → 0 en +∞ ; xⁿeˣ → 0 en −∞ : l'exponentielle l'emporte » — TSPE-405
+2. Choix (3 var. : limite de xⁿ/eˣ en +∞, de xeˣ en −∞, de eˣ/x en +∞ ; pièges : forme indéterminée, +∞ ↔ 0) ×2
+   — TSPE-580
+
+**I. Comportement à long terme · Problèmes** (nœud « Limites de fonctions »)
+
+1. Population logistique N(t) = a/(1 + b e^(−kt)) : limite en +∞, et à quoi elle correspond (capacité du milieu)
+   (case, 2 var.) — TSPE-581
+2. Chute avec frottements v(t) = V(1 − e^(−kt)) : vitesse limite (case), et ce que dit l'asymptote y = V (choix)
+   (2 var.) — TSPE-581
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, B2, C2 ; partie 2 → F1, F2, F3, H2,
+I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'une carte).
