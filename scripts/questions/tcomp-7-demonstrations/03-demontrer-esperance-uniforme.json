@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-305"
+	},
+	"title": "Démontrer l'espérance de la loi uniforme sur {1, …, n}",
+	"description": "Démonstration à trous : écriture de E(X) (choix), somme 1 + 2 + … + n (case), simplification (n + 1)/2 (case), exemple de jetons (case) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$ : $P(X=k)=\\dfrac{1}{n}$ pour tout $k$ de $1$ à $n$. On démontre que $E(X)=\\dfrac{n+1}{2}$.\n\nQuelle écriture de $E(X)$ est juste ?\n\n```choix\n- $E(X)=\\dfrac{1}{n}\\left(1+2+\\cdots+n\\right)$\n- $E(X)=1+2+\\cdots+n$\n- $E(X)=n\\left(1+2+\\cdots+n\\right)$\n- $E(X)=\\dfrac{1}{n}\\left(1\\times2\\times\\cdots\\times n\\right)$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=1\\times\\dfrac{1}{n}+2\\times\\dfrac{1}{n}+\\cdots+n\\times\\dfrac{1}{n}$ : chaque valeur multipliée par sa probabilité.",
+					"On met $\\dfrac{1}{n}$ en facteur : $\\textcolor{{{color:primary.0}}}{E(X)=\\dfrac{1}{n}\\left(1+2+\\cdots+n\\right)}$."
+				]
+			},
+			"hint": "Écris $E(X)$ comme la somme des valeurs multipliées par leur probabilité, toutes égales."
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$ : $P(X=k)=\\dfrac{1}{n}$ pour tout $k$ de $1$ à $n$. On démontre que $E(X)=\\dfrac{n+1}{2}$.\n\nOn a $E(X)=\\dfrac{1}{n}\\left(1+2+\\cdots+n\\right)$. Complète, avec un résultat vu en 1re.\n\n$1+2+\\cdots+n=?$ (sous la forme d'un produit divisé par $2$)",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{n(n+1)}{2}",
+					"expectedErrors": [
+						{
+							"answer": "n(n+1)",
+							"message": "Tu as oublié de diviser par $2$ : $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}$.",
+							"label": "Sans diviser par 2"
+						},
+						{
+							"answer": "n^2",
+							"message": "La somme des $n$ premiers entiers n'est pas $n^2$ : essaie avec $n=3$, $1+2+3=6$.",
+							"label": "n²"
+						},
+						{
+							"answer": "\\frac{n(n-1)}{2}",
+							"message": "Tu as compté de $0$ à $n-1$ : la somme s'arrête à $n$, elle vaut $\\dfrac{n(n+1)}{2}$.",
+							"label": "n(n − 1)/2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est la somme des termes d'une suite arithmétique : nombre de termes fois la moyenne du premier et du dernier.",
+					"$1+2+\\cdots+n=n\\times\\dfrac{1+n}{2}=\\textcolor{{{color:primary.0}}}{\\dfrac{n(n+1)}{2}}$."
+				]
+			},
+			"hint": "C'est la somme des $n$ premiers termes d'une suite arithmétique de premier terme $1$ et de raison $1$."
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$ : $P(X=k)=\\dfrac{1}{n}$ pour tout $k$ de $1$ à $n$. On démontre que $E(X)=\\dfrac{n+1}{2}$.\n\nOn a $E(X)=\\dfrac{1}{n}\\times\\dfrac{n(n+1)}{2}$. Simplifie.\n\n$E(X)=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{n+1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{n(n+1)}{2}",
+							"message": "Tu as gardé la somme sans la multiplier par $\\dfrac{1}{n}$ : le $n$ se simplifie.",
+							"label": "Somme"
+						},
+						{
+							"answer": "\\frac{n}{2}",
+							"message": "Le $n$ de $\\dfrac{1}{n}$ se simplifie avec le $n$ de $n(n+1)$ : il reste $\\dfrac{n+1}{2}$.",
+							"label": "n/2"
+						},
+						{
+							"answer": "n+1",
+							"message": "Tu as oublié le $2$ du dénominateur : $\\dfrac{1}{n}\\times\\dfrac{n(n+1)}{2}=\\dfrac{n+1}{2}$.",
+							"label": "n + 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On simplifie par $n$, qui est non nul.",
+					"$E(X)=\\dfrac{n(n+1)}{2n}=\\textcolor{{{color:primary.0}}}{\\dfrac{n+1}{2}}$."
+				]
+			},
+			"hint": "Quel facteur apparaît au numérateur et au dénominateur ?"
+		},
+		{
+			"statement": "Un sac contient ${{n}}$ jetons numérotés de $1$ à ${{n}}$. On tire un jeton au hasard ; son numéro $X$ suit la loi uniforme sur $\\{1, 2, \\ldots, {{n}}\\}$.\n\nEn utilisant $E(X)=\\dfrac{n+1}{2}$, calcule $E(X)$.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|7|9|11|15|19|25"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"message": "Tu as donné la somme $1+2+\\cdots+{{n}}$ : il faut encore la diviser par ${{n}}$.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as donné le plus grand numéro : la moyenne des numéros est au milieu, $\\dfrac{n+1}{2}$.",
+							"label": "Plus grand numéro"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici $n={{n}}$.",
+					"$E(X)=\\dfrac{ {{n}}+1}{2}=\\textcolor{{{color:primary.0}}}{{{eval:(n+1)/2}}}$."
+				]
+			},
+			"hint": "Remplace $n$ par le nombre de jetons dans la formule."
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire qui suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$ : $P(X=k)=\\dfrac{1}{n}$ pour tout $k$ de $1$ à $n$. On démontre que $E(X)=\\dfrac{n+1}{2}$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- Par définition, $E(X)=1\\times\\dfrac{1}{n}+2\\times\\dfrac{1}{n}+\\cdots+n\\times\\dfrac{1}{n}$.\n- On met $\\dfrac{1}{n}$ en facteur : $E(X)=\\dfrac{1}{n}\\left(1+2+\\cdots+n\\right)$.\n- Or $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}$, donc $E(X)=\\dfrac{1}{n}\\times\\dfrac{n(n+1)}{2}$.\n- On simplifie par $n$ : $E(X)=\\dfrac{n+1}{2}$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On écrit la définition de l'espérance, puis on utilise la somme des $n$ premiers entiers.",
+					"Conclusion : $\\textcolor{{{color:primary.0}}}{E(X)=\\dfrac{n+1}{2}}$."
+				]
+			},
+			"hint": "La démonstration commence par la définition de l'espérance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : écriture juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : sans 1/n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n(n + 1)/2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{n(n+1)}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme : (n² + n)/2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{n^2+n}{2}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : n(n + 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["n(n+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par $2$ : $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}$."
+			}
+		},
+		{
+			"description": "(n + 1)/2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{n+1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n/2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{n}{2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n = 9 : 5",
+			"variationIndex": 3,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 45",
+			"variationIndex": 3,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 9",
+			"variationIndex": 3,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
