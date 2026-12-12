@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Cours : cette fraction est-elle irréductible ?",
+	"description": "Vrai ou faux : une fraction est irréductible (15/28 oui ; 21/35 et 91/65 non)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fraction $\\dfrac{15}{28}$ est irréductible.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$15=3\\times5$ et $28=2^2\\times7$ : aucun facteur premier commun.",
+					"Leur seul diviseur commun positif est $1$ : la fraction est irréductible."
+				]
+			},
+			"hint": "Cherche un diviseur commun au numérateur et au dénominateur, autre que $1$."
+		},
+		{
+			"statement": "La fraction $\\dfrac{21}{35}$ est irréductible.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$21=3\\times7$ et $35=5\\times7$ : $7$ est un diviseur commun.",
+					"$\\dfrac{21}{35}=\\dfrac{3}{5}$ : elle n'était pas irréductible."
+				]
+			},
+			"hint": "Cherche un diviseur commun au numérateur et au dénominateur, autre que $1$."
+		},
+		{
+			"statement": "La fraction $\\dfrac{91}{65}$ est irréductible.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$91=7\\times13$ et $65=5\\times13$ : $13$ est un diviseur commun.",
+					"$\\dfrac{91}{65}=\\dfrac{7}{5}$ : elle n'était pas irréductible."
+				]
+			},
+			"hint": "Ni $2$, ni $3$ ne divisent ces nombres : décompose-les entièrement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

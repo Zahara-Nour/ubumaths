@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et composition validés._
+_Mis à jour le 2026-12-13, lot écrit, PR du lot ouverte._
 
-- **État** : découpage et composition validés (« oui », les 3 recommandations comprises) ; phase 0 du lot des 17
-  modèles proposée · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree
-  `series-3e-fractions`, écrire le lot `scripts/questions/3-fractions-series/` · **En attente de David** :
-  validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié ; les
-  modèles de 3-010 se rangent sous « décomposition en facteurs premiers » (nœud du point), même ceux qui parlent
-  de primalité · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; 17 modèles écrits (`scripts/questions/3-series-fractions/`, générateur
+  `docs/wip/questions/series-3e-fractions.py`), specs vertes, tirages sans échec, simulation contre la prod sans
+  homonyme, essai en base locale et aperçu vus · **Prochaine action** : PR du lot mergée → worktree de rangement
+  sur `origin/main`, commande `create-questions --publier` (chemin absolu) pour David, puis migration de
+  rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`,
+  0 chapitre de classe lié ; les modèles de 3-010 se rangent sous « décomposition en facteurs premiers » ·
+  **Worktree / branche** : `ubumaths-wt-series-3e-fractions`, `data/series-3e-fractions`.
 
 ---
 
@@ -143,3 +144,7 @@ C7, M4, M5, M6, A1, M7, M8, M9.
   retenus) ; découpage et composition publiés sur une seule page.
 - 2026-12-12 : découpage, composition et les 3 recommandations validés (« oui ») ; phase 0 du lot des 17 modèles
   proposée.
+- 2026-12-13 : phase 0 validée (« oui ») ; lot des 17 modèles écrit. A1 (produit) : simplifications croisées
+  construites (p divise a et d, q divise c et b), les conditions seules échouaient 1 tirage sur 9. Specs vertes
+  (17 fichiers), 300 tirages de A1 sans échec ; simulation contre la prod : 17 à créer, 0 homonyme ; essai en base
+  locale (copie du lot) : 17 brouillons créés, aperçu de C3, M3, A1 vu à 390 px, 0 erreur de console.

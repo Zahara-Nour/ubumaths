@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Nombres premiers > décomposition en facteurs premiers",
+		"point": "3-010"
+	},
+	"title": "Méthode : par quoi commencer une décomposition en facteurs premiers",
+	"description": "Décomposer un entier : commencer par le plus petit nombre premier qui le divise, repéré par un critère de divisibilité",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut décomposer $84$ en produit de facteurs premiers. Par quoi commencer ?\n\n```choix\n- diviser $84$ par $2$, le plus petit nombre premier qui le divise : $84$ est pair\n- écrire $84=4\\times21$ et s'arrêter là\n- diviser $84$ par $10$\n- chercher le plus grand diviseur de $84$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$84$ est pair : on le divise par $2$, puis on recommence avec le quotient $42$.",
+					"$84=2\\times42=2\\times2\\times21=2\\times2\\times3\\times7=2^2\\times3\\times7$. Dans $4\\times21$, ni $4$ ni $21$ ne sont premiers."
+				]
+			},
+			"hint": "Utilise les critères de divisibilité par $2$, $3$ et $5$."
+		},
+		{
+			"statement": "On veut décomposer $135$ en produit de facteurs premiers. Par quoi commencer ?\n\n```choix\n- diviser $135$ par $3$ : $135$ est impair, et $1+3+5=9$ est un multiple de $3$\n- diviser $135$ par $2$\n- écrire $135=5\\times27$ et s'arrêter là\n- diviser $135$ par $9$, son plus petit diviseur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$135$ est impair : $2$ ne le divise pas. La somme de ses chiffres, $9$, est un multiple de $3$ : $3$ le divise.",
+					"$135=3\\times45=3\\times3\\times15=3\\times3\\times3\\times5=3^3\\times5$. $27$ et $9$ ne sont pas premiers."
+				]
+			},
+			"hint": "Utilise les critères de divisibilité par $2$, $3$ et $5$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser par 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 4 × 21",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 10",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus grand diviseur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : par 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 5 × 27",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 9",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
