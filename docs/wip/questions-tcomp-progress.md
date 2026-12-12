@@ -9,9 +9,8 @@
 _Mis à jour le 2026-12-12, après #3903 (brouillons du lot 8 en prod)._
 
 - **État** : lots 0a-7 publiés (167 / 179 points). Lot 8 « lois à densité » (§ 16, 8 modèles) : brouillons en
-  prod, migration de rangement commitée sur la branche (pas encore poussée).
-- **Prochaine action** : `security-auditor` sur la migration (relancé si son résultat n'est pas dans ce journal),
-  push, PR, merge, `db:migrate` depuis le dépôt principal, relecture par David dans
+  prod, PR de la migration de rangement ouverte (audit sans finding bloquant).
+- **Prochaine action** : CI de la PR de rangement, merge, `db:migrate` depuis le dépôt principal, relecture par David dans
   `/dev/modeles`, publication ; ensuite statistique (201, 202, 331, 327).
 - **En attente de David** : rien.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
@@ -752,3 +751,5 @@ Brouillons créés en prod par David le 2026-12-12 : d0082259 (D1), 402235c3 (D2
 1-2-2-3-1-2-2-3). Migration générée `20261212154555_questions_tcomp_8_lois_a_densite_rangement_tags.sql` et sa
 fixture : aucun refus ; `migrations-rangement-tags` vert (464), **rouge sans la migration** (4 tests du lot). Question
 d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
+`security-auditor` : aucun finding bloquant (diff structurel identique au lot 7 à deux modèles près ; non bloquants
+déjà admis : transaction implicite de `db push`, verrou bref de `disable trigger`).
