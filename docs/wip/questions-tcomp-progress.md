@@ -6,18 +6,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3891 (fichiers du lot 6)._
+_Mis à jour le 2026-12-12, migration du lot 6 écrite (avant sa PR)._
 
-- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 « Bernoulli et géométrique » (§ 14, 7 modèles) : fichiers
-  mergés (#3891).
-- **Prochaine action** : après les brouillons en prod, relire les 7 `id` en base, générer la migration de rangement
-  (`migration-rangement.ts`), PR, `db:migrate`, relecture dans `/dev/modeles`, publication.
-- **En attente de David** : `create-questions --publier` avec `--dir
-/Users/david/Coding/js/ubumaths-wt-questions-tcomp/scripts/questions/tcomp-6-bernoulli-geometrique`.
+- **État** : lots 0a-5 publiés (154 / 179 points). Lot 6 (§ 14, 7 modèles) : fichiers mergés (#3891), 7 brouillons
+  en prod, migration de rangement commitée (vert avec, rouge sans) ; `security-auditor` lancé, verdict à noter.
+- **Prochaine action** : verdict de l'audit dans le journal, push, PR de la migration, CI, `check:migrations --pr`,
+  merge, `db:migrate` depuis le dépôt principal (`migration list --linked` avant), relecture `/dev/modeles`,
+  publication.
+- **En attente de David** : rien.
 - **Pièges en cours** : décimal d'une variable affiché `0.2` dans un message → pas de valeur décimale dans les
   messages ; bonne réponse d'un choix reconnaissable à sa forme → choix parallèles ; reste ensuite : démonstrations,
   densité, statistique.
-- **Worktree / branche** : `ubumaths-wt-questions-tcomp` · `feat/questions-tcomp-lot-6-rangement`.
+- **Worktree / branche** : `ubumaths-wt-questions-tcomp` · `feat/questions-tcomp-lot-6-rangement` (non poussée
+  depuis le commit de la migration).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -594,3 +595,8 @@ après l'écran : la bonne réponse de G3 et de G7 se repérait à sa forme (che
 méthode sûre de G7 tirée au sort ; axe du diagramme de Y nommé « P(Y = k) ».
 
 PR des fichiers mergée (#3891).
+Brouillons créés en prod par David le 2026-12-12 : c9413261 (G1), 4d0ee639 (G2), 592249c4 (G3), 6ed30b1a (G4),
+162adccd (G5), c8e91340 (G6), fea56448 (G7), relus en base (draft, T_COMP, sans nœud ni point, niveaux
+1-2-1-2-2-2-3). Migration générée `20261212115847_questions_tcomp_6_bernoulli_geometrique_rangement_tags.sql` et sa
+fixture : aucun refus ; `migrations-rangement-tags` vert (449), **rouge sans la migration** (5 tests du lot).
+Question d'accès : celle de la phase 0 (aucun accès gagné ni perdu).
