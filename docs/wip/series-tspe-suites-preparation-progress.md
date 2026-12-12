@@ -6,13 +6,12 @@ status: en cours depuis le 2026-12-12
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, avant la PR._
+_Mis à jour le 2026-12-12, PR ouverte._
 
-- **État** : 5 séries de Préparation ajoutées à `scripts/series/chapitres/T_SPE-suites.json` (générateur
-  `docs/wip/questions/series-tspe-suites-preparation.py`) ; simulation prod : 26 prêtes (21 déjà rattachées) ;
-  essai local : 5 enregistrées, rangées en Préparation, relance sans écriture, page vue (0 erreur) ·
-  **Prochaine action** : écriture en prod par David, vérification, PR, merge, journal archivé · **En attente de
-  David** : la commande `!` d'écriture · **Worktree / branche** : `ubumaths-wt-series-tspe-suites-preparation`,
+- **État** : 5 séries de Préparation écrites en prod par David (5 enregistrées, 5 rattachées à la section
+  « Préparation » du modèle, vérifié en lecture), fichier `scripts/series/chapitres/T_SPE-suites.json` commité
+  avec leurs ids · **Prochaine action** : merge de la PR, journal archivé, journal d'année mis à jour ·
+  **En attente de David** : rien · **Worktree / branche** : `ubumaths-wt-series-tspe-suites-preparation`,
   `feat/series-tspe-suites-preparation`.
 
 ---
