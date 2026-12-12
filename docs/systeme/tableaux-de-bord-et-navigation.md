@@ -117,11 +117,13 @@ Dans l'ordre :
    (#1121). Elle affiche le nombre d'énigmes résolues (`riddle_attempts` où `is_correct`), ou
    « Découvre les énigmes » à zéro. Elle ne promet pas d'énigme du jour : certains jours n'en ont
    pas.
-4. **Récompenses** (`RewardsBlock`) : gidouilles, bonus, cartes VIP, avertissements de la période
+4. **Tuile « Grand Prix »** vers `/grand-prix`, toujours visible : l'élève y tape le code affiché
+   au tableau pour rejoindre la course lancée par son prof (cf. [grand-prix.md](grand-prix.md)).
+5. **Récompenses** (`RewardsBlock`) : gidouilles, bonus, cartes VIP, avertissements de la période
    en cours, lus dans le cache élève (`studentCache`), chargé au montage.
 
 Les listes de l'espace élève absentes de la barre latérale ont chacune une entrée : fiches et
-contrôles depuis « Mon travail », énigmes depuis cet accueil. Il n'y a plus de liste « Mes
+contrôles depuis « Mon travail », énigmes et Grand Prix depuis cet accueil. Il n'y a plus de liste « Mes
 exercices » (`/dashboard/student/exercises`, retirée le 2026-11-26) : un exercice hors fiche
 s'ouvre par sa carte de « Mon travail » ou par un chapitre de cours.
 
