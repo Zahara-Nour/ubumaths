@@ -341,11 +341,13 @@ describe('Grand Prix : signaler une question', { timeout: 120_000 }, () => {
 		expect(second?.id).toBe(premier?.id);
 		expect(second?.title).toBe(`${RAPPORT.p_title} (2 élèves)`);
 		expect(second?.session_context).toMatchObject({ flagCount: 2 });
-		const { count } = await service
-			.from('bug_reports')
-			.select('*', { count: 'exact', head: true })
-			.eq('user_id', profId);
-		expect(count).toBe(1);
+		// Les questions non signalées n'ont pas de rapport
+		const { data: lignes } = await service
+			.from('grand_prix_questions')
+			.select('position, bug_report_id')
+			.eq('race_id', id)
+			.order('position');
+		expect(lignes?.map((l) => l.bug_report_id !== null)).toEqual([true, false, false]);
 	});
 
 	// ===========================================================================

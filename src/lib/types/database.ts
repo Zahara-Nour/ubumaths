@@ -5602,8 +5602,70 @@ export type Database = {
 				};
 				Relationships: [];
 			};
+			grand_prix_flags: {
+				Row: {
+					created_at: string;
+					question_position: number;
+					race_id: string;
+					student_id: string;
+					teacher_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					question_position: number;
+					race_id: string;
+					student_id: string;
+					teacher_id: string;
+				};
+				Update: {
+					created_at?: string;
+					question_position?: number;
+					race_id?: string;
+					student_id?: string;
+					teacher_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'grand_prix_flags_race_id_question_position_fkey';
+						columns: ['race_id', 'question_position'];
+						isOneToOne: false;
+						referencedRelation: 'grand_prix_questions';
+						referencedColumns: ['race_id', 'position'];
+					},
+					{
+						foreignKeyName: 'grand_prix_flags_race_id_teacher_id_fkey';
+						columns: ['race_id', 'teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'grand_prix_races';
+						referencedColumns: ['id', 'teacher_id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_flags_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_flags_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'grand_prix_flags_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			grand_prix_questions: {
 				Row: {
+					bug_report_id: string | null;
 					category_key: string;
 					correct_count: number;
 					instance: Json | null;
@@ -5615,6 +5677,7 @@ export type Database = {
 				};
 				ComputedFields: never;
 				Insert: {
+					bug_report_id?: string | null;
 					category_key: string;
 					correct_count?: number;
 					instance?: Json | null;
@@ -5625,6 +5688,7 @@ export type Database = {
 					wrong_count?: number;
 				};
 				Update: {
+					bug_report_id?: string | null;
 					category_key?: string;
 					correct_count?: number;
 					instance?: Json | null;
@@ -5635,6 +5699,13 @@ export type Database = {
 					wrong_count?: number;
 				};
 				Relationships: [
+					{
+						foreignKeyName: 'grand_prix_questions_bug_report_id_fkey';
+						columns: ['bug_report_id'];
+						isOneToOne: false;
+						referencedRelation: 'bug_reports';
+						referencedColumns: ['id'];
+					},
 					{
 						foreignKeyName: 'grand_prix_questions_race_id_fkey';
 						columns: ['race_id'];
@@ -17355,6 +17426,17 @@ export type Database = {
 			grade_ancestors: { Args: { p_grade: string }; Returns: string[] };
 			grand_prix_answer: {
 				Args: { p_correct: boolean; p_position: number; p_race_id: string; p_student_id: string };
+				Returns: Json;
+			};
+			grand_prix_flag: {
+				Args: {
+					p_context: Json;
+					p_description: string;
+					p_position: number;
+					p_race_id: string;
+					p_student_id: string;
+					p_title: string;
+				};
 				Returns: Json;
 			};
 			grand_prix_join: {

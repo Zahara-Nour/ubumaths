@@ -22,6 +22,7 @@ export interface RaceChannelHandlers {
 	strides?: (payload: RaceEvents['strides']) => void;
 	finished?: (payload: RaceEvents['finished']) => void;
 	abandoned?: () => void;
+	flagged?: (payload: RaceEvents['flagged']) => void;
 }
 
 // Constantes
@@ -50,7 +51,8 @@ const SCHEMAS = {
 		standings: z
 			.array(z.object({ teamIndex, strides: count, finishLine: count.nullable() }))
 			.max(MAX_SOLO_RIDERS)
-	})
+	}),
+	flagged: z.object({ flagCount: count })
 } as const;
 
 // Functions

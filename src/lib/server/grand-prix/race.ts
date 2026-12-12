@@ -58,6 +58,7 @@ import {
 	type RaceStatus
 } from '#lib/grand-prix/rules.ts';
 import type { RaceAnnouncer } from '#lib/server/grand-prix/announce.ts';
+import { composeFlagReport } from '#lib/server/grand-prix/flag-report.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/grand-prix/race');
@@ -157,6 +158,13 @@ export type AnswerResult =
 	/** Double envoi : déjà comptée ; l'état actuel du cavalier */
 	| { outcome: 'duplicate'; state: RiderState };
 
+export type FlagResult = {
+	/** La question en cours a été sautée (ni juste ni fausse) */
+	skipped: boolean;
+	/** Question suivante, si la question en cours a été sautée */
+	next: PublicQuestion | null;
+};
+
 /** Tableau projeté : l'état de la course pour son prof, jamais un identifiant d'élève */
 export interface RaceBoard {
 	raceId: string;
@@ -171,6 +179,8 @@ export interface RaceBoard {
 	teams: RaceStanding[];
 	/** Cavaliers : écurie et nom de course seulement */
 	riders: Array<{ teamIndex: number; raceName: string }>;
+	/** Signalements de questions, sans rang ni nom */
+	flagCount: number;
 }
 
 /** Une question de la course finie, pour le prof : énoncé, correction, réussite (sans nom) */
@@ -251,7 +261,12 @@ export function shuffledRaceNames(randomInt: (max: number) => number): string[] 
 /** Réponse d'une fonction `grand_prix_*` (objet JSON) */
 async function callRaceFunction(
 	service: Db,
-	name: 'grand_prix_join' | 'grand_prix_start' | 'grand_prix_answer' | 'grand_prix_stop',
+	name:
+		| 'grand_prix_join'
+		| 'grand_prix_start'
+		| 'grand_prix_answer'
+		| 'grand_prix_stop'
+		| 'grand_prix_flag',
 	args: Record<string, unknown>
 ): Promise<FunctionResult> {
 	const { data, error } = await service.rpc(name as never, args as never);
@@ -751,7 +766,7 @@ export async function readRaceBoard(actors: RaceActors, raceId: string): Promise
 		logger.error('[grand-prix] Course illisible :', error);
 		throw new GrandPrixError(500, UNAVAILABLE);
 	}
-	const [{ data: klass }, { data: riders, error: ridersError }, teams] = await Promise.all([
+	const [{ data: klass }, { data: riders, error: ridersError }, teams, flags] = await Promise.all([
 		service.from('classes').select('name').eq('id', race.class_id).maybeSingle(),
 		// Jamais `student_id` : le tableau est projeté devant la classe
 		service
@@ -759,8 +774,13 @@ export async function readRaceBoard(actors: RaceActors, raceId: string): Promise
 			.select('team_index, race_name, joined_at')
 			.eq('race_id', raceId)
 			.order('joined_at'),
-		readStandings(service, raceId)
+		readStandings(service, raceId),
+		service
+			.from('grand_prix_flags')
+			.select('*', { count: 'exact', head: true })
+			.eq('race_id', raceId)
 	]);
+	if (flags.error) logger.error('[grand-prix] Signalements illisibles :', flags.error);
 	if (ridersError) {
 		logger.error('[grand-prix] Cavaliers illisibles :', ridersError);
 		throw new GrandPrixError(500, UNAVAILABLE);
@@ -776,7 +796,8 @@ export async function readRaceBoard(actors: RaceActors, raceId: string): Promise
 		winnerTeam: race.winner_team,
 		startedAt: race.started_at,
 		teams: [...teams].sort((x, y) => x.teamIndex - y.teamIndex),
-		riders: (riders ?? []).map((r) => ({ teamIndex: r.team_index, raceName: r.race_name }))
+		riders: (riders ?? []).map((r) => ({ teamIndex: r.team_index, raceName: r.race_name })),
+		flagCount: flags.count ?? 0
 	};
 }
 
@@ -952,4 +973,107 @@ async function summaryOf(service: Db, race: RaceRow, userId: string): Promise<Ri
 		.single();
 	if (!rider) throw new GrandPrixError(500, UNAVAILABLE);
 	return riderSummary(service, race, rider);
+}
+
+// ============================================================================
+// SIGNALER (cavalier)
+// ============================================================================
+
+const FLAG_REFUSALS: Record<string, [number, string]> = {
+	not_found: [404, 'Course introuvable'],
+	not_rider: [404, 'Course introuvable'],
+	not_started: [409, "La course n'est pas encore partie"],
+	finished: [409, 'Course terminée'],
+	wrong_position: [400, "Cette question n'est pas encore la tienne"],
+	stumbling: [409, 'Ton cheval se relève…']
+};
+
+/**
+ * Signaler la question de rang `position` : la question en cours (signalée et
+ * sautée) ou une question passée (signalée seulement). Le rapport est composé
+ * ICI, à partir de la question tirée ; il a pour auteur le prof de la course.
+ */
+export async function flagQuestion(
+	actors: RaceActors,
+	raceId: string,
+	position: number
+): Promise<FlagResult> {
+	const { service, userId } = actors;
+
+	const { data: rider, error } = await service
+		.from('grand_prix_riders')
+		.select('next_position')
+		.eq('race_id', raceId)
+		.eq('student_id', userId)
+		.maybeSingle();
+	if (error) {
+		logger.error('[grand-prix] Cavalier illisible :', error);
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	const race = rider ? await readRace(service, raceId) : null;
+	if (!rider || !race) throw new GrandPrixError(404, 'Course introuvable');
+	if (race.status === 'lobby') refuseFlag({ outcome: 'not_started' });
+	if (race.status === 'finished') refuseFlag({ outcome: 'finished' });
+	// Rang non atteint : refusé avant de lire la question
+	if (position > rider.next_position) refuseFlag({ outcome: 'wrong_position' });
+
+	const questionPosition = position % race.question_count;
+	const [{ data: drawn, error: drawnError }, { data: meta }] = await Promise.all([
+		service
+			.from('grand_prix_questions')
+			.select('template_id, seed, instance')
+			.eq('race_id', raceId)
+			.eq('position', questionPosition)
+			.maybeSingle(),
+		service.from('grand_prix_races').select('title').eq('id', raceId).maybeSingle()
+	]);
+	const instance = drawn?.instance;
+	if (
+		drawnError ||
+		!drawn ||
+		!instance ||
+		typeof instance !== 'object' ||
+		Array.isArray(instance)
+	) {
+		logger.error('[grand-prix] Question illisible :', { raceId, position, error: drawnError });
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	const report = composeFlagReport({
+		raceId,
+		raceTitle: meta?.title ?? 'Grand Prix',
+		questionPosition,
+		templateId: drawn.template_id,
+		seed: drawn.seed,
+		instance: instance as unknown as QuestionInstance
+	});
+
+	const result = await callRaceFunction(service, 'grand_prix_flag', {
+		p_race_id: raceId,
+		p_student_id: userId,
+		p_position: position,
+		p_title: report.title,
+		p_description: report.description,
+		p_context: report.context
+	});
+	if (result.outcome !== 'flagged') refuseFlag(result);
+
+	if (result.new === true) {
+		await actors.announce(raceId, 'flagged', { flagCount: Number(result.race_flags) });
+	}
+	const skipped = result.skipped === true;
+	return {
+		skipped,
+		next: skipped ? await publicQuestionAt(service, race, Number(result.next_position)) : null
+	};
+}
+
+function refuseFlag(result: FunctionResult): never {
+	const refusal = FLAG_REFUSALS[result.outcome];
+	if (!refusal) {
+		logger.error('[grand-prix] Signalement impossible :', result.outcome);
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	const details: Record<string, unknown> = {};
+	if (result.stumbled_until) details.stumbledUntil = result.stumbled_until;
+	throw new GrandPrixError(refusal[0], refusal[1], details);
 }
