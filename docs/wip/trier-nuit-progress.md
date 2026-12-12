@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-11, après #3851._
+_Mis à jour le 2026-12-12, nuit du 2026-12-12 triée (PR `test/verifs-nuit-2026-12-12`)._
 
-- **État** : nuit du 2026-12-11 triée et mergée (#3851) : 7 tests, tous des défauts du test (2 périmés par un changement voulu, 1 décor, 3 courses ou artefacts), 1 rouge de charge ; aucun vrai défaut.
-- **Prochaine action** : la nuit suivante dira si `cahier-pastilles-auto` sur iPhone (rouge WebKit, non rejouable de jour) suit la séance séparée.
-- **En attente de David** : la question de l'échéance devenue hors des jours de cours (ci-dessous) ; David revoit tout le travail à faire, réponse plus tard.
-- **Pièges en cours** : WebKit interdit de jour ; rejouer Chrome et Android en même temps fait se croiser les décors (`programme`, `constructions-droits`) : un projet à la fois.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : nuit du 2026-12-12 triée : 3 défauts du test (1 périmé par edd2beaceb, 1 décor laissé par `programme.spec`, 1 course Blockly), 1 vrai défaut (E104, compteur des notifications), 2 à surveiller (`cahier-encadres` Android, `#1394` iPhone).
+- **Prochaine action** : David merge la PR (`pnpm pr:merger <n>`, la skill ne merge jamais) ; la nuit suivante dira si `cahier-encadres` Android et `#1394` iPhone reviennent.
+- **En attente de David** : la question de l'échéance devenue hors des jours de cours (nuit du 11) ; David revoit tout le travail à faire, réponse plus tard.
+- **Pièges en cours** : WebKit interdit de jour ; un projet à la fois pour rejouer (`programme`, `constructions-droits`) ; `programme.spec` prend maintenant le niveau d'origine dans la classe de l'élève.
+- **Worktree / branche** : `ubumaths-wt-trier-nuit-2026-12-12` · `test/verifs-nuit-2026-12-12`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,46 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-12
+
+_Main joué : 4abb56abe9. 14 rouges nouveaux (6 tests), 0 preuve cassée. Rejoués sur f40440091f
+(Chrome, Firefox, Android ; WebKit jamais de jour), PR `test/verifs-nuit-2026-12-12`._
+
+- **affectations-declinaison** (Chrome, Firefox, Android, Safari, iPhone) : **défaut du test,
+  périmé par un changement voulu**. edd2beaceb (2026-12-11, ADR 0054) : une distribution vise une
+  classe OU des élèves choisis, jamais les deux. Le test cochait la classe B puis un élève de A ; il
+  passe par « À des élèves choisis » pour nommer l'élève de A. Attendus inchangés (avertissement
+  Q33, badge, confirmation unique). Rejoué vert sur les trois projets.
+- **palotin-paquet7 › #2574 Marché sans consentement** (Chrome, Firefox, Android, Safari, iPhone) :
+  **défaut du test, décor**, d'un autre test. `programme.spec` pose E17 en 5e, E18 sans niveau et
+  E19 en 1re générale, puis remet le niveau qu'il avait **lu** en entrant : un passage interrompu
+  ou joué sur deux projets en même temps (piège déjà noté le 11) a laissé ces niveaux, relus
+  ensuite comme « d'origine » à chaque passage. E19 n'était plus en 2nde : plus de question
+  « As-tu 15 ans ou plus ? ». `programme.spec` prend désormais le niveau d'origine dans la classe
+  de l'élève (décor de `db:seed-riche`) ; la base locale est remise (17 et 18 en 1_SPE, 19 en 2,
+  20 en 6). Rejoué vert sur les trois projets.
+- **blockly-paquet8 › #2742 variable `n`** (Chrome deux essais ; Android instable les 10, 11 et 12) : **défaut du test, course**. La trace : liste des variables lue 2 ms après la fermeture de
+  la boîte de Blockly, qui crée la variable au tour suivant ; l'arbre de la page montre bien `n`
+  dans le volet. Lecture attendue (`expect.poll`) ici et aux trois autres lectures qui suivent une
+  création ; attendus inchangés. Rejoué vert six fois, puis tout le groupe #2742 sur Chrome et
+  Android.
+- **base-locale-paquet9 › #3011 Notifications** (Safari deux essais, Firefox instable ; rouge ou
+  instable sous WebKit les 7, 8 et 10) : **vrai défaut, E104**. La page montre la notification non
+  lue mais « 0 au total » : `activityStore.fetchUnreadCounts` lit `unreadCount` dans la réponse de
+  `/api/notifications/unread-count`, qui répond `{ count }`, et remet le compteur à 0 quand sa
+  réponse arrive après celle de `notificationStore.fetchUnread`. Cause lue dans le code ; test
+  laissé tel quel.
+- **cahier-encadres › « Activité ▾ »** (Android deux essais ; « `/` au milieu » rouge aussi, déjà
+  connu du 11) : **non classé, à surveiller**. La trace : la séance (NOELIE, 17 novembre, sans
+  travaux) s'ouvre, l'éditeur a le focus, mais `Entrée` en fin de texte ne crée aucune ligne,
+  dix fois de suite. Aucune requête réseau entre-temps. Vert seul, vert trois fois sous processeur
+  ralenti 8 fois, vert à trois en parallèle : rien de changé.
+- **chapitres › #1394 chapitre lié** (iPhone seul) : **non rejoué (WebKit interdit de jour), à
+  surveiller**. Les deux essais butent à deux endroits différents (interrupteur « Afficher ce qui
+  est masqué », puis bouton « Publier ») ; vert partout ailleurs et sur iPhone les nuits d'avant.
+
+`cahier-pastilles-auto` sur iPhone (prochaine action du 11) : vert cette nuit, le correctif tient.
 
 ## Nuit du 2026-12-11
 

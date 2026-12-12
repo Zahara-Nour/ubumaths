@@ -279,7 +279,7 @@ test.describe('#2716 — Programmes de calcul 4e / 3e', () => {
 		await ouvrirCalcul(page);
 		await choisirNiveau(page, '4e');
 		await creerVariable(page, 'x');
-		expect(await nomsDeVariables(page)).toEqual(['x']);
+		await expect.poll(() => nomsDeVariables(page)).toEqual(['x']);
 		const refus = page.locator('.calcul-nom-refuse');
 		await expect(refus).toHaveCount(0);
 
@@ -299,7 +299,7 @@ test.describe('#2716 — Programmes de calcul 4e / 3e', () => {
 			boiteEspace.y + boiteEspace.height - 2
 		);
 		// La variable refusée n'existe pas : seule `x` reste
-		expect(await nomsDeVariables(page)).toEqual(['x']);
+		await expect.poll(() => nomsDeVariables(page)).toEqual(['x']);
 	});
 
 	// Une frappe au clavier : sans sens au téléphone
@@ -311,7 +311,7 @@ test.describe('#2716 — Programmes de calcul 4e / 3e', () => {
 		await creerVariable(page, 'x');
 		await creerVariable(page, 'résultat');
 		await expect(page.locator('.calcul-nom-refuse')).toBeVisible();
-		expect(await nomsDeVariables(page)).toEqual(['x']);
+		await expect.poll(() => nomsDeVariables(page)).toEqual(['x']);
 		// Le refus n'a pas bloqué l'historique : la création de `x` s'annule encore
 		// (un clic sur le fond de l'espace, à droite du volet, lui donne le clavier)
 		const boiteEspace = await page
@@ -342,7 +342,7 @@ test.describe('#2716 — Programmes de calcul 4e / 3e', () => {
 		await boite.getByRole('button', { name: 'OK' }).click();
 		await expect(page.getByText('Une variable nommée « x » existe déjà.')).toBeVisible();
 		await page.getByRole('button', { name: 'OK' }).click();
-		expect(await nomsDeVariables(page)).toEqual(['x']);
+		await expect.poll(() => nomsDeVariables(page)).toEqual(['x']);
 	});
 
 	test('#2716 — « mettre x à nombre × 2 ; si x > 10 alors afficher x − 10 sinon afficher x » : Essayer avec 7 → 4, avec 3 → 6', async ({
@@ -706,7 +706,8 @@ test.describe('#2742 — Tortue de 4e / 3e', () => {
 		await choisirNiveau(page, '4e');
 		await montrerOnglet(page, 'Blocs');
 		await creerVariable(page, 'n');
-		expect(await nomsDeVariables(page)).toEqual(['n']);
+		// Blockly crée la variable au tour suivant la fermeture de sa boîte : attendre (nuit du 2026-12-12)
+		await expect.poll(() => nomsDeVariables(page)).toEqual(['n']);
 		await chargerEtat(
 			page,
 			etatTortue('mettre n à 6 ; répéter n [ avancer 3 ; tourner à gauche 360 ÷ n ]', '4e')
