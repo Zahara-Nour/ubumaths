@@ -38,6 +38,7 @@ vi.mock('@supabase/supabase-js', () => ({
 import {
 	checkLoginRateLimitByIP,
 	LOGIN_IP_LIMIT,
+	SIGNUP_IP_LIMIT,
 	checkLoginRateLimitByEmail,
 	clearLoginRateLimitByEmail,
 	checkSignupRateLimitByIP,
@@ -410,11 +411,11 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result.allowed).toBe(true);
 		});
 
-		it('should block after 40 attempts (class-sized burst from one shared school IP)', async () => {
+		it('should block after SIGNUP_IP_LIMIT attempts (class-sized burst from one shared school IP)', async () => {
 			const testIP = '192.168.1.201';
 
-			// Attempts 1-40 should be allowed
-			for (let i = 1; i <= 40; i++) {
+			// Attempts 1-SIGNUP_IP_LIMIT should be allowed
+			for (let i = 1; i <= SIGNUP_IP_LIMIT; i++) {
 				const result = await checkSignupRateLimitByIP(testIP);
 				expect(result.allowed).toBe(true);
 			}
@@ -429,8 +430,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should have 1 hour block duration (not 30 minutes)', async () => {
 			const testIP = '192.168.1.202';
 
-			// Exceed limit (41 > 40)
-			for (let i = 0; i < 41; i++) {
+			// Exceed limit
+			for (let i = 0; i <= SIGNUP_IP_LIMIT; i++) {
 				await checkSignupRateLimitByIP(testIP);
 			}
 
@@ -549,8 +550,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should return French error messages for signup', async () => {
 			const testIP = '192.168.1.900';
 
-			// Exceed limit (41 > 40)
-			for (let i = 0; i < 41; i++) {
+			// Exceed limit
+			for (let i = 0; i <= SIGNUP_IP_LIMIT; i++) {
 				await checkSignupRateLimitByIP(testIP);
 			}
 
