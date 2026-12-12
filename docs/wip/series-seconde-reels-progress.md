@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et composition validés._
+_Mis à jour le 2026-12-13, PR #3922 ouverte._
 
-- **État** : découpage et composition validés (« je valide », les 3 recommandations comprises) ; phase 0 du lot des
-  19 modèles proposée · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree
-  `series-seconde-reels`, écrire le générateur `docs/wip/questions/series-seconde-reels.py` · **En attente de
-  David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe
-  lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; lot des 19 modèles écrit (`docs/wip/questions/series-seconde-reels.py` →
+  `scripts/questions/2-series-reels/`), 147 specs vertes, essayé en base locale ; PR #3922 (fichiers) ouverte,
+  `pr:merger` lancé · **Prochaine action** : après le merge, worktree de rangement sur `origin/main`, puis commande
+  `create-questions --publier` (chemin absolu) pour David · **En attente de David** : rien avant le merge ·
+  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-seconde-reels`, `data/series-seconde-reels`.
 
 ---
 
@@ -156,3 +157,7 @@ partie 3 → 13, 15, 16, 17, 18, 19.
 - 2026-12-12 : chapitre retrouvé, 33 points relevés, 54 modèles de 2de et 11 du collège exportés et lus ;
   découpage et composition publiés sur une seule page.
 - 2026-12-12 : découpage et composition validés par David en une fois ; phase 0 du lot des 19 modèles proposée.
+- 2026-12-12 : phase 0 validée par David (« oui »).
+- 2026-12-13 : lot des 19 modèles écrit ; `question:specs` 19/19 importables (147 specs vertes) ; essai local (19
+  créés, page à cocher : seule alerte « sans point · sans nœud », attendue avant le rangement ; rendu vérifié à 390 px) ;
+  PR #3922.
