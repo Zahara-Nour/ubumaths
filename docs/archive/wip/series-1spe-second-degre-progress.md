@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, 27 modèles publiés, fichier des séries écrit._
+_Mis à jour le 2026-12-12, après #3917 — chantier clos._
 
-- **État** : 27 modèles publiés ; `scripts/series/chapitres/1_SPE-second-degre.json` (25 séries) commité sur la
-  branche, simulé contre la prod (25 prêtes) et essayé en local · **Prochaine action** : après l'écriture par
-  David, vérifier en prod (25 séries, 25 rattachements, 4 en Préparation), commiter les ids, PR, merge, finir
-  (journal d'année, skill) · **En attente de David** : `creer-series-chapitre --publier` (commande en bas) ; tag
-  1SPE-244 sur `f8ccc8b6` · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-1spe-second-degre`, `data/series-1spe-second-degre`.
+- **État** : clos. 27 modèles publiés (#3915), 25 séries écrites et rattachées au modèle de chapitre (#3917) ·
+  **Prochaine action** : aucune ; chapitre suivant `/series-chapitre 1_SPE` (Trigonométrie) · **En attente de
+  David** : tag 1SPE-244 sur `f8ccc8b6` (noté au journal d'année) · **Pièges en cours** : aucun (pièges versés
+  dans le skill `series-chapitre`) · **Worktree / branche** : aucun.
 
 ---
 
@@ -331,3 +329,13 @@ série restant rangée selon son groupe.
   le fait) → section liée posée à la main dans le chapitre d'essai.
 - **Commande pour David** :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-second-degre/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-second-degre/scripts/series/chapitres/1_SPE-second-degre.json --publier`
+- 2026-12-12 : David a lancé `creer-series-chapitre --publier` : 25 enregistrées, 25 rattachées, 0 publication
+  (0 chapitre lié). Vérifié en prod : 25 rattachements au modèle `0be4f7e7`, 4 dans sa section Préparation,
+  0 série typée sans notion ni partie. Ids commités, PR #3917 mergée.
+
+## Fin (2026-12-12)
+
+- Journal d'année : ch. 1 coché (25 séries), ligne « Préparations à revoir » remplie (pas de Cours de 2de).
+- Skill `series-chapitre` : quatre pièges ajoutés (relecture des brouillons par `statut=draft`, chaînes brutes
+  Python, sections d'un essai local avec Préparation, message de fusion refusé par commitlint).
+- Rien de neuf pour `docs/systeme/`. Journal archivé.
