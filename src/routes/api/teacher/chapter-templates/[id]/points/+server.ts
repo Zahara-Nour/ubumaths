@@ -6,7 +6,9 @@
  *
  * Le balisage d'un modèle par les points qu'il traite (ADR 0055). Il ne coche
  * rien dans le suivi du programme d'une classe. Seul l'auteur du modèle y touche
- * (la policy de `chapter_template_points` est la garde réelle).
+ * (la policy de `chapter_template_points` est la garde réelle). Comme pour tout
+ * le contenu d'un modèle (`requireOwnedTemplate`), l'admin n'a pas d'écran ici :
+ * sa policy sert aux écritures par la base (migrations, éditeur SQL).
  */
 
 import { error } from '@sveltejs/kit';
@@ -103,9 +105,7 @@ export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 		logger.error('Retrait impossible :', deleteError);
 		throw error(500, 'Impossible de retirer le point');
 	}
-	if (!data || data.length === 0) {
-		throw error(404, 'Ce point n’est pas relié au modèle');
-	}
-
-	return Response.json({ success: true });
+	// Rien retiré : le lien n'existait déjà plus (autre onglet). L'état voulu est
+	// atteint ; un 404 se confondrait avec « modèle introuvable ».
+	return Response.json({ success: true, removed: (data ?? []).length > 0 });
 };

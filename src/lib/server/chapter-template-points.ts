@@ -26,7 +26,7 @@ export interface TemplateProgramme {
 	linkedPointIds: string[];
 	/** Arbre de chaque niveau proposé, dans l'ordre du programme. */
 	grades: TemplateProgrammeGrade[];
-	/** Pour un point : titres des autres modèles (du même prof) qui le relient. */
+	/** Pour un point : titres des autres modèles lisibles (ceux du prof) qui le relient. */
 	otherTemplatesByPoint: Record<string, string[]>;
 }
 
@@ -67,7 +67,8 @@ async function readGradesOfPoints(
 
 /**
  * Les autres modèles qui relient chaque point. La RLS ne rend au prof que les
- * liens de SES modèles : la mention ne nomme jamais le modèle d'un autre.
+ * liens de SES modèles : la mention ne nomme jamais le modèle d'un autre prof.
+ * (L'admin, qui lit déjà tous les modèles, verrait ceux de tous les auteurs.)
  */
 async function readOtherTemplates(
 	supabase: App.Locals['supabase'],

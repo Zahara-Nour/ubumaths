@@ -117,3 +117,15 @@ mention ; Q5 remplissage T_SPE dans la même PR ; Q6 ordre du programme. → ADR
 - Modèle sans niveau (1 sur 20 en prod) : tous les niveaux sont proposés (comportement 7).
 - Garde de suppression : `curriculum_point_reference_counts` compte aussi `chapter_templates` (la
   fonction n'a plus d'appelant dans l'appli ; tenue à jour quand même).
+
+### 2026-12-12 — revues
+
+- `code-reviewer` : aucun bloquant. Corrigé : retrait d'un lien déjà absent = 200 `removed: false` (un
+  404 se confondait avec « modèle introuvable ») ; clic ignoré pendant la requête du même point ; la
+  migration de données cite les points sans chapitre si elle échoue. Admin : pas d'écran (comme tout le
+  contenu d'un modèle, `requireOwnedTemplate`), sa policy sert aux écritures par la base.
+- `security-auditor` (Opus) : aucun bloquant, question d'accès tenue. Corrigé : `revoke update` (les
+  droits par défaut le donnaient), tests anon et UPDATE ajoutés (17 verts). **Reste, hors PR** :
+  `curriculum_point_reference_counts` (SECURITY DEFINER, déjà sur `main`) n'a pas de garde d'appelant ;
+  un élève peut lire des compteurs anonymes (aucune identité, aucun titre) → garde `is_teacher_or_admin()`
+  possible dans un autre chantier.

@@ -16,7 +16,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
-import type { SupabaseClient, User } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { present } from '../helpers/present';
 import {
@@ -34,6 +34,11 @@ import {
 
 // Constantes
 const TEST_GRADE = '5';
+const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
+// Clé anon de démonstration de la pile locale (publique, la même dans tous les tests anon).
+const ANON_KEY =
+	process.env.SUPABASE_TEST_ANON_KEY ||
+	'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0';
 const TITLE_PREFIX = 'Modèle test-points';
 
 // Variables
@@ -249,6 +254,42 @@ describe('chapter_template_points — accès (RLS)', () => {
 	});
 });
 
+describe('chapter_template_points — anonyme et modification', () => {
+	it("un visiteur sans compte ne lit ni n'écrit aucun lien", async () => {
+		expect.assertions(2);
+		const teacher = await TestData.profile().withRole('teacher').create();
+		const tpl = await svcTemplate(teacher.id);
+		const pt = await svcPoint();
+		await svcLink(tpl.id, pt.id);
+		const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+			auth: { persistSession: false, autoRefreshToken: false }
+		});
+
+		const read = await anon.from('chapter_template_points').select('point_id');
+		expect(read.error?.code).toBe('42501');
+
+		const write = await anon
+			.from('chapter_template_points')
+			.insert({ template_id: tpl.id, point_id: (await svcPoint()).id });
+		expect(write.error?.code).toBe('42501');
+	});
+
+	it("l'auteur ne déplace pas un lien d'un modèle à l'autre (UPDATE refusé)", async () => {
+		expect.assertions(1);
+		const teacher = await TestData.profile().withRole('teacher').create();
+		const [a, b] = [await svcTemplate(teacher.id), await svcTemplate(teacher.id)];
+		const pt = await svcPoint();
+		await svcLink(a.id, pt.id);
+		const client = await createAuthenticatedClient(teacher.email);
+
+		const { error } = await client
+			.from('chapter_template_points')
+			.update({ template_id: b.id })
+			.eq('template_id', a.id);
+		expect(error?.code).toBe('42501');
+	});
+});
+
 // ============================================================================
 // Cycle de vie
 // ============================================================================
@@ -344,16 +385,29 @@ describe('API des points du modèle — cas nominal', () => {
 		expect((await second.json()).alreadyLinked).toBe(true);
 	});
 
-	it('retirer un point qui ne l’est plus : 404', async () => {
-		expect.assertions(1);
+	it('retirer un point qui ne l’est plus : succès, rien retiré', async () => {
+		expect.assertions(2);
 		const teacher = await TestData.profile().withRole('teacher').create();
 		const tpl = await svcTemplate(teacher.id);
 		const pt = await svcPoint();
+		const res = await pointsDELETE({
+			url: urlWith(tpl.id, { point_id: pt.id }),
+			locals: buildLocals({ id: teacher.id } as User),
+			params: { id: tpl.id }
+		} as never);
+		expect(res.status).toBe(200);
+		expect((await res.json()).removed).toBe(false);
+	});
+
+	it('retirer un point d’un modèle disparu : 404, jamais un succès', async () => {
+		expect.assertions(1);
+		const teacher = await TestData.profile().withRole('teacher').create();
+		const ghost = crypto.randomUUID();
 		await expect(
 			pointsDELETE({
-				url: urlWith(tpl.id, { point_id: pt.id }),
+				url: urlWith(ghost, { point_id: crypto.randomUUID() }),
 				locals: buildLocals({ id: teacher.id } as User),
-				params: { id: tpl.id }
+				params: { id: ghost }
 			} as never)
 		).rejects.toMatchObject({ status: 404 });
 	});

@@ -50,6 +50,8 @@
 	let linked = $state<Record<string, boolean>>(
 		Object.fromEntries(initialLinked.map((id) => [id, true]))
 	);
+	/** Points dont la requête est en cours. */
+	let pending = $state<Record<string, boolean>>({});
 	let openBranches = $state<Record<string, boolean>>({});
 	let openNotions = $state<Record<string, boolean>>({});
 
@@ -79,8 +81,6 @@
 							body: JSON.stringify({ point_id: pointId })
 						})
 					: await fetch(`${base}?point_id=${pointId}`, { method });
-			// Retirer un point qui ne l'est déjà plus (autre onglet) : l'état voulu est atteint.
-			if (method === 'DELETE' && res.status === 404) return true;
 			if (!res.ok) {
 				const body = await res.json().catch(() => ({}));
 				toaster.error(body?.error ?? body?.message ?? 'Une erreur est survenue');
@@ -94,10 +94,14 @@
 	}
 
 	async function toggle(pointId: string) {
+		// Un second clic pendant la requête l'écraserait au retour d'un échec.
+		if (pending[pointId]) return;
+		pending = { ...pending, [pointId]: true };
 		const wasLinked = linked[pointId] === true;
 		linked = { ...linked, [pointId]: !wasLinked };
 		const ok = await callApi(wasLinked ? 'DELETE' : 'POST', pointId);
 		if (!ok) linked = { ...linked, [pointId]: wasLinked };
+		pending = { ...pending, [pointId]: false };
 	}
 </script>
 
@@ -176,6 +180,7 @@
 													<div>
 														<MyCheckbox
 															checked={linked[point.id] === true}
+															disabled={pending[point.id] === true}
 															onchange={() => toggle(point.id)}
 														>
 															<span class="mr-1 text-xs text-muted-foreground">{point.code}</span>

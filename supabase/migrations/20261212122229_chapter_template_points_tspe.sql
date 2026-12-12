@@ -96,8 +96,15 @@ begin
 	 where p.grade = 'T_SPE' and p.archived_at is null;
 
 	if v_relies <> v_points or v_doublons <> 0 then
-		raise exception 'Repartition T_SPE incomplete : % points relies sur %, % doublons',
-			v_relies, v_points, v_doublons;
+		raise exception 'Repartition T_SPE incomplete : % points relies sur %, % doublons ; sans chapitre : %',
+			v_relies, v_points, v_doublons,
+			(select string_agg(p.code, ', ' order by p.code)
+			   from public.curriculum_points p
+			  where p.grade = 'T_SPE' and p.archived_at is null
+			    and not exists (
+			        select 1 from public.chapter_template_points ctp
+			          join chapitres c on c.template_id = ctp.template_id
+			         where ctp.point_id = p.id));
 	end if;
 	raise notice 'Repartition T_SPE : % points relies aux 14 modeles.', v_relies;
 end;

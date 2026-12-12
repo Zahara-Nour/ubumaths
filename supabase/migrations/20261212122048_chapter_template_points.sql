@@ -55,6 +55,9 @@ create policy "Admins manage all template points" on public.chapter_template_poi
 
 revoke all on table public.chapter_template_points from anon;
 grant select, insert, delete on table public.chapter_template_points to authenticated;
+-- Les droits par défaut donnent aussi UPDATE : un lien ne se modifie pas, il se
+-- retire puis se recrée.
+revoke update on table public.chapter_template_points from authenticated;
 grant all on table public.chapter_template_points to service_role;
 
 -- ----------------------------------------------------------------------------
