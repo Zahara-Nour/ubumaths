@@ -2,6 +2,7 @@
 	Rejoindre un Grand Prix (élève) : le code affiché au tableau, ou le QR code
 	qui ouvre cette page code rempli (`?code=K7RX`). Adresse courte annoncée au
 	tableau : chiph.re/grand-prix (phase 0 de la PR 3, 2026-12-10).
+	Deux pages parentes : le tableau de bord (par défaut) et les jeux (`?depuis=jeux`).
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
@@ -21,6 +22,7 @@
 	let failure = $state<string | null>(null);
 
 	const isTeacher = $derived(page.data.profile?.role !== 'student');
+	const fromGames = $derived(page.url.searchParams.get('depuis') === 'jeux');
 
 	// Functions
 	async function join(event: SubmitEvent) {
@@ -54,7 +56,11 @@
 </svelte:head>
 
 <div class="mx-auto max-w-md space-y-4 p-4">
-	<BackLink href="/dashboard" label="Retour au tableau de bord" />
+	{#if fromGames}
+		<BackLink href="/games" label="Retour aux jeux" />
+	{:else}
+		<BackLink href="/dashboard" label="Retour au tableau de bord" />
+	{/if}
 	<div class="gp-scene space-y-5 rounded-2xl p-6 text-center">
 		<div class="mx-auto w-44"><Horse index={1} /></div>
 		<h1 class="gp-display text-3xl">Rejoindre la course</h1>

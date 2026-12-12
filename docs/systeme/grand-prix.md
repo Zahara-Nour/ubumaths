@@ -98,7 +98,8 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   la carte se retourne pour montrer la correction). « Arrêter la course » et « Abandonner » se
   confirment. Les foulées gardent le maximum reçu ; l'état est relu à la jonction du canal et au
   retour au premier plan.
-- **Élève** : `/grand-prix` (adresse annoncée au tableau, code rempli par le QR) → `/grand-prix/[id]`
+- **Élève** : `/grand-prix` (adresse annoncée au tableau, code rempli par le QR ; tuile « Grand Prix »
+  du tableau de bord élève ; carte de la page Jeux `/games`, retour vers elle par `?depuis=jeux`) → `/grand-prix/[id]`
   : nom de course et écurie, « Attends le départ… », la question (`QuestionCard`, réponse envoyée au
   serveur), « +1 foulée », trébuchement (cheval qui trébuche, correction en flash-card retournée,
   compte à rebours, puis « Repartir »), bilan de fin (place, foulées, bonnes réponses). Ni piste ni
