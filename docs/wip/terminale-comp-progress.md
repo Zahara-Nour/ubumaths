@@ -4,13 +4,11 @@
 
 _Mis à jour le 2026-12-12, après #3916._
 
-- **État** : 10 modèles `T_COMP` en prod ; répartition des 179 points validée, migration
-  `20261212202914_chapter_template_points_tcomp.sql` mergée (#3916) · **Prochaine action** : vérifier en prod
-  après `db:migrate` (points reliés par modèle : 18/30/29/15/13/9/9/16/22/18, 0 point sans modèle), puis
-  `/series-chapitre T_COMP` → chapitre 1, Suites (`series-tcomp-suites`) · **En attente de David** :
-  `pnpm db:migrate` (quatre migrations en attente, dont trois d'autres sessions : 201826, 202849, 202939)
-  · **Pièges en cours** : modèles en `draft`, sans chapitre de classe lié : les séries rattachées ne seront
-  publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 10 modèles `T_COMP` en prod ; 179 points reliés (migration #3916 jouée en prod, vérifiée :
+  18/30/29/15/13/9/9/16/22/18, 0 point sans modèle) · **Prochaine action** : `/series-chapitre T_COMP` →
+  chapitre 1, Suites (`series-tcomp-suites`) · **En attente de David** : rien · **Pièges en cours** : modèles
+  en `draft`, sans chapitre de classe lié : les séries rattachées ne seront publiées nulle part tant qu'une
+  classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
