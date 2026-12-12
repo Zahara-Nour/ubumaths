@@ -166,7 +166,7 @@
 		"clsx": "^2.1.1",
 		"commander": "^15.1.0",
 		"commit-and-tag-version": "^12.7.3",
-		"dotenv": "^17.4.2",
+		"dotenv": "^18.0.10",
 		"esbuild": "0.28.2",
 		"eslint": "^9.39.4",
 		"eslint-config-prettier": "^10.1.8",
