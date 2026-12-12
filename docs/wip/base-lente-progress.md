@@ -2,16 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, phase 0 écrite._
+_Mis à jour le 2026-12-12, après #3893._
 
-- **État** : journaux de Supabase de l'incident lus le 2026-12-12 (avant leur effacement à 24 h) ;
-  phase 0 écrite ci-dessous. Rien de codé.
-- **Prochaine action** : après validation, worktree `ubumaths-wt-base-lente`, tests rouges, PR.
-- **En attente de David** : les questions Q1 à Q4 de la phase 0 ; le graphique CPU / disque de
-  Supabase du 2026-12-11 vers 16 h 50 (seul David peut l'ouvrir).
+- **État** : PR 1 mergée (#3893) : une seule vérification de session par requête, journal des
+  requêtes lentes bridé à une ligne / 10 s. Pas encore en prod (`deploy:prod` = David).
+- **Prochaine action** : PR 2, nouveau worktree : Q2 (renouvellement du jeton en cours → attendre
+  jusqu'à 25 s en tout, seulement si le jeton a expiré avant la vérification) + formulaires (503
+  rendu en `ActionResult`, saisie gardée). Tests rouges d'abord ; revue `code-reviewer` +
+  `security-auditor`.
+- **En attente de David** : taille de la machine Supabase (Settings → Compute and Disk) et
+  décision d'en changer (Nano probable, mémoire pleine : voir « Graphiques de Supabase »).
 - **Pièges en cours** : les journaux de Supabase contiennent des adresses réelles d'élèves, à ne
-  jamais recopier ici.
-- **Worktree / branche** : aucun.
+  jamais recopier ici. Commit de fusion : corps ≤ 100 caractères par ligne (commitlint).
+- **Worktree / branche** : aucun (celui de la PR 1 est retiré).
 
 ## Les trois limites à traiter
 
@@ -126,3 +129,50 @@ Ce que les journaux permettent : voir la section « Incident du 2026-12-11 » ci
   serveur ?
 - **Q4** : tout dans une seule PR (même zone, `hooks.server.ts` et `supabase.ts`), ou une PR par
   point ?
+
+### Décisions de David (2026-12-12)
+
+« Tes recos ? » puis « je te suis » :
+
+- **Q1** : oui, une seule vérification de session par requête (dans `supabase.ts`).
+- **Q2** : oui, mais seulement quand un renouvellement est réellement en cours (jeton expiré
+  avant la vérification) ; sinon le délai reste 15 s.
+- **Q3** : oui, une écriture toutes les 10 s par serveur, les autres comptées.
+- **Q4** : deux PR. PR 1 = Q1 + Q3 ; PR 2 = Q2 + formulaires (503 en `ActionResult`).
+
+## PR 1 — une vérification par requête, journal des requêtes lentes bridé
+
+- `safeGetSession` garde la promesse de la première vérification dans la closure de la requête
+  (`supabase.ts`) ; tests dans `userProfileHandle.test.ts` (« une seule vérification de session
+  par requête ») : 2 rouges sans le correctif (second appel qui redemande ; page qui conclut « pas
+  connecté » pendant une lenteur), 1 garde verte (deux requêtes ne partagent rien).
+- `slowRequestGate.ts` + `slowRequestGate.test.ts` (4 tests) ; branché dans
+  `errorMonitoringHandle`, `context.skipped_since_last`.
+- Vérifié : 249 fichiers de tests serveur (`src/lib/server`, routes d'auth, garde des classes)
+  verts ; `check:incremental` 0 erreur ; `types:cliquet` tenu. Pas de vérification à l'écran : une
+  lenteur de Supabase ne se provoque pas en local, et rien ne change à l'écran hors lenteur.
+- Revues (2026-12-12) : `code-reviewer` (Sonnet) et `security-auditor` (Opus), aucun point
+  bloquant. Suites appliquées : tests « deux appels simultanés » et « serveur injoignable gardé
+  pour toute la requête » ; ligne de `auth.md` « après un changement de session, rediriger ».
+  Remarques laissées : la porte ne garde que la première adresse de chaque fenêtre de 10 s (le
+  compte des autres suffit, Vercel garde tout) ; sur un `/auth/logout` lent, le journal des
+  requêtes lentes voit l'ancien compte (c'est bien l'auteur de la requête).
+- Écart inscrit pendant la lecture des journaux : L187 (abonnement Realtime des notifications
+  sur une colonne absente). Les `duplicate key … uq_srs_cards_deck_template` sont voulus
+  (`programme-deck.ts` traite le 23505 comme « carte déjà là ») : pas un écart.
+
+## Graphiques de Supabase du 2026-12-11, 16 h 30 – 17 h 15 (heure de Paris, captures de David)
+
+Heure vérifiée : le pic réseau (~700 Ko/s sortants) tombe vers 16 h 51, comme 15 h 51 UTC dans
+les journaux ; puis réseau à 0 pendant ~2 min (plus rien ne sort).
+
+- **Écartés** : disque (~6 IOPS sur 3 000), connexions (27 au plus sur 60), espace disque
+  (0,44 Go sur 1,9 Go). Processeur faible hors incident ; **aucune mesure pendant la lenteur**
+  (trou vers 16 h 51).
+- **Mémoire pleine** : machine d'environ **0,45 Go** (pointillé « Total RAM » ; 60 connexions au
+  plus : taille Nano probable). Utilisé + cache ≈ 400 Mo, et **150 à 250 Mo de swap en
+  permanence**. L'attente du disque (IOwait) est la plus grosse part du processeur.
+- **Cause la plus probable (non prouvée)** : pression mémoire et swap sur une machine trop petite ;
+  un service dont la mémoire est sur le disque fait attendre tout le monde, sans erreur aux journaux.
+- Proposé à David : vérifier la taille (Settings → Compute and Disk) ; si Nano, passer à Micro
+  (1 Go) ou Small (2 Go). Décision de coût : David.

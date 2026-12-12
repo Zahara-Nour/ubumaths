@@ -121,9 +121,17 @@ export const handle: Handle = async ({ event, resolve }) => {
 	 *   la session n'est PAS jugée invalide, le hook répond 503 (réessayer) sans déconnecter ;
 	 * - jeton refusé (4xx) ou absent → `{ user: null }` : visiteur non connecté.
 	 *
+	 * UNE SEULE VÉRIFICATION PAR REQUÊTE (2026-12-12, chantier base-lente) :
+	 * - la première réponse (celle du hook `userProfileHandle`) sert à tous les appels
+	 *   suivants de la même requête : pages, layouts, `requireAuth`, journal des erreurs ;
+	 * - avant, chaque appel redemandait au serveur d'authentification ; un second appel
+	 *   pendant une lenteur rendait « pas connecté » et la page renvoyait vers la connexion ;
+	 * - la réponse est gardée dans la closure de CETTE requête : jamais partagée entre deux
+	 *   requêtes.
+	 *
 	 * @returns {Object} { user, unavailable? }
 	 */
-	event.locals.safeGetSession = async () => {
+	const verifySession = async (): Promise<Awaited<ReturnType<App.Locals['safeGetSession']>>> => {
 		logger.trace('Verifying user with Supabase auth server...');
 
 		// Helper to add timeout to promises
@@ -157,6 +165,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 			logger.error('Error in safeGetSession:', error);
 			return { user: null, unavailable: true };
 		}
+	};
+
+	let sessionCheck: ReturnType<App.Locals['safeGetSession']> | undefined;
+	event.locals.safeGetSession = () => {
+		sessionCheck ??= verifySession();
+		return sessionCheck;
 	};
 
 	// Continue with the request, ensuring Supabase headers are preserved
