@@ -33,7 +33,7 @@ Préparation : modèles publiés de 5e (droite graduée, comparer), 4e (racines 
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-12)
 
-Données : [`questions/series-seconde-reels-composition.py`](questions/series-seconde-reels-composition.py)
+Données : [`questions/series-seconde-reels-composition.py`](../../wip/questions/series-seconde-reels-composition.py)
 (23 séries + 3 de Préparation, modèles × quantité, à écrire, notes, écartés). Page à cocher, une fiche par série :
 https://claude.ai/artifact/RjhaECxJjUkBaCr9E281sM (capacité `db`, page brute de `page-a-cocher.ts` sur 57 modèles,
 regroupée par série par un script jetable du scratchpad).
