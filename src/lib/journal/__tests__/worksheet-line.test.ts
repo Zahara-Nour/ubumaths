@@ -1,0 +1,45 @@
+/**
+ * Tests — la ligne écrite par « Ajouter au cahier de texte » (mon-travail PR 3, point 4)
+ */
+import { describe, it, expect } from 'vitest';
+import { citedWorksheets, isCitationOnly } from '../homework-citations';
+import { worksheetLineContent, worksheetReferenceLabel } from '../worksheet-line';
+
+const FICHE = '11111111-2222-4333-8444-555555555555';
+
+describe('worksheetLineContent', () => {
+	it('la fiche seule : une ligne qui ne fait que citer (« fait » automatique)', () => {
+		const content = worksheetLineContent(FICHE, 'Dérivées 2');
+		expect(content).toBe(`[[worksheet:${FICHE}|Dérivées 2]]`);
+		expect(isCitationOnly(content)).toBe(true);
+		expect(citedWorksheets(content)).toEqual([{ worksheetId: FICHE, numbers: null }]);
+	});
+
+	it('avec du texte en plus : une ligne mixte (l’élève coche)', () => {
+		const content = worksheetLineContent(
+			FICHE,
+			'Dérivées 2',
+			'Faire les ex. 1 à 3\n\n  Bien relire '
+		);
+		expect(content).toBe(`[[worksheet:${FICHE}|Dérivées 2]]\nFaire les ex. 1 à 3\nBien relire`);
+		expect(isCitationOnly(content)).toBe(false);
+		expect(citedWorksheets(content)).toEqual([{ worksheetId: FICHE, numbers: null }]);
+	});
+
+	it('un titre qui casserait la référence reste une référence', () => {
+		const content = worksheetLineContent(FICHE, 'Suites [partie 1] | bilan');
+		expect(citedWorksheets(content)).toEqual([{ worksheetId: FICHE, numbers: null }]);
+		expect(isCitationOnly(content)).toBe(true);
+	});
+
+	it('un texte fait seulement d’espaces ne rend pas la ligne mixte', () => {
+		expect(isCitationOnly(worksheetLineContent(FICHE, 'Fiche', '  \n \n'))).toBe(true);
+	});
+});
+
+describe('worksheetReferenceLabel', () => {
+	it('fiche sans titre : « Fiche »', () => {
+		expect(worksheetReferenceLabel(null)).toBe('Fiche');
+		expect(worksheetReferenceLabel('  [ ] ')).toBe('Fiche');
+	});
+});

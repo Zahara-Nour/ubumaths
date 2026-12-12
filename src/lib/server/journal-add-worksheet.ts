@@ -1,0 +1,455 @@
+/**
+ * « Ajouter au cahier de texte » depuis la page d'une fiche (ADR 0053, Q5 et Q5 bis)
+ * ==================================================================================
+ *
+ * Écrit, en un geste, la ligne « Pour jeudi : fiche 3 » dans le cahier de texte de la
+ * classe (mon-travail PR 3, comportements 1 à 14) :
+ *
+ * - séance : celle du jour, à défaut le dernier cours passé (emploi du temps), créée si
+ *   absente, non publiée et vide ; le prof peut en choisir une autre ;
+ * - échéance : le prochain cours par défaut, un jour de cours seulement (règle du cahier) ;
+ *   obligatoire sans emploi du temps ;
+ * - la ligne s'ajoute À LA FIN des travaux de la séance, les autres gardent leur id (coches) ;
+ * - « L'ouvrir à la classe » : distribution seule, réglages de la publication.
+ *
+ * Tout ou rien (Q18) : une distribution activée ne se supprime plus par l'API (policy
+ * DELETE réservée aux brouillons). Elle vient donc EN DERNIER : si elle échoue, la liste
+ * d'avant est remise et la séance créée effacée ; rien d'autre n'a été écrit.
+ *
+ * Aucun pouvoir nouveau : le prof écrit dans le cahier de sa classe et distribue à sa
+ * classe, deux chemins qui existent déjà (RLS inchangée).
+ *
+ * @module server/journal-add-worksheet
+ */
+
+import { worksheetLineContent } from '#lib/journal/worksheet-line.ts';
+import { distributeWorksheetToClass } from '#lib/server/chapters-publication.ts';
+import {
+	getClassSessionCalendar,
+	toSessionOptions,
+	type ClassSessionCalendar
+} from '#lib/server/class-sessions.ts';
+import { reconcileCoverage } from '#lib/server/curriculum-coverage.ts';
+import { createJournalEntry } from '#lib/server/journal.ts';
+import {
+	getHomeworkForEntry,
+	resolveHomeworkItems,
+	setHomeworkForEntry,
+	type HomeworkItemInput
+} from '#lib/server/journal-homework.ts';
+import {
+	buildHomeworkWorksheets,
+	readClassDistributions
+} from '#lib/server/journal-homework-worksheets.ts';
+import { MAX_HOMEWORK_ITEMS } from '#lib/server/validation/journal.ts';
+import type { ClassDistribution } from '#lib/types/journal.ts';
+import { computeSessionDates, lastSessionOnOrBefore } from '#lib/utils/class-sessions.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
+
+const logger = createServerLogger('server/journal-add-worksheet');
+
+type Sb = App.Locals['supabase'];
+
+// ============================================================================
+// TYPES
+// ============================================================================
+
+/** Ce que le dialogue affiche pour une classe et une séance. */
+export interface AddWorksheetForm {
+	/** Séance proposée (ou celle demandée). */
+	entryDate: string;
+	hasSchedule: boolean;
+	/** Jours de cours après la séance (menu des échéances) ; vide sans emploi du temps. */
+	dueDates: string[];
+	/** Le prochain cours ; `null` sans emploi du temps (échéance obligatoire, point 11). */
+	defaultDueDate: string | null;
+	/** Distributions actives de la fiche à la classe, la plus récente d'abord (point 6). */
+	distributions: ClassDistribution[];
+	/** Lignes de la classe qui citent déjà la fiche, échéance non passée (point 9). */
+	alreadyCited: { entryDate: string; dueDate: string | null }[];
+}
+
+export interface AddWorksheetInput {
+	classId: string;
+	worksheetId: string;
+	entryDate: string;
+	/** `null` : le prochain cours. */
+	dueDate: string | null;
+	extraText: string;
+	/** Distribution choisie, parmi celles de la classe ; `null` : la plus récente. */
+	assignmentId: string | null;
+	/** « L'ouvrir à la classe » (sans effet si la fiche l'est déjà). */
+	openToClass: boolean;
+	/** Ce jour, chez le prof : borne de « échéance non passée ». */
+	today: string;
+}
+
+export type AddWorksheetResult =
+	| {
+			ok: true;
+			entryId: string;
+			entryDate: string;
+			dueDate: string | null;
+			/** La fiche vient d'être ouverte à la classe. */
+			opened: boolean;
+			warning?: string;
+	  }
+	| { ok: false; status: 400 | 404 | 500; error: string };
+
+// ============================================================================
+// CONSTANTS
+// ============================================================================
+
+/** Types de fiche qui ne se donnent pas en travail à faire (point 12). */
+const ASSESSMENT_TYPES = new Set(['assessment', 'exam']);
+
+const NOT_ADDED = 'La ligne n’a pas été ajoutée';
+
+// ============================================================================
+// FUNCTIONS — lecture (dialogue)
+// ============================================================================
+
+/** La séance du raccourci : ce jour s'il y a cours, sinon le dernier cours passé, sinon ce jour. */
+export function defaultEntryDate(calendar: ClassSessionCalendar, today: string): string {
+	return (
+		lastSessionOnOrBefore(today, { weekdays: calendar.weekdays, holidays: calendar.holidays }) ??
+		today
+	);
+}
+
+/** Le prochain cours après la séance ; `null` sans emploi du temps ou au-delà de l'année. */
+function nextSession(calendar: ClassSessionCalendar, entryDate: string): string | null {
+	if (!calendar.hasSchedule) return null;
+	return computeSessionDates({ ...toSessionOptions(calendar, entryDate), limit: 1 })[0] ?? null;
+}
+
+/**
+ * Ce que le dialogue propose pour cette classe (séance, échéances, distributions, lignes
+ * qui citent déjà la fiche). `entryDate` absent : la séance par défaut.
+ * Lecture en échec : exception (le dialogue le dit, rien n'est proposé au hasard).
+ */
+export async function readAddWorksheetForm(
+	supabase: Sb,
+	params: { classId: string; worksheetId: string; today: string; entryDate?: string }
+): Promise<AddWorksheetForm> {
+	const { classId, worksheetId, today } = params;
+	const todayCalendar = await getClassSessionCalendar(supabase, classId, today);
+	const entryDate = params.entryDate ?? defaultEntryDate(todayCalendar, today);
+	const calendar =
+		entryDate === today
+			? todayCalendar
+			: await getClassSessionCalendar(supabase, classId, entryDate);
+
+	const [distributions, alreadyCited] = await Promise.all([
+		readClassDistributions(supabase, classId, [worksheetId]),
+		readAlreadyCited(supabase, classId, worksheetId, today)
+	]);
+
+	return {
+		entryDate,
+		hasSchedule: calendar.hasSchedule,
+		dueDates: calendar.hasSchedule
+			? computeSessionDates(toSessionOptions(calendar, entryDate))
+			: [],
+		defaultDueDate: nextSession(calendar, entryDate),
+		distributions: distributions.get(worksheetId) ?? [],
+		alreadyCited
+	};
+}
+
+/** Lignes de la classe qui citent la fiche, échéance non passée (ou sans échéance). */
+async function readAlreadyCited(
+	supabase: Sb,
+	classId: string,
+	worksheetId: string,
+	today: string
+): Promise<{ entryDate: string; dueDate: string | null }[]> {
+	const { data, error } = await supabase
+		.from('journal_homework_worksheets')
+		.select(
+			'journal_entry_homework!inner(due_date, class_journal_entries!inner(class_id, entry_date))'
+		)
+		.eq('worksheet_id', worksheetId)
+		.eq('journal_entry_homework.class_journal_entries.class_id', classId);
+
+	if (error) {
+		logger.error('[raccourci] Lignes qui citent la fiche illisibles :', error.message);
+		throw new Error(error.message);
+	}
+
+	const out: { entryDate: string; dueDate: string | null }[] = [];
+	for (const row of data ?? []) {
+		const line = row.journal_entry_homework;
+		const entry = line.class_journal_entries;
+		if (line.due_date !== null && line.due_date < today) continue;
+		out.push({ entryDate: entry.entry_date, dueDate: line.due_date });
+	}
+	return out.sort((a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999'));
+}
+
+// ============================================================================
+// FUNCTIONS — écriture
+// ============================================================================
+
+/**
+ * Ajoute la ligne qui cite la fiche au cahier de la classe, tout ou rien (Q18).
+ */
+export async function addWorksheetToJournal(
+	supabase: Sb,
+	teacherId: string,
+	input: AddWorksheetInput
+): Promise<AddWorksheetResult> {
+	const { classId, worksheetId, entryDate } = input;
+
+	// 1. Classe active et fiche donnable, relues sous RLS
+	const [{ data: classe, error: classError }, { data: fiche, error: ficheError }] =
+		await Promise.all([
+			supabase.from('classes').select('id').eq('id', classId).eq('is_active', true).maybeSingle(),
+			supabase
+				.from('worksheets')
+				.select('id, title, type, status')
+				.eq('id', worksheetId)
+				.maybeSingle()
+		]);
+	if (classError || ficheError) {
+		logger.error('[raccourci] Classe ou fiche illisible :', (classError ?? ficheError)?.message);
+		return { ok: false, status: 500, error: NOT_ADDED };
+	}
+	if (!classe) return { ok: false, status: 404, error: 'Classe introuvable' };
+	if (!fiche) return { ok: false, status: 404, error: 'Fiche introuvable' };
+	if (fiche.status !== 'published') {
+		return { ok: false, status: 400, error: 'Seule une fiche publiée se donne' };
+	}
+	if (ASSESSMENT_TYPES.has(fiche.type)) {
+		return {
+			ok: false,
+			status: 400,
+			error: 'Un sujet d’évaluation ne se donne pas en travail à faire'
+		};
+	}
+
+	// 2. Échéance de la seule ligne neuve, sur le calendrier de la séance (points 3, 11, 14).
+	// Les lignes déjà écrites ne sont pas rejugées : un emploi du temps changé depuis ne doit
+	// pas empêcher l'ajout.
+	const content = worksheetLineContent(worksheetId, fiche.title, input.extraText);
+	let calendar: ClassSessionCalendar;
+	try {
+		calendar = await getClassSessionCalendar(supabase, classId, entryDate);
+	} catch {
+		return { ok: false, status: 500, error: NOT_ADDED };
+	}
+	const resolved = resolveHomeworkItems([{ content, dueDate: input.dueDate }], {
+		entryDate,
+		calendar
+	});
+	if (resolved.rejected.length > 0) {
+		return {
+			ok: false,
+			status: 400,
+			error: `L'échéance du ${resolved.rejected[0]} ne tombe pas un jour où la classe a cours.`
+		};
+	}
+	const dueDate = resolved.items[0]?.dueDate ?? null;
+	if (dueDate === null) {
+		return {
+			ok: false,
+			status: 400,
+			error: calendar.hasSchedule
+				? 'Aucun cours après cette séance : choisissez une échéance.'
+				: 'Cette classe n’a pas d’emploi du temps : choisissez une échéance.'
+		};
+	}
+	if (dueDate < entryDate) {
+		return { ok: false, status: 400, error: 'L’échéance précède la séance.' };
+	}
+
+	// 3. Distributions de la classe : le choix doit en être une (point 6)
+	let distributions: ClassDistribution[];
+	try {
+		distributions =
+			(await readClassDistributions(supabase, classId, [worksheetId])).get(worksheetId) ?? [];
+	} catch {
+		return { ok: false, status: 500, error: NOT_ADDED };
+	}
+	if (input.assignmentId && !distributions.some((d) => d.id === input.assignmentId)) {
+		return { ok: false, status: 400, error: 'Distribution inconnue pour cette classe' };
+	}
+	const mustOpen = input.openToClass && distributions.length === 0;
+
+	// 4. Séance : celle de cette date, créée si absente (non publiée, vide)
+	const entry = await findOrCreateEntry(supabase, teacherId, classId, entryDate);
+	if (!entry) return { ok: false, status: 500, error: NOT_ADDED };
+
+	// 5. La liste de la séance, ligne neuve à la fin
+	let before: HomeworkItemInput[];
+	try {
+		before = (await getHomeworkForEntry(supabase, entry.id)).map((line) => ({
+			id: line.id,
+			content: line.content,
+			dueDate: line.dueDate,
+			choices: line.worksheetChoices
+		}));
+	} catch {
+		await undoEntry(supabase, entry);
+		return { ok: false, status: 500, error: NOT_ADDED };
+	}
+	if (before.length >= MAX_HOMEWORK_ITEMS) {
+		await undoEntry(supabase, entry);
+		return {
+			ok: false,
+			status: 400,
+			error: `Cette séance a déjà ${MAX_HOMEWORK_ITEMS} travaux à faire.`
+		};
+	}
+	const newLine: HomeworkItemInput = {
+		content,
+		dueDate,
+		...(input.assignmentId ? { choices: { [worksheetId]: input.assignmentId } } : {})
+	};
+
+	const written = await writeList(supabase, classId, entry.id, [...before, newLine]);
+	if (!written.ok) {
+		await undoEntry(supabase, entry);
+		return { ok: false, status: 500, error: NOT_ADDED };
+	}
+
+	// 6. « L'ouvrir à la classe » EN DERNIER (une distribution activée ne s'efface plus)
+	if (mustOpen) {
+		const { error: openError } = await distributeWorksheetToClass(
+			worksheetId,
+			classId,
+			teacherId,
+			supabase
+		);
+		if (openError) {
+			// La liste d'avant, avec ce qu'elle retenait : la ligne neuve disparaît
+			const restored = await writeList(
+				supabase,
+				classId,
+				entry.id,
+				before,
+				written.payloads.slice(0, before.length)
+			);
+			if (!restored.ok) {
+				logger.error('[raccourci] Liste de la séance non remise après échec :', entry.id);
+			}
+			await undoEntry(supabase, entry);
+			return {
+				ok: false,
+				status: 500,
+				error: `${NOT_ADDED} : la fiche n’a pas pu être ouverte à la classe`
+			};
+		}
+		// La ligne retient la distribution neuve (« redistribuer plus tard ne change pas le
+		// lien »). Échec : le repli de lecture la prend déjà, rien à annuler.
+		const relinked = await relinkEntry(supabase, classId, entry.id);
+		if (!relinked) logger.error('[raccourci] Distribution neuve non retenue :', entry.id);
+	}
+
+	// 7. Couverture du programme (comme l'enregistrement d'une séance)
+	let warning: string | undefined;
+	try {
+		await reconcileCoverage(supabase, entry.id);
+	} catch (e) {
+		logger.error('[raccourci] Couverture non mise à jour :', e);
+		warning = 'Ligne ajoutée, mais le bilan du programme n’a pas pu être mis à jour.';
+	}
+
+	return { ok: true, entryId: entry.id, entryDate, dueDate, opened: mustOpen, warning };
+}
+
+/** La séance de la classe à cette date ; créée (non publiée, vide) si absente. */
+async function findOrCreateEntry(
+	supabase: Sb,
+	teacherId: string,
+	classId: string,
+	entryDate: string
+): Promise<{ id: string; created: boolean } | null> {
+	const { data, error } = await supabase
+		.from('class_journal_entries')
+		.select('id')
+		.eq('class_id', classId)
+		.eq('entry_date', entryDate)
+		.maybeSingle();
+	if (error) {
+		logger.error('[raccourci] Séance illisible :', error.message);
+		return null;
+	}
+	if (data) return { id: data.id, created: false };
+
+	const { data: created, error: createError } = await createJournalEntry(supabase, teacherId, {
+		classId,
+		entryDate,
+		lessonContent: null,
+		isPublished: false
+	});
+	if (createError || !created) {
+		logger.error('[raccourci] Séance non créée :', createError?.message);
+		return null;
+	}
+	return { id: created.id, created: true };
+}
+
+/** Efface la séance si le raccourci l'a créée ; une séance existante n'est jamais touchée. */
+async function undoEntry(supabase: Sb, entry: { id: string; created: boolean }): Promise<void> {
+	if (!entry.created) return;
+	// `.select()` : un refus RLS rend zéro ligne, sans erreur
+	const { data, error } = await supabase
+		.from('class_journal_entries')
+		.delete()
+		.eq('id', entry.id)
+		.select('id');
+	if (error || (data ?? []).length !== 1) {
+		logger.error('[raccourci] Séance créée non effacée :', entry.id, error?.message);
+	}
+}
+
+/**
+ * Réécrit la liste de la séance. `payloads` : fiches retenues déjà calculées (remise de la
+ * liste d'avant) ; sinon calculées ici.
+ */
+async function writeList(
+	supabase: Sb,
+	classId: string,
+	entryId: string,
+	items: HomeworkItemInput[],
+	payloads?: Awaited<ReturnType<typeof buildHomeworkWorksheets>>
+): Promise<
+	{ ok: true; payloads: Awaited<ReturnType<typeof buildHomeworkWorksheets>> } | { ok: false }
+> {
+	let worksheets = payloads;
+	if (!worksheets) {
+		try {
+			worksheets = await buildHomeworkWorksheets(supabase, classId, items);
+		} catch {
+			return { ok: false };
+		}
+	}
+	const { error } = await setHomeworkForEntry(
+		supabase,
+		entryId,
+		items.map((item, i) => ({ ...item, worksheets: worksheets[i] }))
+	);
+	return error ? { ok: false } : { ok: true, payloads: worksheets };
+}
+
+/** Relit la séance et la réécrit telle quelle : chaque ligne retient sa distribution. */
+async function relinkEntry(supabase: Sb, classId: string, entryId: string): Promise<boolean> {
+	try {
+		const lines = await getHomeworkForEntry(supabase, entryId);
+		const written = await writeList(
+			supabase,
+			classId,
+			entryId,
+			lines.map((line) => ({
+				id: line.id,
+				content: line.content,
+				dueDate: line.dueDate,
+				choices: line.worksheetChoices
+			}))
+		);
+		return written.ok;
+	} catch {
+		return false;
+	}
+}
