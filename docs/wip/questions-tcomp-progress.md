@@ -6,16 +6,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, brouillons du lot 9 en prod, migration de rangement en PR._
+_Mis à jour le 2026-12-12, après #3909 (migration du lot 9 jouée en prod)._
 
-- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17) : fichiers mergés (#3908), 4
-  brouillons en prod, migration de rangement générée (vert / rouge sans elle).
-- **Prochaine action** : merge de la PR de la migration (`pr:merger`, `check:migrations --pr` avant) → `migration list --linked` → `db:migrate` → relecture par David.
-- **En attente de David** : rien avant la relecture.
+- **État** : lots 0a-8 publiés (175 / 179 points). Lot 9 « statistique » (§ 17) : 4 brouillons en prod, rangés et
+  tagués (#3908, #3909, `db:migrate` joué).
+- **Prochaine action** : relecture de David dans `/dev/modeles` (adresses en fin de § 17), compter les verdicts en
+  base, puis `publier-lot.ts` en simulation et `--publier` par David ; puis recompte de clôture (179 / 179).
+- **En attente de David** : la relecture des 4 brouillons du lot 9.
 - **Pièges en cours** : pas de valeur décimale dans les messages ; messages écrits sous leur forme réécrite ;
   `form` stricte par défaut (forme développée = `bad_form`) ; écart V281 (`q^{k−1} − q^k` jugé faux) ; densités
   sur [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle.
-- **Worktree / branche** : `../ubumaths-wt-questions-tcomp-9-rangement`, `feat/questions-tcomp-9-rangement`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Relevé (prod, lecture seule, 2026-12-11)
 
@@ -829,3 +830,9 @@ base (draft, T_COMP, sans nœud ni point, niveaux 1-2-2-3). Migration générée
 phase 0 (aucun accès gagné ni perdu).
 `security-auditor` : aucun finding bloquant (diff identique au lot 8 hors identifiants, chemins, codes et compte de la
 garde ; gardes mesurées en prod en lecture seule : elles passeront). Avant `db:migrate` : `migration list --linked`.
+
+Mergé (#3909). `db:migrate` joué le 2026-12-12 (seule migration en attente, `migration list --linked`) ; relu en prod :
+les 4 brouillons sur leur nœud, un point chacun. Relecture :
+`/dev/modeles?noeud=T_COMP~93d0747b-f8df-4478-b98f-d8c51a1b4cfa&statut=draft` (n-uplets),
+`/dev/modeles?noeud=T_COMP~22819fae-c673-4631-86be-20272ae1e654&statut=draft` (déciles et rapport interdécile),
+`/dev/modeles?noeud=T_COMP~61aaeaa9-33cf-4147-bc08-ce66e50c5ec4&statut=draft` (droite de régression).
