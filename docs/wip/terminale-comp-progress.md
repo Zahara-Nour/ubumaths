@@ -2,11 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage validé._
+_Mis à jour le 2026-12-12, après #3916._
 
-- **État** : 10 modèles `T_COMP` créés en prod et relus ; répartition des points proposée · **Prochaine
-  action** : migration de répartition (worktree, PR) · **En attente de David** : validation 2 (répartition)
-  · **Pièges en cours** : modèles en `draft`, sans chapitre lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 10 modèles `T_COMP` en prod ; répartition des 179 points validée, migration
+  `20261212202914_chapter_template_points_tcomp.sql` mergée (#3916) · **Prochaine action** : vérifier en prod
+  après `db:migrate` (points reliés par modèle : 18/30/29/15/13/9/9/16/22/18, 0 point sans modèle), puis
+  `/series-chapitre T_COMP` → chapitre 1, Suites (`series-tcomp-suites`) · **En attente de David** :
+  `pnpm db:migrate` (quatre migrations en attente, dont trois d'autres sessions : 201826, 202849, 202939)
+  · **Pièges en cours** : modèles en `draft`, sans chapitre de classe lié : les séries rattachées ne seront
+  publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -92,3 +96,48 @@ modèles dans l'ordre, 6 sections chacun, titres exacts.
 | 3   | `3d30a181` | 8   | `2032997d` |
 | 4   | `4d366932` | 9   | `9fc8063d` |
 | 5   | `032b7a56` | 10  | `f8f6c2af` |
+
+## Chapitres de l'année (suivi pour `/series-chapitre`)
+
+Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
+
+| #   | Modèle de chapitre (titre court) | Séries  | Chantier                   |
+| --- | -------------------------------- | ------- | -------------------------- |
+| 1   | Suites                           | à faire | `series-tcomp-suites`      |
+| 2   | Continuité et variations         | à faire | `series-tcomp-continuite`  |
+| 3   | Loi binomiale                    | à faire | `series-tcomp-binomiale`   |
+| 4   | Logarithme                       | à faire | `series-tcomp-logarithme`  |
+| 5   | Ajustement                       | à faire | `series-tcomp-ajustement`  |
+| 6   | Convexité                        | à faire | `series-tcomp-convexite`   |
+| 7   | Loi géométrique                  | à faire | `series-tcomp-geometrique` |
+| 8   | Primitives et équa. diff.        | à faire | `series-tcomp-equa-diff`   |
+| 9   | Intégration                      | à faire | `series-tcomp-integration` |
+| 10  | Lois à densité                   | à faire | `series-tcomp-densite`     |
+
+## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
+
+179 points `T_COMP` en prod. **Règle par défaut : la rubrique du BO donne le chapitre** (Suites → 1,
+Fonctions → 2, Lois discrètes → 3, Statistique à deux variables → 5, Convexes → 6, Primitives → 8,
+Intégration → 9, Lois à densité → 10). Exceptions :
+
+| Points                                                                               | Rubrique du BO            | Chapitre | Raison                  |
+| ------------------------------------------------------------------------------------ | ------------------------- | -------- | ----------------------- |
+| TCOMP-224, 225, 226, 227, 338, 342, 236, 238, 345, 239, 240, 346, 241, 242, 244 (ln) | Fonctions                 | 4        | rubrique coupée         |
+| TCOMP-293, 364, 365, 366, 294, 368, 298, 301, 307 (loi géométrique)                  | Lois discrètes            | 7        | rubrique coupée         |
+| TCOMP-201 n-uplets · TCOMP-330 produit cartésien                                     | Vocabulaire               | 3        | schéma de Bernoulli     |
+| TCOMP-202 déciles · TCOMP-331 rapport interdécile                                    | Répartition des richesses | 5        | statistique descriptive |
+
+Par chapitre : 18/30/29/15/13/9/9/16/22/18. Migration `20261212202914_chapter_template_points_tcomp.sql`
+(#3916), `security-auditor` sans finding bloquant.
+
+Points laissés dans leur rubrique malgré un lien avec un autre chapitre (à citer, pas à recompter) :
+TCOMP-300 (espérance des lois précédentes, géométrique comprise) au ch. 3, réinvestie au ch. 7 ; TCOMP-232
+(allure des courbes de référence, ln compris) au ch. 2 ; TCOMP-218 (valeurs approchées de π, ln 2, √2) au
+ch. 1 ; TCOMP-317, 318 (simulations) au ch. 10 ; TCOMP-347 (démonstration de la dérivée de exp u) au ch. 2.
+
+## Préparations à revoir
+
+Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
+
+| Chapitre | Prérequis mis en Préparation | À revoir quand |
+| -------- | ---------------------------- | -------------- |
