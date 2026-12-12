@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, lot des 24 modèles publié._
+_Mis à jour le 2026-12-12, 21 séries écrites en prod._
 
-- **État** : 24 modèles neufs **publiés** en prod par David (statut relu en base : 24/24) · **Prochaine action** :
-  fichier de séries `scripts/series/chapitres/T_SPE-….json` (21 séries de la composition validée,
-  `niveauxAcceptes: ["T_COMP"]` pour `22d00398`, `9105f61f`, `f8b8ca36`), simulation, essai local, écriture en prod
-  par David · **En attente de David** : rien · **Pièges en cours** : D5 rangé sous Logique (TSPE-302) ;
-  Préparation : attend l'outil n° 121 · **Worktree / branche** : à créer, `ubumaths-wt-series-tspe-suites-fichier`,
-  `feat/series-tspe-suites-fichier`.
+- **État** : 21 séries enregistrées en prod et rattachées au modèle de chapitre (0 publication : aucun chapitre de
+  classe lié, modèle en `draft`) ; ids commités ; PR du fichier ouverte · **Prochaine action** : après le merge,
+  versement du journal et coche du chapitre dans `terminale-spe-progress.md` (skill `series-chapitre` § 6) ·
+  **En attente de David** : rien · **Pièges en cours** : Préparation attend l'outil n° 121 ; D5 rangé sous
+  Logique · **Worktree / branche** : `ubumaths-wt-series-tspe-suites-fichier`, `feat/series-tspe-suites-fichier`.
 
 ---
 
@@ -191,3 +190,21 @@ Bilans : chaque neuf évaluable (toutes les cartes exclues) y entre une fois, co
 - `migration-rangement.ts` : 24 modèles « rangé », aucun refus. Test `migrations-rangement-tags.test.ts` vert.
 - `db:migrate` par David ; 24/24 rangés et tagués. Relecture validée par David (« je valide »).
 - `publier-lot --publier` par David : 24/24 publiés (relu en base).
+
+## Fichier des séries (2026-12-12)
+
+- Générateur `docs/wip/questions/series-tspe-suites-fichier.py` (composition + ids lus en prod, MCP lecture seule)
+  → `scripts/series/chapitres/T_SPE-suites.json` : 21 séries, 172 questions, `niveauxAcceptes: ["T_COMP"]`.
+  Quantités des neufs : celles de la phase 0 (B ×2, J1 ×3, J3 ×2, les autres ×1) ; bilans : chaque neuf évaluable
+  une fois (P1 : 7, Bilan 1 : 4, Bilan 2 : 6).
+- Simulation contre la prod : 21 prêtes, 0 refus, 0 chapitre lié (modèle de chapitre en brouillon).
+- Essai local (copie sans ids, modèle « Récurrence et limites de suites (essai) » `db96497f…` lié à un chapitre de
+  la classe locale de Tle spé, 27 brouillons locaux publiés, 2 modèles absents en local retirés de la copie :
+  `4981126a`, `96b59ee9`) : 21 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof
+  (`pnpm voir --compte prof --chrome`, téléphone et ordi) : bloc, deux parties, groupes, 0 erreur de console. Le
+  bloc affiche les bilans après « Pour aller plus loin » (bilans toujours en fin de partie).
+- Écriture en prod (David) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-suites-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tspe-suites-fichier/scripts/series/chapitres/T_SPE-suites.json --publier`
+- Écriture lancée par David : 21 enregistrées, 21 rattachées, 0 publication (0 chapitre lié). Vérifié en prod
+  (lecture seule) : 21 séries rattachées, 7 types, toutes avec une partie ; 5 sans notion, comme prévu
+  (Algorithmes, Problèmes ×2, Bilan 1, Bilan 2).
