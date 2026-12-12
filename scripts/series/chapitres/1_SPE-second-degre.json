@@ -1,0 +1,1190 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Sortir du modèle linéaire : le second degré",
+		"id": "0be4f7e7-9e33-48b8-857c-417dcc974dae"
+	},
+	"grade": "1_SPE",
+	"niveauxAcceptes": ["1_GEN", "1_TECHNO"],
+	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "924a3d79-16d2-4aaf-9e47-c0611c60b35e",
+			"title": "1ère Spé · Préparation · Identités remarquables",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Développer $(a+b)^2$",
+					"templateId": "85f6e96e-f1a9-4ed3-b321-4e070e097c9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a-b)^2$",
+					"templateId": "6909bfde-1fcb-4372-8205-db5bb54a05f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser une expression du second degré",
+					"templateId": "d1648508-035e-4a2f-abce-87592365038f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Développer et réduire une somme de produits et de carrés",
+					"templateId": "9c51a729-917d-41e7-b410-9e5a7fae160d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f00bd05c-557b-4c8b-9046-fc648c4193b0",
+			"title": "1ère Spé · Préparation · Équations produit nul et x² = a",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Résoudre une équation produit nul",
+					"templateId": "bb3b8e76-e6de-4987-94c4-207e4f5acec0",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation x² = a",
+					"templateId": "ac9579d6-7d48-4b88-8d2f-e8c5319867db",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cceb0ace-6bd6-42e7-b3a8-d38722815c0f",
+			"title": "1ère Spé · Préparation · Signe d'un produit",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Tableau de signes d'un produit",
+					"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un produit, sans tableau",
+					"templateId": "6bb5ff09-34ba-401b-a7d5-8edb76d9dee0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre A(x) > 0 avec un tableau de signes",
+					"templateId": "71174c9c-2ab7-4829-9f0f-d8e81e2eb7a8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dc5e5c2c-daa3-4871-b9fa-fac7365e9fc4",
+			"title": "1ère Spé · Préparation · Fonction carré",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "La fonction carré",
+					"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations de la fonction carré",
+					"templateId": "a1cd5403-c607-42d2-a49d-a73d076e1f16",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe de la fonction carré",
+					"templateId": "71c7933f-edca-45b8-9847-b180a8c05196",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Antécédents par la fonction carré",
+					"templateId": "37f39db3-985b-4ee9-84e1-ad28afeb59df",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6e43a398-c1e6-44d8-b4bc-1795193900b8",
+			"title": "1ère Spé · Formes d'un trinôme · Cours",
+			"series_type": "course",
+			"notion": "formes",
+			"notion_node_id": "41026638-14a2-4b1c-8767-85e1ea185d3f",
+			"group_name": "Formes d'un trinôme",
+			"part_name": "Formes et racines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les trois formes d'une fonction du second degré",
+					"templateId": "d5d54cf5-fd61-4d2b-be7a-04dc96a9f21c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître un polynôme du second degré",
+					"templateId": "2871990c-21d1-4d96-a2df-897ee2a1cc5c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la forme d'une expression du second degré",
+					"templateId": "44b58fce-45ec-4979-819f-e4bdb8540944",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le coefficient du terme de degré 2",
+					"templateId": "64e53490-57b0-44ba-9737-94779b78191b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Identité ou équation : reconnaître une identité",
+					"templateId": "536c01bb-8401-4f53-b8ca-faf9bf4c243d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Statut d'une lettre : variable, inconnue ou paramètre",
+					"templateId": "fb3b536c-1ead-4863-85b2-a6104d949d50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : les trois formes d'une fonction du second degré",
+					"templateId": "8b6ea8d6-e484-4c3b-a130-fb6b74ce2aef",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "948c9d79-0ca2-46b1-b902-4923e4a4af4b",
+			"title": "1ère Spé · Formes d'un trinôme · Méthodes",
+			"series_type": "methods",
+			"notion": "formes",
+			"notion_node_id": "41026638-14a2-4b1c-8767-85e1ea185d3f",
+			"group_name": "Formes d'un trinôme",
+			"part_name": "Formes et racines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle forme d'un trinôme utiliser ?",
+					"templateId": "b280b04b-a216-4ee7-b757-02db1592698d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : forme canonique par complétion du carré, étapes",
+					"templateId": "4bbc0109-23e0-4c43-995e-67d8ab0b8b06",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "877d21ee-a48f-4364-827d-4845985798cd",
+			"title": "1ère Spé · Formes d'un trinôme · Applications",
+			"series_type": "applications",
+			"notion": "formes",
+			"notion_node_id": "41026638-14a2-4b1c-8767-85e1ea185d3f",
+			"group_name": "Formes d'un trinôme",
+			"part_name": "Formes et racines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Développer une forme canonique ou factorisée",
+					"templateId": "45e47034-959d-4996-a5d6-ea22fd0ac316",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer, factoriser, réduire (1re)",
+					"templateId": "5d8d9436-ea94-4e63-9470-21015b6e385e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la forme canonique",
+					"templateId": "a9aece33-74e0-4120-817d-5bdf6b9414f3",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la forme canonique.",
+					"templateId": "87140df3-ed7a-4afc-98d9-dcd4d43e65bb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre en choisissant la forme adaptée",
+					"templateId": "9e5c79e3-b684-4ad7-9e21-bc5fcb044789",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0c785456-9750-49a7-ade7-5980092fc964",
+			"title": "1ère Spé · Racines et factorisation · Cours",
+			"series_type": "course",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"group_name": "Racines et factorisation",
+			"part_name": "Formes et racines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : racines et forme factorisée",
+					"templateId": "52633514-0387-4a39-8545-d3e3cda25d00",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme et produit des racines",
+					"templateId": "3a30c7e2-210f-4393-8496-ad033b52dafc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou Faux sur les polynômes du second degré",
+					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : racines, forme factorisée, somme et produit",
+					"templateId": "8cd7d55d-1762-4e02-a436-7f86f2b225fe",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4e0c800d-1b29-40ab-9ff0-7d4a6abf59a4",
+			"title": "1ère Spé · Racines et factorisation · Méthodes",
+			"series_type": "methods",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"group_name": "Racines et factorisation",
+			"part_name": "Formes et racines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle stratégie pour factoriser un trinôme ?",
+					"templateId": "34833ca9-0206-4a51-9bad-e0c13ae161c3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver l'autre racine par le produit, étapes",
+					"templateId": "a408fd96-d376-47bd-ae76-9adf26b0e343",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3e5b1466-92a3-4487-ace7-08cbd620f3a7",
+			"title": "1ère Spé · Racines et factorisation · Applications",
+			"series_type": "applications",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"group_name": "Racines et factorisation",
+			"part_name": "Formes et racines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré",
+					"templateId": "1b1a6d7b-d776-491b-b2bc-b2bc9fe629fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré.",
+					"templateId": "eae2ff6a-5e46-445b-bfa6-02cadb6d956a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vérifier si un nombre est racine d'un polynôme",
+					"templateId": "a0089728-f07a-46ba-8109-7550d2ac800d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver une racine évidente d'un polynôme",
+					"templateId": "2dd2b712-3687-4910-ab92-378c46125129",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Polynôme s'annulant en deux réels donnés",
+					"templateId": "aab8e41c-4539-4c90-9c1d-6ee41dc7a1cb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser un polynôme du second degré connaissant ses racines",
+					"templateId": "9adefa88-5d73-4fea-b64e-538323a3f45f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des racines",
+					"templateId": "0dee4515-8030-441c-bd7c-f1b7418e664b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit des racines",
+					"templateId": "88a4432e-f4a6-4109-833d-9640cb0d225f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver l'autre racine avec le produit des racines",
+					"templateId": "f6219e5a-af46-4818-8537-6c65b6d9ae63",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "15206bb9-07b7-4e44-8d7d-fdb8a5d8abd0",
+			"title": "1ère Spé · Parabole · Cours",
+			"series_type": "course",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Parabole",
+			"part_name": "Formes et racines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : sommet et axe de symétrie de la parabole",
+					"templateId": "e1fece38-37ff-4bc2-aed8-cd6b824e52c2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : orientation de la parabole et extremum",
+					"templateId": "a0592dec-cbe4-4dac-823e-377fc24cd1a9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : parabole, sommet, axe, orientation",
+					"templateId": "c6480426-1570-4216-b236-6589a55f438f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c524d305-bc8e-4466-af52-b13e9ff34a50",
+			"title": "1ère Spé · Parabole · Applications",
+			"series_type": "applications",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Parabole",
+			"part_name": "Formes et racines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer les coordonnées du sommet",
+					"templateId": "56b1803f-f707-49a9-a0b7-3e6b8220f2d7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer l'équation de l'axe de symétrie de la parabole",
+					"templateId": "9f00da01-a030-4697-8d69-20c380fa0b78",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Axe de symétrie d'une parabole, sans formule",
+					"templateId": "f81b8735-9b8f-41aa-ada0-08b7415a6076",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coordonnées du sommet d'une parabole, par la symétrie",
+					"templateId": "493adeb4-7eb9-4156-bd1b-79996f54c5e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une parabole à son expression",
+					"templateId": "7efa9e79-e985-407d-bdec-73dce30ef283",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la nature de l'extremum",
+					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux images d'une fonction du second degré",
+					"templateId": "6ea9ece7-5713-404f-b53b-499ea186fb76",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d724a2f2-e442-4333-b86d-ebe1b387fecf",
+			"title": "1ère Spé · Formes et racines · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Formes et racines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Factoriser xⁿ − 1 et xⁿ − aⁿ",
+					"templateId": "aee1b98f-b0a4-4cd6-9265-7be87765188f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Deux réels de somme et de produit donnés",
+					"templateId": "6ace8b95-c146-49d1-a6d1-ff02f0a9ad81",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1a0cf0bd-66b8-45ac-b8b5-721ecaf99558",
+			"title": "1ère Spé · Formes et racines · Bilan",
+			"series_type": "review",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"part_name": "Formes et racines",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître un polynôme du second degré",
+					"templateId": "2871990c-21d1-4d96-a2df-897ee2a1cc5c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la forme d'une expression du second degré",
+					"templateId": "44b58fce-45ec-4979-819f-e4bdb8540944",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer une forme canonique ou factorisée",
+					"templateId": "45e47034-959d-4996-a5d6-ea22fd0ac316",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer, factoriser, réduire (1re)",
+					"templateId": "5d8d9436-ea94-4e63-9470-21015b6e385e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la forme canonique",
+					"templateId": "a9aece33-74e0-4120-817d-5bdf6b9414f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la forme canonique.",
+					"templateId": "87140df3-ed7a-4afc-98d9-dcd4d43e65bb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre en choisissant la forme adaptée",
+					"templateId": "9e5c79e3-b684-4ad7-9e21-bc5fcb044789",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou Faux sur les polynômes du second degré",
+					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré",
+					"templateId": "1b1a6d7b-d776-491b-b2bc-b2bc9fe629fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré.",
+					"templateId": "eae2ff6a-5e46-445b-bfa6-02cadb6d956a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vérifier si un nombre est racine d'un polynôme",
+					"templateId": "a0089728-f07a-46ba-8109-7550d2ac800d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver une racine évidente d'un polynôme",
+					"templateId": "2dd2b712-3687-4910-ab92-378c46125129",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Polynôme s'annulant en deux réels donnés",
+					"templateId": "aab8e41c-4539-4c90-9c1d-6ee41dc7a1cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser un polynôme du second degré connaissant ses racines",
+					"templateId": "9adefa88-5d73-4fea-b64e-538323a3f45f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des racines",
+					"templateId": "0dee4515-8030-441c-bd7c-f1b7418e664b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit des racines",
+					"templateId": "88a4432e-f4a6-4109-833d-9640cb0d225f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver l'autre racine avec le produit des racines",
+					"templateId": "f6219e5a-af46-4818-8537-6c65b6d9ae63",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les coordonnées du sommet",
+					"templateId": "56b1803f-f707-49a9-a0b7-3e6b8220f2d7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer l'équation de l'axe de symétrie de la parabole",
+					"templateId": "9f00da01-a030-4697-8d69-20c380fa0b78",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une parabole à son expression",
+					"templateId": "7efa9e79-e985-407d-bdec-73dce30ef283",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la nature de l'extremum",
+					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux images d'une fonction du second degré",
+					"templateId": "6ea9ece7-5713-404f-b53b-499ea186fb76",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Identité ou équation : reconnaître une identité",
+					"templateId": "536c01bb-8401-4f53-b8ca-faf9bf4c243d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Statut d'une lettre : variable, inconnue ou paramètre",
+					"templateId": "fb3b536c-1ead-4863-85b2-a6104d949d50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les trois formes d'une fonction du second degré",
+					"templateId": "d5d54cf5-fd61-4d2b-be7a-04dc96a9f21c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle forme d'un trinôme utiliser ?",
+					"templateId": "b280b04b-a216-4ee7-b757-02db1592698d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : racines et forme factorisée",
+					"templateId": "52633514-0387-4a39-8545-d3e3cda25d00",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme et produit des racines",
+					"templateId": "3a30c7e2-210f-4393-8496-ad033b52dafc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle stratégie pour factoriser un trinôme ?",
+					"templateId": "34833ca9-0206-4a51-9bad-e0c13ae161c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sommet et axe de symétrie de la parabole",
+					"templateId": "e1fece38-37ff-4bc2-aed8-cd6b824e52c2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : orientation de la parabole et extremum",
+					"templateId": "a0592dec-cbe4-4dac-823e-377fc24cd1a9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5a39bb46-9dcc-45a0-9795-f424eb97aab0",
+			"title": "1ère Spé · Équations du second degré · Cours",
+			"series_type": "course",
+			"notion": "discriminant",
+			"notion_node_id": "34c8c2c8-8911-4952-bd9a-edbe69e61552",
+			"group_name": "Équations du second degré",
+			"part_name": "Équations et signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : discriminant et solutions de l'équation",
+					"templateId": "1f18a1b9-76db-416b-887b-b2d2e9ce3ddd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : signe du discriminant et solutions",
+					"templateId": "043bcf7b-b2a0-458c-a32a-ce19bbf61ba0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de racines selon le signe du discriminant",
+					"templateId": "32993a13-829a-4876-bfe2-965c4a404d03",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Condition nécessaire, condition suffisante",
+					"templateId": "e5205176-140d-4376-9761-8172ca8bf10a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : discriminant et les trois cas",
+					"templateId": "d8643f66-3c91-4db6-af32-781d2697a55e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f608eea8-e189-4998-b6eb-678590c22ddf",
+			"title": "1ère Spé · Équations du second degré · Méthodes",
+			"series_type": "methods",
+			"notion": "discriminant",
+			"notion_node_id": "34c8c2c8-8911-4952-bd9a-edbe69e61552",
+			"group_name": "Équations du second degré",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre sans discriminant ou avec ?",
+					"templateId": "a08d33ab-0444-446f-936a-dff2cbf0d235",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : se ramener à un membre nul, étapes",
+					"templateId": "d91a0f77-64e0-4d8d-b528-51b1044f9e7f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre avec le discriminant, étapes",
+					"templateId": "bcb8a4ce-b510-4fdb-abec-3051648c21f0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : contraposée de « si Δ < 0, pas de solution »",
+					"templateId": "40851736-3cd6-43e3-8c50-88a16d4cba33",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2aca0076-5d19-4806-89aa-f18957df7db7",
+			"title": "1ère Spé · Équations du second degré · Applications",
+			"series_type": "applications",
+			"notion": "discriminant",
+			"notion_node_id": "34c8c2c8-8911-4952-bd9a-edbe69e61552",
+			"group_name": "Équations du second degré",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer le discriminant",
+					"templateId": "b09c430a-8ed5-44f1-a431-7b108299982b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer les racines avec le discriminant (Δ carré parfait)",
+					"templateId": "f69a6e9e-28cf-46e3-b823-5712a2e028d9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer les racines avec le discriminant (valeurs exactes)",
+					"templateId": "c2e70ba1-08e2-4d6e-ba97-9194e2d2109d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la racine double",
+					"templateId": "25a7549a-34f5-4afc-a97d-d61c0a9efe4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du second degré (ensemble des solutions)",
+					"templateId": "ab2bfc54-81f2-4c2f-ab3a-fea03aab1876",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser un trinôme à l'aide de ses racines",
+					"templateId": "604f83b7-4ed3-4b0f-b393-85e60ac353b4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation par la forme canonique",
+					"templateId": "f199b3c7-fa23-426e-ac6d-a66f75dff0c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de solutions selon un paramètre",
+					"templateId": "29f4ca68-5c64-4d93-a311-b1e8e8e85f4a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le signe de a et de Δ sur une parabole",
+					"templateId": "80489c90-34aa-4212-bf2e-62438ab017a0",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e121f75f-b0c5-47c5-9492-7f4fa3758c3a",
+			"title": "1ère Spé · Équations du second degré · Démonstrations",
+			"series_type": "proofs",
+			"notion": "discriminant",
+			"notion_node_id": "34c8c2c8-8911-4952-bd9a-edbe69e61552",
+			"group_name": "Équations du second degré",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la résolution de l'équation du second degré",
+					"templateId": "8865b98c-ba20-4188-bd16-5c6637cd6fad",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4d93bfd2-5189-41da-b976-84a88995f6dd",
+			"title": "1ère Spé · Signe d'un trinôme · Cours",
+			"series_type": "course",
+			"notion": "signe",
+			"notion_node_id": "c0113c26-326a-42de-b261-1025cde739e1",
+			"group_name": "Signe d'un trinôme",
+			"part_name": "Équations et signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : signe d'une fonction du second degré",
+					"templateId": "38085177-4a1f-486b-b3b8-bb5d9b933ccf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : signe d'une fonction du second degré",
+					"templateId": "4925f0a6-e569-49d4-a7c5-9c6f93ecd7e3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7d34c9ce-29d7-4adb-b49a-d7935053c2ba",
+			"title": "1ère Spé · Signe d'un trinôme · Applications",
+			"series_type": "applications",
+			"notion": "signe",
+			"notion_node_id": "c0113c26-326a-42de-b261-1025cde739e1",
+			"group_name": "Signe d'un trinôme",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Signe d'un trinôme sous forme factorisée",
+					"templateId": "afe51ac4-8552-454e-b45e-46f0edbd9416",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un trinôme sur un intervalle",
+					"templateId": "568c7bee-093c-4765-839c-7b94e95d4a67",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'une expression du second degré",
+					"templateId": "b48d72dd-e93b-4f5c-ac81-117ff1c2c79c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un polynôme du second degré sous forme factorisée",
+					"templateId": "82e40d16-6069-4bea-b7e6-df3344d26bd3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'une fonction lu sur sa courbe",
+					"templateId": "33dffa7a-8523-440e-99fe-304df3ced8b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dresser le tableau de signes d'une fonction lu sur sa courbe",
+					"templateId": "5397c20f-7b3a-4d56-b441-644607e0138a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0d26cb9c-f5fd-4cb0-9602-9546b7672092",
+			"title": "1ère Spé · Inéquations · Méthodes",
+			"series_type": "methods",
+			"notion": "Inéquations : second degré",
+			"notion_node_id": "600a88c8-4245-4105-a587-bcccb20d079d",
+			"group_name": "Inéquations",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre une inéquation du second degré, étapes",
+					"templateId": "4392675d-df1e-4529-b6a8-2009997bf357",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : solutions entre les racines ou à l'extérieur ?",
+					"templateId": "389d8354-4dba-4046-8cf4-4e3c2ace7949",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eeb991a3-bb2e-4c08-8c1b-f2b7c59aeabb",
+			"title": "1ère Spé · Inéquations · Applications",
+			"series_type": "applications",
+			"notion": "Inéquations : second degré",
+			"notion_node_id": "600a88c8-4245-4105-a587-bcccb20d079d",
+			"group_name": "Inéquations",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une inéquation du second degré",
+					"templateId": "9e1d084e-ff83-4852-ad51-fe79c3328ae0",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Se ramener à une inéquation du second degré",
+					"templateId": "878d57c5-e401-42c1-a8ff-28edae170834",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ff255615-52d1-4197-ac5c-06a2e1937f5a",
+			"title": "1ère Spé · Choisir une forme pour résoudre · Problèmes",
+			"series_type": "problems",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"group_name": "Choisir une forme pour résoudre",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : aire maximale d'un enclos",
+					"templateId": "fc2ea534-fc93-4564-b957-141019b4cb4b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand le bénéfice est-il positif ?",
+					"templateId": "32a83509-5f36-4f61-a4f3-38b31e2d241d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : hauteur d'une balle lancée",
+					"templateId": "5ca0aac5-b087-4988-8ec0-90eddb7f5802",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle longueur pour une aire donnée ?",
+					"templateId": "345fb23d-5efb-4d83-8542-456017985f50",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "93be6525-18d9-4805-b0d3-07b63d55e4bb",
+			"title": "1ère Spé · Équations et signe · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Équations polynomiales",
+			"notion_node_id": "eb27b3d1-aaf1-4a1b-b700-381bbbad8ada",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Équations et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Factoriser un polynôme de degré 3",
+					"templateId": "1b062bd5-7e1e-4f05-b684-4b8d3e74b084",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation de degré 3",
+					"templateId": "d25bd762-1288-456d-88f8-b8087819d45e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d8643911-4a86-4b59-8d17-5784e0328a9f",
+			"title": "1ère Spé · Équations et signe · Bilan",
+			"series_type": "review",
+			"notion": "Second degré",
+			"notion_node_id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494",
+			"part_name": "Équations et signe",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer le discriminant",
+					"templateId": "b09c430a-8ed5-44f1-a431-7b108299982b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer les racines avec le discriminant (Δ carré parfait)",
+					"templateId": "f69a6e9e-28cf-46e3-b823-5712a2e028d9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer les racines avec le discriminant (valeurs exactes)",
+					"templateId": "c2e70ba1-08e2-4d6e-ba97-9194e2d2109d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la racine double",
+					"templateId": "25a7549a-34f5-4afc-a97d-d61c0a9efe4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du second degré (ensemble des solutions)",
+					"templateId": "ab2bfc54-81f2-4c2f-ab3a-fea03aab1876",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser un trinôme à l'aide de ses racines",
+					"templateId": "604f83b7-4ed3-4b0f-b393-85e60ac353b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation par la forme canonique",
+					"templateId": "f199b3c7-fa23-426e-ac6d-a66f75dff0c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de solutions selon un paramètre",
+					"templateId": "29f4ca68-5c64-4d93-a311-b1e8e8e85f4a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le signe de a et de Δ sur une parabole",
+					"templateId": "80489c90-34aa-4212-bf2e-62438ab017a0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre de racines selon le signe du discriminant",
+					"templateId": "32993a13-829a-4876-bfe2-965c4a404d03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un trinôme sous forme factorisée",
+					"templateId": "afe51ac4-8552-454e-b45e-46f0edbd9416",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un trinôme sur un intervalle",
+					"templateId": "568c7bee-093c-4765-839c-7b94e95d4a67",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'une expression du second degré",
+					"templateId": "b48d72dd-e93b-4f5c-ac81-117ff1c2c79c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un polynôme du second degré sous forme factorisée",
+					"templateId": "82e40d16-6069-4bea-b7e6-df3344d26bd3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'une fonction lu sur sa courbe",
+					"templateId": "33dffa7a-8523-440e-99fe-304df3ced8b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du second degré",
+					"templateId": "9e1d084e-ff83-4852-ad51-fe79c3328ae0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Se ramener à une inéquation du second degré",
+					"templateId": "878d57c5-e401-42c1-a8ff-28edae170834",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Condition nécessaire, condition suffisante",
+					"templateId": "e5205176-140d-4376-9761-8172ca8bf10a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : discriminant et solutions de l'équation",
+					"templateId": "1f18a1b9-76db-416b-887b-b2d2e9ce3ddd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : signe du discriminant et solutions",
+					"templateId": "043bcf7b-b2a0-458c-a32a-ce19bbf61ba0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre sans discriminant ou avec ?",
+					"templateId": "a08d33ab-0444-446f-936a-dff2cbf0d235",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : contraposée de « si Δ < 0, pas de solution »",
+					"templateId": "40851736-3cd6-43e3-8c50-88a16d4cba33",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'une fonction du second degré",
+					"templateId": "38085177-4a1f-486b-b3b8-bb5d9b933ccf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : solutions entre les racines ou à l'extérieur ?",
+					"templateId": "389d8354-4dba-4046-8cf4-4e3c2ace7949",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : aire maximale d'un enclos",
+					"templateId": "fc2ea534-fc93-4564-b957-141019b4cb4b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand le bénéfice est-il positif ?",
+					"templateId": "32a83509-5f36-4f61-a4f3-38b31e2d241d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : hauteur d'une balle lancée",
+					"templateId": "5ca0aac5-b087-4988-8ec0-90eddb7f5802",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle longueur pour une aire donnée ?",
+					"templateId": "345fb23d-5efb-4d83-8542-456017985f50",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

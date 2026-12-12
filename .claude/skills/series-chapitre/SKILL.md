@@ -176,6 +176,17 @@ Pièges propres à ces modèles :
 - Tableau de valeurs de plus de 4 colonnes : sur petit téléphone, le changement de signe sort de l'écran.
   Tableau **vertical** (`| x | f(x) |`, une ligne par valeur), vérifié par `pnpm voir --petit`.
 - `db:migrate` et `publier-lot --publier` sont des écritures en prod : refusées à Claude, David les lance.
+- **Relecture des brouillons** : `creer-serie.ts` refuse un modèle non publié, donc pas de série de relecture
+  avant la publication. Adresse : `/dev/modeles?noeud=<niveau>&statut=draft` (tous les brouillons du niveau ;
+  nommer à David ceux d'autres chantiers) (Second degré, 2026-12-12).
+- **Générateur Python** : dans une chaîne brute `r"…"`, `\n\n` reste littéral (deux caractères) ; convertir en vrais
+  sauts de ligne avant d'écrire le JSON (fonction `sauts()` de `docs/wip/questions/series-1spe-second-degre.py`).
+- **Essai local avec Préparation** : un lien modèle → chapitre posé à la main en SQL
+  (`chapter_template_instantiations`) ne recopie pas les sections du modèle (l'appli le fait) ; poser dans le
+  chapitre d'essai une section « Préparation » de `source_id` = la section du modèle, sinon les séries de
+  Préparation tombent en « Non classé ». Section du modèle : `chapter_sections` avec `template_id`.
+- `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
+  reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
 
 ## 5. Le fichier des séries
 

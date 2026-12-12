@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, découpage et composition proposés._
+_Mis à jour le 2026-12-12, découpage et composition validés._
 
-- **État** : découpage et composition proposés sur une seule page (validations 1 et 2 réunies) · **Prochaine
-  action** : après la réponse de David, phase 0 du lot des 17 modèles à écrire · **En attente de David** :
-  validation de la page et des 3 questions · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de
-  classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui », les 3 recommandations comprises) ; phase 0 du lot des
+  18 modèles proposée · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree
+  `series-tcomp-suites`, écrire le générateur `docs/wip/questions/series-tcomp-suites.py` · **En attente de
+  David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre de classe
+  lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -75,13 +76,101 @@ Verhulst).
    Recommandation : oui.
 3. S16 Problèmes (~14) : `45da9678` ×2 au lieu de ×4 ? Recommandation : oui.
 
+### Réponse de David (2026-12-12)
+
+« oui », en réponse au message qui reprenait les trois recommandations : **1. oui**
+(`niveauxAcceptes: ["1_SPE", "T_SPE"]`) ; **2. oui** (Préparation « Suites géométriques (rappels de 1re) »,
+`niveauxPreparation: ["1_SPE"]`) ; **3. oui** (`45da9678` ×2 en S16, ~12 questions). En phase 0, le vrai/faux
+de S7 est coupé en deux modèles (un point chacun : qⁿ, somme) : 18 modèles à écrire au lieu de 17.
+
 ### Écartés
 
 Voir `ECARTES` dans le fichier de composition : 15 modèles (Tle spé hors périmètre : comparaison, convergence
 monotone, q négatif, ℓ = f(ℓ), e par les factorielles ; 1re spé déjà vus ; `8222c89c` formulé « en 1re »).
 `f1963ef2` (seuil par ln) va au ch. 4.
 
+## Lot des modèles : phase 0 (proposée le 2026-12-12)
+
+18 modèles neufs, en brouillon, `grades: T_COMP`, **un point par modèle**. Formes : **Cours** = choix, vrai/faux,
+et 4 cartes à retourner, chacune un modèle à part (`courseCard`, non évaluable) ; **Méthodes** = choix
+**simple** de la démarche, sans calcul, ou étapes à ranger ; **Problèmes** = cases (et un choix pour
+interpréter). Limites en mots, sans définition formelle (approche intuitive du BO) ; raisons positives
+seulement. Chaque variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreurs prévues.
+Titres distincts des modèles de la prod. Question d'accès : personne ne lit rien de neuf (brouillons, visibles
+des seuls admin et prof).
+
+**A. Inégalités et gendarmes · Cours** (S5, + `f8b8ca36` ×3, `2b29942c` ×2 → 6)
+
+1. Carte « si uₙ ⩽ M pour tout n et (uₙ) converge vers ℓ, alors ℓ ⩽ M (une inégalité stricte devient large) ;
+   si vₙ ⩽ uₙ ⩽ wₙ et (vₙ), (wₙ) ont la même limite ℓ, alors (uₙ) tend vers ℓ » — TCOMP-205
+
+**B. Suites géométriques · Cours** (S7, + `22d00398` ×2, `9105f61f` → 6)
+
+1. Carte « limite de qⁿ selon q ⩾ 0 (q > 1 : +∞ ; q = 1 : 1 ; 0 ⩽ q < 1 : 0) ; si 0 ⩽ q < 1,
+   1 + q + … + qⁿ tend vers 1/(1 − q) » — TCOMP-206
+2. Vrai ou faux sur qⁿ : « 0,99ⁿ tend vers 0 » (vrai, même si q est proche de 1), « 1,01ⁿ reste proche de 1 »
+   (faux, +∞), « 1ⁿ tend vers +∞ » (faux) (3 var.) — TCOMP-206
+3. Vrai ou faux sur la somme : « une somme de termes positifs qui augmente tend forcément vers +∞ » (faux),
+   « 1 + 0,5 + 0,25 + … finit par dépasser 2 » (faux) (2 var.) — TCOMP-207
+
+**C. Choisir une méthode · Méthodes** (S9, → 4)
+
+1. Quelle démarche pour la limite de cette suite ? opérations sur les limites (2 + 3/n) ; encadrement et
+   gendarmes (5 + (−1)ⁿ/n) ; limite de qⁿ (4 × 0,7ⁿ + 1) ; formule de la somme (1 + 0,5 + … + 0,5ⁿ) ; forme
+   indéterminée → on ne conclut pas directement, on conjecture avec des valeurs (n − √n, forme « ∞ − ∞ »)
+   (choix simple, 5 var.) ×3 — TCOMP-204
+2. Limite d'une somme géométrique : ranger les étapes (repérer le premier terme et la raison, vérifier
+   0 ⩽ q < 1, écrire la somme avec la formule, limite de qⁿ⁺¹, conclure) — TCOMP-210
+
+**D. Suites arithmético-géométriques · Cours** (S12, → 4)
+
+1. Carte « uₙ₊₁ = a·uₙ + b ; la solution constante ℓ vérifie ℓ = aℓ + b ; vₙ = uₙ − ℓ est géométrique de
+   raison a ; uₙ = (u₀ − ℓ)aⁿ + ℓ ; si 0 < a < 1, (uₙ) tend vers ℓ » — TCOMP-208
+2. Vrai ou faux : « si 0 < a < 1, la limite dépend de u₀ » (faux), « si u₀ = ℓ, la suite est constante »
+   (vrai), « vₙ = uₙ − ℓ est arithmétique » (faux) (3 var.) ×3 — TCOMP-208
+
+**E. Suites arithmético-géométriques · Méthodes** (S13, → 5)
+
+1. Exprimer uₙ en fonction de n : ranger les étapes (résoudre ℓ = aℓ + b, poser vₙ = uₙ − ℓ, montrer
+   vₙ₊₁ = a·vₙ, écrire vₙ = v₀aⁿ, revenir à uₙ = vₙ + ℓ) (2 var. : a décimal, a fraction) — TCOMP-214
+2. La solution constante : pourquoi chercher ℓ tel que ℓ = aℓ + b (la suite constante vérifie la même
+   relation, donc uₙ − ℓ est géométrique) ; quelle suite auxiliaire poser (vₙ = uₙ − ℓ ; pièges uₙ + ℓ,
+   uₙ₊₁ − uₙ, uₙ/ℓ) (choix simple, 2 var.) ×2 — TCOMP-213
+3. uₙ₊₁ = a·uₙ + b : arithmétique (a = 1), géométrique (b = 0) ou arithmético-géométrique, et donc quelle
+   formule ou quelle méthode (choix simple, 3 var.) ×2 — TCOMP-208
+
+**F. Modéliser une évolution · Problèmes** (S16, + `45da9678` ×2, `651907b3` ×3, `2be2fa38` ×2, `71cf9063`,
+`77a5b60b` → 12)
+
+1. Refroidissement de Newton (modèle discret) : un café à T₀ °C dans une pièce à 20 °C ; chaque minute, l'écart
+   à 20 °C est multiplié par k (0,8 ; 0,9 ; 0,75). Relation Tₙ₊₁ = a·Tₙ + b (deux cases), température
+   d'équilibre (case), interprétation (choix) (3 var.) — TCOMP-377
+2. Remboursement d'un emprunt : dette D₀, intérêts de t % par mois, mensualité m ; relation Dₙ₊₁ = a·Dₙ + b
+   (deux cases), solution constante (case), et que devient la dette si la mensualité est trop petite (D₀ au-dessus
+   de la solution constante : elle augmente) (choix) (3 var.) — TCOMP-377
+3. Modèle de Verhulst discret Nₙ₊₁ = Nₙ + r·Nₙ(K − Nₙ), r·K < 1 (2 var. : N₀ < K, N₀ > K) : calculer N₁ et N₂
+   (cases), conjecturer la limite (case : K, effectif d'équilibre) — TCOMP-212
+
+**G. Représenter et conjecturer · Cours** (S18, → 3)
+
+1. Carte « construire l'escalier de uₙ₊₁ = f(uₙ) : de uₙ sur l'axe des abscisses, monter à 𝒞f (ordonnée uₙ₊₁),
+   rejoindre y = x horizontalement, redescendre ; la limite conjecturée est l'abscisse d'un point d'intersection
+   de 𝒞f et de y = x » — TCOMP-211
+2. Escalier : à quoi sert la droite y = x (reporter uₙ₊₁ sur l'axe des abscisses) ; où lit-on u₂ ; où chercher
+   la limite conjecturée (choix, 3 var.) ×2 — TCOMP-211
+
+**H. Représenter et conjecturer · Méthodes** (S19, → 2)
+
+1. Construire l'escalier : ranger les étapes (placer u₀, monter à 𝒞f pour lire u₁, aller horizontalement
+   jusqu'à y = x, redescendre sur l'axe, recommencer) — TCOMP-211
+2. Conjecturer le comportement de (uₙ) : tracer l'escalier, ou calculer des termes au tableur ou en Python ? et
+   que lire (sens de variation, limite) (choix simple, 2 var.) — TCOMP-212
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → B2, B3, C1, C2 ; partie 2 → D2,
+E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, 18 points, 59 modèles exportés et lus ; découpage et composition publiés sur
   une seule page.
+- 2026-12-12 : découpage et composition validés (« oui ») ; phase 0 du lot des 18 modèles proposée.
