@@ -278,7 +278,7 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   OAuth n'est pas concerné. Tout client relayé par un tunnel ou un proxy local (`ssh -L`,
   ngrok, cloudflared) arrive en `127.0.0.1` et échappe donc aussi au limiteur : **ne jamais
   exposer `pnpm dev` par un tunnel public**. Toute
-  erreur rend le **même** message « Identifiants invalides. » (pas d'énumération des comptes).
+  erreur rend le **même** message « Identifiants invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail. » (pas d'énumération des comptes ; le rappel vise l'élève qui se connecte avant d'avoir confirmé son adresse).
   Le champ « Adresse email ou identifiant » accepte aussi l'**identifiant** d'un enfant inscrit
   par son parent (`noelie042`) : une saisie sans `@` est ramenée à `[a-z0-9]` (sans accent ni
   majuscule) puis changée en `noelie042@eleves.chiph.re` par `loginFormSchema`
