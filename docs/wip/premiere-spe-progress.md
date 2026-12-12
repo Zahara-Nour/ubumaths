@@ -24,7 +24,7 @@ Premier essai du skill `chapitres-niveau` (écrit le 2026-12-12 d'après le chan
 | La dérivation                                               | `ce84363c` | draft     | 0             | 34     |
 | Modéliser un phénomène explosif : la fonction exponentielle | `e1405a47` | draft     | 0             | 23     |
 
-Aucun point du programme relié. 230 points `1_SPE` ; rubriques sans chapitre : Second degré (22), Trigonométrie
+Aucun point du programme relié. 238 points `1_SPE` ; rubriques sans chapitre : Second degré (22), Trigonométrie
 (11), Calcul vectoriel et produit scalaire (23), Géométrie repérée (14). Transversales : vocabulaire et logique
 (6), listes (6), automatismes (4), expérimentations (4).
 
