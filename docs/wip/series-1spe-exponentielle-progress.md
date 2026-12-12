@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, fichier des séries prêt._
+_Mis à jour le 2026-12-12, migration des dix modèles écrite._
 
-- **État** : `scripts/series/chapitres/1_SPE-fonction-exponentielle.json` généré (23 séries, 202 q.), simulation
-  prod (23 prêtes, 0 refus) et essai local verts · **En attente de David** : la commande d'écriture (§ « Fichier des
-  séries ») · **Prochaine action** : après l'écriture,
-  vérifier en prod (23 séries, 23 rattachements), commiter le fichier avec ses ids, PR, merge · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre lié (0 publication attendue) · **Worktree / branche** :
+- **État** : fichier des séries prêt (23 séries, simulation prod verte) ; migration
+  `20261212144314_questions_1spe_exponentielle_deplacer_dix_modeles` (10 modèles Dérivation → Fonction
+  exponentielle) écrite, test 11/11 (rouge sans elle), base locale à jour · **En attente de David** : la commande
+  d'écriture des séries (§ « Fichier des séries ») · **Prochaine action** : `security-auditor` ; après
+  l'écriture, commiter le fichier avec ses ids, ouvrir la PR (séries + migration), merger, puis `db:migrate`
+  (4 conditions) · **Pièges** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
   `ubumaths-wt-series-1spe-exponentielle`, `feat/series-1spe-exponentielle-fichier`.
 
 ---
@@ -301,3 +302,17 @@ partie 2 : D1, D2, E1, E2 (4) ; Bilan 2 : F1, F2, G1-G3, H1, H2, I1-I3, J1-J3 (1
 - **Décision de David (2026-12-12)** : « l'exponentielle est vue après la dérivation, il faudrait que ces questions
   apparaissent dans ce chapitre » → notion de chaque série = **rangement de son groupe** dans le découpage (bilan :
   nœud commun aux groupes) ; plus aucune série sans notion. Fichier régénéré, simulation prod : 23 prêtes.
+
+## Dix modèles déplacés vers la Fonction exponentielle (2026-12-12)
+
+- David : « l'exponentielle est vue après la dérivation, il faudrait que ces questions apparaissent dans ce
+  chapitre sur l'exponentielle » → les 10 modèles d'exponentielle rangés sous Dérivation (laissés par la
+  Dérivation, absents de ses séries) passent sous Fonction exponentielle : 8 → dérivée (1SPE-295), 2 tangentes →
+  courbe (1SPE-406) ; **ancien point de la Dérivation retiré** (recommandations suivies, « je suis tes recos »).
+  Chaque point retiré garde ≥ 2 modèles.
+- Question d'accès tranchée par David (2026-12-12, « je suis d'accord ») : personne ne gagne ni ne perd de lecture.
+- Migration écrite à la main (l'outil `migration-rangement` refuse un modèle déjà rangé), sur le modèle de
+  `questions_tcomp_0b`. **Pas de « tout ou rien »** : la base locale porte 7 des 10 modèles ; chaque modèle présent
+  doit être dans l'état relevé. Ordre imposé par les triggers : tag retiré → nœud → tag posé.
+- Test `questions-1spe-exponentielle-deplacer-dix-modeles.test.ts` : rouge sans la migration (5 échecs + suite
+  principale cassée), 11/11 avec. `db:a-jour` : base locale à jour, 7 modèles déplacés.
