@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 18 brouillons rangés et tagués ; relecture validée par David (« je valide », 0 « À revoir » en base) ;
-  `publier-lot` en simulation : 18 passent ; garde des niveaux verte · **Prochaine action** : après la publication,
-  générer le fichier des séries `scripts/series/chapitres/T_COMP-suites.json` (§ 5 du skill), worktree
-  `series-tcomp-suites-fichier` · **En attente de David** : `publier-lot --publier` · **Pièges en cours** : modèle
-  de chapitre en `draft`, 0 chapitre de classe lié ; écart V282 · **Worktree / branche** : aucun.
+- **État** : 18 modèles publiés par David ; fichier `scripts/series/chapitres/T_COMP-suites.json` (23 séries,
+  170 questions) : simulation prod 23 prêtes, essai local vert · **Prochaine action** : après l'écriture en prod
+  par David, vérifier (23 séries, 23 rattachements, 0 publication : aucun chapitre lié), commiter le fichier avec
+  ses ids, PR, merge, puis journal d'année · **En attente de David** : `creer-series-chapitre.ts --publier` sur le
+  fichier du worktree (chemins absolus) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ;
+  V282 · **Worktree / branche** : `ubumaths-wt-series-tcomp-suites-fichier`, `data/series-tcomp-suites-fichier`.
 
 ---
 
@@ -198,6 +199,21 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
   en prod aujourd'hui), bref verrou du `disable trigger`. Question d'accès : personne ne gagne ni ne perd d'accès
   (brouillons, visibles des seuls admin et prof).
 
+## Publication et fichier des séries (2026-12-13)
+
+- David a publié les 18 modèles (`publier-lot --publier`) : 18/18, statut relu en base.
+- Générateur `docs/wip/questions/series-tcomp-suites-fichier.py` → `scripts/series/chapitres/T_COMP-suites.json` :
+  23 séries, 170 questions ; `niveauxAcceptes: ["1_SPE","T_SPE"]`, `niveauxPreparation: ["1_SPE"]`. Bilans
+  calculés : un exemplaire de chaque modèle évaluable de la partie (ni carte, ni algorithme, ni démonstration)
+  - les neufs de la phase 0 → 17, 17 et 6 questions.
+- Simulation contre la prod : 23 séries prêtes, 0 refus, 0 chapitre lié.
+- Essai local (copie sans ids, modèle « … (essai) » `c0c0c0c0…c0c1` lié à un chapitre de la classe locale de
+  Tle spé ; 18 brouillons locaux publiés ; 9 modèles absents en local ou d'un autre niveau en local retirés de
+  la copie, donc la série Démonstrations aussi) : 22 enregistrées, rattachées, publiées ; relance = 0 écriture ;
+  vu côté prof (`pnpm voir --compte prof --chrome`) : Préparation, bloc, parties, groupes, formes, bilans en fin
+  de partie, 0 erreur de console. La double section « Préparation » de la capture vient du chapitre d'essai
+  créé à la main (sections semées par trigger), pas du fichier.
+
 ## Journal
 
 - 2026-12-12 : chapitre retrouvé, 18 points, 59 modèles exportés et lus ; découpage et composition publiés sur
@@ -208,3 +224,4 @@ E1, E2, E3, F1, F2, F3 ; partie 3 → G2, H1, H2.
 - 2026-12-13 : `security-auditor` sans finding bloquant ; #3925 mergée ; `db:migrate` demandé à David.
 - 2026-12-13 : `db:migrate` par David ; 18/18 rangés et tagués (relu en prod) ; relecture demandée.
 - 2026-12-13 : relecture validée par David ; `publier-lot` simulé (18/18), publication demandée.
+- 2026-12-13 : 18 modèles publiés par David ; fichier des séries généré, simulé, essayé en local.

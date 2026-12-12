@@ -1,0 +1,871 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Suivre une évolution jusqu'à l'équilibre : les suites",
+		"id": "86b908f8-211e-4975-a4ed-423f13411646"
+	},
+	"grade": "T_COMP",
+	"niveauxAcceptes": ["1_SPE", "T_SPE"],
+	"niveauxPreparation": ["1_SPE"],
+	"series": [
+		{
+			"title": "Term Comp · Notion de limite · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "2ba0557b-7f27-484b-b83a-d1a9f5152000",
+			"group_name": "Notion de limite",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : tend vers +∞, converge vers ℓ",
+					"templateId": "ba77e306-c810-4150-98a8-c9649423c4cc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : conjecturer une limite à partir d'une description",
+					"templateId": "43f277b2-0bbd-470f-93ce-357bc913e4f6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite d'une suite",
+					"templateId": "958f5f05-e87d-443c-a976-da2072563c34",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Notion de limite · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "2ba0557b-7f27-484b-b83a-d1a9f5152000",
+			"group_name": "Notion de limite",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Conjecturer la limite d'une suite",
+					"templateId": "849aabbc-4576-4644-a5c6-5b840b4dbbb9",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite d'après des valeurs",
+					"templateId": "494426b8-f625-45d4-bac6-972a78a3e758",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Opérations sur les limites · Cours",
+			"series_type": "course",
+			"notion": "opérations",
+			"notion_node_id": "6f113931-e786-4fc6-b4e6-89a0feed19e8",
+			"group_name": "Opérations sur les limites",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : énoncer les formes indéterminées",
+					"templateId": "5359e896-4499-42f9-86fe-3b881bacec0b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Opérations sur les limites",
+					"templateId": "07bce646-6a88-4b7c-aaf6-fe07ffa63ed6",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Opérations sur les limites · Applications",
+			"series_type": "applications",
+			"notion": "opérations",
+			"notion_node_id": "6f113931-e786-4fc6-b4e6-89a0feed19e8",
+			"group_name": "Opérations sur les limites",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite d'une suite par opérations, sans forme indéterminée",
+					"templateId": "94e4d691-ad7e-4e7a-9130-acb805864764",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Inégalités et gendarmes · Cours",
+			"series_type": "course",
+			"notion": "comparaison et encadrement",
+			"notion_node_id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+			"group_name": "Inégalités et gendarmes",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Passage à la limite dans une inégalité",
+					"templateId": "f8b8ca36-6b92-44f9-b988-dee01ff5f225",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des gendarmes",
+					"templateId": "2b29942c-0947-47cd-9a4d-77e43d34bb58",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer le passage à la limite et les gendarmes (complémentaires)",
+					"templateId": "0e4949de-c280-4228-bda4-bd8e7b15539e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Inégalités et gendarmes · Applications",
+			"series_type": "applications",
+			"notion": "comparaison et encadrement",
+			"notion_node_id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+			"group_name": "Inégalités et gendarmes",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite par encadrement : théorème des gendarmes",
+					"templateId": "98ba277c-b99f-4e3f-b33c-8138755eb917",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Suites géométriques · Cours",
+			"series_type": "course",
+			"notion": "suites géométriques",
+			"notion_node_id": "012c4882-0827-4056-a55a-747aec68ad16",
+			"group_name": "Suites géométriques",
+			"part_name": "Limites de suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : limite de qⁿ, raison positive",
+					"templateId": "22d00398-796e-4cf7-9a84-065eb509c72d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de 1 + q + … + qⁿ, raison entre 0 et 1",
+					"templateId": "9105f61f-6c17-4131-b75e-3f77a2e4e8e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer la limite de qⁿ et de 1 + q + … + qⁿ (q ⩾ 0)",
+					"templateId": "7adbb7ac-274b-4377-b2cf-10df89154a01",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite de qⁿ (q ⩾ 0)",
+					"templateId": "40b14b3f-d2d8-41ef-8cb8-bb8917e9cd13",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite de 1 + q + … + qⁿ",
+					"templateId": "2841543f-1300-46c4-9ddb-8e5d48715551",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Suites géométriques · Applications",
+			"series_type": "applications",
+			"notion": "suites géométriques",
+			"notion_node_id": "012c4882-0827-4056-a55a-747aec68ad16",
+			"group_name": "Suites géométriques",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite de a × qⁿ + b, raison positive",
+					"templateId": "1ebd1c86-7970-49c9-a373-74ba4d71d9ec",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une somme de termes d'une suite géométrique",
+					"templateId": "708f8a08-31c0-49f2-85f9-8f9b8a2b4a44",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Choisir une méthode · Méthodes",
+			"series_type": "methods",
+			"notion": "Limites de suites",
+			"notion_node_id": "3355b3a5-d66a-4409-b02b-21db0e0ddb31",
+			"group_name": "Choisir une méthode",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle démarche pour la limite d'une suite (complémentaires) ?",
+					"templateId": "2895379c-49a5-4c8c-92d3-a24e2886aef8",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : limite d'une somme de termes géométriques (étapes)",
+					"templateId": "ea4f32d0-3e70-48db-8526-66c4d072379d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Somme géométrique · Démonstrations",
+			"series_type": "proofs",
+			"notion": "suites géométriques",
+			"notion_node_id": "012c4882-0827-4056-a55a-747aec68ad16",
+			"group_name": "Somme géométrique",
+			"part_name": "Limites de suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la limite de 1 + q + … + qⁿ quand 0 ⩽ q < 1",
+					"templateId": "bb6dedba-e565-489b-8e19-d1aad5cd504a",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Limites de suites · Bilan",
+			"series_type": "review",
+			"notion": "Limites de suites",
+			"notion_node_id": "3355b3a5-d66a-4409-b02b-21db0e0ddb31",
+			"group_name": null,
+			"part_name": "Limites de suites",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : conjecturer une limite à partir d'une description",
+					"templateId": "43f277b2-0bbd-470f-93ce-357bc913e4f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite d'une suite",
+					"templateId": "958f5f05-e87d-443c-a976-da2072563c34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite",
+					"templateId": "849aabbc-4576-4644-a5c6-5b840b4dbbb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite d'après des valeurs",
+					"templateId": "494426b8-f625-45d4-bac6-972a78a3e758",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Opérations sur les limites",
+					"templateId": "07bce646-6a88-4b7c-aaf6-fe07ffa63ed6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une suite par opérations, sans forme indéterminée",
+					"templateId": "94e4d691-ad7e-4e7a-9130-acb805864764",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Passage à la limite dans une inégalité",
+					"templateId": "f8b8ca36-6b92-44f9-b988-dee01ff5f225",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des gendarmes",
+					"templateId": "2b29942c-0947-47cd-9a4d-77e43d34bb58",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite par encadrement : théorème des gendarmes",
+					"templateId": "98ba277c-b99f-4e3f-b33c-8138755eb917",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de qⁿ, raison positive",
+					"templateId": "22d00398-796e-4cf7-9a84-065eb509c72d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de 1 + q + … + qⁿ, raison entre 0 et 1",
+					"templateId": "9105f61f-6c17-4131-b75e-3f77a2e4e8e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite de a × qⁿ + b, raison positive",
+					"templateId": "1ebd1c86-7970-49c9-a373-74ba4d71d9ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une somme de termes d'une suite géométrique",
+					"templateId": "708f8a08-31c0-49f2-85f9-8f9b8a2b4a44",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite de qⁿ (q ⩾ 0)",
+					"templateId": "40b14b3f-d2d8-41ef-8cb8-bb8917e9cd13",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite de 1 + q + … + qⁿ",
+					"templateId": "2841543f-1300-46c4-9ddb-8e5d48715551",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle démarche pour la limite d'une suite (complémentaires) ?",
+					"templateId": "2895379c-49a5-4c8c-92d3-a24e2886aef8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : limite d'une somme de termes géométriques (étapes)",
+					"templateId": "ea4f32d0-3e70-48db-8526-66c4d072379d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Suites arithmético-géométriques · Cours",
+			"series_type": "course",
+			"notion": "Suites arithmético-géométriques",
+			"notion_node_id": "0f7186ff-d0a9-4502-87b4-360cb31912f0",
+			"group_name": "Suites arithmético-géométriques",
+			"part_name": "Suites arithmético-géométriques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : énoncer la méthode des suites arithmético-géométriques",
+					"templateId": "afb2b603-bd64-469f-a49a-17b25039be74",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une suite arithmético-géométrique",
+					"templateId": "fdedc4a6-3ff5-4f3e-9243-819b618e0b89",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Suites arithmético-géométriques · Méthodes",
+			"series_type": "methods",
+			"notion": "Suites arithmético-géométriques",
+			"notion_node_id": "0f7186ff-d0a9-4502-87b4-360cb31912f0",
+			"group_name": "Suites arithmético-géométriques",
+			"part_name": "Suites arithmético-géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : exprimer uₙ quand uₙ₊₁ = a·uₙ + b (étapes)",
+					"templateId": "b927fa43-90ac-47bf-b29e-0f5b39cedd76",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : à quoi sert la solution constante ?",
+					"templateId": "f830c040-370d-45a5-b8bc-77b29b129994",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : arithmétique, géométrique ou arithmético-géométrique ?",
+					"templateId": "b221ea08-45e5-4f44-a8d1-5f2d9774e3cf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Suites arithmético-géométriques · Applications",
+			"series_type": "applications",
+			"notion": "Suites arithmético-géométriques",
+			"notion_node_id": "0f7186ff-d0a9-4502-87b4-360cb31912f0",
+			"group_name": "Suites arithmético-géométriques",
+			"part_name": "Suites arithmético-géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Suite arithmético-géométrique : la reconnaître, sa limite",
+					"templateId": "ba3ddc52-0738-40c6-8a8d-11857fd157c1",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : solution constante et limite",
+					"templateId": "81ff485d-b40a-4778-bb95-43c3c17818f2",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : expression de uₙ en fonction de n",
+					"templateId": "9f14d672-e460-4161-a9bf-da2b06f734f3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Modéliser une évolution · Méthodes",
+			"series_type": "methods",
+			"notion": "Suites",
+			"notion_node_id": "bfe69202-e5bb-4f9b-9f5e-6ce92f176542",
+			"group_name": "Modéliser une évolution",
+			"part_name": "Suites arithmético-géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : relation de récurrence ou formule explicite ?",
+					"templateId": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Modéliser une évolution · Problèmes",
+			"series_type": "problems",
+			"notion": "Suites",
+			"notion_node_id": "bfe69202-e5bb-4f9b-9f5e-6ce92f176542",
+			"group_name": "Modéliser une évolution",
+			"part_name": "Suites arithmético-géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "De l'énoncé à l'expression de la suite",
+					"templateId": "45da9678-f16d-4168-9e19-aefcd4197edb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution en pourcentage avec apport constant",
+					"templateId": "651907b3-cb88-498f-92a1-d782b0a3fa1d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution d'une population : interpréter une limite",
+					"templateId": "2be2fa38-5adf-4cf9-bbb6-a73c62ec8f46",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Somme géométrique en situation : limite de la somme",
+					"templateId": "71cf9063-e0dc-40d1-a926-e9fe6b344848",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tour de Hanoï",
+					"templateId": "77a5b60b-d501-4648-b3a6-91443c2384b9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Refroidissement d'un café : loi de Newton, modèle discret",
+					"templateId": "735fa166-e2b5-4ab3-b48b-7cf458aeabbb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Remboursement d'un emprunt : relation, solution constante, dette qui grandit",
+					"templateId": "23d42ba1-7b39-490c-b846-f0d4a69b8209",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Population de lapins : modèle de Verhulst discret",
+					"templateId": "12a5da18-eb29-4d41-b105-9c8ade5d23fc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Suites arithmético-géométriques · Bilan",
+			"series_type": "review",
+			"notion": "Suites",
+			"notion_node_id": "bfe69202-e5bb-4f9b-9f5e-6ce92f176542",
+			"group_name": null,
+			"part_name": "Suites arithmético-géométriques",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Suite arithmético-géométrique : la reconnaître, sa limite",
+					"templateId": "ba3ddc52-0738-40c6-8a8d-11857fd157c1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : solution constante et limite",
+					"templateId": "81ff485d-b40a-4778-bb95-43c3c17818f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmético-géométrique : expression de uₙ en fonction de n",
+					"templateId": "9f14d672-e460-4161-a9bf-da2b06f734f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : relation de récurrence ou formule explicite ?",
+					"templateId": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "De l'énoncé à l'expression de la suite",
+					"templateId": "45da9678-f16d-4168-9e19-aefcd4197edb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution en pourcentage avec apport constant",
+					"templateId": "651907b3-cb88-498f-92a1-d782b0a3fa1d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution d'une population : interpréter une limite",
+					"templateId": "2be2fa38-5adf-4cf9-bbb6-a73c62ec8f46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme géométrique en situation : limite de la somme",
+					"templateId": "71cf9063-e0dc-40d1-a926-e9fe6b344848",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tour de Hanoï",
+					"templateId": "77a5b60b-d501-4648-b3a6-91443c2384b9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une suite arithmético-géométrique",
+					"templateId": "fdedc4a6-3ff5-4f3e-9243-819b618e0b89",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : exprimer uₙ quand uₙ₊₁ = a·uₙ + b (étapes)",
+					"templateId": "b927fa43-90ac-47bf-b29e-0f5b39cedd76",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : à quoi sert la solution constante ?",
+					"templateId": "f830c040-370d-45a5-b8bc-77b29b129994",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : arithmétique, géométrique ou arithmético-géométrique ?",
+					"templateId": "b221ea08-45e5-4f44-a8d1-5f2d9774e3cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Refroidissement d'un café : loi de Newton, modèle discret",
+					"templateId": "735fa166-e2b5-4ab3-b48b-7cf458aeabbb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Remboursement d'un emprunt : relation, solution constante, dette qui grandit",
+					"templateId": "23d42ba1-7b39-490c-b846-f0d4a69b8209",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Population de lapins : modèle de Verhulst discret",
+					"templateId": "12a5da18-eb29-4d41-b105-9c8ade5d23fc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Représenter et conjecturer · Cours",
+			"series_type": "course",
+			"notion": "escalier",
+			"notion_node_id": "008e6bed-8051-4f28-af2e-bf0660c68fd5",
+			"group_name": "Représenter et conjecturer",
+			"part_name": "Suites récurrentes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : construire l'escalier et conjecturer la limite",
+					"templateId": "82d2e2f2-43b5-4921-807b-3b77ead48442",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : lire la construction en escalier",
+					"templateId": "6087427d-28c4-4129-a8ed-76ed2a278060",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Représenter et conjecturer · Méthodes",
+			"series_type": "methods",
+			"notion": "escalier",
+			"notion_node_id": "008e6bed-8051-4f28-af2e-bf0660c68fd5",
+			"group_name": "Représenter et conjecturer",
+			"part_name": "Suites récurrentes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : construire l'escalier d'une suite récurrente (étapes)",
+					"templateId": "90af142b-3ecd-4bd3-8c51-4e9290bfd840",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : conjecturer le comportement d'une suite uₙ₊₁ = f(uₙ)",
+					"templateId": "76e250ba-8020-4d79-b9c7-461ba08ddb81",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Représenter et conjecturer · Applications",
+			"series_type": "applications",
+			"notion": "escalier",
+			"notion_node_id": "008e6bed-8051-4f28-af2e-bf0660c68fd5",
+			"group_name": "Représenter et conjecturer",
+			"part_name": "Suites récurrentes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "uₙ₊₁ = f(uₙ) : construire l'escalier",
+					"templateId": "37192c60-bcfc-4177-945f-a47c958ed4e7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "uₙ₊₁ = f(uₙ) : conjecturer la limite sur l'escalier",
+					"templateId": "667a3618-fa5a-42bb-8541-046cf0e4ff03",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Comportement d'une suite sur l'escalier",
+					"templateId": "146a7c79-ad5c-443c-85a1-c8d0014c2ad8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Seuils, termes et constantes · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Suites",
+			"notion_node_id": "bfe69202-e5bb-4f9b-9f5e-6ce92f176542",
+			"group_name": "Seuils, termes et constantes",
+			"part_name": "Suites récurrentes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeur renvoyée par une fonction Python de seuil",
+					"templateId": "19961e67-88c4-43bf-a76b-6a2af61dedf3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Rang à partir duquel une suite dépasse une autre",
+					"templateId": "92120570-1a05-4caa-a0da-5e4d3e20e897",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une suite récurrente en Python",
+					"templateId": "aa3cb8e7-1f20-4dd1-b93d-caaca88c6682",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un algorithme de seuil en Python",
+					"templateId": "44196bc2-c1f7-4c66-8727-fb31d3a61dc4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer un seuil pour une suite convergente en Python",
+					"templateId": "4981126a-1c72-44a3-913b-5c3c5698c2b1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Termes successifs d'une suite récurrente : lire un programme Python",
+					"templateId": "bd1cb5fb-6761-43f8-8e3b-13032160075e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer le calcul des termes d'une suite récurrente en Python",
+					"templateId": "3fc4d098-ee40-47b7-84c6-55c19934952c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeurs approchées de √2, ln 2 et π en Python",
+					"templateId": "4c1a5c19-cc93-4935-96c4-76d06092a01c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Suites récurrentes · Bilan",
+			"series_type": "review",
+			"notion": "Suites",
+			"notion_node_id": "bfe69202-e5bb-4f9b-9f5e-6ce92f176542",
+			"group_name": null,
+			"part_name": "Suites récurrentes",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "uₙ₊₁ = f(uₙ) : construire l'escalier",
+					"templateId": "37192c60-bcfc-4177-945f-a47c958ed4e7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "uₙ₊₁ = f(uₙ) : conjecturer la limite sur l'escalier",
+					"templateId": "667a3618-fa5a-42bb-8541-046cf0e4ff03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comportement d'une suite sur l'escalier",
+					"templateId": "146a7c79-ad5c-443c-85a1-c8d0014c2ad8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : lire la construction en escalier",
+					"templateId": "6087427d-28c4-4129-a8ed-76ed2a278060",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire l'escalier d'une suite récurrente (étapes)",
+					"templateId": "90af142b-3ecd-4bd3-8c51-4e9290bfd840",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : conjecturer le comportement d'une suite uₙ₊₁ = f(uₙ)",
+					"templateId": "76e250ba-8020-4d79-b9c7-461ba08ddb81",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Préparation · Suites géométriques (rappels de 1re)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : formule du terme général d'une suite géométrique",
+					"templateId": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite géométrique",
+					"templateId": "e67b1cbd-3a00-4379-bb4c-5a39ddff360f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution en pourcentage et suite géométrique",
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule de 1 + q + ⋯ + qⁿ",
+					"templateId": "53facec2-c6a6-4d77-8880-74ca4d3d43df",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes consécutifs d'une suite géométrique",
+					"templateId": "b72fae4a-f8c1-4758-a4d7-9a7523cda877",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des puissances successives de q",
+					"templateId": "e7cfe442-6653-4f97-a74e-08b8853d3305",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs",
+					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
