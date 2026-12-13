@@ -32,8 +32,15 @@
  * notifications, `{ unreadCount }` pour les messages (écart E104).
  */
 
+import { z } from 'zod';
 import { notificationStore } from './notifications.svelte';
 import { privateMessages } from './privateMessages.svelte';
+
+/** Réponses des deux API : elles ne nomment pas leur nombre pareil (écart E104). */
+const countSchemas = {
+	count: z.object({ count: z.number().int().min(0) }),
+	unreadCount: z.object({ unreadCount: z.number().int().min(0) })
+};
 
 /**
  * Lit un compteur dans la réponse d'une API.
@@ -46,9 +53,12 @@ async function readCount(res: Response, key: 'count' | 'unreadCount'): Promise<n
 		return null;
 	}
 	const body: unknown = await res.json();
-	if (typeof body !== 'object' || body === null || !(key in body)) return null;
-	const value: unknown = body[key];
-	return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+	if (key === 'count') {
+		const parsed = countSchemas.count.safeParse(body);
+		return parsed.success ? parsed.data.count : null;
+	}
+	const parsed = countSchemas.unreadCount.safeParse(body);
+	return parsed.success ? parsed.data.unreadCount : null;
 }
 
 /**
