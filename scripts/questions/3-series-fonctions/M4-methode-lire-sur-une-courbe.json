@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Méthode : lire une image ou des antécédents sur une courbe (3e)",
+	"description": "Lire sur une courbe sans calculer : image (de l'axe des abscisses, verticale), antécédents (de l'axe des ordonnées, horizontale, tous les points)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a tracé la courbe d'une fonction $f$. Pour lire l'**image** de $2$, que faut-il faire ?\n\n```choix\n- Partir de $2$ sur l'axe des abscisses, aller verticalement jusqu'à la courbe, lire l'ordonnée du point\n- Partir de $2$ sur l'axe des ordonnées, aller horizontalement, lire l'abscisse de **chaque** point de la courbe rencontré\n- Partir de $2$ sur l'axe des ordonnées, aller horizontalement, lire l'abscisse du premier point rencontré seulement\n- Lire la graduation $2$ sur l'axe des ordonnées\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'image de $2$ est l'ordonnée du point de la courbe d'abscisse $2$.",
+					"On part de $2$ sur l'axe des abscisses, on monte (ou descend) jusqu'à la courbe, on lit l'ordonnée."
+				]
+			},
+			"hint": "Le nombre $x$ est en abscisse (axe horizontal), son image $f(x)$ en ordonnée (axe vertical)."
+		},
+		{
+			"statement": "On a tracé la courbe d'une fonction $f$. Pour lire les **antécédents** de $2$, que faut-il faire ?\n\n```choix\n- Partir de $2$ sur l'axe des ordonnées, aller horizontalement, lire l'abscisse de **chaque** point de la courbe rencontré\n- Partir de $2$ sur l'axe des abscisses, aller verticalement jusqu'à la courbe, lire l'ordonnée du point\n- Partir de $2$ sur l'axe des ordonnées, aller horizontalement, lire l'abscisse du premier point rencontré seulement\n- Lire la graduation $2$ sur l'axe des ordonnées\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les antécédents de $2$ sont les abscisses des points de la courbe d'ordonnée $2$.",
+					"On part de $2$ sur l'axe des ordonnées, on trace l'horizontale, et on lit l'abscisse de **tous** les points rencontrés."
+				]
+			},
+			"hint": "Le nombre $x$ est en abscisse (axe horizontal), son image $f(x)$ en ordonnée (axe vertical)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "verticale depuis l'abscisse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : graduation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "horizontale, tous les points",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : graduation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
