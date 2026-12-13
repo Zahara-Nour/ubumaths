@@ -96,7 +96,9 @@ projetées, `20261209141211`), et les parties de `minesweeper_games`
 à leur joueur. `python_files` garde une policy `public` « `is_public` », mais une autre de ses
 policies appelle `is_file_assigned_to_student`, qu'`anon` ne peut plus exécuter : sa lecture par
 `anon` échoue (`permission denied for function`) ; seules des routes authentifiées la lisent.
-Pareil pour `achievements` (« actifs », mais une policy voisine lit `profiles`).
+`achievements` n'est pas lisible par `anon` : ses deux policies sont `TO authenticated`
+(`20261213094842`, écart L153, choix de David du 2026-12-13) ; un visiteur reçoit zéro ligne, sans
+erreur (garde `tests/integration/achievements-anon-rls.test.ts`).
 
 _Vérifié le 2026-12-08._
 
