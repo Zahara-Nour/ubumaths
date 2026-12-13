@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 4 sur sa branche (§ 3.16), avant revue._
+_Mis à jour le 2026-12-13, après #4013._
 
-- **État** : PR 4 (`.simplifier` sans `simplify()`, boutons des 4 familles avec étapes) codée et commitée, 46 979 tests verts, mesure contre main sans perte, V86 clos (§ 3.16) ; revue Opus faite et corrigée (§ 3.16), 46 991 tests verts · **Prochaine action** : PR ouverte, `pnpm pr:merger` ; après merge : question du module `simplify/`, puis clôture (§ 3.13) · **En attente de David** : rien ; après la PR : supprimer ou non le module `simplify/` (plus aucun appelant) · **Pièges en cours** : worktrees `…/scratchpad/wt-rouge` et `ubumaths-wt-fusion-moteurs-mesure` (sondes jetables) à retirer par David (liste `ask`) ; étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-retrait` (`refactor/fusion-moteurs-retrait`) ; aussi `…/scratchpad/wt-main` (jetable, à retirer par David)
+- **État** : PR 4 mergée (#4013) : `.simplifier` n'appelle plus `simplify()`, les 4 familles du bouton ont leurs étapes, V86 clos (§ 3.16) ; `simplify()` n'a plus d'appelant hors de son module · **Prochaine action** : clôture (§ 3.13 : versement, journal archivé, restes dans `archives.md` § Futurs chantiers) · **En attente de David** : supprimer ou non le module `simplify/` (son export dans `mathAST/index.ts` et ~28 fichiers de tests l'utilisent encore) ; retrait des worktrees jetables `ubumaths-wt-fusion-moteurs-mesure`, `…/scratchpad/wt-rouge`, `…/scratchpad/wt-main` (liste `ask`) · **Pièges en cours** : étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) ; `sqrt-denominator` ne traite pas `x/(2√x)` (comme main) · **Worktree / branche** : aucun
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -236,6 +236,7 @@ David : « fais une analyse approfondie. il faudrait garder simplify en repli po
 
 ## Historique
 
+- **2026-12-13** — #4013 mergée (PR 4, retrait de `simplify()` de `.simplifier`).
 - **2026-12-13** — PR 4 : corrections de la revue, suite verte, PR ouverte.
 - **2026-12-13** — PR 4 codée (§ 3.16) : `.simplifier` sans `simplify()`, V86 clos ; revue Opus lancée.
 - **2026-12-13** — Analyse « garder `simplify()` pour quelques cas ? » (§ 3.15) : 4 familles de boutons perdus, garde à réécrire ; PR 4 en deux temps proposée.
