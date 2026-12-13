@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-13, après #3930. Chantier clos._
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-12)
 
-Données : [`questions/series-3e-fractions-composition.py`](questions/series-3e-fractions-composition.py)
+Données : [`questions/series-3e-fractions-composition.py`](../../wip/questions/series-3e-fractions-composition.py)
 (12 séries + 2 de Préparation, modèles × quantité, à écrire, notes, écartés). Page unique, découpage, questions,
 composition par série et 29 fiches : https://claude.ai/artifact/52iJ1n6bpeaMWWeycTYvVe (capacité `db`, export de
 `export-question-templates.ts`, page brute de `page-a-cocher.ts` complétée par un script jetable du scratchpad).
