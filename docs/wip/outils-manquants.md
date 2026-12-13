@@ -23,8 +23,9 @@ _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste | Points | Où c'est écrit | État |
-| --- | ------------- | ------ | -------------- | ---- |
+| #   | Outil / geste                                                                                                                                                                                                                                                                                                                                                                        | Points                         | Où c'est écrit                                                                               | État                                                                          |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 122 | Étapes de `.simplifier` pour un calcul de nombres que le moteur pédagogique montre sans les expliquer : valeurs remarquables des fonctions réciproques (`arctan(1)` → `π/4`, `arcsin(1/2)` → `π/6`), racine chassée d'un dénominateur numérique (`1/(√2 − 1)` → `1 + √2`), factorielles et coefficients binomiaux (`10!/6!`, `\binom{10}{2}`), quotient de complexes (`(3+i)/(2−i)`) | Atelier, `.simplifier` (lycée) | `docs/wip/fusion-moteurs-progress.md` § 3.4 et 3.9 ; `pedagogical-simplify/without-steps.ts` | à faire (décision de David du 2026-12-13 : le nombre est montré en attendant) |
 
 ## 2. Transformations géométriques
 
