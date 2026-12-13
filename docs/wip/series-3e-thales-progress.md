@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit._
+_Mis à jour le 2026-12-13, après `db:migrate`._
 
-- **État** : lot des 15 modèles écrit (`questions/series-3e-thales.py` → `scripts/questions/3-series-thales/`),
-  specs vertes, essai local fait ; PR du lot ouverte · **Prochaine action** : CI verte → merge, puis worktree de
-  rangement sur `origin/main` et création des brouillons en prod par David (`--dir` absolu) · **En attente de
-  David** : rien avant le merge · **Pièges en cours** : la phase 0 disait « 14 modèles », sa liste en compte 15
-  (écrits tous les 15) ; C2 v1 changée (voir Journal) · **Worktree / branche** : `ubumaths-wt-series-3e-thales`,
-  `feat/series-3e-thales`.
+- **État** : 15 brouillons en prod, rangés et tagués (vérifié) · **Prochaine action** : lire les verdicts « À revoir »
+  (`question_template_reviews`), corriger, puis `publier-lot.ts --dir …` en simulation, publication par David, puis
+  fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=3&statut=draft` (nos 15 seuls) ·
+  **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** : aucun.
 
 ---
 
@@ -132,3 +130,14 @@ partie 2 → C4, M5, M6, M7, A1.
   variation ; M2 corrigé : `\textcolor` hors `$`) ; simulation contre la prod : 15 à créer, 0 homonyme ; essai en
   base locale : 15 brouillons, aperçu admin de P1, P2, P3, A1, C1, C2 vu à 390 px (Chrome), 0 erreur de console ;
   mot « rivière » de la figure de P2 déplacé (il chevauchait [BC]).
+- 2026-12-13 : #3953 mergée (lot des 15 modèles). Worktree de rangement ouvert sur `origin/main`
+  (`data/series-3e-thales-rangement`). Création des brouillons en prod demandée à David.
+- 2026-12-13 : 15 brouillons créés en prod par David (A1 `de54d03a` … P3 `3482fda5`, ids dans les fichiers).
+  Migration de rangement générée (3-022, 3-059, 3-060 → « calcul de longueurs » ; 3-055 → « réciproque ») ;
+  `migrations-rangement-tags.test.ts` vert avec (545 passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique à la migration sœur des décimaux de 6e, additive,
+  aucun accès élargi, `updated_at` préservé). Non bloquant : `migration list --linked` avant `db:migrate`.
+- 2026-12-13 : #3958 mergée ; `migration list --linked` : seule `20261213090748` en attente ; `db:migrate` demandé à
+  David.
+- 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 15 brouillons rangés et tagués (2 + 1 + 6 « calcul de
+  longueurs » / 3-022, 3-059, 3-060 ; 6 « réciproque » / 3-055). Relecture demandée.
