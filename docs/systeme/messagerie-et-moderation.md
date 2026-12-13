@@ -513,11 +513,13 @@ _Vérifié le 2026-12-13._
     des deux n'est pas un élève reste fermée. Un élève qui **quitte** la conversation (possible
     par l'API) ne cache pas son message : une conversation non groupe à moins de deux
     participants reste lue si l'auteur du message est un élève et qu'aucun participant restant
-    n'est autre chose qu'un élève. Aucune policy n'est touchée : la lecture directe de
-    `messages` par le prof ne rend toujours ni ces conversations ni les messages supprimés (la
-    policy SELECT nomme les conversations à deux, mais lit `conversation_participants` sous la
-    RLS du prof, qui n'y voit que les siennes). Test :
-    `tests/integration/messages-marques-prof.test.ts`.
+    n'est autre chose qu'un élève. La lecture directe de `messages` et de `conversations` par
+    le prof ou l'admin ne rend ni ces conversations ni les messages supprimés : les policies
+    SELECT ne leur ouvrent, hors participation, que les chats de groupe (décision de David du
+    2026-12-13, écart T41, `20261213112931` ; avant, elles nommaient les conversations à deux
+    entre élèves de classe, branche que la RLS de `conversation_participants` rendait déjà
+    morte). Tests : `tests/integration/messages-marques-prof.test.ts`,
+    `tests/integration/ecarts-rgpd-acces-messages.test.ts`.
 
   Une lecture en échec rend `flaggedMessagesLoadFailed` et une alerte, jamais « aucun message ».
   Pas de lien direct vers la conversation, pas d'état « traité ».
@@ -529,10 +531,14 @@ _Vérifié le 2026-12-13._
   conversation n'a pas expiré. Les trois types (`mute`, `timeout`, `ban`) ont le même effet
   en base. `ChatWindow` lit la restriction pour afficher `RestrictedUserBanner`.
 - Suppression d'un message du chat par `DELETE /api/moderation/messages/[id]` : admin partout ;
-  prof si participant, ou dans une conversation à deux **élèves** (branche que la RLS de lecture
-  rend sans doute inatteignable : le message est lu d'abord par le client du prof, 404 sinon ;
-  déduit, non exécuté) ; le prof ne supprime qu'un message d'élève, le sien, ou un message sans
-  auteur. Chaque suppression par la route est tracée par `log_moderation_action`
+  prof seulement s'il participe à la conversation (une conversation à deux entre élèves ne
+  s'ouvre à lui que par un signalement, T41) ; le prof ne supprime qu'un message d'élève ou le
+  sien, jamais celui de l'admin ni un message sans auteur (T42, 2026-12-13). Même règle dans
+  `soft_delete_message` (créateur d'un chat de groupe ; un message sans auteur ou inexistant y
+  est refusé, la garde `!=` laissait avant n'importe quel compte supprimer un message sans
+  auteur) et dans la policy UPDATE « Teachers can delete messages in their class chats », qui
+  ne sert qu'à la marque : par un UPDATE direct personne ne remplit `deleted_at` (la nouvelle
+  ligne ne passe plus la policy SELECT). Chaque suppression par la route est tracée par `log_moderation_action`
   (`moderation_logs` ; une trace en échec est journalisée, la suppression reste). `review_report`
   avec suppression : le prof ne supprime qu'un message signalé écrit par un élève, l'admin tout
   (T39, `20261213092758`) ; le refus ne marque pas le signalement traité.

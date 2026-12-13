@@ -345,7 +345,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'soft_delete_message(p_message_id uuid)': {
 		categorie: 'participant',
-		justification: 'auteur du message, ou prof créateur de la conversation'
+		justification:
+			'auteur du message, ou créateur du chat de groupe : admin, ou prof pour un message d’élève (T42)'
 	},
 	'start_match(p_match_id uuid)': {
 		categorie: 'participant',
