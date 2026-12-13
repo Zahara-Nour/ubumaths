@@ -210,7 +210,10 @@ dans `scripts/lib/series-chapitre.ts`, et l'exemple est
   le script qui les écrit ;
 - une entrée par série, **dans l'ordre du bloc** : `title`, `series_type`, `notion` (nom lisible),
   `notion_node_id`, `group_name`, `part_name`, `form`, `items` (`modele` = titre, `templateId` lu en
-  prod, `quantity: 1`, `delay: 0`).
+  prod, `quantity: 1`, `delay: 0`, et au besoin `variations` : les numéros, depuis 0, des variations
+  retenues, comme le choix du prof dans l'appli). `variations` écarte d'un modèle emprunté les variations
+  hors programme à ce moment de l'année (ln avant son chapitre, cosinus en Tle comp.) ; `quantity` n'en
+  dépasse pas le nombre (Continuité de Tle comp., 2026-12-13).
 
 Générer le fichier à partir de la composition validée et des ids lus en prod, jamais à la main. Puis :
 

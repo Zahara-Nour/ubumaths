@@ -253,6 +253,16 @@ describe('ecartsSerie', () => {
 		expect(ecartsSerie(autre, s)).toEqual(['part_name', 'items']);
 		expect(ecartsSerie({ ...base, items: 'x' }, s)).toEqual(['items']);
 	});
+
+	it('voit un écart de variations retenues', () => {
+		const avecVariations = [
+			{ templateId: M1, quantity: 1, delay: 0, variations: [0, 2] },
+			{ templateId: M2, quantity: 1, delay: 0 }
+		];
+		const r = lireChapitre(fichier(chapitre([serie({ items: avecVariations })]))).series[0];
+		expect(ecartsSerie(base, r)).toEqual(['items']);
+		expect(ecartsSerie({ ...base, items: avecVariations }, r)).toEqual([]);
+	});
 });
 
 describe('estFichierDuDepot', () => {

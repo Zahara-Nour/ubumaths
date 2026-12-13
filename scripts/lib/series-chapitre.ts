@@ -16,7 +16,7 @@ import { z } from 'zod';
 import { gradeSchema } from '../../src/lib/server/validation/common';
 import { chapterSeriesFormSchema } from '../../src/lib/server/validation/chapter-series';
 import type { SeriesType } from '../../src/lib/validation/series-type';
-import { serieFichierBaseSchema, serieFichierSchema } from './serie-fichier';
+import { serieFichierBaseSchema, serieFichierSchema, versLigneSerie } from './serie-fichier';
 
 // Types
 
@@ -295,7 +295,13 @@ function composition(items: unknown): string {
 	return JSON.stringify(
 		items.map((i: unknown) => {
 			const l = (typeof i === 'object' && i !== null ? i : {}) as Record<string, unknown>;
-			return [l.templateId ?? null, l.quantity ?? null, l.delay ?? null];
+			return [
+				l.templateId ?? null,
+				l.quantity ?? null,
+				l.delay ?? null,
+				l.variations ?? null,
+				l.choiceVariations ?? null
+			];
 		})
 	);
 }
@@ -310,11 +316,7 @@ export function ecartsSerie(base: LigneSerieBase, fichier: SerieChapitre): strin
 	for (const champ of champs) {
 		if ((base[champ] ?? null) !== (fichier[champ] ?? null)) ecarts.push(champ);
 	}
-	const attendue = fichier.items.map((i) => ({
-		templateId: i.templateId,
-		quantity: i.quantity,
-		delay: i.delay
-	}));
+	const attendue = fichier.items.map(versLigneSerie);
 	if (composition(base.items) !== composition(attendue)) ecarts.push('items');
 	return ecarts;
 }
