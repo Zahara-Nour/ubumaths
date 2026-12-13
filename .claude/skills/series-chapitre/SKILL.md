@@ -221,6 +221,12 @@ Pièges propres à ces modèles :
   Préparation tombent en « Non classé ». Section du modèle : `chapter_sections` avec `template_id`.
   Un `class_chapters` inséré à la main reçoit déjà ses six sections par défaut : poser `source_id` sur sa
   « Préparation » au lieu d'insérer des sections (sinon la page les montre en double ; Limites, 2026-12-13).
+  Modèle « (essai) » neuf, créé en SQL : il n'a pas de section « Préparation ». L'insérer (`template_id`) **après** le
+  lien : un trigger la recopie dans le chapitre lié, avec `source_id` ; ôter alors la « Préparation » par défaut du
+  chapitre d'essai (poser `source_id` sur elle heurte `chapter_sections_un_lien_par_chapitre`) (6e décimaux, 2026-12-13).
+- **Groupe sans nom de groupe** (le groupe est le nœud) : la page montre le nom du nœud, en minuscule
+  (« droite graduée ») entre des groupes nommés. Donner le nom du découpage (`group_name`), rangement inchangé, et le
+  dire à David (6e décimaux, 2026-12-13).
   Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
 - Expression acceptée sous toute forme (aire développée ou factorisée) : `options.constraints.form: 'off'`, sinon
   `question:specs` rend `bad_form` (Notion de fonction, 2026-12-13).

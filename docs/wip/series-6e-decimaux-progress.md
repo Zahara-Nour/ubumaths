@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, 18 séries écrites en prod._
 
-- **État** : fichier `scripts/series/chapitres/6-nombres-decimaux.json` généré (18 séries, 121 questions),
-  simulation prod 18 prêtes / 0 refus, essai local vu · **Prochaine action** : après l'écriture en prod par David,
-  vérifier en prod (18 séries, 18 rattachements, 0 chapitre lié), commiter le fichier avec ses ids, PR, merge, puis
-  § 6 de `series-chapitre` · **En attente de David** : `--publier` sur le fichier de la branche · **Pièges en
-  cours** : 0 chapitre de classe lié (aucune publication) ; 0ce253ea a des graduations à 15 px sur téléphone ;
-  `question_template_points` lisible de tout élève connecté (hors PR) · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-decimaux-fichier`, `feat/series-6e-decimaux-fichier`.
+- **État** : chapitre fini : 18 séries écrites en prod par David, vérifiées (18 rattachées au modèle, types,
+  parties, groupes, notions, Préparation dans sa section) ; journal d'année coché · **Prochaine action** : merge de
+  la PR du fichier, puis versement du journal (archive) · **En attente de David** : rien · **Pièges en cours** : 0
+  chapitre de classe lié (aucune publication tant qu'une classe n'est pas liée) ; 0ce253ea a des graduations à
+  15 px sur téléphone ; `question_template_points` lisible de tout élève connecté (hors PR) · **Worktree /
+  branche** : `../ubumaths-wt-series-6e-decimaux-fichier`, `feat/series-6e-decimaux-fichier`.
 
 ---
 
@@ -292,6 +291,13 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
   enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation en tête,
   bloc en deux parties, groupes, bilans en fin de partie, 0 erreur de console.
 
+## Écriture en prod (2026-12-13)
+
+- David a lancé `creer-series-chapitre.ts --publier` sur le fichier de la branche : 18 enregistrées, 18 rattachées,
+  0 publication (0 chapitre lié) ; ids et `base` écrits dans le fichier.
+- Vérifié en prod (lecture seule) : 18 `chapter_series` du modèle, 17 typées (type, partie, groupe sauf bilans,
+  notion) dans l'ordre du bloc, la Préparation dans sa section, formes Flash-cards / Saisie / Contrôle blanc.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
@@ -307,3 +313,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (16 modèles, 181 erreurs).
 - 2026-12-13 : 20 modèles publiés par David, vérifié en prod.
 - 2026-12-13 : fichier des séries généré, simulation prod 0 refus, essai local vu ; écriture en prod demandée à David.
+- 2026-12-13 : 18 séries écrites en prod par David et vérifiées ; journal d'année coché.

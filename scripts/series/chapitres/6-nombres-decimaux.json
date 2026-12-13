@@ -6,8 +6,10 @@
 	"grade": "6",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "61f3bb11-8528-478b-a930-6f22aaf95cbb",
 			"title": "6e · Chiffres et rangs · Cours",
 			"series_type": "course",
 			"notion": "Décimaux : numération",
@@ -44,6 +46,7 @@
 			]
 		},
 		{
+			"id": "115d4bd2-e5de-41e9-b8e7-248382fe2fd2",
 			"title": "6e · Chiffres et rangs · Méthodes",
 			"series_type": "methods",
 			"notion": "Décimaux : numération",
@@ -67,6 +70,7 @@
 			]
 		},
 		{
+			"id": "7a06cece-5aa3-4ff9-b731-8922554fbb5f",
 			"title": "6e · Chiffres et rangs · Applications",
 			"series_type": "applications",
 			"notion": "Décimaux : numération",
@@ -121,6 +125,7 @@
 			]
 		},
 		{
+			"id": "31267cc1-7345-4c31-aed3-099d121900a3",
 			"title": "6e · Lire et écrire les nombres · Méthodes",
 			"series_type": "methods",
 			"notion": "Entiers : numération",
@@ -144,6 +149,7 @@
 			]
 		},
 		{
+			"id": "3db84a09-23c1-4b1e-8ce6-be22ceaf59de",
 			"title": "6e · Lire et écrire les nombres · Applications",
 			"series_type": "applications",
 			"notion": "Entiers : numération",
@@ -185,6 +191,7 @@
 			]
 		},
 		{
+			"id": "66c1286b-22e9-4274-9e04-1b0527f8da7e",
 			"title": "6e · Écrire les nombres · Bilan",
 			"series_type": "review",
 			"notion": "Nombres et calculs",
@@ -287,6 +294,7 @@
 			]
 		},
 		{
+			"id": "ccc2c159-8aeb-45c9-b02a-c15a367fcba7",
 			"title": "6e · Demi-droite graduée · Cours",
 			"series_type": "course",
 			"notion": "droite graduée",
@@ -310,6 +318,7 @@
 			]
 		},
 		{
+			"id": "f7c45f2c-dba8-4e69-8c26-83d46b7a50cd",
 			"title": "6e · Demi-droite graduée · Méthodes",
 			"series_type": "methods",
 			"notion": "droite graduée",
@@ -333,6 +342,7 @@
 			]
 		},
 		{
+			"id": "6d98711a-faf0-4ada-9973-17299fdfa999",
 			"title": "6e · Demi-droite graduée · Applications",
 			"series_type": "applications",
 			"notion": "droite graduée",
@@ -362,6 +372,7 @@
 			]
 		},
 		{
+			"id": "33c8789c-92e5-4066-82d0-19613d6749cf",
 			"title": "6e · Comparer et ranger · Cours",
 			"series_type": "course",
 			"notion": "ordre",
@@ -385,6 +396,7 @@
 			]
 		},
 		{
+			"id": "710c3b6c-4eaf-46e7-a073-91d4e5c7d203",
 			"title": "6e · Comparer et ranger · Méthodes",
 			"series_type": "methods",
 			"notion": "ordre",
@@ -408,6 +420,7 @@
 			]
 		},
 		{
+			"id": "04ec7103-1b87-4b17-a0d9-830070138a99",
 			"title": "6e · Comparer et ranger · Applications",
 			"series_type": "applications",
 			"notion": "ordre",
@@ -431,6 +444,7 @@
 			]
 		},
 		{
+			"id": "80d0f33f-49c8-45e4-a7ca-2aeba99dbcd3",
 			"title": "6e · Comparer et ranger · Problèmes",
 			"series_type": "problems",
 			"notion": "ordre",
@@ -448,6 +462,7 @@
 			]
 		},
 		{
+			"id": "6ea40331-fe3a-4963-836b-1b35c019049a",
 			"title": "6e · Arrondir et encadrer · Cours",
 			"series_type": "course",
 			"notion": "Décimaux : numération",
@@ -471,6 +486,7 @@
 			]
 		},
 		{
+			"id": "8f3f77a4-1c79-455d-8ef3-0660aff9e27d",
 			"title": "6e · Arrondir et encadrer · Méthodes",
 			"series_type": "methods",
 			"notion": "Décimaux : numération",
@@ -494,6 +510,7 @@
 			]
 		},
 		{
+			"id": "a5037d10-016f-4e18-85d2-6de2a6414e38",
 			"title": "6e · Arrondir et encadrer · Applications",
 			"series_type": "applications",
 			"notion": "Décimaux : numération",
@@ -523,6 +540,7 @@
 			]
 		},
 		{
+			"id": "1ebcf956-7ec1-4e20-b629-4c27c38f732b",
 			"title": "6e · Repérer, comparer, arrondir · Bilan",
 			"series_type": "review",
 			"notion": "Décimaux : numération",
@@ -642,6 +660,7 @@
 			]
 		},
 		{
+			"id": "10ee6ec5-be22-4b38-af42-0a59df15dc96",
 			"title": "6e · Préparation · Les nombres décimaux du CM2",
 			"section": "Préparation",
 			"items": [
