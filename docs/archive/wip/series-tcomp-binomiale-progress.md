@@ -42,7 +42,7 @@ case — à compléter dans le lot (règle du 2026-12-13) : bd9b293f ef34cc66 4c
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-tcomp-binomiale-composition.py`](questions/series-tcomp-binomiale-composition.py)
+Données : [`questions/series-tcomp-binomiale-composition.py`](../../wip/questions/series-tcomp-binomiale-composition.py)
 (33 séries + 1 de Préparation, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher,
 une fiche par modèle rangée par série : https://claude.ai/artifact/HYtvsTREg3qDBaQKWTFNxK (capacité `db`).
 
