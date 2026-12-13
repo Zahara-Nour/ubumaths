@@ -6,8 +6,10 @@
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["T_COMP"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "4713b43b-1097-4bea-bab5-28752ed3830b",
 			"title": "Term Spé · Définition de ln · Cours",
 			"series_type": "course",
 			"notion": "réciproque de l'exponentielle",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "21b5fcc4-8fd6-4790-b122-5230b2b13157",
 			"title": "Term Spé · Définition de ln · Applications",
 			"series_type": "applications",
 			"notion": "réciproque de l'exponentielle",
@@ -68,6 +71,7 @@
 			]
 		},
 		{
+			"id": "d989ef59-59d5-4858-9a1c-e82b8b216b12",
 			"title": "Term Spé · Courbe de ln · Cours",
 			"series_type": "course",
 			"notion": "courbe",
@@ -104,6 +108,7 @@
 			]
 		},
 		{
+			"id": "b9c000e5-e9aa-434b-a7d7-1b4de03811d5",
 			"title": "Term Spé · Courbe de ln · Applications",
 			"series_type": "applications",
 			"notion": "courbe",
@@ -129,6 +134,7 @@
 			]
 		},
 		{
+			"id": "3a33c4bd-b7e3-484f-b370-7d8ec1326af4",
 			"title": "Term Spé · Limites de ln · Cours",
 			"series_type": "course",
 			"notion": "limites usuelles",
@@ -153,6 +159,7 @@
 			]
 		},
 		{
+			"id": "2af71bc7-a296-43fd-adab-538d0e702111",
 			"title": "Term Spé · Limites de ln · Applications",
 			"series_type": "applications",
 			"notion": "limites usuelles",
@@ -183,6 +190,7 @@
 			]
 		},
 		{
+			"id": "fb537b6c-1648-40f9-b5a3-937a4a035a49",
 			"title": "Term Spé · La fonction logarithme · Croissances comparées · Cours",
 			"series_type": "course",
 			"notion": "croissances comparées",
@@ -206,6 +214,7 @@
 			]
 		},
 		{
+			"id": "8e0aa928-6203-47ea-be6e-1c9e22f2bd1f",
 			"title": "Term Spé · La fonction logarithme · Croissances comparées · Méthodes",
 			"series_type": "methods",
 			"notion": "croissances comparées",
@@ -223,6 +232,7 @@
 			]
 		},
 		{
+			"id": "aa240436-ba50-4d8a-bd31-fb2c87fe965f",
 			"title": "Term Spé · La fonction logarithme · Croissances comparées · Applications",
 			"series_type": "applications",
 			"notion": "croissances comparées",
@@ -240,6 +250,7 @@
 			]
 		},
 		{
+			"id": "c1118fb3-9e21-4e1b-b38a-5e4de841d91c",
 			"title": "Term Spé · La fonction logarithme · Croissances comparées · Démonstrations",
 			"series_type": "proofs",
 			"notion": "croissances comparées",
@@ -257,6 +268,7 @@
 			]
 		},
 		{
+			"id": "1c286e9e-5009-4ec7-982f-7fd2dd03e63c",
 			"title": "Term Spé · La fonction logarithme · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -362,6 +374,7 @@
 			]
 		},
 		{
+			"id": "dc1bf933-76c4-48e1-a55b-a6e49fed48ec",
 			"title": "Term Spé · Propriétés algébriques · Cours",
 			"series_type": "course",
 			"notion": "propriétés algébriques",
@@ -385,6 +398,7 @@
 			]
 		},
 		{
+			"id": "8014a234-8025-477f-b1f1-590cdc49d69c",
 			"title": "Term Spé · Propriétés algébriques · Méthodes",
 			"series_type": "methods",
 			"notion": "propriétés algébriques",
@@ -402,6 +416,7 @@
 			]
 		},
 		{
+			"id": "a25e1409-edef-4d3e-9f68-d50658c71116",
 			"title": "Term Spé · Propriétés algébriques · Applications",
 			"series_type": "applications",
 			"notion": "propriétés algébriques",
@@ -425,6 +440,7 @@
 			]
 		},
 		{
+			"id": "57ac51bf-cfd7-4f33-a42b-e7782ec693ad",
 			"title": "Term Spé · Équations et inéquations · Méthodes",
 			"series_type": "methods",
 			"notion": "équations et inéquations",
@@ -455,6 +471,7 @@
 			]
 		},
 		{
+			"id": "2fc69032-356f-423e-ad04-2934180420df",
 			"title": "Term Spé · Équations et inéquations · Applications",
 			"series_type": "applications",
 			"notion": "équations et inéquations",
@@ -486,6 +503,7 @@
 			]
 		},
 		{
+			"id": "be9491d7-d253-423f-8fd4-bb5fcd3e0b5a",
 			"title": "Term Spé · Équations et inéquations · Problèmes",
 			"series_type": "problems",
 			"notion": "équations et inéquations",
@@ -509,6 +527,7 @@
 			]
 		},
 		{
+			"id": "1e8ab950-d230-4cca-b8e5-1986473ec0f3",
 			"title": "Term Spé · Seuils · Méthodes",
 			"series_type": "methods",
 			"notion": "Logarithmes",
@@ -526,6 +545,7 @@
 			]
 		},
 		{
+			"id": "2e30fee7-790b-4904-a92f-3bbb3e09a2c9",
 			"title": "Term Spé · Seuils · Applications",
 			"series_type": "applications",
 			"notion": "Logarithmes",
@@ -543,6 +563,7 @@
 			]
 		},
 		{
+			"id": "756d7e9e-8ea4-4940-9c4a-919a0068c18c",
 			"title": "Term Spé · Seuils · Problèmes",
 			"series_type": "problems",
 			"notion": "Logarithmes",
@@ -560,6 +581,7 @@
 			]
 		},
 		{
+			"id": "05524575-51b0-4fff-9bbe-6801f4e04daf",
 			"title": "Term Spé · Calculer un logarithme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "propriétés algébriques",
@@ -583,6 +605,7 @@
 			]
 		},
 		{
+			"id": "868b8310-8e05-49cb-9dda-f5405ffda7d1",
 			"title": "Term Spé · Calculer avec ln · Bilan",
 			"series_type": "review",
 			"notion": "Logarithmes",
@@ -686,6 +709,7 @@
 			]
 		},
 		{
+			"id": "f97616b8-3f67-448c-8d88-f7453b1744f2",
 			"title": "Term Spé · Dérivée de ln · Cours",
 			"series_type": "course",
 			"notion": "dérivée",
@@ -709,6 +733,7 @@
 			]
 		},
 		{
+			"id": "95d8c184-47fd-4915-9da4-f7cbbb0ca749",
 			"title": "Term Spé · Dérivée de ln · Applications",
 			"series_type": "applications",
 			"notion": "dérivée",
@@ -726,6 +751,7 @@
 			]
 		},
 		{
+			"id": "4dd9fd0d-1df3-4ab0-b1ff-bfb8df72490b",
 			"title": "Term Spé · Dérivée de ln · Démonstrations",
 			"series_type": "proofs",
 			"notion": "dérivée",
@@ -743,6 +769,7 @@
 			]
 		},
 		{
+			"id": "c27ded46-78c8-4008-83f3-36bd11693215",
 			"title": "Term Spé · Dérivée de ln u · Méthodes",
 			"series_type": "methods",
 			"notion": "fonctions composées",
@@ -760,6 +787,7 @@
 			]
 		},
 		{
+			"id": "b77d4016-90b1-44da-a29c-6e18bc796d8b",
 			"title": "Term Spé · Dérivée de ln u · Applications",
 			"series_type": "applications",
 			"notion": "fonctions composées",
@@ -784,6 +812,7 @@
 			]
 		},
 		{
+			"id": "d1c13cfe-03da-42bb-880c-badf464196ca",
 			"title": "Term Spé · Étudier une fonction avec ln · Méthodes",
 			"series_type": "methods",
 			"notion": "Logarithmes",
@@ -801,6 +830,7 @@
 			]
 		},
 		{
+			"id": "83690bc7-7d60-41cc-80c3-f0a52e0bdce8",
 			"title": "Term Spé · Étudier une fonction avec ln · Applications",
 			"series_type": "applications",
 			"notion": "Logarithmes",
@@ -825,6 +855,7 @@
 			]
 		},
 		{
+			"id": "d8c07265-a184-4136-b1ad-be8e3188e859",
 			"title": "Term Spé · Étudier une fonction avec ln · Problèmes",
 			"series_type": "problems",
 			"notion": "Logarithmes",
@@ -842,6 +873,7 @@
 			]
 		},
 		{
+			"id": "7492cf2a-70b1-48d9-9600-74744b5c2ff0",
 			"title": "Term Spé · Dériver et étudier · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -908,6 +940,7 @@
 			]
 		},
 		{
+			"id": "445bf10f-5804-414a-bef8-85232d887ca3",
 			"title": "Term Spé · Dériver et étudier · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Logarithmes",
@@ -931,6 +964,7 @@
 			]
 		},
 		{
+			"id": "2051698c-423e-414b-8002-8c0a5cebd6f5",
 			"title": "Term Spé · Préparation · Calculer et résoudre avec l'exponentielle",
 			"section": "Préparation",
 			"items": [
