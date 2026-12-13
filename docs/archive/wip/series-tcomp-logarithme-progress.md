@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après l'écriture des séries en prod._
+_Mis à jour le 2026-12-13, après #4021 — chantier clos._
 
-- **État** : 15 modèles neufs publiés ; 30 séries écrites en prod et vérifiées ; ids commités, PR des ids ouverte ·
-  **Prochaine action** : merge de la PR, puis finir le chantier (skill `series-chapitre` § 6 : versement, archivage du
-  journal) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  `ubumaths-wt-series-tcomp-logarithme-series`, `data/series-tcomp-logarithme-series`.
+- **État** : clos. 30 séries écrites en prod et rattachées au modèle de chapitre (#4021) ; 15 modèles neufs publiés
+  (#4006, rangés par #4016) ; erreurs prévues sur 19 publiés (146) · **Prochaine action** : aucune (chapitre suivant :
+  `/series-chapitre T_COMP`) · **En attente de David** : rien · **Pièges en cours** : aucun ; rien de neuf à verser au
+  skill `series-chapitre` · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -45,7 +45,7 @@ de Tle spé et Tle comp. Recommandation : ne pas les déplacer (question 5).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-tcomp-logarithme-composition.py`](questions/series-tcomp-logarithme-composition.py)
+Données : [`questions/series-tcomp-logarithme-composition.py`](../../wip/questions/series-tcomp-logarithme-composition.py)
 (29 séries + 1 de Préparation, modèles × quantité, variations retenues, à écrire N1…N15, notes, écartés). Page à
 cocher, une fiche par modèle rangée par série : https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE (capacité `db`).
 
@@ -238,3 +238,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-series/scrip
 - 2026-12-13 : relecture validée par David (validation 4) ; `publier-lot` simulé : 15 brouillons passent le contrôle ; publication demandée.
 - 2026-12-13 : 15 modèles publiés par David ; fichier des 30 séries écrit, simulé, essayé en local ; écriture en prod demandée.
 - 2026-12-13 : 30 séries écrites en prod par David et vérifiées ; ids commités.
+- 2026-12-13 : #4021 mergée (ids des séries) ; chantier clos, journal archivé.
