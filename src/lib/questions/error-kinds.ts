@@ -2,9 +2,10 @@
  * Types d'erreur d'une réponse, case par case (chantier `type-erreur`, PR 2 et 3)
  * ================================================================================
  *
- * Branche le moteur `guessErrorKind` (mathAST) sur une question corrigée :
- * pour chaque case FAUSSE, compare la réponse de l'élève à la réponse attendue
- * du même tirage. Calculé à la lecture, jamais stocké (Q5) ; la note ne change
+ * Branche les moteurs `guessErrorKind` (attendu = nombre) et
+ * `guessExpressionErrorKind` (attendu = expression avec une lettre, chantier
+ * `erreurs-expressions`) sur une question corrigée : pour chaque case FAUSSE,
+ * compare la réponse de l'élève à la réponse attendue du même tirage. Calculé à la lecture, jamais stocké (Q5) ; la note ne change
  * jamais.
  *
  * Une case reçoit un type seulement si :
@@ -34,7 +35,16 @@
  * @module questions/error-kinds
  */
 
-import { guessErrorKind, type ErrorGuess, type ErrorKind } from '#lib/mathAST/error-kind.ts';
+import {
+	guessErrorKind,
+	type ErrorGuess as NumberErrorGuess,
+	type ErrorKind as NumberErrorKind
+} from '#lib/mathAST/error-kind.ts';
+import {
+	guessExpressionErrorKind,
+	type ExpressionErrorGuess,
+	type ExpressionErrorKind
+} from '#lib/mathAST/expression-error-kind.ts';
 import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
 import type { BlankVerdict } from '#lib/utils/answer-validator.ts';
 import { expectedErrorOf } from './expected-errors';
@@ -47,6 +57,10 @@ import type {
 } from './types';
 
 // Types
+
+/** Type deviné : sur un nombre (`type-erreur`) ou sur une expression (`erreurs-expressions`) */
+export type ErrorKind = NumberErrorKind | ExpressionErrorKind;
+export type ErrorGuess = NumberErrorGuess | ExpressionErrorGuess;
 
 /**
  * Type d'erreur d'une case, numérotée à partir de 1 : deviné (`guess`), ou
@@ -72,7 +86,13 @@ export const ERROR_KIND_LABELS: Record<ErrorKind, string> = {
 	double: 'Double',
 	half: 'Moitié',
 	'square-missing': 'Carré oublié',
-	'square-extra': 'Carré en trop'
+	'square-extra': 'Carré en trop',
+	'term-missing': 'Terme oublié',
+	'term-sign': "Signe d'un terme",
+	// Même relation que `sign` (réponse = −attendu) : même nom, les comptes s'ajoutent
+	opposite: 'Erreur de signe',
+	'parenthesis-sign': 'Signe dans une parenthèse',
+	'numeric-factor': 'Nombre en facteur'
 };
 
 /**
@@ -87,7 +107,14 @@ const ERROR_KIND_SENTENCES: Record<Exclude<ErrorKind, 'power-of-ten'>, string> =
 	'square-missing':
 		"Le carré de ta réponse donne le résultat : vérifie si tu n'as pas oublié un carré.",
 	'square-extra':
-		"Ta réponse est le carré du résultat : vérifie si tu n'as pas mis un carré en trop."
+		"Ta réponse est le carré du résultat : vérifie si tu n'as pas mis un carré en trop.",
+	// Expressions : la phrase ne nomme pas ce qui manque (décision de David, 2026-12-13)
+	'term-missing': 'Il te manque un terme. Vérifie ton calcul.',
+	'term-sign': "Un de tes termes n'a pas le bon signe. Vérifie ton calcul.",
+	opposite: "Ta réponse est l'opposé du résultat : vérifie le signe.",
+	'parenthesis-sign': "Un signe dans une parenthèse n'est pas le bon. Vérifie ton calcul.",
+	'numeric-factor':
+		'Ta réponse est le résultat multiplié par un nombre. Vérifie le nombre en facteur.'
 };
 
 /** Ordre d'affichage des comptes, à égalité */
@@ -98,7 +125,12 @@ export const ERROR_KIND_ORDER: readonly ErrorKind[] = [
 	'double',
 	'half',
 	'square-missing',
-	'square-extra'
+	'square-extra',
+	'term-missing',
+	'term-sign',
+	'opposite',
+	'parenthesis-sign',
+	'numeric-factor'
 ];
 
 /**
@@ -106,6 +138,9 @@ export const ERROR_KIND_ORDER: readonly ErrorKind[] = [
  * tient en bien moins, et la lecture d'une saisie arbitraire reste bornée
  */
 const MAX_GUESSED_LENGTH = 64;
+
+/** Même borne pour une expression, plus longue qu'un nombre */
+const MAX_GUESSED_EXPRESSION_LENGTH = 300;
 
 // Functions
 
@@ -154,9 +189,13 @@ function isPlainMathBlank(blank: InstanceBlank | undefined): blank is InstanceBl
 
 /** Le type d'une case fausse, `null` si non reconnu (ou si un moteur lève) */
 function guessOf(answer: string, blank: InstanceBlank): ErrorGuess | null {
-	if (answer.length > MAX_GUESSED_LENGTH) return null;
+	const expected = blank.expectedAnswerLatex ?? '';
 	try {
-		return guessErrorKind(answer, blank.expectedAnswerLatex ?? '');
+		// Nombre d'abord ; les deux moteurs s'excluent (attendu sans lettre / avec lettre)
+		const onNumber = answer.length <= MAX_GUESSED_LENGTH ? guessErrorKind(answer, expected) : null;
+		if (onNumber) return onNumber;
+		if (answer.length > MAX_GUESSED_EXPRESSION_LENGTH) return null;
+		return guessExpressionErrorKind(answer, expected);
 	} catch {
 		return null;
 	}
