@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, 21 modèles publiés._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 21 modèles neufs publiés en prod (rangés, tagués) · **Prochaine action** : worktree
-  `series-1spe-trigonometrie-fichier`, générer `scripts/series/chapitres/1_SPE-trigonometrie.json` depuis
-  `docs/wip/questions/series-1spe-trigonometrie-composition.py` (lettres A–J → ids dans
-  `scripts/questions/1spe-series-trigonometrie/*.json` ; neufs ×2, cartes ×1 ; bilans : neufs à choix et
-  Problèmes, sans cartes ni étapes à ranger), `niveauxPreparation: ["2", "3", "6"]`, simulation prod, essai local,
-  commande pour David, PR · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  aucun.
+- **État** : `scripts/series/chapitres/1_SPE-trigonometrie.json` généré (18 séries, 122 q.), simulation prod
+  OK, essai local OK · **Prochaine action** : après l'écriture en prod par David, vérifier en prod (18 séries,
+  18 rattachements, 0 publication : 0 chapitre lié), commiter les ids, PR sans revue, merge, archiver le journal
+  · **En attente de David** : lancer `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/chapitres/1_SPE-trigonometrie.json --publier` · **Pièges en cours** : aucun · **Worktree / branche** :
+  `ubumaths-wt-series-1spe-trigonometrie-fichier`, `feat/series-1spe-trigonometrie-fichier`.
 
 ---
 
@@ -296,3 +294,20 @@ J2 reste (le choix listé, qui était aussi la recommandation).
   passent le contrôle, aucune alerte. Commande pour David :
   `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-trigonometrie --publier`
 - 2026-12-13 : David a lancé `publier-lot --publier` : 21/21 publiés (statut relu en base).
+
+## Fichier des séries (2026-12-13)
+
+- Générateur `questions/series-1spe-trigonometrie-fichier.py` (composition + ids lus en prod, MCP lecture seule ;
+  neufs ×2 au plus leur nombre de variations, cartes ×1 ; bilans : existants de la composition + neufs à choix ou
+  à case, ni carte ni étapes à ranger). Groupes sans nom (Cosinus et sinus d'un réel, Angles associés) : titre de
+  série d'après le groupe du découpage. Bilans : notion cercle et radians, puis Fonctions trigonométriques.
+  `niveauxPreparation: ["2", "3", "6"]`, pas de `niveauxAcceptes` (tous les modèles des séries typées sont de 1re spé).
+- 18 séries, 122 questions (bilans 11 et 14 ; Problèmes 8, J1–J4 ×2).
+- Simulation contre la prod : 18 séries prêtes, 0 refus ; modèle de chapitre à 0 chapitre lié.
+- Essai local (copie sans ids dans le scratchpad ; modèle « Prolonger la notion d'angle : la trigonométrie
+  (essai) » `7a160000-…-0001` lié au chapitre « Trigonométrie (essai) » de la classe locale 1SPE 1 ; 25 brouillons
+  locaux de même titre publiés en local ; `b30c4428` absent en local, ôté de la copie) : 18 enregistrées,
+  rattachées, publiées ; relance = 0 écriture ; vu côté élève (`pnpm voir --ordi --chrome --compte eleve`) :
+  Préparation (2 séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console. Piège de l'essai :
+  `class_chapters.is_visible` vaut faux par défaut → 500 côté élève (PGRST116) ; le mettre à vrai.
+- **Commande pour David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/chapitres/1_SPE-trigonometrie.json --publier`
