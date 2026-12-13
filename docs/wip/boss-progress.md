@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4002._
+_Mis à jour le 2026-12-13, après #4012._
 
-- **État** : PR 1 (#3982), PR 2 (#3989, base, en prod) et PR 3 (#4002, serveur : `src/lib/server/czar/`, routes `/api/czar/**`, doc `docs/systeme/bataille-czar.md`) mergées. Rien en prod côté code tant que `deploy:prod` n'est pas demandé ; aucun écran encore.
-- **Prochaine action** : PR 4 (écrans : carte dans « Lancer », série et panier ; tableau projeté ; page `/czar` de l'élève). Worktree `../ubumaths-wt-boss-ecrans` (branche `feat/boss-ecrans`), puis phase 0 en français validée par David avant le code. Maquette : https://claude.ai/artifact/QGryksAira2eyRSpf5nABS.
+- **État** : PR 1 (#3982), PR 2 (#3989, base, en prod), PR 3 (#4002, serveur) et PR 4 (#4012, écrans : carte « Bataille contre le Czar » dans « Lancer » et le panier, tableau `/dashboard/teacher/czar/[id]`, élève `/czar`, tuile au tableau de bord élève) mergées. Rien en prod côté code tant que `deploy:prod` n'est pas demandé.
+- **Prochaine action** : PR 5 (effacement nocturne des batailles, comme le Grand Prix ; spec `e2e/verifs/czar.spec.ts` pour la tâche de nuit, sur le modèle de `grand-prix.spec.ts`). Nouveau worktree `../ubumaths-wt-boss-nuit`, phase 0 en français validée par David avant le code.
 - **En attente de David** : rien.
-- **Pièges pour la PR 4** : le téléphone n'affiche aucune barre de vie (la réponse ne porte pas les PV) ; chaque écran compte jusqu'à `endsAt` + 2 s puis relit (`/api/czar/[id]` ou `/me`), l'annonce de fin n'arrive que si quelqu'un relit ; 409 au lancement avec `openGame: { kind, id }` → lien vers l'autre partie ; bilan de l'élève = coups + erreurs (pas de liste des questions manquées) ; classes proposées : `loadGrandPrixClasses` réutilisable. Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
-- **Worktree / branche** : aucun (celui de la PR 3 est retiré).
+- **Pièges** : les composants ne lisent jamais `var(--cz-*)` (garde `block-css-vars`) : classes `.cz-ice`, `.cz-gold`, `.cz-ink`… de `czar.css` ; vérification locale faite par un script Playwright (prof + eleve04/eleve09, classe « 2DE 3 », série « Somme ou produit ? ») ; ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
+- **Worktree / branche** : aucun (celui de la PR 4 est retiré).
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
