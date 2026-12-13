@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, chantier clos._
 
-- **État** : `scripts/series/chapitres/1_SPE-trigonometrie.json` généré (18 séries, 122 q.), simulation prod
-  OK, essai local OK · **Prochaine action** : après l'écriture en prod par David, vérifier en prod (18 séries,
-  18 rattachements, 0 publication : 0 chapitre lié), commiter les ids, PR sans revue, merge, archiver le journal
-  · **En attente de David** : lancer `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/chapitres/1_SPE-trigonometrie.json --publier` · **Pièges en cours** : aucun · **Worktree / branche** :
-  `ubumaths-wt-series-1spe-trigonometrie-fichier`, `feat/series-1spe-trigonometrie-fichier`.
+- **État** : 18 séries écrites en prod et rattachées au modèle de chapitre ; chantier clos, journal archivé ·
+  **Prochaine action** : aucune (suite de l'année : `docs/wip/premiere-spe-progress.md`, ch. 7) · **En attente de
+  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés au merge.
 
 ---
 
@@ -123,7 +121,7 @@ sin x, angles associés.
 
 Page à cocher par série : https://claude.ai/artifact/RXBier89f6wZYzgsyzRpLw (22 fiches, export de la prod en
 lecture seule, `page-a-cocher.ts`, fiches dans l'ordre des séries, étiquetées de leur première série ; capacité
-`db`). Données : [`questions/series-1spe-trigonometrie-composition.py`](questions/series-1spe-trigonometrie-composition.py).
+`db`). Données : [`questions/series-1spe-trigonometrie-composition.py`](../../wip/questions/series-1spe-trigonometrie-composition.py).
 `×n` = `quantity`. **18 séries (dont 2 de Préparation), 21 modèles à écrire.**
 
 | #   | Série                                                     | Modèles publiés (× quantité) (questions)                                               | À écrire                                                                                                                                                                                                                                                                                                                                                                                                                                              |
@@ -311,3 +309,7 @@ J2 reste (le choix listé, qui était aussi la recommandation).
   Préparation (2 séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console. Piège de l'essai :
   `class_chapters.is_visible` vaut faux par défaut → 500 côté élève (PGRST116) ; le mettre à vrai.
 - **Commande pour David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie-fichier/scripts/series/chapitres/1_SPE-trigonometrie.json --publier`
+- 2026-12-13 : écriture en prod par David : 18 enregistrées, 18 rattachées, 0 publication (0 chapitre lié), ids et
+  `base` écrits dans le fichier. Vérifié en prod (lecture seule) : 18 séries, 18 rattachements au modèle dont 2 dans
+  la section « Préparation », 0 série typée sans notion ni partie, 0 dans un chapitre de classe. Chantier clos,
+  journal archivé.

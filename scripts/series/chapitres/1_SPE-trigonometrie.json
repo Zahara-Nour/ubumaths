@@ -5,8 +5,10 @@
 	},
 	"grade": "1_SPE",
 	"niveauxPreparation": ["2", "3", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "9b33d7eb-da04-4dbf-9149-0fce9d85911a",
 			"title": "1ère Spé · Radians et longueur d'arc · Cours",
 			"series_type": "course",
 			"notion": "cercle et radians",
@@ -36,6 +38,7 @@
 			]
 		},
 		{
+			"id": "60e4d632-04aa-432d-8d3c-7cd850999cb5",
 			"title": "1ère Spé · Radians et longueur d'arc · Méthodes",
 			"series_type": "methods",
 			"notion": "cercle et radians",
@@ -59,6 +62,7 @@
 			]
 		},
 		{
+			"id": "2e371d7e-4cba-4f6e-93e1-b060904397d1",
 			"title": "1ère Spé · Radians et longueur d'arc · Applications",
 			"series_type": "applications",
 			"notion": "cercle et radians",
@@ -82,6 +86,7 @@
 			]
 		},
 		{
+			"id": "5e97ad9d-744c-48a0-8b6b-29af669c6234",
 			"title": "1ère Spé · Radians et longueur d'arc · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "cercle et radians",
@@ -99,6 +104,7 @@
 			]
 		},
 		{
+			"id": "18d06e5b-71fa-4193-b58b-3e192623915d",
 			"title": "1ère Spé · Image d'un réel sur le cercle · Cours",
 			"series_type": "course",
 			"notion": "cercle et radians",
@@ -122,6 +128,7 @@
 			]
 		},
 		{
+			"id": "d0f9c3a9-a990-4cae-ad4c-6f52b19c9952",
 			"title": "1ère Spé · Image d'un réel sur le cercle · Méthodes",
 			"series_type": "methods",
 			"notion": "cercle et radians",
@@ -145,6 +152,7 @@
 			]
 		},
 		{
+			"id": "bcdb73df-18a8-4ac9-8538-c3616cc48391",
 			"title": "1ère Spé · Image d'un réel sur le cercle · Applications",
 			"series_type": "applications",
 			"notion": "cercle et radians",
@@ -180,6 +188,7 @@
 			]
 		},
 		{
+			"id": "a42831db-b5c3-4a6d-8afc-83cb9c44cf11",
 			"title": "1ère Spé · Le cercle trigonométrique · Bilan",
 			"series_type": "review",
 			"notion": "cercle et radians",
@@ -257,6 +266,7 @@
 			]
 		},
 		{
+			"id": "5b1e054f-9d0c-41ad-8561-078363420a41",
 			"title": "1ère Spé · Cosinus et sinus d'un réel · Cours",
 			"series_type": "course",
 			"notion": "cosinus et sinus d'un réel",
@@ -298,6 +308,7 @@
 			]
 		},
 		{
+			"id": "7ee3575d-ef0a-414d-bb10-df6f3385ab93",
 			"title": "1ère Spé · Cosinus et sinus d'un réel · Applications",
 			"series_type": "applications",
 			"notion": "cosinus et sinus d'un réel",
@@ -327,6 +338,7 @@
 			]
 		},
 		{
+			"id": "2181632f-2f44-453e-af04-c8949d19d23c",
 			"title": "1ère Spé · Cosinus et sinus d'un réel · Démonstrations",
 			"series_type": "proofs",
 			"notion": "cosinus et sinus d'un réel",
@@ -350,6 +362,7 @@
 			]
 		},
 		{
+			"id": "05a2d33c-0df9-41b3-aa9b-51e4237dcbe3",
 			"title": "1ère Spé · Angles associés · Cours",
 			"series_type": "course",
 			"notion": "angles associés",
@@ -373,6 +386,7 @@
 			]
 		},
 		{
+			"id": "f9926ec7-3bca-4334-80be-e4a45547857f",
 			"title": "1ère Spé · Angles associés · Méthodes",
 			"series_type": "methods",
 			"notion": "angles associés",
@@ -396,6 +410,7 @@
 			]
 		},
 		{
+			"id": "f837c143-7b58-4be7-b270-0a1e383a7ca0",
 			"title": "1ère Spé · Angles associés · Applications",
 			"series_type": "applications",
 			"notion": "angles associés",
@@ -413,6 +428,7 @@
 			]
 		},
 		{
+			"id": "d9b73fd1-ddf2-453a-9321-bddbd5fbded5",
 			"title": "1ère Spé · Trigonométrie en situation · Problèmes",
 			"series_type": "problems",
 			"notion": "Fonctions trigonométriques",
@@ -448,6 +464,7 @@
 			]
 		},
 		{
+			"id": "f592a6b0-731e-4daf-ab19-a53967a94bb3",
 			"title": "1ère Spé · Cosinus et sinus · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions trigonométriques",
@@ -543,6 +560,7 @@
 			]
 		},
 		{
+			"id": "a8589a11-969e-4db3-b490-214a1f89f0e7",
 			"title": "1ère Spé · Préparation · Cosinus et sinus dans un triangle rectangle",
 			"section": "Préparation",
 			"items": [
@@ -573,6 +591,7 @@
 			]
 		},
 		{
+			"id": "466413f8-871c-44a4-b612-1095428881ee",
 			"title": "1ère Spé · Préparation · Périmètre du cercle et arcs",
 			"section": "Préparation",
 			"items": [

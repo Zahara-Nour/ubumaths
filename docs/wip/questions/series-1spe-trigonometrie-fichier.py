@@ -1,6 +1,6 @@
 """Fichier des 16 séries (+ 2 de Préparation) de « Prolonger la notion d'angle : la trigonométrie » (1re spé),
 d'après la composition validée et la phase 0 du lot des 21 modèles neufs (journal
-`docs/wip/series-1spe-trigonometrie-progress.md`).
+`docs/archive/wip/series-1spe-trigonometrie-progress.md`).
 
 Usage : python3 docs/wip/questions/series-1spe-trigonometrie-fichier.py <worktree>
   - composition : series-1spe-trigonometrie-composition.py (id courts, quantités, Préparation) ;
