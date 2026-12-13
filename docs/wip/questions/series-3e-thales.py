@@ -452,7 +452,7 @@ FIG_RIVIERE = figure(
     ['R1 = point(0.2, 3, visible=faux)', 'R2 = point(9.8, 3, visible=faux)',
      'R3 = point(0.2, 5.6, visible=faux)', 'R4 = point(9.8, 5.6, visible=faux)',
      'segment(R1, R2)', 'segment(R3, R4)',
-     'texte(6.2, 4.3, "rivière")',
+     'texte(1.2, 4.3, "rivière")',
      'O = point(4, 3, etiquette="bas-droite")',
      'B = point(4, 5.6, etiquette="haut")',
      'M = point(4, 1.2, etiquette="bas")',
