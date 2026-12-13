@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
 
@@ -32,6 +32,10 @@ const PHONE = { width: 390, height: 844 };
 const BOARD = { width: 1440, height: 900 };
 const SHOTS = resolve('.captures/verifs/czar');
 
+// Variables
+/** Contextes ouverts par le test en cours, fermés dans son `finally` (pages abonnées au temps réel) */
+const contexts: BrowserContext[] = [];
+
 test.describe.configure({ mode: 'serial' });
 test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale seulement');
 
@@ -56,6 +60,7 @@ async function removeFlagReports(): Promise<void> {
 }
 
 async function cleanDecor(): Promise<void> {
+	await Promise.all(contexts.splice(0).map((c) => c.close().catch(() => {})));
 	await removeFlagReports();
 	await sql('delete from czar_battles where class_id = $1', [CLASS_ID]).catch(() => {});
 }
@@ -109,6 +114,7 @@ async function prepareDecor(): Promise<{ studentIds: string[] }> {
 
 async function phone(browser: Browser, email: string): Promise<Page> {
 	const context = await browser.newContext({ viewport: PHONE, hasTouch: true });
+	contexts.push(context);
 	const page = await context.newPage();
 	await login(page, email, STUDENT_PASSWORD);
 	return page;
@@ -116,6 +122,7 @@ async function phone(browser: Browser, email: string): Promise<Page> {
 
 async function teacherBoard(browser: Browser): Promise<Page> {
 	const context = await browser.newContext({ viewport: BOARD });
+	contexts.push(context);
 	const page = await context.newPage();
 	await login(page, TEACHER.email, TEACHER.password);
 	return page;

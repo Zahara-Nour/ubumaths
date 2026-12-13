@@ -10,7 +10,7 @@
  *   - bataille JAMAIS FINIE (attente ou en cours) créée depuis plus de 4 h → effacée ;
  *   - toutes les autres → gardées ;
  *   - les traces des réponses (`skill_attempts` au lieu `czar`) restent ;
- *   - ni un élève ni un prof ne peut lancer l'effacement ;
+ *   - ni un élève, ni un prof, ni un visiteur (anon) ne peut lancer l'effacement ;
  *   - si l'effacement échoue, la tâche de nuit est notée « failed » (visible dans
  *     l'historique des tâches), et ses autres étapes s'exécutent quand même.
  *
@@ -243,10 +243,21 @@ describe('Bataille contre le Czar : effacement nocturne', { timeout: 180_000 }, 
 		await service.from('question_templates').delete().eq('id', FILL_ID);
 	});
 
-	it('ni un élève ni un prof ne peut lancer l’effacement', async () => {
+	it('ni un élève, ni un prof, ni un visiteur ne peut lancer l’effacement', async () => {
 		for (const who of [a, prof]) {
 			const { error } = await who.client.rpc('purge_czar_battles');
 			expect(error?.code, `${who.role} refusé`).toBe('42501');
+		}
+		// Ni un visiteur non connecté (rôle anon), essayé dans une transaction annulée
+		const pg = await getPostgresClient();
+		await pg.query('begin');
+		try {
+			await pg.query('set local role anon');
+			await expect(pg.query('select public.purge_czar_battles()')).rejects.toMatchObject({
+				code: '42501'
+			});
+		} finally {
+			await pg.query('rollback');
 		}
 		expect(await exists(playedBattle)).toBe(true);
 	});
@@ -310,7 +321,7 @@ describe('Bataille contre le Czar : effacement nocturne', { timeout: 180_000 }, 
 		expect(run?.status).toBe('success');
 		expect(run?.metadata).toMatchObject({ czar_success: true, grand_prix_success: true });
 		expect(
-			(run?.metadata as { czar_battles_deleted?: number }).czar_battles_deleted
+			(run?.metadata as { czar_battles_deleted?: number } | undefined)?.czar_battles_deleted
 		).toBeGreaterThanOrEqual(1);
 	});
 

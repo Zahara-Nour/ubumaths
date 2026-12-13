@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4012._
+_Mis à jour le 2026-12-13, PR 5 ouverte (avant merge)._
 
-- **État** : PR 1 (#3982), PR 2 (#3989, base, en prod), PR 3 (#4002, serveur) et PR 4 (#4012, écrans : carte « Bataille contre le Czar » dans « Lancer » et le panier, tableau `/dashboard/teacher/czar/[id]`, élève `/czar`, tuile au tableau de bord élève) mergées. Rien en prod côté code tant que `deploy:prod` n'est pas demandé.
-- **Prochaine action** : PR 5 (effacement nocturne des batailles, comme le Grand Prix ; spec `e2e/verifs/czar.spec.ts` pour la tâche de nuit, sur le modèle de `grand-prix.spec.ts`). Nouveau worktree `../ubumaths-wt-boss-nuit`, phase 0 en français validée par David avant le code.
-- **En attente de David** : rien.
-- **Pièges** : les composants ne lisent jamais `var(--cz-*)` (garde `block-css-vars`) : classes `.cz-ice`, `.cz-gold`, `.cz-ink`… de `czar.css` ; vérification locale faite par un script Playwright (prof + eleve04/eleve09, classe « 2DE 3 », série « Somme ou produit ? ») ; ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
-- **Worktree / branche** : aucun (celui de la PR 4 est retiré).
+- **État** : PR 1 à 4 mergées (#3982, #3989, #4002, #4012). PR 5 (effacement nocturne + spec de nuit `e2e/verifs/czar.spec.ts`) ouverte sur `feat/boss-nuit`, revues faites (aucun bloquant), migration `20261213172204` jouée en base LOCALE seulement.
+- **Prochaine action** : CI verte → **attendre le go de David pour merger** (migration qui efface chaque nuit : le `db push` de n'importe quelle session la jouerait), puis `db:migrate` (`migration list --linked` d'abord : `20261213113628_czar_base` doit déjà être en prod), puis versement de fin de chantier (journal → archive, `bataille-czar.md` fait foi).
+- **En attente de David** : go pour merger la PR 5 et jouer la migration en prod.
+- **Pièges** : les composants ne lisent jamais `var(--cz-*)` (garde `block-css-vars`) ; ne jamais montrer les traces `czar` comme un bilan de bataille par élève ; spec de nuit = classe « Czar verifs », eleve26/27, verrou `eleves-26-27`.
+- **Worktree / branche** : `../ubumaths-wt-boss-nuit`, `feat/boss-nuit`.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
@@ -206,3 +206,12 @@ Validée par David le 2026-12-13 (« tes recos ? » puis « oui »).
 - **Spec de nuit** `e2e/verifs/czar.spec.ts` (modèle `grand-prix.spec.ts`) : bataille entière (Mes séries, 2 élèves au téléphone, départ, erreur, signalement, victoire, questions difficiles, bilan), arrêt → « Le Czar a tenu bon », lancement depuis le panier. Décor : classe « Czar verifs », eleve26/eleve27, verrou `eleves-26-27`.
 - **Doc** : `docs/systeme/bataille-czar.md`, tâches de nuit (`base-de-donnees.md`, `rgpd.md`).
 - **Revue** : `code-reviewer` + `security-auditor` (Opus).
+
+## PR 5 — effacement nocturne, spec de nuit (2026-12-13)
+
+- Migration `20261213172204_czar_effacement_nocturne.sql` : `purge_czar_battles()` (service_role seul) ; étape 5 de `run_cleanup_all()` ; run « failed » si elle échoue (messages Grand Prix et Czar joints par « ; »). Rollback en commentaire.
+- `tests/integration/czar-effacement.test.ts` : rouge avant la migration (fonction absente), vert après ; refus élève, prof, anon ; seuils 2 h / 4 h ; cascade (combattants, questions, signalements) ; traces gardées ; échec visible. `grand-prix-effacement` et `rpc-lot2-maintenance-prof` toujours verts.
+- `e2e/verifs/czar.spec.ts` : victoire de bout en bout, arrêt par le prof, panier + abandon ; vert sur ordi-chrome, ordi-firefox, android. Captures vues (victoire au tableau, bilan élève).
+- `lib/server/czar/` ajouté à `ALLOWED_SERVICE_ROLE_PATHS` (avertissement de dev à chaque appel depuis la PR 3).
+- Doc : `bataille-czar.md` § Effacement nocturne, `base-de-donnees.md`, `grand-prix.md`, `serveur.md`, `auth.md`. `rgpd.md` ne cite pas le Grand Prix non plus : inchangé.
+- Revues (Opus) : sécurité — aucun bloquant (ajouté : refus anon testé) ; code — aucun bloquant (corrigé : contextes du navigateur fermés en fin de test).
