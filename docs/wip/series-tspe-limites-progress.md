@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit._
+_Mis à jour le 2026-12-13, brouillons en prod et migration de rangement commitée._
 
-- **État** : phase 0 validée ; 16 modèles écrits (`scripts/questions/tspe-series-limites/`), specs vertes, simulation
-  contre la prod : 16 à créer · **Prochaine action** : après la création des brouillons en prod par David,
-  `migration-rangement.ts` puis PR · **En attente de David** : `create-questions --publier` en prod (commande dans le
-  message) · **Pièges en cours** : D1 tagué TSPE-403 (TSPE-399 est sur le nœud « opérations ») ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-limites`, `data/series-tspe-limites`.
+- **État** : 16 brouillons créés en prod par David (ids dans les fichiers) ; migration
+  `20261213001713_questions_tspe_series_limites_rangement_tags.sql` générée, test d'intégration vert ; branche poussée,
+  **PR pas encore ouverte** · **Prochaine action** : `security-auditor` sur la migration (lancé avant le /clear : le
+  relancer si son verdict n'est pas noté ici), puis PR, CI, `pnpm pr:merger`, `db:migrate` par David, relecture dans
+  `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de David** : rien avant la PR · **Pièges en cours** : D1 tagué
+  TSPE-403 ; `chore(...)`, pas `data(...)`, en type de commit · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-limites`, `data/series-tspe-limites`.
 
 ---
 
@@ -161,3 +163,10 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
 - Pièges : message d'erreur prévu `$t=0$` réécrit `$t = 0$` (recopier la forme de `question:specs`) ; texte de
   correction d'un vrai/faux sans « Vrai. » / « Faux. » en tête (`{{solution:html}}` l'affiche déjà) ; ordre affiché de
   F3 `['3', '0', '1', '2']` (ranger-attendus.ts).
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a créé les 16 brouillons en prod (`create-questions --publier`) : 16 créés, 0 mis à jour.
+- `migration-rangement.ts` : 16 modèles « rangé », aucun refus →
+  `20261213001713_questions_tspe_series_limites_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts` vert.
+  Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
