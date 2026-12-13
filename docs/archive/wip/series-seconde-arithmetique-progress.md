@@ -2,15 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries écrit._
+_Mis à jour le 2026-12-13, après #3994. Chantier clos._
 
-- **État** : `scripts/series/chapitres/2-multiples-et-diviseurs.json` (21 séries : 20 du bloc + 1 de Préparation)
-  commité sur `feat/series-seconde-arithmetique` ; simulation prod : 21 prêtes, 0 refus ; essai local vu côté prof,
-  0 erreur · **Prochaine action** : écriture en prod par David (`!`, commande dans le journal), puis vérifier en prod,
-  commiter les ids, PR, merge · **En attente de David** : l'écriture en prod ; notion du bilan 1 (voir le journal) ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe (0 publication attendue) ; « simplification »
-  n'est pas sous « Arithmétique » · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
-  `feat/series-seconde-arithmetique`.
+- **État** : 21 séries écrites en prod et rattachées au modèle de chapitre (ids dans
+  `scripts/series/chapitres/2-multiples-et-diviseurs.json`) · **Prochaine action** : aucune (chapitre suivant :
+  journal `seconde-progress.md`) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe ; bilan 1 sous « Arithmétique » sans nœud commun réel · **Worktree / branche** : aucun.
 
 ---
 
@@ -214,3 +211,6 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   deux parties, groupes, bilans en fin de partie, 0 erreur de console. **Écart** : « simplification » est sous
   « Nombres et calculs › Fractions : sens et écritures », pas sous « Arithmétique » : le bilan 1 n'a pas de nœud
   commun ; gardé sous « Arithmétique » (validé, 13 questions sur 19 y sont) en attendant l'avis de David.
+- 2026-12-13 : 21 séries écrites en prod par David (21 enregistrées, 21 rattachées, 0 publication) ; vérifié en prod
+  (21 rattachements, seule la Préparation sans notion ni partie, 1 en section) ; bilan 1 laissé sous « Arithmétique »
+  (pas d'autre choix de David) ; ids commités, #3994 mergée. Chantier clos, journal archivé.

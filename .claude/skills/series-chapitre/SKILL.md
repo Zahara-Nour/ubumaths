@@ -50,6 +50,8 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   Depuis l'Exponentielle (David, 2026-12-12) : la notion d'une série = **le rangement de son groupe** dans le
   découpage validé (bilan : le nœud commun aux groupes de sa partie), même si un modèle emprunté est rangé
   ailleurs ; plus de série sans notion.
+  Le nœud commun d'un bilan se **lit en base** (ancêtres de chaque nœud), jamais d'après les noms : « simplification »
+  n'est pas sous « Arithmétique » mais sous « Nombres et calculs › Fractions » (2de, 2026-12-13).
 - **Titre** : `<nom court du niveau> · <groupe> · <type>` ; bilan : `<nom court> · <partie> · Bilan`. Le nom
   court vient de `shortName` dans `src/lib/types/grades.ts` (« 1ère Spé », pas « 1re spé »).
   Un même groupe dans deux parties (« Terme général » des arithmétiques et des géométriques) donnerait deux
