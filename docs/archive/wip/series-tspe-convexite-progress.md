@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après l'écriture des séries en prod._
+_Mis à jour le 2026-12-13, après #4020 — chantier clos._
 
-- **État** : 21 séries écrites en prod par David (21 rattachées au modèle `05e90f1f`, 0 publication : aucun chapitre
-  lié), ids commités · **Prochaine action** : merger la PR du fichier, puis finir (journal d'année, Préparations des
-  autres années, versement) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, 0
-  chapitre lié : les séries n'arriveront dans les classes qu'au lien · **Worktree / branche** :
-  `ubumaths-wt-series-tspe-convexite`, `feat/series-tspe-convexite-series`.
+- **État** : **clos**. 16 modèles neufs publiés, erreurs prévues de 18 publiés, 21 séries écrites en prod et rattachées
+  au modèle `05e90f1f` (#3999, #4020) · **Prochaine action** : aucune ; chapitre suivant de Tle spé : `/series-chapitre
+T_SPE` (Logarithme) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre
+  lié : les séries n'arriveront dans les classes qu'au lien · **Worktree / branche** : aucun (retirés).
 
 ---
 
