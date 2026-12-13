@@ -1,0 +1,180 @@
+{
+	"id": "72ae4d67-16b7-4e43-8555-55f299307ac8",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-329"
+	},
+	"title": "Cours : lire le centre et le rayon d'un cercle",
+	"description": "Choix : (x + 2)² + (y − 5)² = 9 → centre (−2 ; 5), rayon 3 ; second membre 7 → rayon √7 ; second membre négatif → aucun point.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, l'ensemble des points $M(x\\,;y)$ tels que $(x+2)^2+(y-5)^2=9$ est :\n\n```choix\n- le cercle de centre $(-2\\,;5)$ et de rayon $3$\n- le cercle de centre $(2\\,;-5)$ et de rayon $3$\n- le cercle de centre $(-2\\,;5)$ et de rayon $9$\n- le cercle de centre $(2\\,;5)$ et de rayon $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+2)^2=\\left(x-(-2)\\right)^2$ : l'abscisse du centre est $-2$ ; l'ordonnée est $5$.",
+					"$9=3^2$ : le rayon est $3$, pas $9$."
+				]
+			},
+			"hint": "Écris $(x+2)^2$ sous la forme $(x-a)^2$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, l'ensemble des points $M(x\\,;y)$ tels que $(x-1)^2+y^2=7$ est :\n\n```choix\n- le cercle de centre $(1\\,;0)$ et de rayon $\\sqrt{7}$\n- le cercle de centre $(1\\,;0)$ et de rayon $7$\n- le cercle de centre $(1\\,;0)$ et de rayon $\\dfrac{7}{2}$\n- le cercle de centre $(-1\\,;0)$ et de rayon $\\sqrt{7}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y^2=(y-0)^2$ : le centre est $(1\\,;0)$.",
+					"Le second membre est le carré du rayon : $r^2=7$, donc $r=\\sqrt{7}$."
+				]
+			},
+			"hint": "Le second membre est-il le rayon, ou son carré ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, l'ensemble des points $M(x\\,;y)$ tels que $(x-3)^2+(y+1)^2=-4$ est :\n\n```choix\n- l'ensemble vide\n- le cercle de centre $(3\\,;-1)$ et de rayon $2$\n- le cercle de centre $(3\\,;-1)$ et de rayon $4$\n- le point $(3\\,;-1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une somme de deux carrés est toujours positive ou nulle.",
+					"Elle ne peut pas valoir $-4$ : aucun point ne vérifie l'équation."
+				]
+			},
+			"hint": "Quel est le signe d'une somme de carrés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
