@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3997, #3998 et `db:migrate`._
+_Mis à jour le 2026-12-13, erreurs prévues écrites en prod._
 
-- **État** : 14 brouillons en prod, rangés et tagués (vérifié) ; erreurs prévues des 35 repris mergées (#3997), pas
-  encore écrites en prod · **Prochaine action** : vérifier en prod l'écriture des erreurs prévues ; relecture des
-  brouillons (`/dev/modeles?noeud=6&statut=draft`), `publier-lot` (simulation puis David), fichier des séries
+- **État** : 14 brouillons en prod, rangés et tagués ; erreurs prévues des 35 repris écrites en prod (vérifié) ·
+  **Prochaine action** : après la relecture, `publier-lot` (simulation, puis David), fichier des séries
   `scripts/series/chapitres/6-operations-sur-les-decimaux.json` (§ 5 du skill) · **En attente de David** :
-  `pnpm tsx scripts/update-published-questions.ts --lot operations-erreurs-6 --publier` (depuis le dépôt principal),
-  relecture des 14 brouillons · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
+  relecture des 14 brouillons (`/dev/modeles?noeud=6&statut=draft`) · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
   qu'une classe n'est pas liée) · **Worktree / branche** : aucun (les deux retirés par `pr:merger`) ; journal sur `main`.
 
 ---
@@ -251,6 +249,12 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - CI de #3997 : 5 tests d'outillage hors sujet (pr-merger, bilan-machine, series-chapitre) en dépassement de délai,
   job relancé, vert au second passage ; #3997 mergée. Simulation depuis `main` : 35 cibles, specs neuves rouges sur la prod.
 
+## Erreurs prévues en prod (2026-12-13)
+
+- David a lancé `update-published-questions.ts --lot operations-erreurs-6 --publier` : 35 modifiés, relus conformes.
+- Vérifié en prod : 35 modèles toujours publiés, 93 cases, **222** erreurs prévues (195 ajoutées + 27 d'avant) ;
+  3 cases sans erreur, les 3 cases à choix (e3d87166 v1, 4aa51892 v1 et v3).
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 48 modèles exportés et lus ; composition et page publiées.
@@ -258,3 +262,4 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - 2026-12-13 : phases 0 validées ; lot écrit (14 modèles), specs vertes, essayé en base locale ; branche poussée.
 - 2026-12-13 : brouillons créés en prod par David ; migration de rangement, test rouge/vert, audit sans bloquant ; #3998 mergée.
 - 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997 mergée ; `db:migrate` passé, rangement vérifié en prod.
+- 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (35 modèles, 222 erreurs).
