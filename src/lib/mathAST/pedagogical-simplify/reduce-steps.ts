@@ -467,17 +467,22 @@ function expandWhole(start: MathNode, develop: (node: MathNode) => MathNode): Ex
 	} catch {
 		return null;
 	}
-	const ordered = positiveFirst(orderExpanded(developed));
 	const decimal = hasDecimalLiteral(start);
 	const format = (image: MathNode) => (decimal ? mapNode(image, decimalFraction) : image);
-	const answer = format(ordered);
-	if (nodesEqual(answer, start) || hasUnfinishedArithmetic(answer)) return null;
-
-	const answerCost = computeCost(answer);
+	// « Plus court » se décide sur l'ordre du manuel : le terme positif mis en
+	// tête ne fait qu'afficher, sans quoi le − de tête perdu ferait retenir un
+	// développement plus long (`−2(x + 1) + √x` reste, revue fusion-moteurs)
+	const measured = format(orderExpanded(developed));
+	if (nodesEqual(measured, start) || hasUnfinishedArithmetic(measured)) return null;
+	const answerCost = computeCost(measured);
 	const startCost = computeCost(start);
 	const shorter =
-		answerCost < startCost || (answerCost === startCost && termCount(answer) <= termCount(start));
+		answerCost < startCost || (answerCost === startCost && termCount(measured) <= termCount(start));
 	if (!shorter) return null;
+
+	const ordered = positiveFirst(orderExpanded(developed));
+	const answer = format(ordered);
+	if (nodesEqual(answer, start)) return null;
 
 	const raw = writeExpandSteps(start, ordered, { format });
 	if (raw === null) return null;

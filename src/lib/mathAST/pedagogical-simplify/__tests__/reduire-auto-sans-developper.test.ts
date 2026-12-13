@@ -100,6 +100,14 @@ describe('auto : développer seulement si c’est plus court', () => {
 		}
 	);
 
+	// Le terme positif mis en tête ne compte pas dans la longueur (revue
+	// fusion-moteurs) : `√x − 2x − 2` est plus long que l'entrée
+	it.each([['-2(x+1)+sqrt(x)'], ['-2(x+1)+1/x']])('%s ne se développe pas', (input) => {
+		const { text, steps } = run(input, 'auto');
+		expect(text).toBe(toCustom(parseCustom(input)));
+		expect(steps.filter((s) => s.rule.startsWith('expand'))).toEqual([]);
+	});
+
 	it.each([
 		['(x+1)^2-x^2', '2x+1'],
 		['x(x+1)', 'x^2+x'],

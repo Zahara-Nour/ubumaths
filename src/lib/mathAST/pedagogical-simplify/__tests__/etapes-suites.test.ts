@@ -93,10 +93,9 @@ describe('2 — u_{n+1} − u_n d’une suite en 1/n', () => {
 		expect(result?.images[1]).toBe('\\dfrac{1}{n} - \\dfrac{1}{n + 1}');
 	});
 
-	it('une fraction à dénominateur somme reste un terme : 1/(n+1) − (1 − 1/n)', () => {
-		expect(kept('\\frac{1}{n+1}-\\left(1-\\frac{1}{n}\\right)')?.rules[0]).toBe(
-			'expand-remove-parentheses'
-		);
+	it('sans 1 qui s’annule, développer allonge : 1/(n+1) − (1 − 1/n) reste', () => {
+		// Développé, `1/(n+1) − 1 + 1/n` a un terme de plus (revue fusion-moteurs)
+		expect(kept('\\frac{1}{n+1}-\\left(1-\\frac{1}{n}\\right)')).toBeNull();
 	});
 
 	it('une racine d’une somme à développer ne se rédige toujours pas', () => {
