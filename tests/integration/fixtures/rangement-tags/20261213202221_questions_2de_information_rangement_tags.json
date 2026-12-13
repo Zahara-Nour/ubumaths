@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261213202221_questions_2de_information_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "45a3c8bd-f01b-407b-974f-b9fd1cd89313",
+			"title": "Cours : proportion d'une partie dans un tout",
+			"fichier": "C1-cours-carte-proportion.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "8f3f3640-e068-4737-9b7a-395b9c8f05c4",
+			"title": "Cours : évolutions successives, vrai ou faux",
+			"fichier": "C10-cours-vrai-faux-evolutions-successives.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "5e708250-2148-4649-9368-5197deaffd7b",
+			"title": "Cours : proportions, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-proportions.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "f64fb7e8-7f2c-4a7c-818c-682828b50d50",
+			"title": "Cours : pourcentage de pourcentage, vrai ou faux",
+			"fichier": "C3-cours-vrai-faux-pourcentage-de-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-364"]
+		},
+		{
+			"id": "1c2ae50a-1e10-4003-a355-7c37a8d2e801",
+			"title": "Cours : comparer deux nombres par une différence ou un rapport",
+			"fichier": "C4-cours-carte-comparer-deux-nombres.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-425"]
+		},
+		{
+			"id": "0e065a78-f5ef-4672-b081-268d88478274",
+			"title": "Cours : comparer par une différence ou un rapport, vrai ou faux",
+			"fichier": "C5-cours-vrai-faux-comparer.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-428"]
+		},
+		{
+			"id": "c42c5055-0ad4-476a-96e2-ed284f15bbf4",
+			"title": "Cours : évolution d'une grandeur, variation absolue, coefficient, taux",
+			"fichier": "C6-cours-carte-evolution-d-une-grandeur.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-366"]
+		},
+		{
+			"id": "ab45b11e-3deb-4369-b0d8-4041887a9602",
+			"title": "Cours : coefficient multiplicateur et taux, vrai ou faux",
+			"fichier": "C7-cours-vrai-faux-coefficient-et-taux.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-366"]
+		},
+		{
+			"id": "698b2684-e67d-46f7-8b26-b54ed260e13b",
+			"title": "Cours : un pourcentage, proportion ou évolution",
+			"fichier": "C8-cours-proportion-ou-evolution.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		},
+		{
+			"id": "f0255de7-080f-42d8-9eea-d75cdc61f991",
+			"title": "Cours : évolutions successives et évolution réciproque",
+			"fichier": "C9-cours-carte-evolutions-successives.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-368"]
+		},
+		{
+			"id": "526af634-88af-4625-a915-2756dbf8e1d4",
+			"title": "Méthode : proportion, partie ou tout, quel calcul",
+			"fichier": "M1-methode-proportion-que-calcule-t-on.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-490"]
+		},
+		{
+			"id": "b752e9ac-634a-45f8-84b5-e8a51f4edd24",
+			"title": "Méthode : comparer par une différence ou par un rapport",
+			"fichier": "M2-methode-difference-ou-rapport.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-427"]
+		},
+		{
+			"id": "2132870c-a228-455f-9eb3-931d84a05865",
+			"title": "Méthode : évolution en pourcentage, quel calcul",
+			"fichier": "M3-methode-evolution-quel-calcul.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-377"]
+		},
+		{
+			"id": "1e239899-0188-41f4-8957-4252f452b2d3",
+			"title": "Méthode : évolutions successives et réciproque, quelle démarche",
+			"fichier": "M4-methode-evolutions-successives.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-379"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
