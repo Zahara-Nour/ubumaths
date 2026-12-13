@@ -1,0 +1,142 @@
+{
+	"migration": "supabase/migrations/20261213113114_questions_1spe_series_geometrie_reperee_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "53fbdece-5b28-419f-99d8-40d2765b42e0",
+			"title": "Carte : vecteur normal à une droite",
+			"fichier": "A1-carte-vecteur-normal.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-327"]
+		},
+		{
+			"id": "ecb6c280-00f6-4425-a154-f43552a22a36",
+			"title": "Cours : vecteur normal ou vecteur directeur ?",
+			"fichier": "A2-cours-vecteur-normal-ou-directeur.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-417"]
+		},
+		{
+			"id": "9901905a-a479-4dfd-bc15-6ed869ec7f2c",
+			"title": "Méthode : quel vecteur normal prendre ?",
+			"fichier": "A3-methode-quel-vecteur-normal.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "03e2dd42-2f30-4a4e-aab3-5b643b19c42e",
+			"title": "Méthode : équation par un point et un vecteur normal",
+			"fichier": "A4-methode-equation-point-et-vecteur-normal.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "ccdf8afe-9c78-4fb0-a2c4-03d63488093f",
+			"title": "Carte : projeté orthogonal d'un point sur une droite",
+			"fichier": "B1-carte-projete-orthogonal.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-328"]
+		},
+		{
+			"id": "e0f35980-6694-43c3-94d5-b467ab3975d8",
+			"title": "Cours : caractériser le projeté orthogonal",
+			"fichier": "B2-cours-caracteriser-le-projete.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-328"]
+		},
+		{
+			"id": "bd4bf029-d6c6-4652-853c-f299a9b3a9cd",
+			"title": "Méthode : coordonnées du projeté orthogonal",
+			"fichier": "B3-methode-coordonnees-du-projete.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "4cb98be9-77b1-46fd-aae5-946c9eb1cd71",
+			"title": "Méthode : distance d'un point à une droite",
+			"fichier": "B4-methode-distance-point-droite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "8162b904-7118-40e9-b540-4bbc00a21349",
+			"title": "Carte : équation d'un cercle",
+			"fichier": "C1-carte-equation-de-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-329"]
+		},
+		{
+			"id": "72ae4d67-16b7-4e43-8555-55f299307ac8",
+			"title": "Cours : lire le centre et le rayon d'un cercle",
+			"fichier": "C2-cours-lire-centre-et-rayon.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-329"]
+		},
+		{
+			"id": "fbdb68f9-49a2-44e3-9f34-bde029f16ec8",
+			"title": "Méthode : centre et rayon d'une équation développée",
+			"fichier": "C3-methode-centre-et-rayon.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-419"]
+		},
+		{
+			"id": "9982b4f8-bfac-44a1-b770-c1f8204594d5",
+			"title": "Méthode : équation d'un cercle, que calculer ?",
+			"fichier": "C4-methode-equation-du-cercle-que-calculer.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-332"]
+		},
+		{
+			"id": "75d7d754-e136-47d8-b547-3cd8f13ea2e4",
+			"title": "Méthode : choisir un repère pour étudier une figure",
+			"fichier": "D1-methode-choisir-un-repere.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "376b97ef-3d6e-4c57-824c-c8357f7a6b2f",
+			"title": "Problème : le phare et le bateau",
+			"fichier": "D2-probleme-phare-et-bateau.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "c244ebc1-9f8a-41f6-b25c-7b8dc1d99996",
+			"title": "Problème : la route tangente au rond-point",
+			"fichier": "D3-probleme-route-tangente-au-rond-point.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

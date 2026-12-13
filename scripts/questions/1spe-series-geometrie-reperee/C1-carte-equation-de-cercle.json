@@ -1,0 +1,33 @@
+{
+	"id": "8162b904-7118-40e9-b540-4bbc00a21349",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-329"
+	},
+	"title": "Carte : équation d'un cercle",
+	"description": "Carte : (x − a)² + (y − b)² = r² ; forme développée ; complétée, (x − a)² + (y − b)² = k : cercle, point ou vide.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Équation du cercle de centre $\\Omega(a\\,;b)$ et de rayon $r$, dans un repère orthonormé ? Une équation $x^2+y^2+\\alpha x+\\beta y+\\gamma=0$ est-elle toujours celle d'un cercle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$M(x\\,;y)$ est sur le cercle si et seulement si $\\Omega M^2=r^2$, c'est-à-dire $(x-a)^2+(y-b)^2=r^2$.",
+					"En développant, on obtient une équation de la forme $x^2+y^2+\\alpha x+\\beta y+\\gamma=0$.",
+					"Réciproquement, en complétant les carrés on écrit $(x-a)^2+(y-b)^2=k$ : si $k>0$, c'est le cercle de centre $(a\\,;b)$ et de rayon $\\sqrt{k}$ ; si $k=0$, un point ; si $k<0$, aucun point."
+				]
+			},
+			"hint": "Un point du cercle est à la distance $r$ du centre."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

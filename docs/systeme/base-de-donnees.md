@@ -1180,6 +1180,14 @@ question qui revient au tour suivant, et l'auteur relit ses rapports. Aucun él�
 et `session_context.flagCount` disent combien l'ont signalée. Le rapport survit à l'effacement de
 la course (aucune clé vers elle). Question d'accès tranchée par David le 2026-12-12.
 
+Réponse en deux appels (chantier `grand-prix-requetes`, migration `20261213113034`, test
+`tests/integration/grand-prix-reponse-deux-appels.test.ts`) : `grand_prix_answer_context`
+(lecture seule, `security invoker`, **service_role seul**) rend le rang du cavalier, la course et
+la question à corriger (course partie et rang du cavalier seulement ; pas cavalier → `not_found`,
+rien de la course) ; `grand_prix_answer` rend en plus la question suivante, et à l'arrivée le
+classement des écuries et les compteurs du cavalier. Personne ne lit rien de plus : le serveur
+lisait déjà ces lignes une à une (accès tranché par David le 2026-12-13).
+
 **Bataille contre le Czar** (ADR 0056 ; chantier `boss`, migration `20261213113628`, tests
 `tests/integration/czar-base.test.ts` et `czar-serveur.test.ts`) : `czar_battles` (bataille lancée
 par le prof pour une classe, code de 4 signes unique parmi les batailles non finies, PV et fin du

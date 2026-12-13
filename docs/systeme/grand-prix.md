@@ -75,6 +75,14 @@ formes de série ; aucune séance `test_sessions` (réservées aux évaluations 
 de la PR 2 accepté par David le 2026-12-10). Ni gidouille ni XP. Chaque réponse compte aussi dans
 la réussite de sa question (`grand_prix_questions.correct_count` / `wrong_count`, sans nom).
 
+**Une réponse = deux appels à la base** autour de la correction, qui reste faite par le serveur
+(ADR 0052 ; chantier `grand-prix-requetes`, migration `20261213113034`, test
+`tests/integration/grand-prix-reponse-deux-appels.test.ts`). `grand_prix_answer_context` lit le
+rang du cavalier, la course, et la question à corriger (seulement si la course est partie et que
+c'est bien son rang ; pas cavalier → rien). `grand_prix_answer` enregistre le verdict et rend la
+suite : la question suivante, ou à l'arrivée le classement et les compteurs du cavalier (bilan et
+annonce de fin sans relecture). Les deux sont réservées à `service_role`.
+
 **Signaler une question** (chantier `grand-prix`, PR B, phase 0 validée par David le 2026-12-11,
 accès le 2026-12-12) : le navigateur n'envoie que le rang ; le serveur compose le rapport
 (`src/lib/server/grand-prix/flag-report.ts` : modèle et lien de son éditeur, graine de la ligne
