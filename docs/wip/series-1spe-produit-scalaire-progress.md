@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-13, découpage et composition validés._
 
-- **État** : découpage et composition validés (« je valide ») · **Prochaine action** : phase 0 du lot (18 modèles, A
-  à J) à faire valider · **En attente de David** : rien · **Pièges en cours** : titre de Préparation distinct de
+- **État** : découpage et composition validés (« je valide ») · **Prochaine action** : écrire le lot (générateur, specs,
+  base locale) une fois la phase 0 validée · **En attente de David** : la phase 0 du lot (18 modèles, A à J) · **Pièges en cours** : titre de Préparation distinct de
   celui de la trigonométrie (déjà en prod) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -103,3 +103,84 @@ inverses), Al-Kashi · Applications (angle, longueur, vecteurs, aire). Écarté 
 trois parties (Q1), « Choisir la méthode de calcul » en groupe à part (Q2), J1 et J2 (Q3), les médianes en « Pour
 aller plus loin », notion Produit scalaire (Q4), deux séries de Préparation, `niveauxPreparation: ["2", "3", "4"]`
 (Q5). Elles sont reposées avec la phase 0.
+
+## Lot des modèles : phase 0 (validation 3)
+
+**18 modèles neufs**, en brouillon, `grades: ['1_SPE']`, un point de 1re spé par modèle, rangés sous le nœud de leur
+point (migration de rangement). Marqueur « question de cours » sur les Cours et les Méthodes ; **7 cartes**
+(`courseCard`, modèles à part, jamais en bilan). Chaque variation a un coup de pouce ; chaque case d'écriture
+mathématique, ses erreurs prévues. Méthodes : choix simple ou étapes à ranger, jamais de calcul. Angles en degrés
+(comme les modèles publiés du chapitre), valeurs exactes des angles remarquables. Pas de variable `e`. Question
+d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Projection et cosinus · Cours** (2)
+
+1. Carte : produit scalaire par la projection orthogonale (H projeté de C sur (AB) : AB⃗·AC⃗ = AB × AH si AH⃗ et AB⃗
+   sont de même sens, −AB × AH sinon) et par le cosinus (u⃗·v⃗ = ‖u⃗‖ × ‖v⃗‖ × cos(u⃗, v⃗)) — 1SPE-310
+2. Signe du produit scalaire : angle (u⃗, v⃗) aigu → positif, obtus → négatif, droit → nul ; lu sur la position du
+   projeté H (du côté de B, du côté opposé, en A) — choix, 3 var. — 1SPE-412
+
+**B. Coordonnées en base orthonormée · Cours** (1)
+
+1. Carte : en base orthonormée, u⃗·v⃗ = xx' + yy', ‖u⃗‖ = √(x² + y²), x = u⃗·i⃗ et y = u⃗·j⃗ — 1SPE-313
+
+**C. Bilinéarité et symétrie · Cours** (2)
+
+1. Règles de calcul : (k u⃗)·v⃗ = k (u⃗·v⃗) ; u⃗·(v⃗ + w⃗) = u⃗·v⃗ + u⃗·w⃗ ; u⃗·u⃗ = ‖u⃗‖² ; pièges : (u⃗ + v⃗)·w⃗ vu comme
+   un produit, (k u⃗)·(k v⃗) = k (u⃗·v⃗), u⃗·u⃗ = 2‖u⃗‖ — choix, 3 var. — 1SPE-312
+2. Carte : symétrie, bilinéarité, carré scalaire — 1SPE-413
+
+**D. Orthogonalité · Cours et Méthodes** (3)
+
+1. Carte : u⃗ ⊥ v⃗ ⇔ u⃗·v⃗ = 0 ; en base orthonormée, xx' + yy' = 0 ; le vecteur nul est orthogonal à tout vecteur ;
+   (AB) ⊥ (CD) ⇔ AB⃗·CD⃗ = 0 — 1SPE-311
+2. Méthode : pour démontrer que (AB) ⊥ (CD), que ABC est rectangle en A, ou que les diagonales d'un quadrilatère
+   sont perpendiculaires : quel calcul ? (un produit scalaire nul ; pièges : déterminant nul, qui dit la
+   colinéarité ; longueurs égales ; coefficients directeurs égaux) — choix simple, 3 var. — 1SPE-318
+3. Méthode : démontrer que ABC est rectangle en A à partir des coordonnées de A, B, C : étapes à ranger
+   (coordonnées de AB⃗ et AC⃗ ; AB⃗·AC⃗ = xx' + yy' ; le résultat est 0 ; donc AB⃗ ⊥ AC⃗ et ABC est rectangle en A) —
+   1SPE-318
+
+**E. Carré scalaire et normes · Cours** (2)
+
+1. Produit scalaire à partir des normes : u⃗·v⃗ = ½(‖u⃗ + v⃗‖² − ‖u⃗‖² − ‖v⃗‖²) ; u⃗·v⃗ = ½(‖u⃗‖² + ‖v⃗‖² − ‖u⃗ − v⃗‖²) ;
+   dans un triangle, AB⃗·AC⃗ = ½(AB² + AC² − BC²) ; pièges : signe, oubli du ½ — choix, 3 var. — 1SPE-416
+2. Carte : ‖u⃗ + v⃗‖² = ‖u⃗‖² + 2 u⃗·v⃗ + ‖v⃗‖², ‖u⃗ − v⃗‖² = ‖u⃗‖² − 2 u⃗·v⃗ + ‖v⃗‖², produit scalaire à partir des
+   normes — 1SPE-315
+
+**F. Choisir la méthode de calcul · Méthodes** (1)
+
+1. On connaît … : quelle expression du produit scalaire utiliser ? (figure avec le pied d'une hauteur →
+   projection ; coordonnées → xx' + yy' ; deux longueurs et l'angle → cosinus ; les trois côtés du triangle →
+   normes) — choix simple, 4 var. — 1SPE-321
+
+**G. Al-Kashi et calcul d'angles · Cours et Méthodes** (3)
+
+1. Carte : formule d'Al-Kashi BC² = AB² + AC² − 2 AB × AC × cos BAC (Pythagore quand l'angle est droit) ;
+   cos(u⃗, v⃗) = u⃗·v⃗ / (‖u⃗‖ × ‖v⃗‖) — 1SPE-316
+2. Méthode : dans un triangle, on connaît … : que peut-on calculer, et avec quoi ? (deux côtés et l'angle compris →
+   le troisième côté par Al-Kashi ; les trois côtés → un angle par Al-Kashi ; les coordonnées des sommets → un angle
+   par le produit scalaire et le cosinus) ; pièges : Pythagore hors triangle rectangle, trigonométrie du triangle
+   rectangle — choix simple, 3 var. — 1SPE-319
+3. Méthode : mesurer l'angle BAC à partir des coordonnées de A, B, C : étapes à ranger (AB⃗·AC⃗ par les coordonnées ;
+   AB et AC ; cos BAC = AB⃗·AC⃗ / (AB × AC) ; la calculatrice donne l'angle) — 1SPE-319
+
+**H. Lieux de points · Cours** (2)
+
+1. Avec I milieu de [AB] : MA⃗·MB⃗ = MI² − IA² ; MA⃗·MB⃗ = 0 ⇔ M est sur le cercle de diamètre [AB] ; pièges : MI² +
+   IA², cercle de centre A, cercle de rayon AB — choix, 3 var. — 1SPE-317
+2. Carte : transformation de MA⃗·MB⃗ par le milieu I, cercle de diamètre [AB] — 1SPE-317
+
+**J. Problèmes géométriques · Problèmes** (2, Saisie, en contexte)
+
+1. Travail d'une force : un chariot tiré par une corde, force F (en N) faisant un angle θ remarquable avec le
+   déplacement AB (en m) : W = F × AB × cos θ en valeur exacte (J) ; une variation avec force et déplacement en
+   coordonnées — case, 3 var. — 1SPE-436
+2. Charpente : un toit dont la coupe est un triangle de côtés donnés (pans de longueurs a et b, largeur c), angle
+   au faîtage par Al-Kashi, arrondi au degré — case, 2 var. — 1SPE-436
+
+### Questions (validation 3)
+
+Q1 à Q5 de la composition, sans réponse séparée, ont pris le choix listé (la recommandation) : à me dire si l'un
+d'eux ne te va pas (trois parties ; groupe « Choisir la méthode » ; J1 et J2 ; médianes en « Pour aller plus
+loin » ; Préparation de 2de, 3e, 4e).
