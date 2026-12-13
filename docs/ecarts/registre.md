@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V283 · L191 · M80 · C68 · D53 · T44 · E106
+Derniers numéros : V283 · L191 · M80 · C68 · D53 · T45 · E106
 
 ## Écarts
 
@@ -632,3 +632,4 @@ Derniers numéros : V283 · L191 · M80 · C68 · D53 · T44 · E106
 - T43 · RGPD · messagerie · get_flagged_messages_for_teacher (onglet « Messages marqués ») rend au prof les messages marqués automatiquement d'une conversation à deux entre élèves (texte, nom de l'auteur, nom de la conversation), sans signalement d'un élève. Décision du 2026-11-25 ; la règle de T41 (2026-12-13) dit « par un signalement seulement ». Question à David : un marquage automatique vaut-il un signalement ? Relevé par security-auditor, PR #3987, 2026-12-13 · preuve : à la main · à faire
 - V283 · bug visible · messagerie · ChatMessageList.svelte (canDeleteMessage) montre « Supprimer » au prof sur tout message, celui de l'admin ou un message sans auteur compris ; la route DELETE /api/moderation/messages/[id] refuse (403) : l'interface promet un geste refusé. Le rôle de l'auteur n'arrive pas jusqu'au composant. Relevé par code-reviewer, PR #3987, 2026-12-13 · preuve : à la main · à faire
 - T44 · RGPD · comptes · Export RGPD (src/routes/api/account/export/+server.ts) : les messages du chat envoyés par l'élève sont lus avec son client, sous la RLS ; ceux d'une conversation qu'il a quittée en sont absents, l'export de ses données est incomplet. Relevé par security-auditor, PR #3987, 2026-12-13 · preuve : à la main · à faire
+- T45 · RGPD · questions · un élève connecté lit les liens modèle ↔ point des modèles en brouillon : la policy question_template_points_read_authenticated est using (true) pour authenticated (anon, lui, ne lit que les modèles publiés) ; il voit qu'un brouillon existe et à quels points il se rattache, jamais son contenu. Toutes les migrations de rangement de modèles ont cet effet. Correctif possible : aligner sur anon (modèle publié) ou is_teacher_or_admin() ; c'est un accès retiré, question d'accès en miroir à poser (security-auditor de #3986, 2026-12-13) · preuve : à la main · à faire

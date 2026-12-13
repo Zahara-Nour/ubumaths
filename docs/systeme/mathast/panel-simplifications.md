@@ -159,8 +159,14 @@ changent le domaine passent au bouton « Simplifier pour … ». La réponse de 
 `simplifyWithCondition` (`under-condition.ts`), qui y ajoute la simplification SOUS CONDITION que
 `avec` / `dans` permettent ; `.développer` s'en sert pour dire « On peut simplifier davantage pour x ≠ … » quand `tidy` seul n'y arrive pas, V152, 2026-12-07 ; le même fichier porte `erasedRestriction`, la restriction
 que `.dériver` dit avec sa réponse, `1/x, pour x > 0`) : le domaine gardé, pas
-la colonne `simplify` ni `auto` telles quelles. Sans étape du moteur pédagogique, l'expression
-reste écrite, sauf un calcul de nombres (`10!/6!` → `5040`, `arctan(1)` → `π/4`, `1/(√2−1)` → `1 + √2` ;
+la colonne `simplify` ni `auto` telles quelles. Quatre familles de calculs de nombres ont leurs
+étapes dans `auto`, avant `tidy` (`number-calculation.ts`, outil 122, 2026-12-13) : quotient de
+complexes par le conjugué (`(3+i)/(2−i)` → `1 + i`), racine chassée d'un dénominateur a ± b par la
+quantité conjuguée (`1/(√2−1)` → `1 + √2`, `2/(√3+1)` → `√3 − 1`), valeurs remarquables d'arcsin,
+arccos, arctan (`arctan(1)` → `π/4`), factorielles et binomiaux (`10!/6!` → `5040`) ; chaque
+famille finit sur la réponse de `simplify` ou s'abstient (`20!`, `1/∛2`, `arctan(2)` restent ;
+`arcsin(2)` et `(1,5)!` aussi, avec une note de l'Atelier qui dit pourquoi). Sans étape du moteur
+pédagogique, l'expression reste écrite, sauf un calcul de nombres (`binom(2, 5)` → `0` ;
 `1 − 1/e` et `0,5π` restent) : la
 colonne `simplify` n'est plus montrée en repli (`without-steps.ts`, chantier fusion-moteurs,
 2026-12-13, ADR 0007) ; un calcul interne la demande (`withoutSteps: 'computed'`). Le calcul du bouton est fini sous condition

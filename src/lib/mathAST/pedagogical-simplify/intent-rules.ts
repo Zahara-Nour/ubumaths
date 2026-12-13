@@ -394,6 +394,14 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['same-denominator', 'fractions'],
 	['same-denominator-merge', 'fractions'],
 	['same-denominator-numerator', 'combinaison-termes-semblables'],
+	// `auto` : calcul de nombres (outil 122, `number-calculation.ts`)
+	['complex-conjugate', 'fractions'],
+	['complex-conjugate-denominator', 'combinaison-termes-semblables'],
+	['complex-divide', 'fractions'],
+	['rationalize-difference-squares', 'radicaux'],
+	['rationalize-compute-denominator', 'radicaux'],
+	['rationalize-finish', 'radicaux'],
+	['inverse-trig-remarkable-value', 'identites-trig'],
 	// tidy-side steps (`reduire` et `auto`, chantier simplify-carte § 33)
 	['tidy-fold-numbers', 'combinaison-termes-semblables'],
 	['tidy-terms', 'combinaison-termes-semblables'],

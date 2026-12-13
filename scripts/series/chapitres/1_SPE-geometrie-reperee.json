@@ -5,8 +5,10 @@
 	},
 	"grade": "1_SPE",
 	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "f56f706c-8d32-4ef3-81e6-453ba83215a5",
 			"title": "1ère Spé · Vecteur normal et équation de droite · Cours",
 			"series_type": "course",
 			"notion": "vecteur normal et équation de droite",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "e199afcc-bfa2-460f-9261-21c22348d179",
 			"title": "1ère Spé · Vecteur normal et équation de droite · Méthodes",
 			"series_type": "methods",
 			"notion": "vecteur normal et équation de droite",
@@ -53,6 +56,7 @@
 			]
 		},
 		{
+			"id": "b76665b7-5ff8-4a96-8707-48be0f864964",
 			"title": "1ère Spé · Vecteur normal et équation de droite · Applications",
 			"series_type": "applications",
 			"notion": "vecteur normal et équation de droite",
@@ -95,6 +99,7 @@
 			]
 		},
 		{
+			"id": "d4dbaf44-f458-4d29-b01b-ca9d6f479c31",
 			"title": "1ère Spé · Projeté orthogonal · Cours",
 			"series_type": "course",
 			"notion": "projeté orthogonal",
@@ -118,6 +123,7 @@
 			]
 		},
 		{
+			"id": "5cd2bc68-0e76-4c13-b017-abe0c661a345",
 			"title": "1ère Spé · Projeté orthogonal · Méthodes",
 			"series_type": "methods",
 			"notion": "projeté orthogonal",
@@ -141,6 +147,7 @@
 			]
 		},
 		{
+			"id": "9b1bd5da-4f9c-4805-b5e9-40e9d43968e3",
 			"title": "1ère Spé · Projeté orthogonal · Applications",
 			"series_type": "applications",
 			"notion": "projeté orthogonal",
@@ -164,6 +171,7 @@
 			]
 		},
 		{
+			"id": "2a06923c-f690-43dd-814c-a094915bd345",
 			"title": "1ère Spé · Droites et projeté orthogonal · Bilan",
 			"series_type": "review",
 			"notion": "Géométrie repérée",
@@ -241,6 +249,7 @@
 			]
 		},
 		{
+			"id": "a3772b56-94fc-4723-ac9d-2cbf97d1498e",
 			"title": "1ère Spé · Équation de cercle · Cours",
 			"series_type": "course",
 			"notion": "équation de cercle",
@@ -270,6 +279,7 @@
 			]
 		},
 		{
+			"id": "f19eb028-cf87-4f1d-ae9a-1c5ca6f2dba6",
 			"title": "1ère Spé · Équation de cercle · Méthodes",
 			"series_type": "methods",
 			"notion": "équation de cercle",
@@ -293,6 +303,7 @@
 			]
 		},
 		{
+			"id": "9d168495-3052-483d-b29c-a96867ae7d04",
 			"title": "1ère Spé · Équation de cercle · Applications",
 			"series_type": "applications",
 			"notion": "équation de cercle",
@@ -335,6 +346,7 @@
 			]
 		},
 		{
+			"id": "7a529932-9173-47c3-b63e-1004ed2e9a1d",
 			"title": "1ère Spé · Configurations dans un repère · Méthodes",
 			"series_type": "methods",
 			"notion": "Géométrie repérée",
@@ -352,6 +364,7 @@
 			]
 		},
 		{
+			"id": "353be965-24b8-4268-96f0-0f141ecfd81d",
 			"title": "1ère Spé · Configurations dans un repère · Problèmes",
 			"series_type": "problems",
 			"notion": "Géométrie repérée",
@@ -394,6 +407,7 @@
 			]
 		},
 		{
+			"id": "74ab4797-a493-481f-81ae-f3881f350f01",
 			"title": "1ère Spé · Cercles et configurations · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Géométrie repérée",
@@ -423,6 +437,7 @@
 			]
 		},
 		{
+			"id": "19078b85-ce5f-4918-a366-4c00c56444ea",
 			"title": "1ère Spé · Cercles et configurations · Bilan",
 			"series_type": "review",
 			"notion": "Géométrie repérée",
@@ -501,6 +516,7 @@
 			]
 		},
 		{
+			"id": "98ccd753-a1d3-4cd0-9373-b40d2e43f9a9",
 			"title": "1ère Spé · Préparation · Équations de droites dans un repère",
 			"section": "Préparation",
 			"items": [
@@ -535,6 +551,7 @@
 			]
 		},
 		{
+			"id": "81d87447-db2d-4fca-aa04-1e56cf5959cb",
 			"title": "1ère Spé · Préparation · Milieu et distance dans un repère orthonormé",
 			"section": "Préparation",
 			"items": [

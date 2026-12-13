@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3986._
+_Mis à jour le 2026-12-13, après #3986 ; fichier des séries prêt._
 
-- **État** : 12 brouillons créés en prod par David ; erreurs prévues écrites sur les 44 publiés (44/44 relus
-  conformes) ; #3986 mergée (migration `20261213113603_questions_tcomp_binomiale_rangement_tags.sql`) ·
-  **Prochaine action** : après `db:migrate`, relecture des 12 brouillons dans
-  `/dev/modeles?noeud=T_COMP&statut=draft`, puis publication (`publier-lot --publier`, David), puis fichier des
-  séries `scripts/series/chapitres/T_COMP-binomiale.json` · **En attente de David** : `pnpm db:migrate` ; ⚠️ une
-  autre migration est en attente avec la nôtre (`20261213113114`, géométrie repérée de 1re spé, autre chantier) :
-  `db:migrate` poussera les deux · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par
-  `pr:merger`) ; en rouvrir un pour le fichier des séries.
+- **État** : rangement appliqué en prod ; relecture validée (« je valide ») ; 12 modèles publiés ; fichier des séries
+  `scripts/series/chapitres/T_COMP-binomiale.json` écrit (34 séries, 293 questions), simulé contre la prod (34
+  prêtes), essayé en local · **Prochaine action** : après l'écriture de David, vérifier en prod, commiter les ids, PR,
+  cocher le chapitre dans `terminale-comp-progress.md` · **En attente de David** : `creer-series-chapitre --publier`
+  (chemins absolus du worktree) · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-tcomp-binomiale`, `data/series-tcomp-binomiale-fichier`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -203,6 +201,25 @@ ne se prévoit est nommée dans le journal.
   modèle ↔ point des brouillons (pas leur contenu), comme pour toutes les migrations sœurs.
 - #3986 mergée. En attente en prod : la nôtre et `20261213113114` (géométrie repérée, 1re spé, autre session).
 
+- `db:migrate` de David : prod déjà à jour (migrations poussées par une autre session) ; vérifié en prod : 12 modèles
+  sur leur nœud avec leur point. T45 inscrit au registre (accord de David).
+- Relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` : validée par David, aucun verdict en base ;
+  `publier-lot --publier` (David) : 12/12 publiés.
+
+## Fichier des séries (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tcomp-binomiale-fichier.py` (ids, titres, nombres de variations lus en prod,
+  MCP lecture seule) → `scripts/series/chapitres/T_COMP-binomiale.json` : 34 séries, 293 questions.
+- **Écart à la composition** : `bacd052e` (diagramme en bâtons) ôté du bilan 2, qui passe à 26 questions : sa
+  variation 2 est dans la série Algorithmes, et le script refuse dans un bilan tout modèle d'une série Algorithmes.
+- Simulation contre la prod : 34 séries prêtes, 0 refus.
+- Essai local (copie dans le scratchpad, `--modeles-par-titre`) : 20 modèles en brouillon publiés en local par SQL,
+  5 niveaux T_COMP ajoutés en local (en retard sur la prod), 5 modèles absents ôtés de la copie (`42ff780b`,
+  `d5780995`, `1220760b`, `a3aa8f4a`, `5035383b`), d'où la série « Loi binomiale · Problèmes » vidée et ôtée ; modèle
+  de chapitre « (essai) » `c0c0…c0e1` lié au chapitre `c0c0…c0e2` (classe locale de Tle), « Préparation » avec
+  `source_id`. 33 enregistrées, rattachées, publiées ; relance : 0 écriture. `pnpm voir` côté prof : Préparation
+  dans sa section, trois parties, groupes, bilan en fin de partie, 0 erreur de console.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
@@ -210,3 +227,4 @@ ne se prévoit est nommée dans le journal.
 - 2026-12-13 : phase 0 validée (« oui ») ; worktree ouvert ; 12 modèles neufs écrits et vérifiés ; erreurs prévues des 44 publiés en cours.
 - 2026-12-13 : erreurs prévues des 44 publiés écrites et vérifiées ; #3971 mergée ; écritures en prod demandées à David.
 - 2026-12-13 : brouillons et erreurs prévues écrits en prod par David ; #3986 (rangement) mergée ; `db:migrate` en attente de David.
+- 2026-12-13 : publication des 12 (David) ; fichier des séries écrit, simulé, essayé en local ; écriture en prod demandée à David.
