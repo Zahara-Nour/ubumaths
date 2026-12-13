@@ -228,8 +228,22 @@ describe('guessExpressionErrorKind — quotient renversé', () => {
 });
 
 describe('guessExpressionErrorKind — croisements exposant et quotient', () => {
-	it('quotient renversé ET nombre en facteur 4', () => {
-		expect(guessExpressionErrorKind('2x', '\\frac{1}{2}x')).toBeNull();
+	it('coefficient en fraction : un quotient de deux nombres n’est pas renversé, le facteur reste lu', () => {
+		// Reconnus avant les familles 6 et 7 : elles ne doivent pas les faire taire
+		expect(guessExpressionErrorKind('2x', '\\frac{1}{2}x')).toEqual({ kind: 'numeric-factor' });
+		expect(guessExpressionErrorKind('3x^3', '\\frac{1}{3}x^3')).toEqual({ kind: 'numeric-factor' });
+		// Ni facteur simple (16/9) ni quotient renversé : rien, comme avant
+		expect(guessExpressionErrorKind('\\frac{4}{3}x', '\\frac{3}{4}x')).toBeNull();
+	});
+
+	it('puissance d’un nombre : pas un exposant de l’expression, le facteur reste lu', () => {
+		expect(guessExpressionErrorKind('16x', '2^3x')).toEqual({ kind: 'numeric-factor' });
+		expect(guessExpressionErrorKind('10^{4}x', '10^{3}x')).toEqual({ kind: 'numeric-factor' });
+	});
+
+	it('limite : exposant de la réponse au-delà de 9, rien', () => {
+		expect(guessExpressionErrorKind('x^{13}', 'x^{12}')).toBeNull();
+		expect(guessExpressionErrorKind('x', 'x^{12}')).toEqual({ kind: 'exponent' });
 	});
 
 	it('exposant de signe changé : exposant seul', () => {

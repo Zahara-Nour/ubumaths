@@ -2197,7 +2197,9 @@ son inverse : `5x` pour `6x` n'en est pas un), un exposant différent (un seul e
 dans l'attendu remplacé par un autre : `−4x⁶` pour `−4x⁵`, `x + 4` pour `(x + 4)²` ; `x²` pour `x` ne
 dit rien : « Un exposant n'est pas le bon. Vérifie ton calcul. »), quotient renversé (un seul
 quotient de l'attendu retourné, celui de toute la réponse ou un quotient intérieur, jamais celui d'un
-exposant : « Un quotient est à l'envers. Vérifie ton calcul. »). La phrase ne nomme jamais ce qui manque ni où : les
+exposant : « Un quotient est à l'envers. Vérifie ton calcul. »). Une puissance ou un quotient sans
+lettre (`2³`, `1/2`) est un nombre : ces deux familles n'y touchent pas, `2x` pour `½x` reste un
+nombre en facteur. La phrase ne nomme jamais ce qui manque ni où : les
 deux erreurs de signe partiel disent « Un signe n'est pas le bon. Vérifie ton calcul. », exposant et
 dénominateur compris ; le prof, lui, lit les deux noms. Deux familles possibles → rien ; une réponse de bonne valeur mal écrite n'est pas une
 erreur → rien ; hors v1 : équation, inégalité, ensemble, vecteur, unité, pourcentage, réponse de

@@ -20,7 +20,11 @@
  *   ou implicite (`x` écrit `x^2`) et racines : hors famille ;
  * - `inverted-quotient` : numérateur et dénominateur d'UN quotient de
  *   l'attendu (fraction, `/`, `÷`, à tout niveau) échangés. Puissance négative
- *   (ce n'est pas un nœud quotient) et quotient dans un exposant : hors famille.
+ *   (ce n'est pas un nœud quotient), quotient dans un exposant : hors famille.
+ *
+ * Une puissance ou un quotient SANS lettre (`2^3`, `\frac{1}{2}`) est un nombre :
+ * ni `exponent` ni `inverted-quotient` n'y touchent, sinon ils feraient taire
+ * `numeric-factor` (`2x` pour `\frac{1}{2}x`, revue du 2026-12-13).
  *
  * Méthode : évaluation numérique (`compile`) en plusieurs points fixes. Chaque
  * famille fabrique, à partir de l'arbre de l'attendu, les expressions qu'elle
@@ -217,6 +221,8 @@ function guess(answerLatex: string, expectedLatex: string): ExpressionErrorGuess
 	for (const node of findNodes(expected, isSuperscript)) {
 		const n = integerExponent(node.superscript);
 		if (n === null) continue;
+		// Puissance d'un nombre (`2^3`, `10^{-2}`) : c'est un nombre, lu par `numeric-factor`
+		if (variableNames(node.base).length === 0) continue;
 		for (let m = -MAX_TRIED_EXPONENT; m <= MAX_TRIED_EXPONENT; m++) {
 			if (m === 0 || m === n) continue;
 			const changed = m === 1 ? node.base : power(node.base, numericNode(m));
@@ -231,6 +237,8 @@ function guess(answerLatex: string, expectedLatex: string): ExpressionErrorGuess
 	);
 	for (const node of findNodes(expected, isDivision)) {
 		if (inExponent.has(node)) continue;
+		// Quotient de deux nombres (`\frac{1}{2}`) : c'est un nombre, lu par `numeric-factor`
+		if (variableNames(node).length === 0) continue;
 		const inverted = divide(node.denominator, node.numerator, node.displayStyle);
 		if (matchesTree(replaceNode(node, inverted))) kinds.add('inverted-quotient');
 	}
