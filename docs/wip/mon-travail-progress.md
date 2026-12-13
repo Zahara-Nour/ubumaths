@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 des contrôles validée._
+_Mis à jour le 2026-12-13, code de la PR 6 (contrôles) terminé sur la branche, avant revue._
 
 - **État** : PR 1 à 5 mergées, migration `20261213135909` en prod. Défauts signalés revus (§ « Défauts signalés ») : le libellé avec `]` n'est pas une fuite ; le lien élève d'un contrôle cité est cassé, mais il est repris par la phase 0 des contrôles (recos validées par David). Phase 0 des contrôles posée (§ « PR 6 (contrôles) — phase 0 »).
-- **Prochaine action** : PR 6 (contrôles) en cours de code, plan § « PR 6 — plan technique ».
+- **Prochaine action** : revue (`code-reviewer` + `security-auditor`, API et données d'élèves), `pnpm check:incremental`, ouvrir la PR 6 ; rendu à vérifier à l'écran (éditeur de séance, carte « Mon travail »). Pas de migration.
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
 - **Worktree / branche** : `ubumaths-wt-mon-travail-controles` / `feat/mon-travail-controles`.
@@ -348,3 +348,18 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - **Une seule carte (Q29)** : une ligne qui ne fait que citer des contrôles, tous donnés à l'élève, ne fait pas de carte à part dans « Mon travail » (la carte du contrôle suffit). Une ligne mixte garde sa carte cochable.
 - **Prof** : compte « fait » des lignes automatiques étendu aux contrôles ; éditeur : état de chaque contrôle cité (donné / pas encore donné + « Le donner à la classe » / brouillon → refus) ; API de lecture et `give-assessment` (assignation à la classe par `assignEvaluation`, idempotente).
 - **Raccourci** : « Ajouter au cahier de texte » sur la page du contrôle (séance → ligne → assignation ; échec → retour arrière), comme `journal-add-blockly.ts`.
+
+### PR 6 — fait (2026-12-13)
+
+- **Code** : `journal-homework-assessments.ts` (élève : donné / fait / lien ; prof : état par classe, couples élève × contrôle faits, `giveAssessmentToClass`), `journal-add-assessment.ts` (raccourci), `student-inbox.ts` (une seule carte, `citedAssessments`), `countAutoDoneStudents` (contrôles), `homework-citations.ts` (`citedAssessments`, `assessment` suivi), `registry.ts` (lien élève par `assessmentLinks`, plus de route statique fausse) + contexte des liens internes, `HomeworkItemCard`, éditeur (`CitedAssessments`, `cited-assessments`, `give-assessment`), `AddAssessmentToJournalDialog` + `add-assessment`, bouton sur `EvaluationCard`.
+- **Tests** : unitaires (`homework-citations`, `worksheet-line`, `student-inbox`, `journal-homework-assessments`, `HomeworkItemCard`, `registry`, API `cited-assessments` / `give-assessment`) ; intégration `mon-travail-controles` (17, sous RLS réelle ; mutation vérifiée : la suppression de la règle « une seule carte » et du compte « faits » fait tomber 3 tests).
+- **Écarts au plan** :
+  - `registry.ts` : la route élève est une **fonction** (`assessmentLinks` du lecteur, sinon `null`) et non `student: null` ; l'unique différence est que le test « route existe » du registre l'écarte (`NEEDS_READER_CONTEXT`), un test dédié couvre le lien. Effet identique : jamais de lien sans contexte.
+  - « Donné » à l'élève : lu sous sa RLS (`evaluation_assignments`, contrôle publié ou archivé) ; la carte du contrôle de « Mon travail » ne montrant que les **publiés**, la suppression de la carte de la ligne (Q29) exige donné ET publié (`cardsShown`) : un contrôle donné puis archivé laisse la carte de la ligne.
+  - Notification des élèves (comme `[id]/assign`) quand le contrôle vient d'être donné, depuis `give-assessment` et `add-assessment` ; aucune quand il l'était déjà.
+  - Le raccourci vit sur la **carte** du contrôle (`EvaluationCard`, publié seulement), pas sur une page par contrôle (il n'y a que `edit` / `assign` / `results`). Un contrôle archivé n'a pas le bouton (il ne se donne plus) ; l'API accepte de citer un archivé déjà donné.
+  - Mono-professeur : « autre professeur » = l'admin dans les tests ; sous RLS, le contrôle d'un autre est invisible (404 en pratique, 403 dans le code pour le cas visible).
+  - Le prof lit les séances de ses élèves par `test_sessions_select_teacher` (migration `20260928140000`) : pas de migration.
+- **Rouge avant vert** : le code a été écrit avant les tests (pas de preuve rouge d'origine) ; la sensibilité des tests d'intégration a été vérifiée par mutation du code.
+- **Docs mises à jour** : `cours-et-chapitres.md`, `messagerie-et-moderation.md`, `ubumark.md`, `evaluations.md`.
+- **Reste** : revues, rendu à l'écran, PR.
