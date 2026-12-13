@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3990._
+_Mis à jour le 2026-12-13, après #4005._
 
-- **État** : PR 1 (#3978) et PR 2 (#3990) mergées : `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`) ; les calculs internes passent par `reduced` / `reducedUnderCondition` / `canonicalForm` (§ 3.10) · **Prochaine action** : renommage `rewrite(node, { toward })`, PR 3 (`refactor/fusion-moteurs-rewrite`, § 3.12) ouverte, merge à la CI verte ; ensuite : décider avec David de la suite (retrait de `simplify()`, restes du § 2.4) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`) ; Taylor de `√(ax)` en 1 moins réduit qu'avant (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs` · `refactor/fusion-moteurs-rewrite`
+- **État** : les 5 étapes du plan de l'ADR 0007 sont faites ; #4005 (renommage) mergée : l'entrée du moteur pédagogique est `rewrite(node, { toward })` (`reduced`, `expanded`, `factored`, `cleanest`), le moteur bas niveau `rewriteToFixpoint` (§ 3.12) · **Prochaine action** : décider avec David de la suite : retrait de `simplify()` (3 usages : calcul de nombres, bouton « Simplifier pour … » ×2), restes du § 2.4 (écritures de `développer`, conventions d'échec des évaluateurs, `tidy` dans `evaluate`), § 2.5 (217 mises au propre de la dérivation) ; ou clore le chantier · **En attente de David** : ce choix · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : aucun
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -193,6 +193,7 @@ Découpage proposé : **une PR** `refactor/fusion-moteurs-rewrite` : moteur bas 
 
 ## Historique
 
+- **2026-12-13** — #4005 mergée (PR 3, renommage).
 - **2026-12-13** — PR 3 : renommage `rewrite(node, { toward })`, revue Opus (§ 3.12).
 - **2026-12-13** — Phase 0 du renommage (§ 3.11) : relevé, prod lue (aucune intention stockée), questions Q-C, Q-D, Q-E.
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
