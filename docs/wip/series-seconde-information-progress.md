@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR #4025 ouverte._
+_Mis à jour le 2026-12-13, après #4025._
 
-- **État** : phase 0 validée ; lot écrit (14 neufs, 18 publiés complétés), PR #4025 · **Prochaine action** : après le
-  merge, David crée les 14 brouillons en prod et met à jour les 18 publiés (commandes ci-dessous), puis migration de
-  rangement · **En attente de David** : les deux écritures en prod · **Pièges en cours** : modèle de chapitre en
-  `draft`, lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-information`,
-  `feat/series-seconde-information`.
+- **État** : lot mergé (#4025) : 14 neufs à créer en brouillon, 18 publiés à mettre à jour · **Prochaine action** :
+  après les deux écritures de David, ouvrir un worktree `series-seconde-information-rangement`, commiter les ids des
+  brouillons, migration de rangement, puis relecture dans `/dev/modeles` · **En attente de David** : les deux
+  écritures en prod (commandes en fin de journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe ; `create-questions --publier` écrit les ids dans les fichiers du dépôt principal : les reporter sur une
+  branche · **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -192,6 +193,8 @@ Préparation : ses modèles du collège retenus ont déjà leurs erreurs prévue
   réponse pour 2 et 2), v1 « global − c₁ + 1 » au lieu de « global − c₁ » (même raison) ; `36abc642` case 2 sans
   « coefficient − 1 » (vaut 0 quand le global est nul : + 25 % puis − 20 %) ; `afbfa8c6` v1 a une troisième erreur
   (dernier pourcentage oublié). PR #4025.
+
+- 2026-12-13 : #4025 mergée (un conflit avec `main` sur la liste des lots, résolu en gardant les deux).
 
 Écritures en prod, par David, après le merge de #4025 (depuis le dépôt principal à jour) :
 
