@@ -136,16 +136,19 @@ battement, marque l'utilisateur hors ligne).
 
 ### `notificationsRealtimeManager`
 
-INSERT / UPDATE sur `notifications`, filtre `user_id=eq.<moi>`. Sur INSERT, il n'utilise pas
-`payload.new` (brut, sans jointures) : il relance `notificationStore.fetchUnread()`. UPDATE : rien
-(l'optimiste est déjà appliqué). `startListening()` / `stopListening()`.
+INSERT sur `notifications`, **sans filtre** : une notification vise une liste d'utilisateurs, une
+classe, un rôle ou tout le monde (`target_*`), ce qu'un filtre `postgres_changes` ne sait pas
+tester ; la RLS de la table décide qui reçoit l'événement (chacun ne reçoit que ce qu'il peut lire,
+`tests/integration/realtime-notifications-client.test.ts`). Il n'utilise pas `payload.new` (brut,
+sans jointures) : il relance `notificationStore.fetchUnread()`. Les UPDATE ne sont pas écoutés
+(la lecture est déjà appliquée de façon optimiste). `startListening()` / `stopListening()`.
 
 ### `achievementsRealtimeManager`
 
 INSERT sur `student_achievements`, filtre `student_id=eq.<moi>`. Valide le payload
 (`isValidPayload`), retrouve le succès (cache, sinon table `achievements`), puis
-`achievementsStore.showUnlockToast(...)` et `achievementsStore.clearCache()`. ⚠️ Inactif : voir
-Branchements (aucune page ne monte son composant).
+`achievementsStore.showUnlockToast(...)` et `achievementsStore.clearCache()`. C'est le seul
+endroit qui affiche le toast « Succès débloqué ».
 
 ### `chatStore` — signal + relecture
 
@@ -211,23 +214,24 @@ cycle de vie lié au match) : son en-tête l'explique, ne pas « corriger ». R�
   fois (garde `hasInitialized`, profil présent) → `init` + `startListening` ;
   `$effect(() => () => stopListening())`.
 - Présence amis : `src/routes/(protected)/dashboard/friends/+page.svelte` — `onMount` →
-  `friendsManager.loadFriendships()` (qui appelle `startPresenceTracking`) **puis**
-  `presenceManager.init` : à la première visite de la session, le suivi ne démarre pas (le
-  gestionnaire n'est pas encore initialisé) ; sans ami accepté, aucun battement de cœur.
+  `presenceManager.init` **puis** `friendsManager.loadFriendships()` (qui appelle
+  `startPresenceTracking`, sorti tôt si le gestionnaire n'est pas initialisé) ; sans ami accepté,
+  aucun battement de cœur.
   Nettoyage → `stopPresenceTracking()`, qui vide la carte. `presenceManager` est aussi lu par
   `ChatConversationList`, `NewChatDialog`, `StartFriendTradeModal` : hors de la page Amis, ils
   affichent toujours « hors ligne ».
-- Succès : `src/lib/components/achievements/AchievementNotifications.svelte` porte le
-  branchement, mais aucune page ne le monte (seul `components/achievements/index.ts` l'exporte) :
-  le canal `achievements-realtime` n'est jamais ouvert.
+- Succès : `src/lib/components/achievements/AchievementNotifications.svelte`, monté par
+  `src/routes/(protected)/dashboard/+layout.svelte` pour les **élèves** seulement : `init` +
+  `startListening` au montage, `stopListening` au démontage.
 - Chat : `src/lib/components/chat/ChatWindow.svelte` et `ChatMessageList.svelte`. Le canal
-  `chat-<id>` n'est quitté qu'en changeant de conversation (`setActiveConversation`) : ni
-  `ChatWindow` ni la page n'appellent `chatStore.cleanup()` au démontage.
+  `chat-<id>` est quitté en changeant de conversation (`setActiveConversation`) et au démontage
+  de `ChatWindow` (`chatStore.cleanup()`, qui remet l'état à zéro **avant** d'attendre la
+  fermeture des canaux : une fenêtre remontée aussitôt peut réinitialiser le store).
 
 ## Invariants
 
 1. **Toujours nettoyer** au démontage (retour d'`onMount`, `onDestroy` ou `$effect(() => () => …)`) :
-   un canal oublié fuit et coûte du quota. Le chat ne le fait pas encore (voir Branchements).
+   un canal oublié fuit et coûte du quota.
 2. **Un signal reçu n'est pas une donnée** : tout ce qui vient d'un autre client est validé par
    Zod et, quand une source existe en base, relu sous RLS. Jamais afficher l'expéditeur ou le
    contenu d'un payload.
@@ -245,9 +249,13 @@ cycle de vie lié au match) : son en-tête l'explique, ne pas « corriger ». R�
 - Unitaires : `src/lib/stores/__tests__/` — `supabaseRealtime.svelte.test.ts`,
   `presence.svelte.test.ts`, `achievementsRealtime.test.ts`, `chat.svelte.test.ts`,
   `chat-canal-prive.svelte.test.ts`, `trade-canal-prive.svelte.test.ts`.
+- Composants : `src/lib/components/chat/__tests__/ChatWindow.svelte.test.ts` (canaux fermés au
+  démontage), `src/routes/(protected)/dashboard/friends/__tests__/page.svelte.test.ts` (suivi de
+  présence dès la première visite).
 - Intégration (Supabase local) : `tests/integration/realtime-chat-prive.test.ts`,
   `realtime-chat-client-prive.test.ts`, `realtime-trade-prive.test.ts`,
-  `realtime-trade-client-prive.test.ts`, `realtime-publication.test.ts`. Le refus d'un
+  `realtime-trade-client-prive.test.ts`, `realtime-publication.test.ts`,
+  `realtime-notifications-client.test.ts` (un élève non visé ne reçoit pas la notification). Le refus d'un
   non-participant est ce qui prouve qu'un canal est privé (un canal public livre aussi entre
   participants).
 
