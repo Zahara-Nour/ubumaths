@@ -1,0 +1,166 @@
+{
+	"id": "f2b6a2bc-1a43-4d78-aeaf-658d43f447f1",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-115"
+	},
+	"title": "Méthode : multiplier un décimal par 0,01 ou par 0,001",
+	"description": "Choix de la démarche : × 0,01 et × 0,001, les chiffres reculent de 2 ou 3 rangs (pièges : avancer, ajouter des zéros, écrire 0,01 devant)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}}.{{b}}\\times0.01$, que faire ?\n\n```choix\n- Reculer chaque chiffre de $2$ rangs, comme pour diviser par $100$\n- Avancer chaque chiffre de $2$ rangs, comme pour multiplier par $100$\n- Écrire deux zéros à la fin du nombre\n- Écrire $0.01$ devant le nombre\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..99"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par $0.01$, c'est **diviser par $100$** : le résultat est plus petit.",
+					"Chaque chiffre recule de $2$ rangs : ${{a}}.{{b}}\\times0.01=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b)/1000;d}}}$."
+				]
+			},
+			"hint": "Multiplier par $0.01$, c'est prendre un centième du nombre."
+		},
+		{
+			"statement": "Pour calculer ${{a}}.{{b}}\\times0.001$, que faire ?\n\n```choix\n- Reculer chaque chiffre de $3$ rangs, comme pour diviser par $1\\,000$\n- Avancer chaque chiffre de $3$ rangs, comme pour multiplier par $1\\,000$\n- Écrire trois zéros à la fin du nombre\n- Écrire $0.001$ devant le nombre\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par $0.001$, c'est **diviser par $1\\,000$** : le résultat est plus petit.",
+					"Chaque chiffre recule de $3$ rangs : ${{a}}.{{b}}\\times0.001=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b)/10000;d}}}$."
+				]
+			},
+			"hint": "Multiplier par $0.001$, c'est prendre un millième du nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "reculer de 2 rangs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "34",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : avancer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "34",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux zéros",
+			"variationIndex": 0,
+			"variables": {
+				"a": "34",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,01 devant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "34",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "reculer de 3 rangs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "345",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : avancer",
+			"variationIndex": 1,
+			"variables": {
+				"a": "345",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : trois zéros",
+			"variationIndex": 1,
+			"variables": {
+				"a": "345",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,001 devant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "345",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
