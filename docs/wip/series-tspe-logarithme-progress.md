@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4023._
+_Mis à jour le 2026-12-13, après les écritures en prod du lot._
 
-- **État** : lot mergé (#4023) ; brouillons pas encore créés en prod · **Prochaine action** : David lance les deux
-  écritures ci-dessous (§ « Lot écrit »), depuis le worktree `-rangement` ; puis ids commités, migration de rangement
-  (`migration-rangement.ts`), test rouge sans, `security-auditor`, PR · **En attente de David** : les deux écritures
-  en prod · **Pièges en cours** : messages d'erreur sans exponentielle seule (le juge écrit `\exponentialE`) ·
+- **État** : 3 brouillons en prod (`4b5a3d83`, `9fb99c64`, `d4d4ddcc`), erreurs prévues des 6 publiés écrites et
+  vérifiées ; migration de rangement `20261213203029_…_rangement_tags.sql` générée, test vert avec, rouge sans
+  (4 échecs) · **Prochaine action** : `security-auditor`, PR de la migration, merge, puis `db:migrate` par David
+  (`migration list --linked` d'abord) ; relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de
+  David** : rien pour l'instant · **Pièges en cours** : messages sans exponentielle seule (`\exponentialE`) ·
   **Worktree / branche** : `../ubumaths-wt-series-tspe-logarithme-rangement`, `data/series-tspe-logarithme-rangement`.
 
 ---
@@ -152,3 +153,5 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scr
 - 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée (« oui ») ; 3 neufs et erreurs prévues de 6 publiés écrits et vérifiés ; PR du lot.
 - 2026-12-13 : #4023 mergée (une fusion de `main` : conflit sur `update-published-questions.ts`, lots gardés) ; écritures en prod demandées à David.
+- 2026-12-13 : David a lancé les deux écritures (3 créés, 6 modifiés, vérifiés en prod) ; ids commités ; migration de
+  rangement générée, test vert avec, rouge sans.
