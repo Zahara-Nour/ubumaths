@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Méthode : calculer une longueur avec Thalès, étape par étape",
+	"description": "Étapes à ranger : hypothèses, égalité, remplacer, produit en croix, conclure",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites $(MN)$ et $(BC)$ sont parallèles, $AM=3$ cm, $AB=5$ cm et $BC=7$ cm. On veut calculer $MN$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Les droites $(BM)$ et $(CN)$ sont sécantes en $A$, et $(MN)$ est parallèle à $(BC)$.\n- D'après le théorème de Thalès : $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$.\n- On remplace par les longueurs connues : $\\dfrac{3}{5}=\\dfrac{MN}{7}$.\n- Produit en croix : $MN=\\dfrac{3\\times7}{5}$.\n- Conclusion : $MN=4{,}2$ cm.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On écrit d'abord les hypothèses, puis l'égalité de Thalès.",
+					"On remplace, on fait le produit en croix et on conclut : $MN=\\textcolor{{{color:primary.0}}}{4{,}2}$ cm."
+				]
+			},
+			"hint": "Une démonstration commence toujours par ce que l'on sait."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
