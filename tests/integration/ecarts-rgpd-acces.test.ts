@@ -298,6 +298,35 @@ describe('lot rgpd-acces', () => {
 			expect(row?.status).toBe('approved');
 		});
 
+		// Cas rouge réel sans la migration : le prof LIT un profil « pending »
+		// (« Teachers can view pending users for approval »), donc l'ancienne policy
+		// le laissait écrire un profil d'admin en attente (un second prof est
+		// refusé par l'invariant mono-professeur).
+		it('le prof n’approuve pas un compte d’admin en attente ; l’admin oui', async () => {
+			const p = await TestData.profile().withRole('admin').create();
+			await service.from('profiles').update({ status: 'pending' }).eq('id', p.id);
+
+			const { data: vu } = await teacher.from('profiles').select('id').eq('id', p.id);
+			expect(vu).toHaveLength(1);
+
+			const { data, error } = await teacher
+				.from('profiles')
+				.update({ status: 'approved' })
+				.eq('id', p.id)
+				.select('id');
+			expect(error).toBeNull();
+			expect(data ?? []).toHaveLength(0);
+			const { data: row } = await service.from('profiles').select('status').eq('id', p.id).single();
+			expect(row?.status).toBe('pending');
+
+			const { data: parAdmin } = await admin
+				.from('profiles')
+				.update({ status: 'approved' })
+				.eq('id', p.id)
+				.select('id');
+			expect(parAdmin).toHaveLength(1);
+		});
+
 		it('l’admin change toujours le statut d’un élève', async () => {
 			const { data, error } = await admin
 				.from('profiles')

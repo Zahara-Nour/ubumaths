@@ -83,7 +83,8 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   (20260912150000 : l'élève archivé perd les exercices de la classe quittée). Une affectation
   `public` n'ouvre rien (écart L163, 2026-12-13). Garde d'appelant : son propre compte, ou
   prof/admin. Cette surcharge répond à la route d'accès et garde l'écriture de
-  `exercise_completions` ; c'est l'autre, `(id)`, qui garde la **lecture** de la ligne. Les deux
+  `exercise_completions` (les deux policies d'insert, dont celle de l'élève qui recopiait
+  l'ancienne règle en dur jusqu'au 2026-12-13, et celles d'update) ; c'est l'autre, `(id)`, qui garde la **lecture** de la ligne. Les deux
   suivent la même règle d'affectation (décision de David du 2026-11-26, étendue le 2026-12-13).
   L'onglet
   « Rendre public » de la page d'affectation est retiré : la page n'assigne plus qu'à des élèves

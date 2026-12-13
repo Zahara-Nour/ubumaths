@@ -28,6 +28,12 @@
 --   l'exercice ; une assignation « public » n'ouvre rien. La branche
 --   « exercice public » (`exercises.is_public`) reste : la lecture l'ouvre aussi
 --   (« Anyone can read public exercises »).
+--   La policy d'insert « Students can insert completions for accessible
+--   exercises » recopiait l'ancienne règle en dur (assignation « public » ou
+--   posée par n'importe qui) et, combinée en OU, annulait la garde : elle appelle
+--   désormais `student_has_exercise_access`. Qui perd quoi : l'élève n'enregistre
+--   plus une réponse à un exercice qu'il ne peut pas lire (même règle que la
+--   lecture) ; le prof et l'admin gardent « exercise_completions_insert ».
 --
 -- L174 — journal d'audit :
 --   la policy « Teachers can view audit logs for their students » (qui ne
@@ -48,7 +54,9 @@
 --        for update to authenticated
 --        using (auth.uid() <> id and public.is_teacher_or_admin())
 --        with check (auth.uid() <> id and public.is_teacher_or_admin());
---   3. rejouer `student_has_exercise_access(uuid, uuid)` de 20261003230000 ;
+--   3. rejouer `student_has_exercise_access(uuid, uuid)` de 20261003230000, et
+--      la policy « Students can insert completions for accessible exercises »
+--      de 20260912150000 ;
 --   4. create policy "Teachers can view audit logs for their students"
 --        on public.audit_logs for select to authenticated
 --        using (public.is_teacher_or_admin());
@@ -275,6 +283,19 @@ $function$;
 
 comment on function public.student_has_exercise_access(uuid, uuid) is
 	'Cet eleve a-t-il acces a cet exercice (ecriture de exercise_completions, route d''acces) ? Exercice public, ou assignation active posee par l''auteur, a lui ou a une classe dont il est membre actif. Une assignation public n''ouvre rien (L163).';
+
+-- L163 — la policy d'insert de l'élève passe par la même garde
+drop policy if exists "Students can insert completions for accessible exercises"
+	on public.exercise_completions;
+create policy "Students can insert completions for accessible exercises"
+	on public.exercise_completions
+	for insert
+	to authenticated
+	with check (
+		student_id = auth.uid()
+		and (select profiles.role from profiles where profiles.id = auth.uid()) = 'student'::user_role
+		and public.student_has_exercise_access(exercise_id, auth.uid())
+	);
 
 -- ---------------------------------------------------------------------------
 -- L174 — audit_logs lisible par l'admin seul
