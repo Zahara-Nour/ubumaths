@@ -142,3 +142,15 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 1. Suites                   | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Suites géométriques (rappels de 1re) » — terme général, évolution en pourcentage, somme des termes, seuil lu dans un tableau (10 questions)                                       | 1re spé sans modèle de suite arithmético-géométrique ni de uₙ₊₁ = f(uₙ) au niveau 1re : y revenir quand elle en aura                                          |
 | 2. Continuité et variations | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Dérivées et variations (rappels de 1re) » — calculer une dérivée, dérivée d'un produit, du signe de f′ au sens de variation, f′ trinôme, maximum local (10 questions)                   | Rien d'incomplet en 1re spé pour ce chapitre ; ln (ch. 4) écarté des modèles empruntés par les variations retenues                                            |
 | 3. Loi binomiale            | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Variables aléatoires et espérance (rappels de 1re) » — formule de l'espérance, espérance à partir de la loi et d'un énoncé, vrai ou faux, interpréter, méthode en étapes (10 questions) | Rien d'incomplet en 1re spé pour ce chapitre ; arbres et probabilités conditionnelles repris dans la partie 3 (modèles de 2de et 1re spé), pas en Préparation |
+
+**2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
+d'après la nouvelle étape de `/series-chapitre` § 6 :
+
+- Manque toujours là (recherche par titre en prod, aucun modèle publié de 1re spé) : ch. 1, suites
+  arithmético-géométriques et uₙ₊₁ = f(uₙ).
+- Gain possible sur toutes les Préparations faites avant : y mettre en tête les Cours et Méthodes de 1re spé écrits
+  depuis (outil n° 123, `completer-serie`, pas encore livré ; jamais à la main dans l'appli).
+- Prévu (recommandation validée par David le 2026-12-13) : rien tout de suite ; les chapitres restants puisent dans
+  la 1re spé complète ; après l'outil n° 123, une session courte « Préparations de Terminale » (Tle spé et Tle comp.
+  ensemble) : Cours de 1re spé en tête des Préparations faites, et petit lot de modèles de 1re spé proposé pour les
+  manques ci-dessus.
