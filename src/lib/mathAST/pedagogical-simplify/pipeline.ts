@@ -3,8 +3,8 @@
  *
  * `rewrite(node, options)` is the high-level entry
  * point. Architecture is Option C′ (manual rule-application loop in the
- * spirit of `pedagogical-arithmetic/pipeline.ts`, distinct from the
- * algorithmic `simplify()` orchestrator).
+ * spirit of `pedagogical-arithmetic/pipeline.ts` ; the algorithmic
+ * `simplify()` orchestrator it was opposed to is retired, chantier fusion-moteurs).
  *
  * Two-phase strategy :
  *

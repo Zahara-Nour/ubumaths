@@ -15,7 +15,7 @@ import type { Rational } from '../normal/types';
 import { canonicalForm } from '../normal';
 import { tidy } from '../tidy';
 import { decimalString, hasDecimalLiteral } from '../tidy/decimal';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import { divide, euler, func, multiply, opposite, superscript } from '../factory';
 import {
 	isDelimiter,

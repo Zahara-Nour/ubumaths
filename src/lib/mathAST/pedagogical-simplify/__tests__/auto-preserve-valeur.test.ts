@@ -1,5 +1,6 @@
 /**
- * `simplify` ne doit JAMAIS changer la valeur d'une expression.
+ * La forme montrée (moteur pédagogique, `auto`) ne doit JAMAIS changer la valeur
+ * d'une expression. Écrit d'abord pour `simplify()`, retiré (chantier fusion-moteurs).
  *
  * Garde-fou né du défaut du 2026-10-02 : `simplify((4x+1)^{1/2})` affichait
  * `4x+1` et `simplify(2^{1/2})` affichait `2`. La forme opaque fabriquée par
@@ -12,10 +13,16 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../simplify';
+import { rewrite } from '../pipeline';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
 import { compile } from '../../eval/compile';
+import { areEquivalent } from '../../equivalence';
+import type { MathNode } from '../../types';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const POINTS = [0.3, 1.7, 4];
 
@@ -73,34 +80,35 @@ function valuesAt(latex: string): number[] {
 	return POINTS.map((x) => fn({ x }));
 }
 
-describe('simplify préserve la valeur numérique', () => {
+describe('la forme montrée préserve la valeur numérique', () => {
 	it('le panel compte au moins 30 expressions', () => {
 		expect(EXPRESSIONS.length).toBeGreaterThanOrEqual(30);
 	});
 
 	it.each(EXPRESSIONS)('%s', (expr) => {
 		const before = valuesAt(expr);
-		const result = simplify(parseLatex(expr)).result;
+		const result = shown(parseLatex(expr));
 		const afterTree = POINTS.map((x) => compile(result)({ x }));
 		// Relire le LaTeX affiché : c'est lui que voit l'élève
-		const shown = toLatex(result);
-		const afterShown = valuesAt(shown);
+		const written = toLatex(result);
+		const afterShown = valuesAt(written);
 		for (let i = 0; i < POINTS.length; i++) {
-			expect(afterTree[i], `arbre, x=${POINTS[i]}, affiché ${shown}`).toBeCloseTo(before[i], 9);
-			expect(afterShown[i], `LaTeX ${shown}, x=${POINTS[i]}`).toBeCloseTo(before[i], 9);
+			expect(afterTree[i], `arbre, x=${POINTS[i]}, affiché ${written}`).toBeCloseTo(before[i], 9);
+			expect(afterShown[i], `LaTeX ${written}, x=${POINTS[i]}`).toBeCloseTo(before[i], 9);
 		}
 	});
 });
 
 describe('puissances demi-entières : affichage en racine', () => {
-	const latex = (s: string) => toLatex(simplify(parseLatex(s)).result);
+	const latex = (s: string) => toLatex(shown(parseLatex(s)));
 
-	it('(4x+1)^{1/2} → √(4x+1)', () => {
-		expect(latex('(4x+1)^{\\frac12}')).toBe('\\sqrt{4 x + 1}');
-	});
-
-	it('(4x+1)^{0.5} → √(4x+1)', () => {
-		expect(latex('(4x+1)^{0.5}')).toBe('\\sqrt{4 x + 1}');
+	// `simplify()` (retiré, chantier fusion-moteurs) écrivait `√(4x+1)` ; le moteur
+	// pédagogique garde l'exposant tapé. Le défaut d'origine (la puissance qui
+	// disparaît : `4x+1`) reste gardé, et la valeur vérifiée contre `√(4x+1)`.
+	it.each(['(4x+1)^{\\frac12}', '(4x+1)^{0.5}'])('%s garde sa puissance', (input) => {
+		const result = shown(parseLatex(input));
+		expect(toLatex(result)).toBe('\\left( 4 x + 1 \\right)^{\\dfrac{1}{2}}');
+		expect(areEquivalent(result, parseLatex('\\sqrt{4x+1}'))).toBe(true);
 	});
 
 	it('2^{1/2} → √2', () => {

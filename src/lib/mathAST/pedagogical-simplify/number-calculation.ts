@@ -27,7 +27,7 @@
 import type { MathNode } from '../types';
 import type { Rational } from '../normal/types';
 import { flattenSumShallow } from '../flatten';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import {
 	add,
 	fraction,

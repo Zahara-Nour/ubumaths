@@ -418,7 +418,7 @@ export class SimplifyCommand extends BaseCommand {
 		}
 
 		// Implement simplification logic
-		const simplified = simplify(ctx.ast);
+		const simplified = rewrite(ctx.ast, { toward: 'reduced' }).result;
 
 		return {
 			success: true,

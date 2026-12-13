@@ -23,8 +23,9 @@ réponses (§G.3).
 
 1. **Deux formes canoniques.** `normalize` garde son rôle : elle développe et
    **décide l'équivalence**. Une nouvelle fonction, **`tidy`**, met une
-   expression au propre **sans jamais développer** ; c'est elle que `simplify`
-   utilise. Le principe vient de la forme canonique du Compute Engine (mesurée
+   expression au propre **sans jamais développer** ; c'est elle qu'utilisait
+   `simplify` (retiré le 2026-12-13, chantier fusion-moteurs) et qu'utilise le moteur
+   pédagogique. Le principe vient de la forme canonique du Compute Engine (mesurée
    dans le relevé), pas son code : leurs `Terms` ratent `x+x` et `x²+x²` (non vérifié le
    2026-12-08 : mesure du relevé, hors du dépôt).
 2. **Les grandeurs sont équivalentes à conversion près** : `12000 m ≡ 12 km`,
@@ -254,16 +255,16 @@ _Vérifié le 2026-12-08._
 
 ### A.2 Ce que `tidy` ne fait pas (mesuré)
 
-| non fait                                 | exemple qui ressort tel quel                                             | à qui c'est                        |
-| ---------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------- |
-| développer, distribuer un signe          | `(x+1)²`, `x(x+1)`, `(x+1)(x−1)`, `−(x+2)`                               | `simplify` (si moins cher, §B)     |
-| factoriser, simplifier par une variable  | `(x²−1)/(x+1)`                                                           | `simplify`, `pedagogical-simplify` |
-| réunir des fractions à variables         | `1/x + 1/y`, `2x/3 + 1/3`                                                | —                                  |
-| appliquer une identité                   | `sin²x+cos²x` (rangé : `cos²x+sin²x`), `ln(eˣ)`, `e^{ln 2}`, `eˣ·e^{2x}` | règles de motif, `normalize`       |
-| évaluer une fonction, utiliser la parité | `sin(0)`, `cos(−x)`                                                      | `normalize`                        |
-| radical à variable, radical non carré    | `√(x²)`, `∛8` ; `√x·√x → √x²` (pas `x`)                                  | —                                  |
-| valeur absolue                           | `\|−3\|`, `\|x\|²`                                                       | —                                  |
-| ce qui n'a pas de valeur                 | `0⁰`, `x/0`                                                              | —                                  |
+| non fait                                 | exemple qui ressort tel quel                                             | à qui c'est                            |
+| ---------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------- |
+| développer, distribuer un signe          | `(x+1)²`, `x(x+1)`, `(x+1)(x−1)`, `−(x+2)`                               | `cleanest` (si plus court), `expanded` |
+| factoriser, simplifier par une variable  | `(x²−1)/(x+1)`                                                           | `pedagogical-simplify`                 |
+| réunir des fractions à variables         | `1/x + 1/y`, `2x/3 + 1/3`                                                | —                                      |
+| appliquer une identité                   | `sin²x+cos²x` (rangé : `cos²x+sin²x`), `ln(eˣ)`, `e^{ln 2}`, `eˣ·e^{2x}` | règles de motif, `normalize`           |
+| évaluer une fonction, utiliser la parité | `sin(0)`, `cos(−x)`                                                      | `normalize`                            |
+| radical à variable, radical non carré    | `√(x²)`, `∛8` ; `√x·√x → √x²` (pas `x`)                                  | —                                      |
+| valeur absolue                           | `\|−3\|`, `\|x\|²`                                                       | —                                      |
+| ce qui n'a pas de valeur                 | `0⁰`, `x/0`                                                              | —                                      |
 
 Un arbre construit par le moteur, `x(2x+1) − (x²+x+1)` sans nœud de parenthèse,
 garde lui aussi son `−(…)` : `withImpliedParentheses` (§A, Q40) a fermé l'écart
@@ -325,7 +326,12 @@ _Vérifié le 2026-12-08._
 
 ## B. `simplify` avec `tidy`
 
-Une itération du moteur de réécriture devient :
+> Historique : `simplify()` est retiré le 2026-12-13 (chantier fusion-moteurs, PR 5).
+> `cleanest` reprend « développer seulement si plus court », rédigé comme `.développer`
+> ([README § Deux moteurs](README.md#deux-moteurs-de-simplification-et-leur-fusion-adr-0007)).
+> La section reste : sa lettre est citée dans le code.
+
+Une itération du moteur de réécriture devenait :
 
 1. `tidy` (à la place de `normalizePass` en pré-traitement) ;
 2. règles de motif, sur la forme `tidy` — les motifs `P.sub` et `f^n` la voient
@@ -354,7 +360,9 @@ _Vérifié le 2026-12-08._
 ## C. Le panel de `simplify` — colonne « attendu »
 
 > Les cases ⚠️ étaient ouvertes en phase 0 ; le panel figé est
-> `src/lib/mathAST/simplify/__tests__/panel.test.ts`.
+> `src/lib/mathAST/pedagogical-simplify/__tests__/auto-panel.test.ts` : depuis le retrait
+> de `simplify()` (2026-12-13), il fige la même colonne sur sa cible, `cleanest` réglé comme
+> `.simplifier` (`sameDenominator`), sans un attendu changé.
 
 Chaque ligne : entrée · attendu · qui le fait. ⚠️ = case ouverte au §7 du
 relevé en phase 0 ; la valeur écrite est celle que le panel a figée.
@@ -546,8 +554,8 @@ _Vérifié le 2026-12-08._
   d'exception ; `areEquivalent` rend `false` sans lever.
 - Une expression sans variable ni unité qui n'est pas un rationnel exact
   (`√2+1`, `π/3`) : jamais évaluée en décimal (seulement rangée : `1+√2`).
-- Coût : `tidy` ne consulte jamais la fonction de coût. Seule l'étape 3 de
-  `simplify` compare.
+- Coût : `tidy` ne consulte jamais la fonction de coût (`common/cost.ts`) ; elle sert
+  au moteur pédagogique (`cleanest`, calculs de nombres) et à `exactValueToShow`.
 
 _Vérifié le 2026-12-08._
 
@@ -560,9 +568,10 @@ _Vérifié le 2026-12-08._
 - `pedagogical-simplify` applique ses règles (phase A), puis met au propre
   par `tidy` en racontant ses gestes (`tidyAsSteps`, `reduce-steps.ts`, intentions
   `reduced` et `cleanest`).
-- `simplify` est appelée par la console de mathAST (`cli/core/`), la conduite
-  (`conduite/line.ts`) et le développement de Taylor (`taylor/expand.ts`) ;
-  `simplifyExact` (géométrie) passe par `evaluate`, pas par `simplify`.
+- `simplify()` est retiré (2026-12-13, chantier fusion-moteurs) ; ses appelants (console
+  de mathAST, conduite, Taylor) passent par le moteur pédagogique (`reduced`,
+  `reducedUnderCondition`, `simplifyWithCondition`) ou `canonicalForm` ;
+  `simplifyExact` (géométrie) passe par `evaluate`.
 
 _Vérifié le 2026-12-08._
 
@@ -696,7 +705,7 @@ _Vérifié le 2026-12-08._
 
 ### G.2 Qui appelle `tidy`
 
-`simplify` (§B), `pedagogical-simplify` (§F), l'Atelier (`src/lib/atelier/`), `solve`
+`pedagogical-simplify` (§F), l'Atelier (`src/lib/atelier/`), `solve`
 (`pedagogical-solve`), les variations, les limites, la réciproque, l'intégration (forme
 de classe, valeur interdite), les dérivées des corrections (`withTidyStep`, par
 `finalDerivative` : `tidy` autour de la politique `cleanest`), le REPL (`cli/`),

@@ -30,7 +30,7 @@ import { imaginaryUnit, number, opposite } from '../factory';
 import { isTooLongToCompute } from '../cli/exact-size';
 import { evaluate } from '../eval/evaluate';
 import { exactValueToShow } from '../eval/exact-value';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import { MAX_COMPUTED_FACTORIAL } from './number-calculation';
 
 /** Les nœuds d'un nombre exact écrit, hors constantes et fonctions. */

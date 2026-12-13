@@ -43,7 +43,12 @@
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -136,7 +141,7 @@ describe('le moteur ne refuse plus sa propre sortie', () => {
 		'\\sqrt{x}\\sqrt{x}\\sqrt{x}'
 	])('%s', (entree) => {
 		const node = parseLatex(entree);
-		expect(areEquivalent(node, simplify(node).result)).toBe(true);
+		expect(areEquivalent(node, shown(node))).toBe(true);
 	});
 });
 

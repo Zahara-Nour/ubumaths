@@ -32,7 +32,7 @@ import { divide, multiply, number, parentheses } from '../factory';
 import { flattenSumShallow, type Sign } from '../flatten';
 import { domainChange, tidy } from '../tidy';
 import { hasDecimalLiteral } from '../tidy/decimal';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import { getVariables } from '../eval/substitute';
 import { isPolynomialIn } from '../analysis/expression-classify';
 import { areEquivalent } from '../equivalence';

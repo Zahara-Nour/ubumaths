@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4013 (PR 5 validée, pas commencée)._
+_Mis à jour le 2026-12-13, PR 5 ouverte (`refactor/fusion-moteurs-suppression`)._
 
-- **État** : #4013 mergée, `simplify()` n'a plus d'appelant hors tests ; worktrees et branche de mesure retirés par David · **Prochaine action** : PR 5 validée par David (« oui ») : supprimer le module `simplify/`. (1) `git mv simplify/cost.ts common/cost.ts` **sans changer son contenu** (David : « on ne touche pas »), 6 importeurs (5 de `pedagogical-simplify/`, `eval/exact-value.ts`) ; (2) supprimer `simplify.ts`, `types.ts`, `step-recorder.ts`, `descriptions-fr.ts`, `index.ts`, les tests du module, l'export de `mathAST/index.ts` (garder `computeCost`, `cheapest`) ; (3) reprendre les 29 fichiers de tests qui appellent `simplify()` (`grep -rlE "\bsimplify\(" src`) selon ce qu'ils protègent (`canonicalForm`/`areEquivalent`, `rewrite`, ou suppression), sans affaiblir d'assertion, écarts listés pour David ; (4) docs. Brief prêt pour `mathast-expert` (Opus) ; puis revue Opus, PR, `pr:merger` ; puis clôture (§ 3.13) · **En attente de David** : rien · **Pièges en cours** : étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) ; `sqrt-denominator` ne traite pas `x/(2√x)` ; `√(x²y²)` et `⁴√(x⁴)` non simplifiés, même avec `avec x > 0` (trous du moteur, pas de cas réel, non inscrits) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-suppression`, `refactor/fusion-moteurs-suppression` (créé, vide, à jour de main)
+- **État** : PR 5 (suppression du module `simplify/`, § 3.17) relue par Opus, ouverte, `pr:merger` lancé · **Prochaine action** : après le merge, PR 6 validée par David (« je te suis », § 3.17) : supprimer `common/rewriting-engine.ts` (+ tests, `REWRITING.md`, commentaires) et `cheapest` (dans `cost.ts`), corriger l'en-tête `@module` de `common/cost.ts` ; puis clôture (§ 3.13), avec en futurs chantiers : hyperboliques jamais montrées, `timeoutMs` de `rewrite` sans effet sur un calcul synchrone · **En attente de David** : rien · **Pièges en cours** : étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) ; `sqrt-denominator` ne traite pas `x/(2√x)` ; `√(x²y²)`, `⁴√(x⁴)` non simplifiés ; `areEquivalent(∛x·∛x, ∛(x²))` faux (main aussi, pas de cas réel) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-suppression`, `refactor/fusion-moteurs-suppression`
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -234,8 +234,20 @@ David : « fais une analyse approfondie. il faudrait garder simplify en repli po
 - **Corrections de la revue** (`53c3d4a3f6`) : facteurs proportionnels (`withProportionalFactorsTurned` : `√2 − x = −(x − √2)`, `2x − √2 = 2(x − √2/2)`) → les 2 boutons retrouvés ; i^n réduit (n mod 4) avant la valeur exacte (`i³` → `−i`) ; conditions en texte comme le bouton ; `(√x)²` entre parenthèses, condition toujours vraie tue. Changements restants, justes : `(x²+1)/√(x²+1)` → `√(x²+1)` sur la ligne (domaine inchangé) ; boutons `(x²−1)/(2−2x)` → `−(x+1)/2` (au lieu de `−x/2 − 1/2`), écriture du moteur pédagogique. Suite complète : 46 991 verts.
 - `simplify()` n'a plus d'appelant hors de son module ; le module, son export et ses tests restent (question à part).
 
+### 3.17 PR 5 : suppression du module `simplify/` (branche `refactor/fusion-moteurs-suppression`)
+
+`mathast-expert` (Opus), revue Opus (aucun bloquant).
+
+- `simplify/cost.ts` → `common/cost.ts` **inchangé** (même blob ; son en-tête dit encore `@module mathAST/simplify/cost`) ; `computeCost`, `cheapest` toujours exportés. Supprimés : `simplify.ts`, `types.ts`, `step-recorder.ts`, `descriptions-fr.ts`, `index.ts`, l'export `simplify`/`Simplify*`.
+- Tests repris : forme montrée → `rewrite(…, { toward: 'cleanest' })` (panel réglé comme `.simplifier`, 70 attendus inchangés) ; réponse de `.simplifier` → `simplifyWithCondition().shown` ; calcul → `canonicalForm` ; `abs-sign` → `applyRules`. Colonne `simplify` retirée du panel (`panel-simplifications.md`). 23 tests supprimés (mécanique propre de `simplify()` ou doublons vérifiés par la revue) ; le test d'interruption de `combinations()` est repris sur `match` (`pattern/__tests__/match-interruption.test.ts`, vérifié rouge sans la sortie anticipée).
+- **Écarts de forme** (outil de test, aucun à l'écran : `.simplifier` rendait déjà la même chose sur main, vérifié par la revue) : `x^{1/2}`, `x^{3/2}`, `(4x+1)^{1/2}` restent écrits ; `∛x·∛x·∛x` → `(∛x)³` ; `√(x²)` → `|x|` sans longueur ; `|(AB)|` en mode produit ; `2AB×CD` garde la croix ; `|x−3|` (x < 2) → `−(x−3)` ; identités en π vérifiées par `canonicalForm`.
+- **Questions pour David** (non bloquantes) : (1) `cosh² − sinh² → 1` n'est plus montré nulle part (`enableHyperbolic` jamais demandé en production) ; (2) `rewriteToFixpoint` (`common/rewriting-engine.ts`) et `cheapest` n'ont plus d'appelant hors tests : les garder ? (3) corriger l'en-tête `@module` de `common/cost.ts` (« on ne touche pas ») ?
+- **Décisions de David** (« je te suis », 2026-12-13) : (1) hyperboliques : rien, point ouvert à la clôture ; (2) `rewriteToFixpoint` et `cheapest` supprimés en PR 6 ; (3) en-tête de `cost.ts` corrigé dans la PR 6. `timeoutMs` → futurs chantiers.
+- **Défauts vus, hors PR** : `timeoutMs` de `rewrite` ne coupe pas un calcul synchrone (`setTimeout`) ; `areEquivalent(∛x·∛x, ∛(x²))` faux sur main ; `.simplifier ∛(−(−8))` → `∛8` (depuis #4013, exotique).
+
 ## Historique
 
+- **2026-12-13** — PR 5 : module `simplify/` supprimé, revue Opus, PR ouverte.
 - **2026-12-13** — PR 5 validée ; worktree `fusion-moteurs-suppression` créé ; session relancée avant tout code.
 - **2026-12-13** — Worktrees et branche de mesure retirés par David ; PR 5 (suppression de `simplify/`) proposée.
 - **2026-12-13** — #4013 mergée (PR 4, retrait de `simplify()` de `.simplifier`).

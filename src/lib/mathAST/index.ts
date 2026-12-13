@@ -446,8 +446,7 @@ export * from './normal/index.js';
 // Simplification
 // =============================================================================
 
-export { simplify, computeCost, cheapest } from './simplify';
-export type { SimplifyOptions, SimplifyResult, SimplifyStep, SimplifyPhase } from './simplify';
+export { computeCost, cheapest } from './common/cost';
 
 // =============================================================================
 // Evaluation and Substitution

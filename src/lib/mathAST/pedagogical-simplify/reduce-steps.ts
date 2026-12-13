@@ -38,7 +38,7 @@ import { nodesEqual } from '../pattern/match';
 import { nodesEqual as sameWriting } from '../normal/hash';
 import { describeConditions, tidy, TidyStepRecorder } from '../tidy';
 import { hasDecimalLiteral } from '../tidy/decimal';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import { divRational, equalRational, isNegative, negRational } from '../normal/rational';
 import { readWrittenPolynomial } from './pedagogical-rules/polynomial-identities';
 import { getVariables, substitute } from '../eval/substitute';
