@@ -93,6 +93,11 @@ export interface WorkItem {
 	 * Absent pour une ligne sans exercice Blocs cité.
 	 */
 	citedBlocks?: HomeworkCitedBlocks;
+	/**
+	 * Travail du cahier de texte qui ne fait que citer (fiches, exercices Blocs) : « fait »
+	 * automatique, pas de case à cocher, même si l'état des contenus cités est illisible.
+	 */
+	homeworkAutomatic?: boolean;
 }
 
 /** Ce que la carte d'un travail à faire sait des exercices Blocs qu'il cite. */

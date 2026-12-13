@@ -48,6 +48,10 @@ let teacher: Person;
 let otherTeacher: Person;
 /** Membre actif de K1, à qui `given` est donné par sa classe. */
 let student: Person;
+/** Élève d'une autre classe, sans aucun exercice donné. */
+let outsider: Person;
+/** Ancien membre de K1 (inscription inactive). */
+let formerMember: Person;
 
 /** Exercice privé du prof, donné à K1. */
 let given: string;
@@ -117,11 +121,16 @@ describe('vue resources : branche exercices Blocs (20261213084723)', () => {
 		teacher = await person('teacher');
 		otherTeacher = await person('admin');
 		student = await person('student');
+		outsider = await person('student');
+		formerMember = await person('student');
 
 		const k1 = await TestData.class().withName('5e A blocs ZZ').create();
-		const { error } = await service
-			.from('class_members')
-			.insert([{ class_id: k1.id, student_id: student.id, status: 'active' }]);
+		const k2 = await TestData.class().withName('5e B blocs ZZ').create();
+		const { error } = await service.from('class_members').insert([
+			{ class_id: k1.id, student_id: student.id, status: 'active' },
+			{ class_id: k2.id, student_id: outsider.id, status: 'active' },
+			{ class_id: k1.id, student_id: formerMember.id, status: 'archived' }
+		]);
 		expect(error, 'décor : inscription').toBeNull();
 
 		given = await createExercise('donné', teacher.id, false);
@@ -148,6 +157,18 @@ describe('vue resources : branche exercices Blocs (20261213084723)', () => {
 
 	it('l’élève voit les publics et celui qu’on lui a donné', async () => {
 		expect(await viewIds(student.client)).toEqual([given, othersPublic].sort());
+	});
+
+	it('un élève d’une autre classe ne voit que le public', async () => {
+		expect(await viewIds(outsider.client)).toEqual([othersPublic]);
+	});
+
+	it('un ancien membre de la classe ne voit plus l’exercice donné', async () => {
+		expect(await viewIds(formerMember.client)).toEqual([othersPublic]);
+	});
+
+	it('l’admin ne voit que les publics (et les siens)', async () => {
+		expect(await viewIds(otherTeacher.client)).toEqual([othersPublic, othersPrivate].sort());
 	});
 
 	it('anon ne lit rien de la vue', async () => {

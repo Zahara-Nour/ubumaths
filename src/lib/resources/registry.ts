@@ -166,14 +166,15 @@ function publicWorksheetPath(token: string, worksheetId: string): string {
 	return resolve('/(public)/cahier/[token]/fiche/[id]', { token, id: worksheetId });
 }
 
-/**
- * Lien d'une série : la page relit la série en base et lance la Saisie.
- * Extrait pour la même raison que `teacherChapterPath`.
- */
+/** Page d'un exercice Blocs, la même pour tous : la RLS décide de ce qu'elle montre. */
 function blocklyExercisePath(exerciseId: string): string {
 	return resolve('/(public)/blocs/exercices/[id]', { id: exerciseId });
 }
 
+/**
+ * Lien d'une série : la page relit la série en base et lance la Saisie.
+ * Extrait pour la même raison que `teacherChapterPath`.
+ */
 function seriesLaunchPath(seriesId: string): string {
 	return resolve('/(public)/automaths/serie/[id]', { id: seriesId });
 }

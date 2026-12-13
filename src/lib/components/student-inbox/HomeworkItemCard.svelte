@@ -51,7 +51,7 @@
 
 	const cited = $derived(item.citedWorksheets);
 	const blocks = $derived(item.citedBlocks);
-	const automatic = $derived(Boolean(cited?.automatic || blocks?.automatic));
+	const automatic = $derived(Boolean(item.homeworkAutomatic));
 	const blocksLabel = $derived.by(() => {
 		if (!blocks || blocks.solved === 0) return null;
 		if (blocks.solved === blocks.total && blocks.total === 1) return 'Réussi';

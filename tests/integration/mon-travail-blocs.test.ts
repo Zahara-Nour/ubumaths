@@ -250,6 +250,7 @@ describe('« Mon travail » de l’élève', () => {
 		const carte = await carteDe(id);
 		expect(carte).toMatchObject({
 			status: 'todo',
+			homeworkAutomatic: true,
 			citedBlocks: {
 				automatic: true,
 				notOpen: false,
@@ -291,6 +292,7 @@ describe('« Mon travail » de l’élève', () => {
 		const carte = await carteDe(id);
 		expect(carte).toMatchObject({
 			status: 'todo',
+			homeworkAutomatic: false,
 			citedBlocks: { automatic: false, solved: 1, total: 1 }
 		});
 	});

@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3895._
+_Mis à jour le 2026-12-13, PR 4 (Blocs) en cours, pas encore ouverte._
 
-- **État** : PR 3 mergée (#3895) : raccourci « Ajouter au cahier de texte » sur la page d'une fiche, modes de distribution renommés, brouillon de distribution supprimé si l'activation échoue. Pas de migration. En prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 3 — fait ».
-- **Prochaine action** : les autres types de contenu un par un (phase 0 chacun ; Blocs d'abord, « publier = ouvrir » à confirmer par type).
+- **État** : PR 4 codée et commitée sur `feat/mon-travail-blocs` (citation `[[blocs:`, « fait » au premier essai réussi, « L'ouvrir à la classe », raccourci, modes de « Donner », migration additive `20261213084723_resources_blocs`). Docs système à jour. Relecture (code-reviewer) et audit (security-auditor, aucun bloquant) faits, constats corrigés. Vu à l'écran (port 5177) : carte élève (« Pas encore ouvert », « Réussi »), cahier du prof (« 1 / 6 », bouton « L'ouvrir à la classe » qui marche).
+- **Prochaine action** : relancer `pnpm test:integration tests/integration/resources-blocs.test.ts tests/integration/mon-travail-blocs.test.ts` (tests ajoutés après la relecture, pas encore joués), voir à l'écran le dialogue « Ajouter au cahier de texte » et la page « Donner », puis push, PR, `check:migrations --pr`, `pr:merger`, et `db:migrate` après le merge (4 conditions réunies).
 - **En attente de David** : rien.
-- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; le raccourci relit puis réécrit la liste entière (écrasement possible si la séance est enregistrée au même instant, accepté) ; une distribution activée ne s'efface plus par l'API ; L188 (sujet d'un encadré Évaluation ouvrable à une autre classe) ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
-- **Worktree / branche** : aucun (prochaine PR : `ubumaths-wt-mon-travail-<sujet>` à créer).
-- **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
+- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; serveur de dev de la session sur 5177 (à arrêter par le port) ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors PR ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
+- **Worktree / branche** : `ubumaths-wt-mon-travail-blocs` · `feat/mon-travail-blocs`.
+- **Débloque** : `blockly-suites` (c), PR « publier dans un chapitre = ouvrir » (Q22).
 
 ## 1. Origine
 

@@ -471,9 +471,17 @@ export async function countAutoDoneStudents(
 		const blocksOf = new Map(
 			autoLines.map((line) => [line.id, citedBlocklyExercises(line.content)])
 		);
-		const solvedBlocks = await readSolvedPairs(supabase, studentIds, [
-			...new Set([...blocksOf.values()].flat())
-		]);
+		// Essais Blocs illisibles : seules les lignes qui citent des Blocs perdent leur compte
+		// (elles gardent celui des coches) ; les lignes de fiches seules restent comptées
+		let solvedBlocks: Set<string> | null;
+		try {
+			solvedBlocks = await readSolvedPairs(supabase, studentIds, [
+				...new Set([...blocksOf.values()].flat())
+			]);
+		} catch (cause) {
+			logger.error('[blocs cités] Essais réussis illisibles :', cause);
+			solvedBlocks = null;
+		}
 		const positioned = new Set<string>();
 		if (studentIds.length > 0 && allExercises.size > 0) {
 			// Par pages : PostgREST rend 1 000 lignes au plus (30 élèves × 40 exercices les dépassent)
@@ -495,6 +503,7 @@ export async function countAutoDoneStudents(
 		for (const line of autoLines) {
 			const lineLinks = links.filter((l) => l.homeworkId === line.id);
 			const lineBlocks = blocksOf.get(line.id) ?? [];
+			if (lineBlocks.length > 0 && solvedBlocks === null) continue;
 			const limit = line.dueDate ?? entry.entryDate;
 			const seeing = (members ?? []).filter((m) => m.joined_at.slice(0, 10) <= limit);
 			out[line.id] =
@@ -510,7 +519,7 @@ export async function countAutoDoneStudents(
 										required.length > 0 &&
 										required.every((id) => positioned.has(`${m.student_id}:${id}`))
 									);
-								}) && lineBlocks.every((id) => solvedBlocks.has(`${m.student_id}:${id}`))
+								}) && lineBlocks.every((id) => solvedBlocks?.has(`${m.student_id}:${id}`))
 						).length;
 		}
 	} catch (cause) {

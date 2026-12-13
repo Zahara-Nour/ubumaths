@@ -91,31 +91,33 @@ export async function readStudentHomeworkBlocks(
 	if (allIds.length === 0) return out;
 
 	// Sous la RLS de l'élève : ses affectations à son nom et celles de ses classes actives
-	const [assignments, attempts] = await Promise.all([
+	// Le premier essai réussi de chaque exercice, un par lecture : les essais d'un élève ne
+	// butent jamais sur le plafond de 1 000 lignes de PostgREST
+	const [assignments, ...attempts] = await Promise.all([
 		supabase
 			.from('blockly_exercise_assignments')
 			.select('exercise_id, class_id, student_id')
 			.in('exercise_id', allIds),
-		supabase
-			.from('blockly_exercise_attempts')
-			.select('exercise_id, created_at')
-			.eq('student_id', studentId)
-			.eq('is_correct', true)
-			.in('exercise_id', allIds)
+		...allIds.map((id) =>
+			supabase
+				.from('blockly_exercise_attempts')
+				.select('exercise_id, created_at')
+				.eq('student_id', studentId)
+				.eq('is_correct', true)
+				.eq('exercise_id', id)
+				.order('created_at', { ascending: true })
+				.limit(1)
+		)
 	]);
-	if (assignments.error || attempts.error) {
-		logger.error(
-			'[blocs cités] Affectations ou essais illisibles :',
-			(assignments.error ?? attempts.error)?.message
-		);
+	const failed = assignments.error ?? attempts.find((a) => a.error)?.error;
+	if (failed) {
+		logger.error('[blocs cités] Affectations ou essais illisibles :', failed.message);
 		return out;
 	}
 
 	const firstSolved = new Map<string, string>();
-	for (const row of attempts.data ?? []) {
-		const id = row.exercise_id.toLowerCase();
-		const known = firstSolved.get(id);
-		if (!known || row.created_at < known) firstSolved.set(id, row.created_at);
+	for (const row of attempts.flatMap((a) => a.data ?? [])) {
+		firstSolved.set(row.exercise_id.toLowerCase(), row.created_at);
 	}
 
 	for (const { line, ids } of cited) {

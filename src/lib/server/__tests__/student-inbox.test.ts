@@ -22,7 +22,7 @@ import { getStudentWorkInbox } from '../student-inbox';
 
 interface QueuedResult {
 	data: unknown;
-	error: null;
+	error: { message: string } | null;
 }
 
 /**
@@ -72,6 +72,8 @@ interface MockSupabase {
 	enqueue(table: string, data: unknown): void;
 	/** Réponse d'un appel `.rpc(fn)` ; sans file, `{ data: [], error: null }`. */
 	enqueueRpc(fn: string, data: unknown): void;
+	/** Un appel `.rpc(fn)` en échec. */
+	enqueueRpcError(fn: string, message: string): void;
 	calls(table: string): number;
 }
 
@@ -96,6 +98,11 @@ function createMockSupabase(): MockSupabase {
 		enqueueRpc(fn, data) {
 			const queue = rpcQueues.get(fn) ?? [];
 			queue.push({ data, error: null });
+			rpcQueues.set(fn, queue);
+		},
+		enqueueRpcError(fn, message) {
+			const queue = rpcQueues.get(fn) ?? [];
+			queue.push({ data: null, error: { message } });
 			rpcQueues.set(fn, queue);
 		},
 		enqueue(table, data) {
@@ -1497,6 +1504,17 @@ describe('getStudentWorkInbox — fiche citée par un travail à faire (ADR 0053
 			links: { [FICHE]: null },
 			progress: { done: 0, total: 0 }
 		});
+	});
+
+	it('lecture des fiches en échec : pas de case, « à faire » malgré une ancienne coche', async () => {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(cite, new Date(FIXED_NOW.getTime() - DAY).toISOString())
+		]);
+		mock.enqueueRpcError('get_my_journal_homework_worksheets', 'délai dépassé');
+		const [item] = every(await getStudentWorkInbox(mock.client, STUDENT));
+		expect(item).toMatchObject({ status: 'todo', homeworkAutomatic: true, doneAt: null });
 	});
 
 	it('distribution retenue qui ne lui est pas ouverte : même chose (point 12)', async () => {

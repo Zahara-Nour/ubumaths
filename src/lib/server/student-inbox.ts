@@ -923,8 +923,9 @@ async function fetchHomeworkItems(
 		// Ligne qui ne fait que citer des fiches et des exercices Blocs : « fait »
 		// quand tous le sont, la coche de l'élève ne compte pas (point 4 ; PR 4,
 		// point 2). Sinon, sa coche.
-		const automatic =
-			(worksheets !== undefined || blocklyExercises !== undefined) && isCitationOnly(row.content);
+		// Le texte décide : une ligne qui ne fait que citer n'a jamais de case, même si une
+		// lecture a échoué (elle reste alors « à faire », l'élève ne peut pas cocher à sa place)
+		const automatic = isCitationOnly(row.content);
 		// Une partie citée mais illisible (lecture en échec) compte « à faire »
 		const unread = { doneAt: null };
 		const doneAt = automatic
@@ -956,6 +957,7 @@ async function fetchHomeworkItems(
 							}
 						}
 					: {}),
+				homeworkAutomatic: automatic,
 				source: 'homework' satisfies WorkSource,
 				itemId: row.homeworkId,
 				assignmentId: row.homeworkId,

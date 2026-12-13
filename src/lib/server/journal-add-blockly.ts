@@ -289,10 +289,11 @@ export async function addBlocklyToJournal(
 				};
 			}
 			await undoEntry(supabase, entry);
+			// Archivé ou retiré entre-temps : le refus d'origine (409, 404) dit vrai
 			return {
 				ok: false,
-				status: 500,
-				error: `${NOT_ADDED} : l’exercice n’a pas pu être ouvert à la classe`
+				status: opened.status,
+				error: opened.status === 500 ? `${NOT_ADDED} : ${opened.error}` : opened.error
 			};
 		}
 	}
