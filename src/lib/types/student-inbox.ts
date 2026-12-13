@@ -94,7 +94,12 @@ export interface WorkItem {
 	 */
 	citedBlocks?: HomeworkCitedBlocks;
 	/**
-	 * Travail du cahier de texte qui ne fait que citer (fiches, exercices Blocs) : « fait »
+	 * Travail du cahier de texte qui cite des contrôles (mon-travail PR 6).
+	 * Absent pour une ligne sans contrôle cité.
+	 */
+	citedAssessments?: HomeworkCitedAssessments;
+	/**
+	 * Travail du cahier de texte qui ne fait que citer (fiches, Blocs, contrôles) : « fait »
 	 * automatique, pas de case à cocher, même si l'état des contenus cités est illisible.
 	 */
 	homeworkAutomatic?: boolean;
@@ -110,6 +115,19 @@ export interface HomeworkCitedBlocks {
 	notOpen: boolean;
 	/** Exercices réussis / exercices cités. */
 	solved: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des contrôles qu'il cite. */
+export interface HomeworkCitedAssessments {
+	/** La ligne ne fait que citer (fiches, Blocs, contrôles) : « fait » automatique, pas de case. */
+	automatic: boolean;
+	/** Où mène chaque contrôle cité (id d'évaluation en minuscules) ; `null` : pas encore donné. */
+	links: Record<string, string | null>;
+	/** Un contrôle cité au moins n'est pas encore donné à l'élève. */
+	notGiven: boolean;
+	/** Contrôles terminés (au moins une tentative envoyée) / contrôles cités. */
+	done: number;
 	total: number;
 }
 

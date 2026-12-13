@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4008 et la migration en prod._
+_Mis à jour le 2026-12-13, après #4024._
 
-- **État** : PR 5 (Blocs dans un chapitre) mergée (#4008). Migration `20261213135909_chapitre_exercices_blocs` **en prod** (`supabase db push --include-all` lancé par David le 2026-12-13, avec `20261213144842` de `series-seconde-calcul`) ; vérifié : plus rien en attente, table `chapter_blockly_exercises` présente, RLS active, 4 policies. Code en prod au prochain `deploy:prod` (David). Découpage recompté (§ 5) : points 1 à 4 faits ; fiches (PR 2-3) et Blocs (PR 4-5) faits ; `blockly-suites` (c) livré par #4008.
-- **Prochaine action** : proposer à David le type de contenu suivant, revu « un par un » en phase 0 (ADR 0053) : exercices, Python, contrôles, séries, carnets, constructions, documents. Restes signalés : libellé contenant `]` qui échappe au masque des sujets cachés (PR 1) ; lien élève `[[assessment:…]]` probablement cassé (PR 2).
-- **En attente de David** : rien.
+- **État** : PR 1 à 6 mergées (#4024 : contrôles cités, sans migration). Code en prod au prochain `deploy:prod` (David). Restent les types de contenu revus un par un (ADR 0053) : exercices, Python, séries, carnets, constructions, documents.
+- **Prochaine action** : réponses de David aux trois points posés après #4024 (§ « PR 6 — revues »), puis phase 0 du type suivant.
+- **En attente de David** : (a) index unique sur l'assignation d'un contrôle à une classe (migration) ou limite acceptée ; (b) contrôle sans date limite → la carte tombe dans « Sans échéance » alors que la ligne disait une date ; (c) faut-il cacher aussi les contrôles cités en « sujet » (contrôle surprise) ; (d) type suivant (reco : exercices).
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
 - **Worktree / branche** : aucun (retiré par `pr:merger`).
 
@@ -320,3 +320,51 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - **R6** : « Faire un modèle » n'emporte pas un exercice archivé ; badge « Archivé » aussi dans l'éditeur du modèle.
 - **R7** : badge « Archivé » aussi sur une ligne publiée (test adapté).
 - **Audit** : 3 tests (adhésion archivée, ligne programmée, `delete` élève) ; `published-at-horloge-base` couvre `blockly`.
+
+### Défauts signalés — revus le 2026-12-13
+
+- **Libellé contenant `]`** (audit PR 1) : pas une fuite. Le rendu (`markdown-parser.ts`), la détection des sujets (`citedWorksheetIds`) et le masque (`strip_worksheet_references`, `stripWorksheetReferences`) ont la même grammaire (`[^\]]+`) : `[[worksheet:<id>|A]B]]` n'est reconnu par aucun, donc ni lien ni sujet, juste le texte que le prof a tapé et voit tel quel. L'éditeur et les raccourcis retirent `[`, `]`, `|` des titres. Rien à corriger.
+- **Lien élève `[[assessment:…]]`** : confirmé cassé. `registry.ts` envoie l'id de l'évaluation vers `/dashboard/student/assessments/[id]/results`, qui attend l'id de l'ASSIGNATION → toujours « Contrôle introuvable ». Prod : 0 séance, 0 travail à faire qui cite un contrôle. **David (2026-12-13, « je suis tes recos »)** : réparé dans la PR des contrôles, pas à part.
+
+### PR 6 (contrôles) — phase 0 (posée le 2026-12-13)
+
+**Faits vérifiés** :
+
+- Un contrôle = une série donnée sous une forme (Contrôle blanc ou Course aux nombres), noté, tentatives enregistrées (`evaluations`, `evaluation_assignments`, `test_sessions.evaluation_id`). Il se donne à une classe ou à des élèves choisis (`assignEvaluation`), une fois publié. L'**échéance est celle du contrôle** (`evaluations.deadline`), la même pour tous ses destinataires.
+- Aujourd'hui, un contrôle donné, **à la classe comme à l'élève**, entre dans « Mon travail » (`fetchAssessmentItems`) : lien `/automaths/test?assignment=<assignation>`, ou résultats s'il est fini.
+- Il ne se publie pas dans un chapitre (`ChapterContentType` sans contrôle). Il se cite dans le cahier (`[[assessment:<id de l'évaluation>|…]]`, vue `resources` sur `evaluations` ; le commentaire « ancien assessment » de `registry.ts` est périmé).
+- Prod : **1 contrôle** publié, **jamais donné** ; aucune citation.
+
+**Questions** (message à David du 2026-12-13) : Q28 contrôle donné à la classe : reste dans « Mon travail » (reco : oui, exception aux fiches et Blocs) ; Q29 ligne qui cite un contrôle déjà donné : une seule carte (reco : oui, celle du contrôle, échéance du contrôle) ; Q30 « fait » (reco : au moins une tentative terminée ; ligne mixte = coche) ; Q31 contrôle cité non donné : « Le donner à la classe » dans l'éditeur, carte élève sans lien (reco : oui, comme les fiches) ; Q32 raccourci « Ajouter au cahier de texte » sur la page du contrôle (reco : oui) ; Q33 publication dans un chapitre (reco : non, pas dans cette PR).
+
+**Validé par David (2026-12-13, « je valide »)** : comportements 1–5 ; Q28 → oui, un contrôle donné à la classe reste dans « Mon travail » ; Q29 → une seule carte, celle du contrôle (échéance du contrôle) ; Q30 → « fait » = au moins une tentative terminée, ligne mixte = coche ; Q31 → « Le donner à la classe » dans l'éditeur, ligne sans lien pour l'élève ; Q32 → raccourci « Ajouter au cahier de texte » ; Q33 → pas de publication dans un chapitre. Question d'accès validée (l'élève apprend si le contrôle cité dans une ligne qu'il voit lui est donné ; le prof lit un nombre de plus par ligne ; personne d'autre).
+
+### PR 6 — plan technique (2026-12-13, choix de Claude dans le cadre validé)
+
+- **Calqué sur les Blocs (PR 4, #3959)** : pas de table de liens, pas de migration prévue ; tout se lit dans le texte de la ligne (`citedAssessments`). La citation `[[assessment:<id de l'évaluation>|…]]` existe déjà (vue `resources` sur `evaluations`).
+- **Donné** à l'élève = une assignation du contrôle à la classe de la ligne ou à son nom (lue sous sa RLS), contrôle publié ou archivé (jamais brouillon). Lien : celui de « Mon travail » (`/automaths/test?assignment=…`, résultats s'il est fini et sans reprise) ; sinon texte + « Pas encore donné par ton professeur ».
+- **Lien réparé** : la route élève statique de `assessment` (`registry.ts`) disparaît (elle était fausse) ; le lecteur ubumark reçoit les liens des contrôles cités par le contexte des liens internes, comme les Blocs.
+- **« Ne fait que citer »** : `assessment` rejoint les types suivis. « Fait » d'un contrôle = au moins une tentative terminée (`test_sessions.completed_at`).
+- **Une seule carte (Q29)** : une ligne qui ne fait que citer des contrôles, tous donnés à l'élève, ne fait pas de carte à part dans « Mon travail » (la carte du contrôle suffit). Une ligne mixte garde sa carte cochable.
+- **Prof** : compte « fait » des lignes automatiques étendu aux contrôles ; éditeur : état de chaque contrôle cité (donné / pas encore donné + « Le donner à la classe » / brouillon → refus) ; API de lecture et `give-assessment` (assignation à la classe par `assignEvaluation`, idempotente).
+- **Raccourci** : « Ajouter au cahier de texte » sur la page du contrôle (séance → ligne → assignation ; échec → retour arrière), comme `journal-add-blockly.ts`.
+
+### PR 6 — fait (2026-12-13)
+
+- **Code** : `journal-homework-assessments.ts` (élève : donné / fait / lien ; prof : état par classe, couples élève × contrôle faits, `giveAssessmentToClass`), `journal-add-assessment.ts` (raccourci), `student-inbox.ts` (une seule carte, `citedAssessments`), `countAutoDoneStudents` (contrôles), `homework-citations.ts` (`citedAssessments`, `assessment` suivi), `registry.ts` (lien élève par `assessmentLinks`, plus de route statique fausse) + contexte des liens internes, `HomeworkItemCard`, éditeur (`CitedAssessments`, `cited-assessments`, `give-assessment`), `AddAssessmentToJournalDialog` + `add-assessment`, bouton sur `EvaluationCard`.
+- **Tests** : unitaires (`homework-citations`, `worksheet-line`, `student-inbox`, `journal-homework-assessments`, `HomeworkItemCard`, `registry`, API `cited-assessments` / `give-assessment`) ; intégration `mon-travail-controles` (17, sous RLS réelle ; mutation vérifiée : la suppression de la règle « une seule carte » et du compte « faits » fait tomber 3 tests).
+- **Écarts au plan** :
+  - `registry.ts` : la route élève est une **fonction** (`assessmentLinks` du lecteur, sinon `null`) et non `student: null` ; l'unique différence est que le test « route existe » du registre l'écarte (`NEEDS_READER_CONTEXT`), un test dédié couvre le lien. Effet identique : jamais de lien sans contexte.
+  - « Donné » à l'élève : lu sous sa RLS (`evaluation_assignments`, contrôle publié ou archivé) ; la carte du contrôle de « Mon travail » ne montrant que les **publiés**, la suppression de la carte de la ligne (Q29) exige donné ET publié (`cardsShown`) : un contrôle donné puis archivé laisse la carte de la ligne.
+  - Notification des élèves (comme `[id]/assign`) quand le contrôle vient d'être donné, depuis `give-assessment` et `add-assessment` ; aucune quand il l'était déjà.
+  - Le raccourci vit sur la **carte** du contrôle (`EvaluationCard`, publié seulement), pas sur une page par contrôle (il n'y a que `edit` / `assign` / `results`). Un contrôle archivé n'a pas le bouton (il ne se donne plus) ; l'API accepte de citer un archivé déjà donné.
+  - Mono-professeur : « autre professeur » = l'admin dans les tests ; sous RLS, le contrôle d'un autre est invisible (404 en pratique, 403 dans le code pour le cas visible).
+  - Le prof lit les séances de ses élèves par `test_sessions_select_teacher` (migration `20260928140000`) : pas de migration.
+- **Rouge avant vert** : le code a été écrit avant les tests (pas de preuve rouge d'origine) ; la sensibilité des tests d'intégration a été vérifiée par mutation du code.
+- **Docs mises à jour** : `cours-et-chapitres.md`, `messagerie-et-moderation.md`, `ubumark.md`, `evaluations.md`.
+- **Rendu vu à l'écran** (`pnpm voir`, décor fictif en base de dev, 2026-12-13) : éditeur du prof (« Pas encore donné à la classe » + « Le donner à la classe ») ; « Mon travail » de l'élève avant (deux lignes sans lien, « Pas encore donné par ton professeur ») et après assignation à la classe (ligne qui ne fait que citer disparue, carte du contrôle présente, ligne mixte avec lien et case « Fait ») ; 0 erreur de console.
+
+### PR 6 — revues (2026-12-13)
+
+- **`security-auditor`** : aucun bloquant ; accès conforme à la question validée. Non bloquants : retour arrière du raccourci non testé (→ corrigé, ci-dessous) ; le titre d'un contrôle non donné est dans le texte de la ligne (écrit par le prof, comme à la main) et le masque des sujets cachés ne retire que les fiches, pas les contrôles (déjà le cas sur `main` : à voir seulement si un « contrôle surprise » doit rester secret) ; le 403 dit qu'un contrôle existe (prof et admin seulement, sans effet en mono-prof).
+- **`code-reviewer` (opus)** : aucun bloquant ni important. Mineurs : (1) **limite connue** : rien n'empêche en base deux assignations du même contrôle à la même classe (pas d'unicité sur `evaluation_assignments (evaluation_id, class_id)`, déjà vrai par `[id]/assign`) : deux clics rapprochés depuis deux onglets → deux cartes ; index unique = migration, à poser à David ; (2) **choix conforme au plan** : un contrôle donné à un élève par une AUTRE de ses classes reste « Pas encore donné » sur la ligne de la classe A ; (3) exception imprévue de l'assignation → pas de retour arrière → **corrigé** : `try/catch` dans `journal-add-assessment.ts`, même chemin que le refus ; 2 tests d'intégration (séance créée effacée ; séance existante, liste d'avant remise), rouges sans le correctif, verts avec (19/19).

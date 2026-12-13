@@ -112,7 +112,13 @@ describe('EvaluationCard — contrôle archivé (D22)', () => {
 
 	it('prof, contrôle publié : « Archiver » à côté d’« Assigner » et « Résultats »', async () => {
 		const { container, onArchive } = await renderTeacher('published');
-		expect(buttons(container)).toEqual(['Assigner', 'Résultats', 'Archiver']);
+		// « Ajouter au cahier de texte » : mon-travail PR 6 (contrôle publié seulement)
+		expect(buttons(container)).toEqual([
+			'Assigner',
+			'Ajouter au cahier de texte',
+			'Résultats',
+			'Archiver'
+		]);
 		[...container.querySelectorAll('button')]
 			.find((b) => b.textContent?.includes('Archiver'))!
 			.click();

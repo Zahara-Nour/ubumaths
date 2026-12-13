@@ -1,0 +1,154 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"title": "Cours : un pourcentage, proportion ou évolution",
+	"description": "Choisir : le pourcentage exprime-t-il une proportion (partie / tout) ou une évolution (avant / après) ? Quatre phrases",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "« $30\\,\\%$ des élèves du lycée sont internes. » Dans cette phrase, le pourcentage exprime :\n\n```choix\n- une proportion : une partie comparée à un tout\n- une évolution : une valeur comparée à sa valeur d'avant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les internes (la partie) sont comparés à tous les élèves (le tout) : c'est une **proportion**."
+				]
+			},
+			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à une valeur d'avant ?"
+		},
+		{
+			"statement": "« Les prix ont augmenté de $3\\,\\%$ en un an. » Dans cette phrase, le pourcentage exprime :\n\n```choix\n- une évolution : une valeur comparée à sa valeur d'avant\n- une proportion : une partie comparée à un tout\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les prix de cette année sont comparés à ceux de l'an dernier : c'est une **évolution**."
+				]
+			},
+			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à une valeur d'avant ?"
+		},
+		{
+			"statement": "« La part des filles dans le club est de $52\\,\\%$. » Dans cette phrase, le pourcentage exprime :\n\n```choix\n- une proportion : une partie comparée à un tout\n- une évolution : une valeur comparée à sa valeur d'avant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les filles (la partie) sont comparées à tous les adhérents (le tout) : c'est une **proportion**."
+				]
+			},
+			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à une valeur d'avant ?"
+		},
+		{
+			"statement": "« Le nombre d'abonnés de la chaîne a baissé de $12\\,\\%$. » Dans cette phrase, le pourcentage exprime :\n\n```choix\n- une évolution : une valeur comparée à sa valeur d'avant\n- une proportion : une partie comparée à un tout\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Le nombre d'abonnés est comparé à sa valeur d'avant : c'est une **évolution**."]
+			},
+			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à une valeur d'avant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "proportion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : évolution",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "évolution",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proportion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "proportion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : évolution",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "évolution",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proportion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

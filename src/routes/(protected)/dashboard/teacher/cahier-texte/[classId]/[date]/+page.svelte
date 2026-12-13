@@ -26,8 +26,17 @@
 	import RichTextEditor from '#lib/components/rich-text/RichTextEditor.svelte';
 	import CitedWorksheets from '#lib/components/journal/CitedWorksheets.svelte';
 	import CitedBlocks from '#lib/components/journal/CitedBlocks.svelte';
-	import { citedBlocklyExercises, citedWorksheets } from '#lib/journal/homework-citations.ts';
-	import type { ClassBlocklyState, ClassDistribution } from '#lib/types/journal.ts';
+	import CitedAssessments from '#lib/components/journal/CitedAssessments.svelte';
+	import {
+		citedAssessments,
+		citedBlocklyExercises,
+		citedWorksheets
+	} from '#lib/journal/homework-citations.ts';
+	import type {
+		ClassAssessmentState,
+		ClassBlocklyState,
+		ClassDistribution
+	} from '#lib/types/journal.ts';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
@@ -221,6 +230,37 @@
 		}
 	}
 
+	// --- Contrôles cités (mon-travail PR 6) -------------------------------------
+	/** État de chaque contrôle cité pour la classe (id en minuscules) ; absent : pas encore lu. */
+	let assessmentStates = $state<Record<string, ClassAssessmentState>>({
+		...initialData.citedAssessmentStates
+	});
+	/** Contrôles déjà demandés : une lecture en échec n'est pas relancée à chaque frappe. */
+	const requestedAssessments = new Set<string>();
+
+	/** Lit l'état des contrôles cités qu'on ne connaît pas encore. */
+	async function refreshAssessmentStates() {
+		const unknown = [
+			...new Set(Object.values(homeworkTexts).flatMap((text) => citedAssessments(text)))
+		]
+			.filter((id) => !(id in assessmentStates) && !requestedAssessments.has(id))
+			.slice(0, 50);
+		if (unknown.length === 0) return;
+		for (const id of unknown) requestedAssessments.add(id);
+		try {
+			const res = await fetch('/api/teacher/journal/cited-assessments', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ classId: data.classData.id, assessmentIds: unknown })
+			});
+			if (!res.ok) return;
+			const body = (await res.json()) as { states: Record<string, ClassAssessmentState> };
+			assessmentStates = { ...assessmentStates, ...body.states };
+		} catch {
+			// Information d'appoint : la ligne s'enregistre de toute façon
+		}
+	}
+
 	/**
 	 * Aujourd'hui, en date ISO, pour distinguer une échéance passée.
 	 *
@@ -344,6 +384,7 @@
 		homeworkTexts = Object.fromEntries(homeworkItems.map((h) => [h.key, h.content]));
 		distributions = { ...distributions, ...data.citedDistributions };
 		blocklyStates = { ...blocklyStates, ...data.citedBlocklyStates };
+		assessmentStates = { ...assessmentStates, ...data.citedAssessmentStates };
 	}
 
 	// --- Programme travaillé : bilan en lecture seule --------------------------
@@ -381,6 +422,7 @@
 		scheduleCoverage();
 		void refreshDistributions();
 		void refreshBlocklyStates();
+		void refreshAssessmentStates();
 	}
 
 	// --- Pastilles automatiques et bilan après une pause de frappe (PR 4) -------
@@ -850,6 +892,14 @@
 								states={blocklyStates}
 								onopened={(exerciseId) =>
 									(blocklyStates = { ...blocklyStates, [exerciseId]: 'open' })}
+							/>
+
+							<CitedAssessments
+								content={homeworkTexts[homework.key] ?? homework.content}
+								classId={data.classData.id}
+								states={assessmentStates}
+								ongiven={(assessmentId) =>
+									(assessmentStates = { ...assessmentStates, [assessmentId]: 'given' })}
 							/>
 
 							<div class="space-y-2">

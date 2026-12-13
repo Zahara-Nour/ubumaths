@@ -14,6 +14,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import AddAssessmentToJournalDialog from '#lib/components/journal/AddAssessmentToJournalDialog.svelte';
 	import {
 		FileEdit,
 		Users,
@@ -211,6 +212,8 @@
 						Assigner
 					</Button>
 				{/if}
+				<!-- Le travail de la classe passe par le cahier de texte (ADR 0053, mon-travail PR 6) -->
+				<AddAssessmentToJournalDialog assessmentId={evaluation.id} />
 				{#if onViewResults}
 					<Button variant="outline" size="sm" onclick={onViewResults}>
 						<BarChart3 class="mr-2 h-4 w-4" />

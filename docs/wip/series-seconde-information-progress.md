@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR #4025 ouverte._
+_Mis à jour le 2026-12-13, après #4025._
 
-- **État** : phase 0 validée ; lot écrit (14 neufs, 18 publiés complétés), PR #4025 · **Prochaine action** : après le
-  merge, David crée les 14 brouillons en prod et met à jour les 18 publiés (commandes ci-dessous), puis migration de
-  rangement · **En attente de David** : les deux écritures en prod · **Pièges en cours** : modèle de chapitre en
-  `draft`, lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-information`,
-  `feat/series-seconde-information`.
+- **État** : 14 brouillons créés en prod (ids commités sur la branche), 18 publiés mis à jour (erreurs prévues vérifiées
+  en prod) ; migration de rangement écrite (test rouge sans, vert avec) · **Prochaine action** : `security-auditor`,
+  PR de la migration, merge, `db:migrate` par David, relecture dans `/dev/modeles?noeud=2&statut=draft` ·
+  **En attente de David** : rien pour l'instant · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-information-rangement`,
+  `data/series-seconde-information-rangement`.
 
 ---
 
@@ -193,9 +194,15 @@ Préparation : ses modèles du collège retenus ont déjà leurs erreurs prévue
   « coefficient − 1 » (vaut 0 quand le global est nul : + 25 % puis − 20 %) ; `afbfa8c6` v1 a une troisième erreur
   (dernier pourcentage oublié). PR #4025.
 
+- 2026-12-13 : #4025 mergée (un conflit avec `main` sur la liste des lots, résolu en gardant les deux).
+
 Écritures en prod, par David, après le merge de #4025 (depuis le dépôt principal à jour) :
 
 ```bash
-pnpm tsx scripts/create-questions.ts --dir scripts/questions/2-series-information --publier
-pnpm tsx scripts/update-published-questions.ts --lot series-2de-information --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/questions/2-series-information --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/update-published-questions.ts --lot series-2de-information --publier
 ```
+
+- 2026-12-13 : David a créé les 14 brouillons (create-questions) et mis à jour les 18 publiés (18 modifiés, relus
+  conformes ; `expectedErrors` présents sur les 18 en prod). Ids commités sur la branche de rangement ; migration
+  `20261213202221_questions_2de_information_rangement_tags.sql` : test 600 verts avec, 5 échecs sans.
