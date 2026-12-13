@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4027._
+_Mis à jour le 2026-12-13, après #4027 et `db:migrate`._
 
-- **État** : migration de rangement mergée (#4027 ; vert avec, rouge sans, `security-auditor` sans finding
-  bloquant), seule en attente en prod (`migration list --linked`) · **Prochaine action** : après `db:migrate`,
-  vérifier en prod les 3 brouillons rangés (croissances comparées, TSPE-443), puis relecture par David ;
-  ensuite publication (`publier-lot`), fichier des séries · **En attente de David** : `pnpm db:migrate` depuis le
-  dépôt principal, puis relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` (`4b5a3d83`, `9fb99c64`,
+- **État** : migration de rangement jouée en prod ; les 3 brouillons sont rangés (croissances comparées,
+  TSPE-443), vérifié · **Prochaine action** : lire les verdicts de relecture, corriger, `publier-lot` (simulation),
+  puis fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` (`4b5a3d83`, `9fb99c64`,
   `d4d4ddcc`) · **Pièges en cours** : messages sans exponentielle seule (`\exponentialE`) · **Worktree /
   branche** : aucun (le prochain s'ouvre pour le fichier des séries).
 
@@ -157,3 +155,5 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scr
 - 2026-12-13 : David a lancé les deux écritures (3 créés, 6 modifiés, vérifiés en prod) ; ids commités ; migration de
   rangement générée, test vert avec, rouge sans.
 - 2026-12-13 : #4027 mergée (migration de rangement) ; `db:migrate` demandé à David.
+- 2026-12-13 : `db:migrate` lancé par David (avec la migration de `series-6e-division`, mergée entre-temps) ;
+  3 brouillons rangés, vérifié en prod.
