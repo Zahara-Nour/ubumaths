@@ -181,3 +181,5 @@ Worktree `../ubumaths-wt-boss-ecrans`, branche `feat/boss-ecrans`. Écrans calqu
 - **Q1 — où l'élève trouve la bataille** : le Grand Prix a une carte sur le tableau de bord de l'élève et sur la page « Jeux ». Reco : **une carte « Bataille contre le Czar » au tableau de bord de l'élève, à côté du Grand Prix ; rien sur la page « Jeux »** (le jeu ne se joue qu'avec le prof, en classe).
 - **Q2 — une ou deux PR** : Reco : **une seule PR** (lancement + tableau + page élève) : on ne peut vérifier le tableau qu'avec des élèves qui jouent.
 - **Q3 (écart de la PR 3 à valider)** : le bilan de l'élève = coups + erreurs ; la liste de SES questions manquées n'est gardée nulle part (le Grand Prix non plus) ; il voit chaque correction pendant les 3 s. Reco : **en rester là**.
+
+**Validé par David le 2026-12-13** (« oui ») : comportements ci-dessus ; Q1 carte au tableau de bord de l'élève seulement ; Q2 une seule PR ; Q3 bilan = coups + erreurs.
