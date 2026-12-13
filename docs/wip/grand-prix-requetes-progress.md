@@ -2,20 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, A en PR (revues faites)._
+_Mis à jour le 2026-12-13, après #3988._
 
 - **État** : mesure faite ; C mergée (#3977) ; doublon des cartes mergé (#3981, migration jouée en
-  prod) ; **A codée sur la branche** : une réponse = deux appels à la base autour de la correction
-  (détail : section « A » en bas). Code de C et du doublon pas en prod (aucun `deploy:prod`
-  demandé).
-- **Prochaine action** : CI de la PR, merge,
-  `db:migrate` (migration `20261213113034`, additive), puis **remesurer** une course locale.
-- **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
-  mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
-- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Un test
-  serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals`.
-  `db:migrate` pousse toutes les migrations en attente : `--dry-run --include-all` avant.
-- **Worktree / branche** : `ubumaths-wt-grand-prix-requetes` / `perf/grand-prix-requetes-reponse`.
+  prod) ; **A mergée (#3988)** : une réponse = deux appels à la base autour de la correction
+  (section « A » en bas). **Migration `20261213113034` PAS jouée en prod** : au contrôle, deux
+  migrations d'autres sessions attendaient aussi (`20261213113114`, `20261213113603`), donc arrêt.
+  Aucun code du chantier en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : (1) `pnpm exec supabase db push --linked --dry-run --include-all` ; si
+  `20261213113034` est seule en attente (ou déjà jouée par une autre session), `pnpm db:migrate`
+  ou rien ; (2) **remesurer** une course locale (nouveau worktree, instrumentation de
+  `global.fetch` à refaire, non commitée) et écrire les chiffres ici ; (3) porter à David la
+  décision sur le report des cartes à la fin de la course.
+- **En attente de David** : rien avant la mesure. Leviers 3 et 4 (sécurité) toujours à lui.
+- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. La migration
+  doit être en prod AVANT le `deploy:prod` qui livrera A (le code appelle
+  `grand_prix_answer_context`). `db:migrate` pousse toutes les migrations en attente.
+- **Worktree / branche** : aucun (retiré après #3988).
 
 ## Pourquoi
 
