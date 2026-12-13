@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "601b5a75-e1d0-4fb4-b2f3-b99fcdbb7eca",
 			"title": "2nde · Règles de calcul sur les puissances · Cours",
 			"series_type": "course",
 			"notion": "Puissances : calculs",
@@ -49,6 +51,7 @@
 			]
 		},
 		{
+			"id": "be298e8d-412f-4de6-8e2c-a02c8c1dc4de",
 			"title": "2nde · Règles de calcul sur les puissances · Méthodes",
 			"series_type": "methods",
 			"notion": "Puissances : calculs",
@@ -84,6 +87,7 @@
 			]
 		},
 		{
+			"id": "f014cffe-049a-4d1b-9982-097d36cf8054",
 			"title": "2nde · Règles de calcul sur les puissances · Applications",
 			"series_type": "applications",
 			"notion": "Puissances : calculs",
@@ -138,6 +142,7 @@
 			]
 		},
 		{
+			"id": "0b63492b-dcb5-41d1-ad4d-6feefe058688",
 			"title": "2nde · Puissances de 10 et écriture scientifique · Applications",
 			"series_type": "applications",
 			"notion": "Puissances : calculs",
@@ -167,6 +172,7 @@
 			]
 		},
 		{
+			"id": "3c60c70b-e8a8-4b32-8c0a-d61d8e90cf72",
 			"title": "2nde · Première puissance qui dépasse un seuil · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "boucle non bornée",
@@ -191,6 +197,7 @@
 			]
 		},
 		{
+			"id": "aa211cb3-adf4-4843-8fb5-199d20935bb5",
 			"title": "2nde · Racines carrées · Cours",
 			"series_type": "course",
 			"notion": "Racines carrées : calculs",
@@ -220,6 +227,7 @@
 			]
 		},
 		{
+			"id": "7db11729-5ab1-4a30-8c30-d6ed10878c98",
 			"title": "2nde · Racines carrées · Méthodes",
 			"series_type": "methods",
 			"notion": "Racines carrées : calculs",
@@ -237,6 +245,7 @@
 			]
 		},
 		{
+			"id": "c725e977-e5ff-4f64-8100-c124a2de7bb2",
 			"title": "2nde · Racines carrées · Applications",
 			"series_type": "applications",
 			"notion": "Racines carrées : calculs",
@@ -296,6 +305,7 @@
 			]
 		},
 		{
+			"id": "dad269c5-46b3-4ef9-b915-f804a4f6d3b3",
 			"title": "2nde · Racines carrées · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Racines carrées : calculs",
@@ -313,6 +323,7 @@
 			]
 		},
 		{
+			"id": "d6871212-d12d-40a1-8a3a-bdc0b64642a1",
 			"title": "2nde · Puissances et racines carrées · Bilan",
 			"series_type": "review",
 			"notion": "Nombres et calculs",
@@ -445,6 +456,7 @@
 			]
 		},
 		{
+			"id": "d805fa93-5933-442a-a2ba-06aa40d1cedf",
 			"title": "2nde · Développer et réduire · Cours",
 			"series_type": "course",
 			"notion": "Calcul littéral",
@@ -482,6 +494,7 @@
 			]
 		},
 		{
+			"id": "3d4f0c98-a09b-48d2-ac59-90a26f6ff0a1",
 			"title": "2nde · Développer et réduire · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -533,6 +546,7 @@
 			]
 		},
 		{
+			"id": "c2860eaf-de5b-4974-8386-cca9d06ae3d7",
 			"title": "2nde · Factoriser · Méthodes",
 			"series_type": "methods",
 			"notion": "Calcul littéral",
@@ -550,6 +564,7 @@
 			]
 		},
 		{
+			"id": "de61303f-7f17-4a91-be2e-28da2caddb4f",
 			"title": "2nde · Factoriser · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -568,6 +583,7 @@
 			]
 		},
 		{
+			"id": "ed6518b8-5c97-49fa-af73-01a04408d3e7",
 			"title": "2nde · Expressions fractionnaires · Cours",
 			"series_type": "course",
 			"notion": "expressions fractionnaires",
@@ -598,6 +614,7 @@
 			]
 		},
 		{
+			"id": "b8d4fcfc-0b6e-4e70-9fe2-a7ef40a16184",
 			"title": "2nde · Expressions fractionnaires · Méthodes",
 			"series_type": "methods",
 			"notion": "expressions fractionnaires",
@@ -615,6 +632,7 @@
 			]
 		},
 		{
+			"id": "1046fbb7-3d02-4e7f-b9d1-5fa77dcd5fe5",
 			"title": "2nde · Expressions fractionnaires · Applications",
 			"series_type": "applications",
 			"notion": "expressions fractionnaires",
@@ -669,6 +687,7 @@
 			]
 		},
 		{
+			"id": "9dd23fd1-c1eb-4139-aac2-c5e1e57d6339",
 			"title": "2nde · Expressions fractionnaires · Problèmes",
 			"series_type": "problems",
 			"notion": "expressions fractionnaires",
@@ -692,6 +711,7 @@
 			]
 		},
 		{
+			"id": "0aa0fcab-2c13-446b-8e0c-f819d89c8a52",
 			"title": "2nde · Formules : isoler une variable · Méthodes",
 			"series_type": "methods",
 			"notion": "Calcul littéral",
@@ -709,6 +729,7 @@
 			]
 		},
 		{
+			"id": "55199fd5-c776-4130-a998-d45a2404637a",
 			"title": "2nde · Formules : isoler une variable · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -744,6 +765,7 @@
 			]
 		},
 		{
+			"id": "1afc79c4-06cd-44eb-8183-20a44a206681",
 			"title": "2nde · Choisir la forme adaptée · Méthodes",
 			"series_type": "methods",
 			"notion": "Calcul littéral",
@@ -761,6 +783,7 @@
 			]
 		},
 		{
+			"id": "6059fd75-5e57-43fb-bd03-8356274cc4c5",
 			"title": "2nde · Choisir la forme adaptée · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -784,6 +807,7 @@
 			]
 		},
 		{
+			"id": "ad11ad50-a424-46a4-a525-871c7eecfb53",
 			"title": "2nde · Choisir la forme adaptée · Problèmes",
 			"series_type": "problems",
 			"notion": "Calcul littéral",
@@ -801,6 +825,7 @@
 			]
 		},
 		{
+			"id": "fa9403ff-b632-4b56-bbab-34af66d91140",
 			"title": "2nde · Variables et affectations en Python · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Variables et instructions",
@@ -854,6 +879,7 @@
 			]
 		},
 		{
+			"id": "a644c87b-fb80-4ea7-b387-4f746c9cb826",
 			"title": "2nde · Calcul littéral · Bilan",
 			"series_type": "review",
 			"notion": "Calcul littéral",
@@ -1015,6 +1041,7 @@
 			]
 		},
 		{
+			"id": "195dd303-8317-4ec7-90bd-230fa55bc580",
 			"title": "2nde · Préparation · Puissances (3e)",
 			"section": "Préparation",
 			"items": [
@@ -1041,6 +1068,7 @@
 			]
 		},
 		{
+			"id": "29f1eb3b-b3f5-45b3-9fc6-b7d9d13c1354",
 			"title": "2nde · Préparation · Développer et réduire (3e)",
 			"section": "Préparation",
 			"items": [

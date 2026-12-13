@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries écrit._
+_Mis à jour le 2026-12-13, séries écrites en prod._
 
-- **État** : 11 neufs publiés ; fichier `scripts/series/chapitres/2-calcul-algebrique.json` (27 séries) généré, simulé
-  contre la prod (27 prêtes, 0 refus, 0 chapitre lié) et essayé en local · **Prochaine action** : David lance
-  `creer-series-chapitre --publier` sur le fichier du worktree, puis vérification en prod, commit des ids, PR, merge,
-  journal d'année · **En attente de David** : `creer-series-chapitre --publier` · **Pièges en cours** : modèle de
-  chapitre en `draft`, lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-calcul-fichier`,
-  `feat/series-seconde-calcul-fichier`.
+- **État** : 27 séries enregistrées en prod par David, rattachées au modèle (2 en section Préparation), ids dans
+  `scripts/series/chapitres/2-calcul-algebrique.json` · **Prochaine action** : merger la PR du fichier, puis cocher le
+  ch. 4 dans `docs/wip/seconde-progress.md` et archiver ce journal · **En attente de David** : rien · **Pièges en
+  cours** : modèle de chapitre en `draft`, lié à aucune classe (0 publication) · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-calcul-fichier`, `feat/series-seconde-calcul-fichier`.
 
 ---
 
@@ -217,3 +216,6 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
   publiés en local ; 10 modèles absents de la base locale ôtés de la copie, d'où une série vide ôtée) : 26 enregistrées,
   rattachées, publiées ; relance = 0 écriture ; vu côté prof (iPhone, `pnpm voir`) : Préparation, deux parties, groupes,
   bilan en fin de partie, 0 erreur de console.
+- 2026-12-13 : `creer-series-chapitre --publier` lancé par David : 27 enregistrées, 27 rattachées, 0 publication
+  (0 chapitre lié). Vérifié en prod : 27 séries, 27 rattachements au modèle, 2 en section Préparation (sans type),
+  0 série typée sans notion ni partie, 192 questions comme le fichier.
