@@ -162,7 +162,7 @@ Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111
 | 1   | Nombres décimaux              | ✅ 18 (`6-nombres-decimaux.json`)            | `series-6e-decimaux`         |
 | 2   | Opérations sur les décimaux   | ✅ 20 (`6-operations-sur-les-decimaux.json`) | `series-6e-operations`       |
 | 3   | Cercle                        | ✅ 16 (`6-cercle.json`)                      | `series-6e-cercle`           |
-| 4   | Division                      | à faire                                      | `series-6e-division`         |
+| 4   | Division                      | en cours (composition proposée)              | `series-6e-division`         |
 | 5   | Fractions                     | à faire                                      | `series-6e-fractions`        |
 | 6   | Angles                        | à faire                                      | `series-6e-angles`           |
 | 7   | Proportionnalité              | à faire                                      | `series-6e-proportionnalite` |
