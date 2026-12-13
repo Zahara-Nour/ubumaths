@@ -159,7 +159,11 @@ changent le domaine passent au bouton « Simplifier pour … ». La réponse de 
 `simplifyWithCondition` (`under-condition.ts`), qui y ajoute la simplification SOUS CONDITION que
 `avec` / `dans` permettent ; `.développer` s'en sert pour dire « On peut simplifier davantage pour x ≠ … » quand `tidy` seul n'y arrive pas, V152, 2026-12-07 ; le même fichier porte `erasedRestriction`, la restriction
 que `.dériver` dit avec sa réponse, `1/x, pour x > 0`) : le domaine gardé, pas
-la colonne `simplify` ni `auto` telles quelles. Le calcul du bouton est fini sous condition
+la colonne `simplify` ni `auto` telles quelles. Sans étape du moteur pédagogique, l'expression
+reste écrite, sauf un calcul de nombres (`10!/6!` → `5040`, `arctan(1)` → `π/4`, `1/(√2−1)` → `1 + √2` ;
+`1 − 1/e` et `0,5π` restent) : la
+colonne `simplify` n'est plus montrée en repli (`without-steps.ts`, chantier fusion-moteurs,
+2026-12-13, ADR 0007) ; un calcul interne la demande (`withoutSteps: 'computed'`). Le calcul du bouton est fini sous condition
 (`finish.ts`, 2026-11-29 : `ln(6x) − ln(2x)` → `ln 3`, pour x > 0) et `e^{ln a} = a` se lit
 avant l'intérieur (`e^{\ln(x^2)}` → `x^2` sans passer par `2 ln x`, L63). Hors panel : aucune
 ligne ci-dessus ne change.

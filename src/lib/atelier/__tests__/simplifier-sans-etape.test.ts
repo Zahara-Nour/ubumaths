@@ -1,7 +1,7 @@
 /**
  * `.simplifier` sans étape du moteur pédagogique (chantier `fusion-moteurs`,
- * décision de David du 2026-12-13, ADR 0007) : l'expression reste écrite, sauf
- * un calcul de nombres dont le résultat s'écrit simplement. Avant, le moteur de
+ * décisions de David du 2026-12-13, ADR 0007) : l'expression reste écrite, sauf
+ * un calcul de nombres (sans lettre) dont le résultat est un nombre exact. Avant, le moteur de
  * calcul répondait sans rien expliquer (`7y(9−2y)` → `63y − 14y²`).
  * Entrées : relevé du repli sur les tests et les modèles (journal § 3.1).
  */
@@ -34,10 +34,12 @@ describe('.simplifier sans étape : l’expression reste écrite', () => {
 		['0{,}25n+45', '0.25 n + 45', '0{,}25 n + 45'],
 		// Racine chassée du dénominateur
 		['\\frac{1}{\\sqrt{x}}', '\\dfrac{1}{\\sqrt{x}}'],
-		// Sans lettre, mais le résultat n'est pas un nombre simple
-		['\\frac{1}{\\sqrt2-1}', '\\dfrac{1}{\\sqrt{2} - 1}'],
+		// Sans lettre, mais le résultat garde une fonction (famille E)
 		['3\\ln(4)', '3 \\ln\\left( 4 \\right)'],
+		// Un nombre exact réécrit sans raccourcir (famille C)
 		['5^{1/3}', '5^{\\dfrac{1}{3}}'],
+		// Un décimal tapé reste décimal : pas de fraction (David, 2026-12-13)
+		['0{,}5\\times\\pi', '0.5 \\pi', '0{,}5 \\pi'],
 		// Le pourcentage ne se perd plus (`100 %` donnait `1`)
 		['100\\%', '100\\,\\%'],
 		['\\frac{200}{7}\\%', '\\left( \\dfrac{200}{7} \\right)\\,\\%'],
@@ -55,10 +57,16 @@ describe('.simplifier sans étape : un calcul de nombres montre le nombre', () =
 		['\\frac{10!}{6!}', '5040'],
 		['\\binom{10}{2}', '45'],
 		['\\frac{3+i}{2-i}', '1 + \\imaginaryI'],
-		['2^{1/3}-\\sqrt[3]{2}', '0']
-	])('%s → %s', (expression, latex) => {
+		['2^{1/3}-\\sqrt[3]{2}', '0'],
+		// Un nombre exact avec racines et π (David, 2026-12-13 : relecture de la PR)
+		['\\frac{1}{\\sqrt2-1}', '1 + \\sqrt{2}'],
+		['\\arctan(1)', '\\dfrac{\\pi}{4}'],
+		['\\arcsin(1/2)', '\\dfrac{\\pi}{6}'],
+		// Un calcul de décimaux rend un décimal
+		['0{,}5+0{,}25', '0.75', '0{,}75']
+	])('%s → %s', (expression, latex, atelier = latex) => {
 		expect(registreAnswer(expression)).toBe(latex);
-		expect(atelierLine(expression)).toBe(latex);
+		expect(atelierLine(expression)).toBe(atelier);
 	});
 });
 
