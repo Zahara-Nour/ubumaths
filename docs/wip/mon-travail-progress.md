@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 6 (contrôles) revue, prête à ouvrir._
+_Mis à jour le 2026-12-13, après #4024._
 
-- **État** : PR 1 à 5 mergées, migration `20261213135909` en prod. PR 6 (contrôles cités) codée, revue (`code-reviewer` opus, `security-auditor` : aucun bloquant), rendu vu à l'écran ; pas de migration.
-- **Prochaine action** : après le merge de la PR 6, poser à David les limites connues (§ « PR 6 — revues ») puis le type de contenu suivant (exercices, Python, séries, carnets, constructions, documents).
-- **En attente de David** : rien de bloquant ; à lui dire : contrôle sans date limite → la ligne qui ne fait que le citer disparaît et la carte du contrôle tombe dans « Sans échéance ».
+- **État** : PR 1 à 6 mergées (#4024 : contrôles cités, sans migration). Code en prod au prochain `deploy:prod` (David). Restent les types de contenu revus un par un (ADR 0053) : exercices, Python, séries, carnets, constructions, documents.
+- **Prochaine action** : réponses de David aux trois points posés après #4024 (§ « PR 6 — revues »), puis phase 0 du type suivant.
+- **En attente de David** : (a) index unique sur l'assignation d'un contrôle à une classe (migration) ou limite acceptée ; (b) contrôle sans date limite → la carte tombe dans « Sans échéance » alors que la ligne disait une date ; (c) faut-il cacher aussi les contrôles cités en « sujet » (contrôle surprise) ; (d) type suivant (reco : exercices).
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
-- **Worktree / branche** : `ubumaths-wt-mon-travail-controles` / `feat/mon-travail-controles`.
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## 1. Origine
 
