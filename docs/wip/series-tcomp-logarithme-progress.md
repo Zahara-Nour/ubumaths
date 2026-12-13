@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition proposée._
+_Mis à jour le 2026-12-13, composition validée._
 
-- **État** : découpage et composition proposés (page à cocher publiée) · **Prochaine action** : à la validation,
-  phase 0 du lot (15 neufs + erreurs prévues de 36 publiés) · **En attente de David** : composition et questions 1 à 5
-  · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition et questions 1 à 5 validées par David (« je valide ») · **Prochaine action** : écrire la
+  phase 0 du lot (15 neufs N1…N15 de la composition + erreurs prévues des 36 publiés), la proposer à David ·
+  **En attente de David** : rien (la phase 0 n'est pas encore écrite) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (journal sur `main`) ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -73,6 +74,13 @@ Une série dépasse la dizaine : Équations et inéquations avec ln · Applicati
    Suites). Recommandation : oui.
 5. 723779c8 et 7f13ca89 restent rangés sous Dérivation. Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« je valide » : composition validée ; **1. oui** (série Algorithmes Briggs et Brouncker) ; **2. oui**
+(`niveauxAcceptes: ["T_SPE"]`) ; **3. oui** (Préparation, `niveauxPreparation: ["1_SPE"]`) ; **4. oui** (bilans :
+Fonctions, Logarithmes, Fonctions) ; **5. oui** (723779c8 et 7f13ca89 non déplacés).
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
+- 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot à écrire.
