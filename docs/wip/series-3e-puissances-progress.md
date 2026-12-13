@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3935._
+_Mis à jour le 2026-12-13, migration de rangement en PR._
 
-- **État** : lot des 18 modèles mergé (#3935), fichiers dans `scripts/questions/3-series-puissances/` · **Prochaine
-  action** : après la création des brouillons en prod, commiter les ids, générer la migration de rangement
-  (`migration-rangement.ts`), test rouge sans elle, `security-auditor`, PR · **En attente de David** : la commande
-  `create-questions --publier` (chemin absolu du worktree) · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : `ubumaths-wt-series-3e-puissances`, `data/series-3e-puissances-rangement`.
+- **État** : 18 brouillons en prod ; migration `20261213003538` (rangement + tags) vérifiée rouge sans / verte avec ·
+  **Prochaine action** : merge de la PR, `migration list --linked`, puis `db:migrate` par David, vérifier en prod,
+  relecture dans `/dev/modeles` · **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : 0
+  chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-3e-puissances`,
+  `data/series-3e-puissances-rangement`.
 
 ---
 
@@ -153,3 +153,8 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   sur un brouillon ; prendre `/dashboard/admin/questions/<id>/preview` avec `--compte admin`.
 - 2026-12-13 : #3935 mergée (lot des 18 modèles). Worktree de rangement ouvert sur `origin/main`
   (`data/series-3e-puissances-rangement`). Création des brouillons en prod demandée à David.
+- 2026-12-13 : 18 brouillons créés en prod par David (A1 `9fd3475d` … M8 `36de0e53`, ids dans les fichiers).
+  Migration de rangement générée (3-004 → « définition », 3-005 → « produit de puissances », 3-052 → « quotient de
+  puissances », 3-006 et 3-007 → « notation scientifique ») ; `migrations-rangement-tags.test.ts` vert avec (514
+  passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique aux migrations sœurs, additive, aucun accès élargi).
