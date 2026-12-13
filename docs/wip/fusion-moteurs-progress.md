@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR « étapes » prête, ouverte._
+_Mis à jour le 2026-12-13, après #3949._
 
-- **État** : phase 0 validée ; PR 1 écrite mais bloquée (§ 3.5) ; PR « étapes » écrite et commitée, non poussée (§ 3.6) · **Prochaine action** : CI et merge de la PR « étapes » (§ 3.6) ; puis nouvelle mesure (entrées fabriquées par la session), puis PR 1 · **En attente de David** : rien · **Pièges en cours** : un worktree temporaire de preuve rouge reste enregistré (`…/scratchpad/wt-rouge`, retrait = `git worktree remove --force`, liste `ask` : le laisser à David) ; la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : PR 1 `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, 4 commits non poussés) ; étapes `../ubumaths-wt-fusion-moteurs-etapes` (`feat/fusion-moteurs-etapes`)
+- **État** : phase 0 validée (§ 3.4) ; PR « étapes » **#3949 mergée** (§ 3.6 : parenthèse à somme intérieure, même dénominateur pour `.simplifier` seul et strictement plus court, `(x²)^{1/2} = |x|`, L3) ; PR 1 (repli de `.simplifier` : l'expression reste écrite sauf calcul de nombres) écrite, bloquée jusqu'ici (§ 3.5) · **Prochaine action** : dans `../ubumaths-wt-fusion-moteurs`, `git merge origin/main` (journal : garder celui de main), relancer les 5 tests cassés du § 3.5, refaire la mesure en y ajoutant les entrées fabriquées par la session (suites, fonctions), puis revue Opus et PR 1 · **En attente de David** : rien · **Pièges en cours** : un worktree temporaire de preuve rouge reste enregistré (`…/scratchpad/wt-rouge`, retrait = `git worktree remove --force`, liste `ask` : le laisser à David) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée ; l'ancienne branche distante est supprimée)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -105,3 +105,4 @@ CI #3949 rouge une 2ᵉ fois (V163, `.variations` de 2ⁿ/n¹⁰⁰ hors délai)
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
+- **2026-12-13** — #3949 mergée (étapes du moteur pédagogique ; deux CI rouges corrigées : dérivées, V163).
