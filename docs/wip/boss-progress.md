@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13 : ADR 0056 sur `main`, rien de codé._
+_Mis à jour le 2026-12-13, après #3982._
 
-- **État** : découpage validé par David le 2026-12-13. PR 1 (extraction du code commun du Grand Prix) en cours sur `feat/boss`.
-- **Prochaine action** : PR 1 : code écrit et vérifié (typecheck, 64 tests d'intégration verts) mais **pas encore commité** dans le worktree ; revue `code-reviewer` (Opus) lancée le 2026-12-13 : si son résultat est perdu, la relancer sur le diff, corriger, commiter, ouvrir la PR, CI, merger. Puis PR 2 (base) : phase 0 en français à faire valider avant le SQL.
+- **État** : phase 0, maquette, architecture et accès tranchés (ADR 0056). PR 1 (extraction du code commun du Grand Prix dans `src/lib/server/class-game/`) mergée : #3982.
+- **Prochaine action** : PR 2 (base). Créer le worktree `../ubumaths-wt-boss-base` (branche `feat/boss-base`), puis écrire la phase 0 de la PR 2 en français (nominal / limite / erreur : lancer, rejoindre, départ, répondre, arrêter, abandonner, signaler) et la faire valider par David avant tout SQL.
 - **En attente de David** : rien.
-- **Pièges en cours** : le code du Grand Prix bouge encore (chantier `grand-prix-requetes`, #3977 mergée le 2026-12-13) : relire `src/lib/server/grand-prix/` sur `origin/main` juste avant l'extraction.
-- **Worktree / branche** : `../ubumaths-wt-boss` · `feat/boss`.
+- **Pièges en cours** : `recordGameAnswer` prend `ServerTraceColumns['place']` (`'evaluation' | 'grand_prix'`) : le lieu de la bataille élargit ce type ET le CHECK de `skill_attempts` ; vérifier chaque branche sur `place` (union élargie). `drawGameQuestions` prend `maxRounds` explicite.
+- **Worktree / branche** : aucun (celui de la PR 1 est retiré).
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
