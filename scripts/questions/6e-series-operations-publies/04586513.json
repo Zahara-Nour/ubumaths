@@ -1,0 +1,145 @@
+{
+	"id": "04586513-034d-4503-8eb8-e8a3789000b9",
+	"title": "Multiplier par $0.5$",
+	"description": "Un nombre décimal",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 15,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2|4|6|8"
+			},
+			{
+				"name": "b",
+				"expression": "digits:1"
+			},
+			{
+				"name": "c",
+				"expression": "eval:a+b/10;d"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "c*0.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{eval:c;d}} \\times 0.5 &= {{eval:c;d}} \\div 2 \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "0.5*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} 0.5 \\times {{eval:c;d}} &= {{eval:c;d}} \\div 2 \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4.15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "8.3"
+			},
+			"description": "8,3 × 0,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4{,}15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "8.3"
+			},
+			"description": "virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1{,}05"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2.1"
+			},
+			"description": "v1 2,1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3.4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6.8"
+			},
+			"description": "v1 point",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4.3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "8.3"
+			},
+			"description": "moitié de 8 + 0,3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16{,}6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "8.3"
+			},
+			"description": "double au lieu de moitié",
+			"variationIndex": 1
+		}
+	]
+}

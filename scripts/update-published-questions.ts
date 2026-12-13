@@ -31,8 +31,8 @@
  *          resoudre-graphique-droite-3, somme-vecteurs-2de, triangle-cm-6, blockly-6-210,
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
- *          decimaux-erreurs-6, series-2de-arithmetique, series-2de-calcul, binomiale-erreurs-tcomp,
- *          geometrie-reperee-erreurs-1spe
+ *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
+ *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -289,6 +289,46 @@ const DECIMAUX_ERREURS_6: readonly string[] = [
 	'e75cb1a3-56f6-4498-b6bf-06e852b3252d' // 6 « Arrondir un nombre décimal »
 ];
 
+/** Chantier `series-6e-operations` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « Opérations sur les décimaux » (6e) ; rien d'autre ne change */
+const OPERATIONS_ERREURS_6: readonly string[] = [
+	'04586513-034d-4503-8eb8-e8a3789000b9', // 6 « Multiplier par 0.5 »
+	'0a93ac99-aa32-4471-9ce2-7180278d737b', // 6 « Additionner par regroupements »
+	'0fad085e-0c6d-4f2f-901e-2b57701431a2', // CM2 « Multiplier un nombre décimal par 5 »
+	'32b7a9bc-300c-44a1-af0d-a811ca688eb2', // 6 « Problèmes de produits décimaux »
+	'341cdac0-a149-438b-a1a4-ec9255fbca1c', // 6 « Multiplier par 0.5 »
+	'3c40e59b-cde5-4eab-85b5-f8bd0f91ed80', // 6 « Calculer un produit »
+	'4643ed4a-4cb9-456f-bc7b-a36c99b8290a', // CM2 « Multiplier deux multiples de 10 »
+	'4a097db2-5c7e-47d7-8e1b-7a7edd746363', // 6 « Multiplier par 0.001 »
+	'4aa51892-3278-4b1d-af37-dbfc4e1ae5f1', // 6 « Identifier une instruction dans un programme »
+	'4b0b03b7-3b46-4531-aaca-44ab04b13d1c', // 6 « Soustraire des nombres décimaux »
+	'4b543657-6739-4183-8959-32f282fa826f', // 6 « Calculer astucieusement un produit »
+	'571ca739-e3be-47de-b431-e888a9e46f18', // 6 « Calculer un produit »
+	'6268eb21-1b8e-4264-953c-0c1abdcd6dc7', // 6 « Placer la virgule dans le produit »
+	'6a16303a-acb1-46c4-aed2-ebae62cb5c32', // 6 « Calculer une différence »
+	'6adcd053-17ce-40f7-9da7-92ab8d2d27e0', // 6 « Additionner des décimaux en regroupant »
+	'7607426e-7e1e-4312-a1ee-d3c70a64764d', // 6 « Multiplier par 2.5 »
+	'7c1f54d2-88f4-4101-9fec-a3835165569c', // 6 « Multiplier par 0.1 »
+	'7d57fb3b-a050-4920-8231-e5ac609fa07d', // 6 « Calculer une différence »
+	'814a46a9-2f73-4b2d-91e4-2052fc425b53', // 6 « Calculer un produit »
+	'819df2a9-5dd9-40c5-9525-c68e626c04b6', // CM2 / 6 « Calculer un produit »
+	'85c1b573-a1f7-438f-966b-f43dc34f32e4', // 6 « Ajouter 0,9 ; 1,9 ; 2,9 en compensant »
+	'918598f5-d7b0-43f8-b679-f69ab2039134', // 6 « Calculer astucieusement un produit »
+	'9826af8b-0ba0-4c43-b9ed-dd6ccf552723', // 6 « Calculer astucieusement un produit »
+	'a2ba4759-4bfb-419c-92d3-7f4b5411982c', // 6 « Soustraire 0,9 ; 1,9 ; 2,9 en compensant »
+	'b586bdf8-0b7b-452b-9fe5-a7f3d6da456a', // 6 « Additionner des nombres décimaux »
+	'bac3e110-94a4-459e-a0a1-238c60266555', // 6 « Multiplier par 0.01 »
+	'd3348c15-81a2-481b-bbe5-aa2ef1bc56c0', // 6 « Multiplier par 0.1 »
+	'ddbce820-5e75-4a7a-832e-33980cd4b43a', // 6 « Calculer un produit »
+	'e1b540fa-1be8-4993-a731-e536eac64c3e', // 6 « Calculer un produit »
+	'e3d87166-f0cb-4a9a-ab24-6377e612cfeb', // 6 « Multiplier par 0,1, c'est diviser par 10 »
+	'e8db6091-2d87-4f76-aab4-af17aa3071f3', // 6 « Multiplier par 1.5 »
+	'eca617ae-eaae-4dcb-b37b-1c27cecfc31c', // CM2 « Retirer des unités d'un seul rang »
+	'f1295102-f779-4e3a-adcb-4072410a2f99', // 6 « Exécuter un programme pour un nombre de départ »
+	'f5651c7d-363a-48fa-bf62-3cff037076ef', // 6 « Un produit de décimaux par l'aire »
+	'ff3ee576-e032-4c82-a428-9f49f046c313' // CM2 « Calculer une somme »
+];
+
 /** Chantier `series-seconde-arithmetique` : erreurs prévues sur les cases d'écriture des
  *  modèles publiés repris dans les séries « Multiples et diviseurs » (2de) */
 const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
@@ -456,6 +496,10 @@ const LOTS: Record<string, Lot> = {
 	'decimaux-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-decimaux-erreurs',
 		cibles: DECIMAUX_ERREURS_6
+	},
+	'operations-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-operations-erreurs',
+		cibles: OPERATIONS_ERREURS_6
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',

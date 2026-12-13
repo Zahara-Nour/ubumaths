@@ -1,0 +1,151 @@
+{
+	"id": "6268eb21-1b8e-4264-953c-0c1abdcd6dc7",
+	"title": "Placer la virgule dans le produit",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*d:10^(a+b-2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*d:10^(a+b-1);d}}",
+							"message": "Il y a trop de chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+							"label": "Un chiffre de trop après la virgule"
+						},
+						{
+							"answer": "{{eval:c*d:10^(a+b-3);d}}",
+							"message": "Il manque des chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+							"label": "Un chiffre de moins après la virgule"
+						}
+					]
+				}
+			],
+			"statement": "La virgule a été oubliée dans le produit. Réécris le produit en rajoutant la virgule.\n\n$${{eval:c:10^(a-1);d}}*{{eval:d:10^(b-1);d}}={{eval:c*d}}$$\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:10^(a-1)}}..{{eval:10^a-1}}!m(10)"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:10^(b-1)}}..{{eval:10^b-1}}!m(10)"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c:10^(a-1)*d:10^(b-1);d"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:c:10^(a-1);d}}*{{eval:d:10^(b-1);d}}"
+				}
+			],
+			"conditions": ["mod(c*d,10)!=0"],
+			"correction": {
+				"steps": [
+					"Il y a $\\textcolor{{{color:primary.0}}}{{{eval:a-1}}\\text{ décimale(s)}}$ dans ${{eval:c:10^(a-1);d}}$  et $\\textcolor{{{color:primary.0}}}{{{eval:b-1}}\\text{  décimale(s)}}$ dans ${{eval:d:10^(b-1);d}}$, donc il y a en tout $\\textcolor{{{color:primary.0}}}{{{eval:a+b-2}} \\text{ décimales}}$  dans ${{solution}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["54{,}510\\,411"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "4",
+				"c": "9859",
+				"d": "5529"
+			},
+			"description": "54,510 411",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["54{,}510411"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "4",
+				"b": "4",
+				"c": "9859",
+				"d": "5529"
+			},
+			"description": "sans espace dans la partie décimale",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5\\,451{,}0411"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "4",
+				"c": "9859",
+				"d": "5529"
+			},
+			"description": "virgule mal placée : 5 451,0411",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4{,}08"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "12",
+				"d": "34"
+			},
+			"description": "1,2 × 3,4 = 4,08",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Il y a trop de chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "23",
+				"d": "14"
+			},
+			"answers": ["0{,}322"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trop de chiffres après la virgule : compte ceux des deux facteurs ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque des chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "23",
+				"d": "14"
+			},
+			"answers": ["32{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des chiffres après la virgule : compte ceux des deux facteurs ensemble."
+			}
+		}
+	]
+}
