@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-331"
+	},
+	"title": "Méthode : quel calcul pour un point de la courbe ?",
+	"description": "Selon ce qu'on connaît d'un point : appartenance, ordonnée, abscisses, au-dessus ou en dessous",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=x^3-2x$. Pour savoir si le point $A(2\\,;4)$ appartient à sa courbe $\\mathcal{C}_f$, que fait-on ?\n\n```choix\n- On calcule $f(2)$ et on compare le résultat à $4$.\n- On calcule $f(4)$ et on compare le résultat à $2$.\n- On résout l'équation $f(x)=2$.\n- On vérifie que $4=2\\times2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(2\\,;4)\\in\\mathcal{C}_f$ si et seulement si $f(2)=4$ : on calcule l'image de l'**abscisse** et on la compare à l'**ordonnée**."
+				]
+			},
+			"hint": "Sur la courbe, l'ordonnée est l'image de l'abscisse."
+		},
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=x^3-2x$. Pour trouver l'ordonnée du point de $\\mathcal{C}_f$ d'abscisse $-3$, que fait-on ?\n\n```choix\n- On calcule $f(-3)$.\n- On résout l'équation $f(x)=-3$.\n- On calcule $f(3)$.\n- On résout l'équation $f(x)=0$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée d'un point de la courbe est l'image de son abscisse : $y=f(-3)$.",
+					"Résoudre $f(x)=-3$ donnerait les abscisses des points d'**ordonnée** $-3$."
+				]
+			},
+			"hint": "On connaît l'abscisse : que donne la formule ?"
+		},
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=x^3-2x$. Pour trouver les abscisses des points de $\\mathcal{C}_f$ d'ordonnée $5$, que fait-on ?\n\n```choix\n- On résout l'équation $f(x)=5$.\n- On calcule $f(5)$.\n- On résout l'équation $f(x)=0$.\n- On calcule $f(5)$ et $f(-5)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point $M(x\\,;5)$ est sur la courbe quand $f(x)=5$ : on cherche les $x$, donc on résout une équation."
+				]
+			},
+			"hint": "On connaît l'ordonnée et on cherche l'abscisse : on cherche des antécédents."
+		},
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=x^3-2x$. Pour savoir si le point $A(1\\,;3)$ est au-dessus ou en dessous de $\\mathcal{C}_f$, que fait-on ?\n\n```choix\n- On calcule $f(1)$ : si $3>f(1)$, $A$ est au-dessus de la courbe ; si $3<f(1)$, il est en dessous.\n- On calcule $f(1)$ : si $f(1)>3$, $A$ est au-dessus de la courbe.\n- On calcule $f(3)$ et on le compare à $1$.\n- On compare $1$ et $3$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse $1$ est $(1\\,;f(1))$ ; $A$ a la même abscisse. On compare les **ordonnées** : $3$ et $f(1)$."
+				]
+			},
+			"hint": "Compare $A$ au point de la courbe qui a la même abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(2) comparé à 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(4) comparé à 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4 = 2 × 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(−3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = −3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(x) = 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(5)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(5) et f(−5)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "comparer 3 à f(1)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens inversé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(3) comparé à 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 et 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

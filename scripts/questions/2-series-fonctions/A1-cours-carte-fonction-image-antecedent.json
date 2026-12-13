@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-325"
+	},
+	"title": "Cours : fonction, image et antécédent",
+	"description": "Carte de cours : fonction, image (une seule), antécédents (aucun, un ou plusieurs)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une fonction ? Que sont l'image et un antécédent d'un nombre ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **fonction** $f$ associe à chaque nombre $x$ de son ensemble de définition **un seul** nombre, noté $f(x)$. On écrit $f : x\\mapsto f(x)$.",
+					"$f(x)$ est l'**image** de $x$ par $f$ ; $x$ est **un antécédent** de $f(x)$.",
+					"Exemple : $f(x)=x^2$. $f(3)=9$ : l'image de $3$ est $9$ ; $3$ et $-3$ sont deux antécédents de $9$ ; $-1$ n'a aucun antécédent.",
+					"Un nombre a **une seule** image ; il peut avoir **aucun**, **un** ou **plusieurs** antécédents."
+				]
+			},
+			"hint": "Une fonction associe des nombres à des nombres. Dans quel sens va l'image, dans quel sens l'antécédent ?"
+		},
+		{
+			"statement": "$f(x)=x^2$. Quelle est l'image de $3$ ? Quels sont les antécédents de $9$ ? Et ceux de $-1$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **fonction** $f$ associe à chaque nombre $x$ de son ensemble de définition **un seul** nombre, noté $f(x)$. On écrit $f : x\\mapsto f(x)$.",
+					"$f(x)$ est l'**image** de $x$ par $f$ ; $x$ est **un antécédent** de $f(x)$.",
+					"Exemple : $f(x)=x^2$. $f(3)=9$ : l'image de $3$ est $9$ ; $3$ et $-3$ sont deux antécédents de $9$ ; $-1$ n'a aucun antécédent.",
+					"Un nombre a **une seule** image ; il peut avoir **aucun**, **un** ou **plusieurs** antécédents."
+				]
+			},
+			"hint": "L'image se calcule ; les antécédents se cherchent. Un carré peut-il être négatif ?"
+		}
+	],
+	"testSpecs": []
+}

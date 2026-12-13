@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "2-492"
+	},
+	"title": "Méthode : lire une image ou des antécédents sur une courbe",
+	"description": "Image ou antécédents sur une courbe : par quel axe entrer, et prendre tous les points",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On dispose de la courbe d'une fonction $f$. Pour lire l'**image** de $2$ par $f$, que fait-on ?\n\n```choix\n- On part de $2$ sur l'axe des abscisses, on va jusqu'à la courbe, puis on lit l'ordonnée du point obtenu.\n- On part de $2$ sur l'axe des ordonnées, on va jusqu'à la courbe, puis on lit l'abscisse du point obtenu.\n- On part de $2$ sur l'axe des abscisses, on va jusqu'à la courbe, puis on lit l'abscisse du point obtenu.\n- On trace la droite d'équation $y=2$ et on lit où elle coupe l'axe des abscisses.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'image de $2$ est $f(2)$ : c'est l'**ordonnée** du point de la courbe d'**abscisse** $2$.",
+					"Partir de $2$ sur l'axe des ordonnées, c'est chercher les antécédents de $2$."
+				]
+			},
+			"hint": "Les $x$ sont en abscisse, les $f(x)$ en ordonnée. L'image, c'est $f(2)$."
+		},
+		{
+			"statement": "On dispose de la courbe d'une fonction $f$. Pour lire les **antécédents** de $3$ par $f$, que fait-on ?\n\n```choix\n- On trace la droite d'équation $y=3$ et on lit les abscisses de **tous** ses points d'intersection avec la courbe.\n- On part de $3$ sur l'axe des abscisses et on lit l'ordonnée du point de la courbe.\n- On trace la droite d'équation $y=3$ et on lit l'abscisse du premier point d'intersection avec la courbe.\n- On trace la droite d'équation $x=3$ et on lit les ordonnées de ses points d'intersection avec la courbe.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un antécédent $x$ de $3$ vérifie $f(x)=3$ : c'est l'**abscisse** d'un point de la courbe d'**ordonnée** $3$, donc d'un point de la droite $y=3$.",
+					"Il peut y en avoir plusieurs : on les prend **tous**."
+				]
+			},
+			"hint": "Un antécédent de $3$ est un $x$ tel que $f(x)=3$. Où lit-on $f(x)$ ?"
+		},
+		{
+			"statement": "On dispose de la courbe d'une fonction $f$. Pour résoudre graphiquement l'équation $f(x)=-1$, que fait-on ?\n\n```choix\n- On lit les abscisses de tous les points de la courbe d'ordonnée $-1$.\n- On lit l'ordonnée du point de la courbe d'abscisse $-1$.\n- On lit les abscisses des points où la courbe coupe l'axe des abscisses.\n- On lit l'ordonnée du point où la courbe coupe l'axe des ordonnées.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Résoudre $f(x)=-1$, c'est chercher les antécédents de $-1$ : les abscisses des points de la courbe d'ordonnée $-1$.",
+					"Lire l'ordonnée du point d'abscisse $-1$, c'est calculer $f(-1)$, l'image de $-1$ ; l'axe des abscisses correspond à $f(x)=0$."
+				]
+			},
+			"hint": "Les solutions sont des valeurs de $x$. Quelle est l'ordonnée des points cherchés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "abscisse puis ordonnée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : part de l'axe des ordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : lit l'abscisse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite y = 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "droite y = 3, tous les points",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : part de l'axe des abscisses",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier point seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite x = 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "points d'ordonnée −1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : image de −1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(0)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

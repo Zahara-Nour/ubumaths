@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Cours : résoudre graphiquement une équation ou une inéquation",
+	"description": "Carte de cours : f(x) = k, f(x) < k, f(x) = g(x), f(x) < g(x) lus sur les courbes",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résout-on graphiquement $f(x)=k$ et $f(x)<k$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f(x)=k$ : les solutions sont les **abscisses** des points de $\\mathcal{C}_f$ d'ordonnée $k$ (sur la droite d'équation $y=k$).",
+					"$f(x)<k$ : les abscisses des points de $\\mathcal{C}_f$ situés **au-dessous** de la droite $y=k$ ($f(x)\\leqslant k$ : au-dessous ou sur).",
+					"$f(x)=g(x)$ : les abscisses des points d'**intersection** de $\\mathcal{C}_f$ et $\\mathcal{C}_g$. $f(x)<g(x)$ : les abscisses des points où $\\mathcal{C}_f$ est **au-dessous** de $\\mathcal{C}_g$.",
+					"Une lecture graphique donne en général des **valeurs approchées**."
+				]
+			},
+			"hint": "Les solutions sont des valeurs de $x$ : sur quel axe se lisent-elles ?"
+		},
+		{
+			"statement": "Comment résout-on graphiquement $f(x)=g(x)$ et $f(x)<g(x)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f(x)=k$ : les solutions sont les **abscisses** des points de $\\mathcal{C}_f$ d'ordonnée $k$ (sur la droite d'équation $y=k$).",
+					"$f(x)<k$ : les abscisses des points de $\\mathcal{C}_f$ situés **au-dessous** de la droite $y=k$ ($f(x)\\leqslant k$ : au-dessous ou sur).",
+					"$f(x)=g(x)$ : les abscisses des points d'**intersection** de $\\mathcal{C}_f$ et $\\mathcal{C}_g$. $f(x)<g(x)$ : les abscisses des points où $\\mathcal{C}_f$ est **au-dessous** de $\\mathcal{C}_g$.",
+					"Une lecture graphique donne en général des **valeurs approchées**."
+				]
+			},
+			"hint": "Deux courbes : où sont-elles égales, où l'une est-elle sous l'autre ?"
+		}
+	],
+	"testSpecs": []
+}
