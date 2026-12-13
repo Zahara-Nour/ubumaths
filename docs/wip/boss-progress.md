@@ -193,3 +193,16 @@ Worktree `../ubumaths-wt-boss-ecrans`, branche `feat/boss-ecrans`. Écrans calqu
 - Vérifié à l'écran : bataille jouée en local de bout en bout par un script Playwright (prof + eleve04/eleve09, classe « 2DE 3 ») : fenêtre, attente (2 boucliers), 3-2-1, bataille, réponse fausse (correction), furieux, arrêt → défaite, questions difficiles, victoire, bilans élève, Grand Prix refusé avec lien ; seule erreur de console : le 409 attendu. Tuile élève vue par `pnpm voir` (sous-titre raccourci à « Rejoindre » : il passait sur deux lignes).
 - Pour la PR 5 : spec `e2e/verifs/czar.spec.ts` pour la tâche de nuit (comme `grand-prix.spec.ts`), effacement nocturne.
 - Revues : sécurité (Opus) — aucun bloquant ; durci : `openGameOf` exige un vrai UUID. Code (Opus) — corrigés : durée de victoire relue sur l'heure du serveur (horloge du PC projeté), « déjà signalée » sous la correction cache le bouton, double envoi qui reprend l'attente, confirmation d'arrêt effacée à la fin, annonces du lecteur d'écran toujours relues ; défaite dite « Le Czar a tenu bon » (un arrêt par le prof n'est pas un sablier vide).
+
+## Phase 0 de la PR 5 — effacement nocturne, spec de nuit (validée le 2026-12-13)
+
+Validée par David le 2026-12-13 (« tes recos ? » puis « oui »).
+
+- **5e étape de `run_cleanup_all()`** (pg_cron `cleanup-all`, 2 h UTC), pas de nouveau cron : `purge_czar_battles()`, SECURITY DEFINER, serveur seul.
+- **Effacée** : bataille FINIE depuis plus de 2 h (victoire, sablier, arrêt) ; bataille JAMAIS finie créée depuis plus de 4 h (attente oubliée, sablier vide jamais constaté). Combattants, questions, signalements partent par cascade. **Gardée** : le reste. **Traces** (`skill_attempts` au lieu `czar`) toujours gardées.
+- **Échec** de l'effacement → run « failed » avec son message, les autres étapes tournent (comme le Grand Prix).
+- **Question d'accès en miroir** : à partir de la nuit qui suit, le prof ne lit plus son tableau ni les questions difficiles, l'élève plus son bilan ; personne ne gagne d'accès (ADR 0056 point 11).
+- **Livraison** : migration traitée comme destructive → arrêt avant `db:migrate`, go de David.
+- **Spec de nuit** `e2e/verifs/czar.spec.ts` (modèle `grand-prix.spec.ts`) : bataille entière (Mes séries, 2 élèves au téléphone, départ, erreur, signalement, victoire, questions difficiles, bilan), arrêt → « Le Czar a tenu bon », lancement depuis le panier. Décor : classe « Czar verifs », eleve26/eleve27, verrou `eleves-26-27`.
+- **Doc** : `docs/systeme/bataille-czar.md`, tâches de nuit (`base-de-donnees.md`, `rgpd.md`).
+- **Revue** : `code-reviewer` + `security-auditor` (Opus).
