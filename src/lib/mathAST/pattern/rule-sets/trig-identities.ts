@@ -554,7 +554,8 @@ export const trigHigherPowerRules: Rule[] = [
 // Exports
 // ============================================================================
 
-// Rules used by simplify() — only sin/cos/tan-level identities (no sec/csc/cot introduction)
+// Rules used by the pedagogical engine (`intent-rules.ts`) — only sin/cos/tan-level
+// identities (no sec/csc/cot introduction)
 const SIMPLIFY_PYTHAGOREAN = new Set([
 	'pythagorean',
 	'one-minus-sin-squared',
@@ -577,7 +578,7 @@ const cosOverSinSimplify = createRule(
  * `cot(a)·sin(a) = cos(a)`, car cot(a) = cos(a)/sin(a) (L64). Le domaine
  * s'élargit (sin(a) ≠ 0 tombe) : `réduire` garde l'écriture, le bouton de
  * l'Atelier montre `cos(a)` sous condition, comme pour `cos(a)/sin(a)·sin(a)`.
- * Hors de `trigSimplifyRules` : `simplify()` n'introduit ni ne traite cot.
+ * Hors de `trigSimplifyRules` : ce jeu n'introduit ni ne traite cot.
  */
 export const cotTimesSinRule = createRule(
 	P.mul(P.func('cot', [P._('a')]), P.func('sin', [P._('a')])),

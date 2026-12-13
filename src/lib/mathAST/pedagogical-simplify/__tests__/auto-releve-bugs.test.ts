@@ -1,20 +1,27 @@
 /**
- * `simplify()` sur les cas du relevé du 2026-09-20 que les 4 bugs bloquaient.
+ * Les cas du relevé du 2026-09-20 que les 4 bugs bloquaient, d'abord écrits pour
+ * `simplify()` ; repris sur le moteur pédagogique en `auto` quand `simplify()` a
+ * été retiré (chantier fusion-moteurs).
  *
  * Chaque cas est une ligne du panel de `docs/archive/wip/simplify-reecriture-releve.md`.
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../simplify';
+import { rewrite } from '../pipeline';
 import { parseLatex } from '../../parser';
 import { parseCustom } from '../../parser/custom';
 import { toLatex } from '../../latex-generator';
 import { toCustom } from '../../custom-generator';
 import { tryMatch } from '../../pattern/match';
 import { trigPythagoreanRules } from '../../pattern/rule-sets/trig-identities';
+import type { MathNode } from '../../types';
 
-const latex = (s: string) => toLatex(simplify(parseLatex(s)).result);
-const custom = (s: string) => toCustom(simplify(parseCustom(s)).result);
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
+
+const latex = (s: string) => toLatex(shown(parseLatex(s)));
+const custom = (s: string) => toCustom(shown(parseCustom(s)));
 
 describe('bug 2 — sin²(x)+cos²(x) → 1 quelle que soit l’écriture', () => {
 	it('LaTeX \\sin^2(x)+\\cos^2(x) (déjà vert avant le correctif)', () => {
@@ -36,7 +43,13 @@ describe('bug 2 — sin²(x)+cos²(x) → 1 quelle que soit l’écriture', () =
 	// Corrigé depuis (§6.5) : `diff-squares-symbolic` portait `priority: 1` et
 	// passait devant `hyperbolic-pythagorean`, qui n'en portait aucune.
 	it('hyperbolique : cosh(x)^2-sinh(x)^2 → 1', () => {
-		expect(custom('cosh(x)^2-sinh(x)^2')).toBe('1');
+		// Identités hyperboliques chargées seulement sur demande (`enableHyperbolic`)
+		const result = rewrite(parseCustom('cosh(x)^2-sinh(x)^2'), {
+			toward: 'cleanest',
+			schoolLevel: 'lycee',
+			enableHyperbolic: true
+		}).result;
+		expect(toCustom(result)).toBe('1');
 	});
 
 	it('le motif pythagorean apparie la forme superscript', () => {
@@ -57,7 +70,7 @@ describe('bug 1 — quotients à coefficients', () => {
 	});
 });
 
-describe('bug 4 — l’unité survit à simplify', () => {
+describe('bug 4 — l’unité survit à la forme montrée', () => {
 	it('12[km] → 12[km]', () => {
 		expect(custom('12[km]')).toBe('12[km]');
 	});

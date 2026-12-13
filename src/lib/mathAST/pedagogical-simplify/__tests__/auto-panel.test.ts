@@ -1,21 +1,30 @@
 /**
  * Le panel de `simplify()` — colonne « attendu » validée par David
- * (docs/systeme/mathast/tidy-spec.md §C, 2026-09-20).
+ * (docs/systeme/mathast/tidy-spec.md §C, 2026-09-20) — repris sur sa cible,
+ * le moteur pédagogique en `auto` (ADR 0007), quand `simplify()` a été retiré
+ * (chantier fusion-moteurs).
  *
- * `simplify` = tidy → règles → « développer seulement si moins cher » → tidy.
  * Les attendus sont en syntaxe maison, tels que `toCustom` les imprime.
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../simplify';
+import { rewrite } from '../pipeline';
 import { parseCustom } from '../../parser/custom';
 import { parseLatex } from '../../parser';
 import { toCustom } from '../../custom-generator';
 import { toLatex } from '../../latex-generator';
 import { areEquivalent } from '../../equivalence';
+import type { MathNode } from '../../types';
 
-const s = (input: string) => toCustom(simplify(parseCustom(input)).result);
-const l = (input: string) => toLatex(simplify(parseLatex(input)).result);
+/**
+ * Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes,
+ * réglé comme `.simplifier` (`sameDenominator` : `1/x + 1/y` au même dénominateur).
+ */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee', sameDenominator: true }).result;
+
+const s = (input: string) => toCustom(shown(parseCustom(input)));
+const l = (input: string) => toLatex(shown(parseLatex(input)));
 
 describe('panel — fractions', () => {
 	it.each([
@@ -146,12 +155,12 @@ describe('panel — rendu LaTeX des fractions (ce que l’élève lit dans le gr
 	});
 });
 
-describe('panel — invariants de simplify', () => {
+describe('panel — invariants de la forme montrée', () => {
 	it.each(['(x+1)^2-x^2', '2*(x+h)^2-2*x^2', '(x^2-1)/(x+1)', '2(x+1)^2+3(x+1)^2', 'x*(x+1)'])(
 		'conserve la valeur : %s',
 		(input) => {
 			const node = parseCustom(input);
-			expect(areEquivalent(simplify(node).result, node)).toBe(true);
+			expect(areEquivalent(shown(node), node)).toBe(true);
 		}
 	);
 
@@ -162,10 +171,10 @@ describe('panel — invariants de simplify', () => {
 	});
 });
 
-// ADR 0007 : « `auto` ne factorise jamais » — `simplify` est sa cible (tidy-spec §C).
+// ADR 0007 : « `auto` ne factorise jamais » — `simplify` l'avait pour cible (tidy-spec §C).
 // Ses règles d'identités remarquables factorisaient quand c'était moins cher
 // (`x²+2x+1 → (x+1)²`, 9 contre 13) : chantier simplify-carte, lot 3 (§ 33).
-describe('panel — simplify ne factorise jamais', () => {
+describe('panel — `auto` ne factorise jamais', () => {
 	it.each([['x^2+2x+1'], ['x^2-2x+1'], ['x^3+3x^2+3x+1'], ['x^2-4'], ['x^3+1'], ['a^2-b^2']])(
 		'%s reste développé',
 		(input) => {

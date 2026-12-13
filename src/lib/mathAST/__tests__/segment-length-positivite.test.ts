@@ -15,7 +15,6 @@
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../equivalence';
 import { parseLatex } from '../parser';
-import { simplify } from '../simplify';
 import { checkForm } from '../cosmetic-transforms';
 import { rewrite } from '../pedagogical-simplify/pipeline';
 import { toLatex } from '../latex-generator';
@@ -26,6 +25,10 @@ import { isPositiveType } from '../numtype';
 import { answerAssumptionsToTypeContext } from '../assumptions';
 import { UNIVERSAL_SET } from '../domain';
 import type { MathNode, RelationNode } from '../types';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 // =============================================================================
 // Helpers
@@ -44,7 +47,7 @@ function readEquation(latex: string, product = false): RelationNode {
 }
 
 function simplified(latex: string, product = false): string {
-	return toLatex(simplify(product ? parseLatex(latex) : read(latex)).result);
+	return toLatex(shown(product ? parseLatex(latex) : read(latex)));
 }
 
 function decimalValue(node: MathNode): number | null {
@@ -85,17 +88,17 @@ describe('numtype : une longueur est strictement positive par défaut', () => {
 });
 
 // =============================================================================
-// simplify
+// forme montrée (moteur pédagogique, `auto`)
 // =============================================================================
 
-describe('simplify : une longueur sort des valeurs absolues', () => {
+describe('forme montrée : une longueur sort des valeurs absolues', () => {
 	it.each([
 		['\\sqrt{AB^2}', 'AB'],
 		['|AB|', 'AB'],
 		['\\sqrt{9AB^2}', '3 AB'],
 		['\\frac{AB}{AB}', '1'],
 		['|3BA|', '3 BA']
-	])('simplify(%s) = %s', (latex, expected) => {
+	])('forme montrée de %s = %s', (latex, expected) => {
 		expect(simplified(latex)).toBe(expected);
 	});
 
@@ -103,16 +106,23 @@ describe('simplify : une longueur sort des valeurs absolues', () => {
 		expect(simplified('|AA|')).toBe('\\left| AA \\right|');
 	});
 
-	it('sans longueur, rien ne change : √(x²) et |x| restent', () => {
-		expect(simplified('\\sqrt{x^2}')).toBe('\\sqrt{x^2}');
+	// `simplify()` (retiré, chantier fusion-moteurs) laissait `√(x²)` écrit ; le
+	// moteur pédagogique l'écrit `|x|`. Une lettre seule n'est pas une longueur :
+	// la valeur absolue reste, elle ne devient jamais `x`.
+	it('sans longueur, la valeur absolue reste : √(x²) → |x|, |x| reste', () => {
+		expect(simplified('\\sqrt{x^2}')).toBe('\\left| x \\right|');
+		expect(areEquivalent(read('\\sqrt{x^2}'), read('|x|'))).toBe(true);
 		expect(simplified('|x|')).toBe('\\left| x \\right|');
 	});
 
-	it('mode produit : sorties d’avant le lot (mesurées le 2026-10-12)', () => {
+	it('mode produit : pas de longueur, rien ne sort de la valeur absolue', () => {
 		expect(simplified('\\sqrt{AB^2}', true)).toBe('\\sqrt{A B^2}');
 		expect(simplified('|AB|', true)).toBe('\\left| A B \\right|');
 		expect(simplified('\\sqrt{9AB^2}', true)).toBe('\\sqrt{9 A B^2}');
-		expect(simplified('\\sqrt{(AB)^2}', true)).toBe('\\left| A B \\right|');
+		// `simplify()` (retiré) rendait `|A B|` ; le moteur pédagogique garde la
+		// parenthèse tapée dans la valeur absolue (écart du chantier fusion-moteurs)
+		expect(simplified('\\sqrt{(AB)^2}', true)).toBe('\\left| \\left( A B \\right) \\right|');
+		expect(areEquivalent(parseLatex('\\sqrt{(AB)^2}'), parseLatex('|AB|'))).toBe(true);
 	});
 });
 

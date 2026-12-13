@@ -1,7 +1,7 @@
 /**
  * Le signal d'interruption doit atteindre l'arithmétique polynomiale.
  *
- * `makeAbortChecker` existe depuis longtemps, `simplify` l'installe, et
+ * `makeAbortChecker` existe depuis longtemps, le moteur pédagogique l’installe, et
  * `pattern/match.ts` le consulte. Mais `polynomial.ts` ne le lisait nulle part,
  * et `areEquivalent` ne l'installait pas : un `timeoutMs` ne bornait donc RIEN
  * sur le chemin qui coûte le plus cher, le développement d'une puissance de
@@ -47,7 +47,7 @@ import { areEquivalent } from '../../equivalence';
 import { withActiveAbortChecker } from '../../common/abort';
 import { evaluate } from '../../eval/evaluate';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
 
 const LOURD = [
 	['une puissance de somme large, sans trigonométrie', '(x+y+z+w+a+b+c+d)^{8}'],
@@ -62,9 +62,16 @@ describe('le budget borne l’arithmétique polynomiale', () => {
 		expect(performance.now() - started).toBeLessThan(1500);
 	});
 
-	it('simplify aussi rend la main sur la même forme', () => {
+	// Repris de `simplify()` (retiré, chantier fusion-moteurs), qui développait.
+	// `auto` ne développe pas cette puissance : il rend la main sans avoir besoin
+	// du budget (son `timeoutMs` est une minuterie, lue entre deux itérations).
+	it('le moteur pédagogique aussi rend la main sur la même forme', () => {
 		const started = performance.now();
-		simplify(parseLatex('(x+y+z+w+a+b+c+d)^{8}'), { timeoutMs: 500 });
+		rewrite(parseLatex('(x+y+z+w+a+b+c+d)^{8}'), {
+			toward: 'cleanest',
+			schoolLevel: 'lycee',
+			timeoutMs: 500
+		});
 		expect(performance.now() - started).toBeLessThan(1500);
 	});
 });

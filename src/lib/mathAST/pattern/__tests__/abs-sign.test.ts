@@ -1,14 +1,18 @@
 /**
  * Tests for abs simplification with bounds-based sign assumptions.
  *
- * Verifies that simplify correctly removes absolute value when
+ * Verifies that the abs rule set (`absSimplifyRules`, applied with the
+ * TypeContext — written first for `simplify()`, retired since) removes absolute value when
  * TypeContext provides variable bounds that allow sign deduction,
  * or when the expression's sign can be inferred structurally
  * (e.g., exp(x) is always positive, x² is always non-negative).
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../simplify';
+import { applyRules } from '../rule';
+import { absSimplifyRules } from '../rule-sets/abs';
+import { tidy } from '../../tidy';
+import type { MathNode } from '../../types';
 import {
 	func,
 	subtract,
@@ -21,6 +25,8 @@ import {
 	power
 } from '../../factory';
 import { toLatex } from '../../latex-generator';
+import { parseLatex } from '../../parser';
+import { areEquivalent } from '../../equivalence';
 import { inferType } from '../../numtype/infer';
 import type { TypeContext } from '../../numtype/types';
 import type { IntervalDomain, EndpointType } from '#lib/math/intervals/types.ts';
@@ -81,8 +87,9 @@ function closedBounds(a: number, b: number): IntervalDomain {
 	]);
 }
 
-function simplifyLatex(node: Parameters<typeof simplify>[0], ctx?: TypeContext): string {
-	return toLatex(simplify(node, { ctx }).result);
+/** Les règles `abs` sous hypothèses, entre deux mises au propre. */
+function simplifyLatex(node: MathNode, ctx?: TypeContext): string {
+	return toLatex(tidy(applyRules(absSimplifyRules, tidy(node), 100, ctx)));
 }
 
 /** Assert result contains no absolute value bars */
@@ -144,8 +151,13 @@ describe('abs with bounds on variable', () => {
 // =============================================================================
 
 describe('abs of linear expressions with bounds', () => {
-	it('|x - 3| -> 3 - x when x < 2', () => {
-		expect(simplifyLatex(abs(subtract(x, number('3'))), ctxBounds('x', ltBounds(2)))).toBe('3 - x');
+	// `simplify()` (retiré) développait ensuite `−(x − 3)` en `3 − x`, moins cher ;
+	// la règle rend l'opposé (écart du chantier fusion-moteurs)
+	it('|x - 3| -> -(x - 3), soit 3 - x, when x < 2', () => {
+		const ctx = ctxBounds('x', ltBounds(2));
+		const result = simplifyLatex(abs(subtract(x, number('3'))), ctx);
+		expect(result).toBe('-\\left( x - 3 \\right)');
+		expect(areEquivalent(parseLatex(result), parseLatex('3 - x'))).toBe(true);
 	});
 
 	it('|x - 3| -> x - 3 when x > 5', () => {

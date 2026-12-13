@@ -28,7 +28,7 @@
  * ## Réduire pour COMPARER, pas pour écrire
  *
  * L'identification vit sur le chemin du décideur, jamais dans la forme
- * affichée : `simplify(e^{x})` doit continuer à rendre `e^{x}`, et surtout pas
+ * affichée : la forme montrée de `e^{x}` doit rester `e^{x}`, et surtout pas
  * `\exp(x)`. C'est la décision d'architecture de la PR #382, et le dernier bloc
  * de ce fichier la vérifie.
  *
@@ -45,10 +45,14 @@ import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseCustom } from '../../parser/custom';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
 import { solve } from '../../solve/solve';
 import { toLatex } from '../../index';
-import type { RelationNode } from '../../types';
+import type { MathNode, RelationNode } from '../../types';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -129,8 +133,8 @@ describe('hors périmètre : un exposant symbolique sur une base variable', () =
 
 describe('réduire pour comparer, pas pour écrire', () => {
 	it('l’affichage garde la notation de l’élève', () => {
-		expect(toLatex(simplify(parseLatex('e^{x}')).result)).toBe('\\exponentialE^x');
-		expect(toLatex(simplify(parseLatex('\\exp(x)')).result)).toContain('exp');
+		expect(toLatex(shown(parseLatex('e^{x}')))).toBe('\\exponentialE^x');
+		expect(toLatex(shown(parseLatex('\\exp(x)')))).toContain('exp');
 	});
 });
 
@@ -162,8 +166,8 @@ describe('un `e` isolé n’a rien à absorber, on ne le promeut pas', () => {
 	);
 
 	it('et l’affichage de e² ne bouge pas', () => {
-		expect(toLatex(simplify(parseLatex('e^{2}')).result)).toBe('\\exponentialE^2');
-		expect(toLatex(simplify(parseLatex('\\frac{e^{2}}{x}')).result)).toContain('\\exponentialE^2');
+		expect(toLatex(shown(parseLatex('e^{2}')))).toBe('\\exponentialE^2');
+		expect(toLatex(shown(parseLatex('\\frac{e^{2}}{x}')))).toContain('\\exponentialE^2');
 	});
 });
 

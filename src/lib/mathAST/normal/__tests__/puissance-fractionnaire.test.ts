@@ -19,13 +19,18 @@
  * La réécriture vit sur le chemin de `equivalenceForm` seul
  * (`rules/fractional-power.ts`) : la puissance passe par le radical, dont la
  * normalisation sait déjà tout, y compris la convention `√(x²) = |x|`.
- * L'affichage de `simplify` ne bouge pas (dernier bloc).
+ * La forme montrée (moteur pédagogique, `auto`) garde l'exposant tapé (dernier bloc).
  */
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { toLatex } from '../../index';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -88,12 +93,17 @@ describe('le domaine : une racine de carré reste une valeur absolue', () => {
 	});
 });
 
-describe('l’affichage de simplify ne bouge pas', () => {
+// `simplify()` (retiré, chantier fusion-moteurs) écrivait `x^{1/2}` en `√x` et
+// `x^{3/2}` en `x√x` ; le moteur pédagogique garde l'exposant tapé. La valeur
+// est vérifiée contre l'ancienne écriture.
+describe('l’affichage garde l’exposant tapé', () => {
 	it.each([
-		['x^{\\frac12}', '\\sqrt{x}'],
-		['x^{-\\frac12}', 'x^{-\\dfrac{1}{2}}'],
-		['x^{\\frac32}', 'x \\sqrt{x}']
-	])('simplify(%s) rend %s', (input, expected) => {
-		expect(toLatex(simplify(parseLatex(input)).result)).toBe(expected);
+		['x^{\\frac12}', 'x^{\\dfrac{1}{2}}', '\\sqrt{x}'],
+		['x^{-\\frac12}', 'x^{-\\dfrac{1}{2}}', 'x^{-\\frac{1}{2}}'],
+		['x^{\\frac32}', 'x^{\\dfrac{3}{2}}', 'x \\sqrt{x}']
+	])('%s se montre %s, qui vaut %s', (input, expected, sameValue) => {
+		const result = shown(parseLatex(input));
+		expect(toLatex(result)).toBe(expected);
+		expect(areEquivalent(result, parseLatex(sameValue))).toBe(true);
 	});
 });

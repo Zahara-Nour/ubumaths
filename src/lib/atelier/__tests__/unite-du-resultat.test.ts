@@ -8,14 +8,14 @@
  * a le moins de chiffres (à égalité la plus petite) ; une durée où au moins deux
  * de h, min, s sont tapées s'écrit en h-min-s.
  *
- * `tidy` (donc `simplify` et le registre), `{{eval}}` des questions et l'Atelier
+ * `tidy` (donc le moteur pédagogique et le registre), `{{eval}}` des questions et l’Atelier
  * rendent la même grandeur.
  */
 
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { tidy } from '#lib/mathAST/tidy/index.ts';
-import { simplify } from '#lib/mathAST/simplify/index.ts';
+import { rewrite } from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { evaluateAstWithModifiers } from '#lib/mathAST/eval/evaluate-with-modifiers.ts';
@@ -100,8 +100,9 @@ describe('l’unité du résultat : la même règle dans tidy, {{eval}} et l’A
 		expect(latexOf(runInput(calcul, 'f(4)'))).toBe('12000~\\mathrm{m}');
 	});
 
-	it('type-24 : simplify garde l’unité tapée', () => {
-		expect(toCustom(simplify(parseCustom('2500[mL]')).result)).toBe('2500[mL]');
+	it('type-24 : la forme montrée (moteur pédagogique, `auto`) garde l’unité tapée', () => {
+		const result = rewrite(parseCustom('2500[mL]'), { toward: 'cleanest', schoolLevel: 'lycee' });
+		expect(toCustom(result.result)).toBe('2500[mL]');
 	});
 });
 

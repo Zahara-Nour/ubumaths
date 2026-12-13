@@ -16,8 +16,13 @@
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { toLatex } from '../../index';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -46,6 +51,6 @@ describe('exponentielle dans un dénominateur somme', () => {
 	});
 
 	it('réduire pour comparer, pas pour écrire (ADR 0006)', () => {
-		expect(toLatex(simplify(parseLatex('\\frac{1}{e^{x}+1}')).result)).not.toContain('-x');
+		expect(toLatex(shown(parseLatex('\\frac{1}{e^{x}+1}')))).not.toContain('-x');
 	});
 });

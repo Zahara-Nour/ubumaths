@@ -699,8 +699,8 @@ function matchBareSequence(
  * @yields Arrays of k indices
  */
 function* combinations<T>(arr: readonly T[], k: number): Generator<T[]> {
-	// Cooperative interruption: an active abort checker (installed by simplify()
-	// or another entry point via withActiveAbortChecker) lets us bail out of
+	// Cooperative interruption: an active abort checker (installed by
+	// rewriteToFixpoint() or another entry point via withActiveAbortChecker) lets us bail out of
 	// combinatorial enumeration before C(n,k) blows the wall-clock budget.
 	// Note: we early-return silently (no AbortError thrown) — generators don't
 	// play well with exceptions across yield boundaries. The caller's outer

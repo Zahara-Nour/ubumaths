@@ -27,7 +27,7 @@ import {
 import { add } from '../factory';
 import { finishedUnderCondition, tidiedWithConditions } from './finish';
 import { toLatex } from '../latex-generator';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import { reducedUnderCondition } from './reduced';
 import { stripUnnecessaryBrackets } from '../transforms';
 import { withValueInRegister } from '../integration/coefficient-register';
