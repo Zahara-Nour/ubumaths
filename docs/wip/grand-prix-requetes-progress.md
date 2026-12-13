@@ -2,20 +2,24 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, pendant la PR du doublon (pas encore mergée)._
+_Mis à jour le 2026-12-13, après #3981._
 
-- **État** : mesure faite ; C mergée (#3977) ; **doublon des cartes de révision : PR ouverte**
-  (branche `perf/grand-prix-requetes-doublon`) : fonction en base `srs_ensure_programme_card`,
-  serveur seul, appelée par `ensureProgrammeDeckCard`. Rien en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : merger la PR du doublon (CI verte), `pnpm db:migrate` depuis `main` si
-  les 4 conditions tiennent (`migration list --linked` avant : une autre migration en attente →
-  stop). Puis A (une seule fonction en base par réponse), puis remesurer.
-- **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
-  mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
+- **État** : mesure faite ; C mergée (#3977) ; **doublon des cartes de révision mergé (#3981)** :
+  fonction en base `srs_ensure_programme_card`, serveur seul, appelée par
+  `ensureProgrammeDeckCard`. **Migration `20261213110924` PAS encore jouée en prod**, rien de
+  déployé (aucun `deploy:prod` demandé).
+- **Prochaine action** : `pnpm db:migrate` de `20261213110924` dès qu'elle est seule en attente
+  (le 2026-12-13, deux migrations d'autres sessions attendaient aussi : `20261213092758_ecarts_rgpd_acces`
+  et `20261213095016_questions_2de_series_arithmetique_rangement_tags` → arrêt, `db:migrate`
+  pousse tout). À jouer AVANT tout `deploy:prod` : le code de `main` appelle la fonction. Puis A
+  (une seule fonction en base par réponse), puis remesurer.
+- **En attente de David** : dire si je joue les trois migrations en attente d'un coup, ou attendre
+  que les sessions `ecarts` (RGPD) et `questions-2de` jouent les leurs. Report des cartes à la fin
+  de la course : à décider APRÈS la mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Un test
   serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals` : lancer
   la suite serveur ENTIÈRE avant d'ouvrir une PR qui touche l'auth.
-- **Worktree / branche** : `ubumaths-wt-grand-prix-requetes` / `perf/grand-prix-requetes-doublon`.
+- **Worktree / branche** : aucun (retiré après #3981).
 
 ## Pourquoi
 
