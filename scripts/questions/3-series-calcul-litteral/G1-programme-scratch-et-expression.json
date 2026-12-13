@@ -1,0 +1,203 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "3-047"
+	},
+	"title": "Programme Scratch : la valeur d'une variable comme expression de x",
+	"description": "Programme Scratch → expression de y en fonction de x, puis forme développée : (x + 3)², (x − 2)(x + 2) (pièges : x² + 3, x + 3², x² + 9)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) + (3))\nmettre [y v] à ((y) * (y))\n```\n\nQuelle expression donne la valeur de $y$ à la fin du programme ?\n\n```choix\n- $(x+3)^2$\n- $x^2+3$\n- $x+3^2$\n- $x^2+9$\n```\n\nÉcris cette expression sous forme développée et réduite (une expression qu'on peut encore réduire est refusée).\n\n$y=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "x^2+6x+9",
+					"expectedErrors": [
+						{
+							"answer": "x^2+9",
+							"message": "Tu as oublié le double produit : $(x+3)^2$ n'est pas égal à $x^2+9$.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "x^2+3x+9",
+							"message": "Dans le double produit $2\\times x\\times 3$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la première ligne, $y$ vaut $x+3$ ; la seconde multiplie $y$ par lui-même : $y=(x+3)^2$.",
+					"$(x+3)^2=x^2+2\\times x\\times 3+3^2=\\textcolor{{{color:primary.0}}}{x^2+6x+9}$."
+				]
+			},
+			"hint": "Suis le programme ligne par ligne en écrivant, à chaque ligne, ce que contient chaque variable en fonction de $x$."
+		},
+		{
+			"statement": "La variable $x$ contient un nombre. On exécute ce programme.\n\n```scratch\nmettre [y v] à ((x) - (2))\nmettre [z v] à ((x) + (2))\nmettre [y v] à ((y) * (z))\n```\n\nQuelle expression donne la valeur de $y$ à la fin du programme ?\n\n```choix\n- $(x-2)(x+2)$\n- $x-2\\times x+2$\n- $(x-2)^2$\n- $x^2+4$\n```\n\nÉcris cette expression sous forme développée et réduite (une expression qu'on peut encore réduire est refusée).\n\n$y=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "x^2-4",
+					"expectedErrors": [
+						{
+							"answer": "x^2+4",
+							"message": "Le produit $(x-2)(x+2)$ vaut $x^2-4$ : le carré de $2$ se soustrait.",
+							"label": "Carré ajouté"
+						},
+						{
+							"answer": "x^2-4x+4",
+							"message": "$y$ vaut $x-2$ et $z$ vaut $x+2$ : on multiplie deux nombres différents, ce n'est pas un carré.",
+							"label": "Pris pour un carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y$ vaut $x-2$ et $z$ vaut $x+2$ ; la dernière ligne range $y\\times z$ dans $y$ : $y=(x-2)(x+2)$.",
+					"$(x-2)(x+2)=x^2-2^2=\\textcolor{{{color:primary.0}}}{x^2-4}$."
+				]
+			},
+			"hint": "Suis le programme ligne par ligne en écrivant, à chaque ligne, ce que contient chaque variable en fonction de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "x^2+6x+9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : non réduit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "(x+3)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : x² + 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "x^2+6x+9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x + 3²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "x^2+6x+9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x² + 9 (choix)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "x^2+6x+9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : double produit oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "x^2+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : $\\left( x + 3 \\right)^2$ n'est pas égal à $x^2 + 9$."
+			}
+		},
+		{
+			"description": "Erreur : facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "x^2+3x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2\\times x\\times 3$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "x^2-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "x^2-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré (choix)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "x^2-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x² + 4 (choix)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "x^2-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré ajouté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "x^2+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit $\\left( x - 2 \\right) \\left( x + 2 \\right)$ vaut $x^2 - 4$ : le carré de $2$ se soustrait."
+			}
+		},
+		{
+			"description": "Erreur : pris pour un carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "x^2-4x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y$ vaut $x - 2$ et $z$ vaut $x + 2$ : on multiplie deux nombres différents, ce n'est pas un carré."
+			}
+		}
+	]
+}
