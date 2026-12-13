@@ -1,0 +1,174 @@
+{
+	"id": "2e6abac2-7d0e-451a-9cab-ddf943238433",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-453"
+	},
+	"title": "Méthode : quelle partie du graphique lire pour une inéquation ?",
+	"description": "f(x) < g(x) et f(x) ⩾ k sur un graphique : quelle partie lire, bornes d'une inégalité stricte",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre graphiquement l'inéquation $f(x)<g(x)$, que lit-on ?\n\n```choix\n- Les abscisses des points de $\\mathcal{C}_f$ situés au-dessous de $\\mathcal{C}_g$.\n- Les abscisses des points de $\\mathcal{C}_g$ situés au-dessous de $\\mathcal{C}_f$.\n- Les ordonnées des points de $\\mathcal{C}_f$ situés au-dessous de $\\mathcal{C}_g$.\n- Les abscisses des points d'intersection de $\\mathcal{C}_f$ et $\\mathcal{C}_g$ seulement.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)<g(x)$ : pour une même abscisse $x$, le point de $\\mathcal{C}_f$ est plus bas que celui de $\\mathcal{C}_g$. Les solutions sont des valeurs de $x$, des **abscisses**."
+				]
+			},
+			"hint": "Quelle courbe doit être en dessous ? Et sur quel axe lit-on des $x$ ?"
+		},
+		{
+			"statement": "Pour résoudre graphiquement l'inéquation $f(x)\\geqslant2$, que lit-on ?\n\n```choix\n- Les abscisses des points de $\\mathcal{C}_f$ situés sur ou au-dessus de la droite d'équation $y=2$.\n- Les abscisses des points de $\\mathcal{C}_f$ situés au-dessous de la droite d'équation $y=2$.\n- Les ordonnées supérieures à $2$, sur l'axe des ordonnées.\n- Les abscisses des points de $\\mathcal{C}_f$ situés à droite de la droite d'équation $x=2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)\\geqslant2$ : le point de la courbe d'abscisse $x$ a une ordonnée au moins égale à $2$, donc il est sur ou au-dessus de la droite $y=2$."
+				]
+			},
+			"hint": "Où sont les points de la courbe dont l'ordonnée dépasse $2$ ?"
+		},
+		{
+			"statement": "Pour l'inéquation **stricte** $f(x)>g(x)$, les abscisses des points d'intersection de $\\mathcal{C}_f$ et $\\mathcal{C}_g$ sont-elles des solutions ?\n\n```choix\n- Non : en ces points $f(x)=g(x)$, donc $f(x)>g(x)$ est fausse.\n- Oui, toujours.\n- Oui, quand elles sont positives.\n- Seulement la plus petite des deux.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En un point d'intersection, $f(x)=g(x)$ : l'inégalité stricte n'y est pas vérifiée, les bornes sont **exclues**. Avec $\\geqslant$, elles seraient comprises."
+				]
+			},
+			"hint": "Que vaut $f(x)-g(x)$ en un point d'intersection ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "C_f sous C_g",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C_g sous C_f",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersections seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sur ou au-dessus de y = 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite x = 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non, bornes exclues",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : toujours",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : si positives",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la plus petite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

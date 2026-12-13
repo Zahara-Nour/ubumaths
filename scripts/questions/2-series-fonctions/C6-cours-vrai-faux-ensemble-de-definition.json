@@ -1,0 +1,157 @@
+{
+	"id": "475bef5e-3cc6-483f-8d19-58c02ee236d1",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > ensemble de définition",
+		"point": "2-326"
+	},
+	"title": "Cours : vrai ou faux sur l'ensemble de définition",
+	"description": "Vrai ou faux : valeur interdite d'un quotient, disque vide, expression définie sur ℝ, deux valeurs interdites",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie par $f(x)=\\dfrac{1}{x-3}$ est définie en $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : en $x=3$, le dénominateur $x-3$ vaut $0$ ; on ne divise pas par $0$."
+				]
+			},
+			"hint": "Que vaut le dénominateur quand $x=3$ ?"
+		},
+		{
+			"statement": "La courbe d'une fonction $f$ se termine, à droite, par un **disque vide** au point d'abscisse $2$. Alors $2$ appartient à l'ensemble de définition de $f$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : un disque vide est un point exclu de la courbe ; $2$ n'a pas d'image, le crochet est ouvert en $2$."
+				]
+			},
+			"hint": "Que signifie un disque vide ?"
+		},
+		{
+			"statement": "La fonction $f$ définie par $f(x)=x^2-5x$ est définie sur $\\mathbb{R}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : on peut calculer $x^2-5x$ pour tout réel $x$ ; il n'y a ni quotient ni racine."
+				]
+			},
+			"hint": "Un nombre est dans l'ensemble de définition quand il a une image."
+		},
+		{
+			"statement": "La fonction $f$ définie par $f(x)=\\dfrac{1}{x^2-1}$ a pour ensemble de définition $\\mathbb{R}\\setminus\\{-1\\,;1\\}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $x^2-1=0$ pour $x=1$ et pour $x=-1$ ; ce sont les deux seules valeurs interdites."
+				]
+			},
+			"hint": "Pour quelles valeurs le dénominateur s'annule-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

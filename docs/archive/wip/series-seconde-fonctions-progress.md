@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant toute PR._
+_Mis à jour le 2026-12-13, après #3948._
 
-- **État** : découpage et composition validés (4 × oui) ; phase 0 du lot des 16 modèles proposée · **Prochaine
-  action** : écrire le lot dans un worktree · **En attente de David** : validation de la phase 0 · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : chantier clos. 17 séries en prod (15 typées + 2 de Préparation), rattachées au modèle de chapitre
+  (vérifié : notion et partie sur les 15 typées, section Préparation pour les 2) ; ids commités (#3948) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe : séries publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -30,7 +32,7 @@ _Mis à jour le 2026-12-13, avant toute PR._
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-fonctions-composition.py`](questions/series-seconde-fonctions-composition.py)
+Données : [`questions/series-seconde-fonctions-composition.py`](../../wip/questions/series-seconde-fonctions-composition.py)
 (15 séries + 2 de Préparation, modèles × quantité, à écrire, notes, écartés, questions). Page à cocher, une fiche
 par série : https://claude.ai/artifact/Tzt7LVrQUuUuE9uf7wo7W1 (capacité `db`, page brute de `page-a-cocher.ts` sur
 25 modèles, regroupée par série par un script jetable du scratchpad).
@@ -151,3 +153,22 @@ Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 →
 - 2026-12-13 : chapitre retrouvé, 19 points relevés, 22 modèles de 2de et 13 du collège lus ; découpage et
   composition publiés sur une seule page.
 - 2026-12-13 : découpage et composition validés par David (« oui ») ; phase 0 du lot des 16 modèles proposée.
+- 2026-12-13 : phase 0 validée par David (« oui »).
+- 2026-12-13 : lot des 16 modèles écrit (`docs/wip/questions/series-seconde-fonctions.py` →
+  `scripts/questions/2-series-fonctions/`) ; `question:specs` 16/16 importables ; essai local (16 créés, page à cocher
+  rendue à 390 px : seule alerte « sans point · sans nœud », attendue avant le rangement). Corrigé à l'écran : étapes
+  numérotées deux fois (« 1. 1. ») ; grilles d'aire en pas de 4 (pas de 1 illisible jusqu'à 28), valeurs cherchées
+  sur les lignes. Écart à la phase 0 : H14 (outil numérique, f(x) < g(x)) en choix simple et non en case, l'ensemble
+  approché ne s'écrivant pas sans ambiguïté ; I16 sans contrainte de forme (A(x) factorisée ou développée). PR #3940.
+- 2026-12-13 : #3940 mergée ; worktree de rangement ouvert ; création des brouillons en prod demandée à David.
+- 2026-12-13 : 16 brouillons créés en prod par David (ids commités) ; migration de rangement
+  `20261213005401_questions_series_seconde_fonctions_rangement_tags.sql` : test d'intégration vert, `security-auditor`
+  sans finding bloquant ; mergée (#3942) ; `migration list --linked` : seule en attente ; `db:migrate` demandé à David.
+- 2026-12-13 : `db:migrate` joué par David ; 16 modèles rangés et tagués, vérifiés en prod ; relecture demandée.
+- 2026-12-13 : lot publié par David (16/16).
+- 2026-12-13 : fichier des séries (17) ; simulation prod : 17 prêtes ; essai local (modèle « Notion de fonction
+  (essai) » `f0f0c000…`, classe Seconde Locale ; `6897aa8b`, `af6aa5ef`, `0eb2056b`, `6afa0305`, `2d014bcb` absents en
+  local, retirés de la copie) : 17 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof (iPhone) :
+  Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+- 2026-12-13 : 17 séries écrites en prod par David ; vérifiées (17 rattachements, 0 publication attendue) ; ids
+  commités, #3948 mergée. Pièges ajoutés au skill `series-chapitre`. Chantier clos, journal archivé.

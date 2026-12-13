@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, migration appliquée._
+_Mis à jour le 2026-12-13, chantier clos._
 
-- **État** : 16 brouillons en prod, rangés et tagués (`db:migrate` par David) ; `publier-lot` en simulation : 16
-  passent · **Prochaine action** : après la relecture validée par David, sa publication (`publier-lot --publier`),
-  puis le fichier des séries (`scripts/series/chapitres/T_SPE-limites-de-fonctions.json`, nouveau worktree) · **En
-  attente de David** : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges en cours** : D1 tagué
-  TSPE-403 · **Worktree / branche** : aucun.
+- **État** : clos. 16 modèles neufs publiés ; 23 séries écrites en prod et rattachées au modèle de chapitre (21
+  typées, 2 de Préparation) ; chapitre 3 coché dans `terminale-spe-progress.md` · **Prochaine action** : aucune
+  (chapitre suivant : `/series-chapitre T_SPE`) · **En attente de David** : rien · **Pièges en cours** : modèle de
+  chapitre en `draft`, 0 chapitre de classe lié (les séries seront diffusées au premier lien) · **Worktree /
+  branche** : retirés au merge.
 
 ---
 
@@ -37,7 +37,7 @@ sont rangés ici.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-tspe-limites-composition.py`](questions/series-tspe-limites-composition.py)
+Données : [`questions/series-tspe-limites-composition.py`](../../wip/questions/series-tspe-limites-composition.py)
 (21 séries + 2 de Préparation, modèles × quantité, à écrire, notes). Page à cocher, une fiche par série :
 https://claude.ai/artifact/TuEJYpMCru6PrF7hBty8rG (capacité `db`, export de 41 modèles par
 `export-question-templates.ts`, page brute de `page-a-cocher.ts` regroupée par série, script jetable dans le
@@ -174,3 +174,22 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
 - `db:migrate` par David (2026-12-13) : notre migration et celle de la trigonométrie de 1re spé (autre chantier).
   Vérifié en prod : 16 modèles, 16 rangés, 16 tagués, 16 en brouillon. `publier-lot` en simulation : 16 passent.
 - Relecture validée par David (2026-12-13, « je valide »).
+
+## Fichier des séries (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tspe-limites-fichier.py` (composition + ids lus en prod, MCP lecture seule) →
+  `scripts/series/chapitres/T_SPE-limites-de-fonctions.json` : 23 séries (dont 2 de Préparation), 150 questions,
+  `niveauxAcceptes: ["T_COMP"]`, `niveauxPreparation: ["2", "1_SPE"]`. Le générateur vérifie qu'aucun bilan ne reprend
+  un modèle des Démonstrations ni de « Pour aller plus loin ».
+- Simulation contre la prod : 23 séries à créer ; seuls refus, les 16 neufs encore en brouillon.
+- Publication du lot par David (`publier-lot --publier`) : 16/16 publiés. Simulation relancée : 23 séries prêtes, 0 refus.
+- Essai local (copie sans ids ; modèle « Limites de fonctions (essai) » `11a17e00-…-000000000001`, avec sa section
+  Préparation, lié à un chapitre de la classe locale de Tle spé ; 16 brouillons locaux et `4014a007` publiés en local ;
+  10 modèles absents en local retirés de la copie : `039c778c`, `07dc200e`, `24b93988`, `3eb2a96c`, `73da0dc4`,
+  `76e1ecb5`, `c7aa6bcf`, `ca158850`, `d6eaa761`, `e36e6b45`) : 23 enregistrées, rattachées, publiées ; relance = 0
+  écriture ; vu côté prof (`pnpm voir --compte prof --chrome --ordi`) : Préparation (2 séries), deux parties, groupes,
+  bilans en fin de partie, « Non classé » vide, 0 erreur de console. Les sections en double de la page viennent du
+  chapitre d'essai fait à la main (sections par défaut + celles ajoutées), pas des séries.
+- Écriture en prod par David (`creer-series-chapitre.ts --publier`) : 23 enregistrées, 23 rattachées, 0 publication
+  (aucun chapitre de classe lié). Vérifié en prod : 23 séries rattachées au modèle, aucune série typée sans notion ni
+  partie, une seule section Préparation.

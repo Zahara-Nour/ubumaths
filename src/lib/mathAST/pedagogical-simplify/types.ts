@@ -185,6 +185,14 @@ export interface PedagogicalSimplifyOptions {
 
 	/** Wall-clock budget in ms (combined with `signal`). */
 	readonly timeoutMs?: number;
+
+	/**
+	 * `auto` : réduire une somme de fractions au même dénominateur quand c'est
+	 * strictement plus court (`same-denominator.ts`). Pour `.simplifier` seul
+	 * (`keep-domain.ts`) : dérivées, primitives, variations et corrections
+	 * gardent leur écriture de classe (`−2a/x³ − b/x²`). Défaut : non.
+	 */
+	readonly sameDenominator?: boolean;
 }
 
 // =============================================================================

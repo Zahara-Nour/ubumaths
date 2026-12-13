@@ -390,6 +390,14 @@ describe('miscellaneous validation modules', () => {
 			const result = loginFormSchema.safeParse(data);
 			expect(result.success).toBe(false);
 		});
+
+		// bcrypt (Supabase Auth) ne lit que 72 octets et refuse au-delà : aucun mot de passe
+		// enregistré n'est plus long, la borne ne bloque donc personne.
+		it('accepte un mot de passe de 72 caractères, refuse 73', () => {
+			const email = 'user@example.com';
+			expect(loginFormSchema.safeParse({ email, password: 'a'.repeat(72) }).success).toBe(true);
+			expect(loginFormSchema.safeParse({ email, password: 'a'.repeat(73) }).success).toBe(false);
+		});
 	});
 
 	describe('signupFormSchema', () => {
@@ -423,6 +431,16 @@ describe('miscellaneous validation modules', () => {
 			};
 
 			const result = signupFormSchema.safeParse(data);
+			expect(result.success).toBe(false);
+		});
+
+		it('refuse un mot de passe de plus de 72 caractères', () => {
+			const password = 'Aa1' + 'b'.repeat(70);
+			const result = signupFormSchema.safeParse({
+				email: 'user@example.com',
+				password,
+				confirmPassword: password
+			});
 			expect(result.success).toBe(false);
 		});
 	});
@@ -475,6 +493,15 @@ describe('miscellaneous validation modules', () => {
 
 			const result = updatePasswordSchema.safeParse(data);
 			expect(result.success).toBe(false);
+		});
+
+		it('refuse un nouveau mot de passe de plus de 72 caractères, avec un message clair', () => {
+			const password = 'NewSecurePass123' + 'x'.repeat(57);
+			const result = updatePasswordSchema.safeParse({ password, confirmPassword: password });
+			expect(result.success).toBe(false);
+			expect(result.error?.issues.map((i) => i.message)).toContain(
+				'Le mot de passe ne peut pas dépasser 72 caractères'
+			);
 		});
 	});
 

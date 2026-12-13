@@ -121,6 +121,8 @@ cette section (ou en a deux). `niveauxPreparation` ne vaut que pour ces séries.
   sous-notions du chapitre, et ceux des années antérieures qui couvrent les mêmes notions.
 - Un tableau dans le journal : série → modèles existants (titre + 8 premiers caractères de l'id) → ce
   qui manque. Gabarit : « Inventaire des modèles existants » du journal modèle.
+- Noter dans le tableau les modèles retenus **sans erreur prévue** (`pnpm question:specs --template <uuid>`
+  l'avertit) : ils seront complétés dans le lot (§ 4).
 - Il manque en général les **Cours** et **toutes les Méthodes**. Les Applications sont souvent couvertes.
 - **Modèles du chapitre rangés sous un chapitre antérieur** (Exponentielle, 2026-12-12 : 10 modèles
   d'exponentielle laissés sous la Dérivation, absents de ses séries) : les relever dans l'inventaire et proposer
@@ -151,6 +153,17 @@ section « Lot des modèles : phase 0 » du journal modèle. Ensuite, la démarc
 à 5 : gros lot, simulation, essai en base locale, brouillons créés en prod par David (**chemin absolu du
 worktree** dans `--dir`), migration de rangement, relecture dans `/dev/modeles`, publication par David.
 
+**Erreurs prévues, sur chaque modèle de la série** (David, 2026-12-13) :
+
+- **Modèle neuf** : trois erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves, avec leur message
+  ([couvrir-un-niveau.md](../../../docs/pratiques/couvrir-un-niveau.md) § 5). Les annoncer dans la phase 0 du lot.
+- **Modèle publié repris dans une série** et qui n'en a pas : le compléter dans le même lot
+  (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par David), en le disant dans la
+  phase 0. Les relever dès l'inventaire (§ 2).
+- `pnpm question:specs` le dit : « Avertissement : aucune erreur prévue : variation 1 (case 1)… ». Le lot part
+  sans cet avertissement, ou le journal dit pour chaque modèle pourquoi il reste (case où aucune erreur d'élève
+  ne se prévoit).
+
 Pièges propres à ces modèles :
 
 - **Le point impose le niveau** : `migration-rangement.ts` refuse un point qui n'est pas d'un niveau du
@@ -175,7 +188,13 @@ Pièges propres à ces modèles :
   séries « absentes du chapitre (diffusion ratée) » (3e fractions, 2026-12-13). Une série que la copie locale vide
   (modèles absents en local) s'ôte de la copie.
 - Bloc ```python : jamais `{{eval:…}}` dedans (il rend du LaTeX dans le code), écrire `0.{{p}}`.
-- `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …`.
+- `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …` (de même `pnpm question:specs`, sans `-s` : dans une boucle
+  qui grepe la sortie, le refus passe pour un « OK » ; lire le code de sortie).
+- Aperçu d'un brouillon local avec `pnpm voir` : la page prof (`/dashboard/teacher/contenu/templates/<id>/apercu`)
+  rend 404 sur un brouillon ; prendre `/dashboard/admin/questions/<id>/preview --compte admin` (Puissances, 2026-12-13).
+- Essai local avec `--modeles-par-titre` : un titre partagé avec un modèle d'un autre niveau (« Puissances : bases
+  cachées », 2de et 3e) désigne en local celui qui existe, refusé pour son niveau ; l'ôter de la copie, la prod
+  vérifie les vrais ids.
 - `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») : écarter ±1 des tirages ou
   écrire les signes avec des `{{if}}`.
 - Tableau de valeurs de plus de 4 colonnes : sur petit téléphone, le changement de signe sort de l'écran.
@@ -196,6 +215,17 @@ Pièges propres à ces modèles :
   (`chapter_template_instantiations`) ne recopie pas les sections du modèle (l'appli le fait) ; poser dans le
   chapitre d'essai une section « Préparation » de `source_id` = la section du modèle, sinon les séries de
   Préparation tombent en « Non classé ». Section du modèle : `chapter_sections` avec `template_id`.
+  Un `class_chapters` inséré à la main reçoit déjà ses six sections par défaut : poser `source_id` sur sa
+  « Préparation » au lieu d'insérer des sections (sinon la page les montre en double ; Limites, 2026-12-13).
+  Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
+- Expression acceptée sous toute forme (aire développée ou factorisée) : `options.constraints.form: 'off'`, sinon
+  `question:specs` rend `bad_form` (Notion de fonction, 2026-12-13).
+- Étapes de correction : pas de « 1. », « 2. » en tête, l'appli les numérote déjà (« 1. 1. » à l'écran).
+- Courbe lue sur petit téléphone : grille au pas 1 jusqu'à 28 illisible ; pas plus large (`grille: 1 ; 4`) et valeurs
+  tirées sur les lignes de la grille.
+- PR de la migration de rangement : la garde `docs:check-a-jour` demande `Doc-inchangée: <raison>` dans le commit
+  (`docs/systeme/base-de-donnees.md` couvre les migrations). `pnpm prevenir` refuse plus de 80 caractères.
+- Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
 

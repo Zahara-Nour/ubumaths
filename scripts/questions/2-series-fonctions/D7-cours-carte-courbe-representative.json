@@ -1,0 +1,47 @@
+{
+	"id": "2862184a-5ef5-4cc6-9697-9d6278faeb94",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-327"
+	},
+	"title": "Cours : la courbe représentative d'une fonction",
+	"description": "Carte de cours : courbe d'équation y = f(x), couple, appartenance d'un point",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la courbe représentative $\\mathcal{C}_f$ d'une fonction $f$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **courbe représentative** $\\mathcal{C}_f$ de $f$ est l'ensemble des points $M(x\\,;y)$ du plan tels que $y=f(x)$, avec $x$ dans l'ensemble de définition : $y=f(x)$ est l'**équation** de la courbe.",
+					"Un point est repéré par un **couple** $(x\\,;y)$ : l'ordre compte, $(2\\,;5)\\neq(5\\,;2)$.",
+					"$A(a\\,;b)\\in\\mathcal{C}_f \\iff f(a)=b$.",
+					"L'ordonnée d'un point de la courbe est l'**image** de son abscisse."
+				]
+			},
+			"hint": "Un point de la courbe a deux coordonnées : comment sont-elles liées ?"
+		},
+		{
+			"statement": "Quand le point $A(a\\,;b)$ appartient-il à la courbe $\\mathcal{C}_f$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **courbe représentative** $\\mathcal{C}_f$ de $f$ est l'ensemble des points $M(x\\,;y)$ du plan tels que $y=f(x)$, avec $x$ dans l'ensemble de définition : $y=f(x)$ est l'**équation** de la courbe.",
+					"Un point est repéré par un **couple** $(x\\,;y)$ : l'ordre compte, $(2\\,;5)\\neq(5\\,;2)$.",
+					"$A(a\\,;b)\\in\\mathcal{C}_f \\iff f(a)=b$.",
+					"L'ordonnée d'un point de la courbe est l'**image** de son abscisse."
+				]
+			},
+			"hint": "L'ordonnée d'un point de la courbe est l'image de son abscisse."
+		}
+	],
+	"testSpecs": []
+}

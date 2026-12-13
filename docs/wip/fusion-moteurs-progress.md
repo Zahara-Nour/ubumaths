@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 : relevé fait, questions posées._
+_Mis à jour le 2026-12-13, après #3949._
 
-- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : PR « étapes » (§ 3.5, `mathast-expert` en cours), puis nouvelle mesure, puis PR 1 · **En attente de David** : rien · **Pièges en cours** : la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : PR 1 `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, 3 commits non poussés) ; étapes `../ubumaths-wt-fusion-moteurs-etapes` (`feat/fusion-moteurs-etapes`)
+- **État** : phase 0 validée (§ 3.4) ; PR « étapes » **#3949 mergée** (§ 3.6 : parenthèse à somme intérieure, même dénominateur pour `.simplifier` seul et strictement plus court, `(x²)^{1/2} = |x|`, L3) ; PR 1 (repli de `.simplifier` : l'expression reste écrite sauf calcul de nombres) écrite, bloquée jusqu'ici (§ 3.5) · **Prochaine action** : dans `../ubumaths-wt-fusion-moteurs`, `git merge origin/main` (journal : garder celui de main), relancer les 5 tests cassés du § 3.5, refaire la mesure en y ajoutant les entrées fabriquées par la session (suites, fonctions), puis revue Opus et PR 1 · **En attente de David** : rien · **Pièges en cours** : un worktree temporaire de preuve rouge reste enregistré (`…/scratchpad/wt-rouge`, retrait = `git worktree remove --force`, liste `ask` : le laisser à David) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée ; l'ancienne branche distante est supprimée)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -84,7 +84,25 @@ Code écrit (`pedagogical-simplify/without-steps.ts`, `simplifyWithCondition(nod
 
 **Décision de David (2026-12-13)** : combler les trous d'abord — PR « étapes » (worktree `../ubumaths-wt-fusion-moteurs-etapes`, branche `feat/fusion-moteurs-etapes`), L3 gardé (`1`, avec une étape) ; puis refaire la mesure sur les entrées fabriquées par la session (suites, fonctions) ; puis la PR 1 sans recul.
 
+### 3.6 PR « étapes » (branche `feat/fusion-moteurs-etapes`)
+
+`mathast-expert`, tests rouges d'abord (17/144 sur l'ancien HEAD) :
+
+- `(2(n+1)+1)−(2n+1)` → `2` : `readSum` (`expand-steps.ts`) refusait une parenthèse dont un terme contient une somme ; acceptée seule derrière un signe, enlevée puis développée. Frères : `(3(x+2)−1)−(3x+1)` → 4…
+- `1/(n+1) − 1/n` → `−1/(n(n+1))` : `same-denominator.ts` neuf (`auto` seulement, si plus court et domaine gardé). Dénominateur écrit en **produit** (le repli donnait `n²+n`). Pas fait : `1/(x+1) + 1/(x−1)` (le produit est plus long que l'entrée) → reste sans étape.
+- `(x²)^{1/2}` → `|x|` : règle `half-power-of-square` (`powers.ts`).
+- `(arctan(x)−2)/(arctan(x)−2)` → `1` (L3) : `nonzero-quotient.ts`, l'étape dit pourquoi.
+
+Suites : pedagogical-simplify, atelier, conduite, mathAST/cli, tests/ecarts, mathAST/**tests** (panel inchangé) verts ; `check:incremental` 0 ; `types:cliquet` tenu.
+
+Revue Opus (2026-12-13) : aucune valeur fausse, aucun domaine changé ; corrigé (`9a7dcd3500`) : explication « ne s'annule jamais » fausse pour `x/x + 1/x` (quotient jugé seul), `x^2 x` → `x^2 \times x`, `--2`. Bonus : `(x²)^{0,5}` donnait `x` sur main, `|x|` désormais. **Décision de David (2026-12-13)** : seuil de `same-denominator.ts` = strictement plus court seulement (`d2d0fa544e`) : `1 + 1/x`, `x² + 1/x` restent écrits ; `x/x + 1/x` → `1 + 1/x` (« pour x ≠ 0 », domaine inchangé).
+
+CI #3949 rouge (oracle des dérivées, lit-60) : le même dénominateur s'appliquait à tout `auto` — la dérivée de `a/x² + b/x + c` devenait `−(bx + 2a)/x³`. Corrigé : option `sameDenominator`, posée par `keep-domain.ts` seul (`.simplifier`) ; dérivées, primitives, variations et corrections gardent leur écriture.
+
+CI #3949 rouge une 2ᵉ fois (V163, `.variations` de 2ⁿ/n¹⁰⁰ hors délai) : le même dénominateur développait `(n+1)^{100}` dans u(n+1) − u(n) (0,4 s de plus en local, ×3). Corrigé : pas de développement d'une puissance de somme d'exposant > 10 (`MAX_POWER_OF_SUM`) ; durées revenues à celles de main (84-173 ms).
+
 ## Historique
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
+- **2026-12-13** — #3949 mergée (étapes du moteur pédagogique ; deux CI rouges corrigées : dérivées, V163).

@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, chapitre 1 fait (#3915, #3917)._
+_Mis à jour le 2026-12-13, ch. 7 commencé (produit scalaire)._
 
-- **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1, 2, 3, 4, 6 · **Prochaine action** :
-  `/series-chapitre 1_SPE` → ch. 5, Trigonométrie (`series-1spe-trigonometrie`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre
-  sans chapitre de classe lié (les séries y arriveront au lien) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1 à 6 ; ch. 7 : découpage et
+  composition validés (journal `docs/wip/series-1spe-produit-scalaire-progress.md`) · **Prochaine action** :
+  `/reprendre series-1spe-produit-scalaire` (phase 0 du lot) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre sans chapitre de classe lié (les
+  séries y arriveront au lien) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -79,9 +80,9 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 2   | Suites                           | ✅ 36 séries (`scripts/series/chapitres/1_SPE-suites.json`)                 | —                               |
 | 3   | Dérivation                       | ✅ 34 séries (`scripts/series/chapitres/1_SPE-derivation.json`)             | —                               |
 | 4   | Probabilités                     | ✅ 22 séries (`scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`)   | —                               |
-| 5   | Trigonométrie                    | à faire                                                                     | `series-1spe-trigonometrie`     |
+| 5   | Trigonométrie                    | ✅ 18 séries (`scripts/series/chapitres/1_SPE-trigonometrie.json`)          | —                               |
 | 6   | Fonction exponentielle           | ✅ 23 séries (`scripts/series/chapitres/1_SPE-fonction-exponentielle.json`) | —                               |
-| 7   | Produit scalaire                 | à faire                                                                     | `series-1spe-produit-scalaire`  |
+| 7   | Produit scalaire                 | en cours (composition proposée)                                             | `series-1spe-produit-scalaire`  |
 | 8   | Géométrie repérée                | à faire                                                                     | `series-1spe-geometrie-reperee` |
 
 Les chapitres 2, 3, 4 et 6 ont été faits avant ce journal : pas de Préparation, titres de modèle à jour dans leurs

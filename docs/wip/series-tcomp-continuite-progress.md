@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3934._
+_Mis à jour le 2026-12-13, après la publication des 13 modèles._
 
-- **État** : outil « variations retenues » mergé (#3934) ; lot de 13 modèles écrit et vérifié, PR du lot ouverte
-  · **Prochaine action** : PR mergée → David crée les brouillons en prod (`create-questions --publier`, chemin
-  absolu du worktree), puis migration de rangement · **En attente de David** : création des brouillons en prod
-  après le merge · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** :
-  `../ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-lot`.
+- **État** : 13 modèles neufs publiés en prod (rangés, tagués) · **Prochaine action** : fichier des séries
+  `scripts/series/chapitres/T_COMP-continuite.json`, généré depuis
+  `docs/wip/questions/series-tcomp-continuite-composition.py` (lignes `variations` comprises ; A1…H3 = ids du
+  lot `scripts/questions/tcomp-series-continuite/`), simulation contre la prod, essai local, `--publier` par
+  David · **En attente de David** : rien · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree /
+  branche** : aucun ; le prochain (`data/series-tcomp-continuite-fichier`) se crée depuis `origin/main`.
 
 ---
 
@@ -170,8 +171,22 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - Pièges : une case d'intervalle demande `shared.blankDefaults.answerKind: 'intervalles'` (sinon `bad_form` sur
   la bonne réponse) ; messages d'erreurs prévues recopiés tels que `question:specs` les « obtient ».
 
+## Brouillons en prod et rangement (2026-12-13)
+
+- #3937 mergée (lot). David a créé les 13 brouillons en prod (`create-questions --publier`) : ids écrits dans
+  les fichiers, sur la branche `data/series-tcomp-continuite-rangement`.
+- Migration `20261213005432_questions_tcomp_continuite_rangement_tags.sql` (générée par
+  `migration-rangement.ts`) : 13 modèles rangés et tagués. Question d'accès : tranchée en phase 0 (personne ne
+  lit rien de neuf). `migrations-rangement-tags.test.ts` : **rouge sans** la migration (4 échecs, corps remplacé
+  par `select 1`), **vert avec** (525 réussis).
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 3 validées (« oui ») ; phase 0 du lot proposée ; PR d'outil « variations retenues ».
 - 2026-12-13 : #3934 mergée ; phase 0 validée ; 13 modèles écrits, vérifiés, essayés en local ; PR du lot.
+- 2026-12-13 : #3937 mergée ; 13 brouillons créés en prod par David ; migration de rangement, test rouge puis vert.
+- 2026-12-13 : #3943 mergée (rangement) ; `security-auditor` sans finding bloquant ; seule migration en attente en prod = la nôtre ; `db:migrate` à lancer par David.
+- 2026-12-13 : `db:migrate` joué par David ; vérifié en prod : 13 brouillons rangés, un point chacun, trigger `updated_at` réactivé (`O`).
+- 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 13 brouillons passent le contrôle. Publication à lancer par David.
+- 2026-12-13 : David a lancé `publier-lot --publier` : 13/13 publiés (statut relu en base).

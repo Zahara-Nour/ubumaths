@@ -1,6 +1,6 @@
 """Écrit les modèles neufs du chantier series-1spe-trigonometrie dans scripts/questions/1spe-series-trigonometrie/.
 
-Phase 0 : docs/wip/series-1spe-trigonometrie-progress.md, section « Lot des modèles : phase 0 (validation 3) »,
+Phase 0 : docs/archive/wip/series-1spe-trigonometrie-progress.md, section « Lot des modèles : phase 0 (validation 3) »,
 validée par David le 2026-12-13 (« je valide ») : 21 modèles (A à J).
 
 - Marqueur « question de cours » (`options.courseQuestion`) sur les Cours et les Méthodes ; les cartes
