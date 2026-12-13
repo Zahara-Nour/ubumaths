@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, séries écrites en prod._
+_Mis à jour le 2026-12-13, après #4014 : chantier clos._
 
-- **État** : 27 séries enregistrées en prod par David, rattachées au modèle (2 en section Préparation), ids dans
-  `scripts/series/chapitres/2-calcul-algebrique.json` · **Prochaine action** : merger la PR du fichier, puis cocher le
-  ch. 4 dans `docs/wip/seconde-progress.md` et archiver ce journal · **En attente de David** : rien · **Pièges en
-  cours** : modèle de chapitre en `draft`, lié à aucune classe (0 publication) · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-calcul-fichier`, `feat/series-seconde-calcul-fichier`.
+- **État** : clos. 27 séries en prod (25 + 2 de Préparation), rattachées au modèle de chapitre, ids dans
+  `scripts/series/chapitres/2-calcul-algebrique.json` ; ch. 4 coché dans `docs/wip/seconde-progress.md` · **Prochaine
+  action** : aucune · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe · **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -38,7 +37,7 @@ confirmera en phase 0) : `1bb39e2d`, `33d8874a`, `37ef27bc`, `3cacefc5` (v1), `6
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-calcul-composition.py`](questions/series-seconde-calcul-composition.py)
+Données : [`questions/series-seconde-calcul-composition.py`](../../wip/questions/series-seconde-calcul-composition.py)
 (25 séries + 2 de Préparation, modèles × quantité, variations, à écrire, notes, questions). Page à cocher, une fiche
 par série : https://claude.ai/artifact/9ZCEfZBH1ynqq7FVQz8izo (capacité `db`, page brute de `page-a-cocher.ts` sur 68
 modèles, regroupée par série par un script jetable du scratchpad).
@@ -182,11 +181,11 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
 - 2026-12-13 : découpage et composition validés par David (« je valide »).
 - 2026-12-13 : 16 publiés relus case par case (`question:specs`) ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 du lot validée (« je valide ») ; worktree ouvert.
-- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-calcul.py`](questions/series-seconde-calcul.py)
+- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-calcul.py`](../../wip/questions/series-seconde-calcul.py)
   → `scripts/questions/2-series-calcul/`) : specs vertes (126 specs), aucun avertissement ; simulation contre la prod :
   11 à créer, 0 homonyme ; essai en base locale (sur une copie) : 11 brouillons, aperçu admin de C1 et M3 vu sur iPhone
   (`pnpm voir`), 0 erreur de console (verso de la carte en miroir : artefact connu de la capture WebKit). **16 publiés**
-  ([`questions/series-seconde-calcul-publies.py`](questions/series-seconde-calcul-publies.py) →
+  ([`questions/series-seconde-calcul-publies.py`](../../wip/questions/series-seconde-calcul-publies.py) →
   `scripts/questions/2-series-calcul-publies/`, lot `series-2de-calcul` de `update-published-questions.ts`) : 90 erreurs
   prévues, specs vertes (50 tirages par variation), simulation : 16 cibles, preuves rouges sur le contenu actuel.
   Écarts à la phase 0 : `b1e27739` n'a que « a²√b » (b√a vaut la réponse quand a = b) ; `3cacefc5` c : « un doublement
@@ -210,7 +209,7 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
 - 2026-12-13 : relecture des 11 brouillons validée par David (« je valide ») ; `publier-lot` simulé : 11 passent le
   contrôle ; publication demandée à David.
 - 2026-12-13 : 11 neufs publiés par David (`publier-lot`, 11/11). Fichier des séries (27 : 25 + 2 de Préparation) généré
-  par [`questions/series-seconde-calcul-fichier.py`](questions/series-seconde-calcul-fichier.py) depuis la composition et
+  par [`questions/series-seconde-calcul-fichier.py`](../../wip/questions/series-seconde-calcul-fichier.py) depuis la composition et
   les ids lus en prod (68 existants, tous publiés ; neufs en tête de leurs séries). Simulation prod : 27 prêtes, 0 refus,
   0 chapitre lié. Essai local (modèle « Calcul algébrique 2de (essai) » `c41c0000…`, classe Seconde Locale ; 11 neufs
   publiés en local ; 10 modèles absents de la base locale ôtés de la copie, d'où une série vide ôtée) : 26 enregistrées,
@@ -219,3 +218,4 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
 - 2026-12-13 : `creer-series-chapitre --publier` lancé par David : 27 enregistrées, 27 rattachées, 0 publication
   (0 chapitre lié). Vérifié en prod : 27 séries, 27 rattachements au modèle, 2 en section Préparation (sans type),
   0 série typée sans notion ni partie, 192 questions comme le fichier.
+- 2026-12-13 : #4014 mergée (fichier des séries avec ids). Ch. 4 coché dans le journal d'année ; journal archivé.
