@@ -82,13 +82,13 @@ erreur montrée (décision de David du 2026-12-13).
 			<Hourglass fraction={durationSeconds > 0 ? secondsLeft / durationSeconds : 0} />
 		</div>
 		<div
-			class="cz-display text-[clamp(18px,2.8vw,40px)] text-[var(--cz-ink)] tabular-nums"
+			class="cz-display cz-ink text-[clamp(18px,2.8vw,40px)] tabular-nums"
 			role="timer"
 			aria-label="Temps restant : {clockLabel(secondsLeft)}"
 		>
 			{clockLabel(secondsLeft)}
 		</div>
-		<div class="text-[clamp(10px,1.1vw,14px)] font-extrabold text-[var(--cz-ink-2)]">restantes</div>
+		<div class="cz-ink-2 text-[clamp(10px,1.1vw,14px)] font-extrabold">restantes</div>
 	</div>
 
 	<!-- Barre de vie -->
@@ -146,7 +146,7 @@ erreur montrée (décision de David du 2026-12-13).
 			fill="none"
 			stroke="currentColor"
 			stroke-width="2"
-			class="size-5 shrink-0 text-[var(--cz-ice)]"
+			class="cz-ice size-5 shrink-0"
 			aria-hidden="true"
 		>
 			<path d="M3 10v4h4l5 4V6L7 10Z" /><path d="M16 9a4 4 0 0 1 0 6" />
@@ -182,7 +182,7 @@ erreur montrée (décision de David du 2026-12-13).
 		font:
 			900 clamp(14px, 2vw, 28px) system-ui,
 			sans-serif;
-		color: var(--cz-red);
+		color: #e0442b;
 		text-shadow: 0 2px 0 #fff;
 		animation: cz-boom 0.9s ease-out forwards;
 	}

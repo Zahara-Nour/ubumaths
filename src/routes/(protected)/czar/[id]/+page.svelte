@@ -305,7 +305,7 @@
 	<BackLink href={QUIT_HREF} label="Quitter la bataille" kind="quit" />
 
 	<header class="cz-scene flex items-center gap-3 rounded-xl px-4 py-3">
-		<CzarShield class="w-8 shrink-0 text-[var(--cz-ice)]" />
+		<CzarShield class="cz-ice w-8 shrink-0" />
 		<div class="leading-tight">
 			<div class="cz-display text-lg">Bataille contre le Czar</div>
 			<div class="text-sm opacity-80">{fighter.title} · toute la classe ensemble</div>
@@ -319,7 +319,7 @@
 		</section>
 	{:else if fighter.status === 'lobby'}
 		<section class="space-y-3 rounded-xl border p-6 text-center">
-			<div class="mx-auto w-28 text-[var(--cz-ice)]"><CzarShield class="w-full" /></div>
+			<div class="cz-ice mx-auto w-28"><CzarShield class="w-full" /></div>
 			<h1 class="cz-display text-3xl">Tu es dans la bataille !</h1>
 			<p>
 				Toute la classe affronte le Czar Alexis ensemble. Chaque bonne réponse lui retire un point

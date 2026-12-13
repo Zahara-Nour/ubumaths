@@ -59,7 +59,7 @@
 <div class="mx-auto max-w-md space-y-4 p-4">
 	<BackLink href="/dashboard" label="Retour au tableau de bord" />
 	<div class="cz-scene space-y-5 rounded-2xl p-6 text-center">
-		<div class="mx-auto w-24 text-[var(--cz-ice)]"><CzarShield class="w-full" /></div>
+		<div class="cz-ice mx-auto w-24"><CzarShield class="w-full" /></div>
 		<h1 class="cz-display text-3xl">Rejoindre la bataille</h1>
 		{#if isTeacher}
 			<p>

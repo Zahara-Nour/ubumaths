@@ -34,7 +34,7 @@ que le Czar aura, départ. Un inscrit suffit (règle du serveur).
 <div class="grid h-full gap-6 overflow-y-auto p-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)]">
 	<div class="flex flex-col items-start gap-3">
 		<div class="text-lg font-bold">
-			Rejoins la bataille sur <span class="text-[var(--cz-gold)]">{address}</span>
+			Rejoins la bataille sur <span class="cz-gold">{address}</span>
 		</div>
 		<div
 			class="cz-display text-6xl tracking-widest lg:text-8xl"
@@ -61,7 +61,7 @@ que le Czar aura, départ. Un inscrit suffit (règle du serveur).
 			aria-hidden="true"
 		>
 			{#each shields as i (i)}
-				<li class="cz-pop text-[var(--cz-ice)]"><CzarShield class="w-full" /></li>
+				<li class="cz-pop cz-ice"><CzarShield class="w-full" /></li>
 			{/each}
 		</ul>
 

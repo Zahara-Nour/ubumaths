@@ -107,3 +107,18 @@
 		animation: none;
 	}
 }
+
+/* Couleurs de texte du jeu (les composants lisent ces classes, jamais `var(--cz-*)` :
+   garde `block-css-vars`) */
+.cz-ice {
+	color: var(--cz-ice);
+}
+.cz-gold {
+	color: var(--cz-gold);
+}
+.cz-ink {
+	color: var(--cz-ink);
+}
+.cz-ink-2 {
+	color: var(--cz-ink-2);
+}
