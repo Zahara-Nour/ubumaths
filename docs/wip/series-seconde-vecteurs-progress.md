@@ -116,13 +116,13 @@ des modèles de la prod. Question d'accès : personne ne lit rien de neuf (broui
 **E. Calculer avec des coordonnées**
 
 9. C9 Carte « Calculer avec des coordonnées » : AB→(x_B − x_A ; y_B − y_A) ; u→ + v→(x + x' ; y + y') ; k·u→(kx ; ky) ;
-   u→ = v→ ⇔ mêmes coordonnées ; base orthonormée : ‖u→‖ = √(x² + y²). — 2-294
+   u→ = v→ ⇔ mêmes coordonnées ; base orthonormée : ‖u→‖ = √(x² + y²). — 2-300
 10. C10 Vrai ou faux, 5 var. : AB→(x_A − x_B ; y_A − y_B) (faux) ; 3u→ a pour coordonnées (3x ; 3y) (vrai) ;
     ‖u→‖ = x + y (faux) ; ‖u→‖ = √(x² + y²) dans n'importe quelle base (faux) ; u→(2 ; −1) + v→(−2 ; 1) = 0→ (vrai).
     ×2 — 2-293
 11. M1 « Quel calcul ? » choix simple, 5 var. : A et B connus, AB→ ? → x_B − x_A ; A et AB→ connus, B ? → x_A + x ;
     image de A par la translation de vecteur u→ → x_A + x ; D tel que ABCD parallélogramme → AB→ = DC→ ; longueur de
-    u→ → √(x² + y²). Pièges : x_A − x_B, x_A − x, AB→ = CD→, x + y. ×3 — 2-436
+    u→ → √(x² + y²). Pièges : x_A − x_B, x_A − x, AB→ = CD→, x + y. ×3 — 2-294
 
 **F. Distance et milieu**
 
