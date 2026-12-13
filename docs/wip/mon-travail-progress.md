@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-13, PR 5 codée, audit et revue faits, corrections à faire, pas encore poussée._
 
 - **État** : PR 5 (Blocs dans un chapitre, § « PR 5 ») codée et commitée sur `feat/blockly-cours` (migration `20261213135909` jouée en base de dev seulement) ; tests ciblés verts, vue à l'écran. Pas de PR ouverte.
-- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; corriger d'après la revue et l'audit (§ « PR 5 — revue de code » et « PR 5 — audit », FAITS) : R1 + test, R2, R3–R6, N1, 3 tests de l'audit ; poser à David la question R7 ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
-- **En attente de David** : R7 (archivé mais encore publié : badge « Archivé » aussi ?), à lui poser.
+- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; corriger d'après la revue et l'audit (§ « PR 5 — revue de code » et « PR 5 — audit », FAITS) : R1 + test, R2, R3–R6, N1, 3 tests de l'audit ; R7 (badge « Archivé » aussi quand publiée, adapter le test `ChapterSectionsEditor-blocs`) ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
+- **En attente de David** : rien (R7 tranché : badge « Archivé » à côté de « Retirer » sur une ligne archivée publiée).
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; serveur de dev du worktree sur le port 5176 (l'arrêter : `lsof -ti tcp:5176`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
 - **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`.
 
@@ -307,3 +307,5 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - **R6** : « Faire un modèle » copie aussi un exercice archivé (`chapter-template-copy.ts`) ; badge « Archivé » absent dans l'éditeur du modèle (`!isTemplate`).
 - **R7 (question pour David)** : archivé mais encore publié, la ligne montre « Retirer » sans « Archivé » (test `ChapterSectionsEditor-blocs` l'asserte). Le point 5 dit « la ligne reste, marquée Archivé » : badge aussi quand publiée ?
 - Hors périmètre : les suggestions du cahier (`journal-resource-suggestions.ts`) ne proposent pas les Blocs d'un chapitre.
+
+**R7 tranché par David (2026-12-13, « je te suis »)** : une ligne d'exercice archivé ENCORE publiée porte aussi le badge « Archivé », à côté de « Visible par les élèves » et « Retirer ».
