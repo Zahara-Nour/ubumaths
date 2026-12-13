@@ -6,8 +6,7 @@ _Mis à jour le 2026-12-13, après #3956 et l'écriture des erreurs prévues en 
 
 - **État** : #3951 mergée et rangement appliqué en prod (20 brouillons rangés, tagués) ; #3956 mergée (lot
   `decimaux-erreurs-6` : 140 erreurs prévues sur 16 modèles publiés) · **Prochaine action** : relecture des 20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`), puis publication ;
-  ensuite le fichier des séries · **En attente de David** : `pnpm tsx scripts/update-published-questions.ts --lot
-decimaux-erreurs-6 --publier` depuis le dépôt principal · **Pièges en cours** : 0 chapitre de classe lié ;
+  ensuite le fichier des séries · **En attente de David** : relecture des 20 brouillons dans `/dev/modeles` · **Pièges en cours** : 0 chapitre de classe lié ;
   0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout élève connecté (hors
   PR) · **Worktree / branche** : aucun (journal sur `main`).
 
