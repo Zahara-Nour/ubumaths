@@ -1,0 +1,241 @@
+{
+	"id": "7607426e-7e1e-4312-a1ee-d3c70a64764d",
+	"title": "Multiplier par $2.5$",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..20"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(20*a+5)/10;d}}",
+							"message": "Tu as ajouté 0,5 au lieu de le multiplier : 2,5 fois un nombre, c'est 2 fois ce nombre plus sa moitié.",
+							"label": "2 × a + 0,5"
+						},
+						{
+							"answer": "{{eval:25*a}}",
+							"message": "Tu as oublié la virgule de 2,5 : le produit a un chiffre après la virgule.",
+							"label": "Virgule oubliée"
+						},
+						{
+							"answer": "{{eval:(10*a+25)/10;d}}",
+							"message": "Tu as ajouté 2,5 au lieu de multiplier.",
+							"label": "2,5 ajouté"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*2.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 2.5 &= \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 2 + \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 0.5 \\\\ &= {{eval:a*2}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(20*a+5)/10;d}}",
+							"message": "Tu as ajouté 0,5 au lieu de le multiplier : 2,5 fois un nombre, c'est 2 fois ce nombre plus sa moitié.",
+							"label": "2 × a + 0,5"
+						},
+						{
+							"answer": "{{eval:25*a}}",
+							"message": "Tu as oublié la virgule de 2,5 : le produit a un chiffre après la virgule.",
+							"label": "Virgule oubliée"
+						},
+						{
+							"answer": "{{eval:(10*a+25)/10;d}}",
+							"message": "Tu as ajouté 2,5 au lieu de multiplier.",
+							"label": "2,5 ajouté"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "2.5*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} 2.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} &= 2 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} + 0.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ &= {{eval:a*2}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["37.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "15 × 2,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["37{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "borne 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "v1 borne 20",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["47{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "19"
+			},
+			"description": "v1 19",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30.5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "2a + 0,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "19"
+			},
+			"description": "seulement 2a",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 0,5 au lieu de le multiplier : 2,5 fois un nombre, c'est 2 fois ce nombre plus sa moitié.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 0,5 au lieu de le multiplier : 2,5 fois un nombre, c'est 2 fois ce nombre plus sa moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la virgule de 2,5 : le produit a un chiffre après la virgule.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule de 2,5 : le produit a un chiffre après la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 2,5 au lieu de multiplier.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["6{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2,5 au lieu de multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 0,5 au lieu de le multiplier : 2,5 fois un nombre, c'est 2 fois ce nombre plus sa moitié.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 0,5 au lieu de le multiplier : 2,5 fois un nombre, c'est 2 fois ce nombre plus sa moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la virgule de 2,5 : le produit a un chiffre après la virgule.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule de 2,5 : le produit a un chiffre après la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 2,5 au lieu de multiplier.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["6{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2,5 au lieu de multiplier."
+			}
+		}
+	]
+}

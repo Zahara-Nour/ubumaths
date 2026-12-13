@@ -1,0 +1,264 @@
+{
+	"id": "d3348c15-81a2-481b-bbe5-aa2ef1bc56c0",
+	"title": "Multiplier par $0.1$",
+	"description": "Nombre décimal",
+	"grades": ["6"],
+	"level": 6,
+	"delay": 15,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "0..3"
+			},
+			{
+				"name": "b",
+				"expression": "1..2"
+			},
+			{
+				"name": "c",
+				"expression": "digits:a.b"
+			}
+		],
+		"conditions": ["mod(c*10^b,10)!=0"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*10;d}}",
+							"message": "Tu as multiplié par 10 : multiplier par 0,1, c'est diviser par 10, le nombre devient plus petit.",
+							"label": "Multiplié par 10"
+						},
+						{
+							"answer": "{{eval:c/100;d}}",
+							"message": "Tu as reculé les chiffres d'un rang de trop : compte les chiffres après la virgule du facteur.",
+							"label": "Deux rangs"
+						},
+						{
+							"answer": "{{eval:floor(c)+(c-floor(c))/10;d}}",
+							"message": "Tu as glissé un zéro après la virgule : multiplier par 0,1, c'est diviser par 10, tous les chiffres reculent d'un rang.",
+							"label": "Zéro glissé après la virgule"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "c*0.1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{eval:c;d}} \\bold{\\textcolor{{{color:primary.0}}}{\\times 0.1}} &= {{eval:c;d}} \\bold{\\textcolor{{{color:primary.0}}}{\\div 10}} \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*10;d}}",
+							"message": "Tu as multiplié par 10 : multiplier par 0,1, c'est diviser par 10, le nombre devient plus petit.",
+							"label": "Multiplié par 10"
+						},
+						{
+							"answer": "{{eval:c/100;d}}",
+							"message": "Tu as reculé les chiffres d'un rang de trop : compte les chiffres après la virgule du facteur.",
+							"label": "Deux rangs"
+						},
+						{
+							"answer": "{{eval:floor(c)+(c-floor(c))/10;d}}",
+							"message": "Tu as glissé un zéro après la virgule : multiplier par 0,1, c'est diviser par 10, tous les chiffres reculent d'un rang.",
+							"label": "Zéro glissé après la virgule"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "0.1*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\bold{\\textcolor{{{color:primary.0}}}{0.1 \\times}} {{eval:c;d}} &= {{eval:c;d}} \\bold{\\textcolor{{{color:primary.0}}}{\\div 10}} \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1.838"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "18,38 × 0,1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1{,}838"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}07"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"b": "1",
+				"c": "0.7"
+			},
+			"description": "v1 0,7",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["45.23"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "452.3"
+			},
+			"description": "v1 point",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["183.8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "×10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "0",
+				"b": "1",
+				"c": "0.7"
+			},
+			"description": "recopie",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 10 : multiplier par 0,1, c'est diviser par 10, le nombre devient plus petit.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "3.2"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 10 : multiplier par 0,1, c'est diviser par 10, le nombre devient plus petit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as reculé les chiffres d'un rang de trop : compte les chiffres après la virgule du facteur.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "3.2"
+			},
+			"answers": ["0{,}032"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as reculé les chiffres d'un rang de trop : compte les chiffres après la virgule du facteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as glissé un zéro après la virgule : multiplier par 0,1, c'est diviser par 10, tous les chiffres reculent d'un rang.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "3.2"
+			},
+			"answers": ["3{,}02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as glissé un zéro après la virgule : multiplier par 0,1, c'est diviser par 10, tous les chiffres reculent d'un rang."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 10 : multiplier par 0,1, c'est diviser par 10, le nombre devient plus petit.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "3.2"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 10 : multiplier par 0,1, c'est diviser par 10, le nombre devient plus petit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as reculé les chiffres d'un rang de trop : compte les chiffres après la virgule du facteur.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "3.2"
+			},
+			"answers": ["0{,}032"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as reculé les chiffres d'un rang de trop : compte les chiffres après la virgule du facteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as glissé un zéro après la virgule : multiplier par 0,1, c'est diviser par 10, tous les chiffres reculent d'un rang.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "3.2"
+			},
+			"answers": ["3{,}02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as glissé un zéro après la virgule : multiplier par 0,1, c'est diviser par 10, tous les chiffres reculent d'un rang."
+			}
+		}
+	]
+}
