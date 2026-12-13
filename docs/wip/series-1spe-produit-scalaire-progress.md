@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en local._
+_Mis à jour le 2026-12-13, brouillons en prod, migration de rangement écrite._
 
-- **État** : 18 modèles écrits (`scripts/questions/1spe-series-produit-scalaire/`), 18/18 importables, essayés en
-  base locale · **Prochaine action** : rangement (migration) après la création des brouillons en prod · **En attente
-  de David** : `create-questions --publier` (commande ci-dessous) · **Pièges en cours** : titre de Préparation
-  distinct de celui de la trigonométrie · **Worktree / branche** : `../ubumaths-wt-series-1spe-produit-scalaire`,
+- **État** : 18 brouillons en prod (ids sur la branche) ; migration `20261213083654` écrite, test vert ; relecture
+  validée par David · **Prochaine action** : PR de la migration, merge, puis `db:migrate` et `publier-lot` (David),
+  puis le fichier des séries · **En attente de David** : rien avant le merge · **Pièges en cours** : titre de
+  Préparation distinct de celui de la trigonométrie · **Worktree / branche** : `../ubumaths-wt-series-1spe-produit-scalaire`,
   `feat/series-1spe-produit-scalaire`.
 
 ---
@@ -203,3 +203,15 @@ loin » ; Préparation de 2de, 3e, 4e).
   du worktree, `pnpm voir --chrome`) de A2, D3, E1, J1 : rendu correct, 0 erreur de console ; « non rangé » attendu.
 - **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire/scripts/questions/1spe-series-produit-scalaire --publier`
+
+## Brouillons en prod et rangement (2026-12-13)
+
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 18 créés en brouillon, ids écrits sur la
+  branche ; dépôt principal propre.
+- `migration-rangement.ts` : 18 « rangé » (nœud + tag, un point de 1re spé chacun),
+  `20261213083654_questions_1spe_series_produit_scalaire_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- Relecture du lot validée par David (2026-12-13, « je valide », page à cocher).
+- `security-auditor` (2026-12-13) : aucun finding bloquant (SQL identique à la migration sœur de la trigonométrie hors
+  données ; 18 ids seulement ; gardes tout-ou-rien, aucun rangement écrasé ; rollback juste ; prod mesurée : 18
+  brouillons sans nœud ni tag, nœuds et points résolus). Avant `db:migrate` : `migration list --linked`.
