@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3974._
+_Mis à jour le 2026-12-13, rangement appliqué en prod._
 
-- **État** : 11 brouillons en prod ; migration de rangement mergée (#3974), seule en attente
-  (`migration list --linked`) · **Prochaine action** : après le `db:migrate` de David, vérifier en prod (lecture
-  seule) nœud et tag des 11 ; relecture par David dans `/dev/modeles?noeud=2&statut=draft` ; puis `publier-lot`
-  (simulation, David `--publier`), puis fichier des séries (`scripts/series/chapitres/2-…json`) · **En attente de
-  David** : `pnpm db:migrate` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retirés
-  par `pr:merger`).
+- **État** : 11 brouillons rangés et tagués en prod (vérifié en lecture seule) ; 8 publiés complétés ·
+  **Prochaine action** : lire les verdicts « À revoir » (`question_template_reviews`, postérieurs au 2026-12-13
+  10:00), corriger ; puis `publier-lot` en simulation (David `--publier`), puis fichier des séries
+  (`scripts/series/chapitres/2-…json`) · **En attente de David** : relecture des 11 brouillons dans
+  `/dev/modeles?noeud=2&statut=draft` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ;
+  d'autres chantiers de 2de peuvent avoir des brouillons dans la même liste · **Worktree / branche** : aucun.
 
 ---
 
@@ -201,3 +201,5 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
 - 2026-12-13 : #3974 mergée (rangement) ; `db:migrate` demandé à David.
 - 2026-12-13 : `update-published-questions --lot series-2de-arithmetique --publier` lancé par David : 8 publiés
   modifiés (variations, testSpecs), relus conformes.
+- 2026-12-13 : `db:migrate` de David : « up to date » (migration déjà poussée par une autre session) ; prod lue :
+  les 11 brouillons ont leur nœud et leur point. Relecture demandée à David.
