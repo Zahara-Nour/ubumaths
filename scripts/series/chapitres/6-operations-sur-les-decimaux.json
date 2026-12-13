@@ -6,8 +6,10 @@
 	"grade": "6",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "4bb68ba7-11f6-4d14-bf60-fa7d81508d30",
 			"title": "6e · Additionner et soustraire · Cours",
 			"series_type": "course",
 			"notion": "Décimaux : calculs",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "8e00ea7b-6224-4765-a62a-f350e31f1d15",
 			"title": "6e · Additionner et soustraire · Méthodes",
 			"series_type": "methods",
 			"notion": "Décimaux : calculs",
@@ -66,6 +69,7 @@
 			]
 		},
 		{
+			"id": "d4b42e8b-db97-40b2-83ff-07aa04736bd3",
 			"title": "6e · Additionner et soustraire · Applications",
 			"series_type": "applications",
 			"notion": "Décimaux : calculs",
@@ -137,6 +141,7 @@
 			]
 		},
 		{
+			"id": "22091633-5913-4b49-a9d0-a11544237609",
 			"title": "6e · Additionner et soustraire · Bilan",
 			"series_type": "review",
 			"notion": "Décimaux : calculs",
@@ -220,6 +225,7 @@
 			]
 		},
 		{
+			"id": "c11d44ee-b1a3-47bc-b00c-bbcb470bcbff",
 			"title": "6e · Multiplier par 0,1 ; 0,01 ; 0,001 · Cours",
 			"series_type": "course",
 			"notion": "Décimaux : calculs",
@@ -250,6 +256,7 @@
 			]
 		},
 		{
+			"id": "34d2c94a-4c2c-4734-9e04-1c2e315d8aa8",
 			"title": "6e · Multiplier par 0,1 ; 0,01 ; 0,001 · Méthodes",
 			"series_type": "methods",
 			"notion": "Décimaux : calculs",
@@ -267,6 +274,7 @@
 			]
 		},
 		{
+			"id": "be08cda2-0863-4bbc-9113-9f7d0122ef92",
 			"title": "6e · Multiplier par 0,1 ; 0,01 ; 0,001 · Applications",
 			"series_type": "applications",
 			"notion": "Décimaux : calculs",
@@ -321,6 +329,7 @@
 			]
 		},
 		{
+			"id": "a8a46f28-fd1b-48c5-95f0-a3b7e5c0b888",
 			"title": "6e · Produit de deux décimaux · Cours",
 			"series_type": "course",
 			"notion": "multiplication",
@@ -344,6 +353,7 @@
 			]
 		},
 		{
+			"id": "000bf026-456e-4bc5-a298-337550cef925",
 			"title": "6e · Produit de deux décimaux · Méthodes",
 			"series_type": "methods",
 			"notion": "multiplication",
@@ -361,6 +371,7 @@
 			]
 		},
 		{
+			"id": "5ee8dd08-2a5d-4273-b41f-f9a521012c54",
 			"title": "6e · Produit de deux décimaux · Applications",
 			"series_type": "applications",
 			"notion": "multiplication",
@@ -420,6 +431,7 @@
 			]
 		},
 		{
+			"id": "4e43f200-ebc0-4a78-8a55-15954e1b3b02",
 			"title": "6e · Calculer astucieusement · Méthodes",
 			"series_type": "methods",
 			"notion": "multiplication",
@@ -437,6 +449,7 @@
 			]
 		},
 		{
+			"id": "4faffe3a-96fa-4eb4-aa4e-dd86a39261d7",
 			"title": "6e · Calculer astucieusement · Applications",
 			"series_type": "applications",
 			"notion": "multiplication",
@@ -490,6 +503,7 @@
 			]
 		},
 		{
+			"id": "a2751847-7e14-4a01-8c0c-8f26458f12c5",
 			"title": "6e · Multiplier · Bilan",
 			"series_type": "review",
 			"notion": "Décimaux : calculs",
@@ -598,6 +612,7 @@
 			]
 		},
 		{
+			"id": "a8836c65-360f-4c5c-b1f6-e2e874d6690e",
 			"title": "6e · Ordres de grandeur · Méthodes",
 			"series_type": "methods",
 			"notion": "arrondis et ordres de grandeur",
@@ -621,6 +636,7 @@
 			]
 		},
 		{
+			"id": "3be5de8c-f56c-4661-9c1c-3a2961333afa",
 			"title": "6e · Ordres de grandeur · Applications",
 			"series_type": "applications",
 			"notion": "arrondis et ordres de grandeur",
@@ -638,6 +654,7 @@
 			]
 		},
 		{
+			"id": "97b0e3c2-83be-445f-a791-5b90e1c1c802",
 			"title": "6e · Résoudre des problèmes · Méthodes",
 			"series_type": "methods",
 			"notion": "multiplication",
@@ -661,6 +678,7 @@
 			]
 		},
 		{
+			"id": "73a6f280-b21c-470c-8a63-e791d9c65613",
 			"title": "6e · Résoudre des problèmes · Problèmes",
 			"series_type": "problems",
 			"notion": "multiplication",
@@ -690,6 +708,7 @@
 			]
 		},
 		{
+			"id": "a5912a13-2b1a-4f36-8cca-bf6e6ed06079",
 			"title": "6e · Contrôler et résoudre · Bilan",
 			"series_type": "review",
 			"notion": "Nombres et calculs",
@@ -749,6 +768,7 @@
 			]
 		},
 		{
+			"id": "72cb9459-2971-4f78-8e83-ac4daeb8e7fc",
 			"title": "6e · Programmes de calcul · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Préalgorithmique",
@@ -778,6 +798,7 @@
 			]
 		},
 		{
+			"id": "c8ffaeb4-e2fa-4196-ae12-d9d70254d484",
 			"title": "6e · Préparation · Calculer avec les décimaux au CM2",
 			"section": "Préparation",
 			"items": [
