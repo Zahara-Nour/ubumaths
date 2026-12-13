@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3955._
+_Mis à jour le 2026-12-13, après #3995._
 
-- **État** : chapitres 1 (Suites, 23 séries) et 2 (Continuité et variations, 38 séries,
-  `scripts/series/chapitres/T_COMP-continuite.json`) faits · **Prochaine action** : `/series-chapitre T_COMP` →
-  chapitre 3, Loi binomiale (`series-tcomp-binomiale`) · **En attente de David** : rien · **Pièges en cours** :
+- **État** : chapitres 1 (Suites, 23 séries), 2 (Continuité et variations, 38 séries) et 3 (Loi binomiale, 34
+  séries, `scripts/series/chapitres/T_COMP-binomiale.json`) faits · **Prochaine action** : `/series-chapitre T_COMP`
+  → chapitre 4, Logarithme (`series-tcomp-logarithme`) · **En attente de David** : rien · **Pièges en cours** :
   modèles en `draft`, sans chapitre de classe lié : les séries rattachées ne seront publiées nulle part tant qu'une
   classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -103,7 +103,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | --- | -------------------------------- | ---------------------------------------------- | -------------------------- |
 | 1   | Suites                           | ✅ 23 séries (#3929), `T_COMP-suites.json`     | `series-tcomp-suites`      |
 | 2   | Continuité et variations         | ✅ 38 séries (#3955), `T_COMP-continuite.json` | `series-tcomp-continuite`  |
-| 3   | Loi binomiale                    | à faire                                        | `series-tcomp-binomiale`   |
+| 3   | Loi binomiale                    | ✅ 34 séries (#3995), `T_COMP-binomiale.json`  | `series-tcomp-binomiale`   |
 | 4   | Logarithme                       | à faire                                        | `series-tcomp-logarithme`  |
 | 5   | Ajustement                       | à faire                                        | `series-tcomp-ajustement`  |
 | 6   | Convexité                        | à faire                                        | `series-tcomp-convexite`   |
@@ -137,7 +137,8 @@ ch. 1 ; TCOMP-317, 318 (simulations) au ch. 10 ; TCOMP-347 (démonstration de la
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre                    | Prérequis mis en Préparation                                                                                                                                                                                                                                               | À revoir quand                                                                                                       |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| 1. Suites                   | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Suites géométriques (rappels de 1re) » — terme général, évolution en pourcentage, somme des termes, seuil lu dans un tableau (10 questions)                     | 1re spé sans modèle de suite arithmético-géométrique ni de uₙ₊₁ = f(uₙ) au niveau 1re : y revenir quand elle en aura |
-| 2. Continuité et variations | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Dérivées et variations (rappels de 1re) » — calculer une dérivée, dérivée d'un produit, du signe de f′ au sens de variation, f′ trinôme, maximum local (10 questions) | Rien d'incomplet en 1re spé pour ce chapitre ; ln (ch. 4) écarté des modèles empruntés par les variations retenues   |
+| Chapitre                    | Prérequis mis en Préparation                                                                                                                                                                                                                                                                 | À revoir quand                                                                                                                                                |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Suites                   | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Suites géométriques (rappels de 1re) » — terme général, évolution en pourcentage, somme des termes, seuil lu dans un tableau (10 questions)                                       | 1re spé sans modèle de suite arithmético-géométrique ni de uₙ₊₁ = f(uₙ) au niveau 1re : y revenir quand elle en aura                                          |
+| 2. Continuité et variations | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Dérivées et variations (rappels de 1re) » — calculer une dérivée, dérivée d'un produit, du signe de f′ au sens de variation, f′ trinôme, maximum local (10 questions)                   | Rien d'incomplet en 1re spé pour ce chapitre ; ln (ch. 4) écarté des modèles empruntés par les variations retenues                                            |
+| 3. Loi binomiale            | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Variables aléatoires et espérance (rappels de 1re) » — formule de l'espérance, espérance à partir de la loi et d'un énoncé, vrai ou faux, interpréter, méthode en étapes (10 questions) | Rien d'incomplet en 1re spé pour ce chapitre ; arbres et probabilités conditionnelles repris dans la partie 3 (modèles de 2de et 1re spé), pas en Préparation |
