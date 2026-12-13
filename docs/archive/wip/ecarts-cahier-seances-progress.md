@@ -1,20 +1,16 @@
 ---
 title: Lot d'écarts cahier-seances
 date: 2026-12-13
-status: en cours
+status: clos
 ---
 
 # Lot `cahier-seances`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, à l'ouverture de la PR._
+_Mis à jour le 2026-12-13, après #3970._
 
-- **État** : tous les écarts traités sur la branche (E105, L161, M66, L188 corrigés ; L162, M67 périmés). Revues `code-reviewer` + `security-auditor` faites (aucun bloquant, suites appliquées). Migration `20261213093307` (additive) : 4 conditions de `db:migrate` réunies.
-- **Prochaine action** : PR → CI verte → merge → `db:migrate` depuis le dépôt principal (après `migration list --linked`) → clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
-- **En attente de David** : rien pour ce lot ; D53 (suite de L188) rangé dans « Attend David ».
-- **Pièges en cours** : lecture prod par MCP refusée (jeton absent). `cahier-pastilles` (test de nuit) rouge en local : une pastille laissée dans la séance de 1re spé par un essai interrompu, sans lien avec la branche.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-cahier-seances` · `fix/ecarts-cahier-seances`.
+- **État** : lot fini. #3970 mergée, migration `20261213093307` jouée en prod, lignes barrées au registre. Suites : lot `sujets-distribution` (L190, L191), D53 dans « Attend David ».
 
 ## Écarts du lot
 
