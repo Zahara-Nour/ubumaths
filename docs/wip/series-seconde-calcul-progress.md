@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après le `db push` de David._
+_Mis à jour le 2026-12-13, fichier des séries écrit._
 
-- **État** : 11 brouillons créés, rangés et tagués en prod (vérifié) ; 16 publiés mis à jour · **Prochaine action** :
-  relecture par David dans `/dev/modeles?noeud=2&statut=draft` (les 11 brouillons du chantier), puis `publier-lot` par
-  David, puis le fichier des séries (`scripts/series/chapitres/2-…json`) : simulation, essai local, `--publier` par
-  David, PR · **En attente de David** : `publier-lot --publier` (relecture validée) · **Pièges en cours** : modèle de chapitre en
-  `draft`, lié à aucune classe · **Worktree / branche** : aucun.
+- **État** : 11 neufs publiés ; fichier `scripts/series/chapitres/2-calcul-algebrique.json` (27 séries) généré, simulé
+  contre la prod (27 prêtes, 0 refus, 0 chapitre lié) et essayé en local · **Prochaine action** : David lance
+  `creer-series-chapitre --publier` sur le fichier du worktree, puis vérification en prod, commit des ids, PR, merge,
+  journal d'année · **En attente de David** : `creer-series-chapitre --publier` · **Pièges en cours** : modèle de
+  chapitre en `draft`, lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-calcul-fichier`,
+  `feat/series-seconde-calcul-fichier`.
 
 ---
 
@@ -209,3 +210,10 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
   rangés et tagués comme prévu. Session `mon-travail` prévenue.
 - 2026-12-13 : relecture des 11 brouillons validée par David (« je valide ») ; `publier-lot` simulé : 11 passent le
   contrôle ; publication demandée à David.
+- 2026-12-13 : 11 neufs publiés par David (`publier-lot`, 11/11). Fichier des séries (27 : 25 + 2 de Préparation) généré
+  par [`questions/series-seconde-calcul-fichier.py`](questions/series-seconde-calcul-fichier.py) depuis la composition et
+  les ids lus en prod (68 existants, tous publiés ; neufs en tête de leurs séries). Simulation prod : 27 prêtes, 0 refus,
+  0 chapitre lié. Essai local (modèle « Calcul algébrique 2de (essai) » `c41c0000…`, classe Seconde Locale ; 11 neufs
+  publiés en local ; 10 modèles absents de la base locale ôtés de la copie, d'où une série vide ôtée) : 26 enregistrées,
+  rattachées, publiées ; relance = 0 écriture ; vu côté prof (iPhone, `pnpm voir`) : Préparation, deux parties, groupes,
+  bilan en fin de partie, 0 erreur de console.
