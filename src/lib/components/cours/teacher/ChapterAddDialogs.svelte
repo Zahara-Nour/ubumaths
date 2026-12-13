@@ -41,10 +41,13 @@
 		availableExercises: { id: string; title: string | null }[];
 		availableWorksheets: { id: string; title: string | null }[];
 		availableSeries: { id: string; title: string; questionCount: number }[];
+		/** Exercices Blocs du prof, non archivés (mon-travail PR 5). */
+		availableBlockly?: { id: string; title: string }[];
 		/** Ce qui est déjà dans le plan, et ne se propose donc plus. */
 		takenExerciseIds: string[];
 		takenWorksheetIds: string[];
 		takenSeriesIds: string[];
+		takenBlocklyIds?: string[];
 		/** Un document vient d'être ajouté (la page recharge). */
 		onDocumentAdded: () => void;
 	};
@@ -59,6 +62,8 @@
 		takenExerciseIds,
 		takenWorksheetIds,
 		takenSeriesIds,
+		availableBlockly = [],
+		takenBlocklyIds = [],
 		onDocumentAdded
 	}: Props = $props();
 
@@ -75,6 +80,7 @@
 	let showLinkExerciseDialog = $state(false);
 	let showLinkWorksheetDialog = $state(false);
 	let showLinkSeriesDialog = $state(false);
+	let showLinkBlocklyDialog = $state(false);
 	let showChecklistDialog = $state(false);
 	let showDocumentDialog = $state(false);
 
@@ -96,6 +102,7 @@
 	let selectedExerciseId = $state('');
 	let selectedWorksheetId = $state('');
 	let selectedSeriesId = $state('');
+	let selectedBlocklyId = $state('');
 	/** Q124 (a) : flash-cards par défaut. */
 	let selectedSeriesForm = $state('flash');
 	let isSubmitting = $state(false);
@@ -127,6 +134,13 @@
 				value: s.id,
 				label: `${s.title} — ${s.questionCount} question${s.questionCount > 1 ? 's' : ''}`
 			}))
+	]);
+
+	let blocklyItems = $derived([
+		{ value: '', label: 'Choisir un exercice Blocs…' },
+		...availableBlockly
+			.filter((b) => !takenBlocklyIds.includes(b.id))
+			.map((b) => ({ value: b.id, label: b.title }))
 	]);
 
 	// Functions
@@ -165,6 +179,9 @@
 			selectedSeriesId = '';
 			selectedSeriesForm = 'flash';
 			showLinkSeriesDialog = true;
+		} else if (kind === 'blockly') {
+			selectedBlocklyId = '';
+			showLinkBlocklyDialog = true;
 		} else if (kind === 'document') {
 			showDocumentDialog = true;
 		}
@@ -243,6 +260,65 @@
 				</Button>
 				<Button type="submit" disabled={isSubmitting || !selectedWorksheetId}>
 					{isSubmitting ? 'Rattachement…' : 'Rattacher'}
+				</Button>
+			</Dialog.Footer>
+		</form>
+	</Dialog.Content>
+</Dialog.Root>
+
+<!--
+	Exercice Blocs : un exercice du prof, non archivé (mon-travail PR 5). Publier
+	l'ouvrira à la classe, sans le mettre dans « Mon travail » (ADR 0053).
+-->
+<Dialog.Root bind:open={showLinkBlocklyDialog}>
+	<Dialog.Content class="max-w-lg">
+		<Dialog.Header>
+			<Dialog.Title>Ajouter un exercice Blocs</Dialog.Title>
+			<Dialog.Description>
+				{#if isTemplate}
+					L'exercice est ajouté au modèle. Chaque chapitre lié le reçoit préparé : rien n'est ouvert
+					aux élèves.
+				{:else}
+					L'exercice arrive préparé. Le publier l'ouvrira à toute la classe, sans le mettre dans «
+					Mon travail ».
+				{/if}
+			</Dialog.Description>
+		</Dialog.Header>
+
+		<form
+			method="POST"
+			action="?/linkBlockly"
+			use:enhance={envoi(() => {
+				showLinkBlocklyDialog = false;
+				selectedBlocklyId = '';
+			})}
+			class="space-y-4"
+		>
+			<input type="hidden" name="sectionId" value={targetSectionId ?? ''} />
+			<div class="space-y-2">
+				<Label for="add-blockly">Exercice Blocs</Label>
+				{#if blocklyItems.length === 1}
+					<p class="text-sm text-muted-foreground">
+						Aucun exercice à ajouter. Les exercices se créent dans « Mes exercices Blocs ».
+					</p>
+				{:else}
+					<MySelect
+						id="add-blockly"
+						type="single"
+						bind:value={selectedBlocklyId}
+						items={blocklyItems}
+						triggerAriaLabel={nomDuChoix('Exercice Blocs', blocklyItems, selectedBlocklyId)}
+					/>
+				{/if}
+				<input type="hidden" name="exerciseId" value={selectedBlocklyId} />
+			</div>
+
+			<Dialog.Footer>
+				<Button type="button" variant="outline" onclick={() => (showLinkBlocklyDialog = false)}>
+					Annuler
+				</Button>
+				<Button type="submit" disabled={isSubmitting || !selectedBlocklyId}>
+					{isSubmitting ? 'Ajout…' : 'Ajouter'}
 				</Button>
 			</Dialog.Footer>
 		</form>

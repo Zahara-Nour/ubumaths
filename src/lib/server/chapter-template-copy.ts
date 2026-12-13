@@ -24,13 +24,14 @@ import { copyStoredFile } from './template-content';
 const logger = createServerLogger('server/chapter-template-copy');
 
 // Constantes et types
-/** Les six tables de contenu qui portent des lignes de lien, sections EN DERNIER. */
+/** Les sept tables de contenu qui portent des lignes de lien, sections EN DERNIER. */
 export const LINKED_TABLES_SECTIONS_LAST = [
 	'chapter_documents',
 	'chapter_checklist_items',
 	'chapter_exercises',
 	'chapter_worksheets',
 	'chapter_series',
+	'chapter_blockly_exercises',
 	'chapter_sections'
 ] as const;
 
@@ -46,6 +47,8 @@ export interface ChapterContentRows {
 	exercises: ContentRow<'chapter_exercises'>[];
 	worksheets: ContentRow<'chapter_worksheets'>[];
 	series: ContentRow<'chapter_series'>[];
+	/** Exercices Blocs (mon-travail PR 5, Q25). */
+	blockly: ContentRow<'chapter_blockly_exercises'>[];
 }
 
 /** Une ligne du chapitre et sa copie chez le modèle. Sections d'abord. */
@@ -56,38 +59,54 @@ export async function readChapterContent(
 	chapterId: string,
 	supabase: SupabaseClient<Database>
 ): Promise<{ data: ChapterContentRows | null; error: Error | null }> {
-	const [sections, documents, checklistItems, exercises, worksheets, series] = await Promise.all([
-		supabase
-			.from('chapter_sections')
-			.select('*')
-			.eq('chapter_id', chapterId)
-			.order('display_order'),
-		supabase
-			.from('chapter_documents')
-			.select('*')
-			.eq('chapter_id', chapterId)
-			.order('display_order'),
-		supabase
-			.from('chapter_checklist_items')
-			.select('*')
-			.eq('chapter_id', chapterId)
-			.order('display_order'),
-		supabase
-			.from('chapter_exercises')
-			.select('*')
-			.eq('chapter_id', chapterId)
-			.order('display_order'),
-		supabase
-			.from('chapter_worksheets')
-			.select('*')
-			.eq('chapter_id', chapterId)
-			.order('display_order'),
-		supabase.from('chapter_series').select('*').eq('chapter_id', chapterId).order('display_order')
-	]);
+	const [sections, documents, checklistItems, exercises, worksheets, series, blockly] =
+		await Promise.all([
+			supabase
+				.from('chapter_sections')
+				.select('*')
+				.eq('chapter_id', chapterId)
+				.order('display_order'),
+			supabase
+				.from('chapter_documents')
+				.select('*')
+				.eq('chapter_id', chapterId)
+				.order('display_order'),
+			supabase
+				.from('chapter_checklist_items')
+				.select('*')
+				.eq('chapter_id', chapterId)
+				.order('display_order'),
+			supabase
+				.from('chapter_exercises')
+				.select('*')
+				.eq('chapter_id', chapterId)
+				.order('display_order'),
+			supabase
+				.from('chapter_worksheets')
+				.select('*')
+				.eq('chapter_id', chapterId)
+				.order('display_order'),
+			supabase
+				.from('chapter_series')
+				.select('*')
+				.eq('chapter_id', chapterId)
+				.order('display_order'),
+			supabase
+				.from('chapter_blockly_exercises')
+				.select('*')
+				.eq('chapter_id', chapterId)
+				.order('display_order')
+		]);
 
-	const enEchec = [sections, documents, checklistItems, exercises, worksheets, series].find(
-		(r) => r.error
-	);
+	const enEchec = [
+		sections,
+		documents,
+		checklistItems,
+		exercises,
+		worksheets,
+		series,
+		blockly
+	].find((r) => r.error);
 	if (enEchec?.error) {
 		logger.error('[readChapterContent] Contenu illisible :', enEchec.error);
 		return { data: null, error: new Error(enEchec.error.message) };
@@ -100,7 +119,8 @@ export async function readChapterContent(
 			checklistItems: checklistItems.data ?? [],
 			exercises: exercises.data ?? [],
 			worksheets: worksheets.data ?? [],
-			series: series.data ?? []
+			series: series.data ?? [],
+			blockly: blockly.data ?? []
 		},
 		error: null
 	};
@@ -265,6 +285,26 @@ export async function copyContentToTemplate(
 					display_order: r.display_order,
 					section_id: section(r.section_id),
 					section_order: r.section_order
+				})
+				.select('id')
+				.single()
+		);
+		if (e) return echec(e);
+	}
+
+	// Exercices Blocs (Q25) : le lien suit l'exercice, comme pour une fiche.
+	for (const b of visibles(rows.blockly)) {
+		const e = await enregistrer(
+			'chapter_blockly_exercises',
+			b.id,
+			supabase
+				.from('chapter_blockly_exercises')
+				.insert({
+					template_id: templateId,
+					blockly_exercise_id: b.blockly_exercise_id,
+					display_order: b.display_order,
+					section_id: section(b.section_id),
+					section_order: b.section_order
 				})
 				.select('id')
 				.single()

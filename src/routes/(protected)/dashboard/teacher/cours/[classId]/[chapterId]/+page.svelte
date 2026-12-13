@@ -253,6 +253,7 @@
 			checklistItems={data.checklistItems}
 			worksheets={data.worksheets}
 			chapterSeries={data.chapterSeries}
+			chapterBlockly={data.chapterBlockly}
 			exerciseDetails={data.exerciseDetails}
 			distributedWorksheetIds={data.distributedWorksheetIds}
 			onAdd={(kind, sectionId) => addDialogs?.ouvrirAjout(kind, sectionId)}
@@ -382,6 +383,8 @@
 	takenExerciseIds={data.exercises.map((e) => e.exerciseId)}
 	takenWorksheetIds={data.worksheets.map((w) => w.worksheetId)}
 	takenSeriesIds={data.chapterSeries.map((cs) => cs.seriesId)}
+	availableBlockly={data.availableBlockly}
+	takenBlocklyIds={data.chapterBlockly.map((b) => b.blocklyExerciseId)}
 	onDocumentAdded={() => refreshAll()}
 />
 

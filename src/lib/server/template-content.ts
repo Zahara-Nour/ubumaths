@@ -74,7 +74,8 @@ export const TEMPLATE_ELEMENT_TABLES = {
 	checklistItem: 'chapter_checklist_items',
 	exercise: 'chapter_exercises',
 	worksheet: 'chapter_worksheets',
-	series: 'chapter_series'
+	series: 'chapter_series',
+	blockly: 'chapter_blockly_exercises'
 } as const satisfies Record<SectionContentKind, keyof Tables>;
 
 /** Code Postgres d'une clé étrangère violée : ici, le RESTRICT d'une ligne de lien. */

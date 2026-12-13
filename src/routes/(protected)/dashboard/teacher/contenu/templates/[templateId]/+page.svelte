@@ -403,6 +403,7 @@
 			checklistItems={data.content.checklistItems}
 			worksheets={data.worksheets}
 			chapterSeries={data.series}
+			chapterBlockly={data.blockly}
 			exerciseDetails={data.exerciseDetails}
 			onAdd={(kind, sectionId) => addDialogs?.ouvrirAjout(kind, sectionId)}
 			onEditChecklistItem={(item) => addDialogs?.modifierObjectif(item)}
@@ -420,6 +421,8 @@
 	takenExerciseIds={data.content.exercises.map((e) => e.exerciseId)}
 	takenWorksheetIds={data.content.worksheets.map((w) => w.worksheetId)}
 	takenSeriesIds={data.content.series.map((s) => s.seriesId)}
+	availableBlockly={data.availableBlockly}
+	takenBlocklyIds={data.blockly.map((b) => b.blocklyExerciseId)}
 	onDocumentAdded={() => refreshAll()}
 />
 

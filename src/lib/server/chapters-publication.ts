@@ -21,6 +21,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { latestReadyWorksheetVersionId } from './worksheets/worksheet-version.ts';
 import { mainWorksheetTrackId } from './worksheets/worksheet-track.ts';
+import { openChapterBlocklyRow } from './chapter-blockly.ts';
 import type { Database } from '#lib/types/database.ts';
 import { chapterIdOf, type ChapterContentType } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -35,7 +36,7 @@ const logger = createServerLogger('server/chapters-publication');
  * table de correspondance, et un type inconnu ne produit aucune requête.
  */
 // `as const satisfies` et non `Record<…, string>` : le `satisfies` exige que les
-// cinq types soient couverts (un sixième ajouté au type casse ici), et le
+// six types soient couverts (un septième ajouté au type casse ici), et le
 // `as const` conserve les noms de tables comme types littéraux — sans quoi le
 // client Supabase typé n'accepterait plus `from()`.
 const TABLES = {
@@ -43,7 +44,8 @@ const TABLES = {
 	exercise: 'chapter_exercises',
 	checklist: 'chapter_checklist_items',
 	worksheet: 'chapter_worksheets',
-	series: 'chapter_series'
+	series: 'chapter_series',
+	blockly: 'chapter_blockly_exercises'
 } as const satisfies Record<ChapterContentType, string>;
 
 /** Les types acceptés, pour construire le schéma Zod de l'appelant. */
@@ -59,7 +61,7 @@ export interface SetContentPublicationInput {
 	itemId: string;
 	/** `true` met à disposition, `false` retire. */
 	published: boolean;
-	/** Auteur de l'affectation créée en distribuant une fiche. */
+	/** Auteur de l'affectation créée en distribuant une fiche ou en ouvrant un exercice Blocs. */
 	teacherId: string;
 }
 
@@ -103,6 +105,17 @@ export async function setContentPublication(
 		const distribution = await ensureWorksheetDistributed(input.itemId, input.teacherId, supabase);
 		if (distribution.error) {
 			return { data: null, error: distribution.error };
+		}
+	}
+
+	// Publier un exercice Blocs, c'est l'OUVRIR à la classe (ADR 0053 ; mon-travail
+	// PR 5) : affectation à la classe sans date ni nombre d'essais, rien dans « Mon
+	// travail ». Avant `published_at`, pour la même raison que la fiche. Dépublier
+	// ne ferme rien (Q24).
+	if (input.contentType === 'blockly' && input.published) {
+		const ouverture = await openChapterBlocklyRow(supabase, input.teacherId, input.itemId);
+		if (ouverture.error) {
+			return { data: null, error: ouverture.error };
 		}
 	}
 

@@ -66,6 +66,7 @@
 	import { flip } from 'svelte/animate';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
+	import { resolve } from '$app/paths';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Switch } from '#lib/components/ui/switch/index.ts';
@@ -90,6 +91,7 @@
 		BookOpen,
 		ClipboardList,
 		Layers,
+		Puzzle,
 		Eye,
 		EyeOff
 	} from '@lucide/svelte';
@@ -133,6 +135,13 @@
 			groupName?: ChapterSeries['groupName'];
 			partName?: ChapterSeries['partName'];
 		};
+	/** Exercice Blocs rangé (`chapter_blockly_exercises`, mon-travail PR 5). */
+	type BlocklyRow = Placed & {
+		blocklyExerciseId: string;
+		title: string | null;
+		/** Archivé : il ne se publie plus ; déjà publié, il reste ouvert. */
+		archived: boolean;
+	};
 	type SectionRow = Pick<ChapterSection, 'id' | 'title' | 'displayOrder'> & {
 		sourceId?: string | null;
 		/** Masquée dans ce chapitre : son contenu l'est avec elle (absent dans un modèle). */
@@ -151,6 +160,8 @@
 		worksheets: WorksheetRow[];
 		/** Séries rattachées au chapitre (`chapter_series`). */
 		chapterSeries?: SeriesRow[];
+		/** Exercices Blocs rangés (`chapter_blockly_exercises`). */
+		chapterBlockly?: BlocklyRow[];
 		/** Titres des exercices, par identifiant d'exercice. */
 		exerciseDetails?: Record<string, { title: string | null }>;
 		/**
@@ -189,6 +200,7 @@
 		checklistItems,
 		worksheets,
 		chapterSeries = [],
+		chapterBlockly = [],
 		exerciseDetails = {},
 		distributedWorksheetIds = [],
 		onAdd,
@@ -217,7 +229,14 @@
 	 */
 	const nombreMasques = $derived(
 		sectionsMasquees.size +
-			[...documents, ...exercises, ...checklistItems, ...worksheets, ...chapterSeries].filter(
+			[
+				...documents,
+				...exercises,
+				...checklistItems,
+				...worksheets,
+				...chapterSeries,
+				...chapterBlockly
+			].filter(
 				(e) => e.hidden === true && !(e.sectionId !== null && sectionsMasquees.has(e.sectionId))
 			).length
 	);
@@ -262,6 +281,8 @@
 		seriesForm?: ChapterSeries['form'];
 		/** Série seulement : sa page de modification (titre, notion, type de série). */
 		editUrl?: string;
+		/** Exercice Blocs seulement : archivé, il ne se publie plus. */
+		archived?: boolean;
 		/** Élément du modèle relié par ce chapitre : il se masque, il ne se retouche pas. */
 		linked: boolean;
 		/** Masqué dans ce chapitre (affiché seulement quand l'interrupteur est allumé). */
@@ -294,7 +315,9 @@
 		worksheet: { action: '?/unlinkWorksheet', champ: 'chapterWorksheetId' },
 		document: { action: '?/deleteDocument', champ: 'documentId' },
 		// Retirer = détacher : la série elle-même reste (S4).
-		series: { action: '?/unlinkSeries', champ: 'chapterSeriesId' }
+		series: { action: '?/unlinkSeries', champ: 'chapterSeriesId' },
+		// Retirer du chapitre : l'exercice reste ouvert à la classe (Q24).
+		blockly: { action: '?/unlinkBlockly', champ: 'chapterBlocklyId' }
 	};
 
 	/** Ce que `PublicationToggle` attend : « checklistItem » s'y dit « checklist ». */
@@ -303,7 +326,8 @@
 		exercise: 'exercise',
 		worksheet: 'worksheet',
 		document: 'document',
-		series: 'series'
+		series: 'series',
+		blockly: 'blockly'
 	};
 
 	/**
@@ -325,7 +349,8 @@
 		{ kind: 'exercise' as const, label: capitaliser(lore.learning.exercise), icon: BookOpen },
 		{ kind: 'worksheet' as const, label: 'Fiche', icon: ClipboardList },
 		{ kind: 'document' as const, label: 'Document', icon: FileText },
-		{ kind: 'series' as const, label: 'Série', icon: Layers }
+		{ kind: 'series' as const, label: 'Série', icon: Layers },
+		{ kind: 'blockly' as const, label: 'Exercice Blocs', icon: Puzzle }
 	];
 
 	function capitaliser(mot: string): string {
@@ -429,6 +454,20 @@
 						...etat(w),
 						openUrl: null,
 						distributed: distributedWorksheetIds.includes(w.worksheetId)
+					}
+				})),
+				...chapterBlockly.map((b) => ({
+					sectionId: b.sectionId,
+					ordre: b.sectionOrder,
+					ressource: {
+						id: `blockly:${b.id}`,
+						kind: 'blockly' as const,
+						contentId: b.id,
+						label: b.title ?? 'Exercice Blocs sans titre',
+						typeLabel: 'Exercice Blocs',
+						...etat(b),
+						openUrl: resolve('/(public)/blocs/exercices/[id]', { id: b.blocklyExerciseId }),
+						archived: b.archived
 					}
 				})),
 				// Une série typée n'est dans aucune zone : elle va dans « Je vérifie que j'ai compris ».
@@ -577,7 +616,8 @@
 				checklistItems,
 				worksheets,
 				distributedWorksheetIds,
-				series: chapterSeries
+				series: chapterSeries,
+				blockly: chapterBlockly
 			})
 	);
 
@@ -1076,7 +1116,14 @@
 				élèves. Un élément masqué n'est jamais publié — il se réaffiche
 				d'abord.
 			-->
-		{#if !isTemplate && !ressource.hidden && !masquee}
+		{#if !isTemplate && !ressource.hidden && !masquee && ressource.archived && !ressource.publishedAt}
+			<!-- Archivé : il ne s'ouvre plus à la classe, donc ne se publie plus (point 5). -->
+			<Badge
+				variant="secondary"
+				class="shrink-0"
+				title="Cet exercice est archivé : il ne se publie plus">Archivé</Badge
+			>
+		{:else if !isTemplate && !ressource.hidden && !masquee}
 			<PublicationToggle
 				contentType={TYPE_PUBLICATION[ressource.kind]}
 				itemId={ressource.contentId}

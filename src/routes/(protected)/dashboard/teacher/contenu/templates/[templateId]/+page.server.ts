@@ -72,6 +72,13 @@ import type {
 	TemplateWorksheet
 } from '#lib/types/chapter-templates.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	linkBlocklyExercise,
+	listAvailableBlocklyExercises,
+	listTeacherChapterBlockly,
+	type AvailableBlocklyExercise,
+	type TeacherChapterBlockly
+} from '#lib/server/chapter-blockly.ts';
 import { toSeriesType } from '#lib/validation/series-type.ts';
 import type { ChapterSeries } from '#lib/types/chapters.ts';
 
@@ -89,6 +96,9 @@ interface TemplateEditorData {
 	availableExercises: { id: string; title: string | null }[];
 	availableWorksheets: { id: string; title: string | null }[];
 	availableSeries: AvailableSeries[];
+	/** Exercices Blocs du modèle et ceux du prof qu'il peut y ranger (Q25). */
+	blockly: TeacherChapterBlockly[];
+	availableBlockly: AvailableBlocklyExercise[];
 }
 
 const logger = createServerLogger('routes/teacher/contenu/templates/[templateId]');
@@ -121,7 +131,8 @@ const RETIRE_FIELDS = {
 	deleteChecklistItem: { kind: 'checklistItem', field: 'itemId' },
 	unlinkExercise: { kind: 'exercise', field: 'chapterExerciseId' },
 	unlinkWorksheet: { kind: 'worksheet', field: 'chapterWorksheetId' },
-	unlinkSeries: { kind: 'series', field: 'chapterSeriesId' }
+	unlinkSeries: { kind: 'series', field: 'chapterSeriesId' },
+	unlinkBlockly: { kind: 'blockly', field: 'chapterBlocklyId' }
 } as const satisfies Record<string, { kind: SectionContentKind; field: string }>;
 
 type RetireAction = keyof typeof RETIRE_FIELDS;
@@ -161,6 +172,7 @@ async function placementDemande(
  * erreur : un sélecteur vide se lirait « rien à rattacher ».
  */
 async function enrichTemplateContent(
+	templateId: string,
 	content: TemplateContent,
 	userId: string,
 	supabase: SupabaseClient<Database>
@@ -207,6 +219,15 @@ async function enrichTemplateContent(
 		return { data: null, error: new Error(enEchec.error.message) };
 	}
 
+	// Exercices Blocs du modèle (Q25) : une panne ne se lit pas « aucun exercice ».
+	const [blocs, availableBlockly] = await Promise.all([
+		listTeacherChapterBlockly({ kind: 'template', id: templateId }, supabase),
+		listAvailableBlocklyExercises(supabase, userId)
+	]);
+	if (blocs.error) {
+		return { data: null, error: blocs.error };
+	}
+
 	const ficheParId = new Map((fiches.data ?? []).map((f) => [f.id, f]));
 	const serieParId = new Map((series.data ?? []).map((s) => [s.id, s]));
 	// Une lecture des notions en échec ne fait pas tomber la page : les séries
@@ -241,7 +262,9 @@ async function enrichTemplateContent(
 			),
 			availableExercises: exercicesDispo.data ?? [],
 			availableWorksheets: fichesDispo.data ?? [],
-			availableSeries: seriesDispo.data ?? []
+			availableSeries: seriesDispo.data ?? [],
+			blockly: blocs.data,
+			availableBlockly
 		},
 		error: null
 	};
@@ -327,7 +350,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 	// Ce que l'éditeur partagé affiche à côté des identifiants : titres des
 	// exercices, des fiches et des séries du modèle, et ce qui peut s'y ajouter.
-	const enrichissement = await enrichTemplateContent(content, user.id, locals.supabase);
+	const enrichissement = await enrichTemplateContent(templateId, content, user.id, locals.supabase);
 	if (enrichissement.error || !enrichissement.data) {
 		throw error(500, 'Impossible de charger le contenu du modèle');
 	}
@@ -826,6 +849,43 @@ export const actions: Actions = {
 		return { success: true, action: 'linkWorksheet', placed };
 	},
 
+	/** Ranger un exercice Blocs du prof dans le modèle (Q25) : les chapitres liés le reçoivent préparé. */
+	linkBlockly: async ({ request, locals, params }) => {
+		const { user } = await requireRole(locals, 'teacher');
+		const templateId = await requireOwnedTemplate(params.templateId, user.id, locals.supabase);
+
+		const formData = await request.formData();
+		const exerciseId = uuidSchema.safeParse(formData.get('exerciseId'));
+		if (!exerciseId.success) {
+			return fail(400, { error: 'Exercice requis', action: 'linkBlockly' });
+		}
+
+		const { placement, placed } = await placementDemande(
+			templateId,
+			formData,
+			locals.supabase,
+			'linkBlockly'
+		);
+		const { data: created, error: linkError } = await linkBlocklyExercise(
+			{ kind: 'template', id: templateId },
+			exerciseId.data,
+			user.id,
+			locals.supabase,
+			placement
+		);
+		if (linkError?.kind === 'not_found') {
+			return fail(404, { error: 'Exercice introuvable', action: 'linkBlockly' });
+		}
+		if (linkError?.kind === 'duplicate' || linkError?.kind === 'archived') {
+			return fail(409, { error: linkError.message, action: 'linkBlockly' });
+		}
+		if (linkError || !created) {
+			return fail(500, { error: 'Erreur lors de l’ajout', action: 'linkBlockly' });
+		}
+
+		return { success: true, action: 'linkBlockly', placed };
+	},
+
 	linkSeries: async ({ request, locals, params }) => {
 		const { user } = await requireRole(locals, 'teacher');
 		const templateId = await requireOwnedTemplate(params.templateId, user.id, locals.supabase);
@@ -942,5 +1002,6 @@ export const actions: Actions = {
 	deleteChecklistItem: retireAction('deleteChecklistItem'),
 	unlinkExercise: retireAction('unlinkExercise'),
 	unlinkWorksheet: retireAction('unlinkWorksheet'),
-	unlinkSeries: retireAction('unlinkSeries')
+	unlinkSeries: retireAction('unlinkSeries'),
+	unlinkBlockly: retireAction('unlinkBlockly')
 };
