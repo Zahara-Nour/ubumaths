@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3937._
+_Mis à jour le 2026-12-13, après #3943._
 
-- **État** : 13 brouillons en prod ; migration de rangement écrite, test rouge puis vert, PR de rangement
-  · **Prochaine action** : PR mergée → David lance `db:migrate` ; puis relecture des brouillons dans
-  `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** : `db:migrate`, puis relecture
-  · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** :
-  `../ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-rangement`.
+- **État** : 13 brouillons en prod ; migration de rangement mergée (#3943), seule en attente en prod
+  · **Prochaine action** : après `db:migrate`, vérifier en prod (13 modèles rangés et tagués, trigger
+  `update_question_templates_updated_at` à `tgenabled = 'O'`) ; puis relecture des brouillons par David dans
+  `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** : `pnpm db:migrate`, puis relecture
+  · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** : aucun (retiré) ; le prochain
+  (fichier des séries) se crée depuis `origin/main`.
 
 ---
 
@@ -185,3 +186,4 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : composition et questions 1 à 3 validées (« oui ») ; phase 0 du lot proposée ; PR d'outil « variations retenues ».
 - 2026-12-13 : #3934 mergée ; phase 0 validée ; 13 modèles écrits, vérifiés, essayés en local ; PR du lot.
 - 2026-12-13 : #3937 mergée ; 13 brouillons créés en prod par David ; migration de rangement, test rouge puis vert.
+- 2026-12-13 : #3943 mergée (rangement) ; `security-auditor` sans finding bloquant ; seule migration en attente en prod = la nôtre ; `db:migrate` à lancer par David.
