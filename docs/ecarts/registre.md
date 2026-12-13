@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V282 · L189 · M80 · C68 · D52 · T40 · E104
+Derniers numéros : V282 · L189 · M80 · C68 · D52 · T40 · E105
 
 ## Écarts
 
@@ -622,3 +622,4 @@ Derniers numéros : V282 · L189 · M80 · C68 · D52 · T40 · E104
 - V281 · bug visible · mathAST · q^{k−1} − q^k tapé pour un attendu q^{k−1}(1 − q) est jugé faux (incorrect), alors que (1 − q)q^{k−1} est juste : égalité non vue quand l'exposant contient une variable ; modèle tcomp-7 DM5 (TCOMP-307), dont la consigne demande la forme factorisée · preuve : à la main · à faire
 - V282 · bug visible · modèles de questions · 32 modèles publiés en prod écrivent « d\'un », « l\'équation » (apostrophe échappée par une chaîne brute Python du générateur) : l'élève voit la barre oblique, vu dans l'aperçu de /dev/modeles (2026-12-13) ; liste : select id, title from question_templates where variations::text like '%\\''%' · preuve : à la main · à faire
 - L189 · bug latent · tests d'intégration · aucun effet pour l'élève ; le test du carnet de liaison (tests/integration/carnet-de-liaison.test.ts) échoue s'il tourne dans la première minute après minuit à Paris : la carte « échue aujourd'hui » est posée à Date.now() − 60 s, qui tombe la veille, et compte en retard (overdue 3 au lieu de 2). Vu sur la CI de #3919 (2026-12-12, 00 h 00 à Paris), vert à la relance · preuve : commande `test -f tests/integration/carnet-de-liaison.test.ts && ! grep -q "Date.now() - 60_000" tests/integration/carnet-de-liaison.test.ts` · à faire
+- E105 · vérification à l'écran · cahier de texte · Une séance dont un travail à faire a une échéance enregistrée qui n'est plus un jour de cours (emploi du temps changé après coup) ne s'enregistre plus du tout, même pour corriger une faute dans le texte : resolveHomeworkItems (src/lib/server/journal-homework.ts) revérifie chaque échéance déjà enregistrée et refuse toute la séance (400), alors que son commentaire dit qu'une date enregistrée garde son sens quand l'emploi du temps change. Tranché par David le 2026-12-13 : une échéance déjà enregistrée et inchangée reste telle quelle ; seule une échéance nouvelle ou modifiée doit tomber un jour de cours ; un avertissement non bloquant signale l'échéance devenue hors jour de cours ; trouvé par la nuit du 2026-12-11 (cahier-pastilles, cahier-pastilles-auto, cahier-encadres), cause lue dans le code · preuve : à la main · à faire
