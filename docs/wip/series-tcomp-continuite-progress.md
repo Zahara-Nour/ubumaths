@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la publication des 13 modèles._
+_Mis à jour le 2026-12-13, après l'écriture des 38 séries en prod._
 
-- **État** : 13 modèles neufs publiés en prod (rangés, tagués) · **Prochaine action** : fichier des séries
-  `scripts/series/chapitres/T_COMP-continuite.json`, généré depuis
-  `docs/wip/questions/series-tcomp-continuite-composition.py` (lignes `variations` comprises ; A1…H3 = ids du
-  lot `scripts/questions/tcomp-series-continuite/`), simulation contre la prod, essai local, `--publier` par
-  David · **En attente de David** : rien · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree /
-  branche** : aucun ; le prochain (`data/series-tcomp-continuite-fichier`) se crée depuis `origin/main`.
-
----
+- **État** : 38 séries écrites en prod par David, rattachées au modèle de chapitre (0 chapitre de classe lié) ;
+  ids commités dans `scripts/series/chapitres/T_COMP-continuite.json` · **Prochaine action** : merge de la PR du
+  fichier, puis fin du chapitre (§ 6 du skill : journal d'année coché, versement du journal) · **En attente de
+  David** : rien · **Pièges en cours** : modèle de chapitre encore `draft` · **Worktree / branche** :
+  `ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-fichier`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -180,6 +177,23 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
   lit rien de neuf). `migrations-rangement-tags.test.ts` : **rouge sans** la migration (4 échecs, corps remplacé
   par `select 1`), **vert avec** (525 réussis).
 
+## Fichier des séries (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tcomp-continuite-fichier.py` (ids lus en prod, MCP lecture seule) →
+  `scripts/series/chapitres/T_COMP-continuite.json` : 38 séries, 284 questions ; bilans 16, 29 et 27 questions
+  comme la composition ; variations retenues sur `bb7dc033` [0, 1, 3], `b838be78` [0], `9eec2c3e` [0, 1, 2]
+  (bilans compris).
+- Simulation contre la prod : 38 séries prêtes, 0 refus, 0 chapitre lié (modèle de chapitre `draft`).
+- Essai local (copie dans le scratchpad, `--modeles-par-titre`) : base locale en retard sur la prod (27 modèles
+  en brouillon publiés en local par SQL, 2 absents ôtés de la copie : `a48f550e`, `bb7dc033`) ; modèle de
+  chapitre « (essai) » `c0c0…c0d1` lié au chapitre `c0c0…c0d2` de la classe locale de Tle spé, « Préparation »
+  avec `source_id`. 38 enregistrées, rattachées, publiées ; relance : 0 écriture ; variations retenues relues
+  dans `series.items`. `pnpm voir` côté prof : Préparation dans sa section, trois parties, groupes, bilan en fin
+  de partie, 0 erreur de console.
+- Écriture en prod par David (`--publier`) : 38 enregistrées, 38 rattachées, 0 publication (aucun chapitre lié).
+  Vérifié en prod : 38 séries, 1 en Préparation, aucune sans notion ni partie, 163 lignes (comme le fichier),
+  variations retenues sur 4 séries.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
@@ -190,3 +204,5 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : `db:migrate` joué par David ; vérifié en prod : 13 brouillons rangés, un point chacun, trigger `updated_at` réactivé (`O`).
 - 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 13 brouillons passent le contrôle. Publication à lancer par David.
 - 2026-12-13 : David a lancé `publier-lot --publier` : 13/13 publiés (statut relu en base).
+- 2026-12-13 : fichier des séries généré, simulé contre la prod (38 prêtes), essayé en local ; `--publier` à lancer par David.
+- 2026-12-13 : `--publier` lancé par David ; 38 séries vérifiées en prod ; ids commités, PR du fichier.
