@@ -183,3 +183,12 @@ Worktree `../ubumaths-wt-boss-ecrans`, branche `feat/boss-ecrans`. Écrans calqu
 - **Q3 (écart de la PR 3 à valider)** : le bilan de l'élève = coups + erreurs ; la liste de SES questions manquées n'est gardée nulle part (le Grand Prix non plus) ; il voit chaque correction pendant les 3 s. Reco : **en rester là**.
 
 **Validé par David le 2026-12-13** (« oui ») : comportements ci-dessus ; Q1 carte au tableau de bord de l'élève seulement ; Q2 une seule PR ; Q3 bilan = coups + erreurs.
+
+## PR 4 — écrans (2026-12-13)
+
+- `src/lib/czar/display.ts` (sablier, furieux < 25 %, phrases du Czar, lien vers l'autre jeu ouvert, `Boom`) + 7 tests ; `src/lib/czar/czar-channel.ts` (canal, payloads Zod).
+- Composants `src/lib/components/czar/` : `CzarFigure` (4 humeurs), `Hourglass`, `CzarShield`, `CzarLobby`, `CzarBattlefield`, `CzarEnd`, `CzarLaunchDialog`, `czar.css` (couleurs en `:root`, pour le téléphone hors scène sombre).
+- Pages : `/dashboard/teacher/czar/[id]` (tableau), `/czar` (rejoindre), `/czar/[id]` (élève). Carte « Bataille contre le Czar » dans `TestModeDialog` (`onCzar` ; `grandPrixDisabledReason` renommé `classGameDisabledReason`, message « Trop de questions pour un jeu en classe »), branchée dans « Mes séries » et le panier ; tuile au tableau de bord élève.
+- Grand Prix : la fenêtre de lancement montre le 409 `openGame` avec un lien « Aller à la bataille » ; `RaceQuestionsReview` prend la route, le nom du jeu et le bouton de retour en props (partagé).
+- Vérifié à l'écran : bataille jouée en local de bout en bout par un script Playwright (prof + eleve04/eleve09, classe « 2DE 3 ») : fenêtre, attente (2 boucliers), 3-2-1, bataille, réponse fausse (correction), furieux, arrêt → défaite, questions difficiles, victoire, bilans élève, Grand Prix refusé avec lien ; seule erreur de console : le 409 attendu. Tuile élève vue par `pnpm voir` (sous-titre raccourci à « Rejoindre » : il passait sur deux lignes).
+- Pour la PR 5 : spec `e2e/verifs/czar.spec.ts` pour la tâche de nuit (comme `grand-prix.spec.ts`), effacement nocturne.
