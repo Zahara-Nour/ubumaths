@@ -17605,6 +17605,7 @@ export type Database = {
 			is_teacher_of_class: { Args: { p_class_id: string }; Returns: boolean };
 			is_teacher_of_student: { Args: { p_student_id: string }; Returns: boolean };
 			is_teacher_or_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+			is_unreleased_assessment_worksheet: { Args: { p_worksheet_id: string }; Returns: boolean };
 			is_user_restricted: {
 				Args: { p_conversation_id?: string; p_user_id: string };
 				Returns: boolean;

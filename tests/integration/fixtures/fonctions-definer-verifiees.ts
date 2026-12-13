@@ -857,6 +857,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'is_teacher_or_admin() sinon 42501 ; rend des NOMBRES par ligne (coches, élèves actifs arrivés au plus tard à l’échéance), aucun nom (mon-travail PR 1)'
 	},
+	'is_unreleased_assessment_worksheet(p_worksheet_id uuid)': {
+		categorie: 'prof',
+		justification:
+			'is_teacher_or_admin() sinon 42501 ; rend un booléen seul (sujet d’évaluation pas encore passé), ni date ni classe (L188)'
+	},
 	'get_series_items_for_launch(p_series_id uuid)': {
 		categorie: 'non-personnel',
 		justification:

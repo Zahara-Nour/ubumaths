@@ -32,6 +32,10 @@ import {
 import { reconcileCoverage } from '#lib/server/curriculum-coverage.ts';
 import { createJournalEntry } from '#lib/server/journal.ts';
 import {
+	isUnreleasedAssessmentWorksheet,
+	UNRELEASED_ASSESSMENT_REFUSAL
+} from '#lib/server/journal-assessments.ts';
+import {
 	getHomeworkForEntry,
 	resolveHomeworkItems,
 	setHomeworkForEntry,
@@ -224,6 +228,15 @@ export async function addWorksheetToJournal(
 			status: 400,
 			error: 'Un sujet d’évaluation ne se donne pas en travail à faire'
 		};
+	}
+	// Fiche ordinaire désignée comme sujet par un encadré Évaluation encore à
+	// venir (n'importe quelle classe) : refusée comme un sujet (L188).
+	try {
+		if (await isUnreleasedAssessmentWorksheet(supabase, worksheetId)) {
+			return { ok: false, status: 400, error: UNRELEASED_ASSESSMENT_REFUSAL };
+		}
+	} catch {
+		return { ok: false, status: 500, error: NOT_ADDED };
 	}
 
 	// 2. Échéance de la seule ligne neuve, sur le calendrier de la séance (points 3, 11, 14).

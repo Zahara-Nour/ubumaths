@@ -44,7 +44,7 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 vi.mock('#lib/server/journal-homework.ts', () => ({
 	getHomeworkForEntry: async () => [],
 	getHomeworkCompletionCounts: async () => ({}),
-	prepareHomeworkForEntry: async () => ({ items: [], rejected: [] }),
+	prepareHomeworkForEntry: async () => ({ items: [], rejected: [], keptOffSchedule: [] }),
 	setHomeworkForEntry: async () => ({ error: null })
 }));
 vi.mock('#lib/server/class-sessions.ts', () => ({
