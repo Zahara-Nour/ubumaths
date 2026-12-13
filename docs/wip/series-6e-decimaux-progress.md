@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition validée, phase 0 proposée._
+_Mis à jour le 2026-12-13, phase 0 validée._
 
-- **État** : composition validée par David (3 × oui) ; phase 0 du lot proposée · **Prochaine action** : après la
-  validation de la phase 0, écrire le lot (worktree `feat/series-6e-decimaux`) · **En attente de David** :
-  validation de la phase 0 (20 modèles) · **Pièges en cours** : 0 chapitre de classe lié (les séries se diffuseront
-  au premier lien) ; 0ce253ea a des graduations à 15 px sur téléphone (alerte de la page à cocher) · **Worktree /
-  branche** : `../ubumaths-wt-series-6e-decimaux`, `feat/series-6e-decimaux` (journal commité sur la branche :
-  `main` partagé bloqué par d'autres sessions le 2026-12-13 ; copies non suivies dans le dépôt principal à retirer).
+- **État** : composition et phase 0 (20 modèles) validées par David · **Prochaine action** : écrire le lot dans ce
+  worktree (démarche d'`idees-rubrique` § 2 bis à 5 : générateur, `question:specs`, essai en base locale, page à
+  cocher), puis brouillons créés en prod par David · **En attente de David** : rien · **Pièges en cours** : 0
+  chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone (alerte de la page à cocher) ;
+  journal sur la branche (pas sur `main`) jusqu'au merge · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-decimaux`, `feat/series-6e-decimaux`.
 
 ---
 
@@ -156,8 +156,13 @@ personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof). Ran
 Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C3, M1, M3, M2, M5 ; partie 2 → C6,
 M6, M7, C8, M8, M9, P1, C10, M10, M11.
 
+### Réponse de David (2026-12-13)
+
+« Je valide » : phase 0 validée telle quelle (20 modèles).
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
   page à cocher publiées.
 - 2026-12-13 : composition validée par David ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 validée ; copies non suivies du dépôt principal retirées (accord de David).
