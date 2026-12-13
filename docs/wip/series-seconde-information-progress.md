@@ -9,7 +9,7 @@ _Mis à jour le 2026-12-13, après #4025._
   brouillons, migration de rangement, puis relecture dans `/dev/modeles` · **En attente de David** : les deux
   écritures en prod (commandes en fin de journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
   classe ; `create-questions --publier` écrit les ids dans les fichiers du dépôt principal : les reporter sur une
-  branche · **Worktree / branche** : aucun (retirés par `pr:merger`).
+  branche · **Worktree / branche** : `../ubumaths-wt-series-seconde-information-rangement`, `data/series-seconde-information-rangement`.
 
 ---
 
@@ -199,6 +199,6 @@ Préparation : ses modèles du collège retenus ont déjà leurs erreurs prévue
 Écritures en prod, par David, après le merge de #4025 (depuis le dépôt principal à jour) :
 
 ```bash
-pnpm tsx scripts/create-questions.ts --dir scripts/questions/2-series-information --publier
-pnpm tsx scripts/update-published-questions.ts --lot series-2de-information --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/questions/2-series-information --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/update-published-questions.ts --lot series-2de-information --publier
 ```
