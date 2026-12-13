@@ -62,18 +62,18 @@ Quatre sortes de paquets :
 
 ### Serveur — `src/lib/server/srs/`
 
-| Fichier                               | Rôle                                                                                                                                                                                                                                              |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                      |
-| `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                               |
-| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                    |
-| `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`). |
-| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.      |
-| `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent (23505 = déjà là).                                                                                               |
-| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — décision Q113).                                                                                                                      |
-| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                          |
-| `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                        |
-| `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (lit la base).                                                                                                          |
+| Fichier                               | Rôle                                                                                                                                                                                                                                                     |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                             |
+| `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                                      |
+| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                           |
+| `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).        |
+| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.             |
+| `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque. |
+| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — décision Q113).                                                                                                                             |
+| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                                 |
+| `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                               |
+| `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (lit la base).                                                                                                                 |
 
 Hors du dossier, `src/lib/server/course-card-attempts.ts` dit si une tentative porte sur une carte
 de cours, en lisant la base (`question_templates.options`), jamais l'instance envoyée par le
@@ -383,6 +383,10 @@ saute un drapeau identique non résolu de moins de 7 jours, écrit dans `srs_ant
 2. **Paquets Programme et assignés créés par le serveur seul** (`20261004213000_carnets_srs_acces`) :
    aucun compte connecté ne pose `is_assigned`, `is_auto_managed` ni `source_deck_id`.
    Les cartes du Programme aussi (`20261003100000_srs_cards_insert_policy_service_role`).
+   La carte est posée par `srs_ensure_programme_card` (`20261213110924_srs_carte_programme_sans_doublon`),
+   réservée à `service_role` : `on conflict do nothing` sur l'index partiel `uq_srs_cards_deck_template`,
+   que l'upsert de l'API ne sait pas viser (42P10). Une réponse sur un modèle déjà vu ne coûte plus une
+   insertion en échec.
 3. **FSRS avant la trace** sur `api/skill-attempts` : si la mémoire échoue → 500, pas de
    `skill_attempts` (fail-loud). Sur les révisions, l'ordre est le même, mais une trace ratée
    n'annule pas la révision (et la carte n'entre alors pas au Programme).

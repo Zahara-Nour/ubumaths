@@ -26,25 +26,24 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
-import type { QuestionInstance, QuestionTemplate, ValidationStatus } from '#lib/questions/types.ts';
-import { drawSeriesQuestions, MAX_QUESTION_SEED } from '#lib/questions/series-items.ts';
-import {
-	gestureAnswerLeaks,
-	toPublicQuestion,
-	type PublicQuestion
-} from '#lib/questions/public-question.ts';
-import { gradeQuestion, isKnownForSrs } from '#lib/questions/grading.ts';
-import { toOriginalChoiceValues } from '#lib/questions/choice-case.ts';
-import { isAnsweredAsChoice } from '#lib/questions/choice-from-errors.ts';
-import { toQuestionTemplate, type QuestionTemplateRow } from '#lib/types/question-template.ts';
-import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
-import { detailOfCorrected } from '#lib/server/corrected-detail.ts';
-import { parseStoredSeries } from '#lib/server/series-lines.ts';
+import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
+import { toPublicQuestion, type PublicQuestion } from '#lib/questions/public-question.ts';
 import type { SeriesItem } from '#lib/validation/series.ts';
-import { recordSeriesReviews } from '#lib/server/srs/record-series-reviews.ts';
 import {
-	JOIN_CODE_ALPHABET,
-	JOIN_CODE_LENGTH,
+	cryptoRandomInt,
+	drawGameQuestions,
+	gradeGameAnswer,
+	joinCode,
+	loadPublishedTemplates,
+	missedGameQuestion,
+	readComposition,
+	recordGameAnswer,
+	storedInstanceWithoutSeed,
+	type DrawnGameQuestion,
+	type GameErrors,
+	type MissedGameQuestion
+} from '#lib/server/class-game/questions.ts';
+import {
 	MAX_RACE_QUESTIONS,
 	MAX_SOLO_RIDERS,
 	MIN_RACE_QUESTIONS,
@@ -130,13 +129,7 @@ export interface RiderState {
 }
 
 /** Correction de la question manquée : montrée pendant le trébuchement */
-export interface MissedQuestion {
-	position: number;
-	instance: QuestionInstance;
-	answer: { values?: string[] } | null;
-	status: ValidationStatus;
-	detail: CorrectedDetail;
-}
+export type MissedQuestion = MissedGameQuestion;
 
 export interface AnswerInput {
 	position: number;
@@ -221,31 +214,23 @@ interface FunctionResult {
 const UNAVAILABLE = 'Le Grand Prix est indisponible, réessayer dans un instant';
 const NO_QUESTION = "Cette série n'a pas de question à corriger";
 const CODE_ATTEMPTS = 8;
-/** Tours de série au plus (série d'une seule question : autant de tours que de questions) */
-const MAX_ROUNDS = MIN_RACE_QUESTIONS;
+const LOG = '[grand-prix]';
+
+/** Erreurs du code commun aux jeux de classe : levées en `GrandPrixError` */
+const ERRORS: GameErrors = {
+	logLabel: LOG,
+	fail(status, message) {
+		throw new GrandPrixError(status, message);
+	},
+	unavailable() {
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+};
 
 // Functions
-function cryptoRandomInt(max: number): number {
-	// Entier uniforme dans [0, max], max ≤ 2^31 - 1 (rejet pour éviter le biais)
-	const range = max + 1;
-	const limit = Math.floor(0x1_0000_0000 / range) * range;
-	const buffer = new Uint32Array(1);
-	for (;;) {
-		crypto.getRandomValues(buffer);
-		if (buffer[0] < limit) return buffer[0] % range;
-	}
-}
 
 function randomOf(actors: RaceActors): (max: number) => number {
 	return actors.randomInt ?? cryptoRandomInt;
-}
-
-function joinCode(randomInt: (max: number) => number): string {
-	let code = '';
-	for (let i = 0; i < JOIN_CODE_LENGTH; i++) {
-		code += JOIN_CODE_ALPHABET[randomInt(JOIN_CODE_ALPHABET.length - 1)];
-	}
-	return code;
 }
 
 /** Noms de course mélangés, puis des variantes numérotées (classe très nombreuse) */
@@ -319,14 +304,13 @@ async function readQuestion(
 		.eq('race_id', race.id)
 		.eq('position', position % race.question_count)
 		.maybeSingle();
-	const instance = data?.instance;
-	if (error || !data || !instance || typeof instance !== 'object' || Array.isArray(instance)) {
+	// La graine ne quitte jamais le serveur (D18)
+	const instance = storedInstanceWithoutSeed(data?.instance);
+	if (error || !data || !instance) {
 		logger.error('[grand-prix] Question illisible :', { raceId: race.id, position, error });
 		throw new GrandPrixError(500, UNAVAILABLE);
 	}
-	// La graine ne quitte jamais le serveur (D18)
-	const { seed: _seed, ...rest } = instance as unknown as QuestionInstance;
-	return { templateId: data.template_id, instance: rest as QuestionInstance };
+	return { templateId: data.template_id, instance };
 }
 
 async function publicQuestionAt(
@@ -384,50 +368,23 @@ async function teacherRace(actors: RaceActors, raceId: string): Promise<RaceRow>
 // LANCER
 // ============================================================================
 
-/** Modèles publiés de la série, lus sous RLS par le prof */
-async function loadTemplates(userClient: Db, templateIds: string[]): Promise<QuestionTemplate[]> {
-	if (templateIds.length === 0) return [];
-	const { data, error } = await userClient
-		.from('question_templates')
-		.select('*')
-		.eq('status', 'published')
-		.in('id', templateIds);
-	if (error) {
-		logger.error('[grand-prix] Modèles illisibles :', error);
-		throw new GrandPrixError(500, UNAVAILABLE);
-	}
-	return ((data ?? []) as QuestionTemplateRow[]).map(toQuestionTemplate);
-}
-
 /**
  * Questions de la course : tours successifs de la série (graines neuves à
  * chaque tour), jusqu'à MIN_RACE_QUESTIONS, au plus MAX_RACE_QUESTIONS.
  * Mêmes questions pour tous, dans le même ordre.
  */
 export function drawRaceQuestions(
-	items: Parameters<typeof drawSeriesQuestions>[0],
+	items: readonly SeriesItem[],
 	templates: readonly QuestionTemplate[],
 	randomInt: (max: number) => number
-): Array<{ templateId: string; seed: number; instance: QuestionInstance }> {
-	const questions: Array<{ templateId: string; seed: number; instance: QuestionInstance }> = [];
-	for (let round = 0; round < MAX_ROUNDS && questions.length < MIN_RACE_QUESTIONS; round++) {
-		const draws = drawSeriesQuestions(items, templates, {
-			excludeCourseCards: true,
-			// Case Python : jugée dans le navigateur seulement, jamais par le serveur
-			excludePythonCases: true,
-			choiceCases: true,
-			nextSeed: () => randomInt(MAX_QUESTION_SEED),
-			onGenerationFailure: (templateId, errors) =>
-				logger.error('[grand-prix] Génération impossible :', templateId, errors)
-		});
-		const usable = draws.filter((draw) => gestureAnswerLeaks(draw.instance).length === 0);
-		if (usable.length === 0) break;
-		for (const draw of usable) {
-			if (questions.length >= MAX_RACE_QUESTIONS) break;
-			questions.push({ templateId: draw.template.id, seed: draw.seed, instance: draw.instance });
-		}
-	}
-	return questions;
+): DrawnGameQuestion[] {
+	return drawGameQuestions(items, templates, randomInt, {
+		min: MIN_RACE_QUESTIONS,
+		max: MAX_RACE_QUESTIONS,
+		// Série d'une seule question : autant de tours que de questions
+		maxRounds: MIN_RACE_QUESTIONS,
+		logLabel: LOG
+	});
 }
 
 /** Course non finie de la classe, s'il y en a une */
@@ -461,33 +418,6 @@ function existingResult(
 /** Titre d'une course lancée du panier (série non enregistrée) */
 export const CART_RACE_TITLE = 'Ma série';
 
-/**
- * Composition de la course : la série enregistrée, relue sous RLS par le prof,
- * ou le panier tel qu'envoyé (déjà borné par Zod). Les modèles sont relus
- * ensuite sous RLS dans les deux cas (`loadTemplates`).
- */
-async function launchComposition(
-	userClient: Db,
-	input: LaunchInput
-): Promise<{ seriesId: string | null; title: string; items: SeriesItem[] }> {
-	if (input.items) return { seriesId: null, title: CART_RACE_TITLE, items: input.items };
-	const { data: series, error: seriesError } = await userClient
-		.from('series')
-		.select('id, title, items')
-		.eq('id', input.seriesId)
-		.maybeSingle();
-	if (seriesError) {
-		logger.error('[grand-prix] Série illisible :', seriesError);
-		throw new GrandPrixError(500, UNAVAILABLE);
-	}
-	if (!series) throw new GrandPrixError(404, 'Série introuvable');
-	return {
-		seriesId: series.id,
-		title: series.title.slice(0, 200) || 'Grand Prix',
-		items: parseStoredSeries(series.id, series.items) ?? []
-	};
-}
-
 export async function launchRace(actors: RaceActors, input: LaunchInput): Promise<LaunchResult> {
 	const { userClient, service, userId } = actors;
 	const randomInt = randomOf(actors);
@@ -509,10 +439,17 @@ export async function launchRace(actors: RaceActors, input: LaunchInput): Promis
 	const open = await openRaceOfClass(service, input.classId);
 	if (open) return existingResult(actors, open);
 
-	const { seriesId, title, items } = await launchComposition(userClient, input);
-	const templates = await loadTemplates(userClient, [
-		...new Set(items.map((item) => item.templateId))
-	]);
+	const { seriesId, title, items } = await readComposition(
+		userClient,
+		input,
+		{ cart: CART_RACE_TITLE, untitled: 'Grand Prix' },
+		ERRORS
+	);
+	const templates = await loadPublishedTemplates(
+		userClient,
+		[...new Set(items.map((item) => item.templateId))],
+		ERRORS
+	);
 	const questions = drawRaceQuestions(items, templates, randomInt);
 	if (questions.length === 0) throw new GrandPrixError(409, NO_QUESTION);
 
@@ -922,14 +859,7 @@ export async function answerQuestion(
 
 	// Correction par le SERVEUR (ADR 0052) : tout verdict du navigateur est ignoré
 	const { templateId, instance } = await readQuestion(service, race, input.position);
-	let values = input.values;
-	if (values) {
-		const converted = toOriginalChoiceValues(instance, values);
-		if ('error' in converted) throw new GrandPrixError(400, converted.error);
-		values = converted.values;
-	}
-	const answer = values ? { values } : null;
-	const verdict = gradeQuestion(instance, answer ?? {});
+	const { answer, verdict } = gradeGameAnswer(instance, input.values, ERRORS);
 
 	const result = await callRaceFunction(service, 'grand_prix_answer', {
 		p_race_id: raceId,
@@ -951,32 +881,10 @@ export async function answerQuestion(
 		await announceFinish(actors, raceId, teamIndex, false);
 	}
 
-	// Trace au lieu `grand_prix` et révision : verdict du serveur (non bloquant).
-	// Ni durée ni fin : aucune durée allouée (CHECK de `skill_attempts`)
-	await recordSeriesReviews(
-		actors.userClient,
-		userId,
-		[
-			{
-				templateId,
-				success: isKnownForSrs(verdict),
-				selfAssessed: false,
-				trace: { place: 'grand_prix' },
-				...(isAnsweredAsChoice(instance) && { answeredAsChoice: true })
-			}
-		],
-		{ logLabel: '[grand-prix]', attemptsClient: service }
-	);
+	// Trace au lieu `grand_prix` et révision : verdict du serveur (non bloquant)
+	await recordGameAnswer(actors, userId, { templateId, instance, verdict }, 'grand_prix', LOG);
 
-	const missed: MissedQuestion | null = verdict.isCorrect
-		? null
-		: {
-				position: input.position,
-				instance,
-				answer,
-				status: verdict.status,
-				detail: detailOfCorrected({ instance, answer, status: verdict.status })
-			};
+	const missed = missedGameQuestion(input.position, instance, answer, verdict);
 
 	const nextPosition = Number(result.next_position);
 	const after: RaceRow = finished ? { ...race, status: 'finished', winner_team: teamIndex } : race;

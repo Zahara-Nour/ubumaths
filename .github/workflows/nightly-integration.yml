@@ -84,6 +84,7 @@ on:
       - 'src/lib/mathoux/**'
       - 'src/lib/descente/**'
       - 'src/lib/grand-prix/**'
+      - 'src/lib/class-game/**'
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
       - 'src/lib/resources/**'

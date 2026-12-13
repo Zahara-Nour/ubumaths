@@ -92,7 +92,9 @@ export const ERROR_KIND_LABELS: Record<ErrorKind, string> = {
 	// Même relation que `sign` (réponse = −attendu) : même nom, les comptes s'ajoutent
 	opposite: 'Erreur de signe',
 	'parenthesis-sign': 'Signe dans une parenthèse',
-	'numeric-factor': 'Nombre en facteur'
+	'numeric-factor': 'Nombre en facteur',
+	exponent: 'Exposant',
+	'inverted-quotient': 'Quotient renversé'
 };
 
 /**
@@ -115,7 +117,11 @@ const ERROR_KIND_SENTENCES: Record<Exclude<ErrorKind, 'power-of-ten'>, string> =
 	'term-sign': "Un signe n'est pas le bon. Vérifie ton calcul.",
 	opposite: "Ta réponse est l'opposé du résultat : vérifie le signe.",
 	'parenthesis-sign': "Un signe n'est pas le bon. Vérifie ton calcul.",
-	'numeric-factor': 'Il manque un nombre en facteur, ou il y en a un en trop. Vérifie ton calcul.'
+	'numeric-factor': 'Il manque un nombre en facteur, ou il y en a un en trop. Vérifie ton calcul.',
+	exponent: "Un exposant n'est pas le bon. Vérifie ton calcul.",
+	// Pas la phrase `inverse` des nombres : un quotient intérieur renversé
+	// (`2/x + 1` pour `x/2 + 1`) ne donne pas l'inverse du résultat
+	'inverted-quotient': "Un quotient est à l'envers. Vérifie ton calcul."
 };
 
 /** Ordre d'affichage des comptes, à égalité */
@@ -131,7 +137,9 @@ export const ERROR_KIND_ORDER: readonly ErrorKind[] = [
 	'term-sign',
 	'opposite',
 	'parenthesis-sign',
-	'numeric-factor'
+	'numeric-factor',
+	'exponent',
+	'inverted-quotient'
 ];
 
 /**
