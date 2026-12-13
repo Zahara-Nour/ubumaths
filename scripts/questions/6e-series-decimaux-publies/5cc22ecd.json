@@ -1,0 +1,307 @@
+{
+	"id": "5cc22ecd-351e-4959-ab27-79883cb9c9d3",
+	"title": "Connaître la position décimale",
+	"description": "Des milliers jusqu'aux millièmes",
+	"grades": ["CM2"],
+	"level": 7,
+	"delay": 10,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			},
+			{
+				"name": "b",
+				"expression": "0..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "0..9!a,b"
+			},
+			{
+				"name": "d",
+				"expression": "0..9!a,b,c"
+			},
+			{
+				"name": "f",
+				"expression": "0..9!a,b,c,d"
+			},
+			{
+				"name": "g",
+				"expression": "0..9!a,b,c,d,f"
+			},
+			{
+				"name": "h",
+				"expression": "0..9!a,b,c,d,f,g"
+			},
+			{
+				"name": "j",
+				"expression": "eval:a*0.001+b*0.01+c*0.1+d+f*10+g*100+h*1000;d"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Quel est le chiffre des **millièmes** dans le nombre ${{j}}$ ?\n\nLe chiffre des millièmes est $?$.",
+			"correction": {
+				"steps": [
+					"**Tableau de numération.** Chaque chiffre a un rang ; on range les chiffres du nombre dans le tableau, puis on lit la colonne demandée.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|} \\text{milliers} & \\text{centaines} & \\text{dizaines} & \\text{unités} &  & \\text{dixièmes} & \\text{centièmes} & \\text{millièmes} \\\\ {{h}} & {{g}} & {{f}} & {{d}} & , & {{c}} & {{b}} & \\textcolor{{{color:primary.0}}}{{{a}}} \\end{array}$$",
+					"Le chiffre des millièmes est $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Quel est le chiffre des **centièmes** dans le nombre ${{j}}$ ?\n\nLe chiffre des centièmes est $?$.",
+			"correction": {
+				"steps": [
+					"**Tableau de numération.** Chaque chiffre a un rang ; on range les chiffres du nombre dans le tableau, puis on lit la colonne demandée.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|} \\text{milliers} & \\text{centaines} & \\text{dizaines} & \\text{unités} &  & \\text{dixièmes} & \\text{centièmes} & \\text{millièmes} \\\\ {{h}} & {{g}} & {{f}} & {{d}} & , & {{c}} & \\textcolor{{{color:primary.0}}}{{{b}}} & {{a}} \\end{array}$$",
+					"Le chiffre des centièmes est $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"statement": "Quel est le chiffre des **dixièmes** dans le nombre ${{j}}$ ?\n\nLe chiffre des dixièmes est $?$.",
+			"correction": {
+				"steps": [
+					"**Tableau de numération.** Chaque chiffre a un rang ; on range les chiffres du nombre dans le tableau, puis on lit la colonne demandée.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|} \\text{milliers} & \\text{centaines} & \\text{dizaines} & \\text{unités} &  & \\text{dixièmes} & \\text{centièmes} & \\text{millièmes} \\\\ {{h}} & {{g}} & {{f}} & {{d}} & , & \\textcolor{{{color:primary.0}}}{{{c}}} & {{b}} & {{a}} \\end{array}$$",
+					"Le chiffre des dixièmes est $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}"
+				}
+			],
+			"statement": "Quel est le chiffre des **unités** dans le nombre ${{j}}$ ?\n\nLe chiffre des unités est $?$.",
+			"correction": {
+				"steps": [
+					"**Tableau de numération.** Chaque chiffre a un rang ; on range les chiffres du nombre dans le tableau, puis on lit la colonne demandée.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|} \\text{milliers} & \\text{centaines} & \\text{dizaines} & \\text{unités} &  & \\text{dixièmes} & \\text{centièmes} & \\text{millièmes} \\\\ {{h}} & {{g}} & {{f}} & \\textcolor{{{color:primary.0}}}{{{d}}} & , & {{c}} & {{b}} & {{a}} \\end{array}$$",
+					"Le chiffre des unités est $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}"
+				}
+			],
+			"statement": "Quel est le chiffre des **dizaines** dans le nombre ${{j}}$ ?\n\nLe chiffre des dizaines est $?$.",
+			"correction": {
+				"steps": [
+					"**Tableau de numération.** Chaque chiffre a un rang ; on range les chiffres du nombre dans le tableau, puis on lit la colonne demandée.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|} \\text{milliers} & \\text{centaines} & \\text{dizaines} & \\text{unités} &  & \\text{dixièmes} & \\text{centièmes} & \\text{millièmes} \\\\ {{h}} & {{g}} & \\textcolor{{{color:primary.0}}}{{{f}}} & {{d}} & , & {{c}} & {{b}} & {{a}} \\end{array}$$",
+					"Le chiffre des dizaines est $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}"
+				}
+			],
+			"statement": "Quel est le chiffre des **centaines** dans le nombre ${{j}}$ ?\n\nLe chiffre des centaines est $?$.",
+			"correction": {
+				"steps": [
+					"**Tableau de numération.** Chaque chiffre a un rang ; on range les chiffres du nombre dans le tableau, puis on lit la colonne demandée.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|} \\text{milliers} & \\text{centaines} & \\text{dizaines} & \\text{unités} &  & \\text{dixièmes} & \\text{centièmes} & \\text{millièmes} \\\\ {{h}} & \\textcolor{{{color:primary.0}}}{{{g}}} & {{f}} & {{d}} & , & {{c}} & {{b}} & {{a}} \\end{array}$$",
+					"Le chiffre des centaines est $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}"
+				}
+			],
+			"statement": "Quel est le chiffre des **milliers** dans le nombre ${{j}}$ ?\n\nLe chiffre des milliers est $?$.",
+			"correction": {
+				"steps": [
+					"**Tableau de numération.** Chaque chiffre a un rang ; on range les chiffres du nombre dans le tableau, puis on lit la colonne demandée.",
+					"$$\\begin{array}{|c|c|c|c|c|c|c|c|} \\text{milliers} & \\text{centaines} & \\text{dizaines} & \\text{unités} &  & \\text{dixièmes} & \\text{centièmes} & \\text{millièmes} \\\\ \\textcolor{{{color:primary.0}}}{{{h}}} & {{g}} & {{f}} & {{d}} & , & {{c}} & {{b}} & {{a}} \\end{array}$$",
+					"Le chiffre des milliers est $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Millièmes de 3 826,197 : 7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Centièmes de 3 826,197 : 9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Dixièmes : 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Unités : 6",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Dizaines : 2",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Centaines : 8",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Milliers : 3",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "3"
+			},
+			"description": "Centaines à la place des milliers : refusé",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1",
+				"d": "6",
+				"f": "2",
+				"g": "8",
+				"h": "0"
+			},
+			"description": "Milliers de 826,197 : 0",
+			"variationIndex": 6
+		}
+	]
+}

@@ -1,4 +1,7 @@
 ---
+couvre:
+  - scripts/surveillance-machine.sh
+  - scripts/machine-commun.sh
 verifie: 2026-12-08
 ---
 

@@ -195,6 +195,10 @@ Pièges propres à ces modèles :
 - Essai local avec `--modeles-par-titre` : un titre partagé avec un modèle d'un autre niveau (« Puissances : bases
   cachées », 2de et 3e) désigne en local celui qui existe, refusé pour son niveau ; l'ôter de la copie, la prod
   vérifie les vrais ids.
+- Copie d'essai local : le schéma exige `modeleDeChapitre.id` et chaque `templateId` ; **garder les ids de prod**
+  (un id absent de la base locale est cherché par son titre avec `--modeles-par-titre`), n'ôter que `base` et les
+  ids de série. Base locale en retard sur la prod : modèles publiés en prod mais brouillons en local → les publier
+  en local (SQL) ; modèles absents → les ôter de la copie (Continuité de Tle comp., 2026-12-13).
 - `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») : écarter ±1 des tirages ou
   écrire les signes avec des `{{if}}`.
 - Tableau de valeurs de plus de 4 colonnes : sur petit téléphone, le changement de signe sort de l'écran.
@@ -250,7 +254,7 @@ Générer le fichier à partir de la composition validée et des ids lus en prod
 1. **Simulation contre la prod** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier <f>` →
    toutes les séries prêtes, 0 refus, les chapitres liés listés. Un modèle refusé (non publié, autre niveau)
    → corriger la composition ou demander à David d'ajouter le niveau.
-2. **Essai en base locale**, sur une **copie** du fichier sans ids, dans le scratchpad
+2. **Essai en base locale**, sur une **copie** du fichier (ids de modèles gardés, sans `base` ni ids de série), dans le scratchpad
    (`set -a; . ./.env.local; set +a`, `--modele-de-chapitre <modèle local>`, `--modeles-par-titre`) :
    enregistrées, rattachées, publiées ; une relance n'écrit rien ; puis `pnpm voir` de la page du chapitre
    avec un élève local : parties, groupes, bilans en fin de partie, 0 erreur de console. Pas de modèle de

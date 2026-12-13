@@ -18,6 +18,7 @@ import { generateInstance } from '#lib/questions/generator/instance-generator.ts
 import { toQuestionTemplate } from '#lib/types/question-template.ts';
 import type { Tables } from '#lib/types/database.ts';
 import { argValue, createScriptClient } from '../relecture/common';
+import { hasLetter } from './erreurs-des-traces';
 
 interface Row {
 	id: string;
@@ -34,14 +35,6 @@ interface Row {
 /** Lignes par lecture (le plafond de PostgREST) */
 const PAGE = 1000;
 const SEED = 12345;
-
-/** L'écriture garde-t-elle une lettre, une fois retirés commandes LaTeX et texte ? */
-function hasLetter(latex: string): boolean {
-	const bare = latex
-		.replace(/\\(?:text|mathrm|operatorname)\{[^}]*\}/g, '')
-		.replace(/\\[a-zA-Z]+/g, '');
-	return /[a-zA-Z]/.test(bare);
-}
 
 async function main(): Promise<number> {
 	const out = argValue('--out');

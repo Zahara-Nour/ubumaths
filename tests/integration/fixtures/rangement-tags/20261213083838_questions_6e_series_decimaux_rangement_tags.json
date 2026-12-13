@@ -1,0 +1,187 @@
+{
+	"migration": "supabase/migrations/20261213083838_questions_6e_series_decimaux_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a004259a-a643-4196-afbd-86b7869f3ec0",
+			"title": "Cours : les rangs d'un nombre décimal, du millier au millième",
+			"fichier": "C1-cours-carte-les-rangs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-102"]
+		},
+		{
+			"id": "f7a47283-3c56-4622-a602-50c5d610527d",
+			"title": "Cours : vrai ou faux sur les arrondis et les encadrements",
+			"fichier": "C10-cours-vrai-faux-arrondir-encadrer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-111"]
+		},
+		{
+			"id": "723b73bf-a0ba-4c77-97c0-b891c743298b",
+			"title": "Cours : écriture fractionnaire et écriture à virgule d'un nombre décimal",
+			"fichier": "C2-cours-carte-nombre-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": null,
+			"points": ["6-104"]
+		},
+		{
+			"id": "a61a61cb-d2de-4c19-81f1-b60d068492e9",
+			"title": "Cours : vrai ou faux sur les chiffres et les rangs d'un décimal",
+			"fichier": "C3-cours-vrai-faux-chiffres-et-rangs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "85833dbe-8090-4831-bdda-87cce084c5a7",
+			"title": "Cours : origine, unité et abscisse sur une demi-droite graduée",
+			"fichier": "C5-cours-carte-demi-droite-graduee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "bd247c70-0062-4b0a-b8aa-343343827f3a",
+			"title": "Cours : vrai ou faux sur la demi-droite graduée",
+			"fichier": "C6-cours-vrai-faux-demi-droite-graduee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "492da5aa-74a8-4518-bf40-aedeaea54168",
+			"title": "Cours : comparer deux nombres décimaux rang par rang",
+			"fichier": "C7-cours-carte-comparer-deux-decimaux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "85bd1a70-98ea-49cc-991f-d17a3f5fb9a6",
+			"title": "Cours : vrai ou faux sur la comparaison des décimaux",
+			"fichier": "C8-cours-vrai-faux-comparer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "37a02ba4-f68b-4177-86aa-1c69d435a882",
+			"title": "Cours : encadrer, arrondir et intercaler un nombre décimal",
+			"fichier": "C9-cours-carte-arrondir-et-encadrer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-111"]
+		},
+		{
+			"id": "ff506390-b34e-4a8d-8acb-cd41cce976f3",
+			"title": "Méthode : trouver le nombre de dizaines, de centaines ou de dixièmes",
+			"fichier": "M1-methode-nombre-de-ou-chiffre-des.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "2968507d-d351-40e4-834b-de35ef08d5e4",
+			"title": "Méthode : quel chiffre regarder pour arrondir",
+			"fichier": "M10-methode-quel-chiffre-regarder.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-111"]
+		},
+		{
+			"id": "e7df72a6-2e4d-41e5-b96c-4b9b06ee9642",
+			"title": "Méthode : intercaler un nombre entre deux décimaux",
+			"fichier": "M11-methode-intercaler.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["6-202"]
+		},
+		{
+			"id": "036e0ae5-0b82-4b21-a844-c7d1dacacdfd",
+			"title": "Méthode : écrire en chiffres un nombre décimal donné en lettres",
+			"fichier": "M2-methode-ecrire-en-chiffres.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "décomposition",
+			"points": ["6-101"]
+		},
+		{
+			"id": "e7bb7be4-727f-41bb-9f2d-071282a10c6b",
+			"title": "Méthode : reconnaître qu'une fraction est un nombre décimal",
+			"fichier": "M3-methode-fraction-decimale.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": null,
+			"points": ["6-104"]
+		},
+		{
+			"id": "df5b75e6-c526-4ea4-b32b-cd1624d288ac",
+			"title": "Méthode : une classe vide dans l'écriture d'un grand nombre",
+			"fichier": "M5-methode-classe-vide.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : numération",
+			"sousNotion": "écritures",
+			"points": ["6-103"]
+		},
+		{
+			"id": "b7c38273-c3bd-4c2d-9980-dacf4bd7a2ce",
+			"title": "Méthode : trouver ce que vaut un petit intervalle d'une graduation",
+			"fichier": "M6-methode-valeur-d-un-petit-intervalle.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-108"]
+		},
+		{
+			"id": "030468ec-ce0f-44ff-82cc-91d24cb36fa8",
+			"title": "Méthode : placer un nombre au centième sur une droite graduée en dixièmes",
+			"fichier": "M7-methode-placer-au-centieme.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "droite graduée",
+			"points": ["6-107"]
+		},
+		{
+			"id": "6d2b7f6c-5a2e-47c6-8e58-27e5063df659",
+			"title": "Méthode : comparer deux décimaux en étapes",
+			"fichier": "M8-methode-comparer-en-etapes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "ef73bd99-89f8-453d-bd5b-0dc51afff127",
+			"title": "Méthode : choisir le bon raisonnement pour comparer deux décimaux",
+			"fichier": "M9-methode-quel-raisonnement-pour-comparer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-109"]
+		},
+		{
+			"id": "141acd14-7465-4171-9a84-4574685a6cea",
+			"title": "Problème : classer des sauts, des temps et des prix",
+			"fichier": "P1-probleme-classer-en-contexte.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "ordre",
+			"points": ["6-110"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

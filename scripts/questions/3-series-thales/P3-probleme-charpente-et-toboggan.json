@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Problème : une barre parallèle, charpente et toboggan",
+	"description": "Barre parallèle d'une charpente ou d'un toboggan, la longueur donnée est MB ou NC (erreurs : MB pris pour AB, rapport renversé, MB au numérateur)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une ferme de charpente a la forme d'un triangle $ABC$. Une barre $[MN]$, avec $M$ sur $[AB]$ et $N$ sur $[AC]$, est parallèle à la poutre $[BC]$. On mesure $AM={{am}}$ m, $MB={{mb}}$ m et $BC={{bc}}$ m. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Ferme de charpente : triangle ABC, entrait [BC] horizontal, M sur [AB], N sur [AC], barre [MN] parallèle à [BC].\n---\nA = point(5, 5.8, etiquette=\"haut\")\nB = point(1, 1, etiquette=\"bas\")\nC = point(9, 1, etiquette=\"bas\")\nM = point(2.6, 2.92, etiquette=\"gauche\")\nN = point(7.4, 2.92, etiquette=\"droite\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\nQuelle est la longueur de la barre $MN$ ?\n\n$MN=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "am",
+					"expression": "2..5"
+				},
+				{
+					"name": "mb",
+					"expression": "1..4"
+				},
+				{
+					"name": "bc",
+					"expression": "6..14"
+				}
+			],
+			"conditions": [
+				"round(100*(bc*am/(am+mb))) == 100*(bc*am/(am+mb))",
+				"round(100*(bc*am/(am+mb))) != round(100*(bc*am/mb))",
+				"round(100*(bc*am/(am+mb))) != round(100*(bc*(am+mb)/am))",
+				"round(100*(bc*am/(am+mb))) != round(100*(bc*mb/(am+mb)))",
+				"round(100*(bc*am/mb)) != round(100*(bc*(am+mb)/am))",
+				"round(100*(bc*am/mb)) != round(100*(bc*mb/(am+mb)))",
+				"round(100*(bc*(am+mb)/am)) != round(100*(bc*mb/(am+mb)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:bc*am/(am+mb);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(bc*am/mb))/100;d}}",
+							"message": "MB n'est pas un côté du grand triangle : calcule d'abord AB = AM + MB.",
+							"label": "MB au lieu de AB"
+						},
+						{
+							"answer": "{{eval:round(100*(bc*(am+mb)/am))/100;d}}",
+							"message": "Tu as renversé le rapport : MN est un côté du petit triangle, elle est plus courte que BC.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:round(100*(bc*mb/(am+mb)))/100;d}}",
+							"message": "Le petit triangle est AMN : c'est AM qu'il faut au numérateur, pas MB.",
+							"label": "MB au numérateur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est sur $[AB]$ : $AB=AM+MB={{am}}+{{mb}}={{eval:am+mb}}$ m.",
+					"Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$.",
+					"$MN=\\dfrac{ {{am}}\\times{{bc}} }{ {{eval:am+mb}} }=\\textcolor{{{color:primary.0}}}{ {{eval:bc*am/(am+mb);d}} }$ m."
+				]
+			},
+			"hint": "Quelle longueur du grand triangle n'est pas donnée ?"
+		},
+		{
+			"statement": "Sur ce toboggan, l'échelle $[AB]$ est verticale et la glissière va de $A$ à $C$, au sol. Une barre de renfort $[MN]$, avec $M$ sur $[AB]$ et $N$ sur $[AC]$, est parallèle au sol $(BC)$. On mesure $AN={{an}}$ m, $NC={{nc}}$ m et $BC={{bc}}$ m. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Toboggan : échelle [AB] verticale, sol [BC], glissière [AC], barre [MN] parallèle au sol, M sur [AB], N sur [AC].\n---\nA = point(2, 5.8, etiquette=\"haut\")\nB = point(2, 1, etiquette=\"bas\")\nC = point(9.4, 1, etiquette=\"bas\")\nM = point(2, 3.16, etiquette=\"gauche\")\nN = point(6.07, 3.16, etiquette=\"haut-droite\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\nangle(A, B, C, marque=\"carre\")\n```\n\nQuelle est la longueur de la barre $MN$ ?\n\n$MN=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "an",
+					"expression": "1..3"
+				},
+				{
+					"name": "nc",
+					"expression": "1..3"
+				},
+				{
+					"name": "bc",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [
+				"round(100*(bc*an/(an+nc))) == 100*(bc*an/(an+nc))",
+				"round(100*(bc*an/(an+nc))) != round(100*(bc*an/nc))",
+				"round(100*(bc*an/(an+nc))) != round(100*(bc*(an+nc)/an))",
+				"round(100*(bc*an/(an+nc))) != round(100*(bc*nc/(an+nc)))",
+				"round(100*(bc*an/nc)) != round(100*(bc*(an+nc)/an))",
+				"round(100*(bc*an/nc)) != round(100*(bc*nc/(an+nc)))",
+				"round(100*(bc*(an+nc)/an)) != round(100*(bc*nc/(an+nc)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:bc*an/(an+nc);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(bc*an/nc))/100;d}}",
+							"message": "NC n'est pas un côté du grand triangle : calcule d'abord AC = AN + NC.",
+							"label": "NC au lieu de AC"
+						},
+						{
+							"answer": "{{eval:round(100*(bc*(an+nc)/an))/100;d}}",
+							"message": "Tu as renversé le rapport : MN est un côté du petit triangle, elle est plus courte que BC.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:round(100*(bc*nc/(an+nc)))/100;d}}",
+							"message": "Le petit triangle est AMN : c'est AN qu'il faut au numérateur, pas NC.",
+							"label": "NC au numérateur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N$ est sur $[AC]$ : $AC=AN+NC={{an}}+{{nc}}={{eval:an+nc}}$ m.",
+					"Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$. D'après le théorème de Thalès : $\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$.",
+					"$MN=\\dfrac{ {{an}}\\times{{bc}} }{ {{eval:an+nc}} }=\\textcolor{{{color:primary.0}}}{ {{eval:bc*an/(an+nc);d}} }$ m."
+				]
+			},
+			"hint": "Quelle longueur du grand triangle n'est pas donnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : AM = 3, MB = 2, BC = 10",
+			"variationIndex": 0,
+			"variables": {
+				"am": "3",
+				"mb": "2",
+				"bc": "10"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : MB au lieu de AB",
+			"variationIndex": 0,
+			"variables": {
+				"am": "3",
+				"mb": "2",
+				"bc": "10"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "MB n'est pas un côté du grand triangle : calcule d'abord AB = AM + MB."
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 0,
+			"variables": {
+				"am": "3",
+				"mb": "2",
+				"bc": "10"
+			},
+			"answers": ["16{,}67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : MN est un côté du petit triangle, elle est plus courte que BC."
+			}
+		},
+		{
+			"description": "Erreur : MB au numérateur",
+			"variationIndex": 0,
+			"variables": {
+				"am": "3",
+				"mb": "2",
+				"bc": "10"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le petit triangle est AMN : c'est AM qu'il faut au numérateur, pas MB."
+			}
+		},
+		{
+			"description": "v1 : AN = 3, NC = 1, BC = 4",
+			"variationIndex": 1,
+			"variables": {
+				"an": "3",
+				"nc": "1",
+				"bc": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : NC au lieu de AC",
+			"variationIndex": 1,
+			"variables": {
+				"an": "3",
+				"nc": "1",
+				"bc": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "NC n'est pas un côté du grand triangle : calcule d'abord AC = AN + NC."
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 1,
+			"variables": {
+				"an": "3",
+				"nc": "1",
+				"bc": "4"
+			},
+			"answers": ["5{,}33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : MN est un côté du petit triangle, elle est plus courte que BC."
+			}
+		},
+		{
+			"description": "Erreur : NC au numérateur",
+			"variationIndex": 1,
+			"variables": {
+				"an": "3",
+				"nc": "1",
+				"bc": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le petit triangle est AMN : c'est AN qu'il faut au numérateur, pas NC."
+			}
+		}
+	]
+}

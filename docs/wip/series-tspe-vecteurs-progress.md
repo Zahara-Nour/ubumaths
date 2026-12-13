@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en local._
+_Mis à jour le 2026-12-13, rangement appliqué en prod._
 
-- **État** : phase 0 validée (« oui ») ; 19 modèles écrits, specs vertes, essayés en base locale ; branche
-  `feat/series-tspe-vecteurs` poussée, sans PR · **Prochaine action** : après la création des brouillons en prod par
-  David, `migration-rangement.ts`, test, `security-auditor`, PR · **En attente de David** : `create-questions
---publier` sur le worktree (commande dans le dernier message) · **Pièges en cours** : la page à cocher ne dessine
-  ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-vecteurs`, `feat/series-tspe-vecteurs`.
+- **État** : 19 brouillons en prod, rangés et tagués (migration `20261213083806` appliquée par David, vérifiée) ;
+  `publier-lot` en simulation : 19 passent · **Prochaine action** : après la relecture et la publication, fichier des
+  séries (`scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json`, générateur
+  `docs/wip/questions/series-tspe-vecteurs-fichier.py`) · **En attente de David** : relecture dans
+  `/dev/modeles?noeud=T_SPE&statut=draft`, puis `publier-lot --publier` · **Pièges en cours** : la page à cocher ne
+  dessine ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** : aucun ; nouveau
+  worktree au fichier des séries.
 
 ---
 
@@ -175,3 +176,17 @@ E2, F2, G2, G3, H1, H2.
   chaîne brute Python `r'…\n\n…'` : sauts de ligne littéraux, le bloc ```choix suivant n'est plus lu (« Blank count
   mismatch ») ; `\textcolor` hors `$` refusé par `question:specs` : `$\textcolor{…}{\text{mot}}$`.
 - Ordre affiché de D2 (ranger-attendus.ts) : `['4', '0', '1', '2', '3']` pour les deux variations.
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a créé les 19 brouillons en prod (`create-questions --publier`) : 19 créés, 0 mis à jour.
+- `migration-rangement.ts` : 19 modèles « rangé », aucun refus →
+  `20261213083806_questions_tspe_series_vecteurs_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts` vert.
+  Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding (corps identique à la migration sœur des Limites hors ids ; en prod, les 19 en
+  brouillon sans nœud ni tag).
+- PR #3952 mergée. CI : un test Blockly de minutage (`tortue-telephone`, « Tout de suite pendant la pause »), sans
+  lien avec la PR, rouge au premier passage, vert à la relance.
+- `db:migrate` refusé (« inserted before the last migration ») : une migration plus récente d'une autre session était
+  déjà en prod. `--dry-run --include-all` : la nôtre seule ; David a lancé `supabase db push --include-all`.
+  Vérifié en prod : 19 modèles, 19 rangés, 19 tagués, 19 en brouillon. `publier-lot` en simulation : 19 passent.

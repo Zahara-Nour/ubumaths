@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3899._
+_Mis à jour le 2026-12-13, après la mise en prod de #3893 et #3899._
 
 - **État** : PR 1 (#3893) et PR 2 (#3899) mergées : une vérification de session par requête,
   journal des requêtes lentes bridé, renouvellement du jeton attendu jusqu'à 25 s, formulaires en
-  échec lisible sur un 503. Rien en prod (`deploy:prod` = David).
+  échec lisible sur un 503. **En prod** depuis le 2026-12-13 (les deux, vérifié dans
+  `origin/production`).
 - **Prochaine action** : aucune en code. Reste la cause première (point 1) : à la prochaine
   lenteur, lire les journaux Vercel PENDANT l'incident ; puis clore le chantier (versement).
-- **En attente de David** : `deploy:prod` des PR 1 et 2 ; forfait Pro + Micro (25 $/mois),
+- **En attente de David** : forfait Pro + Micro (25 $/mois),
   reporté le 2026-12-12 ; machine Nano confirmée.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici.
 - **Worktree / branche** : aucun.
