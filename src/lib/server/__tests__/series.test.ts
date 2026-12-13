@@ -347,6 +347,61 @@ describe('getTeacherSeries (C17)', () => {
 		expect(called(fake.on('test_sessions')[0], 'in', 'evaluation_id', [EVAL_A, EVAL_B])).toBe(true);
 	});
 
+	// E106 : 464 séries d'un coup dans l'adresse → « URI too long », « Mes séries » en 500.
+	describe('des centaines de séries : identifiants envoyés par lots (E106)', () => {
+		const uuid = (prefix: string, i: number) =>
+			`${prefix}${String(i).padStart(7, '0')}-0000-4000-8000-000000000000`;
+		const SERIES_COUNT = 250;
+		const seriesIds = Array.from({ length: SERIES_COUNT }, (_, i) => uuid('a', i));
+		// Une évaluation par série ; la dernière série a une séance (verrou)
+		const evaluationOf = (seriesId: string) => uuid('e', seriesIds.indexOf(seriesId));
+		const inList = (calls: Call[]) =>
+			(calls.find((c) => c.method === 'in')?.args[1] as string[] | undefined) ?? [];
+
+		function fakeWithManySeries(failingEvaluationsBatch = -1) {
+			let evaluationsBatch = 0;
+			return createFakeSupabase((table, calls) => {
+				if (table === 'series') {
+					return { data: seriesIds.map((id) => seriesRow({ id, title: id })) };
+				}
+				if (table === 'evaluations') {
+					if (evaluationsBatch++ === failingEvaluationsBatch) {
+						return { error: { message: 'URI too long\n' } };
+					}
+					return {
+						data: inList(calls).map((series_id) => ({ id: evaluationOf(series_id), series_id }))
+					};
+				}
+				if (table === 'test_sessions') {
+					const last = evaluationOf(seriesIds[SERIES_COUNT - 1]);
+					return { data: inList(calls).includes(last) ? [{ evaluation_id: last }] : [] };
+				}
+				return { data: [] };
+			});
+		}
+
+		it('évaluations et séances lues par lots de 100 au plus, toutes les séries comptées', async () => {
+			const fake = fakeWithManySeries();
+
+			const list = await getTeacherSeries(fake.client, TEACHER);
+
+			expect(list).toHaveLength(SERIES_COUNT);
+			expect(list.every((s) => s.evaluations_count === 1)).toBe(true);
+			expect(list.filter((s) => s.locked).map((s) => s.id)).toEqual([seriesIds[SERIES_COUNT - 1]]);
+			for (const table of ['evaluations', 'test_sessions']) {
+				const batches = fake.on(table).map((q) => inList(q.calls));
+				expect(batches.length, table).toBe(3);
+				expect(Math.max(...batches.map((b) => b.length)), table).toBeLessThanOrEqual(100);
+				expect(batches.flat(), table).toHaveLength(SERIES_COUNT);
+			}
+		});
+
+		it('un lot d’évaluations en échec : erreur, jamais un compte partiel', async () => {
+			const fake = fakeWithManySeries(1);
+			await expect(getTeacherSeries(fake.client, TEACHER)).rejects.toThrow(SeriesError);
+		});
+	});
+
 	it('une série d’ancienne forme (catégories) n’est plus relue : liste vide, pas de plantage', async () => {
 		const fake = createFakeSupabase((table) =>
 			table === 'series' ? { data: [seriesRow({ items: [LEGACY_ITEM] })] } : { data: [] }
