@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3965 (moteur, familles 1 à 5) ; PR « facteur simple et phrases » en cours._
+_Mis à jour le 2026-12-13, après #3976._
 
-- **État** : PR 1 (#3947), lot 1 (#3954) et moteur des familles 1 à 5 (#3965) faits : `src/lib/mathAST/expression-error-kind.ts`, branché par `src/lib/questions/error-kinds.ts` (nom côté prof, phrase côté élève). PR suivante, validée par David le 2026-12-13 : facteur simple seulement (entier ou inverse), une seule phrase pour les deux signes partiels, phrase du facteur réécrite. **Rien n'est en prod** · **Prochaine action** : merger la PR « facteur simple et phrases » (branche `feat/erreurs-expressions-facteur`), puis familles 6 (un exposant différent) et 7 (quotient renversé) dans une autre PR, nouveau worktree, `mathast-expert`, tests d'abord, revue `code-reviewer` en `model: opus`, et repasser la mesure sur le corpus (`releve-erreurs-prevues.ts` puis le moteur sur chaque erreur prévue) · **En attente de David** : question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) ; la mise en prod est à sa demande · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme ni ce qui manque ni où ; mauvaise forme de bonne valeur → `null` ; limites connues : `|x − 20|` → `x − 20` passe pour l'opposé (au-delà des points d'évaluation), unité écrite sans `\unit` (`16cm^2`) prise pour des lettres · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions-facteur`, `feat/erreurs-expressions-facteur`
+- **État** : PR 1 (#3947), lot 1 (#3954), moteur des familles 1 à 5 (#3965) et « facteur simple et phrases » (#3976) mergés : `src/lib/mathAST/expression-error-kind.ts`, branché par `src/lib/questions/error-kinds.ts` (nom côté prof, phrase côté élève). **Rien n'est en prod** (mise en prod à la demande de David) · **Prochaine action** : nouveau worktree (`../ubumaths-wt-erreurs-expressions`, nouvelle branche), familles 6 (un exposant différent) et 7 (quotient renversé), `mathast-expert`, tests d'abord, revue `code-reviewer` en `model: opus` ; repasser la mesure sur le corpus (`releve-erreurs-prevues.ts --out`, puis le moteur sur chaque erreur prévue) pour chercher les faux positifs · **En attente de David** : question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme ni ce qui manque ni où ; mauvaise forme de bonne valeur → `null` ; « nombre en facteur » = entier ou inverse seulement ; limites connues : `|x − 20|` → `x − 20` passe pour l'opposé (au-delà des points d'évaluation), unité écrite sans `\unit` (`16cm^2`) prise pour des lettres, signe dans un exposant de base entière silencieux · **Worktree / branche** : aucun (retirés au merge de #3976)
 
 ## Origine
 
@@ -161,6 +161,7 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — #3976 mergée (facteur simple, phrases de signe et de facteur).
 - **2026-12-13** — #3965 mergée (moteur, familles 1 à 5). Revue Opus du diff « facteur simple » : rien de
   bloquant ; borne technique ajoutée (rapport au-delà de 10⁶ → pas un facteur simple). À connaître : signe
   changé dans un exposant reconnu en base e, silencieux en base entière (`2^{x−1}` pour `2^{x+1}` :
