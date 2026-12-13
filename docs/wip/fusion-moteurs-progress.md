@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4005._
+_Mis à jour le 2026-12-13, après la mesure du retrait de `simplify()` (§ 3.14)._
 
-- **État** : les 5 étapes du plan de l'ADR 0007 sont faites (#4005, renommage `rewrite(node, { toward })`, § 3.12) ; suite décidée (§ 3.13) · **Prochaine action** : MESURE sans code (§ 3.13) : rejouer le relevé du § 3.1 (6 068 entrées) avec le repli de `.simplifier` privé de `simplify()`, montrer à David ce qui change à l'écran, puis PR 4 ou trous → `outils-manquants.md` ; ensuite clôture · **En attente de David** : rien (la mesure d'abord) · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : aucun (à créer pour la mesure : sonde provisoire, jamais commitée)
+- **État** : les 5 étapes de l'ADR 0007 sont faites (#4005) ; mesure du retrait de `simplify()` faite (§ 3.14) : 2 boutons « Simplifier pour … » perdus (trous), `e²/2 − 1/2` montré `(e²−1)/2`, garde des étapes de calcul de nombres à refaire · **Prochaine action** : selon la réponse de David · **En attente de David** : retirer `simplify()` (PR 4 : nouvelle garde + combler les 2 trous) ou le garder en repli (trous → `outils-manquants.md`) et clore · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-mesure` (`chore/fusion-moteurs-mesure`, sonde provisoire non commitée, à jeter)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -197,8 +197,19 @@ Découpage proposé : **une PR** `refactor/fusion-moteurs-rewrite` : moteur bas 
 - **Restes hors chantier** : écritures de `développer` (`(x+1)/π`, `√8(x+1)`, ordre des exponentielles) → registre des écarts seulement sur cas réel ; conventions d'échec des évaluateurs (lot 6c) et `tidy` dans `evaluate` → futurs chantiers (`archives.md`) ; 217 mises au propre de la dérivation → étude Rust/WASM.
 - **Clôture** : versement (le README mathAST porte déjà l'essentiel), journal archivé, restes rangés dans `archives.md` § Futurs chantiers.
 
+### 3.14 Mesure du retrait de `simplify()` (2026-12-13, sans code)
+
+Sonde provisoire (worktree `ubumaths-wt-fusion-moteurs-mesure`, jamais commitée) : aux 3 appels restants, `simplify()` remplacé par `reducedUnderCondition` (le remplaçant de la PR 2). Relevé du § 3.1 rejoué (6 089 entrées), sessions du § 3.7 rejouées (339 lignes, `.variations u` compris), suites atelier, mathAST, conduite, questions, math-terminal (46 870 tests).
+
+- **`.simplifier`, ce qui change à l'écran** (3 cas réels ; 3 autres sont des titres de tests lus comme expressions) :
+  - bouton « Simplifier pour x ≠ √2 » perdu sur `(x²−2)/(x−√2)` ; « Simplifier pour x > 0 » perdu sur `x/√x` → **trou** : la simplification sous condition du moteur pédagogique ne sait pas faire ces deux-là ;
+  - `e²/2 − 1/2` montré `(e²−1)/2` (sans étapes) → contraire à la famille C (`1 − 1/e` reste écrit).
+- **Étapes de calcul de nombres** (outil 122, `number-calculation.ts`) : leur garde vérifie que la dernière étape s'écrit comme la réponse de `simplify()`. Sans lui, 13 tests rouges : `arctan(1)`, `arccos(−1/2)`, `arccos(0)`, `arctan(±√3)` perdent leurs étapes et restent écrits ; `(1+i)/(1−2i)` perd les siennes ; `20!` est calculé (`2432902008176640000`) au lieu de rester écrit. Ce n'est pas un trou du moteur : la garde a besoin d'une autre référence (valeur exacte).
+- **Variations d'une suite** (mode `computed`) : une seule ligne change sur les 339, `u(n) = e^{−n}` : `u(n+1) − u(n) = (1−e)/e · e^{−n}` → `(1/e − 1) · e^{−n}` (juste, conforme à la famille C).
+
 ## Historique
 
+- **2026-12-13** — Mesure du retrait de `simplify()` (§ 3.14) : 2 boutons « Simplifier pour … » perdus (trous), 1 affichage contraire à la famille C, garde des étapes de calcul de nombres à refaire ; question posée à David.
 - **2026-12-13** — Suite décidée : mesure du retrait de `simplify()`, puis clôture ; restes sortis du chantier (§ 3.13).
 - **2026-12-13** — #4005 mergée (PR 3, renommage).
 - **2026-12-13** — PR 3 : renommage `rewrite(node, { toward })`, revue Opus (§ 3.12).
