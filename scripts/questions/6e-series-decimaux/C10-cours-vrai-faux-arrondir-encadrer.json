@@ -1,0 +1,123 @@
+{
+	"id": "f7a47283-3c56-4622-a602-50c5d610527d",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-111"
+	},
+	"title": "Cours : vrai ou faux sur les arrondis et les encadrements",
+	"description": "Vrai ou faux : arrondi de 5,96 au dixième, intercaler entre 3,4 et 3,5, encadrement au dixième",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'arrondi au dixième de $5.96$ est $5.10$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$5.9<5.96<6.0$ ; le chiffre des centièmes est $6$, donc on prend la borne du dessus : l'arrondi est $\\textcolor{{{color:primary.0}}}{6.0}$, soit $6$."
+				]
+			},
+			"hint": "L'arrondi est la borne de l'encadrement la plus proche du nombre."
+		},
+		{
+			"statement": "Entre $3.4$ et $3.5$, il n'y a aucun nombre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$3.4=3.40$ et $3.5=3.50$ : $\\textcolor{{{color:primary.0}}}{3.45}$, $3.41$, $3.499$… sont entre les deux."
+				]
+			},
+			"hint": "L'arrondi est la borne de l'encadrement la plus proche du nombre."
+		},
+		{
+			"statement": "$3.4<3.47<3.5$ est un encadrement de $3.47$ au dixième.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$3.4$ et $3.5$ sont deux dixièmes qui se suivent, et $3.47$ est entre eux."
+				]
+			},
+			"hint": "L'arrondi est la borne de l'encadrement la plus proche du nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
