@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-13, migration de rangement écrite._
 
 - **État** : #4001 mergée ; 11 brouillons créés en prod par David ; migration de rangement
   `20261213144842_questions_2_series_calcul_rangement_tags.sql` commitée sur la branche, test vert avec, rouge sans ;
-  `security-auditor` lancé · **Prochaine action** : lire l'audit, PR de rangement, merge, `migration list --linked`
+  `security-auditor` sans finding ; 16 publiés mis à jour · **Prochaine action** : PR de rangement mergée, `migration list --linked`
   (seule `20261213144842` en attente) puis `db:migrate` par David ; relecture dans `/dev/modeles?noeud=2&statut=draft`
   · **En attente de David** : rien ·
   **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; liste des lots de
@@ -202,3 +202,6 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
   de rangement générée (`20261213144842_questions_2_series_calcul_rangement_tags.sql`), rangements conformes à la
   phase 0 ; `migrations-rangement-tags.test.ts` vert avec (585 passés), rouge sans (5 échecs).
 - 2026-12-13 : 16 publiés mis à jour en prod par David (`series-2de-calcul`, 16/16 relus conformes).
+- 2026-12-13 : `security-auditor` : aucun finding (corps identique à la sœur de 3e hormis les données et le compte de la
+  garde ; additive, aucun accès élargi, `updated_at` préservé, rollback commenté ; prod lue : 11 brouillons sans nœud ni
+  tag, nœuds et points résolus). PR de rangement ouverte.
