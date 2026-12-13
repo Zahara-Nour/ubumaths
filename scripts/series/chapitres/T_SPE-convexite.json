@@ -6,8 +6,10 @@
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["T_COMP"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "f0962705-0aa9-4e26-b7df-028af0c1de8f",
 			"title": "Term Spé · Composée de deux fonctions · Cours",
 			"series_type": "course",
 			"notion": "fonctions composées",
@@ -37,6 +39,7 @@
 			"group_name": "Composée de deux fonctions"
 		},
 		{
+			"id": "f2cf512e-a5d9-498a-9407-1afe6fd267c0",
 			"title": "Term Spé · Composée de deux fonctions · Méthodes",
 			"series_type": "methods",
 			"notion": "fonctions composées",
@@ -60,6 +63,7 @@
 			"group_name": "Composée de deux fonctions"
 		},
 		{
+			"id": "76cd0530-59f1-4c0e-ae90-833e6a10fab2",
 			"title": "Term Spé · Composée de deux fonctions · Applications",
 			"series_type": "applications",
 			"notion": "fonctions composées",
@@ -104,6 +108,7 @@
 			"group_name": "Composée de deux fonctions"
 		},
 		{
+			"id": "5a2c7d2a-6ddd-463c-bb79-0b763f74a7cb",
 			"title": "Term Spé · Étude de fonctions · Méthodes",
 			"series_type": "methods",
 			"notion": "variations et extremums",
@@ -127,6 +132,7 @@
 			"group_name": "Étude de fonctions"
 		},
 		{
+			"id": "207f1e3a-0c22-4ff2-898b-8d722e5e16d6",
 			"title": "Term Spé · Étude de fonctions · Applications",
 			"series_type": "applications",
 			"notion": "variations et extremums",
@@ -163,6 +169,7 @@
 			"group_name": "Étude de fonctions"
 		},
 		{
+			"id": "8cc16590-25ca-465b-a0e6-ed6ebaea7c08",
 			"title": "Term Spé · Dériver une composée · Bilan",
 			"series_type": "review",
 			"notion": "Dérivation",
@@ -261,6 +268,7 @@
 			]
 		},
 		{
+			"id": "4b6d4b5d-3fb9-446c-a621-1892b85f2060",
 			"title": "Term Spé · Dérivée seconde · Cours",
 			"series_type": "course",
 			"notion": "dérivée seconde",
@@ -284,6 +292,7 @@
 			"group_name": "Dérivée seconde"
 		},
 		{
+			"id": "8d6c402f-e6a4-4c5c-94bc-1d11a4ff1f74",
 			"title": "Term Spé · Dérivée seconde · Applications",
 			"series_type": "applications",
 			"notion": "dérivée seconde",
@@ -308,6 +317,7 @@
 			"group_name": "Dérivée seconde"
 		},
 		{
+			"id": "0d9e3bb1-2dd2-4b3f-b739-93b8a881153c",
 			"title": "Term Spé · Définition et caractérisations · Cours",
 			"series_type": "course",
 			"notion": "caractérisations",
@@ -352,6 +362,7 @@
 			"group_name": "Définition et caractérisations"
 		},
 		{
+			"id": "dd7725e0-f2a5-4013-895d-4c095de1be6a",
 			"title": "Term Spé · Définition et caractérisations · Méthodes",
 			"series_type": "methods",
 			"notion": "caractérisations",
@@ -375,6 +386,7 @@
 			"group_name": "Définition et caractérisations"
 		},
 		{
+			"id": "47356640-7291-47f2-8465-c80eca63650f",
 			"title": "Term Spé · Point d'inflexion · Cours",
 			"series_type": "course",
 			"notion": "point d'inflexion",
@@ -405,6 +417,7 @@
 			"group_name": "Point d'inflexion"
 		},
 		{
+			"id": "24dfbfa4-2e36-42b1-b3ed-892323f73456",
 			"title": "Term Spé · Point d'inflexion · Applications",
 			"series_type": "applications",
 			"notion": "point d'inflexion",
@@ -440,6 +453,7 @@
 			"group_name": "Point d'inflexion"
 		},
 		{
+			"id": "b2ec14f8-79ed-40dc-8f24-d7bb2544ff6a",
 			"title": "Term Spé · Lectures graphiques · Applications",
 			"series_type": "applications",
 			"notion": "Convexité",
@@ -501,6 +515,7 @@
 			"group_name": "Lectures graphiques"
 		},
 		{
+			"id": "d7c8c40e-787a-4158-8261-07b36ef648d6",
 			"title": "Term Spé · Inégalités de convexité · Méthodes",
 			"series_type": "methods",
 			"notion": "inégalités de convexité",
@@ -524,6 +539,7 @@
 			"group_name": "Inégalités de convexité"
 		},
 		{
+			"id": "8a07d7bd-af4a-4fc9-bc12-b1c1c71a6121",
 			"title": "Term Spé · Inégalités de convexité · Applications",
 			"series_type": "applications",
 			"notion": "inégalités de convexité",
@@ -542,6 +558,7 @@
 			"group_name": "Inégalités de convexité"
 		},
 		{
+			"id": "34482d1b-352e-4526-bceb-edbb9ba17a46",
 			"title": "Term Spé · Inégalités de convexité · Démonstrations",
 			"series_type": "proofs",
 			"notion": "inégalités de convexité",
@@ -559,6 +576,7 @@
 			"group_name": "Inégalités de convexité"
 		},
 		{
+			"id": "7ae3129f-ebee-4803-a90e-87540ac592f4",
 			"title": "Term Spé · Convexité en situation · Problèmes",
 			"series_type": "problems",
 			"notion": "Convexité",
@@ -582,6 +600,7 @@
 			"group_name": "Convexité en situation"
 		},
 		{
+			"id": "4636817f-2c4a-4941-a2fb-72d405c1597a",
 			"title": "Term Spé · Convexité · Bilan",
 			"series_type": "review",
 			"notion": "Convexité",
@@ -735,6 +754,7 @@
 			]
 		},
 		{
+			"id": "e0e7b035-0c1d-4a4c-a93c-e1119d8df54c",
 			"title": "Term Spé · Convexité · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Convexité",
@@ -767,6 +787,7 @@
 			"group_name": "Pour aller plus loin"
 		},
 		{
+			"id": "7122fc5e-5f5c-40ee-9fb1-595c56c05df3",
 			"title": "Term Spé · Préparation · Dériver avec les formules de 1re",
 			"section": "Préparation",
 			"items": [
@@ -791,6 +812,7 @@
 			]
 		},
 		{
+			"id": "c9d55c67-f152-4ae7-b03e-128a19825f41",
 			"title": "Term Spé · Préparation · Tangente et sens de variation",
 			"section": "Préparation",
 			"items": [

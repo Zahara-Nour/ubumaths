@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3999 (fichier des séries prêt)._
+_Mis à jour le 2026-12-13, après l'écriture des séries en prod._
 
-- **État** : fichier `scripts/series/chapitres/T_SPE-convexite.json` généré (21 séries, 147 questions), simulation prod
-  21 prêtes / 0 refus, essai local réussi · **Prochaine action** : David lance l'écriture en prod (commande dans
-  « Fichier des séries »), puis vérif en prod, commit des ids, PR, merge · **En attente de David** : la commande
-  `--publier` · **Pièges en cours** : modèle de chapitre `05e90f1f` en `draft`, 0 chapitre lié (les séries ne seront
-  rattachées qu'au modèle, publiées dans aucun chapitre) · **Worktree / branche** : `ubumaths-wt-series-tspe-convexite`,
-  `feat/series-tspe-convexite-series`.
+- **État** : 21 séries écrites en prod par David (21 rattachées au modèle `05e90f1f`, 0 publication : aucun chapitre
+  lié), ids commités · **Prochaine action** : merger la PR du fichier, puis finir (journal d'année, Préparations des
+  autres années, versement) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, 0
+  chapitre lié : les séries n'arriveront dans les classes qu'au lien · **Worktree / branche** :
+  `ubumaths-wt-series-tspe-convexite`, `feat/series-tspe-convexite-series`.
 
 ---
 
@@ -240,3 +239,7 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/update
 ```bash
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/series/chapitres/T_SPE-convexite.json --publier
 ```
+
+- David a lancé l'écriture : 21 enregistrées, 21 rattachées au modèle, 0 publication (0 chapitre lié). Vérifié en prod
+  (lecture seule) : 21 rattachements actifs ; 19 séries du bloc avec type, notion et partie ; les 2 de Préparation
+  dans leur section, sans type ni notion.
