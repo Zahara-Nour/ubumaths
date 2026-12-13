@@ -446,10 +446,15 @@ Le prof range dans un chapitre (ou un modèle) **ses** exercices Blocs non archi
 (`chapter_blockly_exercises`, « Ajouter » → « Exercice Blocs »). Publier l'**ouvre** à la classe du
 chapitre : `setContentPublication` appelle `openChapterBlocklyRow`, qui crée l'affectation à la
 classe sans date ni nombre d'essais (`openBlocklyToClass`, comme « L'ouvrir à la classe » du cahier)
-**avant** d'écrire `published_at` ; un échec ne publie rien. Rien n'arrive dans « Mon travail » (les
+**avant** d'écrire `published_at` ; un échec ne publie rien. Elle refuse d'abord, sans rien
+ouvrir, un exercice archivé (même déjà ouvert) et une ligne masquée ; ses erreurs
+(`ChapterBlocklyError`) sont les seuls messages montrés au prof, jamais celui de Postgres. Rien n'arrive dans « Mon travail » (les
 affectations Blocs à une classe n'y entrent pas). Dépublier retire la carte du chapitre et **garde**
 l'affectation et les essais ; « Retirer » sur la page de l'exercice le ferme. Archivé et non ouvert,
-il ne se publie plus (badge « Archivé » dans le plan) ; déjà ouvert, il reste ouvert.
+il ne se publie plus ; déjà publié, il reste ouvert et se retire. Le badge « Archivé » est sur la
+ligne dans les deux cas, et dans l'éditeur du modèle. « Faire un modèle » n'emporte pas un exercice
+archivé ; un exercice Blocs du modèle compte dans ses compteurs et figure dans « Voir comme un
+élève » (ligne « BLOCS », vers `/blocs/exercices/<id>`, retour à l'aperçu).
 
 L'élève voit, dans un chapitre visible, les exercices publiés qu'il peut lire (par l'affectation),
 en ligne compacte « BLOCS » avec « Réussi » (`listStudentChapterBlockly`). Absent du lien du cours
@@ -499,11 +504,13 @@ après la garde de publication.
   `loadTemplatePreview` relit le contenu NON RETIRÉ (`listTemplateContent`) et le range comme
   `buildChapterPlan` ; une fiche en brouillon n'y figure pas (un élève ne la verrait pas). Mêmes
   composants que le lien de consultation (`ResourceRow`, `ChapterSeriesCard`, `ChapterCheckBlock`),
-  sans cases d'objectifs, maîtrise ni révision. Une partie illisible (fiches, exercices, séries)
+  sans cases d'objectifs, maîtrise ni révision. Une partie illisible (fiches, exercices, séries,
+  exercices Blocs)
   est nommée dans un message, le reste s'affiche ; sans rien à montrer : « Ce modèle est encore
   vide. ». Chaque ressource ouvre la page que le professeur a déjà pour elle : fichier
   (`/api/documents/<id>`, ou Drive en `https:`), exercice (`contenu/exercices/<id>`), fiche
-  (`contenu/worksheets/<id>`), série (`series/<id>/edit`). Ces pages reviennent à l'aperçu par
+  (`contenu/worksheets/<id>`), série (`series/<id>/edit`), exercice Blocs non archivé
+  (`/blocs/exercices/<id>`). Ces pages reviennent à l'aperçu par
   `?depuis=apercu-modele&modele=<uuid>` (`templatePreviewHref`, `fromTemplatePreview`,
   `templatePreviewReturn` dans `navigation/return-links.ts` ; l'UUID est validé, jamais d'URL libre).
 - **Retirer un élément du modèle** (`retireTemplateElement`, ce que font les actions « supprimer »
@@ -565,7 +572,7 @@ après la garde de publication.
   rend `content` et, pour l'éditeur, les titres des exercices, fiches et séries et les listes de
   rattachement (`enrichTemplateContent`). Plus d'historique des versions à l'écran. Prof seul
   (`requireRole`). Tests : `contenu/templates/__tests__/routes.test.ts`.
-- **Compteurs** (documents, objectifs, corvées, fiches, séries ; liste des modèles, page du
+- **Compteurs** (documents, objectifs, corvées, fiches, séries, exercices Blocs ; liste des modèles, page du
   modèle, aperçu « Créer depuis un modèle » de la page Cours) : lus
   dans le contenu réel non retiré (`countTemplateContent`, appelé par `listChapterTemplates`).
 
