@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-13, après #4022._
 
-- **État** : phase 0 validée ; lot écrit (11 neufs, 9 publiés complétés), PR ouverte · **Prochaine action** : après
-  le merge, David crée les brouillons et met à jour les publiés (commandes dans « Lot écrit »), puis migration de
-  rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
-  `ubumaths-wt-series-3e-fonctions`, `feat/series-3e-fonctions`.
+- **État** : lot mergé (#4022) · **Prochaine action** : migration de rangement des 11 brouillons, une fois créés en
+  prod · **En attente de David** : création des brouillons et mise à jour des 9 publiés (commandes dans « Lot écrit »)
+  · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-rangement`,
+  `data/series-3e-fonctions-rangement`.
 
 ---
 
@@ -180,3 +180,5 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
 - 2026-12-13 : découpage et composition validés (« je valide », quatre recommandations) ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 du lot validée (« oui »). Lot écrit (11 neufs ; 9 publiés complétés par un agent
   `pedagogy-expert`, contrôle rejoué), essai local, PR ouverte.
+- 2026-12-13 : #4022 mergée. Worktree de rangement ouvert sur `origin/main` (`data/series-3e-fonctions-rangement`).
+  Création des brouillons et mise à jour des publiés demandées à David.
