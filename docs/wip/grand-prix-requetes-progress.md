@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-13, ouverture du chantier (aucun code)._
 
 - **État** : worktree créé, **mesure faite** (section « Mesure du 2026-12-13 »). Rien de codé.
-- **Prochaine action** : attendre David sur B (les deux moitiés demandent une migration) ; C
-  (sans migration) peut partir dès son go. Phase 0 validée (section « Phase 0 validée »).
-- **En attente de David** : report des cartes à la fin de la course = stocker les réponses
-  (migration) → le joindre à A ou y renoncer ? Leviers 3 et 4 (sécurité) toujours à lui.
+- **Prochaine action** : PR C (profil lu une fois, relecture des 12 s allégée, sans migration),
+  en cours ; puis le doublon (petite fonction en base, serveur seul), puis A, puis remesurer.
+- **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
+  mesure qui suivra A (décision du 2026-12-13). Leviers 3 et 4 (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Migration →
   question d'accès d'abord (« qui pourra lire quoi, qu'il ne pouvait pas lire avant ? »). Mesure
   locale = nombres d'appels fiables, durées non (la prod est bien plus lente).
@@ -112,6 +112,10 @@ Le doublon seul demande aussi une migration : `uq_srs_cards_deck_template` est u
 prédicat dans `on_conflict` ; à vérifier sur la pile de test). Correctif propre : une fonction en
 base réservée au service (`insert … on conflict … do nothing`). La carte est déjà insérée par le
 client de service (`programme-deck.ts:136`). **Rien de codé : B entier attend David.**
+
+**Décision de David, 2026-12-13 (« je te suis »)** : ordre C → doublon par une fonction en base
+réservée au serveur (personne ne lit ni n'écrit rien de plus) → A → nouvelle mesure, et seulement
+alors la décision sur le report à la fin de la course.
 
 ## Leviers (proposés par la session `base-lente`, non validés)
 
