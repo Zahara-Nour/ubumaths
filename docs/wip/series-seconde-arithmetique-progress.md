@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, composition validée._
 
-- **État** : découpage et composition proposés sur une seule page (validations 1 et 2) · **Prochaine action** :
-  phase 0 du lot des 11 modèles neufs et des 8 publiés à compléter, après le « oui » · **En attente de David** :
-  validation de la composition et des 5 questions · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
-  classe · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : découpage et composition validés par David (« je valide »), les 5 recommandations comprises ·
+  **Prochaine action** : écrire la phase 0 du lot (11 modèles neufs et 8 publiés à compléter, liste dans
+  `questions/series-seconde-arithmetique-composition.py`, `A_COMPLETER`) et la soumettre à David · **En attente de David** :
+  rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun
+  (ouvert au premier fichier hors `docs/`).
 
 ---
 
@@ -72,7 +73,15 @@ Préparation : « Multiples, diviseurs, critères de divisibilité » (5e, 3e), 
 5. Implication (2-213, 409, 410) au chapitre 7, réciproque et contraposée (2-214, 411) ici : la carte rappelle « si P,
    alors Q ». Garder la répartition ? Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« je valide », en réponse au message qui reprenait la composition et les cinq recommandations : **1. oui**
+(`niveauxAcceptes: ["3"]`) ; **2. oui** (bilan de la partie 1 sous « Arithmétique ») ; **3. oui** (série Python sous
+« multiples et diviseurs ») ; **4. oui** (`niveauxPreparation: ["5", "3"]`) ; **5. oui** (répartition gardée). Aucun
+verdict dans la page à cocher : la validation porte sur toute la composition.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 21 points relevés, ~50 modèles lus ; découpage et composition publiés sur une seule
   page.
+- 2026-12-13 : découpage et composition validés par David (« je valide »).
