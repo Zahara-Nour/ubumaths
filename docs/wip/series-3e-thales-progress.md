@@ -4,10 +4,11 @@
 
 _Mis à jour le 2026-12-13._
 
-- **État** : découpage, composition et 3 recommandations validés ; phase 0 du lot des 14 modèles proposée ·
-  **Prochaine action** : à la validation, ouvrir le worktree `series-3e-thales` et écrire le lot
-  (`docs/wip/questions/series-3e-thales.py`, sur le modèle de `series-3e-puissances.py`) · **En attente de
-  David** : phase 0 du lot · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : découpage, composition, 3 recommandations et phase 0 du lot validés · **Prochaine action** : ouvrir
+  le worktree `series-3e-thales` (branche `feat/series-3e-thales`) et écrire le lot des 14 modèles
+  (`docs/wip/questions/series-3e-thales.py`, sur le modèle de `series-3e-puissances.py` ; figures de Thalès à
+  reprendre de `16478dab` / `f55d07b0`, exportés par `scripts/export-question-templates.ts`) · **En attente de
+  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -121,3 +122,4 @@ partie 2 → C4, M5, M6, M7, A1.
   découpage et composition publiés sur une seule page.
 - 2026-12-13 : découpage, composition et les 3 recommandations validés (« Je valide ») ; phase 0 du lot des 14
   modèles proposée.
+- 2026-12-13 : phase 0 du lot validée (« Oui »).
