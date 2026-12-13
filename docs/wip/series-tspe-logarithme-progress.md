@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, après #4023._
 
-- **État** : composition validée par David (questions 1 à 5 : oui) ; phase 0 du lot proposée · **Prochaine action** :
-  après le « oui » de David, worktree `series-tspe-logarithme`, générateur des 3 neufs et des erreurs prévues de 6
-  publiés · **En attente de David** : validation de la phase 0 du lot · **Pièges en cours** : modèle de chapitre en
-  `draft`, 0 chapitre lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : lot mergé (#4023) ; brouillons pas encore créés en prod · **Prochaine action** : David lance les deux
+  écritures ci-dessous (§ « Lot écrit »), depuis le worktree `-rangement` ; puis ids commités, migration de rangement
+  (`migration-rangement.ts`), test rouge sans, `security-auditor`, PR · **En attente de David** : les deux écritures
+  en prod · **Pièges en cours** : messages d'erreur sans exponentielle seule (le juge écrit `\exponentialE`) ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-logarithme-rangement`, `data/series-tspe-logarithme-rangement`.
 
 ---
 
@@ -121,7 +122,33 @@ d'autre ne change ; une erreur n'est gardée que si elle ne peut égaler la bonn
 que v4, qui en a déjà ; et la réponse varie de 0 à 4 selon le tirage, donc tout nombre faux égale la bonne réponse
 sur un autre tirage. L'avertissement de `question:specs` reste pour ce modèle, avec cette raison.
 
+## Lot écrit (2026-12-13)
+
+- Phase 0 validée par David (« oui »).
+- Générateur `docs/wip/questions/series-tspe-logarithme.py` → `scripts/questions/tspe-series-logarithme/` (N1 carte,
+  N2 Cours, N3 Méthode ; `T_SPE`, TSPE-443, nœud croissances comparées). `question:specs` 3/3 importables, sans
+  avertissement. Titres absents de la prod ; `create-questions` en simulation : 3 à créer.
+- Essai local : 3 brouillons créés en base locale (copie dans le scratchpad) ; aperçus admin (`pnpm voir --compte admin
+--chrome`, port 5178) : 0 erreur de console.
+- Erreurs prévues de 6 publiés : instantané de prod `scripts/questions/tspe-series-logarithme-publies/`, générateur
+  `docs/wip/questions/series-tspe-logarithme-erreurs.py` → `scripts/questions/tspe-series-logarithme-erreurs/`, lot
+  `logarithme-erreurs-tspe` ajouté à `update-published-questions.ts`. **42 erreurs**, une spec chacune ;
+  `question:specs` 6/6 sans avertissement ; contrôle par script : seuls `expectedErrors` et les specs ajoutées
+  changent ; simulation contre la prod : 6 cibles, preuves rouges sur le contenu actuel, aucun arrêt.
+- Piège : le juge réécrit une exponentielle seule d'un message (`$e^{x}$`, `$x=e^{X}$`) en `\exponentialE` ; ces
+  messages sont reformulés en mots (« l'exponentielle de $x$ »), comme le lot de Tle comp. Les autres messages sont
+  écrits sous la forme rendue (`$a - 1$`, `$b n$`).
+
+Écritures en prod, par David, **après le merge de la PR du lot** (#4023, mergée ; worktree `-rangement`) (chemins absolus du worktree) :
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scripts/questions/tspe-series-logarithme --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scripts/update-published-questions.ts --lot logarithme-erreurs-tspe --publier
+```
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 validée (« oui ») ; 3 neufs et erreurs prévues de 6 publiés écrits et vérifiés ; PR du lot.
+- 2026-12-13 : #4023 mergée (une fusion de `main` : conflit sur `update-published-questions.ts`, lots gardés) ; écritures en prod demandées à David.
