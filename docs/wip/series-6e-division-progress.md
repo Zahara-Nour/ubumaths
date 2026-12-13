@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, écritures en prod faites, migration de rangement écrite._
+_Mis à jour le 2026-12-13, après #4028._
 
-- **État** : 13 brouillons créés en prod (ids commités), erreurs prévues des 8 publiés écrites en prod ; migration
-  `20261213203132_questions_6e_series_division_rangement_tags.sql` commitée, test vert avec, rouge sans ·
-  **Prochaine action** : audit, PR, merge, puis `db:migrate` par David · **En attente de David** : `db:migrate`,
-  relecture `/dev/modeles?noeud=6&statut=draft`, publication · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : `../ubumaths-wt-series-6e-division`, `feat/series-6e-division`.
+- **État** : 13 brouillons créés et rangés en prod (migration appliquée), erreurs prévues des 8 publiés écrites ;
+  simulation de `publier-lot` : 13 passent · **Prochaine action** : après publication, générateur du fichier des
+  séries `scripts/series/chapitres/6-division.json` · **En attente de David** : relecture
+  `/dev/modeles?noeud=6&statut=draft` puis `publier-lot.ts --dir scripts/questions/6e-series-division --publier` ·
+  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : retirés (PR mergée) ; nouveau worktree
+  pour le fichier des séries.
 
 ---
 
@@ -210,3 +211,9 @@ une seule moitié, zéro oublié, quotient tronqué, reste après la virgule ; m
 - `migration-rangement.ts` → `20261213203132_questions_6e_series_division_rangement_tags.sql` + fixture ; test
   `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis depuis une copie,
   diff vide). Question d'accès : personne ne lit de contenu neuf (brouillons, aucune policy).
+- Audit `security-auditor` : aucun finding bloquant. PR #4028 (conflit sur la liste des lots
+  d'`update-published-questions.ts` résolu en gardant tous les lots, simulation du lot verte) mergée par `pr:merger`.
+- La migration était déjà appliquée en prod (`db:migrate` d'une autre session) ; vérifié : les 13 brouillons sous
+  leur nœud avec leur point (6-121 ×5, 6-122 ×2, 6-123 ×4, 6-124 ×2).
+- Simulation `publier-lot.ts` : 13 brouillons passent le contrôle. Autre brouillon de 6e en prod, hors chantier :
+  « Trouver la largeur d'un rectangle. ».
