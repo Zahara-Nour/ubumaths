@@ -1,19 +1,17 @@
 ---
 title: Lot d'outils completer-serie (n° 123)
 date: 2026-12-13
-status: outil 123 codé, PR ouverte
+status: clos le 2026-12-13 (#4003), journal archivé
 ---
 
 # Lot `completer-serie` — outil n° 123
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant la PR de l'outil 123._
+_Mis à jour le 2026-12-13, après #4003._
 
-- **État** : outil 123 codé (`completionSerie` + script), essayé en base locale (simulation, complément, refus,
-  série verrouillée), PR ouverte · **Prochaine action** : merge, puis ligne 123 au § 4 « Livré »
-  d'`outils-manquants.md`, lot clos · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-outil-completer-serie`, `feat/outil-completer-serie`.
+- **État** : lot clos, outil 123 livré (#4003), journal archivé · **Prochaine action** : aucune ; la session
+  « Préparations de Terminale » prévue par les journaux d'année peut s'en servir · **En attente de David** : rien.
 
 ---
 
