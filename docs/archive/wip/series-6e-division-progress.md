@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, après #4034 — chantier clos._
 
-- **État** : relecture validée par David ; fichier `scripts/series/chapitres/6-division.json` (13 séries, 70 q.)
-  généré, simulé (seuls refus : les 13 neufs encore brouillons), essayé en local · **Prochaine action** : après les
-  deux écritures de David, vérifier en prod, PR du fichier, finir · **En attente de David** : `publier-lot.ts
---publier` puis `creer-series-chapitre.ts --publier` (chemins absolus du worktree) · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-division-fichier`,
-  `feat/series-6e-division-fichier`.
+- **État** : clos. 13 modèles neufs publiés, erreurs prévues de 8 publiés, 13 séries écrites en prod et rattachées
+  au modèle de chapitre ; journal d'année coché · **Prochaine action** : aucune (chapitre suivant :
+  `/series-chapitre 6`) · **En attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : retirés.
 
 ---
 
@@ -228,3 +226,7 @@ une seule moitié, zéro oublié, quotient tronqué, reste après la virgule ; m
   (`…00d1`), Préparation du modèle insérée après le lien, celle par défaut ôtée ; 13 brouillons locaux publiés
   (SQL) ; 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation en
   tête, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+- Écrit en prod par David : 13 modèles publiés (`publier-lot`), puis 13 séries enregistrées et rattachées
+  (0 chapitre lié, 0 publication) ; vérifié en prod : ordre, types, formes, parties, groupes, notions, section
+  Préparation. #4034 mergée. Journal d'année coché (ch. 4 ✅ 13, ligne « Préparations à revoir ») ; aucune ligne
+  « À revoir quand… » des niveaux suivants (3e, 2de) n'attendait ce chapitre ; deux pièges ajoutés au skill.
