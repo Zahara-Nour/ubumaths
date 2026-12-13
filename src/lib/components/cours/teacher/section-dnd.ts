@@ -145,6 +145,8 @@ export type EmpreinteSource = {
 		/** Typée ou non : elle change de zone (« Je vérifie que j'ai compris »). */
 		seriesType?: string | null;
 	}>[];
+	/** Exercices Blocs (mon-travail PR 5) : archivé, il ne se publie plus. */
+	blockly?: Visible<{ id: string; title: string | null; archived: boolean }>[];
 };
 
 /**
@@ -178,7 +180,8 @@ export function empreinteAffichage(source: EmpreinteSource): string {
 		source.distributedWorksheetIds.join(','),
 		(source.series ?? [])
 			.map((x) => `${x.id}~${vue(x)}~${x.form}~${x.title}~${x.seriesType ?? null}`)
-			.join(',')
+			.join(','),
+		(source.blockly ?? []).map((x) => `${x.id}~${vue(x)}~${x.title}~${x.archived}`).join(',')
 	].join('|');
 }
 

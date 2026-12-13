@@ -276,7 +276,9 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
   attendu / obtenu pour un cas visible raté, rien d'un cas caché sauf son verdict et son message ;
   bloc fautif surligné. Programme gardé par exercice (`chiphre:blocs:exercice:<id>:<updated_at>` : un exercice modifié par le prof repart du nouveau départ) ;
   « Recommencer » remet le départ. L'auteur reçoit la même page (configuration publique, rien de
-  la solution dans le navigateur), avec « Modifier ».
+  la solution dans le navigateur), avec « Modifier ». Ouverte depuis l'aperçu d'un modèle de
+  chapitre (`?depuis=apercu-modele&modele=<uuid>`), son bouton retour y ramène
+  (`templatePreviewReturn`).
 - **Blocs figés** : le prof fige par clic droit (« Figer ce bloc » / « Libérer ce bloc ») ou
   « Tout figer » ; ce qu'il voit est ce que l'élève reçoit (drapeaux sérialisés). Les valeurs
   posées dans les entrées d'un bloc figé (ombres) restent modifiables : ce qui est dans ses

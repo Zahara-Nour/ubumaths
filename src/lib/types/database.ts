@@ -1000,6 +1000,95 @@ export type Database = {
 					}
 				];
 			};
+			chapter_blockly_exercises: {
+				Row: {
+					blockly_exercise_id: string;
+					chapter_id: string | null;
+					created_at: string;
+					display_order: number;
+					hidden: boolean;
+					id: string;
+					published_at: string | null;
+					retired_at: string | null;
+					section_id: string | null;
+					section_order: number;
+					source_id: string | null;
+					template_id: string | null;
+				};
+				ComputedFields: never;
+				Insert: {
+					blockly_exercise_id: string;
+					chapter_id?: string | null;
+					created_at?: string;
+					display_order?: number;
+					hidden?: boolean;
+					id?: string;
+					published_at?: string | null;
+					retired_at?: string | null;
+					section_id?: string | null;
+					section_order?: number;
+					source_id?: string | null;
+					template_id?: string | null;
+				};
+				Update: {
+					blockly_exercise_id?: string;
+					chapter_id?: string | null;
+					created_at?: string;
+					display_order?: number;
+					hidden?: boolean;
+					id?: string;
+					published_at?: string | null;
+					retired_at?: string | null;
+					section_id?: string | null;
+					section_order?: number;
+					source_id?: string | null;
+					template_id?: string | null;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'chapter_blockly_exercises_blockly_exercise_id_fkey';
+						columns: ['blockly_exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'blockly_exercises';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'chapter_blockly_exercises_chapter_id_fkey';
+						columns: ['chapter_id'];
+						isOneToOne: false;
+						referencedRelation: 'class_chapters';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'chapter_blockly_exercises_section_fkey';
+						columns: ['section_id', 'chapter_id'];
+						isOneToOne: false;
+						referencedRelation: 'chapter_sections';
+						referencedColumns: ['id', 'chapter_id'];
+					},
+					{
+						foreignKeyName: 'chapter_blockly_exercises_section_modele_fkey';
+						columns: ['section_id', 'template_id'];
+						isOneToOne: false;
+						referencedRelation: 'chapter_sections';
+						referencedColumns: ['id', 'template_id'];
+					},
+					{
+						foreignKeyName: 'chapter_blockly_exercises_source_id_fkey';
+						columns: ['source_id'];
+						isOneToOne: false;
+						referencedRelation: 'chapter_blockly_exercises';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'chapter_blockly_exercises_template_id_fkey';
+						columns: ['template_id'];
+						isOneToOne: false;
+						referencedRelation: 'chapter_templates';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			chapter_checklist_items: {
 				Row: {
 					chapter_id: string | null;

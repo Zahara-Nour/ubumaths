@@ -65,6 +65,7 @@ export const COPIE: readonly string[] = [
 	'chapter_worksheets',
 	'chapter_exercises',
 	'chapter_checklist_items',
+	'chapter_blockly_exercises',
 	'coursework_categories',
 	// Python, Blocs, géométrie, tableaux, devinettes
 	'python_exercises',

@@ -58,6 +58,7 @@ type PreviewContent = {
 	exercises: (Placed & Pick<TemplateContent['exercises'][number], 'id' | 'exerciseId'>)[];
 	worksheets: (Placed & Pick<TemplateContent['worksheets'][number], 'id' | 'worksheetId'>)[];
 	series: (Placed & Pick<TemplateContent['series'][number], 'id' | 'seriesId' | 'form'>)[];
+	blockly: (Placed & Pick<TemplateContent['blockly'][number], 'id' | 'blocklyExerciseId'>)[];
 };
 
 export interface PreviewSeriesSource {
@@ -77,6 +78,8 @@ export interface TemplatePreviewInput {
 	worksheets: Map<string, { title: string | null; status: string | null }> | null;
 	/** Titre des exercices, par `exercise_id` ; `null` = lecture en échec. */
 	exercises: Map<string, { title: string | null }> | null;
+	/** Titre et archivage des exercices Blocs, par id ; `null` = lecture en échec. */
+	blockly: Map<string, { title: string; archived: boolean }> | null;
 	/** Séries relues, par `series_id` ; `null` = lecture en échec. */
 	series: Map<string, PreviewSeriesSource> | null;
 	notions: ReadonlyMap<string, NotionRead>;
@@ -97,6 +100,7 @@ export type PreviewItem =
 	| { kind: 'document'; document: PreviewDocument }
 	| { kind: 'exercise'; title: string; href: string }
 	| { kind: 'worksheet'; title: string; href: string }
+	| { kind: 'blockly'; title: string; href: string }
 	| { kind: 'checklist'; items: { id: string; content: string; description: string | null }[] }
 	| { kind: 'series'; series: CheckSeries };
 
@@ -108,7 +112,7 @@ export interface PreviewSection {
 }
 
 /** Les parties du chapitre qu'on n'a pas pu lire (nommées dans le message). */
-export type UnavailablePart = 'fiches' | 'exercices' | 'séries';
+export type UnavailablePart = 'fiches' | 'exercices' | 'séries' | 'exercices Blocs';
 
 export interface TemplatePreview {
 	plan: PreviewSection[];
@@ -123,6 +127,7 @@ const UNASSIGNED_SECTION_ID = 'non-classe';
 const TEACHER_EXERCISE = '/dashboard/teacher/contenu/exercices';
 const TEACHER_WORKSHEET = '/dashboard/teacher/contenu/worksheets';
 const TEACHER_SERIES = '/dashboard/teacher/series';
+const BLOCKLY_EXERCISE = '/blocs/exercices';
 
 // Functions
 
@@ -182,10 +187,11 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 	if (input.worksheets === null) unavailable.push('fiches');
 	if (input.exercises === null) unavailable.push('exercices');
 	if (input.series === null) unavailable.push('séries');
+	if (input.blockly === null) unavailable.push('exercices Blocs');
 
 	// ⚠️ L'ordre d'insertion décide à `section_order` égal (tri stable) :
-	// documents, séries, exercices, fiches, puis objectifs — celui de
-	// `buildChapterPlan`.
+	// documents, séries, exercices Blocs, exercices, fiches, puis objectifs —
+	// celui de `buildChapterPlan`.
 	const places: Place[] = content.documents.map((d) => ({
 		sectionId: d.sectionId,
 		order: d.sectionOrder,
@@ -199,6 +205,25 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 				sectionId: s.sectionId,
 				order: s.sectionOrder,
 				item: { kind: 'series', series: toPreviewSeries(s, seriesMap.get(s.seriesId), input) }
+			});
+		}
+	}
+
+	if (input.blockly) {
+		const blocs = input.blockly;
+		for (const b of content.blockly) {
+			const exercice = blocs.get(b.blocklyExerciseId);
+			// Archivé : il ne se publie plus, l'élève ne le verrait pas (point 5).
+			// Illisible (supprimé) : la ligne n'a plus rien à ouvrir.
+			if (!exercice || exercice.archived) continue;
+			places.push({
+				sectionId: b.sectionId,
+				order: b.sectionOrder,
+				item: {
+					kind: 'blockly',
+					title: exercice.title,
+					href: fromTemplatePreview(`${BLOCKLY_EXERCISE}/${b.blocklyExerciseId}`, templateId)
+				}
 			});
 		}
 	}
@@ -313,8 +338,9 @@ export async function loadTemplatePreview(
 	const exerciseIds = [...new Set(content.exercises.map((e) => e.exerciseId))];
 	const worksheetIds = [...new Set(content.worksheets.map((w) => w.worksheetId))];
 	const seriesIds = [...new Set(content.series.map((s) => s.seriesId))];
+	const blocklyIds = [...new Set(content.blockly.map((b) => b.blocklyExerciseId))];
 
-	const [exercices, fiches, series] = await Promise.all([
+	const [exercices, fiches, series, blocs] = await Promise.all([
 		exerciseIds.length > 0
 			? supabase.from('exercises').select('id, title').in('id', exerciseIds)
 			: Promise.resolve({ data: [], error: null }),
@@ -326,6 +352,9 @@ export async function loadTemplatePreview(
 					.from('series')
 					.select('id, title, items, series_type, notion_node_id, group_name, part_name')
 					.in('id', seriesIds)
+			: Promise.resolve({ data: [], error: null }),
+		blocklyIds.length > 0
+			? supabase.from('blockly_exercises').select('id, title, archived_at').in('id', blocklyIds)
 			: Promise.resolve({ data: [], error: null })
 	]);
 
@@ -333,6 +362,7 @@ export async function loadTemplatePreview(
 		logger.error('[loadTemplatePreview] Exercices illisibles :', exercices.error);
 	if (fiches.error) logger.error('[loadTemplatePreview] Fiches illisibles :', fiches.error);
 	if (series.error) logger.error('[loadTemplatePreview] Séries illisibles :', series.error);
+	if (blocs.error) logger.error('[loadTemplatePreview] Exercices Blocs illisibles :', blocs.error);
 
 	const seriesRows = series.error ? [] : (series.data ?? []);
 	const compositions = readStoredSeriesMany(seriesRows);
@@ -347,6 +377,14 @@ export async function loadTemplatePreview(
 		exercises: exercices.error
 			? null
 			: new Map((exercices.data ?? []).map((e) => [e.id, { title: e.title }])),
+		blockly: blocs.error
+			? null
+			: new Map(
+					(blocs.data ?? []).map((b) => [
+						b.id,
+						{ title: b.title, archived: b.archived_at !== null }
+					])
+				),
 		worksheets: fiches.error
 			? null
 			: new Map((fiches.data ?? []).map((w) => [w.id, { title: w.title, status: w.status }])),

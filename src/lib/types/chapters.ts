@@ -239,7 +239,8 @@ export interface ChapterDocument {
  * dans une table fermée, pour qu'un formulaire ne puisse jamais désigner la
  * table à écrire.
  */
-export type ChapterContentType = 'document' | 'exercise' | 'checklist' | 'worksheet' | 'series';
+export type ChapterContentType =
+	'document' | 'exercise' | 'checklist' | 'worksheet' | 'series' | 'blockly';
 
 /**
  * Chapter checklist item - an item students can check off

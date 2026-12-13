@@ -12,7 +12,8 @@
 
 // Types
 /** La pastille d'une ligne de ressource (`ResourceRow`). */
-export type ResourceKind = 'pdf' | 'image' | 'video' | 'file' | 'drive' | 'worksheet' | 'exercise';
+export type ResourceKind =
+	'pdf' | 'image' | 'video' | 'file' | 'drive' | 'worksheet' | 'exercise' | 'blocks';
 
 export type PlanGroup<T> = { kind: 'rows'; items: T[] } | { kind: 'block'; item: T };
 

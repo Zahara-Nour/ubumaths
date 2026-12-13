@@ -46,6 +46,7 @@
 		Dumbbell,
 		FileStack,
 		Layers,
+		Puzzle,
 		Copy
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
@@ -687,6 +688,16 @@
 										: ''}</span
 								>
 							</div>
+							{#if selectedTemplate.blocklyCount > 0}
+								<div class="flex items-center gap-2">
+									<Puzzle class="h-4 w-4 text-muted-foreground" />
+									<span
+										>{selectedTemplate.blocklyCount} exercice{selectedTemplate.blocklyCount > 1
+											? 's'
+											: ''} Blocs</span
+									>
+								</div>
+							{/if}
 						</div>
 
 						{#if selectedTemplate.grades.length > 0}

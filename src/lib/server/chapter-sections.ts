@@ -27,10 +27,11 @@ const logger = createServerLogger('server/chapter-sections');
 type ChapterSection = Database['public']['Tables']['chapter_sections']['Row'];
 
 /**
- * Les cinq tables qu'une section peut ranger.
+ * Les six tables qu'une section peut ranger.
  *
  * ⚠️ Miroir du tableau de la migration `20260915260000` (plus `chapter_series`,
- * créée avec ces colonnes en `20261002100000`) : ajouter un type de
+ * créée avec ces colonnes en `20261002100000`, et `chapter_blockly_exercises` en
+ * `20261213135909`) : ajouter un type de
  * contenu demande de toucher les deux, sinon le nouveau type ne sera jamais
  * rangeable et rien ne le signalera.
  */
@@ -41,7 +42,9 @@ const CONTENT_TABLES: Record<SectionContentKind, string> = {
 	worksheet: 'chapter_worksheets',
 	// Séries de chapitre (migration `20261002100000`) : mêmes colonnes et même
 	// clé composite que les quatre autres.
-	series: 'chapter_series'
+	series: 'chapter_series',
+	// Exercices Blocs (migration `20261213135909`, mon-travail PR 5).
+	blockly: 'chapter_blockly_exercises'
 };
 
 /**

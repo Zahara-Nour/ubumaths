@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3959._
+_Mis à jour le 2026-12-13, corrections de la revue de la PR 5 commitées, pas encore poussée._
 
-- **État** : PR 4 (Blocs) mergée (#3959) ; migration `20261213084723_resources_blocs` appliquée en prod (`db push --include-all`, essai à blanc d'abord : migration plus récente déjà en prod). Code en prod au prochain `deploy:prod` (David). Rouge de CI corrigé avant merge : fixtures de `HomeworkItemCard` sans `homeworkAutomatic`, + 2 tests client de la carte Blocs.
-- **Prochaine action** : PR 5 (Blocs dans un chapitre, § « PR 5 », validée) : tests d'abord, dans `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`. Point 4 du découpage recompté : fait.
+- **État** : PR 5 (Blocs dans un chapitre) codée ; corrections R1–R7, N1 et 3 tests de l'audit commitées (`4bde5f76cf`), § « PR 5 — corrections ». Tests unitaires ciblés verts, `check:incremental` 0, `types:cliquet` tenu. Migration `20261213135909` en base de dev seulement. Pas de PR ouverte.
+- **Prochaine action** : `pnpm test:integration` complet (pile de test occupée par une autre session à 15 h 22 : exit 2, attendre) ; doc système (aperçu et compteurs des modèles, `cours-et-chapitres.md`) ; voir à l'écran l'aperçu d'un modèle avec un exercice Blocs ; `merge origin/main`, push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (Q27 validée, audit sans bloquant).
 - **En attente de David** : rien.
-- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors chantier ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
+- **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`.
 
 ## 1. Origine
 
@@ -274,3 +274,49 @@ Reprend `blockly-suites` (c) (`docs/wip/blockly-suites-progress.md` § 2), relu 
 **Questions** : Q24 dépublier ferme-t-il l'exercice ; Q25 un exercice Blocs entre-t-il dans un modèle de chapitre ; Q26 apparaît-il dans le lien de consultation du cours ; Q27 question d'accès (celle de `blockly-suites` (c), relue).
 
 **Validé par David (2026-12-13)** : comportements 1–6 ; Q24 → dépublier ne ferme pas l'exercice (affectation et essais gardés, « Retirer » pour fermer) ; Q25 → A, un exercice Blocs entre dans un modèle de chapitre comme une fiche ; Q26 → absent du lien de consultation du cours pour commencer ; Q27 → question d'accès validée (élèves actifs de la classe : titre, consigne, programme de départ des exercices Blocs publiés d'un chapitre visible ; jamais solution ni cas cachés ; personne d'autre).
+
+### PR 5 — plan technique (2026-12-13, choix de Claude dans le cadre validé)
+
+- **Table** `chapter_blockly_exercises` (migration `20261213135909`), calquée sur `chapter_series` : chapitre OU modèle, section, ordre, `published_at`, masque, `source_id` / `retired_at`, mêmes triggers des modèles ; `section_masquee_propage` et `link_chapter_to_template` reprennent la table. RLS : prof sur ses chapitres, WITH CHECK = SES exercices (chapitre comme modèle) ; élève actif, chapitre visible, ligne publiée ; anon rien.
+- **Module** `chapter-blockly.ts` : ranger, retirer, `openChapterBlocklyRow` (appelé par `setContentPublication` avant `published_at`, réutilise `openBlocklyToClass`), lectures prof et élève (« Réussi », exercice illisible = carte absente).
+- **Écrans** : « Ajouter » → « Exercice Blocs » (chapitre et modèle) ; plan : « Publier et ouvrir », badge « Archivé » sans bouton de publication ; élève : ligne « BLOCS » avec « Réussi ». « Faire un modèle » copie les lignes Blocs. Lien du cours : rien (Q26).
+
+### PR 5 — fait (2026-12-13)
+
+- Tests : intégration `chapitre-exercices-blocs` (24, dont « Faire un modèle »), unitaires `chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`. Rouge sans la migration par construction (table absente).
+- Vu à l'écran (`pnpm voir`, décor fictif posé en base de dev sur le chapitre « Géométrie repérée (essai) » de 1SPE 1 : `b10a` publié, « Double de n » préparé, `b10c` archivé) : plan prof correct, élève ne voit que le publié, avec « Réussi » ; 0 erreur de console. Non vu : le clic « Publier et ouvrir » (couvert par l'intégration).
+
+### PR 5 — audit de sécurité (2026-12-13)
+
+**Aucun finding bloquant** : la migration donne exactement l'accès de Q27 ; plus stricte que `chapter_series` (contrôle d'auteur aussi sur les lignes de modèle). Prod lue en lecture seule : `section_masquee_propage` et `link_chapter_to_template` y sont identiques à 103600 / 103800, rien d'écrasé.
+
+- **Corrigé** : le rollback renvoyait à `20261016103300` pour `link_chapter_to_template` (corps périmé, colonnes de version supprimées) → renvoi à `20261016103800` § 2.
+- **À faire** : 3 tests d'intégration de plus sur la table : élève à l'adhésion non active ne lit rien ; ligne programmée (`published_at` futur) invisible ; `delete` par l'élève = 0 ligne.
+- **N1, à traiter** : publier une ligne masquée crée l'affectation puis échoue sur la contrainte `masque_non_publie` (exercice ouvert sans être publié). Refuser tôt si `hidden` dans `openChapterBlocklyRow` (même ordre pour la fiche, hors périmètre).
+- Notes sans action : N2 (changer l'exercice d'une ligne de modèle ne l'ouvre pas, aucun chemin de code ne le fait) ; N3 (actions sans contrôle chapitre ∈ classe, comme les cinq autres types, mono-prof) ; N4 (privilèges TRIGGER/REFERENCES par défaut, comme `chapter_series`).
+
+### PR 5 — revue de code (2026-12-13, `code-reviewer` opus)
+
+Verdict : à corriger. `check:incremental` 0 erreur.
+
+- **R1 (important)** : un exercice archivé DÉJÀ ouvert à la classe se republie (`openBlocklyToClass` rend `ok` dès qu'une affectation existe, avant de regarder `archived_at`) ; seul l'écran l'empêche. → `openChapterBlocklyRow` lit `archived_at` et `hidden` (N1 de l'audit) et refuse avant d'ouvrir ; test : publier, retirer, archiver, republier → `published_at` reste vide.
+- **R2 (important)** : l'aperçu « Voir comme un élève » du modèle (`templates/[templateId]/apercu`, `listTemplateContent`, `template-preview.ts`) n'affiche pas les exercices Blocs.
+- **R3** : `countTemplateContent` / `TemplateContentCounts` ignorent les Blocs (modèle tout-Blocs affiché à 0).
+- **R4** : `listAvailableBlocklyExercises` rend `[]` sur panne → « Aucun exercice à ajouter » ; rendre une erreur (500), comme `enrichTemplateContent`.
+- **R5** : = N1 ; et `setPublication` passe le message Postgres brut pour `blockly` → message dédié.
+- **R6** : « Faire un modèle » copie aussi un exercice archivé (`chapter-template-copy.ts`) ; badge « Archivé » absent dans l'éditeur du modèle (`!isTemplate`).
+- **R7 (question pour David)** : archivé mais encore publié, la ligne montre « Retirer » sans « Archivé » (test `ChapterSectionsEditor-blocs` l'asserte). Le point 5 dit « la ligne reste, marquée Archivé » : badge aussi quand publiée ?
+- Hors périmètre : les suggestions du cahier (`journal-resource-suggestions.ts`) ne proposent pas les Blocs d'un chapitre.
+
+**R7 tranché par David (2026-12-13, « je te suis »)** : une ligne d'exercice archivé ENCORE publiée porte aussi le badge « Archivé », à côté de « Visible par les élèves » et « Retirer ».
+
+### PR 5 — corrections (2026-12-13)
+
+- **R1 + N1** : `openChapterBlocklyRow` lit `archived_at` et `hidden` et refuse AVANT d'ouvrir (erreur typée `ChapterBlocklyError`) ; tests : publier, dépublier, archiver, republier → rien ; ligne masquée → aucune affectation.
+- **R2** : `TemplateContent.blockly` (`listTemplateContent`) ; l'aperçu « Voir comme un élève » montre les exercices Blocs non archivés (ligne « BLOCS »), lien vers `/blocs/exercices/<id>` avec retour à l'aperçu (`templatePreviewReturn` sur cette page) ; panne → « exercices Blocs » signalés.
+- **R3** : `blocklyCount` dans `TemplateContentCounts` / `TemplateSummary` ; affiché sur la page du modèle, la liste des modèles et « Créer depuis un modèle » ; `chapterHasTemplateContent` compte les Blocs.
+- **R4** : `listAvailableBlocklyExercises` rend `{ data, error }` ; panne → 500 (chapitre et modèle).
+- **R5** : l'action `setPublication` ne montre plus que les messages de `ChapterBlocklyError`, jamais le message brut de Postgres.
+- **R6** : « Faire un modèle » n'emporte pas un exercice archivé ; badge « Archivé » aussi dans l'éditeur du modèle.
+- **R7** : badge « Archivé » aussi sur une ligne publiée (test adapté).
+- **Audit** : 3 tests (adhésion archivée, ligne programmée, `delete` élève) ; `published-at-horloge-base` couvre `blockly`.

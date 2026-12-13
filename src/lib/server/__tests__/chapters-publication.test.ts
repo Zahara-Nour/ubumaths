@@ -16,6 +16,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createMockSupabase, mockSuccess, mockError } from '#tests/helpers/index.ts';
 
+// Publier un exercice Blocs l'ouvre à la classe : l'ouverture est testée en intégration
+// (tests/integration/chapitre-exercices-blocs.test.ts) ; ici, seulement l'ordre des gestes.
+const openChapterBlocklyRow = vi.fn();
+vi.mock('../chapter-blockly.ts', () => ({ openChapterBlocklyRow }));
+
 const CHAPITRE = '99999999-9999-4999-8999-999999999999';
 const ELEMENT = '11111111-1111-4111-8111-111111111111';
 const PROF = '22222222-2222-4222-8222-222222222222';
@@ -279,5 +284,58 @@ describe('la définition de « distribuée » — une seule, partagée', () => {
 
 		expect(data?.size).toBe(0);
 		expect(supabase.from).not.toHaveBeenCalled();
+	});
+});
+
+describe('publier un exercice Blocs l’ouvre à la classe (mon-travail PR 5)', () => {
+	beforeEach(() => {
+		openChapterBlocklyRow.mockReset();
+	});
+
+	it('ouvre d’abord, puis publie', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		const supabase = createMockSupabase();
+		openChapterBlocklyRow.mockResolvedValue({ error: null });
+		mockSuccess(supabase, { id: ELEMENT, chapter_id: CHAPITRE, published_at: 'x' }, 'single');
+
+		const { error } = await setContentPublication(
+			{ contentType: 'blockly', itemId: ELEMENT, published: true, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(error).toBeNull();
+		expect(openChapterBlocklyRow).toHaveBeenCalledWith(supabase, PROF, ELEMENT);
+		expect(supabase.from).toHaveBeenCalledWith('chapter_blockly_exercises');
+	});
+
+	it('ne publie PAS si l’ouverture échoue, et dit pourquoi', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		const supabase = createMockSupabase();
+		openChapterBlocklyRow.mockResolvedValue({
+			error: new Error('Cet exercice est archivé : il ne s’ouvre plus à une classe.')
+		});
+
+		const { data, error } = await setContentPublication(
+			{ contentType: 'blockly', itemId: ELEMENT, published: true, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(data).toBeNull();
+		expect(error?.message).toMatch(/archivé/);
+		expect(supabase.from).not.toHaveBeenCalled();
+	});
+
+	it('dépublier ne touche pas à l’affectation (Q24)', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		const supabase = createMockSupabase();
+		mockSuccess(supabase, { id: ELEMENT, chapter_id: CHAPITRE, published_at: null }, 'single');
+
+		const { error } = await setContentPublication(
+			{ contentType: 'blockly', itemId: ELEMENT, published: false, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(error).toBeNull();
+		expect(openChapterBlocklyRow).not.toHaveBeenCalled();
 	});
 });
