@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la relecture._
+_Mis à jour le 2026-12-13, après la publication des 11 modèles._
 
-- **État** : relecture validée, `publier-lot` simulé (11/11) · **Prochaine action** : fichier des séries
-  (`docs/wip/questions/series-3e-fonctions-fichier.py`), une fois les 11 publiés · **En attente de David** :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/3-series-fonctions --publier` · **Pièges en
-  cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 11 modèles publiés ; fichier des séries `scripts/series/chapitres/3-fonctions.json` généré, simulé
+  (13 prêtes), essayé en local, commité sur la branche (non poussée) · **Prochaine action** : après l'écriture,
+  vérifier en prod, commiter les ids, PR, merge, puis finir (§ 6) · **En attente de David** :
+  `creer-series-chapitre --publier` sur le fichier du worktree (chemins absolus) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-fichier`, `feat/series-3e-fonctions-fichier`.
 
 ---
 
@@ -191,3 +192,9 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
   fonctions » 3-039, 3 « images et antécédents » 3-040, 1 « blocs personnalisés » 3-050). Relecture demandée.
 - 2026-12-13 : relecture validée par David (« je valide »). `publier-lot` en simulation : 11 brouillons passent le
   contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
+- 2026-12-13 : 11 modèles publiés par David (`publier-lot --publier`, 11/11 relus). Fichier des séries généré
+  (`questions/series-3e-fonctions-fichier.py`) : 11 séries du bloc + 2 de Préparation, 72 questions. Simulation en
+  prod : 13 prêtes, 0 chapitre lié. Essai local (copie, modèle « Notion de fonction 3e (essai) » lié à un chapitre de
+  « 3e (essai) », 13 brouillons locaux publiés) : 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
+  côté prof : Préparation en tête, 2 parties, groupes, bilan en fin de partie 1, 0 erreur de console. Groupe de la
+  série Algorithmes nommé « Blocs personnalisés » (sinon le nœud s'affiche en minuscule) ; titre inchangé.
