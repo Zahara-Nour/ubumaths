@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 4 (Blocs) prête, ouverte et en CI._
+_Mis à jour le 2026-12-13, après #3959._
 
-- **État** : PR 4 codée et commitée sur `feat/mon-travail-blocs` (citation `[[blocs:`, « fait » au premier essai réussi, « L'ouvrir à la classe », raccourci, modes de « Donner », migration additive `20261213084723_resources_blocs`). Docs système à jour. Relecture (code-reviewer) et audit (security-auditor, aucun bloquant) faits, constats corrigés. Vu à l'écran (port 5177) : carte élève (« Pas encore ouvert », « Réussi »), cahier du prof (« 1 / 6 », bouton « L'ouvrir à la classe » qui marche), page « Donner » (deux modes, « Déjà donné à »), dialogue « Ajouter au cahier de texte » (classe, séance, échéance, « déjà au cahier pour le… »), 0 erreur de console. Tests d'intégration `resources-blocs` + `mon-travail-blocs` : 21/21 verts.
-- **Prochaine action** : `check:migrations --pr`, `pr:merger` (CI verte), puis `db:migrate` depuis `main` après le merge (4 conditions réunies ; `migration list --linked` avant).
+- **État** : PR 4 (Blocs) mergée (#3959) ; migration `20261213084723_resources_blocs` appliquée en prod (`db push --include-all`, essai à blanc d'abord : migration plus récente déjà en prod). Code en prod au prochain `deploy:prod` (David). Rouge de CI corrigé avant merge : fixtures de `HomeworkItemCard` sans `homeworkAutomatic`, + 2 tests client de la carte Blocs.
+- **Prochaine action** : phase 0 de la PR « publier dans un chapitre = ouvrir » (Q22, reprend (c) de `blockly-suites`), dans un nouveau worktree. Point 4 du découpage (« Publier ne donne plus ») à recompter contre le code avant.
 - **En attente de David** : rien.
-- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors PR ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
-- **Worktree / branche** : `ubumaths-wt-mon-travail-blocs` · `feat/mon-travail-blocs`.
-- **Débloque** : `blockly-suites` (c), PR « publier dans un chapitre = ouvrir » (Q22).
+- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors chantier ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## 1. Origine
 
