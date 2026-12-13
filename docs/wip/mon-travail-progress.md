@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 7 (suite des contrôles) en cours._
+_Mis à jour le 2026-12-13, PR 7 (suite des contrôles) revue, à ouvrir._
 
 - **État** : PR 1 à 6 mergées (#4024 : contrôles cités, sans migration). Code en prod au prochain `deploy:prod` (David). Restent les types de contenu revus un par un (ADR 0053) : exercices, Python, séries, carnets, constructions, documents.
 - **Prochaine action** : réponses de David aux trois points posés après #4024 (§ « PR 6 — revues »), puis phase 0 du type suivant.
@@ -382,3 +382,4 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - `readStudentHomeworkAssessments` lit `deadline` ; `cardsShown` exige publié ET daté.
 - Tests : 3 unitaires et 4 d'intégration, rouges avant (les 3 d'unicité rouges sans la migration), verts après ; intégration `mon-travail-controles` 23/23.
 - Docs : `evaluations.md`, `messagerie-et-moderation.md`, `cours-et-chapitres.md`, `base-de-donnees.md`.
+- Revues (`code-reviewer` sonnet, `security-auditor`) : aucun bloquant ; migration sans risque en prod (0 ligne), 409 sans oracle (propriétaire et admin seuls), `deadline` déjà lisible par l'élève. Mineurs faits : message du 409 « rien n'a été enregistré, recharge la page » (un seul INSERT : une cible en double refuse tout) ; trace `warn` du doublon ; la page d'assignation recharge ses données après un échec.

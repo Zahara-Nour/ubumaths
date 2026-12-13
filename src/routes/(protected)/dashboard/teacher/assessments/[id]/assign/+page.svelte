@@ -51,6 +51,8 @@
 
 			if (!outcome.ok) {
 				toaster.error(outcome.message);
+				// Déjà donné depuis un autre onglet : la liste affichée est périmée
+				await refreshPageData();
 				return;
 			}
 

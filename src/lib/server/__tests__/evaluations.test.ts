@@ -520,7 +520,8 @@ describe('assignEvaluation — propriétaire ou admin (comme la RLS)', () => {
 			)
 		).rejects.toMatchObject({
 			status: 409,
-			message: 'Ce contrôle est déjà donné à cette classe ou à cet élève'
+			message:
+				'Ce contrôle est déjà donné à une de ces classes ou à un de ces élèves : rien n’a été enregistré. Recharge la page.'
 		});
 	});
 

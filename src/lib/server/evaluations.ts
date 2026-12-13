@@ -353,8 +353,13 @@ export async function assignEvaluation(
 	const { data, error } = await supabase.from('evaluation_assignments').insert(rows).select();
 
 	// Index uniques (`20261213203607`) : déjà donné à cette classe ou à cet élève
+	// Un seul INSERT : rien n'est écrit, même pour les autres cibles (le message le dit)
 	if (error?.code === '23505') {
-		throw new EvaluationError(409, 'Ce contrôle est déjà donné à cette classe ou à cet élève');
+		logger.warn('[assignEvaluation] Doublon refusé par la base :', evaluation.id);
+		throw new EvaluationError(
+			409,
+			'Ce contrôle est déjà donné à une de ces classes ou à un de ces élèves : rien n’a été enregistré. Recharge la page.'
+		);
 	}
 	if (error) {
 		logger.error('[assignEvaluation] Insertion impossible :', error);
