@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4008 et la migration en prod._
+_Mis à jour le 2026-12-13, phase 0 des contrôles posée._
 
-- **État** : PR 5 (Blocs dans un chapitre) mergée (#4008). Migration `20261213135909_chapitre_exercices_blocs` **en prod** (`supabase db push --include-all` lancé par David le 2026-12-13, avec `20261213144842` de `series-seconde-calcul`) ; vérifié : plus rien en attente, table `chapter_blockly_exercises` présente, RLS active, 4 policies. Code en prod au prochain `deploy:prod` (David). Découpage recompté (§ 5) : points 1 à 4 faits ; fiches (PR 2-3) et Blocs (PR 4-5) faits ; `blockly-suites` (c) livré par #4008.
-- **Prochaine action** : proposer à David le type de contenu suivant, revu « un par un » en phase 0 (ADR 0053) : exercices, Python, contrôles, séries, carnets, constructions, documents. Restes signalés : libellé contenant `]` qui échappe au masque des sujets cachés (PR 1) ; lien élève `[[assessment:…]]` probablement cassé (PR 2).
-- **En attente de David** : rien.
+- **État** : PR 1 à 5 mergées, migration `20261213135909` en prod. Défauts signalés revus (§ « Défauts signalés ») : le libellé avec `]` n'est pas une fuite ; le lien élève d'un contrôle cité est cassé, mais il est repris par la phase 0 des contrôles (recos validées par David). Phase 0 des contrôles posée (§ « PR 6 (contrôles) — phase 0 »).
+- **Prochaine action** : attendre les réponses de David (Q28–Q33, comportements, question d'accès), puis plan technique et tests rouges.
+- **En attente de David** : la phase 0 des contrôles.
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **Worktree / branche** : `ubumaths-wt-mon-travail-controles` / `feat/mon-travail-controles`.
 
 ## 1. Origine
 
@@ -320,3 +320,19 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - **R6** : « Faire un modèle » n'emporte pas un exercice archivé ; badge « Archivé » aussi dans l'éditeur du modèle.
 - **R7** : badge « Archivé » aussi sur une ligne publiée (test adapté).
 - **Audit** : 3 tests (adhésion archivée, ligne programmée, `delete` élève) ; `published-at-horloge-base` couvre `blockly`.
+
+### Défauts signalés — revus le 2026-12-13
+
+- **Libellé contenant `]`** (audit PR 1) : pas une fuite. Le rendu (`markdown-parser.ts`), la détection des sujets (`citedWorksheetIds`) et le masque (`strip_worksheet_references`, `stripWorksheetReferences`) ont la même grammaire (`[^\]]+`) : `[[worksheet:<id>|A]B]]` n'est reconnu par aucun, donc ni lien ni sujet, juste le texte que le prof a tapé et voit tel quel. L'éditeur et les raccourcis retirent `[`, `]`, `|` des titres. Rien à corriger.
+- **Lien élève `[[assessment:…]]`** : confirmé cassé. `registry.ts` envoie l'id de l'évaluation vers `/dashboard/student/assessments/[id]/results`, qui attend l'id de l'ASSIGNATION → toujours « Contrôle introuvable ». Prod : 0 séance, 0 travail à faire qui cite un contrôle. **David (2026-12-13, « je suis tes recos »)** : réparé dans la PR des contrôles, pas à part.
+
+### PR 6 (contrôles) — phase 0 (posée le 2026-12-13)
+
+**Faits vérifiés** :
+
+- Un contrôle = une série donnée sous une forme (Contrôle blanc ou Course aux nombres), noté, tentatives enregistrées (`evaluations`, `evaluation_assignments`, `test_sessions.evaluation_id`). Il se donne à une classe ou à des élèves choisis (`assignEvaluation`), une fois publié. L'**échéance est celle du contrôle** (`evaluations.deadline`), la même pour tous ses destinataires.
+- Aujourd'hui, un contrôle donné, **à la classe comme à l'élève**, entre dans « Mon travail » (`fetchAssessmentItems`) : lien `/automaths/test?assignment=<assignation>`, ou résultats s'il est fini.
+- Il ne se publie pas dans un chapitre (`ChapterContentType` sans contrôle). Il se cite dans le cahier (`[[assessment:<id de l'évaluation>|…]]`, vue `resources` sur `evaluations` ; le commentaire « ancien assessment » de `registry.ts` est périmé).
+- Prod : **1 contrôle** publié, **jamais donné** ; aucune citation.
+
+**Questions** (message à David du 2026-12-13) : Q28 contrôle donné à la classe : reste dans « Mon travail » (reco : oui, exception aux fiches et Blocs) ; Q29 ligne qui cite un contrôle déjà donné : une seule carte (reco : oui, celle du contrôle, échéance du contrôle) ; Q30 « fait » (reco : au moins une tentative terminée ; ligne mixte = coche) ; Q31 contrôle cité non donné : « Le donner à la classe » dans l'éditeur, carte élève sans lien (reco : oui, comme les fiches) ; Q32 raccourci « Ajouter au cahier de texte » sur la page du contrôle (reco : oui) ; Q33 publication dans un chapitre (reco : non, pas dans cette PR).
