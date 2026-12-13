@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 3 (serveur) ouverte._
+_Mis à jour le 2026-12-13, après #4002._
 
-- **État** : PR 1 (#3982) et PR 2 (#3989) mergées, migration en prod. PR 3 (serveur) codée sur `feat/boss-serveur` : module `src/lib/server/czar/`, routes `src/routes/api/czar/**`, test `tests/integration/czar-parcours.test.ts` (16) ; 106 tests d'intégration czar + Grand Prix verts.
-- **Prochaine action** : CI de la PR 3 → merge (aucune migration). Puis PR 4 (écrans), phase 0 d'abord.
+- **État** : PR 1 (#3982), PR 2 (#3989, base, en prod) et PR 3 (#4002, serveur : `src/lib/server/czar/`, routes `/api/czar/**`, doc `docs/systeme/bataille-czar.md`) mergées. Rien en prod côté code tant que `deploy:prod` n'est pas demandé ; aucun écran encore.
+- **Prochaine action** : PR 4 (écrans : carte dans « Lancer », série et panier ; tableau projeté ; page `/czar` de l'élève). Worktree `../ubumaths-wt-boss-ecrans` (branche `feat/boss-ecrans`), puis phase 0 en français validée par David avant le code. Maquette : https://claude.ai/artifact/QGryksAira2eyRSpf5nABS.
 - **En attente de David** : rien.
-- **Pièges pour la PR 4** : le téléphone n'affiche aucune barre de vie (la réponse ne porte pas les PV) ; la fin au sablier vide est annoncée par la relecture (ou la réponse) qui la constate, mais seulement si quelqu'un relit : chaque écran compte jusqu'à `endsAt` + 2 s puis relit (`/api/czar/[id]` ou `/me`) ; refus 409 au lancement avec `openGame: { kind, id }` → lien vers l'autre partie ; le bilan de l'élève = coups + erreurs (pas de liste des questions manquées : la correction se voit pendant l'attente de 3 s, comme au Grand Prix). Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
-- **Worktree / branche** : `../ubumaths-wt-boss-serveur` · `feat/boss-serveur`.
+- **Pièges pour la PR 4** : le téléphone n'affiche aucune barre de vie (la réponse ne porte pas les PV) ; chaque écran compte jusqu'à `endsAt` + 2 s puis relit (`/api/czar/[id]` ou `/me`), l'annonce de fin n'arrive que si quelqu'un relit ; 409 au lancement avec `openGame: { kind, id }` → lien vers l'autre partie ; bilan de l'élève = coups + erreurs (pas de liste des questions manquées) ; classes proposées : `loadGrandPrixClasses` réutilisable. Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
+- **Worktree / branche** : aucun (celui de la PR 3 est retiré).
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
