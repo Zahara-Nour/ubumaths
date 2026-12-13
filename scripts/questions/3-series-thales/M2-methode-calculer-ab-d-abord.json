@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Méthode : la longueur AB n'est pas donnée, par quoi commencer",
+	"description": "AB non donnée : la calculer d'abord, AM + MB (emboîtés) ou BM − AM (papillon)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites $(MN)$ et $(BC)$ sont parallèles. On connaît $AM$, $MB$ et $BC$, et on cherche $MN$. Par quoi commencer ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- calculer $AB=AM+MB$\n- écrire $\\dfrac{AM}{MB}=\\dfrac{MN}{BC}$\n- calculer $AB=MB-AM$\n- rien : le théorème de Thalès ne s'applique pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est sur $[AB]$ : $AB=AM+MB$.",
+					"On calcule $\\textcolor{{{color:primary.0}}}{AB}$ avant d'écrire $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$."
+				]
+			},
+			"hint": "Les rapports de Thalès utilisent $AB$, un côté du grand triangle."
+		},
+		{
+			"statement": "Les points $M$, $A$, $B$ sont alignés dans cet ordre, ainsi que $N$, $A$, $C$, et les droites $(MN)$ et $(BC)$ sont parallèles. On connaît $AM$, $BM$ et $BC$, et on cherche $MN$. Par quoi commencer ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"haut\")\nB = point(9.2, 1.2, etiquette=\"bas\")\nC = point(8.4, 5.8, etiquette=\"haut\")\nM = point(2.48, 4.56, etiquette=\"haut\")\nN = point(2.96, 1.8, etiquette=\"bas\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- calculer $AB=BM-AM$\n- écrire $\\dfrac{AM}{BM}=\\dfrac{MN}{BC}$\n- calculer $AB=AM+BM$\n- rien : le théorème de Thalès ne s'applique pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ est entre $M$ et $B$ : $BM=AM+AB$, donc $AB=BM-AM$.",
+					"On calcule $\\textcolor{{{color:primary.0}}}{AB}$ avant d'écrire $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$."
+				]
+			},
+			"hint": "Les rapports de Thalès utilisent $AB$, un côté du grand triangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "AB = AM + MB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : MB au lieu de AB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ne s'applique pas",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AB = BM − AM",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : BM au lieu de AB",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ne s'applique pas",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

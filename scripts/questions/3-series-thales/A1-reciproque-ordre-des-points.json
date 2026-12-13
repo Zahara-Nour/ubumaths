@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Réciproque de Thalès : des rapports égaux, mais l'ordre des points",
+	"description": "Rapports égaux mais points dans un ordre différent : la réciproque ne s'applique pas (pièges : réciproque, contraposée, théorème)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$M$ est sur $[AB]$, et les points $N$, $A$, $C$ sont alignés dans cet ordre. On a $AM=3$ cm, $AB=6$ cm, $AN=2{,}5$ cm et $AC=5$ cm. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: M sur [AB] ; N, A, C alignés dans cet ordre ; segments [NC], [AB], [BC], [MN].\n---\nA = point(3, 3, etiquette=\"haut\")\nB = point(9, 1.5, etiquette=\"droite\")\nC = point(8, 5.8, etiquette=\"haut\")\nM = point(6, 2.25, etiquette=\"bas\")\nN = point(0.5, 1.6, etiquette=\"gauche\")\nsegment(A, B)\nsegment(N, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- Non : les points ne sont pas alignés dans le même ordre, la réciproque ne s'applique pas\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Oui, d'après le théorème de Thalès\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{AM}{AB}=\\dfrac{3}{6}=0{,}5$ et $\\dfrac{AN}{AC}=\\dfrac{2{,}5}{5}=0{,}5$ : les rapports sont égaux, la contraposée ne s'applique pas.",
+					"Mais $M$ est du côté de $B$ et $N$ de l'autre côté de $A$ : les points ne sont pas dans le même ordre. La réciproque **ne s'applique pas**, et la figure montre que $(MN)$ et $(BC)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Regarde où sont $M$ et $N$ par rapport au point $A$."
+		},
+		{
+			"statement": "Les points $M$, $A$, $B$ sont alignés dans cet ordre, et $N$ est sur $[AC]$. On a $AM=2{,}75$ cm, $AB=5{,}5$ cm, $AN=2{,}5$ cm et $AC=5$ cm. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: M, A, B alignés dans cet ordre ; N sur [AC] ; segments [MB], [AC], [BC], [MN].\n---\nA = point(3.5, 3, etiquette=\"bas\")\nB = point(9, 1.5, etiquette=\"droite\")\nC = point(8, 5.8, etiquette=\"haut\")\nM = point(0.75, 3.75, etiquette=\"gauche\")\nN = point(5.75, 4.4, etiquette=\"haut\")\nsegment(M, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- Non : les points ne sont pas alignés dans le même ordre, la réciproque ne s'applique pas\n- Oui, d'après la réciproque du théorème de Thalès\n- Non, d'après la contraposée du théorème de Thalès\n- Oui, d'après le théorème de Thalès\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{AM}{AB}=\\dfrac{2{,}75}{5{,}5}=0{,}5$ et $\\dfrac{AN}{AC}=\\dfrac{2{,}5}{5}=0{,}5$ : les rapports sont égaux, la contraposée ne s'applique pas.",
+					"Mais $M$ est de l'autre côté de $A$ et $N$ du côté de $C$ : les points ne sont pas dans le même ordre. La réciproque **ne s'applique pas**, et la figure montre que $(MN)$ et $(BC)$ ne sont pas parallèles."
+				]
+			},
+			"hint": "Regarde où sont $M$ et $N$ par rapport au point $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "non, ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui réciproque",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non contraposée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui théorème",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non, ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui réciproque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non contraposée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui théorème",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Problème : mesurer une hauteur grâce à son ombre",
+	"description": "Hauteur d'un arbre ou de la pyramide de Khéops par l'ombre d'un bâton (erreurs : rapport renversé, différence ajoutée, division oubliée)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour mesurer la hauteur d'un arbre, Lina plante un bâton vertical de ${{eval:hb/10;d}}$ m, de façon que le bout de son ombre soit au même endroit $A$ que le bout de l'ombre de l'arbre. L'ombre du bâton mesure $AB={{b}}$ m et celle de l'arbre $AD={{d}}$ m. Le bâton et l'arbre sont verticaux. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Sol (AD) ; bâton [BC] et arbre [DE] verticaux ; rayon de soleil (AE) passant par C.\n---\nA = point(0.6, 1, etiquette=\"bas\")\nB = point(3.4, 1, etiquette=\"bas\")\nD = point(9, 1, etiquette=\"bas\")\nC = point(3.4, 2.53, etiquette=\"haut-gauche\")\nE = point(9, 5.6, etiquette=\"haut\")\nsegment(A, D)\nsegment(A, E)\nsegment(B, C)\nsegment(D, E)\nangle(A, B, C, marque=\"carre\")\nangle(A, D, E, marque=\"carre\")\n```\n\nQuelle est la hauteur $DE$ de l'arbre ?\n\n$DE=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "hb",
+					"expression": "10..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "8..20"
+				}
+			],
+			"conditions": [
+				"b < d",
+				"round(100*(hb*d/(10*b))) == 100*(hb*d/(10*b))",
+				"round(100*(hb*d/(10*b))) != round(100*(hb*b/(10*d)))",
+				"round(100*(hb*d/(10*b))) != round(100*(hb/10+d-b))",
+				"round(100*(hb*d/(10*b))) != round(100*(hb*d/10))",
+				"round(100*(hb*b/(10*d))) != round(100*(hb/10+d-b))",
+				"round(100*(hb*b/(10*d))) != round(100*(hb*d/10))",
+				"round(100*(hb/10+d-b)) != round(100*(hb*d/10))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:hb*d/(10*b);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(hb*b/(10*d)))/100;d}}",
+							"message": "Tu as renversé le rapport : DE est la hauteur du grand objet, elle est plus grande que celle du bâton.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:round(100*(hb/10+d-b))/100;d}}",
+							"message": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence.",
+							"label": "Même différence ajoutée"
+						},
+						{
+							"answer": "{{eval:round(100*(hb*d/10))/100;d}}",
+							"message": "Tu as oublié de diviser par AB, l'ombre du bâton.",
+							"label": "Division oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le bâton et l'arbre sont verticaux, donc $(BC)$ et $(DE)$ sont parallèles ; les droites $(BD)$ et $(CE)$ sont sécantes en $A$. D'après le théorème de Thalès : $\\dfrac{AB}{AD}=\\dfrac{BC}{DE}$.",
+					"$\\dfrac{ {{b}} }{ {{d}} }=\\dfrac{ {{eval:hb/10;d}} }{DE}$, donc $DE=\\dfrac{ {{eval:hb/10;d}}\\times{{d}} }{ {{b}} }=\\textcolor{{{color:primary.0}}}{ {{eval:hb*d/(10*b);d}} }$ m."
+				]
+			},
+			"hint": "Le bâton et l'arbre sont-ils parallèles ? Cherche le petit et le grand triangle."
+		},
+		{
+			"statement": "Selon la légende, Thalès a mesuré la hauteur de la pyramide de Khéops avec un bâton vertical de ${{h}}$ m, planté de façon que le bout de son ombre soit au même endroit $A$ que le bout de l'ombre de la pyramide. L'ombre du bâton mesure $AB={{s}}$ m, et la distance du bout des ombres au centre $D$ de la base de la pyramide est $AD={{d}}$ m. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Sol (AD) ; bâton [BC] et arbre [DE] verticaux ; rayon de soleil (AE) passant par C.\n---\nA = point(0.6, 1, etiquette=\"bas\")\nB = point(3.4, 1, etiquette=\"bas\")\nD = point(9, 1, etiquette=\"bas\")\nC = point(3.4, 2.53, etiquette=\"haut-gauche\")\nE = point(9, 5.6, etiquette=\"haut\")\nsegment(A, D)\nsegment(A, E)\nsegment(B, C)\nsegment(D, E)\nangle(A, B, C, marque=\"carre\")\nangle(A, D, E, marque=\"carre\")\n```\n\nQuelle est la hauteur $DE$ de la pyramide ?\n\n$DE=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1..2"
+				},
+				{
+					"name": "s",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "180..260"
+				}
+			],
+			"conditions": [
+				"h < s",
+				"round(10*(h*d/s)) == 10*(h*d/s)",
+				"h*d/s >= 120",
+				"h*d/s <= 170",
+				"round(100*(h*d/s)) != round(100*(h*s/d))",
+				"round(100*(h*d/s)) != round(100*(h+d-s))",
+				"round(100*(h*d/s)) != round(100*(h*d))",
+				"round(100*(h*s/d)) != round(100*(h+d-s))",
+				"round(100*(h*s/d)) != round(100*(h*d))",
+				"round(100*(h+d-s)) != round(100*(h*d))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*d/s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(h*s/d))/100;d}}",
+							"message": "Tu as renversé le rapport : DE est la hauteur du grand objet, elle est plus grande que celle du bâton.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:round(100*(h+d-s))/100;d}}",
+							"message": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence.",
+							"label": "Même différence ajoutée"
+						},
+						{
+							"answer": "{{eval:round(100*(h*d))/100;d}}",
+							"message": "Tu as oublié de diviser par AB, l'ombre du bâton.",
+							"label": "Division oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le bâton et la hauteur de la pyramide sont verticaux, donc $(BC)$ et $(DE)$ sont parallèles ; les droites $(BD)$ et $(CE)$ sont sécantes en $A$. D'après le théorème de Thalès : $\\dfrac{AB}{AD}=\\dfrac{BC}{DE}$.",
+					"$\\dfrac{ {{s}} }{ {{d}} }=\\dfrac{ {{h}} }{DE}$, donc $DE=\\dfrac{ {{h}}\\times{{d}} }{ {{s}} }=\\textcolor{{{color:primary.0}}}{ {{eval:h*d/s;d}} }$ m."
+				]
+			},
+			"hint": "Le bâton et la hauteur de la pyramide sont-ils parallèles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : bâton 1,5 m, ombres 3 m et 12 m",
+			"variationIndex": 0,
+			"variables": {
+				"hb": "15",
+				"b": "3",
+				"d": "12"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 0,
+			"variables": {
+				"hb": "15",
+				"b": "3",
+				"d": "12"
+			},
+			"answers": ["0{,}38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : DE est la hauteur du grand objet, elle est plus grande que celle du bâton."
+			}
+		},
+		{
+			"description": "Erreur : même différence ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"hb": "15",
+				"b": "3",
+				"d": "12"
+			},
+			"answers": ["10{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence."
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"hb": "15",
+				"b": "3",
+				"d": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par AB, l'ombre du bâton."
+			}
+		},
+		{
+			"description": "v1 : bâton 2 m, ombre 3 m, AD = 219 m",
+			"variationIndex": 1,
+			"variables": {
+				"h": "2",
+				"s": "3",
+				"d": "219"
+			},
+			"answers": ["146"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 1,
+			"variables": {
+				"h": "2",
+				"s": "3",
+				"d": "219"
+			},
+			"answers": ["0{,}03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : DE est la hauteur du grand objet, elle est plus grande que celle du bâton."
+			}
+		},
+		{
+			"description": "Erreur : même différence ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"h": "2",
+				"s": "3",
+				"d": "219"
+			},
+			"answers": ["218"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence."
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"h": "2",
+				"s": "3",
+				"d": "219"
+			},
+			"answers": ["438"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par AB, l'ombre du bâton."
+			}
+		}
+	]
+}
