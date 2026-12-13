@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en base locale._
+_Mis à jour le 2026-12-13, brouillons en prod, migration de rangement écrite._
 
-- **État** : phase 0 validée ; 21 modèles écrits (`scripts/questions/1spe-series-trigonometrie/`), specs vertes,
-  essayés en base locale · **Prochaine action** : après la création des brouillons en prod par David, migration de
-  rangement (`migration-rangement.ts`), test, `security-auditor`, PR · **En attente de David** : la commande
-  `create-questions --publier` (section « Lot : essai ») · **Pièges en cours** : 2 brouillons d'angles associés
-  « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3 · **Worktree / branche** :
-  `../ubumaths-wt-series-1spe-trigonometrie`, `data/series-1spe-trigonometrie`.
+- **État** : 21 brouillons en prod (ids sur la branche) ; migration de rangement écrite, test vert ·
+  **Prochaine action** : `security-auditor` sur la migration (lancé le 2026-12-13 ; à relancer si son résultat n'est pas noté ci-dessous), puis PR, merge, `db:migrate` par David, relecture dans `/dev/modeles` ·
+  **En attente de David** : rien pour l'instant · **Pièges en cours** : 2 brouillons d'angles associés « littéraux »
+  (`174e202b`, `dc4b8d08`) écartés par l1s-3 · **Worktree / branche** : `../ubumaths-wt-series-1spe-trigonometrie`,
+  `data/series-1spe-trigonometrie`.
 
 ---
 
@@ -275,3 +274,11 @@ J2 reste (le choix listé, qui était aussi la recommandation).
   attendues (le rangement vient de la migration).
 - **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie/scripts/questions/1spe-series-trigonometrie --publier`
+
+## Brouillons en prod et rangement (2026-12-13)
+
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 21 créés en brouillon, ids écrits sur la
+  branche ; dépôt principal propre.
+- `migration-rangement.ts` : 21 « rangé » (nœud + tag, un point de 1re spé chacun),
+  `20261213001602_questions_1spe_series_trigonometrie_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert (pile de test). Question d'accès : personne ne lit rien de neuf.
