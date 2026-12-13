@@ -121,6 +121,8 @@ cette section (ou en a deux). `niveauxPreparation` ne vaut que pour ces séries.
   sous-notions du chapitre, et ceux des années antérieures qui couvrent les mêmes notions.
 - Un tableau dans le journal : série → modèles existants (titre + 8 premiers caractères de l'id) → ce
   qui manque. Gabarit : « Inventaire des modèles existants » du journal modèle.
+- Noter dans le tableau les modèles retenus **sans erreur prévue** (`pnpm question:specs --template <uuid>`
+  l'avertit) : ils seront complétés dans le lot (§ 4).
 - Il manque en général les **Cours** et **toutes les Méthodes**. Les Applications sont souvent couvertes.
 - **Modèles du chapitre rangés sous un chapitre antérieur** (Exponentielle, 2026-12-12 : 10 modèles
   d'exponentielle laissés sous la Dérivation, absents de ses séries) : les relever dans l'inventaire et proposer
@@ -150,6 +152,17 @@ Phase 0 du lot : une ligne par modèle (ce qu'il demande, forme, **un point**), 
 section « Lot des modèles : phase 0 » du journal modèle. Ensuite, la démarche d'`idees-rubrique` § 2 bis
 à 5 : gros lot, simulation, essai en base locale, brouillons créés en prod par David (**chemin absolu du
 worktree** dans `--dir`), migration de rangement, relecture dans `/dev/modeles`, publication par David.
+
+**Erreurs prévues, sur chaque modèle de la série** (David, 2026-12-13) :
+
+- **Modèle neuf** : trois erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves, avec leur message
+  ([couvrir-un-niveau.md](../../../docs/pratiques/couvrir-un-niveau.md) § 5). Les annoncer dans la phase 0 du lot.
+- **Modèle publié repris dans une série** et qui n'en a pas : le compléter dans le même lot
+  (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par David), en le disant dans la
+  phase 0. Les relever dès l'inventaire (§ 2).
+- `pnpm question:specs` le dit : « Avertissement : aucune erreur prévue : variation 1 (case 1)… ». Le lot part
+  sans cet avertissement, ou le journal dit pour chaque modèle pourquoi il reste (case où aucune erreur d'élève
+  ne se prévoit).
 
 Pièges propres à ces modèles :
 
@@ -205,6 +218,14 @@ Pièges propres à ces modèles :
   Un `class_chapters` inséré à la main reçoit déjà ses six sections par défaut : poser `source_id` sur sa
   « Préparation » au lieu d'insérer des sections (sinon la page les montre en double ; Limites, 2026-12-13).
   Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
+- Expression acceptée sous toute forme (aire développée ou factorisée) : `options.constraints.form: 'off'`, sinon
+  `question:specs` rend `bad_form` (Notion de fonction, 2026-12-13).
+- Étapes de correction : pas de « 1. », « 2. » en tête, l'appli les numérote déjà (« 1. 1. » à l'écran).
+- Courbe lue sur petit téléphone : grille au pas 1 jusqu'à 28 illisible ; pas plus large (`grille: 1 ; 4`) et valeurs
+  tirées sur les lignes de la grille.
+- PR de la migration de rangement : la garde `docs:check-a-jour` demande `Doc-inchangée: <raison>` dans le commit
+  (`docs/systeme/base-de-donnees.md` couvre les migrations). `pnpm prevenir` refuse plus de 80 caractères.
+- Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
 

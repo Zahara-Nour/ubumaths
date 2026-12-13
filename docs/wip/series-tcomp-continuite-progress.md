@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3943._
+_Mis à jour le 2026-12-13, après la publication des 13 modèles._
 
-- **État** : 13 brouillons en prod ; migration de rangement mergée (#3943), seule en attente en prod
-  · **Prochaine action** : après `db:migrate`, vérifier en prod (13 modèles rangés et tagués, trigger
-  `update_question_templates_updated_at` à `tgenabled = 'O'`) ; puis relecture des brouillons par David dans
-  `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** : `pnpm db:migrate`, puis relecture
-  · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** : aucun (retiré) ; le prochain
-  (fichier des séries) se crée depuis `origin/main`.
+- **État** : 13 modèles neufs publiés en prod (rangés, tagués) · **Prochaine action** : fichier des séries
+  `scripts/series/chapitres/T_COMP-continuite.json`, généré depuis
+  `docs/wip/questions/series-tcomp-continuite-composition.py` (lignes `variations` comprises ; A1…H3 = ids du
+  lot `scripts/questions/tcomp-series-continuite/`), simulation contre la prod, essai local, `--publier` par
+  David · **En attente de David** : rien · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree /
+  branche** : aucun ; le prochain (`data/series-tcomp-continuite-fichier`) se crée depuis `origin/main`.
 
 ---
 
@@ -187,3 +187,6 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : #3934 mergée ; phase 0 validée ; 13 modèles écrits, vérifiés, essayés en local ; PR du lot.
 - 2026-12-13 : #3937 mergée ; 13 brouillons créés en prod par David ; migration de rangement, test rouge puis vert.
 - 2026-12-13 : #3943 mergée (rangement) ; `security-auditor` sans finding bloquant ; seule migration en attente en prod = la nôtre ; `db:migrate` à lancer par David.
+- 2026-12-13 : `db:migrate` joué par David ; vérifié en prod : 13 brouillons rangés, un point chacun, trigger `updated_at` réactivé (`O`).
+- 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 13 brouillons passent le contrôle. Publication à lancer par David.
+- 2026-12-13 : David a lancé `publier-lot --publier` : 13/13 publiés (statut relu en base).

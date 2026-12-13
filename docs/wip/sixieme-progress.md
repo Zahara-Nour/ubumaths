@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3945._
+_Mis à jour le 2026-12-13, après #3945 et `db:migrate`._
 
-- **État** : 15 modèles `6` en prod ; migration des points mergée (#3945), **pas encore en prod** · **Prochaine
-  action** : après le `db:migrate` de David, vérifier en prod (111 points reliés, 0 sans modèle :
-  11 · 11 · 5 · 4 · 12 · 6 · 6 · 11 · 5 · 12 · 3 · 7 · 5 · 7 · 6), puis `/series-chapitre 6` (ch. 1) ·
-  **En attente de David** : `pnpm db:migrate` (une autre migration attend aussi :
-  `20261213005432_questions_tcomp_continuite_rangement_tags`) · **Pièges en cours** : aucun · **Worktree /
-  branche** : aucun (journal sur `main`).
+- **État** : 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
+  action** : `/series-chapitre 6` (ch. 1, nombres décimaux) · **En attente de David** : rien · **Pièges en
+  cours** : modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant
+  qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -120,7 +118,9 @@ n'est pas liée.
 Migration `20261213010110_chapter_template_points_6e.sql` (branche `feat/sixieme-points`) : simulée en prod
 (lecture seule : 111 points, 0 sans chapitre, 0 code inconnu), jouée sur la pile de test locale dans une
 transaction annulée (rien à relier). Question d'accès tranchée par David : personne ne gagne ni ne perd de
-lecture. `security-auditor` sans finding bloquant. PR #3945.
+lecture. `security-auditor` sans finding bloquant. PR #3945 mergée ; `db:migrate` passé par David le
+2026-12-13 (avec `20261213005432`, d'une autre session) ; vérifié en prod : 111 points reliés, 0 sans modèle
+(11 · 11 · 5 · 4 · 12 · 6 · 6 · 11 · 5 · 12 · 3 · 7 · 5 · 7 · 6).
 
 Rubriques entières → chapitre : Proportionnalité et son automatisme → 7 · Algèbre → 11 · Longueurs (et
 automatismes) + Aires → 10 · Temps et durées (et automatisme) → 13 · Données + Probabilités → 14 · Vision dans

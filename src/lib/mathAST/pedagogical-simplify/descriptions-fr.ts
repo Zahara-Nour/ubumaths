@@ -146,6 +146,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'sqrt-zero': '√0 = 0',
 	'sqrt-square': '√(a²) = |a|',
 	'square-sqrt': '(√a)² = a (a positif)',
+	'half-power-of-square': 'On utilise $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2} = |a|$',
 
 	// ---- règles de normalize dont le texte écrit `^` (V25) ---------------------
 	// La prose est rendue par `InlineMarkdown` : un `^` hors des `$…$` s'afficherait
@@ -184,6 +185,10 @@ export function getPedagogicalSimplifyRuleDescription(name: string): string {
 	if (name in TIDY_RULE_DESCRIPTIONS) return TIDY_RULE_DESCRIPTIONS[name as TidyRule];
 	if (name === 'fraction-factorise') return 'On factorise pour faire apparaître un facteur commun';
 	if (name === 'fraction-develop') return 'On développe et on réduit';
+	if (name === 'quotient-nonzero-self') return 'On simplifie par un facteur qui ne s’annule jamais';
+	if (name === 'same-denominator') return 'On met les fractions au même dénominateur';
+	if (name === 'same-denominator-merge') return 'On écrit une seule fraction';
+	if (name === 'same-denominator-numerator') return 'On réduit le numérateur';
 	// Falls back to the normalize-side dictionary, which itself returns
 	// `"Règle : <name>"` for truly unknown names.
 	return getNormalizeRuleDescription(name);
@@ -408,6 +413,7 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	// radicaux
 	'sqrt-product': () => '√(a·b) = √a · √b',
 	'sqrt-square': () => '√(a²) = |a|',
+	'half-power-of-square': () => 'On utilise $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2} = |a|$',
 	// tidy-side (`reduire`, `auto`) : les mots des étapes de normalize qu'elles remplacent
 	'tidy-extract-radicals': () => 'On simplifie le radical',
 	'tidy-power-to-root': () => 'On écrit la puissance avec une racine carrée',
@@ -556,6 +562,16 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'Pour simplifier une fraction, on factorise son numérateur et son dénominateur : un facteur commun aux deux peut alors disparaître.',
 	'fraction-cancel': () =>
 		'Un facteur commun au numérateur et au dénominateur se simplifie, à condition de ne pas être nul : la simplification ne vaut que pour les valeurs qui ne l’annulent pas.',
+	'quotient-nonzero-self': () =>
+		'Un nombre non nul divisé par lui-même vaut 1. Le dénominateur ne s’annule jamais : la simplification vaut pour toutes les valeurs, sans condition.',
+	'same-denominator': () =>
+		'Pour additionner des fractions, on les écrit avec le même dénominateur : on multiplie le numérateur et le dénominateur de chacune par les facteurs qui lui manquent.',
+	'same-denominator-merge': () =>
+		'Des fractions de même dénominateur s’additionnent en additionnant leurs numérateurs.',
+	'same-denominator-numerator': () =>
+		'On développe le numérateur et on regroupe les termes semblables ; le dénominateur reste écrit en produit.',
+	'half-power-of-square': () =>
+		'L’exposant 1/2 est la racine carrée : $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2}$. Et $\\sqrt{a^2} = |a|$, car a et −a ont le même carré.',
 	'sqrt-extract-perfect-square': () =>
 		'On extrait du radical les facteurs qui sont des carrés parfaits.',
 	// « développer » rédigé (`expand-steps.ts`) : le titre est dans la description

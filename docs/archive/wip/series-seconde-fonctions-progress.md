@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3942._
+_Mis à jour le 2026-12-13, après #3948._
 
-- **État** : 16 modèles publiés (David) ; fichier des 17 séries écrit (`scripts/series/chapitres/2-notion-de-fonction.json`),
-  simulation prod 17 prêtes, essai local vu côté prof · **Prochaine action** : commiter les ids écrits par le script,
-  PR, merge, vérification en prod · **En attente de David** : `creer-series-chapitre --publier` sur le fichier de la
-  branche (chemins absolus) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié (0 publication
-  attendue) · **Worktree / branche** : `ubumaths-wt-series-seconde-fonctions`, `data/series-seconde-fonctions-fichier`.
+- **État** : chantier clos. 17 séries en prod (15 typées + 2 de Préparation), rattachées au modèle de chapitre
+  (vérifié : notion et partie sur les 15 typées, section Préparation pour les 2) ; ids commités (#3948) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe : séries publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-13, après #3942._
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-fonctions-composition.py`](questions/series-seconde-fonctions-composition.py)
+Données : [`questions/series-seconde-fonctions-composition.py`](../../wip/questions/series-seconde-fonctions-composition.py)
 (15 séries + 2 de Préparation, modèles × quantité, à écrire, notes, écartés, questions). Page à cocher, une fiche
 par série : https://claude.ai/artifact/Tzt7LVrQUuUuE9uf7wo7W1 (capacité `db`, page brute de `page-a-cocher.ts` sur
 25 modèles, regroupée par série par un script jetable du scratchpad).
@@ -170,3 +170,5 @@ Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 →
   (essai) » `f0f0c000…`, classe Seconde Locale ; `6897aa8b`, `af6aa5ef`, `0eb2056b`, `6afa0305`, `2d014bcb` absents en
   local, retirés de la copie) : 17 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof (iPhone) :
   Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+- 2026-12-13 : 17 séries écrites en prod par David ; vérifiées (17 rattachements, 0 publication attendue) ; ids
+  commités, #3948 mergée. Pièges ajoutés au skill `series-chapitre`. Chantier clos, journal archivé.
