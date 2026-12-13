@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3953._
+_Mis à jour le 2026-12-13, migration de rangement écrite._
 
-- **État** : lot des 15 modèles mergé (#3953) ; worktree de rangement ouvert · **Prochaine action** : quand les ids
-  sont dans les fichiers, commiter, générer la migration de rangement (`migration-rangement.ts`), test rouge sans /
-  vert avec, `security-auditor`, PR · **En attente de David** : création des 15 brouillons en prod
-  (`create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-thales-rangement/scripts/questions/3-series-thales --publier`)
-  · **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** :
+- **État** : 15 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement
+  `20261213090748` générée, test rouge sans / vert avec ; PR de rangement · **Prochaine action** : CI verte → merge,
+  `migration list --linked` (seule la nôtre en attente ?), `db:migrate` par David, vérifier en prod, puis relecture
+  dans `/dev/modeles?noeud=3&statut=draft` · **En attente de David** : `db:migrate` après le merge · **Pièges en
+  cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** :
   `ubumaths-wt-series-3e-thales-rangement`, `data/series-3e-thales-rangement`.
 
 ---
@@ -134,3 +134,6 @@ partie 2 → C4, M5, M6, M7, A1.
   mot « rivière » de la figure de P2 déplacé (il chevauchait [BC]).
 - 2026-12-13 : #3953 mergée (lot des 15 modèles). Worktree de rangement ouvert sur `origin/main`
   (`data/series-3e-thales-rangement`). Création des brouillons en prod demandée à David.
+- 2026-12-13 : 15 brouillons créés en prod par David (A1 `de54d03a` … P3 `3482fda5`, ids dans les fichiers).
+  Migration de rangement générée (3-022, 3-059, 3-060 → « calcul de longueurs » ; 3-055 → « réciproque ») ;
+  `migrations-rangement-tags.test.ts` vert avec (545 passés), rouge sans (5 échecs).
