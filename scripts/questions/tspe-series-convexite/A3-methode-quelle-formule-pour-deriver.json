@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-413"
+	},
+	"title": "Méthode : produit, quotient ou composée pour dériver ?",
+	"description": "Choix de la formule de dérivation, sans calculer : produit, composée, g(ax + b), quotient",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut dériver $f(x)=\\left(x^{2}+1\\right)e^{x}$. Quelle formule utiliser d'abord ?\n\n```choix\n- La dérivée d'un produit : $(uv)'=u'v+uv'$\n- La dérivée d'une composée : $(v\\circ u)'=(v'\\circ u)\\times u'$\n- La dérivée d'un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$\n- La dérivée d'une somme : $(u+v)'=u'+v'$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le produit de $x^{2}+1$ par $e^{x}$ : la dernière opération est une multiplication.",
+					"On utilise la **dérivée d'un produit**, puis celle de $e^{x}$ à l'intérieur."
+				]
+			},
+			"hint": "Regarde la dernière opération qu'on fait pour calculer $f(x)$."
+		},
+		{
+			"statement": "On veut dériver $f(x)=e^{x^{2}+1}$. Quelle formule utiliser ?\n\n```choix\n- La dérivée d'une composée : $(v\\circ u)'=(v'\\circ u)\\times u'$\n- La dérivée d'un produit : $(uv)'=u'v+uv'$\n- La dérivée d'un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$\n- La dérivée d'une somme : $(u+v)'=u'+v'$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est l'exponentielle de $x^{2}+1$ : on applique $u:x\\mapsto x^{2}+1$, puis l'exponentielle.",
+					"On utilise la **dérivée d'une composée** : $f'(x)=2x\\,e^{x^{2}+1}$."
+				]
+			},
+			"hint": "Regarde la dernière opération qu'on fait pour calculer $f(x)$."
+		},
+		{
+			"statement": "On veut dériver $f(x)=\\sqrt{3x-1}$ sur $\\left]\\dfrac{1}{3}\\,;+\\infty\\right[$. Quelle formule utiliser ?\n\n```choix\n- La dérivée de $x\\mapsto g(ax+b)$ : $a\\,g'(ax+b)$\n- La dérivée d'un produit : $(uv)'=u'v+uv'$\n- La dérivée d'un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$\n- La dérivée de $\\sqrt{x}$ seule : $\\dfrac{1}{2\\sqrt{x}}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=g(3x-1)$ avec $g=\\sqrt{\\phantom{x}}$ : c'est une composée par une fonction affine.",
+					"Donc $f'(x)=3\\times\\dfrac{1}{2\\sqrt{3x-1}}$ : on n'oublie pas le facteur $a=3$."
+				]
+			},
+			"hint": "Regarde la dernière opération qu'on fait pour calculer $f(x)$."
+		},
+		{
+			"statement": "On veut dériver $f(x)=\\dfrac{x}{x^{2}+1}$. Quelle formule utiliser ?\n\n```choix\n- La dérivée d'un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$\n- La dérivée d'une composée : $(v\\circ u)'=(v'\\circ u)\\times u'$\n- La dérivée d'un produit : $(uv)'=u'v+uv'$\n- La dérivée d'une somme : $(u+v)'=u'+v'$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le quotient de $x$ par $x^{2}+1$ : la dernière opération est une division.",
+					"On utilise la **dérivée d'un quotient**."
+				]
+			},
+			"hint": "Regarde la dernière opération qu'on fait pour calculer $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : composée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "composée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "g(ax + b)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine seule",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : composée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

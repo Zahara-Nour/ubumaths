@@ -1,0 +1,93 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-408"
+	},
+	"title": "Méthode : les étapes pour dériver une composée",
+	"description": "Étapes à ranger pour dériver √(x² + 1) et e^(x² − 3x) : u et v, u′, v′, v′∘u, produit par u′",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut dériver $f(x)=\\sqrt{x^{2}+1}$ sur $\\mathbb{R}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit $f=v\\circ u$ avec $u(x)=x^{2}+1$ et $v(x)=\\sqrt{x}$.\n- On calcule $u'(x)=2x$.\n- On calcule $v'(x)=\\dfrac{1}{2\\sqrt{x}}$.\n- On compose : $v'\\big(u(x)\\big)=\\dfrac{1}{2\\sqrt{x^{2}+1}}$.\n- On multiplie par $u'(x)$ : $f'(x)=\\dfrac{2x}{2\\sqrt{x^{2}+1}}=\\dfrac{x}{\\sqrt{x^{2}+1}}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On reconnaît $u$ et $v$, on dérive chacune, on compose $v'$ avec $u$, puis on multiplie par $u'$ : $(v\\circ u)'=(v'\\circ u)\\times u'$."
+				]
+			},
+			"hint": "On commence toujours par reconnaître $u$ et $v$."
+		},
+		{
+			"statement": "On veut dériver $f(x)=e^{x^{2}-3x}$ sur $\\mathbb{R}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit $f=v\\circ u$ avec $u(x)=x^{2}-3x$ et $v(x)=e^{x}$.\n- On calcule $u'(x)=2x-3$.\n- On calcule $v'(x)=e^{x}$.\n- On compose : $v'\\big(u(x)\\big)=e^{x^{2}-3x}$.\n- On multiplie par $u'(x)$ : $f'(x)=(2x-3)\\,e^{x^{2}-3x}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On reconnaît $u$ et $v$, on dérive chacune, on compose $v'$ avec $u$, puis on multiplie par $u'$ : c'est la formule $\\left(e^{u}\\right)'=u'e^{u}$."
+				]
+			},
+			"hint": "On commence toujours par reconnaître $u$ et $v$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

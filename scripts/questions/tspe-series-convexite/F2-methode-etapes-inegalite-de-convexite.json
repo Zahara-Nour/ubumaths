@@ -1,0 +1,93 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > inégalités de convexité",
+		"point": "TSPE-417"
+	},
+	"title": "Méthode : les étapes d'une inégalité de convexité",
+	"description": "Étapes à ranger pour démontrer eˣ ≥ x + 1 et x² ≥ 6x − 9 par la convexité",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On démontre que $e^{x}\\geqslant x+1$ pour tout réel $x$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Pour tout réel $x$, $\\exp''(x)=e^{x}>0$ : $\\exp$ est convexe sur $\\mathbb{R}$.\n- Sa tangente au point d'abscisse $0$ a pour équation $y=x+1$.\n- Une fonction convexe a sa courbe au-dessus de chacune de ses tangentes.\n- Donc, pour tout réel $x$, $e^{x}\\geqslant x+1$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Convexité (signe de la dérivée seconde), tangente, position de la courbe, conclusion."
+				]
+			},
+			"hint": "D'abord la convexité, puis la tangente, puis la position de la courbe."
+		},
+		{
+			"statement": "On démontre que $x^{2}\\geqslant 6x-9$ pour tout réel $x$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- La fonction carré a pour dérivée seconde $2>0$ : elle est convexe sur $\\mathbb{R}$.\n- Sa tangente au point d'abscisse $3$ a pour équation $y=6x-9$.\n- Une fonction convexe a sa courbe au-dessus de chacune de ses tangentes.\n- Donc, pour tout réel $x$, $x^{2}\\geqslant 6x-9$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Convexité (signe de la dérivée seconde), tangente, position de la courbe, conclusion."
+				]
+			},
+			"hint": "D'abord la convexité, puis la tangente, puis la position de la courbe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

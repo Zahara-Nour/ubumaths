@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-410"
+	},
+	"title": "Cours : fonction convexe, fonction concave",
+	"description": "Carte de cours : convexe, concave (sécantes), et les équivalences admises : tangentes, f′ croissante, f″ ≥ 0",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une fonction convexe sur un intervalle $I$ ? une fonction concave ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est **convexe** sur $I$ si sa courbe est **en dessous de chacune de ses sécantes** entre les deux points d'intersection ; **concave** si elle est au-dessus.",
+					"Pour $f$ deux fois dérivable sur $I$ (équivalences admises) : $f$ convexe sur $I$ $\\iff$ la courbe est **au-dessus de ses tangentes** $\\iff$ $f'$ est **croissante** sur $I$ $\\iff$ $f''\\geqslant 0$ sur $I$.",
+					"Pour $f$ concave : en dessous des tangentes, $f'$ décroissante, $f''\\leqslant 0$."
+				]
+			},
+			"hint": "Compare la courbe à ses sécantes."
+		},
+		{
+			"statement": "$f$ est deux fois dérivable sur $I$. Donne trois façons de reconnaître que $f$ est convexe sur $I$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est **convexe** sur $I$ si sa courbe est **en dessous de chacune de ses sécantes** entre les deux points d'intersection ; **concave** si elle est au-dessus.",
+					"Pour $f$ deux fois dérivable sur $I$ (équivalences admises) : $f$ convexe sur $I$ $\\iff$ la courbe est **au-dessus de ses tangentes** $\\iff$ $f'$ est **croissante** sur $I$ $\\iff$ $f''\\geqslant 0$ sur $I$.",
+					"Pour $f$ concave : en dessous des tangentes, $f'$ décroissante, $f''\\leqslant 0$."
+				]
+			},
+			"hint": "Pense aux tangentes, à $f'$ et à $f''$."
+		}
+	],
+	"testSpecs": []
+}
