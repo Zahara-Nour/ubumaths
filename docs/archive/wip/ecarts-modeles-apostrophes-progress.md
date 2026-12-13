@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, à l’ouverture de la PR._
+_Mis à jour le 2026-12-13, lot clos._
 
-- **État** : générateurs corrigés, JSON régénérés, deux migrations de contenu (21 + 11 modèles) vertes au test d'intégration ; PR ouverte.
-- **Prochaine action** : CI verte → merge → `db:migrate` depuis `main` (migration list --linked avant) → vérifier en prod qu'aucun modèle ne garde `\'` → barrer V282, clore le lot.
-- **En attente de David** : rien.
-- **Pièges en cours** : les JSON régénérés doivent passer par `pnpm format` (sinon diff de mise en forme sur 40 fichiers).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-modeles-apostrophes` · `fix/ecarts-modeles-apostrophes`.
+- **État** : lot fini. #3964 mergée, migrations jouées en prod (`db:migrate` autorisé par David),
+  0 modèle sur 3 600 avec `\'` en prod ; V282 barré.
+- **Prochaine action** : aucune.
 
 ## Journal
 
@@ -32,3 +30,9 @@ _Mis à jour le 2026-12-13, à l’ouverture de la PR._
   et `20261213092619_questions_tspe_series_continuite_a_contenu.sql` (11 modèles) ; les 8 autres
   modèles des deux lots sont identiques à la prod. Contenu seul, aucune règle d'accès touchée.
 - `pnpm test:integration tests/integration/migrations-contenu-publie.test.ts` : 719 verts.
+
+### 2026-12-13 — clôture
+
+- `pnpm db:migrate` (autorisé par David) : les deux migrations appliquées, aucun « absent, saute ».
+- Relevé en prod (lecture seule) : 3 600 modèles, aucun ne garde `\'` dans ses variations.
+- V282 barré au registre, lot marqué fait.

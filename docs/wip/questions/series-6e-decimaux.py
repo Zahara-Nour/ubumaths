@@ -1,7 +1,7 @@
 """Écrit les 20 modèles neufs du chantier series-6e-decimaux (6e, « Écrire plus précis que l'unité :
 les nombres décimaux ») dans scripts/questions/6e-series-decimaux/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-6e-decimaux-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-6e-decimaux-progress.md, section
 « Lot des modèles : phase 0 », groupes A à J.
 
 Formes (comme le lot series-tspe-vecteurs) :

@@ -157,27 +157,28 @@ Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111
 
 `/series-chapitre 6` prend le premier chapitre « à faire », dans l'ordre. Une session propre par chapitre.
 
-| #   | Chapitre                      | Séries   | Chantier                     |
-| --- | ----------------------------- | -------- | ---------------------------- |
-| 1   | Nombres décimaux              | en cours | `series-6e-decimaux`         |
-| 2   | Opérations sur les décimaux   | à faire  | `series-6e-operations`       |
-| 3   | Cercle                        | à faire  | `series-6e-cercle`           |
-| 4   | Division                      | à faire  | `series-6e-division`         |
-| 5   | Fractions                     | à faire  | `series-6e-fractions`        |
-| 6   | Angles                        | à faire  | `series-6e-angles`           |
-| 7   | Proportionnalité              | à faire  | `series-6e-proportionnalite` |
-| 8   | Fractions et pourcentages     | à faire  | `series-6e-pourcentages`     |
-| 9   | Médiatrice et symétrie axiale | à faire  | `series-6e-symetrie`         |
-| 10  | Périmètres et aires           | à faire  | `series-6e-perimetres-aires` |
-| 11  | Schémas en barre et motifs    | à faire  | `series-6e-algebre`          |
-| 12  | Triangles                     | à faire  | `series-6e-triangles`        |
-| 13  | Horaires et durées            | à faire  | `series-6e-durees`           |
-| 14  | Données et probabilités       | à faire  | `series-6e-probabilites`     |
-| 15  | Cubes et volumes              | à faire  | `series-6e-volumes`          |
+| #   | Chapitre                      | Séries                            | Chantier                     |
+| --- | ----------------------------- | --------------------------------- | ---------------------------- |
+| 1   | Nombres décimaux              | ✅ 18 (`6-nombres-decimaux.json`) | `series-6e-decimaux`         |
+| 2   | Opérations sur les décimaux   | à faire                           | `series-6e-operations`       |
+| 3   | Cercle                        | à faire                           | `series-6e-cercle`           |
+| 4   | Division                      | à faire                           | `series-6e-division`         |
+| 5   | Fractions                     | à faire                           | `series-6e-fractions`        |
+| 6   | Angles                        | à faire                           | `series-6e-angles`           |
+| 7   | Proportionnalité              | à faire                           | `series-6e-proportionnalite` |
+| 8   | Fractions et pourcentages     | à faire                           | `series-6e-pourcentages`     |
+| 9   | Médiatrice et symétrie axiale | à faire                           | `series-6e-symetrie`         |
+| 10  | Périmètres et aires           | à faire                           | `series-6e-perimetres-aires` |
+| 11  | Schémas en barre et motifs    | à faire                           | `series-6e-algebre`          |
+| 12  | Triangles                     | à faire                           | `series-6e-triangles`        |
+| 13  | Horaires et durées            | à faire                           | `series-6e-durees`           |
+| 14  | Données et probabilités       | à faire                           | `series-6e-probabilites`     |
+| 15  | Cubes et volumes              | à faire                           | `series-6e-volumes`          |
 
 ## Préparations à revoir
 
 Une ligne par chapitre fait : prérequis retenus (CM1, CM2), niveaux antérieurs encore incomplets, date.
 
-| Chapitre | Préparation | Ce qui est à revoir |
-| -------- | ----------- | ------------------- |
+| Chapitre            | Préparation                                                                                                                                                                                                  | Ce qui est à revoir                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| 1. Nombres décimaux | « Les nombres décimaux du CM2 » (2026-12-13) : unités et rangs décimaux (25b269de ×2), lire et écrire (bc2cc245), repérer sur une demi-droite (4a2edffb), comparer (fdf0418e), arrondir à l'unité (e28629a0) | rien de manquant relevé ; encadrer, intercaler et ranger de CM2 existent mais doublent les modèles de 6e du chapitre |

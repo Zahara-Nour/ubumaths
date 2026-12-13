@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, 20 modèles publiés._
+_Mis à jour le 2026-12-13, après #3966 : chantier clos, journal archivé._
 
-- **État** : lot des 20 modèles publié en prod (validé par David, statut relu) ; rangement appliqué ; erreurs
-  prévues des 16 modèles publiés écrites · **Prochaine action** : fichier des séries (17 séries + Préparation
-  « Les nombres décimaux du CM2 », composition validée : `questions/series-6e-decimaux-composition.py`), skill
-  `series-chapitre` étape suivante, dans un worktree neuf `../ubumaths-wt-series-6e-decimaux-fichier` · **En attente
-  de David** : rien · **Pièges en cours** : 0 chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur
-  téléphone ; `question_template_points` lisible de tout élève connecté (hors PR) · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : clos : 20 modèles neufs publiés, 16 modèles complétés d'erreurs prévues, 18 séries écrites en prod
+  (#3951, #3956, #3966) · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 6`, ch. 2) · **En
+  attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant qu'une classe
+  n'est pas liée) ; 0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout
+  élève connecté (hors PR) · **Worktree / branche** : aucun.
 
 ---
 
@@ -34,7 +32,7 @@ contexte.** Aucun brouillon de 6e ou CM2 en cours sur ces nœuds.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-6e-decimaux-composition.py`](questions/series-6e-decimaux-composition.py) (17 séries
+Données : [`questions/series-6e-decimaux-composition.py`](../../wip/questions/series-6e-decimaux-composition.py) (17 séries
 
 - 1 de Préparation, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher, découpage,
   questions, composition par série et 25 fiches : https://claude.ai/artifact/2ePWhrbM2CLDEyXTYoVWNG (capacité `db`).
@@ -276,6 +274,29 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
   contrôle ; `garde-niveaux-tags.ts` : aucun niveau manquant. David a lancé `--publier` : 20/20 publiés, vérifié en
   prod.
 
+## Fichier des séries (2026-12-13)
+
+- Générateur `questions/series-6e-decimaux-fichier.py` (composition + ids lus en prod, 25 existants tous publiés ;
+  20 neufs lus dans `scripts/questions/6e-series-decimaux/`) → `scripts/series/chapitres/6-nombres-decimaux.json` :
+  17 séries + 1 de Préparation, 121 questions ; `niveauxAcceptes: []` (les existants des séries sont tous de 6e),
+  `niveauxPreparation: ["CM2"]`.
+- Nom de groupe « Demi-droite graduée » donné aux 3 séries de ce groupe (`g=None` dans la composition) : sans lui,
+  la page montrait le nom du nœud, « droite graduée », entre des groupes nommés. Nom du découpage validé ;
+  rangement inchangé.
+- Simulation contre la prod : 18 prêtes, 0 refus, 0 chapitre lié.
+- Essai local (copie dans le scratchpad) : modèle « Nombres décimaux 6e (essai) » `6dec0000…0001` lié à un
+  chapitre de la classe locale « NOELIE » (6e), section « Préparation » du modèle propagée par trigger (la
+  « Préparation » par défaut du chapitre ôtée) ; 26 brouillons locaux publiés (SQL, base locale) ; 18
+  enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation en tête,
+  bloc en deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+
+## Écriture en prod (2026-12-13)
+
+- David a lancé `creer-series-chapitre.ts --publier` sur le fichier de la branche : 18 enregistrées, 18 rattachées,
+  0 publication (0 chapitre lié) ; ids et `base` écrits dans le fichier.
+- Vérifié en prod (lecture seule) : 18 `chapter_series` du modèle, 17 typées (type, partie, groupe sauf bilans,
+  notion) dans l'ordre du bloc, la Préparation dans sa section, formes Flash-cards / Saisie / Contrôle blanc.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
@@ -290,3 +311,6 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : #3956 mergée ; écriture du lot d'erreurs prévues en prod demandée à David.
 - 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (16 modèles, 181 erreurs).
 - 2026-12-13 : 20 modèles publiés par David, vérifié en prod.
+- 2026-12-13 : fichier des séries généré, simulation prod 0 refus, essai local vu ; écriture en prod demandée à David.
+- 2026-12-13 : 18 séries écrites en prod par David et vérifiées ; journal d'année coché.
+- 2026-12-13 : #3966 mergée ; chantier clos, journal archivé.
