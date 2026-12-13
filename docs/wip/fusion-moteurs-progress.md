@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, après la mesure du retrait de `simplify()` (§ 3.14)._
 
-- **État** : les 5 étapes de l'ADR 0007 sont faites (#4005) ; mesure du retrait de `simplify()` faite (§ 3.14) : 2 boutons « Simplifier pour … » perdus (trous), `e²/2 − 1/2` montré `(e²−1)/2`, garde des étapes de calcul de nombres à refaire · **Prochaine action** : selon la réponse de David · **En attente de David** : retirer `simplify()` (PR 4 : nouvelle garde + combler les 2 trous) ou le garder en repli (trous → `outils-manquants.md`) et clore · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-mesure` (`chore/fusion-moteurs-mesure`, sonde provisoire non commitée, à jeter)
+- **État** : les 5 étapes de l'ADR 0007 sont faites (#4005) ; mesure du retrait de `simplify()` faite (§ 3.14), analyse (§ 3.15) : 2 boutons « Simplifier pour … » perdus (trous), `e²/2 − 1/2` montré `(e²−1)/2`, garde des étapes de calcul de nombres à refaire · **Prochaine action** : selon la réponse de David · **En attente de David** : la recommandation du § 3.15 (PR 4 en deux temps, puis retrait si zéro perte) · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-mesure` (`chore/fusion-moteurs-mesure`, sonde provisoire non commitée, à jeter)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -207,8 +207,23 @@ Sonde provisoire (worktree `ubumaths-wt-fusion-moteurs-mesure`, jamais commitée
 - **Étapes de calcul de nombres** (outil 122, `number-calculation.ts`) : leur garde vérifie que la dernière étape s'écrit comme la réponse de `simplify()`. Sans lui, 13 tests rouges : `arctan(1)`, `arccos(−1/2)`, `arccos(0)`, `arctan(±√3)` perdent leurs étapes et restent écrits ; `(1+i)/(1−2i)` perd les siennes ; `20!` est calculé (`2432902008176640000`) au lieu de rester écrit. Ce n'est pas un trou du moteur : la garde a besoin d'une autre référence (valeur exacte).
 - **Variations d'une suite** (mode `computed`) : une seule ligne change sur les 339, `u(n) = e^{−n}` : `u(n+1) − u(n) = (1−e)/e · e^{−n}` → `(1/e − 1) · e^{−n}` (juste, conforme à la famille C).
 
+### 3.15 Analyse : garder `simplify()` pour quelques cas ? (2026-12-13)
+
+David : « fais une analyse approfondie. il faudrait garder simplify en repli pour quelques cas ?? »
+
+- **Ce que `simplify()` est encore** : ~760 lignes (`simplify/`), mince couche sur `normalize` + les jeux de règles partagés avec le moteur pédagogique (`intent-rules.ts`). Le garder ne coûte pas en code ; il coûte en principe : c'est le dernier chemin qui **montre** un résultat calculé par `normalize` sans étape (ADR 0032 : `normalize` ne montre pas) et la dernière dépendance du moteur pédagogique envers l'autre moteur (garde des étapes de calcul de nombres).
+- **Batterie de 53 cas de lycée** « simplifier sous condition » (sonde, avec et sans `simplify()`) : 7 boutons perdus, en 4 familles ; 23 boutons identiques ; les autres sans bouton des deux côtés.
+  1. racine irrationnelle : `(x²−2)/(x−√2)`, `(x²−3)/(x+√3)`, `(x²−5)/(x−√5)` — `(x²−4)/(x−2)` marche (pgcd sur ℚ de `tidy`) ; `.factoriser x²−2` donne déjà `(x−√2)(x+√2)`, et la forme factorisée a déjà sa note « pour x ≠ √2 » : il manque « factoriser, puis simplifier » ;
+  2. facteur opposé : `(x²−1)/(1−x)` (rien, même factorisé `(x−1)(x+1)/(1−x)`) ;
+  3. racine au dénominateur : `x/√x`, `x²/√x` (la note existe pour `√x·√x/√x`) ;
+  4. exponentielle d'un multiple de ln : `exp(2 ln x)` → `x²`.
+- **Garde des étapes de calcul de nombres** : `holds` exige que la dernière étape s'écrive comme `simplify()`, en plus de l'équivalence de chaque étape. Les seuils sont déjà écrits dans le fichier (`MAX_COMPUTED_FACTORIAL`…) ; l'accord de forme se remplace par des règles écrites par famille (20! écrit, a + bi, valeur remarquable) — petite PR, utile même si `simplify()` reste.
+- `e²/2 − 1/2` → `(e²−1)/2` : vient de `reducedUnderCondition` dans l'affichage sans étape d'un calcul de nombres ; à remplacer là par la valeur exacte (`evaluate` + `exactValueToShow`), pas par `reduced`.
+- **Recommandation** : PR 4 en deux temps — (a) garde de calcul de nombres sans `simplify()` ; (b) les 4 familles comme étapes du moteur pédagogique (le bouton devient une simplification **avec étapes**, conforme à l'ADR 0007) ; puis batterie + relevé rejoués : zéro perte → `simplify()` retiré ; une perte restante → `simplify()` gardé pour le seul bouton, écrit comme point ouvert. La batterie entre dans les tests.
+
 ## Historique
 
+- **2026-12-13** — Analyse « garder `simplify()` pour quelques cas ? » (§ 3.15) : 4 familles de boutons perdus, garde à réécrire ; PR 4 en deux temps proposée.
 - **2026-12-13** — Mesure du retrait de `simplify()` (§ 3.14) : 2 boutons « Simplifier pour … » perdus (trous), 1 affichage contraire à la famille C, garde des étapes de calcul de nombres à refaire ; question posée à David.
 - **2026-12-13** — Suite décidée : mesure du retrait de `simplify()`, puis clôture ; restes sortis du chantier (§ 3.13).
 - **2026-12-13** — #4005 mergée (PR 3, renommage).
