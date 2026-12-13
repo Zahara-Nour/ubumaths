@@ -1,0 +1,818 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire la courbure d'une courbe : la convexité",
+		"id": "05e90f1f-0310-4b18-b275-d3c76b8078ed"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": ["T_COMP"],
+	"niveauxPreparation": ["1_SPE"],
+	"series": [
+		{
+			"title": "Term Spé · Composée de deux fonctions · Cours",
+			"series_type": "course",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"part_name": "Dériver une composée",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : dériver une composée",
+					"templateId": "48a87e2f-b91d-4504-a3b9-e3a8ef89611b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : composée de deux fonctions et sa dérivée",
+					"templateId": "6bae4a03-4252-4e0c-b34b-45c3ad351b20",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : écrire une fonction comme une composée",
+					"templateId": "958cc990-704d-4a91-8a4d-6361b37a92ec",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Composée de deux fonctions"
+		},
+		{
+			"title": "Term Spé · Composée de deux fonctions · Méthodes",
+			"series_type": "methods",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"part_name": "Dériver une composée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : produit, quotient ou composée pour dériver ?",
+					"templateId": "e2d6f4c3-12b4-4eed-989c-ef110c9464b0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour dériver une composée",
+					"templateId": "9d8e3dd1-9d67-4d03-8a68-95645051c405",
+					"quantity": 1,
+					"delay": 0
+				}
+			],
+			"group_name": "Composée de deux fonctions"
+		},
+		{
+			"title": "Term Spé · Composée de deux fonctions · Applications",
+			"series_type": "applications",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"part_name": "Dériver une composée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Composée de deux fonctions : calculer v∘u",
+					"templateId": "bc1807a1-400e-4645-9f22-1157addd36bc",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Dériver g(ax + b)",
+					"templateId": "8b599a53-7e46-44a1-8e48-860c4d501b14",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de eᵘ, ln u et u²",
+					"templateId": "50feeefd-27d8-4b73-9e97-e3226091fb0a",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Dérivée d'une composée : √u, uⁿ, cos u, sin u",
+					"templateId": "f52b93c4-ba45-4bb1-8d4f-e9f34f413f65",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 4, 5]
+				},
+				{
+					"modele": "Équation de la tangente à la courbe d'une fonction composée",
+					"templateId": "da157de6-0283-42bb-9886-a5c7c3fe3ec5",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Composée de deux fonctions"
+		},
+		{
+			"title": "Term Spé · Étude de fonctions · Méthodes",
+			"series_type": "methods",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"part_name": "Dériver une composée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Étude de fonction : où chercher les limites",
+					"templateId": "b4096cd8-1aef-4b70-a185-b4b689258e08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : de quoi dépend le signe de la dérivée d'une composée ?",
+					"templateId": "04493ccf-8595-4f73-94ac-f13eecb95fe3",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Étude de fonctions"
+		},
+		{
+			"title": "Term Spé · Étude de fonctions · Applications",
+			"series_type": "applications",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"part_name": "Dériver une composée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Variations d'une fonction uⁿ, eᵘ ou √u",
+					"templateId": "1a82084b-e8c8-4482-8826-8f4a4ed1619a",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Variations d'une fonction auxiliaire ou homographique",
+					"templateId": "74d73d4e-5e5e-431f-ad2d-786f805f4f49",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
+					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 4, 5, 6]
+				},
+				{
+					"modele": "Compléter les limites dans le tableau de variations d'une fonction homographique",
+					"templateId": "d6eaa761-e8ff-4c08-a8c8-c3de1c4bbd83",
+					"quantity": 1,
+					"delay": 0
+				}
+			],
+			"group_name": "Étude de fonctions"
+		},
+		{
+			"title": "Term Spé · Dériver une composée · Bilan",
+			"series_type": "review",
+			"notion": "Dérivation",
+			"notion_node_id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+			"part_name": "Dériver une composée",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Vrai ou faux : dériver une composée",
+					"templateId": "48a87e2f-b91d-4504-a3b9-e3a8ef89611b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Composée de deux fonctions : calculer v∘u",
+					"templateId": "bc1807a1-400e-4645-9f22-1157addd36bc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Dériver g(ax + b)",
+					"templateId": "8b599a53-7e46-44a1-8e48-860c4d501b14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de eᵘ, ln u et u²",
+					"templateId": "50feeefd-27d8-4b73-9e97-e3226091fb0a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Dérivée d'une composée : √u, uⁿ, cos u, sin u",
+					"templateId": "f52b93c4-ba45-4bb1-8d4f-e9f34f413f65",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 4, 5]
+				},
+				{
+					"modele": "Équation de la tangente à la courbe d'une fonction composée",
+					"templateId": "da157de6-0283-42bb-9886-a5c7c3fe3ec5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Étude de fonction : où chercher les limites",
+					"templateId": "b4096cd8-1aef-4b70-a185-b4b689258e08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations d'une fonction uⁿ, eᵘ ou √u",
+					"templateId": "1a82084b-e8c8-4482-8826-8f4a4ed1619a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations d'une fonction auxiliaire ou homographique",
+					"templateId": "74d73d4e-5e5e-431f-ad2d-786f805f4f49",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
+					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 4, 5, 6]
+				},
+				{
+					"modele": "Cours : écrire une fonction comme une composée",
+					"templateId": "958cc990-704d-4a91-8a4d-6361b37a92ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : produit, quotient ou composée pour dériver ?",
+					"templateId": "e2d6f4c3-12b4-4eed-989c-ef110c9464b0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour dériver une composée",
+					"templateId": "9d8e3dd1-9d67-4d03-8a68-95645051c405",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : de quoi dépend le signe de la dérivée d'une composée ?",
+					"templateId": "04493ccf-8595-4f73-94ac-f13eecb95fe3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Dérivée seconde · Cours",
+			"series_type": "course",
+			"notion": "dérivée seconde",
+			"notion_node_id": "1b4cc141-9672-44b4-bc4d-6292e0036738",
+			"part_name": "Convexité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la dérivée seconde",
+					"templateId": "b7d181d7-3526-4819-90ae-8359240c520e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée seconde de x³, de e^(kx), d'un trinôme",
+					"templateId": "ddf2124e-66fe-46ed-a25b-a38557bd28a3",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Dérivée seconde"
+		},
+		{
+			"title": "Term Spé · Dérivée seconde · Applications",
+			"series_type": "applications",
+			"notion": "dérivée seconde",
+			"notion_node_id": "1b4cc141-9672-44b4-bc4d-6292e0036738",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une dérivée seconde",
+					"templateId": "a3fa892a-6b80-4d70-857d-dbb98ffbc117",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Intervalle de convexité ou de concavité par le signe de f″",
+					"templateId": "c4775a3a-114f-41bb-a469-d29c5484dde7",
+					"quantity": 4,
+					"delay": 0
+				}
+			],
+			"group_name": "Dérivée seconde"
+		},
+		{
+			"title": "Term Spé · Définition et caractérisations · Cours",
+			"series_type": "course",
+			"notion": "caractérisations",
+			"notion_node_id": "bb6041aa-f295-4b56-85d3-7a34b76cb3bd",
+			"part_name": "Convexité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Convexité : position par rapport aux sécantes",
+					"templateId": "12ed13ec-d4d8-43e2-9da0-48eff48effc9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : position par rapport aux tangentes",
+					"templateId": "eeb72d3a-8a31-494a-afcf-6a6a580dfe69",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Convexité et croissance de la dérivée",
+					"templateId": "cfd13223-e81b-427b-8a99-f7c126b9ad19",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Caractérisations de la convexité et du point d'inflexion",
+					"templateId": "a80a780f-bed5-404c-b5fe-db4211437ac8",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
+				},
+				{
+					"modele": "Cours : fonction convexe, fonction concave",
+					"templateId": "07c21a6f-3b25-4b8c-9bfd-17f229878ae5",
+					"quantity": 1,
+					"delay": 0
+				}
+			],
+			"group_name": "Définition et caractérisations"
+		},
+		{
+			"title": "Term Spé · Définition et caractérisations · Méthodes",
+			"series_type": "methods",
+			"notion": "caractérisations",
+			"notion_node_id": "bb6041aa-f295-4b56-85d3-7a34b76cb3bd",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que regarder pour étudier la convexité ?",
+					"templateId": "bf866011-2684-4a39-8c12-d9d127afbee4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour étudier la convexité",
+					"templateId": "11c4907f-f86b-4fad-b5eb-0354568f9814",
+					"quantity": 1,
+					"delay": 0
+				}
+			],
+			"group_name": "Définition et caractérisations"
+		},
+		{
+			"title": "Term Spé · Point d'inflexion · Cours",
+			"series_type": "course",
+			"notion": "point d'inflexion",
+			"notion_node_id": "d73c91a2-355d-465e-9be4-00c84bfb0b6f",
+			"part_name": "Convexité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Caractérisations de la convexité et du point d'inflexion",
+					"templateId": "a80a780f-bed5-404c-b5fe-db4211437ac8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : point d'inflexion",
+					"templateId": "05e4d81e-fa66-4a92-8715-4cfe39b30abf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les points d'inflexion",
+					"templateId": "ec3e3311-403f-4e88-aa8c-f0fbb174eae0",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Point d'inflexion"
+		},
+		{
+			"title": "Term Spé · Point d'inflexion · Applications",
+			"series_type": "applications",
+			"notion": "point d'inflexion",
+			"notion_node_id": "d73c91a2-355d-465e-9be4-00c84bfb0b6f",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Abscisse d'un point d'inflexion",
+					"templateId": "08f9ad7b-7885-474f-b0a1-630a8847140e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'inflexion : lecture graphique",
+					"templateId": "98f9d4b2-ebdd-4ed9-81a4-deb2e5b58c07",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'inflexion lu sur la courbe de f′",
+					"templateId": "9102bbb0-1e20-45d0-9af6-575a6a6f1f86",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'inflexion lu sur la courbe de f″",
+					"templateId": "5ffe398a-1f35-4681-8b47-e123e3ee03f7",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Point d'inflexion"
+		},
+		{
+			"title": "Term Spé · Lectures graphiques · Applications",
+			"series_type": "applications",
+			"notion": "Convexité",
+			"notion_node_id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convexité : lecture sur la courbe de f",
+					"templateId": "37ce7759-c2fa-4353-a726-f0c942284053",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : lecture sur la courbe de f′",
+					"templateId": "e3e19d28-b41b-48f3-9aaa-bc8bfeeacea7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : lecture sur la courbe de f″",
+					"templateId": "225c8682-ad81-44c1-b821-e94af0530958",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe de f′(a) ou de f″(a) lu sur la courbe de f",
+					"templateId": "91841156-6c8a-47db-9bd1-d0d317f3a5fd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une courbe à partir de celle de f″",
+					"templateId": "02253f0a-6357-4c06-be35-4982684860e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître l'allure d'une courbe à partir de tableaux",
+					"templateId": "21840f6c-e705-4ce7-b400-af9ca3ca195b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : position par rapport aux tangentes",
+					"templateId": "eeb72d3a-8a31-494a-afcf-6a6a580dfe69",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3, 4]
+				},
+				{
+					"modele": "Convexité et croissance de la dérivée",
+					"templateId": "cfd13223-e81b-427b-8a99-f7c126b9ad19",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			],
+			"group_name": "Lectures graphiques"
+		},
+		{
+			"title": "Term Spé · Inégalités de convexité · Méthodes",
+			"series_type": "methods",
+			"notion": "inégalités de convexité",
+			"notion_node_id": "cf78c8e3-daa6-48e2-ab01-dc6e80c67ae0",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle propriété pour démontrer une inégalité de convexité ?",
+					"templateId": "0dedd3de-b8a1-4849-bee1-d0b9db75a10e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'une inégalité de convexité",
+					"templateId": "84fa055a-e096-40e1-9f68-14ac4e887e80",
+					"quantity": 1,
+					"delay": 0
+				}
+			],
+			"group_name": "Inégalités de convexité"
+		},
+		{
+			"title": "Term Spé · Inégalités de convexité · Applications",
+			"series_type": "applications",
+			"notion": "inégalités de convexité",
+			"notion_node_id": "cf78c8e3-daa6-48e2-ab01-dc6e80c67ae0",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Inégalité déduite de la convexité (tangente)",
+					"templateId": "e814175b-95f0-4a2d-8689-e76c01ea91e6",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 2, 3, 4, 5]
+				}
+			],
+			"group_name": "Inégalités de convexité"
+		},
+		{
+			"title": "Term Spé · Inégalités de convexité · Démonstrations",
+			"series_type": "proofs",
+			"notion": "inégalités de convexité",
+			"notion_node_id": "cf78c8e3-daa6-48e2-ab01-dc6e80c67ae0",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que la courbe est au-dessus de ses tangentes quand f″ est positive",
+					"templateId": "aa8e1716-c6e1-4247-8d7e-4c77ff910b5c",
+					"quantity": 4,
+					"delay": 0
+				}
+			],
+			"group_name": "Inégalités de convexité"
+		},
+		{
+			"title": "Term Spé · Convexité en situation · Problèmes",
+			"series_type": "problems",
+			"notion": "Convexité",
+			"notion_node_id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convexité en situation : le point d'inflexion d'une propagation",
+					"templateId": "08a60264-bc14-40df-a10f-406c8c578a14",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité en situation : coût de production et coût marginal",
+					"templateId": "7b5a733c-eeca-400b-bfef-350e2a1810fa",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Convexité en situation"
+		},
+		{
+			"title": "Term Spé · Convexité · Bilan",
+			"series_type": "review",
+			"notion": "Convexité",
+			"notion_node_id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+			"part_name": "Convexité",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer une dérivée seconde",
+					"templateId": "a3fa892a-6b80-4d70-857d-dbb98ffbc117",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Intervalle de convexité ou de concavité par le signe de f″",
+					"templateId": "c4775a3a-114f-41bb-a469-d29c5484dde7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : position par rapport aux sécantes",
+					"templateId": "12ed13ec-d4d8-43e2-9da0-48eff48effc9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : position par rapport aux tangentes",
+					"templateId": "eeb72d3a-8a31-494a-afcf-6a6a580dfe69",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Convexité et croissance de la dérivée",
+					"templateId": "cfd13223-e81b-427b-8a99-f7c126b9ad19",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Caractérisations de la convexité et du point d'inflexion",
+					"templateId": "a80a780f-bed5-404c-b5fe-db4211437ac8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
+				},
+				{
+					"modele": "Abscisse d'un point d'inflexion",
+					"templateId": "08f9ad7b-7885-474f-b0a1-630a8847140e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'inflexion : lecture graphique",
+					"templateId": "98f9d4b2-ebdd-4ed9-81a4-deb2e5b58c07",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'inflexion lu sur la courbe de f′",
+					"templateId": "9102bbb0-1e20-45d0-9af6-575a6a6f1f86",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'inflexion lu sur la courbe de f″",
+					"templateId": "5ffe398a-1f35-4681-8b47-e123e3ee03f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : lecture sur la courbe de f",
+					"templateId": "37ce7759-c2fa-4353-a726-f0c942284053",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : lecture sur la courbe de f′",
+					"templateId": "e3e19d28-b41b-48f3-9aaa-bc8bfeeacea7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité : lecture sur la courbe de f″",
+					"templateId": "225c8682-ad81-44c1-b821-e94af0530958",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître l'allure d'une courbe à partir de tableaux",
+					"templateId": "21840f6c-e705-4ce7-b400-af9ca3ca195b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Inégalité déduite de la convexité (tangente)",
+					"templateId": "e814175b-95f0-4a2d-8689-e76c01ea91e6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Cours : dérivée seconde de x³, de e^(kx), d'un trinôme",
+					"templateId": "ddf2124e-66fe-46ed-a25b-a38557bd28a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que regarder pour étudier la convexité ?",
+					"templateId": "bf866011-2684-4a39-8c12-d9d127afbee4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour étudier la convexité",
+					"templateId": "11c4907f-f86b-4fad-b5eb-0354568f9814",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les points d'inflexion",
+					"templateId": "ec3e3311-403f-4e88-aa8c-f0fbb174eae0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété pour démontrer une inégalité de convexité ?",
+					"templateId": "0dedd3de-b8a1-4849-bee1-d0b9db75a10e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'une inégalité de convexité",
+					"templateId": "84fa055a-e096-40e1-9f68-14ac4e887e80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité en situation : le point d'inflexion d'une propagation",
+					"templateId": "08a60264-bc14-40df-a10f-406c8c578a14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convexité en situation : coût de production et coût marginal",
+					"templateId": "7b5a733c-eeca-400b-bfef-350e2a1810fa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Convexité · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Convexité",
+			"notion_node_id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+			"part_name": "Convexité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dérivée n-ième d'une fonction",
+					"templateId": "9a8bf09c-4d16-4612-b89d-5a0bd8af16b7",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Courbe de Lorenz et indice de Gini",
+					"templateId": "fdbc6cb0-7612-4c8a-8028-5028b16548df",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Inégalité arithmético-géométrique",
+					"templateId": "8ce83078-19e4-49fd-93a2-832136139fbc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			],
+			"group_name": "Pour aller plus loin"
+		},
+		{
+			"title": "Term Spé · Préparation · Dériver avec les formules de 1re",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une dérivée",
+					"templateId": "74d77343-34b9-4259-94c2-c9e2c473b052",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit",
+					"templateId": "8997f7c6-4a99-44e0-bd03-e76c7e69c596",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un quotient",
+					"templateId": "f1440b52-5a2b-4e6a-a112-7182b029d023",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Préparation · Tangente et sens de variation",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Équation de la tangente à un polynôme",
+					"templateId": "05387201-2403-409a-8ebe-5898b6e77e3c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Du signe de f′ au sens de variation de f",
+					"templateId": "17f64f63-9af0-48ea-96b1-a74e0bef16f4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire les variations de f sur la courbe de f′",
+					"templateId": "782bf7f8-b6af-43f2-a1d7-78089cdb9485",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
