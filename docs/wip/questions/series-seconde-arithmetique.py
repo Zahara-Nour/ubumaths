@@ -26,9 +26,9 @@ VRAI_FAUX = '\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```'
 N_MULT = 'Arithmétique > Divisibilité > multiples et diviseurs'
 N_PAIR = 'Arithmétique > Divisibilité > pair ou impair'
 N_PROP = 'Logique > Proposition mathématique'
-N_QUANT = 'Logique > Quantificateurs et négation'
+N_QUANT = 'Logique > Quantificateurs et négation > pour tout, il existe'
 N_IMPL = 'Logique > Implication et équivalence'
-N_RAIS = 'Logique > Raisonnements'
+N_RAIS = 'Logique > Raisonnements > contre-exemple'
 PRIM = r'\textcolor{{{color:primary.0}}}'
 
 
