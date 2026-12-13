@@ -1866,16 +1866,11 @@ class ChatStore {
 
 		logger.info('Chat store cleanup starting');
 
-		// Unsubscribe from all active conversations
-		for (const conversationId of this.messages.keys()) {
-			try {
-				await this.unsubscribeFromConversation(conversationId);
-			} catch (error) {
-				logger.error('Error unsubscribing during cleanup', { conversationId, error });
-			}
-		}
+		// Tout l'état est remis à zéro AVANT d'attendre la fermeture des canaux :
+		// une fenêtre de chat remontée aussitôt (retour arrière) peut ainsi
+		// réinitialiser le store sans que cette fin de nettoyage ne l'efface.
+		const conversationIds = [...this.messages.keys()];
 
-		// Clear all state
 		this.messages.clear();
 		this.conversationsMap.clear();
 		this.hasMore.clear();
@@ -1900,6 +1895,15 @@ class ChatStore {
 		this.supabase = null;
 		this.userId = null;
 		this.currentUser = null;
+
+		// Unsubscribe from all active conversations
+		for (const conversationId of conversationIds) {
+			try {
+				await this.unsubscribeFromConversation(conversationId);
+			} catch (error) {
+				logger.error('Error unsubscribing during cleanup', { conversationId, error });
+			}
+		}
 
 		logger.info('Chat store cleanup complete');
 	}

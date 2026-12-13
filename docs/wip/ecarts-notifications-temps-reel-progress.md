@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-13, avant toute PR._
 
-- **État** : phase 0 posée à David (5 questions), aucun code écrit. Les 7 écarts sont vérifiés vrais dans le code (voir Journal).
-- **Prochaine action** : attendre les réponses, puis tests rouges → corrections → une PR.
-- **En attente de David** : réponses de la phase 0 (section « Phase 0 » ci-dessous).
+- **État** : phase 0 validée le 2026-12-13 (section « Phase 0 »), code en cours.
+- **Prochaine action** : tests rouges → corrections → une PR.
+- **En attente de David** : rien.
 - **Pièges en cours** : L153 demande une mesure sur la pile de test (verrou `supabase-test`) avant tout changement.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-temps-reel` · `fix/ecarts-notifications-temps-reel`.
 
@@ -28,4 +28,11 @@ E104, L156, L187, L153, M61, L155, V252 (lignes au registre).
 
 ## Phase 0
 
-Questions posées à David le 2026-12-13 (réponses à recopier ici).
+Questions posées à David le 2026-12-13, validées le jour même (« je valide », sur mes recommandations) :
+
+1. **E104, L156** : compteur = vrai nombre ; erreur HTTP → l'ancienne valeur reste (notifications et messages).
+2. **L187** : abonnement `notifications` **sans filtre**, la RLS décide qui reçoit quoi ; test d'intégration : un élève non visé ne reçoit rien.
+3. **V252** : `presenceManager.init` avant `loadFriendships`.
+4. **M61** : brancher `AchievementNotifications` (toast « Succès débloqué » en direct). Moment du toast non tranché → le choix qui ne change rien : affiché tout de suite, pas de report en fin d'activité.
+
+Sans question : L155 (quitter le canal du chat au démontage), L153 (mesurer d'abord, rien changer sans montrer la mesure).
