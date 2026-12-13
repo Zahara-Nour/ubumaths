@@ -34,7 +34,7 @@
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
- *          logarithme-erreurs-tspe, series-2de-information
+ *          logarithme-erreurs-tspe, series-2de-information, ajustement-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -553,6 +553,27 @@ const BINOMIALE_ERREURS_TCOMP: readonly string[] = [
 	'f3e68e4b-9855-4e91-bc0d-7363b7650b86' // 2 « Tableau croisé : probabilité de A sachant B »
 ];
 
+const AJUSTEMENT_ERREURS_TCOMP: readonly string[] = [
+	'007822c5-baf3-49d7-afcc-40fad51bc13c', // T_TECHNO « Effectuer un changement de variable et représenter le nuage »
+	'17f35a67-b665-4c4c-9ebf-f0b413ca43d9', // T_COMP « Ajustement par changement de variable z = ln(y) »
+	'1c65d58e-8596-4e11-b917-6c8a86d8ef0f', // T_COMP,1_TECHNO,1_GEN « Statistique à deux variables : coordonnées du point moyen »
+	'43f1fd84-e598-416a-9df0-1fbeda3ffeba', // T_TECHNO « Chercher le couple (a ; b) qui minimise la somme des carrés »
+	'4f328c8c-16c8-40b0-b192-bc2eaa94a867', // 1_GEN,1_TECHNO,T_COMP « Le point moyen d'un nuage de points »
+	'68ee10e5-d587-493e-b2cb-75b0e124708b', // T_TECHNO « Conjecturer une relation linéaire entre de nouvelles variables »
+	'7461bb44-6811-4f56-9397-6fb3ff82c1b9', // 1_GEN,1_TECHNO,T_COMP « Lire un nuage de points »
+	'7d6cf480-b062-4e45-a593-2e85fbeb28b3', // 2,1_SPE,1_GEN,1_TECHNO « Pente d'une droite passant par deux points »
+	'7f308eb4-40f9-408e-9c71-012464d0f79d', // 2 « Équation réduite d'une droite »
+	'80850db7-d658-4789-b273-bb73635e245d', // T_TECHNO « Ajustement affine après un changement de variable »
+	'82ba1365-0c8f-4d04-bce2-4c314748e291', // 2 « Interpréter un quartile »
+	'a4de4154-a681-48b9-802a-f5f1b9df6fb9', // 2 « Moyenne après l'ajout ou le retrait d'une valeur »
+	'a573d517-be46-442b-a298-03469d286e79', // T_COMP,1_TECHNO,1_GEN « Droite de régression donnée par la calculatrice : estimer une valeur »
+	'ba0925ce-e338-4a87-91f5-270c55329e0b', // 2 « Linéarité de la moyenne »
+	'd0970fef-774d-4727-8f32-e118b732d9da', // T_COMP « Le rapport interdécile D9 / D1 »
+	'e65efb64-9fc9-4d2c-8e3b-8585bd52130a', // T_COMP « Déterminer une droite de régression »
+	'f5585668-2ec1-45d1-a279-d82f45903926', // 1_SPE,1_TECHNO,2 « Lire l'équation réduite d'une droite sur un graphique »
+	'f88cc70d-a12d-4481-8943-f0532fabd647' // T_TECHNO « Somme des carrés des écarts à une droite »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -659,6 +680,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-information': {
 		dossier: 'scripts/questions/2-series-information-publies',
 		cibles: SERIES_2DE_INFORMATION
+	},
+	'ajustement-erreurs-tcomp': {
+		dossier: 'scripts/questions/tcomp-series-ajustement-erreurs',
+		cibles: AJUSTEMENT_ERREURS_TCOMP
 	}
 };
 
