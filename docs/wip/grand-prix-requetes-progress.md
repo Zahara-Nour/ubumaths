@@ -2,17 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ouverture du chantier (aucun code)._
+_Mis à jour le 2026-12-13, après #3977._
 
-- **État** : worktree créé, **mesure faite** (section « Mesure du 2026-12-13 »). Rien de codé.
-- **Prochaine action** : PR C (profil lu une fois, relecture des 12 s allégée, sans migration),
-  en cours ; puis le doublon (petite fonction en base, serveur seul), puis A, puis remesurer.
-- **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
-  mesure qui suivra A (décision du 2026-12-13). Leviers 3 et 4 (sécurité) toujours à lui.
-- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Migration →
-  question d'accès d'abord (« qui pourra lire quoi, qu'il ne pouvait pas lire avant ? »). Mesure
-  locale = nombres d'appels fiables, durées non (la prod est bien plus lente).
-- **Worktree / branche** : `ubumaths-wt-grand-prix-requetes` / `perf/grand-prix-requetes`.
+- **État** : mesure faite ; **C mergée (#3977)** : profil lu une fois par requête (`requireAuth`
+  réutilise celui du hook), relecture élève 6 → 4 appels, tableau du prof 9 → 4. Pas en prod
+  (aucun `deploy:prod` demandé).
+- **Prochaine action** : le doublon des cartes de révision, par une fonction en base réservée au
+  serveur (`insert … on conflict … do nothing` sur l'index partiel `uq_srs_cards_deck_template`) :
+  nouveau worktree `ubumaths-wt-grand-prix-requetes` depuis `origin/main`, tests d'intégration
+  rouges sans la migration, `security-auditor`. Puis A, puis remesurer.
+- **En attente de David** : rien. Question d'accès du doublon tranchée le 2026-12-13 (serveur
+  seul, personne ne lit ni n'écrit rien de plus). Report des cartes à la fin de la course : à
+  décider APRÈS la mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
+- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Un test
+  serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals` (79 tests
+  rouges en CI sur #3977) : lancer la suite serveur ENTIÈRE avant d'ouvrir une PR qui touche
+  l'auth. L'upsert PostgREST sur l'index partiel reste à essayer sur la pile de test.
+- **Worktree / branche** : aucun (retiré après #3977).
 
 ## Pourquoi
 
