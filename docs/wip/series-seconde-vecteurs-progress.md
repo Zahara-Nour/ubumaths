@@ -193,3 +193,4 @@ Préparation : ses deux modèles de 3e n'ont que des choix (aucune case d'écrit
   page.
 - 2026-12-13 : découpage et composition validés par David (« oui »), avec les quatre recommandations ; phase 0 du lot
   proposée.
+- 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree ouvert.
