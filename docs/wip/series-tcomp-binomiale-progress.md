@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée (aucune PR encore)._
+_Mis à jour le 2026-12-13, lot en cours d'écriture (aucune PR encore)._
 
-- **État** : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée · **Prochaine action** :
-  sa validation, puis worktree, générateur du lot (12 neufs + 44 publiés complétés d'erreurs prévues) · **En
-  attente de David** : validation de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun
-  (journal sur `main`) ; `../ubumaths-wt-series-tcomp-binomiale` au premier fichier hors `docs/`.
+- **État** : phase 0 validée (« oui ») ; 12 modèles neufs écrits, vérifiés (`question:specs` 12/12 sans
+  avertissement), essayés en local ; erreurs prévues des 44 publiés en cours (3 générateurs `-erreurs-p1/2/3.py`) ·
+  **Prochaine action** : vérifier les 44, PR du lot (12 neufs + lot `binomiale-erreurs-tcomp` de
+  `update-published-questions.ts`) · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-tcomp-binomiale`, `feat/series-tcomp-binomiale`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -78,7 +79,7 @@ Une série dépasse nettement la dizaine : Loi binomiale · Applications (12), q
 (série Algorithmes gardée) ; **2. oui** (`niveauxAcceptes: ["2", "1_SPE", "T_SPE"]`) ; **3. oui** (Préparation,
 `niveauxPreparation: ["1_SPE"]`) ; **4. oui** (partie 3) ; **5. oui** (bilans 1 et 2 sous « Probabilités »).
 
-## Lot des modèles : phase 0 (proposée le 2026-12-13)
+## Lot des modèles : phase 0 (proposée et validée le 2026-12-13)
 
 **12 modèles neufs**, brouillons, `grades: ['T_COMP']`, **un point par modèle** (tous de Tle comp.). Cartes =
 `courseCard`, chacune un modèle à part ; Méthodes = choix simple ou étapes à ranger, sans calcul ; chaque variation
@@ -164,7 +165,22 @@ David), trois par case sans erreur, rien d'autre ne change :
 Les messages d'erreur sont recopiés tels que `question:specs` les « obtient » ; une case où aucune erreur d'élève
 ne se prévoit est nommée dans le journal.
 
+## Lot écrit (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tcomp-binomiale.py` → `scripts/questions/tcomp-series-binomiale/` (12
+  modèles). Ordre affiché des étapes à ranger (D2, F1) relu par `ranger-attendus.ts` : `3, 0, 1, 2`.
+- `question:specs` 12/12 importables, sans avertissement, après deux retouches : messages d'erreurs prévues
+  recopiés sous leur forme réécrite (`$p \left( 1 - p \right)$`, `$E \left( X \right) = p$`), `$` manquant
+  autour d'un `\textcolor` de F2 (variations 1 et 3).
+- Titres absents de la prod (MCP, lecture seule) ; `create-questions` en simulation : 12 à créer ; créés en
+  base locale (copie, scratchpad) ; aperçus admin (`pnpm voir --chrome`, port 5177) de A1, A2, D2, D3, E1, F2, G1 :
+  0 erreur de console.
+- Instantané des 44 publiés : `scripts/questions/tcomp-series-binomiale-publies/` (export de prod) ; sortie
+  `scripts/questions/tcomp-series-binomiale-erreurs/`, lot `binomiale-erreurs-tcomp` ajouté à
+  `update-published-questions.ts`.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 validée (« oui ») ; worktree ouvert ; 12 modèles neufs écrits et vérifiés ; erreurs prévues des 44 publiés en cours.

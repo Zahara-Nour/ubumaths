@@ -1,0 +1,142 @@
+{
+	"migration": "supabase/migrations/20261213090748_questions_3_series_thales_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "de54d03a-64d3-49a7-b311-f484976bb408",
+			"title": "Réciproque de Thalès : des rapports égaux, mais l'ordre des points",
+			"fichier": "A1-reciproque-ordre-des-points.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "7fc56218-eb1a-4382-9053-370a7b51d682",
+			"title": "Cours : énoncer le théorème de Thalès",
+			"fichier": "C1-cours-carte-theoreme-de-thales.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-022"]
+		},
+		{
+			"id": "c646fc38-e800-43ae-8608-55a10e0edd05",
+			"title": "Cours : vrai ou faux sur l'égalité de Thalès",
+			"fichier": "C2-cours-vrai-faux-egalite-de-thales.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-059"]
+		},
+		{
+			"id": "f1c78465-bece-44c1-8957-25e665328d25",
+			"title": "Cours : réciproque et contraposée du théorème de Thalès",
+			"fichier": "C3-cours-carte-reciproque-et-contraposee.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "884c6865-89d7-47e7-9fe5-cd137aab37d3",
+			"title": "Cours : vrai ou faux sur la réciproque et la contraposée de Thalès",
+			"fichier": "C4-cours-vrai-faux-reciproque.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "d5f60197-89cd-4f6e-be12-3a2888f477eb",
+			"title": "Méthode : choisir l'égalité de Thalès qui donne la longueur cherchée",
+			"fichier": "M1-methode-quelle-egalite-ecrire.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "335456c8-d26a-4a8f-95d2-4a5ffd02948e",
+			"title": "Méthode : la longueur AB n'est pas donnée, par quoi commencer",
+			"fichier": "M2-methode-calculer-ab-d-abord.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "064cabef-b554-4992-8135-626c3e28c7d5",
+			"title": "Méthode : calculer une longueur avec Thalès, étape par étape",
+			"fichier": "M3-methode-ranger-calcul-de-mn.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "f338e6ed-c7e4-4e66-a252-fb8e5aa11f80",
+			"title": "Méthode : ce qu'il faut savoir avant d'écrire l'égalité de Thalès",
+			"fichier": "M4-methode-hypotheses-de-thales.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-022"]
+		},
+		{
+			"id": "7a05fbcd-939e-45c0-9d0f-0511111c1b2d",
+			"title": "Méthode : théorème, réciproque ou contraposée de Thalès",
+			"fichier": "M5-methode-quelle-propriete-de-thales.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "4bcfff83-b697-4415-a6a3-e661a1284ea4",
+			"title": "Méthode : prouver que deux droites sont parallèles avec Thalès, étape par étape",
+			"fichier": "M6-methode-ranger-prouver-parallelisme.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "9b3a18a0-9679-48a2-8c96-6e013d57d283",
+			"title": "Méthode : comparer deux rapports de longueurs",
+			"fichier": "M7-methode-comparer-deux-rapports.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "réciproque",
+			"points": ["3-055"]
+		},
+		{
+			"id": "871db90b-e977-4182-b5e7-f6bba700eecb",
+			"title": "Problème : mesurer une hauteur grâce à son ombre",
+			"fichier": "P1-probleme-hauteur-par-l-ombre.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "11cadd9d-1b9c-4c0e-8cdd-e68c2be8d391",
+			"title": "Problème : mesurer la largeur d'une rivière avec Thalès",
+			"fichier": "P2-probleme-largeur-d-une-riviere.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		},
+		{
+			"id": "3482fda5-630f-4619-80fd-4afe49ee1e6f",
+			"title": "Problème : une barre parallèle, charpente et toboggan",
+			"fichier": "P3-probleme-charpente-et-toboggan.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-060"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
