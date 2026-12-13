@@ -4,6 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { citedWorksheets, isCitationOnly } from '../homework-citations';
 import {
+	assessmentLineContent,
 	blocklyLineContent,
 	worksheetLineContent,
 	worksheetReferenceLabel
@@ -60,6 +61,22 @@ describe('blocklyLineContent (mon-travail PR 4)', () => {
 	it('avec du texte en plus : ligne mixte ; sans titre : « Exercice Blocs »', () => {
 		const line = blocklyLineContent(ID, '  ', '  puis l’adapter  \n\n');
 		expect(line).toBe(`[[blockly_exercise:${ID.toLowerCase()}|Exercice Blocs]]\npuis l’adapter`);
+		expect(isCitationOnly(line)).toBe(false);
+	});
+});
+
+describe('assessmentLineContent (mon-travail PR 6)', () => {
+	const ID = 'ABCDEF12-3456-4789-8abc-def012345678';
+
+	it('la référence seule : la ligne ne fait que citer, titre nettoyé de [ ] |', () => {
+		const line = assessmentLineContent(ID, 'Contrôle [n° 2] | bis');
+		expect(line).toBe(`[[assessment:${ID.toLowerCase()}|Contrôle n° 2 bis]]`);
+		expect(isCitationOnly(line)).toBe(true);
+	});
+
+	it('avec du texte en plus : ligne mixte ; sans titre : « Contrôle »', () => {
+		const line = assessmentLineContent(ID, '  ', '  revoir les fiches  \n\n');
+		expect(line).toBe(`[[assessment:${ID.toLowerCase()}|Contrôle]]\nrevoir les fiches`);
 		expect(isCitationOnly(line)).toBe(false);
 	});
 });

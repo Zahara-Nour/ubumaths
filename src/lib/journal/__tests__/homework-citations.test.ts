@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { citedBlocklyExercises, citedWorksheets, isCitationOnly } from '../homework-citations.ts';
+import {
+	citedAssessments,
+	citedBlocklyExercises,
+	citedWorksheets,
+	isCitationOnly
+} from '../homework-citations.ts';
 
 const F1 = '11111111-1111-4111-8111-111111111111';
 const F2 = '22222222-2222-4222-8222-222222222222';
@@ -8,6 +13,7 @@ const S1 = '44444444-4444-4444-8444-444444444444';
 const B1 = '55555555-5555-4555-8555-55555555555A';
 const B2 = '66666666-6666-4666-8666-666666666666';
 
+const controle = (id: string) => `[[assessment:${id}|Contrôle ${id.slice(0, 2)}]]`;
 const blocs = (id: string) => `[[blockly_exercise:${id}|Blocs ${id.slice(0, 2)}]]`;
 
 const fiche = (id: string, selection = '') =>
@@ -106,5 +112,35 @@ describe('citedBlocklyExercises', () => {
 	it('ignore les fiches et les autres références ; texte vide : rien', () => {
 		expect(citedBlocklyExercises(`${fiche(F1)} [[series:${S1}|Série]]`)).toEqual([]);
 		expect(citedBlocklyExercises(null)).toEqual([]);
+	});
+});
+
+describe('contrôles cités (mon-travail PR 6)', () => {
+	const C1 = '77777777-7777-4777-8777-77777777777A';
+	const C2 = '88888888-8888-4888-8888-888888888888';
+
+	it('un contrôle seul, ou avec une fiche et un exercice Blocs : la ligne ne fait que citer', () => {
+		expect(isCitationOnly(controle(C1))).toBe(true);
+		expect(isCitationOnly(`${controle(C1)}, ${fiche(F1)}, ${blocs(B1)}`)).toBe(true);
+	});
+
+	it('un contrôle + du texte : ligne mixte', () => {
+		expect(isCitationOnly(`Réviser pour ${controle(C1)}`)).toBe(false);
+	});
+
+	it('une série citée n’est pas un contrôle suivi : la ligne n’est pas automatique', () => {
+		expect(isCitationOnly(`${controle(C1)} [[series:${S1}|Série]]`)).toBe(false);
+	});
+
+	it('citedAssessments : une fois chacun, en minuscules, dans l’ordre du texte', () => {
+		expect(citedAssessments(`${controle(C2)} puis ${controle(C1)} et ${controle(C2)}`)).toEqual([
+			C2,
+			C1.toLowerCase()
+		]);
+	});
+
+	it('citedAssessments ignore les fiches et les autres références ; texte vide : rien', () => {
+		expect(citedAssessments(`${fiche(F1)} [[series:${S1}|Série]]`)).toEqual([]);
+		expect(citedAssessments(null)).toEqual([]);
 	});
 });

@@ -23,6 +23,11 @@
 	texte et « Pas encore ouvert par ton professeur » ; « Réussi » (ou
 	« 1 / 2 exercices Blocs réussis ») quand c'est le cas.
 
+	Contrôles cités (mon-travail PR 6) : même règle. Le lien mène aux résultats ou à la
+	passation s'il est donné à l'élève (à sa classe ou à lui), sinon du texte et « Pas encore
+	donné par ton professeur » ; « Fait » (ou « 1 / 2 contrôles faits ») quand au moins une
+	tentative est terminée.
+
 	Coche : la case change tout de suite ; le serveur enregistre ; en cas
 	d'échec, message « La coche n'a pas été enregistrée » et retour à l'état
 	précédent. En cas de succès, la page se recharge pour ranger la carte
@@ -51,6 +56,12 @@
 
 	const cited = $derived(item.citedWorksheets);
 	const blocks = $derived(item.citedBlocks);
+	const controls = $derived(item.citedAssessments);
+	const controlsLabel = $derived.by(() => {
+		if (!controls || controls.done === 0) return null;
+		if (controls.done === controls.total && controls.total === 1) return 'Contrôle fait';
+		return `${controls.done} / ${controls.total} contrôles faits`;
+	});
 	const automatic = $derived(Boolean(item.homeworkAutomatic));
 	const blocksLabel = $derived.by(() => {
 		if (!blocks || blocks.solved === 0) return null;
@@ -125,7 +136,12 @@
 	<div class="min-w-0 text-sm" class:text-muted-foreground={item.status === 'done'}>
 		<JournalContent
 			content={item.content}
-			links={{ role: 'student', worksheetLinks: cited?.links, blocklyLinks: blocks?.links }}
+			links={{
+				role: 'student',
+				worksheetLinks: cited?.links,
+				blocklyLinks: blocks?.links,
+				assessmentLinks: controls?.links
+			}}
 		/>
 	</div>
 
@@ -140,6 +156,12 @@
 		</p>
 	{/if}
 
+	{#if controls?.notGiven}
+		<p class="text-xs text-muted-foreground" data-testid="homework-assessments-not-given">
+			Pas encore donné par ton professeur
+		</p>
+	{/if}
+
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<p class="flex items-center gap-1 text-xs text-muted-foreground">
 			<Clock class="h-3 w-3 flex-shrink-0" />
@@ -148,6 +170,9 @@
 		<div class="flex items-center gap-3">
 			{#if blocksLabel}
 				<Badge variant="outline" data-testid="homework-blocks-solved">{blocksLabel}</Badge>
+			{/if}
+			{#if controlsLabel}
+				<Badge variant="outline" data-testid="homework-assessments-done">{controlsLabel}</Badge>
 			{/if}
 			{#if progressLabel}
 				<span class="text-xs text-muted-foreground" data-testid="homework-progress">

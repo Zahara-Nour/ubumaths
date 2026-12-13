@@ -26,6 +26,9 @@ const UNTITLED = 'Fiche';
 /** Libellé d'un exercice Blocs sans titre. */
 const UNTITLED_BLOCKLY = 'Exercice Blocs';
 
+/** Libellé d'un contrôle sans titre. */
+const UNTITLED_ASSESSMENT = 'Contrôle';
+
 /** Longueur maximale du texte en plus (même ordre que les lignes du cahier). */
 export const MAX_EXTRA_TEXT = 1000;
 
@@ -65,6 +68,22 @@ export function blocklyLineContent(
 	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
 	return citationLine(
 		`[[blockly_exercise:${exerciseId.toLowerCase()}|${label || UNTITLED_BLOCKLY}]]`,
+		extraText
+	);
+}
+
+/**
+ * La ligne d'un contrôle (mon-travail PR 6) : sa référence (id de l'ÉVALUATION), puis le texte
+ * en plus du prof.
+ */
+export function assessmentLineContent(
+	evaluationId: string,
+	title: string | null | undefined,
+	extraText = ''
+): string {
+	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
+	return citationLine(
+		`[[assessment:${evaluationId.toLowerCase()}|${label || UNTITLED_ASSESSMENT}]]`,
 		extraText
 	);
 }

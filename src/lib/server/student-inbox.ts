@@ -22,6 +22,7 @@ import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
 import { contentForReader } from '#lib/resources/references.ts';
 import { journalContentPreview } from '#lib/journal/content.ts';
 import {
+	citedAssessments,
 	citedBlocklyExercises,
 	citedWorksheets,
 	isCitationOnly
@@ -31,6 +32,7 @@ import {
 	readStudentHomeworkWorksheets
 } from '#lib/server/journal-homework-worksheets.ts';
 import { readStudentHomeworkBlocks } from '#lib/server/journal-homework-blockly.ts';
+import { readStudentHomeworkAssessments } from '#lib/server/journal-homework-assessments.ts';
 
 const logger = createServerLogger('server/student-inbox');
 
@@ -866,7 +868,7 @@ export function homeworkDueAt(dueDate: string | null): string | null {
 }
 
 /**
- * « Fait » d'une ligne qui ne fait que citer : chaque partie citée (fiches, Blocs) faite ; la
+ * « Fait » d'une ligne qui ne fait que citer : chaque partie citée (fiches, Blocs, contrôles) faite ; la
  * date est la plus récente. Une partie absente (rien de ce type cité) ne compte pas.
  */
 function automaticDoneAt(parts: readonly ({ doneAt: string | null } | undefined)[]): string | null {
@@ -900,7 +902,7 @@ async function fetchHomeworkItems(
 	}
 	if (rows.length === 0) return [];
 
-	const [hide, cited, blocks] = await Promise.all([
+	const [hide, cited, blocks, assessments] = await Promise.all([
 		assessmentMaskFor(
 			supabase,
 			rows.map((row) => row.content)
@@ -912,7 +914,9 @@ async function fetchHomeworkItems(
 			rows.map((row) => row.homeworkId)
 		),
 		// Exercices Blocs cités : ouverts ou non, réussis ou non (mon-travail PR 4)
-		readStudentHomeworkBlocks(supabase, userId, rows)
+		readStudentHomeworkBlocks(supabase, userId, rows),
+		// Contrôles cités : donnés ou non, faits ou non (mon-travail PR 6)
+		readStudentHomeworkAssessments(supabase, userId, rows)
 	]);
 
 	return rows.flatMap((row) => {
@@ -920,18 +924,31 @@ async function fetchHomeworkItems(
 		if (content === null) return [];
 		const worksheets = cited.get(row.homeworkId);
 		const blocklyExercises = blocks.get(row.homeworkId);
+		const citedControls = assessments.get(row.homeworkId);
 		// Ligne qui ne fait que citer des fiches et des exercices Blocs : « fait »
 		// quand tous le sont, la coche de l'élève ne compte pas (point 4 ; PR 4,
 		// point 2). Sinon, sa coche.
 		// Le texte décide : une ligne qui ne fait que citer n'a jamais de case, même si une
 		// lecture a échoué (elle reste alors « à faire », l'élève ne peut pas cocher à sa place)
 		const automatic = isCitationOnly(row.content);
+		// Une seule carte (PR 6, Q29) : une ligne qui ne fait que citer des contrôles, tous donnés
+		// et publiés, n'a pas de carte à part : la carte de chaque contrôle est déjà là, avec son
+		// échéance. Une ligne qui cite aussi autre chose, ou du texte, garde la sienne.
+		if (
+			automatic &&
+			citedControls?.cardsShown &&
+			citedWorksheets(row.content).length === 0 &&
+			citedBlocklyExercises(row.content).length === 0
+		) {
+			return [];
+		}
 		// Une partie citée mais illisible (lecture en échec) compte « à faire »
 		const unread = { doneAt: null };
 		const doneAt = automatic
 			? automaticDoneAt([
 					citedWorksheets(row.content).length > 0 ? (worksheets ?? unread) : undefined,
-					citedBlocklyExercises(row.content).length > 0 ? (blocklyExercises ?? unread) : undefined
+					citedBlocklyExercises(row.content).length > 0 ? (blocklyExercises ?? unread) : undefined,
+					citedAssessments(row.content).length > 0 ? (citedControls ?? unread) : undefined
 				])
 			: row.doneAt;
 		return [
@@ -954,6 +971,17 @@ async function fetchHomeworkItems(
 								notOpen: blocklyExercises.notOpen,
 								solved: blocklyExercises.solved,
 								total: blocklyExercises.total
+							}
+						}
+					: {}),
+				...(citedControls
+					? {
+							citedAssessments: {
+								automatic,
+								links: citedControls.links,
+								notGiven: citedControls.notGiven,
+								done: citedControls.done,
+								total: citedControls.total
 							}
 						}
 					: {}),
