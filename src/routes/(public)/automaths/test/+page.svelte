@@ -2,8 +2,13 @@
 	import { page } from '$app/state';
 	import { practiceReturn } from '#lib/navigation/return-links.ts';
 	import { goto, replaceState } from '$app/navigation';
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy, onMount, tick } from 'svelte';
 	import { enterBrowserFullscreen, exitBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
+	import {
+		KEYBOARD_CLOSE_SPACE,
+		scrollAboveKeyboard,
+		watchMathKeyboard
+	} from '#lib/utils/series-keyboard.ts';
 	import { buildSeriesItems, seriesSeedSequence } from '#lib/questions/series-items.ts';
 	import { isCourseCard, seriesFormExcludesCourseCards } from '#lib/questions/course-card.ts';
 	import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
@@ -588,6 +593,34 @@
 	onDestroy(() => {
 		exitBrowserFullscreen();
 	});
+
+	/**
+	 * Clavier de maths ouvert (écart E102) : place réservée en bas du calque (clavier et
+	 * bouton « Fermer le clavier »), 0 quand il est fermé. MathLive allonge le bas du
+	 * `body`, qui ne défile pas : sans elle, « Valider » restait sous le clavier.
+	 */
+	let keyboardSpace = $state(0);
+	let fullscreenLayer = $state<HTMLElement | null>(null);
+
+	$effect(() =>
+		watchMathKeyboard((height) => {
+			keyboardSpace = height > 0 ? Math.round(height + KEYBOARD_CLOSE_SPACE) : 0;
+		})
+	);
+
+	/** Fait remonter la case qui a le focus et le « Valider » de sa carte au-dessus du clavier */
+	async function keepFocusedAboveKeyboard() {
+		await tick();
+		const focused = document.activeElement;
+		if (keyboardSpace === 0 || !fullscreenLayer || !focused || !fullscreenLayer.contains(focused))
+			return;
+		scrollAboveKeyboard(fullscreenLayer, focused, window.innerHeight - keyboardSpace);
+	}
+
+	// Clavier ouvert ou redimensionné : la carte remonte une fois la place réservée
+	$effect(() => {
+		if (keyboardSpace > 0) void keepFocusedAboveKeyboard();
+	});
 </script>
 
 <svelte:head>
@@ -596,7 +629,13 @@
 
 <!-- Plein écran « niveau 2 » (panier-test-ux, décision 3) : la série couvre l'en-tête et
      le menu du site, toutes formes confondues, comme l'Atelier en plein écran -->
-<div class="series-fullscreen" data-testid="series-fullscreen">
+<div
+	class="series-fullscreen"
+	data-testid="series-fullscreen"
+	bind:this={fullscreenLayer}
+	style:--keyboard-space="{keyboardSpace}px"
+	onfocusin={keepFocusedAboveKeyboard}
+>
 	<div class="container mx-auto max-w-6xl px-4 py-8">
 		{#if isLoading}
 			<!-- Loading state -->
@@ -766,14 +805,15 @@
 <style>
 	/* Par-dessus l'en-tête et le menu (z-index 50, comme `.atelier.plein-ecran`) ; les
 	   menus, fenêtres et toasts, rendus à la fin du `body`, passent encore devant.
-	   La série défile dans le calque ; marges de l'encoche de l'iPhone respectées */
+	   La série défile dans le calque ; marges de l'encoche de l'iPhone respectées, et en
+	   bas la place du clavier de maths quand il est ouvert (E102) */
 	.series-fullscreen {
 		position: fixed;
 		inset: 0;
 		z-index: 50;
 		overflow-y: auto;
 		background: var(--color-background);
-		padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
-			env(safe-area-inset-left);
+		padding: env(safe-area-inset-top) env(safe-area-inset-right)
+			calc(env(safe-area-inset-bottom) + var(--keyboard-space, 0px)) env(safe-area-inset-left);
 	}
 </style>

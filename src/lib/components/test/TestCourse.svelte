@@ -56,6 +56,7 @@
 	import type { MathouNews } from '#lib/mathoux/news.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import { automathsQuitLink, CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { CheckCircle2, ArrowUp } from '@lucide/svelte';
@@ -365,13 +366,17 @@
 					<div class="flex flex-wrap items-center justify-between gap-4">
 						<!-- Left: Back button and title -->
 						<div>
-							<BackLink
-								href={quit.href}
-								label="Quitter"
-								kind="quit"
-								confirmLeave={quit.confirmLeave}
-								class="mb-0"
-							/>
+							<div class="flex items-center gap-2">
+								<BackLink
+									href={quit.href}
+									label="Quitter"
+									kind="quit"
+									confirmLeave={quit.confirmLeave}
+									class="mb-0"
+								/>
+								<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+								<EasyReadingToggle />
+							</div>
 							<div>
 								<h1 class="font-bold">Course aux nombres</h1>
 								<p class="text-sm text-muted-foreground">
