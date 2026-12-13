@@ -36,10 +36,16 @@ développement faux, dérivée fausse. Ouvert par David le 2026-12-13.
 
 ## 3. Phase 0 (à faire)
 
-1. **Relevé des cas réels** (MCP Supabase en lecture seule ; ni nom ni identifiant d'élève dans le
-   journal) : réponses fausses **en expression** gardées dans `test_answers` et
-   `skill_attempts.answer_parts` (énoncé rejoué par `generateInstance` + `seed`), par modèle et par
-   consigne (développer, factoriser, réduire, dériver, résoudre). Compter ce qui se répète.
+1. **Relevé des erreurs prévues** (MCP Supabase en lecture seule) : les traces d'élèves sont trop
+   minces pour servir de source (mesuré le 2026-12-13 : `skill_attempts.answer_parts`, gardées depuis
+   le 2026-12-02, 89 cases dont 12 fausses et **1** avec une lettre ; `test_answers`, 101 réponses
+   dont 46 fausses et **0** en expression). La source est le corpus des **erreurs prévues**
+   (`expectedErrors` dans `question_templates.variations`) : **592 modèles** en portent, dont
+   **~171** semblent porter sur une expression (regex grossière, à affiner). Pour chacune : la
+   consigne (développer, factoriser, réduire, dériver, résoudre), l'attendu, l'erreur écrite, la
+   relation entre les deux. Compter ce qui se répète d'un modèle à l'autre : une relation qui revient
+   dans beaucoup de modèles est une famille que le moteur peut reconnaître **sans que l'auteur
+   l'écrive**. Les traces d'élèves serviront plus tard à vérifier, quand il y en aura.
 2. Classer les erreurs trouvées en familles qu'un moteur peut reconnaître sans deviner (ex. carré d'une
    somme sans double produit, signe perdu en distribuant un −, `(uv)′ = u′v′`, terme oublié),
    et noter celles qui restent ambiguës.
