@@ -1,7 +1,7 @@
 """Ajoute les erreurs prévues (et leurs specs) aux 18 modèles publiés repris dans les séries du
 chantier series-seconde-information, exportés dans scripts/questions/2-series-information-publies/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-seconde-information-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-seconde-information-progress.md, section
 « Lot des modèles : phase 0 », « Publiés à compléter ». Seules les cases d'écriture en reçoivent
 (ni choix, ni étapes à ranger). Le juge compare la valeur : une erreur qui peut valoir la réponse
 juste pour un tirage n'est pas retenue (écarts à la phase 0 dits au journal).

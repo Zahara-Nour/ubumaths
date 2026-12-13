@@ -1,7 +1,7 @@
 """Écrit les 14 modèles neufs du chantier series-seconde-information (2de, « Mesurer une hausse ou une
 baisse : l'information chiffrée ») dans scripts/questions/2-series-information/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-seconde-information-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-seconde-information-progress.md, section
 « Lot des modèles : phase 0 », groupes A à E.
 
 Formes (comme le lot series-seconde-calcul) :

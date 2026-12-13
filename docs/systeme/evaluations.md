@@ -316,7 +316,10 @@ l'assignation s'il ne doit plus l'avoir.
 classe » : `assignEvaluation` en dernier, tout ou rien) ; l'éditeur de séance propose « Le donner à
 la classe » sous la ligne d'un contrôle publié pas encore donné (`give-assessment`, idempotent, prévient
 les élèves comme `[id]/assign`). Un contrôle donné à la classe **reste** dans « Mon travail » ; la ligne
-qui ne fait que le citer n'y a pas de carte à part. Détail : [cours-et-chapitres.md](cours-et-chapitres.md).
+qui ne fait que le citer n'y a pas de carte à part, sauf si le contrôle n'a pas de date limite (la ligne
+garde alors sa carte et sa date). **Unicité** (`20261213203607`) : un contrôle ne se donne qu'une fois à
+une classe et qu'une fois à un élève (index uniques partiels) ; un doublon → `assignEvaluation` lève 409
+« déjà donné », que « Le donner à la classe » et le raccourci lisent comme « déjà donné ». Détail : [cours-et-chapitres.md](cours-et-chapitres.md).
 
 **Archiver** (D22, 2026-12-05) : bouton « Archiver » sur un contrôle **publié** seulement
 (`setEvaluationStatus(…, 'archived', 'published')`), « Désarchiver » le remet parmi les publiés ;

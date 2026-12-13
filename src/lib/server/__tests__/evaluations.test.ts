@@ -504,6 +504,27 @@ describe('assignEvaluation — propriétaire ou admin (comme la RLS)', () => {
 		});
 	});
 
+	it('déjà donné (doublon refusé par l’index unique, 23505) : 409 « déjà donné »', async () => {
+		const f = createFakeSupabase((table, calls) => {
+			if (table === 'evaluations') {
+				return { data: called({ table, calls }, 'eq', 'id', EVALUATION) ? evaluationRow() : null };
+			}
+			return { error: { code: '23505', message: 'duplicate key value' } };
+		});
+		await expect(
+			assignEvaluation(
+				f.client,
+				EVALUATION,
+				{ class_ids: [CLASS_ID] },
+				{ id: TEACHER, isAdmin: false }
+			)
+		).rejects.toMatchObject({
+			status: 409,
+			message:
+				'Ce contrôle est déjà donné à une de ces classes ou à un de ces élèves : rien n’a été enregistré. Recharge la page.'
+		});
+	});
+
 	it('prof non propriétaire : 403', async () => {
 		await expect(
 			assignEvaluation(

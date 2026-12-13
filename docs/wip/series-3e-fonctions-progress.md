@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4030 et `db:migrate`._
+_Mis à jour le 2026-12-13, après la relecture._
 
-- **État** : 11 brouillons rangés et tagués en prod, 9 publiés mis à jour · **Prochaine action** : après la relecture,
-  `publier-lot` (simulation, puis `--publier` par David), puis le fichier des séries · **En attente de David** :
-  relecture dans `/dev/modeles?noeud=3&statut=draft` (validation 4) · **Pièges en cours** : un brouillon de 3e d'un
-  autre chantier (`27ac630c`, fonction affine) dans la même liste · **Worktree / branche** : aucun.
+- **État** : relecture validée, `publier-lot` simulé (11/11) · **Prochaine action** : fichier des séries
+  (`docs/wip/questions/series-3e-fonctions-fichier.py`), une fois les 11 publiés · **En attente de David** :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/3-series-fonctions --publier` · **Pièges en
+  cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -189,3 +189,5 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
   ni tag). #4030 mergée ; `migration list --linked` : seule `20261213203245` en attente ; `db:migrate` demandé à David.
 - 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 11 brouillons rangés et tagués (7 « Généralités sur les
   fonctions » 3-039, 3 « images et antécédents » 3-040, 1 « blocs personnalisés » 3-050). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »). `publier-lot` en simulation : 11 brouillons passent le
+  contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.

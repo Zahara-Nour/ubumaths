@@ -31,6 +31,8 @@ const E2 = '22222222-2222-4222-8222-222222222222';
 const E3 = '33333333-3333-4333-8333-333333333333';
 const E4 = '44444444-4444-4444-8444-444444444444';
 const PROF = 'prof-1';
+/** Date limite propre du contrôle : sa carte de « Mon travail » porte une date. */
+const ECHEANCE = '2026-12-20T00:00:00Z';
 const ELEVE = 'eleve-1';
 
 beforeEach(() => {
@@ -65,7 +67,7 @@ describe('readStudentHomeworkAssessments', () => {
 					evaluation_id: E1,
 					class_id: CLASSE,
 					student_id: null,
-					evaluation: { status: 'published' }
+					evaluation: { status: 'published', deadline: ECHEANCE }
 				}
 			]
 		});
@@ -80,6 +82,26 @@ describe('readStudentHomeworkAssessments', () => {
 		});
 	});
 
+	it('contrôle donné SANS date limite : la carte de la ligne reste (sa date), lien gardé', async () => {
+		const db = client({
+			assignments: [
+				{
+					id: 'ea-1',
+					evaluation_id: E1,
+					class_id: CLASSE,
+					student_id: null,
+					evaluation: { status: 'published', deadline: null }
+				}
+			]
+		});
+		const out = await readStudentHomeworkAssessments(db.client, ELEVE, [line(ref(E1))]);
+		expect(out.get('hw-1')).toMatchObject({
+			links: { [E1]: '/automaths/test?assignment=ea-1' },
+			notGiven: false,
+			cardsShown: false
+		});
+	});
+
 	it('assignation à une AUTRE classe, ou à un autre élève : pas donné', async () => {
 		const db = client({
 			assignments: [
@@ -88,14 +110,14 @@ describe('readStudentHomeworkAssessments', () => {
 					evaluation_id: E1,
 					class_id: 'autre-classe',
 					student_id: null,
-					evaluation: { status: 'published' }
+					evaluation: { status: 'published', deadline: ECHEANCE }
 				},
 				{
 					id: 'ea-2',
 					evaluation_id: E1,
 					class_id: null,
 					student_id: 'autre-eleve',
-					evaluation: { status: 'published' }
+					evaluation: { status: 'published', deadline: ECHEANCE }
 				}
 			]
 		});
@@ -141,7 +163,7 @@ describe('readStudentHomeworkAssessments', () => {
 				evaluation_id: id,
 				class_id: CLASSE,
 				student_id: null,
-				evaluation: { status: 'published' }
+				evaluation: { status: 'published', deadline: ECHEANCE }
 			})),
 			sessions: [{ evaluation_id: E1, completed_at: '2026-12-02T10:00:00Z' }]
 		});
@@ -331,6 +353,17 @@ describe('giveAssessmentToClass', () => {
 			ok: false,
 			status: 500,
 			error: 'Le contrôle n’a pas pu être donné à la classe'
+		});
+	});
+
+	it('donné entre-temps par un autre onglet (doublon refusé, 409) : déjà donné, pas une erreur', async () => {
+		mocks.assign.mockRejectedValue(
+			new EvaluationError(409, 'Ce contrôle est déjà donné à cette classe ou à cet élève')
+		);
+		expect(await giveAssessmentToClass(client({}).client, actor, CLASSE, E1)).toEqual({
+			ok: true,
+			created: false,
+			title: 'Contrôle de décembre'
 		});
 	});
 

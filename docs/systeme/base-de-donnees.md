@@ -793,7 +793,7 @@ _Vérifié le 2026-12-08._
 ### Évaluations
 
 - `evaluations` (une série, une `form`, `status`) → `evaluation_assignments` (à une classe ou un
-  élève) ; `evaluation_attempt_questions` : questions tirées et corrigées **côté serveur**
+  élève, une fois chacun : index uniques partiels, `20261213203607`) ; `evaluation_attempt_questions` : questions tirées et corrigées **côté serveur**
   ([ADR 0015](../adr/0015-evaluation-notee-correction-serveur.md)) — aucun droit pour `anon` ni
   `authenticated`, `service_role` seul. Chaque question désigne son modèle (`template_id`) ;
   l'ancienne `category_key` a été supprimée par `20261104224856_automaths_fin_ancienne_forme`

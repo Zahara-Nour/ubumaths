@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4026._
+_Mis à jour le 2026-12-13, après #4033 : chantier clos._
 
-- **État** : 14 modèles publiés ; fichier des séries `scripts/series/chapitres/2-information-chiffree.json` (20
-  séries, dont 1 Préparation) commité sur la branche, simulation verte, essai local bon · **Prochaine action** :
-  vérifier en prod, commiter les ids, PR, merge, finir (journal d'année, Préparations à revoir) · **En attente de
-  David** : `creer-series-chapitre --publier` (commande en fin de journal) · **Pièges en cours** : modèle de chapitre
-  en `draft`, lié à aucune classe (0 publication attendue) · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-information`, `feat/series-seconde-information`.
+- **État** : clos. 20 séries en prod (19 + 1 de Préparation), rattachées au modèle de chapitre, ids dans
+  `scripts/series/chapitres/2-information-chiffree.json` ; ch. 5 coché dans `docs/wip/seconde-progress.md` · **Prochaine
+  action** : aucune · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe · **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -42,7 +40,7 @@ quand d'autres variations les couvrent : v0 à v3 de `23751c95`, v0 à v2 de `5b
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-information-composition.py`](questions/series-seconde-information-composition.py)
+Données : [`questions/series-seconde-information-composition.py`](../../wip/questions/series-seconde-information-composition.py)
 (19 séries + 1 de Préparation, modèles × quantité, variations, à écrire, notes, questions). Page à cocher, une fiche
 par modèle dans l'ordre des séries : https://claude.ai/artifact/1roV6Cqf36BwD9RWJ1zBBb (capacité `db`, page brute de
 `page-a-cocher.ts` sur 36 modèles, regroupée par un script jetable du scratchpad).
@@ -221,3 +219,7 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement
   vu côté prof (iPhone, `pnpm voir`) : Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
   Écriture en prod, par David :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-seconde-information/scripts/series/chapitres/2-information-chiffree.json --publier`
+- 2026-12-13 : `creer-series-chapitre --publier` lancé par David : 20 enregistrées, 20 rattachées, 0 publication
+  (0 chapitre lié). Vérifié en prod : 20 séries, 20 rattachements au modèle, aucune sans notion ni partie, 1 en section
+  Préparation. #4033 mergée (fichier, ids, piège `docker exec -i` ajouté au skill). Aucune ligne « Préparations à
+  revoir » des niveaux suivants n'attendait ce chapitre. Chantier clos, journal archivé.
