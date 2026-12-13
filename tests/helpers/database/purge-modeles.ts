@@ -32,13 +32,14 @@ interface Queryable {
 }
 
 // Constantes
-/** Les six tables qui portent des lignes de lien, sections EN DERNIER. */
+/** Les sept tables qui portent des lignes de lien, sections EN DERNIER. */
 const LINKED_TABLES = [
 	'chapter_documents',
 	'chapter_checklist_items',
 	'chapter_exercises',
 	'chapter_worksheets',
 	'chapter_series',
+	'chapter_blockly_exercises',
 	'chapter_sections'
 ] as const;
 

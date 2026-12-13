@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, après le `db push` de David._
 
-- **État** : découpage, composition et les 4 questions validés (« je valide ») ; phase 0 du lot (11 neufs, 16 publiés
-  à compléter) proposée · **Prochaine action** : après le « oui » de David, ouvrir le worktree
-  `../ubumaths-wt-series-seconde-calcul` (branche `data/series-seconde-calcul`), écrire le lot
-  (`docs/wip/questions/series-seconde-calcul.py`, gabarit `series-seconde-arithmetique.py`), specs, essai local, PR ·
-  **En attente de David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
-  **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : 11 brouillons créés, rangés et tagués en prod (vérifié) ; 16 publiés mis à jour · **Prochaine action** :
+  relecture par David dans `/dev/modeles?noeud=2&statut=draft` (les 11 brouillons du chantier), puis `publier-lot` par
+  David, puis le fichier des séries (`scripts/series/chapitres/2-…json`) : simulation, essai local, `--publier` par
+  David, PR · **En attente de David** : la relecture des 11 brouillons · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -182,3 +181,29 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
   page.
 - 2026-12-13 : découpage et composition validés par David (« je valide »).
 - 2026-12-13 : 16 publiés relus case par case (`question:specs`) ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 du lot validée (« je valide ») ; worktree ouvert.
+- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-calcul.py`](questions/series-seconde-calcul.py)
+  → `scripts/questions/2-series-calcul/`) : specs vertes (126 specs), aucun avertissement ; simulation contre la prod :
+  11 à créer, 0 homonyme ; essai en base locale (sur une copie) : 11 brouillons, aperçu admin de C1 et M3 vu sur iPhone
+  (`pnpm voir`), 0 erreur de console (verso de la carte en miroir : artefact connu de la capture WebKit). **16 publiés**
+  ([`questions/series-seconde-calcul-publies.py`](questions/series-seconde-calcul-publies.py) →
+  `scripts/questions/2-series-calcul-publies/`, lot `series-2de-calcul` de `update-published-questions.ts`) : 90 erreurs
+  prévues, specs vertes (50 tirages par variation), simulation : 16 cibles, preuves rouges sur le contenu actuel.
+  Écarts à la phase 0 : `b1e27739` n'a que « a²√b » (b√a vaut la réponse quand a = b) ; `3cacefc5` c : « un doublement
+  de trop » au lieu du seuil M (M peut valoir la réponse, 500 → 2000) ; `f5cc8558` v1 : deux erreurs (« 3k devant x »
+  vaut la réponse pour k = 1) ; `610a25fb` v4 sans « a pris pour une solution » (même ensemble quand a = p) ;
+  `1bb39e2d`, `bfdb42c0` v0 case b : deux erreurs (« dernière ligne oubliée » vaut la réponse quand k = 2) ;
+  `3cacefc5` v0 garde son avertissement (variation hors de la série).
+- 2026-12-13 : #4001 mergée (deux conflits avec `main` sur la liste des lots, résolus) ; worktree de rangement ouvert.
+- 2026-12-13 : 11 brouillons créés en prod par David (C1 `9408c663` … M6 `6f01d6c8`, ids dans les fichiers). Migration
+  de rangement générée (`20261213144842_questions_2_series_calcul_rangement_tags.sql`), rangements conformes à la
+  phase 0 ; `migrations-rangement-tags.test.ts` vert avec (585 passés), rouge sans (5 échecs).
+- 2026-12-13 : 16 publiés mis à jour en prod par David (`series-2de-calcul`, 16/16 relus conformes).
+- 2026-12-13 : `security-auditor` : aucun finding (corps identique à la sœur de 3e hormis les données et le compte de la
+  garde ; additive, aucun accès élargi, `updated_at` préservé, rollback commenté ; prod lue : 11 brouillons sans nœud ni
+  tag, nœuds et points résolus). PR de rangement ouverte.
+- 2026-12-13 : #4009 mergée ; `migration list --linked` : seule `20261213144842` en attente ; `db:migrate` demandé à
+  David.
+- 2026-12-13 : `db:migrate` refusé (« inserted before » : `20261213135909` de `mon-travail` en attente aussi) ;
+  David a lancé `supabase db push --include-all` après un essai à blanc (les deux seules). Vérifié en prod : 11 brouillons
+  rangés et tagués comme prévu. Session `mon-travail` prévenue.

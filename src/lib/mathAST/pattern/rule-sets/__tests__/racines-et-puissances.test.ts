@@ -27,12 +27,12 @@
 import { describe, it, expect } from 'vitest';
 import { toLatex } from '../../../index';
 import { parseLatex } from '../../../parser';
-import { generatePedagogicalSimplifySteps } from '../../../pedagogical-simplify/pipeline';
+import { rewrite } from '../../../pedagogical-simplify/pipeline';
 
 const reduire = (source: string) =>
 	toLatex(
-		generatePedagogicalSimplifySteps(parseLatex(source), {
-			intent: 'reduire',
+		rewrite(parseLatex(source), {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		}).result
 	);
@@ -64,7 +64,7 @@ describe('la fusion des racines s’arrête à l’indice 2', () => {
 	});
 });
 
-// Lot 5a de simplify-carte : la dérivée de x·∛x, passée par `auto`, rendait
+// Lot 5a de simplify-carte : la dérivée de x·∛x, passée par `cleanest`, rendait
 // `∛x + x/(3|x|)` (`sqrt-square` sur ∛(x²)) — valeur fausse pour x < 0 ; et
 // `x/(3(∛x)²)` rendait `1/3` (`square-sqrt` sur (∛x)²).
 describe('√(a²) = |a|, (√a)² = a et √(a/b) = √a/√b : racine carrée seulement', () => {
@@ -87,8 +87,8 @@ describe('√(a²) = |a|, (√a)² = a et √(a/b) = √a/√b : racine carrée 
 
 	it('auto : la dérivée de x·∛x garde sa valeur', () => {
 		const result = toLatex(
-			generatePedagogicalSimplifySteps(parseLatex('\\sqrt[3]{x} + \\frac{x}{3\\sqrt[3]{x^2}}'), {
-				intent: 'auto',
+			rewrite(parseLatex('\\sqrt[3]{x} + \\frac{x}{3\\sqrt[3]{x^2}}'), {
+				toward: 'cleanest',
 				schoolLevel: 'lycee'
 			}).result
 		);
@@ -116,7 +116,7 @@ describe('ce qui ne doit pas changer', () => {
 	it.each([
 		['\\sqrt{x^2}', '\\left| x \\right|'],
 		['\\sqrt{8}', '2 \\sqrt{2}'],
-		// `reduire` finit par `tidy`, comme `simplify` : il écrit `√2/2` (avant,
+		// `reduced` finit par `tidy`, comme `simplify` : il écrit `√2/2` (avant,
 		// normalize écrivait le coefficient devant, `½√2` ; chantier simplify-carte § 33)
 		['\\frac{1}{\\sqrt{2}}', '\\dfrac{\\sqrt{2}}{2}']
 	])('%s → %s', (source, attendu) => {

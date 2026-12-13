@@ -1,0 +1,177 @@
+{
+	"id": "ddf2124e-66fe-46ed-a25b-a38557bd28a3",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > dérivée seconde",
+		"point": "TSPE-409"
+	},
+	"title": "Cours : dérivée seconde de x³, de e^(kx), d'un trinôme",
+	"description": "Choix : dérivée seconde de x³, de e^(3x), de 2x² − 5x + 1",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f(x)=x^{3}$ sur $\\mathbb{R}$. Que vaut $f''(x)$ ?\n\n```choix\n- $6x$\n- $3x^{2}$\n- $9x^{4}$\n- $6$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$f'(x)=3x^{2}$.", "$f''(x)=(f')'(x)=\\textcolor{{{color:primary.0}}}{6x}$."]
+			},
+			"hint": "Calcule d'abord $f'$, puis dérive encore."
+		},
+		{
+			"statement": "$f(x)=e^{3x}$ sur $\\mathbb{R}$. Que vaut $f''(x)$ ?\n\n```choix\n- $9e^{3x}$\n- $3e^{3x}$\n- $6e^{3x}$\n- $e^{3x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3e^{3x}$.",
+					"$f''(x)=3\\times 3e^{3x}=\\textcolor{{{color:primary.0}}}{9e^{3x}}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'$, puis dérive encore."
+		},
+		{
+			"statement": "$f(x)=2x^{2}-5x+1$ sur $\\mathbb{R}$. Que vaut $f''(x)$ ?\n\n```choix\n- $4$\n- $4x-5$\n- $4x$\n- $2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=4x-5$.",
+					"$f''(x)=\\textcolor{{{color:primary.0}}}{4}$ : la dérivée seconde d'un trinôme est constante."
+				]
+			},
+			"hint": "Calcule d'abord $f'$, puis dérive encore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "6x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f′",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : puissance montée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 6",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "9e^(3x)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 6e^(3x)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^(3x)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f′",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

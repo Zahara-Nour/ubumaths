@@ -1,0 +1,233 @@
+{
+	"id": "0b4fdef6-e457-43b5-98f7-41fe84d2820c",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": "2-273"
+	},
+	"title": "Méthode : isoler une grandeur dans une formule, quelles opérations",
+	"description": "Choisir la démarche : diviser par R, par πr², soustraire 32 puis diviser par 1,8, diviser par π puis racine (pièges : ordre inversé, soustraire, racine oubliée)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans la loi d'Ohm $U=RI$, on veut exprimer $I$ en fonction de $U$ et de $R$. Quelle démarche ?\n\n```choix\n- diviser les deux membres par $R$\n- soustraire $R$ aux deux membres\n- multiplier les deux membres par $R$\n- diviser les deux membres par $U$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est multiplié par $R$ : on fait l'opération inverse, diviser par $R$ ($R\\neq0$).",
+					"$U=RI$ donne $\\textcolor{{{color:primary.0}}}{I=\\dfrac{U}{R}}$."
+				]
+			},
+			"hint": "Quelles opérations subit la lettre cherchée, et dans quel ordre ? On les défait dans l'ordre inverse."
+		},
+		{
+			"statement": "Le volume d'un cylindre est $V=\\pi r^2h$. On veut exprimer $h$ en fonction de $V$ et de $r$. Quelle démarche ?\n\n```choix\n- diviser les deux membres par $\\pi r^2$\n- soustraire $\\pi r^2$ aux deux membres\n- diviser les deux membres par $\\pi$, puis prendre la racine carrée\n- diviser les deux membres par $2\\pi r$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$h$ est multiplié par $\\pi r^2$ : on divise par $\\pi r^2$ (non nul).",
+					"$V=\\pi r^2h$ donne $\\textcolor{{{color:primary.0}}}{h=\\dfrac{V}{\\pi r^2}}$."
+				]
+			},
+			"hint": "Quelles opérations subit la lettre cherchée, et dans quel ordre ? On les défait dans l'ordre inverse."
+		},
+		{
+			"statement": "On passe des degrés Celsius aux degrés Fahrenheit par $F=1{,}8C+32$. On veut exprimer $C$ en fonction de $F$. Quelle démarche ?\n\n```choix\n- soustraire $32$ aux deux membres, puis diviser par $1{,}8$\n- diviser les deux membres par $1{,}8$, puis soustraire $32$\n- soustraire $32$, puis multiplier par $1{,}8$\n- soustraire $1{,}8$, puis soustraire $32$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On défait les opérations dans l'ordre inverse : la dernière faite sur $C$ est « $+32$ ».",
+					"$F-32=1{,}8C$, donc $\\textcolor{{{color:primary.0}}}{C=\\dfrac{F-32}{1{,}8}}$."
+				]
+			},
+			"hint": "Quelles opérations subit la lettre cherchée, et dans quel ordre ? On les défait dans l'ordre inverse."
+		},
+		{
+			"statement": "L'aire d'un disque de rayon $r$ est $S=\\pi r^2$. On veut exprimer $r$ en fonction de $S$. Quelle démarche ?\n\n```choix\n- diviser les deux membres par $\\pi$, puis prendre la racine carrée ($r>0$)\n- diviser les deux membres par $\\pi$, et s'arrêter là\n- diviser les deux membres par $2\\pi$\n- prendre la racine carrée, puis soustraire $\\pi$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r^2=\\dfrac{S}{\\pi}$ ; un rayon est positif, donc $r$ est la racine carrée de ce nombre.",
+					"$S=\\pi r^2$ donne $\\textcolor{{{color:primary.0}}}{r=\\sqrt{\\dfrac{S}{\\pi}}}$."
+				]
+			},
+			"hint": "Quelles opérations subit la lettre cherchée, et dans quel ordre ? On les défait dans l'ordre inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser par R",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire R",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier par R",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par U",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par πr²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire πr²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine carrée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 2πr",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "soustraire puis diviser",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser puis soustraire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier par 1,8",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire 1,8",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par π puis racine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 2π",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire π",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

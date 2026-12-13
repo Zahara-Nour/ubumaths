@@ -542,7 +542,8 @@ export async function listChapterTemplates(
 				checklistItemCount: counts.checklistItemCount,
 				exerciseCount: counts.exerciseCount,
 				worksheetCount: counts.worksheetCount,
-				seriesCount: counts.seriesCount
+				seriesCount: counts.seriesCount,
+				blocklyCount: counts.blocklyCount
 			};
 		});
 

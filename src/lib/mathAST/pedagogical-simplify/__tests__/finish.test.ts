@@ -5,12 +5,12 @@
 import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { finishedUnderCondition } from '../finish';
 
 function engine(latex: string) {
-	return generatePedagogicalSimplifySteps(parseLatex(latex), {
-		intent: 'auto',
+	return rewrite(parseLatex(latex), {
+		toward: 'cleanest',
 		schoolLevel: 'lycee'
 	});
 }

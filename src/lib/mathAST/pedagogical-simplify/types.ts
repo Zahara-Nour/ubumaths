@@ -3,13 +3,13 @@
  *
  * Domain-specific types for the simplification pedagogical pipeline. Distinct
  * from the algorithmic `simplify()` orchestrator (which uses cost-fixpoint
- * over `rewrite()` and frequently produces non-pedagogical step traces — see
+ * over `rewriteToFixpoint()` and frequently produces non-pedagogical step traces — see
  * `docs/wip/simplify-stepper-progress.md` § A for the empirical analysis).
  *
  * Architecture (Option C′) :
  *
  * - The pipeline is a manual loop in the spirit of `pedagogical-arithmetic/
- *   pipeline.ts` : no `rewrite()`, no cost-fixpoint, no phantom normalize
+ *   pipeline.ts` : no `rewriteToFixpoint()`, no cost-fixpoint, no phantom normalize
  *   phases. Each step records its rule, its bindings, and the global
  *   before/after for the renderer.
  *
@@ -66,19 +66,20 @@ export type PedagogicalSimplifyCategory = (typeof ALL_PEDAGOGICAL_SIMPLIFY_CATEG
 // =============================================================================
 
 /**
- * Explicit intent of the simplification — driven by the question wording at
- * the calling site (Mode B), not heuristics.
+ * Form the expression is rewritten toward (ADR 0007 : one engine, four
+ * policies on « should we expand? ») — driven by the question wording at the
+ * calling site (Mode B), not heuristics.
  *
- * - `factoriser`  : push toward factored form (no expansion, no normalize).
- * - `developper`  : push toward expanded form (then combine-like-terms).
- * - `reduire`     : tidy up (like terms, fractions, radicals, identities) —
- *                   no factoring/expansion : `2(x+3)` stays.
- * - `auto`        : `reduire`, polynomial fractions simplified (the
- *                   factoring is shown, never kept), and expansion only if
- *                   shorter (`(x+1)²−x² → 2x+1`, but `(x+1)²` and `x²-4`
- *                   stay). Chantier simplify-carte § 33.
+ * - `factored`  : push toward factored form (no expansion, no normalize).
+ * - `expanded`  : push toward expanded form (then combine-like-terms).
+ * - `reduced`   : tidy up (like terms, fractions, radicals, identities) —
+ *                 no factoring/expansion : `2(x+3)` stays.
+ * - `cleanest`  : `reduced`, polynomial fractions simplified (the
+ *                 factoring is shown, never kept), and expansion only if
+ *                 shorter (`(x+1)²−x² → 2x+1`, but `(x+1)²` and `x²-4`
+ *                 stay). Chantier simplify-carte § 33.
  */
-export type SimplifyIntent = 'factoriser' | 'developper' | 'reduire' | 'auto';
+export type RewriteToward = 'factored' | 'expanded' | 'reduced' | 'cleanest';
 
 // =============================================================================
 // Bindings
@@ -139,11 +140,11 @@ export interface PedagogicalSimplifyStep extends BaseStep {
 /**
  * Caller-supplied options for the pedagogical simplify pipeline.
  *
- * `intent` and `schoolLevel` are required — neither has a sensible default.
+ * `toward` and `schoolLevel` are required — neither has a sensible default.
  */
 export interface PedagogicalSimplifyOptions {
 	/** Required — drives rule selection and which forms are preferred. */
-	readonly intent: SimplifyIntent;
+	readonly toward: RewriteToward;
 
 	/** Required — drives renderer vocabulary and explanation depth. */
 	readonly schoolLevel: SchoolLevel;
@@ -200,7 +201,7 @@ export interface PedagogicalSimplifyOptions {
 // =============================================================================
 
 /**
- * Output of `generatePedagogicalSimplifySteps()`.
+ * Output of `rewrite()`.
  */
 export interface PedagogicalSimplifyResult {
 	/** The simplified expression in its final pedagogical form. */

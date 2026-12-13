@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-13, après #4010._
 
-- **État** : lot des 21 modèles neufs écrit et essayé en local ; erreurs prévues des 10 publiés écrites (lot
-  `calcul-litteral-erreurs-3` de `update-published-questions.ts`) ; PR ouverte · **Prochaine action** : merge de la PR,
-  puis création des 21 brouillons en prod par David (commande dans la section « Lot écrit »), migration de rangement,
-  relecture · **En attente de David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-3e-calcul-litteral` (`data/series-3e-calcul-litteral`).
+- **État** : 21 modèles publiés ; fichier des séries mergé (#4010 : 21 séries, 121 questions, simulé et essayé en local) ·
+  **Prochaine action** : après l'écriture par David, vérifier en prod (21 séries, rattachées au modèle de chapitre), puis
+  clôture (versement du journal) · **En attente de David** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier
+scripts/series/chapitres/3-calcul-litteral.json --publier` depuis le dépôt principal · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ---
 
@@ -167,8 +167,8 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   - Publiés : « terme non réduit » et « termes croisés laissés » valent la bonne réponse (impossibles) → produit
     croisé oublié, « lettre × lettre = double » (1703620c), pris pour (a − b)² (32cf5766, a6a6c491) ; 1 ou 2 erreurs
     sûres seulement pour c32ebff9 v0, 843c3186, dcaabf69 v0, v2, v3, bfbd40fc, 962da675 (case a).
-- **Commandes pour David, après le merge** (chemins absolus du worktree, ids écrits sur la branche) :
-  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral/scripts/questions/3-series-calcul-litteral --publier`
+- **Commandes pour David, après le merge** (chemins absolus du worktree de rangement, ids écrits sur sa branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/questions/3-series-calcul-litteral --publier`
   puis, depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot calcul-litteral-erreurs-3 --publier`.
 
 ## Journal
@@ -179,3 +179,25 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   modèles proposée.
 - 2026-12-13 : phase 0 du lot validée (« je valide »), mise à jour des 10 modèles publiés comprise.
 - 2026-12-13 : lot écrit (21 neufs, 10 publiés complétés), essai local, PR ouverte.
+- 2026-12-13 : #4000 mergée. Worktree de rangement ouvert sur `origin/main`
+  (`data/series-3e-calcul-litteral-rangement`). Création des brouillons et mise à jour des publiés demandées à David.
+- 2026-12-13 : 21 brouillons créés en prod par David (A1 `9282919f` … S1 `59ab65d6`, ids dans les fichiers) ; 10 publiés
+  mis à jour (`calcul-litteral-erreurs-3`, 10/10 relus conformes). Migration de rangement générée
+  (`20261213140902_questions_3_series_calcul_litteral_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert
+  avec (575 passés), rouge sans (5 échecs). `security-auditor` : aucun finding (corps identique à la migration de
+  Thalès, prod lue : 21 brouillons sans nœud ni tag, nœuds et points résolus).
+- 2026-12-13 : #4007 mergée ; `migration list --linked` : seule `20261213140902` en attente ; `db:migrate` demandé à
+  David.
+- 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 21 brouillons rangés et tagués (2 « écriture simplifiée »
+  3-012, 1 « opposé » 3-011, 5 « développement » 3-013, 4 « factorisation » 3-054, 4 + 4 « identités remarquables »
+  3-016 / 3-058, 1 « variables et affectation » 3-047). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »). `publier-lot` en simulation : 21 brouillons passent le
+  contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
+- 2026-12-13 : 21 modèles publiés par David (`publier-lot --publier`, 21/21 relus). Fichier des séries généré
+  (`questions/series-3e-calcul-litteral-fichier.py`) : 18 séries du bloc + 3 de Préparation, 121 questions ; « Pour
+  aller plus loin » (S1) en fin de partie 2, avant le bilan, hors bilan. Simulation en prod : 21 prêtes, 0 chapitre lié.
+  Essai local (copie, modèle « Calcul littéral 3e (essai) » lié à un chapitre de « 3e (essai) », 21 brouillons locaux
+  publiés, 6 modèles absents en local retirés de la copie) : 21 enregistrées, rattachées, publiées ; relance = 0
+  écriture ; vu côté prof (`pnpm voir --compte prof`) : Préparation en tête, parties, groupes, bilans en fin de partie,
+  0 erreur de console.
+- 2026-12-13 : #4010 mergée (fichier des séries). Écriture en prod demandée à David.

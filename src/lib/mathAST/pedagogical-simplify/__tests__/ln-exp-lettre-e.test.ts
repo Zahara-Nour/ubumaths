@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
 import { simplify } from '../../index';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 
 const CASES: Array<[string, string]> = [
 	['\\ln(e^{x})', 'x'],
@@ -21,15 +21,15 @@ const CASES: Array<[string, string]> = [
 	['\\ln(e^2)', '2']
 ];
 
-// `developper` n'applique aucune identité (chantier normalize-usages, Q3) : à part
-const INTENTS = ['auto', 'reduire', 'factoriser'] as const;
+// `expanded` n'applique aucune identité (chantier normalize-usages, Q3) : à part
+const INTENTS = ['cleanest', 'reduced', 'factored'] as const;
 
 describe('ln / exp avec la lettre e (constante d’Euler)', () => {
-	for (const intent of INTENTS) {
-		describe(`intention ${intent}`, () => {
+	for (const toward of INTENTS) {
+		describe(`intention ${toward}`, () => {
 			it.each(CASES)('%s → %s', (input, expected) => {
-				const r = generatePedagogicalSimplifySteps(parseLatex(input), {
-					intent,
+				const r = rewrite(parseLatex(input), {
+					toward,
 					schoolLevel: 'lycee'
 				});
 				expect(toLatex(r.result)).toBe(expected);
@@ -40,8 +40,8 @@ describe('ln / exp avec la lettre e (constante d’Euler)', () => {
 	describe('intention developper : rien à développer, la lettre lue comme e', () => {
 		it.each(CASES)('%s reste', (input) => {
 			const node = parseLatex(input);
-			const r = generatePedagogicalSimplifySteps(node, {
-				intent: 'developper',
+			const r = rewrite(node, {
+				toward: 'expanded',
 				schoolLevel: 'lycee'
 			});
 			expect(r.result).toBe(node);
@@ -56,15 +56,15 @@ describe('ln / exp avec la lettre e (constante d’Euler)', () => {
 	});
 });
 
-// Décision de David (2026-10-10) : `factoriser` calcule un produit de deux
+// Décision de David (2026-10-10) : `factored` calcule un produit de deux
 // nombres (aucune de ses règles ne décompose un entier, rien n'est défait).
 describe('factoriser calcule nombre × nombre', () => {
 	it.each([
 		['2\\times 3', '6'],
 		['3\\ln(e^{2})', '6']
 	])('%s → %s', (input, expected) => {
-		const r = generatePedagogicalSimplifySteps(parseLatex(input), {
-			intent: 'factoriser',
+		const r = rewrite(parseLatex(input), {
+			toward: 'factored',
 			schoolLevel: 'lycee'
 		});
 		expect(toLatex(r.result)).toBe(expected);
@@ -79,8 +79,8 @@ describe('une réciproque se lit avant son intérieur', () => {
 		['e^{\\ln(x^2)}', 'x^2'],
 		['e^{\\ln(3x^2)}', '3 x^2']
 	])('%s → %s en une étape exp-ln', (input, expected) => {
-		const r = generatePedagogicalSimplifySteps(parseLatex(input), {
-			intent: 'auto',
+		const r = rewrite(parseLatex(input), {
+			toward: 'cleanest',
 			schoolLevel: 'lycee'
 		});
 		expect(toLatex(r.result)).toBe(expected);
@@ -92,8 +92,8 @@ describe('une réciproque se lit avant son intérieur', () => {
 // du passage (`ln-product` puis `ln-pow` partaient de la même expression)
 describe('chaque étape d’une passe a son image', () => {
 	it.each(['\\ln(xy^3)-\\ln(y^3)', '\\ln(2x)-\\ln(2x)'])('%s', (input) => {
-		const r = generatePedagogicalSimplifySteps(parseLatex(input), {
-			intent: 'auto',
+		const r = rewrite(parseLatex(input), {
+			toward: 'cleanest',
 			schoolLevel: 'lycee'
 		});
 		const before = r.steps.map((step) => toLatex(step.globalBefore ?? step.before));

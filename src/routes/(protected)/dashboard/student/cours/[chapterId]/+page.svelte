@@ -51,7 +51,7 @@
 	 * des blocs. Même rendu que le lien de consultation.
 	 */
 	function isRow(item: PlanItem): boolean {
-		return item.kind === 'document' || item.kind === 'exercise';
+		return item.kind === 'document' || item.kind === 'exercise' || item.kind === 'blockly';
 	}
 
 	/** Comme `DocumentCard` : fichier servi par `/api/documents`, Drive en lien externe. */
@@ -157,6 +157,13 @@
 											title={item.title}
 											kind="exercise"
 											href={studentExerciseHref(item.exerciseId, data.chapter.id)}
+										/>
+									{:else if item.kind === 'blockly'}
+										<ResourceRow
+											title={item.blockly.title}
+											kind="blocks"
+											href={item.blockly.href}
+											done={item.blockly.solved}
 										/>
 									{/if}
 								{/each}

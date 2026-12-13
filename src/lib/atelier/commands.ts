@@ -661,7 +661,7 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'vars',
 	'fns',
 	'factor',
-	// `.développer` : l'intention `developper` (`expand.ts`)
+	// `.développer` : l'intention `expanded` (`expand.ts`)
 	'expand',
 	// `.réciproque` : calculée, vérifiée — rien à voir avec l'ancienne `inv` du moteur,
 	// retirée en C9b. Au registre depuis le 2026-11-30 (même calcul,

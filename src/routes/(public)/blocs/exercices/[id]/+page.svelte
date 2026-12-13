@@ -9,6 +9,7 @@
 -->
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
+	import { page } from '$app/state';
 	import { CalendarClock, ChartColumn, CircleCheck, CircleX, Pencil, Send } from '@lucide/svelte';
 	import SeoHead from '#lib/seo/SeoHead.svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
@@ -21,6 +22,7 @@
 	import type { VerdictExercice } from '#lib/shared/blockly/exercices/verification.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatDeadlineFull } from '#lib/utils/dates.ts';
+	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 
 	let { data } = $props();
 
@@ -28,6 +30,8 @@
 
 	const exercice = $derived(data.exercice);
 	const travail = $derived(data.travail);
+	/** Ouvert depuis l'aperçu d'un modèle de chapitre : le retour y mène. */
+	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	const essaisFaits = $derived(travail?.affectation.essaisFaits ?? 0);
 
@@ -91,7 +95,11 @@
 
 <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6">
 	<div class="flex flex-col gap-2">
-		<BackLink href="/blocs/exercices" label="Retour aux exercices Blocs" />
+		{#if previewReturn}
+			<BackLink href={previewReturn.href} label={previewReturn.label} />
+		{:else}
+			<BackLink href="/blocs/exercices" label="Retour aux exercices Blocs" />
+		{/if}
 		<div class="flex flex-wrap items-center gap-2">
 			<h1 class="text-2xl font-bold">{exercice.title}</h1>
 			<Badge variant="outline">{LIBELLES_NIVEAUX[exercice.level]}</Badge>

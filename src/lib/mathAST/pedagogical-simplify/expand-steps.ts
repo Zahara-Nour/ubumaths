@@ -9,12 +9,12 @@
  * cachée sous « On regroupe les termes semblables ».
  *
  * ⚠️ **La réponse ne se calcule pas ici.** `writeExpandSteps` la REÇOIT — le
- * résultat de l'intention `developper`, que l'intégration et la stratégie 6 de
- * `factoriser` emploient tel quel — et la rédige : la dernière image EST la
+ * résultat de l'intention `expanded`, que l'intégration et la stratégie 6 de
+ * `factored` emploient tel quel — et la rédige : la dernière image EST la
  * réponse. Les images intermédiaires s'écrivent ici, chaque terme calculé par
  * `expandedForm` (le moteur du résultat, chantier normalize-usages), et chacune est vérifiée égale à l'entrée
  * (`areEquivalent`) : une étape fausse ne s'affiche jamais. La trace de
- * `generatePedagogicalSimplifySteps` n'est pas touchée, mais elle n'est plus
+ * `rewrite` n'est pas touchée, mais elle n'est plus
  * montrée nulle part : l'atelier, les corrections d'exercices et la démo
  * passent par `explainExpansion` (`expand-explained.ts`), qui appelle cette
  * rédaction (option B de David, 2026-10-14 : une intention, une rédaction).
@@ -756,7 +756,7 @@ function ruleOf(actions: readonly Action[]): ExpandRule {
 function firstPhase(chunks: readonly Chunk[]): readonly (Rewrite | null)[] | null {
 	for (const phase of PHASES) {
 		const rewrites = chunks.map(phase);
-		if (rewrites.some((rewrite) => rewrite !== null)) return rewrites;
+		if (rewrites.some((termRewrite) => termRewrite !== null)) return rewrites;
 	}
 	return null;
 }
@@ -781,18 +781,20 @@ function narrate(start: MathNode, answer: MathNode, format: (node: MathNode) => 
 		const rewrites = firstPhase(terms.map(readChunk));
 		if (rewrites === null) return lines;
 
-		const actions = rewrites.flatMap((rewrite) => (rewrite === null ? [] : [rewrite.action]));
+		const actions = rewrites.flatMap((termRewrite) =>
+			termRewrite === null ? [] : [termRewrite.action]
+		);
 		const pick = (written: boolean) =>
 			terms.flatMap((term, index) => {
-				const rewrite = rewrites[index];
-				if (rewrite === null) return [term];
-				return written ? (rewrite.written ?? rewrite.computed) : rewrite.computed;
+				const termRewrite = rewrites[index];
+				if (termRewrite === null) return [term];
+				return written ? (termRewrite.written ?? termRewrite.computed) : termRewrite.computed;
 			});
 		const computed = pick(false);
 		// Une ligne à × pour une distribution double, ou pour une identité SEULE :
 		// plusieurs identités s'écrivent calculées (section E, `(3x−1)² − (x+2)²`)
 		const withProducts =
-			rewrites.some((rewrite) => rewrite?.written !== undefined) &&
+			rewrites.some((termRewrite) => termRewrite?.written !== undefined) &&
 			(actions[0].kind !== 'identity' || actions.length === 1);
 		if (withProducts) {
 			lines.push({

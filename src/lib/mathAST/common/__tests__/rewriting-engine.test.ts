@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { rewrite, type RewriteStep } from '../rewriting-engine';
+import { rewriteToFixpoint, type RewriteStep } from '../rewriting-engine';
 import type { MathNode } from '../../types';
 import { number, variable, opposite, func, add } from '../../factory';
 import { absRules } from '../../pattern/rule-sets/abs';
@@ -25,11 +25,11 @@ const incTo5 = (n: MathNode): MathNode => {
 // Tests
 // =============================================================================
 
-describe('rewrite engine', () => {
+describe('rewriteToFixpoint engine', () => {
 	describe('empty configuration', () => {
 		it('returns input unchanged with empty rules and no hooks', () => {
 			const node = number('42');
-			const out = rewrite(node, {
+			const out = rewriteToFixpoint(node, {
 				rules: [],
 				strategy: { kind: 'deterministic' },
 				maxIterations: 10
@@ -39,7 +39,7 @@ describe('rewrite engine', () => {
 		});
 
 		it('iterations is 1 when nothing changes (fixpoint hits immediately)', () => {
-			const out = rewrite(number('42'), {
+			const out = rewriteToFixpoint(number('42'), {
 				rules: [],
 				strategy: { kind: 'deterministic' },
 				maxIterations: 10
@@ -48,7 +48,7 @@ describe('rewrite engine', () => {
 		});
 
 		it('iterations is 0 when maxIterations is 0', () => {
-			const out = rewrite(number('42'), {
+			const out = rewriteToFixpoint(number('42'), {
 				rules: [],
 				strategy: { kind: 'deterministic' },
 				maxIterations: 0
@@ -59,7 +59,7 @@ describe('rewrite engine', () => {
 
 	describe('preProcess hook', () => {
 		it('iterates while preProcess transforms; stops at fixpoint', () => {
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: incTo5,
 				strategy: { kind: 'deterministic' },
@@ -71,7 +71,7 @@ describe('rewrite engine', () => {
 
 		it('terminates after one iteration when preProcess is identity', () => {
 			let calls = 0;
-			rewrite(number('1'), {
+			rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: (n) => {
 					calls++;
@@ -86,7 +86,7 @@ describe('rewrite engine', () => {
 
 	describe('postProcess hook', () => {
 		it('applies postProcess each iteration', () => {
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				postProcess: incTo5,
 				strategy: { kind: 'deterministic' },
@@ -98,7 +98,7 @@ describe('rewrite engine', () => {
 
 	describe('cost-fixpoint vs deterministic', () => {
 		it('cost-fixpoint returns the lowest-cost form (input wins when cost only grows)', () => {
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: incTo5,
 				strategy: { kind: 'cost-fixpoint', cost: intCost },
@@ -108,7 +108,7 @@ describe('rewrite engine', () => {
 		});
 
 		it('deterministic returns the last form regardless of cost', () => {
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: incTo5,
 				strategy: { kind: 'deterministic' },
@@ -124,7 +124,7 @@ describe('rewrite engine', () => {
 			// output of preProcess (a different reference).
 			const original = number('2');
 			let postProcessOutput: MathNode | null = null;
-			const out = rewrite(original, {
+			const out = rewriteToFixpoint(original, {
 				rules: [],
 				postProcess: (n) => {
 					if (n.type === 'number' && n.value === '2') {
@@ -146,7 +146,7 @@ describe('rewrite engine', () => {
 	describe('rule application', () => {
 		it('fires real rules and reaches fixpoint (|-x| → |x|)', () => {
 			const input = func('abs', [opposite(variable('x'))]);
-			const out = rewrite(input, {
+			const out = rewriteToFixpoint(input, {
 				rules: absRules,
 				strategy: { kind: 'deterministic' },
 				maxIterations: 10
@@ -161,7 +161,7 @@ describe('rewrite engine', () => {
 		it('returns aborted=true when signal is already aborted', () => {
 			const controller = new AbortController();
 			controller.abort();
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: incTo5,
 				strategy: { kind: 'deterministic' },
@@ -174,7 +174,7 @@ describe('rewrite engine', () => {
 
 	describe('timeoutMs', () => {
 		it('returns aborted=true when timeout is exceeded mid-iteration', () => {
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: (n) => {
 					const start = performance.now();
@@ -194,7 +194,7 @@ describe('rewrite engine', () => {
 	describe('onStep callback', () => {
 		it('emits a preProcess step when preProcess transforms', () => {
 			const events: RewriteStep[] = [];
-			rewrite(number('1'), {
+			rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: (n) => (n.type === 'number' && parseInt(n.value, 10) === 1 ? number('2') : n),
 				strategy: { kind: 'deterministic' },
@@ -210,7 +210,7 @@ describe('rewrite engine', () => {
 
 		it('emits a postProcess step when postProcess transforms', () => {
 			const events: RewriteStep[] = [];
-			rewrite(number('1'), {
+			rewriteToFixpoint(number('1'), {
 				rules: [],
 				postProcess: (n) => (n.type === 'number' && parseInt(n.value, 10) === 1 ? number('2') : n),
 				strategy: { kind: 'deterministic' },
@@ -225,7 +225,7 @@ describe('rewrite engine', () => {
 		it('emits a rule step for each rule application (label = rule name)', () => {
 			const events: RewriteStep[] = [];
 			const input = func('abs', [opposite(variable('x'))]);
-			rewrite(input, {
+			rewriteToFixpoint(input, {
 				rules: absRules,
 				strategy: { kind: 'deterministic' },
 				maxIterations: 10,
@@ -238,7 +238,7 @@ describe('rewrite engine', () => {
 
 		it('does not emit when transformation is the identity', () => {
 			const events: RewriteStep[] = [];
-			rewrite(number('42'), {
+			rewriteToFixpoint(number('42'), {
 				rules: [],
 				preProcess: (n) => n,
 				postProcess: (n) => n,
@@ -254,7 +254,7 @@ describe('rewrite engine', () => {
 			// that does not break the abs-negation pattern). Rules then fire absNegation.
 			const events: RewriteStep[] = [];
 			const input = func('abs', [opposite(variable('x'))]);
-			rewrite(input, {
+			rewriteToFixpoint(input, {
 				rules: absRules,
 				preProcess: (n) => {
 					if (
@@ -284,7 +284,7 @@ describe('rewrite engine', () => {
 	describe('maxIterations', () => {
 		it('respects the limit when transformation never converges', () => {
 			let calls = 0;
-			const out = rewrite(number('0'), {
+			const out = rewriteToFixpoint(number('0'), {
 				rules: [],
 				preProcess: (n) => {
 					calls++;
@@ -302,7 +302,7 @@ describe('rewrite engine', () => {
 	describe('error handling', () => {
 		it('catches preProcess errors and continues to postProcess', () => {
 			const events: RewriteStep[] = [];
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				preProcess: () => {
 					throw new Error('boom');
@@ -317,7 +317,7 @@ describe('rewrite engine', () => {
 		});
 
 		it('catches postProcess errors silently', () => {
-			const out = rewrite(number('1'), {
+			const out = rewriteToFixpoint(number('1'), {
 				rules: [],
 				postProcess: () => {
 					throw new Error('boom');

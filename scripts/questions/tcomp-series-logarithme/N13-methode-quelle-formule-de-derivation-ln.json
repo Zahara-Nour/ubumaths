@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-342"
+	},
+	"title": "Méthode : quelle formule pour dériver cette fonction avec ln ?",
+	"description": "Choisir la formule de dérivation sans calculer : ln u, produit, quotient, u²",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=\\ln\\left(x^{2}+3\\right)$ ?\n\n```choix\n- $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n- $\\left(u^2\\right)'=2u'u$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$f=\\ln u$ avec $u(x)=x^{2}+3>0$ : $f'(x)=\\dfrac{2x}{x^{2}+3}$."]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : un logarithme, un produit, un quotient, un carré ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=x\\ln x$ ?\n\n```choix\n- $(uv)'=u'v+uv'$\n- $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n- $\\left(u^2\\right)'=2u'u$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=uv$ avec $u(x)=x$ et $v(x)=\\ln x$ : $f'(x)=\\ln x+x\\times\\dfrac{1}{x}=\\ln x+1$."
+				]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : un logarithme, un produit, un quotient, un carré ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=\\dfrac{\\ln x}{x}$ ?\n\n```choix\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n- $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$\n- $(uv)'=u'v+uv'$\n- $\\left(u^2\\right)'=2u'u$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=\\dfrac{u}{v}$ avec $u(x)=\\ln x$ et $v(x)=x$ : $f'(x)=\\dfrac{\\frac{1}{x}\\times x-\\ln x}{x^{2}}=\\dfrac{1-\\ln x}{x^{2}}$."
+				]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : un logarithme, un produit, un quotient, un carré ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=\\left(\\ln x\\right)^{2}$ ?\n\n```choix\n- $\\left(u^2\\right)'=2u'u$\n- $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{2}$ avec $u(x)=\\ln x$ : $f'(x)=2\\times\\dfrac{1}{x}\\times\\ln x=\\dfrac{2\\ln x}{x}$."
+				]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : un logarithme, un produit, un quotient, un carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ln u",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ln u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ln u",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ln u",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

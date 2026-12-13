@@ -53,6 +53,8 @@
 	);
 
 	const estFiche = $derived(contentType === 'worksheet');
+	/** Exercice Blocs : publier l'ouvre à la classe, sans le mettre dans « Mon travail ». */
+	const estBlocs = $derived(contentType === 'blockly');
 </script>
 
 <div class="flex items-center gap-2">
@@ -90,17 +92,21 @@
 			title={published
 				? estFiche
 					? 'Retirer du chapitre — les élèves la gardent dans « Mon travail »'
-					: 'Retirer de la vue des élèves'
+					: estBlocs
+						? 'Retirer du chapitre — l’exercice reste ouvert à la classe'
+						: 'Retirer de la vue des élèves'
 				: estFiche
 					? 'Publier ET distribuer à toute la classe, immédiatement'
-					: 'Mettre à disposition des élèves'}
+					: estBlocs
+						? 'Publier ET ouvrir l’exercice à toute la classe (rien dans « Mon travail »)'
+						: 'Mettre à disposition des élèves'}
 		>
 			{#if published}
 				<EyeOff class="mr-1 h-4 w-4" />
 				Retirer
 			{:else}
 				<Eye class="mr-1 h-4 w-4" />
-				{estFiche ? 'Publier et distribuer' : 'Publier'}
+				{estFiche ? 'Publier et distribuer' : estBlocs ? 'Publier et ouvrir' : 'Publier'}
 			{/if}
 		</Button>
 	</form>

@@ -1,0 +1,177 @@
+{
+	"id": "0dedd3de-b8a1-4849-bee1-d0b9db75a10e",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > inégalités de convexité",
+		"point": "TSPE-417"
+	},
+	"title": "Méthode : quelle propriété pour démontrer une inégalité de convexité ?",
+	"description": "Choix, sans calculer : quelle propriété et quelle tangente pour eˣ ≥ x + 1, x² ≥ 4x − 4, √x ≤ (x + 1)/2",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut montrer que $e^{x}\\geqslant x+1$ pour tout réel $x$. Quelle démarche ?\n\n```choix\n- $\\exp$ est convexe, et $y=x+1$ est sa tangente en $0$ : la courbe est au-dessus\n- $\\exp$ est convexe, et $y=x+1$ est sa tangente en $1$ : la courbe est au-dessus\n- $\\exp$ est concave, et $y=x+1$ est sa tangente en $0$ : la courbe est en dessous\n- $\\exp$ est convexe, et $y=x+1$ est une sécante : la courbe est en dessous\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\exp''=\\exp>0$ : $\\exp$ est convexe, sa courbe est au-dessus de ses tangentes.",
+					"Sa tangente en $0$ : $y=e^{0}(x-0)+e^{0}=x+1$. Donc $e^{x}\\geqslant x+1$."
+				]
+			},
+			"hint": "Une fonction convexe est au-dessus de ses tangentes ; une concave, en dessous."
+		},
+		{
+			"statement": "On veut montrer que $x^{2}\\geqslant 4x-4$ pour tout réel $x$. Quelle démarche ?\n\n```choix\n- $x\\mapsto x^{2}$ est convexe, et $y=4x-4$ est sa tangente en $2$\n- $x\\mapsto x^{2}$ est convexe, et $y=4x-4$ est sa tangente en $4$\n- $x\\mapsto x^{2}$ est concave, et $y=4x-4$ est sa tangente en $2$\n- On résout $x^{2}=4x-4$ : on trouve $x=2$, donc l'inégalité est vraie\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction carré a pour dérivée seconde $2>0$ : elle est convexe.",
+					"Sa tangente en $2$ : $y=4(x-2)+4=4x-4$. La courbe est au-dessus : $x^{2}\\geqslant 4x-4$."
+				]
+			},
+			"hint": "Une fonction convexe est au-dessus de ses tangentes ; une concave, en dessous."
+		},
+		{
+			"statement": "On veut montrer que $\\sqrt{x}\\leqslant\\dfrac{x+1}{2}$ pour tout $x\\geqslant 0$. Quelle démarche ?\n\n```choix\n- $\\sqrt{\\phantom{x}}$ est concave, et $y=\\dfrac{x+1}{2}$ est sa tangente en $1$ : la courbe est en dessous\n- $\\sqrt{\\phantom{x}}$ est convexe, et $y=\\dfrac{x+1}{2}$ est sa tangente en $1$ : la courbe est au-dessus\n- $\\sqrt{\\phantom{x}}$ est concave, et $y=\\dfrac{x+1}{2}$ est sa tangente en $0$\n- $\\sqrt{\\phantom{x}}$ est croissante, donc $\\sqrt{x}\\leqslant x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\sqrt{x}\\right)''=-\\dfrac{1}{4x\\sqrt{x}}<0$ : la racine carrée est concave, sa courbe est en dessous de ses tangentes.",
+					"Sa tangente en $1$ : $y=\\dfrac{1}{2}(x-1)+1=\\dfrac{x+1}{2}$. Donc $\\sqrt{x}\\leqslant\\dfrac{x+1}{2}$."
+				]
+			},
+			"hint": "Une fonction convexe est au-dessus de ses tangentes ; une concave, en dessous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "convexe, tangente en 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tangente en 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : concave",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sécante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "convexe, tangente en 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tangente en 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : concave",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre l'égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "concave, tangente en 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : convexe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tangente en 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

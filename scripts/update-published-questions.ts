@@ -31,8 +31,9 @@
  *          resoudre-graphique-droite-3, somme-vecteurs-2de, triangle-cm-6, blockly-6-210,
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
- *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp,
- *          geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3
+ *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
+ *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
+ *          convexite-erreurs-tspe, logarithme-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -342,8 +343,73 @@ const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
 	'6cd78094-1036-4f05-9846-f57a5e51b068' // 2de « Raisonner par disjonction des cas »
 ];
 
+/** Chantier series-seconde-calcul (2026-12-13) : erreurs prévues des 16 modèles publiés repris dans les séries du
+ *  calcul algébrique (2de). Seuls `expectedErrors` et `testSpecs` changent. */
+const SERIES_2DE_CALCUL: readonly string[] = [
+	'1bb39e2d-4b9c-4fe2-b434-bfc06894f871', // 2 « Affectation en langage naturel et en Python »
+	'33d8874a-8443-4323-8a87-000f0a8dba41', // 2 « Calculer avec des écritures fractionnaires »
+	'37ef27bc-d17f-4dd2-8825-2a655032b676', // 2 « Simplifier la racine carrée d'un carré »
+	'3cacefc5-59a1-498e-a453-fc25369110f9', // 2 « Boucle non bornée (while) »
+	'610a25fb-c317-4790-857b-6f9dd3b91648', // 2 « Choisir la forme adaptée d'une expression »
+	'b1e27739-f316-47b0-b820-989d5b94af10', // 2 « Réduire une racine carrée »
+	'bcc687bb-7552-408e-9577-b5393aedb465', // 2 « Première puissance qui dépasse un seuil, en Python »
+	'bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c', // 3 « Programmes de calcul équivalents »
+	'bfdb42c0-5157-458b-b3f9-00e4deac849c', // 2 « Séquence d'instructions »
+	'c1c9cfc3-ff82-4d7d-9df8-d32853a59bee', // 2 « Application numérique d'une formule »
+	'd7aa3f33-53fb-4529-98da-c8a64a3f0281', // 2 « Exprimer une variable en fonction de l'autre »
+	'ec690625-2ca4-443e-ac1f-563c99219df6', // 2 « Isoler une grandeur dans une formule »
+	'efd6bdb4-5347-455d-9293-1ede6b1cebfe', // 2 « Démontrer que √(ab) = √a × √b »
+	'f44a9209-32b5-467a-a2c2-2569b00f787d', // 2 « Développer $(a+b+c)^2$ »
+	'f57c0a5a-c76f-402d-8c94-49718f112ac2', // 2 « Réduire une expression avec des racines carrées »
+	'f5cc8558-5bca-437a-beef-e79d0f141b88' // 2 « Développer $(a+b)^3$ »
+];
+
+/** Erreurs prévues des modèles publiés repris dans les séries de la Convexité (Tle spé) */
+const CONVEXITE_ERREURS_TSPE: readonly string[] = [
+	'05387201-2403-409a-8ebe-5898b6e77e3c', // 1_SPE,1_TECHNO « Équation de la tangente à un polynôme »
+	'08f9ad7b-7885-474f-b0a1-630a8847140e', // T_SPE,T_COMP « Abscisse d'un point d'inflexion »
+	'50feeefd-27d8-4b73-9e97-e3226091fb0a', // T_SPE,T_COMP « Dérivée de eᵘ, ln u et u² »
+	'5ffe398a-1f35-4681-8b47-e123e3ee03f7', // T_SPE,T_COMP « Point d'inflexion lu sur la courbe de f″ »
+	'74d77343-34b9-4259-94c2-c9e2c473b052', // 1_SPE « Calculer une dérivée »
+	'806c10f4-d04c-44c2-9af1-84a65b636aca', // T_SPE,T_COMP « Limite d'une fonction par opérations, sans forme indéterminée »
+	'8997f7c6-4a99-44e0-bd03-e76c7e69c596', // 1_SPE « Dériver un produit »
+	'8b599a53-7e46-44a1-8e48-860c4d501b14', // T_SPE,T_COMP « Dériver g(ax + b) »
+	'8ce83078-19e4-49fd-93a2-832136139fbc', // T_SPE « Inégalité arithmético-géométrique »
+	'9102bbb0-1e20-45d0-9af6-575a6a6f1f86', // T_SPE,T_COMP « Point d'inflexion lu sur la courbe de f′ »
+	'9a8bf09c-4d16-4612-b89d-5a0bd8af16b7', // T_SPE « Dérivée n-ième d'une fonction »
+	'a3fa892a-6b80-4d70-857d-dbb98ffbc117', // T_SPE,T_COMP « Calculer une dérivée seconde »
+	'aa8e1716-c6e1-4247-8d7e-4c77ff910b5c', // T_SPE « Démontrer que la courbe est au-dessus de ses tangentes quand f″ est positive »
+	'bc1807a1-400e-4645-9f22-1157addd36bc', // T_SPE « Composée de deux fonctions : calculer v∘u »
+	'c4775a3a-114f-41bb-a469-d29c5484dde7', // T_SPE,T_COMP « Intervalle de convexité ou de concavité par le signe de f″ »
+	'f1440b52-5a2b-4e6a-a112-7182b029d023', // 1_SPE « Dériver un quotient »
+	'f52b93c4-ba45-4bb1-8d4f-e9f34f413f65', // T_SPE « Dérivée d'une composée : √u, uⁿ, cos u, sin u »
+	'fdbc6cb0-7612-4c8a-8028-5028b16548df' // T_SPE « Courbe de Lorenz et indice de Gini »
+];
+
 /** Chantier series-1spe-geometrie-reperee (2026-12-13) : erreurs prévues des 21 modèles publiés repris dans les
  *  séries de la géométrie repérée (1re spé, Préparation de 2de). Seuls `expectedErrors` et `testSpecs` changent. */
+const LOGARITHME_ERREURS_TCOMP: readonly string[] = [
+	'14036c68-6854-422b-b06d-3890b3745573', // T_SPE,T_COMP « Résoudre une inéquation avec ln »
+	'1a57c0a4-8992-4c3f-8ca7-f1a7ce9320dc', // T_SPE,T_COMP « ln et exp, fonctions réciproques : calculer sans calculatrice »
+	'28ede1b8-76ec-4343-aab3-cd4f5f8a37a2', // T_SPE « Problème : demi-vie, doublement (exp et ln) »
+	'2d8d1efd-3882-4797-b7ed-adf3b3e40b31', // T_SPE,T_COMP « Démontrer la dérivée de la fonction logarithme népérien »
+	'4ee9a359-c6b1-43af-9082-24cc6cdc8c53', // T_SPE « Seuil par la loi binomiale »
+	'6137a555-a62d-4382-b509-4a6f7cbd346b', // 1_SPE,T_COMP « Quotient d'exponentielles »
+	'66f033c1-32f2-4517-a38c-819fb9b32abe', // T_SPE,T_COMP « Résoudre une équation avec exp »
+	'6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d', // 1_SPE « Résoudre une inéquation du type eᵘ < eᶜ »
+	'6fe11613-789b-43c1-a38b-0d72bcb0d44e', // 1_SPE « Résoudre une équation du type eᵘ = eᶜ »
+	'7179a3b5-580a-4696-a22e-cd5f89c32c29', // 1_SPE « Résoudre une équation du type eᵘ = eᵛ »
+	'723779c8-23a5-4768-9648-a19cab5558be', // T_SPE,T_COMP « Dérivée d'une fonction avec ln »
+	'7f13ca89-ad64-4665-9f6b-e11fad8f8b08', // T_SPE,T_COMP « Intervalle de croissance ou de décroissance d'une fonction avec ln »
+	'a6b6db45-3c42-42a3-b697-5a31f3e7f0cc', // T_SPE,T_COMP « Limite de b + a ln x en 0 »
+	'baf6dc34-8ffb-4e8f-bac7-a59775d18e0d', // T_SPE « Algorithme de Brouncker pour ln 2 en Python »
+	'd3301f2d-6293-4766-a789-d432cb11b489', // T_SPE,T_COMP « Résoudre une équation avec ln »
+	'e6b429b4-e6b4-41a1-b25b-57b66c989ce4', // 1_SPE,T_COMP « Produit d'exponentielles »
+	'f1963ef2-4618-4ae7-9491-9955dacd0258', // T_SPE,T_COMP « Seuil : plus petit entier n tel que qⁿ dépasse une valeur (logarithme) »
+	'f455700a-468b-4ca0-bf2d-2b7bde135416', // T_SPE « Algorithme de Briggs pour le logarithme en Python »
+	'ffd5c051-3db1-416b-9279-ee740ffb8d34' // T_SPE,T_COMP « Propriétés algébriques du logarithme »
+];
+
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
 	'36c21f21-fee5-4d2e-a191-364b42039cd1', // 2 « Vecteur directeur d'une droite donnée par une équation »
 	'3a6583b5-9cc4-4005-9eb8-742828c5f7b4', // 1_SPE « Équation d’un cercle de centre et rayon donnés »
@@ -499,6 +565,10 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
 		cibles: SERIES_2DE_ARITHMETIQUE
 	},
+	'series-2de-calcul': {
+		dossier: 'scripts/questions/2-series-calcul-publies',
+		cibles: SERIES_2DE_CALCUL
+	},
 	'binomiale-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-binomiale-erreurs',
 		cibles: BINOMIALE_ERREURS_TCOMP
@@ -510,6 +580,14 @@ const LOTS: Record<string, Lot> = {
 	'calcul-litteral-erreurs-3': {
 		dossier: 'scripts/questions/3-series-calcul-litteral-publies',
 		cibles: CALCUL_LITTERAL_ERREURS_3
+	},
+	'convexite-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-convexite-erreurs',
+		cibles: CONVEXITE_ERREURS_TSPE
+	},
+	'logarithme-erreurs-tcomp': {
+		dossier: 'scripts/questions/tcomp-series-logarithme-erreurs',
+		cibles: LOGARITHME_ERREURS_TCOMP
 	}
 };
 

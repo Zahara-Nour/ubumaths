@@ -297,7 +297,7 @@ const generatedStepsIntegrate = z.object({
 const generatedStepsSimplify = z.object({
 	kind: z.literal('simplify'),
 	expression: z.string().min(1),
-	intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+	intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 	variable: z.string().min(1).optional(),
 	enableTrig: z.boolean().optional(),
 	enableLogExp: z.boolean().optional(),
@@ -598,7 +598,7 @@ const generatedStepsSimplifyStrictZ = z
 	.object({
 		kind: z.literal('simplify'),
 		expression: z.string().min(1),
-		intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+		intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 		variable: z.string().min(1).optional(),
 		enableTrig: z.boolean().optional(),
 		enableLogExp: z.boolean().optional(),

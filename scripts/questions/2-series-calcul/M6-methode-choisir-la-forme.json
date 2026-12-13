@@ -1,0 +1,233 @@
+{
+	"id": "6f01d6c8-15f7-4dd0-b023-387a6d998643",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-275"
+	},
+	"title": "Méthode : forme développée ou factorisée, laquelle choisir",
+	"description": "Choisir la forme : f(0) et f(x) = −6 → développée, f(x) = 0 et f(−3) → factorisée (pièges : toujours développer, les deux aussi commodes)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, $f(x)=(x-2)(x+3)$ (forme factorisée) $=x^2+x-6$ (forme développée réduite). Pour calculer $f(0)$, quelle forme utiliser ?\n\n```choix\n- la forme développée réduite\n- la forme factorisée\n- il faut toujours développer d'abord\n- les deux sont aussi commodes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la forme développée, $x=0$ annule $x^2$ et $x$ : il reste le terme constant.",
+					"$f(0)=\\textcolor{{{color:primary.0}}}{-6}$."
+				]
+			},
+			"hint": "Quelle forme rend le calcul immédiat : un terme qui reste seul, ou un facteur qui s'annule ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, $f(x)=(x-2)(x+3)$ (forme factorisée) $=x^2+x-6$ (forme développée réduite). Pour résoudre $f(x)=0$, quelle forme utiliser ?\n\n```choix\n- la forme factorisée\n- la forme développée réduite\n- il faut toujours développer d'abord\n- les deux sont aussi commodes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit est nul si et seulement si l'un de ses facteurs est nul.",
+					"$(x-2)(x+3)=0$ donne $x=2$ ou $x=-3$ : $\\textcolor{{{color:primary.0}}}{S=\\{-3;2\\}}$."
+				]
+			},
+			"hint": "Quelle forme rend le calcul immédiat : un terme qui reste seul, ou un facteur qui s'annule ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, $f(x)=(x-2)(x+3)$ (forme factorisée) $=x^2+x-6$ (forme développée réduite). Pour résoudre $f(x)=-6$, quelle forme utiliser ?\n\n```choix\n- la forme développée réduite\n- la forme factorisée\n- il faut toujours développer d'abord\n- les deux sont aussi commodes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la forme développée, $x^2+x-6=-6$ devient $x^2+x=0$.",
+					"$x(x+1)=0$ donne $\\textcolor{{{color:primary.0}}}{S=\\{-1;0\\}}$. La forme factorisée ne sert pas : le second membre n'est pas $0$."
+				]
+			},
+			"hint": "Quelle forme rend le calcul immédiat : un terme qui reste seul, ou un facteur qui s'annule ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, $f(x)=(x-2)(x+3)$ (forme factorisée) $=x^2+x-6$ (forme développée réduite). Pour calculer $f(-3)$, quelle forme utiliser ?\n\n```choix\n- la forme factorisée\n- la forme développée réduite\n- il faut toujours développer d'abord\n- les deux sont aussi commodes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la forme factorisée, $x=-3$ annule le facteur $x+3$.",
+					"$f(-3)=(-3-2)\\times0=\\textcolor{{{color:primary.0}}}{0}$, sans autre calcul."
+				]
+			},
+			"hint": "Quelle forme rend le calcul immédiat : un terme qui reste seul, ou un facteur qui s'annule ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "développée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : factorisée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer d'abord",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factorisée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer d'abord",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "développée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : factorisée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer d'abord",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factorisée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer d'abord",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

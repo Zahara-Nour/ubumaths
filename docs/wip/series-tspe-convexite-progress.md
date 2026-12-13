@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, après #3999._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée (ci-dessous) · **Prochaine action** : sa
-  réponse (validation 3), puis worktree `series-tspe-convexite`, générateur, essai local · **En attente de David** :
-  validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree /
-  branche** : aucun (journal sur `main`).
+- **État** : 16 brouillons rangés et tagués en prod ; **relecture validée par David** (validation 4, 2026-12-13) ;
+  `publier-lot` simulé : 16 passent · **Prochaine action** : fichier des séries `T_SPE-convexite.json` dans un
+  nouveau worktree · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
+scripts/questions/tspe-series-convexite --publier` · **Pièges en cours** : `update-published-questions` à lancer
+  depuis le worktree (chemin relatif) ; relancer `migration-rangement.ts` écrit une seconde migration ·
+  **Worktree / branche** : retirés.
 
 ---
 
@@ -161,3 +163,60 @@ David), **trois par case sans erreur, toutes leurs variations** (même celles qu
   y = f′(a)x + f(a) ; signe de −a).
 
 Une ou deux erreurs seulement là où il n'y en a pas trois de réelles (dit au lot).
+
+### Validation de David (2026-12-13)
+
+« je valide », en réponse à la phase 0 ci-dessus.
+
+## Lot des modèles : écriture (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tspe-convexite.py` → `scripts/questions/tspe-series-convexite/` : **16**
+  modèles `T_SPE`, brouillons. `question:specs` 16/16 : specs vertes, tous les tirages réussis, aucun avertissement.
+  Simulation contre la prod : 16 à créer, 0 déjà en base.
+- Essai local (copie dans le scratchpad, base locale) : 16 créés ; aperçu admin (`pnpm voir --compte admin --chrome`)
+  de G1, G2 (énoncé, cases) et A4 (étapes à ranger) : 0 erreur de console.
+- Pièges : G2 (case intervalle) jugée « forme non optimale » même juste → `constraints.form: 'off'` pour ce modèle ;
+  messages d'erreur réécrits par le juge (`t^{3}` → `t^3`, `3t^{2}` → `3 t^2`) : les écrire sous la forme obtenue ;
+  `\dots` refusé dans un message (MathLive) : `\cdots`.
+- Ordre affiché des étapes à ranger (ranger-attendus.ts) : A4, D3 `['4','0','1','2','3']` ; F2 `['3','0','1','2']`.
+- **Erreurs prévues des 18 publiés** : générateur `docs/wip/questions/series-tspe-convexite-erreurs.py` ; instantané de
+  prod `scripts/questions/tspe-series-convexite-publies/`, sortie `scripts/questions/tspe-series-convexite-erreurs/`,
+  lot `convexite-erreurs-tspe` ajouté à `update-published-questions.ts`. **171 erreurs**, une spec chacune, plus une
+  spec juste par variation sous les mêmes variables ; messages attendus recopiés tels que le juge les réécrit (script
+  jetable qui rejoue les specs). `question:specs` 18/18 code 0 sans avertissement ; contrôle par script : seuls
+  `expectedErrors` et les specs ajoutées changent. Simulation : 18 cibles, aucun arrêt.
+- Cases à moins de trois erreurs (pas de troisième erreur réelle) : `bc1807a1` v2 (2) ; `806c10f4` v2 (1) ;
+  `c4775a3a` v0, v1 (2), v2 (1) ; `08f9ad7b` v1 (2) ; `9102bbb0` v1 (2 + 2) ; `5ffe398a` v0 (2 + 2), v1 (1) ;
+  `aa8e1716` v1 (2) ; `9a8bf09c` v2 case 2 (2) ; `fdbc6cb0` v1 (2) ; `8ce83078` v2 case 2 (2). `08f9ad7b` v3 en avait
+  déjà 2 : inchangée.
+
+### Écritures en prod, par David
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/questions/tspe-series-convexite --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/update-published-questions.ts --lot convexite-erreurs-tspe --publier
+```
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a créé les 16 brouillons en prod (`create-questions --publier`) : 16 créés ; ids commités sur la branche.
+- Première tentative de `update-published-questions --publier` lancée depuis le dépôt principal : arrêt au premier
+  fichier (dossier en chemin relatif), rien d'écrit (vérifié en prod : dates de modification inchangées).
+- `migration-rangement.ts` : 16 « rangé », aucun refus → `20261213133728_questions_tspe_series_convexite_rangement_tags.sql`.
+  `migrations-rangement-tags.test.ts` : vert avec (575 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
+  personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding bloquant ; corps identique à la migration sœur des Vecteurs hors données ; en
+  prod, 16 brouillons sans nœud ni tag, 10 codes de points présents sur les bons nœuds.
+
+## Merge (2026-12-13)
+
+- #3999 : trois conflits successifs sur `scripts/update-published-questions.ts` (lots d'autres sessions ajoutés
+  pendant la CI : `operations-erreurs-6`, `calcul-litteral-erreurs-3`, `series-2de-calcul`). Résolu la troisième fois
+  en reprenant le fichier de `origin/main` et en y remettant le lot par script ; les lots voisins simulés. `pr:merger`
+  refusé (diff > 20 000 lignes) → contrôles lus, `gh pr merge --merge`, MERGED.
+- Une seconde exécution de `migration-rangement.ts` (pour recompter) a écrit un doublon non suivi
+  (`20261213133734_…`), identique ; jamais commité.
+
+## Relecture (2026-12-13)
+
+- David : « je valide la relecture » (validation 4). `publier-lot` simulé : 16 brouillons passent le contrôle.

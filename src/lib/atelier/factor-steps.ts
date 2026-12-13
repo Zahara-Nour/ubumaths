@@ -1,9 +1,9 @@
 /**
  * Atelier — la factorisation expliquée
  *
- * ⚠️ **`.simplifier` ne factorise pas** : il travaille en intention `auto`
+ * ⚠️ **`.simplifier` ne factorise pas** : il travaille en intention `cleanest`
  * (`x² - 4` y reste `x² - 4`, et c'est voulu — « simplifier » ne dit pas
- * « factoriser »). `.factoriser` porte l'intention `factoriser` de
+ * « factoriser »). `.factoriser` porte l'intention `factored` de
  * `pedagogical-simplify`, et il n'y a pas de repli : le cas « je n'ai pas su »
  * doit se DIRE — rendre l'entrée inchangée ferait passer `3x + 6` pour une
  * forme factorisée.

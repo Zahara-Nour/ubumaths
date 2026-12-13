@@ -18,6 +18,7 @@
  * @module server/chapter-plan
  */
 
+import type { StudentChapterBlockly } from './chapter-blockly.ts';
 import type { StudentWorksheetListItem } from '#lib/types/worksheets.ts';
 import type {
 	ChapterSection,
@@ -49,7 +50,8 @@ export type PlanItem =
 	| { kind: 'exercise'; exerciseId: string; title: string }
 	| { kind: 'worksheet'; worksheet: StudentWorksheet }
 	| { kind: 'checklist'; items: ChecklistItemWithProgress[] }
-	| { kind: 'series'; series: ChapterSeries };
+	| { kind: 'series'; series: ChapterSeries }
+	| { kind: 'blockly'; blockly: StudentChapterBlockly };
 
 export type PlanSection = {
 	id: string;
@@ -86,6 +88,8 @@ export type BuildPlanInput = {
 	worksheetPlacements: Record<string, WorksheetPlacement>;
 	/** Séries du chapitre, déjà filtrées par la RLS (publiées, chapitre visible). */
 	series?: ChapterSeries[];
+	/** Exercices Blocs publiés que l'élève peut ouvrir (mon-travail PR 5). */
+	blockly?: StudentChapterBlockly[];
 };
 
 /**
@@ -99,6 +103,7 @@ export function buildChapterPlan(input: BuildPlanInput): PlanSection[] {
 	const places: Place<PlanItem>[] = [
 		...place(input.documents, (d) => ({ kind: 'document', document: d })),
 		...place(input.series ?? [], (cs) => ({ kind: 'series', series: cs })),
+		...place(input.blockly ?? [], (b) => ({ kind: 'blockly', blockly: b })),
 		...place(input.exercises, (e) => ({
 			kind: 'exercise',
 			exerciseId: e.exerciseId,

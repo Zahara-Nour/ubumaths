@@ -13,7 +13,7 @@
  * décision de David du 2026-09-21 : un élève à qui on demande de factoriser
  * `2x + 4` attend `2(x + 2)`, et `x² + 2x` attend `x(x + 2)`. Le paragraphe
  * qui tenait le facteur numérique pour « ambigu » est caduc — l'ambiguïté
- * concerne l'intention `auto`, pas `factoriser`, qui est une demande
+ * concerne l'intention `cleanest`, pas `factored`, qui est une demande
  * explicite.
  *
  * ⚠️ **Le facteur non polynomial sort aussi** (2026-10-11) : `x·eˣ − eˣ`
@@ -241,7 +241,7 @@ function negateMonomial(m: Monomial): Monomial {
  * `2x + 2` — c'est la forme que cette règle elle-même produit, et la relire
  * est ce qui permet de factoriser au bon niveau quand la passe remontante a
  * déjà factorisé un bout de chaîne. Mais `(x+1)(x-1)` a DEUX facteurs somme :
- * le décomposer serait développer, ce que l'intention `factoriser` interdit.
+ * le décomposer serait développer, ce que l'intention `factored` interdit.
  * On rend `null`.
  *
  * Ce qui n'est pas polynomial — `eˣ`, `sin x`, `√x`, une lettre grecque — est

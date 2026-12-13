@@ -1,0 +1,286 @@
+{
+	"id": "1ea30a49-f068-42fd-b34b-ed556cc691ea",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Méthode : facteur commun ou identité remarquable pour factoriser",
+	"description": "Choisir la démarche : a² − b² (x² − 49, (2x + 1)² − 9), facteur commun (3x, (x + 1)), pas factorisable (x² + 1) (pièges : facteur x seul, développer, (a − b)²)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut factoriser $x^2-49$. Quelle démarche choisir ?\n\n```choix\n- reconnaître une différence de deux carrés $a^2-b^2=(a-b)(a+b)$\n- mettre en facteur un facteur commun : $x$\n- reconnaître $a^2-2ab+b^2=(a-b)^2$\n- développer d'abord\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$49=7^2$ : c'est une différence de deux carrés.",
+					"$x^2-49=x^2-7^2=\\textcolor{{{color:primary.0}}}{(x-7)(x+7)}$."
+				]
+			},
+			"hint": "Y a-t-il un facteur dans chaque terme ? Sinon, reconnais-tu une identité remarquable ?"
+		},
+		{
+			"statement": "On veut factoriser $(2x+1)^2-9$. Quelle démarche choisir ?\n\n```choix\n- reconnaître une différence de deux carrés $a^2-b^2=(a-b)(a+b)$, avec $a=2x+1$ et $b=3$\n- développer d'abord\n- mettre en facteur un facteur commun : $(2x+1)$\n- reconnaître $a^2-2ab+b^2=(a-b)^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$9=3^2$ et $(2x+1)^2$ est un carré : c'est $a^2-b^2$ avec $a=2x+1$, $b=3$.",
+					"$(2x+1)^2-9=(2x+1-3)(2x+1+3)=\\textcolor{{{color:primary.0}}}{(2x-2)(2x+4)}$."
+				]
+			},
+			"hint": "Y a-t-il un facteur dans chaque terme ? Sinon, reconnais-tu une identité remarquable ?"
+		},
+		{
+			"statement": "On veut factoriser $3x^2+6x$. Quelle démarche choisir ?\n\n```choix\n- mettre en facteur un facteur commun : $3x$\n- mettre en facteur un facteur commun : $x$ seulement\n- reconnaître une différence de deux carrés $a^2-b^2=(a-b)(a+b)$\n- aucune : elle ne se factorise pas avec ces outils\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3x^2=3x\\times x$ et $6x=3x\\times2$ : $3x$ est un facteur commun.",
+					"$3x^2+6x=\\textcolor{{{color:primary.0}}}{3x(x+2)}$."
+				]
+			},
+			"hint": "Y a-t-il un facteur dans chaque terme ? Sinon, reconnais-tu une identité remarquable ?"
+		},
+		{
+			"statement": "On veut factoriser $(x+1)(x-2)+3x(x+1)$. Quelle démarche choisir ?\n\n```choix\n- mettre en facteur un facteur commun : $(x+1)$\n- développer d'abord\n- mettre en facteur un facteur commun : $x$\n- reconnaître une différence de deux carrés $a^2-b^2=(a-b)(a+b)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+1)$ apparaît dans les deux termes : c'est le facteur commun.",
+					"$(x+1)(x-2)+3x(x+1)=(x+1)\\left[(x-2)+3x\\right]=\\textcolor{{{color:primary.0}}}{(x+1)(4x-2)}$."
+				]
+			},
+			"hint": "Y a-t-il un facteur dans chaque terme ? Sinon, reconnais-tu une identité remarquable ?"
+		},
+		{
+			"statement": "On veut factoriser $x^2+1$. Quelle démarche choisir ?\n\n```choix\n- aucune : elle ne se factorise pas avec ces outils\n- reconnaître une différence de deux carrés $a^2-b^2=(a-b)(a+b)$\n- mettre en facteur un facteur commun : $x$\n- reconnaître $(x+1)^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pas de facteur commun ; une **somme** de deux carrés n'est pas une identité remarquable.",
+					"$x^2+1$ ne se factorise pas avec ces outils."
+				]
+			},
+			"hint": "Y a-t-il un facteur dans chaque terme ? Sinon, reconnais-tu une identité remarquable ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "différence de carrés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : facteur x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a − b)²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "différence de carrés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteur (2x + 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a − b)²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "facteur commun 3x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : facteur x seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence de carrés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas factorisable",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "facteur commun (x + 1)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteur x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence de carrés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas factorisable",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence de carrés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteur x",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (x + 1)²",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

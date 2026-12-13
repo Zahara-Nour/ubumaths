@@ -9,13 +9,13 @@
  *   catégorie   : « autre »
  *
  * — le nom interne de la règle, en anglais, avec un deux-points collé. Le
- * défaut ne s'était pas vu parce que l'intention `factoriser` n'était
+ * défaut ne s'était pas vu parce que l'intention `factored` n'était
  * atteignable depuis aucune interface : la commande `.factoriser` l'ouvre, et
  * la met du même coup sous les yeux des élèves.
  */
 
 import { describe, it, expect } from 'vitest';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { PedagogicalSimplifyRenderer } from '../renderer';
 import { categorizeRule } from '../intent-rules';
 import { getPedagogicalSimplifyRuleDescription } from '../descriptions-fr';
@@ -27,8 +27,8 @@ const RULES = ['common-factor-products', 'common-factor-bare-term'] as const;
 function factorise(expression: string, schoolLevel: SchoolLevel = 'lycee') {
 	const ast = parseCustomSafe(expression).ast;
 	expect(ast, `« ${expression} » ne se lit pas`).toBeDefined();
-	const result = generatePedagogicalSimplifySteps(ast!, {
-		intent: 'factoriser',
+	const result = rewrite(ast!, {
+		toward: 'factored',
 		schoolLevel,
 		verbosity: 'detailed'
 	});

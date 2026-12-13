@@ -1,0 +1,235 @@
+{
+	"id": "baf6dc34-8ffb-4e8f-bac7-a59775d18e0d",
+	"title": "Algorithme de Brouncker pour ln 2 en Python",
+	"description": "Somme de Brouncker 1/(1×2) + 1/(3×4) + … : faire tourner pour n = 2 ou 3 (fraction), compléter s = s + 1 / ((2k − 1)(2k)), dire de quel nombre c'est une valeur approchée (ln 2)",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/2+floor((n-1)/2)/12+floor((n-1)/3)/30}}",
+							"message": "La boucle fait un tour de plus : k va de 1 à n compris.",
+							"label": "Un tour de moins"
+						},
+						{
+							"answer": "{{eval:1/2+1/12+1/30+floor(n/3)/56}}",
+							"message": "La boucle s'arrête au tour n : range(1, n + 1) va de 1 à n.",
+							"label": "Un tour de plus"
+						},
+						{
+							"answer": "{{eval:1/((2*n-1)*(2*n))}}",
+							"message": "La variable s accumule les termes : on renvoie leur somme, pas le dernier.",
+							"label": "Dernier terme seul"
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef brouncker(n):\n    s = 0\n    for k in range(1, n + 1):\n        s = s + 1 / ((2*k - 1) * (2*k))\n    return s\n```\n\nQue renvoie `brouncker({{eval:n}})` ? On donnera la valeur exacte, sous forme de fraction.\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3"
+				},
+				{
+					"name": "r",
+					"expression": "eval:1/2+floor(n/2)/12+floor(n/3)/30"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $k=1$, on ajoute $\\dfrac{1}{1\\times2}=\\dfrac{1}{2}$ ; pour $k=2$, $\\dfrac{1}{3\\times4}=\\dfrac{1}{12}${{if:n==3| ; pour $k=3$, $\\dfrac{1}{5\\times6}=\\dfrac{1}{30}$|}}.",
+					"{{if:n==3|$s=\\dfrac{1}{2}+\\dfrac{1}{12}+\\dfrac{1}{30}=\\dfrac{30}{60}+\\dfrac{5}{60}+\\dfrac{2}{60}$|$s=\\dfrac{1}{2}+\\dfrac{1}{12}=\\dfrac{6}{12}+\\dfrac{1}{12}$}}.",
+					"La fonction renvoie $\\textcolor{{{color:primary.0}}}{{{eval:r}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La fonction Python ci-dessous doit renvoyer la somme de Brouncker\n\n$\\dfrac{1}{1\\times2}+\\dfrac{1}{3\\times4}+\\dfrac{1}{5\\times6}+\\cdots+\\dfrac{1}{(2n-1)\\times2n}$\n\n```python\ndef brouncker(n):\n    s = 0\n    for k in range(1, n + 1):\n        ...\n    return s\n```\n\nQue faut-il écrire à la place des points de suspension ?\n\n```choix\n- `s = s + 1 / ((2*k - 1) * (2*k))`\n- `s = s + 1 / (k * (k + 1))`\n- `s = s + 1 / (2*k * (2*k + 1))`\n- `s = s + (-1)**k / k`\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les dénominateurs sont $1\\times2$, $3\\times4$, $5\\times6$ : un impair suivi du pair suivant.",
+					"Pour $k$ allant de $1$ à $n$, ce sont $(2k-1)\\times2k$ ; `k * (k + 1)` donnerait $1\\times2$, $2\\times3$, $3\\times4$, et `2*k * (2*k + 1)` commencerait à $2\\times3$.",
+					"La ligne est donc `s = s + 1 / ((2*k - 1) * (2*k))`."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On considère le programme Python suivant.\n\n```python\ndef brouncker(n):\n    s = 0\n    for k in range(1, n + 1):\n        s = s + 1 / ((2*k - 1) * (2*k))\n    return s\n\nprint(brouncker(10000))\n```\n\nDe quel nombre la valeur affichée est-elle une valeur approchée ?\n\n```choix\n- $\\ln(2)=\\displaystyle\\int_1^2\\dfrac{1}{x}\\,\\mathrm{d}x$\n- $1$\n- $\\dfrac{\\pi}{4}$\n- $\\ln(3)$\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{(2k-1)\\times2k}=\\dfrac{1}{2k-1}-\\dfrac{1}{2k}$, donc la somme vaut $1-\\dfrac{1}{2}+\\dfrac{1}{3}-\\dfrac{1}{4}+\\cdots-\\dfrac{1}{2n}$.",
+					"Brouncker obtient cette somme en remplissant le domaine sous l'hyperbole $y=\\dfrac{1}{x}$, entre $1$ et $2$, par des rectangles de plus en plus fins ; elle tend vers l'aire de ce domaine.",
+					"La valeur affichée approche donc $\\textcolor{{{color:primary.0}}}{\\ln(2)}\\approx0{,}693$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "2",
+				"r": "7/12"
+			},
+			"description": "n = 2 : 7/12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{37}{60}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "3",
+				"r": "37/60"
+			},
+			"description": "n = 3 : 37/60",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "3",
+				"r": "37/60"
+			},
+			"description": "Erreur : un terme oublié (n = 3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "s = s + 1 / ((2*k - 1) * (2*k))",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : k(k+1)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 2k(2k+1)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : série harmonique alternée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "ln 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : π/4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : ln 3",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : La boucle fait un tour de plus : k va de 1 à n compris.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"r": "37/60"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle fait un tour de plus : k va de 1 à n compris."
+			}
+		},
+		{
+			"description": "Erreur prévue : La boucle s'arrête au tour n : range(1, n + 1) va de 1 à n.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"r": "7/12"
+			},
+			"answers": ["\\frac{37}{60}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête au tour n : range(1, n + 1) va de 1 à n."
+			}
+		},
+		{
+			"description": "Erreur prévue : La variable s accumule les termes : on renvoie leur somme, pas le dernier.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"r": "37/60"
+			},
+			"answers": ["\\frac{1}{30}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable s accumule les termes : on renvoie leur somme, pas le dernier."
+			}
+		}
+	]
+}

@@ -403,7 +403,7 @@ _Vérifié le 2026-12-08._
 
 - `class_chapters` (par classe, `is_visible`) → `chapter_sections` et les contenus
   `chapter_documents`, `chapter_exercises`, `chapter_worksheets`, `chapter_checklist_items`,
-  `chapter_series`, `chapter_decks`.
+  `chapter_series`, `chapter_blockly_exercises`, `chapter_decks`.
 - `chapter_templates` (+ `chapter_template_instantiations`) : modèles réutilisables. L'ancien
   système « snapshot + versions » (`chapter_template_versions`, `content_snapshot`, numéros de
   version) est supprimé depuis `20261016103800` (ADR 0029, étape 5B).
@@ -482,7 +482,9 @@ de publication programmée. « Publier » a trois sens dans la base — voir [CO
 Accès : le professeur gère tout. L'élève lit un contenu si le chapitre est visible, s'il est **actif**
 dans la classe (`is_class_student`) et si le contenu est publié. `chapter_worksheets` exige en plus
 `student_has_worksheet_access` : retirer l'une des deux gardes rouvrirait un canal de distribution
-parallèle. L'élève lit les séances publiées et passées des classes dont il est membre **actif**, avec leurs
+parallèle. `chapter_blockly_exercises` (`20261213135909`) ne lit que la ligne : l'exercice
+lui-même s'ouvre par l'affectation à la classe que crée la publication (`blockly_exercises`), et le
+prof ne range que **ses** exercices (WITH CHECK, chapitre comme modèle). L'élève lit les séances publiées et passées des classes dont il est membre **actif**, avec leurs
 devoirs et leur couverture (`journal_entry_points`, `20261130202122`).
 
 **Lecture par lien, sans compte** : le cahier (`class_journal_share_tokens`) et le cours
@@ -541,7 +543,7 @@ navigateur au storage, le serveur choisit le chemin. Test : `tests/integration/c
 Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-templates.ts`, `journal.ts`),
 `src/routes/api/teacher`. Tests : `chapter-publication-rls`, `chapter-worksheet-publish-distributes`.
 
-_Vérifié le 2026-12-12._
+_Vérifié le 2026-12-13._
 
 ### Fiches
 
