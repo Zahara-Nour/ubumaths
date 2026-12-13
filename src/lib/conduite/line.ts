@@ -2186,7 +2186,9 @@ function runEngineCommand(
 			result.success && result.answer !== undefined
 				? degreeSignWritten(displayUnitsInLatex(result.answer))
 				: undefined;
-		const simplified = simplifySteps(argument);
+		// L'argument est en langue interne (`readTypedPart` : `binom(10;2)` → `binom(10,2)`) :
+		// relu en saisie d'élève, `10,2` devenait 10,2 (revue de l'outil 122)
+		const simplified = simplifySteps(argument, 'url');
 		if (simplified !== null) {
 			return {
 				kind: 'commande',
@@ -2201,7 +2203,7 @@ function runEngineCommand(
 		// Rien à simplifier pour le moteur pédagogique (`2(x+3)`, `ln(x) − ln(x)`) :
 		// le registre a gardé le domaine ; le bouton montre le calcul du moteur
 		if (answer !== undefined) {
-			const typed = astOf(argument, 'text');
+			const typed = astOf(argument, 'url');
 			const guarded =
 				typed === null
 					? undefined

@@ -248,3 +248,44 @@ describe('hors calcul de nombres : rien ne change', () => {
 		}
 	);
 });
+
+// Revue de l'outil 122 (2026-12-13)
+describe('revue — grandes factorielles : rien n’est calculé au-delà du plafond', () => {
+	it.each([
+		['\\frac{300000!}{299995!}', '\\dfrac{300000!}{299995!}'],
+		['100000!', '100000!']
+	])('%s : en moins de 250 ms, réponse inchangée', (input, answer) => {
+		const start = performance.now();
+		const result = shown(input);
+		expect(performance.now() - start).toBeLessThan(250);
+		expect(result).toBe(answer);
+		expect(rules(input)).toEqual([]);
+	});
+});
+
+describe('revue — une valeur entière calculée en flottant n’est pas une erreur', () => {
+	it.each([
+		'\\left(\\log_{5}(125)\\right)!',
+		'\\arcsin(\\frac{\\log_5(125)}{3})',
+		'(\\sqrt3\\times\\sqrt3)!',
+		'(e^{\\ln 3})!'
+	])('%s : aucune remarque', (input) => {
+		expect(numberCalculationRemark(parseLatex(input))).toBeNull();
+	});
+});
+
+describe('revue — rédaction', () => {
+	it('arccos(√6 × √6 / 6) : l’argument n’est pas écrit comme dans la table, pas de rédaction', () => {
+		const input = '\\arccos(\\frac{\\sqrt6\\times\\sqrt6}{6})';
+		expect(rules(input)).not.toContain('inverse-trig-remarkable-value');
+		expect(descriptions(input).some((text) => text.includes('= \\dfrac{\\sqrt{6}'))).toBe(false);
+	});
+
+	it('(1 + √2)/(1 − √2) : le développement du numérateur est montré', () => {
+		const input = '\\frac{1+\\sqrt{2}}{1-\\sqrt{2}}';
+		const steps = rules(input);
+		expect(steps[0]).toBe('rationalize-conjugate');
+		expect(steps.some((rule) => rule.startsWith('expand-'))).toBe(true);
+		expect(kept(input)).toBe(shown(input));
+	});
+});

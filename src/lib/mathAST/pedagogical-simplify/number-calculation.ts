@@ -49,7 +49,7 @@ import {
 	negRational,
 	subRational
 } from '../normal/rational';
-import { findNodes, mapNodeTopDown } from '../transforms';
+import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { toLatex } from '../latex-generator';
 import { evaluate } from '../eval/evaluate';
 import { getVariables } from '../eval/substitute';
@@ -102,11 +102,20 @@ interface ChainImage {
 // Constantes
 // =============================================================================
 
+/**
+ * Écart toléré avant de dire qu'un argument est hors de [−1 ; 1] ou n'est pas
+ * entier : `log₅(125)` vaut 3,0000000000000004 en flottant (revue).
+ */
+const REMARK_TOLERANCE = 1e-9;
+
 /** Écart toléré entre l'argument et une valeur remarquable (décimaux). */
 const TOLERANCE = 1e-12;
 
 /** Au-delà, `n!` n'est pas écrit en produit : une étape « on calcule » (phase 0). */
 const MAX_WRITTEN_FACTORIAL = 10;
+
+/** Au-delà, `n!` n'est pas calculé : le moteur de calcul le garde écrit (`20!`). */
+const MAX_COMPUTED_FACTORIAL = 20;
 
 /** Au-delà, `n!/m!` et `binom(n, k)` ne s'écrivent pas en produit : rien ici. */
 const MAX_WRITTEN_FACTORS = 10;
@@ -579,36 +588,60 @@ function conjugateRadical(node: MathNode, makeStep: MakeStep): NumberCalculation
 		}
 	];
 	const images: MathNode[] = [multiplied, differenceOfSquares];
+	const summary: PedagogicalSimplifyStep[] = [...steps];
+	const push = (step: PedagogicalSimplifyStep) => {
+		steps.push(step);
+		summary.push(step);
+	};
+
+	// Le numérateur développé, sous la barre (revue : `(1 + √2)/(1 − √2)` le sautait
+	// dans « On simplifie »), sauf `2(√3 − 1)/2`, qui se simplifie par 2
+	const factor = writtenInteger(top);
+	const divides =
+		factor !== null &&
+		value.d === 1n &&
+		(value.n < 0n ? -value.n : value.n) > 1n &&
+		factor % value.n === 0n;
+	let developedTop: MathNode = numerator;
+	if (numerator.type === 'multiplication' && !divides) {
+		const expanded = expandIfShorter(numerator, expand);
+		if (expanded === null) return null;
+		const placed = (image: MathNode) => fraction(image, squares);
+		const lift = (step: PedagogicalSimplifyStep): PedagogicalSimplifyStep => ({
+			...step,
+			globalBefore: placed(step.globalBefore ?? step.before),
+			globalAfter: placed(step.globalAfter ?? step.after)
+		});
+		steps.push(...expanded.steps.map(lift));
+		summary.push(...expanded.summary.map(lift));
+		developedTop = expanded.result;
+		images.push(placed(developedTop));
+	}
+
 	const computedLatex = `$${toLatex(squares)} = ${toLatex(rationalNode(value))}$`;
+	const before = fraction(developedTop, squares);
 	if (isOne(value)) {
-		const expands = numerator.type === 'multiplication' ? ', et on développe le numérateur' : '';
-		steps.push({
-			...makeStep('rationalize-finish', differenceOfSquares, answer, differenceOfSquares, answer),
-			description: `On calcule le dénominateur : ${computedLatex}${expands}`
+		push({
+			...makeStep('rationalize-finish', before, answer, before, answer),
+			description: `On calcule le dénominateur : ${computedLatex}`
 		});
 	} else {
-		const divided = fraction(numerator, rationalNode(value));
-		steps.push({
-			...makeStep(
-				'rationalize-compute-denominator',
-				differenceOfSquares,
-				divided,
-				differenceOfSquares,
-				divided
-			),
+		const divided = fraction(developedTop, rationalNode(value));
+		push({
+			...makeStep('rationalize-compute-denominator', before, divided, before, divided),
 			description: `On calcule le dénominateur : ${computedLatex}`
 		});
 		images.push(divided);
 		if (toLatex(divided) !== toLatex(answer)) {
-			steps.push({
+			push({
 				...makeStep('rationalize-finish', divided, answer, divided, answer),
-				description: 'On simplifie'
+				description: divides ? `On simplifie par $${toLatex(rationalNode(value))}$` : 'On simplifie'
 			});
 		}
 	}
 	images.push(answer);
 	if (!holds(node, images)) return null;
-	return { result: answer, steps, summary: steps };
+	return { result: answer, steps, summary };
 }
 
 // =============================================================================
@@ -627,15 +660,23 @@ function occurrences(
 ): NumberCalculation | null {
 	const steps: PedagogicalSimplifyStep[] = [];
 	let current = node;
-	const chainHolding = (candidate: MathNode) => {
+	// Une chaîne par nœud, calculée une fois (revue : `findNodes` puis l'appel
+	// suivant la recalculaient, et `300000!` se calculait deux fois)
+	const known = new Map<MathNode, readonly ChainImage[] | null>();
+	const chainHolding = (candidate: MathNode): readonly ChainImage[] | null => {
+		const cached = known.get(candidate);
+		if (cached !== undefined) return cached;
 		const chain = chainOf(candidate);
-		return chain !== null &&
+		const held =
+			chain !== null &&
 			holds(
 				candidate,
 				chain.map(({ image }) => image)
 			)
-			? chain
-			: null;
+				? chain
+				: null;
+		known.set(candidate, held);
+		return held;
 	};
 	// Cherché à nouveau dans l'arbre courant : une occurrence remplacée n'en est plus une
 	for (let i = 0; i < MAX_OCCURRENCES; i++) {
@@ -661,6 +702,38 @@ function occurrences(
 // Famille A — valeurs remarquables des réciproques
 // =============================================================================
 
+/** L'écriture d'un nombre, `1/2` tapé en ligne lu `\frac{1}{2}`, `-1/2` lu `-\frac{1}{2}`. */
+function writtenAsFraction(node: MathNode): string {
+	const asFraction = (part: MathNode): MathNode => {
+		if (part.type !== 'division') return part;
+		const top = unwrapGrouping(part.numerator);
+		return top.type === 'opposite'
+			? opposite(fraction(top.operand, part.denominator))
+			: fraction(part.numerator, part.denominator);
+	};
+	return toLatex(mapNode(unwrapGrouping(node), asFraction));
+}
+
+/** La valeur d'un argument de la table, écrite comme dans la table (`\frac{\sqrt{2}}{2}`). */
+function tableArgument(value: number): MathNode | null {
+	if (value < 0) {
+		const magnitude = tableArgument(-value);
+		return magnitude === null ? null : opposite(magnitude);
+	}
+	const root = (n: string) => func('sqrt', [number(n)]);
+	const written: readonly (readonly [number, () => MathNode])[] = [
+		[0, () => number('0')],
+		[1, () => number('1')],
+		[HALF, () => fraction(number('1'), number('2'))],
+		[SQRT2_2, () => fraction(root('2'), number('2'))],
+		[SQRT3_2, () => fraction(root('3'), number('2'))],
+		[SQRT3, () => root('3')],
+		[SQRT3_3, () => fraction(root('3'), number('3'))]
+	];
+	const found = written.find(([candidate]) => Math.abs(candidate - value) < TOLERANCE);
+	return found === undefined ? null : found[1]();
+}
+
 /** `arctan(1)` : « Valeur remarquable : tan(π/4) = 1, donc arctan(1) = π/4 ». */
 function inverseTrigChain(candidate: MathNode): readonly ChainImage[] | null {
 	if (candidate.type !== 'function' || candidate.args.length !== 1) return null;
@@ -673,6 +746,10 @@ function inverseTrigChain(candidate: MathNode): readonly ChainImage[] | null {
 	if (value === null) return null;
 	const match = table.find((entry) => Math.abs(entry.argument - value) < TOLERANCE);
 	if (match === undefined) return null;
+	// L'argument écrit comme dans la table seulement : `(√6 × √6)/6` donnait
+	// « cos(0) = 6/6 » (revue) ; sinon, pas de rédaction (le repli montre le nombre)
+	const tableForm = tableArgument(match.argument);
+	if (tableForm === null || writtenAsFraction(argument) !== toLatex(tableForm)) return null;
 	const angle = angleNode(match.turns);
 	const direct = func(inverse.direct, [angle]);
 	// Argument négatif : l'intervalle dit pourquoi c'est CET angle (cos(−2π/3) = −1/2 aussi)
@@ -696,7 +773,9 @@ function factorialChain(candidate: MathNode): readonly ChainImage[] | null {
 	if (candidate.type !== 'function' || candidate.name !== 'factorial') return null;
 	if (candidate.args.length !== 1) return null;
 	const n = writtenInteger(candidate.args[0]);
-	if (n === null) return null;
+	// Rien n'est calculé au-delà : le moteur de calcul garde `20!` écrit (revue :
+	// `100000!` se calculait en BigInt avant tout test, 1,2 s)
+	if (n === null || n > BigInt(MAX_COMPUTED_FACTORIAL)) return null;
 	const written = toLatex(candidate);
 	const value = number(productValue(n, 1n).toString());
 	if (n === 0n) {
@@ -819,10 +898,16 @@ export function numberCalculationRemark(node: MathNode): string | null {
 		const argument = part.args[0];
 		const value = decimalValue(argument);
 		if (value === null) continue;
-		if ((part.name === 'arcsin' || part.name === 'arccos') && Math.abs(value) > 1) {
+		if (
+			(part.name === 'arcsin' || part.name === 'arccos') &&
+			Math.abs(value) > 1 + REMARK_TOLERANCE
+		) {
 			return `$${toLatex(part)}$ n’existe pas : $${toLatex(argument)}$ n’est pas entre $-1$ et $1$.`;
 		}
-		if (part.name === 'factorial' && (value < 0 || !Number.isInteger(value))) {
+		if (
+			part.name === 'factorial' &&
+			(value < -REMARK_TOLERANCE || Math.abs(value - Math.round(value)) > REMARK_TOLERANCE)
+		) {
 			return 'La factorielle ne s’applique qu’à un entier positif.';
 		}
 	}

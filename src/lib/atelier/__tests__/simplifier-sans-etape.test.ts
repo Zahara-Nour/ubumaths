@@ -98,6 +98,30 @@ describe('.simplifier : un calcul de nombres a ses étapes', () => {
 		expect(line?.steps?.length ?? 0).toBeGreaterThan(0);
 	});
 
+	// L'écriture que tape l'élève à la console (revue : `binom(10;2)` rendait 45 sans étapes)
+	it.each([
+		['(3+i)/(2-i)', '1 + \\imaginaryI'],
+		['1/(sqrt(2)-1)', '1 + \\sqrt{2}'],
+		['arctan(1)', '\\dfrac{\\pi}{4}'],
+		['10!/6!', '5040'],
+		['binom(10;2)', '45'],
+		['5!', '120']
+	])('tapé %s → %s, avec étapes', (expression, latex) => {
+		const line = atelierResult(expression);
+		expect(line?.latex).toBe(latex);
+		expect(line?.steps?.length ?? 0).toBeGreaterThan(0);
+	});
+
+	// Une valeur entière calculée en flottant n'est pas une erreur de l'élève (revue)
+	it.each([
+		'\\left(\\log_{5}(125)\\right)!',
+		'\\arcsin(\\frac{\\log_5(125)}{3})',
+		'(\\sqrt3\\times\\sqrt3)!',
+		'(e^{\\ln 3})!'
+	])('%s : aucune note d’erreur', (expression) => {
+		expect(atelierResult(expression)?.note).toBeUndefined();
+	});
+
 	// Avant : `tidy` écrivait `2/(1 + √3)` et la ligne s'arrêtait là
 	it('2/(√3 + 1) → √3 − 1, avec étapes', () => {
 		expect(registreAnswer('\\frac{2}{\\sqrt3+1}')).toBe('\\sqrt{3} - 1');
