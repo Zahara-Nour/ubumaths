@@ -326,7 +326,7 @@ const BINOMIALE_ERREURS_TCOMP: readonly string[] = [
 	'b71b4874-4a12-4655-b306-e56b502414e1', // T_COMP « Loi uniforme sur {1, …, n} : espérance »
 	'bacd052e-9780-4f1d-9f6a-2e97733168a9', // T_TECHNO,T_COMP « Diagramme en bâtons d'une loi binomiale »
 	'bd9b293f-ddc3-465c-8d9d-3451a897b656', // T_SPE « Univers d'une succession d'épreuves »
-	'd5780995-4cd1-49f9-af54-45edca0a27b8', // 1_SPE,1_TECHNO,1_GEN « Deux épreuves indépendantes : « au moins une fois » »
+	'd5780995-4cd1-49f9-af54-45edca0a27b8', // 1_SPE,1_TECHNO,1_GEN « Deux épreuves indépendantes : « au moins une fois » »
 	'd8c9cb60-e9c5-4f38-a8d9-b5c2b83de908', // 1_SPE,1_GEN,1_TECHNO,T_COMP « Probabilités d'une répétition (n ⩽ 4) »
 	'dbee4649-3ab6-49f0-8a5e-5814ce15ba43', // T_SPE,T_COMP,T_TECHNO « Loi binomiale : espérance »
 	'e82450c7-fbb5-47e4-8a97-7762b8e1c3e6', // T_SPE « Calculer en utilisant l'indépendance »
