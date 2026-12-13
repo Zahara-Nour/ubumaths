@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3947._
+_Mis à jour le 2026-12-13, après #3954._
 
-- **État** : PR 1 mergée (#3947). **Lot 1 codé, PR ouverte** (branche `feat/erreurs-expressions-traces`) : `scripts/erreurs-expressions/lire-erreurs-des-traces.ts` lit les cases fausses des séries et des contrôles, par modèle, sans identifiant d'élève. Phase 0 validée (§ 6). Rien du moteur n'est codé · **Prochaine action** : merger la PR du lot 1 à CI verte ; puis PR suivante : le moteur, familles 1 à 5 (`mathast-expert`, tests d'abord), puis 6 et 7 · **En attente de David** : rien · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse (exemple : `6x^2+4x+3x+2` pour `6x^2+7x+2`), le moteur ne doit pas la prendre pour une erreur ; revue `code-reviewer` en `model: opus` pour le moteur · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-traces`
+- **État** : PR 1 (#3947) et **lot 1 (#3954) mergés** : `scripts/erreurs-expressions/lire-erreurs-des-traces.ts` lit les cases fausses des séries et des contrôles, par modèle, sans identifiant d'élève (usage : `docs/systeme/evaluations.md`, types d'erreur). Phase 0 validée (§ 6). Rien du moteur n'est codé · **Prochaine action** : nouveau worktree (`../ubumaths-wt-erreurs-expressions`, nouvelle branche), puis le moteur, familles 1 à 5 (`mathast-expert`, tests d'abord), branché côté prof et côté élève ; ensuite 6 et 7 dans une autre PR · **En attente de David** : rien d'obligatoire ; question ouverte : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise), faute de lire l'identifiant de l'élève — à changer seulement s'il préfère la règle du bilan · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse (exemple : `6x^2+4x+3x+2` pour `6x^2+7x+2`), le moteur ne doit pas la prendre pour une erreur ; revue `code-reviewer` en `model: opus` pour le moteur · **Worktree / branche** : aucun (retirés au merge de #3954)
 
 ## Origine
 
@@ -161,6 +161,7 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — #3954 mergée (lot 1).
 - **2026-12-13** — Lot 1 codé : `erreurs-des-traces.ts` (calcul pur, 19 tests) et
   `lire-erreurs-des-traces.ts`. Passé sur la prod en lecture seule : 12 traces de série ratées → 12 cases
   fausses dans 6 modèles, 2 en expression, aucune avec un type déjà reconnu ; les 46 réponses fausses de
