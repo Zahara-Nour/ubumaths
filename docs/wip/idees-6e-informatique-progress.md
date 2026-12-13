@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3931._
+_Mis à jour le 2026-12-13, PR 2 (rangement et contenu) à ouvrir._
 
-- **État** : lot mergé (#3931 : 3 neufs, 5 variations de a8ec4c14 et 94d75415) · **Prochaine action** : David crée les 3 brouillons en prod ; puis migrations de rangement (`migration-rangement.ts`) et de contenu (`migration-contenu.ts`) générées dans ce worktree, `security-auditor`, PR 2, `db:migrate` · **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-idees-6e-informatique-rangement/scripts/questions/idees-6e-informatique-neufs --publier` (depuis le dépôt principal) · **Pièges en cours** : un bloc entier dans un `{{if:…}}` n'est pas relu comme un bloc ; un `|` de tableur coupe le `{{if}}` ; indices des choix en variables · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique-rangement`, `data/idees-6e-informatique-rangement`
+- **État** : brouillons créés en prod par David (4cdf6959 robot, 363058b7 lutin, 54fd68a7 tableur) ; migrations générées (rangement 20261213002020, contenu 20261213002024), tests d'intégration verts, rouges vidées · **Prochaine action** : PR 2 → merge → `migration list --linked` (nos 2 seules) → `db:migrate` → vérifier en prod → relecture de David dans `/dev/modeles` (brouillons `?noeud=` ; série de relecture pour les publiés) · **En attente** : rapport du `security-auditor` (lancé, à relire avant la PR ; à relancer s'il est perdu) ; David : rien avant `db:migrate` · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique-rangement`, `data/idees-6e-informatique-rangement`
 
 Page à cocher : https://claude.ai/artifact/4oxwtva7FgL8Fn1rzphoTP (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -65,3 +65,7 @@ Question d'accès de la migration : personne ne gagne d'accès, on range des mod
   `tableur` avant `isAnswerTooComplex`, et case de type texte) → `tableur` ajouté aux cases exemptées du
   test, comme le robot (premier modèle de tableur du corpus).
 - 2026-12-13 : #3931 mergée (CI verte après le correctif). Worktree de rangement ouvert sur `origin/main`.
+- 2026-12-13 : David crée les 3 brouillons en prod (4cdf6959, 363058b7, 54fd68a7 ; ids écrits dans le worktree de
+  rangement). Migrations générées : rangement (2 tags 6-195, tableur sans tag, nœud « Algorithmique >
+  Préalgorithmique ») et contenu (+3 variations à a8ec4c14, +2 à 94d75415, 0 corrigée). Tests
+  `migrations-rangement-tags` et `migrations-contenu-publie` verts ; 10 échecs avec les deux migrations vidées.
