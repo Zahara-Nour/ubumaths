@@ -42,11 +42,8 @@ describe('.simplifier sans étape : l’expression reste écrite', () => {
 		['100\\%', '100\\,\\%'],
 		['\\frac{200}{7}\\%', '\\left( \\dfrac{200}{7} \\right)\\,\\%'],
 		// Divers
-		['|5-x|', '\\left| 5 - x \\right|'],
-		[
-			'(arctan(x)-2)/(arctan(x)-2)',
-			'\\dfrac{\\arctan\\left( x \\right) - 2}{\\arctan\\left( x \\right) - 2}'
-		]
+		['|5-x|', '\\left| 5 - x \\right|']
+		// `(arctan x − 2)/(arctan x − 2)` → 1 a son étape (L3, `nonzero-quotient.ts`)
 	])('%s → %s', (expression, latex, atelier = latex) => {
 		expect(registreAnswer(expression)).toBe(latex);
 		expect(atelierLine(expression)).toBe(atelier);

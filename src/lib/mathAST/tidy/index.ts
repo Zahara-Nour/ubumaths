@@ -111,6 +111,8 @@ export function tidyWithConditions(
  * construit par le moteur (règle du quotient, substitution) porte
  * `u′v − (uv′)` sans nœud de parenthèse : `tidy` y distribuait alors le signe
  * (`x(2x+1) − x² − x − 1`), ce que son contrat interdit pour `−(x+2)` écrit.
+ * Un facteur somme d'un produit aussi (`2·(n+1)` substitué dans `u_{n+1}`) :
+ * le moteur pédagogique ne lit une parenthèse que si elle est écrite.
  */
 export function withImpliedParentheses(node: MathNode): MathNode {
 	// Le cas courant n'en a aucune : on ne recopie pas l'arbre pour rien
@@ -118,14 +120,22 @@ export function withImpliedParentheses(node: MathNode): MathNode {
 	return mapNode(node, (n) => {
 		if (n.type === 'subtraction' && isSum(n.right)) return { ...n, right: parentheses(n.right) };
 		if (n.type === 'opposite' && isSum(n.operand)) return { ...n, operand: parentheses(n.operand) };
+		if (n.type === 'multiplication' && (isSum(n.left) || isSum(n.right))) {
+			return {
+				...n,
+				left: isSum(n.left) ? parentheses(n.left) : n.left,
+				right: isSum(n.right) ? parentheses(n.right) : n.right
+			};
+		}
 		return n;
 	});
 }
 
-/** `a − (b + c)` ou `−(b + c)`, la somme sans nœud de parenthèse. */
+/** `a − (b + c)`, `−(b + c)` ou `a(b + c)`, la somme sans nœud de parenthèse. */
 function impliesParentheses(node: MathNode): boolean {
 	if (node.type === 'subtraction') return isSum(node.right);
 	if (node.type === 'opposite') return isSum(node.operand);
+	if (node.type === 'multiplication') return isSum(node.left) || isSum(node.right);
 	return false;
 }
 

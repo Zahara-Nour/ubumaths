@@ -17,7 +17,14 @@
  */
 
 import type { MathNode } from '../types';
-import { domainChange, domainChanges, tidy, type TidyCondition, type TidyOptions } from '../tidy';
+import {
+	domainChange,
+	domainChanges,
+	tidy,
+	withImpliedParentheses,
+	type TidyCondition,
+	type TidyOptions
+} from '../tidy';
 import { stripUnnecessaryBrackets } from '../transforms';
 import { generatePedagogicalSimplifySteps } from './pipeline';
 import { finishedUnderCondition } from './finish';
@@ -125,7 +132,8 @@ export function writtenKeepingDomain(node: MathNode, options?: TidyOptions): Mat
 export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain | null {
 	let full: PedagogicalSimplifyResult;
 	try {
-		full = generatePedagogicalSimplifySteps(node, {
+		// Un arbre substitué (`u_{n+1}`) n'a pas de nœud de parenthèse
+		full = generatePedagogicalSimplifySteps(withImpliedParentheses(node), {
 			intent: 'auto',
 			schoolLevel: 'lycee',
 			verbosity: 'detailed',
