@@ -2,15 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3985._
+_Mis à jour le 2026-12-13, chantier clos._
 
-- **État** : #3985 mergée (15 modèles et leur rangement, erreurs prévues de 21 publiés, fichier des séries) ;
-  worktree et branche retirés ; seule `20261213113114` en attente en prod · **Prochaine action** : après les
-  commandes de David, vérifier en prod, puis worktree `series-1spe-geometrie-reperee-fichier` : simulation du fichier
-  des séries, essai local, écriture des séries par David · **En attente de David** : `db:migrate`,
-  `publier-lot --publier`, `update-published-questions --lot geometrie-reperee-erreurs-1spe --publier` ·
-  **Pièges en cours** : `pr:merger` refuse un diff > 20 000 lignes (contrôles lus, puis `gh pr merge`) ·
-  **Worktree / branche** : aucun.
+- **État** : 16 séries écrites en prod par David, rattachées au modèle de chapitre (2 de Préparation, 0 série typée
+  sans notion ni partie, 0 chapitre de classe lié) ; fichier avec ses ids commité · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés au merge.
 
 ---
 
@@ -55,7 +51,7 @@ distance » (2de), dans le même sous-arbre Géométrie repérée : pas de dépl
 ## Découpage et composition (validations 1 et 2 réunies)
 
 Page à cocher par série : https://claude.ai/artifact/6fLiMNfTRGN4z3J5KJtwkP (capacité `db`). Données :
-[`questions/series-1spe-geometrie-reperee-composition.py`](questions/series-1spe-geometrie-reperee-composition.py).
+[`questions/series-1spe-geometrie-reperee-composition.py`](../../wip/questions/series-1spe-geometrie-reperee-composition.py).
 **14 séries en deux parties + 2 de Préparation ; 15 modèles à écrire** (4 cartes, 2 Cours à choix, 7 Méthodes dont 3
 étapes à ranger, 2 Problèmes en contexte) ; **21 publiés à compléter d'erreurs prévues**.
 
@@ -234,6 +230,28 @@ Phase 0 telle que listée : 15 neufs (lettres A1 à D3) et les erreurs prévues 
 - Commandes pour David, après le merge (avant `db:migrate` : `migration list --linked`) :
   `pnpm db:migrate` ; `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-geometrie-reperee --publier` ;
   `pnpm tsx scripts/update-published-questions.ts --lot geometrie-reperee-erreurs-1spe --publier`.
+
+## Fichier des séries (2026-12-13)
+
+- Après #3985, David a lancé `db:migrate` (« déjà à jour » : la migration était déjà passée, sans doute par le
+  `db push` d'une autre session), `publier-lot --publier` et `update-published-questions --lot
+geometrie-reperee-erreurs-1spe --publier` (21 modifiés, relus conformes). Vérifié en prod : migration
+  `20261213113114` jouée ; 15 modèles publiés, rangés, 15 tags ; 297 erreurs prévues sur les 21 publiés.
+- Simulation contre la prod : 16 séries prêtes, 0 refus ; modèle de chapitre à 0 chapitre lié.
+- Essai local (copie dans le scratchpad ; modèle « … la géométrie repérée (essai) » `9e0e0000-…-0001` lié au
+  chapitre « Géométrie repérée (essai) » de la classe locale 1SPE 1 ; 15 brouillons locaux publiés en local ; 2
+  synthèses absentes en local ôtées de la copie) : 16 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
+  côté élève (`pnpm voir --ordi --chrome --compte eleve`) : Préparation (2 séries), deux parties, groupes, bilans
+  en fin de partie, 0 erreur de console. Piège : un `class_chapters` inséré à la main est caché aux élèves
+  (`is_visible = false`), la page rend 500 ; `is_visible = true` en local.
+- **Commande pour David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee-fichier/scripts/series/chapitres/1_SPE-geometrie-reperee.json --publier`
+
+## Séries en prod (2026-12-13)
+
+- David a lancé `creer-series-chapitre --publier` : 16 enregistrées, 16 rattachées, 0 publication (aucun chapitre
+  de classe lié). Vérifié en prod : 16 rattachements, dont 2 en Préparation, 0 série typée sans notion ni partie.
+- Journal d'année : ch. 8 coché, ligne « Préparations à revoir » écrite ; tous les chapitres de 1re spé ont leurs
+  séries. Chantier clos, journal archivé.
 
 ## Historique
 
