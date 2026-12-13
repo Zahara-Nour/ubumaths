@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > norme",
+		"point": "2-293"
+	},
+	"title": "Cours : calculer avec des coordonnées, vrai ou faux",
+	"description": "Vrai ou faux : AB arrivée moins départ, 3u, norme ≠ x + y, base orthonormée, u + v = 0",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $\\overrightarrow{AB}\\begin{pmatrix}x_A-x_B\\\\y_A-y_B\\end{pmatrix}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est « arrivée moins départ » : $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}}$.",
+					"$\\begin{pmatrix}x_A-x_B\\\\y_A-y_B\\end{pmatrix}$ sont les coordonnées de $\\overrightarrow{BA}$."
+				]
+			},
+			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."
+		},
+		{
+			"statement": "Vrai ou faux : si $\\vec{u}\\begin{pmatrix}x\\\\y\\end{pmatrix}$, alors $3\\vec{u}$ a pour coordonnées $\\begin{pmatrix}3x\\\\3y\\end{pmatrix}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On multiplie $\\textcolor{{{color:primary.0}}}{\\text{chaque coordonnée}}$ par $3$."
+				]
+			},
+			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."
+		},
+		{
+			"statement": "Vrai ou faux : dans une base orthonormée, si $\\vec{u}\\begin{pmatrix}x\\\\y\\end{pmatrix}$, alors $\\|\\vec{u}\\|=x+y$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Par le théorème de Pythagore : $\\textcolor{{{color:primary.0}}}{\\|\\vec{u}\\|=\\sqrt{x^2+y^2}}$.",
+					"Par exemple $\\vec{u}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ : $\\|\\vec{u}\\|=5$, pas $7$."
+				]
+			},
+			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."
+		},
+		{
+			"statement": "Vrai ou faux : la formule $\\|\\vec{u}\\|=\\sqrt{x^2+y^2}$ vaut dans n'importe quelle base.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elle vient du théorème de Pythagore : il faut $\\vec{i}\\perp\\vec{j}$ et $\\|\\vec{i}\\|=\\|\\vec{j}\\|=1$, une base $\\textcolor{{{color:primary.0}}}{\\text{orthonormée}}$."
+				]
+			},
+			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."
+		},
+		{
+			"statement": "Vrai ou faux : $\\vec{u}\\begin{pmatrix}2\\\\-1\\end{pmatrix}+\\vec{v}\\begin{pmatrix}-2\\\\1\\end{pmatrix}=\\vec{0}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2+(-2)=0$ et $-1+1=0$ : $\\vec{u}+\\vec{v}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}0\\\\0\\end{pmatrix}}$, c'est le vecteur nul ($\\vec{v}=-\\vec{u}$)."
+				]
+			},
+			"hint": "Arrivée moins départ ; et la norme se calcule par Pythagore, en base orthonormée seulement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

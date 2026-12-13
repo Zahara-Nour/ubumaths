@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-434"
+	},
+	"title": "Cours : coordonnées d'un vecteur, vrai ou faux",
+	"description": "Vrai ou faux : 3i - j, 2j, vecteurs égaux, représentants, base orthogonale non normée",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : le vecteur $\\vec{u}=3\\vec{i}-\\vec{j}$ a pour coordonnées $\\begin{pmatrix}3\\\\-1\\end{pmatrix}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le coefficient de $\\vec{i}$ est $3$, celui de $\\vec{j}$ est $-1$ : $\\textcolor{{{color:primary.0}}}{\\vec{u}\\begin{pmatrix}3\\\\-1\\end{pmatrix}}$."
+				]
+			},
+			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
+		},
+		{
+			"statement": "Vrai ou faux : le vecteur $\\vec{u}=2\\vec{j}$ a pour coordonnées $\\begin{pmatrix}2\\\\0\\end{pmatrix}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\vec{u}=0\\vec{i}+2\\vec{j}$ : $\\textcolor{{{color:primary.0}}}{\\vec{u}\\begin{pmatrix}0\\\\2\\end{pmatrix}}$."
+				]
+			},
+			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
+		},
+		{
+			"statement": "Vrai ou faux : deux vecteurs égaux ont les mêmes coordonnées.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les coordonnées décrivent le déplacement : même déplacement, $\\textcolor{{{color:primary.0}}}{\\text{mêmes coordonnées}}$."
+				]
+			},
+			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
+		},
+		{
+			"statement": "Vrai ou faux : les coordonnées d'un vecteur dépendent du représentant choisi.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Tous les représentants d'un vecteur décrivent le même déplacement : ils ont $\\textcolor{{{color:primary.0}}}{\\text{les mêmes coordonnées}}$."
+				]
+			},
+			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
+		},
+		{
+			"statement": "Vrai ou faux : une base formée de deux vecteurs de directions perpendiculaires est toujours orthonormée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il faut aussi $\\|\\vec{i}\\|=\\|\\vec{j}\\|=\\textcolor{{{color:primary.0}}}{1}$ : perpendiculaires ne suffit pas."
+				]
+			},
+			"hint": "Les coordonnées de x i + y j sont (x ; y) : le coefficient de i d'abord, celui de j ensuite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

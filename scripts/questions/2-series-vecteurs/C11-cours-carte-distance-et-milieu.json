@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > milieu et distance",
+		"point": "2-302"
+	},
+	"title": "Cours : distance et milieu dans un repère",
+	"description": "Carte de cours : distance en repère orthonormé, milieu, diagonales du parallélogramme",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère, comment calcule-t-on la distance $AB$ ? Les coordonnées du milieu de $[AB]$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans un repère **orthonormé** : $\\textcolor{{{color:primary.0}}}{AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}}$, la norme de $\\overrightarrow{AB}$.",
+					"Le milieu $I$ de $[AB]$ : $\\textcolor{{{color:primary.0}}}{I\\left(\\dfrac{x_A+x_B}{2}\\,;\\,\\dfrac{y_A+y_B}{2}\\right)}$ (dans tout repère).",
+					"$ABCD$ est un parallélogramme si et seulement si ses diagonales $[AC]$ et $[BD]$ ont le même milieu.",
+					"Dans un repère qui n'est pas orthonormé, la formule de la distance ne vaut pas."
+				]
+			},
+			"hint": "Pense à Pythagore pour la distance, à une moyenne pour le milieu."
+		}
+	],
+	"testSpecs": []
+}
