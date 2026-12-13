@@ -145,6 +145,14 @@ export async function requireAuth(locals: App.Locals): Promise<AuthResult> {
 		throw error(401, 'Non autorisé - Authentification requise');
 	}
 
+	// Le hook `userProfileHandle` a déjà lu cette ligne pour CET utilisateur vérifié : même
+	// client (`locals.supabase`), même `select('*')` sur `profiles`, même `id`. On la réutilise
+	// (une lecture de moins par requête) ; sans profil du hook, ou pour un autre `id`
+	// (jamais en pratique), la lecture ci-dessous reste le secours : on ne laisse rien passer.
+	if (locals.profile && locals.profile.id === user.id) {
+		return { user, profile: locals.profile };
+	}
+
 	// Fetch user profile
 	const { data: profile, error: profileError } = await locals.supabase
 		.from('profiles')
