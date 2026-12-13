@@ -12,6 +12,8 @@ _Mis à jour le 2026-12-13, après la mise en prod de #3893 et #3899._
   lenteur, lire les journaux Vercel PENDANT l'incident ; puis clore le chantier (versement).
 - **En attente de David** : forfait Pro + Micro (25 $/mois),
   reporté le 2026-12-12 ; machine Nano confirmée.
+- **Suite** : baisser la charge du Grand Prix → chantier [`grand-prix-requetes`](grand-prix-requetes-progress.md)
+  (ouvert le 2026-12-13).
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici.
 - **Worktree / branche** : aucun.
 

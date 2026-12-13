@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, brouillons créés en prod, PR de rangement ouverte._
+_Mis à jour le 2026-12-13, après #3956 et l'écriture des erreurs prévues en prod._
 
-- **État** : 20 brouillons créés en prod par David (ids commités) ; migration de rangement générée, test
-  d'intégration vert, `security-auditor` sans finding bloquant ; PR ouverte · **Prochaine action** : CI verte →
-  `pnpm pr:merger`, puis `db:migrate` (4 conditions), relecture dans `/dev/modeles` · **En attente de David** :
-  validation de la phase 0 des erreurs prévues de 16 modèles publiés (section « Erreurs prévues des modèles
-  publiés ») · **Pièges en cours** : 0 chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ;
-  `question_template_points` lisible de tout élève connecté (tags des brouillons compris, sans contenu ; existant,
-  hors PR) · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux`, `feat/series-6e-decimaux`.
+- **État** : #3951 mergée et rangement appliqué en prod (20 brouillons rangés, tagués) ; #3956 mergée (lot
+  `decimaux-erreurs-6` : 140 erreurs prévues sur 16 modèles publiés) · **Prochaine action** : relecture des 20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`), puis publication ;
+  ensuite le fichier des séries · **En attente de David** : relecture des 20 brouillons dans `/dev/modeles` · **Pièges en cours** : 0 chapitre de classe lié ;
+  0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout élève connecté (hors
+  PR) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -193,6 +191,16 @@ M6, M7, C8, M8, M9, P1, C10, M10, M11.
   un élève connecté lire les paires (modèle, point) des brouillons ; correction possible hors PR (restreindre aux
   publiés, comme pour `anon`).
 
+## Migration de rangement en prod (2026-12-13)
+
+- #3951 mergée par `pr:merger` (worktree `../ubumaths-wt-series-6e-decimaux` retiré).
+- 4 conditions : question d'accès tranchée (phase 0) ; test **rouge sans la migration** (5 tests du lot en échec,
+  fichier écarté puis restauré) et vert avec ; `security-auditor` sans bloquant ; additive, rollback en commentaire.
+- `schema_migrations` lu en prod : seule la nôtre en attente (produit scalaire déjà jouée). `db push --dry-run` puis
+  `pnpm db:migrate` depuis le worktree `-erreurs` (lien `supabase/.temp` copié du dépôt principal, qui avait du
+  retard sur `origin/main` à cause d'un commit local d'une autre session) ; vérifié en prod : 20/20 rangés, tagués,
+  brouillons.
+
 ## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-13)
 
 David : « oui » à la recommandation (compléter dans ce chantier, à part du lot neuf). Export de prod dans
@@ -233,6 +241,33 @@ mauvais rang (3,007).
 
 Cette liste d'erreurs : oui ? Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« oui » : liste validée.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-13)
+
+- Worktree `../ubumaths-wt-series-6e-decimaux-erreurs`, branche `feat/series-6e-decimaux-erreurs` (partie de
+  `feat/series-6e-decimaux`, à remettre sur `main` après le merge de #3951).
+- Script `docs/wip/questions/series-6e-decimaux-erreurs.py` : instantané `6e-series-decimaux-publies/` →
+  `scripts/questions/6e-series-decimaux-erreurs/` (16 modèles) ; **140** erreurs prévues, une spec `incorrect` avec
+  message par erreur. Formules en entiers (pas de `floor(x*10)` flottant).
+- Vérifié : `question:specs` 16/16 importables, sans avertissement ; un message cassé exprès rend la spec rouge
+  (les specs contrôlent bien le message) ; diff : fichiers identiques à l'instantané hors `expectedErrors` et specs
+  ajoutées.
+- Lot `decimaux-erreurs-6` ajouté à `scripts/update-published-questions.ts` ; simulation : 16 cibles, seuls
+  `variations` et `testSpecs` changent ; specs neuves rouges sur le contenu actuel de la prod (preuve rouge).
+- Une ou deux erreurs seulement là où il n'y en a pas trois de réelles : 25b269de v4, 4a2edffb v3, 5cc22ecd v1 et
+  v4 et v7, 36991abb v3 (π), 8d7edbde v1 (classes sans zéros), bc2cc245 v1 et v2.
+
+## Erreurs prévues en prod (2026-12-13)
+
+- David a lancé `update-published-questions.ts --lot decimaux-erreurs-6 --publier` : 16 modifiés, relus conformes.
+- Vérifié en prod : 16 modèles toujours publiés, 181 erreurs prévues (140 ajoutées + 41 d'avant) ;
+  `question:specs --template` : specs vertes, plus aucun « aucune erreur prévue » sur les 16.
+- Piège : `question:specs --template` dit « NON importable — Unrecognized keys: created_at, updated_at, created_by »
+  sur tout modèle lu en base (même un modèle non touché) : défaut de l'outil, sans lien avec le contenu.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
@@ -242,3 +277,7 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : lot écrit (20 modèles), specs vertes, essayé en base locale ; branche poussée.
 - 2026-12-13 : erreurs prévues des modèles publiés, « oui » de David ; phase 0 proposée (16 modèles).
 - 2026-12-13 : brouillons créés en prod ; migration de rangement, test vert, audit sans bloquant ; PR.
+- 2026-12-13 : phase 0 des erreurs prévues validée ; 140 erreurs écrites sur 16 modèles publiés, simulation propre.
+- 2026-12-13 : #3951 mergée, migration de rangement appliquée et vérifiée en prod ; PR des erreurs prévues.
+- 2026-12-13 : #3956 mergée ; écriture du lot d'erreurs prévues en prod demandée à David.
+- 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (16 modèles, 181 erreurs).

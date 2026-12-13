@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, rangement appliqué en prod._
+_Mis à jour le 2026-12-13, fichier des séries essayé en local._
 
-- **État** : 19 brouillons en prod, rangés et tagués (migration `20261213083806` appliquée par David, vérifiée) ;
-  `publier-lot` en simulation : 19 passent · **Prochaine action** : après la relecture et la publication, fichier des
-  séries (`scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json`, générateur
-  `docs/wip/questions/series-tspe-vecteurs-fichier.py`) · **En attente de David** : relecture dans
-  `/dev/modeles?noeud=T_SPE&statut=draft`, puis `publier-lot --publier` · **Pièges en cours** : la page à cocher ne
-  dessine ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** : aucun ; nouveau
-  worktree au fichier des séries.
+- **État** : relecture des 19 validée par David ; fichier des 20 séries généré, simulé, essayé en local (commit
+  `056383beb7`, branche non poussée) · **Prochaine action** : après la publication des 19, simulation (0 refus attendu),
+  écriture en prod par David, vérification, PR · **En attente de David** : `publier-lot --publier`, puis
+  `creer-series-chapitre --publier` (chemins absolus du worktree) · **Pièges en cours** : la page à cocher ne dessine
+  ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-vecteurs-fichier`, `data/series-tspe-vecteurs-fichier`.
 
 ---
 
@@ -190,3 +189,16 @@ E2, F2, G2, G3, H1, H2.
 - `db:migrate` refusé (« inserted before the last migration ») : une migration plus récente d'une autre session était
   déjà en prod. `--dry-run --include-all` : la nôtre seule ; David a lancé `supabase db push --include-all`.
   Vérifié en prod : 19 modèles, 19 rangés, 19 tagués, 19 en brouillon. `publier-lot` en simulation : 19 passent.
+
+## Fichier des séries (2026-12-13)
+
+- Relecture des 19 brouillons : validée par David (« je valide »).
+- Générateur `docs/wip/questions/series-tspe-vecteurs-fichier.py` → `scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json` :
+  20 séries (18 du bloc, 2 de Préparation), 141 questions, `niveauxPreparation: ["2"]`, aucun `niveauxAcceptes`
+  (tous les modèles du bloc sont de Tle spé).
+- Simulation en prod avant publication : 32 refus, tous « pas publié » (19 places des neufs + 13 dans les bilans).
+- Essai local : modèle « Vecteurs de l'espace (essai) » `7ec7e000…01`, chapitre `…c1` de la classe locale de Tle spé,
+  Préparation du chapitre à `source_id` = celle du modèle ; 19 brouillons locaux publiés (base locale) ; 2 modèles
+  absents en local retirés de la copie (d2ad4df0, 9bc52d3e). 20 enregistrées, rattachées, publiées ; relance = 0
+  écriture ; vu côté prof : Préparation (2 séries), deux parties, groupes, Pour aller plus loin puis Bilan en fin de
+  partie, 0 erreur de console.

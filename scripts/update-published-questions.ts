@@ -31,7 +31,7 @@
  *          resoudre-graphique-droite-3, somme-vecteurs-2de, triangle-cm-6, blockly-6-210,
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
- *          series-2de-arithmetique
+ *          decimaux-erreurs-6, series-2de-arithmetique
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -267,6 +267,27 @@ const QUOTIENT_SIMPLIFIE_1SPE: readonly string[] = [
 	'cdb5a1cf-f8df-4ab1-9305-4d1b5b790711' // 1re spé « Sens de variation par le quotient u(n+1)/u(n) »
 ];
 
+/** Chantier `series-6e-decimaux` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre des décimaux (6e) ; rien d'autre ne change */
+const DECIMAUX_ERREURS_6: readonly string[] = [
+	'030e3554-0a49-4a22-9931-bebd2a8cb227', // 6 « Encadrer un nombre décimal »
+	'25b269de-5019-4ecf-90bf-7feed86eb444', // CM2 « Unités, dixièmes, centièmes, millièmes »
+	'2c5bae8f-03e3-44c6-9dbd-6849c7177ceb', // 6 « Liens entre les unités de numération »
+	'32724446-558b-4eea-ad4a-13d7c6afe435', // CM2 « Encadrer un nombre décimal au dixième près »
+	'36991abb-b704-4c0f-9165-c5de5e18f70b', // 6 « Arrondir un quotient, arrondir π »
+	'4a2edffb-8237-4dee-8308-2f45261a33bd', // CM2 « Repérer un point par un nombre décimal »
+	'4bcbbaae-a01d-43c2-903c-1b365a438761', // 6 « Le nombre de dizaines, de centièmes… »
+	'4d825d44-928a-4461-9df0-3b3c3fdc74fc', // 6 « Le chiffre d'un rang »
+	'5cc22ecd-351e-4959-ab27-79883cb9c9d3', // CM2 « Connaître la position décimale »
+	'6379fa20-672c-4771-9d48-6d167a7a922e', // CM2 « Encadrer un nombre décimal au centième près »
+	'8adac6d1-3537-48b8-9bc4-dcf41eb27590', // 6 « Repérer un nombre décimal »
+	'8d7edbde-d1d0-4a9d-bb6e-7e516ef1381d', // 6 « Grands nombres jusqu'aux milliards »
+	'8e1f6003-e9b1-4761-a68e-8ace9c020248', // CM2 « La valeur d'un chiffre »
+	'bc2cc245-bb5c-4063-bb15-8243a5dbefb5', // CM2 « Lire et écrire un nombre décimal »
+	'e28629a0-7a21-47a1-86e8-34aa827abc79', // CM2 « Arrondir un nombre décimal à l'unité »
+	'e75cb1a3-56f6-4498-b6bf-06e852b3252d' // 6 « Arrondir un nombre décimal »
+];
+
 /** Chantier `series-seconde-arithmetique` : erreurs prévues sur les cases d'écriture des
  *  modèles publiés repris dans les séries « Multiples et diviseurs » (2de) */
 const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
@@ -334,6 +355,10 @@ const LOTS: Record<string, Lot> = {
 	'quotient-simplifie-1spe': {
 		dossier: 'scripts/questions/1spe-quotient-simplifie-existants',
 		cibles: QUOTIENT_SIMPLIFIE_1SPE
+	},
+	'decimaux-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-decimaux-erreurs',
+		cibles: DECIMAUX_ERREURS_6
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
