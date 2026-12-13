@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3987._
+_Mis à jour le 2026-12-13, après le `db:migrate` de #3987._
 
-- **État** : #3987 (T41 + T42, migration `20261213112931`) mergée ; migration **pas encore jouée en prod**. Worktree retiré.
-- **Prochaine action** : `db:migrate` de `20261213112931` (4 conditions réunies) — **bloqué** : 3 autres migrations d'autres sessions attendent aussi (`20261213113034` grand-prix, `20261213113114` et `20261213113603` questions) et `db:migrate` pousse tout ; attendre leur `db:migrate` ou l'accord de David pour `--include-all`. Avant : mesure prod (MCP sans jeton). Puis barrer T41 / T42 au registre, archiver ce journal.
-- **En attente de David** : (1) jouer les 4 migrations ensemble ? (2) hors lot : un marquage automatique (onglet « Messages marqués », conversation à deux entre élèves) vaut-il un signalement pour T41 ? ; bouton « Supprimer » montré au prof sur un message d'admin (403) ; export RGPD sans les messages d'une conversation quittée.
-- **Pièges en cours** : branche « à deux » des policies déjà morte (RLS de `conversation_participants`) ; UPDATE direct de `deleted_at` refusé à tous (policy SELECT).
+- **État** : T39, T40, L163, L174 (#3979) et T41, T42 (#3987) clos et barrés ; `20261213112931` jouée en prod le 2026-12-13 avec `20261213113034`, `20261213113114`, `20261213113603` (accord de David, `--include-all`, dry-run vérifié : 4 migrations mergées, aucune destructive).
+- **Prochaine action** : archiver ce journal (lot terminé) une fois les questions hors lot ci-dessous posées ailleurs.
+- **En attente de David** : hors lot — un marquage automatique (onglet « Messages marqués », conversation à deux entre élèves) vaut-il un signalement pour T41 ? ; bouton « Supprimer » montré au prof sur un message d'admin (403) ; export RGPD sans les messages d'une conversation quittée. Mesure prod non faite (MCP sans jeton) ; sans objet en pratique (branche morte).
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : aucun.
 
 ## Seconde PR : T41 + T42 (2026-12-13)
