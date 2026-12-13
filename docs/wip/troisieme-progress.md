@@ -147,7 +147,7 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 | 1   | Fractions                       | ✅ 14   | `series-3e-fractions`           |
 | 2   | Puissances                      | ✅ 15   | `series-3e-puissances`          |
 | 3   | Théorème de Thalès              | ✅ 12   | `series-3e-thales`              |
-| 4   | Développer et factoriser        | à faire | `series-3e-calcul-litteral`     |
+| 4   | Développer et factoriser        | ✅ 21   | `series-3e-calcul-litteral`     |
 | 5   | Notion de fonction              | à faire | `series-3e-fonctions`           |
 | 6   | Médiane et quartiles            | à faire | `series-3e-statistiques`        |
 | 7   | Fonctions linéaires             | à faire | `series-3e-fonctions-lineaires` |

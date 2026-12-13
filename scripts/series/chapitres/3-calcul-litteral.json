@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": ["4", "5"],
 	"niveauxPreparation": ["4", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "aece24e6-8bdc-49d0-ba2a-ab612e2bb7ba",
 			"title": "3e · Réduire une expression · Cours",
 			"series_type": "course",
 			"notion": "Calcul littéral",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "c299d831-681e-44e5-9658-5a48e310fe66",
 			"title": "3e · Réduire une expression · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -74,6 +77,7 @@
 			]
 		},
 		{
+			"id": "ddd47801-68c5-4ae9-8c60-459609128ab5",
 			"title": "3e · Double distributivité · Cours",
 			"series_type": "course",
 			"notion": "développement",
@@ -97,6 +101,7 @@
 			]
 		},
 		{
+			"id": "376ff0d4-7dfc-49d4-930a-8cb713795623",
 			"title": "3e · Double distributivité · Méthodes",
 			"series_type": "methods",
 			"notion": "développement",
@@ -126,6 +131,7 @@
 			]
 		},
 		{
+			"id": "6d93799e-22f4-48c0-9e7d-e888dccab7ed",
 			"title": "3e · Double distributivité · Applications",
 			"series_type": "applications",
 			"notion": "développement",
@@ -155,6 +161,7 @@
 			]
 		},
 		{
+			"id": "f086d76d-0fa4-4fe9-a4f8-f288dcd9a7bd",
 			"title": "3e · Factoriser · Cours",
 			"series_type": "course",
 			"notion": "factorisation",
@@ -178,6 +185,7 @@
 			]
 		},
 		{
+			"id": "42c8d4c3-f02e-4af0-9a3f-072b4d8731fa",
 			"title": "3e · Factoriser · Méthodes",
 			"series_type": "methods",
 			"notion": "factorisation",
@@ -201,6 +209,7 @@
 			]
 		},
 		{
+			"id": "6a519132-6122-4c4f-8583-a5136502f0da",
 			"title": "3e · Factoriser · Applications",
 			"series_type": "applications",
 			"notion": "factorisation",
@@ -218,6 +227,7 @@
 			]
 		},
 		{
+			"id": "e934c9e8-ca24-4aaf-a6af-cf801f7c7cb5",
 			"title": "3e · Développer et factoriser · Bilan",
 			"series_type": "review",
 			"notion": "Calcul littéral",
@@ -333,6 +343,7 @@
 			]
 		},
 		{
+			"id": "ea725503-0b95-4b3d-b3e0-51b2051df835",
 			"title": "3e · Développer avec les identités remarquables · Cours",
 			"series_type": "course",
 			"notion": "identités remarquables",
@@ -356,6 +367,7 @@
 			]
 		},
 		{
+			"id": "079cf79e-4269-47d8-a5ac-aebe3d33f949",
 			"title": "3e · Développer avec les identités remarquables · Méthodes",
 			"series_type": "methods",
 			"notion": "identités remarquables",
@@ -373,6 +385,7 @@
 			]
 		},
 		{
+			"id": "88fa0ced-eccc-41e8-bd25-4906adfc0ba1",
 			"title": "3e · Développer avec les identités remarquables · Applications",
 			"series_type": "applications",
 			"notion": "identités remarquables",
@@ -402,6 +415,7 @@
 			]
 		},
 		{
+			"id": "c2f2c21d-6432-4d4f-a7b0-4fe95a517315",
 			"title": "3e · Factoriser avec les identités remarquables · Méthodes",
 			"series_type": "methods",
 			"notion": "identités remarquables",
@@ -425,6 +439,7 @@
 			]
 		},
 		{
+			"id": "4055d384-6a08-46d5-87c4-ad5b6d2205f0",
 			"title": "3e · Factoriser avec les identités remarquables · Applications",
 			"series_type": "applications",
 			"notion": "identités remarquables",
@@ -448,6 +463,7 @@
 			]
 		},
 		{
+			"id": "a37ddcdf-13a1-479d-ad61-c16f7d54fcae",
 			"title": "3e · Calculer astucieusement · Problèmes",
 			"series_type": "problems",
 			"notion": "identités remarquables",
@@ -489,6 +505,7 @@
 			]
 		},
 		{
+			"id": "692b1590-3590-4b43-b032-bb25c3670b6d",
 			"title": "3e · Identités remarquables · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "identités remarquables",
@@ -506,6 +523,7 @@
 			]
 		},
 		{
+			"id": "a653c3da-08ad-456a-b309-19d0ea74c84f",
 			"title": "3e · Identités remarquables · Bilan",
 			"series_type": "review",
 			"notion": "identités remarquables",
@@ -589,6 +607,7 @@
 			]
 		},
 		{
+			"id": "70d3262d-ed7e-41a8-89d6-16d059554441",
 			"title": "3e · Variables en programmation · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "variables et affectation",
@@ -626,6 +645,7 @@
 			]
 		},
 		{
+			"id": "9122b660-6242-46ec-b363-9b78743e6ed5",
 			"title": "3e · Préparation · Somme ou produit ?",
 			"section": "Préparation",
 			"items": [
@@ -638,6 +658,7 @@
 			]
 		},
 		{
+			"id": "7b529b85-caf7-4869-ba53-74f95032c0e3",
 			"title": "3e · Préparation · Simple distributivité",
 			"section": "Préparation",
 			"items": [
@@ -669,6 +690,7 @@
 			]
 		},
 		{
+			"id": "9f960850-af5c-40e7-a858-0da4d56d6455",
 			"title": "3e · Préparation · Réduire une somme",
 			"section": "Préparation",
 			"items": [

@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4010._
+_Mis à jour le 2026-12-13 : chantier clos._
 
-- **État** : 21 modèles publiés ; fichier des séries mergé (#4010 : 21 séries, 121 questions, simulé et essayé en local) ·
-  **Prochaine action** : après l'écriture par David, vérifier en prod (21 séries, rattachées au modèle de chapitre), puis
-  clôture (versement du journal) · **En attente de David** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier
-scripts/series/chapitres/3-calcul-litteral.json --publier` depuis le dépôt principal · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : clos. 21 modèles neufs publiés, 10 publiés complétés (erreurs prévues) ; 21 séries (18 du bloc + 3 de
+  Préparation) enregistrées et rattachées au modèle de chapitre en prod (0 chapitre de classe lié aujourd'hui) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -37,7 +36,7 @@ dans le lot. `93a5f7a9` et `77b82211` : seules les variations qui en ont sont re
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-3e-calcul-litteral-composition.py`](questions/series-3e-calcul-litteral-composition.py).
+Données : [`questions/series-3e-calcul-litteral-composition.py`](../../wip/questions/series-3e-calcul-litteral-composition.py).
 Page unique : https://claude.ai/artifact/KS8nocPp7hxsvZjiphDLzq (page de `page-a-cocher.ts` sur les 25 modèles
 retenus, découpage et composition en tête).
 
@@ -146,8 +145,8 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
 
 ## Lot écrit (2026-12-13)
 
-- Générateurs : [`questions/series-3e-calcul-litteral.py`](questions/series-3e-calcul-litteral.py) → 21 modèles dans
-  `scripts/questions/3-series-calcul-litteral/` ; [`questions/series-3e-calcul-litteral-publies.py`](questions/series-3e-calcul-litteral-publies.py)
+- Générateurs : [`questions/series-3e-calcul-litteral.py`](../../wip/questions/series-3e-calcul-litteral.py) → 21 modèles dans
+  `scripts/questions/3-series-calcul-litteral/` ; [`questions/series-3e-calcul-litteral-publies.py`](../../wip/questions/series-3e-calcul-litteral-publies.py)
   → les 10 publiés exportés de la prod dans `scripts/questions/3-series-calcul-litteral-publies/` (seuls
   `expectedErrors` et `testSpecs` changent, vérifié contre un nouvel export).
 - `question:specs` : 31 importables, aucun avertissement « aucune erreur prévue ». Sonde des figures : 0 problème.
@@ -201,3 +200,6 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   écriture ; vu côté prof (`pnpm voir --compte prof`) : Préparation en tête, parties, groupes, bilans en fin de partie,
   0 erreur de console.
 - 2026-12-13 : #4010 mergée (fichier des séries). Écriture en prod demandée à David.
+- 2026-12-13 : écriture en prod par David : 21 séries enregistrées, 21 rattachées au modèle (vérifié en prod :
+  21 séries liées, dont 2 bilans). Ids commités dans `scripts/series/chapitres/3-calcul-litteral.json`. Chantier clos,
+  journal versé dans `docs/archive/wip/`.
