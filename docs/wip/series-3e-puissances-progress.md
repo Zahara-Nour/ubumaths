@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, migration de rangement en PR._
+_Mis à jour le 2026-12-13, après #3938 et `db:migrate`._
 
-- **État** : 18 brouillons en prod ; migration `20261213003538` (rangement + tags) vérifiée rouge sans / verte avec ·
-  **Prochaine action** : merge de la PR, `migration list --linked`, puis `db:migrate` par David, vérifier en prod,
-  relecture dans `/dev/modeles` · **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-3e-puissances`,
-  `data/series-3e-puissances-rangement`.
+- **État** : 18 brouillons rangés, tagués, relecture validée (« je valide ») · **Prochaine action** : après la
+  publication, fichier des séries (§ 5 du skill) · **En attente de David** : `publier-lot --publier` ; adresse de relecture :
+  `/dev/modeles?noeud=3~ba60d71a-751d-42f2-96ab-ef3d1780351e&statut=draft` (branche « Nombres et calculs » de 3e :
+  les 18 seuls) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -158,3 +157,8 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   puissances », 3-006 et 3-007 → « notation scientifique ») ; `migrations-rangement-tags.test.ts` vert avec (514
   passés), rouge sans (5 échecs).
 - 2026-12-13 : `security-auditor` : rien de bloquant (corps identique aux migrations sœurs, additive, aucun accès élargi).
+- 2026-12-13 : #3938 mergée ; `migration list --linked` : seule `20261213003538` en attente ; `db:migrate` passé par
+  David. Vérifié en prod : 18 brouillons rangés et tagués (4 « définition » / 3-004, 4 « produit de puissances » /
+  3-005, 2 « quotient de puissances » / 3-052, 6 + 2 « notation scientifique » / 3-006, 3-007). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 18
+  brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
