@@ -2,11 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : découpage + composition publiés sur une page (validations 1 et 2 réunies) · **Prochaine action** :
-  phase 0 du lot des 18 modèles, après la validation · **En attente de David** : « oui » sur la page et les 3
-  questions · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (rien hors `docs/`).
+- **État** : découpage, composition et 3 recommandations validés (« oui ») ; phase 0 du lot proposée · **Prochaine
+  action** : écrire le lot des 18 modèles dans un worktree · **En attente de David** : « oui » sur la phase 0 · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (rien hors `docs/`).
 
 ---
 
@@ -56,7 +55,90 @@ modèles retenus, découpage et composition en tête).
 2. `niveauxAcceptes: ["4"]` pour « Puissance d'un produit » (`2e9b26b0`, automatisme de 3e) ? Recommandation : oui.
 3. Préparation : deux séries, `niveauxPreparation: ["4"]` ? Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« oui », en réponse au message qui reprenait la page et les trois recommandations : **1. oui** (`cf4468c3` écarté) ;
+**2. oui** (`niveauxAcceptes: ["4"]`) ; **3. oui** (Préparation, deux séries, `niveauxPreparation: ["4"]`).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+18 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle. Formes : **Cours** = vrai/faux, choix,
+et 3 cartes à retourner, chacune un modèle à part (`courseCard`, non évaluable) ; **Méthodes** = choix **simple**
+de la démarche, sans calcul, ou étapes à ranger ; **Application** = case. Chaque variation a un coup de pouce ;
+chaque case d'écriture mathématique, ses erreurs prévues. Titres distincts des modèles de la prod. Question
+d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof). Rangement = nœud du point :
+3-004 → « définition », 3-005 → « produit de puissances », 3-052 → « quotient de puissances », 3-006 et 3-007 →
+« notation scientifique ».
+
+**A. Exposants négatifs · Cours** (3-004)
+
+1. C1 Carte « Puissance d'exposant négatif » : pour a ≠ 0 et n entier positif, a⁻ⁿ = 1/aⁿ ; a⁰ = 1 ; a⁻¹ est
+   l'inverse de a ; 10⁻ⁿ = 0,0…01 (n zéros, celui des unités compris) ; exemple 2⁻³ = 1/8.
+2. C2 Vrai ou faux, 4 var. : « 2⁻³ est un nombre négatif » (faux) ; « 5⁰ = 0 » (faux) ; « 10⁻² = 0,01 » (vrai) ;
+   « 7⁻¹ est l'inverse de 7 » (vrai) ; bases et exposants tirés. ×2
+3. C3 « 10⁻³ est égal à… » choix simple : 0,001 (pièges : −1 000 ; 0,0001 ; −30) ; 2 var. (10⁻ⁿ, n tiré ; 4⁻² =
+   1/16, pièges −16, −8, 1/8). ×1
+
+**B. Exposants négatifs / Puissances de 10 · Application** (3-004)
+
+1. A1 Case, 2 var. : écrire 10⁻ⁿ en écriture décimale (n de 2 à 6) ; écrire 0,0…01 comme une puissance de 10.
+   Erreurs prévues : 0,0…01 avec un zéro de trop ou de moins, 10ⁿ au lieu de 10⁻ⁿ. ×2 dans « Exposants négatifs »,
+   ×1 dans « Puissances de 10 ».
+
+**C. Calculer avec des puissances · Cours** (3-005, 3-052)
+
+1. C4 Carte « Règles de calcul » : aᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ / aⁿ = aᵐ⁻ⁿ (a ≠ 0) ; aⁿ × bⁿ = (a × b)ⁿ ; aucune règle
+   pour aᵐ + aⁿ ; exemples chiffrés. Point 3-005.
+2. C5 Choix simple, 3 var. : « a³ × a⁴ = » (a⁷ ; pièges a¹², 2a⁷, a³⁴) ; « a⁹ / a³ = » (a⁶ ; pièges a³, a¹², 1⁶) ;
+   « 2⁵ × 3⁵ = » (6⁵ ; pièges 6¹⁰, 5¹⁰, 6²⁵) ; exposants tirés. ×2 — 3-005
+3. C6 Vrai ou faux, 4 var. : « 2³ × 3² = 6⁵ » (faux) ; « 2³ + 2⁴ = 2⁷ » (faux) ; « 5⁶ / 5² = 5³ » (faux) ;
+   « 3⁴ × 3⁻⁴ = 1 » (vrai) ; nombres tirés. ×2 — 3-052
+
+**D. Calculer avec des puissances · Méthodes** (3-005, 3-052)
+
+1. M1 « Quelle règle utiliser ? » choix simple, 4 var. : 2⁵ × 2⁻³ → ajouter les exposants ; 7⁸ / 7³ → soustraire
+   les exposants ; 2⁴ × 5⁴ → regrouper en (2 × 5)⁴ ; 2³ + 2⁵ → aucune règle, calculer chaque puissance (les
+   quatre démarches en options). ×2 — 3-005
+2. M2 Écrire (3⁵ × 3⁻²) / 3⁴ sous une seule puissance : 4 étapes à ranger (produit au numérateur : 3⁵⁺⁽⁻²⁾ = 3³ ;
+   quotient : 3³⁻⁴ ; résultat 3⁻¹ ; vérifier qu'il ne reste qu'une puissance). ×1 — 3-052
+3. M3 « Calculer 2⁷ × 5⁷ sans calculatrice : par quoi commencer ? » choix simple : regrouper en (2 × 5)⁷ = 10⁷
+   (pièges : calculer 2⁷ puis 5⁷ ; ajouter les exposants ; multiplier 2 par 5 et les exposants entre eux) ; 2 var.
+   (2ⁿ × 5ⁿ, 4ⁿ × 25ⁿ). ×1 — 3-005
+
+**E. Notation scientifique · Cours** (3-006)
+
+1. C7 Carte « Notation scientifique » : a × 10ⁿ avec 1 ⩽ a < 10 et n entier relatif ; 3 200 = 3,2 × 10³ ;
+   0,0045 = 4,5 × 10⁻³ ; un nombre plus petit que 1 a un exposant négatif.
+2. C8 Vrai ou faux « est-ce une notation scientifique ? », 4 var. : 32 × 10⁴ (non) ; 0,5 × 10³ (non) ;
+   7,1 × 10⁻⁶ (oui) ; 1 × 10⁵ (oui) ; nombres tirés. ×2
+3. C9 Choix simple, 2 var. : « 0,000 3 s'écrit en notation scientifique avec un exposant… » (négatif ; pièges :
+   positif, nul, cela dépend du chiffre) ; même question pour 52 000 (positif). ×1
+
+**F. Notation scientifique · Méthodes** (3-006)
+
+1. M4 « Écrire 45 × 10³ en notation scientifique : par quoi commencer ? » choix simple : écrire 45 = 4,5 × 10¹,
+   puis ajouter les exposants (pièges : écrire 4,5 × 10³ ; écrire 45 000 et s'arrêter ; diviser l'exposant par 10) ; 2 var. (45 × 10³, 0,6 × 10⁻², nombres tirés). ×1
+2. M5 Écrire 0,036 × 10⁵ en notation scientifique : 3 étapes à ranger (0,036 = 3,6 × 10⁻² ; 3,6 × 10⁻² × 10⁵ =
+   3,6 × 10⁻²⁺⁵ ; résultat 3,6 × 10³). ×1
+3. M6 « Comparer deux nombres positifs en notation scientifique : par quoi commencer ? » choix simple : comparer
+   les exposants, puis les nombres a si les exposants sont égaux (pièges : comparer les a d'abord ; compter les
+   chiffres ; le plus long est le plus grand). ×1
+
+**G. Problèmes et notation scientifique · Méthodes** (3-007)
+
+1. M7 « Quelle opération ? » choix simple, 3 var. : masse de 5 × 10⁶ molécules de 3 × 10⁻²⁶ kg → multiplier ;
+   « combien de fois le proton est-il plus lourd que l'électron ? » → diviser la masse du proton par celle de
+   l'électron ; temps mis par la lumière → distance ÷ vitesse (pièges : l'opération réciproque, additionner). ×2
+2. M8 « La lumière va à 3 × 10⁵ km/s, la sonde est à 6 × 10⁸ m : avant de calculer, que faut-il faire ? » choix
+   simple : écrire les deux grandeurs dans la même unité (pièges : diviser tout de suite ; arrondir ; ajouter les
+   exposants) ; 2 var. (km et m ; Go et Mo). ×1
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C2, C3, A1, C5, C6, M1, M2, M3 ;
+partie 2 → C8, C9, M4, M5, M6, M7, M8.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 5 points relevés, 33 modèles exportés et lus variation par variation (26
   retenus) ; découpage et composition publiés sur une seule page.
+- 2026-12-13 : découpage, composition et les 3 recommandations validés (« oui ») ; phase 0 du lot des 18 modèles
+  proposée.
