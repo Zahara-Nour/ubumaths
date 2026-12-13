@@ -121,6 +121,9 @@ test('une série citée montre ses points en pastilles pointillées, le bilan su
 	const shown = group.locator(':scope > .curriculum-point--auto');
 	await expect(shown).toHaveCount(3); // deux pastilles + « +N »
 	await expect(shown.nth(2)).toHaveText(/^\+\d+$/);
+	// Pointeur écarté : sur iPhone, le tap sur l'option tombe là où le groupe s'affiche, et la
+	// souris de Playwright, restée sur place, le survole et le déplie (nuits des 2026-12-11 et 13).
+	await page.mouse.move(0, 0);
 	await expect(group.locator('.reference-points__extra')).toBeHidden();
 	await shoot(page, `${SHOTS}-citee`, test.info().project.name);
 
