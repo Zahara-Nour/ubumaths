@@ -1383,7 +1383,9 @@ describe('tri du matin', () => {
 	});
 });
 
-describe('pnpm nuit (le script)', () => {
+// Chaque test lance le vrai script (tsx, git fetch d'une référence absente) : 4 à 5 s
+// mesurées le 2026-12-13, au bord de la limite de 5 s de vitest sur une machine chargée.
+describe('pnpm nuit (le script)', { timeout: 30_000 }, () => {
 	const TSX = resolve(__dirname, '../../node_modules/.bin/tsx');
 	const INDEX = resolve(__dirname, '../nuit/index.ts');
 	let state = '';
