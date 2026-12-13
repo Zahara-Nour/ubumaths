@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après l'écriture des 38 séries en prod._
+_Mis à jour le 2026-12-13, après #3955 — chantier clos, journal versé aux archives._
 
-- **État** : 38 séries écrites en prod par David, rattachées au modèle de chapitre (0 chapitre de classe lié) ;
-  ids commités dans `scripts/series/chapitres/T_COMP-continuite.json` · **Prochaine action** : merge de la PR du
-  fichier, puis fin du chapitre (§ 6 du skill : journal d'année coché, versement du journal) · **En attente de
-  David** : rien · **Pièges en cours** : modèle de chapitre encore `draft` · **Worktree / branche** :
-  `ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-fichier`.
+- **État** : clos. 13 modèles neufs publiés (#3937, #3943), 38 séries en prod (#3955), journal d'année coché ·
+  **Suite** : `/series-chapitre T_COMP` (chapitre 3, Loi binomiale) · **Reste ouvert ailleurs** : rien.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -34,7 +31,7 @@ inéquations exponentielles qui passent par l'équation fonctionnelle (celles de
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-tcomp-continuite-composition.py`](questions/series-tcomp-continuite-composition.py)
+Données : [`questions/series-tcomp-continuite-composition.py`](../../wip/questions/series-tcomp-continuite-composition.py)
 (37 séries + 1 de Préparation, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher,
 une fiche par modèle rangée par série : https://claude.ai/artifact/2weK5MGxUT5N9oejBmaEAd (capacité `db`).
 
@@ -206,3 +203,4 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : David a lancé `publier-lot --publier` : 13/13 publiés (statut relu en base).
 - 2026-12-13 : fichier des séries généré, simulé contre la prod (38 prêtes), essayé en local ; `--publier` à lancer par David.
 - 2026-12-13 : `--publier` lancé par David ; 38 séries vérifiées en prod ; ids commités, PR du fichier.
+- 2026-12-13 : #3955 mergée ; chapitre 2 coché dans `terminale-comp` ; journal versé aux archives.

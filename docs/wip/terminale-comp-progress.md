@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3929._
+_Mis à jour le 2026-12-13, après #3955._
 
-- **État** : chapitre 1 (Suites) fait : 23 séries en prod (`scripts/series/chapitres/T_COMP-suites.json`) ·
-  **Prochaine action** : `/series-chapitre T_COMP` → chapitre 2, Continuité et variations
-  (`series-tcomp-continuite`) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, sans
-  chapitre de classe lié : les séries rattachées ne seront publiées nulle part tant qu'une classe n'est pas liée
-  · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : chapitres 1 (Suites, 23 séries) et 2 (Continuité et variations, 38 séries,
+  `scripts/series/chapitres/T_COMP-continuite.json`) faits · **Prochaine action** : `/series-chapitre T_COMP` →
+  chapitre 3, Loi binomiale (`series-tcomp-binomiale`) · **En attente de David** : rien · **Pièges en cours** :
+  modèles en `draft`, sans chapitre de classe lié : les séries rattachées ne seront publiées nulle part tant qu'une
+  classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -99,18 +99,18 @@ modèles dans l'ordre, 6 sections chacun, titres exacts.
 
 Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
 
-| #   | Modèle de chapitre (titre court) | Séries                                     | Chantier                   |
-| --- | -------------------------------- | ------------------------------------------ | -------------------------- |
-| 1   | Suites                           | ✅ 23 séries (#3929), `T_COMP-suites.json` | `series-tcomp-suites`      |
-| 2   | Continuité et variations         | à faire                                    | `series-tcomp-continuite`  |
-| 3   | Loi binomiale                    | à faire                                    | `series-tcomp-binomiale`   |
-| 4   | Logarithme                       | à faire                                    | `series-tcomp-logarithme`  |
-| 5   | Ajustement                       | à faire                                    | `series-tcomp-ajustement`  |
-| 6   | Convexité                        | à faire                                    | `series-tcomp-convexite`   |
-| 7   | Loi géométrique                  | à faire                                    | `series-tcomp-geometrique` |
-| 8   | Primitives et équa. diff.        | à faire                                    | `series-tcomp-equa-diff`   |
-| 9   | Intégration                      | à faire                                    | `series-tcomp-integration` |
-| 10  | Lois à densité                   | à faire                                    | `series-tcomp-densite`     |
+| #   | Modèle de chapitre (titre court) | Séries                                         | Chantier                   |
+| --- | -------------------------------- | ---------------------------------------------- | -------------------------- |
+| 1   | Suites                           | ✅ 23 séries (#3929), `T_COMP-suites.json`     | `series-tcomp-suites`      |
+| 2   | Continuité et variations         | ✅ 38 séries (#3955), `T_COMP-continuite.json` | `series-tcomp-continuite`  |
+| 3   | Loi binomiale                    | à faire                                        | `series-tcomp-binomiale`   |
+| 4   | Logarithme                       | à faire                                        | `series-tcomp-logarithme`  |
+| 5   | Ajustement                       | à faire                                        | `series-tcomp-ajustement`  |
+| 6   | Convexité                        | à faire                                        | `series-tcomp-convexite`   |
+| 7   | Loi géométrique                  | à faire                                        | `series-tcomp-geometrique` |
+| 8   | Primitives et équa. diff.        | à faire                                        | `series-tcomp-equa-diff`   |
+| 9   | Intégration                      | à faire                                        | `series-tcomp-integration` |
+| 10  | Lois à densité                   | à faire                                        | `series-tcomp-densite`     |
 
 ## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
 
@@ -137,6 +137,7 @@ ch. 1 ; TCOMP-317, 318 (simulations) au ch. 10 ; TCOMP-347 (démonstration de la
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre  | Prérequis mis en Préparation                                                                                                                                                                                                                           | À revoir quand                                                                                                       |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| 1. Suites | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Suites géométriques (rappels de 1re) » — terme général, évolution en pourcentage, somme des termes, seuil lu dans un tableau (10 questions) | 1re spé sans modèle de suite arithmético-géométrique ni de uₙ₊₁ = f(uₙ) au niveau 1re : y revenir quand elle en aura |
+| Chapitre                    | Prérequis mis en Préparation                                                                                                                                                                                                                                               | À revoir quand                                                                                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1. Suites                   | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Suites géométriques (rappels de 1re) » — terme général, évolution en pourcentage, somme des termes, seuil lu dans un tableau (10 questions)                     | 1re spé sans modèle de suite arithmético-géométrique ni de uₙ₊₁ = f(uₙ) au niveau 1re : y revenir quand elle en aura |
+| 2. Continuité et variations | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « Dérivées et variations (rappels de 1re) » — calculer une dérivée, dérivée d'un produit, du signe de f′ au sens de variation, f′ trinôme, maximum local (10 questions) | Rien d'incomplet en 1re spé pour ce chapitre ; ln (ch. 4) écarté des modèles empruntés par les variations retenues   |
