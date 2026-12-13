@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, décisions du § 3.7._
+_Mis à jour le 2026-12-13, PR « étapes 2 » ouverte._
 
-- **État** : mesure des entrées de session faite (§ 3.7), 3 trous ; décisions de David prises (§ 3.7) ; PR « étapes 2 » en cours · **Prochaine action** : tests rouges, code (`mathast-expert`), revue Opus, PR « étapes 2 » ; puis PR 1 (`../ubumaths-wt-fusion-moteurs`, à mettre à jour de main, garder le journal de main) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs-etapes-2` (`feat/fusion-moteurs-etapes-2`) ; PR 1 : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée)
+- **État** : PR « étapes 2 » (§ 3.8) ouverte, revue Opus faite et corrigée · **Prochaine action** : merger la PR « étapes 2 » si la CI est verte ; puis PR 1 dans `../ubumaths-wt-fusion-moteurs` (`git merge origin/main`, garder le journal de main ; son commit `f0c7735977` des parenthèses implicites fait doublon avec « étapes 2 » : garder la version de main au conflit), relancer la sonde des sessions (`scratchpad/sonde-sessions.test.ts`, à recopier : le scratchpad peut être vidé), revue Opus, PR 1 · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; dans l'Atelier, une ligne de session (`u_{n+1}…`) a la bonne réponse mais pas encore ses étapes (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs-etapes-2` (`feat/fusion-moteurs-etapes-2`) ; PR 1 : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -121,6 +121,21 @@ CI #3949 rouge une 2ᵉ fois (V163, `.variations` de 2ⁿ/n¹⁰⁰ hors délai)
 1. `(3(n+1) − 5)/(3n − 5)` → développer le numérateur, `(3n + 3 − 5)/(3n − 5)`, réduire → `(3n − 2)/(3n − 5)` ; le quotient n'est pas touché.
 2. `1 − 1/(n+1) − (1 − 1/n)` → enlever la parenthèse → les 1 s'annulent, `1/n − 1/(n+1)` → même dénominateur → `1/(n(n+1))` (produit, comme #3949). Et sans étape, l'expression « telle quelle » garde l'ordre tapé des termes (`− 1/(n+1)` ne passe pas à la fin).
 3. `4 − 3 × 0,8ⁿ⁺¹ − (4 − 3 × 0,8ⁿ)` → enlever la parenthèse → les 4 s'annulent → `3 × 0,8ⁿ − 3 × 0,8ⁿ⁺¹` ; on s'arrête là (`auto` ne factorise pas, ADR 0007 ; pas de `0,6 × 0,8ⁿ`). Décimaux gardés.
+
+### 3.8 PR « étapes 2 » (branche `feat/fusion-moteurs-etapes-2`)
+
+`mathast-expert` (Opus), tests rouges d'abord (27/31) :
+
+- Parenthèses implicites : `withImpliedParentheses` pose aussi celle d'un facteur somme d'un produit, appliquée à l'entrée de `simplifiedKeepingDomain`.
+- `expand-steps.ts` : un terme dont la somme intérieure reste écrite au développement (`1/(n+1)`, `0,8^{n+1}`, `√(x+1)` : `isInert`) est un terme ordinaire ; `√(2(x+1))` reste non rédigé.
+- `reduce-steps.ts` : un quotient voit son numérateur, puis son dénominateur, développés chacun s'ils sont des sommes (`(3n−2)/(3n−5)`) ; une somme développée sans degré met un terme positif en tête (affichage seulement).
+- `pipeline.ts` : le même dénominateur est retenté après le développement (`.simplifier` seul) → `1/(n(n+1))`.
+- `keep-domain.ts` : l'expression gardée telle quelle garde l'ordre tapé (`order: 'kept'`).
+- Changements voulus pour tout `auto` : `(x+1)(x−2) + 1/(x+1)` développé (35 → 32) ; `(2(x+1)+3)/(x−1)` → `(2x+5)/(x−1)` ; `−(x+1)² + x² + √x` → `√x − 2x − 1`. Oracle des dérivées vert.
+
+Revue Opus : aucune valeur fausse, aucun domaine perdu (60 entrées, 7 points chacune). Corrigé : le terme positif mis en tête était compté dans « plus court », `−2(x+1) + √x` se développait (3 termes) ; la longueur se mesure désormais avant. Conséquence : `1/(n+1) − (1 − 1/n)` reste écrit (développé, un terme de plus) ; le cas réel `1 − 1/(n+1) − (1 − 1/n)` se rédige.
+
+Pas fait : dans l'Atelier, les **étapes** d'une ligne de session (`.simplifier u_{n+1}−u_n`) : `simplifySteps` (`conduite/line.ts`) relit le texte tapé, `contextExpression` ne remplace que les rangs en chiffres ; la réponse est juste (elle vient du registre). Branchement Atelier ↔ contexte de session à trancher plus tard.
 
 ## Historique
 
