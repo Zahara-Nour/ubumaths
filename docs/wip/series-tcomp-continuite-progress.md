@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3943 et `db:migrate`._
+_Mis à jour le 2026-12-13, après la relecture._
 
-- **État** : 13 brouillons en prod, rangés et tagués (vérifié) · **Prochaine action** : relecture → publication
-  par David ; puis fichier des séries `scripts/series/chapitres/T_COMP-continuite.json` (lignes `variations`),
-  simulation, essai local, `--publier` par David · **En attente de David** : relecture des 13 brouillons dans
-  `/dev/modeles?noeud=T_COMP&statut=draft` · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree /
-  branche** : aucun ; le prochain se crée depuis `origin/main`.
+- **État** : 13 modèles relus et validés par David ; `publier-lot` simulé (13 passent) · **Prochaine action** :
+  vérifier en prod qu'ils sont publiés, puis fichier des séries `scripts/series/chapitres/T_COMP-continuite.json`
+  (générateur à écrire depuis `docs/wip/questions/series-tcomp-continuite-composition.py`, lignes `variations`
+  comprises), simulation, essai local, `--publier` par David · **En attente de David** :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-series-continuite --publier`
+  · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** : aucun ; le prochain
+  (`data/series-tcomp-continuite-fichier`) se crée depuis `origin/main`.
 
 ---
 
@@ -187,3 +189,4 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : #3937 mergée ; 13 brouillons créés en prod par David ; migration de rangement, test rouge puis vert.
 - 2026-12-13 : #3943 mergée (rangement) ; `security-auditor` sans finding bloquant ; seule migration en attente en prod = la nôtre ; `db:migrate` à lancer par David.
 - 2026-12-13 : `db:migrate` joué par David ; vérifié en prod : 13 brouillons rangés, un point chacun, trigger `updated_at` réactivé (`O`).
+- 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 13 brouillons passent le contrôle. Publication à lancer par David.
