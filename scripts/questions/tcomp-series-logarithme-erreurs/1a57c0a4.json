@@ -1,0 +1,527 @@
+{
+	"id": "1a57c0a4-8992-4c3f-8ca7-f1a7ce9320dc",
+	"title": "ln et exp, fonctions réciproques : calculer sans calculatrice",
+	"description": "ln(eᵏ) = k, e^{ln k} = k, e^{n ln b} = bⁿ, ln(1/eᵏ), e^{−ln k} (pièges : signe, e^{n ln b} = nb, ln recopié)",
+	"grades": ["T_SPE", "T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "e^{ {{k}} }",
+							"message": "ln et exp se compensent : ln de e puissance k redonne k, sans exponentielle.",
+							"label": "exp gardée"
+						},
+						{
+							"answer": "1",
+							"message": "ln e vaut 1, mais ici il s'agit de e puissance k : le logarithme redonne l'exposant.",
+							"label": "ln e = 1"
+						},
+						{
+							"answer": "{{k}}e",
+							"message": "Le logarithme ne multiplie pas par e : il redonne l'exposant.",
+							"label": "k e"
+						}
+					]
+				}
+			],
+			"statement": "Calcule sans calculatrice.\n\n$\\ln\\left(e^{ {{k}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln$ est la réciproque de l'exponentielle : pour tout réel $x$, $\\ln\\left(e^{x}\\right)=x$.",
+					"$\\ln\\left(e^{ {{k}} }\\right)=\\textcolor{{{color:primary.0}}}{{{k}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "\\ln {{k}}",
+							"message": "exp et ln se compensent : e puissance ln k redonne k, sans logarithme.",
+							"label": "ln gardé"
+						},
+						{
+							"answer": "e^{ {{k}} }",
+							"message": "Tu as remplacé ln k par k : e puissance ln k vaut k lui-même.",
+							"label": "e puissance k"
+						},
+						{
+							"answer": "1",
+							"message": "exp et ln se compensent : le résultat est le nombre de départ, pas 1.",
+							"label": "1"
+						}
+					]
+				}
+			],
+			"statement": "Calcule sans calculatrice.\n\n$e^{\\ln {{k}}}=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x>0$, $e^{\\ln x}=x$.",
+					"$e^{\\ln {{k}}}=\\textcolor{{{color:primary.0}}}{{{k}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\ln {{b}}",
+							"message": "Il reste à appliquer exp : e puissance n ln b, c'est b puissance n.",
+							"label": "exp oubliée"
+						},
+						{
+							"answer": "{{b}}e^{ {{n}} }",
+							"message": "n ln b est le logarithme de b puissance n : e puissance n ln b vaut b puissance n.",
+							"label": "b eⁿ"
+						}
+					]
+				}
+			],
+			"statement": "Calcule sans calculatrice.\n\n$e^{ {{n}}\\ln {{b}}}=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\ln {{b}}=\\ln\\left({{b}}^{ {{n}} }\\right)$, donc $e^{ {{n}}\\ln {{b}}}=e^{\\ln\\left({{b}}^{ {{n}} }\\right)}={{b}}^{ {{n}} }=\\textcolor{{{color:primary.0}}}{{{eval:b^n}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"message": "1 sur e puissance k, c'est e puissance moins k : le logarithme vaut moins k.",
+							"label": "Signe"
+						},
+						{
+							"answer": "\\dfrac{1}{ {{k}} }",
+							"message": "Le logarithme redonne l'exposant, pas un inverse : 1 sur e puissance k, c'est e puissance moins k.",
+							"label": "Inverse"
+						},
+						{
+							"answer": "-\\dfrac{1}{ {{k}} }",
+							"message": "Le logarithme de e puissance moins k vaut moins k, pas moins un sur k.",
+							"label": "Moins l'inverse"
+						}
+					]
+				}
+			],
+			"statement": "Calcule sans calculatrice.\n\n$\\ln\\left(\\dfrac{1}{e^{ {{k}} }}\\right)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{e^{ {{k}} }}=e^{-{{k}}}$, donc $\\ln\\left(\\dfrac{1}{e^{ {{k}} }}\\right)=\\ln\\left(e^{-{{k}}}\\right)=\\textcolor{{{color:primary.0}}}{{{eval:-k}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{ {{k}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k}}",
+							"message": "e puissance moins ln k, c'est 1 sur e puissance ln k, donc 1 sur k.",
+							"label": "−k"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Le signe moins de l'exposant a disparu : e puissance moins ln k vaut 1 sur k.",
+							"label": "k"
+						},
+						{
+							"answer": "-\\dfrac{1}{ {{k}} }",
+							"message": "e puissance moins ln k est positif : c'est 1 sur k.",
+							"label": "−1/k"
+						}
+					]
+				}
+			],
+			"statement": "Calcule sans calculatrice.\n\n$e^{-\\ln {{k}}}=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-\\ln {{k}}=\\ln\\dfrac{1}{ {{k}} }$, donc $e^{-\\ln {{k}}}=e^{\\ln\\frac{1}{ {{k}} }}=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{ {{k}} }}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "v0 : ln(e⁵) = 5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["e^5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "v0 : e⁵ recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-3"
+			},
+			"description": "v0 : ln(e⁻³) = −3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "7"
+			},
+			"description": "v1 : e^{ln 7} = 7",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\ln 7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "7"
+			},
+			"description": "v1 : ln 7",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "3",
+				"n": "2"
+			},
+			"description": "v2 : e^{2 ln 3} = 9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "3",
+				"n": "2"
+			},
+			"description": "v2 : 2 × 3 = 6",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"b": "3",
+				"n": "2"
+			},
+			"description": "v2 : 3² écrit (puissance non calculée)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "v3 : ln(1/e⁴) = −4",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "v3 : signe oublié",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "v3 : 1/4",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "v4 : e^{−ln 5} = 1/5",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0.2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "v4 : 0,2",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5"
+			},
+			"description": "v4 : −5",
+			"variationIndex": 4
+		},
+		{
+			"description": "Erreur prévue : ln et exp se compensent : ln de e puissance k redonne k, sans exponentielle.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["e^{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "ln et exp se compensent : ln de e puissance k redonne k, sans exponentielle."
+			}
+		},
+		{
+			"description": "Erreur prévue : ln e vaut 1, mais ici il s'agit de e puissance k : le logarithme redonne l'exposant.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "ln e vaut 1, mais ici il s'agit de e puissance k : le logarithme redonne l'exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le logarithme ne multiplie pas par e : il redonne l'exposant.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["5e"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le logarithme ne multiplie pas par e : il redonne l'exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : exp et ln se compensent : e puissance ln k redonne k, sans logarithme.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["\\ln 7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "exp et ln se compensent : e puissance ln k redonne k, sans logarithme."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as remplacé ln k par k : e puissance ln k vaut k lui-même.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["e^{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé ln k par k : e puissance ln k vaut k lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : exp et ln se compensent : le résultat est le nombre de départ, pas 1.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "exp et ln se compensent : le résultat est le nombre de départ, pas 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il reste à appliquer exp : e puissance n ln b, c'est b puissance n.",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"b": "3"
+			},
+			"answers": ["2\\ln 3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à appliquer exp : e puissance n ln b, c'est b puissance n."
+			}
+		},
+		{
+			"description": "Erreur prévue : n ln b est le logarithme de b puissance n : e puissance n ln b vaut b puissance n.",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"b": "3"
+			},
+			"answers": ["3e^{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "n ln b est le logarithme de b puissance n : e puissance n ln b vaut b puissance n."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 sur e puissance k, c'est e puissance moins k : le logarithme vaut moins k.",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "1 sur e puissance k, c'est e puissance moins k : le logarithme vaut moins k."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le logarithme redonne l'exposant, pas un inverse : 1 sur e puissance k, c'est e puissance moins k.",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le logarithme redonne l'exposant, pas un inverse : 1 sur e puissance k, c'est e puissance moins k."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le logarithme de e puissance moins k vaut moins k, pas moins un sur k.",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["-\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le logarithme de e puissance moins k vaut moins k, pas moins un sur k."
+			}
+		},
+		{
+			"description": "Erreur prévue : e puissance moins ln k, c'est 1 sur e puissance ln k, donc 1 sur k.",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "e puissance moins ln k, c'est 1 sur e puissance ln k, donc 1 sur k."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le signe moins de l'exposant a disparu : e puissance moins ln k vaut 1 sur k.",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins de l'exposant a disparu : e puissance moins ln k vaut 1 sur k."
+			}
+		},
+		{
+			"description": "Erreur prévue : e puissance moins ln k est positif : c'est 1 sur k.",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["-\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "e puissance moins ln k est positif : c'est 1 sur k."
+			}
+		}
+	]
+}

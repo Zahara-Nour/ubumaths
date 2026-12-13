@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TCOMP-338"
+	},
+	"title": "Cours : les limites de la fonction ln",
+	"description": "Carte de cours : ln tend vers +∞ en +∞, vers −∞ en 0 (asymptote x = 0), pas de limite en −∞",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les limites de $\\ln$ aux bornes de son ensemble de définition ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\ln x=+\\infty$.",
+					"$\\displaystyle\\lim_{\\substack{x\\to0\\\\x>0}}\\ln x=-\\infty$ : la droite d'équation $x=0$ (l'axe des ordonnées) est **asymptote verticale** à la courbe de $\\ln$.",
+					"En $-\\infty$, la question n'a pas de sens : $\\ln$ n'est définie que pour $x>0$."
+				]
+			},
+			"hint": "$\\ln$ est définie sur $\\left]0\\,;+\\infty\\right[$ : il y a deux bornes."
+		},
+		{
+			"statement": "La courbe de $\\ln$ a-t-elle une asymptote ? Laquelle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\ln x=+\\infty$.",
+					"$\\displaystyle\\lim_{\\substack{x\\to0\\\\x>0}}\\ln x=-\\infty$ : la droite d'équation $x=0$ (l'axe des ordonnées) est **asymptote verticale** à la courbe de $\\ln$.",
+					"En $-\\infty$, la question n'a pas de sens : $\\ln$ n'est définie que pour $x>0$."
+				]
+			},
+			"hint": "Regarde ce que fait $\\ln x$ quand $x$ s'approche de $0$."
+		}
+	],
+	"testSpecs": []
+}

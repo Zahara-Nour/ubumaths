@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > réciproque de l'exponentielle",
+		"point": "TCOMP-224"
+	},
+	"title": "Cours : définition du logarithme népérien (choix)",
+	"description": "Choix : ln x = a ⟺ x = eᵃ, ln 1 = 0, ln e = 1, ln définie sur ]0 ; +∞[",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $x>0$ et $a$ un réel. L'égalité $\\ln x=a$ équivaut à :\n\n```choix\n- $x=\\mathrm{e}^{a}$\n- $a=\\mathrm{e}^{x}$\n- $x=a\\,\\mathrm{e}$\n- $x=10^{a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\ln$ est la réciproque de $\\exp$ : $\\ln x=a\\iff x=\\mathrm{e}^{a}$."]
+			},
+			"hint": "$\\ln x=y$ veut dire $x=\\mathrm{e}^{y}$."
+		},
+		{
+			"statement": "Que vaut $\\ln 1$ ?\n\n```choix\n- $0$\n- $1$\n- $\\mathrm{e}$\n- $\\ln 1$ n'existe pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\mathrm{e}^{0}=1$, donc $\\ln 1=0$."]
+			},
+			"hint": "Quelle puissance de $\\mathrm{e}$ vaut $1$ ?"
+		},
+		{
+			"statement": "Que vaut $\\ln\\mathrm{e}$ ?\n\n```choix\n- $1$\n- $0$\n- $\\mathrm{e}$\n- $\\mathrm{e}^{\\mathrm{e}}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\mathrm{e}^{1}=\\mathrm{e}$, donc $\\ln\\mathrm{e}=1$."]
+			},
+			"hint": "Quelle puissance de $\\mathrm{e}$ vaut $\\mathrm{e}$ ?"
+		},
+		{
+			"statement": "Sur quel ensemble la fonction $\\ln$ est-elle définie ?\n\n```choix\n- $\\left]0\\,;+\\infty\\right[$\n- $\\left[0\\,;+\\infty\\right[$\n- $\\mathbb{R}$\n- $\\left]1\\,;+\\infty\\right[$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln x=y\\iff x=\\mathrm{e}^{y}$, et une exponentielle est toujours strictement positive : $\\ln$ est définie sur $\\left]0\\,;+\\infty\\right[$, ni en $0$, ni pour $x<0$."
+				]
+			},
+			"hint": "Une exponentielle peut-elle valoir $0$ ? Être négative ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x = e^a",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a = e^x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = ae",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = 10^a",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n'existe pas",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^e",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "]0 ; +∞[",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : [0 ; +∞[",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ℝ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ]1 ; +∞[",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

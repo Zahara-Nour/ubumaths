@@ -32,7 +32,7 @@
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp,
- *          geometrie-reperee-erreurs-1spe
+ *          geometrie-reperee-erreurs-1spe, logarithme-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -344,6 +344,28 @@ const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
 
 /** Chantier series-1spe-geometrie-reperee (2026-12-13) : erreurs prévues des 21 modèles publiés repris dans les
  *  séries de la géométrie repérée (1re spé, Préparation de 2de). Seuls `expectedErrors` et `testSpecs` changent. */
+const LOGARITHME_ERREURS_TCOMP: readonly string[] = [
+	'14036c68-6854-422b-b06d-3890b3745573', // T_SPE,T_COMP « Résoudre une inéquation avec ln »
+	'1a57c0a4-8992-4c3f-8ca7-f1a7ce9320dc', // T_SPE,T_COMP « ln et exp, fonctions réciproques : calculer sans calculatrice »
+	'28ede1b8-76ec-4343-aab3-cd4f5f8a37a2', // T_SPE « Problème : demi-vie, doublement (exp et ln) »
+	'2d8d1efd-3882-4797-b7ed-adf3b3e40b31', // T_SPE,T_COMP « Démontrer la dérivée de la fonction logarithme népérien »
+	'4ee9a359-c6b1-43af-9082-24cc6cdc8c53', // T_SPE « Seuil par la loi binomiale »
+	'6137a555-a62d-4382-b509-4a6f7cbd346b', // 1_SPE,T_COMP « Quotient d'exponentielles »
+	'66f033c1-32f2-4517-a38c-819fb9b32abe', // T_SPE,T_COMP « Résoudre une équation avec exp »
+	'6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d', // 1_SPE « Résoudre une inéquation du type eᵘ < eᶜ »
+	'6fe11613-789b-43c1-a38b-0d72bcb0d44e', // 1_SPE « Résoudre une équation du type eᵘ = eᶜ »
+	'7179a3b5-580a-4696-a22e-cd5f89c32c29', // 1_SPE « Résoudre une équation du type eᵘ = eᵛ »
+	'723779c8-23a5-4768-9648-a19cab5558be', // T_SPE,T_COMP « Dérivée d'une fonction avec ln »
+	'7f13ca89-ad64-4665-9f6b-e11fad8f8b08', // T_SPE,T_COMP « Intervalle de croissance ou de décroissance d'une fonction avec ln »
+	'a6b6db45-3c42-42a3-b697-5a31f3e7f0cc', // T_SPE,T_COMP « Limite de b + a ln x en 0 »
+	'baf6dc34-8ffb-4e8f-bac7-a59775d18e0d', // T_SPE « Algorithme de Brouncker pour ln 2 en Python »
+	'd3301f2d-6293-4766-a789-d432cb11b489', // T_SPE,T_COMP « Résoudre une équation avec ln »
+	'e6b429b4-e6b4-41a1-b25b-57b66c989ce4', // 1_SPE,T_COMP « Produit d'exponentielles »
+	'f1963ef2-4618-4ae7-9491-9955dacd0258', // T_SPE,T_COMP « Seuil : plus petit entier n tel que qⁿ dépasse une valeur (logarithme) »
+	'f455700a-468b-4ca0-bf2d-2b7bde135416', // T_SPE « Algorithme de Briggs pour le logarithme en Python »
+	'ffd5c051-3db1-416b-9279-ee740ffb8d34' // T_SPE,T_COMP « Propriétés algébriques du logarithme »
+];
+
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
 	'36c21f21-fee5-4d2e-a191-364b42039cd1', // 2 « Vecteur directeur d'une droite donnée par une équation »
 	'3a6583b5-9cc4-4005-9eb8-742828c5f7b4', // 1_SPE « Équation d’un cercle de centre et rayon donnés »
@@ -491,6 +513,10 @@ const LOTS: Record<string, Lot> = {
 	'geometrie-reperee-erreurs-1spe': {
 		dossier: 'scripts/questions/1spe-series-geometrie-reperee-erreurs',
 		cibles: GEOMETRIE_REPEREE_ERREURS_1SPE
+	},
+	'logarithme-erreurs-tcomp': {
+		dossier: 'scripts/questions/tcomp-series-logarithme-erreurs',
+		cibles: LOGARITHME_ERREURS_TCOMP
 	}
 };
 
