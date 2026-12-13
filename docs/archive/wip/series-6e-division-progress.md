@@ -46,7 +46,7 @@ comme `expectedErrors`. c04b78f8, 3c9284c5, d6415687, dfb52584, 4b666c28 : rien 
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-6e-division-composition.py`](questions/series-6e-division-composition.py) (séries,
+Données : [`questions/series-6e-division-composition.py`](../../wip/questions/series-6e-division-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/TAnJCdmyDdU7R8EzE9YaA6 (capacité `db`).
 
