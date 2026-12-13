@@ -1,0 +1,187 @@
+{
+	"migration": "supabase/migrations/20261213212032_questions_tcomp_series_ajustement_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f00a198a-2792-453a-90e4-ad48517c4077",
+			"title": "Cours : le nuage de points d'une série à deux variables (carte)",
+			"fichier": "N1-cours-carte-nuage-de-points.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "nuage de points",
+			"points": ["TCOMP-319"]
+		},
+		{
+			"id": "583d6552-e822-4a11-9404-646ada03c82b",
+			"title": "Cours : interpoler et extrapoler avec un ajustement (carte)",
+			"fichier": "N10-cours-carte-interpoler-extrapoler.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-324"]
+		},
+		{
+			"id": "387e71e4-7207-4464-b638-94c97183cce5",
+			"title": "Méthode : quelle démarche pour estimer avec un ajustement ?",
+			"fichier": "N11-methode-quelle-demarche-pour-estimer.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-328"]
+		},
+		{
+			"id": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
+			"title": "Problème : extrapoler avec un ajustement affine",
+			"fichier": "N12-probleme-extrapoler-avec-un-ajustement.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-328"]
+		},
+		{
+			"id": "3188ca53-9909-491f-8b3e-f31fc181027c",
+			"title": "Cours : ajustement par changement de variable z = ln y (carte)",
+			"fichier": "N13-cours-carte-changement-de-variable.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "3f34d4f1-3046-49c0-bdf7-09d416a70a96",
+			"title": "Cours : changement de variable z = ln y (choix)",
+			"fichier": "N14-cours-changement-de-variable.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "5f6f1bb6-c0d5-4c85-a9e0-a550b0b46e2a",
+			"title": "Méthode : ajustement exponentiel par z = ln y (étapes)",
+			"fichier": "N15-methode-ajustement-exponentiel.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "86acff60-b130-410f-8876-7b770a646e50",
+			"title": "Problème : ajustement exponentiel en contexte (z = ln y)",
+			"fichier": "N16-probleme-ajustement-exponentiel.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "changement de variable",
+			"points": ["TCOMP-323"]
+		},
+		{
+			"id": "01ec82c7-381b-4108-b77d-6dd48d181f18",
+			"title": "Cours : les déciles D₁ et D₉ (carte)",
+			"fichier": "N17-cours-carte-deciles.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "déciles et rapport interdécile",
+			"points": ["TCOMP-202"]
+		},
+		{
+			"id": "b7c8fddc-876c-49ff-bc70-9140260f065f",
+			"title": "Méthode : trouver un décile (étapes)",
+			"fichier": "N18-methode-trouver-un-decile.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "déciles et rapport interdécile",
+			"points": ["TCOMP-202"]
+		},
+		{
+			"id": "aec74820-464c-4980-a585-b0b57585d02e",
+			"title": "Cours : le rapport interdécile (carte)",
+			"fichier": "N19-cours-carte-rapport-interdecile.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "déciles et rapport interdécile",
+			"points": ["TCOMP-331"]
+		},
+		{
+			"id": "49d6cb57-9866-4a3c-8753-9b8c8b466dbb",
+			"title": "Cours : le point moyen d'un nuage (carte)",
+			"fichier": "N2-cours-carte-point-moyen.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "point moyen",
+			"points": ["TCOMP-320"]
+		},
+		{
+			"id": "36c4ab7e-c775-43dc-b07a-c79a56e12752",
+			"title": "Problème : comparer deux répartitions par le rapport interdécile",
+			"fichier": "N20-probleme-comparer-deux-repartitions.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "déciles et rapport interdécile",
+			"points": ["TCOMP-331"]
+		},
+		{
+			"id": "a625b2ba-ddd4-4131-88d5-eddf0e875bcf",
+			"title": "Cours : point moyen d'un nuage (choix)",
+			"fichier": "N3-cours-point-moyen.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "point moyen",
+			"points": ["TCOMP-320"]
+		},
+		{
+			"id": "c47843f3-fcdd-46ba-96e6-2a83ac5c7c2f",
+			"title": "Cours : le coefficient de corrélation (carte)",
+			"fichier": "N4-cours-carte-coefficient-de-correlation.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "a7bd6deb-5b31-44eb-8e6a-781b6af13f25",
+			"title": "Cours : coefficient de corrélation (choix)",
+			"fichier": "N5-cours-coefficient-de-correlation.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "c8ab29ff-6de0-4602-a766-1e91e856d6e4",
+			"title": "Problème : corrélation ou causalité ?",
+			"fichier": "N6-probleme-correlation-et-causalite.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "coefficient de corrélation",
+			"points": ["TCOMP-322"]
+		},
+		{
+			"id": "72224c16-7ef0-4e87-942a-173945ba34b2",
+			"title": "Cours : la droite des moindres carrés (carte)",
+			"fichier": "N7-cours-carte-droite-des-moindres-carres.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-321"]
+		},
+		{
+			"id": "48e2e682-3696-467b-b320-694670b8e4f0",
+			"title": "Cours : la droite des moindres carrés (choix)",
+			"fichier": "N8-cours-moindres-carres.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-321"]
+		},
+		{
+			"id": "726c15b3-f736-4e10-87d8-abbf840266a5",
+			"title": "Méthode : trouver la droite des moindres carrés (étapes)",
+			"fichier": "N9-methode-droite-des-moindres-carres.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-327"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
