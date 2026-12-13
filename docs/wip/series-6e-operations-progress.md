@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3998._
+_Mis à jour le 2026-12-13, après #3997, #3998 et `db:migrate`._
 
-- **État** : 14 brouillons en prod, migration de rangement mergée (#3998) ; erreurs prévues des 35 repris en
-  PR #3997 (CI relancée) · **Prochaine action** : après `db:migrate` et le merge de #3997, `update-published-questions
---lot operations-erreurs-6 --publier` par David, relecture des brouillons dans `/dev/modeles`, publication · **En
-  attente de David** : `pnpm db:migrate` · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
-  qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 14 brouillons en prod, rangés et tagués (vérifié) ; erreurs prévues des 35 repris mergées (#3997), pas
+  encore écrites en prod · **Prochaine action** : vérifier en prod l'écriture des erreurs prévues ; relecture des
+  brouillons (`/dev/modeles?noeud=6&statut=draft`), `publier-lot` (simulation puis David), fichier des séries
+  `scripts/series/chapitres/6-operations-sur-les-decimaux.json` (§ 5 du skill) · **En attente de David** :
+  `pnpm tsx scripts/update-published-questions.ts --lot operations-erreurs-6 --publier` (depuis le dépôt principal),
+  relecture des 14 brouillons · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
+  qu'une classe n'est pas liée) · **Worktree / branche** : aucun (les deux retirés par `pr:merger`) ; journal sur `main`.
 
 ---
 
@@ -234,6 +236,7 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - `security-auditor` : aucun finding bloquant (un UPDATE de nœud et un INSERT de tags sur les 14 ids, gardes tout ou
   rien, statut et `updated_at` inchangés) ; question d'accès : personne ne lit de contenu neuf.
 - #3998 mergée par `pr:merger` (worktree retiré). `list_migrations` en prod : seule `20261213133132` en attente.
+- `pnpm db:migrate` lancé par David ; vérifié en prod : 14 brouillons, chacun sous son nœud avec son point.
 
 ## Erreurs prévues des modèles publiés : écriture (2026-12-13)
 
@@ -246,7 +249,7 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - Une ou deux erreurs seulement là où il n'y en a pas trois de réelles (liste dans le générateur). Coïncidence
   restante : 4aa51892, n = 3, deux erreurs donnent la même réponse (le premier message s'affiche).
 - CI de #3997 : 5 tests d'outillage hors sujet (pr-merger, bilan-machine, series-chapitre) en dépassement de délai,
-  job relancé.
+  job relancé, vert au second passage ; #3997 mergée. Simulation depuis `main` : 35 cibles, specs neuves rouges sur la prod.
 
 ## Journal
 
@@ -254,4 +257,4 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-13 : phases 0 validées ; lot écrit (14 modèles), specs vertes, essayé en base locale ; branche poussée.
 - 2026-12-13 : brouillons créés en prod par David ; migration de rangement, test rouge/vert, audit sans bloquant ; #3998 mergée.
-- 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997.
+- 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997 mergée ; `db:migrate` passé, rangement vérifié en prod.
