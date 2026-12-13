@@ -32,7 +32,7 @@
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
  *          decimaux-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp,
- *          geometrie-reperee-erreurs-1spe
+ *          geometrie-reperee-erreurs-1spe, convexite-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -302,6 +302,28 @@ const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
 	'6cd78094-1036-4f05-9846-f57a5e51b068' // 2de « Raisonner par disjonction des cas »
 ];
 
+/** Erreurs prévues des modèles publiés repris dans les séries de la Convexité (Tle spé) */
+const CONVEXITE_ERREURS_TSPE: readonly string[] = [
+	'05387201-2403-409a-8ebe-5898b6e77e3c', // 1_SPE,1_TECHNO « Équation de la tangente à un polynôme »
+	'08f9ad7b-7885-474f-b0a1-630a8847140e', // T_SPE,T_COMP « Abscisse d'un point d'inflexion »
+	'50feeefd-27d8-4b73-9e97-e3226091fb0a', // T_SPE,T_COMP « Dérivée de eᵘ, ln u et u² »
+	'5ffe398a-1f35-4681-8b47-e123e3ee03f7', // T_SPE,T_COMP « Point d'inflexion lu sur la courbe de f″ »
+	'74d77343-34b9-4259-94c2-c9e2c473b052', // 1_SPE « Calculer une dérivée »
+	'806c10f4-d04c-44c2-9af1-84a65b636aca', // T_SPE,T_COMP « Limite d'une fonction par opérations, sans forme indéterminée »
+	'8997f7c6-4a99-44e0-bd03-e76c7e69c596', // 1_SPE « Dériver un produit »
+	'8b599a53-7e46-44a1-8e48-860c4d501b14', // T_SPE,T_COMP « Dériver g(ax + b) »
+	'8ce83078-19e4-49fd-93a2-832136139fbc', // T_SPE « Inégalité arithmético-géométrique »
+	'9102bbb0-1e20-45d0-9af6-575a6a6f1f86', // T_SPE,T_COMP « Point d'inflexion lu sur la courbe de f′ »
+	'9a8bf09c-4d16-4612-b89d-5a0bd8af16b7', // T_SPE « Dérivée n-ième d'une fonction »
+	'a3fa892a-6b80-4d70-857d-dbb98ffbc117', // T_SPE,T_COMP « Calculer une dérivée seconde »
+	'aa8e1716-c6e1-4247-8d7e-4c77ff910b5c', // T_SPE « Démontrer que la courbe est au-dessus de ses tangentes quand f″ est positive »
+	'bc1807a1-400e-4645-9f22-1157addd36bc', // T_SPE « Composée de deux fonctions : calculer v∘u »
+	'c4775a3a-114f-41bb-a469-d29c5484dde7', // T_SPE,T_COMP « Intervalle de convexité ou de concavité par le signe de f″ »
+	'f1440b52-5a2b-4e6a-a112-7182b029d023', // 1_SPE « Dériver un quotient »
+	'f52b93c4-ba45-4bb1-8d4f-e9f34f413f65', // T_SPE « Dérivée d'une composée : √u, uⁿ, cos u, sin u »
+	'fdbc6cb0-7612-4c8a-8028-5028b16548df' // T_SPE « Courbe de Lorenz et indice de Gini »
+];
+
 /** Chantier series-1spe-geometrie-reperee (2026-12-13) : erreurs prévues des 21 modèles publiés repris dans les
  *  séries de la géométrie repérée (1re spé, Préparation de 2de). Seuls `expectedErrors` et `testSpecs` changent. */
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
@@ -447,6 +469,10 @@ const LOTS: Record<string, Lot> = {
 	'geometrie-reperee-erreurs-1spe': {
 		dossier: 'scripts/questions/1spe-series-geometrie-reperee-erreurs',
 		cibles: GEOMETRIE_REPEREE_ERREURS_1SPE
+	},
+	'convexite-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-convexite-erreurs',
+		cibles: CONVEXITE_ERREURS_TSPE
 	}
 };
 

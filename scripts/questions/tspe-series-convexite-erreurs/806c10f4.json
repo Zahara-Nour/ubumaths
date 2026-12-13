@@ -1,0 +1,760 @@
+{
+	"id": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+	"title": "Limite d'une fonction par opérations, sans forme indéterminée",
+	"description": "Limites en ±∞ ou en 0 de sommes simples de fonctions de référence (1/x, 1/x², √x, x³, eˣ) sans forme indéterminée (pièges : signe du coefficient, eˣ → 0 en −∞)",
+	"grades": ["T_SPE", "T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Quand $x$ tend vers $+\\infty$, $\\dfrac{b}{x^2}$ tend vers $0$, pas vers $b$.",
+							"label": "b gardé"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le terme $\\dfrac{b}{x^2}$ tend vers $0$ : la limite est finie.",
+							"label": "Infini"
+						},
+						{
+							"answer": "0",
+							"message": "Seul $\\dfrac{b}{x^2}$ tend vers $0$ ; la constante reste.",
+							"label": "Constante oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)={{a}}+\\dfrac{ {{b}} }{x^{2}}$.\n\nDétermine la limite de $f$ en $+\\infty$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to+\\infty}x^{2}=+\\infty$, donc $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{ {{b}} }{x^{2}}=0$.",
+					"Par somme, $\\displaystyle\\lim_{x\\to+\\infty}f(x)={{a}}+0=\\textcolor{{{color:primary.0}}}{{{a}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "En $-\\infty$, $e^x$ tend vers $0$, pas vers $1$.",
+							"label": "eˣ vers 1"
+						},
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"message": "En $-\\infty$, $e^x$ tend vers $0$ : la limite est finie.",
+							"label": "eˣ vers l'infini"
+						},
+						{
+							"answer": "0",
+							"message": "Seul $a e^x$ tend vers $0$ ; la constante reste.",
+							"label": "Constante oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}e^{x}{{b;+}}$.\n\nDétermine la limite de $f$ en $-\\infty$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to-\\infty}e^{x}=0$, donc $\\displaystyle\\lim_{x\\to-\\infty}{{a}}e^{x}=0$.",
+					"Par somme, $\\displaystyle\\lim_{x\\to-\\infty}f(x)=0{{b;+}}=\\textcolor{{{color:primary.0}}}{{{b}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"message": "Les deux termes tendent vers l'infini avec le signe de $a$.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;+\\infty\\right[$ par $f(x)={{a}}x^{3}{{eval:sign(a)*bb;+}}\\sqrt{x}$.\n\nDétermine la limite de $f$ en $+\\infty$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "bb",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to+\\infty}x^{3}=+\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty}\\sqrt{x}=+\\infty$.",
+					"Les coefficients ${{a}}$ et ${{eval:sign(a)*bb}}$ ont le même signe : les deux termes tendent vers ${{if:a>0|+\\infty|-\\infty}}$, pas de forme indéterminée.",
+					"Par somme, $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\textcolor{{{color:primary.0}}}{{{if:a>0|+\\infty|-\\infty}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:b>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b>0|-\\infty|+\\infty}}",
+							"message": "Pour $x>0$ proche de $0$, $\\dfrac{1}{x}$ tend vers $+\\infty$ : le signe est celui de $b$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "En $0$, $\\dfrac{1}{x}$ tend vers l'infini, pas vers $0$.",
+							"label": "1/x vers 0"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "En $0$, $\\dfrac{b}{x}$ ne tend pas vers $b$ : il tend vers l'infini.",
+							"label": "1/x vers 1"
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}{{if:b>0|+|-}}\\dfrac{ {{eval:abs(b)}} }{x}$.\n\nDétermine la limite de $f$ en $0$ (on a $x>0$).\n\n$\\displaystyle\\lim_{x\\to0}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $0$ avec $x>0$, $\\dfrac{1}{x}$ tend vers $+\\infty$ (inverse d'un nombre positif de plus en plus petit).",
+					"Donc ${{if:b>0|\\dfrac{ {{b}} }{x}|-\\dfrac{ {{eval:abs(b)}} }{x}}}$ tend vers {{if:b>0|$+\\infty$|$-\\infty$ (coefficient négatif)}}, et ${{a}}$ ne change rien : $\\displaystyle\\lim_{x\\to0}f(x)=\\textcolor{{{color:primary.0}}}{{{if:b>0|+\\infty|-\\infty}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Cherche séparément la limite de chaque terme en $-\\infty$ : y a-t-il vraiment une forme indéterminée ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"label": "Signe de la puissance",
+							"answer": "{{if:k*(-1)^n>0|-\\infty|+\\infty}}",
+							"message": "En $-\\infty$, $x^{{n}}$ tend vers ${{if:(-1)^n>0|+|-}}\\infty$ (puissance {{if:(-1)^n>0|paire|impaire}}), puis multiplie par ${{k}}$."
+						},
+						{
+							"label": "Croissances comparées à tort",
+							"answer": "0",
+							"message": "Pas de forme indéterminée ici : en $-\\infty$, l'exponentielle tend vers $0$, la limite est celle de la puissance."
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{if:k==1||{{if:k==-1|-|{{k}}}}}}{{if:n==1|x|x^{ {{n}} }}}+e^{x}$.\n\nDétermine la limite de $f$ en $-\\infty$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $e^{x}$ tend vers $0$ et ${{if:n==1|x|x^{ {{n}} }}}$ tend vers ${{if:(-1)^n>0|+|-}}\\infty$ (puissance {{if:(-1)^n>0|paire|impaire}}), donc ${{if:k==1||{{if:k==-1|-|{{k}}}}}}{{if:n==1|x|x^{ {{n}} }}}$ tend vers ${{if:k*(-1)^n>0|+|-}}\\infty$.",
+					"Pas de forme indéterminée : par somme, $\\displaystyle\\lim_{x\\to-\\infty}f(x)=\\textcolor{{{color:primary.0}}}{ {{if:k*(-1)^n>0|+\\infty|-\\infty}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Cherche la limite de chaque facteur en $+\\infty$ : y a-t-il vraiment une forme indéterminée ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"label": "Croissances comparées à tort",
+							"answer": "0",
+							"message": "Pas de forme indéterminée ici : en $+\\infty$, les deux facteurs tendent vers $+\\infty$."
+						},
+						{
+							"label": "Signe du coefficient",
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"message": "Le coefficient ${{k}}$ est {{if:k>0|positif|négatif}} : il donne le signe de la limite."
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{if:k==1||{{if:k==-1|-|{{k}}}}}}{{if:n==1|x|x^{ {{n}} }}}e^{x}$.\n\nDétermine la limite de $f$ en $+\\infty$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"En $+\\infty$, ${{if:n==1|x|x^{ {{n}} }}}$ et $e^{x}$ tendent vers $+\\infty$ : pas de forme indéterminée, leur produit tend vers $+\\infty$.",
+					"Le coefficient ${{k}}$ est {{if:k>0|positif|négatif}} : $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\textcolor{{{color:primary.0}}}{ {{if:k>0|+\\infty|-\\infty}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Écris $\\dfrac{1}{e^{x}}=e^{-x}$ et cherche la limite de chaque facteur en $-\\infty$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"label": "Croissances comparées à tort",
+							"answer": "0",
+							"message": "Par croissances comparées, $x^{{n}}$ divisé par l'exponentielle tend vers $0$ en $+\\infty$, pas en $-\\infty$ : ici, le dénominateur tend vers $0$."
+						},
+						{
+							"label": "Signe de la puissance",
+							"answer": "{{if:k*(-1)^n>0|-\\infty|+\\infty}}",
+							"message": "En $-\\infty$, $x^{{n}}$ tend vers ${{if:(-1)^n>0|+|-}}\\infty$ (puissance {{if:(-1)^n>0|paire|impaire}}), puis multiplie par ${{k}}$."
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{{{if:k==1||{{if:k==-1|-|{{k}}}}}}{{if:n==1|x|x^{ {{n}} }}}}{e^{x}}$.\n\nDétermine la limite de $f$ en $-\\infty$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$f(x)={{if:k==1||{{if:k==-1|-|{{k}}}}}}{{if:n==1|x|x^{ {{n}} }}}\\times e^{-x}$. En $-\\infty$, $e^{-x}$ tend vers $+\\infty$ et ${{if:k==1||{{if:k==-1|-|{{k}}}}}}{{if:n==1|x|x^{ {{n}} }}}$ vers ${{if:k*(-1)^n>0|+|-}}\\infty$.",
+					"Pas de forme indéterminée : par produit, $\\displaystyle\\lim_{x\\to-\\infty}f(x)=\\textcolor{{{color:primary.0}}}{ {{if:k*(-1)^n>0|+\\infty|-\\infty}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"description": "v0 : 3 + 5/x² → 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"description": "v0 : a + b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"description": "v0 : +∞",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "4"
+			},
+			"description": "v1 : −2eˣ + 4 → 4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "4"
+			},
+			"description": "v1 : limite de eˣ prise égale à 1 (a + b)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "4"
+			},
+			"description": "v1 : −∞",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"bb": "3"
+			},
+			"description": "v2 : 2x³ + 3√x → +∞",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"bb": "3"
+			},
+			"description": "v2 : +∞ sans le +",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"bb": "4"
+			},
+			"description": "v2 : −3x³ − 4√x → −∞",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"bb": "4"
+			},
+			"description": "v2 : signe oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"description": "v3 : 2 + 3/x en 0⁺ → +∞",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"description": "v3 : −5/x en 0⁺ → −∞",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"description": "v3 : signe du coefficient ignoré",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"description": "v3 : limite = a (1/x → 0 confondu)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"description": "F10a : 3x² + eˣ en −∞",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-2",
+				"n": "3"
+			},
+			"description": "F10a : −2x³ + eˣ en −∞",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $x^3$ tend vers $-\\infty$ (puissance impaire), puis multiplie par $4$."
+			},
+			"variables": {
+				"k": "4",
+				"n": "3"
+			},
+			"description": "F10a : signe de la puissance",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pas de forme indéterminée ici : en $-\\infty$, l'exponentielle tend vers $0$, la limite est celle de la puissance."
+			},
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"description": "F10a : croissances comparées à tort",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"description": "F10b : −3x²eˣ en +∞",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pas de forme indéterminée ici : en $+\\infty$, les deux facteurs tendent vers $+\\infty$."
+			},
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"description": "F10b : croissances comparées à tort",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $-3$ est négatif : il donne le signe de la limite."
+			},
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"description": "F10b : signe du coefficient",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"n": "3"
+			},
+			"description": "F10c : 2x³/eˣ en −∞",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Par croissances comparées, $x^3$ divisé par l'exponentielle tend vers $0$ en $+\\infty$, pas en $-\\infty$ : ici, le dénominateur tend vers $0$."
+			},
+			"variables": {
+				"k": "2",
+				"n": "3"
+			},
+			"description": "F10c : croissances comparées à tort",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $x^3$ tend vers $-\\infty$ (puissance impaire), puis multiplie par $2$."
+			},
+			"variables": {
+				"k": "2",
+				"n": "3"
+			},
+			"description": "F10c : signe de la puissance",
+			"variationIndex": 6
+		},
+		{
+			"description": "v0 : erreur prévue « b gardé »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $+\\infty$, $\\dfrac{b}{x^2}$ tend vers $0$, pas vers $b$."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Infini »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme $\\dfrac{b}{x^2}$ tend vers $0$ : la limite est finie."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Constante oubliée »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $\\dfrac{b}{x^2}$ tend vers $0$ ; la constante reste."
+			}
+		},
+		{
+			"description": "v0 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « eˣ vers 1 »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $\\exponentialE^x$ tend vers $0$, pas vers $1$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « eˣ vers l'infini »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $\\exponentialE^x$ tend vers $0$ : la limite est finie."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Constante oubliée »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $a \\exponentialE^x$ tend vers $0$ ; la constante reste."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Signe »",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"bb": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes tendent vers l'infini avec le signe de $a$."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"bb": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « Signe »",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x > 0$ proche de $0$, $\\dfrac{1}{x}$ tend vers $+\\infty$ : le signe est celui de $b$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « 1/x vers 0 »",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, $\\dfrac{1}{x}$ tend vers l'infini, pas vers $0$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « 1/x vers 1 »",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, $\\dfrac{b}{x}$ ne tend pas vers $b$ : il tend vers l'infini."
+			}
+		},
+		{
+			"description": "v3 : réponse juste sous les variables des erreurs",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}
