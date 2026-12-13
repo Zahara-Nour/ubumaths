@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > point moyen",
+		"point": "TCOMP-320"
+	},
+	"title": "Cours : le point moyen d'un nuage (carte)",
+	"description": "Carte de cours : G(x̄ ; ȳ), moyennes des xᵢ et des yᵢ, G pas forcément dans le nuage, la droite des moindres carrés passe par G",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le point moyen $G$ d'un nuage de points ? Comment le calcule-t-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **point moyen** du nuage est le point $G\\left(\\overline{x}\\,;\\overline{y}\\right)$, où $\\overline{x}$ est la moyenne des $x_i$ et $\\overline{y}$ la moyenne des $y_i$.",
+					"$\\overline{x}=\\dfrac{x_1+x_2+\\cdots+x_n}{n}$ et $\\overline{y}=\\dfrac{y_1+y_2+\\cdots+y_n}{n}$.",
+					"$G$ n'est **pas forcément** un point du nuage.",
+					"La droite des moindres carrés **passe par $G$**."
+				]
+			},
+			"hint": "Une moyenne pour chaque variable."
+		},
+		{
+			"statement": "Le point moyen est-il un point du nuage ? Quelle droite passe par lui ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **point moyen** du nuage est le point $G\\left(\\overline{x}\\,;\\overline{y}\\right)$, où $\\overline{x}$ est la moyenne des $x_i$ et $\\overline{y}$ la moyenne des $y_i$.",
+					"$\\overline{x}=\\dfrac{x_1+x_2+\\cdots+x_n}{n}$ et $\\overline{y}=\\dfrac{y_1+y_2+\\cdots+y_n}{n}$.",
+					"$G$ n'est **pas forcément** un point du nuage.",
+					"La droite des moindres carrés **passe par $G$**."
+				]
+			},
+			"hint": "Pense à la droite d'ajustement."
+		}
+	],
+	"testSpecs": []
+}

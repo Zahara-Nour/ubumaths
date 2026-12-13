@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > nuage de points",
+		"point": "TCOMP-319"
+	},
+	"title": "Cours : le nuage de points d'une série à deux variables (carte)",
+	"description": "Carte de cours : nuage de points Mᵢ(xᵢ ; yᵢ), forme allongée → liaison, points presque alignés → ajustement affine envisageable, forme courbe → non",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le nuage de points d'une série statistique à deux variables ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une série statistique à deux variables donne, pour chaque individu, deux valeurs $x_i$ et $y_i$. Le **nuage de points** est l'ensemble des points $M_i\\left(x_i\\,;y_i\\right)$ dans un repère.",
+					"Sa **forme** renseigne sur la liaison : points répartis au hasard → pas de liaison ; forme allongée → liaison entre $x$ et $y$.",
+					"Points **presque alignés** → un ajustement affine $y=ax+b$ est envisageable. Forme **courbe** → pas d'ajustement affine direct (on pourra changer de variable).\n\n```nuage\nnom x: heures de révision\nnom y: note\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: 7 ; 9 ; 10 ; 12 ; 13 ; 16\ntaille: petite\ndescription: Nuage de six points presque alignés : la note monte avec les heures de révision.\n```"
+				]
+			},
+			"hint": "Un point par individu : une coordonnée pour chaque variable."
+		},
+		{
+			"statement": "Que peut-on lire sur la forme d'un nuage de points ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une série statistique à deux variables donne, pour chaque individu, deux valeurs $x_i$ et $y_i$. Le **nuage de points** est l'ensemble des points $M_i\\left(x_i\\,;y_i\\right)$ dans un repère.",
+					"Sa **forme** renseigne sur la liaison : points répartis au hasard → pas de liaison ; forme allongée → liaison entre $x$ et $y$.",
+					"Points **presque alignés** → un ajustement affine $y=ax+b$ est envisageable. Forme **courbe** → pas d'ajustement affine direct (on pourra changer de variable).\n\n```nuage\nnom x: heures de révision\nnom y: note\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: 7 ; 9 ; 10 ; 12 ; 13 ; 16\ntaille: petite\ndescription: Nuage de six points presque alignés : la note monte avec les heures de révision.\n```"
+				]
+			},
+			"hint": "Pense aux points presque alignés, et aux formes courbes."
+		}
+	],
+	"testSpecs": []
+}

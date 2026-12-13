@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot validée._
+_Mis à jour le 2026-12-13, lot écrit, PR du lot ouverte._
 
-- **État** : phase 0 du lot validée (« oui ») · **Prochaine action** : générateur des 20 neufs et des erreurs
-  prévues des 18 publiés, dans le worktree · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-tcomp-ajustement`, `feat/series-tcomp-ajustement`.
+- **État** : 20 neufs et erreurs prévues de 18 publiés écrits et vérifiés (section « Lot écrit ») · **Prochaine
+  action** : merge de la PR du lot, puis worktree `series-tcomp-ajustement-rangement` (depuis `origin/main`) où David
+  lance les deux écritures en prod, puis migration de rangement · **En attente de David** : les deux écritures, après
+  le merge · **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** :
+  `../ubumaths-wt-series-tcomp-ajustement`, `feat/series-tcomp-ajustement`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -178,8 +180,46 @@ erreurs par case sans erreur, rien d'autre ne change). Les 10 autres (2d014bcb, 
 Une erreur prévue n'est gardée que si elle ne peut égaler la bonne réponse sur aucun tirage ; une case qui en garde
 moins de trois est dite au journal, avec la raison.
 
+## Lot écrit (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tcomp-ajustement.py` → `scripts/questions/tcomp-series-ajustement/` (20
+  modèles). Ordre affiché des étapes à ranger (N9, N18 : `3, 0, 1, 2` ; N15 : `4, 0, 1, 2, 3`) relu par
+  `ranger-attendus.ts`.
+- **Écart à la phase 0** : N16 est tagué **TCOMP-323** (changement de variable), pas TCOMP-328 : un point doit être
+  sur le nœud du modèle ou sur sa notion, et TCOMP-328 est sous « ajustement affine » (`migration-rangement.ts`).
+  N7 : la carte dessine le nuage, la droite et G (bloc `nuage`), les écarts verticaux sont dits, pas dessinés (le
+  bloc ne les trace pas).
+- `question:specs` 20/20 importables, sans avertissement ; chacune des 20 erreurs prévues des problèmes (N12, N16,
+  N20) sondée : elle se déclenche avec son message. Titres absents de la prod (MCP) ; `create-questions` en
+  simulation : 20 à créer.
+- Essai local : 20 brouillons en base locale (copie dans le scratchpad) ; aperçus admin (`pnpm voir --chrome`, port 5177) de N1, N12, N16, N20, verso des cartes N1 et N7 retourné par un script Playwright (nuage, droite, G) :
+  0 erreur de console. Retouches après l'aperçu : N20 (en-têtes « Entreprise A », valeurs rondes, revenus mensuels en
+  euros), N7 (données du nuage, ȳ = 7,5).
+- Erreurs prévues des 18 publiés : instantané `scripts/questions/tcomp-series-ajustement-publies/`, générateurs
+  `docs/wip/questions/series-tcomp-ajustement-erreurs-p2.py` (partie 2) et `…-erreurs-p13.py` (parties 1 et 3,
+  Préparation) → `scripts/questions/tcomp-series-ajustement-erreurs/`, lot `ajustement-erreurs-tcomp` ajouté à
+  `update-published-questions.ts`. **113 erreurs**, une spec chacune ; `question:specs` 18/18 sans avertissement sur
+  les variations retenues ; contrôle par script : seuls `expectedErrors` et les specs ajoutées changent ; simulation
+  contre la prod : 18 cibles, 113 specs neuves rouges sur le contenu actuel (preuves), aucun arrêt.
+- Pistes de la phase 0 écartées parce qu'elles égalent la bonne réponse sur un tirage permis (raison en commentaire
+  dans les générateurs) : `1c65d58e` v2 x̄/ȳ échangés ; `7461bb44` v1 note voisine, abscisse rendue ; `7d6cf480` v1
+  Δx/Δy ; `f5585668` v1 pente inversée, signe de p, m et p échangés ; `82ba1365` v2 n/4 sans arrondi (n multiple
+  de 4) ; `e65efb64` v1 troncature ; `43f1fd84` v2 sans carré, écart en x ; `a573d517` v1 x et y échangés, v2 a et b
+  échangés ; `80850db7` v1 z au lieu de y ; `68ee10e5` v2 a et b échangés ; `007822c5` v2 arrondi trop tôt ; `17f35a67`
+  v1 troncature. Remplacées par d'autres erreurs quand il y en avait.
+- Cases à moins de trois erreurs : `1c65d58e` v2 (deux par case), `7461bb44` v1, `7d6cf480` v1, `f5585668` v1,
+  `82ba1365` v2, `17f35a67` v1 (deux chacune).
+
+Écritures en prod, par David, **après le merge de la PR du lot**, depuis le worktree de rangement (chemins absolus) :
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/scripts/questions/tcomp-series-ajustement --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/scripts/update-published-questions.ts --lot ajustement-erreurs-tcomp --publier
+```
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée (20 neufs, erreurs prévues de 18 publiés).
 - 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree `series-tcomp-ajustement` ouvert.
+- 2026-12-13 : lot écrit (20 neufs, 113 erreurs prévues sur 18 publiés), vérifié, PR ouverte.

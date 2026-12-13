@@ -1,0 +1,439 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-328"
+	},
+	"title": "Problème : extrapoler avec un ajustement affine",
+	"description": "Extrapoler avec y = ax + b (x rang de l'année) : valeur d'une année future, première année où un seuil est franchi ; émissions de CO₂, loyer, abonnés",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les émissions de CO₂ d'une région, en millions de tonnes, ont été relevées chaque année depuis ${{A0}}$ (rang $x=1$). La calculatrice donne la droite d'ajustement $y=-{{eval:A/10;d}}x+{{b}}$, où $x$ est le rang de l'année.\n\nEstime les émissions en ${Y}$.\n\n$?$\n\nÀ partir de quelle année les émissions passent-elles sous ${{S}}$ millions de tonnes ?\n\n$?$",
+			"variables": [
+				{
+					"name": "A0",
+					"expression": "2014|2015|2016"
+				},
+				{
+					"name": "Y",
+					"expression": "2030|2032|2035"
+				},
+				{
+					"name": "A",
+					"expression": "12|15|18"
+				},
+				{
+					"name": "b",
+					"expression": "70..80"
+				},
+				{
+					"name": "S",
+					"expression": "40|45|50"
+				},
+				{
+					"name": "q",
+					"expression": "eval:10*(b-S)/A"
+				},
+				{
+					"name": "n",
+					"expression": "eval:floor(q)+1"
+				}
+			],
+			"conditions": ["abs(q-round(q)) > 0.001", "q > 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-A*(Y-A0+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-A*(Y-A0)/10;d}}",
+							"message": "Le rang de l'année ${{A0}}$ est $1$ : le rang de ${{Y}}$ est ${{Y}}-{{A0}}+1$.",
+							"label": "Rang décalé"
+						},
+						{
+							"answer": "{{eval:b-A*Y/10;d}}",
+							"message": "Dans l'ajustement, $x$ est le **rang** de l'année, pas l'année elle-même.",
+							"label": "Année au lieu du rang"
+						},
+						{
+							"answer": "{{eval:b*(Y-A0+1)-A/10;d}}",
+							"message": "Dans $y=ax+b$, $a$ multiplie $x$ : vérifie quel nombre multiplie le rang.",
+							"label": "a et b échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:A0+n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as trouvé le **rang** : reviens à l'année, avec le rang $1$ pour ${{A0}}$.",
+							"label": "Rang au lieu de l'année"
+						},
+						{
+							"answer": "{{eval:A0+n-2}}",
+							"message": "Le rang trouvé n'est pas entier : on prend l'entier **au-dessus**, sinon le seuil n'est pas encore franchi.",
+							"label": "Arrondi au-dessous"
+						},
+						{
+							"answer": "{{eval:A0+n}}",
+							"message": "Le rang $1$ correspond à ${{A0}}$ : l'année de rang $n$ est ${{A0}}+n-1$.",
+							"label": "Rang décalé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{Y}}$ a pour rang $x={{Y}}-{{A0}}+1={{eval:Y-A0+1}}$ : $y=-{{eval:A/10;d}}\\times{{eval:Y-A0+1}}+{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:b-A*(Y-A0+1)/10;d}}}$ millions de tonnes.",
+					"$-{{eval:A/10;d}}x+{{b}}<{{S}}\\iff x>\\dfrac{ {{b}}-{{S}} }{ {{eval:A/10;d}} }\\approx{{eval:q;a2}}$ : le premier rang entier est $n={{n}}$.",
+					"Année : ${{A0}}+{{n}}-1=\\textcolor{{{color:primary.0}}}{ {{eval:A0+n-1}} }$."
+				]
+			},
+			"hint": "Calcule d'abord le rang de l'année : $x=\\text{année}-{{A0}}+1$."
+		},
+		{
+			"statement": "Le loyer moyen d'une ville, en euros par m², a été relevé chaque année depuis ${{A0}}$ (rang $x=1$). La calculatrice donne la droite d'ajustement $y={{eval:A/10;d}}x+{{b}}$, où $x$ est le rang de l'année.\n\nEstime le loyer moyen en ${Y}$.\n\n$?$\n\nÀ partir de quelle année le loyer moyen dépasse-t-il ${{S}}$ € par m² ?\n\n$?$",
+			"variables": [
+				{
+					"name": "A0",
+					"expression": "2015|2016|2017"
+				},
+				{
+					"name": "Y",
+					"expression": "2030|2032"
+				},
+				{
+					"name": "A",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "b",
+					"expression": "10|11"
+				},
+				{
+					"name": "S",
+					"expression": "17|18"
+				},
+				{
+					"name": "q",
+					"expression": "eval:10*(S-b)/A"
+				},
+				{
+					"name": "n",
+					"expression": "eval:floor(q)+1"
+				}
+			],
+			"conditions": ["abs(q-round(q)) > 0.001", "q > 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+A*(Y-A0+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+A*(Y-A0)/10;d}}",
+							"message": "Le rang de l'année ${{A0}}$ est $1$ : le rang de ${{Y}}$ est ${{Y}}-{{A0}}+1$.",
+							"label": "Rang décalé"
+						},
+						{
+							"answer": "{{eval:b+A*Y/10;d}}",
+							"message": "Dans l'ajustement, $x$ est le **rang** de l'année, pas l'année elle-même.",
+							"label": "Année au lieu du rang"
+						},
+						{
+							"answer": "{{eval:b*(Y-A0+1)+A/10;d}}",
+							"message": "Dans $y=ax+b$, $a$ multiplie $x$ : vérifie quel nombre multiplie le rang.",
+							"label": "a et b échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:A0+n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as trouvé le **rang** : reviens à l'année, avec le rang $1$ pour ${{A0}}$.",
+							"label": "Rang au lieu de l'année"
+						},
+						{
+							"answer": "{{eval:A0+n-2}}",
+							"message": "Le rang trouvé n'est pas entier : on prend l'entier **au-dessus**, sinon le seuil n'est pas encore franchi.",
+							"label": "Arrondi au-dessous"
+						},
+						{
+							"answer": "{{eval:A0+n}}",
+							"message": "Le rang $1$ correspond à ${{A0}}$ : l'année de rang $n$ est ${{A0}}+n-1$.",
+							"label": "Rang décalé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{Y}}$ a pour rang $x={{Y}}-{{A0}}+1={{eval:Y-A0+1}}$ : $y={{eval:A/10;d}}\\times{{eval:Y-A0+1}}+{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:b+A*(Y-A0+1)/10;d}}}$ € par m².",
+					"${{eval:A/10;d}}x+{{b}}>{{S}}\\iff x>\\dfrac{ {{S}}-{{b}} }{ {{eval:A/10;d}} }\\approx{{eval:q;a2}}$ : le premier rang entier est $n={{n}}$.",
+					"Année : ${{A0}}+{{n}}-1=\\textcolor{{{color:primary.0}}}{ {{eval:A0+n-1}} }$."
+				]
+			},
+			"hint": "Calcule d'abord le rang de l'année : $x=\\text{année}-{{A0}}+1$."
+		},
+		{
+			"statement": "Le nombre d'abonnés d'un club, en milliers, a été relevé chaque année depuis ${{A0}}$ (rang $x=1$). La calculatrice donne la droite d'ajustement $y={{A}}x+{{b}}$, où $x$ est le rang de l'année.\n\nEstime le nombre d'abonnés, en milliers, en ${Y}$.\n\n$?$\n\nÀ partir de quelle année le club dépasse-t-il ${{S}}$ milliers d'abonnés ?\n\n$?$",
+			"variables": [
+				{
+					"name": "A0",
+					"expression": "2016|2018|2019"
+				},
+				{
+					"name": "Y",
+					"expression": "2028|2030"
+				},
+				{
+					"name": "A",
+					"expression": "12..18"
+				},
+				{
+					"name": "b",
+					"expression": "20..40"
+				},
+				{
+					"name": "S",
+					"expression": "300|350"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(S-b)/A"
+				},
+				{
+					"name": "n",
+					"expression": "eval:floor(q)+1"
+				}
+			],
+			"conditions": ["abs(q-round(q)) > 0.001", "q > 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:A*(Y-A0+1)+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*(Y-A0)+b}}",
+							"message": "Le rang de l'année ${{A0}}$ est $1$ : le rang de ${{Y}}$ est ${{Y}}-{{A0}}+1$.",
+							"label": "Rang décalé"
+						},
+						{
+							"answer": "{{eval:A*Y+b}}",
+							"message": "Dans l'ajustement, $x$ est le **rang** de l'année, pas l'année elle-même.",
+							"label": "Année au lieu du rang"
+						},
+						{
+							"answer": "{{eval:b*(Y-A0+1)+A}}",
+							"message": "Dans $y=ax+b$, $a$ multiplie $x$ : vérifie quel nombre multiplie le rang.",
+							"label": "a et b échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:A0+n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as trouvé le **rang** : reviens à l'année, avec le rang $1$ pour ${{A0}}$.",
+							"label": "Rang au lieu de l'année"
+						},
+						{
+							"answer": "{{eval:A0+n-2}}",
+							"message": "Le rang trouvé n'est pas entier : on prend l'entier **au-dessus**, sinon le seuil n'est pas encore franchi.",
+							"label": "Arrondi au-dessous"
+						},
+						{
+							"answer": "{{eval:A0+n}}",
+							"message": "Le rang $1$ correspond à ${{A0}}$ : l'année de rang $n$ est ${{A0}}+n-1$.",
+							"label": "Rang décalé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{Y}}$ a pour rang $x={{Y}}-{{A0}}+1={{eval:Y-A0+1}}$ : $y={{A}}\\times{{eval:Y-A0+1}}+{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:A*(Y-A0+1)+b}}}$ milliers d'abonnés.",
+					"${{A}}x+{{b}}>{{S}}\\iff x>\\dfrac{ {{S}}-{{b}} }{ {{A}} }\\approx{{eval:q;a2}}$ : le premier rang entier est $n={{n}}$.",
+					"Année : ${{A0}}+{{n}}-1=\\textcolor{{{color:primary.0}}}{ {{eval:A0+n-1}} }$."
+				]
+			},
+			"hint": "Calcule d'abord le rang de l'année : $x=\\text{année}-{{A0}}+1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "CO₂ y = −1,5x + 75, 2015, 2030 : 51 ; sous 45 en 2035",
+			"variationIndex": 0,
+			"variables": {
+				"A0": "2015",
+				"Y": "2030",
+				"A": "15",
+				"b": "75",
+				"S": "45",
+				"q": "20",
+				"n": "21"
+			},
+			"answers": ["51", "2035"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loyer y = 0,4x + 10, 2016, 2030 : 16 ; au-dessus de 17 en 2033",
+			"variationIndex": 1,
+			"variables": {
+				"A0": "2016",
+				"Y": "2030",
+				"A": "4",
+				"b": "10",
+				"S": "17",
+				"q": "17.5",
+				"n": "18"
+			},
+			"answers": ["16", "2033"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A0": "2016",
+				"Y": "2030",
+				"A": "4",
+				"b": "10",
+				"S": "17",
+				"q": "17.5",
+				"n": "18"
+			},
+			"answers": ["15{,}6", "2033"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Arrondi au-dessous (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A0": "2016",
+				"Y": "2030",
+				"A": "4",
+				"b": "10",
+				"S": "17",
+				"q": "17.5",
+				"n": "18"
+			},
+			"answers": ["16", "2032"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Année au lieu du rang (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A0": "2016",
+				"Y": "2030",
+				"A": "4",
+				"b": "10",
+				"S": "17",
+				"q": "17.5",
+				"n": "18"
+			},
+			"answers": ["822", "2033"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a et b échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A0": "2016",
+				"Y": "2030",
+				"A": "4",
+				"b": "10",
+				"S": "17",
+				"q": "17.5",
+				"n": "18"
+			},
+			"answers": ["150{,}4", "2033"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A0": "2016",
+				"Y": "2030",
+				"A": "4",
+				"b": "10",
+				"S": "17",
+				"q": "17.5",
+				"n": "18"
+			},
+			"answers": ["16", "18"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Rang décalé (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A0": "2016",
+				"Y": "2030",
+				"A": "4",
+				"b": "10",
+				"S": "17",
+				"q": "17.5",
+				"n": "18"
+			},
+			"answers": ["16", "2034"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Abonnés y = 15x + 30, 2018, 2028 : 195 ; au-dessus de 300 en 2036",
+			"variationIndex": 2,
+			"variables": {
+				"A0": "2018",
+				"Y": "2028",
+				"A": "15",
+				"b": "30",
+				"S": "300",
+				"q": "18",
+				"n": "19"
+			},
+			"answers": ["195", "2036"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année",
+			"variationIndex": 2,
+			"variables": {
+				"A0": "2018",
+				"Y": "2028",
+				"A": "15",
+				"b": "30",
+				"S": "300",
+				"q": "18",
+				"n": "19"
+			},
+			"answers": ["195", "19"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

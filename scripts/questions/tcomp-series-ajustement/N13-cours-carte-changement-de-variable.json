@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Cours : ajustement par changement de variable z = ln y (carte)",
+	"description": "Carte de cours : allure exponentielle → z = ln y, ajustement z = ax + b, y = eᵇ·eᵃˣ = k eᵃˣ, autres changements (t = x², z = 1/y)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un nuage de points a une allure exponentielle. Comment se ramener à un ajustement affine ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Quand le nuage $\\left(x_i\\,;y_i\\right)$ a une **allure exponentielle**, on pose $z_i=\\ln y_i$ (les $y_i$ sont strictement positifs).",
+					"Si le nuage $\\left(x_i\\,;z_i\\right)$ est presque aligné, on fait l'ajustement affine $z=ax+b$.",
+					"On revient à $y$ : $y=\\mathrm{e}^{z}=\\mathrm{e}^{ax+b}=\\mathrm{e}^{b}\\times\\mathrm{e}^{ax}$, de la forme $y=k\\,\\mathrm{e}^{ax}$ avec $k=\\mathrm{e}^{b}$.",
+					"D'autres changements de variable existent, selon l'allure du nuage : $t=x^{2}$, $z=\\dfrac{1}{y}$…"
+				]
+			},
+			"hint": "Le logarithme transforme une exponentielle en droite."
+		},
+		{
+			"statement": "On a posé $z=\\ln y$ et obtenu $z=ax+b$. Comment exprimer $y$ en fonction de $x$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Quand le nuage $\\left(x_i\\,;y_i\\right)$ a une **allure exponentielle**, on pose $z_i=\\ln y_i$ (les $y_i$ sont strictement positifs).",
+					"Si le nuage $\\left(x_i\\,;z_i\\right)$ est presque aligné, on fait l'ajustement affine $z=ax+b$.",
+					"On revient à $y$ : $y=\\mathrm{e}^{z}=\\mathrm{e}^{ax+b}=\\mathrm{e}^{b}\\times\\mathrm{e}^{ax}$, de la forme $y=k\\,\\mathrm{e}^{ax}$ avec $k=\\mathrm{e}^{b}$.",
+					"D'autres changements de variable existent, selon l'allure du nuage : $t=x^{2}$, $z=\\dfrac{1}{y}$…"
+				]
+			},
+			"hint": "$z=\\ln y$ donne $y=\\mathrm{e}^{z}$."
+		}
+	],
+	"testSpecs": []
+}
