@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, migration de rangement écrite._
+_Mis à jour le 2026-12-13, après #3974._
 
-- **État** : 11 brouillons en prod (ids commités) ; migration de rangement commitée, test vert avec / rouge sans ;
-  `security-auditor` : rien de bloquant · **Prochaine action** : PR de la branche (CI, merge) ; puis `db:migrate` par David (`migration list --linked` d'abord), relecture
-  des 11 brouillons dans `/dev/modeles?noeud=2&statut=draft`, puis fichier des séries · **En attente de David** :
-  `update-published-questions --lot series-2de-arithmetique --publier` (8 publiés), lancé ? à lui demander ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  `ubumaths-wt-series-seconde-arithmetique-rangement`, `feat/series-seconde-arithmetique-rangement`.
+- **État** : 11 brouillons en prod ; migration de rangement mergée (#3974), seule en attente
+  (`migration list --linked`) · **Prochaine action** : après le `db:migrate` de David, vérifier en prod (lecture
+  seule) nœud et tag des 11 ; relecture par David dans `/dev/modeles?noeud=2&statut=draft` ; puis `publier-lot`
+  (simulation, David `--publier`), puis fichier des séries (`scripts/series/chapitres/2-…json`) · **En attente de
+  David** : `pnpm db:migrate` ; `update-published-questions --lot series-2de-arithmetique --publier` (8 publiés), lancé ?
+  · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retirés
+  par `pr:merger`).
 
 ---
 
@@ -198,3 +199,4 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
 - 2026-12-13 : `security-auditor` : rien de bloquant (corps identique à la sœur de Thalès de 3e hormis le compte de la
   garde, additive, aucun accès élargi, `updated_at` préservé, rollback en commentaire, 11 brouillons sans nœud ni tag
   en prod).
+- 2026-12-13 : #3974 mergée (rangement) ; `db:migrate` demandé à David.
