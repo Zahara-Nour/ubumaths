@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Puissances de 10 d'exposant négatif et écriture décimale",
+	"description": "Passer de 10⁻ⁿ à l'écriture décimale, et de 0,0…01 à une puissance de 10",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Écris ce nombre en écriture décimale.\n\n$$10^{-{{n}}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10^(-n);d}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:10^n}}",
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne un nombre entre 0 et 1.",
+							"label": "Nombre négatif"
+						},
+						{
+							"answer": "{{eval:10^(-n-1);d}}",
+							"message": "Compte les zéros : $10^{-n}$ s'écrit avec $n$ zéros, en comptant celui des unités.",
+							"label": "Un zéro de trop"
+						},
+						{
+							"answer": "{{eval:10^(-n+1);d}}",
+							"message": "Compte les zéros : $10^{-n}$ s'écrit avec $n$ zéros, en comptant celui des unités.",
+							"label": "Un zéro de moins"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{-{{n}}}=\\dfrac{1}{10^{ {{n}} }}=\\dfrac{1}{ {{eval:10^n}} }$.",
+					"Donc $10^{-{{n}}}=\\textcolor{{{color:primary.0}}}{ {{eval:10^(-n);d}} }$ : le chiffre $1$ est à la ${{n}}$e place après la virgule."
+				]
+			},
+			"hint": "Écris $10^{-n}$ sous la forme d'une fraction."
+		},
+		{
+			"statement": "Écris ce nombre sous la forme d'une puissance de $10$.\n\n$${{eval:10^(-n);d}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10^{-{{n}}}",
+					"expectedErrors": [
+						{
+							"answer": "10^{ {{n}} }",
+							"message": "Le nombre est plus petit que $1$ : l'exposant de $10$ est négatif.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "10^{-{{eval:n-1}}}",
+							"message": "Compte les zéros : $10^{-n}$ s'écrit avec $n$ zéros, en comptant celui des unités.",
+							"label": "Zéro des unités oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:10^(-n);d}}=\\dfrac{1}{ {{eval:10^n}} }=\\dfrac{1}{10^{ {{n}} }}$.",
+					"Donc ${{eval:10^(-n);d}}=\\textcolor{{{color:primary.0}}}{10^{-{{n}}}}$."
+				]
+			},
+			"hint": "Écris ce nombre sous la forme d'une fraction de dénominateur $10$, $100$, $1\\,000$…"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 10⁻³ = 0,001",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0{,}001"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : nombre négatif",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["-1\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne un nombre entre 0 et 1."
+			}
+		},
+		{
+			"description": "Erreur : un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0{,}0001"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les zéros : $10^{-n}$ s'écrit avec $n$ zéros, en comptant celui des unités."
+			}
+		},
+		{
+			"description": "Erreur : un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0{,}01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les zéros : $10^{-n}$ s'écrit avec $n$ zéros, en comptant celui des unités."
+			}
+		},
+		{
+			"description": "v1 : 0,0001 = 10⁻⁴",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["10^{-4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["10^{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est plus petit que $1$ : l'exposant de $10$ est négatif."
+			}
+		},
+		{
+			"description": "Erreur : zéro des unités oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["10^{-3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les zéros : $10^{-n}$ s'écrit avec $n$ zéros, en comptant celui des unités."
+			}
+		}
+	]
+}

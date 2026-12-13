@@ -2,10 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot des 18 modèles écrit._
 
-- **État** : découpage, composition et 3 recommandations validés (« oui ») ; phase 0 du lot proposée · **Prochaine
-  action** : écrire le lot des 18 modèles dans un worktree · **En attente de David** : « oui » sur la phase 0 · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (rien hors `docs/`).
+- **État** : phase 0 validée ; lot des 18 modèles écrit (`scripts/questions/3-series-puissances/`), PR ouverte ·
+  **Prochaine action** : merge, puis worktree de rangement et brouillons en prod (David) · **En attente de David** :
+  rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-3e-puissances`, `data/series-3e-puissances`.
 
 ---
 
@@ -142,3 +143,9 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   retenus) ; découpage et composition publiés sur une seule page.
 - 2026-12-13 : découpage, composition et les 3 recommandations validés (« oui ») ; phase 0 du lot des 18 modèles
   proposée.
+- 2026-12-13 : phase 0 validée (« oui ») ; lot des 18 modèles écrit
+  ([`questions/series-3e-puissances.py`](questions/series-3e-puissances.py)). Specs vertes (18 fichiers, 100
+  tirages par variation ; C9 et M6 corrigés : `\textcolor` hors `$`) ; simulation contre la prod : 18 à créer,
+  0 homonyme ; essai en base locale (copie du lot) : 18 brouillons créés, aperçu admin de A1, M2, C5, M7 vu à
+  390 px, 0 erreur de console. Piège : l'aperçu prof (`/dashboard/teacher/contenu/templates/<id>/apercu`) rend 404
+  sur un brouillon ; prendre `/dashboard/admin/questions/<id>/preview` avec `--compte admin`.

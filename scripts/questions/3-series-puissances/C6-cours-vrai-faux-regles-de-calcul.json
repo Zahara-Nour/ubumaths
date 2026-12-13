@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"point": "3-052"
+	},
+	"title": "Cours : vrai ou faux sur les règles de calcul des puissances",
+	"description": "Vrai ou faux : 2³ × 3² ≠ 6⁵, 2³ + 2⁴ ≠ 2⁷, 5⁶ / 5² ≠ 5³, 3⁴ × 3⁻⁴ = 1",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$2^{3}\\times3^{2}=6^{5}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les bases sont différentes et les exposants aussi : aucune règle ne s'applique.",
+					"$2^{3}\\times3^{2}=8\\times9=72$, alors que $6^{5}=7\\,776$."
+				]
+			},
+			"hint": "Les règles ne valent que pour un produit ou un quotient, avec la même base ou le même exposant."
+		},
+		{
+			"statement": "$2^{3}+2^{4}=2^{7}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il n'y a pas de règle pour une somme de puissances.",
+					"$2^{3}+2^{4}=8+16=24$, alors que $2^{7}=128$."
+				]
+			},
+			"hint": "Les règles ne valent que pour un produit ou un quotient, avec la même base ou le même exposant."
+		},
+		{
+			"statement": "$\\dfrac{5^{6}}{5^{2}}=5^{3}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour un quotient, on soustrait les exposants : $6-2=4$.",
+					"$\\dfrac{5^{6}}{5^{2}}=5^{4}$ : on ne divise pas les exposants."
+				]
+			},
+			"hint": "Les règles ne valent que pour un produit ou un quotient, avec la même base ou le même exposant."
+		},
+		{
+			"statement": "$3^{4}\\times3^{-4}=1$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ajoute les exposants : $3^{4}\\times3^{-4}=3^{4+(-4)}=3^{0}$.",
+					"Et $3^{0}=1$ : $3^{-4}$ est l'inverse de $3^{4}$."
+				]
+			},
+			"hint": "Les règles ne valent que pour un produit ou un quotient, avec la même base ou le même exposant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
