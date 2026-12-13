@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la relecture._
+_Mis à jour le 2026-12-13, après la publication des 13 modèles._
 
-- **État** : 13 modèles relus et validés par David ; `publier-lot` simulé (13 passent) · **Prochaine action** :
-  vérifier en prod qu'ils sont publiés, puis fichier des séries `scripts/series/chapitres/T_COMP-continuite.json`
-  (générateur à écrire depuis `docs/wip/questions/series-tcomp-continuite-composition.py`, lignes `variations`
-  comprises), simulation, essai local, `--publier` par David · **En attente de David** :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tcomp-series-continuite --publier`
-  · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** : aucun ; le prochain
-  (`data/series-tcomp-continuite-fichier`) se crée depuis `origin/main`.
+- **État** : 13 modèles neufs publiés en prod (rangés, tagués) · **Prochaine action** : fichier des séries
+  `scripts/series/chapitres/T_COMP-continuite.json`, généré depuis
+  `docs/wip/questions/series-tcomp-continuite-composition.py` (lignes `variations` comprises ; A1…H3 = ids du
+  lot `scripts/questions/tcomp-series-continuite/`), simulation contre la prod, essai local, `--publier` par
+  David · **En attente de David** : rien · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree /
+  branche** : aucun ; le prochain (`data/series-tcomp-continuite-fichier`) se crée depuis `origin/main`.
 
 ---
 
@@ -190,3 +189,4 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : #3943 mergée (rangement) ; `security-auditor` sans finding bloquant ; seule migration en attente en prod = la nôtre ; `db:migrate` à lancer par David.
 - 2026-12-13 : `db:migrate` joué par David ; vérifié en prod : 13 brouillons rangés, un point chacun, trigger `updated_at` réactivé (`O`).
 - 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 13 brouillons passent le contrôle. Publication à lancer par David.
+- 2026-12-13 : David a lancé `publier-lot --publier` : 13/13 publiés (statut relu en base).
