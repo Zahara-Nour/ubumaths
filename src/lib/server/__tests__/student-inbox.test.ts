@@ -22,7 +22,7 @@ import { getStudentWorkInbox } from '../student-inbox';
 
 interface QueuedResult {
 	data: unknown;
-	error: null;
+	error: { message: string } | null;
 }
 
 /**
@@ -72,6 +72,8 @@ interface MockSupabase {
 	enqueue(table: string, data: unknown): void;
 	/** Réponse d'un appel `.rpc(fn)` ; sans file, `{ data: [], error: null }`. */
 	enqueueRpc(fn: string, data: unknown): void;
+	/** Un appel `.rpc(fn)` en échec. */
+	enqueueRpcError(fn: string, message: string): void;
 	calls(table: string): number;
 }
 
@@ -96,6 +98,11 @@ function createMockSupabase(): MockSupabase {
 		enqueueRpc(fn, data) {
 			const queue = rpcQueues.get(fn) ?? [];
 			queue.push({ data, error: null });
+			rpcQueues.set(fn, queue);
+		},
+		enqueueRpcError(fn, message) {
+			const queue = rpcQueues.get(fn) ?? [];
+			queue.push({ data: null, error: { message } });
 			rpcQueues.set(fn, queue);
 		},
 		enqueue(table, data) {
@@ -1201,24 +1208,26 @@ describe('getStudentWorkInbox — exercices Blocs', () => {
 		mock.enqueue('python_file_assignments', []);
 	}
 
+	// Seules les affectations à SON NOM entrent dans « Mon travail » (mon-travail PR 4, Q20) :
+	// celle d'une classe ouvre l'exercice, le cahier de texte le met dans « Mon travail ».
+	// Le filtre lui-même est vérifié en intégration (`mon-travail-blocs.test.ts`).
 	const affectation = (surcharge: Record<string, unknown>) => ({
 		id: 'ba-1',
 		exercise_id: 'bx-1',
-		class_id: CLASS_A,
-		student_id: null,
+		class_id: null,
+		student_id: STUDENT,
 		due_date: ISO.threeDaysFromNow,
 		max_attempts: 5,
 		created_at: ISO.twoDaysAgo,
 		...surcharge
 	});
 
-	it('un exercice Blocs donné à la classe, sans essai réussi : à faire, lien vers sa page', async () => {
+	it('un exercice Blocs donné à l’élève, sans essai réussi : à faire, lien vers sa page', async () => {
 		const mock = createMockSupabase();
 		queueAvantBlocs(mock);
 		mock.enqueue('blockly_exercise_assignments', [affectation({})]);
 		mock.enqueue('blockly_exercises', [{ id: 'bx-1', title: 'Table de 7' }]);
 		mock.enqueue('blockly_exercise_attempts', []);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '6e B' }]);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 
@@ -1228,8 +1237,7 @@ describe('getStudentWorkInbox — exercices Blocs', () => {
 			itemId: 'bx-1',
 			assignmentId: 'ba-1',
 			title: 'Table de 7',
-			className: '6e B',
-			via: 'class',
+			via: 'direct',
 			status: 'todo',
 			href: '/blocs/exercices/bx-1'
 		});
@@ -1244,7 +1252,6 @@ describe('getStudentWorkInbox — exercices Blocs', () => {
 			{ exercise_id: 'bx-1', created_at: ISO.yesterday },
 			{ exercise_id: 'bx-1', created_at: ISO.twoDaysAgo }
 		]);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '6e B' }]);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 
@@ -1254,45 +1261,6 @@ describe('getStudentWorkInbox — exercices Blocs', () => {
 			status: 'done',
 			doneAt: ISO.twoDaysAgo
 		});
-	});
-
-	it('donné à son nom ET à sa classe : une seule carte, celle à son nom', async () => {
-		const mock = createMockSupabase();
-		queueAvantBlocs(mock);
-		mock.enqueue('blockly_exercise_assignments', [
-			affectation({}),
-			affectation({ id: 'ba-2', class_id: null, student_id: STUDENT, due_date: null })
-		]);
-		mock.enqueue('blockly_exercises', [{ id: 'bx-1', title: 'Table de 7' }]);
-		mock.enqueue('blockly_exercise_attempts', []);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '6e B' }]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-
-		const blocs = [...inbox.thisWeek, ...inbox.noDeadline].filter((i) => i.source === 'blockly');
-		expect(blocs).toHaveLength(1);
-		expect(blocs[0]).toMatchObject({ assignmentId: 'ba-2', via: 'direct' });
-	});
-
-	it('donné à deux de ses classes : la plus ancienne, comme la page et « Vérifier »', async () => {
-		const mock = createMockSupabase();
-		queueAvantBlocs(mock);
-		mock.enqueue('blockly_exercise_assignments', [
-			affectation({ id: 'ba-recente', class_id: 'class-b', created_at: ISO.yesterday }),
-			affectation({ id: 'ba-ancienne', created_at: ISO.tenDaysAgo })
-		]);
-		mock.enqueue('blockly_exercises', [{ id: 'bx-1', title: 'Table de 7' }]);
-		mock.enqueue('blockly_exercise_attempts', []);
-		mock.enqueue('classes', [
-			{ id: CLASS_A, name: '6e B' },
-			{ id: 'class-b', name: 'Club' }
-		]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-
-		const blocs = [...inbox.thisWeek, ...inbox.noDeadline].filter((i) => i.source === 'blockly');
-		expect(blocs).toHaveLength(1);
-		expect(blocs[0]).toMatchObject({ assignmentId: 'ba-ancienne' });
 	});
 
 	it('aucune affectation : ni exercice ni essai lus', async () => {
@@ -1536,6 +1504,17 @@ describe('getStudentWorkInbox — fiche citée par un travail à faire (ADR 0053
 			links: { [FICHE]: null },
 			progress: { done: 0, total: 0 }
 		});
+	});
+
+	it('lecture des fiches en échec : pas de case, « à faire » malgré une ancienne coche', async () => {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(cite, new Date(FIXED_NOW.getTime() - DAY).toISOString())
+		]);
+		mock.enqueueRpcError('get_my_journal_homework_worksheets', 'délai dépassé');
+		const [item] = every(await getStudentWorkInbox(mock.client, STUDENT));
+		expect(item).toMatchObject({ status: 'todo', homeworkAutomatic: true, doneAt: null });
 	});
 
 	it('distribution retenue qui ne lui est pas ouverte : même chose (point 12)', async () => {

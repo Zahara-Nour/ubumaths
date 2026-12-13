@@ -219,6 +219,26 @@ export async function revokeShareToken(
 		return { error: 'Impossible de révoquer le lien' };
 	}
 
+	// Zéro ligne mise à jour est la réponse normale quand aucun lien n'était
+	// actif : seul compte ce qui RESTE actif, relu (L161). La table n'a qu'une
+	// policy `for all` (prof/admin) : un appelant refusé à l'écriture l'est aussi
+	// à la lecture, la relecture ne le voit pas — `requireRole` de la route le
+	// garde. Elle voit un lien recréé entre-temps, ou une lecture en échec.
+	const { data: restants, error: relectureError } = await supabase
+		.from('class_journal_share_tokens')
+		.select('id')
+		.eq('class_id', classId)
+		.eq('is_active', true)
+		.limit(1);
+
+	if (relectureError || (restants ?? []).length > 0) {
+		logger.error(
+			'[journal-share] révocation non appliquée:',
+			relectureError?.message ?? 'lien encore actif (droits ?)'
+		);
+		return { error: 'Impossible de révoquer le lien' };
+	}
+
 	return { error: null };
 }
 

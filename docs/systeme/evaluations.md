@@ -183,7 +183,11 @@ Le plein écran du navigateur (`src/lib/utils/browser-fullscreen.ts`) n'est dema
 Contrôle blanc, de la Course et d'un contrôle ; quitter la page en sort. Un lien ouvert directement
 n'y entre pas tout seul ; sur iPhone (pas d'API pour une page), le calque seul. Les cases de réponse
 sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks`,
-[questions.md](questions.md)). _Vérifié le 2026-12-09._
+[questions.md](questions.md)). L'en-tête étant couvert, chaque forme offre son propre bouton
+« Lecture facilitée » (`EasyReadingToggle`) à côté de « Quitter », écran de lancement compris
+(écart E103). Clavier de maths ouvert : le calque réserve sa hauteur en bas et fait remonter la
+carte de la case (voir [questions.md](questions.md), clavier de MathLive ; écart E102).
+_Vérifié le 2026-12-09 ; bouton et clavier vérifiés au format iPhone 15 le 2026-12-13._
 
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
 « Coup de pouce » sous l'énoncé quand la variation a un indice (`FlashCard`, `showHint`) ; indice
@@ -490,7 +494,9 @@ l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi
 - **Types d'erreur** (chantier `type-erreur`, PR 2 ; `answerErrorKinds` dans
   `src/lib/questions/error-kinds.ts`, moteur `guessErrorKind` de mathAST) : chaque case **fausse** d'un
   groupe porte son type quand il est reconnu (erreur de signe, puissance de 10 avec son facteur, inverse,
-  double, moitié, carré oublié, carré en trop), étiquette sous la liste des noms (« Case 2 : … » sur une
+  double, moitié, carré oublié, carré en trop ; sur une expression, moteur `guessExpressionErrorKind`,
+  chantier `erreurs-expressions` : terme oublié, signe d'un terme, signe dans une parenthèse, nombre en
+  facteur, et la réponse opposée qui compte avec « Erreur de signe »), étiquette sous la liste des noms (« Case 2 : … » sur une
   question à plusieurs cases). La question compte les cases fausses par type, chaque élève d'un groupe
   compté une fois, d'un énoncé tiré à l'autre : « Types d'erreur : Erreur de signe : 4 · Non reconnue : 6 »,
   ligne montrée seulement si un type au moins est reconnu. Pas de type : mauvaise forme (bonne valeur),

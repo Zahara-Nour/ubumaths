@@ -39,7 +39,8 @@ export const KIND_PREFIXES: Record<string, ResourceKind> = {
 	serie: 'series',
 	controle: 'assessment',
 	chapitre: 'chapter',
-	doc: 'document'
+	doc: 'document',
+	blocs: 'blockly_exercise'
 };
 
 export interface ParsedQuery {

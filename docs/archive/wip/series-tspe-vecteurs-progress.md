@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR #3962 ouverte._
+_Mis à jour le 2026-12-13, après #3962 : chantier clos._
 
-- **État** : 19 modèles publiés ; 20 séries écrites en prod par David, vérifiées (20 rattachées au modèle, 2 en
-  Préparation, aucune série typée sans notion ni partie) ; PR #3962 (fichier avec ids) ouverte, `pr:merger` lancé ·
-  **Prochaine action** : PR mergée (`gh pr view 3962`, sinon `pnpm pr:merger 3962`), puis clôture en un commit doc sur
-  `main` : journal archivé dans `docs/archive/wip/`, chapitre 4 coché (20 séries) et ligne « Préparations à revoir »
-  dans `terminale-spe-progress.md`, pièges au skill (page à cocher sans `vecteurs:`/`droites:` ; index `MM` laissé par
-  lint-staged → `git add` du fichier ; type de commit `data` refusé) · **En attente de David** : rien · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-vecteurs-fichier`, `data/series-tspe-vecteurs-fichier` (retirés par `pr:merger`).
+- **État** : clos. 19 modèles publiés ; 20 séries en prod (18 du bloc, 2 de Préparation), rattachées au modèle de
+  chapitre, fichier `scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json` avec ids (#3962) ; chapitre 4 coché et
+  sa ligne « Préparations à revoir » dans `terminale-spe-progress.md` ; pièges versés au skill `series-chapitre` ·
+  **Prochaine action** : aucune (chapitre suivant : `/series-chapitre T_SPE`) · **En attente de David** : rien ·
+  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié (les séries ne sont publiées nulle part tant
+  qu'une classe n'est pas liée) · **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -44,7 +42,7 @@ d'un plan). Aucun modèle de Cours (hors `d3ae0ac1`, `66685cd0`), aucune Méthod
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-tspe-vecteurs-composition.py`](questions/series-tspe-vecteurs-composition.py)
+Données : [`questions/series-tspe-vecteurs-composition.py`](../../wip/questions/series-tspe-vecteurs-composition.py)
 (18 séries + 2 de Préparation, modèles × quantité, à écrire, notes). Page à cocher, une fiche par série :
 https://claude.ai/artifact/PjFx4y6pbJpieYuzEbdZys (capacité `db`, export de 29 modèles, page brute de
 `page-a-cocher.ts` regroupée par série, script jetable dans le scratchpad).
@@ -206,3 +204,8 @@ E2, F2, G2, G3, H1, H2.
   partie, 0 erreur de console.
 - Publication des 19 par David (19/19). Simulation : 20 prêtes. Écriture en prod par David : 20 enregistrées, 20
   rattachées, 0 publication (0 chapitre lié). Vérifié en prod (lecture seule). PR #3962 ouverte.
+
+## Clôture (2026-12-13)
+
+- PR #3962 : un test sans lien (`deploy-prod.test.ts`, dépassement de 5 s) rouge au premier passage, vert à la
+  relance du job ; mergée par `pr:merger`.

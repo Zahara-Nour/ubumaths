@@ -17,6 +17,7 @@ couvre:
   - 'src/lib/server/{evaluation-attempts,questions-bulk-status,template-publication,template-fact-sheet,grading-budget,corrected-detail,template-review,point-bounds,classification-node-error,classification-nodes,question-template-columns,templates-cache-headers}.ts'
   - 'src/routes/(protected)/dev/modeles/**'
   - src/lib/components/MathKeyboardClose.svelte
+  - src/lib/utils/series-keyboard.ts
   - 'src/lib/components/dev/**'
   - scripts/questions/reprise-verdicts.ts
   - src/lib/server/exercise-search-indexed.ts
@@ -927,6 +928,15 @@ clavier. ⚠️ Ni `blur()` sur le champ, ni `mathVirtualKeyboard.hide()` (MathL
 `blur()`, le champ se croit encore actif ; à la fermeture, il reprend le focus et rouvre le
 clavier. Sous 500 px de haut (téléphone en paysage), les touches passent de 42 à 32 px
 (`--keycap-height`, `src/app.css`) : le clavier passe de 242 à 202 px (non vérifié le 2026-12-08).
+
+MathLive fait de la place au clavier en allongeant le bas du `body`, ce qui ne sert à rien
+quand la question défile dans un calque fixe (plein écran des séries, `.series-fullscreen`) :
+la page `test` suit la hauteur du clavier (`watchMathKeyboard`, `src/lib/utils/series-keyboard.ts`),
+la réserve en bas du calque (plus la place de « Fermer le clavier »), puis fait remonter la carte
+(`scrollAboveKeyboard`) : la case et le « Valider » de sa carte au-dessus du clavier, la case
+toujours visible si la carte est trop haute. Marquage dans `QuestionCard` et `FlashCard` :
+`data-keyboard-zone` sur la carte, `data-keyboard-keep` sur le bouton « Valider » (écart E102 ;
+au format iPhone 15, « Valider » finit 60 px au-dessus du clavier, vérifié le 2026-12-13).
 
 Case dans une cellule de tableau markdown (`| $?$ |`, cadre `table-with-blanks` de
 `FillBlanksInput.svelte`, outil n° 57) : sur écran tactile (`pointer: coarse`), pas de bouton
@@ -2176,6 +2186,16 @@ réponse est 10 fois trop petite : vérifie la place de la virgule. ». Une rema
 d'erreur) : case hors écriture mathématique ordinaire, cases appariées librement, case `rulesSuffice` (son attendu
 n'est qu'un exemple), ambiguïté. Saisie,
 Contrôle blanc et copie corrigée montrent la phrase par ce seul chemin. La note ne change pas.
+
+Type d'erreur sur une expression (chantier `erreurs-expressions`) : quand l'attendu de la case contient
+une lettre, le moteur `guessExpressionErrorKind` prend le relais de `guessErrorKind`, par le même
+chemin et avec les mêmes exclusions. Cinq familles, lues sur la relation entre l'attendu et la
+réponse, sans lire la consigne : terme oublié (`64 + 9x²` pour `64 + 48x + 9x²` : « Il te manque un
+terme. Vérifie ton calcul. »), signe d'un terme, réponse opposée, signe dans une parenthèse
+(`3(x + 4)²` pour `3(x − 4)²`), nombre en facteur oublié ou en trop. La phrase ne nomme jamais ce
+qui manque. Deux familles possibles → rien ; une réponse de bonne valeur mal écrite n'est pas une
+erreur → rien ; hors v1 : équation, inégalité, ensemble, vecteur, unité, pourcentage, réponse de
+plus de 300 caractères.
 
 Erreurs prévues (chantier `idees-format`, idée 3, `expected-errors.ts`) : une case peut porter
 `expectedErrors` (`[{ answer, message, label? }]`, 10 au plus), écrites par l'auteur. L'élève dont la

@@ -28,6 +28,16 @@ vi.mock('#lib/utils/browser-fullscreen.ts', () => ({
 	enterBrowserFullscreen: fullscreen.enter,
 	exitBrowserFullscreen: fullscreen.exit
 }));
+vi.mock('#lib/utils/mathlive-fonts.ts', () => ({ switchMathFonts: async () => {} }));
+// Clavier de MathLive simulé : la page reçoit sa hauteur (0 = fermé)
+const keyboard = vi.hoisted(() => ({ onChange: (_height: number) => {} }));
+vi.mock('#lib/utils/series-keyboard.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/utils/series-keyboard.ts')>()),
+	watchMathKeyboard: (onChange: (height: number) => void) => {
+		keyboard.onChange = onChange;
+		return () => {};
+	}
+}));
 
 import Page from '../+page.svelte';
 
@@ -84,6 +94,40 @@ describe('plein écran des séries', () => {
 		expect(fullscreen.enter).not.toHaveBeenCalled();
 		await page.getByRole('button', { name: "C'est parti !" }).click();
 		expect(fullscreen.enter).toHaveBeenCalledTimes(1);
+	});
+
+	// E103 : l'en-tête est couvert, la série offre son propre bouton
+	for (const mode of ['display', 'interactive', 'course', 'flash', 'typing']) {
+		it(`${mode} : bouton « Lecture facilitée » dans la série, qui allume le réglage`, async () => {
+			const { container } = await ouvrir(mode);
+			const startButton = page.getByRole('button', { name: "C'est parti !" });
+			if (startButton.query()) {
+				// Écran de lancement : le bouton y est déjà
+				await expect
+					.element(page.getByRole('button', { name: 'Lecture facilitée' }))
+					.toBeInTheDocument();
+				await startButton.click();
+			}
+			const calque = container.querySelector<HTMLElement>('[data-testid="series-fullscreen"]')!;
+			const bouton = page.elementLocator(calque).getByRole('button', { name: 'Lecture facilitée' });
+			await expect.element(bouton).toBeVisible();
+			const avant = document.documentElement.classList.contains('lecture-facilitee');
+			await bouton.click();
+			expect(document.documentElement.classList.contains('lecture-facilitee')).toBe(!avant);
+			await bouton.click();
+		});
+	}
+
+	// E102 : MathLive allonge le bas du `body`, pas celui du calque
+	it('clavier de maths ouvert : le calque garde sa place en bas, la rend à la fermeture', async () => {
+		const { container } = await ouvrir('interactive');
+		const calque = container.querySelector<HTMLElement>('[data-testid="series-fullscreen"]')!;
+		const bas = () => parseFloat(getComputedStyle(calque).paddingBottom);
+		expect(bas()).toBe(0);
+		keyboard.onChange(300);
+		await expect.poll(bas).toBeGreaterThanOrEqual(300);
+		keyboard.onChange(0);
+		await expect.poll(bas).toBe(0);
 	});
 
 	it('quitter la page sort du plein écran du navigateur', async () => {

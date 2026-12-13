@@ -3,7 +3,11 @@
  */
 import { describe, it, expect } from 'vitest';
 import { citedWorksheets, isCitationOnly } from '../homework-citations';
-import { worksheetLineContent, worksheetReferenceLabel } from '../worksheet-line';
+import {
+	blocklyLineContent,
+	worksheetLineContent,
+	worksheetReferenceLabel
+} from '../worksheet-line';
 
 const FICHE = '11111111-2222-4333-8444-555555555555';
 
@@ -41,5 +45,21 @@ describe('worksheetReferenceLabel', () => {
 	it('fiche sans titre : « Fiche »', () => {
 		expect(worksheetReferenceLabel(null)).toBe('Fiche');
 		expect(worksheetReferenceLabel('  [ ] ')).toBe('Fiche');
+	});
+});
+
+describe('blocklyLineContent (mon-travail PR 4)', () => {
+	const ID = 'ABCDEF12-3456-4789-8abc-def012345678';
+
+	it('la référence seule : la ligne ne fait que citer', () => {
+		const line = blocklyLineContent(ID, 'Table [de] 7 | bis');
+		expect(line).toBe(`[[blockly_exercise:${ID.toLowerCase()}|Table de 7 bis]]`);
+		expect(isCitationOnly(line)).toBe(true);
+	});
+
+	it('avec du texte en plus : ligne mixte ; sans titre : « Exercice Blocs »', () => {
+		const line = blocklyLineContent(ID, '  ', '  puis l’adapter  \n\n');
+		expect(line).toBe(`[[blockly_exercise:${ID.toLowerCase()}|Exercice Blocs]]\npuis l’adapter`);
+		expect(isCitationOnly(line)).toBe(false);
 	});
 });

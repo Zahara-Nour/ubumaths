@@ -43,8 +43,14 @@ dans son `couvre:`.
 **complète** de la doc contre le code : chaque affirmation relue, le faux corrigé, le mort retiré. Une PR
 qui met une section à jour date la section (« _Vérifié le AAAA-MM-JJ._ »), pas la doc. La page
 Documentation de l'admin ne montre que les docs qui portent `verifie:` (chantier
-[page-documentation](wip/page-documentation-progress.md), 2026-12-08), plus la doc générée des tables
+[page-documentation](archive/wip/page-documentation-progress.md), 2026-12-08), plus la doc générée des tables
 de la base (`base-de-donnees-tables.md`, juste par construction).
+
+`pnpm docs:a-reverifier` liste les docs dont le code (`couvre:`) a changé dans un commit d'un jour
+**après** leur date `verifie:`, la plus touchée d'abord ; la tâche de nuit en met les dix premières
+dans son bilan. Elle signale, ne bloque rien et ne retire rien de la prod (2026-12-13 : cinq jours
+après la revérification, 48 docs sur 98 avaient déjà du code modifié) : David décide d'un lot de
+revérification, mené comme ceux de la [méthode des lots](archive/wip/page-documentation-lots.md#méthode-consigne-de-chaque-lot).
 
 ## Gabarit d'une doc système
 

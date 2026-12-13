@@ -16,7 +16,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et la fonction $f$ est continue en $\\ell$. Alors :\n\n```choix\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=f(\\ell)$\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=\\ell$\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=f(u_0)$\n- la suite $\\big(f(u_n)\\big)$ n\\'a pas forcément de limite\n```",
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et la fonction $f$ est continue en $\\ell$. Alors :\n\n```choix\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=f(\\ell)$\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=\\ell$\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=f(u_0)$\n- la suite $\\big(f(u_n)\\big)$ n'a pas forcément de limite\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"C\\'est le théorème : si $u_n$ tend vers $\\ell$ et si $f$ est continue en $\\ell$, alors $f(u_n)$ tend vers $f(\\ell)$."
+					"C'est le théorème : si $u_n$ tend vers $\\ell$ et si $f$ est continue en $\\ell$, alors $f(u_n)$ tend vers $f(\\ell)$."
 				]
 			},
 			"hint": "Une fonction continue en $\\ell$ « transporte » les limites : si $u_n$ s'approche de $\\ell$, $f(u_n)$ s'approche de $f(\\ell)$."
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"L\\'hypothèse du théorème est la continuité de $f$ en $\\ell$ : sans elle, $f(u_n)$ peut tendre vers autre chose que $f(\\ell)$, ou ne pas avoir de limite."
+					"L'hypothèse du théorème est la continuité de $f$ en $\\ell$ : sans elle, $f(u_n)$ peut tendre vers autre chose que $f(\\ell)$, ou ne pas avoir de limite."
 				]
 			},
 			"hint": "Quelle propriété de $f$ fait le lien entre une limite et une image ?"

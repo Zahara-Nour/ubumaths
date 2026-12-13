@@ -85,7 +85,8 @@ const KIND_LABELS: Record<ResourceKind, string> = {
 	python_exercise: 'Exercice Python',
 	python_notebook: 'Notebook Python',
 	construction: 'Construction',
-	document: 'Document'
+	document: 'Document',
+	blockly_exercise: 'Exercice Blocs'
 };
 
 // ============================================================================

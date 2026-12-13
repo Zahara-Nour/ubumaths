@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3895._
+_Mis à jour le 2026-12-13, après #3959._
 
-- **État** : PR 3 mergée (#3895) : raccourci « Ajouter au cahier de texte » sur la page d'une fiche, modes de distribution renommés, brouillon de distribution supprimé si l'activation échoue. Pas de migration. En prod au prochain `deploy:prod` (sur demande de David). Détail : § « PR 3 — fait ».
-- **Prochaine action** : les autres types de contenu un par un (phase 0 chacun ; Blocs d'abord, « publier = ouvrir » à confirmer par type).
+- **État** : PR 4 (Blocs) mergée (#3959) ; migration `20261213084723_resources_blocs` appliquée en prod (`db push --include-all`, essai à blanc d'abord : migration plus récente déjà en prod). Code en prod au prochain `deploy:prod` (David). Rouge de CI corrigé avant merge : fixtures de `HomeworkItemCard` sans `homeworkAutomatic`, + 2 tests client de la carte Blocs.
+- **Prochaine action** : phase 0 de la PR « publier dans un chapitre = ouvrir » (Q22, reprend (c) de `blockly-suites`), dans un nouveau worktree. Point 4 du découpage (« Publier ne donne plus ») à recompter contre le code avant.
 - **En attente de David** : rien.
-- **Pièges en cours** : `set_journal_entry_homework` garde les id (coches) : jamais DELETE + INSERT ; le raccourci relit puis réécrit la liste entière (écrasement possible si la séance est enregistrée au même instant, accepté) ; une distribution activée ne s'efface plus par l'API ; L188 (sujet d'un encadré Évaluation ouvrable à une autre classe) ; mode corrigé `after_due` non traité ; lien élève `[[assessment:…]]` non testé.
-- **Worktree / branche** : aucun (prochaine PR : `ubumaths-wt-mon-travail-<sujet>` à créer).
-- **Débloque** : `blockly-suites` (c), à revoir avec la séparation « ouvrir / Mon travail ».
+- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors chantier ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## 1. Origine
 
@@ -236,3 +235,16 @@ Erreurs :
 - Prod : 0 exercice, 0 affectation, 0 essai : aucune transition à prévoir.
 
 **Questions** (message à David du 2026-12-12) : Q19 ouvrir à la classe = affectation à la classe, même pour un exercice public ; Q20 l'affectation à une classe quitte « Mon travail » (comme les fiches) ; Q21 date limite seulement pour « Donner à des élèves choisis » ; Q22 publier dans un chapitre = ouvrir (reprend (c) de `blockly-suites`, PR à part) ; Q23 découpage.
+
+**Validé par David (2026-12-13)** : comportements 1–13 ; Q19 → ouvrir à la classe = affectation à la classe, même pour un exercice public ; Q20 → l'affectation à une classe quitte « Mon travail » ; Q21 → date limite seulement pour « Donner à des élèves choisis » ; Q22 → publier dans un chapitre = ouvrir (PR à part, `blockly-suites` (c)) ; Q23 → découpage : PR 4 = citation, « fait », « L'ouvrir à la classe », raccourci, modes renommés. Question d'accès validée (titre d'un exercice cité visible dans une ligne déjà visible ; nombre de réussites par ligne pour le prof ; migration du catalogue).
+
+### PR 4 — plan technique (2026-12-13, choix de Claude dans le cadre validé)
+
+- **Citation** : type `blockly_exercise` (`RESOURCE_KINDS`, registre → `/blocs/exercices/<id>` pour tous les rôles, analyseur ubumark, préfixe `blocs:`). Migration : branche `blockly_exercise` ajoutée à la vue `resources` (security_invoker : l'auteur, et tout exercice public ; archivé → `status = 'archive'`).
+- **Pas de table de liens** : une classe a au plus une affectation par exercice, rien à retenir. Tout se lit dans le texte de la ligne (`citedBlocklyExercises`).
+- **« Ne fait que citer »** (`isCitationOnly`) : fiches et/ou exercices Blocs, rien d'autre. « Fait » automatique = fiches faites ET chaque exercice Blocs réussi (un essai réussi, pour de bon).
+- **Élève** (`journal-homework-blockly.ts`) : ouvert = affectation à la classe de la ligne, ou à son nom (lues sous sa RLS) ; sinon lien inerte + « Pas encore ouvert par ton professeur ». Carte : `citedBlocks` (liens, ouverts, réussis / total).
+- **« Mon travail »** : les affectations Blocs à une classe n'y entrent plus (Q20) ; celles à son nom restent.
+- **Prof** : compte « fait » des lignes automatiques = élèves (mêmes règles que les fiches) dont fiches ET Blocs sont faits. Éditeur : `CitedBlocks` sous la ligne (ouvert / pas encore ouvert + « L'ouvrir à la classe » / archivé), API `cited-blocks` (lecture) et `open-blockly` (affectation à la classe sans date ni nombre d'essais, idempotente ; exercice archivé ou d'un autre non public → refus).
+- **Raccourci** : `journal-add-blockly.ts` (aides communes reprises de `journal-add-worksheet.ts`) ; ordre : séance → liste → affectation ; échec de l'affectation → liste remise, séance créée effacée.
+- **« Donner »** : modes « Ouvrir à une classe » (nombre d'essais, sans date) et « Donner à des élèves choisis » (date, essais) ; `affectationSchema` refuse une date limite avec une classe (400).

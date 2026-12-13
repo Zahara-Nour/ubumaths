@@ -13,7 +13,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-1$ est un multiple de ${{eval:a-1}}$. Pour l\\'hérédité, on suppose que ${{a}}^k-1$ est un multiple de ${{eval:a-1}}$ pour un entier naturel $k$.\n\nComplète l'égalité :\n\n${{a}}^{k+1}-1={{a}}\\left({{a}}^k-1\\right)+?$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-1$ est un multiple de ${{eval:a-1}}$. Pour l'hérédité, on suppose que ${{a}}^k-1$ est un multiple de ${{eval:a-1}}$ pour un entier naturel $k$.\n\nComplète l'égalité :\n\n${{a}}^{k+1}-1={{a}}\\left({{a}}^k-1\\right)+?$",
 			"variables": [
 				{
 					"name": "a",
@@ -53,7 +53,7 @@
 			"hint": "Développe ${{a}}\\left({{a}}^k-1\\right)$ et compare le résultat à ${{a}}^{k+1}-1$ : il manque un nombre."
 		},
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-1$ est un multiple de ${{eval:a-1}}$. Pour l\\'hérédité, on suppose que ${{a}}^k-1$ est un multiple de ${{eval:a-1}}$ pour un entier naturel $k$. On écrit ${{a}}^k-1={{eval:a-1}}q$, avec $q$ entier.\n\nOn a ${{a}}^{k+1}-1={{a}}\\left({{a}}^k-1\\right)+{{eval:a-1}}$. Complète :\n\n${{a}}^{k+1}-1={{eval:a-1}}\\left(?\\right)$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-1$ est un multiple de ${{eval:a-1}}$. Pour l'hérédité, on suppose que ${{a}}^k-1$ est un multiple de ${{eval:a-1}}$ pour un entier naturel $k$. On écrit ${{a}}^k-1={{eval:a-1}}q$, avec $q$ entier.\n\nOn a ${{a}}^{k+1}-1={{a}}\\left({{a}}^k-1\\right)+{{eval:a-1}}$. Complète :\n\n${{a}}^{k+1}-1={{eval:a-1}}\\left(?\\right)$",
 			"variables": [
 				{
 					"name": "a",

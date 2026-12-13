@@ -464,6 +464,10 @@ point_id)`, CASCADE des deux côtés). RLS : l'auteur du modèle et l'admin ; ni
   `get_assessment_worksheet_for_student` (sujet passé, cité dans une séance publiée d'une classe
   active de l'appelant). `get_worksheet_by_share_token` refuse un sujet caché et rend
   `correction_visible` ; `get_class_journal_by_share_token` retire les sujets cachés du texte.
+- `is_unreleased_assessment_worksheet(uuid)` (`20261213093307`, `SECURITY DEFINER`, prof/admin
+  par `is_teacher_or_admin()`, sinon 42501) : vrai si la fiche est un sujet pas encore passé
+  (`assessment_release_at` > maintenant), booléen seul, ni date ni classe (L188, accès tranché par
+  David le 2026-12-13). Lue avant toute ouverture d'une fiche à une classe depuis le cahier.
 
 **Publier au fur et à mesure** ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)) :
 chaque contenu de chapitre a sa colonne `published_at`. Les policies élève testent
@@ -802,6 +806,11 @@ _Vérifié le 2026-12-08._
   `20261208180909_resources_series`, une branche `kind = 'series'` lit `series` (titre,
   description, `ARRAY[grade]`, auteur) — aucun accès nouveau, la RLS de `series` s'applique à
   l'appelant. Une série utilisée par un contrôle y figure deux fois (`series` et `assessment`).
+  `20261213084723_resources_blocs` (mon-travail PR 4) ajoute en fin de vue une branche
+  `kind = 'blockly_exercise'` qui lit `blockly_exercises` (titre, niveau en sous-titre, auteur,
+  `is_public` ; archivé → `status = 'archive'`) : aucun accès nouveau, la RLS de la table s'applique
+  à l'appelant (prof : les siens et les publics ; élève : les publics et ceux qu'on lui a donnés ;
+  jamais les solutions ni les cas cachés). La vue compte onze branches.
 - `get_series_items_for_launch(p_series_id)` (`20261208194742`, SECURITY DEFINER, anon et
   authenticated) : la **composition** (`items`) d'une série par son identifiant, clés d'une ligne
   PROJETÉES par la fonction (`templateId`, `quantity`, `delay`, `variations`, `choiceVariations`), rien d'autre (ni
@@ -820,7 +829,7 @@ qui lui est affectée (`student_can_read_evaluation`, archivée lisible depuis `
 
 Code : `src/lib/server/` (`evaluations.ts`, `evaluation-attempts.ts`, `test-mode.ts`), `src/routes/api/evaluations`, `src/routes/api/tests`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-13._
 
 ### Dictionnaire (mots mathématiques)
 

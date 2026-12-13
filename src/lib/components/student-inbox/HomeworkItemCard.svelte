@@ -18,6 +18,11 @@
 	des fiches n'a pas de case : elle est « faite » quand les fiches le sont.
 	Sinon la case reste, avec l'avancement des fiches (« 4 / 7 exercices »).
 
+	Exercices Blocs cités (mon-travail PR 4) : même règle. Le lien mène à
+	l'exercice s'il est ouvert à l'élève (donné à sa classe ou à lui), sinon du
+	texte et « Pas encore ouvert par ton professeur » ; « Réussi » (ou
+	« 1 / 2 exercices Blocs réussis ») quand c'est le cas.
+
 	Coche : la case change tout de suite ; le serveur enregistre ; en cas
 	d'échec, message « La coche n'a pas été enregistrée » et retour à l'état
 	précédent. En cas de succès, la page se recharge pour ranger la carte
@@ -45,6 +50,13 @@
 	const SAVE_ERROR = 'La coche n’a pas été enregistrée';
 
 	const cited = $derived(item.citedWorksheets);
+	const blocks = $derived(item.citedBlocks);
+	const automatic = $derived(Boolean(item.homeworkAutomatic));
+	const blocksLabel = $derived.by(() => {
+		if (!blocks || blocks.solved === 0) return null;
+		if (blocks.solved === blocks.total && blocks.total === 1) return 'Réussi';
+		return `${blocks.solved} / ${blocks.total} exercices Blocs réussis`;
+	});
 	const progressLabel = $derived(
 		cited && cited.progress.total > 0
 			? `${cited.progress.done} / ${cited.progress.total} exercice${cited.progress.total > 1 ? 's' : ''}`
@@ -113,13 +125,18 @@
 	<div class="min-w-0 text-sm" class:text-muted-foreground={item.status === 'done'}>
 		<JournalContent
 			content={item.content}
-			links={{ role: 'student', worksheetLinks: cited?.links }}
+			links={{ role: 'student', worksheetLinks: cited?.links, blocklyLinks: blocks?.links }}
 		/>
 	</div>
 
 	{#if cited?.notOpen}
 		<p class="text-xs text-muted-foreground" data-testid="homework-not-open">
 			Pas encore ouverte par ton professeur
+		</p>
+	{/if}
+	{#if blocks?.notOpen}
+		<p class="text-xs text-muted-foreground" data-testid="homework-blocks-not-open">
+			Pas encore ouvert par ton professeur
 		</p>
 	{/if}
 
@@ -129,13 +146,16 @@
 			<span>{dateLabel}</span>
 		</p>
 		<div class="flex items-center gap-3">
+			{#if blocksLabel}
+				<Badge variant="outline" data-testid="homework-blocks-solved">{blocksLabel}</Badge>
+			{/if}
 			{#if progressLabel}
 				<span class="text-xs text-muted-foreground" data-testid="homework-progress">
 					{progressLabel}
 				</span>
 			{/if}
 			<!-- Ligne qui ne fait que citer : pas de case, « Fait il y a … » le dit -->
-			{#if !cited?.automatic}
+			{#if !automatic}
 				<MyCheckbox bind:checked label="Fait" disabled={saving} onchange={saveDone} />
 			{/if}
 		</div>

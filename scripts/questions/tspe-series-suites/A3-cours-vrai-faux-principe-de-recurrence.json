@@ -16,7 +16,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Pour démontrer par récurrence que $P(n)$ est vraie pour tout entier naturel $n$, il suffit de démontrer l\\'hérédité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "Pour démontrer par récurrence que $P(n)$ est vraie pour tout entier naturel $n$, il suffit de démontrer l'hérédité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} : sans initialisation, rien ne démarre. Exemple : $P(n)$ : « $10^n+1$ est un multiple de $9$ » est héréditaire, car $10^{k+1}+1=10(10^k+1)-9$, mais elle n\\'est vraie pour aucun $n$ ($10^0+1=2$)."
+					"{{solution:html}} : sans initialisation, rien ne démarre. Exemple : $P(n)$ : « $10^n+1$ est un multiple de $9$ » est héréditaire, car $10^{k+1}+1=10(10^k+1)-9$, mais elle n'est vraie pour aucun $n$ ($10^0+1=2$)."
 				]
 			},
 			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."
@@ -48,7 +48,7 @@
 			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."
 		},
 		{
-			"statement": "Dans l\\'hérédité, on suppose que $P(n)$ est vraie pour tout entier naturel $n$, puis on démontre $P(n+1)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "Dans l'hérédité, on suppose que $P(n)$ est vraie pour tout entier naturel $n$, puis on démontre $P(n+1)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} : supposer $P(n)$ vraie pour tout $n$, c\\'est supposer ce que l\\'on veut démontrer. On fixe **un** entier $k$ tel que $P(k)$ est vraie, et on démontre $P(k+1)$."
+					"{{solution:html}} : supposer $P(n)$ vraie pour tout $n$, c'est supposer ce que l'on veut démontrer. On fixe **un** entier $k$ tel que $P(k)$ est vraie, et on démontre $P(k+1)$."
 				]
 			},
 			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} : c\\'est exactement le principe de récurrence (initialisation au rang $n_0$, hérédité, conclusion)."
+					"{{solution:html}} : c'est exactement le principe de récurrence (initialisation au rang $n_0$, hérédité, conclusion)."
 				]
 			},
 			"hint": "Une récurrence a besoin de ses deux étapes : l'initialisation et l'hérédité."

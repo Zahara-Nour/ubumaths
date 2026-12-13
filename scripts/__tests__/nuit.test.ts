@@ -82,6 +82,7 @@ import {
 	struckIds,
 	newGaps,
 	newReds,
+	parseReverify,
 	parseArgs,
 	playwrightTests,
 	processTree,
@@ -403,6 +404,60 @@ describe('formatSummary', () => {
 	it('une étape en panne est nommée avec sa cause', () => {
 		const down = night({ verifs: { ok: false, failure: 'le serveur ne démarre pas' } });
 		expect(formatSummary(down, [night()])).toContain('pas jouées : le serveur ne démarre pas');
+	});
+});
+
+describe('formatSummary — docs à revérifier (signal, jamais un rouge)', () => {
+	const reverifier: Night['reverifier'] = {
+		ok: true,
+		data: {
+			total: 12,
+			docs: [
+				{ doc: 'docs/systeme/a.md', verifie: '2026-12-08', count: 71 },
+				{ doc: 'docs/systeme/b.md', verifie: '2026-12-09', count: 1 }
+			]
+		}
+	};
+
+	it('le total, puis les premières avec leur date et leur nombre de fichiers', () => {
+		const text = formatSummary(night({ reverifier }), [night()]);
+		expect(text).toContain('Docs à revérifier : 12 (code modifié après leur date verifie:)');
+		expect(text).toContain('systeme/a.md — revérifiée le 2026-12-08, 71 fichiers modifiés depuis');
+		expect(text).toContain('systeme/b.md — revérifiée le 2026-12-09, 1 fichier modifié depuis');
+		expect(text).toContain('… et 10 autres');
+	});
+
+	it('ne fait jamais un rouge nouveau', () => {
+		expect(newReds([night()], night({ reverifier }))).toEqual([]);
+	});
+
+	it('aucune doc : une ligne', () => {
+		const none = night({ reverifier: { ok: true, data: { total: 0, docs: [] } } });
+		expect(formatSummary(none, [night()])).toContain('Docs à revérifier : aucune');
+	});
+
+	it('pas relevé : la cause ; absent des bilans d’avant : rien', () => {
+		const down = night({ reverifier: { ok: false, failure: 'sortie illisible' } });
+		expect(formatSummary(down, [night()])).toContain(
+			'Docs à revérifier : pas relevées : sortie illisible'
+		);
+		expect(formatSummary(night(), [night()])).not.toContain('Docs à revérifier');
+	});
+
+	it('parseReverify lit la dernière ligne de la commande, refuse le reste', () => {
+		const json =
+			'{"total":1,"docs":[{"doc":"docs/systeme/a.md","verifie":"2026-12-08","count":3}]}';
+		expect(parseReverify(`> bruit de pnpm\n${json}\n`)).toEqual({
+			total: 1,
+			docs: [{ doc: 'docs/systeme/a.md', verifie: '2026-12-08', count: 3 }]
+		});
+		expect(parseReverify('pas du json')).toBeNull();
+		expect(parseReverify('{"total":1}')).toBeNull();
+	});
+
+	it('isNight relit le relevé, refuse un relevé abîmé', () => {
+		expect(isNight(JSON.parse(JSON.stringify(night({ reverifier }))))).toBe(true);
+		expect(isNight({ ...night(), reverifier: { ok: true, data: { total: '12' } } })).toBe(false);
 	});
 });
 
@@ -1328,7 +1383,9 @@ describe('tri du matin', () => {
 	});
 });
 
-describe('pnpm nuit (le script)', () => {
+// Chaque test lance le vrai script (tsx, git fetch d'une référence absente) : 4 à 5 s
+// mesurées le 2026-12-13, au bord de la limite de 5 s de vitest sur une machine chargée.
+describe('pnpm nuit (le script)', { timeout: 30_000 }, () => {
 	const TSX = resolve(__dirname, '../../node_modules/.bin/tsx');
 	const INDEX = resolve(__dirname, '../nuit/index.ts');
 	let state = '';

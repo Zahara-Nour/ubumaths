@@ -40,8 +40,9 @@ import {
 	countAutoDoneStudents,
 	readClassDistributions
 } from '#lib/server/journal-homework-worksheets.ts';
-import { citedWorksheets } from '#lib/journal/homework-citations.ts';
-import type { ClassDistribution } from '#lib/types/journal.ts';
+import { citedBlocklyExercises, citedWorksheets } from '#lib/journal/homework-citations.ts';
+import { readClassBlocklyStates } from '#lib/server/journal-homework-blockly.ts';
+import type { ClassBlocklyState, ClassDistribution } from '#lib/types/journal.ts';
 import { getUpcomingSessionDates } from '#lib/server/class-sessions.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -144,8 +145,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// « 18 / 27 » à côté de chaque ligne enregistrée : un nombre, jamais un nom
 	// (ADR 0053). Illisible → la page s'ouvre sans les comptes.
 	const checkCounts = entry ? await getHomeworkCompletionCounts(locals.supabase, entry.id) : {};
-	// Ligne qui ne fait que citer des fiches : le compte est celui des élèves
-	// dont la fiche est faite, pas des coches (point 6).
+	// Ligne qui ne fait que citer (fiches, exercices Blocs) : le compte est celui
+	// des élèves dont tout est fait, pas des coches (point 6 ; PR 4, point 5).
 	const autoCounts = entry
 		? await countAutoDoneStudents(
 				locals.supabase,
@@ -166,6 +167,17 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		);
 	} catch (e) {
 		logger.error('Distributions des fiches citées illisibles :', e);
+	}
+	// Exercices Blocs cités : ouverts à la classe ou non (mon-travail PR 4)
+	let citedBlocklyStates: Record<string, ClassBlocklyState> = {};
+	try {
+		citedBlocklyStates = await readClassBlocklyStates(
+			locals.supabase,
+			classId,
+			homework.flatMap((h) => citedBlocklyExercises(h.content))
+		);
+	} catch (e) {
+		logger.error('État des exercices Blocs cités illisible :', e);
 	}
 
 	const homeworkCounts = Object.fromEntries(
@@ -237,6 +249,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		homework,
 		homeworkCounts,
 		citedDistributions,
+		citedBlocklyStates,
 		sessionDates,
 		hasSchedule,
 		curriculumTree,
@@ -259,24 +272,30 @@ export const load: PageServerLoad = async ({ locals, params }) => {
  * `null` veut dire « le formulaire ne porte pas ce champ » — et alors on n'y
  * touche pas du tout : `set_journal_entry_homework` remplace la liste entière,
  * donc l'appeler par précaution effacerait tous les homeworkItems.
+ *
+ * `entryId` : séance déjà enregistrée, dont les échéances en base inchangées ne
+ * sont pas rejugées (E105) ; celles qui ne tombent plus un jour de cours
+ * reviennent en `warning`, sans bloquer.
  */
 async function prepareHomework(
 	locals: App.Locals,
 	formData: FormData,
 	classId: string,
-	entryDate: string
-): Promise<{ items: HomeworkItemInput[] } | { error: string } | null> {
+	entryDate: string,
+	entryId?: string
+): Promise<{ items: HomeworkItemInput[]; warning?: string } | { error: string } | null> {
 	const brut = formData.get('homeworkItems');
 	if (brut === null) return null;
 
 	const parsed = parseHomeworkItems(brut);
 	if (!parsed.success) return { error: parsed.message };
 
-	const { items, rejected } = await prepareHomeworkForEntry(
+	const { items, rejected, keptOffSchedule } = await prepareHomeworkForEntry(
 		locals.supabase,
 		classId,
 		entryDate,
-		parsed.data
+		parsed.data,
+		entryId
 	);
 
 	// Le menu ne propose que des jours de cours, mais une requête forgée porte ce
@@ -296,11 +315,43 @@ async function prepareHomework(
 	// hasard.
 	try {
 		const worksheets = await buildHomeworkWorksheets(locals.supabase, classId, items);
-		return { items: items.map((item, i) => ({ ...item, worksheets: worksheets[i] })) };
+		return {
+			items: items.map((item, i) => ({ ...item, worksheets: worksheets[i] })),
+			warning: decrireEcheancesHorsCours(keptOffSchedule)
+		};
 	} catch (e) {
 		logger.error('Fiches citées illisibles :', e);
 		return { error: 'Les fiches citées n’ont pas pu être lues. Réessayez.' };
 	}
+}
+
+/**
+ * Échéances gardées alors qu'elles ne tombent plus un jour de cours (E105) :
+ * l'enregistrement passe, le prof l'apprend pour la corriger s'il le veut.
+ */
+function decrireEcheancesHorsCours(dates: string[]): string | undefined {
+	const uniques = [...new Set(dates)].sort();
+	if (uniques.length === 0) return undefined;
+	const liste = uniques.map(dateEnClair).join(', ');
+	return uniques.length === 1
+		? `L’échéance du ${liste} ne tombe plus un jour où la classe a cours : elle a été gardée.`
+		: `Ces échéances ne tombent plus un jour où la classe a cours : ${liste}. Elles ont été gardées.`;
+}
+
+/** `2026-09-23` → « mercredi 23 septembre », comme le menu des échéances. */
+function dateEnClair(iso: string): string {
+	return new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', {
+		weekday: 'long',
+		day: 'numeric',
+		month: 'long',
+		timeZone: 'UTC'
+	});
+}
+
+/** Plusieurs avertissements en un seul message (un toast). */
+function joindreAvertissements(...messages: (string | undefined)[]): string | undefined {
+	const presents = messages.filter((m): m is string => Boolean(m));
+	return presents.length > 0 ? presents.join(' ') : undefined;
 }
 
 /**
@@ -479,7 +530,7 @@ export const actions: Actions = {
 		}
 
 		// Comme à la création : les échéances sont jugées avant toute écriture.
-		const homeworkItems = await prepareHomework(locals, formData, classId, date);
+		const homeworkItems = await prepareHomework(locals, formData, classId, date, entryId);
 		if (homeworkItems && 'error' in homeworkItems) {
 			return fail(400, { error: homeworkItems.error, action: 'update' });
 		}
@@ -526,7 +577,11 @@ export const actions: Actions = {
 			avertissement = COUVERTURE_NON_MISE_A_JOUR;
 		}
 
-		return { success: true, action: 'update', warning: avertissement };
+		return {
+			success: true,
+			action: 'update',
+			warning: joindreAvertissements(homeworkItems?.warning, avertissement)
+		};
 	},
 
 	/**

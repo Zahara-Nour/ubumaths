@@ -221,6 +221,12 @@ Pièges propres à ces modèles :
   Préparation tombent en « Non classé ». Section du modèle : `chapter_sections` avec `template_id`.
   Un `class_chapters` inséré à la main reçoit déjà ses six sections par défaut : poser `source_id` sur sa
   « Préparation » au lieu d'insérer des sections (sinon la page les montre en double ; Limites, 2026-12-13).
+  Modèle « (essai) » neuf, créé en SQL : il n'a pas de section « Préparation ». L'insérer (`template_id`) **après** le
+  lien : un trigger la recopie dans le chapitre lié, avec `source_id` ; ôter alors la « Préparation » par défaut du
+  chapitre d'essai (poser `source_id` sur elle heurte `chapter_sections_un_lien_par_chapitre`) (6e décimaux, 2026-12-13).
+- **Groupe sans nom de groupe** (le groupe est le nœud) : la page montre le nom du nœud, en minuscule
+  (« droite graduée ») entre des groupes nommés. Donner le nom du découpage (`group_name`), rangement inchangé, et le
+  dire à David (6e décimaux, 2026-12-13).
   Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
 - Expression acceptée sous toute forme (aire développée ou factorisée) : `options.constraints.form: 'off'`, sinon
   `question:specs` rend `bad_form` (Notion de fonction, 2026-12-13).
@@ -232,6 +238,13 @@ Pièges propres à ces modèles :
 - Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
+- Page à cocher (`page-a-cocher.ts`) : elle ne dessine pas `vecteurs:` ni `droites:` du bloc solide, que l'appli
+  dessine ; vérifier ces figures dans l'aperçu admin (Vecteurs de l'espace, 2026-12-13).
+- Fraction attendue (`{{eval:1/2}}`) : `0,5` est refusé en « mauvaise forme » sans `acceptDecimal: true` sur la case.
+- `\textcolor` hors `$` est refusé par `question:specs` : écrire `$\textcolor{…}{\text{mot}}$`.
+- Après un commit, `git status` montre `MM` sur un de mes fichiers : index laissé par lint-staged → `git add` du
+  fichier (ou `git restore --staged`), jamais le laisser.
+- Type de commit `data` refusé par commitlint : le fichier des séries se commite en `feat(series): …`.
 - Essai local : le lien modèle → chapitre (`chapter_template_instantiations`) doit être posé **avant** le `source_id`
   de la section « Préparation » du chapitre, sinon le trigger `modele_lien_garde` refuse (Produit scalaire, 2026-12-13).
 - Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des

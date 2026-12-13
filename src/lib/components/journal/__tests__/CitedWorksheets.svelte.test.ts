@@ -89,6 +89,30 @@ describe('CitedWorksheets', () => {
 		expect(onopened).not.toHaveBeenCalled();
 	});
 
+	it('refus du serveur (400) : sa raison est montrée (L188)', async () => {
+		const raison =
+			'Cette fiche est le sujet d’une évaluation pas encore passée : elle pourra être ouverte après.';
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => Response.json({ error: raison }, { status: 400 }))
+		);
+		const onopened = vi.fn();
+
+		await render(CitedWorksheets, {
+			props: {
+				content: cite,
+				classId: CLASSE,
+				distributions: { [FICHE]: [] },
+				choices: {},
+				onopened
+			}
+		});
+		await page.getByRole('button', { name: 'L’ouvrir à la classe' }).click();
+
+		await vi.waitFor(() => expect(mocks.toastError).toHaveBeenCalledWith(raison));
+		expect(onopened).not.toHaveBeenCalled();
+	});
+
 	it('une distribution : « Ouverte à la classe », rien à choisir (point 1)', async () => {
 		await render(CitedWorksheets, {
 			props: {

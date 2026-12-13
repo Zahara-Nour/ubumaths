@@ -10,7 +10,8 @@ import { createFakeSupabase } from '#lib/server/__tests__/helpers/fake-supabase.
 
 const mocks = vi.hoisted(() => ({
 	distribute: vi.fn(),
-	readDistributions: vi.fn()
+	readDistributions: vi.fn(),
+	unreleased: vi.fn()
 }));
 
 vi.mock('#lib/server/middleware/auth.ts', () => ({
@@ -21,6 +22,11 @@ vi.mock('#lib/server/chapters-publication.ts', () => ({
 }));
 vi.mock('#lib/server/journal-homework-worksheets.ts', () => ({
 	readClassDistributions: mocks.readDistributions
+}));
+
+vi.mock('#lib/server/journal-assessments.ts', () => ({
+	isUnreleasedAssessmentWorksheet: mocks.unreleased,
+	UNRELEASED_ASSESSMENT_REFUSAL: 'sujet pas encore passé'
 }));
 
 import { POST } from '../+server';
@@ -43,6 +49,7 @@ async function post(body: unknown, options: { noClass?: boolean } = {}) {
 beforeEach(() => {
 	mocks.distribute.mockReset().mockResolvedValue({ distributed: true, error: null });
 	mocks.readDistributions.mockReset().mockResolvedValue(new Map([[FICHE, [DISTRIBUTION]]]));
+	mocks.unreleased.mockReset().mockResolvedValue(false);
 });
 
 describe('POST open-worksheet', () => {
@@ -51,6 +58,20 @@ describe('POST open-worksheet', () => {
 		expect(response.status).toBe(200);
 		expect(await response.json()).toEqual({ distributions: [DISTRIBUTION] });
 		expect(mocks.distribute).toHaveBeenCalledWith(FICHE, CLASSE, 'prof-1', expect.anything());
+	});
+
+	it('sujet d’une évaluation pas encore passée : 400, rien n’est distribué (L188)', async () => {
+		mocks.unreleased.mockResolvedValue(true);
+		const response = await post({ classId: CLASSE, worksheetId: FICHE });
+		expect(response.status).toBe(400);
+		expect(await response.json()).toEqual({ error: 'sujet pas encore passé' });
+		expect(mocks.distribute).not.toHaveBeenCalled();
+	});
+
+	it('sujet illisible : 500, rien n’est distribué (L188)', async () => {
+		mocks.unreleased.mockRejectedValue(new Error('illisible'));
+		expect((await post({ classId: CLASSE, worksheetId: FICHE })).status).toBe(500);
+		expect(mocks.distribute).not.toHaveBeenCalled();
 	});
 
 	it('corps invalide : 400, rien n’est distribué', async () => {

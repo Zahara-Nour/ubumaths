@@ -27,7 +27,7 @@
 			"correction": {
 				"steps": [
 					"Si $-1<q<1$, $q^n$ tend vers $0$ ; si $q=1$, la suite est constante égale à $1$ : elle converge aussi.",
-					"Si $q\\leqslant -1$, elle n\\'a pas de limite ; si $q>1$, elle tend vers $+\\infty$."
+					"Si $q\\leqslant -1$, elle n'a pas de limite ; si $q>1$, elle tend vers $+\\infty$."
 				]
 			},
 			"hint": "Teste quelques valeurs : $q=2$, $q=1$, $q=0{,}5$, $q=-0{,}5$, $q=-1$, $q=-2$."
@@ -50,7 +50,7 @@
 			"hint": "Teste quelques valeurs : $q=2$, $q=1$, $q=0{,}5$, $q=-0{,}5$, $q=-1$, $q=-2$."
 		},
 		{
-			"statement": "Pour quelles valeurs du réel $q$ la suite $(q^n)$ n\\'a-t-elle pas de limite ?\n\n```choix\n- $q\\leqslant -1$\n- $q<-1$\n- $q<0$\n- $q>1$\n```",
+			"statement": "Pour quelles valeurs du réel $q$ la suite $(q^n)$ n'a-t-elle pas de limite ?\n\n```choix\n- $q\\leqslant -1$\n- $q<-1$\n- $q<0$\n- $q>1$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Pour $q\\leqslant -1$, les termes changent de signe sans se rapprocher de $0$ : pas de limite. C\\'est vrai aussi pour $q=-1$ ($1$, $-1$, $1$…).",
+					"Pour $q\\leqslant -1$, les termes changent de signe sans se rapprocher de $0$ : pas de limite. C'est vrai aussi pour $q=-1$ ($1$, $-1$, $1$…).",
 					"Pour $q>1$, la suite a une limite : $+\\infty$."
 				]
 			},

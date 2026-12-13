@@ -147,6 +147,7 @@ describe('HomeworkItemCard — fiche citée (ADR 0053, PR 2)', () => {
 			props: {
 				item: makeItem({
 					content: cite,
+					homeworkAutomatic: true,
 					citedWorksheets: {
 						automatic: true,
 						links: { [FICHE]: '/dashboard/student/worksheets/wa-1' },
@@ -169,6 +170,7 @@ describe('HomeworkItemCard — fiche citée (ADR 0053, PR 2)', () => {
 			props: {
 				item: makeItem({
 					content: `Finir ${cite}`,
+					homeworkAutomatic: false,
 					citedWorksheets: {
 						automatic: false,
 						links: { [FICHE]: '/dashboard/student/worksheets/wa-1' },
@@ -188,6 +190,7 @@ describe('HomeworkItemCard — fiche citée (ADR 0053, PR 2)', () => {
 			props: {
 				item: makeItem({
 					content: cite,
+					homeworkAutomatic: true,
 					citedWorksheets: {
 						automatic: true,
 						links: { [FICHE]: null },
@@ -201,5 +204,57 @@ describe('HomeworkItemCard — fiche citée (ADR 0053, PR 2)', () => {
 		await expect.element(page.getByText('Pas encore ouverte par ton professeur')).toBeVisible();
 		await expect.element(page.getByText('Dérivées 2')).toBeVisible();
 		await expect.element(page.getByRole('link', { name: /Dérivées 2/ })).not.toBeInTheDocument();
+	});
+});
+
+describe('HomeworkItemCard — exercice Blocs cité (mon-travail PR 4)', () => {
+	const EXO = '22222222-2222-4222-8222-222222222222';
+	const cite = `[[blockly_exercise:${EXO}|Table de 7]]`;
+
+	it('ligne qui ne fait que citer, exercice réussi : pas de case, lien, « Réussi »', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedBlocks: {
+						automatic: true,
+						links: { [EXO]: `/blocs/exercices/${EXO}` },
+						notOpen: false,
+						solved: 1,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('link', { name: /Table de 7/ }))
+			.toHaveAttribute('href', `/blocs/exercices/${EXO}`);
+		await expect.element(page.getByText('Réussi')).toBeVisible();
+	});
+
+	it('exercice pas encore ouvert : sans lien, « Pas encore ouvert par ton professeur »', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedBlocks: {
+						automatic: true,
+						links: { [EXO]: null },
+						notOpen: true,
+						solved: 0,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByText('Pas encore ouvert par ton professeur')).toBeVisible();
+		await expect.element(page.getByText('Table de 7')).toBeVisible();
+		await expect.element(page.getByRole('link', { name: /Table de 7/ })).not.toBeInTheDocument();
+		await expect.element(page.getByText('Réussi')).not.toBeInTheDocument();
 	});
 });
