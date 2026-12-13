@@ -51,7 +51,7 @@ distance » (2de), dans le même sous-arbre Géométrie repérée : pas de dépl
 ## Découpage et composition (validations 1 et 2 réunies)
 
 Page à cocher par série : https://claude.ai/artifact/6fLiMNfTRGN4z3J5KJtwkP (capacité `db`). Données :
-[`questions/series-1spe-geometrie-reperee-composition.py`](questions/series-1spe-geometrie-reperee-composition.py).
+[`questions/series-1spe-geometrie-reperee-composition.py`](../../wip/questions/series-1spe-geometrie-reperee-composition.py).
 **14 séries en deux parties + 2 de Préparation ; 15 modèles à écrire** (4 cartes, 2 Cours à choix, 7 Méthodes dont 3
 étapes à ranger, 2 Problèmes en contexte) ; **21 publiés à compléter d'erreurs prévues**.
 
