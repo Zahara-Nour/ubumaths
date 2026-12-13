@@ -2283,7 +2283,7 @@ export function normalize(node: MathNode, ctx?: NormalizeContext): NormalForm {
 	// `powPolynomial` et leurs voisins sont appelés depuis une centaine
 	// d'endroits qui n'en ont pas. Le signal d'interruption leur est donc rendu
 	// lisible par le canal ambiant prévu pour ça dans `common/abort.ts`, comme
-	// le fait déjà `rewriting-engine` pour l'appariement de motifs.
+	// le lit déjà l'appariement de motifs (`combinations()` de `pattern/match.ts`).
 	//
 	// Sans ça, `timeoutMs` ne bornait rien sur le chemin le plus coûteux :
 	// mesuré, `(x+y+z+w+a+b+c+d)^8` tuait le processus avec un budget de 500 ms

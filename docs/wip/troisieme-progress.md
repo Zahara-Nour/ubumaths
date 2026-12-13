@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, chapitre 4 fait._
+_Mis à jour le 2026-12-13, chapitre 5 fait._
 
-- **État** : chapitres 1 à 4 faits (séries en prod, 0 classe liée) · **Prochaine action** :
-  `/series-chapitre 3 5` (ch. 5, Notion de fonction, chantier `series-3e-fonctions`) · **En attente de David** : rien ·
+- **État** : chapitres 1 à 5 faits (séries en prod, 0 classe liée) · **Prochaine action** :
+  `/series-chapitre 3 6` (ch. 6, Médiane et quartiles, chantier `series-3e-statistiques`) · **En attente de David** : rien ·
   **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
@@ -142,22 +142,22 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 
 ## Chapitres de l'année
 
-| #   | Chapitre                        | Séries   | Chantier                        |
-| --- | ------------------------------- | -------- | ------------------------------- |
-| 1   | Fractions                       | ✅ 14    | `series-3e-fractions`           |
-| 2   | Puissances                      | ✅ 15    | `series-3e-puissances`          |
-| 3   | Théorème de Thalès              | ✅ 12    | `series-3e-thales`              |
-| 4   | Développer et factoriser        | ✅ 21    | `series-3e-calcul-litteral`     |
-| 5   | Notion de fonction              | en cours | `series-3e-fonctions`           |
-| 6   | Médiane et quartiles            | à faire  | `series-3e-statistiques`        |
-| 7   | Fonctions linéaires             | à faire  | `series-3e-fonctions-lineaires` |
-| 8   | Équations et inéquations        | à faire  | `series-3e-equations`           |
-| 9   | Translations et vecteurs        | à faire  | `series-3e-vecteurs`            |
-| 10  | Fonctions affines               | à faire  | `series-3e-fonctions-affines`   |
-| 11  | Trigonométrie                   | à faire  | `series-3e-trigonometrie`       |
-| 12  | Racine carrée et fonction carré | à faire  | `series-3e-racine-carree`       |
-| 13  | Probabilités                    | à faire  | `series-3e-probabilites`        |
-| 14  | Sphère et sections              | à faire  | `series-3e-espace`              |
+| #   | Chapitre                        | Séries  | Chantier                        |
+| --- | ------------------------------- | ------- | ------------------------------- |
+| 1   | Fractions                       | ✅ 14   | `series-3e-fractions`           |
+| 2   | Puissances                      | ✅ 15   | `series-3e-puissances`          |
+| 3   | Théorème de Thalès              | ✅ 12   | `series-3e-thales`              |
+| 4   | Développer et factoriser        | ✅ 21   | `series-3e-calcul-litteral`     |
+| 5   | Notion de fonction              | ✅ 13   | `series-3e-fonctions`           |
+| 6   | Médiane et quartiles            | à faire | `series-3e-statistiques`        |
+| 7   | Fonctions linéaires             | à faire | `series-3e-fonctions-lineaires` |
+| 8   | Équations et inéquations        | à faire | `series-3e-equations`           |
+| 9   | Translations et vecteurs        | à faire | `series-3e-vecteurs`            |
+| 10  | Fonctions affines               | à faire | `series-3e-fonctions-affines`   |
+| 11  | Trigonométrie                   | à faire | `series-3e-trigonometrie`       |
+| 12  | Racine carrée et fonction carré | à faire | `series-3e-racine-carree`       |
+| 13  | Probabilités                    | à faire | `series-3e-probabilites`        |
+| 14  | Sphère et sections              | à faire | `series-3e-espace`              |
 
 ## Préparations à revoir
 
@@ -165,9 +165,11 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | 1 Fractions  | « Multiples et diviseurs » (5e : multiple, diviseur, critères par 3 et 9) ; « Fractions égales » (égalité de fractions, même dénominateur en 6e, simplifier en 4e) | rien ne manque pour le chapitre ; calcul de fractions de 4e pris dans les séries mêmes (`niveauxAcceptes` 4, 5) |
 | 2 Puissances | « Puissances d'exposant positif » (4e : puissance ↔ produit, (−3)² et −3², produit de puissances, 10ⁿ) ; « Inverse d'un nombre » (4e)                              | rien ne manque ; « Puissance d'un produit » (4e) pris dans les séries mêmes (`niveauxAcceptes` 4)               |
+| 5 Fonction   | « Programmes de calcul » (4e : appliquer, remonter) ; « Lire un tableau ou un graphique » (5e)                                                                     | aucun Cours du collège sur ces notions : en ajouter un en tête de chaque Préparation quand il existera          |
 
 - 2026-12-13 : chapitre 1 (fractions) fait : 14 séries (12 du bloc + 2 de Préparation), `scripts/series/chapitres/3-fractions.json`, #3930 ; journal archivé (`docs/archive/wip/series-3e-fractions-progress.md`).
 - 2026-12-13 : chapitre 2 (puissances) fait : 15 séries (13 du bloc + 2 de Préparation), 18 modèles neufs, `scripts/series/chapitres/3-puissances.json` ; journal archivé (`docs/archive/wip/series-3e-puissances-progress.md`).
 - À faire au chapitre 10 (fonctions affines) : déplacer `b213f446` (« Représenter graphiquement une fonction affine »),
   rangé sous 3-039, sous le point des fonctions affines (validé par David le 2026-12-13, chantier `series-3e-fonctions`).
 - 2026-12-13 : chapitre 4 (développer et factoriser) fait : 21 séries (18 du bloc + 3 de Préparation), 21 modèles neufs, 10 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-calcul-litteral.json` ; journal archivé (`docs/archive/wip/series-3e-calcul-litteral-progress.md`).
+- 2026-12-13 : chapitre 5 (notion de fonction) fait : 13 séries (11 du bloc + 2 de Préparation), 11 modèles neufs, 9 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-fonctions.json`, #4037 ; journal archivé (`docs/archive/wip/series-3e-fonctions-progress.md`).

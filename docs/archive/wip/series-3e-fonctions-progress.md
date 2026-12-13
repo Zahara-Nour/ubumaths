@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la publication des 11 modèles._
+_Mis à jour le 2026-12-13, après #4037 : chantier clos._
 
-- **État** : 11 modèles publiés ; fichier des séries `scripts/series/chapitres/3-fonctions.json` généré, simulé
-  (13 prêtes), essayé en local, commité sur la branche (non poussée) · **Prochaine action** : après l'écriture,
-  vérifier en prod, commiter les ids, PR, merge, puis finir (§ 6) · **En attente de David** :
-  `creer-series-chapitre --publier` sur le fichier du worktree (chemins absolus) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-fichier`, `feat/series-3e-fonctions-fichier`.
+- **État** : clos — 13 séries en prod (11 du bloc + 2 de Préparation), 11 modèles neufs publiés, 9 publiés complétés,
+  `scripts/series/chapitres/3-fonctions.json` (#4037) · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -39,7 +37,7 @@ Préparation `edcc194a` (0, 1), `bd2aa548` (0, 1), `87e396e4` (0 à 2), `6f3c6c5
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-3e-fonctions-composition.py`](questions/series-3e-fonctions-composition.py).
+Données : [`questions/series-3e-fonctions-composition.py`](../../wip/questions/series-3e-fonctions-composition.py).
 Page unique : https://claude.ai/artifact/2cXVEGRw8QmCx1krxDoJ8u (découpage et composition en tête, puis les 12 modèles
 publiés retenus).
 
@@ -152,8 +150,8 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
 
 ## Lot écrit (2026-12-13)
 
-- Générateurs : [`questions/series-3e-fonctions.py`](questions/series-3e-fonctions.py) → 11 modèles dans
-  `scripts/questions/3-series-fonctions/` ; [`questions/series-3e-fonctions-publies.py`](questions/series-3e-fonctions-publies.py)
+- Générateurs : [`questions/series-3e-fonctions.py`](../../wip/questions/series-3e-fonctions.py) → 11 modèles dans
+  `scripts/questions/3-series-fonctions/` ; [`questions/series-3e-fonctions-publies.py`](../../wip/questions/series-3e-fonctions-publies.py)
   → les 9 publiés exportés de la prod dans `scripts/questions/3-series-fonctions-publies/` (87 erreurs prévues et 87
   specs ajoutées ; contrôle contre l'export : seuls `expectedErrors` et `testSpecs` changent).
 - `question:specs` : 20 importables ; plus d'avertissement « aucune erreur prévue » sur les variations retenues.
@@ -198,3 +196,7 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
   « 3e (essai) », 13 brouillons locaux publiés) : 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
   côté prof : Préparation en tête, 2 parties, groupes, bilan en fin de partie 1, 0 erreur de console. Groupe de la
   série Algorithmes nommé « Blocs personnalisés » (sinon le nœud s'affiche en minuscule) ; titre inchangé.
+- 2026-12-13 : séries écrites en prod par David (13 enregistrées, 13 rattachées, 0 chapitre lié) ; vérifié en prod
+  (notion, partie, groupe de chaque série ; Préparation dans sa section). #4037 mergée. Préparations des niveaux
+  suivants relues : la ligne « 2 · Notion de fonction » de 2de attendait un Cours de collège sur image et antécédent
+  (C1 `5864581f`, C2 `2d56e75d`) ; signalée à David. Chantier clos, journal archivé.

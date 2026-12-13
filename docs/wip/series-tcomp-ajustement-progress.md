@@ -217,6 +217,21 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/scripts/update-published-questions.ts --lot ajustement-erreurs-tcomp --publier
 ```
 
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a lancé `create-questions --publier` : 20 brouillons créés (vérifiés en prod : 20 `draft`, aucun rangé) ;
+  ids commités sur la branche `feat/series-tcomp-ajustement-rangement`.
+- David a lancé `update-published-questions --lot ajustement-erreurs-tcomp --publier` : 18 cibles, 18 modifiées, toutes
+  relues conformes (statut `published` gardé).
+- `migration-rangement.ts` : 20 « rangé », aucun refus → `20261213212032_questions_tcomp_series_ajustement_rangement_tags.sql`.
+  `migrations-rangement-tags.test.ts` : vert avec (620 réussis), rouge sans (`select 1` : 4 échecs, tous sur cette
+  migration). Une copie en double (`…212040…`, créée par une relance du script) faussait la première preuve : supprimée
+  avec l'accord de David, preuves refaites. Question d'accès :
+  personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding bloquant ; structure identique à la migration sœur du Logarithme hors données
+  (compte attendu 20) ; en prod, 20 brouillons sans nœud ni tag, chemins et points résolus ; aucune autre migration en
+  attente. Avant `db:migrate` : `migration list --linked`, seule 20261213212032 en attente.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition et page à cocher.
@@ -224,3 +239,5 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 - 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree `series-tcomp-ajustement` ouvert.
 - 2026-12-13 : lot écrit (20 neufs, 113 erreurs prévues sur 18 publiés), vérifié, PR ouverte.
 - 2026-12-13 : #4031 mergée ; worktree `series-tcomp-ajustement-rangement` ouvert.
+- 2026-12-13 : 20 brouillons créés en prod par David ; migration de rangement écrite, test rouge sans, vert avec.
+- 2026-12-13 : erreurs prévues écrites en prod par David (18 publiés modifiés, relus conformes).
