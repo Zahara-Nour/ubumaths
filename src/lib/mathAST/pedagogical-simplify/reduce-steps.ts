@@ -36,7 +36,7 @@ import { readWrittenPolynomial } from './pedagogical-rules/polynomial-identities
 import { getVariables } from '../eval/substitute';
 import { isPolynomialIn } from '../analysis/expression-classify';
 import { toCustom } from '../custom-generator';
-import { orderExpanded } from './expand-order';
+import { isMonomial, magnitudeOfNegative, orderExpanded, sumOf } from './expand-order';
 import { writeExpandSteps } from './expand-steps';
 import { writesDuration } from '../tidy/duration';
 import {
@@ -420,6 +420,34 @@ function termCount(node: MathNode): number {
 	return flattenSumShallow(node).length;
 }
 
+/** Un développement rédigé : la réponse, ses étapes détaillées et résumées. */
+interface Expanded {
+	result: MathNode;
+	steps: PedagogicalSimplifyStep[];
+	summary: PedagogicalSimplifyStep[];
+}
+
+/**
+ * Une somme dont les termes n'ont pas tous un degré (`−1/(n + 1) + 1/n`,
+ * `−3 × 0,8^{n+1} + 3 × 0,8ⁿ`) garde l'ordre du module, qu'aucune règle ne
+ * justifie : s'il met un terme négatif en tête, le premier terme positif y
+ * passe (`1/n − 1/(n + 1)`, chantier fusion-moteurs). Une somme de monômes
+ * garde l'ordre du manuel, signes compris (`−x² + x + 1`).
+ */
+function positiveFirst(node: MathNode): MathNode {
+	const terms = flattenSumShallow(node).map(({ sign, term }) => {
+		const magnitude = magnitudeOfNegative(term);
+		return magnitude === null
+			? { sign, term }
+			: { sign: sign === '+' ? ('-' as const) : ('+' as const), term: magnitude };
+	});
+	if (terms.length < 2 || terms.every(({ term }) => isMonomial(term))) return node;
+	if (terms[0].sign === '+') return node;
+	const positive = terms.findIndex(({ sign }) => sign === '+');
+	if (positive === -1) return node;
+	return sumOf([terms[positive], ...terms.filter((_, index) => index !== positive)]);
+}
+
 /**
  * La forme développée, si elle est plus courte, avec les étapes de
  * `.développer` (détaillées et résumées) ; `null` sinon.
@@ -429,15 +457,7 @@ function termCount(node: MathNode): number {
  * deux termes). Une forme qu'on ne sait pas rédiger n'est pas retenue : `auto`
  * ne montre jamais un résultat tombé du ciel.
  */
-export function expandIfShorter(
-	node: MathNode,
-	develop: (node: MathNode) => MathNode
-): {
-	result: MathNode;
-	steps: PedagogicalSimplifyStep[];
-	summary: PedagogicalSimplifyStep[];
-} | null {
-	const start = unwrapGrouping(node);
+function expandWhole(start: MathNode, develop: (node: MathNode) => MathNode): Expanded | null {
 	// Rien à développer : le développement par `normalize` ferait passer en
 	// silence ses autres réductions (`cos(−x) → cos(x)`) sous « On réduit »
 	if (!hasSumToDevelop(start)) return null;
@@ -447,7 +467,7 @@ export function expandIfShorter(
 	} catch {
 		return null;
 	}
-	const ordered = orderExpanded(developed);
+	const ordered = positiveFirst(orderExpanded(developed));
 	const decimal = hasDecimalLiteral(start);
 	const format = (image: MathNode) => (decimal ? mapNode(image, decimalFraction) : image);
 	const answer = format(ordered);
@@ -462,4 +482,62 @@ export function expandIfShorter(
 	const raw = writeExpandSteps(start, ordered, { format });
 	if (raw === null) return null;
 	return { result: answer, steps: [...raw.steps], summary: [...raw.summary] };
+}
+
+/**
+ * Un quotient : son numérateur, puis son dénominateur, développés chacun s'il
+ * est une somme et y gagne, sous la barre qui ne bouge pas — `(3(n + 1) − 5)/(3n − 5)` →
+ * `(3n + 3 − 5)/(3n − 5)` → `(3n − 2)/(3n − 5)` (`.simplifier u_{n+1}/u_n`,
+ * chantier fusion-moteurs). Le quotient n'est pas touché autrement.
+ */
+function expandQuotientParts(
+	quotient: MathNode & { type: 'division' },
+	develop: (node: MathNode) => MathNode
+): Expanded | null {
+	let numerator = quotient.numerator;
+	let denominator = quotient.denominator;
+	const whole = (top: MathNode, bottom: MathNode) =>
+		divide(top, bottom, quotient.displayStyle, {
+			operatorMetadata: quotient.operatorMetadata,
+			metadata: quotient.metadata
+		});
+	const steps: PedagogicalSimplifyStep[] = [];
+	const summary: PedagogicalSimplifyStep[] = [];
+	for (const part of ['numerator', 'denominator'] as const) {
+		const written = unwrapGrouping(quotient[part]);
+		// Une somme seulement : un produit (`n(n + 1)`, le même dénominateur) reste écrit
+		if (written.type !== 'addition' && written.type !== 'subtraction') continue;
+		const expanded = expandWhole(written, develop);
+		if (expanded === null) continue;
+		// Les images de la partie, posées dans le quotient entier
+		const placed = (image: MathNode) =>
+			part === 'numerator' ? whole(image, denominator) : whole(numerator, image);
+		const lift = (step: PedagogicalSimplifyStep): PedagogicalSimplifyStep => ({
+			...step,
+			globalBefore: placed(step.globalBefore ?? step.before),
+			globalAfter: placed(step.globalAfter ?? step.after)
+		});
+		steps.push(...expanded.steps.map(lift));
+		summary.push(...expanded.summary.map(lift));
+		if (part === 'numerator') numerator = expanded.result;
+		else denominator = expanded.result;
+	}
+	if (steps.length === 0) return null;
+	return { result: whole(numerator, denominator), steps, summary };
+}
+
+/**
+ * La forme développée, si elle est plus courte, avec les étapes de
+ * `.développer` (`expandWhole`) ; à défaut, pour un quotient, ses deux parties
+ * chacune (`expandQuotientParts`) ; `null` sinon.
+ */
+export function expandIfShorter(
+	node: MathNode,
+	develop: (node: MathNode) => MathNode
+): Expanded | null {
+	const start = unwrapGrouping(node);
+	const whole = expandWhole(start, develop);
+	// `(x + 1)²/2` se développe entier (`½(x + 1)²`) ; sinon chaque partie
+	if (whole !== null || start.type !== 'division') return whole;
+	return expandQuotientParts(start, develop);
 }

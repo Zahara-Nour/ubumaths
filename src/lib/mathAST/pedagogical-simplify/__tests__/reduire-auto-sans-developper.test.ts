@@ -91,7 +91,7 @@ describe('auto : jamais de factorisation dans le résultat', () => {
 });
 
 describe('auto : développer seulement si c’est plus court', () => {
-	it.each([['(x+1)^2'], ['2(x+3)'], ['-(x+2)'], ['(x+1)(x-2)+1/{x+1}']])(
+	it.each([['(x+1)^2'], ['2(x+3)'], ['-(x+2)']])(
 		'%s reste tel quel (développer allonge)',
 		(input) => {
 			const { text, steps } = run(input, 'auto');
@@ -104,7 +104,11 @@ describe('auto : développer seulement si c’est plus court', () => {
 		['(x+1)^2-x^2', '2x+1'],
 		['x(x+1)', 'x^2+x'],
 		['(x+1)(x-1)', 'x^2-1'],
-		['(3x+2)^2-x^2+5x-3', '8x^2+17x+1']
+		['(3x+2)^2-x^2+5x-3', '8x^2+17x+1'],
+		// Plus court (35 → 32) : il ne restait que parce que `1/(x+1)` ne se
+		// rédigeait pas ; c'est un terme comme un autre depuis fusion-moteurs
+		// (une fraction à dénominateur somme, `u_{n+1} − u_n` avec u(n) = 1 − 1/n)
+		['(x+1)(x-2)+1/{x+1}', 'x^2-x-2+1/{x+1}']
 	])('%s → %s, rédigé comme .développer', (input, expected) => {
 		const { text, rules } = run(input, 'auto');
 		expect(text).toBe(expected);
