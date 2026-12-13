@@ -6,8 +6,10 @@
 	"grade": "T_SPE",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "24ac6317-1d25-4495-9536-47ea556b8329",
 			"title": "Term Spé · Combinaisons linéaires · Cours",
 			"series_type": "course",
 			"notion": "vecteurs de l'espace",
@@ -31,6 +33,7 @@
 			"group_name": "Combinaisons linéaires"
 		},
 		{
+			"id": "d2a1f97f-7c24-4dc6-865e-c01fb077ef1d",
 			"title": "Term Spé · Combinaisons linéaires · Applications",
 			"series_type": "applications",
 			"notion": "vecteurs de l'espace",
@@ -54,6 +57,7 @@
 			"group_name": "Combinaisons linéaires"
 		},
 		{
+			"id": "aa5eff46-c2d1-4cc0-81ca-a6e975836314",
 			"title": "Term Spé · Droites et colinéarité · Cours",
 			"series_type": "course",
 			"notion": "colinéarité et alignement",
@@ -83,6 +87,7 @@
 			"group_name": "Droites et colinéarité"
 		},
 		{
+			"id": "4d7cbe44-16ae-485b-b3e7-bd477ce5004d",
 			"title": "Term Spé · Droites et colinéarité · Applications",
 			"series_type": "applications",
 			"notion": "colinéarité et alignement",
@@ -112,6 +117,7 @@
 			"group_name": "Droites et colinéarité"
 		},
 		{
+			"id": "47eed59c-4c88-4a98-981f-2bd52345ee22",
 			"title": "Term Spé · Plans et coplanarité · Cours",
 			"series_type": "course",
 			"notion": "coplanarité et décomposition",
@@ -141,6 +147,7 @@
 			"group_name": "Plans et coplanarité"
 		},
 		{
+			"id": "adfe07f3-c0be-4425-950b-a4d7489d16ff",
 			"title": "Term Spé · Plans et coplanarité · Applications",
 			"series_type": "applications",
 			"notion": "coplanarité et décomposition",
@@ -171,6 +178,7 @@
 			"group_name": "Plans et coplanarité"
 		},
 		{
+			"id": "a83f872d-ece6-476a-bbee-dd2eaaff9d7a",
 			"title": "Term Spé · Alignement et coplanarité · Méthodes",
 			"series_type": "methods",
 			"notion": "Espace",
@@ -194,6 +202,7 @@
 			"group_name": "Alignement et coplanarité"
 		},
 		{
+			"id": "f0aeeba8-c19b-4824-803a-4f675593e90a",
 			"title": "Term Spé · Vecteurs, droites et plans · Bilan",
 			"series_type": "review",
 			"notion": "Espace",
@@ -295,6 +304,7 @@
 			]
 		},
 		{
+			"id": "98d95634-cea0-42ad-93fb-4a3e78f80a0d",
 			"title": "Term Spé · Vecteurs, droites et plans · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "combinaison linéaire",
@@ -324,6 +334,7 @@
 			"group_name": "Pour aller plus loin"
 		},
 		{
+			"id": "3b7dd9a1-89fb-45ae-a89c-31301d0c3b27",
 			"title": "Term Spé · Bases et décomposition · Cours",
 			"series_type": "course",
 			"notion": "coplanarité et décomposition",
@@ -347,6 +358,7 @@
 			"group_name": "Bases et décomposition"
 		},
 		{
+			"id": "04659230-2557-448c-821a-dd398cd32471",
 			"title": "Term Spé · Bases et décomposition · Applications",
 			"series_type": "applications",
 			"notion": "coplanarité et décomposition",
@@ -376,6 +388,7 @@
 			"group_name": "Bases et décomposition"
 		},
 		{
+			"id": "5e02cdc8-cfff-46fb-ab0f-196287438d64",
 			"title": "Term Spé · Repères et coordonnées · Cours",
 			"series_type": "course",
 			"notion": "coordonnées",
@@ -399,6 +412,7 @@
 			"group_name": "Repères et coordonnées"
 		},
 		{
+			"id": "ac340953-9741-4e03-b796-a6a9001c7ad2",
 			"title": "Term Spé · Repères et coordonnées · Applications",
 			"series_type": "applications",
 			"notion": "coordonnées",
@@ -428,6 +442,7 @@
 			"group_name": "Repères et coordonnées"
 		},
 		{
+			"id": "ec237a4f-0392-4729-97ac-0bbf68057289",
 			"title": "Term Spé · Positions relatives · Cours",
 			"series_type": "course",
 			"notion": "positions relatives et intersections",
@@ -451,6 +466,7 @@
 			"group_name": "Positions relatives"
 		},
 		{
+			"id": "74d5e053-0003-4ba3-ad09-182d5b24c1f5",
 			"title": "Term Spé · Positions relatives · Méthodes",
 			"series_type": "methods",
 			"notion": "positions relatives et intersections",
@@ -468,6 +484,7 @@
 			"group_name": "Positions relatives"
 		},
 		{
+			"id": "2716fdd4-91e6-4e32-912b-4f9cb988b5a8",
 			"title": "Term Spé · Positions relatives · Applications",
 			"series_type": "applications",
 			"notion": "positions relatives et intersections",
@@ -504,6 +521,7 @@
 			"group_name": "Positions relatives"
 		},
 		{
+			"id": "183684ba-a617-497e-bba3-e29a19886fd1",
 			"title": "Term Spé · Configurations de l'espace · Problèmes",
 			"series_type": "problems",
 			"notion": "Espace",
@@ -527,6 +545,7 @@
 			"group_name": "Configurations de l'espace"
 		},
 		{
+			"id": "85dd3591-f239-4228-9489-a578644e3986",
 			"title": "Term Spé · Bases, repères et positions relatives · Bilan",
 			"series_type": "review",
 			"notion": "Espace",
@@ -634,6 +653,7 @@
 			]
 		},
 		{
+			"id": "518f750b-1a76-4d20-b4e8-399bf5c1c178",
 			"title": "Term Spé · Préparation · Calculer avec les vecteurs du plan",
 			"section": "Préparation",
 			"items": [
@@ -664,6 +684,7 @@
 			]
 		},
 		{
+			"id": "e440ec2a-9564-4f7e-b4de-857605e560d6",
 			"title": "Term Spé · Préparation · Coordonnées et colinéarité dans le plan",
 			"section": "Préparation",
 			"items": [
