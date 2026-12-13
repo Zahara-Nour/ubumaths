@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, corrections de la revue de la PR 5 commitées, pas encore poussée._
+_Mis à jour le 2026-12-13, après #4008._
 
-- **État** : PR 5 (Blocs dans un chapitre) codée ; corrections R1–R7, N1 et 3 tests de l'audit commitées (`4bde5f76cf`), § « PR 5 — corrections ». Tests unitaires ciblés verts, `check:incremental` 0, `types:cliquet` tenu. Migration `20261213135909` en base de dev seulement. Pas de PR ouverte.
-- **Prochaine action** : `pnpm test:integration` complet (pile de test occupée par une autre session à 15 h 22 : exit 2, attendre) ; doc système (aperçu et compteurs des modèles, `cours-et-chapitres.md`) ; voir à l'écran l'aperçu d'un modèle avec un exercice Blocs ; `merge origin/main`, push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (Q27 validée, audit sans bloquant).
+- **État** : PR 5 (Blocs dans un chapitre) mergée (#4008), corrections de la revue et de l'audit comprises (§ « PR 5 — corrections »). Migration `20261213135909_chapitre_exercices_blocs` **pas encore en prod** : `db:migrate` non lancé, car une migration d'une autre session (`20261213144842_questions_2_series_calcul_rangement_tags`, `series-seconde-calcul`) attend aussi et partirait avec. Code en prod au prochain `deploy:prod` (David), qui a besoin de la table : migrer AVANT.
+- **Prochaine action** : quand `supabase migration list --linked` ne montre plus que `20261213135909` en attente, lancer `pnpm db:migrate` depuis le dépôt principal (4 conditions réunies : Q27 validée, intégration rouge sans la table, audit sans bloquant, additive avec rollback). Puis découpage du chantier : recompter ce qui reste (§ 5) avant de proposer la suite.
 - **En attente de David** : rien.
-- **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
-- **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`.
+- **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## 1. Origine
 
