@@ -22,8 +22,12 @@
  * à chaque relance et laissée où elle est.
  *
  * Chaque étape déjà faite est sautée : une relance après une panne reprend où elle s'était
- * arrêtée, sans doublon. Une série déjà enregistrée n'est jamais modifiée : un écart entre le
- * fichier et la base est signalé, à corriger dans l'appli. Une série du professeur qui porte le
+ * arrêtée, sans doublon. Une série déjà enregistrée n'est pas modifiée : un écart entre le
+ * fichier et la base est signalé, à corriger dans l'appli. Seule exception (outil n° 123) : une
+ * série de Préparation dont le fichier AJOUTE des modèles (en tête ou à une autre place, ceux de
+ * la base gardant leur ordre et leurs réglages) est complétée — la simulation dit lesquels ; une
+ * série verrouillée par une évaluation commencée est signalée et laissée telle quelle. Titre,
+ * type, notion restent seulement signalés. Une série du professeur qui porte le
  * titre d'une série sans id du fichier (script arrêté entre l'enregistrement et l'écriture de
  * l'id) bloque tout : ajouter son id au fichier, ou la supprimer, puis relancer.
  * Panne entre le rattachement et la publication : `--publier --republier` publie les séries du
@@ -52,6 +56,7 @@ import { createScriptClient, hasFlag } from '../relecture/common';
 import { valeurArgument } from '../lib/lot-questions';
 import { controlerModeles, versLigneSerie } from '../lib/serie-fichier';
 import {
+	completionSerie,
 	ecartsSerie,
 	ecrireIdSerieChapitre,
 	estFichierDuDepot,
@@ -133,6 +138,27 @@ async function lienModele(
 	if (error) throw new Error(`lecture du rattachement impossible — ${error.message}`);
 	if ((data ?? []).length > 1) throw new Error(`série ${serieId} rattachée deux fois au modèle`);
 	return data?.[0] ?? null;
+}
+
+/**
+ * Une série dont une évaluation a déjà une séance est verrouillée : la base refuse d'en changer
+ * la composition (trigger `series_lock_guard`, code UBS01).
+ */
+async function estVerrouillee(supabase: Client, serieId: string): Promise<boolean> {
+	const { data: evaluations, error } = await supabase
+		.from('evaluations')
+		.select('id')
+		.eq('series_id', serieId);
+	if (error) throw new Error(`lecture des évaluations impossible — ${error.message}`);
+	const ids = (evaluations ?? []).map((e) => e.id);
+	if (ids.length === 0) return false;
+	const { data: seances, error: seancesError } = await supabase
+		.from('test_sessions')
+		.select('id')
+		.in('evaluation_id', ids)
+		.limit(1);
+	if (seancesError) throw new Error(`lecture des séances impossible — ${seancesError.message}`);
+	return (seances ?? []).length > 0;
 }
 
 /**
@@ -364,17 +390,38 @@ async function main(): Promise<number> {
 		items: toJson(s.items.map(versLigneSerie))
 	});
 
-	// Le plan
+	// Le plan ; les séries de Préparation à compléter (outil n° 123), par rang dans le fichier
+	const aCompleter = new Set<number>();
 	for (const [i, s] of chapitre.series.entries()) {
 		const n = s.items.reduce((t, it) => t + it.quantity, 0);
 		let etat = 'à créer';
+		let complement = '';
 		if (s.id) {
 			const ex = existantes.get(s.id);
 			if (!ex) refus.push(`${s.title} — id ${s.id} introuvable en base`);
 			else if (ex.created_by !== profId) refus.push(`${s.title} — n'appartient pas au professeur`);
 			else {
 				etat = 'enregistrée';
-				const ecarts = ecartsSerie(ex, s);
+				let ecarts = ecartsSerie(ex, s);
+				if (s.section === SECTION_PREPARATION && ecarts.includes('items')) {
+					const completion = completionSerie(ex.items, s);
+					if ('refus' in completion) {
+						console.warn(`⚠️  ${s.title} : non complétée — ${completion.refus}`);
+					} else if (completion.ajouts.length > 0) {
+						ecarts = ecarts.filter((e) => e !== 'items');
+						const liste = completion.ajouts
+							.map((a) => `n° ${a.place + 1} « ${a.modele} »`)
+							.join(', ');
+						if (await estVerrouillee(supabase, s.id)) {
+							console.warn(
+								`⚠️  ${s.title} : verrouillée par une évaluation commencée, non complétée (${liste})`
+							);
+						} else {
+							aCompleter.add(i);
+							complement = ` · à compléter : + ${completion.ajouts.length} modèle(s) — ${liste}`;
+						}
+					}
+				}
 				if (ecarts.length > 0) {
 					console.warn(
 						`⚠️  ${s.title} : la base diffère du fichier (${ecarts.join(', ')}), non modifiée par ce script`
@@ -398,7 +445,7 @@ async function main(): Promise<number> {
 				? `section « ${SECTION_PREPARATION} »`
 				: `partie « ${s.part_name ?? '—'} »`;
 		console.log(
-			`${String(i + 1).padStart(2)}. ${s.title} — ${n} q., ${formeDe(s)}, ${place} · ${etat}`
+			`${String(i + 1).padStart(2)}. ${s.title} — ${n} q., ${formeDe(s)}, ${place} · ${etat}${complement}`
 		);
 	}
 	console.log('');
@@ -428,6 +475,7 @@ async function main(): Promise<number> {
 		: 0;
 
 	let creees = 0;
+	let completees = 0;
 	let rattachees = 0;
 	let publiees = 0;
 	for (const [i, s] of chapitre.series.entries()) {
@@ -456,6 +504,17 @@ async function main(): Promise<number> {
 				return 1;
 			}
 			creees++;
+		} else if (aCompleter.has(i)) {
+			// Outil n° 123 : la composition du fichier, qui ne fait qu'ajouter à celle de la base
+			const { data, error } = await supabase
+				.from('series')
+				.update({ items: champs(s).items })
+				.eq('id', serieId)
+				.select('id');
+			if (error) throw new Error(`${s.title} : complément impossible — ${error.message}`);
+			if (!data || data.length !== 1) throw new Error(`${s.title} : complément sans effet`);
+			completees++;
+			console.log(`✅ ${s.title} : complétée`);
 		}
 
 		// 2. Rattacher au modèle de chapitre
@@ -526,7 +585,8 @@ async function main(): Promise<number> {
 	}
 
 	console.log(
-		`\n✅ ${creees} série(s) enregistrée(s), ${rattachees} rattachée(s) au modèle, ` +
+		`\n✅ ${creees} série(s) enregistrée(s), ${completees} complétée(s), ` +
+			`${rattachees} rattachée(s) au modèle, ` +
 			`${publiees} publication(s) dans ${chapitres.length} chapitre(s)` +
 			(creees > 0 ? ` — ids écrits dans ${chemin}, à commiter` : '')
 	);

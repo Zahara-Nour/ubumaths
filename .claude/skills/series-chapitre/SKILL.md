@@ -313,6 +313,8 @@ par le script : une différence entre le fichier et la base est signalée, et se
   journaux d'année des niveaux **suivants** (2de → 1re spé, Tle ; 1re spé → Tle spé, Tle comp. ; collège → 2de).
   Si les modèles publiés par ce chapitre (Cours surtout) comblent une ligne « À revoir quand… », le dire à David
   avec la ligne et les modèles. Une Préparation déjà en base se complète par le fichier du chapitre, jamais dans
-  l'appli (outil n° 123 d'`outils-manquants.md`, tant qu'il n'est pas livré : noter la ligne comme prête).
+  l'appli (outil n° 123) : ajouter les modèles dans ses `items` (Cours en tête), puis simulation, où la ligne
+  dit « à compléter : + n modèle(s) — … », et `--publier` par David. Seuls des ajouts sont écrits : un retrait,
+  un ordre ou un réglage changé reste signalé ; une série verrouillée par une évaluation commencée aussi.
   Un niveau dont tous les chapitres ont leurs séries : relire de même toutes les lignes qui l'attendaient.
 - Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».

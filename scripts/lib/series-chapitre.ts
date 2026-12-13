@@ -289,21 +289,22 @@ export interface LigneSerieBase {
 	items: unknown;
 }
 
-/** Composition réduite à ce qui compte, dans l'ordre : `jsonb` réordonne les clés d'un objet */
+/** Une ligne de composition réduite à ce qui compte : `jsonb` réordonne les clés d'un objet */
+function cleItem(i: unknown): string {
+	const l = (typeof i === 'object' && i !== null ? i : {}) as Record<string, unknown>;
+	return JSON.stringify([
+		l.templateId ?? null,
+		l.quantity ?? null,
+		l.delay ?? null,
+		l.variations ?? null,
+		l.choiceVariations ?? null
+	]);
+}
+
+/** Composition réduite à ce qui compte, dans l'ordre */
 function composition(items: unknown): string {
 	if (!Array.isArray(items)) return 'illisible';
-	return JSON.stringify(
-		items.map((i: unknown) => {
-			const l = (typeof i === 'object' && i !== null ? i : {}) as Record<string, unknown>;
-			return [
-				l.templateId ?? null,
-				l.quantity ?? null,
-				l.delay ?? null,
-				l.variations ?? null,
-				l.choiceVariations ?? null
-			];
-		})
-	);
+	return JSON.stringify(items.map(cleItem));
 }
 
 /**
@@ -319,6 +320,40 @@ export function ecartsSerie(base: LigneSerieBase, fichier: SerieChapitre): strin
 	const attendue = fichier.items.map(versLigneSerie);
 	if (composition(base.items) !== composition(attendue)) ecarts.push('items');
 	return ecarts;
+}
+
+/**
+ * Ce que le fichier ajoute à une série déjà en base (outil n° 123) : `ajouts` = les modèles du
+ * fichier absents de la base, avec leur place (rang dans le fichier, à partir de 0) ; vide si les
+ * compositions sont les mêmes. Seuls des ajouts sont acceptés : les modèles de la base doivent
+ * se retrouver dans le fichier, dans le même ordre, avec les mêmes réglages (nombre, délai,
+ * variations) ; sinon `refus` (retrait ou retouche, à faire dans l'appli).
+ */
+export function completionSerie(
+	baseItems: unknown,
+	fichier: SerieChapitre
+): { ajouts: { place: number; modele: string }[] } | { refus: string } {
+	if (!Array.isArray(baseItems)) return { refus: 'composition illisible en base' };
+	const base = baseItems.map(cleItem);
+	const ajouts: { place: number; modele: string }[] = [];
+	let suivant = 0;
+	for (const [place, item] of fichier.items.entries()) {
+		// Le premier modèle de la base pas encore retrouvé : il doit venir avant tout autre
+		if (suivant < base.length && cleItem(versLigneSerie(item)) === base[suivant]) {
+			suivant++;
+			continue;
+		}
+		ajouts.push({ place, modele: item.modele ?? item.templateId });
+	}
+	if (suivant < base.length) {
+		const manquant = baseItems[suivant] as { templateId?: unknown };
+		return {
+			refus:
+				`le modèle n° ${suivant + 1} de la base (${String(manquant?.templateId ?? '?')}) ` +
+				`n'est plus dans le fichier à sa place ni avec ses réglages : seuls des ajouts sont faits`
+		};
+	}
+	return { ajouts };
 }
 
 /**

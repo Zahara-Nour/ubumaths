@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { controlerModeles } from '../lib/serie-fichier';
 import {
+	completionSerie,
 	ecartsSerie,
 	ecrireIdSerieChapitre,
 	estFichierDuDepot,
@@ -334,5 +335,64 @@ describe('séries de Préparation (outil n° 121)', () => {
 		expect(sectionPreparation([...sections, { id: 'c', title: 'Préparation' }])).toEqual({
 			refus: 'le modèle de chapitre a 2 sections « Préparation »'
 		});
+	});
+});
+
+describe('completionSerie (outil n° 123)', () => {
+	const item = (templateId: string, plus: Record<string, unknown> = {}) => ({
+		templateId,
+		quantity: 1,
+		delay: 0,
+		...plus
+	});
+	const s = (items: unknown[]) => lireChapitre(fichier(chapitre([serie({ items })]))).series[0];
+
+	it('nomme les modèles ajoutés en tête, avec leur place dans le fichier', () => {
+		const r = completionSerie(
+			[{ delay: 0, quantity: 1, templateId: M2 }, item(M3)],
+			s([{ modele: 'Cours', ...item(M1) }, item(M2), item(M3)])
+		);
+		expect(r).toEqual({ ajouts: [{ place: 0, modele: 'Cours' }] });
+	});
+
+	it('accepte un ajout au milieu ou à la fin', () => {
+		expect(completionSerie([item(M1), item(M3)], s([item(M1), item(M2), item(M3)]))).toEqual({
+			ajouts: [{ place: 1, modele: M2 }]
+		});
+		expect(completionSerie([item(M1)], s([item(M1), item(M2), item(M3)]))).toEqual({
+			ajouts: [
+				{ place: 1, modele: M2 },
+				{ place: 2, modele: M3 }
+			]
+		});
+	});
+
+	it('ne voit aucun ajout quand la base et le fichier ont la même composition', () => {
+		expect(completionSerie([item(M1), item(M2)], s([item(M1), item(M2)]))).toEqual({
+			ajouts: []
+		});
+	});
+
+	it('refuse un modèle retiré du fichier', () => {
+		const r = completionSerie([item(M1), item(M2), item(M3)], s([item(M1), item(M3)]));
+		expect(r).toHaveProperty('refus');
+	});
+
+	it('refuse un changement d’ordre des modèles déjà en base', () => {
+		const r = completionSerie([item(M1), item(M2)], s([item(M3), item(M2), item(M1)]));
+		expect(r).toHaveProperty('refus');
+	});
+
+	it('refuse un réglage changé d’un modèle déjà en base', () => {
+		expect(completionSerie([item(M1)], s([item(M3), item(M1, { quantity: 2 })]))).toHaveProperty(
+			'refus'
+		);
+		expect(
+			completionSerie([item(M1)], s([item(M3), item(M1, { variations: [0, 1] })]))
+		).toHaveProperty('refus');
+	});
+
+	it('refuse une composition illisible en base', () => {
+		expect(completionSerie('x', s([item(M1)]))).toHaveProperty('refus');
 	});
 });

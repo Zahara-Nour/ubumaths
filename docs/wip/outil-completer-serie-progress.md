@@ -1,20 +1,19 @@
 ---
 title: Lot d'outils completer-serie (n° 123)
 date: 2026-12-13
-status: phase 0 envoyée, en attente de David
+status: outil 123 codé, PR ouverte
 ---
 
 # Lot `completer-serie` — outil n° 123
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ouverture du lot._
+_Mis à jour le 2026-12-13, avant la PR de l'outil 123._
 
-- **État** : lot réservé, worktree créé, phase 0 de l'outil 123 envoyée à David · **Prochaine action** : après
-  sa réponse, tests rouges dans `scripts/__tests__/series-chapitre.test.ts`, puis le script ·
-  **En attente de David** : réponse à la phase 0 (ci-dessous) · **Pièges en cours** : une série utilisée par une
-  évaluation est verrouillée en base (code `UBS01`), l'écriture y sera refusée · **Worktree / branche** :
-  `../ubumaths-wt-outil-completer-serie`, `feat/outil-completer-serie`.
+- **État** : outil 123 codé (`completionSerie` + script), essayé en base locale (simulation, complément, refus,
+  série verrouillée), PR ouverte · **Prochaine action** : merge, puis ligne 123 au § 4 « Livré »
+  d'`outils-manquants.md`, lot clos · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-outil-completer-serie`, `feat/outil-completer-serie`.
 
 ---
 
@@ -42,3 +41,18 @@ Proposition : pas de syntaxe neuve. On ajoute les modèles dans la liste `items`
 
 Questions posées : (1) seulement les séries de Préparation, ou toutes ? (2) les titres, types, notions restent
 seulement signalés ?
+
+**Réponse de David (2026-12-13)** : « je suis tes recos » — Préparation seulement ; titre, type, notion
+seulement signalés.
+
+### Fait
+
+- `scripts/lib/series-chapitre.ts` : `completionSerie(itemsDeLaBase, serieDuFichier)` rend les ajouts (place
+  dans le fichier) ou un refus ; tests dans `scripts/__tests__/series-chapitre.test.ts`.
+- `creer-series-chapitre.ts` : série de Préparation enregistrée dont le fichier ajoute des modèles → plan
+  « à compléter : + n modèle(s) — n° 1 « … » » ; `--publier` réécrit sa composition (`.select()` vérifié).
+  Série verrouillée (évaluation avec une séance, trigger `series_lock_guard`) : signalée, laissée.
+- Essai en base locale sur une copie de `T_SPE-suites.json` (série « Notations et calcul de termes » créée sans
+  son Cours, puis complétée) : Cours remis en n° 1, relance sans rien à faire ; retrait refusé ; série
+  verrouillée laissée à 4 modèles. Données d'essai effacées.
+- Skill `series-chapitre` § 6 mis à jour.
