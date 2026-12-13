@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4025._
+_Mis à jour le 2026-12-13, après #4026._
 
-- **État** : 14 brouillons créés en prod (ids commités sur la branche), 18 publiés mis à jour (erreurs prévues vérifiées
-  en prod) ; migration de rangement écrite (test rouge sans, vert avec) · **Prochaine action** : `security-auditor`,
-  PR de la migration, merge, `db:migrate` par David, relecture dans `/dev/modeles?noeud=2&statut=draft` ·
-  **En attente de David** : rien pour l'instant · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
-  classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-information-rangement`,
-  `data/series-seconde-information-rangement`.
+- **État** : 14 brouillons en prod, 18 publiés complétés, migration de rangement mergée (#4026, seule en attente en
+  prod) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis relecture de David dans
+  `/dev/modeles?noeud=2&statut=draft`, `publier-lot` par David, puis fichier des séries · **En attente de David** :
+  `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe · **Worktree / branche** : aucun (retiré par `pr:merger`) ; le prochain sera `series-seconde-information`
+  pour le fichier des séries.
 
 ---
 
@@ -206,3 +206,6 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement
 - 2026-12-13 : David a créé les 14 brouillons (create-questions) et mis à jour les 18 publiés (18 modifiés, relus
   conformes ; `expectedErrors` présents sur les 18 en prod). Ids commités sur la branche de rangement ; migration
   `20261213202221_questions_2de_information_rangement_tags.sql` : test 600 verts avec, 5 échecs sans.
+- 2026-12-13 : `security-auditor` sans finding bloquant (corps identique à la migration sœur du cercle de 6e) ;
+  #4026 mergée (3 timeouts d'outillage hors sujet, job relancé) ; `migration list --linked` : seule
+  `20261213202221` en attente.
