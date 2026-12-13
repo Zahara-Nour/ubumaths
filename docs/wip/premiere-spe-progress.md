@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-13, chapitre 8 fait (géométrie repérée) : tous les chapitres de l'année ont leurs séries._
 
 - **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1 à 8 · **Prochaine action** : aucune
-  pour les séries ; reste « Préparations à revoir » (quand la 2de aura ses Cours) · **En attente de David** : dire
-  si ce journal se clôt (archivage) ou reste ouvert pour les Préparations · **Pièges en cours** : modèles de chapitre
+  pour les séries ; reste « Préparations à revoir » (quand la 2de aura ses Cours) · **En attente de David** : rien ;
+  journal laissé ouvert pour les Préparations (David, 2026-12-13) · **Pièges en cours** : modèles de chapitre
   sans chapitre de classe lié (les séries y arriveront au lien) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
