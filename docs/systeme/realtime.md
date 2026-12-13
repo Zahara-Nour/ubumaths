@@ -97,6 +97,7 @@ await supabaseRealtimeManager.disconnect(); // tous les canaux
 | Troc           | `` `trade:${tradeId}` ``       | **privé** | broadcast (signaux, chat éphémère, présence)     |
 | Match démineur | `` `match:${matchId}` ``       | public    | postgres_changes (canal direct)                  |
 | Grand Prix     | `` `grand-prix:${raceId}` ``   | **privé** | broadcast, émis par le serveur seul              |
+| Czar           | `` `czar:${battleId}` ``       | **privé** | broadcast, émis par le serveur seul              |
 
 Un canal privé n'est joint que si les policies de `realtime.messages` l'acceptent :
 `chat_realtime_participants_receive` / `_send` (participants de la conversation) et
@@ -115,6 +116,12 @@ service_role, **toujours** `private: true` (`src/lib/server/grand-prix/announce.
 `openRaceChannel` (`src/lib/grand-prix/race-channel.ts`, payloads validés par Zod) : le tableau du
 prof et la page du cavalier ; chacun relit l'état par l'API à la jonction et au retour au premier
 plan.
+
+Bataille contre le Czar (ADR 0056) : `czar_realtime_receive` laisse **recevoir** le prof de la
+bataille et ses inscrits ; **aucune** policy d'émission. Migration
+`supabase/migrations/20261213113628_czar_base.sql`, test `tests/integration/czar-base.test.ts`.
+Annonces (nombre d'inscrits, départ, PV restants, fin, signalements, jamais un identifiant
+d'élève) : PR 3 du chantier `boss`.
 
 ## Les stores
 
