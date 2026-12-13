@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3982._
+_Mis à jour le 2026-12-13, phase 0 de la PR 2 écrite._
 
-- **État** : phase 0, maquette, architecture et accès tranchés (ADR 0056). PR 1 (extraction du code commun du Grand Prix dans `src/lib/server/class-game/`) mergée : #3982.
-- **Prochaine action** : PR 2 (base). Créer le worktree `../ubumaths-wt-boss-base` (branche `feat/boss-base`), puis écrire la phase 0 de la PR 2 en français (nominal / limite / erreur : lancer, rejoindre, départ, répondre, arrêter, abandonner, signaler) et la faire valider par David avant tout SQL.
-- **En attente de David** : rien.
-- **Pièges en cours** : `recordGameAnswer` prend `ServerTraceColumns['place']` (`'evaluation' | 'grand_prix'`) : le lieu de la bataille élargit ce type ET le CHECK de `skill_attempts` ; vérifier chaque branche sur `place` (union élargie). `drawGameQuestions` prend `maxRounds` explicite.
-- **Worktree / branche** : aucun (celui de la PR 1 est retiré).
+- **État** : PR 1 mergée (#3982). PR 2 (base) : phase 0 écrite ci-dessous (§ Phase 0 de la PR 2), **aucun SQL**.
+- **Prochaine action** : réponses de David aux questions Q1 à Q4, puis tests d'intégration rouges, puis migration.
+- **En attente de David** : Q1 (rejoindre en cours), Q2 (combien d'élèves pour le départ), Q3 (réponse envoyée juste après la fin du sablier), Q4 (Grand Prix et bataille en même temps dans une classe).
+- **Pièges en cours** : `recordGameAnswer` prend `ServerTraceColumns['place']` (`'evaluation' | 'grand_prix'`) : le lieu de la bataille élargit ce type ET le CHECK de `skill_attempts` ; vérifier chaque branche sur `place` (union élargie). `drawGameQuestions` prend `maxRounds` explicite. Le prof ne doit pas lire les coups par élève : il ne lit PAS la table des participants (liste par le serveur).
+- **Worktree / branche** : `../ubumaths-wt-boss-base` · `feat/boss-base`.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
@@ -73,3 +73,55 @@ Recommandations suivies (« Je suis tes recos »), consignées dans l'[ADR 0056]
 - `race.ts` garde ses noms exportés (`drawRaceQuestions`, `CART_RACE_TITLE`, `MissedQuestion`) : routes et tests inchangés.
 - Preuves : 64 tests d'intégration `grand-prix-*` verts sans retouche, 36 unitaires grand-prix, 7 unitaires neufs (`class-game`). Doc : `docs/systeme/grand-prix.md` § Le serveur.
 - Non fait : `evaluation-attempts.ts` garde sa propre copie de `cryptoRandomInt` (hors périmètre).
+
+## Phase 0 de la PR 2 (base) — écrite le 2026-12-13, à valider
+
+Calquée sur le Grand Prix (`grand_prix_join`, `_start`, `_answer`, `_stop`, `_flag`) : une fonction réservée au serveur par geste, chacune verrouille la ligne de la bataille. Les noms (`czar_battles`…) seront fixés au code.
+
+**Lancer** (le prof, d'une série ou du panier ; la ligne est écrite par le serveur)
+
+- Nominal : classe 5e B, longueur normale, sablier 8 min → bataille « en attente », code `K7PX`, questions tirées.
+- Limite : la classe a déjà une bataille non finie → on y est ramené (comme le Grand Prix).
+- Erreur : classe d'un autre prof → refusé.
+
+**Rejoindre** (l'élève, par le code)
+
+- Nominal : un élève de la 5e B tape `K7PX` → il est inscrit, un bouclier de plus au tableau.
+- Limite : il rejoint deux fois (onglet rouvert) → même place, rien de neuf.
+- Erreur : élève d'une autre classe, code inconnu, prof → refusé. **Bataille déjà commencée → Q1.**
+
+**Départ** (le prof)
+
+- Nominal : 26 élèves inscrits, normale → le Czar a 26 × 5 = 130 PV, figés ; le sablier part (fin = départ + 8 min, écrite en base).
+- Limite : **nombre minimal d'élèves → Q2.**
+- Erreur : départ donné deux fois → la 2ᵉ fois refusée, rien ne change.
+
+**Répondre** (l'élève ; le serveur corrige)
+
+- Nominal juste : −1 PV (130 → 129), « 1 coup » de plus dans son bilan, question suivante.
+- Nominal faux : aucun PV rendu, l'élève attend 3 s avec la correction.
+- Victoire : le coup qui fait tomber le Czar à 0 finit la bataille (victoire) ; une réponse qui arrive après → « bataille finie », rien n'est compté.
+- Limite : double envoi de la même réponse → comptée une seule fois. Réponse pendant les 3 s d'attente → refusée.
+- Erreur : la bataille n'est pas commencée, ou l'élève n'y est pas inscrit → refusé.
+- **Sablier vide** : le serveur sait l'heure de fin. Toute demande après cette heure (réponse, tableau du prof, écran de l'élève) termine la bataille en défaite si le Czar a encore des PV. **Réponse envoyée à 7 min 59 s qui arrive à 8 min 01 s → Q3.**
+- Chaque réponse laisse une trace dans le suivi de l'élève (nouveau lieu, à côté de `grand_prix`) et compte dans la réussite de sa question (justes / fausses, sans nom).
+
+**Arrêter** (le prof) : comme un sablier vide. Ex. : il reste 14 PV → défaite « Il ne restait que 14 PV ! » ; à 0 PV, c'est déjà une victoire. Bataille déjà finie → rien ne change.
+
+**Abandonner** (le prof) : la bataille est effacée tout de suite, sans bilan ; les traces des réponses restent (comme le Grand Prix).
+
+**Signaler** (l'élève) : mêmes règles que le Grand Prix (question en cours sautée, ni coup ni erreur, un rapport par question au nom du prof, jamais un nom d'élève).
+
+**Qui lit quoi** (question d'accès de l'ADR 0056, traduite en droits)
+
+- L'élève lit sa bataille (PV, heure de fin) et SA ligne (ses coups, ses réponses). Jamais celle d'un autre.
+- Le prof lit sa bataille (PV, état) mais **pas** la table des élèves inscrits : elle porte les coups de chacun. La liste « qui a rejoint » lui vient du serveur, noms seuls. La réussite par question, sans nom, lui vient aussi du serveur, à la fin.
+- Questions tirées : serveur seul. Personne d'autre (autre prof, admin, anon) : rien. Aucune écriture par un client.
+- Canal privé `czar:<id>` : reçu par le prof et les élèves inscrits, diffusé par le serveur seul. Annonces : élève rejoint (un nombre), départ, coup (PV restants), fin, signalement — jamais un identifiant d'élève.
+
+**Questions à David**
+
+- **Q1 — rejoindre en cours** : Léa arrive en retard, la bataille a commencé depuis 2 min. Reco : **elle peut rejoindre**, les PV du Czar ne bougent pas (elle aide la classe, personne n'est laissé de côté). Au Grand Prix c'est refusé, car les lignes d'arrivée sont figées.
+- **Q2 — combien d'élèves pour le départ** : le Grand Prix en exige 2 (une course seul n'a pas de sens). Reco : **1 suffit** (une classe de soutien à 3 élèves, dont 2 absents, peut jouer ; le Czar a alors 5 PV).
+- **Q3 — réponse juste après la fin du sablier** : Tom valide à 7 min 59 s, la réponse arrive à 8 min 01 s. Reco : **2 s de tolérance**, le coup compte (sinon un élève voit « juste » et le coup est perdu sans raison visible).
+- **Q4 — Grand Prix et bataille en même temps dans une classe** : Reco : **une seule partie ouverte par classe, tous jeux confondus** (sinon un élève a deux codes et deux jeux ouverts) ; lancer une bataille quand un Grand Prix n'est pas fini renvoie vers ce Grand Prix.
