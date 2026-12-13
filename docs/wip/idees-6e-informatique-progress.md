@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 2 (rangement et contenu) ouverte, audit sans finding bloquant._
+_Mis à jour le 2026-12-13, après #3936 et `db:migrate`._
 
-- **État** : brouillons créés en prod par David (4cdf6959 robot, 363058b7 lutin, 54fd68a7 tableur) ; migrations générées (rangement 20261213002020, contenu 20261213002024), tests d'intégration verts, rouges vidées · **Prochaine action** : PR 2 → merge → `migration list --linked` (nos 2 seules) → `db:migrate` → vérifier en prod → relecture de David dans `/dev/modeles` (brouillons `?noeud=` ; série de relecture pour les publiés) · **En attente de David** : rien avant `db:migrate` · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique-rangement`, `data/idees-6e-informatique-rangement`
+- **État** : migrations jouées en prod et vérifiées (3 brouillons rangés sur « Algorithmique > Préalgorithmique », 6-195 sur robot et lutin, tableur sans point ; a8ec4c14 6 variations / 21 specs, 94d75415 6 / 20) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`, `reviewed_at` > 2026-12-13), corriger, puis `publier-lot.ts --dir scripts/questions/idees-6e-informatique-neufs` en simulation, David lance `--publier` ; tableau de répartition (rubrique publiée, réservations levées), versement du journal · **En attente de David** : relecture dans `/dev/modeles?noeud=3854295b-677f-44bc-9eb2-9b5c717c81c8` (5 modèles du nœud ; nouvelles variations : a8ec4c14 v4–v6, 94d75415 v5–v6) · **Pièges en cours** : aucun · **Worktree / branche** : aucun (corrections → nouveau worktree sur `origin/main`)
 
 Page à cocher : https://claude.ai/artifact/4oxwtva7FgL8Fn1rzphoTP (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -73,3 +73,6 @@ Question d'accès de la migration : personne ne gagne d'accès, on range des mod
   exact, variations ajoutées à la fin seulement, aucun accès gagné ni perdu). Non bloquants : verrou bref de
   la coupure du trigger (borné par `lock_timeout`), rollback du rangement qui retire les tags sans revérifier
   (gabarit commun). Index des fixtures laissé par lint-staged remis d'accord avec le commit.
+
+- 2026-12-13 : #3936 mergée ; `migration list --linked` : nos 2 seules en attente ; `db:migrate` joué. Vérifié en
+  prod : nœud, tags (6-195 ×2, tableur sans point), a8ec4c14 6 var / 21 specs, 94d75415 6 / 20, publiés.
