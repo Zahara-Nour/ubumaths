@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR T41 + T42 en cours._
+_Mis à jour le 2026-12-13, après #3987._
 
-- **État** : #3979 mergée et migrée (T39, T40, L163, L174 barrés). Seconde PR (T41 + T42, migration `20261213112931`) : tests rouges vus puis verts, revues code + sécurité faites, rien de bloquant.
-- **Prochaine action** : revues → PR → CI → merge ; puis `db:migrate` (4 conditions) — d'abord une **mesure prod** que le MCP n'a pas pu faire (jeton absent) : nombre de conversations à deux entre élèves et de messages, groupes dont le créateur n'est pas prof/admin ; puis barrer T41 / T42 au registre et archiver ce journal.
-- **En attente de David** : rien. Décisions (2026-12-13, « je suis tes recos ») : T41 = lecture directe des conversations à deux entre élèves coupée pour prof et admin (signalement seulement), chats de groupe gardés ; T42 = le prof ne supprime qu'un message d'élève, partout ; message sans auteur : admin seul (comme `review_report`).
-- **Pièges en cours** : la branche « à deux » des policies SELECT était déjà morte (sous-requête sur `conversation_participants` sous la RLS du prof) ; T41 ne retire donc rien en pratique. Par un UPDATE direct, personne ne remplit `deleted_at` (la nouvelle ligne ne passe plus la SELECT) : la policy UPDATE T42 ne sert qu'à la marque.
-- **Worktree / branche** : `ubumaths-wt-ecarts-rgpd-acces-messages` · `fix/ecarts-rgpd-acces-messages`.
+- **État** : #3987 (T41 + T42, migration `20261213112931`) mergée ; migration **pas encore jouée en prod**. Worktree retiré.
+- **Prochaine action** : `db:migrate` de `20261213112931` (4 conditions réunies) — **bloqué** : 3 autres migrations d'autres sessions attendent aussi (`20261213113034` grand-prix, `20261213113114` et `20261213113603` questions) et `db:migrate` pousse tout ; attendre leur `db:migrate` ou l'accord de David pour `--include-all`. Avant : mesure prod (MCP sans jeton). Puis barrer T41 / T42 au registre, archiver ce journal.
+- **En attente de David** : (1) jouer les 4 migrations ensemble ? (2) hors lot : un marquage automatique (onglet « Messages marqués », conversation à deux entre élèves) vaut-il un signalement pour T41 ? ; bouton « Supprimer » montré au prof sur un message d'admin (403) ; export RGPD sans les messages d'une conversation quittée.
+- **Pièges en cours** : branche « à deux » des policies déjà morte (RLS de `conversation_participants`) ; UPDATE direct de `deleted_at` refusé à tous (policy SELECT).
+- **Worktree / branche** : aucun.
 
 ## Seconde PR : T41 + T42 (2026-12-13)
 
