@@ -1,0 +1,422 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Faire des parts égales : la division",
+		"id": "b4817adc-7ae3-4f6c-b9e6-04fd00c67251"
+	},
+	"grade": "6",
+	"niveauxAcceptes": ["CM2"],
+	"niveauxPreparation": ["CM1", "CM2"],
+	"series": [
+		{
+			"title": "6e · Division euclidienne · Cours",
+			"series_type": "course",
+			"notion": "division euclidienne",
+			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
+			"group_name": "Division euclidienne",
+			"part_name": "Division euclidienne",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "L'égalité de la division euclidienne",
+					"templateId": "c04b78f8-04ab-46e9-b8c9-cc330fb84b19",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : la division euclidienne et ses quatre nombres",
+					"templateId": "0842eebd-ab82-4104-a3e4-2e4c28c9b8ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la division euclidienne",
+					"templateId": "7048083d-c33b-4275-a1f8-1ec91e961f2d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Division euclidienne · Méthodes",
+			"series_type": "methods",
+			"notion": "division euclidienne",
+			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
+			"group_name": "Division euclidienne",
+			"part_name": "Division euclidienne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : prévoir le nombre de chiffres du quotient avant de poser",
+					"templateId": "a077fd29-19aa-4d11-8d65-a39d08cb065f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier le résultat d'une division euclidienne",
+					"templateId": "595b954a-8134-44b2-922c-9d2077acb694",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Division euclidienne · Applications",
+			"series_type": "applications",
+			"notion": "division euclidienne",
+			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
+			"group_name": "Division euclidienne",
+			"part_name": "Division euclidienne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "L'égalité de la division euclidienne",
+					"templateId": "c04b78f8-04ab-46e9-b8c9-cc330fb84b19",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Poser une division euclidienne",
+					"templateId": "3c9284c5-2277-4b95-956e-c2d287b9d077",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de division euclidienne · Méthodes",
+			"series_type": "methods",
+			"notion": "division euclidienne",
+			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
+			"group_name": "Problèmes de division euclidienne",
+			"part_name": "Division euclidienne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : répondre par le quotient, le quotient plus 1 ou le reste",
+					"templateId": "1f76360a-d863-4f76-9e94-0dd6ecea7e66",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : reconnaître une division euclidienne dans un problème",
+					"templateId": "c98c7039-53fb-42bf-bfe8-f0a46461dbba",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de division euclidienne · Problèmes",
+			"series_type": "problems",
+			"notion": "division euclidienne",
+			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
+			"group_name": "Problèmes de division euclidienne",
+			"part_name": "Division euclidienne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes de division euclidienne",
+					"templateId": "3f4bacc6-2ee4-48c7-8ea4-e5ac52af62d4",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Division euclidienne · Bilan",
+			"series_type": "review",
+			"notion": "division euclidienne",
+			"notion_node_id": "52e22cd5-41f6-42fc-b5b7-024e84a89e9e",
+			"group_name": null,
+			"part_name": "Division euclidienne",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "L'égalité de la division euclidienne",
+					"templateId": "c04b78f8-04ab-46e9-b8c9-cc330fb84b19",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Poser une division euclidienne",
+					"templateId": "3c9284c5-2277-4b95-956e-c2d287b9d077",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Problèmes de division euclidienne",
+					"templateId": "3f4bacc6-2ee4-48c7-8ea4-e5ac52af62d4",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la division euclidienne",
+					"templateId": "7048083d-c33b-4275-a1f8-1ec91e961f2d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : prévoir le nombre de chiffres du quotient avant de poser",
+					"templateId": "a077fd29-19aa-4d11-8d65-a39d08cb065f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier le résultat d'une division euclidienne",
+					"templateId": "595b954a-8134-44b2-922c-9d2077acb694",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : répondre par le quotient, le quotient plus 1 ou le reste",
+					"templateId": "1f76360a-d863-4f76-9e94-0dd6ecea7e66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : reconnaître une division euclidienne dans un problème",
+					"templateId": "c98c7039-53fb-42bf-bfe8-f0a46461dbba",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Diviser un décimal par un entier · Cours",
+			"series_type": "course",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Diviser un décimal par un entier",
+			"part_name": "Division décimale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : diviser un nombre décimal par un nombre entier",
+					"templateId": "9d8abf2a-b78d-4050-bb25-d098fd372e97",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la division décimale",
+					"templateId": "f94749ab-1eb4-4eca-9ffc-d8fa7c5cf707",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Diviser un décimal par un entier · Méthodes",
+			"series_type": "methods",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Diviser un décimal par un entier",
+			"part_name": "Division décimale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : continuer une division après la virgule",
+					"templateId": "37e0a7f4-d4d1-400d-89cc-9a73e1077455",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes de la division d'un décimal par un entier",
+					"templateId": "33ea5b73-012f-44b8-92e9-62941e9cf552",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier un quotient par une multiplication",
+					"templateId": "65422e1d-d7e2-46fa-86b0-b82df875717a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Diviser un décimal par un entier · Applications",
+			"series_type": "applications",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Diviser un décimal par un entier",
+			"part_name": "Division décimale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "7f0fbff0-88ee-41b7-962c-8ddeb3880a9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser un décimal par un entier",
+					"templateId": "26aceb03-fb1c-4088-9bf3-f4754fc2d1aa",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Poser une division décimale : dividende décimal",
+					"templateId": "d6415687-a82d-40dc-affd-1ef7f0ac37c1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Poser une division décimale : dividende entier",
+					"templateId": "dfb52584-0f74-460e-acd3-7a6c6c6007f7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de division décimale · Méthodes",
+			"series_type": "methods",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Problèmes de division décimale",
+			"part_name": "Division décimale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir entre division euclidienne et division décimale",
+					"templateId": "62178135-7893-49e3-82e3-08eff3ca312a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : diviser ou multiplier dans un problème de prix",
+					"templateId": "521c3ec8-d21c-4dde-b156-8436ab7d4038",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de division décimale · Problèmes",
+			"series_type": "problems",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Problèmes de division décimale",
+			"part_name": "Division décimale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes de partage décimal",
+					"templateId": "87cfa41b-cd8c-4b53-9150-78f91dd71702",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Division décimale · Bilan",
+			"series_type": "review",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": null,
+			"part_name": "Division décimale",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "7f0fbff0-88ee-41b7-962c-8ddeb3880a9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser un décimal par un entier",
+					"templateId": "26aceb03-fb1c-4088-9bf3-f4754fc2d1aa",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problèmes de partage décimal",
+					"templateId": "87cfa41b-cd8c-4b53-9150-78f91dd71702",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 3, 4]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la division décimale",
+					"templateId": "f94749ab-1eb4-4eca-9ffc-d8fa7c5cf707",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : continuer une division après la virgule",
+					"templateId": "37e0a7f4-d4d1-400d-89cc-9a73e1077455",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes de la division d'un décimal par un entier",
+					"templateId": "33ea5b73-012f-44b8-92e9-62941e9cf552",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier un quotient par une multiplication",
+					"templateId": "65422e1d-d7e2-46fa-86b0-b82df875717a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir entre division euclidienne et division décimale",
+					"templateId": "62178135-7893-49e3-82e3-08eff3ca312a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : diviser ou multiplier dans un problème de prix",
+					"templateId": "521c3ec8-d21c-4dde-b156-8436ab7d4038",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · La division au CM1 et au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Problèmes multiplicatifs : partage exact",
+					"templateId": "e55366fc-b2f5-4b37-9938-6a8a01938829",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Problèmes de partage avec un reste",
+					"templateId": "b3771f79-7df9-4a4a-b03b-5d8ae11ba6d1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Poser une division euclidienne",
+					"templateId": "4b666c28-0357-41b6-ae08-daae13ac0642",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser par $4$",
+					"templateId": "1f2d5097-9ae3-4914-814a-5cfea9c568fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la moitié d'un nombre décimal",
+					"templateId": "3437286f-3395-4d36-adf5-e760097305a8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
