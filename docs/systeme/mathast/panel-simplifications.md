@@ -164,12 +164,12 @@ la colonne `simplify` ni `cleanest` telles quelles. Quatre familles de calculs d
 complexes par le conjugué (`(3+i)/(2−i)` → `1 + i`), racine chassée d'un dénominateur a ± b par la
 quantité conjuguée (`1/(√2−1)` → `1 + √2`, `2/(√3+1)` → `√3 − 1`), valeurs remarquables d'arcsin,
 arccos, arctan (`arctan(1)` → `π/4`), factorielles et binomiaux (`10!/6!` → `5040`) ; chaque
-famille finit sur la réponse de `simplify` ou s'abstient (`20!`, `1/∛2`, `arctan(2)` restent ;
+étape est vérifiée égale à l'entrée, et chaque famille s'abstient au-delà de ses seuils écrits (`16!`, `20!`, `1/∛2`, `arctan(2)` restent ; une racine n'est chassée que si la réponse coûte moins que l'écriture tapée ;
 `arcsin(2)` et `(1,5)!` aussi, avec une note de l'Atelier qui dit pourquoi). Sans étape du moteur
 pédagogique, l'expression reste écrite, sauf un calcul de nombres (`binom(2, 5)` → `0` ;
 `1 − 1/e` et `0,5π` restent) : la
 colonne `simplify` n'est plus montrée en repli (`without-steps.ts`, chantier fusion-moteurs,
-2026-12-13, ADR 0007) ; un calcul interne la demande (`withoutSteps: 'computed'`). Le calcul du bouton est fini sous condition
+2026-12-13, ADR 0007) : un calcul de nombres se montre par sa valeur exacte (`evaluate` + `exactValueToShow`, `i³` → `−i`), jamais mis au même dénominateur ; un calcul interne demande la forme réduite (`withoutSteps: 'computed'`, `reducedUnderCondition`). `simplify()` n'est plus appelé par `.simplifier` (PR 4 du chantier fusion-moteurs) : le bouton sans étape vient de `reducedUnderCondition`, et quatre familles du bouton ont leurs étapes — factoriser puis simplifier un facteur à racine, y compris opposé ou proportionnel (`(x²−2)/(√2−x)` → `−x − √2`, pour x ≠ √2), racine au dénominateur (`x/√x` : `x = (√x)²` → `√x`, pour x > 0), `exp-n-ln-inverse` (`exp(2 ln x)` → `x²`, pour x > 0). Le calcul du bouton est fini sous condition
 (`finish.ts`, 2026-11-29 : `ln(6x) − ln(2x)` → `ln 3`, pour x > 0) et `e^{ln a} = a` se lit
 avant l'intérieur (`e^{\ln(x^2)}` → `x^2` sans passer par `2 ln x`, L63). Hors panel : aucune
 ligne ci-dessus ne change.
