@@ -15,7 +15,7 @@ couvre:
   - 'src/routes/(public)/automaths/panier/__tests__/panier-grand-prix.svelte.test.ts'
   - e2e/verifs/grand-prix.spec.ts
   - e2e/verifs/grand-prix-b3.spec.ts
-verifie: 2026-12-12
+verifie: 2026-12-13
 ---
 
 # Le Grand Prix de Phynances — course de chevaux en classe
@@ -67,7 +67,12 @@ erreur. Chaque jeu y passe ses erreurs (`GameErrors`) : le Grand Prix lève touj
 
 **Une seule partie ouverte par classe, Bataille contre le Czar comprise** (décision de David du
 2026-12-13, ADR 0056) : le trigger `class_game_one_open_per_class` refuse (`23P01`) une course
-quand la classe a une bataille non finie ([base-de-donnees.md](base-de-donnees.md)).
+quand la classe a une bataille non finie ([base-de-donnees.md](base-de-donnees.md)). `launchRace`
+le vérifie avant de tirer les questions, et traduit aussi le `23P01` d'un lancement simultané :
+**409 « Cette classe a une bataille contre le Czar en cours »**, avec `openGame: { kind: 'czar', id }`
+(l'écran peut y renvoyer). Une bataille au sablier vide depuis plus de 2 s ne bloque pas : le
+trigger la termine avant l'insertion. La bataille fait de même dans l'autre sens
+(`openGame: { kind: 'grand_prix', id }`).
 
 Écritures en service_role par les fonctions `grand_prix_*` (verrou de la course). Chaque réponse
 laisse une trace `skill_attempts` au lieu `grand_prix` et une révision (FSRS), comme les autres
@@ -87,6 +92,8 @@ annonce de fin sans relecture). Les deux sont réservées à `service_role`.
 accès le 2026-12-12) : le navigateur n'envoie que le rang ; le serveur compose le rapport
 (`src/lib/server/grand-prix/flag-report.ts` : modèle et lien de son éditeur, graine de la ligne
 tirée, variation, variables, énoncé, réponse attendue, course et rang) et `grand_prix_flag` l'écrit.
+Le même `composeFlagReport` sert à la Bataille contre le Czar (`game: 'czar'` : « Bataille contre
+le Czar » dans le titre, `source: 'czar'` et `battleId` dans le contexte ; Grand Prix par défaut).
 **Un rapport par question tirée** (un tour suivant compte sur le même), catégorie « Erreur de
 contenu », **auteur : le prof de la course** (l'élève relirait graine et réponse attendue dans « Mes
 rapports ») ; un élève compte une fois par question ; titre « … (N élèves) », jamais un nom. Rang
@@ -145,7 +152,8 @@ prof réessayait en vain d'arrêter une course.
 
 ## Annonces
 
-`announce.ts` diffuse sur le canal privé `grand-prix:<id>` (REST Realtime, `private: true`) :
+`announce.ts` diffuse sur le canal privé `grand-prix:<id>` (REST Realtime, `private: true`, par
+l'annonceur commun aux jeux de classe `src/lib/server/class-game/announce.ts`, typé par jeu) :
 `rider_joined`, `started`, `strides`, `finished`, `abandoned`, `flagged` (nombre de signalements
 de la course, sans rang) — jamais un identifiant d'élève ni une
 réponse. Non bloquantes ; elles peuvent arriver dans le désordre : un écran garde le **maximum** des

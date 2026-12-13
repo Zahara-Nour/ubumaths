@@ -32,7 +32,7 @@
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp,
- *          geometrie-reperee-erreurs-1spe
+ *          geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -368,6 +368,21 @@ const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
 	'f6c423de-acdf-4e7e-a622-feabdb289cce' // 1_SPE « Distance d'un point à une droite »
 ];
 
+/** Erreurs prévues de 10 modèles publiés repris dans les séries de « Développer et factoriser » (3e,
+ *  chantier series-3e-calcul-litteral, phase 0 validée par David le 2026-12-13) */
+const CALCUL_LITTERAL_ERREURS_3: readonly string[] = [
+	'1703620c-ceb3-48ec-bc08-de90d54086a1', // 3 « Développer un double produit »,
+	'18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a', // 3 « Développer (a + b)² et (a − b)² »,
+	'32cf5766-85eb-46c0-8885-4b6a00ee8a97', // 3 « Développer $(a+b)(a-b)$ »,
+	'843c3186-afc6-4ccd-83f7-beab64d3e420', // 3 « Déterminer l'opposé d'une expression »,
+	'962da675-6cde-45c9-9ba4-56d96a2be9c6', // 3 « Plusieurs variables »,
+	'a6a6c491-be89-4a81-8a9d-6412c2396f2d', // 3 « Développer $(a+b)(a-b)$ »,
+	'bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c', // 3 « Programmes de calcul équivalents »,
+	'c32ebff9-7e10-400e-bc06-c376f6991ea8', // 3 « Enlever les parenthèses »,
+	'dcaabf69-d84c-4498-a0d3-4584d5972cd4', // 3 « Factoriser avec un facteur commun »,
+	'ff9bb2fb-9104-43af-98a8-344df090f716' // 3 « Factoriser $a^2-b^2$ »
+];
+
 /** Erreurs prévues de 44 modèles publiés repris dans les séries de la loi binomiale (Tle comp.,
  *  chantier series-tcomp-binomiale, phase 0 validée par David le 2026-12-13) */
 const BINOMIALE_ERREURS_TCOMP: readonly string[] = [
@@ -491,6 +506,10 @@ const LOTS: Record<string, Lot> = {
 	'geometrie-reperee-erreurs-1spe': {
 		dossier: 'scripts/questions/1spe-series-geometrie-reperee-erreurs',
 		cibles: GEOMETRIE_REPEREE_ERREURS_1SPE
+	},
+	'calcul-litteral-erreurs-3': {
+		dossier: 'scripts/questions/3-series-calcul-litteral-publies',
+		cibles: CALCUL_LITTERAL_ERREURS_3
 	}
 };
 

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3989._
+_Mis à jour le 2026-12-13, après #4002._
 
-- **État** : PR 1 (#3982) et PR 2 (#3989, base) mergées ; migration `20261213113628_czar_base.sql` **jouée en prod** (`db:migrate` du 2026-12-13). Aucune route encore : personne ne peut créer de bataille.
-- **Prochaine action** : PR 3 (serveur : routes lancer, rejoindre, répondre, arrêter, abandonner, signaler ; annonces sur le canal). Worktree `../ubumaths-wt-boss-serveur` (branche `feat/boss-serveur`), puis phase 0 en français, validée par David avant le code.
+- **État** : PR 1 (#3982), PR 2 (#3989, base, en prod) et PR 3 (#4002, serveur : `src/lib/server/czar/`, routes `/api/czar/**`, doc `docs/systeme/bataille-czar.md`) mergées. Rien en prod côté code tant que `deploy:prod` n'est pas demandé ; aucun écran encore.
+- **Prochaine action** : PR 4 (écrans : carte dans « Lancer », série et panier ; tableau projeté ; page `/czar` de l'élève). Worktree `../ubumaths-wt-boss-ecrans` (branche `feat/boss-ecrans`), puis phase 0 en français validée par David avant le code. Maquette : https://claude.ai/artifact/QGryksAira2eyRSpf5nABS.
 - **En attente de David** : rien.
-- **Pièges pour la PR 3** : le lancement du Grand Prix (`race.ts`, insertion) doit traiter `23P01` (bataille ouverte dans la classe), sinon 500 ; le lancement de la bataille aussi (Grand Prix ouvert). Insérer TOUTES les `question_count` lignes de `czar_questions` (le `%` les suppose). Zod : `position` et verdict obligatoires (la base rend `invalid` sinon). `recordGameAnswer` : élargir `ServerTraceColumns['place']` à `'czar'` (union élargie). Le prof ne lit pas `czar_fighters` : « qui a rejoint » par le serveur. Ne jamais montrer les traces `czar` comme un bilan de bataille par élève. Tableau et `/me` : appeler `czar_settle` (termine au sablier vide).
-- **Worktree / branche** : aucun (celui de la PR 2 est retiré).
+- **Pièges pour la PR 4** : le téléphone n'affiche aucune barre de vie (la réponse ne porte pas les PV) ; chaque écran compte jusqu'à `endsAt` + 2 s puis relit (`/api/czar/[id]` ou `/me`), l'annonce de fin n'arrive que si quelqu'un relit ; 409 au lancement avec `openGame: { kind, id }` → lien vers l'autre partie ; bilan de l'élève = coups + erreurs (pas de liste des questions manquées) ; classes proposées : `loadGrandPrixClasses` réutilisable. Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
+- **Worktree / branche** : aucun (celui de la PR 3 est retiré).
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
@@ -134,3 +134,31 @@ Calquée sur le Grand Prix (`grand_prix_join`, `_start`, `_answer`, `_stop`, `_f
 - Tests : `tests/integration/czar-base.test.ts` (14), `czar-serveur.test.ts` (26) ; rouges sans la migration (20 échecs + 14 sautés), verts avec ; 64 tests Grand Prix toujours verts.
 - Revue de code (Opus) : I1 corrigé (une bataille au sablier vide non relue bloquait la classe → le trigger la termine d'abord), heures lues après le verrou, fin datée du sablier pendant la tolérance (arrêt, victoire), tests durcis (coups simultanés, marge Q3). Non retenu : M4 (question signalée qui revient au tour suivant ne se saute plus) = règle du Grand Prix du 2026-12-12, gardée.
 - Audit sécurité : aucun bloquant. Corrigé : arguments NULL (`invalid`), `czar_lock_settled` dans le test 42501, lanceur = rôle prof (`classes` n'a pas de `teacher_id`, mono-professeur). Accepté comme au Grand Prix : un élève archivé en cours de bataille continue de jouer jusqu'à la fin.
+
+## Phase 0 de la PR 3 (serveur) — proposée le 2026-12-13
+
+Calquée sur les routes du Grand Prix (`src/routes/api/grand-prix/`), sous `src/routes/api/czar/` ; module `src/lib/server/czar/` (lancer, rejoindre, répondre, relire, arrêter, abandonner, signaler, annonces). Aucun écran (PR 4).
+
+- **Lancer** (prof ; série ou panier, classe, longueur courte/normale/longue, sablier 5/8/12 min). Nominal : 5e B, normale, 8 min → bataille « en attente », code `K7PX`, 120 questions tirées (comme le Grand Prix, les tours reprennent la série). Limite : la 5e B a déjà une bataille non finie → on y est ramené ; elle a un Grand Prix non fini → réponse « Grand Prix ouvert » avec son adresse (Q4 de la PR 2), et le Grand Prix fait de même dans l'autre sens (aujourd'hui : erreur 500). Erreur : classe inconnue, série sans question corrigeable, élève → refusé.
+- **Rejoindre** (élève, par le code, sur `/czar`). Nominal : un bouclier de plus au tableau (annonce : nombre d'inscrits). Limite : déjà inscrit → même place ; bataille commencée → il entre quand même. Erreur : autre classe, prof, code inconnu, bataille finie → refusé avec une phrase.
+- **Départ** (prof). Nominal : 26 inscrits, normale → 130 PV, sablier parti (annonce : PV, heure de fin). Erreur : aucun inscrit, départ déjà donné → refusé.
+- **Répondre** (élève ; le serveur corrige). Juste → « −1 PV au Czar ! », question suivante (annonce au tableau : PV restants). Faux → la correction, 3 s d'attente, rien d'annoncé. Coup qui met le Czar à 0 → victoire (annonce de fin). Double envoi → compté une fois. Après la fin → « la bataille est finie », rien compté. Chaque réponse va dans le suivi (lieu `czar`).
+- **Relire** : tableau du prof (état, PV, heure de fin, nombre d'inscrits, signalements ; jamais un nom) et état de l'élève (question en cours, attente, bilan à la fin : coups portés, erreurs, questions manquées). Les deux terminent la bataille au sablier vide (`czar_settle`) et l'annoncent.
+- **Arrêter** (prof) : défaite s'il reste des PV (« Il ne restait que 14 PV ! »), annoncée. **Abandonner** : effacée, annonce « abandonnée », traces gardées. **Questions difficiles** (prof, bataille finie) : réussite par question sans nom, comme au Grand Prix.
+- **Signaler** (élève) : comme au Grand Prix (question sautée, rapport au nom du prof, annonce : nombre de signalements).
+
+**Questions à David (PR 3)**
+
+- **Q1 — « qui a rejoint »** : l'ADR permet au prof de voir les noms, mais le tableau est projeté. Reco : **pas de noms dans la PR 3**, le tableau compte les boucliers (comme le Grand Prix, où le prof ne voit que des noms de course).
+- **Q2 — erreurs au tableau** : Reco : **seuls les coups justes sont annoncés** ; une erreur n'apparaît nulle part au tableau, même sans nom.
+
+**Validé par David le 2026-12-13** (« je valide ») : comportements ci-dessus, Q1 aucun nom (compteur de boucliers), Q2 seuls les coups justes annoncés.
+
+## PR 3 — serveur (2026-12-13)
+
+- `src/lib/czar/rules.ts` (longueurs, sabliers, annonces `CzarEvents`, canal `czar:<id>`) ; `src/lib/server/czar/battle.ts` (lancer, rejoindre, état de l'élève, départ, arrêt, abandon, tableau, questions difficiles, répondre, signaler), `announce.ts`, `http.ts` ; `src/lib/server/validation/czar.ts` ; routes `src/routes/api/czar/**` (calquées sur le Grand Prix).
+- Annonceur commun extrait : `src/lib/server/class-game/announce.ts` (le Grand Prix l'utilise, ses tests inchangés). Rapport de signalement : option `game: 'czar'` dans `flag-report.ts`.
+- Grand Prix : lancement refusé (409, `openGame: { kind: 'czar', id }`) quand une bataille est ouverte dans la classe, au lieu de la 500 du trigger (23P01) ; une bataille au sablier vide ne bloque pas.
+- **Écart avec la phase 0** : j'avais écrit « bilan : coups, erreurs, questions manquées ». Les questions manquées d'un élève ne sont gardées nulle part (le Grand Prix non plus) : le bilan = coups + erreurs ; la correction se voit pendant les 3 s d'attente. À signaler à David.
+- Preuves : `czar-parcours.test.ts` 14 verts ; avec `czar-base`, `czar-serveur` et les 4 fichiers Grand Prix : 100 verts. Unitaires : 47 verts (dont 4 neufs). `types:cliquet` tenu, `check:incremental` 0 erreur.
+- **Revues** : code (Opus) — corrigés : fin au sablier vide annoncée (comme la phase 0 le disait), aussi quand c'est une réponse qui la constate ; double envoi SIMULTANÉ testé ; échec d'effacement et titre illisible journalisés ; test d'abandon qui prouve vraiment les traces gardées. Sécurité (Opus) — aucun bloquant ; ajoutés : refus testés pour un élève de la classe non inscrit et un élève hors classe (répondre, signaler, état) ; `/me` vérifie l'inscription AVANT de terminer la bataille. Accepté comme en PR 2 : un élève retiré de la classe en cours de bataille joue jusqu'à la fin ; questions qui reviennent avec la même graine au-delà de 120 (tour suivant).

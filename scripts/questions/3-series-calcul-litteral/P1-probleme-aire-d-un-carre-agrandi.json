@@ -1,0 +1,212 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Problème : de combien l'aire d'un carré change-t-elle ?",
+	"description": "Augmentation (x + k)² − x² ou diminution x² − (x − k)² de l'aire d'un carré (erreurs : double produit oublié, k non élevé au carré, signe, facteur 2)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un carré a des côtés de $x$ cm. On allonge chacun de ses côtés de ${{k}}$ cm.\n\nDe combien son aire augmente-t-elle ? Exprime cette augmentation en fonction de $x$, sous forme développée et réduite (une expression qu'on peut encore réduire est refusée).\n\n$?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}x+{{eval:k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^2}}",
+							"message": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{eval:2*k}}x+{{k}}",
+							"message": "Le dernier terme est le carré du nombre ajouté ou retiré : il faut l'élever au carré.",
+							"label": "Dernier terme non élevé au carré"
+						},
+						{
+							"answer": "{{k}}x+{{eval:k^2}}",
+							"message": "Dans le double produit $2ab$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Nouvelle aire : $(x+{{k}})^2=x^2+{{eval:2*k}}x+{{eval:k^2}}$.",
+					"Augmentation : $(x+{{k}})^2-x^2=x^2+{{eval:2*k}}x+{{eval:k^2}}-x^2=\\textcolor{{{color:primary.0}}}{{{eval:2*k}}x+{{eval:k^2}}}$ cm²."
+				]
+			},
+			"hint": "Écris la nouvelle aire, puis retranche l'ancienne."
+		},
+		{
+			"statement": "Un carré a des côtés de $x$ cm, avec $x>{{k}}$. On raccourcit chacun de ses côtés de ${{k}}$ cm.\n\nDe combien son aire diminue-t-elle ? Exprime cette diminution en fonction de $x$, sous forme développée et réduite (une expression qu'on peut encore réduire est refusée).\n\n$?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}x-{{eval:k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^2}}",
+							"message": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{eval:2*k}}x+{{eval:k^2}}",
+							"message": "Le « $-$ » devant $(x-{{k}})^2$ change le signe de tous ses termes, $+{{eval:k^2}}$ compris.",
+							"label": "Signe du dernier terme"
+						},
+						{
+							"answer": "{{k}}x-{{eval:k^2}}",
+							"message": "Dans le double produit $2ab$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Nouvelle aire : $(x-{{k}})^2=x^2-{{eval:2*k}}x+{{eval:k^2}}$.",
+					"Diminution : $x^2-(x-{{k}})^2=x^2-x^2+{{eval:2*k}}x-{{eval:k^2}}=\\textcolor{{{color:primary.0}}}{{{eval:2*k}}x-{{eval:k^2}}}$ cm²."
+				]
+			},
+			"hint": "Écris la nouvelle aire, puis retranche-la de l'ancienne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : k = 3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6x+9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : ordre libre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["9+6x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : non réduit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["(x+3)^2-x^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés."
+			}
+		},
+		{
+			"description": "Erreur : 3 non élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme est le carré du nombre ajouté ou retiré : il faut l'élever au carré."
+			}
+		},
+		{
+			"description": "Erreur : facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "v1 : k = 2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["4x-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés."
+			}
+		},
+		{
+			"description": "Erreur : signe du dernier terme",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["4x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le « $-$ » devant $\\left( x - 2 \\right)^2$ change le signe de tous ses termes, $+4$ compris."
+			}
+		},
+		{
+			"description": "Erreur : facteur 2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		}
+	]
+}

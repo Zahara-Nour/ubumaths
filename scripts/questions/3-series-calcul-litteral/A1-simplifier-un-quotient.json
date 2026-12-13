@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > écriture simplifiée",
+		"point": "3-012"
+	},
+	"title": "Simplifier un quotient d'expressions littérales",
+	"description": "Simplifier 12x²/(4x), 6ab/(9a), 15x/(10x²) (erreurs : lettre non simplifiée, nombres soustraits, quotient inversé)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Simplifie l'écriture (les lettres ne valent pas $0$). Écris le résultat sous la forme la plus simple : une fraction qu'on peut encore simplifier est refusée.\n\n$$\\dfrac{12x^2}{4x}$$\n\n$?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3x",
+					"expectedErrors": [
+						{
+							"answer": "3x^2",
+							"message": "Tu n'as simplifié que les nombres : il faut aussi simplifier $x^2$ par $x$.",
+							"label": "x non simplifié"
+						},
+						{
+							"answer": "8x",
+							"message": "Tu as soustrait les nombres : dans un quotient, on divise.",
+							"label": "Nombres soustraits"
+						},
+						{
+							"answer": "3",
+							"message": "$x^2=x\\times x$ : en simplifiant par $x$, il reste un facteur $x$ au numérateur.",
+							"label": "Tous les x simplifiés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{12x^2}{4x}=\\dfrac{3\\times 4\\times x\\times x}{4\\times x}$.",
+					"On simplifie par $4$ et par $x$ : $\\textcolor{{{color:primary.0}}}{3x}$."
+				]
+			},
+			"hint": "Écris le numérateur et le dénominateur comme des produits de facteurs, puis simplifie les facteurs communs : les nombres d'un côté, les lettres de l'autre."
+		},
+		{
+			"statement": "Simplifie l'écriture (les lettres ne valent pas $0$). Écris le résultat sous la forme la plus simple : une fraction qu'on peut encore simplifier est refusée.\n\n$$\\dfrac{6ab}{9a}$$\n\n$?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{2b}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{2ab}{3}",
+							"message": "Tu as oublié de simplifier par $a$ : il est au numérateur et au dénominateur.",
+							"label": "a non simplifié"
+						},
+						{
+							"answer": "\\frac{3b}{2}",
+							"message": "Tu as inversé le quotient : le dénominateur reste en bas.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "-3b",
+							"message": "Tu as soustrait les nombres : dans un quotient, on divise.",
+							"label": "Nombres soustraits"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{6ab}{9a}=\\dfrac{2\\times 3\\times a\\times b}{3\\times 3\\times a}$.",
+					"On simplifie par $3$ et par $a$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{2b}{3}}$."
+				]
+			},
+			"hint": "Écris le numérateur et le dénominateur comme des produits de facteurs, puis simplifie les facteurs communs : les nombres d'un côté, les lettres de l'autre."
+		},
+		{
+			"statement": "Simplifie l'écriture (les lettres ne valent pas $0$). Écris le résultat sous la forme la plus simple : une fraction qu'on peut encore simplifier est refusée.\n\n$$\\dfrac{15x}{10x^2}$$\n\n$?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{3}{2x}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{2x}{3}",
+							"message": "Tu as inversé le quotient : le dénominateur reste en bas.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "\\frac{3x}{2}",
+							"message": "$x^2=x\\times x$ est au dénominateur : après simplification, le $x$ qui reste est en bas.",
+							"label": "x au numérateur"
+						},
+						{
+							"answer": "\\frac{3}{2}",
+							"message": "$x^2=x\\times x$ : en simplifiant par $x$, il reste un facteur $x$ au dénominateur.",
+							"label": "Tous les x simplifiés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{15x}{10x^2}=\\dfrac{3\\times 5\\times x}{2\\times 5\\times x\\times x}$.",
+					"On simplifie par $5$ et par $x$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{3}{2x}}$."
+				]
+			},
+			"hint": "Écris le numérateur et le dénominateur comme des produits de facteurs, puis simplifie les facteurs communs : les nombres d'un côté, les lettres de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 3x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : non simplifié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{3x^2}{x}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : x non simplifié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as simplifié que les nombres : il faut aussi simplifier $x^2$ par $x$."
+			}
+		},
+		{
+			"description": "Erreur : nombres soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["8x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les nombres : dans un quotient, on divise."
+			}
+		},
+		{
+			"description": "Erreur : tous les x simplifiés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2=x\\times x$ : en simplifiant par $x$, il reste un facteur $x$ au numérateur."
+			}
+		},
+		{
+			"description": "v1 : 2b/3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2b}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : 2/3 b",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2}{3}b"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : non simplifié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2ab}{3a}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : a non simplifié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2ab}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de simplifier par $a$ : il est au numérateur et au dénominateur."
+			}
+		},
+		{
+			"description": "Erreur : quotient inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{3b}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : le dénominateur reste en bas."
+			}
+		},
+		{
+			"description": "Erreur : nombres soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-3b"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les nombres : dans un quotient, on divise."
+			}
+		},
+		{
+			"description": "v2 : 3/(2x)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{3}{2x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : fraction non irréductible",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{6}{4x}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			}
+		},
+		{
+			"description": "Erreur : quotient inversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{2x}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : le dénominateur reste en bas."
+			}
+		},
+		{
+			"description": "Erreur : x au numérateur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{3x}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2=x\\times x$ est au dénominateur : après simplification, le $x$ qui reste est en bas."
+			}
+		},
+		{
+			"description": "Erreur : tous les x simplifiés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2=x\\times x$ : en simplifiant par $x$, il reste un facteur $x$ au dénominateur."
+			}
+		}
+	]
+}
