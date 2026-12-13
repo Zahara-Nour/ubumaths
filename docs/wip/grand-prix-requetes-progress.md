@@ -10,12 +10,11 @@ _Mis à jour le 2026-12-13, après #3988 et la nouvelle mesure._
   **Migration `20261213113034` en prod** : jouée par le `db:migrate` d'une autre session
   (contrôle du 2026-12-13 après la mesure : « Remote database is up to date »). Aucun code du
   chantier en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : selon la réponse de David sur le report des cartes à la fin de la
-  course (question posée le 2026-12-13, chiffres à l'appui). Plus rien ne retient le
-  `deploy:prod` qui livrera A (sur demande de David seulement).
-- **En attente de David** : (1) report des cartes et des traces à la fin de la course, oui ou
-  non (il demande une migration et une donnée d'élève de plus, cf. « Phase 0 validée ») ;
-  (2) leviers 3 et 4 (sécurité), toujours à lui.
+- **Prochaine action** : `pnpm deploy:prod` quand David le demande (il livre C, le doublon et
+  A), puis regarder une vraie course en classe (journaux de Supabase, sans rien en recopier ici).
+- **En attente de David** : la demande de mise en prod. **Report des cartes à la fin de la
+  course : NON pour l'instant** (décision du 2026-12-13, « je suis tes recos ») ; à rouvrir
+  seulement si une vraie course le justifie. Leviers 3 et 4 (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. `db:migrate`
   pousse toutes les migrations en attente.
 - **Worktree / branche** : aucun (worktree de mesure retiré, rien de commité dedans).
@@ -226,3 +225,7 @@ au repos (ordre de grandeur seulement).
 - **Relecture des 12 s, 30 élèves** : (30 × 4 + 4) / 12 ≈ 10 appels / s en continu, contre ~15.
 - **Non mesuré** (inchangé) : temps SQL côté base, Realtime du navigateur, charge réelle,
   autres modèles ; les pages sont comptées sans les requêtes que le navigateur lance ensuite.
+
+**Décision de David, 2026-12-13 (« je suis tes recos »)** : pas de report des cartes et des
+traces à la fin de la course pour l'instant. On livre d'abord C, le doublon et A, puis on regarde
+une vraie course en classe.
