@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en local._
+_Mis à jour le 2026-12-13, PR de la migration de rangement ouverte._
 
-- **État** : phase 0 validée (« oui ») ; 15 neufs écrits, essayés en local, page de relecture publiée ; erreurs prévues
-  des 21 publiés écrites (259), simulation contre la prod propre · **Prochaine action** : brouillons créés en prod
-  par David, puis migration de rangement et PR · **En attente de David** : `create-questions --publier` (commande
-  ci-dessous) et la relecture https://claude.ai/artifact/F78ECxaPfcEwsd98kQd1Sk · **Pièges en cours** : aucun ·
+- **État** : 15 brouillons créés en prod par David, relecture validée ; migration de rangement écrite, testée,
+  auditée ; erreurs prévues des 21 publiés et fichier des séries sur la branche · **Prochaine action** : merge de la
+  PR, puis David : `db:migrate`, `publier-lot`, `update-published-questions --lot geometrie-reperee-erreurs-1spe
+--publier` ; ensuite simulation du fichier des séries, essai local, écriture des séries par David ·
+  **En attente de David** : les trois commandes après le merge · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-series-1spe-geometrie-reperee`, `feat/series-1spe-geometrie-reperee`.
 
 ---
@@ -216,8 +217,26 @@ Phase 0 telle que listée : 15 neufs (lettres A1 à D3) et les erreurs prévues 
 - **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee/scripts/questions/1spe-series-geometrie-reperee --publier`
 
+## Brouillons en prod et rangement (2026-12-13)
+
+- Relecture du lot validée par David (« je valide », page à cocher).
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 15 créés en brouillon, ids écrits sur la
+  branche.
+- `migration-rangement.ts` : 15 « rangé » (nœud + tag, un point de 1re spé chacun),
+  `20261213113114_questions_1spe_series_geometrie_reperee_rangement_tags.sql`. Test
+  `migrations-rangement-tags.test.ts` vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- `security-auditor` (2026-12-13) : aucun finding bloquant (SQL identique à la migration sœur du produit scalaire
+  hors données ; 15 ids seulement ; gardes tout-ou-rien ; rollback juste ; prod mesurée : 15 brouillons sans nœud ni
+  tag, 4 nœuds et 9 points résolus).
+- Fichier des séries généré (`questions/series-1spe-geometrie-reperee-fichier.py`) : 16 séries (dont 2 de
+  Préparation), 108 questions (bilans 11 et 11) ; simulation contre la prod après la publication du lot.
+- Commandes pour David, après le merge (avant `db:migrate` : `migration list --linked`) :
+  `pnpm db:migrate` ; `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-geometrie-reperee --publier` ;
+  `pnpm tsx scripts/update-published-questions.ts --lot geometrie-reperee-erreurs-1spe --publier`.
+
 ## Historique
 
 - 2026-12-13 : chapitre pris, inventaire, page de composition publiée.
 - 2026-12-13 : découpage et composition validés ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée ; 15 neufs et 259 erreurs prévues écrits, essayés en local, simulation propre.
+- 2026-12-13 : relecture validée, brouillons en prod, migration de rangement, PR.
