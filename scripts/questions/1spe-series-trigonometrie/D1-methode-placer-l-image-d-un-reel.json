@@ -1,0 +1,97 @@
+{
+	"id": "09f75312-b670-4157-a915-e57926a097c4",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-306"
+	},
+	"title": "Méthode : placer l'image d'un réel sur le cercle",
+	"description": "Étapes à ranger : retirer les tours, repérer le reste à partir de π, partir de I dans le bon sens, placer (17π/6, −11π/4).",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut placer sur le cercle trigonométrique le point $M$ associé au réel $\\dfrac{17\\pi}{6}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire $\\dfrac{17\\pi}{6}=\\dfrac{12\\pi}{6}+\\dfrac{5\\pi}{6}=2\\pi+\\dfrac{5\\pi}{6}$\n- Retirer le tour complet : $\\dfrac{17\\pi}{6}$ et $\\dfrac{5\\pi}{6}$ ont la même image\n- Repérer $\\dfrac{5\\pi}{6}=\\pi-\\dfrac{\\pi}{6}$ : un sixième de demi-tour avant le point associé à $\\pi$\n- Partir de $I$ dans le sens direct et placer $M$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On se ramène d'abord à un réel d'un seul tour, puis on le repère à partir des points connus ($\\pi$, $\\dfrac{\\pi}{2}$…), et on place enfin le point."
+				]
+			},
+			"hint": "Combien de tours complets ($2\\pi=\\dfrac{12\\pi}{6}$) contient $\\dfrac{17\\pi}{6}$ ?"
+		},
+		{
+			"statement": "On veut placer sur le cercle trigonométrique le point $M$ associé au réel $-\\dfrac{11\\pi}{4}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire $-\\dfrac{11\\pi}{4}=-\\dfrac{8\\pi}{4}-\\dfrac{3\\pi}{4}=-2\\pi-\\dfrac{3\\pi}{4}$\n- Retirer le tour complet : $-\\dfrac{11\\pi}{4}$ et $-\\dfrac{3\\pi}{4}$ ont la même image\n- Repérer $-\\dfrac{3\\pi}{4}=-\\pi+\\dfrac{\\pi}{4}$ : un quart de demi-tour avant le point associé à $-\\pi$\n- Partir de $I$ dans le sens indirect et placer $M$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On se ramène d'abord à un réel d'un seul tour, puis on le repère à partir des points connus, et on place enfin le point, dans le sens indirect pour un réel négatif."
+				]
+			},
+			"hint": "Combien de tours complets ($2\\pi=\\dfrac{8\\pi}{4}$) contient $\\dfrac{11\\pi}{4}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

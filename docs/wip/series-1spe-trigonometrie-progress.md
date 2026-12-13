@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, brouillons en prod, migration de rangement écrite._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée (21 modèles) · **Prochaine action** :
-  réponse de David à la phase 0, puis worktree `series-1spe-trigonometrie`, générateur, essai local ·
-  **En attente de David** : validation 3 (Q6, Q7 reposées) · **Pièges en cours** : 2 brouillons d'angles associés
-  « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3, à ne pas reprendre · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : 21 brouillons en prod (ids sur la branche) ; migration de rangement écrite, test vert ·
+  **Prochaine action** : PR (audit fait), merge, `db:migrate` par David, relecture dans `/dev/modeles` ·
+  **En attente de David** : rien pour l'instant · **Pièges en cours** : 2 brouillons d'angles associés « littéraux »
+  (`174e202b`, `dc4b8d08`) écartés par l1s-3 · **Worktree / branche** : `../ubumaths-wt-series-1spe-trigonometrie`,
+  `data/series-1spe-trigonometrie`.
 
 ---
 
@@ -253,3 +253,36 @@ simplification littérale (l1s-3). Figures du cercle par le bloc `trig` quand l'
   à la Préparation de 3e ?
 - **Q7 (reposée)** : J2 (distance le long d'un méridien) gardé, ou remplacé par un autre contexte de longueur
   d'arc (piste circulaire d'un stade, par exemple) ?
+
+## Réponse de David sur la phase 0 (2026-12-13)
+
+« Je valide » : 21 modèles tels que listés. Q6 et Q7, reposées, encore sans réponse explicite : E2 reste en Cours,
+J2 reste (le choix listé, qui était aussi la recommandation).
+
+## Lot : essai (2026-12-13)
+
+- Générateur `docs/wip/questions/series-1spe-trigonometrie.py` → 21 fichiers dans
+  `scripts/questions/1spe-series-trigonometrie/`. Étapes à ranger (B2, D1, H2) : ordre affiché `['3','0','1','2']`
+  relevé par `ranger-attendus.ts`.
+- `question:specs` : 21 importables, tirages réussis. Corrigé en route : messages de J1 recopiés comme les rend la
+  résolution (`2 \pi r`) ; J2 v2, 1 000 km donnait 9,0° (« forme non optimale » pour « 9 ») → 1 200 km ; F1, un
+  multiple de 2π dit « n tours complets » au lieu de « 4n quarts de tour » ; G2, figure en `-pi/6` (syntaxe du bloc).
+- Titres : aucun des 21 n'existe en prod (MCP, lecture seule).
+- Base locale : 21 brouillons créés (copie du dossier dans le scratchpad, ids locaux hors du dépôt). Page à cocher
+  tirée de la base locale : https://claude.ai/artifact/GHYXdQDAUZSxyLSHwsao1y (capacité `db`). `/dev/modeles` et
+  aperçu admin (serveur du worktree, admin fictif) : 0 erreur de console ; alertes « sans point · sans nœud »
+  attendues (le rangement vient de la migration).
+- **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-trigonometrie/scripts/questions/1spe-series-trigonometrie --publier`
+
+## Brouillons en prod et rangement (2026-12-13)
+
+- David a lancé `create-questions --publier` (chemin absolu du worktree) : 21 créés en brouillon, ids écrits sur la
+  branche ; dépôt principal propre.
+- `migration-rangement.ts` : 21 « rangé » (nœud + tag, un point de 1re spé chacun),
+  `20261213001602_questions_1spe_series_trigonometrie_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
+  vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- `security-auditor` (2026-12-13) : aucun finding bloquant (SQL identique à la migration sœur
+  `tcomp_series_suites` hors données ; 21 ids seulement ; gardes tout-ou-rien, aucun rangement écrasé ; rollback
+  juste ; prod mesurée : 21 brouillons sans nœud ni tag, points sur leurs sous-notions). Faibles : relire
+  `migration list --linked` avant `db:migrate` ; `lock_timeout` de 5 s sans risque.
