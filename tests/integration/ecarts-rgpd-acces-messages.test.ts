@@ -357,6 +357,16 @@ describe('lot rgpd-acces, messages', () => {
 			expect(await supprimeLe(id)).not.toBeNull();
 		});
 
+		it('soft_delete_message : un visiteur non connecté ne supprime pas un message sans auteur', async () => {
+			const id = await envoyer(groupeProf, null, 'zz-sans-auteur-anon');
+			const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+				auth: { persistSession: false, autoRefreshToken: false }
+			});
+			const { error } = await anon.rpc('soft_delete_message', { p_message_id: id });
+			expect(error).not.toBeNull();
+			expect(await supprimeLe(id)).toBeNull();
+		});
+
 		it('soft_delete_message : un élève ne supprime pas un message sans auteur', async () => {
 			const id = await envoyer(groupeProf, null, 'zz-sans-auteur');
 			const { error } = await student.rpc('soft_delete_message', { p_message_id: id });
