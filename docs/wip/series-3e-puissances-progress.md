@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3938 et `db:migrate`._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 18 brouillons rangés, tagués, relecture validée (« je valide ») · **Prochaine action** : après la
-  publication, fichier des séries (§ 5 du skill) · **En attente de David** : `publier-lot --publier` ; adresse de relecture :
-  `/dev/modeles?noeud=3~ba60d71a-751d-42f2-96ab-ef3d1780351e&statut=draft` (branche « Nombres et calculs » de 3e :
-  les 18 seuls) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : 18 modèles publiés ; fichier `scripts/series/chapitres/3-puissances.json` (15 séries, 104 questions)
+  simulé contre la prod (15 prêtes, 0 refus) et essayé en local · **Prochaine action** : après l'écriture en prod,
+  vérifier en prod, commiter les ids, PR, merge, clore · **En attente de David** : `creer-series-chapitre --publier`
+  sur le fichier de la branche (chemins absolus) · **Pièges en cours** : 0 chapitre de classe lié (0 publication
+  attendue) · **Worktree / branche** : `ubumaths-wt-series-3e-puissances`, `data/series-3e-puissances-fichier`.
 
 ---
 
@@ -162,3 +163,11 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   3-005, 2 « quotient de puissances » / 3-052, 6 + 2 « notation scientifique » / 3-006, 3-007). Relecture demandée.
 - 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 18
   brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
+- 2026-12-13 : 18/18 publiés par David. Fichier des séries généré
+  ([`questions/series-3e-puissances-fichier.py`](questions/series-3e-puissances-fichier.py)) : 15 séries, 104
+  questions. Simulation prod : 15 prêtes, 0 refus. Essai local (modèle « Puissances 3e (essai) » et son chapitre dans
+  la classe « 3e (essai) », section « Préparation » de `source_id` = celle du modèle ; 18 brouillons locaux publiés ;
+  4 problèmes absents en local et « Puissances : bases cachées » retirés de la copie, car le titre désigne en local le
+  modèle de 2de) : 15 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof : Préparation (2
+  séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console. Une série sans nom de groupe
+  s'affiche sous le nom de sa notion, en minuscules (« puissances de 10 », « notation scientifique »).
