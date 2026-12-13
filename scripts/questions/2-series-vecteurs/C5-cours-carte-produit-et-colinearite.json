@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > produit par un réel",
+		"point": "2-289"
+	},
+	"title": "Cours : produit par un réel, colinéarité",
+	"description": "Carte de cours : direction, sens et longueur de ku, colinéarité, vecteur nul, combinaison de deux vecteurs non colinéaires",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que vaut $k\\vec{u}$ ($k$ réel) ? Quand deux vecteurs sont-ils colinéaires ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$k\\vec{u}$ a la **direction** de $\\vec{u}$ ; le **même sens** si $k>0$, le **sens contraire** si $k<0$ ; une longueur $\\textcolor{{{color:primary.0}}}{|k|\\times\\|\\vec{u}\\|}$.",
+					"$\\vec{u}\\neq\\vec{0}$ et $\\vec{v}$ sont **colinéaires** quand il existe un réel $k$ tel que $\\textcolor{{{color:primary.0}}}{\\vec{v}=k\\vec{u}}$ : même direction.",
+					"Le vecteur nul est colinéaire à tout vecteur ($\\vec{0}=0\\times\\vec{u}$).",
+					"Si $\\vec{i}$ et $\\vec{j}$ ne sont pas colinéaires, tout vecteur s'écrit $\\vec{w}=x\\vec{i}+y\\vec{j}$."
+				]
+			},
+			"hint": "Pense à étirer une flèche, et à la retourner."
+		}
+	],
+	"testSpecs": []
+}

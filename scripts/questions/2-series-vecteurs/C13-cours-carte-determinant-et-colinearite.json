@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-295"
+	},
+	"title": "Cours : déterminant et colinéarité",
+	"description": "Carte de cours : det = xy' - x'y, colinéarité, alignement, parallélisme",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le déterminant de deux vecteurs ? À quoi sert-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans une base orthonormée, avec $\\vec{u}\\begin{pmatrix}x\\\\y\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}x'\\\\y'\\end{pmatrix}$ : $\\textcolor{{{color:primary.0}}}{\\det(\\vec{u},\\vec{v})=\\begin{vmatrix}x&x'\\\\y&y'\\end{vmatrix}=xy'-x'y}$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont **colinéaires** si et seulement si $\\det(\\vec{u},\\vec{v})=0$, c'est-à-dire si leurs coordonnées sont proportionnelles.",
+					"$A$, $B$, $C$ **alignés** si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires.",
+					"$(AB)$ et $(CD)$ **parallèles** si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont colinéaires."
+				]
+			},
+			"hint": "Pense à un produit en croix."
+		}
+	],
+	"testSpecs": []
+}

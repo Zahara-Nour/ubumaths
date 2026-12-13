@@ -35,7 +35,7 @@
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
- *          ajustement-erreurs-tcomp
+ *          ajustement-erreurs-tcomp, series-2de-vecteurs
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -410,6 +410,30 @@ const SERIES_2DE_INFORMATION: readonly string[] = [
 	'e12e58cb-1630-4bfe-bb43-5726c325a918' // 2 « Trouver le coefficient multiplicateur »
 ];
 
+/** Erreurs prévues des modèles publiés repris dans les séries des Vecteurs (2de) */
+const SERIES_2DE_VECTEURS: readonly string[] = [
+	'1422eeb1-1915-4c40-841f-5e08cffb89fb', // 2 « Écrire un vecteur avec deux vecteurs non colinéaires »
+	'22e8272e-9139-4f0d-8b87-6ea1be635ad9', // 2 « Lire les coordonnées d'un vecteur sur un repère »
+	'31177044-256b-43e2-8a61-5003dea31b4e', // 2 « Aire d'un triangle : ½ab sin C »
+	'37a1b7ab-94c8-4ad7-9286-934d10cc7b5f', // 2 « Milieu d'un segment et vecteurs »
+	'574142b3-e610-4d4c-8506-8e77f0dfb630', // 2 « Démontrer la formule des coordonnées du milieu »
+	'583398f7-dc30-4f9d-bf81-7ae39e6a0d91', // 2 « Coordonnées d'un vecteur dans une base »
+	'5a97d95a-8d28-40d6-a64c-79dbad34bc63', // 2 « Coordonnées du vecteur AB »
+	'6514d084-b34e-4277-9e13-c1e3e65e0b78', // 2 « Trois points alignés ? »
+	'6bd8366f-028b-4619-afc1-db1aaa24113f', // 2 « Barycentre de deux ou trois points »
+	'835b0d8b-c83d-47d0-a9f3-5b6dc7224727', // 2 « Démontrer que deux vecteurs sont colinéaires si et seulement si leur déterminant est nul »
+	'84227334-c406-4d8f-a25a-ca0024599ae3', // 2 « Critère de colinéarité »
+	'8d099a87-ac26-4c0c-98fd-39cf18be69f2', // 2 « Produit d'un vecteur par un réel »
+	'930711ec-0bb7-4cf0-bd78-c06140bc41c3', // 2 « Déterminant de deux vecteurs »
+	'b1b7bfc1-af33-44c8-93dd-e7f18acf405d', // 2 « Démontrer que les hauteurs d'un triangle sont concourantes »
+	'b9f06686-9c65-4fe6-bb38-aa787fea30a1', // 2 « Coordonnées d'une somme de vecteurs »
+	'bd2b748e-af03-4841-b9d2-5b14f39f9b2e', // 2 « Démontrer que deux vecteurs sont colinéaires si et seulement si leurs coordonnées sont proportionnelles »
+	'cf08f061-198f-4432-a312-f903ca7cd5bf', // 2 « Norme d'un vecteur »
+	'd4db2207-e392-4b3b-8973-3656a4ab4642', // 1_SPE,2 « Démontrer que les médianes concourent au centre de gravité »
+	'f26e24b9-abe3-45ca-84ee-dfeea372a5ef', // 2 « Coordonnées du produit d'un vecteur par un réel »
+	'f53ad892-dba0-49b4-badb-0a3b6add8973' // 2 « Deux droites parallèles ? »
+];
+
 /** Erreurs prévues des modèles publiés repris dans les séries de la Convexité (Tle spé) */
 const CONVEXITE_ERREURS_TSPE: readonly string[] = [
 	'05387201-2403-409a-8ebe-5898b6e77e3c', // 1_SPE,1_TECHNO « Équation de la tangente à un polynôme »
@@ -698,6 +722,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-information': {
 		dossier: 'scripts/questions/2-series-information-publies',
 		cibles: SERIES_2DE_INFORMATION
+	},
+	'series-2de-vecteurs': {
+		dossier: 'scripts/questions/2-series-vecteurs-publies',
+		cibles: SERIES_2DE_VECTEURS
 	},
 	'ajustement-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-ajustement-erreurs',
