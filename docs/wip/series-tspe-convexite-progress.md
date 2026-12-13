@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés à David (page à cocher ci-dessous) · **Prochaine action** : sa
-  réponse (validations 1 et 2), puis la phase 0 du lot (16 modèles neufs, 19 publiés à compléter d'erreurs prévues)
-  · **En attente de David** : validation du découpage et de la composition, et les 3 questions ci-dessous ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun (journal sur
-  `main`).
+- **État** : découpage et composition validés ; phase 0 du lot proposée (ci-dessous) · **Prochaine action** : sa
+  réponse (validation 3), puis worktree `series-tspe-convexite`, générateur, essai local · **En attente de David** :
+  validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree /
+  branche** : aucun (journal sur `main`).
 
 ---
 
@@ -70,3 +69,95 @@ existants + 4 neufs (~14) ; partie 2 → 15 existants + 8 neufs (~23), sans `aa8
 2. Préparation : deux séries de 1re spé, `niveauxPreparation: ["1_SPE"]` ? Recommandation : oui.
 3. « Pour aller plus loin » de la partie 2 réunit dérivée n-ième (rangée sous « Dérivation »), Lorenz et l'inégalité
    arithmético-géométrique : notion = « Convexité » ? Recommandation : oui.
+
+### Réponse de David (2026-12-13)
+
+« je valide », en réponse au message qui demandait la validation du découpage et de la composition **et** « oui » aux
+trois questions : **1. oui** (`48a87e2f`, `niveauxAcceptes: ["T_COMP"]`) ; **2. oui** (Préparation, deux séries de
+1re spé, `niveauxPreparation: ["1_SPE"]`) ; **3. oui** (« Pour aller plus loin » de la partie 2 : notion
+« Convexité »). Découpage et composition validés.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+**16 modèles neufs**, en brouillon, `grades: T_SPE`, un point par modèle, rangés sous le nœud de leur série. Formes :
+**Cours** = 4 cartes (`courseCard`, chacune un modèle à part, non évaluable) et choix ou vrai/faux ; **Méthodes** =
+choix **simple** de la démarche, sans calcul, ou étapes à ranger ; **Problèmes** = cases puis choix. Chaque variation a
+un coup de pouce. Titres distincts de la prod (préfixes « Cours : », « Méthode : »). Question d'accès : personne ne
+lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Composée de deux fonctions** (nœud « fonctions composées »)
+
+1. Cours, carte « v∘u : on applique u, puis v ; (v∘u)′ = (v′∘u) × u′ ; cas usuels g(ax + b), eᵘ (u′eᵘ), uⁿ
+   (nu′uⁿ⁻¹), √u (u′/(2√u)) » — TSPE-408
+2. Cours, choix « écrire f comme une composée » (3 var. : e^(x² + 1) → u(x) = x² + 1, v = exp ; (3x − 1)⁴ = v∘u ou
+   u∘v ? ; √(x² + 1) : u et v ? ; pièges : u et v échangés, produit au lieu de composée, u = x²) ×2 — TSPE-407
+3. Méthode, « quelle formule pour dériver f ? » (choix simple, 4 var. : (x² + 1)eˣ produit ; e^(x² + 1) composée ;
+   √(3x − 1) composée g(ax + b) ; x/(x² + 1) quotient) ×2 — TSPE-413
+4. Méthode, « dériver √(x² + 1) (puis e^(x² − 3x)) : ranger les étapes » (repérer u et v ; u′ ; v′ ; v′∘u ;
+   multiplier par u′) (étapes à ranger, 2 var.) ×1 — TSPE-408
+
+**B. Étude de fonctions · Méthodes** (nœud « variations et extremums »)
+
+1. « Variations de f = eᵘ (uⁿ, √u) : de quoi dépend le signe de f′ ? » (choix simple, 3 var. : du signe de u′ car
+   eᵘ > 0 ; de u′ et de uⁿ⁻¹ ; de u′ car √u > 0 ; pièges : du signe de u, de f) ×2 — TSPE-416
+
+**C. Dérivée seconde · Cours** (nœud « dérivée seconde »)
+
+1. Carte « f″ = (f′)′, notation, exemples x³ → 6x, e^(kx) → k²e^(kx), ax² + bx + c → 2a » — TSPE-409
+2. Choix « f″ de x ↦ x³ ; de x ↦ e^(kx) ; de x ↦ ax² + bx + c » (3 var. ; pièges : f′, (f′)², k au lieu de k²,
+   2ax) ×2 — TSPE-409
+
+**D. Définition et caractérisations** (nœud « caractérisations »)
+
+1. Cours, carte « convexe = courbe en dessous de ses sécantes ; f deux fois dérivable : au-dessus de ses tangentes ⇔
+   f′ croissante ⇔ f″ ≥ 0 ; concave : le contraire » — TSPE-410
+2. Méthode, « que regarder pour la convexité de f ? » (choix simple, 4 var. : expression de f → signe de f″ ; courbe
+   de f′ → sens de variation de f′ ; courbe de f″ → signe de f″ ; tableau de variations de f′ → croissance de f′ ;
+   pièges : signe de f′, sens de variation de f) ×2 — TSPE-586
+3. Méthode, « étudier la convexité de f : ranger les étapes » (f′ ; f″ ; signe de f″ ; conclure par intervalle ;
+   points d'inflexion) (étapes à ranger, 2 var. : polynôme, (ax + b)eˣ) ×1 — TSPE-586
+
+**E. Point d'inflexion · Cours** (nœud « point d'inflexion »)
+
+1. Carte « point d'inflexion : la courbe traverse sa tangente, la convexité change ; f″ s'annule en changeant de
+   signe ; f′ change de sens de variation » — TSPE-412
+2. Vrai ou faux (4 var. : f″(a) = 0 suffit — faux, x ↦ x⁴ ; la courbe traverse sa tangente — vrai ; f′ admet un
+   extremum en a — vrai ; un point d'inflexion est un extremum de f — faux) ×2 — TSPE-412
+
+**F. Inégalités de convexité · Méthodes** (nœud « inégalités de convexité »)
+
+1. « Pour montrer eˣ ≥ x + 1 (x² ≥ 2ax − a², √x ≤ (x + 1)/2) : quelle propriété et quelle tangente ? » (choix
+   simple, 3 var. ; pièges : tangente en un autre point, « en dessous » au lieu d'« au-dessus », sécante) ×1 — TSPE-417
+2. « Démontrer une inégalité par la convexité : ranger les étapes » (f″ ≥ 0 donc f convexe ; tangente en a ; courbe
+   au-dessus de ses tangentes ; conclure) (étapes à ranger, 2 var. : exp, carré) ×1 — TSPE-417
+
+**G. Convexité en situation · Problèmes** (nœud « Convexité »)
+
+1. Épidémie : N(t) = −t³ + 3pt² + c malades au jour t (2 var. : malades, ventes cumulées) ; cases N″(t), t₀ (point
+   d'inflexion), puis choix « à partir de t₀ la propagation ralentit » ×2 — TSPE-420. **Erreurs prévues** : N″ → N′
+   donnée, signe changé (6t − 6p), 6p oublié (−6t) ; t₀ → racine de N′ (2p), p/3, −p.
+2. Coût : C(q) = q³ − 3pq² + rq + c (2 var.) ; cases C″(q), plus grand intervalle où C est convexe, puis choix « le
+   coût marginal C′ est croissant au-delà de p » ×2 — TSPE-420. **Erreurs prévues** : C″ → C′, 6q − 3p, 6q ; intervalle
+   → [0 ; p], [2p ; +∞[, [3p ; +∞[.
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, A3, A4, B1 ; partie 2 → C2, D2, D3,
+E2, F1, F2, G1, G2.
+
+**18 modèles publiés à compléter d'erreurs prévues** (export de la prod → `update-published-questions.ts`, lancé par
+David), **trois par case sans erreur, toutes leurs variations** (même celles que les séries écartent, pour que
+`question:specs` n'avertisse plus), rien d'autre ne change :
+
+- Partie 1 : `bc1807a1` (u∘v au lieu de v∘u ; (ak)² + b ; ln x² + c) · `8b599a53` (a oublié : n(ax + b)ⁿ⁻¹,
+  1/(2√(ax + b)) ; exposant non baissé ; a/√(ax + b)) · `50feeefd` (eᵘ recopiée ; u′ oublié ; 2 oublié ; 1/u au lieu
+  de u′/u) · `f52b93c4` (u′ oublié ; exposant non baissé ; signe du cosinus) · `806c10f4` (a + b ; signe de l'infini
+  ; 0).
+- Partie 2 : `a3fa892a` (f′ donnée ; 2b oublié ; signe ; k oublié) · `c4775a3a` (intervalle de l'autre côté ;
+  racine de f′ ; bornes échangées) · `08f9ad7b` (racine de f′ ; signe ; racine double p) · `9102bbb0` (zéro de f′
+  au lieu de son extremum ; ordonnée) · `5ffe398a` (extremums de f″ au lieu de ses zéros ; racine double comptée) ·
+  `aa8e1716` v2 (f(a), f′(a), 1) · `9a8bf09c` (N·a, a^(N−1) ; b + N − 1 ; N! sans signe, exposant N) · `fdbc6cb0` v2,
+  v3 (2 oublié : 1 − 1/(k + 1) ; 1/(k + 1) ; p/q) · `8ce83078` v3 (m, m², 2m²).
+- Préparation (1re spé) : `74d77343` (b/x², −b/x ; k/√x ; exposant non baissé) · `8997f7c6` (u′v′ ; uv′ seul ;
+  coefficient oublié) · `f1440b52` (u′/v′ ; signe du numérateur ; carré oublié) · `05387201` (f(a) et f′(a) échangés ;
+  y = f′(a)x + f(a) ; signe de −a).
+
+Une ou deux erreurs seulement là où il n'y en a pas trois de réelles (dit au lot).
