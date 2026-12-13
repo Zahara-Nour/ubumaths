@@ -51,6 +51,8 @@ import { commonContentFactorRules } from '../pattern/rule-sets/common-factor';
 import { TRIG_VALUE_RULE_NAMES } from '../pattern/rule-sets/trig';
 import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './intent-rules';
 import { expandIfShorter, simplifyPolynomialFractions, tidyAsSteps } from './reduce-steps';
+import { cancelNonVanishingQuotients } from './nonzero-quotient';
+import { reduceToSameDenominator } from './same-denominator';
 import { withImpliedParentheses } from '../tidy';
 import { expand } from './expand';
 import {
@@ -687,6 +689,10 @@ function runReduce(
 	if (options.intent === 'auto') {
 		const develop = (node: MathNode) =>
 			generatePedagogicalSimplifySteps(node, { ...options, intent: 'developper' }).result;
+		// A/A dont A ne s'annule jamais : 1, sans condition (L3, `nonzero-quotient.ts`)
+		const quotients = cancelNonVanishingQuotients(result, makeStep);
+		steps.push(...quotients.steps);
+		result = quotients.result;
 		const fractions = simplifyPolynomialFractions(
 			result,
 			(node) => generatePedagogicalSimplifySteps(node, { ...options, intent: 'factoriser' }).result,
@@ -701,6 +707,14 @@ function runReduce(
 			const tidiedAgain = tidyAsSteps(result, makeStep);
 			steps.push(...tidiedAgain.steps);
 			result = tidiedAgain.result;
+		}
+
+		// Une somme de fractions au même dénominateur, si c'est plus court
+		// (`same-denominator.ts`) ; sinon le développement, s'il l'est
+		const combined = reduceToSameDenominator(result, develop, makeStep);
+		if (combined !== null) {
+			steps.push(...combined.steps);
+			result = combined.result;
 		}
 
 		const expanded = expandIfShorter(result, develop);
