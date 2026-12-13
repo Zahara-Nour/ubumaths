@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après le ch. 2 (series-6e-operations)._
+_Mis à jour le 2026-12-13, après le ch. 3 (series-6e-cercle)._
 
-- **État** : ch. 1 et 2 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
-  action** : `/series-chapitre 6` (ch. 3, cercle) · **En attente de David** : rien · **Pièges en
+- **État** : ch. 1 à 3 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
+  action** : `/series-chapitre 6` (ch. 4, division) · **En attente de David** : rien · **Pièges en
   cours** : modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant
   qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -161,7 +161,7 @@ Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111
 | --- | ----------------------------- | -------------------------------------------- | ---------------------------- |
 | 1   | Nombres décimaux              | ✅ 18 (`6-nombres-decimaux.json`)            | `series-6e-decimaux`         |
 | 2   | Opérations sur les décimaux   | ✅ 20 (`6-operations-sur-les-decimaux.json`) | `series-6e-operations`       |
-| 3   | Cercle                        | à faire                                      | `series-6e-cercle`           |
+| 3   | Cercle                        | ✅ 16 (`6-cercle.json`)                      | `series-6e-cercle`           |
 | 4   | Division                      | à faire                                      | `series-6e-division`         |
 | 5   | Fractions                     | à faire                                      | `series-6e-fractions`        |
 | 6   | Angles                        | à faire                                      | `series-6e-angles`           |
@@ -183,3 +183,4 @@ Une ligne par chapitre fait : prérequis retenus (CM1, CM2), niveaux antérieurs
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | 1. Nombres décimaux            | « Les nombres décimaux du CM2 » (2026-12-13) : unités et rangs décimaux (25b269de ×2), lire et écrire (bc2cc245), repérer sur une demi-droite (4a2edffb), comparer (fdf0418e), arrondir à l'unité (e28629a0)                                               | rien de manquant relevé ; encadrer, intercaler et ranger de CM2 existent mais doublent les modèles de 6e du chapitre |
 | 2. Opérations sur les décimaux | « Calculer avec les décimaux au CM2 » (2026-12-13) : somme avec retenues (ff3ee576), retirer des unités d'un rang (eca617ae), × 10, 100, 1 000 (819df2a9 ×2), multiplication posée décimal × entier (34bfa4b1), × 5 (0fad085e), multiples de 10 (4643ed4a) | soustraction posée de décimaux : seulement en CM1 (1ed5202f, 613817ea), aucun modèle de CM2                          |
+| 3. Cercle                      | « Le cercle au CM2 » (2026-12-13) : tracer un segment de longueur donnée (7d048525), tracer un cercle de rayon donné (2e15c33a), nommer rayon, diamètre, corde, arc et situer un point par rapport au cercle (f988f07a v0, v2)                             | rien de manquant relevé à l'inventaire                                                                               |
