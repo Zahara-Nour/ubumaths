@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-13, après #3959._
 
 - **État** : PR 4 (Blocs) mergée (#3959) ; migration `20261213084723_resources_blocs` appliquée en prod (`db push --include-all`, essai à blanc d'abord : migration plus récente déjà en prod). Code en prod au prochain `deploy:prod` (David). Rouge de CI corrigé avant merge : fixtures de `HomeworkItemCard` sans `homeworkAutomatic`, + 2 tests client de la carte Blocs.
-- **Prochaine action** : réponses de David à la phase 0 de la PR 5 (Blocs dans un chapitre, Q24–Q27, § « PR 5 »), puis worktree et tests. Point 4 du découpage recompté : fait.
-- **En attente de David** : Q24–Q27.
+- **Prochaine action** : PR 5 (Blocs dans un chapitre, § « PR 5 », validée) : tests d'abord, dans `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`. Point 4 du découpage recompté : fait.
+- **En attente de David** : rien.
 - **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors chantier ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
 - **Worktree / branche** : aucun (retiré par `pr:merger`).
 
@@ -272,3 +272,5 @@ Reprend `blockly-suites` (c) (`docs/wip/blockly-suites-progress.md` § 2), relu 
 6. **Erreur** : l'ouverture échoue → rien n'est publié, message « L'exercice n'a pas pu être ouvert à la classe ».
 
 **Questions** : Q24 dépublier ferme-t-il l'exercice ; Q25 un exercice Blocs entre-t-il dans un modèle de chapitre ; Q26 apparaît-il dans le lien de consultation du cours ; Q27 question d'accès (celle de `blockly-suites` (c), relue).
+
+**Validé par David (2026-12-13)** : comportements 1–6 ; Q24 → dépublier ne ferme pas l'exercice (affectation et essais gardés, « Retirer » pour fermer) ; Q25 → A, un exercice Blocs entre dans un modèle de chapitre comme une fiche ; Q26 → absent du lien de consultation du cours pour commencer ; Q27 → question d'accès validée (élèves actifs de la classe : titre, consigne, programme de départ des exercices Blocs publiés d'un chapitre visible ; jamais solution ni cas cachés ; personne d'autre).
