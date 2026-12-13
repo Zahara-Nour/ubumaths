@@ -15,6 +15,9 @@ import type { QuestionInstance } from '#lib/questions/types.ts';
 
 // Types
 export interface FlaggedQuestion {
+	/** Jeu de la partie : Grand Prix par défaut, ou Bataille contre le Czar (ADR 0056) */
+	game?: 'grand_prix' | 'czar';
+	/** Identifiant de la partie (course ou bataille) */
 	raceId: string;
 	raceTitle: string;
 	/** Rang de la question tirée (le tour suivant reprend la même) */
@@ -31,6 +34,21 @@ export interface FlagReport {
 }
 
 // Constantes
+/** Ce qui change d'un jeu à l'autre dans le rapport */
+const GAME_LABELS = {
+	grand_prix: {
+		where: 'en pleine course du Grand Prix',
+		game: 'Grand Prix',
+		party: 'Course',
+		idKey: 'raceId'
+	},
+	czar: {
+		where: 'en pleine Bataille contre le Czar',
+		game: 'Bataille contre le Czar',
+		party: 'Bataille',
+		idKey: 'battleId'
+	}
+} as const;
 /** Titre sans le « (N élèves) » ajouté par la base (bornée à 200) */
 const MAX_TITLE = 170;
 /** Description (bornée à 5 000 par la base) */
@@ -51,6 +69,8 @@ export function templateEditorHref(templateId: string): string {
 
 export function composeFlagReport(question: FlaggedQuestion): FlagReport {
 	const { instance } = question;
+	const game = question.game ?? 'grand_prix';
+	const labels = GAME_LABELS[game];
 	const templateTitle = (instance.title ?? '').trim() || 'Modèle sans titre';
 	const variation = instance.selectedVariationIndex ?? null;
 	const variables = (instance.resolvedVariables ?? [])
@@ -59,13 +79,13 @@ export function composeFlagReport(question: FlaggedQuestion): FlagReport {
 	const expected = (instance.blanks ?? []).map((blank, i) => `${i + 1}. ${blank.expectedAnswer}`);
 
 	const lines = [
-		'Question signalée par un élève en pleine course du Grand Prix (bouton « Signaler cette question »).',
+		`Question signalée par un élève ${labels.where} (bouton « Signaler cette question »).`,
 		'',
 		`Modèle : ${templateTitle}`,
 		`Éditeur : ${templateEditorHref(question.templateId)}`,
 		`Graine : ${question.seed}`,
 		`Variation : ${variation === null ? 'non précisée' : variation}`,
-		`Course : ${question.raceTitle} (rang ${question.questionPosition})`,
+		`${labels.party} : ${question.raceTitle} (rang ${question.questionPosition})`,
 		'',
 		'Énoncé :',
 		cut(String(instance.statement ?? ''), MAX_STATEMENT),
@@ -76,11 +96,11 @@ export function composeFlagReport(question: FlaggedQuestion): FlagReport {
 	];
 
 	return {
-		title: cut(`Grand Prix : question signalée — ${templateTitle}`, MAX_TITLE),
+		title: cut(`${labels.game} : question signalée — ${templateTitle}`, MAX_TITLE),
 		description: cut(lines.join('\n'), MAX_DESCRIPTION),
 		context: {
-			source: 'grand_prix',
-			raceId: question.raceId,
+			source: game,
+			[labels.idKey]: question.raceId,
 			questionPosition: question.questionPosition,
 			templateId: question.templateId,
 			templateHref: templateEditorHref(question.templateId),
