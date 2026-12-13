@@ -173,3 +173,4 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
 - PR #3933 mergée (CI verte).
 - `db:migrate` par David (2026-12-13) : notre migration et celle de la trigonométrie de 1re spé (autre chantier).
   Vérifié en prod : 16 modèles, 16 rangés, 16 tagués, 16 en brouillon. `publier-lot` en simulation : 16 passent.
+- Relecture validée par David (2026-12-13, « je valide »).
