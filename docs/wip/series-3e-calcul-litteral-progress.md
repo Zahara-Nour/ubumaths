@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4000._
+_Mis à jour le 2026-12-13, après #4007._
 
-- **État** : #4000 mergée (21 modèles neufs, erreurs prévues des 10 publiés) · **Prochaine action** : quand David a
-  créé les brouillons, générer la migration de rangement (`migration-rangement.ts`) sur cette branche, test, PR ·
-  **En attente de David** : lancer `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/questions/3-series-calcul-litteral --publier`
-  puis, depuis le dépôt principal à jour, `pnpm tsx scripts/update-published-questions.ts --lot calcul-litteral-erreurs-3 --publier` ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-calcul-litteral-rangement`
-  (`data/series-3e-calcul-litteral-rangement`).
+- **État** : #4000 (lot) et #4007 (migration de rangement) mergées ; 21 brouillons en prod, 10 publiés complétés ·
+  **Prochaine action** : après `db:migrate`, vérifier en prod (nœud, un tag, brouillon) puis demander la relecture
+  (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : `pnpm db:migrate` depuis le dépôt principal (seule
+  `20261213140902` en attente, vérifié par `migration list --linked`) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (les deux retirés par `pr:merger`).
 
 ---
 
@@ -187,3 +186,5 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   (`20261213140902_questions_3_series_calcul_litteral_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert
   avec (575 passés), rouge sans (5 échecs). `security-auditor` : aucun finding (corps identique à la migration de
   Thalès, prod lue : 21 brouillons sans nœud ni tag, nœuds et points résolus).
+- 2026-12-13 : #4007 mergée ; `migration list --linked` : seule `20261213140902` en attente ; `db:migrate` demandé à
+  David.
