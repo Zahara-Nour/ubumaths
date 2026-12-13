@@ -17,6 +17,7 @@ couvre:
   - 'src/lib/server/{evaluation-attempts,questions-bulk-status,template-publication,template-fact-sheet,grading-budget,corrected-detail,template-review,point-bounds,classification-node-error,classification-nodes,question-template-columns,templates-cache-headers}.ts'
   - 'src/routes/(protected)/dev/modeles/**'
   - src/lib/components/MathKeyboardClose.svelte
+  - src/lib/utils/series-keyboard.ts
   - 'src/lib/components/dev/**'
   - scripts/questions/reprise-verdicts.ts
   - src/lib/server/exercise-search-indexed.ts
