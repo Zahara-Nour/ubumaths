@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13 : phase 0 tranchée, rien de codé._
+_Mis à jour le 2026-12-13 : maquette validée, rien de codé._
 
 - **État** : phase 0 tranchée par David le 2026-12-13 (§ Phase 0 ci-dessous, ses 8 réponses = mes recommandations). Rien de codé.
-- **Prochaine action** : attendre le retour de David sur la maquette https://claude.ai/artifact/QGryksAira2eyRSpf5nABS (publiée le 2026-12-13) et ses réponses aux 3 points ouverts (§ Maquette). Ensuite : ADR (7ᵉ forme), découpage en PR, question d'accès avant tout SQL.
-- **En attente de David** : validation de la maquette ; nom du jeu, adresse courte, fin de partie forcée par le prof.
+- **Prochaine action** : réponses de David aux questions d'architecture et d'accès (§ Architecture, posées le 2026-12-13), puis ADR de la 7ᵉ forme sur `main` et découpage en PR.
+- **En attente de David** : fin forcée (« Arrêter la bataille »), tables à part ou partagées, question d'accès, signalement des questions.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-boss` · `feat/boss`.
 
@@ -46,3 +46,5 @@ Choix de la maquette à faire valider :
 - **Ouvert 1, nom du jeu** : « Bataille contre le Czar » (provisoire), au lieu de « Le Boss ».
 - **Ouvert 2, adresse** : `chiph.re/czar` (provisoire), comme `chiph.re/grand-prix`.
 - **Ouvert 3, fin forcée** : la maquette n'a qu'« Abandonner » (partie effacée). Faut-il un « Arrêter la bataille » (comme au Grand Prix), et alors, est-ce une défaite ?
+
+**Validé par David le 2026-12-13** (« je suis tes recos ») : maquette, attente sans noms de course (un bouclier par élève), nom provisoire « Bataille contre le Czar », adresse `chiph.re/czar`. Le point 3 (fin forcée) n'avait pas de recommandation : reposé avec les questions d'architecture.
