@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit (PR du lot ouverte)._
+_Mis à jour le 2026-12-13, après #4006 et les écritures en prod._
 
-- **État** : phase 0 validée ; 15 neufs et erreurs prévues de 19 publiés écrits, vérifiés, PR ouverte ·
-  **Prochaine action** : PR mergée → David crée les 15 brouillons et écrit les erreurs prévues en prod (commandes
-  § « Lot écrit ») ; puis migration de rangement · **En attente de David** : les deux écritures en prod, après le
-  merge · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme`,
-  `feat/series-tcomp-logarithme` ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
+- **État** : 15 brouillons en prod, 19 publiés complétés ; migration de rangement écrite et commitée (test vert
+  avec, rouge sans) · **Prochaine action** : PR de la migration (`security-auditor` : aucun finding),
+  merge, `db:migrate` par David, relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** :
+  rien pour l'instant · **Pièges en cours** : `update-published-questions.ts` modifié par toutes les sessions ·
+  **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme-rangement`, `data/series-tcomp-logarithme-rangement` ;
+  page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -189,12 +190,23 @@ lancé par David ; trois erreurs par case sans erreur, rien d'autre ne change :
   `e6b429b4` v1 (1 erreur), `7179a3b5` v2, `723779c8` v1, `7f13ca89` v5 cases 4 et 8, `a6b6db45`, `f455700a`,
   `d3301f2d` v1, `f1963ef2` v1 et v3, `ffd5c051` v1 (une par case), v4 et v5 ; N15 v2 case 1.
 
-Écritures en prod, par David, **après le merge de la PR du lot** (chemins absolus du worktree) :
+Écritures en prod, par David, **après le merge de la PR du lot** (#4006, mergée) (chemins absolus du worktree) :
 
 ```bash
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/questions/tcomp-series-logarithme --publier
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/questions/tcomp-series-logarithme --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
 ```
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a lancé les deux écritures : 15 brouillons créés (vérifiés en prod : 15 `draft`), 19 publiés relus
+  conformes et modifiés ; ids commités sur la branche.
+- `migration-rangement.ts` : 15 « rangé », aucun refus → `20261213163652_questions_tcomp_logarithme_rangement_tags.sql`.
+  `migrations-rangement-tags.test.ts` : vert avec (585 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
+  personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding ; structure identique à la migration sœur de la Binomiale hors données ; en
+  prod, 15 brouillons sans nœud ni tag, 10 codes de points présents. Avant `db:migrate` : `migration list --linked`,
+  seule 20261213163652 en attente.
 
 ## Journal
 
@@ -202,3 +214,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/upda
 - 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot à écrire.
 - 2026-12-13 : phase 0 du lot proposée (15 neufs, erreurs prévues de 19 publiés, pas 36).
 - 2026-12-13 : phase 0 validée (« je valide ») ; 15 neufs et erreurs prévues de 19 publiés écrits et vérifiés ; PR du lot.
+- 2026-12-13 : #4006 mergée (trois fusions de `main` ; un test de calculatrice rouge sans lien, refait par la CI suivante) ; écritures en prod demandées à David.
