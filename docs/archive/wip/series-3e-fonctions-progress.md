@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la publication des 11 modèles._
+_Mis à jour le 2026-12-13, après #4037 : chantier clos._
 
-- **État** : 11 modèles publiés ; fichier des séries `scripts/series/chapitres/3-fonctions.json` généré, simulé
-  (13 prêtes), essayé en local, commité sur la branche (non poussée) · **Prochaine action** : après l'écriture,
-  vérifier en prod, commiter les ids, PR, merge, puis finir (§ 6) · **En attente de David** :
-  `creer-series-chapitre --publier` sur le fichier du worktree (chemins absolus) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-fichier`, `feat/series-3e-fonctions-fichier`.
+- **État** : clos — 13 séries en prod (11 du bloc + 2 de Préparation), 11 modèles neufs publiés, 9 publiés complétés,
+  `scripts/series/chapitres/3-fonctions.json` (#4037) · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -198,3 +196,7 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
   « 3e (essai) », 13 brouillons locaux publiés) : 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
   côté prof : Préparation en tête, 2 parties, groupes, bilan en fin de partie 1, 0 erreur de console. Groupe de la
   série Algorithmes nommé « Blocs personnalisés » (sinon le nœud s'affiche en minuscule) ; titre inchangé.
+- 2026-12-13 : séries écrites en prod par David (13 enregistrées, 13 rattachées, 0 chapitre lié) ; vérifié en prod
+  (notion, partie, groupe de chaque série ; Préparation dans sa section). #4037 mergée. Préparations des niveaux
+  suivants relues : la ligne « 2 · Notion de fonction » de 2de attendait un Cours de collège sur image et antécédent
+  (C1 `5864581f`, C2 `2d56e75d`) ; signalée à David. Chantier clos, journal archivé.
