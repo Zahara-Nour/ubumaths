@@ -19,11 +19,17 @@ import { cancelNonVanishingQuotients } from '../nonzero-quotient';
 import { simplifiedKeepingDomain } from '../keep-domain';
 import { simplifyWithCondition } from '../under-condition';
 
-function engine(latex: string) {
+function engine(latex: string, sameDenominator = false) {
 	return generatePedagogicalSimplifySteps(parseLatex(latex), {
 		intent: 'auto',
-		schoolLevel: 'lycee'
+		schoolLevel: 'lycee',
+		sameDenominator
 	});
+}
+
+/** Le moteur comme `.simplifier` l'appelle : avec le même dénominateur. */
+function fractions(latex: string) {
+	return engine(latex, true);
 }
 
 /** La réponse de `.simplifier` (domaine gardé), et les règles de ses étapes. */
@@ -74,7 +80,7 @@ describe('2 — une somme de fractions au même dénominateur', () => {
 	});
 
 	it('1/(n+1) − 1/n : même dénominateur, une fraction, le numérateur réduit', () => {
-		const { steps } = engine('\\frac{1}{n+1}-\\frac{1}{n}');
+		const { steps } = fractions('\\frac{1}{n+1}-\\frac{1}{n}');
 		expect(steps.map((step) => step.rule)).toEqual([
 			'same-denominator',
 			'same-denominator-merge',
@@ -89,7 +95,7 @@ describe('2 — une somme de fractions au même dénominateur', () => {
 	});
 
 	it('x²/y + 1/(xy) : le produit du numérateur s’écrit avec ×, jamais x²x', () => {
-		const [first] = engine('\\frac{x^2}{y}+\\frac{1}{x y}').steps.filter(
+		const [first] = fractions('\\frac{x^2}{y}+\\frac{1}{x y}').steps.filter(
 			(step) => step.rule === 'same-denominator'
 		);
 		expect(toLatex(first.globalAfter ?? first.after)).toBe(
@@ -101,7 +107,7 @@ describe('2 — une somme de fractions au même dénominateur', () => {
 	it.each(['1+\\frac{1}{x}', 'x^2+\\frac{1}{x}'])(
 		'%s : coût égal ou plus long, reste écrit',
 		(input) => {
-			const rules = engine(input).steps.map((step) => step.rule);
+			const rules = fractions(input).steps.map((step) => step.rule);
 			expect(rules).not.toContain('same-denominator');
 			expect(rules).not.toContain('same-denominator-merge');
 		}
@@ -116,8 +122,18 @@ describe('2 — une somme de fractions au même dénominateur', () => {
 	});
 
 	it('1/x − 1/x : 0 changerait le domaine, aucune étape d’ici', () => {
-		const rules = engine('\\frac{1}{x}-\\frac{1}{x}').steps.map((step) => step.rule);
+		const rules = fractions('\\frac{1}{x}-\\frac{1}{x}').steps.map((step) => step.rule);
 		expect(rules).not.toContain('same-denominator-merge');
+	});
+
+	// Dérivées, primitives, variations, corrections : l'écriture de classe reste
+	// (oracle des dérivées, lit-60 : `−2a/x³ − b/x²`)
+	it('sans l’option, la somme de fractions reste en somme', () => {
+		const rules = engine('-\\frac{2}{x^3}-\\frac{1}{x^2}').steps.map((step) => step.rule);
+		expect(rules).not.toContain('same-denominator');
+		expect(fractions('-\\frac{2}{x^3}-\\frac{1}{x^2}').steps.map((step) => step.rule)).toContain(
+			'same-denominator-merge'
+		);
 	});
 });
 

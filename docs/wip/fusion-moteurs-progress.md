@@ -97,6 +97,8 @@ Suites : pedagogical-simplify, atelier, conduite, mathAST/cli, tests/ecarts, mat
 
 Revue Opus (2026-12-13) : aucune valeur fausse, aucun domaine changé ; corrigé (`9a7dcd3500`) : explication « ne s'annule jamais » fausse pour `x/x + 1/x` (quotient jugé seul), `x^2 x` → `x^2 \times x`, `--2`. Bonus : `(x²)^{0,5}` donnait `x` sur main, `|x|` désormais. **Décision de David (2026-12-13)** : seuil de `same-denominator.ts` = strictement plus court seulement (`d2d0fa544e`) : `1 + 1/x`, `x² + 1/x` restent écrits ; `x/x + 1/x` → `1 + 1/x` (« pour x ≠ 0 », domaine inchangé).
 
+CI #3949 rouge (oracle des dérivées, lit-60) : le même dénominateur s'appliquait à tout `auto` — la dérivée de `a/x² + b/x + c` devenait `−(bx + 2a)/x³`. Corrigé : option `sameDenominator`, posée par `keep-domain.ts` seul (`.simplifier`) ; dérivées, primitives, variations et corrections gardent leur écriture.
+
 ## Historique
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.

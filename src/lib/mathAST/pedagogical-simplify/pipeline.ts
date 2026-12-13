@@ -710,8 +710,9 @@ function runReduce(
 		}
 
 		// Une somme de fractions au même dénominateur, si c'est plus court
-		// (`same-denominator.ts`) ; sinon le développement, s'il l'est
-		const combined = reduceToSameDenominator(result, develop, makeStep);
+		// (`same-denominator.ts`, `.simplifier` seul) ; sinon le développement, s'il l'est
+		const combined =
+			options.sameDenominator === true ? reduceToSameDenominator(result, develop, makeStep) : null;
 		if (combined !== null) {
 			steps.push(...combined.steps);
 			result = combined.result;

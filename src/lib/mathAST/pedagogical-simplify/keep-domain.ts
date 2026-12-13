@@ -136,7 +136,8 @@ export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain
 		full = generatePedagogicalSimplifySteps(node, {
 			intent: 'auto',
 			schoolLevel: 'lycee',
-			verbosity: 'detailed'
+			verbosity: 'detailed',
+			sameDenominator: true
 		});
 	} catch {
 		return null;
