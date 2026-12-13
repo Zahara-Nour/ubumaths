@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit._
+_Mis à jour le 2026-12-13, brouillons en prod, migration de rangement écrite._
 
-- **État** : phase 0 validée ; 16 neufs écrits et vérifiés (prod simulée : 16 à créer) ; erreurs prévues des 18 publiés
-  écrites (simulation : 18 cibles, aucun arrêt) · **Prochaine action** : après les deux écritures de David, migration
-  de rangement des 16, relecture dans `/dev/modeles` · **En attente de David** : `create-questions --publier` et
-  `update-published-questions --lot convexite-erreurs-tspe --publier` (commandes ci-dessous) · **Pièges en cours** :
-  modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-series-tspe-convexite`, `feat/series-tspe-convexite`.
+- **État** : 16 brouillons créés en prod par David ; migration de rangement écrite, test rouge sans / vert avec,
+  `security-auditor` sans finding ; PR ouverte, **pas mergée** tant que David n'a pas écrit les erreurs prévues
+  (le merge retire le worktree d'où la commande se lance) · **Prochaine action** : merge, `db:migrate` (David),
+  relecture dans `/dev/modeles` · **En attente de David** : `cd /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite && pnpm tsx scripts/update-published-questions.ts
+--lot convexite-erreurs-tspe --publier` · **Pièges en cours** : `update-published-questions` lit son dossier en
+  chemin relatif : le lancer depuis le worktree · **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-series-tspe-convexite`, `feat/series-tspe-convexite`.
 
 ---
 
@@ -195,3 +196,14 @@ Une ou deux erreurs seulement là où il n'y en a pas trois de réelles (dit au 
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/questions/tspe-series-convexite --publier
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/update-published-questions.ts --lot convexite-erreurs-tspe --publier
 ```
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a créé les 16 brouillons en prod (`create-questions --publier`) : 16 créés ; ids commités sur la branche.
+- Première tentative de `update-published-questions --publier` lancée depuis le dépôt principal : arrêt au premier
+  fichier (dossier en chemin relatif), rien d'écrit (vérifié en prod : dates de modification inchangées).
+- `migration-rangement.ts` : 16 « rangé », aucun refus → `20261213133728_questions_tspe_series_convexite_rangement_tags.sql`.
+  `migrations-rangement-tags.test.ts` : vert avec (575 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
+  personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding bloquant ; corps identique à la migration sœur des Vecteurs hors données ; en
+  prod, 16 brouillons sans nœud ni tag, 10 codes de points présents sur les bons nœuds.
