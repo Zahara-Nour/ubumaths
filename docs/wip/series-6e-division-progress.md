@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4028._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 13 brouillons créés et rangés en prod (migration appliquée), erreurs prévues des 8 publiés écrites ;
-  simulation de `publier-lot` : 13 passent · **Prochaine action** : après publication, générateur du fichier des
-  séries `scripts/series/chapitres/6-division.json` · **En attente de David** : relecture
-  `/dev/modeles?noeud=6&statut=draft` puis `publier-lot.ts --dir scripts/questions/6e-series-division --publier` ·
-  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : retirés (PR mergée) ; nouveau worktree
-  pour le fichier des séries.
+- **État** : relecture validée par David ; fichier `scripts/series/chapitres/6-division.json` (13 séries, 70 q.)
+  généré, simulé (seuls refus : les 13 neufs encore brouillons), essayé en local · **Prochaine action** : après les
+  deux écritures de David, vérifier en prod, PR du fichier, finir · **En attente de David** : `publier-lot.ts
+--publier` puis `creer-series-chapitre.ts --publier` (chemins absolus du worktree) · **Pièges en cours** : 0
+  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-division-fichier`,
+  `feat/series-6e-division-fichier`.
 
 ---
 
@@ -217,3 +217,14 @@ une seule moitié, zéro oublié, quotient tronqué, reste après la virgule ; m
   leur nœud avec leur point (6-121 ×5, 6-122 ×2, 6-123 ×4, 6-124 ×2).
 - Simulation `publier-lot.ts` : 13 brouillons passent le contrôle. Autre brouillon de 6e en prod, hors chantier :
   « Trouver la largeur d'un rectangle. ».
+
+## Fichier des séries (2026-12-13)
+
+- Relecture des 13 brouillons validée par David (« je valide »).
+- `docs/wip/questions/series-6e-division-fichier.py` → `scripts/series/chapitres/6-division.json` : 12 séries
+  typées + 1 de Préparation, 70 questions ; `niveauxAcceptes: ["CM2"]`, `niveauxPreparation: ["CM1", "CM2"]`.
+- Simulation contre la prod : 24 refus, tous « pas publié (draft) » sur les 13 neufs ; rien d'autre.
+- Essai local : modèle « Division 6e (essai) » `6d1d0000…0001` lié à un chapitre de la classe locale « NOELIE »
+  (`…00d1`), Préparation du modèle insérée après le lien, celle par défaut ôtée ; 13 brouillons locaux publiés
+  (SQL) ; 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation en
+  tête, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
