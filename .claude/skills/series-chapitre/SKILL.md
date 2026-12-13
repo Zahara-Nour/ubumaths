@@ -299,5 +299,11 @@ par le script : une différence entre le fichier et la base est signalée, et se
   bloc est décrit une fois pour toutes ; un piège neuf va dans ce skill).
 - Ce que la démarche a appris qui vaudra pour le chapitre suivant : l'ajouter ici, dans les règles ou
   les pièges.
-- Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir »,
-  puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».
+- Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir ».
+- **Préparations des autres années** (David, 2026-12-13) : relire le tableau « Préparations à revoir » des
+  journaux d'année des niveaux **suivants** (2de → 1re spé, Tle ; 1re spé → Tle spé, Tle comp. ; collège → 2de).
+  Si les modèles publiés par ce chapitre (Cours surtout) comblent une ligne « À revoir quand… », le dire à David
+  avec la ligne et les modèles. Une Préparation déjà en base se complète par le fichier du chapitre, jamais dans
+  l'appli (outil n° 123 d'`outils-manquants.md`, tant qu'il n'est pas livré : noter la ligne comme prête).
+  Un niveau dont tous les chapitres ont leurs séries : relire de même toutes les lignes qui l'attendaient.
+- Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».
