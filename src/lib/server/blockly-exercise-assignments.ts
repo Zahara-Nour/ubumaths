@@ -110,6 +110,14 @@ export const affectationSchema = z
 		} else if (!classe && !eleve) {
 			contexte.addIssue({ code: 'custom', message: 'Choisis une classe ou un élève.' });
 		}
+		// Ouvrir à une classe : pas de date limite, l'échéance est celle du cahier de texte
+		// (mon-travail PR 4, Q21)
+		if (classe && corps.dueDate) {
+			contexte.addIssue({
+				code: 'custom',
+				message: 'Pas de date limite pour une classe : l’échéance se donne dans le cahier de texte.'
+			});
+		}
 	});
 
 export type AffectationSaisie = z.infer<typeof affectationSchema>;

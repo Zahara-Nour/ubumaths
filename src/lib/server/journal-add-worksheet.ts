@@ -120,7 +120,7 @@ export function defaultEntryDate(calendar: ClassSessionCalendar, today: string):
 }
 
 /** Le prochain cours après la séance ; `null` sans emploi du temps ou au-delà de l'année. */
-function nextSession(calendar: ClassSessionCalendar, entryDate: string): string | null {
+export function nextSession(calendar: ClassSessionCalendar, entryDate: string): string | null {
 	if (!calendar.hasSchedule) return null;
 	return computeSessionDates({ ...toSessionOptions(calendar, entryDate), limit: 1 })[0] ?? null;
 }
@@ -379,7 +379,7 @@ export async function addWorksheetToJournal(
 }
 
 /** La séance de la classe à cette date ; créée (non publiée, vide) si absente. */
-async function findOrCreateEntry(
+export async function findOrCreateEntry(
 	supabase: Sb,
 	teacherId: string,
 	classId: string,
@@ -419,7 +419,10 @@ async function findOrCreateEntry(
 }
 
 /** Efface la séance si le raccourci l'a créée ; une séance existante n'est jamais touchée. */
-async function undoEntry(supabase: Sb, entry: { id: string; created: boolean }): Promise<void> {
+export async function undoEntry(
+	supabase: Sb,
+	entry: { id: string; created: boolean }
+): Promise<void> {
 	if (!entry.created) return;
 	// `.select()` : un refus RLS rend zéro ligne, sans erreur
 	const { data, error } = await supabase
@@ -436,7 +439,7 @@ async function undoEntry(supabase: Sb, entry: { id: string; created: boolean }):
  * Réécrit la liste de la séance. `payloads` : fiches retenues déjà calculées (remise de la
  * liste d'avant) ; sinon calculées ici.
  */
-async function writeList(
+export async function writeList(
 	supabase: Sb,
 	classId: string,
 	entryId: string,

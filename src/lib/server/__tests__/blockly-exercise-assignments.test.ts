@@ -32,6 +32,16 @@ describe('affectationSchema', () => {
 		).toBe(true);
 	});
 
+	it('pas de date limite pour une classe : l’échéance est celle du cahier (mon-travail Q21)', () => {
+		const avecDate = affectationSchema.safeParse({
+			classId: CLASSE,
+			dueDate: '2026-12-20T18:00:00+01:00'
+		});
+		expect(avecDate.error?.issues[0]?.message).toBe(
+			'Pas de date limite pour une classe : l’échéance se donne dans le cahier de texte.'
+		);
+	});
+
 	it('ni les deux, ni aucun, chacun avec son message', () => {
 		const lesDeux = affectationSchema.safeParse({ classId: CLASSE, studentId: ELEVE });
 		expect(lesDeux.error?.issues[0]?.message).toBe('Choisis une classe ou un élève, pas les deux.');

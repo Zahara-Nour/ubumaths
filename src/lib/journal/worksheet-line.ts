@@ -1,6 +1,6 @@
 /**
- * La ligne qu'écrit « Ajouter au cahier de texte » depuis la page d'une fiche
- * ===========================================================================
+ * La ligne qu'écrit « Ajouter au cahier de texte » (page d'une fiche, d'un exercice Blocs)
+ * ======================================================================================
  *
  * ADR 0053 (Q5) ; mon-travail PR 3, point 4. La ligne cite la fiche seule (« fait »
  * automatique) ; le texte en plus du prof la rend mixte (l'élève coche).
@@ -22,6 +22,9 @@ const LABEL_BREAKERS = /[[\]|]/g;
 
 /** Libellé d'une fiche sans titre. */
 const UNTITLED = 'Fiche';
+
+/** Libellé d'un exercice Blocs sans titre. */
+const UNTITLED_BLOCKLY = 'Exercice Blocs';
 
 /** Longueur maximale du texte en plus (même ordre que les lignes du cahier). */
 export const MAX_EXTRA_TEXT = 1000;
@@ -45,7 +48,29 @@ export function worksheetLineContent(
 	title: string | null | undefined,
 	extraText = ''
 ): string {
-	const reference = `[[worksheet:${worksheetId.toLowerCase()}|${worksheetReferenceLabel(title)}]]`;
+	return citationLine(
+		`[[worksheet:${worksheetId.toLowerCase()}|${worksheetReferenceLabel(title)}]]`,
+		extraText
+	);
+}
+
+/**
+ * La ligne d'un exercice Blocs (mon-travail PR 4) : sa référence, puis le texte en plus du prof.
+ */
+export function blocklyLineContent(
+	exerciseId: string,
+	title: string | null | undefined,
+	extraText = ''
+): string {
+	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
+	return citationLine(
+		`[[blockly_exercise:${exerciseId.toLowerCase()}|${label || UNTITLED_BLOCKLY}]]`,
+		extraText
+	);
+}
+
+/** La référence, puis, à la ligne, le texte en plus (lignes vides et espaces de bord retirés). */
+function citationLine(reference: string, extraText: string): string {
 	const extra = extraText
 		.split(/\r?\n/)
 		.map((line) => line.trim())

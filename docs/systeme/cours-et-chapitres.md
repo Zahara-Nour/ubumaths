@@ -15,6 +15,7 @@ couvre:
   - 'src/lib/types/{chapter*,chapters,journal}.ts'
   - 'src/lib/utils/{academic-period,chapter-check-block,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
   - 'src/routes/api/teacher/{chapter-templates,curriculum,periods}/**'
+  - 'src/routes/api/teacher/journal/**'
   - src/routes/api/teacher/chapters/+server.ts
   - 'src/routes/api/teacher/chapters/*/+server.ts'
   - 'src/routes/api/teacher/chapters/*/{checklist,document-upload-url,documents,exercises,progress,reorder,sections}/**'
@@ -197,7 +198,9 @@ _Vérifié le 2026-12-08._
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `journal.ts`                      | Séances : `createJournalEntry`, `updateJournalEntry`, `deleteJournalEntry`, `getJournalEntriesForWeek` (vue semaine prof), `getUpcomingHomework` (élève).                                                                                                                                                                                                                          |
 | `journal-homework.ts`             | Travaux à faire : `resolveHomeworkItems` (règle des échéances), `prepareHomeworkForEntry`, `setHomeworkForEntry` (RPC `set_journal_entry_homework`).                                                                                                                                                                                                                               |
-| `journal-homework-worksheets.ts`  | Fiches citées par les travaux : `readClassDistributions`, `buildHomeworkWorksheets` (distribution retenue à l'enregistrement), `readStudentHomeworkWorksheets` (liens et avancement de l'élève), `countAutoDoneStudents` (compte du prof).                                                                                                                                         |
+| `journal-homework-worksheets.ts`  | Fiches citées par les travaux : `readClassDistributions`, `buildHomeworkWorksheets` (distribution retenue à l'enregistrement), `readStudentHomeworkWorksheets` (liens et avancement de l'élève), `countAutoDoneStudents` (compte du prof : fiches et exercices Blocs).                                                                                                             |
+| `journal-homework-blockly.ts`     | Exercices Blocs cités par les travaux : `readStudentHomeworkBlocks` (ouverts, réussis, liens de l'élève), `readSolvedPairs`, `readClassBlocklyStates` (état par classe pour le prof), `openBlocklyToClass`.                                                                                                                                                                        |
+| `journal-add-blockly.ts`          | Raccourci « Ajouter au cahier de texte » d'un exercice Blocs : `readAddBlocklyForm`, `addBlocklyToJournal` (tout ou rien).                                                                                                                                                                                                                                                         |
 | `journal-share-tokens.ts`         | Lien de partage : `rotateShareToken`, `revokeShareToken`, `getActiveShareToken`, `resolveShareToken`, `resolveWorksheetByShareToken`.                                                                                                                                                                                                                                              |
 | `journal-resource-suggestions.ts` | Sélecteur `[[` d'une séance : `loadJournalResourceSuggestions` (chapitres de la classe et leur contenu, références récentes), `buildChapterSuggestions`.                                                                                                                                                                                                                           |
 | `school-year.ts`                  | Année scolaire, **une règle** (L38) : `currentSchoolYear` (dates de l'école par la fonction SQL `current_school_year`, sinon 1er sept. → 31 août ; page Avancement), `schoolYearExpiry` / `classSchoolYearExpiry` (expiration des liens : dernier jour de cette même année, 23:59:59 UTC ; une fin d'année à plus de 18 mois du jour d'émission retombe sur le 31 août qui vient). |
@@ -212,16 +215,20 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 `delete`, `publish`) ; `src/routes/(protected)/dashboard/student/cahier-texte/` et
 `[entryId]/` ; `src/routes/(public)/cahier/[token]/` (sans compte). Composants :
 `src/lib/components/journal/` (`JournalWeekGrid`, `JournalEntryCard`, `HomeworkCard`,
-`JournalDatePicker`, `JournalContent`, `CitedWorksheets`). Format du texte : `src/lib/journal/content.ts`
-(`journalContentPreview`) ; fiches citées d'une ligne : `src/lib/journal/homework-citations.ts`
-(`citedWorksheets`, `isCitationOnly`). API de l'éditeur : `api/teacher/journal/cited-worksheets`
-(distributions des fiches citées) et `api/teacher/journal/open-worksheet` (« L'ouvrir à la classe »,
-`distributeWorksheetToClass` de `chapters-publication.ts`). Raccourci depuis la page d'une fiche :
-`api/teacher/journal/add-worksheet` (GET : formulaire ; POST : écriture),
-`src/lib/server/journal-add-worksheet.ts`, dialogue `AddWorksheetToJournalDialog`, texte de la ligne
-`src/lib/journal/worksheet-line.ts`.
+`JournalDatePicker`, `JournalContent`, `CitedWorksheets`, `CitedBlocks`). Format du texte : `src/lib/journal/content.ts`
+(`journalContentPreview`) ; fiches et exercices Blocs cités d'une ligne : `src/lib/journal/homework-citations.ts`
+(`citedWorksheets`, `citedBlocklyExercises`, `isCitationOnly`). API de l'éditeur (prof seul) :
+`api/teacher/journal/cited-worksheets` (distributions des fiches citées) et
+`api/teacher/journal/open-worksheet` (« L'ouvrir à la classe », `distributeWorksheetToClass` de
+`chapters-publication.ts`) ; `api/teacher/journal/cited-blocks` (état des exercices Blocs cités
+pour une classe) et `api/teacher/journal/open-blockly` (affectation à la classe). Raccourci depuis
+la page d'une fiche : `api/teacher/journal/add-worksheet` (GET : formulaire ; POST : écriture),
+`src/lib/server/journal-add-worksheet.ts`, dialogue `AddWorksheetToJournalDialog` ; depuis la page
+d'un exercice Blocs : `api/teacher/journal/add-blockly` (GET, POST),
+`src/lib/server/journal-add-blockly.ts`, dialogue `AddBlocklyToJournalDialog`. Texte de la ligne :
+`src/lib/journal/worksheet-line.ts` (`blocklyLineContent` pour Blocs).
 
-_Vérifié le 2026-12-12._
+_Vérifié le 2026-12-13._
 
 ### Programme, couverture, progression
 
@@ -575,14 +582,25 @@ dernière version prête, déclinaison principale, sans groupe ni chapitre) ; un
 `buildHomeworkWorksheets` retient le choix s'il est une distribution de la classe, sinon la plus
 récente, et traduit `#3,5-7` en exercices (`resolveExercisesAtDisplayNumbers`). Côté élève, la fiche
 mène à la distribution retenue (`worksheetLinks` du lecteur, voir [ubumark.md](ubumark.md)) ; sans
-accès, pas de lien et « Pas encore ouverte par ton professeur ». Une ligne qui **ne fait que
-citer** des fiches (`isCitationOnly`) est « faite » quand tous les exercices de **sa** copie
-(version et déclinaison de son groupe, restreints aux exercices désignés) sont positionnés : pas de
-case, et le prof voit ce compte à la place des coches. Une ligne mixte garde la case, avec
-l'avancement « 4 / 7 exercices ».
+accès, pas de lien et « Pas encore ouverte par ton professeur ».
 
-**« Ajouter au cahier de texte »** (ADR 0053 Q5 et Q5 bis, mon-travail PR 3). Bouton de la page
-d'une fiche publiée (ni `assessment` ni `exam`) : le prof choisit la classe ; le serveur propose la
+**Exercice Blocs cité** (`[[blockly_exercise:<id>|…]]`, mon-travail PR 4). Même principe : citer
+n'ouvre rien. Sous la ligne, `CitedBlocks` dit « Ouvert » ou « Pas encore ouvert » (avec « L'ouvrir
+à la classe » : affectation à la classe, sans date limite ni nombre d'essais, l'échéance étant
+celle de la ligne) ou « Archivé » (non ouvrable). Côté élève, l'exercice est **ouvert** s'il est
+affecté à la classe de la ligne ou à son nom (`readStudentHomeworkBlocks`, sous sa RLS) ; sinon la
+référence est inerte, avec « Pas encore ouvert par ton professeur » (`blocklyLinks` du lecteur).
+
+Une ligne qui **ne fait que citer** des fiches et/ou des exercices Blocs (`isCitationOnly`) est
+« faite » automatiquement : tous les exercices de **sa** copie de chaque fiche (version et
+déclinaison de son groupe, restreints aux exercices désignés) sont positionnés **et** chaque
+exercice Blocs a un essai réussi (un essai réussi suffit, pour de bon). Pas de case ; le prof voit
+ce compte à la place des coches (`countAutoDoneStudents`), et le nombre de réussites par ligne. Une
+ligne mixte garde la case, avec l'avancement « 4 / 7 exercices » ou « k / n exercices Blocs
+réussis » (badge « Réussi » quand tout l'est).
+
+**« Ajouter au cahier de texte »** (ADR 0053 Q5 et Q5 bis, mon-travail PR 3 ; PR 4 pour Blocs).
+Bouton de la page d'une fiche publiée (ni `assessment` ni `exam`) : le prof choisit la classe ; le serveur propose la
 **séance** (ce jour s'il y a cours, sinon le dernier cours passé des 30 jours, `lastSessionOnOrBefore` ;
 sans emploi du temps, ce jour ; modifiable), l'**échéance** (prochain cours, jours de cours
 seulement ; obligatoire sans emploi du temps), les distributions de la fiche à la classe (une →
@@ -595,8 +613,10 @@ passée** (encadré Évaluation de n'importe quelle classe) est refusée (400), 
 `open-worksheet` : ses élèves la liraient avant l'évaluation (L188, RPC
 `is_unreleased_assessment_worksheet`). « L'ouvrir à la classe » (fiche pas encore
 distribuée) vient **en dernier**, une distribution activée ne s'effaçant plus : en cas d'échec, la
-liste d'avant est remise et la séance créée effacée (tout ou rien). Tests :
-`tests/integration/mon-travail-raccourci.test.ts`.
+liste d'avant est remise et la séance créée effacée (tout ou rien). Même geste sur la page d'un
+exercice Blocs (`/blocs/exercices/[id]`, prof) : la ligne = `[[blockly_exercise:<id>|<titre>]]` plus
+le texte du prof, et « L'ouvrir à la classe » (affectation à la classe, sans date) vient en dernier,
+avec le même retour en arrière. Tests : `tests/integration/mon-travail-raccourci.test.ts`.
 
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
 scolaire de l'école (`getClassSessionCalendar`).

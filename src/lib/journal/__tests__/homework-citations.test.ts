@@ -1,10 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { citedWorksheets, isCitationOnly } from '../homework-citations.ts';
+import { citedBlocklyExercises, citedWorksheets, isCitationOnly } from '../homework-citations.ts';
 
 const F1 = '11111111-1111-4111-8111-111111111111';
 const F2 = '22222222-2222-4222-8222-222222222222';
 const P1 = '33333333-3333-4333-8333-333333333333';
 const S1 = '44444444-4444-4444-8444-444444444444';
+const B1 = '55555555-5555-4555-8555-55555555555A';
+const B2 = '66666666-6666-4666-8666-666666666666';
+
+const blocs = (id: string) => `[[blockly_exercise:${id}|Blocs ${id.slice(0, 2)}]]`;
 
 const fiche = (id: string, selection = '') =>
 	`[[worksheet:${id}${selection}|Fiche ${id.slice(0, 2)}]]`;
@@ -79,5 +83,28 @@ describe('isCitationOnly (points 4, 5, 8)', () => {
 
 	it('une formule compte comme du texte', () => {
 		expect(isCitationOnly(`${fiche(F1)} $x^2$`)).toBe(false);
+	});
+
+	it('un exercice Blocs seul, ou avec une fiche : automatique (PR 4, point 2)', () => {
+		expect(isCitationOnly(blocs(B1))).toBe(true);
+		expect(isCitationOnly(`${blocs(B1)}, ${fiche(F1)}`)).toBe(true);
+	});
+
+	it('un exercice Blocs + du texte : ligne mixte (PR 4, point 3)', () => {
+		expect(isCitationOnly(`Faire ${blocs(B1)} puis l’adapter pour la table de 9`)).toBe(false);
+	});
+});
+
+describe('citedBlocklyExercises', () => {
+	it('rend chaque exercice Blocs cité, une fois, en minuscules, dans l’ordre du texte', () => {
+		expect(citedBlocklyExercises(`${blocs(B2)} et ${blocs(B1)}, puis ${blocs(B2)}`)).toEqual([
+			B2,
+			B1.toLowerCase()
+		]);
+	});
+
+	it('ignore les fiches et les autres références ; texte vide : rien', () => {
+		expect(citedBlocklyExercises(`${fiche(F1)} [[series:${S1}|Série]]`)).toEqual([]);
+		expect(citedBlocklyExercises(null)).toEqual([]);
 	});
 });
