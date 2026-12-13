@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4016._
+_Mis à jour le 2026-12-13, après #4016 et `db:migrate`._
 
-- **État** : 15 brouillons en prod, 19 publiés complétés ; migration de rangement mergée (#4016), pas encore en prod
-  · **Prochaine action** : après `db:migrate`, vérifier en prod (15 modèles sur leur nœud, tagués), puis relecture
-  dans `/dev/modeles?noeud=T_COMP&statut=draft` (validation 4), `publier-lot` par David, fichier de séries
-  · **En attente de David** : `pnpm db:migrate` depuis le dépôt principal ; DEUX migrations en attente, la nôtre
-  (20261213163652) et celle du cercle de 6e (20261213163526, autre session, même générateur) · **Pièges en cours** :
-  `update-published-questions.ts` modifié par toutes les sessions · **Worktree / branche** : aucun (retiré par
-  `pr:merger`) ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
+- **État** : 15 brouillons en prod, rangés et tagués (vérifié : nœud et point de chacun conformes) ; 19 publiés
+  complétés · **Prochaine action** : après la relecture de David, `publier-lot` (simulé puis lancé par David), puis
+  fichier de séries · **En attente de David** : relecture (validation 4) dans
+  https://chiph.re/dev/modeles?noeud=T_COMP&statut=draft (les 15 seuls brouillons de Tle comp.) · **Pièges en
+  cours** : aucun · **Worktree / branche** : aucun ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -217,3 +215,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/sc
 - 2026-12-13 : phase 0 validée (« je valide ») ; 15 neufs et erreurs prévues de 19 publiés écrits et vérifiés ; PR du lot.
 - 2026-12-13 : #4006 mergée (trois fusions de `main` ; un test de calculatrice rouge sans lien, refait par la CI suivante) ; écritures en prod demandées à David.
 - 2026-12-13 : #4016 mergée (migration de rangement) ; `db:migrate` demandé à David, avec la migration du cercle de 6e en attente aussi.
+- 2026-12-13 : `db:migrate` par David (avec la migration du cercle de 6e) ; 15 modèles rangés et tagués vérifiés en prod ; relecture demandée.
