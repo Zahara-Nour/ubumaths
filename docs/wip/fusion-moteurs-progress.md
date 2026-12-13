@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3961._
+_Mis à jour le 2026-12-13, PR 1 ouverte._
 
-- **État** : #3961 (« étapes 2 », § 3.8) mergée ; PR 1 (repli de `.simplifier` : l'expression reste écrite sauf calcul de nombres) écrite, débloquée · **Prochaine action** : dans `../ubumaths-wt-fusion-moteurs`, `git merge origin/main` (journal : garder celui de main ; `tidy/index.ts` et `keep-domain.ts` : son commit `f0c7735977` des parenthèses implicites fait doublon avec #3961, garder la version de main), relancer la sonde des sessions (§ 3.7, `scratchpad/sonde-sessions.test.ts`, à réécrire si le scratchpad est vidé : instrumenter `simplifyWithCondition` sans commit), revue Opus, PR 1 · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée)
+- **État** : PR 1 (repli de `.simplifier` : sans étape, l'expression reste écrite sauf un calcul de nombres, § 3.9) écrite, revue Opus faite, décision « calcul de nombres » prise · **Prochaine action** : PR 1 ouverte (`gh pr list --search "head:refactor/fusion-moteurs"`), suites vertes (46 970 tests) et `check:incremental` 0 ; si pas encore MERGED, `pnpm pr:merger <n>`, puis les appels internes (`réduire` / `canonicalForm`, § 3.4) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -137,8 +137,19 @@ Revue Opus : aucune valeur fausse, aucun domaine perdu (60 entrées, 7 points ch
 
 Pas fait : dans l'Atelier, les **étapes** d'une ligne de session (`.simplifier u_{n+1}−u_n`) : `simplifySteps` (`conduite/line.ts`) relit le texte tapé, `contextExpression` ne remplace que les rangs en chiffres ; la réponse est juste (elle vient du registre). Branchement Atelier ↔ contexte de session à trancher plus tard.
 
+### 3.9 PR 1 : le repli de `.simplifier` (branche `refactor/fusion-moteurs`)
+
+Sonde des sessions rejouée après #3961 (317 lignes) : les 3 trous du § 3.7 sont comblés ; par rapport à main, changent `u(2n)` avec u(n) = 1/(n(n+1)) → `1/(2n(2n+1))`, `f′(x)` avec f(x) = √x → `1/(2√x)`, et `u_{n+1} + u_n` garde l'ordre tapé (u(n) = n², n·2ⁿ, n·e⁻ⁿ).
+
+Revue Opus : aucun bloquant ; appelants de `simplifyWithCondition` vérifiés (`simplify.command.ts` : défaut ; `sequence-variations.ts` : `computed` ; `expand-answer.ts` : lit `.under` seul). Finding A1 : le code ne montrait le nombre que pour un entier, un décimal, une fraction ou a + bi, `arctan(1)` restait écrit (`π/4` sur main) et `1/(√2 − 1)` aussi, contre le relevé (famille A).
+
+**Décision de David (2026-12-13, « je te suis »)** : un calcul sans lettre (π, e, i sont des nombres) montre le résultat exact, racines et π compris (`arctan(1)` → `π/4`, `1/(√2 − 1)` → `1 + √2`) ; un décimal tapé reste décimal (`0,5π` reste, `0,5 + 0,25` → `0,75`) ; `(200/7) %` garde ses parenthèses. Étapes manquantes → `outils-manquants.md` n° 122.
+
+Mise en œuvre (`without-steps.ts`) : résultat fait seulement de nombres, π, e, i, opérations, puissances et racines ; montré s'il évalue quelque chose (fonction, `!`, `binom`) ou si l'entrée était déjà un nombre exact qu'il **raccourcit** (nombre de nœuds) : sans ce garde-fou, `1 − 1/e` devenait `(e − 1)/e`, contre la famille C décidée. `3 ln 4` reste (le résultat garde `ln`, famille E), `5^{1/3}` aussi.
+
 ## Historique
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
+- **2026-12-13** — #3961 mergée ; PR 1 : merge de main, sonde rejouée, revue Opus, décision « calcul de nombres » (§ 3.9).
 - **2026-12-13** — #3949 mergée (étapes du moteur pédagogique ; deux CI rouges corrigées : dérivées, V163).

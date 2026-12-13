@@ -1,0 +1,88 @@
+/**
+ * `.simplifier` sans étape du moteur pédagogique (chantier `fusion-moteurs`,
+ * décisions de David du 2026-12-13, ADR 0007) : l'expression reste écrite, sauf
+ * un calcul de nombres (sans lettre) dont le résultat est un nombre exact. Avant, le moteur de
+ * calcul répondait sans rien expliquer (`7y(9−2y)` → `63y − 14y²`).
+ * Entrées : relevé du repli sur les tests et les modèles (journal § 3.1).
+ */
+
+import { describe, expect, it } from 'vitest';
+import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
+import { Atelier } from '../atelier.svelte';
+import { runInput } from '#lib/conduite/line.ts';
+
+/** La réponse du registre. */
+function registreAnswer(expression: string): string | undefined {
+	return new WebReplEngine().execute(`.simplify ${expression}`).answer;
+}
+
+/** La ligne affichée par l'Atelier. */
+function atelierLine(expression: string): string | undefined {
+	const result = runInput(
+		{ atelier: new Atelier(), engine: new WebReplEngine() },
+		`.simplifier ${expression}`
+	);
+	return result.kind === 'commande' ? result.latex : undefined;
+}
+
+describe('.simplifier sans étape : l’expression reste écrite', () => {
+	it.each([
+		// Développer, même dénominateur : le rôle de `.développer`
+		['7y(9-2y)', '7 y \\left( 9 - 2 y \\right)'],
+		['1-\\frac{1}{e}', '1 - \\dfrac{1}{\\exponentialE}'],
+		// Un décimal tapé reste décimal (l'Atelier l'écrit avec la virgule)
+		['0{,}25n+45', '0.25 n + 45', '0{,}25 n + 45'],
+		// Racine chassée du dénominateur
+		['\\frac{1}{\\sqrt{x}}', '\\dfrac{1}{\\sqrt{x}}'],
+		// Sans lettre, mais le résultat garde une fonction (famille E)
+		['3\\ln(4)', '3 \\ln\\left( 4 \\right)'],
+		// Un nombre exact réécrit sans raccourcir (famille C)
+		['5^{1/3}', '5^{\\dfrac{1}{3}}'],
+		// Un décimal tapé reste décimal : pas de fraction (David, 2026-12-13)
+		['0{,}5\\times\\pi', '0.5 \\pi', '0{,}5 \\pi'],
+		// Le pourcentage ne se perd plus (`100 %` donnait `1`)
+		['100\\%', '100\\,\\%'],
+		['\\frac{200}{7}\\%', '\\left( \\dfrac{200}{7} \\right)\\,\\%'],
+		// Divers
+		['|5-x|', '\\left| 5 - x \\right|']
+		// `(arctan x − 2)/(arctan x − 2)` → 1 a son étape (L3, `nonzero-quotient.ts`)
+	])('%s → %s', (expression, latex, atelier = latex) => {
+		expect(registreAnswer(expression)).toBe(latex);
+		expect(atelierLine(expression)).toBe(atelier);
+	});
+});
+
+describe('.simplifier sans étape : un calcul de nombres montre le nombre', () => {
+	it.each([
+		['\\frac{10!}{6!}', '5040'],
+		['\\binom{10}{2}', '45'],
+		['\\frac{3+i}{2-i}', '1 + \\imaginaryI'],
+		['2^{1/3}-\\sqrt[3]{2}', '0'],
+		// Un nombre exact avec racines et π (David, 2026-12-13 : relecture de la PR)
+		['\\frac{1}{\\sqrt2-1}', '1 + \\sqrt{2}'],
+		['\\arctan(1)', '\\dfrac{\\pi}{4}'],
+		['\\arcsin(1/2)', '\\dfrac{\\pi}{6}'],
+		// Un calcul de décimaux rend un décimal
+		['0{,}5+0{,}25', '0.75', '0{,}75']
+	])('%s → %s', (expression, latex, atelier = latex) => {
+		expect(registreAnswer(expression)).toBe(latex);
+		expect(atelierLine(expression)).toBe(atelier);
+	});
+});
+
+describe('.simplifier : ce qui ne change pas', () => {
+	it('une étape montrée : (eˣ)² → e^{2x} (Q29, gardé)', () => {
+		expect(registreAnswer('(e^x)^2')).toBe('\\exponentialE^{2 x}');
+	});
+
+	it('le domaine changerait : l’expression reste, le bouton propose 0', () => {
+		const result = runInput(
+			{ atelier: new Atelier(), engine: new WebReplEngine() },
+			'.simplifier ln(x)-ln(x)'
+		);
+		expect(result.kind === 'commande' ? result.latex : undefined).toBe(
+			'\\ln\\left( x \\right) - \\ln\\left( x \\right)'
+		);
+		expect(result.kind === 'commande' ? result.alternative : undefined).toBeDefined();
+	});
+});
