@@ -2189,13 +2189,19 @@ Contrôle blanc et copie corrigée montrent la phrase par ce seul chemin. La not
 
 Type d'erreur sur une expression (chantier `erreurs-expressions`) : quand l'attendu de la case contient
 une lettre, le moteur `guessExpressionErrorKind` prend le relais de `guessErrorKind`, par le même
-chemin et avec les mêmes exclusions. Cinq familles, lues sur la relation entre l'attendu et la
+chemin et avec les mêmes exclusions. Sept familles, lues sur la relation entre l'attendu et la
 réponse, sans lire la consigne : terme oublié (`64 + 9x²` pour `64 + 48x + 9x²` : « Il te manque un
 terme. Vérifie ton calcul. »), signe d'un terme, réponse opposée, signe dans une parenthèse
 (`3(x + 4)²` pour `3(x − 4)²`), nombre en facteur oublié ou en trop (réponse = attendu × un entier ou
-son inverse : `5x` pour `6x` n'en est pas un). La phrase ne nomme jamais ce qui manque ni où : les
+son inverse : `5x` pour `6x` n'en est pas un), un exposant différent (un seul exposant entier écrit
+dans l'attendu remplacé par un autre : `−4x⁶` pour `−4x⁵`, `x + 4` pour `(x + 4)²` ; `x²` pour `x` ne
+dit rien : « Un exposant n'est pas le bon. Vérifie ton calcul. »), quotient renversé (un seul
+quotient de l'attendu retourné, celui de toute la réponse ou un quotient intérieur, jamais celui d'un
+exposant : « Un quotient est à l'envers. Vérifie ton calcul. »). Une puissance ou un quotient sans
+lettre (`2³`, `1/2`) est un nombre : ces deux familles n'y touchent pas, `2x` pour `½x` reste un
+nombre en facteur. La phrase ne nomme jamais ce qui manque ni où : les
 deux erreurs de signe partiel disent « Un signe n'est pas le bon. Vérifie ton calcul. », exposant et
-dénominateur compris ; le prof, lui, lit les deux noms. Deux familles possibles → rien ; une réponse de bonne valeur mal écrite n'est pas une
+dénominateur compris ; le prof, lui, lit les deux noms. Deux familles possibles → rien, sauf exposant et quotient renversé ensemble (`x²` pour `1/x²`) : le quotient renversé l'emporte ; une réponse de bonne valeur mal écrite n'est pas une
 erreur → rien ; hors v1 : équation, inégalité, ensemble, vecteur, unité, pourcentage, réponse de
 plus de 300 caractères.
 

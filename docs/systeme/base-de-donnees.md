@@ -962,7 +962,9 @@ Accès : on lit les messages des conversations dont on est participant, et ceux 
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
 chats de classe ; l'admin lit tout. Le fil d'un message du chat ne s'ouvre au modérateur que si ce
 message est signalé, et le prof ne supprime depuis un signalement qu'un message d'élève
-(`20261213092758`, T39). Le professeur ne modifie que des profils d'élèves, et ne lit pas
+(`20261213092758`, T39). Hors participation, prof et admin ne lisent directement que les chats de
+groupe, jamais une conversation à deux entre élèves, et le prof ne supprime ou ne marque qu'un
+message d'élève, partout (`20261213112931`, T41 et T42). Le professeur ne modifie que des profils d'élèves, et ne lit pas
 `audit_logs`, réservé à l'admin (même migration, T40 et L174). Un message que son destinataire a supprimé ne lui est plus ouvert,
 ni seul ni dans un fil (`20261128161241`). Un message que son expéditeur a supprimé ne quitte que ses
 envoyés et son fil : le destinataire le garde (`20261204224351`).
@@ -1178,6 +1180,14 @@ est le prof de la course**, jamais l'élève : le rapport porte graine et répon
 question qui revient au tour suivant, et l'auteur relit ses rapports. Aucun élève nommé : le titre
 et `session_context.flagCount` disent combien l'ont signalée. Le rapport survit à l'effacement de
 la course (aucune clé vers elle). Question d'accès tranchée par David le 2026-12-12.
+
+Réponse en deux appels (chantier `grand-prix-requetes`, migration `20261213113034`, test
+`tests/integration/grand-prix-reponse-deux-appels.test.ts`) : `grand_prix_answer_context`
+(lecture seule, `security invoker`, **service_role seul**) rend le rang du cavalier, la course et
+la question à corriger (course partie et rang du cavalier seulement ; pas cavalier → `not_found`,
+rien de la course) ; `grand_prix_answer` rend en plus la question suivante, et à l'arrivée le
+classement des écuries et les compteurs du cavalier. Personne ne lit rien de plus : le serveur
+lisait déjà ces lignes une à une (accès tranché par David le 2026-12-13).
 
 _Vérifié le 2026-12-08._
 

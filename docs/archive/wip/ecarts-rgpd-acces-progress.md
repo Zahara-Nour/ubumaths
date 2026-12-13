@@ -2,13 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après le `db:migrate` de #3979 et les décisions T41 / T42._
+_Mis à jour le 2026-12-13 : lot terminé, journal archivé._
 
-- **État** : #3979 mergée, migration `20261213092758` jouée en prod le 2026-12-13 (avec 20261213095016 et 20261213110924, accord de David, `--include-all`) ; mesure prod préalable : 0 assignation « public », 0 posée par un autre que l'auteur. T39, T40, L163, L174 barrés au registre.
-- **Prochaine action** : seconde PR du chantier, T41 + T42 (worktree neuf `ubumaths-wt-ecarts-rgpd-acces-messages`, branche `fix/ecarts-rgpd-acces-messages`) : (1) T41 — mesurer d'abord quels écrans / requêtes du prof lisent des conversations à deux entre élèves (grep `from('messages')`, `get_messages_paginated`, onglet modération), puis resserrer « Users can view messages in their conversations » ; (2) T42 — rôle élève exigé dans « Teachers can delete messages in their class chats » et `soft_delete_message` ; tests rouges d'abord, revues code + sécurité. Puis archiver ce journal.
-- **En attente de David** : rien. **Décisions de David (2026-12-13, « je suis tes recos »)** : T41 = le prof ne lit plus directement une conversation à deux entre élèves (seulement par un signalement, T39), garde les chats de groupe de ses classes, mesure d'abord ; T42 = le prof ne supprime qu'un message d'élève, partout ; `audit_logs` « own data » gardé (droit d'accès RGPD).
+- **État** : T39, T40, L163, L174 (#3979) et T41, T42 (#3987) clos et barrés ; `20261213112931` jouée en prod le 2026-12-13 avec `20261213113034`, `20261213113114`, `20261213113603` (accord de David, `--include-all`, dry-run vérifié : 4 migrations mergées, aucune destructive).
+- **Prochaine action** : aucune. Hors lot inscrits au registre : T43 (marquage automatique vs signalement), V283 (bouton « Supprimer »), T44 (export RGPD).
+- **En attente de David** : hors lot — un marquage automatique (onglet « Messages marqués », conversation à deux entre élèves) vaut-il un signalement pour T41 ? ; bouton « Supprimer » montré au prof sur un message d'admin (403) ; export RGPD sans les messages d'une conversation quittée. Mesure prod non faite (MCP sans jeton) ; sans objet en pratique (branche morte).
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : aucun.
+
+## Seconde PR : T41 + T42 (2026-12-13)
+
+- Mesure code (T41) : aucun écran ne lit une conversation à deux entre élèves pour le prof. Chat : `get_user_conversations` / `get_messages_paginated` (participant exigé) ; modération : fonctions `SECURITY DEFINER` (`get_flagged_messages_for_teacher`, `get_message_context_for_moderation`, `review_report`) ; pièces jointes, réactions, signalements : policies par participation. Seule `DELETE /api/moderation/messages/[id]` avait une branche « à deux », morte (message lu par le client du prof → 404) : retirée.
+- Rouges sans migration : policy UPDATE (le prof marquait le message de l'admin), `soft_delete_message` (prof sur message d'admin ; auteur NULL : `NULL != uid` sautait la garde, tout compte supprimait). T41 : verts sans migration (branche morte), gardés comme verrou.
+- `anon-preparation.test.ts` : empreintes des deux policies SELECT mises à jour.
+- Revues : security-auditor sans finding bloquant ; code-reviewer signalait `anon` sur `soft_delete_message` (droit du schéma de base) — faux : `anon` n'a plus EXECUTE, test anon ajouté et vert. Hors lot, à signaler à David : `get_flagged_messages_for_teacher` rend au prof les messages **marqués automatiquement** d'une conversation à deux entre élèves (décision du 2026-11-25) — un marquage vaut-il un signalement pour T41 ? ; bouton « Supprimer » de `ChatMessageList` montré au prof sur un message d'admin (403, antérieur) ; dans `soft_delete_message`, l'admin ne supprime que dans un groupe qu'il a créé (plus étroit que « tout », inchangé) ; export RGPD (`account/export`) sans les messages d'une conversation quittée.
+- Route : le prof non participant → 403 ; message sans auteur → 403 pour le prof (T42 « partout »).
 
 ## Revues et corrections (2026-12-13)
 

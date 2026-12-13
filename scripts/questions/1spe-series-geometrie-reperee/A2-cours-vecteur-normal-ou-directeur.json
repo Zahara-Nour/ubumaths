@@ -1,0 +1,180 @@
+{
+	"id": "ecb6c280-00f6-4425-a154-f43552a22a36",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-417"
+	},
+	"title": "Cours : vecteur normal ou vecteur directeur ?",
+	"description": "Choix : n(a ; b) normal à ax + by + c = 0 (et non (−b ; a), directeur) ; vecteurs colinéaires à n ; droites perpendiculaires ⇔ vecteurs normaux orthogonaux.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, la droite $d$ a pour équation $ax+by+c=0$ (avec $a$ et $b$ non tous deux nuls). Un **vecteur normal** à $d$ est :\n\n```choix\n- $\\begin{pmatrix}a\\\\b\\end{pmatrix}$\n- $\\begin{pmatrix}-b\\\\a\\end{pmatrix}$\n- $\\begin{pmatrix}b\\\\a\\end{pmatrix}$\n- $\\begin{pmatrix}a\\\\c\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées d'un vecteur normal se lisent sur les coefficients de $x$ et de $y$ : $\\vec{n}\\begin{pmatrix}a\\\\b\\end{pmatrix}$.",
+					"$\\begin{pmatrix}-b\\\\a\\end{pmatrix}$ est un vecteur **directeur** de $d$ : il est orthogonal à $\\vec{n}$, car $a\\times(-b)+b\\times a=0$."
+				]
+			},
+			"hint": "Quels coefficients de l'équation accompagnent $x$ et $y$ ?"
+		},
+		{
+			"statement": "Soit $\\vec{n}$ un vecteur normal à une droite $d$. Parmi ces affirmations, laquelle est vraie ?\n\n```choix\n- Tout vecteur non nul colinéaire à $\\vec{n}$ est normal à $d$.\n- $\\vec{n}$ est un vecteur directeur de $d$.\n- Seul $\\vec{n}$ est normal à $d$.\n- Le vecteur nul est normal à $d$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur normal est orthogonal à la direction de $d$ ; $k\\vec{n}$ ($k\\neq0$) l'est aussi : il est normal à $d$.",
+					"Un vecteur normal est non nul par définition, et il n'est jamais directeur : il est orthogonal à la droite."
+				]
+			},
+			"hint": "Que devient l'orthogonalité si on multiplie $\\vec{n}$ par un réel non nul ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, $d$ a pour vecteur normal $\\vec{n}$ et $d'$ a pour vecteur normal $\\vec{n}'$. Les droites $d$ et $d'$ sont **perpendiculaires** si et seulement si :\n\n```choix\n- $\\vec{n}\\cdot\\vec{n}'=0$\n- $\\vec{n}$ et $\\vec{n}'$ sont colinéaires\n- $\\vec{n}=\\vec{n}'$\n- $\\lVert\\vec{n}\\rVert=\\lVert\\vec{n}'\\rVert$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites sont perpendiculaires si et seulement si leurs vecteurs normaux sont **orthogonaux** : $\\vec{n}\\cdot\\vec{n}'=0$.",
+					"Des vecteurs normaux **colinéaires** donnent au contraire des droites **parallèles**."
+				]
+			},
+			"hint": "Un vecteur normal donne la direction perpendiculaire à la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

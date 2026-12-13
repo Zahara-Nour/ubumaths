@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": ["4"],
 	"niveauxPreparation": ["4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "d0d70500-b5a5-4d59-8db9-298f24b7d5ab",
 			"title": "3e · Configurations de Thalès · Cours",
 			"series_type": "course",
 			"notion": "calcul de longueurs",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "34212f37-7f46-4b6d-b0bd-58497b288f20",
 			"title": "3e · Configurations de Thalès · Applications",
 			"series_type": "applications",
 			"notion": "calcul de longueurs",
@@ -62,6 +65,7 @@
 			]
 		},
 		{
+			"id": "93c9f48d-6408-4def-b660-e7a12ab57797",
 			"title": "3e · Calculer une longueur · Méthodes",
 			"series_type": "methods",
 			"notion": "calcul de longueurs",
@@ -97,6 +101,7 @@
 			]
 		},
 		{
+			"id": "0a1d2a4b-743f-42c2-a4b9-ba64a21c4571",
 			"title": "3e · Calculer une longueur · Applications",
 			"series_type": "applications",
 			"notion": "calcul de longueurs",
@@ -114,6 +119,7 @@
 			]
 		},
 		{
+			"id": "adabf252-625d-4366-800d-2ddeb791e4ae",
 			"title": "3e · Calculer une longueur · Problèmes",
 			"series_type": "problems",
 			"notion": "calcul de longueurs",
@@ -149,6 +155,7 @@
 			]
 		},
 		{
+			"id": "020510d2-dff7-4172-94bb-ed6b3af1c044",
 			"title": "3e · Théorème de Thalès · Bilan",
 			"series_type": "review",
 			"notion": "calcul de longueurs",
@@ -233,6 +240,7 @@
 			]
 		},
 		{
+			"id": "de814eb4-ad83-44cf-949c-345d397477ae",
 			"title": "3e · Réciproque et contraposée · Cours",
 			"series_type": "course",
 			"notion": "réciproque",
@@ -256,6 +264,7 @@
 			]
 		},
 		{
+			"id": "535df859-a913-4a97-b849-1eab4ea1a976",
 			"title": "3e · Réciproque et contraposée · Méthodes",
 			"series_type": "methods",
 			"notion": "réciproque",
@@ -285,6 +294,7 @@
 			]
 		},
 		{
+			"id": "7ce28986-2655-474a-9e97-d3707e76c03b",
 			"title": "3e · Réciproque et contraposée · Applications",
 			"series_type": "applications",
 			"notion": "réciproque",
@@ -308,6 +318,7 @@
 			]
 		},
 		{
+			"id": "a691d487-32af-47c8-adde-ada35ff025b1",
 			"title": "3e · Réciproque et contraposée · Bilan",
 			"series_type": "review",
 			"notion": "réciproque",
@@ -355,6 +366,7 @@
 			]
 		},
 		{
+			"id": "cd7d6b51-0655-45a3-bb72-03c150ddbc2c",
 			"title": "3e · Préparation · Droite des milieux",
 			"section": "Préparation",
 			"items": [
@@ -367,6 +379,7 @@
 			]
 		},
 		{
+			"id": "9b5cc009-6702-44bc-b059-4afcf5341875",
 			"title": "3e · Préparation · Égalité de deux quotients",
 			"section": "Préparation",
 			"items": [

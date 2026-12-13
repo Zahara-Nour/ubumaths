@@ -344,7 +344,9 @@ describe('expressions (chantier erreurs-expressions, familles 1 à 5)', () => {
 		['64+48x+9x^2', '64-48x+9x^2', 'term-sign', "Signe d'un terme"],
 		['-48x^2', '48x^2', 'opposite', 'Erreur de signe'],
 		['3(x-4)^2', '3(x+4)^2', 'parenthesis-sign', 'Signe dans une parenthèse'],
-		['3(x+4)(x-1)', '(x+4)(x-1)', 'numeric-factor', 'Nombre en facteur']
+		['3(x+4)(x-1)', '(x+4)(x-1)', 'numeric-factor', 'Nombre en facteur'],
+		['-4x^5', '-4x^6', 'exponent', 'Exposant'],
+		['\\frac{fb}{b-f}', '\\frac{b-f}{fb}', 'inverted-quotient', 'Quotient renversé']
 	])('attendu %s, réponse %s : %s, avec le vrai validateur', (expected, answer, kind, label) => {
 		const inst = instance([math(expected)]);
 		const detail = validateAnswerDetailed(inst, { values: [answer] });
@@ -400,7 +402,20 @@ describe('expressions (chantier erreurs-expressions, familles 1 à 5)', () => {
 		expect(errorGuessSentence({ kind: 'numeric-factor' })).toBe(
 			'Il manque un nombre en facteur, ou il y en a un en trop. Vérifie ton calcul.'
 		);
-		const kinds = ['term-missing', 'term-sign', 'parenthesis-sign', 'numeric-factor'] as const;
+		expect(errorGuessSentence({ kind: 'exponent' })).toBe(
+			"Un exposant n'est pas le bon. Vérifie ton calcul."
+		);
+		expect(errorGuessSentence({ kind: 'inverted-quotient' })).toBe(
+			"Un quotient est à l'envers. Vérifie ton calcul."
+		);
+		const kinds = [
+			'term-missing',
+			'term-sign',
+			'parenthesis-sign',
+			'numeric-factor',
+			'exponent',
+			'inverted-quotient'
+		] as const;
 		const sentences = kinds.map((kind) => errorGuessSentence({ kind }));
 		for (const s of sentences) expect(s).toMatch(/^[^$\\]+\. Vérifie [^$]+\.$/);
 	});

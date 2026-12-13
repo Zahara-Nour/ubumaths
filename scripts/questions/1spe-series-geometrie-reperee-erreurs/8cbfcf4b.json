@@ -1,0 +1,459 @@
+{
+	"id": "8cbfcf4b-5529-4b6c-bb75-453224840ab3",
+	"title": "Intersection d'une parabole et d'une droite parallèle à un axe",
+	"description": "Parabole y = ax² + bx + c : ordonnée du point commun avec x = k, plus grande abscisse des points communs avec y = k, nombre de points communs avec y = k",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k^2+b*k+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k+b*k+c}}",
+							"message": "Tu n'as pas élevé au carré : remplace x par sa valeur dans x², puis multiplie par a.",
+							"label": "a·k + b·k + c"
+						},
+						{
+							"answer": "{{eval:-a*k^2+b*k+c}}",
+							"message": "Un carré est toujours positif : vérifie le calcul de x² avant de multiplier par a.",
+							"label": "Signe du carré"
+						},
+						{
+							"answer": "{{eval:a*k^2+b*k}}",
+							"message": "Tu as oublié le terme constant de l'équation de la parabole.",
+							"label": "Terme constant oublié"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère, on considère la parabole $\\mathcal{P}$ d'équation $y={{eval:a*x^2+b*x+c}}$.\n\nLa droite d'équation $x={{eval:k}}$ coupe $\\mathcal{P}$ en un seul point. Quelle est son ordonnée ?\n\n$y=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "b",
+					"expression": "-5..5"
+				},
+				{
+					"name": "c",
+					"expression": "-6..6"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["b != 0", "c != 0", "k != 0"],
+			"correction": {
+				"steps": [
+					"Le point commun a pour abscisse ${{eval:k}}$ : son ordonnée est l'image de ${{eval:k}}$.",
+					"$y={{eval:a}}\\times{{eval:k;()}}^2{{eval:b;+}}\\times{{eval:k;()}}{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*k^2+b*k+c}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"message": "Tu as donné la plus petite abscisse : la question demande la plus grande.",
+							"label": "La plus petite"
+						},
+						{
+							"answer": "{{eval:-u}}",
+							"message": "Tu t'es trompé de signe en résolvant : vérifie tes solutions dans l'équation.",
+							"label": "Signes des solutions"
+						},
+						{
+							"answer": "{{eval:(u+v)/2}}",
+							"message": "Tu as donné l'abscisse du sommet : les deux points sont de part et d'autre, résous l'équation.",
+							"label": "Abscisse du sommet"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère, on considère la parabole $\\mathcal{P}$ d'équation $y={{eval:a*x^2-a*(u+v)*x+a*u*v+k}}$.\n\nLa droite d'équation $y={{eval:k}}$ coupe $\\mathcal{P}$ en deux points. Quelle est la plus grande de leurs abscisses ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "u",
+					"expression": "-4..4"
+				},
+				{
+					"name": "v",
+					"expression": "-4..4"
+				},
+				{
+					"name": "k",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["u < v", "u != 0", "v != 0", "k != 0", "u*v + k != 0", "u + v != 0"],
+			"correction": {
+				"steps": [
+					"Les points communs vérifient ${{eval:a*x^2-a*(u+v)*x+a*u*v+k}}={{eval:k}}$, soit ${{eval:a*x^2-a*(u+v)*x+a*u*v}}=0$.",
+					"Ce trinôme a pour racines ${{eval:u}}$ et ${{eval:v}}$ (discriminant, ou factorisation ${{eval:a*(x-u)*(x-v)}}$).",
+					"La plus grande abscisse est $\\textcolor{{{color:primary.0}}}{{{eval:v}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+sign(a*(k-m))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-sign(a*(k-m))}}",
+							"message": "Tu t'es trompé de sens : regarde si la parabole est tournée vers le haut ou vers le bas, et où est la droite par rapport au sommet.",
+							"label": "Sens de la parabole inversé"
+						},
+						{
+							"answer": "1",
+							"message": "Un seul point, c'est quand la droite passe par le sommet : compare l'ordonnée de la droite à celle du sommet.",
+							"label": "Un seul point"
+						},
+						{
+							"answer": "{{eval:1+sign(a*(k-m))+(1-abs(sign(a*(k-m))))}}",
+							"message": "Tu as compté deux points : compare l'ordonnée de la droite à celle du sommet.",
+							"label": "Deux points au sommet"
+						},
+						{
+							"answer": "{{eval:1+sign(a*(k-m))-(1-abs(sign(a*(k-m))))}}",
+							"message": "Tu n'as trouvé aucun point : compare l'ordonnée de la droite à celle du sommet.",
+							"label": "Aucun point au sommet"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère, on considère la parabole $\\mathcal{P}$ d'équation $y={{eval:a*x^2-2*a*s*x+a*s^2+m}}$.\n\nCombien la droite d'équation $y={{eval:k}}$ a-t-elle de points communs avec $\\mathcal{P}$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "s",
+					"expression": "-4..4"
+				},
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["s != 0", "m != 0", "a*s^2 + m != 0", "abs(k - m) <= 3"],
+			"correction": {
+				"steps": [
+					"$y={{eval:a*x^2-2*a*s*x+a*s^2+m}}={{eval:a*(x-s)^2}}{{eval:m;+}}$ (forme canonique).",
+					"Les points communs vérifient ${{eval:a*(x-s)^2}}{{eval:m;+}}={{eval:k}}$, soit $(x{{eval:-s;+}})^2={{eval:(k-m)/a}}$.",
+					"Deux solutions si ce nombre est strictement positif, une s'il est nul, aucune sinon : nombre de points communs, $\\textcolor{{{color:primary.0}}}{{{eval:1+sign(a*(k-m))}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"k": "2"
+			},
+			"description": "9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"k": "2"
+			},
+			"description": "Erreur : 1 (c)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"k": "2",
+				"u": "-1",
+				"v": "3"
+			},
+			"description": "3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"k": "2",
+				"u": "-1",
+				"v": "3"
+			},
+			"description": "Erreur : −1 (la plus petite)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"k": "2",
+				"u": "-1",
+				"v": "3"
+			},
+			"description": "Erreur : 2 (la droite)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"k": "0",
+				"m": "-2",
+				"s": "1"
+			},
+			"description": "2 points",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"k": "-2",
+				"m": "-2",
+				"s": "1"
+			},
+			"description": "1 point (sommet)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"k": "0",
+				"m": "-2",
+				"s": "1"
+			},
+			"description": "0 point",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-1",
+				"k": "0",
+				"m": "-2",
+				"s": "1"
+			},
+			"description": "Erreur : 2 au lieu de 0 (a < 0)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu n'as pas élevé au carré : remplace x par sa valeur dans x², puis multiplie par a.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"k": "-2"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé au carré : remplace x par sa valeur dans x², puis multiplie par a."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un carré est toujours positif : vérifie le calcul de x² avant de multiplier par a.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"k": "-2"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré est toujours positif : vérifie le calcul de x² avant de multiplier par a."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié le terme constant de l'équation de la parabole.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant de l'équation de la parabole."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la plus petite abscisse : la question demande la plus grande.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "2",
+				"u": "-2",
+				"v": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la plus petite abscisse : la question demande la plus grande."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu t'es trompé de signe en résolvant : vérifie tes solutions dans l'équation.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "2",
+				"u": "-2",
+				"v": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe en résolvant : vérifie tes solutions dans l'équation."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné l'abscisse du sommet : les deux points sont de part et d'autre, résous l'équation.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "2",
+				"u": "-2",
+				"v": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse du sommet : les deux points sont de part et d'autre, résous l'équation."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu t'es trompé de sens : regarde si la parabole est tournée vers le haut ou vers le bas, et où est la droite par rapport au sommet.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"s": "1",
+				"m": "-2",
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de sens : regarde si la parabole est tournée vers le haut ou vers le bas, et où est la droite par rapport au sommet."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un seul point, c'est quand la droite passe par le sommet : compare l'ordonnée de la droite à celle du sommet.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"s": "1",
+				"m": "-2",
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul point, c'est quand la droite passe par le sommet : compare l'ordonnée de la droite à celle du sommet."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté deux points : compare l'ordonnée de la droite à celle du sommet.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"s": "1",
+				"m": "-2",
+				"k": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux points : compare l'ordonnée de la droite à celle du sommet."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as trouvé aucun point : compare l'ordonnée de la droite à celle du sommet.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"s": "1",
+				"m": "-2",
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as trouvé aucun point : compare l'ordonnée de la droite à celle du sommet."
+			}
+		}
+	]
+}
