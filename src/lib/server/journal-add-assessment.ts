@@ -33,7 +33,10 @@ import {
 	resolveHomeworkItems,
 	type HomeworkItemInput
 } from '#lib/server/journal-homework.ts';
-import { giveAssessmentToClass } from '#lib/server/journal-homework-assessments.ts';
+import {
+	giveAssessmentToClass,
+	type GiveAssessmentResult
+} from '#lib/server/journal-homework-assessments.ts';
 import { MAX_HOMEWORK_ITEMS } from '#lib/server/validation/journal.ts';
 import { computeSessionDates } from '#lib/utils/class-sessions.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -283,7 +286,18 @@ export async function addAssessmentToJournal(
 	}
 
 	if (mustGive) {
-		const given = await giveAssessmentToClass(supabase, actor, classId, assessmentId);
+		// Une exception imprévue suit le même retour arrière qu'un refus : jamais de
+		// ligne citant un contrôle non donné, ni de séance créée laissée derrière.
+		let given: GiveAssessmentResult;
+		try {
+			given = await giveAssessmentToClass(supabase, actor, classId, assessmentId);
+		} catch (e) {
+			logger.error(
+				'[raccourci contrôle] Assignation en exception :',
+				e instanceof Error ? e.message : String(e)
+			);
+			given = { ok: false, status: 500, error: 'erreur inattendue' };
+		}
 		if (!given.ok) {
 			const restored = await writeList(
 				supabase,

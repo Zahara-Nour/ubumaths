@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, code de la PR 6 (contrôles) terminé sur la branche, avant revue._
+_Mis à jour le 2026-12-13, PR 6 (contrôles) revue, prête à ouvrir._
 
-- **État** : PR 1 à 5 mergées, migration `20261213135909` en prod. Défauts signalés revus (§ « Défauts signalés ») : le libellé avec `]` n'est pas une fuite ; le lien élève d'un contrôle cité est cassé, mais il est repris par la phase 0 des contrôles (recos validées par David). Phase 0 des contrôles posée (§ « PR 6 (contrôles) — phase 0 »).
-- **Prochaine action** : revue (`code-reviewer` + `security-auditor`, API et données d'élèves), `pnpm check:incremental`, ouvrir la PR 6 ; rendu à vérifier à l'écran (éditeur de séance, carte « Mon travail »). Pas de migration.
-- **En attente de David** : rien.
+- **État** : PR 1 à 5 mergées, migration `20261213135909` en prod. PR 6 (contrôles cités) codée, revue (`code-reviewer` opus, `security-auditor` : aucun bloquant), rendu vu à l'écran ; pas de migration.
+- **Prochaine action** : après le merge de la PR 6, poser à David les limites connues (§ « PR 6 — revues ») puis le type de contenu suivant (exercices, Python, séries, carnets, constructions, documents).
+- **En attente de David** : rien de bloquant ; à lui dire : contrôle sans date limite → la ligne qui ne fait que le citer disparaît et la carte du contrôle tombe dans « Sans échéance ».
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
 - **Worktree / branche** : `ubumaths-wt-mon-travail-controles` / `feat/mon-travail-controles`.
 
@@ -362,4 +362,9 @@ Verdict : à corriger. `check:incremental` 0 erreur.
   - Le prof lit les séances de ses élèves par `test_sessions_select_teacher` (migration `20260928140000`) : pas de migration.
 - **Rouge avant vert** : le code a été écrit avant les tests (pas de preuve rouge d'origine) ; la sensibilité des tests d'intégration a été vérifiée par mutation du code.
 - **Docs mises à jour** : `cours-et-chapitres.md`, `messagerie-et-moderation.md`, `ubumark.md`, `evaluations.md`.
-- **Reste** : revues, rendu à l'écran, PR.
+- **Rendu vu à l'écran** (`pnpm voir`, décor fictif en base de dev, 2026-12-13) : éditeur du prof (« Pas encore donné à la classe » + « Le donner à la classe ») ; « Mon travail » de l'élève avant (deux lignes sans lien, « Pas encore donné par ton professeur ») et après assignation à la classe (ligne qui ne fait que citer disparue, carte du contrôle présente, ligne mixte avec lien et case « Fait ») ; 0 erreur de console.
+
+### PR 6 — revues (2026-12-13)
+
+- **`security-auditor`** : aucun bloquant ; accès conforme à la question validée. Non bloquants : retour arrière du raccourci non testé (→ corrigé, ci-dessous) ; le titre d'un contrôle non donné est dans le texte de la ligne (écrit par le prof, comme à la main) et le masque des sujets cachés ne retire que les fiches, pas les contrôles (déjà le cas sur `main` : à voir seulement si un « contrôle surprise » doit rester secret) ; le 403 dit qu'un contrôle existe (prof et admin seulement, sans effet en mono-prof).
+- **`code-reviewer` (opus)** : aucun bloquant ni important. Mineurs : (1) **limite connue** : rien n'empêche en base deux assignations du même contrôle à la même classe (pas d'unicité sur `evaluation_assignments (evaluation_id, class_id)`, déjà vrai par `[id]/assign`) : deux clics rapprochés depuis deux onglets → deux cartes ; index unique = migration, à poser à David ; (2) **choix conforme au plan** : un contrôle donné à un élève par une AUTRE de ses classes reste « Pas encore donné » sur la ligne de la classe A ; (3) exception imprévue de l'assignation → pas de retour arrière → **corrigé** : `try/catch` dans `journal-add-assessment.ts`, même chemin que le refus ; 2 tests d'intégration (séance créée effacée ; séance existante, liste d'avant remise), rouges sans le correctif, verts avec (19/19).

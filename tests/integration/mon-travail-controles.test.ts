@@ -14,7 +14,7 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Client } from 'pg';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
@@ -38,6 +38,20 @@ import type { WorkItem } from '#lib/types/student-inbox.ts';
 // ============================================================================
 // CONSTANTS
 // ============================================================================
+
+// Panne provoquée de l'assignation (raccourci) : exception imprévue, après l'écriture de la ligne
+const panne = vi.hoisted(() => ({ active: false }));
+vi.mock('#lib/server/journal-homework-assessments.ts', async (importOriginal) => {
+	const original =
+		await importOriginal<typeof import('#lib/server/journal-homework-assessments.ts')>();
+	return {
+		...original,
+		giveAssessmentToClass: (...args: Parameters<typeof original.giveAssessmentToClass>) =>
+			panne.active
+				? Promise.reject(new Error('panne provoquée'))
+				: original.giveAssessmentToClass(...args)
+	};
+});
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -519,6 +533,51 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 		expect(
 			await sql('select id from public.class_journal_entries where class_id = $1', [classeId])
 		).toEqual([]);
+		expect(await assignationsDe(controle)).toEqual([]);
+	});
+
+	it('assignation en exception, séance créée : séance effacée, rien de donné', async () => {
+		const controle = await nouveauControle();
+		panne.active = true;
+		try {
+			const result = await addAssessmentToJournal(prof as never, acteur(), entree(controle));
+			expect(result).toMatchObject({ ok: false, status: 500 });
+		} finally {
+			panne.active = false;
+		}
+		expect(
+			await sql('select id from public.class_journal_entries where class_id = $1', [classeId])
+		).toEqual([]);
+		expect(await assignationsDe(controle)).toEqual([]);
+	});
+
+	it('assignation en exception, séance existante : sa liste d’avant est remise, séance gardée', async () => {
+		const controle = await nouveauControle();
+		const seance = await un<{ id: string }>(
+			`insert into public.class_journal_entries (class_id, entry_date)
+			 values ($1, $2) returning id`,
+			[classeId, today]
+		);
+		await sql(
+			`insert into public.journal_entry_homework (entry_id, content, display_order)
+			 values ($1, 'Relire le cours', 0)`,
+			[seance.id]
+		);
+		panne.active = true;
+		try {
+			const result = await addAssessmentToJournal(prof as never, acteur(), entree(controle));
+			expect(result).toMatchObject({ ok: false, status: 500 });
+		} finally {
+			panne.active = false;
+		}
+		expect(
+			await sql('select id from public.class_journal_entries where class_id = $1', [classeId])
+		).toEqual([{ id: seance.id }]);
+		expect(
+			await sql('select content from public.journal_entry_homework where entry_id = $1', [
+				seance.id
+			])
+		).toEqual([{ content: 'Relire le cours' }]);
 		expect(await assignationsDe(controle)).toEqual([]);
 	});
 
