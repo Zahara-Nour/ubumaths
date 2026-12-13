@@ -1,0 +1,432 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Préalgorithmique",
+		"point": null
+	},
+	"title": "Écrire une formule simple dans un tableur",
+	"description": "Suite évolutive recopiée vers le bas ; formules du double, de la moitié, d'une somme, d'un volume, d'un prix avec livraison et d'une chaîne de deux opérations, jugées en les recalculant (hors objectifs du BO de 6e : sans point)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Dans un tableur, la cellule B1 contient le nombre ${{d}}$. La cellule B2 contient la formule `=B1+{{r}}`, recopiée vers le bas jusqu'à B6 : B3 contient `=B2+{{r}}`, B4 contient `=B3+{{r}}`, et ainsi de suite.\n\n|   | B |\n|---|---|\n| 1 | {{d}} |\n| 2 | `=B1+{{r}}` |\n| 3 | `=B2+{{r}}` |\n| 4 | `=B3+{{r}}` |\n| 5 | `=B4+{{r}}` |\n| 6 | `=B5+{{r}}` |\n\nQuel nombre s'affiche dans la cellule B6 ?\n\n$?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["d != 4*r", "d != 5*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d+5*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d+6*r}}",
+							"message": "Tu as ajouté ${{r}}$ une fois de trop : de B1 à B6, il y a $5$ formules.",
+							"label": "Une fois de trop"
+						},
+						{
+							"answer": "{{eval:d+r}}",
+							"message": "C'est le nombre de B2 : la formule est recopiée jusqu'à B6.",
+							"label": "Valeur de B2"
+						},
+						{
+							"answer": "{{eval:5*r}}",
+							"message": "Tu as oublié le nombre de départ ${{d}}$, écrit dans B1.",
+							"label": "Départ oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque cellule vaut celle du dessus plus ${{r}}$ : B2 $= {{eval:d+r}}$, B3 $= {{eval:d+2*r}}$, B4 $= {{eval:d+3*r}}$, B5 $= {{eval:d+4*r}}$.",
+					"B6 $= {{eval:d+4*r}} + {{r}} = \\textcolor{{{color:primary.0}}}{{{eval:d+5*r}}}$ : de B1 à B6, on a ajouté $5$ fois ${{r}}$."
+				]
+			},
+			"hint": "Calcule les cellules une par une, de B2 jusqu'à B6."
+		},
+		{
+			"statement": "Écris dans la cellule B2 une formule qui calcule {{if:k==0|le double|{{if:k==1|le triple|{{if:k==2|la moitié|{{if:k==3|le quart|le dixième}}}}}}}} du nombre de A2. Elle doit encore marcher si on change le nombre de A2.\n\n```tableur\n  | A      | B\n1 | Nombre | {{if:k==0|Double|{{if:k==1|Triple|{{if:k==2|Moitié|{{if:k==3|Quart|Dixième}}}}}}}}\n2 | {{n}}  | ?\nattendu B2: {{if:k==0|=A2*2|{{if:k==1|=A2*3|{{if:k==2|=A2/2|{{if:k==3|=A2/4|=A2/10}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "12..96"
+				}
+			],
+			"conditions": ["mod(n,4) == 0"],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"Une formule commence par `=` et utilise la cellule A2, pas le nombre ${{n}}$ : elle marche alors pour tout nombre.",
+					"Par exemple `{{if:k==0|=A2*2|{{if:k==1|=A2*3|{{if:k==2|=A2/2|{{if:k==3|=A2/4|=A2/10}}}}}}}}`."
+				]
+			},
+			"hint": "Commence par =, puis écris le calcul avec A2 à la place du nombre."
+		},
+		{
+			"statement": "Écris dans la cellule D2 une formule qui calcule {{if:t==0|le prix total des trois articles|{{if:t==1|le volume du pavé droit|le prix à payer : les articles, puis la livraison}}}}. Elle doit encore marcher si on change les nombres.\n\n```tableur\n  | A | B | C | D\n1 | {{if:t==0|Article 1|{{if:t==1|Longueur|Prix d'un article}}}} | {{if:t==0|Article 2|{{if:t==1|Largeur|Quantité}}}} | {{if:t==0|Article 3|{{if:t==1|Hauteur|Livraison}}}} | {{if:t==0|Total|{{if:t==1|Volume|À payer}}}}\n2 | {{a}} | {{b}} | {{c}} | ?\nattendu D2: {{if:t==0|=A2+B2+C2|{{if:t==1|=A2*B2*C2|=A2*B2+C2}}}}\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "3..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b", "b != c"],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"{{if:t==0|Le total est la somme des trois prix : `=A2+B2+C2`.|{{if:t==1|Le volume d'un pavé droit est longueur × largeur × hauteur : `=A2*B2*C2`.|On paie le prix d'un article autant de fois qu'il y a d'articles, puis la livraison : `=A2*B2+C2`.}}}}",
+					"La formule utilise les cellules, pas les nombres : elle reste juste si on les change."
+				]
+			},
+			"hint": "Commence par =, puis écris le calcul avec les noms des cellules (A2, B2, C2)."
+		},
+		{
+			"statement": "Écris une formule dans chaque cellule :\n\n- en B2, ajoute ${{a}}$ au nombre de A2 ;\n- en C2, multiplie par ${{b}}$ le nombre de B2.\n\nLes formules doivent encore marcher si on change le nombre de A2.\n\n```tableur\n  | A      | B        | C\n1 | Nombre | Plus {{a}} | Fois {{b}}\n2 | {{n}} | ? | ?\nattendu B2: =A2+{{a}}\nattendu C2: =B2*{{b}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "3..20"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [],
+			"correction": {
+				"steps": ["B2 part de A2 : `=A2+{{a}}`.", "C2 part de B2, pas de A2 : `=B2*{{b}}`."]
+			},
+			"hint": "Chaque formule commence par = ; celle de C2 utilise la cellule B2."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "B1 = 5, +3 : B6 = 20",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"r": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Erreur prévue : 23 (une fois de trop)",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"r": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["23"]
+		},
+		{
+			"description": "Erreur prévue : 15 (départ oublié)",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"r": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "Double : =A2*2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "24"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2*2"]
+		},
+		{
+			"description": "Double : =2*A2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "24"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=2*A2"]
+		},
+		{
+			"description": "Double : =A2+A2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "24"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2+A2"]
+		},
+		{
+			"description": "Double : le nombre 48 écrit seul",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "24"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=48"]
+		},
+		{
+			"description": "Double : =A2+2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "24"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=A2+2"]
+		},
+		{
+			"description": "Moitié : =A2/2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "24"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2/2"]
+		},
+		{
+			"description": "Moitié : =A2*2 (le double)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "24"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=A2*2"]
+		},
+		{
+			"description": "Total : =A2+B2+C2",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2+B2+C2"]
+		},
+		{
+			"description": "Total : =C2+B2+A2",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=C2+B2+A2"]
+		},
+		{
+			"description": "Total : =A2+B2 (un article oublié)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=A2+B2"]
+		},
+		{
+			"description": "Volume : =A2*B2*C2",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2*B2*C2"]
+		},
+		{
+			"description": "Volume : =A2*B2 (hauteur oubliée)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=A2*B2"]
+		},
+		{
+			"description": "Volume : =84 (le résultat écrit)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=84"]
+		},
+		{
+			"description": "À payer : =A2*B2+C2",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2*B2+C2"]
+		},
+		{
+			"description": "À payer : =C2+B2*A2",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=C2+B2*A2"]
+		},
+		{
+			"description": "À payer : =A2*(B2+C2) (livraison multipliée)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2",
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=A2*(B2+C2)"]
+		},
+		{
+			"description": "Chaîne : =A2+5 et =B2*3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2+5", "=B2*3"]
+		},
+		{
+			"description": "Chaîne : =A2+5 et =(A2+5)*3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["=A2+5", "=(A2+5)*3"]
+		},
+		{
+			"description": "Chaîne : C2 calculée sur A2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=A2+5", "=A2*3"]
+		},
+		{
+			"description": "Chaîne : =A2+5 et =36 (le résultat écrit)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["=A2+5", "=36"]
+		}
+	]
+}
