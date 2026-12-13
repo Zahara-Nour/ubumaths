@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["5", "4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "dde4197c-efe6-4ded-966e-8bfd4d9318ae",
 			"title": "2nde · Images et antécédents · Cours",
 			"series_type": "course",
 			"notion": "images et antécédents",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "08c9b182-f2c5-4c54-82f2-1c4d983772fb",
 			"title": "2nde · Images et antécédents · Méthodes",
 			"series_type": "methods",
 			"notion": "images et antécédents",
@@ -60,6 +63,7 @@
 			]
 		},
 		{
+			"id": "d1b7dc5d-8ffc-432a-93df-6ed33d8ea7f6",
 			"title": "2nde · Images et antécédents · Applications",
 			"series_type": "applications",
 			"notion": "images et antécédents",
@@ -95,6 +99,7 @@
 			]
 		},
 		{
+			"id": "75b954cb-da57-4430-83ab-35b1778c255b",
 			"title": "2nde · Ensemble de définition · Cours",
 			"series_type": "course",
 			"notion": "ensemble de définition",
@@ -118,6 +123,7 @@
 			]
 		},
 		{
+			"id": "6df2ec4c-3b84-4efb-b287-fc99b648bcb5",
 			"title": "2nde · Ensemble de définition · Applications",
 			"series_type": "applications",
 			"notion": "ensemble de définition",
@@ -141,6 +147,7 @@
 			]
 		},
 		{
+			"id": "eee736e8-4e6a-4b35-b5ab-0a229313ad72",
 			"title": "2nde · Courbe représentative · Cours",
 			"series_type": "course",
 			"notion": "appartenance à une courbe",
@@ -170,6 +177,7 @@
 			]
 		},
 		{
+			"id": "126eccb8-17ae-48a5-9541-4481994f1e11",
 			"title": "2nde · Courbe représentative · Méthodes",
 			"series_type": "methods",
 			"notion": "appartenance à une courbe",
@@ -187,6 +195,7 @@
 			]
 		},
 		{
+			"id": "ee26155d-c4dd-4722-a831-e52031cfd8d8",
 			"title": "2nde · Courbe représentative · Applications",
 			"series_type": "applications",
 			"notion": "appartenance à une courbe",
@@ -216,6 +225,7 @@
 			]
 		},
 		{
+			"id": "3cf4a973-65d3-4ba5-9fed-af604a3673ea",
 			"title": "2nde · Fonctions en Python · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Fonctions Python",
@@ -251,6 +261,7 @@
 			]
 		},
 		{
+			"id": "b66bc959-8d1b-41f9-8bfb-034997cf1867",
 			"title": "2nde · Fonction et courbe représentative · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -364,6 +375,7 @@
 			]
 		},
 		{
+			"id": "b499def3-2dc3-4051-9a02-3a684bd09d18",
 			"title": "2nde · Équations et inéquations · Cours",
 			"series_type": "course",
 			"notion": "équations et inéquations f(x) = k",
@@ -387,6 +399,7 @@
 			]
 		},
 		{
+			"id": "4bfd35a8-ef74-424d-be04-eae97e20a133",
 			"title": "2nde · Équations et inéquations · Méthodes",
 			"series_type": "methods",
 			"notion": "équations et inéquations f(x) = k",
@@ -410,6 +423,7 @@
 			]
 		},
 		{
+			"id": "fa729066-194a-4197-8d17-edab901fe8b5",
 			"title": "2nde · Équations et inéquations · Applications",
 			"series_type": "applications",
 			"notion": "équations et inéquations f(x) = k",
@@ -451,6 +465,7 @@
 			]
 		},
 		{
+			"id": "f648df27-7236-46ed-ba3e-5afab58ae104",
 			"title": "2nde · Modéliser par une fonction · Problèmes",
 			"series_type": "problems",
 			"notion": "Généralités sur les fonctions",
@@ -480,6 +495,7 @@
 			]
 		},
 		{
+			"id": "e8ff34b9-3987-4f26-99bb-7be309bfc205",
 			"title": "2nde · Résoudre graphiquement, modéliser · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -557,6 +573,7 @@
 			]
 		},
 		{
+			"id": "694b4db4-2653-4c85-b5bc-a3d764fa8e16",
 			"title": "2nde · Préparation · Image et antécédent",
 			"section": "Préparation",
 			"items": [
@@ -575,6 +592,7 @@
 			]
 		},
 		{
+			"id": "7cd65bc7-9728-40e9-bb04-7aaeaed2957a",
 			"title": "2nde · Préparation · Formules et grandeurs",
 			"section": "Préparation",
 			"items": [
