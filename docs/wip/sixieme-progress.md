@@ -5,9 +5,9 @@
 _Mis à jour le 2026-12-13, modèles créés en prod._
 
 - **État** : 15 modèles `6` en prod (titres recommandés, retenus par David en passant le script) ; répartition
-  des points proposée · **Prochaine action** : validation 2 (répartition), puis migration de données ·
-  **En attente de David** : validation de la répartition et question d'accès · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (journal sur `main`).
+  des points validée, migration écrite · **Prochaine action** : audit, PR, merge, `db:migrate`, vérif en prod ·
+  **En attente de David** : `db:migrate` après le merge de #3945 · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-sixieme`, `feat/sixieme-points` (journal sur `main`).
 
 ---
 
@@ -113,7 +113,12 @@ celui des modèles de 3e, ordre porté par `created_at` (2026-12-13 21:00:01 →
 Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
 n'est pas liée.
 
-## Répartition des points (proposée le 2026-12-13, en attente de validation)
+## Répartition des points (validée par David le 2026-12-13)
+
+Migration `20261213010110_chapter_template_points_6e.sql` (branche `feat/sixieme-points`) : simulée en prod
+(lecture seule : 111 points, 0 sans chapitre, 0 code inconnu), jouée sur la pile de test locale dans une
+transaction annulée (rien à relier). Question d'accès tranchée par David : personne ne gagne ni ne perd de
+lecture. `security-auditor` sans finding bloquant. PR #3945.
 
 Rubriques entières → chapitre : Proportionnalité et son automatisme → 7 · Algèbre → 11 · Longueurs (et
 automatismes) + Aires → 10 · Temps et durées (et automatisme) → 13 · Données + Probabilités → 14 · Vision dans
@@ -145,3 +150,32 @@ Laissés dans leur rubrique malgré un lien : 6-117 (sens du produit par l'aire 
 ch. 7) ; 6-188 (fréquences et probabilité, ch. 14).
 
 Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111 points.
+
+## Chapitres de l'année
+
+`/series-chapitre 6` prend le premier chapitre « à faire », dans l'ordre. Une session propre par chapitre.
+
+| #   | Chapitre                      | Séries  | Chantier                     |
+| --- | ----------------------------- | ------- | ---------------------------- |
+| 1   | Nombres décimaux              | à faire | `series-6e-decimaux`         |
+| 2   | Opérations sur les décimaux   | à faire | `series-6e-operations`       |
+| 3   | Cercle                        | à faire | `series-6e-cercle`           |
+| 4   | Division                      | à faire | `series-6e-division`         |
+| 5   | Fractions                     | à faire | `series-6e-fractions`        |
+| 6   | Angles                        | à faire | `series-6e-angles`           |
+| 7   | Proportionnalité              | à faire | `series-6e-proportionnalite` |
+| 8   | Fractions et pourcentages     | à faire | `series-6e-pourcentages`     |
+| 9   | Médiatrice et symétrie axiale | à faire | `series-6e-symetrie`         |
+| 10  | Périmètres et aires           | à faire | `series-6e-perimetres-aires` |
+| 11  | Schémas en barre et motifs    | à faire | `series-6e-algebre`          |
+| 12  | Triangles                     | à faire | `series-6e-triangles`        |
+| 13  | Horaires et durées            | à faire | `series-6e-durees`           |
+| 14  | Données et probabilités       | à faire | `series-6e-probabilites`     |
+| 15  | Cubes et volumes              | à faire | `series-6e-volumes`          |
+
+## Préparations à revoir
+
+Une ligne par chapitre fait : prérequis retenus (CM1, CM2), niveaux antérieurs encore incomplets, date.
+
+| Chapitre | Préparation | Ce qui est à revoir |
+| -------- | ----------- | ------------------- |

@@ -196,6 +196,9 @@ Pièges propres à ces modèles :
   (`chapter_template_instantiations`) ne recopie pas les sections du modèle (l'appli le fait) ; poser dans le
   chapitre d'essai une section « Préparation » de `source_id` = la section du modèle, sinon les séries de
   Préparation tombent en « Non classé ». Section du modèle : `chapter_sections` avec `template_id`.
+  Un `class_chapters` inséré à la main reçoit déjà ses six sections par défaut : poser `source_id` sur sa
+  « Préparation » au lieu d'insérer des sections (sinon la page les montre en double ; Limites, 2026-12-13).
+  Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
 
