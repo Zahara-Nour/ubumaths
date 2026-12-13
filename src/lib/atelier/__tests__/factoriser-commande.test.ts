@@ -4,7 +4,7 @@
  * ⚠️ C'est la première : toutes les autres passent par `engine.execute`. Le
  * registre du moteur n'a **aucune** commande de factorisation — mesuré, les 34
  * commandes du catalogue ne contiennent ni `factor` ni `expand`. L'intention
- * `factoriser` de `pedagogical-simplify` n'était donc atteignable depuis
+ * `factored` de `pedagogical-simplify` n'était donc atteignable depuis
  * aucune interface, et la règle de facteur commun livrée en #372 était du code
  * mort de fait.
  *

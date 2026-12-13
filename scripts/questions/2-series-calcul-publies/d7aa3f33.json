@@ -1,0 +1,263 @@
+{
+	"id": "d7aa3f33-53fb-4529-98da-c8a64a3f0281",
+	"title": "Exprimer une variable en fonction de l'autre",
+	"description": "ax + by = c : y en fonction de x, x en fonction de y",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(a)/(b)}}x{{eval:(c)/(b);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)/(b)}}x{{eval:(c)/(b);+}}",
+							"message": "Quand on fait passer un terme de l'autre côté, son signe change.",
+							"label": "Signe de x"
+						},
+						{
+							"answer": "{{eval:-(a)}}x{{eval:c;+}}",
+							"message": "Il faut diviser les deux termes par le coefficient de la lettre cherchée.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{eval:-(a)/(b)}}x{{eval:-(c)/(b);+}}",
+							"message": "Le terme constant ne change pas de signe : il est déjà du bon côté.",
+							"label": "Signe de la constante"
+						}
+					]
+				}
+			],
+			"statement": "Les nombres $x$ et $y$ vérifient ${{a}}x{{eval:b;+}}y={{c}}$. Exprime $y$ en fonction de $x$.\n\n$y=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..12;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole le terme en $y$, puis on divise par ${{b}}$ :",
+					"$${{eval:b}}y={{c}}{{eval:-(a);+}}x\\iff y=\\dfrac{ {{c}}{{eval:-(a);+}}x}{ {{b}} }$$",
+					"$$\\textcolor{{{color:primary.0}}}{y={{eval:-(a)/(b)}}x{{eval:(c)/(b);+}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(b)/(a)}}y{{eval:(c)/(a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b)/(a)}}y{{eval:(c)/(a);+}}",
+							"message": "Quand on fait passer un terme de l'autre côté, son signe change.",
+							"label": "Signe de y"
+						},
+						{
+							"answer": "{{eval:-(b)}}y{{eval:c;+}}",
+							"message": "Il faut diviser les deux termes par le coefficient de la lettre cherchée.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{eval:-(b)/(a)}}y{{eval:-(c)/(a);+}}",
+							"message": "Le terme constant ne change pas de signe : il est déjà du bon côté.",
+							"label": "Signe de la constante"
+						}
+					]
+				}
+			],
+			"statement": "Les nombres $x$ et $y$ vérifient ${{a}}x{{eval:b;+}}y={{c}}$. Exprime $x$ en fonction de $y$.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..12;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole le terme en $x$, puis on divise par ${{a}}$ :",
+					"$${{a}}x={{c}}{{eval:-(b);+}}y\\iff x=\\dfrac{ {{c}}{{eval:-(b);+}}y}{ {{a}} }$$",
+					"$$\\textcolor{{{color:primary.0}}}{x={{eval:-(b)/(a)}}y{{eval:(c)/(a);+}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-\\frac{2}{3}x+2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6"
+			},
+			"description": "2x + 3y = 6 : y = −(2/3)x + 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{6-2x}{3}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6"
+			},
+			"description": "Forme (6 − 2x)/3 : acceptée, forme réduite demandée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{2}{3}x+6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6"
+			},
+			"description": "Erreur : c non divisé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{4}y+2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "-1",
+				"c": "8"
+			},
+			"description": "4x − y = 8 : x = y/4 + 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\frac{1}{4}y+2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "-1",
+				"c": "8"
+			},
+			"description": "Erreur : x = −y/4 + 2",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : 2/3 x + 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{2}{3}x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on fait passer un terme de l'autre côté, son signe change."
+			}
+		},
+		{
+			"description": "Erreur prévue : −2x + 6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["-2x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser les deux termes par le coefficient de la lettre cherchée."
+			}
+		},
+		{
+			"description": "Erreur prévue : −2/3 x − 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["-\\frac{2}{3}x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant ne change pas de signe : il est déjà du bon côté."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2/3 y + 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "6"
+			},
+			"answers": ["\\frac{2}{3}y+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on fait passer un terme de l'autre côté, son signe change."
+			}
+		},
+		{
+			"description": "Erreur prévue : −2y + 6",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "6"
+			},
+			"answers": ["-2y+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser les deux termes par le coefficient de la lettre cherchée."
+			}
+		},
+		{
+			"description": "Erreur prévue : −2/3 y − 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "6"
+			},
+			"answers": ["-\\frac{2}{3}y-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant ne change pas de signe : il est déjà du bon côté."
+			}
+		}
+	]
+}

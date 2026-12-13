@@ -262,6 +262,12 @@ Pièges propres à ces modèles :
   données qui la gardent sous 10 000. Commit du fichier des séries : le type `data` est refusé par commitlint
   (`feat(series): …`).
 
+- Journal du chantier dans le dépôt principal : `git pull --rebase` **avant** de l'éditer. Édité sur un `main` en
+  retard, il se bloque lui-même : le pre-commit refuse le commit (`main` en retard) et le pull refuse le fichier
+  modifié ; le fichier bloque aussi le pull des autres sessions (Opérations 6e, 2026-12-13).
+- CI rouge sur des tests d'outillage hors sujet (`pr-merger`, `bilan-machine`, `series-chapitre`) en « Test timed out
+  in 5000ms » : runner chargé ; relancer le job (`gh run rerun <id> --failed`), puis `pr:merger` (Opérations 6e).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
@@ -313,6 +319,8 @@ par le script : une différence entre le fichier et la base est signalée, et se
   journaux d'année des niveaux **suivants** (2de → 1re spé, Tle ; 1re spé → Tle spé, Tle comp. ; collège → 2de).
   Si les modèles publiés par ce chapitre (Cours surtout) comblent une ligne « À revoir quand… », le dire à David
   avec la ligne et les modèles. Une Préparation déjà en base se complète par le fichier du chapitre, jamais dans
-  l'appli (outil n° 123 d'`outils-manquants.md`, tant qu'il n'est pas livré : noter la ligne comme prête).
+  l'appli (outil n° 123) : ajouter les modèles dans ses `items` (Cours en tête), puis simulation, où la ligne
+  dit « à compléter : + n modèle(s) — … », et `--publier` par David. Seuls des ajouts sont écrits : un retrait,
+  un ordre ou un réglage changé reste signalé ; une série verrouillée par une évaluation commencée aussi.
   Un niveau dont tous les chapitres ont leurs séries : relire de même toutes les lignes qui l'attendaient.
 - Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».

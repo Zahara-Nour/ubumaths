@@ -44,7 +44,7 @@ export type QuadraticRootParts =
 
 /**
  * Le discriminant Δ = b² − 4ac, exact. Seul calcul de Δ sur ℚ du moteur :
- * `quadraticRootParts` et les stratégies de `factoriser` (« On calcule Δ »)
+ * `quadraticRootParts` et les stratégies de `factored` (« On calcule Δ »)
  * le partagent.
  */
 export function discriminant(a: Rational, b: Rational, c: Rational): Rational {

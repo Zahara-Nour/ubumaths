@@ -160,7 +160,7 @@ function linearRoot(coefficients: readonly bigint[]): Rational {
 
 /**
  * Ordre des facteurs : premier degré par |racine| puis signe, irrationnels, degré ≥ 2.
- * Exporté : les stratégies de `factoriser` rangent leurs facteurs dans CET ordre (décision Q3).
+ * Exporté : les stratégies de `factored` rangent leurs facteurs dans CET ordre (décision Q3).
  */
 export function compareFactors(a: PolynomialFactor, b: PolynomialFactor): number {
 	const rank = (f: PolynomialFactor): number =>
