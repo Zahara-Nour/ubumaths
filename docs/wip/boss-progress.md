@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-13 : phase 0 tranchée, rien de codé._
 
 - **État** : phase 0 tranchée par David le 2026-12-13 (§ Phase 0 ci-dessous, ses 8 réponses = mes recommandations). Rien de codé.
-- **Prochaine action** : maquette complète (artefact) : lancement, attente, combat, phase furieux, victoire, défaite, questions difficiles, téléphone de l'élève ; puis attendre la validation de David. Ensuite : ADR (7ᵉ forme), découpage en PR, question d'accès avant tout SQL.
-- **En attente de David** : validation de la maquette (pas encore publiée).
+- **Prochaine action** : attendre le retour de David sur la maquette https://claude.ai/artifact/QGryksAira2eyRSpf5nABS (publiée le 2026-12-13) et ses réponses aux 3 points ouverts (§ Maquette). Ensuite : ADR (7ᵉ forme), découpage en PR, question d'accès avant tout SQL.
+- **En attente de David** : validation de la maquette ; nom du jeu, adresse courte, fin de partie forcée par le prof.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-boss` · `feat/boss`.
 
@@ -35,3 +35,14 @@ Questions posées avec un exemple et une recommandation ; David : « je valide t
 6. **Rythme** : chacun à son rythme (mêmes questions, même ordre, comme au Grand Prix).
 7. **Tableau** : coups visibles (sans nom), barre de vie, phase « furieux » sous 25 % de PV (couleur, phrase) ; **aucune attaque du Czar contre les élèves** ; jamais un prénom ni un classement.
 8. **Téléphone de l'élève** : comme au Grand Prix : question, « juste, −1 PV au Czar ! », pas de barre de vie ; bilan personnel visible de lui seul (« Tu as porté 7 coups ») ; **aucun classement des coups portés**, même en privé.
+
+## Maquette (publiée le 2026-12-13, à valider)
+
+https://claude.ai/artifact/QGryksAira2eyRSpf5nABS : lancement, attente, bataille (furieux sous 25 %), victoire, défaite, questions difficiles, téléphone de l'élève. Vérifiée à l'écran dans Chrome (partie simulée jusqu'au bout, aucune erreur de console).
+
+Choix de la maquette à faire valider :
+
+- **Attente sans noms de course** : au tableau, un bouclier par élève qui rejoint et un compteur, sans nom tiré au hasard (pas d'écuries, donc rien à nommer ; moins de données).
+- **Ouvert 1, nom du jeu** : « Bataille contre le Czar » (provisoire), au lieu de « Le Boss ».
+- **Ouvert 2, adresse** : `chiph.re/czar` (provisoire), comme `chiph.re/grand-prix`.
+- **Ouvert 3, fin forcée** : la maquette n'a qu'« Abandonner » (partie effacée). Faut-il un « Arrêter la bataille » (comme au Grand Prix), et alors, est-ce une défaite ?
