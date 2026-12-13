@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["4"],
 	"niveauxPreparation": ["4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "8c93be3f-0074-4f6a-bdd8-a23023955bd4",
 			"title": "2nde · Proportions et pourcentages · Cours",
 			"series_type": "course",
 			"notion": "Pourcentages",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "19c0b4e5-7295-4873-b02a-0ea2a9c01392",
 			"title": "2nde · Proportions et pourcentages · Méthodes",
 			"series_type": "methods",
 			"notion": "Pourcentages",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "1bcfbfe9-8c37-4798-929e-418523808874",
 			"title": "2nde · Proportions et pourcentages · Applications",
 			"series_type": "applications",
 			"notion": "Pourcentages",
@@ -91,6 +95,7 @@
 			]
 		},
 		{
+			"id": "e2a66d7a-af1b-40a1-acd7-e9db3a26dee7",
 			"title": "2nde · Pourcentage de pourcentage · Cours",
 			"series_type": "course",
 			"notion": "calculs de pourcentages",
@@ -115,6 +120,7 @@
 			]
 		},
 		{
+			"id": "ef0254f6-1d89-48d2-9aef-adc45d2adb36",
 			"title": "2nde · Pourcentage de pourcentage · Applications",
 			"series_type": "applications",
 			"notion": "calculs de pourcentages",
@@ -139,6 +145,7 @@
 			]
 		},
 		{
+			"id": "498bcef5-f614-48b5-963a-1ce1d19fd9c3",
 			"title": "2nde · Proportions · Bilan",
 			"series_type": "review",
 			"notion": "Pourcentages",
@@ -213,6 +220,7 @@
 			]
 		},
 		{
+			"id": "b8b4a639-2294-40ef-9589-66036d8e5964",
 			"title": "2nde · Comparer par une différence ou un rapport · Cours",
 			"series_type": "course",
 			"notion": "comparaison et encadrement",
@@ -236,6 +244,7 @@
 			]
 		},
 		{
+			"id": "d3b63762-27a9-4a59-a7e0-f61cb23eca0e",
 			"title": "2nde · Comparer par une différence ou un rapport · Méthodes",
 			"series_type": "methods",
 			"notion": "comparaison et encadrement",
@@ -253,6 +262,7 @@
 			]
 		},
 		{
+			"id": "562f878e-f1f3-4272-a392-319118b8900b",
 			"title": "2nde · Comparer par une différence ou un rapport · Applications",
 			"series_type": "applications",
 			"notion": "comparaison et encadrement",
@@ -284,6 +294,7 @@
 			]
 		},
 		{
+			"id": "e5aebc8d-2976-471e-98f9-b49b5c0889b9",
 			"title": "2nde · Comparer par une différence ou un rapport · Problèmes",
 			"series_type": "problems",
 			"notion": "comparaison et encadrement",
@@ -319,6 +330,7 @@
 			]
 		},
 		{
+			"id": "2a0071b0-7139-4699-9a51-b961e6356c9f",
 			"title": "2nde · Variation absolue, coefficient multiplicateur, taux · Cours",
 			"series_type": "course",
 			"notion": "variations en pourcentage",
@@ -348,6 +360,7 @@
 			]
 		},
 		{
+			"id": "3825824d-c22b-4c21-831e-b6b69918a052",
 			"title": "2nde · Variation absolue, coefficient multiplicateur, taux · Méthodes",
 			"series_type": "methods",
 			"notion": "variations en pourcentage",
@@ -371,6 +384,7 @@
 			]
 		},
 		{
+			"id": "06253fa2-fbb8-4ded-bbd6-6a7d7c774f9a",
 			"title": "2nde · Variation absolue, coefficient multiplicateur, taux · Applications",
 			"series_type": "applications",
 			"notion": "variations en pourcentage",
@@ -432,6 +446,7 @@
 			]
 		},
 		{
+			"id": "bfac8740-a2b9-45f7-8791-da0247f6adf7",
 			"title": "2nde · Variation absolue, coefficient multiplicateur, taux · Problèmes",
 			"series_type": "problems",
 			"notion": "variations en pourcentage",
@@ -463,6 +478,7 @@
 			]
 		},
 		{
+			"id": "250a9aac-82b0-469b-aa08-d1aee8ea82ed",
 			"title": "2nde · Évolutions successives et réciproque · Cours",
 			"series_type": "course",
 			"notion": "évolutions successives et réciproque",
@@ -493,6 +509,7 @@
 			]
 		},
 		{
+			"id": "36a0ffa9-0b46-4bab-8b02-245553805ce6",
 			"title": "2nde · Évolutions successives et réciproque · Méthodes",
 			"series_type": "methods",
 			"notion": "évolutions successives et réciproque",
@@ -523,6 +540,7 @@
 			]
 		},
 		{
+			"id": "a27f73b0-6bc8-459a-b2b0-a28d111aba80",
 			"title": "2nde · Évolutions successives et réciproque · Applications",
 			"series_type": "applications",
 			"notion": "évolutions successives et réciproque",
@@ -564,6 +582,7 @@
 			]
 		},
 		{
+			"id": "f87390b7-0ba1-4a5b-88c3-22bec08144f5",
 			"title": "2nde · Répéter une évolution avec une boucle · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "boucle bornée",
@@ -587,6 +606,7 @@
 			]
 		},
 		{
+			"id": "60a5cdb7-ec1a-4e8a-87c3-2a0120fd6332",
 			"title": "2nde · Évolutions · Bilan",
 			"series_type": "review",
 			"notion": "Évolutions",
@@ -757,6 +777,7 @@
 			]
 		},
 		{
+			"id": "d4261a04-f0b5-4aad-8489-bf2ec55287a5",
 			"title": "2nde · Préparation · Pourcentages et coefficient multiplicateur (4e, 3e)",
 			"section": "Préparation",
 			"items": [
