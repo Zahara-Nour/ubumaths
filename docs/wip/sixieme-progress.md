@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ordre et structure validés._
+_Mis à jour le 2026-12-13, modèles créés en prod._
 
-- **État** : ordre et structure validés (15 chapitres) ; script de création prêt (titres recommandés) · **Prochaine action** : David passe le script de création en prod,
-  puis relecture en lecture seule · **En attente de David** : choix des titres, puis
-  script de création · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur
-  `main`).
+- **État** : 15 modèles `6` en prod (titres recommandés, retenus par David en passant le script) ; répartition
+  des points proposée · **Prochaine action** : validation 2 (répartition), puis migration de données ·
+  **En attente de David** : validation de la répartition et question d'accès · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -42,7 +42,7 @@ Le BO (`src/lib/server/programmes/transcriptions/cycle-3/6-*.md`) et le livret d
 donnent ni durées ni ordre annuel (seulement des progressions à l'intérieur d'une notion). Le BO range les
 pourcentages sous « Les fractions » et dit que la pensée algébrique « irrigue l'ensemble du programme ».
 
-## Découpage (ordre et structure validés par David le 2026-12-13, ch. 11 en chapitre à part)
+## Découpage (validé par David le 2026-12-13 : ordre, structure avec le ch. 11 à part, titres recommandés)
 
 | #   | Période       | Titres proposés (1er = recommandé)                                                                                                                            | Contenu du BO                                                                                    | Sem. |
 | --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---- |
@@ -86,3 +86,62 @@ chapitres de nombres.
 - Algèbre (2 points) : petit chapitre propre (ch. 11). Autre choix possible : pas de chapitre, schémas en barre
   au ch. 8 et motifs évolutifs au ch. 2.
 - Pensée informatique : pas de chapitre, points répartis (§ répartition). Automatismes : avec leur rubrique.
+
+## Création en prod (2026-12-13)
+
+Script passé par David (une transaction) ; relu en lecture seule : 15 modèles `draft`, `grades = {6}`, auteur =
+celui des modèles de 3e, ordre porté par `created_at` (2026-12-13 21:00:01 → 21:00:15 UTC), six sections chacun.
+
+| #   | id                                     | Titre                                                   |
+| --- | -------------------------------------- | ------------------------------------------------------- |
+| 1   | `43097a09-d04c-47d1-b52d-becd26386393` | Écrire plus précis que l'unité : les nombres décimaux   |
+| 2   | `e4e551f6-c9a3-4b9c-97ac-cd47e321a602` | Prévoir avant de calculer : opérations sur les décimaux |
+| 3   | `8f1859d2-1577-4b24-b6be-e87e2c4a160b` | Tracer à distance égale : le cercle                     |
+| 4   | `b4817adc-7ae3-4f6c-b9e6-04fd00c67251` | Faire des parts égales : la division                    |
+| 5   | `7ee146b4-a51b-4436-8032-e03871d7ac9d` | Mesurer ce qui ne tombe pas juste : les fractions       |
+| 6   | `8a3f30d6-80d2-4111-a4b1-65d44c485150` | Mesurer une ouverture : les angles                      |
+| 7   | `11034122-b23d-4abd-b109-c49c6d21d34d` | Passer d'une quantité à l'autre : la proportionnalité   |
+| 8   | `5a022c1f-1ca8-4c19-8430-22ef04eee701` | Calculer une part : fractions et pourcentages           |
+| 9   | `83723d23-7e58-4882-905b-e78916866a9a` | Construire en miroir : médiatrice et symétrie axiale    |
+| 10  | `d0300d34-8947-4454-82ea-350ec8423009` | Faire le tour et couvrir : périmètres et aires          |
+| 11  | `86186bbc-e4c4-44c4-9286-0e20be399acc` | Trouver le nombre caché : schémas en barre et motifs    |
+| 12  | `87350288-4554-4b59-8749-ea25ba527b62` | Calculer un angle sans le mesurer : les triangles       |
+| 13  | `4d84b36f-8e75-42d5-91ed-219b241e626b` | Organiser son temps : horaires et durées                |
+| 14  | `f6b65087-fd5c-4ab2-99b6-66b4b69598c0` | Mesurer la chance : données et probabilités             |
+| 15  | `b613d126-0b5b-45e2-9dd9-9eed42becbf1` | Voir dans l'espace : cubes et volumes                   |
+
+Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
+n'est pas liée.
+
+## Répartition des points (proposée le 2026-12-13, en attente de validation)
+
+Rubriques entières → chapitre : Proportionnalité et son automatisme → 7 · Algèbre → 11 · Longueurs (et
+automatismes) + Aires → 10 · Temps et durées (et automatisme) → 13 · Données + Probabilités → 14 · Vision dans
+l'espace + Volumes → 15.
+
+Rubriques coupées (point par point) :
+
+- Entiers et décimaux : 6-101 à 6-104, 6-107 à 6-111, 6-113, 6-202 → 1 ; 6-114, 6-198, 6-115 à 6-120 → 2 ;
+  6-121 à 6-124 → 4.
+- Fractions : 6-125 à 6-130, 6-132, 6-133, 6-203, 6-134, 6-204 → 5 ; 6-131, 6-135, 6-205, 6-136 à 6-141 → 8.
+- Configurations planes : 6-160 à 6-164 → 3 ; 6-168 à 6-172 → 6 ; 6-165 à 6-167, 6-179, 6-180 → 9 ;
+  6-173 à 6-178, 6-207 → 12.
+
+Exceptions :
+
+| Point | Contenu                                              | Rubrique            | Ch. | Raison                                                   |
+| ----- | ---------------------------------------------------- | ------------------- | --- | -------------------------------------------------------- |
+| 6-105 | Définition d'un pourcentage                          | Entiers et décimaux | 8   | les pourcentages sont au ch. 8                           |
+| 6-106 | Écritures d'un décimal : virgule, fraction, mixte, % | Entiers et décimaux | 8   | demande fractions et pourcentages                        |
+| 6-112 | Valeur arrondie de nombres non décimaux              | Entiers et décimaux | 5   | 1/3, 2/7 : avec « a/b peut être non décimal » (6-130)    |
+| 6-194 | Identifier une instruction, une séquence             | Informatique        | 2   | programmes de calcul (+, −, ×)                           |
+| 6-195 | Exécuter une séquence (nombre de départ donné)       | Informatique        | 2   | idem                                                     |
+| 6-210 | Produire une séquence pour un résultat donné         | Informatique        | 2   | idem                                                     |
+| 6-196 | Répéter à la main une séquence                       | Informatique        | 11  | motifs évolutifs (le BO cite le tableur pour les suites) |
+| 6-197 | Programmer la construction d'un chemin simple        | Informatique        | 6   | tourner d'un angle donné                                 |
+
+Laissés dans leur rubrique malgré un lien : 6-117 (sens du produit par l'aire du rectangle, ch. 2 ↔ ch. 10) ;
+6-145 (périmètre du disque proportionnel au diamètre, ch. 10 ↔ ch. 7) ; 6-131 (appliquer une fraction, ch. 8 ↔
+ch. 7) ; 6-188 (fréquences et probabilité, ch. 14).
+
+Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111 points.
