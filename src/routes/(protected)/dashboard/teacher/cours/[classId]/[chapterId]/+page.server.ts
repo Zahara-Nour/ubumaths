@@ -77,6 +77,7 @@ import {
 	linkBlocklyExercise,
 	listAvailableBlocklyExercises,
 	listTeacherChapterBlockly,
+	PUBLISH_FAILED_ERROR,
 	unlinkBlocklyExercise
 } from '#lib/server/chapter-blockly.ts';
 import { getTeacherTestMode } from '#lib/server/test-mode.ts';
@@ -372,7 +373,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		listTeacherChapterBlockly(chapterId, locals.supabase),
 		listAvailableBlocklyExercises(locals.supabase, user.id)
 	]);
-	if (chapterBlocklyResult.error) {
+	if (chapterBlocklyResult.error || availableBlockly.error) {
 		throw error(500, 'Impossible de charger les exercices Blocs');
 	}
 
@@ -485,7 +486,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		chapterSeries: chapterSeriesResult.data ?? [],
 		availableSeries: availableSeriesResult.data ?? [],
 		chapterBlockly: chapterBlocklyResult.data,
-		availableBlockly,
+		availableBlockly: availableBlockly.data,
 		checklistProgress: checklistProgress || [],
 		students: studentList,
 		checkTable,
@@ -750,12 +751,13 @@ export const actions: Actions = {
 		if (publicationError) {
 			logger.error('[setPublication] Écriture impossible :', publicationError);
 			return fail(500, {
-				// Exercice Blocs : publier l'ouvre à la classe ; le message dit pourquoi
-				// rien n'est publié (archivé, ouverture impossible).
+				// Exercice Blocs : publier l'ouvre à la classe ; un refus de l'ouverture
+				// (archivé, masqué, ouverture impossible) dit pourquoi. Jamais le message
+				// brut de Postgres (revue R5).
 				error:
-					validation.data.contentType === 'blockly'
+					publicationError instanceof ChapterBlocklyError
 						? publicationError.message
-						: "Impossible de changer l'état de publication",
+						: PUBLISH_FAILED_ERROR,
 				action: 'setPublication'
 			});
 		}

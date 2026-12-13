@@ -292,8 +292,27 @@ export async function copyContentToTemplate(
 		if (e) return echec(e);
 	}
 
-	// Exercices Blocs (Q25) : le lien suit l'exercice, comme pour une fiche.
-	for (const b of visibles(rows.blockly)) {
+	// Exercices Blocs (Q25) : le lien suit l'exercice, comme pour une fiche. Un
+	// exercice archivé ne se publie plus (point 5) : il n'entre pas dans le modèle
+	// (revue R6). Une lecture en échec arrête la copie plutôt que d'en copier un.
+	const blocsVisibles = visibles(rows.blockly);
+	const archives = new Set<string>();
+	if (blocsVisibles.length > 0) {
+		const { data: exercices, error: exercicesError } = await supabase
+			.from('blockly_exercises')
+			.select('id')
+			.in(
+				'id',
+				blocsVisibles.map((b) => b.blockly_exercise_id)
+			)
+			.not('archived_at', 'is', null);
+		if (exercicesError) {
+			logger.error('[copyContentToTemplate] Exercices Blocs illisibles :', exercicesError);
+			return echec(new Error(exercicesError.message));
+		}
+		for (const e of exercices ?? []) archives.add(e.id);
+	}
+	for (const b of blocsVisibles.filter((l) => !archives.has(l.blockly_exercise_id))) {
 		const e = await enregistrer(
 			'chapter_blockly_exercises',
 			b.id,

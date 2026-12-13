@@ -23,6 +23,8 @@ const FICHE = '44444444-4444-4444-8444-444444444444';
 const EXERCICE = '55555555-5555-4555-8555-555555555555';
 const SERIE = '66666666-6666-4666-8666-666666666666';
 const NOTION = '77777777-7777-4777-8777-777777777777';
+const BLOCS = '88888888-8888-4888-8888-888888888888';
+const BLOCS_ARCHIVE = '99999999-9999-4999-8999-999999999999';
 
 const VIDE: TemplatePreviewInput['content'] = {
 	sections: [],
@@ -30,7 +32,8 @@ const VIDE: TemplatePreviewInput['content'] = {
 	checklistItems: [],
 	exercises: [],
 	worksheets: [],
-	series: []
+	series: [],
+	blockly: []
 };
 
 function entree(content: Partial<TemplatePreviewInput['content']> = {}): TemplatePreviewInput {
@@ -51,6 +54,10 @@ function entree(content: Partial<TemplatePreviewInput['content']> = {}): Templat
 					partName: null
 				}
 			]
+		]),
+		blockly: new Map([
+			[BLOCS, { title: 'Le carré', archived: false }],
+			[BLOCS_ARCHIVE, { title: 'Ancien', archived: true }]
 		]),
 		notions: new Map([[NOTION, { id: NOTION, name: 'Continuité', part: null }]])
 	};
@@ -261,13 +268,45 @@ describe('buildTemplatePreview', () => {
 	});
 });
 
+describe('buildTemplatePreview — exercices Blocs (revue R2)', () => {
+	it('un exercice Blocs se montre, lien vers sa page avec retour à l’aperçu ; archivé, non', () => {
+		const preview = buildTemplatePreview(
+			entree({
+				blockly: [
+					{ id: 'b1', blocklyExerciseId: BLOCS, sectionId: null, sectionOrder: 0 },
+					{ id: 'b2', blocklyExerciseId: BLOCS_ARCHIVE, sectionId: null, sectionOrder: 1 }
+				]
+			})
+		);
+		expect(preview.plan).toHaveLength(1);
+		expect(preview.plan[0].items).toEqual([
+			{
+				kind: 'blockly',
+				title: 'Le carré',
+				href: `/blocs/exercices/${BLOCS}?depuis=apercu-modele&modele=${MODELE}`
+			}
+		]);
+	});
+
+	it('exercices Blocs illisibles : la partie est signalée', () => {
+		const input = entree({
+			blockly: [{ id: 'b1', blocklyExerciseId: BLOCS, sectionId: null, sectionOrder: 0 }]
+		});
+		input.blockly = null;
+		const preview = buildTemplatePreview(input);
+		expect(preview.unavailable).toEqual(['exercices Blocs']);
+		expect(preview.empty).toBe(false);
+	});
+});
+
 describe('loadTemplatePreview', () => {
 	/** Un client dont certaines tables répondent par une erreur. */
 	function client(enPanne: string[]) {
 		const lignes: Record<string, unknown[]> = {
 			exercises: [{ id: EXERCICE, title: 'Limites en un point' }],
 			worksheets: [{ id: FICHE, title: 'Fiche de calculs', status: 'published' }],
-			series: []
+			series: [],
+			blockly_exercises: [{ id: BLOCS, title: 'Le carré', archived_at: null }]
 		};
 		const from = (table: string) => ({
 			select: () => ({
@@ -288,7 +327,8 @@ describe('loadTemplatePreview', () => {
 		],
 		exercises: [{ id: 'e1', exerciseId: EXERCICE, sectionId: null, sectionOrder: 1 }],
 		worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 2 }],
-		series: [{ id: 's1', seriesId: SERIE, form: 'flash', sectionId: null, sectionOrder: 3 }]
+		series: [{ id: 's1', seriesId: SERIE, form: 'flash', sectionId: null, sectionOrder: 3 }],
+		blockly: [{ id: 'b1', blocklyExerciseId: BLOCS, sectionId: null, sectionOrder: 4 }]
 	} as unknown as TemplateContent;
 
 	it('les séries illisibles : la partie est signalée, le reste s’affiche', async () => {
@@ -297,18 +337,29 @@ describe('loadTemplatePreview', () => {
 		expect(preview.plan[0].items.map((i) => i.kind)).toEqual([
 			'checklist',
 			'exercise',
-			'worksheet'
+			'worksheet',
+			'blockly'
 		]);
 	});
 
 	it('les exercices illisibles : idem', async () => {
 		const preview = await loadTemplatePreview(MODELE, contenu, client(['exercises']));
 		expect(preview.unavailable).toEqual(['exercices']);
-		expect(preview.plan[0].items.map((i) => i.kind)).toEqual(['checklist', 'worksheet', 'series']);
+		expect(preview.plan[0].items.map((i) => i.kind)).toEqual([
+			'checklist',
+			'worksheet',
+			'series',
+			'blockly'
+		]);
 	});
 
 	it('tout lisible : rien n’est signalé', async () => {
 		const preview = await loadTemplatePreview(MODELE, contenu, client([]));
 		expect(preview.unavailable).toEqual([]);
+	});
+
+	it('exercices Blocs illisibles : idem', async () => {
+		const preview = await loadTemplatePreview(MODELE, contenu, client(['blockly_exercises']));
+		expect(preview.unavailable).toEqual(['exercices Blocs']);
 	});
 });

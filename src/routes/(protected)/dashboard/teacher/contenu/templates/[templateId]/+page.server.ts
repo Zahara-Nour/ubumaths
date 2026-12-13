@@ -224,8 +224,9 @@ async function enrichTemplateContent(
 		listTeacherChapterBlockly({ kind: 'template', id: templateId }, supabase),
 		listAvailableBlocklyExercises(supabase, userId)
 	]);
-	if (blocs.error) {
-		return { data: null, error: blocs.error };
+	const blocsEnEchec = blocs.error ?? availableBlockly.error;
+	if (blocsEnEchec) {
+		return { data: null, error: blocsEnEchec };
 	}
 
 	const ficheParId = new Map((fiches.data ?? []).map((f) => [f.id, f]));
@@ -264,7 +265,7 @@ async function enrichTemplateContent(
 			availableWorksheets: fichesDispo.data ?? [],
 			availableSeries: seriesDispo.data ?? [],
 			blockly: blocs.data,
-			availableBlockly
+			availableBlockly: availableBlockly.data
 		},
 		error: null
 	};

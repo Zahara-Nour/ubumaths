@@ -98,11 +98,29 @@ describe('ChapterSectionsEditor — exercices Blocs', () => {
 		expect(racine.textContent).toContain('Archivé');
 	});
 
-	it('archivé mais déjà publié : il reste visible et se retire', async () => {
+	it('archivé mais déjà publié : « Archivé », reste visible et se retire (R7)', async () => {
 		const racine = await rendre([blocs({ archived: true, publishedAt: QUAND })]);
 		const form = formulaire(racine, '?/setPublication');
 		expect(champ(form, 'published')).toBe('false');
 		expect(racine.textContent).toContain('Visible par les élèves');
+		expect(racine.textContent).toContain('Archivé');
+	});
+
+	it('dans un modèle : un exercice archivé porte « Archivé », sans publication (R6)', async () => {
+		const { container } = await render(ChapterSectionsEditor, {
+			templateId: CHAPITRE,
+			sections: [section(EXERCICES, 'Les exercices', 1)],
+			documents: [],
+			exercises: [],
+			checklistItems: [],
+			worksheets: [],
+			chapterBlockly: [blocs({ archived: true })],
+			onAdd: () => {},
+			onEditChecklistItem: () => {}
+		});
+		const racine = container as HTMLElement;
+		expect(racine.textContent).toContain('Archivé');
+		expect(formulaire(racine, '?/setPublication')).toBeNull();
 	});
 
 	it('retirer part vers unlinkBlockly, avec le bon champ', async () => {

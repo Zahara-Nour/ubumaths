@@ -1116,14 +1116,18 @@
 				élèves. Un élément masqué n'est jamais publié — il se réaffiche
 				d'abord.
 			-->
-		{#if !isTemplate && !ressource.hidden && !masquee && ressource.archived && !ressource.publishedAt}
-			<!-- Archivé : il ne s'ouvre plus à la classe, donc ne se publie plus (point 5). -->
+		{#if ressource.archived}
+			<!--
+				Archivé : il ne s'ouvre plus à la classe, donc ne se publie plus (point 5).
+				Le badge reste sur une ligne encore publiée (R7) et dans un modèle (R6).
+			-->
 			<Badge
 				variant="secondary"
 				class="shrink-0"
 				title="Cet exercice est archivé : il ne se publie plus">Archivé</Badge
 			>
-		{:else if !isTemplate && !ressource.hidden && !masquee}
+		{/if}
+		{#if !isTemplate && !ressource.hidden && !masquee && !(ressource.archived && !ressource.publishedAt)}
 			<PublicationToggle
 				contentType={TYPE_PUBLICATION[ressource.kind]}
 				itemId={ressource.contentId}

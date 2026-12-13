@@ -66,6 +66,16 @@ export type TemplateSeries = Omit<
 	| 'templateIds'
 > & { templateId: string };
 
+/** Un exercice Blocs rangé dans un modèle (mon-travail PR 5). */
+export interface TemplateBlockly {
+	id: string;
+	templateId: string;
+	blocklyExerciseId: string;
+	displayOrder: number;
+	sectionId: string | null;
+	sectionOrder: number;
+}
+
 /** Le contenu non retiré d'un modèle, chaque liste dans l'ordre du professeur. */
 export interface TemplateContent {
 	sections: TemplateSection[];
@@ -74,6 +84,8 @@ export interface TemplateContent {
 	exercises: TemplateExercise[];
 	worksheets: TemplateWorksheet[];
 	series: TemplateSeries[];
+	/** Exercices Blocs (mon-travail PR 5, Q25). */
+	blockly: TemplateBlockly[];
 }
 
 /**
@@ -133,6 +145,8 @@ export interface TemplateSummary {
 	worksheetCount: number;
 	/** Séries du modèle (contenu réel, ADR 0029). */
 	seriesCount: number;
+	/** Exercices Blocs du modèle (mon-travail PR 5). */
+	blocklyCount: number;
 }
 
 /**

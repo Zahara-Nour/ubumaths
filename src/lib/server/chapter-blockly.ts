@@ -86,17 +86,29 @@ const AVAILABLE_LIMIT = 100;
 /** Message de l'échec d'ouverture à la publication (point 6). */
 export const OPEN_ON_PUBLISH_ERROR = 'L’exercice n’a pas pu être ouvert à la classe.';
 
+/** Exercice archivé : il ne se publie plus (point 5). */
+export const ARCHIVED_ON_PUBLISH_ERROR = 'Cet exercice est archivé : il ne peut plus être publié.';
+
+/** Ligne masquée (élément du modèle) : la démasquer d'abord. */
+export const HIDDEN_ON_PUBLISH_ERROR = 'Cet élément est masqué : démasquez-le pour le publier.';
+
+/** Publication refusée par la base après l'ouverture (rare) : message générique. */
+export const PUBLISH_FAILED_ERROR = "Impossible de changer l'état de publication";
+
 const logger = createServerLogger('server/chapter-blockly');
 
 // ============================================================================
 // FONCTIONS — PROF
 // ============================================================================
 
-/** Les exercices du prof qu'il peut ranger : les siens, non archivés, par titre. */
+/**
+ * Les exercices du prof qu'il peut ranger : les siens, non archivés, par titre.
+ * Une panne rend une erreur, jamais `[]` : « Aucun exercice à ajouter » mentirait.
+ */
 export async function listAvailableBlocklyExercises(
 	supabase: Sb,
 	teacherId: string
-): Promise<AvailableBlocklyExercise[]> {
+): Promise<{ data: AvailableBlocklyExercise[]; error: Error | null }> {
 	const { data, error } = await supabase
 		.from('blockly_exercises')
 		.select('id, title')
@@ -106,9 +118,9 @@ export async function listAvailableBlocklyExercises(
 		.limit(AVAILABLE_LIMIT);
 	if (error) {
 		logger.error('[listAvailableBlocklyExercises] Lecture impossible :', error);
-		return [];
+		return { data: [], error: new Error(error.message) };
 	}
-	return (data ?? []).map((e) => ({ id: e.id, title: e.title }));
+	return { data: (data ?? []).map((e) => ({ id: e.id, title: e.title })), error: null };
 }
 
 /**
@@ -219,25 +231,44 @@ export async function unlinkBlocklyExercise(
 /**
  * Publier = ouvrir : donne l'exercice de cette ligne à la classe du chapitre, s'il ne
  * l'est pas déjà. Appelé AVANT d'écrire `published_at` : un échec ne publie rien.
+ *
+ * Refuse AVANT d'ouvrir, pour ne jamais laisser un exercice ouvert sans ligne publiée :
+ * - exercice archivé (point 5) — `openBlocklyToClass` ne le voit pas quand une
+ *   affectation existe déjà (revue R1) ;
+ * - ligne masquée : la contrainte `masque_non_publie` refuserait `published_at`
+ *   après coup (audit N1).
+ *
+ * L'erreur rendue est toujours une `ChapterBlocklyError` : son message se montre tel quel.
  */
 export async function openChapterBlocklyRow(
 	supabase: Sb,
 	teacherId: string,
 	rowId: string
-): Promise<{ error: Error | null }> {
+): Promise<{ error: ChapterBlocklyError | null }> {
 	const { data: ligne, error } = await supabase
 		.from('chapter_blockly_exercises')
-		.select('blockly_exercise_id, chapter:class_chapters!inner(class_id)')
+		.select(
+			'blockly_exercise_id, hidden, chapter:class_chapters!inner(class_id), exercise:blockly_exercises(archived_at)'
+		)
 		.eq('id', rowId)
 		.maybeSingle();
 	if (error) {
 		logger.error('[openChapterBlocklyRow] Ligne illisible :', error);
-		return { error: new Error(OPEN_ON_PUBLISH_ERROR) };
+		return { error: new ChapterBlocklyError('db', OPEN_ON_PUBLISH_ERROR) };
 	}
-	if (!ligne) return { error: new Error('Contenu introuvable') };
+	if (!ligne) return { error: new ChapterBlocklyError('not_found', 'Contenu introuvable') };
 
 	const chapitre = Array.isArray(ligne.chapter) ? ligne.chapter[0] : ligne.chapter;
-	if (!chapitre) return { error: new Error('Contenu introuvable') };
+	const exercice = Array.isArray(ligne.exercise) ? ligne.exercise[0] : ligne.exercise;
+	if (!chapitre || !exercice) {
+		return { error: new ChapterBlocklyError('not_found', 'Contenu introuvable') };
+	}
+	if (exercice.archived_at !== null) {
+		return { error: new ChapterBlocklyError('archived', ARCHIVED_ON_PUBLISH_ERROR) };
+	}
+	if (ligne.hidden) {
+		return { error: new ChapterBlocklyError('linked', HIDDEN_ON_PUBLISH_ERROR) };
+	}
 
 	const result = await openBlocklyToClass(
 		supabase,
@@ -246,8 +277,13 @@ export async function openChapterBlocklyRow(
 		ligne.blockly_exercise_id
 	);
 	if (result.ok) return { error: null };
-	// Archivé : le message dit pourquoi ; le reste se dit d'un mot (point 6).
-	return { error: new Error(result.status === 409 ? result.error : OPEN_ON_PUBLISH_ERROR) };
+	// Archivé entre-temps : le message dit pourquoi ; le reste se dit d'un mot (point 6).
+	return {
+		error:
+			result.status === 409
+				? new ChapterBlocklyError('archived', result.error)
+				: new ChapterBlocklyError('db', OPEN_ON_PUBLISH_ERROR)
+	};
 }
 
 /**

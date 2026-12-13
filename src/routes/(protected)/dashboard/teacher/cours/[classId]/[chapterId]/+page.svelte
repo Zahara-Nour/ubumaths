@@ -87,7 +87,8 @@
 			checklistItems: checklistCount,
 			exercises: exerciseCount,
 			worksheets: worksheetCount,
-			series: data.chapterSeries.length
+			series: data.chapterSeries.length,
+			blockly: data.chapterBlockly.length
 		})
 	);
 

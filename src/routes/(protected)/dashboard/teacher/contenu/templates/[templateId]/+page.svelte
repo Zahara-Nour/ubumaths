@@ -46,6 +46,7 @@
 		BookOpen,
 		ClipboardList,
 		Layers,
+		Puzzle,
 		Upload,
 		Archive,
 		Trash2,
@@ -83,7 +84,8 @@
 		checklistItemCount: data.content.checklistItems.length,
 		exerciseCount: data.content.exercises.length,
 		worksheetCount: data.content.worksheets.length,
-		seriesCount: data.content.series.length
+		seriesCount: data.content.series.length,
+		blocklyCount: data.content.blockly.length
 	});
 
 	const classItems = $derived(
@@ -302,7 +304,7 @@
 				</div>
 			{/if}
 
-			<div class="grid grid-cols-2 gap-4 md:grid-cols-5">
+			<div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
 				<div class="flex items-center gap-2">
 					<FileText class="h-5 w-5 text-muted-foreground" />
 					<div>
@@ -336,6 +338,13 @@
 					<div>
 						<p class="text-2xl font-bold">{contentCounts.seriesCount}</p>
 						<p class="text-xs text-muted-foreground">Séries</p>
+					</div>
+				</div>
+				<div class="flex items-center gap-2">
+					<Puzzle class="h-5 w-5 text-muted-foreground" />
+					<div>
+						<p class="text-2xl font-bold">{contentCounts.blocklyCount}</p>
+						<p class="text-xs text-muted-foreground">Exercices Blocs</p>
 					</div>
 				</div>
 			</div>

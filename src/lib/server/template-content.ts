@@ -91,49 +91,62 @@ export async function listTemplateContent(
 	templateId: string,
 	supabase: SupabaseClient<Database>
 ): Promise<{ data: TemplateContent | null; error: Error | null }> {
-	const [sections, documents, checklistItems, exercises, worksheets, series] = await Promise.all([
-		supabase
-			.from('chapter_sections')
-			.select('*')
-			.eq('template_id', templateId)
-			.order('display_order'),
-		supabase
-			.from('chapter_documents')
-			.select('*')
-			.eq('template_id', templateId)
-			.is('retired_at', null)
-			.order('display_order'),
-		supabase
-			.from('chapter_checklist_items')
-			.select('*')
-			.eq('template_id', templateId)
-			.is('retired_at', null)
-			.order('display_order'),
-		supabase
-			.from('chapter_exercises')
-			.select('*')
-			.eq('template_id', templateId)
-			.is('retired_at', null)
-			.order('display_order'),
-		supabase
-			.from('chapter_worksheets')
-			.select('*')
-			.eq('template_id', templateId)
-			.is('retired_at', null)
-			.order('display_order'),
-		supabase
-			.from('chapter_series')
-			.select('*')
-			.eq('template_id', templateId)
-			.is('retired_at', null)
-			.order('display_order')
-	]);
+	const [sections, documents, checklistItems, exercises, worksheets, series, blockly] =
+		await Promise.all([
+			supabase
+				.from('chapter_sections')
+				.select('*')
+				.eq('template_id', templateId)
+				.order('display_order'),
+			supabase
+				.from('chapter_documents')
+				.select('*')
+				.eq('template_id', templateId)
+				.is('retired_at', null)
+				.order('display_order'),
+			supabase
+				.from('chapter_checklist_items')
+				.select('*')
+				.eq('template_id', templateId)
+				.is('retired_at', null)
+				.order('display_order'),
+			supabase
+				.from('chapter_exercises')
+				.select('*')
+				.eq('template_id', templateId)
+				.is('retired_at', null)
+				.order('display_order'),
+			supabase
+				.from('chapter_worksheets')
+				.select('*')
+				.eq('template_id', templateId)
+				.is('retired_at', null)
+				.order('display_order'),
+			supabase
+				.from('chapter_series')
+				.select('*')
+				.eq('template_id', templateId)
+				.is('retired_at', null)
+				.order('display_order'),
+			supabase
+				.from('chapter_blockly_exercises')
+				.select('*')
+				.eq('template_id', templateId)
+				.is('retired_at', null)
+				.order('display_order')
+		]);
 
 	// Une lecture en échec ne doit pas passer pour « modèle vide » : le
 	// professeur rajouterait ce qui y est déjà.
-	const enEchec = [sections, documents, checklistItems, exercises, worksheets, series].find(
-		(r) => r.error
-	);
+	const enEchec = [
+		sections,
+		documents,
+		checklistItems,
+		exercises,
+		worksheets,
+		series,
+		blockly
+	].find((r) => r.error);
 	if (enEchec?.error) {
 		logger.error('[listTemplateContent] Contenu illisible :', enEchec.error);
 		return { data: null, error: new Error(enEchec.error.message) };
@@ -146,7 +159,15 @@ export async function listTemplateContent(
 			checklistItems: (checklistItems.data ?? []).map(toTemplateChecklistItem(templateId)),
 			exercises: (exercises.data ?? []).map(toTemplateExercise(templateId)),
 			worksheets: (worksheets.data ?? []).map(toTemplateWorksheet(templateId)),
-			series: (series.data ?? []).map(toTemplateSeries(templateId))
+			series: (series.data ?? []).map(toTemplateSeries(templateId)),
+			blockly: (blockly.data ?? []).map((r) => ({
+				id: r.id,
+				templateId,
+				blocklyExerciseId: r.blockly_exercise_id,
+				displayOrder: r.display_order,
+				sectionId: r.section_id,
+				sectionOrder: r.section_order
+			}))
 		},
 		error: null
 	};
@@ -159,6 +180,7 @@ export interface TemplateContentCounts {
 	exerciseCount: number;
 	worksheetCount: number;
 	seriesCount: number;
+	blocklyCount: number;
 }
 
 /** Des compteurs à zéro : un modèle sans élément. */
@@ -167,7 +189,8 @@ export const EMPTY_TEMPLATE_COUNTS: TemplateContentCounts = {
 	checklistItemCount: 0,
 	exerciseCount: 0,
 	worksheetCount: 0,
-	seriesCount: 0
+	seriesCount: 0,
+	blocklyCount: 0
 };
 
 /**
@@ -191,7 +214,8 @@ export async function countTemplateContent(
 		['chapter_checklist_items', 'checklistItemCount'],
 		['chapter_exercises', 'exerciseCount'],
 		['chapter_worksheets', 'worksheetCount'],
-		['chapter_series', 'seriesCount']
+		['chapter_series', 'seriesCount'],
+		['chapter_blockly_exercises', 'blocklyCount']
 	] as const;
 
 	const resultats = await Promise.all(

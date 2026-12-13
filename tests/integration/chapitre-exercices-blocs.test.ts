@@ -29,6 +29,7 @@ import {
 } from '#lib/server/chapter-blockly.ts';
 import { setContentPublication } from '#lib/server/chapters-publication.ts';
 import { createTemplateFromChapter } from '#lib/server/chapter-templates.ts';
+import { countTemplateContent, listTemplateContent } from '#lib/server/template-content.ts';
 import { getStudentWorkInbox } from '#lib/server/student-inbox.ts';
 import type { Database } from '#lib/types/database.ts';
 
@@ -58,6 +59,9 @@ let leaId: string;
 let lea: SupabaseClient<Database>;
 let hugoId: string;
 let hugo: SupabaseClient<Database>;
+/** Élève de la classe de Léa, adhésion archivée (plus dans la classe) */
+let ancienId: string;
+let ancien: SupabaseClient<Database>;
 let anon: SupabaseClient<Database>;
 
 /** Classe de Léa ; Hugo est dans l'autre */
@@ -166,10 +170,12 @@ beforeAll(async () => {
 	const ap = await TestData.profile().withRole('admin').create();
 	const l = await TestData.profile().withRole('student').create();
 	const h = await TestData.profile().withRole('student').create();
+	const a = await TestData.profile().withRole('student').create();
 	profId = p.id;
 	autreProfId = ap.id;
 	leaId = l.id;
 	hugoId = h.id;
+	ancienId = a.id;
 
 	classeId = ((await TestData.class().create()) as { id: string }).id;
 	autreClasseId = ((await TestData.class().create()) as { id: string }).id;
@@ -177,6 +183,11 @@ beforeAll(async () => {
 		`insert into public.class_members (class_id, student_id, joined_at)
 		 values ($1, $2, now() - interval '30 days'), ($3, $4, now() - interval '30 days')`,
 		[classeId, leaId, autreClasseId, hugoId]
+	);
+	await sql(
+		`insert into public.class_members (class_id, student_id, joined_at, status)
+		 values ($1, $2, now() - interval '30 days', 'archived')`,
+		[classeId, ancienId]
 	);
 
 	chapitreId = (
@@ -195,6 +206,7 @@ beforeAll(async () => {
 	prof = await connecte(p.email);
 	lea = await connecte(l.email);
 	hugo = await connecte(h.email);
+	ancien = await connecte(a.email);
 	anon = createClient<Database>(SUPABASE_URL, ANON_KEY, CLIENT_OPTIONS);
 });
 
@@ -205,7 +217,7 @@ afterAll(async () => {
 		[classeId, autreClasseId]
 	]);
 	await sql('delete from public.blockly_exercise_attempts where student_id = any($1::uuid[])', [
-		[leaId, hugoId]
+		[leaId, hugoId, ancienId]
 	]);
 	await sql('delete from public.blockly_exercise_assignments where assigned_by = $1', [profId]);
 	await sql('delete from public.blockly_exercises where author_id = any($1::uuid[])', [
@@ -361,6 +373,35 @@ describe('Publier = ouvrir à la classe', () => {
 		expect(await affectationsDe(ex)).toHaveLength(1);
 	});
 
+	it('exercice archivé DÉJÀ ouvert → ne se republie pas (revue R1)', async () => {
+		const ex = await nouvelExercice();
+		const row = await ligne(ex);
+		expect((await publier(row)).error).toBeNull();
+		expect((await publier(row, false)).error).toBeNull();
+		await sql('update public.blockly_exercises set archived_at = now() where id = $1', [ex]);
+		const { error } = await publier(row);
+		expect(error?.message).toMatch(/archivé/);
+		const r = await un<{ published_at: string | null }>(
+			'select published_at from public.chapter_blockly_exercises where id = $1',
+			[row]
+		);
+		expect(r.published_at).toBeNull();
+	});
+
+	it('ligne masquée → refusée AVANT d’ouvrir : aucune affectation (audit N1)', async () => {
+		const ex = await nouvelExercice();
+		const row = (
+			await un<{ id: string }>(
+				`insert into public.chapter_blockly_exercises (chapter_id, blockly_exercise_id, hidden)
+				 values ($1, $2, true) returning id`,
+				[chapitreId, ex]
+			)
+		).id;
+		const { error } = await publier(row);
+		expect(error?.message).toMatch(/masqué/);
+		expect(await affectationsDe(ex)).toHaveLength(0);
+	});
+
 	it('exercice archivé non ouvert → rien n’est publié', async () => {
 		const ex = await nouvelExercice();
 		const row = await ligne(ex);
@@ -423,6 +464,33 @@ describe('L’élève dans le chapitre (Q27)', () => {
 		const row = await ligne(ex, { publiee: true });
 		expect(await lignesVuesPar(hugo)).not.toContain(row);
 		expect(await lignesVuesPar(anon)).not.toContain(row);
+	});
+
+	it('un élève à l’adhésion non active ne lit rien (audit)', async () => {
+		const ex = await nouvelExercice();
+		const row = await ligne(ex, { publiee: true });
+		expect(await lignesVuesPar(lea)).toContain(row);
+		expect(await lignesVuesPar(ancien)).not.toContain(row);
+	});
+
+	it('une ligne programmée (published_at futur) reste invisible (audit)', async () => {
+		const ex = await nouvelExercice();
+		const row = (
+			await un<{ id: string }>(
+				`insert into public.chapter_blockly_exercises (chapter_id, blockly_exercise_id, published_at)
+				 values ($1, $2, now() + interval '1 day') returning id`,
+				[chapitreId, ex]
+			)
+		).id;
+		expect(await lignesVuesPar(lea)).not.toContain(row);
+	});
+
+	it('l’élève ne supprime rien, même une ligne qu’il lit (audit)', async () => {
+		const ex = await nouvelExercice();
+		const row = await ligne(ex, { publiee: true });
+		const del = await lea.from('chapter_blockly_exercises').delete().eq('id', row).select('id');
+		expect(del.data ?? []).toHaveLength(0);
+		await un('select id from public.chapter_blockly_exercises where id = $1', [row]);
 	});
 
 	it('l’élève n’écrit rien', async () => {
@@ -565,6 +633,51 @@ describe('Modèles de chapitre (Q25)', () => {
 		);
 		expect(adoptee.source_id).toBe(copie.id);
 		expect(adoptee.published_at).not.toBeNull();
+	});
+
+	it('« Faire un modèle » n’emporte pas un exercice archivé (revue R6)', async () => {
+		const chapitreSource = (
+			await un<{ id: string }>(
+				`insert into public.class_chapters (class_id, title, is_visible) values ($1, $2, true) returning id`,
+				[classeId, `Lié ${RUN}`]
+			)
+		).id;
+		const garde = await nouvelExercice();
+		const archive = await nouvelExercice();
+		await ligne(garde, { chapitre: chapitreSource });
+		await ligne(archive, { chapitre: chapitreSource, publiee: true });
+		await sql('update public.blockly_exercises set archived_at = now() where id = $1', [archive]);
+
+		const { data: modele, error } = await createTemplateFromChapter(
+			{ chapterId: chapitreSource, title: `Modèle ${RUN}`, grades: [] },
+			profId,
+			prof as never
+		);
+		expect(error).toBeNull();
+		const copies = await sql<{ blockly_exercise_id: string }>(
+			'select blockly_exercise_id from public.chapter_blockly_exercises where template_id = $1',
+			[modele!.id]
+		);
+		expect(copies.map((c) => c.blockly_exercise_id)).toEqual([garde]);
+	});
+
+	it('le contenu du modèle et ses compteurs comptent les exercices Blocs (revue R2, R3)', async () => {
+		const { modeleId } = await modeleLie();
+		const ex = await nouvelExercice();
+		const { error } = await linkBlocklyExercise(
+			{ kind: 'template', id: modeleId },
+			ex,
+			profId,
+			prof as never
+		);
+		expect(error).toBeNull();
+
+		const contenu = await listTemplateContent(modeleId, prof as never);
+		expect(contenu.error).toBeNull();
+		expect(contenu.data?.blockly.map((b) => b.blocklyExerciseId)).toEqual([ex]);
+
+		const comptes = await countTemplateContent([modeleId], prof as never);
+		expect(comptes.data?.get(modeleId)?.blocklyCount).toBe(1);
 	});
 
 	it('masquer une section masque et dépublie l’exercice Blocs qu’elle range', async () => {
