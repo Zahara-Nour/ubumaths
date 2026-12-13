@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Cours : puissance d'exposant négatif",
+	"description": "Carte de cours : a⁻ⁿ = 1/aⁿ, a⁰ = 1, a⁻¹ inverse de a, 10⁻ⁿ en écriture décimale",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que vaut $a^{-n}$ ? Et $a^{0}$, $a^{-1}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour un nombre $a\\neq0$ et un entier positif $n$ : $a^{-n}=\\dfrac{1}{a^n}$. Par exemple $2^{-3}=\\dfrac{1}{2^3}=\\dfrac{1}{8}$.",
+					"$a^{0}=1$, et $a^{-1}=\\dfrac{1}{a}$ est l'**inverse** de $a$.",
+					"Un exposant négatif ne rend pas le nombre négatif : $2^{-3}$ est positif.",
+					"Puissances de $10$ : $10^{-n}=0{,}0\\ldots01$, avec $n$ zéros en comptant celui des unités. $10^{-3}=0{,}001$."
+				]
+			},
+			"hint": "Pense à l'inverse."
+		},
+		{
+			"statement": "Comment écrire $10^{-3}$ en écriture décimale ? $2^{-3}$ est-il négatif ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour un nombre $a\\neq0$ et un entier positif $n$ : $a^{-n}=\\dfrac{1}{a^n}$. Par exemple $2^{-3}=\\dfrac{1}{2^3}=\\dfrac{1}{8}$.",
+					"$a^{0}=1$, et $a^{-1}=\\dfrac{1}{a}$ est l'**inverse** de $a$.",
+					"Un exposant négatif ne rend pas le nombre négatif : $2^{-3}$ est positif.",
+					"Puissances de $10$ : $10^{-n}=0{,}0\\ldots01$, avec $n$ zéros en comptant celui des unités. $10^{-3}=0{,}001$."
+				]
+			},
+			"hint": "Un exposant négatif donne un inverse."
+		}
+	],
+	"testSpecs": []
+}

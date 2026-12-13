@@ -1,0 +1,220 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Cours : reconnaître une notation scientifique",
+	"description": "Vrai ou faux : 32 × 10⁴ et 0,5 × 10³ ne sont pas des notations scientifiques, 7,1 × 10⁻⁶ et 1 × 10⁵ en sont",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}\\times10^{ {{n}} }$ est une notation scientifique.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..98!m(10)"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}$ n'est pas compris entre $1$ et $10$ : il a deux chiffres avant la virgule.",
+					"${{a}}\\times10^{ {{n}} }={{eval:a/10;d}}\\times10^{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Dans $a\\times10^{n}$, le nombre $a$ doit vérifier $1\\leqslant a<10$."
+		},
+		{
+			"statement": "$0{,}{{a}}\\times10^{ {{n}} }$ est une notation scientifique.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0{,}{{a}}$ est plus petit que $1$ : ce n'est pas une notation scientifique.",
+					"$0{,}{{a}}\\times10^{ {{n}} }={{a}}\\times10^{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Dans $a\\times10^{n}$, le nombre $a$ doit vérifier $1\\leqslant a<10$."
+		},
+		{
+			"statement": "${{a}}{,}{{b}}\\times10^{-{{n}}}$ est une notation scientifique.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1\\leqslant{{a}}{,}{{b}}<10$ et $-{{n}}$ est un entier relatif.",
+					"C'est bien une notation scientifique, d'un nombre plus petit que $1$."
+				]
+			},
+			"hint": "Dans $a\\times10^{n}$, le nombre $a$ doit vérifier $1\\leqslant a<10$."
+		},
+		{
+			"statement": "$1\\times10^{ {{n}} }$ est une notation scientifique.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$a=1$ est permis : $1\\leqslant1<10$.",
+					"$1\\times10^{ {{n}} }$ est la notation scientifique de $10^{ {{n}} }$."
+				]
+			},
+			"hint": "Dans $a\\times10^{n}$, le nombre $a$ doit vérifier $1\\leqslant a<10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "32",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "1",
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "1",
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

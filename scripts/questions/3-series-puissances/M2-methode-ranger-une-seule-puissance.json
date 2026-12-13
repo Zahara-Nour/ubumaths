@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > quotient de puissances",
+		"point": "3-052"
+	},
+	"title": "Méthode : écrire un calcul de puissances sous une seule puissance, étape par étape",
+	"description": "Étapes à ranger : produit au numérateur, puis quotient, résultat 3⁻¹",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut écrire $\\dfrac{3^{5}\\times3^{-2}}{3^{4}}$ sous la forme d'une seule puissance de $3$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Au numérateur : $3^{5}\\times3^{-2}=3^{5+(-2)}=3^{3}$\n- Le quotient : $\\dfrac{3^{3}}{3^{4}}=3^{3-4}$\n- Le résultat : $3^{-1}$\n- Soit $\\dfrac{1}{3}$, l'inverse de $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On commence par le produit du numérateur : on ajoute les exposants.",
+					"Puis le quotient : on soustrait les exposants. $\\dfrac{3^{5}\\times3^{-2}}{3^{4}}=\\textcolor{{{color:primary.0}}}{3^{-1}}$."
+				]
+			},
+			"hint": "Commence par ce qui est écrit au numérateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

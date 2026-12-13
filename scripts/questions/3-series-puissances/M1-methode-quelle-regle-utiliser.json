@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "3-005"
+	},
+	"title": "Méthode : quelle règle de calcul utiliser",
+	"description": "Choisir la règle : produit (ajouter les exposants), quotient (soustraire), même exposant (multiplier les bases), somme (aucune règle)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $2^{5}\\times2^{-3}$, quelle démarche faut-il suivre ?\n\n```choix\n- ajouter les exposants\n- soustraire les exposants\n- multiplier les bases et garder l'exposant\n- aucune règle : calculer chaque puissance, puis faire l'opération\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est un produit de deux puissances du même nombre $2$.",
+					"On ajoute les exposants : $2^{5+(-3)}=2^{2}$."
+				]
+			},
+			"hint": "Regarde l'opération (produit, quotient, somme), puis les bases et les exposants."
+		},
+		{
+			"statement": "Pour calculer $\\dfrac{7^{8}}{7^{3}}$, quelle démarche faut-il suivre ?\n\n```choix\n- soustraire les exposants\n- ajouter les exposants\n- multiplier les bases et garder l'exposant\n- aucune règle : calculer chaque puissance, puis faire l'opération\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est un quotient de deux puissances du même nombre $7$.",
+					"On soustrait les exposants : $7^{8-3}=7^{5}$."
+				]
+			},
+			"hint": "Regarde l'opération (produit, quotient, somme), puis les bases et les exposants."
+		},
+		{
+			"statement": "Pour calculer $2^{4}\\times5^{4}$, quelle démarche faut-il suivre ?\n\n```choix\n- multiplier les bases et garder l'exposant\n- ajouter les exposants\n- soustraire les exposants\n- aucune règle : calculer chaque puissance, puis faire l'opération\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est un produit de deux puissances de même exposant $4$.",
+					"On multiplie les bases : $(2\\times5)^{4}=10^{4}$."
+				]
+			},
+			"hint": "Regarde l'opération (produit, quotient, somme), puis les bases et les exposants."
+		},
+		{
+			"statement": "Pour calculer $2^{3}+2^{5}$, quelle démarche faut-il suivre ?\n\n```choix\n- aucune règle : calculer chaque puissance, puis faire l'opération\n- ajouter les exposants\n- soustraire les exposants\n- multiplier les bases et garder l'exposant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["C'est une **somme** : aucune règle ne s'applique.", "$2^{3}+2^{5}=8+32=40$."]
+			},
+			"hint": "Regarde l'opération (produit, quotient, somme), puis les bases et les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ajouter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "soustraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "bases",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aucune",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

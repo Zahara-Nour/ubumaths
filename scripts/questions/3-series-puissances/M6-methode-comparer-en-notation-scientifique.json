@@ -1,0 +1,73 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Méthode : comparer deux nombres en notation scientifique",
+	"description": "Comparer en notation scientifique : les exposants d'abord, puis les nombres devant",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut comparer $3{,}2\\times10^{5}$ et $9{,}8\\times10^{4}$. Par quoi commencer ?\n\n```choix\n- comparer les exposants de $10$, puis les nombres devant si les exposants sont égaux\n- comparer d'abord les nombres devant : $3{,}2$ et $9{,}8$\n- compter les chiffres écrits\n- le nombre le plus long à écrire est le plus grand\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{5}$ est dix fois plus grand que $10^{4}$ : $3{,}2\\times10^{5}=320\\,000$ et $9{,}8\\times10^{4}=98\\,000$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{3{,}2\\times10^{5}>9{,}8\\times10^{4}}$ : l'exposant décide d'abord."
+				]
+			},
+			"hint": "L'exposant dit l'ordre de grandeur du nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "exposants d'abord",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : nombres devant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus long",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Méthode : quelle opération pour un problème en notation scientifique",
+	"description": "Choisir l'opération : masse de N objets (produit), combien de fois plus (quotient), temps = distance ÷ vitesse",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une molécule d'eau a une masse de $3\\times10^{-26}$ kg. Quel calcul donne la masse de $5\\times10^{6}$ molécules d'eau ?\n\n```choix\n- $(5\\times10^{6})\\times(3\\times10^{-26})$\n- $\\dfrac{3\\times10^{-26}}{5\\times10^{6}}$\n- $5\\times10^{6}+3\\times10^{-26}$\n- $\\dfrac{5\\times10^{6}}{3\\times10^{-26}}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On répète $5\\times10^{6}$ fois la même masse : c'est un produit.",
+					"$(5\\times10^{6})\\times(3\\times10^{-26})=15\\times10^{-20}=1{,}5\\times10^{-19}$ kg."
+				]
+			},
+			"hint": "Demande-toi : on répète une quantité (produit) ou on compare, on partage (quotient) ?"
+		},
+		{
+			"statement": "Un proton a une masse de $1{,}67\\times10^{-27}$ kg et un électron de $9{,}11\\times10^{-31}$ kg. Quel calcul dit combien de fois le proton est plus lourd que l'électron ?\n\n```choix\n- $\\dfrac{1{,}67\\times10^{-27}}{9{,}11\\times10^{-31}}$\n- $\\dfrac{9{,}11\\times10^{-31}}{1{,}67\\times10^{-27}}$\n- $1{,}67\\times10^{-27}-9{,}11\\times10^{-31}$\n- $(1{,}67\\times10^{-27})\\times(9{,}11\\times10^{-31})$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Combien de fois plus lourd » : on divise la plus grande masse par la plus petite.",
+					"$\\dfrac{1{,}67\\times10^{-27}}{9{,}11\\times10^{-31}}\\approx1\\,833$ : le proton est environ $1\\,800$ fois plus lourd."
+				]
+			},
+			"hint": "Demande-toi : on répète une quantité (produit) ou on compare, on partage (quotient) ?"
+		},
+		{
+			"statement": "La lumière parcourt $3\\times10^{5}$ km par seconde. Le Soleil est à $1{,}5\\times10^{8}$ km de la Terre. Quel calcul donne le temps, en secondes, mis par sa lumière pour arriver jusqu'à nous ?\n\n```choix\n- $\\dfrac{1{,}5\\times10^{8}}{3\\times10^{5}}$\n- $\\dfrac{3\\times10^{5}}{1{,}5\\times10^{8}}$\n- $(1{,}5\\times10^{8})\\times(3\\times10^{5})$\n- $1{,}5\\times10^{8}-3\\times10^{5}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Temps $=\\dfrac{\\text{distance}}{\\text{vitesse}}$, avec la même unité de longueur (ici le km).",
+					"$\\dfrac{1{,}5\\times10^{8}}{3\\times10^{5}}=0{,}5\\times10^{3}=500$ s, soit environ $8$ minutes."
+				]
+			},
+			"hint": "Combien de fois parcourt-elle $3\\times10^{5}$ km pour arriver ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "distance ÷ vitesse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : vitesse ÷ distance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
