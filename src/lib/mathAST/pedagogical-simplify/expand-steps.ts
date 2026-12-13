@@ -39,8 +39,10 @@
  * l'une, l'image de l'autre) ; le renderer y retire les « pourquoi ».
  *
  * Ce qu'on ne sait pas rédiger rend `null`, et la réponse reste : une somme sous
- * une fonction, une racine, dans un exposant ou une fraction ; une puissance non
- * entière d'une somme ; une ligne à × de plus de `MAX_PRODUCTS` produits.
+ * une fonction, une racine, dans un exposant ou une fraction qui s'y
+ * développerait (`√(2(x + 1))`) — celle qui reste telle qu'écrite (`1/(n + 1)`,
+ * `0,8^{n+1}`) fait un terme comme un autre ; une puissance non entière d'une
+ * somme ; une ligne à × de plus de `MAX_PRODUCTS` produits.
  *
  * @module mathAST/pedagogical-simplify/expand-steps
  */
@@ -253,6 +255,21 @@ function withOwnSign({ sign, term }: SignedTerm): SignedTerm {
 	return magnitude === null ? { sign, term } : { sign: flip(sign), term: magnitude };
 }
 
+/**
+ * Un terme dont la somme intérieure n'a rien à développer : `1/(n + 1)`,
+ * `0,8^{n+1}`, `eˣ⁺¹` (`.simplifier u_{n+1} − u_n`, chantier fusion-moteurs).
+ * Le développement le laisse tel qu'écrit : il reste un facteur, et la
+ * rédaction ne cache aucun calcul fait dedans. `√(2(x + 1))` se développerait
+ * sous la racine : on ne sait toujours pas le rédiger.
+ */
+function isInert(node: MathNode): boolean {
+	try {
+		return toLatex(orderExpanded(expandedForm(node))) === toLatex(node);
+	} catch {
+		return false;
+	}
+}
+
 /** Une somme entre parenthèses, ses termes lus avec leur signe. */
 function readSum(node: MathNode, exponent: number): SumFactor {
 	return { terms: flattenSumShallow(node).map(withOwnSign), exponent };
@@ -310,7 +327,7 @@ function readChunk({ sign, term }: SignedTerm): Chunk {
 			sums.push(readSum(unwrapGrouping(node.base), exponent));
 			return;
 		}
-		if (containsSum(node)) fail();
+		if (containsSum(node) && !isInert(node)) fail();
 		plain.push(node);
 	};
 	visit(term);

@@ -2354,8 +2354,9 @@ Tests : `QuestionTemplateForm-correction-gardee.svelte.test.ts`.
 `explainExpansion` (`mathAST/pedagogical-simplify/expand-explained.ts`) — une intention, une seule
 rédaction (décision de David du 2026-10-14, option B). `summarized` en donne la version résumée ; un
 décimal écrit dans l'expression donne des décimaux, sinon des fractions. Sans rédaction (équation,
-rien à développer, somme sous une fonction, une racine, dans un exposant ou une fraction) : repli
-silencieux sur le mode A, jamais sur la trace. Tests : `correction-developper.test.ts`.
+rien à développer, somme sous une fonction, une racine, dans un exposant ou une fraction qui s'y
+développerait, `√(2(x+1))` ; celle qui reste écrite, `√(x+1)`, se rédige) : repli silencieux sur le
+mode A, jamais sur la trace. Tests : `correction-developper.test.ts`.
 
 `simplify` avec `intent: 'reduire'` ou `'auto'` ne passe plus par `normalize` (chantier
 simplify-carte § 33, 2026-10-23) : `reduire` ne développe ni ne factorise (`2(x+3)` reste) ; `auto`
