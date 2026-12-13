@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TCOMP-219"
+	},
+	"title": "Vrai ou faux : limites et asymptotes",
+	"description": "Vrai ou faux : limite finie à l'infini → asymptote y = ℓ (pas x = ℓ) ; limite infinie en a → asymptote x = a ; une courbe peut couper son asymptote horizontale",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\lim_{x\\to+\\infty}f(x)=3$, donc la droite d'équation $x=3$ est asymptote à la courbe de $f$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : une limite finie en $+\\infty$ donne une asymptote **horizontale**, d'équation $y=3$."
+				]
+			},
+			"hint": "Une asymptote horizontale a une équation $y=\\ldots$ ; une asymptote verticale, $x=\\ldots$."
+		},
+		{
+			"statement": "$\\displaystyle\\lim_{x\\to2}f(x)=+\\infty$, donc la droite d'équation $x=2$ est asymptote à la courbe de $f$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : une limite infinie quand $x$ tend vers $2$ donne une asymptote verticale, d'équation $x=2$."
+				]
+			},
+			"hint": "Une asymptote horizontale a une équation $y=\\ldots$ ; une asymptote verticale, $x=\\ldots$."
+		},
+		{
+			"statement": "Une courbe ne coupe jamais son asymptote horizontale.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : $f(x)=1+\\dfrac{x}{x^2+1}$ tend vers $1$ en $\\pm\\infty$ (asymptote $y=1$), et pourtant $f(0)=1$ : la courbe coupe la droite $y=1$ en $x=0$.",
+					"Une asymptote décrit la courbe à l'infini, pas partout."
+				]
+			},
+			"hint": "Une asymptote horizontale ne parle que de ce qui se passe quand x devient très grand."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

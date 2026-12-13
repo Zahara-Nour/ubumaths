@@ -1,0 +1,138 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TCOMP-344"
+	},
+	"title": "Résoudre une inéquation exponentielle après transformation",
+	"description": "Inéquation e^(3x)·e^(−a) ⩾ e^(x+b), e^x/e^(c−x) < 1 : regrouper, comparer les exposants (exp croissante), intervalle (sans ln)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $\\mathrm{e}^{3x}\\times\\mathrm{e}^{-{{a}}}\\geqslant\\mathrm{e}^{x{{b;+}}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:(a+b)/2}};+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{3x}\\times\\mathrm{e}^{-{{a}}}=\\mathrm{e}^{3x-{{a}}}$ ; exp est strictement croissante : $3x-{{a}}\\geqslant x{{b;+}}\\iff 2x\\geqslant {{eval:a+b}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left[{{eval:(a+b)/2}}\\,;+\\infty\\right[}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $\\dfrac{\\mathrm{e}^{x}}{\\mathrm{e}^{ {{c}}-x}}<1$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..7;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:c/2}}["
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1=\\mathrm{e}^{0}$ et $\\dfrac{\\mathrm{e}^{x}}{\\mathrm{e}^{ {{c}}-x}}=\\mathrm{e}^{2x{{eval:-c;+}}}$ : $2x{{eval:-c;+}}<0\\iff x<\\dfrac{ {{c}} }{2}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left]-\\infty\\,;{{eval:c/2}}\\right[}$."
+				]
+			},
+			"hint": "Écris $1$ sous la forme $\\mathrm{e}^{0}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "e^{3x}e^{−2} ⩾ e^{x+4} : [3 ; +∞[",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Borne exclue à tort",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "e^x/e^{3−x} < 1 : ]−∞ ; 3/2[",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["]-\\infty;\\frac{3}{2}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne incluse à tort",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["]-\\infty;\\frac{3}{2}]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["]\\frac{3}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
