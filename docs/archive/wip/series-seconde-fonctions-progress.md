@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-13, après #3948._
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-fonctions-composition.py`](questions/series-seconde-fonctions-composition.py)
+Données : [`questions/series-seconde-fonctions-composition.py`](../../wip/questions/series-seconde-fonctions-composition.py)
 (15 séries + 2 de Préparation, modèles × quantité, à écrire, notes, écartés, questions). Page à cocher, une fiche
 par série : https://claude.ai/artifact/Tzt7LVrQUuUuE9uf7wo7W1 (capacité `db`, page brute de `page-a-cocher.ts` sur
 25 modèles, regroupée par série par un script jetable du scratchpad).
