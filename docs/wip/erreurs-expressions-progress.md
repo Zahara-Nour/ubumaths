@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, ouverture (état des lieux, aucun code)._
 
-- **État** : chantier ouvert, **phase 0 pas commencée** · **Prochaine action** : créer le worktree `../ubumaths-wt-erreurs-expressions` (branche `feat/erreurs-expressions`), puis le relevé du § 3 · **En attente de David** : rien avant la phase 0 · **Pièges en cours** : les traces d'élèves sont trop minces (§ 3.1) : partir des **erreurs prévues** déjà écrites dans les modèles, pas d'une liste d'erreurs imaginées ; ne pas refaire ce qui existe (§ 1) ; règle de `type-erreur` : on ne devine jamais entre deux · **Worktree / branche** : aucun pour l'instant
+- **État** : chantier ouvert, **phase 0 pas commencée** · **Prochaine action** : créer le worktree `../ubumaths-wt-erreurs-expressions` (branche `feat/erreurs-expressions`), puis la phase 0 du § 3 (lot 1 : l'outil de lecture des traces ; puis le relevé des erreurs prévues) · **En attente de David** : rien avant la phase 0 · **Pièges en cours** : les traces d'élèves sont trop minces (§ 3.1) : partir des **erreurs prévues** déjà écrites dans les modèles, pas d'une liste d'erreurs imaginées ; ne pas refaire ce qui existe (§ 1) ; règle de `type-erreur` : on ne devine jamais entre deux · **Worktree / branche** : aucun pour l'instant
 
 ## Origine
 
@@ -53,10 +53,32 @@ développement faux, dérivée fausse. Ouvert par David le 2026-12-13.
    questions à David en mots simples : quelles familles en v1, quelles consignes, phrase côté élève.
 4. Rien n'est codé avant la réponse de David.
 
+### Lot 1 proposé : un outil qui lit les erreurs des élèves dans les traces (accord de principe de David, 2026-12-13)
+
+Idée de David : un « journal des erreurs des élèves », alimenté en continu. Constat : la collecte
+existe déjà (ADR 0038 : trace par question, réponse case par case `answer_parts`, verdict
+`part_verdicts`, graine ; Saisie, Contrôle blanc, Course aux nombres, révision ; contrôles dans
+`test_answers`). Ce qui manque, c'est de la **lire**. Le lot 1 ne collecte rien de plus.
+
+- **Quoi** : un outil réservé à l'admin (script `pnpm …`, puis peut-être une page sous `/dev`) qui
+  parcourt les traces, garde les cases **fausses**, rejoue l'énoncé depuis la graine
+  (`generateInstance`) pour retrouver l'attendu du tirage, et liste par modèle et par consigne :
+  attendu, réponse fausse, niveau, mois, et le type déjà deviné (`guessErrorKind`, erreur prévue).
+  Sans nom ni identifiant d'élève dans la sortie. Sert au chantier pour vérifier les familles
+  d'erreurs, en plus du corpus des erreurs prévues ; grandit tout seul avec l'usage.
+- **Accès** : personne ne lit rien de plus qu'aujourd'hui (l'admin lit déjà les traces) ; aucune
+  migration. Question d'accès à reposer à David si l'outil devient une page.
+- **À trancher en phase 0** : script seul ou page `/dev` ; contrôles (`test_answers`) compris ou non ;
+  regroupement (par modèle, par consigne, par niveau).
+- **Plus tard, seulement si David le veut** : garder une copie **sans élève** des erreurs au-delà de
+  la purge de fin d'année (ADR 0038). Nouvelle collecte de données de mineurs : question d'accès
+  avant tout SQL (qui lit, combien de temps, case où un prénom serait tapé).
+
 Agents : Haiku pour le relevé ; `mathast-expert` pour le moteur ; `pedagogy-expert` pour les phrases ;
 revue `code-reviewer` en `model: opus` (correction des réponses).
 
 ## Historique
 
+- **2026-12-13** — Lot 1 ajouté : outil de lecture des erreurs dans les traces (idée de David, « oui »).
 - **2026-12-13** — Ouverture : état des lieux depuis `type-erreur` et `idees-format` (session d'analyse,
   aucun code).
