@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit._
+_Mis à jour le 2026-12-13, après #3953._
 
-- **État** : lot des 15 modèles écrit (`questions/series-3e-thales.py` → `scripts/questions/3-series-thales/`),
-  specs vertes, essai local fait ; PR du lot ouverte · **Prochaine action** : CI verte → merge, puis worktree de
-  rangement sur `origin/main` et création des brouillons en prod par David (`--dir` absolu) · **En attente de
-  David** : rien avant le merge · **Pièges en cours** : la phase 0 disait « 14 modèles », sa liste en compte 15
-  (écrits tous les 15) ; C2 v1 changée (voir Journal) · **Worktree / branche** : `ubumaths-wt-series-3e-thales`,
-  `feat/series-3e-thales`.
+- **État** : lot des 15 modèles mergé (#3953) ; worktree de rangement ouvert · **Prochaine action** : quand les ids
+  sont dans les fichiers, commiter, générer la migration de rangement (`migration-rangement.ts`), test rouge sans /
+  vert avec, `security-auditor`, PR · **En attente de David** : création des 15 brouillons en prod
+  (`create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-thales-rangement/scripts/questions/3-series-thales --publier`)
+  · **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** :
+  `ubumaths-wt-series-3e-thales-rangement`, `data/series-3e-thales-rangement`.
 
 ---
 
@@ -132,3 +132,5 @@ partie 2 → C4, M5, M6, M7, A1.
   variation ; M2 corrigé : `\textcolor` hors `$`) ; simulation contre la prod : 15 à créer, 0 homonyme ; essai en
   base locale : 15 brouillons, aperçu admin de P1, P2, P3, A1, C1, C2 vu à 390 px (Chrome), 0 erreur de console ;
   mot « rivière » de la figure de P2 déplacé (il chevauchait [BC]).
+- 2026-12-13 : #3953 mergée (lot des 15 modèles). Worktree de rangement ouvert sur `origin/main`
+  (`data/series-3e-thales-rangement`). Création des brouillons en prod demandée à David.
