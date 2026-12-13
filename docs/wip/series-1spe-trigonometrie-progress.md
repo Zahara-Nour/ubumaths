@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-13, brouillons en prod, migration de rangement écrite._
 
 - **État** : 21 brouillons en prod (ids sur la branche) ; migration de rangement écrite, test vert ·
-  **Prochaine action** : `security-auditor` sur la migration (lancé le 2026-12-13 ; à relancer si son résultat n'est pas noté ci-dessous), puis PR, merge, `db:migrate` par David, relecture dans `/dev/modeles` ·
+  **Prochaine action** : PR (audit fait), merge, `db:migrate` par David, relecture dans `/dev/modeles` ·
   **En attente de David** : rien pour l'instant · **Pièges en cours** : 2 brouillons d'angles associés « littéraux »
   (`174e202b`, `dc4b8d08`) écartés par l1s-3 · **Worktree / branche** : `../ubumaths-wt-series-1spe-trigonometrie`,
   `data/series-1spe-trigonometrie`.
@@ -282,3 +282,7 @@ J2 reste (le choix listé, qui était aussi la recommandation).
 - `migration-rangement.ts` : 21 « rangé » (nœud + tag, un point de 1re spé chacun),
   `20261213001602_questions_1spe_series_trigonometrie_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts`
   vert (pile de test). Question d'accès : personne ne lit rien de neuf.
+- `security-auditor` (2026-12-13) : aucun finding bloquant (SQL identique à la migration sœur
+  `tcomp_series_suites` hors données ; 21 ids seulement ; gardes tout-ou-rien, aucun rangement écrasé ; rollback
+  juste ; prod mesurée : 21 brouillons sans nœud ni tag, points sur leurs sous-notions). Faibles : relire
+  `migration list --linked` avant `db:migrate` ; `lock_timeout` de 5 s sans risque.
