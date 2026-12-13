@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > écriture simplifiée",
+		"point": "3-012"
+	},
+	"title": "Cours : vrai ou faux sur l'écriture simplifiée d'un produit ou d'une somme",
+	"description": "Vrai ou faux : 3x × 2x = 6x², 2x + 3x = 5x, x × x × x = x³, 4x × (−2) = −8x",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$3x\\times 2x=6x$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$3x\\times 2x=3\\times 2\\times x\\times x=6x^2$.",
+					"Dans un produit, les lettres se multiplient aussi : $x\\times x=x^2$."
+				]
+			},
+			"hint": "Dans un produit, on multiplie les nombres entre eux et les lettres entre elles ; dans une somme, on ne regroupe que des termes de même nature."
+		},
+		{
+			"statement": "$2x+3x=5x^2$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2x+3x=(2+3)x=5x$.",
+					"Dans une somme, on ajoute les nombres devant $x$ ; la lettre ne se multiplie pas."
+				]
+			},
+			"hint": "Dans un produit, on multiplie les nombres entre eux et les lettres entre elles ; dans une somme, on ne regroupe que des termes de même nature."
+		},
+		{
+			"statement": "$x\\times x\\times x=x^3$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le produit de trois facteurs égaux à $x$ s'écrit $x^3$.",
+					"Ne pas confondre avec $x+x+x=3x$."
+				]
+			},
+			"hint": "Dans un produit, on multiplie les nombres entre eux et les lettres entre elles ; dans une somme, on ne regroupe que des termes de même nature."
+		},
+		{
+			"statement": "$4x\\times(-2)=-8x$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$4x\\times(-2)=4\\times(-2)\\times x=-8x$.",
+					"On multiplie les nombres entre eux, en suivant la règle des signes."
+				]
+			},
+			"hint": "Dans un produit, on multiplie les nombres entre eux et les lettres entre elles ; dans une somme, on ne regroupe que des termes de même nature."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

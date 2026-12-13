@@ -85,6 +85,7 @@ on:
       - 'src/lib/descente/**'
       - 'src/lib/grand-prix/**'
       - 'src/lib/class-game/**'
+      - 'src/lib/czar/**'
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
       - 'src/lib/resources/**'

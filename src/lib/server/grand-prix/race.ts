@@ -416,6 +416,38 @@ function existingResult(
 	return { raceId: open.id, joinCode: open.join_code, existing: true };
 }
 
+/**
+ * Bataille contre le Czar non finie de la classe (ADR 0056, Q4) ; une bataille au
+ * sablier vide compte encore ici, mais le trigger la termine avant l'insertion :
+ * seule une bataille vraiment ouverte refuse le lancement (voir `launchRace`).
+ */
+async function openBattleOfClass(service: Db, classId: string): Promise<string | null> {
+	const { data, error } = await service
+		.from('czar_battles')
+		.select('id, ends_at, status')
+		.eq('class_id', classId)
+		.neq('status', 'finished')
+		.maybeSingle();
+	if (error) {
+		logger.error('[grand-prix] Batailles de la classe illisibles :', error);
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	// Sablier vide depuis plus de 2 s : le trigger la terminera, elle ne bloque pas
+	if (data?.status === 'running' && data.ends_at && Date.parse(data.ends_at) + 2_000 < Date.now()) {
+		return null;
+	}
+	return data?.id ?? null;
+}
+
+/** Refus : une bataille contre le Czar est ouverte dans la classe ; son adresse est jointe */
+function battleOpen(battleId: string): never {
+	throw new GrandPrixError(
+		409,
+		'Cette classe a une bataille contre le Czar en cours : la finir avant le Grand Prix',
+		{ openGame: { kind: 'czar', id: battleId } }
+	);
+}
+
 /** Titre d'une course lancée du panier (série non enregistrée) */
 export const CART_RACE_TITLE = 'Ma série';
 
@@ -436,9 +468,12 @@ export async function launchRace(actors: RaceActors, input: LaunchInput): Promis
 	}
 	if (!klass) throw new GrandPrixError(404, 'Classe introuvable');
 
-	// Décision C : une seule course non finie par classe
+	// Décision C : une seule course non finie par classe ; et aucune bataille contre le
+	// Czar ouverte (une seule partie par classe, tous jeux confondus : ADR 0056, Q4)
 	const open = await openRaceOfClass(service, input.classId);
 	if (open) return existingResult(actors, open);
+	const openBattle = await openBattleOfClass(service, input.classId);
+	if (openBattle) battleOpen(openBattle);
 
 	const { seriesId, title, items } = await readComposition(
 		userClient,
@@ -482,6 +517,12 @@ export async function launchRace(actors: RaceActors, input: LaunchInput): Promis
 			const concurrent = await openRaceOfClass(service, input.classId);
 			if (concurrent) return existingResult(actors, concurrent);
 			// Sinon le code était pris : on en tire un autre
+		} else if (error?.code === '23P01') {
+			// Bataille lancée entre la vérification et l'insertion (trigger de l'ADR 0056)
+			const concurrentBattle = await openBattleOfClass(service, input.classId);
+			if (concurrentBattle) battleOpen(concurrentBattle);
+			logger.error('[grand-prix] Partie ouverte introuvable après 23P01 :', error);
+			throw new GrandPrixError(500, UNAVAILABLE);
 		} else {
 			logger.error('[grand-prix] Course non créée :', error);
 			throw new GrandPrixError(500, UNAVAILABLE);

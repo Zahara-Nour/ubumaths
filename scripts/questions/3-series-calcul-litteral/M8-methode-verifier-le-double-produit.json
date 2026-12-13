@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Méthode : vérifier le double produit avant de factoriser",
+	"description": "x² ± 6x + 4 : les carrés sont là, mais le double produit ne convient pas (pièges : (x ± 2)², (x ± 3)², (x + 2)(x − 2))",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$x^2+6x+4$ se factorise-t-il avec une identité remarquable ?\n\n```choix\n- non : $4=2^2$, mais $2\\times x\\times 2=4x$, pas $6x$\n- oui : $(x+2)^2$\n- oui : $(x+3)^2$\n- oui : $(x+2)(x-2)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si c'était $(x+2)^2$, le double produit serait $2\\times x\\times 2=4x$ ; si c'était $(x+3)^2$, le dernier terme serait $9$.",
+					"Ni l'un ni l'autre : $\\textcolor{{{color:primary.0}}}{\\text{pas d'identité remarquable}}$."
+				]
+			},
+			"hint": "Avant de conclure, vérifie le double produit $2ab$."
+		},
+		{
+			"statement": "$x^2-6x+4$ se factorise-t-il avec une identité remarquable ?\n\n```choix\n- non : $4=2^2$, mais $2\\times x\\times 2=4x$, pas $6x$\n- oui : $(x-2)^2$\n- oui : $(x-3)^2$\n- oui : $(x+2)(x-2)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si c'était $(x-2)^2$, le double produit serait $2\\times x\\times 2=4x$ ; si c'était $(x-3)^2$, le dernier terme serait $9$.",
+					"Ni l'un ni l'autre : $\\textcolor{{{color:primary.0}}}{\\text{pas d'identité remarquable}}$."
+				]
+			},
+			"hint": "Avant de conclure, vérifie le double produit $2ab$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "non",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (x + 2)²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (x + 3)²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (x + 2)(x − 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (x − 2)²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (x − 3)²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (x + 2)(x − 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -25,7 +25,7 @@ export type EvaluationEndReason = 'validated' | 'timeout';
  * refuse ces lieux) : contrôle, ou Grand Prix (ADR 0052, verdict du serveur).
  */
 export interface ServerTraceColumns {
-	place: 'evaluation' | 'grand_prix';
+	place: 'evaluation' | 'grand_prix' | 'czar';
 	response_ms?: number;
 	allotted_ms?: number;
 	end_reason?: EvaluationEndReason;
