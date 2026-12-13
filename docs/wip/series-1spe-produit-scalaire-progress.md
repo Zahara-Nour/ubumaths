@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, brouillons en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-13, après #3950._
 
-- **État** : 18 brouillons en prod (ids sur la branche) ; migration `20261213083654` écrite, test vert ; relecture
-  validée par David · **Prochaine action** : PR de la migration, merge, puis `db:migrate` et `publier-lot` (David),
-  puis le fichier des séries · **En attente de David** : rien avant le merge · **Pièges en cours** : titre de
-  Préparation distinct de celui de la trigonométrie · **Worktree / branche** : `../ubumaths-wt-series-1spe-produit-scalaire`,
-  `feat/series-1spe-produit-scalaire`.
+- **État** : 18 brouillons en prod, migration de rangement mergée (#3950), relecture validée · **Prochaine
+  action** : après `db:migrate` et `publier-lot` (David), le fichier des séries (générateur prêt :
+  `series-1spe-produit-scalaire-fichier.py`, 27 séries, 189 questions) · **En attente de David** : `pnpm db:migrate`
+  puis `publier-lot --publier` · **Pièges en cours** : titre de Préparation distinct de celui de la trigonométrie ·
+  **Worktree / branche** : aucun (retirés au merge).
 
 ---
 
@@ -215,3 +215,9 @@ loin » ; Préparation de 2de, 3e, 4e).
 - `security-auditor` (2026-12-13) : aucun finding bloquant (SQL identique à la migration sœur de la trigonométrie hors
   données ; 18 ids seulement ; gardes tout-ou-rien, aucun rangement écrasé ; rollback juste ; prod mesurée : 18
   brouillons sans nœud ni tag, nœuds et points résolus). Avant `db:migrate` : `migration list --linked`.
+- PR #3950 mergée (CI verte, `pr:merger`), worktree et branche retirés. `migration list --linked` : une seule
+  migration en attente, la nôtre (`20261213083654`).
+- Commandes pour David : `pnpm db:migrate`, puis
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-produit-scalaire --publier`.
+- Générateur du fichier des séries `questions/series-1spe-produit-scalaire-fichier.py` (composition + ids lus en
+  prod) ; essai à sec : 27 séries, 189 questions, comptes conformes à la composition.

@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13._
+_Mis à jour le 2026-12-13, lot écrit._
 
-- **État** : découpage, composition, 3 recommandations et phase 0 du lot validés · **Prochaine action** : ouvrir
-  le worktree `series-3e-thales` (branche `feat/series-3e-thales`) et écrire le lot des 14 modèles
-  (`docs/wip/questions/series-3e-thales.py`, sur le modèle de `series-3e-puissances.py` ; figures de Thalès à
-  reprendre de `16478dab` / `f55d07b0`, exportés par `scripts/export-question-templates.ts`) · **En attente de
-  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : lot des 15 modèles écrit (`questions/series-3e-thales.py` → `scripts/questions/3-series-thales/`),
+  specs vertes, essai local fait ; PR du lot ouverte · **Prochaine action** : CI verte → merge, puis worktree de
+  rangement sur `origin/main` et création des brouillons en prod par David (`--dir` absolu) · **En attente de
+  David** : rien avant le merge · **Pièges en cours** : la phase 0 disait « 14 modèles », sa liste en compte 15
+  (écrits tous les 15) ; C2 v1 changée (voir Journal) · **Worktree / branche** : `ubumaths-wt-series-3e-thales`,
+  `feat/series-3e-thales`.
 
 ---
 
@@ -123,3 +124,11 @@ partie 2 → C4, M5, M6, M7, A1.
 - 2026-12-13 : découpage, composition et les 3 recommandations validés (« Je valide ») ; phase 0 du lot des 14
   modèles proposée.
 - 2026-12-13 : phase 0 du lot validée (« Oui »).
+- 2026-12-13 : lot écrit ([`questions/series-3e-thales.py`](questions/series-3e-thales.py)) : **15** modèles (la
+  phase 0 disait 14, sa liste en détaille 15 : C1–C4, M1–M7, A1, P1–P3). Écart à la phase 0 : C2 v1 « AM/MB = AN/NC
+  (faux) » est en fait **vraie** quand (MN) // (BC) (triangles emboîtés) ; remplacée par « AM/MB = MN/BC » (faux, MB
+  n'est pas un côté du grand triangle). Figures des Cours et Méthodes reprises de `16478dab` à coordonnées fixes ;
+  figures des problèmes fixes, « pas à l'échelle » dit dans l'énoncé. Specs vertes (15 fichiers, 50 tirages par
+  variation ; M2 corrigé : `\textcolor` hors `$`) ; simulation contre la prod : 15 à créer, 0 homonyme ; essai en
+  base locale : 15 brouillons, aperçu admin de P1, P2, P3, A1, C1, C2 vu à 390 px (Chrome), 0 erreur de console ;
+  mot « rivière » de la figure de P2 déplacé (il chevauchait [BC]).
