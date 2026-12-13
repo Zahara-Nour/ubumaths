@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 1 ouverte._
+_Mis à jour le 2026-12-13, après #3978._
 
-- **État** : PR 1 (repli de `.simplifier` : sans étape, l'expression reste écrite sauf un calcul de nombres, § 3.9) écrite, revue Opus faite, décision « calcul de nombres » prise · **Prochaine action** : PR 1 ouverte (`gh pr list --search "head:refactor/fusion-moteurs"`), suites vertes (46 970 tests) et `check:incremental` 0 ; si pas encore MERGED, `pnpm pr:merger <n>`, puis les appels internes (`réduire` / `canonicalForm`, § 3.4) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`)
+- **État** : PR 1 mergée (#3978 : sans étape, `.simplifier` garde l'expression écrite, sauf un calcul de nombres, § 3.9) ; CI : un rouge de chargement (`wrapDynamicImport`, tests navigateur) vert à la relance · **Prochaine action** : PR suivante, les appels internes de `simplify()` (§ 3.2, 3.4) : les 4 qui montrent une valeur → `réduire`, les 3 qui décident → `canonicalForm` ; worktree à recréer (`git worktree add -b refactor/fusion-moteurs-appels ../ubumaths-wt-fusion-moteurs-appels origin/main`) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; outil n° 122 (étapes du calcul de nombres) à faire · **Worktree / branche** : aucun
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -151,5 +151,6 @@ Mise en œuvre (`without-steps.ts`) : résultat fait seulement de nombres, π, e
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
+- **2026-12-13** — #3978 mergée (PR 1).
 - **2026-12-13** — #3961 mergée ; PR 1 : merge de main, sonde rejouée, revue Opus, décision « calcul de nombres » (§ 3.9).
 - **2026-12-13** — #3949 mergée (étapes du moteur pédagogique ; deux CI rouges corrigées : dérivées, V163).
