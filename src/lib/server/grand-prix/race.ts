@@ -800,7 +800,7 @@ export async function readRaceBoard(actors: RaceActors, raceId: string): Promise
 		started_at: string | null;
 		classes: { name: string } | null;
 		grand_prix_riders: Array<{ team_index: number; race_name: string; joined_at: string }>;
-		grand_prix_teams: Array<{ team_index: number; strides: number; finish_line: number }>;
+		grand_prix_teams: Array<{ team_index: number; strides: number; finish_line: number | null }>;
 	} | null;
 	if (!race || race.teacher_id !== actors.userId) {
 		throw new GrandPrixError(404, 'Course introuvable');

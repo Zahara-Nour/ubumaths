@@ -149,6 +149,8 @@ export async function requireAuth(locals: App.Locals): Promise<AuthResult> {
 	// client (`locals.supabase`), même `select('*')` sur `profiles`, même `id`. On la réutilise
 	// (une lecture de moins par requête) ; sans profil du hook, ou pour un autre `id`
 	// (jamais en pratique), la lecture ci-dessous reste le secours : on ne laisse rien passer.
+	// Conséquence : un profil modifié PENDANT la requête (action puis `load`) est vu dans son
+	// état d'avant, comme par `requireAdmin` et `accountStatusHandle` ; la requête suivante le relit.
 	if (locals.profile && locals.profile.id === user.id) {
 		return { user, profile: locals.profile };
 	}

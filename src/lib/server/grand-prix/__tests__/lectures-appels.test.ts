@@ -12,6 +12,7 @@ import type { RaceActors } from '../race';
 const RACE_ID = '11111111-1111-4111-8111-111111111111';
 const TEACHER = '22222222-2222-4222-8222-222222222222';
 const STUDENT = '33333333-3333-4333-8333-333333333333';
+const OTHER_TEACHER = '44444444-4444-4444-8444-444444444444';
 
 interface Appel {
 	table: string;
@@ -155,7 +156,7 @@ describe('readRaceBoard : appels à la base', () => {
 
 	it("une course d'un autre prof : 404 sans autre lecture", async () => {
 		const { client, appels } = fauxService({ grand_prix_races: tableau });
-		const erreur = await readRaceBoard(acteurs(client, STUDENT), RACE_ID).catch((e) => e);
+		const erreur = await readRaceBoard(acteurs(client, OTHER_TEACHER), RACE_ID).catch((e) => e);
 		expect((erreur as GrandPrixError).status).toBe(404);
 		expect(appels).toHaveLength(1);
 	});
