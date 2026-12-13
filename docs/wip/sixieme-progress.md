@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-13, modèles créés en prod._
 
 - **État** : 15 modèles `6` en prod (titres recommandés, retenus par David en passant le script) ; répartition
   des points validée, migration écrite · **Prochaine action** : audit, PR, merge, `db:migrate`, vérif en prod ·
-  **En attente de David** : question d'accès (réponse explicite avant `db:migrate`) · **Pièges en cours** : aucun ·
+  **En attente de David** : `db:migrate` après le merge de #3945 · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-sixieme`, `feat/sixieme-points` (journal sur `main`).
 
 ---
@@ -117,7 +117,8 @@ n'est pas liée.
 
 Migration `20261213010110_chapter_template_points_6e.sql` (branche `feat/sixieme-points`) : simulée en prod
 (lecture seule : 111 points, 0 sans chapitre, 0 code inconnu), jouée sur la pile de test locale dans une
-transaction annulée (rien à relier).
+transaction annulée (rien à relier). Question d'accès tranchée par David : personne ne gagne ni ne perd de
+lecture. `security-auditor` sans finding bloquant. PR #3945.
 
 Rubriques entières → chapitre : Proportionnalité et son automatisme → 7 · Algèbre → 11 · Longueurs (et
 automatismes) + Aires → 10 · Temps et durées (et automatisme) → 13 · Données + Probabilités → 14 · Vision dans
