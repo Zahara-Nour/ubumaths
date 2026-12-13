@@ -25,13 +25,6 @@ const STUDENT_ID = '550e8400-e29b-41d4-a716-446655440010';
 const TEACHER_ID = '550e8400-e29b-41d4-a716-446655440011';
 const ASSIGNMENT_ID = '550e8400-e29b-41d4-a716-446655440020';
 
-const studentProfile = {
-	role: 'student',
-	consent_required: false,
-	consent_granted_at: null,
-	consent_grace_period_ends: null
-};
-
 const validResult = {
 	valid: true,
 	failed_layer: null,
@@ -84,8 +77,7 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('returns 403 when caller is a teacher', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { ...studentProfile, role: 'teacher' }, 'single');
-		const locals = createMockLocals(TEACHER_ID, supabase);
+		const locals = createMockLocals(TEACHER_ID, supabase, 'teacher');
 		await expect(
 			POST({
 				params: { id: EXERCISE_ID },
@@ -98,8 +90,7 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('returns 400 when code is missing', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, studentProfile, 'single');
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 		await expect(
 			POST({
 				params: { id: EXERCISE_ID },
@@ -112,8 +103,7 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('returns 400 when validation_result is missing', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, studentProfile, 'single');
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 		await expect(
 			POST({
 				params: { id: EXERCISE_ID },
@@ -126,11 +116,10 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('free-practice: 403 when exercise is not public and no assignment exists', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, studentProfile, 'single'); // profile
 		mockSuccess(supabase, [], 'then'); // class_members (getStudentClassIds)
 		mockSuccess(supabase, [], 'then'); // assignments (none)
 		mockSuccess(supabase, { is_public: false }, 'single'); // exercise lookup
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 		await expect(
 			POST({
 				params: { id: EXERCISE_ID },
@@ -143,11 +132,10 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('free-practice: 404 when exercise does not exist (no assignment)', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, studentProfile, 'single');
 		mockSuccess(supabase, [], 'then');
 		mockSuccess(supabase, [], 'then');
 		mockError(supabase, 'not found', 'single'); // exercise lookup
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 		await expect(
 			POST({
 				params: { id: EXERCISE_ID },
@@ -160,13 +148,12 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('free-practice: 201 with assignment_id null on a public exercise', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, studentProfile, 'single'); // profile
 		mockSuccess(supabase, [], 'then'); // class_members
 		mockSuccess(supabase, [], 'then'); // assignments
 		mockSuccess(supabase, { is_public: true }, 'single'); // exercise lookup
 		mockCount(supabase, 0); // attempt count head:true
 		mockSuccess(supabase, insertedSubmission, 'single'); // insert returning
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 
 		const response = await POST({
 			params: { id: EXERCISE_ID },
@@ -182,7 +169,6 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('assigned: 201 with assignment_id when an active assignment exists', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, studentProfile, 'single'); // profile
 		mockSuccess(supabase, [], 'then'); // class_members
 		// assignments — one matching the student
 		mockSuccess(
@@ -200,7 +186,7 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 		);
 		mockCount(supabase, 0); // attempt count
 		mockSuccess(supabase, { ...insertedSubmission, assignment_id: ASSIGNMENT_ID }, 'single');
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 
 		const response = await POST({
 			params: { id: EXERCISE_ID },
@@ -216,7 +202,6 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 	it('assigned: 400 when max_attempts has been reached', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, studentProfile, 'single');
 		mockSuccess(supabase, [], 'then'); // class_members
 		mockSuccess(
 			supabase,
@@ -233,7 +218,7 @@ describe('POST /api/python-exercises/[id]/submit', () => {
 		);
 		// submission count check returns 3 — limit reached
 		mockCount(supabase, 3);
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 
 		await expect(
 			POST({

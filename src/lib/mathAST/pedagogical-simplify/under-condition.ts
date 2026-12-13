@@ -32,6 +32,7 @@ import { simplify } from '../simplify/simplify';
 import { stripUnnecessaryBrackets } from '../transforms';
 import { withValueInRegister } from '../integration/coefficient-register';
 import { simplifiedKeepingDomain, writtenKeepingDomain } from './keep-domain';
+import { shownWithoutSteps } from './without-steps';
 
 // =============================================================================
 // Types
@@ -269,16 +270,32 @@ export function engineUnderCondition(
 }
 
 /**
- * `.simplifier` : la réponse brute, qui garde le domaine (celle de
- * `simplifyKeepingDomain`), et à côté la simplification sous condition — le
- * calcul entier du moteur pédagogique ; à défaut, celui du moteur de calcul.
+ * Sans étape du moteur pédagogique : `as-typed` (`.simplifier`, ADR 0007)
+ * garde l'expression écrite, sauf un calcul de nombres (`without-steps.ts`) ;
+ * `computed` montre le résultat du moteur de calcul (un calcul interne : la
+ * différence u(n+1) − u(n) dont on étudie le signe).
+ */
+export interface SimplifyWithConditionOptions {
+	readonly withoutSteps?: 'as-typed' | 'computed';
+}
+
+/**
+ * `.simplifier` : la réponse brute, qui garde le domaine, et à côté la simplification sous condition — le
+ * calcul entier du moteur pédagogique ; à défaut, celui du moteur de calcul,
+ * qui ne fait que le bouton (sauf `withoutSteps: 'computed'`).
  * Un seul calcul du moteur pour les deux.
  */
-export function simplifyWithCondition(node: MathNode): KeptWithCondition {
+export function simplifyWithCondition(
+	node: MathNode,
+	options: SimplifyWithConditionOptions = {}
+): KeptWithCondition {
 	const simplified = simplifiedKeepingDomain(node);
 	if (simplified !== null) {
 		const under = engineUnderCondition(node, simplified.full)?.under;
 		return { shown: simplified.answer, ...(under !== undefined && { under }) };
 	}
-	return guardedKeepingDomain(writtenKeepingDomain(node), simplify(node).result);
+	const written = writtenKeepingDomain(node);
+	const guarded = guardedKeepingDomain(written, simplify(node).result);
+	if (options.withoutSteps === 'computed' || guarded.under !== undefined) return guarded;
+	return { shown: shownWithoutSteps(node, written, guarded.shown) };
 }

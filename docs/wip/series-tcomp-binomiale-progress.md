@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot en cours d'écriture (aucune PR encore)._
+_Mis à jour le 2026-12-13, après #3971._
 
-- **État** : phase 0 validée (« oui ») ; 12 modèles neufs écrits, vérifiés (`question:specs` 12/12 sans
-  avertissement), essayés en local ; erreurs prévues des 44 publiés en cours (3 générateurs `-erreurs-p1/2/3.py`) ·
-  **Prochaine action** : vérifier les 44, PR du lot (12 neufs + lot `binomiale-erreurs-tcomp` de
-  `update-published-questions.ts`) · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-tcomp-binomiale`, `feat/series-tcomp-binomiale`.
+- **État** : #3971 mergée (12 modèles neufs + erreurs prévues des 44 publiés, lot `binomiale-erreurs-tcomp`) ·
+  **Prochaine action** : après les écritures de David, migration de rangement des 12 (`migration-rangement.ts`),
+  test rouge puis vert, `security-auditor` · **En attente de David** : `create-questions --publier` (12
+  brouillons) et `update-published-questions.ts --lot binomiale-erreurs-tcomp --publier` (44 publiés), chemins
+  absolus du worktree · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-tcomp-binomiale`,
+  `data/series-tcomp-binomiale-rangement` (les ids s'écrivent là).
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -179,8 +180,18 @@ ne se prévoit est nommée dans le journal.
   `scripts/questions/tcomp-series-binomiale-erreurs/`, lot `binomiale-erreurs-tcomp` ajouté à
   `update-published-questions.ts`.
 
+- Erreurs prévues des 44 publiés : 3 générateurs `series-tcomp-binomiale-erreurs-p1/2/3.py` (un agent par partie),
+  357 erreurs, une spec chacune ; `question:specs` 44/44 code 0 sans avertissement ; contrôle par script : seuls
+  `expectedErrors` et les specs ajoutées changent ; simulation `update-published-questions` : 44 cibles, aucun
+  arrêt. Cases à moins de trois erreurs (faute de vraie erreur d'élève de plus) : `ef34cc66` v2 et v4, `f2ed0ea0`
+  v1, `42bb2d66` v1 (1 erreur), `4dcbae71`, `04e65a91` v3, `970dab52`, `9fa1b0e9` v4, `4ff9d049` cases n,
+  `dbee4649` v1.
+- #3971 : `pr:merger` bloqué par le diff > 20 000 lignes (HTTP 406) ; contrôles lus (14 verts, 0 autre), merge par
+  `gh pr merge --match-head-commit`.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée (« oui ») ; worktree ouvert ; 12 modèles neufs écrits et vérifiés ; erreurs prévues des 44 publiés en cours.
+- 2026-12-13 : erreurs prévues des 44 publiés écrites et vérifiées ; #3971 mergée ; écritures en prod demandées à David.

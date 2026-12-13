@@ -1,6 +1,7 @@
 # 0051 — Le Grand Prix de Phynances, sixième forme de série
 
-- **Statut** : acceptée — complète l'[ADR 0037](0037-cinq-formes-de-serie-deux-boutons.md) (cinq
+- **Statut** : acceptée, complétée par l'[ADR 0056](0056-bataille-contre-le-czar-septieme-forme-de-serie.md)
+  (septième forme) — complète l'[ADR 0037](0037-cinq-formes-de-serie-deux-boutons.md) (cinq
   formes) ; chantier `course-chevaux` (journal :
   [`docs/wip/inspiration-progress.md`](../wip/inspiration-progress.md), proposition 10)
 - **Date** : 2026-12-10 · **Décidée par** : David

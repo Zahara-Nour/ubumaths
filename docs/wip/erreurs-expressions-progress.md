@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR du moteur (familles 1 à 5) en cours._
+_Mis à jour le 2026-12-13, après #3976._
 
-- **État** : PR 1 (#3947) et lot 1 (#3954) mergés. **Moteur des familles 1 à 5 écrit et branché** (`src/lib/mathAST/expression-error-kind.ts`, `src/lib/questions/error-kinds.ts`) : nom côté prof, phrase côté élève, docs système à jour · **Prochaine action** : revue `code-reviewer` en `model: opus`, PR, merge ; ensuite familles 6 (un exposant différent) et 7 (quotient renversé) dans une autre PR, nouveau worktree · **En attente de David** : (0) **à trancher avant la mise en prod** : « nombre en facteur » se déclenche sur tout coefficient faux d'un monôme (`5x` pour `6x`, facteur 5/6) et l'élève lit « Ta réponse est le résultat multiplié par un nombre » ; proposition : ne garder que les facteurs simples (un entier ou son inverse : 2, 3, 1/2, 1/5), ce qui règle aussi le point 1 ; (1) signe changé dans un exposant (`3e^{2x−1}` pour `3e^{2x+1}`) : c'est à la fois « signe dans une parenthèse » et « nombre en facteur » (le rapport e⁻² est constant) → aujourd'hui rien ; à changer seulement s'il veut limiter le facteur aux nombres simples ; (2) les 4 phrases de l'élève hors « Il te manque un terme » sont de moi, à relire ; (3) question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse, le moteur rend `null` (testé) · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-moteur`
+- **État** : PR 1 (#3947), lot 1 (#3954), moteur des familles 1 à 5 (#3965) et « facteur simple et phrases » (#3976) mergés : `src/lib/mathAST/expression-error-kind.ts`, branché par `src/lib/questions/error-kinds.ts` (nom côté prof, phrase côté élève). **Rien n'est en prod** (mise en prod à la demande de David) · **Prochaine action** : nouveau worktree (`../ubumaths-wt-erreurs-expressions`, nouvelle branche), familles 6 (un exposant différent) et 7 (quotient renversé), `mathast-expert`, tests d'abord, revue `code-reviewer` en `model: opus` ; repasser la mesure sur le corpus (`releve-erreurs-prevues.ts --out`, puis le moteur sur chaque erreur prévue) pour chercher les faux positifs · **En attente de David** : question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme ni ce qui manque ni où ; mauvaise forme de bonne valeur → `null` ; « nombre en facteur » = entier ou inverse seulement ; limites connues : `|x − 20|` → `x − 20` passe pour l'opposé (au-delà des points d'évaluation), unité écrite sans `\unit` (`16cm^2`) prise pour des lettres, signe dans un exposant de base entière silencieux · **Worktree / branche** : aucun (retirés au merge de #3976)
 
 ## Origine
 
@@ -161,6 +161,17 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — #3976 mergée (facteur simple, phrases de signe et de facteur).
+- **2026-12-13** — #3965 mergée (moteur, familles 1 à 5). Revue Opus du diff « facteur simple » : rien de
+  bloquant ; borne technique ajoutée (rapport au-delà de 10⁶ → pas un facteur simple). À connaître : signe
+  changé dans un exposant reconnu en base e, silencieux en base entière (`2^{x−1}` pour `2^{x+1}` :
+  rapport 1/4, facteur simple, deux familles → rien).
+- **2026-12-13** — David valide trois recommandations (« je valide ») : (1) « nombre en facteur » seulement
+  pour un entier ou son inverse, signe libre, sans plafond (`5x` pour `6x` ne dit plus rien) ; (2) signe
+  changé dans un exposant reconnu (`3e^{2x−1}` pour `3e^{2x+1}` → signe dans une parenthèse, n'est plus
+  ambigu) ; (3) phrases : « Un signe n'est pas le bon. Vérifie ton calcul. » pour les deux signes
+  partiels, « Il manque un nombre en facteur, ou il y en a un en trop. Vérifie ton calcul. », l'opposé
+  garde la phrase des nombres. Mesure refaite sur le corpus : nombre en facteur 59 → 52, le reste inchangé.
 - **2026-12-13** — Mesure sur le corpus des erreurs prévues de prod (825 erreurs en expression, lecture
   seule) : 173 reconnues (59 nombre en facteur, 38 terme oublié, 29 réponse opposée, 27 signe d'un
   terme, 20 signe dans une parenthèse), 2 ms au plus par réponse. Faux positif trouvé et corrigé :

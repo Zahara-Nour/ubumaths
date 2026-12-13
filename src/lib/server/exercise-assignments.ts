@@ -1066,11 +1066,11 @@ export function pickStudentAssignment<T extends AssignmentTarget>(
 /**
  * Check if a student can access an exercise
  *
- * Returns true if:
- * - Student has a direct assignment
- * - Student is in a class with an assignment
- * - Exercise has a public assignment
- * - Exercise is marked as public (is_public = true)
+ * Vrai si :
+ * - une assignation active posée par l'AUTEUR de l'exercice vise l'élève ;
+ * - ou une telle assignation vise une classe dont il est membre actif ;
+ * - ou l'exercice est public (is_public = true).
+ * Une assignation « public » n'ouvre rien (écart L163, 2026-12-13).
  *
  * Uses the student_has_exercise_access() database function.
  *

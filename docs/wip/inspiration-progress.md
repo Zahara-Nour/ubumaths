@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-10 : la multivue (2) est livrée (#3846), chantier `multivue` clos._
 
-- **État** : les 5 idées retenues sont livrées (4, 5, 3, 10, 2). 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
+- **État** : les 5 idées retenues sont livrées (4, 5, 3, 10, 2) ; la 11 (Boss) est retenue le 2026-12-13 → chantier `boss`. 3 gardées pour plus tard (7, 8, 9), 2 mises de côté (1, 6).
 - **Prochaine action** : aucune retenue en attente ; à David de dire s'il reprend une des idées gardées (7, 8, 9) ou s'il clôt le chantier. Multivue : `docs/archive/multivue-progress.md` (#3846, en prod depuis v0.143.0 le 2026-12-10).
 - **En attente de David** : suite du chantier (idée gardée ou clôture).
 - **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`)
@@ -71,6 +71,8 @@ _Mis à jour le 2026-12-10 : la multivue (2) est livrée (#3846), chantier `mult
 - ⚠️ Nom à trouver : « Course aux nombres » est déjà une forme de série. Proposé : « Grand Prix de Phynances ». Sixième forme de série = complément de l'ADR 0037, à acter.
 - Avant tout code : **maquette complète** (tous les écrans, jouable, sans réseau), demandée par David.
 - Maquette publiée le 2026-12-10 : https://claude.ai/artifact/XC24FVrjSXRivAUMYJrkCT (lancement, écuries, course, photo-finish, podium ; téléphone d'un élève jouable). Source : un seul fichier HTML, hors dépôt.
+
+**11. Le Boss : toute la classe contre un monstre.** Proposée le 2026-12-10, après la livraison du Grand Prix ; retenue par David le 2026-12-13 → chantier `boss` (`docs/wip/boss-progress.md`, worktree `../ubumaths-wt-boss`).
 
 ### Gardées pour plus tard, sans priorité
 

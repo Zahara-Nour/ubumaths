@@ -12,7 +12,8 @@
  * - `opposite` : réponse = −attendu ;
  * - `parenthesis-sign` : un terme d'une somme IMBRIQUÉE (dans un facteur, sous
  *   une puissance, une racine, au dénominateur…) change de signe ;
- * - `numeric-factor` : réponse = k × attendu, k constant, k ≠ 0, 1, −1.
+ * - `numeric-factor` : réponse = k × attendu, k entier ou inverse d'un entier,
+ *   au signe près, k ≠ 0, 1, −1.
  *
  * Méthode : évaluation numérique (`compile`) en plusieurs points fixes. Chaque
  * famille fabrique, à partir de l'arbre de l'attendu, les expressions qu'elle
@@ -77,6 +78,9 @@ const RELATIVE_TOLERANCE = 1e-9;
  */
 const SAMPLE_VALUES = [1.37, -0.83, 2.61, 0.53, -1.71, 7.19, -5.83, 0.29, 13.23, -11.47];
 
+/** Borne technique du facteur simple (pas une règle de métier : 60 reste reconnu) */
+const MAX_SIMPLE_FACTOR = 1e6;
+
 /** Nom d'une vraie lettre (latine, ou grecque nommée) : ni « ° » ni autre symbole */
 const LETTER = /^[a-zA-Z]+$/;
 
@@ -106,7 +110,7 @@ const EXCLUDED_TYPES: ReadonlySet<MathNode['type']> = new Set([
  * @example
  * guessExpressionErrorKind('64+9x^2', '64+48x+9x^2')  // { kind: 'term-missing' }
  * guessExpressionErrorKind('3(x+4)^2', '3(x-4)^2')     // { kind: 'parenthesis-sign' }
- * guessExpressionErrorKind('2x', '2x+3x')              // null (terme oublié ET facteur 2/5)
+ * guessExpressionErrorKind('x', 'x+x')                 // null (terme oublié ET facteur 1/2)
  */
 export function guessExpressionErrorKind(
 	answerLatex: string,
@@ -246,8 +250,8 @@ function matches(answer: Values, candidate: Values, valid: readonly number[]): b
 }
 
 /**
- * Réponse = k × attendu, k constant, k ≠ 0, 1, −1 (−1 est `opposite`, 1 la
- * bonne valeur). Les points où l'attendu s'annule ne donnent pas de rapport.
+ * Réponse = k × attendu, k constant et simple (−1 est `opposite`, 1 la bonne
+ * valeur). Les points où l'attendu s'annule ne donnent pas de rapport.
  */
 function hasNumericFactor(answer: Values, expected: Values, valid: readonly number[]): boolean {
 	const nonZero = valid.filter((j) => Math.abs(expected[j]) > RELATIVE_TOLERANCE);
@@ -257,7 +261,21 @@ function hasNumericFactor(answer: Values, expected: Values, valid: readonly numb
 	if (ratios.length < MIN_VALID_POINTS) return false;
 	const k = ratios[0];
 	if (!ratios.every((r) => close(r, k))) return false;
-	return !close(k, 0) && !close(k, 1) && !close(k, -1);
+	return isSimpleFactor(k);
+}
+
+/**
+ * Facteur simple : un entier ou l'inverse d'un entier, au signe près, hors 0 et
+ * ±1 (décision de David, 2026-12-13). `5x` pour `6x` (5/6) est une erreur de
+ * calcul, pas un facteur oublié ; e^{−2} (signe dans un exposant) n'en est pas un.
+ */
+function isSimpleFactor(k: number): boolean {
+	const size = Math.abs(k);
+	if (close(size, 0) || close(size, 1)) return false;
+	const whole = size > 1 ? size : 1 / size;
+	// Au-delà, l'écart toléré par `close` dépasse l'écart entre deux entiers
+	if (whole > MAX_SIMPLE_FACTOR) return false;
+	return close(whole, Math.round(whole));
 }
 
 /** La somme où le terme n° i a changé de signe */

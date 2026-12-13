@@ -159,8 +159,7 @@ describe('PUT /api/python-exercises/[id]', () => {
 	it('returns 403 when caller is not a teacher', async () => {
 		const { PUT } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'student' }, 'single');
-		const locals = createMockLocals(OTHER_USER_ID, supabase);
+		const locals = createMockLocals(OTHER_USER_ID, supabase, 'student');
 		await expect(
 			PUT({
 				params: { id: EXERCISE_ID },
@@ -173,9 +172,8 @@ describe('PUT /api/python-exercises/[id]', () => {
 	it('returns 404 when exercise does not exist', async () => {
 		const { PUT } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single'); // profile
 		mockError(supabase, 'not found', 'single'); // existing exercise lookup
-		const locals = createMockLocals(AUTHOR_ID, supabase);
+		const locals = createMockLocals(AUTHOR_ID, supabase, 'teacher');
 		await expect(
 			PUT({
 				params: { id: EXERCISE_ID },
@@ -188,9 +186,8 @@ describe('PUT /api/python-exercises/[id]', () => {
 	it('returns 403 when caller is teacher but not the author', async () => {
 		const { PUT } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, { author_id: AUTHOR_ID }, 'single'); // belongs to someone else
-		const locals = createMockLocals(OTHER_USER_ID, supabase);
+		const locals = createMockLocals(OTHER_USER_ID, supabase, 'teacher');
 		await expect(
 			PUT({
 				params: { id: EXERCISE_ID },
@@ -203,9 +200,8 @@ describe('PUT /api/python-exercises/[id]', () => {
 	it('returns 400 when payload is malformed (Zod fail)', async () => {
 		const { PUT } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, { author_id: AUTHOR_ID }, 'single');
-		const locals = createMockLocals(AUTHOR_ID, supabase);
+		const locals = createMockLocals(AUTHOR_ID, supabase, 'teacher');
 		// title is too long (> TITLE_MAX = 200)
 		const tooLong = { title: 'x'.repeat(300) };
 		await expect(
@@ -220,10 +216,9 @@ describe('PUT /api/python-exercises/[id]', () => {
 	it('updates and returns the new row when caller is the author', async () => {
 		const { PUT } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, { author_id: AUTHOR_ID }, 'single');
 		mockSuccess(supabase, { ...fullExercise, title: 'Updated title' }, 'single'); // update returning
-		const locals = createMockLocals(AUTHOR_ID, supabase);
+		const locals = createMockLocals(AUTHOR_ID, supabase, 'teacher');
 
 		const response = await PUT({
 			params: { id: EXERCISE_ID },
@@ -239,10 +234,9 @@ describe('PUT /api/python-exercises/[id]', () => {
 	it('returns 500 when Supabase update fails', async () => {
 		const { PUT } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, { author_id: AUTHOR_ID }, 'single');
 		mockError(supabase, 'db down', 'single');
-		const locals = createMockLocals(AUTHOR_ID, supabase);
+		const locals = createMockLocals(AUTHOR_ID, supabase, 'teacher');
 		await expect(
 			PUT({
 				params: { id: EXERCISE_ID },
@@ -266,8 +260,7 @@ describe('DELETE /api/python-exercises/[id]', () => {
 	it('returns 403 when caller is not a teacher', async () => {
 		const { DELETE } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'student' }, 'single');
-		const locals = createMockLocals(OTHER_USER_ID, supabase);
+		const locals = createMockLocals(OTHER_USER_ID, supabase, 'student');
 		await expect(DELETE({ params: { id: EXERCISE_ID }, locals } as any)).rejects.toMatchObject({
 			status: 403
 		});
@@ -276,9 +269,8 @@ describe('DELETE /api/python-exercises/[id]', () => {
 	it('returns 404 when exercise does not exist', async () => {
 		const { DELETE } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockError(supabase, 'not found', 'single');
-		const locals = createMockLocals(AUTHOR_ID, supabase);
+		const locals = createMockLocals(AUTHOR_ID, supabase, 'teacher');
 		await expect(DELETE({ params: { id: EXERCISE_ID }, locals } as any)).rejects.toMatchObject({
 			status: 404
 		});
@@ -287,9 +279,8 @@ describe('DELETE /api/python-exercises/[id]', () => {
 	it('returns 403 when teacher is not the author', async () => {
 		const { DELETE } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, { author_id: AUTHOR_ID }, 'single');
-		const locals = createMockLocals(OTHER_USER_ID, supabase);
+		const locals = createMockLocals(OTHER_USER_ID, supabase, 'teacher');
 		await expect(DELETE({ params: { id: EXERCISE_ID }, locals } as any)).rejects.toMatchObject({
 			status: 403
 		});
@@ -298,11 +289,10 @@ describe('DELETE /api/python-exercises/[id]', () => {
 	it('deletes and returns success when caller is the author', async () => {
 		const { DELETE } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, { author_id: AUTHOR_ID }, 'single');
 		// the actual delete query is awaited implicitly → 'then'
 		mockSuccess(supabase, null, 'then');
-		const locals = createMockLocals(AUTHOR_ID, supabase);
+		const locals = createMockLocals(AUTHOR_ID, supabase, 'teacher');
 
 		const response = await DELETE({ params: { id: EXERCISE_ID }, locals } as any);
 		expect(response.status).toBe(200);
@@ -313,10 +303,9 @@ describe('DELETE /api/python-exercises/[id]', () => {
 	it('returns 500 when delete fails', async () => {
 		const { DELETE } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, { author_id: AUTHOR_ID }, 'single');
 		mockError(supabase, 'db error', 'then');
-		const locals = createMockLocals(AUTHOR_ID, supabase);
+		const locals = createMockLocals(AUTHOR_ID, supabase, 'teacher');
 		await expect(DELETE({ params: { id: EXERCISE_ID }, locals } as any)).rejects.toMatchObject({
 			status: 500
 		});

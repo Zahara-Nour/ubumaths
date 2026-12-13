@@ -21,12 +21,11 @@
 	onMount(async () => {
 		// Initialize friends manager
 		if (data.user && data.supabase) {
+			// La présence d'abord : loadFriendships() lance le suivi, qui ne démarre
+			// pas tant que presenceManager n'est pas initialisé (écart V252).
+			presenceManager.init(data.supabase, data.user.id);
 			friendsManager.init(data.supabase, data.user.id);
 			await friendsManager.loadFriendships();
-
-			// Initialize presence manager
-			presenceManager.init(data.supabase, data.user.id);
-			// Presence tracking started automatically in friendsManager.loadFriendships()
 		}
 	});
 

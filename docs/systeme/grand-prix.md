@@ -5,6 +5,8 @@ couvre:
   - tests/integration/grand-prix-effacement.test.ts
   - 'src/lib/grand-prix/**'
   - 'src/lib/server/grand-prix/**'
+  - 'src/lib/server/class-game/**'
+  - 'src/lib/class-game/**'
   - src/lib/server/validation/grand-prix.ts
   - 'src/routes/api/grand-prix/**'
   - 'src/lib/components/grand-prix/**'
@@ -42,6 +44,13 @@ des écuries, noms de course, classement par part de piste parcourue).
 
 `src/lib/server/grand-prix/race.ts`, appelé par les routes `/api/grand-prix/**` (`http.ts` : acteurs
 de la session, erreurs) :
+
+Ce qui ne tient pas au Grand Prix vit dans `src/lib/server/class-game/questions.ts`, partagé avec
+la Bataille contre le Czar ([ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md)) :
+code d'accès (`src/lib/class-game/rules.ts`), composition (série ou panier) et modèles relus sous
+RLS, tirage par tours, correction par le serveur, trace et révision, correction montrée après une
+erreur. Chaque jeu y passe ses erreurs (`GameErrors`) : le Grand Prix lève toujours
+`GrandPrixError`.
 
 | Route                                | Qui               | Ce qu'elle fait                                                                                                                                                                                          |
 | ------------------------------------ | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -110,7 +119,7 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   (annonce `flagged`, relu avec le tableau, `RaceBoard.flagCount`) ; le détail est dans la page des
   rapports de bug.
 - **Relecture de l'état** de l'élève (`/me`, toutes les 12 s, au départ, à l'arrivée, au retour au
-  premier plan) : jamais en arrière (`refreshedRider`, `display.ts`). Si la question n'a pas changé, la
+  premier plan) : jamais en arrière (`refreshedRider`, `display.ts`). Côté serveur : `/me` = 1 lecture de la course avec son cavalier, puis la question (ou les écuries) ; le tableau du prof = 1 lecture de la course avec classe, cavaliers et écuries, puis le compte des signalements. Si la question n'a pas changé, la
   page met à jour les autres champs **sur place** et garde l'objet question affiché : un objet neuf,
   même identique, remet à zéro les réponses de `QuestionCard`. Avant le 2026-12-12, un tableau de
   signes de 7 à 10 cases, plus long à remplir que 12 s, se vidait sans cesse et l'élève ne pouvait

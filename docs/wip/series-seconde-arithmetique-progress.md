@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit (PR à ouvrir)._
+_Mis à jour le 2026-12-13, 11 modèles publiés._
 
-- **État** : phase 0 validée (« oui ») ; lot écrit, specs vertes, essai local fait ; PR des fichiers ouverte ·
-  **Prochaine action** : PR mergée → worktree de rangement sur `origin/main`, donner à David `create-questions
---publier` (chemin absolu) et `update-published-questions --lot series-2de-arithmetique --publier`, puis migration
-  de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`,
-  lié à aucune classe · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
-  `feat/series-seconde-arithmetique`.
+- **État** : 11 neufs publiés en prod (C1 `5e7c28a2` … M2 `8f161127`), 8 publiés complétés ; composition validée
+  (`questions/series-seconde-arithmetique-composition.py`) · **Prochaine action** : fichier des séries
+  `scripts/series/chapitres/2-multiples-et-diviseurs.json` (worktree neuf, généré depuis la composition + ids lus en
+  prod ; neufs à placer dans leurs séries et dans les bilans : partie 1 → C2, C4, M1 ; partie 2 → C7, C9, M2 ;
+  `niveauxAcceptes: ["3"]`, Préparation `niveauxPreparation: ["5", "3"]`), simulation, essai local (skill
+  `series-chapitre` § 5) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié
+  à aucune classe ; C6, C7, M2 rangés sous des nœuds plus bas que la notion de leur série · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -188,3 +190,20 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   `else` (« premier bloc pris » tombait sur la même valeur que « < lu ⩽ ») ; `53c55b4a` et `6cd78094` : deux par
   case (pas de troisième erreur réelle) ; messages de `ae8fc470` et `6cd78094` écrits sous leur forme réécrite
   (`$2 k + 2$`).
+- 2026-12-13 : #3963 mergé (CI relancée une fois : conteneur Supabase du runner pas démarré, sans lien avec la PR) ;
+  worktree de rangement ouvert.
+- 2026-12-13 : 11 brouillons créés en prod par David (C1 `5e7c28a2` … M2 `8f161127`, ids dans les fichiers ; dépôt
+  principal propre). Migration de rangement générée (`20261213095016_…_rangement_tags.sql`). Écart à la phase 0 : les
+  points 2-215, 2-412 sont sur « Quantificateurs et négation > pour tout, il existe » et 2-212 sur « Raisonnements >
+  contre-exemple », un cran plus bas que la notion de la série ; C6, C7 et M2 y sont rangés (refus de
+  `migration-rangement.ts` sinon). `migrations-rangement-tags.test.ts` vert avec (555 passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique à la sœur de Thalès de 3e hormis le compte de la
+  garde, additive, aucun accès élargi, `updated_at` préservé, rollback en commentaire, 11 brouillons sans nœud ni tag
+  en prod).
+- 2026-12-13 : #3974 mergée (rangement) ; `db:migrate` demandé à David.
+- 2026-12-13 : `update-published-questions --lot series-2de-arithmetique --publier` lancé par David : 8 publiés
+  modifiés (variations, testSpecs), relus conformes.
+- 2026-12-13 : `db:migrate` de David : « up to date » (migration déjà poussée par une autre session) ; prod lue :
+  les 11 brouillons ont leur nœud et leur point. Relecture demandée à David.
+- 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 11 brouillons passent.
+- 2026-12-13 : `publier-lot --publier` lancé par David : 11/11 publiés (statut relu en base).

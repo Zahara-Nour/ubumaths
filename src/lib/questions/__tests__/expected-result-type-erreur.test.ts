@@ -157,7 +157,7 @@ describe('phrase du type d’erreur sur une expression (chantier `erreurs-expres
 	it('signe dans une parenthèse', () => {
 		const r = buildExpectedResult(generate('Factorise : $?$', ['3(x-4)^2']), answer(['3(x+4)^2']));
 		expect(remarks(r)).toEqual([
-			{ index: 0, text: "Un signe dans une parenthèse n'est pas le bon. Vérifie ton calcul." }
+			{ index: 0, text: "Un signe n'est pas le bon. Vérifie ton calcul." }
 		]);
 	});
 

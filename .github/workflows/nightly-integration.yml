@@ -84,6 +84,7 @@ on:
       - 'src/lib/mathoux/**'
       - 'src/lib/descente/**'
       - 'src/lib/grand-prix/**'
+      - 'src/lib/class-game/**'
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
       - 'src/lib/resources/**'
@@ -133,6 +134,8 @@ on:
       - 'src/lib/games/leaderboards.ts'
       # Chat et échanges : les stores clients tournent contre Realtime local (canal privé)
       - 'src/lib/stores/chat.svelte.ts'
+      - 'src/lib/stores/notifications.svelte.ts'
+      - 'src/lib/stores/notificationsRealtime.svelte.ts'
       - 'src/lib/stores/supabaseRealtime.svelte.ts'
       - 'src/lib/stores/toaster.svelte.ts'
       - 'src/lib/stores/tradeRealtime.svelte.ts'

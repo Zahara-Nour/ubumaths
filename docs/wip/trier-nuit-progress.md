@@ -6,12 +6,12 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3890 (question de l'échéance tranchée)._
+_Mis à jour le 2026-12-13, après #3980 (E106 corrigé)._
 
-- **État** : nuit du 2026-12-12 triée et mergée (#3890) : 3 défauts du test (1 périmé par edd2beaceb, 1 décor laissé par `programme.spec`, 1 course Blockly), 1 vrai défaut (E104, compteur des notifications), 2 à surveiller.
-- **Prochaine action** : la nuit suivante dira si `cahier-encadres` « Activité ▾ » (Android) et `chapitres #1394` (iPhone) reviennent.
-- **En attente de David** : rien (échéance hors jours de cours tranchée le 2026-12-13 → E105, à prendre dans un lot).
-- **Pièges en cours** : WebKit interdit de jour ; un projet à la fois pour rejouer (`programme`, `constructions-droits`) ; `programme.spec` prend maintenant le niveau d'origine dans la classe de l'élève.
+- **État** : nuit du 2026-12-13 triée (#3972) ; E106 (« Mes séries » en 500, URI too long) corrigé par #3980, pas encore en prod ; 2 défauts du test (décor de `grand-prix.spec`, pointeur sur iPhone), 1 rouge de charge.
+- **Prochaine action** : la nuit suivante dira si `cahier-pastilles-auto` (iPhone) tient et si « Entrée sans ligne » revient (3e nuit → chercher dans l'éditeur).
+- **En attente de David** : `deploy:prod` pour livrer #3980 si « Mes séries » est cassée en prod (non vérifié : MCP prod non autorisé).
+- **Pièges en cours** : WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance (la retirer avant de rejouer) ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
 - **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -28,6 +28,40 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-13
+
+_Main joué : 494ed2311a. 12 rouges nouveaux (4 tests), 0 preuve cassée. Rejoués sur ad21658f8f
+(Chrome, Firefox, Android ; WebKit jamais de jour), PR `test/verifs-nuit-2026-12-13`._
+
+- **grand-prix › une course entière** (Chrome, Firefox, Android, Safari, iPhone) : **vrai défaut,
+  E106**. « Mes séries » du prof répond 500 (« Impossible de charger les séries ») : le journal du
+  serveur de la nuit dit `[getTeacherSeries] Évaluations illisibles : URI too long`. Les
+  évaluations sont lues par `.in('series_id', <tous les ids>)`, et le prof local a 464 séries
+  (335 créées les 12 et 13 par les chantiers de séries). Même risque probable en prod, non vérifié
+  (MCP prod non autorisé). Reproduit seul sur Chrome ; test laissé rouge.
+- **base-locale-paquet9 › #3011 Signalements de bug — 10** (les cinq) : **défaut du test, décor**
+  laissé par `grand-prix.spec`. Un 11e rapport « Grand Prix : question signalée », écrit le 12 à
+  08 h 26 (UTC) par une course essayée de jour, que plus aucune course n'explique : le ménage de
+  `grand-prix.spec` ne passait que par les courses existantes de sa classe. Il retire maintenant
+  aussi les rapports de Grand Prix dont la course n'existe plus (requête essayée dans une
+  transaction annulée : 1 ligne, la bonne). Le ménage joué en local, #3011 est vert sur les trois
+  projets.
+- **cahier-pastilles › `[[point:`** (Chrome seul ; vert les 9, 10, 12, rouge le 11 par E105) :
+  **rouge de charge, à surveiller**. La trace : `Entrée` en fin de texte ne crée aucune ligne,
+  dix secondes durant. Rejoué vert seul 6 fois, puis 4 fois sous processeur ralenti 8 fois.
+  Même motif que `cahier-encadres` sur Android la nuit du 12 (et premier essai Android de
+  `cahier-pastilles-auto` cette nuit) : à la troisième nuit, chercher du côté de l'éditeur plutôt
+  que de la charge. Un rejeu raté (module de Vite introuvable sur un serveur de dev froid) a
+  laissé une pastille dans la séance du 17 novembre : séance remise à la main dans la base locale.
+- **cahier-pastilles-auto › une série citée** (iPhone deux essais ; Android instable) : **défaut
+  du test, position du pointeur**. La capture : les pastilles pointillées s'affichent là où le
+  tap a choisi l'option de la série ; la souris de Playwright, restée sur place, survole le groupe
+  et `:hover` déplie le « +N ». Le pointeur est écarté avant de vérifier le repli ; attendu
+  inchangé. Vert sur Chrome et Android ; WebKit : la nuit suivante dira.
+
+Suivis du 12 : `chapitres #1394` (iPhone) vert cette nuit ; `cahier-encadres` « Activité ▾ »
+(Android) instable, `/` en début de ligne rouge sur iPhone (déjà connu).
 
 ## Nuit du 2026-12-12
 
