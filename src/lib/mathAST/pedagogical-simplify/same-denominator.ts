@@ -15,7 +15,8 @@
  * dénominateurs écrits, pas une factorisation que le moteur aurait produite
  * (ADR 0007 vise celle-là), et son signe se lit (l'étude de u_{n+1} − u_n).
  *
- * Seulement si c'est plus court (la règle de `simplify`, tidy-spec §B, celle de
+ * Seulement si c'est STRICTEMENT plus court (David, 2026-12-13 : coût strictement
+ * inférieur ; plus stricte que la règle de `simplify`, tidy-spec §B, et que celle de
  * `expandIfShorter`) : `x + 1/x` reste. Seulement une somme de tête, dont les
  * termes sont des polynômes ou des quotients de polynômes, et dont un
  * dénominateur au moins a une lettre (`x/2 + x/3` est à `tidy`). Chaque image
@@ -251,8 +252,9 @@ export function reduceToSameDenominator(
 	}
 	const answer = tidy(divide(reducedNumerator, denominator, 'fraction'));
 
-	// Plus court seulement (tidy-spec §B) : `x + 1/x` reste
-	if (computeCost(answer) > computeCost(start)) return null;
+	// Strictement plus court seulement (David, 2026-12-13) : à coût égal, rien ;
+	// `x + 1/x`, `1 + 1/x`, `x² + 1/x` restent
+	if (computeCost(answer) >= computeCost(start)) return null;
 	// Le domaine ne change pas : `1/x − 1/x` vaut 0 pour x ≠ 0 seulement, c'est
 	// l'affaire de la condition (`under-condition.ts`), pas d'une ligne d'ici
 	const lost = domainChange(start, answer);

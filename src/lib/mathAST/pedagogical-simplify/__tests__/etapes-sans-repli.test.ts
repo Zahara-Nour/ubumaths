@@ -88,13 +88,27 @@ describe('2 — une somme de fractions au même dénominateur', () => {
 		);
 	});
 
-	it('1/x + x² : le produit du numérateur s’écrit avec ×, jamais x²x', () => {
-		const [first] = engine('\\frac{1}{x}+x^2').steps.filter(
+	it('x²/y + 1/(xy) : le produit du numérateur s’écrit avec ×, jamais x²x', () => {
+		const [first] = engine('\\frac{x^2}{y}+\\frac{1}{x y}').steps.filter(
 			(step) => step.rule === 'same-denominator'
 		);
 		expect(toLatex(first.globalAfter ?? first.after)).toBe(
-			'\\dfrac{x^2 \\times x}{x} + \\dfrac{1}{x}'
+			'\\dfrac{x^2 \\times x}{x y} + \\dfrac{1}{x y}'
 		);
+	});
+
+	// Strictement plus court seulement (David, 2026-12-13) : à coût égal, rien
+	it.each(['1+\\frac{1}{x}', 'x^2+\\frac{1}{x}'])(
+		'%s : coût égal ou plus long, reste écrit',
+		(input) => {
+			const rules = engine(input).steps.map((step) => step.rule);
+			expect(rules).not.toContain('same-denominator');
+			expect(rules).not.toContain('same-denominator-merge');
+		}
+	);
+
+	it('1/x² + 1/x : strictement plus court, réduit', () => {
+		expect(kept('\\frac{1}{x^2}+\\frac{1}{x}')?.rules).toContain('same-denominator-merge');
 	});
 
 	it('plus long réuni : x + 1/x reste', () => {
