@@ -96,6 +96,7 @@ import {
 	notificationPhrase,
 	notifiedOutages,
 	parseArgs,
+	parseReverify,
 	playwrightTests,
 	processTree,
 	readLock,
@@ -113,6 +114,7 @@ import {
 	type FaillesData,
 	type Guard,
 	type Night,
+	type ReverifyData,
 	type ProofsData,
 	type Step,
 	type TestStatus,
@@ -173,6 +175,8 @@ const GUARDS: Array<[string, string[]]> = [
 	['docs:check-refs', ['docs:check-refs', '--strict']],
 	['docs:check-a-jour', ['docs:check-a-jour', '--couverture']]
 ];
+/** Docs à revérifier montrées au bilan (les plus touchées) ; le total est toujours dit. */
+const REVERIFY_SHOWN = 10;
 /** Le plus de temps que prend un audit ou une installation (réseau compris). */
 const FAILLES_MINUTES = 20;
 const FAILLES_BRANCH = 'chore/failles-';
@@ -654,6 +658,20 @@ async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
 	return { ok: true, data: guards };
 }
 
+/** Docs dont le code a changé depuis `verifie:` : un signal, jamais un rouge (2026-12-13). */
+async function reverifierStep(worktree: string): Promise<Step<ReverifyData>> {
+	const result = await run(
+		'pnpm',
+		['--silent', 'docs:a-reverifier', '--json', '--max', String(REVERIFY_SHOWN)],
+		worktree,
+		{ minutes: 5 }
+	);
+	if (result.status !== 0)
+		return { ok: false, failure: lastLines(result.output, 3) || cause(result) };
+	const data = parseReverify(result.output);
+	return data === null ? { ok: false, failure: 'sortie illisible' } : { ok: true, data };
+}
+
 /** Remet le worktree sur `REF`, propre, sans la branche des failles. Rend la cause d'un échec, ou `null`. */
 async function resetWorktree(worktree: string, branch: string | null): Promise<string | null> {
 	// Worktree dédié : `reset --hard` désindexe aussi (un `git add` suivi d'un commit refusé).
@@ -1065,7 +1083,8 @@ async function play(date: string, trial: boolean): Promise<Night> {
 			proofs: await proofsStep(worktree, trial),
 			verifs: await verifsStep(worktree),
 			guards: await guardsStep(worktree),
-			failles: await faillesStep(worktree, trial, date)
+			failles: await faillesStep(worktree, trial, date),
+			reverifier: await reverifierStep(worktree)
 		};
 	} catch (error) {
 		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
