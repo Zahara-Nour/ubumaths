@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13 : chantier CLOS par la PR de `docs:a-reverifier` (journal archivé)._
+_Mis à jour le 2026-12-13 : chantier CLOS par #3969 (`docs:a-reverifier`, mergée ; journal archivé)._
 
 - **État** : clos. PR 1 (#3770), PR 2 (#3777), PR 3 (#3957), lots de revérification (105 docs
   sur 106 de `systeme/` + `pratiques/` avec `verifie:`, hors `programmes/` ; la 106e est générée)
