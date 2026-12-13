@@ -13,12 +13,21 @@
  * - Contrôle : l'énoncé tiré est stocké entier ; le verdict par case est recalculé
  *   par le validateur de la note.
  *
+ * « Fausse » n'a pas le même sens des deux côtés : une trace ne garde que juste ou
+ * faux par case (une mauvaise forme y compte fausse) ; en contrôle, seules les cases
+ * au statut « faux » comptent (une mauvaise forme a la bonne valeur).
+ *
+ * Toute réponse tapée compte, y compris celle d'une copie refaite ou non comptée
+ * au bilan : c'est un relevé d'erreurs, pas une note. Lire les copies comptées
+ * demanderait l'identifiant de l'élève, que ce module ne voit jamais.
+ *
  * AUCUN identifiant d'élève, de trace ni de copie n'entre ici : les lignes lues
  * n'en portent pas (cf. `lire-erreurs-des-traces.ts`), la sortie non plus.
  *
  * @module scripts/erreurs-expressions/erreurs-des-traces
  */
 
+import { relative, resolve, isAbsolute } from 'node:path';
 import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
 import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
@@ -97,6 +106,15 @@ export function hasLetter(latex: string): boolean {
 	return /[a-zA-Z]/.test(bare);
 }
 
+/**
+ * Le fichier de sortie tombe-t-il dans le dépôt ? Il porte des réponses d'élèves
+ * et le dépôt est public : le script refuse d'y écrire.
+ */
+export function isInsideRepository(out: string, repositoryRoot: string): boolean {
+	const path = relative(resolve(repositoryRoot), resolve(out));
+	return path === '' || (!path.startsWith('..') && !isAbsolute(path));
+}
+
 /** Cases fausses d'une question, d'après son verdict case par case */
 function wrongBlanks(
 	instance: QuestionInstance,
@@ -136,7 +154,10 @@ export function wrongBlanksOfTrace(
 	template: QuestionTemplate
 ): WrongBlank[] | null {
 	if (trace.seed === null || trace.answered_as_choice) return null;
-	if (template.updated_at && trace.created_at <= template.updated_at) return null;
+	// Dates comparées en instants : la base écrit `+00:00` et des microsecondes, pas toujours `Z`
+	if (template.updated_at && Date.parse(trace.created_at) <= Date.parse(template.updated_at)) {
+		return null;
+	}
 	if (trace.success !== false) return [];
 	const parts = trace.answer_parts;
 	if (!parts || parts.length === 0) return [];

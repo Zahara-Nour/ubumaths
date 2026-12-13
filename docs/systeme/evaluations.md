@@ -522,7 +522,9 @@ l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi
   identifiant d'élève, de trace ni de copie n'est lu. Illisibles : trace sans graine, en QCM ou
   antérieure à la modification du modèle ; ancienne réponse de série libre, dont l'énoncé stocké n'a
   pas ses cases. Une trace ne garde que juste ou faux par case : une mauvaise forme y compte fausse.
-  Le fichier porte des réponses d'élèves : hors du dépôt.
+  En contrôle, seules les cases au statut « faux » comptent, et toute réponse tapée est lue (copie
+  refaite ou non comptée au bilan comprise : un relevé d'erreurs, pas une note).
+  Le fichier porte des réponses d'élèves : le script refuse un `--out` dans le dépôt.
 
 ## Les observations (compétences, famille B)
 

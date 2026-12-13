@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	groupByTemplate,
 	hasLetter,
+	isInsideRepository,
 	wrongBlanksOfControl,
 	wrongBlanksOfTrace,
 	type ControlAnswerRow,
@@ -92,6 +93,16 @@ describe('hasLetter', () => {
 	});
 });
 
+describe('isInsideRepository', () => {
+	it('chemin dans le dépôt (relatif compris) : refusé ; ailleurs : accepté', () => {
+		expect(isInsideRepository('/depot/sortie.json', '/depot')).toBe(true);
+		expect(isInsideRepository('/depot/data/sortie.json', '/depot')).toBe(true);
+		expect(isInsideRepository('/depot/../ailleurs/sortie.json', '/depot')).toBe(false);
+		expect(isInsideRepository('/depot-voisin/sortie.json', '/depot')).toBe(false);
+		expect(isInsideRepository('/tmp/sortie.json', '/depot')).toBe(false);
+	});
+});
+
 describe('wrongBlanksOfTrace', () => {
 	it('trace ratée : la case fausse, avec l’attendu rejoué de la graine et le mois', () => {
 		const expected = expectedOf(NUMBER);
@@ -153,6 +164,19 @@ describe('wrongBlanksOfTrace', () => {
 		expect(wrongBlanksOfTrace(trace({ seed: null }), NUMBER)).toBeNull();
 		expect(wrongBlanksOfTrace(trace({ answered_as_choice: true }), NUMBER)).toBeNull();
 		expect(wrongBlanksOfTrace(trace({ created_at: '2026-11-11T08:00:00Z' }), NUMBER)).toBeNull();
+	});
+
+	it('dates écrites par la base (`+00:00`, microsecondes) : comparées en instants', () => {
+		// Modèle modifié à 08:00:00Z ; `+` se range avant `Z` et `.` en ordre de chaînes
+		expect(
+			wrongBlanksOfTrace(trace({ created_at: '2026-11-12T08:00:00.5+00:00' }), NUMBER)
+		).toHaveLength(1);
+		expect(
+			wrongBlanksOfTrace(trace({ created_at: '2026-11-12T08:00:00+00:00' }), NUMBER)
+		).toBeNull();
+		expect(
+			wrongBlanksOfTrace(trace({ created_at: '2026-11-12T09:30:00+02:00' }), NUMBER)
+		).toBeNull();
 	});
 
 	it('la sortie ne porte aucun identifiant d’élève', () => {

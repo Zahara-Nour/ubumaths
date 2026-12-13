@@ -11,7 +11,7 @@
  *
  * Aucun identifiant d'élève, de trace ni de copie n'est LU (colonnes non
  * demandées), donc aucun n'est écrit. Le fichier de sortie porte des réponses
- * d'élèves : il reste hors du dépôt, jamais commité.
+ * d'élèves : le script refuse un `--out` dans le dépôt.
  *
  * Usage :
  *   pnpm tsx scripts/erreurs-expressions/lire-erreurs-des-traces.ts --out <fichier.json> [--expressions]
@@ -19,17 +19,22 @@
  *   --expressions   seulement les cases qui attendent une expression (attendu avec une lettre)
  */
 import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { QuestionTemplate } from '#lib/questions/types.ts';
 import { toQuestionTemplate } from '#lib/types/question-template.ts';
 import { argValue, createScriptClient, hasFlag } from '../relecture/common';
 import {
 	groupByTemplate,
+	isInsideRepository,
 	wrongBlanksOfControl,
 	wrongBlanksOfTrace,
 	type ControlAnswerRow,
 	type TraceRow,
 	type WrongBlank
 } from './erreurs-des-traces';
+
+/** Racine du dépôt (public) : la sortie n'y est jamais écrite */
+const REPOSITORY_ROOT = resolve(import.meta.dirname, '../..');
 
 /** Lignes par lecture (le plafond de PostgREST) */
 const PAGE = 1000;
@@ -43,16 +48,22 @@ const ANSWERED_PLACES = ['typing', 'mock_test', 'number_race'];
 /** Modèles affichés dans le résumé */
 const SUMMARY_LENGTH = 15;
 
-/** Toutes les lignes d'une lecture paginée */
+/**
+ * Toutes les lignes d'une lecture paginée, jusqu'au compte exact de la base (une
+ * page plus courte que prévu ne suffit pas à dire que la lecture est finie)
+ */
 async function readAll<T>(
-	page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>
+	page: (
+		from: number,
+		to: number
+	) => PromiseLike<{ data: T[] | null; error: unknown; count: number | null }>
 ): Promise<T[]> {
 	const rows: T[] = [];
-	for (let from = 0; ; from += PAGE) {
-		const { data, error } = await page(from, from + PAGE - 1);
+	for (;;) {
+		const { data, error, count } = await page(rows.length, rows.length + PAGE - 1);
 		if (error) throw error;
 		rows.push(...(data ?? []));
-		if ((data ?? []).length < PAGE) return rows;
+		if ((data ?? []).length === 0 || count === null || rows.length >= count) return rows;
 	}
 }
 
@@ -60,6 +71,12 @@ async function main(): Promise<number> {
 	const out = argValue('--out');
 	if (!out) {
 		console.error('Usage : … --out <fichier.json> [--expressions]');
+		return 2;
+	}
+	if (isInsideRepository(out, REPOSITORY_ROOT)) {
+		console.error(
+			'⛔ --out dans le dépôt : la sortie porte des réponses d’élèves, écrire ailleurs.'
+		);
 		return 2;
 	}
 	const { supabase, target } = createScriptClient(false);
@@ -70,7 +87,8 @@ async function main(): Promise<number> {
 		supabase
 			.from('skill_attempts')
 			.select(
-				'template_id, success, seed, answer_parts, part_verdicts, created_at, answered_as_choice'
+				'template_id, success, seed, answer_parts, part_verdicts, created_at, answered_as_choice',
+				{ count: 'exact' }
 			)
 			.eq('success', false)
 			.not('template_id', 'is', null)
@@ -83,7 +101,9 @@ async function main(): Promise<number> {
 	const controls: ControlAnswerRow[] = await readAll((from, to) =>
 		supabase
 			.from('test_answers')
-			.select('template_id, question_instance, user_answer, status, is_correct, created_at')
+			.select('template_id, question_instance, user_answer, status, is_correct, created_at', {
+				count: 'exact'
+			})
 			// Anciennes réponses : pas de statut, seulement juste ou faux
 			.or('status.eq.incorrect,and(status.is.null,is_correct.eq.false)')
 			.not('template_id', 'is', null)
