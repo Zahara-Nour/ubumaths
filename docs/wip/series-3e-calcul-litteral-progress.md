@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot validée._
+_Mis à jour le 2026-12-13, lot écrit, PR ouverte._
 
-- **État** : découpage, composition et les 4 questions validés (« je valide ») ; phase 0 du lot (21 modèles neufs,
-  10 publiés à compléter) validée (« je valide ») · **Prochaine action** : ouvrir le worktree
-  `../ubumaths-wt-series-3e-calcul-litteral` (branche `data/series-3e-calcul-litteral`), écrire le lot
-  (`docs/wip/questions/series-3e-calcul-litteral.py`, gabarit `series-3e-thales.py`), specs, essai local, PR ·
-  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : lot des 21 modèles neufs écrit et essayé en local ; erreurs prévues des 10 publiés écrites (lot
+  `calcul-litteral-erreurs-3` de `update-published-questions.ts`) ; PR ouverte · **Prochaine action** : merge de la PR,
+  puis création des 21 brouillons en prod par David (commande dans la section « Lot écrit »), migration de rangement,
+  relecture · **En attente de David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-3e-calcul-litteral` (`data/series-3e-calcul-litteral`).
 
 ---
 
@@ -144,6 +144,33 @@ non réduit, signe) ; `dcaabf69` v0–v4 (facteur commun répété, signe dans l
 termes croisés laissés, ordre inversé) ; `ff9bb2fb` v0–v1 ((a − b)², signe des deux facteurs identique, b non
 extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l'ordre initial, frais oubliés).
 
+## Lot écrit (2026-12-13)
+
+- Générateurs : [`questions/series-3e-calcul-litteral.py`](questions/series-3e-calcul-litteral.py) → 21 modèles dans
+  `scripts/questions/3-series-calcul-litteral/` ; [`questions/series-3e-calcul-litteral-publies.py`](questions/series-3e-calcul-litteral-publies.py)
+  → les 10 publiés exportés de la prod dans `scripts/questions/3-series-calcul-litteral-publies/` (seuls
+  `expectedErrors` et `testSpecs` changent, vérifié contre un nouvel export).
+- `question:specs` : 31 importables, aucun avertissement « aucune erreur prévue ». Sonde des figures : 0 problème.
+  Simulation contre la prod : 21 à créer, 0 homonyme ; `update-published-questions --lot calcul-litteral-erreurs-3` :
+  10 cibles prêtes (preuves rouges sur le contenu actuel, attendues).
+- Base locale : 21 brouillons ; aperçu admin (Chrome, 390 px) de A1, C7, G1, P2, S1, M3 : rendu correct, 0 erreur de
+  console ; étiquettes de la figure de P2 déplacées (« x » sur le bord, « allée » hors du cadre).
+- **Écarts à la phase 0** :
+  - P1 : côté ajouté ou retiré tiré (2 à 6, 2 à 5) au lieu de 3 et 2 fixes ; erreurs : double produit oublié,
+    nombre non élevé au carré (v0) ou signe du dernier terme (v1), facteur 2 oublié.
+  - P2 : v1 = allée **intérieure** (x² − (x − 2w)², (a − b)²) ; largeur tirée ; erreurs de la 1re case : carré d'une
+    somme (16), largeur comptée une fois, coins oubliés (8x, au lieu de « 4x ») ; 2e case (forme factorisée) : une
+    seule erreur sûre, le second terme non divisé (8(x + 16)). `4(2x + 4)` est refusé en forme (« factorise le plus
+    possible »).
+  - S1 : la 2e case demande b = 2x dans (x² + 2)² − (b)², pas (2x)² ; erreurs : 4x², 4x, 2.
+  - G1 : deux erreurs par case (x² + 9, x² + 3x + 9 ; x² + 4, x² − 4x + 4).
+  - Publiés : « terme non réduit » et « termes croisés laissés » valent la bonne réponse (impossibles) → produit
+    croisé oublié, « lettre × lettre = double » (1703620c), pris pour (a − b)² (32cf5766, a6a6c491) ; 1 ou 2 erreurs
+    sûres seulement pour c32ebff9 v0, 843c3186, dcaabf69 v0, v2, v3, bfbd40fc, 962da675 (case a).
+- **Commandes pour David, après le merge** (chemins absolus du worktree, ids écrits sur la branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral/scripts/questions/3-series-calcul-litteral --publier`
+  puis, depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot calcul-litteral-erreurs-3 --publier`.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 7 points relevés, 37 modèles exportés et lus variation par variation (25 retenus,
@@ -151,3 +178,4 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
 - 2026-12-13 : découpage, composition et les 4 recommandations validés (« je valide ») ; phase 0 du lot des 21
   modèles proposée.
 - 2026-12-13 : phase 0 du lot validée (« je valide »), mise à jour des 10 modèles publiés comprise.
+- 2026-12-13 : lot écrit (21 neufs, 10 publiés complétés), essai local, PR ouverte.
