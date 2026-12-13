@@ -1,0 +1,823 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir avant de calculer : opérations sur les décimaux",
+		"id": "e4e551f6-c9a3-4b9c-97ac-cd47e321a602"
+	},
+	"grade": "6",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["CM2"],
+	"series": [
+		{
+			"title": "6e · Additionner et soustraire · Cours",
+			"series_type": "course",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Additionner et soustraire",
+			"part_name": "Additionner et soustraire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : poser une addition ou une soustraction de nombres décimaux",
+					"templateId": "e5f7989a-08db-4d8f-b208-a450001f0d53",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'addition et la soustraction de décimaux",
+					"templateId": "a8565b30-2fa4-46ee-aa8a-93a639c7c159",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Additionner et soustraire · Méthodes",
+			"series_type": "methods",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Additionner et soustraire",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une addition de décimaux bien posée",
+					"templateId": "51c8a618-34da-4f41-830b-c959fb5afb67",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une soustraction de décimaux bien posée",
+					"templateId": "5ae38a8a-240e-474b-a239-e78ec03d7560",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir les termes à regrouper dans une somme de décimaux",
+					"templateId": "61ecc488-87ec-475e-a045-6585b73d8d59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ajouter ou soustraire 1,9 de tête en compensant",
+					"templateId": "d1f8ef29-6946-423f-a885-7365b39cac3c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Additionner et soustraire · Applications",
+			"series_type": "applications",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Additionner et soustraire",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Additionner des nombres décimaux",
+					"templateId": "b586bdf8-0b7b-452b-9fe5-a7f3d6da456a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des nombres décimaux",
+					"templateId": "4b0b03b7-3b46-4531-aaca-44ab04b13d1c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une différence",
+					"templateId": "7d57fb3b-a050-4920-8231-e5ac609fa07d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une différence",
+					"templateId": "6a16303a-acb1-46c4-aed2-ebae62cb5c32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Place les nombres et calcule une addition de décimaux (jusqu’aux millièmes)",
+					"templateId": "e69cfdc9-5f74-4a8d-a7b4-1c96e6edd9a8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Place les nombres et calcule une soustraction de décimaux (jusqu’aux millièmes)",
+					"templateId": "01bdf786-3813-4281-a45e-15fd6d11c87b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner par regroupements",
+					"templateId": "0a93ac99-aa32-4471-9ce2-7180278d737b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner des décimaux en regroupant",
+					"templateId": "6adcd053-17ce-40f7-9da7-92ab8d2d27e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter 0,9 ; 1,9 ; 2,9 en compensant",
+					"templateId": "85c1b573-a1f7-438f-966b-f43dc34f32e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire 0,9 ; 1,9 ; 2,9 en compensant",
+					"templateId": "a2ba4759-4bfb-419c-92d3-7f4b5411982c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Additionner et soustraire · Bilan",
+			"series_type": "review",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": null,
+			"part_name": "Additionner et soustraire",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître une addition de décimaux bien posée",
+					"templateId": "51c8a618-34da-4f41-830b-c959fb5afb67",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une soustraction de décimaux bien posée",
+					"templateId": "5ae38a8a-240e-474b-a239-e78ec03d7560",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner des nombres décimaux",
+					"templateId": "b586bdf8-0b7b-452b-9fe5-a7f3d6da456a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des nombres décimaux",
+					"templateId": "4b0b03b7-3b46-4531-aaca-44ab04b13d1c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une différence",
+					"templateId": "7d57fb3b-a050-4920-8231-e5ac609fa07d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Place les nombres et calcule une addition de décimaux (jusqu’aux millièmes)",
+					"templateId": "e69cfdc9-5f74-4a8d-a7b4-1c96e6edd9a8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Place les nombres et calcule une soustraction de décimaux (jusqu’aux millièmes)",
+					"templateId": "01bdf786-3813-4281-a45e-15fd6d11c87b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner des décimaux en regroupant",
+					"templateId": "6adcd053-17ce-40f7-9da7-92ab8d2d27e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter 0,9 ; 1,9 ; 2,9 en compensant",
+					"templateId": "85c1b573-a1f7-438f-966b-f43dc34f32e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'addition et la soustraction de décimaux",
+					"templateId": "a8565b30-2fa4-46ee-aa8a-93a639c7c159",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir les termes à regrouper dans une somme de décimaux",
+					"templateId": "61ecc488-87ec-475e-a045-6585b73d8d59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ajouter ou soustraire 1,9 de tête en compensant",
+					"templateId": "d1f8ef29-6946-423f-a885-7365b39cac3c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Multiplier par 0,1 ; 0,01 ; 0,001 · Cours",
+			"series_type": "course",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Multiplier par 0,1 ; 0,01 ; 0,001",
+			"part_name": "Multiplier",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Multiplier par 0,1, c'est diviser par 10",
+					"templateId": "e3d87166-f0cb-4a9a-ab24-6377e612cfeb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : multiplier par 0,1 ; 0,01 ; 0,001",
+					"templateId": "7446db43-3bf0-409f-a5b5-7ef75a413a9c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la multiplication par 0,1 ; 0,01 ; 0,001",
+					"templateId": "17784023-3d76-4e28-9f08-2619831b0e7a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Multiplier par 0,1 ; 0,01 ; 0,001 · Méthodes",
+			"series_type": "methods",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Multiplier par 0,1 ; 0,01 ; 0,001",
+			"part_name": "Multiplier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : multiplier un décimal par 0,01 ou par 0,001",
+					"templateId": "f2b6a2bc-1a43-4d78-aeaf-658d43f447f1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Multiplier par 0,1 ; 0,01 ; 0,001 · Applications",
+			"series_type": "applications",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Multiplier par 0,1 ; 0,01 ; 0,001",
+			"part_name": "Multiplier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Multiplier par $0.1$",
+					"templateId": "d3348c15-81a2-481b-bbe5-aa2ef1bc56c0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $0.1$",
+					"templateId": "7c1f54d2-88f4-4101-9fec-a3835165569c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $0.01$",
+					"templateId": "bac3e110-94a4-459e-a0a1-238c60266555",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $0.001$",
+					"templateId": "4a097db2-5c7e-47d7-8e1b-7a7edd746363",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "e1b540fa-1be8-4993-a731-e536eac64c3e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une multiplication par 0,1, 0,01 ou 0,001",
+					"templateId": "44d352a2-579c-44cc-b804-43bbcec8da4e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par 0,1, c'est diviser par 10",
+					"templateId": "e3d87166-f0cb-4a9a-ab24-6377e612cfeb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				}
+			]
+		},
+		{
+			"title": "6e · Produit de deux décimaux · Cours",
+			"series_type": "course",
+			"notion": "multiplication",
+			"notion_node_id": "41b6bef6-7831-49e9-a44f-7700a39207e9",
+			"group_name": "Produit de deux décimaux",
+			"part_name": "Multiplier",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : multiplier deux nombres décimaux",
+					"templateId": "7c3e1d5d-5dcd-4951-a44b-acf526d8fad2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le produit de deux décimaux",
+					"templateId": "74d1d892-074d-43a2-8b76-bc428a181f9d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Produit de deux décimaux · Méthodes",
+			"series_type": "methods",
+			"notion": "multiplication",
+			"notion_node_id": "41b6bef6-7831-49e9-a44f-7700a39207e9",
+			"group_name": "Produit de deux décimaux",
+			"part_name": "Multiplier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes du calcul d'un produit de deux décimaux",
+					"templateId": "a77e20d1-e1c7-4bde-a5ae-c3f03ebb3a31",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Produit de deux décimaux · Applications",
+			"series_type": "applications",
+			"notion": "multiplication",
+			"notion_node_id": "41b6bef6-7831-49e9-a44f-7700a39207e9",
+			"group_name": "Produit de deux décimaux",
+			"part_name": "Multiplier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Un produit de décimaux par l'aire",
+					"templateId": "f5651c7d-363a-48fa-bf62-3cff037076ef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "814a46a9-2f73-4b2d-91e4-2052fc425b53",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "3c40e59b-cde5-4eab-85b5-f8bd0f91ed80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "ddbce820-5e75-4a7a-832e-33980cd4b43a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "571ca739-e3be-47de-b431-e888a9e46f18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer la virgule dans le produit",
+					"templateId": "6268eb21-1b8e-4264-953c-0c1abdcd6dc7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dernier chiffre et décimales d'un produit de décimaux",
+					"templateId": "33ff7000-4605-4e22-81db-6e2307cd6291",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Poser la multiplication de deux nombres décimaux",
+					"templateId": "a29bf7c7-6ecc-4650-a731-a32fb896c9e4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Calculer astucieusement · Méthodes",
+			"series_type": "methods",
+			"notion": "multiplication",
+			"notion_node_id": "41b6bef6-7831-49e9-a44f-7700a39207e9",
+			"group_name": "Calculer astucieusement",
+			"part_name": "Multiplier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir les facteurs à regrouper dans un produit",
+					"templateId": "77948f7d-1c1b-4be7-baf9-b170d922906d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Calculer astucieusement · Applications",
+			"series_type": "applications",
+			"notion": "multiplication",
+			"notion_node_id": "41b6bef6-7831-49e9-a44f-7700a39207e9",
+			"group_name": "Calculer astucieusement",
+			"part_name": "Multiplier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer astucieusement un produit",
+					"templateId": "9826af8b-0ba0-4c43-b9ed-dd6ccf552723",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer astucieusement un produit",
+					"templateId": "4b543657-6739-4183-8959-32f282fa826f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer astucieusement un produit",
+					"templateId": "918598f5-d7b0-43f8-b679-f69ab2039134",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $0.5$",
+					"templateId": "341cdac0-a149-438b-a1a4-ec9255fbca1c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $0.5$",
+					"templateId": "04586513-034d-4503-8eb8-e8a3789000b9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $1.5$",
+					"templateId": "e8db6091-2d87-4f76-aab4-af17aa3071f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $2.5$",
+					"templateId": "7607426e-7e1e-4312-a1ee-d3c70a64764d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Multiplier · Bilan",
+			"series_type": "review",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": null,
+			"part_name": "Multiplier",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Multiplier par 0,1, c'est diviser par 10",
+					"templateId": "e3d87166-f0cb-4a9a-ab24-6377e612cfeb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Multiplier par $0.1$",
+					"templateId": "d3348c15-81a2-481b-bbe5-aa2ef1bc56c0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $0.01$",
+					"templateId": "bac3e110-94a4-459e-a0a1-238c60266555",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une multiplication par 0,1, 0,01 ou 0,001",
+					"templateId": "44d352a2-579c-44cc-b804-43bbcec8da4e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Un produit de décimaux par l'aire",
+					"templateId": "f5651c7d-363a-48fa-bf62-3cff037076ef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "ddbce820-5e75-4a7a-832e-33980cd4b43a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "571ca739-e3be-47de-b431-e888a9e46f18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer la virgule dans le produit",
+					"templateId": "6268eb21-1b8e-4264-953c-0c1abdcd6dc7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dernier chiffre et décimales d'un produit de décimaux",
+					"templateId": "33ff7000-4605-4e22-81db-6e2307cd6291",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer astucieusement un produit",
+					"templateId": "4b543657-6739-4183-8959-32f282fa826f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier par $0.5$",
+					"templateId": "04586513-034d-4503-8eb8-e8a3789000b9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la multiplication par 0,1 ; 0,01 ; 0,001",
+					"templateId": "17784023-3d76-4e28-9f08-2619831b0e7a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : multiplier un décimal par 0,01 ou par 0,001",
+					"templateId": "f2b6a2bc-1a43-4d78-aeaf-658d43f447f1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le produit de deux décimaux",
+					"templateId": "74d1d892-074d-43a2-8b76-bc428a181f9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes du calcul d'un produit de deux décimaux",
+					"templateId": "a77e20d1-e1c7-4bde-a5ae-c3f03ebb3a31",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir les facteurs à regrouper dans un produit",
+					"templateId": "77948f7d-1c1b-4be7-baf9-b170d922906d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Ordres de grandeur · Méthodes",
+			"series_type": "methods",
+			"notion": "arrondis et ordres de grandeur",
+			"notion_node_id": "883b5c2e-93c3-42f8-9f07-78b89d4798fe",
+			"group_name": "Ordres de grandeur",
+			"part_name": "Contrôler et résoudre",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir le calcul qui donne un ordre de grandeur",
+					"templateId": "6b62535b-3849-4751-8107-59e558169d85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : juger un résultat avec un ordre de grandeur",
+					"templateId": "33305f4f-7e84-4cdc-a8a5-7f054dc1e83b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Ordres de grandeur · Applications",
+			"series_type": "applications",
+			"notion": "arrondis et ordres de grandeur",
+			"notion_node_id": "883b5c2e-93c3-42f8-9f07-78b89d4798fe",
+			"group_name": "Ordres de grandeur",
+			"part_name": "Contrôler et résoudre",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Contrôler par un ordre de grandeur",
+					"templateId": "7deff4e0-61c6-42bd-8cfb-ddcad1c94b35",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Résoudre des problèmes · Méthodes",
+			"series_type": "methods",
+			"notion": "multiplication",
+			"notion_node_id": "41b6bef6-7831-49e9-a44f-7700a39207e9",
+			"group_name": "Résoudre des problèmes",
+			"part_name": "Contrôler et résoudre",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quelles informations servent ?",
+					"templateId": "60ad8893-00b7-4f6e-aee9-fc255709c509",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir l'opération dans un problème de produit de décimaux",
+					"templateId": "607ad9c5-049e-402e-ad26-4dc2a8c05c31",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Résoudre des problèmes · Problèmes",
+			"series_type": "problems",
+			"notion": "multiplication",
+			"notion_node_id": "41b6bef6-7831-49e9-a44f-7700a39207e9",
+			"group_name": "Résoudre des problèmes",
+			"part_name": "Contrôler et résoudre",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes de produits décimaux",
+					"templateId": "32b7a9bc-300c-44a1-af0d-a811ca688eb2",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes à plusieurs étapes avec des décimaux",
+					"templateId": "7dcb0da1-1975-4a9f-878a-71026aca612e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes avec des données inutiles",
+					"templateId": "2aae946c-e511-40e9-8a15-59967181590b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Contrôler et résoudre · Bilan",
+			"series_type": "review",
+			"notion": "Nombres et calculs",
+			"notion_node_id": "ba60d71a-751d-42f2-96ab-ef3d1780351e",
+			"group_name": null,
+			"part_name": "Contrôler et résoudre",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Contrôler par un ordre de grandeur",
+					"templateId": "7deff4e0-61c6-42bd-8cfb-ddcad1c94b35",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Quelles informations servent ?",
+					"templateId": "60ad8893-00b7-4f6e-aee9-fc255709c509",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes de produits décimaux",
+					"templateId": "32b7a9bc-300c-44a1-af0d-a811ca688eb2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes à plusieurs étapes avec des décimaux",
+					"templateId": "7dcb0da1-1975-4a9f-878a-71026aca612e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes avec des données inutiles",
+					"templateId": "2aae946c-e511-40e9-8a15-59967181590b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir le calcul qui donne un ordre de grandeur",
+					"templateId": "6b62535b-3849-4751-8107-59e558169d85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : juger un résultat avec un ordre de grandeur",
+					"templateId": "33305f4f-7e84-4cdc-a8a5-7f054dc1e83b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir l'opération dans un problème de produit de décimaux",
+					"templateId": "607ad9c5-049e-402e-ad26-4dc2a8c05c31",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Programmes de calcul · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Préalgorithmique",
+			"notion_node_id": "3854295b-677f-44bc-9eb2-9b5c717c81c8",
+			"group_name": "Programmes de calcul",
+			"part_name": "Programmes de calcul",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Identifier une instruction dans un programme",
+					"templateId": "4aa51892-3278-4b1d-af37-dbfc4e1ae5f1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Exécuter un programme pour un nombre de départ",
+					"templateId": "f1295102-f779-4e3a-adcb-4072410a2f99",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programme pour un résultat donné",
+					"templateId": "befab91c-c77e-464e-a5bf-79206462928d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · Calculer avec les décimaux au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une somme",
+					"templateId": "ff3ee576-e032-4c82-a428-9f49f046c313",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Retirer des unités d'un seul rang",
+					"templateId": "eca617ae-eaae-4dcb-b37b-1c27cecfc31c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "819df2a9-5dd9-40c5-9525-c68e626c04b6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Poser la multiplication d'un nombre décimal par un nombre entier",
+					"templateId": "34bfa4b1-fd08-4213-8e76-3c32198b5967",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier un nombre décimal par $5$",
+					"templateId": "0fad085e-0c6d-4f2f-901e-2b57701431a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier deux multiples de $10$",
+					"templateId": "4643ed4a-4cb9-456f-bc7b-a36c99b8290a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
