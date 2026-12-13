@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-13, après #3967 : lot fini, journal archivé._
 
 - **État** : E102 et E103 corrigés sur la branche (tests verts, typecheck 0 erreur, rendu vérifié
   au format iPhone 15), doc système à jour.
