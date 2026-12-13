@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 2 (base) prête._
+_Mis à jour le 2026-12-13, après #3989._
 
-- **État** : PR 1 mergée (#3982). PR 2 (base) : migration `20261213113628_czar_base.sql` + 2 fichiers de tests d'intégration (rouges sans la migration, verts avec) ; revues code + sécurité faites, corrigées (§ PR 2).
-- **Prochaine action** : PR 2 ouverte → CI → merge → `db:migrate` (4 conditions réunies : accès tranché ADR 0056, rouge prouvé, audit sans bloquant, additive avec rollback). Puis PR 3 (routes serveur), phase 0 d'abord.
+- **État** : PR 1 (#3982) et PR 2 (#3989, base) mergées ; migration `20261213113628_czar_base.sql` **jouée en prod** (`db:migrate` du 2026-12-13). Aucune route encore : personne ne peut créer de bataille.
+- **Prochaine action** : PR 3 (serveur : routes lancer, rejoindre, répondre, arrêter, abandonner, signaler ; annonces sur le canal). Worktree `../ubumaths-wt-boss-serveur` (branche `feat/boss-serveur`), puis phase 0 en français, validée par David avant le code.
 - **En attente de David** : rien.
-- **Pièges pour la PR 3** : le lancement du Grand Prix (`race.ts`, insertion) doit traiter `23P01` (bataille ouverte dans la classe), sinon 500 ; le lancement de la bataille aussi (Grand Prix ouvert). Insérer TOUTES les `question_count` lignes de `czar_questions` (le `%` les suppose). Zod : `position` et verdict obligatoires (la base rend `invalid` sinon). `recordGameAnswer` : élargir `ServerTraceColumns['place']` à `'czar'` (union élargie). Le prof ne lit pas `czar_fighters` : « qui a rejoint » par le serveur. Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
-- **Worktree / branche** : `../ubumaths-wt-boss-base` · `feat/boss-base`.
+- **Pièges pour la PR 3** : le lancement du Grand Prix (`race.ts`, insertion) doit traiter `23P01` (bataille ouverte dans la classe), sinon 500 ; le lancement de la bataille aussi (Grand Prix ouvert). Insérer TOUTES les `question_count` lignes de `czar_questions` (le `%` les suppose). Zod : `position` et verdict obligatoires (la base rend `invalid` sinon). `recordGameAnswer` : élargir `ServerTraceColumns['place']` à `'czar'` (union élargie). Le prof ne lit pas `czar_fighters` : « qui a rejoint » par le serveur. Ne jamais montrer les traces `czar` comme un bilan de bataille par élève. Tableau et `/me` : appeler `czar_settle` (termine au sablier vide).
+- **Worktree / branche** : aucun (celui de la PR 2 est retiré).
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
