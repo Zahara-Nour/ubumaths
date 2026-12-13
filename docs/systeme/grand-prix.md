@@ -178,7 +178,9 @@ migration `20261210140238`) : visible dans l'historique des tâches (`background
 `/dashboard/admin/cron`, vue `admin_job_failures`). Sinon, règle héritée du baseline : `success` dès
 qu'une étape réussit. Seule exception, héritée : une erreur hors des blocs d'étape relance
 l'exception et annule le run entier, qui ne reste alors que dans les journaux de pg_cron. Les métadonnées portent aussi `grand_prix_races_deleted` et
-`grand_prix_success`.
+`grand_prix_success`. Depuis `20261213172204`, une étape 5 efface de même les batailles contre le
+Czar, avec la même règle d'échec ([bataille-czar.md](bataille-czar.md#effacement-nocturne)) ; si
+les deux échouent, les deux messages sont joints par « ; ».
 
 Délais réels : la tâche passe une fois par nuit, à 2 h UTC. Une course finie à 16 h est effacée à
 la passe suivante ; une course finie moins de 2 h avant la passe (ex. 1 h 30 UTC) attend la nuit
