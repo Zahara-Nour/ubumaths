@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée, fichier des séries prêt._
+_Mis à jour le 2026-12-13, lot publié, essai local fait._
 
-- **État** : 16 brouillons rangés et tagués, relecture validée ; fichier `scripts/series/chapitres/T_SPE-limites-de-fonctions.json`
-  (23 séries, 150 questions) généré sur la branche ; simulation contre la prod : seuls refus, les 16 neufs en
-  brouillon · **Prochaine action** : après la publication, simulation (0 refus), essai en base locale (copie sans ids,
-  modèle de chapitre « (essai) » avec sa section Préparation, `pnpm voir --compte prof`), puis écriture en prod par
-  David · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
-scripts/questions/tspe-series-limites --publier` (depuis le dépôt principal) · **Pièges en cours** : aucun ·
+- **État** : 16 modèles publiés par David ; fichier des séries prêt (23 séries, 150 questions), simulation contre la prod
+  0 refus, essai local réussi · **Prochaine action** : après l'écriture en prod par David, vérifier en prod (23 séries,
+  23 rattachements, 0 publication tant qu'aucune classe n'est liée), commiter le fichier avec ses ids, PR sans revue,
+  merge, cocher le chapitre 3 dans `terminale-spe-progress.md`, versement du journal · **En attente de David** :
+  `creer-series-chapitre.ts --publier` (commande à chemins absolus dans le message) · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-series-tspe-limites-fichier`, `data/series-tspe-limites-fichier`.
 
 ---
@@ -184,3 +183,11 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
   `niveauxAcceptes: ["T_COMP"]`, `niveauxPreparation: ["2", "1_SPE"]`. Le générateur vérifie qu'aucun bilan ne reprend
   un modèle des Démonstrations ni de « Pour aller plus loin ».
 - Simulation contre la prod : 23 séries à créer ; seuls refus, les 16 neufs encore en brouillon.
+- Publication du lot par David (`publier-lot --publier`) : 16/16 publiés. Simulation relancée : 23 séries prêtes, 0 refus.
+- Essai local (copie sans ids ; modèle « Limites de fonctions (essai) » `11a17e00-…-000000000001`, avec sa section
+  Préparation, lié à un chapitre de la classe locale de Tle spé ; 16 brouillons locaux et `4014a007` publiés en local ;
+  10 modèles absents en local retirés de la copie : `039c778c`, `07dc200e`, `24b93988`, `3eb2a96c`, `73da0dc4`,
+  `76e1ecb5`, `c7aa6bcf`, `ca158850`, `d6eaa761`, `e36e6b45`) : 23 enregistrées, rattachées, publiées ; relance = 0
+  écriture ; vu côté prof (`pnpm voir --compte prof --chrome --ordi`) : Préparation (2 séries), deux parties, groupes,
+  bilans en fin de partie, « Non classé » vide, 0 erreur de console. Les sections en double de la page viennent du
+  chapitre d'essai fait à la main (sections par défaut + celles ajoutées), pas des séries.
