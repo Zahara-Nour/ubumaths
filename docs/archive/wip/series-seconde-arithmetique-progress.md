@@ -34,7 +34,7 @@ Publiés retenus **sans erreur prévue** sur une case d'écriture (`question:spe
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-arithmetique-composition.py`](questions/series-seconde-arithmetique-composition.py)
+Données : [`questions/series-seconde-arithmetique-composition.py`](../../wip/questions/series-seconde-arithmetique-composition.py)
 (20 séries + 1 de Préparation, modèles × quantité, à écrire, notes, écartés, questions). Page à cocher, une fiche par
 série : https://claude.ai/artifact/5KRtAuX17a3JMh1KFVR1uq (capacité `db`, page brute de `page-a-cocher.ts` sur 34
 modèles, regroupée par série par un script jetable du scratchpad).
@@ -174,11 +174,11 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
 - 2026-12-13 : découpage et composition validés par David (« je valide »).
 - 2026-12-13 : 8 publiés à compléter réexportés et lus case par case ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 du lot validée (« oui »).
-- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-arithmetique.py`](questions/series-seconde-arithmetique.py)
+- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-arithmetique.py`](../../wip/questions/series-seconde-arithmetique.py)
   → `scripts/questions/2-series-arithmetique/`) : specs vertes (70 specs), simulation contre la prod : 11 à créer,
   0 homonyme ; essai en base locale : 11 brouillons, aperçu admin de C1 et M1 vu à 390 px (Chrome), 0 erreur de
   console ; ids locaux retirés des fichiers. `\dots` refusé par `question:specs` (MathLive) → `\ldots`.
-  **8 publiés** ([`questions/series-seconde-arithmetique-publies.py`](questions/series-seconde-arithmetique-publies.py)
+  **8 publiés** ([`questions/series-seconde-arithmetique-publies.py`](../../wip/questions/series-seconde-arithmetique-publies.py)
   → `scripts/questions/2-series-arithmetique-publies/`, lot `series-2de-arithmetique` de
   `update-published-questions.ts`) : 31 erreurs prévues, specs vertes, simulation : 8 cibles. Écarts à la phase 0 :
   `b0c57a57` n'a que « fraction renversée » (une fraction simplifiée à moitié a la **même valeur**, le juge ne la
