@@ -46,8 +46,9 @@
 --   begin;
 --   -- remettre les deux fonctions SANS 'chapter_blockly_exercises' dans leur
 --   -- tableau (corps de 20261016103600_section_masquee.sql pour
---   -- section_masquee_propage, de 20261016103300_modele_possede_son_contenu.sql
---   -- pour link_chapter_to_template) ;
+--   -- section_masquee_propage, de 20261016103800_modeles_ancien_systeme_supprime.sql
+--   -- § 2 pour link_chapter_to_template — PAS 20261016103300, dont le corps lit des
+--   -- colonnes de version supprimées depuis) ;
 --   drop table if exists public.chapter_blockly_exercises; -- emporte triggers, index, policies
 --   commit;
 --   (⚠️ le DROP TABLE perd les rangements créés depuis : quels chapitres et

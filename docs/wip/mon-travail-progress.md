@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 5 codée, pas encore poussée._
+_Mis à jour le 2026-12-13, PR 5 codée, audit de sécurité fait, pas encore poussée._
 
 - **État** : PR 5 (Blocs dans un chapitre, § « PR 5 ») codée et commitée sur `feat/blockly-cours` (migration `20261213135909` jouée en base de dev seulement) ; tests ciblés verts, vue à l'écran. Pas de PR ouverte.
-- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; relancer `code-reviewer` (opus) + `security-auditor` sur `origin/main...HEAD` (résultats perdus au /clear) ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
+- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; relancer `code-reviewer` (opus) sur `origin/main...HEAD` (résultat perdu au /clear) ; `security-auditor` FAIT, 0 bloquant (§ « PR 5 — audit ») : ajouter ses 3 tests et traiter N1 ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; serveur de dev du worktree sur le port 5176 (l'arrêter : `lsof -ti tcp:5176`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
 - **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`.
@@ -285,3 +285,12 @@ Reprend `blockly-suites` (c) (`docs/wip/blockly-suites-progress.md` § 2), relu 
 
 - Tests : intégration `chapitre-exercices-blocs` (24, dont « Faire un modèle »), unitaires `chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`. Rouge sans la migration par construction (table absente).
 - Vu à l'écran (`pnpm voir`, décor fictif posé en base de dev sur le chapitre « Géométrie repérée (essai) » de 1SPE 1 : `b10a` publié, « Double de n » préparé, `b10c` archivé) : plan prof correct, élève ne voit que le publié, avec « Réussi » ; 0 erreur de console. Non vu : le clic « Publier et ouvrir » (couvert par l'intégration).
+
+### PR 5 — audit de sécurité (2026-12-13)
+
+**Aucun finding bloquant** : la migration donne exactement l'accès de Q27 ; plus stricte que `chapter_series` (contrôle d'auteur aussi sur les lignes de modèle). Prod lue en lecture seule : `section_masquee_propage` et `link_chapter_to_template` y sont identiques à 103600 / 103800, rien d'écrasé.
+
+- **Corrigé** : le rollback renvoyait à `20261016103300` pour `link_chapter_to_template` (corps périmé, colonnes de version supprimées) → renvoi à `20261016103800` § 2.
+- **À faire** : 3 tests d'intégration de plus sur la table : élève à l'adhésion non active ne lit rien ; ligne programmée (`published_at` futur) invisible ; `delete` par l'élève = 0 ligne.
+- **N1, à traiter** : publier une ligne masquée crée l'affectation puis échoue sur la contrainte `masque_non_publie` (exercice ouvert sans être publié). Refuser tôt si `hidden` dans `openChapterBlocklyRow` (même ordre pour la fiche, hors périmètre).
+- Notes sans action : N2 (changer l'exercice d'une ligne de modèle ne l'ouvre pas, aucun chemin de code ne le fait) ; N3 (actions sans contrôle chapitre ∈ classe, comme les cinq autres types, mono-prof) ; N4 (privilèges TRIGGER/REFERENCES par défaut, comme `chapter_series`).
