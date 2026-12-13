@@ -17518,6 +17518,10 @@ export type Database = {
 				Args: { p_correct: boolean; p_position: number; p_race_id: string; p_student_id: string };
 				Returns: Json;
 			};
+			grand_prix_answer_context: {
+				Args: { p_position: number; p_race_id: string; p_student_id: string };
+				Returns: Json;
+			};
 			grand_prix_flag: {
 				Args: {
 					p_context: Json;

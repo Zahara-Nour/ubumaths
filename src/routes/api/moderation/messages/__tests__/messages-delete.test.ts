@@ -95,17 +95,6 @@ const mockMessages = {
 	}
 };
 
-const mockConversations = {
-	classChannel: {
-		id: TEST_IDS.conversation,
-		is_group: true
-	},
-	oneOnOne: {
-		id: TEST_IDS.conversation,
-		is_group: false
-	}
-};
-
 // Helper to create locals with proper role
 function createLocalsWithRole(
 	userId: string,
@@ -297,12 +286,6 @@ describe('DELETE /api/moderation/messages/[id] - Authentication & Authorization'
 			error: null
 		});
 
-		// Mock conversation is group
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: mockConversations.classChannel,
-			error: null
-		});
-
 		const request = createMockRequest(
 			{
 				reason: 'Test reason'
@@ -326,217 +309,40 @@ describe('DELETE /api/moderation/messages/[id] - Authentication & Authorization'
 });
 
 // ============================================================================
-// TESTS: 1-on-1 Chat Moderation
+// TESTS: conversation à deux entre élèves (écart T41)
 // ============================================================================
 
-describe('DELETE /api/moderation/messages/[id] - 1-on-1 Chat Moderation', () => {
+describe('DELETE /api/moderation/messages/[id] - conversation à deux entre élèves', () => {
 	beforeEach(() => {
 		return import.meta.hot?.invalidate();
 	});
 
-	it('should allow teacher to moderate a 1-on-1 chat where both participants are students', async () => {
+	// Décision de David (2026-12-13, écart T41) : le prof n'ouvre une conversation à deux
+	// entre élèves que par un signalement (`review_report`), jamais par cette route.
+	it('le prof non participant est refusé, sans lire la conversation ni ses participants', async () => {
 		const { DELETE } = await import('../[id]/+server');
 
 		const mockSupabase = createMockSupabase();
 		const locals = createLocalsWithRole(TEST_IDS.teacher, 'teacher', mockSupabase);
-		// Par défaut, l'auteur du message est un élève (les réponses « Once » passent avant).
-		mockSupabase._mockChain.maybeSingle.mockResolvedValue({
-			data: { role: 'student' },
-			error: null
-		});
-
-		// Mock message fetch
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
 			data: mockMessages.classChannelMessage,
 			error: null
 		});
+		// Le prof ne participe pas
+		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
 
-		// Mock teacher is NOT participant (1-on-1 chat between students)
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: null,
-			error: null
-		});
-
-		// Mock conversation is 1-on-1 (not group)
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: mockConversations.oneOnOne,
-			error: null
-		});
-
-		// Mock conversation participants (2 students)
-		mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-			return Promise.resolve(
-				onFulfilled({
-					data: [{ user_id: TEST_IDS.student }, { user_id: TEST_IDS.student2 }],
-					error: null
-				})
-			);
-		});
-
-		// Mock profiles count check (both participants are students). This query uses
-		// { count: 'exact', head: true } so it resolves via the thenable protocol
-		// (no .single()), hence the `then` mock — not `select`.
-		mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-			return Promise.resolve(onFulfilled({ count: 2, error: null }));
-		});
-
-		// Mock message update (soft delete)
-		mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-			return Promise.resolve(onFulfilled({ data: null, error: null }));
-		});
-
-		// Mock moderation log
-		mockSupabase.rpc = vi.fn().mockResolvedValue({ data: null, error: null });
-
-		const request = createMockRequest(
-			{
-				reason: 'Bullying in private chat'
-			},
-			'DELETE'
-		);
-
-		const response = await DELETE({
-			request,
-			locals,
-			params: { id: TEST_IDS.message }
-		} as any);
-
-		const data = await response.json();
-
-		expect(response.status).toBe(200);
-		expect(data.success).toBe(true);
-	});
-
-	// Option B (mono-teacher): a teacher may moderate a student-only 1-on-1 chat,
-	// but NOT one where a participant is not a student (e.g. a teacher/admin) and
-	// the teacher isn't a participant.
-	it('should reject teacher moderating a 1-on-1 chat where a participant is not a student with 403', async () => {
-		const { DELETE } = await import('../[id]/+server');
-
-		const mockSupabase = createMockSupabase();
-		const locals = createLocalsWithRole(TEST_IDS.teacher, 'teacher', mockSupabase);
-		// Par défaut, l'auteur du message est un élève (les réponses « Once » passent avant).
-		mockSupabase._mockChain.maybeSingle.mockResolvedValue({
-			data: { role: 'student' },
-			error: null
-		});
-
-		// Mock message fetch
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: mockMessages.classChannelMessage,
-			error: null
-		});
-
-		// Mock teacher is NOT participant
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: null,
-			error: null
-		});
-
-		// Mock conversation is 1-on-1
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: mockConversations.oneOnOne,
-			error: null
-		});
-
-		// Mock conversation participants
-		mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-			return Promise.resolve(
-				onFulfilled({
-					data: [{ user_id: TEST_IDS.student }, { user_id: TEST_IDS.student2 }],
-					error: null
-				})
-			);
-		});
-
-		// Mock profiles count check: only 1 of the 2 participants is a student →
-		// not all participants are students. Resolves via the thenable protocol
-		// (count + head:true, no .single()).
-		mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-			return Promise.resolve(onFulfilled({ count: 1, error: null }));
-		});
-
-		const request = createMockRequest(
-			{
-				reason: 'Test reason'
-			},
-			'DELETE'
-		);
-
-		try {
-			await DELETE({
-				request,
+		await expect(
+			DELETE({
+				request: createMockRequest({ reason: 'Bullying in private chat' }, 'DELETE'),
 				locals,
 				params: { id: TEST_IDS.message }
-			} as any);
-			expect.fail('Should have thrown 403 error');
-		} catch (err: unknown) {
-			const error = err as { status: number; body: { message: string } };
-			expect(error.status).toBe(403);
-			expect(error.body.message).toBe(
-				'You can only moderate conversations where all participants are students'
-			);
-		}
-	});
-
-	it('should reject teacher moderating 1-on-1 chat with invalid participant count with 403', async () => {
-		const { DELETE } = await import('../[id]/+server');
-
-		const mockSupabase = createMockSupabase();
-		const locals = createLocalsWithRole(TEST_IDS.teacher, 'teacher', mockSupabase);
-		// Par défaut, l'auteur du message est un élève (les réponses « Once » passent avant).
-		mockSupabase._mockChain.maybeSingle.mockResolvedValue({
-			data: { role: 'student' },
-			error: null
+			} as any)
+		).rejects.toMatchObject({
+			status: 403,
+			body: { message: 'You do not have access to this conversation' }
 		});
-
-		// Mock message fetch
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: mockMessages.classChannelMessage,
-			error: null
-		});
-
-		// Mock teacher is NOT participant
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: null,
-			error: null
-		});
-
-		// Mock conversation is 1-on-1
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: mockConversations.oneOnOne,
-			error: null
-		});
-
-		// Mock invalid participant count (should be 2 for 1-on-1)
-		mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-			return Promise.resolve(
-				onFulfilled({
-					data: [{ user_id: TEST_IDS.student }], // Only 1 participant
-					error: null
-				})
-			);
-		});
-
-		const request = createMockRequest(
-			{
-				reason: 'Test reason'
-			},
-			'DELETE'
-		);
-
-		try {
-			await DELETE({
-				request,
-				locals,
-				params: { id: TEST_IDS.message }
-			} as any);
-			expect.fail('Should have thrown 403 error');
-		} catch (err: unknown) {
-			const error = err as { status: number; body: { message: string } };
-			expect(error.status).toBe(403);
-			expect(error.body.message).toBe('You do not have access to this conversation');
-		}
+		expect(mockSupabase.from).not.toHaveBeenCalledWith('conversations');
+		expect(ecriture.appels).toEqual([]);
 	});
 });
 
@@ -902,6 +708,30 @@ describe('DELETE /api/moderation/messages/[id] - Error Handling', () => {
 		expect(ecriture.appels).toEqual([]);
 	});
 
+	it('le prof ne supprime pas un message sans auteur (écart T42)', async () => {
+		const { DELETE } = await import('../[id]/+server');
+
+		const mockSupabase = createMockSupabase();
+		const locals = createLocalsWithRole(TEST_IDS.teacher, 'teacher', mockSupabase);
+		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
+			data: { ...mockMessages.classChannelMessage, sender_id: null },
+			error: null
+		});
+		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
+			data: { user_id: TEST_IDS.teacher },
+			error: null
+		});
+
+		await expect(
+			DELETE({
+				request: createMockRequest({ reason: 'Test reason' }, 'DELETE'),
+				locals,
+				params: { id: TEST_IDS.message }
+			} as any)
+		).rejects.toMatchObject({ status: 403 });
+		expect(ecriture.appels).toEqual([]);
+	});
+
 	it('le prof supprime son propre message, sans contrôle de rôle', async () => {
 		const { DELETE } = await import('../[id]/+server');
 
@@ -1008,12 +838,8 @@ describe('DELETE /api/moderation/messages/[id] - Error Handling', () => {
 			data: mockMessages.classChannelMessage,
 			error: null
 		});
-		// Pas participant, et conversation de groupe → 403
+		// Pas participant → 403
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
-		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: mockConversations.classChannel,
-			error: null
-		});
 
 		await expect(
 			DELETE({
