@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant toute PR._
+_Mis à jour le 2026-12-13, PR #3940 ouverte._
 
-- **État** : découpage et composition validés (4 × oui) ; phase 0 du lot des 16 modèles proposée · **Prochaine
-  action** : écrire le lot dans un worktree · **En attente de David** : validation de la phase 0 · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : lot des 16 modèles écrit (`question:specs` 16/16 importables, essai local vu à 390 px) ; PR #3940
+  ouverte, `pr:merger` lancé · **Prochaine action** : après le merge, ouvrir le worktree de rangement et demander à
+  David la création des brouillons en prod (`create-questions --publier`, chemin absolu) · **En attente de David** :
+  rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche**
+  : `ubumaths-wt-series-seconde-fonctions`, `data/series-seconde-fonctions` (retiré au merge).
 
 ---
 
@@ -151,3 +153,10 @@ Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 →
 - 2026-12-13 : chapitre retrouvé, 19 points relevés, 22 modèles de 2de et 13 du collège lus ; découpage et
   composition publiés sur une seule page.
 - 2026-12-13 : découpage et composition validés par David (« oui ») ; phase 0 du lot des 16 modèles proposée.
+- 2026-12-13 : phase 0 validée par David (« oui »).
+- 2026-12-13 : lot des 16 modèles écrit (`docs/wip/questions/series-seconde-fonctions.py` →
+  `scripts/questions/2-series-fonctions/`) ; `question:specs` 16/16 importables ; essai local (16 créés, page à cocher
+  rendue à 390 px : seule alerte « sans point · sans nœud », attendue avant le rangement). Corrigé à l'écran : étapes
+  numérotées deux fois (« 1. 1. ») ; grilles d'aire en pas de 4 (pas de 1 illisible jusqu'à 28), valeurs cherchées
+  sur les lignes. Écart à la phase 0 : H14 (outil numérique, f(x) < g(x)) en choix simple et non en case, l'ensemble
+  approché ne s'écrivant pas sans ambiguïté ; I16 sans contrainte de forme (A(x) factorisée ou développée). PR #3940.
