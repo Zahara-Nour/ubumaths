@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit._
+_Mis à jour le 2026-12-13, après #3998._
 
-- **État** : lot de 14 modèles écrit et poussé (`feat/series-6e-operations`) ; erreurs prévues des 35 repris en
-  cours (`feat/series-6e-operations-erreurs`) · **Prochaine action** : brouillons créés en prod par David, puis
-  migration de rangement · **En attente de David** : `create-questions --publier` (chemins absolus du worktree)
-  · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
+- **État** : 14 brouillons en prod, migration de rangement mergée (#3998) ; erreurs prévues des 35 repris en
+  PR #3997 (CI relancée) · **Prochaine action** : après `db:migrate` et le merge de #3997, `update-published-questions
+--lot operations-erreurs-6 --publier` par David, relecture des brouillons dans `/dev/modeles`, publication · **En
+  attente de David** : `pnpm db:migrate` · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
   qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -225,8 +225,33 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - Erreurs prévues des 35 repris : en cours dans le worktree `../ubumaths-wt-series-6e-operations-erreurs`
   (branche `feat/series-6e-operations-erreurs`).
 
+## Rangement en prod (2026-12-13)
+
+- `create-questions --publier` lancé par David sur le worktree : 14 brouillons créés, ids écrits dans les fichiers.
+- `migration-rangement.ts` → `20261213133132_questions_6e_series_operations_rangement_tags.sql` + fixture ; test
+  `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis depuis une copie,
+  diff vide).
+- `security-auditor` : aucun finding bloquant (un UPDATE de nœud et un INSERT de tags sur les 14 ids, gardes tout ou
+  rien, statut et `updated_at` inchangés) ; question d'accès : personne ne lit de contenu neuf.
+- #3998 mergée par `pr:merger` (worktree retiré). `list_migrations` en prod : seule `20261213133132` en attente.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-13)
+
+- Branche `feat/series-6e-operations-erreurs`, PR #3997 : générateur `docs/wip/questions/series-6e-operations-erreurs.py`,
+  instantané `scripts/questions/6e-series-operations-publies/` → `scripts/questions/6e-series-operations-erreurs/`
+  (35 modèles, **195** erreurs prévues, une spec `incorrect` avec message par erreur), lot `operations-erreurs-6`.
+- Vérifié : `question:specs` 35/35 importables, plus aucun « aucune erreur prévue » hors cases à choix (e3d87166 v1,
+  4aa51892 v1 et v3) ; message cassé exprès → spec rouge ; simulation : 35 cibles, seuls `variations` et `testSpecs`
+  changent, specs neuves rouges sur la prod.
+- Une ou deux erreurs seulement là où il n'y en a pas trois de réelles (liste dans le générateur). Coïncidence
+  restante : 4aa51892, n = 3, deux erreurs donnent la même réponse (le premier message s'affiche).
+- CI de #3997 : 5 tests d'outillage hors sujet (pr-merger, bilan-machine, series-chapitre) en dépassement de délai,
+  job relancé.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 48 modèles exportés et lus ; composition et page publiées.
 - 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-13 : phases 0 validées ; lot écrit (14 modèles), specs vertes, essayé en base locale ; branche poussée.
+- 2026-12-13 : brouillons créés en prod par David ; migration de rangement, test rouge/vert, audit sans bloquant ; #3998 mergée.
+- 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997.
