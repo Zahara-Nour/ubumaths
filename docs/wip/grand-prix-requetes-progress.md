@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3988 et la nouvelle mesure._
+_Mis à jour le 2026-12-13, après #3988, la nouvelle mesure et la mise en prod (v0.151.0)._
 
-- **État** : C mergée (#3977), doublon des cartes mergé (#3981, migration en prod), A mergée
-  (#3988). **Nouvelle mesure faite** (section « Mesure après C, doublon et A ») : une réponse
-  passe de 16 à **12** appels (modèle rattaché au programme), plus aucun échec d'insertion.
-  **Migration `20261213113034` en prod** : jouée par le `db:migrate` d'une autre session
-  (contrôle du 2026-12-13 après la mesure : « Remote database is up to date »). Aucun code du
-  chantier en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : `pnpm deploy:prod` quand David le demande (il livre C, le doublon et
-  A), puis regarder une vraie course en classe (journaux de Supabase, sans rien en recopier ici).
-- **En attente de David** : la demande de mise en prod. **Report des cartes à la fin de la
-  course : NON pour l'instant** (décision du 2026-12-13, « je suis tes recos ») ; à rouvrir
-  seulement si une vraie course le justifie. Leviers 3 et 4 (sécurité) toujours à lui.
+- **État** : C (#3977), doublon des cartes (#3981) et A (#3988) **en prod depuis la v0.151.0**
+  (`deploy:prod` du 2026-12-13, demandé par David ; migrations jouées avant). Mesure locale
+  après coup : une réponse passe de 16 à **12** appels (section « Mesure après C, doublon et
+  A »), plus aucun échec d'insertion de carte.
+- **Prochaine action** : après une vraie course en classe, regarder les journaux de Supabase
+  (sans rien en recopier ici) et dire à David si le report des cartes se justifie.
+- **En attente de David** : une vraie course en classe. **Report des cartes à la fin de la
+  course : NON pour l'instant** (décision du 2026-12-13, « je suis tes recos »). Leviers 3 et 4
+  (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. `db:migrate`
   pousse toutes les migrations en attente.
 - **Worktree / branche** : aucun (worktree de mesure retiré, rien de commité dedans).
