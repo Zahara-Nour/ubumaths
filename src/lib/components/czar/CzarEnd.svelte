@@ -47,7 +47,7 @@ sur les questions difficiles, ou une nouvelle bataille.
 	</div>
 	<div class="space-y-3">
 		<h2 class="cz-display text-[clamp(30px,5vw,64px)]">
-			{victory ? 'Victoire !' : 'Le sablier est vide'}
+			{victory ? 'Victoire !' : 'Le Czar a tenu bon'}
 		</h2>
 		<p class="text-[clamp(14px,1.8vw,24px)] font-extrabold">
 			{#if victory}

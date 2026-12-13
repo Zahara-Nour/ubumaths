@@ -133,7 +133,10 @@
 		board.hp = hp;
 		board.finishedAt = new Date().toISOString();
 		countdown = null;
+		confirming = null;
 		booms = [];
+		// Heure de fin du serveur (durée de la victoire) : l'horloge du PC projeté peut dériver
+		refresh().catch(() => {});
 	}
 
 	/** Relit la bataille (page revenue au premier plan, annonce perdue, sablier vide) */

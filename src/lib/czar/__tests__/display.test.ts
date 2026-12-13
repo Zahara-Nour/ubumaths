@@ -75,6 +75,7 @@ describe('Bataille contre le Czar : écrans', () => {
 		expect(race && openGameHref(race)).toBe(`/dashboard/teacher/grand-prix/${ID}`);
 		expect(openGameOf({ openGame: { kind: 'autre', id: ID } })).toBeNull();
 		expect(openGameOf({ openGame: { kind: 'czar', id: '../../admin' } })).toBeNull();
+		expect(openGameOf({ openGame: { kind: 'czar', id: '-'.repeat(36) } })).toBeNull();
 		expect(openGameOf(null)).toBeNull();
 	});
 });

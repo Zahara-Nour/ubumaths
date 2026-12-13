@@ -69,6 +69,8 @@
 	let attempt = $state(0);
 	/** Annonce aux lecteurs d'écran (zone permanente) */
 	let announcement = $state('');
+	/** Réponses envoyées : rend chaque annonce différente de la précédente */
+	let answered = 0;
 
 	const displayed = $derived(fighter.question ? toDisplayInstance(fighter.question) : null);
 	const summary = $derived(fighter.summary);
@@ -154,10 +156,17 @@
 			const result = body as AnswerBattleResult;
 			if (result.outcome === 'duplicate') {
 				fighter = result.state;
+				lastCorrect = false;
+				// Réponse déjà comptée fausse : l'attente continue
+				if (result.state.waitingUntil && Date.parse(result.state.waitingUntil) > Date.now()) {
+					startWait(result.state.waitingUntil);
+				}
 				return;
 			}
 			lastCorrect = result.isCorrect;
-			announcement = result.isCorrect ? HIT : 'Pas tout à fait… Le Czar n’a rien regagné.';
+			// Compteur : deux bonnes réponses de suite sont relues par le lecteur d'écran
+			answered += 1;
+			announcement = `${result.isCorrect ? HIT : 'Pas tout à fait… Le Czar n’a rien regagné.'} (${answered})`;
 			if (!result.isCorrect) {
 				missed = result.missed;
 				missedFlagged = false;
@@ -199,7 +208,11 @@
 				} else {
 					// Dont « déjà signalée » : une question ne se saute qu'une fois par élève
 					toaster.error(czarFailureMessage(response.status, body, 'eleve'));
-					if (response.status === 409) unflaggable = position;
+					if (response.status === 409) {
+						unflaggable = position;
+						// Sous la correction : le bouton disparaît aussi
+						if (position === missed?.position) missedFlagged = true;
+					}
 				}
 				await refresh();
 				return;
@@ -325,7 +338,7 @@
 			<p class="text-muted-foreground">
 				{summary.result === 'victory'
 					? 'Le Czar Alexis est vaincu.'
-					: 'Le sablier s’est vidé avant lui. Ta classe reviendra !'}
+					: 'Il lui restait quelques points de vie. Ta classe reviendra !'}
 			</p>
 			<div class="cz-display cz-red text-6xl">{summary.hitCount}</div>
 			<p class="-mt-2 font-black">

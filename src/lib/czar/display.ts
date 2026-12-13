@@ -54,6 +54,8 @@ const UNAVAILABLE: Record<CzarVoice, string> = {
 	prof: 'La bataille est indisponible, réessayer dans un instant'
 };
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 /** Ordre des statuts : une relecture ne fait jamais reculer l'écran */
 export const CZAR_STATUS_RANK: Record<CzarStatus, number> = { lobby: 0, running: 1, finished: 2 };
 
@@ -140,7 +142,7 @@ export function openGameOf(body: unknown): OpenClassGame | null {
 	const game: unknown = body.openGame;
 	if (!game || typeof game !== 'object' || !('kind' in game) || !('id' in game)) return null;
 	if (game.kind !== 'czar' && game.kind !== 'grand_prix') return null;
-	if (typeof game.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(game.id)) return null;
+	if (typeof game.id !== 'string' || !UUID.test(game.id)) return null;
 	return { kind: game.kind, id: game.id };
 }
 
