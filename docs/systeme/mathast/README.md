@@ -323,8 +323,9 @@ atteinte), puis développe — `(x + cos(π/3))²` → étape de valeur, puis `x
 fait de même avant `.résoudre` (`atelier/solve-steps.ts`). Le rendu d'une étape sur une équation
 n'enchaîne pas par « = » (`renderer.ts`).
 
-**État au 2026-12-13 : `simplify()` est retiré** (chantier fusion-moteurs, § 3.13 à 3.16 du
-journal ; PR 4 #4013, puis PR 5 qui supprime le module `simplify/`). Sa fonction de coût est dans
+**État au 2026-12-13 : `simplify()` est retiré** (chantier fusion-moteurs, § 3.13 à 3.18 de
+`docs/archive/wip/fusion-moteurs-progress.md` ; PR 4 #4013, puis PR 5 #4032 qui supprime le
+module `simplify/`, PR 6 #4036 qui retire `rewriteToFixpoint` et `cheapest`). Sa fonction de coût est dans
 `common/cost.ts` (`computeCost`, toujours exporté par `index.ts` ; `cheapest` et le moteur `rewriteToFixpoint`, restés sans appelant, retirés en PR 6), que lisent le
 moteur pédagogique et `exact-value.ts`. Ses tests sont repris sur le bon outil : la forme montrée
 (`rewrite` en `cleanest`, `pedagogical-simplify/__tests__/auto-*.test.ts`), la réponse de
@@ -2144,8 +2145,8 @@ l'a corrigé.
   Une règle ESLint (`no-restricted-syntax`, `eslint.config.js`) refuse tout nouvel appel en
   ligne ; deux exceptions marquées : la définition de `canonicalForm` et le lambda
   `canonicalExponent` de `normalize.ts` (import circulaire).
-  **Futur chantier (David, 2026-10-27) : finir la fusion** (chantier `fusion-moteurs`,
-  `docs/wip/fusion-moteurs-progress.md`). Repli de `.simplifier` tranché le 2026-12-13 (ADR 0007) : sans étape de `pedagogical-simplify`, l'expression reste écrite, sauf un calcul de
+  **Fusion finie** (chantier `fusion-moteurs`, clos le 2026-12-13, journal
+  `docs/archive/wip/fusion-moteurs-progress.md`). Repli de `.simplifier` tranché le 2026-12-13 (ADR 0007) : sans étape de `pedagogical-simplify`, l'expression reste écrite, sauf un calcul de
   nombres (`without-steps.ts`). Les étapes que seul le repli
   savait faire ont été écrites d'abord (#3949, #3961). Les calculs internes ne passent plus par
   `simplify()` (2026-12-13) : une valeur montrée (valeur d'une lettre dans un refus, appel `f(a)`
@@ -2159,9 +2160,18 @@ l'a corrigé.
   de `piecewise-solve.ts`, degré et paramètres de `parameter-refusal.ts`) par `canonicalForm`.
   Le repli de `.simplifier` non plus (2026-12-13, voir
   [§ Deux moteurs](#deux-moteurs-de-simplification-et-leur-fusion-adr-0007)) ; le module
-  `simplify/` est supprimé (PR 5, 2026-12-13), sa fonction de coût gardée dans `common/cost.ts`. Entrée du moteur
+  `simplify/` est supprimé (PR 5, #4032, 2026-12-13), sa fonction de coût gardée dans `common/cost.ts`. Entrée du moteur
   pédagogique renommée `rewrite(node, { toward })` le 2026-12-13 (le moteur de règles bas niveau,
-  qui portait ce nom, est devenu `rewriteToFixpoint`, retiré en PR 6 faute d'appelant).
+  qui portait ce nom, est devenu `rewriteToFixpoint`, retiré en PR 6, #4036, faute d'appelant).
+- Restes du chantier fusion-moteurs (2026-12-13, aucun cas réel d'élève, rien au registre) :
+  `cosh² − sinh² → 1` n'est plus montré nulle part (identités hyperboliques chargées seulement
+  avec `enableHyperbolic`, que rien ne demande en production ; à activer là où un modèle du
+  post-bac en aura besoin) ; le `timeoutMs` de `rewrite` est un `setTimeout`, il ne coupe pas un
+  calcul synchrone (seule la boucle du moteur pédagogique le lit entre deux itérations) ;
+  `areEquivalent(∛x·∛x, ∛(x²))` rend faux ; `.simplifier ∛(−(−8))` → `∛8` ; `√(x²y²)` et
+  `⁴√(x⁴)` non simplifiés, même avec `avec x > 0` ; `sqrt-denominator` ne traite pas
+  `x/(2√x)` ; `ln-product` coupe un facteur négatif ; les étapes d'une ligne de session ne sont
+  pas branchées (journal § 3.8).
 - Restes de simplify-carte jamais versés ici (relevés le 2026-10-27 dans
   `docs/archive/wip/simplify-carte-progress.md`) :
   - **bascule des modèles existants** vers la correction automatique (correction écrite →

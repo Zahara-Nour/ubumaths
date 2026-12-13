@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4032 (PR 5 mergée), PR 6 ouverte._
+_Mis à jour le 2026-12-13, après #4036 : chantier CLOS._
 
-- **État** : #4032 mergée (module `simplify/` retiré) ; PR 6 (code mort, § 3.18) ouverte, `pr:merger` lancé · **Prochaine action** : après le merge, clôture (§ 3.13 : versement, journal archivé, restes dans `archives.md` § Futurs chantiers : hyperboliques jamais montrées, `timeoutMs` de `rewrite` sans effet sur un calcul synchrone, pièges ci-dessous) · **En attente de David** : rien · **Pièges en cours** : étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) ; `sqrt-denominator` ne traite pas `x/(2√x)` ; `√(x²y²)`, `⁴√(x⁴)` non simplifiés ; `areEquivalent(∛x·∛x, ∛(x²))` faux (main aussi, pas de cas réel) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-code-mort`, `refactor/fusion-moteurs-code-mort`
+- **État** : clos. PR 4 #4013, PR 5 #4032 (module `simplify/` retiré), PR 6 #4036 (code mort) mergées ; un seul moteur, `rewrite(node, { toward })`. Versé dans `docs/systeme/mathast/README.md` (§ « Deux moteurs de simplification, et leur fusion », § « Points ouverts connus » : fusion finie, restes du chantier) · **Prochaine action** : aucune · **En attente de David** : rien · **Restes** : README mathAST § Points ouverts connus ; futurs chantiers dans la mémoire (`archives.md`) · **Worktree / branche** : aucun
 
 ## 0. Décisions figées — ne pas re-proposer
 
-- [ADR 0007](../adr/0007-un-moteur-quatre-intentions.md) (2026-09-21) : un seul moteur, quatre politiques sur « faut-il développer ? » (`réduire`, `développer`, `auto`, `factoriser`) ; `auto` ne factorise jamais le résultat ; « ce qu'on ne sait pas expliquer, on ne le fait pas ».
-- [ADR 0024](../adr/0024-moteur-commun-de-factorisation.md) (2026-10-11) : `factoriser` = noyau exact + stratégies qui racontent.
-- [ADR 0032](../adr/0032-la-forme-affichee-se-choisit-par-le-but.md) (2026-10-22) : la forme affichée se choisit par le **but** déclaré par l'appelant ; `tidy` enlève, ne transforme pas ; `normalize` compare et calcule, ne montre pas. Écarté : une fonction unique « écrire un résultat ».
+- [ADR 0007](../../adr/0007-un-moteur-quatre-intentions.md) (2026-09-21) : un seul moteur, quatre politiques sur « faut-il développer ? » (`réduire`, `développer`, `auto`, `factoriser`) ; `auto` ne factorise jamais le résultat ; « ce qu'on ne sait pas expliquer, on ne le fait pas ».
+- [ADR 0024](../../adr/0024-moteur-commun-de-factorisation.md) (2026-10-11) : `factoriser` = noyau exact + stratégies qui racontent.
+- [ADR 0032](../../adr/0032-la-forme-affichee-se-choisit-par-le-but.md) (2026-10-22) : la forme affichée se choisit par le **but** déclaré par l'appelant ; `tidy` enlève, ne transforme pas ; `normalize` compare et calcule, ne montre pas. Écarté : une fonction unique « écrire un résultat ».
 - ADR 0006 : le décideur (`areEquivalent`) a son chemin propre ; la fusion ne peut pas casser la correction des réponses.
 
 ## 1. Ce qui est fait (état des lieux du 2026-12-13)
@@ -251,6 +251,7 @@ Décisions du § 3.17. Supprimés : `common/rewriting-engine.ts` (`rewriteToFixp
 
 ## Historique
 
+- **2026-12-13** — #4036 mergée (PR 6) ; chantier clos, journal archivé, restes versés dans le README mathAST.
 - **2026-12-13** — #4032 mergée (PR 5) ; PR 6 (code mort) ouverte.
 - **2026-12-13** — PR 5 : module `simplify/` supprimé, revue Opus, PR ouverte.
 - **2026-12-13** — PR 5 validée ; worktree `fusion-moteurs-suppression` créé ; session relancée avant tout code.
