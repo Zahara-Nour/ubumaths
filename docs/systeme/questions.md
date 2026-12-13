@@ -928,6 +928,15 @@ clavier. ⚠️ Ni `blur()` sur le champ, ni `mathVirtualKeyboard.hide()` (MathL
 clavier. Sous 500 px de haut (téléphone en paysage), les touches passent de 42 à 32 px
 (`--keycap-height`, `src/app.css`) : le clavier passe de 242 à 202 px (non vérifié le 2026-12-08).
 
+MathLive fait de la place au clavier en allongeant le bas du `body`, ce qui ne sert à rien
+quand la question défile dans un calque fixe (plein écran des séries, `.series-fullscreen`) :
+la page `test` suit la hauteur du clavier (`watchMathKeyboard`, `src/lib/utils/series-keyboard.ts`),
+la réserve en bas du calque (plus la place de « Fermer le clavier »), puis fait remonter la carte
+(`scrollAboveKeyboard`) : la case et le « Valider » de sa carte au-dessus du clavier, la case
+toujours visible si la carte est trop haute. Marquage dans `QuestionCard` et `FlashCard` :
+`data-keyboard-zone` sur la carte, `data-keyboard-keep` sur le bouton « Valider » (écart E102 ;
+au format iPhone 15, « Valider » finit 60 px au-dessus du clavier, vérifié le 2026-12-13).
+
 Case dans une cellule de tableau markdown (`| $?$ |`, cadre `table-with-blanks` de
 `FillBlanksInput.svelte`, outil n° 57) : sur écran tactile (`pointer: coarse`), pas de bouton
 clavier dans la case — la toucher ouvre le clavier, comme la case de valeur d'un ` ```variation `

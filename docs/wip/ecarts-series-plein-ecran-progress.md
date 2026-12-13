@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ouverture du lot._
+_Mis à jour le 2026-12-13, avant l'ouverture de la PR._
 
-- **État** : lot pris (E102, E103), code lu, phase 0 posée à David.
-- **Prochaine action** : selon ses réponses, tests rouges puis correctifs, dans
-  `src/routes/(public)/automaths/test/+page.svelte` (calque `.series-fullscreen`).
-- **En attente de David** : réponses de phase 0 (E102 clavier qui couvre « Valider », E103 bouton
-  « Lecture facilitée » dans la série).
-- **Pièges en cours** : MathLive allonge le `padding-bottom` du `body`, pas celui du calque ;
-  l'Atelier règle le même souci dans `CalculView.svelte` (`keyboardLift`, écart E24).
+- **État** : E102 et E103 corrigés sur la branche (tests verts, typecheck 0 erreur, rendu vérifié
+  au format iPhone 15), doc système à jour.
+- **Prochaine action** : PR, CI, merge ; puis barrer E102 et E103 au registre, lot `fait`, journal
+  archivé.
+- **En attente de David** : rien (phase 0 validée le 2026-12-13 : « je te suis »).
+- **Pièges en cours** : tests client en échec sous forte charge (six sessions), verts relancés seuls.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-series-plein-ecran` · `fix/ecarts-series-plein-ecran`.
 
 ## Écarts du lot
@@ -20,7 +19,7 @@ _Mis à jour le 2026-12-13, ouverture du lot._
 - **E103** : en plein écran, le bouton « Lecture facilitée » de l'en-tête est couvert ; la série
   n'en offre aucun.
 
-## Phase 0 (posée le 2026-12-13)
+## Phase 0 (posée et validée le 2026-12-13)
 
 **E102**, proposé : quand le clavier de maths s'ouvre, la série garde sous la case la place du
 clavier et remonte d'elle-même pour que la case et « Valider » restent visibles au-dessus.
@@ -34,3 +33,10 @@ en haut à droite de la série, sur la ligne de « Quitter », pour toutes les f
 ## Historique
 
 - 2026-12-13 : lot ouvert par `pnpm ecarts lancer`, journal créé.
+- 2026-12-13 : phase 0 validée (« je te suis »). Tests rouges puis correctifs :
+  `src/lib/utils/series-keyboard.ts` (hauteur du clavier, défilement du calque), place réservée
+  en bas de `.series-fullscreen`, marqueurs `data-keyboard-zone` / `data-keyboard-keep` dans
+  `QuestionCard` et `FlashCard` ; `EasyReadingToggle` à côté de « Quitter » dans les six
+  composants de série (posé juste après « Quitter », pas à droite : la droite porte le chrono ou
+  « Terminer »). Mesure au format iPhone 15 (Chromium, tactile), périmètre du carré : bas de
+  « Valider » à 381 px, haut du clavier à 441 px (avant : 453 contre 442).
