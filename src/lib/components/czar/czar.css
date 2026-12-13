@@ -1,0 +1,109 @@
+/*
+ * Bataille contre le Czar — habillage commun au tableau et au téléphone
+ * (maquette validée le 2026-12-13) : bleu glace du Czar, blanc de neige,
+ * vermillon des coups et de la barre de vie. Couleurs propres au jeu, les mêmes
+ * en thème clair et sombre. Importé par les pages de la bataille seulement.
+ */
+
+/* Couleurs du jeu, lisibles hors de la scène sombre (téléphone de l'élève) */
+:root {
+	--cz-night: #123548;
+	--cz-night-2: #1a4a63;
+	--cz-ice: #66aacc;
+	--cz-red: #e0442b;
+	--cz-ok: #1e9e57;
+	--cz-gold: #e9b43a;
+	--cz-ink: #14222b;
+	--cz-ink-2: #4a5d68;
+}
+
+.cz-scene {
+	color-scheme: dark;
+	background: linear-gradient(var(--cz-night), var(--cz-night-2));
+	color: #f2f8fb;
+}
+
+/* Scène claire (plaine enneigée, fin de bataille) : texte sombre */
+.cz-snowfield {
+	color-scheme: light;
+	background: #eaf5fa;
+	color: var(--cz-ink);
+}
+
+.cz-display {
+	font-family: 'Lora', Georgia, 'Times New Roman', serif;
+	font-variant: small-caps;
+	font-weight: 900;
+	line-height: 1.05;
+}
+
+.cz-red {
+	color: var(--cz-red);
+}
+
+.cz-button-red {
+	background: var(--cz-red);
+	color: #fff;
+}
+.cz-button-red:hover:not(:disabled) {
+	background: #c8371f;
+}
+
+.cz-pop {
+	animation: cz-pop 0.35s ease-out;
+}
+@keyframes cz-pop {
+	from {
+		transform: scale(0.5);
+		opacity: 0;
+	}
+}
+
+/* Barre de vie */
+.cz-bar {
+	overflow: hidden;
+	border-radius: 999px;
+	background: #ffffffb0;
+	box-shadow: inset 0 0 0 2px #14222b33;
+}
+.cz-bar > i {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(#ef6a52, var(--cz-red));
+	transition: width 0.3s;
+}
+.cz-furious .cz-bar > i {
+	background: repeating-linear-gradient(45deg, #ef6a52 0 10px, #c02f1a 10px 20px);
+}
+
+/* Neige qui tombe (plus fort quand le Czar est furieux) */
+.cz-snow {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+		radial-gradient(#fff 1.4px, transparent 1.6px), radial-gradient(#fff 1px, transparent 1.2px);
+	background-size:
+		60px 60px,
+		37px 37px;
+	animation: cz-snow 9s linear infinite;
+	opacity: 0.8;
+}
+.cz-furious .cz-snow {
+	animation-duration: 3s;
+}
+@keyframes cz-snow {
+	to {
+		background-position:
+			20px 60px,
+			-12px 74px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cz-pop,
+	.cz-snow {
+		animation: none;
+	}
+}

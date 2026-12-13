@@ -2,7 +2,8 @@
 @component
 Lancer un Grand Prix (prof) depuis « Mes séries » ou depuis le panier (« Ma série »,
 non enregistrée) : classe, forme de course, écuries, longueur. Une classe qui a déjà
-une course non finie y est ramenée.
+une course non finie y est ramenée ; une bataille contre le Czar ouverte dans la classe :
+message et lien vers elle (409 `openGame`).
 Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 `grand-prix-panier`.
 -->
@@ -23,6 +24,12 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 		type RaceLength
 	} from '#lib/grand-prix/rules.ts';
 	import { raceFailureMessage } from '#lib/grand-prix/display.ts';
+	import {
+		openGameHref,
+		openGameLabel,
+		openGameOf,
+		type OpenClassGame
+	} from '#lib/czar/display.ts';
 	import type { LaunchClass, LaunchSource } from '#lib/grand-prix/display.ts';
 	import { totalQuestions } from '#lib/validation/series.ts';
 	import SilkBadge from './SilkBadge.svelte';
@@ -55,6 +62,8 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 	let teamCount = $state(4);
 	let length = $state<RaceLength>('normal');
 	let submitting = $state(false);
+	/** Lancement refusé : une bataille contre le Czar est ouverte dans la classe */
+	let openGame = $state<{ game: OpenClassGame; message: string } | null>(null);
 
 	/** Nom montré : le titre de la série, ou « Ma série » et son nombre de questions */
 	const sourceLabel = $derived(
@@ -95,6 +104,7 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 	async function launch() {
 		if (!source || !classId || submitting) return;
 		submitting = true;
+		openGame = null;
 		try {
 			const response = await fetch('/api/grand-prix', {
 				method: 'POST',
@@ -103,7 +113,10 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 			});
 			const body: unknown = await response.json().catch(() => null);
 			if (!response.ok || !body || typeof body !== 'object' || !('raceId' in body)) {
-				toaster.error(raceFailureMessage(response.status, body, 'prof'));
+				const game = response.status === 409 ? openGameOf(body) : null;
+				const message = raceFailureMessage(response.status, body, 'prof');
+				if (game) openGame = { game, message };
+				else toaster.error(message);
 				return;
 			}
 			if ('existing' in body && body.existing === true) {
@@ -146,6 +159,7 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 						type="single"
 						id="grand-prix-classe"
 						bind:value={classId}
+						onValueChange={() => (openGame = null)}
 						items={classItems}
 						placeholder="Choisir une classe"
 						triggerAriaLabel="Classe qui court"
@@ -247,6 +261,18 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 				</p>
 			</fieldset>
 		</div>
+
+		{#if openGame}
+			<div
+				role="alert"
+				class="flex flex-wrap items-center gap-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+			>
+				<p class="mr-auto">{openGame.message}</p>
+				<Button size="sm" variant="outline" href={openGameHref(openGame.game)}>
+					{openGameLabel(openGame.game)}
+				</Button>
+			</div>
+		{/if}
 
 		<Dialog.Footer>
 			<Button type="button" variant="outline" onclick={() => (open = false)}>Annuler</Button>
