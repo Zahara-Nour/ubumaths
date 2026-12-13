@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3949._
+_Mis à jour le 2026-12-13, décisions du § 3.7._
 
-- **État** : phase 0 validée (§ 3.4) ; PR « étapes » **#3949 mergée** (§ 3.6 : parenthèse à somme intérieure, même dénominateur pour `.simplifier` seul et strictement plus court, `(x²)^{1/2} = |x|`, L3) ; PR 1 (repli de `.simplifier` : l'expression reste écrite sauf calcul de nombres) écrite, bloquée jusqu'ici (§ 3.5) · **Prochaine action** : dans `../ubumaths-wt-fusion-moteurs`, `git merge origin/main` (journal : garder celui de main), relancer les 5 tests cassés du § 3.5, refaire la mesure en y ajoutant les entrées fabriquées par la session (suites, fonctions), puis revue Opus et PR 1 · **En attente de David** : rien · **Pièges en cours** : un worktree temporaire de preuve rouge reste enregistré (`…/scratchpad/wt-rouge`, retrait = `git worktree remove --force`, liste `ask` : le laisser à David) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée ; l'ancienne branche distante est supprimée)
+- **État** : mesure des entrées de session faite (§ 3.7), 3 trous ; décisions de David prises (§ 3.7) ; PR « étapes 2 » en cours · **Prochaine action** : tests rouges, code (`mathast-expert`), revue Opus, PR « étapes 2 » ; puis PR 1 (`../ubumaths-wt-fusion-moteurs`, à mettre à jour de main, garder le journal de main) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs-etapes-2` (`feat/fusion-moteurs-etapes-2`) ; PR 1 : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -100,6 +100,27 @@ Revue Opus (2026-12-13) : aucune valeur fausse, aucun domaine changé ; corrigé
 CI #3949 rouge (oracle des dérivées, lit-60) : le même dénominateur s'appliquait à tout `auto` — la dérivée de `a/x² + b/x + c` devenait `−(bx + 2a)/x³`. Corrigé : option `sameDenominator`, posée par `keep-domain.ts` seul (`.simplifier`) ; dérivées, primitives, variations et corrections gardent leur écriture.
 
 CI #3949 rouge une 2ᵉ fois (V163, `.variations` de 2ⁿ/n¹⁰⁰ hors délai) : le même dénominateur développait `(n+1)^{100}` dans u(n+1) − u(n) (0,4 s de plus en local, ×3). Corrigé : pas de développement d'une puissance de somme d'exposant > 10 (`MAX_POWER_OF_SUM`) ; durées revenues à celles de main (84-173 ms).
+
+### 3.7 Mesure refaite avec les entrées de session (2026-12-13)
+
+`simplifyWithCondition` instrumenté le temps de la mesure (seul point de passage de `.simplifier`) ; journalisé : toute entrée sans étape dont l'affichage change.
+
+- **Toutes les suites** (atelier, mathAST, conduite, écarts, grapheur, questions : 46 928 tests) : 11 entrées, toutes déjà au relevé (§ 3.1).
+- **Sessions fabriquées** (sonde jetable `scratchpad/sonde-sessions.test.ts`) : 22 suites explicites × 6 lignes, 15 fonctions × 12 lignes, composées ; 317 lignes, 5 changent :
+
+| Session               | Ligne           | Avant (repli)           | PR 1 (tel quel)                                 | Lecture               |
+| --------------------- | --------------- | ----------------------- | ----------------------------------------------- | --------------------- |
+| `u(n) = 3n − 5`       | `u_{n+1}/u_n`   | `(3n − 2)/(3n − 5)`     | `(3(n + 1) − 5)/(3n − 5)`                       | **trou** (numérateur) |
+| `u(n) = 1 − 1/n`      | `u_{n+1} − u_n` | `1/(n² + n)`            | `1 − (1 − 1/n) − 1/(n + 1)` (termes réordonnés) | **trou**              |
+| `u(n) = 4 − 3 × 0,8ⁿ` | `u_{n+1} − u_n` | `3 × 0,8ⁿ − 3 × 0,8ⁿ⁺¹` | `4 − 3 × 0,8ⁿ⁺¹ − (4 − 3 × 0,8ⁿ)`               | **trou**              |
+| `u(n) = 1/(n(n + 1))` | `u(2n)`         | `1/(4n² + 2n)`          | `1/(2n(2n + 1))`                                | mieux (famille C)     |
+| `f(x) = √x`           | `f′(x)`         | `√x/(2x)`               | `1/(2√x)`                                       | mieux (famille B)     |
+
+**Décisions de David (2026-12-13, « je te suis »)** : PR « étapes 2 » avant la PR 1 ; comportements :
+
+1. `(3(n+1) − 5)/(3n − 5)` → développer le numérateur, `(3n + 3 − 5)/(3n − 5)`, réduire → `(3n − 2)/(3n − 5)` ; le quotient n'est pas touché.
+2. `1 − 1/(n+1) − (1 − 1/n)` → enlever la parenthèse → les 1 s'annulent, `1/n − 1/(n+1)` → même dénominateur → `1/(n(n+1))` (produit, comme #3949). Et sans étape, l'expression « telle quelle » garde l'ordre tapé des termes (`− 1/(n+1)` ne passe pas à la fin).
+3. `4 − 3 × 0,8ⁿ⁺¹ − (4 − 3 × 0,8ⁿ)` → enlever la parenthèse → les 4 s'annulent → `3 × 0,8ⁿ − 3 × 0,8ⁿ⁺¹` ; on s'arrête là (`auto` ne factorise pas, ADR 0007 ; pas de `0,6 × 0,8ⁿ`). Décimaux gardés.
 
 ## Historique
 
