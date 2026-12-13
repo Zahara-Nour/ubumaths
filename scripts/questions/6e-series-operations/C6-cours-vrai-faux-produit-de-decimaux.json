@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-117"
+	},
+	"title": "Cours : vrai ou faux sur le produit de deux décimaux",
+	"description": "Vrai ou faux : un produit n'agrandit pas toujours, 0,2 × 0,3, ordre des facteurs, ne pas aligner les virgules (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un produit est toujours plus grand que chacun de ses facteurs.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Multiplier par un nombre plus petit que $1$ donne un résultat plus petit : $8\\times0.5=\\textcolor{{{color:primary.0}}}{4}$, et $4<8$.",
+					"La multiplication n'est pas seulement une addition répétée."
+				]
+			},
+			"hint": "Pense à l'aire d'un rectangle, ou compte les chiffres après la virgule."
+		},
+		{
+			"statement": "$0.{{a}}\\times0.{{b}}=0.{{eval:a*b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}\\times{{b}}={{eval:a*b}}$, et le produit a $1+1=2$ chiffres après la virgule.",
+					"$0.{{a}}\\times0.{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:a*b/100;d}}}$."
+				]
+			},
+			"hint": "Pense à l'aire d'un rectangle, ou compte les chiffres après la virgule."
+		},
+		{
+			"statement": "${{a}}.5\\times{{n}}={{n}}\\times{{a}}.5$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On peut changer l'ordre des facteurs d'un produit : le résultat ne change pas.",
+					"Les deux valent $\\textcolor{{{color:primary.0}}}{{{eval:(10*a+5)*n/10;d}}}$ : c'est l'aire d'un rectangle de ${{a}}.5$ sur ${{n}}$, tourné d'un quart de tour."
+				]
+			},
+			"hint": "Pense à l'aire d'un rectangle, ou compte les chiffres après la virgule."
+		},
+		{
+			"statement": "Pour poser la multiplication $3.2\\times1.5$, on aligne les virgules.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On pose $32\\times15$ **sans s'occuper des virgules**, aligné à droite : $32\\times15=480$.",
+					"On place ensuite la virgule : $1+1=2$ chiffres après la virgule, $3.2\\times1.5=\\textcolor{{{color:primary.0}}}{4.8}$."
+				]
+			},
+			"hint": "Pense à l'aire d'un rectangle, ou compte les chiffres après la virgule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

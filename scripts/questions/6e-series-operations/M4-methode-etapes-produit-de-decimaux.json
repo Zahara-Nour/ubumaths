@@ -1,0 +1,57 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Méthode : les étapes du calcul d'un produit de deux décimaux",
+	"description": "Étapes à ranger : calculer 2,4 × 1,35 (produit sans virgule, compter les décimales, placer la virgule, contrôler par un ordre de grandeur)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $2.4\\times1.35$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer $24\\times135=3\\,240$, sans les virgules.\n- Compter les chiffres après la virgule des deux facteurs : $1+2=3$.\n- Placer la virgule : $3.240$, soit $3.24$.\n- Contrôler avec un ordre de grandeur : $2\\times1=2$, proche de $3.24$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On multiplie d'abord **sans les virgules** : $24\\times135=3\\,240$.",
+					"$2.4$ a $1$ chiffre après la virgule, $1.35$ en a $2$ : le produit en a $3$, donc $2.4\\times1.35=\\textcolor{{{color:primary.0}}}{3.24}$.",
+					"Pour finir, on vérifie que le résultat est vraisemblable : $2\\times1=2$."
+				]
+			},
+			"hint": "Commence par le calcul sans les virgules ; le contrôle vient à la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

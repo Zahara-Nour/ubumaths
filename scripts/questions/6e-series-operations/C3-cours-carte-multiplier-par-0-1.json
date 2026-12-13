@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs",
+		"point": "6-116"
+	},
+	"title": "Cours : multiplier par 0,1 ; 0,01 ; 0,001",
+	"description": "Carte de cours : multiplier par 0,1 ; 0,01 ; 0,001, c'est diviser par 10 ; 100 ; 1 000, les chiffres reculent de rang",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que fait-on quand on multiplie un nombre par $0.1$ ? par $0.01$ ? par $0.001$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Multiplier par $0.1$, c'est **diviser par $10$** ; par $0.01$, diviser par $100$ ; par $0.001$, diviser par $1\\,000$.",
+					"Dans le tableau des rangs, **chaque chiffre recule** de $1$, $2$ ou $3$ rangs vers la droite : $45.6\\times0.01=\\textcolor{{{color:primary.0}}}{0.456}$ (le $4$ des dizaines devient le $4$ des dixièmes).",
+					"Le résultat est **plus petit** que le nombre de départ."
+				]
+			},
+			"hint": "Pense à ce que vaut $0.1$ : un dixième."
+		},
+		{
+			"statement": "Que devient chaque chiffre de $45.6$ quand on calcule $45.6\\times0.01$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Multiplier par $0.1$, c'est **diviser par $10$** ; par $0.01$, diviser par $100$ ; par $0.001$, diviser par $1\\,000$.",
+					"Dans le tableau des rangs, **chaque chiffre recule** de $1$, $2$ ou $3$ rangs vers la droite : $45.6\\times0.01=\\textcolor{{{color:primary.0}}}{0.456}$ (le $4$ des dizaines devient le $4$ des dixièmes).",
+					"Le résultat est **plus petit** que le nombre de départ."
+				]
+			},
+			"hint": "Multiplier par $0.01$, c'est prendre un centième du nombre."
+		}
+	],
+	"testSpecs": []
+}

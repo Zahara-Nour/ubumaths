@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Cours : multiplier deux nombres décimaux",
+	"description": "Carte de cours : multiplier sans les virgules, nombre de décimales du produit, lien avec l'aire d'un rectangle, contrôle par un ordre de grandeur",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on le produit de deux nombres décimaux, par exemple $2.3\\times1.4$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On **multiplie sans les virgules**, comme deux entiers : $23\\times14=322$.",
+					"Le produit a **autant de chiffres après la virgule que les deux facteurs ensemble** : $2.3$ en a $1$, $1.4$ en a $1$, donc $2.3\\times1.4=\\textcolor{{{color:primary.0}}}{3.22}$. On n'aligne pas les virgules.",
+					"C'est l'aire, en $\\text{m}^2$, d'un rectangle de $2.3~\\text{m}$ sur $1.4~\\text{m}$. On contrôle avec un ordre de grandeur : $2\\times1=2$, proche de $3.22$."
+				]
+			},
+			"hint": "Commence par oublier les virgules."
+		},
+		{
+			"statement": "Combien le produit $2.3\\times1.4$ a-t-il de chiffres après la virgule ? Pourquoi ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On **multiplie sans les virgules**, comme deux entiers : $23\\times14=322$.",
+					"Le produit a **autant de chiffres après la virgule que les deux facteurs ensemble** : $2.3$ en a $1$, $1.4$ en a $1$, donc $2.3\\times1.4=\\textcolor{{{color:primary.0}}}{3.22}$. On n'aligne pas les virgules.",
+					"C'est l'aire, en $\\text{m}^2$, d'un rectangle de $2.3~\\text{m}$ sur $1.4~\\text{m}$. On contrôle avec un ordre de grandeur : $2\\times1=2$, proche de $3.22$."
+				]
+			},
+			"hint": "Compte les chiffres après la virgule de chaque facteur."
+		}
+	],
+	"testSpecs": []
+}

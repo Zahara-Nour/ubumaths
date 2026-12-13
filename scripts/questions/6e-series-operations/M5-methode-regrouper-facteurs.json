@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-118"
+	},
+	"title": "Méthode : choisir les facteurs à regrouper dans un produit",
+	"description": "Choix de la démarche : regrouper 0,5 × 2, 0,25 × 4, 2,5 × 4 dans un produit de trois facteurs (pièges : de gauche à droite, l'autre paire, poser)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $0.5\\times{{a}}.{{b}}\\times2$ astucieusement, que faire d'abord ?\n\n```choix\n- Calculer $0.5\\times2=1$\n- Calculer $0.5\\times{{a}}.{{b}}$, de gauche à droite\n- Calculer ${{a}}.{{b}}\\times2$\n- Poser la multiplication $0.5\\times{{a}}.{{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["10*a+b!=25"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut changer l'ordre des facteurs et les regrouper comme on veut.",
+					"$0.5\\times2=1$, donc $0.5\\times{{a}}.{{b}}\\times2=1\\times{{a}}.{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b)*1/10;d}}}$."
+				]
+			},
+			"hint": "Cherche deux facteurs dont le produit est un nombre rond."
+		},
+		{
+			"statement": "Pour calculer $0.25\\times{{a}}.{{b}}\\times4$ astucieusement, que faire d'abord ?\n\n```choix\n- Calculer $0.25\\times4=1$\n- Calculer $0.25\\times{{a}}.{{b}}$, de gauche à droite\n- Calculer ${{a}}.{{b}}\\times4$\n- Poser la multiplication $0.25\\times{{a}}.{{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["10*a+b!=25"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut changer l'ordre des facteurs et les regrouper comme on veut.",
+					"$0.25\\times4=1$, donc $0.25\\times{{a}}.{{b}}\\times4=1\\times{{a}}.{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b)*1/10;d}}}$."
+				]
+			},
+			"hint": "Cherche deux facteurs dont le produit est un nombre rond."
+		},
+		{
+			"statement": "Pour calculer $2.5\\times{{a}}.{{b}}\\times4$ astucieusement, que faire d'abord ?\n\n```choix\n- Calculer $2.5\\times4=10$\n- Calculer $2.5\\times{{a}}.{{b}}$, de gauche à droite\n- Calculer ${{a}}.{{b}}\\times4$\n- Poser la multiplication $2.5\\times{{a}}.{{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["10*a+b!=25"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut changer l'ordre des facteurs et les regrouper comme on veut.",
+					"$2.5\\times4=10$, donc $2.5\\times{{a}}.{{b}}\\times4=10\\times{{a}}.{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b)*10/10;d}}}$."
+				]
+			},
+			"hint": "Cherche deux facteurs dont le produit est un nombre rond."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0,5 × 2 d'abord",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : gauche à droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : poser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,25 × 4 d'abord",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : gauche à droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : poser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2,5 × 4 d'abord",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : gauche à droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : poser",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

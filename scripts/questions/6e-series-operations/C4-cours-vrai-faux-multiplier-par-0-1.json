@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-115"
+	},
+	"title": "Cours : vrai ou faux sur la multiplication par 0,1 ; 0,01 ; 0,001",
+	"description": "Vrai ou faux : × 0,1 rend plus petit, × 0,01 d'un entier, × 0,1 ne fait pas qu'insérer un zéro (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Multiplier un nombre (non nul) par $0.1$ le rend plus grand.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Multiplier par $0.1$, c'est diviser par $10$ : le résultat est **plus petit**. Par exemple, $8\\times0.1=\\textcolor{{{color:primary.0}}}{0.8}$."
+				]
+			},
+			"hint": "Multiplier par $0.1$, c'est diviser par $10$."
+		},
+		{
+			"statement": "${{n}}\\times0.01={{eval:n/100;d}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..98"
+				}
+			],
+			"conditions": ["mod(n,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Multiplier par $0.01$, c'est diviser par $100$ : chaque chiffre recule de $2$ rangs. ${{n}}\\times0.01=\\textcolor{{{color:primary.0}}}{{{eval:n/100;d}}}$."
+				]
+			},
+			"hint": "Multiplier par $0.1$, c'est diviser par $10$."
+		},
+		{
+			"statement": "${{a}}.{{b}}\\times0.1={{a}}.0{{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Multiplier par $0.1$, c'est diviser par $10$ : **chaque chiffre** recule d'un rang, le ${{a}}$ des unités devient le ${{a}}$ des dixièmes.",
+					"${{a}}.{{b}}\\times0.1=\\textcolor{{{color:primary.0}}}{0.{{a}}{{b}}}$."
+				]
+			},
+			"hint": "Multiplier par $0.1$, c'est diviser par $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"n": "45"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "45"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
