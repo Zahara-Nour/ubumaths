@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-13, après #4031._
 
-- **État** : 20 neufs et erreurs prévues de 18 publiés écrits et vérifiés (section « Lot écrit ») · **Prochaine
-  action** : merge de la PR du lot, puis worktree `series-tcomp-ajustement-rangement` (depuis `origin/main`) où David
-  lance les deux écritures en prod, puis migration de rangement · **En attente de David** : les deux écritures, après
-  le merge · **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** :
-  `../ubumaths-wt-series-tcomp-ajustement`, `feat/series-tcomp-ajustement`.
+- **État** : lot mergé (#4031) · **Prochaine action** : ids écrits par `create-questions`, puis migration de rangement
+  dans le worktree `series-tcomp-ajustement-rangement` · **En attente de David** : les deux écritures en prod (section
+  « Lot écrit », chemins du worktree de rangement) · **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) ·
+  **Worktree / branche** : `../ubumaths-wt-series-tcomp-ajustement-rangement`,
+  `feat/series-tcomp-ajustement-rangement`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -223,3 +223,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 - 2026-12-13 : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée (20 neufs, erreurs prévues de 18 publiés).
 - 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree `series-tcomp-ajustement` ouvert.
 - 2026-12-13 : lot écrit (20 neufs, 113 erreurs prévues sur 18 publiés), vérifié, PR ouverte.
+- 2026-12-13 : #4031 mergée ; worktree `series-tcomp-ajustement-rangement` ouvert.
