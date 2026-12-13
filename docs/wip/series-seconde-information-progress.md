@@ -178,11 +178,11 @@ Préparation : ses modèles du collège retenus ont déjà leurs erreurs prévue
   page.
 - 2026-12-13 : découpage et composition validés par David (« oui ») ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree ouvert.
-- 2026-12-13 : lot écrit. **14 neufs** ([`questions/series-seconde-information.py`](questions/series-seconde-information.py)
+- 2026-12-13 : lot écrit. **14 neufs** (`docs/wip/questions/series-seconde-information.py`
   → `scripts/questions/2-series-information/`) : specs vertes, aucun avertissement ; simulation contre la prod : 14 à
   créer, 0 homonyme ; essai en base locale (copie) : 14 brouillons, aperçu admin de M1 et C6 vu sur iPhone (`pnpm voir`),
   0 erreur de console (verso de la carte en miroir : artefact connu de la capture WebKit). **18 publiés**
-  ([`questions/series-seconde-information-publies.py`](questions/series-seconde-information-publies.py) →
+  (`docs/wip/questions/series-seconde-information-publies.py` →
   `scripts/questions/2-series-information-publies/`, lot `series-2de-information` de `update-published-questions.ts`) :
   80 erreurs prévues, specs vertes (50 tirages par variation), simulation : 18 cibles, preuves rouges sur le contenu
   actuel. Écarts à la phase 0 (une erreur qui peut valoir la réponse n'est pas retenue) : `d98aa53a` sans a/100 (vaut
