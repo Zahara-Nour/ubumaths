@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3950._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 18 brouillons en prod, migration de rangement mergée (#3950), relecture validée · **Prochaine
-  action** : après `db:migrate` et `publier-lot` (David), le fichier des séries (générateur prêt :
-  `series-1spe-produit-scalaire-fichier.py`, 27 séries, 189 questions) · **En attente de David** : `pnpm db:migrate`
-  puis `publier-lot --publier` · **Pièges en cours** : titre de Préparation distinct de celui de la trigonométrie ·
-  **Worktree / branche** : aucun (retirés au merge).
+- **État** : 18 modèles publiés et rangés ; fichier `scripts/series/chapitres/1_SPE-produit-scalaire.json` simulé
+  (prod) et essayé (local) · **Prochaine action** : vérifier en prod après l'écriture, commiter les ids, PR, merge,
+  clore · **En attente de David** : l'écriture en prod (commande ci-dessous) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-1spe-produit-scalaire-fichier`,
+  `data/series-1spe-produit-scalaire-fichier`.
 
 ---
 
@@ -221,3 +221,18 @@ loin » ; Préparation de 2de, 3e, 4e).
   `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-produit-scalaire --publier`.
 - Générateur du fichier des séries `questions/series-1spe-produit-scalaire-fichier.py` (composition + ids lus en
   prod) ; essai à sec : 27 séries, 189 questions, comptes conformes à la composition.
+- 2026-12-13 : `db:migrate` et `publier-lot --publier` lancés par David. Vérifié en prod : migration
+  `20261213083654` jouée ; 18 modèles rangés, tagués, publiés.
+
+## Fichier des séries (2026-12-13)
+
+- `questions/series-1spe-produit-scalaire-fichier.py` → 27 séries (dont 2 de Préparation), 189 questions (bilans
+  19, 13, 7). `niveauxPreparation: ["2", "3", "4"]`.
+- Simulation contre la prod : 27 séries prêtes, 0 refus ; modèle de chapitre à 0 chapitre lié.
+- Essai local (copie dans le scratchpad ; modèle « … le produit scalaire (essai) » `5ca1a000-…-0001` lié au
+  chapitre « Produit scalaire (essai) » de la classe locale 1SPE 1 ; 18 brouillons locaux publiés en local ; 5
+  modèles de prod absents en local, ôtés de la copie) : 27 enregistrées, rattachées, publiées ; relance = 0
+  écriture ; vu côté élève (`pnpm voir --ordi --chrome --compte eleve`) : Préparation (2 séries), trois parties,
+  groupes, bilans en fin de partie, 0 erreur de console. Piège : le lien modèle → chapitre doit précéder le
+  `source_id` de la section « Préparation » (trigger `modele_lien_garde`).
+- **Commande pour David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire-fichier/scripts/series/chapitres/1_SPE-produit-scalaire.json --publier`
