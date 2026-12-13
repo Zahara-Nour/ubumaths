@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-13, après #4001._
 
-- **État** : découpage, composition et les 4 questions validés (« je valide ») ; phase 0 du lot (11 neufs, 16 publiés
-  à compléter) validée · **Prochaine action** : PR du lot mergée → David crée les 11 brouillons en prod (`create-questions --publier`, chemin
-  absolu du worktree) et lance `update-published-questions --lot series-2de-calcul --publier` ; puis migration de
-  rangement ·
-  **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
-  **Worktree / branche** : `../ubumaths-wt-series-seconde-calcul`, `data/series-seconde-calcul`.
+- **État** : lot écrit et mergé (#4001) : 11 neufs dans `scripts/questions/2-series-calcul/`, 16 publiés complétés
+  (lot `series-2de-calcul`) · **Prochaine action** : après les deux commandes de David, migration de rangement des 11
+  brouillons (`migration-rangement.ts`), test rouge sans elle, `security-auditor`, PR · **En attente de David** :
+  `create-questions --publier` (11 brouillons en prod) et `update-published-questions --lot series-2de-calcul
+--publier`, lancés dans le worktree de rangement · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe ; la liste des lots en tête de `update-published-questions.ts` crée des conflits avec les autres sessions
+  (#4001 refusionnée deux fois) · **Worktree / branche** : `../ubumaths-wt-series-seconde-calcul-rangement`,
+  `data/series-seconde-calcul-rangement`.
 
 ---
 
@@ -195,3 +197,4 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
   vaut la réponse pour k = 1) ; `610a25fb` v4 sans « a pris pour une solution » (même ensemble quand a = p) ;
   `1bb39e2d`, `bfdb42c0` v0 case b : deux erreurs (« dernière ligne oubliée » vaut la réponse quand k = 2) ;
   `3cacefc5` v0 garde son avertissement (variation hors de la série).
+- 2026-12-13 : #4001 mergée (deux conflits avec `main` sur la liste des lots, résolus) ; worktree de rangement ouvert.
