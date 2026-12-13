@@ -215,13 +215,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `ChatWindow`).
 - API : `src/routes/api/moderation/` —
   - `reports/[id]/` (PUT) → RPC `review_report` (statut `reviewed` / `dismissed` / `actioned`,
-    option de suppression du message) ;
+    option de suppression du message : le prof ne supprime qu'un message d'élève, l'admin tout ;
+    refus = 403, rien d'écrit) ;
   - `restrict-user/` (POST) → insert `user_restrictions` (`mute` / `timeout` / `ban`, portée
     `global` ou `conversation`) puis `log_moderation_action` ;
   - `unrestrict-user/` (DELETE, corps `{ restrictionId }`) → delete `user_restrictions` ; un prof ne lève que ses propres
     restrictions, l'admin toutes ;
   - `messages/[id]/` (DELETE) → `messages.deleted_at` posé par le client service, après
-    contrôle ; `messages/[id]/context/` → `get_message_context_for_moderation`, plus
+    contrôle ; `messages/[id]/context/` → `get_message_context_for_moderation` (message
+    **signalé** seulement, 403 sinon ; 50 messages précédents au plus, bornés en base), plus
     `reported_attachments` : les pièces jointes du message signalé, sans lien ;
   - `messages/[id]/attachments/[attachmentId]/` (GET, prof ou admin) → 303 vers un lien signé
     d'une heure (`no-store`, `no-referrer`), sinon 404 muet. Le bucket `chat-attachments` ne
@@ -492,11 +494,10 @@ _Vérifié le 2026-12-12._
     groupe et des **conversations à deux entre deux élèves** (en classe ou hors-classe) : texte,
     date, raison, nom de l'auteur ; jamais les messages non marqués de la conversation ni le nom
     de l'autre élève. ⚠️ Mais elle rend l'`id` de chaque message, et `GET
-/api/moderation/messages/[id]/context` (`get_message_context_for_moderation`, baseline : garde
-    `is_teacher_or_admin()` seule, aucun signalement exigé, `p_before_count` borné à 50 par la
-    route seulement, pas en base) rend les messages qui le précèdent, avec le prénom et le nom de
-    chaque auteur : une conversation à deux entre élèves se lit donc au-delà de ses messages
-    marqués (constaté le 2026-12-08, à trancher par David). Elle rend aussi les messages marqués **supprimés**, texte compris, avec
+/api/moderation/messages/[id]/context` (`get_message_context_for_moderation`) ne rend le fil
+    que d'un message **signalé** (une ligne de `message_reports`) : un message seulement marqué
+    `is_flagged` est refusé (403). Décision de David du 2026-12-13 (écart T39,
+    `20261213092758`) ; avant, toute conversation se lisait au-delà de ses messages marqués. Elle rend aussi les messages marqués **supprimés**, texte compris, avec
     `deleted_by_moderation` (une suppression tracée dans `moderation_logs`) : l'onglet écrit
     « supprimé par la modération » quand elle est tracée, « supprimé » seul sinon. Faux ne veut
     pas dire « par l'élève » : `review_report` (suppression depuis un signalement) et
@@ -525,7 +526,8 @@ _Vérifié le 2026-12-12._
   déduit, non exécuté) ; le prof ne supprime qu'un message d'élève, le sien, ou un message sans
   auteur. Chaque suppression par la route est tracée par `log_moderation_action`
   (`moderation_logs` ; une trace en échec est journalisée, la suppression reste). `review_report`
-  avec suppression (baseline) supprime tout message signalé, sans contrôle du rôle de son auteur.
+  avec suppression : le prof ne supprime qu'un message signalé écrit par un élève, l'admin tout
+  (T39, `20261213092758`) ; le refus ne marque pas le signalement traité.
 - Messages privés : la policy « Teachers can view messages for moderation » laisse le prof lire
   tout message impliquant un élève (`can_moderate_message`) ; l'admin lit tout.
 - Avertissements : seuls prof et admin écrivent (RPC SECURITY DEFINER gardées par
@@ -631,8 +633,10 @@ expression régulière ;
   `securite-points-mineurs.test.ts`, `archived-member-class-notifications.test.ts`,
   `notification-target-vocabulary.test.ts`, `lecture-seule-garde-base.test.ts`,
   `database/messaging-triggers.test.ts` (tous sous `tests/integration/`).
-- **Aucun test d'intégration** ne vise `review_report`, `get_reports_for_moderation`,
-  `get_message_context_for_moderation`, ni le comportement de `user_restrictions` (seulement
+- `review_report` et `get_message_context_for_moderation` : `tests/integration/ecarts-rgpd-acces.test.ts`
+  (message signalé seulement, plafond de 50, suppression réservée aux messages d'élèves hors admin).
+- **Aucun test d'intégration** ne vise `get_reports_for_moderation`, ni le comportement de
+  `user_restrictions` (seulement
   nommée dans `tests/integration/anon-option-b.test.ts`). `student_warnings` est couverte pour
   l'ajout (L82, `tests/integration/ecarts-messagerie.test.ts`) ; `message_reports` n'y paraît que
   comme décor (`signalement-pieces-jointes-chat.test.ts`, `messages-chat-non-reecrits.test.ts`).

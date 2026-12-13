@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ouverture du lot._
+_Mis à jour le 2026-12-13, phase 0 validée, migration et tests écrits (pas de PR)._
 
-- **État** : 4 écarts vérifiés dans le code, tous encore vrais (T39, T40, L163, L174). Rien de codé.
-- **Prochaine action** : réponses de David à la phase 0 (questions d'accès ci-dessous), puis tests d'intégration rouges, migration, revue `code-reviewer` + `security-auditor`.
-- **En attente de David** : questions 1 à 3 de la phase 0 (L174 tranché le 2026-12-13).
-- **Pièges en cours** : aucun.
+- **État** : migration `20261213092758_ecarts_rgpd_acces.sql` écrite (T39, T40, L163, L174) ; tests `tests/integration/ecarts-rgpd-acces.test.ts` ; route `api/admin/users/[id]/status` (403 hors élève + `.select()` du update) et ses tests unitaires (9 verts) ; liste blanche DEFINER et 4 docs système à jour. Preuve rouge (migration vidée) : 8 rouges sur 16, attendus pour T39, L163, L174.
+- **Prochaine action** : (1) **T40 reste vert SANS la migration** : le prof ne voit sans doute pas la ligne de l'admin (lecture `profiles`), donc l'update rend 0 ligne de toute façon ; mesurer ce que le prof voit (`select` du profil admin par le client prof), trouver le cas rouge réel ou écrire au registre que T40 n'est pas atteignable aujourd'hui (la policy reste resserrée) ; (2) le test L174 compte désormais sa seule ligne (corrigé après la preuve rouge) ; (3) relancer la suite AVEC la migration (verte attendue) ; (4) `check:incremental`, `types:cliquet`, `docs:check-a-jour --depuis origin/main` ; (5) `code-reviewer` + `security-auditor` ; (6) PR, CI, `pr:merger`.
+- **En attente de David** : rien. Avant `db:migrate` : mesure en prod (lecture seule) des `exercise_assignments` (`public` ou posées par un autre que l'auteur) — le MCP Supabase a répondu « Unauthorized » le 2026-12-13.
+- **Pièges en cours** : pile de test partagée (verrou, exit 2 = attendre) ; la preuve rouge se fait en vidant le fichier de migration (empreinte) puis en le rétablissant depuis une copie (`mv`/`rm` sont dans la liste `ask`).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-rgpd-acces` · `fix/ecarts-rgpd-acces`.
 
 ## Vérification des écarts (2026-12-13)
@@ -20,3 +20,10 @@ _Mis à jour le 2026-12-13, ouverture du lot._
 ## Phase 0
 
 Questions posées à David le 2026-12-13 (voir message de session).
+
+### Décisions de David (2026-12-13, « je valide »)
+
+1. **T39** : le contexte de modération ne se lit que pour un message **signalé** ; plafond de 50 dans la fonction. `review_report` : un prof ne supprime que des messages d'élèves ; l'admin supprime tout.
+2. **T40** : un prof ne modifie que des profils d'**élèves** ; l'admin tout. Approuver un compte de prof = admin seul.
+3. **L163** : `student_has_exercise_access(uuid, uuid)` suit la règle de la version à un argument (assignation posée par l'auteur, pas de `public`) ; vérifier en prod (lecture seule) qu'aucune assignation ne perd l'accès.
+4. **L174** : `audit_logs` lisible par l'admin seul ; mesure faite, aucun lecteur dans `src/`.

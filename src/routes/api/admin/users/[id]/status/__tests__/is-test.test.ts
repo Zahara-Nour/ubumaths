@@ -24,7 +24,7 @@ const USER_ID = '22222222-2222-4222-8222-222222222222';
 type PatchEvent = Parameters<typeof PATCH>[0];
 
 /** Faux client : lecture du profil existant, puis mise à jour enregistrée. */
-function fakeClient(existing: { is_test: boolean }) {
+function fakeClient(existing: { is_test: boolean; role?: string }, writtenRows = 1) {
 	const updates: Array<Record<string, unknown>> = [];
 	const client = {
 		updates,
@@ -38,6 +38,7 @@ function fakeClient(existing: { is_test: boolean }) {
 							firstname: 'A',
 							lastname: 'B',
 							status: 'pending',
+							role: 'student',
 							...existing
 						},
 						error: null
@@ -49,8 +50,11 @@ function fakeClient(existing: { is_test: boolean }) {
 				updates.push(row);
 				return {
 					eq: () => ({
-						select: () => ({ single: async () => ({ data: { id: USER_ID }, error: null }) }),
-						then: (r: (v: unknown) => unknown) => r({ error: null })
+						// La route relit les lignes écrites (refus RLS = zéro ligne).
+						select: async () => ({
+							data: Array.from({ length: writtenRows }, () => ({ id: USER_ID })),
+							error: null
+						})
 					})
 				};
 			}
@@ -106,5 +110,32 @@ describe('approbation et statut « compte de test »', () => {
 		).catch(() => {});
 		expect(adminSupabase.updates[0]).toMatchObject({ is_test: true });
 		expect(supabase.updates).toEqual([]);
+	});
+
+	it('refuse en 403 un professeur sur le compte d’un autre que d’un élève (T40)', async () => {
+		requireRolesMock.mockResolvedValue({ profile: { id: 'prof', role: 'teacher' } });
+		const supabase = fakeClient({ is_test: false, role: 'teacher' });
+
+		await expect(PATCH(evenement({ status: 'approved' }, { supabase }))).rejects.toMatchObject({
+			status: 403
+		});
+		expect(supabase.updates).toEqual([]);
+	});
+
+	it('laisse l’admin approuver le compte d’un professeur', async () => {
+		requireRolesMock.mockResolvedValue({ profile: { id: 'admin', role: 'admin' } });
+		const supabase = fakeClient({ is_test: false, role: 'teacher' });
+
+		await Promise.resolve(PATCH(evenement({ status: 'approved' }, { supabase }))).catch(() => {});
+		expect(supabase.updates[0]).toMatchObject({ status: 'approved' });
+	});
+
+	it('répond 403 quand la base n’a écrit aucune ligne (refus RLS silencieux)', async () => {
+		requireRolesMock.mockResolvedValue({ profile: { id: 'prof', role: 'teacher' } });
+		const supabase = fakeClient({ is_test: false }, 0);
+
+		await expect(PATCH(evenement({ status: 'approved' }, { supabase }))).rejects.toMatchObject({
+			status: 403
+		});
 	});
 });

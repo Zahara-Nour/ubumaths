@@ -395,11 +395,15 @@ three tables:
 
 #### RLS Policies
 
-| Policy                                          | Condition (role `authenticated`)                                                                               | Access |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------ |
-| Admins can view all audit logs                  | `profiles.role = 'admin'`                                                                                      | SELECT |
-| Users can view audit logs for their own data    | `user_id = auth.uid()`, or own `profiles` row, or `old_values`/`new_values ->> 'student_id' = auth.uid()`      | SELECT |
-| Teachers can view audit logs for their students | `is_teacher_or_admin()` — **toutes** les lignes, sans filtre par élève malgré son nom (modèle mono-professeur) | SELECT |
+| Policy                                       | Condition (role `authenticated`)                                                                          | Access |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------ |
+| Admins can view all audit logs               | `profiles.role = 'admin'`                                                                                 | SELECT |
+| Users can view audit logs for their own data | `user_id = auth.uid()`, or own `profiles` row, or `old_values`/`new_values ->> 'student_id' = auth.uid()` | SELECT |
+
+Le prof ne lit pas le journal de ses élèves : la policy « Teachers can view audit logs for their
+students » (`is_teacher_or_admin()`, toutes les lignes) est retirée par `20261213092758` (écart
+L174, décision de David du 2026-12-13 : l'admin seul). Test :
+`tests/integration/ecarts-rgpd-acces.test.ts`.
 
 **Note**: No INSERT/UPDATE/DELETE policies - only the trigger (`SECURITY DEFINER`) and
 `service_role` write. `anon` has no right on the table

@@ -78,12 +78,14 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   actif et non expiré, met à jour `last_accessed_at` et incrémente `access_count` (depuis
   20261016100900 ; la page `[id]` affiche ce nombre d'accès).
 - **Accès élève hors fiche** : `student_has_exercise_access(p_exercise_id, p_student_id)`
-  (dernière version : 20261003230000) = exercice public, ou affectation active directe, à une
-  classe dont l'adhésion est **active** (20260912150000 : l'élève archivé perd les exercices de
-  la classe quittée), ou `public`. Garde d'appelant : son propre compte, ou prof/admin.
-  ⚠️ Cette surcharge répond à la route d'accès ; c'est l'autre, `(id)`, qui garde la **lecture**
-  de la ligne. Elles s'accordent sur l'élève désigné et la classe, pas sur `public` (cette
-  surcharge dit oui, la lecture reste fermée : décision de David du 2026-11-26). L'onglet
+  (dernière version : 20261213092758) = exercice public, ou affectation active **posée par
+  l'auteur de l'exercice**, à l'élève ou à une classe dont l'adhésion est **active**
+  (20260912150000 : l'élève archivé perd les exercices de la classe quittée). Une affectation
+  `public` n'ouvre rien (écart L163, 2026-12-13). Garde d'appelant : son propre compte, ou
+  prof/admin. Cette surcharge répond à la route d'accès et garde l'écriture de
+  `exercise_completions` ; c'est l'autre, `(id)`, qui garde la **lecture** de la ligne. Les deux
+  suivent la même règle d'affectation (décision de David du 2026-11-26, étendue le 2026-12-13).
+  L'onglet
   « Rendre public » de la page d'affectation est retiré : la page n'assigne plus qu'à des élèves
   ou à des classes ; une ancienne affectation `public` reste listée et supprimable. L'API ne
   crée plus d'affectation `public` (retiré le 2026-11-26) : ni `make_public` dans l'envoi groupé,
