@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-13, après `db:migrate`._
 
 - **État** : 21 brouillons en prod, rangés et tagués (#3932, migration jouée) · **Prochaine action** : relecture de
   David dans `/dev/modeles?noeud=1_SPE&statut=draft`, puis `publier-lot` (simulation par moi, `--publier` par David),
-  puis fichier des séries (worktree neuf) · **En attente de David** : la relecture des 21 · **Pièges en cours** :
+  puis fichier des séries (worktree neuf) · **En attente de David** : `publier-lot --publier` (relecture validée le 2026-12-13) · **Pièges en cours** :
   2 brouillons d'angles associés « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3, à nommer à David s'ils
   apparaissent dans la liste · **Worktree / branche** : aucun.
 
@@ -290,3 +290,6 @@ J2 reste (le choix listé, qui était aussi la recommandation).
   migration en attente, la nôtre.
 - `db:migrate` lancé par David (2026-12-13). Vérifié en prod : migration `20261213001602` jouée ; 21 modèles,
   21 rangés, 21 tagués, 21 en brouillon.
+- Relecture validée par David (2026-12-13, « je valide »). `publier-lot` en simulation contre la prod : 21 brouillons
+  passent le contrôle, aucune alerte. Commande pour David :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-trigonometrie --publier`
