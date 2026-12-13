@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3952._
+_Mis à jour le 2026-12-13, rangement appliqué en prod._
 
-- **État** : 19 brouillons créés en prod par David ; migration de rangement mergée (#3952), pas encore appliquée ·
-  **Prochaine action** : après `db:migrate`, vérifier en prod (19 rangés, 19 tagués, en brouillon), relecture dans
-  `/dev/modeles?noeud=T_SPE&statut=draft`, puis publication par David, puis fichier des séries · **En attente de
-  David** : `pnpm db:migrate` (seule migration en attente : `20261213083806`) · **Pièges en cours** : la page à cocher
-  ne dessine ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** : retirés au merge ;
-  nouveau worktree au fichier des séries.
+- **État** : 19 brouillons en prod, rangés et tagués (migration `20261213083806` appliquée par David, vérifiée) ;
+  `publier-lot` en simulation : 19 passent · **Prochaine action** : après la relecture et la publication, fichier des
+  séries (`scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json`, générateur
+  `docs/wip/questions/series-tspe-vecteurs-fichier.py`) · **En attente de David** : relecture dans
+  `/dev/modeles?noeud=T_SPE&statut=draft`, puis `publier-lot --publier` · **Pièges en cours** : la page à cocher ne
+  dessine ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** : aucun ; nouveau
+  worktree au fichier des séries.
 
 ---
 
@@ -186,3 +187,6 @@ E2, F2, G2, G3, H1, H2.
   brouillon sans nœud ni tag).
 - PR #3952 mergée. CI : un test Blockly de minutage (`tortue-telephone`, « Tout de suite pendant la pause »), sans
   lien avec la PR, rouge au premier passage, vert à la relance.
+- `db:migrate` refusé (« inserted before the last migration ») : une migration plus récente d'une autre session était
+  déjà en prod. `--dry-run --include-all` : la nôtre seule ; David a lancé `supabase db push --include-all`.
+  Vérifié en prod : 19 modèles, 19 rangés, 19 tagués, 19 en brouillon. `publier-lot` en simulation : 19 passent.
