@@ -43,8 +43,9 @@ export interface StudentHomeworkAssessments {
 	/** Tous faits : date de la dernière première tentative terminée ; sinon `null`. */
 	doneAt: string | null;
 	/**
-	 * Chaque contrôle cité est donné ET publié : sa propre carte est dans « Mon travail »
-	 * (`fetchAssessmentItems` ne montre que les contrôles publiés).
+	 * Chaque contrôle cité est donné, publié ET a sa date limite : sa propre carte, datée, est
+	 * dans « Mon travail » (`fetchAssessmentItems` ne montre que les contrôles publiés) et
+	 * suffit ; la ligne qui ne fait que le citer n'a pas de carte à part (Q29, PR 7 (b)).
 	 */
 	cardsShown: boolean;
 }
@@ -96,7 +97,7 @@ export async function readStudentHomeworkAssessments(
 	const [assignments, sessions] = await Promise.all([
 		supabase
 			.from('evaluation_assignments')
-			.select('id, evaluation_id, class_id, student_id, evaluation:evaluations(status)')
+			.select('id, evaluation_id, class_id, student_id, evaluation:evaluations(status, deadline)')
 			.in('evaluation_id', allIds),
 		supabase
 			.from('test_sessions')
@@ -156,7 +157,11 @@ export async function readStudentHomeworkAssessments(
 								id: assignment.id
 							})
 						: `/automaths/test?assignment=${assignment.id}`;
-				if (assignment.evaluation?.status !== 'published') entry.cardsShown = false;
+				// La carte du contrôle ne remplace la ligne que si elle porte une date (PR 7 (b)) :
+				// sans date limite, elle tomberait dans « Sans échéance » et la date de la ligne serait perdue
+				if (assignment.evaluation?.status !== 'published' || !assignment.evaluation.deadline) {
+					entry.cardsShown = false;
+				}
 			}
 			if (doneAt) {
 				entry.done += 1;
@@ -303,6 +308,10 @@ export async function giveAssessmentToClass(
 	try {
 		await assignEvaluation(supabase, assessmentId, { class_ids: [classId] }, actor);
 	} catch (cause) {
+		// Donné entre-temps (autre onglet, raccourci) : la base a refusé le doublon
+		if (cause instanceof EvaluationError && cause.status === 409) {
+			return { ok: true, created: false, title };
+		}
 		if (cause instanceof EvaluationError) {
 			const status = [400, 403, 404].includes(cause.status) ? cause.status : 500;
 			logger.error('[contrôles cités] Assignation refusée :', cause.message);

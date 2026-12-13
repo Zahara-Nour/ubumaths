@@ -341,8 +341,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   « donné » quand une assignation à la classe de la ligne ou à l'élève est lisible sous sa RLS (publié ou archivé,
   jamais brouillon), sinon texte et « Pas encore donné par ton professeur » ; « fait » = au moins une tentative
   terminée ; lien = celui de la carte du contrôle (résultats s'il est fini et sans reprise, sinon la passation).
-  **Une seule carte** : une ligne qui ne fait que citer des contrôles tous donnés et publiés n'a pas de carte à part
-  (la carte du contrôle, avec son échéance, suffit) ; un contrôle donné à la classe reste dans « Mon travail » (à la
+  **Une seule carte** : une ligne qui ne fait que citer des contrôles tous donnés, publiés et **datés** n'a pas de
+  carte à part (la carte du contrôle, avec son échéance, suffit) ; un contrôle sans date limite laisse la carte de la
+  ligne, avec sa date (PR 7) ; un contrôle donné à la classe reste dans « Mon travail » (à la
   différence des fiches et des Blocs)
   (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par

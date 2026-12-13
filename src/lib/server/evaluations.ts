@@ -352,6 +352,10 @@ export async function assignEvaluation(
 
 	const { data, error } = await supabase.from('evaluation_assignments').insert(rows).select();
 
+	// Index uniques (`20261213203607`) : déjà donné à cette classe ou à cet élève
+	if (error?.code === '23505') {
+		throw new EvaluationError(409, 'Ce contrôle est déjà donné à cette classe ou à cet élève');
+	}
 	if (error) {
 		logger.error('[assignEvaluation] Insertion impossible :', error);
 		throw new EvaluationError(500, "L'assignation n'a pas pu être enregistrée");
