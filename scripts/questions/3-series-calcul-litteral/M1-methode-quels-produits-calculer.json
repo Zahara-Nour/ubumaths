@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Méthode : les produits à calculer pour développer (a + b)(c + d)",
+	"description": "Choisir les quatre produits de (a + b)(c + d) (pièges : croisés oubliés, termes d'une même parenthèse, croisés seuls)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour développer $(2x+1)(x-3)$, quels produits faut-il calculer ?\n\n```choix\n- $2x\\times x$, $2x\\times(-3)$, $1\\times x$ et $1\\times(-3)$\n- $2x\\times x$ et $1\\times(-3)$ seulement\n- $2x\\times 1$ et $x\\times(-3)$\n- $2x\\times(-3)$ et $1\\times x$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chacun des deux termes $2x$ et $1$ multiplie chacun des deux termes $x$ et $-3$ : quatre produits.",
+					"$(2x+1)(x-3)=\\textcolor{{{color:primary.0}}}{2x\\times x+2x\\times(-3)+1\\times x+1\\times(-3)}$."
+				]
+			},
+			"hint": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde."
+		},
+		{
+			"statement": "Pour développer $(x+4)(3x-2)$, quels produits faut-il calculer ?\n\n```choix\n- $x\\times 3x$, $x\\times(-2)$, $4\\times 3x$ et $4\\times(-2)$\n- $x\\times 3x$ et $4\\times(-2)$ seulement\n- $x\\times 4$ et $3x\\times(-2)$\n- $x\\times(-2)$ et $4\\times 3x$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chacun des deux termes $x$ et $4$ multiplie chacun des deux termes $3x$ et $-2$ : quatre produits.",
+					"$(x+4)(3x-2)=\\textcolor{{{color:primary.0}}}{x\\times 3x+x\\times(-2)+4\\times 3x+4\\times(-2)}$."
+				]
+			},
+			"hint": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "quatre produits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produits croisés oubliés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : termes d'une même parenthèse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : seulement les croisés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quatre produits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produits croisés oubliés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : termes d'une même parenthèse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : seulement les croisés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

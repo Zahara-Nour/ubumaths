@@ -1,0 +1,420 @@
+{
+	"id": "32cf5766-85eb-46c0-8885-4b6a00ee8a97",
+	"title": "Développer $(a+b)(a-b)$",
+	"description": "Coefficients positifs",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			},
+			{
+				"name": "b",
+				"expression": "1..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "t|x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}-{{eval:(bc)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}+{{eval:(bc)^2}}",
+							"message": "Le produit $(a+b)(a-b)=a^2-b^2$ : le carré de $b$ se soustrait.",
+							"label": "Carré ajouté"
+						},
+						{
+							"answer": "{{eval:(bc)^2}}-{{eval:a^2}}",
+							"message": "Tu as inversé l'ordre : dans $(a+b)(a-b)=a^2-b^2$, on soustrait le carré du terme qui change de signe.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:a^2}}-{{eval:2*a*b*c}}+{{eval:(bc)^2}}",
+							"message": "$(a+b)(a-b)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2-b^2$.",
+							"label": "Pris pour le carré d'une différence"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "({{a}}+{{eval:bc}})({{a}}-{{eval:bc}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 (\\textcolor{{{color:primary.0}}}{{{a}}}+\\textcolor{{{color:primary.1}}}{{{eval:bc}}})(\\textcolor{{{color:primary.0}}}{{{a}}}-\\textcolor{{{color:primary.1}}}{{{eval:bc}}})               &= \\textcolor{{{color:primary.0}}}{{{a}}}^2 -(\\textcolor{{{color:primary.1}}}{{{eval:bc}}})^2 \\\\               &= {{eval:a^2}} -{{b}}^2 \\times {{c}}^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}-{{eval:(bc)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}+{{eval:(bc)^2}}",
+							"message": "Le produit $(a+b)(a-b)=a^2-b^2$ : le carré de $b$ se soustrait.",
+							"label": "Carré ajouté"
+						},
+						{
+							"answer": "{{eval:(bc)^2}}-{{eval:a^2}}",
+							"message": "Tu as inversé l'ordre : dans $(a+b)(a-b)=a^2-b^2$, on soustrait le carré du terme qui change de signe.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:a^2}}-{{eval:2*a*b*c}}+{{eval:(bc)^2}}",
+							"message": "$(a+b)(a-b)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2-b^2$.",
+							"label": "Pris pour le carré d'une différence"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "({{a}}-{{eval:bc}})({{a}}+{{eval:bc}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 (\\textcolor{{{color:primary.0}}}{{{a}}}-\\textcolor{{{color:primary.1}}}{{{eval:bc}}})(\\textcolor{{{color:primary.0}}}{{{a}}}+\\textcolor{{{color:primary.1}}}{{{eval:bc}}})               &= \\textcolor{{{color:primary.0}}}{{{a}}}^2 -(\\textcolor{{{color:primary.1}}}{{{eval:bc}}})^2 \\\\               &= {{eval:a^2}} -{{b}}^2 \\times {{c}}^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(bc)^2}}-{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bc)^2}}+{{eval:a^2}}",
+							"message": "Le produit $(a+b)(a-b)=a^2-b^2$ : le carré de $b$ se soustrait.",
+							"label": "Carré ajouté"
+						},
+						{
+							"answer": "{{eval:a^2}}-{{eval:(bc)^2}}",
+							"message": "Tu as inversé l'ordre : dans $(a+b)(a-b)=a^2-b^2$, on soustrait le carré du terme qui change de signe.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:(bc)^2}}-{{eval:2*a*b*c}}+{{eval:a^2}}",
+							"message": "$(a+b)(a-b)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2-b^2$.",
+							"label": "Pris pour le carré d'une différence"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "({{eval:bc}}+{{a}})({{eval:bc}}-{{a}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 (\\textcolor{{{color:primary.0}}}{{{eval:bc}}} + \\textcolor{{{color:primary.1}}}{{{a}}})(\\textcolor{{{color:primary.0}}}{{{eval:bc}}} - \\textcolor{{{color:primary.1}}}{{{a}}})               &=  (\\textcolor{{{color:primary.0}}}{{{eval:bc}}})^2 - \\textcolor{{{color:primary.1}}}{{{a}}}^2 \\\\               &= {{b}}^2 \\times {{c}}^2 - {{eval:a^2}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(bc)^2}}-{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bc)^2}}+{{eval:a^2}}",
+							"message": "Le produit $(a+b)(a-b)=a^2-b^2$ : le carré de $b$ se soustrait.",
+							"label": "Carré ajouté"
+						},
+						{
+							"answer": "{{eval:a^2}}-{{eval:(bc)^2}}",
+							"message": "Tu as inversé l'ordre : dans $(a+b)(a-b)=a^2-b^2$, on soustrait le carré du terme qui change de signe.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:(bc)^2}}-{{eval:2*a*b*c}}+{{eval:a^2}}",
+							"message": "$(a+b)(a-b)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2-b^2$.",
+							"label": "Pris pour le carré d'une différence"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "({{eval:bc}}-{{a}})({{eval:bc}}+{{a}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 (\\textcolor{{{color:primary.0}}}{{{eval:bc}}} - \\textcolor{{{color:primary.1}}}{{{a}}})(\\textcolor{{{color:primary.0}}}{{{eval:bc}}} - \\textcolor{{{color:primary.1}}}{{{a}}})               &= (\\textcolor{{{color:primary.0}}}{{{eval:bc}}})^2 - \\textcolor{{{color:primary.1}}}{{{a}}}^2 \\\\               &=  {{b}}^2 \\times {{c}}^2 - {{eval:a^2}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["49-81z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["49-81z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["81z^2-49"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["81z^2-49"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["(9z)^2-49"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "carré non calculé",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9z^2-49"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "oubli du carré du coefficient",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0 carré ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$ : le carré de $b$ se soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["81z^2-49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé l'ordre : dans $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$, on soustrait le carré du terme qui change de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 pris pour un carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49-126z+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( a + b \\right) \\left( a - b \\right)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2 - b^2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 carré ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$ : le carré de $b$ se soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["81z^2-49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé l'ordre : dans $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$, on soustrait le carré du terme qui change de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 pris pour un carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49-126z+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( a + b \\right) \\left( a - b \\right)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2 - b^2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 carré ajouté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$ : le carré de $b$ se soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 ordre inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49-81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé l'ordre : dans $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$, on soustrait le carré du terme qui change de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 pris pour un carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49-126z+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( a + b \\right) \\left( a - b \\right)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2 - b^2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 carré ajouté",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$ : le carré de $b$ se soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 ordre inversé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49-81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé l'ordre : dans $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$, on soustrait le carré du terme qui change de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 pris pour un carré",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["49-126z+81z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( a + b \\right) \\left( a - b \\right)$ n'est pas un carré : il n'y a pas de double produit, il reste $a^2 - b^2$."
+			}
+		}
+	]
+}
