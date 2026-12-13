@@ -13,7 +13,18 @@
  * - `parenthesis-sign` : un terme d'une somme IMBRIQUÉE (dans un facteur, sous
  *   une puissance, une racine, au dénominateur…) change de signe ;
  * - `numeric-factor` : réponse = k × attendu, k entier ou inverse d'un entier,
- *   au signe près, k ≠ 0, 1, −1.
+ *   au signe près, k ≠ 0, 1, −1 ;
+ * - `exponent` : UN exposant entier n de l'attendu (au signe près : `x^{-2}`
+ *   compte) remplacé par un entier m de [−9 ; 9], m ≠ n, m ≠ 0 ; m = 1 couvre
+ *   l'exposant oublié (`(x+4)^2` écrit `x+4`). Exposant littéral, non entier
+ *   ou implicite (`x` écrit `x^2`) et racines : hors famille ;
+ * - `inverted-quotient` : numérateur et dénominateur d'UN quotient de
+ *   l'attendu (fraction, `/`, `÷`, à tout niveau) échangés. Puissance négative
+ *   (ce n'est pas un nœud quotient), quotient dans un exposant : hors famille.
+ *
+ * Une puissance ou un quotient SANS lettre (`2^3`, `\frac{1}{2}`) est un nombre :
+ * ni `exponent` ni `inverted-quotient` n'y touchent, sinon ils feraient taire
+ * `numeric-factor` (`2x` pour `\frac{1}{2}x`, revue du 2026-12-13).
  *
  * Méthode : évaluation numérique (`compile`) en plusieurs points fixes. Chaque
  * famille fabrique, à partir de l'arbre de l'attendu, les expressions qu'elle
@@ -23,7 +34,8 @@
  * division par 0) sont ignorés ; il en faut au moins `MIN_VALID_POINTS`.
  *
  * Règles :
- * - deux familles vraies à la fois → rien (on ne devine jamais entre deux) ;
+ * - deux familles vraies à la fois → rien (on ne devine jamais entre deux), sauf
+ *   `exponent` avec `inverted-quotient` seuls : le quotient l'emporte ;
  * - réponse de même valeur que l'attendu (juste ou mal écrite) → rien ;
  * - attendu sans lettre, constant ou nul → rien ;
  * - équation, inégalité, ensemble, vecteur, unité, pourcentage → rien ;
@@ -38,15 +50,32 @@ import { compile, type CompiledFn } from './eval/compile';
 import { normalizeDecimalComma, removeSpaces } from './cosmetic-transforms';
 import { flattenSumShallow, flipSign, unflattenSum, type FlatSum } from './flatten';
 import { findNodes, getChildren, mapNodeTopDown } from './transforms';
-import { isAddition, isDelimiter, isGreek, isSubtraction, isVariable } from './guards';
-import { opposite } from './factory';
+import {
+	isAddition,
+	isDelimiter,
+	isDivision,
+	isGreek,
+	isNumber,
+	isOpposite,
+	isSubtraction,
+	isSuperscript,
+	isVariable
+} from './guards';
+import { divide, opposite, power } from './factory';
+import { numericNode } from './common/numeric';
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export type ExpressionErrorKind =
-	'term-missing' | 'term-sign' | 'opposite' | 'parenthesis-sign' | 'numeric-factor';
+	| 'term-missing'
+	| 'term-sign'
+	| 'opposite'
+	| 'parenthesis-sign'
+	| 'numeric-factor'
+	| 'exponent'
+	| 'inverted-quotient';
 
 export type ExpressionErrorGuess = { kind: ExpressionErrorKind };
 
@@ -83,6 +112,9 @@ const MAX_SIMPLE_FACTOR = 1e6;
 
 /** Nom d'une vraie lettre (latine, ou grecque nommée) : ni « ° » ni autre symbole */
 const LETTER = /^[a-zA-Z]+$/;
+
+/** Exposants essayés à la place d'un exposant entier : [−9 ; 9] sauf 0 */
+const MAX_TRIED_EXPONENT = 9;
 
 /** Points où réponse et attendu sont définis : en dessous, on ne conclut pas */
 const MIN_VALID_POINTS = 4;
@@ -183,6 +215,41 @@ function guess(answerLatex: string, expectedLatex: string): ExpressionErrorGuess
 
 	if (hasNumericFactor(answerValues, expectedValues, valid)) kinds.add('numeric-factor');
 
+	// Un seul nœud modifié à la fois : on remplace ce nœud-là, par identité
+	const replaceNode = (target: MathNode, replacement: MathNode): MathNode =>
+		mapNodeTopDown(expected, (node) => (node === target ? replacement : node));
+
+	for (const node of findNodes(expected, isSuperscript)) {
+		const n = integerExponent(node.superscript);
+		if (n === null) continue;
+		// Puissance d'un nombre (`2^3`, `10^{-2}`) : c'est un nombre, lu par `numeric-factor`
+		if (variableNames(node.base).length === 0) continue;
+		for (let m = -MAX_TRIED_EXPONENT; m <= MAX_TRIED_EXPONENT; m++) {
+			if (m === 0 || m === n) continue;
+			const changed = m === 1 ? node.base : power(node.base, numericNode(m));
+			if (matchesTree(replaceNode(node, changed))) kinds.add('exponent');
+		}
+	}
+
+	// Un quotient dans un exposant (`x^{1/2}`, racine écrite en puissance) n'est
+	// pas un quotient de l'expression : `x^2` n'est pas `x^{1/2}` « renversé »
+	const inExponent = new Set<MathNode>(
+		findNodes(expected, isSuperscript).flatMap((node) => findNodes(node.superscript, isDivision))
+	);
+	for (const node of findNodes(expected, isDivision)) {
+		if (inExponent.has(node)) continue;
+		// Quotient de deux nombres (`\frac{1}{2}`) : c'est un nombre, lu par `numeric-factor`
+		if (variableNames(node).length === 0) continue;
+		const inverted = divide(node.denominator, node.numerator, node.displayStyle);
+		if (matchesTree(replaceNode(node, inverted))) kinds.add('inverted-quotient');
+	}
+
+	// Seule exception à « deux familles → rien » (décision de David, 2026-12-13) :
+	// `x^2` pour `\frac{1}{x^2}` est à la fois un exposant changé (−2 → 2) et un
+	// quotient renversé ; l'élève voit un quotient, c'est lui qu'on nomme
+	if (kinds.size === 2 && kinds.has('exponent') && kinds.has('inverted-quotient')) {
+		return { kind: 'inverted-quotient' };
+	}
 	return kinds.size === 1 ? { kind: [...kinds][0] } : null;
 }
 
@@ -300,6 +367,21 @@ function nestedSums(terms: FlatSum): MathNode[] {
 	};
 	for (const { term } of terms) visit(term);
 	return sums;
+}
+
+/**
+ * L'exposant s'il est un entier écrit (`5`, `-2`, `(-2)`), `null` sinon :
+ * exposant littéral (`n`, `2x`), fraction (`1/2`), décimal.
+ */
+function integerExponent(node: MathNode): number | null {
+	const inner = stripOuterDelimiters(node);
+	if (isOpposite(inner)) {
+		const size = integerExponent(inner.operand);
+		return size === null ? null : -size;
+	}
+	if (!isNumber(inner)) return null;
+	const value = Number(inner.value);
+	return Number.isInteger(value) ? value : null;
 }
 
 /** Égalité à l'écart relatif près */

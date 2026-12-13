@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3974._
+_Mis à jour le 2026-12-13, fichier des séries écrit._
 
-- **État** : 11 brouillons en prod ; migration de rangement mergée (#3974), seule en attente
-  (`migration list --linked`) · **Prochaine action** : après le `db:migrate` de David, vérifier en prod (lecture
-  seule) nœud et tag des 11 ; relecture par David dans `/dev/modeles?noeud=2&statut=draft` ; puis `publier-lot`
-  (simulation, David `--publier`), puis fichier des séries (`scripts/series/chapitres/2-…json`) · **En attente de
-  David** : `pnpm db:migrate` ; `update-published-questions --lot series-2de-arithmetique --publier` (8 publiés), lancé ?
-  · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retirés
-  par `pr:merger`).
+- **État** : `scripts/series/chapitres/2-multiples-et-diviseurs.json` (21 séries : 20 du bloc + 1 de Préparation)
+  commité sur `feat/series-seconde-arithmetique` ; simulation prod : 21 prêtes, 0 refus ; essai local vu côté prof,
+  0 erreur · **Prochaine action** : écriture en prod par David (`!`, commande dans le journal), puis vérifier en prod,
+  commiter les ids, PR, merge · **En attente de David** : l'écriture en prod ; notion du bilan 1 (voir le journal) ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe (0 publication attendue) ; « simplification »
+  n'est pas sous « Arithmétique » · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
+  `feat/series-seconde-arithmetique`.
 
 ---
 
@@ -200,3 +200,17 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   garde, additive, aucun accès élargi, `updated_at` préservé, rollback en commentaire, 11 brouillons sans nœud ni tag
   en prod).
 - 2026-12-13 : #3974 mergée (rangement) ; `db:migrate` demandé à David.
+- 2026-12-13 : `update-published-questions --lot series-2de-arithmetique --publier` lancé par David : 8 publiés
+  modifiés (variations, testSpecs), relus conformes.
+- 2026-12-13 : `db:migrate` de David : « up to date » (migration déjà poussée par une autre session) ; prod lue :
+  les 11 brouillons ont leur nœud et leur point. Relecture demandée à David.
+- 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 11 brouillons passent.
+- 2026-12-13 : `publier-lot --publier` lancé par David : 11/11 publiés (statut relu en base).
+- 2026-12-13 : fichier des séries (21) généré depuis la composition et les ids lus en prod (45 modèles, tous
+  publiés) ; neufs en tête de leurs séries, dans les bilans à côté de leur groupe. Simulation prod : 21 prêtes, 0 refus,
+  0 chapitre lié. Essai local (modèle « Multiples et diviseurs 2de (essai) » `2a417000…`, classe Seconde Locale ; 18
+  modèles retrouvés par leur titre, 13 brouillons locaux publiés ; `source_id` de la section Préparation posé à la
+  main) : 21 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof (ordi, Chrome) : Préparation,
+  deux parties, groupes, bilans en fin de partie, 0 erreur de console. **Écart** : « simplification » est sous
+  « Nombres et calculs › Fractions : sens et écritures », pas sous « Arithmétique » : le bilan 1 n'a pas de nœud
+  commun ; gardé sous « Arithmétique » (validé, 13 questions sur 19 y sont) en attendant l'avis de David.
