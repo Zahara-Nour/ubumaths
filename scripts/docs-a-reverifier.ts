@@ -124,7 +124,9 @@ export const summarize = ({ doc, verifie, files }: DocToReverify): ReverifyLine 
  *   la date de ses commits de branche n'est pas celle de son arrivée sur `main` (revue
  *   du 2026-12-13 : une PR écrite avant une revérification, mergée après, passait) ;
  * - `--no-renames` : un fichier renommé compte sous ses deux noms ;
- * - `core.quotePath=false` : un nom non ASCII reste lisible par les globs.
+ * - `core.quotePath=false` : un nom non ASCII reste lisible par les globs ;
+ * - `since` à minuit : une date seule, git la lit à l'heure courante (`--since=2026-12-01`
+ *   lancé à 13 h oubliait les commits du 1er avant 13 h ; test rouge l'après-midi).
  */
 export function readCommits(root: string, since: string): Commit[] {
 	return parseLog(
@@ -135,7 +137,7 @@ export function readCommits(root: string, since: string): Commit[] {
 			'--first-parent',
 			'--diff-merges=first-parent',
 			'--no-renames',
-			`--since=${since}`,
+			`--since=${since}T00:00:00`,
 			'--format=%x00%cs',
 			'--name-only',
 			'HEAD'
