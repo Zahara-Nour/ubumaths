@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée._
+_Mis à jour le 2026-12-13, 11 modèles publiés._
 
-- **État** : 11 brouillons rangés en prod, relecture validée par David (« je valide », aucun verdict « À revoir » en
-  base) ; `publier-lot` en simulation : 11 passent · **Prochaine action** : vérifier la publication en prod, puis
-  fichier des séries (`scripts/series/chapitres/2-…json`, ids lus en prod, dans un worktree), simulation, essai
-  local · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
-scripts/questions/2-series-arithmetique --publier` · **Pièges en cours** : modèle de chapitre en `draft`, lié à
-  aucune classe · **Worktree / branche** : aucun.
+- **État** : 11 neufs publiés en prod (C1 `5e7c28a2` … M2 `8f161127`), 8 publiés complétés ; composition validée
+  (`questions/series-seconde-arithmetique-composition.py`) · **Prochaine action** : fichier des séries
+  `scripts/series/chapitres/2-multiples-et-diviseurs.json` (worktree neuf, généré depuis la composition + ids lus en
+  prod ; neufs à placer dans leurs séries et dans les bilans : partie 1 → C2, C4, M1 ; partie 2 → C7, C9, M2 ;
+  `niveauxAcceptes: ["3"]`, Préparation `niveauxPreparation: ["5", "3"]`), simulation, essai local (skill
+  `series-chapitre` § 5) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié
+  à aucune classe ; C6, C7, M2 rangés sous des nœuds plus bas que la notion de leur série · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -204,3 +206,4 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
 - 2026-12-13 : `db:migrate` de David : « up to date » (migration déjà poussée par une autre session) ; prod lue :
   les 11 brouillons ont leur nœud et leur point. Relecture demandée à David.
 - 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 11 brouillons passent.
+- 2026-12-13 : `publier-lot --publier` lancé par David : 11/11 publiés (statut relu en base).
