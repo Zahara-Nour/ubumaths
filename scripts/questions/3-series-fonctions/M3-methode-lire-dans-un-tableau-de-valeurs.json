@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Méthode : lire une image ou des antécédents dans un tableau de valeurs",
+	"description": "Où lire dans un tableau de valeurs : l'image (ligne de x), les antécédents (ligne de f(x), tous) ; pièges : ligne inversée, un seul antécédent",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$ :\n\n$\\begin{array}{|l|c|c|c|c|c|c|} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ f(x) & 7 & 2 & -1 & 2 & 7 & 14 \\end{array}$\n\nComment lire l'**image** de $2$ ?\n\n```choix\n- Chercher $2$ dans la ligne de $x$ et lire le nombre en dessous\n- Chercher $2$ dans la ligne de $f(x)$ et lire le nombre au-dessus\n- Chercher $2$ dans la ligne de $f(x)$ et lire le premier nombre au-dessus seulement\n- On ne peut pas le savoir sans la formule de $f$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'image de $2$ est $f(2)$ : on cherche $2$ dans la ligne de $x$.",
+					"On lit en dessous : $f(2)=7$."
+				]
+			},
+			"hint": "La première ligne donne les nombres $x$, la seconde leurs images $f(x)$."
+		},
+		{
+			"statement": "Voici un tableau de valeurs d'une fonction $f$ :\n\n$\\begin{array}{|l|c|c|c|c|c|c|} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ f(x) & 7 & 2 & -1 & 2 & 7 & 14 \\end{array}$\n\nComment lire les **antécédents** de $2$ ?\n\n```choix\n- Chercher $2$ dans la ligne de $f(x)$ et lire **tous** les nombres au-dessus\n- Chercher $2$ dans la ligne de $x$ et lire le nombre en dessous\n- Chercher $2$ dans la ligne de $f(x)$ et lire le premier nombre au-dessus seulement\n- On ne peut pas le savoir sans la formule de $f$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les antécédents de $2$ sont les nombres $x$ tels que $f(x)=2$ : on cherche $2$ dans la ligne de $f(x)$.",
+					"Il apparaît deux fois : $-1$ et $1$ sont deux antécédents de $2$."
+				]
+			},
+			"hint": "La première ligne donne les nombres $x$, la seconde leurs images $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ligne de x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ligne inversée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ligne de f(x), tous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ligne inversée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

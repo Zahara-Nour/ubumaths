@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-040"
+	},
+	"title": "Cours : image et antécédents par une fonction",
+	"description": "Carte de cours : fonction, notation f : x ↦ f(x), image, antécédent ; une seule image, 0, 1 ou plusieurs antécédents",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une **fonction** ? Que signifient **image** et **antécédent** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **fonction** $f$ associe à chaque nombre $x$ **un seul** nombre, noté $f(x)$. On écrit $f : x \\mapsto f(x)$.",
+					"$f(x)$ est l'**image** de $x$ par $f$.",
+					"Si $f(a)=b$, on dit que $a$ est **un antécédent** de $b$ par $f$.",
+					"Un nombre a **une seule image**, mais il peut avoir **zéro, un ou plusieurs antécédents**.",
+					"Exemple : avec $f(x)=x^2$, $f(3)=9$ et $f(-3)=9$ : $9$ a deux antécédents, $3$ et $-3$."
+				]
+			},
+			"hint": "L'image se calcule à partir de $x$ ; l'antécédent, on le cherche à partir du résultat."
+		}
+	],
+	"testSpecs": []
+}

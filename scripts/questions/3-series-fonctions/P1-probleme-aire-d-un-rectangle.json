@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Problème : aire d'un rectangle de périmètre fixé",
+	"description": "Rectangle de périmètre 20 (ou 24) : A(x) = x(10 − x) ; calculer A(3), puis les deux antécédents de 21 avec le tableau (erreurs : priorités, périmètre, antécédent oublié)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle a un périmètre de $20$ cm. On note $x$ sa largeur, en cm. Son aire, en cm², est alors $A(x)=x(10-x)$.\n\nCalcule $A(3)$.\n\n$A(3)=?$\n\nVoici un tableau de valeurs de $A$ :\n\n| $x$ | $A(x)$ |\n|---|---|\n| $1$ | $9$ |\n| $2$ | $16$ |\n| $4$ | $24$ |\n| $5$ | $25$ |\n| $6$ | $24$ |\n| $7$ | $21$ |\n| $8$ | $16$ |\n| $9$ | $9$ |\n\nAvec ta réponse et le tableau, donne **tous** les antécédents de $21$ par $A$.\n\nL'ensemble des antécédents est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "21",
+					"expectedErrors": [
+						{
+							"answer": "27",
+							"message": "La formule est un produit : $x$ multiplie toute la parenthèse.",
+							"label": "Priorités"
+						},
+						{
+							"answer": "7",
+							"message": "Tu as calculé la longueur seulement : l'aire est largeur × longueur.",
+							"label": "Facteur x oublié"
+						},
+						{
+							"answer": "20",
+							"message": "Tu as calculé le périmètre du rectangle : on demande son aire.",
+							"label": "Périmètre"
+						}
+					]
+				},
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 3 ; 7 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{7\\}",
+							"message": "Ton calcul de la première question donne aussi un antécédent : il y en a deux.",
+							"label": "Antécédent calculé oublié"
+						},
+						{
+							"answer": "\\{3\\}",
+							"message": "Le tableau donne un antécédent ; ta réponse à la première question en donne un autre.",
+							"label": "Antécédent du tableau oublié"
+						},
+						{
+							"answer": "\\varnothing",
+							"message": "Les antécédents se cherchent dans la ligne des aires $A(x)$, pas dans celle de $x$.",
+							"label": "Ligne de x"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(3)=3\\times(10-3)=3\\times 7=\\textcolor{{{color:primary.0}}}{21}$.",
+					"Dans la ligne des aires, $21$ apparaît pour $x=7$ ; et $A(3)=21$ d'après le calcul.",
+					"Les antécédents de $21$ sont $\\textcolor{{{color:primary.0}}}{\\{3\\,;\\,7\\}}$."
+				]
+			},
+			"hint": "Remplace $x$ par sa valeur dans la formule ; pour les antécédents, cherche le nombre dans la ligne des aires, sans oublier ta réponse précédente."
+		},
+		{
+			"statement": "Un rectangle a un périmètre de $24$ cm. On note $x$ sa largeur, en cm. Son aire, en cm², est alors $A(x)=x(12-x)$.\n\nCalcule $A(4)$.\n\n$A(4)=?$\n\nVoici un tableau de valeurs de $A$ :\n\n| $x$ | $A(x)$ |\n|---|---|\n| $1$ | $11$ |\n| $2$ | $20$ |\n| $3$ | $27$ |\n| $5$ | $35$ |\n| $6$ | $36$ |\n| $7$ | $35$ |\n| $8$ | $32$ |\n| $9$ | $27$ |\n| $10$ | $20$ |\n| $11$ | $11$ |\n\nAvec ta réponse et le tableau, donne **tous** les antécédents de $32$ par $A$.\n\nL'ensemble des antécédents est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "32",
+					"expectedErrors": [
+						{
+							"answer": "44",
+							"message": "La formule est un produit : $x$ multiplie toute la parenthèse.",
+							"label": "Priorités"
+						},
+						{
+							"answer": "8",
+							"message": "Tu as calculé la longueur seulement : l'aire est largeur × longueur.",
+							"label": "Facteur x oublié"
+						},
+						{
+							"answer": "24",
+							"message": "Tu as calculé le périmètre du rectangle : on demande son aire.",
+							"label": "Périmètre"
+						}
+					]
+				},
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 4 ; 8 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{8\\}",
+							"message": "Ton calcul de la première question donne aussi un antécédent : il y en a deux.",
+							"label": "Antécédent calculé oublié"
+						},
+						{
+							"answer": "\\{4\\}",
+							"message": "Le tableau donne un antécédent ; ta réponse à la première question en donne un autre.",
+							"label": "Antécédent du tableau oublié"
+						},
+						{
+							"answer": "\\varnothing",
+							"message": "Les antécédents se cherchent dans la ligne des aires $A(x)$, pas dans celle de $x$.",
+							"label": "Ligne de x"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(4)=4\\times(12-4)=4\\times 8=\\textcolor{{{color:primary.0}}}{32}$.",
+					"Dans la ligne des aires, $32$ apparaît pour $x=8$ ; et $A(4)=32$ d'après le calcul.",
+					"Les antécédents de $32$ sont $\\textcolor{{{color:primary.0}}}{\\{4\\,;\\,8\\}}$."
+				]
+			},
+			"hint": "Remplace $x$ par sa valeur dans la formule ; pour les antécédents, cherche le nombre dans la ligne des aires, sans oublier ta réponse précédente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["21", "\\{3;7\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : ordre inverse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["21", "\\{7;3\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Priorités",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["27", "\\{3;7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule est un produit : $x$ multiplie toute la parenthèse."
+			}
+		},
+		{
+			"description": "Erreur : Facteur x oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "\\{3;7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la longueur seulement : l'aire est largeur × longueur."
+			}
+		},
+		{
+			"description": "Erreur : Périmètre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["20", "\\{3;7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre du rectangle : on demande son aire."
+			}
+		},
+		{
+			"description": "Erreur : Antécédent calculé oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["21", "\\{7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton calcul de la première question donne aussi un antécédent : il y en a deux."
+			}
+		},
+		{
+			"description": "Erreur : Antécédent du tableau oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["21", "\\{3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tableau donne un antécédent ; ta réponse à la première question en donne un autre."
+			}
+		},
+		{
+			"description": "Erreur : Ligne de x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["21", "\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les antécédents se cherchent dans la ligne des aires $A \\left( x \\right)$, pas dans celle de $x$."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["32", "\\{4;8\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : ordre inverse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["32", "\\{8;4\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Priorités",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["44", "\\{4;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule est un produit : $x$ multiplie toute la parenthèse."
+			}
+		},
+		{
+			"description": "Erreur : Facteur x oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8", "\\{4;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la longueur seulement : l'aire est largeur × longueur."
+			}
+		},
+		{
+			"description": "Erreur : Périmètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["24", "\\{4;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre du rectangle : on demande son aire."
+			}
+		},
+		{
+			"description": "Erreur : Antécédent calculé oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["32", "\\{8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton calcul de la première question donne aussi un antécédent : il y en a deux."
+			}
+		},
+		{
+			"description": "Erreur : Antécédent du tableau oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["32", "\\{4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tableau donne un antécédent ; ta réponse à la première question en donne un autre."
+			}
+		},
+		{
+			"description": "Erreur : Ligne de x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["32", "\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les antécédents se cherchent dans la ligne des aires $A \\left( x \\right)$, pas dans celle de $x$."
+			}
+		}
+	]
+}
