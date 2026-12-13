@@ -1,0 +1,70 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-107"
+	},
+	"title": "Méthode : placer un nombre au centième sur une droite graduée en dixièmes",
+	"description": "Choix de la démarche : placer 3,47 sur une droite graduée en dixièmes par un zoom entre 3,4 et 3,5",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "```line\nstart: 3\nend: 4\nstep: 0.1\nmajor: 10\nlabels: 3, 4\n```\n\nPour placer $3.47$ sur cette demi-droite graduée en dixièmes, que faire ?\n\n```choix\n- Agrandir l'intervalle entre $3.4$ et $3.5$ et le partager en $10$\n- Le placer sur la graduation $3.4$\n- Le placer sur la graduation $3.5$\n- Le placer au milieu de $3$ et de $4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3.4<3.47<3.5$ : le point est entre deux graduations, au centième près.",
+					"On **agrandit** (zoom) l'intervalle de $3.4$ à $3.5$ et on le partage en $10$ : chaque petit intervalle vaut $0.01$, et $3.47$ est à $\\textcolor{{{color:primary.0}}}{7}$ petits intervalles de $3.4$."
+				]
+			},
+			"hint": "Entre quelles graduations de dixième se trouve $3.47$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "zoom entre 3,4 et 3,5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sur 3,4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur 3,5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de 3 et 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

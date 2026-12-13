@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > décomposition",
+		"point": "6-102"
+	},
+	"title": "Cours : les rangs d'un nombre décimal, du millier au millième",
+	"description": "Carte de cours : tableau des rangs du millier au millième, liens entre unités, dixièmes, centièmes et millièmes",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quels sont les rangs d'un nombre décimal, du millier au millième ? Que vaut un rang par rapport à celui de droite ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **tableau des rangs** : … milliers, centaines, dizaines, **unités** | **dixièmes**, **centièmes**, **millièmes**. La virgule se place juste après le chiffre des unités.",
+					"$1$ unité $= 10$ dixièmes $= 100$ centièmes $= 1\\,000$ millièmes ; $1$ dixième $= 10$ centièmes ; $1$ centième $= 10$ millièmes.",
+					"**Chaque rang vaut $10$ fois celui qui est juste à sa droite.** Dans $3.47$ : $3$ unités, $4$ dixièmes, $7$ centièmes."
+				]
+			},
+			"hint": "Pense au tableau de numération, de part et d'autre de la virgule."
+		},
+		{
+			"statement": "Combien de dixièmes, de centièmes, de millièmes dans une unité ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **tableau des rangs** : … milliers, centaines, dizaines, **unités** | **dixièmes**, **centièmes**, **millièmes**. La virgule se place juste après le chiffre des unités.",
+					"$1$ unité $= 10$ dixièmes $= 100$ centièmes $= 1\\,000$ millièmes ; $1$ dixième $= 10$ centièmes ; $1$ centième $= 10$ millièmes.",
+					"**Chaque rang vaut $10$ fois celui qui est juste à sa droite.** Dans $3.47$ : $3$ unités, $4$ dixièmes, $7$ centièmes."
+				]
+			},
+			"hint": "Chaque rang vaut $10$ fois celui de droite."
+		}
+	],
+	"testSpecs": []
+}

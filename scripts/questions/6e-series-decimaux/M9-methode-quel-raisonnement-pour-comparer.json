@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Méthode : choisir le bon raisonnement pour comparer deux décimaux",
+	"description": "Choix du bon raisonnement : 4,7 et 4,25 ; 8,3 et 8,125 (pièges : partie décimale lue comme un entier, nombre de chiffres, « impossible »)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On compare $4.7$ et $4.25$. Quel raisonnement est juste ?\n\n```choix\n- $7$ dixièmes $>$ $2$ dixièmes, donc $4.7>4.25$\n- $25>7$, donc $4.25>4.7$\n- $4.25$ a plus de chiffres, donc $4.25>4.7$\n- On ne peut pas comparer : ils n'ont pas autant de chiffres après la virgule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parties entières égales : $4$. Dixièmes : $7>2$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{4.7>4.25}$. On peut écrire $4.7=4.70$ : $70$ centièmes $>25$ centièmes."
+				]
+			},
+			"hint": "Compare les chiffres rang par rang, en commençant par les dixièmes."
+		},
+		{
+			"statement": "On compare $8.3$ et $8.125$. Quel raisonnement est juste ?\n\n```choix\n- $3$ dixièmes $>$ $1$ dixième, donc $8.3>8.125$\n- $125>3$, donc $8.125>8.3$\n- $8.125$ a plus de chiffres, donc $8.125>8.3$\n- On ne peut pas comparer : ils n'ont pas autant de chiffres après la virgule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parties entières égales : $8$. Dixièmes : $3>1$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{8.3>8.125}$. On peut écrire $8.3=8.300$ : $300$ millièmes $>125$ millièmes."
+				]
+			},
+			"hint": "Compare les chiffres rang par rang, en commençant par les dixièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dixièmes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 25 > 7",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus de chiffres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dixièmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 125 > 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus de chiffres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

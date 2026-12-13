@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération",
+		"point": "6-104"
+	},
+	"title": "Méthode : reconnaître qu'une fraction est un nombre décimal",
+	"description": "Choix de la démarche : une fraction est décimale si elle est égale à une fraction de dénominateur 10, 100 ou 1 000 (7/20, 3/25)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si $\\dfrac{7}{20}$ est un nombre décimal, que chercher ?\n\n```choix\n- Une fraction égale de dénominateur $10$, $100$ ou $1\\,000$\n- Si le numérateur $7$ est pair\n- Si $20$ est un multiple de $10$\n- Si $7$ divisé par $20$ donne un nombre entier\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche une **fraction décimale** égale : $20\\times5=100$.",
+					"$\\dfrac{7}{20}=\\dfrac{35}{100}=\\textcolor{{{color:primary.0}}}{0.35}$ : c'est un nombre décimal."
+				]
+			},
+			"hint": "Un nombre décimal s'écrit avec une fraction de dénominateur $10$, $100$, $1\\,000$…"
+		},
+		{
+			"statement": "Pour savoir si $\\dfrac{3}{25}$ est un nombre décimal, que chercher ?\n\n```choix\n- Une fraction égale de dénominateur $10$, $100$ ou $1\\,000$\n- Si le numérateur $3$ est pair\n- Si $25$ est un multiple de $10$\n- Si $3$ divisé par $25$ donne un nombre entier\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche une **fraction décimale** égale : $25\\times4=100$.",
+					"$\\dfrac{3}{25}=\\dfrac{12}{100}=\\textcolor{{{color:primary.0}}}{0.12}$ : c'est un nombre décimal."
+				]
+			},
+			"hint": "Un nombre décimal s'écrit avec une fraction de dénominateur $10$, $100$, $1\\,000$…"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "fraction décimale égale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : numérateur pair",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiple de 10",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division entière",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "fraction décimale égale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : numérateur pair",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiple de 10",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division entière",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

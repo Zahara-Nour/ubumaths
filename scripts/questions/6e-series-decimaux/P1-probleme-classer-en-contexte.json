@@ -1,0 +1,145 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-110"
+	},
+	"title": "Problème : classer des sauts, des temps et des prix",
+	"description": "Comparer et ranger en contexte : saut en longueur (le plus loin), temps d'une course (du premier au dernier), prix au kilo (le moins cher)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Au saut en longueur, Léa a sauté $4.08$ m, Tom $4.8$ m et Inès $4.75$ m. Qui a sauté le plus loin ?\n\n```choix\n- Tom\n- Inès\n- Léa\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parties entières égales : $4$. Dixièmes : $0$ pour Léa, $8$ pour Tom, $7$ pour Inès.",
+					"$4.08<4.75<4.8$ : c'est $\\textcolor{{{color:primary.0}}}{\\text{Tom}}$ qui a sauté le plus loin."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes."
+		},
+		{
+			"statement": "Au $100$ m, Noé a couru en $12.35$ s, Sam en $12.4$ s et Zoé en $12.305$ s. Range-les du premier arrivé au dernier.\n\n```ranger\nsigne: aucun\n- Zoé ($12.305$ s)\n- Noé ($12.35$ s)\n- Sam ($12.4$ s)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le premier arrivé a le temps **le plus petit**.",
+					"Parties entières égales ; dixièmes : $3$, $3$ et $4$ ; centièmes de $12.305$ et $12.35$ : $0<5$.",
+					"$\\textcolor{{{color:primary.0}}}{12.305<12.35<12.4}$ : Zoé, puis Noé, puis Sam."
+				]
+			},
+			"hint": "Qui arrive le premier : le temps le plus grand ou le plus petit ?"
+		},
+		{
+			"statement": "Au marché, les pommes coûtent $2.9$ € le kilo, les poires $2.85$ € et les prunes $2.58$ €. Quel fruit est le moins cher au kilo ?\n\n```choix\n- Les prunes\n- Les pommes\n- Les poires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parties entières égales : $2$. Dixièmes : $9$, $8$ et $5$.",
+					"$2.58<2.85<2.9$ : $\\textcolor{{{color:primary.0}}}{\\text{les prunes}}$ sont les moins chères."
+				]
+			},
+			"hint": "Compare les prix rang par rang, en commençant par les unités."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Tom",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Inès (75 > 8)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Léa",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "prunes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pommes (9 < 85)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : poires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-108"
+	},
+	"title": "Méthode : trouver ce que vaut un petit intervalle d'une graduation",
+	"description": "Choix de la démarche, droite dessinée : valeur d'un petit intervalle = écart ÷ nombre d'intervalles (unité en 5, dixième en 10)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "```line\nstart: 2\nend: 3.4\nstep: 0.2\nmajor: 5\nlabels: 2, 3\n```\n\nSur cette demi-droite graduée, comment trouver ce que vaut un petit intervalle ?\n\n```choix\n- Diviser l'écart entre deux nombres écrits par le nombre de petits intervalles entre eux\n- Diviser l'écart entre deux nombres écrits par le nombre de traits entre eux\n- Un petit intervalle vaut toujours $0.1$\n- Prendre l'écart entre deux nombres écrits\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre $2$ et $3$, l'écart est $1$ et il y a $5$ petits intervalles (mais $6$ traits).",
+					"Un petit intervalle vaut $1\\div5=\\textcolor{{{color:primary.0}}}{0.2}$."
+				]
+			},
+			"hint": "Compte les petits intervalles, pas les traits, entre deux nombres écrits."
+		},
+		{
+			"statement": "```line\nstart: 0.3\nend: 0.42\nstep: 0.01\nmajor: 10\nlabels: 0.3, 0.4\n```\n\nSur cette demi-droite graduée, comment trouver ce que vaut un petit intervalle ?\n\n```choix\n- Diviser l'écart entre deux nombres écrits par le nombre de petits intervalles entre eux\n- Diviser l'écart entre deux nombres écrits par le nombre de traits entre eux\n- Un petit intervalle vaut toujours $0.1$\n- Prendre l'écart entre deux nombres écrits\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre $0.3$ et $0.4$, l'écart est $0.1$ et il y a $10$ petits intervalles.",
+					"Un petit intervalle vaut $0.1\\div10=\\textcolor{{{color:primary.0}}}{0.01}$."
+				]
+			},
+			"hint": "Compte les petits intervalles, pas les traits, entre deux nombres écrits."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "écart ÷ intervalles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écart ÷ traits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : toujours 0,1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : l'écart",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "écart ÷ intervalles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écart ÷ traits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : toujours 0,1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : l'écart",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,105 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > encadrement",
+		"point": "6-202"
+	},
+	"title": "Méthode : intercaler un nombre entre deux décimaux",
+	"description": "Choix de la démarche : intercaler entre 3,4 et 3,5, entre 7,25 et 7,26 (pièges : « ils se suivent », ajouter 1 au dernier chiffre)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver un nombre compris entre $3.4$ et $3.5$, que faire ?\n\n```choix\n- Les écrire $3.40$ et $3.50$, puis prendre un nombre entre les deux\n- C'est impossible : $3.4$ et $3.5$ se suivent\n- Ajouter $1$ au dernier chiffre de $3.4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3.4=3.40$ et $3.5=3.50$ : entre $40$ et $50$ centièmes, il y a $41$, $42$…",
+					"Par exemple $3.40<\\textcolor{{{color:primary.0}}}{3.45}<3.50$. Ajouter $1$ au dernier chiffre donne $3.5$, qui n'est pas **entre** les deux."
+				]
+			},
+			"hint": "Écris les deux nombres avec un chiffre de plus après la virgule."
+		},
+		{
+			"statement": "Pour trouver un nombre compris entre $7.25$ et $7.26$, que faire ?\n\n```choix\n- Les écrire $7.250$ et $7.260$, puis prendre un nombre entre les deux\n- C'est impossible : $7.25$ et $7.26$ se suivent\n- Ajouter $1$ au dernier chiffre de $7.25$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$7.25=7.250$ et $7.26=7.260$ : entre $250$ et $260$ millièmes, il y a $251$, $252$…",
+					"Par exemple $7.250<\\textcolor{{{color:primary.0}}}{7.253}<7.260$. Ajouter $1$ au dernier chiffre donne $7.26$, qui n'est pas **entre** les deux."
+				]
+			},
+			"hint": "Écris les deux nombres avec un chiffre de plus après la virgule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "zéros ajoutés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +1 au dernier chiffre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "zéros ajoutés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +1 au dernier chiffre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

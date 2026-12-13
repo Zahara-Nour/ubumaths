@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Méthode : trouver le nombre de dizaines, de centaines ou de dixièmes",
+	"description": "Choix de la démarche : nombre de dizaines ou de centaines d'un nombre, nombre de dixièmes d'un décimal (pièges : le seul chiffre du rang, compter les chiffres, arrondir)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver le **nombre de {{if:r==0|dizaines|centaines}}** dans $4\\,567.8$, que faire ?\n\n```choix\n- Garder tous les chiffres jusqu'à celui des {{if:r==0|dizaines|centaines}}\n- Lire seulement le chiffre des {{if:r==0|dizaines|centaines}}\n- Compter les chiffres du nombre\n- Arrondir le nombre {{if:r==0|à la dizaine|à la centaine}}\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $4\\,567.8$, le chiffre des {{if:r==0|dizaines est $6$|centaines est $5$}} : c'est **un seul** chiffre.",
+					"Le **nombre** de {{if:r==0|dizaines|centaines}} compte aussi celles que contiennent les rangs plus à gauche ({{if:r==0|centaines et milliers|milliers}}) : on garde tous les chiffres jusqu'à ce rang, $\\textcolor{{{color:primary.0}}}{{{if:r==0|456|45}}}$."
+				]
+			},
+			"hint": "« Le chiffre des … » est un seul chiffre ; « le nombre de … » compte tout ce qu'il y a jusqu'à ce rang."
+		},
+		{
+			"statement": "Pour trouver le **nombre de dixièmes** dans $3.47$, que faire ?\n\n```choix\n- Garder tous les chiffres jusqu'à celui des dixièmes, sans la virgule\n- Lire seulement le chiffre des dixièmes\n- Compter les chiffres après la virgule\n- Arrondir le nombre au dixième\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre des dixièmes de $3.47$ est $4$ : c'est un seul chiffre.",
+					"Une unité vaut $10$ dixièmes : $3$ unités et $4$ dixièmes font $\\textcolor{{{color:primary.0}}}{34}$ dixièmes. On garde tous les chiffres jusqu'aux dixièmes."
+				]
+			},
+			"hint": "« Le chiffre des … » est un seul chiffre ; « le nombre de … » compte tout ce qu'il y a jusqu'à ce rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "tous les chiffres jusqu'au rang",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : seul chiffre du rang",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compter les chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "centaines : tous les chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : seul chiffre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compter",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dixièmes : tous les chiffres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : seul chiffre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compter",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

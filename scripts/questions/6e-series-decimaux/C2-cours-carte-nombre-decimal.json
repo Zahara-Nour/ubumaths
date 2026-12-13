@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération",
+		"point": "6-104"
+	},
+	"title": "Cours : écriture fractionnaire et écriture à virgule d'un nombre décimal",
+	"description": "Carte de cours : fraction décimale et écriture à virgule, partie entière et partie décimale, un entier est un décimal",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un nombre décimal ? Quelles sont ses deux écritures ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **nombre décimal** peut s'écrire avec une **fraction décimale** (dénominateur $10$, $100$, $1\\,000$…) ou avec une **virgule** : $\\dfrac{347}{100}=3.47$.",
+					"Dans $3.47$, la **partie entière** est $3$ et la **partie décimale** est $0.47$ ($47$ centièmes).",
+					"Un **entier** est aussi un nombre décimal : $5=\\dfrac{50}{10}=5.0$."
+				]
+			},
+			"hint": "Pense aux fractions de dénominateur $10$, $100$, $1\\,000$."
+		},
+		{
+			"statement": "Dans $3.47$, quelle est la partie entière ? la partie décimale ? Un entier est-il un nombre décimal ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **nombre décimal** peut s'écrire avec une **fraction décimale** (dénominateur $10$, $100$, $1\\,000$…) ou avec une **virgule** : $\\dfrac{347}{100}=3.47$.",
+					"Dans $3.47$, la **partie entière** est $3$ et la **partie décimale** est $0.47$ ($47$ centièmes).",
+					"Un **entier** est aussi un nombre décimal : $5=\\dfrac{50}{10}=5.0$."
+				]
+			},
+			"hint": "La virgule sépare les deux parties."
+		}
+	],
+	"testSpecs": []
+}

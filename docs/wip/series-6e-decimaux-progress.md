@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 validée._
+_Mis à jour le 2026-12-13, lot écrit et essayé en local._
 
-- **État** : composition et phase 0 (20 modèles) validées par David · **Prochaine action** : écrire le lot dans ce
-  worktree (démarche d'`idees-rubrique` § 2 bis à 5 : générateur, `question:specs`, essai en base locale, page à
-  cocher), puis brouillons créés en prod par David · **En attente de David** : rien · **Pièges en cours** : 0
-  chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone (alerte de la page à cocher) ;
-  journal sur la branche (pas sur `main`) jusqu'au merge · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-decimaux`, `feat/series-6e-decimaux`.
+- **État** : 20 modèles écrits (`scripts/questions/6e-series-decimaux/`), specs vertes, essayés en base locale ;
+  branche poussée, sans PR · **Prochaine action** : après la création des brouillons en prod par David,
+  `migration-rangement.ts`, test, `security-auditor`, PR · **En attente de David** : (1) `create-questions
+--publier` sur le worktree (commande dans le dernier message) ; (2) compléter ou non les erreurs prévues de
+  23 modèles publiés au plus repris dans les séries (section « Lot des modèles : écriture ») · **Pièges en cours** : 0
+  chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ; journal sur la branche (pas sur
+  `main`) jusqu'au merge · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux`,
+  `feat/series-6e-decimaux`.
 
 ---
 
@@ -160,9 +162,32 @@ M6, M7, C8, M8, M9, P1, C10, M10, M11.
 
 « Je valide » : phase 0 validée telle quelle (20 modèles).
 
+## Lot des modèles : écriture (2026-12-13)
+
+- Générateur `docs/wip/questions/series-6e-decimaux.py` → `scripts/questions/6e-series-decimaux/` : **20** modèles,
+  `grades: ['6']`, brouillons, rangement = nœud du point (chemins relevés en prod). Simulation contre la prod : 20 à
+  créer, 0 déjà en base (titres libres).
+- Vérifié : `question:specs` 20/20 importables, sans avertissement ; `sonde-horloges` 0 problème (droites de M6,
+  M7) ; créés en base locale (copie dans le scratchpad) ; aperçu admin (`pnpm voir --compte admin --chrome`) de
+  M6, M7, P1, C3 : droites lisibles, virgules décimales, 0 erreur de console ; page à cocher : seules alertes
+  « sans point · sans nœud » (levées par la migration) et « bloc ranger non dessiné » (M2, M8, P1).
+- Ordre affiché des étapes à ranger (`ranger-attendus.ts`) : M2 et M8 `['3', '0', '1', '2']`, P1 v1
+  `['2', '0', '1']`.
+- Aucune case à saisie dans le lot (choix, vrai/faux, ranger, cartes) : pas d'erreur prévue à écrire, les pièges
+  sont les propositions fausses.
+- Corrigé en route : tirages de C3 resserrés à 2..9 (« $1$ dixièmes ») ; phrase fausse de M1 (« milliers et unités
+  de mille »).
+- **Question à David** — règle du 2026-12-13 (`series-chapitre` § 4) : un modèle publié repris dans une série et
+  sans erreur prévue se complète dans le même lot. Relevé en prod (cases comptées dans les
+  `blanks`, choix compris) : sur les 35 modèles publiés repris, **19 n'en ont aucune**, dont 5 sans case
+  (03c5df14, 0ce253ea, 92db5823, 9e3a862a, de29bf83) ; **9 n'en ont que sur une partie** de leurs cases
+  (36991abb, 8d7edbde, d7781eed, e75cb1a3, e76ab26f, 4bcbbaae, 2c5bae8f, 7deff4e0, 8adac6d1) ; 7 sont complets. Au
+  plus 23 modèles à compléter, moins les cases à choix (sans erreur prévue possible). La phase 0 validée ne le prévoyait pas.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
   page à cocher publiées.
 - 2026-12-13 : composition validée par David ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée ; copies non suivies du dépôt principal retirées (accord de David).
+- 2026-12-13 : lot écrit (20 modèles), specs vertes, essayé en base locale ; branche poussée.

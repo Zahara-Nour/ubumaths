@@ -1,0 +1,57 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > décomposition",
+		"point": "6-101"
+	},
+	"title": "Méthode : écrire en chiffres un nombre décimal donné en lettres",
+	"description": "Étapes à ranger : écrire en chiffres « trois mille quarante et une unités et cinq centièmes » (classes, zéro des centaines, rang des centièmes)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire en chiffres « trois mille quarante et une unités et cinq centièmes », range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Couper au mot « mille » : « trois mille » | « quarante et une unités » | « cinq centièmes ».\n- Écrire la classe des mille : $3$.\n- Écrire la classe des unités sur trois chiffres : $041$.\n- Écrire la partie décimale au bon rang, cinq centièmes : $05$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On découpe d'abord le nombre en classes, au mot « mille ».",
+					"Classe des mille : $3$ ; classe des unités sur **trois** chiffres : $041$ (le zéro des centaines ne s'oublie pas).",
+					"Cinq **centièmes** : $0$ dixième, $5$ centièmes. Le nombre s'écrit $\\textcolor{{{color:primary.0}}}{3\\,041.05}$."
+				]
+			},
+			"hint": "Commence par repérer le mot « mille », puis écris chaque classe sur trois chiffres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
