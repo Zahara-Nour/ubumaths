@@ -4,13 +4,12 @@
 
 _Mis à jour le 2026-12-13, après #3999._
 
-- **État** : #3999 mergée ; migration de rangement appliquée en prod par David (`db push --include-all`, une migration
-  plus récente d'une autre session était déjà passée) : 16 brouillons rangés et tagués, vérifié · **Prochaine
-  action** : relecture des 16 (validation 4), puis publication par David, puis fichier des séries
-  `T_SPE-convexite.json` dans un nouveau worktree · **En attente de David** : relecture dans
-  `/dev/modeles?noeud=T_SPE&statut=draft` (seuls brouillons T_SPE de la prod) · **Pièges en cours** :
-  `update-published-questions` à lancer depuis le worktree (chemin relatif) ; relancer `migration-rangement.ts` écrit
-  une seconde migration · **Worktree / branche** : retirés.
+- **État** : 16 brouillons rangés et tagués en prod ; **relecture validée par David** (validation 4, 2026-12-13) ;
+  `publier-lot` simulé : 16 passent · **Prochaine action** : fichier des séries `T_SPE-convexite.json` dans un
+  nouveau worktree · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
+scripts/questions/tspe-series-convexite --publier` · **Pièges en cours** : `update-published-questions` à lancer
+  depuis le worktree (chemin relatif) ; relancer `migration-rangement.ts` écrit une seconde migration ·
+  **Worktree / branche** : retirés.
 
 ---
 
@@ -217,3 +216,7 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/update
   refusé (diff > 20 000 lignes) → contrôles lus, `gh pr merge --merge`, MERGED.
 - Une seconde exécution de `migration-rangement.ts` (pour recompter) a écrit un doublon non suivi
   (`20261213133734_…`), identique ; jamais commité.
+
+## Relecture (2026-12-13)
+
+- David : « je valide la relecture » (validation 4). `publier-lot` simulé : 16 brouillons passent le contrôle.
