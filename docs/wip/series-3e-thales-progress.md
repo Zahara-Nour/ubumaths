@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée._
+_Mis à jour le 2026-12-13, fichier des séries écrit._
 
-- **État** : 15 brouillons rangés, tagués, relus (« je valide ») ; `publier-lot` en simulation : 15 passent ·
-  **Prochaine action** : après la publication, vérifier les 15 `published`, puis générer le fichier des séries
-  (`scripts/series/chapitres/3-…json`, script `questions/series-3e-thales-fichier.py`), simulation prod, essai local,
-  PR · **En attente de David** : `publier-lot.ts --dir …/scripts/questions/3-series-thales --publier` ·
-  **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** : aucun.
+- **État** : 15/15 modèles publiés ; fichier des séries `scripts/series/chapitres/3-thales.json` (10 séries + 2 de
+  Préparation, 72 questions), simulation prod : 12 prêtes ; essai local fait ; PR ouverte · **Prochaine action** :
+  CI verte → merge, puis écriture en prod par David, vérifier en prod, archiver le journal (chantier clos) · **En
+  attente de David** : `creer-series-chapitre.ts --fichier …/3-thales.json --publier` après le merge ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-thales-fichier`,
+  `data/series-3e-thales-fichier`.
 
 ---
 
@@ -144,3 +145,10 @@ partie 2 → C4, M5, M6, M7, A1.
   longueurs » / 3-022, 3-059, 3-060 ; 6 « réciproque » / 3-055). Relecture demandée.
 - 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 15
   brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
+- 2026-12-13 : 15/15 publiés par David. Fichier des séries généré
+  ([`questions/series-3e-thales-fichier.py`](questions/series-3e-thales-fichier.py)) : 12 séries (10 du bloc + 2 de
+  Préparation), 72 questions ; série « réciproque » sans groupe titrée « Réciproque et contraposée ». Simulation prod :
+  12 prêtes, 0 refus. Essai local (modèle « Thalès 3e (essai) » lié au chapitre du même nom dans « 3e (essai) » ;
+  section « Préparation » du modèle insérée, diffusée d'elle-même dans le chapitre ; 15 brouillons locaux publiés ;
+  `210bffdd`, absent en local, retiré de la copie) : 12 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
+  côté prof (ordinateur) : Préparation (2 séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console.
