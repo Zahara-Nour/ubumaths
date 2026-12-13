@@ -4,11 +4,10 @@
 
 _Mis à jour le 2026-12-13, avant la première PR._
 
-- **État** : découpage et composition proposés (validations 1 et 2 réunies), page à cocher publiée ·
-  **Prochaine action** : réponse de David aux 3 questions ci-dessous, puis phase 0 du lot (13 modèles) ·
-  **En attente de David** : validation de la composition et des questions 1 à 3 · **Pièges en cours** : ln
-  n'est vu qu'au ch. 4 (variations à écarter, cf. question 1) · **Worktree / branche** : aucun (journal sur
-  `main`) ; worktree `../ubumaths-wt-series-tcomp-continuite` au premier fichier hors `docs/`.
+- **État** : composition validée (38 séries), questions 1 à 3 « oui » ; phase 0 du lot (13 modèles) proposée ·
+  **Prochaine action** : PR d'outil « variations retenues » (`versLigneSerie`), puis, phase 0 validée, écriture
+  du lot · **En attente de David** : validation de la phase 0 · **Pièges en cours** : ln n'est vu qu'au ch. 4 ·
+  **Worktree / branche** : `../ubumaths-wt-series-tcomp-continuite`, `feat/series-variations-retenues` (outil).
 
 ---
 
@@ -62,6 +61,92 @@ vrai/faux), méthode « quelle formule », tableau de variation complet, méthod
 3. Préparation « Dérivées et variations (rappels de 1re) », 10 questions, `niveauxPreparation: ["1_SPE"]` ?
    Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« oui » au message qui reprenait la composition et les trois recommandations : composition validée ;
+**1. oui** (outil « variations retenues », petite PR avant le fichier des séries) ; **2. oui**
+(`niveauxAcceptes: ["1_SPE", "T_SPE"]`) ; **3. oui** (Préparation « Dérivées et variations (rappels de 1re) »,
+`niveauxPreparation: ["1_SPE"]`).
+
+## Outil : variations retenues dans le fichier des séries
+
+`versLigneSerie` (`scripts/lib/serie-fichier.ts`) transmet `variations` quand la ligne du fichier en porte.
+Lignes concernées : `bb7dc033` [0, 1, 3], `b838be78` [0], `9eec2c3e` [0, 1, 2] (numéros depuis 0).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+13 modèles neufs, en brouillon, `grades: ['T_COMP']`, **un point par modèle** (tous des points de Tle comp.).
+Formes : **Cours** = cartes (`courseCard`, chacune un modèle à part, non évaluable) et vrai/faux ; **Méthodes** =
+choix **simple** de la démarche, sans calcul, ou étapes à ranger ; **Applications** = cases. Aucune limite
+formelle, aucun ln, aucune forme indéterminée à lever, raisons et paramètres tirés pour éviter ±1 dans les
+écritures. Chaque variation a un coup de pouce ; chaque case d'écriture mathématique, ses erreurs prévues. Titres
+distincts des modèles de la prod. Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls
+admin et prof).
+
+**A. Limites et asymptotes · Cours** (S3, → 4)
+
+1. Carte « limite finie ℓ en +∞ ou −∞ → asymptote horizontale y = ℓ ; limite infinie (+∞ ou −∞) quand x tend
+   vers a → asymptote verticale x = a ; exemple lu sur la courbe de 2 + 1/(x − 1) » — TCOMP-219
+2. Vrai ou faux : « lim f = 3 en +∞, donc la droite x = 3 est asymptote » (faux, y = 3) ; « lim f = +∞ quand x
+   tend vers 2, donc la droite x = 2 est asymptote » (vrai) ; « une courbe ne coupe jamais son asymptote
+   horizontale » (faux, contre-exemple dessiné) (3 var.) ×3 — TCOMP-219
+
+**B. Calculer des limites · Méthodes** (S6, → 3)
+
+1. Quelle démarche pour cette limite ? limite d'une fonction de référence (eˣ en −∞) ; somme ou produit, par
+   les opérations (3 + 2/x², x³ + √x) ; quotient dont le dénominateur tend vers 0 → étudier le signe du
+   dénominateur (5/(x − 2) en 2 à droite) ; modèle en contexte a + b·e^(−kt) → e^(−kt) tend vers 0 (choix simple,
+   4 var.) ×3 — TCOMP-230
+
+**C. Exploiter le tableau de variation · Méthodes** (S15, + `8f1bf0e5` ×2, `1cebdc08` ×2 → 6)
+
+1. Résoudre f(x) ⩽ k (puis f(x) ⩾ k) avec le tableau : repérer dans le tableau les solutions de f(x) = k,
+   lire sur quels intervalles f est sous k (au-dessus), écrire la réunion d'intervalles, vérifier les crochets
+   (étapes à ranger, 2 var.) ×2 — TCOMP-234
+
+**D. Encadrer une solution · Méthodes** (S17, → 2)
+
+1. Balayage, dichotomie ou Newton : « on calcule f au pas 0,1 puis 0,01 et on repère le changement de signe »
+   (balayage) ; « on coupe l'intervalle en deux et on garde la moitié où f change de signe » (dichotomie) ; « on
+   suit la tangente jusqu'à l'axe des abscisses » (Newton) (choix simple, 3 var.) ×2 — TCOMP-235
+
+**E. Fonction réciproque · Cours** (S20, + `b52763c5` ×4 → 5)
+
+1. Carte « f continue et strictement monotone sur I → fonction réciproque g : g(y) = x ⟺ f(x) = y ; les courbes
+   de f et de g sont symétriques par rapport à la droite y = x ; carré sur [0 ; +∞[ et racine carrée, exp et
+   ln » — TCOMP-223
+
+**F. Dériver une composée · Cours et Méthodes** (S22, S23, → 4 et 3)
+
+1. Carte « (f(ax + b))′ = a·f′(ax + b) ; (e^u)′ = u′·e^u ; (u²)′ = 2u′·u ; exemples (3x − 1)⁴, e^(x²), (x² + 1)² »
+   — TCOMP-229
+2. Vrai ou faux : « (e^(3x))′ = e^(3x) » (faux, 3e^(3x)) ; « ((2x + 1)²)′ = 2(2x + 1) » (faux, 4(2x + 1)) ;
+   « (e^(x²))′ = 2x·e^(x²) » (vrai) (3 var.) ×3 — TCOMP-229
+3. Quelle formule pour dériver cette fonction ? f(ax + b) ((2x − 5)³, √(3x + 1)) ; e^u (e^(x² − x)) ; u²
+   ((x² + 3)²) ; produit (x·eˣ) ; quotient (eˣ/(x + 1)) (choix simple, 5 var.) ×3 — TCOMP-229
+
+**G. Étudier une fonction · Applications** (S27, + `f61ddbbb` ×3 → 6)
+
+1. Dresser le tableau de variation complet, limites comprises (cases du tableau : abscisse de l'extremum,
+   signe de f′, extremum, limites) : f(x) = e^(x − a) + e^(a − x) (minimum 2 en a, +∞ aux deux bornes) ;
+   f(x) = c + k·e^(−(x − a)²), k > 0 (maximum c + k en a, limite c aux deux bornes, coup de pouce « e^(−X) tend
+   vers 0 quand X tend vers +∞ ») ; f(x) = c + k/(x² + 1) (maximum c + k en 0, limite c) (3 var.) ×3 — TCOMP-231
+
+**H. Équations et inéquations avec exp** (S33 Méthodes → 2 ; S34 Applications, + `7179a3b5` ×2, `d73d7929` ×2,
+`6a5e58da` ×2 → 10)
+
+1. Résoudre e^u × e^v = e^w (ou ⩽) : regrouper avec l'équation fonctionnelle (e^(u + v)), écrire e^A = e^B
+   (e^A ⩽ e^B), conclure A = B (A ⩽ B, exp est croissante), résoudre (étapes à ranger, 2 var. : équation,
+   inéquation) ×2 — TCOMP-237
+2. Résoudre après transformation : e^(2x) × e^a = e^(x + b) ; eˣ / e^(c − x) = e^d ; (eˣ)² = e^(x + b) (case,
+   solution entière ou fraction, 3 var.) ×2 — TCOMP-237
+3. Résoudre après transformation : e^(3x) × e^(−a) ⩾ e^(x + b) ; eˣ / e^(c − x) < 1 (intervalle, 2 var.) ×2 —
+   TCOMP-344
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, B1 ; partie 2 → C1, D1 ;
+partie 3 → F2, F3, G1, H1, H2, H3.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
+- 2026-12-13 : composition et questions 1 à 3 validées (« oui ») ; phase 0 du lot proposée ; PR d'outil « variations retenues ».
