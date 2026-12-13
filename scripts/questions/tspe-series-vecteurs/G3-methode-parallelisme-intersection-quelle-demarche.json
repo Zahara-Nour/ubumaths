@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-551"
+	},
+	"title": "Méthode : parallélisme et intersection dans l'espace : quelle démarche",
+	"description": "Choisir la démarche : droite parallèle à un plan, plans parallèles, droites non coplanaires, intersection de deux plans",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour montrer qu'une droite $(d)$ est parallèle à un plan $P$, on peut… (On ne mène pas la preuve.)\n\n```choix\n- trouver une droite de $P$ parallèle à $(d)$.\n- trouver un point commun à $(d)$ et à $P$.\n- montrer que $(d)$ coupe deux droites de $P$.\n- montrer que $(d)$ n'est parallèle à aucune droite de $P$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une droite parallèle à une droite d'un plan est parallèle à ce plan.",
+					"Un point commun montrerait au contraire que $(d)$ coupe $P$ ou y est contenue."
+				]
+			},
+			"hint": "Ramène la question à des droites : celles du plan, ou celles des deux plans."
+		},
+		{
+			"statement": "Pour montrer que deux plans $P$ et $Q$ sont parallèles, on peut… (On ne mène pas la preuve.)\n\n```choix\n- trouver deux droites **sécantes** de $P$ parallèles chacune à $Q$.\n- trouver une seule droite de $P$ parallèle à $Q$.\n- trouver deux droites parallèles de $P$ parallèles à $Q$.\n- trouver un point commun à $P$ et à $Q$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si deux droites sécantes de $P$ sont parallèles à $Q$, alors $P$ et $Q$ sont parallèles.",
+					"Une seule droite, ou deux droites parallèles, ne suffisent pas : des plans sécants en contiennent aussi."
+				]
+			},
+			"hint": "Ramène la question à des droites : celles du plan, ou celles des deux plans."
+		},
+		{
+			"statement": "Pour montrer que deux droites $(d)$ et $(d')$ sont non coplanaires, on peut… (On ne mène pas la preuve.)\n\n```choix\n- supposer qu'elles sont dans un même plan et aboutir à une contradiction.\n- montrer qu'elles n'ont aucun point commun.\n- montrer que leurs vecteurs directeurs ne sont pas colinéaires.\n- montrer qu'elles sont orthogonales.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ni « aucun point commun » (elles pourraient être parallèles), ni « directions différentes » (elles pourraient être sécantes) ne suffit seul.",
+					"On raisonne **par l'absurde** : si elles étaient coplanaires, on arriverait à une contradiction."
+				]
+			},
+			"hint": "Ramène la question à des droites : celles du plan, ou celles des deux plans."
+		},
+		{
+			"statement": "Deux plans $P$ et $Q$ sont sécants. Pour trouver leur droite d'intersection, on peut… (On ne mène pas la preuve.)\n\n```choix\n- trouver deux points distincts communs à $P$ et à $Q$ : la droite qui les joint.\n- trouver un seul point commun à $P$ et à $Q$.\n- trouver un vecteur qui dirige les deux plans.\n- chercher leur point d'intersection.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intersection de deux plans sécants est une **droite** : deux points la déterminent.",
+					"Un seul point ne suffit pas, et deux plans ne se coupent jamais en un seul point."
+				]
+			},
+			"hint": "Ramène la question à des droites : celles du plan, ou celles des deux plans."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "droite de P parallèle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : point commun",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coupe deux droites",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "deux sécantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point commun",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "par l'absurde",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun point commun",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : orthogonales",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "deux points communs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un point d'intersection",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-331"
+	},
+	"title": "Cours : plans de l'espace et vecteurs coplanaires",
+	"description": "Carte de cours : plan défini par un point et deux vecteurs non colinéaires, direction, plans parallèles, vecteurs et points coplanaires",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quels éléments déterminent un plan de l'espace ? Qu'est-ce que sa direction ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un plan est déterminé par **un point $A$ et deux vecteurs non colinéaires** $\\vec{u}$, $\\vec{v}$ : c'est l'ensemble des points $M$ tels que $\\overrightarrow{AM}=s\\,\\vec{u}+t\\,\\vec{v}$, $s$ et $t$ réels.",
+					"Le couple $(\\vec{u},\\vec{v})$ donne la **direction** du plan. Deux plans sont **parallèles** si et seulement s'ils ont la même direction.",
+					"Trois vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ ($\\vec{u}$, $\\vec{v}$ non colinéaires) sont **coplanaires** si et seulement si $\\vec{w}=a\\vec{u}+b\\vec{v}$.",
+					"Quatre points $A$, $B$, $C$, $D$ sont **coplanaires** si et seulement si $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$ le sont."
+				]
+			},
+			"hint": "Un point, et deux directions."
+		},
+		{
+			"statement": "Quand trois vecteurs sont-ils coplanaires ? et quatre points ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un plan est déterminé par **un point $A$ et deux vecteurs non colinéaires** $\\vec{u}$, $\\vec{v}$ : c'est l'ensemble des points $M$ tels que $\\overrightarrow{AM}=s\\,\\vec{u}+t\\,\\vec{v}$, $s$ et $t$ réels.",
+					"Le couple $(\\vec{u},\\vec{v})$ donne la **direction** du plan. Deux plans sont **parallèles** si et seulement s'ils ont la même direction.",
+					"Trois vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ ($\\vec{u}$, $\\vec{v}$ non colinéaires) sont **coplanaires** si et seulement si $\\vec{w}=a\\vec{u}+b\\vec{v}$.",
+					"Quatre points $A$, $B$, $C$, $D$ sont **coplanaires** si et seulement si $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$ le sont."
+				]
+			},
+			"hint": "L'un des vecteurs s'écrit avec les deux autres."
+		}
+	],
+	"testSpecs": []
+}

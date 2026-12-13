@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-550"
+	},
+	"title": "Cours : vrai ou faux sur les vecteurs directeurs et la colinéarité",
+	"description": "Vrai ou faux : nombre de vecteurs directeurs, multiple d'un vecteur directeur, droites parallèles, vecteur nul",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une droite de l'espace a un seul vecteur directeur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si $\\vec{u}$ dirige une droite, $2\\vec{u}$, $-\\vec{u}$, $\\dfrac{1}{3}\\vec{u}$… la dirigent aussi : tout vecteur **non nul colinéaire** à $\\vec{u}$ convient."
+				]
+			},
+			"hint": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre."
+		},
+		{
+			"statement": "Si $\\vec{u}$ dirige la droite $d$, alors $3\\vec{u}$ dirige aussi $d$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$3\\vec{u}$ est non nul et colinéaire à $\\vec{u}$ : il a la même direction."
+				]
+			},
+			"hint": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre."
+		},
+		{
+			"statement": "Deux droites parallèles ont des vecteurs directeurs colinéaires.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux droites sont parallèles si et seulement si elles ont la même direction : leurs vecteurs directeurs sont colinéaires."
+				]
+			},
+			"hint": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre."
+		},
+		{
+			"statement": "Le vecteur nul est colinéaire à tout vecteur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\vec{0}=0\\times\\vec{u}$ pour tout vecteur $\\vec{u}$ : il est colinéaire à $\\vec{u}$.",
+					"C'est pourquoi un vecteur directeur doit être **non nul**."
+				]
+			},
+			"hint": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

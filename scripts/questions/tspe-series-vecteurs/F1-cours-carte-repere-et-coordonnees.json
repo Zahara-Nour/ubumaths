@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coordonnées",
+		"point": "TSPE-332"
+	},
+	"title": "Cours : repère de l'espace et coordonnées",
+	"description": "Carte de cours : repère de l'espace, coordonnées d'un point, d'un vecteur AB, du milieu",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un repère de l'espace ? Que sont les coordonnées d'un point ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **repère** de l'espace $(O\\,;\\,\\vec{i},\\vec{j},\\vec{k})$ : un point $O$ et une base.",
+					"$M$ a pour coordonnées $(x\\,;\\,y\\,;\\,z)$ si $\\overrightarrow{OM}=x\\,\\vec{i}+y\\,\\vec{j}+z\\,\\vec{k}$ (abscisse, ordonnée, cote).",
+					"$\\overrightarrow{AB}$ a pour coordonnées $\\left(x_B-x_A\\,;\\,y_B-y_A\\,;\\,z_B-z_A\\right)$.",
+					"Le **milieu** de $[AB]$ a pour coordonnées $\\left(\\dfrac{x_A+x_B}{2}\\,;\\,\\dfrac{y_A+y_B}{2}\\,;\\,\\dfrac{z_A+z_B}{2}\\right)$. On calcule avec les coordonnées comme dans le plan."
+				]
+			},
+			"hint": "Un point d'origine et une base."
+		},
+		{
+			"statement": "Comment calcule-t-on les coordonnées de $\\overrightarrow{AB}$ ? celles du milieu de $[AB]$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **repère** de l'espace $(O\\,;\\,\\vec{i},\\vec{j},\\vec{k})$ : un point $O$ et une base.",
+					"$M$ a pour coordonnées $(x\\,;\\,y\\,;\\,z)$ si $\\overrightarrow{OM}=x\\,\\vec{i}+y\\,\\vec{j}+z\\,\\vec{k}$ (abscisse, ordonnée, cote).",
+					"$\\overrightarrow{AB}$ a pour coordonnées $\\left(x_B-x_A\\,;\\,y_B-y_A\\,;\\,z_B-z_A\\right)$.",
+					"Le **milieu** de $[AB]$ a pour coordonnées $\\left(\\dfrac{x_A+x_B}{2}\\,;\\,\\dfrac{y_A+y_B}{2}\\,;\\,\\dfrac{z_A+z_B}{2}\\right)$. On calcule avec les coordonnées comme dans le plan."
+				]
+			},
+			"hint": "Comme dans le plan, avec une coordonnée de plus."
+		}
+	],
+	"testSpecs": []
+}

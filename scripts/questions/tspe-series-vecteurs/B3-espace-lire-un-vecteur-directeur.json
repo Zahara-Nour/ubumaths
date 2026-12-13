@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-328"
+	},
+	"title": "Espace : lire un vecteur directeur d'une droite sur un cube",
+	"description": "Sur un cube, choisir un vecteur directeur d'une arête, d'une diagonale de face, d'une grande diagonale (pièges : autre direction, sens opposé qui convient)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AB)\n```\n\nLequel de ces vecteurs est un vecteur directeur de la droite $(AB)$ ?\n\n```choix\n- $\\overrightarrow{HG}$\n- $\\overrightarrow{AD}$\n- $\\overrightarrow{FB}$\n- $\\overrightarrow{AG}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$EFGH$ est la face du dessus : $\\overrightarrow{HG}=\\overrightarrow{EF}=\\overrightarrow{AB}$.",
+					"$\\textcolor{{{color:primary.0}}}{\\overrightarrow{HG}}$ est non nul et égal à $\\overrightarrow{AB}$ : il dirige $(AB)$. Les autres n'ont pas la direction de $(AB)$."
+				]
+			},
+			"hint": "Cherche, parmi les propositions, un vecteur qui a la même direction que la droite : parallèle à elle, dans un sens ou dans l'autre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AC)\n```\n\nLequel de ces vecteurs est un vecteur directeur de la droite $(AC)$ ?\n\n```choix\n- $\\overrightarrow{EG}$\n- $\\overrightarrow{BD}$\n- $\\overrightarrow{AG}$\n- $\\overrightarrow{EC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AEGC$ est un rectangle : $\\overrightarrow{EG}=\\overrightarrow{AC}$.",
+					"$\\textcolor{{{color:primary.0}}}{\\overrightarrow{EG}}$ dirige $(AC)$. $\\overrightarrow{BD}$ est l'autre diagonale de la face : sa direction est différente."
+				]
+			},
+			"hint": "Cherche, parmi les propositions, un vecteur qui a la même direction que la droite : parallèle à elle, dans un sens ou dans l'autre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AG)\n```\n\nLequel de ces vecteurs est un vecteur directeur de la droite $(AG)$ ?\n\n```choix\n- $\\overrightarrow{GA}$\n- $\\overrightarrow{EC}$\n- $\\overrightarrow{AC}$\n- $\\overrightarrow{BH}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{GA}=-\\overrightarrow{AG}$ : il est non nul et colinéaire à $\\overrightarrow{AG}$.",
+					"$\\textcolor{{{color:primary.0}}}{\\overrightarrow{GA}}$ dirige $(AG)$ : le sens ne compte pas. $\\overrightarrow{EC}$ et $\\overrightarrow{BH}$ dirigent les autres grandes diagonales."
+				]
+			},
+			"hint": "Cherche, parmi les propositions, un vecteur qui a la même direction que la droite : parallèle à elle, dans un sens ou dans l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "HG",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AD",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : FB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AG",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "EG",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : BD",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AG",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : EC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "GA",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : EC",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AC",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : BH",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
