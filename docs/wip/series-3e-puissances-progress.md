@@ -157,3 +157,4 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   Migration de rangement générée (3-004 → « définition », 3-005 → « produit de puissances », 3-052 → « quotient de
   puissances », 3-006 et 3-007 → « notation scientifique ») ; `migrations-rangement-tags.test.ts` vert avec (514
   passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique aux migrations sœurs, additive, aucun accès élargi).
