@@ -861,7 +861,8 @@ Répétition espacée FSRS greffée sur les modèles de questions. Détail : [sr
 Accès : l'élève gère ses paquets **non assignés et non automatiques** ; il ne crée ni ne transforme un
 paquet assigné, automatique ou copié (policies RESTRICTIVE `srs_decks_paquets_serveur_*`) — ces
 paquets passent par le client service (`ensureProgrammeDeck`, `src/lib/server/srs/programme-deck.ts`,
-et `src/routes/api/srs/decks/[id]/assign`). `srs_card_stats` : l'élève **lit** sa mémoire, le
+et `src/routes/api/srs/decks/[id]/assign`). La carte d'un paquet Programme est posée par la fonction
+`srs_ensure_programme_card` (`service_role` seul, migration `20261213110924`), seulement si elle manque. `srs_card_stats` : l'élève **lit** sa mémoire, le
 professeur celle de ses élèves (`is_my_student`, migration `20261021173000`, pour les siestes de la
 [Chatterie vue par le prof](mathoux.md#vue-du-professeur) ; avant, seulement des élèves à qui il
 avait assigné un paquet) ; **seul le serveur écrit**

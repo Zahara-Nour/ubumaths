@@ -2,23 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3977._
+_Mis à jour le 2026-12-13, pendant la PR du doublon (pas encore mergée)._
 
-- **État** : mesure faite ; **C mergée (#3977)** : profil lu une fois par requête (`requireAuth`
-  réutilise celui du hook), relecture élève 6 → 4 appels, tableau du prof 9 → 4. Pas en prod
-  (aucun `deploy:prod` demandé).
-- **Prochaine action** : le doublon des cartes de révision, par une fonction en base réservée au
-  serveur (`insert … on conflict … do nothing` sur l'index partiel `uq_srs_cards_deck_template`) :
-  nouveau worktree `ubumaths-wt-grand-prix-requetes` depuis `origin/main`, tests d'intégration
-  rouges sans la migration, `security-auditor`. Puis A, puis remesurer.
-- **En attente de David** : rien. Question d'accès du doublon tranchée le 2026-12-13 (serveur
-  seul, personne ne lit ni n'écrit rien de plus). Report des cartes à la fin de la course : à
-  décider APRÈS la mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
+- **État** : mesure faite ; C mergée (#3977) ; **doublon des cartes de révision : PR ouverte**
+  (branche `perf/grand-prix-requetes-doublon`) : fonction en base `srs_ensure_programme_card`,
+  serveur seul, appelée par `ensureProgrammeDeckCard`. Rien en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : merger la PR du doublon (CI verte), `pnpm db:migrate` depuis `main` si
+  les 4 conditions tiennent (`migration list --linked` avant : une autre migration en attente →
+  stop). Puis A (une seule fonction en base par réponse), puis remesurer.
+- **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
+  mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Un test
-  serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals` (79 tests
-  rouges en CI sur #3977) : lancer la suite serveur ENTIÈRE avant d'ouvrir une PR qui touche
-  l'auth. L'upsert PostgREST sur l'index partiel reste à essayer sur la pile de test.
-- **Worktree / branche** : aucun (retiré après #3977).
+  serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals` : lancer
+  la suite serveur ENTIÈRE avant d'ouvrir une PR qui touche l'auth.
+- **Worktree / branche** : `ubumaths-wt-grand-prix-requetes` / `perf/grand-prix-requetes-doublon`.
 
 ## Pourquoi
 
@@ -137,3 +134,17 @@ alors la décision sur le report à la fin de la course.
    Architecture et sécurité → **décision de David**, plus tard.
 
 Recommandation de départ : mesurer, puis 1 et 2.
+
+## Doublon des cartes de révision (2026-12-13)
+
+- **Essai de l'upsert de l'API sur la pile de test** : `on_conflict=deck_id,template_id` échoue en
+  `42P10` (aucune contrainte ne correspond : l'index est partiel). La fonction en base est donc
+  nécessaire ; l'essai reste dans le test d'intégration.
+- **Fait** : migration `20261213110924_srs_carte_programme_sans_doublon` (additive) : fonction
+  `srs_ensure_programme_card(p_deck_id, p_template_id)`, `security invoker`, exécutable par
+  `service_role` seul, qui refuse un paquet qui n'est pas un paquet Programme et rend vrai (carte
+  posée) ou faux (déjà là). `ensureProgrammeDeckCard` l'appelle au lieu d'insérer.
+- **Preuve rouge** : `tests/integration/srs-carte-programme-sans-doublon.test.ts`, 3 tests rouges
+  sans la migration (fonction absente), 5 verts avec.
+- **Effet attendu** : même nombre d'appels par réponse, mais plus d'insertion en échec ni de ligne
+  d'erreur dans le journal de la base. À confirmer à la prochaine mesure.
