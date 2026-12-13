@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, PR #4039 ouverte._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée (16 neufs, 20 publiés à compléter) ·
-  **Prochaine action** : après le « oui », worktree, lot écrit, specs, essai local · **En attente de David** : la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
-  **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : lot écrit (16 neufs, 20 publiés complétés), PR #4039 · **Prochaine action** : après le merge, David crée
+  les brouillons et met à jour les publiés (commandes dans le Journal), puis migration de rangement · **En attente de
+  David** : les deux écritures en prod après le merge · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
+  **Worktree / branche** : `ubumaths-wt-series-seconde-vecteurs`, `feat/series-seconde-vecteurs`.
 
 ---
 
@@ -194,3 +195,15 @@ Préparation : ses deux modèles de 3e n'ont que des choix (aucune case d'écrit
 - 2026-12-13 : découpage et composition validés par David (« oui »), avec les quatre recommandations ; phase 0 du lot
   proposée.
 - 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree ouvert.
+- 2026-12-13 : lot écrit. **16 neufs** (`docs/wip/questions/series-seconde-vecteurs.py` → `scripts/questions/2-series-vecteurs/`) :
+  specs vertes, aucun avertissement ; simulation contre la prod : 16 à créer, aucun titre en base ; essai en base locale
+  (copie) : 16 brouillons, aperçu admin de M1 et C9 vu sur iPhone (`pnpm voir`), 0 erreur de console (verso en miroir :
+  artefact connu de la capture WebKit). **20 publiés** (`docs/wip/questions/series-seconde-vecteurs-publies.py` →
+  `scripts/questions/2-series-vecteurs-publies/`, lot `series-2de-vecteurs`) : 119 erreurs prévues, specs vertes, plus
+  aucun avertissement ; simulation : 20 cibles, 125 preuves rouges, aucun refus ; seuls `expectedErrors` et des specs
+  « incorrect » remplacées par leur version avec message changent. **Écart à la phase 0** : une erreur qui peut valoir
+  la réponse pour un tirage est retirée, **sauf** dans les 13 cases qui n'en auraient sinon aucune (`b9f06686` v0, v1,
+  v3 ; `583398f7` v2 ; `6bd8366f` v1 case 2, v2 ; `574142b3` v2) : le juge et le QCM l'ignorent d'eux-mêmes sur le
+  tirage où elle tombe juste (`src/lib/questions/expected-errors.ts`, `choice-from-errors.ts`, vérifié). Erreurs
+  retirées (collision mesurée sur 1 500 tirages) : échanges de cases quand a = b, « coordonnées des points » du
+  déterminant, `x² + y²` en v3 de `cf08f061`, d/n et n de `f26e24b9` v2, etc. (liste dans le générateur). PR #4039.
