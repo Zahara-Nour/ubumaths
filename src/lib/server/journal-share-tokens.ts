@@ -219,6 +219,24 @@ export async function revokeShareToken(
 		return { error: 'Impossible de révoquer le lien' };
 	}
 
+	// Un refus RLS rend zéro ligne, sans erreur (L161) ; zéro ligne est aussi la
+	// réponse normale quand aucun lien n'était actif. Seul compte ce qui RESTE
+	// actif, relu : un lien encore vivant ne doit pas passer pour révoqué.
+	const { data: restants, error: relectureError } = await supabase
+		.from('class_journal_share_tokens')
+		.select('id')
+		.eq('class_id', classId)
+		.eq('is_active', true)
+		.limit(1);
+
+	if (relectureError || (restants ?? []).length > 0) {
+		logger.error(
+			'[journal-share] révocation non appliquée:',
+			relectureError?.message ?? 'lien encore actif (droits ?)'
+		);
+		return { error: 'Impossible de révoquer le lien' };
+	}
+
 	return { error: null };
 }
 

@@ -32,34 +32,27 @@ function resolve_(items: HomeworkItemInput[], calendar = avecEmploiDuTemps) {
 }
 
 describe('isContentEmpty', () => {
-	it('reconnaît un éditeur riche vide', () => {
-		// TipTap rend `<p></p>` quand on n'a rien tapé : la contrainte SQL
-		// `btrim(content) <> ''` ne le voit PAS.
-		expect(isContentEmpty('<p></p>')).toBe(true);
+	it('reconnaît un texte vide ou absent', () => {
+		expect(isContentEmpty('')).toBe(true);
+		expect(isContentEmpty(null)).toBe(true);
+		expect(isContentEmpty(undefined)).toBe(true);
 	});
 
-	it('reconnaît un paragraphe d’espaces insécables', () => {
-		expect(isContentEmpty('<p>&nbsp; &nbsp;</p>')).toBe(true);
+	it('reconnaît un texte fait d’espaces et de retours à la ligne', () => {
+		// Le cahier est en ubumark (M66) : un éditeur vide rend '' ou des blancs.
+		expect(isContentEmpty('  \n\n \u00a0')).toBe(true);
 	});
 
 	it('ne prend pas du texte pour du vide', () => {
-		expect(isContentEmpty('<p>Exercices 12 à 15</p>')).toBe(false);
-	});
-
-	it('ne jette pas un travail qui n’est qu’une image', () => {
-		expect(isContentEmpty('<p><img src="data:image/png;base64,xxx" /></p>')).toBe(false);
+		expect(isContentEmpty('Exercices 12 à 15')).toBe(false);
 	});
 
 	it('ne jette pas un travail qui n’est qu’une formule', () => {
-		// Une formule MathLive n'a aucun texte propre : la juger vide effacerait
-		// silencieusement le travail du professeur.
-		expect(isContentEmpty('<p><span data-math-inline latex="x^2"></span></p>')).toBe(false);
+		expect(isContentEmpty('$x^2$')).toBe(false);
 	});
 
 	it('ne jette pas une citation de ressource', () => {
-		expect(isContentEmpty('<p>[[exercise:0f8b0b3e-0000-4000-8000-000000000001|Fiche 3]]</p>')).toBe(
-			false
-		);
+		expect(isContentEmpty('[[exercise:0f8b0b3e-0000-4000-8000-000000000001|Fiche 3]]')).toBe(false);
 	});
 });
 
@@ -166,11 +159,73 @@ describe('resolveHomeworkItems — échéance fournie', () => {
 	});
 });
 
+describe('resolveHomeworkItems — échéance déjà enregistrée (E105)', () => {
+	const LIGNE = '0f8b0b3e-0000-4000-8000-0000000000a1';
+	// Le cours du mercredi 23 a été retiré de l'emploi du temps après coup.
+	const enBase = new Map<string, string | null>([[LIGNE, '2026-09-23']]);
+
+	function resolveAvecBase(items: HomeworkItemInput[]) {
+		return resolveHomeworkItems(items, {
+			entryDate: SESSION_DATE,
+			calendar: avecEmploiDuTemps,
+			storedDueDates: enBase
+		});
+	}
+
+	it('garde une échéance enregistrée inchangée qui n’est plus un jour de cours', () => {
+		const { items, rejected, keptOffSchedule } = resolveAvecBase([
+			{ id: LIGNE, content: 'DM corrigé', dueDate: '2026-09-23' }
+		]);
+
+		expect(rejected).toEqual([]);
+		expect(keptOffSchedule).toEqual(['2026-09-23']);
+		expect(items).toEqual([{ id: LIGNE, content: 'DM corrigé', dueDate: '2026-09-23' }]);
+	});
+
+	it('refuse une échéance modifiée vers un jour sans cours', () => {
+		const { rejected, keptOffSchedule } = resolveAvecBase([
+			{ id: LIGNE, content: 'DM', dueDate: '2026-09-30' }
+		]);
+
+		expect(rejected).toEqual(['2026-09-30']);
+		expect(keptOffSchedule).toEqual([]);
+	});
+
+	it('refuse la même date sur une ligne neuve', () => {
+		const { rejected } = resolveAvecBase([{ content: 'DM', dueDate: '2026-09-23' }]);
+
+		expect(rejected).toEqual(['2026-09-23']);
+	});
+
+	it('refuse la même date sur une ligne d’une autre séance', () => {
+		// Un identifiant inconnu de cette séance (requête forgée) n'a pas d'échéance en base.
+		const { rejected } = resolveAvecBase([
+			{ id: '0f8b0b3e-0000-4000-8000-0000000000b2', content: 'DM', dueDate: '2026-09-23' }
+		]);
+
+		expect(rejected).toEqual(['2026-09-23']);
+	});
+
+	it('ne signale rien pour une échéance enregistrée encore valable', () => {
+		const { keptOffSchedule, rejected } = resolveHomeworkItems(
+			[{ id: LIGNE, content: 'DM', dueDate: '2026-09-24' }],
+			{
+				entryDate: SESSION_DATE,
+				calendar: avecEmploiDuTemps,
+				storedDueDates: new Map([[LIGNE, '2026-09-24']])
+			}
+		);
+
+		expect(rejected).toEqual([]);
+		expect(keptOffSchedule).toEqual([]);
+	});
+});
+
 describe('resolveHomeworkItems — travaux vides', () => {
 	it('retire un travail sans contenu', () => {
 		const { items } = resolve_([
 			{ content: '<p>Exercice 12</p>', dueDate: null },
-			{ content: '<p></p>', dueDate: '2026-09-24' }
+			{ content: '  \n ', dueDate: '2026-09-24' }
 		]);
 
 		expect(items).toHaveLength(1);
@@ -180,7 +235,7 @@ describe('resolveHomeworkItems — travaux vides', () => {
 	it('ne refuse pas l’échéance d’un travail vide', () => {
 		// Un travail retiré ne doit pas faire échouer l'enregistrement à cause
 		// d'une date restée dans un champ qu'on jette.
-		const { rejected, items } = resolve_([{ content: '<p></p>', dueDate: '2026-09-23' }]);
+		const { rejected, items } = resolve_([{ content: '  \n ', dueDate: '2026-09-23' }]);
 
 		expect(rejected).toEqual([]);
 		expect(items).toEqual([]);

@@ -76,9 +76,6 @@
 	 * au moment de l'envoi (`getMarkdown`), pas par une liaison : la liaison
 	 * markdown de l'éditeur attend 150 ms après la dernière frappe, un clic sur
 	 * « Enregistrer » dans ce délai perdrait les derniers caractères.
-	 *
-	 * ⚠️ TRANSITOIRE : un contenu encore en HTML (écrit avant le chantier
-	 * cahier-ubumark) est chargé comme HTML, puis enregistré en markdown.
 	 */
 	const lessonContent = initialData.entry?.lessonContent || '';
 	let lessonEditor: ReturnType<typeof RichTextEditor> | null = $state(null);
@@ -238,8 +235,8 @@
 		// suffit d'avoir déplacé le cours ou ajouté des vacances depuis. La
 		// laisser absente du menu la ferait retomber sur le placeholder, et
 		// l'enregistrement suivant écraserait silencieusement la date. On
-		// l'affiche donc, signalée — le serveur la refusera en la nommant, et le
-		// professeur saura laquelle corriger.
+		// l'affiche donc, signalée : inchangée, le serveur la garde et le redit
+		// dans un avertissement (E105) ; choisie de nouveau, il la refuse.
 		const connues = new Set(options.map((o) => o.value));
 		// Le menu est tronqué à trente dates, la règle ne l'est pas : une échéance
 		// au-delà de la dernière proposée peut être un vrai jour de cours, que le

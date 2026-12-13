@@ -88,42 +88,28 @@ export interface ResolvedHomework {
 	 * one go instead of discovering the mistakes one save at a time.
 	 */
 	rejected: string[];
+	/**
+	 * Échéances déjà enregistrées, inchangées, qui ne tombent plus un jour de
+	 * cours (emploi du temps changé après coup) : gardées telles quelles, et
+	 * signalées au prof sans bloquer l'enregistrement (E105, David, 2026-12-13).
+	 */
+	keptOffSchedule: string[];
 }
-
-// ============================================================================
-// CONSTANTS
-// ============================================================================
-
-/**
- * Elements that carry meaning without carrying text.
- *
- * A piece of work can legitimately be nothing but a formula or a picture.
- * Judging those "blank" by their stripped text would silently drop the
- * teacher's work — the worst possible failure for a save button.
- */
-const TEXTLESS_CONTENT = /<(img|iframe|video|audio)\b|data-math-(inline|block)/i;
 
 // ============================================================================
 // FUNCTIONS — pure
 // ============================================================================
 
 /**
- * Is this rich-text content empty?
+ * Ce travail est-il vide ?
  *
- * The SQL constraint `btrim(content) <> ''` does NOT catch this: an untouched
- * TipTap editor renders `<p></p>`, which is not a blank string. Without this
- * check the pupil would see a bullet with a deadline and nothing to do.
+ * Le cahier est écrit en ubumark (texte brut) depuis le chantier
+ * cahier-ubumark : une formule (`$x^2$`), une image ou une citation de
+ * ressource sont du texte, seul un texte fait d'espaces est vide. Sans ce tri,
+ * l'élève verrait une ligne avec une échéance et rien à faire.
  */
-export function isContentEmpty(html: string | null | undefined): boolean {
-	if (!html) return true;
-	if (TEXTLESS_CONTENT.test(html)) return false;
-
-	const texte = html
-		.replace(/<[^>]*>/g, '')
-		.replace(/&nbsp;/gi, ' ')
-		.trim();
-
-	return texte === '';
+export function isContentEmpty(content: string | null | undefined): boolean {
+	return !content || content.trim() === '';
 }
 
 /**
@@ -137,12 +123,22 @@ export function isContentEmpty(html: string | null | undefined): boolean {
  *
  * A class with no timetable is the majority case today: nothing can be
  * resolved and nothing can be refused, so whatever date was typed is kept.
+ *
+ * `storedDueDates` (identifiant de ligne → échéance en base) : une échéance
+ * déjà enregistrée et inchangée n'est pas rejugée — le cours a pu être déplacé
+ * depuis, et la refuser empêcherait de corriger la moindre faute dans la
+ * séance (E105). Seule une échéance neuve ou modifiée doit tomber un jour de
+ * cours.
  */
 export function resolveHomeworkItems(
 	items: HomeworkItemInput[],
-	options: { entryDate: string; calendar: ClassSessionCalendar }
+	options: {
+		entryDate: string;
+		calendar: ClassSessionCalendar;
+		storedDueDates?: ReadonlyMap<string, string | null>;
+	}
 ): ResolvedHomework {
-	const { entryDate, calendar } = options;
+	const { entryDate, calendar, storedDueDates } = options;
 
 	// Computed once, not per item: the whole list shares one calendar.
 	const sessionOptions = toSessionOptions(calendar, entryDate);
@@ -152,6 +148,7 @@ export function resolveHomeworkItems(
 
 	const resolus: HomeworkItemInput[] = [];
 	const rejected: string[] = [];
+	const keptOffSchedule: string[] = [];
 
 	for (const item of items) {
 		// Dropped BEFORE its deadline is checked: a piece of work we are throwing
@@ -179,8 +176,12 @@ export function resolveHomeworkItems(
 		}
 
 		if (!isSessionDate(demandee, sessionOptions)) {
-			rejected.push(demandee);
-			continue;
+			const inchangee = item.id ? storedDueDates?.get(item.id) === demandee : false;
+			if (!inchangee) {
+				rejected.push(demandee);
+				continue;
+			}
+			keptOffSchedule.push(demandee);
 		}
 
 		resolus.push({ ...id, content: item.content, dueDate: demandee });
@@ -189,7 +190,7 @@ export function resolveHomeworkItems(
 	// Nothing is written when a deadline is refused — the caller turns this into
 	// a 400. Writing the acceptable ones and dropping the rest would leave the
 	// teacher with a half-saved session and no way to tell.
-	return { items: rejected.length > 0 ? [] : resolus, rejected };
+	return { items: rejected.length > 0 ? [] : resolus, rejected, keptOffSchedule };
 }
 
 // ============================================================================
@@ -337,17 +338,46 @@ export async function getStudentJournalHomework(
 }
 
 /**
+ * Échéances en base des lignes d'une séance (identifiant → échéance).
+ *
+ * Lecture en échec → table vide : chaque échéance est alors jugée comme neuve,
+ * la règle stricte d'avant E105 — jamais une échéance acceptée à tort.
+ */
+async function readStoredDueDates(
+	supabase: SupabaseClient<Database>,
+	entryId: string
+): Promise<Map<string, string | null>> {
+	const { data, error } = await supabase
+		.from('journal_entry_homework')
+		.select('id, due_date')
+		.eq('entry_id', entryId);
+
+	if (error) {
+		logger.error('[journal-homework] Échéances enregistrées illisibles :', error.message);
+		return new Map();
+	}
+	return new Map((data ?? []).map((row) => [row.id, row.due_date]));
+}
+
+/**
  * Read a class's calendar, then prepare a list for writing.
  *
  * The two steps live together because they are never useful apart: resolving a
  * deadline without the class's timetable is guesswork.
+ *
+ * `entryId` : séance déjà enregistrée — ses échéances en base ne sont pas
+ * rejugées (E105). Absent à la création.
  */
 export async function prepareHomeworkForEntry(
 	supabase: SupabaseClient<Database>,
 	classId: string,
 	entryDate: string,
-	items: HomeworkItemInput[]
+	items: HomeworkItemInput[],
+	entryId?: string
 ): Promise<ResolvedHomework> {
-	const calendar = await getClassSessionCalendar(supabase, classId, entryDate);
-	return resolveHomeworkItems(items, { entryDate, calendar });
+	const [calendar, storedDueDates] = await Promise.all([
+		getClassSessionCalendar(supabase, classId, entryDate),
+		entryId ? readStoredDueDates(supabase, entryId) : Promise.resolve(undefined)
+	]);
+	return resolveHomeworkItems(items, { entryDate, calendar, storedDueDates });
 }
