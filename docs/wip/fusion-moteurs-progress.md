@@ -99,6 +99,8 @@ Revue Opus (2026-12-13) : aucune valeur fausse, aucun domaine changé ; corrigé
 
 CI #3949 rouge (oracle des dérivées, lit-60) : le même dénominateur s'appliquait à tout `auto` — la dérivée de `a/x² + b/x + c` devenait `−(bx + 2a)/x³`. Corrigé : option `sameDenominator`, posée par `keep-domain.ts` seul (`.simplifier`) ; dérivées, primitives, variations et corrections gardent leur écriture.
 
+CI #3949 rouge une 2ᵉ fois (V163, `.variations` de 2ⁿ/n¹⁰⁰ hors délai) : le même dénominateur développait `(n+1)^{100}` dans u(n+1) − u(n) (0,4 s de plus en local, ×3). Corrigé : pas de développement d'une puissance de somme d'exposant > 10 (`MAX_POWER_OF_SUM`) ; durées revenues à celles de main (84-173 ms).
+
 ## Historique
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.

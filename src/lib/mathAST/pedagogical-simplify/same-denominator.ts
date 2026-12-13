@@ -26,6 +26,8 @@
  */
 
 import type { MathNode } from '../types';
+import { isNumber, isSuperscript } from '../guards';
+import { findNodes } from '../transforms';
 import { divide, multiply, number, parentheses } from '../factory';
 import { flattenSumShallow, type Sign } from '../flatten';
 import { domainChange, tidy } from '../tidy';
@@ -61,8 +63,29 @@ interface FractionTerm {
 }
 
 // =============================================================================
+// Constantes
+// =============================================================================
+
+/** Au-delà, une puissance d'une somme n'est pas développée ici (V163). */
+const MAX_POWER_OF_SUM = 10;
+
+// =============================================================================
 // Fonctions — lecture
 // =============================================================================
+
+/** Une puissance d'une somme d'exposant au-delà de `MAX_POWER_OF_SUM` (`(n+1)^{100}`). */
+function hasLargePowerOfSum(node: MathNode): boolean {
+	return (
+		findNodes(
+			node,
+			(n) =>
+				isSuperscript(n) &&
+				isSum(unwrapGrouping(n.base)) &&
+				isNumber(n.superscript) &&
+				Number(n.superscript.value) > MAX_POWER_OF_SUM
+		).length > 0
+	);
+}
 
 function isSum(node: MathNode): boolean {
 	return node.type === 'addition' || node.type === 'subtraction';
@@ -241,6 +264,10 @@ export function reduceToSameDenominator(
 		denominator,
 		'fraction'
 	);
+	// Une grande puissance d'une somme ne se développe pas : plus de
+	// MAX_POWER_OF_SUM + 1 termes, jamais plus court, et `(n+1)^{100}` coûtait
+	// 0,4 s à chaque `.variations` d'une suite comme 2ⁿ/n¹⁰⁰ (V163)
+	if (hasLargePowerOfSum(merged.numerator)) return null;
 	// 3. Le numérateur développé et réduit ; `tidy` sort le signe (`−1/…` → `−\frac{1}{…}`)
 	let reducedNumerator: MathNode;
 	try {
