@@ -65,11 +65,23 @@ erreur. Chaque jeu y passe ses erreurs (`GameErrors`) : le Grand Prix lève touj
 | `GET /api/grand-prix/[id]/questions` | prof de la course | Course finie : questions répondues, correction, réussite (justes / fausses, sans nom) ; sinon 409                                                                                                        |
 | `DELETE /api/grand-prix/[id]`        | prof de la course | Abandonne : course effacée, puis annoncée ; les traces restent                                                                                                                                           |
 
+**Une seule partie ouverte par classe, Bataille contre le Czar comprise** (décision de David du
+2026-12-13, ADR 0056) : le trigger `class_game_one_open_per_class` refuse (`23P01`) une course
+quand la classe a une bataille non finie ([base-de-donnees.md](base-de-donnees.md)).
+
 Écritures en service_role par les fonctions `grand_prix_*` (verrou de la course). Chaque réponse
 laisse une trace `skill_attempts` au lieu `grand_prix` et une révision (FSRS), comme les autres
 formes de série ; aucune séance `test_sessions` (réservées aux évaluations ; écart avec la phase 0
 de la PR 2 accepté par David le 2026-12-10). Ni gidouille ni XP. Chaque réponse compte aussi dans
 la réussite de sa question (`grand_prix_questions.correct_count` / `wrong_count`, sans nom).
+
+**Une réponse = deux appels à la base** autour de la correction, qui reste faite par le serveur
+(ADR 0052 ; chantier `grand-prix-requetes`, migration `20261213113034`, test
+`tests/integration/grand-prix-reponse-deux-appels.test.ts`). `grand_prix_answer_context` lit le
+rang du cavalier, la course, et la question à corriger (seulement si la course est partie et que
+c'est bien son rang ; pas cavalier → rien). `grand_prix_answer` enregistre le verdict et rend la
+suite : la question suivante, ou à l'arrivée le classement et les compteurs du cavalier (bilan et
+annonce de fin sans relecture). Les deux sont réservées à `service_role`.
 
 **Signaler une question** (chantier `grand-prix`, PR B, phase 0 validée par David le 2026-12-11,
 accès le 2026-12-12) : le navigateur n'envoie que le rang ; le serveur compose le rapport

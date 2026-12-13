@@ -2,23 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3981 et sa migration._
+_Mis à jour le 2026-12-13, après #3988 et la nouvelle mesure._
 
-- **État** : mesure faite ; C mergée (#3977) ; **doublon des cartes de révision mergé (#3981)** :
-  fonction en base `srs_ensure_programme_card`, serveur seul, appelée par
-  `ensureProgrammeDeckCard`. Migration `20261213110924` **jouée en prod** (base à jour, vérifié
-  le 2026-12-13). Code pas en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : A, une seule fonction en base par réponse (phase 0 validée le
-  2026-12-13 : même affichage, mêmes refus, rien de plus lisible qu'avant) : nouveau worktree
-  `ubumaths-wt-grand-prix-requetes` depuis `origin/main`, tests d'intégration rouges sans la
-  migration, `code-reviewer` + `security-auditor`. Puis remesurer.
-- **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
-  mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
-- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Un test
-  serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals` : lancer
-  la suite serveur ENTIÈRE avant d'ouvrir une PR qui touche l'auth. `db:migrate` pousse toutes
-  les migrations en attente : `--dry-run --include-all` avant.
-- **Worktree / branche** : aucun (retiré après #3981).
+- **État** : C mergée (#3977), doublon des cartes mergé (#3981, migration en prod), A mergée
+  (#3988). **Nouvelle mesure faite** (section « Mesure après C, doublon et A ») : une réponse
+  passe de 16 à **12** appels (modèle rattaché au programme), plus aucun échec d'insertion.
+  **Migration `20261213113034` en prod** : jouée par le `db:migrate` d'une autre session
+  (contrôle du 2026-12-13 après la mesure : « Remote database is up to date »). Aucun code du
+  chantier en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : `pnpm deploy:prod` quand David le demande (il livre C, le doublon et
+  A), puis regarder une vraie course en classe (journaux de Supabase, sans rien en recopier ici).
+- **En attente de David** : la demande de mise en prod. **Report des cartes à la fin de la
+  course : NON pour l'instant** (décision du 2026-12-13, « je suis tes recos ») ; à rouvrir
+  seulement si une vraie course le justifie. Leviers 3 et 4 (sécurité) toujours à lui.
+- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. `db:migrate`
+  pousse toutes les migrations en attente.
+- **Worktree / branche** : aucun (worktree de mesure retiré, rien de commité dedans).
 
 ## Pourquoi
 
@@ -151,3 +150,82 @@ Recommandation de départ : mesurer, puis 1 et 2.
   sans la migration (fonction absente), 5 verts avec.
 - **Effet attendu** : même nombre d'appels par réponse, mais plus d'insertion en échec ni de ligne
   d'erreur dans le journal de la base. À confirmer à la prochaine mesure.
+
+## A : une réponse en deux appels à la base (2026-12-13)
+
+- **Pourquoi deux et pas un** : la correction est faite par le serveur, en TypeScript (ADR 0052).
+  Il faut donc lire la question, corriger, puis enregistrer : un appel avant, un appel après.
+- **Fait** : migration `20261213113034_grand_prix_reponse_deux_appels` (additive).
+  - `grand_prix_answer_context` (nouvelle, lecture seule, `security invoker`, `service_role`
+    seul) : rang du cavalier, course, et la question à corriger seulement si la course est partie
+    et que c'est le rang du cavalier. Pas cavalier → `not_found`, rien de la course.
+  - `grand_prix_answer` (même signature) rend en plus la question suivante, et à l'arrivée le
+    classement et les compteurs du cavalier. Le code en prod ignore ces clés.
+  - `answerQuestion` (`race.ts`) : 2 appels au lieu de 5 (cavalier, course, question, réponse,
+    question suivante) ; à l'arrivée 2 au lieu de 8 (plus de relecture du cavalier ni du
+    classement, lu deux fois).
+- **Preuve rouge** : `tests/integration/grand-prix-reponse-deux-appels.test.ts`, 7 tests rouges
+  sans la migration, verts avec. Les 6 suites `grand-prix-*` : 71 tests verts (dont le parcours
+  du module : mêmes refus, même affichage).
+- **Attendu à la mesure** : 3 appels de moins par réponse (16 → 12 avec C), 6 de moins à
+  l'arrivée. Restent : session, profil, anti-abus, Realtime, révision (4 à 5 appels).
+- **Revues** : `security-auditor` sans finding bloquant ni important (droits des deux fonctions
+  identiques aux fonctions sœurs, rien de nouveau vers le navigateur) ; `code-reviewer` sans
+  bloquant, une remarque appliquée (le schéma du contexte ne valide que ce dont la réponse se
+  sert). Non couvert par un test : course finie entre les deux appels vue depuis `answerQuestion`
+  (le refus `finished` de la fonction est testé seul).
+
+## Mesure après C, doublon et A (2026-12-13)
+
+**Décor** : `origin/main` à `0e42a3d9bb` (C, doublon et A mergés), base locale à jour
+(`20261213113034` comprise), serveur de dev d'un worktree détaché. Même classe locale de
+6 élèves, course solo courte jouée par script HTTP (3 élèves en parallèle ; la course s'arrête
+à la première arrivée, donc 16 réponses par course), les deux mêmes modèles qu'à la première
+mesure, trois courses. Chaque appel sortant vers la pile locale est journalisé et rattaché à sa
+requête entrante. **Aucun fichier du dépôt modifié** : `globalThis.fetch` et
+`http.Server.prototype.emit` enveloppés par un module chargé avec `NODE_OPTIONS=--import`
+(`AsyncLocalStorage`), script et module hors dépôt. Durées = HTTP vu du serveur, base locale
+au repos (ordre de grandeur seulement).
+
+| Requête                                        | Avant      | Après     |
+| ---------------------------------------------- | ---------- | --------- |
+| Réponse fausse, modèle sans point du programme | 13         | **9**     |
+| Réponse juste, modèle sans point du programme  | 14         | **10**    |
+| Réponse juste, modèle rattaché au programme    | 16         | **12**    |
+| Dernière réponse de la course (arrivée)        | 17 à 19    | 11 / 13   |
+| Relecture des 12 s, élève (`me`)               | 6          | **4**     |
+| Relecture des 12 s, prof (tableau)             | 9          | **4**     |
+| Lancer / rejoindre / démarrer                  | 10 / 8 / 5 | 9 / 7 / 4 |
+| Page de l'élève (HTML seul)                    | 8          | 5 à 7     |
+| Page du prof (HTML seul)                       | 19 à 21    | 14        |
+
+**Une réponse juste, modèle rattaché au programme, aujourd'hui (12 appels)** :
+
+| #     | Appel                                                | ms    |
+| ----- | ---------------------------------------------------- | ----- |
+| 1     | `GET /auth/v1/user`                                  | 18    |
+| 2     | `profiles` (une seule fois)                          | 1     |
+| 3     | RPC `check_and_increment_rate_limit` (écriture)      | 3     |
+| 4-5   | RPC `grand_prix_answer_context`, `grand_prix_answer` | 1 / 3 |
+| 6     | diffusion Realtime (réponse juste seulement)         | 2     |
+| 7     | `question_template_points`                           | 1 à 6 |
+| 8-9   | `srs_card_stats` lecture puis écriture               | 1 / 3 |
+| 10    | `skill_attempts` (écriture)                          | 3     |
+| 11-12 | `srs_decks`, RPC `srs_ensure_programme_card`         | 1 / 1 |
+
+- **Conforme à l'attendu de A** (16 → 12). Une réponse refusée (course finie) : 5 appels.
+- **Plus aucun échec d'insertion de carte** : 0 appel en erreur sur les 3 courses, 0 ligne
+  `uq_srs_cards_deck_template` dans le journal de la base.
+- **Ce que le report à la fin de la course enlèverait** : les appels 7 à 12, soit 4 (modèle sans
+  point) à **6** (modèle rattaché) des 10 à 12 appels d'une réponse, dont 2 à 3 écritures. Il
+  resterait 6 appels par réponse (session, profil, anti-abus, les deux fonctions, diffusion),
+  dont 2 écritures.
+- **La session pèse désormais la moitié du temps** : ~370 ms sur ~760 ms cumulés pour les
+  réponses d'une course (48 %), contre ~40 % avant. C'est le levier de sécurité (à David).
+- **Relecture des 12 s, 30 élèves** : (30 × 4 + 4) / 12 ≈ 10 appels / s en continu, contre ~15.
+- **Non mesuré** (inchangé) : temps SQL côté base, Realtime du navigateur, charge réelle,
+  autres modèles ; les pages sont comptées sans les requêtes que le navigateur lance ensuite.
+
+**Décision de David, 2026-12-13 (« je suis tes recos »)** : pas de report des cartes et des
+traces à la fin de la course pour l'instant. On livre d'abord C, le doublon et A, puis on regarde
+une vraie course en classe.

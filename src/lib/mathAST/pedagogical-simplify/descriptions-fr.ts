@@ -167,6 +167,23 @@ function getPatternRuleDescription(name: string): string | undefined {
 	return PATTERN_RULE_DESCRIPTIONS[name];
 }
 
+/** Les titres par défaut des étapes d'un calcul de nombres (`number-calculation.ts`). */
+const NUMBER_CALCULATION_DESCRIPTIONS: Readonly<Record<string, string>> = {
+	'complex-conjugate':
+		'On multiplie le numérateur et le dénominateur par le conjugué du dénominateur',
+	'complex-conjugate-denominator': 'On calcule le dénominateur : (a − bi)(a + bi) = a² + b²',
+	'complex-divide': 'On divise la partie réelle et la partie imaginaire par le dénominateur',
+	'rationalize-difference-squares': 'On utilise (a − b)(a + b) = a² − b²',
+	'rationalize-compute-denominator': 'On calcule le dénominateur',
+	'rationalize-finish': 'On simplifie',
+	'inverse-trig-remarkable-value': 'Valeur remarquable',
+	'factorial-zero': 'Par convention, 0! = 1',
+	'factorial-expand': 'On écrit la factorielle en produit',
+	'factorial-cancel': 'On simplifie par la factorielle commune',
+	'factorial-compute': 'On calcule',
+	'binomial-formula': 'On utilise binom(n, k) = n(n − 1)…(n − k + 1)/k!'
+};
+
 /**
  * Public default-description resolver consulted by `pipeline.ts`.
  *
@@ -189,6 +206,8 @@ export function getPedagogicalSimplifyRuleDescription(name: string): string {
 	if (name === 'same-denominator') return 'On met les fractions au même dénominateur';
 	if (name === 'same-denominator-merge') return 'On écrit une seule fraction';
 	if (name === 'same-denominator-numerator') return 'On réduit le numérateur';
+	// Calcul de nombres (outil 122) : chaque étape a son titre, celui-ci est le défaut
+	if (name in NUMBER_CALCULATION_DESCRIPTIONS) return NUMBER_CALCULATION_DESCRIPTIONS[name];
 	// Falls back to the normalize-side dictionary, which itself returns
 	// `"Règle : <name>"` for truly unknown names.
 	return getNormalizeRuleDescription(name);
@@ -562,6 +581,26 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'Pour simplifier une fraction, on factorise son numérateur et son dénominateur : un facteur commun aux deux peut alors disparaître.',
 	'fraction-cancel': () =>
 		'Un facteur commun au numérateur et au dénominateur se simplifie, à condition de ne pas être nul : la simplification ne vaut que pour les valeurs qui ne l’annulent pas.',
+	// Calcul de nombres (outil 122, `number-calculation.ts`)
+	'complex-conjugate': () =>
+		'Multiplier le numérateur et le dénominateur par un même nombre non nul ne change pas le quotient. Avec le conjugué, le dénominateur devient un réel : (a − bi)(a + bi) = a² + b².',
+	'complex-conjugate-denominator': () =>
+		'Un nombre complexe multiplié par son conjugué donne un réel positif : (a − bi)(a + bi) = a² − (bi)² = a² + b², car i² = −1.',
+	'complex-divide': () =>
+		'On écrit le résultat sous forme algébrique a + bi : la partie réelle et la partie imaginaire sont chacune divisées par le dénominateur.',
+	'rationalize-conjugate': () =>
+		'Multiplier le numérateur et le dénominateur par un même nombre non nul ne change pas le quotient. Avec la quantité conjuguée, la racine disparaît du dénominateur : (a − b)(a + b) = a² − b².',
+	'rationalize-difference-squares': () =>
+		'Le produit d’une somme par la différence des deux mêmes termes est la différence de leurs carrés ; le carré d’une racine carrée est le nombre sous la racine.',
+	'inverse-trig-remarkable-value': () =>
+		'arcsin, arccos et arctan donnent l’angle dont on connaît le sinus, le cosinus ou la tangente, pris dans [−π/2 ; π/2] pour arcsin et arctan, dans [0 ; π] pour arccos.',
+	'factorial-zero': () => 'On pose 0! = 1 : ainsi n! = n × (n − 1)! vaut aussi pour n = 1.',
+	'factorial-expand': () =>
+		'n! est le produit des entiers de 1 à n : n! = n × (n − 1) × … × 2 × 1.',
+	'factorial-cancel': () =>
+		'Le même facteur est au numérateur et au dénominateur : il se simplifie (il n’est pas nul).',
+	'binomial-formula': () =>
+		'Le coefficient binomial compte les façons de choisir k objets parmi n : n(n − 1)…(n − k + 1) choix ordonnés, divisés par les k! ordres possibles.',
 	'quotient-nonzero-self': () =>
 		'Un nombre non nul divisé par lui-même vaut 1. Le dénominateur ne s’annule jamais : la simplification vaut pour toutes les valeurs, sans condition.',
 	'same-denominator': () =>

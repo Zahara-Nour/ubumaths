@@ -25,7 +25,7 @@ import { containsValue, intersect, isEmpty, isUniversal, union } from '../../dom
 import { computeDomain } from '../../domain/compute';
 import { closedInterval, intervalSet } from '../../domain/factory';
 import { formatInterval } from '../../domain/format';
-import { simplify } from '../../simplify/simplify';
+import { canonicalForm } from '../../normal/canonical-form';
 import { subtract } from '../../factory';
 import { hasDecimalLiteral } from '../../tidy/decimal';
 import { withImpliedParentheses } from '../../tidy';
@@ -306,12 +306,17 @@ function equalityHolds(left: MathNode, right: MathNode): boolean | null {
 }
 
 /**
- * `gauche − droite` simplifiée (exacte : `1/3 − 0,333333333333` donne
+ * `gauche − droite` en forme canonique (exacte : `1/3 − 0,333333333333` donne
  * `1/3000000000000`), quand elle ne porte plus de lettre : 0 si elle s'écrit 0,
  * sa valeur sinon ; `null` quand on ne sait pas trancher.
  */
 function exactDifference(left: MathNode, right: MathNode): number | null {
-	const difference = simplify(subtract(left, right)).result;
+	let difference: MathNode;
+	try {
+		difference = canonicalForm(subtract(left, right));
+	} catch {
+		return null;
+	}
 	if (getVariables(difference).size > 0) return null;
 	if (difference.type === 'number' && Number(difference.value) === 0) return 0;
 	const value = numberOf(difference);

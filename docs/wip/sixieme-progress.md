@@ -160,7 +160,7 @@ Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111
 | #   | Chapitre                      | Séries                            | Chantier                     |
 | --- | ----------------------------- | --------------------------------- | ---------------------------- |
 | 1   | Nombres décimaux              | ✅ 18 (`6-nombres-decimaux.json`) | `series-6e-decimaux`         |
-| 2   | Opérations sur les décimaux   | à faire                           | `series-6e-operations`       |
+| 2   | Opérations sur les décimaux   | en cours                          | `series-6e-operations`       |
 | 3   | Cercle                        | à faire                           | `series-6e-cercle`           |
 | 4   | Division                      | à faire                           | `series-6e-division`         |
 | 5   | Fractions                     | à faire                           | `series-6e-fractions`        |

@@ -25,7 +25,8 @@ import { getVariables, substitute } from '../../eval/substitute';
 import { differentiate } from '../../differentiation';
 import { derivativeAt, NotDifferentiableAt } from '../../differentiation/local-formula';
 import { finalDerivative } from '../../pedagogical-differentiation/final-form';
-import { simplify } from '../../simplify/simplify';
+import { canonicalForm } from '../../normal/canonical-form';
+import { reduced } from '../../pedagogical-simplify/reduced';
 import { mapNode } from '../../transforms';
 import { isFunction, isNumber, isPiecewise, isRelation, isVariable } from '../../guards';
 import { func, number } from '../../factory';
@@ -71,6 +72,16 @@ const INDEXED_TERM = /^([A-Za-z])_(\d+)$/;
 // Fonctions
 // =============================================================================
 
+/** Vaut 0 une fois en forme canonique ; `false` si `normalize` lève. */
+function isZero(node: MathNode): boolean {
+	try {
+		const canonical = canonicalForm(node);
+		return isNumber(canonical) && Number(canonical.value) === 0;
+	} catch {
+		return false;
+	}
+}
+
 /**
  * Un dénominateur qui vaut 0, une fois réduit (`a/(1-1)`). Un dénominateur hors
  * du plafond de calcul n'est pas réduit (`1/2^{30000000}` figeait 18 s) : le
@@ -80,8 +91,7 @@ function hasZeroDenominator(ast: MathNode): boolean {
 	let found = false;
 	mapNode(ast, (node) => {
 		if (!found && node.type === 'division' && !isTooLongToCompute(node.denominator)) {
-			const denominator = simplify(node.denominator).result;
-			found = isNumber(denominator) && Number(denominator.value) === 0;
+			found = isZero(node.denominator);
 		}
 		return node;
 	});
@@ -143,7 +153,7 @@ export function derivativeOf(expression: MathNode, order: number): MathNode {
  * fois (`f(2x)` → 1024a).
  *
  * Quand la ligne cite un objet en attente, chaque appel remplacé est RÉDUIT
- * (`simplify`) : le calcul rend telle quelle une ligne qui garde des lettres, et
+ * (`reduced`) : le calcul rend telle quelle une ligne qui garde des lettres, et
  * `f(2)+1` affichait `(a*2)+1`. Seuls les appels le sont : `x+x` tapé reste tel
  * quel.
  *
@@ -298,7 +308,7 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 		if (hasZeroDenominator(value)) divisionByZero = true;
 		replaced = true;
 		// Hors du plafond de calcul, l'appel reste écrit (`a/2^{30000000}` figeait 51 s)
-		return pendingCited && !isTooLongToCompute(value) ? simplify(value).result : value;
+		return pendingCited && !isTooLongToCompute(value) ? reduced(value) : value;
 	});
 	const [reason] = notDifferentiableAt;
 	if (reason !== undefined) {

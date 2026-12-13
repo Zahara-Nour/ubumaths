@@ -1,0 +1,558 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer pour démontrer : la géométrie repérée",
+		"id": "aa4c302c-bfd1-4ba3-b970-f155074f486f"
+	},
+	"grade": "1_SPE",
+	"niveauxPreparation": ["2"],
+	"series": [
+		{
+			"title": "1ère Spé · Vecteur normal et équation de droite · Cours",
+			"series_type": "course",
+			"notion": "vecteur normal et équation de droite",
+			"notion_node_id": "e6186567-5fa4-45a9-b1dc-4daa8726db2a",
+			"group_name": null,
+			"part_name": "Droites et projeté orthogonal",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : vecteur normal à une droite",
+					"templateId": "53fbdece-5b28-419f-99d8-40d2765b42e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vecteur normal ou vecteur directeur ?",
+					"templateId": "ecb6c280-00f6-4425-a154-f43552a22a36",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Vecteur normal et équation de droite · Méthodes",
+			"series_type": "methods",
+			"notion": "vecteur normal et équation de droite",
+			"notion_node_id": "e6186567-5fa4-45a9-b1dc-4daa8726db2a",
+			"group_name": null,
+			"part_name": "Droites et projeté orthogonal",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel vecteur normal prendre ?",
+					"templateId": "9901905a-a479-4dfd-bc15-6ed869ec7f2c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : équation par un point et un vecteur normal",
+					"templateId": "03e2dd42-2f30-4a4e-aab3-5b643b19c42e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Vecteur normal et équation de droite · Applications",
+			"series_type": "applications",
+			"notion": "vecteur normal et équation de droite",
+			"notion_node_id": "e6186567-5fa4-45a9-b1dc-4daa8726db2a",
+			"group_name": null,
+			"part_name": "Droites et projeté orthogonal",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire un vecteur normal sur une équation de droite",
+					"templateId": "71d10661-2f62-47df-9e00-37e2a6789080",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 3, 5]
+				},
+				{
+					"modele": "Équation de droite : un point et un vecteur normal",
+					"templateId": "e710f32f-993f-4c49-9b18-f06ace3f1af7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Droite perpendiculaire passant par un point",
+					"templateId": "518f7f0b-389b-4cf2-b67c-5591ca00afb9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d'une hauteur d'un triangle",
+					"templateId": "81811b59-b17c-4d94-bbd4-7f5515b4dd6d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équation de la médiatrice d'un segment",
+					"templateId": "c2add21a-3c8a-4f02-bb87-59755c033510",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Projeté orthogonal · Cours",
+			"series_type": "course",
+			"notion": "projeté orthogonal",
+			"notion_node_id": "c5066dfa-b654-4205-a228-29a352db725d",
+			"group_name": null,
+			"part_name": "Droites et projeté orthogonal",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : projeté orthogonal d'un point sur une droite",
+					"templateId": "ccdf8afe-9c78-4fb0-a2c4-03d63488093f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : caractériser le projeté orthogonal",
+					"templateId": "e0f35980-6694-43c3-94d5-b467ab3975d8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Projeté orthogonal · Méthodes",
+			"series_type": "methods",
+			"notion": "projeté orthogonal",
+			"notion_node_id": "c5066dfa-b654-4205-a228-29a352db725d",
+			"group_name": null,
+			"part_name": "Droites et projeté orthogonal",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : coordonnées du projeté orthogonal",
+					"templateId": "bd4bf029-d6c6-4652-853c-f299a9b3a9cd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : distance d'un point à une droite",
+					"templateId": "4cb98be9-77b1-46fd-aae5-946c9eb1cd71",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Projeté orthogonal · Applications",
+			"series_type": "applications",
+			"notion": "projeté orthogonal",
+			"notion_node_id": "c5066dfa-b654-4205-a228-29a352db725d",
+			"group_name": null,
+			"part_name": "Droites et projeté orthogonal",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Coordonnées du projeté orthogonal d'un point sur une droite",
+					"templateId": "9bea5ec2-237f-4ad8-bc21-b4374b85c6f4",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Distance d'un point à une droite",
+					"templateId": "f6c423de-acdf-4e7e-a622-feabdb289cce",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Droites et projeté orthogonal · Bilan",
+			"series_type": "review",
+			"notion": "Géométrie repérée",
+			"notion_node_id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+			"group_name": null,
+			"part_name": "Droites et projeté orthogonal",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lire un vecteur normal sur une équation de droite",
+					"templateId": "71d10661-2f62-47df-9e00-37e2a6789080",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation de droite : un point et un vecteur normal",
+					"templateId": "e710f32f-993f-4c49-9b18-f06ace3f1af7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Droite perpendiculaire passant par un point",
+					"templateId": "518f7f0b-389b-4cf2-b67c-5591ca00afb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d'une hauteur d'un triangle",
+					"templateId": "81811b59-b17c-4d94-bbd4-7f5515b4dd6d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation de la médiatrice d'un segment",
+					"templateId": "c2add21a-3c8a-4f02-bb87-59755c033510",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coordonnées du projeté orthogonal d'un point sur une droite",
+					"templateId": "9bea5ec2-237f-4ad8-bc21-b4374b85c6f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Distance d'un point à une droite",
+					"templateId": "f6c423de-acdf-4e7e-a622-feabdb289cce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vecteur normal ou vecteur directeur ?",
+					"templateId": "ecb6c280-00f6-4425-a154-f43552a22a36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel vecteur normal prendre ?",
+					"templateId": "9901905a-a479-4dfd-bc15-6ed869ec7f2c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : caractériser le projeté orthogonal",
+					"templateId": "e0f35980-6694-43c3-94d5-b467ab3975d8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : distance d'un point à une droite",
+					"templateId": "4cb98be9-77b1-46fd-aae5-946c9eb1cd71",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Équation de cercle · Cours",
+			"series_type": "course",
+			"notion": "équation de cercle",
+			"notion_node_id": "d1c5d2c7-712e-4078-a5c0-01aeb07202f5",
+			"group_name": null,
+			"part_name": "Cercles et configurations",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Équation de cercle",
+					"templateId": "47d451b4-4d79-4bf1-9190-c7a8b131c2a5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : équation d'un cercle",
+					"templateId": "8162b904-7118-40e9-b540-4bbc00a21349",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : lire le centre et le rayon d'un cercle",
+					"templateId": "72ae4d67-16b7-4e43-8555-55f299307ac8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Équation de cercle · Méthodes",
+			"series_type": "methods",
+			"notion": "équation de cercle",
+			"notion_node_id": "d1c5d2c7-712e-4078-a5c0-01aeb07202f5",
+			"group_name": null,
+			"part_name": "Cercles et configurations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : centre et rayon d'une équation développée",
+					"templateId": "fbdb68f9-49a2-44e3-9f34-bde029f16ec8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : équation d'un cercle, que calculer ?",
+					"templateId": "9982b4f8-bfac-44a1-b770-c1f8204594d5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Équation de cercle · Applications",
+			"series_type": "applications",
+			"notion": "équation de cercle",
+			"notion_node_id": "d1c5d2c7-712e-4078-a5c0-01aeb07202f5",
+			"group_name": null,
+			"part_name": "Cercles et configurations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Équation d’un cercle de centre et rayon donnés",
+					"templateId": "3a6583b5-9cc4-4005-9eb8-742828c5f7b4",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d’un cercle : centre et point, ou diamètre",
+					"templateId": "a6d7b414-b42d-4378-a3fd-eff48890cc72",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Un point appartient-il à un cercle ?",
+					"templateId": "1602c40d-818f-4218-beb9-0d7f116992a4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Centre et rayon d’un cercle à partir de son équation développée",
+					"templateId": "60a428b9-72d0-4375-99a3-26ef6f594d3b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Est-ce l’équation d’un cercle ?",
+					"templateId": "d7ad48d8-614c-44e3-905d-b60f6630d2f5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Configurations dans un repère · Méthodes",
+			"series_type": "methods",
+			"notion": "Géométrie repérée",
+			"notion_node_id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+			"group_name": "Configurations dans un repère",
+			"part_name": "Cercles et configurations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir un repère pour étudier une figure",
+					"templateId": "75d7d754-e136-47d8-b547-3cd8f13ea2e4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Configurations dans un repère · Problèmes",
+			"series_type": "problems",
+			"notion": "Géométrie repérée",
+			"notion_node_id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+			"group_name": "Configurations dans un repère",
+			"part_name": "Cercles et configurations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Étudier une configuration dans un repère",
+					"templateId": "9f4c4a19-1408-412c-ad7b-0c31c8b0ee42",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Synthèse : droite, perpendiculaire, projeté et cercle",
+					"templateId": "75a03073-8b67-47f3-bb4e-c566f200cf0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Synthèse avec le produit scalaire : carré, projeté et cercle",
+					"templateId": "bbafb6dd-72b6-4d13-b435-fbbea6b669ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le phare et le bateau",
+					"templateId": "376b97ef-3d6e-4c57-824c-c8357f7a6b2f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la route tangente au rond-point",
+					"templateId": "c244ebc1-9f8a-41f6-b25c-7b8dc1d99996",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Cercles et configurations · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Géométrie repérée",
+			"notion_node_id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Cercles et configurations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Points équidistants de l'axe des abscisses et d'un point",
+					"templateId": "64f54fc1-1222-4795-bcb9-305262667688",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Intersection d'un cercle et d'une droite parallèle à un axe",
+					"templateId": "a98fd3cf-9e7e-4761-be91-c66ea087c34d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Intersection d'une parabole et d'une droite parallèle à un axe",
+					"templateId": "8cbfcf4b-5529-4b6c-bb75-453224840ab3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Cercles et configurations · Bilan",
+			"series_type": "review",
+			"notion": "Géométrie repérée",
+			"notion_node_id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+			"group_name": null,
+			"part_name": "Cercles et configurations",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Équation de cercle",
+					"templateId": "47d451b4-4d79-4bf1-9190-c7a8b131c2a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d’un cercle de centre et rayon donnés",
+					"templateId": "3a6583b5-9cc4-4005-9eb8-742828c5f7b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d’un cercle : centre et point, ou diamètre",
+					"templateId": "a6d7b414-b42d-4378-a3fd-eff48890cc72",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Un point appartient-il à un cercle ?",
+					"templateId": "1602c40d-818f-4218-beb9-0d7f116992a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Centre et rayon d’un cercle à partir de son équation développée",
+					"templateId": "60a428b9-72d0-4375-99a3-26ef6f594d3b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Est-ce l’équation d’un cercle ?",
+					"templateId": "d7ad48d8-614c-44e3-905d-b60f6630d2f5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Étudier une configuration dans un repère",
+					"templateId": "9f4c4a19-1408-412c-ad7b-0c31c8b0ee42",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : lire le centre et le rayon d'un cercle",
+					"templateId": "72ae4d67-16b7-4e43-8555-55f299307ac8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : équation d'un cercle, que calculer ?",
+					"templateId": "9982b4f8-bfac-44a1-b770-c1f8204594d5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir un repère pour étudier une figure",
+					"templateId": "75d7d754-e136-47d8-b547-3cd8f13ea2e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le phare et le bateau",
+					"templateId": "376b97ef-3d6e-4c57-824c-c8357f7a6b2f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Préparation · Équations de droites dans un repère",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Vecteur directeur d'une droite donnée par une équation",
+					"templateId": "36c21f21-fee5-4d2e-a191-364b42039cd1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Équation d'une droite par un point et un vecteur directeur",
+					"templateId": "d8a958ba-c6f2-4e6b-b4c9-ee7b370cc03e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Équation cartésienne d'une droite",
+					"templateId": "7c0f1c1a-e415-499c-97ac-cb6060f99105",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Point d'intersection de deux droites",
+					"templateId": "718b7183-415b-4a86-bbf1-70a3c1eb0c6c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Préparation · Milieu et distance dans un repère orthonormé",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Coordonnées du milieu d'un segment",
+					"templateId": "59f818c4-e3e0-460c-8635-857236c61b13",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Distance entre deux points",
+					"templateId": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 3, 4]
+				}
+			]
+		}
+	]
+}

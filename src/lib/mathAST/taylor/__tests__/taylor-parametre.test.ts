@@ -64,4 +64,15 @@ describe('Taylor avec un paramètre littéral', () => {
 		// f'(−1) = 1/(−1) = −1 ; f''(−1) = −1/(−1)² = −1, divisé par 2!
 		expect(expand('ln(a x)', 2, -1)).toBe('ln(-a)-(x+1)-{1/2}(x+1)^2');
 	});
+
+	// Les fonctions d'une constante sont calculées : `ln(1)`, `exp(0)`, `cos(0)`
+	// restaient écrits quand le coefficient est passé par `reduced` (fusion-moteurs, PR 2)
+	it.each([
+		['ln(1+a x)', 'ax-{{a^2}/2}x^2+{{a^3}/3}x^3-{{a^4}/4}x^4'],
+		['exp(a x)', '1+ax+{{a^2}/2}x^2+{{a^3}/6}x^3+{{a^4}/24}x^4'],
+		['tan(a x)', 'ax+{{a^3}/3}x^3'],
+		['sin(a x)', 'ax-{{a^3}/6}x^3']
+	])('%s en 0, ordre 4 : %s', (input, expected) => {
+		expect(expand(input, 4)).toBe(expected);
+	});
 });

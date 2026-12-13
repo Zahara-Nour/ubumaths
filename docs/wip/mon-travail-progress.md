@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-13, après #3959._
 
 - **État** : PR 4 (Blocs) mergée (#3959) ; migration `20261213084723_resources_blocs` appliquée en prod (`db push --include-all`, essai à blanc d'abord : migration plus récente déjà en prod). Code en prod au prochain `deploy:prod` (David). Rouge de CI corrigé avant merge : fixtures de `HomeworkItemCard` sans `homeworkAutomatic`, + 2 tests client de la carte Blocs.
-- **Prochaine action** : phase 0 de la PR « publier dans un chapitre = ouvrir » (Q22, reprend (c) de `blockly-suites`), dans un nouveau worktree. Point 4 du découpage (« Publier ne donne plus ») à recompter contre le code avant.
-- **En attente de David** : rien.
+- **Prochaine action** : réponses de David à la phase 0 de la PR 5 (Blocs dans un chapitre, Q24–Q27, § « PR 5 »), puis worktree et tests. Point 4 du découpage recompté : fait.
+- **En attente de David** : Q24–Q27.
 - **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors chantier ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
 - **Worktree / branche** : aucun (retiré par `pr:merger`).
 
@@ -248,3 +248,27 @@ Erreurs :
 - **Prof** : compte « fait » des lignes automatiques = élèves (mêmes règles que les fiches) dont fiches ET Blocs sont faits. Éditeur : `CitedBlocks` sous la ligne (ouvert / pas encore ouvert + « L'ouvrir à la classe » / archivé), API `cited-blocks` (lecture) et `open-blockly` (affectation à la classe sans date ni nombre d'essais, idempotente ; exercice archivé ou d'un autre non public → refus).
 - **Raccourci** : `journal-add-blockly.ts` (aides communes reprises de `journal-add-worksheet.ts`) ; ordre : séance → liste → affectation ; échec de l'affectation → liste remise, séance créée effacée.
 - **« Donner »** : modes « Ouvrir à une classe » (nombre d'essais, sans date) et « Donner à des élèves choisis » (date, essais) ; `affectationSchema` refuse une date limite avec une classe (400).
+
+### PR 5 (Blocs dans un chapitre) — phase 0 (posée le 2026-12-13)
+
+Reprend `blockly-suites` (c) (`docs/wip/blockly-suites-progress.md` § 2), relu à la lumière de l'ADR 0053 : publier = **ouvrir**, jamais mettre dans « Mon travail ».
+
+**Point 4 du découpage recompté** : fait. `fetchWorksheetItems` (`student-inbox.ts`) ne lit que les distributions nommées par élève (`worksheet_assignment_students`) : les fiches distribuées par la publication ont quitté « Mon travail » (#3886, Q13). Les affectations Blocs à une classe n'y entrent plus (#3959, Q20).
+
+**Faits vérifiés** :
+
+- Cinq types de contenu de chapitre (`ChapterContentType`), une table chacun (`chapter_documents`, `chapter_exercises`, `chapter_checklist_items`, `chapter_worksheets`, `chapter_series`) ; un sixième = une table neuve, sur le modèle de `chapter_series` (section, ordre, `published_at`, trigger d'horloge, unique par chapitre).
+- Publier une fiche crée sa distribution **avant** d'écrire `published_at` (`setContentPublication`) ; dépublier garde la distribution.
+- « Faire un modèle » (`chapter-template-copy.ts`) et le lien de consultation du cours (`course-share-tokens.ts`) parcourent chaque type : un sixième doit y être traité ou écarté exprès.
+- « L'ouvrir à la classe » existe depuis #3959 (`open-blockly` : affectation à la classe sans date ni nombre d'essais, idempotente ; archivé ou exercice d'un autre non public → refus).
+
+**Comportements proposés** :
+
+1. **Ajouter** : dans un chapitre, « Ajouter » → « Exercice Blocs », choisi parmi **ses** exercices non archivés. La ligne arrive « Préparé », rangée en section comme les autres.
+2. **Publier** : ouvre l'exercice à la classe du chapitre (même geste que « L'ouvrir à la classe », affectation créée si elle manque), même pour un exercice public (Q19). Rien dans « Mon travail ».
+3. **Élève** : dans le chapitre, une carte avec le titre, lien vers `/blocs/exercices/<id>`, et « Réussi » s'il l'a réussi.
+4. **Dépublier** : retire la carte du chapitre ; l'exercice reste ouvert, les essais restent. Pour le fermer : « Retirer » sur la page de l'exercice.
+5. **Limites** : même exercice deux fois dans un chapitre → refusé ; exercice archivé après coup → la ligne reste, marquée « Archivé », ne peut plus être publiée (déjà publiée : reste ouverte) ; exercice supprimé → la ligne disparaît.
+6. **Erreur** : l'ouverture échoue → rien n'est publié, message « L'exercice n'a pas pu être ouvert à la classe ».
+
+**Questions** : Q24 dépublier ferme-t-il l'exercice ; Q25 un exercice Blocs entre-t-il dans un modèle de chapitre ; Q26 apparaît-il dans le lien de consultation du cours ; Q27 question d'accès (celle de `blockly-suites` (c), relue).

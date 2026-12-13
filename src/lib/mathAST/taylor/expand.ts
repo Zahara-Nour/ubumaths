@@ -22,7 +22,7 @@ import { DEFAULT_TAYLOR_OPTIONS, MAX_TAYLOR_ORDER, TaylorError } from './types';
 import { differentiate } from '../differentiation';
 import { evaluate, evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { getVariables, substitute } from '../eval/substitute';
-import { simplify } from '../simplify';
+import { reducedUnderCondition } from '../pedagogical-simplify/reduced';
 import { isAddition, isNumber, isOpposite, isSubtraction } from '../guards';
 import {
 	number,
@@ -283,7 +283,7 @@ function buildSymbolicTerm(
  * `√(a−1) x` est indéfini pour a = 0,73 mais pas pour a = 2,31.
  *
  * ⚠️ Le coefficient simplifié est ensuite RE-VÉRIFIÉ à une valeur d'essai où
- * la dérivée est définie : si `simplify` a perdu un facteur (`a i` → `a`),
+ * la dérivée est définie : si la réduction a perdu un facteur (`a i` → `a`),
  * l'écart est détecté et le développement refusé plutôt que rendu faux.
  */
 function symbolicCoefficient(
@@ -324,7 +324,7 @@ function symbolicCoefficient(
 	const atCenter = substitute(derivative, { [varName]: center });
 	const scaled =
 		degree < 2 ? atCenter : divide(atCenter, numericNode(factorial(degree)), 'fraction');
-	const coefficient = simplify(scaled).result;
+	const coefficient = reducedUnderCondition(scaled);
 
 	const recomputed = realValue(substitute(coefficient, probe));
 	const actual = recomputed === null ? null : recomputed * factorial(degree);

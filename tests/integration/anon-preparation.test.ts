@@ -50,7 +50,9 @@ const POLICIES = [
 		'Students can view schedules for their classes',
 		'4821babcccdee049c9a7df7cbbe96599'
 	],
-	['conversations', 'Users can view their conversations', '7d5e44ff789475cf5c23ef682f109efc'],
+	// conversations et messages : conditions réécrites par 20261213112931 (écart T41,
+	// tests/integration/ecarts-rgpd-acces-messages.test.ts).
+	['conversations', 'Users can view their conversations', '39a994d3af72f4a8f88a1ac9296daccb'],
 	[
 		'game_class_settings',
 		'Students can view class game settings',
@@ -65,7 +67,7 @@ const POLICIES = [
 	[
 		'messages',
 		'Users can view messages in their conversations',
-		'b1c597780bfe691497077dea77ca66a6'
+		'a803b8342f171a1b43d23d2761083b08'
 	],
 	[
 		'notifications',

@@ -1,0 +1,127 @@
+{
+	"id": "4cb98be9-77b1-46fd-aae5-946c9eb1cd71",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-331"
+	},
+	"title": "Méthode : distance d'un point à une droite",
+	"description": "Choix simple : la distance de M à d est MH, H projeté de M sur d ; MH < MA pour tout autre point A de d.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît une équation de la droite $d$ et les coordonnées du point $M$. Pour obtenir la **distance du point $M$ à la droite $d$**, on calcule :\n\n```choix\n- la longueur $MH$, où $H$ est le projeté orthogonal de $M$ sur $d$\n- la longueur $MA$, où $A$ est un point quelconque de $d$\n- la norme d'un vecteur normal à $d$\n- la distance $OM$, où $O$ est l'origine du repère\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance de $M$ à $d$ est la plus courte des distances de $M$ à un point de $d$.",
+					"Elle est atteinte au projeté orthogonal $H$ : on calcule $MH$."
+				]
+			},
+			"hint": "Parmi les points de $d$, lequel est le plus proche de $M$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, $H$ est le projeté orthogonal de $M$ sur la droite $d$, et $A$ est un autre point de $d$. Que peut-on dire ?\n\n```choix\n- $MH<MA$\n- $MH=MA$\n- $MH>MA$\n- on ne peut pas comparer $MH$ et $MA$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $MHA$ est rectangle en $H$ : par Pythagore, $MA^2=MH^2+HA^2>MH^2$.",
+					"Donc $MH<MA$ : $MH$ est bien la plus courte distance de $M$ à un point de $d$."
+				]
+			},
+			"hint": "Quel est le type du triangle $MHA$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

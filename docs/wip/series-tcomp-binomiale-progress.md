@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3971._
+_Mis à jour le 2026-12-13, après #3986._
 
-- **État** : #3971 mergée (12 modèles neufs + erreurs prévues des 44 publiés, lot `binomiale-erreurs-tcomp`) ·
-  **Prochaine action** : après les écritures de David, migration de rangement des 12 (`migration-rangement.ts`),
-  test rouge puis vert, `security-auditor` · **En attente de David** : `create-questions --publier` (12
-  brouillons) et `update-published-questions.ts --lot binomiale-erreurs-tcomp --publier` (44 publiés), chemins
-  absolus du worktree · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-tcomp-binomiale`,
-  `data/series-tcomp-binomiale-rangement` (les ids s'écrivent là).
+- **État** : 12 brouillons créés en prod par David ; erreurs prévues écrites sur les 44 publiés (44/44 relus
+  conformes) ; #3986 mergée (migration `20261213113603_questions_tcomp_binomiale_rangement_tags.sql`) ·
+  **Prochaine action** : après `db:migrate`, relecture des 12 brouillons dans
+  `/dev/modeles?noeud=T_COMP&statut=draft`, puis publication (`publier-lot --publier`, David), puis fichier des
+  séries `scripts/series/chapitres/T_COMP-binomiale.json` · **En attente de David** : `pnpm db:migrate` ; ⚠️ une
+  autre migration est en attente avec la nôtre (`20261213113114`, géométrie repérée de 1re spé, autre chantier) :
+  `db:migrate` poussera les deux · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par
+  `pr:merger`) ; en rouvrir un pour le fichier des séries.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -189,9 +191,22 @@ ne se prévoit est nommée dans le journal.
 - #3971 : `pr:merger` bloqué par le diff > 20 000 lignes (HTTP 406) ; contrôles lus (14 verts, 0 autre), merge par
   `gh pr merge --match-head-commit`.
 
+## Brouillons en prod et rangement (2026-12-13)
+
+- David a créé les 12 brouillons (`create-questions --publier`) : ids écrits sur la branche
+  `data/series-tcomp-binomiale-rangement`. Il a écrit les erreurs prévues des 44 publiés
+  (`update-published-questions --lot binomiale-erreurs-tcomp --publier`) : 44 modifiés, relus conformes.
+- Migration `20261213113603_questions_tcomp_binomiale_rangement_tags.sql` (`migration-rangement.ts`) : 12 rangés et
+  tagués. `migrations-rangement-tags.test.ts` : rouge sans (4 échecs, `select 1`), vert avec (560 réussis).
+  `security-auditor` : aucun finding bloquant ; point faible antérieur relevé : la policy
+  `question_template_points_read_authenticated` (`using (true)`) laisse un élève connecté voir les liens
+  modèle ↔ point des brouillons (pas leur contenu), comme pour toutes les migrations sœurs.
+- #3986 mergée. En attente en prod : la nôtre et `20261213113114` (géométrie repérée, 1re spé, autre session).
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée (« oui ») ; worktree ouvert ; 12 modèles neufs écrits et vérifiés ; erreurs prévues des 44 publiés en cours.
 - 2026-12-13 : erreurs prévues des 44 publiés écrites et vérifiées ; #3971 mergée ; écritures en prod demandées à David.
+- 2026-12-13 : brouillons et erreurs prévues écrits en prod par David ; #3986 (rangement) mergée ; `db:migrate` en attente de David.

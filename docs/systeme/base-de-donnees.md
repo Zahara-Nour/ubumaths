@@ -265,11 +265,12 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   seulement en `mock_test` / `number_race` / `evaluation` ; réponse seulement en `typing` /
   `mock_test` / `number_race`, avec autant de verdicts que de cases ; sans lieu, aucune de ces
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
-  Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule) ou
-  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse) est **écrite par le serveur
-  seulement** : la policy `skill_attempts_insert_own_student` la refuse à l'élève
-  (`place not in ('evaluation', 'descente', 'grand_prix')`, `20261111111212`, `20261118060323` puis
-  `20261210055258`) ; ses traces sans lieu restent acceptées.
+  Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule),
+  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse) ou `czar` (Bataille contre le Czar,
+  idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
+  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar')`,
+  `20261111111212`, `20261118060323`, `20261210055258` puis `20261213113628`) ; ses traces sans
+  lieu restent acceptées.
   **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
   CHECK : seulement en `source = 'auto'` et en `typing` / `mock_test` / `number_race` /
@@ -962,7 +963,9 @@ Accès : on lit les messages des conversations dont on est participant, et ceux 
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
 chats de classe ; l'admin lit tout. Le fil d'un message du chat ne s'ouvre au modérateur que si ce
 message est signalé, et le prof ne supprime depuis un signalement qu'un message d'élève
-(`20261213092758`, T39). Le professeur ne modifie que des profils d'élèves, et ne lit pas
+(`20261213092758`, T39). Hors participation, prof et admin ne lisent directement que les chats de
+groupe, jamais une conversation à deux entre élèves, et le prof ne supprime ou ne marque qu'un
+message d'élève, partout (`20261213112931`, T41 et T42). Le professeur ne modifie que des profils d'élèves, et ne lit pas
 `audit_logs`, réservé à l'admin (même migration, T40 et L174). Un message que son destinataire a supprimé ne lui est plus ouvert,
 ni seul ni dans un fil (`20261128161241`). Un message que son expéditeur a supprimé ne quitte que ses
 envoyés et son fil : le destinataire le garde (`20261204224351`).
@@ -1178,6 +1181,40 @@ est le prof de la course**, jamais l'élève : le rapport porte graine et répon
 question qui revient au tour suivant, et l'auteur relit ses rapports. Aucun élève nommé : le titre
 et `session_context.flagCount` disent combien l'ont signalée. Le rapport survit à l'effacement de
 la course (aucune clé vers elle). Question d'accès tranchée par David le 2026-12-12.
+
+Réponse en deux appels (chantier `grand-prix-requetes`, migration `20261213113034`, test
+`tests/integration/grand-prix-reponse-deux-appels.test.ts`) : `grand_prix_answer_context`
+(lecture seule, `security invoker`, **service_role seul**) rend le rang du cavalier, la course et
+la question à corriger (course partie et rang du cavalier seulement ; pas cavalier → `not_found`,
+rien de la course) ; `grand_prix_answer` rend en plus la question suivante, et à l'arrivée le
+classement des écuries et les compteurs du cavalier. Personne ne lit rien de plus : le serveur
+lisait déjà ces lignes une à une (accès tranché par David le 2026-12-13).
+
+**Bataille contre le Czar** (ADR 0056 ; chantier `boss`, migration `20261213113628`, tests
+`tests/integration/czar-base.test.ts` et `czar-serveur.test.ts`) : `czar_battles` (bataille lancée
+par le prof pour une classe, code de 4 signes unique parmi les batailles non finies, PV et fin du
+sablier fixés au départ, issue `victory` / `defeat`) → `czar_fighters` (élève inscrit et son bilan :
+coups, erreurs, attente) ; `czar_questions` (modèle, graine, instance figée, réussite sans nom,
+rapport de bug) et `czar_flags` (qui a signalé quelle question) : service_role seul. Lecture seule :
+le prof de la bataille lit sa bataille, **aucune ligne de `czar_fighters`** (pas de coups par
+élève ; « qui a rejoint » lui vient du serveur) ; un inscrit lit sa bataille et **sa seule ligne** ;
+ni l'admin ni `anon`. Aucune écriture client. Question d'accès tranchée par David le 2026-12-13.
+
+Fonctions **réservées à service_role**, chacune sous le verrou de la bataille (`czar_lock_settled`,
+qui termine d'abord en défaite une bataille au sablier vide depuis plus de 2 s) : `czar_join`
+(membre actif, au lobby **ou en cours**, PV inchangés), `czar_start` (un inscrit suffit ; PV =
+`hits_per_student` × inscrits ; fin = départ + `duration_seconds`), `czar_answer` (juste : −1 PV,
+victoire à 0 ; faux : aucun PV rendu, attente `wait_seconds` ; idempotente par `next_position`),
+`czar_stop` (défaite), `czar_flag` (règles du Grand Prix : question en cours sautée, un rapport
+par question au nom du prof) et `czar_settle` (relecture de l'état). Abandonner = supprimer la
+bataille (CASCADE). Effacement nocturne : PR 5 du chantier.
+
+**Une seule partie ouverte par classe, tous jeux confondus** (décision de David du 2026-12-13) :
+un index unique partiel par table, et le trigger `class_game_one_open_per_class` (avant insertion,
+sur `czar_battles` **et** `grand_prix_races`) qui prend un verrou consultatif sur la classe,
+termine d'abord les batailles de la classe au sablier vide (une bataille que personne n'a relue ne
+bloque pas la classe), puis refuse (`23P01`) une partie quand l'autre jeu en a une non finie dans
+la classe. Le même trigger refuse (`23514`) une bataille dont le lanceur n'a pas le rôle de prof.
 
 _Vérifié le 2026-12-08._
 

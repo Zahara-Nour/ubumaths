@@ -53,6 +53,7 @@ import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './in
 import { expandIfShorter, simplifyPolynomialFractions, tidyAsSteps } from './reduce-steps';
 import { cancelNonVanishingQuotients } from './nonzero-quotient';
 import { reduceToSameDenominator } from './same-denominator';
+import { numberCalculationSteps } from './number-calculation';
 import { withImpliedParentheses } from '../tidy';
 import { expand } from './expand';
 import {
@@ -666,11 +667,21 @@ function runReduce(
 	options: PedagogicalSimplifyOptions,
 	makeStep: StepFactory
 ): PedagogicalSimplifyResult {
+	// Un calcul de nombres (outil 122) : quotient de complexes, racine chassée du
+	// dénominateur, réciproques, factorielles. Avant `tidy`, qui rangerait le
+	// dénominateur `√3 + 1` en `1 + √3` : la quantité conjuguée est celle de l'écrit.
+	const numbers =
+		options.intent === 'auto'
+			? numberCalculationSteps(phaseA.result, makeStep, {
+					trig: resolveFlags(options.schoolLevel, options).enableTrig
+				})
+			: null;
+	const start = numbers?.result ?? phaseA.result;
 	// `ln(xy) − ln(xy)` : `ln-product` laisse `ln x + ln y − (ln x + ln y)` sans
 	// nœud de parenthèse, et rien ne développait ce `−(…)` (tidy-conditions,
 	// PR D). Les parenthèses écrites, le développement s'en charge.
-	const tidied = tidyAsSteps(withImpliedParentheses(phaseA.result), makeStep);
-	const steps = [...phaseA.steps, ...tidied.steps];
+	const tidied = tidyAsSteps(withImpliedParentheses(start), makeStep);
+	const steps = [...phaseA.steps, ...(numbers?.steps ?? []), ...tidied.steps];
 	let result = tidied.result;
 	let summary: PedagogicalSimplifyStep[] | undefined;
 
@@ -735,6 +746,15 @@ function runReduce(
 				result = after.result;
 			}
 		}
+	}
+
+	// Le développement du numérateur d'un quotient de complexes a sa rédaction
+	// résumée : elle remplace la détaillée dans le résumé
+	if (numbers !== null && numbers.summary !== numbers.steps) {
+		const before = phaseA.steps.length;
+		const after = before + numbers.steps.length;
+		const all = summary ?? steps;
+		summary = [...all.slice(0, before), ...numbers.summary, ...all.slice(after)];
 	}
 
 	// Ids renumérotés : les étapes de `.développer` ont leur propre compteur

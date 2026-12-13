@@ -17,7 +17,7 @@ import { solve as solveRelation } from '../../solve';
 import { getPolynomialDegree } from '../../analysis/expression-classify';
 import { differentiateN } from '../../differentiation/differentiate';
 import { mapNode } from '../../transforms';
-import { simplify } from '../../simplify/simplify';
+import { canonicalForm } from '../../normal/canonical-form';
 import { indexVariables } from '../../eval/index-variables';
 
 // =============================================================================
@@ -114,7 +114,7 @@ export function parameterSolveRefusal(
 	const difference: MathNode = { type: 'subtraction', left: ast.left, right: ast.right };
 	// Le degré VRAI, lu après simplification : `x − x = a` s'écrit au degré 1,
 	// mais son coefficient dominant 1 − 1 est nul (V142).
-	const simplified = simplifiedOrSelf(difference);
+	const simplified = canonicalOrSelf(difference);
 	const degree = getPolynomialDegree(simplified, unknown);
 	// Degré 0 : l'inconnue s'en va (`x − x = a`, `0x = a`). La réponse dépend du
 	// paramètre — ∅ si a ≠ 0, tout réel si a = 0 (V142) ; `x − 1 = x − 1 + a − a`
@@ -199,17 +199,17 @@ function forbiddenSolutions(
 	const found = new Set<string>();
 	for (const solution of solutions) {
 		for (const denominator of denominators) {
-			const at = simplify(substitute(denominator, { [unknown]: solution.value })).result;
+			const at = canonicalOrSelf(substitute(denominator, { [unknown]: solution.value }));
 			for (const p of cited(at)) found.add(p);
 		}
 	}
 	return parameters.filter((p) => found.has(p));
 }
 
-/** La forme simplifiée d'une expression ; l'expression elle-même si `simplify` échoue. */
-function simplifiedOrSelf(node: MathNode): MathNode {
+/** La forme canonique d'une expression ; l'expression elle-même si `normalize` lève. */
+function canonicalOrSelf(node: MathNode): MathNode {
 	try {
-		return simplify(node).result;
+		return canonicalForm(node);
 	} catch {
 		return node;
 	}
@@ -223,7 +223,7 @@ function leadingParameters(
 	cited: (node: MathNode) => string[]
 ): string[] {
 	try {
-		const leading = simplify(differentiateN(polynomial, degree, { variable: unknown })).result;
+		const leading = canonicalForm(differentiateN(polynomial, degree, { variable: unknown }));
 		return cited(leading);
 	} catch {
 		return [];
