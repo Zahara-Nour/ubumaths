@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["5", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "e381a4af-d431-4623-9788-9cf1b3d03087",
 			"title": "2nde · Multiples et diviseurs · Cours",
 			"series_type": "course",
 			"notion": "multiples et diviseurs",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "9b755c55-ac07-4bca-a0c8-e49629e3d6a6",
 			"title": "2nde · Multiples et diviseurs · Méthodes",
 			"series_type": "methods",
 			"notion": "multiples et diviseurs",
@@ -55,6 +58,7 @@
 			]
 		},
 		{
+			"id": "f6e1b076-7273-4fa5-a2a5-125dd06a4ede",
 			"title": "2nde · Multiples et diviseurs · Applications",
 			"series_type": "applications",
 			"notion": "multiples et diviseurs",
@@ -91,6 +95,7 @@
 			]
 		},
 		{
+			"id": "bf951d8a-ae45-4491-8116-51f4f87f985f",
 			"title": "2nde · Pair, impair · Cours",
 			"series_type": "course",
 			"notion": "pair ou impair",
@@ -114,6 +119,7 @@
 			]
 		},
 		{
+			"id": "168f2b75-bedd-4327-af1d-b48e5de441ad",
 			"title": "2nde · Pair, impair · Applications",
 			"series_type": "applications",
 			"notion": "pair ou impair",
@@ -131,6 +137,7 @@
 			]
 		},
 		{
+			"id": "45bbbc0c-f320-4451-b766-88ae379f3f91",
 			"title": "2nde · Fractions irréductibles · Cours",
 			"series_type": "course",
 			"notion": "simplification",
@@ -155,6 +162,7 @@
 			]
 		},
 		{
+			"id": "b1354f90-91b6-4fa3-a5f4-b6b362322a58",
 			"title": "2nde · Fractions irréductibles · Méthodes",
 			"series_type": "methods",
 			"notion": "simplification",
@@ -178,6 +186,7 @@
 			]
 		},
 		{
+			"id": "02c61e53-19d9-4cbf-9001-c41d7a95e106",
 			"title": "2nde · Fractions irréductibles · Applications",
 			"series_type": "applications",
 			"notion": "simplification",
@@ -207,6 +216,7 @@
 			]
 		},
 		{
+			"id": "d4024c0d-8a68-446d-a2e5-debbb91b4e7f",
 			"title": "2nde · Multiples et parité · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Divisibilité",
@@ -230,6 +240,7 @@
 			]
 		},
 		{
+			"id": "137f3383-e20b-45dd-b5bf-5cc1b668a434",
 			"title": "2nde · Multiples en Python · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "multiples et diviseurs",
@@ -265,6 +276,7 @@
 			]
 		},
 		{
+			"id": "44ed51eb-a846-424e-829f-c54251156b10",
 			"title": "2nde · Problèmes sur les entiers · Problèmes",
 			"series_type": "problems",
 			"notion": "Divisibilité",
@@ -294,6 +306,7 @@
 			]
 		},
 		{
+			"id": "5c0d33a7-1788-47f9-8380-5c22b37aeee1",
 			"title": "2nde · Multiples, diviseurs, fractions · Bilan",
 			"series_type": "review",
 			"notion": "Arithmétique",
@@ -414,6 +427,7 @@
 			]
 		},
 		{
+			"id": "511e7d44-b31f-4d02-9034-db5e768b3859",
 			"title": "2nde · Propositions · Cours",
 			"series_type": "course",
 			"notion": "Proposition mathématique",
@@ -443,6 +457,7 @@
 			]
 		},
 		{
+			"id": "50b30ebe-3e63-4e23-b768-24ef834e3503",
 			"title": "2nde · Pour tout, il existe, négation · Cours",
 			"series_type": "course",
 			"notion": "Quantificateurs et négation",
@@ -472,6 +487,7 @@
 			]
 		},
 		{
+			"id": "693544de-1fed-49b4-b3e9-61a16c3a8c3c",
 			"title": "2nde · Pour tout, il existe, négation · Applications",
 			"series_type": "applications",
 			"notion": "Quantificateurs et négation",
@@ -495,6 +511,7 @@
 			]
 		},
 		{
+			"id": "947ec582-d9ad-4f84-ae27-195e196d4ab5",
 			"title": "2nde · Réciproque et contraposée · Cours",
 			"series_type": "course",
 			"notion": "Implication et équivalence",
@@ -518,6 +535,7 @@
 			]
 		},
 		{
+			"id": "ef4d25f1-b467-43d2-86e7-14d2be7f7fd7",
 			"title": "2nde · Réciproque et contraposée · Applications",
 			"series_type": "applications",
 			"notion": "Implication et équivalence",
@@ -541,6 +559,7 @@
 			]
 		},
 		{
+			"id": "16064ca0-a4e1-485d-8908-aa8c78e81b54",
 			"title": "2nde · Contre-exemple, disjonction des cas · Méthodes",
 			"series_type": "methods",
 			"notion": "Raisonnements",
@@ -558,6 +577,7 @@
 			]
 		},
 		{
+			"id": "8ff5180b-7d20-43c6-a6c5-2015ca332a09",
 			"title": "2nde · Contre-exemple, disjonction des cas · Applications",
 			"series_type": "applications",
 			"notion": "Raisonnements",
@@ -581,6 +601,7 @@
 			]
 		},
 		{
+			"id": "e0a89b80-d8e1-4942-9b04-558ecbd5fce2",
 			"title": "2nde · Propositions et raisonnements · Bilan",
 			"series_type": "review",
 			"notion": "Logique",
@@ -663,6 +684,7 @@
 			]
 		},
 		{
+			"id": "a132ce48-3682-430e-9650-a21482d4a968",
 			"title": "2nde · Préparation · Multiples, diviseurs, critères de divisibilité",
 			"section": "Préparation",
 			"items": [
