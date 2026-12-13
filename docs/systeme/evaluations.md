@@ -496,7 +496,7 @@ l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi
   groupe porte son type quand il est reconnu (erreur de signe, puissance de 10 avec son facteur, inverse,
   double, moitié, carré oublié, carré en trop ; sur une expression, moteur `guessExpressionErrorKind`,
   chantier `erreurs-expressions` : terme oublié, signe d'un terme, signe dans une parenthèse, nombre en
-  facteur, et la réponse opposée qui compte avec « Erreur de signe »), étiquette sous la liste des noms (« Case 2 : … » sur une
+  facteur, exposant, quotient renversé, et la réponse opposée qui compte avec « Erreur de signe »), étiquette sous la liste des noms (« Case 2 : … » sur une
   question à plusieurs cases). La question compte les cases fausses par type, chaque élève d'un groupe
   compté une fois, d'un énoncé tiré à l'autre : « Types d'erreur : Erreur de signe : 4 · Non reconnue : 6 »,
   ligne montrée seulement si un type au moins est reconnu. Pas de type : mauvaise forme (bonne valeur),

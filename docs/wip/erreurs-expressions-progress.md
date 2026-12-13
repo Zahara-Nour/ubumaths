@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3976._
+_Mis à jour le 2026-12-13, familles 6 et 7 prêtes, PR à ouvrir._
 
-- **État** : PR 1 (#3947), lot 1 (#3954), moteur des familles 1 à 5 (#3965) et « facteur simple et phrases » (#3976) mergés : `src/lib/mathAST/expression-error-kind.ts`, branché par `src/lib/questions/error-kinds.ts` (nom côté prof, phrase côté élève). **Rien n'est en prod** (mise en prod à la demande de David) · **Prochaine action** : nouveau worktree (`../ubumaths-wt-erreurs-expressions`, nouvelle branche), familles 6 (un exposant différent) et 7 (quotient renversé), `mathast-expert`, tests d'abord, revue `code-reviewer` en `model: opus` ; repasser la mesure sur le corpus (`releve-erreurs-prevues.ts --out`, puis le moteur sur chaque erreur prévue) pour chercher les faux positifs · **En attente de David** : question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme ni ce qui manque ni où ; mauvaise forme de bonne valeur → `null` ; « nombre en facteur » = entier ou inverse seulement ; limites connues : `|x − 20|` → `x − 20` passe pour l'opposé (au-delà des points d'évaluation), unité écrite sans `\unit` (`16cm^2`) prise pour des lettres, signe dans un exposant de base entière silencieux · **Worktree / branche** : aucun (retirés au merge de #3976)
+- **État** : PR 1 (#3947), lot 1 (#3954), familles 1 à 5 (#3965) et « facteur simple et phrases » (#3976) mergés. Familles 6 (`exponent`) et 7 (`inverted-quotient`) codées, branchées, revues (Opus), textes validés par David. **Rien n'est en prod** (mise en prod à la demande de David) · **Prochaine action** : PR des familles 6 et 7 à merger (`pnpm pr:merger`), puis mise à jour de ce bloc · **En attente de David** : marquer dans la sortie du script du lot 1 si la copie de contrôle comptait : il faudrait lire l'identifiant de l'élève (meilleure copie par élève), ce que le script s'interdit ; non fait, à décider · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien, sauf exposant + quotient renversé → quotient renversé ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme ni ce qui manque ni où ; « nombre en facteur » = entier ou inverse seulement ; une puissance ou un quotient sans lettre est un nombre (ni exposant ni quotient renversé) ; quotient dans un exposant hors famille ; limites connues : `|x − 20|` → `x − 20` passe pour l'opposé, `16cm^2` sans `\unit` pris pour des lettres, signe dans un exposant de base entière silencieux, `5x` pour `2x² + 3x` dit « exposant », exposant de la réponse au-delà de ±9 muet · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-familles-6-7`
 
 ## Origine
 
@@ -161,6 +161,22 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — David valide (« je valide ») : (1) noms et phrases des familles 6 et 7 : « Exposant » /
+  « Un exposant n'est pas le bon. Vérifie ton calcul. », « Quotient renversé » / « Un quotient est à
+  l'envers. Vérifie ton calcul. » ; (2) `x²` pour `1/x²` : exposant et quotient renversé collent tous les
+  deux → « quotient renversé », seule exception à « deux familles → rien » ; (3) lot 1 : le script lit
+  toute réponse tapée, copie refaite ou non comptée comprise (question close). La précision « la copie
+  comptait ou non » dans la sortie n'est pas faite : elle demande l'identifiant de l'élève.
+- **2026-12-13** — Familles 6 et 7 (`exponent`, `inverted-quotient`), 105 tests sur le moteur et son
+  branchement. Exposant : un seul exposant entier écrit dans l'attendu remplacé par un entier de [−9 ; 9]
+  (1 = exposant oublié) ; quotient renversé : un seul quotient de l'attendu retourné. Mesure sur le
+  corpus (825 erreurs prévues en expression) : 26 exposant, 13 quotient renversé, les cinq premières
+  familles inchangées (52, 38, 29, 27, 20). Faux positif corrigé : `x²` pour `x^{1/2}` (quotient dans un
+  exposant, hors famille). Revue Opus : les deux familles faisaient taire « nombre en facteur » sur
+  `2x` pour `½x` et `16x` pour `2³x` → une puissance ou un quotient sans lettre n'est plus touché (choix
+  qui ne change rien à l'existant ; `4/3 x` pour `3/4 x` reste muet, comme avant). À connaître : `x²` pour
+  `1/x²` → rien (deux familles) ; `5x` pour `2x² + 3x` → exposant ; `ln x` pour `ln(x²)` → rien (était
+  nombre en facteur) ; 32 ms au pire sur un attendu de 294 caractères à 48 puissances (4 ms avant).
 - **2026-12-13** — #3976 mergée (facteur simple, phrases de signe et de facteur).
 - **2026-12-13** — #3965 mergée (moteur, familles 1 à 5). Revue Opus du diff « facteur simple » : rien de
   bloquant ; borne technique ajoutée (rapport au-delà de 10⁶ → pas un facteur simple). À connaître : signe
