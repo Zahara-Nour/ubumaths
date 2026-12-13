@@ -383,3 +383,25 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - Tests : 3 unitaires et 4 d'intégration, rouges avant (les 3 d'unicité rouges sans la migration), verts après ; intégration `mon-travail-controles` 23/23.
 - Docs : `evaluations.md`, `messagerie-et-moderation.md`, `cours-et-chapitres.md`, `base-de-donnees.md`.
 - Revues (`code-reviewer` sonnet, `security-auditor`) : aucun bloquant ; migration sans risque en prod (0 ligne), 409 sans oracle (propriétaire et admin seuls), `deadline` déjà lisible par l'élève. Mineurs faits : message du 409 « rien n'a été enregistré, recharge la page » (un seul INSERT : une cible en double refuse tout) ; trace `warn` du doublon ; la page d'assignation recharge ses données après un échec.
+
+### PR 8 (exercices) — phase 0 (posée le 2026-12-13)
+
+**Faits vérifiés** :
+
+- Un exercice (`exercises`, dernière version hors fiche, ADR 0044) s'ouvre à l'élève s'il est **public**, **donné** (`exercise_assignments` active, posée par l'auteur, à l'élève ou à une classe dont il est membre actif) ou **dans une fiche qui lui est ouverte**. Page élève : `/dashboard/student/exercises/<id>`, avec « Afficher la solution » **toujours disponible** et un bouton « Marquer comme complété » (`exercise_completions.completed_at`) : le seul « fait » d'un exercice est **déclaré par l'élève**.
+- Aujourd'hui un exercice donné, **à la classe comme à l'élève**, entre dans « Mon travail » (`fetchExerciseItems`, échéance `optional_deadline`, la même page d'assignation pour les deux, « Assigner à N classe(s) » avec date facultative).
+- Il se cite déjà dans le cahier (`[[exercise:<id>|…]]`, lien élève `/dashboard/student/exercises/<id>`) mais n'est pas suivi (pas de « fait », pas d'accès donné par la ligne).
+- **Défaut** : un exercice **publié dans un chapitre** y a un lien pour l'élève, mais la publication n'ouvre rien (`student_has_exercise_access` ignore les chapitres) → « Accès refusé » sauf exercice public ou déjà donné.
+- Le prof lit déjà les « complété » de ses élèves (`exercise_completions_select_teacher`) : pas de migration prévue.
+- Prod : 456 exercices (11 publics), **0 affectation, 0 « complété », 0 ligne de chapitre, 0 citation** : aucune transition à prévoir.
+
+**Comportements proposés** (calqués sur les Blocs, PR 4 et 5) :
+
+1. **Citer** : une ligne du cahier qui cite un exercice le suit ; carte dans « Mon travail » avec lien s'il est ouvert à l'élève, sinon texte + « Pas encore ouvert par ton professeur ».
+2. **« Fait »** : ligne qui ne fait que citer (exercices, fiches, Blocs, contrôles) → « fait » quand l'élève a marqué chaque exercice « complété » ; ligne mixte → sa coche.
+3. **Éditeur du cahier** : sous la ligne, état de chaque exercice cité (ouvert / pas encore ouvert + « L'ouvrir à la classe ») ; compte « fait » de la ligne pour le prof.
+4. **Raccourci** « Ajouter au cahier de texte » sur la page de l'exercice ; la page d'assignation ne garde que « Donner à des élèves choisis » (avec date).
+5. **Publier dans un chapitre** = ouvrir à la classe (affectation sans date) ; dépublier ne ferme pas (« Retirer » sur la page d'assignation).
+6. **Limites** : exercice public d'un autre (admin) → déjà ouvert à tous, pas de bouton ; exercice d'un autre non public → ne se cite pas (absent du catalogue).
+
+**Questions** (message à David du 2026-12-13) : Q34 « fait » = « complété » déclaré par l'élève ; Q35 ouvrir à la classe = affectation à la classe sans date, même pour son exercice public ; Q36 l'affectation à une classe quitte « Mon travail » (comme fiches et Blocs, pas comme les contrôles) ; Q37 publier dans un chapitre = ouvrir, dans cette PR (corrige le lien refusé) ; Q38 question d'accès.
