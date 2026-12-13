@@ -1,0 +1,180 @@
+{
+	"id": "958cc990-704d-4a91-8a4d-6361b37a92ec",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-407"
+	},
+	"title": "Cours : écrire une fonction comme une composée",
+	"description": "Choix : décomposer e^(x² + 1), (3x − 1)⁴ et √(x² + 1) en v∘u",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}$ par $f(x)=e^{x^{2}+1}$. On écrit $f=v\\circ u$. Quelles fonctions $u$ et $v$ ?\n\n```choix\n- $u(x)=x^{2}+1$ et $v(x)=e^{x}$\n- $u(x)=e^{x}$ et $v(x)=x^{2}+1$\n- $u(x)=x^{2}$ et $v(x)=e^{x}+1$\n- $u(x)=x^{2}+1$ et $v(x)=x\\,e^{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour calculer $f(x)$, on calcule d'abord $x^{2}+1$, puis on prend l'exponentielle.",
+					"Donc $\\textcolor{{{color:primary.0}}}{u(x)=x^{2}+1}$ et $\\textcolor{{{color:primary.0}}}{v(x)=e^{x}}$ : $f(x)=v\\big(u(x)\\big)$."
+				]
+			},
+			"hint": "Cherche ce qu'on calcule en premier quand on part de $x$ : c'est $u$."
+		},
+		{
+			"statement": "On note $u(x)=3x-1$ et $v(x)=x^{4}$. La fonction $f:x\\mapsto(3x-1)^{4}$ est égale à :\n\n```choix\n- $v\\circ u$\n- $u\\circ v$\n- $u\\times v$\n- $v\\times u\\times u$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v\\big(u(x)\\big)=\\big(u(x)\\big)^{4}=(3x-1)^{4}$, alors que $u\\big(v(x)\\big)=3x^{4}-1$.",
+					"Donc $f=\\textcolor{{{color:primary.0}}}{v\\circ u}$."
+				]
+			},
+			"hint": "Cherche ce qu'on calcule en premier quand on part de $x$ : c'est $u$."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{x^{2}+1}$. On écrit $f=v\\circ u$. Quelles fonctions $u$ et $v$ ?\n\n```choix\n- $u(x)=x^{2}+1$ et $v(x)=\\sqrt{x}$\n- $u(x)=\\sqrt{x}$ et $v(x)=x^{2}+1$\n- $u(x)=x^{2}$ et $v(x)=\\sqrt{x}+1$\n- $u(x)=x+1$ et $v(x)=\\sqrt{x^{2}}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour calculer $f(x)$, on calcule d'abord $x^{2}+1$, puis sa racine carrée.",
+					"Donc $\\textcolor{{{color:primary.0}}}{u(x)=x^{2}+1}$ et $\\textcolor{{{color:primary.0}}}{v(x)=\\sqrt{x}}$."
+				]
+			},
+			"hint": "Cherche ce qu'on calcule en premier quand on part de $x$ : c'est $u$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u = x² + 1, v = exp",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u et v échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = x²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v∘u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u∘v",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit u × v",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u = x² + 1, v = racine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u et v échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = x²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = x + 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
