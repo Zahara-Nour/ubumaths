@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 de la PR 2 écrite._
+_Mis à jour le 2026-12-13, PR 2 (base) prête._
 
-- **État** : PR 1 mergée (#3982). PR 2 (base) : phase 0 écrite ci-dessous (§ Phase 0 de la PR 2), **aucun SQL**.
-- **Prochaine action** : réponses de David aux questions Q1 à Q4, puis tests d'intégration rouges, puis migration.
-- **En attente de David** : Q1 (rejoindre en cours), Q2 (combien d'élèves pour le départ), Q3 (réponse envoyée juste après la fin du sablier), Q4 (Grand Prix et bataille en même temps dans une classe).
-- **Pièges en cours** : `recordGameAnswer` prend `ServerTraceColumns['place']` (`'evaluation' | 'grand_prix'`) : le lieu de la bataille élargit ce type ET le CHECK de `skill_attempts` ; vérifier chaque branche sur `place` (union élargie). `drawGameQuestions` prend `maxRounds` explicite. Le prof ne doit pas lire les coups par élève : il ne lit PAS la table des participants (liste par le serveur).
+- **État** : PR 1 mergée (#3982). PR 2 (base) : migration `20261213113628_czar_base.sql` + 2 fichiers de tests d'intégration (rouges sans la migration, verts avec) ; revues code + sécurité faites, corrigées (§ PR 2).
+- **Prochaine action** : PR 2 ouverte → CI → merge → `db:migrate` (4 conditions réunies : accès tranché ADR 0056, rouge prouvé, audit sans bloquant, additive avec rollback). Puis PR 3 (routes serveur), phase 0 d'abord.
+- **En attente de David** : rien.
+- **Pièges pour la PR 3** : le lancement du Grand Prix (`race.ts`, insertion) doit traiter `23P01` (bataille ouverte dans la classe), sinon 500 ; le lancement de la bataille aussi (Grand Prix ouvert). Insérer TOUTES les `question_count` lignes de `czar_questions` (le `%` les suppose). Zod : `position` et verdict obligatoires (la base rend `invalid` sinon). `recordGameAnswer` : élargir `ServerTraceColumns['place']` à `'czar'` (union élargie). Le prof ne lit pas `czar_fighters` : « qui a rejoint » par le serveur. Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
 - **Worktree / branche** : `../ubumaths-wt-boss-base` · `feat/boss-base`.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
@@ -127,3 +127,10 @@ Calquée sur le Grand Prix (`grand_prix_join`, `_start`, `_answer`, `_stop`, `_f
 - **Q2 — combien d'élèves pour le départ** : le Grand Prix en exige 2 (une course seul n'a pas de sens). Reco : **1 suffit** (une classe de soutien à 3 élèves, dont 2 absents, peut jouer ; le Czar a alors 5 PV).
 - **Q3 — réponse juste après la fin du sablier** : Tom valide à 7 min 59 s, la réponse arrive à 8 min 01 s. Reco : **2 s de tolérance**, le coup compte (sinon un élève voit « juste » et le coup est perdu sans raison visible).
 - **Q4 — Grand Prix et bataille en même temps dans une classe** : Reco : **une seule partie ouverte par classe, tous jeux confondus** (sinon un élève a deux codes et deux jeux ouverts) ; lancer une bataille quand un Grand Prix n'est pas fini renvoie vers ce Grand Prix.
+
+## PR 2 — base (2026-12-13)
+
+- Migration `supabase/migrations/20261213113628_czar_base.sql` : `czar_battles`, `czar_fighters`, `czar_questions`, `czar_flags` ; RLS (prof : sa bataille, aucune ligne d'inscrit ; élève : sa bataille et sa ligne) ; canal `czar:<id>` ; fonctions service_role `czar_join`, `czar_start`, `czar_answer`, `czar_stop`, `czar_flag`, `czar_settle` (+ interne `czar_lock_settled`, sablier + 2 s) ; trigger `class_game_one_open_per_class` (Q4, sur les deux jeux) ; lieu de trace `czar`.
+- Tests : `tests/integration/czar-base.test.ts` (14), `czar-serveur.test.ts` (26) ; rouges sans la migration (20 échecs + 14 sautés), verts avec ; 64 tests Grand Prix toujours verts.
+- Revue de code (Opus) : I1 corrigé (une bataille au sablier vide non relue bloquait la classe → le trigger la termine d'abord), heures lues après le verrou, fin datée du sablier pendant la tolérance (arrêt, victoire), tests durcis (coups simultanés, marge Q3). Non retenu : M4 (question signalée qui revient au tour suivant ne se saute plus) = règle du Grand Prix du 2026-12-12, gardée.
+- Audit sécurité : aucun bloquant. Corrigé : arguments NULL (`invalid`), `czar_lock_settled` dans le test 42501, lanceur = rôle prof (`classes` n'a pas de `teacher_id`, mono-professeur). Accepté comme au Grand Prix : un élève archivé en cours de bataille continue de jouer jusqu'à la fin.

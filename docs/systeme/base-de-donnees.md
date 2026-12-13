@@ -1201,8 +1201,10 @@ bataille (CASCADE). Effacement nocturne : PR 5 du chantier.
 
 **Une seule partie ouverte par classe, tous jeux confondus** (décision de David du 2026-12-13) :
 un index unique partiel par table, et le trigger `class_game_one_open_per_class` (avant insertion,
-sur `czar_battles` **et** `grand_prix_races`) qui prend un verrou consultatif sur la classe et
-refuse (`23P01`) une partie quand l'autre jeu en a une non finie dans la classe.
+sur `czar_battles` **et** `grand_prix_races`) qui prend un verrou consultatif sur la classe,
+termine d'abord les batailles de la classe au sablier vide (une bataille que personne n'a relue ne
+bloque pas la classe), puis refuse (`23P01`) une partie quand l'autre jeu en a une non finie dans
+la classe. Le même trigger refuse (`23514`) une bataille dont le lanceur n'a pas le rôle de prof.
 
 _Vérifié le 2026-12-08._
 

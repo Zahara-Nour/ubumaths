@@ -45,7 +45,8 @@
 --   classe ; une course non finie par classe, déjà là). Entre les deux tables,
 --   le trigger `class_game_one_open_per_class` prend un verrou consultatif sur
 --   la classe et refuse (23P01) l'insertion si l'autre jeu y a une partie non
---   finie. Le Grand Prix gagne ce trigger : son lancement est refusé quand une
+--   finie. Il termine d'abord les batailles de la classe au sablier vide (sinon
+--   une bataille que personne n'a relue bloquerait la classe). Le Grand Prix gagne ce trigger : son lancement est refusé quand une
 --   bataille est ouverte dans la classe (avant : impossible, rien n'existait).
 --
 -- ── SABLIER (Q3) ─────────────────────────────────────────────────────────────
@@ -352,7 +353,21 @@ set search_path = ''
 as $$
 begin
 	perform pg_advisory_xact_lock(hashtextextended('class-game:' || new.class_id::text, 0));
+	-- Une bataille au sablier vide que personne n'a relue ne bloque pas la classe :
+	-- elle est terminée ici comme le ferait czar_lock_settled (défaite).
+	update public.czar_battles
+	set status = 'finished', outcome = 'defeat', finished_at = ends_at
+	where class_id = new.class_id
+		and status = 'running'
+		and clock_timestamp() > ends_at + interval '2 seconds';
 	if tg_table_name = 'czar_battles' then
+		-- Mono-professeur : la propriété d'une classe tient au rôle (classes n'a pas
+		-- de teacher_id). Le lanceur doit être le prof.
+		if not exists (
+			select 1 from public.profiles p where p.id = new.teacher_id and p.role = 'teacher'
+		) then
+			raise exception 'czar_battle_not_teacher' using errcode = '23514';
+		end if;
 		if exists (
 			select 1 from public.grand_prix_races r
 			where r.class_id = new.class_id and r.status <> 'finished'
@@ -370,7 +385,7 @@ end;
 $$;
 
 comment on function public.class_game_one_open_per_class() is
-	'Une seule partie ouverte par classe, Grand Prix et Bataille contre le Czar confondus (ADR 0056, Q4 du 2026-12-13) : refuse (23P01) l''insertion si l''autre jeu a une partie non finie dans la classe.';
+	'Une seule partie ouverte par classe, Grand Prix et Bataille contre le Czar confondus (ADR 0056, Q4 du 2026-12-13) : termine d''abord les batailles de la classe au sablier vide, puis refuse (23P01) l''insertion si l''autre jeu a une partie non finie dans la classe. Une bataille n''est lancée que par un prof (23514).';
 
 revoke all on function public.class_game_one_open_per_class() from public, anon, authenticated;
 
@@ -538,12 +553,13 @@ as $$
 declare
 	v_battle public.czar_battles%rowtype;
 	v_fighters integer;
-	v_now timestamptz := clock_timestamp();
+	v_now timestamptz;
 begin
 	v_battle := public.czar_lock_settled(p_battle_id);
 	if v_battle.id is null or v_battle.teacher_id <> p_teacher_id then
 		return jsonb_build_object('outcome', 'not_found');
 	end if;
+	v_now := clock_timestamp();
 	if v_battle.status <> 'lobby' then
 		return jsonb_build_object('outcome', 'not_lobby');
 	end if;
@@ -576,7 +592,7 @@ comment on function public.czar_start(uuid, uuid) is
 -- 9.5 Réponse
 --   Le serveur a CORRIGÉ la réponse (p_correct) à la question p_position.
 --   outcome : recorded | duplicate | wrong_position | waiting | not_fighter |
---             not_started | finished | not_found
+--             not_started | finished | not_found | invalid (rang ou verdict NULL)
 --   recorded : { hp, max_hp, next_position, waiting_until, finished, result }
 create function public.czar_answer(
 	p_battle_id uuid,
@@ -591,14 +607,20 @@ as $$
 declare
 	v_battle public.czar_battles%rowtype;
 	v_fighter public.czar_fighters%rowtype;
-	v_now timestamptz := clock_timestamp();
+	v_now timestamptz;
 	v_waiting timestamptz;
 	v_finished boolean := false;
 begin
+	-- Sans rang ou sans verdict, les gardes ci-dessous laisseraient passer (NULL)
+	if p_position is null or p_correct is null then
+		return jsonb_build_object('outcome', 'invalid');
+	end if;
 	v_battle := public.czar_lock_settled(p_battle_id);
 	if v_battle.id is null then
 		return jsonb_build_object('outcome', 'not_found');
 	end if;
+	-- Heure lue APRÈS le verrou : l'attente du verrou ne la vieillit pas
+	v_now := clock_timestamp();
 
 	select * into v_fighter from public.czar_fighters
 	where battle_id = p_battle_id and student_id = p_student_id
@@ -650,7 +672,8 @@ begin
 	if p_correct then
 		if v_battle.hp = 1 then
 			update public.czar_battles
-			set hp = 0, status = 'finished', outcome = 'victory', finished_at = v_now
+			-- Coup porté pendant les 2 s de tolérance : fin datée du sablier
+			set hp = 0, status = 'finished', outcome = 'victory', finished_at = least(v_now, ends_at)
 			where id = p_battle_id
 			returning * into v_battle;
 			v_finished := true;
@@ -696,7 +719,8 @@ begin
 
 	-- En cours, le Czar a encore des PV (à 0, la bataille est déjà gagnée)
 	update public.czar_battles
-	set status = 'finished', outcome = 'defeat', finished_at = clock_timestamp()
+	-- Arrêt pendant les 2 s de tolérance : fin datée du sablier
+	set status = 'finished', outcome = 'defeat', finished_at = least(clock_timestamp(), ends_at)
 	where id = p_battle_id
 	returning * into v_battle;
 
@@ -714,7 +738,7 @@ comment on function public.czar_stop(uuid, uuid) is
 --     < next_position → une question passée est signalée, rien n'est sauté ;
 --     > next_position → refus.
 --   outcome : flagged | already_flagged | wrong_position | waiting | not_fighter |
---             not_started | finished | not_found
+--             not_started | finished | not_found | invalid (rang NULL)
 --   flagged : { new, skipped, next_position, question_flags, battle_flags }
 create function public.czar_flag(
 	p_battle_id uuid,
@@ -739,6 +763,9 @@ declare
 	v_battle_flags integer;
 	v_title text;
 begin
+	if p_position is null then
+		return jsonb_build_object('outcome', 'invalid');
+	end if;
 	v_battle := public.czar_lock_settled(p_battle_id);
 	if v_battle.id is null then
 		return jsonb_build_object('outcome', 'not_found');

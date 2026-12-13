@@ -264,6 +264,7 @@ describe('Bataille contre le Czar : fonctions du serveur', { timeout: 120_000 },
 			['czar_answer', { p_battle_id: id, p_student_id: id, p_position: 0, p_correct: true }],
 			['czar_stop', { p_battle_id: id, p_teacher_id: id }],
 			['czar_settle', { p_battle_id: id }],
+			['czar_lock_settled', { p_battle_id: id }],
 			['czar_flag', { p_battle_id: id, p_student_id: id, p_position: 0, ...RAPPORT }]
 		];
 		for (const [nom, cl] of [
@@ -376,6 +377,37 @@ describe('Bataille contre le Czar : fonctions du serveur', { timeout: 120_000 },
 		expect(await combattant(id, eleves[0])).toMatchObject({ hit_count: 2, wrong_count: 1 });
 	});
 
+	it('rang ou verdict absent : refus, rien compté', async () => {
+		const id = await bataillePartie(1, { longueur: 5 });
+		const sansRang = await rpc('czar_answer', {
+			p_battle_id: id,
+			p_student_id: eleves[0],
+			p_position: null,
+			p_correct: true
+		});
+		expect(sansRang.outcome).toBe('invalid');
+		const sansVerdict = await rpc('czar_answer', {
+			p_battle_id: id,
+			p_student_id: eleves[0],
+			p_position: 0,
+			p_correct: null
+		});
+		expect(sansVerdict.outcome).toBe('invalid');
+		const signalSansRang = await rpc('czar_flag', {
+			p_battle_id: id,
+			p_student_id: eleves[0],
+			p_position: null,
+			...RAPPORT
+		});
+		expect(signalSansRang.outcome).toBe('invalid');
+		expect((await etat(id))?.hp).toBe(5);
+		expect(await combattant(id, eleves[0])).toMatchObject({
+			next_position: 0,
+			hit_count: 0,
+			wrong_count: 0
+		});
+	});
+
 	it('réponse avant le départ, ou d’un non-inscrit : refus', async () => {
 		const id = await bataille({ classe: await classeDe(2) });
 		await rejoindre(id, eleves[0]);
@@ -385,11 +417,11 @@ describe('Bataille contre le Czar : fonctions du serveur', { timeout: 120_000 },
 
 	it('coups simultanés : aucun PV perdu', async () => {
 		const id = await bataillePartie(8, { longueur: 10 });
-		await Promise.all(
-			eleves
-				.slice(0, 8)
-				.flatMap((e) => [0, 1, 2].map((p) => repondre(id, e, p, true).catch(() => null)))
+		const resultats = await Promise.all(
+			eleves.slice(0, 8).flatMap((e) => [0, 1, 2].map((p) => repondre(id, e, p, true)))
 		);
+		// Aucun appel en erreur (rpc l'aurait signalé) ; seulement des issues prévues
+		for (const r of resultats) expect(['recorded', 'wrong_position']).toContain(r.outcome);
 		const { data } = await service.from('czar_fighters').select('hit_count').eq('battle_id', id);
 		const coups = (data ?? []).reduce((s, c) => s + c.hit_count, 0);
 		expect(coups).toBeGreaterThanOrEqual(8);
@@ -438,7 +470,7 @@ describe('Bataille contre le Czar : fonctions du serveur', { timeout: 120_000 },
 
 	it('Q3 : réponse arrivée 1 s après la fin du sablier : le coup compte', async () => {
 		const id = await bataillePartie(1, { longueur: 5 });
-		await sablierVideDepuis(id, 1);
+		await sablierVideDepuis(id, 0.5);
 		expect(await repondre(id, eleves[0], 0, true)).toMatchObject({ outcome: 'recorded', hp: 4 });
 		expect((await etat(id))?.status).toBe('running');
 	});
@@ -484,6 +516,26 @@ describe('Bataille contre le Czar : fonctions du serveur', { timeout: 120_000 },
 		});
 		expect(await etat(id)).toMatchObject({ status: 'finished', hp: 9, outcome: 'defeat' });
 		expect((await arreter(id, profId)).outcome).toBe('not_running');
+	});
+
+	it('arrêt pendant les 2 s de tolérance : fin datée du sablier', async () => {
+		const id = await bataillePartie(1, { longueur: 5 });
+		await sablierVideDepuis(id, 0.5);
+		expect((await arreter(id, profId)).outcome).toBe('stopped');
+		const e = await etat(id);
+		expect(new Date(e?.finished_at as string).getTime()).toBe(
+			new Date(e?.ends_at as string).getTime()
+		);
+	});
+
+	it('victoire pendant les 2 s de tolérance : fin datée du sablier', async () => {
+		const id = await bataillePartie(1, { longueur: 1 });
+		await sablierVideDepuis(id, 0.5);
+		expect(await repondre(id, eleves[0], 0, true)).toMatchObject({ result: 'victory', hp: 0 });
+		const e = await etat(id);
+		expect(new Date(e?.finished_at as string).getTime()).toBe(
+			new Date(e?.ends_at as string).getTime()
+		);
 	});
 
 	// ===========================================================================
@@ -590,6 +642,70 @@ describe('Bataille contre le Czar : fonctions du serveur', { timeout: 120_000 },
 			question_count: 3
 		});
 		expect(bloquee.error?.code).toBe('23P01');
+	});
+
+	it('Q4 : une bataille au sablier vide que personne n’a relue ne bloque pas la classe', async () => {
+		const classe = await classeDe(1);
+		const id = await bataille({ classe });
+		await rejoindre(id, eleves[0]);
+		await depart(id, profId);
+		await sablierVideDepuis(id, 3);
+		// Personne n'a relu : la bataille est encore « en cours » en base
+		expect((await etat(id))?.status).toBe('running');
+		const gp = await service
+			.from('grand_prix_races')
+			.insert({
+				teacher_id: profId,
+				class_id: classe,
+				title: 'Grand Prix',
+				join_code: code(codeSuivant++),
+				team_count: 2,
+				strides_per_rider: 5,
+				question_count: 3
+			})
+			.select('id')
+			.single();
+		expect(gp.error).toBeNull();
+		courses.push((gp.data as { id: string }).id);
+		expect(await etat(id)).toMatchObject({ status: 'finished', outcome: 'defeat' });
+		// Puis le Grand Prix fini, une nouvelle bataille passe aussi après une victoire
+		await service
+			.from('grand_prix_races')
+			.update({
+				status: 'finished',
+				started_at: new Date().toISOString(),
+				finished_at: new Date().toISOString()
+			})
+			.eq('id', (gp.data as { id: string }).id);
+		const autre = await bataille({ classe });
+		await rejoindre(autre, eleves[0]);
+		await depart(autre, profId);
+		await sablierVideDepuis(autre, 3);
+		const encore = await bataille({ classe });
+		expect((await etat(autre))?.status).toBe('finished');
+		expect(encore).toBeTruthy();
+	});
+
+	it('Q4 : une bataille finie en victoire libère la classe', async () => {
+		const classe = await classeDe(1);
+		const id = await bataille({ classe, longueur: 1 });
+		await rejoindre(id, eleves[0]);
+		await depart(id, profId);
+		expect((await repondre(id, eleves[0], 0, true)).result).toBe('victory');
+		expect(await bataille({ classe })).toBeTruthy();
+	});
+
+	it('seul un prof lance une bataille (23514)', async () => {
+		const { error } = await service.from('czar_battles').insert({
+			teacher_id: eleves[0],
+			class_id: await classeDe(1),
+			title: 'Pas un prof',
+			join_code: code(codeSuivant++),
+			hits_per_student: 5,
+			duration_seconds: 480,
+			question_count: 3
+		});
+		expect(error?.code).toBe('23514');
 	});
 
 	// ===========================================================================
