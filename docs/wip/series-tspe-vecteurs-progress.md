@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en local._
+_Mis à jour le 2026-12-13, après #3952._
 
-- **État** : phase 0 validée (« oui ») ; 19 modèles écrits, specs vertes, essayés en base locale ; branche
-  `feat/series-tspe-vecteurs` poussée, sans PR · **Prochaine action** : après la création des brouillons en prod par
-  David, `migration-rangement.ts`, test, `security-auditor`, PR · **En attente de David** : `create-questions
---publier` sur le worktree (commande dans le dernier message) · **Pièges en cours** : la page à cocher ne dessine
-  ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-vecteurs`, `feat/series-tspe-vecteurs`.
+- **État** : 19 brouillons créés en prod par David ; migration de rangement mergée (#3952), pas encore appliquée ·
+  **Prochaine action** : après `db:migrate`, vérifier en prod (19 rangés, 19 tagués, en brouillon), relecture dans
+  `/dev/modeles?noeud=T_SPE&statut=draft`, puis publication par David, puis fichier des séries · **En attente de
+  David** : `pnpm db:migrate` (seule migration en attente : `20261213083806`) · **Pièges en cours** : la page à cocher
+  ne dessine ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** : retirés au merge ;
+  nouveau worktree au fichier des séries.
 
 ---
 
@@ -175,3 +175,14 @@ E2, F2, G2, G3, H1, H2.
   chaîne brute Python `r'…\n\n…'` : sauts de ligne littéraux, le bloc ```choix suivant n'est plus lu (« Blank count
   mismatch ») ; `\textcolor` hors `$` refusé par `question:specs` : `$\textcolor{…}{\text{mot}}$`.
 - Ordre affiché de D2 (ranger-attendus.ts) : `['4', '0', '1', '2', '3']` pour les deux variations.
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a créé les 19 brouillons en prod (`create-questions --publier`) : 19 créés, 0 mis à jour.
+- `migration-rangement.ts` : 19 modèles « rangé », aucun refus →
+  `20261213083806_questions_tspe_series_vecteurs_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts` vert.
+  Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding (corps identique à la migration sœur des Limites hors ids ; en prod, les 19 en
+  brouillon sans nœud ni tag).
+- PR #3952 mergée. CI : un test Blockly de minutage (`tortue-telephone`, « Tout de suite pendant la pause »), sans
+  lien avec la PR, rouge au premier passage, vert à la relance.
