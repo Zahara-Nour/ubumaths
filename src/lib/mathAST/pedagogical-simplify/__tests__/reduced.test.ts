@@ -22,7 +22,14 @@ describe('reduced', () => {
 		['2^2+1', '5'],
 		['1/3+1/6', '1/2'],
 		['2(x+3)', '2(x+3)'],
-		['ln(a*(-1))', 'ln(-a)']
+		['ln(a*(-1))', 'ln(-a)'],
+		// Les morceaux sans lettre sont calculés (revue de la PR 2)
+		['exp(0)', '1'],
+		['ln(1+0)', '0'],
+		['exp(2-2)', '1'],
+		['exp(0)+a', 'a+1'],
+		['a^{2+1}', 'a^3'],
+		['cos(0)^2+sin(0)a', '1']
 	])('%s → %s', (input, expected) => {
 		expect(toCustom(reduced(ast(input)))).toBe(expected);
 	});

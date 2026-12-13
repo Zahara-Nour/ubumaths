@@ -2106,8 +2106,11 @@ l'a corrigé.
   `simplify()` (2026-12-13) : une valeur montrée (valeur d'une lettre dans un refus, appel `f(a)`
   remplacé, exposant à paramètre, coefficient de Taylor) par `reduced` (`pedagogical-simplify/reduced.ts` :
   `réduire`, coupé avant l'étape qui change le domaine — `ln(−2a)` ne devient pas `ln a + ln(−2)` —
-  puis mis au propre) ; Taylor par `reducedUnderCondition` (`a/a` → `1` : la dérivée est définie au
-  point, et le coefficient est revérifié en chiffres) ; une décision (dénominateur nul, écart exact
+  puis mis au propre ; chaque morceau sans lettre est remplacé par sa valeur exacte à afficher quand
+  elle est plus courte — `exp(0)` → `1`, `a^{2+1}` → `a³` — et le moteur repasse) ; Taylor par
+  `reducedUnderCondition` (`a/a` → `1`, comme `simplify()` avant : la dérivée n'est vérifiée qu'au
+  centre pour une valeur d'essai, puis le coefficient en chiffres ; `√(ax)` en 1 est moins réduit
+  qu'avant, juste) ; une décision (dénominateur nul, écart exact
   de `piecewise-solve.ts`, degré et paramètres de `parameter-refusal.ts`) par `canonicalForm`.
   `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`). Reste le renommage
   `rewrite(node, { toward })`.
