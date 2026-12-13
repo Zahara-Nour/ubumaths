@@ -2,16 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3964._
+_Mis à jour le 2026-12-13, lot clos._
 
-- **État** : #3964 mergée (générateurs corrigés, 2 migrations de contenu, 21 + 11 modèles). Audit
-  sans finding bloquant ; rejeu des 40 modèles avec le code de `origin/production` : tous
-  importables. Seules ces 2 migrations sont en attente en prod (`migration list --linked`).
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal ; vérifier qu'aucun « absent,
-  saute » n'apparaît et qu'aucun modèle ne garde `\'` ; barrer V282 ; clore le lot.
-- **En attente de David** : autoriser `pnpm db:migrate` (bloqué par la vérification automatique).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : retirés par `pr:merger`.
+- **État** : lot fini. #3964 mergée, migrations jouées en prod (`db:migrate` autorisé par David),
+  0 modèle sur 3 600 avec `\'` en prod ; V282 barré.
+- **Prochaine action** : aucune.
 
 ## Journal
 
@@ -35,3 +30,9 @@ _Mis à jour le 2026-12-13, après #3964._
   et `20261213092619_questions_tspe_series_continuite_a_contenu.sql` (11 modèles) ; les 8 autres
   modèles des deux lots sont identiques à la prod. Contenu seul, aucune règle d'accès touchée.
 - `pnpm test:integration tests/integration/migrations-contenu-publie.test.ts` : 719 verts.
+
+### 2026-12-13 — clôture
+
+- `pnpm db:migrate` (autorisé par David) : les deux migrations appliquées, aucun « absent, saute ».
+- Relevé en prod (lecture seule) : 3 600 modèles, aucun ne garde `\'` dans ses variations.
+- V282 barré au registre, lot marqué fait.
