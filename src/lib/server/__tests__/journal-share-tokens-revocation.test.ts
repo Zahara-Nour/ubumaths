@@ -18,10 +18,11 @@ function clientFactice(restants: { id: string }[]) {
 		eq: () => relecture,
 		limit: async () => ({ data: restants, error: null })
 	};
-	const miseAJour = {
-		eq: () => miseAJour,
-		then: (resolve: (v: { error: null }) => unknown) => resolve({ error: null })
-	};
+	// Une promesse qui sait aussi chaîner `.eq()` : `await update().eq().eq()`.
+	const miseAJour: Promise<{ error: null }> & { eq: () => unknown } = Object.assign(
+		Promise.resolve({ error: null }),
+		{ eq: () => miseAJour }
+	);
 	return {
 		from: () => ({
 			update: () => miseAJour,
