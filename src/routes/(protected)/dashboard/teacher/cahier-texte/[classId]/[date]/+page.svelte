@@ -236,7 +236,7 @@
 		// laisser absente du menu la ferait retomber sur le placeholder, et
 		// l'enregistrement suivant écraserait silencieusement la date. On
 		// l'affiche donc, signalée : inchangée, le serveur la garde et le redit
-		// dans un avertissement (E105) ; choisie de nouveau, il la refuse.
+		// dans un avertissement (E105) ; posée sur une autre ligne, il la refuse.
 		const connues = new Set(options.map((o) => o.value));
 		// Le menu est tronqué à trente dates, la règle ne l'est pas : une échéance
 		// au-delà de la dernière proposée peut être un vrai jour de cours, que le

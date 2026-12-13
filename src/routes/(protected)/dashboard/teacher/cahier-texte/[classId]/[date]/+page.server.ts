@@ -317,12 +317,22 @@ async function prepareHomework(
  * l'enregistrement passe, le prof l'apprend pour la corriger s'il le veut.
  */
 function decrireEcheancesHorsCours(dates: string[]): string | undefined {
-	const uniques = [...new Set(dates)];
+	const uniques = [...new Set(dates)].sort();
 	if (uniques.length === 0) return undefined;
-	const liste = uniques.join(', ');
+	const liste = uniques.map(dateEnClair).join(', ');
 	return uniques.length === 1
-		? `L'échéance du ${liste} ne tombe plus un jour où la classe a cours : elle a été gardée.`
+		? `L’échéance du ${liste} ne tombe plus un jour où la classe a cours : elle a été gardée.`
 		: `Ces échéances ne tombent plus un jour où la classe a cours : ${liste}. Elles ont été gardées.`;
+}
+
+/** `2026-09-23` → « mercredi 23 septembre », comme le menu des échéances. */
+function dateEnClair(iso: string): string {
+	return new Date(`${iso}T00:00:00Z`).toLocaleDateString('fr-FR', {
+		weekday: 'long',
+		day: 'numeric',
+		month: 'long',
+		timeZone: 'UTC'
+	});
 }
 
 /** Plusieurs avertissements en un seul message (un toast). */

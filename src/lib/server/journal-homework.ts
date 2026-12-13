@@ -97,6 +97,13 @@ export interface ResolvedHomework {
 }
 
 // ============================================================================
+// CONSTANTS
+// ============================================================================
+
+/** Une ligne qui n'est qu'une marque de bloc (puce, numéro, titre, citation, saut). */
+const BLOC_SANS_CONTENU = /^[ \t]*(?:[-*+>]|\d+[.)]|#{1,6})?[ \t]*\\?[ \t]*$/gm;
+
+// ============================================================================
 // FUNCTIONS — pure
 // ============================================================================
 
@@ -105,11 +112,14 @@ export interface ResolvedHomework {
  *
  * Le cahier est écrit en ubumark (texte brut) depuis le chantier
  * cahier-ubumark : une formule (`$x^2$`), une image ou une citation de
- * ressource sont du texte, seul un texte fait d'espaces est vide. Sans ce tri,
- * l'élève verrait une ligne avec une échéance et rien à faire.
+ * ressource sont du texte. Est vide un texte fait de blancs et de marques de
+ * bloc sans contenu : l'éditeur exporte une puce vide en `- `, un titre vide en
+ * `## `, un saut de ligne seul en `\`. Sans ce tri, l'élève verrait une ligne
+ * « - » avec une échéance et rien à faire.
  */
 export function isContentEmpty(content: string | null | undefined): boolean {
-	return !content || content.trim() === '';
+	if (!content) return true;
+	return content.replace(BLOC_SANS_CONTENU, '').trim() === '';
 }
 
 /**

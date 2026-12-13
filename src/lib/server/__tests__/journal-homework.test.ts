@@ -43,6 +43,18 @@ describe('isContentEmpty', () => {
 		expect(isContentEmpty('  \n\n \u00a0')).toBe(true);
 	});
 
+	it('reconnaît une puce, un numéro, un titre ou un saut de ligne laissés vides', () => {
+		// Ce que l'éditeur exporte quand on a cliqué la puce sans rien taper.
+		expect(isContentEmpty('- ')).toBe(true);
+		expect(isContentEmpty('1. ')).toBe(true);
+		expect(isContentEmpty('## ')).toBe(true);
+		expect(isContentEmpty('\\\n- \n> ')).toBe(true);
+	});
+
+	it('ne jette pas une puce qui porte du texte', () => {
+		expect(isContentEmpty('- ex. 12 p. 45')).toBe(false);
+	});
+
 	it('ne prend pas du texte pour du vide', () => {
 		expect(isContentEmpty('Exercices 12 à 15')).toBe(false);
 	});

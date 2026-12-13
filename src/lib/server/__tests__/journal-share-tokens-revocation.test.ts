@@ -1,6 +1,8 @@
 /**
- * L161 — révocation du lien du cahier : un refus RLS (zéro ligne, sans erreur)
- * ne doit pas passer pour une révocation réussie.
+ * L161 — révocation du lien du cahier : zéro ligne mise à jour ne prouve rien,
+ * seul compte qu'aucun lien ne reste actif à la relecture (lien recréé
+ * entre-temps, lecture en échec). Le refus d'un non-prof est gardé par la
+ * route : sous l'unique policy de la table, il ne lirait rien non plus.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -33,7 +35,7 @@ describe('revokeShareToken (L161)', () => {
 		expect(await revokeShareToken(clientFactice([]), CLASSE)).toEqual({ error: null });
 	});
 
-	it('échoue quand un lien reste actif après la mise à jour (refus RLS muet)', async () => {
+	it('échoue quand un lien reste actif après la mise à jour', async () => {
 		const resultat = await revokeShareToken(clientFactice([{ id: 'jeton' }]), CLASSE);
 		expect(resultat.error).toBe('Impossible de révoquer le lien');
 	});

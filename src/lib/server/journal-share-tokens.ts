@@ -219,9 +219,11 @@ export async function revokeShareToken(
 		return { error: 'Impossible de révoquer le lien' };
 	}
 
-	// Un refus RLS rend zéro ligne, sans erreur (L161) ; zéro ligne est aussi la
-	// réponse normale quand aucun lien n'était actif. Seul compte ce qui RESTE
-	// actif, relu : un lien encore vivant ne doit pas passer pour révoqué.
+	// Zéro ligne mise à jour est la réponse normale quand aucun lien n'était
+	// actif : seul compte ce qui RESTE actif, relu (L161). La table n'a qu'une
+	// policy `for all` (prof/admin) : un appelant refusé à l'écriture l'est aussi
+	// à la lecture, la relecture ne le voit pas — `requireRole` de la route le
+	// garde. Elle voit un lien recréé entre-temps, ou une lecture en échec.
 	const { data: restants, error: relectureError } = await supabase
 		.from('class_journal_share_tokens')
 		.select('id')
