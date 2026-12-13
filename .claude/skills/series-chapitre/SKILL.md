@@ -97,8 +97,8 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   pas d'Algorithmes sans point du BO qui en parle.
 - Attendre la validation. Une question sans réponse n'est pas tranchée.
 
-- **Essai (Terminale spé, chapitre 1)** : présenter découpage et composition sur **une seule page**, validés en
-  une fois (validations 1 et 2 réunies). Après le chapitre 1, noter ici si on garde.
+- **Découpage et composition sur une seule page**, validés en une fois (validations 1 et 2 réunies) : essayé en
+  Terminale spé, gardé (Dénombrement, 3e fractions : un seul « oui » de David pour les deux).
 
 ### Section « Préparation »
 
@@ -170,7 +170,10 @@ Pièges propres à ces modèles :
   bad_form, obtenu bad_form » reste rouge ; et la consigne dit la forme attendue (« sous la forme d'un quotient »).
 - Essai local du fichier des séries : les modèles neufs y sont des **brouillons** (ids locaux) → les publier en
   local (SQL, base locale seulement) avant l'essai ; modèle de chapitre d'essai = `chapter_templates` +
-  `class_chapters` + `chapter_template_instantiations` ; rattachements dans `chapter_series`.
+  `class_chapters` + `chapter_template_instantiations` ; rattachements dans `chapter_series`. La section
+  « Préparation » du chapitre de classe d'essai doit porter `source_id` = celle du modèle, sinon le script dit les
+  séries « absentes du chapitre (diffusion ratée) » (3e fractions, 2026-12-13). Une série que la copie locale vide
+  (modèles absents en local) s'ôte de la copie.
 - Bloc ```python : jamais `{{eval:…}}` dedans (il rend du LaTeX dans le code), écrire `0.{{p}}`.
 - `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …`.
 - `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») : écarter ±1 des tirages ou

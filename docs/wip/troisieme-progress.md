@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3914 et `db:migrate`._
+_Mis à jour le 2026-12-13, après #3930 (chapitre 1 fait)._
 
 - **État** : 14 modèles `3` en prod, 66 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine action** :
-  `/series-chapitre 3` (ch. 1, fractions) · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  `/series-chapitre 3` (ch. 2, puissances) · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : aucun.
 
 ---
@@ -142,24 +142,27 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 
 ## Chapitres de l'année
 
-| #   | Chapitre                        | Séries   | Chantier                        |
-| --- | ------------------------------- | -------- | ------------------------------- |
-| 1   | Fractions                       | en cours | `series-3e-fractions`           |
-| 2   | Puissances                      | à faire  | `series-3e-puissances`          |
-| 3   | Théorème de Thalès              | à faire  | `series-3e-thales`              |
-| 4   | Développer et factoriser        | à faire  | `series-3e-calcul-litteral`     |
-| 5   | Notion de fonction              | à faire  | `series-3e-fonctions`           |
-| 6   | Médiane et quartiles            | à faire  | `series-3e-statistiques`        |
-| 7   | Fonctions linéaires             | à faire  | `series-3e-fonctions-lineaires` |
-| 8   | Équations et inéquations        | à faire  | `series-3e-equations`           |
-| 9   | Translations et vecteurs        | à faire  | `series-3e-vecteurs`            |
-| 10  | Fonctions affines               | à faire  | `series-3e-fonctions-affines`   |
-| 11  | Trigonométrie                   | à faire  | `series-3e-trigonometrie`       |
-| 12  | Racine carrée et fonction carré | à faire  | `series-3e-racine-carree`       |
-| 13  | Probabilités                    | à faire  | `series-3e-probabilites`        |
-| 14  | Sphère et sections              | à faire  | `series-3e-espace`              |
+| #   | Chapitre                        | Séries  | Chantier                        |
+| --- | ------------------------------- | ------- | ------------------------------- |
+| 1   | Fractions                       | ✅ 14   | `series-3e-fractions`           |
+| 2   | Puissances                      | à faire | `series-3e-puissances`          |
+| 3   | Théorème de Thalès              | à faire | `series-3e-thales`              |
+| 4   | Développer et factoriser        | à faire | `series-3e-calcul-litteral`     |
+| 5   | Notion de fonction              | à faire | `series-3e-fonctions`           |
+| 6   | Médiane et quartiles            | à faire | `series-3e-statistiques`        |
+| 7   | Fonctions linéaires             | à faire | `series-3e-fonctions-lineaires` |
+| 8   | Équations et inéquations        | à faire | `series-3e-equations`           |
+| 9   | Translations et vecteurs        | à faire | `series-3e-vecteurs`            |
+| 10  | Fonctions affines               | à faire | `series-3e-fonctions-affines`   |
+| 11  | Trigonométrie                   | à faire | `series-3e-trigonometrie`       |
+| 12  | Racine carrée et fonction carré | à faire | `series-3e-racine-carree`       |
+| 13  | Probabilités                    | à faire | `series-3e-probabilites`        |
+| 14  | Sphère et sections              | à faire | `series-3e-espace`              |
 
 ## Préparations à revoir
 
-| Chapitre | Préparation | Ce qui est à revoir |
-| -------- | ----------- | ------------------- |
+| Chapitre    | Préparation                                                                                                                                                        | Ce qui est à revoir                                                                                             |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| 1 Fractions | « Multiples et diviseurs » (5e : multiple, diviseur, critères par 3 et 9) ; « Fractions égales » (égalité de fractions, même dénominateur en 6e, simplifier en 4e) | rien ne manque pour le chapitre ; calcul de fractions de 4e pris dans les séries mêmes (`niveauxAcceptes` 4, 5) |
+
+- 2026-12-13 : chapitre 1 (fractions) fait : 14 séries (12 du bloc + 2 de Préparation), `scripts/series/chapitres/3-fractions.json`, #3930 ; journal archivé (`docs/archive/wip/series-3e-fractions-progress.md`).

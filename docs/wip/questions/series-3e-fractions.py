@@ -1,7 +1,7 @@
 """Écrit les 17 modèles neufs du chantier series-3e-fractions (3e, « Simplifier pour mieux
 calculer : les fractions ») dans scripts/questions/3-series-fractions/.
 
-Phase 0 validée par David le 2026-12-12 : docs/wip/series-3e-fractions-progress.md, section
+Phase 0 validée par David le 2026-12-12 : docs/archive/wip/series-3e-fractions-progress.md, section
 « Lot des modèles : phase 0 », groupes A à F.
 
 Formes (comme le lot series-tspe-denombrement) :

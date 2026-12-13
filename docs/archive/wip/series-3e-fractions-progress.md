@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, après #3930. Chantier clos._
 
-- **État** : 17 modèles publiés (`publier-lot --publier`, David) ; fichier `scripts/series/chapitres/3-fractions.json`
-  (14 séries, 108 questions) commité sur la branche ; simulation prod : 14 prêtes, 0 refus ; essai local fait ·
-  **Prochaine action** : après l'écriture par David, vérifier en prod (14 séries, 14 rattachements, 0
-  publication : 0 chapitre lié), commiter les ids, PR, merge, puis § 6 (journal d'année, versement) · **En attente
-  de David** : `creer-series-chapitre --publier` (chemins absolus du worktree) · **Pièges en cours** : 0 chapitre de
-  classe lié · **Worktree / branche** : `ubumaths-wt-series-3e-fractions`, `data/series-3e-fractions-fichier`.
+- **État** : 14 séries en prod (12 du bloc, 2 de Préparation), rattachées au modèle de chapitre ; fichier
+  `scripts/series/chapitres/3-fractions.json` sur `main` · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges en cours** : 0 chapitre de classe lié (les séries se diffuseront au premier lien) · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -170,3 +168,6 @@ C7, M4, M5, M6, A1, M7, M8, M9.
   Préparation (2 séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console.
   Piège de l'essai : la section « Préparation » du chapitre de classe doit avoir `source_id` = celle du modèle,
   sinon « absente du chapitre (diffusion ratée) » ; à mettre dans le skill au § 6.
+- 2026-12-13 : écriture en prod par David : 14 enregistrées, 14 rattachées, 0 publication (0 chapitre lié). Vérifié
+  en prod : 12 séries typées avec notion et partie, 2 de Préparation dans leur section. #3930 mergée (502 de GitHub
+  sur le merge, état `MERGED` relu ; worktree et branche retirés à la main). Chantier clos, journal archivé.
