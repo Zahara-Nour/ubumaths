@@ -8,7 +8,7 @@ _Mis à jour le 2026-12-13, migration de rangement écrite._
   `20261213144842_questions_2_series_calcul_rangement_tags.sql` commitée sur la branche, test vert avec, rouge sans ;
   `security-auditor` lancé · **Prochaine action** : lire l'audit, PR de rangement, merge, `migration list --linked`
   (seule `20261213144842` en attente) puis `db:migrate` par David ; relecture dans `/dev/modeles?noeud=2&statut=draft`
-  · **En attente de David** : dire si `update-published-questions --lot series-2de-calcul --publier` est passé ·
+  · **En attente de David** : rien ·
   **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; liste des lots de
   `update-published-questions.ts` en conflit fréquent · **Worktree / branche** :
   `../ubumaths-wt-series-seconde-calcul-rangement`, `data/series-seconde-calcul-rangement`.
@@ -201,3 +201,4 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
 - 2026-12-13 : 11 brouillons créés en prod par David (C1 `9408c663` … M6 `6f01d6c8`, ids dans les fichiers). Migration
   de rangement générée (`20261213144842_questions_2_series_calcul_rangement_tags.sql`), rangements conformes à la
   phase 0 ; `migrations-rangement-tags.test.ts` vert avec (585 passés), rouge sans (5 échecs).
+- 2026-12-13 : 16 publiés mis à jour en prod par David (`series-2de-calcul`, 16/16 relus conformes).
