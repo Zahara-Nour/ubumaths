@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 5 codée, audit de sécurité fait, pas encore poussée._
+_Mis à jour le 2026-12-13, PR 5 codée, audit et revue faits, corrections à faire, pas encore poussée._
 
 - **État** : PR 5 (Blocs dans un chapitre, § « PR 5 ») codée et commitée sur `feat/blockly-cours` (migration `20261213135909` jouée en base de dev seulement) ; tests ciblés verts, vue à l'écran. Pas de PR ouverte.
-- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; relancer `code-reviewer` (opus) sur `origin/main...HEAD` (résultat perdu au /clear) ; `security-auditor` FAIT, 0 bloquant (§ « PR 5 — audit ») : ajouter ses 3 tests et traiter N1 ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
-- **En attente de David** : rien.
+- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; corriger d'après la revue et l'audit (§ « PR 5 — revue de code » et « PR 5 — audit », FAITS) : R1 + test, R2, R3–R6, N1, 3 tests de l'audit ; poser à David la question R7 ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
+- **En attente de David** : R7 (archivé mais encore publié : badge « Archivé » aussi ?), à lui poser.
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; serveur de dev du worktree sur le port 5176 (l'arrêter : `lsof -ti tcp:5176`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
 - **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`.
 
@@ -294,3 +294,16 @@ Reprend `blockly-suites` (c) (`docs/wip/blockly-suites-progress.md` § 2), relu 
 - **À faire** : 3 tests d'intégration de plus sur la table : élève à l'adhésion non active ne lit rien ; ligne programmée (`published_at` futur) invisible ; `delete` par l'élève = 0 ligne.
 - **N1, à traiter** : publier une ligne masquée crée l'affectation puis échoue sur la contrainte `masque_non_publie` (exercice ouvert sans être publié). Refuser tôt si `hidden` dans `openChapterBlocklyRow` (même ordre pour la fiche, hors périmètre).
 - Notes sans action : N2 (changer l'exercice d'une ligne de modèle ne l'ouvre pas, aucun chemin de code ne le fait) ; N3 (actions sans contrôle chapitre ∈ classe, comme les cinq autres types, mono-prof) ; N4 (privilèges TRIGGER/REFERENCES par défaut, comme `chapter_series`).
+
+### PR 5 — revue de code (2026-12-13, `code-reviewer` opus)
+
+Verdict : à corriger. `check:incremental` 0 erreur.
+
+- **R1 (important)** : un exercice archivé DÉJÀ ouvert à la classe se republie (`openBlocklyToClass` rend `ok` dès qu'une affectation existe, avant de regarder `archived_at`) ; seul l'écran l'empêche. → `openChapterBlocklyRow` lit `archived_at` et `hidden` (N1 de l'audit) et refuse avant d'ouvrir ; test : publier, retirer, archiver, republier → `published_at` reste vide.
+- **R2 (important)** : l'aperçu « Voir comme un élève » du modèle (`templates/[templateId]/apercu`, `listTemplateContent`, `template-preview.ts`) n'affiche pas les exercices Blocs.
+- **R3** : `countTemplateContent` / `TemplateContentCounts` ignorent les Blocs (modèle tout-Blocs affiché à 0).
+- **R4** : `listAvailableBlocklyExercises` rend `[]` sur panne → « Aucun exercice à ajouter » ; rendre une erreur (500), comme `enrichTemplateContent`.
+- **R5** : = N1 ; et `setPublication` passe le message Postgres brut pour `blockly` → message dédié.
+- **R6** : « Faire un modèle » copie aussi un exercice archivé (`chapter-template-copy.ts`) ; badge « Archivé » absent dans l'éditeur du modèle (`!isTemplate`).
+- **R7 (question pour David)** : archivé mais encore publié, la ligne montre « Retirer » sans « Archivé » (test `ChapterSectionsEditor-blocs` l'asserte). Le point 5 dit « la ligne reste, marquée Archivé » : badge aussi quand publiée ?
+- Hors périmètre : les suggestions du cahier (`journal-resource-suggestions.ts`) ne proposent pas les Blocs d'un chapitre.
