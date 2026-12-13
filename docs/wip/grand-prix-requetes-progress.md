@@ -2,23 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3981 et sa migration._
+_Mis à jour le 2026-12-13, A en PR (revues faites)._
 
-- **État** : mesure faite ; C mergée (#3977) ; **doublon des cartes de révision mergé (#3981)** :
-  fonction en base `srs_ensure_programme_card`, serveur seul, appelée par
-  `ensureProgrammeDeckCard`. Migration `20261213110924` **jouée en prod** (base à jour, vérifié
-  le 2026-12-13). Code pas en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : A, une seule fonction en base par réponse (phase 0 validée le
-  2026-12-13 : même affichage, mêmes refus, rien de plus lisible qu'avant) : nouveau worktree
-  `ubumaths-wt-grand-prix-requetes` depuis `origin/main`, tests d'intégration rouges sans la
-  migration, `code-reviewer` + `security-auditor`. Puis remesurer.
+- **État** : mesure faite ; C mergée (#3977) ; doublon des cartes mergé (#3981, migration jouée en
+  prod) ; **A codée sur la branche** : une réponse = deux appels à la base autour de la correction
+  (détail : section « A » en bas). Code de C et du doublon pas en prod (aucun `deploy:prod`
+  demandé).
+- **Prochaine action** : CI de la PR, merge,
+  `db:migrate` (migration `20261213113034`, additive), puis **remesurer** une course locale.
 - **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
   mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Un test
-  serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals` : lancer
-  la suite serveur ENTIÈRE avant d'ouvrir une PR qui touche l'auth. `db:migrate` pousse toutes
-  les migrations en attente : `--dry-run --include-all` avant.
-- **Worktree / branche** : aucun (retiré après #3981).
+  serveur qui appelle `requireAuth` doit donner le rôle du scénario à `createMockLocals`.
+  `db:migrate` pousse toutes les migrations en attente : `--dry-run --include-all` avant.
+- **Worktree / branche** : `ubumaths-wt-grand-prix-requetes` / `perf/grand-prix-requetes-reponse`.
 
 ## Pourquoi
 
@@ -151,3 +148,27 @@ Recommandation de départ : mesurer, puis 1 et 2.
   sans la migration (fonction absente), 5 verts avec.
 - **Effet attendu** : même nombre d'appels par réponse, mais plus d'insertion en échec ni de ligne
   d'erreur dans le journal de la base. À confirmer à la prochaine mesure.
+
+## A : une réponse en deux appels à la base (2026-12-13)
+
+- **Pourquoi deux et pas un** : la correction est faite par le serveur, en TypeScript (ADR 0052).
+  Il faut donc lire la question, corriger, puis enregistrer : un appel avant, un appel après.
+- **Fait** : migration `20261213113034_grand_prix_reponse_deux_appels` (additive).
+  - `grand_prix_answer_context` (nouvelle, lecture seule, `security invoker`, `service_role`
+    seul) : rang du cavalier, course, et la question à corriger seulement si la course est partie
+    et que c'est le rang du cavalier. Pas cavalier → `not_found`, rien de la course.
+  - `grand_prix_answer` (même signature) rend en plus la question suivante, et à l'arrivée le
+    classement et les compteurs du cavalier. Le code en prod ignore ces clés.
+  - `answerQuestion` (`race.ts`) : 2 appels au lieu de 5 (cavalier, course, question, réponse,
+    question suivante) ; à l'arrivée 2 au lieu de 8 (plus de relecture du cavalier ni du
+    classement, lu deux fois).
+- **Preuve rouge** : `tests/integration/grand-prix-reponse-deux-appels.test.ts`, 7 tests rouges
+  sans la migration, verts avec. Les 6 suites `grand-prix-*` : 71 tests verts (dont le parcours
+  du module : mêmes refus, même affichage).
+- **Attendu à la mesure** : 3 appels de moins par réponse (16 → 12 avec C), 6 de moins à
+  l'arrivée. Restent : session, profil, anti-abus, Realtime, révision (4 à 5 appels).
+- **Revues** : `security-auditor` sans finding bloquant ni important (droits des deux fonctions
+  identiques aux fonctions sœurs, rien de nouveau vers le navigateur) ; `code-reviewer` sans
+  bloquant, une remarque appliquée (le schéma du contexte ne valide que ce dont la réponse se
+  sert). Non couvert par un test : course finie entre les deux appels vue depuis `answerQuestion`
+  (le refus `finished` de la fonction est testé seul).
