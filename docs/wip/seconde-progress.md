@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-13, après #3994 (ch. 3)._
 
 - **État** : 14 modèles `2` en prod ; ch. 1 (26 séries), ch. 2 (17 séries) et ch. 3 (21 séries) faits · **Prochaine action** :
   `/series-chapitre 2` (ch. 4, calcul algébrique) · **En attente de David** : rien · **Pièges en cours** :
-  modèles en `draft`, liés à aucune classe · **Worktree / branche** : aucun.
+  modèles en `draft`, liés à aucune classe (David les publiera et les liera d'un coup en préparant ses classes) · **Worktree / branche** : aucun.
 
 ---
 

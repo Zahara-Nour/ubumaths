@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-13, après #3994. Chantier clos._
 - **État** : 21 séries écrites en prod et rattachées au modèle de chapitre (ids dans
   `scripts/series/chapitres/2-multiples-et-diviseurs.json`) · **Prochaine action** : aucune (chapitre suivant :
   journal `seconde-progress.md`) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en
-  `draft`, lié à aucune classe ; bilan 1 sous « Arithmétique » sans nœud commun réel · **Worktree / branche** : aucun.
+  `draft`, lié à aucune classe ; bilan 1 sous « Arithmétique », validé par David · **Worktree / branche** : aucun.
 
 ---
 
@@ -214,3 +214,6 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
 - 2026-12-13 : 21 séries écrites en prod par David (21 enregistrées, 21 rattachées, 0 publication) ; vérifié en prod
   (21 rattachements, seule la Préparation sans notion ni partie, 1 en section) ; bilan 1 laissé sous « Arithmétique »
   (pas d'autre choix de David) ; ids commités, #3994 mergée. Chantier clos, journal archivé.
+- 2026-12-13 : David suit les recommandations : bilan 1 gardé sous « Arithmétique » (fractions irréductibles traitées
+  par l'arithmétique ; aucun nœud plus large) ; « simplification » reste sous Fractions ; modèles de chapitre de 2de
+  publiés et liés aux classes d'un coup, par David, quand il prépare ses classes.
