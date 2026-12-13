@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, phase 0 du lot validée._
 
 - **État** : découpage, composition et les 4 questions validés (« je valide ») ; phase 0 du lot (21 modèles neufs,
-  10 publiés à compléter) proposée · **Prochaine action** : après le « oui » de David, ouvrir le worktree
+  10 publiés à compléter) validée (« je valide ») · **Prochaine action** : ouvrir le worktree
   `../ubumaths-wt-series-3e-calcul-litteral` (branche `data/series-3e-calcul-litteral`), écrire le lot
   (`docs/wip/questions/series-3e-calcul-litteral.py`, gabarit `series-3e-thales.py`), specs, essai local, PR ·
-  **En attente de David** : validation de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -150,3 +150,4 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   dont 6 de Préparation) ; découpage et composition publiés sur une seule page.
 - 2026-12-13 : découpage, composition et les 4 recommandations validés (« je valide ») ; phase 0 du lot des 21
   modèles proposée.
+- 2026-12-13 : phase 0 du lot validée (« je valide »), mise à jour des 10 modèles publiés comprise.
