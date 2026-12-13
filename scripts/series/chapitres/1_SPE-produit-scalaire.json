@@ -1,0 +1,977 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer angles et longueurs dans tout triangle : le produit scalaire",
+		"id": "62cbc583-86ab-46a9-8d85-83194574a28c"
+	},
+	"grade": "1_SPE",
+	"niveauxPreparation": ["2", "3", "4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "a2522092-c53b-418b-8102-ccf03892225f",
+			"title": "1ère Spé · Projection et cosinus · Cours",
+			"series_type": "course",
+			"notion": "expressions du produit scalaire",
+			"notion_node_id": "3779c173-0f56-45f8-9c44-0e4b841c5fb1",
+			"group_name": "Projection et cosinus",
+			"part_name": "Calculer un produit scalaire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Produit scalaire et projection orthogonale",
+					"templateId": "7bf472bc-fcc9-436c-bc49-931990208941",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire et cosinus",
+					"templateId": "4f8c7b91-af59-46f3-8ec3-b2f6e9a72c53",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Carte : produit scalaire par la projection et par le cosinus",
+					"templateId": "0ebecd18-cb12-4c00-a855-7f834fc1a254",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le signe du produit scalaire",
+					"templateId": "2459c177-aa53-4f92-9fab-33e3f4d46f05",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0d8b9d14-1051-4b6e-8c1a-e48e49230492",
+			"title": "1ère Spé · Projection et cosinus · Applications",
+			"series_type": "applications",
+			"notion": "expressions du produit scalaire",
+			"notion_node_id": "3779c173-0f56-45f8-9c44-0e4b841c5fb1",
+			"group_name": "Projection et cosinus",
+			"part_name": "Calculer un produit scalaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Produit scalaire sur un quadrillage",
+					"templateId": "e25be0a4-332a-466d-9972-3bcfd51fff4d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire par projection sur une figure graduée",
+					"templateId": "b4a813ae-47d2-46bf-97f5-2a011cb3f67e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire par projection orthogonale",
+					"templateId": "9c7f7ef0-8491-4ce9-a52c-80bcf907845f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire avec les normes et l'angle",
+					"templateId": "ba8ae428-e22b-4b01-b3d7-9d42af96a6c3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire dans un parallélogramme",
+					"templateId": "f114cc04-91c1-45e7-ab55-5c51340ec1e9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0e51eb41-374f-4034-85cb-5d2d36926725",
+			"title": "1ère Spé · Coordonnées en base orthonormée · Cours",
+			"series_type": "course",
+			"notion": "expressions du produit scalaire",
+			"notion_node_id": "3779c173-0f56-45f8-9c44-0e4b841c5fb1",
+			"group_name": "Coordonnées en base orthonormée",
+			"part_name": "Calculer un produit scalaire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Produit scalaire en base orthonormée",
+					"templateId": "24ca7584-1de6-49e7-91df-8717989efc53",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Norme en base orthonormée",
+					"templateId": "8bc17308-837f-4cec-b474-41060efcaea9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Coordonnées et produits scalaires",
+					"templateId": "d43747e1-9d41-431f-b5de-62d365792469",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Carte : produit scalaire en base orthonormée",
+					"templateId": "22a2d052-2950-476b-ae12-eebc4a742170",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6db1e7dc-f158-423c-b1e4-37b3e10857a1",
+			"title": "1ère Spé · Coordonnées en base orthonormée · Applications",
+			"series_type": "applications",
+			"notion": "expressions du produit scalaire",
+			"notion_node_id": "3779c173-0f56-45f8-9c44-0e4b841c5fb1",
+			"group_name": "Coordonnées en base orthonormée",
+			"part_name": "Calculer un produit scalaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Produit scalaire avec les coordonnées",
+					"templateId": "fe407c88-478d-419e-aa02-8b3c8e1a917a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Norme en base orthonormée",
+					"templateId": "8bc17308-837f-4cec-b474-41060efcaea9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Coordonnées et produits scalaires",
+					"templateId": "d43747e1-9d41-431f-b5de-62d365792469",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "0f403ebd-5d56-4ca6-95e0-bd9fc131364a",
+			"title": "1ère Spé · Bilinéarité et symétrie · Cours",
+			"series_type": "course",
+			"notion": "propriétés",
+			"notion_node_id": "b5b42982-2c36-44bf-a658-8a2d4ae6e941",
+			"group_name": "Bilinéarité et symétrie",
+			"part_name": "Calculer un produit scalaire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Symétrie du produit scalaire",
+					"templateId": "6ba40e95-f8d6-4843-b109-f311423b6bcc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : règles de calcul du produit scalaire",
+					"templateId": "f89bd36f-092c-4293-9eda-c41253b06c02",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : symétrie et bilinéarité du produit scalaire",
+					"templateId": "697cb2b9-7a3a-4497-a47b-1cb5952f414f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6479a5ab-0e65-4fb4-9160-55bf975b00a1",
+			"title": "1ère Spé · Bilinéarité et symétrie · Applications",
+			"series_type": "applications",
+			"notion": "propriétés",
+			"notion_node_id": "b5b42982-2c36-44bf-a658-8a2d4ae6e941",
+			"group_name": "Bilinéarité et symétrie",
+			"part_name": "Calculer un produit scalaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Bilinéarité du produit scalaire",
+					"templateId": "d520539a-4d14-492d-8d85-a303a6c30798",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Symétrie du produit scalaire",
+					"templateId": "6ba40e95-f8d6-4843-b109-f311423b6bcc",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "b8e56fc3-98f5-4bc3-a154-4e058bbc139e",
+			"title": "1ère Spé · Orthogonalité · Cours",
+			"series_type": "course",
+			"notion": "propriétés",
+			"notion_node_id": "b5b42982-2c36-44bf-a658-8a2d4ae6e941",
+			"group_name": "Orthogonalité",
+			"part_name": "Calculer un produit scalaire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Caractérisation de l'orthogonalité",
+					"templateId": "52a3ad9b-a6af-4e19-a4fe-dcb4806df355",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Critère d'orthogonalité en base orthonormée",
+					"templateId": "9af16245-83f4-4838-8ca5-6ebc5451dc32",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : orthogonalité et produit scalaire",
+					"templateId": "5e286aae-842c-4922-91e9-d3955eb656fc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1fe127dc-336b-49d7-9408-b7dffa7f4495",
+			"title": "1ère Spé · Orthogonalité · Méthodes",
+			"series_type": "methods",
+			"notion": "propriétés",
+			"notion_node_id": "b5b42982-2c36-44bf-a658-8a2d4ae6e941",
+			"group_name": "Orthogonalité",
+			"part_name": "Calculer un produit scalaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : démontrer une perpendicularité",
+					"templateId": "042b5afc-b8fe-41ab-acd9-41d4a6f51f4b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : triangle rectangle par les coordonnées",
+					"templateId": "31af88ed-8603-47fe-bf20-527fdcca6d6d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a710bb5d-ed4f-43e0-9f3f-1a470a5e87e7",
+			"title": "1ère Spé · Orthogonalité · Applications",
+			"series_type": "applications",
+			"notion": "propriétés",
+			"notion_node_id": "b5b42982-2c36-44bf-a658-8a2d4ae6e941",
+			"group_name": "Orthogonalité",
+			"part_name": "Calculer un produit scalaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Orthogonaux ou non ?",
+					"templateId": "f2cc01fc-a317-4052-92d9-2c9f67255a14",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Vecteurs orthogonaux",
+					"templateId": "2bfbf2fc-e7dc-4fd9-ab50-0cb3e7f5d402",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "27921f82-ed64-4c3c-96a6-0083c00b1415",
+			"title": "1ère Spé · Calculer un produit scalaire · Bilan",
+			"series_type": "review",
+			"notion": "Produit scalaire",
+			"notion_node_id": "13322c55-ec45-43c5-9c84-3fb034df583e",
+			"group_name": null,
+			"part_name": "Calculer un produit scalaire",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Produit scalaire et projection orthogonale",
+					"templateId": "7bf472bc-fcc9-436c-bc49-931990208941",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire et cosinus",
+					"templateId": "4f8c7b91-af59-46f3-8ec3-b2f6e9a72c53",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Produit scalaire sur un quadrillage",
+					"templateId": "e25be0a4-332a-466d-9972-3bcfd51fff4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire par projection orthogonale",
+					"templateId": "9c7f7ef0-8491-4ce9-a52c-80bcf907845f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire avec les normes et l'angle",
+					"templateId": "ba8ae428-e22b-4b01-b3d7-9d42af96a6c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire dans un parallélogramme",
+					"templateId": "f114cc04-91c1-45e7-ab55-5c51340ec1e9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire en base orthonormée",
+					"templateId": "24ca7584-1de6-49e7-91df-8717989efc53",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire avec les coordonnées",
+					"templateId": "fe407c88-478d-419e-aa02-8b3c8e1a917a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Norme en base orthonormée",
+					"templateId": "8bc17308-837f-4cec-b474-41060efcaea9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coordonnées et produits scalaires",
+					"templateId": "d43747e1-9d41-431f-b5de-62d365792469",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Bilinéarité du produit scalaire",
+					"templateId": "d520539a-4d14-492d-8d85-a303a6c30798",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Symétrie du produit scalaire",
+					"templateId": "6ba40e95-f8d6-4843-b109-f311423b6bcc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Caractérisation de l'orthogonalité",
+					"templateId": "52a3ad9b-a6af-4e19-a4fe-dcb4806df355",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Critère d'orthogonalité en base orthonormée",
+					"templateId": "9af16245-83f4-4838-8ca5-6ebc5451dc32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Orthogonaux ou non ?",
+					"templateId": "f2cc01fc-a317-4052-92d9-2c9f67255a14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vecteurs orthogonaux",
+					"templateId": "2bfbf2fc-e7dc-4fd9-ab50-0cb3e7f5d402",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le signe du produit scalaire",
+					"templateId": "2459c177-aa53-4f92-9fab-33e3f4d46f05",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : règles de calcul du produit scalaire",
+					"templateId": "f89bd36f-092c-4293-9eda-c41253b06c02",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : démontrer une perpendicularité",
+					"templateId": "042b5afc-b8fe-41ab-acd9-41d4a6f51f4b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "068c43e2-aab8-49f3-9250-65ebea21d79f",
+			"title": "1ère Spé · Carré scalaire et normes · Cours",
+			"series_type": "course",
+			"notion": "angles et longueurs",
+			"notion_node_id": "35cfd263-d25e-4680-ae51-471ef852b8ac",
+			"group_name": "Carré scalaire et normes",
+			"part_name": "Angles et longueurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Développement de ‖u + v‖²",
+					"templateId": "1608d73f-d249-4bc2-ae97-1ff921374854",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Développement de ‖u − v‖²",
+					"templateId": "1ef71e63-9a41-4846-b499-a4b5db3f3122",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : produit scalaire à partir des normes",
+					"templateId": "a8ea6500-593a-4791-a058-723756adba20",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : carré d'une somme de vecteurs, produit scalaire et normes",
+					"templateId": "11218e79-7d10-45c9-b2bc-cf75f02791f2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "43e9b3db-4e0b-4979-983f-1e70c7dbac21",
+			"title": "1ère Spé · Carré scalaire et normes · Applications",
+			"series_type": "applications",
+			"notion": "angles et longueurs",
+			"notion_node_id": "35cfd263-d25e-4680-ae51-471ef852b8ac",
+			"group_name": "Carré scalaire et normes",
+			"part_name": "Angles et longueurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Norme d'une somme ou d'une différence",
+					"templateId": "74363137-8fef-4a59-bb0a-ce1c0908198f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Développement de ‖u + v‖²",
+					"templateId": "1608d73f-d249-4bc2-ae97-1ff921374854",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Développement de ‖u − v‖²",
+					"templateId": "1ef71e63-9a41-4846-b499-a4b5db3f3122",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Produit scalaire avec les normes",
+					"templateId": "d787d8c0-6f5a-45d0-84de-73b887f81bc8",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire à partir de trois normes",
+					"templateId": "affe59f7-3de6-4f30-89ce-33486ed01fcf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c89a88c5-91c4-409c-a88e-1921cf750ead",
+			"title": "1ère Spé · Choisir la méthode de calcul · Méthodes",
+			"series_type": "methods",
+			"notion": "expressions du produit scalaire",
+			"notion_node_id": "3779c173-0f56-45f8-9c44-0e4b841c5fb1",
+			"group_name": "Choisir la méthode de calcul",
+			"part_name": "Angles et longueurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir l'expression du produit scalaire",
+					"templateId": "99cc647a-0d0c-4f85-9f20-dff3f81955f0",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "265f7f39-38d9-4ae1-b01f-c131cddb505b",
+			"title": "1ère Spé · Choisir la méthode de calcul · Applications",
+			"series_type": "applications",
+			"notion": "expressions du produit scalaire",
+			"notion_node_id": "3779c173-0f56-45f8-9c44-0e4b841c5fb1",
+			"group_name": "Choisir la méthode de calcul",
+			"part_name": "Angles et longueurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Choisir la méthode dans une figure usuelle",
+					"templateId": "b73923a1-ed5a-49b0-ba69-6e389e28cec3",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ed22a5c8-a03f-4a44-91c9-9d9bff4e92aa",
+			"title": "1ère Spé · Al-Kashi et calcul d'angles · Cours",
+			"series_type": "course",
+			"notion": "angles et longueurs",
+			"notion_node_id": "35cfd263-d25e-4680-ae51-471ef852b8ac",
+			"group_name": "Al-Kashi et calcul d'angles",
+			"part_name": "Angles et longueurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Formule d'Al-Kashi",
+					"templateId": "71205949-5fdf-42a3-8761-76b3fef8f33a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire et cosinus",
+					"templateId": "4f8c7b91-af59-46f3-8ec3-b2f6e9a72c53",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Carte : formule d'Al-Kashi et angle de deux vecteurs",
+					"templateId": "008c9e6d-67c0-4188-8d77-c07dd4a484f4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4c3ee1cd-f3dc-4b58-b448-82182ec55fff",
+			"title": "1ère Spé · Al-Kashi et calcul d'angles · Méthodes",
+			"series_type": "methods",
+			"notion": "angles et longueurs",
+			"notion_node_id": "35cfd263-d25e-4680-ae51-471ef852b8ac",
+			"group_name": "Al-Kashi et calcul d'angles",
+			"part_name": "Angles et longueurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que calculer dans un triangle, et avec quoi ?",
+					"templateId": "78573563-7bb4-40c8-81c0-066990b35308",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : mesurer un angle à partir des coordonnées",
+					"templateId": "4ef1f870-7da7-4b8f-91ae-fd184df25707",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5dfb461b-e845-4631-a266-5ad87bb929d2",
+			"title": "1ère Spé · Al-Kashi et calcul d'angles · Applications",
+			"series_type": "applications",
+			"notion": "angles et longueurs",
+			"notion_node_id": "35cfd263-d25e-4680-ae51-471ef852b8ac",
+			"group_name": "Al-Kashi et calcul d'angles",
+			"part_name": "Angles et longueurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Al-Kashi : calculer un angle",
+					"templateId": "f7c15433-a944-4440-bb42-4a2f899e5f06",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Al-Kashi : calculer une longueur",
+					"templateId": "721324f9-6ab3-4f62-b22e-103b9eb71fda",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Angle de deux vecteurs",
+					"templateId": "bf5dadf6-ba11-4fbb-a527-014f59e3145a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'un triangle avec le produit scalaire",
+					"templateId": "18ff9913-6be9-4a42-9df2-bdb31751af30",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "22e7692e-081e-4496-aed5-a167ae9a369a",
+			"title": "1ère Spé · Al-Kashi et calcul d'angles · Démonstrations",
+			"series_type": "proofs",
+			"notion": "angles et longueurs",
+			"notion_node_id": "35cfd263-d25e-4680-ae51-471ef852b8ac",
+			"group_name": "Al-Kashi et calcul d'angles",
+			"part_name": "Angles et longueurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la formule d'Al-Kashi",
+					"templateId": "e8011f4e-72fe-4419-8ba2-6956775ce5f7",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d4516d42-d787-4b8d-abd3-7d0bd0cfbbf0",
+			"title": "1ère Spé · Angles et longueurs · Bilan",
+			"series_type": "review",
+			"notion": "Produit scalaire",
+			"notion_node_id": "13322c55-ec45-43c5-9c84-3fb034df583e",
+			"group_name": null,
+			"part_name": "Angles et longueurs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Développement de ‖u + v‖²",
+					"templateId": "1608d73f-d249-4bc2-ae97-1ff921374854",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développement de ‖u − v‖²",
+					"templateId": "1ef71e63-9a41-4846-b499-a4b5db3f3122",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Norme d'une somme ou d'une différence",
+					"templateId": "74363137-8fef-4a59-bb0a-ce1c0908198f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire avec les normes",
+					"templateId": "d787d8c0-6f5a-45d0-84de-73b887f81bc8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Choisir la méthode dans une figure usuelle",
+					"templateId": "b73923a1-ed5a-49b0-ba69-6e389e28cec3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formule d'Al-Kashi",
+					"templateId": "71205949-5fdf-42a3-8761-76b3fef8f33a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Al-Kashi : calculer un angle",
+					"templateId": "f7c15433-a944-4440-bb42-4a2f899e5f06",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Al-Kashi : calculer une longueur",
+					"templateId": "721324f9-6ab3-4f62-b22e-103b9eb71fda",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Angle de deux vecteurs",
+					"templateId": "bf5dadf6-ba11-4fbb-a527-014f59e3145a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'un triangle avec le produit scalaire",
+					"templateId": "18ff9913-6be9-4a42-9df2-bdb31751af30",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : produit scalaire à partir des normes",
+					"templateId": "a8ea6500-593a-4791-a058-723756adba20",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir l'expression du produit scalaire",
+					"templateId": "99cc647a-0d0c-4f85-9f20-dff3f81955f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que calculer dans un triangle, et avec quoi ?",
+					"templateId": "78573563-7bb4-40c8-81c0-066990b35308",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6d2540ae-313d-467a-8142-75d5d68f54ef",
+			"title": "1ère Spé · Lieux de points · Cours",
+			"series_type": "course",
+			"notion": "lieux de points",
+			"notion_node_id": "26b15bc5-3885-432e-9cb7-518da9d73fd0",
+			"group_name": null,
+			"part_name": "Lieux de points et problèmes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : transformation de MA·MB et cercle de diamètre [AB]",
+					"templateId": "1a9dabc1-a0d9-495a-8e97-95163eba5f9e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : MA·MB et cercle de diamètre [AB]",
+					"templateId": "d61b12bb-7f0a-4080-a985-701ddf009f1a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c69bec9e-6fac-4a21-80d9-118c20ebc080",
+			"title": "1ère Spé · Lieux de points · Applications",
+			"series_type": "applications",
+			"notion": "lieux de points",
+			"notion_node_id": "26b15bc5-3885-432e-9cb7-518da9d73fd0",
+			"group_name": null,
+			"part_name": "Lieux de points et problèmes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cercle de diamètre [AB]",
+					"templateId": "044a3ae3-c54a-4521-9265-3997fcc6b0d2",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Ensemble des points M tels que MA·MB = k",
+					"templateId": "a6f0ca3f-e981-479d-80f4-3ce032c93b80",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c2e9f92c-0406-4871-8fe0-488127316a79",
+			"title": "1ère Spé · Lieux de points · Démonstrations",
+			"series_type": "proofs",
+			"notion": "lieux de points",
+			"notion_node_id": "26b15bc5-3885-432e-9cb7-518da9d73fd0",
+			"group_name": null,
+			"part_name": "Lieux de points et problèmes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer l'ensemble des points M tels que MA·MB = 0",
+					"templateId": "dbdf02be-9dbe-4b9a-97ff-3ab197135785",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "266f3a9c-d121-4652-a751-9bf13821256d",
+			"title": "1ère Spé · Problèmes géométriques · Problèmes",
+			"series_type": "problems",
+			"notion": "Produit scalaire",
+			"notion_node_id": "13322c55-ec45-43c5-9c84-3fb034df583e",
+			"group_name": "Problèmes géométriques",
+			"part_name": "Lieux de points et problèmes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Produit scalaire : résoudre un problème géométrique",
+					"templateId": "6058963e-3c10-4140-94a4-26f008dbe11f",
+					"quantity": 6,
+					"delay": 0
+				},
+				{
+					"modele": "Droite d'Euler dans un repère",
+					"templateId": "ed2c1c0b-800d-42a8-9026-61299ebb4fca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le travail d'une force",
+					"templateId": "04fd3737-eade-4815-852a-e4c91158ef3c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'angle d'une charpente",
+					"templateId": "4df68d0d-5e90-44aa-9730-21de33f336da",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "349d830b-8cdf-43ea-b1d7-a87bd4ca2dd0",
+			"title": "1ère Spé · Lieux de points et problèmes · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Produit scalaire",
+			"notion_node_id": "13322c55-ec45-43c5-9c84-3fb034df583e",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Lieux de points et problèmes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer avec la loi des sinus",
+					"templateId": "4664114e-75cb-4907-a97a-2c5be1845e99",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer que les hauteurs d'un triangle sont concourantes",
+					"templateId": "d33f98d5-f76d-40d2-b17d-7113ed420053",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer que les médianes concourent au centre de gravité",
+					"templateId": "d4db2207-e392-4b3b-8973-3656a4ab4642",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "685f6af8-c506-460c-834c-c5d77d9f71ac",
+			"title": "1ère Spé · Lieux de points et problèmes · Bilan",
+			"series_type": "review",
+			"notion": "Produit scalaire",
+			"notion_node_id": "13322c55-ec45-43c5-9c84-3fb034df583e",
+			"group_name": null,
+			"part_name": "Lieux de points et problèmes",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cercle de diamètre [AB]",
+					"templateId": "044a3ae3-c54a-4521-9265-3997fcc6b0d2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ensemble des points M tels que MA·MB = k",
+					"templateId": "a6f0ca3f-e981-479d-80f4-3ce032c93b80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire : résoudre un problème géométrique",
+					"templateId": "6058963e-3c10-4140-94a4-26f008dbe11f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Cours : transformation de MA·MB et cercle de diamètre [AB]",
+					"templateId": "1a9dabc1-a0d9-495a-8e97-95163eba5f9e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le travail d'une force",
+					"templateId": "04fd3737-eade-4815-852a-e4c91158ef3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'angle d'une charpente",
+					"templateId": "4df68d0d-5e90-44aa-9730-21de33f336da",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3a548747-202f-4e8e-b8ee-015fce2d9841",
+			"title": "1ère Spé · Préparation · Vecteurs et distances dans un repère orthonormé",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Coordonnées du vecteur AB",
+					"templateId": "5a97d95a-8d28-40d6-a64c-79dbad34bc63",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Norme d'un vecteur",
+					"templateId": "cf08f061-198f-4432-a312-f903ca7cd5bf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Distance entre deux points",
+					"templateId": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Base orthonormée",
+					"templateId": "09007e44-463a-4d1f-ad89-c1e3979d9c1a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5c7dbb81-ca97-4ece-b5c0-8390c93c4dba",
+			"title": "1ère Spé · Préparation · Cosinus et Pythagore dans un triangle rectangle",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Écrire cos, sin ou tan d'un angle",
+					"templateId": "dbd5debf-38d2-48f3-ae13-05701f5b09fc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une longueur ou un angle (trigonométrie)",
+					"templateId": "57c73be1-c98c-45a0-8828-94987041ab60",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une longueur avec Pythagore",
+					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

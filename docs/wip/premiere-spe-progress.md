@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ch. 7 commencé (produit scalaire)._
+_Mis à jour le 2026-12-13, chapitre 7 fait (produit scalaire)._
 
-- **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1 à 6 ; ch. 7 : découpage et
-  composition validés (journal `docs/wip/series-1spe-produit-scalaire-progress.md`) · **Prochaine action** :
-  `/reprendre series-1spe-produit-scalaire` (phase 0 du lot) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre sans chapitre de classe lié (les
-  séries y arriveront au lien) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1 à 7 · **Prochaine action** :
+  `/series-chapitre 1_SPE` → ch. 8, Géométrie repérée (`series-1spe-geometrie-reperee`) · **En attente de David** :
+  rien · **Pièges en cours** : modèles de chapitre sans chapitre de classe lié (les séries y arriveront au lien) ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -82,7 +82,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 4   | Probabilités                     | ✅ 22 séries (`scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`)   | —                               |
 | 5   | Trigonométrie                    | ✅ 18 séries (`scripts/series/chapitres/1_SPE-trigonometrie.json`)          | —                               |
 | 6   | Fonction exponentielle           | ✅ 23 séries (`scripts/series/chapitres/1_SPE-fonction-exponentielle.json`) | —                               |
-| 7   | Produit scalaire                 | en cours (composition proposée)                                             | `series-1spe-produit-scalaire`  |
+| 7   | Produit scalaire                 | ✅ 27 séries (`scripts/series/chapitres/1_SPE-produit-scalaire.json`)       | —                               |
 | 8   | Géométrie repérée                | à faire                                                                     | `series-1spe-geometrie-reperee` |
 
 Les chapitres 2, 3, 4 et 6 ont été faits avant ce journal : pas de Préparation, titres de modèle à jour dans leurs
@@ -119,6 +119,7 @@ Migration `20261212161212_chapter_template_points_1spe.sql` : simulée contre la
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre                      | Prérequis mis en Préparation                                                                                                                                                                              | À revoir quand                                                                                    |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 1 · Second degré (2026-12-12) | 2de, 4 séries : identités remarquables ; produit nul et x² = a ; signe d'un produit ; fonction carré. Aucun modèle de **Cours** de 2de (définitions, cartes) sur ces notions : seulement des Applications | quand la 2de aura ses Cours (chantier `seconde`) : ajouter un Cours en tête de chaque Préparation |
+| Chapitre                          | Prérequis mis en Préparation                                                                                                                                                                                                                                                     | À revoir quand                                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1 · Second degré (2026-12-12)     | 2de, 4 séries : identités remarquables ; produit nul et x² = a ; signe d'un produit ; fonction carré. Aucun modèle de **Cours** de 2de (définitions, cartes) sur ces notions : seulement des Applications                                                                        | quand la 2de aura ses Cours (chantier `seconde`) : ajouter un Cours en tête de chaque Préparation |
+| 7 · Produit scalaire (2026-12-13) | 2de, 3e, 4e, 2 séries : vecteurs et distances dans un repère orthonormé (coordonnées de AB⃗, norme, distance, base orthonormée) ; cosinus et Pythagore dans un triangle rectangle. Aucun modèle de **Cours** de 2de sur les vecteurs, aucun sur le projeté orthogonal d'un point | quand la 2de aura ses Cours : un Cours de vecteurs, et un modèle sur le projeté orthogonal        |
