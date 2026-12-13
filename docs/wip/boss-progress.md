@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-13 : ADR 0056 sur `main`, rien de codé._
 
-- **État** : phase 0 tranchée par David le 2026-12-13 (§ Phase 0 ci-dessous, ses 8 réponses = mes recommandations). Rien de codé.
-- **Prochaine action** : validation par David du découpage en PR (§ Découpage proposé), puis PR 1 (extraction du code commun du Grand Prix).
-- **En attente de David** : découpage en PR (proposé le 2026-12-13).
+- **État** : découpage validé par David le 2026-12-13. PR 1 (extraction du code commun du Grand Prix) en cours sur `feat/boss`.
+- **Prochaine action** : PR 1 : code écrit et vérifié (typecheck, 64 tests d'intégration verts) mais **pas encore commité** dans le worktree ; revue `code-reviewer` (Opus) lancée le 2026-12-13 : si son résultat est perdu, la relancer sur le diff, corriger, commiter, ouvrir la PR, CI, merger. Puis PR 2 (base) : phase 0 en français à faire valider avant le SQL.
+- **En attente de David** : rien.
 - **Pièges en cours** : le code du Grand Prix bouge encore (chantier `grand-prix-requetes`, #3977 mergée le 2026-12-13) : relire `src/lib/server/grand-prix/` sur `origin/main` juste avant l'extraction.
 - **Worktree / branche** : `../ubumaths-wt-boss` · `feat/boss`.
 
@@ -58,10 +58,18 @@ Recommandations suivies (« Je suis tes recos »), consignées dans l'[ADR 0056]
 3. **Question d'accès** : élève = sa bataille (PV, temps) + son bilan, jamais les autres ; prof = qui a rejoint + réussite par question sans nom, pas les coups par élève ; personne d'autre. Effacement nocturne.
 4. **« Signaler cette question »** comme au Grand Prix : question sautée, ni coup ni erreur.
 
-## Découpage proposé (à valider)
+## Découpage (validé par David le 2026-12-13)
 
 1. **Extraction** : tirage et correction des questions sortis de `src/lib/server/grand-prix/` vers un module commun ; Grand Prix inchangé, ses tests (unitaires + intégration) verts sans retouche.
 2. **Base** : tables de la bataille, droits (question d'accès ci-dessus), canal privé, fonctions serveur sous verrou (rejoindre, départ, répondre, arrêter, signaler).
 3. **Serveur** : routes lancer, rejoindre, répondre, arrêter, abandonner, signaler ; annonces sur le canal.
 4. **Écrans** : carte dans « Lancer » (série et panier), tableau projeté, page `/czar` de l'élève.
 5. **Effacement nocturne, doc système, vérifications à l'écran.**
+
+## PR 1 — extraction du code commun
+
+- `src/lib/class-game/rules.ts` : code d'accès (alphabet, longueur, motif), réexporté par `#lib/grand-prix/rules.ts`.
+- `src/lib/server/class-game/questions.ts` : `cryptoRandomInt`, `joinCode`, `readComposition` (série ou panier), `loadPublishedTemplates`, `drawGameQuestions` (bornes `min`/`max` par jeu), `storedInstanceWithoutSeed`, `gradeGameAnswer`, `recordGameAnswer` (lieu de trace par jeu), `missedGameQuestion`. Erreurs par `GameErrors` : chaque jeu lève sa classe (`GrandPrixError`).
+- `race.ts` garde ses noms exportés (`drawRaceQuestions`, `CART_RACE_TITLE`, `MissedQuestion`) : routes et tests inchangés.
+- Preuves : 64 tests d'intégration `grand-prix-*` verts sans retouche, 36 unitaires grand-prix, 7 unitaires neufs (`class-game`). Doc : `docs/systeme/grand-prix.md` § Le serveur.
+- Non fait : `evaluation-attempts.ts` garde sa propre copie de `cryptoRandomInt` (hors périmètre).
