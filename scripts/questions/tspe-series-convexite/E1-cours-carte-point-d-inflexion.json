@@ -1,0 +1,45 @@
+{
+	"id": "05e4d81e-fa66-4a92-8715-4cfe39b30abf",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > point d'inflexion",
+		"point": "TSPE-412"
+	},
+	"title": "Cours : point d'inflexion",
+	"description": "Carte de cours : point d'inflexion (la courbe traverse sa tangente), f″ s'annule en changeant de signe, f′ change de sens de variation, contre-exemple x⁴",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un point d'inflexion ? Comment le repérer avec $f''$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **point d'inflexion** de la courbe de $f$ est un point où la courbe **traverse sa tangente** : la convexité de $f$ change en ce point.",
+					"Pour $f$ deux fois dérivable : au point d'abscisse $a$, **$f''$ s'annule en changeant de signe** ; de façon équivalente, $f'$ change de sens de variation (elle a un extremum en $a$).",
+					"Attention : $f''(a)=0$ ne suffit pas. Pour $f(x)=x^{4}$, $f''(0)=0$ mais $f''\\geqslant 0$ : pas de point d'inflexion."
+				]
+			},
+			"hint": "Que fait la courbe par rapport à sa tangente ?"
+		},
+		{
+			"statement": "$f''(a)=0$ : la courbe a-t-elle forcément un point d'inflexion d'abscisse $a$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **point d'inflexion** de la courbe de $f$ est un point où la courbe **traverse sa tangente** : la convexité de $f$ change en ce point.",
+					"Pour $f$ deux fois dérivable : au point d'abscisse $a$, **$f''$ s'annule en changeant de signe** ; de façon équivalente, $f'$ change de sens de variation (elle a un extremum en $a$).",
+					"Attention : $f''(a)=0$ ne suffit pas. Pour $f(x)=x^{4}$, $f''(0)=0$ mais $f''\\geqslant 0$ : pas de point d'inflexion."
+				]
+			},
+			"hint": "Pense à $x\\mapsto x^{4}$."
+		}
+	],
+	"testSpecs": []
+}
