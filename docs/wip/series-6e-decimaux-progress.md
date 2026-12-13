@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3951 et `db:migrate`._
+_Mis à jour le 2026-12-13, après #3956._
 
-- **État** : #3951 mergée ; migration de rangement appliquée en prod (20 brouillons rangés et tagués, vérifié) ;
-  erreurs prévues de 16 modèles publiés (lot `decimaux-erreurs-6`) en PR · **Prochaine action** : CI verte → merge ;
-  puis David lance `update-published-questions.ts --lot decimaux-erreurs-6 --publier` depuis `main` ; relecture des
-  20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`) · **En attente de David** : rien avant le merge ·
-  **Pièges en cours** : 0 chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ;
-  `question_template_points` lisible de tout élève connecté (hors PR) · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-decimaux-erreurs`, `feat/series-6e-decimaux-erreurs`.
+- **État** : #3951 mergée et rangement appliqué en prod (20 brouillons rangés, tagués) ; #3956 mergée (lot
+  `decimaux-erreurs-6` : 140 erreurs prévues sur 16 modèles publiés) · **Prochaine action** : vérifier en prod
+  l'écriture du lot ; relecture des 20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`), puis publication ;
+  ensuite le fichier des séries · **En attente de David** : `pnpm tsx scripts/update-published-questions.ts --lot
+decimaux-erreurs-6 --publier` depuis le dépôt principal · **Pièges en cours** : 0 chapitre de classe lié ;
+  0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout élève connecté (hors
+  PR) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -273,3 +273,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : brouillons créés en prod ; migration de rangement, test vert, audit sans bloquant ; PR.
 - 2026-12-13 : phase 0 des erreurs prévues validée ; 140 erreurs écrites sur 16 modèles publiés, simulation propre.
 - 2026-12-13 : #3951 mergée, migration de rangement appliquée et vérifiée en prod ; PR des erreurs prévues.
+- 2026-12-13 : #3956 mergée ; écriture du lot d'erreurs prévues en prod demandée à David.
