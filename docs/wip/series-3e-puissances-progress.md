@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-13, après #3938 et `db:migrate`._
 
-- **État** : 18 brouillons rangés et tagués en prod · **Prochaine action** : lire les verdicts de la relecture
-  (`question_template_reviews`), corriger, `publier-lot.ts` en simulation · **En attente de David** : relecture,
+- **État** : 18 brouillons rangés, tagués, relecture validée (« je valide ») · **Prochaine action** : après la
+  publication, fichier des séries (§ 5 du skill) · **En attente de David** : `publier-lot --publier` ; adresse de relecture :
   `/dev/modeles?noeud=3~ba60d71a-751d-42f2-96ab-ef3d1780351e&statut=draft` (branche « Nombres et calculs » de 3e :
   les 18 seuls) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
@@ -160,3 +160,5 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
 - 2026-12-13 : #3938 mergée ; `migration list --linked` : seule `20261213003538` en attente ; `db:migrate` passé par
   David. Vérifié en prod : 18 brouillons rangés et tagués (4 « définition » / 3-004, 4 « produit de puissances » /
   3-005, 2 « quotient de puissances » / 3-052, 6 + 2 « notation scientifique » / 3-006, 3-007). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 18
+  brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
