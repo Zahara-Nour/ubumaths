@@ -1,0 +1,439 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Tracer à distance égale : le cercle",
+		"id": "8f1859d2-1577-4b24-b6be-e87e2c4a160b"
+	},
+	"grade": "6",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["CM2"],
+	"series": [
+		{
+			"title": "6e · Distance entre deux points · Cours",
+			"series_type": "course",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Distance entre deux points",
+			"part_name": "Distances",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la distance entre deux points",
+					"templateId": "11f55c05-267f-4db2-9623-6ffd3e14185d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la distance entre deux points",
+					"templateId": "5f9478ab-56bb-4b5c-9fee-5a595b1f3271",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Distance entre deux points · Méthodes",
+			"series_type": "methods",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Distance entre deux points",
+			"part_name": "Distances",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : savoir si un point est sur un segment d'après trois longueurs",
+					"templateId": "bdad4a19-2a44-473d-a4e0-8ccd26831e83",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Distance entre deux points · Applications",
+			"series_type": "applications",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Distance entre deux points",
+			"part_name": "Distances",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Distance entre deux points",
+					"templateId": "4a86db27-ae09-4095-97a6-e29eb29927eb",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Milieu d'un segment · Cours",
+			"series_type": "course",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Milieu d'un segment",
+			"part_name": "Distances",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le milieu d'un segment",
+					"templateId": "7b64a012-8fa8-4a3b-b737-79f5d43ead66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le milieu d'un segment",
+					"templateId": "2f445b16-b4d4-4f14-9c5c-c2915369b126",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Milieu d'un segment · Méthodes",
+			"series_type": "methods",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Milieu d'un segment",
+			"part_name": "Distances",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : ce qu'il faut vérifier pour prouver qu'un point est un milieu",
+					"templateId": "2a37e79d-e9f7-4989-ac10-291b5385cec0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer le milieu d'un segment à la règle graduée",
+					"templateId": "30122acc-1b30-4182-8810-59904e412743",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Milieu d'un segment · Applications",
+			"series_type": "applications",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Milieu d'un segment",
+			"part_name": "Distances",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Milieu d'un segment",
+					"templateId": "3ec74bbc-fe33-4362-a3ad-184a6bac2649",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Distances · Bilan",
+			"series_type": "review",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": null,
+			"part_name": "Distances",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Distance entre deux points",
+					"templateId": "4a86db27-ae09-4095-97a6-e29eb29927eb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Milieu d'un segment",
+					"templateId": "3ec74bbc-fe33-4362-a3ad-184a6bac2649",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la distance entre deux points",
+					"templateId": "5f9478ab-56bb-4b5c-9fee-5a595b1f3271",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : savoir si un point est sur un segment d'après trois longueurs",
+					"templateId": "bdad4a19-2a44-473d-a4e0-8ccd26831e83",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le milieu d'un segment",
+					"templateId": "2f445b16-b4d4-4f14-9c5c-c2915369b126",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ce qu'il faut vérifier pour prouver qu'un point est un milieu",
+					"templateId": "2a37e79d-e9f7-4989-ac10-291b5385cec0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer le milieu d'un segment à la règle graduée",
+					"templateId": "30122acc-1b30-4182-8810-59904e412743",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Vocabulaire du cercle · Cours",
+			"series_type": "course",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Vocabulaire du cercle",
+			"part_name": "Cercle et disque",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cercle, disque, rayon, diamètre, corde",
+					"templateId": "b8939937-5201-406f-885a-0e5a0b5eec4e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 5]
+				},
+				{
+					"modele": "Cours : centre, rayon, diamètre, corde, disque",
+					"templateId": "337668b5-812a-46d8-8e81-20f9ee7d195a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le vocabulaire du cercle",
+					"templateId": "d0bedad1-4f1d-4674-9ece-d878ee61c348",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Vocabulaire du cercle · Méthodes",
+			"series_type": "methods",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Vocabulaire du cercle",
+			"part_name": "Cercle et disque",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : tracer le cercle de diamètre [AB]",
+					"templateId": "2ba9aca2-f657-4ac1-987f-ec8a5b825178",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir l'ouverture du compas pour un diamètre donné",
+					"templateId": "40b6689d-7a38-4913-b51f-d083390d80c8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Vocabulaire du cercle · Applications",
+			"series_type": "applications",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Vocabulaire du cercle",
+			"part_name": "Cercle et disque",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cercle, disque, rayon, diamètre, corde",
+					"templateId": "b8939937-5201-406f-885a-0e5a0b5eec4e",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [1, 3, 4, 6]
+				},
+				{
+					"modele": "Retrouver le programme d'un cercle tracé",
+					"templateId": "10d20825-99e7-4e1f-9779-9323728ad792",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Construire des cercles d'après un programme",
+					"templateId": "c9bc598a-ffcd-4222-98d6-96292c7be4c7",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Cercle et disque : ensembles de points · Cours",
+			"series_type": "course",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Cercle et disque : ensembles de points",
+			"part_name": "Cercle et disque",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cercle et disque : des ensembles de points",
+					"templateId": "48524505-717f-4dd1-a69e-c9cf016406d1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Cours : le cercle et le disque, des ensembles de points",
+					"templateId": "37d17590-ce6b-4285-b667-e0b9bdef9210",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Cercle et disque : ensembles de points · Applications",
+			"series_type": "applications",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Cercle et disque : ensembles de points",
+			"part_name": "Cercle et disque",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cercle et disque : des ensembles de points",
+					"templateId": "48524505-717f-4dd1-a69e-c9cf016406d1",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de distances à un point · Méthodes",
+			"series_type": "methods",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Problèmes de distances à un point",
+			"part_name": "Cercle et disque",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que tracer pour trouver des points à des distances données de deux points",
+					"templateId": "7fe66b05-4e09-40e3-b2cc-eb18e9386e2a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de distances à un point · Problèmes",
+			"series_type": "problems",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": "Problèmes de distances à un point",
+			"part_name": "Cercle et disque",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes de distances à un point",
+					"templateId": "2f3da9ce-ec43-407a-bbb9-70759bbe3027",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Cercle et disque · Bilan",
+			"series_type": "review",
+			"notion": "cercle",
+			"notion_node_id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e",
+			"group_name": null,
+			"part_name": "Cercle et disque",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cercle, disque, rayon, diamètre, corde",
+					"templateId": "b8939937-5201-406f-885a-0e5a0b5eec4e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 6]
+				},
+				{
+					"modele": "Retrouver le programme d'un cercle tracé",
+					"templateId": "10d20825-99e7-4e1f-9779-9323728ad792",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire des cercles d'après un programme",
+					"templateId": "c9bc598a-ffcd-4222-98d6-96292c7be4c7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cercle et disque : des ensembles de points",
+					"templateId": "48524505-717f-4dd1-a69e-c9cf016406d1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Problèmes de distances à un point",
+					"templateId": "2f3da9ce-ec43-407a-bbb9-70759bbe3027",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le vocabulaire du cercle",
+					"templateId": "d0bedad1-4f1d-4674-9ece-d878ee61c348",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tracer le cercle de diamètre [AB]",
+					"templateId": "2ba9aca2-f657-4ac1-987f-ec8a5b825178",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir l'ouverture du compas pour un diamètre donné",
+					"templateId": "40b6689d-7a38-4913-b51f-d083390d80c8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que tracer pour trouver des points à des distances données de deux points",
+					"templateId": "7fe66b05-4e09-40e3-b2cc-eb18e9386e2a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · Le cercle au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Tracer un segment de longueur donnée",
+					"templateId": "7d048525-862b-425b-9037-c455303bd68f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer un cercle de rayon donné",
+					"templateId": "2e15c33a-d21b-449b-ba3b-b9591db2bd1c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cercle, disque, rayon, diamètre, corde, arc",
+					"templateId": "f988f07a-5f4f-4740-9895-f2a675b16c9b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}
