@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-330"
+	},
+	"title": "Méthode : quel vecteur normal prendre ?",
+	"description": "Choix simple : perpendiculaire à (AB) par C → AB ; médiatrice → AB et le milieu ; hauteur issue de A → BC ; tangente en A au cercle de centre Ω → ΩA.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de $A$, $B$ et $C$. Pour écrire une équation de la droite **perpendiculaire à $(AB)$ passant par $C$**, on prend comme vecteur normal :\n\n```choix\n- $\\overrightarrow{AB}$\n- $\\overrightarrow{AC}$\n- un vecteur directeur de $(AB)$ autre que $\\overrightarrow{AB}$\n- $\\overrightarrow{BC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite cherchée est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}$ lui est orthogonal, c'est un vecteur normal.",
+					"Elle passe par $C$ : $M(x\\,;y)$ est sur la droite si et seulement si $\\overrightarrow{CM}\\cdot\\overrightarrow{AB}=0$."
+				]
+			},
+			"hint": "La droite cherchée est perpendiculaire à quelle droite ?"
+		},
+		{
+			"statement": "Pour écrire une équation de la **médiatrice** du segment $[AB]$, on utilise :\n\n```choix\n- le vecteur normal $\\overrightarrow{AB}$ et le milieu $I$ de $[AB]$\n- le vecteur normal $\\overrightarrow{AB}$ et le point $A$\n- le vecteur directeur $\\overrightarrow{AB}$ et le milieu $I$ de $[AB]$\n- le vecteur normal $\\overrightarrow{OA}$ et le point $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiatrice de $[AB]$ est la perpendiculaire à $(AB)$ passant par le milieu $I$ de $[AB]$.",
+					"Son vecteur normal est donc $\\overrightarrow{AB}$, et elle passe par $I$ (pas par $A$)."
+				]
+			},
+			"hint": "Par quel point passe la médiatrice ? À quelle droite est-elle perpendiculaire ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, pour écrire une équation de la **hauteur issue de $A$**, on prend comme vecteur normal :\n\n```choix\n- $\\overrightarrow{BC}$\n- $\\overrightarrow{AB}$\n- $\\overrightarrow{AC}$\n- $\\overrightarrow{AI}$, avec $I$ milieu de $[BC]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur issue de $A$ est la droite passant par $A$ et perpendiculaire au côté opposé, $(BC)$.",
+					"Son vecteur normal est donc $\\overrightarrow{BC}$."
+				]
+			},
+			"hint": "La hauteur issue de $A$ est perpendiculaire à quel côté ?"
+		},
+		{
+			"statement": "Un cercle a pour centre $\\Omega$ et passe par le point $A$. Pour écrire une équation de la **tangente au cercle en $A$**, on prend comme vecteur normal :\n\n```choix\n- $\\overrightarrow{\\Omega A}$\n- un vecteur directeur de $(\\Omega A)$ tourné d'un quart de tour\n- $\\overrightarrow{OA}$, avec $O$ l'origine du repère\n- le vecteur nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ est perpendiculaire au rayon $[\\Omega A]$.",
+					"Son vecteur normal est donc $\\overrightarrow{\\Omega A}$, et elle passe par $A$."
+				]
+			},
+			"hint": "La tangente en $A$ est perpendiculaire à quel segment ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

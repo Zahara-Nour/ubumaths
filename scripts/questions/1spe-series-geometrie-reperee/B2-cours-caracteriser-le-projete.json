@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-328"
+	},
+	"title": "Cours : caractériser le projeté orthogonal",
+	"description": "Choix : H ∈ d et MH·u = 0 ; H ∈ d et MH colinéaire à n ; M ∈ d ⇒ H = M.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $d$ une droite de vecteur directeur $\\vec{u}$, $M$ un point et $H$ un point. $H$ est le projeté orthogonal de $M$ sur $d$ si et seulement si :\n\n```choix\n- $H\\in d$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$\n- $\\overrightarrow{MH}\\cdot\\vec{u}=0$\n- $H\\in d$\n- $H\\in d$ et $\\overrightarrow{MH}$ colinéaire à $\\vec{u}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut les **deux** conditions : $H$ est sur $d$, et $(MH)$ est perpendiculaire à $d$, c'est-à-dire $\\overrightarrow{MH}\\cdot\\vec{u}=0$.",
+					"$\\overrightarrow{MH}$ colinéaire à $\\vec{u}$ voudrait dire $(MH)$ parallèle à $d$."
+				]
+			},
+			"hint": "Le projeté est sur la droite, et le segment $[MH]$ est perpendiculaire à la droite."
+		},
+		{
+			"statement": "Soit $d$ une droite de vecteur normal $\\vec{n}$, $M$ un point et $H$ un point de $d$. $H$ est le projeté orthogonal de $M$ sur $d$ si et seulement si :\n\n```choix\n- $\\overrightarrow{MH}$ est colinéaire à $\\vec{n}$\n- $\\overrightarrow{MH}\\cdot\\vec{n}=0$\n- $MH=\\lVert\\vec{n}\\rVert$\n- $\\overrightarrow{MH}$ est orthogonal à $\\vec{n}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}$ dirige les perpendiculaires à $d$ : $(MH)$ est perpendiculaire à $d$ si et seulement si $\\overrightarrow{MH}$ est colinéaire à $\\vec{n}$.",
+					"$\\overrightarrow{MH}\\cdot\\vec{n}=0$ dirait au contraire que $(MH)$ est parallèle à $d$."
+				]
+			},
+			"hint": "Le vecteur normal est perpendiculaire à la droite, comme $(MH)$."
+		},
+		{
+			"statement": "Le point $M$ est **sur** la droite $d$. Son projeté orthogonal $H$ sur $d$ est :\n\n```choix\n- le point $M$ lui-même\n- il n'existe pas\n- le point de $d$ le plus proche de l'origine\n- le symétrique de $M$ par rapport à $d$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est sur $d$, et $\\overrightarrow{MM}=\\vec{0}$ est orthogonal à tout vecteur.",
+					"Donc $H=M$ : la distance de $M$ à $d$ est nulle."
+				]
+			},
+			"hint": "Quel point de $d$ est le plus proche de $M$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

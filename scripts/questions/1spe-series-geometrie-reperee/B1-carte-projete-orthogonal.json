@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-328"
+	},
+	"title": "Carte : projeté orthogonal d'un point sur une droite",
+	"description": "Carte : H ∈ d et (MH) ⊥ d ; MH·u = 0 ; MH est la distance de M à d, la plus courte.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Projeté orthogonal d'un point $M$ sur une droite $d$ : définition ? À quoi sert-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **projeté orthogonal** de $M$ sur $d$ est le point $H$ de $d$ tel que $(MH)$ soit perpendiculaire à $d$ (si $M$ est sur $d$, $H=M$).",
+					"Avec un vecteur directeur $\\vec{u}$ de $d$ : $H\\in d$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$.",
+					"La longueur $MH$ est la **distance du point $M$ à la droite $d$** : c'est la plus courte des distances de $M$ à un point de $d$."
+				]
+			},
+			"hint": "Le pied de la perpendiculaire."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}
