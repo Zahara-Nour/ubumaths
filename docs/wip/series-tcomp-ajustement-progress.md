@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés (29 séries, 20 modèles à écrire), page à cocher
-  publiée · **Prochaine action** : réponse de David aux questions 1 à 5 ci-dessous, puis phase 0 du lot ·
-  **En attente de David** : validations 1 et 2 (découpage et composition) et questions 1 à 5 · **Pièges en cours** :
-  aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition et questions 1 à 5 validées ; phase 0 du lot proposée (20 neufs, erreurs prévues de 18
+  publiés) · **Prochaine action** : réponse de David à la phase 0, puis worktree `series-tcomp-ajustement` et
+  générateur du lot · **En attente de David** : validation 3 (phase 0 du lot) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -68,6 +68,118 @@ des moindres carrés, 9). Pas de série Algorithmes (aucun exemple d'algorithme 
 5. Changements de variable autres que z = ln y (t = x², z = 1/y) : le BO dit « changement de variable » sans le
    restreindre. Recommandation : les garder en Applications et Méthodes, pas dans les problèmes.
 
+### Réponse de David (2026-12-13)
+
+« oui » : composition validée ; **1. oui** (partie 3 « Mesurer les inégalités ») ; **2. oui**
+(`niveauxAcceptes: ["T_TECHNO"]`) ; **3. oui** (Préparation, `niveauxPreparation: ["2"]`) ; **4. oui** (bilans :
+Statistique à deux variables ×2, déciles et rapport interdécile) ; **5. oui** (t = x² et z = 1/y hors problèmes).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+**20 modèles neufs**, brouillons, `grades: ['T_COMP']`, **un point par modèle** (tous de Tle comp.). Cartes =
+`courseCard`, chacune un modèle à part, non évaluable ; Cours et Méthodes = choix simple ou étapes à ranger, sans
+calcul ; chaque variation a un coup de pouce ; chaque case d'écriture mathématique, trois erreurs prévues (de vraies
+erreurs d'élèves). Aucune variable `e` ; pas de log décimal ; réponses sous 10 000 ; tableaux de données verticaux
+au-delà de 4 colonnes si `pnpm voir --petit` le demande. Titres distincts de la prod. Question d'accès : personne ne
+lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**Partie 1 · Nuage de points et corrélation**
+
+1. **N1** Carte « nuage de points : un point Mᵢ(xᵢ ; yᵢ) par individu ; forme allongée → liaison ; points presque
+   alignés → ajustement affine envisageable ; forme courbe → non », un petit nuage dessiné — TCOMP-319
+2. **N2** Carte « point moyen G(x̄ ; ȳ) : x̄ moyenne des xᵢ, ȳ moyenne des yᵢ ; G n'est pas forcément un point du
+   nuage ; la droite des moindres carrés passe par G » — TCOMP-320
+3. **N3** Cours, choix simple, 3 var. : coordonnées de G (x̄ ; ȳ) parmi (ȳ ; x̄), le point du milieu du tableau,
+   (Σxᵢ ; Σyᵢ) ; G est-il un point du nuage ? (pas forcément ; toujours ; jamais ; seulement si n est impair) ; par
+   quel point passe la droite des moindres carrés ? (G ; l'origine ; le premier point ; le point le plus haut) ×3 —
+   TCOMP-320
+4. **N4** Carte « coefficient de corrélation r : −1 ⩽ r ⩽ 1 ; signe = sens de la liaison ; |r| proche de 1 →
+   points presque alignés, ajustement affine pertinent ; r proche de 0 → pas de liaison affine ; donné par la
+   calculatrice ; corrélation n'est pas causalité » — TCOMP-322
+5. **N5** Cours, choix simple, 3 var. : valeurs possibles de r ([−1 ; 1] ; [0 ; 1] ; ℝ ; [−100 ; 100]) ; r ≈ −0,98
+   signifie… (liaison affine forte, y diminue quand x augmente ; pas de liaison ; liaison faible ; y augmente) ; une
+   forte corrélation prouve-t-elle que x cause y ? (non : un troisième facteur peut agir sur les deux ; oui ; oui
+   si r > 0,9 ; oui si r > 0) ×3 — TCOMP-322
+6. **N6** Problème, choix simple, 3 var. : glaces vendues et noyades (r ≈ 0,9 ; la chaleur), pointure et score de
+   lecture d'enfants (l'âge), nombre de pompiers et dégâts d'un incendie (la taille de l'incendie) : que peut-on
+   conclure ? (liaison forte, sans preuve de cause : un facteur caché agit sur les deux ; x cause y ; y cause x ; pas
+   de liaison) ×3 — TCOMP-322
+
+**Partie 2 · Ajuster un nuage**
+
+7. **N7** Carte « droite des moindres carrés : la droite y = ax + b qui rend minimale S = Σ(yᵢ − axᵢ − b)² (écarts
+   verticaux) ; elle passe par G ; a = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)², b = ȳ − a x̄ ; à la calculatrice ou au
+   tableur », nuage et écarts verticaux dessinés — TCOMP-321
+8. **N8** Cours, choix simple, 3 var. : que rend minimale la droite des moindres carrés ? (la somme des carrés des
+   écarts verticaux ; des distances aux axes ; des écarts horizontaux ; le nombre de points hors de la droite) ;
+   par quel point passe-t-elle ? (G ; …) ; b = ? (ȳ − a x̄ ; x̄ − a ȳ ; ȳ + a x̄ ; ȳ / x̄) ×3 — TCOMP-321
+9. **N9** Méthode, étapes à ranger, 2 var. : par calcul (calculer x̄ et ȳ ; a par la formule ; b = ȳ − a x̄ ; écrire
+   y = ax + b) ; avec a lu à la calculatrice (calculer x̄ et ȳ ; écrire ȳ = a x̄ + b, G est sur la droite ; en
+   déduire b ; écrire y = ax + b) ×2 — TCOMP-327
+10. **N10** Carte « interpoler : estimer dans l'intervalle des valeurs observées ; extrapoler : au-delà, la tendance
+    peut ne pas durer ; y pour x donné : remplacer x ; x pour y donné : résoudre ax + b = y ; une année → son rang
+    d'abord » — TCOMP-324
+11. **N11** Méthode, choix simple, 3 var. : quelle démarche ? estimer y en une année donnée (calculer le rang de
+    l'année, puis remplacer x) ; estimer l'année où y atteint y₀ (résoudre ax + b = y₀, puis revenir à l'année) ;
+    estimer y avec un ajustement z = ln y (calculer z, puis y = eᶻ) ×3 — TCOMP-328
+12. **N12** Problème, deux cases, 3 var. : tableau (rang de l'année, valeur), droite de la calculatrice y = ax + b ;
+    estimer la valeur d'une année future, puis la première année où elle dépasse un seuil — émissions de CO₂,
+    loyer moyen, nombre d'abonnés. Erreurs case 1 : rang décalé de 1 (année − année de départ, sans + 1) ; l'année
+    mise à la place du rang ; a et b échangés. Case 2 : rang donné au lieu de l'année ; arrondi au-dessous au lieu
+    du premier entier au-dessus ; rang décalé de 1 — TCOMP-328
+13. **N13** Carte « nuage à allure exponentielle → z = ln y ; si z ≈ ax + b, alors y ≈ eᵇ·eᵃˣ ; vérifier que le
+    nuage (x ; z) est presque aligné ; d'autres changements existent (t = x², z = 1/y) » — TCOMP-323
+14. **N14** Cours, choix simple, 2 var. : z = ln y et z = ax + b, alors y = ? (eᵇ·eᵃˣ ; eᵃˣ + eᵇ ; ln(ax + b) ;
+    a·eˣ + b) ; quel changement pour un nuage à allure exponentielle ? (z = ln y ; z = eʸ ; t = x² ; z = 1/y) ×2 —
+    TCOMP-323
+15. **N15** Méthode, étapes à ranger, 2 var. (estimer y ; trouver un seuil) : calculer zᵢ = ln yᵢ ; vérifier que le
+    nuage (xᵢ ; zᵢ) est presque aligné ; ajustement affine z = ax + b à la calculatrice ; revenir à y = eᵇ·eᵃˣ ;
+    puis estimer y (ou résoudre y > s) ×2 — TCOMP-323
+16. **N16** Problème, deux cases, 3 var. : désintégration radioactive, concentration d'un médicament, loi de Moore —
+    tableau, ajustement z = ax + b de z = ln y fourni ; k de y = k·eᵃˣ arrondi au dixième, puis une estimation
+    arrondie à l'unité. Erreurs case 1 : k = b ; k = ln b ; k = eᵃ. Case 2 : z donné au lieu de y (ax + b) ;
+    eᵃˣ sans k ; a et b échangés dans l'exposant — TCOMP-328
+
+**Partie 3 · Mesurer les inégalités**
+
+17. **N17** Carte « D₁ : plus petite valeur telle qu'au moins 10 % des valeurs lui soient inférieures ou égales ;
+    D₉ : de même pour 90 % ; série rangée de n valeurs : D₁ est la valeur de rang n/10 arrondi à l'entier au-dessus ;
+    comme Q₁ pour 25 % » — TCOMP-202
+18. **N18** Méthode, étapes à ranger, 2 var. : D₁ d'une série de n valeurs (ranger dans l'ordre croissant ; calculer
+    n/10 ; prendre l'entier égal ou juste au-dessus ; lire la valeur de ce rang) ; D₉ sur les fréquences cumulées
+    (tracer le polygone ; repérer 0,9 en ordonnée ; lire l'abscisse du point de la courbe) ×2 — TCOMP-202
+19. **N19** Carte « rapport interdécile D₉ / D₁ : combien de fois le seuil des 10 % les plus aisés dépasse celui des
+    10 % les plus modestes ; plus il est grand, plus la répartition est inégale ; sans unité » — TCOMP-331
+20. **N20** Problème, trois cases (rapport A, rapport B au dixième, puis choix de la plus inégale), 3 var. : salaires
+    de deux entreprises, revenus d'un pays à deux dates, deux régions ; D₁, médiane et D₉ donnés. Erreurs (cases 1
+    et 2) : D₁ / D₉ ; D₉ − D₁ ; D₉ / médiane — TCOMP-331
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → N3, N5, N6 ; partie 2 → N8, N9, N11,
+N12, N14, N15, N16 ; partie 3 → N18, N20.
+
+**Erreurs prévues des publiés.** `question:specs --file` (100 tirages, export de la prod du 2026-12-13), variations
+retenues seulement : **18 modèles** à compléter (export → `update-published-questions.ts`, lancé par David ; trois
+erreurs par case sans erreur, rien d'autre ne change). Les 10 autres (2d014bcb, 337d4c9f, 49fac266, 50bf587d,
+582f94b1, 860f59fc, 8725107f, a6cc7712, ef8ade24, f3cb0c7a) n'ont rien à compléter.
+
+- Partie 1 : `1c65d58e` v1–v3, deux cases (x̄ et ȳ échangés ; somme non divisée ; divisé par n − 1) · `7461bb44` v1
+  (valeur lue sur l'abscisse voisine ; abscisse rendue au lieu de l'ordonnée).
+- Partie 2 : `e65efb64` v1 case 2, v3, v4 (b de signe changé ; arrondi par troncature ; b = x̄ − a ȳ ; b = ȳ + a x̄) ·
+  `4f328c8c` v2 (b = gy + a gx ; b = gx − a gy ; b = gy − a) · `43f1fd84` v2 (carré des écarts oublié : somme des
+  écarts ; écart pris en valeur de x) · `f88cc70d` v1 (idem) · `a573d517` v1–v3 (a et b échangés ; x et y
+  échangés : (y − b)/a pour une valeur de y ; rang décalé) · `17f35a67` v1–v4 (ln y arrondi par troncature, log
+  décimal ; z au lieu de y, e^(ax₀) sans eᵇ ; k = b, k = ln b ; partie entière sans + 1) · `80850db7` v1–v2 (z au
+  lieu de y ; 1/z oublié, x₀ au lieu de x₀²) · `68ee10e5` v1–v2 (k = y/x au lieu de y/t ; a et b échangés) ·
+  `007822c5` v2, quatre cases (y au lieu de 1/y ; arrondi trop tôt).
+- Partie 3 : `d0970fef` v5 case 2 (D₉ lu à 0,1 ; abscisse et ordonnée confondues).
+- Préparation (2de) : `7d6cf480` v1 (Δx / Δy ; signe ; yB − yA sur xA − xB) · `7f308eb4` v2–v4 · `82ba1365` v2
+  (25 % pris pour 75 % ; n/4 sans arrondi) · `a4de4154` v1 · `ba0925ce` v1 · `f5585668` v1–v2 (pente inversée,
+  ordonnée à l'origine lue à x = 1, signe) — erreurs relevées au lot, une case à la fois.
+
+Une erreur prévue n'est gardée que si elle ne peut égaler la bonne réponse sur aucun tirage ; une case qui en garde
+moins de trois est dite au journal, avec la raison.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition et page à cocher.
+- 2026-12-13 : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée (20 neufs, erreurs prévues de 18 publiés).
