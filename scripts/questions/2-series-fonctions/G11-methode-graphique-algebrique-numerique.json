@@ -1,0 +1,173 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Méthode : résoudre graphiquement, par le calcul ou avec un outil numérique ?",
+	"description": "Choisir la méthode : graphique (courbe seule), algébrique (valeur exacte), outil numérique (valeur approchée précise)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît seulement la courbe d'une fonction $f$, pas sa formule. Pour résoudre $f(x)=2$, quelle méthode choisir ?\n\n```choix\n- La méthode graphique : on lit les abscisses des points de la courbe d'ordonnée $2$.\n- La méthode algébrique : on isole $x$.\n- Un outil numérique : un tableau de valeurs du tableur.\n- Aucune : sans formule, on ne peut pas résoudre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans formule, on ne peut ni calculer ni remplir un tableau de valeurs : il reste la courbe, qui donne des valeurs approchées."
+				]
+			},
+			"hint": "Avec quoi le tableur calculerait-il ? Que reste-t-il ?"
+		},
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=3x-5$. On veut la valeur exacte de la solution de $f(x)=7$. Quelle méthode choisir ?\n\n```choix\n- La méthode algébrique : on résout $3x-5=7$ en isolant $x$.\n- La méthode graphique : on trace la droite et on lit la solution.\n- Un outil numérique : un tableau de valeurs du tableur.\n- On essaie des valeurs de $x$ jusqu'à tomber sur $7$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3x-5=7$ est une équation du premier degré : le calcul donne la valeur **exacte**. La lecture graphique et le tableau ne donnent en général qu'une valeur approchée."
+				]
+			},
+			"hint": "On veut une valeur exacte, et on sait résoudre ce type d'équation."
+		},
+		{
+			"statement": "On veut une valeur approchée à $0{,}01$ près de la solution de $x^3+x=5$, une équation qu'on ne sait pas résoudre par le calcul. Quelle méthode choisir ?\n\n```choix\n- Un outil numérique : un tableau de valeurs du tableur ou de la calculatrice, avec un pas de plus en plus petit.\n- La méthode algébrique : on isole $x$.\n- La lecture d'une courbe tracée à la main, au centième près.\n- On calcule l'image de $5$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne sait pas isoler $x$ ; un dessin ne donne pas le centième. Un tableau de valeurs de plus en plus fin encadre la solution aussi précisément qu'on veut."
+				]
+			},
+			"hint": "Quelle méthode donne une précision de $0{,}01$ sans savoir résoudre l'équation ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "graphique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : algébrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tableur sans formule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "algébrique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : graphique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tableur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : essais",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "outil numérique",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : algébrique",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dessin au centième",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : image de 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

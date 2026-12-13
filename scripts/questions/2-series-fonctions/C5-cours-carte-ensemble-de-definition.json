@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > ensemble de définition",
+		"point": "2-326"
+	},
+	"title": "Cours : l'ensemble de définition d'une fonction",
+	"description": "Carte de cours : ensemble de définition, lecture sur une courbe, valeur interdite d'un quotient",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que l'ensemble de définition d'une fonction ? Comment le lit-on sur une courbe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**ensemble de définition** $\\mathcal{D}_f$ d'une fonction $f$ est l'ensemble des nombres qui ont une image : un intervalle ou une réunion d'intervalles.",
+					"Sur une courbe : un disque **plein** est un point de la courbe, un disque **vide** est un point exclu.",
+					"Un quotient n'est pas défini là où son **dénominateur s'annule** : $f(x)=\\dfrac{1}{x-2}$ a pour ensemble de définition $\\mathbb{R}\\setminus\\{2\\}$.",
+					"Une expression sans quotient ni racine, comme $x^2-5x+1$, est définie sur $\\mathbb{R}$."
+				]
+			},
+			"hint": "Quels nombres ont une image ? Pense aux bouts de la courbe."
+		},
+		{
+			"statement": "Quel est l'ensemble de définition de $f(x)=\\dfrac{1}{x-2}$ ? Et celui de $g(x)=x^2-5x+1$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**ensemble de définition** $\\mathcal{D}_f$ d'une fonction $f$ est l'ensemble des nombres qui ont une image : un intervalle ou une réunion d'intervalles.",
+					"Sur une courbe : un disque **plein** est un point de la courbe, un disque **vide** est un point exclu.",
+					"Un quotient n'est pas défini là où son **dénominateur s'annule** : $f(x)=\\dfrac{1}{x-2}$ a pour ensemble de définition $\\mathbb{R}\\setminus\\{2\\}$.",
+					"Une expression sans quotient ni racine, comme $x^2-5x+1$, est définie sur $\\mathbb{R}$."
+				]
+			},
+			"hint": "Peut-on diviser par $0$ ?"
+		}
+	],
+	"testSpecs": []
+}
