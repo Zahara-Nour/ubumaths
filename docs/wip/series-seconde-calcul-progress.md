@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot écrit, PR ouverte._
 
 - **État** : découpage, composition et les 4 questions validés (« je valide ») ; phase 0 du lot (11 neufs, 16 publiés
-  à compléter) proposée · **Prochaine action** : après le « oui » de David, ouvrir le worktree
-  `../ubumaths-wt-series-seconde-calcul` (branche `data/series-seconde-calcul`), écrire le lot
-  (`docs/wip/questions/series-seconde-calcul.py`, gabarit `series-seconde-arithmetique.py`), specs, essai local, PR ·
-  **En attente de David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
-  **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+  à compléter) validée · **Prochaine action** : PR du lot mergée → David crée les 11 brouillons en prod (`create-questions --publier`, chemin
+  absolu du worktree) et lance `update-published-questions --lot series-2de-calcul --publier` ; puis migration de
+  rangement ·
+  **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
+  **Worktree / branche** : `../ubumaths-wt-series-seconde-calcul`, `data/series-seconde-calcul`.
 
 ---
 
@@ -182,3 +182,16 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
   page.
 - 2026-12-13 : découpage et composition validés par David (« je valide »).
 - 2026-12-13 : 16 publiés relus case par case (`question:specs`) ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 du lot validée (« je valide ») ; worktree ouvert.
+- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-calcul.py`](questions/series-seconde-calcul.py)
+  → `scripts/questions/2-series-calcul/`) : specs vertes (126 specs), aucun avertissement ; simulation contre la prod :
+  11 à créer, 0 homonyme ; essai en base locale (sur une copie) : 11 brouillons, aperçu admin de C1 et M3 vu sur iPhone
+  (`pnpm voir`), 0 erreur de console (verso de la carte en miroir : artefact connu de la capture WebKit). **16 publiés**
+  ([`questions/series-seconde-calcul-publies.py`](questions/series-seconde-calcul-publies.py) →
+  `scripts/questions/2-series-calcul-publies/`, lot `series-2de-calcul` de `update-published-questions.ts`) : 90 erreurs
+  prévues, specs vertes (50 tirages par variation), simulation : 16 cibles, preuves rouges sur le contenu actuel.
+  Écarts à la phase 0 : `b1e27739` n'a que « a²√b » (b√a vaut la réponse quand a = b) ; `3cacefc5` c : « un doublement
+  de trop » au lieu du seuil M (M peut valoir la réponse, 500 → 2000) ; `f5cc8558` v1 : deux erreurs (« 3k devant x »
+  vaut la réponse pour k = 1) ; `610a25fb` v4 sans « a pris pour une solution » (même ensemble quand a = p) ;
+  `1bb39e2d`, `bfdb42c0` v0 case b : deux erreurs (« dernière ligne oubliée » vaut la réponse quand k = 2) ;
+  `3cacefc5` v0 garde son avertissement (variation hors de la série).

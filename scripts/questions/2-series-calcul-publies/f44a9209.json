@@ -1,0 +1,239 @@
+{
+	"id": "f44a9209-32b5-467a-a2c2-2569b00f787d",
+	"title": "Développer $(a+b+c)^2$",
+	"description": "Formule (a + b + c)² : double produit 2bc (case) ; (x + y + k)² développé et réduit (case, k de 2 à 6) ; oubli des doubles produits (case choix)",
+	"grades": ["2"],
+	"level": 11,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2bc",
+					"expectedErrors": [
+						{
+							"answer": "bc",
+							"message": "C'est un double produit : bc et cb donnent 2bc.",
+							"label": "Double oublié"
+						},
+						{
+							"answer": "2abc",
+							"message": "On multiplie les termes deux par deux : le produit des trois lettres n'apparaît pas.",
+							"label": "Produit des trois"
+						}
+					]
+				}
+			],
+			"statement": "On développe $(a+b+c)^2=(a+b+c)(a+b+c)$. Complète.\n\n$(a+b+c)^2=a^2+b^2+c^2+2ab+2ac+?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Chaque terme de la première parenthèse est multiplié par chaque terme de la seconde : $9$ produits.",
+					"Les produits croisés vont par deux : $ab+ba=2ab$, $ac+ca=2ac$, $bc+cb=\\textcolor{{{color:primary.0}}}{2bc}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+y^2+{{eval:k^2}}+2xy+{{eval:2*k}}x+{{eval:2*k}}y",
+					"expectedErrors": [
+						{
+							"answer": "x^2+y^2+{{eval:(k)^2}}",
+							"message": "Il manque les doubles produits : 2xy, et les produits de x et de y par le nombre.",
+							"label": "Doubles produits oubliés"
+						},
+						{
+							"answer": "x^2+y^2+{{eval:(k)^2}}+{{eval:2*(k)}}x+{{eval:2*(k)}}y",
+							"message": "Il manque le double produit 2xy.",
+							"label": "Sans 2xy"
+						},
+						{
+							"answer": "x^2+2xy+y^2+{{eval:(k)^2}}",
+							"message": "Il manque les doubles produits de x et de y par le nombre.",
+							"label": "Sans 2kx et 2ky"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis.\n\n$(x+y+{{eval:k}})^2=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On applique $(a+b+c)^2=a^2+b^2+c^2+2ab+2ac+2bc$ avec $a=x$, $b=y$ et $c={{eval:k}}$.",
+					"$(x+y+{{eval:k}})^2=\\textcolor{{{color:primary.0}}}{x^2+y^2+{{eval:k^2}}+2xy+{{eval:2*k}}x+{{eval:2*k}}y}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un élève écrit $(a+b+c)^2=a^2+b^2+c^2$.\n\nQu'a-t-il oublié ?\n\n```choix\n- Les doubles produits $2ab+2ac+2bc$.\n- Rien : son égalité est juste.\n- Le terme $2abc$.\n- Le terme $3abc$.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $a=b=c=1$ : $(1+1+1)^2=9$, mais $1^2+1^2+1^2=3$.",
+					"Il manque **les doubles produits $2ab+2ac+2bc$** : $3+2+2+2=9$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2bc"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "2bc",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x^2+y^2+9+2xy+6x+6y"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "k = 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x^2+2xy+y^2+6x+6y+9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "k = 3, autre ordre",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x^2+y^2+3+2xy+6x+6y"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Erreur : 3 au lieu de 9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(x+y+3)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Non développé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "doubles produits",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : rien",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 2abc",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 3abc",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : bc",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["bc"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un double produit : bc et cb donnent 2bc."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2abc",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2abc"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les termes deux par deux : le produit des trois lettres n'apparaît pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : x² + y² + 9",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["x^2+y^2+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les doubles produits : 2xy, et les produits de x et de y par le nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans 2xy",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["x^2+y^2+9+6x+6y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit 2xy."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans 6x + 6y",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["x^2+2xy+y^2+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les doubles produits de x et de y par le nombre."
+			}
+		}
+	]
+}
