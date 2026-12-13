@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries écrit._
+_Mis à jour le 2026-12-13, après #3975._
 
-- **État** : 15/15 modèles publiés ; fichier des séries `scripts/series/chapitres/3-thales.json` (10 séries + 2 de
-  Préparation, 72 questions), simulation prod : 12 prêtes ; essai local fait ; PR ouverte · **Prochaine action** :
-  CI verte → merge, puis écriture en prod par David, vérifier en prod, archiver le journal (chantier clos) · **En
-  attente de David** : `creer-series-chapitre.ts --fichier …/3-thales.json --publier` après le merge ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-thales-fichier`,
-  `data/series-3e-thales-fichier`.
+- **État** : 15/15 modèles publiés ; fichier des séries `scripts/series/chapitres/3-thales.json` mergé (#3975) ·
+  **Prochaine action** : après l'écriture en prod, vérifier en prod (10 séries typées avec notion et partie, 2 de
+  Préparation dans leur section), commiter les ids écrits dans le fichier, archiver le journal (chantier clos) ·
+  **En attente de David** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier
+/Users/david/Coding/js/ubumaths/scripts/series/chapitres/3-thales.json --publier` · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -152,3 +152,4 @@ partie 2 → C4, M5, M6, M7, A1.
   section « Préparation » du modèle insérée, diffusée d'elle-même dans le chapitre ; 15 brouillons locaux publiés ;
   `210bffdd`, absent en local, retiré de la copie) : 12 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
   côté prof (ordinateur) : Préparation (2 séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+- 2026-12-13 : #3975 mergée (fichier des 12 séries). Écriture en prod demandée à David.
