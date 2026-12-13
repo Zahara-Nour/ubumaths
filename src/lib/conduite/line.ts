@@ -189,6 +189,7 @@ import { variationsRendering } from '#lib/atelier/variations-steps.ts';
 import { simplifySteps } from '#lib/atelier/simplify-steps.ts';
 import { factorSteps } from '#lib/atelier/factor-steps.ts';
 import { writtenKeepingDomain } from '#lib/mathAST/pedagogical-simplify/keep-domain.ts';
+import { numberCalculationRemark } from '#lib/mathAST/pedagogical-simplify/number-calculation.ts';
 import { guardedAnswer, literalGuarded, type DomainFacts } from '#lib/atelier/domain-guard.ts';
 import {
 	conditionsLeft,
@@ -2205,13 +2206,16 @@ function runEngineCommand(
 				typed === null
 					? undefined
 					: guardedAnswer(writtenKeepingDomain(typed), simplify(typed).result);
+			// `arcsin(2)`, `(1,5)!` restent écrits : la note dit pourquoi (outil 122)
+			const remark = typed === null ? null : numberCalculationRemark(typed);
 			return {
 				kind: 'commande',
 				input,
 				output: rendered.text,
 				// `cos(20°)`, gardé en degrés depuis que `.simplifier` les lit lui-même
 				latex: answer,
-				...(guarded?.alternative !== undefined && { alternative: guarded.alternative })
+				...(guarded?.alternative !== undefined && { alternative: guarded.alternative }),
+				...(remark !== null && { note: remark })
 			};
 		}
 	}
