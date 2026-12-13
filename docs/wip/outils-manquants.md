@@ -23,8 +23,9 @@ _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste | Points | Où c'est écrit | État |
-| --- | ------------- | ------ | -------------- | ---- |
+| #   | Outil / geste                                                                                                                                                                                                                                                             | Points                   | Où c'est écrit                                                                                                                                                                                                                          | État    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 123 | Compléter une série déjà enregistrée depuis le fichier du chapitre : `creer-series-chapitre.ts` ajoute des modèles (en tête, ou à une place donnée) à une série de Préparation déjà en base, au lieu de signaler l'écart ; écriture en prod par David, simulation d'abord | — (séries, pas un point) | `premiere-spe-progress.md`, `terminale-spe-progress.md`, `terminale-comp-progress.md`, `seconde-progress.md` § « Préparations à revoir » ; décidé par David le 2026-12-13 (le fichier reste la référence, pas de retouche dans l'appli) | à faire |
 
 ## 2. Transformations géométriques
 

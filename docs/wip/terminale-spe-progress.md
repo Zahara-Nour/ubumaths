@@ -128,3 +128,15 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 2. Dénombrement                    | 2 séries neuves de modèles de 2de (`niveauxPreparation: ["2"]`, composition validée par David le 2026-12-12) : ensembles (∈, ⊂, réunion, intersection, cardinal d'une réunion, couple de A × B) ; arbres et tirages (deux épreuves, urne numérotée, sans remise)                                                         | 2de sans modèle « dénombrer avec un tableau à double entrée » ni « lister les issues d'une expérience » : y revenir quand elle en aura         |
 | 3. Limites de fonctions            | 2 séries neuves (`niveauxPreparation: ["2", "1_SPE"]`, composition validée par David le 2026-12-13) : fonctions de référence (carré, inverse, racine carrée, 2de) ; calculer avec l'exponentielle (courbe, signe, e⁻ˣ = 1/eˣ, quotient et puissance, croissance selon k, 1re spé)                                        | 2de et 1re spé sans modèle « factoriser par la plus haute puissance » ni « fonction cube » : y revenir quand elles en auront                   |
 | 4. Vecteurs de l'espace            | 2 séries neuves de modèles de 2de (`niveauxPreparation: ["2"]`, composition validée par David le 2026-12-13) : calculer avec les vecteurs du plan (Chasles, produit par un réel, colinéarité sur la figure, décomposition) ; coordonnées et colinéarité dans le plan (AB⃗, milieu, parallélogramme, critère, alignement) | aucun manque relevé en 2de pour ces prérequis ; les points TSPE-326, 327, 328, 330 n'avaient pas de modèle avant ce chapitre (19 neufs écrits) |
+
+**2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
+d'après la nouvelle étape de `/series-chapitre` § 6 :
+
+- Manques toujours là (recherche par titre en prod, aucun modèle publié de 1re spé) : ch. 1, suites
+  arithmético-géométriques et uₙ₊₁ = f(uₙ) ; ch. 3, « factoriser par la plus haute puissance » et fonction cube.
+- Gain possible sur toutes les Préparations faites avant : y mettre en tête les Cours et Méthodes de 1re spé écrits
+  depuis (outil n° 123, `completer-serie`, pas encore livré ; jamais à la main dans l'appli).
+- Prévu (recommandation validée par David le 2026-12-13) : rien tout de suite ; les chapitres restants puisent dans
+  la 1re spé complète ; après l'outil n° 123, une session courte « Préparations de Terminale » (Tle spé et Tle comp.
+  ensemble) : Cours de 1re spé en tête des Préparations faites, et petit lot de modèles de 1re spé proposé pour les
+  manques ci-dessus.
