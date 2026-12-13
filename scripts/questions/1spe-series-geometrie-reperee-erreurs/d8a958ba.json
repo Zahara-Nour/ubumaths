@@ -1,0 +1,328 @@
+{
+	"id": "d8a958ba-c6f2-4e6b-b4c9-ee7b370cc03e",
+	"title": "Équation d'une droite par un point et un vecteur directeur",
+	"description": "Droite passant par A, de vecteur directeur u : det(AM, u) = 0 développé ; u(0 ; k) donne x = c ; forme libre (pièges : u pris pour vecteur normal, signe de c, (−b ; a) mal lu)",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "{{u2}}x{{eval:-(u1);+}}y{{eval:(u1)*(ya)-(u2)*(xa);+}}=0",
+					"expectedErrors": [
+						{
+							"answer": "{{u1}}x{{u2;+}}y{{eval:-(u1)*(xa)-(u2)*(ya);+}}=0",
+							"message": "Tu as pris les coordonnées du vecteur directeur comme coefficients de x et de y : il serait orthogonal à la droite. Écris que AM et ce vecteur sont colinéaires.",
+							"label": "Vecteur directeur pris comme normal"
+						},
+						{
+							"answer": "{{u2}}x{{eval:-(u1);+}}y{{eval:-(u2)*(xa)-(u1)*(ya);+}}=0",
+							"message": "Erreur de signe sur la constante : vérifie que les coordonnées de A vérifient ton équation.",
+							"label": "Signe de c"
+						},
+						{
+							"answer": "{{u2}}x{{u1;+}}y{{eval:-(u2)*(xa)-(u1)*(ya);+}}=0",
+							"message": "Erreur de signe sur le coefficient de y : écris que le déterminant de AM et du vecteur est nul.",
+							"label": "Signe du coefficient de y"
+						},
+						{
+							"answer": "{{u1}}x{{eval:-(u2);+}}y{{eval:(u2)*(ya)-(u1)*(xa);+}}=0",
+							"message": "Tu as échangé les coordonnées du vecteur directeur : écris que le déterminant de AM et du vecteur est nul.",
+							"label": "Coordonnées du vecteur échangées"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et a pour vecteur directeur $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$.\n\nDonne une équation de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "u1",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "mu1",
+					"expression": "eval:-(u1)"
+				},
+				{
+					"name": "c0",
+					"expression": "eval:(u1)*(ya)-(u2)*(xa)"
+				}
+			],
+			"conditions": ["abs(u1) != abs(u2)"],
+			"correction": {
+				"steps": [
+					"Le point $M(x\\,;\\,y)$ est sur $d$ si et seulement si $\\overrightarrow{AM}\\begin{pmatrix}x{{eval:-(xa);+}}\\\\y{{eval:-(ya);+}}\\end{pmatrix}$ et $\\vec{u}$ sont colinéaires, c'est-à-dire $\\det\\left(\\overrightarrow{AM},\\vec{u}\\right)=0$ :",
+					"$${{u2;()}}(x{{eval:-(xa);+}})-{{u1;()}}(y{{eval:-(ya);+}})=0$$",
+					"On développe : $\\textcolor{{{color:primary.0}}}{{{if:u2==1|x}}{{if:u2==-1|-x}}{{if:u2>1|{{u2}}x}}{{if:u2< -1|{{u2}}x}}{{if:mu1==1|+y}}{{if:mu1==-1|-y}}{{if:mu1>1|+{{mu1}}y}}{{if:mu1< -1|{{mu1}}y}}{{if:c0>0|+{{c0}}}}{{if:c0< 0|{{c0}}}}=0}$.",
+					"Toute équation proportionnelle est aussi juste."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "x={{xa}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{xa}}",
+							"message": "Le vecteur directeur est vertical : la droite est parallèle à l'axe des ordonnées, tous ses points ont la même abscisse.",
+							"label": "y = xA"
+						},
+						{
+							"answer": "y={{ya}}",
+							"message": "Le vecteur directeur est vertical : la droite est parallèle à l'axe des ordonnées, tous ses points ont la même abscisse.",
+							"label": "Droite horizontale y = yA"
+						},
+						{
+							"answer": "x={{eval:-(xa)}}",
+							"message": "Erreur de signe : tous les points de la droite ont l'abscisse de A.",
+							"label": "Signe de xA"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et a pour vecteur directeur $\\vec{u}\\begin{pmatrix}0\\\\{{u2}}\\end{pmatrix}$.\n\nDonne une équation de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "u2",
+					"expression": "1..5;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}$ a une première coordonnée nulle : $d$ est parallèle à l'axe des ordonnées, tous ses points ont l'abscisse de $A$.",
+					"Une équation de $d$ est donc $\\textcolor{{{color:primary.0}}}{x={{xa}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2x-3y-7=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "2",
+				"xa": "2",
+				"ya": "-1"
+			},
+			"description": "A(2 ; −1), u(3 ; 2) → 2x − 3y − 7 = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=\\frac{2}{3}x-\\frac{7}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "2",
+				"xa": "2",
+				"ya": "-1"
+			},
+			"description": "Réduite y = 2/3 x − 7/3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3x+2y-4=0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "2",
+				"xa": "2",
+				"ya": "-1"
+			},
+			"description": "Erreur : u pris pour normal (3x + 2y − 4 = 0)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2x-3y+7=0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "2",
+				"xa": "2",
+				"ya": "-1"
+			},
+			"description": "Erreur : signe de c (2x − 3y + 7 = 0)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x=-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u2": "4",
+				"xa": "-3",
+				"ya": "2"
+			},
+			"description": "u(0 ; 4) → x = −3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4x+12=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u2": "4",
+				"xa": "-3",
+				"ya": "2"
+			},
+			"description": "Écrite 4x + 12 = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y=2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u2": "4",
+				"xa": "-3",
+				"ya": "2"
+			},
+			"description": "Erreur : y = 2",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as pris les coordonnées du vecteur directeur comme coefficients de x et de y : il serait orthogonal à la droite. Écris que AM et ce vecteur sont colinéaires.",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u1": "3",
+				"u2": "2"
+			},
+			"answers": ["3x+2y-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées du vecteur directeur comme coefficients de x et de y : il serait orthogonal à la droite. Écris que AM et ce vecteur sont colinéaires."
+			}
+		},
+		{
+			"description": "Erreur prévue : Erreur de signe sur la constante : vérifie que les coordonnées de A vérifient ton équation.",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u1": "3",
+				"u2": "2"
+			},
+			"answers": ["2x-3y-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe sur la constante : vérifie que les coordonnées de A vérifient ton équation."
+			}
+		},
+		{
+			"description": "Erreur prévue : Erreur de signe sur le coefficient de y : écris que le déterminant de AM et du vecteur est nul.",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u1": "3",
+				"u2": "2"
+			},
+			"answers": ["2x+3y-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe sur le coefficient de y : écris que le déterminant de AM et du vecteur est nul."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as échangé les coordonnées du vecteur directeur : écris que le déterminant de AM et du vecteur est nul.",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u1": "3",
+				"u2": "2"
+			},
+			"answers": ["3x-2y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coordonnées du vecteur directeur : écris que le déterminant de AM et du vecteur est nul."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le vecteur directeur est vertical : la droite est parallèle à l'axe des ordonnées, tous ses points ont la même abscisse.",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"u2": "4"
+			},
+			"answers": ["y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur est vertical : la droite est parallèle à l'axe des ordonnées, tous ses points ont la même abscisse."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le vecteur directeur est vertical : la droite est parallèle à l'axe des ordonnées, tous ses points ont la même abscisse.",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"u2": "4"
+			},
+			"answers": ["y=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur est vertical : la droite est parallèle à l'axe des ordonnées, tous ses points ont la même abscisse."
+			}
+		},
+		{
+			"description": "Erreur prévue : Erreur de signe : tous les points de la droite ont l'abscisse de A.",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"u2": "4"
+			},
+			"answers": ["x=-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe : tous les points de la droite ont l'abscisse de A."
+			}
+		}
+	]
+}

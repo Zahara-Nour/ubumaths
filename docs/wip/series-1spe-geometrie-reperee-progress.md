@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot écrit et essayé en local._
 
-- **État** : découpage et composition validés (« je valide tes recos ») ; phase 0 du lot proposée (15 neufs + erreurs
-  prévues de 21 publiés) · **Prochaine action** : réponse de David à la phase 0, puis worktree et générateur ·
-  **En attente de David** : la phase 0 ci-dessous · **Pièges en cours** : aucun · **Worktree / branche** : aucun
-  (journal sur `main` ; worktree au premier fichier hors `docs/`).
+- **État** : phase 0 validée (« oui ») ; 15 neufs écrits, essayés en local, page de relecture publiée ; erreurs prévues
+  des 21 publiés écrites (259), simulation contre la prod propre · **Prochaine action** : brouillons créés en prod
+  par David, puis migration de rangement et PR · **En attente de David** : `create-questions --publier` (commande
+  ci-dessous) et la relecture https://claude.ai/artifact/F78ECxaPfcEwsd98kQd1Sk · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-1spe-geometrie-reperee`, `feat/series-1spe-geometrie-reperee`.
 
 ---
 
@@ -187,7 +188,36 @@ certains tirages : erreur écartée ou tirage borné, dit dans le journal.
 
 Phase 0 telle que listée : 15 neufs (lettres A1 à D3) et les erreurs prévues des 21 publiés ?
 
+## Lot : essai (2026-12-13)
+
+- Phase 0 validée par David (« oui »). Worktree `../ubumaths-wt-series-1spe-geometrie-reperee`, branche
+  `feat/series-1spe-geometrie-reperee`.
+- Générateur `docs/wip/questions/series-1spe-geometrie-reperee.py` → 15 fichiers dans
+  `scripts/questions/1spe-series-geometrie-reperee/`. Étapes à ranger (A4, B3, C3) : ordre affiché `['3','0','1','2']`
+  relevé par `ranger-attendus.ts`. `question:specs` : 15 importables, sans avertissement. Corrigé en route : deux
+  messages de D2/D3 réécrits à la résolution (`(PH)`, `[\Omega A]`) → reformulés sans parenthèses dans la formule.
+- Titres : aucun des 15 n'existe en prod.
+- Base locale : 15 brouillons (copie dans le scratchpad). Page à cocher tirée de la base locale :
+  https://claude.ai/artifact/F78ECxaPfcEwsd98kQd1Sk (capacité `db`). Aperçu admin (serveur du worktree, `pnpm voir
+--chrome`) de D2, D3, A4 : rendu correct (fraction exacte, équation), 0 erreur de console.
+- **Erreurs prévues des 21 publiés** : trois générateurs `series-1spe-geometrie-reperee-erreurs-p1/p2/p3.py`
+  (instantané `scripts/questions/1spe-series-geometrie-reperee-publies/` → `…-erreurs/`), **259 erreurs**, une spec
+  `incorrect` chacune ; 21 importables sans avertissement ; contrôle : seuls `expectedErrors` et `testSpecs`
+  changent. Lot `geometrie-reperee-erreurs-1spe` de `update-published-questions.ts` : simulation contre la prod,
+  21 cibles prêtes (preuves rouges sur le contenu actuel, attendues).
+- Écarts à la phase 0 (détail dans les docstrings) : pistes écartées quand l'erreur vaut toujours une bonne
+  réponse acceptée — 36c21f21 (b ; −a) colinéaire au directeur, remplacée par (b ; a), (a ; −b) ; 71d10661 (b ; a)
+  écartée ; 9bea5ec2, 718b7183 « coordonnées échangées » écartées ; 59f818c4 demi-différence et somme non divisée
+  écartées (symétriques d'un point par rapport à l'autre à la place), 2 erreurs par case ; 718b7183 case x de v1, v3 :
+  une seule erreur sûre (le signe) ; bbafb6dd : les cases 1 à 4 sont des coordonnées de vecteurs (OI⃗, OC⃗), pas de
+  I et H → coordonnées échangées, vecteur opposé, vecteurs échangés ; f6c423de v2, v3 : « somme des écarts » au lieu
+  de « sans diviser par la norme ». Erreurs gardées qui valent la bonne réponse sur quelques tirages : le rejeu les
+  ignore alors (l'élève a juste) — e710f32f, 518f7f0b, 81811b59, c2add21a, 3a6583b5, 60a428b9, 8cbfcf4b.
+- **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee/scripts/questions/1spe-series-geometrie-reperee --publier`
+
 ## Historique
 
 - 2026-12-13 : chapitre pris, inventaire, page de composition publiée.
 - 2026-12-13 : découpage et composition validés ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 validée ; 15 neufs et 259 erreurs prévues écrits, essayés en local, simulation propre.

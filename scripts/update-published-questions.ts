@@ -31,7 +31,8 @@
  *          resoudre-graphique-droite-3, somme-vecteurs-2de, triangle-cm-6, blockly-6-210,
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
- *          decimaux-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp
+ *          decimaux-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp,
+ *          geometrie-reperee-erreurs-1spe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -301,6 +302,32 @@ const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
 	'6cd78094-1036-4f05-9846-f57a5e51b068' // 2de « Raisonner par disjonction des cas »
 ];
 
+/** Chantier series-1spe-geometrie-reperee (2026-12-13) : erreurs prévues des 21 modèles publiés repris dans les
+ *  séries de la géométrie repérée (1re spé, Préparation de 2de). Seuls `expectedErrors` et `testSpecs` changent. */
+const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
+	'36c21f21-fee5-4d2e-a191-364b42039cd1', // 2 « Vecteur directeur d'une droite donnée par une équation »
+	'3a6583b5-9cc4-4005-9eb8-742828c5f7b4', // 1_SPE « Équation d’un cercle de centre et rayon donnés »
+	'518f7f0b-389b-4cf2-b67c-5591ca00afb9', // 1_SPE « Droite perpendiculaire passant par un point »
+	'576e8aed-3ea2-4bdd-8584-89d247fd3f03', // 2 « Distance entre deux points »
+	'59f818c4-e3e0-460c-8635-857236c61b13', // 2 « Coordonnées du milieu d'un segment »
+	'60a428b9-72d0-4375-99a3-26ef6f594d3b', // 1_SPE « Centre et rayon d’un cercle à partir de son équation développée »
+	'64f54fc1-1222-4795-bcb9-305262667688', // 1_SPE,2 « Points équidistants de l'axe des abscisses et d'un point »
+	'718b7183-415b-4a86-bbf1-70a3c1eb0c6c', // 2 « Point d'intersection de deux droites »
+	'71d10661-2f62-47df-9e00-37e2a6789080', // 1_SPE « Lire un vecteur normal sur une équation de droite »
+	'7c0f1c1a-e415-499c-97ac-cb6060f99105', // 2 « Équation cartésienne d'une droite »
+	'81811b59-b17c-4d94-bbd4-7f5515b4dd6d', // 1_SPE « Équation d'une hauteur d'un triangle »
+	'8cbfcf4b-5529-4b6c-bb75-453224840ab3', // 1_SPE « Intersection d'une parabole et d'une droite parallèle à un axe »
+	'9bea5ec2-237f-4ad8-bc21-b4374b85c6f4', // 1_SPE « Coordonnées du projeté orthogonal d'un point sur une droite »
+	'9f4c4a19-1408-412c-ad7b-0c31c8b0ee42', // 1_SPE « Étudier une configuration dans un repère »
+	'a6d7b414-b42d-4378-a3fd-eff48890cc72', // 1_SPE « Équation d’un cercle : centre et point, ou diamètre »
+	'a98fd3cf-9e7e-4761-be91-c66ea087c34d', // 1_SPE « Intersection d'un cercle et d'une droite parallèle à un axe »
+	'bbafb6dd-72b6-4d13-b435-fbbea6b669ba', // 1_SPE « Synthèse avec le produit scalaire : carré, projeté et cercle »
+	'c2add21a-3c8a-4f02-bb87-59755c033510', // 1_SPE « Équation de la médiatrice d'un segment »
+	'd8a958ba-c6f2-4e6b-b4c9-ee7b370cc03e', // 2 « Équation d'une droite par un point et un vecteur directeur »
+	'e710f32f-993f-4c49-9b18-f06ace3f1af7', // 1_SPE « Équation de droite : un point et un vecteur normal »
+	'f6c423de-acdf-4e7e-a622-feabdb289cce' // 1_SPE « Distance d'un point à une droite »
+];
+
 /** Erreurs prévues de 44 modèles publiés repris dans les séries de la loi binomiale (Tle comp.,
  *  chantier series-tcomp-binomiale, phase 0 validée par David le 2026-12-13) */
 const BINOMIALE_ERREURS_TCOMP: readonly string[] = [
@@ -416,6 +443,10 @@ const LOTS: Record<string, Lot> = {
 	'binomiale-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-binomiale-erreurs',
 		cibles: BINOMIALE_ERREURS_TCOMP
+	},
+	'geometrie-reperee-erreurs-1spe': {
+		dossier: 'scripts/questions/1spe-series-geometrie-reperee-erreurs',
+		cibles: GEOMETRIE_REPEREE_ERREURS_1SPE
 	}
 };
 
