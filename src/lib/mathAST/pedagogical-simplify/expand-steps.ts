@@ -253,11 +253,14 @@ function withOwnSign({ sign, term }: SignedTerm): SignedTerm {
 	return magnitude === null ? { sign, term } : { sign: flip(sign), term: magnitude };
 }
 
-/** Une somme entre parenthèses, si aucun de ses termes ne contient lui-même une somme. */
+/** Une somme entre parenthèses, ses termes lus avec leur signe. */
 function readSum(node: MathNode, exponent: number): SumFactor {
-	const terms = flattenSumShallow(node).map(withOwnSign);
-	if (terms.some(({ term }) => containsSum(term))) fail();
-	return { terms, exponent };
+	return { terms: flattenSumShallow(node).map(withOwnSign), exponent };
+}
+
+/** Une somme dont un terme contient lui-même une somme (`2(n + 1) + 1`). */
+function isNested(sum: SumFactor): boolean {
+	return sum.terms.some(({ term }) => containsSum(term));
 }
 
 /**
@@ -311,6 +314,12 @@ function readChunk({ sign, term }: SignedTerm): Chunk {
 		plain.push(node);
 	};
 	visit(term);
+	// Une parenthèse dont un terme contient une somme (`(2(n + 1) + 1) − (2n + 1)`,
+	// `.simplifier u_{n+1} − u_n`) ne s'écrit que seule, précédée d'un signe : on
+	// l'enlève d'abord, et ses termes se développent aux lignes suivantes. Dans
+	// un produit ou une puissance, on ne sait pas rédiger.
+	const alone = plain.length === 0 && sums.length === 1 && sums[0].exponent === 1;
+	if (!alone && sums.some(isNested)) fail();
 	return { sign: negative ? '-' : '+', minusSigns, plain, sums };
 }
 

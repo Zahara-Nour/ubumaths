@@ -361,6 +361,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	// rule lives in `powers.ts`.
 	['sqrt-square', 'radicaux'],
 	['square-sqrt', 'radicaux'],
+	['half-power-of-square', 'radicaux'],
 	// normalize-side radical steps
 	// √(AB²) = AB : une longueur est positive (lot Q-F, 2026-10-12)
 	['length-radical', 'radicaux'],
@@ -388,6 +389,11 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['fraction-factorise', 'factorisation'],
 	['fraction-cancel', 'fractions'],
 	['fraction-develop', 'distribution'],
+	// `auto` : A/A qui ne s'annule jamais, même dénominateur (chantier fusion-moteurs)
+	['quotient-nonzero-self', 'fractions'],
+	['same-denominator', 'fractions'],
+	['same-denominator-merge', 'fractions'],
+	['same-denominator-numerator', 'combinaison-termes-semblables'],
 	// tidy-side steps (`reduire` et `auto`, chantier simplify-carte § 33)
 	['tidy-fold-numbers', 'combinaison-termes-semblables'],
 	['tidy-terms', 'combinaison-termes-semblables'],
