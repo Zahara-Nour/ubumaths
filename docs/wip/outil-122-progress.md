@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, code écrit, corrections de revue en cours._
+_Mis à jour le 2026-12-13, PR ouverte._
 
-- **État** : phase 0 validée ; code commité (`4c5b227d97`, `9661dd5d12` : `number-calculation.ts`, branché dans `pipeline.ts`, note dans `conduite/line.ts`) ; revue Opus faite (§ 4) ; corrections confiées à un agent `mathast-expert` (peut-être déjà commitées : `git log origin/main..HEAD`) · **Prochaine action** : vérifier ses commits, relancer `e2e/verifs/atelier-calcul-de-nombres.spec.ts` (`VERIFS_PORT=5176 pnpm test:verifs <spec> --project=ordi-chrome`, serveur de dev du worktree sur 5176), suites ciblées, puis PR → `pnpm pr:merger` · **En attente de David** : rien · **Pièges en cours** : `binom(10;2)` tapé à la console n'avait pas d'étapes (test à l'écran rouge, à corriger) ; serveur de dev du worktree sur le port 5176 à arrêter (`lsof -ti tcp:5176`) · **Worktree / branche** : `../ubumaths-wt-outil-122`, `feat/outil-122`
+- **État** : code + corrections de revue commités (`25567c4b7f` : plafond `20!`, tolérance des notes, `binom(10;2)` tapé, rédaction) ; suites vertes, `check:incremental` 0, test à l'écran 6/6 (Chrome) · **Prochaine action** : CI verte → merge (`pnpm pr:merger`), puis outil 122 au § 4 « Livré » d'`outils-manquants.md` et lot clos (`fait (#PR, date)`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : `stash@{0}` « lint-staged automatic backup » laissé par le pre-commit d'un agent (pile commune, ne pas y toucher) · **Worktree / branche** : `../ubumaths-wt-outil-122`, `feat/outil-122`
 
 ## 1. L'outil
 
@@ -35,5 +35,7 @@ Aucune valeur fausse (≈ 50 cas sondés). À corriger : (1) lenteur, `factorial
 À l'écran (Chrome, 2026-12-13) : étapes de `(3+i)/(2−i)`, `2/(√3+1)`, `arccos(−1/2)`, `10!/6!` lues et justes, formules rendues ; note de `arcsin(2)` affichée.
 
 ## Historique
+
+- 2026-12-13 : code (`4c5b227d97`), revue Opus (§ 4), corrections (`25567c4b7f`), test à l'écran `e2e/verifs/atelier-calcul-de-nombres.spec.ts` 6/6.
 
 - 2026-12-13 : lot réservé (`d6c7edf44d`), worktree ouvert, mesure du § 1.
