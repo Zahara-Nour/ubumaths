@@ -1,0 +1,121 @@
+{
+	"id": "bd247c70-0062-4b0a-b8aa-343343827f3a",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-108"
+	},
+	"title": "Cours : vrai ou faux sur la demi-droite graduée",
+	"description": "Vrai ou faux : sens de la demi-droite, valeur d'un petit intervalle (pas toujours 0,1), unité partagée en 10",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une demi-droite graduée, plus un point est à droite, plus son abscisse est grande.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les abscisses augmentent en allant vers la droite, à partir de l'origine $0$."
+				]
+			},
+			"hint": "Regarde comment l'unité est partagée avant de dire ce que vaut un petit intervalle."
+		},
+		{
+			"statement": "Sur une demi-droite graduée, un petit intervalle vaut toujours $0.1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Cela dépend de la graduation : si l'unité est partagée en $5$, un petit intervalle vaut $1\\div5=\\textcolor{{{color:primary.0}}}{0.2}$ ; en $100$, il vaut $0.01$."
+				]
+			},
+			"hint": "Regarde comment l'unité est partagée avant de dire ce que vaut un petit intervalle."
+		},
+		{
+			"statement": "Si l'unité est partagée en $10$ petits intervalles égaux, chacun vaut $0.1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$1\\div10=0.1$ : chaque petit intervalle vaut un dixième."]
+			},
+			"hint": "Regarde comment l'unité est partagée avant de dire ce que vaut un petit intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

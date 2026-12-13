@@ -1,0 +1,45 @@
+{
+	"id": "85833dbe-8090-4831-bdda-87cce084c5a7",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > droite graduée",
+		"point": "6-108"
+	},
+	"title": "Cours : origine, unité et abscisse sur une demi-droite graduée",
+	"description": "Carte de cours : origine, unité, abscisse ; plus un point est à droite, plus son abscisse est grande",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une demi-droite graduée ? Qu'est-ce que l'abscisse d'un point ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **demi-droite graduée** a une **origine**, notée $0$, et une **unité** reportée régulièrement.",
+					"Chaque point est repéré par un nombre, son **abscisse**. On lit ce que vaut un petit intervalle avant de lire une abscisse.",
+					"**Plus un point est à droite, plus son abscisse est grande.**"
+				]
+			},
+			"hint": "Une origine, une unité reportée régulièrement."
+		},
+		{
+			"statement": "Sur une demi-droite graduée, comment se rangent les abscisses des points ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **demi-droite graduée** a une **origine**, notée $0$, et une **unité** reportée régulièrement.",
+					"Chaque point est repéré par un nombre, son **abscisse**. On lit ce que vaut un petit intervalle avant de lire une abscisse.",
+					"**Plus un point est à droite, plus son abscisse est grande.**"
+				]
+			},
+			"hint": "Regarde de gauche à droite."
+		}
+	],
+	"testSpecs": []
+}

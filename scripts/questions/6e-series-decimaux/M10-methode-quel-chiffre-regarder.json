@@ -1,0 +1,177 @@
+{
+	"id": "2968507d-d351-40e4-834b-de35ef08d5e4",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-111"
+	},
+	"title": "Méthode : quel chiffre regarder pour arrondir",
+	"description": "Choix du chiffre à regarder pour arrondir 12,347 à l'unité, au dixième, au centième (pièges : le chiffre du rang demandé, le dernier chiffre)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour arrondir $12.347$ **à l'unité**, quel chiffre faut-il regarder ?\n\n```choix\n- Le chiffre des dixièmes : $3$\n- Le chiffre des unités : $2$\n- Le dernier chiffre : $7$\n- Le chiffre des dizaines : $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre à l'unité : $12<12.347<13$. Pour choisir la borne, on regarde le rang juste après les unités : les **dixièmes**, $\\textcolor{{{color:primary.0}}}{3}$.",
+					"$3<5$ : l'arrondi à l'unité est $12$."
+				]
+			},
+			"hint": "Pour arrondir à un rang, on regarde le chiffre du rang juste à droite."
+		},
+		{
+			"statement": "Pour arrondir $12.347$ **au dixième**, quel chiffre faut-il regarder ?\n\n```choix\n- Le chiffre des centièmes : $4$\n- Le chiffre des dixièmes : $3$\n- Le dernier chiffre : $7$\n- Le chiffre des unités : $2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre au dixième : $12.3<12.347<12.4$. On regarde le rang juste après les dixièmes : les **centièmes**, $\\textcolor{{{color:primary.0}}}{4}$.",
+					"$4<5$ : l'arrondi au dixième est $12.3$."
+				]
+			},
+			"hint": "Pour arrondir à un rang, on regarde le chiffre du rang juste à droite."
+		},
+		{
+			"statement": "Pour arrondir $12.347$ **au centième**, quel chiffre faut-il regarder ?\n\n```choix\n- Le chiffre des millièmes : $7$\n- Le chiffre des centièmes : $4$\n- Le chiffre des dixièmes : $3$\n- Le chiffre des unités : $2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre au centième : $12.34<12.347<12.35$. On regarde le rang juste après les centièmes : les **millièmes**, $\\textcolor{{{color:primary.0}}}{7}$.",
+					"$7\\geqslant5$ : l'arrondi au centième est $12.35$."
+				]
+			},
+			"hint": "Pour arrondir à un rang, on regarde le chiffre du rang juste à droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dixièmes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : unités",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dizaines",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "centièmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dixièmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : unités",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "millièmes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : centièmes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dixièmes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : unités",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

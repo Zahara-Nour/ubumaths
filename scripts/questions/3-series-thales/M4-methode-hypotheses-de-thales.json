@@ -1,0 +1,73 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-022"
+	},
+	"title": "Méthode : ce qu'il faut savoir avant d'écrire l'égalité de Thalès",
+	"description": "Hypothèse à vérifier avant Thalès : les droites parallèles (pièges : triangle rectangle, milieux, AM = AN)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur la figure, $M$ est sur $[AB]$ et $N$ est sur $[AC]$. Avant d'écrire l'égalité de Thalès, que faut-il savoir ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- que les droites $(MN)$ et $(BC)$ sont parallèles\n- que le triangle $ABC$ est rectangle\n- que $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$\n- que $AM=AN$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le théorème demande deux droites sécantes en $A$ (ici $(AB)$ et $(AC)$) et deux droites **parallèles**.",
+					"Il faut donc savoir que $\\textcolor{{{color:primary.0}}}{(MN)\\parallel(BC)}$ ; le triangle n'a pas besoin d'être rectangle."
+				]
+			},
+			"hint": "Relis les hypothèses du théorème de Thalès."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rectangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AM = AN",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

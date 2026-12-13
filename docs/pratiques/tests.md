@@ -1,4 +1,14 @@
 ---
+couvre:
+  - vitest.base.config.ts
+  - vitest.integration.config.ts
+  - vitest.definer-guard.config.ts
+  - vitest-setup-client.ts
+  - vitest-setup-server.ts
+  - playwright.config.ts
+  - playwright.verifs.config.ts
+  - 'tests/helpers/**'
+  - 'e2e/verifs/helpers/**'
 verifie: 2026-12-08
 ---
 
