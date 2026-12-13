@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, phase 0 : relevé fait, questions posées._
 
-- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : selon les réponses de David, écrire les comportements (nominal / limite / erreur) · **En attente de David** : Q-A (repli de `.simplifier`, par famille), Q-B (Q29 `(e^x)^2`), accord sur le but des 7 appels internes (§ 3) · **Pièges en cours** : la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs`, `refactor/fusion-moteurs` (recréée depuis `origin/main` le 2026-12-13)
+- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : après validation, PR 1 (repli de `.simplifier`), tests rouges d'abord · **En attente de David** : validation des comportements et du découpage (Q-A, Q-B et buts tranchés, § 3.4) · **Pièges en cours** : la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs`, `refactor/fusion-moteurs` (recréée depuis `origin/main` le 2026-12-13)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -64,6 +64,13 @@ Le repli fabrique aussi le bouton « Simplifier pour … » (23 cas : `ln x − 
 
 - **Q-A** : sans étape, `.simplifier` montre-t-il le résultat (aujourd'hui) ou garde-t-il l'expression (ADR 0007) ? Par famille (3.1).
 - **Q-B** (Q29) : `.simplifier (e^x)^2` rend `e^{2x}` par l'étape « (aᵐ)ⁿ = aᵐⁿ » ; à garder ?
+
+### 3.4 Décisions de David (2026-12-13, « je te suis »)
+
+- **Q-A** : sans étape, `.simplifier` garde l'expression telle quelle (ADR 0007), **sauf le calcul de nombres (famille A)** qui montre le nombre ; le % perdu (famille F) est un bug ; le bouton « Simplifier pour … » ne change pas. Les étapes manquantes du calcul de nombres → `docs/wip/outils-manquants.md`.
+- **Q-B** (Q29) : `.simplifier (e^x)^2` → `e^{2x}` est gardé (étape montrée).
+- Appels internes : les 4 qui montrent une valeur → `réduire` ; les 3 qui décident → `canonicalForm`.
+- Comportements détaillés et découpage en PR : proposés, **en attente de validation**.
 
 ## Historique
 
