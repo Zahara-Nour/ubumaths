@@ -1,0 +1,124 @@
+{
+	"id": "47610c7f-560e-419d-a367-2814f776ec66",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-553"
+	},
+	"title": "Cours : vrai ou faux sur les bases de l'espace",
+	"description": "Vrai ou faux : vecteurs deux à deux non colinéaires, vecteur nul, unicité de la décomposition",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Trois vecteurs dont aucun n'est colinéaire à un autre forment toujours une base de l'espace.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un cube, $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires deux à deux, mais ils sont **coplanaires** ($\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$).",
+					"Il faut qu'ils soient **non coplanaires**."
+				]
+			},
+			"hint": "Une base de l'espace : trois vecteurs non coplanaires."
+		},
+		{
+			"statement": "Trois vecteurs dont l'un est le vecteur nul ne forment pas une base de l'espace.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\vec{0}=0\\,\\vec{u}+0\\,\\vec{v}$ : les trois vecteurs sont coplanaires, ce n'est pas une base."
+				]
+			},
+			"hint": "Une base de l'espace : trois vecteurs non coplanaires."
+		},
+		{
+			"statement": "Dans une base de l'espace, un vecteur a une seule décomposition.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si $(\\vec{i},\\vec{j},\\vec{k})$ est une base, tout vecteur s'écrit d'une seule façon $x\\,\\vec{i}+y\\,\\vec{j}+z\\,\\vec{k}$ : ses coordonnées sont uniques."
+				]
+			},
+			"hint": "Une base de l'espace : trois vecteurs non coplanaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

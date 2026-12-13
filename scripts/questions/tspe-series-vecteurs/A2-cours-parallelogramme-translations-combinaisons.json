@@ -1,0 +1,180 @@
+{
+	"id": "c5f2f4b4-1c5c-4e47-9099-395e92db251f",
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-327"
+	},
+	"title": "Cours : parallélogramme, translations et combinaisons linéaires dans l'espace",
+	"description": "Choix : égalité de vecteurs dans un parallélogramme, composée de deux translations, grande diagonale du cube comme combinaison linéaire des arêtes",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un parallélogramme de l'espace (sommets dans cet ordre). Quelle égalité est vraie ?\n\n```choix\n- $\\overrightarrow{AB}=\\overrightarrow{DC}$\n- $\\overrightarrow{AB}=\\overrightarrow{CD}$\n- $\\overrightarrow{AC}=\\overrightarrow{BD}$\n- $\\overrightarrow{AB}=\\overrightarrow{AD}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le parallélogramme $ABCD$, les côtés $[AB]$ et $[DC]$ sont parallèles, de même longueur, et parcourus dans le même sens.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}=\\overrightarrow{DC}}$. Attention : $\\overrightarrow{CD}$ est l'opposé de $\\overrightarrow{DC}$."
+				]
+			},
+			"hint": "Dans l'espace, on calcule avec les vecteurs exactement comme dans le plan."
+		},
+		{
+			"statement": "$M$ est l'image de $A$ par la translation de vecteur $\\vec{u}$, puis $N$ est l'image de $M$ par la translation de vecteur $\\vec{v}$. $N$ est l'image de $A$ par la translation de vecteur :\n\n```choix\n- $\\vec{u}+\\vec{v}$\n- $\\vec{u}-\\vec{v}$\n- $\\vec{v}-\\vec{u}$\n- $2\\vec{u}+\\vec{v}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}=\\vec{u}$ et $\\overrightarrow{MN}=\\vec{v}$.",
+					"Par la relation de Chasles, $\\overrightarrow{AN}=\\overrightarrow{AM}+\\overrightarrow{MN}=\\textcolor{{{color:primary.0}}}{\\vec{u}+\\vec{v}}$."
+				]
+			},
+			"hint": "Dans l'espace, on calcule avec les vecteurs exactement comme dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\n```\n\nÉcris $\\overrightarrow{AG}$ comme combinaison linéaire de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$.\n\n```choix\n- $\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$\n- $\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$\n- $\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AE}$\n- $\\overrightarrow{AG}=2\\,\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles en suivant les arêtes : $\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CG}$.",
+					"Or $\\overrightarrow{BC}=\\overrightarrow{AD}$ et $\\overrightarrow{CG}=\\overrightarrow{AE}$, donc $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}}$."
+				]
+			},
+			"hint": "Va de $A$ à $G$ en suivant trois arêtes du cube."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "AB = DC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB = CD",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AC = BD",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AB = AD",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u + v",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u − v",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : v − u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2u + v",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AB + AD + AE",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : − AE",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans AD",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 AB",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

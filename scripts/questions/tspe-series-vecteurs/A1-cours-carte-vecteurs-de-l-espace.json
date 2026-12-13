@@ -1,0 +1,47 @@
+{
+	"id": "ed8e5c1f-179e-471d-83c6-da4d40796348",
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-326"
+	},
+	"title": "Cours : vecteurs de l'espace, translations et combinaisons linéaires",
+	"description": "Carte de cours : vecteurs de l'espace, égalité et parallélogramme, translations, relation de Chasles, combinaisons linéaires",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la translation de vecteur $\\vec{u}$ ? Qu'est-ce qu'une combinaison linéaire de $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **vecteur de l'espace** se définit comme dans le plan : une direction, un sens, une norme. $\\overrightarrow{AB}=\\overrightarrow{DC}$ si et seulement si $ABCD$ est un parallélogramme (éventuellement aplati).",
+					"La **translation de vecteur $\\vec{u}$** associe à tout point $M$ le point $M'$ tel que $\\overrightarrow{MM'}=\\vec{u}$. Enchaîner les translations de $\\vec{u}$ et de $\\vec{v}$ revient à faire celle de $\\vec{u}+\\vec{v}$.",
+					"**Relation de Chasles** : $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$, pour tous points $A$, $B$, $C$ de l'espace.",
+					"Une **combinaison linéaire** de $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ est un vecteur $a\\vec{u}+b\\vec{v}+c\\vec{w}$, où $a$, $b$, $c$ sont des réels."
+				]
+			},
+			"hint": "Les règles du calcul vectoriel du plan valent dans l'espace."
+		},
+		{
+			"statement": "Quand a-t-on $\\overrightarrow{AB}=\\overrightarrow{DC}$ ? Que dit la relation de Chasles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **vecteur de l'espace** se définit comme dans le plan : une direction, un sens, une norme. $\\overrightarrow{AB}=\\overrightarrow{DC}$ si et seulement si $ABCD$ est un parallélogramme (éventuellement aplati).",
+					"La **translation de vecteur $\\vec{u}$** associe à tout point $M$ le point $M'$ tel que $\\overrightarrow{MM'}=\\vec{u}$. Enchaîner les translations de $\\vec{u}$ et de $\\vec{v}$ revient à faire celle de $\\vec{u}+\\vec{v}$.",
+					"**Relation de Chasles** : $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$, pour tous points $A$, $B$, $C$ de l'espace.",
+					"Une **combinaison linéaire** de $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ est un vecteur $a\\vec{u}+b\\vec{v}+c\\vec{w}$, où $a$, $b$, $c$ sont des réels."
+				]
+			},
+			"hint": "Pense au parallélogramme, comme dans le plan."
+		}
+	],
+	"testSpecs": []
+}
