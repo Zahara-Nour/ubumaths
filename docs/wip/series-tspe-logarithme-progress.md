@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : migration de rangement jouée en prod ; les 3 brouillons sont rangés (croissances comparées,
-  TSPE-443), vérifié · relecture validée par David, simulation de `publier-lot` : 3 brouillons passent · **Prochaine action** :
-  après publication, fichier des séries (nouveau worktree) · **En attente de David** : `publier-lot --publier`
-  (commande au § Journal) ; avant : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` (`4b5a3d83`, `9fb99c64`,
-  `d4d4ddcc`) · **Pièges en cours** : messages sans exponentielle seule (`\exponentialE`) · **Worktree /
-  branche** : aucun (le prochain s'ouvre pour le fichier des séries).
+- **État** : 3 neufs publiés ; fichier `scripts/series/chapitres/T_SPE-logarithme.json` généré
+  (`questions/series-tspe-logarithme-fichier.py`), commité sur la branche ; simulation prod : 33 séries prêtes ;
+  essai local OK · **Prochaine action** : après l'écriture de David, vérifier en prod (33 séries, 33
+  rattachements, 0 chapitre lié), commiter les ids, PR, merge ; puis finir (§ 6 du skill) · **En attente de
+  David** : `creer-series-chapitre --publier` (commande au § Journal) · **Pièges en cours** : titres du groupe
+  « Croissances comparées » avec la partie (titres courts déjà pris par l'exponentielle) · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-logarithme-fichier`, `feat/series-tspe-logarithme-fichier`.
 
 ---
 
@@ -160,3 +161,12 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scr
   3 brouillons rangés, vérifié en prod.
 - 2026-12-13 : relecture validée (« je valide la relecture ») ; simulation de publication : 3 passent. David lance
   `pnpm tsx scripts/questions/publier-lot.ts --dir /Users/david/Coding/js/ubumaths/scripts/questions/tspe-series-logarithme --publier`.
+- 2026-12-13 : 3 neufs publiés par David. Fichier des séries généré : 33 séries, **199** questions (le total de 198
+  écrit plus haut était une erreur d'addition ; chaque série a le nombre de sa note validée). Titres du groupe
+  « Croissances comparées » : `Term Spé · La fonction logarithme · Croissances comparées · <type>` (« Term Spé ·
+  Croissances comparées · Cours / Applications » existent, chapitre de l'exponentielle). Simulation prod : 33 prêtes,
+  0 refus, 0 chapitre lié. Essai local (modèle « Logarithme Tle spé (essai) » `10c00000-…-0001`, 3 neufs publiés en
+  local, `a6e58402`, `99326dee`, `a1d2cb60` absents en local ôtés de la copie) : 33 enregistrées, rattachées,
+  publiées ; relance = 0 écriture ; page du chapitre côté prof : Préparation, 3 parties, bilans, 0 erreur de console.
+  David lance :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-fichier/scripts/series/chapitres/T_SPE-logarithme.json --publier`
