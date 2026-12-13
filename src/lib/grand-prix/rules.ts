@@ -56,10 +56,8 @@ export const MIN_RACE_QUESTIONS = 120;
 /** Borne de la base (`grand_prix_races.question_count`) */
 export const MAX_RACE_QUESTIONS = 500;
 
-/** Code affiché au tableau : 4 signes sans ambiguïté (ni I, O, 0, 1) */
-export const JOIN_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-export const JOIN_CODE_LENGTH = 4;
-export const JOIN_CODE_PATTERN = /^[A-HJ-NP-Z2-9]{4}$/;
+/** Code affiché au tableau : commun aux jeux de classe */
+export { JOIN_CODE_ALPHABET, JOIN_CODE_LENGTH, JOIN_CODE_PATTERN } from '#lib/class-game/rules.ts';
 
 /** Écuries, dans l'ordre des index 0 à 5 (lettre, nom ; casaques : écrans) */
 export const TEAMS = [

@@ -18154,6 +18154,10 @@ export type Database = {
 			shares_tournament: { Args: { target_user_id: string }; Returns: boolean };
 			soft_delete_message: { Args: { p_message_id: string }; Returns: undefined };
 			soft_delete_warning: { Args: { p_warning_id: string }; Returns: boolean };
+			srs_ensure_programme_card: {
+				Args: { p_deck_id: string; p_template_id: string };
+				Returns: boolean;
+			};
 			start_job_run: { Args: { p_job_name: string; p_metadata?: Json }; Returns: string };
 			start_match: { Args: { p_match_id: string }; Returns: Json };
 			start_tournament_game: {
