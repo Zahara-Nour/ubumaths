@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, après la validation de la composition._
 
-- **État** : découpage et composition proposés sur une page à cocher · **Prochaine action** : phase 0 du lot (13
-  modèles neufs) et des erreurs prévues (4 modèles repris), après la validation · **En attente de David** :
-  validations 1 et 2 (trois questions ci-dessous) · **Pièges en cours** : 0 chapitre de classe lié (aucune
+- **État** : découpage et composition validés ; phases 0 proposées · **Prochaine action** : écrire le lot (13 modèles,
+  générateur `docs/wip/questions/series-6e-cercle.py`) et les erreurs prévues (5 cases), dans un worktree · **En
+  attente de David** : validation des deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié (aucune
   publication tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -69,6 +69,101 @@ série Applications ne fasse déjà.
 3. Erreurs prévues des 4 modèles repris (5 cases) : les compléter dans ce chantier, en phase 0 à part ?
    Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« je valide tes propositions » : composition validée ; **2. oui** (Préparation « Le cercle au CM2 »,
+`niveauxPreparation: ["CM2"]`) ; **3. oui** (erreurs prévues des modèles repris dans ce chantier, phase 0 à part).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+13 modèles neufs, en brouillon, `grades: ['6']`, un point de 6e par modèle, tous rangés sous le nœud « cercle ».
+Formes : **Cours** = 4 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux ; **Méthodes** =
+choix **simple** de la démarche, sans calcul, ou étapes à ranger. Chaque variation a un coup de pouce. Aucune case à
+saisie : pas d'erreur prévue à écrire, les pièges sont les propositions fausses. Titres distincts des modèles de la
+prod. Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Distance entre deux points · Cours**
+
+1. C1 Carte « La distance entre deux points » : AB est la longueur du segment [AB] ; AB est un nombre, [AB] un
+   segment ; si C est sur [AB], AC + CB = AB ; sinon AC + CB est plus grand que AB (figure : deux chemins de A à B).
+   (6-160)
+2. C2 Vrai ou faux, 3 var. : « la notation [AB] désigne une longueur » (faux) ; « si AC + CB = AB, alors C est sur
+   le segment [AB] » (vrai) ; « pour tout point C, AC + CB = AB » (faux). ×2 (6-160)
+
+**B. Distance entre deux points · Méthodes**
+
+1. M1 « On connaît AB, AC et CB. Comment savoir si C est sur le segment [AB] ? » choix simple : comparer AC + CB et
+   AB (pièges : vérifier que AC = CB ; comparer AC et AB ; on ne peut pas savoir sans figure), longueurs tirées. ×1
+   (6-160)
+
+**C. Milieu d'un segment · Cours**
+
+1. C3 Carte « Le milieu d'un segment » : I est sur [AB] et IA = IB ; alors IA = IB = AB ÷ 2 ; figure codée (deux
+   longueurs égales). (6-161)
+2. C4 Vrai ou faux, 3 var. : « si IA = IB, alors I est le milieu de [AB] » (faux : I peut être hors du segment) ;
+   « le milieu d'un segment de 7 cm est à 3,5 cm de chaque bout » (vrai, longueur tirée) ; « si I est sur [AB],
+   alors I est le milieu de [AB] » (faux). ×2 (6-161)
+
+**D. Milieu d'un segment · Méthodes**
+
+1. M2 « Pour prouver que I est le milieu de [AB], que faut-il vérifier ? » choix simple : I est sur [AB] et IA = IB
+   (pièges : IA = IB seulement ; I est sur [AB] seulement ; IA = AB). ×1 (6-161)
+2. M3 « Placer le milieu I d'un segment [AB] de 7,4 cm » : 3 étapes à ranger (mesurer AB : 7,4 cm ; calculer la
+   moitié : 3,7 cm ; placer I sur [AB] à 3,7 cm de A), longueur tirée. ×1 (6-161)
+
+**E. Vocabulaire du cercle · Cours**
+
+1. C5 Carte « Cercle, centre, rayon, diamètre, corde, disque » : figure légendée ; « un rayon » est un segment,
+   « le rayon » une longueur ; diamètre = 2 × rayon ; un diamètre est une corde qui passe par le centre ; le disque
+   est le cercle et son intérieur. (6-162)
+2. C6 Vrai ou faux, 3 var. : « un diamètre est une corde » (vrai) ; « une corde passe toujours par le centre »
+   (faux) ; « le rayon est la moitié du diamètre » (vrai). ×2 (6-162)
+
+**F. Vocabulaire du cercle · Méthodes**
+
+1. M4 « Tracer le cercle de diamètre [AB] » : 3 étapes à ranger (placer le milieu I de [AB] ; piquer le compas en I
+   et l'ouvrir jusqu'à A ; tracer le cercle). ×1 (6-162)
+2. M5 « Pour tracer un cercle de diamètre 7 cm, de combien ouvrir le compas ? » choix simple : 3,5 cm, la moitié du
+   diamètre (pièges : 7 cm ; 14 cm ; 7 cm, puis on trace la moitié du cercle), diamètre tiré. ×1 (6-162)
+
+**G. Cercle et disque : ensembles de points · Cours**
+
+1. C7 Carte « Cercle et disque : des ensembles de points » : le cercle de centre O et de rayon r est l'ensemble des
+   points à r de O ; le disque, celui des points à r de O au plus ; M est sur le cercle si OM = r, dans le disque si
+   OM ≤ r, hors du disque si OM > r (figure : trois points). (6-163)
+
+**H. Problèmes de distances à un point · Méthodes**
+
+1. M6 « Trouver les points situés à 3 cm de A et à 2 cm de B : que tracer ? » choix simple, 2 var. : « exactement »
+   → le cercle de centre A de rayon 3 cm et celui de centre B de rayon 2 cm, puis leurs points communs (pièges : un
+   seul cercle de centre A de rayon 5 cm ; le segment [AB] ; le milieu de [AB]) ; « au plus » → les deux disques et
+   leur partie commune (pièges symétriques, cercles au lieu de disques), distances tirées. ×2 (6-164)
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C2, M1, C4, M2, M3 ; partie 2 → C6,
+M4, M5, M6.
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-13)
+
+4 modèles repris, **5 cases** sans erreur prévue (numéros de variation depuis 1). Chaque erreur a son message au
+tutoiement et sa spec `incorrect` ; une erreur qui tombe sur la bonne réponse d'un tirage est ignorée par le juge.
+Deux seulement là où il n'y en a pas trois de réelles. Ensuite : export, `update-published-questions.ts` en
+simulation, lancé par David.
+
+- **4a86db27 v1** (C sur [AB], AB = AC + CB ; ex. 3,4 et 2,8 → 6,2) : différence AC − CB (0,6) ; parties
+  additionnées à part (5,12) ; retenue oubliée (5,2).
+- **3ec74bbc v1** (AI d'après AB ; ex. AB = 5,6 → 2,8) : AB recopié (5,6) ; AB doublé (11,2).
+- **3ec74bbc v2** (AB d'après AI ; ex. AI = 2,4 → 4,8) : AI recopié (2,4) ; AI divisé par 2 (1,2).
+- **b8939937 v2** (rayon ↔ diamètre ; ex. r = 3,5 → 7 ; d = 7 → 3,5) : sens inversé (÷ 2 au lieu de × 2, et
+  l'inverse) ; longueur recopiée.
+- **2f3da9ce v3** (nombre de points à a de A et à b de B ; 0, 1 ou 2 selon a + b et AB) : « 2 » quand il y en a 0 ou
+  1 (deux cercles se coupent toujours en deux points) ; « 1 » quand il y en a 2 (le seul point vu est sur [AB]) ;
+  « 0 » quand il y en a 1 (cercles qui se touchent vus comme séparés). Messages selon le cas tiré.
+
+### Question posée à David
+
+Les deux phases 0 (13 modèles neufs ; erreurs prévues de 5 cases) : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 5 points, 7 modèles exportés et lus ; composition et page publiées.
+- 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
