@@ -46,7 +46,7 @@ sont à choix ou à tracer (erreurs déjà prévues sur les tracés).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-6e-cercle-composition.py`](questions/series-6e-cercle-composition.py) (séries,
+Données : [`questions/series-6e-cercle-composition.py`](../../wip/questions/series-6e-cercle-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/R6NMzvCfUh2DJywNYdJRxm (capacité `db`).
 
