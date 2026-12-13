@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-13, après #3942._
 
-- **État** : 16 brouillons créés en prod (David) ; migration de rangement mergée (#3942), seule migration en attente
-  en prod · **Prochaine action** : après le `db:migrate`, vérifier en prod (16 rangés, 16 tags) et demander la
-  relecture dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate` depuis le dépôt principal ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun (retiré au
-  merge).
+- **État** : `db:migrate` joué par David ; 16 brouillons rangés et tagués, vérifiés en prod ; simulation de
+  publication : 16 passent le contrôle · **Prochaine action** : après la publication, fichier des séries
+  (`scripts/series/chapitres/2-notion-de-fonction.json`), simulation, essai local · **En attente de David** :
+  relecture dans `/dev/modeles?noeud=2&statut=draft` (seuls brouillons de 2de) puis `publier-lot --publier` ·
+  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -164,3 +164,4 @@ Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 →
 - 2026-12-13 : 16 brouillons créés en prod par David (ids commités) ; migration de rangement
   `20261213005401_questions_series_seconde_fonctions_rangement_tags.sql` : test d'intégration vert, `security-auditor`
   sans finding bloquant ; mergée (#3942) ; `migration list --linked` : seule en attente ; `db:migrate` demandé à David.
+- 2026-12-13 : `db:migrate` joué par David ; 16 modèles rangés et tagués, vérifiés en prod ; relecture demandée.
