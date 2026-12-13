@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, après #3947._
 
-- **État** : PR 1 mergée (#3947 : script du relevé, avertissement « aucune erreur prévue » de `checkTemplate`, consigne dans `/series-chapitre`). **Phase 0 validée par David** (§ 6) : 7 familles, les quatre questions tranchées. Rien du moteur ni de l'outil des traces n'est codé · **Prochaine action** : recréer un worktree (`../ubumaths-wt-erreurs-expressions`, nouvelle branche), puis le **lot 1** : script qui lit les erreurs des élèves dans les traces (contrôles compris, groupé par modèle, sans nom ni identifiant d'élève), tests d'abord ; ensuite le moteur, familles 1 à 5 (PR suivante), puis 6 et 7 · **En attente de David** : rien · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; revue `code-reviewer` en `model: opus` pour le moteur (correction des réponses) · **Worktree / branche** : aucun (retirés au merge de #3947)
+- **État** : PR 1 mergée (#3947). **Lot 1 codé, PR ouverte** (branche `feat/erreurs-expressions-traces`) : `scripts/erreurs-expressions/lire-erreurs-des-traces.ts` lit les cases fausses des séries et des contrôles, par modèle, sans identifiant d'élève. Phase 0 validée (§ 6). Rien du moteur n'est codé · **Prochaine action** : merger la PR du lot 1 à CI verte ; puis PR suivante : le moteur, familles 1 à 5 (`mathast-expert`, tests d'abord), puis 6 et 7 · **En attente de David** : rien · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse (vu en prod : `32x^2+36x+56x+63` pour `32x^2+92x+63`), le moteur ne doit pas la prendre pour une erreur ; revue `code-reviewer` en `model: opus` pour le moteur · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-traces`
 
 ## Origine
 
@@ -161,6 +161,12 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — Lot 1 codé : `erreurs-des-traces.ts` (calcul pur, 17 tests) et
+  `lire-erreurs-des-traces.ts`. Passé sur la prod en lecture seule : 12 traces de série ratées → 12 cases
+  fausses dans 6 modèles, 2 en expression, aucune avec un type déjà reconnu ; les 46 réponses fausses de
+  `test_answers` sont d'anciennes séries libres (statut vide, énoncé stocké sans ses cases) : 36 illisibles,
+  10 sans réponse lisible. Aucune copie de contrôle noté en prod pour l'instant : ce chemin n'est couvert
+  que par les tests.
 - **2026-12-13** — #3947 mergée. David valide les quatre propositions de phase 0 (§ 6).
 - **2026-12-13** — Demande de David, à côté de la phase 0 : (1) `/series-chapitre` dit en toutes lettres de
   mettre des erreurs prévues sur les modèles neufs et de compléter les modèles publiés repris ; (2)

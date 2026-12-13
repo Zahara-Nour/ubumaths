@@ -514,6 +514,15 @@ l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi
   compte par tirage ; une erreur prévue nommée comme un type deviné partage son compte. À égalité,
   les erreurs prévues d'abord, puis les types devinés dans leur ordre. Formules `$…$` du nom rendues
   comme dans la remarque de l'élève (`remarkSegments`).
+- **Lecture des erreurs par l'admin, hors du site** (chantier `erreurs-expressions`, lot 1) :
+  `pnpm tsx scripts/erreurs-expressions/lire-erreurs-des-traces.ts --out <fichier.json> [--expressions]`,
+  en lecture seule, écrit par modèle les cases fausses des séries ratées (`skill_attempts`, énoncé
+  rejoué de la graine, verdict par case stocké) et des réponses fausses de contrôle (`test_answers`,
+  énoncé figé, verdict recalculé) : attendu du tirage, réponse tapée, mois, type déjà reconnu. Aucun
+  identifiant d'élève, de trace ni de copie n'est lu. Illisibles : trace sans graine, en QCM ou
+  antérieure à la modification du modèle ; ancienne réponse de série libre, dont l'énoncé stocké n'a
+  pas ses cases. Une trace ne garde que juste ou faux par case : une mauvaise forme y compte fausse.
+  Le fichier porte des réponses d'élèves : hors du dépôt.
 
 ## Les observations (compétences, famille B)
 
