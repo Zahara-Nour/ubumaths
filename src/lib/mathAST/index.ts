@@ -446,7 +446,7 @@ export * from './normal/index.js';
 // Simplification
 // =============================================================================
 
-export { computeCost, cheapest } from './common/cost';
+export { computeCost } from './common/cost';
 
 // =============================================================================
 // Evaluation and Substitution

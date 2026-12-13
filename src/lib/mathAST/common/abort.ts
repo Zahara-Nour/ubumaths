@@ -2,7 +2,7 @@
  * Cooperative interruption primitives for long-running synchronous mathAST
  * operations.
  *
- * `rewriteToFixpoint()`, `normalize()`, and `areEquivalent()` accept an optional
+ * `normalize()` and `areEquivalent()` accept an optional
  * `AbortSignal` and/or `timeoutMs`. Internally, passes interrogate a synchronous
  * checker between phases — zero overhead when neither is provided.
  *

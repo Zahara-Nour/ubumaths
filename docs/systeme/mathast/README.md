@@ -73,7 +73,7 @@ _Vérifié le 2026-12-08._
 - `tidy/` — `tidy` : mise au propre **sans jamais développer** ; raconte ses gestes (`TidyStepRecorder`) ; grandeurs (`unitChoice`, une unité tapée par défaut, durées en h-min-s : `tidy/duration.ts`, 2026-11-02) ; ordre des termes rangé ou écrit (`order`, `tidyTerms`) ; domaine gardé (S3 : `x/x` et `ln(x) − ln(x)` restent, `tidy/sign.ts` ; sin et cos bornés, `sin(x) + 2` ne s'annule pas : `tidy/bounds.ts`, rationnels exacts) ; ordre des facteurs : valeurs (`√2`, `ln 2` : comme un coefficient, Q30), lettres, parenthèses (ordre écrit), fonctions, exponentielles (Q13, `tidy/order.ts`, [tidy-spec.md](tidy-spec.md) étape 8) ; ordre des termes : le degré ne compte que les inconnues, une constante est de degré 0 (`x + √2`, `x² + 2x + √5`, `x + 1 + √2`, Q14)
 - `normal/` — `normalize` → `NormalForm` (forme normale rationnelle ; la racine d'une fraction numérique y est rationalisée, `√(1/3) = √3/3` — [convention](convention-equivalence.md#racine-dune-fraction-numérique--même-valeur-que-sa-forme-rationalisée)), `denormalize`, `canonicalForm` / `exactRational` / `polynomialCoefficients` (`canonical-form.ts` : la forme normale réécrite en arbre et ce qu'on y lit, usage interne), `equivalenceForm`, `hashMathNode`, `nodesEqual`
 - `pattern/` — motifs (`P`, `tryMatch`), règles, jeux de règles, `verifyForm` — voir [pattern-matching.md](pattern-matching.md)
-- `common/` — moteur de réécriture `rewriteToFixpoint` (`rewriting-engine.ts`, sans appelant hors tests depuis le retrait de `simplify()`, 2026-12-13), fonction de coût portée du Compute Engine (`cost.ts` : `computeCost`, `cheapest`), `numericNode`, interruption (`AbortError`), bases des enregistreurs et rendus d'étapes, constructeurs simplifiants (`common/simplify.ts`), `e`, `i` jamais variables (`common/reserved-letters.ts`), signe d'une constante sur sa valeur (`constantSign`, `common/constant-sign.ts`)
+- `common/` — fonction de coût portée du Compute Engine (`cost.ts` : `computeCost`), `numericNode`, interruption (`AbortError`), bases des enregistreurs et rendus d'étapes, constructeurs simplifiants (`common/simplify.ts`), `e`, `i` jamais variables (`common/reserved-letters.ts`), signe d'une constante sur sa valeur (`constantSign`, `common/constant-sign.ts`)
 - `numtype/` — inférence du type numérique (entier, rationnel, réel…) et `TypeContext`
 - **Calculer** —
 - `eval/` — `substitute`, `evaluate`, `evaluateAstWithModifiers` (`{{eval}}`, grandeurs comprises), `exactValueToShow` (`exact-value.ts`, la valeur exacte à afficher commune, voir ci-dessous), l'encadrement garanti d'une valeur (`enclosure/`, voir « La valeur approchée garantie »), `compile`/`createSafeEvaluator` ; arrondi exact et écriture à N décimales (`decimal-rounding.ts` : `;aN`, `;pN`, `;dN`, `round(x, n)`, contrat dans [ubumark.md](../ubumark.md) « Décimales et arrondis ») ; `round(x)` : la moitié loin de zéro (`round(-2,5)` = −3) dans `normalize`, `evaluate`, l'encadrement et `compile` (`roundRational`, `roundHalfAwayFromZero` de `normal/rational.ts`, V225) ; avertissements non bloquants des tirages (`eval-warnings.ts`, `collectEvalWarnings` / `warnEval`, lus par `question:specs`) ; `indexVariables` / `hasIndexedVariables` (`index-variables.ts`, inconnues indicées `x_1` aplaties en une variable, console et `solve`) ; `forbiddenValue` (`forbidden-value.ts`, `.eval`) : la cause, la plus intérieure, qui prive un calcul sans lettre de valeur réelle (dénominateur nul, racine d'indice pair d'un négatif, logarithme ⩽ 0, 0 à une puissance négative, exposant non entier d'un négatif, tangente où cos s'annule, arcsin/arccos hors de [−1 ; 1]), lue exactement — à ne pas confondre avec `integration/forbidden-value.ts` ; `root(a, n)` (forme du solveur et de `denormalize`) s'évalue et se compile comme `\sqrt[n]{a}`
@@ -325,7 +325,7 @@ n'enchaîne pas par « = » (`renderer.ts`).
 
 **État au 2026-12-13 : `simplify()` est retiré** (chantier fusion-moteurs, § 3.13 à 3.16 du
 journal ; PR 4 #4013, puis PR 5 qui supprime le module `simplify/`). Sa fonction de coût est dans
-`common/cost.ts` (`computeCost`, `cheapest`, toujours exportés par `index.ts`), que lisent le
+`common/cost.ts` (`computeCost`, toujours exporté par `index.ts` ; `cheapest` et le moteur `rewriteToFixpoint`, restés sans appelant, retirés en PR 6), que lisent le
 moteur pédagogique et `exact-value.ts`. Ses tests sont repris sur le bon outil : la forme montrée
 (`rewrite` en `cleanest`, `pedagogical-simplify/__tests__/auto-*.test.ts`), la réponse de
 `.simplifier` (`simplifyWithCondition`), la forme canonique (`canonicalForm`) ou le jeu de
@@ -1374,9 +1374,9 @@ _Vérifié le 2026-12-08._
    que `( [ {` et refusait à tort les unions d'intervalles à la française (`[0;1[`).
 8. **`compile()` est la seule génération de code** (`eval/compile.ts`) : jamais `eval`
    ni `new Function`.
-9. **Ne pas ré-exporter `rewriting-engine.ts` ni `technical-renderer.ts` depuis
+9. **Ne pas ré-exporter `technical-renderer.ts` depuis
    `common/index.ts`** : un ordre de chargement casse des dizaines de tests de continuité.
-   Les importer par leur chemin (commentaire en tête de `common/index.ts`).
+   L'importer par son chemin (commentaire en tête de `common/index.ts`).
 10. **Le mode décimal calcule en fractions exactes, pas en flottants.** `evaluateToRational`
     (`eval/evaluate.ts`, derrière `evaluate` en mode décimal, `evaluateNodeToApproximatedNumber` et
     `evaluateNodeToRational`) rend un `Rational` en BigInt : `0.1 + 0.2` vaut exactement 3/10. π, e,
@@ -1447,12 +1447,12 @@ mesures d'octobre 2026, non refaites (non vérifié le 2026-12-08).
 
 _Vérifié le 2026-12-08._
 
-## Le moteur de réécriture et les étapes
+## Les étapes : un enregistreur, deux rendus
 
-- `rewriteToFixpoint(node, config)` (`common/rewriting-engine.ts`) : boucle jusqu'au point fixe
-  (`nodesEqual`) avec `preProcess`, règles, `postProcess`, `maxIterations`, interruption
-  (`signal`, `timeoutMs`) et `onStep`. Stratégies : `cost-fixpoint` (garde la forme la
-  moins chère rencontrée) ou `deterministic`.
+- Le moteur générique de réécriture jusqu'au point fixe (`rewriteToFixpoint`,
+  `common/rewriting-engine.ts`) a été retiré le 2026-12-13 (chantier fusion-moteurs, PR 6) :
+  son seul appelant était l'ancien `simplify()`. Le moteur pédagogique a sa propre boucle
+  (`pedagogical-simplify/pipeline.ts`).
 - **Un enregistreur, deux rendus.** Un calcul enregistre ses pas une fois
   (`<Domaine>StepRecorder` qui étend `StepRecorderBase`) ; `GenericTechnicalRenderer`
   les montre au développeur, un rendu pédagogique les montre à l'élève selon
@@ -1819,7 +1819,7 @@ _Vérifié le 2026-12-08 (puce « Intégrales à paramètre »)._
 - ⚠️ Les étapes de `normalize` sont du calcul interne, pas une leçon : `cleanest` et `reduced`
   ne les montrent plus (2026-10-23), `expanded` n'y passe plus (2026-10-25, `expand.ts`).
 
-_Vérifié le 2026-12-08 (dernière puce, et la section « Le moteur de réécriture et les étapes » en entier)._
+_Vérifié le 2026-12-08 (dernière puce, et la section « Les étapes : un enregistreur, deux rendus » en entier)._
 
 ## Comment étendre
 
@@ -2161,7 +2161,7 @@ l'a corrigé.
   [§ Deux moteurs](#deux-moteurs-de-simplification-et-leur-fusion-adr-0007)) ; le module
   `simplify/` est supprimé (PR 5, 2026-12-13), sa fonction de coût gardée dans `common/cost.ts`. Entrée du moteur
   pédagogique renommée `rewrite(node, { toward })` le 2026-12-13 (le moteur de règles bas niveau,
-  qui portait ce nom, est devenu `rewriteToFixpoint`).
+  qui portait ce nom, est devenu `rewriteToFixpoint`, retiré en PR 6 faute d'appelant).
 - Restes de simplify-carte jamais versés ici (relevés le 2026-10-27 dans
   `docs/archive/wip/simplify-carte-progress.md`) :
   - **bascule des modèles existants** vers la correction automatique (correction écrite →

@@ -123,7 +123,7 @@ export interface TypeContext {
 
 	/**
 	 * Assumptions about variable properties (sign, finiteness).
-	 * Used by the pattern rules (`applyRules`, `rewriteToFixpoint`) to enable
+	 * Used by the pattern rules (`applyRules`) to enable
 	 * conditional rules like |x| -> x when x > 0.
 	 */
 	readonly assumptions?: ReadonlyMap<string, VariableAssumption>;
