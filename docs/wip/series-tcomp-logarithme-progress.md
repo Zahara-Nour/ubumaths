@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4006._
+_Mis à jour le 2026-12-13, après #4006 et les écritures en prod._
 
-- **État** : #4006 mergée (15 neufs, erreurs prévues de 19 publiés) · **Prochaine action** : après les écritures de
-  David, vérifier en prod (15 brouillons, 19 modèles relus), commiter les ids, migration de rangement (nœud + tag)
-  · **En attente de David** : les deux écritures en prod, commandes § « Lot écrit » · **Pièges en cours** :
-  `update-published-questions.ts` est modifié par toutes les sessions (trois conflits en une PR) ·
+- **État** : 15 brouillons en prod, 19 publiés complétés ; migration de rangement écrite et commitée (test vert
+  avec, rouge sans) · **Prochaine action** : avis de `security-auditor` (relancer s'il manque), PR de la migration,
+  merge, `db:migrate` par David, relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** :
+  rien pour l'instant · **Pièges en cours** : `update-published-questions.ts` modifié par toutes les sessions ·
   **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme-rangement`, `data/series-tcomp-logarithme-rangement` ;
   page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
 
@@ -196,6 +196,15 @@ lancé par David ; trois erreurs par case sans erreur, rien d'autre ne change :
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/questions/tcomp-series-logarithme --publier
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
 ```
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a lancé les deux écritures : 15 brouillons créés (vérifiés en prod : 15 `draft`), 19 publiés relus
+  conformes et modifiés ; ids commités sur la branche.
+- `migration-rangement.ts` : 15 « rangé », aucun refus → `20261213163652_questions_tcomp_logarithme_rangement_tags.sql`.
+  `migrations-rangement-tags.test.ts` : vert avec (585 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
+  personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : en cours.
 
 ## Journal
 
