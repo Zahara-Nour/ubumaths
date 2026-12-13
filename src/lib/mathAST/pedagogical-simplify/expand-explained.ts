@@ -3,14 +3,14 @@
  *
  * **Une intention, une seule rédaction** (décision de David du 2026-10-14,
  * option B). Tout chemin qui MONTRE à un élève les étapes de l'intention
- * `developper` passe par `explainExpansion` : le « Comment ? » de
+ * `expanded` passe par `explainExpansion` : le « Comment ? » de
  * `.développer` dans l'atelier (`atelier/expand.ts`), les corrections
  * d'exercices générées (`generatedSteps` `kind: 'simplify'`,
- * `intent: 'developper'`, `questions/generator/correction-generator.ts`), la
+ * `intent: 'expanded'`, `questions/generator/correction-generator.ts`), la
  * démo du module (`demo-helpers.ts`).
  *
  * Le pipeline ne rend qu'une étape (`expand`) : seul son RÉSULTAT sert, ici
- * comme à l'intégration et à la stratégie 6 de `factoriser`. Ce résultat vient
+ * comme à l'intégration et à la stratégie 6 de `factored`. Ce résultat vient
  * de `expand.ts` (chantier normalize-usages), plus de `normalize`.
  *
  * Le chemin : résultat du pipeline → ordre du manuel (`orderExpanded`) →
@@ -30,7 +30,7 @@ import type { RenderedStep, SchoolLevel } from '../common/step-renderer-base';
 import { mapNode } from '../transforms';
 import { nodesEqual } from '../normal/hash';
 import { hasDecimalLiteral } from '../tidy/decimal';
-import { generatePedagogicalSimplifySteps, generateRemarkableValueSteps } from './pipeline';
+import { rewrite, generateRemarkableValueSteps } from './pipeline';
 import { PedagogicalSimplifyRenderer } from './renderer';
 import { orderExpanded } from './expand-order';
 import { writeExpandSteps, type ExpandSteps } from './expand-steps';
@@ -115,9 +115,9 @@ export function explainExpansion(
 		...(options.pipeline?.enableTrig !== undefined && { enableTrig: options.pipeline.enableTrig })
 	});
 	const start = values.result;
-	const result = generatePedagogicalSimplifySteps(withExplicitMinusOne(start), {
+	const result = rewrite(withExplicitMinusOne(start), {
 		...options.pipeline,
-		intent: 'developper',
+		toward: 'expanded',
 		schoolLevel: options.schoolLevel,
 		verbosity: 'detailed'
 	});

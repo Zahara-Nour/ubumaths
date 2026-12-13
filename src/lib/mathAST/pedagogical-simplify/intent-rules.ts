@@ -3,10 +3,10 @@
  *
  * Pure helpers (no side effects, no IO) used by the Phase 2 pipeline:
  *
- *  - `selectRulesForIntent(intent, flags)` — returns the active pattern rules
+ *  - `selectRulesForIntent(toward, flags)` — returns the active pattern rules
  *    for a given intent + which capability flags are on. No intent runs a
- *    normalize pass any more : `reduire` and `auto` finish with `tidy`
- *    (chantier simplify-carte § 33), `developper` is `expand.ts` (chantier
+ *    normalize pass any more : `reduced` and `cleanest` finish with `tidy`
+ *    (chantier simplify-carte § 33), `expanded` is `expand.ts` (chantier
  *    normalize-usages).
  *
  *  - `categorizeRule(name)` — maps both pattern rule names (from
@@ -40,7 +40,7 @@ import { commonFactorRules } from '../pattern/rule-sets/common-factor';
 import { trigRemarkableStepRules } from '../pattern/rule-sets/trig';
 import { cotTimesSinRule } from '../pattern/rule-sets/trig-identities';
 import { factoriserIdentityRules } from './pedagogical-rules/polynomial-identities';
-import type { PedagogicalSimplifyCategory, SimplifyIntent } from './types';
+import type { PedagogicalSimplifyCategory, RewriteToward } from './types';
 
 // =============================================================================
 // Intent dispatcher
@@ -90,42 +90,39 @@ export function dedupeByName(rules: readonly Rule[]): readonly Rule[] {
 }
 
 /**
- * Build the active rule set for a given intent.
+ * Build the active rule set for a given target form (`toward`).
  *
- * Each intent assembles a different mix of rule sources :
+ * Each target form assembles a different mix of rule sources :
  *
- *  - `factoriser`  : `commonFactorRules` + `factoriserIdentityRules` (les
- *                    identités de `algebraicFactoringRules`, les numériques
- *                    lues par coefficients) + identities (trig / log-exp /
- *                    abs / hyperbolic) gated by flags. No expansion rules. Le
- *                    pipeline ajoute le contenu des sommes maximales et les
- *                    stratégies de `factor-strategies.ts` (ADR 0024).
+ *  - `factored` : `commonFactorRules` + `factoriserIdentityRules` (les
+ *                 identités de `algebraicFactoringRules`, les numériques
+ *                 lues par coefficients) + identities (trig / log-exp /
+ *                 abs / hyperbolic) gated by flags. No expansion rules. Le
+ *                 pipeline ajoute le contenu des sommes maximales et les
+ *                 stratégies de `factor-strategies.ts` (ADR 0024).
  *
- *  - `developper`  : none — the pipeline answers with `expand` (`expand.ts`)
- *                    before any rule loop (chantier normalize-usages).
+ *  - `expanded` : none — the pipeline answers with `expand` (`expand.ts`)
+ *                 before any rule loop (chantier normalize-usages).
  *
- *  - `reduire`     : identities + powers + sqrt rules. Neither factoring nor
- *                    expansion. The pipeline finishes
- *                    with `tidy`, told in steps (`reduce-steps.ts`).
+ *  - `reduced`  : identities + powers + sqrt rules. Neither factoring nor
+ *                 expansion. The pipeline finishes
+ *                 with `tidy`, told in steps (`reduce-steps.ts`).
  *
- *  - `auto`        : the same rules as `reduire`, never factoring (ADR 0007 :
- *                    the symbolic factoring rules made `x²+2x+1` go to
- *                    `(x+1)²` and back on screen). The pipeline adds the
- *                    polynomial fractions and « expand only if shorter »
- *                    (`reduce-steps.ts`).
+ *  - `cleanest` : the same rules as `reduced`, never factoring (ADR 0007 :
+ *                 the symbolic factoring rules made `x²+2x+1` go to
+ *                 `(x+1)²` and back on screen). The pipeline adds the
+ *                 polynomial fractions and « expand only if shorter »
+ *                 (`reduce-steps.ts`).
  */
-export function selectRulesForIntent(
-	intent: SimplifyIntent,
-	flags: IntentRuleFlags
-): SelectedRules {
+export function selectRulesForIntent(toward: RewriteToward, flags: IntentRuleFlags): SelectedRules {
 	const identitiesAndUtilities: Rule[] = [];
 	if (flags.enableTrig) identitiesAndUtilities.push(...trigSimplifyRules);
 	if (flags.enableLogExp) identitiesAndUtilities.push(...logExpRules);
 	if (flags.enableAbs) identitiesAndUtilities.push(...absSimplifyRules);
 	if (flags.enableHyperbolic) identitiesAndUtilities.push(...hypSimplifyRules);
 
-	switch (intent) {
-		case 'factoriser': {
+	switch (toward) {
+		case 'factored': {
 			// ⚠️ La mise en facteur commun n'existait pas : `algebraicFactoringRules`
 			// ne contient que des identités remarquables. Sans elle, `eˣ + x·eˣ`
 			// restait tel quel au lieu de devenir `(x+1)eˣ`.
@@ -138,14 +135,14 @@ export function selectRulesForIntent(
 			]);
 			return { rules };
 		}
-		case 'developper':
+		case 'expanded':
 			// Aucune règle : le pipeline répond par `expand` avant la phase A
 			return { rules: [] };
-		case 'reduire':
-		case 'auto': {
+		case 'reduced':
+		case 'cleanest': {
 			// Ce que `normalize` faisait en silence : parité et période (`cos(−x) → cos(x)`),
 			// `|−x| = |x|`, `||x|| = |x|`, `ln(exp(x))`, `exp(a)·exp(b)`. Ici seulement :
-			// dans `factoriser`, `exp-product` passerait avant la mise en facteur et
+			// dans `factored`, `exp-product` passerait avant la mise en facteur et
 			// détruirait le facteur commun (`exp(x)exp(x)+exp(x)`, revue du lot 3)
 			// Valeurs remarquables (`cos(π/3) = 1/2`) : une identité enseignée, donc ici,
 			// avec son étape, jamais dans `tidy` (S4, chantier valeurs-remarquables)
@@ -385,16 +382,16 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['division-same', 'fractions'],
 	['constant-division', 'fractions'],
 
-	// `auto` : fraction de polynômes (chantier simplify-carte § 33, Q4)
+	// `cleanest` : fraction de polynômes (chantier simplify-carte § 33, Q4)
 	['fraction-factorise', 'factorisation'],
 	['fraction-cancel', 'fractions'],
 	['fraction-develop', 'distribution'],
-	// `auto` : A/A qui ne s'annule jamais, même dénominateur (chantier fusion-moteurs)
+	// `cleanest` : A/A qui ne s'annule jamais, même dénominateur (chantier fusion-moteurs)
 	['quotient-nonzero-self', 'fractions'],
 	['same-denominator', 'fractions'],
 	['same-denominator-merge', 'fractions'],
 	['same-denominator-numerator', 'combinaison-termes-semblables'],
-	// `auto` : calcul de nombres (outil 122, `number-calculation.ts`)
+	// `cleanest` : calcul de nombres (outil 122, `number-calculation.ts`)
 	['complex-conjugate', 'fractions'],
 	['complex-conjugate-denominator', 'combinaison-termes-semblables'],
 	['complex-divide', 'fractions'],
@@ -402,7 +399,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['rationalize-compute-denominator', 'radicaux'],
 	['rationalize-finish', 'radicaux'],
 	['inverse-trig-remarkable-value', 'identites-trig'],
-	// tidy-side steps (`reduire` et `auto`, chantier simplify-carte § 33)
+	// tidy-side steps (`reduced` et `cleanest`, chantier simplify-carte § 33)
 	['tidy-fold-numbers', 'combinaison-termes-semblables'],
 	['tidy-terms', 'combinaison-termes-semblables'],
 	['tidy-collect-like-terms', 'combinaison-termes-semblables'],

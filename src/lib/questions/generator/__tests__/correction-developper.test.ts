@@ -1,8 +1,8 @@
 /**
- * Correction d'exercice générée — l'intention `developper` (option B, 2026-10-14)
+ * Correction d'exercice générée — l'intention `expanded` (option B, 2026-10-14)
  *
  * Décision de David : une intention, une seule rédaction. Une correction
- * `generatedSteps: { kind: 'simplify', intent: 'developper' }` montre à l'élève
+ * `generatedSteps: { kind: 'simplify', intent: 'expanded' }` montre à l'élève
  * les étapes de `writeExpandSteps`, celles du « Comment ? » de `.développer`
  * dans l'atelier — jamais la trace du pipeline (produits collés « 2x1 », la
  * même ligne répétée, la distribution cachée sous « On regroupe les termes
@@ -49,7 +49,7 @@ function instanceOf({
 			generatedSteps: {
 				kind: 'simplify',
 				expression,
-				intent: 'developper',
+				intent: 'expanded',
 				...(options && { options })
 			}
 		}

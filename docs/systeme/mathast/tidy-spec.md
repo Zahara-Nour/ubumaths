@@ -559,7 +559,7 @@ _Vérifié le 2026-12-08._
   regarde jamais `tidy`.
 - `pedagogical-simplify` applique ses règles (phase A), puis met au propre
   par `tidy` en racontant ses gestes (`tidyAsSteps`, `reduce-steps.ts`, intentions
-  `reduire` et `auto`).
+  `reduced` et `cleanest`).
 - `simplify` est appelée par la console de mathAST (`cli/core/`), la conduite
   (`conduite/line.ts`) et le développement de Taylor (`taylor/expand.ts`) ;
   `simplifyExact` (géométrie) passe par `evaluate`, pas par `simplify`.
@@ -699,7 +699,7 @@ _Vérifié le 2026-12-08._
 `simplify` (§B), `pedagogical-simplify` (§F), l'Atelier (`src/lib/atelier/`), `solve`
 (`pedagogical-solve`), les variations, les limites, la réciproque, l'intégration (forme
 de classe, valeur interdite), les dérivées des corrections (`withTidyStep`, par
-`finalDerivative` : `tidy` autour de la politique `auto`), le REPL (`cli/`),
+`finalDerivative` : `tidy` autour de la politique `cleanest`), le REPL (`cli/`),
 l'évaluation (`eval/`), la génération des questions (`questions/generator/`, ubumark),
 la lecture de la valeur d'une grandeur (`questions/units/parser.ts`).
 

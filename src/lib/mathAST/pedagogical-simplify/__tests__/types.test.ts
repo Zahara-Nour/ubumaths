@@ -16,7 +16,7 @@ import {
 	type PedagogicalSimplifyOptions,
 	type PedagogicalSimplifyResult,
 	type PedagogicalSimplifyStep,
-	type SimplifyIntent
+	type RewriteToward
 } from '../types';
 
 describe('pedagogical-simplify/types — sentinels', () => {
@@ -68,12 +68,10 @@ describe('pedagogical-simplify/types — PedagogicalSimplifyNotImplemented', () 
 });
 
 describe('pedagogical-simplify/types — type surface', () => {
-	it('SimplifyIntent has 4 valid string values', () => {
-		const intents: SimplifyIntent[] = ['factoriser', 'developper', 'reduire', 'auto'];
+	it('RewriteToward has 4 valid string values', () => {
+		const intents: RewriteToward[] = ['factored', 'expanded', 'reduced', 'cleanest'];
 		expect(intents).toHaveLength(4);
-		expectTypeOf<SimplifyIntent>().toEqualTypeOf<
-			'factoriser' | 'developper' | 'reduire' | 'auto'
-		>();
+		expectTypeOf<RewriteToward>().toEqualTypeOf<'factored' | 'expanded' | 'reduced' | 'cleanest'>();
 	});
 
 	it('PedagogicalSimplifyCategory matches ALL_PEDAGOGICAL_SIMPLIFY_CATEGORIES element type', () => {
@@ -85,15 +83,15 @@ describe('pedagogical-simplify/types — type surface', () => {
 		expect(ALL_PEDAGOGICAL_SIMPLIFY_CATEGORIES).toContain(sample);
 	});
 
-	it('PedagogicalSimplifyOptions makes intent and schoolLevel required', () => {
-		// @ts-expect-error — intent is required
+	it('PedagogicalSimplifyOptions makes toward and schoolLevel required', () => {
+		// @ts-expect-error — toward is required
 		const _missingIntent: PedagogicalSimplifyOptions = { schoolLevel: 'lycee' };
 
 		// @ts-expect-error — schoolLevel is required
-		const _missingSchool: PedagogicalSimplifyOptions = { intent: 'reduire' };
+		const _missingSchool: PedagogicalSimplifyOptions = { toward: 'reduced' };
 
-		const _ok: PedagogicalSimplifyOptions = { intent: 'reduire', schoolLevel: 'lycee' };
-		expect(_ok.intent).toBe('reduire');
+		const _ok: PedagogicalSimplifyOptions = { toward: 'reduced', schoolLevel: 'lycee' };
+		expect(_ok.toward).toBe('reduced');
 		expect(_ok.schoolLevel).toBe('lycee');
 	});
 

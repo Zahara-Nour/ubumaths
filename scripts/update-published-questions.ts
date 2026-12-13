@@ -31,8 +31,8 @@
  *          resoudre-graphique-droite-3, somme-vecteurs-2de, triangle-cm-6, blockly-6-210,
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
- *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp,
- *          geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3
+ *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
+ *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -342,6 +342,27 @@ const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
 	'6cd78094-1036-4f05-9846-f57a5e51b068' // 2de « Raisonner par disjonction des cas »
 ];
 
+/** Chantier series-seconde-calcul (2026-12-13) : erreurs prévues des 16 modèles publiés repris dans les séries du
+ *  calcul algébrique (2de). Seuls `expectedErrors` et `testSpecs` changent. */
+const SERIES_2DE_CALCUL: readonly string[] = [
+	'1bb39e2d-4b9c-4fe2-b434-bfc06894f871', // 2 « Affectation en langage naturel et en Python »
+	'33d8874a-8443-4323-8a87-000f0a8dba41', // 2 « Calculer avec des écritures fractionnaires »
+	'37ef27bc-d17f-4dd2-8825-2a655032b676', // 2 « Simplifier la racine carrée d'un carré »
+	'3cacefc5-59a1-498e-a453-fc25369110f9', // 2 « Boucle non bornée (while) »
+	'610a25fb-c317-4790-857b-6f9dd3b91648', // 2 « Choisir la forme adaptée d'une expression »
+	'b1e27739-f316-47b0-b820-989d5b94af10', // 2 « Réduire une racine carrée »
+	'bcc687bb-7552-408e-9577-b5393aedb465', // 2 « Première puissance qui dépasse un seuil, en Python »
+	'bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c', // 3 « Programmes de calcul équivalents »
+	'bfdb42c0-5157-458b-b3f9-00e4deac849c', // 2 « Séquence d'instructions »
+	'c1c9cfc3-ff82-4d7d-9df8-d32853a59bee', // 2 « Application numérique d'une formule »
+	'd7aa3f33-53fb-4529-98da-c8a64a3f0281', // 2 « Exprimer une variable en fonction de l'autre »
+	'ec690625-2ca4-443e-ac1f-563c99219df6', // 2 « Isoler une grandeur dans une formule »
+	'efd6bdb4-5347-455d-9293-1ede6b1cebfe', // 2 « Démontrer que √(ab) = √a × √b »
+	'f44a9209-32b5-467a-a2c2-2569b00f787d', // 2 « Développer $(a+b+c)^2$ »
+	'f57c0a5a-c76f-402d-8c94-49718f112ac2', // 2 « Réduire une expression avec des racines carrées »
+	'f5cc8558-5bca-437a-beef-e79d0f141b88' // 2 « Développer $(a+b)^3$ »
+];
+
 /** Chantier series-1spe-geometrie-reperee (2026-12-13) : erreurs prévues des 21 modèles publiés repris dans les
  *  séries de la géométrie repérée (1re spé, Préparation de 2de). Seuls `expectedErrors` et `testSpecs` changent. */
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
@@ -498,6 +519,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
 		cibles: SERIES_2DE_ARITHMETIQUE
+	},
+	'series-2de-calcul': {
+		dossier: 'scripts/questions/2-series-calcul-publies',
+		cibles: SERIES_2DE_CALCUL
 	},
 	'binomiale-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-binomiale-erreurs',

@@ -4,7 +4,7 @@
  * 2026-10-14).
  *
  * PR 1 : la réponse. PR 2 : le « Comment ? » (section E de la phase 0) — les
- * étapes que rendait l'intention `developper` n'étaient pas montrables (produits
+ * étapes que rendait l'intention `expanded` n'étaient pas montrables (produits
  * collés « 2x1 », la même ligne jusqu'à 13 fois, distribution cachée) ; elles
  * sont rédigées par `pedagogical-simplify/expand-steps.ts`. Les tests lisent ce
  * que l'élève VOIT : le titre et l'image (la ligne « = … » sous le titre).

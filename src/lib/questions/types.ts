@@ -1622,16 +1622,17 @@ export type GeneratedSteps =
 			/** Template expression to simplify. */
 			readonly expression: string;
 			/**
-			 * Required pedagogical intent — drives rule selection.
-			 * - `'factoriser'` : push toward factored form
-			 * - `'developper'` : push toward expanded form
-			 * - `'reduire'`    : tidy up (like terms, fractions, radicals,
-			 *                    identities) — no factoring/expansion
-			 * - `'auto'`       : `reduire` + polynomial fractions simplified
-			 *                    (factoring shown, never kept) + expansion only
-			 *                    if shorter (chantier simplify-carte § 33)
+			 * Required form the expression is rewritten toward — drives rule
+			 * selection (`RewriteToward`, ADR 0007).
+			 * - `'factored'` : push toward factored form
+			 * - `'expanded'` : push toward expanded form
+			 * - `'reduced'`  : tidy up (like terms, fractions, radicals,
+			 *                  identities) — no factoring/expansion
+			 * - `'cleanest'` : `reduced` + polynomial fractions simplified
+			 *                  (factoring shown, never kept) + expansion only
+			 *                  if shorter (chantier simplify-carte § 33)
 			 */
-			readonly intent: 'factoriser' | 'developper' | 'reduire' | 'auto';
+			readonly intent: 'factored' | 'expanded' | 'reduced' | 'cleanest';
 			/** Variable hint for descriptions (e.g. `'x'`, `'t'`). */
 			readonly variable?: string;
 			/** Override school-level default for trig identities. */

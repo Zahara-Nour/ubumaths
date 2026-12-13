@@ -45,7 +45,7 @@ import {
 	PedagogicalIntegrationRenderer
 } from '#lib/mathAST/pedagogical-integration/index.ts';
 import type { IntegrationSchoolLevel } from '#lib/mathAST/pedagogical-integration/index.ts';
-import { generatePedagogicalSimplifySteps } from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
+import { rewrite } from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
 import { PedagogicalSimplifyRenderer } from '#lib/mathAST/pedagogical-simplify/renderer.ts';
 import {
 	explainExpansion,
@@ -53,7 +53,7 @@ import {
 } from '#lib/mathAST/pedagogical-simplify/expand-explained.ts';
 import {
 	PedagogicalSimplifyNotImplemented,
-	type SimplifyIntent
+	type RewriteToward
 } from '#lib/mathAST/pedagogical-simplify/types.ts';
 import {
 	dispatchPedagogicalLimit,
@@ -190,7 +190,7 @@ export function generateCorrection(
 			case 'simplify':
 				renderedSteps = renderSimplify({
 					expression: generatedSteps.expression,
-					intent: generatedSteps.intent,
+					toward: generatedSteps.intent,
 					variable: generatedSteps.variable,
 					enableTrig: generatedSteps.enableTrig,
 					enableLogExp: generatedSteps.enableLogExp,
@@ -780,7 +780,7 @@ function renderIntegrate({
 
 interface SimplifyDispatch {
 	readonly expression: string;
-	readonly intent: SimplifyIntent;
+	readonly toward: RewriteToward;
 	readonly variable?: string;
 	readonly enableTrig?: boolean;
 	readonly enableLogExp?: boolean;
@@ -794,7 +794,7 @@ interface SimplifyDispatch {
 
 function renderSimplify({
 	expression,
-	intent,
+	toward,
 	variable,
 	enableTrig,
 	enableLogExp,
@@ -807,8 +807,8 @@ function renderSimplify({
 	const node = parseExpression(expression, instance, cleanCoefficients);
 	if (node === null) return null;
 
-	// `developper` : la rédaction partagée avec l'atelier, jamais la trace du pipeline
-	if (intent === 'developper') {
+	// `expanded` : la rédaction partagée avec l'atelier, jamais la trace du pipeline
+	if (toward === 'expanded') {
 		return renderExpansion(node, {
 			schoolLevel,
 			verbosity,
@@ -818,8 +818,8 @@ function renderSimplify({
 
 	let result;
 	try {
-		result = generatePedagogicalSimplifySteps(node, {
-			intent,
+		result = rewrite(node, {
+			toward,
 			schoolLevel,
 			variable,
 			enableTrig,
@@ -851,7 +851,7 @@ interface ExpansionDispatch {
 }
 
 /**
- * `kind: 'simplify'`, `intent: 'developper'` : les étapes rédigées comme au
+ * `kind: 'simplify'`, `intent: 'expanded'` : les étapes rédigées comme au
  * tableau par `explainExpansion` — exactement le « Comment ? » de `.développer`
  * dans l'atelier (décision de David du 2026-10-14, option B : une intention,
  * une seule rédaction). `summarized` montre la version résumée (chaque ligne
