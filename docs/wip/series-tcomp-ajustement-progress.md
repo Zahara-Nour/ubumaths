@@ -217,6 +217,14 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/scripts/update-published-questions.ts --lot ajustement-erreurs-tcomp --publier
 ```
 
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a lancé `create-questions --publier` : 20 brouillons créés (vérifiés en prod : 20 `draft`, aucun rangé) ;
+  ids commités sur la branche `feat/series-tcomp-ajustement-rangement`.
+- `migration-rangement.ts` : 20 « rangé », aucun refus → `20261213212032_questions_tcomp_series_ajustement_rangement_tags.sql`.
+  `migrations-rangement-tags.test.ts` : vert avec (625 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
+  personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition et page à cocher.
@@ -224,3 +232,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 - 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree `series-tcomp-ajustement` ouvert.
 - 2026-12-13 : lot écrit (20 neufs, 113 erreurs prévues sur 18 publiés), vérifié, PR ouverte.
 - 2026-12-13 : #4031 mergée ; worktree `series-tcomp-ajustement-rangement` ouvert.
+- 2026-12-13 : 20 brouillons créés en prod par David ; migration de rangement écrite, test rouge sans, vert avec.
