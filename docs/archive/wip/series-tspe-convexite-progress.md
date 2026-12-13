@@ -40,7 +40,7 @@ composition.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-tspe-convexite-composition.py`](questions/series-tspe-convexite-composition.py).
+Données : [`questions/series-tspe-convexite-composition.py`](../../wip/questions/series-tspe-convexite-composition.py).
 Page à cocher, une fiche par série : https://claude.ai/artifact/ALNxZw4P99qQFa8RN5EXtv (capacité `db`).
 
 | Partie               | Groupe                         | Notion                  | Types                                    |
