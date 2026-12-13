@@ -336,20 +336,21 @@ export function completionSerie(
 	if (!Array.isArray(baseItems)) return { refus: 'composition illisible en base' };
 	const base = baseItems.map(cleItem);
 	const ajouts: { place: number; modele: string }[] = [];
-	let suivant = 0;
-	for (const [place, item] of fichier.items.entries()) {
-		// Le premier modèle de la base pas encore retrouvé : il doit venir avant tout autre
-		if (suivant < base.length && cleItem(versLigneSerie(item)) === base[suivant]) {
-			suivant++;
+	// Sans ambiguïté : le fichier refuse un modèle présent deux fois dans une série
+	let restant = base.length;
+	for (let place = fichier.items.length - 1; place >= 0; place--) {
+		const item = fichier.items[place];
+		if (restant > 0 && cleItem(versLigneSerie(item)) === base[restant - 1]) {
+			restant--;
 			continue;
 		}
-		ajouts.push({ place, modele: item.modele ?? item.templateId });
+		ajouts.unshift({ place, modele: item.modele ?? item.templateId });
 	}
-	if (suivant < base.length) {
-		const manquant = baseItems[suivant] as { templateId?: unknown };
+	if (restant > 0) {
+		const manquant = baseItems[restant - 1] as { templateId?: unknown };
 		return {
 			refus:
-				`le modèle n° ${suivant + 1} de la base (${String(manquant?.templateId ?? '?')}) ` +
+				`le modèle n° ${restant} de la base (${String(manquant?.templateId ?? '?')}) ` +
 				`n'est plus dans le fichier à sa place ni avec ses réglages : seuls des ajouts sont faits`
 		};
 	}

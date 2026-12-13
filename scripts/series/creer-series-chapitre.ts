@@ -95,6 +95,9 @@ const TABLES_DE_SECTION = [
 	'chapter_series'
 ] as const;
 
+/** Code de l'erreur du trigger `series_lock_guard` (série d'une évaluation commencée) */
+const SERIE_VERROUILLEE = 'UBS01';
+
 // Functions
 
 function hoteDe(url: string | undefined): string {
@@ -505,16 +508,33 @@ async function main(): Promise<number> {
 			}
 			creees++;
 		} else if (aCompleter.has(i)) {
-			// Outil n° 123 : la composition du fichier, qui ne fait qu'ajouter à celle de la base
-			const { data, error } = await supabase
+			// Outil n° 123 : la composition du fichier, qui ne fait qu'ajouter à celle de la base.
+			// Relue juste avant : une retouche faite dans l'appli depuis le plan n'est pas écrasée
+			const { data: lue, error: lueError } = await supabase
 				.from('series')
-				.update({ items: champs(s).items })
+				.select('items')
 				.eq('id', serieId)
-				.select('id');
-			if (error) throw new Error(`${s.title} : complément impossible — ${error.message}`);
-			if (!data || data.length !== 1) throw new Error(`${s.title} : complément sans effet`);
-			completees++;
-			console.log(`✅ ${s.title} : complétée`);
+				.single();
+			if (lueError) throw new Error(`${s.title} : relecture impossible — ${lueError.message}`);
+			const encore = completionSerie(lue.items, s);
+			if ('refus' in encore || encore.ajouts.length === 0) {
+				console.warn(`⚠️  ${s.title} : changée depuis le plan, non complétée`);
+			} else {
+				const { data, error } = await supabase
+					.from('series')
+					.update({ items: champs(s).items })
+					.eq('id', serieId)
+					.select('id');
+				if (error?.code === SERIE_VERROUILLEE) {
+					// Séance commencée depuis le plan : la série reste telle quelle, le lot continue
+					console.warn(`⚠️  ${s.title} : verrouillée depuis le plan, non complétée`);
+				} else {
+					if (error) throw new Error(`${s.title} : complément impossible — ${error.message}`);
+					if (!data || data.length !== 1) throw new Error(`${s.title} : complément sans effet`);
+					completees++;
+					console.log(`✅ ${s.title} : complétée`);
+				}
+			}
 		}
 
 		// 2. Rattacher au modèle de chapitre
