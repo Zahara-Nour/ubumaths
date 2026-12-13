@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3777 (PR 2, tri en prod : mergée, pas encore en prod)._
+_Mis à jour le 2026-12-13, PR 3 (navigation) ouverte._
 
-- **État** : PR 1 (#3770) et PR 2 (#3777) mergées, pas en prod. En prod au prochain `deploy:prod` :
-  seules la carte, `systeme/` et `pratiques/` revérifiées (`verifie:`) et `adr/` ; date sous le titre ;
-  `virtual:docs-index` (titres au build). Hors liste : `systeme/programmes/*`, `base-de-donnees-tables.md`.
-  · **Prochaine action** : PR 3 — navigation : recherche dans le texte côté serveur (titre + phrase
-  trouvée, Q3) ; au téléphone, texte d'abord + bouton « Sommaire » par-dessus (Q4). Worktree neuf.
-  · **En attente de David** : programmes (L21) : méthode, ou hors prod ? `base-de-donnees-tables`
-  affichée d'office ? `couvre:` pour les pratiques qui n'ont que `verifie:` ? Spec des Palotins (L09) ?
-  `db:neuf` ? D47 ? D49 (IP des élèves, services absents du registre) ? V264 (confidentialité : cookies
-  httpOnly, âge 11-18 ans) ? V265 (carnet assigné en lecture seule) ? L174 (tout prof lit tout
-  `audit_logs`) ? Retrait des worktrees `…-lots` à `…-lots4` (liste `ask`).
-  · **Pièges** : `stash@{0}` « lint-staged automatic backup » pas à moi, laissé tel quel.
+- **État** : PR 1 (#3770) et PR 2 (#3777) en prod (v0.150.0) ; PR 3 (recherche dans le texte,
+  « Sommaire » au téléphone, tables de la base publiées) ouverte, branche
+  `feat/page-documentation-navigation`. Décisions du 2026-12-13 plus bas (« je suis tes recos »).
+  · **Prochaine action** : merger la PR 3 au vert ; puis clôture du chantier (versement, journal
+  archivé) après vérification du découpage. Plus tard : revérifier `systeme/programmes/arbre-des-notions.md`.
+  · **En attente de David** : `db:neuf` (quand il veut) ; retrait des worktrees `…-lots` à
+  `…-lots4` (`git worktree remove --force`, liste `ask`) : leur contenu est sur `main`, vérifié
+  fichier par fichier le 2026-12-13.
+  · **Pièges** : `stash@{0}` « lint-staged automatic backup » pas à moi ; dépôt principal partagé :
+  un fichier modifié non commité bloque le `pull --rebase` des autres sessions.
 
 ## Demande de David (2026-12-08)
 
@@ -165,3 +164,38 @@ dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent t
   « signaler » / « comptes fictifs » vertes sur le build ; `pnpm voir` : doc datée sous son titre,
   doc de `wip/` en 404, accueil sans erreur. Revue `code-reviewer` : tests qui dépendaient de docs
   précises réécrits, date invalide (`2026-13-45`) non affichée.
+
+## Décisions du 2026-12-13 — « je suis tes recos » sur les questions en attente
+
+- **Programmes (L21)** : hors prod, sans revérification (contenu officiel ; la source qui fait foi
+  est le BO du dépôt). Seule `systeme/programmes/arbre-des-notions.md` pourra être revérifiée à part.
+- **`base-de-donnees-tables.md`** : publiée d'office, « Générée depuis les migrations » sous le
+  titre (PR 3).
+- **`couvre:` des pratiques** : ajouté là où une pratique cite des scripts précis
+  (`alertes-machine`, `core-web-vitals`, `tests`) ; `procedure-restauration` ne cite aucun fichier de
+  code ; les règles de travail (`claude-md-pourquoi`, `qualite`, `rls-echecs-silencieux`,
+  `shtam-articles`) restent sans. Commit de doc sur `main`.
+- **Spec des Palotins (L09)** : déjà réglée par L96 (section finale « Spécifié, jamais construit »).
+- **`db:neuf`** : geste de David, quand il veut.
+- **D47** : clos, faux écart (fonction et table supprimées par `20261016103000`).
+- **D49, V264, V265, L174** : décisions écrites dans l'état de chaque ligne du registre ; ils passent
+  par `/prendre-lot`.
+- **Worktrees `…-lots` à `…-lots4`** : 0 commit hors `main` ; chaque fichier modifié retrouvé dans
+  l'historique de `main`, sauf 5 dont l'écart est de l'alignement de tableaux ou du texte réécrit
+  depuis par des lots plus récents. Retrait sans perte.
+
+## PR 3 — navigation (2026-12-13, branche `feat/page-documentation-navigation`)
+
+- Recherche dans le texte, côté serveur (`src/lib/server/doc-search.ts`) : titre, chemin et texte
+  des docs publiées, sans accents ni majuscules, en-tête YAML exclu ; résultat = titre, chemin,
+  première phrase trouvée (markdown retiré, mot surligné), nombre de passages ; 30 au plus.
+  L'ancien filtre de la navigation (`filterDocCategories`) est retiré : la navigation n'est plus filtrée.
+- Téléphone et tablette (< `lg`) : texte d'abord, bouton « Sommaire » collé en haut, navigation dans
+  un panneau à gauche (`DocsNav.svelte`, partagé avec la colonne du grand écran). Le panneau est fermé
+  AVANT la navigation : fermé après, il rendait la position de défilement d'avant (vu en essai).
+- Le bouton flottant de bas de page était caché sous le bouton de signalement de bug : déplacé en haut.
+- `systeme/base-de-donnees-tables.md` publiée (`GENERATED_DOCS`).
+- Vérifié : tests (doc-search 13, doc-index, docs-scanner, markdown-parser : 65 verts),
+  `check:incremental` 0 erreur ; `pnpm voir` (iPhone et ordi, compte admin) : résultats, doc générée,
+  0 erreur de console ; parcours Playwright au téléphone : Sommaire ouvert, recherche depuis le
+  panneau, clic sur une doc, page en haut (`scrollY` 0), panneau fermé.

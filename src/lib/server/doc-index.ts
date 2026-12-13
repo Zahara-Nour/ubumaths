@@ -6,7 +6,9 @@
  * Règle (chantier page-documentation, décisions du 2026-12-08) : seules la carte (`README.md`),
  * `systeme/`, `pratiques/` et `adr/` sont embarquées ; une doc de `systeme/` ou de `pratiques/`
  * n'est publiée qu'une fois revérifiée contre le code (`verifie:` dans son en-tête) ; une ADR
- * l'est toujours (une décision a un statut, elle ne se revérifie pas).
+ * l'est toujours (une décision a un statut, elle ne se revérifie pas). Une doc générée depuis le
+ * code (`GENERATED_DOCS`) est publiée d'office : elle est juste par construction (décision du
+ * 2026-12-13).
  */
 import { posix } from 'node:path';
 
@@ -23,6 +25,8 @@ export interface DocIndexEntry {
 	key: string;
 	title: string;
 	verifie: string | null;
+	/** Générée depuis le code (`GENERATED_DOCS`) : publiée sans `verifie:`. */
+	generated?: true;
 }
 
 // Constantes
@@ -32,6 +36,12 @@ export const EMBEDDED_DIRS = ['systeme', 'pratiques', 'adr'] as const;
 
 /** Dossiers dont une doc n'est publiée qu'avec `verifie:`. */
 const VERIFIED_ONLY_DIRS: readonly string[] = ['systeme', 'pratiques'];
+
+/**
+ * Docs produites par un script, jamais à la main : `base-de-donnees-tables.md` vient de
+ * `scripts/generate-db-doc.ts` (`pnpm db:types`), et la CI vérifie qu'elle suit les migrations.
+ */
+const GENERATED_DOCS: readonly string[] = ['systeme/base-de-donnees-tables.md'];
 
 const MAP_KEY = 'README.md';
 
@@ -52,7 +62,11 @@ export function isEmbeddedDoc(key: string): boolean {
 function isPublished(key: string, frontmatter: DocFrontmatter): boolean {
 	if (!isEmbeddedDoc(key)) return false;
 	const dir = key.split('/')[0];
-	return !VERIFIED_ONLY_DIRS.includes(dir) || frontmatter.verifie !== null;
+	return (
+		!VERIFIED_ONLY_DIRS.includes(dir) ||
+		frontmatter.verifie !== null ||
+		GENERATED_DOCS.includes(key)
+	);
 }
 
 /** Sépare l'en-tête YAML (`couvre:`, `verifie:`) du texte de la doc. */
@@ -100,7 +114,9 @@ export function buildDocIndex(files: Iterable<{ key: string; content: string }>)
 	for (const { key, content } of files) {
 		const { frontmatter, body } = splitFrontmatter(content);
 		if (!isPublished(key, frontmatter)) continue;
-		index.push({ key, title: docTitle(body, key), verifie: frontmatter.verifie });
+		const entry: DocIndexEntry = { key, title: docTitle(body, key), verifie: frontmatter.verifie };
+		if (GENERATED_DOCS.includes(key)) entry.generated = true;
+		index.push(entry);
 	}
 	return index.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }

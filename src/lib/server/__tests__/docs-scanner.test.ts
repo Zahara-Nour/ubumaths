@@ -1,15 +1,16 @@
 /**
- * Doc de l'admin : rubriques rangées d'après les vrais dossiers de `docs/`, et
- * recherche qui filtre sur le titre et le chemin (V116).
+ * Doc de l'admin : rubriques rangées d'après les vrais dossiers de `docs/`, lecture des docs
+ * publiées, recherche dans leur texte (la recherche elle-même : `doc-search.test.ts`).
  */
 import { describe, expect, it } from 'vitest';
 import { DOC_INDEX } from 'virtual:docs-index';
 import {
 	docCategories,
 	docCategoryName,
+	docIsGenerated,
 	docVerifiedOn,
-	filterDocCategories,
 	readDocFile,
+	searchPublishedDocs,
 	orderDocCategories,
 	resolveDocPath,
 	type DocCategory
@@ -63,41 +64,6 @@ describe('docCategoryName', () => {
 
 	it('une rubrique inconnue garde le nom de son dossier, avec une capitale', () => {
 		expect(docCategoryName('ref')).toBe('Ref');
-	});
-});
-
-describe('filterDocCategories', () => {
-	const categories = [
-		category('systeme', [
-			{ path: 'base-de-donnees.md', title: 'Base de données' },
-			{ path: 'serveur.md', title: 'Serveur' }
-		]),
-		category('pratiques', [{ path: 'rls-echecs-silencieux.md', title: 'Les refus silencieux' }])
-	];
-
-	it('sans recherche : tout', () => {
-		expect(filterDocCategories(categories, null)).toEqual(categories);
-		expect(filterDocCategories(categories, '  ')).toEqual(categories);
-	});
-
-	it('garde les docs dont le titre contient le texte, sans tenir compte des accents ni de la casse', () => {
-		const result = filterDocCategories(categories, 'DONNEES');
-		expect(result.map((c) => c.path)).toEqual(['systeme']);
-		expect(result[0].docs.map((d) => d.path)).toEqual(['base-de-donnees.md']);
-	});
-
-	it('garde les docs dont le chemin contient le texte', () => {
-		const result = filterDocCategories(categories, 'rls');
-		expect(result.map((c) => c.path)).toEqual(['pratiques']);
-	});
-
-	it('cherche aussi dans le nom de la rubrique', () => {
-		const result = filterDocCategories(categories, 'pratiques/rls');
-		expect(result[0].docs.map((d) => d.path)).toEqual(['rls-echecs-silencieux.md']);
-	});
-
-	it('rien ne correspond : aucune rubrique', () => {
-		expect(filterDocCategories(categories, 'introuvable')).toEqual([]);
 	});
 });
 
@@ -169,5 +135,22 @@ describe('resolveDocPath : une adresse de la page → une doc ou un dossier', ()
 		expect(resolveDocPath('', keys)).toBeNull();
 		expect(resolveDocPath('../package', keys)).toBeNull();
 		expect(resolveDocPath('systeme/../../.env', keys)).toBeNull();
+	});
+});
+
+describe('searchPublishedDocs : recherche dans les vraies docs publiées', () => {
+	it('trouve un texte des docs, avec la phrase trouvée, et rien hors des docs publiées', async () => {
+		const { results, total } = await searchPublishedDocs('pnpm db:types');
+		expect(total).toBeGreaterThan(0);
+		expect(results.some((result) => result.excerpt?.match === 'pnpm db:types')).toBe(true);
+		const published = new Set(DOC_INDEX.map((entry) => entry.key));
+		expect(results.filter((result) => !published.has(result.key))).toEqual([]);
+	});
+});
+
+describe('docIsGenerated', () => {
+	it('la doc des tables de la base, et elle seule parmi ces deux', () => {
+		expect(docIsGenerated('systeme/base-de-donnees-tables.md')).toBe(true);
+		expect(docIsGenerated('systeme/base-de-donnees.md')).toBe(false);
 	});
 });
