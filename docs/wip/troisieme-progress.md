@@ -142,22 +142,22 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 
 ## Chapitres de l'année
 
-| #   | Chapitre                        | Séries  | Chantier                        |
-| --- | ------------------------------- | ------- | ------------------------------- |
-| 1   | Fractions                       | ✅ 14   | `series-3e-fractions`           |
-| 2   | Puissances                      | ✅ 15   | `series-3e-puissances`          |
-| 3   | Théorème de Thalès              | ✅ 12   | `series-3e-thales`              |
-| 4   | Développer et factoriser        | ✅ 21   | `series-3e-calcul-litteral`     |
-| 5   | Notion de fonction              | à faire | `series-3e-fonctions`           |
-| 6   | Médiane et quartiles            | à faire | `series-3e-statistiques`        |
-| 7   | Fonctions linéaires             | à faire | `series-3e-fonctions-lineaires` |
-| 8   | Équations et inéquations        | à faire | `series-3e-equations`           |
-| 9   | Translations et vecteurs        | à faire | `series-3e-vecteurs`            |
-| 10  | Fonctions affines               | à faire | `series-3e-fonctions-affines`   |
-| 11  | Trigonométrie                   | à faire | `series-3e-trigonometrie`       |
-| 12  | Racine carrée et fonction carré | à faire | `series-3e-racine-carree`       |
-| 13  | Probabilités                    | à faire | `series-3e-probabilites`        |
-| 14  | Sphère et sections              | à faire | `series-3e-espace`              |
+| #   | Chapitre                        | Séries   | Chantier                        |
+| --- | ------------------------------- | -------- | ------------------------------- |
+| 1   | Fractions                       | ✅ 14    | `series-3e-fractions`           |
+| 2   | Puissances                      | ✅ 15    | `series-3e-puissances`          |
+| 3   | Théorème de Thalès              | ✅ 12    | `series-3e-thales`              |
+| 4   | Développer et factoriser        | ✅ 21    | `series-3e-calcul-litteral`     |
+| 5   | Notion de fonction              | en cours | `series-3e-fonctions`           |
+| 6   | Médiane et quartiles            | à faire  | `series-3e-statistiques`        |
+| 7   | Fonctions linéaires             | à faire  | `series-3e-fonctions-lineaires` |
+| 8   | Équations et inéquations        | à faire  | `series-3e-equations`           |
+| 9   | Translations et vecteurs        | à faire  | `series-3e-vecteurs`            |
+| 10  | Fonctions affines               | à faire  | `series-3e-fonctions-affines`   |
+| 11  | Trigonométrie                   | à faire  | `series-3e-trigonometrie`       |
+| 12  | Racine carrée et fonction carré | à faire  | `series-3e-racine-carree`       |
+| 13  | Probabilités                    | à faire  | `series-3e-probabilites`        |
+| 14  | Sphère et sections              | à faire  | `series-3e-espace`              |
 
 ## Préparations à revoir
 
