@@ -105,3 +105,41 @@ describe('TestModeDialog — Grand Prix (prof, ADR 0051)', () => {
 		expect(onSelect).not.toHaveBeenCalled();
 	});
 });
+
+describe('TestModeDialog — bataille contre le Czar (prof, ADR 0056)', () => {
+	it('pas de carte « Czar » sans `onCzar`', async () => {
+		await render(TestModeDialog, { open: true, onSelect: vi.fn() });
+		await tick();
+
+		expect(findButton('Bataille contre le Czar')).toBeUndefined();
+	});
+
+	it('la carte « Czar » ouvre sa fenêtre, sans lancer de forme ni de Grand Prix', async () => {
+		const onSelect = vi.fn();
+		const onGrandPrix = vi.fn();
+		const onCzar = vi.fn();
+		await render(TestModeDialog, { open: true, onSelect, onGrandPrix, onCzar });
+		await tick();
+
+		await click('Bataille contre le Czar');
+		expect(onCzar).toHaveBeenCalledTimes(1);
+		expect(onGrandPrix).not.toHaveBeenCalled();
+		expect(onSelect).not.toHaveBeenCalled();
+	});
+
+	it('que des cartes de cours : les deux jeux de classe sont indisponibles, raison montrée', async () => {
+		const onCzar = vi.fn();
+		await render(TestModeDialog, {
+			open: true,
+			onSelect: vi.fn(),
+			onGrandPrix: vi.fn(),
+			onCzar,
+			classGameDisabledReason: 'Que des cartes de cours : elles ne se corrigent pas'
+		});
+		await tick();
+
+		expect(findButton('Bataille contre le Czar')?.disabled).toBe(true);
+		expect(findButton('Grand Prix')?.disabled).toBe(true);
+		expect(document.getElementById('czar-indisponible')?.textContent).toMatch(/cartes de cours/);
+	});
+});

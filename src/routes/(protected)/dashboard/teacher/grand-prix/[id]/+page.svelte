@@ -331,7 +331,7 @@
 			</div>
 		{:else if view === 'review'}
 			<RaceQuestionsReview
-				raceId={board.raceId}
+				questionsUrl={`/api/grand-prix/${board.raceId}/questions`}
 				order={reviewOrder}
 				onOrderChange={(o) => (reviewOrder = o)}
 				onBack={() => (view = 'race')}

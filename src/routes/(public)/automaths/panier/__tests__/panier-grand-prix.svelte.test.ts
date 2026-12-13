@@ -127,18 +127,19 @@ describe('Panier — Grand Prix', () => {
 		}
 	});
 
-	it('que des cartes de cours : carte « Grand Prix » indisponible, et pourquoi', async () => {
+	it('que des cartes de cours : cartes « Grand Prix » et « Czar » indisponibles, et pourquoi', async () => {
 		await renderPanier('teacher', CLASSES, [
 			{ id: TEMPLATE_ID, type: 'course_card', title: 'Carte', options: { courseCard: true } }
 		]);
 		await page.getByRole('button', { name: 'Commencer' }).click();
 		await expect.element(grandPrixCard()).toBeDisabled();
-		await expect
-			.element(page.getByText('Que des cartes de cours : elles ne se corrigent pas'))
-			.toBeInTheDocument();
+		// Même raison sous la carte du Czar (ADR 0056)
+		expect(
+			page.getByText('Que des cartes de cours : elles ne se corrigent pas').elements()
+		).toHaveLength(2);
 	});
 
-	it('plus de 500 questions : carte « Grand Prix » indisponible, et pourquoi', async () => {
+	it('plus de 500 questions : cartes « Grand Prix » et « Czar » indisponibles, et pourquoi', async () => {
 		questionCart.clearCart();
 		for (let i = 0; i < 6; i++) {
 			questionCart.addToCart(`44444444-4444-4444-8444-44444444444${i}`, 99, 20);
@@ -146,9 +147,10 @@ describe('Panier — Grand Prix', () => {
 		await renderPanier('teacher', CLASSES);
 		await page.getByRole('button', { name: 'Commencer' }).click();
 		await expect.element(grandPrixCard()).toBeDisabled();
-		await expect
-			.element(page.getByText('Trop de questions pour une course : 500 au plus'))
-			.toBeInTheDocument();
+		// Même raison sous la carte du Czar (ADR 0056)
+		expect(
+			page.getByText('Trop de questions pour un jeu en classe : 500 au plus').elements()
+		).toHaveLength(2);
 	});
 
 	it('admin, élève, visiteur : pas de carte « Grand Prix »', async () => {

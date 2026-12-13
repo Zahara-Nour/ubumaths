@@ -10,7 +10,7 @@ couvre:
   - src/lib/config/dashboard-nav.ts
   - 'src/lib/components/navigation/**'
   - src/lib/navigation/resolve-path.ts
-verifie: 2026-12-08
+verifie: 2026-12-13
 ---
 
 # Tableaux de bord et navigation
@@ -119,11 +119,13 @@ Dans l'ordre :
    pas.
 4. **Tuile « Grand Prix »** vers `/grand-prix`, toujours visible : l'élève y tape le code affiché
    au tableau pour rejoindre la course lancée par son prof (cf. [grand-prix.md](grand-prix.md)).
+   Juste dessous, **tuile « Bataille contre le Czar »** vers `/czar`, de même pour la bataille
+   (cf. [bataille-czar.md](bataille-czar.md)).
 5. **Récompenses** (`RewardsBlock`) : gidouilles, bonus, cartes VIP, avertissements de la période
    en cours, lus dans le cache élève (`studentCache`), chargé au montage.
 
 Les listes de l'espace élève absentes de la barre latérale ont chacune une entrée : fiches et
-contrôles depuis « Mon travail », énigmes et Grand Prix depuis cet accueil. Il n'y a plus de liste « Mes
+contrôles depuis « Mon travail », énigmes, Grand Prix et bataille contre le Czar depuis cet accueil. Il n'y a plus de liste « Mes
 exercices » (`/dashboard/student/exercises`, retirée le 2026-11-26) : un exercice hors fiche
 s'ouvre par sa carte de « Mon travail » ou par un chapitre de cours.
 

@@ -1,6 +1,6 @@
 <!--
 @component
-Après la course (prof) : les questions auxquelles la classe a répondu, avec leur
+Après la course ou la bataille contre le Czar (prof) : les questions auxquelles la classe a répondu, avec leur
 réussite (« 4 justes sur 11 », sans nom). Deux ordres : les moins réussies
 d'abord (idée de David, 2026-12-10), ou l'ordre de la course. La correction se
 montre au clic (la carte se retourne) : la classe peut d'abord chercher.
@@ -21,13 +21,25 @@ montre au clic (la carte se retourne) : la classe peut d'abord chercher.
 	}
 
 	interface Props {
-		raceId: string;
+		/** Route des questions de la partie finie (`/api/grand-prix/<id>/questions`, `/api/czar/<id>/questions`) */
+		questionsUrl: string;
+		/** « course » ou « bataille » */
+		gameNoun?: string;
+		/** Bouton de retour à l'écran de fin */
+		backLabel?: string;
 		order: 'hardest' | 'race';
 		onOrderChange: (order: 'hardest' | 'race') => void;
 		onBack: () => void;
 	}
 
-	let { raceId, order, onOrderChange, onBack }: Props = $props();
+	let {
+		questionsUrl,
+		gameNoun = 'course',
+		backLabel = 'Revenir au podium',
+		order,
+		onOrderChange,
+		onBack
+	}: Props = $props();
 
 	let questions = $state<ReviewedQuestion[] | null>(null);
 	let failure = $state<string | null>(null);
@@ -45,7 +57,7 @@ montre au clic (la carte se retourne) : la classe peut d'abord chercher.
 	}
 
 	onMount(() => {
-		fetch(`/api/grand-prix/${raceId}/questions`)
+		fetch(questionsUrl)
 			.then(async (response) => {
 				const body: unknown = await response.json().catch(() => null);
 				if (!response.ok || !isReviewed(body)) {
@@ -78,9 +90,9 @@ montre au clic (la carte se retourne) : la classe peut d'abord chercher.
 			aria-pressed={order === 'race'}
 			onclick={() => onOrderChange('race')}
 		>
-			Dans l'ordre de la course
+			Dans l'ordre de la {gameNoun}
 		</Button>
-		<Button variant="outline" onclick={onBack}>Revenir au podium</Button>
+		<Button variant="outline" onclick={onBack}>{backLabel}</Button>
 	</div>
 	<div class="text-sm text-muted-foreground">
 		Les mêmes questions pour toute la classe. Retournez une carte pour montrer sa correction.
@@ -91,7 +103,7 @@ montre au clic (la carte se retourne) : la classe peut d'abord chercher.
 	{:else if !questions}
 		<p class="text-muted-foreground" aria-busy="true">Chargement des questions…</p>
 	{:else if questions.length === 0}
-		<p class="text-muted-foreground">Personne n'a répondu pendant cette course.</p>
+		<p class="text-muted-foreground">Personne n'a répondu pendant cette {gameNoun}.</p>
 	{:else}
 		{#if order === 'hardest' && shown.length === 0}
 			<p class="text-muted-foreground">

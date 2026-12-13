@@ -22,6 +22,7 @@
 	import SeriesLinkShare from '#lib/components/series/SeriesLinkShare.svelte';
 	import TestModeDialog from '#lib/components/test/TestModeDialog.svelte';
 	import GrandPrixLaunchDialog from '#lib/components/grand-prix/GrandPrixLaunchDialog.svelte';
+	import CzarLaunchDialog from '#lib/components/czar/CzarLaunchDialog.svelte';
 	import { countSeriesQuestions } from '#lib/types/evaluation.ts';
 	import type { SeriesWithUsage } from '#lib/types/evaluation.ts';
 	import type { TestMode } from '#lib/types/test.ts';
@@ -47,6 +48,8 @@
 	let launchOpen = $state(false);
 	/** Fenêtre du Grand Prix (prof seulement : course en classe, ADR 0051) */
 	let grandPrixOpen = $state(false);
+	/** Fenêtre de la bataille contre le Czar (prof seulement, ADR 0056) */
+	let czarOpen = $state(false);
 	/** Série dont la fenêtre « Partager » (lien, QR code) est ouverte */
 	let shareTarget = $state<SeriesWithUsage | null>(null);
 	let shareOpen = $state(false);
@@ -80,6 +83,11 @@
 	function handleGrandPrix() {
 		launchOpen = false;
 		grandPrixOpen = true;
+	}
+
+	function handleCzar() {
+		launchOpen = false;
+		czarOpen = true;
 	}
 
 	function handleOpenShare(series: SeriesWithUsage) {
@@ -284,11 +292,19 @@
 	bind:open={launchOpen}
 	onSelect={handleLaunch}
 	onGrandPrix={data.grandPrixClasses ? handleGrandPrix : undefined}
+	onCzar={data.grandPrixClasses ? handleCzar : undefined}
 />
 
 {#if data.grandPrixClasses}
 	<GrandPrixLaunchDialog
 		bind:open={grandPrixOpen}
+		source={launchTarget
+			? { kind: 'series', id: launchTarget.id, title: launchTarget.title }
+			: null}
+		classes={data.grandPrixClasses}
+	/>
+	<CzarLaunchDialog
+		bind:open={czarOpen}
 		source={launchTarget
 			? { kind: 'series', id: launchTarget.id, title: launchTarget.title }
 			: null}
