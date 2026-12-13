@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage proposé._
+_Mis à jour le 2026-12-13, ordre et structure validés._
 
-- **État** : relevé fait, découpage de l'année proposé (15 chapitres) · **Prochaine action** : validation 1
-  (ordre, structure, titres), puis script de création en prod · **En attente de David** : validation du
-  découpage et choix des titres · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur
+- **État** : ordre et structure validés (15 chapitres) ; script de création prêt (titres recommandés) · **Prochaine action** : David passe le script de création en prod,
+  puis relecture en lecture seule · **En attente de David** : choix des titres, puis
+  script de création · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur
   `main`).
 
 ---
@@ -42,7 +42,7 @@ Le BO (`src/lib/server/programmes/transcriptions/cycle-3/6-*.md`) et le livret d
 donnent ni durées ni ordre annuel (seulement des progressions à l'intérieur d'une notion). Le BO range les
 pourcentages sous « Les fractions » et dit que la pensée algébrique « irrigue l'ensemble du programme ».
 
-## Découpage proposé (2026-12-13, en attente de validation)
+## Découpage (ordre et structure validés par David le 2026-12-13, ch. 11 en chapitre à part)
 
 | #   | Période       | Titres proposés (1er = recommandé)                                                                                                                            | Contenu du BO                                                                                    | Sem. |
 | --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---- |
@@ -73,7 +73,7 @@ médiatrice (ch. 9) avant les triangles (somme des angles, cercle circonscrit) ;
 (conversions, base 60) ; probabilités (ch. 14) après les fractions ; géométrie et grandeurs intercalées entre les
 chapitres de nombres.
 
-## Choix de structure proposés
+## Choix de structure (validés)
 
 - Entiers et décimaux (26 points) coupé en trois : écrire et comparer (ch. 1), +, −, × (ch. 2), division (ch. 4).
 - Fractions (20 points) coupé en deux : sens et comparaison (ch. 5), calculs et pourcentages (ch. 8, comme le BO
