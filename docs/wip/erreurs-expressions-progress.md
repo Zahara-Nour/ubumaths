@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, ouverture (état des lieux, aucun code)._
 
-- **État** : chantier ouvert, **phase 0 pas commencée** · **Prochaine action** : créer le worktree `../ubumaths-wt-erreurs-expressions` (branche `feat/erreurs-expressions`), puis le relevé du § 3 · **En attente de David** : rien avant la phase 0 · **Pièges en cours** : partir des **réponses fausses réelles** des élèves, pas d'une liste d'erreurs imaginées ; ne pas refaire ce qui existe (§ 1) ; règle de `type-erreur` : on ne devine jamais entre deux · **Worktree / branche** : aucun pour l'instant
+- **État** : chantier ouvert, **phase 0 pas commencée** · **Prochaine action** : créer le worktree `../ubumaths-wt-erreurs-expressions` (branche `feat/erreurs-expressions`), puis le relevé du § 3 · **En attente de David** : rien avant la phase 0 · **Pièges en cours** : les traces d'élèves sont trop minces (§ 3.1) : partir des **erreurs prévues** déjà écrites dans les modèles, pas d'une liste d'erreurs imaginées ; ne pas refaire ce qui existe (§ 1) ; règle de `type-erreur` : on ne devine jamais entre deux · **Worktree / branche** : aucun pour l'instant
 
 ## Origine
 
