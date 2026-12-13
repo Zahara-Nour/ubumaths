@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant toute PR._
+_Mis à jour le 2026-12-13, après #3968 et #3973. Lot clos._
 
-- **État** : E104, L156, L187, V252, M61, L155 corrigés et commités ; course de désabonnement (revue) corrigée avec test (rouge sans correctif). Revues faites : `code-reviewer` (course corrigée), `security-auditor` (aucun finding bloquant). Intégration (chat + notifications) verte, `test:verifs` paquet 9 élève vert sur Chrome (dont #3011 Notifications). PR pas encore ouverte.
-- **Prochaine action** : `FORCE=1 pnpm check:incremental` = 0, `pnpm types:cliquet`, `git merge origin/main`, push, PR (`Doc` : realtime.md à jour), `pnpm pr:merger`.
-- **En attente de David** : L153 (catalogue des succès lu par un visiteur → erreur) : (a) recommandé, lecture réservée aux comptes connectés, aucun accès nouveau ; (b) visiteurs autorisés à lire les succès actifs. Migration seulement après sa réponse (voir Journal).
-- **Pièges en cours** : verrous `typecheck` et `supabase-test` très demandés (exit 2 = attendre). Toast des succès : affiché tout de suite (choix par défaut).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-temps-reel` · `fix/ecarts-notifications-temps-reel`.
+- **État** : lot fini. #3968 (E104, L156, L187, V252, M61, L155) et #3973 (L153, migration en prod, vérifiée : anon lit `[]` sans erreur) mergées. Les six écarts de #3968 attendent le `deploy:prod` (registre « en attente de David », ligne dans `verifications-manuelles.md`).
+- **Prochaine action** : aucune. **En attente de David** : `deploy:prod`. **Worktree / branche** : retirés.
 
 ## Écarts du lot
 
