@@ -68,7 +68,7 @@ interface Stage {
 }
 
 /** Un facteur d'un produit factorisé : sa base, son exposant, son polynôme. */
-interface Factor {
+export interface Factor {
 	readonly base: MathNode;
 	readonly exponent: number;
 	/**
@@ -80,7 +80,7 @@ interface Factor {
 }
 
 /** Un produit factorisé lu facteur par facteur. */
-interface FactoredProduct {
+export interface FactoredProduct {
 	readonly negative: boolean;
 	/** Les nombres du produit (`2(x+1)` : `2`). */
 	readonly numbers: readonly MathNode[];
@@ -154,7 +154,7 @@ function baseAndExponent(node: MathNode): { base: MathNode; exponent: number } {
 }
 
 /** Un polynôme en chacune de ses lettres, et au moins une lettre. */
-function isPolynomial(node: MathNode): boolean {
+export function isPolynomial(node: MathNode): boolean {
 	const names = [...getVariables(node)];
 	return names.length > 0 && names.every((name) => isPolynomialIn(node, name));
 }
@@ -163,7 +163,10 @@ function isPolynomial(node: MathNode): boolean {
  * Un produit factorisé, lu facteur par facteur, ou `null` hors du champ.
  * `variable` : la seule lettre de la fraction, `null` s'il y en a plusieurs.
  */
-function readFactoredProduct(node: MathNode, variable: string | null): FactoredProduct | null {
+export function readFactoredProduct(
+	node: MathNode,
+	variable: string | null
+): FactoredProduct | null {
 	let current = unwrapGrouping(node);
 	let negative = false;
 	while (current.type === 'opposite') {
@@ -191,7 +194,7 @@ function readFactoredProduct(node: MathNode, variable: string | null): FactoredP
 }
 
 /** Deux facteurs égaux : mêmes coefficients, ou même écriture mise au propre. */
-function sameFactor(a: Factor, b: Factor): boolean {
+export function sameFactor(a: Factor, b: Factor): boolean {
 	if (a.poly !== null && b.poly !== null) {
 		const [p, q] = [a.poly, b.poly];
 		return p.length === q.length && p.every((c, i) => equalRational(c, q[i]));
@@ -207,7 +210,7 @@ function writeFactor(base: MathNode, exponent: number): MathNode {
 }
 
 /** Le produit de ce qui reste, `1` s'il ne reste rien. */
-function writeProduct(product: {
+export function writeProduct(product: {
 	negative: boolean;
 	numbers: readonly MathNode[];
 	factors: readonly { base: MathNode; exponent: number }[];
@@ -396,7 +399,7 @@ function isSum(node: MathNode): boolean {
  * ou précédée d'un signe −. Pas sous une fonction ni dans une fraction : la
  * rédaction de `.développer` ne les sait pas.
  */
-function hasSumToDevelop(node: MathNode): boolean {
+export function hasSumToDevelop(node: MathNode): boolean {
 	return (
 		findNodes(node, (n) => {
 			if (n.type === 'multiplication') {

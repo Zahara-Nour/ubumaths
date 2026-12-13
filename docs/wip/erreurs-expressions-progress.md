@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 1 ouverte (relevé + avertissement)._
+_Mis à jour le 2026-12-13, après #3947._
 
-- **État** : relevé des erreurs prévues fait (§ 4), **7 familles** proposées (§ 5, « deux nombres échangés » écartée par David), **phase 0 en attente de David** (§ 6). PR 1 ouverte à côté : script du relevé + avertissement « aucune erreur prévue » de `checkTemplate` + consigne dans `/series-chapitre` (demande de David) · **Prochaine action** : merger la PR 1 à CI verte ; puis, à la réponse de David, comportements retenus et tests rouges, lot 1 (outil de lecture des traces) d'abord · **En attente de David** : les 4 questions du § 6 (familles d'abord, phrase qui nomme ou non le terme, partout ou non, forme de l'outil du lot 1) · **Pièges en cours** : rien du moteur n'est codé avant sa réponse ; une question sans réponse n'est pas tranchée ; les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; on ne devine jamais entre deux · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions` · `feat/erreurs-expressions` (retirés au merge de la PR 1 : en recréer un pour la suite)
+- **État** : PR 1 mergée (#3947 : script du relevé, avertissement « aucune erreur prévue » de `checkTemplate`, consigne dans `/series-chapitre`). **Phase 0 validée par David** (§ 6) : 7 familles, les quatre questions tranchées. Rien du moteur ni de l'outil des traces n'est codé · **Prochaine action** : recréer un worktree (`../ubumaths-wt-erreurs-expressions`, nouvelle branche), puis le **lot 1** : script qui lit les erreurs des élèves dans les traces (contrôles compris, groupé par modèle, sans nom ni identifiant d'élève), tests d'abord ; ensuite le moteur, familles 1 à 5 (PR suivante), puis 6 et 7 · **En attente de David** : rien · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; revue `code-reviewer` en `model: opus` pour le moteur (correction des réponses) · **Worktree / branche** : aucun (retirés au merge de #3947)
 
 ## Origine
 
@@ -146,21 +146,22 @@ Comportements communs proposés (reprise des décisions du § 2) :
 - Hors v1 : équations (`y = …`), ensembles, vecteurs, inégalités, réponses à unité (déjà couvertes
   par les nombres).
 
-## 6. Questions à David (posées le 2026-12-13, sans réponse)
+## 6. Phase 0 : réponses de David (2026-12-13, « je valide tes propositions »)
 
-1. **Quelles familles d'abord ?** Proposé : les familles 1 à 5 dans une première PR (terme oublié,
-   signes, nombre en facteur), 6 et 7 dans une seconde.
-2. **La phrase de l'élève nomme-t-elle ce qui manque ?** Pour `64 + 9x²` au lieu de
-   `64 + 48x + 9x²` : « Il te manque un terme. Vérifie ton calcul. » ou « Il te manque le terme
-   `48x`. » (le corrigé affiche déjà la bonne réponse).
-3. **Partout ou sur certaines consignes ?** Proposé : toute case qui attend une expression (environ
-   300 modèles publiés), sans réglage par modèle.
-4. **Lot 1, l'outil de lecture des traces** : proposé un script seul pour commencer
-   (`pnpm erreurs:eleves`), contrôles compris, groupé par modèle ; la page `/dev` plus tard, quand il
-   y aura assez de traces (12 cases fausses aujourd'hui).
+1. **Quelles familles d'abord** : les familles 1 à 5 dans une première PR (terme oublié, signe d'un
+   seul terme, tout de signe opposé, signe dans une parenthèse, nombre en facteur oublié ou en trop) ;
+   6 (un exposant différent) et 7 (quotient renversé) dans une seconde.
+2. **Phrase de l'élève** : elle ne nomme pas ce qui manque. Pour `64 + 9x²` au lieu de
+   `64 + 48x + 9x²` : « Il te manque un terme. Vérifie ton calcul. »
+3. **Où** : toute case qui attend une expression (environ 300 modèles publiés), sans réglage par
+   modèle ; exclusions du § 5 (équations, ensembles, vecteurs, inégalités, cases exclues de `type-erreur`).
+4. **Lot 1, outil de lecture des traces** : un script seul pour commencer, contrôles
+   (`test_answers`) compris, groupé par modèle ; la page `/dev` plus tard, quand il y aura assez de
+   traces (12 cases fausses le 2026-12-13).
 
 ## Historique
 
+- **2026-12-13** — #3947 mergée. David valide les quatre propositions de phase 0 (§ 6).
 - **2026-12-13** — Demande de David, à côté de la phase 0 : (1) `/series-chapitre` dit en toutes lettres de
   mettre des erreurs prévues sur les modèles neufs et de compléter les modèles publiés repris ; (2)
   `checkTemplate` avertit d'une case qui pourrait porter une erreur prévue et n'en a aucune (une ligne par

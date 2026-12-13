@@ -51,6 +51,21 @@ function evenPowerLosesSign(base: MathNode, inner: MathNode, outer: MathNode): b
 	return constantSign(base) !== 1;
 }
 
+/**
+ * `a` quand `(inner)^n` s'écrit `(a²)^{1/2}` et que le signe de a n'est pas
+ * connu positif (sinon `pow-of-pow` donne a) ; `null` sinon.
+ */
+function squareUnderHalfPower(inner: MathNode | null, outer: MathNode | null): MathNode | null {
+	const square = unwrapDelimiters(inner);
+	if (square === null || square.type !== 'superscript' || outer === null) return null;
+	const m = extractExactRational(square.superscript);
+	const n = extractExactRational(outer);
+	if (m === null || n === null || m.n !== 2n || m.d !== 1n || n.n !== 1n || n.d !== 2n) return null;
+	if (isEulerConstant(square.base) || constantSign(square.base) === 1) return null;
+	// `((x+1)²)^{1/2}` → `|x + 1|`, sans parenthèses dans la valeur absolue
+	return unwrapDelimiters(square.base) ?? square.base;
+}
+
 // =============================================================================
 // Helper Conditions
 // =============================================================================
@@ -339,6 +354,29 @@ export const powerRules: readonly Rule[] = [
 			return root.args[0];
 		},
 		{ name: 'square-sqrt' }
+	),
+
+	// (a²)^{1/2} = √(a²) = |a| — la puissance 1/2 est la racine carrée, et
+	// `pow-of-pow` s'en garde sur une base de signe inconnu (chantier
+	// fusion-moteurs : le repli rendait |x| sans étape). Seulement 2 et 1/2 :
+	// `(x⁴)^{1/4}` et `(x²)^{3/2}` restent écrits.
+	createRule(
+		P.pow(P._('inner'), P._('n')),
+		(bindings) => {
+			const base = squareUnderHalfPower(
+				getBindingNode(bindings, 'inner'),
+				getBindingNode(bindings, 'n')
+			);
+			// Inatteignable : `condition` a déjà exigé (a²)^{1/2}.
+			if (base === null) throw new Error('half-power-of-square: carré absent');
+			return func('abs', [base]);
+		},
+		{
+			name: 'half-power-of-square',
+			condition: (bindings) =>
+				squareUnderHalfPower(getBindingNode(bindings, 'inner'), getBindingNode(bindings, 'n')) !==
+				null
+		}
 	),
 
 	// (a^m)^n = a^(m*n) (power of a power) — sauf m pair et n non entier sur une

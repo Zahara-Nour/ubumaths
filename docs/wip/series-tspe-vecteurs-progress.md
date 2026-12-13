@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot écrit et essayé en local._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot (19 modèles) proposée ci-dessous · **Prochaine
-  action** : écrire le lot dès le « oui » de David (worktree `../ubumaths-wt-series-tspe-vecteurs`, générateur
-  `docs/wip/questions/series-tspe-vecteurs.py`) · **En attente de David** : validation de la phase 0 · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; 19 modèles écrits, specs vertes, essayés en base locale ; branche
+  `feat/series-tspe-vecteurs` poussée, sans PR · **Prochaine action** : après la création des brouillons en prod par
+  David, `migration-rangement.ts`, test, `security-auditor`, PR · **En attente de David** : `create-questions
+--publier` sur le worktree (commande dans le dernier message) · **Pièges en cours** : la page à cocher ne dessine
+  ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-vecteurs`, `feat/series-tspe-vecteurs`.
 
 ---
 
@@ -158,3 +160,18 @@ d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et
 
 Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, B2, B3, C2, C3, D1, D2 ; partie 2 →
 E2, F2, G2, G3, H1, H2.
+
+## Lot des modèles : écriture (2026-12-13)
+
+- Phase 0 validée par David (« oui »).
+- Générateur `docs/wip/questions/series-tspe-vecteurs.py` → `scripts/questions/tspe-series-vecteurs/` : **19**
+  modèles, tous `T_SPE`, brouillons. Simulation contre la prod : 19 à créer, 0 déjà en base (titres libres).
+- Vérifié : `question:specs` 19/19 importables (specs vertes, tous les tirages réussis) ; créés en base locale (copie,
+  scratchpad) ; page de relecture : seules alertes « sans point · sans nœud » (levées par la migration) et le bloc
+  ranger de D2 non dessiné ; aperçu admin (`pnpm voir --compte admin --chrome`) de C3, H1, B3 : flèches, plan teinté,
+  segment, 0 erreur de console.
+- Pièges : la page à cocher ne dessine pas `vecteurs:` ni `droites:` du bloc solide (l'appli les dessine) ; une
+  fraction attendue (`{{eval:1/2}}`) refuse `0,5` en « mauvaise forme » sans `acceptDecimal: true` sur la case ;
+  chaîne brute Python `r'…\n\n…'` : sauts de ligne littéraux, le bloc ```choix suivant n'est plus lu (« Blank count
+  mismatch ») ; `\textcolor` hors `$` refusé par `question:specs` : `$\textcolor{…}{\text{mot}}$`.
+- Ordre affiché de D2 (ranger-attendus.ts) : `['4', '0', '1', '2', '3']` pour les deux variations.
