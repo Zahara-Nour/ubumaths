@@ -6,8 +6,7 @@ _Mis à jour le 2026-12-13, brouillons en prod et migration de rangement commit�
 
 - **État** : 16 brouillons créés en prod par David (ids dans les fichiers) ; migration
   `20261213001713_questions_tspe_series_limites_rangement_tags.sql` générée, test d'intégration vert ; branche poussée,
-  **PR pas encore ouverte** · **Prochaine action** : `security-auditor` sur la migration (lancé avant le /clear : le
-  relancer si son verdict n'est pas noté ici), puis PR, CI, `pnpm pr:merger`, `db:migrate` par David, relecture dans
+  **PR pas encore ouverte** · **Prochaine action** : PR, CI, `pnpm pr:merger`, `db:migrate` par David, relecture dans
   `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de David** : rien avant la PR · **Pièges en cours** : D1 tagué
   TSPE-403 ; `chore(...)`, pas `data(...)`, en type de commit · **Worktree / branche** :
   `../ubumaths-wt-series-tspe-limites`, `data/series-tspe-limites`.
@@ -170,3 +169,5 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
 - `migration-rangement.ts` : 16 modèles « rangé », aucun refus →
   `20261213001713_questions_tspe_series_limites_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts` vert.
   Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding bloquant (aucune policy, aucun grant, seuls les 16 ids, corps identique à la
+  migration sœur du Dénombrement, rollback juste ; en prod, les 16 sont en brouillon sans nœud ni tag).
