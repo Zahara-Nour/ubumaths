@@ -69,7 +69,15 @@ export type SerieFichier = z.infer<typeof serieFichierSchema>;
 
 /** Une ligne de série telle que la base l'enregistre (sans le titre de relecture) */
 export function versLigneSerie(item: SerieFichier['items'][number]): SeriesItem {
-	return { templateId: item.templateId, quantity: item.quantity, delay: item.delay };
+	const ligne: SeriesItem = {
+		templateId: item.templateId,
+		quantity: item.quantity,
+		delay: item.delay
+	};
+	// Variations choisies sur la ligne (absentes = toutes) : la série les garde comme dans l'appli
+	if (item.variations) ligne.variations = item.variations;
+	if (item.choiceVariations) ligne.choiceVariations = item.choiceVariations;
+	return ligne;
 }
 
 /** Lit et valide un fichier de série ; lève une erreur lisible sur un fichier refusé */
