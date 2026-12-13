@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V282 · L191 · M80 · C68 · D53 · T40 · E106
+Derniers numéros : V282 · L191 · M80 · C68 · D53 · T42 · E106
 
 ## Écarts
 
@@ -627,3 +627,5 @@ Derniers numéros : V282 · L191 · M80 · C68 · D53 · T40 · E106
 - L190 · bug latent · cahier · une fiche ordinaire sujet d'un encadré Évaluation pas encore passé se distribue encore à une autre classe par « Distribuer » (POST api/worksheets/[id]/assignments, et l'activation d'un brouillon par api/worksheets/assignments/[assignmentId]) : ses élèves l'ouvrent avant l'évaluation ; frère de L188, garde is_unreleased_assessment_worksheet absente ; relevé par security-auditor sur la PR du lot cahier-seances, 2026-12-13 · preuve : à la main · à faire
 - L191 · bug latent · cahier · publier dans un chapitre une fiche ordinaire sujet d'un encadré Évaluation pas encore passé la distribue à la classe (ensureWorksheetDistributed → distributeWorksheetToClass, src/lib/server/chapters-publication.ts) ; frère de L188 ; correctif probable : la garde dans distributeWorksheetToClass ; relevé par security-auditor et code-reviewer sur la PR du lot cahier-seances, 2026-12-13 · preuve : à la main · à faire
 - D53 · décision produit · cahier · ordre inverse de L188 : une fiche déjà distribuée à une classe peut ensuite être désignée comme sujet d'un encadré Évaluation d'une autre classe (assessmentIdsOf, src/lib/server/journal.ts) ; les élèves de la première l'ont déjà ; à trancher : refuser l'enregistrement ou seulement avertir ; relevé par security-auditor, 2026-12-13 · preuve : à la main · en attente de David
+- T41 · RGPD · messagerie · Policy « Users can view messages in their conversations » sur messages : un prof ou l'admin lit toutes les conversations de groupe et toute conversation à deux entre deux élèves membres d'une classe, sans signalement (select direct de messages par conversation_id). La décision T39 (fil lisible seulement pour un message signalé) ne vaut que pour la fonction de modération. Question d'accès à poser à David, mesure d'abord (qui ne lirait plus quoi). Relevé par security-auditor du lot rgpd-acces, 2026-12-13 · preuve : à la main · à faire
+- T42 · RGPD · messagerie · Policy UPDATE « Teachers can delete messages in their class chats » et soft_delete_message : le prof remplit deleted_at de tout message d'un groupe qu'il a créé, celui de l'admin compris ; la règle T39 (le prof ne supprime qu'un message d'élève) ne vaut que dans review_report. Question à David : la règle s'étend-elle à ces chemins ? Relevé par security-auditor du lot rgpd-acces, 2026-12-13 · preuve : à la main · à faire
