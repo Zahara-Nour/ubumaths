@@ -130,12 +130,29 @@ describe('guessExpressionErrorKind — nombre en facteur', () => {
 			kind: 'numeric-factor'
 		});
 	});
+
+	it('facteur simple seulement : un entier ou son inverse (décision du 2026-12-13)', () => {
+		// Coefficient faux d'un monôme : une erreur de calcul, pas un facteur oublié
+		expect(guessExpressionErrorKind('5x', '6x')).toBeNull();
+		expect(guessExpressionErrorKind('3x^3', '4x^3')).toBeNull();
+		expect(guessExpressionErrorKind('\\pi x', 'x')).toBeNull();
+		// Entier sans plafond, inverse d'entier, signe libre
+		expect(guessExpressionErrorKind('60x', '5x')).toEqual({ kind: 'numeric-factor' });
+		expect(guessExpressionErrorKind('\\frac{3}{y^3}', '\\frac{27}{y^3}')).toEqual({
+			kind: 'numeric-factor'
+		});
+		expect(guessExpressionErrorKind('2(6-2x)', '-4(6-2x)')).toEqual({ kind: 'numeric-factor' });
+	});
 });
 
 describe('guessExpressionErrorKind — deux familles vraies à la fois : rien', () => {
 	it('terme oublié ET nombre en facteur', () => {
-		// 2x = (2x + 3x) − 3x, et 2x = (2/5)(2x + 3x)
-		expect(guessExpressionErrorKind('2x', '2x+3x')).toBeNull();
+		// x = (x + x) − x, et x = (1/2)(x + x)
+		expect(guessExpressionErrorKind('x', 'x+x')).toBeNull();
+	});
+
+	it('terme oublié, facteur 2/5 qui n’est pas simple : terme oublié seul', () => {
+		expect(guessExpressionErrorKind('2x', '2x+3x')).toEqual({ kind: 'term-missing' });
 	});
 
 	it('signe d’un terme ET nombre en facteur', () => {
@@ -143,9 +160,10 @@ describe('guessExpressionErrorKind — deux familles vraies à la fois : rien', 
 		expect(guessExpressionErrorKind('x-2x', 'x+2x')).toBeNull();
 	});
 
-	it('signe dans un exposant ET nombre en facteur', () => {
-		// e^{2x−1} = e^{−2} × e^{2x+1} : le rapport est constant
-		expect(guessExpressionErrorKind('3e^{2x-1}', '3e^{2x+1}')).toBeNull();
+	it('signe dans un exposant : le rapport e^{−2} est constant mais pas simple', () => {
+		expect(guessExpressionErrorKind('3e^{2x-1}', '3e^{2x+1}')).toEqual({
+			kind: 'parenthesis-sign'
+		});
 	});
 
 	it('signe d’un terme ET signe dans une parenthèse', () => {
