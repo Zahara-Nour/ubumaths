@@ -1,7 +1,7 @@
 """Écrit les 11 modèles neufs du chantier series-seconde-calcul (2de, « Choisir la bonne écriture :
 le calcul algébrique ») dans scripts/questions/2-series-calcul/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-seconde-calcul-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-seconde-calcul-progress.md, section
 « Lot des modèles : phase 0 », groupes A à G.
 
 Formes (comme le lot series-seconde-arithmetique) :

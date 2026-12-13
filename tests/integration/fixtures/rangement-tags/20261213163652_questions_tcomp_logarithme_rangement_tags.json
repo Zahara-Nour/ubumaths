@@ -1,0 +1,142 @@
+{
+	"migration": "supabase/migrations/20261213163652_questions_tcomp_logarithme_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "76ff70eb-efda-4ba7-8233-16c9b3d125f7",
+			"title": "Cours : le logarithme népérien, réciproque de l'exponentielle",
+			"fichier": "N1-cours-carte-definition-de-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "réciproque de l'exponentielle",
+			"points": ["TCOMP-224"]
+		},
+		{
+			"id": "a9e704c1-9d00-4e2e-8b36-7407f9cf692b",
+			"title": "Méthode : plus petit n tel que qⁿ passe un seuil (étapes)",
+			"fichier": "N10-methode-seuil-avec-ln.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["TCOMP-239"]
+		},
+		{
+			"id": "4f1e938f-b98a-47c3-a5d8-3e7cc7484198",
+			"title": "Problème : seuil d'une évolution à taux fixe (ln)",
+			"fichier": "N11-probleme-seuil-evolution-a-taux-fixe.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["TCOMP-239"]
+		},
+		{
+			"id": "029e053c-5304-4831-821f-c596729654cc",
+			"title": "Cours : dérivée de ln et de ln u (carte)",
+			"fichier": "N12-cours-carte-derivee-de-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TCOMP-227"]
+		},
+		{
+			"id": "00290647-b4f3-4b3a-a3d4-bb99744e8e4f",
+			"title": "Méthode : quelle formule pour dériver cette fonction avec ln ?",
+			"fichier": "N13-methode-quelle-formule-de-derivation-ln.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-342"]
+		},
+		{
+			"id": "447167a7-cb4e-4e5c-96de-cd9dde2c9c32",
+			"title": "Méthode : étudier les variations d'une fonction avec ln (étapes)",
+			"fichier": "N14-methode-variations-avec-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TCOMP-227"]
+		},
+		{
+			"id": "58845f60-5fcc-453e-bdb1-d52b5dc0f7a4",
+			"title": "Problème : optimiser une fonction avec ln",
+			"fichier": "N15-probleme-optimiser-avec-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TCOMP-227"]
+		},
+		{
+			"id": "ff945873-5bd3-4966-bedf-b950781ac653",
+			"title": "Cours : définition du logarithme népérien (choix)",
+			"fichier": "N2-cours-definition-de-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "réciproque de l'exponentielle",
+			"points": ["TCOMP-224"]
+		},
+		{
+			"id": "b9d07c7b-1e16-4e77-8772-f6e544b7dffe",
+			"title": "Cours : la courbe de la fonction ln",
+			"fichier": "N3-cours-carte-courbe-de-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TCOMP-225"]
+		},
+		{
+			"id": "0631932e-1b09-4116-a150-d1d3cf2e6f0c",
+			"title": "Cours : les limites de la fonction ln",
+			"fichier": "N4-cours-carte-limites-de-ln.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limites usuelles",
+			"points": ["TCOMP-338"]
+		},
+		{
+			"id": "353b4748-c1a3-43a7-8578-c63a831a3f33",
+			"title": "Cours : propriétés algébriques du logarithme (carte)",
+			"fichier": "N5-cours-carte-proprietes-de-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TCOMP-226"]
+		},
+		{
+			"id": "d895cd63-f60e-4507-93a7-4098d1c2670b",
+			"title": "Méthode : quelle propriété du logarithme utiliser ?",
+			"fichier": "N6-methode-quelle-propriete-de-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TCOMP-236"]
+		},
+		{
+			"id": "6db86c85-bf17-4993-a0eb-8f13a428ce2d",
+			"title": "Méthode : résoudre une équation avec ln ou exp (étapes)",
+			"fichier": "N7-methode-resoudre-une-equation-avec-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-238"]
+		},
+		{
+			"id": "80c48f6c-2d5b-4382-991d-90ecfb213baa",
+			"title": "Méthode : inéquation avec ln ou exp, le sens change-t-il ?",
+			"fichier": "N8-methode-inequation-ln-ou-exp.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-345"]
+		},
+		{
+			"id": "28359b03-ea54-4936-bc9f-333fa53bee45",
+			"title": "Problème : durée avant de passer un seuil (exp et ln)",
+			"fichier": "N9-probleme-duree-avant-un-seuil.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-345"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -256,6 +256,14 @@ Pièges propres à ces modèles :
 - Après un commit, `git status` montre `MM` sur un de mes fichiers : index laissé par lint-staged → `git add` du
   fichier (ou `git restore --staged`), jamais le laisser.
 - Type de commit `data` refusé par commitlint : le fichier des séries se commite en `feat(series): …`.
+- `db:migrate` de la migration de rangement refusé (« inserted before ») quand une migration d'une autre session,
+  plus ancienne, est en attente : stop, puis David lance `pnpm exec supabase db push --include-all --dry-run`
+  (vérifier qu'il ne pousse que des migrations mergées), puis sans `--dry-run` ; prévenir l'autre session (2de
+  calcul, 2026-12-13).
+- `update-published-questions.ts` : la liste des lots et son commentaire d'usage changent dans chaque chantier ; un
+  conflit avec `main` s'y résout en gardant **tous** les lots, puis simulation du lot pour vérifier le fichier. Ne pas
+  le retoucher par `sed 'N;…;P;D'` (BSD) : il perd la dernière ligne du fichier.
+- commitlint limite aussi les **lignes du corps** à 100 caractères, pas seulement l'en-tête.
 - Essai local : le lien modèle → chapitre (`chapter_template_instantiations`) doit être posé **avant** le `source_id`
   de la section « Préparation » du chapitre, sinon le trigger `modele_lien_garde` refuse (Produit scalaire, 2026-12-13).
 - Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des

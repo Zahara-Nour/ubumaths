@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-13, après #3999._
 
-- **État** : 16 brouillons rangés et tagués en prod ; **relecture validée par David** (validation 4, 2026-12-13) ;
-  `publier-lot` simulé : 16 passent · **Prochaine action** : fichier des séries `T_SPE-convexite.json` dans un
-  nouveau worktree · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
-scripts/questions/tspe-series-convexite --publier` · **Pièges en cours** : `update-published-questions` à lancer
-  depuis le worktree (chemin relatif) ; relancer `migration-rangement.ts` écrit une seconde migration ·
-  **Worktree / branche** : retirés.
+- **État** : 16 modèles neufs **publiés** en prod par David (`publier-lot`, 16/16 relus) ; erreurs prévues des 18
+  publiés écrites · **Prochaine action** : nouveau worktree `series-tspe-convexite` (branche `feat/series-tspe-convexite-series`),
+  générateur du fichier `scripts/series/chapitres/T_SPE-convexite.json` depuis la composition validée
+  (`docs/wip/questions/series-tspe-convexite-composition.py`), simulation, essai local · **En attente de David** :
+  rien · **Pièges en cours** : modèle de chapitre `05e90f1f` en `draft`, 0 chapitre lié · **Worktree / branche** :
+  à créer.
 
 ---
 
@@ -220,3 +220,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/update
 ## Relecture (2026-12-13)
 
 - David : « je valide la relecture » (validation 4). `publier-lot` simulé : 16 brouillons passent le contrôle.
+- Publication : David a lancé `publier-lot --publier` : 16/16 publiés (statut relu en base).

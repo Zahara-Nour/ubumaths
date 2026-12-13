@@ -1,0 +1,34 @@
+{
+	"id": "337668b5-812a-46d8-8e81-20f9ee7d195a",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Cours : centre, rayon, diamètre, corde, disque",
+	"description": "Carte de cours : centre, un rayon et le rayon, un diamètre et le diamètre (2 × rayon), une corde, le disque",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un cercle de centre $O$. Comment s'appellent les segments $[OA]$, $[BC]$ et $[DE]$ ? Qu'est-ce que le disque ?\n\n```figure\nfenetre: -4 ; 4 ; -3.8 ; 3.8\ndescription: Un cercle de centre O ; trois segments tracés : [OA], [BC] qui passe par O, et [DE] qui ne passe pas par O.\n---\nO = point(0, 0, etiquette=\"bas-droite\")\ncercle(O, rayon=3)\nA = point(2.6, 1.5, etiquette=\"haut-droite\")\nB = point(-2.12, 2.12, etiquette=\"haut-gauche\")\nC = point(2.12, -2.12, etiquette=\"bas-droite\")\nD = point(-2.82, -1.03, etiquette=\"gauche\")\nE = point(0.52, -2.95, etiquette=\"bas\")\nsegment(O, A, couleur=\"bleu\")\nsegment(B, C, couleur=\"bleu\")\nsegment(D, E, couleur=\"bleu\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$O$ est le **centre** du cercle. $[OA]$ est **un rayon** : un segment qui joint le centre à un point du cercle. Sa longueur $OA$ est **le rayon** du cercle.",
+					"$[BC]$ est **un diamètre** : un segment qui joint deux points du cercle en passant par le centre. Sa longueur est **le diamètre** : $\\text{diamètre}=2\\times\\text{rayon}$.",
+					"$[DE]$ est **une corde** : un segment qui joint deux points du cercle. Un diamètre est une corde qui passe par le centre.",
+					"Le **disque** est formé du cercle et de tout son intérieur."
+				]
+			},
+			"hint": "Regarde si le segment passe par le centre, et où sont ses extrémités."
+		}
+	],
+	"testSpecs": []
+}

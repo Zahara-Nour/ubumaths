@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4011._
+_Mis à jour le 2026-12-13, après #4015._
 
-- **État** : 13 modèles écrits (`feat/series-6e-cercle`, poussée, sans PR) ; erreurs prévues de 4 modèles mergées
-  (#4011) · **Prochaine action** : après les brouillons créés en prod par David, migration de rangement (tags) sur
-  `feat/series-6e-cercle` ; `update-published-questions --lot cercle-erreurs-6 --publier` par David (depuis `main`) · **En attente de David** : `create-questions --publier` sur le worktree, `update-published-questions … --publier` · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-cercle` (`feat/series-6e-cercle`) ; serveur de dev sur 5177.
+- **État** : 13 brouillons en prod (ids commités) ; erreurs prévues des 4 modèles publiés écrites en prod (vérifié) ;
+  migration de rangement (#4015) appliquée en prod, vérifié : 13 rangés sous « cercle », 13 tags
+  · **Prochaine action** : relecture des brouillons par David ; puis fichier des séries `scripts/series/chapitres/6-cercle.json` (nouveau worktree)
+  · **En attente de David** : relecture dans `/dev/modeles?noeud=6&statut=draft`,
+  puis `publier-lot --publier` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun
+  (`feat/series-6e-cercle` retirée par `pr:merger`).
 
 ---
 
@@ -194,3 +196,5 @@ Les deux phases 0 (13 modèles neufs ; erreurs prévues de 5 cases) : oui ? Reco
 - 2026-12-13 : chapitre retrouvé, 5 points, 7 modèles exportés et lus ; composition et page publiées.
 - 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-13 : phases 0 validées ; lot écrit (13 modèles), specs vertes, essayé en base locale ; erreurs prévues écrites, PR #4011.
+- 2026-12-13 : brouillons créés et erreurs prévues écrites en prod par David ; migration de rangement (test rouge sans, `security-auditor` sans finding bloquant), #4015 mergée.
+- 2026-12-13 : migration appliquée en prod (déjà poussée par un `db push` d'une autre session) ; vérifié 13 nœuds, 13 tags.
