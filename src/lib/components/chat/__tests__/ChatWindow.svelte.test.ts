@@ -58,7 +58,7 @@ describe('ChatWindow', () => {
 		});
 		expect(chatStore.init).toHaveBeenCalledOnce();
 
-		unmount();
+		await unmount();
 
 		expect(chatStore.cleanup).toHaveBeenCalledOnce();
 	});
