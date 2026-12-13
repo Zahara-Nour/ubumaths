@@ -80,15 +80,14 @@ export const DELETE: RequestHandler = async ({ request, locals, params }) => {
 		throw error(400, 'Message is already deleted');
 	}
 
-	// 6. Verify teacher has access to the conversation.
-	// Option B (mono-teacher): the sole teacher may moderate any conversation
-	// they participate in, or any student-only conversation — class membership is
-	// no longer the access boundary. Admins may moderate anything.
+	// 6. Le prof supprime dans une conversation où il participe (chat de groupe de sa
+	// classe). Une conversation à deux entre élèves ne s'ouvre à lui que par un
+	// signalement (`review_report`, écarts T39 / T41) ; la RLS lui cache d'ailleurs ses
+	// messages (404 à l'étape 5). L'admin supprime tout.
 
 	if (profile.role === 'admin') {
 		// Admins can delete any message - skip authorization checks
 	} else {
-		// Check if teacher is a participant in the conversation
 		const { data: membership, error: membershipError } = await locals.supabase
 			.from('conversation_participants')
 			.select('user_id')
@@ -104,64 +103,16 @@ export const DELETE: RequestHandler = async ({ request, locals, params }) => {
 		}
 
 		if (!membership) {
-			// Teacher is NOT a participant - check if it's a student 1-on-1 chat
-			const { data: conversation, error: conversationError } = await locals.supabase
-				.from('conversations')
-				.select('is_group')
-				.eq('id', message.conversation_id)
-				.maybeSingle();
-
-			// Contrôle d'accès : rester fermé est le bon repli, mais un refus dû à une
-			// panne doit se distinguer d'un refus mérité.
-			if (conversationError && conversationError.code !== 'PGRST116') {
-				logger.error('Contrôle d’accès impossible :', conversationError);
-				throw error(500, 'Impossible de vérifier l’accès');
-			}
-
-			if (!conversation) {
-				throw error(404, 'Conversation not found');
-			}
-
-			if (conversation.is_group) {
-				// Group conversation but teacher not a participant
-				throw error(403, 'You do not have access to this conversation');
-			}
-
-			// It's a 1-on-1 chat - verify both participants are students (Option B:
-			// the sole teacher oversees every student, in-class or not).
-			const { data: participants, error: participantsError } = await locals.supabase
-				.from('conversation_participants')
-				.select('user_id')
-				.eq('conversation_id', message.conversation_id);
-
-			// Contrôle d'accès : rester fermé est le bon repli, mais un refus dû à une
-			// panne doit se distinguer d'un refus mérité.
-			if (participantsError && participantsError.code !== 'PGRST116') {
-				logger.error('Contrôle d’accès impossible :', participantsError);
-				throw error(500, 'Impossible de vérifier l’accès');
-			}
-
-			if (!participants || participants.length !== 2) {
-				throw error(403, 'You do not have access to this conversation');
-			}
-
-			const participantIds = participants.map((p) => p.user_id);
-			const { count } = await locals.supabase
-				.from('profiles')
-				.select('id', { count: 'exact', head: true })
-				.in('id', participantIds)
-				.eq('role', 'student');
-
-			if (count !== 2) {
-				throw error(403, 'You can only moderate conversations where all participants are students');
-			}
+			throw error(403, 'You do not have access to this conversation');
 		}
-		// If membership exists OR authorization checks passed, proceed to deletion
 
-		// Décision de David (2026-10-10) : le prof ne supprime que des messages écrits par
-		// un élève (ou les siens) — jamais ceux de l'admin. Un message sans auteur (compte
-		// supprimé) reste supprimable.
-		if (message.sender_id && message.sender_id !== user.id) {
+		// Décisions de David (2026-10-10, étendue le 2026-12-13, écart T42) : le prof ne
+		// supprime que des messages écrits par un élève (ou les siens) — jamais ceux de
+		// l'admin, ni un message sans auteur (compte supprimé), comme `review_report`.
+		if (message.sender_id !== user.id) {
+			if (!message.sender_id) {
+				throw error(403, 'You can only delete messages written by students');
+			}
 			const { data: sender, error: senderError } = await locals.supabase
 				.from('profiles')
 				.select('role')

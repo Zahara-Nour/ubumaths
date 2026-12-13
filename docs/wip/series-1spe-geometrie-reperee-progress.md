@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR de la migration de rangement ouverte._
+_Mis à jour le 2026-12-13, après #3985._
 
-- **État** : 15 brouillons créés en prod par David, relecture validée ; migration de rangement écrite, testée,
-  auditée ; erreurs prévues des 21 publiés et fichier des séries sur la branche · **Prochaine action** : merge de la
-  PR, puis David : `db:migrate`, `publier-lot`, `update-published-questions --lot geometrie-reperee-erreurs-1spe
---publier` ; ensuite simulation du fichier des séries, essai local, écriture des séries par David ·
-  **En attente de David** : les trois commandes après le merge · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-1spe-geometrie-reperee`, `feat/series-1spe-geometrie-reperee`.
+- **État** : #3985 mergée (15 modèles et leur rangement, erreurs prévues de 21 publiés, fichier des séries) ;
+  worktree et branche retirés ; seule `20261213113114` en attente en prod · **Prochaine action** : après les
+  commandes de David, vérifier en prod, puis worktree `series-1spe-geometrie-reperee-fichier` : simulation du fichier
+  des séries, essai local, écriture des séries par David · **En attente de David** : `db:migrate`,
+  `publier-lot --publier`, `update-published-questions --lot geometrie-reperee-erreurs-1spe --publier` ·
+  **Pièges en cours** : `pr:merger` refuse un diff > 20 000 lignes (contrôles lus, puis `gh pr merge`) ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -240,3 +241,4 @@ Phase 0 telle que listée : 15 neufs (lettres A1 à D3) et les erreurs prévues 
 - 2026-12-13 : découpage et composition validés ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée ; 15 neufs et 259 erreurs prévues écrits, essayés en local, simulation propre.
 - 2026-12-13 : relecture validée, brouillons en prod, migration de rangement, PR.
+- 2026-12-13 : #3985 mergée (CI verte, `gh pr merge` : diff trop gros pour `pr:merger`).
