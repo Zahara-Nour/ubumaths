@@ -7,10 +7,9 @@ _Mis à jour le 2026-12-13, après #3999._
 - **État** : #3999 mergée (16 neufs, erreurs prévues des 18 publiés déjà écrites en prod par David, migration de
   rangement `20261213133728_…_rangement_tags.sql`) · **Prochaine action** : après `db:migrate`, relecture des 16
   brouillons (`/dev/modeles?noeud=T_SPE&statut=draft`), puis fichier des séries `T_SPE-convexite.json` ·
-  **En attente de David** : `pnpm db:migrate` depuis le dépôt principal ; « oui » pour effacer le doublon de
-  migration du worktree · **Pièges en cours** : `update-published-questions` à lancer depuis le worktree (chemin
+  **En attente de David** : `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : `update-published-questions` à lancer depuis le worktree (chemin
   relatif) ; relancer `migration-rangement.ts` écrit une **seconde** migration (horodatage neuf) ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-convexite` à retirer (doublon non suivi dedans).
+  **Worktree / branche** : retirés (doublon effacé avec l'accord de David) ; nouveau worktree pour le fichier des séries.
 
 ---
 
