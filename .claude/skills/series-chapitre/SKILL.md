@@ -218,6 +218,14 @@ Pièges propres à ces modèles :
   Un `class_chapters` inséré à la main reçoit déjà ses six sections par défaut : poser `source_id` sur sa
   « Préparation » au lieu d'insérer des sections (sinon la page les montre en double ; Limites, 2026-12-13).
   Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
+- Expression acceptée sous toute forme (aire développée ou factorisée) : `options.constraints.form: 'off'`, sinon
+  `question:specs` rend `bad_form` (Notion de fonction, 2026-12-13).
+- Étapes de correction : pas de « 1. », « 2. » en tête, l'appli les numérote déjà (« 1. 1. » à l'écran).
+- Courbe lue sur petit téléphone : grille au pas 1 jusqu'à 28 illisible ; pas plus large (`grille: 1 ; 4`) et valeurs
+  tirées sur les lignes de la grille.
+- PR de la migration de rangement : la garde `docs:check-a-jour` demande `Doc-inchangée: <raison>` dans le commit
+  (`docs/systeme/base-de-donnees.md` couvre les migrations). `pnpm prevenir` refuse plus de 80 caractères.
+- Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
 
