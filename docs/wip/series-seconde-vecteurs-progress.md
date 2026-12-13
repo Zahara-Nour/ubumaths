@@ -2,11 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : découpage et composition publiés sur une page (validations 1 et 2 réunies) · **Prochaine action** : réponse
-  de David, puis phase 0 du lot (16 neufs, 20 publiés à compléter) · **En attente de David** : « oui » ou corrections
-  sur la page et les 4 questions · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
+- **État** : découpage et composition validés ; phase 0 du lot proposée (16 neufs, 20 publiés à compléter) ·
+  **Prochaine action** : après le « oui », worktree, lot écrit, specs, essai local · **En attente de David** : la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
   **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
 
 ---
@@ -65,6 +64,9 @@ translations (3e) » (6 questions).
 
 ### Questions posées à David
 
+Réponse de David (2026-12-13) : « oui » à tout : **1. oui** (`niveauxAcceptes: ["3"]`) ; **2. oui** (bilan de la
+partie 2 sous « Géométrie ») ; **3. oui** ; **4. oui** (`niveauxPreparation: ["3"]`).
+
 1. Emprunter `d157dfb2` (3e, « Relation de Chasles ») en Applications du groupe Somme et au bilan de la partie 1,
    `niveauxAcceptes: ["3"]` ? Recommandation : oui.
 2. Bilan de la partie 2 sous « Géométrie » (branche, nœud commun lu en base) ? Recommandation : oui ; sinon « Vecteurs ».
@@ -72,7 +74,122 @@ translations (3e) » (6 questions).
    Recommandation : oui.
 4. Préparation : une série de 3e, `niveauxPreparation: ["3"]` ? Recommandation : oui.
 
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+**16 modèles neufs**, en brouillon, `grades: ['2']`, un point de 2de par modèle, rangement = nœud du point. Formes :
+**Cours** = 7 cartes à retourner (`courseCard`, chacune un modèle à part, non évaluable) et 7 vrai/faux de 5 variations ;
+**Méthodes** = choix **simple** de la démarche, sans calcul. Aucun neuf n'a de case d'écriture : les erreurs prévues
+sont les **pièges** des choix (dits ci-dessous). Chaque variation a un coup de pouce et une correction. Titres distincts
+des modèles de la prod. Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Égalité de vecteurs et milieu**
+
+1. C1 Carte « Égalité de vecteurs » : AB→ = déplacement de A vers B (direction, sens, longueur) ; u→ = v→ ⇔ même
+   direction, même sens, même longueur ; AB→ = DC→ ⇔ ABCD parallélogramme (éventuellement aplati) ; AA→ = 0→ ; I milieu
+   de [AB] ⇔ AI→ = IB→. — 2-287
+2. C2 Vrai ou faux, 5 var. : AB→ = BA→ (faux) ; deux vecteurs de même longueur sont égaux (faux) ; AB→ = DC→ donc ABCD
+   parallélogramme (vrai) ; AB→ = 0→ ⇔ A = B (vrai) ; I milieu de [AB] ⇔ AI→ = BI→ (faux). ×2 — 2-288
+
+**B. Somme de vecteurs**
+
+3. C3 Carte « Somme de vecteurs » : u→ + v→ = enchaîner les deux déplacements ; Chasles AB→ + BC→ = AC→ ; règle du
+   parallélogramme AB→ + AD→ = AC→ ; −AB→ = BA→ ; u→ − v→ = u→ + (−v→). — 2-297
+4. C4 Vrai ou faux, 5 var. : AB→ + BC→ = AC→ (vrai) ; AB→ + AC→ = BC→ (faux) ; ‖u→ + v→‖ = ‖u→‖ + ‖v→‖ toujours (faux) ;
+   ABCD parallélogramme : AB→ + AD→ = AC→ (vrai) ; AB→ − AC→ = CB→ (vrai). ×2 — 2-297
+
+**C. Produit par un réel et colinéarité**
+
+5. C5 Carte « Produit par un réel, colinéarité » : k·u→ a la direction de u→, même sens si k > 0, sens contraire si
+   k < 0, longueur |k| × ‖u→‖ ; colinéaires ⇔ v→ = k·u→ (u→ ≠ 0→) ; 0→ colinéaire à tout vecteur ; avec i→, j→ non
+   colinéaires, tout vecteur s'écrit x·i→ + y·j→. — 2-289
+6. C6 Vrai ou faux, 5 var. : −2u→ a le sens de u→ (faux) ; ‖3u→‖ = 3‖u→‖ (vrai) ; deux vecteurs colinéaires sont égaux
+   (faux) ; 0→ est colinéaire à tout vecteur (vrai) ; v→ = −u→ donc colinéaires (vrai). ×2 — 2-290
+
+**D. Base et coordonnées d'un vecteur**
+
+7. C7 Carte « Base orthonormée et coordonnées » : base orthonormée (i→ ⊥ j→, ‖i→‖ = ‖j→‖ = 1) ; u→ = x·i→ + y·j→ ⇔
+   u→(x ; y) ; lire x (déplacement horizontal) et y (vertical) ; OM→(x ; y) ⇔ M(x ; y). — 2-292
+8. C8 Vrai ou faux, 5 var. : u→ = 3i→ − j→ a pour coordonnées (3 ; −1) (vrai) ; u→ = 2j→ a pour coordonnées (2 ; 0)
+   (faux) ; deux vecteurs égaux ont les mêmes coordonnées (vrai) ; les coordonnées de u→ dépendent du représentant
+   (faux) ; une base orthogonale est toujours orthonormée (faux). ×2 — 2-434
+
+**E. Calculer avec des coordonnées**
+
+9. C9 Carte « Calculer avec des coordonnées » : AB→(x_B − x_A ; y_B − y_A) ; u→ + v→(x + x' ; y + y') ; k·u→(kx ; ky) ;
+   u→ = v→ ⇔ mêmes coordonnées ; base orthonormée : ‖u→‖ = √(x² + y²). — 2-294
+10. C10 Vrai ou faux, 5 var. : AB→(x_A − x_B ; y_A − y_B) (faux) ; 3u→ a pour coordonnées (3x ; 3y) (vrai) ;
+    ‖u→‖ = x + y (faux) ; ‖u→‖ = √(x² + y²) dans n'importe quelle base (faux) ; u→(2 ; −1) + v→(−2 ; 1) = 0→ (vrai).
+    ×2 — 2-293
+11. M1 « Quel calcul ? » choix simple, 5 var. : A et B connus, AB→ ? → x_B − x_A ; A et AB→ connus, B ? → x_A + x ;
+    image de A par la translation de vecteur u→ → x_A + x ; D tel que ABCD parallélogramme → AB→ = DC→ ; longueur de
+    u→ → √(x² + y²). Pièges : x_A − x_B, x_A − x, AB→ = CD→, x + y. ×3 — 2-436
+
+**F. Distance et milieu**
+
+12. C11 Carte « Distance et milieu » : repère orthonormé : AB = √((x_B − x_A)² + (y_B − y_A)²) ; milieu de [AB] :
+    ((x_A + x_B)/2 ; (y_A + y_B)/2) ; ABCD parallélogramme ⇔ [AC] et [BD] ont le même milieu ; en repère non orthonormé,
+    pas de formule de distance. — 2-302
+13. C12 Vrai ou faux, 5 var. : AB = √((x_B − x_A)² + (y_B − y_A)²) en repère orthonormé (vrai) ;
+    AB = (x_B − x_A) + (y_B − y_A) (faux) ; milieu ((x_B − x_A)/2 ; (y_B − y_A)/2) (faux) ; ABCD parallélogramme ⇔ [AC]
+    et [BD] ont le même milieu (vrai) ; AB = BA (vrai). ×2 — 2-301
+
+**G. Déterminant et colinéarité**
+
+14. C13 Carte « Déterminant et colinéarité » : base orthonormée : det(u→, v→) = xy' − x'y ; colinéaires ⇔ det = 0 ⇔
+    coordonnées proportionnelles ; A, B, C alignés ⇔ AB→, AC→ colinéaires ; (AB) ∥ (CD) ⇔ AB→, CD→ colinéaires. — 2-295
+15. C14 Vrai ou faux, 5 var. : det(u→, v→) = xy' + x'y (faux) ; det = 0 ⇔ colinéaires (vrai) ;
+    det(AB→, AC→) = 0 ⇔ A, B, C alignés (vrai) ; det(u→, v→) = det(v→, u→) (faux, c'est l'opposé) ; u→(2 ; 3) et
+    v→(4 ; 6) colinéaires (vrai). ×2 — 2-435
+
+**H. Problèmes de géométrie**
+
+16. M2 « Quelle méthode ? » choix simple, 6 var. : A, B, C alignés → det(AB→, AC→) = 0 ; ABCD parallélogramme →
+    AB→ = DC→ (ou même milieu des diagonales) ; triangle rectangle → trois longueurs et Pythagore ; triangle isocèle →
+    deux longueurs ; (AB) ∥ (CD) → det(AB→, CD→) = 0 ; sans repère, I milieu de [AB] → AI→ = IB→ et Chasles. Pièges :
+    longueurs pour l'alignement, AB→ = CD→ pour ABCD, colinéarité pour l'angle droit. ×3 — 2-493
+
+Bilans : chaque vrai/faux et chaque Méthode y entre une fois : partie 1 → C2, C4, C6 ; partie 2 → C8, C10, M1, C12, C14,
+M2.
+
+**Publiés à compléter (20)** : erreurs prévues sur leurs cases d'écriture (export, puis `update-published-questions.ts`
+lancé par David). Variations depuis 0. Une erreur qui vaut la réponse pour un tirage est retirée ou bornée par condition,
+et dite au journal.
+
+- `1422eeb1` v0 (w→ = x·i→ + y·j→ lu sur la figure) → case 1 : y (cases échangées), −x, w_x (déplacement lu sur le
+  quadrillage, pas en i→) ; case 2 : x, −y, w_y.
+- `22e8272e` v0 (AB→ lu) → case 1 : −a (A − B), x_B (coordonnée du point B), b (échange) ; case 2 : −b, y_B, a ; v1
+  (u→ lu) → −a, b, x de l'origine ; −b, a, y de l'origine.
+- `37a1b7ab` v1 (AB→ = ? AI→, AI→ = ? AB→) → l'inverse (1/2 ↔ 2), l'opposé ; v2 (BA→ = ? IA→, IA→ = ? IB→) → l'opposé,
+  1/2.
+- `583398f7` v0 → b, −a ; a, −b ; v1 (u→ = a·i→ ou a·j→) → a dans les deux cases, 1 pour le vecteur absent ; v2 → les
+  coefficients échangés ; v3 (−p/q i→ + b j→) → p/q (signe perdu), −q/p (fraction renversée), b ; −p/q, −b.
+- `5a97d95a` v0, v2 (AB→) → x_A − x_B (ordre), x_A + x_B ; idem en y ; v1 (B connaissant A et AB→) → x_A − u₁, u₁ ;
+  y_A − u₂, u₂.
+- `6514d084` v1 (x pour l'alignement) → k·r₁ (x_A oublié), x_A − k·r₁, x_A + r₁ (k oublié).
+- `84227334` v1 (m pour la colinéarité) → u₂·v₂/v₁ (produit en croix faux), v₁·v₂/u₂, −u₂·v₁/v₂.
+- `8d099a87` v1 (v→ = ? u→ sur la figure) → l'opposé (sens oublié), l'inverse (rapport renversé).
+- `930711ec` v0, v1 (det) → u₁v₂ + u₂v₁, u₂v₁ − u₁v₂ (opposé), u₁v₁ − u₂v₂ ; v2 (det(AB→, AC→)) → l'opposé, x_B·y_C −
+  y_B·x_C (coordonnées des points au lieu des vecteurs), la somme des produits.
+- `b9f06686` v0 (u→ + v→) → u₁ − v₁, u₁ + u₂, u₁·v₁ ; v1 (u→ − v→) → v₁ − u₁, u₁ + v₁ ; v2 (AB→ + BC→) → x_A − x_C, x_C −
+  x_B (BC→ seul), x_B − x_A (AB→ seul) ; v3 (p u→ + q v→) → p·u₁ + v₁ (q oublié), u₁ + q·v₁ (p oublié), p·u₁ − q·v₁.
+- `cf08f061` v0 à v3 (norme) → x + y, x² + y² (racine oubliée), √(x + y) ; v3 en décimaux de même.
+- `f26e24b9` v0 (k·u→) → u₂ (k sur la première seule), k + u₁ ; v1 (±p/q u→) → l'opposé, p·q·r (× p sans ÷ q) ; v2 (k tel
+  que v→ = k u→) → d/n (rapport renversé), n (d oublié), −n/d.
+- `f53ad892` v1 (m pour le parallélisme) → k·r₂ (y_C oublié), y_C − k·r₂, y_C + r₂.
+- `835b0d8b` v0 (det = 0) → 2·u_x·u_y·k (signe) ; v1 (y = u_y k) → u_x k, k.
+- `bd2b748e` v0 (u_x k) → u_x, k, u_y k ; v2 (u_x y = u_y x) → u_x x, u_y y.
+- `6bd8366f` v0 (AG→ = k/(k+1) AB→) → 1/(k+1), k, (k+1)/k ; v1 (G) → x_A + m₁ (1/3 au lieu de 2/3), le milieu de [AB] ;
+  v2 (isobarycentre) → la somme sans diviser, la moyenne de A et B seuls.
+- `d4db2207` v0 (2) → 1, 1/2 ; v2 (2/3) → 1/3, 1/2, 2.
+- `574142b3` v1 (2) → 1, 1/2 ; v2 (milieu) → (x_B − x_A)/2, x_A + x_B.
+- `b1b7bfc1` v1 (−1) → 1, 2.
+- `31177044` v2 (aire ab/4) → ab/2 (½ ou sin oublié), ab.
+
+Préparation : ses deux modèles de 3e n'ont que des choix (aucune case d'écriture).
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 33 points relevés, 43 modèles lus ; découpage et composition publiés sur une seule
   page.
+- 2026-12-13 : découpage et composition validés par David (« oui »), avec les quatre recommandations ; phase 0 du lot
+  proposée.
