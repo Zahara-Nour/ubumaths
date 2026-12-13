@@ -2,8 +2,8 @@
 
 - **Statut** : acceptée — complète l'[ADR 0051](0051-grand-prix-sixieme-forme-de-serie.md) (sixième
   forme) et étend l'[ADR 0052](0052-grand-prix-correction-serveur-course-ephemere.md) (correction
-  serveur, partie effacée) ; chantier `boss` (journal : `docs/wip/boss-progress.md`, sur la branche
-  `feat/boss` tant que le chantier est ouvert)
+  serveur, partie effacée) ; chantier `boss`, clos le 2026-12-13 (journal :
+  [boss-progress.md](../archive/boss-progress.md))
 - **Date** : 2026-12-13 · **Décidée par** : David
 
 ## Contexte

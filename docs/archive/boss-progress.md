@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 5 ouverte (avant merge)._
+_Mis à jour le 2026-12-13, après #4018. Chantier CLOS._
 
-- **État** : PR 1 à 4 mergées (#3982, #3989, #4002, #4012). PR 5 (effacement nocturne + spec de nuit `e2e/verifs/czar.spec.ts`) ouverte sur `feat/boss-nuit`, revues faites (aucun bloquant), migration `20261213172204` jouée en base LOCALE seulement.
-- **Prochaine action** : CI verte → **attendre le go de David pour merger** (migration qui efface chaque nuit : le `db push` de n'importe quelle session la jouerait), puis `db:migrate` (`migration list --linked` d'abord : `20261213113628_czar_base` doit déjà être en prod), puis versement de fin de chantier (journal → archive, `bataille-czar.md` fait foi).
-- **En attente de David** : go pour merger la PR 5 et jouer la migration en prod.
-- **Pièges** : les composants ne lisent jamais `var(--cz-*)` (garde `block-css-vars`) ; ne jamais montrer les traces `czar` comme un bilan de bataille par élève ; spec de nuit = classe « Czar verifs », eleve26/27, verrou `eleves-26-27`.
-- **Worktree / branche** : `../ubumaths-wt-boss-nuit`, `feat/boss-nuit`.
+- **État** : PR 1 à 5 mergées (#3982, #3989, #4002, #4012, #4018) ; migrations en prod (`20261213113628`, `20261213172204` jouée le 2026-12-13 après #4018). Côté code, rien en prod tant que `deploy:prod` n'est pas demandé par David.
+- **Doc qui fait foi** : [bataille-czar.md](../systeme/bataille-czar.md), ADR 0056.
+- **Pièges durables** : composants sans `var(--cz-*)` (garde `block-css-vars`) ; jamais les traces `czar` comme un bilan de bataille par élève ; spec de nuit `e2e/verifs/czar.spec.ts` = classe « Czar verifs », eleve26/27, verrou `eleves-26-27`.
+- **Non vérifié** : la fonction en prod n'a pas été relue (MCP Supabase sans jeton) ; seul `migration list --linked` la donne appliquée. Le bilan de la première nuit (`/dashboard/admin/cron`, run `cleanup_all`, `czar_success`) le confirmera.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 

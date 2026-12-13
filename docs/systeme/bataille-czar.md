@@ -20,7 +20,7 @@ verifie: 2026-12-13
 # La Bataille contre le Czar — toute la classe contre un monstre
 
 Septième forme de série ([ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md)),
-chantier `boss` (journal : `docs/wip/boss-progress.md`). Le prof lance la bataille en classe ;
+chantier `boss`, clos le 2026-12-13 (journal : [boss-progress.md](../archive/boss-progress.md)). Le prof lance la bataille en classe ;
 ses élèves la rejoignent par un code ; le Czar Alexis, projeté au tableau, a des points de vie (PV)
 = élèves inscrits au départ × longueur (courte 3, normale 5, longue 8). Chaque bonne réponse lui
 retire 1 PV, une erreur ne lui en rend aucun (l'élève voit la correction et attend 3 s). La classe
