@@ -2,23 +2,25 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3988._
+_Mis à jour le 2026-12-13, après #3988 et la nouvelle mesure._
 
-- **État** : mesure faite ; C mergée (#3977) ; doublon des cartes mergé (#3981, migration jouée en
-  prod) ; **A mergée (#3988)** : une réponse = deux appels à la base autour de la correction
-  (section « A » en bas). **Migration `20261213113034` PAS jouée en prod** : au contrôle, deux
-  migrations d'autres sessions attendaient aussi (`20261213113114`, `20261213113603`), donc arrêt.
+- **État** : C mergée (#3977), doublon des cartes mergé (#3981, migration en prod), A mergée
+  (#3988). **Nouvelle mesure faite** (section « Mesure après C, doublon et A ») : une réponse
+  passe de 16 à **12** appels (modèle rattaché au programme), plus aucun échec d'insertion.
+  **Migration `20261213113034` toujours PAS jouée en prod** : au contrôle de 13 h, deux
+  migrations d'autres sessions attendaient encore (`20261213113114`, `20261213113603`).
   Aucun code du chantier en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : (1) `pnpm exec supabase db push --linked --dry-run --include-all` ; si
-  `20261213113034` est seule en attente (ou déjà jouée par une autre session), `pnpm db:migrate`
-  ou rien ; (2) **remesurer** une course locale (nouveau worktree, instrumentation de
-  `global.fetch` à refaire, non commitée) et écrire les chiffres ici ; (3) porter à David la
-  décision sur le report des cartes à la fin de la course.
-- **En attente de David** : rien avant la mesure. Leviers 3 et 4 (sécurité) toujours à lui.
+- **Prochaine action** : selon la réponse de David sur le report des cartes à la fin de la
+  course (question posée le 2026-12-13, chiffres à l'appui). Avant tout `deploy:prod` :
+  `pnpm exec supabase db push --linked --dry-run --include-all`, et `pnpm db:migrate` seulement
+  si `20261213113034` est seule en attente (ou rien si une autre session l'a déjà jouée).
+- **En attente de David** : (1) report des cartes et des traces à la fin de la course, oui ou
+  non (il demande une migration et une donnée d'élève de plus, cf. « Phase 0 validée ») ;
+  (2) leviers 3 et 4 (sécurité), toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. La migration
   doit être en prod AVANT le `deploy:prod` qui livrera A (le code appelle
   `grand_prix_answer_context`). `db:migrate` pousse toutes les migrations en attente.
-- **Worktree / branche** : aucun (retiré après #3988).
+- **Worktree / branche** : aucun (worktree de mesure retiré, rien de commité dedans).
 
 ## Pourquoi
 
@@ -175,3 +177,54 @@ Recommandation de départ : mesurer, puis 1 et 2.
   bloquant, une remarque appliquée (le schéma du contexte ne valide que ce dont la réponse se
   sert). Non couvert par un test : course finie entre les deux appels vue depuis `answerQuestion`
   (le refus `finished` de la fonction est testé seul).
+
+## Mesure après C, doublon et A (2026-12-13)
+
+**Décor** : `origin/main` à `0e42a3d9bb` (C, doublon et A mergés), base locale à jour
+(`20261213113034` comprise), serveur de dev d'un worktree détaché. Même classe locale de
+6 élèves, course solo courte jouée par script HTTP (3 élèves en parallèle ; la course s'arrête
+à la première arrivée, donc 16 réponses par course), les deux mêmes modèles qu'à la première
+mesure, trois courses. Chaque appel sortant vers la pile locale est journalisé et rattaché à sa
+requête entrante. **Aucun fichier du dépôt modifié** : `globalThis.fetch` et
+`http.Server.prototype.emit` enveloppés par un module chargé avec `NODE_OPTIONS=--import`
+(`AsyncLocalStorage`), script et module hors dépôt. Durées = HTTP vu du serveur, base locale
+au repos (ordre de grandeur seulement).
+
+| Requête                                        | Avant      | Après     |
+| ---------------------------------------------- | ---------- | --------- |
+| Réponse fausse, modèle sans point du programme | 13         | **9**     |
+| Réponse juste, modèle sans point du programme  | 14         | **10**    |
+| Réponse juste, modèle rattaché au programme    | 16         | **12**    |
+| Dernière réponse de la course (arrivée)        | 17 à 19    | 11 / 13   |
+| Relecture des 12 s, élève (`me`)               | 6          | **4**     |
+| Relecture des 12 s, prof (tableau)             | 9          | **4**     |
+| Lancer / rejoindre / démarrer                  | 10 / 8 / 5 | 9 / 7 / 4 |
+| Page de l'élève (HTML seul)                    | 8          | 5 à 7     |
+| Page du prof (HTML seul)                       | 19 à 21    | 14        |
+
+**Une réponse juste, modèle rattaché au programme, aujourd'hui (12 appels)** :
+
+| #     | Appel                                                | ms    |
+| ----- | ---------------------------------------------------- | ----- |
+| 1     | `GET /auth/v1/user`                                  | 18    |
+| 2     | `profiles` (une seule fois)                          | 1     |
+| 3     | RPC `check_and_increment_rate_limit` (écriture)      | 3     |
+| 4-5   | RPC `grand_prix_answer_context`, `grand_prix_answer` | 1 / 3 |
+| 6     | diffusion Realtime (réponse juste seulement)         | 2     |
+| 7     | `question_template_points`                           | 1 à 6 |
+| 8-9   | `srs_card_stats` lecture puis écriture               | 1 / 3 |
+| 10    | `skill_attempts` (écriture)                          | 3     |
+| 11-12 | `srs_decks`, RPC `srs_ensure_programme_card`         | 1 / 1 |
+
+- **Conforme à l'attendu de A** (16 → 12). Une réponse refusée (course finie) : 5 appels.
+- **Plus aucun échec d'insertion de carte** : 0 appel en erreur sur les 3 courses, 0 ligne
+  `uq_srs_cards_deck_template` dans le journal de la base.
+- **Ce que le report à la fin de la course enlèverait** : les appels 7 à 12, soit 4 (modèle sans
+  point) à **6** (modèle rattaché) des 10 à 12 appels d'une réponse, dont 2 à 3 écritures. Il
+  resterait 6 appels par réponse (session, profil, anti-abus, les deux fonctions, diffusion),
+  dont 2 écritures.
+- **La session pèse désormais la moitié du temps** : ~370 ms sur ~760 ms cumulés pour les
+  réponses d'une course (48 %), contre ~40 % avant. C'est le levier de sécurité (à David).
+- **Relecture des 12 s, 30 élèves** : (30 × 4 + 4) / 12 ≈ 10 appels / s en continu, contre ~15.
+- **Non mesuré** (inchangé) : temps SQL côté base, Realtime du navigateur, charge réelle,
+  autres modèles ; les pages sont comptées sans les requêtes que le navigateur lance ensuite.
