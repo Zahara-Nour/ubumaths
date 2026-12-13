@@ -21,7 +21,7 @@
 			"variables": [],
 			"correction": {
 				"steps": [
-					"Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$. La fonction $f$ est **continue en $a$** lorsque $f$ admet une limite en $a$ égale à $f(a)$ :\n\n$$\\lim_{x\\to a}f(x)=f(a).$$\n\n$f$ est **continue sur $I$** lorsqu\\'elle est continue en tout réel de $I$ : sa courbe se trace sans lever le crayon."
+					"Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$. La fonction $f$ est **continue en $a$** lorsque $f$ admet une limite en $a$ égale à $f(a)$ :\n\n$$\\lim_{x\\to a}f(x)=f(a).$$\n\n$f$ est **continue sur $I$** lorsqu'elle est continue en tout réel de $I$ : sa courbe se trace sans lever le crayon."
 				]
 			},
 			"hint": "Pense à deux nombres à comparer : une limite et une image."
@@ -31,7 +31,7 @@
 			"variables": [],
 			"correction": {
 				"steps": [
-					"Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$. La fonction $f$ est **continue en $a$** lorsque $f$ admet une limite en $a$ égale à $f(a)$ :\n\n$$\\lim_{x\\to a}f(x)=f(a).$$\n\n$f$ est **continue sur $I$** lorsqu\\'elle est continue en tout réel de $I$ : sa courbe se trace sans lever le crayon."
+					"Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$. La fonction $f$ est **continue en $a$** lorsque $f$ admet une limite en $a$ égale à $f(a)$ :\n\n$$\\lim_{x\\to a}f(x)=f(a).$$\n\n$f$ est **continue sur $I$** lorsqu'elle est continue en tout réel de $I$ : sa courbe se trace sans lever le crayon."
 				]
 			},
 			"hint": "Commence par la continuité en un seul réel $a$ de $I$."

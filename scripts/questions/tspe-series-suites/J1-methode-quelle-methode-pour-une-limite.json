@@ -55,7 +55,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$(-1)^n$ n\\'a pas de limite, mais $-\\dfrac{1}{n}\\leqslant u_n\\leqslant\\dfrac{1}{n}$, et les deux bornes tendent vers $0$ : on conclut par les gendarmes."
+					"$(-1)^n$ n'a pas de limite, mais $-\\dfrac{1}{n}\\leqslant u_n\\leqslant\\dfrac{1}{n}$, et les deux bornes tendent vers $0$ : on conclut par les gendarmes."
 				]
 			},
 			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
@@ -71,7 +71,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$\\cos n$ n\\'a pas de limite, mais $\\cos n\\geqslant -1$, donc $u_n\\geqslant n-1$, qui tend vers $+\\infty$ : par comparaison, $u_n$ tend vers $+\\infty$."
+					"$\\cos n$ n'a pas de limite, mais $\\cos n\\geqslant -1$, donc $u_n\\geqslant n-1$, qui tend vers $+\\infty$ : par comparaison, $u_n$ tend vers $+\\infty$."
 				]
 			},
 			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
@@ -93,7 +93,7 @@
 			"hint": "Regarde d'abord la forme de $u_n$ : somme ou produit de limites connues ? forme indéterminée ? terme qui oscille ? puissance $q^n$ ? suite définie par récurrence ?"
 		},
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et $u_{n+1}=\\sqrt{u_n+2}$. On n\\'a pas d\\'expression de $u_n$ en fonction de $n$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- montrer que la suite est monotone et bornée\n- les opérations sur les limites, directement\n- factoriser par le terme prépondérant (forme indéterminée)\n- la limite de $q^n$ (suite géométrique)\n```",
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et $u_{n+1}=\\sqrt{u_n+2}$. On n'a pas d'expression de $u_n$ en fonction de $n$. Sans faire de calcul : quelle méthode est la plus adaptée pour étudier sa limite ?\n\n```choix\n- montrer que la suite est monotone et bornée\n- les opérations sur les limites, directement\n- factoriser par le terme prépondérant (forme indéterminée)\n- la limite de $q^n$ (suite géométrique)\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

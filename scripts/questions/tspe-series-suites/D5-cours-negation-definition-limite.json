@@ -33,7 +33,7 @@
 			"hint": "Pour nier, on échange « tout » et « il existe », et on nie la fin de la phrase."
 		},
 		{
-			"statement": "La suite $(u_n)$ converge vers $\\ell$ lorsque : tout intervalle ouvert $I$ contenant $\\ell$ contient tous les termes $u_n$ à partir d\\'un certain rang. Que signifie « $(u_n)$ ne converge pas vers $\\ell$ » ?\n\n```choix\n- il existe un intervalle ouvert $I$ contenant $\\ell$ tel que, pour tout rang $N$, il y a un entier $n\\geqslant N$ avec $u_n$ hors de $I$\n- aucun terme $u_n$ n\\'appartient à un intervalle ouvert contenant $\\ell$\n- $(u_n)$ tend vers $+\\infty$\n- pour tout intervalle ouvert $I$ contenant $\\ell$, aucun terme $u_n$ n\\'est dans $I$ à partir d'un certain rang\n```",
+			"statement": "La suite $(u_n)$ converge vers $\\ell$ lorsque : tout intervalle ouvert $I$ contenant $\\ell$ contient tous les termes $u_n$ à partir d'un certain rang. Que signifie « $(u_n)$ ne converge pas vers $\\ell$ » ?\n\n```choix\n- il existe un intervalle ouvert $I$ contenant $\\ell$ tel que, pour tout rang $N$, il y a un entier $n\\geqslant N$ avec $u_n$ hors de $I$\n- aucun terme $u_n$ n'appartient à un intervalle ouvert contenant $\\ell$\n- $(u_n)$ tend vers $+\\infty$\n- pour tout intervalle ouvert $I$ contenant $\\ell$, aucun terme $u_n$ n'est dans $I$ à partir d'un certain rang\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -43,8 +43,8 @@
 			],
 			"correction": {
 				"steps": [
-					"« Tout intervalle » devient « il existe un intervalle », et « tous les termes à partir d\\'un certain rang » devient « quel que soit le rang, un terme plus loin sort de $I$ ».",
-					"Tendre vers $+\\infty$ est une façon, parmi d\\'autres, de ne pas converger vers $\\ell$."
+					"« Tout intervalle » devient « il existe un intervalle », et « tous les termes à partir d'un certain rang » devient « quel que soit le rang, un terme plus loin sort de $I$ ».",
+					"Tendre vers $+\\infty$ est une façon, parmi d'autres, de ne pas converger vers $\\ell$."
 				]
 			},
 			"hint": "Pour nier, on échange « tout » et « il existe », et on nie la fin de la phrase."

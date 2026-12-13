@@ -36,8 +36,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f({{a}})={{a}}^2+m$ et la limite à droite en ${{a}}$ est ${{p}}\\times{{a}}+{{q}}$ : $f$ est continue en ${{a}}$ quand ${{a}}^2+m={{p}}\\times{{a}}+{{q}}$, une équation d\\'inconnue $m$.",
-					"L\\'égalité des dérivées, $2\\times{{a}}={{p}}$, servirait à la dérivabilité, pas à la continuité."
+					"$f({{a}})={{a}}^2+m$ et la limite à droite en ${{a}}$ est ${{p}}\\times{{a}}+{{q}}$ : $f$ est continue en ${{a}}$ quand ${{a}}^2+m={{p}}\\times{{a}}+{{q}}$, une équation d'inconnue $m$.",
+					"L'égalité des dérivées, $2\\times{{a}}={{p}}$, servirait à la dérivabilité, pas à la continuité."
 				]
 			},
 			"hint": "La fonction est continue en ce réel quand les deux expressions y donnent la même valeur : écris cette égalité, l'inconnue est le paramètre."

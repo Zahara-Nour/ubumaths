@@ -16,7 +16,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Si $\\alpha$ est une solution de l\\'équation $f(x)=x$, alors la suite définie par $u_0$ et $u_{n+1}=f(u_n)$ converge vers $\\alpha$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "Si $\\alpha$ est une solution de l'équation $f(x)=x$, alors la suite définie par $u_0$ et $u_{n+1}=f(u_n)$ converge vers $\\alpha$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -48,7 +48,7 @@
 			"hint": "Le théorème part d'une suite qui converge et d'une fonction continue ; il ne dit pas qu'une solution de $f(x)=x$ est forcément une limite."
 		},
 		{
-			"statement": "La fonction $f$ est continue sur $\\mathbb{R}$. Si la suite définie par $u_{n+1}=f(u_n)$ converge vers $\\ell$, alors $\\ell$ est une solution de l\\'équation $f(x)=x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "La fonction $f$ est continue sur $\\mathbb{R}$. Si la suite définie par $u_{n+1}=f(u_n)$ converge vers $\\ell$, alors $\\ell$ est une solution de l'équation $f(x)=x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -64,7 +64,7 @@
 			"hint": "Le théorème part d'une suite qui converge et d'une fonction continue ; il ne dit pas qu'une solution de $f(x)=x$ est forcément une limite."
 		},
 		{
-			"statement": "Si la suite définie par $u_{n+1}=f(u_n)$ converge vers $\\ell$, alors $f(\\ell)=\\ell$, même si $f$ n\\'est pas continue en $\\ell$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "Si la suite définie par $u_{n+1}=f(u_n)$ converge vers $\\ell$, alors $f(\\ell)=\\ell$, même si $f$ n'est pas continue en $\\ell$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

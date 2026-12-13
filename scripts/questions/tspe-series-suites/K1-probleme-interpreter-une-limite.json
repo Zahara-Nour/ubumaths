@@ -73,7 +73,7 @@
 			"hint": "Écris la limite de la suite, puis traduis-la dans la situation : que devient la population au bout d'un très grand nombre d'années ?"
 		},
 		{
-			"statement": "Une réserve compte un troupeau. Chaque année, $20~\\%$ des animaux quittent la réserve et ${{b}}$ animaux y sont introduits. On montre que le nombre d\\'animaux au bout de $n$ années est $u_n={{c}}\\times0{,}8^n+{{eval:5*b}}$.\n\nVers quel nombre d'animaux le troupeau tend-il à long terme ?\n\n$?$",
+			"statement": "Une réserve compte un troupeau. Chaque année, $20~\\%$ des animaux quittent la réserve et ${{b}}$ animaux y sont introduits. On montre que le nombre d'animaux au bout de $n$ années est $u_n={{c}}\\times0{,}8^n+{{eval:5*b}}$.\n\nVers quel nombre d'animaux le troupeau tend-il à long terme ?\n\n$?$",
 			"variables": [
 				{
 					"name": "b",

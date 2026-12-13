@@ -17,7 +17,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On lâche une balle d\\'une hauteur de ${{h}}~\\unit{m}$. Après chaque rebond, elle remonte à ${{r}}~\\%$ de la hauteur précédente. On note $S_n$ la somme des longueurs des $n+1$ premières descentes : $S_n={{h}}+{{h}}\\times{{eval:r/100;d}}+\\cdots+{{h}}\\times{{eval:r/100;d}}^n$.\n\nQuelle est la limite de $S_n$ (en mètres) ?\n\n$?$",
+			"statement": "On lâche une balle d'une hauteur de ${{h}}~\\unit{m}$. Après chaque rebond, elle remonte à ${{r}}~\\%$ de la hauteur précédente. On note $S_n$ la somme des longueurs des $n+1$ premières descentes : $S_n={{h}}+{{h}}\\times{{eval:r/100;d}}+\\cdots+{{h}}\\times{{eval:r/100;d}}^n$.\n\nQuelle est la limite de $S_n$ (en mètres) ?\n\n$?$",
 			"variables": [
 				{
 					"name": "h",
