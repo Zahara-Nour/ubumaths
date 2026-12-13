@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13 : chantier ouvert, rien de codé._
+_Mis à jour le 2026-12-13 : phase 0 tranchée, rien de codé._
 
-- **État** : idée retenue par David le 2026-12-13 (chantier `inspiration`, proposition 11). Rien n'est tranché au-delà de l'idée.
-- **Prochaine action** : phase 0. Lire l'ADR 0051 et l'ADR 0052 (Grand Prix) et l'archive `docs/archive/course-chevaux-progress.md`, puis poser à David les questions ci-dessous, en mots simples avec un exemple. Ensuite, faire une maquette complète (artefact), comme pour le Grand Prix, et attendre sa validation avant tout code.
-- **En attente de David** : réponses aux questions de phase 0 (pas encore posées).
+- **État** : phase 0 tranchée par David le 2026-12-13 (§ Phase 0 ci-dessous, ses 8 réponses = mes recommandations). Rien de codé.
+- **Prochaine action** : maquette complète (artefact) : lancement, attente, combat, phase furieux, victoire, défaite, questions difficiles, téléphone de l'élève ; puis attendre la validation de David. Ensuite : ADR (7ᵉ forme), découpage en PR, question d'accès avant tout SQL.
+- **En attente de David** : validation de la maquette (pas encore publiée).
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-boss` · `feat/boss`.
 
@@ -23,12 +23,15 @@ Pourquoi : c'est l'inverse émotionnel du Grand Prix. Le jeu est coopératif, pe
 - Jamais un prénom au tableau, aucune gidouille, bilan personnel seulement sur l'appareil de l'élève (ADR 0051, points 6 et 7).
 - Retour sur les questions les moins réussies à la fin (idée de David pour le Grand Prix).
 
-## Questions de phase 0 (à poser, rien de tranché)
+## Phase 0 — tranchée par David le 2026-12-13
 
-1. **Forme** : septième forme de série, ou variante du Grand Prix (même lancement, autre écran) ?
-2. **Le monstre** : lequel, dans le lore (Compendium) ? Un seul, ou plusieurs selon le niveau ?
-3. **Points de vie** : calculés d'après le nombre d'élèves connectés et la durée, pour que la victoire soit possible mais pas acquise ?
-4. **Une erreur** : rend-elle des PV au monstre ? Bloque-t-elle l'élève quelques secondes, comme le cavalier qui trébuche ?
-5. **Fin** : sablier seul, ou aussi une limite de questions ? Que voit la classe quand elle perd ?
-6. **Rythme** : chacun à son rythme (comme le Grand Prix) ou même question pour tous ?
-7. **Spectacle au tableau** : coups visibles, attaques du monstre, phases (le monstre enragé sous 25 % de PV) ?
+Questions posées avec un exemple et une recommandation ; David : « je valide tes recos ».
+
+1. **Forme** : 7ᵉ forme de série, « Le Boss », carte dans « Lancer » à côté du Grand Prix. Tout le lancement du Grand Prix est repris (code, QR, une seule partie ouverte par classe, lancement aussi depuis le panier) ; seuls le tableau et les règles changent.
+2. **Le monstre** : le **Czar Alexis** seul pour commencer (Compendium : « Boss des défis majeurs », un grand sablier à la main, « sévère et juste, jamais monstrueux » ; juron « Par Saint Georges ! », appelle les Galopins « Galopinski »). Pas un Palotin : dans le Compendium ce sont les amis du Galopin (l'exemple « Grand Palotin » de l'idée est écarté).
+3. **Points de vie** : nombre d'élèves présents au départ × longueur choisie par le prof (courte 3, normale 5, longue 8 bonnes réponses par élève en moyenne), figés au départ. Ex. : 26 élèves, normale → 130 PV.
+4. **Une erreur** : ne rend **aucun PV** au Czar (sinon l'élève faible « fait perdre » la classe) ; l'élève attend 3 s avec la correction, comme le cavalier qui trébuche.
+5. **Fin** : sablier seul, réglé par le prof (5, 8 ou 12 min). Victoire si 0 PV avant la fin. Défaite : le tableau montre ce qui manquait (« Il ne restait que 14 PV ! »), jamais un écran d'échec. Ensuite, retour sur les questions les moins réussies, comme au Grand Prix.
+6. **Rythme** : chacun à son rythme (mêmes questions, même ordre, comme au Grand Prix).
+7. **Tableau** : coups visibles (sans nom), barre de vie, phase « furieux » sous 25 % de PV (couleur, phrase) ; **aucune attaque du Czar contre les élèves** ; jamais un prénom ni un classement.
+8. **Téléphone de l'élève** : comme au Grand Prix : question, « juste, −1 PV au Czar ! », pas de barre de vie ; bilan personnel visible de lui seul (« Tu as porté 7 coups ») ; **aucun classement des coups portés**, même en privé.
