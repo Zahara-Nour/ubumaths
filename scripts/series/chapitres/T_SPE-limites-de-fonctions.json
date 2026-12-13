@@ -6,8 +6,10 @@
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["T_COMP"],
 	"niveauxPreparation": ["2", "1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "0d1a08cf-bc5f-4297-b34e-658bb5ab5233",
 			"title": "Term Spé · Limite en l'infini · Cours",
 			"series_type": "course",
 			"notion": "Limites de fonctions",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "1b8fd42e-02c4-4e98-90f6-4ece26ec11ae",
 			"title": "Term Spé · Limite en l'infini · Applications",
 			"series_type": "applications",
 			"notion": "Limites de fonctions",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "0fcf5cf7-8182-4972-90cc-c913300044ca",
 			"title": "Term Spé · Limite en un point · Cours",
 			"series_type": "course",
 			"notion": "limite en un point",
@@ -77,6 +81,7 @@
 			]
 		},
 		{
+			"id": "fbbf08c3-a609-4d27-bfe1-dc4400756162",
 			"title": "Term Spé · Limite en un point · Applications",
 			"series_type": "applications",
 			"notion": "limite en un point",
@@ -100,6 +105,7 @@
 			]
 		},
 		{
+			"id": "a246a49d-a8ea-4051-8f12-d1c87164a6b2",
 			"title": "Term Spé · Asymptotes · Cours",
 			"series_type": "course",
 			"notion": "asymptotes",
@@ -123,6 +129,7 @@
 			]
 		},
 		{
+			"id": "07191d92-3018-4f11-81fd-894ea235dfe2",
 			"title": "Term Spé · Asymptotes · Applications",
 			"series_type": "applications",
 			"notion": "asymptotes",
@@ -140,6 +147,7 @@
 			]
 		},
 		{
+			"id": "3aaa20e5-5906-45f5-b9a6-6ef7ec16be55",
 			"title": "Term Spé · Limites et asymptotes · Bilan",
 			"series_type": "review",
 			"notion": "Limites de fonctions",
@@ -199,6 +207,7 @@
 			]
 		},
 		{
+			"id": "d1096e5c-afbb-4a0d-9dd6-dfa032157720",
 			"title": "Term Spé · Limites et asymptotes · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "asymptotes",
@@ -222,6 +231,7 @@
 			]
 		},
 		{
+			"id": "66c9067b-60cf-43d0-8b0f-104263c4037b",
 			"title": "Term Spé · Limites des fonctions de référence · Cours",
 			"series_type": "course",
 			"notion": "limites usuelles",
@@ -269,6 +279,7 @@
 			]
 		},
 		{
+			"id": "9f2f3b95-2716-4fdd-830f-981b95608030",
 			"title": "Term Spé · Limites des fonctions de référence · Applications",
 			"series_type": "applications",
 			"notion": "limites usuelles",
@@ -286,6 +297,7 @@
 			]
 		},
 		{
+			"id": "d73eb37a-31cd-4ed9-ba1d-31a2c8532d1d",
 			"title": "Term Spé · Opérations sur les limites · Cours",
 			"series_type": "course",
 			"notion": "opérations",
@@ -309,6 +321,7 @@
 			]
 		},
 		{
+			"id": "a54826f2-8d59-4e11-8954-6f6182acf70d",
 			"title": "Term Spé · Opérations sur les limites · Applications",
 			"series_type": "applications",
 			"notion": "opérations",
@@ -332,6 +345,7 @@
 			]
 		},
 		{
+			"id": "20761a14-e8b2-4ae6-a573-9ef322f9843a",
 			"title": "Term Spé · Formes indéterminées · Méthodes",
 			"series_type": "methods",
 			"notion": "formes indéterminées",
@@ -361,6 +375,7 @@
 			]
 		},
 		{
+			"id": "f1c007ad-4322-40d1-81ca-dc71398074af",
 			"title": "Term Spé · Formes indéterminées · Applications",
 			"series_type": "applications",
 			"notion": "formes indéterminées",
@@ -384,6 +399,7 @@
 			]
 		},
 		{
+			"id": "af564369-a4ea-450f-b9f5-9c19753c70d6",
 			"title": "Term Spé · Limites par comparaison · Cours",
 			"series_type": "course",
 			"notion": "comparaison et encadrement",
@@ -407,6 +423,7 @@
 			]
 		},
 		{
+			"id": "53ca003e-ceee-4844-8023-b2d661f38c2d",
 			"title": "Term Spé · Limites par comparaison · Applications",
 			"series_type": "applications",
 			"notion": "comparaison et encadrement",
@@ -424,6 +441,7 @@
 			]
 		},
 		{
+			"id": "d9d6b9f3-809a-4bd7-b63f-c498bd8ba2a5",
 			"title": "Term Spé · Croissances comparées · Cours",
 			"series_type": "course",
 			"notion": "croissances comparées",
@@ -447,6 +465,7 @@
 			]
 		},
 		{
+			"id": "4902a2e1-fc88-41ea-8d19-caeb1bca2cd7",
 			"title": "Term Spé · Croissances comparées · Applications",
 			"series_type": "applications",
 			"notion": "croissances comparées",
@@ -470,6 +489,7 @@
 			]
 		},
 		{
+			"id": "9bad126f-5105-4c66-b864-aa1e43a06c55",
 			"title": "Term Spé · Limites de l'exponentielle · Démonstrations",
 			"series_type": "proofs",
 			"notion": "croissances comparées",
@@ -493,6 +513,7 @@
 			]
 		},
 		{
+			"id": "abb5b46f-fe13-4a31-9284-aeb1c7953a8a",
 			"title": "Term Spé · Comportement à long terme · Problèmes",
 			"series_type": "problems",
 			"notion": "Limites de fonctions",
@@ -522,6 +543,7 @@
 			]
 		},
 		{
+			"id": "b1055ac7-2304-450b-ae38-08032cefe546",
 			"title": "Term Spé · Calculer une limite · Bilan",
 			"series_type": "review",
 			"notion": "Limites de fonctions",
@@ -641,6 +663,7 @@
 			]
 		},
 		{
+			"id": "3f4ab224-082c-4cb3-8be6-4b7d713b361b",
 			"title": "Term Spé · Préparation · Fonctions de référence",
 			"section": "Préparation",
 			"items": [
@@ -671,6 +694,7 @@
 			]
 		},
 		{
+			"id": "e129a1b3-7ce8-4cda-b721-09ea48f5fb7b",
 			"title": "Term Spé · Préparation · Calculer avec l'exponentielle",
 			"section": "Préparation",
 			"items": [

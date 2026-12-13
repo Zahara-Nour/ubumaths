@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot publié, essai local fait._
+_Mis à jour le 2026-12-13, chantier clos._
 
-- **État** : 16 modèles publiés par David ; fichier des séries prêt (23 séries, 150 questions), simulation contre la prod
-  0 refus, essai local réussi · **Prochaine action** : après l'écriture en prod par David, vérifier en prod (23 séries,
-  23 rattachements, 0 publication tant qu'aucune classe n'est liée), commiter le fichier avec ses ids, PR sans revue,
-  merge, cocher le chapitre 3 dans `terminale-spe-progress.md`, versement du journal · **En attente de David** :
-  `creer-series-chapitre.ts --publier` (commande à chemins absolus dans le message) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-limites-fichier`, `data/series-tspe-limites-fichier`.
+- **État** : clos. 16 modèles neufs publiés ; 23 séries écrites en prod et rattachées au modèle de chapitre (21
+  typées, 2 de Préparation) ; chapitre 3 coché dans `terminale-spe-progress.md` · **Prochaine action** : aucune
+  (chapitre suivant : `/series-chapitre T_SPE`) · **En attente de David** : rien · **Pièges en cours** : modèle de
+  chapitre en `draft`, 0 chapitre de classe lié (les séries seront diffusées au premier lien) · **Worktree /
+  branche** : retirés au merge.
 
 ---
 
@@ -38,7 +37,7 @@ sont rangés ici.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-tspe-limites-composition.py`](questions/series-tspe-limites-composition.py)
+Données : [`questions/series-tspe-limites-composition.py`](../../wip/questions/series-tspe-limites-composition.py)
 (21 séries + 2 de Préparation, modèles × quantité, à écrire, notes). Page à cocher, une fiche par série :
 https://claude.ai/artifact/TuEJYpMCru6PrF7hBty8rG (capacité `db`, export de 41 modèles par
 `export-question-templates.ts`, page brute de `page-a-cocher.ts` regroupée par série, script jetable dans le
@@ -191,3 +190,6 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
   écriture ; vu côté prof (`pnpm voir --compte prof --chrome --ordi`) : Préparation (2 séries), deux parties, groupes,
   bilans en fin de partie, « Non classé » vide, 0 erreur de console. Les sections en double de la page viennent du
   chapitre d'essai fait à la main (sections par défaut + celles ajoutées), pas des séries.
+- Écriture en prod par David (`creer-series-chapitre.ts --publier`) : 23 enregistrées, 23 rattachées, 0 publication
+  (aucun chapitre de classe lié). Vérifié en prod : 23 séries rattachées au modèle, aucune série typée sans notion ni
+  partie, une seule section Préparation.
