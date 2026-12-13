@@ -1,5 +1,5 @@
 /**
- * `explainExpansion` — la seule rédaction montrée de l'intention `developper`
+ * `explainExpansion` — la seule rédaction montrée de l'intention `expanded`
  * (option B de David, 2026-10-14) : l'atelier, les corrections d'exercices et
  * la démo l'appellent. Ici, son contrat : trois issues, la réponse du pipeline
  * rangée dans l'ordre du manuel (le RÉSULTAT ne change pas), les décimaux
@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { orderExpanded } from '../expand-order';
 import { explainExpansion, type ExplainedExpansion } from '../expand-explained';
 
@@ -71,8 +71,8 @@ describe('explainExpansion — la réponse est le résultat du pipeline, rangé'
 	it.each(['(2x-1)(x+3)', '(3x-1)^2-(x+2)^2', '(a+2b)^2', '3(x-2)-(x+1)', '(x+1)(x+2)(x+3)'])(
 		'%s',
 		(latex) => {
-			const result = generatePedagogicalSimplifySteps(parseLatex(latex), {
-				intent: 'developper',
+			const result = rewrite(parseLatex(latex), {
+				toward: 'expanded',
 				schoolLevel: 'lycee'
 			}).result;
 

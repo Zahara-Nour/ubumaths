@@ -18,7 +18,7 @@
  * 5. contrôle de coût final (`<=`)
  * 6. point fixe
  *
- * The orchestrator is a thin wrapper around `rewrite()` from
+ * The orchestrator is a thin wrapper around `rewriteToFixpoint()` from
  * `common/rewriting-engine.ts`. It builds the engine config and bridges step
  * events into a `SimplifyStepRecorder` (set Phase + description lookup).
  *
@@ -49,7 +49,7 @@ import { getChildren } from '../transforms';
 import { isUnit } from '../guards';
 
 // Rewriting engine
-import { rewrite, type RewriteStep } from '../common/rewriting-engine';
+import { rewriteToFixpoint, type RewriteStep } from '../common/rewriting-engine';
 import { AbortError } from '../common/abort';
 import { nodesEqual } from '../pattern/match';
 import { hashUnit } from '../normal/hash';
@@ -266,7 +266,7 @@ export function simplify(node: MathNode, options?: SimplifyOptions): SimplifyRes
 		recorder.recordStep('tidy', getSimplifyRuleDescription('tidy'), node, start, 'detailed');
 	}
 
-	const engineResult = rewrite(start, {
+	const engineResult = rewriteToFixpoint(start, {
 		rules,
 		preProcess: tidy,
 		postProcess: makeTidyThenExpandIfCheaper(costFunction, segmentLengthOracle(ctx, [node])),

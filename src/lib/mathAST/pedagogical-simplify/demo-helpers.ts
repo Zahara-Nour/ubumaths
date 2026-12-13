@@ -4,12 +4,12 @@
  * Shared infrastructure used by `demo-cases/*`, the snapshot test in
  * `__tests__/pedagogical-simplify-demo.test.ts`, and the CLI in
  * `scripts/pedagogical-simplify-demo.ts`. Each `DemoCase` declares a LaTeX
- * input expression, a target intent, and optionally a school level (default
+ * input expression, a target form (`toward`), and optionally a school level (default
  * lycée). `presentSimplification` runs the pipeline + renderer and returns
  * a deterministic multi-line string suitable for snapshot diffing or
  * terminal display.
  *
- * ⚠️ L'intention `developper` montre la rédaction d'`explainExpansion`
+ * ⚠️ L'intention `expanded` montre la rédaction d'`explainExpansion`
  * (`expand-explained.ts`), comme l'atelier et les corrections d'exercices :
  * une intention, une seule rédaction (décision de David du 2026-10-14,
  * option B). La trace du pipeline n'est montrée pour aucune.
@@ -29,13 +29,13 @@ import type { Verbosity } from '../common/verbosity';
 import { toCustom } from '../custom-generator';
 import { toLatex } from '../latex-generator';
 import { parseLatex } from '../parser';
-import { generatePedagogicalSimplifySteps } from './pipeline';
+import { rewrite } from './pipeline';
 import { PedagogicalSimplifyRenderer } from './renderer';
 import { explainExpansion } from './expand-explained';
 import {
 	PedagogicalSimplifyNotImplemented,
 	type PedagogicalSimplifyStep,
-	type SimplifyIntent
+	type RewriteToward
 } from './types';
 
 // =============================================================================
@@ -47,7 +47,7 @@ export interface DemoCase {
 	/** LaTeX source for the expression to simplify */
 	readonly latex: string;
 	/** Required — drives rule selection. */
-	readonly intent: SimplifyIntent;
+	readonly toward: RewriteToward;
 	/** Restrict the demo to specific levels (defaults to lycee). */
 	readonly schoolLevels?: readonly SchoolLevel[];
 }
@@ -121,7 +121,7 @@ function formatResult(node: MathNode, format: DemoFormat): string {
 }
 
 /**
- * `developper` : les étapes rédigées comme au tableau, puis la réponse (la
+ * `expanded` : les étapes rédigées comme au tableau, puis la réponse (la
  * dernière image). Lève `PedagogicalSimplifyNotImplemented` comme le pipeline.
  */
 function presentExpansion(
@@ -165,7 +165,7 @@ function presentExpansion(
 export function presentSimplification(demo: DemoCase, format: DemoFormat = 'latex'): string {
 	const levels = demo.schoolLevels ?? DEFAULT_LEVELS;
 	const lines: string[] = [];
-	lines.push(`# ${demo.label} — intent=${demo.intent} — ${demo.latex}`);
+	lines.push(`# ${demo.label} — toward=${demo.toward} — ${demo.latex}`);
 	for (const level of levels) {
 		for (const verbosity of DEFAULT_VERBOSITIES) {
 			lines.push('');
@@ -179,12 +179,12 @@ export function presentSimplification(demo: DemoCase, format: DemoFormat = 'late
 			}
 			let result: { result: MathNode; steps: readonly PedagogicalSimplifyStep[] };
 			try {
-				if (demo.intent === 'developper') {
+				if (demo.toward === 'expanded') {
 					lines.push(...presentExpansion(node, level, verbosity, format));
 					continue;
 				}
-				result = generatePedagogicalSimplifySteps(node, {
-					intent: demo.intent,
+				result = rewrite(node, {
+					toward: demo.toward,
 					schoolLevel: level,
 					verbosity
 				});

@@ -98,7 +98,7 @@ _Vérifié le 2026-12-08 (puces jusqu'à « `taylor/` — développements de Tay
 - `units/` — unités physiques (`parse`, `format`, conversions, `selectBestUnit`) ; dimension `information` (octet, bit, multiples nommés un à un, 2026-10-13 ; `Ko` accepté pour `ko`, 2026-10-18) — doc : `units/README.md`, notation : [notation-unites.md](../../pratiques/notation-unites.md), contrat : [grandeurs.md](../grandeurs.md)
 - `dimensional/` — analyse dimensionnelle
 - **Raconter** —
-- `pedagogical-simplify/` — `generatePedagogicalSimplifySteps` : quatre intentions (`SimplifyIntent`) ; `explainExpansion` (`expand-explained.ts`) : la seule rédaction montrée de `developper` (atelier, corrections, démo), par `writeExpandSteps` (`expand-steps.ts`, ordre du manuel `expand-order.ts`) ; `simplifiedKeepingDomain` (`keep-domain.ts`) : simplifier sans changer le domaine (S3) — l'entrée reçoit ses parenthèses implicites (`withImpliedParentheses` : arbre de session, `u_{n+1}`) et l'expression gardée telle quelle garde l'ordre tapé de ses termes (`order: 'kept'`, 2026-12-13), coupé avant la première étape qui le change (un `ln-product` / `ln-quotient` qui ne sert qu'à une annulation qui le change part avec elle : la ligne garde l'écriture tapée, V82) — la réponse de `.simplify` du registre et de l'Atelier, qui y ajoute ses étapes et son bouton « Simplifier pour … » (registre-reference, 2026-11-03) ; `finishedUnderCondition` (`finish.ts`, 2026-11-29) : le calcul du moteur fini sous condition, en étapes (parenthèses après un −, termes qui s'annulent, `ln 6 − ln 2 = ln(6/2)`, règle `ln-quotient-combine`) ; dans `pipeline.ts`, `exp-ln` se lit de haut en bas avant le passage remontant (`e^{ln(x²)} = x²`, L63), et chaque étape d'un passage a son image (une étape par suite de réécritures d'une même règle, l'arbre entre deux règles rejoué par `applyRulesDeepOnceLimited`) ; une ligne ramenée à la saisie la garde telle quelle, dans l'ordre tapé (`KeptDomain.asTyped`) ; `auto` raconte aussi ce que le repli du moteur de calcul faisait en silence (chantier fusion-moteurs, 2026-12-13) : A/A dont A ne s'annule jamais (`nonzero-quotient.ts`, critère `domainChange`), une somme de fractions au même dénominateur si c'est strictement plus court (`same-denominator.ts`, `.simplifier` seul : option `sameDenominator` ; ailleurs la somme reste), `(a²)^{1/2} = |a|` (règle `half-power-of-square`), une parenthèse à somme intérieure enlevée avant de distribuer (`expand-steps.ts`), et, avant `tidy`, quatre familles de calculs de nombres (`number-calculation.ts`, outil 122 : quotient de complexes par le conjugué, racine chassée d'un dénominateur a ± b par la quantité conjuguée, valeurs remarquables d'arcsin / arccos / arctan, factorielles et binomiaux ; chaque famille finit sur la réponse de `simplify` ou s'abstient, et `numberCalculationRemark` dit pourquoi `arcsin(2)` ou `(1,5)!` restent écrits) ; sans étape, `.simplifier` garde l'expression écrite, sauf un calcul de nombres (`shownWithoutSteps`, `without-steps.ts` : sans lettre, résultat exact fait de nombres, π, e, i, opérations, puissances et racines, montré s'il évalue quelque chose ou raccourcit un nombre déjà exact — `10!/6!` → `5040`, `arctan(1)` → `π/4`, `1/(√2−1)` → `1 + √2` ; un décimal tapé ne devient pas une fraction ; `7y(9−2y)`, `1/√x`, `1 − 1/e`, `3 ln 4`, `0,5π`, `100 %` restent), le bouton « Simplifier pour … » inchangé ; `simplifyWithCondition(node, { withoutSteps: 'computed' })` rend le résultat du moteur de calcul à un calcul interne (`sequence-variations.ts`)
+- `pedagogical-simplify/` — `rewrite` : quatre intentions (`RewriteToward`) ; `explainExpansion` (`expand-explained.ts`) : la seule rédaction montrée de `expanded` (atelier, corrections, démo), par `writeExpandSteps` (`expand-steps.ts`, ordre du manuel `expand-order.ts`) ; `simplifiedKeepingDomain` (`keep-domain.ts`) : simplifier sans changer le domaine (S3) — l'entrée reçoit ses parenthèses implicites (`withImpliedParentheses` : arbre de session, `u_{n+1}`) et l'expression gardée telle quelle garde l'ordre tapé de ses termes (`order: 'kept'`, 2026-12-13), coupé avant la première étape qui le change (un `ln-product` / `ln-quotient` qui ne sert qu'à une annulation qui le change part avec elle : la ligne garde l'écriture tapée, V82) — la réponse de `.simplify` du registre et de l'Atelier, qui y ajoute ses étapes et son bouton « Simplifier pour … » (registre-reference, 2026-11-03) ; `finishedUnderCondition` (`finish.ts`, 2026-11-29) : le calcul du moteur fini sous condition, en étapes (parenthèses après un −, termes qui s'annulent, `ln 6 − ln 2 = ln(6/2)`, règle `ln-quotient-combine`) ; dans `pipeline.ts`, `exp-ln` se lit de haut en bas avant le passage remontant (`e^{ln(x²)} = x²`, L63), et chaque étape d'un passage a son image (une étape par suite de réécritures d'une même règle, l'arbre entre deux règles rejoué par `applyRulesDeepOnceLimited`) ; une ligne ramenée à la saisie la garde telle quelle, dans l'ordre tapé (`KeptDomain.asTyped`) ; `cleanest` raconte aussi ce que le repli du moteur de calcul faisait en silence (chantier fusion-moteurs, 2026-12-13) : A/A dont A ne s'annule jamais (`nonzero-quotient.ts`, critère `domainChange`), une somme de fractions au même dénominateur si c'est strictement plus court (`same-denominator.ts`, `.simplifier` seul : option `sameDenominator` ; ailleurs la somme reste), `(a²)^{1/2} = |a|` (règle `half-power-of-square`), une parenthèse à somme intérieure enlevée avant de distribuer (`expand-steps.ts`), et, avant `tidy`, quatre familles de calculs de nombres (`number-calculation.ts`, outil 122 : quotient de complexes par le conjugué, racine chassée d'un dénominateur a ± b par la quantité conjuguée, valeurs remarquables d'arcsin / arccos / arctan, factorielles et binomiaux ; chaque famille finit sur la réponse de `simplify` ou s'abstient, et `numberCalculationRemark` dit pourquoi `arcsin(2)` ou `(1,5)!` restent écrits) ; sans étape, `.simplifier` garde l'expression écrite, sauf un calcul de nombres (`shownWithoutSteps`, `without-steps.ts` : sans lettre, résultat exact fait de nombres, π, e, i, opérations, puissances et racines, montré s'il évalue quelque chose ou raccourcit un nombre déjà exact — `10!/6!` → `5040`, `arctan(1)` → `π/4`, `1/(√2−1)` → `1 + √2` ; un décimal tapé ne devient pas une fraction ; `7y(9−2y)`, `1/√x`, `1 − 1/e`, `3 ln 4`, `0,5π`, `100 %` restent), le bouton « Simplifier pour … » inchangé ; `simplifyWithCondition(node, { withoutSteps: 'computed' })` rend le résultat du moteur de calcul à un calcul interne (`sequence-variations.ts`)
 - `hypotheses/`, `pedagogical-simplify/under-condition.ts` — `avec CONDITION` / `dans ENSEMBLE` (`splitHypotheses`, `readHypotheses`, `hypothesisVerdict`) et la simplification SOUS CONDITION (`UnderCondition` : `x/x` → `1`, pour x ≠ 0 ; `simplifyWithCondition`, `literalKeepingDomain`) : lus par le registre (`.simplify`, expression seule : champs `note` et `underCondition`) et par l'Atelier, qui en fait son bouton « Simplifier pour … » (registre-reference, étape H, 2026-11-29) ; `erasedRestriction` : la restriction de f que l'écriture de f′ a effacée, dite par `.diff` dans `answer` (`1/x, pour x > 0`, champ `restriction`) et ôtée par l'hypothèse qui la garantit (`conditionsLeft`) ; `signed-line.ts` (V151, 2026-12-07) : `avec` / `dans` comptent aussi pour `.simplifier` et `.dériver` (`lineUnderSigns`, `outputWithTypedExpression`) — sous une hypothèse de signe, √(u²) → |u| → ±u (`.simplifier sqrt(x^2) avec x ≥ 0` → `x`, `.dériver abs(x) avec x > 0` → `1`), la réponse disant l'expression tapée ; l'hypothèse ayant servi, la note « ne change rien » ne se dit pas. `.limite … avec/dans` : la condition donne le côté du point (`concludeLimit`, V153), `.réciproque … avec/dans` est lu comme `sur` (`reciprocalLineParts`, V154), refus si la condition porte sur une autre lettre. _Vérifié le 2026-12-07._
 - `pedagogical-simplify/factor-answer.ts`, `expand-answer.ts` — la réponse de `.factoriser` et de `.développer` (`factorAnswer`, `expandAnswer`), commune aux commandes `factor` / `expand` du registre et à l'Atelier : réponse, phrase « rien à faire / pas su » ou refus, et la simplification sous condition (Q1 de `registre-reference`, 2026-11-29) ; `.développer` dit aussi « On peut simplifier davantage pour x ≠ … » quand `tidy` n'y arrive pas mais que le calcul de `.simplifier` (`simplifyWithCondition`) y arrive (`(x+1)(x-1)/(x+1)`, V152, 2026-12-07). Refus écrits pour l'élève (`INPUT_REFUSED`, montrés tels quels par la conduite, 2026-12-07) : `.résoudre 2+2` → « L’entrée doit être une équation, comme 2x + 3 = 0. » (V216), `.dériver` seul → « Rien à dériver : écris une expression après « dériver », comme dériver x^3. » (V217)
 - `cli/core/limit-answer.ts` — la réponse de `.limite`, commune à la commande `limit` du registre et à l'Atelier : lecture de `EXPR en POINT` (`splitLimitLine`, `readLimitPoint`, `limitLetter`), puis `concludeLimit` — le point peut préciser le domaine (`0 avec x > 0`, `0 dans ]0;+∞[` : la condition devient le côté, V153) ; la valeur seule (`answer` : `2`, `+\infty`, `\dfrac{1}{k}` « pour k ≠ 0 ») avec la formule `\lim … = 2` à côté, une phrase sans réponse (« Pas de limite … », « Je ne sais pas … ») ; une équation est refusée (`relationRefusal`) (Q1 de `registre-reference`, 2026-11-30)
@@ -178,13 +178,13 @@ l'appelant, jamais du nom d'une fonction qui « a l'air de convenir ».
 - **Juger** la réponse d'un élève — Appeler : la chaîne de `validateAnswer` : valeur (`areEquivalent`), puis forme (`checkForm`, règles du registre `superflu/`, [questions.md](../questions.md)) · Ne pas faire : `tidy` comme juge : il range (`3+x` serait une faute), calcule (`400+80`) et ne nomme pas la faute
 - **Écrire** une expression avec variable — Appeler : la **forme cible** du contexte (table ci-dessous), puis `tidy` ; `tidy({ order: 'kept' })` / `tidyTerms` quand l'ordre écrit compte · Ne pas faire : `denormalize(normalize())` à l'écran : développe, met au même dénominateur, réécrit les décimaux, simplifie en perdant le domaine
 - **Écrire** une valeur exacte (sans variable) — Appeler : `evaluate` puis `exactValueToShow` (§ ci-dessous) · Ne pas faire : une mise au propre locale avec ses propres gardes (il y en avait 7, aux gardes divergentes ; non vérifié le 2026-12-08)
-- **Appliquer une consigne**, avec étapes (réduire, développer, factoriser, simplifier) — Appeler : `generatePedagogicalSimplifySteps` avec son intention (ADR 0007) ; « développer » est rédigé par `writeExpandSteps` / `explainExpansion` · Ne pas faire : `simplify` : pas d'étapes
+- **Appliquer une consigne**, avec étapes (réduire, développer, factoriser, simplifier) — Appeler : `rewrite` avec son intention (ADR 0007) ; « développer » est rédigé par `writeExpandSteps` / `explainExpansion` · Ne pas faire : `simplify` : pas d'étapes
 - **Calculer en interne** (coefficients, degré, discriminant) — Appeler : `canonicalForm` (`denormalize ∘ normalize`), `exactRational`, `polynomialCoefficients` (`normal/canonical-form.ts` ; le nom est juste : une forme normale ; David, 2026-10-22) · Ne pas faire : montrer sa sortie à l'élève quand l'expression a une variable
 - **Une valeur approchée** — Appeler : `computeNumericValue` (fini ou `null`), `computeNumericValueOrInfinity` (±∞ permis : bornes, images de la réciproque), `compile` dans les boucles (tracé, échantillonnage) ; invariant 11 · Ne pas faire : un `try/catch` + `isFinite` local ; une décision « vaut 0 » sur un flottant (le juge et `isZeroTerm` restent sur les rationnels)
 
 **La forme cible se choisit par le but, déclaré par l'appelant** ; le moteur ne le devine jamais.
 La même dérivée est réduite pour répondre à « calculer f′(x) » et factorisée pour lire son signe.
-`auto` ne sert que là où il n'y a pas de but (`.simplifier`).
+`cleanest` ne sert que là où il n'y a pas de but (`.simplifier`).
 
 | Contexte                                                                                         | Forme cible                                                                   | Où                                                                                                                                          |
 | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -197,8 +197,8 @@ La même dérivée est réduite pour répondre à « calculer f′(x) » et fact
 | Dérivée ou primitive dont l'énoncé demande une forme                                             | la forme demandée (D4)                                                        | `finalForm` du modèle, `requested-form.ts`                                                                                                  |
 | Étapes d'une limite                                                                              | décimaux gardés, développé et factorisé montrés                               | lot 5f-3, § Le moteur de réécriture                                                                                                         |
 | Étapes du solveur                                                                                | écrites comme la réponse                                                      | `stepsAsShown`                                                                                                                              |
-| `.développer`, `.factoriser`, corrections « réduire / développer / factoriser »                  | l'intention de la consigne                                                    | `generatePedagogicalSimplifySteps`, `tidyEachFactor` pour `factoriser`                                                                      |
-| `.simplifier` (calcul libre)                                                                     | la plus propre (`auto`), domaine gardé (S3)                                   | `simplifyWithCondition` (`pedagogical-simplify/under-condition.ts`, sur `simplifiedKeepingDomain`) : la réponse du registre et de l'Atelier |
+| `.développer`, `.factoriser`, corrections « réduire / développer / factoriser »                  | l'intention de la consigne                                                    | `rewrite`, `tidyEachFactor` pour `factored`                                                                                                 |
+| `.simplifier` (calcul libre)                                                                     | la plus propre (`cleanest`), domaine gardé (S3)                               | `simplifyWithCondition` (`pedagogical-simplify/under-condition.ts`, sur `simplifiedKeepingDomain`) : la réponse du registre et de l'Atelier |
 | `.simplifier … avec x ≠ 0` / `dans ]0;+∞[` (aussi une expression seule)                          | la simplification sous condition, si l'hypothèse la garantit                  | `hypothesisVerdict` (`hypotheses/`), `simplifyWithCondition`                                                                                |
 | `.dériver` (avec ou sans `avec` / `dans`)                                                        | la forme finale de f′, suivie de la restriction de f qu'elle n'écrit plus     | `finalDerivative`, `erasedRestriction` (`under-condition.ts`), `conditionsLeft` (`hypotheses/`)                                             |
 
@@ -260,11 +260,11 @@ Il y a aujourd'hui **deux moteurs** qui ne partagent pas leurs règles :
 
 - `simplify` — `tidy` + quelques jeux de règles + `normalize` sous barrière de coût.
   Il a **le juge** (la fonction de coût).
-- `generatePedagogicalSimplifySteps` (`pedagogical-simplify/pipeline.ts`) — une boucle de
+- `rewrite` (`pedagogical-simplify/pipeline.ts`) — une boucle de
   règles de motifs choisies par intention (`selectRulesForIntent`, phase A), puis, selon
-  l'intention, `tidy` raconté (`reduire`, `auto` : `runReduce`, voir plus bas) ou, pour
-  `factoriser`, la mise en facteur du contenu, puis les **stratégies qui racontent** de l'ADR 0024 (voir
-  [§ Les stratégies](#les-stratégies-de-factoriser-lot-2)) et `tidyEachFactor` ; `developper`
+  l'intention, `tidy` raconté (`reduced`, `cleanest` : `runReduce`, voir plus bas) ou, pour
+  `factored`, la mise en facteur du contenu, puis les **stratégies qui racontent** de l'ADR 0024 (voir
+  [§ Les stratégies](#les-stratégies-de-factoriser-lot-2)) et `tidyEachFactor` ; `expanded`
   sort avant la phase A (`expand`). Aucune intention ne passe plus par `normalize`. Le contenu est numérique,
   monôme **ou non polynomial** depuis le 2026-10-11 (`xe^x - e^x` → `(x-1)e^x`,
   `(x+1)^2-(x+1)` → `x(x+1)` ; le facteur non polynomial s'écrit après la parenthèse). Il a
@@ -272,19 +272,20 @@ Il y a aujourd'hui **deux moteurs** qui ne partagent pas leurs règles :
 
 L'ADR 0007 (acceptée le 2026-09-21) décide **un seul moteur, quatre politiques sur
 « faut-il développer ? »** : `réduire` jamais (= `tidy`), `développer` toujours, `auto`
-seulement si moins cher, `factoriser` jamais et factoriser. Nom envisagé en dernier :
-`rewrite(node, { toward: … })`.
+seulement si moins cher, `factoriser` jamais et factoriser. Entrée : `rewrite(node, { toward, schoolLevel, … })`
+(`pedagogical-simplify/pipeline.ts`, renommée le 2026-12-13, chantier fusion-moteurs) ; `toward` :
+`reduced` (réduire), `expanded` (développer), `factored` (factoriser), `cleanest` (auto).
 
-**État au 2026-10-23 : `reduire` et `auto` faits** (chantier simplify-carte § 33). Ni l'un
-ni l'autre ne passe plus par `normalize` (`reduce-steps.ts`) : `reduire` = règles puis `tidy`
-raconté (`2(x+3)`, `(x+1)²` restent) ; `auto` = `reduire`, puis les fractions de polynômes
+**État au 2026-10-23 : `reduced` et `cleanest` faits** (chantier simplify-carte § 33). Ni l'un
+ni l'autre ne passe plus par `normalize` (`reduce-steps.ts`) : `reduced` = règles puis `tidy`
+raconté (`2(x+3)`, `(x+1)²` restent) ; `cleanest` = `reduced`, puis les fractions de polynômes
 simplifiées en montrant la factorisation et la condition (`(x²−1)/(x+1) = (x−1)(x+1)/(x+1) =
 x−1`, pour `x ≠ −1`), puis le développement **s'il est plus court** (règle de `simplify`),
 rédigé comme `.développer` ; jamais de factorisation dans le résultat. Mesuré le 2026-12-08 sur
-les 49 lignes du panel pinné : `auto` rend ce que rend `simplify`, sauf 4 lignes où `auto` réduit
+les 49 lignes du panel pinné : `cleanest` rend ce que rend `simplify`, sauf 4 lignes où `cleanest` réduit
 davantage (`√(x²)`, `(eˣ)³`, `xᵃxᵇ`, `e^{2x}/eˣ`).
 
-**État au 2026-10-25 : `developper` fait** (chantier normalize-usages, § 23 de simplify-carte).
+**État au 2026-10-25 : `expanded` fait** (chantier normalize-usages, § 23 de simplify-carte).
 Son résultat est `expand` (`pedagogical-simplify/expand.ts`), plus `normalize` : distribuer un
 facteur et le signe −, multiplier les parenthèses, puissance entière d'une somme ; une division
 par un nombre se distribue (`(x+1)/2 → ½x + ½`, étape « On distribue ½ ») ; un quotient à
@@ -296,7 +297,7 @@ domaine : `e^{ln x}` reste, `(√u)² → u` seulement si un `√u` reste écrit
 (`√x(√x+1) → x + √x`). Pas de phase A : une seule étape `expand` dit qu'il s'est passé quelque
 chose. `expandedForm` (même module) calcule les termes des étapes (`expand-steps.ts`).
 **Valeurs remarquables (2026-10-27, chantier valeurs-remarquables, S4 de l'ADR 0032).**
-`reduire` et `auto` calculent sin, cos, tan aux multiples de π/6, π/4, π/3 (et 0), avec une étape
+`reduced` et `cleanest` calculent sin, cos, tan aux multiples de π/6, π/4, π/3 (et 0), avec une étape
 nommée : « On utilise une valeur remarquable : cos(π/3) = 1/2 », au pluriel quand plusieurs
 valeurs tombent dans le même passage (`withValuesTogether`, `pipeline.ts`). Règles
 `trigRemarkableStepRules` (`pattern/rule-sets/trig.ts`) : la période d'abord (`cos(7π/3)` →
@@ -319,14 +320,14 @@ solveur trigonométrique rend l'angle lui-même pour ± sin, cos, tan d'un angle
 (`cos(x) = cos(π/5)` → `±π/5 + 2kπ`, `inverseOfKnownAngle`, `solve/solvers/transcendental.ts`), et
 `dans [0;360]` se lit en degrés quand la réponse est en degrés ; sans mesure simple en degrés,
 les solutions sont approchées au dixième de degré (`S ≈ {20,3° ; 159,7°}`, V136 ; non vérifié le 2026-12-08).
-`developper` n'a pas de phase A : `explainExpansion` calcule d'abord les valeurs
+`expanded` n'a pas de phase A : `explainExpansion` calcule d'abord les valeurs
 (`generateRemarkableValueSteps`, `pipeline.ts`, qui ne garde rien si aucune valeur n'est
 atteinte), puis développe — `(x + cos(π/3))²` → étape de valeur, puis `x² + x + 1/4` ; l'atelier
 fait de même avant `.résoudre` (`atelier/solve-steps.ts`). Le rendu d'une étape sur une équation
 n'enchaîne pas par « = » (`renderer.ts`).
 
 Le tableau des écarts, pinné par un test : [panel-simplifications.md](panel-simplifications.md).
-Spec d'`auto` (colonne « attendu ») : [tidy-spec.md](tidy-spec.md) §C.
+Spec de `cleanest` (colonne « attendu ») : [tidy-spec.md](tidy-spec.md) §C.
 
 _Vérifié le 2026-12-08._
 
@@ -419,12 +420,12 @@ _Vérifié le 2026-12-08._
 L'[ADR 0024](../../adr/0024-moteur-commun-de-factorisation.md) (2026-10-11) remplace la dizaine de
 lieux qui factorisent chacun à sa façon par un module en deux couches : un **noyau exact sur ℚ**,
 sans étapes, et des **stratégies qui racontent** (facteur commun, identités, racines du trinôme,
-racine évidente) branchées sur l'intention `factoriser`. Livraison par lots : noyau → stratégies →
+racine évidente) branchées sur l'intention `factored`. Livraison par lots : noyau → stratégies →
 migration des appelants internes (`limits`, `integration`, `domain`, `normalize`) et suppression
 du code mort → écriture des primitives (V18).
 
 **État au 2026-10-12 : chantier clos.** Lot 1, le noyau (#1127) ; lot 2, les stratégies branchées
-sur l'intention `factoriser`, donc sur l'atelier (#1134) ; lot 3a, limites et intégration (#1136,
+sur l'intention `factored`, donc sur l'atelier (#1134) ; lot 3a, limites et intégration (#1136,
 [§ Les appelants](#les-appelants-migrés-lot-3a)) ; lot 3b, le ménage (#1141,
 [§ Le ménage](#le-ménage-lot-3b)) ; lot 4, l'exponentielle commune d'une primitive mise en facteur
 (#1143, voir « Dérivées et primitives finissent par « On simplifie » » plus bas). `normalize` et
@@ -1018,7 +1019,7 @@ en dernier.
 
 **Hors champ → `null`, sans lever** : pas un polynôme en la variable (`xe^x-e^x`, `\sin x`,
 `\frac{1}{x}`), coefficient non rationnel ou symbolique (`\sqrt2 x`, `ax+ay` en x), degré au-delà
-de la borne. Ces cas relèvent de la passe de motifs de `factoriser` (facteur commun non
+de la borne. Ces cas relèvent de la passe de motifs de `factored` (facteur commun non
 polynomial, plusieurs lettres).
 
 **Bornes** (constantes exportées) :
@@ -1050,10 +1051,10 @@ _Vérifié le 2026-12-08._
 Le noyau trouve, la stratégie **raconte** : chaque étape porte un nom de règle, un titre français
 (`pedagogical-simplify/descriptions-fr.ts`) et l'expression avant / après. Deux fichiers :
 
-| Fichier (`pedagogical-simplify/`)            | Rôle                                                                                                                                                                                                                                                                                                         |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `factor-strategies.ts`                       | `runFactoriserStrategies` : l'enchaînement, le produit en cours (`ProductView`), la réduction des facteurs, Δ (`analyzeTrinomial`), la racine évidente (`evidentRoot`), la stratégie 6                                                                                                                       |
-| `pedagogical-rules/polynomial-identities.ts` | lecture d'un polynôme **tel qu'écrit** (`readWrittenPolynomial` : réduit ? développable ?), identités par coefficients (`polynomialIdentity`), et `factoriserIdentityRules` : les quatre règles numériques de `algebraicFactoringRules` relues par coefficients, **mêmes noms**, pour `factoriser` seulement |
+| Fichier (`pedagogical-simplify/`)            | Rôle                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `factor-strategies.ts`                       | `runFactoriserStrategies` : l'enchaînement, le produit en cours (`ProductView`), la réduction des facteurs, Δ (`analyzeTrinomial`), la racine évidente (`evidentRoot`), la stratégie 6                                                                                                                     |
+| `pedagogical-rules/polynomial-identities.ts` | lecture d'un polynôme **tel qu'écrit** (`readWrittenPolynomial` : réduit ? développable ?), identités par coefficients (`polynomialIdentity`), et `factoriserIdentityRules` : les quatre règles numériques de `algebraicFactoringRules` relues par coefficients, **mêmes noms**, pour `factored` seulement |
 
 **Enchaînement**, la suivante si la précédente ne factorise pas :
 
@@ -1108,9 +1109,9 @@ _Vérifié le 2026-12-08._
 ### Les étapes de « développer » (`expand-steps.ts`)
 
 **Une intention, une seule rédaction** (décision de David du 2026-10-14, option B) : tout chemin qui
-montre à un élève les étapes de l'intention `developper` passe par `explainExpansion`
+montre à un élève les étapes de l'intention `expanded` passe par `explainExpansion`
 (`expand-explained.ts`) — le « Comment ? » de `.développer` (atelier), les corrections d'exercices
-générées (`generatedSteps: { kind: 'simplify', intent: 'developper' }`, `correction-generator.ts`)
+générées (`generatedSteps: { kind: 'simplify', intent: 'expanded' }`, `correction-generator.ts`)
 et la démo du module (`demo-helpers.ts`, script `pedagogical-simplify-demo`). Son chemin : valeurs
 remarquables d'abord, avec leur étape (`generateRemarkableValueSteps` : `(x + cos(π/3))²` se
 développe comme `(x + 1/2)²`) → résultat du pipeline (`-(x+1)` écrit `-1(x+1)`, parenthèses de tête retirées) → `orderExpanded` → décimaux
@@ -1124,7 +1125,7 @@ générateur de corrections retombe en silence sur le mode A pour une relation, 
 L'ancienne trace (passe `normalize`) répétait la même ligne, collait les produits (`2 x 1`) et
 cachait la distribution ; depuis normalize-usages, le pipeline ne rend plus qu'une étape `expand`.
 Ce n'est pas un moteur de plus (ADR 0007) : `writeExpandSteps(node, answer, { format })` **reçoit**
-la réponse — le résultat de `developper` (`expand`), que l'intégration et la stratégie 6 emploient
+la réponse — le résultat de `expanded` (`expand`), que l'intégration et la stratégie 6 emploient
 tel quel, rangé par
 `orderExpanded` (`expand-order.ts`, l'ordre du manuel : puissances décroissantes de x, sinon
 alphabétique, lettres indicées comprises — pour une somme de **monômes** seulement ; un terme sans
@@ -1403,7 +1404,7 @@ _Vérifié le 2026-12-08._
 
 ## Le moteur de réécriture et les étapes
 
-- `rewrite(node, config)` (`common/rewriting-engine.ts`) : boucle jusqu'au point fixe
+- `rewriteToFixpoint(node, config)` (`common/rewriting-engine.ts`) : boucle jusqu'au point fixe
   (`nodesEqual`) avec `preProcess`, règles, `postProcess`, `maxIterations`, interruption
   (`signal`, `timeoutMs`) et `onStep`. Stratégies : `cost-fixpoint` (garde la forme la
   moins chère rencontrée) ou `deterministic`.
@@ -1572,14 +1573,14 @@ _Vérifié le 2026-12-08 (puce « La résolution d'équation pédagogique », ju
   ouvertes (`1 − (eˣ + xeˣ)` → `1 − eˣ − xeˣ`, `withImpliedSumsOpened`) : `tidy` les garde depuis
   Q40 (lot 5f-1), la forme finale réduit. Quotient → division par la puissance commune permise par le domaine de f,
   cherchée sur le numérateur BRUT (`(2x − x²)/x⁴ → (2 − x)/x³`, `(1 − x)eˣ/(eˣ)² → (1 − x)/eˣ`,
-  `(x²/(x−1)²)′ = −2x/(x−1)³`), puis numérateur `auto`, dénominateur gardé, et le quotient entier
-  par `auto` s'il raccourcit (`((x²−1)/(x+1))′ = 1`, `−2/(4x²) → −1/(2x²)`), signe de la barre selon
+  `(x²/(x−1)²)′ = −2x/(x−1)³`), puis numérateur `cleanest`, dénominateur gardé, et le quotient entier
+  par `cleanest` s'il raccourcit (`((x²−1)/(x+1))′ = 1`, `−2/(4x²) → −1/(2x²)`), signe de la barre selon
   `tidy` (« Le signe d'une fraction », [tidy-spec.md](tidy-spec.md) : `−7/(x−3)²`,
   `−(2x² + 18)/(x² − 9)²`, David 2026-10-23) ; exponentielle commune (`eᵘ` ou `\exp(u)`) → elle seule en
   facteur, le reste développé réduit (`xeˣ → (x + 1)eˣ`, jamais `x(2 − x)e^{−x}`), vue aussi sous la
   barre d'un nombre, une somme divisée par un nombre distribuée d'abord (`((1/3)x²eˣ)′` et
   `(x²eˣ/3)′ = (x²/3 + 2x/3)eˣ`, David 2026-11-03 ; sans exponentielle commune la barre reste) ;
-  sinon `auto` (`((2x+1)²)′ = 8x + 4`). Un − devant le quotient entre au numérateur avant
+  sinon `cleanest` (`((2x+1)²)′ = 8x + 4`). Un − devant le quotient entre au numérateur avant
   tout (`(−x²/(x+2))′ = −(x² + 4x)/(x+2)²`, numérateur jusque-là non réduit, revue du lot 5b). Un simple réordonnement de `tidyTerms` garde l'ordre de la
   règle (`sin x + x cos x`). L'argument d'une fonction définie se pose en **une passe**
   (`ARGUMENT_ONCE`, `differentiate.ts` : avec f(x) = x², `.diff f(2x)` rendait 4096x, dix passes
@@ -1592,7 +1593,7 @@ _Vérifié le 2026-12-08 (puce « La résolution d'équation pédagogique », ju
   décimal (`(0,5x² − 1,5x)′ = x − 1,5`, simplify-carte Q19). **Étude des variations**
   (`variations/display.ts`, `displayedDerivatives`, simplify-carte lot 5b, D2) : deux écritures de
   f′, la forme finale ci-dessus (étape « Dérivée ») puis la forme où se lit le signe (étape « On
-  factorise pour étudier le signe » et ligne de réponse) — politique `factoriser` lycée sur le
+  factorise pour étudier le signe » et ligne de réponse) — politique `factored` lycée sur le
   numérateur d'un quotient (dénominateur gardé), sur l'expression entière sinon :
   `x(x + 2)/(x + 1)²`, `x(2 − x)e^{−x}`, `(x − √2)(x + √2)`, `−2(x² + 9)/(x² − 9)²`. Rien ne se
   factorise (`x² + 1`), reste une somme, nombre seul devant une somme qui n'est pas un polynôme de
@@ -1636,8 +1637,8 @@ _Vérifié le 2026-12-08 (puce « La résolution d'équation pédagogique », ju
   (`coefficientFirstForm`) : `\dfrac{1}{2}e^{2x} + \ln|x|`, `\sin x - \dfrac{1}{4}\cos(2x)` ;
   une puissance de x ou de u garde la sienne (`\dfrac{x^3}{3}`, `\dfrac{(2x+1)^4}{8}`), comme
   un terme seul. **Exponentielle commune** (lot 4 de
-  l'ADR 0024, `developAndFactor`) : l'étape développe (intention `developper`), puis met en
-  facteur, par `factoriser`, la `e^{u}` que portent au moins deux termes (exposants comparés par
+  l'ADR 0024, `developAndFactor`) : l'étape développe (intention `expanded`), puis met en
+  facteur, par `factored`, la `e^{u}` que portent au moins deux termes (exposants comparés par
   `areEquivalent`, écrits partout comme dans la primitive brute) : ∫x²eˣ → `(x^2-2x+2)e^x`,
   ∫xe^{-x} → `-(x+1)e^{-x}`, ∫xe^{2x} → `\left(\dfrac{x}{2}-\dfrac{1}{4}\right)e^{2x}` (accepté
   pour l'instant), ∫eˣ sin x → `\dfrac{1}{2}\left(\sin x-\cos x\right)e^x` (V17, forme du registre,
@@ -1770,8 +1771,8 @@ _Vérifié le 2026-12-08 (puce « Intégrale définie : aucune valeur à travers
 
 _Vérifié le 2026-12-08 (puce « Intégrales à paramètre »)._
 
-- ⚠️ Les étapes de `normalize` sont du calcul interne, pas une leçon : `auto` et `reduire`
-  ne les montrent plus (2026-10-23), `developper` n'y passe plus (2026-10-25, `expand.ts`).
+- ⚠️ Les étapes de `normalize` sont du calcul interne, pas une leçon : `cleanest` et `reduced`
+  ne les montrent plus (2026-10-23), `expanded` n'y passe plus (2026-10-25, `expand.ts`).
 
 _Vérifié le 2026-12-08 (dernière puce, et la section « Le moteur de réécriture et les étapes » en entier)._
 
@@ -2062,7 +2063,7 @@ Doublons qui restent, chacun pour un autre besoin :
 
 - **Carré parfait** : `isPerfectSquareTrinomial` (`analysis/structures.ts`) lit des termes
   **symboliques** (`sin²x + 2 sin x cos x + cos²x`, plusieurs lettres) pour l'intention
-  `factoriser` de `pedagogical-simplify` (règle `perfect-square-trinomial`, hors du domaine des
+  `factored` de `pedagogical-simplify` (règle `perfect-square-trinomial`, hors du domaine des
   coefficients) ;
   `polynomialIdentity` (stratégies) des coefficients entiers d'un polynôme d'une lettre ;
   `tryFactorPerfectSquareTrinomial` (`normal/normalize.ts`) une `NormalForm`, sur le chemin du
@@ -2091,8 +2092,8 @@ Chaque point a été rejoué le 2026-12-08 sur la conduite de l'Atelier (`runInp
 `pnpm math`) ou sur le moteur directement ; un point corrigé depuis son relevé le dit, avec ce qui
 l'a corrigé.
 
-- Fusion des deux moteurs : `reduire` et `auto` ne passent plus par `normalize` (2026-10-23),
-  `developper` non plus (2026-10-25, chantier normalize-usages). Les copies locales de
+- Fusion des deux moteurs : `reduced` et `cleanest` ne passent plus par `normalize` (2026-10-23),
+  `expanded` non plus (2026-10-25, chantier normalize-usages). Les copies locales de
   `denormalize(normalize())` passent par `canonicalForm` (lot b), et les appels écrits en
   ligne qui restaient aussi (chantier canonical-form, 2026-10-27), sans rien changer à l'écran.
   Une règle ESLint (`no-restricted-syntax`, `eslint.config.js`) refuse tout nouvel appel en
@@ -2112,8 +2113,9 @@ l'a corrigé.
   centre pour une valeur d'essai, puis le coefficient en chiffres ; `√(ax)` en 1 est moins réduit
   qu'avant, juste) ; une décision (dénominateur nul, écart exact
   de `piecewise-solve.ts`, degré et paramètres de `parameter-refusal.ts`) par `canonicalForm`.
-  `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`). Reste le renommage
-  `rewrite(node, { toward })`.
+  `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`). Entrée du moteur
+  pédagogique renommée `rewrite(node, { toward })` le 2026-12-13 (le moteur de règles bas niveau,
+  qui portait ce nom, est devenu `rewriteToFixpoint`).
 - Restes de simplify-carte jamais versés ici (relevés le 2026-10-27 dans
   `docs/archive/wip/simplify-carte-progress.md`) :
   - **bascule des modèles existants** vers la correction automatique (correction écrite →
@@ -2131,7 +2133,7 @@ l'a corrigé.
   - **Q29** (§ 62) : `eˣ·eˣ → e^{2x}` fait ; un `(eˣ)²` tapé devait rester tel quel. Mesuré :
     `tidy` le garde, mais `.simplifier (e^x)^2` rend `e^{2x}` (étape « (aᵐ)ⁿ = aᵐⁿ ») — reste à
     trancher.
-- Laissés par le chantier normalize-usages (2026-10-26), écritures de `developper`, aucune
+- Laissés par le chantier normalize-usages (2026-10-26), écritures de `expanded`, aucune
   valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2 → ½√2x + √2/2`, deux écritures (le
   coefficient ne passe devant que pour un dénominateur entier) ; `√8(x+1) → 2√2x + 2√2` ;
   ordre d'une somme d'exponentielles (`.développer eˣ(e^{2x} + 1 + e^{3x})` → `e^{3x} + eˣ +
@@ -2212,10 +2214,10 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
     la sortie texte mêle encore (`{1/2}e^0,5-1/2`) ; paramètre au dénominateur laissé en
     fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`, avec « (a ≠ 0) ») ; `0,5x²` de 0 à a →
     `\dfrac{1}{6}a³` ;
-  - `.simplifier` : `x(−eˣ)e` non regroupé (→ `−e x eˣ`) ; `\frac{e^{2x}x}{eˣx}` : `auto` rend
+  - `.simplifier` : `x(−eˣ)e` non regroupé (→ `−e x eˣ`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
     `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
     condition sur la constante e) ;
-  - ~~`factoriser` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
+  - ~~`factored` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
     et `.factoriser` répond « n'est pas une somme » avec le bouton `1` « pour a−b ≠ 0 et
     a+b ≠ 0 » ; facteurs opposés non reconnus (`(x²−1)/(1−x)` → `(x−1)(x+1)/(1−x)`) ;
     `MAX_FRACTIONS = 8` (`pedagogical-simplify/reduce-steps.ts`) coupe en silence ;
@@ -2260,7 +2262,7 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
 - Cycle dans `runPatternLoop` (`pedagogical-simplify/pipeline.ts`) : sur `x(1+1)` et
   `x(1-1)`, `sum-cubes-numeric` (et `diff-squares-numeric`) tirait jusqu'à la limite de
   20 itérations sans point fixe. **Corrigé le 2026-10-11** : les règles d'identité de
-  `factoriser` ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré le 2026-12-08 :
+  `factored` ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré le 2026-12-08 :
   `x(1-1)` → `0` en une étape « On réduit chaque facteur »). Les règles d'origine
   (`algebraicFactoringRules`) ne servent plus qu'à travers elles : ni `simplify()` ni les
   autres intentions ne les chargent. La boucle s'arrête toujours sans le signaler
@@ -2440,7 +2442,7 @@ _Vérifié le 2026-12-08._
 ## Documents liés
 
 - [tidy-spec.md](tidy-spec.md) — contrat de `tidy` (§A), `simplify` avec `tidy` (§B),
-  attendus case par case d'`auto` (§C).
+  attendus case par case de `cleanest` (§C).
 - [panel-simplifications.md](panel-simplifications.md) — ce que rendent `simplify` et les
   quatre intentions, pinné par un test.
 - [convention-equivalence.md](convention-equivalence.md) — ce que `areEquivalent` veut dire.
@@ -2467,7 +2469,7 @@ _Vérifié le 2026-12-08._
 - **contrainte de forme** — exigence d'écriture vérifiée par `checkForm` (`strict`/`warn`/`off`).
 - **motif (`Pattern`)** — description d'une forme ; **joker** — partie du motif qui capture
   (`P._`) ; **règle** — motif + remplacement.
-- **intention** — `reduire`, `developper`, `factoriser`, `auto` (`SimplifyIntent`).
+- **intention** — `reduced`, `expanded`, `factored`, `cleanest` (`RewriteToward`).
 - **palier** — étape du solveur pédagogique d'inéquations, par type : 1 (`solveInequality`, le
   solveur), 2a (premier degré), 2b (second degré), 3 (rationnelle).
 - **`SchoolLevel`** — `'primaire' | 'college' | 'lycee' | 'superieur'`.

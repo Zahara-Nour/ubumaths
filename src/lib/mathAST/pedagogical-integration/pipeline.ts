@@ -37,7 +37,7 @@
  * 4. La primitive brute (la méthode) est suivie d'une étape « On simplifie »
  *    (`tidyTerms`) sauf quand il n'y a rien à simplifier. Quand tous les termes
  *    portent la même exponentielle e^{u}, cette étape développe puis met e^{u}
- *    en facteur, par les stratégies de `factoriser` (lot 4 de l'ADR 0024).
+ *    en facteur, par les stratégies de `factored` (lot 4 de l'ADR 0024).
  *
  * @module mathAST/pedagogical-integration/pipeline
  */
@@ -96,7 +96,7 @@ import { flattenProductShallow } from '../flatten';
 import { isEulerConstant } from '../guards';
 import { nodesEqual } from '../normal/hash';
 import { areEquivalent } from '../equivalence';
-import { generatePedagogicalSimplifySteps } from '../pedagogical-simplify/pipeline';
+import { rewrite } from '../pedagogical-simplify/pipeline';
 import { PedagogicalSimplifyNotImplemented } from '../pedagogical-simplify/types';
 import { mapNode } from '../transforms';
 import {
@@ -494,16 +494,16 @@ interface SimplifyRewriting {
 
 /**
  * Lot 4 de l'ADR 0024 (décision de David du 2026-10-11, V17-V18) : la primitive
- * est développée (`developper` de pedagogical-simplify), puis l'exponentielle
+ * est développée (`expanded` de pedagogical-simplify), puis l'exponentielle
  * e^{u} que portent au moins deux termes est mise en facteur sur ces termes
- * (`factoriser`) : `x^2e^x-2(xe^x-e^x)` → `(x^2-2x+2)e^x`, et
+ * (`factored`) : `x^2e^x-2(xe^x-e^x)` → `(x^2-2x+2)e^x`, et
  * `\dfrac{1}{2}x^2e^{2x}-(…)+\dfrac{x^2}{2}` → `(…)e^{2x}+\dfrac{x^2}{2}`. Sans
  * exponentielle partagée, la forme développée et rangée (`tidy`) quand la
  * primitive brute garde une parenthèse d'IPP (`-x^2\cos x+2(x\sin x+\cos x)`) ;
  * sinon `null`, et la primitive passe par `tidy` seul. Pas de moteur propre.
  */
 function developAndFactor(raw: MathNode, ctx: DispatchContext): SimplifyRewriting | null {
-	const developed = runSimplifyIntent(raw, 'developper', ctx);
+	const developed = runRewriteToward(raw, 'expanded', ctx);
 	if (!developed) return null;
 	const terms = flattenSum(developed);
 	const exponential = sharedExponential(terms.map(({ term }) => term));
@@ -516,7 +516,7 @@ function developAndFactor(raw: MathNode, ctx: DispatchContext): SimplifyRewritin
 		// ½(sin x − cos x)eˣ : l'écriture de la réponse (V17), pas (sin x/2 − cos x/2)eˣ
 		const group =
 			exponentialTrigFactorForm(carried, ctx.variable) ??
-			runSimplifyIntent(carried, 'factoriser', ctx);
+			runRewriteToward(carried, 'factored', ctx);
 		if (group && hasFactor(group, exponential)) {
 			const rest = others.map(({ term, sign }) => ({ term: tidyTerms(term), sign }));
 			// Une seule écriture de l'exposant dans l'étape : celle de la primitive brute
@@ -544,13 +544,13 @@ function developAndFactor(raw: MathNode, ctx: DispatchContext): SimplifyRewritin
  * Une intention de pedagogical-simplify ; `null` sur un refus attendu
  * (`PedagogicalSimplifyNotImplemented`). Toute autre erreur remonte.
  */
-function runSimplifyIntent(
+function runRewriteToward(
 	node: MathNode,
-	intent: 'developper' | 'factoriser',
+	toward: 'expanded' | 'factored',
 	ctx: DispatchContext
 ): MathNode | null {
 	try {
-		return generatePedagogicalSimplifySteps(node, { intent, schoolLevel: ctx.level }).result;
+		return rewrite(node, { toward, schoolLevel: ctx.level }).result;
 	} catch (error) {
 		if (error instanceof PedagogicalSimplifyNotImplemented) return null;
 		throw error;

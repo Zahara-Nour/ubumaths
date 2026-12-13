@@ -1,21 +1,21 @@
 /**
- * Pedagogical Simplify — `réduire` et `auto` sans `normalize`
+ * Pedagogical Simplify — `reduced` et `cleanest` sans `normalize`
  *
  * Chantier simplify-carte, lot 3 (`docs/archive/wip/simplify-carte-progress.md` § 33,
  * validé par David le 2026-10-23). Avant, les deux intentions finissaient par
  * `normalize`, qui développe tout : `2(x+3) → 2x+6`, `(x+1)² → x²+2x+1`, et
- * `auto` montrait l'aller-retour `x²+2x+1 → (x+1)² → x²+2x+1`.
+ * `cleanest` montrait l'aller-retour `x²+2x+1 → (x+1)² → x²+2x+1`.
  *
  * - **`réduire`** (ne développe ni ne factorise) : après les règles de la
  *   phase A, `tidy`, qui raconte ses gestes (`tidy-*`).
- * - **`auto`** : `réduire`, puis les fractions de polynômes simplifiées en
- *   montrant la factorisation, avec la condition (Q4 : « `auto` ne factorise
+ * - **`cleanest`** : `réduire`, puis les fractions de polynômes simplifiées en
+ *   montrant la factorisation, avec la condition (Q4 : « `cleanest` ne factorise
  *   jamais » vise le résultat, pas les étapes), puis « développer seulement si
  *   c'est plus court », la règle de `simplify` (tidy-spec §B), rédigé comme
  *   `.développer` (« une intention, une rédaction »).
  *
  * Les intentions voisines sont passées en fonctions (`factorise`, `develop`),
- * comme pour les stratégies de `factoriser` : ce module ne rappelle pas le
+ * comme pour les stratégies de `factored` : ce module ne rappelle pas le
  * pipeline qui l'appelle.
  *
  * @module mathAST/pedagogical-simplify/reduce-steps
@@ -259,7 +259,7 @@ function conditionText(factor: Factor): string {
 
 /**
  * Ce qui reste après la simplification, développé s'il est écrit en facteurs :
- * le résultat d'`auto` n'est jamais une forme factorisée qu'il a produite
+ * le résultat de `cleanest` n'est jamais une forme factorisée qu'il a produite
  * (`(x³+6x²+11x+6)/(x+3)` → `(x+1)(x+2)` → `x²+3x+2`). Une fraction : son
  * numérateur et son dénominateur, chacun.
  */
@@ -454,7 +454,7 @@ function positiveFirst(node: MathNode): MathNode {
  *
  * Plus courte : la règle de `simplify` (tidy-spec §B) — coût strictement
  * inférieur, ou égal sans plus de termes (`2(x+1)` reste : 13 contre 13, mais
- * deux termes). Une forme qu'on ne sait pas rédiger n'est pas retenue : `auto`
+ * deux termes). Une forme qu'on ne sait pas rédiger n'est pas retenue : `cleanest`
  * ne montre jamais un résultat tombé du ciel.
  */
 function expandWhole(start: MathNode, develop: (node: MathNode) => MathNode): Expanded | null {

@@ -3212,9 +3212,9 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - grandeur dans le champ d'une carte — `definitionFromField` / `fieldLatexOf` (`src/lib/atelier/mathfield.ts`) : la même lecture sur le LaTeX de MathLive (`2\,h\,30\,\min`) ; une durée composée est rangée juxtaposée (`2\unit{h}30\unit{min}`, lue en bloc par le parseur) et revient `2 h 30 min` (l'ancien rangement `(2[h]+30[min])` aussi ; dans un calcul : `(1 h + 30 min) × 2`, relu aussi, le × gardé) ; virgule de l'élève (`2{,}5`, valeurs et fonctions) ; une unité montrée par le champ reste une unité (`10^3 m`) ; une fraction de chiffres suivie d'une unité aussi, dans la forme compacte de MathLive (`\frac12\,m`, 2026-10-26)
 - conversion d'un trait (`2,5 h en min`) — `naturalConversion` / `convertNaturally` (`conduite/line.ts`) : un calcul sans `=`, « en », une unité du module → la grandeur calculée puis `.convertir`, même réponse ; la gauche est d'abord ESSAYÉE sur un moteur à part (`probeEngine`), dans une session `quiet` : une ligne refusée ne change pas la dernière grandeur de l'élève (tenue par la mémoire, PR C9a) ; gauche en erreur → son erreur, pas une grandeur → refus qui la cite. Avant le 2026-10-14 : un produit de lettres (« 2,5 h e n m i n »). Pas dans une définition (`d = … en min`)
 - calcul avec des grandeurs, `.convertir` — `computeQuantity` / `convertQuantity` (`src/lib/mathAST/cli/quantities.ts`) : `tidy`, unité écrite d'abord — comme `{{eval}}` ; contrat : [grandeurs.md](grandeurs.md)
-- `.simplifier` — `generatePedagogicalSimplifySteps`, intention `auto` (ADR 0007) : réduit ; le domaine gardé, une fraction de polynômes se simplifie derrière le bouton « Simplifier pour x ≠ −1 », factorisation et condition montrées (« Garder le domaine ») ; développe seulement si c'est plus court, ne factorise jamais le résultat (`2(x+3)`, `x²+2x+1` restent ; simplify-carte § 33) ; valeurs remarquables de sin, cos, tan avec leur étape, degrés compris (`x cos(π/3)` → `x/2`). Rien à simplifier : la ligne montre l'expression en LaTeX, sans étapes (avant : le bloc du terminal, « Hash: … »)
-- `.factoriser` — même pipeline, intention `factoriser`, niveau lycée (stratégies de l'ADR 0024 : identités à coefficients, Δ, racine évidente) ; aucun repli moteur : « je n'ai pas su » se dit
-- `.développer` — même pipeline, intention `developper`, niveau lycée, pour la réponse ; le « Comment ? » rédigé à part (`pedagogical-simplify/expand-steps.ts`, voir « `.développer` en détail ») ; les valeurs remarquables d'abord, avec leur étape (`(x+cos(π/3))²` → `x² + x + 1/4`) ; aucun repli moteur : « rien à développer » se dit
+- `.simplifier` — `rewrite`, intention `cleanest` (ADR 0007) : réduit ; le domaine gardé, une fraction de polynômes se simplifie derrière le bouton « Simplifier pour x ≠ −1 », factorisation et condition montrées (« Garder le domaine ») ; développe seulement si c'est plus court, ne factorise jamais le résultat (`2(x+3)`, `x²+2x+1` restent ; simplify-carte § 33) ; valeurs remarquables de sin, cos, tan avec leur étape, degrés compris (`x cos(π/3)` → `x/2`). Rien à simplifier : la ligne montre l'expression en LaTeX, sans étapes (avant : le bloc du terminal, « Hash: … »)
+- `.factoriser` — même pipeline, intention `factored`, niveau lycée (stratégies de l'ADR 0024 : identités à coefficients, Δ, racine évidente) ; aucun repli moteur : « je n'ai pas su » se dit
+- `.développer` — même pipeline, intention `expanded`, niveau lycée, pour la réponse ; le « Comment ? » rédigé à part (`pedagogical-simplify/expand-steps.ts`, voir « `.développer` en détail ») ; les valeurs remarquables d'abord, avec leur étape (`(x+cos(π/3))²` → `x² + x + 1/4`) ; aucun repli moteur : « rien à développer » se dit
 - `.dériver`, « Dériver », `f′` — `src/lib/mathAST/pedagogical-differentiation/` (règle nommée, sous-étapes)
 - `.réciproque`, « Réciproque », `f⁻¹` — `computeReciprocal` (`src/lib/mathAST/reciprocal/`, [mathast/reciproque.md](mathast/reciproque.md)) ; lettres des paramètres : `solve` puis `textbookWriting`
 - `.résoudre`, « Résoudre » — `src/lib/mathAST/pedagogical-solve/`, vérifié par `solve-steps-check.ts` ; les valeurs remarquables d'abord, avec leur étape (`cos(π/3)x = 1` → `½x = 1`, puis « On multiplie par 2 »)
@@ -3727,7 +3727,7 @@ substitution des noms (`.développer f`, `.développer f(x)`) ; le calcul est ce
 `expand` du registre (`mathAST/pedagogical-simplify/expand-answer.ts`, `expandAnswer`, depuis le
 2026-11-29), `expand.ts` y ajoute le résumé des étapes et le bouton de la simplification sous
 condition.
-Développer, c'est aussi réduire. La réponse est le résultat de l'intention `developper`, remis
+Développer, c'est aussi réduire. La réponse est le résultat de l'intention `expanded`, remis
 dans l'ordre du manuel : puissances décroissantes de x, les autres lettres traitées comme des
 coefficients, sinon l'ordre alphabétique, les lettres indicées comptant comme des lettres
 (`a(x+b)` → `ax + ab`, `(a−b)²` → `a² − 2ab + b²`, `(x_1+x_2)²` → `x_1² + 2x_1x_2 + x_2²` ; un
@@ -3756,9 +3756,9 @@ l'exemple), une équation ou une inéquation
 `writeExpandSteps` (`mathAST/pedagogical-simplify/expand-steps.ts`), qui part de l'expression
 tapée et finit sur la réponse de la ligne. Réponse et étapes viennent d'`explainExpansion`
 (`pedagogical-simplify/expand-explained.ts`), que les corrections d'exercices générées
-(`intent: 'developper'`) appellent aussi : une intention, une seule rédaction (option B de David,
+(`intent: 'expanded'`) appellent aussi : une intention, une seule rédaction (option B de David,
 2026-10-14) ; les refus, les messages, le plafond de termes et le mode décimal (`decimal: true`)
-sont dans `expand-answer.ts`. La trace de l'intention `developper` n'est pas montrée
+sont dans `expand-answer.ts`. La trace de l'intention `expanded` n'est pas montrée
 (produits collés « 2x1 », la même ligne jusqu'à 13 fois, distribution cachée). Une ligne par geste,
 appliqué à tous les termes où il vaut : un cube s'écrit carré × parenthèse (« On écrit (x + 1)³ =
 (x + 1)²(x + 1) ») ; une identité remarquable nomme a et b (« On reconnaît (a + b)² = a² + 2ab +

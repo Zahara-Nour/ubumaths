@@ -12,14 +12,14 @@
 import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { simplifiedKeepingDomain } from '../keep-domain';
 import { simplifyWithCondition } from '../under-condition';
 import { numberCalculationRemark } from '../number-calculation';
 
 function engine(latex: string) {
-	return generatePedagogicalSimplifySteps(parseLatex(latex), {
-		intent: 'auto',
+	return rewrite(parseLatex(latex), {
+		toward: 'cleanest',
 		schoolLevel: 'lycee',
 		sameDenominator: true
 	});

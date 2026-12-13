@@ -1,13 +1,13 @@
 /**
- * `factoriser` met au propre, et sort les facteurs numériques et monômes.
+ * `factored` met au propre, et sort les facteurs numériques et monômes.
  *
  * ## Deux manques distincts, mesurés sur `main` à `eff054fd7`
  *
- * **1. Rien ne met au propre.** L'intention `factoriser` coupe `normalize`, à
+ * **1. Rien ne met au propre.** L'intention `factored` coupe `normalize`, à
  * juste titre puisqu'il défferait la factorisation — mais rien ne le remplace,
  * et les coefficients restent bruts :
  *
- * | entrée | `factoriser` rendait |
+ * | entrée | `factored` rendait |
  * | --- | --- |
  * | `(2/4)x + x` | `(2/4 + 1)x` au lieu de `(3/2)x` |
  *
@@ -18,7 +18,7 @@
  * `common-factor.ts` le disait en tête : le facteur purement numérique était
  * « laissé de côté » parce qu'il paraissait ambigu. Conséquence :
  *
- * | entrée | `factoriser` rendait | attendu |
+ * | entrée | `factored` rendait | attendu |
  * | --- | --- | --- |
  * | `2x + 4` | inchangé | `2(x+2)` |
  * | `x² + 2x` | inchangé | `x(x+2)` |
@@ -31,13 +31,13 @@
 import { describe, it, expect } from 'vitest';
 import { toLatex } from '../../index';
 import { parseLatex } from '../../parser';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 
 // Lycée : le seul niveau où se rencontrent tous les cas ci-dessous, eˣ compris
 const factoriser = (source: string) =>
 	toLatex(
-		generatePedagogicalSimplifySteps(parseLatex(source), {
-			intent: 'factoriser',
+		rewrite(parseLatex(source), {
+			toward: 'factored',
 			schoolLevel: 'lycee'
 		}).result
 	);
