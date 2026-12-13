@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition proposée._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés (validations 1 et 2 réunies), page à cocher publiée ·
-  **Prochaine action** : après le « oui » de David, phase 0 du lot (3 neufs + erreurs prévues de 7 publiés) ·
-  **En attente de David** : validation de la composition et réponses aux questions 1 à 5 · **Pièges en cours** :
-  modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée par David (questions 1 à 5 : oui) ; phase 0 du lot proposée · **Prochaine action** :
+  après le « oui » de David, worktree `series-tspe-logarithme`, générateur des 3 neufs et des erreurs prévues de 6
+  publiés · **En attente de David** : validation de la phase 0 du lot · **Pièges en cours** : modèle de chapitre en
+  `draft`, 0 chapitre lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -76,6 +76,52 @@ raisonnement par équivalence, des transformations d'écritures exponentielles, 
 5. Groupe « Limites de ln » de notion « limites usuelles » (ses cartes, la Tle comp.), pas « courbe » où est rangé
    TSPE-441 ?
 
+### Réponse de David (2026-12-13)
+
+« je valide » : composition validée ; **1. oui** (`niveauxAcceptes: ["T_COMP"]`) ; **2. oui** (Préparation,
+`niveauxPreparation: ["1_SPE"]`) ; **3. oui** (Seuils sous « Logarithmes », bilan 2 de notion « Logarithmes ») ;
+**4. oui** (Brouncker et seuil binomial écartés) ; **5. oui** (Limites de ln : « limites usuelles »).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+**3 modèles neufs**, brouillons, `grades: ['T_SPE']`, point **TSPE-443**, nœud « croissances comparées »
+(Limites de fonctions). Chaque variation a un coup de pouce ; aucune variable `e` ; titres absents de la prod.
+Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+1. **N1** « Cours : croissances comparées du logarithme et des puissances (carte) », `courseCard`, non évaluable :
+   pour n entier ⩾ 1, lim ln x / xⁿ = 0 en +∞ et lim xⁿ ln x = 0 en 0 (x > 0) ; « en +∞ comme en 0, la puissance
+   l'emporte sur le logarithme » ; exemple : ln x − x = x(ln x / x − 1) → −∞ en +∞.
+2. **N2** « Cours : limite par croissances comparées avec ln », choix simple, 4 var. (n tiré de 1 à 3) : ln x / xⁿ en
+   +∞ (0) ; xⁿ ln x en 0 (0) ; xⁿ / ln x en +∞ (+∞) ; ln x / x en 0 (−∞, **sans** croissance comparée : ln x → −∞,
+   1/x → +∞). Pièges : « forme indéterminée : pas de limite », +∞ ou −∞ (le logarithme l'emporte), 1.
+3. **N3** « Méthode : limite avec ln, quel outil ? », choix simple, 4 var., sans calcul : ln x + x² en +∞ →
+   opérations (somme de deux limites +∞) ; ln x − x en +∞ → factoriser par x, puis croissance comparée ; x ln x en 0 →
+   croissance comparée directe ; ln(x² + 1) en +∞ → composition. Les quatre réponses figurent dans chaque variation.
+
+Bilan de la partie 1 : N2 et N3, une question chacun.
+
+**Erreurs prévues de 6 publiés** (export de la prod → `update-published-questions.ts`, lancé par David), rien
+d'autre ne change ; une erreur n'est gardée que si elle ne peut égaler la bonne réponse sur aucun tirage :
+
+- `2cef3442` v1 (k ln x / xⁿ en +∞ → 0) : +∞ (le logarithme l'emporte), k, 1 · v2 (k xⁿ ln x en 0 → 0) : −∞ (ln
+  l'emporte), +∞, 1.
+- `560effd0` v1 (exposant p − q) : p (exposant recopié), p + q, q − p · v2 (deux cases, −x) : x (signe oublié), 1,
+  0 · v3 (double produit ±2) : 0 (double produit oublié), ±1 (le 2 oublié), ∓2 (signe) · v4 (dénominateur eˣ) :
+  e²ˣ, e⁻ˣ, e⁻²ˣ.
+- `8a28feb1` v1 (facteur a) : −a (signe de h), n (n gardé), a/n (h lui-même) · v3 (exposant ab) : a (b oublié), b
+  (a oublié), −ab (signe).
+- `97309b20` v1 ((m^q)^(p/q) = mᵖ) : m^q (exposant ignoré), m^(pq) — **deux** : « m » ou « p·m^q/q » égalent la
+  réponse pour p = 1 · v2, case 1 (p/q) : p, q/p, (p − q)/q (exposant mis devant) ; case 2 ((p − q)/q) : p/q
+  (exposant non baissé), (p + q)/q (+ 1 au lieu de − 1), (p − 1)/q.
+- `f68e6a98` v1 (eˣ) : X, e⁻ˣ, ln X.
+- `043436d5` v2 (solution perdue : 0 pour x² = ax, −a pour x² = a²) : a (la solution trouvée), l'autre cas (−a
+  pour x² = ax, 0 pour x² = a²) — **deux**, pas de troisième erreur réelle.
+
+**`2491dd75` v1–v3 non complétées** (nombre de solutions de f(x) = k lu sur un tableau, ch. 6) : la série ne prend
+que v4, qui en a déjà ; et la réponse varie de 0 à 4 selon le tirage, donc tout nombre faux égale la bonne réponse
+sur un autre tirage. L'avertissement de `question:specs` reste pour ce modèle, avec cette raison.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
+- 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot proposée.
