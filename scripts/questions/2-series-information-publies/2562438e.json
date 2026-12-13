@@ -1,0 +1,112 @@
+{
+	"id": "2562438e-4ad7-4c95-b9a4-0b3534ceaed0",
+	"title": "Trouver le pourcentage d'augmentation",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}%",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+a}}%",
+							"message": "Tu as écrit le coefficient en pourcentage : il contient les 100 % de départ. Le pourcentage d'augmentation est (coefficient − 1) × 100.",
+							"label": "Coefficient × 100"
+						},
+						{
+							"answer": "{{eval:-a}}%",
+							"message": "Le coefficient est plus grand que 1 : c'est une augmentation, le pourcentage est positif.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"statement": "Donne le pourcentage d'augmentation associé à un coefficient multiplicateur de ${{eval:1+a/100;d}}$.\n\nLe pourcentage d'augmentation est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..30|31..49|51..70|71..90|100|50|200"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1+a/100;d}}=1+\\dfrac{ {{a}} }{100}$ donc le pourcentage d'augmentation est ${{a}}\\,\\%$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["34\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "34"
+			},
+			"description": "34 % saisi avec le symbole",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "100"
+			},
+			"description": "100 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}34"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["percent"]
+			},
+			"variables": {
+				"a": "34"
+			},
+			"description": "écriture décimale : perfectible",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "34"
+			},
+			"description": "oubli du symbole %",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : 134 %",
+			"variationIndex": 0,
+			"variables": {
+				"a": "34"
+			},
+			"answers": ["134\\%"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le coefficient en pourcentage : il contient les 100 % de départ. Le pourcentage d'augmentation est (coefficient − 1) × 100."
+			}
+		},
+		{
+			"description": "Erreur prévue : −34 %",
+			"variationIndex": 0,
+			"variables": {
+				"a": "34"
+			},
+			"answers": ["-34\\%"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient est plus grand que 1 : c'est une augmentation, le pourcentage est positif."
+			}
+		}
+	]
+}

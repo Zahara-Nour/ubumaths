@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "2-364"
+	},
+	"title": "Cours : pourcentage de pourcentage, vrai ou faux",
+	"description": "Vrai ou faux : 50 % de 40 % = 20 % (et non 90 %), 10 % de 10 % = 1 %, ensemble de référence, proportion de proportion = produit",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $50\\,\\%$ de $40\\,\\%$, c'est $20\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0{,}5\\times0{,}4=0{,}2=\\textcolor{{{color:primary.0}}}{20\\,\\%}$."
+				]
+			},
+			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"
+		},
+		{
+			"statement": "Vrai ou faux : $50\\,\\%$ de $40\\,\\%$, c'est $90\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ne les ajoute pas : la moitié de $40\\,\\%$ est plus petite que $40\\,\\%$.",
+					"$0{,}5\\times0{,}4=\\textcolor{{{color:primary.0}}}{0{,}2}$, soit $20\\,\\%$."
+				]
+			},
+			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"
+		},
+		{
+			"statement": "Vrai ou faux : $10\\,\\%$ de $10\\,\\%$, c'est $1\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0{,}1\\times0{,}1=0{,}01=\\textcolor{{{color:primary.0}}}{1\\,\\%}$."
+				]
+			},
+			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"
+		},
+		{
+			"statement": "Vrai ou faux : dans un lycée, $20\\,\\%$ des filles sont internes. Donc $20\\,\\%$ des élèves du lycée sont des filles internes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les $20\\,\\%$ portent sur **les filles**, pas sur tous les élèves.",
+					"Si les filles sont la moitié des élèves, les filles internes sont $0{,}5\\times0{,}2=0{,}1$, soit $\\textcolor{{{color:primary.0}}}{10\\,\\%}$ des élèves."
+				]
+			},
+			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"
+		},
+		{
+			"statement": "Vrai ou faux : la proportion d'une partie d'une partie est le produit des deux proportions.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si $A$ est une proportion $p_1$ du tout, et $B$ une proportion $p_2$ de $A$, alors $B$ est la proportion $\\textcolor{{{color:primary.0}}}{p_1\\times p_2}$ du tout."
+				]
+			},
+			"hint": "On prend un pourcentage d'un pourcentage : ajoute-t-on, ou multiplie-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

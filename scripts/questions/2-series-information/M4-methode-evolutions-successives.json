@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-379"
+	},
+	"title": "Méthode : évolutions successives et réciproque, quelle démarche",
+	"description": "Choisir la démarche : produit des coefficients, inverse du coefficient, cⁿ, c ÷ c₁ (pièges : ajouter les taux, l'opposé du taux, n × t)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un prix augmente de $a\\,\\%$ puis baisse de $b\\,\\%$. Pour obtenir le taux d'évolution global, que fait-on ?\n\n```choix\n- multiplier les coefficients $\\left(1+\\dfrac{a}{100}\\right)\\left(1-\\dfrac{b}{100}\\right)$, puis retrancher $1$\n- calculer $a-b$\n- calculer $a+b$\n- multiplier les taux : $\\dfrac{a}{100}\\times\\dfrac{b}{100}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les évolutions s'enchaînent : les coefficients se multiplient, le taux global est $\\textcolor{{{color:primary.0}}}{c_1c_2-1}$."
+				]
+			},
+			"hint": "Écris chaque évolution par son coefficient multiplicateur."
+		},
+		{
+			"statement": "Un prix a augmenté de $t\\,\\%$. Pour obtenir le taux qui le ramène à sa valeur de départ, que fait-on ?\n\n```choix\n- calculer l'inverse du coefficient, $\\dfrac{1}{1+\\dfrac{t}{100}}$, puis retrancher $1$\n- prendre l'opposé du taux : $-t\\,\\%$\n- calculer $1-\\dfrac{t}{100}$\n- diviser le taux par $2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient réciproque est $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{c}}$ : $c\\times\\dfrac{1}{c}=1$.",
+					"L'opposé du taux ne convient pas : $+10\\,\\%$ puis $-10\\,\\%$ donne $-1\\,\\%$."
+				]
+			},
+			"hint": "Écris chaque évolution par son coefficient multiplicateur."
+		},
+		{
+			"statement": "Une grandeur augmente de $t\\,\\%$ par an pendant $n$ ans. Pour obtenir le coefficient multiplicateur global, que fait-on ?\n\n```choix\n- élever le coefficient à la puissance $n$ : $\\left(1+\\dfrac{t}{100}\\right)^n$\n- multiplier le taux par $n$ : $1+\\dfrac{n\\times t}{100}$\n- multiplier le coefficient par $n$ : $n\\left(1+\\dfrac{t}{100}\\right)$\n- ajouter $n$ au coefficient\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n$ évolutions de même coefficient $c$ : le coefficient global est $c\\times c\\times\\cdots\\times c=\\textcolor{{{color:primary.0}}}{c^n}$."
+				]
+			},
+			"hint": "Écris chaque évolution par son coefficient multiplicateur."
+		},
+		{
+			"statement": "Un prix évolue deux fois ; on connaît le coefficient $c_1$ de la première évolution et le coefficient global $c$. Pour obtenir le coefficient $c_2$ de la seconde, que fait-on ?\n\n```choix\n- diviser : $c_2=\\dfrac{c}{c_1}$\n- soustraire : $c_2=c-c_1$\n- multiplier : $c_2=c\\times c_1$\n- soustraire les taux : $t_2=t-t_1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$c=c_1\\times c_2$, donc $\\textcolor{{{color:primary.0}}}{c_2=\\dfrac{c}{c_1}}$."
+				]
+			},
+			"hint": "Écris chaque évolution par son coefficient multiplicateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit des coefficients",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a − b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit des taux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "inverse du coefficient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opposé du taux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "cⁿ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n × t",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n × c",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c + n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "c ÷ c₁",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c − c₁",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c × c₁",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence des taux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
