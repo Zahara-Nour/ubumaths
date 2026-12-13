@@ -13,6 +13,7 @@
 	import SeoHead from '#lib/seo/SeoHead.svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import ExerciceBlocsEleve from '#lib/components/blockly/ExerciceBlocsEleve.svelte';
+	import AddBlocklyToJournalDialog from '#lib/components/journal/AddBlocklyToJournalDialog.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { LIBELLES_NIVEAUX } from '#lib/shared/blockly/exercices/formulaire.ts';
@@ -112,6 +113,11 @@
 				<Button variant="outline" size="sm" href="/blocs/exercices/{exercice.id}/resultats">
 					<ChartColumn class="size-4" aria-hidden="true" /> Résultats
 				</Button>
+				<!-- Le travail de la classe passe par le cahier de texte (ADR 0053, mon-travail PR 4) -->
+				<AddBlocklyToJournalDialog
+					exerciseId={exercice.id}
+					archived={Boolean(exercice.archived_at)}
+				/>
 			{/if}
 		</div>
 	</div>

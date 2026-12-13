@@ -44,6 +44,7 @@ const anon = createClient(SUPABASE_URL, ANON_KEY, {
 });
 
 let teacher: Person;
+/** Autre auteur : l'admin (mono-professeur, un seul compte prof). */
 let otherTeacher: Person;
 /** Membre actif de K1, à qui `given` est donné par sa classe. */
 let student: Person;
@@ -72,7 +73,7 @@ async function signIn(email: string): Promise<SupabaseClient> {
 	return client;
 }
 
-async function person(role: 'student' | 'teacher'): Promise<Person> {
+async function person(role: 'student' | 'teacher' | 'admin'): Promise<Person> {
 	const profile = await TestData.profile().withRole(role).create();
 	return { id: profile.id, client: await signIn(profile.email) };
 }
@@ -114,7 +115,7 @@ describe('vue resources : branche exercices Blocs (20261213084723)', () => {
 		await cleanupAllTestData();
 
 		teacher = await person('teacher');
-		otherTeacher = await person('teacher');
+		otherTeacher = await person('admin');
 		student = await person('student');
 
 		const k1 = await TestData.class().withName('5e A blocs ZZ').create();
@@ -141,7 +142,7 @@ describe('vue resources : branche exercices Blocs (20261213084723)', () => {
 		await cleanupAllTestData();
 	});
 
-	it('le prof voit ses exercices et les publics, pas le privé d’un autre', async () => {
+	it('le prof voit ses exercices et les publics, pas le privé de l’admin', async () => {
 		expect(await viewIds(teacher.client)).toEqual([given, alone, othersPublic, archived].sort());
 	});
 

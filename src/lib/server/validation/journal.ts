@@ -417,6 +417,27 @@ export const addWorksheetFormSchema = z.object({
 	entryDate: dateSchema.optional()
 });
 
+/** « Ajouter au cahier de texte » depuis un exercice Blocs (mon-travail PR 4) : le formulaire. */
+export const addBlocklyFormSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice Blocs : la ligne à écrire. */
+export const addBlocklySchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	openToClass: z.boolean().default(false)
+});
+
 /** « Ajouter au cahier de texte » : la ligne à écrire. */
 export const addWorksheetSchema = z.object({
 	classId: uuidSchema,
