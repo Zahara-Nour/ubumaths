@@ -2,11 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3956._
+_Mis à jour le 2026-12-13, après #3956 et l'écriture des erreurs prévues en prod._
 
 - **État** : #3951 mergée et rangement appliqué en prod (20 brouillons rangés, tagués) ; #3956 mergée (lot
-  `decimaux-erreurs-6` : 140 erreurs prévues sur 16 modèles publiés) · **Prochaine action** : vérifier en prod
-  l'écriture du lot ; relecture des 20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`), puis publication ;
+  `decimaux-erreurs-6` : 140 erreurs prévues sur 16 modèles publiés) · **Prochaine action** : relecture des 20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`), puis publication ;
   ensuite le fichier des séries · **En attente de David** : `pnpm tsx scripts/update-published-questions.ts --lot
 decimaux-erreurs-6 --publier` depuis le dépôt principal · **Pièges en cours** : 0 chapitre de classe lié ;
   0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout élève connecté (hors
@@ -262,6 +261,14 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - Une ou deux erreurs seulement là où il n'y en a pas trois de réelles : 25b269de v4, 4a2edffb v3, 5cc22ecd v1 et
   v4 et v7, 36991abb v3 (π), 8d7edbde v1 (classes sans zéros), bc2cc245 v1 et v2.
 
+## Erreurs prévues en prod (2026-12-13)
+
+- David a lancé `update-published-questions.ts --lot decimaux-erreurs-6 --publier` : 16 modifiés, relus conformes.
+- Vérifié en prod : 16 modèles toujours publiés, 181 erreurs prévues (140 ajoutées + 41 d'avant) ;
+  `question:specs --template` : specs vertes, plus aucun « aucune erreur prévue » sur les 16.
+- Piège : `question:specs --template` dit « NON importable — Unrecognized keys: created_at, updated_at, created_by »
+  sur tout modèle lu en base (même un modèle non touché) : défaut de l'outil, sans lien avec le contenu.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
@@ -274,3 +281,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : phase 0 des erreurs prévues validée ; 140 erreurs écrites sur 16 modèles publiés, simulation propre.
 - 2026-12-13 : #3951 mergée, migration de rangement appliquée et vérifiée en prod ; PR des erreurs prévues.
 - 2026-12-13 : #3956 mergée ; écriture du lot d'erreurs prévues en prod demandée à David.
+- 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (16 modèles, 181 erreurs).
