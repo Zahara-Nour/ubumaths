@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3975._
+_Mis à jour le 2026-12-13 : chantier clos._
 
-- **État** : 15/15 modèles publiés ; fichier des séries `scripts/series/chapitres/3-thales.json` mergé (#3975) ·
-  **Prochaine action** : après l'écriture en prod, vérifier en prod (10 séries typées avec notion et partie, 2 de
-  Préparation dans leur section), commiter les ids écrits dans le fichier, archiver le journal (chantier clos) ·
-  **En attente de David** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier
-/Users/david/Coding/js/ubumaths/scripts/series/chapitres/3-thales.json --publier` · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun.
+- **État** : clos. 15 modèles neufs publiés ; 12 séries (10 du bloc « Je vérifie que j'ai compris » + 2 de
+  Préparation) enregistrées et rattachées au modèle de chapitre en prod (0 chapitre de classe lié aujourd'hui) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -34,7 +32,7 @@ quatrième proportionnelle (4e), `21c79ea0` égalités de rapports (4e), `198893
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-3e-thales-composition.py`](questions/series-3e-thales-composition.py).
+Données : [`questions/series-3e-thales-composition.py`](../../wip/questions/series-3e-thales-composition.py).
 Page unique : https://claude.ai/artifact/1TdcmddfioTCFADPHk8ajp (page de `page-a-cocher.ts` sur les 8 modèles
 retenus, découpage et composition en tête).
 
@@ -124,7 +122,7 @@ partie 2 → C4, M5, M6, M7, A1.
 - 2026-12-13 : découpage, composition et les 3 recommandations validés (« Je valide ») ; phase 0 du lot des 14
   modèles proposée.
 - 2026-12-13 : phase 0 du lot validée (« Oui »).
-- 2026-12-13 : lot écrit ([`questions/series-3e-thales.py`](questions/series-3e-thales.py)) : **15** modèles (la
+- 2026-12-13 : lot écrit ([`questions/series-3e-thales.py`](../../wip/questions/series-3e-thales.py)) : **15** modèles (la
   phase 0 disait 14, sa liste en détaille 15 : C1–C4, M1–M7, A1, P1–P3). Écart à la phase 0 : C2 v1 « AM/MB = AN/NC
   (faux) » est en fait **vraie** quand (MN) // (BC) (triangles emboîtés) ; remplacée par « AM/MB = MN/BC » (faux, MB
   n'est pas un côté du grand triangle). Figures des Cours et Méthodes reprises de `16478dab` à coordonnées fixes ;
@@ -146,10 +144,13 @@ partie 2 → C4, M5, M6, M7, A1.
 - 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 15
   brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
 - 2026-12-13 : 15/15 publiés par David. Fichier des séries généré
-  ([`questions/series-3e-thales-fichier.py`](questions/series-3e-thales-fichier.py)) : 12 séries (10 du bloc + 2 de
+  ([`questions/series-3e-thales-fichier.py`](../../wip/questions/series-3e-thales-fichier.py)) : 12 séries (10 du bloc + 2 de
   Préparation), 72 questions ; série « réciproque » sans groupe titrée « Réciproque et contraposée ». Simulation prod :
   12 prêtes, 0 refus. Essai local (modèle « Thalès 3e (essai) » lié au chapitre du même nom dans « 3e (essai) » ;
   section « Préparation » du modèle insérée, diffusée d'elle-même dans le chapitre ; 15 brouillons locaux publiés ;
   `210bffdd`, absent en local, retiré de la copie) : 12 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
   côté prof (ordinateur) : Préparation (2 séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console.
 - 2026-12-13 : #3975 mergée (fichier des 12 séries). Écriture en prod demandée à David.
+- 2026-12-13 : écriture en prod par David : 12 enregistrées, 12 rattachées, 0 publication (0 chapitre lié). Vérifié
+  en prod : 10 séries typées avec notion, partie et groupe, 2 de Préparation dans leur section. Chantier clos, journal
+  archivé.
