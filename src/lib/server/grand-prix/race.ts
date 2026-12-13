@@ -830,17 +830,13 @@ function refuseAnswer(result: FunctionResult): never {
 	throw new GrandPrixError(refusal[0], refusal[1], details);
 }
 
-/** Contexte d'une réponse, rendu par `grand_prix_answer_context` */
+/**
+ * Contexte d'une réponse, rendu par `grand_prix_answer_context` : seulement ce
+ * dont la réponse se sert (un statut inconnu ne devient pas une 500).
+ */
 const answerContextSchema = z.object({
 	next_position: z.number().int().min(0),
-	race: z.object({
-		id: z.string(),
-		teacher_id: z.string(),
-		status: z.enum(['lobby', 'running', 'finished']),
-		format: z.enum(['teams', 'solo']),
-		question_count: z.number().int().min(1),
-		winner_team: z.number().int().nullable()
-	}),
+	race: z.object({ status: z.string() }),
 	question: z.object({ template_id: z.string(), instance: z.unknown() }).nullable()
 });
 

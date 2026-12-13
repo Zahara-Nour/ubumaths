@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, pendant A (PR pas encore ouverte)._
+_Mis à jour le 2026-12-13, A en PR (revues faites)._
 
 - **État** : mesure faite ; C mergée (#3977) ; doublon des cartes mergé (#3981, migration jouée en
   prod) ; **A codée sur la branche** : une réponse = deux appels à la base autour de la correction
   (détail : section « A » en bas). Code de C et du doublon pas en prod (aucun `deploy:prod`
   demandé).
-- **Prochaine action** : revues (`code-reviewer` + `security-auditor`), PR, CI, merge,
+- **Prochaine action** : CI de la PR, merge,
   `db:migrate` (migration `20261213113034`, additive), puis **remesurer** une course locale.
 - **En attente de David** : rien. Report des cartes à la fin de la course : à décider APRÈS la
   mesure qui suivra A. Leviers 3 et 4 (sécurité) toujours à lui.
@@ -167,3 +167,8 @@ Recommandation de départ : mesurer, puis 1 et 2.
   du module : mêmes refus, même affichage).
 - **Attendu à la mesure** : 3 appels de moins par réponse (16 → 12 avec C), 6 de moins à
   l'arrivée. Restent : session, profil, anti-abus, Realtime, révision (4 à 5 appels).
+- **Revues** : `security-auditor` sans finding bloquant ni important (droits des deux fonctions
+  identiques aux fonctions sœurs, rien de nouveau vers le navigateur) ; `code-reviewer` sans
+  bloquant, une remarque appliquée (le schéma du contexte ne valide que ce dont la réponse se
+  sert). Non couvert par un test : course finie entre les deux appels vue depuis `answerQuestion`
+  (le refus `finished` de la fonction est testé seul).
