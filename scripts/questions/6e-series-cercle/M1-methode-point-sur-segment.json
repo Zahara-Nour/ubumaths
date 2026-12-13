@@ -1,0 +1,107 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-160"
+	},
+	"title": "Méthode : savoir si un point est sur un segment d'après trois longueurs",
+	"description": "Choix de la démarche : comparer AC + CB et AB pour savoir si C est sur [AB] (longueurs tirées ; pièges : AC = CB, comparer AC et AB, impossible sans figure)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On sait que $AB={{n}}~\\unit{cm}$, $AC={{a}}~\\unit{cm}$ et $CB={{b}}~\\unit{cm}$. Comment savoir si le point $C$ est sur le segment $[AB]$ ?\n\n```choix\n- Comparer $AC+CB$ et $AB$\n- Regarder si $AC=CB$\n- Comparer $AC$ et $AB$\n- On ne peut pas savoir sans figure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a+b-k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $C$ est sur $[AB]$, alors $AC+CB=AB$ ; sinon, $AC+CB$ est plus grand que $AB$.",
+					"Ici, $AC+CB={{a}}+{{b}}={{eval:a+b}}~\\unit{cm}$ et $AB={{n}}~\\unit{cm}$ : {{if:k==0|les deux sont égales, $C$ est sur $[AB]$|$AC+CB$ est plus grand, $C$ n'est pas sur $[AB]$}}."
+				]
+			},
+			"hint": "Pense au chemin de $A$ à $B$ qui passe par $C$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "comparer AC + CB et AB",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "0",
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AC = CB",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "0",
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AC et AB",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "0",
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans figure",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "0",
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

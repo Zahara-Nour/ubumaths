@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Cours : vrai ou faux sur le milieu d'un segment",
+	"description": "Vrai ou faux : IA = IB ne suffit pas, le milieu est à la moitié de la longueur (longueur tirée), être sur [AB] ne suffit pas",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $IA=IB$, alors le point $I$ est le milieu du segment $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il manque une condition : $I$ doit aussi être **sur** le segment $[AB]$.",
+					"Un point peut être à la même distance de $A$ et de $B$ sans être sur $[AB]$, par exemple au-dessus du milieu."
+				]
+			},
+			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités."
+		},
+		{
+			"statement": "Le milieu d'un segment de ${{L}}~\\unit{cm}$ est à ${{eval:L/2;d}}~\\unit{cm}$ de chacune de ses extrémités.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le milieu partage le segment en deux longueurs égales : ${{L}}\\div2=\\textcolor{{{color:primary.0}}}{{{eval:L/2;d}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités."
+		},
+		{
+			"statement": "Si le point $I$ est sur le segment $[AB]$, alors $I$ est le milieu de $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il manque une condition : $I$ doit aussi être **à la même distance** de $A$ et de $B$, c'est-à-dire $IA=IB$."
+				]
+			},
+			"hint": "Le milieu doit être sur le segment et à la même distance des deux extrémités."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"L": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"L": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
