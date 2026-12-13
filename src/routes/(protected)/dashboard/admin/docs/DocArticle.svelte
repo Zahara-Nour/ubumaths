@@ -1,6 +1,6 @@
 <!--
 @component
-Une doc rendue : titre, date de revérification, code décrit (replié), sommaire (replié), texte.
+Une doc rendue : titre, date de revérification (ou « générée »), code décrit (replié), sommaire (replié), texte.
 Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement).
 -->
 <script lang="ts">
@@ -17,7 +17,11 @@ Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement).
 
 	// Variables
 
-	let { doc, verifiedOn = null }: { doc: ParsedDocument; verifiedOn?: string | null } = $props();
+	let {
+		doc,
+		verifiedOn = null,
+		generated = false
+	}: { doc: ParsedDocument; verifiedOn?: string | null; generated?: boolean } = $props();
 
 	const couvre = $derived(doc.frontmatter.couvre);
 	const verifiedLabel = $derived(formatDate(verifiedOn));
@@ -37,7 +41,9 @@ Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement).
 
 <h1 class="text-3xl font-bold">{doc.title}</h1>
 
-{#if verifiedLabel}
+{#if generated}
+	<p class="mt-2 text-sm text-muted-foreground">Générée depuis les migrations</p>
+{:else if verifiedLabel}
 	<p class="mt-2 text-sm text-muted-foreground">Revérifiée contre le code le {verifiedLabel}</p>
 {/if}
 

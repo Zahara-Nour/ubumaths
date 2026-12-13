@@ -73,6 +73,19 @@ describe('buildDocIndex : docs publiées, titre et date', () => {
 		expect(buildDocIndex([{ key: 'wip/a.md', content: VERIFIEE }])).toEqual([]);
 	});
 
+	it('une doc générée (tables de la base) : publiée sans verifie:, marquée générée', () => {
+		expect(
+			buildDocIndex([{ key: 'systeme/base-de-donnees-tables.md', content: '# Tables\n' }])
+		).toEqual([
+			{
+				key: 'systeme/base-de-donnees-tables.md',
+				title: 'Tables',
+				verifie: null,
+				generated: true
+			}
+		]);
+	});
+
 	it('sans titre de niveau 1 : le nom du fichier', () => {
 		expect(buildDocIndex([{ key: 'adr/sans-titre.md', content: 'texte\n' }])).toEqual([
 			{ key: 'adr/sans-titre.md', title: 'sans-titre', verifie: null }
@@ -91,6 +104,10 @@ describe('virtual:docs-index : l’index lu sur les vraies docs', () => {
 				dir
 			).toBe(true);
 		}
+	});
+
+	it('la doc des tables de la base, générée, est publiée', () => {
+		expect(keys).toContain('systeme/base-de-donnees-tables.md');
 	});
 
 	it('rien d’autre que ce qui est embarqué', () => {
