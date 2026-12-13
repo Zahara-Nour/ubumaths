@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, brouillons en prod et migration de rangement commitée._
+_Mis à jour le 2026-12-13, après #3933._
 
-- **État** : 16 brouillons créés en prod par David (ids dans les fichiers) ; migration
-  `20261213001713_questions_tspe_series_limites_rangement_tags.sql` générée, test d'intégration vert ; branche poussée,
-  **PR pas encore ouverte** · **Prochaine action** : PR, CI, `pnpm pr:merger`, `db:migrate` par David, relecture dans
-  `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de David** : rien avant la PR · **Pièges en cours** : D1 tagué
-  TSPE-403 ; `chore(...)`, pas `data(...)`, en type de commit · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-limites`, `data/series-tspe-limites`.
+- **État** : 16 brouillons en prod ; migration de rangement mergée (#3933), **pas encore appliquée** · **Prochaine
+  action** : après `db:migrate`, vérifier en prod (16 rangés, 16 tagués, brouillons) et `publier-lot` en simulation ;
+  puis relecture par David, publication par David, fichier des séries (`T_SPE-limites-de-fonctions.json`, nouveau
+  worktree) · **En attente de David** : `pnpm db:migrate` (elle passe aussi `20261213001602`, rangement de la
+  trigonométrie de 1re spé, autre chantier mergé) ; relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` ·
+  **Pièges en cours** : D1 tagué TSPE-403 · **Worktree / branche** : retirés au merge.
 
 ---
 
@@ -171,3 +171,4 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
   Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
 - `security-auditor` : aucun finding bloquant (aucune policy, aucun grant, seuls les 16 ids, corps identique à la
   migration sœur du Dénombrement, rollback juste ; en prod, les 16 sont en brouillon sans nœud ni tag).
+- PR #3933 mergée (CI verte).
