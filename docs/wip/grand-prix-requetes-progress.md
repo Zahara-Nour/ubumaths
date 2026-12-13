@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-13, ouverture du chantier (aucun code)._
 
 - **État** : worktree créé, **mesure faite** (section « Mesure du 2026-12-13 »). Rien de codé.
-- **Prochaine action** : phase 0 des leviers 1, 2 et 5 proposée à David en mots simples ;
-  **attendre sa validation** avant de coder.
-- **En attente de David** : validation de la phase 0 ; cartes de révision pendant ou après la
-  course ; leviers 3 et 4 (sécurité) toujours à lui.
+- **Prochaine action** : attendre David sur B (les deux moitiés demandent une migration) ; C
+  (sans migration) peut partir dès son go. Phase 0 validée (section « Phase 0 validée »).
+- **En attente de David** : report des cartes à la fin de la course = stocker les réponses
+  (migration) → le joindre à A ou y renoncer ? Leviers 3 et 4 (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Migration →
   question d'accès d'abord (« qui pourra lire quoi, qu'il ne pouvait pas lire avant ? »). Mesure
   locale = nombres d'appels fiables, durées non (la prod est bien plus lente).
@@ -94,6 +94,24 @@ autres modèles.
 
 **Levier 5 (nouveau, tiré de la mesure)** : alléger la relecture des 12 s (profil lu une seule
 fois ; `me` et tableau du prof en moins d'appels).
+
+## Phase 0 validée le 2026-12-13
+
+David a validé (« je valide ») : **A** une seule fonction en base par réponse (même affichage,
+mêmes refus, rien de plus lisible qu'avant) ; **B** carte de révision créée seulement si elle
+n'existe pas, et cartes + traces enregistrées à la fin de la course ; **C** profil lu une fois,
+relecture des 12 s allégée. Ordre : B, C, puis A.
+
+**Découvert après la validation (à retrancher par David)** : le report à la fin de la course
+n'est pas « petit, sans migration ». Aucune table ne garde les réponses une à une
+(`grand_prix_riders` n'a que des compteurs) : il faut les stocker (migration, donnée d'élève), et
+`abandonRace` promet « la course est effacée, les traces restent ».
+
+Le doublon seul demande aussi une migration : `uq_srs_cards_deck_template` est un index unique
+**partiel** (`baseline_schema.sql:35062`), que l'upsert de PostgREST ne sait pas viser (pas de
+prédicat dans `on_conflict` ; à vérifier sur la pile de test). Correctif propre : une fonction en
+base réservée au service (`insert … on conflict … do nothing`). La carte est déjà insérée par le
+client de service (`programme-deck.ts:136`). **Rien de codé : B entier attend David.**
 
 ## Leviers (proposés par la session `base-lente`, non validés)
 
