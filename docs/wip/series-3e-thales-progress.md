@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, migration de rangement écrite._
+_Mis à jour le 2026-12-13, après #3958._
 
-- **État** : 15 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement
-  `20261213090748` générée, test rouge sans / vert avec ; PR de rangement · **Prochaine action** : CI verte → merge,
-  `migration list --linked` (seule la nôtre en attente ?), `db:migrate` par David, vérifier en prod, puis relecture
-  dans `/dev/modeles?noeud=3&statut=draft` · **En attente de David** : `db:migrate` après le merge · **Pièges en
-  cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** :
-  `ubumaths-wt-series-3e-thales-rangement`, `data/series-3e-thales-rangement`.
+- **État** : lot mergé (#3953), 15 brouillons en prod, migration de rangement mergée (#3958) ; `migration list
+--linked` : seule `20261213090748` en attente · **Prochaine action** : après `db:migrate`, vérifier en prod nœuds
+  et tags des 15 brouillons, puis demander la relecture dans `/dev/modeles?noeud=3&statut=draft` · **En attente de
+  David** : `pnpm db:migrate` · **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) ·
+  **Worktree / branche** : aucun (rangement retiré par `pr:merger`).
 
 ---
 
@@ -139,3 +138,5 @@ partie 2 → C4, M5, M6, M7, A1.
   `migrations-rangement-tags.test.ts` vert avec (545 passés), rouge sans (5 échecs).
 - 2026-12-13 : `security-auditor` : rien de bloquant (corps identique à la migration sœur des décimaux de 6e, additive,
   aucun accès élargi, `updated_at` préservé). Non bloquant : `migration list --linked` avant `db:migrate`.
+- 2026-12-13 : #3958 mergée ; `migration list --linked` : seule `20261213090748` en attente ; `db:migrate` demandé à
+  David.
