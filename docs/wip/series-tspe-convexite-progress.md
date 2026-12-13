@@ -4,12 +4,13 @@
 
 _Mis à jour le 2026-12-13, après #3999._
 
-- **État** : #3999 mergée (16 neufs, erreurs prévues des 18 publiés déjà écrites en prod par David, migration de
-  rangement `20261213133728_…_rangement_tags.sql`) · **Prochaine action** : après `db:migrate`, relecture des 16
-  brouillons (`/dev/modeles?noeud=T_SPE&statut=draft`), puis fichier des séries `T_SPE-convexite.json` ·
-  **En attente de David** : `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : `update-published-questions` à lancer depuis le worktree (chemin
-  relatif) ; relancer `migration-rangement.ts` écrit une **seconde** migration (horodatage neuf) ·
-  **Worktree / branche** : retirés (doublon effacé avec l'accord de David) ; nouveau worktree pour le fichier des séries.
+- **État** : #3999 mergée ; migration de rangement appliquée en prod par David (`db push --include-all`, une migration
+  plus récente d'une autre session était déjà passée) : 16 brouillons rangés et tagués, vérifié · **Prochaine
+  action** : relecture des 16 (validation 4), puis publication par David, puis fichier des séries
+  `T_SPE-convexite.json` dans un nouveau worktree · **En attente de David** : relecture dans
+  `/dev/modeles?noeud=T_SPE&statut=draft` (seuls brouillons T_SPE de la prod) · **Pièges en cours** :
+  `update-published-questions` à lancer depuis le worktree (chemin relatif) ; relancer `migration-rangement.ts` écrit
+  une seconde migration · **Worktree / branche** : retirés.
 
 ---
 
