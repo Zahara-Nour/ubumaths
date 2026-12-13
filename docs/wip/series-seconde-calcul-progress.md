@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, migration de rangement écrite._
+_Mis à jour le 2026-12-13, après #4009._
 
-- **État** : #4001 mergée ; 11 brouillons créés en prod par David ; migration de rangement
-  `20261213144842_questions_2_series_calcul_rangement_tags.sql` commitée sur la branche, test vert avec, rouge sans ;
-  `security-auditor` sans finding ; 16 publiés mis à jour · **Prochaine action** : PR de rangement mergée, `migration list --linked`
-  (seule `20261213144842` en attente) puis `db:migrate` par David ; relecture dans `/dev/modeles?noeud=2&statut=draft`
-  · **En attente de David** : rien ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; liste des lots de
-  `update-published-questions.ts` en conflit fréquent · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-calcul-rangement`, `data/series-seconde-calcul-rangement`.
+- **État** : lot mergé (#4001) ; 11 brouillons créés et 16 publiés mis à jour en prod ; migration de rangement mergée
+  (#4009), seule en attente en prod (`20261213144842`) · **Prochaine action** : après `db:migrate`, vérifier en prod
+  les 11 rangés et tagués, puis relecture par David dans `/dev/modeles?noeud=2&statut=draft`, `publier-lot` par David,
+  puis le fichier des séries (`scripts/series/chapitres/2-…json`) · **En attente de David** : `pnpm db:migrate` depuis
+  le dépôt principal · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; liste des lots de
+  `update-published-questions.ts` en conflit fréquent · **Worktree / branche** : aucun (rangement retiré).
 
 ---
 
@@ -205,3 +203,5 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
 - 2026-12-13 : `security-auditor` : aucun finding (corps identique à la sœur de 3e hormis les données et le compte de la
   garde ; additive, aucun accès élargi, `updated_at` préservé, rollback commenté ; prod lue : 11 brouillons sans nœud ni
   tag, nœuds et points résolus). PR de rangement ouverte.
+- 2026-12-13 : #4009 mergée ; `migration list --linked` : seule `20261213144842` en attente ; `db:migrate` demandé à
+  David.
