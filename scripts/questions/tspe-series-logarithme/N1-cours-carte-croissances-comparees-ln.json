@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-443"
+	},
+	"title": "Cours : croissances comparées du logarithme et des puissances (carte)",
+	"description": "Carte de cours : ln x / xⁿ → 0 en +∞, xⁿ ln x → 0 en 0, la puissance l'emporte ; exemple ln x − x",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les limites de $\\dfrac{\\ln x}{x^{n}}$ en $+\\infty$ et de $x^{n}\\ln x$ en $0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout entier $n\\geqslant 1$ : $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln x}{x^{n}}=0$ et $\\displaystyle\\lim_{x\\to 0^{+}}x^{n}\\ln x=0$.",
+					"En $+\\infty$ comme en $0$, **la puissance l'emporte sur le logarithme**. Conséquence : $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{x^{n}}{\\ln x}=+\\infty$.",
+					"Exemple : en $+\\infty$, $\\ln x-x=x\\left(\\dfrac{\\ln x}{x}-1\\right)$ ; $\\dfrac{\\ln x}{x}\\to 0$, donc la parenthèse tend vers $-1$ et $\\ln x-x\\to-\\infty$."
+				]
+			},
+			"hint": "Qui l'emporte, la puissance ou le logarithme ?"
+		},
+		{
+			"statement": "Comment trouver la limite de $\\ln x-x$ en $+\\infty$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout entier $n\\geqslant 1$ : $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln x}{x^{n}}=0$ et $\\displaystyle\\lim_{x\\to 0^{+}}x^{n}\\ln x=0$.",
+					"En $+\\infty$ comme en $0$, **la puissance l'emporte sur le logarithme**. Conséquence : $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{x^{n}}{\\ln x}=+\\infty$.",
+					"Exemple : en $+\\infty$, $\\ln x-x=x\\left(\\dfrac{\\ln x}{x}-1\\right)$ ; $\\dfrac{\\ln x}{x}\\to 0$, donc la parenthèse tend vers $-1$ et $\\ln x-x\\to-\\infty$."
+				]
+			},
+			"hint": "Factorise par $x$."
+		}
+	],
+	"testSpecs": []
+}

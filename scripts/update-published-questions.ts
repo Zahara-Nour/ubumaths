@@ -33,7 +33,8 @@
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
- *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6
+ *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6,
+ *          logarithme-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -419,6 +420,15 @@ const LOGARITHME_ERREURS_TCOMP: readonly string[] = [
 	'ffd5c051-3db1-416b-9279-ee740ffb8d34' // T_SPE,T_COMP « Propriétés algébriques du logarithme »
 ];
 
+const LOGARITHME_ERREURS_TSPE: readonly string[] = [
+	'043436d5-b6ad-4525-ab33-6b5bb0ebc48e', // T_SPE « Raisonner par équivalence »
+	'2cef3442-e79c-4be5-b139-dce2d32a9fb0', // T_SPE « Croissances comparées : logarithme et puissances »
+	'560effd0-8fce-46a7-b59e-bc4988f4f1fc', // T_SPE,T_COMP « Transformer une écriture exponentielle »
+	'8a28feb1-5d10-4f61-8215-5550568f2554', // T_SPE « Démontrer que (1 + x/n)ⁿ tend vers eˣ »
+	'97309b20-645e-403b-8531-5334374a5996', // T_SPE « Fonction x ↦ xᵃ : définition, valeurs, dérivée »
+	'f68e6a98-a41a-4f13-8c25-a5d00730f10e' // T_SPE « Démontrer la limite en 0 de x ln x »
+];
+
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
 	'36c21f21-fee5-4d2e-a191-364b42039cd1', // 2 « Vecteur directeur d'une droite donnée par une équation »
 	'3a6583b5-9cc4-4005-9eb8-742828c5f7b4', // 1_SPE « Équation d’un cercle de centre et rayon donnés »
@@ -601,6 +611,10 @@ const LOTS: Record<string, Lot> = {
 	'logarithme-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-logarithme-erreurs',
 		cibles: LOGARITHME_ERREURS_TCOMP
+	},
+	'logarithme-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-logarithme-erreurs',
+		cibles: LOGARITHME_ERREURS_TSPE
 	}
 };
 
