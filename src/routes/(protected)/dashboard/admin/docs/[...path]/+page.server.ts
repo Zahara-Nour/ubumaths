@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import {
 	PUBLISHED_DOCS,
+	docIsGenerated,
 	docVerifiedOn,
 	readDocFile,
 	resolveDocPath
@@ -30,6 +31,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		kind: 'doc' as const,
 		currentPath: resolved.file,
 		doc: await parseMarkdown(content, resolved.file, PUBLISHED_DOCS),
-		verifiedOn: docVerifiedOn(resolved.file)
+		verifiedOn: docVerifiedOn(resolved.file),
+		generated: docIsGenerated(resolved.file)
 	};
 };

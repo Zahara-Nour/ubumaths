@@ -6,11 +6,11 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-12, après #3890._
+_Mis à jour le 2026-12-13, après #3890 (question de l'échéance tranchée)._
 
 - **État** : nuit du 2026-12-12 triée et mergée (#3890) : 3 défauts du test (1 périmé par edd2beaceb, 1 décor laissé par `programme.spec`, 1 course Blockly), 1 vrai défaut (E104, compteur des notifications), 2 à surveiller.
 - **Prochaine action** : la nuit suivante dira si `cahier-encadres` « Activité ▾ » (Android) et `chapitres #1394` (iPhone) reviennent.
-- **En attente de David** : la question de l'échéance devenue hors des jours de cours (nuit du 11) ; David revoit tout le travail à faire, réponse plus tard.
+- **En attente de David** : rien (échéance hors jours de cours tranchée le 2026-12-13 → E105, à prendre dans un lot).
 - **Pièges en cours** : WebKit interdit de jour ; un projet à la fois pour rejouer (`programme`, `constructions-droits`) ; `programme.spec` prend maintenant le niveau d'origine dans la classe de l'élève.
 - **Worktree / branche** : aucun (retirés par `pr:merger`).
 
@@ -105,11 +105,13 @@ _Main joué : ff0cbfc9ab. 20 rouges nouveaux (7 tests), 0 preuve cassée. Rejou�
   de Firefox (`isNavigationAbortNoise`, `helpers/pages.ts`) ; vert trois fois sur trois.
 - **blockly-paquet8 › #2716 créer `x` puis `résultat`** (Android) : **rouge de charge**. Vert
   quatre fois sur quatre seul, vert toutes les nuits d'avant ; rien changé.
-- **Question (non tranchée)** : un travail à faire dont l'échéance n'est plus un jour de cours
+- **Question (tranchée, E105)** : un travail à faire dont l'échéance n'est plus un jour de cours
   (emploi du temps changé après coup, ou ligne posée à la main) bloque tout enregistrement de sa
   séance, même pour corriger une faute dans le texte. Le message nomme la date. Le commentaire de
   `resolveHomeworkItems` dit pourtant « a stored date keeps its meaning when the timetable later
   changes ». Est-ce voulu, ou faut-il garder telle quelle une échéance déjà enregistrée ?
+  **Tranché le 2026-12-13** : garder telle quelle une échéance déjà enregistrée et inchangée,
+  avertissement non bloquant ; vrai défaut **E105**.
 
 ## Nuit du 2026-12-10
 

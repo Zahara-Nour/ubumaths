@@ -1,0 +1,1447 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résoudre f(x) = k sans formule : continuité et variations",
+		"id": "d6391a1e-2620-49c9-8f44-c81f635d71cd"
+	},
+	"grade": "T_COMP",
+	"niveauxAcceptes": ["1_SPE", "T_SPE"],
+	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "7570799e-5901-4c1f-b005-19084bacce87",
+			"title": "Term Comp · Limites des fonctions de référence · Cours",
+			"series_type": "course",
+			"notion": "limites usuelles",
+			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"group_name": "Limites des fonctions de référence",
+			"part_name": "Limites de fonctions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : limites de la fonction carré",
+					"templateId": "ca158850-a018-415a-be2f-46d1bed5c3fc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction cube",
+					"templateId": "24b93988-18d8-430d-a756-f6f3ac126649",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de la fonction racine carrée",
+					"templateId": "039c778c-58b7-40a0-a88a-76d9ac37e206",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction inverse",
+					"templateId": "07dc200e-4bd7-4c40-9863-92da175828c4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction exponentielle",
+					"templateId": "76e1ecb5-90c4-4e40-ae70-82145a2b66e2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9050866b-9d70-48f1-9a0c-909705c5ac5c",
+			"title": "Term Comp · Limites des fonctions de référence · Applications",
+			"series_type": "applications",
+			"notion": "limites usuelles",
+			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"group_name": "Limites des fonctions de référence",
+			"part_name": "Limites de fonctions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limites usuelles d'une fonction",
+					"templateId": "6d611634-f7a1-4100-b931-9035ea5c0d29",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "763daa1c-a407-4d07-a026-f6652e8edddd",
+			"title": "Term Comp · Limites et asymptotes · Cours",
+			"series_type": "course",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Limites et asymptotes",
+			"part_name": "Limites de fonctions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : asymptote horizontale, asymptote verticale (complémentaires)",
+					"templateId": "fc7e86be-0bdf-4833-a30c-32dc5ef1163f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : limites et asymptotes",
+					"templateId": "8abfd66e-d175-4d9f-be82-cbe538e527e5",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ecb16779-9461-4423-94bf-e0cb5d41fa22",
+			"title": "Term Comp · Limites et asymptotes · Applications",
+			"series_type": "applications",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Limites et asymptotes",
+			"part_name": "Limites de fonctions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Conjecturer la limite en +∞ d'une fonction sur sa courbe",
+					"templateId": "1b97da49-7eda-4b32-aa3b-21b0c07bfd90",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite en −∞ d'une fonction sur sa courbe",
+					"templateId": "5ab2aee2-7891-46d8-ba09-eccc9cbefb7a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite",
+					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0f50a074-2f4b-4c6d-92a4-dd9570b3bfaa",
+			"title": "Term Comp · Calculer des limites · Cours",
+			"series_type": "course",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Calculer des limites",
+			"part_name": "Limites de fonctions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Opérations sur les limites : formes indéterminées",
+					"templateId": "f6415cb9-d177-406d-9745-8c7f30840def",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "75851816-b4d2-4fb8-aa95-c7c32368d92d",
+			"title": "Term Comp · Calculer des limites · Méthodes",
+			"series_type": "methods",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Calculer des limites",
+			"part_name": "Limites de fonctions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle démarche pour calculer cette limite ?",
+					"templateId": "1b56ba63-c89e-4ae3-81ed-61f406c670c2",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "af0a72e8-7901-4407-ba3d-6d778a65576b",
+			"title": "Term Comp · Calculer des limites · Applications",
+			"series_type": "applications",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Calculer des limites",
+			"part_name": "Limites de fonctions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
+					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Limite en un point : dénominateur qui tend vers 0",
+					"templateId": "04ec9518-1d43-461c-beb0-aa38d62b6835",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5b0d24ed-5958-4ed5-b0da-90b0dae2e80d",
+			"title": "Term Comp · Calculer des limites · Problèmes",
+			"series_type": "problems",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Calculer des limites",
+			"part_name": "Limites de fonctions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limites en contexte : le comportement à long terme",
+					"templateId": "c7aa6bcf-82ce-4dc4-90f9-d51105d7f42c",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : utiliser l'allure des courbes de référence",
+					"templateId": "04f3fc54-133f-436f-8bab-359545065a88",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b80acf59-509a-4c24-a98f-b39e7efc6efc",
+			"title": "Term Comp · Limites de fonctions · Bilan",
+			"series_type": "review",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": null,
+			"part_name": "Limites de fonctions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : limites de la fonction carré",
+					"templateId": "ca158850-a018-415a-be2f-46d1bed5c3fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction cube",
+					"templateId": "24b93988-18d8-430d-a756-f6f3ac126649",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de la fonction racine carrée",
+					"templateId": "039c778c-58b7-40a0-a88a-76d9ac37e206",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction inverse",
+					"templateId": "07dc200e-4bd7-4c40-9863-92da175828c4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction exponentielle",
+					"templateId": "76e1ecb5-90c4-4e40-ae70-82145a2b66e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limites usuelles d'une fonction",
+					"templateId": "6d611634-f7a1-4100-b931-9035ea5c0d29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite en +∞ d'une fonction sur sa courbe",
+					"templateId": "1b97da49-7eda-4b32-aa3b-21b0c07bfd90",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite en −∞ d'une fonction sur sa courbe",
+					"templateId": "5ab2aee2-7891-46d8-ba09-eccc9cbefb7a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite",
+					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Opérations sur les limites : formes indéterminées",
+					"templateId": "f6415cb9-d177-406d-9745-8c7f30840def",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
+					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite en un point : dénominateur qui tend vers 0",
+					"templateId": "04ec9518-1d43-461c-beb0-aa38d62b6835",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limites en contexte : le comportement à long terme",
+					"templateId": "c7aa6bcf-82ce-4dc4-90f9-d51105d7f42c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : utiliser l'allure des courbes de référence",
+					"templateId": "04f3fc54-133f-436f-8bab-359545065a88",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : limites et asymptotes",
+					"templateId": "8abfd66e-d175-4d9f-be82-cbe538e527e5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle démarche pour calculer cette limite ?",
+					"templateId": "1b56ba63-c89e-4ae3-81ed-61f406c670c2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a782d833-6e31-45ca-a12f-c0575f9ab14d",
+			"title": "Term Comp · Continuité · Cours",
+			"series_type": "course",
+			"notion": "continuité en un point",
+			"notion_node_id": "27cfa383-c6aa-4119-924f-da51d50bb236",
+			"group_name": "Continuité",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : définition de la continuité en un point",
+					"templateId": "ec0ce402-b60a-4d38-b798-aa8ed4c7222e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fonctions usuelles continues sur ℝ",
+					"templateId": "3eb307ff-8dfa-42fb-91de-9d5934a89287",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivable implique continue",
+					"templateId": "7ea93a82-d1d2-4dd3-8089-5f58cc1fe08f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "419125e3-e4f1-41e9-b973-4f1a784cadd9",
+			"title": "Term Comp · Continuité · Applications",
+			"series_type": "applications",
+			"notion": "continuité en un point",
+			"notion_node_id": "27cfa383-c6aa-4119-924f-da51d50bb236",
+			"group_name": "Continuité",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Continuité lue sur une courbe : saut ou point anguleux",
+					"templateId": "10393ff9-b797-4557-a841-6e0b4e18c52b",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e8f1905d-fca6-4c77-b3c2-0090a4356cee",
+			"title": "Term Comp · Théorème des valeurs intermédiaires · Cours",
+			"series_type": "course",
+			"notion": "valeurs intermédiaires",
+			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+			"group_name": "Théorème des valeurs intermédiaires",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : énoncer le théorème des valeurs intermédiaires",
+					"templateId": "a3184052-469a-4aff-91ae-36d52139ece2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires",
+					"templateId": "c10096eb-7403-4986-863e-e497ea477f44",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires : cas strictement monotone",
+					"templateId": "fe7f5218-5a09-4ef4-844b-e0d1202dda83",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le théorème des valeurs intermédiaires sans continuité",
+					"templateId": "928de202-55f4-40f3-82f2-8305aacd932f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2c6a0175-2d4d-4f41-8c61-6a5b33ce079a",
+			"title": "Term Comp · Théorème des valeurs intermédiaires · Méthodes",
+			"series_type": "methods",
+			"notion": "valeurs intermédiaires",
+			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+			"group_name": "Théorème des valeurs intermédiaires",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : montrer qu'une équation a au moins une solution",
+					"templateId": "3207b0f8-92cb-4315-aa8b-cd4307802677",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une équation a exactement une solution",
+					"templateId": "f3957863-98db-49b8-a739-c32c1c974e21",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger le corollaire du TVI (étapes)",
+					"templateId": "3bc9090d-f21e-48c9-91fa-17c526dc80f9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "98a59c4e-0d68-42f0-81c6-3a682d05f070",
+			"title": "Term Comp · Théorème des valeurs intermédiaires · Applications",
+			"series_type": "applications",
+			"notion": "valeurs intermédiaires",
+			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+			"group_name": "Théorème des valeurs intermédiaires",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Théorème des valeurs intermédiaires : x³ + 3x − c sur un intervalle",
+					"templateId": "8edbace3-1b39-4464-a079-42cab3fb710e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires sur une équation donnée",
+					"templateId": "bb7dc033-259d-4568-8dbe-bb762ea83f99",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires sur ℝ : eˣ + x et eˣ − x",
+					"templateId": "b838be78-2d94-48dc-bee1-c6a25faafc2e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "474294b3-7edc-4556-b23b-1794334d3a94",
+			"title": "Term Comp · Théorème des valeurs intermédiaires · Problèmes",
+			"series_type": "problems",
+			"notion": "valeurs intermédiaires",
+			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+			"group_name": "Théorème des valeurs intermédiaires",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : la température a-t-elle valu 20 °C ?",
+					"templateId": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand la population atteint-elle un seuil ?",
+					"templateId": "0c7c7952-4752-44cf-9a93-c95f93442ef6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : à quels instants l'objet est-il à une altitude donnée ?",
+					"templateId": "86a9382a-cbe1-4243-9a6c-c077579f7d38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : pour quelles productions le bénéfice est-il nul ?",
+					"templateId": "18d38677-078e-4c6e-91d9-913b2b6b5b99",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7fcb1ed7-929f-4b33-b32c-f2562ed84e5f",
+			"title": "Term Comp · Exploiter le tableau de variation · Méthodes",
+			"series_type": "methods",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": "Exploiter le tableau de variation",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : compter les solutions de f(x) = k avec un tableau de variations",
+					"templateId": "8f1bf0e5-8fd0-435f-ace1-2d96f1fa9efb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : théorème des valeurs intermédiaires sur un intervalle ouvert ou infini",
+					"templateId": "1cebdc08-eab1-43c4-945a-f1f521bdecf1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre f(x) ⩽ k avec le tableau de variation (étapes)",
+					"templateId": "ca26b9b6-ecea-44ef-b859-095015f86b13",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "38e5b37b-372f-464f-9d06-7441cf86f3c3",
+			"title": "Term Comp · Exploiter le tableau de variation · Applications",
+			"series_type": "applications",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": "Exploiter le tableau de variation",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k",
+					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) ⩽ k avec le tableau de variation",
+					"templateId": "7defafb9-21d3-40c3-855d-b8d3c0410c28",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5538fd14-9b2c-43fc-937f-b0b710ab6217",
+			"title": "Term Comp · Encadrer une solution · Méthodes",
+			"series_type": "methods",
+			"notion": "encadrement d'une solution",
+			"notion_node_id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+			"group_name": "Encadrer une solution",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : balayage, dichotomie ou Newton ?",
+					"templateId": "0e73624f-0fd5-4e0f-9c1f-1e5c03c95db1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8abab34e-370c-4592-9fe5-0908ec302e3d",
+			"title": "Term Comp · Encadrer une solution · Applications",
+			"series_type": "applications",
+			"notion": "encadrement d'une solution",
+			"notion_node_id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+			"group_name": "Encadrer une solution",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Encadrer la solution de f(x) = k à l'aide d'un tableau de valeurs",
+					"templateId": "d3ae0f61-3377-4d00-896e-291aaaf6ba5d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une solution par balayage au pas 0,01",
+					"templateId": "d5252b76-af91-4581-85c1-86725c5527d3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Une étape de dichotomie à la main",
+					"templateId": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Arrondi au centième d'une solution",
+					"templateId": "4e5a9b4b-f333-4b21-9c37-3c74b9811054",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7b861111-83a9-425e-a96d-2f9dc29c472f",
+			"title": "Term Comp · Encadrer une solution · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "encadrement d'une solution",
+			"notion_node_id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+			"group_name": "Encadrer une solution",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Programmer la méthode de balayage en Python",
+					"templateId": "575ce0cf-b537-4352-9178-84344ab8b191",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode de dichotomie en Python",
+					"templateId": "641e5a83-8e88-41ba-80d1-b8c170686839",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode de dichotomie en Python",
+					"templateId": "a48f550e-a30a-40ea-9318-e2bb6966dc1c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dichotomie : combien d'étapes pour une précision donnée ?",
+					"templateId": "857e8a44-8cb0-43b7-a301-ef53de360bdf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode de Newton en Python : racine cubique",
+					"templateId": "85a3aec6-cc35-4293-8b46-cae1fdc03c4b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d3fee154-d061-463d-b586-08847e0806d6",
+			"title": "Term Comp · Fonction réciproque · Cours",
+			"series_type": "course",
+			"notion": "fonction réciproque",
+			"notion_node_id": "04e2ad60-cbc1-416e-a6f8-4e0257c67b4c",
+			"group_name": "Fonction réciproque",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction réciproque",
+					"templateId": "b52763c5-432d-4d8c-a680-5848e744103e",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction réciproque et sa courbe",
+					"templateId": "a5446ab7-20ba-4181-82e0-326f30011bdf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3d9e708f-bdb6-419e-b610-6a1fba2ea425",
+			"title": "Term Comp · Fonction réciproque · Applications",
+			"series_type": "applications",
+			"notion": "fonction réciproque",
+			"notion_node_id": "04e2ad60-cbc1-416e-a6f8-4e0257c67b4c",
+			"group_name": "Fonction réciproque",
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Courbe de la réciproque : symétrie par rapport à y = x",
+					"templateId": "0e517a6b-ccb4-4bc0-8008-3b6e8d2a3404",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ee8f8bf0-6afe-408b-ad33-9988d504361c",
+			"title": "Term Comp · Continuité et valeurs intermédiaires · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": null,
+			"part_name": "Continuité et valeurs intermédiaires",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : définition de la continuité en un point",
+					"templateId": "ec0ce402-b60a-4d38-b798-aa8ed4c7222e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fonctions usuelles continues sur ℝ",
+					"templateId": "3eb307ff-8dfa-42fb-91de-9d5934a89287",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivable implique continue",
+					"templateId": "7ea93a82-d1d2-4dd3-8089-5f58cc1fe08f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Continuité lue sur une courbe : saut ou point anguleux",
+					"templateId": "10393ff9-b797-4557-a841-6e0b4e18c52b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires",
+					"templateId": "c10096eb-7403-4986-863e-e497ea477f44",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires : cas strictement monotone",
+					"templateId": "fe7f5218-5a09-4ef4-844b-e0d1202dda83",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le théorème des valeurs intermédiaires sans continuité",
+					"templateId": "928de202-55f4-40f3-82f2-8305aacd932f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une équation a au moins une solution",
+					"templateId": "3207b0f8-92cb-4315-aa8b-cd4307802677",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une équation a exactement une solution",
+					"templateId": "f3957863-98db-49b8-a739-c32c1c974e21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger le corollaire du TVI (étapes)",
+					"templateId": "3bc9090d-f21e-48c9-91fa-17c526dc80f9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires : x³ + 3x − c sur un intervalle",
+					"templateId": "8edbace3-1b39-4464-a079-42cab3fb710e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires sur une équation donnée",
+					"templateId": "bb7dc033-259d-4568-8dbe-bb762ea83f99",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires sur ℝ : eˣ + x et eˣ − x",
+					"templateId": "b838be78-2d94-48dc-bee1-c6a25faafc2e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Problème : la température a-t-elle valu 20 °C ?",
+					"templateId": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand la population atteint-elle un seuil ?",
+					"templateId": "0c7c7952-4752-44cf-9a93-c95f93442ef6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : à quels instants l'objet est-il à une altitude donnée ?",
+					"templateId": "86a9382a-cbe1-4243-9a6c-c077579f7d38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : pour quelles productions le bénéfice est-il nul ?",
+					"templateId": "18d38677-078e-4c6e-91d9-913b2b6b5b99",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compter les solutions de f(x) = k avec un tableau de variations",
+					"templateId": "8f1bf0e5-8fd0-435f-ace1-2d96f1fa9efb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : théorème des valeurs intermédiaires sur un intervalle ouvert ou infini",
+					"templateId": "1cebdc08-eab1-43c4-945a-f1f521bdecf1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k",
+					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) ⩽ k avec le tableau de variation",
+					"templateId": "7defafb9-21d3-40c3-855d-b8d3c0410c28",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer la solution de f(x) = k à l'aide d'un tableau de valeurs",
+					"templateId": "d3ae0f61-3377-4d00-896e-291aaaf6ba5d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une solution par balayage au pas 0,01",
+					"templateId": "d5252b76-af91-4581-85c1-86725c5527d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une étape de dichotomie à la main",
+					"templateId": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arrondi au centième d'une solution",
+					"templateId": "4e5a9b4b-f333-4b21-9c37-3c74b9811054",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction réciproque",
+					"templateId": "b52763c5-432d-4d8c-a680-5848e744103e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Courbe de la réciproque : symétrie par rapport à y = x",
+					"templateId": "0e517a6b-ccb4-4bc0-8008-3b6e8d2a3404",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre f(x) ⩽ k avec le tableau de variation (étapes)",
+					"templateId": "ca26b9b6-ecea-44ef-b859-095015f86b13",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : balayage, dichotomie ou Newton ?",
+					"templateId": "0e73624f-0fd5-4e0f-9c1f-1e5c03c95db1",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f8704271-11cb-47f5-ade4-2eebd3dfbbed",
+			"title": "Term Comp · Dériver une composée · Cours",
+			"series_type": "course",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"group_name": "Dériver une composée",
+			"part_name": "Dérivées et exponentielle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : dériver f(ax + b), eᵘ et u²",
+					"templateId": "76439243-1c70-4c46-a59a-837dcfff1649",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : dériver une composée",
+					"templateId": "48a87e2f-b91d-4504-a3b9-e3a8ef89611b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7a274ef2-8d58-463a-906a-2c968659f0b6",
+			"title": "Term Comp · Dériver une composée · Méthodes",
+			"series_type": "methods",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"group_name": "Dériver une composée",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle formule pour dériver cette fonction (composées) ?",
+					"templateId": "1da5e8f9-16b9-4b88-9c93-b9d8767b0e68",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "78ba69db-be97-4d2c-a30d-fa423e48e53e",
+			"title": "Term Comp · Dériver une composée · Applications",
+			"series_type": "applications",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"group_name": "Dériver une composée",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dériver g(ax + b)",
+					"templateId": "8b599a53-7e46-44a1-8e48-860c4d501b14",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver x ↦ e^(u(x))",
+					"templateId": "fda3dc0b-3e60-4b32-aaf7-e87c78fc3032",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver x ↦ u(x)²",
+					"templateId": "9eec2c3e-e5e1-477b-888b-25dc604c9eed",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "b96a62cb-73b0-416a-a29e-fdcef47e6739",
+			"title": "Term Comp · Dériver une composée · Démonstrations",
+			"series_type": "proofs",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"group_name": "Dériver une composée",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la dérivée de x ↦ e^(u(x))",
+					"templateId": "cb67bd64-a104-4dc8-bf19-e8ef51d2891f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8b5dd5b2-5bd6-4829-8181-5d5da347435d",
+			"title": "Term Comp · Étudier une fonction · Cours",
+			"series_type": "course",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"group_name": "Étudier une fonction",
+			"part_name": "Dérivées et exponentielle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Étude de fonction : où chercher les limites",
+					"templateId": "b4096cd8-1aef-4b70-a185-b4b689258e08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Étude de fonction : par quoi commencer",
+					"templateId": "318ea542-65cb-4040-9b46-1d5803d9dee5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe de f′ et sens de variation de f",
+					"templateId": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "99011cea-2dac-41e1-9d6f-b1846d75e08e",
+			"title": "Term Comp · Étudier une fonction · Méthodes",
+			"series_type": "methods",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"group_name": "Étudier une fonction",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes de l'étude des variations",
+					"templateId": "d9b413d1-3bef-466a-9a7c-0d134cc1911a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : variations de (ax + b)e^x, étapes",
+					"templateId": "7697d86b-0d08-403d-bce2-b4bebff6beea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : signe de f'(x) = (ax + b)e^(kx)",
+					"templateId": "6fc3554f-241d-44ee-9454-b4c4b8694566",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "008184e8-bbde-4174-affe-d0ed6ffca820",
+			"title": "Term Comp · Étudier une fonction · Applications",
+			"series_type": "applications",
+			"notion": "variations et extremums",
+			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"group_name": "Étudier une fonction",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableau de variations d'une fonction avec exponentielle",
+					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Dresser le tableau de variation complet, limites comprises (sans ln)",
+					"templateId": "ba9f0b21-e31a-4530-b9fd-ffc3777c5348",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1bb5155a-c067-45c4-9a82-4b824885ed56",
+			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Cours",
+			"series_type": "course",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"group_name": "Équation fonctionnelle de l'exponentielle",
+			"part_name": "Dérivées et exponentielle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : propriétés algébriques de l'exponentielle",
+					"templateId": "895aad2a-a0f1-469a-a299-83b066be11b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : propriétés algébriques de l'exponentielle",
+					"templateId": "60bd15bb-67a7-4a54-b25e-94744d921b26",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quotient, puissance et inverse d'exponentielles",
+					"templateId": "e36e6b45-7f05-45f9-bd23-824d90b21db2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "48a5623c-c87c-42fe-9144-565f667c48d1",
+			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Méthodes",
+			"series_type": "methods",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"group_name": "Équation fonctionnelle de l'exponentielle",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle propriété pour écrire sous la forme e^…",
+					"templateId": "a2b4c1dc-7d1d-4771-89c0-53f11113f9be",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : simplifier un quotient d'exponentielles, étapes",
+					"templateId": "05b7d9fe-8917-4278-8c73-39fff898fc4a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "561914f5-eaed-4b22-94ca-ec0b861b9d63",
+			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Applications",
+			"series_type": "applications",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
+			"group_name": "Équation fonctionnelle de l'exponentielle",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Transformer une écriture exponentielle",
+					"templateId": "560effd0-8fce-46a7-b59e-bc4988f4f1fc",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une expression exponentielle",
+					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer avec des exponentielles",
+					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Quotient d'exponentielles",
+					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance et inverse d'une exponentielle",
+					"templateId": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "be02207b-66e0-49fb-8f96-1822e1d34293",
+			"title": "Term Comp · Équations et inéquations avec exp · Cours",
+			"series_type": "course",
+			"notion": "équations et inéquations",
+			"notion_node_id": "9283c10f-aefc-4592-be61-71e1718ee07a",
+			"group_name": "Équations et inéquations avec exp",
+			"part_name": "Dérivées et exponentielle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : signe et variations de exp",
+					"templateId": "5e1c0c60-42eb-4e7d-baea-87bc5f832e1b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : comparer deux exponentielles",
+					"templateId": "d4c6df76-e982-4ab1-8b24-41332f61caed",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eab75a33-71c8-473c-bc82-5b4e12f5fc2e",
+			"title": "Term Comp · Équations et inéquations avec exp · Méthodes",
+			"series_type": "methods",
+			"notion": "équations et inéquations",
+			"notion_node_id": "9283c10f-aefc-4592-be61-71e1718ee07a",
+			"group_name": "Équations et inéquations avec exp",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre avec l'équation fonctionnelle de l'exponentielle (étapes)",
+					"templateId": "02a19b5b-7708-4d74-ae3c-04508567077a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e9ef678e-c41c-4608-bf77-5eca7e5275d2",
+			"title": "Term Comp · Équations et inéquations avec exp · Applications",
+			"series_type": "applications",
+			"notion": "équations et inéquations",
+			"notion_node_id": "9283c10f-aefc-4592-be61-71e1718ee07a",
+			"group_name": "Équations et inéquations avec exp",
+			"part_name": "Dérivées et exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᵛ",
+					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ ≤ eᵛ",
+					"templateId": "d73d7929-fd39-4234-963c-80038c22f5a3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ < eᶜ",
+					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation exponentielle après transformation",
+					"templateId": "37d08368-655d-4c8f-bdc6-bfef82f86737",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation exponentielle après transformation",
+					"templateId": "038b23bb-8213-461f-bab4-92dce61bed35",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "65f16b51-1ef8-4222-a199-a2abe4ab15e7",
+			"title": "Term Comp · Dérivées et exponentielle · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": null,
+			"part_name": "Dérivées et exponentielle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Dériver g(ax + b)",
+					"templateId": "8b599a53-7e46-44a1-8e48-860c4d501b14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver x ↦ e^(u(x))",
+					"templateId": "fda3dc0b-3e60-4b32-aaf7-e87c78fc3032",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver x ↦ u(x)²",
+					"templateId": "9eec2c3e-e5e1-477b-888b-25dc604c9eed",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : signe de f′ et sens de variation de f",
+					"templateId": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes de l'étude des variations",
+					"templateId": "d9b413d1-3bef-466a-9a7c-0d134cc1911a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : variations de (ax + b)e^x, étapes",
+					"templateId": "7697d86b-0d08-403d-bce2-b4bebff6beea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : signe de f'(x) = (ax + b)e^(kx)",
+					"templateId": "6fc3554f-241d-44ee-9454-b4c4b8694566",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de variations d'une fonction avec exponentielle",
+					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : propriétés algébriques de l'exponentielle",
+					"templateId": "60bd15bb-67a7-4a54-b25e-94744d921b26",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quotient, puissance et inverse d'exponentielles",
+					"templateId": "e36e6b45-7f05-45f9-bd23-824d90b21db2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété pour écrire sous la forme e^…",
+					"templateId": "a2b4c1dc-7d1d-4771-89c0-53f11113f9be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : simplifier un quotient d'exponentielles, étapes",
+					"templateId": "05b7d9fe-8917-4278-8c73-39fff898fc4a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Transformer une écriture exponentielle",
+					"templateId": "560effd0-8fce-46a7-b59e-bc4988f4f1fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une expression exponentielle",
+					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer avec des exponentielles",
+					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quotient d'exponentielles",
+					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance et inverse d'une exponentielle",
+					"templateId": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : comparer deux exponentielles",
+					"templateId": "d4c6df76-e982-4ab1-8b24-41332f61caed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᵛ",
+					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ ≤ eᵛ",
+					"templateId": "d73d7929-fd39-4234-963c-80038c22f5a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ < eᶜ",
+					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : dériver une composée",
+					"templateId": "48a87e2f-b91d-4504-a3b9-e3a8ef89611b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle formule pour dériver cette fonction (composées) ?",
+					"templateId": "1da5e8f9-16b9-4b88-9c93-b9d8767b0e68",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dresser le tableau de variation complet, limites comprises (sans ln)",
+					"templateId": "ba9f0b21-e31a-4530-b9fd-ffc3777c5348",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre avec l'équation fonctionnelle de l'exponentielle (étapes)",
+					"templateId": "02a19b5b-7708-4d74-ae3c-04508567077a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation exponentielle après transformation",
+					"templateId": "37d08368-655d-4c8f-bdc6-bfef82f86737",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation exponentielle après transformation",
+					"templateId": "038b23bb-8213-461f-bab4-92dce61bed35",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "86265dab-c243-4cdb-82f5-773aa80ac847",
+			"title": "Term Comp · Préparation · Dérivées et variations (rappels de 1re)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une dérivée",
+					"templateId": "74d77343-34b9-4259-94c2-c9e2c473b052",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit",
+					"templateId": "8997f7c6-4a99-44e0-bd03-e76c7e69c596",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Du signe de f′ au sens de variation de f",
+					"templateId": "17f64f63-9af0-48ea-96b1-a74e0bef16f4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Intervalles où f est croissante, f′ trinôme du second degré",
+					"templateId": "2b382069-eaad-4627-8405-bddd24b81c38",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Maximum local d'une fonction polynôme de degré 3",
+					"templateId": "83b1f614-95db-4d74-9fbf-d4d502ee8c01",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

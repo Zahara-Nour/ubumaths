@@ -1,0 +1,180 @@
+{
+	"id": "042b5afc-b8fe-41ab-acd9-41d4a6f51f4b",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-318"
+	},
+	"title": "Méthode : démontrer une perpendicularité",
+	"description": "Choix de la démarche, sans calcul : droites perpendiculaires, triangle rectangle en A, diagonales perpendiculaires → un produit scalaire nul ; pièges : déterminant, longueurs.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de $A$, $B$, $C$ et $D$. Pour démontrer que les droites $(AB)$ et $(CD)$ sont **perpendiculaires**, on montre que :\n\n```choix\n- $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$\n- le déterminant de $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ est nul\n- $AB=CD$\n- $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ ont la même norme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites sont perpendiculaires quand leurs vecteurs directeurs sont orthogonaux, c'est-à-dire quand leur produit scalaire est nul.",
+					"Un déterminant nul dirait au contraire que les droites sont **parallèles**."
+				]
+			},
+			"hint": "Quel calcul dit que deux vecteurs sont orthogonaux ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de $A$, $B$ et $C$. Pour démontrer que le triangle $ABC$ est **rectangle en $A$**, on calcule :\n\n```choix\n- $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, et on montre qu'il est nul\n- $\\overrightarrow{BA}\\cdot\\overrightarrow{BC}$, et on montre qu'il est nul\n- le déterminant de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, et on montre qu'il est nul\n- $AB$ et $AC$, et on montre qu'ils sont égaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle est rectangle en $A$ quand les côtés issus de $A$ sont perpendiculaires : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0$.",
+					"Un produit nul en $B$ dirait que le triangle est rectangle en $B$."
+				]
+			},
+			"hint": "L'angle droit est en $A$ : quels côtés sont perpendiculaires ?"
+		},
+		{
+			"statement": "$ABCD$ est un quadrilatère dont on connaît les coordonnées des sommets dans un repère orthonormé. Pour démontrer que ses **diagonales sont perpendiculaires**, on calcule :\n\n```choix\n- $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}$, et on montre qu'il est nul\n- $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$, et on montre qu'il est nul\n- les coefficients directeurs de $(AC)$ et $(BD)$, et on montre qu'ils sont égaux\n- $AC$ et $BD$, et on montre qu'elles sont égales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les diagonales sont $[AC]$ et $[BD]$ : elles sont perpendiculaires si et seulement si $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=0$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=0$ dirait que l'angle $\\widehat{ABC}$ est droit ; des coefficients directeurs égaux, que les droites sont parallèles."
+				]
+			},
+			"hint": "Quelles sont les diagonales de $ABCD$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,47 @@
+{
+	"id": "e931ae8f-e575-4dea-b036-beceef360ae6",
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-329"
+	},
+	"title": "Cours : droites de l'espace et vecteurs colinéaires",
+	"description": "Carte de cours : vecteur directeur, droite définie par un point et un vecteur, vecteurs colinéaires, alignement, droites parallèles",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un vecteur directeur d'une droite ? Quels éléments déterminent une droite de l'espace ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **vecteur directeur** de la droite $(AB)$ est $\\overrightarrow{AB}$, ou tout vecteur non nul colinéaire à $\\overrightarrow{AB}$ : une droite a une infinité de vecteurs directeurs.",
+					"La droite passant par $A$ de vecteur directeur $\\vec{u}$ est l'ensemble des points $M$ tels que $\\overrightarrow{AM}=t\\,\\vec{u}$, $t$ réel : **un point et un vecteur directeur** déterminent une droite.",
+					"$\\vec{u}$ et $\\vec{v}$ sont **colinéaires** si l'un est un multiple de l'autre ($\\vec{v}=k\\,\\vec{u}$) ; le vecteur nul est colinéaire à tout vecteur.",
+					"$A$, $B$, $C$ sont **alignés** si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires. Deux droites sont **parallèles** si et seulement si leurs vecteurs directeurs sont colinéaires."
+				]
+			},
+			"hint": "Un point, et une direction."
+		},
+		{
+			"statement": "Comment traduire avec des vecteurs que $A$, $B$, $C$ sont alignés ? que deux droites sont parallèles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **vecteur directeur** de la droite $(AB)$ est $\\overrightarrow{AB}$, ou tout vecteur non nul colinéaire à $\\overrightarrow{AB}$ : une droite a une infinité de vecteurs directeurs.",
+					"La droite passant par $A$ de vecteur directeur $\\vec{u}$ est l'ensemble des points $M$ tels que $\\overrightarrow{AM}=t\\,\\vec{u}$, $t$ réel : **un point et un vecteur directeur** déterminent une droite.",
+					"$\\vec{u}$ et $\\vec{v}$ sont **colinéaires** si l'un est un multiple de l'autre ($\\vec{v}=k\\,\\vec{u}$) ; le vecteur nul est colinéaire à tout vecteur.",
+					"$A$, $B$, $C$ sont **alignés** si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires. Deux droites sont **parallèles** si et seulement si leurs vecteurs directeurs sont colinéaires."
+				]
+			},
+			"hint": "Pense aux vecteurs colinéaires."
+		}
+	],
+	"testSpecs": []
+}

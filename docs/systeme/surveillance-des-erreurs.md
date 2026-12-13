@@ -10,7 +10,7 @@ couvre:
   - 'src/lib/server/web-vitals/**'
   - src/lib/stores/bugReportsConfig.svelte.ts
   - src/lib/types/bug-reports.ts
-  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,docs-scanner,doc-index,markdown-parser,search}.ts'
+  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,docs-scanner,doc-index,doc-search,markdown-parser,search}.ts'
   - 'scripts/docs-index/**'
   - src/virtual-docs-index.d.ts
   - 'src/lib/server/validation/{errors,bug-reports,health,search}.ts'
@@ -319,10 +319,16 @@ _Vérifié le 2026-12-08._
   `/dashboard/teacher/recherche` (prof seul) appelle `searchResources` sans passer par elle.
 - `/dashboard/admin/docs` (accueil : la carte `docs/README.md`) et `/dashboard/admin/docs/[...path]`
   (une doc, le README d'un dossier, ou la liste d'un dossier qui n'en a pas : `resolveDocPath`) ;
-  la recherche et la navigation sont dans le `+layout` commun, le texte dans `DocArticle.svelte`.
+  la navigation (champ de recherche et rubriques, `DocsNav.svelte`) est dans le `+layout` commun :
+  à gauche sur grand écran ; en dessous de `lg`, le texte vient d'abord et un bouton « Sommaire »
+  (collé en haut) ouvre la navigation dans un panneau par-dessus, fermé avant toute navigation
+  (sinon il rendrait, en se fermant, la position de défilement d'avant). Le texte est dans
+  `DocArticle.svelte`. _Vérifié le 2026-12-13._
   **Docs publiées** (`src/lib/server/doc-index.ts`) : la carte, `systeme/`, `pratiques/` et `adr/` ;
   une doc de `systeme/` ou de `pratiques/` seulement si elle porte `verifie:` (revérifiée contre le
-  code, date affichée sous le titre : « Revérifiée contre le code le … ») ; les ADR toutes. `wip/`,
+  code, date affichée sous le titre : « Revérifiée contre le code le … ») ; les ADR toutes ; une doc
+  générée par un script (`GENERATED_DOCS` : `systeme/base-de-donnees-tables.md`) d'office, avec
+  « Générée depuis les migrations » sous le titre (décision du 2026-12-13). `wip/`,
   les archives, le lore, le registre des écarts, `ref/` et les transcriptions restent dans le dépôt.
   Le plugin Vite `scripts/docs-index/plugin.ts` lit `docs/` au build et produit
   `virtual:docs-index` : l'index (chemin, titre, date) et un `import()` (`?raw`) par doc publiée ;
@@ -331,9 +337,15 @@ _Vérifié le 2026-12-08._
   `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
   Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seules les docs publiées se lisent
   (`readDocFile`) : une autre adresse, ou un chemin qui sort de `docs/` (`..`), répond 404.
-  Rubriques = dossiers publiés, dans l'ordre systeme, pratiques, adr (`docCategories`). La recherche
-  (`?q=`, Zod, 100 caractères au plus) garde les docs dont le titre ou le chemin contient le texte,
-  sans tenir compte des accents (`filterDocCategories`).
+  Rubriques = dossiers publiés, dans l'ordre systeme, pratiques, adr (`docCategories`), jamais
+  filtrées. **Recherche** (`?q=` sur l'accueil, Zod, 100 caractères au plus ;
+  `searchPublishedDocs` → `searchDocs` de `src/lib/server/doc-search.ts`) : côté serveur, dans le
+  titre, le chemin et le texte des docs publiées (carte comprise, en-tête YAML exclu), sans accents
+  ni majuscules ; une seule lettre ne fouille que titre et chemin. Rang : titre, chemin, puis nombre
+  de passages. Chaque résultat donne le titre, le chemin et la première phrase trouvée (markdown
+  retiré, coupée autour du mot si elle est longue), le mot surligné sans HTML ; 30 résultats au plus,
+  le total affiché. Les textes sont chargés à la première recherche et gardés en mémoire.
+  _Vérifié le 2026-12-13._
 - Rendu (`src/lib/server/markdown-parser.ts`, `parseMarkdown`, une instance de `marked` par doc) :
   l'en-tête YAML est retiré du texte et rendu à part (« Code décrit », replié, par `DocArticle.svelte`) ; un retour à la
   ligne ne coupe pas le paragraphe (`breaks: false`, les docs sont coupées par prettier) ; les
@@ -511,8 +523,10 @@ _Vérifié le 2026-12-08._
   le même compte ; une navigation est retenue sans ses paramètres.
 
 - `src/lib/server/__tests__/docs-scanner.test.ts` : ordre et noms des rubriques de la doc
-  admin, filtre de la recherche (V116), lecture des seules docs publiées ;
-  `src/lib/server/__tests__/doc-index.test.ts` : quelles docs sont publiées (`verifie:`), titres,
+  admin, lecture des seules docs publiées, recherche sur les vraies docs ;
+  `src/lib/server/__tests__/doc-search.test.ts` : recherche dans le texte (accents, rang, phrase
+  trouvée, en-tête YAML exclu, coupe des phrases longues) ;
+  `src/lib/server/__tests__/doc-index.test.ts` : quelles docs sont publiées (`verifie:`, doc générée), titres,
   index réel de `virtual:docs-index`.
 
 - Autres tests des mesures : `src/lib/utils/__tests__/{web-vitals-mesures,web-vitals-visibilite,inp-tracker,errorMonitoring-web-vitals.svelte}.test.ts`,

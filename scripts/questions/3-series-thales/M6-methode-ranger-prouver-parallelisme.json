@@ -1,0 +1,60 @@
+{
+	"id": "4bcfff83-b697-4415-a6a3-e661a1284ea4",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Méthode : prouver que deux droites sont parallèles avec Thalès, étape par étape",
+	"description": "Étapes à ranger : écrire les rapports, les calculer, égaux, ordre des points, réciproque",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$M$ est sur $[AB]$ et $N$ sur $[AC]$, avec $AM=3$ cm, $AB=7{,}5$ cm, $AN=2$ cm et $AC=5$ cm. On veut prouver que les droites $(MN)$ et $(BC)$ sont parallèles. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit les deux rapports : $\\dfrac{AM}{AB}=\\dfrac{3}{7{,}5}$ et $\\dfrac{AN}{AC}=\\dfrac{2}{5}$.\n- On les calcule : $\\dfrac{AM}{AB}=0{,}4$ et $\\dfrac{AN}{AC}=0{,}4$.\n- Les deux rapports sont égaux.\n- De plus, les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans le même ordre.\n- D'après la réciproque du théorème de Thalès, les droites $(MN)$ et $(BC)$ sont parallèles.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On compare d'abord les deux rapports, puis on vérifie l'ordre des points.",
+					"La réciproque du théorème de Thalès conclut : $\\textcolor{{{color:primary.0}}}{(MN)\\parallel(BC)}$."
+				]
+			},
+			"hint": "On ne peut conclure qu'à la fin : commence par les rapports."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

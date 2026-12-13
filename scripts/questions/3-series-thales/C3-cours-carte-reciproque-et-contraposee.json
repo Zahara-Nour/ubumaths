@@ -1,0 +1,47 @@
+{
+	"id": "f1c78465-bece-44c1-8957-25e665328d25",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Cours : réciproque et contraposée du théorème de Thalès",
+	"description": "Carte de cours : énoncés de la réciproque et de la contraposée, ordre des points, à quoi sert chacune",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la réciproque du théorème de Thalès. À quoi sert-elle ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Réciproque** : si les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés **dans le même ordre**, et si $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ sont **parallèles**.",
+					"**Contraposée** : si $\\dfrac{AM}{AB}\\neq\\dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ ne sont **pas parallèles**.",
+					"Le théorème sert à **calculer une longueur** ; la réciproque à **prouver** que deux droites sont parallèles ; la contraposée à prouver qu'elles ne le sont pas.",
+					"Pour comparer deux quotients, on compare les **produits en croix** (ou on calcule les quotients exactement)."
+				]
+			},
+			"hint": "Que veut-on démontrer avec une réciproque ?"
+		},
+		{
+			"statement": "Énonce la contraposée du théorème de Thalès. Que permet-elle de prouver ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Réciproque** : si les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés **dans le même ordre**, et si $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ sont **parallèles**.",
+					"**Contraposée** : si $\\dfrac{AM}{AB}\\neq\\dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ ne sont **pas parallèles**.",
+					"Le théorème sert à **calculer une longueur** ; la réciproque à **prouver** que deux droites sont parallèles ; la contraposée à prouver qu'elles ne le sont pas.",
+					"Pour comparer deux quotients, on compare les **produits en croix** (ou on calcule les quotients exactement)."
+				]
+			},
+			"hint": "Que se passe-t-il quand les rapports sont différents ?"
+		}
+	],
+	"testSpecs": []
+}

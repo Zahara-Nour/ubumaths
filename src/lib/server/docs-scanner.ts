@@ -1,6 +1,7 @@
 import { posix } from 'node:path';
 import { DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
 import type { DocIndexEntry } from './doc-index.ts';
+import { searchDocs, type SearchOutcome, type SearchableDoc } from './doc-search.ts';
 
 // Types
 
@@ -43,7 +44,17 @@ const CATEGORY_CONFIG: Record<string, { name: string; icon: string; order: numbe
 	adr: { name: 'Décisions (ADR)', icon: '📜', order: 3 }
 };
 
+/** Docs générées depuis le code (« Générée depuis les migrations » sous le titre). */
+const GENERATED: ReadonlySet<string> = new Set(
+	DOC_INDEX.filter((entry) => entry.generated).map((entry) => entry.key)
+);
+
 const DEFAULT_CATEGORY_ORDER = 99;
+
+// Variables
+
+/** Texte de toutes les docs publiées, lu à la première recherche puis gardé en mémoire. */
+let searchableDocs: Promise<SearchableDoc[]> | null = null;
 
 // Functions
 
@@ -59,6 +70,25 @@ export async function readDocFile(relativePath: string): Promise<string | null> 
 /** Date de revérification d'une doc publiée (`2026-12-08`), ou `null` (carte, ADR). */
 export function docVerifiedOn(relativePath: string): string | null {
 	return VERIFIED_ON.get(relativePath) ?? null;
+}
+
+/** Doc générée depuis le code (tables de la base) : publiée sans date de revérification. */
+export function docIsGenerated(relativePath: string): boolean {
+	return GENERATED.has(relativePath);
+}
+
+/**
+ * Recherche dans le titre, le chemin et le texte des docs publiées (Q3 du 2026-12-08) : la carte
+ * comprise. Les textes sont chargés une fois par instance du serveur.
+ */
+export async function searchPublishedDocs(query: string): Promise<SearchOutcome> {
+	searchableDocs ??= Promise.all(
+		DOC_INDEX.map(async ({ key, title }) => ({ key, title, content: await DOC_LOADERS[key]() }))
+	).catch((cause: unknown) => {
+		searchableDocs = null;
+		throw cause;
+	});
+	return searchDocs(await searchableDocs, query);
 }
 
 /**
@@ -88,37 +118,6 @@ export function docCategoryName(dirName: string): string {
 export function orderDocCategories(categories: DocCategory[]): DocCategory[] {
 	const order = (c: DocCategory) => CATEGORY_CONFIG[c.path]?.order ?? DEFAULT_CATEGORY_ORDER;
 	return [...categories].sort((a, b) => order(a) - order(b) || a.path.localeCompare(b.path));
-}
-
-/** Minuscules, sans accents : « Données » et « donnees » se trouvent l'un l'autre. */
-function normalizeForSearch(text: string): string {
-	return text
-		.normalize('NFD')
-		.replace(/\p{Diacritic}/gu, '')
-		.toLowerCase();
-}
-
-/**
- * Filtre de la recherche (V116) : garde les docs dont le titre ou le chemin
- * (`<rubrique>/<fichier>`) contient le texte cherché ; une rubrique sans doc
- * retenue disparaît. Sans texte, tout est gardé.
- */
-export function filterDocCategories(
-	categories: DocCategory[],
-	query: string | null
-): DocCategory[] {
-	const needle = normalizeForSearch(query?.trim() ?? '');
-	if (!needle) return categories;
-	return categories
-		.map((category) => ({
-			...category,
-			docs: category.docs.filter((doc) =>
-				[doc.title, `${category.path}/${doc.path}`].some((text) =>
-					normalizeForSearch(text).includes(needle)
-				)
-			)
-		}))
-		.filter((category) => category.docs.length > 0);
 }
 
 /**

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13._
+_Mis à jour le 2026-12-13, relecture validée._
 
-- **État** : découpage, composition, 3 recommandations et phase 0 du lot validés · **Prochaine action** : ouvrir
-  le worktree `series-3e-thales` (branche `feat/series-3e-thales`) et écrire le lot des 14 modèles
-  (`docs/wip/questions/series-3e-thales.py`, sur le modèle de `series-3e-puissances.py` ; figures de Thalès à
-  reprendre de `16478dab` / `f55d07b0`, exportés par `scripts/export-question-templates.ts`) · **En attente de
-  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 15 brouillons rangés, tagués, relus (« je valide ») ; `publier-lot` en simulation : 15 passent ·
+  **Prochaine action** : après la publication, vérifier les 15 `published`, puis générer le fichier des séries
+  (`scripts/series/chapitres/3-…json`, script `questions/series-3e-thales-fichier.py`), simulation prod, essai local,
+  PR · **En attente de David** : `publier-lot.ts --dir …/scripts/questions/3-series-thales --publier` ·
+  **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** : aucun.
 
 ---
 
@@ -123,3 +123,24 @@ partie 2 → C4, M5, M6, M7, A1.
 - 2026-12-13 : découpage, composition et les 3 recommandations validés (« Je valide ») ; phase 0 du lot des 14
   modèles proposée.
 - 2026-12-13 : phase 0 du lot validée (« Oui »).
+- 2026-12-13 : lot écrit ([`questions/series-3e-thales.py`](questions/series-3e-thales.py)) : **15** modèles (la
+  phase 0 disait 14, sa liste en détaille 15 : C1–C4, M1–M7, A1, P1–P3). Écart à la phase 0 : C2 v1 « AM/MB = AN/NC
+  (faux) » est en fait **vraie** quand (MN) // (BC) (triangles emboîtés) ; remplacée par « AM/MB = MN/BC » (faux, MB
+  n'est pas un côté du grand triangle). Figures des Cours et Méthodes reprises de `16478dab` à coordonnées fixes ;
+  figures des problèmes fixes, « pas à l'échelle » dit dans l'énoncé. Specs vertes (15 fichiers, 50 tirages par
+  variation ; M2 corrigé : `\textcolor` hors `$`) ; simulation contre la prod : 15 à créer, 0 homonyme ; essai en
+  base locale : 15 brouillons, aperçu admin de P1, P2, P3, A1, C1, C2 vu à 390 px (Chrome), 0 erreur de console ;
+  mot « rivière » de la figure de P2 déplacé (il chevauchait [BC]).
+- 2026-12-13 : #3953 mergée (lot des 15 modèles). Worktree de rangement ouvert sur `origin/main`
+  (`data/series-3e-thales-rangement`). Création des brouillons en prod demandée à David.
+- 2026-12-13 : 15 brouillons créés en prod par David (A1 `de54d03a` … P3 `3482fda5`, ids dans les fichiers).
+  Migration de rangement générée (3-022, 3-059, 3-060 → « calcul de longueurs » ; 3-055 → « réciproque ») ;
+  `migrations-rangement-tags.test.ts` vert avec (545 passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique à la migration sœur des décimaux de 6e, additive,
+  aucun accès élargi, `updated_at` préservé). Non bloquant : `migration list --linked` avant `db:migrate`.
+- 2026-12-13 : #3958 mergée ; `migration list --linked` : seule `20261213090748` en attente ; `db:migrate` demandé à
+  David.
+- 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 15 brouillons rangés et tagués (2 + 1 + 6 « calcul de
+  longueurs » / 3-022, 3-059, 3-060 ; 6 « réciproque » / 3-055). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 15
+  brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.

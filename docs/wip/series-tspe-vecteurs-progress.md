@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en local._
+_Mis à jour le 2026-12-13, PR #3962 ouverte._
 
-- **État** : phase 0 validée (« oui ») ; 19 modèles écrits, specs vertes, essayés en base locale ; branche
-  `feat/series-tspe-vecteurs` poussée, sans PR · **Prochaine action** : après la création des brouillons en prod par
-  David, `migration-rangement.ts`, test, `security-auditor`, PR · **En attente de David** : `create-questions
---publier` sur le worktree (commande dans le dernier message) · **Pièges en cours** : la page à cocher ne dessine
-  ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-vecteurs`, `feat/series-tspe-vecteurs`.
+- **État** : 19 modèles publiés ; 20 séries écrites en prod par David, vérifiées (20 rattachées au modèle, 2 en
+  Préparation, aucune série typée sans notion ni partie) ; PR #3962 (fichier avec ids) ouverte, `pr:merger` lancé ·
+  **Prochaine action** : PR mergée (`gh pr view 3962`, sinon `pnpm pr:merger 3962`), puis clôture en un commit doc sur
+  `main` : journal archivé dans `docs/archive/wip/`, chapitre 4 coché (20 séries) et ligne « Préparations à revoir »
+  dans `terminale-spe-progress.md`, pièges au skill (page à cocher sans `vecteurs:`/`droites:` ; index `MM` laissé par
+  lint-staged → `git add` du fichier ; type de commit `data` refusé) · **En attente de David** : rien · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-vecteurs-fichier`, `data/series-tspe-vecteurs-fichier` (retirés par `pr:merger`).
 
 ---
 
@@ -175,3 +177,32 @@ E2, F2, G2, G3, H1, H2.
   chaîne brute Python `r'…\n\n…'` : sauts de ligne littéraux, le bloc ```choix suivant n'est plus lu (« Blank count
   mismatch ») ; `\textcolor` hors `$` refusé par `question:specs` : `$\textcolor{…}{\text{mot}}$`.
 - Ordre affiché de D2 (ranger-attendus.ts) : `['4', '0', '1', '2', '3']` pour les deux variations.
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a créé les 19 brouillons en prod (`create-questions --publier`) : 19 créés, 0 mis à jour.
+- `migration-rangement.ts` : 19 modèles « rangé », aucun refus →
+  `20261213083806_questions_tspe_series_vecteurs_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts` vert.
+  Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding (corps identique à la migration sœur des Limites hors ids ; en prod, les 19 en
+  brouillon sans nœud ni tag).
+- PR #3952 mergée. CI : un test Blockly de minutage (`tortue-telephone`, « Tout de suite pendant la pause »), sans
+  lien avec la PR, rouge au premier passage, vert à la relance.
+- `db:migrate` refusé (« inserted before the last migration ») : une migration plus récente d'une autre session était
+  déjà en prod. `--dry-run --include-all` : la nôtre seule ; David a lancé `supabase db push --include-all`.
+  Vérifié en prod : 19 modèles, 19 rangés, 19 tagués, 19 en brouillon. `publier-lot` en simulation : 19 passent.
+
+## Fichier des séries (2026-12-13)
+
+- Relecture des 19 brouillons : validée par David (« je valide »).
+- Générateur `docs/wip/questions/series-tspe-vecteurs-fichier.py` → `scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json` :
+  20 séries (18 du bloc, 2 de Préparation), 141 questions, `niveauxPreparation: ["2"]`, aucun `niveauxAcceptes`
+  (tous les modèles du bloc sont de Tle spé).
+- Simulation en prod avant publication : 32 refus, tous « pas publié » (19 places des neufs + 13 dans les bilans).
+- Essai local : modèle « Vecteurs de l'espace (essai) » `7ec7e000…01`, chapitre `…c1` de la classe locale de Tle spé,
+  Préparation du chapitre à `source_id` = celle du modèle ; 19 brouillons locaux publiés (base locale) ; 2 modèles
+  absents en local retirés de la copie (d2ad4df0, 9bc52d3e). 20 enregistrées, rattachées, publiées ; relance = 0
+  écriture ; vu côté prof : Préparation (2 séries), deux parties, groupes, Pour aller plus loin puis Bilan en fin de
+  partie, 0 erreur de console.
+- Publication des 19 par David (19/19). Simulation : 20 prêtes. Écriture en prod par David : 20 enregistrées, 20
+  rattachées, 0 publication (0 chapitre lié). Vérifié en prod (lecture seule). PR #3962 ouverte.

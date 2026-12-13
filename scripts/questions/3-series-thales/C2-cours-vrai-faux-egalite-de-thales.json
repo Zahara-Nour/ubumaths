@@ -1,0 +1,161 @@
+{
+	"id": "c646fc38-e800-43ae-8608-55a10e0edd05",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-059"
+	},
+	"title": "Cours : vrai ou faux sur l'égalité de Thalès",
+	"description": "Vrai ou faux : sans parallèles pas d'égalité, AM/MB ≠ MN/BC, le papillon, le rapport MN/BC",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur la figure, $M$ est sur $[AB]$ et $N$ est sur $[AC]$, et on ne sait rien de plus. Alors $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN] non parallèle à [BC].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(3.08, 2.84, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le théorème de Thalès demande que les droites $(MN)$ et $(BC)$ soient **parallèles**.",
+					"Ici on ne le sait pas (et elles ne le sont pas) : on ne peut rien écrire."
+				]
+			},
+			"hint": "Il faut deux droites sécantes en $A$ et deux droites parallèles ; les rapports comparent le petit triangle $AMN$ au grand $ABC$."
+		},
+		{
+			"statement": "Sur la figure, les droites $(MN)$ et $(BC)$ sont parallèles. Alors $\\dfrac{AM}{MB}=\\dfrac{MN}{BC}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le théorème compare les côtés du petit triangle $AMN$ à ceux du grand triangle $ABC$ : c'est $AB$ qu'il faut, pas $MB$.",
+					"$\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$ ; $MB$ n'est pas un côté du triangle $ABC$."
+				]
+			},
+			"hint": "Il faut deux droites sécantes en $A$ et deux droites parallèles ; les rapports comparent le petit triangle $AMN$ au grand $ABC$."
+		},
+		{
+			"statement": "Sur la figure, les points $M$, $A$, $B$ sont alignés dans cet ordre, ainsi que $N$, $A$, $C$, et les droites $(MN)$ et $(BC)$ sont parallèles. Alors $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"haut\")\nB = point(9.2, 1.2, etiquette=\"bas\")\nC = point(8.4, 5.8, etiquette=\"haut\")\nM = point(2.48, 4.56, etiquette=\"haut\")\nN = point(2.96, 1.8, etiquette=\"bas\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$ : le théorème de Thalès s'applique.",
+					"Il vaut aussi pour le papillon, quand $A$ est entre $M$ et $B$."
+				]
+			},
+			"hint": "Il faut deux droites sécantes en $A$ et deux droites parallèles ; les rapports comparent le petit triangle $AMN$ au grand $ABC$."
+		},
+		{
+			"statement": "Sur la figure, les droites $(MN)$ et $(BC)$ sont parallèles. Alors $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)$ est parallèle à $(BC)$ : le théorème de Thalès s'applique.",
+					"Le troisième rapport $\\dfrac{MN}{BC}$ compare les côtés parallèles."
+				]
+			},
+			"hint": "Il faut deux droites sécantes en $A$ et deux droites parallèles ; les rapports comparent le petit triangle $AMN$ au grand $ABC$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

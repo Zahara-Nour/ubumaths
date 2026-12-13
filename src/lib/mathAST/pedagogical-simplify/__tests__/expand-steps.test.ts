@@ -38,7 +38,10 @@ const PANEL = [
 	'2(3x-1)^2',
 	'-(2x+1)(x-4)',
 	'(a+2b)^2',
-	'(2x+1)^5'
+	'(2x+1)^5',
+	// Une somme qui reste telle qu'écrite fait un terme (chantier fusion-moteurs)
+	'(x+1)^2+\\sqrt{x+1}',
+	'3(n+1)-\\frac{1}{n+1}'
 ];
 
 describe('writeExpandSteps — chaque image est l’entrée, autrement écrite', () => {
@@ -67,7 +70,8 @@ describe('writeExpandSteps — chaque image est l’entrée, autrement écrite',
 });
 
 describe('writeExpandSteps — ce qu’on ne sait pas rédiger rend null', () => {
-	it.each(['\\cos(2(x+1))', '(x+1)^2+\\sqrt{x+1}', 'e^{2(x+1)}', '\\frac{(2x+1)(x-3)}{x+2}'])(
+	// Une somme qui se développerait sous la racine, dans le cosinus ou l'exposant
+	it.each(['\\cos(2(x+1))', '(x+1)^2+\\sqrt{2(x+1)}', 'e^{2(x+1)}', '\\frac{(2x+1)(x-3)}{x+2}'])(
 		'%s',
 		(source) => {
 			expect(rediger(source).written).toBeNull();

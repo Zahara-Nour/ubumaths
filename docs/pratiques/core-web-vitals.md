@@ -1,4 +1,7 @@
 ---
+couvre:
+  - scripts/releve-web-vitals.ts
+  - src/lib/server/web-vitals/releve.ts
 verifie: 2026-12-08
 ---
 

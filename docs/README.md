@@ -43,7 +43,8 @@ dans son `couvre:`.
 **complète** de la doc contre le code : chaque affirmation relue, le faux corrigé, le mort retiré. Une PR
 qui met une section à jour date la section (« _Vérifié le AAAA-MM-JJ._ »), pas la doc. La page
 Documentation de l'admin ne montre que les docs qui portent `verifie:` (chantier
-[page-documentation](wip/page-documentation-progress.md), 2026-12-08).
+[page-documentation](wip/page-documentation-progress.md), 2026-12-08), plus la doc générée des tables
+de la base (`base-de-donnees-tables.md`, juste par construction).
 
 ## Gabarit d'une doc système
 

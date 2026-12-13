@@ -723,6 +723,17 @@ function runReduce(
 			summary = [...steps, ...expanded.summary];
 			steps.push(...expanded.steps);
 			result = expanded.result;
+			// Le développement peut laisser une somme de fractions : `1 − 1/(n+1)
+			// − (1 − 1/n)` → `1/n − 1/(n+1)` (`.simplifier u_{n+1} − u_n`)
+			const after =
+				combined === null && options.sameDenominator === true
+					? reduceToSameDenominator(result, develop, makeStep)
+					: null;
+			if (after !== null) {
+				steps.push(...after.steps);
+				summary.push(...after.steps);
+				result = after.result;
+			}
 		}
 	}
 

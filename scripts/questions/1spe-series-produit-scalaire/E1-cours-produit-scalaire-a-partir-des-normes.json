@@ -1,0 +1,180 @@
+{
+	"id": "a8ea6500-593a-4791-a058-723756adba20",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-416"
+	},
+	"title": "Cours : produit scalaire à partir des normes",
+	"description": "Choix : u·v = ½(‖u + v‖² − ‖u‖² − ‖v‖²) = ½(‖u‖² + ‖v‖² − ‖u − v‖²) ; dans un triangle, AB·AC = ½(AB² + AC² − BC²).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $\\vec{u}$ et $\\vec{v}$ deux vecteurs. Le produit scalaire $\\vec{u}\\cdot\\vec{v}$ est égal à :\n\n```choix\n- $\\dfrac{1}{2}\\left(\\lVert \\vec{u}+\\vec{v}\\rVert^2-\\lVert \\vec{u}\\rVert^2-\\lVert \\vec{v}\\rVert^2\\right)$\n- $\\lVert \\vec{u}+\\vec{v}\\rVert^2-\\lVert \\vec{u}\\rVert^2-\\lVert \\vec{v}\\rVert^2$\n- $\\dfrac{1}{2}\\left(\\lVert \\vec{u}\\rVert^2+\\lVert \\vec{v}\\rVert^2-\\lVert \\vec{u}+\\vec{v}\\rVert^2\\right)$\n- $\\dfrac{1}{2}\\left(\\lVert \\vec{u}+\\vec{v}\\rVert^2+\\lVert \\vec{u}\\rVert^2+\\lVert \\vec{v}\\rVert^2\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lVert \\vec{u}+\\vec{v}\\rVert^2=\\lVert \\vec{u}\\rVert^2+2\\vec{u}\\cdot\\vec{v}+\\lVert \\vec{v}\\rVert^2$.",
+					"On isole $2\\vec{u}\\cdot\\vec{v}$, puis on divise par $2$."
+				]
+			},
+			"hint": "Développe $\\lVert \\vec{u}+\\vec{v}\\rVert^2$ et isole le produit scalaire."
+		},
+		{
+			"statement": "Soit $\\vec{u}$ et $\\vec{v}$ deux vecteurs. Le produit scalaire $\\vec{u}\\cdot\\vec{v}$ est égal à :\n\n```choix\n- $\\dfrac{1}{2}\\left(\\lVert \\vec{u}\\rVert^2+\\lVert \\vec{v}\\rVert^2-\\lVert \\vec{u}-\\vec{v}\\rVert^2\\right)$\n- $\\dfrac{1}{2}\\left(\\lVert \\vec{u}-\\vec{v}\\rVert^2-\\lVert \\vec{u}\\rVert^2-\\lVert \\vec{v}\\rVert^2\\right)$\n- $\\lVert \\vec{u}\\rVert^2+\\lVert \\vec{v}\\rVert^2-\\lVert \\vec{u}-\\vec{v}\\rVert^2$\n- $\\dfrac{1}{2}\\left(\\lVert \\vec{u}\\rVert^2-\\lVert \\vec{v}\\rVert^2-\\lVert \\vec{u}-\\vec{v}\\rVert^2\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lVert \\vec{u}-\\vec{v}\\rVert^2=\\lVert \\vec{u}\\rVert^2-2\\vec{u}\\cdot\\vec{v}+\\lVert \\vec{v}\\rVert^2$.",
+					"Donc $2\\vec{u}\\cdot\\vec{v}=\\lVert \\vec{u}\\rVert^2+\\lVert \\vec{v}\\rVert^2-\\lVert \\vec{u}-\\vec{v}\\rVert^2$, puis on divise par $2$."
+				]
+			},
+			"hint": "Développe $\\lVert \\vec{u}-\\vec{v}\\rVert^2$ et isole le produit scalaire."
+		},
+		{
+			"statement": "Dans un triangle $ABC$, le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est égal à :\n\n```choix\n- $\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$\n- $\\dfrac{1}{2}\\left(BC^2-AB^2-AC^2\\right)$\n- $AB^2+AC^2-BC^2$\n- $\\dfrac{1}{2}\\left(AB^2+BC^2-AC^2\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}$, donc $BC^2=\\lVert \\overrightarrow{AC}-\\overrightarrow{AB}\\rVert^2=AC^2-2\\overrightarrow{AB}\\cdot\\overrightarrow{AC}+AB^2$.",
+					"D'où $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{BC}$ à l'aide de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
