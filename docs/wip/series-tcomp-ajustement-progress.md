@@ -224,8 +224,13 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 - David a lancé `update-published-questions --lot ajustement-erreurs-tcomp --publier` : 18 cibles, 18 modifiées, toutes
   relues conformes (statut `published` gardé).
 - `migration-rangement.ts` : 20 « rangé », aucun refus → `20261213212032_questions_tcomp_series_ajustement_rangement_tags.sql`.
-  `migrations-rangement-tags.test.ts` : vert avec (625 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
+  `migrations-rangement-tags.test.ts` : vert avec (620 réussis), rouge sans (`select 1` : 4 échecs, tous sur cette
+  migration). Une copie en double (`…212040…`, créée par une relance du script) faussait la première preuve : supprimée
+  avec l'accord de David, preuves refaites. Question d'accès :
   personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding bloquant ; structure identique à la migration sœur du Logarithme hors données
+  (compte attendu 20) ; en prod, 20 brouillons sans nœud ni tag, chemins et points résolus ; aucune autre migration en
+  attente. Avant `db:migrate` : `migration list --linked`, seule 20261213212032 en attente.
 
 ## Journal
 
