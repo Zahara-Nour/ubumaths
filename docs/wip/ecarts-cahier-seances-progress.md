@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant la PR._
+_Mis à jour le 2026-12-13, à l'ouverture de la PR._
 
-- **État** : E105, L161, M66 corrigés sur la branche (tests unitaires verts, `check:incremental` 0) ; L162 et M67 périmés (à clore au registre sans code) ; L188 en phase 0.
-- **Prochaine action** : réponse de David sur L188 → migration + tests d'intégration + refus dans `open-worksheet` et `journal-add-worksheet.ts` ; puis vérif à l'écran de E105, revue (`code-reviewer` + `security-auditor`), PR.
-- **En attente de David** : L188, la question d'accès et le comportement (voir § L188).
-- **Pièges en cours** : lecture prod par MCP refusée (jeton absent) — pas de comptage des échéances hors jour de cours en prod.
+- **État** : tous les écarts traités sur la branche (E105, L161, M66, L188 corrigés ; L162, M67 périmés). Revues `code-reviewer` + `security-auditor` faites (aucun bloquant, suites appliquées). Migration `20261213093307` (additive) : 4 conditions de `db:migrate` réunies.
+- **Prochaine action** : PR → CI verte → merge → `db:migrate` depuis le dépôt principal (après `migration list --linked`) → clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
+- **En attente de David** : rien pour ce lot ; D53 (suite de L188) rangé dans « Attend David ».
+- **Pièges en cours** : lecture prod par MCP refusée (jeton absent). `cahier-pastilles` (test de nuit) rouge en local : une pastille laissée dans la séance de 1re spé par un essai interrompu, sans lien avec la branche.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-cahier-seances` · `fix/ecarts-cahier-seances`.
 
 ## Écarts du lot
@@ -30,3 +30,12 @@ _Mis à jour le 2026-12-13, avant la PR._
 ## L188 — phase 0
 
 Proposé : une fonction de la base, réservée au prof et à l'admin, qui répond seulement « cette fiche est-elle un sujet d'évaluation pas encore ouvert ? » (oui/non) ; refus dans « L'ouvrir à la classe » et dans le raccourci tant que la réponse est oui ; après l'évaluation, l'ouverture redevient possible.
+
+Réponse de David (2026-12-13) : « oui » (accès et comportement).
+
+## Vérifications
+
+- Tests unitaires et de composant verts ; intégration : `sujet-evaluation-pas-encore-passe`, `mon-travail-raccourci`, `cahier-sujets-evaluation`, `garde-fonctions-security-definer`, `journal-entry-homework` (84 verts) ; rouges sans la migration (vérifié).
+- À l'écran (Chrome, base locale, séance réelle du 2026-12-10 dont l'échéance du 11 n'est plus un jour de cours) : « Enregistrer » passe, toast « L’échéance du vendredi 11 décembre ne tombe plus un jour où la classe a cours : elle a été gardée. »
+- Tests de nuit `cahier-encadres`, `cahier-pastilles-auto` verts ; `cahier-pastilles` rouge sur son état de départ (pastille laissée en base locale), sans lien.
+- Refus L188 à l'écran : vu par le test de composant `CitedWorksheets` (toast du message du serveur), pas dans un navigateur.
