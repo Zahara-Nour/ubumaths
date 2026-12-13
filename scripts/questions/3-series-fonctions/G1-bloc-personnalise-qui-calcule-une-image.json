@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > blocs personnalisés",
+		"point": "3-050"
+	},
+	"title": "Bloc personnalisé qui calcule une image",
+	"description": "Bloc Scratch à paramètre qui calcule une image : f (x) = x × x − 3 appelé avec 4, prix (n) = 3n + 4 appelé avec 6 (erreurs : priorités, x × x lu 2x, bloc appliqué deux fois ou pas)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le programme ci-dessous utilise un bloc personnalisé « f ».\n\n```scratch\ndéfinir f (x)\nmettre [résultat v] à (((x) * (x)) - (3))\n\nquand le drapeau vert pressé\nf (4)\ndire (résultat)\n```\n\nQuel nombre le lutin dit-il ?\n\n$?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "13",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"message": "Le bloc calcule d'abord le produit, puis la soustraction ou l'addition.",
+							"label": "Priorités"
+						},
+						{
+							"answer": "5",
+							"message": "$x\\times x$ n'est pas $2\\times x$ : c'est le carré de $x$.",
+							"label": "x × x lu 2x"
+						},
+						{
+							"answer": "166",
+							"message": "Le bloc n'est appelé qu'une fois : on ne l'applique pas à son propre résultat.",
+							"label": "Bloc appliqué deux fois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'appel `f (4)` remplace $x$ par $4$ dans la définition du bloc.",
+					"Le bloc range $4\\times 4-3=16-3=13$ dans la variable résultat.",
+					"Le lutin dit $\\textcolor{{{color:primary.0}}}{13}$ : c'est l'image de $4$ par la fonction $x\\mapsto x^2-3$."
+				]
+			},
+			"hint": "Quand le programme appelle le bloc, la valeur entre parenthèses remplace le paramètre dans la définition du bloc."
+		},
+		{
+			"statement": "Le programme ci-dessous utilise un bloc personnalisé « prix ».\n\n```scratch\ndéfinir prix (n)\nmettre [p v] à (((3) * (n)) + (4))\n\nquand le drapeau vert pressé\nprix (6)\ndire (p)\n```\n\nQuel nombre le lutin dit-il ?\n\n$?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "22",
+					"expectedErrors": [
+						{
+							"answer": "30",
+							"message": "Le bloc calcule d'abord le produit, puis la soustraction ou l'addition.",
+							"label": "Priorités"
+						},
+						{
+							"answer": "18",
+							"message": "Le bloc ajoute aussi $4$ après la multiplication.",
+							"label": "+ 4 oublié"
+						},
+						{
+							"answer": "6",
+							"message": "Le lutin dit la valeur calculée par le bloc, pas le nombre qu'on lui a donné.",
+							"label": "Bloc non appliqué"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'appel `prix (6)` remplace $n$ par $6$ dans la définition du bloc.",
+					"Le bloc range $3\\times 6+4=18+4=22$ dans la variable p.",
+					"Le lutin dit $\\textcolor{{{color:primary.0}}}{22}$ : c'est l'image de $6$ par la fonction $n\\mapsto 3n+4$."
+				]
+			},
+			"hint": "Quand le programme appelle le bloc, la valeur entre parenthèses remplace le paramètre dans la définition du bloc."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 13",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Priorités",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc calcule d'abord le produit, puis la soustraction ou l'addition."
+			}
+		},
+		{
+			"description": "Erreur : x × x lu 2x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x\\times x$ n'est pas $2\\times x$ : c'est le carré de $x$."
+			}
+		},
+		{
+			"description": "Erreur : Bloc appliqué deux fois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc n'est appelé qu'une fois : on ne l'applique pas à son propre résultat."
+			}
+		},
+		{
+			"description": "v1 : 22",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Priorités",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc calcule d'abord le produit, puis la soustraction ou l'addition."
+			}
+		},
+		{
+			"description": "Erreur : + 4 oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bloc ajoute aussi $4$ après la multiplication."
+			}
+		},
+		{
+			"description": "Erreur : Bloc non appliqué",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le lutin dit la valeur calculée par le bloc, pas le nombre qu'on lui a donné."
+			}
+		}
+	]
+}

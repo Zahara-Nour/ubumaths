@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, après #4022._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée · **Prochaine action** : à la validation,
-  écrire le lot (worktree `ubumaths-wt-series-3e-fonctions`) · **En attente de David** : validation 3 (phase 0) ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : lot mergé (#4022) · **Prochaine action** : migration de rangement des 11 brouillons, une fois créés en
+  prod · **En attente de David** : création des brouillons et mise à jour des 9 publiés (commandes dans « Lot écrit »)
+  · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-rangement`,
+  `data/series-3e-fonctions-rangement`.
 
 ---
 
@@ -148,8 +149,36 @@ oublié), `bd2aa548` (0, 1 : opérations remontées sans être inversées), `87e
 voisine), `6f3c6c5f` (0, 2 : axe inversé, graduation voisine). Un agent `pedagogy-expert` pour ces 9 ; contrôle par
 script que seuls `expectedErrors` et les specs ajoutées changent.
 
+## Lot écrit (2026-12-13)
+
+- Générateurs : [`questions/series-3e-fonctions.py`](questions/series-3e-fonctions.py) → 11 modèles dans
+  `scripts/questions/3-series-fonctions/` ; [`questions/series-3e-fonctions-publies.py`](questions/series-3e-fonctions-publies.py)
+  → les 9 publiés exportés de la prod dans `scripts/questions/3-series-fonctions-publies/` (87 erreurs prévues et 87
+  specs ajoutées ; contrôle contre l'export : seuls `expectedErrors` et `testSpecs` changent).
+- `question:specs` : 20 importables ; plus d'avertissement « aucune erreur prévue » sur les variations retenues.
+  Simulation contre la prod : 11 à créer, 0 homonyme ; `update-published-questions --lot fonctions-erreurs-3` : 9
+  cibles prêtes (preuves rouges sur le contenu actuel, attendues).
+- Base locale : 11 brouillons (copie) ; aperçu admin (`pnpm voir`, iPhone) de P1, P2, G1 : tableau vertical, courbe
+  de la balle, blocs Scratch « définir f (x) » rendus, 0 erreur de console.
+- **Écarts à la phase 0** :
+  - G1 v1 : prix (n) = 3n + 4 (et non 2,5n + 4 : pas de décimal dans les blocs) → 22 ; erreurs 30, 18, 6.
+  - P1 : le tableau omet la valeur calculée en case 1 (A(3), A(4)), qui donne le second antécédent ; erreur « ligne
+    de x » = ∅.
+  - P2 : « h(4) au lieu des antécédents » remplacé par « instant du sommet » (h(4) tombait sur la hauteur demandée) ;
+    case 1 : graduation au-dessous, au-dessus, temps recopié.
+  - Publiés : `6f3c6c5f` complété sur les variations 0 et 1 (la 2, retenue en Préparation, avait déjà ses erreurs ;
+    numéros mal convertis dans la phase 0) ; deux erreurs seulement (pas de troisième sûre) pour `d820232a` v6,
+    `6ad254b4` v1 et v2, `0a470416` v1, `87e396e4` v1 ; erreurs écartées quand elles pouvaient valoir la bonne réponse.
+- **Commandes pour David, après le merge** (chemins absolus du worktree, ids écrits sur la branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-rangement/scripts/questions/3-series-fonctions --publier`
+  puis, depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot fonctions-erreurs-3 --publier`.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 3 points relevés, 12 modèles publiés retenus exportés et lus ; erreurs prévues
   manquantes relevées ; page unique publiée.
 - 2026-12-13 : découpage et composition validés (« je valide », quatre recommandations) ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 du lot validée (« oui »). Lot écrit (11 neufs ; 9 publiés complétés par un agent
+  `pedagogy-expert`, contrôle rejoué), essai local, PR ouverte.
+- 2026-12-13 : #4022 mergée. Worktree de rangement ouvert sur `origin/main` (`data/series-3e-fonctions-rangement`).
+  Création des brouillons et mise à jour des publiés demandées à David.
