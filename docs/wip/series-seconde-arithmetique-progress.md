@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, 11 modèles publiés._
+_Mis à jour le 2026-12-13, fichier des séries écrit._
 
-- **État** : 11 neufs publiés en prod (C1 `5e7c28a2` … M2 `8f161127`), 8 publiés complétés ; composition validée
-  (`questions/series-seconde-arithmetique-composition.py`) · **Prochaine action** : fichier des séries
-  `scripts/series/chapitres/2-multiples-et-diviseurs.json` (worktree neuf, généré depuis la composition + ids lus en
-  prod ; neufs à placer dans leurs séries et dans les bilans : partie 1 → C2, C4, M1 ; partie 2 → C7, C9, M2 ;
-  `niveauxAcceptes: ["3"]`, Préparation `niveauxPreparation: ["5", "3"]`), simulation, essai local (skill
-  `series-chapitre` § 5) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié
-  à aucune classe ; C6, C7, M2 rangés sous des nœuds plus bas que la notion de leur série · **Worktree / branche** :
-  aucun.
+- **État** : `scripts/series/chapitres/2-multiples-et-diviseurs.json` (21 séries : 20 du bloc + 1 de Préparation)
+  commité sur `feat/series-seconde-arithmetique` ; simulation prod : 21 prêtes, 0 refus ; essai local vu côté prof,
+  0 erreur · **Prochaine action** : écriture en prod par David (`!`, commande dans le journal), puis vérifier en prod,
+  commiter les ids, PR, merge · **En attente de David** : l'écriture en prod ; notion du bilan 1 (voir le journal) ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe (0 publication attendue) ; « simplification »
+  n'est pas sous « Arithmétique » · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
+  `feat/series-seconde-arithmetique`.
 
 ---
 
@@ -207,3 +206,11 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   les 11 brouillons ont leur nœud et leur point. Relecture demandée à David.
 - 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 11 brouillons passent.
 - 2026-12-13 : `publier-lot --publier` lancé par David : 11/11 publiés (statut relu en base).
+- 2026-12-13 : fichier des séries (21) généré depuis la composition et les ids lus en prod (45 modèles, tous
+  publiés) ; neufs en tête de leurs séries, dans les bilans à côté de leur groupe. Simulation prod : 21 prêtes, 0 refus,
+  0 chapitre lié. Essai local (modèle « Multiples et diviseurs 2de (essai) » `2a417000…`, classe Seconde Locale ; 18
+  modèles retrouvés par leur titre, 13 brouillons locaux publiés ; `source_id` de la section Préparation posé à la
+  main) : 21 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof (ordi, Chrome) : Préparation,
+  deux parties, groupes, bilans en fin de partie, 0 erreur de console. **Écart** : « simplification » est sous
+  « Nombres et calculs › Fractions : sens et écritures », pas sous « Arithmétique » : le bilan 1 n'a pas de nœud
+  commun ; gardé sous « Arithmétique » (validé, 13 questions sur 19 y sont) en attendant l'avis de David.
