@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries essayé en local._
+_Mis à jour le 2026-12-13, PR #3962 ouverte._
 
-- **État** : relecture des 19 validée par David ; fichier des 20 séries généré, simulé, essayé en local (commit
-  `056383beb7`, branche non poussée) · **Prochaine action** : après la publication des 19, simulation (0 refus attendu),
-  écriture en prod par David, vérification, PR · **En attente de David** : `publier-lot --publier`, puis
-  `creer-series-chapitre --publier` (chemins absolus du worktree) · **Pièges en cours** : la page à cocher ne dessine
-  ni `vecteurs:` ni `droites:` du bloc solide (l'appli, si) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-vecteurs-fichier`, `data/series-tspe-vecteurs-fichier`.
+- **État** : 19 modèles publiés ; 20 séries écrites en prod par David, vérifiées (20 rattachées au modèle, 2 en
+  Préparation, aucune série typée sans notion ni partie) ; PR #3962 (fichier avec ids) ouverte, `pr:merger` lancé ·
+  **Prochaine action** : PR mergée (`gh pr view 3962`, sinon `pnpm pr:merger 3962`), puis clôture en un commit doc sur
+  `main` : journal archivé dans `docs/archive/wip/`, chapitre 4 coché (20 séries) et ligne « Préparations à revoir »
+  dans `terminale-spe-progress.md`, pièges au skill (page à cocher sans `vecteurs:`/`droites:` ; index `MM` laissé par
+  lint-staged → `git add` du fichier ; type de commit `data` refusé) · **En attente de David** : rien · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-vecteurs-fichier`, `data/series-tspe-vecteurs-fichier` (retirés par `pr:merger`).
 
 ---
 
@@ -202,3 +204,5 @@ E2, F2, G2, G3, H1, H2.
   absents en local retirés de la copie (d2ad4df0, 9bc52d3e). 20 enregistrées, rattachées, publiées ; relance = 0
   écriture ; vu côté prof : Préparation (2 séries), deux parties, groupes, Pour aller plus loin puis Bilan en fin de
   partie, 0 erreur de console.
+- Publication des 19 par David (19/19). Simulation : 20 prêtes. Écriture en prod par David : 20 enregistrées, 20
+  rattachées, 0 publication (0 chapitre lié). Vérifié en prod (lecture seule). PR #3962 ouverte.
