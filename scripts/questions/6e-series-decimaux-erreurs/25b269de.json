@@ -1,0 +1,535 @@
+{
+	"id": "25b269de-5019-4ecf-90bf-7feed86eb444",
+	"title": "Unités, dixièmes, centièmes, millièmes",
+	"description": "Relations entre unité, dixième, centième et millième : 1 unité = 1 000 millièmes ; 4 dixièmes = 40 centièmes ; 300 millièmes = 3 dixièmes ; 35 centièmes = 3 dixièmes et 5 centièmes",
+	"grades": ["CM2"],
+	"level": 8,
+	"delay": 30,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"reducedFractions": "off",
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10^p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^(p+1)}}",
+							"message": "Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10.",
+							"label": "Un zéro de trop"
+						},
+						{
+							"answer": "{{eval:10^(p-1)}}",
+							"message": "Il manque un zéro : compte les rangs qui séparent les deux unités.",
+							"label": "Un zéro de moins"
+						},
+						{
+							"answer": "{{eval:10^(-p);d}}",
+							"message": "Tu as divisé : une grande unité contient plusieurs petites unités.",
+							"label": "Division au lieu de multiplication"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$$1~\\text{{{if:u==0|millième|{{if:u==1|centième|{{if:u==2|dixième|unité}}}}}}} = ?~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "0..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:u-w"
+				}
+			],
+			"conditions": ["p>=1"],
+			"correction": {
+				"steps": [
+					"**D'un rang au rang juste à sa droite, on multiplie par $10$** : $1$ unité $= 10$ dixièmes, $1$ dixième $= 10$ centièmes, $1$ centième $= 10$ millièmes.",
+					"Des {{if:u==0|millièmes|{{if:u==1|centièmes|{{if:u==2|dixièmes|unités}}}}}} aux {{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}, on descend de ${{p}}$ rang{{if:p>1|s|}} : $1~\\text{{{if:u==0|millième|{{if:u==1|centième|{{if:u==2|dixième|unité}}}}}}} = \\textcolor{{{color:primary.0}}}{{{eval:10^p}}}~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*10^p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*10^(p+1)}}",
+							"message": "Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10.",
+							"label": "Un zéro de trop"
+						},
+						{
+							"answer": "{{eval:k*10^(p-1)}}",
+							"message": "Il manque un zéro : compte les rangs qui séparent les deux unités.",
+							"label": "Un zéro de moins"
+						},
+						{
+							"answer": "{{eval:k*10^(-p);d}}",
+							"message": "Tu as divisé : une grande unité contient plusieurs petites unités.",
+							"label": "Division au lieu de multiplication"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{k}}~\\text{{{if:u==0|millièmes|{{if:u==1|centièmes|{{if:u==2|dixièmes|unités}}}}}}} = ?~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "0..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:u-w"
+				}
+			],
+			"conditions": ["p>=1"],
+			"correction": {
+				"steps": [
+					"**D'un rang au rang juste à sa droite, on multiplie par $10$** : $1$ unité $= 10$ dixièmes, $1$ dixième $= 10$ centièmes, $1$ centième $= 10$ millièmes.",
+					"$1~\\text{{{if:u==0|millième|{{if:u==1|centième|{{if:u==2|dixième|unité}}}}}}} = {{eval:10^p}}~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$, donc ${{k}}~\\text{{{if:u==0|millièmes|{{if:u==1|centièmes|{{if:u==2|dixièmes|unités}}}}}}} = {{k}} \\times {{eval:10^p}} = \\textcolor{{{color:primary.0}}}{{{eval:k*10^p}}}~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*10^(2*p)}}",
+							"message": "Tu as multiplié : il faut moins de grandes unités que de petites.",
+							"label": "Multiplication au lieu de division"
+						},
+						{
+							"answer": "{{eval:k*10^p}}",
+							"message": "Tu as recopié le nombre : il faut le convertir dans l'autre unité.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "{{eval:k*10^(p-1)}}",
+							"message": "Tu n'as enlevé qu'un zéro : compte les rangs qui séparent les deux unités.",
+							"label": "Un seul zéro enlevé"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{eval:k*10^p}}~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}} = ?~\\text{{{if:u==0|millièmes|{{if:u==1|centièmes|{{if:u==2|dixièmes|unités}}}}}}}$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "0..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:u-w"
+				}
+			],
+			"conditions": ["p>=1"],
+			"correction": {
+				"steps": [
+					"**D'un rang au rang juste à sa droite, on multiplie par $10$** : $1$ unité $= 10$ dixièmes, $1$ dixième $= 10$ centièmes, $1$ centième $= 10$ millièmes.",
+					"$1~\\text{{{if:u==0|millième|{{if:u==1|centième|{{if:u==2|dixième|unité}}}}}}} = {{eval:10^p}}~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$ : dans ${{eval:k*10^p}}$ {{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}, il y a ${{eval:k*10^p}} \\div {{eval:10^p}} = \\textcolor{{{color:primary.0}}}{{{k}}}$ {{if:u==0|millièmes|{{if:u==1|centièmes|{{if:u==2|dixièmes|unités}}}}}}."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as recopié tout le nombre : fais des paquets de 10 pour passer à l'unité supérieure.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "{{r}}",
+							"message": "Tu as inversé les deux chiffres : les paquets de 10 vont dans la plus grande unité.",
+							"label": "Chiffres inversés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as recopié tout le nombre : fais des paquets de 10 pour passer à l'unité supérieure.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "{{t}}",
+							"message": "Tu as inversé les deux chiffres : les paquets de 10 vont dans la plus grande unité.",
+							"label": "Chiffres inversés"
+						}
+					]
+				}
+			],
+			"statement": "Complète : ${{n}}$ {{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}, c'est…\n\n$$?~\\text{{{if:h==0|millièmes|{{if:h==1|centièmes|{{if:h==2|dixièmes|unités}}}}}}}\\text{ et } ?~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..2"
+				},
+				{
+					"name": "h",
+					"expression": "eval:w+1"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:10*t+r"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**D'un rang au rang juste à sa droite, on multiplie par $10$** : $1$ unité $= 10$ dixièmes, $1$ dixième $= 10$ centièmes, $1$ centième $= 10$ millièmes.",
+					"$10~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}} = 1~\\text{{{if:h==0|millième|{{if:h==1|centième|{{if:h==2|dixième|unité}}}}}}}$ : dans ${{n}}$ {{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}, il y a ${{t}}$ fois $10$ {{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}, et il en reste ${{r}}$.",
+					"$${{n}}~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}} = \\textcolor{{{color:primary.0}}}{{{t}}}~\\text{{{if:h==0|millièmes|{{if:h==1|centièmes|{{if:h==2|dixièmes|unités}}}}}}}\\text{ et } \\textcolor{{{color:primary.0}}}{{{r}}}~\\text{{{if:w==0|millièmes|{{if:w==1|centièmes|{{if:w==2|dixièmes|unités}}}}}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"u": "3",
+				"w": "0"
+			},
+			"description": "1 unité = 1000 millièmes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"u": "3",
+				"w": "0"
+			},
+			"description": "Erreur : 100 (un rang de moins)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"p": "1",
+				"u": "2",
+				"w": "1"
+			},
+			"description": "4 dixièmes = 40 centièmes",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"p": "1",
+				"u": "2",
+				"w": "1"
+			},
+			"description": "Erreur : 400",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"u": "2",
+				"w": "0"
+			},
+			"description": "300 millièmes = 3 dixièmes",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"u": "2",
+				"w": "0"
+			},
+			"description": "Erreur : 30",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "2",
+				"n": "35",
+				"r": "5",
+				"t": "3",
+				"w": "1"
+			},
+			"description": "35 centièmes = 3 dixièmes et 5 centièmes",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "2",
+				"n": "35",
+				"r": "5",
+				"t": "3",
+				"w": "1"
+			},
+			"description": "Erreur : 5 et 3 (échangés)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["35", "0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "2",
+				"n": "35",
+				"r": "5",
+				"t": "3",
+				"w": "1"
+			},
+			"description": "Erreur : 35 et 0",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10.",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque un zéro : compte les rangs qui séparent les deux unités.",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro : compte les rangs qui séparent les deux unités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé : une grande unité contient plusieurs petites unités.",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["0,01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : une grande unité contient plusieurs petites unités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["3000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque un zéro : compte les rangs qui séparent les deux unités.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro : compte les rangs qui séparent les deux unités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé : une grande unité contient plusieurs petites unités.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["0,03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : une grande unité contient plusieurs petites unités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié : il faut moins de grandes unités que de petites.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["40000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : il faut moins de grandes unités que de petites."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre : il faut le convertir dans l'autre unité.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : il faut le convertir dans l'autre unité."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as enlevé qu'un zéro : compte les rangs qui séparent les deux unités.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"u": "2",
+				"w": "0"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as enlevé qu'un zéro : compte les rangs qui séparent les deux unités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié tout le nombre : fais des paquets de 10 pour passer à l'unité supérieure.",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"t": "4",
+				"r": "7"
+			},
+			"answers": ["47", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié tout le nombre : fais des paquets de 10 pour passer à l'unité supérieure."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as inversé les deux chiffres : les paquets de 10 vont dans la plus grande unité.",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"t": "4",
+				"r": "7"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux chiffres : les paquets de 10 vont dans la plus grande unité."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié tout le nombre : fais des paquets de 10 pour passer à l'unité supérieure.",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"t": "4",
+				"r": "7"
+			},
+			"answers": ["4", "47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié tout le nombre : fais des paquets de 10 pour passer à l'unité supérieure."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as inversé les deux chiffres : les paquets de 10 vont dans la plus grande unité.",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"t": "4",
+				"r": "7"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux chiffres : les paquets de 10 vont dans la plus grande unité."
+			}
+		}
+	]
+}
