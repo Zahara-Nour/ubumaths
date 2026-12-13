@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR « étapes » écrite, revue en cours._
+_Mis à jour le 2026-12-13, PR « étapes » revue et corrigée, un seuil à trancher._
 
-- **État** : phase 0 validée ; PR 1 écrite mais bloquée (§ 3.5) ; PR « étapes » écrite et commitée, non poussée (§ 3.6) · **Prochaine action** : revue `code-reviewer` (Opus) de la PR « étapes » (§ 3.6) — lancée le 2026-12-13 ; après un `/clear`, son résultat est perdu : la relancer sur `git diff origin/main...HEAD` du worktree `etapes` ; puis PR, merge ; puis nouvelle mesure (entrées fabriquées par la session), puis PR 1 · **En attente de David** : rien · **Pièges en cours** : un worktree temporaire de preuve rouge reste enregistré (`…/scratchpad/wt-rouge`, retrait = `git worktree remove --force`, liste `ask` : le laisser à David) ; la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : PR 1 `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, 4 commits non poussés) ; étapes `../ubumaths-wt-fusion-moteurs-etapes` (`feat/fusion-moteurs-etapes`)
+- **État** : phase 0 validée ; PR 1 écrite mais bloquée (§ 3.5) ; PR « étapes » écrite et commitée, non poussée (§ 3.6) · **Prochaine action** : appliquer la réponse de David sur le seuil (§ 3.6), puis PR « étapes », merge ; puis nouvelle mesure (entrées fabriquées par la session), puis PR 1 · **En attente de David** : seuil de coût de la réduction au même dénominateur (§ 3.6) · **Pièges en cours** : un worktree temporaire de preuve rouge reste enregistré (`…/scratchpad/wt-rouge`, retrait = `git worktree remove --force`, liste `ask` : le laisser à David) ; la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : PR 1 `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, 4 commits non poussés) ; étapes `../ubumaths-wt-fusion-moteurs-etapes` (`feat/fusion-moteurs-etapes`)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -94,6 +94,8 @@ Code écrit (`pedagogical-simplify/without-steps.ts`, `simplifyWithCondition(nod
 - `(arctan(x)−2)/(arctan(x)−2)` → `1` (L3) : `nonzero-quotient.ts`, l'étape dit pourquoi.
 
 Suites : pedagogical-simplify, atelier, conduite, mathAST/cli, tests/ecarts, mathAST/**tests** (panel inchangé) verts ; `check:incremental` 0 ; `types:cliquet` tenu.
+
+Revue Opus (2026-12-13) : aucune valeur fausse, aucun domaine changé ; corrigé (`9a7dcd3500`) : explication « ne s'annule jamais » fausse pour `x/x + 1/x` (quotient jugé seul), `x^2 x` → `x^2 \times x`, `--2`. Bonus : `(x²)^{0,5}` donnait `x` sur main, `|x|` désormais. **En attente de David** : seuil de `same-denominator.ts` (~l.792) — à coût égal on réduit aujourd'hui (`1 + 1/x` → `(x+1)/x`, `x² + 1/x` → `(x³+1)/x` mais `x + 1/x` reste) ; recommandé : strictement plus court seulement.
 
 ## Historique
 
