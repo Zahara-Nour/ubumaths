@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, erreurs prévues des modèles publiés écrites._
+_Mis à jour le 2026-12-13, après #3951 et `db:migrate`._
 
-- **État** : PR #3951 (20 brouillons, rangement) en attente de CI, `pr:merger` lancé ; erreurs prévues de 16 modèles
-  publiés écrites (lot `decimaux-erreurs-6`), specs vertes, simulation propre, sur `feat/series-6e-decimaux-erreurs`
-  · **Prochaine action** : #3951 mergée → `db:migrate` (4 conditions) ; PR du lot d'erreurs, puis David lance
-  `update-published-questions.ts --lot decimaux-erreurs-6 --publier` depuis `main` ; relecture des 20 brouillons
-  dans `/dev/modeles` · **En attente de David** : rien pour l'instant · **Pièges en cours** : 0 chapitre de classe
-  lié ; 0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout élève connecté
-  (hors PR) · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux` (`feat/series-6e-decimaux`, retiré au
-  merge de #3951), `../ubumaths-wt-series-6e-decimaux-erreurs` (`feat/series-6e-decimaux-erreurs`).
+- **État** : #3951 mergée ; migration de rangement appliquée en prod (20 brouillons rangés et tagués, vérifié) ;
+  erreurs prévues de 16 modèles publiés (lot `decimaux-erreurs-6`) en PR · **Prochaine action** : CI verte → merge ;
+  puis David lance `update-published-questions.ts --lot decimaux-erreurs-6 --publier` depuis `main` ; relecture des
+  20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`) · **En attente de David** : rien avant le merge ·
+  **Pièges en cours** : 0 chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ;
+  `question_template_points` lisible de tout élève connecté (hors PR) · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-decimaux-erreurs`, `feat/series-6e-decimaux-erreurs`.
 
 ---
 
@@ -194,6 +193,16 @@ M6, M7, C8, M8, M9, P1, C10, M10, M11.
   un élève connecté lire les paires (modèle, point) des brouillons ; correction possible hors PR (restreindre aux
   publiés, comme pour `anon`).
 
+## Migration de rangement en prod (2026-12-13)
+
+- #3951 mergée par `pr:merger` (worktree `../ubumaths-wt-series-6e-decimaux` retiré).
+- 4 conditions : question d'accès tranchée (phase 0) ; test **rouge sans la migration** (5 tests du lot en échec,
+  fichier écarté puis restauré) et vert avec ; `security-auditor` sans bloquant ; additive, rollback en commentaire.
+- `schema_migrations` lu en prod : seule la nôtre en attente (produit scalaire déjà jouée). `db push --dry-run` puis
+  `pnpm db:migrate` depuis le worktree `-erreurs` (lien `supabase/.temp` copié du dépôt principal, qui avait du
+  retard sur `origin/main` à cause d'un commit local d'une autre session) ; vérifié en prod : 20/20 rangés, tagués,
+  brouillons.
+
 ## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-13)
 
 David : « oui » à la recommandation (compléter dans ce chantier, à part du lot neuf). Export de prod dans
@@ -263,3 +272,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : erreurs prévues des modèles publiés, « oui » de David ; phase 0 proposée (16 modèles).
 - 2026-12-13 : brouillons créés en prod ; migration de rangement, test vert, audit sans bloquant ; PR.
 - 2026-12-13 : phase 0 des erreurs prévues validée ; 140 erreurs écrites sur 16 modèles publiés, simulation propre.
+- 2026-12-13 : #3951 mergée, migration de rangement appliquée et vérifiée en prod ; PR des erreurs prévues.
