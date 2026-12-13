@@ -238,6 +238,8 @@ Pièges propres à ces modèles :
 - PR de la migration de rangement : la garde `docs:check-a-jour` demande `Doc-inchangée: <raison>` dans le commit
   (`docs/systeme/base-de-donnees.md` couvre les migrations). `pnpm prevenir` refuse plus de 80 caractères.
 - Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
+  Dans une boucle `while read`, **sans** `-i` : `docker exec -i` avale l'entrée et la boucle s'arrête après la
+  première ligne, en silence (Information chiffrée 2de, 2026-12-13).
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
 - **Modèle partagé entre une série et la série Algorithmes** par ses variations (une variation en Python, les autres
