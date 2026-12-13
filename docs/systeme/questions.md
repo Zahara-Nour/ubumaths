@@ -2205,6 +2205,17 @@ dénominateur compris ; le prof, lui, lit les deux noms. Deux familles possibles
 erreur → rien ; hors v1 : équation, inégalité, ensemble, vecteur, unité, pourcentage, réponse de
 plus de 300 caractères.
 
+Limites connues de ce moteur (chantier clos le 2026-12-13, journal
+`docs/archive/wip/erreurs-expressions-progress.md`) : `x − 20` pour `|x − 20|` peut passer pour la
+réponse opposée quand la différence ne se voit qu'au-delà des points d'évaluation ; un attendu à unité
+écrite sans `\unit` (`16cm^2`) est pris pour des lettres ; un signe changé dans un exposant est reconnu
+en base e, silencieux en base entière (`2^{x−1}` pour `2^{x+1}` : deux familles) ; `5x` pour
+`2x² + 3x` dit « exposant » ; un exposant de la réponse au-delà de ±9 ne dit rien ; `4/3 x` pour
+`3/4 x` ne dit rien ; les indices (`u_n`) et `f(x)` ne sont pas calculés → rien. Les erreurs propres à
+une règle (`u′/v′`, exposants multipliés au lieu d'additionnés) restent des erreurs prévues écrites par
+l'auteur. Nouvelles familles : à tirer des traces d'élèves quand il y en aura assez
+(`scripts/erreurs-expressions/lire-erreurs-des-traces.ts`, [evaluations.md](evaluations.md)).
+
 Erreurs prévues (chantier `idees-format`, idée 3, `expected-errors.ts`) : une case peut porter
 `expectedErrors` (`[{ answer, message, label? }]`, 10 au plus), écrites par l'auteur. L'élève dont la
 réponse **fausse** a la même valeur qu'une erreur prévue (même juge de valeur que la correction,
