@@ -1,0 +1,45 @@
+{
+	"id": "0678eb00-c693-411c-9c76-db75668b6763",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-333"
+	},
+	"title": "Cours : bases d'un plan et de l'espace, décomposition",
+	"description": "Carte de cours : base d'un plan, base de l'espace, décomposition unique d'un vecteur, coordonnées dans une base",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une base de l'espace ? Que permet-elle d'écrire ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **base d'un plan** : deux vecteurs non colinéaires de sa direction.",
+					"Une **base de l'espace** : trois vecteurs $\\vec{i}$, $\\vec{j}$, $\\vec{k}$ **non coplanaires**.",
+					"Dans une base $(\\vec{i},\\vec{j},\\vec{k})$, tout vecteur $\\vec{w}$ s'écrit de façon **unique** $\\vec{w}=x\\,\\vec{i}+y\\,\\vec{j}+z\\,\\vec{k}$ : $(x\\,;\\,y\\,;\\,z)$ sont ses **coordonnées** dans cette base."
+				]
+			},
+			"hint": "Trois vecteurs qui ne sont pas dans un même plan."
+		},
+		{
+			"statement": "Qu'est-ce qu'une base d'un plan ? Que sont les coordonnées d'un vecteur dans une base de l'espace ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **base d'un plan** : deux vecteurs non colinéaires de sa direction.",
+					"Une **base de l'espace** : trois vecteurs $\\vec{i}$, $\\vec{j}$, $\\vec{k}$ **non coplanaires**.",
+					"Dans une base $(\\vec{i},\\vec{j},\\vec{k})$, tout vecteur $\\vec{w}$ s'écrit de façon **unique** $\\vec{w}=x\\,\\vec{i}+y\\,\\vec{j}+z\\,\\vec{k}$ : $(x\\,;\\,y\\,;\\,z)$ sont ses **coordonnées** dans cette base."
+				]
+			},
+			"hint": "Deux vecteurs pour un plan, trois pour l'espace."
+		}
+	],
+	"testSpecs": []
+}

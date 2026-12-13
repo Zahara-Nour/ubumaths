@@ -1,0 +1,257 @@
+{
+	"id": "6379fa20-672c-4771-9d48-6d167a7a922e",
+	"title": "Encadrer un nombre décimal au centième près",
+	"grades": ["CM2"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*0.1+c*0.01;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a+10*b+c+1)/100;d}}",
+							"message": "Tu as inversé les bornes : la borne de gauche est la plus petite.",
+							"label": "Bornes inversées"
+						},
+						{
+							"answer": "{{eval:(1000*a+100*b+10*c+d)/1000;d}}",
+							"message": "Tu as recopié le nombre : la borne s'arrête au rang demandé.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "{{eval:(10*a+b)/10;d}}",
+							"message": "Tu as encadré au dixième : ici, on demande le centième.",
+							"label": "Encadré au dixième"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a+b*0.1+(c+1)*0.01;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a+10*b+c)/100;d}}",
+							"message": "Tu as inversé les bornes : la borne de droite est la plus grande.",
+							"label": "Bornes inversées"
+						},
+						{
+							"answer": "{{eval:(1000*a+100*b+10*c+d+1)/1000;d}}",
+							"message": "Tu as ajouté 1 au dernier chiffre du nombre : la borne s'arrête au rang demandé.",
+							"label": "1 ajouté au dernier chiffre"
+						},
+						{
+							"answer": "{{eval:(10*a+b+1)/10;d}}",
+							"message": "Tu as encadré au dixième : ici, on demande le centième.",
+							"label": "Encadré au dixième"
+						}
+					]
+				}
+			],
+			"statement": "Encadre ce nombre décimal au centième près.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "0..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "eval:a+b*0.1+c*0.01+d*0.001;d"
+				},
+				{
+					"name": "expression1",
+					"expression": "?<f<?"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Encadrer.** On garde les chiffres jusqu’au rang demandé (on supprime les suivants) : c’est la borne inférieure ; on ajoute $1$ à ce rang : c’est la borne supérieure.",
+					"On garde les chiffres de $\\textcolor{{{color:primary.0}}}{{{f}}}$ jusqu’aux centièmes, puis on ajoute $\\textcolor{{{color:primary.1}}}{0.01}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{f}}} - {{eval:d*0.001;d}} &= {{eval:a+b*0.1+c*0.01;d}} \\end{align}$$",
+					"$$\\begin{align} {{eval:a+b*0.1+c*0.01;d}} + \\textcolor{{{color:primary.1}}}{0.01} &= {{eval:a+b*0.1+(c+1)*0.01;d}} \\end{align}$$",
+					"Donc ${{eval:a+b*0.1+c*0.01;d}} < {{f}} < {{eval:a+b*0.1+(c+1)*0.01;d}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7{,}99", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "7,99 < 7,996 < 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7.99", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "Tapé avec un point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7{,}99", "8{,}00"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "8,00 accepté (zéros libres)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7{,}995", "7{,}997"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "Encadrement au millième : refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8", "7{,}99"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "Bornes inversées : refusé",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as inversé les bornes : la borne de gauche est la plus petite.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["2,35", "2,35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les bornes : la borne de gauche est la plus petite."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre : la borne s'arrête au rang demandé.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["2,347", "2,35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : la borne s'arrête au rang demandé."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as encadré au dixième : ici, on demande le centième.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["2,3", "2,35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré au dixième : ici, on demande le centième."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as inversé les bornes : la borne de droite est la plus grande.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["2,34", "2,34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les bornes : la borne de droite est la plus grande."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 1 au dernier chiffre du nombre : la borne s'arrête au rang demandé.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["2,34", "2,348"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 1 au dernier chiffre du nombre : la borne s'arrête au rang demandé."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as encadré au dixième : ici, on demande le centième.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["2,34", "2,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré au dixième : ici, on demande le centième."
+			}
+		}
+	]
+}

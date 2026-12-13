@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition validée._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : découpage et composition validés par David (« je valide »), les 5 recommandations comprises ·
-  **Prochaine action** : écrire la phase 0 du lot (11 modèles neufs et 8 publiés à compléter, liste dans
-  `questions/series-seconde-arithmetique-composition.py`, `A_COMPLETER`) et la soumettre à David · **En attente de David** :
-  rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun
-  (ouvert au premier fichier hors `docs/`).
+- **État** : découpage et composition validés ; phase 0 du lot (11 neufs, 8 publiés à compléter) proposée ·
+  **Prochaine action** : sur le « oui » de David, ouvrir le worktree, écrire le lot
+  (`questions/series-seconde-arithmetique.py`), specs, simulation, essai local · **En attente de David** : validation
+  de la phase 0 (section « Lot des modèles : phase 0 ») · **Pièges en cours** : modèle de chapitre en `draft`, lié à
+  aucune classe · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
 
 ---
 
@@ -80,8 +80,97 @@ Préparation : « Multiples, diviseurs, critères de divisibilité » (5e, 3e), 
 « multiples et diviseurs ») ; **4. oui** (`niveauxPreparation: ["5", "3"]`) ; **5. oui** (répartition gardée). Aucun
 verdict dans la page à cocher : la validation porte sur toute la composition.
 
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+**11 modèles neufs**, en brouillon, `grades: ['2']`, un point de 2de par modèle. Formes : **Cours** = 5 cartes à
+retourner (`courseCard`, chacune un modèle à part, non évaluable) et 4 vrai/faux ; **Méthodes** = choix **simple** de
+la démarche, sans calcul. Aucun neuf n'a de case d'écriture : les erreurs prévues sont les **pièges** des choix (vrai/faux
+et Méthodes), pas des messages de case. Chaque variation a un coup de pouce. Titres distincts des modèles de la prod.
+Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof). Rangement = nœud du
+point : 2-236, 2-418 → « multiples et diviseurs » ; 2-419 → « pair ou impair » ; 2-208 → « Proposition mathématique » ;
+2-215, 2-412 → « Quantificateurs et négation » ; 2-214, 2-411 → « Implication et équivalence » ; 2-212 →
+« Raisonnements ».
+
+**A. Multiples et diviseurs · Cours**
+
+1. C1 Carte « Multiples et diviseurs » : a multiple de b s'il existe un entier k tel que a = kb ; b diviseur de a,
+   b divise a ; reste nul dans la division euclidienne ; ℕ et ℤ ; 0 multiple de tout entier ; diviseurs par paires
+   (36 = 4 × 9). — 2-236
+2. C2 Vrai ou faux, 6 var. : « 0 est un multiple de 7 » (vrai) ; « 1 divise tout entier » (vrai) ; « −12 est un
+   multiple de 4 » (vrai) ; « si a est un multiple de b, alors b est un multiple de a » (faux) ; « 7 est un diviseur
+   de 7 » (vrai) ; « 2,5 × 4 = 10, donc 10 est un multiple de 2,5 » (faux : k et b entiers). ×2 — 2-418
+
+**B. Multiples et diviseurs · Méthodes**
+
+1. M1 « Quelle démarche ? » choix simple, 4 var. : 6n + 15 multiple de 3 → factoriser par 3 ; 1 001 multiple de 7 ?
+   → division euclidienne, reste nul ; 100 n'est pas un multiple de 7 → un reste non nul ; tous les diviseurs de 84
+   → tester de 1 à 9 (10² > 84), par paires. Pièges : vérifier sur quelques valeurs de n ; tester jusqu'à 84 / 2 ;
+   oublier le diviseur associé. ×3 — 2-236
+
+**C. Pair, impair · Cours** (2-419)
+
+1. C3 Carte « Pair, impair » : n = 2k, n = 2k + 1 ; de deux entiers consécutifs, l'un est pair ; pair + pair,
+   impair + impair, pair × entier sont pairs.
+2. C4 Vrai ou faux, 5 var. : somme de deux impairs impaire (faux) ; pair × entier pair (vrai) ; n(n + 1) toujours pair
+   (vrai) ; 2k + 1 impair pour tout entier k (vrai) ; 3n toujours impair (faux). ×2
+
+**D. Propositions · Cours** (2-208)
+
+1. C5 Carte « Proposition mathématique » : phrase vraie ou fausse ; « 3x + 1 », « résoudre … » n'en sont pas ;
+   variable (« soit n un entier ») ; « n est pair » ↔ « il existe un entier k tel que n = 2k ».
+
+**E. Pour tout, il existe, négation · Cours**
+
+1. C6 Carte « Pour tout, il existe, négation » : « pour tout » vraie pour chaque x, fausse dès un contre-exemple ;
+   « il existe » vraie dès qu'un x convient ; négation de x > a : x ⩽ a ; de « n est pair » : « n est impair » ; de
+   « pour tout x, P » : « il existe x tel que non P ». — 2-215
+2. C7 Vrai ou faux, 4 var. : un contre-exemple suffit à prouver fausse une « pour tout » (vrai) ; la vérifier sur
+   cinq exemples suffit à la prouver vraie (faux) ; un exemple suffit pour une « il existe » (vrai) ; négation de
+   x < 3 : x > 3 (faux). ×2 — 2-412
+
+**F. Réciproque et contraposée · Cours**
+
+1. C8 Carte « Réciproque et contraposée » : « si P, alors Q » ; réciproque « si Q, alors P » ; contraposée « si non Q,
+   alors non P » ; implication et contraposée vraies ou fausses ensemble ; réciproque d'une vraie parfois fausse
+   (multiple de 4 ⇒ pair). — 2-214
+2. C9 Vrai ou faux, 4 var. : réciproque d'une implication vraie toujours vraie (faux) ; implication et contraposée
+   ensemble (vrai) ; contraposée de « si P, alors Q » = « si Q, alors P » (faux) ; réciproque de « multiple de 4 ⇒
+   pair » vraie (faux). ×2 — 2-411
+
+**G. Contre-exemple, disjonction des cas · Méthodes** (2-212)
+
+1. M2 « Quelle démarche ? » choix simple, 4 var. : « pour tout réel x, x² ⩾ x » → un contre-exemple ; « pour tout
+   entier n, n² + n est pair » → disjonction des cas ; « il existe n tel que n² = 2n » → un exemple ; « pour tout
+   entier n, 2n + 1 est impair » → démonstration générale. Pièges : vérifier sur quelques valeurs ; chercher un
+   contre-exemple à une proposition vraie. ×3
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C2, C4, M1 ; partie 2 → C7, C9, M2.
+
+**Publiés à compléter (8)** : erreurs prévues sur leurs cases d'écriture (export, puis `update-published-questions.ts`
+lancé par David). Les cases à choix ou à ranger n'en demandent pas.
+
+- `83082954` (somme de deux multiples) : v0 y = am → ak (même entier), m (oubli de a), a + m ; v1 k + m → km,
+  ak + am (pas factorisé), k + am.
+- `ae8fc470` (carré d'un impair) : v0 4k → 2k (oubli du 2 de 2ab), k, 4k² ; v1 2k² + 2k → 4k² + 4k (pas divisé),
+  2k² + 4k (un seul terme divisé), k² + k (divisé par 4).
+- `76ada660` (multiple en Python) : v1 valeur de m en sortie (plus petit multiple de b ⩾ a) → a lui-même, le multiple
+  d'avant (m − b), le quotient.
+- `2806f748` (plus grand multiple ⩽ b) : v0 → m + a (un tour de trop), b, le quotient b // a.
+- `5bd3323d` (instruction conditionnelle) : v0 → résultat de l'autre branche ; v1 → tarif de la tranche voisine
+  (« < » lu « ⩽ » à 12 et 18 ans), tarif de la branche `else`.
+- `53c55b4a` (problèmes) : v0 → l'entier du milieu (somme / 3), le plus grand ; v1 → le plus petit des deux, somme / 2
+  (impair) ; v2 → un multiple de 2 seul, de 3 seul, dans l'intervalle.
+- `b0c57a57` (fraction irréductible) : v0 → simplifiée par 2^u seul, par 3^v seul, fraction renversée ; v1 → simplifiée
+  par r seul, par s seul, renversée.
+- `6cd78094` (disjonction des cas) : v1 (2k + 1)(k + 1) → (2k + 1)(2k + 2) (pas divisé), (k + 1)(2k + 2), (2k + 1)(k + 2).
+
+**Écarts à la composition validée**, corrigés ici : M1 disait « tester jusqu'à 9 (9² > 84) » ; or 9² = 81 < 84, c'est
+10² > 84 qui arrête. Le bilan de la partie 2 annonçait « trois vrai/faux » neufs : il n'y en a que deux (C7, C9), les
+deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 21 points relevés, ~50 modèles lus ; découpage et composition publiés sur une seule
   page.
 - 2026-12-13 : découpage et composition validés par David (« je valide »).
+- 2026-12-13 : 8 publiés à compléter réexportés et lus case par case ; phase 0 du lot proposée.
