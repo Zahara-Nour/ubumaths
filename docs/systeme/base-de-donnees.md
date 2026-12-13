@@ -962,7 +962,9 @@ Accès : on lit les messages des conversations dont on est participant, et ceux 
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
 chats de classe ; l'admin lit tout. Le fil d'un message du chat ne s'ouvre au modérateur que si ce
 message est signalé, et le prof ne supprime depuis un signalement qu'un message d'élève
-(`20261213092758`, T39). Le professeur ne modifie que des profils d'élèves, et ne lit pas
+(`20261213092758`, T39). Hors participation, prof et admin ne lisent directement que les chats de
+groupe, jamais une conversation à deux entre élèves, et le prof ne supprime ou ne marque qu'un
+message d'élève, partout (`20261213112931`, T41 et T42). Le professeur ne modifie que des profils d'élèves, et ne lit pas
 `audit_logs`, réservé à l'admin (même migration, T40 et L174). Un message que son destinataire a supprimé ne lui est plus ouvert,
 ni seul ni dans un fil (`20261128161241`). Un message que son expéditeur a supprimé ne quitte que ses
 envoyés et son fil : le destinataire le garde (`20261204224351`).
