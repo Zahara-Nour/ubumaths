@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 2 (rangement et contenu) à ouvrir._
+_Mis à jour le 2026-12-13, PR 2 (rangement et contenu) ouverte, audit sans finding bloquant._
 
-- **État** : brouillons créés en prod par David (4cdf6959 robot, 363058b7 lutin, 54fd68a7 tableur) ; migrations générées (rangement 20261213002020, contenu 20261213002024), tests d'intégration verts, rouges vidées · **Prochaine action** : PR 2 → merge → `migration list --linked` (nos 2 seules) → `db:migrate` → vérifier en prod → relecture de David dans `/dev/modeles` (brouillons `?noeud=` ; série de relecture pour les publiés) · **En attente** : rapport du `security-auditor` (lancé, à relire avant la PR ; à relancer s'il est perdu) ; David : rien avant `db:migrate` · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique-rangement`, `data/idees-6e-informatique-rangement`
+- **État** : brouillons créés en prod par David (4cdf6959 robot, 363058b7 lutin, 54fd68a7 tableur) ; migrations générées (rangement 20261213002020, contenu 20261213002024), tests d'intégration verts, rouges vidées · **Prochaine action** : PR 2 → merge → `migration list --linked` (nos 2 seules) → `db:migrate` → vérifier en prod → relecture de David dans `/dev/modeles` (brouillons `?noeud=` ; série de relecture pour les publiés) · **En attente de David** : rien avant `db:migrate` · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique-rangement`, `data/idees-6e-informatique-rangement`
 
 Page à cocher : https://claude.ai/artifact/4oxwtva7FgL8Fn1rzphoTP (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -69,3 +69,7 @@ Question d'accès de la migration : personne ne gagne d'accès, on range des mod
   rangement). Migrations générées : rangement (2 tags 6-195, tableur sans tag, nœud « Algorithmique >
   Préalgorithmique ») et contenu (+3 variations à a8ec4c14, +2 à 94d75415, 0 corrigée). Tests
   `migrations-rangement-tags` et `migrations-contenu-publie` verts ; 10 échecs avec les deux migrations vidées.
+- 2026-12-13 : `security-auditor` : aucun finding bloquant (écritures bornées aux 5 modèles, gardes de contenu
+  exact, variations ajoutées à la fin seulement, aucun accès gagné ni perdu). Non bloquants : verrou bref de
+  la coupure du trigger (borné par `lock_timeout`), rollback du rangement qui retire les tags sans revérifier
+  (gabarit commun). Index des fixtures laissé par lint-staged remis d'accord avec le commit.
