@@ -1,0 +1,47 @@
+{
+	"id": "a5d0401c-cec6-4a71-ad53-22d0f276d0d9",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > comparaison et encadrement",
+		"point": "TSPE-400"
+	},
+	"title": "Cours : théorèmes de comparaison et des gendarmes pour les fonctions",
+	"description": "Carte de cours : théorèmes de comparaison et des gendarmes pour les fonctions",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce les théorèmes de comparaison et le théorème des gendarmes pour les fonctions.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Comparaison** : si $f(x)\\geqslant g(x)$ pour $x$ assez grand et $\\displaystyle\\lim_{x\\to+\\infty}g(x)=+\\infty$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$.",
+					"Si $f(x)\\leqslant g(x)$ pour $x$ assez grand et $\\displaystyle\\lim_{x\\to+\\infty}g(x)=-\\infty$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=-\\infty$.",
+					"**Gendarmes** : si $g(x)\\leqslant f(x)\\leqslant h(x)$ pour $x$ assez grand et si $g$ et $h$ ont la même limite finie $\\ell$ en $+\\infty$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$.",
+					"Ces théorèmes valent aussi en $-\\infty$ et en un point $a$."
+				]
+			},
+			"hint": "Une fonction plus grande qu'une fonction qui tend vers $+\\infty$…"
+		},
+		{
+			"statement": "$g(x)\\leqslant f(x)\\leqslant h(x)$ et $g$, $h$ tendent vers $\\ell$ en $+\\infty$. Que conclure ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Comparaison** : si $f(x)\\geqslant g(x)$ pour $x$ assez grand et $\\displaystyle\\lim_{x\\to+\\infty}g(x)=+\\infty$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$.",
+					"Si $f(x)\\leqslant g(x)$ pour $x$ assez grand et $\\displaystyle\\lim_{x\\to+\\infty}g(x)=-\\infty$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=-\\infty$.",
+					"**Gendarmes** : si $g(x)\\leqslant f(x)\\leqslant h(x)$ pour $x$ assez grand et si $g$ et $h$ ont la même limite finie $\\ell$ en $+\\infty$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$.",
+					"Ces théorèmes valent aussi en $-\\infty$ et en un point $a$."
+				]
+			},
+			"hint": "La fonction $f$ est coincée entre deux gendarmes."
+		}
+	],
+	"testSpecs": []
+}

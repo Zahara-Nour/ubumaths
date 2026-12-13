@@ -1,0 +1,151 @@
+{
+	"migration": "supabase/migrations/20261213001713_questions_tspe_series_limites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "e74292a3-85c0-4dc7-accb-358c51e080dd",
+			"title": "Cours : limite d'une fonction en plus ou moins l'infini",
+			"fichier": "A1-cours-carte-limite-en-l-infini.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-397"]
+		},
+		{
+			"id": "3155628e-c887-4fcb-88a4-8ebe7ffb03cd",
+			"title": "Cours : vrai ou faux sur la limite d'une fonction à l'infini",
+			"fichier": "A2-cours-vrai-faux-limite-en-l-infini.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-572"]
+		},
+		{
+			"id": "c359ce23-16b9-4e01-bb29-e0244416cb78",
+			"title": "Cours : limite d'une fonction en un point, à gauche et à droite",
+			"fichier": "B1-cours-carte-limite-en-un-point.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "8862e724-c3fb-4ef6-8b86-337560844428",
+			"title": "Cours : vrai ou faux sur la limite en un point",
+			"fichier": "B2-cours-vrai-faux-limite-en-un-point.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "1623c603-831b-46a5-a8bd-5bfd90be3d50",
+			"title": "Cours : asymptotes parallèles aux axes",
+			"fichier": "C1-cours-carte-asymptotes.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-398"]
+		},
+		{
+			"id": "072cd561-b979-4a32-8824-864870671b84",
+			"title": "Cours : quelle asymptote donne cette limite",
+			"fichier": "C2-cours-quelle-asymptote.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-398"]
+		},
+		{
+			"id": "4be65e20-b3d5-4282-8f10-4755d78d2ea3",
+			"title": "Cours : limites des fonctions de référence",
+			"fichier": "D1-cours-carte-limites-des-fonctions-de-reference.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limites usuelles",
+			"points": ["TSPE-403"]
+		},
+		{
+			"id": "ab482f21-3026-469c-91d8-15cad268301c",
+			"title": "Cours : opérations sur les limites et formes indéterminées",
+			"fichier": "E1-cours-carte-operations-sur-les-limites.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "13b56c66-6128-4370-98c2-dc639ae87553",
+			"title": "Méthode : quelle méthode pour calculer cette limite",
+			"fichier": "F1-methode-quelle-methode-pour-cette-limite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "94444aff-600d-48f2-9356-1ae52d456c00",
+			"title": "Méthode : par quoi factoriser pour lever une forme indéterminée",
+			"fichier": "F2-methode-par-quoi-factoriser.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "a5defdbe-8c70-4b46-8fb7-307106c7d77f",
+			"title": "Méthode : les étapes d'un calcul de limite par encadrement",
+			"fichier": "F3-methode-encadrement-ranger-les-etapes.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "a5d0401c-cec6-4a71-ad53-22d0f276d0d9",
+			"title": "Cours : théorèmes de comparaison et des gendarmes pour les fonctions",
+			"fichier": "G1-cours-carte-comparaison-et-gendarmes.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-400"]
+		},
+		{
+			"id": "6c0ffedf-ff8f-4d13-8027-a17f60373ddf",
+			"title": "Cours : croissances comparées de l'exponentielle et des puissances",
+			"fichier": "H1-cours-carte-croissances-comparees.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-405"]
+		},
+		{
+			"id": "e7e9472d-38db-4586-8213-1a6779c57412",
+			"title": "Cours : choisir une limite par croissances comparées",
+			"fichier": "H2-cours-croissances-comparees-choisir-la-limite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-580"]
+		},
+		{
+			"id": "2264c9b4-89d3-4aaf-bfb7-95749ddab71d",
+			"title": "Limite en contexte : croissance logistique",
+			"fichier": "I1-probleme-croissance-logistique.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-581"]
+		},
+		{
+			"id": "d5dc0cd2-713f-45bc-80f9-318c15d4ad2b",
+			"title": "Limite en contexte : vitesse limite et charge d'un condensateur",
+			"fichier": "I2-probleme-vitesse-limite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-581"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
