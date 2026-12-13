@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après le `db:migrate`._
+_Mis à jour le 2026-12-13, relecture validée._
 
-- **État** : 21 brouillons en prod, rangés et tagués (vérifié) ; 10 publiés complétés · **Prochaine action** : après la
-  relecture validée, `publier-lot` (simulation), puis publication par David, puis fichier des séries ·
-  **En attente de David** : relecture dans `/dev/modeles?noeud=3&statut=draft` (21 modèles du chantier ; le 22e,
-  `27ac630c` « Relier une droite à sa fonction affine », est d'un autre chantier) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun.
+- **État** : 21 brouillons rangés, relecture validée (« je valide ») ; `publier-lot` en simulation : 21 passent ·
+  **Prochaine action** : après la publication, générer le fichier des séries (`questions/series-3e-calcul-litteral-fichier.py`,
+  gabarit `series-3e-thales-fichier.py`), simulation, essai local, PR · **En attente de David** :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/3-series-calcul-litteral --publier` depuis le dépôt
+  principal · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -191,3 +191,5 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
 - 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 21 brouillons rangés et tagués (2 « écriture simplifiée »
   3-012, 1 « opposé » 3-011, 5 « développement » 3-013, 4 « factorisation » 3-054, 4 + 4 « identités remarquables »
   3-016 / 3-058, 1 « variables et affectation » 3-047). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »). `publier-lot` en simulation : 21 brouillons passent le
+  contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
