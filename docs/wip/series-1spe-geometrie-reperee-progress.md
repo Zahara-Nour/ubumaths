@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : inventaire fait ; découpage et composition proposés sur une page à cocher · **Prochaine action** :
-  réponse de David (validations 1 et 2), puis phase 0 du lot · **En attente de David** : la page
-  https://claude.ai/artifact/6fLiMNfTRGN4z3J5KJtwkP et les six questions ci-dessous · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (journal sur `main` ; worktree au premier fichier hors `docs/`).
+- **État** : découpage et composition validés (« je valide tes recos ») ; phase 0 du lot proposée (15 neufs + erreurs
+  prévues de 21 publiés) · **Prochaine action** : réponse de David à la phase 0, puis worktree et générateur ·
+  **En attente de David** : la phase 0 ci-dessous · **Pièges en cours** : aucun · **Worktree / branche** : aucun
+  (journal sur `main` ; worktree au premier fichier hors `docs/`).
 
 ---
 
@@ -90,6 +90,104 @@ Applications, 6 q.) ; au-delà d'une dizaine (12 q.) : Vecteur normal · Applica
 6. Compléter les erreurs prévues des 21 publiés retenus dans le lot (règle du 2026-12-13) ? Je le fais, sauf avis
    contraire.
 
+## Réponse de David (validations 1 et 2, 2026-12-13)
+
+« Je valide tes recos » : les six recommandations sont retenues — deux parties (Q1) ; équation de cercle en un seul
+groupe (Q2) ; D2 et D3 (Q3) ; Méthode D1 (Q4) ; Préparation de 2de, `niveauxPreparation: ["2"]` (Q5) ; erreurs
+prévues des 21 publiés complétées dans le lot (Q6).
+
+## Lot des modèles : phase 0 (validation 3)
+
+**15 modèles neufs**, en brouillon, `grades: ['1_SPE']`, un point de 1re spé chacun, rangés sous le nœud de leur
+point (migration de rangement). Marqueur « question de cours » sur les Cours et les Méthodes ; **4 cartes**
+(`courseCard`, modèles à part, jamais en bilan). Chaque variation a un coup de pouce. Méthodes : choix simple ou
+étapes à ranger, sans calcul. Pas de variable `e`. Titres distincts de la prod (« Cours : », « Méthode : »).
+Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+Erreurs prévues : les cases à choix et à étapes n'en portent pas (leurs **pièges** sont les mauvais choix, chacun
+avec son explication dans la correction) ; D2 et D3, trois par case d'écriture.
+
+**A. Vecteur normal et équation de droite** (4)
+
+1. Carte : vecteur normal (non nul, orthogonal à un vecteur directeur) ; n⃗(a ; b) normal à ax + by + c = 0 ; une
+   droite de vecteur normal n⃗(a ; b) a une équation ax + by + c = 0 — 1SPE-327
+2. Cours : normal ou directeur ? (ax + by + c = 0 → n⃗(a ; b), u⃗(−b ; a) ; tout vecteur non nul colinéaire à n⃗ est
+   normal ; droites perpendiculaires ⇔ vecteurs normaux orthogonaux, parallèles ⇔ colinéaires ; pièges (b ; a),
+   (a ; c), (−b ; a)) — choix, 3 var. — 1SPE-417
+3. Méthode : quel vecteur normal prendre ? (perpendiculaire à (AB) par C → AB⃗ ; médiatrice de [AB] → AB⃗ et le
+   milieu ; hauteur issue de A → BC⃗ ; tangente en A au cercle de centre Ω → ΩA⃗ ; pièges AC⃗, un vecteur directeur) —
+   choix simple, 4 var. — 1SPE-330
+4. Méthode : équation par un point A et un vecteur normal n⃗ — étapes à ranger, 2 var. (AM⃗·n⃗ = 0 développé ; ou
+   ax + by + c = 0 puis c par A) — 1SPE-330
+
+**B. Projeté orthogonal** (4)
+
+1. Carte : H ∈ d et (MH) ⊥ d ; MH distance de M à d, la plus courte — 1SPE-328
+2. Cours : caractériser le projeté (H ∈ d et MH⃗·u⃗ = 0 ; H ∈ d et MH⃗ colinéaire à n⃗ ; M ∈ d ⇒ H = M ; pièges
+   MH⃗·n⃗ = 0, H ∈ d seul) — choix, 3 var. — 1SPE-328
+3. Méthode : coordonnées du projeté — étapes à ranger, 2 var. (perpendiculaire Δ puis système ; colinéarité de MH⃗
+   et n⃗ avec H ∈ d) — 1SPE-331
+4. Méthode : distance de M à d, que calculer ? (MH, H projeté ; pièges MA pour A quelconque de d, norme de n⃗,
+   distance OM) — choix simple, 2 var. — 1SPE-331
+
+**C. Équation de cercle** (4)
+
+1. Carte : ΩM² = r² ⇔ (x − a)² + (y − b)² = r² ; x² + y² + αx + βy + γ = 0 : cercle, point ou vide — 1SPE-329
+2. Cours : lire centre et rayon sur (x − a)² + (y − b)² = k (centre (a ; b), rayon √k ; (x + 2)² → −2 ; k < 0 →
+   aucun point ; pièges centre (−a ; −b), rayon k, rayon k/2) — choix, 3 var. — 1SPE-329
+3. Méthode : centre et rayon de x² + y² + αx + βy + γ = 0 — étapes à ranger, 2 var. (regrouper, compléter les deux
+   carrés, écrire (x − a)² + (y − b)² = k, conclure selon le signe de k) — 1SPE-419
+4. Méthode : équation du cercle, que calculer ? (centre et point → r² = ΩA² ; diamètre → milieu et AB²/4 ; centre
+   et tangente → distance du centre à la droite ; pièges r = ΩA², le milieu pris pour rayon) — choix simple,
+   3 var. — 1SPE-332
+
+**D. Configurations dans un repère** (3)
+
+1. Méthode : choisir un repère (carré → (A ; AB⃗, AD⃗), orthonormé ; rectangle 4 × 3 → unité 1, pas (A ; AB⃗, AD⃗) ;
+   triangle rectangle en A → origine A, axes sur les côtés de l'angle droit) — choix simple, 3 var. — 1SPE-437
+2. Problème, phare et bateau : émetteur en Ω de portée r, route droite d'équation donnée : coordonnées du point de
+   la route le plus proche (projeté), sa distance (valeur exacte), le bateau capte-t-il ? (choix) — 3 cases, 2 var.
+   (équation cartésienne ; route par deux points) — 1SPE-437. Erreurs : projeté pris au pied vertical (même
+   abscisse que Ω) ; distance au carré ; distance Ω-origine ; vecteur directeur pris pour normal.
+3. Problème, route tangente à un rond-point : rond-point de centre Ω, la route le touche en A : équation de la route
+   (vecteur normal ΩA⃗), puis l'abscisse du point où elle coupe l'axe des abscisses — 2 cases, 2 var. — 1SPE-437.
+   Erreurs : ΩA⃗ pris comme directeur (droite (ΩA)) ; droite passant par Ω ; signe de c ; ordonnée à l'origine
+   donnée pour l'abscisse.
+
+**Erreurs prévues des 21 publiés** (export de la prod → `update-published-questions.ts`, lancé par David) : trois
+par case d'écriture qui n'en a pas, rien d'autre ne change ; chaque erreur a sa spec `incorrect`.
+
+| Modèle                            | Cases sans erreur                | Erreurs prévues                                                                                                                                              |
+| --------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 71d10661 vecteur normal           | v1–v7                            | (−b ; a) directeur pris pour normal ; (b ; a) ; (a ; c) ou (m ; 1), (1 ; m) sur la réduite ; mauvais coefficient de colinéarité (k·a au lieu de k·b) ; signe |
+| e710f32f point et normal          | v1–v3                            | n⃗ pris pour directeur (bx − ay + … = 0) ; c de signe opposé ; droite passant par l'origine (c = 0) ; pente −b/a au lieu de −a/b (réduite)                   |
+| 518f7f0b perpendiculaire          | v1–v3                            | parallèle à d au lieu de perpendiculaire ; pente −m au lieu de −1/m ; pente 1/m ; droite qui ne passe pas par A (ordonnée de d gardée)                       |
+| 81811b59 hauteur                  | v1–v3                            | médiatrice (passe par le milieu) ; vecteur normal pris sur le mauvais côté (AB⃗ pour la hauteur issue de B) ; côté (AC) lui-même ; signe de c                |
+| c2add21a médiatrice               | v1–v3                            | droite par A (ou B) au lieu du milieu ; (AB) elle-même ; AB⃗ pris pour directeur ; pente −k/h inversée                                                       |
+| 9bea5ec2 projeté                  | v1–v3 (2 cases)                  | pied vertical (même abscisse que M) ; pied horizontal ; coordonnées échangées ; symétrique de M par rapport à d                                              |
+| f6c423de distance                 | v1–v3                            | MH² (sans racine) ; distance à un point de la droite (A) ;                                                                                                   | ax + by + c | sans diviser par √(a² + b²) |
+| 3a6583b5 cercle centre-rayon      | v1–v3                            | signes du centre inversés ; r au lieu de r² ; 2r                                                                                                             |
+| a6d7b414 centre et point          | v1–v4                            | signes inversés ; ΩA au lieu de ΩA² ; diamètre : AB² au lieu de AB²/4, centre A ; développée : carrés du centre oubliés                                      |
+| 60a428b9 centre et rayon          | v1–v4 (3 cases)                  | centre de signes inversés (+α/2) ; centre α au lieu de α/2 ; rayon r² ; rayon sans le terme constant (√(a² + b²)) ; v3 : coefficient de x² non divisé        |
+| 9f4c4a19 configuration            | v2, v3                           | y_J = 1/4 (BJ lu depuis C) ; IJ = √5/4 au lieu de IJ² ; IJ² = 1/2 − 1/4 (différences non élevées au carré)                                                   |
+| bbafb6dd synthèse                 | 4 cases (coordonnées de I, de H) | coordonnées échangées ; H = I ; projeté pris au pied vertical                                                                                                |
+| 64f54fc1 équidistants             | v1, v2                           | b au lieu de b/2 ; 2b ; −b² (signe) ; 2b²                                                                                                                    |
+| a98fd3cf cercle ∩ droite          | v1–v3                            | p − √(25 − d²) (la plus petite) ; p + 25 − d² (sans racine) ; p + d ; nombre : 2 quand tangente                                                              |
+| 8cbfcf4b parabole ∩ droite        | v1–v3                            | a·k + b·k + c ; la plus petite abscisse ; nombre 2 au lieu de 0 (sens de la parabole) ; 1                                                                    |
+| 36c21f21 directeur (2de)          | v1–v3                            | (a ; b) (normal) ; (b ; −a) mal lu ; (m ; 1) ; (1 ; p)                                                                                                       |
+| d8a958ba point et directeur (2de) | v1, v2                           | u⃗ pris pour normal (u1 x + u2 y + … = 0) ; signe de c ; y = x_A (v2)                                                                                        |
+| 7c0f1c1a cartésienne (2de)        | v2–v4                            | c de signe opposé ; coordonnées échangées ; mx + y + p = 0 ; dénominateur oublié                                                                             |
+| 718b7183 intersection (2de)       | v1–v3 (2 cases)                  | x seul juste, y calculé avec la mauvaise pente ; x = (p1 − p2)/(m1 − m2) (signe) ; coordonnées échangées                                                     |
+| 59f818c4 milieu (2de)             | v1–v3 (2 cases)                  | demi-différence ; somme sans diviser par 2 ; B = (A + I)/2 (v2) ; moitié de x_I                                                                              |
+| 576e8aed distance (2de)           | v1, v2                           | AB² sans racine ; différences non élevées au carré ; √(Δx + Δy)                                                                                              |
+
+Les messages se recopient de `question:specs` (« obtenu »). Une case où une erreur tombe sur la bonne réponse pour
+certains tirages : erreur écartée ou tirage borné, dit dans le journal.
+
+### Question (validation 3)
+
+Phase 0 telle que listée : 15 neufs (lettres A1 à D3) et les erreurs prévues des 21 publiés ?
+
 ## Historique
 
 - 2026-12-13 : chapitre pris, inventaire, page de composition publiée.
+- 2026-12-13 : découpage et composition validés ; phase 0 du lot proposée.
