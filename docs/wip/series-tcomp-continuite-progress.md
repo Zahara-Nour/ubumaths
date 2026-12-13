@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3943._
+_Mis à jour le 2026-12-13, après #3943 et `db:migrate`._
 
-- **État** : 13 brouillons en prod ; migration de rangement mergée (#3943), seule en attente en prod
-  · **Prochaine action** : après `db:migrate`, vérifier en prod (13 modèles rangés et tagués, trigger
-  `update_question_templates_updated_at` à `tgenabled = 'O'`) ; puis relecture des brouillons par David dans
-  `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** : `pnpm db:migrate`, puis relecture
-  · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** : aucun (retiré) ; le prochain
-  (fichier des séries) se crée depuis `origin/main`.
+- **État** : 13 brouillons en prod, rangés et tagués (vérifié) · **Prochaine action** : relecture → publication
+  par David ; puis fichier des séries `scripts/series/chapitres/T_COMP-continuite.json` (lignes `variations`),
+  simulation, essai local, `--publier` par David · **En attente de David** : relecture des 13 brouillons dans
+  `/dev/modeles?noeud=T_COMP&statut=draft` · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree /
+  branche** : aucun ; le prochain se crée depuis `origin/main`.
 
 ---
 
@@ -187,3 +186,4 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : #3934 mergée ; phase 0 validée ; 13 modèles écrits, vérifiés, essayés en local ; PR du lot.
 - 2026-12-13 : #3937 mergée ; 13 brouillons créés en prod par David ; migration de rangement, test rouge puis vert.
 - 2026-12-13 : #3943 mergée (rangement) ; `security-auditor` sans finding bloquant ; seule migration en attente en prod = la nôtre ; `db:migrate` à lancer par David.
+- 2026-12-13 : `db:migrate` joué par David ; vérifié en prod : 13 brouillons rangés, un point chacun, trigger `updated_at` réactivé (`O`).
