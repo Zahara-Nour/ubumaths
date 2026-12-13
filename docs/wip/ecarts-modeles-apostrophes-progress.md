@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant la PR._
+_Mis à jour le 2026-12-13, à l’ouverture de la PR._
 
 - **État** : générateurs corrigés, JSON régénérés, deux migrations de contenu (21 + 11 modèles) vertes au test d'intégration ; PR ouverte.
 - **Prochaine action** : CI verte → merge → `db:migrate` depuis `main` (migration list --linked avant) → vérifier en prod qu'aucun modèle ne garde `\'` → barrer V282, clore le lot.
