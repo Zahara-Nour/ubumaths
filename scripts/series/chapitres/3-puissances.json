@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": ["4"],
 	"niveauxPreparation": ["4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "9b336abc-be15-4662-90e3-4a21ff2e408d",
 			"title": "3e · Exposants négatifs · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "54ce45ab-588f-4cd3-a8b3-b94e0e1ab77e",
 			"title": "3e · Exposants négatifs · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -66,6 +69,7 @@
 			]
 		},
 		{
+			"id": "7639add8-6151-445b-b5d1-5c16e0606f07",
 			"title": "3e · Calculer avec des puissances · Cours",
 			"series_type": "course",
 			"notion": "Puissances : calculs",
@@ -95,6 +99,7 @@
 			]
 		},
 		{
+			"id": "520d43c4-bb3f-46a1-b6e6-61d3ad6ae0ff",
 			"title": "3e · Calculer avec des puissances · Méthodes",
 			"series_type": "methods",
 			"notion": "Puissances : calculs",
@@ -124,6 +129,7 @@
 			]
 		},
 		{
+			"id": "b28ddbc9-246a-4a00-9fec-619f3ad6cffb",
 			"title": "3e · Calculer avec des puissances · Applications",
 			"series_type": "applications",
 			"notion": "Puissances : calculs",
@@ -165,6 +171,7 @@
 			]
 		},
 		{
+			"id": "86f5c28e-5854-432f-bd39-99a1753d9cfb",
 			"title": "3e · Puissances de 10 · Applications",
 			"series_type": "applications",
 			"notion": "puissances de 10",
@@ -206,6 +213,7 @@
 			]
 		},
 		{
+			"id": "ae299870-6727-4d8a-96ca-684c32723665",
 			"title": "3e · Puissances · Bilan",
 			"series_type": "review",
 			"notion": "Nombres et calculs",
@@ -313,6 +321,7 @@
 			]
 		},
 		{
+			"id": "9228dfb6-2a77-4b09-b32a-5dcfff425681",
 			"title": "3e · Notation scientifique · Cours",
 			"series_type": "course",
 			"notion": "notation scientifique",
@@ -342,6 +351,7 @@
 			]
 		},
 		{
+			"id": "bcdf2b08-1b28-4e16-a804-c0bebc1dce9e",
 			"title": "3e · Notation scientifique · Méthodes",
 			"series_type": "methods",
 			"notion": "notation scientifique",
@@ -371,6 +381,7 @@
 			]
 		},
 		{
+			"id": "0433605d-f813-489c-b3ed-c6f2fd21f7de",
 			"title": "3e · Notation scientifique · Applications",
 			"series_type": "applications",
 			"notion": "notation scientifique",
@@ -394,6 +405,7 @@
 			]
 		},
 		{
+			"id": "f67a598d-87ac-46a6-8506-54ffbd5d53e5",
 			"title": "3e · Problèmes et notation scientifique · Méthodes",
 			"series_type": "methods",
 			"notion": "notation scientifique",
@@ -417,6 +429,7 @@
 			]
 		},
 		{
+			"id": "745007ca-04ce-41df-8b1e-c50b66966c42",
 			"title": "3e · Problèmes et notation scientifique · Problèmes",
 			"series_type": "problems",
 			"notion": "notation scientifique",
@@ -458,6 +471,7 @@
 			]
 		},
 		{
+			"id": "eb1b677a-7752-4647-8d33-94240d3440a4",
 			"title": "3e · Notation scientifique · Bilan",
 			"series_type": "review",
 			"notion": "notation scientifique",
@@ -553,6 +567,7 @@
 			]
 		},
 		{
+			"id": "56f34a4e-37d9-4671-afc1-9c991225d8e0",
 			"title": "3e · Préparation · Puissances d'exposant positif",
 			"section": "Préparation",
 			"items": [
@@ -595,6 +610,7 @@
 			]
 		},
 		{
+			"id": "97fa1c32-7377-40db-8ed0-76df2467e993",
 			"title": "3e · Préparation · Inverse d'un nombre",
 			"section": "Préparation",
 			"items": [

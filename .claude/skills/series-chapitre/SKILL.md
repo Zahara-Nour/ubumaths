@@ -175,7 +175,13 @@ Pièges propres à ces modèles :
   séries « absentes du chapitre (diffusion ratée) » (3e fractions, 2026-12-13). Une série que la copie locale vide
   (modèles absents en local) s'ôte de la copie.
 - Bloc ```python : jamais `{{eval:…}}` dedans (il rend du LaTeX dans le code), écrire `0.{{p}}`.
-- `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …`.
+- `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …` (de même `pnpm question:specs`, sans `-s` : dans une boucle
+  qui grepe la sortie, le refus passe pour un « OK » ; lire le code de sortie).
+- Aperçu d'un brouillon local avec `pnpm voir` : la page prof (`/dashboard/teacher/contenu/templates/<id>/apercu`)
+  rend 404 sur un brouillon ; prendre `/dashboard/admin/questions/<id>/preview --compte admin` (Puissances, 2026-12-13).
+- Essai local avec `--modeles-par-titre` : un titre partagé avec un modèle d'un autre niveau (« Puissances : bases
+  cachées », 2de et 3e) désigne en local celui qui existe, refusé pour son niveau ; l'ôter de la copie, la prod
+  vérifie les vrais ids.
 - `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») : écarter ±1 des tirages ou
   écrire les signes avec des `{{if}}`.
 - Tableau de valeurs de plus de 4 colonnes : sur petit téléphone, le changement de signe sort de l'écran.
