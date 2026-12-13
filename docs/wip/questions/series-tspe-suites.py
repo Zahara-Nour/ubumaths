@@ -1003,7 +1003,20 @@ ajouter('K2-probleme-limite-d-une-somme-geometrique', modele(
     ' versements qui diminuent', shared={'blankDefaults': {'acceptDecimal': True}}, delay=90))
 
 
+def sans_barre(x):
+    """Les chaînes brutes r'…\\'…' gardent la barre oblique devant l'apostrophe : on la retire
+    (sans ce filtre, 32 modèles publiés montraient « d\\'un » aux élèves, écart V282)."""
+    if isinstance(x, str):
+        return x.replace("\\'", "'")
+    if isinstance(x, list):
+        return [sans_barre(v) for v in x]
+    if isinstance(x, dict):
+        return {k: sans_barre(v) for k, v in x.items()}
+    return x
+
+
 def ecrire(nom, m):
+    m = sans_barre(m)
     os.makedirs(DOSSIER, exist_ok=True)
     chemin = os.path.join(DOSSIER, nom + '.json')
     # Garder l'id écrit en tête par create-questions --publier, s'il existe

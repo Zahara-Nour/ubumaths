@@ -16,7 +16,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Laquelle de ces phrases est la définition de « la suite $(u_n)$ tend vers $+\\infty$ » ?\n\n```choix\n- tout intervalle $[A\\,;+\\infty[$ contient tous les termes $u_n$ à partir d\\'un certain rang\n- tout intervalle $[A\\,;+\\infty[$ contient au moins un terme $u_n$\n- tout intervalle $[A\\,;+\\infty[$ contient tous les termes $u_n$, dès $u_0$\n- il existe un intervalle $[A\\,;+\\infty[$ qui contient tous les termes $u_n$ à partir d'un certain rang\n```",
+			"statement": "Laquelle de ces phrases est la définition de « la suite $(u_n)$ tend vers $+\\infty$ » ?\n\n```choix\n- tout intervalle $[A\\,;+\\infty[$ contient tous les termes $u_n$ à partir d'un certain rang\n- tout intervalle $[A\\,;+\\infty[$ contient au moins un terme $u_n$\n- tout intervalle $[A\\,;+\\infty[$ contient tous les termes $u_n$, dès $u_0$\n- il existe un intervalle $[A\\,;+\\infty[$ qui contient tous les termes $u_n$ à partir d'un certain rang\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -26,14 +26,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Aussi grand que soit $A$, les termes finissent par être tous au-dessus de $A$ : **tout** intervalle $[A\\,;+\\infty[$, **tous** les termes, **à partir d\\'un certain rang** (qui dépend de $A$).",
+					"Aussi grand que soit $A$, les termes finissent par être tous au-dessus de $A$ : **tout** intervalle $[A\\,;+\\infty[$, **tous** les termes, **à partir d'un certain rang** (qui dépend de $A$).",
 					"« Au moins un terme » ne suffit pas : $u_n=n$ pour $n$ pair et $u_n=0$ sinon ne tend pas vers $+\\infty$."
 				]
 			},
 			"hint": "Deux mots comptent : « tout » intervalle, et « tous les termes à partir d'un certain rang »."
 		},
 		{
-			"statement": "Laquelle de ces phrases est la définition de « la suite $(u_n)$ tend vers $-\\infty$ » ?\n\n```choix\n- tout intervalle $]-\\infty\\,;A]$ contient tous les termes $u_n$ à partir d\\'un certain rang\n- tout intervalle $]-\\infty\\,;A]$ contient au moins un terme $u_n$\n- tout intervalle $]-\\infty\\,;A]$ contient tous les termes $u_n$, dès $u_0$\n- il existe un intervalle $]-\\infty\\,;A]$ qui contient tous les termes $u_n$ à partir d'un certain rang\n```",
+			"statement": "Laquelle de ces phrases est la définition de « la suite $(u_n)$ tend vers $-\\infty$ » ?\n\n```choix\n- tout intervalle $]-\\infty\\,;A]$ contient tous les termes $u_n$ à partir d'un certain rang\n- tout intervalle $]-\\infty\\,;A]$ contient au moins un terme $u_n$\n- tout intervalle $]-\\infty\\,;A]$ contient tous les termes $u_n$, dès $u_0$\n- il existe un intervalle $]-\\infty\\,;A]$ qui contient tous les termes $u_n$ à partir d'un certain rang\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -43,8 +43,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Aussi petit que soit $A$, les termes finissent par être tous au-dessous de $A$ : **tout** intervalle $]-\\infty\\,;A]$, **tous** les termes, **à partir d\\'un certain rang**.",
-					"« Il existe un intervalle » dit seulement que la suite est majorée à partir d\\'un certain rang."
+					"Aussi petit que soit $A$, les termes finissent par être tous au-dessous de $A$ : **tout** intervalle $]-\\infty\\,;A]$, **tous** les termes, **à partir d'un certain rang**.",
+					"« Il existe un intervalle » dit seulement que la suite est majorée à partir d'un certain rang."
 				]
 			},
 			"hint": "Deux mots comptent : « tout » intervalle, et « tous les termes à partir d'un certain rang »."

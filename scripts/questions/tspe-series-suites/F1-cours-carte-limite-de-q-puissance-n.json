@@ -21,7 +21,7 @@
 			"variables": [],
 			"correction": {
 				"steps": [
-					"Soit $q$ un réel. Pour la suite $(q^n)$ :\n\n- si $q>1$, $\\lim\\limits_{n\\to+\\infty}q^n=+\\infty$ ;\n- si $q=1$, la suite est constante, égale à $1$ ;\n- si $-1<q<1$, $\\lim\\limits_{n\\to+\\infty}q^n=0$ ;\n- si $q\\leqslant -1$, la suite n\\'a pas de limite."
+					"Soit $q$ un réel. Pour la suite $(q^n)$ :\n\n- si $q>1$, $\\lim\\limits_{n\\to+\\infty}q^n=+\\infty$ ;\n- si $q=1$, la suite est constante, égale à $1$ ;\n- si $-1<q<1$, $\\lim\\limits_{n\\to+\\infty}q^n=0$ ;\n- si $q\\leqslant -1$, la suite n'a pas de limite."
 				]
 			},
 			"hint": "Il y a quatre cas : au-delà de $1$, égal à $1$, entre $-1$ et $1$, et au-dessous."
@@ -31,7 +31,7 @@
 			"variables": [],
 			"correction": {
 				"steps": [
-					"Soit $q$ un réel. Pour la suite $(q^n)$ :\n\n- si $q>1$, $\\lim\\limits_{n\\to+\\infty}q^n=+\\infty$ ;\n- si $q=1$, la suite est constante, égale à $1$ ;\n- si $-1<q<1$, $\\lim\\limits_{n\\to+\\infty}q^n=0$ ;\n- si $q\\leqslant -1$, la suite n\\'a pas de limite."
+					"Soit $q$ un réel. Pour la suite $(q^n)$ :\n\n- si $q>1$, $\\lim\\limits_{n\\to+\\infty}q^n=+\\infty$ ;\n- si $q=1$, la suite est constante, égale à $1$ ;\n- si $-1<q<1$, $\\lim\\limits_{n\\to+\\infty}q^n=0$ ;\n- si $q\\leqslant -1$, la suite n'a pas de limite."
 				]
 			},
 			"hint": "Essaie $q=2$, $q=0{,}5$, $q=-0{,}5$ et $q=-2$."

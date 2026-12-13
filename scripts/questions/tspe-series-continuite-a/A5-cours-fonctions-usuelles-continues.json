@@ -27,7 +27,7 @@
 			"correction": {
 				"steps": [
 					"Les polynômes, la fonction exponentielle et la valeur absolue sont continues sur $\\mathbb{R}$.",
-					"$x\\mapsto\\dfrac{1}{x}$ n\\'est pas définie en $0$ et $x\\mapsto\\sqrt{x}$ ne l\\'est pas pour $x<0$ : elles ne sont pas continues sur $\\mathbb{R}$ (elles le sont sur leur ensemble de définition)."
+					"$x\\mapsto\\dfrac{1}{x}$ n'est pas définie en $0$ et $x\\mapsto\\sqrt{x}$ ne l'est pas pour $x<0$ : elles ne sont pas continues sur $\\mathbb{R}$ (elles le sont sur leur ensemble de définition)."
 				]
 			},
 			"hint": "Pour chaque fonction, demande-toi d'abord si elle est définie en tout réel, puis si sa courbe se trace sans lever le crayon."
@@ -43,8 +43,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$x^2+1$ ne s\\'annule jamais : $x\\mapsto\\dfrac{1}{x^2+1}$ est continue sur $\\mathbb{R}$, comme $x\\mapsto\\mathrm{e}^{-x}$ et $x\\mapsto|x-3|$.",
-					"$x\\mapsto\\dfrac{1}{x-2}$ n\\'est pas définie en $2$, et $x\\mapsto\\sqrt{x-1}$ ne l\\'est pas pour $x<1$."
+					"$x^2+1$ ne s'annule jamais : $x\\mapsto\\dfrac{1}{x^2+1}$ est continue sur $\\mathbb{R}$, comme $x\\mapsto\\mathrm{e}^{-x}$ et $x\\mapsto|x-3|$.",
+					"$x\\mapsto\\dfrac{1}{x-2}$ n'est pas définie en $2$, et $x\\mapsto\\sqrt{x-1}$ ne l'est pas pour $x<1$."
 				]
 			},
 			"hint": "Pour chaque fonction, demande-toi d'abord si elle est définie en tout réel, puis si sa courbe se trace sans lever le crayon."

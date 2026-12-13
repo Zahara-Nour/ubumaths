@@ -21,18 +21,18 @@
 			"variables": [],
 			"correction": {
 				"steps": [
-					"La suite $(u_n)$ **converge vers le réel $\\ell$** si tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$ à partir d\\'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$.",
+					"La suite $(u_n)$ **converge vers le réel $\\ell$** si tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$ à partir d'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$.",
 					"Cette limite est unique. Une suite qui ne converge pas est dite **divergente**."
 				]
 			},
-			"hint": "Pense à un intervalle ouvert autour de $\\ell$, aussi petit que l\\'on veut."
+			"hint": "Pense à un intervalle ouvert autour de $\\ell$, aussi petit que l'on veut."
 		},
 		{
 			"statement": "Que signifie « la suite $(u_n)$ est divergente » ?",
 			"variables": [],
 			"correction": {
 				"steps": [
-					"La suite $(u_n)$ **converge vers le réel $\\ell$** si tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$ à partir d\\'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$.",
+					"La suite $(u_n)$ **converge vers le réel $\\ell$** si tout intervalle ouvert contenant $\\ell$ contient tous les termes $u_n$ à partir d'un certain rang. On note $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$.",
 					"Cette limite est unique. Une suite qui ne converge pas est dite **divergente**."
 				]
 			},
