@@ -78,6 +78,9 @@ const RELATIVE_TOLERANCE = 1e-9;
  */
 const SAMPLE_VALUES = [1.37, -0.83, 2.61, 0.53, -1.71, 7.19, -5.83, 0.29, 13.23, -11.47];
 
+/** Borne technique du facteur simple (pas une règle de métier : 60 reste reconnu) */
+const MAX_SIMPLE_FACTOR = 1e6;
+
 /** Nom d'une vraie lettre (latine, ou grecque nommée) : ni « ° » ni autre symbole */
 const LETTER = /^[a-zA-Z]+$/;
 
@@ -270,6 +273,8 @@ function isSimpleFactor(k: number): boolean {
 	const size = Math.abs(k);
 	if (close(size, 0) || close(size, 1)) return false;
 	const whole = size > 1 ? size : 1 / size;
+	// Au-delà, l'écart toléré par `close` dépasse l'écart entre deux entiers
+	if (whole > MAX_SIMPLE_FACTOR) return false;
 	return close(whole, Math.round(whole));
 }
 

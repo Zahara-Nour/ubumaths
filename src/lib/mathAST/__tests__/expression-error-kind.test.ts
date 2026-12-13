@@ -136,7 +136,9 @@ describe('guessExpressionErrorKind — nombre en facteur', () => {
 		expect(guessExpressionErrorKind('5x', '6x')).toBeNull();
 		expect(guessExpressionErrorKind('3x^3', '4x^3')).toBeNull();
 		expect(guessExpressionErrorKind('\\pi x', 'x')).toBeNull();
-		// Entier sans plafond, inverse d'entier, signe libre
+		// Très grand rapport : « entier » n'y veut plus rien dire à la tolérance près
+		expect(guessExpressionErrorKind('1000000000.4x', 'x')).toBeNull();
+		// Entier sans plafond de métier, inverse d'entier, signe libre
 		expect(guessExpressionErrorKind('60x', '5x')).toEqual({ kind: 'numeric-factor' });
 		expect(guessExpressionErrorKind('\\frac{3}{y^3}', '\\frac{27}{y^3}')).toEqual({
 			kind: 'numeric-factor'
