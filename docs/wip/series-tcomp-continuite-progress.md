@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, avant la première PR._
+_Mis à jour le 2026-12-13, après #3934._
 
-- **État** : composition validée (38 séries), questions 1 à 3 « oui » ; phase 0 du lot (13 modèles) proposée ·
-  **Prochaine action** : PR d'outil « variations retenues » (`versLigneSerie`), puis, phase 0 validée, écriture
-  du lot · **En attente de David** : validation de la phase 0 · **Pièges en cours** : ln n'est vu qu'au ch. 4 ·
-  **Worktree / branche** : `../ubumaths-wt-series-tcomp-continuite`, `feat/series-variations-retenues` (outil).
+- **État** : outil « variations retenues » mergé (#3934) ; lot de 13 modèles écrit et vérifié, PR du lot ouverte
+  · **Prochaine action** : PR mergée → David crée les brouillons en prod (`create-questions --publier`, chemin
+  absolu du worktree), puis migration de rangement · **En attente de David** : création des brouillons en prod
+  après le merge · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** :
+  `../ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-lot`.
 
 ---
 
@@ -146,7 +147,31 @@ admin et prof).
 Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, B1 ; partie 2 → C1, D1 ;
 partie 3 → F2, F3, G1, H1, H2, H3.
 
+## Outil « variations retenues » (2026-12-13)
+
+PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`, `ecartsSerie` les compare ; skill
+`series-chapitre` § 5 à jour. `code-reviewer` sans finding.
+
+## Lot des modèles : écriture (2026-12-13)
+
+- Phase 0 validée par David (« je valide »).
+- Générateur `docs/wip/questions/series-tcomp-continuite.py` → `scripts/questions/tcomp-series-continuite/` :
+  **13** modèles, tous `T_COMP`, brouillons. Titres vérifiés absents de la prod.
+- Écart à la phase 0 : F1 et F2 portent TCOMP-228 (pas 229) et sont rangés sous « fonctions composées » :
+  `migration-rangement.ts` veut le point sur le nœud ou sur sa notion, et TCOMP-229 est sous « opérations sur
+  les dérivées » (F3, qui mêle produit et quotient, y reste avec TCOMP-229).
+- Rangement : A1, A2 « asymptotes » ; B1 « Limites de fonctions » ; C1 « Généralités > variations » ; D1
+  « encadrement d'une solution » ; E1 « fonction réciproque » ; F1, F2 « fonctions composées » ; F3 « opérations
+  sur les dérivées » ; G1 « variations et extremums » ; H1, H2, H3 « Fonction exponentielle > équations et
+  inéquations ».
+- Vérifié : `question:specs` 13/13 importables, sans avertissement ; `create-questions` en simulation : 13 à
+  créer ; créés en base locale (copie, scratchpad) ; aperçus admin vus (`pnpm voir`, serveur du worktree) : A1
+  (carte), C1 (étapes à ranger sous un tableau), G1 (tableau à 8 cases), H3, F3 : 0 erreur de console.
+- Pièges : une case d'intervalle demande `shared.blankDefaults.answerKind: 'intervalles'` (sinon `bad_form` sur
+  la bonne réponse) ; messages d'erreurs prévues recopiés tels que `question:specs` les « obtient ».
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 3 validées (« oui ») ; phase 0 du lot proposée ; PR d'outil « variations retenues ».
+- 2026-12-13 : #3934 mergée ; phase 0 validée ; 13 modèles écrits, vérifiés, essayés en local ; PR du lot.

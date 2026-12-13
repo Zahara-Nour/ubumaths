@@ -1,0 +1,279 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TCOMP-231"
+	},
+	"title": "Dresser le tableau de variation complet, limites comprises (sans ln)",
+	"description": "Tableau de variation complet (x₀, signes de f′, limites, extremum, flèches) de e^(x − a) + e^(a − x), c + k e^(−(x − a)²), c + k/(x² + 1) : aucune forme indéterminée, sans ln",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{x{{eval:-a;+}}}+\\mathrm{e}^{ {{a}}-x}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variation de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?{{a}}, +inf\n\nsign: f'(x)\n  -inf,{{a}}: ?-\n  {{a}}: z\n  {{a}},+inf: ?+\n\nvariation: f(x)\n  -inf: ?+inf, top\n  {{a}}: ?2, bottom\n  +inf: ?+inf, top\n  -inf,{{a}}: ?flèche\n  {{a}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "En $x={{a}}$, les deux exponentielles valent $\\mathrm{e}^{0}=1$ : $f({{a}})=1+1$.",
+							"label": "Une seule exponentielle"
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\mathrm{e}^{x{{eval:-a;+}}}-\\mathrm{e}^{ {{a}}-x}$ ; $f'(x)>0\\iff\\mathrm{e}^{x{{eval:-a;+}}}>\\mathrm{e}^{ {{a}}-x}\\iff x{{eval:-a;+}}>{{a}}-x\\iff x>{{a}}$ : $f$ décroît puis croît, minimum $f({{a}})=\\textcolor{{{color:primary.0}}}{2}$.",
+					"En $+\\infty$ comme en $-\\infty$, l'une des deux exponentielles tend vers $+\\infty$ et l'autre vers $0$ : $f(x)$ tend vers $\\textcolor{{{color:primary.0}}}{+\\infty}$."
+				]
+			},
+			"hint": "Factorise $f'(x)$ et cherche où elle change de signe ; pour les limites, une exponentielle $\\mathrm{e}^{-X}$ tend vers $0$ quand $X$ tend vers $+\\infty$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}+{{k}}\\,\\mathrm{e}^{-\\left(x{{eval:-a;+}}\\right)^{2}}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variation de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?{{a}}, +inf\n\nsign: f'(x)\n  -inf,{{a}}: ?+\n  {{a}}: z\n  {{a}},+inf: ?-\n\nvariation: f(x)\n  -inf: ?{{c}}, bottom\n  {{a}}: ?{{eval:c+k}}, top\n  +inf: ?{{c}}, bottom\n  -inf,{{a}}: ?flèche\n  {{a}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"message": "$f({{a}})={{c}}+{{k}}\\,\\mathrm{e}^{0}$ : n'oublie pas la constante ${{c}}$.",
+							"label": "Constante oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\times\\left(-2(x{{eval:-a;+}})\\right)\\mathrm{e}^{-\\left(x{{eval:-a;+}}\\right)^{2}}$ ; l'exponentielle est positive, donc $f'(x)$ a le signe de $-(x{{eval:-a;+}})$ : positive avant ${{a}}$, négative après.",
+					"Maximum $f({{a}})={{c}}+{{k}}=\\textcolor{{{color:primary.0}}}{ {{eval:c+k}} }$.",
+					"En $\\pm\\infty$, $\\left(x{{eval:-a;+}}\\right)^2$ tend vers $+\\infty$, donc $\\mathrm{e}^{-\\left(x{{eval:-a;+}}\\right)^{2}}$ tend vers $0$ : $f(x)$ tend vers $\\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			},
+			"hint": "Factorise $f'(x)$ et cherche où elle change de signe ; pour les limites, une exponentielle $\\mathrm{e}^{-X}$ tend vers $0$ quand $X$ tend vers $+\\infty$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}+\\dfrac{ {{k}} }{x^{2}+1}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variation de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?0, +inf\n\nsign: f'(x)\n  -inf,0: ?+\n  0: z\n  0,+inf: ?-\n\nvariation: f(x)\n  -inf: ?{{c}}, bottom\n  0: ?{{eval:c+k}}, top\n  +inf: ?{{c}}, bottom\n  -inf,0: ?flèche\n  0,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"message": "$f(0)={{c}}+\\dfrac{ {{k}} }{0+1}$ : n'oublie pas la constante ${{c}}$.",
+							"label": "Constante oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-\\dfrac{ {{eval:2*k}}x}{\\left(x^2+1\\right)^2}$ a le signe de $-x$ : positive avant $0$, négative après.",
+					"Maximum $f(0)={{c}}+{{k}}=\\textcolor{{{color:primary.0}}}{ {{eval:c+k}} }$.",
+					"En $\\pm\\infty$, $x^2+1$ tend vers $+\\infty$, donc $\\dfrac{ {{k}} }{x^2+1}$ tend vers $0$ : $f(x)$ tend vers $\\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			},
+			"hint": "Dérive $\\dfrac{1}{v}$ : $\\left(\\dfrac{1}{v}\\right)'=-\\dfrac{v'}{v^2}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "e^{x−1} + e^{1−x}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1", "-", "+", "+\\infty", "↘", "2", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule exponentielle en a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1", "-", "+", "+\\infty", "↘", "1", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $x = 1$, les deux exponentielles valent $\\mathrm{e}^{0}=1$ : $f\\left( 1 \\right) = 1 + 1$."
+			}
+		},
+		{
+			"description": "Limite 0 en −∞",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1", "-", "+", "0", "↘", "2", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 + 2e^{−(x+2)²}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"c": "3",
+				"k": "2"
+			},
+			"answers": ["-2", "+", "-", "3", "↗", "5", "↘", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"c": "3",
+				"k": "2"
+			},
+			"answers": ["-2", "-", "+", "3", "↗", "5", "↘", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"c": "3",
+				"k": "2"
+			},
+			"answers": ["-2", "+", "-", "3", "↗", "2", "↘", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(-2)=3+2\\,\\mathrm{e}^{0}$ : n'oublie pas la constante $3$."
+			}
+		},
+		{
+			"description": "1 + 4/(x² + 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "1",
+				"k": "4"
+			},
+			"answers": ["0", "+", "-", "1", "↗", "5", "↘", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite +∞",
+			"variationIndex": 2,
+			"variables": {
+				"c": "1",
+				"k": "4"
+			},
+			"answers": ["0", "+", "-", "+\\infty", "↗", "5", "↘", "+\\infty"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

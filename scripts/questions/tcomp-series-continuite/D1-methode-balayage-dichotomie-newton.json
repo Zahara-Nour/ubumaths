@@ -1,0 +1,173 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TCOMP-235"
+	},
+	"title": "Méthode : balayage, dichotomie ou Newton ?",
+	"description": "Reconnaître la méthode d'approximation décrite : balayage, dichotomie, Newton",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche une valeur approchée de la solution $\\alpha$ de $f(x)=0$, où $f$ est continue et strictement croissante. Quelle méthode est décrite ?\n\n« On calcule $f(x)$ de $0{,}1$ en $0{,}1$ et on repère où le signe change, puis on recommence au pas de $0{,}01$ sur l'intervalle trouvé. »\n\n```choix\n- la méthode de balayage\n- la méthode de dichotomie\n- la méthode de Newton\n- le théorème des valeurs intermédiaires seul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On avance à pas réguliers : c'est le balayage. Chaque passage gagne une décimale."
+				]
+			},
+			"hint": "Balayage : on avance par petits pas ; dichotomie : on coupe en deux ; Newton : on suit une tangente."
+		},
+		{
+			"statement": "On cherche une valeur approchée de la solution $\\alpha$ de $f(x)=0$, où $f$ est continue et strictement croissante. Quelle méthode est décrite ?\n\n« On calcule $f$ au milieu de l'intervalle et on garde la moitié où $f$ change de signe ; on recommence. »\n\n```choix\n- la méthode de dichotomie\n- la méthode de balayage\n- la méthode de Newton\n- le théorème des valeurs intermédiaires seul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On coupe l'intervalle en deux à chaque étape : c'est la dichotomie. L'amplitude est divisée par 2 à chaque fois."
+				]
+			},
+			"hint": "Balayage : on avance par petits pas ; dichotomie : on coupe en deux ; Newton : on suit une tangente."
+		},
+		{
+			"statement": "On cherche une valeur approchée de la solution $\\alpha$ de $f(x)=0$, où $f$ est continue et strictement croissante. Quelle méthode est décrite ?\n\n« Depuis un point de la courbe, on suit la tangente jusqu'à l'axe des abscisses, et on recommence depuis l'abscisse obtenue. »\n\n```choix\n- la méthode de Newton\n- la méthode de balayage\n- la méthode de dichotomie\n- le théorème des valeurs intermédiaires seul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suit la tangente : c'est la méthode de Newton, qui demande la dérivée de $f$ et converge très vite."
+				]
+			},
+			"hint": "Balayage : on avance par petits pas ; dichotomie : on coupe en deux ; Newton : on suit une tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "balayage",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dichotomie",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Newton",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : TVI",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dichotomie",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : balayage",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Newton",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : TVI",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Newton",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : balayage",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dichotomie",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : TVI",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
