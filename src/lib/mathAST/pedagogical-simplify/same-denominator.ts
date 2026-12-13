@@ -175,7 +175,10 @@ function scaledNumerator(
 	const written = isSum(numerator) ? parentheses(numerator) : numerator;
 	// Un nombre seul devant : `2(x + 1)`, `2x`
 	if (missing.length === 0) return multiply(multiplier, written, 'implicit');
-	return multiply(written, multiplier, style);
+	// Juxtaposés seulement contre une parenthèse (`x(x + 2)`) ; sinon un × :
+	// `x^2 \times x`, jamais `x^2 x` (revue Opus)
+	const beside = written.type === 'delimiter' || multiplier.type === 'delimiter';
+	return multiply(written, multiplier, beside ? 'implicit' : 'cross');
 }
 
 // =============================================================================

@@ -7,8 +7,8 @@
  * moteur pédagogique n'avait rien à en dire (chantier fusion-moteurs, ADR 0007 :
  * « ce qu'on ne sait pas expliquer, on ne le fait pas »).
  *
- * Le critère est celui du domaine (`domainChange`) : remplacer A/A par 1 ne
- * perd aucune valeur. `x/x` et `(arctan(x) − 1)/(arctan(x) − 1)` restent : leur
+ * Le critère est celui du domaine (`domainChange`) : le quotient seul a le
+ * domaine de 1. `x/x` et `(arctan(x) − 1)/(arctan(x) − 1)` restent : leur
  * simplification change le domaine, elle passe par la condition (« Simplifier
  * pour … », `under-condition.ts`). `(x² + 1)/(x² + 1)`, `eˣ/eˣ` : `tidy` ou les
  * règles de puissances les simplifient déjà, ils n'arrivent pas jusqu'ici.
@@ -17,7 +17,7 @@
  */
 
 import type { MathNode } from '../types';
-import { number } from '../factory';
+import { number, opposite } from '../factory';
 import { nodesEqual } from '../pattern/match';
 import { findNodes, mapNodeTopDown } from '../transforms';
 import { domainChange } from '../tidy';
@@ -25,6 +25,7 @@ import { toLatex } from '../latex-generator';
 import { evaluate } from '../eval/evaluate';
 import { getVariables } from '../eval/substitute';
 import { unwrapGrouping } from './expand-format';
+import { magnitudeOfNegative } from './expand-order';
 import type { MakeStep } from './reduce-steps';
 import type { PedagogicalSimplifyStep } from './types';
 
@@ -97,7 +98,11 @@ function inverseRangeReason(denominator: MathNode): string | null {
 	if (shift === null) return null;
 	// f(u) − c = 0 ⇔ f(u) = c ; f(u) + c = 0 ⇔ f(u) = −c
 	const target = node.type === 'subtraction' ? shift : -shift;
-	const targetLatex = node.type === 'subtraction' ? toLatex(node.right) : `-${toLatex(node.right)}`;
+	// La valeur c écrite par un nœud, jamais par concaténation : `+ (−2)` donne 2, pas `--2`
+	const shifted = unwrapGrouping(node.right);
+	const targetLatex = toLatex(
+		node.type === 'subtraction' ? shifted : (magnitudeOfNegative(shifted) ?? opposite(shifted))
+	);
 	const values = `$${toLatex(call)}$ est toujours entre $${range.lowLatex}$ et $${range.highLatex}$`;
 	if (target > range.high) return `${values}, et $${targetLatex} > ${range.highLatex}$`;
 	if (target < range.low) return `${values}, et $${targetLatex} < ${range.lowLatex}$`;
@@ -115,7 +120,9 @@ function cancelTitle(denominator: MathNode): string {
 
 /**
  * Les quotients A/A dont le dénominateur ne s'annule jamais, remplacés par 1,
- * une étape chacun. Le domaine de `node` ne change pas : c'est le critère.
+ * une étape chacun. Le quotient est jugé SEUL : il est défini partout où 1
+ * l'est, donc A ne s'annule jamais (revue Opus : dans `x/x + 1/x`, le 1/x
+ * d'à côté garde le domaine entier, mais x s'annule).
  */
 export function cancelNonVanishingQuotients(
 	node: MathNode,
@@ -130,7 +137,7 @@ export function cancelNonVanishingQuotients(
 				n.type === 'division' &&
 				nodesEqual(unwrapGrouping(n.numerator), unwrapGrouping(n.denominator)) &&
 				getVariables(n.denominator).size > 0 &&
-				keepsDomain(current, n)
+				definedEverywhere(n)
 		)[0];
 		if (quotient === undefined || quotient.type !== 'division') break;
 		const one = number('1');
@@ -143,9 +150,8 @@ export function cancelNonVanishingQuotients(
 	return { result: current, steps };
 }
 
-/** Remplacer ce quotient par 1 ne change pas le domaine de l'expression. */
-function keepsDomain(whole: MathNode, quotient: MathNode): boolean {
-	const replaced = mapNodeTopDown(whole, (n) => (n === quotient ? number('1') : n));
-	const lost = domainChange(whole, replaced);
+/** Le quotient seul a le domaine de 1 : son dénominateur ne s'annule jamais. */
+function definedEverywhere(quotient: MathNode): boolean {
+	const lost = domainChange(quotient, number('1'));
 	return lost !== null && lost.length === 0;
 }

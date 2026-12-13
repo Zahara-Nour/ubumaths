@@ -14,7 +14,8 @@
 import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { createStepFactory, generatePedagogicalSimplifySteps } from '../pipeline';
+import { cancelNonVanishingQuotients } from '../nonzero-quotient';
 import { simplifiedKeepingDomain } from '../keep-domain';
 import { simplifyWithCondition } from '../under-condition';
 
@@ -87,6 +88,15 @@ describe('2 — une somme de fractions au même dénominateur', () => {
 		);
 	});
 
+	it('1/x + x² : le produit du numérateur s’écrit avec ×, jamais x²x', () => {
+		const [first] = engine('\\frac{1}{x}+x^2').steps.filter(
+			(step) => step.rule === 'same-denominator'
+		);
+		expect(toLatex(first.globalAfter ?? first.after)).toBe(
+			'\\dfrac{x^2 \\times x}{x} + \\dfrac{1}{x}'
+		);
+	});
+
 	it('plus long réuni : x + 1/x reste', () => {
 		expect(kept('x+\\frac{1}{x}')).toBeNull();
 	});
@@ -125,6 +135,24 @@ describe('4 — A/A vaut 1 quand A ne s’annule jamais', () => {
 		const [step] = engine('\\frac{\\arctan(x)-2}{\\arctan(x)-2}').steps;
 		expect(step.description).toContain('ne s');
 		expect(step.description).toContain('2 > \\frac{\\pi}{2}');
+	});
+
+	// Le quotient est jugé seul : le 1/x d'à côté ne garantit pas x ≠ 0 au quotient (revue Opus)
+	it.each(['\\frac{x}{x}+\\frac{1}{x}', '\\frac{x^2}{x^2}+\\frac{1}{x}'])(
+		'%s : aucune étape « ne s’annule jamais »',
+		(input) => {
+			const steps = engine(input).steps;
+			expect(steps.map((step) => step.rule)).not.toContain('quotient-nonzero-self');
+			expect(steps.some((step) => step.description.includes('annule jamais'))).toBe(false);
+		}
+	);
+
+	// Appelé directement : dans le pipeline, `tidy` a déjà écrit `arctan(x) − 2`
+	it('arctan(x) + (−2) : la valeur atteinte s’écrit 2, sans double signe', () => {
+		const input = parseLatex('\\frac{\\arctan(x)+(-2)}{\\arctan(x)+(-2)}');
+		const { steps } = cancelNonVanishingQuotients(input, createStepFactory());
+		expect(steps[0]?.description).toContain('$2 > \\frac{\\pi}{2}$');
+		expect(steps[0]?.description).not.toContain('-\\left');
 	});
 
 	it.each(['\\frac{\\arctan(x)-1}{\\arctan(x)-1}', '\\frac{x}{x}'])(
