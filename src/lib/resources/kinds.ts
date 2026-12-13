@@ -43,7 +43,10 @@ export const RESOURCE_KINDS = [
 	'python_exercise',
 	'python_notebook',
 	'construction',
-	'document'
+	'document',
+	// Un exercice BLOCS (`blockly_exercises`) : cité par un travail à faire, il
+	// arrive dans « Mon travail » (ADR 0053, mon-travail PR 4).
+	'blockly_exercise'
 ] as const;
 
 export type ResourceKind = (typeof RESOURCE_KINDS)[number];

@@ -39,6 +39,7 @@
 	import MathouNewsCard from '#lib/components/mathoux/MathouNewsCard.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
@@ -280,7 +281,11 @@
 		<MathouNewsCard news={mathouNews} />
 	{:else if currentInstance}
 		<!-- Saisie : entraînement seulement, jamais en contrôle → sa page d'origine -->
-		<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0" />
+		<div class="flex items-center gap-2">
+			<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0" />
+			<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+			<EasyReadingToggle />
+		</div>
 		<div class="space-y-2">
 			<p class="text-sm text-muted-foreground" data-testid="typing-position">
 				Question {position + 1} / {round.length}

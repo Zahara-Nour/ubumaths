@@ -25,8 +25,9 @@
 	import MySelect from '#lib/components/MySelect.svelte';
 	import RichTextEditor from '#lib/components/rich-text/RichTextEditor.svelte';
 	import CitedWorksheets from '#lib/components/journal/CitedWorksheets.svelte';
-	import { citedWorksheets } from '#lib/journal/homework-citations.ts';
-	import type { ClassDistribution } from '#lib/types/journal.ts';
+	import CitedBlocks from '#lib/components/journal/CitedBlocks.svelte';
+	import { citedBlocklyExercises, citedWorksheets } from '#lib/journal/homework-citations.ts';
+	import type { ClassBlocklyState, ClassDistribution } from '#lib/types/journal.ts';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
@@ -76,9 +77,6 @@
 	 * au moment de l'envoi (`getMarkdown`), pas par une liaison : la liaison
 	 * markdown de l'éditeur attend 150 ms après la dernière frappe, un clic sur
 	 * « Enregistrer » dans ce délai perdrait les derniers caractères.
-	 *
-	 * ⚠️ TRANSITOIRE : un contenu encore en HTML (écrit avant le chantier
-	 * cahier-ubumark) est chargé comme HTML, puis enregistré en markdown.
 	 */
 	const lessonContent = initialData.entry?.lessonContent || '';
 	let lessonEditor: ReturnType<typeof RichTextEditor> | null = $state(null);
@@ -192,6 +190,37 @@
 		}
 	}
 
+	// --- Exercices Blocs cités (mon-travail PR 4) ------------------------------
+	/** État de chaque exercice cité pour la classe (id en minuscules) ; absent : pas encore lu. */
+	let blocklyStates = $state<Record<string, ClassBlocklyState>>({
+		...initialData.citedBlocklyStates
+	});
+	/** Exercices déjà demandés : une lecture en échec n'est pas relancée à chaque frappe. */
+	const requestedBlocks = new Set<string>();
+
+	/** Lit l'état des exercices Blocs cités qu'on ne connaît pas encore. */
+	async function refreshBlocklyStates() {
+		const unknown = [
+			...new Set(Object.values(homeworkTexts).flatMap((text) => citedBlocklyExercises(text)))
+		]
+			.filter((id) => !(id in blocklyStates) && !requestedBlocks.has(id))
+			.slice(0, 50);
+		if (unknown.length === 0) return;
+		for (const id of unknown) requestedBlocks.add(id);
+		try {
+			const res = await fetch('/api/teacher/journal/cited-blocks', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ classId: data.classData.id, exerciseIds: unknown })
+			});
+			if (!res.ok) return;
+			const body = (await res.json()) as { states: Record<string, ClassBlocklyState> };
+			blocklyStates = { ...blocklyStates, ...body.states };
+		} catch {
+			// Information d'appoint : la ligne s'enregistre de toute façon
+		}
+	}
+
 	/**
 	 * Aujourd'hui, en date ISO, pour distinguer une échéance passée.
 	 *
@@ -238,8 +267,8 @@
 		// suffit d'avoir déplacé le cours ou ajouté des vacances depuis. La
 		// laisser absente du menu la ferait retomber sur le placeholder, et
 		// l'enregistrement suivant écraserait silencieusement la date. On
-		// l'affiche donc, signalée — le serveur la refusera en la nommant, et le
-		// professeur saura laquelle corriger.
+		// l'affiche donc, signalée : inchangée, le serveur la garde et le redit
+		// dans un avertissement (E105) ; posée sur une autre ligne, il la refuse.
 		const connues = new Set(options.map((o) => o.value));
 		// Le menu est tronqué à trente dates, la règle ne l'est pas : une échéance
 		// au-delà de la dernière proposée peut être un vrai jour de cours, que le
@@ -314,6 +343,7 @@
 		}));
 		homeworkTexts = Object.fromEntries(homeworkItems.map((h) => [h.key, h.content]));
 		distributions = { ...distributions, ...data.citedDistributions };
+		blocklyStates = { ...blocklyStates, ...data.citedBlocklyStates };
 	}
 
 	// --- Programme travaillé : bilan en lecture seule --------------------------
@@ -350,6 +380,7 @@
 		);
 		scheduleCoverage();
 		void refreshDistributions();
+		void refreshBlocklyStates();
 	}
 
 	// --- Pastilles automatiques et bilan après une pause de frappe (PR 4) -------
@@ -811,6 +842,14 @@
 								bind:choices={homeworkItems[index].choices}
 								onopened={(worksheetId, list) =>
 									(distributions = { ...distributions, [worksheetId]: list })}
+							/>
+
+							<CitedBlocks
+								content={homeworkTexts[homework.key] ?? homework.content}
+								classId={data.classData.id}
+								states={blocklyStates}
+								onopened={(exerciseId) =>
+									(blocklyStates = { ...blocklyStates, [exerciseId]: 'open' })}
 							/>
 
 							<div class="space-y-2">

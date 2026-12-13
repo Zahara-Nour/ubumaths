@@ -40,6 +40,7 @@
 	import { TILE_CARD_HEIGHT } from '#lib/components/questions/tile-card.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import SeriesStartScreen, { type StartHint } from './SeriesStartScreen.svelte';
 	import { seriesSummary } from './series-summary.ts';
@@ -469,6 +470,8 @@
 								>
 									<!-- « Quitter » : la page d'où la série a été lancée (panier, « Mes séries ») -->
 									<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0 ml-0" />
+									<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+									<EasyReadingToggle />
 									<span class="text-lg font-semibold" data-testid="classroom-position">
 										{positionLabel(step)}
 									</span>

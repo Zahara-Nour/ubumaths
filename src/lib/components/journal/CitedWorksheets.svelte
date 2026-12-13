@@ -66,7 +66,12 @@
 				body: JSON.stringify({ classId, worksheetId })
 			});
 			if (!response.ok) {
-				toaster.error(OPEN_ERROR);
+				// Un refus (400) dit pourquoi, par ex. un sujet d'évaluation pas encore
+				// passé (L188) ; le reste garde le message générique.
+				const body = (await response.json().catch(() => ({}))) as { error?: unknown };
+				const raison =
+					response.status === 400 && typeof body.error === 'string' ? body.error : OPEN_ERROR;
+				toaster.error(raison);
 				return;
 			}
 			const body = (await response.json()) as { distributions: ClassDistribution[] };

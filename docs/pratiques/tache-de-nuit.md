@@ -49,6 +49,7 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 | 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, puis WebKit à part, sous garde), puis les rouges de chaque partie une seconde fois | serveur de dev, base locale |
 | 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`                                                | les fichiers seulement      |
 | 4. Failles                 | `gh api …/dependabot/alerts`, `gh pr list` ; le lundi : `pnpm audit --fix`, `pnpm install`, `gh pr create`                      | `gh` connecté, réseau       |
+| 5. Docs à revérifier       | `pnpm docs:a-reverifier --json --max 10`                                                                                        | les fichiers seulement      |
 
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
   poussée sur `main` (`docs(ecarts): preuves vertes de la nuit…`). C'est le **seul** commit de la
@@ -136,11 +137,22 @@ Vérifications à l'écran : 812 verts, 1 rouge, 2 instables, 40 sautés
 Gardes de doc : 3 vertes
 
 Failles : 23 ouvertes (19 graves) · PR des failles : #3702 en cours
+
+Docs à revérifier : 48 (code modifié après leur date verifie:)
+  systeme/geometrie/README.md — revérifiée le 2026-12-08, 71 fichiers modifiés depuis
+  …
+  … et 38 autres
 ```
 
 La ligne « Failles » : `PR des failles : #n verte | rouge | en cours | ouverte cette nuit
 (auto-merge | à relire : …) | aucune`. Les bilans écrits avant le 2026-12-05 n'ont pas ce champ
 (`failles`, facultatif) : ils restent lisibles.
+
+« Docs à revérifier » (étape 5, 2026-12-13) : les docs dont le code a changé après leur date
+`verifie:`, les dix plus touchées et le total ([docs/README.md § Doc revérifiée](../README.md#doc-revérifiée--verifie)).
+C'est un **signal, jamais un rouge** : ni rouge nouveau, ni notification, ni tri du matin ; une
+commande en échec l'écrit « pas relevées : <cause> » dans le bilan, sans panne notifiée. Champ
+`reverifier`, facultatif : les bilans d'avant restent lisibles.
 
 La première nuit (aucune nuit d'avant), le bilan l'écrit en tête : « Première nuit : tout rouge
 compte comme nouveau. »

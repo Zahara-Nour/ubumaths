@@ -96,7 +96,9 @@ projetées, `20261209141211`), et les parties de `minesweeper_games`
 à leur joueur. `python_files` garde une policy `public` « `is_public` », mais une autre de ses
 policies appelle `is_file_assigned_to_student`, qu'`anon` ne peut plus exécuter : sa lecture par
 `anon` échoue (`permission denied for function`) ; seules des routes authentifiées la lisent.
-Pareil pour `achievements` (« actifs », mais une policy voisine lit `profiles`).
+`achievements` n'est pas lisible par `anon` : ses deux policies sont `TO authenticated`
+(`20261213094842`, écart L153, choix de David du 2026-12-13) ; un visiteur reçoit zéro ligne, sans
+erreur (garde `tests/integration/achievements-anon-rls.test.ts`).
 
 _Vérifié le 2026-12-08._
 
@@ -381,7 +383,8 @@ professeur ; l'écriture des modèles est admin. Un exercice est lu par son aute
 accès (`student_has_exercise_access` : par une ligne de fiche de sa déclinaison (`student_has_worksheet_line_access`, `20261204063208`) ou, depuis `20261126091954`,
 par une affectation hors fiche active posée par l'auteur, à lui ou à une classe dont il est membre
 actif ; détail dans [exercices.md](exercices.md#accès-rls-et-gardes)) ou par tous s'il est `is_public`. L'élève lit et écrit **ses**
-complétions et sa maîtrise ; depuis `20261012120000`, le professeur lit la maîtrise des élèves inscrits
+complétions (écriture gardée par `student_has_exercise_access(id, élève)`, même règle d'affectation
+depuis `20261213092758`) et sa maîtrise ; depuis `20261012120000`, le professeur lit la maîtrise des élèves inscrits
 dans une de ses classes, adhésion archivée comprise (`is_teacher_of_student`). Un exercice privé partagé par lien se lit par la RPC
 `SECURITY DEFINER` `get_exercise_by_share_token` (jeton exact, actif, non expiré), qui met à jour
 `last_accessed_at` et incrémente `exercise_share_tokens.access_count` (depuis `20261016100900`). Les séries : auteur, admin, et élève à qui elle est
@@ -464,6 +467,10 @@ point_id)`, CASCADE des deux côtés). RLS : l'auteur du modèle et l'admin ; ni
   `get_assessment_worksheet_for_student` (sujet passé, cité dans une séance publiée d'une classe
   active de l'appelant). `get_worksheet_by_share_token` refuse un sujet caché et rend
   `correction_visible` ; `get_class_journal_by_share_token` retire les sujets cachés du texte.
+- `is_unreleased_assessment_worksheet(uuid)` (`20261213093307`, `SECURITY DEFINER`, prof/admin
+  par `is_teacher_or_admin()`, sinon 42501) : vrai si la fiche est un sujet pas encore passé
+  (`assessment_release_at` > maintenant), booléen seul, ni date ni classe (L188, accès tranché par
+  David le 2026-12-13). Lue avant toute ouverture d'une fiche à une classe depuis le cahier.
 
 **Publier au fur et à mesure** ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)) :
 chaque contenu de chapitre a sa colonne `published_at`. Les policies élève testent
@@ -802,6 +809,11 @@ _Vérifié le 2026-12-08._
   `20261208180909_resources_series`, une branche `kind = 'series'` lit `series` (titre,
   description, `ARRAY[grade]`, auteur) — aucun accès nouveau, la RLS de `series` s'applique à
   l'appelant. Une série utilisée par un contrôle y figure deux fois (`series` et `assessment`).
+  `20261213084723_resources_blocs` (mon-travail PR 4) ajoute en fin de vue une branche
+  `kind = 'blockly_exercise'` qui lit `blockly_exercises` (titre, niveau en sous-titre, auteur,
+  `is_public` ; archivé → `status = 'archive'`) : aucun accès nouveau, la RLS de la table s'applique
+  à l'appelant (prof : les siens et les publics ; élève : les publics et ceux qu'on lui a donnés ;
+  jamais les solutions ni les cas cachés). La vue compte onze branches.
 - `get_series_items_for_launch(p_series_id)` (`20261208194742`, SECURITY DEFINER, anon et
   authenticated) : la **composition** (`items`) d'une série par son identifiant, clés d'une ligne
   PROJETÉES par la fonction (`templateId`, `quantity`, `delay`, `variations`, `choiceVariations`), rien d'autre (ni
@@ -820,7 +832,7 @@ qui lui est affectée (`student_can_read_evaluation`, archivée lisible depuis `
 
 Code : `src/lib/server/` (`evaluations.ts`, `evaluation-attempts.ts`, `test-mode.ts`), `src/routes/api/evaluations`, `src/routes/api/tests`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-13._
 
 ### Dictionnaire (mots mathématiques)
 
@@ -947,7 +959,10 @@ Deux systèmes distincts, à ne pas confondre :
 
 Accès : on lit les messages des conversations dont on est participant, et ceux qu'on a envoyés ou
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
-chats de classe ; l'admin lit tout. Un message que son destinataire a supprimé ne lui est plus ouvert,
+chats de classe ; l'admin lit tout. Le fil d'un message du chat ne s'ouvre au modérateur que si ce
+message est signalé, et le prof ne supprime depuis un signalement qu'un message d'élève
+(`20261213092758`, T39). Le professeur ne modifie que des profils d'élèves, et ne lit pas
+`audit_logs`, réservé à l'admin (même migration, T40 et L174). Un message que son destinataire a supprimé ne lui est plus ouvert,
 ni seul ni dans un fil (`20261128161241`). Un message que son expéditeur a supprimé ne quitte que ses
 envoyés et son fil : le destinataire le garde (`20261204224351`).
 

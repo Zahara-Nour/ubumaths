@@ -1,0 +1,334 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Problème : décider avec l'espérance d'une loi binomiale",
+	"description": "Espérance d'une loi binomiale en situation : défauts et coût moyen des retours, passagers présents et places vides, QCM au hasard et note moyenne avec pénalité",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une usine produit des pièces, dont ${{t}}\\,\\%$ sont défectueuses. Un client reçoit un lot de ${{n}}$ pièces (assimilé à ${{n}}$ tirages avec remise) et renvoie chaque pièce défectueuse ; chaque retour coûte ${{c}}$ € à l'usine. On note $X$ le nombre de pièces défectueuses du lot.\n\nNombre moyen de pièces défectueuses par lot : $?$\n\nCoût moyen des retours par lot, en euros : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "50|100|200"
+				},
+				{
+					"name": "t",
+					"expression": "2|4|5|10"
+				},
+				{
+					"name": "c",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*t*(100-t)/10000}}",
+							"message": "C'est la variance $n p \\left( 1 - p \\right)$ : l'espérance vaut $n p$.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{eval:n*(100-t)/100}}",
+							"message": "C'est le nombre moyen de pièces **conformes** : $X$ compte les défectueuses, $p={{eval:t/100;d}}$.",
+							"label": "1 − p"
+						},
+						{
+							"answer": "{{eval:t/100}}",
+							"message": "C'est $p$, pour une seule pièce : sur ${{n}}$ pièces, $E(X)=np$.",
+							"label": "p seul"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*n*t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*t/100}}",
+							"message": "C'est le nombre moyen de retours : multiplie par le coût ${{c}}$ € d'un retour.",
+							"label": "Coût oublié"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "C'est le coût d'un seul retour : il y en a ${{eval:n*t/100;d}}$ en moyenne.",
+							"label": "Un seul retour"
+						},
+						{
+							"answer": "{{eval:c*n}}",
+							"message": "Toutes les pièces ne sont pas renvoyées : seulement les défectueuses.",
+							"label": "Toutes les pièces"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}\\left({{n}}\\,;{{eval:t/100;d}}\\right)$, donc $E(X)={{n}}\\times{{eval:t/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:n*t/100;d}} }$.",
+					"Le coût est $C={{c}}X$, donc $E(C)={{c}}\\times E(X)=\\textcolor{{{color:primary.0}}}{{{eval:c*n*t/100;d}} }$ € par lot en moyenne."
+				]
+			},
+			"hint": "Identifie la loi binomiale $\\mathcal{B}(n\\,;p)$, puis utilise $E(X)=np$."
+		},
+		{
+			"statement": "Un avion a ${{n}}$ places ; la compagnie vend ${{n}}$ billets. Chaque passager se présente avec la probabilité ${{eval:t/100;d}}$, indépendamment des autres. On note $X$ le nombre de passagers qui se présentent.\n\nNombre moyen de passagers présents : $?$\n\nNombre moyen de places vides : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "100|150|200"
+				},
+				{
+					"name": "t",
+					"expression": "88|90|92|95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*t*(100-t)/10000}}",
+							"message": "C'est la variance $n p \\left( 1 - p \\right)$ : l'espérance vaut $n p$.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{eval:n*(100-t)/100}}",
+							"message": "C'est le nombre moyen d'**absents** : un présent a la probabilité ${{eval:t/100;d}}$.",
+							"label": "1 − p"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tous ne se présentent pas : en moyenne, $E(X)=np$.",
+							"label": "n"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:n*(100-t)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*t/100}}",
+							"message": "C'est le nombre moyen de présents : les places vides sont ${{n}}-X$.",
+							"label": "Présents"
+						},
+						{
+							"answer": "0",
+							"message": "En moyenne, des passagers manquent : $E({{n}}-X)={{n}}-E(X)$.",
+							"label": "Zéro"
+						},
+						{
+							"answer": "{{eval:n*t*(100-t)/10000}}",
+							"message": "C'est la variance $n p \\left( 1 - p \\right)$ : l'espérance vaut $n p$.",
+							"label": "Variance"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}\\left({{n}}\\,;{{eval:t/100;d}}\\right)$ : $E(X)={{n}}\\times{{eval:t/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:n*t/100;d}} }$.",
+					"Places vides : ${{n}}-X$, donc en moyenne ${{n}}-{{eval:n*t/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:n*(100-t)/100;d}} }$. D'où l'idée de vendre plus de billets que de places (la surréservation)."
+				]
+			},
+			"hint": "Identifie la loi binomiale $\\mathcal{B}(n\\,;p)$, puis utilise $E(X)=np$."
+		},
+		{
+			"statement": "Un QCM a ${{n}}$ questions, chacune avec ${{q}}$ réponses dont une seule juste. Un élève répond au hasard à chaque question. Une bonne réponse rapporte $1$ point, une mauvaise en retire ${{eval:r/2;d}}$. On note $X$ le nombre de bonnes réponses ; la note est $N=X-{{eval:r/2;d}}\\left({{n}}-X\\right)$.\n\nNombre moyen de bonnes réponses : $?$\n\nNote moyenne : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|40"
+				},
+				{
+					"name": "q",
+					"expression": "4|5"
+				},
+				{
+					"name": "r",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(q-1)/q}}",
+							"message": "C'est le nombre moyen de **mauvaises** réponses : $p=\\dfrac{1}{ {{q}} }$.",
+							"label": "1 − p"
+						},
+						{
+							"answer": "{{eval:n*(q-1)/q^2}}",
+							"message": "C'est la variance $n p \\left( 1 - p \\right)$ : l'espérance vaut $n p$.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{eval:1/q}}",
+							"message": "C'est $p$, pour une seule question : sur ${{n}}$ questions, $E(X)=np$.",
+							"label": "p seul"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:n/q-r/2*(n-n/q)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/q}}",
+							"message": "C'est $E(X)$ : les mauvaises réponses retirent des points.",
+							"label": "Pénalité oubliée"
+						},
+						{
+							"answer": "{{eval:n/q-r/2*n}}",
+							"message": "On ne retire des points que sur les ${{n}}-X$ mauvaises réponses, pas sur toutes.",
+							"label": "Toutes pénalisées"
+						},
+						{
+							"answer": "{{eval:n/q+r/2*(n-n/q)}}",
+							"message": "Une mauvaise réponse **retire** des points.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X\\sim\\mathcal{B}\\left({{n}}\\,;\\dfrac{1}{ {{q}} }\\right)$ : $E(X)=\\dfrac{ {{n}} }{ {{q}} }=\\textcolor{{{color:primary.0}}}{{{eval:n/q;d}} }$.",
+					"$E(N)=E(X)-{{eval:r/2;d}}\\left({{n}}-E(X)\\right)={{eval:n/q;d}}-{{eval:r/2;d}}\\times{{eval:n-n/q;d}}=\\textcolor{{{color:primary.0}}}{{{eval:n/q-r/2*(n-n/q);d}} }$.",
+					"La note moyenne est négative : répondre au hasard fait perdre des points en moyenne, c'est le but du point retiré."
+				]
+			},
+			"hint": "Identifie la loi binomiale $\\mathcal{B}(n\\,;p)$, puis utilise $E(X)=np$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n = 100, 5 %, 8 €",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "5",
+				"c": "8"
+			},
+			"answers": ["5", "40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "5",
+				"c": "8"
+			},
+			"answers": ["4{,}75", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance $n p \\left( 1 - p \\right)$ : l'espérance vaut $n p$."
+			}
+		},
+		{
+			"description": "Coût oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "5",
+				"c": "8"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "150 billets, 0,9",
+			"variationIndex": 1,
+			"variables": {
+				"n": "150",
+				"t": "90"
+			},
+			"answers": ["135", "15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Absents",
+			"variationIndex": 1,
+			"variables": {
+				"n": "150",
+				"t": "90"
+			},
+			"answers": ["15", "15"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Zéro place vide",
+			"variationIndex": 1,
+			"variables": {
+				"n": "150",
+				"t": "90"
+			},
+			"answers": ["135", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "20 questions, 4 réponses, −0,5",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"q": "4",
+				"r": "1"
+			},
+			"answers": ["5", "-2{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pénalité oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"q": "4",
+				"r": "1"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Toutes pénalisées",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"q": "4",
+				"r": "1"
+			},
+			"answers": ["5", "-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

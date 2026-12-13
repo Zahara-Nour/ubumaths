@@ -56,3 +56,29 @@ export async function assessmentMaskFor(
 
 	return (content) => stripWorksheetReferences(content, hidden);
 }
+
+/** Message de refus d'une fiche encore sujet d'une évaluation à venir (L188). */
+export const UNRELEASED_ASSESSMENT_REFUSAL =
+	'Cette fiche est le sujet d’une évaluation pas encore passée : elle pourra être ouverte après.';
+
+/**
+ * La fiche est-elle le sujet d'un encadré Évaluation pas encore passé, dans
+ * n'importe quelle classe (L188) ?
+ *
+ * Réservée au prof et à l'admin (`is_unreleased_assessment_worksheet`, booléen
+ * seul). Lecture en échec → exception : l'appelant refuse d'ouvrir plutôt que
+ * de montrer un sujet avant l'heure.
+ */
+export async function isUnreleasedAssessmentWorksheet(
+	supabase: SupabaseClient<Database>,
+	worksheetId: string
+): Promise<boolean> {
+	const { data, error } = await supabase.rpc('is_unreleased_assessment_worksheet', {
+		p_worksheet_id: worksheetId
+	});
+	if (error || typeof data !== 'boolean') {
+		logger.error('[journal-assessments] sujet illisible:', error?.message);
+		throw new Error('Sujet d’évaluation illisible');
+	}
+	return data;
+}

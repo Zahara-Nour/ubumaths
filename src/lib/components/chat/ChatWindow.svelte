@@ -67,6 +67,8 @@
 
 		return () => {
 			window.removeEventListener('resize', checkMobileView);
+			// Quitte les canaux chat-<id> et remet le store à zéro (écart L155)
+			void chatStore.cleanup();
 		};
 	});
 

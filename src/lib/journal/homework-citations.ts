@@ -2,11 +2,12 @@
  * Les fiches citées par un travail à faire (ADR 0053, « Fiche citée »)
  * ====================================================================
  *
- * Une ligne du cahier de texte qui cite une fiche met cette fiche dans
- * « Mon travail ». Son « fait » dépend de ce que la ligne contient :
+ * Une ligne du cahier de texte qui cite une fiche ou un exercice Blocs met ce
+ * contenu dans « Mon travail ». Son « fait » dépend de ce que la ligne contient :
  *
- * - elle ne fait QUE citer des fiches → « fait » automatique, quand l'élève a
- *   positionné les exercices de sa fiche (point 4) ;
+ * - elle ne fait QUE citer des fiches et des exercices Blocs → « fait »
+ *   automatique, quand l'élève a positionné les exercices de sa fiche (point 4)
+ *   et réussi chaque exercice Blocs (mon-travail PR 4) ;
  * - elle contient aussi du texte (« Finir … », « + exercices 12 et 13 p. 45 »)
  *   → l'élève coche lui-même, la carte montre l'avancement (points 5 et 8).
  *
@@ -42,6 +43,9 @@ export interface CitedWorksheet {
 /** Ressource qui n'est pas du travail : la pastille de programme. */
 const POINT_KIND = 'point';
 
+/** Les contenus dont le site sait dire « fait » : une ligne qui ne cite qu'eux est automatique. */
+const TRACKED_KINDS: ReadonlySet<string> = new Set(['worksheet', 'blockly_exercise']);
+
 /** Une lettre ou un chiffre, de toute langue : du texte que l'élève doit lire. */
 const TEXT_CHARACTER = /[\p{L}\p{N}]/u;
 
@@ -69,24 +73,33 @@ export function citedWorksheets(content: string | null | undefined): CitedWorksh
 	return [...byId].map(([worksheetId, numbers]) => ({ worksheetId, numbers }));
 }
 
+/** Les exercices Blocs cités par le texte d'une ligne (id en minuscules), dans l'ordre, sans doublon. */
+export function citedBlocklyExercises(content: string | null | undefined): string[] {
+	const ids = new Set<string>();
+	for (const reference of extractResourceReferences(content)) {
+		if (reference.kind === 'blockly_exercise') ids.add(reference.id.toLowerCase());
+	}
+	return [...ids];
+}
+
 /**
- * La ligne ne fait-elle que citer des fiches ?
+ * La ligne ne fait-elle que citer des fiches et des exercices Blocs ?
  *
- * Oui quand : elle cite au moins une fiche, aucune autre ressource (hors
+ * Oui quand : elle cite au moins l'un d'eux, aucune autre ressource (hors
  * pastilles de programme), et ce qui reste du texte, références retirées, n'a
  * ni lettre ni chiffre (ponctuation, puces, espaces seulement).
  */
 export function isCitationOnly(content: string | null | undefined): boolean {
 	if (!content) return false;
 
-	let citesWorksheet = false;
+	let citesTracked = false;
 	for (const match of content.matchAll(REFERENCE_REGEX)) {
 		const kind = match[1].toLowerCase();
 		if (kind === POINT_KIND) continue;
-		if (kind !== 'worksheet') return false;
-		citesWorksheet = true;
+		if (!TRACKED_KINDS.has(kind)) return false;
+		citesTracked = true;
 	}
-	if (!citesWorksheet) return false;
+	if (!citesTracked) return false;
 
 	return !TEXT_CHARACTER.test(content.replace(REFERENCE_REGEX, ''));
 }

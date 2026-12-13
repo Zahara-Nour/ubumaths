@@ -64,6 +64,7 @@
 	import BugReportFAB from '#lib/components/bug-reports/BugReportFAB.svelte';
 	import BugReportDialog from '#lib/components/bug-reports/BugReportDialog.svelte';
 	import FreezeReportPrompt from '#lib/components/bug-reports/FreezeReportPrompt.svelte';
+	import AchievementNotifications from '#lib/components/achievements/AchievementNotifications.svelte';
 	import {
 		setFreezePromptCallback,
 		setAutoReportCallback,
@@ -536,6 +537,11 @@
 		showSettings
 	/>
 </div>
+
+<!-- Succès débloqués en direct (élèves) : toast « Succès débloqué » (écart M61) -->
+{#if data.profile.role === 'student' && data.supabase && data.user}
+	<AchievementNotifications supabase={data.supabase} userId={data.user.id} />
+{/if}
 
 <!-- Bug Report FAB (visible on all dashboard pages, if enabled) -->
 {#if bugReportsConfigStore.fabEnabled}

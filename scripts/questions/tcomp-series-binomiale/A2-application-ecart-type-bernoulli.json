@@ -1,0 +1,308 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TCOMP-359"
+	},
+	"title": "Écart type d'une loi de Bernoulli",
+	"description": "Écart type σ(X) = √(p(1 − p)) d'une loi de Bernoulli : p décimal, p = 1/q en valeur exacte, dé en contexte (erreurs : variance, espérance, 1 − p)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit la loi de Bernoulli de paramètre $p={{p}}$.\n\nCalcule son écart type.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:j==1|0.1|{{if:j==2|0.2|{{if:j==3|0.8|0.9}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:j==1|0.9|{{if:j==2|0.8|{{if:j==3|0.2|0.1}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:j==1|0.09|{{if:j==2|0.16|{{if:j==3|0.16|0.09}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:j==1|0.3|{{if:j==2|0.4|{{if:j==3|0.4|0.3}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"message": "C'est la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{p}}",
+							"message": "C'est l'espérance $E \\left( X \\right) = p$ : l'écart type est $\\sqrt{p(1-p)}$.",
+							"label": "Espérance"
+						},
+						{
+							"answer": "{{q}}",
+							"message": "C'est $1 - p$, la probabilité de l'échec : l'écart type est $\\sqrt{p(1-p)}$.",
+							"label": "1 − p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sigma(X)=\\sqrt{p(1-p)}=\\sqrt{ {{p}}\\times{{q}} }=\\sqrt{ {{v}} }=\\textcolor{{{color:primary.0}}}{{{s}} }$."
+				]
+			},
+			"hint": "Pour une loi de Bernoulli de paramètre $p$ : $\\sigma(X)=\\sqrt{p(1-p)}$."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi de Bernoulli de paramètre $p=\\dfrac{1}{ {{q}} }$.\n\nDonne la valeur exacte de son écart type.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\sqrt{ {{eval:q-1}} }}{ {{q}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:q-1}} }{ {{eval:q*q}} }",
+							"message": "C'est la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "\\frac{1}{ {{q}} }",
+							"message": "C'est l'espérance $E \\left( X \\right) = p$ : l'écart type est $\\sqrt{p(1-p)}$.",
+							"label": "Espérance"
+						},
+						{
+							"answer": "\\frac{ {{eval:q-1}} }{ {{q}} }",
+							"message": "C'est $1 - p$, la probabilité de l'échec : l'écart type est $\\sqrt{p(1-p)}$.",
+							"label": "1 − p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sigma(X)=\\sqrt{\\dfrac{1}{ {{q}} }\\times\\dfrac{ {{eval:q-1}} }{ {{q}} }}=\\sqrt{\\dfrac{ {{eval:q-1}} }{ {{eval:q*q}} }}=\\textcolor{{{color:primary.0}}}{\\dfrac{\\sqrt{ {{eval:q-1}} }}{ {{q}} } }$."
+				]
+			},
+			"hint": "Pour une loi de Bernoulli de paramètre $p$ : $\\sigma(X)=\\sqrt{p(1-p)}$."
+		},
+		{
+			"statement": "On lance un dé équilibré à six faces. $X$ vaut $1$ si on obtient un nombre inférieur ou égal à ${{m}}$, et $0$ sinon.\n\nDonne la valeur exacte de l'écart type de $X$.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:m==1|\\frac{1}{6}|{{if:m==2|\\frac{1}{3}|\\frac{1}{2}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:m==1|\\frac{5}{6}|{{if:m==2|\\frac{2}{3}|\\frac{1}{2}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:m==1|\\frac{5}{36}|{{if:m==2|\\frac{2}{9}|\\frac{1}{4}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:m==1|\\frac{\\sqrt{5}}{6}|{{if:m==2|\\frac{\\sqrt{2}}{3}|\\frac{1}{2}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"message": "C'est la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{p}}",
+							"message": "C'est l'espérance $E \\left( X \\right) = p$ : l'écart type est $\\sqrt{p(1-p)}$.",
+							"label": "Espérance"
+						},
+						{
+							"answer": "{{w}}",
+							"message": "C'est $1 - p$, la probabilité de l'échec : l'écart type est $\\sqrt{p(1-p)}$.",
+							"label": "1 − p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi de Bernoulli de paramètre $p=\\dfrac{ {{m}} }{6}$ (${{m}}$ faces favorables sur $6$).",
+					"$\\sigma(X)=\\sqrt{p(1-p)}=\\sqrt{\\dfrac{ {{m}} }{6}\\times\\dfrac{ {{eval:6-m}} }{6}}=\\textcolor{{{color:primary.0}}}{{{s}} }$."
+				]
+			},
+			"hint": "Commence par le paramètre $p$ : combien de faces donnent le succès ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "p = 0,2 → 0,4",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance 0,16",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0{,}16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Espérance 0,2",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance $E \\left( X \\right) = p$ : l'écart type est $\\sqrt{p(1-p)}$."
+			}
+		},
+		{
+			"description": "1 − p = 0,8",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $1 - p$, la probabilité de l'échec : l'écart type est $\\sqrt{p(1-p)}$."
+			}
+		},
+		{
+			"description": "p = 1/4 → √3/4",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["\\frac{\\sqrt{3}}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance 3/16",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["\\frac{3}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Espérance 1/4",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance $E \\left( X \\right) = p$ : l'écart type est $\\sqrt{p(1-p)}$."
+			}
+		},
+		{
+			"description": "1 − p = 3/4",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $1 - p$, la probabilité de l'échec : l'écart type est $\\sqrt{p(1-p)}$."
+			}
+		},
+		{
+			"description": "m = 1 → √5/6",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{\\sqrt{5}}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance 5/36",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{5}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance $p \\left( 1 - p \\right)$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Espérance 1/6",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance $E \\left( X \\right) = p$ : l'écart type est $\\sqrt{p(1-p)}$."
+			}
+		},
+		{
+			"description": "m = 3 → 1/2",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

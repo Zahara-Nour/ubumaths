@@ -158,7 +158,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'student_has_exercise_access(p_exercise_id uuid, p_student_id uuid)': {
 		categorie: 'compte-appelant-ou-prof',
-		justification: 'garde p_student_id = auth.uid() ou is_teacher_or_admin (lot 5)'
+		justification:
+			'garde p_student_id = auth.uid() ou is_teacher_or_admin (lot 5) ; assignation de l’auteur seulement (L163)'
 	},
 	'check_daily_trade_limit(p_user_id uuid)': {
 		categorie: 'compte-appelant-ou-prof',
@@ -444,7 +445,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'get_message_context_for_moderation(p_message_id uuid, p_before_count integer)': {
 		categorie: 'prof',
-		justification: 'is_teacher_or_admin'
+		justification: 'is_teacher_or_admin ; message signalé seulement, 50 au plus (T39)'
 	},
 	'get_next_export_counter(p_class_id uuid, p_export_date date)': {
 		categorie: 'prof',
@@ -540,7 +541,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'review_report(p_report_id uuid, p_new_status text, p_review_notes text, p_delete_message boolean)':
 		{
 			categorie: 'prof',
-			justification: 'is_teacher_or_admin'
+			justification: 'is_teacher_or_admin ; suppression : message d’élève, sauf admin (T39)'
 		},
 	'set_riddle_of_the_day(p_riddle_id uuid, p_date date, p_selected_by uuid)': {
 		categorie: 'prof',
@@ -856,6 +857,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'prof',
 		justification:
 			'is_teacher_or_admin() sinon 42501 ; rend des NOMBRES par ligne (coches, élèves actifs arrivés au plus tard à l’échéance), aucun nom (mon-travail PR 1)'
+	},
+	'is_unreleased_assessment_worksheet(p_worksheet_id uuid)': {
+		categorie: 'prof',
+		justification:
+			'is_teacher_or_admin() sinon 42501 ; rend un booléen seul (sujet d’évaluation pas encore passé), ni date ni classe (L188)'
 	},
 	'get_series_items_for_launch(p_series_id uuid)': {
 		categorie: 'non-personnel',

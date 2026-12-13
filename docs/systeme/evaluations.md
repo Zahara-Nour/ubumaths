@@ -183,7 +183,11 @@ Le plein écran du navigateur (`src/lib/utils/browser-fullscreen.ts`) n'est dema
 Contrôle blanc, de la Course et d'un contrôle ; quitter la page en sort. Un lien ouvert directement
 n'y entre pas tout seul ; sur iPhone (pas d'API pour une page), le calque seul. Les cases de réponse
 sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks`,
-[questions.md](questions.md)). _Vérifié le 2026-12-09._
+[questions.md](questions.md)). L'en-tête étant couvert, chaque forme offre son propre bouton
+« Lecture facilitée » (`EasyReadingToggle`) à côté de « Quitter », écran de lancement compris
+(écart E103). Clavier de maths ouvert : le calque réserve sa hauteur en bas et fait remonter la
+carte de la case (voir [questions.md](questions.md), clavier de MathLive ; écart E102).
+_Vérifié le 2026-12-09 ; bouton et clavier vérifiés au format iPhone 15 le 2026-12-13._
 
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
 « Coup de pouce » sous l'énoncé quand la variation a un indice (`FlashCard`, `showHint`) ; indice

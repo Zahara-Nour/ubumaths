@@ -41,11 +41,18 @@ async function shoot(page: Page, name: string): Promise<void> {
 	await page.screenshot({ path: join(SHOTS, `${name}.png`) });
 }
 
-/** Rapports de bug écrits par les signalements des courses du décor (auteur : le prof) */
+/**
+ * Rapports de bug écrits par les signalements des courses du décor (auteur : le prof), et ceux
+ * dont la course n'existe plus : une course effacée sans son rapport (essai à la main du
+ * 2026-12-12) laissait un 11e signalement, et `base-locale-paquet9 › #3011` en attend 10
+ * (nuit du 2026-12-13).
+ */
 async function removeFlagReports(): Promise<void> {
 	await sql(
-		`delete from bug_reports where session_context->>'raceId' in
-		 (select id::text from grand_prix_races where class_id = $1)`,
+		`delete from bug_reports b
+		  where b.session_context ? 'raceId'
+		    and (b.session_context->>'raceId' in (select id::text from grand_prix_races where class_id = $1)
+		         or not exists (select 1 from grand_prix_races r where r.id::text = b.session_context->>'raceId'))`,
 		[CLASS_ID]
 	).catch(() => {});
 }

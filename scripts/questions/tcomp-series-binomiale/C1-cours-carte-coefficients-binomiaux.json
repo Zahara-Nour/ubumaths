@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > coefficients binomiaux",
+		"point": "TCOMP-288"
+	},
+	"title": "Cours : les coefficients binomiaux et le triangle de Pascal (complémentaires)",
+	"description": "Carte de cours : (n k) = nombre de chemins à k succès, valeurs particulières, symétrie, triangle de Pascal",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que compte le coefficient binomial $\\dbinom{n}{k}$ ? Que valent $\\dbinom{n}{0}$, $\\dbinom{n}{1}$, $\\dbinom{n}{n}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\dbinom{n}{k}$ (« $k$ parmi $n$ ») est le **nombre de chemins de l'arbre d'un schéma de Bernoulli de taille $n$ qui comportent exactement $k$ succès**.",
+					"$\\dbinom{n}{0}=\\dbinom{n}{n}=1$ (un seul chemin sans succès, un seul tout en succès) et $\\dbinom{n}{1}=n$ (le succès peut tomber à chacune des $n$ épreuves).",
+					"Symétrie : $\\dbinom{n}{k}=\\dbinom{n}{n-k}$ (choisir les succès, c'est choisir les échecs).",
+					"Triangle de Pascal : la ligne $n$ donne $\\dbinom{n}{0}$, …, $\\dbinom{n}{n}$ ; chaque nombre est la somme des deux nombres au-dessus de lui : $\\dbinom{n}{k}+\\dbinom{n}{k+1}=\\dbinom{n+1}{k+1}$."
+				]
+			},
+			"hint": "Pense à l'arbre d'un schéma de Bernoulli."
+		},
+		{
+			"statement": "Comment construit-on le triangle de Pascal ? Quelle symétrie y voit-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\dbinom{n}{k}$ (« $k$ parmi $n$ ») est le **nombre de chemins de l'arbre d'un schéma de Bernoulli de taille $n$ qui comportent exactement $k$ succès**.",
+					"$\\dbinom{n}{0}=\\dbinom{n}{n}=1$ (un seul chemin sans succès, un seul tout en succès) et $\\dbinom{n}{1}=n$ (le succès peut tomber à chacune des $n$ épreuves).",
+					"Symétrie : $\\dbinom{n}{k}=\\dbinom{n}{n-k}$ (choisir les succès, c'est choisir les échecs).",
+					"Triangle de Pascal : la ligne $n$ donne $\\dbinom{n}{0}$, …, $\\dbinom{n}{n}$ ; chaque nombre est la somme des deux nombres au-dessus de lui : $\\dbinom{n}{k}+\\dbinom{n}{k+1}=\\dbinom{n+1}{k+1}$."
+				]
+			},
+			"hint": "Chaque ligne se déduit de la précédente."
+		}
+	],
+	"testSpecs": []
+}

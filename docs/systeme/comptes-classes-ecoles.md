@@ -416,6 +416,11 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `guard_profile_role_change` sur le changement de rôle).
 - `is_test` (élève de test) n'est modifiable que par l'admin : la base le refuse au prof, et
   `api/admin/users/[id]/status` renvoie un 403 clair au prof non élevé qui essaie.
+- Le prof n'approuve, ne refuse et ne modifie (statut, nom, école) que des comptes d'**élèves** :
+  le compte d'un prof ou de l'admin est l'affaire de l'admin seul (écart T40, décision de David
+  du 2026-12-13). La policy « Teachers and admins can update user status » exige
+  `role = 'student'` (`20261213092758`) ; `api/admin/users/[id]/status` répond 403 au prof non
+  élevé sur un autre compte, et 403 aussi quand la base n'a écrit aucune ligne.
 
 ### Écoles et classes
 

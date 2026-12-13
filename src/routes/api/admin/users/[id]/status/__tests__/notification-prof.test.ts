@@ -78,14 +78,17 @@ function fakeClient(classNames: string[], archivedNames: string[] = []) {
 								firstname: 'Ada',
 								lastname: 'Lovelace',
 								status: 'pending',
-								is_test: false
+								is_test: false,
+								role: 'student'
 							},
 							error: null
 						}),
 						single: async () => ({ data: { id: USER_ID }, error: null })
 					})
 				}),
-				update: () => ({ eq: async () => ({ error: null }) })
+				update: () => ({
+					eq: () => ({ select: async () => ({ data: [{ id: USER_ID }], error: null }) })
+				})
 			};
 		})
 	};

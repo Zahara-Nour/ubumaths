@@ -59,6 +59,7 @@
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import { automathsQuitLink, CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { ArrowLeft, LogIn } from '@lucide/svelte';
@@ -349,7 +350,17 @@
 		<div class="space-y-3">
 			<div class="flex items-center justify-between">
 				<div>
-					<BackLink href={quit.href} label="Quitter" kind="quit" confirmLeave={quit.confirmLeave} />
+					<div class="mb-2 flex items-center gap-2">
+						<BackLink
+							href={quit.href}
+							label="Quitter"
+							kind="quit"
+							confirmLeave={quit.confirmLeave}
+							class="mb-0"
+						/>
+						<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+						<EasyReadingToggle />
+					</div>
 					<div>
 						<h1 class="text-2xl font-bold">
 							{#if assessmentTitle}

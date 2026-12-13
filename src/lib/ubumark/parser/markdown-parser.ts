@@ -435,7 +435,8 @@ const VALID_INTERNAL_LINK_TYPES: InternalLinkReferenceType[] = [
 	'worksheet_exercise',
 	'python_exercise',
 	'python_notebook',
-	'construction'
+	'construction',
+	'blockly_exercise'
 ];
 
 /**

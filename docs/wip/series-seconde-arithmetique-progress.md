@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit (PR à ouvrir)._
+_Mis à jour le 2026-12-13, après #3974._
 
-- **État** : phase 0 validée (« oui ») ; lot écrit, specs vertes, essai local fait ; PR des fichiers ouverte ·
-  **Prochaine action** : PR mergée → worktree de rangement sur `origin/main`, donner à David `create-questions
---publier` (chemin absolu) et `update-published-questions --lot series-2de-arithmetique --publier`, puis migration
-  de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`,
-  lié à aucune classe · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
-  `feat/series-seconde-arithmetique`.
+- **État** : 11 brouillons en prod ; migration de rangement mergée (#3974), seule en attente
+  (`migration list --linked`) · **Prochaine action** : après le `db:migrate` de David, vérifier en prod (lecture
+  seule) nœud et tag des 11 ; relecture par David dans `/dev/modeles?noeud=2&statut=draft` ; puis `publier-lot`
+  (simulation, David `--publier`), puis fichier des séries (`scripts/series/chapitres/2-…json`) · **En attente de
+  David** : `pnpm db:migrate` ; `update-published-questions --lot series-2de-arithmetique --publier` (8 publiés), lancé ?
+  · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retirés
+  par `pr:merger`).
 
 ---
 
@@ -188,3 +189,14 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   `else` (« premier bloc pris » tombait sur la même valeur que « < lu ⩽ ») ; `53c55b4a` et `6cd78094` : deux par
   case (pas de troisième erreur réelle) ; messages de `ae8fc470` et `6cd78094` écrits sous leur forme réécrite
   (`$2 k + 2$`).
+- 2026-12-13 : #3963 mergé (CI relancée une fois : conteneur Supabase du runner pas démarré, sans lien avec la PR) ;
+  worktree de rangement ouvert.
+- 2026-12-13 : 11 brouillons créés en prod par David (C1 `5e7c28a2` … M2 `8f161127`, ids dans les fichiers ; dépôt
+  principal propre). Migration de rangement générée (`20261213095016_…_rangement_tags.sql`). Écart à la phase 0 : les
+  points 2-215, 2-412 sont sur « Quantificateurs et négation > pour tout, il existe » et 2-212 sur « Raisonnements >
+  contre-exemple », un cran plus bas que la notion de la série ; C6, C7 et M2 y sont rangés (refus de
+  `migration-rangement.ts` sinon). `migrations-rangement-tags.test.ts` vert avec (555 passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique à la sœur de Thalès de 3e hormis le compte de la
+  garde, additive, aucun accès élargi, `updated_at` préservé, rollback en commentaire, 11 brouillons sans nœud ni tag
+  en prod).
+- 2026-12-13 : #3974 mergée (rangement) ; `db:migrate` demandé à David.

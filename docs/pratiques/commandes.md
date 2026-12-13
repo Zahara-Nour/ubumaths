@@ -64,6 +64,7 @@ _Vérifié le 2026-12-08._
 | `pnpm docs:check-links`         | Liens internes des docs                                             |                                                                                                                     |
 | `pnpm docs:check-refs`          | Renvois des docs vers le code (fichiers, scripts pnpm)              | `--strict` : exit 1 s'il reste un renvoi mort                                                                       |
 | `pnpm docs:check-a-jour`        | Garde « code modifié ⇒ doc modifiée »                               | `--depuis origin/main`, `--couverture` (jouées au pre-push)                                                         |
+| `pnpm docs:a-reverifier`        | Docs dont le code a changé après leur date `verifie:`               | `--max N`, `--json` (tâche de nuit) ; signale seulement, sortie 0                                                   |
 | `pnpm logs:cliquet`             | Cliquet des `console.*` du code serveur, par fichier                | `--maj` abaisse la référence après une migration vers `createServerLogger` (hausse : `--accepter-hausse`)           |
 
 > Déconseillés : `npx tsc --noEmit` et `svelte-check` classique (sans `--incremental` ni `--tsgo`) meurent sur le tas par défaut de Node (~4 Go, exit 134) ; le hook `garde-commandes.py` les refuse.

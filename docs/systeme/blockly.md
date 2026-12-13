@@ -10,7 +10,7 @@ couvre:
   - 'src/routes/(public)/tortue/**'
   - 'src/routes/(public)/programmes-de-calcul/**'
   - 'static/blockly/**'
-verifie: 2026-12-09
+verifie: 2026-12-13
 ---
 
 # Blockly — programmation par blocs
@@ -341,25 +341,43 @@ est un essai enregistré** (« Lancer » reste libre). Accès et tables :
 PR 3b (journal `blockly-playground` § 13). Les `load` lisent par l'API (fetch de SvelteKit) :
 l'accès reste celui de l'API et de la RLS.
 
-- **`/blocs/exercices/[id]/donner`** (prof ; l'exercice à lui ou public, 404 sinon) : classe
-  **ou** élève (élèves de ses classes et hors classe), date limite et nombre d'essais (1 à 100,
-  vide = pas de nombre fixé) facultatifs ; exercice public → « les élèves peuvent aussi
-  l'essayer sans compte, sans limite » ; liste des affectations, « Retirer » (les essais restent).
+- **`/blocs/exercices/[id]/donner`** (prof ; l'exercice à lui ou public, 404 sinon) : deux
+  modes. **« Ouvrir à une classe »** : l'exercice s'ouvre à la classe et ses essais s'enregistrent ;
+  **pas de date limite** (l'échéance se donne dans le cahier de texte, la page renvoie vers
+  « Ajouter au cahier de texte »), nombre d'essais (1 à 100, vide = pas de nombre fixé)
+  facultatif. **« Donner à des élèves choisis »** (élèves de ses classes et hors classe) : date
+  limite et nombre d'essais facultatifs ; l'exercice arrive dans « Mon travail » de l'élève.
+  Exercice public → « les élèves peuvent aussi l'essayer sans compte, sans limite » ; liste des
+  affectations, « Retirer » (les essais restent). `affectationSchema` refuse une date limite avec
+  une classe (400, « Pas de date limite pour une classe : l'échéance se donne dans le cahier de
+  texte. »).
 - **`/blocs/exercices/[id]/resultats`** (prof) : tableau Réussi / Pas encore / Pas commencé,
   essais, dernier essai ; un élève qui a des essais → **`…/resultats/[eleveId]`** : ses essais
   (100 derniers), le programme choisi dans l'éditeur **en lecture seule** (`BlocsBacASable`
   `lectureSeule` : ni boîte à outils ni « Recommencer » ; « Lancer » avec les valeurs du premier
   cas visible) et le verdict reçu (`VerdictBlocs`) ; essai antérieur à une modification de
   l'exercice → « le verdict est celui d'alors ».
-- **Page de l'exercice** (`/blocs/exercices/[id]`) : tout prof y a « Donner » et « Résultats ».
+- **Page de l'exercice** (`/blocs/exercices/[id]`) : tout prof y a « Donner », « Résultats » et « Ajouter au cahier de texte ».
   Élève connecté à qui l'exercice est donné : **une** affectation montrée, à son nom d'abord ;
   essais faits (« Essais : 2 sur 3 », sans « sur » quand le prof n'a pas fixé de nombre), badge
   « Réussi », date limite (« en retard » après) ; au plafond, « Vérifier » grisé et « Tu as utilisé
   tes N essais » ; « Mes essais » (numéro, `resumeVerdict`, date, en retard) et « Reprendre ce
   programme » (`chargerProgramme` ; programme illisible → le programme en cours reste, message). Après chaque
   « Vérifier », `invalidateAll` relit le compte et l'historique.
-- **« Mon travail »** : source `blockly` de `getStudentWorkInbox` ; « fait » = un essai réussi
-  (date du premier) ; une seule carte par exercice, l'affectation que « Vérifier » compte (à son nom d'abord, sinon la plus ancienne de ses classes).
+- **« Mon travail »** : source `blockly` de `getStudentWorkInbox`, **seulement les affectations à
+  son nom** : une affectation à une classe ouvre l'exercice sans l'y mettre (ADR 0053) ; « fait » =
+  un essai réussi (date du premier) ; une seule carte par exercice. Un exercice ouvert à la classe
+  y arrive par le travail à faire du cahier qui le cite (§ suivant).
+- **Cité dans le cahier de texte** (mon-travail PR 4) : `[[blockly_exercise:<id>|libellé]]`
+  (préfixe `blocs:` du sélecteur `[[`) ; la page `/blocs/exercices/<id>` est la même pour tous les
+  rôles, la RLS décide. Pour l'élève, la référence reste inerte (« Pas encore ouvert par ton
+  professeur ») tant que l'exercice ne lui est pas ouvert : affectation à la classe de la ligne ou
+  à son nom (`journal-homework-blockly.ts`). Une ligne qui ne fait que citer est « faite » quand
+  chaque exercice Blocs cité a un essai réussi. Côté prof, l'éditeur de la séance montre l'état
+  par classe (`CitedBlocks`) et « L'ouvrir à la classe » (`openBlocklyToClass` : affectation à la
+  classe sans date ni nombre d'essais). Raccourci : sur la page de l'exercice, « Ajouter au
+  cahier de texte » (prof, `AddBlocklyToJournalDialog`). Détail :
+  [cours-et-chapitres.md](cours-et-chapitres.md#séance-et-travaux-à-faire).
 - **Modifier** un exercice donné : avertissement (anciens essais gardent leur verdict, nouveau
   départ = éditeur de l'élève remis à zéro). **Supprimer** un exercice donné : le message 409 de
   l'API s'affiche dans « Mes exercices Blocs », qui porte aussi « Donner » et « Résultats ».
@@ -381,7 +399,7 @@ l'accès reste celui de l'API et de la RLS.
   `window.alert`).
 - Renderer `thrasos` explicite (défaut depuis Blockly 13).
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-13._
 
 ## Tortue
 

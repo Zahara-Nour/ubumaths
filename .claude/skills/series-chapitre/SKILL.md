@@ -238,6 +238,13 @@ Pièges propres à ces modèles :
 - Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
+- Page à cocher (`page-a-cocher.ts`) : elle ne dessine pas `vecteurs:` ni `droites:` du bloc solide, que l'appli
+  dessine ; vérifier ces figures dans l'aperçu admin (Vecteurs de l'espace, 2026-12-13).
+- Fraction attendue (`{{eval:1/2}}`) : `0,5` est refusé en « mauvaise forme » sans `acceptDecimal: true` sur la case.
+- `\textcolor` hors `$` est refusé par `question:specs` : écrire `$\textcolor{…}{\text{mot}}$`.
+- Après un commit, `git status` montre `MM` sur un de mes fichiers : index laissé par lint-staged → `git add` du
+  fichier (ou `git restore --staged`), jamais le laisser.
+- Type de commit `data` refusé par commitlint : le fichier des séries se commite en `feat(series): …`.
 - Essai local : le lien modèle → chapitre (`chapter_template_instantiations`) doit être posé **avant** le `source_id`
   de la section « Préparation » du chapitre, sinon le trigger `modele_lien_garde` refuse (Produit scalaire, 2026-12-13).
 - Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des

@@ -1,7 +1,12 @@
 <!--
-  /blocs/exercices/[id]/donner — donner un exercice Blocs (journal `blockly-playground`, PR 3b) :
-  à une classe ou à un élève, date limite et nombre d'essais facultatifs ; liste des
-  affectations, « Retirer » (les essais des élèves restent).
+  /blocs/exercices/[id]/donner — donner un exercice Blocs (journal `blockly-playground`, PR 3b ;
+  mon-travail PR 4, point 8) : deux modes.
+  - « Ouvrir à une classe » : l'exercice s'ouvre à la classe et ses essais s'enregistrent, sans
+    arriver dans « Mon travail » (ADR 0053) ; nombre d'essais facultatif, pas de date limite (Q21) ;
+    pour en faire un travail à faire : « Ajouter au cahier de texte ».
+  - « Donner à des élèves choisis » : l'exercice arrive dans « Mon travail » de l'élève, date
+    limite et nombre d'essais facultatifs.
+  Liste des affectations, « Retirer » (les essais des élèves restent).
 -->
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
@@ -33,8 +38,8 @@
 	const ESSAIS_MAX = 100;
 
 	const CIBLES = [
-		{ value: 'classe', label: 'Une classe' },
-		{ value: 'eleve', label: 'Un élève' }
+		{ value: 'classe', label: 'Ouvrir à une classe' },
+		{ value: 'eleve', label: 'Donner à des élèves choisis' }
 	];
 
 	// =============================================================================
@@ -103,7 +108,8 @@
 			erreur = `Le nombre d’essais va de 1 à ${ESSAIS_MAX} (vide : pas de nombre fixé).`;
 			return;
 		}
-		const date = dateLimite ? new Date(dateLimite) : null;
+		// Date limite : élèves choisis seulement (Q21) ; pour une classe, l'échéance est celle du cahier
+		const date = cible === 'eleve' && dateLimite ? new Date(dateLimite) : null;
 		if (date && Number.isNaN(date.getTime())) {
 			erreur = 'Date limite illisible.';
 			return;
@@ -114,8 +120,9 @@
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
-					...(cible === 'classe' ? { classId: classeId } : { studentId: eleveId }),
-					dueDate: date ? date.toISOString() : null,
+					...(cible === 'classe'
+						? { classId: classeId }
+						: { studentId: eleveId, dueDate: date ? date.toISOString() : null }),
 					maxAttempts
 				})
 			});
@@ -125,7 +132,7 @@
 				return;
 			}
 			toaster.success(
-				cible === 'classe' ? 'Exercice donné à la classe' : 'Exercice donné à l’élève'
+				cible === 'classe' ? 'Exercice ouvert à la classe' : 'Exercice donné à l’élève'
 			);
 			classeId = '';
 			eleveId = '';
@@ -176,8 +183,8 @@
 		<BackLink href="/blocs/exercices/{data.exercice.id}" label="Retour à l’exercice" />
 		<h1 class="text-2xl font-bold">Donner « {data.exercice.title} »</h1>
 		<p class="text-sm text-muted-foreground">
-			L’élève le trouve dans « Mon travail ». Chaque « Vérifier » sur l’exercice donné compte comme
-			un essai, que tu retrouves dans les résultats.
+			Chaque « Vérifier » sur l’exercice ouvert ou donné compte comme un essai, que tu retrouves
+			dans les résultats.
 		</p>
 	</div>
 
@@ -209,16 +216,25 @@
 		</p>
 	{:else}
 		<form class="flex flex-col gap-4 rounded-lg border border-border bg-card p-4" onsubmit={donner}>
-			<h2 class="text-lg font-semibold">Donner l’exercice</h2>
+			<h2 class="text-lg font-semibold">Ouvrir ou donner l’exercice</h2>
 
 			<div class="flex flex-col gap-2">
-				<Label for="donner-cible">À qui ?</Label>
+				<Label for="donner-cible">Comment ?</Label>
 				<MySelect
 					id="donner-cible"
 					items={CIBLES}
 					bind:value={() => cible, (valeur) => (cible = valeur === 'eleve' ? 'eleve' : 'classe')}
-					triggerAriaLabel={`Donner à : ${cible === 'classe' ? 'une classe' : 'un élève'}`}
+					triggerAriaLabel={`Mode : ${cible === 'classe' ? 'ouvrir à une classe' : 'donner à des élèves choisis'}`}
 				/>
+				<p class="text-xs text-muted-foreground">
+					{#if cible === 'classe'}
+						L’exercice s’ouvre à la classe, sans arriver dans « Mon travail ». Pour en faire un
+						travail à faire, avec une échéance, utilise « Ajouter au cahier de texte » sur la page
+						de l’exercice.
+					{:else}
+						L’exercice arrive dans « Mon travail » de l’élève. Un élève à la fois.
+					{/if}
+				</p>
 			</div>
 
 			{#if cible === 'classe'}
@@ -254,13 +270,15 @@
 			{/if}
 
 			<div class="grid gap-4 sm:grid-cols-2">
-				<div class="flex flex-col gap-2">
-					<Label for="donner-date">Date limite (facultative)</Label>
-					<Input id="donner-date" type="datetime-local" bind:value={dateLimite} />
-					<p class="text-xs text-muted-foreground">
-						Après la date, les essais restent permis, marqués « en retard ».
-					</p>
-				</div>
+				{#if cible === 'eleve'}
+					<div class="flex flex-col gap-2">
+						<Label for="donner-date">Date limite (facultative)</Label>
+						<Input id="donner-date" type="datetime-local" bind:value={dateLimite} />
+						<p class="text-xs text-muted-foreground">
+							Après la date, les essais restent permis, marqués « en retard ».
+						</p>
+					</div>
+				{/if}
 				<div class="flex flex-col gap-2">
 					<Label for="donner-essais">Nombre d’essais (facultatif)</Label>
 					<Input
@@ -283,7 +301,7 @@
 			<div>
 				<Button type="submit" disabled={!pret || envoi}>
 					<Send class="size-4" aria-hidden="true" />
-					{envoi ? 'Envoi…' : 'Donner'}
+					{envoi ? 'Envoi…' : cible === 'classe' ? 'Ouvrir à la classe' : 'Donner'}
 				</Button>
 			</div>
 		</form>

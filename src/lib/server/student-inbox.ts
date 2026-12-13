@@ -21,11 +21,16 @@ import { getStudentJournalHomework } from '#lib/server/journal-homework.ts';
 import { assessmentMaskFor } from '#lib/server/journal-assessments.ts';
 import { contentForReader } from '#lib/resources/references.ts';
 import { journalContentPreview } from '#lib/journal/content.ts';
-import { isCitationOnly } from '#lib/journal/homework-citations.ts';
+import {
+	citedBlocklyExercises,
+	citedWorksheets,
+	isCitationOnly
+} from '#lib/journal/homework-citations.ts';
 import {
 	fetchStudentCopies,
 	readStudentHomeworkWorksheets
 } from '#lib/server/journal-homework-worksheets.ts';
+import { readStudentHomeworkBlocks } from '#lib/server/journal-homework-blockly.ts';
 
 const logger = createServerLogger('server/student-inbox');
 
@@ -95,7 +100,7 @@ export async function getStudentWorkInbox(
 		fetchPythonItems(supabase, userId, classIds),
 		fetchPythonNotebookItems(supabase, userId, classIds),
 		fetchPythonFileItems(supabase, userId, classIds),
-		fetchBlocklyItems(supabase, userId, classIds),
+		fetchBlocklyItems(supabase, userId),
 		fetchHomeworkItems(supabase, userId)
 	]);
 
@@ -639,43 +644,24 @@ async function fetchPythonItems(
 // ============================================================================
 
 /**
- * Exercices Blocs donnés (journal `blockly-playground`, PR 3b) : à la classe active ou à son
- * nom. « Fait » = un essai réussi, acquis pour de bon (§ 11, Q4) ; `doneAt` = le premier.
- * Donné à son nom ET à sa classe : la carte à son nom l'emporte (`dedupItems`), comme sur la
- * page de l'exercice. Une affectation retirée disparaît ; les essais, eux, restent.
+ * Exercices Blocs donnés à l'élève, à SON NOM (journal `blockly-playground`, PR 3b ;
+ * mon-travail PR 4, Q20). « Fait » = un essai réussi, acquis pour de bon (§ 11, Q4) ;
+ * `doneAt` = le premier. Une affectation retirée disparaît ; les essais, eux, restent.
+ *
+ * L'affectation à une CLASSE ouvre l'exercice sans le mettre dans « Mon travail » (ADR 0053) :
+ * c'est un travail à faire du cahier qui l'y met, avec son échéance.
  */
 async function fetchBlocklyItems(
 	supabase: TypedSupabaseClient,
-	userId: string,
-	classIds: string[]
+	userId: string
 ): Promise<WorkItem[]> {
-	let query = supabase
+	const { data: affectationsLues, error: affectationsErr } = await supabase
 		.from('blockly_exercise_assignments')
-		.select('id, exercise_id, class_id, student_id, due_date, created_at');
-	if (classIds.length > 0) {
-		query = query.or(`student_id.eq.${userId},class_id.in.(${classIds.join(',')})`);
-	} else {
-		query = query.eq('student_id', userId);
-	}
-	const { data: affectationsLues, error: affectationsErr } = await query;
+		.select('id, exercise_id, class_id, student_id, due_date, created_at')
+		.eq('student_id', userId);
 	logError('blockly.assignments', affectationsErr);
-	// Une carte par exercice, celle que « Vérifier » compte (`trouverAffectation`) : à son nom
-	// d'abord, sinon la plus ancienne de ses classes. `dedupItems` garderait la plus récente.
-	const retenue = new Map<string, NonNullable<typeof affectationsLues>[number]>();
-	for (const affectation of affectationsLues ?? []) {
-		const actuelle = retenue.get(affectation.exercise_id);
-		const rang = (a: typeof affectation) => (a.student_id === userId ? 0 : 1);
-		if (
-			!actuelle ||
-			rang(affectation) < rang(actuelle) ||
-			(rang(affectation) === rang(actuelle) &&
-				(affectation.created_at < actuelle.created_at ||
-					(affectation.created_at === actuelle.created_at && affectation.id < actuelle.id)))
-		) {
-			retenue.set(affectation.exercise_id, affectation);
-		}
-	}
-	const affectations = [...retenue.values()];
+	// Une affectation par élève et par exercice (contrainte d'unicité) : une carte chacune
+	const affectations = affectationsLues ?? [];
 	if (affectations.length === 0) return [];
 
 	const exerciseIds = Array.from(new Set(affectations.map((a) => a.exercise_id)));
@@ -880,6 +866,20 @@ export function homeworkDueAt(dueDate: string | null): string | null {
 }
 
 /**
+ * « Fait » d'une ligne qui ne fait que citer : chaque partie citée (fiches, Blocs) faite ; la
+ * date est la plus récente. Une partie absente (rien de ce type cité) ne compte pas.
+ */
+function automaticDoneAt(parts: readonly ({ doneAt: string | null } | undefined)[]): string | null {
+	let latest: string | null = null;
+	for (const part of parts) {
+		if (part === undefined) continue;
+		if (part.doneAt === null) return null;
+		if (latest === null || part.doneAt > latest) latest = part.doneAt;
+	}
+	return latest;
+}
+
+/**
  * Les travaux à faire du cahier de texte, visibles de l'élève connecté
  * (séances du jour ou passées de ses classes actives, publiées ou non), avec
  * sa coche « Fait ».
@@ -900,7 +900,7 @@ async function fetchHomeworkItems(
 	}
 	if (rows.length === 0) return [];
 
-	const [hide, cited] = await Promise.all([
+	const [hide, cited, blocks] = await Promise.all([
 		assessmentMaskFor(
 			supabase,
 			rows.map((row) => row.content)
@@ -910,17 +910,30 @@ async function fetchHomeworkItems(
 			supabase,
 			userId,
 			rows.map((row) => row.homeworkId)
-		)
+		),
+		// Exercices Blocs cités : ouverts ou non, réussis ou non (mon-travail PR 4)
+		readStudentHomeworkBlocks(supabase, userId, rows)
 	]);
 
 	return rows.flatMap((row) => {
 		const content = contentForReader(row.content, hide);
 		if (content === null) return [];
 		const worksheets = cited.get(row.homeworkId);
-		// Ligne qui ne fait que citer des fiches : « fait » quand les fiches le
-		// sont, la coche de l'élève ne compte pas (point 4). Sinon, sa coche.
-		const automatic = worksheets !== undefined && isCitationOnly(row.content);
-		const doneAt = automatic ? worksheets.doneAt : row.doneAt;
+		const blocklyExercises = blocks.get(row.homeworkId);
+		// Ligne qui ne fait que citer des fiches et des exercices Blocs : « fait »
+		// quand tous le sont, la coche de l'élève ne compte pas (point 4 ; PR 4,
+		// point 2). Sinon, sa coche.
+		// Le texte décide : une ligne qui ne fait que citer n'a jamais de case, même si une
+		// lecture a échoué (elle reste alors « à faire », l'élève ne peut pas cocher à sa place)
+		const automatic = isCitationOnly(row.content);
+		// Une partie citée mais illisible (lecture en échec) compte « à faire »
+		const unread = { doneAt: null };
+		const doneAt = automatic
+			? automaticDoneAt([
+					citedWorksheets(row.content).length > 0 ? (worksheets ?? unread) : undefined,
+					citedBlocklyExercises(row.content).length > 0 ? (blocklyExercises ?? unread) : undefined
+				])
+			: row.doneAt;
 		return [
 			{
 				...(worksheets
@@ -933,6 +946,18 @@ async function fetchHomeworkItems(
 							}
 						}
 					: {}),
+				...(blocklyExercises
+					? {
+							citedBlocks: {
+								automatic,
+								links: blocklyExercises.links,
+								notOpen: blocklyExercises.notOpen,
+								solved: blocklyExercises.solved,
+								total: blocklyExercises.total
+							}
+						}
+					: {}),
+				homeworkAutomatic: automatic,
 				source: 'homework' satisfies WorkSource,
 				itemId: row.homeworkId,
 				assignmentId: row.homeworkId,

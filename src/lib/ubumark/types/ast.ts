@@ -211,7 +211,8 @@ export type InternalLinkReferenceType =
 	| 'worksheet_exercise'
 	| 'python_exercise'
 	| 'python_notebook'
-	| 'construction';
+	| 'construction'
+	| 'blockly_exercise';
 
 /**
  * Internal link node - references internal resources
