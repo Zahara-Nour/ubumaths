@@ -140,6 +140,19 @@ async function erreur(promesse: Promise<unknown>): Promise<CzarError> {
 	throw new Error('aucune erreur levée');
 }
 
+/** Sablier vidé il y a 10 s (au-delà des 2 s de tolérance), bataille encore « en cours » en base */
+async function viderSablier(battleId: string): Promise<void> {
+	await service
+		.from('czar_battles')
+		.update({
+			started_at: new Date(Date.now() - 5 * 60_000 - 10_000).toISOString(),
+			ends_at: new Date(Date.now() - 10_000).toISOString()
+		})
+		.eq('id', battleId);
+	const { data } = await service.from('czar_battles').select('status').eq('id', battleId).single();
+	expect(data?.status, 'décor : sablier vide, pas encore relu').toBe('running');
+}
+
 /** Fin d'attente effacée : la question suivante se joue tout de suite */
 async function finAttente(battleId: string, student: Person): Promise<void> {
 	await service
@@ -158,6 +171,8 @@ describe('Bataille contre le Czar : parcours du module serveur', { timeout: 180_
 	let a: Person;
 	let b: Person;
 	let horsClasse: Person;
+	/** De la classe, mais jamais inscrit à la bataille */
+	let absent: Person;
 	let classId: string;
 	let seriesId: string;
 	let battleId: string;
@@ -169,11 +184,14 @@ describe('Bataille contre le Czar : parcours du module serveur', { timeout: 180_
 		a = await person('student');
 		b = await person('student');
 		horsClasse = await person('student');
+		absent = await person('student');
 
 		classId = (await TestData.class().withName('Classe Czar parcours').create()).id;
 		const membres = await service
 			.from('class_members')
-			.insert([a, b].map((e) => ({ class_id: classId, student_id: e.id, status: 'active' })));
+			.insert(
+				[a, b, absent].map((e) => ({ class_id: classId, student_id: e.id, status: 'active' }))
+			);
 		expect(membres.error, 'décor : membres').toBeNull();
 
 		// Vrai modèle publié (copie figée sous tests/fixtures)
@@ -472,6 +490,20 @@ describe('Bataille contre le Czar : parcours du module serveur', { timeout: 180_
 		expect(tableau).toMatchObject({ hp: 4, flagCount: 1 });
 	});
 
+	it("pas inscrit (de la classe ou d'ailleurs) : ni réponse, ni signalement, ni état", async () => {
+		for (const intrus of [absent, horsClasse]) {
+			const values = await rightValues(battleId, 0);
+			expect(
+				(await erreur(answerBattleQuestion(actors(intrus), battleId, { position: 0, values })))
+					.status
+			).toBe(404);
+			expect((await erreur(flagBattleQuestion(actors(intrus), battleId, 0))).status).toBe(404);
+			expect((await erreur(readFighterState(actors(intrus), battleId))).status).toBe(404);
+		}
+		// Rien n'a bougé
+		expect(await readBattleBoard(actors(prof), battleId)).toMatchObject({ hp: 4, flagCount: 1 });
+	});
+
 	it('victoire : le coup qui met le Czar à 0 finit la bataille ; bilans à chacun', async () => {
 		// Le Czar à 1 PV : le prochain coup juste le fait tomber
 		await service.from('czar_battles').update({ hp: 1 }).eq('id', battleId);
@@ -556,7 +588,7 @@ describe('Bataille contre le Czar : parcours du module serveur', { timeout: 180_
 		});
 	});
 
-	it('sablier vide : la relecture termine la bataille (défaite), une réponse est refusée', async () => {
+	it('sablier vide : la relecture termine la bataille (défaite) et l’annonce une fois', async () => {
 		const troisieme = await launchBattle(actors(prof), {
 			seriesId,
 			classId,
@@ -565,21 +597,7 @@ describe('Bataille contre le Czar : parcours du module serveur', { timeout: 180_
 		});
 		await joinBattle(actors(a), troisieme.joinCode);
 		await startBattle(actors(prof), troisieme.battleId);
-		// Sablier vidé il y a 10 s (au-delà des 2 s de tolérance)
-		await service
-			.from('czar_battles')
-			.update({
-				started_at: new Date(Date.now() - 5 * 60_000 - 10_000).toISOString(),
-				ends_at: new Date(Date.now() - 10_000).toISOString()
-			})
-			.eq('id', troisieme.battleId);
-		const { data: avant } = await service
-			.from('czar_battles')
-			.select('ends_at, status')
-			.eq('id', troisieme.battleId)
-			.single();
-		expect(Date.parse(avant?.ends_at ?? '')).toBeLessThan(Date.now() - 2_000);
-		expect(avant?.status).toBe('running');
+		await viderSablier(troisieme.battleId);
 
 		const etat = await readFighterState(actors(a), troisieme.battleId);
 		expect(etat).toMatchObject({
@@ -587,25 +605,86 @@ describe('Bataille contre le Czar : parcours du module serveur', { timeout: 180_
 			question: null,
 			summary: { hitCount: 0, wrongCount: 0, result: 'defeat' }
 		});
+		const fins = () =>
+			annonces.filter((x) => x.battleId === troisieme.battleId && x.event === 'finished');
+		expect(fins()).toEqual([
+			{
+				battleId: troisieme.battleId,
+				event: 'finished',
+				payload: { result: 'defeat', hp: 3, stopped: false }
+			}
+		]);
+		// Relue ensuite par le tableau : déjà finie, pas d'autre annonce
 		const tableau = await readBattleBoard(actors(prof), troisieme.battleId);
 		expect(tableau).toMatchObject({ status: 'finished', result: 'defeat', hp: 3 });
 		expect(tableau.finishedAt).toBe(tableau.endsAt);
-		expect(
-			(
-				await erreur(
-					answerBattleQuestion(actors(a), troisieme.battleId, { position: 0, values: ['1'] })
-				)
-			).status
-		).toBe(409);
+		expect(fins()).toHaveLength(1);
 	});
 
-	it('abandonner : bataille effacée, annoncée après ; traces gardées', async () => {
+	it('sablier vide : une réponse qui arrive après le constate (409, défaite annoncée)', async () => {
+		const cinquieme = await launchBattle(actors(prof), {
+			seriesId,
+			classId,
+			length: 'short',
+			minutes: 5
+		});
+		await joinBattle(actors(a), cinquieme.joinCode);
+		await startBattle(actors(prof), cinquieme.battleId);
+		await viderSablier(cinquieme.battleId);
+
+		// Aucune relecture avant : c'est `czar_answer` qui termine la bataille
+		const refus = await erreur(
+			answerBattleQuestion(actors(a), cinquieme.battleId, {
+				position: 0,
+				values: await rightValues(cinquieme.battleId, 0)
+			})
+		);
+		expect(refus.status).toBe(409);
+		expect(refus.details?.result).toBe('defeat');
+		expect(annonces.at(-1)).toEqual({
+			battleId: cinquieme.battleId,
+			event: 'finished',
+			payload: { result: 'defeat', hp: 3, stopped: false }
+		});
+		const { count } = await service
+			.from('skill_attempts')
+			.select('*', { count: 'exact', head: true })
+			.eq('student_id', a.id)
+			.eq('place', 'czar');
+		// Rien de compté : toujours les 3 traces de la première bataille
+		expect(count).toBe(3);
+	});
+
+	it('double envoi simultané : un coup, une trace, une annonce ; abandon : traces gardées', async () => {
 		const quatrieme = await launchBattle(actors(prof), {
 			seriesId,
 			classId,
 			length: 'short',
 			minutes: 5
 		});
+		await joinBattle(actors(a), quatrieme.joinCode);
+		await startBattle(actors(prof), quatrieme.battleId);
+		const values = await rightValues(quatrieme.battleId, 0);
+		const avant = annonces.length;
+
+		const deux = await Promise.all([
+			answerBattleQuestion(actors(a), quatrieme.battleId, { position: 0, values }),
+			answerBattleQuestion(actors(a), quatrieme.battleId, { position: 0, values })
+		]);
+		expect(deux.map((r) => r.outcome).sort()).toEqual(['duplicate', 'recorded']);
+		const coups = annonces.slice(avant).filter((x) => x.event === 'hit');
+		expect(coups).toEqual([{ battleId: quatrieme.battleId, event: 'hit', payload: { hp: 2 } }]);
+		expect(await readBattleBoard(actors(prof), quatrieme.battleId)).toMatchObject({ hp: 2 });
+		const traces = async () =>
+			(
+				await service
+					.from('skill_attempts')
+					.select('*', { count: 'exact', head: true })
+					.eq('student_id', a.id)
+					.eq('place', 'czar')
+			).count;
+		expect(await traces()).toBe(4);
+
 		expect((await erreur(abandonBattle(actors(a), quatrieme.battleId))).status).toBe(404);
 		await abandonBattle(actors(prof), quatrieme.battleId);
 		expect(annonces.at(-1)).toEqual({
@@ -614,11 +693,7 @@ describe('Bataille contre le Czar : parcours du module serveur', { timeout: 180_
 			payload: {}
 		});
 		expect((await erreur(readBattleBoard(actors(prof), quatrieme.battleId))).status).toBe(404);
-		const { count } = await service
-			.from('skill_attempts')
-			.select('*', { count: 'exact', head: true })
-			.eq('student_id', a.id)
-			.eq('place', 'czar');
-		expect(count).toBe(3);
+		// La réponse donnée dans la bataille abandonnée reste dans le suivi
+		expect(await traces()).toBe(4);
 	});
 });

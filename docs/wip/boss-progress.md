@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 3 (serveur) en revue._
+_Mis à jour le 2026-12-13, PR 3 (serveur) ouverte._
 
-- **État** : PR 1 (#3982) et PR 2 (#3989) mergées, migration en prod. PR 3 (serveur) codée sur `feat/boss-serveur` : module `src/lib/server/czar/`, routes `src/routes/api/czar/**`, test `tests/integration/czar-parcours.test.ts` (14) ; 100 tests d'intégration czar + Grand Prix verts.
-- **Prochaine action** : revues (code + sécurité) → corrections → PR → CI → merge. Puis PR 4 (écrans), phase 0 d'abord.
+- **État** : PR 1 (#3982) et PR 2 (#3989) mergées, migration en prod. PR 3 (serveur) codée sur `feat/boss-serveur` : module `src/lib/server/czar/`, routes `src/routes/api/czar/**`, test `tests/integration/czar-parcours.test.ts` (16) ; 106 tests d'intégration czar + Grand Prix verts.
+- **Prochaine action** : CI de la PR 3 → merge (aucune migration). Puis PR 4 (écrans), phase 0 d'abord.
 - **En attente de David** : rien.
-- **Pièges pour la PR 4** : le téléphone n'affiche aucune barre de vie (la réponse ne porte pas les PV) ; la fin au sablier vide n'est PAS annoncée : chaque écran compte jusqu'à `endsAt` + 2 s puis relit (`/api/czar/[id]` ou `/me`) ; refus 409 au lancement avec `openGame: { kind, id }` → lien vers l'autre partie ; le bilan de l'élève = coups + erreurs (pas de liste des questions manquées : la correction se voit pendant l'attente de 3 s, comme au Grand Prix). Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
+- **Pièges pour la PR 4** : le téléphone n'affiche aucune barre de vie (la réponse ne porte pas les PV) ; la fin au sablier vide est annoncée par la relecture (ou la réponse) qui la constate, mais seulement si quelqu'un relit : chaque écran compte jusqu'à `endsAt` + 2 s puis relit (`/api/czar/[id]` ou `/me`) ; refus 409 au lancement avec `openGame: { kind, id }` → lien vers l'autre partie ; le bilan de l'élève = coups + erreurs (pas de liste des questions manquées : la correction se voit pendant l'attente de 3 s, comme au Grand Prix). Ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
 - **Worktree / branche** : `../ubumaths-wt-boss-serveur` · `feat/boss-serveur`.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
@@ -161,3 +161,4 @@ Calquée sur les routes du Grand Prix (`src/routes/api/grand-prix/`), sous `src/
 - Grand Prix : lancement refusé (409, `openGame: { kind: 'czar', id }`) quand une bataille est ouverte dans la classe, au lieu de la 500 du trigger (23P01) ; une bataille au sablier vide ne bloque pas.
 - **Écart avec la phase 0** : j'avais écrit « bilan : coups, erreurs, questions manquées ». Les questions manquées d'un élève ne sont gardées nulle part (le Grand Prix non plus) : le bilan = coups + erreurs ; la correction se voit pendant les 3 s d'attente. À signaler à David.
 - Preuves : `czar-parcours.test.ts` 14 verts ; avec `czar-base`, `czar-serveur` et les 4 fichiers Grand Prix : 100 verts. Unitaires : 47 verts (dont 4 neufs). `types:cliquet` tenu, `check:incremental` 0 erreur.
+- **Revues** : code (Opus) — corrigés : fin au sablier vide annoncée (comme la phase 0 le disait), aussi quand c'est une réponse qui la constate ; double envoi SIMULTANÉ testé ; échec d'effacement et titre illisible journalisés ; test d'abandon qui prouve vraiment les traces gardées. Sécurité (Opus) — aucun bloquant ; ajoutés : refus testés pour un élève de la classe non inscrit et un élève hors classe (répondre, signaler, état) ; `/me` vérifie l'inscription AVANT de terminer la bataille. Accepté comme en PR 2 : un élève retiré de la classe en cours de bataille joue jusqu'à la fin ; questions qui reviennent avec la même graine au-delà de 120 (tour suivant).

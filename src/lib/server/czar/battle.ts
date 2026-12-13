@@ -258,9 +258,29 @@ async function callCzarFunction(
 	return result as FunctionResult;
 }
 
-/** Termine la bataille au sablier vide (défaite), comme toute fonction `czar_*` */
-async function settle(service: Db, battleId: string): Promise<void> {
-	await callCzarFunction(service, 'czar_settle', { p_battle_id: battleId });
+/**
+ * Termine la bataille au sablier vide (défaite), comme toute fonction `czar_*`,
+ * et l'annonce si c'est CETTE relecture qui l'a terminée (phase 0 de la PR 3).
+ * Deux relectures simultanées peuvent l'annoncer deux fois : une annonce de fin
+ * répétée ne change rien à l'écran.
+ */
+async function settle(actors: CzarActors, battleId: string): Promise<void> {
+	const before = await readBattle(actors.service, battleId);
+	const settled = await callCzarFunction(actors.service, 'czar_settle', {
+		p_battle_id: battleId
+	});
+	if (
+		before?.status === 'running' &&
+		settled.outcome === 'finished' &&
+		settled.result === 'defeat' &&
+		typeof settled.hp === 'number'
+	) {
+		await actors.announce(battleId, 'finished', {
+			result: 'defeat',
+			hp: settled.hp,
+			stopped: false
+		});
+	}
 }
 
 async function readBattle(service: Db, battleId: string): Promise<BattleRow | null> {
@@ -410,7 +430,7 @@ export async function launchBattle(
 	let open = await openBattleOfClass(service, input.classId);
 	if (open) {
 		// Sablier vide : la bataille est terminée, elle ne ramène plus personne
-		await settle(service, open.id);
+		await settle(actors, open.id);
 		open = await openBattleOfClass(service, input.classId);
 	}
 	if (open) return existingResult(actors, open);
@@ -488,7 +508,11 @@ export async function launchBattle(
 	const questionsWrite = await service.from('czar_questions').insert(rows).select('position');
 	if (questionsWrite.error || questionsWrite.data?.length !== rows.length) {
 		logger.error(`${LOG} Bataille incomplète, retirée :`, questionsWrite.error);
-		await service.from('czar_battles').delete().eq('id', battleId).select('id');
+		const removed = await service.from('czar_battles').delete().eq('id', battleId).select('id');
+		if (removed.error || removed.data?.length !== 1) {
+			// Restée ouverte, elle bloquerait la classe jusqu'à l'effacement nocturne
+			logger.error(`${LOG} Bataille incomplète NON retirée :`, { battleId, error: removed.error });
+		}
 		throw new CzarError(500, UNAVAILABLE);
 	}
 
@@ -551,8 +575,10 @@ export async function readFighterState(
 	battleId: string
 ): Promise<FighterState> {
 	const { service, userId } = actors;
+	// Inscrit d'abord : seul un inscrit (ou le prof) fait terminer la bataille
+	if (!(await readFighter(service, battleId, userId))) throw new CzarError(404, NOT_FOUND);
 	// Sablier vide : la bataille est terminée avant d'être lue
-	await settle(service, battleId);
+	await settle(actors, battleId);
 	// Un seul appel : la bataille et SA ligne. `!inner` + filtre sur l'élève de la session :
 	// pas inscrit (ou bataille inconnue) = aucune ligne = 404.
 	const { data, error } = await service
@@ -679,7 +705,7 @@ export async function readBattleBoard(actors: CzarActors, battleId: string): Pro
 	const { service } = actors;
 	// Propriété vérifiée AVANT de terminer la bataille : un autre prof n'y touche pas
 	await teacherBattle(actors, battleId);
-	await settle(service, battleId);
+	await settle(actors, battleId);
 	const { data, error } = await service
 		.from('czar_battles')
 		.select(
@@ -722,6 +748,7 @@ export async function readBattleBoard(actors: CzarActors, battleId: string): Pro
 		logger.error(`${LOG} Inscrits illisibles :`, fighters.error);
 		throw new CzarError(500, UNAVAILABLE);
 	}
+	// Signalements illisibles : le tableau montre 0, la bataille continue
 	if (flags.error) logger.error(`${LOG} Signalements illisibles :`, flags.error);
 
 	return {
@@ -752,8 +779,10 @@ export async function readBattleQuestions(
 	battleId: string
 ): Promise<BattleQuestionReview[]> {
 	await teacherBattle(actors, battleId);
-	await settle(actors.service, battleId);
-	const battle = await teacherBattle(actors, battleId);
+	await settle(actors, battleId);
+	// Relue : le sablier vide vient peut-être de la terminer
+	const battle = await readBattle(actors.service, battleId);
+	if (!battle) throw new CzarError(404, NOT_FOUND);
 	if (battle.status !== 'finished') {
 		throw new CzarError(409, "La bataille n'est pas finie");
 	}
@@ -871,6 +900,14 @@ export async function answerBattleQuestion(
 	if (result.outcome === 'duplicate') {
 		return { outcome: 'duplicate', state: await readFighterState(actors, battleId) };
 	}
+	if (result.outcome === 'finished' && battle.status === 'running' && result.result === 'defeat') {
+		// Le sablier s'est vidé entre la lecture et l'enregistrement : cette réponse le constate
+		await actors.announce(battleId, 'finished', {
+			result: 'defeat',
+			hp: Number(result.hp),
+			stopped: false
+		});
+	}
 	if (result.outcome !== 'recorded') refuseAnswer(result);
 
 	const finished = result.finished === true;
@@ -951,7 +988,7 @@ export async function flagBattleQuestion(
 	if (position > fighter.next_position) refuseFlag({ outcome: 'wrong_position' });
 
 	const questionPosition = position % battle.question_count;
-	const [{ data: drawn, error: drawnError }, { data: meta }] = await Promise.all([
+	const [{ data: drawn, error: drawnError }, { data: meta, error: metaError }] = await Promise.all([
 		service
 			.from('czar_questions')
 			.select('template_id, seed, instance')
@@ -960,6 +997,8 @@ export async function flagBattleQuestion(
 			.maybeSingle(),
 		service.from('czar_battles').select('title').eq('id', battleId).maybeSingle()
 	]);
+	// Titre illisible : le rapport part quand même, sous le nom du jeu
+	if (metaError) logger.error(`${LOG} Titre illisible :`, metaError);
 	const instance = drawn?.instance;
 	if (
 		drawnError ||

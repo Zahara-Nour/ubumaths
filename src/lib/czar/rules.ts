@@ -16,8 +16,9 @@ export type CzarResult = 'victory' | 'defeat';
 /**
  * Annonces du serveur sur le canal privé `czar:<id>` : des nombres, jamais un
  * identifiant ni un nom d'élève (ADR 0056, point 8). Une erreur n'est jamais
- * annoncée (phase 0 de la PR 3, Q2) ; la fin au sablier vide non plus : chaque
- * écran compte le temps et relit la bataille.
+ * annoncée (phase 0 de la PR 3, Q2). La fin au sablier vide est annoncée par la
+ * relecture qui la constate (`stopped: false`, défaite) : chaque écran compte
+ * aussi le temps et relit la bataille à `endsAt` + 2 s, sans attendre l'annonce.
  */
 export interface CzarEvents {
 	fighter_joined: { fighterCount: number };
