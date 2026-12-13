@@ -40,7 +40,7 @@ quand d'autres variations les couvrent : v0 à v3 de `23751c95`, v0 à v2 de `5b
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-information-composition.py`](questions/series-seconde-information-composition.py)
+Données : [`questions/series-seconde-information-composition.py`](../../wip/questions/series-seconde-information-composition.py)
 (19 séries + 1 de Préparation, modèles × quantité, variations, à écrire, notes, questions). Page à cocher, une fiche
 par modèle dans l'ordre des séries : https://claude.ai/artifact/1roV6Cqf36BwD9RWJ1zBBb (capacité `db`, page brute de
 `page-a-cocher.ts` sur 36 modèles, regroupée par un script jetable du scratchpad).
