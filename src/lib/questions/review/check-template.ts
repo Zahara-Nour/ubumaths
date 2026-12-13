@@ -14,7 +14,8 @@
  *   construit et porte les points de `verifier:` (sinon toute réponse de l'élève
  *   serait jugée fausse : `eval:` qui rend une fraction LaTeX, CP-058).
  *
- * Les avertissements (`warnings`) ne changent jamais le verdict : variable qui peut
+ * Les avertissements (`warnings`) ne changent jamais le verdict : case qui pourrait porter
+ * une erreur prévue et n'en a aucune (une ligne par modèle) ; variable qui peut
  * être négative citée sans parenthèses (`x-{{a}}` → `x--3`), cf. negative-substitution.ts ;
  * écriture des nombres (2026-11-26) : euros au-delà du centime, `;dN` sur une valeur qui a
  * plus de N décimales (dits par les `{{eval}}` pendant les tirages, `collectEvalWarnings`),
@@ -133,12 +134,15 @@ function checkGeneration(
 	figures: TemplateCheckReport['figures'];
 	/** Ce que les `{{eval}}` ont signalé pendant les tirages (écriture des nombres) */
 	evalWarnings: string[];
+	/** Par variation, les cases (numérotées dès 1) qui pourraient porter une erreur prévue et n'en ont pas */
+	withoutExpectedError: Map<number, number[]>;
 } {
 	const failures: GenerationFailure[] = [];
 	const draws: VariableDraw[] = [];
 	const correctionForm: TemplateCheckReport['correctionForm'] = { checked: 0, failures: [] };
 	const figures: TemplateCheckReport['figures'] = { checked: 0, failures: [] };
 	const evalWarnings: string[] = [];
+	const withoutExpectedError = new Map<number, number[]>();
 	const cleanCoefficients = template.shared?.cleanCoefficients === true;
 	let attempts = 0;
 
@@ -154,6 +158,13 @@ function checkGeneration(
 			}
 			// Valeurs réellement tirées : de quoi dire si une variable peut être négative
 			draws.push({ variationIndex, seed, variables: result.instance.resolvedVariables ?? [] });
+			// Lues sur le premier tirage réussi : le genre d'une case ne dépend pas du tirage
+			if (!withoutExpectedError.has(variationIndex)) {
+				withoutExpectedError.set(
+					variationIndex,
+					blanksWithoutExpectedError(template, result.instance)
+				);
+			}
 			const formErrors = correctionFormErrors(result.instance, cleanCoefficients);
 			if (formErrors !== null) {
 				correctionForm.checked++;
@@ -180,7 +191,62 @@ function checkGeneration(
 		}
 	});
 
-	return { attempts, failures, draws, correctionForm, figures, evalWarnings };
+	return {
+		attempts,
+		failures,
+		draws,
+		correctionForm,
+		figures,
+		evalWarnings,
+		withoutExpectedError
+	};
+}
+
+/** Genres de réponse jugés ailleurs que sur l'attendu : une erreur prévue n'y serait jamais vue */
+const KINDS_WITHOUT_EXPECTED_ERROR = new Set([
+	'primitive',
+	'solution-ed',
+	'resolution',
+	'droite-parametrique'
+]);
+
+/**
+ * Cases (numérotées dès 1) d'un tirage qui pourraient porter une erreur prévue et n'en
+ * ont aucune : écriture mathématique ordinaire, mêmes exclusions que le
+ * générateur (ni geste, ni case jugée par ses règles seules, ni cases appariées librement).
+ */
+function blanksWithoutExpectedError(
+	template: QuestionTemplate,
+	instance: QuestionInstance
+): number[] {
+	if (isCourseCard(template) || template.options?.orderIndependent === true) return [];
+	return (instance.blanks ?? []).flatMap((blank, index) => {
+		// Lu sur la case résolue : `variation.blanks` peut omettre les cases portées par un bloc,
+		// son rang n'est alors pas celui de la case dans l'énoncé
+		if ((blank.expectedErrors?.length ?? 0) > 0) return [];
+		const eligible =
+			blank.type === 'math' &&
+			blank.construire === undefined &&
+			blank.operation !== true &&
+			blank.rulesSuffice !== true &&
+			!KINDS_WITHOUT_EXPECTED_ERROR.has(blank.answerKind ?? '');
+		return eligible ? [index + 1] : [];
+	});
+}
+
+/** Une ligne par modèle : les variations et les cases sans erreur prévue */
+function missingExpectedErrors(withoutExpectedError: Map<number, number[]>): string[] {
+	const places = [...withoutExpectedError]
+		.filter(([, blanks]) => blanks.length > 0)
+		.sort(([a], [b]) => a - b)
+		.map(
+			([variationIndex, blanks]) =>
+				`variation ${variationIndex + 1} (${blanks.length > 1 ? 'cases' : 'case'} ${blanks.join(', ')})`
+		);
+	if (places.length === 0) return [];
+	return [
+		`aucune erreur prévue : ${places.join(' ; ')} — viser trois vraies erreurs d’élèves par case (\`expectedErrors\`, couvrir-un-niveau.md § 5)`
+	];
 }
 
 /** Avertissements d'écriture gardés, les autres comptés (chaque tirage a ses valeurs) */
@@ -393,14 +459,13 @@ export function checkTemplate(
 		? []
 		: schema.error.issues.map((issue) => `${issue.path.join('.')} : ${issue.message}`);
 	const specs = runAllTestSpecs(template);
-	const { draws, correctionForm, figures, evalWarnings, ...generation } = checkGeneration(
-		template,
-		instances
-	);
+	const { draws, correctionForm, figures, evalWarnings, withoutExpectedError, ...generation } =
+		checkGeneration(template, instances);
 	const warnings = [
 		...findUnparenthesizedNegatives(template, draws),
 		...firstEvalWarnings(evalWarnings),
-		...roundedAnswerWithoutPrecision(template)
+		...roundedAnswerWithoutPrecision(template),
+		...missingExpectedErrors(withoutExpectedError)
 	];
 
 	const reasons: string[] = [];

@@ -298,6 +298,9 @@ d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écri
    variation à une seule case qui en a trois peut se poser en QCM (le prof coche « en QCM »,
    idée 4) ; ne pas inventer une valeur au hasard pour atteindre trois. Le juge compare la
    **valeur** : une écriture fausse de même valeur (`2^3` pour `8`) n'est pas une erreur prévue.
+   Une case qui pourrait en porter et n'en a aucune est **signalée** par `checkTemplate` (donc par
+   `pnpm question:specs`) : « Avertissement : aucune erreur prévue : variation 1 (case 1)… », une
+   ligne par modèle, sans effet sur le verdict (2026-12-13).
    ⚠️ Le message est réécrit à la résolution (`$10^{3}$` → `$10^3$`, `$b-a$` → `$b - a$`) :
    l'écrire, et l'écrire dans la spec, sous sa forme réécrite, sinon la spec est rouge.
    **Coup de pouce** (idée 5, décision de David du 2026-11-22) : chaque variation en a un.

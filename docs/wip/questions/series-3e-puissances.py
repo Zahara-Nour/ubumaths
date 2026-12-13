@@ -1,7 +1,7 @@
 """Écrit les 18 modèles neufs du chantier series-3e-puissances (3e, « Écrire l'infiniment grand
 et petit : les puissances ») dans scripts/questions/3-series-puissances/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-3e-puissances-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-3e-puissances-progress.md, section
 « Lot des modèles : phase 0 », groupes A à G.
 
 Formes (comme le lot series-tspe-denombrement) :
