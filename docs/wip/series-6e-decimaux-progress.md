@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en local._
+_Mis à jour le 2026-12-13, lot écrit et essayé en local ; phase 0 des erreurs prévues proposée._
 
 - **État** : 20 modèles écrits (`scripts/questions/6e-series-decimaux/`), specs vertes, essayés en base locale ;
   branche poussée, sans PR · **Prochaine action** : après la création des brouillons en prod par David,
   `migration-rangement.ts`, test, `security-auditor`, PR · **En attente de David** : (1) `create-questions
---publier` sur le worktree (commande dans le dernier message) ; (2) compléter ou non les erreurs prévues de
-  23 modèles publiés au plus repris dans les séries (section « Lot des modèles : écriture ») · **Pièges en cours** : 0
+--publier` sur le worktree (commande dans le dernier message) ; (2) validation de la phase 0 des erreurs prévues de 16 modèles publiés (section « Erreurs prévues des modèles publiés ») · **Pièges en cours** : 0
   chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ; journal sur la branche (pas sur
   `main`) jusqu'au merge · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux`,
   `feat/series-6e-decimaux`.
@@ -184,6 +183,46 @@ M6, M7, C8, M8, M9, P1, C10, M10, M11.
   (36991abb, 8d7edbde, d7781eed, e75cb1a3, e76ab26f, 4bcbbaae, 2c5bae8f, 7deff4e0, 8adac6d1) ; 7 sont complets. Au
   plus 23 modèles à compléter, moins les cases à choix (sans erreur prévue possible). La phase 0 validée ne le prévoyait pas.
 
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-13)
+
+David : « oui » à la recommandation (compléter dans ce chantier, à part du lot neuf). Export de prod dans
+`scripts/questions/6e-series-decimaux-publies/` (23 modèles). `question:specs` signale **16 modèles** (environ 45
+cases) ; les 7 autres n'ont rien à recevoir (cases à choix, ou déjà complets) : 2e982062, 7deff4e0, a1b46489,
+a733232c, d7781eed, e76ab26f, fdf0418e. Toutes les variations du modèle, pas seulement celles des séries. Chaque
+erreur a son message au tutoiement et sa spec `incorrect` ; une erreur qui tombe sur la bonne réponse d'un tirage est
+ignorée par le juge. Ensuite : `update-published-questions.ts` en simulation, puis lancé par David.
+
+**Encadrer** (030e3554, 32724446, 6379fa20 ; ex. encadrer 3,472 au dixième) : borne du bas → bornes inversées (3,5),
+le nombre recopié, encadrement à l'unité (3) ; borne du haut → bornes inversées (3,4), 1 ajouté au dernier chiffre
+du nombre (3,473), unité suivante (4).
+
+**Changer d'unité** (25b269de v1-3, 2c5bae8f v1-5 ; ex. 1 centième = ? millièmes) : un zéro de trop (100), un
+zéro de moins (1), division au lieu de multiplication (0,1). 25b269de v4 (47 centièmes = ? dixièmes et ?
+centièmes) : chiffres inversés (7 et 4), nombre recopié (47).
+
+**Arrondir** (e28629a0, e75cb1a3, 36991abb ; ex. arrondi au dixième de 12,367) : troncature (12,3), arrondi au
+mauvais rang (12,37 ou 12), arrondi par excès (12,4 quand il faut 12,3). Cas propres : 5,96 au dixième → « 5,10 »
+(e75cb1a3 v4) ; 39,7 à l'unité → « 30 » (retenue oubliée, e28629a0 v2) ; π → 3,15 / 3,2 / 4 et le mauvais rang.
+
+**Repérer sur une droite** (4a2edffb v1-3, 8adac6d1 v1-3 ; ex. 3 graduations après 2 au pas 0,1) : pas pris pour
+0,01 (2,03), graduations comptées comme des unités (5), pas pris pour 0,1 sur une droite au centième ; demis et
+quarts (8adac6d1 v3) : pas pris pour 0,1, nombre de graduations seul.
+
+**Nombre de… / chiffre des…** (4bcbbaae v1-2 ; ex. nombre de dizaines de 4 567) : le chiffre seul (6), le rang
+voisin (45 centaines, ou 4 567 unités), la division exacte (456,7). **Chiffre d'un rang** (4d825d44 v1-2, 5cc22ecd v1-7,
+8e1f6003 v1 ; ex. chiffre des dixièmes de 1 234,567) : rang voisin à gauche, à droite, rang symétrique autour de la
+virgule (dizaines au lieu de dixièmes : 3). **Valeur d'un chiffre** (8e1f6003 v2 ; ex. le 5 de 352 761 = 50 000
+unités) : un zéro de trop, un de moins, le chiffre seul.
+
+**Grands nombres** (8d7edbde v1-2) : v1, les classes écrites sans leurs zéros (« 3 milliards 40 millions 7 » → 3407) ; v2 (5 milliards = ? millions) : trois zéros de trop, trois de moins, deux zéros au lieu de trois (500).
+
+**Lire et écrire un décimal** (bc2cc245 v1-2 ; ex. « trois unités et sept centièmes ») : le zéro oublié (3,7) ; le
+mauvais rang (3,007).
+
+### Question posée à David
+
+Cette liste d'erreurs : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
@@ -191,3 +230,4 @@ M6, M7, C8, M8, M9, P1, C10, M10, M11.
 - 2026-12-13 : composition validée par David ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée ; copies non suivies du dépôt principal retirées (accord de David).
 - 2026-12-13 : lot écrit (20 modèles), specs vertes, essayé en base locale ; branche poussée.
+- 2026-12-13 : erreurs prévues des modèles publiés, « oui » de David ; phase 0 proposée (16 modèles).
