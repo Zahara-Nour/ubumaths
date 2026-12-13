@@ -7,19 +7,17 @@ _Mis à jour le 2026-12-13, après #3988 et la nouvelle mesure._
 - **État** : C mergée (#3977), doublon des cartes mergé (#3981, migration en prod), A mergée
   (#3988). **Nouvelle mesure faite** (section « Mesure après C, doublon et A ») : une réponse
   passe de 16 à **12** appels (modèle rattaché au programme), plus aucun échec d'insertion.
-  **Migration `20261213113034` toujours PAS jouée en prod** : au contrôle de 13 h, deux
-  migrations d'autres sessions attendaient encore (`20261213113114`, `20261213113603`).
-  Aucun code du chantier en prod (aucun `deploy:prod` demandé).
+  **Migration `20261213113034` en prod** : jouée par le `db:migrate` d'une autre session
+  (contrôle du 2026-12-13 après la mesure : « Remote database is up to date »). Aucun code du
+  chantier en prod (aucun `deploy:prod` demandé).
 - **Prochaine action** : selon la réponse de David sur le report des cartes à la fin de la
-  course (question posée le 2026-12-13, chiffres à l'appui). Avant tout `deploy:prod` :
-  `pnpm exec supabase db push --linked --dry-run --include-all`, et `pnpm db:migrate` seulement
-  si `20261213113034` est seule en attente (ou rien si une autre session l'a déjà jouée).
+  course (question posée le 2026-12-13, chiffres à l'appui). Plus rien ne retient le
+  `deploy:prod` qui livrera A (sur demande de David seulement).
 - **En attente de David** : (1) report des cartes et des traces à la fin de la course, oui ou
   non (il demande une migration et une donnée d'élève de plus, cf. « Phase 0 validée ») ;
   (2) leviers 3 et 4 (sécurité), toujours à lui.
-- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. La migration
-  doit être en prod AVANT le `deploy:prod` qui livrera A (le code appelle
-  `grand_prix_answer_context`). `db:migrate` pousse toutes les migrations en attente.
+- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. `db:migrate`
+  pousse toutes les migrations en attente.
 - **Worktree / branche** : aucun (worktree de mesure retiré, rien de commité dedans).
 
 ## Pourquoi
