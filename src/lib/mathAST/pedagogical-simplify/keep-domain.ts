@@ -26,7 +26,7 @@ import {
 	type TidyOptions
 } from '../tidy';
 import { stripUnnecessaryBrackets } from '../transforms';
-import { generatePedagogicalSimplifySteps } from './pipeline';
+import { rewrite } from './pipeline';
 import { finishedUnderCondition } from './finish';
 import type { PedagogicalSimplifyResult } from './types';
 
@@ -136,8 +136,8 @@ export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain
 	try {
 		// Un arbre fabriqué par la session (`u_{n+1}`, u(n) = 3n − 5) porte
 		// `3·(n+1)` sans nœud de parenthèse : écrites, la rédaction les lit
-		full = generatePedagogicalSimplifySteps(withImpliedParentheses(node), {
-			intent: 'auto',
+		full = rewrite(withImpliedParentheses(node), {
+			toward: 'cleanest',
 			schoolLevel: 'lycee',
 			verbosity: 'detailed',
 			sameDenominator: true

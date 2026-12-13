@@ -72,7 +72,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'trinomial-integer-form': 'Factorisation à coefficients entiers',
 	'evident-root': 'Factorisation par (x - r), r racine évidente',
 	'develop-to-factor': 'Développement et réduction, pour faire apparaître une forme connue',
-	// Le résultat de `developper` (`expand.ts`)
+	// Le résultat de `expanded` (`expand.ts`)
 	expand: 'Développement et réduction',
 
 	// ---- valeur absolue -------------------------------------------------------
@@ -198,7 +198,7 @@ const NUMBER_CALCULATION_DESCRIPTIONS: Readonly<Record<string, string>> = {
 export function getPedagogicalSimplifyRuleDescription(name: string): string {
 	const pattern = getPatternRuleDescription(name);
 	if (pattern !== undefined) return pattern;
-	// Les gestes de `tidy` (`reduire` et `auto`, chantier simplify-carte § 33)
+	// Les gestes de `tidy` (`reduced` et `cleanest`, chantier simplify-carte § 33)
 	if (name in TIDY_RULE_DESCRIPTIONS) return TIDY_RULE_DESCRIPTIONS[name as TidyRule];
 	if (name === 'fraction-factorise') return 'On factorise pour faire apparaître un facteur commun';
 	if (name === 'fraction-develop') return 'On développe et on réduit';
@@ -221,7 +221,7 @@ export type TitleFn = (step: PedagogicalSimplifyStep) => string;
 export type ExplainFn = (step: PedagogicalSimplifyStep) => string | undefined;
 
 // =============================================================================
-// Titres qui nomment a et b, Δ et les racines (stratégies de `factoriser`)
+// Titres qui nomment a et b, Δ et les racines (stratégies de `factored`)
 // =============================================================================
 
 const SUPERSCRIPT_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -433,7 +433,7 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	'sqrt-product': () => '√(a·b) = √a · √b',
 	'sqrt-square': () => '√(a²) = |a|',
 	'half-power-of-square': () => 'On utilise $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2} = |a|$',
-	// tidy-side (`reduire`, `auto`) : les mots des étapes de normalize qu'elles remplacent
+	// tidy-side (`reduced`, `cleanest`) : les mots des étapes de normalize qu'elles remplacent
 	'tidy-extract-radicals': () => 'On simplifie le radical',
 	'tidy-power-to-root': () => 'On écrit la puissance avec une racine carrée',
 	'tidy-fold-numbers': tidyTitle('On calcule les nombres'),
@@ -559,7 +559,7 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'On additionne (ou soustrait) les coefficients des termes ayant la même partie variable.',
 	'simplify-fraction': () => 'On divise numérateur et dénominateur par leur PGCD.',
 	'radical-simplify': () => 'On extrait du radical les facteurs qui sont des carrés parfaits.',
-	// tidy-side et fractions de `auto` (chantier simplify-carte § 33)
+	// tidy-side et fractions de `cleanest` (chantier simplify-carte § 33)
 	'tidy-collect-like-terms': () =>
 		'On additionne (ou soustrait) les coefficients des termes ayant la même partie variable.',
 	'tidy-extract-radicals': () => 'On extrait du radical les facteurs qui sont des carrés parfaits.',

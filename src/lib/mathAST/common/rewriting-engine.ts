@@ -132,7 +132,7 @@ export interface EngineResult {
  *
  * @example
  * ```typescript
- * const out = rewrite(node, {
+ * const out = rewriteToFixpoint(node, {
  *   rules: simplifyRules,
  *   preProcess: (n) => denormalizeExtended(normalizeExtended(preprocess(n))),
  *   postProcess: (n) => denormalizeExtended(normalizeExtended(preprocess(n))),
@@ -141,7 +141,7 @@ export interface EngineResult {
  * });
  * ```
  */
-export function rewrite(node: MathNode, config: EngineConfig): EngineResult {
+export function rewriteToFixpoint(node: MathNode, config: EngineConfig): EngineResult {
 	const {
 		rules,
 		preProcess,

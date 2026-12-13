@@ -11,7 +11,7 @@
  */
 
 import type { MathNode } from '../types';
-import { generatePedagogicalSimplifySteps } from './pipeline';
+import { rewrite } from './pipeline';
 import { tidiedWithConditions } from './finish';
 import { keepingDomain, writtenKeepingDomain } from './keep-domain';
 import { evaluate } from '../eval/evaluate';
@@ -67,8 +67,8 @@ export function reducedUnderCondition(node: MathNode): MathNode {
 /** Une passe du moteur pédagogique en `réduire`, domaine gardé, puis mise au propre. */
 function reducedOnce(node: MathNode): MathNode {
 	try {
-		const full = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const full = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		// Mis au propre ensuite, domaine gardé : `ln(a·(−1))` → `ln(−a)`

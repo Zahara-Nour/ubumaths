@@ -2,8 +2,8 @@
  * Les étapes de « développer », rédigées comme au tableau (section E de la phase 0
  * `docs/archive/wip/atelier-developper-phase0.md`, validée par David le 2026-10-14).
  *
- * Le RÉSULTAT reste celui de l'intention `developper` (il sert à l'intégration
- * et à la stratégie 6 de `factoriser`) : `writeExpandSteps` ne calcule pas la
+ * Le RÉSULTAT reste celui de l'intention `expanded` (il sert à l'intégration
+ * et à la stratégie 6 de `factored`) : `writeExpandSteps` ne calcule pas la
  * réponse, il la reçoit et la rédige. Ici, ce que l'atelier ne voit pas :
  * chaque image est ÉGALE à l'entrée (`areEquivalent`), chaque étape part de la
  * précédente, la dernière image est la réponse — et `null` quand on ne sait pas
@@ -14,16 +14,14 @@ import { describe, it, expect } from 'vitest';
 import { toLatex } from '../../latex-generator';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { orderExpanded } from '../expand-order';
 import { writeExpandSteps } from '../expand-steps';
 
-/** L'entrée, sa réponse (résultat de `developper` dans l'ordre du manuel), et la rédaction. */
+/** L'entrée, sa réponse (résultat de `expanded` dans l'ordre du manuel), et la rédaction. */
 function rediger(source: string) {
 	const input = parseLatex(source);
-	const answer = orderExpanded(
-		generatePedagogicalSimplifySteps(input, { intent: 'developper', schoolLevel: 'lycee' }).result
-	);
+	const answer = orderExpanded(rewrite(input, { toward: 'expanded', schoolLevel: 'lycee' }).result);
 	return { input, answer, written: writeExpandSteps(input, answer) };
 }
 
@@ -83,7 +81,7 @@ describe('writeExpandSteps — la mise en forme des images', () => {
 	it('le format de l’appelant s’applique à chaque image, la dernière comprise', () => {
 		const input = parseLatex('(2x+1)^2');
 		const answer = orderExpanded(
-			generatePedagogicalSimplifySteps(input, { intent: 'developper', schoolLevel: 'lycee' }).result
+			rewrite(input, { toward: 'expanded', schoolLevel: 'lycee' }).result
 		);
 		const seen: string[] = [];
 		const written = writeExpandSteps(input, answer, {

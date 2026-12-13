@@ -7,7 +7,7 @@
  * 1. **La forme finale** (`finalDerivative`, lot 5a) : celle de `.dériver`,
  *    quotient divisé par le facteur commun quand le domaine de f le permet
  *    (Q18), exponentielle commune en facteur. C'est l'étape « Dérivée ».
- * 2. **La forme factorisée** : la politique `factoriser` (ADR 0024, lycée)
+ * 2. **La forme factorisée** : la politique `factored` (ADR 0024, lycée)
  *    sur le numérateur d'un quotient (dénominateur tel quel, un carré la
  *    plupart du temps), sur l'expression entière sinon. `x² − 2` →
  *    `(x − √2)(x + √2)`, `(x² + 2x)/(x + 1)²` → `x(x + 2)/(x + 1)²`,
@@ -45,11 +45,11 @@ import { rationalPolynomialNode } from '../factor/polynomial-node';
 import { absRational, divRational } from '../normal/rational';
 import { tidy } from '../tidy';
 import { hashMathNode } from '../normal/hash';
-import { generatePedagogicalSimplifySteps } from '../pedagogical-simplify/pipeline';
+import { rewrite } from '../pedagogical-simplify/pipeline';
 import { finalDerivative, isExponential } from '../pedagogical-differentiation/final-form';
 import { toCustom } from '../custom-generator';
 
-/** Le budget de la politique `factoriser`, comme celui d'`auto` dans final-form. */
+/** Le budget de la politique `factored`, comme celui d'`cleanest` dans final-form. */
 const FACTOR_TIMEOUT_MS = 1000;
 /**
  * Au-delà, la barre commune ne ressort pas (David, 2026-11-03) :
@@ -208,10 +208,10 @@ function decimalLeadFactored(node: MathNode): MathNode | null {
 	return lead.n < 0n ? opposite(product) : product;
 }
 
-/** La politique `factoriser` (lycée), ou `null` si le budget est dépassé. */
+/** La politique `factored` (lycée), ou `null` si le budget est dépassé. */
 function kernelFactored(node: MathNode): MathNode | null {
-	const result = generatePedagogicalSimplifySteps(node, {
-		intent: 'factoriser',
+	const result = rewrite(node, {
+		toward: 'factored',
 		schoolLevel: 'lycee',
 		timeoutMs: FACTOR_TIMEOUT_MS
 	});
@@ -345,14 +345,11 @@ function overCommonDenominator(node: MathNode): MathNode | null {
 	const sum = unwrap(factors[sumIndex].factor);
 	const q = commonDenominator(sum);
 	if (q === null) return null;
-	const scaled = generatePedagogicalSimplifySteps(
-		multiply(number(String(q)), delimiter('parentheses', sum), 'implicit'),
-		{
-			intent: 'developper',
-			schoolLevel: 'lycee',
-			timeoutMs: FACTOR_TIMEOUT_MS
-		}
-	);
+	const scaled = rewrite(multiply(number(String(q)), delimiter('parentheses', sum), 'implicit'), {
+		toward: 'expanded',
+		schoolLevel: 'lycee',
+		timeoutMs: FACTOR_TIMEOUT_MS
+	});
 	if (scaled.aborted === true || findNodes(scaled.result, isDivision).length > 0) return null;
 	const rest = tidy(scaled.result, { order: 'kept' });
 	const numerator = unflattenProduct(
