@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": ["4", "5"],
 	"niveauxPreparation": ["4", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "57e07b57-e0d1-4aef-b07e-acf727979a82",
 			"title": "3e · Image et antécédent · Cours",
 			"series_type": "course",
 			"notion": "images et antécédents",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "073848a2-3651-4a7d-b430-7c3a36a7e416",
 			"title": "3e · Avec une formule · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -61,6 +64,7 @@
 			]
 		},
 		{
+			"id": "e976abbb-9040-4b4a-8220-187138218e4a",
 			"title": "3e · Avec une formule · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -86,6 +90,7 @@
 			]
 		},
 		{
+			"id": "d24eda52-c2ef-43dd-b24b-ad6dd7d79632",
 			"title": "3e · Avec un tableau de valeurs · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -103,6 +108,7 @@
 			]
 		},
 		{
+			"id": "7f2c5fa7-ddd3-498d-99ab-d4a55964d845",
 			"title": "3e · Avec un tableau de valeurs · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -128,6 +134,7 @@
 			]
 		},
 		{
+			"id": "215cc6ba-433f-49e1-ae7b-abf76c11607f",
 			"title": "3e · Avec une courbe · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -151,6 +158,7 @@
 			]
 		},
 		{
+			"id": "416b148d-2cc9-426a-a748-9d19712e8afa",
 			"title": "3e · Avec une courbe · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -168,6 +176,7 @@
 			]
 		},
 		{
+			"id": "e5449f9b-c01a-46c1-9a78-bc817ed7c673",
 			"title": "3e · Avec une courbe · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -199,6 +208,7 @@
 			]
 		},
 		{
+			"id": "ea44ec39-ea42-47c1-af78-b29ee058b88e",
 			"title": "3e · Une grandeur en fonction d'une autre · Problèmes",
 			"series_type": "problems",
 			"notion": "Généralités sur les fonctions",
@@ -236,6 +246,7 @@
 			]
 		},
 		{
+			"id": "17ba9345-6724-4878-a546-0305f0d80a59",
 			"title": "3e · Notion de fonction · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -336,6 +347,7 @@
 			]
 		},
 		{
+			"id": "a0d0ebbe-30b4-4cc2-9466-fc24cb66428b",
 			"title": "3e · Structurer un programme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "blocs personnalisés",
@@ -359,6 +371,7 @@
 			]
 		},
 		{
+			"id": "2a85a908-288c-4961-abee-c533e6f5b983",
 			"title": "3e · Préparation · Programmes de calcul",
 			"section": "Préparation",
 			"items": [
@@ -379,6 +392,7 @@
 			]
 		},
 		{
+			"id": "b26b6ab0-202f-45e5-8190-330893f44a2e",
 			"title": "3e · Préparation · Lire un tableau ou un graphique",
 			"section": "Préparation",
 			"items": [
