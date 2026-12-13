@@ -184,6 +184,29 @@ const expFunctionLn = createRule(P.func('exp', [P.func('ln', [P._('x')])]), P._(
 	condition: lnArgumentMayExist
 });
 
+/**
+ * exp(n·ln(x)) = xⁿ, n entier : `exp-n-ln` pour la fonction écrite `exp(…)`
+ * (chantier fusion-moteurs, § 3.15 : seul le moteur de calcul simplifiait
+ * `exp(2ln(x))`, sans étape). `exp(ln(x))` reste à `exp-ln-inverse`.
+ */
+const expFunctionNLn = createRule(
+	P.func('exp', [P._('e')]),
+	(bindings) => {
+		const found = integerTimesLn(bindings.get('e') as MathNode) as { n: bigint; arg: MathNode };
+		return superscript(found.arg, numericNode(found.n.toString()));
+	},
+	{
+		name: 'exp-n-ln-inverse',
+		condition: (bindings) => {
+			const e = bindings.get('e');
+			if (e === undefined || !isMathNodeBinding(e)) return false;
+			const found = integerTimesLn(e);
+			if (found === null || found.n === 1n) return false;
+			return lnMayExist(found.arg);
+		}
+	}
+);
+
 /** exp(a) · exp(b) = exp(a + b) */
 const expProduct = createRule(
 	P.mul(P.func('exp', [P._('a')]), P.func('exp', [P._('b')])),
@@ -210,5 +233,6 @@ export const logExpRules: readonly Rule[] = [
 export const expFunctionRules: readonly Rule[] = [
 	lnExpFunction,
 	expFunctionLn,
+	expFunctionNLn,
 	expProduct
 ] as const;

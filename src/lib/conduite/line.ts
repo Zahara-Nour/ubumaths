@@ -64,7 +64,7 @@ import {
 	approximationNode,
 	isFloatWriting
 } from '#lib/mathAST/cli/approximation.ts';
-import { simplify } from '#lib/mathAST/simplify/simplify.ts';
+import { reducedUnderCondition } from '#lib/mathAST/pedagogical-simplify/reduced.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
 import { parse as parseUnit } from '#lib/mathAST/units/parser.ts';
@@ -2201,13 +2201,14 @@ function runEngineCommand(
 			};
 		}
 		// Rien à simplifier pour le moteur pédagogique (`2(x+3)`, `ln(x) − ln(x)`) :
-		// le registre a gardé le domaine ; le bouton montre le calcul du moteur
+		// le registre a gardé le domaine ; le bouton montre l'expression réduite
+		// puis simplifiée sous condition, comme le registre (`simplifyWithCondition`)
 		if (answer !== undefined) {
 			const typed = astOf(argument, 'url');
 			const guarded =
 				typed === null
 					? undefined
-					: guardedAnswer(writtenKeepingDomain(typed), simplify(typed).result);
+					: guardedAnswer(writtenKeepingDomain(typed), reducedUnderCondition(typed));
 			// `arcsin(2)`, `(1,5)!` restent écrits : la note dit pourquoi (outil 122)
 			const remark = typed === null ? null : numberCalculationRemark(typed);
 			return {

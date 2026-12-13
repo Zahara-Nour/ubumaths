@@ -117,6 +117,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'ln-exp': 'Inverses : ln(eˣ) = x',
 	'exp-ln': 'Inverses : exp(ln(x)) = x',
 	'exp-n-ln': 'Inverses : exp(n·ln(x)) = xⁿ',
+	'exp-n-ln-inverse': 'Inverses : exp(n·ln(x)) = xⁿ',
 	'exp-product': 'exp(a) × exp(b) = exp(a + b)',
 	'pow-neg-one': 'Puissance −1 : a⁻¹ = 1/a',
 	'ln-one': 'ln(1) = 0',
@@ -203,6 +204,8 @@ export function getPedagogicalSimplifyRuleDescription(name: string): string {
 	if (name === 'fraction-factorise') return 'On factorise pour faire apparaître un facteur commun';
 	if (name === 'fraction-develop') return 'On développe et on réduit';
 	if (name === 'quotient-nonzero-self') return 'On simplifie par un facteur qui ne s’annule jamais';
+	if (name === 'sqrt-write-as-square') return 'On écrit le nombre sous la racine comme un carré';
+	if (name === 'sqrt-cancel') return 'On simplifie par la racine';
 	if (name === 'same-denominator') return 'On met les fractions au même dénominateur';
 	if (name === 'same-denominator-merge') return 'On écrit une seule fraction';
 	if (name === 'same-denominator-numerator') return 'On réduit le numérateur';
@@ -414,6 +417,7 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	'ln-exp': () => 'ln et exp sont réciproques : ln(eˣ) = x',
 	'exp-ln': () => 'ln et exp sont réciproques : exp(ln(x)) = x',
 	'exp-n-ln': () => 'ln et exp sont réciproques : exp(n·ln(x)) = exp(ln(xⁿ)) = xⁿ',
+	'exp-n-ln-inverse': () => 'ln et exp sont réciproques : exp(n·ln(x)) = exp(ln(xⁿ)) = xⁿ',
 	'ln-product': () => 'ln(a·b) = ln(a) + ln(b)',
 	'ln-quotient': () => 'ln(a/b) = ln(a) - ln(b)',
 	'ln-quotient-combine': () => 'ln(a) - ln(b) = ln(a/b)',
@@ -601,6 +605,10 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'Le même facteur est au numérateur et au dénominateur : il se simplifie (il n’est pas nul).',
 	'binomial-formula': () =>
 		'Le coefficient binomial compte les façons de choisir k objets parmi n : n(n − 1)…(n − k + 1) choix ordonnés, divisés par les k! ordres possibles.',
+	'sqrt-write-as-square': () =>
+		'Pour u ≥ 0, (√u)² = u : le numérateur fait paraître la racine du dénominateur.',
+	'sqrt-cancel': () =>
+		'Un facteur commun au numérateur et au dénominateur se simplifie, à condition de ne pas être nul : √u ne s’annule pas pour u > 0.',
 	'quotient-nonzero-self': () =>
 		'Un nombre non nul divisé par lui-même vaut 1. Le dénominateur ne s’annule jamais : la simplification vaut pour toutes les valeurs, sans condition.',
 	'same-denominator': () =>

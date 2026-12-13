@@ -63,6 +63,16 @@ export interface SimplifiedKeepingDomain {
 // Constantes
 // =============================================================================
 
+/**
+ * Les étapes qui ne préparent qu'une simplification sous condition : la
+ * factorisation d'une fraction, `x = (√x)²` devant `x/√x`. Elles partent avec
+ * elle : `auto` ne rend jamais une forme qu'il n'a écrite que pour simplifier.
+ */
+const PREPARATION_RULES: ReadonlySet<string> = new Set([
+	'fraction-factorise',
+	'sqrt-write-as-square'
+]);
+
 /** Les règles qui développent un logarithme : `ln(ab) = ln a + ln b`, `ln(a/b)`. */
 const LOG_EXPANSION_RULES: ReadonlySet<string> = new Set(['ln-product', 'ln-quotient']);
 
@@ -102,9 +112,10 @@ export function keepingDomain(input: MathNode, result: PedagogicalSimplifyResult
 		};
 	}
 	// La factorisation qui n'est là que pour simplifier la fraction part avec
-	// elle : `auto` ne rend jamais une forme factorisée (ADR 0007)
+	// elle : `auto` ne rend jamais une forme factorisée (ADR 0007) ; de même
+	// `x = (√x)²` devant `x/√x`
 	let kept = first;
-	while (kept > 0 && result.steps[kept - 1].rule === 'fraction-factorise') kept--;
+	while (kept > 0 && PREPARATION_RULES.has(result.steps[kept - 1].rule)) kept--;
 	const steps = result.steps.slice(0, kept);
 	const at =
 		result.steps[kept].globalBefore ??

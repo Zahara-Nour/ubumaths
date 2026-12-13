@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la mesure du retrait de `simplify()` (§ 3.14)._
+_Mis à jour le 2026-12-13, PR 4 sur sa branche (§ 3.16), avant revue._
 
-- **État** : les 5 étapes de l'ADR 0007 sont faites (#4005) ; mesure du retrait de `simplify()` faite (§ 3.14), analyse (§ 3.15) : 2 boutons « Simplifier pour … » perdus (trous), `e²/2 − 1/2` montré `(e²−1)/2`, garde des étapes de calcul de nombres à refaire · **Prochaine action** : selon la réponse de David · **En attente de David** : la recommandation du § 3.15 (PR 4 en deux temps, puis retrait si zéro perte) · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-mesure` (`chore/fusion-moteurs-mesure`, sonde provisoire non commitée, à jeter)
+- **État** : PR 4 (`.simplifier` sans `simplify()`, boutons des 4 familles avec étapes) codée et commitée, 46 979 tests verts, mesure contre main sans perte, V86 clos (§ 3.16) ; revue Opus faite et corrigée (§ 3.16), 46 991 tests verts · **Prochaine action** : PR ouverte, `pnpm pr:merger` ; après merge : question du module `simplify/`, puis clôture (§ 3.13) · **En attente de David** : rien ; après la PR : supprimer ou non le module `simplify/` (plus aucun appelant) · **Pièges en cours** : worktrees `…/scratchpad/wt-rouge` et `ubumaths-wt-fusion-moteurs-mesure` (sondes jetables) à retirer par David (liste `ask`) ; étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-retrait` (`refactor/fusion-moteurs-retrait`) ; aussi `…/scratchpad/wt-main` (jetable, à retirer par David)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -221,8 +221,23 @@ David : « fais une analyse approfondie. il faudrait garder simplify en repli po
 - `e²/2 − 1/2` → `(e²−1)/2` : vient de `reducedUnderCondition` dans l'affichage sans étape d'un calcul de nombres ; à remplacer là par la valeur exacte (`evaluate` + `exactValueToShow`), pas par `reduced`.
 - **Recommandation** : PR 4 en deux temps — (a) garde de calcul de nombres sans `simplify()` ; (b) les 4 familles comme étapes du moteur pédagogique (le bouton devient une simplification **avec étapes**, conforme à l'ADR 0007) ; puis batterie + relevé rejoués : zéro perte → `simplify()` retiré ; une perte restante → `simplify()` gardé pour le seul bouton, écrit comme point ouvert. La batterie entre dans les tests.
 
+### 3.16 PR 4 : `.simplifier` sans `simplify()` (branche `refactor/fusion-moteurs-retrait`)
+
+`mathast-expert` (Opus), tests rouges d'abord (familles C), batterie de non-régression (53 boutons + 65 calculs de nombres, réponse et bouton relevés sur main) :
+
+- **A. Étapes d'un calcul de nombres** (`number-calculation.ts`) : `holds` ne vérifie plus que l'équivalence de chaque étape ; `MAX_COMPUTED_FACTORIAL` 20 → 15 (limite mesurée de `simplify()` : 15! calculé, 16! écrit) ; `conjugateRadical` écrit lui-même a + b√r et ne calcule que si c'est moins cher que l'écriture tapée (reproduit `simplify()` sur 14 cas).
+- **B. Sans étape** (`without-steps.ts`) : valeur exacte (`evaluate` + `exactValueToShow`), jamais mise au même dénominateur (`e²/2 − 1/2`, `1 − 1/e` restent écrits).
+- **C. Boutons avec étapes** : racine irrationnelle (`(x²−2)/(x−√2)` : factoriser, puis simplifier pour x ≠ √2) ; facteur opposé (`(x²−1)/(1−x)` : `1 − x = −(x − 1)`, → `−x − 1` pour x ≠ 1) ; racine au dénominateur (`x/√x` : `x = (√x)²`, → `√x` pour x > 0, `sqrt-denominator.ts`) ; `exp(2 ln x)` → `x²` (règle `exp-n-ln-inverse`).
+- Bouton sans étape et mode `computed` : `reducedUnderCondition`.
+- **Mesure contre main** : relevé de 6 089 entrées, sessions (339 lignes), 46 979 tests verts. Sur `.simplifier`, aucune réponse ni bouton perdu ; boutons gagnés : `2x²/(2√x)` → `x√x`, `4x√x + 2x²/(2√x)` → `5x√x`, `x·√(1/x)` → `√x` (pour x > 0) ; `(x−1)(x+1)/(1−x)` gagne le sien. `exp(10000000 ln 2)` → `2^{10000000}` au lieu d'un entier de millions de chiffres : **V86 clos**. Variations d'une suite : une ligne change, `u(n) = e^{−n}` : `(1/e − 1)·e^{−n}` (§ 3.14). Oracle des dérivées : `quot-08` (dérivée de 2x/√x) rend `1/√x`, entrée retirée des écarts connus.
+- **Revue Opus** : aucune valeur fausse, aucun domaine perdu ; 3 pertes de réponse que le relevé n'avait pas : facteur opposé irrationnel `(x²−2)/(√2−x)` (bouton perdu), coefficient devant le facteur irrationnel `(4x²−2)/(2x−√2)` (bouton perdu), puissances de i (`i³` restait écrit au lieu de `−i`) ; format des conditions mélangé (LaTeX / texte) ; `sqrt-denominator` : `\sqrt{x}^2` sans parenthèses, condition toujours vraie montrée (`x² + 1 > 0`). Renvoyé à `mathast-expert`. Changements justes à connaître : `.dériver exp(2ln x)` → `2x, pour x > 0` (règle `exp-n-ln-inverse` aussi dans `reduced`/`cleanest`) ; `.factoriser (x²−1)/(1−x)` gagne le bouton « pour x ≠ 1 » ; `.simplifier 1/(3+4i)` → `3/25 − 4i/25` avec étapes (main gardait l'écriture) ; `(x−1)/((1−x)(x−1))` → `−1/(x−1)` au lieu de `1/(1−x)`.
+- **Corrections de la revue** (`53c3d4a3f6`) : facteurs proportionnels (`withProportionalFactorsTurned` : `√2 − x = −(x − √2)`, `2x − √2 = 2(x − √2/2)`) → les 2 boutons retrouvés ; i^n réduit (n mod 4) avant la valeur exacte (`i³` → `−i`) ; conditions en texte comme le bouton ; `(√x)²` entre parenthèses, condition toujours vraie tue. Changements restants, justes : `(x²+1)/√(x²+1)` → `√(x²+1)` sur la ligne (domaine inchangé) ; boutons `(x²−1)/(2−2x)` → `−(x+1)/2` (au lieu de `−x/2 − 1/2`), écriture du moteur pédagogique. Suite complète : 46 991 verts.
+- `simplify()` n'a plus d'appelant hors de son module ; le module, son export et ses tests restent (question à part).
+
 ## Historique
 
+- **2026-12-13** — PR 4 : corrections de la revue, suite verte, PR ouverte.
+- **2026-12-13** — PR 4 codée (§ 3.16) : `.simplifier` sans `simplify()`, V86 clos ; revue Opus lancée.
 - **2026-12-13** — Analyse « garder `simplify()` pour quelques cas ? » (§ 3.15) : 4 familles de boutons perdus, garde à réécrire ; PR 4 en deux temps proposée.
 - **2026-12-13** — Mesure du retrait de `simplify()` (§ 3.14) : 2 boutons « Simplifier pour … » perdus (trous), 1 affichage contraire à la famille C, garde des étapes de calcul de nombres à refaire ; question posée à David.
 - **2026-12-13** — Suite décidée : mesure du retrait de `simplify()`, puis clôture ; restes sortis du chantier (§ 3.13).
