@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3963._
+_Mis à jour le 2026-12-13, migration de rangement écrite._
 
-- **État** : lot mergé (#3963) : 11 neufs + erreurs prévues de 8 publiés, en fichiers ; rien en base ·
-  **Prochaine action** : quand David a lancé les deux écritures, `git status -sb` du dépôt principal propre, ids des
-  11 neufs commités sur la branche, puis migration de rangement (`migration-rangement.ts`), PR, `security-auditor` ·
-  **En attente de David** : `create-questions --publier` (11 brouillons) et `update-published-questions --lot
-series-2de-arithmetique --publier` (8 publiés), commandes dans le message de session · **Pièges en cours** : modèle
-  de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+- **État** : 11 brouillons en prod (ids commités) ; migration de rangement commitée, test vert avec / rouge sans ;
+  `security-auditor` lancé (relancer s'il n'a pas rendu son verdict) · **Prochaine action** : verdict de
+  l'audit → PR de la branche, CI, merge ; puis `db:migrate` par David (`migration list --linked` d'abord), relecture
+  des 11 brouillons dans `/dev/modeles?noeud=2&statut=draft`, puis fichier des séries · **En attente de David** :
+  `update-published-questions --lot series-2de-arithmetique --publier` (8 publiés), lancé ? à lui demander ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
   `ubumaths-wt-series-seconde-arithmetique-rangement`, `feat/series-seconde-arithmetique-rangement`.
 
 ---
@@ -191,3 +191,8 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   (`$2 k + 2$`).
 - 2026-12-13 : #3963 mergé (CI relancée une fois : conteneur Supabase du runner pas démarré, sans lien avec la PR) ;
   worktree de rangement ouvert.
+- 2026-12-13 : 11 brouillons créés en prod par David (C1 `5e7c28a2` … M2 `8f161127`, ids dans les fichiers ; dépôt
+  principal propre). Migration de rangement générée (`20261213095016_…_rangement_tags.sql`). Écart à la phase 0 : les
+  points 2-215, 2-412 sont sur « Quantificateurs et négation > pour tout, il existe » et 2-212 sur « Raisonnements >
+  contre-exemple », un cran plus bas que la notion de la série ; C6, C7 et M2 y sont rangés (refus de
+  `migration-rangement.ts` sinon). `migrations-rangement-tags.test.ts` vert avec (555 passés), rouge sans (5 échecs).
