@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3936 et `db:migrate`._
+_Mis à jour le 2026-12-13 : chantier CLOS._
 
-- **État** : migrations jouées en prod et vérifiées (3 brouillons rangés sur « Algorithmique > Préalgorithmique », 6-195 sur robot et lutin, tableur sans point ; a8ec4c14 6 variations / 21 specs, 94d75415 6 / 20) · **Prochaine action** : lire les verdicts de David (`question_template_reviews`, `reviewed_at` > 2026-12-13), corriger, puis `publier-lot.ts --dir scripts/questions/idees-6e-informatique-neufs` en simulation, David lance `--publier` ; tableau de répartition (rubrique publiée, réservations levées), versement du journal · **En attente de David** : relecture dans `/dev/modeles?noeud=3854295b-677f-44bc-9eb2-9b5c717c81c8` (5 modèles du nœud ; nouvelles variations : a8ec4c14 v4–v6, 94d75415 v5–v6) · **Pièges en cours** : aucun · **Worktree / branche** : aucun (corrections → nouveau worktree sur `origin/main`)
+- **État** : rubrique « Pensée informatique » (6I1) publiée : 3 modèles neufs publiés par David (4cdf6959, 363058b7, 54fd68a7), 5 variations ajoutées à a8ec4c14 et 94d75415 ; relecture validée par David ; tableau de répartition à jour, réservations levées · **Prochaine action** : aucune
 
 Page à cocher : https://claude.ai/artifact/4oxwtva7FgL8Fn1rzphoTP (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -76,3 +76,7 @@ Question d'accès de la migration : personne ne gagne d'accès, on range des mod
 
 - 2026-12-13 : #3936 mergée ; `migration list --linked` : nos 2 seules en attente ; `db:migrate` joué. Vérifié en
   prod : nœud, tags (6-195 ×2, tableur sans point), a8ec4c14 6 var / 21 specs, 94d75415 6 / 20, publiés.
+- 2026-12-13 : David valide la relecture et publie les 3 brouillons (`publier-lot.ts`, 3/3 relus en base).
+  Tableau : rubrique « publiée », réservations de a8ec4c14 et 94d75415 levées, idée de `idees-3e-algorithmique`
+  (programmes à cocher, plusieurs bonnes réponses) retirée des idées en attente : reprise dans a8ec4c14 v5–v6.
+  Journal versé ici.
