@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, phase 0 : relevé fait, questions posées._
 
-- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : selon la réponse de David (§ 3.5) · **En attente de David** : trous du moteur pédagogique révélés par la PR 1 et décision L3 (§ 3.5) · **Pièges en cours** : la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs`, `refactor/fusion-moteurs` (recréée depuis `origin/main` le 2026-12-13)
+- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : PR « étapes » (§ 3.5, `mathast-expert` en cours), puis nouvelle mesure, puis PR 1 · **En attente de David** : rien · **Pièges en cours** : la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : PR 1 `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, 3 commits non poussés) ; étapes `../ubumaths-wt-fusion-moteurs-etapes` (`feat/fusion-moteurs-etapes`)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -82,7 +82,7 @@ Code écrit (`pedagogical-simplify/without-steps.ts`, `simplifyWithCondition(nod
 - `(arctan(x)−2)/(arctan(x)−2)` → `1` : **décision L3 de David du 2026-10-26** (`domaine-reglage.test.ts`), contraire à la famille G.
 - `tabuler-au-registre.test.ts` : rouge sous charge seulement, vert seul (2 fois).
 
-**En attente de David** : combler ces trous avant la PR 1, ou livrer la règle avec ces reculs ; L3.
+**Décision de David (2026-12-13)** : combler les trous d'abord — PR « étapes » (worktree `../ubumaths-wt-fusion-moteurs-etapes`, branche `feat/fusion-moteurs-etapes`), L3 gardé (`1`, avec une étape) ; puis refaire la mesure sur les entrées fabriquées par la session (suites, fonctions) ; puis la PR 1 sans recul.
 
 ## Historique
 
