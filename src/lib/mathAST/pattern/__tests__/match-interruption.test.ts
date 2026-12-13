@@ -30,12 +30,16 @@ describe('match — interruption de combinations()', () => {
 
 	it('un contrôle déjà déclenché abandonne la recherche dans un produit', () => {
 		const pattern = P.prod(P.num(2), P.__('reste'));
-		expect(matches(pattern, multiply(multiply(variable('a'), number('2')), variable('b')))).toBe(
-			true
-		);
+		expect(
+			matches(pattern, multiply(multiply(variable('a'), number('2'), 'dot'), variable('b'), 'dot'))
+		).toBe(true);
 		const found = withActiveAbortChecker(
 			() => true,
-			() => matches(pattern, multiply(multiply(variable('a'), number('2')), variable('b')))
+			() =>
+				matches(
+					pattern,
+					multiply(multiply(variable('a'), number('2'), 'dot'), variable('b'), 'dot')
+				)
 		);
 		expect(found).toBe(false);
 	});
