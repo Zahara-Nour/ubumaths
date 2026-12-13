@@ -140,7 +140,12 @@ export const actions = {
 
 		const validation = validateFormData(loginFormSchema, formData);
 		if (!validation.success) {
-			return fail(400, { errors: validation.errors, email: typedIdentifier });
+			// La page n'affiche que `error` : sans lui, un refus passerait sans un mot.
+			return fail(400, {
+				errors: validation.errors,
+				error: Object.values(validation.errors).flat()[0] ?? 'Données invalides',
+				email: typedIdentifier
+			});
 		}
 
 		const { email, password } = validation.data;

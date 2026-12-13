@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après `db:migrate`._
+_Mis à jour le 2026-12-13, 21 modèles publiés._
 
-- **État** : 21 brouillons en prod, rangés et tagués (#3932, migration jouée) · **Prochaine action** : relecture de
-  David dans `/dev/modeles?noeud=1_SPE&statut=draft`, puis `publier-lot` (simulation par moi, `--publier` par David),
-  puis fichier des séries (worktree neuf) · **En attente de David** : `publier-lot --publier` (relecture validée le 2026-12-13) · **Pièges en cours** :
-  2 brouillons d'angles associés « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3, à nommer à David s'ils
-  apparaissent dans la liste · **Worktree / branche** : aucun.
+- **État** : 21 modèles neufs publiés en prod (rangés, tagués) · **Prochaine action** : worktree
+  `series-1spe-trigonometrie-fichier`, générer `scripts/series/chapitres/1_SPE-trigonometrie.json` depuis
+  `docs/wip/questions/series-1spe-trigonometrie-composition.py` (lettres A–J → ids dans
+  `scripts/questions/1spe-series-trigonometrie/*.json` ; neufs ×2, cartes ×1 ; bilans : neufs à choix et
+  Problèmes, sans cartes ni étapes à ranger), `niveauxPreparation: ["2", "3", "6"]`, simulation prod, essai local,
+  commande pour David, PR · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -293,3 +295,4 @@ J2 reste (le choix listé, qui était aussi la recommandation).
 - Relecture validée par David (2026-12-13, « je valide »). `publier-lot` en simulation contre la prod : 21 brouillons
   passent le contrôle, aucune alerte. Commande pour David :
   `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-trigonometrie --publier`
+- 2026-12-13 : David a lancé `publier-lot --publier` : 21/21 publiés (statut relu en base).
